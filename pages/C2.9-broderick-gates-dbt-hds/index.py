@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Broderick and Gates (1981): DBT hydrodesulfurisation, does the selectivity follow from the paper's own rates?"
-# description: "The paper prints its full rate data set and its fit statistic. Rebuilt from the tables, the regression holds, the temperature effect on the selectivity is reproduced, and the H2S effect is overstated by the recommended rate equations."
+# description: "The paper prints its full rate data set and its fit statistic. Rebuilt from the tables, the regression holds, the temperature effect on the selectivity is reproduced by eqs 3/7, and the H2S effect is overstated by the recommended rate equations."
 # categories: [sec:C, struct:S2, tier:T1, data:tier2]
 # date: 2026-11-29
 # ---
@@ -425,7 +425,7 @@ def part_r1(M, c, tab):
 
 
 def part_r1_refits(M, c, D):
-    """R1 refits: every form with printed bounds (M7), and eqs 1, 3, 5, 7 per T."""
+    """R1 refits: every form with printed bounds, and eqs 1, 3, 5, 7 per T."""
     kw = dict(plus10=c["plus10"], power3=c["power3"])
     w = (lambda d, eq: 1.0 / (d["r_HDS_ci"] if eq in HDS_EQS else d["r_HYD_ci"])) \
         if c["weights"] == "ci" else (lambda d, eq: None)
@@ -934,7 +934,7 @@ say("Check values (a second route, `data/check_values.csv`): <<n:d>> of <<t:d>> 
 # The printed constants of every form at every temperature, put back into the printed
 # data, give the sum of squares phi_min the paper prints beside them. The rounding band
 # draws every printed digit of the data uniformly within its half-unit (48 seeded draws)
-# and recomputes SSR/phi; the printed phi_min passes when 1 lies inside that band.
+# and recomputes SSR/phi; the printed phi_min passes when 1 lies inside the 99.9 % band.
 
 # %%
 r_ = M["_ratio"]
@@ -982,8 +982,8 @@ say("The printed bounds (\"95% confidence limits on the fitted parameters\", Tab
     "(K_DBT), <<m3:.3f>> (K_H2), <<m4:.3f>> (K_H2S). Over all <<nb:d>> printed bounds of the <<nf:d>> "
     "fits that print them, printed over marginal runs from <<pmn:.3f>> to <<pmx:.3f>> and printed "
     "over conditional (other constants held at the optimum) from <<pcn:.3f>> to <<pcx:.3f>>. "
-    "Neither statistic reproduces the print, so the statistic behind the printed bounds is not "
-    "identifiable from the paper (M7); the page prints its own intervals and names them.",
+    "Neither statistic reproduces the print, so the page could not identify the statistic behind "
+    "the printed bounds from the paper; the page prints its own intervals and names them.",
     m1=M["R1_eq3_573_printed_over_marg_k"], m2=M["R1_eq3_573_printed_over_marg_KDBT"],
     m3=M["R1_eq3_573_printed_over_marg_KH2"], m4=M["R1_eq3_573_printed_over_marg_KH2S"],
     nb=M["R1_n_bounded_constants"], nf=M["R1_n_bounded_fits"], pmn=M["R1_printed_over_marg_min"],
@@ -1008,7 +1008,7 @@ say("Three-point regressions of Tables 5-6 against 1/T: E of k' (eq 3) = <<e3:.4
     "<<g:.2f>> of the box half-width). E of k/K_DBT (eq 7) = <<e7:.4e>> against the Summary's "
     "<<p7>>. The text's bounds are close to t(0.95, 1) times the standard error of the slope, 90 % "
     "t-intervals with 1 degree of freedom: <<s3:.3e>> against the printed <<ps3>> for E of k', "
-    "<<s7:.3e>> against <<ps7>> for eq 7 (M7). The Summary forms against Tables 5-6 at the "
+    "<<s7:.3e>> against <<ps7>> for eq 7. The Summary forms against Tables 5-6 at the "
     "standard rows: S(Summary)/S(tables) = <<a:.4f>>, <<b:.4f>>, <<cc:.4f>> at 548, 573, 598 K.",
     e3=M["R2_Ekprime3_Jkmol"], p3=PN.loc["sum_kprime3_E", "value"], lo=M["R2_Ekprime3_round_min"],
     hi=M["R2_Ekprime3_round_max"], g=M["R2_Ekprime3_gap_over_round_halfwidth"],
@@ -1071,8 +1071,10 @@ say("\"Approaches a constant maximum value\" (p. 670): over the two highest-H2S 
     "<<za:.1f>>, <<zb:.1f>> and <<zc:.1f>> standard deviations above the slope 0 of a constant "
     "maximum; from the paper's ±10 % per rate (p. 666, read as 95 %) the standard deviations are "
     "<<s1:.3f>>, <<s2:.3f>> and <<s3:.3f>>, that is <<y1:.1f>>, <<y2:.1f>> and <<y3:.1f>> above "
-    "0. S still rises between the two highest-H2S rows: the data up to the highest H2S printed "
-    "do not show the approach to a constant maximum, nor exclude one beyond the data. Eq 3/7 gives "
+    "0. S still rises between the two highest-H2S rows: on the printed rate bounds the data do not "
+    "show the approach to a constant maximum; on the paper's reproducibility per rate the slope is "
+    "<<y3:.1f>> standard deviations above 0 at 598 K, where a flat S lies inside the 95 % band; "
+    "the data do not exclude a maximum beyond them. Eq 3/7 gives "
     "<<e1:.2f>>, <<e2:.2f>>, <<e3:.2f>> there, and its slope only grows towards 2 at higher H2S "
     "(1 for eqs 5 and 6), because H2S enters no hydrogenation form. No printed pair of forms has "
     "a constant maximum. The paper extrapolates Figure 9 (\"insensitive to H2S concentrations "
@@ -1102,8 +1104,8 @@ say("At the standard rows (Table 2 row 5, Table 3 row 5, Table 4 row 4) the meas
     "degree of freedom). The models give S(548)/S(598) = <<m1:.3f>> (eq 1/7), <<m3:.3f>> (eq 3/7), "
     "<<m5:.3f>> (eq 5/7) and <<ms:.3f>> (Summary): the measured ratio lies <<g3:.2f>> standard "
     "deviations (A1, both rows) above eq 3/7 and <<gs:.2f>> above the Summary. The "
-    "intrinsic gap the text quotes (\"by 1.1 x 10^7 J/kg mol\", pp. 670-671; Summary "
-    "1.26e8 - 1.16e8) alone gives <<ed:.3f>>; in this parametrisation the rest sits in the "
+    "intrinsic gap of the Summary (1.26e8 - 1.16e8 = <<t1:.1e>> J/kmol; the text quotes "
+    "1.1 x 10^7, pp. 670-671) alone gives <<ed:.3f>>; in this parametrisation the rest sits in the "
     "temperature dependence of the adsorption terms. At T0 the Summary forms give E_app,3 = <<e3:.4e>> and E_app,7 = "
     "<<e7:.4e>> J/kmol. Their difference splits into the terms <<t1:.3e>> (intrinsic), "
     "<<t2:.3e>> (DBT in eq 3), <<t3:.3e>> (H2S), <<t4:.3e>> (H2), <<t5:.3e>> (DBT in eq 7): an "
@@ -1184,12 +1186,12 @@ axs[1].legend(fontsize=7)
 fig.tight_layout()
 plt.show()
 say("Figure 10 is drawn at an H2 concentration the data never reach and extends beyond them in "
-    "temperature and H2S; its corner lies outside the data in every coordinate: 523 to 723 K "
+    "temperature and H2S; its corner lies outside the data in every stated coordinate: 523 to 723 K "
     "(data 548 to 598 K), C_H2 0.70 (data up to 0.299) and C_H2S up to 0.100 (data up to "
     "0.0701); its C_DBT is not stated. At its corner (523 K, C_H2S 0.100) the Summary gives S = <<c:.2f>> at C_DBT 0.032 "
-    "(<<lim:.2f>> as C_DBT tends to 0); the printed label 63.4 needs C_DBT = <<cd:.5f>> "
+    "(<<lim:.2f>> as C_DBT tends to 0); the printed label 63.4, read as S at that corner, needs C_DBT = <<cd:.5f>> "
     "(`find_roots`), below the lowest C_DBT of the data. The printed digits of the Summary alone "
-    "allow <<lo:.1f>> to <<hi:.1f>> at the corner, so the label decides nothing about C_DBT (M10). "
+    "allow <<lo:.1f>> to <<hi:.1f>> at the corner, so the label decides nothing about C_DBT. "
     "\"The changes in selectivity that result from variations in H2 partial pressure are "
     "relatively small in comparison with the changes shown in Figure 10\" (p. 671): over the H2 series at 573 K "
     "the measured S changes by a factor <<h2:.3f>>, over the H2S series by <<hs:.2f>>.",
@@ -1465,31 +1467,31 @@ print(f"{len(ROWS)} rows; {len(caught)} of {len(claims.metrics)} claims are fail
 
 # %%
 say("The regression chain is intact: the printed constants give the printed phi_min within "
-    "<<mx:.1%>> in all <<n:d>> fits, once the two misprinted Table 4 concentrations are "
-    "corrected, which phi_min itself decides. The temperature effect follows: S(548)/S(598) is "
-    "<<tm:.2f>> measured against <<tlo:.2f>> to <<thi:.2f>> from the models (eq 3/7 within "
-    "<<g3:.1f>> standard deviations of the measured ratio). The H2S effect is "
+    "<<mx:.2%>> in all <<n:d>> fits, once the two misprinted Table 4 concentrations are "
+    "corrected, which phi_min itself decides. The temperature effect follows from eqs 3/7: S(548)/S(598) is "
+    "<<tm:.2f>> measured against <<tq:.2f>> from eqs 3/7 (<<g3:.2f>> standard deviations from the "
+    "measured ratio) and <<tsm:.2f>> from the Summary (<<gs:.2f>> standard deviations). The H2S effect is "
     "overstated by the recommended eqs 3 and 7: at the highest H2S of each table they give "
     "<<a:.2f>>, <<b:.2f>> and <<cc:.2f>> times the measured S, and they lie outside the 95 % band "
     "of the measured S at <<c37:d>> of <<n50:d>> rows (<<t37:d>> of <<n50:d>> against the paper's "
     "own reproducibility per rate). S still rises between the two highest-H2S rows (local log "
     "slope <<sl:.2f>> at 573 K, standard deviation <<ss:.2f>> from the printed rate bounds, "
-    "<<s10:.2f>> from the paper's reproducibility per rate): the data up to the highest H2S "
-    "printed do not show the approach to a constant maximum, nor exclude one beyond the data, "
-    "and no printed pair of forms can have one. The differential method biases the low-H2S rows "
+    "<<s10:.2f>> from the paper's reproducibility per rate): on the printed rate bounds the data "
+    "do not show the approach to a constant maximum (<<y3:.1f>> standard deviations above slope 0 at "
+    "598 K on the paper's reproducibility per rate, where a flat S lies inside the 95 % band), "
+    "the data do not exclude a maximum beyond them, and no printed pair of forms can have one. The differential method biases the low-H2S rows "
     "(up to <<bm:.0%>> at 14 % conversion), not the top rows, so it does not explain the misfit "
     "(a smallest factor of <<rt:.2f>> after mapping back to the inlet). Which hydrogenolysis form or "
     "adsorption mechanism is right is not decided by these data or by this page.",
     mx=M["R1_max_abs_ratio_minus_1_all30"], n=M["R1_n_fits"], tm=M["R4_Smeas_548_over_598"],
-    tlo=min(M["R4_S17_548_over_598"], M["R4_S37_548_over_598"], M["R4_S57_548_over_598"],
-            M["R4_Ssummary_548_over_598"]),
-    thi=max(M["R4_S17_548_over_598"], M["R4_S37_548_over_598"], M["R4_S57_548_over_598"],
-            M["R4_Ssummary_548_over_598"]),
+    tq=M["R4_S37_548_over_598"], tsm=M["R4_Ssummary_548_over_598"],
+    gs=M["R4_Ssummary_ratio_gap_sigmas"],
     a=M["R3_S37_over_Smeas_top_548"], b=M["R3_S37_over_Smeas_top_573"],
     cc=M["R3_S37_over_Smeas_top_598"], c37=M["R3_count_outside_band_S37_of50"],
     n50=M["R3_n_rows"], sl=M["R3_local_logslope_meas_573"], ss=M["R3_local_logslope_sigma_573"],
     t37=M["R3_count_outside_10pct_S37"], s10=M["R3_local_logslope_sigma10_573"],
-    bm=M["R5_low_S_bias_max"], rt=M["R5_top_S37_over_Sinlet_min"], g3=M["R4_S37_ratio_gap_sigmas"])
+    bm=M["R5_low_S_bias_max"], rt=M["R5_top_S37_over_Sinlet_min"], g3=M["R4_S37_ratio_gap_sigmas"],
+    y3=M["R3_logslope_meas_sigmas10_from_0_598"])
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1511,10 +1513,10 @@ say("The regression chain is intact: the printed constants give the printed phi_
 #   eqs 3 and 7 with Tables 5-6 reproduce the printed phi_min (R1), but not the selectivity
 #   at high H2S (R3): where the H2S level matters, check S against Tables 2-4 directly, or
 #   use eq 5/7, which overstates it less. Do not use Figure 10 or the Summary outside the
-#   data domain (R6): its corner lies outside the data in every coordinate.
+#   data domain (R6): its corner lies outside the data in every stated coordinate.
 # - **Selectivity definition.** Figs 9 and 10 use r_HYD/r_HDS; the abstract uses the inverse.
-# - **Intervals.** The printed bounds of Tables 5-6 are not linearised 95 % intervals of any
-#   identifiable kind; recompute your own from the data (the refit table above).
+# - **Intervals.** The printed bounds of Tables 5-6 match neither the marginal nor the conditional
+#   linearised 95 % intervals; recompute your own from the data (the refit table above).
 # - **Structure.** `PlugFlowCheck` in `model.py` is a reusable march for checking the
 #   differential method of any two-route kinetics read from conversions (S2).
 # - Related pages: `C2.1` (parity and refit of a fitted kinetics), `C2.11` (does a selectivity

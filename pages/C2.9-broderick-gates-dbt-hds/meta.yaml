@@ -32,7 +32,7 @@ validation:
   - >-
     The paper's own fit statistic reproduced: the printed constants of all fits give the
     printed phi_min to a largest relative departure of
-    0.0253 <!-- claim: R1_max_abs_ratio_minus_1_all30 -->, inside the rounding band of the
+    0.0253 <!-- claim: R1_max_abs_ratio_minus_1_all30 -->, inside the 99.9 % rounding band of the
     printed data (largest distance 2.32 <!-- claim: R1_band_z_max --> band standard
     deviations).
   - >-
@@ -71,12 +71,13 @@ agreement: >
   the paper's reproducibility per rate). S still rises between the two highest-H2S rows (local log slope
   0.416 <!-- claim: R3_local_logslope_meas_573 --> at 573 K, standard deviation
   0.052 <!-- claim: R3_local_logslope_sigma_573 --> from the printed rate bounds,
-  0.199 <!-- claim: R3_local_logslope_sigma10_573 --> from the paper's reproducibility per rate): the data
-  up to the highest H2S printed do not show the approach to a constant maximum, nor exclude
-  one beyond the data.
+  0.199 <!-- claim: R3_local_logslope_sigma10_573 --> from the paper's reproducibility per rate): on the printed
+  rate bounds the data do not show the approach to a constant maximum (1.8 <!-- claim: R3_logslope_meas_sigmas10_from_0_598 --> standard deviations above slope 0 at 598 K on
+  the paper's reproducibility per rate, where a flat S lies inside the 95 % band), and they
+  do not exclude one beyond the data.
 
 caveats: >
   The printed rate bounds are read as 95 % normal half-widths (their degrees of freedom are
-  not printed) and the tabulated concentrations as feed values. The statistic of the printed
-  parameter bounds is not identifiable. The page does not decide which hydrogenolysis form
+  not printed) and the tabulated concentrations as feed values. The page could not identify the
+  statistic of the printed parameter bounds. The page does not decide which hydrogenolysis form
   or adsorption mechanism is right, nor whether the selectivity has a maximum beyond the data.
