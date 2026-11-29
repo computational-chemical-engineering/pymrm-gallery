@@ -1,7 +1,9 @@
 """Drop breakage and coalescence in a continuous-flow stirred vessel.
 
 Coulaloglou and Tavlarides, Chem. Eng. Sci. 32, 1289-1297 (1977). Units as in the
-paper (cgs): v in cm3, d and D in cm, N* in rev/s, every frequency in 1/s. The
+paper (cgs): v in cm3, d and D in cm, N* in rev/s, every frequency in the time unit
+of eqs. 36 and 37 (1/s with N* in rev/s); Params.theta defaults to 600 (test
+condition T), the page runs 10. The
 physical properties are not printed; the model works with the groups
 S = sigma/rho_d (cm3/s2) and X = mu_c rho_c/sigma^2 (s3/cm4).
 
@@ -36,7 +38,8 @@ class Params:
     """Printed constants and the page's readings; every field is a break-row knob.
 
     C1, C2 (eq. 36), C3 in cm^-3 per vessel and C4 in cm^-2 (eq. 37); D, V_T, theta from
-    p. 1294. ``damp`` multiplies every power of (1 + phi) of eqs. 36 and 37 (1: as
+    p. 1294; theta in the time unit of eqs. 36 and 37, default 600 (test condition T),
+    the page runs 10. ``damp`` multiplies every power of (1 + phi) of eqs. 36 and 37 (1: as
     printed, 0: no damping). ``shape_power`` is the exponent of
     v^(1/3) v'^(1/3)/(v^(1/3) + v'^(1/3)) in the efficiency (4: eq. 27). ``beta`` is
     'normalised' (on [0, v']) or 'printed' (the printed 2.4). ``assign`` is 'pivot'
@@ -298,7 +301,7 @@ class SteadyPBE:
             new = np.zeros(self.n)
             for k in range(self.n - 1, -1, -1):
                 new[k] = ((self.feed[k] + cb[k] + self.B[k, k + 1:] @ (self.g[k + 1:] * new[k + 1:]))
-                          / (self.g[k] + 1 / self.p.theta + ky[k]))
+                          / (self.g[k] * (1 - self.B[k, k]) + 1 / self.p.theta + ky[k]))
             if increment is None:
                 done = np.max(np.abs(new - y)) <= rtol * np.max(new)
             else:
@@ -326,5 +329,6 @@ class SteadyPBE:
 
 
 def constant_kernel_number(K, n0, theta):
-    """E20: steady number in a CSTR with a constant kernel and no breakage."""
+    """Steady number in a CSTR with a constant kernel K, feed rate n0 and no breakage:
+    the positive root of n0 - N/theta - K N^2/2 = 0."""
     return (-1 / theta + math.sqrt(1 / theta**2 + 2 * K * n0)) / K

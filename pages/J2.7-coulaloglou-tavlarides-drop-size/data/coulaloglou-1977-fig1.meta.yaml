@@ -1,0 +1,52 @@
+dataset_id: coulaloglou-1977-fig1
+title: "Fig. 1 reads: g(v), gamma(v), f = 1/theta (1b) and the two curve peaks (1a), caption constants, phi 0.15, 4.16 rps"
+status: complete
+
+source:
+  authors: ["Coulaloglou, C. A.", "Tavlarides, L. L."]
+  year: 1977
+  title: "Description of interaction processes in agitated liquid-liquid dispersions"
+  container: "Chemical Engineering Science 32, 1289-1297"
+  doi: "10.1016/0009-2509(77)85023-9"
+  access: >
+    Scanned journal PDF held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: digitised
+  figure: "Fig. 1 (a) and (b), journal page 1293"
+  tool: "poppler pdftoppm at 400 ppi + pixel-column runs"
+  procedure: >
+    Abscissa ticks 0 to 0.06 mm3 located in both panels (shared axis, 173.9 px per 0.01 mm3,
+    panels agree within 3 px). Ordinates: 1a ticks 0 to 100 (7.285 px per unit), 1b ticks 0
+    to 0.7 (largest fit residual 0.004). Curves read as the centre of their dark run per
+    pixel column, away from the labels; a peak is the flat top of the curve's upper edge
+    (v_lo to v_hi) and its centre. The f line lies on the 0.1 tick over the whole panel.
+  operator: "Claude Opus 5.5 (assisted)"
+  date: 2026-11-29
+  estimated_error: >
+    Abscissa +-2 px = +-1.2e-4 mm3; a peak position +-0.0007 mm3 (half its flat top).
+    1a ordinate +-0.3; 1b ordinate +-0.004, larger on the steep part of g(v) where the
+    column run is long (up to +-0.01).
+  completeness: >
+    30 points of the rising g(v) curve from 0.0082 to 0.0261 mm3, 10 points of gamma(v),
+    the f line, the dashed v* marker and the two curve peaks of Fig. 1a. The curves of
+    Fig. 1a are not digitised beyond their peaks.
+
+conditions: "Model curves at the caption constants C_I 0.336, C_II 0.106, C_III 2.32e-6, C_IV 1.2e9, phi 0.15, 4.16 rps, theta 10 min."
+
+columns:
+  - {name: panel, unit: "", description: "1a (volume density) or 1b (frequencies)"}
+  - {name: kind, unit: "", description: "g_curve, gamma_curve, f_line, v_star_dashed, breakage_peak or coalescence_peak"}
+  - {name: v_mm3, unit: "mm^3", description: "drop volume (peak: centre of the flat top)"}
+  - {name: value, unit: "axis unit", description: "ordinate as plotted: frequency on the mn^-1 axis (1b) or volume density in mm^-3 (1a)"}
+  - {name: v_lo_mm3, unit: "mm^3", description: "lower end of a flat top or a line"}
+  - {name: v_hi_mm3, unit: "mm^3", description: "upper end of a flat top or a line"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v.
+  Rural Telephone, 1991). Extraction for scientific research by a research organisation
+  with lawful access is covered by Art. 15n Auteurswet (implementing DSM Directive (EU)
+  2019/790 Art. 3). No figure or page image is reproduced; the figures are re-plotted
+  from the extracted points.

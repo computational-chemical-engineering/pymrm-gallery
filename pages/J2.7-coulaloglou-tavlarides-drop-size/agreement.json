@@ -102,69 +102,144 @@
       "value": 41.335334505869156,
       "rtol": 1e-06
     },
+    "r4_fig1b_icpt_t_kernel": {
+      "kind": "value",
+      "value": 0.2681804467940405,
+      "rtol": 1e-06
+    },
+    "r4_fig1b_icpt_t_x60": {
+      "kind": "value",
+      "value": 77.37394607714361,
+      "rtol": 1e-06
+    },
+    "r4_fig1b_S": {
+      "kind": "value",
+      "value": 45.11499968408458,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_brk_peak_v": {
+      "kind": "value",
+      "value": 0.007752403701018097,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_brk_peak_height": {
+      "kind": "value",
+      "value": 81.90159015753112,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_coal_peak_v": {
+      "kind": "value",
+      "value": 0.015763174979654015,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_coal_peak_height": {
+      "kind": "value",
+      "value": 37.908061329696146,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_brk_peak_v_readA": {
+      "kind": "value",
+      "value": 0.0034761682722869477,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_brk_peak_height_readA": {
+      "kind": "value",
+      "value": 274.0288570671721,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_coal_peak_v_readA": {
+      "kind": "value",
+      "value": 0.015545578429780755,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_coal_peak_height_readA": {
+      "kind": "value",
+      "value": 41.18152247484497,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_brk_peak_v_read": {
+      "kind": "value",
+      "value": 0.0077,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_brk_peak_height_read": {
+      "kind": "value",
+      "value": 83.5,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_coal_peak_v_read": {
+      "kind": "value",
+      "value": 0.0178,
+      "rtol": 1e-06
+    },
+    "r4_fig1a_coal_peak_height_read": {
+      "kind": "value",
+      "value": 39.6,
+      "rtol": 1e-06
+    },
     "r3_n_roots": {
       "kind": "exact",
       "value": 1
     },
     "r3_S": {
       "kind": "value",
-      "value": 48.684718626141255,
+      "value": 45.989845291806404,
+      "rtol": 1e-06
+    },
+    "r3_d32_target_mm": {
+      "kind": "value",
+      "value": 0.25,
       "rtol": 1e-06
     },
     "r3_omega_v": {
       "kind": "value",
-      "value": 1.0494391868589867,
+      "value": 1.1025368611724014,
       "rtol": 1e-06
     },
     "r3_omega_v_ratio": {
       "kind": "value",
-      "value": 1.022845211363535,
+      "value": 1.0745973305773893,
       "rtol": 1e-06
     },
     "r3_omega_v_half_units": {
       "kind": "value",
-      "value": 46.87837371797343,
-      "rtol": 1e-06
-    },
-    "r3_omega_v_ratio_if_per_min": {
-      "kind": "value",
-      "value": 61.37071268181209,
+      "value": 153.07372234480266,
       "rtol": 1e-06
     },
     "r3_omega_n": {
       "kind": "value",
-      "value": 1.1035204826451983,
+      "value": 1.1523984938615994,
       "rtol": 1e-06
     },
     "r3_N": {
       "kind": "value",
-      "value": 163258448.59132707,
+      "value": 167949249.9848338,
       "rtol": 1e-06
     },
     "r3_omega_v_band_lo": {
       "kind": "value",
-      "value": 0.9913814798252574,
+      "value": 1.042921957606928,
       "rtol": 1e-06
     },
     "r3_omega_v_band_hi": {
       "kind": "value",
-      "value": 1.0528081850596323,
+      "value": 1.104790516052578,
       "rtol": 1e-06
     },
     "r3_printed_in_band": {
       "kind": "exact",
-      "value": true,
-      "margin": 0.008618520174742628,
+      "value": false,
+      "margin": 0.04292195760692796,
       "min_margin": 0.001
     },
     "r3_d32_brk_mm": {
       "kind": "value",
-      "value": 0.1422580802197863,
+      "value": 0.19149354744863128,
       "rtol": 1e-06
     },
     "r3_coal_factor": {
       "kind": "value",
-      "value": 1.7573694205190624,
+      "value": 1.3055270181730967,
       "rtol": 1e-06
     },
     "r3_pv_n_roots": {
@@ -173,81 +248,79 @@
     },
     "r3_pv_S": {
       "kind": "value",
-      "value": 119.6202111480041,
+      "value": 69.77349388211137,
       "rtol": 1e-06
     },
     "r3_pv_omega_v": {
       "kind": "value",
-      "value": 8.259349201920846e-05,
+      "value": 9.295065959998297e-05,
       "rtol": 1e-06
     },
-    "r3_pv_ratio_if_per_min": {
+    "r3_pv_omega_v_ratio": {
       "kind": "value",
-      "value": 0.004830028773053126,
+      "value": 9.059518479530504e-05,
       "rtol": 1e-06
     },
     "r3_feed_max_change": {
-      "kind": "bound",
-      "value": 9.786066361539003e-05,
-      "max": 0.001,
-      "basis": "chosen",
-      "note": "feed immaterial (plan stop rule)"
+      "kind": "value",
+      "value": 0.005681680144106305,
+      "rtol": 1e-06
     },
     "r3_domain_max_change": {
       "kind": "bound",
-      "value": 7.946783380452516e-06,
+      "value": 1.0259091306696888e-05,
       "max": 0.001,
       "basis": "chosen",
-      "note": "domain immaterial (plan stop rule)"
+      "note": "domain immaterial: a change below 1e-3"
     },
     "r2_slope_0.05": {
       "kind": "value",
-      "value": -1.3010979690668176,
+      "value": -1.3684204985308381,
       "rtol": 1e-06
     },
     "r2_slope_0.10": {
       "kind": "value",
-      "value": -1.3019274302546926,
+      "value": -1.3707949705121627,
       "rtol": 1e-06
     },
     "r2_slope_0.15": {
       "kind": "value",
-      "value": -1.3027330758611069,
+      "value": -1.3731293503869655,
       "rtol": 1e-06
     },
     "r2_y_min": {
       "kind": "value",
-      "value": 10.462247351297266,
+      "value": 6.180105438008841,
       "rtol": 1e-06
     },
     "r2_y_max": {
       "kind": "value",
-      "value": 11.5466315439268,
+      "value": 7.291173091761217,
       "rtol": 1e-06
     },
     "r2_m_min": {
       "kind": "value",
-      "value": -1.3073318874297761,
+      "value": -1.3868478026193314,
       "rtol": 1e-06
     },
     "r2_m_max": {
       "kind": "value",
-      "value": -1.2968902574507752,
+      "value": -1.3567222279311486,
       "rtol": 1e-06
     },
     "r2_y_T": {
       "kind": "value",
-      "value": 11.45987887110613,
+      "value": 7.2025450609115484,
       "rtol": 1e-06
     },
     "r2_m_T": {
       "kind": "value",
-      "value": -1.2976502557203855,
+      "value": -1.3587641081873671,
       "rtol": 1e-06
     },
     "r2_fd_gap": {
       "kind": "bound",
-      "value": 1.0342615652803033e-11,
+      "value": 3.3168578994491327e-11,
       "max": 1e-06,
       "basis": "tolerance",
       "note": "central difference h 1e-4 of the find_roots root"
@@ -259,27 +332,27 @@
     },
     "r2_holdup_dmax": {
       "kind": "value",
-      "value": 1.125298326386482,
+      "value": 1.131569725865626,
       "rtol": 1e-06
     },
     "r5_m_full_0.05": {
       "kind": "value",
-      "value": -1.0754014270911176,
+      "value": -1.156636278658258,
       "rtol": 1e-06
     },
     "r5_m_brk_0.05": {
       "kind": "value",
-      "value": -1.3094488826283497,
+      "value": -1.4054286165708918,
       "rtol": 1e-06
     },
     "r5_shift_res_0.05": {
       "kind": "value",
-      "value": -0.10944888262834973,
+      "value": -0.20542861657089184,
       "rtol": 1e-06
     },
     "r5_shift_coal_0.05": {
       "kind": "value",
-      "value": 0.23404745553723205,
+      "value": 0.24879233791263378,
       "rtol": 1e-06
     },
     "r5_data_m_0.05": {
@@ -304,22 +377,22 @@
     },
     "r5_m_full_0.10": {
       "kind": "value",
-      "value": -1.0415162030618315,
+      "value": -1.1098425269904688,
       "rtol": 1e-06
     },
     "r5_m_brk_0.10": {
       "kind": "value",
-      "value": -1.3104891499494693,
+      "value": -1.4061452024728434,
       "rtol": 1e-06
     },
     "r5_shift_res_0.10": {
       "kind": "value",
-      "value": -0.11048914994946935,
+      "value": -0.2061452024728434,
       "rtol": 1e-06
     },
     "r5_shift_coal_0.10": {
       "kind": "value",
-      "value": 0.26897294688763784,
+      "value": 0.29630267548237454,
       "rtol": 1e-06
     },
     "r5_data_m_0.10": {
@@ -344,22 +417,22 @@
     },
     "r5_m_full_0.15": {
       "kind": "value",
-      "value": -1.0199374899656057,
+      "value": -1.0836214398996298,
       "rtol": 1e-06
     },
     "r5_m_brk_0.15": {
       "kind": "value",
-      "value": -1.3114929610073784,
+      "value": -1.406350606720399,
       "rtol": 1e-06
     },
     "r5_shift_res_0.15": {
       "kind": "value",
-      "value": -0.11149296100737849,
+      "value": -0.20635060672039907,
       "rtol": 1e-06
     },
     "r5_shift_coal_0.15": {
       "kind": "value",
-      "value": 0.2915554710417727,
+      "value": 0.32272916682076924,
       "rtol": 1e-06
     },
     "r5_data_m_0.15": {
@@ -384,7 +457,7 @@
     },
     "r5_slope_grid_err": {
       "kind": "bound",
-      "value": 3.498006698077205e-06,
+      "value": 4.231881534977333e-06,
       "max": 2e-05,
       "basis": "tolerance",
       "note": "q and 2q extrapolated against 2q"
@@ -418,12 +491,12 @@
     },
     "r5_holdup_full": {
       "kind": "value",
-      "value": 1.2202052847109421,
+      "value": 1.2172465662947516,
       "rtol": 1e-06
     },
     "r5_holdup_brk": {
       "kind": "value",
-      "value": 1.1260593939504944,
+      "value": 1.1357252741848478,
       "rtol": 1e-06
     },
     "r5_holdup_data": {
@@ -438,13 +511,13 @@
     },
     "r4_fig3_n_inside": {
       "kind": "exact",
-      "value": 1,
-      "margin": 0.09673782052857614,
+      "value": 3,
+      "margin": 0.22694317851741083,
       "min_margin": 0.05
     },
     "r4_fig3_max_dev_mm": {
       "kind": "value",
-      "value": 0.02406320640131293,
+      "value": 0.009799592294784887,
       "rtol": 1e-06
     },
     "r4_fig3_n_points": {
@@ -453,20 +526,29 @@
       "structural": true,
       "note": "five speeds times three holdups"
     },
-    "r4_fig4_n_inside": {
-      "kind": "exact",
-      "value": 1,
-      "margin": 0.8439754602521039,
-      "min_margin": 0.05
+    "r4_fig3_line_at_fig2_mm": {
+      "kind": "value",
+      "value": 0.2530789203421584,
+      "rtol": 1e-06
+    },
+    "r4_fig3_line_minus_target_read_errors": {
+      "kind": "value",
+      "value": 2.565766951798665,
+      "rtol": 1e-06
+    },
+    "r4_fig4_min_rel_dev": {
+      "kind": "value",
+      "value": 0.002481598708691246,
+      "rtol": 1e-06
     },
     "r4_fig4_max_rel_dev": {
       "kind": "value",
-      "value": 0.05832629937043987,
+      "value": 0.09631554945642962,
       "rtol": 1e-06
     },
     "r4_fig4_mean_ratio": {
       "kind": "value",
-      "value": 1.024661021652019,
+      "value": 1.0283799209622007,
       "rtol": 1e-06
     },
     "r4_fig4_n_points": {
@@ -477,12 +559,12 @@
     },
     "r5_mloc_min": {
       "kind": "value",
-      "value": -1.0958441663706593,
+      "value": -1.1757958620211673,
       "rtol": 1e-06
     },
     "r5_mloc_max": {
       "kind": "value",
-      "value": -1.0039128621376348,
+      "value": -1.078156914548815,
       "rtol": 1e-06
     },
     "r5_n_roots_m_65": {
@@ -491,17 +573,17 @@
     },
     "r4_fig2_peak_d_model": {
       "kind": "value",
-      "value": 0.25117144258724033,
+      "value": 0.2458077844687501,
       "rtol": 1e-06
     },
     "r4_fig2_peak_A_model": {
       "kind": "value",
-      "value": 8.502543798014361,
+      "value": 8.155776952691351,
       "rtol": 1e-06
     },
     "r4_fig2_frac_above_04_model": {
       "kind": "value",
-      "value": 0.0014603876303951235,
+      "value": 0.02754609839129511,
       "rtol": 1e-06
     },
     "r4_fig2_peak_d_read": {
@@ -528,27 +610,27 @@
     },
     "v1_volume_balance": {
       "kind": "bound",
-      "value": 4.107825191113079e-14,
+      "value": 5.551115123125783e-16,
       "max": 1e-12,
       "basis": "identity",
       "note": "sum x y = phi V_T at the steady state"
     },
     "v1_deficit_per_daughter": {
       "kind": "value",
-      "value": 1.1932667075151228e-05,
+      "value": 1.1974862618801128e-05,
       "rtol": 1e-06
     },
     "v1_deficit_per_fed_drop": {
       "kind": "value",
-      "value": 0.5587359338982795,
+      "value": 0.011722963193581699,
       "rtol": 1e-06
     },
     "v1_x1_max_change": {
       "kind": "bound",
-      "value": 1.0331046262690435e-05,
+      "value": 1.053125183325676e-05,
       "max": 0.001,
       "basis": "chosen",
-      "note": "domain immaterial (plan stop rule)"
+      "note": "domain immaterial: a change below 1e-3"
     },
     "v2_residence_identity": {
       "kind": "bound",
@@ -560,7 +642,7 @@
     },
     "v2_brk_newton_gap": {
       "kind": "bound",
-      "value": 2.1275551551666958e-16,
+      "value": 4.3532452660157974e-16,
       "max": 1e-10,
       "basis": "tolerance",
       "note": "newton tol 1e-12 against the back substitution"
@@ -574,24 +656,28 @@
     },
     "v2_c3_continuity": {
       "kind": "bound",
-      "value": 1.0554254137318253e-08,
+      "value": 1.7256707174340136e-10,
       "max": 1e-06,
       "basis": "theory",
       "note": "C3 -> 0: breakage alone"
     },
     "v2_const_kernel_gap": {
-      "kind": "value",
-      "value": 0.010283203235062599,
-      "rtol": 1e-06
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "constant kernel, every pair inside the grid: the closed-form steady number"
     },
     "v2_const_kernel_excluded": {
-      "kind": "value",
-      "value": 0.021032916372412003,
-      "rtol": 1e-06
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "every pair of the constant-kernel state inside the last pivot"
     },
     "v2_const_kernel_number_balance": {
       "kind": "bound",
-      "value": 2.220446049250313e-16,
+      "value": 0.0,
       "max": 1e-12,
       "basis": "identity",
       "structural": true,
@@ -599,7 +685,7 @@
     },
     "v4_bdf_max_gap": {
       "kind": "bound",
-      "value": 3.6637359812630166e-15,
+      "value": 2.7144952952085077e-12,
       "max": 1e-06,
       "basis": "tolerance",
       "note": "BDF rtol 1e-10 to 60 theta against newton"
@@ -612,12 +698,14 @@
     },
     "v4_march_sweeps": {
       "kind": "exact",
-      "value": -1
+      "value": 253
     },
     "v4_march_gap": {
-      "kind": "value",
-      "value": 0.07580613294135874,
-      "rtol": 1e-06
+      "kind": "bound",
+      "value": 9.181544413650045e-13,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "march stopped at a change per sweep of 1e-12 of the largest entry"
     },
     "v4_march_inc": {
       "kind": "value",
@@ -626,16 +714,16 @@
     },
     "v4_march_stop_sweeps": {
       "kind": "exact",
-      "value": 357
+      "value": 32
     },
     "v4_march_stop_gap": {
       "kind": "value",
-      "value": 0.07352209304206363,
+      "value": 0.0003821437495649116,
       "rtol": 1e-06
     },
     "v3_d32_order_min": {
       "kind": "bound",
-      "value": 1.9899603625802318,
+      "value": 1.9903013585764298,
       "min": 1.7,
       "max": 2.3,
       "basis": "theory",
@@ -643,7 +731,7 @@
     },
     "v3_d32_order_max": {
       "kind": "bound",
-      "value": 2.0084069888642926,
+      "value": 2.0529384444646244,
       "min": 1.7,
       "max": 2.3,
       "basis": "theory",
@@ -651,12 +739,12 @@
     },
     "v3_d32_ext": {
       "kind": "value",
-      "value": 0.024999191076597167,
+      "value": 0.02499887981602282,
       "rtol": 1e-06
     },
     "v3_omega_v_order_min": {
       "kind": "bound",
-      "value": 1.9943026786230933,
+      "value": 1.995346246128,
       "min": 1.7,
       "max": 2.3,
       "basis": "theory",
@@ -664,7 +752,7 @@
     },
     "v3_omega_v_order_max": {
       "kind": "bound",
-      "value": 1.999222327133568,
+      "value": 1.9970738775179944,
       "min": 1.7,
       "max": 2.3,
       "basis": "theory",
@@ -672,12 +760,12 @@
     },
     "v3_omega_v_ext": {
       "kind": "value",
-      "value": 1.0491117934345562,
+      "value": 1.102161047281201,
       "rtol": 1e-06
     },
     "v3_omega_n_order_min": {
       "kind": "bound",
-      "value": 1.9928275595525227,
+      "value": 1.9875241768420409,
       "min": 1.7,
       "max": 2.3,
       "basis": "theory",
@@ -685,7 +773,7 @@
     },
     "v3_omega_n_order_max": {
       "kind": "bound",
-      "value": 1.9952095213582905,
+      "value": 1.994354089662775,
       "min": 1.7,
       "max": 2.3,
       "basis": "theory",
@@ -693,19 +781,19 @@
     },
     "v3_omega_n_ext": {
       "kind": "value",
-      "value": 1.103162904665985,
+      "value": 1.1520714376371566,
       "rtol": 1e-06
     },
     "v3_finest_over_roundoff": {
       "kind": "bound",
-      "value": 1578388764.5714285,
+      "value": 21229096822.31499,
       "min": 1000.0,
       "basis": "chosen",
       "note": "claims-design: finest difference 1e3 times round-off"
     },
     "v3_S_order_min": {
       "kind": "bound",
-      "value": 1.9899438043900914,
+      "value": 1.99028415467909,
       "min": 1.7,
       "max": 2.3,
       "basis": "theory",
@@ -713,7 +801,7 @@
     },
     "v3_S_order_max": {
       "kind": "bound",
-      "value": 1.9912592755209748,
+      "value": 1.9912889863294083,
       "min": 1.7,
       "max": 2.3,
       "basis": "theory",
@@ -721,12 +809,143 @@
     },
     "v3_S_ext": {
       "kind": "value",
-      "value": 48.68852594759805,
+      "value": 45.994566119449004,
       "rtol": 1e-06
     },
     "v3_S_grid_shift": {
       "kind": "value",
-      "value": 7.820362455079888e-05,
+      "value": 0.00010264934819081972,
+      "rtol": 1e-06
+    },
+    "r3_S_readA": {
+      "kind": "value",
+      "value": 48.684718626141255,
+      "rtol": 1e-06
+    },
+    "r3_omega_v_ratio_readA": {
+      "kind": "value",
+      "value": 1.022845211363535,
+      "rtol": 1e-06
+    },
+    "r3_omega_v_band_lo_readA": {
+      "kind": "value",
+      "value": 0.9913814798252574,
+      "rtol": 1e-06
+    },
+    "r3_omega_v_band_hi_readA": {
+      "kind": "value",
+      "value": 1.0528081850596323,
+      "rtol": 1e-06
+    },
+    "r2_y_min_readA": {
+      "kind": "value",
+      "value": 10.462247351297266,
+      "rtol": 1e-06
+    },
+    "r2_y_max_readA": {
+      "kind": "value",
+      "value": 11.5466315439268,
+      "rtol": 1e-06
+    },
+    "r2_slope_0.05_readA": {
+      "kind": "value",
+      "value": -1.3010979690668176,
+      "rtol": 1e-06
+    },
+    "r2_slope_0.10_readA": {
+      "kind": "value",
+      "value": -1.3019274302546926,
+      "rtol": 1e-06
+    },
+    "r2_slope_0.15_readA": {
+      "kind": "value",
+      "value": -1.3027330758611069,
+      "rtol": 1e-06
+    },
+    "r4_fig3_max_dev_mm_readA": {
+      "kind": "value",
+      "value": 0.02406320640131293,
+      "rtol": 1e-06
+    },
+    "r4_fig3_n_inside_readA": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.09673782052857614,
+      "min_margin": 0.05
+    },
+    "r4_fig2_frac_above_04_model_readA": {
+      "kind": "value",
+      "value": 0.0014603876303951235,
+      "rtol": 1e-06
+    },
+    "r5_m_full_0.05_readA": {
+      "kind": "value",
+      "value": -1.0754014270911176,
+      "rtol": 1e-06
+    },
+    "r5_m_full_0.10_readA": {
+      "kind": "value",
+      "value": -1.0415162030618315,
+      "rtol": 1e-06
+    },
+    "r5_m_full_0.15_readA": {
+      "kind": "value",
+      "value": -1.0199374899656057,
+      "rtol": 1e-06
+    },
+    "r5_shift_coal_0.05_readA": {
+      "kind": "value",
+      "value": 0.23404745553723205,
+      "rtol": 1e-06
+    },
+    "r5_shift_coal_0.10_readA": {
+      "kind": "value",
+      "value": 0.26897294688763784,
+      "rtol": 1e-06
+    },
+    "r5_shift_coal_0.15_readA": {
+      "kind": "value",
+      "value": 0.2915554710417727,
+      "rtol": 1e-06
+    },
+    "r3_omega_v_ratio_feed_lo": {
+      "kind": "value",
+      "value": 1.0523466374004329,
+      "rtol": 1e-06
+    },
+    "r3_omega_v_ratio_feed_hi": {
+      "kind": "value",
+      "value": 1.0872475539922073,
+      "rtol": 1e-06
+    },
+    "r5_m_full_0.05_feed_lo": {
+      "kind": "value",
+      "value": -1.1658935744786532,
+      "rtol": 1e-06
+    },
+    "r5_m_full_0.05_feed_hi": {
+      "kind": "value",
+      "value": -1.1311995916081656,
+      "rtol": 1e-06
+    },
+    "r5_m_full_0.10_feed_lo": {
+      "kind": "value",
+      "value": -1.1199521582451322,
+      "rtol": 1e-06
+    },
+    "r5_m_full_0.10_feed_hi": {
+      "kind": "value",
+      "value": -1.0809988988790777,
+      "rtol": 1e-06
+    },
+    "r5_m_full_0.15_feed_lo": {
+      "kind": "value",
+      "value": -1.0947490210702775,
+      "rtol": 1e-06
+    },
+    "r5_m_full_0.15_feed_hi": {
+      "kind": "value",
+      "value": -1.0503619454522672,
       "rtol": 1e-06
     }
   },
@@ -808,6 +1027,72 @@
       "printed C4 1.83e9 -> 1.38e9",
       "printed v6_a_cm3 1.88e-5 -> 2.88e-5"
     ],
+    "r4_fig1b_icpt_t_kernel": [
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1b_icpt_t_x60": [
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1b_S": [
+      "printed fig1_CII 0.106 -> 0.116",
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1a_brk_peak_v": [
+      "theta 10 min read as 600 s (reading A)",
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1a_brk_peak_height": [
+      "theta 10 min read as 600 s (reading A)",
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1a_coal_peak_v": [
+      "counts per cm3 (C3 / V_T)",
+      "eq. 25 exponent 2 for 4",
+      "no (1 + phi) damping",
+      "theta 10 min read as 600 s (reading A)",
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1a_coal_peak_height": [
+      "counts per cm3 (C3 / V_T)",
+      "eq. 25 exponent 2 for 4",
+      "no (1 + phi) damping",
+      "theta 10 min read as 600 s (reading A)",
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1a_brk_peak_v_readA": [
+      "theta 10 min read as 600 s (reading A)",
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1a_brk_peak_height_readA": [
+      "theta 10 min read as 600 s (reading A)",
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1a_coal_peak_v_readA": [
+      "counts per cm3 (C3 / V_T)",
+      "eq. 25 exponent 2 for 4",
+      "no (1 + phi) damping",
+      "theta 10 min read as 600 s (reading A)",
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1a_coal_peak_height_readA": [
+      "counts per cm3 (C3 / V_T)",
+      "eq. 25 exponent 2 for 4",
+      "no (1 + phi) damping",
+      "theta 10 min read as 600 s (reading A)",
+      "Fig. 1b g(v) reads 3 % high"
+    ],
+    "r4_fig1a_brk_peak_v_read": [
+      "Fig. 1a peak positions read 3 % larger"
+    ],
+    "r4_fig1a_brk_peak_height_read": [
+      "Fig. 1a peak heights read 3 % high"
+    ],
+    "r4_fig1a_coal_peak_v_read": [
+      "Fig. 1a peak positions read 3 % larger"
+    ],
+    "r4_fig1a_coal_peak_height_read": [
+      "Fig. 1a peak heights read 3 % high"
+    ],
     "r3_n_roots": [
       "printed fig2_d32_calc_mm 0.250 -> 2.50"
     ],
@@ -817,7 +1102,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -828,13 +1113,16 @@
       "printed C2 0.08 -> 0.09",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
+    "r3_d32_target_mm": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
     "r3_omega_v": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -851,7 +1139,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -869,25 +1157,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
-      "C3 = 0",
-      "production grid q = 4",
-      "feed mean diameter 0.1 mm",
-      "smallest pivot tenfold larger",
-      "6 % efficiency read as 8 %",
-      "grid ends at 0.34 mm (11 doublings)",
-      "production grid q = 2",
-      "printed fig2_d32_calc_mm 0.250 -> 0.260",
-      "printed fig2_omega_v_calc 1.026 -> 1.062"
-    ],
-    "r3_omega_v_ratio_if_per_min": [
-      "counts per cm3 (C3 / V_T)",
-      "omega_v read in 1/min",
-      "eq. 25 exponent 2 for 4",
-      "beta with the printed 2.4",
-      "nearest-pivot coalescence products",
-      "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -904,7 +1174,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -920,7 +1190,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -937,7 +1207,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -955,7 +1225,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -967,18 +1237,7 @@
       "printed fig2_omega_v_calc 1.026 -> 1.062"
     ],
     "r3_printed_in_band": [
-      "counts per cm3 (C3 / V_T)",
-      "omega_v read in 1/min",
-      "eq. 25 exponent 2 for 4",
-      "beta with the printed 2.4",
-      "nearest-pivot coalescence products",
-      "no (1 + phi) damping",
-      "theta = 10 s",
-      "C3 = 0",
-      "feed mean diameter 0.1 mm",
-      "6 % efficiency read as 8 %",
-      "grid ends at 0.34 mm (11 doublings)",
-      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+      "theta 10 min read as 600 s (reading A)"
     ],
     "r3_d32_brk_mm": [
       "counts per cm3 (C3 / V_T)",
@@ -986,7 +1245,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -1002,7 +1261,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -1020,7 +1279,7 @@
       "eq. 25 exponent 2 for 4",
       "beta with the printed 2.4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "smallest pivot tenfold larger",
@@ -1036,7 +1295,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "smallest pivot tenfold larger",
@@ -1045,13 +1304,14 @@
       "production grid q = 2",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
-    "r3_pv_ratio_if_per_min": [
+    "r3_pv_omega_v_ratio": [
       "counts per cm3 (C3 / V_T)",
+      "omega_v read in 1/min",
       "eq. 25 exponent 2 for 4",
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "smallest pivot tenfold larger",
@@ -1062,8 +1322,20 @@
       "printed fig2_omega_v_calc 1.026 -> 1.062"
     ],
     "r3_feed_max_change": [
-      "theta = 10 s",
-      "feed mean diameter 0.1 mm"
+      "counts per cm3 (C3 / V_T)",
+      "eq. 25 exponent 2 for 4",
+      "beta with the printed 2.4",
+      "nearest-pivot coalescence products",
+      "no (1 + phi) damping",
+      "theta 10 min read as 600 s (reading A)",
+      "C3 = 0",
+      "production grid q = 4",
+      "feed mean diameter 0.1 mm",
+      "smallest pivot tenfold larger",
+      "6 % efficiency read as 8 %",
+      "grid ends at 0.34 mm (11 doublings)",
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r3_domain_max_change": [
       "grid ends at 0.34 mm (11 doublings)"
@@ -1072,7 +1344,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "6 % efficiency read as 8 %",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
@@ -1081,7 +1353,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "6 % efficiency read as 8 %",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
@@ -1090,7 +1362,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "6 % efficiency read as 8 %",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
@@ -1099,7 +1371,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "6 % efficiency read as 8 %",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
@@ -1108,7 +1380,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "6 % efficiency read as 8 %",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
@@ -1117,7 +1389,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "6 % efficiency read as 8 %",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
@@ -1126,7 +1398,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "6 % efficiency read as 8 %",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
@@ -1135,7 +1407,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "6 % efficiency read as 8 %",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
@@ -1144,7 +1416,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "6 % efficiency read as 8 %",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
@@ -1159,7 +1431,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "6 % efficiency read as 8 %",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
@@ -1168,7 +1440,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
@@ -1176,7 +1448,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
@@ -1184,7 +1456,7 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
@@ -1202,36 +1474,41 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_m_brk_0.05": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
-      "production grid q = 2"
+      "production grid q = 4",
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_shift_res_0.05": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_shift_coal_0.05": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_data_m_0.05": [
       "Fig. 3 symbols at 310 rpm 3 % high",
@@ -1252,36 +1529,41 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_m_brk_0.10": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
-      "production grid q = 2"
+      "production grid q = 4",
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_shift_res_0.10": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_shift_coal_0.10": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_data_m_0.10": [
       "Fig. 3 symbols at 310 rpm 3 % high"
@@ -1299,36 +1581,41 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_m_brk_0.15": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
-      "production grid q = 2"
+      "production grid q = 4",
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_shift_res_0.15": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_shift_coal_0.15": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_data_m_0.15": [
       "Fig. 3 symbols at 310 rpm 3 % high"
@@ -1343,6 +1630,7 @@
       "Fig. 3 line reads above 280 rpm 2 % high"
     ],
     "r5_slope_grid_err": [
+      "production grid q = 4",
       "production grid q = 2"
     ],
     "r5_n_data_excl": [
@@ -1364,18 +1652,20 @@
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_holdup_brk": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
-      "production grid q = 2"
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
     "r5_holdup_data": [
       "Fig. 3 phi 0.15 symbols 1 % high"
@@ -1384,27 +1674,47 @@
       "Fig. 3 phi 0.15 line reads 2 % high"
     ],
     "r4_fig3_n_inside": [
+      "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
-      "Fig. 3 line reads above 280 rpm 2 % high"
+      "theta 10 min read as 600 s (reading A)",
+      "C3 = 0",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260",
+      "Fig. 3 line reads above 280 rpm 2 % high",
+      "Fig. 3 line reads 2 % high"
     ],
     "r4_fig3_max_dev_mm": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260",
       "Fig. 3 line reads above 280 rpm 2 % high",
-      "Fig. 3 phi 0.15 line reads 2 % high"
+      "Fig. 3 phi 0.15 line reads 2 % high",
+      "Fig. 3 line reads 2 % high"
     ],
-    "r4_fig4_n_inside": [
+    "r4_fig3_line_at_fig2_mm": [
+      "Fig. 3 line reads above 280 rpm 2 % high",
+      "Fig. 3 line reads 2 % high"
+    ],
+    "r4_fig3_line_minus_target_read_errors": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260",
+      "Fig. 3 line reads above 280 rpm 2 % high",
+      "Fig. 3 line reads 2 % high"
+    ],
+    "r4_fig4_min_rel_dev": [
       "counts per cm3 (C3 / V_T)",
       "omega_v read in 1/min",
       "eq. 25 exponent 2 for 4",
+      "no (1 + phi) damping",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
+      "production grid q = 4",
+      "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260",
       "Fig. 4 line reads 3 % high"
     ],
     "r4_fig4_max_rel_dev": [
@@ -1412,10 +1722,11 @@
       "omega_v read in 1/min",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260",
       "Fig. 4 line reads 3 % high"
     ],
     "r4_fig4_mean_ratio": [
@@ -1423,10 +1734,11 @@
       "omega_v read in 1/min",
       "eq. 25 exponent 2 for 4",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "production grid q = 2",
+      "printed fig2_d32_calc_mm 0.250 -> 0.260",
       "Fig. 4 line reads 3 % high"
     ],
     "v1_breakage_column_volume": [
@@ -1442,7 +1754,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -1454,7 +1766,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -1473,36 +1785,29 @@
       "V2 C3 -> 0 at C3 x 0.01 only"
     ],
     "v2_const_kernel_gap": [
-      "nearest-pivot coalescence products",
-      "theta = 10 s",
-      "production grid q = 4",
-      "smallest pivot tenfold larger"
+      "theta 10 min read as 600 s (reading A)"
     ],
     "v2_const_kernel_excluded": [
-      "nearest-pivot coalescence products",
-      "theta = 10 s",
-      "production grid q = 4",
-      "smallest pivot tenfold larger"
+      "theta 10 min read as 600 s (reading A)"
     ],
     "v4_bdf_max_gap": [
       "BDF march to 0.01 residence times"
     ],
     "v4_march_sweeps": [
       "counts per cm3 (C3 / V_T)",
-      "theta = 10 s",
-      "C3 = 0"
-    ],
-    "v4_march_gap": [
-      "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
-      "production grid q = 4",
       "feed mean diameter 0.1 mm",
-      "smallest pivot tenfold larger"
+      "marching iteration stopped at 1e-4 per sweep"
+    ],
+    "v4_march_gap": [
+      "theta 10 min read as 600 s (reading A)",
+      "feed mean diameter 0.1 mm",
+      "marching iteration stopped at 1e-4 per sweep"
     ],
     "v4_march_inc": [
       "marching stop rule 0.01 per increment"
@@ -1510,14 +1815,11 @@
     "v4_march_stop_sweeps": [
       "counts per cm3 (C3 / V_T)",
       "eq. 25 exponent 2 for 4",
-      "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
-      "production grid q = 4",
       "feed mean diameter 0.1 mm",
-      "smallest pivot tenfold larger",
       "marching stop rule 0.01 per increment"
     ],
     "v4_march_stop_gap": [
@@ -1526,7 +1828,7 @@
       "beta with the printed 2.4",
       "nearest-pivot coalescence products",
       "no (1 + phi) damping",
-      "theta = 10 s",
+      "theta 10 min read as 600 s (reading A)",
       "C3 = 0",
       "production grid q = 4",
       "feed mean diameter 0.1 mm",
@@ -1538,6 +1840,7 @@
       "V3 ladder with C1 off by 50/q^3 %"
     ],
     "v3_d32_order_max": [
+      "nearest-pivot coalescence products",
       "V3 ladder with C1 off by 50/q^3 %"
     ],
     "v3_d32_ext": [
@@ -1561,6 +1864,7 @@
       "V3 ladder with C1 off by 50/q^3 %"
     ],
     "v3_omega_n_order_max": [
+      "nearest-pivot coalescence products",
       "V3 ladder with C1 off by 50/q^3 %"
     ],
     "v3_omega_n_ext": [
@@ -1569,6 +1873,23 @@
     ],
     "v3_finest_over_roundoff": [
       "V3 companion solved with C3 1e-6 relative high"
+    ],
+    "v3_S_order_min": [
+      "nearest-pivot coalescence products",
+      "V3 ladder with C1 off by 50/q^3 %"
+    ],
+    "v3_S_order_max": [
+      "nearest-pivot coalescence products",
+      "V3 ladder with C1 off by 50/q^3 %"
+    ],
+    "v3_S_ext": [
+      "nearest-pivot coalescence products",
+      "C3 = 0"
+    ],
+    "v3_S_grid_shift": [
+      "nearest-pivot coalescence products",
+      "C3 = 0",
+      "V3 ladder with C1 off by 50/q^3 %"
     ],
     "r5_mloc_min": [
       "C3 = 0"
@@ -1579,22 +1900,88 @@
     "r5_n_roots_m_65": [
       "C3 = 0"
     ],
-    "v3_S_order_min": [
-      "V3 ladder with C1 off by 50/q^3 %"
+    "r3_S_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
-    "v3_S_order_max": [
-      "V3 ladder with C1 off by 50/q^3 %"
+    "r3_omega_v_ratio_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
-    "v3_S_ext": [
-      "C3 = 0"
+    "r3_omega_v_band_lo_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ],
-    "v3_S_grid_shift": [
-      "C3 = 0",
-      "V3 ladder with C1 off by 50/q^3 %"
+    "r3_omega_v_band_hi_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r2_y_min_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r2_y_max_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r2_slope_0.05_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r2_slope_0.10_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r2_slope_0.15_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r4_fig3_max_dev_mm_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260",
+      "Fig. 3 line reads 2 % high"
+    ],
+    "r4_fig3_n_inside_readA": [
+      "Fig. 3 line reads 2 % high"
+    ],
+    "r4_fig2_frac_above_04_model_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_m_full_0.05_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_m_full_0.10_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_m_full_0.15_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_shift_coal_0.05_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_shift_coal_0.10_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_shift_coal_0.15_readA": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r3_omega_v_ratio_feed_lo": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r3_omega_v_ratio_feed_hi": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_m_full_0.05_feed_lo": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_m_full_0.05_feed_hi": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_m_full_0.10_feed_lo": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_m_full_0.10_feed_hi": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_m_full_0.15_feed_lo": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
+    ],
+    "r5_m_full_0.15_feed_hi": [
+      "printed fig2_d32_calc_mm 0.250 -> 0.260"
     ]
   },
   "rows": {
-    "defined": 46,
-    "recorded": 46
+    "defined": 51,
+    "recorded": 51
   }
 }
