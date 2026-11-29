@@ -3942,7 +3942,8 @@ models:
       equations give 3.21 <!-- claim: R3_S37_over_Smeas_top_548 -->,
       3.06 <!-- claim: R3_S37_over_Smeas_top_573 --> and
       2.56 <!-- claim: R3_S37_over_Smeas_top_598 --> times the measured
-      selectivity, and the data show no constant maximum.
+      selectivity, and the data up to the highest H2S printed do not show the
+      approach to a constant maximum.
     section: C
     status: planned
     tier: T1

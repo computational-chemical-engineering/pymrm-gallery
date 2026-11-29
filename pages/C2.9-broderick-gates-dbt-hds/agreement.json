@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "default",
+    "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
@@ -309,7 +309,7 @@
     },
     "R1_weighted_chi2_per_dof_eq3_573": {
       "kind": "value",
-      "value": 66.46373564083123,
+      "value": 255.3270868378174,
       "rtol": 0.001
     },
     "R2_Ekprime3_Jkmol": {
@@ -392,6 +392,16 @@
       "value": 0.05685474499636727,
       "rtol": 0.0001
     },
+    "R3_local_logslope_sigma10_548": {
+      "kind": "value",
+      "value": 0.200129062317633,
+      "rtol": 0.0001
+    },
+    "R3_logslope_meas_sigmas10_from_0_548": {
+      "kind": "value",
+      "value": 2.8200802608679565,
+      "rtol": 0.0001
+    },
     "R3_local_logslope_S37_548": {
       "kind": "value",
       "value": 1.5369684426516308,
@@ -437,6 +447,16 @@
       "value": 0.05228022699503107,
       "rtol": 0.0001
     },
+    "R3_local_logslope_sigma10_573": {
+      "kind": "value",
+      "value": 0.19861476774916453,
+      "rtol": 0.0001
+    },
+    "R3_logslope_meas_sigmas10_from_0_573": {
+      "kind": "value",
+      "value": 2.0946276209505217,
+      "rtol": 0.0001
+    },
     "R3_local_logslope_S37_573": {
       "kind": "value",
       "value": 1.501746631073509,
@@ -480,6 +500,16 @@
     "R3_local_logslope_sigma_598": {
       "kind": "value",
       "value": 0.056919565574895956,
+      "rtol": 0.0001
+    },
+    "R3_local_logslope_sigma10_598": {
+      "kind": "value",
+      "value": 0.20034687339020993,
+      "rtol": 0.0001
+    },
+    "R3_logslope_meas_sigmas10_from_0_598": {
+      "kind": "value",
+      "value": 1.8430398281684355,
       "rtol": 0.0001
     },
     "R3_local_logslope_S37_598": {
@@ -1092,7 +1122,7 @@
     ],
     "R1_weighted_chi2_per_dof_eq3_573": [
       "eq 3 adsorption group to the power 1",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
     ],
     "R2_Ekprime3_Jkmol": [
       "slopes to energies with R in J/(mol K)"
@@ -1155,7 +1185,14 @@
       "S as in the abstract, r_HDS/r_HYD"
     ],
     "R3_local_logslope_sigma_548": [
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
+    ],
+    "R3_local_logslope_sigma10_548": [
+      "the paper's +-10 % per rate read as one standard deviation"
+    ],
+    "R3_logslope_meas_sigmas10_from_0_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "the paper's +-10 % per rate read as one standard deviation"
     ],
     "R3_local_logslope_S37_548": [
       "S as in the abstract, r_HDS/r_HYD",
@@ -1163,7 +1200,7 @@
     ],
     "R3_logslope_meas_sigmas_from_0_548": [
       "S as in the abstract, r_HDS/r_HYD",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
     ],
     "R3_share_of_ssr_top2_eq3_548": [
       "eq 3 adsorption group to the power 1"
@@ -1191,7 +1228,15 @@
     ],
     "R3_local_logslope_sigma_573": [
       "Table 3 row 17 r_HYD 40.8 read as 48.0",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
+    ],
+    "R3_local_logslope_sigma10_573": [
+      "the paper's +-10 % per rate read as one standard deviation"
+    ],
+    "R3_logslope_meas_sigmas10_from_0_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0",
+      "the paper's +-10 % per rate read as one standard deviation"
     ],
     "R3_local_logslope_S37_573": [
       "S as in the abstract, r_HDS/r_HYD",
@@ -1200,7 +1245,7 @@
     "R3_logslope_meas_sigmas_from_0_573": [
       "S as in the abstract, r_HDS/r_HYD",
       "Table 3 row 17 r_HYD 40.8 read as 48.0",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
     ],
     "R3_share_of_ssr_top2_eq3_573": [
       "eq 3 adsorption group to the power 1"
@@ -1223,7 +1268,14 @@
       "S as in the abstract, r_HDS/r_HYD"
     ],
     "R3_local_logslope_sigma_598": [
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
+    ],
+    "R3_local_logslope_sigma10_598": [
+      "the paper's +-10 % per rate read as one standard deviation"
+    ],
+    "R3_logslope_meas_sigmas10_from_0_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "the paper's +-10 % per rate read as one standard deviation"
     ],
     "R3_local_logslope_S37_598": [
       "S as in the abstract, r_HDS/r_HYD",
@@ -1231,7 +1283,7 @@
     ],
     "R3_logslope_meas_sigmas_from_0_598": [
       "S as in the abstract, r_HDS/r_HYD",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
     ],
     "R3_share_of_ssr_top2_eq3_598": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
@@ -1240,11 +1292,11 @@
     "R3_count_outside_band_S37_of50": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
       "eq 3 adsorption group to the power 1",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
     ],
     "R3_count_outside_band_S57_of50": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
     ],
     "R3_count_outside_10pct_S37": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
@@ -1302,12 +1354,12 @@
     "R4_S37_ratio_gap_sigmas": [
       "S as in the abstract, r_HDS/r_HYD",
       "eq 3 adsorption group to the power 1",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
     ],
     "R4_Ssummary_ratio_gap_sigmas": [
       "S as in the abstract, r_HDS/r_HYD",
       "Summary E of k' at its upper half-unit",
-      "printed rate bounds read as standard deviations",
+      "printed rate bounds read as one standard deviation",
       "Summary q of K_H2 read without its minus sign",
       "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
       "Summary A of K_H2S 7.0e-1 read as 7.0"
@@ -1366,15 +1418,15 @@
     ],
     "R5_X_bias_eq_band_548": [
       "eq 3 adsorption group to the power 1",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
     ],
     "R5_X_bias_eq_band_573": [
       "eq 3 adsorption group to the power 1",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
     ],
     "R5_X_bias_eq_band_598": [
       "eq 3 adsorption group to the power 1",
-      "printed rate bounds read as standard deviations"
+      "printed rate bounds read as one standard deviation"
     ],
     "R6_fig10_corner_S_cd0p032": [
       "S as in the abstract, r_HDS/r_HYD",
@@ -1522,14 +1574,14 @@
       "Table 1 T coefficient read as 4.4e3",
       "Figure 10 at C_DBT 0.0032",
       "Table 3 row 17 r_HYD 40.8 read as 48.0",
-      "printed rate bounds read as standard deviations",
+      "printed rate bounds read as one standard deviation",
       "Summary q of K_H2 read without its minus sign",
       "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
       "Summary A of K_H2S 7.0e-1 read as 7.0"
     ]
   },
   "rows": {
-    "defined": 26,
-    "recorded": 26
+    "defined": 27,
+    "recorded": 27
   }
 }

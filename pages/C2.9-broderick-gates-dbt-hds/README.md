@@ -10,7 +10,8 @@ selectivity S = r_HYD/r_HDS is strongly affected by temperature and H2S and "app
 constant maximum value" at high H2S (p. 670). This page rebuilds the chain from the printed
 data to the conclusion, without digitising anything:
 
-- the regression is intact: over all fits the printed constants give the printed phi_min to a
+- the regression is intact: over all fits, once Table 4 rows 9 and 10 are read as below and
+  eq 10's "1 x" is read "1 +", the printed constants give the printed phi_min to a
   largest relative departure of 0.0253 <!-- claim: R1_max_abs_ratio_minus_1_all30 -->, inside
   the rounding band of the printed data, once the C_DBT of Table 4 rows 9 and 10 is read with
   one more leading zero (as printed, eq 3 at 598 K gives 13.4 <!-- claim: R1_break_asprinted_eq3_598 --> times
@@ -27,15 +28,20 @@ data to the conclusion, without digitising anything:
   3.21 <!-- claim: R3_S37_over_Smeas_top_548 -->,
   3.06 <!-- claim: R3_S37_over_Smeas_top_573 --> and
   2.56 <!-- claim: R3_S37_over_Smeas_top_598 --> times the measured S, outside the band of the printed rate bounds at
-  35 <!-- claim: R3_count_outside_band_S37_of50 --> of 50 <!-- claim: R3_n_rows --> rows;
-- the data show no constant maximum (local log slope
+  35 <!-- claim: R3_count_outside_band_S37_of50 --> of 50 <!-- claim: R3_n_rows --> rows
+  (13 <!-- claim: R3_count_outside_10pct_S37 --> of 50 against the paper's own reproducibility per rate);
+- S still rises between the two highest-H2S rows (local log slope
   0.416 <!-- claim: R3_local_logslope_meas_573 --> at 573 K, standard deviation
-  0.052 <!-- claim: R3_local_logslope_sigma_573 -->), and no printed pair of forms can have one;
+  0.052 <!-- claim: R3_local_logslope_sigma_573 --> from the printed rate bounds,
+  0.199 <!-- claim: R3_local_logslope_sigma10_573 --> from the paper's reproducibility per rate): the data up
+  to the highest H2S printed do not show the approach to a constant maximum, nor exclude one
+  beyond the data, and no printed pair of forms can have one;
 - the differential method (plug flow to the paper's "normally <=14%" conversion, the pymrm part) biases S at the
   low-H2S rows by up to 0.250 <!-- claim: R5_low_S_bias_max --> and leaves a misfit factor of
   2.58 <!-- claim: R5_top_S37_over_Sinlet_min --> (the smallest over tables and cases) at the
   highest H2S;
-- Figure 10 lies outside the data in every coordinate; its label "63.4" needs C_DBT =
+- Figure 10 is drawn at an H2 concentration the data never reach and extends beyond them in
+  temperature and H2S; its corner lies outside the data in every coordinate; its label "63.4" needs C_DBT =
   0.00184 <!-- claim: R6_fig10_cd_for_63p4 -->, and the Summary's printed digits alone allow
   28.1 <!-- claim: R6_fig10_corner_round_min --> to
   108.7 <!-- claim: R6_fig10_corner_round_max --> at its corner.
