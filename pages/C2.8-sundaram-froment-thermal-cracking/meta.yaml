@@ -51,19 +51,23 @@ validation:
 
 adds: >
   The table arithmetic needs no solver. pymrm provides the isothermal plug
-  flow in the equivalent reactor volume and the roots; with it the page shows
-  that the cumulative share of the main ethane reaction stays above the
-  paper's "more than 90%" over the stated range of conditions (at least 0.922 <!-- claim: R4_corners_S1_end_min -->),
-  and that the superposition's choice between two single-feed constants of
-  C3H6 = C2H2 + CH4, 97.4 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 -->
-  times apart, decides the propylene yield of the 50/50 ethane-propane feed.
+  flow in the equivalent reactor volume at the page condition and the roots;
+  the sweep over the corners of the stated conditions integrates with scipy.
+  The cumulative share of the main ethane reaction falls through the paper's
+  "roughly 90% of the total ethane conversion" only at conversions from
+  0.633 <!-- claim: R4_corners_X_cross_min --> up, and the choice between two
+  constants of C3H6 = C2H2 + CH4, 97.4 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 -->
+  times apart, the propane one "estimated by trial and error" (part I p. 605),
+  decides the propylene yield of the 50/50 ethane-propane feed.
 
 agreement: >
   21 <!-- claim: R1_n_within_z95_count --> of 22 <!-- claim: R1_n_comparisons -->
-  printed estimate-line pairs lie within 1.96 <!-- claim: R2_z95_two_sided --> standard errors; 9 <!-- claim: R3_partI_T7_identical -->
+  printed estimate-line pairs lie within 1.96 <!-- claim: R2_z95_two_sided --> standard errors, 6 <!-- claim: R1_n_two_point_pairs --> of them by
+  construction (two-point lines), so 15 <!-- claim: R1_n_within_z95_testable_count -->
+  of 16 <!-- claim: R1_n_testable --> testable pairs; 9 <!-- claim: R3_partI_T7_identical -->
   of 10 <!-- claim: R3_partI_T7_rows --> rows of part I Table 7 and
   17 <!-- claim: R3_partII_T6_identical --> of 23 <!-- claim: R3_partII_T6_rows -->
-  rows of part II Table 6 are identical to their cited sources. Nothing is
+  rows of part II Table 6 are identical in A and E to their cited sources. Nothing is
   fitted and no measured yield is compared: the mixture runs are not printed.
 
 caveats: >

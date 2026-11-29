@@ -3889,7 +3889,8 @@ models:
       10 <!-- claim: R3_partI_T7_rows --> rows of part I Table 7 and
       17 <!-- claim: R3_partII_T6_identical --> of 23 <!-- claim: R3_partII_T6_rows -->
       rows of part II Table 6 equal their cited single-feed entries, and the
-      ethane and propane fits of C3H6 = C2H2 + CH4 differ by a factor
+      ethane regression and the propane value "estimated by trial and error"
+      (part I p. 605) of C3H6 = C2H2 + CH4 differ by a factor
       97.4 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 --> at 800 C.
     page: pages/C2.8-sundaram-froment-thermal-cracking/
     related: [C2.1, C2.10, C2.13]

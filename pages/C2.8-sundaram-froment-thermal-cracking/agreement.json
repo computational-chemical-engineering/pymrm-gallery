@@ -153,6 +153,25 @@
       "margin": 0.25980911608308066,
       "min_margin": 0.05
     },
+    "R1_n_two_point_pairs": {
+      "kind": "exact",
+      "value": 6
+    },
+    "R1_n_testable": {
+      "kind": "exact",
+      "value": 16
+    },
+    "R1_n_within_z95_testable_count": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.25980911608308066,
+      "min_margin": 0.05
+    },
+    "R1_expected_misses": {
+      "kind": "value",
+      "value": 0.8,
+      "rtol": 1e-09
+    },
     "R1_eth_k1_E2pt_kcal": {
       "kind": "value",
       "value": 66.95395542689555,
@@ -461,6 +480,45 @@
       "margin": 0.08161577753562285,
       "min_margin": 0.05
     },
+    "R2_pro_m1_n_t": {
+      "kind": "exact",
+      "value": 5,
+      "structural": true,
+      "note": "number of printed t values"
+    },
+    "R2_pro_m1_n_t_beyond_one_sided_count": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.09422492401215807,
+      "min_margin": 0.02
+    },
+    "R2_z95_one_sided": {
+      "kind": "value",
+      "value": 1.645,
+      "rtol": 1e-09
+    },
+    "R2_ibu_dof_model_I": {
+      "kind": "exact",
+      "value": 102,
+      "structural": true,
+      "note": "degrees of freedom printed in part II p. 611"
+    },
+    "R2_ibu_dof_model_II": {
+      "kind": "exact",
+      "value": 103,
+      "structural": true,
+      "note": "degrees of freedom printed in part II p. 611"
+    },
+    "R3_C3H6_pro_below_eth_SE_800": {
+      "kind": "value",
+      "value": 8.1160761896253,
+      "rtol": 1e-09
+    },
+    "R3_C3H6_pro_below_eth_SE_825": {
+      "kind": "value",
+      "value": 6.119338499181183,
+      "rtol": 1e-09
+    },
     "R3_C3H6_C2H2_ethane_over_propane_k_800": {
       "kind": "value",
       "value": 97.43885508411391,
@@ -748,6 +806,38 @@
       "kind": "exact",
       "value": 0
     },
+    "R4_corners_n_corners": {
+      "kind": "exact",
+      "value": 12,
+      "structural": true,
+      "note": "2 pressures, 3 temperatures, 2 dilutions of the stated runs"
+    },
+    "R4_corners_cap_fraction": {
+      "kind": "exact",
+      "value": 0.95,
+      "structural": true,
+      "note": "window cap, a choice of the sweep"
+    },
+    "R4_share_level": {
+      "kind": "exact",
+      "value": 0.9,
+      "structural": true,
+      "note": "the paper's level"
+    },
+    "R4_corners_n_crossings_uncapped": {
+      "kind": "exact",
+      "value": 12
+    },
+    "R4_corners_X_cross_min": {
+      "kind": "value",
+      "value": 0.6325365648528143,
+      "rtol": 1e-06
+    },
+    "R4_corners_X_cross_max": {
+      "kind": "value",
+      "value": 0.8658906017976497,
+      "rtol": 1e-06
+    },
     "R4_S1_minus_level": {
       "kind": "value",
       "value": 0.028788865882218073,
@@ -967,6 +1057,25 @@
     "R1_n_within_z95_count": [
       "part I Table 3 k8 read with 10^11",
       "standard error taken as 2k/t"
+    ],
+    "R1_n_two_point_pairs": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_n_testable": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_n_within_z95_testable_count": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "standard error taken as 2k/t"
+    ],
+    "R1_expected_misses": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "band 1.645 (one-sided 95 %) for 1.96"
     ],
     "R1_eth_k1_E2pt_kcal": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
@@ -1199,6 +1308,26 @@
     ],
     "R2_pro_m1_n_t_beyond_z_count": [
       "band 1.645 (one-sided 95 %) for 1.96"
+    ],
+    "R2_pro_m1_n_t": [],
+    "R2_pro_m1_n_t_beyond_one_sided_count": [
+      "standard error taken as 2k/t",
+      "one-sided band taken as 1.96"
+    ],
+    "R2_z95_one_sided": [
+      "one-sided band taken as 1.96"
+    ],
+    "R2_ibu_dof_model_I": [],
+    "R2_ibu_dof_model_II": [],
+    "R3_C3H6_pro_below_eth_SE_800": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R3_C3H6_pro_below_eth_SE_825": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
     ],
     "R3_C3H6_C2H2_ethane_over_propane_k_800": [
       "R = 1.987e-3 kcal/(mol K) everywhere",
@@ -1517,6 +1646,20 @@
     "R4_corners_n_crossings": [
       "share read locally (outlet r1 over ethane consumption)"
     ],
+    "R4_corners_n_corners": [],
+    "R4_corners_cap_fraction": [],
+    "R4_share_level": [],
+    "R4_corners_n_crossings_uncapped": [
+      "corner sweep stopped at 0.95 X_eq"
+    ],
+    "R4_corners_X_cross_min": [
+      "T = t + 273 K everywhere",
+      "share read locally (outlet r1 over ethane consumption)"
+    ],
+    "R4_corners_X_cross_max": [
+      "T = t + 273 K everywhere",
+      "share read locally (outlet r1 over ethane consumption)"
+    ],
     "V4_pymrm_vs_radau_max_rel": [
       "plug-flow values from 4000 cells, not extrapolated"
     ],
@@ -1525,7 +1668,7 @@
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 26,
+    "recorded": 26
   }
 }
