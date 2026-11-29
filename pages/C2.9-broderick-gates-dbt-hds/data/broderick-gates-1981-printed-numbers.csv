@@ -1,0 +1,58 @@
+# Broderick and Gates, AIChE J. 27(4), 663-673 (1981). Printed numbers outside Tables 2-6, read from the page images at 300 dpi. Strings as printed; read with dtype=str.
+# journal page = PDF page + 662. quote = shortest printed context (short quotes only).
+name,value,unit,journal_page,pdf_page,source,quote
+T_range,548-598,K,663,1,Scope,"[548-598°K and 1.8 x 10^7 Pa]"
+P_total,1.8e7,Pa,664,2,Experimental,"maintained at (1.8 ± 0.1) x 10^7 Pa"
+C_DBT_range,0.008-0.13,kg mol/m3,664,2,Experimental,"dibenzothiophene concentrations were varied from 0.008 to 0.13"
+C_H2_range,0.076-0.30,kg mol/m3,664,2,Experimental,"corresponding to 0.076-0.30 kg mol of H2/m3"
+C_H2S_range,0.001-0.068,kg mol/m3,663,1,Scope,"H2S (0.001-0.068)"
+std_T,573,K,664,2,Experimental,"standard conditions of 573°K"
+std_C_H2,0.19,kg mol/m3,664,2,Experimental,"9.7 x 10^6 Pa H2 partial pressure (0.19 kg mol/m3)"
+std_C_DBT,0.032,kg mol/m3,664,2,Experimental,"0.032 kg mol of dibenzothiophene/m3"
+std_C_H2S,0.02,kg mol/m3,664,2,Experimental,"1.6 x 10^4 Pa H2S partial pressure (0.02 kg mol/m3)"
+X_DBT_max,0.14,-,665,3,Results,"conversion of dibenzothiophene was normally <=14%"
+reproducibility,5-10,%,666,4,Results,"reproducible with a precision of ±5-10%"
+carbon_gap,10-20,%,667,5,Results,"consistently about 10-20% less than the rate of dibenzothiophene disappearance"
+fig4_6_avg_C_DBT,0.032,kg mol/m3,667-668,5-6,Figures 5 and 6 captions,"average concentrations of dibenzothiophene"
+fig4_5_avg_C_H2S,0.021,kg mol/m3,667,5,Figures 4 and 5 captions,"0.021 kg mol/m3"
+fig4_6_avg_C_H2,0.19,kg mol/m3,667-668,5-6,Figures 4 and 6 captions,"0.19"
+E_kprime_eq3,1.26e8,J/kg mol,669,7,text,"(1.26 ± 0.62) x 10^8 J/kg mol"
+E_kprime_eq3_pm,0.62e8,J/kg mol,669,7,text,"± 0.62"
+mdH_DBT_eq3,1.9e7,J/kg mol,669,7,text,"(1.9 ± 4.2) x 10^7"
+mdH_DBT_eq3_pm,4.2e7,J/kg mol,669,7,text,
+mdH_H2S_eq3,2.2e7,J/kg mol,669,7,text,"(2.2 ± 2.6) x 10^7"
+mdH_H2S_eq3_pm,2.6e7,J/kg mol,669,7,text,
+mdH_H2_eq3,-3.5e7,J/kg mol,669,7,text,"-(3.5 ± 15) x 10^7 J/kg mol"
+mdH_H2_eq3_pm,15e7,J/kg mol,669,7,text,"the 90% confidence limits on the slope of the van't Hoff plot for K_H2 include positive values"
+E_kprime_eq7,1.2e8,J/kg mol,669,7,text,"(1.2 ± 0.34) x 10^8"
+E_kprime_eq7_pm,0.34e8,J/kg mol,669,7,text,
+mdH_DBT_eq7,5.9e6,J/kg mol,669,7,text,"(5.9 ± 39) x 10^6 J/kg mol"
+mdH_DBT_eq7_pm,39e6,J/kg mol,669,7,text,
+fig7_E_label,1.26e8,J/kg mole,669,7,Figure 7,"E_act = 1.26 x 10^8 joule/kg mole (30 kcal/g mole)"
+fig8_E_label,1.2e8,J/kg mole,670,8,Figure 8,"E_act = 1.2 x 10^8 joule/kg mole (28 kcal/g mole)"
+fig8_mdH_label,5.9e6,J/kg mole,670,8,Figure 8,"-dH_DBT = 5.9 x 10^6 joule/kg mole (1.4 kcal/g mole)"
+sumfit_k_change_HDS,7,%,670,8,text,"(by 7 and 33% for hydrogenolysis and hydrogenation, respectively)"
+sumfit_k_change_HYD,33,%,670,8,text,
+dE_espino,8.2e7,J/kg mol,670,8,text,"greater than that for hydrogenolysis (by 8.2 x 10^7 J/kg mol)"
+dE_this_work,1.1e7,J/kg mol,670-671,8-9,text,"less than that for hydrogenolysis (by 1.1 x 10^7 J/kg mol)"
+extrap_C_H2S,0.2,kg mol/m3,670,8,text,"insensitive to H2S concentrations >0.2 kg mol/m3"
+fig10_S_max,63.4,-,671,9,Figure 10,"axis label 63.4"
+fig10_C_H2S_ticks,0.003 0.0273 0.0515 0.0758 0.100,kg mole/m3,671,9,Figure 10,
+fig10_T_ticks,723 623 523,K,671,9,Figure 10,
+fig10_C_H2,0.70,kg mol/m3,671,9,Figure 10 caption,"The average H2 concentration was 0.70 kg mol/m3"
+sum_kprime3_A,7.87e5,kg mol/(kg of catalyst s),672,10,Summary,"k' = 7.87 x 10^5 exp(-1.26 x 10^8/RT)"
+sum_kprime3_E,1.26e8,J/kg mol,672,10,Summary,
+sum_KDBT3_A,1.8e-1,m3/kg mol,672,10,Summary,"K_DBT = 1.8 x 10^-1 exp(1.9 x 10^7/RT)"
+sum_KDBT3_q,1.9e7,J/kg mol,672,10,Summary,
+sum_KH2_A,4.0e3,m3/kg mol,672,10,Summary,"K_H2 = 4.0 x 10^3 exp(-3.5 x 10^7/RT)"
+sum_KH2_q,-3.5e7,J/kg mol,672,10,Summary,
+sum_KH2S_A,7.0e-1,m3/kg mol,672,10,Summary,"K_H2S = 7.0 x 10^-1 exp(2.2 x 10^7/RT)"
+sum_KH2S_q,2.2e7,J/kg mol,672,10,Summary,
+sum_kprimeKH2_7_A,4.22e4,kg mol/(kg of catalyst s) [as printed; see M3],672,10,Summary,"k'K_H2 = 4.22 x 10^4 exp(-1.16 x 10^8/RT)"
+sum_kprimeKH2_7_E,1.16e8,J/kg mol,672,10,Summary,
+sum_KDBT7_A,2.0,m3/kg mol,672,10,Summary,"K_DBT = 2.0 exp(6.0 x 10^6/RT)"
+sum_KDBT7_q,6.0e6,J/kg mol,672,10,Summary,
+table1_KX_548,5.76,-,665,3,Table 1,"5.76 ± 0.29"
+table1_KX_573,3.45,-,665,3,Table 1,"3.45 ± 0.33"
+table1_KX_598,2.05,-,665,3,Table 1,"2.05 ± 0.17"
+table1_mdG,-5.6e7 + T x 4.4e4,J/kg mol,665,3,Table 1,"-dG° = -5.6 x 10^7 + T(°K) x 4.4 x 10^4 J/kg mol"

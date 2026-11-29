@@ -1,0 +1,32 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions at the stated test conditions"
+status: complete
+
+source:
+  authors: ["Broderick, D. H.", "Gates, B. C."]
+  year: 1981
+  container: "AIChE Journal 27(4), 663-673 (Hydrogenolysis and hydrogenation of dibenzothiophene catalyzed by sulfided CoO-MoO3/gamma-Al2O3: the reaction kinetics)"
+  doi: "10.1002/aic.690270419"
+  access: >
+    Rates of Tables 2-4 and the fitted constants of Tables 5-6 and the Summary, as printed (two
+    misprinted Table 4 concentrations and the eq 10 operator corrected, see the plan's equations
+    file M1, M2), retyped by the second route independently of the page's CSVs. The values are not
+    read from any paper but computed by a second route.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits (rounding up to 5e-12 relative); each row's rtol (1e-11 or looser) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script c29_check_values.py (numpy and scipy: variable projection and Levenberg-Marquardt refits, solve_ivp Radau cross-checked with DOP853 for the plug-flow rows; no pymrm, no page code), 2026-11-29"
+  date: 2026-11-29
+  estimated_error: "floating point for the algebraic rows; refit rows agree with a full Levenberg-Marquardt fit to 2e-7 and carry rtols sized for that; plug-flow rows below 1e-9 relative"
+
+conditions: >
+  T0: 573 K, C_DBT 0.032, C_H2 0.19, C_H2S 0.021 kmol/m3 (Figure 4-6 caption averages). Data-set
+  rows use all rows of Tables 2-4 with M1 and M2 applied. Full definitions in the plan's equations
+  file.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as defined in the plan's equations file"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

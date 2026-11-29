@@ -1,0 +1,78 @@
+dataset_id: broderick-gates-1981-rates
+title: Measured rates of hydrogenolysis, hydrogenation and DBT disappearance, Tables 2 to 4
+status: complete
+source:
+  authors:
+  - Broderick, D. H.
+  - Gates, B. C.
+  year: 1981
+  container: 'AIChE Journal 27(4), 663-673 (Hydrogenolysis and hydrogenation of dibenzothiophene catalyzed by sulfided
+    CoO-MoO3/gamma-Al2O3: the reaction kinetics)'
+  doi: 10.1002/aic.690270419
+  access: institutional subscription, TU Eindhoven (lawful access)
+  licence: all rights reserved (facts extracted; no page image reproduced)
+provenance_tier:
+  tier: 2
+  note: Printed values.
+acquisition:
+  method: table
+  figure: Tables 2 (548 K) and 3 (573 K), journal page 666 (PDF page 4); Table 4 (598 K), journal page 667 (PDF
+    page 5)
+  tool: poppler pdftoppm 150 and 300 dpi page renders, read by eye
+  procedure: Read from the page images; each row names its table, journal page and PDF page (journal page = PDF
+    page + 662; the article starts in the lower half of PDF page 1). Kept as printed strings, misprints included
+    (read with dtype=str); the page applies its corrections in code.
+  operator: Claude Opus 5.5 (assisted; extracted by the planning agent from 150 and 300 dpi page renders, the OCR
+    text layer not used for any digit; spot-checked by the builder on the page image), reviewed by the gallery maintainers
+  date: '2026-11-29'
+  estimated_error: None beyond the printed rounding. Table 4 rows 9 and 10 print C_DBT 0.153 and 0.617 (kept; the
+    page reads 0.0153 and 0.0617, decided by phi_min).
+columns:
+- name: table
+  unit: '-'
+  description: table number
+- name: journal_page
+  unit: '-'
+  description: journal page
+- name: pdf_page
+  unit: '-'
+  description: PDF page
+- name: row
+  unit: '-'
+  description: row in the table, top to bottom
+- name: T_K
+  unit: K
+  description: temperature
+- name: C_DBT
+  unit: kg mol/m3
+  description: dibenzothiophene concentration, calculated for the reactor conditions
+- name: C_BP
+  unit: kg mol/m3
+  description: 'biphenyl concentration (empty: printed dash)'
+- name: C_H2
+  unit: kg mol/m3
+  description: H2 concentration
+- name: C_H2S
+  unit: kg mol/m3
+  description: H2S concentration
+- name: r_HDS_e9
+  unit: 1e-9 kg mol/(kg cat s)
+  description: hydrogenolysis rate
+- name: r_HDS_ci_e9
+  unit: 1e-9 kg mol/(kg cat s)
+  description: printed 95 % bound on the slope of the differential conversion plot
+- name: r_HYD_e9
+  unit: 1e-9 kg mol/(kg cat s)
+  description: hydrogenation rate
+- name: r_HYD_ci_e9
+  unit: 1e-9 kg mol/(kg cat s)
+  description: printed bound
+- name: r_DBT_e9
+  unit: 1e-9 kg mol/(kg cat s)
+  description: DBT disappearance rate
+- name: r_DBT_ci_e9
+  unit: 1e-9 kg mol/(kg cat s)
+  description: printed bound
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered
+  by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). The original page images are NOT reproduced.
