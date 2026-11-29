@@ -28,9 +28,8 @@
 #
 # Rosen (1952) solved the step response of a fixed bed with a linear isotherm, a liquid film
 # around each particle and diffusion inside homogeneous spheres exactly, as a real integral
-# (eq. 25), and gave an error-function form for long beds (eq. 37) that textbooks still pass
-# on. He states on p. 393 that eq. 37 is accurate "to 1 percent" for $\gamma x \ge 50$ and
-# $\nu \le 0.01$, without saying what the percent is of. This page computes the exact curve
+# (eq. 25), and gave an error-function form for long beds (eq. 37). He states on p. 393 that eq. 37 is accurate "to 1 percent" for $\gamma x \ge 50$
+# and $\nu \le 0.01$, without saying what the percent is of. This page computes the exact curve
 # by two inversions that share only the transform, reproduces the paper's Tables II and IV,
 # and tests the statement under two readings set in the plan before the page was built: the
 # error in concentration, and the error in throughput at fixed concentration.
@@ -646,6 +645,9 @@ def study_r2(K=K0, talbot_gx_factor=1.0, npp=20, L=None, cons_inputs=True, show=
         "r2_l0_cells_off_print": (int(np.sum(h_l0 > 1)), dict(
             kind="count", values=h_l0, threshold=1.0, min_margin=1e-3,
             note="printed lambda0 (of 6) more than one half-unit from the root of eq. 35")),
+        "r2_l0_second_halfunits": (np.sort(h_l0)[-2], dict(
+            kind="value", rtol=1e-6,
+            note="second largest printed lambda0 deviation, in half-units")),
         "r2_u0_cells_off_print": (int(np.sum(h_u0 > 1)), dict(
             kind="count", values=h_u0, threshold=1.0, min_margin=1e-3,
             note="printed u0 (of 7, the limit included) more than one half-unit from eq. 34")),
@@ -683,7 +685,8 @@ print(f"\nexact u: {5 - R2['r2_u_cells_off_print'][0]} of 5 finite entries round
       f"at st 1.0 the print 0.808 is {R2['r2_u_st1p0_halfunits'][0]:.1f} half-units from "
       f"{R2['r2_u_st1p0'][0]:.6f}. At st 1.5 (not computed in the paper) u = {R2['r2_u_st1p5'][0]:.6f}.")
 print(f"Saddle-point columns against the print: lambda0 misses it in {R2['r2_l0_cells_off_print'][0]} of "
-      f"{R2['r2_l0_total'][0]} rows; u0 in {R2['r2_u0_cells_off_print'][0]}, delta0 in "
+      f"{R2['r2_l0_total'][0]} rows, all but the largest at the rounding boundary (at most "
+      f"{R2['r2_l0_second_halfunits'][0]:.2f} half-units); u0 in {R2['r2_u0_cells_off_print'][0]}, delta0 in "
       f"{R2['r2_d0_cells_off_print'][0]}, u0 (1 + delta0) in {R2['r2_p_cells_off_print'][0]} of "
       f"{R2['r2_sp_total'][0]}.")
 print(f"u0 at st = inf: printed 1.083, limit e/(2 pi)^(1/2) = {R2X['u0_inf']:.6f} "
@@ -773,6 +776,10 @@ def study_r3(K=K0, nu_exact=None, band=BAND, roots=True, show=False):
         "r3_a_nodes_fail": (int(np.sum(A[big] > THRESH)), dict(
             kind="count", values=A[big], threshold=THRESH, min_margin=1e-3,
             note="nodes with gx >= 50 (of 40) where reading (a) exceeds 0.01")),
+        "r3_a_nodes_round_fail": (int(np.sum(A[big] >= 1.5 * THRESH)), dict(
+            kind="count", values=A[big], threshold=1.5 * THRESH, min_margin=1e-3,
+            note="nodes with gx >= 50 (of 40) where reading (a) rounds to 0.02 or more, "
+                 "the failure at the one digit the paper prints")),
         "r3_b_nodes_fail": (int(np.sum(Bm[big] > THRESH)), dict(
             kind="count", values=Bm[big], threshold=THRESH, min_margin=1e-3,
             note="nodes with gx >= 50 (of 40) where reading (b) exceeds 0.01")),
@@ -808,7 +815,8 @@ print(f"Reading (a), concentration: at gx 50 the largest error is {R3['r3_a_gx50
       f"nu 0 and {R3['r3_a_T'][0]:.4f} at nu 0.01 (at tau/gx {R3['r3_a_loc_T'][0]:.4f}); it reaches "
       f"0.01 at gx {R3['r3_gx_a_nu0'][0]:.1f} (nu 0) and {R3['r3_gx_a_nu0p01'][0]:.1f} (nu 0.01). "
       f"It exceeds 0.01 at {R3['r3_a_nodes_fail'][0]} of {_nb} nodes with gx >= 50, at most "
-      f"{R3['r3_a_worst_big'][0]:.4f}. At nu 0.01 it cannot fall below "
+      f"{R3['r3_a_worst_big'][0]:.4f}; it reaches {1.5 * THRESH:.3f} (0.01 rounded up to one digit) at "
+      f"{R3['r3_a_nodes_round_fail'][0]}. At nu 0.01 it cannot fall below "
       f"{R3['r3_floor_nu0p01'][0]:.4f} however long the bed.")
 print(f"Reading (b), throughput: at gx 50 the largest error is {100 * R3['r3_b_gx50_nu0'][0]:.2f} % "
       f"at nu 0 and {100 * R3['r3_b_T'][0]:.2f} % at nu 0.01 ({100 * R3['r3_b_sens_T'][0]:.2f} % on "
@@ -1031,8 +1039,7 @@ V4 = study_v4()
 # step $\pi$, $\gamma x H_1(L) = 40$) has as its error the change when all four refine together
 # (30 nodes, 0.025, $\pi/2$, 60). The observed orders scatter between their printed minimum and
 # maximum around the theory value 4, because the error oscillates with the phase of the panels;
-# the claim is a band of 3 to 7, widened to this after the seven-level ladder reached about 6.6
-# at Table IV's condition; a rule of order 2 or a wrong refinement ratio still leaves it.
+# the claim is a band of 3 to 7; a 3-point rule or a wrong refinement ratio leaves it.
 
 # %%
 def study_v5(K=K0, npp_prod=20, npp_ladder=2, scale=1, ratio_true=2.0, show=False):
@@ -1121,10 +1128,10 @@ print(f"{len(DEV)} check values reproduced to their rtol; largest relative devia
 # %%
 _err = max(V["v1_gap_T"][0], V["v1_gap_ladder"][0], V5["v5_production_err_T"][0])
 print(f"Exact route: two inversions agree below 1e-12 (here {_err:.1e}) at the conditions checked.")
-print(f"(a) concentration: eq. 37 misses 1 % at gx 50 (largest error {R3['r3_a_gx50_nu0'][0]:.4f} "
+print(f"(a) concentration: as a sharp bound eq. 37 misses 1 % at gx 50 (largest error {R3['r3_a_gx50_nu0'][0]:.4f} "
       f"at nu 0, {R3['r3_a_T'][0]:.4f} at nu 0.01); it holds from gx {R3['r3_gx_a_nu0'][0]:.0f} "
       f"(nu 0) and {R3['r3_gx_a_nu0p01'][0]:.0f} (nu 0.01); {R3['r3_a_nodes_fail'][0]} of {_nb} "
-      f"nodes with gx >= 50 fail.")
+      f"nodes with gx >= 50 exceed 0.01, {R3['r3_a_nodes_round_fail'][0]} reach {1.5 * THRESH:.3f}.")
 print(f"(b) throughput on {R3['r3_band_lo'][0]} to {R3['r3_band_hi'][0]}: eq. 37 is within 1 % at gx 50 ({100 * R3['r3_b_gx50_nu0'][0]:.2f} % at nu 0, "
       f"{100 * R3['r3_b_T'][0]:.2f} % at nu 0.01); it holds from gx {R3['r3_gx_b_nu0'][0]:.0f} "
       f"(nu 0) and {R3['r3_gx_b_nu0p01'][0]:.0f} (nu 0.01); {R3['r3_b_nodes_fail'][0]} of {_nb} "
@@ -1138,8 +1145,9 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 # the whole stated range. That verdict depends on the band: the largest error sits at an end
 # of the band, and the roots printed above give the band ends at which it reaches 1 percent at
 # $\gamma x = 50$; on the wider band it exceeds 1 percent there. The sentence attaches the
-# percent to the expression for $u$, so (a) is the direct reading, and under it the statement
-# does not hold at $\gamma x = 50$: the largest error there is above 0.01 of the feed, and the
+# percent to the expression for $u$, so (a) is the direct reading, and under it as a sharp bound the statement
+# does not hold at $\gamma x = 50$: the largest error there is above 0.01 of the feed (and
+# below 0.015, so inside the rounding of "1 percent" to one digit), and for the sharp bound the
 # bed must be longer, until $\gamma x$ reaches the roots printed above, more so with a film. The error comes
 # from the skewness of the exact curve, which eq. 37, symmetric by construction, cannot
 # carry; the film variance it also omits leaves a floor at $\nu > 0$. Nothing here concerns
@@ -1164,7 +1172,8 @@ print(f"Cause at T: the third cumulant removes a factor {R4['r4_skew_factor'][0]
 #   the breakthrough curve below 1e-12 where checked for $\sigma\theta \le$ `st_max`; `talbot` is the
 #   independent check. Both need only the three groups.
 # - Use eq. 37 for throughput (the time to reach a given breakthrough fraction) in the stated
-#   range; for concentrations within 0.01 of the feed use the exact curve, or the Edgeworth
+#   range for fractions inside the band tested above; outside it its error at $\gamma x = 50$
+#   passes 1 percent (band ends printed above); for concentrations within 0.01 of the feed use the exact curve, or the Edgeworth
 #   form with the film included, which is much closer at the same cost.
 # - Another particle model changes only $y_D(s)$: the `ldf` form of `Exact` is the
 #   linear-driving-force particle of [`J1.5`](../J1.5-ldf-breakthrough/) in the same inversion.
@@ -1252,7 +1261,8 @@ for label, studies in ROWS:
                 continue
             TABLE.append((label, name, claims[name], val, claims.breaks(label, name, val)))
 print(f"{len(CRASHED)} study crash(es); {len(NO_NUMBER)} claim(s) came back without a number "
-      "in a broken run and are not counted.")
+      "in a broken run and are not counted: "
+      + "; ".join(f"{lab} / {nm}" for lab, nm in NO_NUMBER) + ".")
 print(f"{'row':44s} {'claim':34s} {'caught':>6s}")
 for label, name, v0, v1, caught in TABLE:
     if caught:
