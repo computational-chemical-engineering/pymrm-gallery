@@ -715,7 +715,7 @@ def part_fig1(cfg, p, M):
         M[f"r4_fig1b_icpt_t_{lab}"] = abs(coef[0]) / se
     z = np.log(gr / pref)
     s = M["r4_fig1b_S"] = float(-(w @ z) / (w @ w))   # through the origin
-    M["_fig1b_n_reads"] = len(z)
+    M["r4_fig1b_n_reads"] = len(z)
     for suf, th in (("", pc.theta), ("_readA", pc.theta * 60.0)):
         m = SteadyPBE(16, n, phi, s, M["r1_X"], p=replace(pc, theta=th), x1=cfg.x1, d0=cfg.d0,
                       octaves=cfg.octaves)
@@ -725,7 +725,7 @@ def part_fig1(cfg, p, M):
     rd = {k: f1[(f1.panel == "1a") & (f1.kind == k)].iloc[0] for k in ("breakage_peak", "coalescence_peak")}
     M["r4_fig1a_brk_peak_v_read"], M["r4_fig1a_brk_peak_height_read"] = float(rd["breakage_peak"].v_mm3), float(rd["breakage_peak"].value)
     M["r4_fig1a_coal_peak_v_read"], M["r4_fig1a_coal_peak_height_read"] = float(rd["coalescence_peak"].v_mm3), float(rd["coalescence_peak"].value)
-    M["_fig1_f_line"] = float(f1[f1.kind == "f_line"].value.iloc[0])
+    M["r4_fig1b_f_line_read"] = float(f1[f1.kind == "f_line"].value.iloc[0])
 
 
 def part_valid(cfg, p, M):
@@ -971,8 +971,8 @@ say("Fig. 1 (caption constants, no $(1+\\phi)$ damping, $\\phi$ = <<phi:g>>, $N^
     "with <<bha:.1f>> under reading A; Fig. 1a reads <<rbh:.1f>> at <<rbv:.4f>>. With coalescence "
     "the peak is <<ch:.1f>> at <<cv:.4f>> under A2 and <<cha:.1f>> at <<cva:.4f>> under reading A, "
     "against the read <<rch:.1f>> at <<rcv:.4f>>. Fig. 1 fixes the time unit: A2.",
-    phi=num(PN, "fig1_phi"), n=num(PN, "fig1_N_rps"), ng=M["_fig1b_n_reads"], s=M["r4_fig1b_S"],
-    t1=M["r4_fig1b_icpt_t_kernel"], t60=M["r4_fig1b_icpt_t_x60"], fl=M["_fig1_f_line"],
+    phi=num(PN, "fig1_phi"), n=num(PN, "fig1_N_rps"), ng=M["r4_fig1b_n_reads"], s=M["r4_fig1b_S"],
+    t1=M["r4_fig1b_icpt_t_kernel"], t60=M["r4_fig1b_icpt_t_x60"], fl=M["r4_fig1b_f_line_read"],
     bv=M["r4_fig1a_brk_peak_v"], bh=M["r4_fig1a_brk_peak_height"],
     bva=M["r4_fig1a_brk_peak_v_readA"], bha=M["r4_fig1a_brk_peak_height_readA"],
     rbv=M["r4_fig1a_brk_peak_v_read"], rbh=M["r4_fig1a_brk_peak_height_read"],
@@ -1123,6 +1123,7 @@ say("**V5 check values.** <<n:d>> values from a second route agree, each inside 
 RTOL = 1e-6
 STRUCTURAL = {"v2_residence_identity": "no breakage, no coalescence: y = feed theta by construction",
               "v4_bdf_n_cases": "the Fig. 2 point and the 15 conditions of R4",
+              "r4_fig1b_n_reads": "g(v) reads in the data file",
               "r4_fig3_n_points": "five speeds times three holdups",
               "r4_fig4_n_points": "three speeds inside the line reads times three holdups",
               "r5_pooled_dof": "14 symbols less a common slope and three intercepts",
@@ -1256,7 +1257,7 @@ DEFECTS = [
     data_row("Fig. 2 curve reads 5 % high", "fig2", lambda d: d.d_mm > 0, "A_per_mm", 1.05, ("closed", "cal", "fig2")),
     data_row("Fig. 3 line reads 2 % high", "fig3", lambda d: d.kind == "line", "d32_mm", 1.02,
              ("closed", "cal", "sweep", "readA")),
-    data_row("Fig. 1b g(v) reads 3 % high", "fig1", lambda d: d.kind == "g_curve", "value", 1.03, ("closed", "fig1")),
+    data_row("Fig. 1b g(v) reads 3 % high", "fig1", lambda d: d.kind.isin(["g_curve", "f_line"]), "value", 1.03, ("closed", "fig1")),
     data_row("Fig. 1a peak heights read 3 % high", "fig1", lambda d: d.panel == "1a", "value", 1.03, ("closed", "fig1")),
     data_row("Fig. 1a peak positions read 3 % larger", "fig1", lambda d: d.panel == "1a", "v_mm3", 1.03, ("closed", "fig1")),
 ]
@@ -1311,7 +1312,8 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # `pymrm.checks.observed_orders` measures the grid orders and the extrapolated values. The
 # independent routes are plain numpy and scipy (a BDF time march and the check values).
 # What the page adds to the paper is a set of checks it does not print: the counting
-# convention and the frequency unit decided by the paper's own printed model numbers, the
+# convention, decided by the printed omega_v of Fig. 2, and the time unit, decided by the
+# printed curves of Fig. 1, the
 # exponent shift owed to coalescence, and the data slopes with their standard errors, which
 # carry the figure-reading error.
 

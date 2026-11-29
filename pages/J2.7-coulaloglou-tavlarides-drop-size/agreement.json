@@ -117,6 +117,12 @@
       "value": 45.11499968408458,
       "rtol": 1e-06
     },
+    "r4_fig1b_n_reads": {
+      "kind": "exact",
+      "value": 30,
+      "structural": true,
+      "note": "g(v) reads in the data file"
+    },
     "r4_fig1a_brk_peak_v": {
       "kind": "value",
       "value": 0.007752403701018097,
@@ -175,6 +181,11 @@
     "r4_fig1a_coal_peak_height_read": {
       "kind": "value",
       "value": 39.6,
+      "rtol": 1e-06
+    },
+    "r4_fig1b_f_line_read": {
+      "kind": "value",
+      "value": 0.1,
       "rtol": 1e-06
     },
     "r3_n_roots": {
@@ -1092,6 +1103,9 @@
     ],
     "r4_fig1a_coal_peak_height_read": [
       "Fig. 1a peak heights read 3 % high"
+    ],
+    "r4_fig1b_f_line_read": [
+      "Fig. 1b g(v) reads 3 % high"
     ],
     "r3_n_roots": [
       "printed fig2_d32_calc_mm 0.250 -> 2.50"

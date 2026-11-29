@@ -12,8 +12,9 @@ exponent for the drops available for coalescence (p. 1292).
 
 ## Findings
 
-- The paper prints no physical properties and no time unit for its fitted constants; Fig. 1
-  fixes the unit. Eq. 36 at the caption constants fits the reads of g(v) in Fig. 1b with
+- The paper prints no physical properties, and its time units disagree: the notation gives the
+  frequencies in s^-1, p. 1294 and the Fig. 1 caption give theta = `10 min`. Fig. 1 fixes the
+  reading. Eq. 36 at the caption constants fits the reads of g(v) in Fig. 1b with
   S = 45.11 <!-- claim: r4_fig1b_S --> cm3/s2 when the plotted numbers are the kernel's own values (free
   intercept 0.3 <!-- claim: r4_fig1b_icpt_t_kernel --> standard errors from zero, against 77.4 <!-- claim: r4_fig1b_icpt_t_x60 --> when they are
   read as 1/s shown per minute). With theta = `10` in the kernels' time unit the breakage-only
@@ -22,10 +23,10 @@ exponent for the drops available for coalescence (p. 1292).
 - Counts are per vessel: counted per cm3 the calibrated omega_v is 0.0000906 <!-- claim: r3_pv_omega_v_ratio --> times
   the printed value. With S = 45.9898 <!-- claim: r3_S --> cm3/s2 calibrated to the printed calculated d32 of
   Fig. 2 and X = mu_c rho_c/sigma^2 from the printed efficiency "6 %", omega_v is
-  1.0746 <!-- claim: r3_omega_v_ratio --> times the printed calculated value, outside the band of the rounding of
-  "6 %" (1.0429 <!-- claim: r3_omega_v_band_lo --> to 1.1048 <!-- claim: r3_omega_v_band_hi -->), and 1.0523 <!-- claim: r3_omega_v_ratio_feed_lo --> to
+  1.0746 <!-- claim: r3_omega_v_ratio --> times the printed calculated value; the rounding of
+  "6 %" moves the ratio from 1.0429 <!-- claim: r3_omega_v_band_lo --> to 1.1048 <!-- claim: r3_omega_v_band_hi -->, which excludes 1, and the feed from 1.0523 <!-- claim: r3_omega_v_ratio_feed_lo --> to
   1.0872 <!-- claim: r3_omega_v_ratio_feed_hi --> over feed mean diameters of `0.6 to 2 mm`. With theta = `600` it is
-  1.0228 <!-- claim: r3_omega_v_ratio_readA -->, inside its band: the one printed number that favours that reading.
+  1.0228 <!-- claim: r3_omega_v_ratio_readA -->, and its band includes 1: the one printed number that favours that reading.
 - The exponent of d32 in N* over the paper's range is not -6/5 under either reading. The full
   model gives -1.157 <!-- claim: r5_m_full_0.05 -->, -1.110 <!-- claim: r5_m_full_0.10 --> and -1.084 <!-- claim: r5_m_full_0.15 --> (phi `0.05`, `0.10`, `0.15`;
   with theta = `600`: -1.075 <!-- claim: r5_m_full_0.05_readA --> to -1.020 <!-- claim: r5_m_full_0.15_readA -->); breakage alone with the
@@ -35,9 +36,9 @@ exponent for the drops available for coalescence (p. 1292).
   paper's y, and d32 is flatter still. At the finite y that g theta = 1 sets, the prefactor of
   eq. 14 steepens the exponent; coalescence flattens it by 0.249 <!-- claim: r5_shift_coal_0.05 --> to
   0.323 <!-- claim: r5_shift_coal_0.15 -->.
-- The paper's own data are flatter than -6/5. At phi `0.05` they are flatter than the
-  reconstruction (-1.114 <!-- claim: r5_data_m_0.05 --> against -1.166 <!-- claim: r5_m_full_0.05_feed_lo --> to
-  -1.131 <!-- claim: r5_m_full_0.05_feed_hi --> over the feed band); at phi `0.10` and `0.15` they lie inside the feed band of
+- The paper's own data are flatter than -6/5. At phi `0.05` the data slope is flatter than the feed
+  band of the reconstruction by less than its standard error (-1.114 <!-- claim: r5_data_m_0.05 --> ± 0.0194 <!-- claim: r5_data_se_0.05 --> against -1.166 <!-- claim: r5_m_full_0.05_feed_lo --> to
+  -1.131 <!-- claim: r5_m_full_0.05_feed_hi -->); at phi `0.10` and `0.15` they lie inside the feed band of
   the reconstruction (-1.092 <!-- claim: r5_data_m_0.10 --> against -1.120 <!-- claim: r5_m_full_0.10_feed_lo --> to
   -1.081 <!-- claim: r5_m_full_0.10_feed_hi -->; -1.059 <!-- claim: r5_data_m_0.15 --> against -1.095 <!-- claim: r5_m_full_0.15_feed_lo --> to
   -1.050 <!-- claim: r5_m_full_0.15_feed_hi -->). The paper's model lines give -1.114 <!-- claim: r5_line_m_0.05 --> to
@@ -65,8 +66,10 @@ exponent for the drops available for coalescence (p. 1292).
 - C1 to C4 were fitted to the drop size distributions and coalescence frequencies at phi `0.05`
   (p. 1294), and S here is calibrated
   to one printed model result: agreement with those figures is not a validation.
-- theta = `10` in the kernels' time unit reproduces the paper's figures; the unprinted feed then
-  moves S and the slopes (R3, R5).
+- theta = `10` in the kernels' time unit reproduces Fig. 1 and comes closer than theta = `600` to
+  Figs. 2 and 3; only omega_v at the Fig. 2 point favours `600`. The steady state depends on
+  g theta and h theta alone, so this is theta = `10 s`, or C1 and C3 sixty times smaller at
+  theta = `10 min`; the paper does not say which. The unprinted feed moves S and the slopes (R3, R5).
 - C3 carries the 12 l vessel volume (counts per vessel); scale-up to another vessel is not tested.
 - Eq. 25 is used with the exponent 4 (eqs. 23, 24, 27), eq. 32 with its sign and variance
   corrected, and the daughter distribution normalised on [0, v'].
@@ -83,5 +86,19 @@ exponent for the drops available for coalescence (p. 1292).
 | `test_model.py` | fast offline checks of `model.py` |
 | `agreement.json` | every number the page states, with how CI checks it |
 | `meta.yaml` | page metadata, validated against `models.yaml` |
-| `data/coulaloglou-1977-*.csv` | printed numbers, Figs. 3 and 4 symbols and model lines, the Fig. 2 theory curve, each with its provenance sidecar |
+| `data/coulaloglou-1977-*.csv` | printed numbers, Fig. 1 reads, Figs. 3 and 4 symbols and model lines, the Fig. 2 theory curve, each with its provenance sidecar |
 | `data/check_values.csv` | values of the page's functions at one test condition from a second route, asserted before any claim |
+
+## Corrections
+
+- 2026-11-29. The page said "Counts per vessel and frequencies in 1/s are the reading that
+  reproduces the paper." and "The paper's own data lie between: flatter than -6/5, steeper than
+  the reconstruction". Counts per vessel hold, but theta = `10 min` read as `600` s contradicts
+  Fig. 1: the breakage-only density then peaks at 274.0 <!-- claim: r4_fig1a_brk_peak_height_readA --> mm^-3
+  against the read 83.5 <!-- claim: r4_fig1a_brk_peak_height_read -->. With theta = `10` in the kernels' time unit it
+  peaks at 81.9 <!-- claim: r4_fig1a_brk_peak_height -->, and at phi `0.10` the data slope -1.092 <!-- claim: r5_data_m_0.10 --> lies
+  inside the feed band of the reconstruction, -1.120 <!-- claim: r5_m_full_0.10_feed_lo --> to -1.081 <!-- claim: r5_m_full_0.10_feed_hi -->.
+- 2026-11-29. The page said "The paper's marching iteration with coalescence does not converge
+  at the Fig. 2 point within its sweep limit." Its sweep left out the breakage self-term of each
+  pivot; with it the iteration converges in 253 <!-- claim: v4_march_sweeps --> sweeps, and the paper's stop
+  rule leaves d32 a relative 0.00038 <!-- claim: v4_march_stop_gap --> below the steady state.
