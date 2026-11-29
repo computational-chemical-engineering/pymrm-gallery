@@ -1,0 +1,14 @@
+# Sundaram and Froment (1977), numbers stated in the text and footnotes, read from 300 dpi renders.
+# quote is copied from the page image (the text layer drops subscripts and decimal points).
+quantity,value,part,journal_page,pdf_page,quote
+E_app_propane_k1_k2,50.93,I,606,6,"The activation energy was found to be 50.93 kcal/mole"
+share_reaction3_rate,90,I,602,2,"Reaction (3) accounts for more than 90% of the total reaction rate"
+share_main_reaction_conversion,90,I,603,3,"the main reaction accounts for roughly 90% of the total ethane conversion"
+F_ibutane_775,3.56,II,611,3,"At 775°C, F = 3.56, which exceeds the tabulated value of 1.35"
+F_crit_tabulated,1.35,II,611,3,"exceeds the tabulated value of 1.35"
+SSQ_model_I,132.0,II,612,4,"SSQ* 132.0 (Units (mole/hr)^2)"
+SSQ_model_II,37.4,II,612,4,"SSQ* 37.4"
+dof_model_I,102,II,612,4,"F = (132/102)/(37.4/103) = 3.56"
+dof_model_II,103,II,612,4,"F = (132/102)/(37.4/103) = 3.56"
+T6_footnote_a_A,3.85e11,II,615,7,"Frequency factor obtained from ethane cracking 3.85 x 10^11"
+T6_footnote_b_A,5.553e14,II,615,7,"Frequency factor obtained from propane cracking 5.553 x 10^14"

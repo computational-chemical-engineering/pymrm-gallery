@@ -1,0 +1,52 @@
+# Sundaram and Froment (1977), per-temperature rate-coefficient estimates with their t values,
+# read from 300 to 400 dpi renders of the page images (the text layer prints the decimal point as a gap).
+# Part I Table 2 (ethane, p. 604, PDF 4), part I Table 5 (propane, 800 C, p. 606, PDF 6), part II Table 2
+# (iso-butane, 775 C, p. 612, PDF 4). dagger = 1: l/(mol s); 0: 1/s.
+part,table,journal_page,pdf_page,feed,model,coefficient,T_C,value,t,dagger
+I,2,604,4,ethane,II,k1,800,2.4054,77.8,0
+I,2,604,4,ethane,II,k2,800,0.0171,3.7,0
+I,2,604,4,ethane,II,k5,800,21.9302,6.9,0
+I,2,604,4,ethane,II,k6,800,6.4322e3,3.6,1
+I,2,604,4,ethane,II,k7,800,9.7872e-3,7.7,0
+I,2,604,4,ethane,II,k8,800,27.9250,11.5,0
+I,2,604,4,ethane,II,k1,825,4.9350,48.3,0
+I,2,604,4,ethane,II,k2,825,3.6044e-3,0.21,0
+I,2,604,4,ethane,II,k5,825,43.1333,5.3,0
+I,2,604,4,ethane,II,k6,825,6.5244e3,4.2,1
+I,2,604,4,ethane,II,k7,825,3.7839e-2,10.9,0
+I,2,604,4,ethane,II,k8,825,71.0000,9.1,0
+I,2,604,4,ethane,III,k1,800,2.4160,80.5,0
+I,2,604,4,ethane,III,k2,800,1.9893e-2,9.3,0
+I,2,604,4,ethane,III,k5,800,29.8083,8.2,0
+I,2,604,4,ethane,III,k6,800,4.0638e3,3.6,1
+I,2,604,4,ethane,III,k8,800,30.7083,19.2,1
+I,2,604,4,ethane,III,k1,825,4.9375,51.3,0
+I,2,604,4,ethane,III,k2,825,3.9919e-2,12.2,0
+I,2,604,4,ethane,III,k5,825,44.2055,6.2,0
+I,2,604,4,ethane,III,k6,825,6.3128e3,4.3,1
+I,2,604,4,ethane,III,k8,825,71.5306,21.0,1
+I,5,606,6,propane,I,k1,800,2.3409,80.3,0
+I,5,606,6,propane,I,k2,800,2.1265,79.4,0
+I,5,606,6,propane,I,k3,800,23.6350,1.8,1
+I,5,606,6,propane,I,k4,800,0.7208,16.0,0
+I,5,606,6,propane,I,k5,800,0.8164,22.1,0
+I,5,606,6,propane,II,k1,800,2.8569,61.0,0
+I,5,606,6,propane,II,k2,800,1.8572,73.7,0
+I,5,606,6,propane,II,k4,800,0.2674,5.7,0
+I,5,606,6,propane,II,k10,800,6.7880e-2,2.8,0
+I,5,606,6,propane,II,k11,800,-8.5283e-2,-2.0,0
+II,2,612,4,iso-butane,I,k1,775,0.8670,16.1,0
+II,2,612,4,iso-butane,I,k2,775,2.2433,40.6,0
+II,2,612,4,iso-butane,I,k3,775,1.3795e3,6.4,1
+II,2,612,4,iso-butane,I,k4,775,0.6370,2.6,0
+II,2,612,4,iso-butane,I,k5,775,0.2058,2.9,0
+II,2,612,4,iso-butane,I,k8,775,8.5497e2,6.5,1
+II,2,612,4,iso-butane,I,k12,775,1.5937e1,0.76,0
+II,2,612,4,iso-butane,I,k13,775,1.2144e1,0.36,0
+II,2,612,4,iso-butane,II,k1,775,1.3988,18.8,0
+II,2,612,4,iso-butane,II,k2,775,1.9199,31.7,0
+II,2,612,4,iso-butane,II,k3,775,3.9161e2,2.0,1
+II,2,612,4,iso-butane,II,k8,775,2.9175e2,4.4,1
+II,2,612,4,iso-butane,II,k12,775,4.1956,0.3,0
+II,2,612,4,iso-butane,II,k14,775,2.4360,8.1,0
+II,2,612,4,iso-butane,II,k15,775,3.4319e1,0.6,0

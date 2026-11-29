@@ -1,0 +1,74 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.8
+slug: sundaram-froment-thermal-cracking
+title: "Sundaram and Froment (1977): steam cracking, does the superposed mixture scheme follow from the single-feed fits?"
+section: C
+status: planned
+tier: T1
+priority: P2
+structures: [S2]
+phases: [gas]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Sundaram, K. M.", "Froment, G. F."]
+  year: 1977
+  container: "Chemical Engineering Science 32, 601-608 (part I) and 609-617 (part II, doi 10.1016/0009-2509(77)80226-1)"
+  doi: 10.1016/0009-2509(77)80225-X
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 131
+datasets:
+  - sundaram-1977-estimates.csv
+  - sundaram-1977-arrhenius.csv
+  - sundaram-1977-mixture-schemes.csv
+  - sundaram-1977-equilibrium.csv
+  - sundaram-1977-stated.csv
+  - check_values.csv
+
+validation:
+  - >-
+    Element balances: every reaction of ethane model III and of part I Table 7
+    (row 4 read as 2C3H6) balances C and H, and so does every plug-flow solve to
+    round-off; Table 7 row 4 as printed creates carbon.
+  - >-
+    Reaction 1 alone: the closed form (irreversible) and a quadrature
+    (reversible) against the pymrm solve, observed order 1 on a ladder of grids
+    with its round-off companion, and the outlet at a long volume against the
+    printed equilibrium constant.
+  - >-
+    The extrapolated pymrm states against scipy Radau at the same volume, and
+    the table arithmetic against second forms (np.polyfit, a central
+    difference, a zero residual sum).
+  - >-
+    Every independent check value of the build plan reproduced by the page's
+    functions, and Claims format 2 with a break row for every claim that is
+    not a count of printed rows.
+
+adds: >
+  The table arithmetic needs no solver. pymrm provides the isothermal plug
+  flow in the equivalent reactor volume and the roots; with it the page shows
+  that the cumulative share of the main ethane reaction stays above the
+  paper's "more than 90%" over the stated range of conditions (at least 0.922 <!-- claim: R4_corners_S1_end_min -->),
+  and that the superposition's choice between two single-feed constants of
+  C3H6 = C2H2 + CH4, 97.4 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 -->
+  times apart, decides the propylene yield of the 50/50 ethane-propane feed.
+
+agreement: >
+  21 <!-- claim: R1_n_within_z95_count --> of 22 <!-- claim: R1_n_comparisons -->
+  printed estimate-line pairs lie within 1.96 <!-- claim: R2_z95_two_sided --> standard errors; 9 <!-- claim: R3_partI_T7_identical -->
+  of 10 <!-- claim: R3_partI_T7_rows --> rows of part I Table 7 and
+  17 <!-- claim: R3_partII_T6_identical --> of 23 <!-- claim: R3_partII_T6_rows -->
+  rows of part II Table 6 are identical to their cited sources. Nothing is
+  fitted and no measured yield is compared: the mixture runs are not printed.
+
+caveats: >
+  The plug flows are at one page condition stated on the page, not at any
+  pilot run; the papers' equivalent reactor volume is used as their reduced
+  problem. Rate orders of the propane and mixture steps are read from the units
+  of A. Part I Table 7 row 4 is read as 2C3H6. Part I Fig. 2 and part II Fig. 3
+  are not digitised.

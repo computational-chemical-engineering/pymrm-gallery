@@ -1,0 +1,18 @@
+# Sundaram and Froment (1977), equilibrium constants K_c in mol/l, read from 300 dpi renders.
+# kind table: K_c at T_C (part I p. 603 below Table 1 for reactions 1 and 5 of ethane model III,
+# part I p. 605 for propane reaction 2). kind form: K_c = K0 exp(-dU/RT), dU in kcal/mol
+# (part II Table 1 p. 611 for i-butane reactions 1, 7, 10; part II Table 4 p. 614 for n-butane reaction 13).
+part,journal_page,pdf_page,label,reaction,kind,T_C,Kc,K0,dU
+I,603,3,Kc1,C2H6 = C2H4 + H2,table,775,8.895e-3,,
+I,603,3,Kc1,C2H6 = C2H4 + H2,table,800,1.276e-2,,
+I,603,3,Kc1,C2H6 = C2H4 + H2,table,825,1.800e-2,,
+I,603,3,Kc5,C3H6 = C2H2 + CH4,table,775,9.847e-3,,
+I,603,3,Kc5,C3H6 = C2H2 + CH4,table,800,1.375e-2,,
+I,603,3,Kc5,C3H6 = C2H2 + CH4,table,825,1.890e-2,,
+I,605,5,Kc2,C3H8 = C3H6 + H2,table,775,0.074,,
+I,605,5,Kc2,C3H8 = C3H6 + H2,table,800,0.102,,
+I,605,5,Kc2,C3H8 = C3H6 + H2,table,825,0.138,,
+II,611,3,iB(1),i-C4H10 = i-C4H8 + H2,form,,,1.11e5,27.51
+II,611,3,iB(7),C3H6 = C2H2 + CH4,form,,,1.91e4,30.16
+II,611,3,iB(10),C2H6 = C2H4 + H2,form,,,5.48e4,32.58
+II,614,6,nB(13),n-C4H10 = 1-C4H8 + H2,form,,,9.19e4,30.06

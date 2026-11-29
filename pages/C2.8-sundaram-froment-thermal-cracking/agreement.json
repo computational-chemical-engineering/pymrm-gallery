@@ -1,0 +1,1531 @@
+{
+  "page": "C2.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "R1_eth_k1_800_dev_SE": {
+      "kind": "value",
+      "value": 1.2432062258220602,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_eth_k2_800_dev_SE": {
+      "kind": "value",
+      "value": -0.027988141714049175,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_eth_k5_800_dev_SE": {
+      "kind": "value",
+      "value": -0.022560002792917176,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_eth_k6_800_dev_SE": {
+      "kind": "value",
+      "value": -0.0026938898253111,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_eth_k8_800_dev_SE": {
+      "kind": "value",
+      "value": 2.6665064571744903,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_eth_k1_825_dev_SE": {
+      "kind": "value",
+      "value": -0.17403592405508297,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_eth_k2_825_dev_SE": {
+      "kind": "value",
+      "value": -0.03584809781260544,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_eth_k5_825_dev_SE": {
+      "kind": "value",
+      "value": -0.01665264813113702,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_eth_k6_825_dev_SE": {
+      "kind": "value",
+      "value": -0.0032292821248699356,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_eth_k8_825_dev_SE": {
+      "kind": "value",
+      "value": -1.428443650832356,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_pro_k1_800_dev_SE": {
+      "kind": "value",
+      "value": -0.48714047035564423,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_pro_k2_800_dev_SE": {
+      "kind": "value",
+      "value": -0.5162433055312281,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_pro_k3_800_dev_SE": {
+      "kind": "value",
+      "value": 0.012931521950920611,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_pro_k4_800_dev_SE": {
+      "kind": "value",
+      "value": -1.4507474741620299,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_pro_k5_800_dev_SE": {
+      "kind": "value",
+      "value": -1.2222310922599224,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_ibu_k1_775_dev_SE": {
+      "kind": "value",
+      "value": -0.20437518895983603,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_ibu_k2_775_dev_SE": {
+      "kind": "value",
+      "value": -0.317913037670369,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_ibu_k3_775_dev_SE": {
+      "kind": "value",
+      "value": -0.14873465663950458,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_ibu_k8_775_dev_SE": {
+      "kind": "value",
+      "value": -0.015592879773979518,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_ibu_k12_775_dev_SE": {
+      "kind": "value",
+      "value": 0.0003414304859846991,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_ibu_k14_775_dev_SE": {
+      "kind": "value",
+      "value": -0.2153455598714404,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_ibu_k15_775_dev_SE": {
+      "kind": "value",
+      "value": -0.01944272800553989,
+      "rtol": 1e-09,
+      "atol": 1e-09
+    },
+    "R1_n_comparisons": {
+      "kind": "exact",
+      "value": 22,
+      "structural": true,
+      "note": "number of printed estimate-line pairs"
+    },
+    "R1_n_within_z95_count": {
+      "kind": "exact",
+      "value": 21,
+      "margin": 0.25980911608308066,
+      "min_margin": 0.05
+    },
+    "R1_eth_k1_E2pt_kcal": {
+      "kind": "value",
+      "value": 66.95395542689555,
+      "rtol": 1e-09,
+      "unit": "kcal/mol"
+    },
+    "R1_eth_k1_E2pt_halfunits": {
+      "kind": "value",
+      "value": 350.79108537910884,
+      "rtol": 1e-06
+    },
+    "R1_eth_k1_A2pt": {
+      "kind": "value",
+      "value": 104273617109444.05,
+      "rtol": 1e-09
+    },
+    "R1_eth_k1_A2pt_halfunits": {
+      "kind": "value",
+      "value": 11550.72342188881,
+      "rtol": 1e-06
+    },
+    "R1_eth_k2_E2pt_kcal": {
+      "kind": "value",
+      "value": 65.24331898839709,
+      "rtol": 1e-09,
+      "unit": "kcal/mol"
+    },
+    "R1_eth_k2_E2pt_halfunits": {
+      "kind": "value",
+      "value": -1.3362023205814921,
+      "rtol": 1e-06
+    },
+    "R1_eth_k2_A2pt": {
+      "kind": "value",
+      "value": 384954252189.0992,
+      "rtol": 1e-09
+    },
+    "R1_eth_k2_A2pt_halfunits": {
+      "kind": "value",
+      "value": -0.9149562180163574,
+      "rtol": 1e-06
+    },
+    "R1_eth_k5_E2pt_kcal": {
+      "kind": "value",
+      "value": 36.91386550253755,
+      "rtol": 1e-09,
+      "unit": "kcal/mol"
+    },
+    "R1_eth_k5_E2pt_halfunits": {
+      "kind": "value",
+      "value": -1.2268994924909293,
+      "rtol": 1e-06
+    },
+    "R1_eth_k5_A2pt": {
+      "kind": "value",
+      "value": 981280702.4708924,
+      "rtol": 1e-09
+    },
+    "R1_eth_k5_A2pt_halfunits": {
+      "kind": "value",
+      "value": -2.385950582151413,
+      "rtol": 1e-06
+    },
+    "R1_eth_k6_E2pt_kcal": {
+      "kind": "value",
+      "value": 41.2602524672109,
+      "rtol": 1e-09,
+      "unit": "kcal/mol"
+    },
+    "R1_eth_k6_E2pt_halfunits": {
+      "kind": "value",
+      "value": 0.050493442179799786,
+      "rtol": 1e-06
+    },
+    "R1_eth_k6_A2pt": {
+      "kind": "value",
+      "value": 1026889896212.5361,
+      "rtol": 1e-09
+    },
+    "R1_eth_k6_A2pt_halfunits": {
+      "kind": "value",
+      "value": 1.7797924250722656,
+      "rtol": 1e-06
+    },
+    "R1_eth_k8_E2pt_kcal": {
+      "kind": "value",
+      "value": 79.21102690473164,
+      "rtol": 1e-09,
+      "unit": "kcal/mol"
+    },
+    "R1_eth_k8_E2pt_halfunits": {
+      "kind": "value",
+      "value": 3756.2053809463278,
+      "rtol": 1e-06
+    },
+    "R1_eth_k8_A2pt": {
+      "kind": "value",
+      "value": 4.1540182929273446e+17,
+      "rtol": 1e-09
+    },
+    "R1_eth_k8_A2pt_halfunits": {
+      "kind": "value",
+      "value": 83066199.8585469,
+      "rtol": 1e-06
+    },
+    "R1_two_point_max_abs_halfunits_k2_k5_k6": {
+      "kind": "value",
+      "value": 1.3362023205814921,
+      "rtol": 1e-06
+    },
+    "R1_eth_k1_implied_k775": {
+      "kind": "value",
+      "value": 1.1973868724823742,
+      "rtol": 1e-09
+    },
+    "R1_eth_k1_implied_k775_over_line": {
+      "kind": "value",
+      "value": 1.0119986499954998,
+      "rtol": 1e-09
+    },
+    "R1_eth_k1_implied_k775_rel_per_halfunit_E": {
+      "kind": "value",
+      "value": -0.007011621806477297,
+      "rtol": 1e-09
+    },
+    "R1_eth_k8_implied_k775": {
+      "kind": "value",
+      "value": 18.883805300106623,
+      "rtol": 1e-09
+    },
+    "R1_eth_k8_implied_k775_over_line": {
+      "kind": "value",
+      "value": 1.0614126073562016,
+      "rtol": 1e-09
+    },
+    "R1_eth_k8_implied_k775_rel_per_halfunit_E": {
+      "kind": "value",
+      "value": -0.007011621806477519,
+      "rtol": 1e-09
+    },
+    "R2_pro_Eapp_T5weights_kcal": {
+      "kind": "value",
+      "value": 50.928442718359676,
+      "rtol": 1e-09
+    },
+    "R2_pro_Eapp_T6_775_kcal": {
+      "kind": "value",
+      "value": 50.92703945101238,
+      "rtol": 1e-09
+    },
+    "R2_pro_Eapp_T6_800_kcal": {
+      "kind": "value",
+      "value": 50.92836732936943,
+      "rtol": 1e-09
+    },
+    "R2_pro_Eapp_T6_825_kcal": {
+      "kind": "value",
+      "value": 50.92963520938929,
+      "rtol": 1e-09
+    },
+    "R2_pro_Eapp_T_span_kcal": {
+      "kind": "value",
+      "value": 0.002595758376912727,
+      "rtol": 1e-06
+    },
+    "R2_pro_Eapp_halfunits": {
+      "kind": "value",
+      "value": -0.3114563280647076,
+      "rtol": 1e-06
+    },
+    "R2_ibu_F": {
+      "kind": "value",
+      "value": 3.5640138408304503,
+      "rtol": 1e-09
+    },
+    "R2_ibu_Fcrit95_102_103": {
+      "kind": "value",
+      "value": 1.3858306455436296,
+      "rtol": 1e-09
+    },
+    "R2_ibu_Fcrit95_120_120": {
+      "kind": "value",
+      "value": 1.3518864592212354,
+      "rtol": 1e-09
+    },
+    "R2_ibu_Fcrit_halfunits_vs_print": {
+      "kind": "value",
+      "value": 7.166129108725894,
+      "rtol": 1e-06
+    },
+    "R2_ibu_F_halfunits_vs_print": {
+      "kind": "value",
+      "value": 0.8027681660900399,
+      "rtol": 1e-06
+    },
+    "R2_z95_two_sided": {
+      "kind": "value",
+      "value": 1.959963984540054,
+      "rtol": 1e-09
+    },
+    "R2_eth_m2_k6_E2pt_kcal": {
+      "kind": "value",
+      "value": 1.3332199157577818,
+      "rtol": 1e-09
+    },
+    "R2_eth_m2_k6_diff_SE800": {
+      "kind": "value",
+      "value": 0.05160287304499228,
+      "rtol": 1e-09
+    },
+    "R2_pro_m2_k11_t_minus_z_halfunits": {
+      "kind": "value",
+      "value": 0.800720309198919,
+      "rtol": 1e-06
+    },
+    "R2_Kc1_vantHoff_dU_kcal": {
+      "kind": "value",
+      "value": 32.2460086817975,
+      "rtol": 1e-09
+    },
+    "R2_Kc5_vantHoff_dU_kcal": {
+      "kind": "value",
+      "value": 29.826673869529667,
+      "rtol": 1e-09
+    },
+    "R2_Kc2_vantHoff_dU_kcal": {
+      "kind": "value",
+      "value": 28.51013909386799,
+      "rtol": 1e-09
+    },
+    "R2_Kc1_partII_over_partI_775": {
+      "kind": "value",
+      "value": 0.9920010933783576,
+      "rtol": 1e-09
+    },
+    "R2_Kc1_partII_band_775": {
+      "kind": "value",
+      "value": 0.003317998145390133,
+      "rtol": 1e-09
+    },
+    "R2_Kc1_partII_over_partI_800": {
+      "kind": "value",
+      "value": 0.9955414832782918,
+      "rtol": 1e-09
+    },
+    "R2_Kc1_partII_band_800": {
+      "kind": "value",
+      "value": 0.003261892043648462,
+      "rtol": 1e-09
+    },
+    "R2_Kc1_partII_over_partI_825": {
+      "kind": "value",
+      "value": 0.9992728211802248,
+      "rtol": 1e-09
+    },
+    "R2_Kc1_partII_band_825": {
+      "kind": "value",
+      "value": 0.0032083434420464574,
+      "rtol": 1e-09
+    },
+    "R2_Kc5_partII_over_partI_775": {
+      "kind": "value",
+      "value": 0.9981395617859334,
+      "rtol": 1e-09
+    },
+    "R2_Kc5_partII_band_775": {
+      "kind": "value",
+      "value": 0.005027489167253263,
+      "rtol": 1e-09
+    },
+    "R2_Kc5_partII_over_partI_800": {
+      "kind": "value",
+      "value": 1.0015893410042964,
+      "rtol": 1e-09
+    },
+    "R2_Kc5_partII_band_800": {
+      "kind": "value",
+      "value": 0.004971287469820673,
+      "rtol": 1e-09
+    },
+    "R2_Kc5_partII_over_partI_825": {
+      "kind": "value",
+      "value": 1.0054433175618096,
+      "rtol": 1e-09
+    },
+    "R2_Kc5_partII_band_825": {
+      "kind": "value",
+      "value": 0.004917647630092947,
+      "rtol": 1e-09
+    },
+    "R2_Kc_n_outside_band_count": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.10689459092186304,
+      "min_margin": 0.05
+    },
+    "R2_eth_m3_n_t_beyond_z_count": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.8367684449287542,
+      "min_margin": 0.05
+    },
+    "R2_pro_m1_n_t_beyond_z_count": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.08161577753562285,
+      "min_margin": 0.05
+    },
+    "R3_C3H6_C2H2_ethane_over_propane_k_800": {
+      "kind": "value",
+      "value": 97.43885508411391,
+      "rtol": 1e-09
+    },
+    "R3_factor_2C2H6_row4_Estar": {
+      "kind": "value",
+      "value": 9.74025974025974,
+      "rtol": 1e-09
+    },
+    "R3_k_C3H6_eth_800": {
+      "kind": "value",
+      "value": 29.726290813261937,
+      "rtol": 1e-09
+    },
+    "R3_k_C3H6_pro_800": {
+      "kind": "value",
+      "value": 0.30507635570636343,
+      "rtol": 1e-09
+    },
+    "R3_factor_T7_row7_Pstar": {
+      "kind": "value",
+      "value": 0.18008283810552855,
+      "rtol": 1e-09
+    },
+    "R3_factor_butene_row11_Pstar": {
+      "kind": "value",
+      "value": 0.18008283810552855,
+      "rtol": 1e-09
+    },
+    "R3_factor_row12_Bstar": {
+      "kind": "value",
+      "value": 12.02335967021642,
+      "rtol": 1e-09
+    },
+    "R3_factor_row13_Bstar": {
+      "kind": "value",
+      "value": 1.5698587127158556,
+      "rtol": 1e-09
+    },
+    "R3_factor_row19_iBstar": {
+      "kind": "value",
+      "value": 1.1778563015312131,
+      "rtol": 1e-09
+    },
+    "R3_k_factor_800_E65p21_vs_65p20": {
+      "kind": "value",
+      "value": 0.9953217953538381,
+      "rtol": 1e-09
+    },
+    "R3_k_factor_800_E35p50_vs_35p00": {
+      "kind": "value",
+      "value": 0.7909985971681449,
+      "rtol": 1e-09
+    },
+    "R3_partI_T7_rows": {
+      "kind": "exact",
+      "value": 10,
+      "structural": true,
+      "note": "number of printed rows or reactions"
+    },
+    "R3_partI_T7_identical": {
+      "kind": "exact",
+      "value": 9
+    },
+    "R3_partII_T6_rows": {
+      "kind": "exact",
+      "value": 23,
+      "structural": true,
+      "note": "number of printed rows or reactions"
+    },
+    "R3_partII_T6_identical": {
+      "kind": "exact",
+      "value": 17
+    },
+    "R3_partII_T6_A_differs": {
+      "kind": "exact",
+      "value": 5
+    },
+    "R3_partII_T6_E_differs": {
+      "kind": "exact",
+      "value": 1
+    },
+    "R3_union_ethane_propane_reactions": {
+      "kind": "exact",
+      "value": 11,
+      "structural": true,
+      "note": "number of printed rows or reactions"
+    },
+    "R3_T7_reactions_in_union": {
+      "kind": "exact",
+      "value": 10
+    },
+    "V1_n_reactions_unbalanced": {
+      "kind": "exact",
+      "value": 0
+    },
+    "TC_eth_Ve_X0p6_l": {
+      "kind": "value",
+      "value": 1.1108656123679013,
+      "rtol": 1e-06
+    },
+    "TC_eth_share_r1_X0p6": {
+      "kind": "value",
+      "value": 0.9287888658822181,
+      "rtol": 1e-06
+    },
+    "TC_eth_local_ethane_share_r1_X0p6": {
+      "kind": "value",
+      "value": 0.8329552173775873,
+      "rtol": 1e-06
+    },
+    "TC_eth_local_r1_fraction_X0p6": {
+      "kind": "value",
+      "value": 0.6528118875330834,
+      "rtol": 1e-06
+    },
+    "TC_eth_Q1_over_Kc1_X0p6": {
+      "kind": "value",
+      "value": 0.5568450006569245,
+      "rtol": 1e-06
+    },
+    "TC_eth_wt_pct_C2H4_X0p6": {
+      "kind": "value",
+      "value": 46.692190054853185,
+      "rtol": 1e-06
+    },
+    "TC_eth_wt_pct_H2_X0p6": {
+      "kind": "value",
+      "value": 3.736159002897,
+      "rtol": 1e-06
+    },
+    "TC_eth_wt_pct_CH4_X0p6": {
+      "kind": "value",
+      "value": 3.5288938991326195,
+      "rtol": 1e-06
+    },
+    "TC_eth_wt_pct_C3H6_X0p6": {
+      "kind": "value",
+      "value": 0.3716877577187933,
+      "rtol": 1e-06
+    },
+    "TC_eth_wt_pct_C3H8_X0p6": {
+      "kind": "value",
+      "value": 0.8140902806990197,
+      "rtol": 1e-06
+    },
+    "TC_eth_wt_pct_C2H2_X0p6": {
+      "kind": "value",
+      "value": 0.3285539908933356,
+      "rtol": 1e-06
+    },
+    "TC_eth_wt_pct_C4H6_X0p6": {
+      "kind": "value",
+      "value": 4.528425013807164,
+      "rtol": 1e-06
+    },
+    "TC_eth_X_at_Ve_1l": {
+      "kind": "value",
+      "value": 0.5769119134722924,
+      "rtol": 1e-06
+    },
+    "TC_mix_Ve_Xp0p75_l": {
+      "kind": "value",
+      "value": 0.22853693293614671,
+      "rtol": 1e-06
+    },
+    "TC_mix_X_ethane_at_Xp0p75": {
+      "kind": "value",
+      "value": 0.4812680924660509,
+      "rtol": 1e-06
+    },
+    "TC_mix_wt_pct_C2H4_Xp0p75": {
+      "kind": "value",
+      "value": 35.442536581657635,
+      "rtol": 1e-06
+    },
+    "TC_mix_wt_pct_CH4_Xp0p75": {
+      "kind": "value",
+      "value": 10.234603425495878,
+      "rtol": 1e-06
+    },
+    "TC_mix_wt_pct_C3H6_Xp0p75": {
+      "kind": "value",
+      "value": 10.354818555551281,
+      "rtol": 1e-06
+    },
+    "TC_mix_wt_pct_H2_Xp0p75": {
+      "kind": "value",
+      "value": 2.3430181200257154,
+      "rtol": 1e-06
+    },
+    "TC_mix_wt_pct_C2H6_Xp0p75": {
+      "kind": "value",
+      "value": 25.936595376697454,
+      "rtol": 1e-06
+    },
+    "TC_mix_wt_pct_C6_Xp0p75": {
+      "kind": "value",
+      "value": 1.5869778937113614,
+      "rtol": 1e-06
+    },
+    "TC_mix_wt_pct_C2H2_Xp0p75": {
+      "kind": "value",
+      "value": 0.11818662222123157,
+      "rtol": 1e-06
+    },
+    "TC_mix_wt_pct_C4H8_Xp0p75": {
+      "kind": "value",
+      "value": 0.7882181105281708,
+      "rtol": 1e-06
+    },
+    "TC_mix_wt_pct_C4H6_Xp0p75": {
+      "kind": "value",
+      "value": 0.6950453141340446,
+      "rtol": 1e-06
+    },
+    "TC_mix_row6E_wt_pct_C3H6_Xp0p75": {
+      "kind": "value",
+      "value": 1.6961869448376632,
+      "rtol": 1e-06
+    },
+    "TC_mix_row6E_wt_pct_C2H2_Xp0p75": {
+      "kind": "value",
+      "value": 2.0193093249678906,
+      "rtol": 1e-06
+    },
+    "TC_mix_row6E_wt_pct_C4H6_Xp0p75": {
+      "kind": "value",
+      "value": 14.599687440813918,
+      "rtol": 1e-06
+    },
+    "TC_mix_row7P_wt_pct_C4H8_Xp0p75": {
+      "kind": "value",
+      "value": 3.8574529454437254,
+      "rtol": 1e-06
+    },
+    "R5_row6E_C3H6_drop_wt_pct": {
+      "kind": "value",
+      "value": 8.658631610713618,
+      "rtol": 1e-06
+    },
+    "TC_eth_r1only_irrev_Ve_X0p6_l": {
+      "kind": "value",
+      "value": 0.9194706898336139,
+      "rtol": 1e-06
+    },
+    "TC_eth_r1only_Xeq": {
+      "kind": "value",
+      "value": 0.6636968269803891,
+      "rtol": 1e-06
+    },
+    "TC_eth_r1only_rev_Ve_X0p6_l": {
+      "kind": "value",
+      "value": 1.3836938991120187,
+      "rtol": 1e-06
+    },
+    "R4_corners_Xeq_min": {
+      "kind": "value",
+      "value": 0.5931617129437645,
+      "rtol": 1e-06
+    },
+    "R4_corners_Xeq_max": {
+      "kind": "value",
+      "value": 0.8212894830429607,
+      "rtol": 1e-06
+    },
+    "R4_corners_S1_end_min": {
+      "kind": "value",
+      "value": 0.9221247757260059,
+      "rtol": 1e-06
+    },
+    "R4_corners_S1_end_max": {
+      "kind": "value",
+      "value": 0.9490437381655471,
+      "rtol": 1e-06
+    },
+    "R4_corners_n_above_level": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.024583084140006563,
+      "min_margin": 0.01
+    },
+    "R4_corners_n_crossings": {
+      "kind": "exact",
+      "value": 0
+    },
+    "R4_S1_minus_level": {
+      "kind": "value",
+      "value": 0.028788865882218073,
+      "rtol": 1e-05
+    },
+    "V1_eth_balance_max_rel": {
+      "kind": "bound",
+      "value": 1.8735013540549517e-15,
+      "max": 1e-12,
+      "basis": "identity"
+    },
+    "V1_mix_balance_max_rel": {
+      "kind": "bound",
+      "value": 2.0423177803870396e-15,
+      "max": 1e-12,
+      "basis": "identity"
+    },
+    "V2_closed_form_gap": {
+      "kind": "bound",
+      "value": 2.6645352591003757e-15,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "Richardson over h, h^2, h^3 on 1000 to 8000 cells"
+    },
+    "V2_order_min": {
+      "kind": "bound",
+      "value": 0.9978117719729959,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory"
+    },
+    "V2_order_max": {
+      "kind": "bound",
+      "value": 0.9997259141651811,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory"
+    },
+    "V2_finest_difference_over_roundoff": {
+      "kind": "bound",
+      "value": 23340250.53836473,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "the finest difference far above n eps |q|"
+    },
+    "V3_pymrm_vs_quadrature_rel": {
+      "kind": "bound",
+      "value": 7.027711745877241e-14,
+      "max": 1e-09,
+      "basis": "tolerance"
+    },
+    "V3_equilibrium_gap": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-08,
+      "basis": "tolerance"
+    },
+    "V4_pymrm_vs_radau_max_rel": {
+      "kind": "bound",
+      "value": 4.4719783431901305e-13,
+      "max": 1e-08,
+      "basis": "tolerance"
+    },
+    "V4_radau_tolerance_gap_max_rel": {
+      "kind": "bound",
+      "value": 8.573142196155459e-13,
+      "max": 1e-08,
+      "basis": "tolerance"
+    },
+    "V5_two_point_vs_polyfit_kcal": {
+      "kind": "bound",
+      "value": 3.410605131648481e-13,
+      "max": 1e-09,
+      "basis": "identity"
+    },
+    "V5_Eapp_vs_central_difference_kcal": {
+      "kind": "bound",
+      "value": 1.6630252730465145e-10,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "unit": "kcal/mol"
+    },
+    "V5_k1_implied_residual_sum": {
+      "kind": "bound",
+      "value": 4.6351811278100286e-15,
+      "max": 1e-12,
+      "basis": "identity"
+    },
+    "V5_k8_implied_residual_sum": {
+      "kind": "bound",
+      "value": 1.9984014443252818e-14,
+      "max": 1e-12,
+      "basis": "identity"
+    },
+    "V6_check_values_reproduced": {
+      "kind": "exact",
+      "value": 130,
+      "structural": true,
+      "note": "assert_check_values raises unless every row is within its rtol"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "R1_eth_k1_800_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_eth_k2_800_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_eth_k5_800_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_eth_k6_800_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_eth_k8_800_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "standard error taken as 2k/t"
+    ],
+    "R1_eth_k1_825_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_eth_k2_825_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_eth_k5_825_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_eth_k6_825_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_eth_k8_825_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "standard error taken as 2k/t"
+    ],
+    "R1_pro_k1_800_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_pro_k2_800_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_pro_k3_800_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_pro_k4_800_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_pro_k5_800_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_ibu_k1_775_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_ibu_k2_775_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_ibu_k3_775_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_ibu_k8_775_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_ibu_k12_775_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_ibu_k14_775_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_ibu_k15_775_dev_SE": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "standard error taken as 2k/t"
+    ],
+    "R1_n_comparisons": [],
+    "R1_n_within_z95_count": [
+      "part I Table 3 k8 read with 10^11",
+      "standard error taken as 2k/t"
+    ],
+    "R1_eth_k1_E2pt_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k1_E2pt_halfunits": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k1_A2pt": [
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k1_A2pt_halfunits": [
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k2_E2pt_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k2_E2pt_halfunits": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k2_A2pt": [
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k2_A2pt_halfunits": [
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k5_E2pt_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k5_E2pt_halfunits": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k5_A2pt": [
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k5_A2pt_halfunits": [
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k6_E2pt_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k6_E2pt_halfunits": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k6_A2pt": [
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k6_A2pt_halfunits": [
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k8_E2pt_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k8_E2pt_halfunits": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k8_A2pt": [
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k8_A2pt_halfunits": [
+      "T = t + 273 K everywhere",
+      "part I Table 3 k8 read with 10^11"
+    ],
+    "R1_two_point_max_abs_halfunits_k2_k5_k6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R1_eth_k1_implied_k775": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "implied 775 C value with E one half-unit high"
+    ],
+    "R1_eth_k1_implied_k775_over_line": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "implied 775 C value with E one half-unit high"
+    ],
+    "R1_eth_k1_implied_k775_rel_per_halfunit_E": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "implied 775 C value with E one half-unit high"
+    ],
+    "R1_eth_k8_implied_k775": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "implied 775 C value with E one half-unit high"
+    ],
+    "R1_eth_k8_implied_k775_over_line": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "implied 775 C value with E one half-unit high"
+    ],
+    "R1_eth_k8_implied_k775_rel_per_halfunit_E": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "implied 775 C value with E one half-unit high"
+    ],
+    "R2_pro_Eapp_T5weights_kcal": [
+      "E_app as the unweighted mean of E1, E2"
+    ],
+    "R2_pro_Eapp_T6_775_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "E_app as the unweighted mean of E1, E2"
+    ],
+    "R2_pro_Eapp_T6_800_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "E_app as the unweighted mean of E1, E2"
+    ],
+    "R2_pro_Eapp_T6_825_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "E_app as the unweighted mean of E1, E2"
+    ],
+    "R2_pro_Eapp_T_span_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere",
+      "E_app as the unweighted mean of E1, E2"
+    ],
+    "R2_pro_Eapp_halfunits": [
+      "E_app as the unweighted mean of E1, E2"
+    ],
+    "R2_ibu_F": [
+      "F without degrees of freedom"
+    ],
+    "R2_ibu_Fcrit95_102_103": [
+      "F_crit at the 90 % level"
+    ],
+    "R2_ibu_Fcrit95_120_120": [
+      "F_crit at the 90 % level"
+    ],
+    "R2_ibu_Fcrit_halfunits_vs_print": [
+      "F_crit at the 90 % level"
+    ],
+    "R2_ibu_F_halfunits_vs_print": [
+      "F without degrees of freedom"
+    ],
+    "R2_z95_two_sided": [
+      "band 1.645 (one-sided 95 %) for 1.96"
+    ],
+    "R2_eth_m2_k6_E2pt_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_eth_m2_k6_diff_SE800": [
+      "standard error taken as 2k/t"
+    ],
+    "R2_pro_m2_k11_t_minus_z_halfunits": [
+      "standard error taken as 2k/t",
+      "band 1.645 (one-sided 95 %) for 1.96"
+    ],
+    "R2_Kc1_vantHoff_dU_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc5_vantHoff_dU_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc2_vantHoff_dU_kcal": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc1_partII_over_partI_775": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc1_partII_band_775": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc1_partII_over_partI_800": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc1_partII_band_800": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc1_partII_over_partI_825": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc1_partII_band_825": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc5_partII_over_partI_775": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc5_partII_band_775": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc5_partII_over_partI_800": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc5_partII_band_800": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc5_partII_over_partI_825": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc5_partII_band_825": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_Kc_n_outside_band_count": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R2_eth_m3_n_t_beyond_z_count": [
+      "standard error taken as 2k/t"
+    ],
+    "R2_pro_m1_n_t_beyond_z_count": [
+      "band 1.645 (one-sided 95 %) for 1.96"
+    ],
+    "R3_C3H6_C2H2_ethane_over_propane_k_800": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R3_factor_2C2H6_row4_Estar": [
+      "A compared by mantissa only",
+      "superposed A read one printed unit high"
+    ],
+    "R3_k_C3H6_eth_800": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R3_k_C3H6_pro_800": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R3_factor_T7_row7_Pstar": [
+      "superposed A read one printed unit high"
+    ],
+    "R3_factor_butene_row11_Pstar": [
+      "superposed A read one printed unit high"
+    ],
+    "R3_factor_row12_Bstar": [
+      "A compared by mantissa only",
+      "superposed A read one printed unit high"
+    ],
+    "R3_factor_row13_Bstar": [
+      "superposed A read one printed unit high"
+    ],
+    "R3_factor_row19_iBstar": [
+      "superposed A read one printed unit high"
+    ],
+    "R3_k_factor_800_E65p21_vs_65p20": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R3_k_factor_800_E35p50_vs_35p00": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R3_partI_T7_rows": [],
+    "R3_partI_T7_identical": [
+      "part I Table 3 k8 read with 10^11",
+      "superposed A read one printed unit high",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)"
+    ],
+    "R3_partII_T6_rows": [],
+    "R3_partII_T6_identical": [
+      "part I Table 3 k8 read with 10^11",
+      "superposed A read one printed unit high",
+      "superposed rows compared on A and reaction only"
+    ],
+    "R3_partII_T6_A_differs": [
+      "part I Table 3 k8 read with 10^11",
+      "superposed A read one printed unit high"
+    ],
+    "R3_partII_T6_E_differs": [
+      "superposed A read one printed unit high",
+      "superposed rows compared on A and reaction only"
+    ],
+    "R3_union_ethane_propane_reactions": [],
+    "R3_T7_reactions_in_union": [
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)"
+    ],
+    "V1_n_reactions_unbalanced": [
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)"
+    ],
+    "TC_eth_Ve_X0p6_l": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_share_r1_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "share read locally (outlet r1 over ethane consumption)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_local_ethane_share_r1_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_local_r1_fraction_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_Q1_over_Kc1_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_wt_pct_C2H4_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_wt_pct_H2_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_wt_pct_CH4_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_wt_pct_C3H6_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_wt_pct_C3H8_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_wt_pct_C2H2_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_wt_pct_C4H6_X0p6": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_X_at_Ve_1l": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_Ve_Xp0p75_l": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_X_ethane_at_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_wt_pct_C2H4_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_wt_pct_CH4_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_wt_pct_C3H6_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_wt_pct_H2_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_wt_pct_C2H6_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_wt_pct_C6_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_wt_pct_C2H2_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_wt_pct_C4H8_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_wt_pct_C4H6_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_row6E_wt_pct_C3H6_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_row6E_wt_pct_C2H2_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_row6E_wt_pct_C4H6_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_mix_row7P_wt_pct_C4H8_Xp0p75": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "R5_row6E_C3H6_drop_wt_pct": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "TC_eth_r1only_irrev_Ve_X0p6_l": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "closed form without the mole-number change"
+    ],
+    "TC_eth_r1only_Xeq": [
+      "T = t + 273 K everywhere"
+    ],
+    "TC_eth_r1only_rev_Ve_X0p6_l": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "T = t + 273 K everywhere"
+    ],
+    "R4_S1_minus_level": [
+      "R = 1.987e-3 kcal/(mol K) everywhere",
+      "part I Table 3 k8 read with 10^11",
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4",
+      "reverse step of reaction 1 dropped",
+      "share read locally (outlet r1 over ethane consumption)",
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "V1_eth_balance_max_rel": [
+      "ethane reaction 2 integrated as C2H6 -> C3H8 + CH4"
+    ],
+    "V1_mix_balance_max_rel": [
+      "part I Table 7 row 4 as printed (C3H6 -> 3C2H4)"
+    ],
+    "V2_closed_form_gap": [
+      "closed form without the mole-number change"
+    ],
+    "V2_order_min": [
+      "each level extrapolated from its own pair (second order)"
+    ],
+    "V2_order_max": [
+      "each level extrapolated from its own pair (second order)"
+    ],
+    "V2_finest_difference_over_roundoff": [
+      "one grid six times in the order ladder"
+    ],
+    "V3_pymrm_vs_quadrature_rel": [
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "V3_equilibrium_gap": [
+      "equilibrium check against K_c1 at 825 C"
+    ],
+    "V5_two_point_vs_polyfit_kcal": [
+      "T = t + 273 K everywhere",
+      "polyfit route at T = t + 273"
+    ],
+    "V5_Eapp_vs_central_difference_kcal": [
+      "E_app as the unweighted mean of E1, E2",
+      "central difference with R = 1.987e-3"
+    ],
+    "V5_k1_implied_residual_sum": [
+      "implied 775 C value with E one half-unit high"
+    ],
+    "V5_k8_implied_residual_sum": [
+      "implied 775 C value with E one half-unit high"
+    ],
+    "R4_corners_Xeq_min": [
+      "T = t + 273 K everywhere"
+    ],
+    "R4_corners_Xeq_max": [
+      "T = t + 273 K everywhere"
+    ],
+    "R4_corners_S1_end_min": [
+      "T = t + 273 K everywhere",
+      "share read locally (outlet r1 over ethane consumption)"
+    ],
+    "R4_corners_S1_end_max": [
+      "T = t + 273 K everywhere",
+      "share read locally (outlet r1 over ethane consumption)"
+    ],
+    "R4_corners_n_above_level": [
+      "share read locally (outlet r1 over ethane consumption)"
+    ],
+    "R4_corners_n_crossings": [
+      "share read locally (outlet r1 over ethane consumption)"
+    ],
+    "V4_pymrm_vs_radau_max_rel": [
+      "plug-flow values from 4000 cells, not extrapolated"
+    ],
+    "V4_radau_tolerance_gap_max_rel": [
+      "Radau second run at rtol 1e-4"
+    ]
+  },
+  "rows": {
+    "defined": 24,
+    "recorded": 24
+  }
+}

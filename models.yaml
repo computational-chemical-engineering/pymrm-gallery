@@ -3858,6 +3858,42 @@ models:
     page: pages/C2.13-voltz-co-propylene-oxidation/
     related: [I1.2, C1.1, C2.1, C2.10]
 
+  - id: C2.8
+    slug: sundaram-froment-thermal-cracking
+    title: "Sundaram and Froment (1977): steam cracking, does the superposed mixture scheme follow from the single-feed fits?"
+    description: >
+      Steam cracking of ethane, propane and butanes by molecular schemes fitted
+      per feed: the chain of printed constants from per-temperature estimates to
+      Arrhenius lines to the superposed mixture schemes, tested link by link,
+      with ethane model III and the ethane-propane scheme in an isothermal plug
+      flow in the equivalent reactor volume.
+    section: C
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S2]
+    phases: [gas]
+    predicts: [rate constants, Arrhenius parameters, product distribution, conversion]
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, compute_boundary_values, find_roots, observed_orders]
+    reference:
+      authors: ["Sundaram, K. M.", "Froment, G. F."]
+      year: 1977
+      container: "Chemical Engineering Science 32, 601-608 (part I) and 609-617 (part II, doi 10.1016/0009-2509(77)80226-1)"
+      doi: 10.1016/0009-2509(77)80225-X
+    data: {tier: 2, method: table, status: complete}
+    note: >
+      Catalogue line: radical network, molecular scheme. Built from both parts.
+      The mixture fits cannot be repeated (feeds, equivalent volumes and
+      temperature profiles of the mixture runs are not printed); the page tests
+      the printed chain instead: 9 <!-- claim: R3_partI_T7_identical --> of
+      10 <!-- claim: R3_partI_T7_rows --> rows of part I Table 7 and
+      17 <!-- claim: R3_partII_T6_identical --> of 23 <!-- claim: R3_partII_T6_rows -->
+      rows of part II Table 6 equal their cited single-feed entries, and the
+      ethane and propane fits of C3H6 = C2H2 + CH4 differ by a factor
+      97.4 <!-- claim: R3_C3H6_C2H2_ethane_over_propane_k_800 --> at 800 C.
+    page: pages/C2.8-sundaram-froment-thermal-cracking/
+    related: [C2.1, C2.10, C2.13]
+
   - id: C2.11
     slug: borman-westerterp-eo-selectivity
     title: "Ethene epoxidation selectivity over silver (Borman and Westerterp)"
