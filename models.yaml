@@ -3937,13 +3937,13 @@ models:
       chain is intact (over all fits, the sum of squares of the printed constants
       departs from the printed phi_min by a relative
       0.0253 <!-- claim: R1_max_abs_ratio_minus_1_all30 --> at most, once two
-      misprinted concentrations are corrected). The temperature effect follows,
+      misprinted concentrations are corrected). The temperature effect follows from eqs 3/7,
       but the H2S effect is overstated: at the highest H2S the recommended
       equations give 3.21 <!-- claim: R3_S37_over_Smeas_top_548 -->,
       3.06 <!-- claim: R3_S37_over_Smeas_top_573 --> and
       2.56 <!-- claim: R3_S37_over_Smeas_top_598 --> times the measured
-      selectivity, and the data up to the highest H2S printed do not show the
-      approach to a constant maximum.
+      selectivity, and the data do not show the
+      approach to a constant maximum on the printed bounds.
     section: C
     status: published
     tier: T1
