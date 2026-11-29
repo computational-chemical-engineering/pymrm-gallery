@@ -1,0 +1,45 @@
+# Sundaram and Froment (1977), Arrhenius parameters k = A exp(-E/RT) of the single-feed fits,
+# read from 300 to 400 dpi renders of the page images (exponents at 400 dpi).
+# Part I Table 3 (ethane model III, p. 604, PDF 4), part I Table 6 (propane model I, p. 606, PDF 6),
+# part II Table 3 (iso-butane model II, p. 612, PDF 4), part II Table 5 (n-butane model II, p. 614, PDF 6).
+# Reactions: part I Tables 1 and 4, part II Tables 1 and 4. source as printed (blank: none printed).
+part,table,journal_page,pdf_page,feed,coefficient,reaction,A,E,dagger,source
+I,3,604,4,ethane,k1,C2H6 = C2H4 + H2,4.652e13,65.20,0,
+I,3,604,4,ethane,k2,2C2H6 -> C3H8 + CH4,3.850e11,65.25,0,
+I,3,604,4,ethane,k5,C3H6 = C2H2 + CH4,9.814e8,36.92,0,
+I,3,604,4,ethane,k6,C2H2 + C2H4 -> C4H6,1.026e12,41.26,1,
+I,3,604,4,ethane,k8,C2H4 + C2H6 -> C3H6 + CH4,7.083e13,60.43,1,
+I,6,606,6,propane,k1,C3H8 -> C2H4 + CH4,4.692e10,50.60,0,
+I,6,606,6,propane,k2,C3H8 = C3H6 + H2,5.888e10,51.29,0,
+I,6,606,6,propane,k3,C3H8 + C2H4 -> C2H6 + C3H6,2.536e13,59.06,1,
+I,6,606,6,propane,k4,2C3H6 -> 3C2H4,1.514e11,55.80,0,
+I,6,606,6,propane,k5,2C3H6 -> 0.5C6 + 3CH4,1.423e9,45.50,0,
+I,6,606,6,propane,k6,C3H6 = C2H2 + CH4,3.794e11,59.39,0,
+I,6,606,6,propane,k7,C3H6 + C2H6 -> C4H8 + CH4,5.553e14,60.01,1,
+I,6,606,6,propane,k8,C2H6 = C2H4 + H2,4.652e13,65.20,0,
+I,6,606,6,propane,k9,C2H4 + C2H2 -> C4H6,1.026e12,41.26,1,
+II,3,612,4,iso-butane,k1,i-C4H10 = i-C4H8 + H2,3.046e11,54.40,0,-
+II,3,612,4,iso-butane,k2,i-C4H10 -> C3H6 + CH4,4.245e11,54.43,0,
+II,3,612,4,iso-butane,k3,i-C4H10 + C2H4 -> 2-C4H8 + C2H6,7.320e8,30.24,1,
+II,3,612,4,iso-butane,k6,2C3H6 -> 3C2H4,1.514e11,55.80,0,P
+II,3,612,4,iso-butane,k7,C3H6 = C2H2 + CH4,3.794e11,59.39,0,P
+II,3,612,4,iso-butane,k8,C3H6 + H2 -> C2H4 + CH4,5.770e9,35.00,1,-
+II,3,612,4,iso-butane,k9,2C2H6 -> C3H8 + CH4,3.750e12,65.25,0,E*
+II,3,612,4,iso-butane,k10,C2H6 = C2H4 + H2,4.652e13,65.21,0,E
+II,3,612,4,iso-butane,k11,C2H4 + C2H2 -> C4H6,1.026e12,41.26,1,E
+II,3,612,4,iso-butane,k12,2-C4H8 -> C6+,2.559e7,32.54,0,-
+II,3,612,4,iso-butane,k14,i-C4H8 -> C3H4 + CH4,6.374e15,74.00,0,
+II,3,612,4,iso-butane,k15,C3H4 -> C6+,3.504e4,14.50,0,
+II,5,614,6,n-butane,k1,n-C4H10 -> C3H6 + CH4,5.822e12,59.64,0,-
+II,5,614,6,n-butane,k3,n-C4H10 -> 2C2H4 + H2,4.459e14,70.68,0,
+II,5,614,6,n-butane,k4,2C3H6 -> 3C2H4,1.514e11,55.80,0,P
+II,5,614,6,n-butane,k5,C3H6 = C2H2 + CH4,3.794e11,59.39,0,P
+II,5,614,6,n-butane,k6,2C3H6 -> 0.5C6+ + 3CH4,1.423e9,45.50,0,P
+II,5,614,6,n-butane,k7,C3H6 + H2 -> C2H4 + CH4,5.770e9,35.50,1,i-B
+II,5,614,6,n-butane,k8,C2H6 = C2H4 + H2,4.652e13,65.21,0,E
+II,5,614,6,n-butane,k9,2C2H6 -> C3H8 + CH4,3.750e12,65.25,0,E*(i-B)
+II,5,614,6,n-butane,k10,C2H4 + C2H2 -> C4H6,1.026e12,41.26,1,E
+II,5,614,6,n-butane,k11,C4H8 -> C6+,7.685e6,29.84,0,-
+II,5,614,6,n-butane,k12,n-C4H10 -> C2H4 + C2H6,4.099e12,61.31,0,-
+II,5,614,6,n-butane,k13,n-C4H10 = 1-C4H8 + H2,1.637e12,62.36,0,-
+II,5,614,6,n-butane,k14,C3H6 + C2H6 -> 1-C4H8 + CH4,5.553e14,60.01,1,P

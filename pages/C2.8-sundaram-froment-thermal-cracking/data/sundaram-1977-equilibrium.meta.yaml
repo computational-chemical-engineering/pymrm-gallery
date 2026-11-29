@@ -1,0 +1,48 @@
+dataset_id: sundaram-1977-equilibrium
+title: "Equilibrium constants K_c (part I text tables, part II Tables 1 and 4)"
+status: complete
+
+source:
+  authors: ["Sundaram, K. M.", "Froment, G. F."]
+  year: 1977
+  container: "Chemical Engineering Science 32, 601-608 (part I) and 609-617 (part II)"
+  doi: "10.1016/0009-2509(77)80225-X"
+  access: "institutional subscription, TU Eindhoven (lawful access); part II doi 10.1016/0009-2509(77)80226-1"
+  licence: "all rights reserved (facts extracted; no page image reproduced)"
+
+provenance_tier:
+  tier: 2
+  note: >
+    Printed equilibrium constants; the papers do not state their thermochemical source.
+
+acquisition:
+  method: table
+  figure: "Part I p. 603 (PDF 3) and p. 605 (PDF 5); part II Table 1 (p. 611, PDF 3) and Table 4 (p. 614, PDF 6)"
+  tool: "poppler pdftoppm at 250 to 400 dpi; every value read from the rendered page image, not the text layer"
+  procedure: >
+    The scans' text layer drops subscripts and prints the decimal point as a gap, so each entry
+    was read from the image and compared with an independent image reading in the build plan's
+    equations file; the strings agree. Values are kept as printed strings (load with dtype=str),
+    so the number of printed digits is part of the data.
+  operator: "Claude Opus 5.5 (assisted), reviewed by the gallery maintainers"
+  date: 2026-11-29
+  estimated_error: "None beyond the printed rounding (half a unit of the last printed digit)."
+
+columns:
+  - {name: part, unit: "-", description: "I or II"}
+  - {name: journal_page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+  - {name: label, unit: "-", description: "page label"}
+  - {name: reaction, unit: "-", description: "reaction"}
+  - {name: kind, unit: "-", description: "table (value at T_C) or form (K0 exp(-dU/RT))"}
+  - {name: T_C, unit: "degC", description: "temperature of a table value"}
+  - {name: Kc, unit: "mol/l", description: "printed value"}
+  - {name: K0, unit: "mol/l", description: "printed pre-factor"}
+  - {name: dU, unit: "kcal/mol", description: "printed energy"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3). The original figure and
+  table images are NOT reproduced.

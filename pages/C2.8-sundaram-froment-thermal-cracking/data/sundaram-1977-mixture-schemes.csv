@@ -1,0 +1,39 @@
+# Sundaram and Froment (1977), superposed mixture schemes as printed, read from 300 dpi renders of
+# the page images (II Table 6 row 12 exponent at 800 dpi by the plan; 13 confirmed here at 300 dpi).
+# Part I Table 7 (ethane-propane, p. 607, PDF 7); part II Table 6 (mixtures with n-butane, p. 615, PDF 7).
+# reaction is printed text (part I row 4 prints "C3H6 -> 3C2H4"). Mixture columns of II Table 6:
+# x included, - not included, (a)/(b) footnote marks; part I has no mixture columns.
+part,table,journal_page,pdf_page,no,reaction,A,E,dagger,source,nB_iB,nB_E,nB_P,nB_E_P
+I,7,607,7,1,C3H8 -> C2H4 + CH4,4.692e10,50.60,0,P,,,,
+I,7,607,7,2,C3H8 = C3H6 + H2,5.888e10,51.29,0,P,,,,
+I,7,607,7,3,C3H8 + C2H4 -> C2H6 + C3H6,2.536e13,59.06,1,P,,,,
+I,7,607,7,4,C3H6 -> 3C2H4,1.514e11,55.80,0,P,,,,
+I,7,607,7,5,2C3H6 -> 0.5C6 + 3CH4,1.423e9,45.50,0,P,,,,
+I,7,607,7,6,C3H6 = C2H2 + CH4,3.794e11,59.39,0,P,,,,
+I,7,607,7,7,C3H6 + C2H6 -> C4H8 + CH4,1.0e14,60.01,1,P*,,,,
+I,7,607,7,8,C2H6 = C2H4 + H2,4.652e13,65.20,0,E,,,,
+I,7,607,7,9,C2H4 + C2H2 -> C4H6,1.026e12,41.26,1,E,,,,
+I,7,607,7,10,C2H4 + C2H6 -> C3H6 + CH4,7.083e13,60.43,1,E,,,,
+II,6,615,7,1,C2H6 = C2H4 + H2,4.652e13,65.21,0,E,x,x,x,x
+II,6,615,7,2,C3H6 = C2H2 + CH4,3.794e11,59.39,0,P,x,x,x,x
+II,6,615,7,3,C2H2 + C2H4 -> C4H6,1.026e12,41.26,1,E,x,x,x,x
+II,6,615,7,4,2C2H6 -> C3H8 + CH4,3.75e12,65.25,0,E*,x,x(a),x,x
+II,6,615,7,5,C2H4 + C2H6 -> C3H6 + CH4,7.083e13,60.43,1,E,-,x,x,x
+II,6,615,7,6,C3H8 = C3H6 + H2,5.888e10,51.29,0,P,-,-,x,x
+II,6,615,7,7,C3H8 -> C2H4 + CH4,4.692e10,50.60,0,P,-,-,x,x
+II,6,615,7,8,C3H8 + C2H4 -> C2H6 + C3H6,2.536e13,59.06,1,P,-,-,x,x
+II,6,615,7,9,2C3H6 -> 3C2H4,1.514e11,55.80,0,P,x,x,x,x
+II,6,615,7,10,2C3H6 -> 0.5C6+ + 3CH4,1.423e9,45.50,0,P,x,x,x,x
+II,6,615,7,11,C3H6 + C2H6 -> 1-C4H8 + CH4,1.0e14,60.01,1,P*,x,x,x(b),x
+II,6,615,7,12,n-C4H10 -> C3H6 + CH4,7.0e13,59.64,0,B*,x,x,x,x
+II,6,615,7,13,n-C4H10 -> 2C2H4 + H2,7.0e14,70.68,0,B*,x,x,x,x
+II,6,615,7,14,n-C4H10 -> C2H4 + C2H6,4.099e12,61.31,0,B,x,x,x,x
+II,6,615,7,15,n-C4H10 = 1-C4H8 + H2,1.637e12,62.36,0,B,x,x,x,x
+II,6,615,7,16,C3H6 + H2 -> C2H4 + CH4,5.770e9,35.0,1,i-B,x,x,-,-
+II,6,615,7,17,1-C4H8 -> C6+,7.685e6,29.84,0,B,x,x,x,x
+II,6,615,7,18,i-C4H10 = i-C4H8 + H2,3.046e11,54.40,0,i-B,x,-,-,-
+II,6,615,7,19,i-C4H10 -> C3H6 + CH4,5.0e11,54.43,0,i-B*,x,-,-,-
+II,6,615,7,20,i-C4H10 + C2H4 -> 2-C4H8 + C2H6,7.320e8,30.24,1,i-B,x,-,-,-
+II,6,615,7,21,i-C4H8 -> C3H4 + CH4,6.374e15,74.0,0,i-B,x,-,-,-
+II,6,615,7,22,2-C4H8 -> C6+,2.559e7,32.54,0,i-B,x,-,-,-
+II,6,615,7,23,C3H4 -> C6+,3.504e4,14.5,0,i-B,x,-,-,-
