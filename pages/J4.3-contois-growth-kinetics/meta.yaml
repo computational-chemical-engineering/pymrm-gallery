@@ -4,7 +4,7 @@ id: J4.3
 slug: contois-growth-kinetics
 title: "Contois: does doubling the feed double the half-saturation constant?"
 section: J
-status: planned
+status: published
 tier: T2
 priority: P2
 structures: [S1]
@@ -47,7 +47,7 @@ data:
 
 validation:
   - "Every row of an independent check-value table (explicit normal equations, Cramer's rule, incomplete beta, closed forms checked against solve_ivp) reproduced by the page's functions"
-  - "The tables check themselves: column identity and eq. (2) within rounding, no misprint"
+  - "The tables check themselves: column identity and eq. (2) within rounding, no misprint found in the columns they cover (R and Table 3's S_e have no companion column)"
   - "Symbolic identities (sympy): eq. (9) to eq. (10), eq. (12) equal to Monod within one culture, washout independent of S0 under eq. (8), Novick's algebra"
   - "Batch and chemostat marches against closed forms, orders between 0.9 and 1.1 <!-- claim: chem_march_order --> on five levels, invariant s + p = 1 kept to round-off"
   - "A break table; every non-structural claim fails at least one row"

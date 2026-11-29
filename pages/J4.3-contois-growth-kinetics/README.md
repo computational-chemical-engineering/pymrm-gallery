@@ -19,8 +19,8 @@ example, and marches eq. (12) in a pymrm chemostat checked against its closed fo
 
 The common-R_m fit, which is what the paper's Fig. 4 draws, reproduces the four
 printed slopes within 1.8 % <!-- claim: m3_dev_maxabs -->, not exactly (the
-individual determinations are not printed). Doubling the feed raised A by
-1.587 <!-- claim: A_ratio_pair2 --> ± 0.156 <!-- claim: A_ratio_se_pair2 -->
+individual determinations are not printed). Doubling the feed raised A by a factor of
+1.587 <!-- claim: A_ratio_pair2 --> ± 0.156 <!-- claim: A_ratio_se_pair2 --> (standard error)
 (pair 2, Fieller confidence interval 1.198 <!-- claim: A_ratio_fieller_lo_pair2 --> to
 2.020 <!-- claim: A_ratio_fieller_hi_pair2 -->) and
 1.563 <!-- claim: A_ratio_pair3 --> ± 0.106 <!-- claim: A_ratio_se_pair3 --> (pair 3,
@@ -40,7 +40,7 @@ Novick's intercept is 0.705 <!-- claim: novick_a_over_bS0low_pair2 --> and
 point estimate, confidence ranges -0.02 <!-- claim: novick_lo_pair2 --> to
 4.06 <!-- claim: novick_hi_pair2 --> and 0.16 <!-- claim: novick_lo_pair3 --> to
 1.90 <!-- claim: novick_hi_pair3 -->: not shown to be small, and in pair 2 not shown to
-be real (as the paper says, p. 47). With eq. (2)'s
+be real (the paper, p. 47, says its precision cannot decide whether a is real). With eq. (2)'s
 Se in place of Table 3's measured column, pair 3 gives
 3.76 <!-- claim: A_ratio_pair3_eq2_Se -->. The batch example of p. 49 takes
 10.141 <!-- claim: batch_t_1e6_to_1e8_h --> h by the closed form ("c. 10 hr.").

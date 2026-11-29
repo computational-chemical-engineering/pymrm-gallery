@@ -32,7 +32,7 @@
 # $A = bS_0$, eq. (8). Substituted back, that makes the specific growth rate a
 # function of population density as well as of nutrient, $R = u_m S/(BP + S)$,
 # eq. (12), the law now called Contois kinetics. This page refits his printed
-# tables and asks the one question the tables can answer: when the feed doubles,
+# tables and asks the question the tables can answer: when the feed doubles,
 # does $A$ double?
 
 # %%
@@ -96,7 +96,9 @@ T_START = time.time()
 # under Contois. J4.1 makes the same point for batch growth, where Contois
 # kinetics is a reparameterised Monod law at one initial condition.
 #
-# **The experiment that decides it** is two cultures that differ only in $S_0$.
+# **The experiment that decides it** is two cultures that differ, by design, in $S_0$. The page treats
+# equal conditions apart from the feed as a premise (the yields $c = cS_0/S_0$ of the
+# two cultures of a pair differ by +2.8 % and -7.0 %).
 # Contois ran it twice: cultures 2A and 2B (succinate limited, Table 2) and 3A and
 # 3B (ammonium limited, Table 3), each pair with the feed doubled. Monod predicts
 # an $A$ ratio $r = A_2/A_1$ of 1; eq. (8) predicts $r = \rho = S_{0,2}/S_{0,1}$,
@@ -145,10 +147,10 @@ T_START = time.time()
 # fits eq. (7) with $1/R_m$ common to the pair and one slope $A_i/R_m$ per culture,
 # so $r = A_2/A_1$ is the ratio of the two slopes. Two nested submodels are tested
 # against it by an F test: Monod ($A$ common) and eq. (9) ($A_i = bS_{0,i}$). The
-# common $R_m$ is the paper's own premise: its argument from eq. (6) to eq. (8),
+# common $R_m$ is a premise the paper's argument needs but does not state: its argument from eq. (6) to eq. (8),
 # *"the ratio of the values of A for each of two such cultures is equal to the
-# ratio of their values of S₀"* (p. 46), holds only if $R_m$ is the same in both,
-# which the paper does not say. In each panel of Fig. 4 the two dashed lines
+# ratio of their values of S₀"* (p. 46), holds only if $R_m$ is the same in both
+# (p. 46). In each panel of Fig. 4 the two dashed lines
 # meet the y-axis at one point, which is what a common $R_m$ draws.
 #
 # **Novick's form** (p. 47) with two feeds gives $a/(b'S_{0,1}) = (\rho - r)/(r - 1)$:
@@ -171,17 +173,20 @@ T_START = time.time()
 # the constants of the batch example of p. 49, the 2 % replicate error of p. 42)
 # are rows of `contois1959-printed-numbers.csv`; the cell below reads them.
 #
-# Assumptions of the fits, each stated because the paper does not print it:
+# Assumptions and choices of the fits:
 #
 # 1. **Rows are table averages.** The footnotes say *"Values of R and Pₑ are
 #    averages of several determinations"*; the number of determinations is not
 #    printed. The page fits the printed averages as independent points with equal
 #    weight. The printed slopes were probably fitted to the individual
-#    determinations, which is why no route reproduces them exactly.
+#    determinations, which would explain why no route tried here reproduces them exactly.
 # 2. **Errors are in R only.** The paper states one error, *"Replicate estimates
 #    were found to have a standard error of c. 2 % of the mean of the estimates"*
 #    (p. 42), for $R$. Errors in $S_e$ are not modelled. The F tests and standard
-#    errors are conditional on that and on rows being independent. The residual scatter
+#    errors are conditional on that and on rows being independent. The fits are
+#    ordinary least squares of 1/R, so the Fieller intervals and F tests assume
+#    independent, equal-variance Gaussian errors in 1/R; given that the stated error is in R
+#    and the scatter is several times larger, they are approximate. The residual scatter
 #    of R about the fit is several times the stated 2 % (R4), so the F tests, which use
 #    the residual variance, weigh mostly something other than replicate error in R.
 # 3. **Rows used.** Rows with $R = 0$ (the $cS_0$ rows) are not growth points and are
@@ -214,9 +219,9 @@ print(f"replicate standard error of R (p. 42): {100 * PV['replicate_se_R_rel']:.
 #
 # - `contois1959-tables1-3.csv`: Tables 1 to 3 (pp. 44-45), six cultures, every
 #   cell as printed (read with `dtype=str`, so the printed digits are kept). Each
-#   cell was read on a 400 ppi crop at digit scale and checked against the
-#   column identity $P_e + (cS_0 - P_e) = cS_0$, which also separates the
-#   look-alike digits 3 and 8 of this typeface.
+#   cell was read on a 400 ppi crop at digit scale; the $P_e$ and $cS_0 - P_e$ columns are
+#   checked against the column identity $P_e + (cS_0 - P_e) = cS_0$, which also separates
+#   the look-alike digits 3 and 8 of this typeface.
 # - `contois1959-printed-numbers.csv`: the four slopes (p. 47), the batch example
 #   (p. 49) and the replicate error (p. 42).
 # - `check_values.csv`: independent values of the page's functions at the stated
@@ -257,7 +262,7 @@ def halfunit_p(raw):
 
 
 _dd = M.numeric_tables(RAW)
-R_MAX = {c: float(_dd[_dd.culture == c].R.max()) for c in ("2B", "3B")}
+R_MAX = {c: float(_dd[_dd.culture == c].R.max()) for c in M.FIT_CULTURES}
 print(f"table study done (here {time.time() - T0:.2f} s)")
 _gap = TAB[np.rint(TAB.Pe * 100 + TAB.dP * 100).astype(int) != np.rint(TAB.cS0 * 100).astype(int)]
 _ratio = np.array(DATA["se_eq2_ratio_list"])
@@ -301,8 +306,8 @@ display(Markdown(
 #   only root; then extrapolated in $\Delta t$ after its order is checked on five
 #   levels by `pymrm.checks.observed_orders`.
 # - **Thresholds as roots.** The steady densities are roots by
-#   `find_roots` on their whole physical range ($D \in [0, R_m]$, $p \in [0, 1]$),
-#   each required to be unique.
+#   `find_roots` on their whole physical range ($p \in [0, 1]$ at each given $D$),
+#   each required to be unique; the washout rate is the closed form $u_m$.
 #
 # There is no spatial operator: this is a well-mixed vessel.
 
@@ -374,7 +379,7 @@ display(Markdown(
     f"\n\nThe pair fit with $R_m$ common, which is what Fig. 4 draws, gives all four within "
     f"{100 * DATA['m3_dev_maxabs']:.2f} %; four separate lines within "
     f"{100 * DATA['sep_dev_maxabs']:.2f} %; the same lines regressed the other way, 1/Se on 1/R "
-    f"(the printed wording), within {100 * DATA['sep_rev_dev_maxabs']:.2f} %, better only for 2B. Neither is exact, and no route from the printed "
+    f"(the printed wording), within {100 * DATA['sep_rev_dev_maxabs']:.2f} %, better only for 2B. Neither is exact, and no route tried from the printed "
     f"averages is: the regressions were presumably run on the individual determinations, "
     f"which are not printed. Half a unit of the printed 0.47 alone is "
     f"{100 * 0.005 / SLOPES['3A']:.1f} % of it. The match also identifies the $S_e$ column "
@@ -474,8 +479,8 @@ display(Markdown(
     f"intercept $a$ is of the size of $b'S_0$ of the low-feed culture. Over the 95 % interval of r "
     f"the ratio runs from {DATA['novick_lo_pair2']:.2f} to {DATA['novick_hi_pair2']:.2f} (pair 2) "
     f"and {DATA['novick_lo_pair3']:.2f} to {DATA['novick_hi_pair3']:.2f} (pair 3): not shown to be "
-    f"small, and in pair 2 not shown to be real, which is what the paper says of its "
-    f"precision.\n\n"
+    f"small (the paper, p. 47, says $a$, if real, would be small), and in pair 2 not shown to be "
+    f"real (the paper says its precision cannot decide whether $a$ is real).\n\n"
     f"**Equal washout rates** (p. 46). The paper argues from *\"the estimates of R_c are the "
     f"same for each culture with the same nitrogen and carbon sources\"*. Each culture's own "
     f"line, eq. (6) at $S_e = S_0$, gives $R_c$ = " +
@@ -485,9 +490,12 @@ display(Markdown(
     f"{max(DATA[f'Rc_{c}'] for c in M.FIT_CULTURES):.3f}, the two glucose cultures between "
     f"{min(DATA['Rc_1A'], DATA['Rc_1B']):.3f} and {max(DATA['Rc_1A'], DATA['Rc_1B']):.3f}: the "
     f"observation reproduces. These are eq. (6) evaluated on each culture's eq. (7) line, "
-    f"not the paper's graphical Fig. 2 intercepts; for 2B and 3B they fall below the culture's own "
-    f"largest steady R ({R_MAX['2B']:.2f}, {R_MAX['3B']:.2f}), which a washout rate cannot, so only "
-    f"their equality is reproduced. But it cannot decide eq. (8). Within each pair the observed "
+    f"not the paper's graphical Fig. 2 intercepts; for " +
+    ", ".join(f"{c} (largest steady R {R_MAX[c]:.2f})" for c in M.FIT_CULTURES
+              if DATA[f'Rc_{c}'] < R_MAX[c]) +
+    f" they fall below the culture's own largest steady R, which a washout rate cannot, so for "
+    f"those cultures the eq. (6) line values are not washout rates and only their equality is "
+    f"reproduced. But it cannot decide eq. (8). Within each pair the observed "
     f"ratio $R_{{c,2}}/R_{{c,1}}$ is {DATA['Rc_ratio_obs_pair2']:.3f} (relative standard error "
     f"{DATA['Rc_ratio_obs_relse_pair2']:.3f}) and {DATA['Rc_ratio_obs_pair3']:.3f} "
     f"({DATA['Rc_ratio_obs_relse_pair3']:.4f}); a Monod fit with constant $A$ predicts "
@@ -533,14 +541,14 @@ display(Markdown(
 # integrating at constant dilution rate gives *"a relationship ... which shows that
 # population density and concentration of limiting nutrient approach constant values
 # in time which are unique for each dilution rate less than the maximum specific
-# growth rate."* On the invariant line $s + p = 1$ the steady state is unique, and
-# washout is at $D_c = u_m = R_m/(1 + b)$, the maximum of eq. (12), not $R_m$.
+# growth rate."* On the invariant line $s + p = 1$ the positive steady state ($p > 0$) is unique below washout; washout itself, $p = 0$, also solves the
+# balances. Washout is at $D_c = u_m = R_m/(1 + b)$, the maximum of eq. (12), not $R_m$.
 
 # %%
 display(Markdown(
     f"At the p. 49 constants, washout is at $D_c = u_m$ = "
     f"{CF['chemostat_um_washout_D']:.6f} 1/h (eq. 12 at $s = 1$, $p = 0$, in closed form), and "
-    f"`find_roots` gives one steady density on $p \\in [0, 1]$ at each "
+    f"`find_roots` gives one steady density with $p > 0$, on $p \\in [0, 1]$, at each "
     f"dilution rate: $p^*$ = {ROOTS['pstar_D025_root']:.6f} at D = {D0} 1/h and "
     f"{ROOTS['pstar_D040_root']:.6f} at D = {D1} 1/h. After a step from D = {D0} to {D1} 1/h "
     f"the population reaches {TARGET} $p^*$ after {CF['chemostat_t_step_closed_h']:.3f} h by "
@@ -569,15 +577,16 @@ for i, (p, vals, rho) in enumerate(_tab):
     xs = np.arange(len(ROUTES)) + (i - 0.5) * 0.25
     ax[2].plot(xs, vals, "os"[i], color=(C_BLUE, C_GREEN)[i], ms=6, label=f"pair {p}")
     pr = list(M.PAIRS)[i]
-    ax[2].errorbar(xs[1], vals[1], yerr=DATA[f"A_ratio_se_{pr}"], color=(C_BLUE, C_GREEN)[i],
-                   capsize=3, lw=1)
+    _lo, _hi = DATA[f"A_ratio_fieller_lo_{pr}"], DATA[f"A_ratio_fieller_hi_{pr}"]
+    ax[2].errorbar(xs[1], vals[1], yerr=[[vals[1] - _lo], [_hi - vals[1]]],
+                   color=(C_BLUE, C_GREEN)[i], capsize=3, lw=1)
 ax[2].axhline(2.0, color=C_ORANGE, ls="--", lw=1.2, label="eq. (8): r = ρ")
 ax[2].axhline(1.0, color=C_GREY, ls=":", lw=1.2, label="Monod: r = 1")
 ax[2].set_xticks(range(len(ROUTES)), ["printed\nslopes", "common\n$R_m$", "separate\nlines",
                                        "R-space\nrelative", "R-space\nabsolute"], fontsize=7.5)
 ax[2].set_ylabel("A ratio r = A₂/A₁")
 ax[2].set_ylim(0.8, 2.3)
-ax[2].set_title("(c) r by route; bar: ±1 standard error", fontsize=9.5)
+ax[2].set_title("(c) r by route; bar: 95 % Fieller interval", fontsize=9.5)
 ax[2].legend(fontsize=7.5, loc="lower right")
 fig.tight_layout()
 plt.show()
@@ -638,7 +647,7 @@ display(Markdown(
     f"2 %; one printed cell moves pair 2's eq. (9) p to {P_HALF:.3f}; Fig. 5's form rejects pair 2 "
     f"instead of pair 3; the standard errors assume R errors only, independent rows and the printed "
     f"averages; the slope reproduction leaves up to {100 * DATA['m3_dev_maxabs']:.1f} % unexplained "
-    f"(individual determinations); Table 3's $S_e$ column alone moves pair 3's r to "
+    f"(probably the individual determinations); Table 3's $S_e$ column alone moves pair 3's r to "
     f"{DATA['A_ratio_pair3_eq2_Se']:.2f}."))
 
 # %% [markdown]
@@ -657,7 +666,7 @@ display(Markdown(
 #    levels each, observed orders from successive differences, a round-off margin,
 #    and the first-order Richardson value against the closed form.
 # 4. **Invariant.** Backward Euler keeps $s + p = 1$ in the chemostat to round-off.
-# 5. **Roots.** Steady densities are unique roots on their whole
+# 5. **Roots.** The steady density with $p > 0$ is a unique root on its whole
 #    physical range.
 #
 # Every claim that is not structural fails at least one row of the break table further down; each defect
@@ -916,9 +925,11 @@ print(f"claims no row fails: {_missing or 'none'}; structural (no row can move):
 #   changes with the error treatment and with which $S_e$ column is used; both are
 #   printed above.
 # - **Check a table against its own columns before fitting.** The column identity
-#   and eq. (2) caught no misprint here, and would have caught a 3/8 confusion.
-# - **To reuse the march**, pass another `rate(s, p)` to `march`; Andrews' inhibition
-#   (J4.2) or a product term (J4.4) drop in unchanged. Related: J4.1 (Monod, and
+#   and eq. (2) caught no misprint in the columns they cover, and would have caught a 3/8
+#   confusion there; R has no companion column.
+# - **To reuse the march**, pass another growth law as `rate(s, p)` in the scaled variables
+#   $s$, $p$ (for example Andrews' inhibition, J4.2; not run on this page). A model with a
+#   third field, such as the product of J4.4, needs a larger state. Related: J4.1 (Monod, and
 #   Contois as a batch reparameterisation), J4.2, J4.4, J4.6.
 
 # %%

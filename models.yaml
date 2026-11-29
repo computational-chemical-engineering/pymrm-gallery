@@ -6738,14 +6738,14 @@ models:
       experiment twice. Refitting his Tables 1-3 with R_m common to each pair
       (what his Fig. 4 draws, reproducing the four printed slopes within
       1.8 % <!-- claim: m3_dev_maxabs -->), doubling the feed raised A by
-      1.587 <!-- claim: A_ratio_pair2 --> and 1.563 <!-- claim: A_ratio_pair3 -->,
+      a factor of 1.587 <!-- claim: A_ratio_pair2 --> and 1.563 <!-- claim: A_ratio_pair3 -->,
       between 1 and 2; pair 2's 95 % interval contains 2. Constant A is rejected at 5 % in 6 <!-- claim: monod_rejected_count -->
       of 6 tests and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6, so
       proportionality is not established by these tables; Novick's intercept is
       not shown to be small, and in pair 2 not shown to be real. pymrm marches eqs. (11) and (12) in batch and
       in a chemostat against closed forms and finds thresholds as unique roots.
     section: J
-    status: planned
+    status: published
     tier: T2
     priority: P2
     structures: [S1]
@@ -6778,6 +6778,7 @@ models:
       tier: 1
       method: table
       status: complete
+    page: pages/J4.3-contois-growth-kinetics/
     related: [J4.1, J4.2, J4.4, J4.6]
 
   - id: J4.4
