@@ -3868,7 +3868,7 @@ models:
       with ethane model III and the ethane-propane scheme in an isothermal plug
       flow in the equivalent reactor volume.
     section: C
-    status: planned
+    status: published
     tier: T1
     priority: P2
     structures: [S2]
