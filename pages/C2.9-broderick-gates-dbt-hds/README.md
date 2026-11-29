@@ -10,11 +10,10 @@ selectivity S = r_HYD/r_HDS is strongly affected by temperature and H2S and "app
 constant maximum value" at high H2S (p. 670). This page rebuilds the chain from the printed
 data to the conclusion, without digitising anything:
 
-- the regression is intact: over all fits, once Table 4 rows 9 and 10 are read as below and
-  eq 10's "1 x" is read "1 +", the printed constants give the printed phi_min to a
-  largest relative departure of 0.0253 <!-- claim: R1_max_abs_ratio_minus_1_all30 -->, inside
-  the rounding band of the printed data, once the C_DBT of Table 4 rows 9 and 10 is read with
-  one more leading zero (as printed, eq 3 at 598 K gives 13.4 <!-- claim: R1_break_asprinted_eq3_598 --> times
+- the regression is intact: over all fits, once the C_DBT of Table 4 rows 9 and 10 is read with
+  one more leading zero and eq 10's "1 x" is read "1 +", the printed constants give the printed
+  phi_min to a largest relative departure of 0.0253 <!-- claim: R1_max_abs_ratio_minus_1_all30 -->,
+  inside the rounding band of the printed data (as printed, eq 3 at 598 K gives 13.4 <!-- claim: R1_break_asprinted_eq3_598 --> times
   phi_min);
 - the printed parameter bounds ("95% confidence limits") are not linearised intervals of an
   identifiable kind

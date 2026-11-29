@@ -1471,9 +1471,12 @@ say("The regression chain is intact: the printed constants give the printed phi_
     "<<g3:.1f>> standard deviations of the measured ratio). The H2S effect is "
     "overstated by the recommended eqs 3 and 7: at the highest H2S of each table they give "
     "<<a:.2f>>, <<b:.2f>> and <<cc:.2f>> times the measured S, and they lie outside the 95 % band "
-    "of the measured S at <<c37:d>> of <<n50:d>> rows. The data show no constant maximum up to "
-    "the highest H2S printed (local log slope <<sl:.2f>> ± <<ss:.2f>> at 573 K, against 0), and "
-    "no printed pair of forms can have one. The differential method biases the low-H2S rows "
+    "of the measured S at <<c37:d>> of <<n50:d>> rows (<<t37:d>> of <<n50:d>> against the paper's "
+    "own reproducibility per rate). S still rises between the two highest-H2S rows (local log "
+    "slope <<sl:.2f>> at 573 K, standard deviation <<ss:.2f>> from the printed rate bounds, "
+    "<<s10:.2f>> from the paper's reproducibility per rate): the data up to the highest H2S "
+    "printed do not show the approach to a constant maximum, nor exclude one beyond the data, "
+    "and no printed pair of forms can have one. The differential method biases the low-H2S rows "
     "(up to <<bm:.0%>> at 14 % conversion), not the top rows, so it does not explain the misfit "
     "(a smallest factor of <<rt:.2f>> after mapping back to the inlet). Which hydrogenolysis form or "
     "adsorption mechanism is right is not decided by these data or by this page.",
@@ -1485,6 +1488,7 @@ say("The regression chain is intact: the printed constants give the printed phi_
     a=M["R3_S37_over_Smeas_top_548"], b=M["R3_S37_over_Smeas_top_573"],
     cc=M["R3_S37_over_Smeas_top_598"], c37=M["R3_count_outside_band_S37_of50"],
     n50=M["R3_n_rows"], sl=M["R3_local_logslope_meas_573"], ss=M["R3_local_logslope_sigma_573"],
+    t37=M["R3_count_outside_10pct_S37"], s10=M["R3_local_logslope_sigma10_573"],
     bm=M["R5_low_S_bias_max"], rt=M["R5_top_S37_over_Sinlet_min"], g3=M["R4_S37_ratio_gap_sigmas"])
 
 # %% [markdown]

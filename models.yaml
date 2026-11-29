@@ -3945,7 +3945,7 @@ models:
       selectivity, and the data up to the highest H2S printed do not show the
       approach to a constant maximum.
     section: C
-    status: planned
+    status: published
     tier: T1
     priority: P2
     structures: [S2]
