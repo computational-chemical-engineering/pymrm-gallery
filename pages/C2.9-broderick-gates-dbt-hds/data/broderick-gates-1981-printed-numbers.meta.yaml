@@ -1,0 +1,52 @@
+dataset_id: broderick-gates-1981-printed-numbers
+title: Numbers printed in the text, captions, Summary and Table 1
+status: complete
+source:
+  authors:
+  - Broderick, D. H.
+  - Gates, B. C.
+  year: 1981
+  container: 'AIChE Journal 27(4), 663-673 (Hydrogenolysis and hydrogenation of dibenzothiophene catalyzed by sulfided
+    CoO-MoO3/gamma-Al2O3: the reaction kinetics)'
+  doi: 10.1002/aic.690270419
+  access: institutional subscription, TU Eindhoven (lawful access)
+  licence: all rights reserved (facts extracted; no page image reproduced)
+provenance_tier:
+  tier: 2
+  note: Printed values.
+acquisition:
+  method: table
+  figure: journal pages 663 to 672 (PDF pages 1 to 10), per row
+  tool: poppler pdftoppm 150 and 300 dpi page renders, read by eye
+  procedure: Read from the page images; each row names its table, journal page and PDF page (journal page = PDF
+    page + 662; the article starts in the lower half of PDF page 1). Kept as printed strings, misprints included
+    (read with dtype=str); the page applies its corrections in code.
+  operator: Claude Opus 5.5 (assisted; extracted by the planning agent from 150 and 300 dpi page renders, the OCR
+    text layer not used for any digit; spot-checked by the builder on the page image), reviewed by the gallery maintainers
+  date: '2026-11-29'
+  estimated_error: None beyond the printed rounding.
+columns:
+- name: name
+  unit: '-'
+  description: quantity
+- name: value
+  unit: see unit
+  description: value as printed
+- name: unit
+  unit: '-'
+  description: unit as printed
+- name: journal_page
+  unit: '-'
+  description: journal page
+- name: pdf_page
+  unit: '-'
+  description: PDF page
+- name: source
+  unit: '-'
+  description: where on the page
+- name: quote
+  unit: '-'
+  description: shortest printed context
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered
+  by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). The original page images are NOT reproduced.

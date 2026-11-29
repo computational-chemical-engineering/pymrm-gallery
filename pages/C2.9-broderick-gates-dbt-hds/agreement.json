@@ -1,0 +1,1535 @@
+{
+  "page": "C2.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "default",
+    "threads": "1"
+  },
+  "metrics": {
+    "R1_ssr_over_phi_eq3_548": {
+      "kind": "value",
+      "value": 1.0129002689185203,
+      "rtol": 0.0001
+    },
+    "R1_ssr_over_phi_eq7_548": {
+      "kind": "value",
+      "value": 0.9775320661318785,
+      "rtol": 0.0001
+    },
+    "R1_ssr_over_phi_eq3_573": {
+      "kind": "value",
+      "value": 0.9971672742636831,
+      "rtol": 0.0001
+    },
+    "R1_ssr_over_phi_eq7_573": {
+      "kind": "value",
+      "value": 0.9846870501102819,
+      "rtol": 0.0001
+    },
+    "R1_ssr_over_phi_eq3_598": {
+      "kind": "value",
+      "value": 1.0045250059033022,
+      "rtol": 0.0001
+    },
+    "R1_ssr_over_phi_eq7_598": {
+      "kind": "value",
+      "value": 1.00802862114824,
+      "rtol": 0.0001
+    },
+    "R1_max_abs_ratio_minus_1_all30": {
+      "kind": "value",
+      "value": 0.025257045045798066,
+      "rtol": 0.0001
+    },
+    "R1_ssr_over_phi_min": {
+      "kind": "value",
+      "value": 0.9753441620079171,
+      "rtol": 0.0001
+    },
+    "R1_ssr_over_phi_max": {
+      "kind": "value",
+      "value": 1.025257045045798,
+      "rtol": 0.0001
+    },
+    "R1_n_fits": {
+      "kind": "exact",
+      "value": 30,
+      "structural": true,
+      "note": "fits in Tables 5-6"
+    },
+    "R1_n_refit_constants": {
+      "kind": "exact",
+      "value": 39,
+      "structural": true,
+      "note": "constants of eqs 1, 3, 5, 7 at three temperatures"
+    },
+    "R1_break_asprinted_eq3_598": {
+      "kind": "value",
+      "value": 13.412179757970502,
+      "rtol": 0.0001
+    },
+    "R1_break_asprinted_eq7_598": {
+      "kind": "value",
+      "value": 618.3424563765852,
+      "rtol": 0.0001
+    },
+    "R1_break_eq10_literal_548": {
+      "kind": "value",
+      "value": 67929.22227579147,
+      "rtol": 0.0001
+    },
+    "R1_break_phi_scale_swap_eq7_573": {
+      "kind": "value",
+      "value": 0.0984687050110282,
+      "rtol": 0.0001
+    },
+    "R1_band_z_max": {
+      "kind": "value",
+      "value": 2.3180011585239084,
+      "rtol": 0.3379377649259764,
+      "note": "seeded: three times its standard deviation over 12 seed sets"
+    },
+    "R1_band_sd_rel_median": {
+      "kind": "value",
+      "value": 0.013025923759984912,
+      "rtol": 0.2305469892836509,
+      "note": "seeded: three times its standard deviation over 12 seed sets"
+    },
+    "R1_band_z_max_over_999": {
+      "kind": "bound",
+      "value": 0.7044468401789662,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "1 inside the 99.9 % normal band of every fit (the plan's stop rule)"
+    },
+    "R1_refit_excess_in_band_sd_max": {
+      "kind": "value",
+      "value": 1.8311127000618956,
+      "rtol": 0.23946500127089115,
+      "note": "seeded: three times its standard deviation over 12 seed sets"
+    },
+    "R1_n_bounded_fits": {
+      "kind": "exact",
+      "value": 27,
+      "structural": true,
+      "note": "fits of Tables 5-6 that print bounds, a property of the CSV"
+    },
+    "R1_n_bounded_constants": {
+      "kind": "exact",
+      "value": 90,
+      "structural": true,
+      "note": "number of printed bounds in Tables 5-6, a property of the CSV"
+    },
+    "R1_eq3_dof_548": {
+      "kind": "exact",
+      "value": 13,
+      "structural": true,
+      "note": "rows with both rates minus 4"
+    },
+    "R1_eq7_dof_548": {
+      "kind": "exact",
+      "value": 15,
+      "structural": true,
+      "note": "rows with both rates minus 2"
+    },
+    "R1_eq3_dof_573": {
+      "kind": "exact",
+      "value": 13,
+      "structural": true,
+      "note": "rows with both rates minus 4"
+    },
+    "R1_eq7_dof_573": {
+      "kind": "exact",
+      "value": 15,
+      "structural": true,
+      "note": "rows with both rates minus 2"
+    },
+    "R1_eq3_dof_598": {
+      "kind": "exact",
+      "value": 12,
+      "structural": true,
+      "note": "rows with both rates minus 4"
+    },
+    "R1_eq7_dof_598": {
+      "kind": "exact",
+      "value": 14,
+      "structural": true,
+      "note": "rows with both rates minus 2"
+    },
+    "R1_refit_eq3_573_k": {
+      "kind": "value",
+      "value": 6.864258135790013e-05,
+      "rtol": 0.001
+    },
+    "R1_refit_eq3_573_KDBT": {
+      "kind": "value",
+      "value": 8.528825213141792,
+      "rtol": 0.001
+    },
+    "R1_refit_eq3_573_KH2": {
+      "kind": "value",
+      "value": 3.1249834378822565,
+      "rtol": 0.001
+    },
+    "R1_refit_eq3_573_KH2S": {
+      "kind": "value",
+      "value": 74.89827052939143,
+      "rtol": 0.001
+    },
+    "R1_refit_eq7_573_k": {
+      "kind": "value",
+      "value": 8.089632884540868e-06,
+      "rtol": 0.001
+    },
+    "R1_refit_eq7_573_KDBT": {
+      "kind": "value",
+      "value": 7.657528380872938,
+      "rtol": 0.001
+    },
+    "R1_refit_eq3_573_ssr_over_phi": {
+      "kind": "value",
+      "value": 0.9919202776066516,
+      "rtol": 0.001
+    },
+    "R1_refit_eq7_573_ssr_over_phi": {
+      "kind": "value",
+      "value": 0.9840643258918287,
+      "rtol": 0.001
+    },
+    "R1_refit_ssr_over_phi_max": {
+      "kind": "value",
+      "value": 1.0246932633805879,
+      "rtol": 0.001
+    },
+    "R1_eq3_573_corr_k_KH2": {
+      "kind": "value",
+      "value": 0.9437185655541244,
+      "rtol": 0.001
+    },
+    "R1_eq7_573_corr_k_KDBT": {
+      "kind": "value",
+      "value": 0.9235629615102284,
+      "rtol": 0.001
+    },
+    "R1_eq3_573_marg95_k": {
+      "kind": "value",
+      "value": 5.6351205747939895e-05,
+      "rtol": 0.001
+    },
+    "R1_eq3_573_printed_over_marg_k": {
+      "kind": "value",
+      "value": 0.13309386907438422,
+      "rtol": 0.001
+    },
+    "R1_eq3_573_printed_over_marg_KDBT": {
+      "kind": "value",
+      "value": 0.5271585562713389,
+      "rtol": 0.001
+    },
+    "R1_eq3_573_printed_over_marg_KH2": {
+      "kind": "value",
+      "value": 0.18792907085285118,
+      "rtol": 0.001
+    },
+    "R1_eq3_573_printed_over_marg_KH2S": {
+      "kind": "value",
+      "value": 0.9811619963627948,
+      "rtol": 0.001
+    },
+    "R1_printed_over_marg_min": {
+      "kind": "value",
+      "value": 0.03928090013107142,
+      "rtol": 0.001
+    },
+    "R1_printed_over_marg_max": {
+      "kind": "value",
+      "value": 1.1794833470906925,
+      "rtol": 0.001
+    },
+    "R1_printed_over_cond_min": {
+      "kind": "value",
+      "value": 1.286211103873457,
+      "rtol": 0.001
+    },
+    "R1_printed_over_cond_max": {
+      "kind": "value",
+      "value": 2.4880923002334,
+      "rtol": 0.001
+    },
+    "R1_refit_halfunits_max": {
+      "kind": "value",
+      "value": 13.148372841997176,
+      "rtol": 0.001
+    },
+    "R1_refit_n_round_to_print": {
+      "kind": "exact",
+      "value": 14,
+      "margin": 0.030065595765572106,
+      "min_margin": 0.001,
+      "note": "refit constants within half a unit of the printed last digit"
+    },
+    "R1_refit_band_spread_rel_max": {
+      "kind": "value",
+      "value": 0.008750225017041023,
+      "rtol": 0.8036368272962813,
+      "note": "seeded: three times its standard deviation over 12 seed sets"
+    },
+    "R1_p_eq1_vs_eq3_548": {
+      "kind": "value",
+      "value": 0.3467545265240736,
+      "rtol": 0.001
+    },
+    "R1_p_eq7_vs_eq8_548": {
+      "kind": "value",
+      "value": 0.5158222221124922,
+      "rtol": 0.001
+    },
+    "R1_p_eq1_vs_eq3_573": {
+      "kind": "value",
+      "value": 0.08338714443991624,
+      "rtol": 0.001
+    },
+    "R1_p_eq7_vs_eq8_573": {
+      "kind": "value",
+      "value": 0.4031130466720904,
+      "rtol": 0.001
+    },
+    "R1_p_eq1_vs_eq3_598": {
+      "kind": "value",
+      "value": 0.08295271284504936,
+      "rtol": 0.001
+    },
+    "R1_p_eq7_vs_eq8_598": {
+      "kind": "value",
+      "value": 0.5759723180993345,
+      "rtol": 0.001
+    },
+    "R1_weighted_chi2_per_dof_eq3_573": {
+      "kind": "value",
+      "value": 66.46373564083123,
+      "rtol": 0.001
+    },
+    "R2_Ekprime3_Jkmol": {
+      "kind": "value",
+      "value": 128376199.24401304,
+      "rtol": 0.0001
+    },
+    "R2_Ekprime3_round_min": {
+      "kind": "value",
+      "value": 124802237.393391,
+      "rtol": 0.0001
+    },
+    "R2_Ekprime3_round_max": {
+      "kind": "value",
+      "value": 131913793.63029885,
+      "rtol": 0.0001
+    },
+    "R2_Ekprime3_gap_over_round_halfwidth": {
+      "kind": "value",
+      "value": 0.6682642068358939,
+      "rtol": 0.0001
+    },
+    "R2_Ekprime7_Jkmol": {
+      "kind": "value",
+      "value": 115879600.69104007,
+      "rtol": 0.0001
+    },
+    "R2_Ekprime3_t90se_Jkmol": {
+      "kind": "value",
+      "value": 63951985.64334855,
+      "rtol": 0.0001
+    },
+    "R2_Ekprime7_t90se_Jkmol": {
+      "kind": "value",
+      "value": 32281821.03604085,
+      "rtol": 0.0001
+    },
+    "R2_Ssummary_over_S37table_std_548": {
+      "kind": "value",
+      "value": 0.9997510806928114,
+      "rtol": 0.0001
+    },
+    "R2_Ssummary_over_S37table_std_573": {
+      "kind": "value",
+      "value": 0.9536446372699852,
+      "rtol": 0.0001
+    },
+    "R2_Ssummary_over_S37table_std_598": {
+      "kind": "value",
+      "value": 1.0327037910000512,
+      "rtol": 0.0001
+    },
+    "R3_S37_over_Smeas_top_548": {
+      "kind": "value",
+      "value": 3.2125379702889494,
+      "rtol": 0.0001
+    },
+    "R3_S57_over_Smeas_top_548": {
+      "kind": "value",
+      "value": 1.4464494278776876,
+      "rtol": 0.0001
+    },
+    "R3_Smeas_top_over_low_548": {
+      "kind": "value",
+      "value": 6.8969982946312935,
+      "rtol": 0.0001
+    },
+    "R3_S37_top_over_low_548": {
+      "kind": "value",
+      "value": 24.503715365251825,
+      "rtol": 0.0001
+    },
+    "R3_local_logslope_meas_548": {
+      "kind": "value",
+      "value": 0.56438001826797,
+      "rtol": 0.0001
+    },
+    "R3_local_logslope_sigma_548": {
+      "kind": "value",
+      "value": 0.05685474499636727,
+      "rtol": 0.0001
+    },
+    "R3_local_logslope_S37_548": {
+      "kind": "value",
+      "value": 1.5369684426516308,
+      "rtol": 0.0001
+    },
+    "R3_logslope_meas_sigmas_from_0_548": {
+      "kind": "value",
+      "value": 9.926700371341584,
+      "rtol": 0.0001
+    },
+    "R3_share_of_ssr_top2_eq3_548": {
+      "kind": "value",
+      "value": 0.5633251360837163,
+      "rtol": 0.0001
+    },
+    "R3_S37_over_Smeas_top_573": {
+      "kind": "value",
+      "value": 3.064437182192634,
+      "rtol": 0.0001
+    },
+    "R3_S57_over_Smeas_top_573": {
+      "kind": "value",
+      "value": 1.413622374685831,
+      "rtol": 0.0001
+    },
+    "R3_Smeas_top_over_low_573": {
+      "kind": "value",
+      "value": 6.513912927706031,
+      "rtol": 0.0001
+    },
+    "R3_S37_top_over_low_573": {
+      "kind": "value",
+      "value": 21.294624788768385,
+      "rtol": 0.0001
+    },
+    "R3_local_logslope_meas_573": {
+      "kind": "value",
+      "value": 0.4160239784560729,
+      "rtol": 0.0001
+    },
+    "R3_local_logslope_sigma_573": {
+      "kind": "value",
+      "value": 0.05228022699503107,
+      "rtol": 0.0001
+    },
+    "R3_local_logslope_S37_573": {
+      "kind": "value",
+      "value": 1.501746631073509,
+      "rtol": 0.0001
+    },
+    "R3_logslope_meas_sigmas_from_0_573": {
+      "kind": "value",
+      "value": 7.957577890693044,
+      "rtol": 0.0001
+    },
+    "R3_share_of_ssr_top2_eq3_573": {
+      "kind": "value",
+      "value": 0.6329385515383105,
+      "rtol": 0.0001
+    },
+    "R3_S37_over_Smeas_top_598": {
+      "kind": "value",
+      "value": 2.5560985321092495,
+      "rtol": 0.0001
+    },
+    "R3_S57_over_Smeas_top_598": {
+      "kind": "value",
+      "value": 1.2934512504757527,
+      "rtol": 0.0001
+    },
+    "R3_Smeas_top_over_low_598": {
+      "kind": "value",
+      "value": 5.576825532908062,
+      "rtol": 0.0001
+    },
+    "R3_S37_top_over_low_598": {
+      "kind": "value",
+      "value": 14.273391117902428,
+      "rtol": 0.0001
+    },
+    "R3_local_logslope_meas_598": {
+      "kind": "value",
+      "value": 0.3692472671071758,
+      "rtol": 0.0001
+    },
+    "R3_local_logslope_sigma_598": {
+      "kind": "value",
+      "value": 0.056919565574895956,
+      "rtol": 0.0001
+    },
+    "R3_local_logslope_S37_598": {
+      "kind": "value",
+      "value": 1.388134850140624,
+      "rtol": 0.0001
+    },
+    "R3_logslope_meas_sigmas_from_0_598": {
+      "kind": "value",
+      "value": 6.487176481017103,
+      "rtol": 0.0001
+    },
+    "R3_share_of_ssr_top2_eq3_598": {
+      "kind": "value",
+      "value": 0.662275330732309,
+      "rtol": 0.0001
+    },
+    "R3_count_outside_band_S37_of50": {
+      "kind": "exact",
+      "value": 35,
+      "margin": 0.053174994536255515,
+      "min_margin": 0.01
+    },
+    "R3_count_outside_band_S57_of50": {
+      "kind": "exact",
+      "value": 32,
+      "margin": 0.012198631257728465,
+      "min_margin": 0.01
+    },
+    "R3_count_outside_10pct_S37": {
+      "kind": "exact",
+      "value": 13,
+      "margin": 0.03218278944663807,
+      "min_margin": 0.01
+    },
+    "R3_count_outside_10pct_S57": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.16482926532204725,
+      "min_margin": 0.01
+    },
+    "R3_n_rows": {
+      "kind": "exact",
+      "value": 50,
+      "structural": true,
+      "note": "rows of Tables 2-4 with both rates"
+    },
+    "R3_S37_0p2_over_0p0682_573": {
+      "kind": "value",
+      "value": 6.482756040073546,
+      "rtol": 0.0001
+    },
+    "R3_S57_0p2_over_0p0682_573": {
+      "kind": "value",
+      "value": 2.4555162862515494,
+      "rtol": 0.0001
+    },
+    "R4_Smeas_std_548": {
+      "kind": "value",
+      "value": 2.013793103448276,
+      "rtol": 0.0001
+    },
+    "R4_Smeas_std_573": {
+      "kind": "value",
+      "value": 1.1987577639751552,
+      "rtol": 0.0001
+    },
+    "R4_Smeas_std_598": {
+      "kind": "value",
+      "value": 0.7357664233576643,
+      "rtol": 0.0001
+    },
+    "R4_Smeas_548_over_598": {
+      "kind": "value",
+      "value": 2.737000547345375,
+      "rtol": 0.0001
+    },
+    "R4_dEapp_meas_Jkmol": {
+      "kind": "value",
+      "value": 54857070.4231807,
+      "rtol": 0.0001
+    },
+    "R4_dEapp_meas_se_Jkmol": {
+      "kind": "value",
+      "value": 418920.05032910156,
+      "rtol": 0.0001
+    },
+    "R4_S17_548_over_598": {
+      "kind": "value",
+      "value": 2.5900311861801444,
+      "rtol": 0.0001
+    },
+    "R4_S37_548_over_598": {
+      "kind": "value",
+      "value": 2.6645422807201222,
+      "rtol": 0.0001
+    },
+    "R4_S57_548_over_598": {
+      "kind": "value",
+      "value": 2.5823993381087136,
+      "rtol": 0.0001
+    },
+    "R4_Ssummary_548_over_598": {
+      "kind": "value",
+      "value": 2.5795189752542496,
+      "rtol": 0.0001
+    },
+    "R4_Ediff_only_548_over_598": {
+      "kind": "value",
+      "value": 1.2014241070962954,
+      "rtol": 0.0001
+    },
+    "R4_S37_ratio_gap_sigmas": {
+      "kind": "value",
+      "value": 1.0380129207446567,
+      "rtol": 0.0001
+    },
+    "R4_Ssummary_ratio_gap_sigmas": {
+      "kind": "value",
+      "value": 2.292640641041167,
+      "rtol": 0.0001
+    },
+    "T0_summary_Eapp3_Jkmol": {
+      "kind": "value",
+      "value": 158104904.4880347,
+      "rtol": 0.0001
+    },
+    "T0_summary_Eapp7_Jkmol": {
+      "kind": "value",
+      "value": 111104002.5130865,
+      "rtol": 0.0001
+    },
+    "T0_summary_dEterm_Ediff_Jkmol": {
+      "kind": "value",
+      "value": 10000000.0,
+      "rtol": 0.0001
+    },
+    "T0_summary_dEterm_DBT3_Jkmol": {
+      "kind": "value",
+      "value": -14781655.632399097,
+      "rtol": 0.0001
+    },
+    "T0_summary_dEterm_H2S3_Jkmol": {
+      "kind": "value",
+      "value": 23398090.30966728,
+      "rtol": 0.0001
+    },
+    "T0_summary_dEterm_H23_Jkmol": {
+      "kind": "value",
+      "value": 23488469.810766518,
+      "rtol": 0.0001
+    },
+    "T0_summary_dEterm_DBT7_Jkmol": {
+      "kind": "value",
+      "value": 4895997.486913504,
+      "rtol": 0.0001
+    },
+    "T0_summary_dEterms_sum_gap": {
+      "kind": "bound",
+      "value": 1.5851994927448497e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "structural": true,
+      "note": "the five terms sum to E_app,3 - E_app,7 by construction"
+    },
+    "R5_573_low_a_S_secant_over_inlet": {
+      "kind": "value",
+      "value": 1.1686560697963992,
+      "rtol": 1e-05
+    },
+    "R5_573_low_b_S_secant_over_inlet": {
+      "kind": "value",
+      "value": 1.2295620193505659,
+      "rtol": 1e-05
+    },
+    "R5_573_top_a_S_secant_over_inlet": {
+      "kind": "value",
+      "value": 1.0062135569073911,
+      "rtol": 1e-05
+    },
+    "R5_573_top_b_S_secant_over_inlet": {
+      "kind": "value",
+      "value": 1.0395139487503915,
+      "rtol": 1e-05
+    },
+    "R5_low_S_bias_min": {
+      "kind": "value",
+      "value": 0.1327677634091866,
+      "rtol": 1e-05
+    },
+    "R5_low_S_bias_max": {
+      "kind": "value",
+      "value": 0.2499960889541164,
+      "rtol": 1e-05
+    },
+    "R5_top_S37_over_Sinlet_min": {
+      "kind": "value",
+      "value": 2.57762422087057,
+      "rtol": 1e-05
+    },
+    "R5_X_bias_eq_band_548": {
+      "kind": "value",
+      "value": 0.06878888238190088,
+      "rtol": 0.0001
+    },
+    "R5_X_bias_eq_band_573": {
+      "kind": "value",
+      "value": 0.04478915038751825,
+      "rtol": 0.0001
+    },
+    "R5_X_bias_eq_band_598": {
+      "kind": "value",
+      "value": 0.05961626553536457,
+      "rtol": 0.0001
+    },
+    "R6_fig10_corner_S_cd0p032": {
+      "kind": "value",
+      "value": 54.99993598847785,
+      "rtol": 0.0001
+    },
+    "R6_fig10_corner_S_limit_cd0": {
+      "kind": "value",
+      "value": 64.04929930551839,
+      "rtol": 0.0001
+    },
+    "R6_fig10_cd_for_63p4": {
+      "kind": "value",
+      "value": 0.001843242398834482,
+      "rtol": 0.0001
+    },
+    "R6_fig10_corner_round_min": {
+      "kind": "value",
+      "value": 28.12424950735759,
+      "rtol": 0.0001
+    },
+    "R6_fig10_corner_round_max": {
+      "kind": "value",
+      "value": 108.72704637662473,
+      "rtol": 0.0001
+    },
+    "R6_Smeas_H2_top_over_low_573": {
+      "kind": "value",
+      "value": 1.4481771047650402,
+      "rtol": 0.0001
+    },
+    "R6_carbon_gap_mean": {
+      "kind": "value",
+      "value": 0.1877143268319183,
+      "rtol": 0.0001
+    },
+    "R6_carbon_gap_min": {
+      "kind": "value",
+      "value": 0.05566700100300909,
+      "rtol": 0.0001
+    },
+    "R6_carbon_gap_max": {
+      "kind": "value",
+      "value": 0.35000000000000003,
+      "rtol": 0.0001
+    },
+    "R6_sumfit_b_over_a_548": {
+      "kind": "value",
+      "value": 1.2391374292673831,
+      "rtol": 0.0001
+    },
+    "R6_sumfit_b_over_a_598": {
+      "kind": "value",
+      "value": 1.5797878010163247,
+      "rtol": 0.0001
+    },
+    "R6_sumfit_a_HDS_548": {
+      "kind": "value",
+      "value": 1.0759997557605512,
+      "rtol": 0.0001
+    },
+    "R6_sumfit_b_HYD_548": {
+      "kind": "value",
+      "value": 1.3333115712454615,
+      "rtol": 0.0001
+    },
+    "R6_sumfit_a_HDS_573": {
+      "kind": "value",
+      "value": 0.9661051695842812,
+      "rtol": 0.0001
+    },
+    "R6_sumfit_b_HYD_573": {
+      "kind": "value",
+      "value": 1.4395607365673455,
+      "rtol": 0.0001
+    },
+    "R6_sumfit_a_HDS_598": {
+      "kind": "value",
+      "value": 0.9703707846965858,
+      "rtol": 0.0001
+    },
+    "R6_sumfit_b_HYD_598": {
+      "kind": "value",
+      "value": 1.5329799281263046,
+      "rtol": 0.0001
+    },
+    "M4_KX_from_printed_formula_548": {
+      "kind": "value",
+      "value": 0.0009131394022919413,
+      "rtol": 0.0001
+    },
+    "M4_dH_from_KX_Jkmol": {
+      "kind": "value",
+      "value": -56255253.976913504,
+      "rtol": 0.0001
+    },
+    "M4_dS_from_KX_JkmolK": {
+      "kind": "value",
+      "value": -88027.21332331981,
+      "rtol": 0.0001
+    },
+    "R6_carbon_gap_count_10_20pct": {
+      "kind": "exact",
+      "value": 23,
+      "margin": 0.00047770700636948216,
+      "min_margin": 0.0001,
+      "note": "rows with the gap in [0.10, 0.20]; margin absolute"
+    },
+    "V1_order_min": {
+      "kind": "bound",
+      "value": 1.9509285855537715,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "V1_order_max": {
+      "kind": "bound",
+      "value": 2.002269301094605,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "V1_triples_used": {
+      "kind": "exact",
+      "value": 35
+    },
+    "V1_analytic_vs_fd_relgap_max": {
+      "kind": "bound",
+      "value": 1.995412723942991e-09,
+      "max": 1e-07,
+      "basis": "theory",
+      "note": "central-difference truncation at the finest step of the ladder"
+    },
+    "V2_order_min": {
+      "kind": "bound",
+      "value": 1.9999833077980484,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "V2_order_max": {
+      "kind": "bound",
+      "value": 2.0000004502351567,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "V2_finest_relerr": {
+      "kind": "bound",
+      "value": 4.848636936394257e-09,
+      "max": 1e-07,
+      "basis": "theory",
+      "note": "second-order truncation at N = 800"
+    },
+    "V2_roundoff_companion_finest": {
+      "kind": "bound",
+      "value": 1.7763568394002505e-13,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "N eps at N = 800"
+    },
+    "V2_march_vs_radau_relgap": {
+      "kind": "bound",
+      "value": 4.264255615282764e-12,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "Richardson march (64, 128 steps) against Radau at rtol 1e-12"
+    },
+    "V3_jacobian_max_rel_error": {
+      "kind": "bound",
+      "value": 1.4660245521962017e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "check_jacobian central differences"
+    },
+    "V3_second_start_relgap": {
+      "kind": "bound",
+      "value": 3.1740781114564243e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "least_squares xtol, ftol, gtol 1e-15 on unknowns scaled to order one"
+    },
+    "check_values_worst_dev_over_rtol": {
+      "kind": "bound",
+      "value": 0.4705091871670674,
+      "max": 1.0,
+      "basis": "tolerance",
+      "note": "every check-value row within its own rtol"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "R1_ssr_over_phi_eq3_548": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R1_ssr_over_phi_eq7_548": [
+      "Table 6 phi_min heading read as 1e16"
+    ],
+    "R1_ssr_over_phi_eq3_573": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R1_ssr_over_phi_eq7_573": [
+      "Table 6 phi_min heading read as 1e16",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_ssr_over_phi_eq3_598": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R1_ssr_over_phi_eq7_598": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "Table 6 phi_min heading read as 1e16"
+    ],
+    "R1_max_abs_ratio_minus_1_all30": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 10 read literally, \"1 x\"",
+      "Table 6 phi_min heading read as 1e16",
+      "eq 3 adsorption group to the power 1",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_ssr_over_phi_min": [
+      "eq 10 read literally, \"1 x\"",
+      "Table 6 phi_min heading read as 1e16"
+    ],
+    "R1_ssr_over_phi_max": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 10 read literally, \"1 x\"",
+      "eq 3 adsorption group to the power 1",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_break_asprinted_eq3_598": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R1_break_asprinted_eq7_598": [
+      "Table 6 phi_min heading read as 1e16"
+    ],
+    "R1_break_eq10_literal_548": [
+      "Table 6 phi_min heading read as 1e16"
+    ],
+    "R1_break_phi_scale_swap_eq7_573": [
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_band_z_max": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 10 read literally, \"1 x\"",
+      "Table 6 phi_min heading read as 1e16",
+      "eq 3 adsorption group to the power 1",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_band_sd_rel_median": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 10 read literally, \"1 x\"",
+      "rounding band of a full printed unit",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_band_z_max_over_999": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 10 read literally, \"1 x\"",
+      "Table 6 phi_min heading read as 1e16",
+      "eq 3 adsorption group to the power 1",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_refit_excess_in_band_sd_max": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "rounding band of a full printed unit",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_refit_eq3_573_k": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R1_refit_eq3_573_KDBT": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R1_refit_eq3_573_KH2": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R1_refit_eq3_573_KH2S": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R1_refit_eq7_573_k": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_refit_eq7_573_KDBT": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_refit_eq3_573_ssr_over_phi": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R1_refit_eq7_573_ssr_over_phi": [
+      "Table 6 phi_min heading read as 1e16",
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_refit_ssr_over_phi_max": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_eq3_573_corr_k_KH2": [
+      "refits weighted by 1/ci^2 of the printed rate bounds"
+    ],
+    "R1_eq7_573_corr_k_KDBT": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_eq3_573_marg95_k": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "90 % refit intervals"
+    ],
+    "R1_eq3_573_printed_over_marg_k": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "90 % refit intervals"
+    ],
+    "R1_eq3_573_printed_over_marg_KDBT": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "90 % refit intervals"
+    ],
+    "R1_eq3_573_printed_over_marg_KH2": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "90 % refit intervals"
+    ],
+    "R1_eq3_573_printed_over_marg_KH2S": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "90 % refit intervals"
+    ],
+    "R1_printed_over_marg_min": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "90 % refit intervals"
+    ],
+    "R1_printed_over_marg_max": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "eq 3 adsorption group to the power 1",
+      "90 % refit intervals"
+    ],
+    "R1_printed_over_cond_min": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "90 % refit intervals",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_printed_over_cond_max": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "90 % refit intervals"
+    ],
+    "R1_refit_halfunits_max": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "eq 3 adsorption group to the power 1",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_refit_n_round_to_print": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R1_refit_band_spread_rel_max": [
+      "eq 3 adsorption group to the power 1",
+      "rounding band of a full printed unit"
+    ],
+    "R1_p_eq1_vs_eq3_548": [
+      "F tests with one degree of freedom fewer"
+    ],
+    "R1_p_eq7_vs_eq8_548": [
+      "F tests with one degree of freedom fewer"
+    ],
+    "R1_p_eq1_vs_eq3_573": [
+      "F tests with one degree of freedom fewer"
+    ],
+    "R1_p_eq7_vs_eq8_573": [
+      "F tests with one degree of freedom fewer"
+    ],
+    "R1_p_eq1_vs_eq3_598": [
+      "F tests with one degree of freedom fewer"
+    ],
+    "R1_p_eq7_vs_eq8_598": [
+      "F tests with one degree of freedom fewer"
+    ],
+    "R1_weighted_chi2_per_dof_eq3_573": [
+      "eq 3 adsorption group to the power 1",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R2_Ekprime3_Jkmol": [
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "R2_Ekprime3_round_min": [
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "R2_Ekprime3_round_max": [
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "R2_Ekprime3_gap_over_round_halfwidth": [
+      "Summary E of k' at its upper half-unit",
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "R2_Ekprime7_Jkmol": [
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "R2_Ekprime3_t90se_Jkmol": [
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "R2_Ekprime7_t90se_Jkmol": [
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "R2_Ssummary_over_S37table_std_548": [
+      "eq 3 adsorption group to the power 1",
+      "Summary E of k' at its upper half-unit",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "R2_Ssummary_over_S37table_std_573": [
+      "eq 3 adsorption group to the power 1",
+      "Summary E of k' at its upper half-unit",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "R2_Ssummary_over_S37table_std_598": [
+      "eq 3 adsorption group to the power 1",
+      "Summary E of k' at its upper half-unit",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "R3_S37_over_Smeas_top_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_S57_over_Smeas_top_548": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_Smeas_top_over_low_548": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_S37_top_over_low_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_local_logslope_meas_548": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_local_logslope_sigma_548": [
+      "printed rate bounds read as standard deviations"
+    ],
+    "R3_local_logslope_S37_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_logslope_meas_sigmas_from_0_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R3_share_of_ssr_top2_eq3_548": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_S37_over_Smeas_top_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R3_S57_over_Smeas_top_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R3_Smeas_top_over_low_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R3_S37_top_over_low_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_local_logslope_meas_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R3_local_logslope_sigma_573": [
+      "Table 3 row 17 r_HYD 40.8 read as 48.0",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R3_local_logslope_S37_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_logslope_meas_sigmas_from_0_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R3_share_of_ssr_top2_eq3_573": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_S37_over_Smeas_top_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_S57_over_Smeas_top_598": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_Smeas_top_over_low_598": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_S37_top_over_low_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_local_logslope_meas_598": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_local_logslope_sigma_598": [
+      "printed rate bounds read as standard deviations"
+    ],
+    "R3_local_logslope_S37_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_logslope_meas_sigmas_from_0_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R3_share_of_ssr_top2_eq3_598": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_count_outside_band_S37_of50": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 3 adsorption group to the power 1",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R3_count_outside_band_S57_of50": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R3_count_outside_10pct_S37": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_count_outside_10pct_S57": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)"
+    ],
+    "R3_S37_0p2_over_0p0682_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_S57_0p2_over_0p0682_573": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R4_Smeas_std_548": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R4_Smeas_std_573": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R4_Smeas_std_598": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R4_Smeas_548_over_598": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R4_dEapp_meas_Jkmol": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "R4_dEapp_meas_se_Jkmol": [
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "R4_S17_548_over_598": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R4_S37_548_over_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R4_S57_548_over_598": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R4_Ssummary_548_over_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Summary E of k' at its upper half-unit",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "R4_Ediff_only_548_over_598": [
+      "Summary E of k' at its upper half-unit"
+    ],
+    "R4_S37_ratio_gap_sigmas": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R4_Ssummary_ratio_gap_sigmas": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Summary E of k' at its upper half-unit",
+      "printed rate bounds read as standard deviations",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "T0_summary_Eapp3_Jkmol": [
+      "Summary E of k' at its upper half-unit",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "T0_summary_Eapp7_Jkmol": [
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7"
+    ],
+    "T0_summary_dEterm_Ediff_Jkmol": [
+      "Summary E of k' at its upper half-unit"
+    ],
+    "T0_summary_dEterm_DBT3_Jkmol": [
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "T0_summary_dEterm_H2S3_Jkmol": [
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "T0_summary_dEterm_H23_Jkmol": [
+      "Summary q of K_H2 read without its minus sign"
+    ],
+    "T0_summary_dEterm_DBT7_Jkmol": [
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7"
+    ],
+    "R5_573_low_a_S_secant_over_inlet": [
+      "eq 3 adsorption group to the power 1",
+      "no H2S released in the bed"
+    ],
+    "R5_573_low_b_S_secant_over_inlet": [
+      "eq 3 adsorption group to the power 1",
+      "no H2S released in the bed"
+    ],
+    "R5_573_top_a_S_secant_over_inlet": [
+      "eq 3 adsorption group to the power 1",
+      "no H2S released in the bed"
+    ],
+    "R5_573_top_b_S_secant_over_inlet": [
+      "eq 3 adsorption group to the power 1",
+      "no H2S released in the bed"
+    ],
+    "R5_low_S_bias_min": [
+      "eq 3 adsorption group to the power 1",
+      "no H2S released in the bed"
+    ],
+    "R5_low_S_bias_max": [
+      "eq 3 adsorption group to the power 1",
+      "no H2S released in the bed"
+    ],
+    "R5_top_S37_over_Sinlet_min": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1",
+      "no H2S released in the bed"
+    ],
+    "R5_X_bias_eq_band_548": [
+      "eq 3 adsorption group to the power 1",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R5_X_bias_eq_band_573": [
+      "eq 3 adsorption group to the power 1",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R5_X_bias_eq_band_598": [
+      "eq 3 adsorption group to the power 1",
+      "printed rate bounds read as standard deviations"
+    ],
+    "R6_fig10_corner_S_cd0p032": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Summary E of k' at its upper half-unit",
+      "Figure 10 at C_DBT 0.0032",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "R6_fig10_corner_S_limit_cd0": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Summary E of k' at its upper half-unit",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "R6_fig10_cd_for_63p4": [
+      "Summary E of k' at its upper half-unit"
+    ],
+    "R6_fig10_corner_round_min": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Summary E of k' at its upper half-unit",
+      "Figure 10 at C_DBT 0.0032",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "R6_fig10_corner_round_max": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Summary E of k' at its upper half-unit",
+      "Figure 10 at C_DBT 0.0032",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ],
+    "R6_Smeas_H2_top_over_low_573": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R6_carbon_gap_mean": [
+      "carbon gap relative to r_HDS + r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R6_carbon_gap_min": [
+      "carbon gap relative to r_HDS + r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R6_carbon_gap_max": [
+      "carbon gap relative to r_HDS + r_HYD"
+    ],
+    "R6_sumfit_b_over_a_548": [
+      "eq 3 adsorption group to the power 1",
+      "sum fit without the biphenyl-feed rows"
+    ],
+    "R6_sumfit_b_over_a_598": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 3 adsorption group to the power 1",
+      "sum fit without the biphenyl-feed rows"
+    ],
+    "R6_sumfit_a_HDS_548": [
+      "eq 3 adsorption group to the power 1",
+      "sum fit without the biphenyl-feed rows"
+    ],
+    "R6_sumfit_b_HYD_548": [
+      "eq 3 adsorption group to the power 1",
+      "sum fit without the biphenyl-feed rows"
+    ],
+    "R6_sumfit_a_HDS_573": [
+      "eq 3 adsorption group to the power 1",
+      "sum fit without the biphenyl-feed rows"
+    ],
+    "R6_sumfit_b_HYD_573": [
+      "eq 3 adsorption group to the power 1",
+      "sum fit without the biphenyl-feed rows"
+    ],
+    "R6_sumfit_a_HDS_598": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 3 adsorption group to the power 1",
+      "sum fit without the biphenyl-feed rows"
+    ],
+    "R6_sumfit_b_HYD_598": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 3 adsorption group to the power 1",
+      "sum fit without the biphenyl-feed rows"
+    ],
+    "M4_KX_from_printed_formula_548": [
+      "Table 1 T coefficient read as 4.4e3"
+    ],
+    "M4_dH_from_KX_Jkmol": [
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "M4_dS_from_KX_JkmolK": [
+      "slopes to energies with R in J/(mol K)"
+    ],
+    "R6_carbon_gap_count_10_20pct": [
+      "carbon gap relative to r_HDS + r_HYD"
+    ],
+    "V1_order_min": [
+      "one-sided differences in V1"
+    ],
+    "V1_order_max": [
+      "one-sided differences in V1",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7"
+    ],
+    "V1_triples_used": [
+      "eq 3 adsorption group to the power 1",
+      "one-sided differences in V1"
+    ],
+    "V1_analytic_vs_fd_relgap_max": [
+      "one-sided differences in V1"
+    ],
+    "V2_order_min": [
+      "implicit Euler march"
+    ],
+    "V2_order_max": [
+      "implicit Euler march"
+    ],
+    "V2_finest_relerr": [
+      "implicit Euler march"
+    ],
+    "V2_march_vs_radau_relgap": [
+      "implicit Euler march"
+    ],
+    "V3_jacobian_max_rel_error": [
+      "sign of d r/d K_H2 flipped in the analytic Jacobian"
+    ],
+    "V3_second_start_relgap": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "check_values_worst_dev_over_rtol": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 10 read literally, \"1 x\"",
+      "Table 6 phi_min heading read as 1e16",
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1",
+      "no H2S released in the bed",
+      "Summary E of k' at its upper half-unit",
+      "slopes to energies with R in J/(mol K)",
+      "implicit Euler march",
+      "carbon gap relative to r_HDS + r_HYD",
+      "90 % refit intervals",
+      "F tests with one degree of freedom fewer",
+      "sum fit without the biphenyl-feed rows",
+      "Table 1 T coefficient read as 4.4e3",
+      "Figure 10 at C_DBT 0.0032",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0",
+      "printed rate bounds read as standard deviations",
+      "Summary q of K_H2 read without its minus sign",
+      "Summary q of K_DBT (eq 7) 6.0e6 read as 6.0e7",
+      "Summary A of K_H2S 7.0e-1 read as 7.0"
+    ]
+  },
+  "rows": {
+    "defined": 26,
+    "recorded": 26
+  }
+}

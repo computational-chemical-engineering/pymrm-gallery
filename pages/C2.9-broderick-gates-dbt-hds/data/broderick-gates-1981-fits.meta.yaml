@@ -1,0 +1,77 @@
+dataset_id: broderick-gates-1981-fits
+title: Fitted rate constants, adsorption constants and phi_min of eqs 1 to 10, Tables 5 and 6
+status: complete
+source:
+  authors:
+  - Broderick, D. H.
+  - Gates, B. C.
+  year: 1981
+  container: 'AIChE Journal 27(4), 663-673 (Hydrogenolysis and hydrogenation of dibenzothiophene catalyzed by sulfided
+    CoO-MoO3/gamma-Al2O3: the reaction kinetics)'
+  doi: 10.1002/aic.690270419
+  access: institutional subscription, TU Eindhoven (lawful access)
+  licence: all rights reserved (facts extracted; no page image reproduced)
+provenance_tier:
+  tier: 2
+  note: Printed values.
+acquisition:
+  method: table
+  figure: Table 5, journal page 668 (PDF page 6); Table 6, journal page 669 (PDF page 7)
+  tool: poppler pdftoppm 150 and 300 dpi page renders, read by eye
+  procedure: Read from the page images; each row names its table, journal page and PDF page (journal page = PDF
+    page + 662; the article starts in the lower half of PDF page 1). Kept as printed strings, misprints included
+    (read with dtype=str); the page applies its corrections in code.
+  operator: Claude Opus 5.5 (assisted; extracted by the planning agent from 150 and 300 dpi page renders, the OCR
+    text layer not used for any digit; spot-checked by the builder on the page image), reviewed by the gallery maintainers
+  date: '2026-11-29'
+  estimated_error: None beyond the printed rounding. Table 6 eq 10 prints the operator in its denominator as a multiplication
+    sign; read as plus (in code).
+columns:
+- name: table
+  unit: '-'
+  description: table number
+- name: journal_page
+  unit: '-'
+  description: journal page
+- name: pdf_page
+  unit: '-'
+  description: PDF page
+- name: eq
+  unit: '-'
+  description: equation number
+- name: T_K
+  unit: K
+  description: temperature
+- name: k_e6
+  unit: 1e-6 m6/(kg mol kg cat s)
+  description: rate constant
+- name: k_ci_e6
+  unit: 1e-6 m6/(kg mol kg cat s)
+  description: printed bound
+- name: K_DBT
+  unit: m3/kg mol
+  description: DBT adsorption constant
+- name: K_DBT_ci
+  unit: m3/kg mol
+  description: printed bound
+- name: K_H2
+  unit: m3/kg mol
+  description: H2 adsorption constant
+- name: K_H2_ci
+  unit: m3/kg mol
+  description: printed bound
+- name: K_H2S
+  unit: m3/kg mol
+  description: H2S adsorption constant
+- name: K_H2S_ci
+  unit: m3/kg mol
+  description: printed bound
+- name: phi_min_scaled
+  unit: (kg mol/(kg cat s))^2 times 10^phi_scale
+  description: minimum sum of squares
+- name: phi_scale
+  unit: '-'
+  description: exponent of the phi_min column heading (16 in Table 5, 17 in Table 6)
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered
+  by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). The original page images are NOT reproduced.

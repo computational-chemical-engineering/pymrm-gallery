@@ -3928,6 +3928,42 @@ models:
       factor F_fig6 from this page with load_claims.
     page: pages/C2.11-borman-westerterp-eo-selectivity/
     related: [D3.5, C2.10, C2.1, C2.13, C1.1]
+  - id: C2.9
+    slug: broderick-gates-dbt-hds
+    title: "Broderick and Gates (1981): DBT hydrodesulfurisation, does the selectivity follow from the paper's own rates?"
+    description: >
+      Does the selectivity conclusion of Broderick and Gates (1981) follow from
+      their printed rate tables and their recommended eqs 3 and 7? The regression
+      chain is intact (over all fits, the sum of squares of the printed constants
+      departs from the printed phi_min by a relative
+      0.0253 <!-- claim: R1_max_abs_ratio_minus_1_all30 --> at most, once two
+      misprinted concentrations are corrected). The temperature effect follows,
+      but the H2S effect is overstated: at the highest H2S the recommended
+      equations give 3.21 <!-- claim: R3_S37_over_Smeas_top_548 -->,
+      3.06 <!-- claim: R3_S37_over_Smeas_top_573 --> and
+      2.56 <!-- claim: R3_S37_over_Smeas_top_598 --> times the measured
+      selectivity, and the data show no constant maximum.
+    section: C
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S2]
+    phases: [liquid-solid]
+    predicts: [reaction rate, selectivity, apparent activation energy, parameter covariance]
+    pymrm_api: [newton, observed_orders, find_roots, check_jacobian]
+    reference:
+      authors: ["Broderick, D. H.", "Gates, B. C."]
+      year: 1981
+      container: "AIChE Journal 27(4) 663-673"
+      doi: 10.1002/aic.690270419
+    data: {tier: 2, method: table, status: complete}
+    note: >
+      Tables 2-6, the Summary and the printed text numbers read from the page
+      images; nothing digitised. The regression, the refits and the selectivity
+      ratios are scipy; pymrm marches the plug-flow check of the differential
+      method. No reactor design (see D3.9).
+    page: pages/C2.9-broderick-gates-dbt-hds/
+    related: [C2.1, C2.11, C2.7, C2.10, D3.9]
   - id: C2.5
     slug: vandenbussche-froment-methanol-co2-route
     title: "Methanol synthesis from CO2: does the printed kinetic model reproduce its own reactor simulations (Vanden Bussche and Froment)"
