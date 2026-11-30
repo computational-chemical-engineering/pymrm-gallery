@@ -26,8 +26,11 @@ Every page shows a published model, the experimental data it was validated
 against, and a `pymrm` reproduction with a quantitative agreement metric.
 
 **Filtering.** Every page carries tags on six axes at once. The **Categories**
-panel groups them by axis — click a tag to filter, click *Categories* to clear.
-Selecting a tag prints its code and meaning above the list. The
+panel groups them by axis. Click tags to filter; click a selected tag again to
+drop it, and click *Categories* to clear them all. Tags on the same axis combine
+with *or*, tags on different axes with *and*: Section A and D with Structure S4
+shows the S4 pages of either section. The search box narrows the selection
+further. The selected tags, with their meaning, are printed above the list. The
 [Taxonomy](taxonomy.qmd) page defines every axis and code in full.
 
 | Axis | Meaning | Example |
@@ -202,7 +205,8 @@ all.
     if (title && !document.querySelector(".gallery-category-hint")) {
       var hint = document.createElement("span");
       hint.className = "gallery-category-hint";
-      hint.textContent = "Click a tag to filter; click Categories to clear.";
+      hint.textContent =
+        "Click tags to filter (or within an axis, and across axes); click Categories to clear.";
       title.parentNode.insertBefore(hint, title.nextSibling);
     }
   }
@@ -241,40 +245,179 @@ all.
     );
   }
 
+  // Multi-tag filter. Quarto's own category filter holds one tag at a time, so
+  // the selection is kept here instead: tags on one axis combine with OR, the
+  // axes with AND. List.js applies its search on top of the filter (an item is
+  // shown only when it passes both), so the search box is a further AND.
+  // The selection lives in the URL as #tags=sec%3AA%2Cstruct%3AS4; an old
+  // #category=sec:A link (Quarto's own form) still opens with that one tag.
+  var selected = [];
+
+  function prefixOf(full) {
+    var i = full.indexOf(":");
+    return i > 0 ? full.slice(0, i) : "";
+  }
+
+  function listing() {
+    var all = window["quarto-listings"];
+    return all && all["listing-model-listing"];
+  }
+
+  // A card's tags, stored by Quarto base64-encoded from the URI-encoded,
+  // comma-joined list (as its own filterListingCategory reads them).
+  function itemTags(item) {
+    var raw = item.values().categories;
+    if (!raw) return [];
+    try {
+      return decodeURIComponent(atob(raw)).split(",");
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function matches(tags) {
+    var byAxis = {};
+    selected.forEach(function (t) {
+      (byAxis[prefixOf(t)] = byAxis[prefixOf(t)] || []).push(t);
+    });
+    return Object.keys(byAxis).every(function (axis) {
+      return byAxis[axis].some(function (t) { return tags.indexOf(t) >= 0; });
+    });
+  }
+
+  function applyFilter() {
+    var chips = document.querySelectorAll(".quarto-listing-category .category");
+    Array.prototype.forEach.call(chips, function (el) {
+      var full = decodeCat(el.getAttribute("data-category"));
+      el.classList.toggle("active", selected.indexOf(full) >= 0);
+    });
+    var list = listing();
+    if (list) {
+      if (selected.length) {
+        list.filter(function (item) { return matches(itemTags(item)); });
+      } else {
+        list.filter(); // clears the filter; the search stays
+      }
+    }
+    updateTitle();
+  }
+
+  function readHash() {
+    var tags = null, category = null;
+    (window.location.hash || "").slice(1).split("&").forEach(function (kv) {
+      var i = kv.indexOf("=");
+      if (i < 0) return;
+      var key = kv.slice(0, i), val = kv.slice(i + 1);
+      try { val = decodeURIComponent(val); } catch (e) {}
+      if (key === "tags") tags = val;
+      if (key === "category") category = val;
+    });
+    if (tags !== null) {
+      selected = tags ? tags.split(",") : [];
+    } else if (category !== null) {
+      try { category = decodeURIComponent(category); } catch (e) {}
+      selected = category ? [category] : [];
+    } else {
+      selected = [];
+    }
+  }
+
+  function writeHash() {
+    var hash = selected.length
+      ? "#tags=" + encodeURIComponent(selected.join(","))
+      : "";
+    window.history.pushState(
+      null, "", window.location.pathname + window.location.search + hash
+    );
+  }
+
+  function toggle(full) {
+    var i = selected.indexOf(full);
+    if (i >= 0) selected.splice(i, 1);
+    else selected.push(full);
+  }
+
+  // The tag a clicked element stands for: a sidebar chip carries it in
+  // data-category, a chip on a card in its inline onclick call.
+  function clickedTag(el) {
+    if (el.hasAttribute("data-category")) {
+      return decodeCat(el.getAttribute("data-category"));
+    }
+    var m = /quartoListingCategory\('([^']*)'\)/.exec(
+      el.getAttribute("onclick") || ""
+    );
+    if (m) {
+      try { return decodeURIComponent(atob(m[1])); } catch (e) {}
+    }
+    return (el.textContent || "").trim();
+  }
+
+  // Quarto's handlers (onclick on the chips and the title, set when the page
+  // loads) would replace the selection by a single tag. A capture-phase
+  // listener on the document runs before them and stops the event, so only
+  // this selection logic sees the click.
+  function wireClicks() {
+    if (document.body.dataset.multiTagWired === "1") return;
+    document.addEventListener(
+      "click",
+      function (e) {
+        var el = e.target.closest && e.target.closest(
+          ".quarto-listing-category .category, " +
+          ".quarto-listing-category-title, .listing-category"
+        );
+        if (!el) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (el.classList.contains("quarto-listing-category-title")) {
+          selected = [];
+        } else {
+          toggle(clickedTag(el));
+        }
+        writeHash();
+        applyFilter();
+      },
+      true
+    );
+    document.body.dataset.multiTagWired = "1";
+  }
+
+  // Above the list, one line per axis in the selection, in the panel's axis
+  // order: "Section A, Transport ... or D, Fixed ...", then "and Structure ...".
   function updateTitle() {
     var host = document.getElementById("gallery-category-title");
     if (!host) return;
-    var active = document.querySelector(
-      ".quarto-listing-category .category.active"
-    );
-    var full = active ? decodeCat(active.getAttribute("data-category")) : null;
-    if (!full) {
-      host.textContent = "";
+    host.textContent = "";
+    if (!selected.length) {
       host.style.display = "none";
       return;
     }
-    host.textContent = describe(full);
+    var order = AXES.map(function (a) { return a.prefix; });
+    var axes = [];
+    selected.forEach(function (t) {
+      if (axes.indexOf(prefixOf(t)) < 0) axes.push(prefixOf(t));
+    });
+    axes.sort(function (a, b) {
+      var ia = order.indexOf(a), ib = order.indexOf(b);
+      return (ia < 0 ? order.length : ia) - (ib < 0 ? order.length : ib);
+    });
+    axes.forEach(function (axis, n) {
+      var tags = selected
+        .filter(function (t) { return prefixOf(t) === axis; })
+        .sort(naturalCmp);
+      var line = document.createElement("div");
+      line.textContent =
+        (n ? "and " : "") +
+        tags
+          .map(function (t, k) {
+            if (!k) return describe(t);
+            // name the axis once per line
+            var meaning = MEANING[t];
+            return t.slice(t.indexOf(":") + 1) + (meaning ? " — " + meaning : "");
+          })
+          .join(" or ");
+      host.appendChild(line);
+    });
     host.style.display = "block";
-  }
-
-  function wireTitle() {
-    if (document.body.dataset.catTitleWired !== "1") {
-      // Any click in the category sidebar can change the active filter (a chip,
-      // or the "Categories" title that clears it); read the settled state a tick
-      // later. Delegated on document so the clear-title click is covered too.
-      document.addEventListener("click", function (e) {
-        if (
-          e.target.closest &&
-          e.target.closest(
-            ".quarto-listing-category, .quarto-listing-category-title"
-          )
-        ) {
-          setTimeout(updateTitle, 0);
-        }
-      });
-      document.body.dataset.catTitleWired = "1";
-    }
-    updateTitle();
   }
 
   // Sort by the paper year, oldest or newest first. Quarto offers a custom
@@ -309,10 +452,19 @@ all.
     sel.dataset.yearSort = "1";
   }
 
+  // Runs at DOMContentLoaded and again at load, after Quarto has applied its
+  // own single-category hash, so the selection read from the URL wins.
   function init() {
     wireYearSort();
     group();
-    wireTitle();
+    wireClicks();
+    readHash();
+    applyFilter();
+  }
+
+  function fromUrl() {
+    readHash();
+    applyFilter();
   }
 
   if (document.readyState === "loading") {
@@ -321,7 +473,8 @@ all.
     init();
   }
   window.addEventListener("load", init); // in case the listing renders late
-  window.addEventListener("hashchange", updateTitle); // filter set from the URL
+  window.addEventListener("hashchange", fromUrl); // a link with #tags=...
+  window.addEventListener("popstate", fromUrl); // back and forward
 })();
 </script>
 ```
