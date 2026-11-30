@@ -1,0 +1,34 @@
+dataset_id: vortmeyer-schaefer-1974-printed-numbers
+title: "Numbers printed in the equations, legends and captions used by the page"
+status: complete
+source:
+  authors:
+  - Vortmeyer, D.
+  - Schaefer, R. J.
+  year: 1974
+  container: "Chemical Engineering Science 29, 485-491 (Equivalence of one- and two-phase models for heat transfer processes in packed beds: one dimensional theory)"
+  doi: 10.1016/0009-2509(74)80059-X
+  access: institutional subscription (lawful access); scanned PDF, text layer not used
+  licence: all rights reserved (facts extracted; no page image reproduced)
+provenance_tier:
+  tier: 2
+  note: Printed values.
+acquisition:
+  method: table
+  figure: journal pages 486 to 489 (PDF pages 2 to 5), per row
+  tool: poppler pdftoppm 100 to 600 dpi
+  procedure: Read from the page images; each row names its equation, journal and PDF page. Kept as printed strings (read with dtype=str).
+  operator: "Claude Opus 5.5 (assisted; read from the page images), reviewed by the gallery maintainers"
+  date: "2026-11-29"
+  estimated_error: None beyond the printed rounding.
+columns:
+  - {name: quantity, unit: "-", description: "name used by the page"}
+  - {name: value, unit: see unit column, description: "the printed value as a string"}
+  - {name: unit, unit: "-", description: "unit"}
+  - {name: where, unit: "-", description: "equation, legend or caption"}
+  - {name: journal_page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+  - {name: note, unit: "-", description: "remark"}
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered
+  by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). The original page images are NOT reproduced.

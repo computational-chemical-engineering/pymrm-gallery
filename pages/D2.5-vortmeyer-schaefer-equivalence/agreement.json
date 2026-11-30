@@ -1,0 +1,1162 @@
+{
+  "page": "D2.5",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "Nu_eq19_Re15": {
+      "kind": "value",
+      "value": 5.8849423828816105,
+      "rtol": 1e-09
+    },
+    "St_fig4": {
+      "kind": "value",
+      "value": 213.7808928722289,
+      "rtol": 1e-09
+    },
+    "inv_St_fig4": {
+      "kind": "value",
+      "value": 0.004677686516154992,
+      "rtol": 1e-09
+    },
+    "beta0_fig4": {
+      "kind": "value",
+      "value": 0.34259758473113605,
+      "rtol": 1e-09
+    },
+    "lam0_over_lamf_r40": {
+      "kind": "value",
+      "value": 6.484884003224523,
+      "rtol": 1e-09
+    },
+    "Pe0_fig4_r40": {
+      "kind": "value",
+      "value": 170.79719536220856,
+      "rtol": 1e-09
+    },
+    "Pe_fig4_r40": {
+      "kind": "value",
+      "value": 94.94346672800337,
+      "rtol": 1e-09
+    },
+    "exchange_share_fig4_r40": {
+      "kind": "value",
+      "value": 0.4441157741105915,
+      "rtol": 1e-09
+    },
+    "kappa2_rate_r40": {
+      "kind": "value",
+      "value": 0.021065167187644986,
+      "rtol": 1e-09
+    },
+    "kappa3_rate": {
+      "kind": "value",
+      "value": 0.0001312845068605094,
+      "rtol": 1e-09
+    },
+    "kappa4_rate": {
+      "kind": "value",
+      "value": 2.4564310700858495e-06,
+      "rtol": 1e-09
+    },
+    "skewness_unbounded_tau005_r40": {
+      "kind": "value",
+      "value": 0.19203531825844186,
+      "rtol": 1e-09
+    },
+    "skewness_unbounded_tau015_r40": {
+      "kind": "value",
+      "value": 0.11087164269042686,
+      "rtol": 1e-09
+    },
+    "kappa2_series_vs_eq15": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "sympy series coefficient of g(q) against twice Eq. 15's 1/Pe"
+    },
+    "cumulant_series_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "the closed-form rates are the series coefficients of the same g(q)"
+    },
+    "delta_eff_eq18_Re0p6": {
+      "kind": "value",
+      "value": 0.1639362811587635,
+      "rtol": 1e-09
+    },
+    "delta_eff_eq18_Re13": {
+      "kind": "value",
+      "value": 1.0064504981772877,
+      "rtol": 1e-09
+    },
+    "delta_eff_eq19_Re13": {
+      "kind": "value",
+      "value": 0.4673147181034452,
+      "rtol": 1e-09
+    },
+    "delta_eff_eq19_Re36": {
+      "kind": "value",
+      "value": 0.7856201701664175,
+      "rtol": 1e-09
+    },
+    "Re_cross_eq18_delta07": {
+      "kind": "value",
+      "value": 7.0252978810138895,
+      "rtol": 1e-09
+    },
+    "Re_cross_eq18_delta08": {
+      "kind": "value",
+      "value": 8.809599785264504,
+      "rtol": 1e-09
+    },
+    "Re_cross_eq19_delta07": {
+      "kind": "value",
+      "value": 28.710358037443736,
+      "rtol": 1e-09
+    },
+    "Re_eq19_delta08": {
+      "kind": "value",
+      "value": 37.303390659964634,
+      "rtol": 1e-09
+    },
+    "Nu_jump_eq19_over_eq18_Re13": {
+      "kind": "value",
+      "value": 2.153688850763949,
+      "rtol": 1e-09
+    },
+    "Re_cross_eq19_eq19a": {
+      "kind": "value",
+      "value": 200.45100583060955,
+      "rtol": 1e-09
+    },
+    "Nu_eq19a_over_eq19_Re180": {
+      "kind": "value",
+      "value": 0.9892963950449564,
+      "rtol": 1e-09
+    },
+    "lamH_fig1_Re13": {
+      "kind": "value",
+      "value": 9.289538098176365,
+      "rtol": 1e-09
+    },
+    "lamH_fig2_Re13": {
+      "kind": "value",
+      "value": 4.313314848094799,
+      "rtol": 1e-09
+    },
+    "share_fig1_in_band": {
+      "kind": "value",
+      "value": 0.14389531485892057,
+      "rtol": 1e-09
+    },
+    "share_fig2_in_band": {
+      "kind": "value",
+      "value": 0.31694095489375057,
+      "rtol": 1e-09
+    },
+    "theta2_z0_t005": {
+      "kind": "value",
+      "value": 0.9578185982016203,
+      "rtol": 1e-06
+    },
+    "theta2_zt_t005": {
+      "kind": "value",
+      "value": 0.4729932086764141,
+      "rtol": 1e-06
+    },
+    "u2_zt_t005": {
+      "kind": "value",
+      "value": 0.5330970822786751,
+      "rtol": 1e-06
+    },
+    "phi1_z0_t005": {
+      "kind": "value",
+      "value": 0.9588556083101192,
+      "rtol": 1e-06
+    },
+    "phi1_zt_t005": {
+      "kind": "value",
+      "value": 0.4827714959527122,
+      "rtol": 1e-06
+    },
+    "zhalf_theta2_t005": {
+      "kind": "value",
+      "value": 0.047900897368603555,
+      "rtol": 1e-06
+    },
+    "zhalf_phi1_t005": {
+      "kind": "value",
+      "value": 0.048667971682666344,
+      "rtol": 1e-06
+    },
+    "lead_gas_solid_half_t005": {
+      "kind": "value",
+      "value": 0.004680433651008292,
+      "rtol": 1e-06
+    },
+    "half_offset_t005": {
+      "kind": "value",
+      "value": 0.0007670743140627964,
+      "rtol": 1e-06
+    },
+    "maxdiff_signed_t005": {
+      "kind": "value",
+      "value": -0.009966154690632265,
+      "rtol": 1e-06
+    },
+    "maxdiff_zeta_t005": {
+      "kind": "value",
+      "value": 0.04664662514898702,
+      "rtol": 1e-06
+    },
+    "maxdiff_interior_t005": {
+      "kind": "value",
+      "value": -0.009966154690632428,
+      "rtol": 1e-06
+    },
+    "maxdiff_interior_zeta_t005": {
+      "kind": "value",
+      "value": 0.04664662800490143,
+      "rtol": 1e-06
+    },
+    "foot_diff_t005": {
+      "kind": "value",
+      "value": 0.006793081747500387,
+      "rtol": 1e-06
+    },
+    "eq13_rms_t005": {
+      "kind": "value",
+      "value": 0.2094374340660345,
+      "rtol": 0.001
+    },
+    "gas_solid_max_t005": {
+      "kind": "value",
+      "value": 0.06012289946712112,
+      "rtol": 1e-06
+    },
+    "theta2_z0_t015": {
+      "kind": "value",
+      "value": 0.9989191394378154,
+      "rtol": 1e-06
+    },
+    "theta2_zt_t015": {
+      "kind": "value",
+      "value": 0.48908363086288625,
+      "rtol": 1e-06
+    },
+    "u2_zt_t015": {
+      "kind": "value",
+      "value": 0.5229979135624334,
+      "rtol": 1e-06
+    },
+    "phi1_z0_t015": {
+      "kind": "value",
+      "value": 0.9986498281845613,
+      "rtol": 1e-06
+    },
+    "phi1_zt_t015": {
+      "kind": "value",
+      "value": 0.4956350065793904,
+      "rtol": 1e-06
+    },
+    "zhalf_theta2_t015": {
+      "kind": "value",
+      "value": 0.14849657399107274,
+      "rtol": 1e-06
+    },
+    "zhalf_phi1_t015": {
+      "kind": "value",
+      "value": 0.1494008940652976,
+      "rtol": 1e-06
+    },
+    "lead_gas_solid_half_t015": {
+      "kind": "value",
+      "value": 0.004676619620525494,
+      "rtol": 1e-06
+    },
+    "half_offset_t015": {
+      "kind": "value",
+      "value": 0.0009043200742248729,
+      "rtol": 1e-06
+    },
+    "maxdiff_signed_t015": {
+      "kind": "value",
+      "value": -0.0066224161482994065,
+      "rtol": 1e-06
+    },
+    "maxdiff_zeta_t015": {
+      "kind": "value",
+      "value": 0.14538468198671473,
+      "rtol": 1e-06
+    },
+    "maxdiff_interior_t015": {
+      "kind": "value",
+      "value": -0.006622416148299203,
+      "rtol": 1e-06
+    },
+    "maxdiff_interior_zeta_t015": {
+      "kind": "value",
+      "value": 0.14538469027297235,
+      "rtol": 1e-06
+    },
+    "foot_diff_t015": {
+      "kind": "value",
+      "value": 0.003891434805723845,
+      "rtol": 1e-06
+    },
+    "eq13_rms_t015": {
+      "kind": "value",
+      "value": 0.10313068766038824,
+      "rtol": 0.001
+    },
+    "gas_solid_max_t015": {
+      "kind": "value",
+      "value": 0.03391496790531012,
+      "rtol": 1e-06
+    },
+    "lead_over_invSt_t005": {
+      "kind": "value",
+      "value": 0.0005872849417787318,
+      "rtol": 0.001
+    },
+    "lead_over_invSt_t015": {
+      "kind": "value",
+      "value": -0.00022808190027567843,
+      "rtol": 0.001
+    },
+    "space_order_min": {
+      "kind": "bound",
+      "value": 1.5562200960263426,
+      "min": 1.5,
+      "max": 2.2,
+      "basis": "chosen",
+      "note": "theory 2; the inlet face at tau = 0.05 is short of asymptotic on 810 cells"
+    },
+    "space_order_max": {
+      "kind": "bound",
+      "value": 2.080619566473339,
+      "min": 1.5,
+      "max": 2.2,
+      "basis": "theory"
+    },
+    "space_err_max": {
+      "kind": "bound",
+      "value": 2.9748964304188164e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "finest grid against the extrapolated value, largest over the reads"
+    },
+    "check_profiles_worst": {
+      "kind": "bound",
+      "value": 9.433062686525773e-05,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "largest |page/check - 1| over the profile check rows, in units of each row's rtol"
+    },
+    "maxdiff_signed_t005_r20": {
+      "kind": "value",
+      "value": -0.012948287395685829,
+      "rtol": 1e-06
+    },
+    "maxdiff_signed_t005_r60": {
+      "kind": "value",
+      "value": -0.008499809903472896,
+      "rtol": 1e-06
+    },
+    "exit_var_two_phase_r40": {
+      "kind": "value",
+      "value": 0.020902173455983608,
+      "rtol": 1e-06
+    },
+    "exit_var_one_phase_pymrm": {
+      "kind": "value",
+      "value": 0.02084329656506867,
+      "rtol": 1e-06
+    },
+    "exit_var_gap_r40": {
+      "kind": "value",
+      "value": 5.887689091493842e-05,
+      "rtol": 0.0001
+    },
+    "exit_var_gap_rel": {
+      "kind": "value",
+      "value": 0.002824739874095077,
+      "rtol": 0.0001
+    },
+    "exit_var_one_phase_r40": {
+      "kind": "value",
+      "value": 0.020843296553323266,
+      "rtol": 1e-09
+    },
+    "exit_mean_dev": {
+      "kind": "bound",
+      "value": 4.965039490656409e-11,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "energy conservation of the discrete model; round-off grows with the grid"
+    },
+    "exit_var_one_phase_vs_closed": {
+      "kind": "bound",
+      "value": 5.635099054046577e-10,
+      "max": 1e-06,
+      "basis": "theory"
+    },
+    "exit_var_order_min": {
+      "kind": "bound",
+      "value": 1.9127248368583796,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory"
+    },
+    "exit_var_order_max": {
+      "kind": "bound",
+      "value": 1.9640844598622094,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory"
+    },
+    "fig4_gap_mean": {
+      "kind": "value",
+      "value": 0.00474206896551724,
+      "rtol": 1e-09
+    },
+    "fig4_gap_se": {
+      "kind": "value",
+      "value": 7.537325725316634e-05,
+      "rtol": 1e-09
+    },
+    "fig4_line_width_zeta": {
+      "kind": "value",
+      "value": 0.0027028081884354935,
+      "rtol": 1e-09
+    },
+    "fig4_gap_t": {
+      "kind": "value",
+      "value": 0.8541815984679803,
+      "rtol": 1e-09
+    },
+    "fig4_inv_St_eq18": {
+      "kind": "value",
+      "value": 0.010190275034670473,
+      "rtol": 1e-09
+    },
+    "fig4_gap_t_eq18": {
+      "kind": "value",
+      "value": -72.28301214121088,
+      "rtol": 1e-09
+    },
+    "fig4_gap_t_eps04": {
+      "kind": "value",
+      "value": -1.2144948731897893,
+      "rtol": 1e-09
+    },
+    "fig4_gap_abs_t": {
+      "kind": "bound",
+      "value": 0.8541815984679803,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "one-sample t of the digitised gap against 1/St; |t| < 2 is consistent"
+    },
+    "fig4_fit_lam": {
+      "kind": "value",
+      "value": 40.44832959308934,
+      "rtol": 1e-05
+    },
+    "fig4_fit_lam_se": {
+      "kind": "value",
+      "value": 1.1309564808076704,
+      "rtol": 1e-05
+    },
+    "fig4_fit_lam_origin_lo": {
+      "kind": "value",
+      "value": 36.76721627036902,
+      "rtol": 1e-05
+    },
+    "fig4_fit_lam_origin_hi": {
+      "kind": "value",
+      "value": 44.57716134163954,
+      "rtol": 1e-05
+    },
+    "fig4_fit_tau200": {
+      "kind": "value",
+      "value": 0.053521889402437954,
+      "rtol": 1e-05
+    },
+    "fig4_fit_tau600": {
+      "kind": "value",
+      "value": 0.16191752336126244,
+      "rtol": 1e-05
+    },
+    "fig4_fit_tau_ratio": {
+      "kind": "value",
+      "value": 3.0252579863872855,
+      "rtol": 1e-05
+    },
+    "fig4_fit_rms": {
+      "kind": "value",
+      "value": 0.00275149485894874,
+      "rtol": 1e-05
+    },
+    "fig4_fit3_lam": {
+      "kind": "value",
+      "value": 38.50856247171948,
+      "rtol": 1e-05
+    },
+    "fig4_fit3_offset": {
+      "kind": "value",
+      "value": 0.0007232144158461286,
+      "rtol": 1e-05
+    },
+    "fig4_fit3_rms": {
+      "kind": "value",
+      "value": 0.002692270684246652,
+      "rtol": 1e-05
+    },
+    "fig4_ratio_origin_shift": {
+      "kind": "value",
+      "value": 0.0516311243587495,
+      "rtol": 1e-05
+    },
+    "fig4_pos_rms_zeta": {
+      "kind": "value",
+      "value": 0.0003948373832189166,
+      "rtol": 1e-05
+    },
+    "fig4_gap_resid_mean": {
+      "kind": "value",
+      "value": -4.815921388886276e-05,
+      "rtol": 1e-05
+    },
+    "fig4_gap_resid_se": {
+      "kind": "value",
+      "value": 8.063108418805657e-05,
+      "rtol": 1e-05
+    },
+    "fig4_fit_bound_hits": {
+      "kind": "exact",
+      "value": 0
+    },
+    "fig4_fit_grid_shift": {
+      "kind": "bound",
+      "value": 0.04197126957570341,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "fitted lambda_s/lambda_f on 2430 against 810 cells, in standard errors"
+    },
+    "offset_over_line_width": {
+      "kind": "value",
+      "value": 0.283806419317833,
+      "rtol": 1e-06
+    },
+    "energy_identity_max": {
+      "kind": "bound",
+      "value": 2.429279000182305e-12,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "BDF2 balance of the summed cells; round-off of differences divided by dt"
+    },
+    "energy_exit_final": {
+      "kind": "value",
+      "value": 0.9983248424339021,
+      "rtol": 1e-06
+    },
+    "time_order_min": {
+      "kind": "bound",
+      "value": 1.9923133697303188,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "time_order_max": {
+      "kind": "bound",
+      "value": 2.0461812767029497,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "time_roundoff_ratio": {
+      "kind": "bound",
+      "value": 110988.97146562906,
+      "min": 1000.0,
+      "basis": "theory"
+    },
+    "space_roundoff_ratio": {
+      "kind": "bound",
+      "value": 22527.548182103,
+      "min": 1000.0,
+      "basis": "theory"
+    },
+    "limit_maxdiff_t005": {
+      "kind": "value",
+      "value": -0.00046499914519392927,
+      "rtol": 1e-05
+    },
+    "limit_maxdiff_interior_t005": {
+      "kind": "value",
+      "value": -0.00023483081581955612,
+      "rtol": 1e-05
+    },
+    "limit_maxdiff_zeta": {
+      "kind": "exact",
+      "value": 0.0
+    },
+    "fig4_levels_used": {
+      "kind": "exact",
+      "value": 29,
+      "structural": true,
+      "note": "digitised rows, a data count"
+    },
+    "fig4_levels_total": {
+      "kind": "exact",
+      "value": 31,
+      "structural": true,
+      "note": "digitised rows, a data count"
+    },
+    "check_values_reproduced": {
+      "kind": "exact",
+      "value": 47,
+      "structural": true,
+      "note": "rows of check_values.csv"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "Nu_eq19_Re15": [
+      "Nu from Eq. 18 for Eq. 19",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a"
+    ],
+    "St_fig4": [
+      "Nu from Eq. 18 for Eq. 19",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a"
+    ],
+    "inv_St_fig4": [
+      "Nu from Eq. 18 for Eq. 19",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a"
+    ],
+    "beta0_fig4": [
+      "Nu from Eq. 18 for Eq. 19",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a"
+    ],
+    "lam0_over_lamf_r40": [
+      "Krupiczka relation without its log10(ls/lf) term"
+    ],
+    "Pe0_fig4_r40": [
+      "Krupiczka relation without its log10(ls/lf) term"
+    ],
+    "Pe_fig4_r40": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "Krupiczka relation without its log10(ls/lf) term"
+    ],
+    "exchange_share_fig4_r40": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "Krupiczka relation without its log10(ls/lf) term"
+    ],
+    "kappa2_rate_r40": [
+      "Nu from Eq. 18 for Eq. 19",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "Krupiczka relation without its log10(ls/lf) term"
+    ],
+    "kappa3_rate": [
+      "Nu from Eq. 18 for Eq. 19",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a"
+    ],
+    "kappa4_rate": [
+      "Nu from Eq. 18 for Eq. 19",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a"
+    ],
+    "skewness_unbounded_tau005_r40": [
+      "Nu from Eq. 18 for Eq. 19",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "Krupiczka relation without its log10(ls/lf) term"
+    ],
+    "skewness_unbounded_tau015_r40": [
+      "Nu from Eq. 18 for Eq. 19",
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "Krupiczka relation without its log10(ls/lf) term"
+    ],
+    "kappa2_series_vs_eq15": [
+      "exchange term of Eq. 15 halved"
+    ],
+    "theta2_z0_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection"
+    ],
+    "theta2_zt_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "u2_zt_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "phi1_z0_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "phi1_zt_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "zhalf_theta2_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "zhalf_phi1_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "lead_gas_solid_half_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "half_offset_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "maxdiff_signed_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "maxdiff_zeta_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "maxdiff_interior_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "maxdiff_interior_zeta_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "foot_diff_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "eq13_rms_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection"
+    ],
+    "gas_solid_max_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "theta2_z0_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection"
+    ],
+    "theta2_zt_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "u2_zt_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "phi1_z0_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection"
+    ],
+    "phi1_zt_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "zhalf_theta2_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "zhalf_phi1_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "lead_gas_solid_half_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "half_offset_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "maxdiff_signed_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "maxdiff_zeta_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "maxdiff_interior_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "maxdiff_interior_zeta_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "foot_diff_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "eq13_rms_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection"
+    ],
+    "gas_solid_max_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "lead_over_invSt_t005": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "lead_over_invSt_t015": [
+      "Nu from Eq. 18 for Eq. 19",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "space_order_min": [
+      "Nu from Eq. 18 for Eq. 19",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "space_order_max": [
+      "Nu from Eq. 18 for Eq. 19",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "space_err_max": [
+      "first-order upwind convection",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "check_profiles_worst": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "space ladder with 2000 cells for 2430"
+    ],
+    "offset_over_line_width": [
+      "Nu from Eq. 18 for Eq. 19"
+    ],
+    "exit_var_two_phase_r40": [
+      "Nu from Eq. 18 for Eq. 19",
+      "Eq. 21 with the inward normal",
+      "first-order upwind convection",
+      "beta0 doubled in Eqs. 20, 21 and 24",
+      "exit temperature read as u(1)"
+    ],
+    "exit_var_one_phase_pymrm": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "first-order upwind convection"
+    ],
+    "exit_var_one_phase_r40": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0"
+    ],
+    "exit_var_gap_r40": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "Eq. 21 with the inward normal",
+      "first-order upwind convection",
+      "beta0 doubled in Eqs. 20, 21 and 24",
+      "exit temperature read as u(1)"
+    ],
+    "exit_var_gap_rel": [
+      "Nu from Eq. 18 for Eq. 19",
+      "exchange term of Eq. 15 halved",
+      "one-phase with lambda_ax = lambda_0",
+      "Eq. 21 with the inward normal",
+      "first-order upwind convection",
+      "beta0 doubled in Eqs. 20, 21 and 24",
+      "exit temperature read as u(1)"
+    ],
+    "exit_mean_dev": [
+      "Eq. 21 with the inward normal",
+      "exit temperature read as u(1)"
+    ],
+    "exit_var_one_phase_vs_closed": [
+      "first-order upwind convection"
+    ],
+    "exit_var_order_min": [
+      "first-order upwind convection",
+      "beta0 doubled in Eqs. 20, 21 and 24"
+    ],
+    "exit_var_order_max": [
+      "first-order upwind convection"
+    ],
+    "fig4_gap_mean": [
+      "legend rows kept in the Fig. 4 gap statistics"
+    ],
+    "fig4_gap_se": [
+      "legend rows kept in the Fig. 4 gap statistics"
+    ],
+    "fig4_gap_t": [
+      "Nu from Eq. 18 for Eq. 19",
+      "eps = 0.4 in the Fig. 4 gap test",
+      "legend rows kept in the Fig. 4 gap statistics"
+    ],
+    "fig4_gap_abs_t": [
+      "Nu from Eq. 18 for Eq. 19"
+    ],
+    "fig4_inv_St_eq18": [
+      "eps = 0.4 in the Fig. 4 gap test"
+    ],
+    "fig4_gap_t_eq18": [
+      "eps = 0.4 in the Fig. 4 gap test",
+      "legend rows kept in the Fig. 4 gap statistics"
+    ],
+    "fig4_gap_t_eps04": [
+      "Nu from Eq. 18 for Eq. 19",
+      "legend rows kept in the Fig. 4 gap statistics"
+    ],
+    "fig4_line_width_zeta": [
+      "legend rows kept in the Fig. 4 gap statistics"
+    ],
+    "fig4_fit_bound_hits": [
+      "Nu from Eq. 18 for Eq. 19"
+    ],
+    "fig4_fit_lam": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_fit_lam_se": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_fit_lam_origin_lo": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_fit_lam_origin_hi": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_fit_tau200": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_fit_tau600": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_fit_tau_ratio": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_fit_rms": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_fit3_lam": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit"
+    ],
+    "fig4_fit3_offset": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit"
+    ],
+    "fig4_fit3_rms": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit"
+    ],
+    "fig4_ratio_origin_shift": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_pos_rms_zeta": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_gap_resid_mean": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "fig4_gap_resid_se": [
+      "Nu from Eq. 18 for Eq. 19",
+      "lambda_0 = 0 in the Fig. 4 fit",
+      "Fig. 4 origin 5 px to the left"
+    ],
+    "maxdiff_signed_t005_r20": [
+      "one-phase with lambda_ax = lambda_0"
+    ],
+    "maxdiff_signed_t005_r60": [
+      "one-phase with lambda_ax = lambda_0"
+    ],
+    "time_order_min": [
+      "implicit Euler for BDF2"
+    ],
+    "time_order_max": [
+      "implicit Euler for BDF2"
+    ],
+    "time_roundoff_ratio": [
+      "time ladder with the finest step repeated"
+    ],
+    "energy_identity_max": [
+      "exit temperature read as u(1)"
+    ],
+    "energy_exit_final": [
+      "exit temperature read as u(1)"
+    ],
+    "delta_eff_eq18_Re0p6": [
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "delta_eff_eq18_Re13": [
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "delta_eff_eq19_Re13": [
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "delta_eff_eq19_Re36": [
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "Re_cross_eq18_delta07": [
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "Re_cross_eq18_delta08": [
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "Re_cross_eq19_delta07": [
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "Re_eq19_delta08": [
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "Nu_jump_eq19_over_eq18_Re13": [
+      "Pr^(1/3) dropped from Eqs. 19 and 19a"
+    ],
+    "Re_cross_eq19_eq19a": [
+      "Eq. 19a constant 1.08 for 1.03"
+    ],
+    "Nu_eq19a_over_eq19_Re180": [
+      "Eq. 19a constant 1.08 for 1.03"
+    ],
+    "lamH_fig1_Re13": [
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "lamH_fig2_Re13": [
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "share_fig1_in_band": [
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "share_fig2_in_band": [
+      "Pr^(1/3) dropped from Eqs. 19 and 19a",
+      "eps = 0.38 in Figs. 1 and 2"
+    ],
+    "space_roundoff_ratio": [
+      "space ladder with the finest level repeated"
+    ],
+    "limit_maxdiff_t005": [
+      "St x 1 in the limit study"
+    ],
+    "limit_maxdiff_zeta": [
+      "St x 1 in the limit study"
+    ],
+    "limit_maxdiff_interior_t005": [
+      "St x 1 in the limit study"
+    ],
+    "fig4_fit_grid_shift": [
+      "Fig. 4 fit on 270 cells"
+    ]
+  },
+  "rows": {
+    "defined": 21,
+    "recorded": 21
+  }
+}

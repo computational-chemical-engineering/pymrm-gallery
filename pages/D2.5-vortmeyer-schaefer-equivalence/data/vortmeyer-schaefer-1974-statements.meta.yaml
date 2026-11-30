@@ -1,0 +1,28 @@
+dataset_id: vortmeyer-schaefer-1974-statements
+title: "Short quotes of the paper's statements under test"
+status: complete
+source:
+  authors:
+  - Vortmeyer, D.
+  - Schaefer, R. J.
+  year: 1974
+  container: "Chemical Engineering Science 29, 485-491 (Equivalence of one- and two-phase models for heat transfer processes in packed beds: one dimensional theory)"
+  doi: 10.1016/0009-2509(74)80059-X
+  access: institutional subscription (lawful access); scanned PDF, text layer not used
+  licence: all rights reserved (facts extracted; no page image reproduced)
+provenance_tier:
+  tier: 2
+  note: Short quotes with their page numbers.
+acquisition:
+  method: table
+  figure: journal pages 486, 487, 489 and 490 (PDF pages 2, 3, 5 and 6)
+  tool: poppler pdftoppm 250 dpi
+  procedure: Copied character for character from the page images.
+  operator: "Claude Opus 5.5 (assisted), reviewed by the gallery maintainers"
+  date: "2026-11-29"
+  estimated_error: None.
+columns:
+  - {name: id, unit: "-", description: "statement label"}
+  - {name: journal_page, unit: "-", description: "journal page"}
+  - {name: quote, unit: "-", description: "the quoted sentence or part of it"}
+redistribution_basis: Short quotations for criticism and review (Art. 15a Auteurswet), each with its page number.

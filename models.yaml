@@ -4309,6 +4309,43 @@ models:
     page: pages/D2.3-morbidelli-varma-generalised-sensitivity/
     related: [D2.1, D2.2, D2.4, C2.10]
 
+  - id: D2.5
+    slug: vortmeyer-schaefer-equivalence
+    title: "Vortmeyer-Schaefer equivalence of one- and two-phase bed heat models"
+    description: >
+      lambda_ax = lambda_0 + mdot^2 c^2/(h a): the one-phase axial conductivity equivalent to
+      the two-phase gas-solid heat model. Eq. 15 is the exact variance closure of the
+      two-phase model in an unbounded bed; in the paper's own Fig. 4 bed both models are solved on one pymrm grid,
+      their largest solid temperature difference is -0.00997 <!-- claim: maxdiff_signed_t005 --> at
+      tau = 0.05, near the first curve of Fig. 4; at half temperature that difference displaces the
+      one-phase curve by 0.28 <!-- claim: offset_over_line_width -->
+      of the drawn line width, and the unprinted solid
+      conductivity is recovered from the digitised figure.
+    section: D
+    status: published
+    tier: T1
+    priority: P2
+    structures: [S4, S7]
+    phases: [gas-solid]
+    predicts: [axial effective conductivity from the gas-solid heat transfer coefficient,
+               accuracy of the one-phase model against the two-phase model, Fig. 4 reproduction]
+    pymrm_api: [construct_grad, construct_div, ConvFluxTVD, construct_boundary_value_matrices,
+                BlockLayout, compute_boundary_values, find_roots]
+    reference:
+      authors: ["Vortmeyer, D.", "Schaefer, R. J."]
+      year: 1974
+      container: "Chemical Engineering Science 29, 485-491"
+      doi: 10.1016/0009-2509(74)80059-X
+    data:
+      tier: 4
+      method: digitised
+      status: complete
+      note: >
+        The digitised Fig. 4 curves are the authors' computed solutions, not measurements;
+        Figs. 1 and 2 compare two correlations and are recomputed, not digitised.
+    page: pages/D2.5-vortmeyer-schaefer-equivalence/
+    related: [A2.1, A2.3, A3.12, A2.6, D1.1, D2.1]
+
   - id: D3.1
     slug: xu-froment-reformer-tube
     title: "Steam methane reformer tube"
