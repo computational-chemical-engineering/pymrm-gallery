@@ -1,0 +1,1195 @@
+# ---
+# jupyter:
+#   jupytext:
+#     cell_metadata_filter: -all
+#     formats: ipynb,py:percent
+#     text_representation:
+#       extension: .py
+#       format_name: percent
+#       format_version: '1.3'
+#       jupytext_version: 1.19.6
+# ---
+
+# %% [markdown]
+# ---
+# title: "Morbidelli and Varma (1982, 1988): generalised parametric sensitivity and runaway"
+# description: "Whether the runaway boundary of a cooled tube, defined as the Semenov number of the largest hot-spot sensitivity, is the same whichever input is perturbed, from which heat of reaction the 154 printed critical values follow cell by cell, and how far it lies above the Adler-Enig boundary."
+# categories: [sec:D, struct:S2, tier:T1, data:tier6, phase:gas-solid]
+# date: 2026-11-30
+# ---
+#
+# # Morbidelli and Varma (1982, 1988): generalised parametric sensitivity and runaway
+#
+# **Catalog ID:** `D2.3` · **Structures:** `S2` (initial-value problem along the tube, with
+# sensitivity equations) · **Tier:** T1
+#
+# A cooled plug-flow tube with an exothermic reaction (equivalently a Semenov batch with
+# reactant consumption) runs away when its hot spot becomes sensitive to small changes of
+# its inputs. Morbidelli and Varma (1988) define the boundary as the Semenov number
+# $\psi_c$ at which the sensitivity of the hot spot is largest, and claim that the boundary
+# is the same whichever input $\phi$ in $\{\psi^o, B^o, T^i, \varepsilon, n\}$ is perturbed,
+# with either normalisation, and close to the Adler-Enig boundary that their 1982 paper
+# evaluates with one integration. The papers print 154 critical values and no physical
+# data. This page recomputes every one of them, cell by cell, and measures from which heat
+# of reaction $B$ the five choices of $\phi$ agree to 1 % and to 0.1 %.
+
+# %%
+# Bootstrap: the pymrm this page was checked with, and the gallery files it was
+# published with. Works in a checkout, in CI and on a fresh Colab VM.
+GALLERY_REF = "main"  # replaced by the release tag at publication
+PYMRM = ">=3.4.0,<4"  # equals meta.yaml pymrm_min_version, up to the next major
+PAGE = "D2.3-morbidelli-varma-generalised-sensitivity"  # equals the page directory
+
+import os, sys, urllib.request
+from pathlib import Path
+_shared = next((p / "shared" for p in (Path.cwd(), *Path.cwd().parents)
+                if (p / "shared" / "gallery_bootstrap.py").is_file()), None)
+if _shared is None:
+    _shared = (Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+               / "pymrm-gallery" / GALLERY_REF)
+    _shared.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(
+        "https://raw.githubusercontent.com/computational-chemical-engineering/"
+        f"pymrm-gallery/{GALLERY_REF}/shared/gallery_bootstrap.py",
+        _shared / "gallery_bootstrap.py")
+sys.path.insert(0, str(_shared))
+sys.modules.pop("gallery_bootstrap", None)
+from gallery_bootstrap import setup
+setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
+
+# %%
+# Imports. pymrm contributes the tube (upwind convection, construct_div, NumJac, newton,
+# continuation) and the checks (find_roots, observed_orders); the 154 table cells come
+# from scipy's solve_ivp with sensitivity equations.
+import contextlib
+import io
+import math
+import re
+from dataclasses import dataclass, field, replace
+from decimal import Decimal
+
+import numpy as np
+import matplotlib.pyplot as plt
+from IPython.display import Markdown, display
+from pymrm import continuation
+from pymrm.checks import find_roots, observed_orders
+from gallery_utils import Claims, assert_check_values, cite_data, load_data, load_meta
+from model import (PHI, RATE, Rate, GeneralTube, ae_alpha_c, ae_closed, ae_direct, ae_psi_c,
+                   airy_constant, band, crit_row, eq10_theta_m, eq11_psi_c, hot_spot, objectives,
+                   quartic_theta_bar, t4_row, t_sens, theta_pm, tform_adjoint, tform_forward,
+                   tube_hot_spot)
+
+plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
+claims = Claims(PAGE.split("-")[0])
+
+
+def fill(text, **v):
+    """Fill ``<<name:fmt>>`` in ``text`` from ``v``."""
+    def sub(m):
+        name, _, fmt = m.group(1).partition(":")
+        return format(v[name], fmt)
+    return re.sub(r"<<([^<>]+)>>", sub, text)
+
+
+def say(text, **v):
+    """Prose whose numbers are written by code, so they cannot drift."""
+    display(Markdown(fill(text, **v)))
+
+
+# %% [markdown]
+# ## Background
+#
+# Semenov's thermal explosion theory without reactant consumption has a sharp critical
+# Semenov number, $\psi_c = e^{-1}$. With consumption (finite heat of reaction $B$) the
+# transition between a mild and a runaway hot spot is gradual, and "critical" needs a
+# definition. Barkelew (page `D2.1`), Van Welsenaere and Froment (page `D2.2`) and Adler and
+# Enig used geometric features of the temperature profile. Morbidelli and Varma (1988)
+# instead define criticality through the sensitivity of the hot spot: "Criticality is
+# defined as the situation where the normalized objective sensitivity, of the temperature
+# maximum to any of the physicochemical parameters of the model, is a maximum" (p. 91),
+# and they claim that "in all cases of practical interest, the region of sensitivity
+# obtained with respect to any of the independent model input parameters is the same"
+# (p. 91). Their own Table 3 (p. 99) spreads $\psi_c$ at $\varepsilon$ = 0.1, $B$ = 10 over
+# a factor of ten across its columns, and the text locates the sharp maxima in "the entire
+# parameter region where B > 7 and ε < 0.1" (p. 98). Which $B$ the claim actually needs is
+# the question of this page. The 1982 paper (Morbidelli and Varma, AIChE J. 28, 705)
+# supplies the Adler-Enig boundary in one back-integration.
+#
+# The model is pseudo-homogeneous; the 1988 paper itself notes that "the homogeneous model
+# becomes unreliable in the sensitive region" (p. 92). Nothing here describes a real
+# reactor or catalyst bed.
+
+# %% [markdown]
+# ## The published model
+#
+# In the 1988 groups ($\theta = (\bar T - \bar T_a)/(\bar T_a\varepsilon)$, $z$ the
+# conversion, $h(\theta) = \exp[\theta/(1 + \varepsilon\theta)]$), the tube and the batch
+# are the same initial-value problem (eqs. 1 to 3). Dividing the energy by the mass
+# balance gives the profile in conversion (eq. 12, written here in $\theta$):
+#
+# $$\frac{d\theta}{dz} = F = B - \frac{B}{\psi}\,\frac{\theta}{(1-z)^n h(\theta)},\qquad
+# \theta(0) = \theta^i.$$
+#
+# The hot spot is where $F = 0$; $T^* = 1 + \varepsilon\theta^*$. The objective
+# sensitivities are $s^*_\phi = dT^*/d\phi$ (eq. 34a) and
+# $S^*_\phi = d\ln T^*/d\ln\phi = (\phi/T^*)\,s^*_\phi$ (eq. 34b), with
+# $\psi^o = \varepsilon\psi$, $B^o = \varepsilon B$, $T^i = 1 + \varepsilon\theta^i$.
+# Criterion (1) takes $\psi_c$ at the maximum of $S^*_\phi$ over $\psi$, criterion (2) at the
+# maximum of $s^*_\phi$; column (3) is Adler and Enig's criterion (a positive second
+# derivative of the profile before the hot spot). Table 4 maximises $S^*_\phi$ over $B$ at
+# fixed $\psi$ instead.
+#
+# | symbol | meaning | code |
+# |---|---|---|
+# | $B$ | heat of reaction parameter (adiabatic rise in $\theta$) | `B` |
+# | $\psi = B/\beta$ | Semenov number | `psi` |
+# | $\varepsilon = R\bar T_a/E$ | inverse activation energy | `eps` |
+# | $n$, $\theta^i$ | order, inlet excess temperature | `n`, `thi` |
+# | $s^*_\phi$, $S^*_\phi$ | absolute and normalised sensitivity | `s`, `S` in `t_sens` |
+# | $\alpha$, $\beta$, $\gamma$ (1982) | $B$, $B/\psi$, $1/\varepsilon$ (1988 p. 94) | `ae_*` |
+#
+# Readings (each tested by a number below): eq. 4 prints the cooling term as
+# $(1/\psi^o)(T-1)$, which with the paper's own notation must be $(1/\psi)(T-1)$; the
+# normalisation is by $T^*$, not by $\theta^*$; when $\varepsilon$ varies, $B^o$, $\psi^o$
+# and $T^i$ stay fixed (Table 1); the $\varepsilon$ and $n$ sensitivities are negative and
+# their magnitude is maximised; the Table 4 caption "$T^i$ = 0" is read as $T^i$ = 1. The
+# $\varepsilon = 0$ entries (Table 2) use the limits divided by $\varepsilon$, which leaves
+# every maximum in place.
+
+# %% [markdown]
+# ## Parameters and assumptions
+#
+# All quantities are dimensionless; neither paper prints a physical value. The tables use
+# $n$ = 1 and $T^i$ = 1 ($\theta^i$ = 0). The test condition T is $B$ = 20,
+# $\varepsilon$ = 0.1, $\psi$ = 0.75; F4 is the case of the 1988 Figs. 3, 4 and 7 ($B$ = 20,
+# $\varepsilon$ = 0.05); P82 is the 1982 case ($\gamma$ = 20, $\beta$ = 20, $n$ = 1).
+
+# %%
+T_B, T_EPS, T_PSI = 20.0, 0.1, 0.75          # test condition T
+F4_B, F4_EPS = 20.0, 0.05                    # 1988 Figs. 3, 4, 7
+E0_B = 10.0                                  # eps -> 0 point (Table 2)
+P82_EPS, P82_BETA = 0.05, 20.0               # 1982: gamma = 20, beta = 20, n = 1
+ROWS = {2: (0.0, [3, 4, 5, 7, 10, 20, 30]), 3: (0.1, [4, 7, 10, 20, 30, 40, 50])}
+T4_ROWS = {"a": 0.1, "b": 0.0}
+T4_B = [7, 10, 20, 30]
+WINDOW = (0.05, 1e4)                         # psi window of every maximisation
+COLS = [f"{p}({c})" for c in (1, 2) for p in PHI]
+SPREAD_RANGE = {0.0: (7.0, 20.0), 0.05: (8.0, 40.0), 0.1: (10.0, 60.0)}
+
+# %% [markdown]
+# ## The data
+#
+# Two tables of printed numbers, both read from the page images at 300 dpi (the 1988 scan
+# has an unusable text layer), kept as strings and compared in half-units of their last
+# printed digit. No curve is digitised.
+
+# %%
+TB = load_data("morbidelli-varma-1988-tables.csv", page=PAGE, dtype=str, keep_default_na=False)
+PR = load_data("morbidelli-varma-printed.csv", page=PAGE, dtype=str, keep_default_na=False)
+for f in ("morbidelli-varma-1988-tables.csv", "morbidelli-varma-printed.csv"):
+    print(cite_data(load_meta(f, page=PAGE)))
+print(f"{len(TB)} table cells ({(TB.value == 'none').sum()} printed as a double dagger), "
+      f"{len(PR)} printed constants")
+
+
+def half_units(x, printed):
+    """Distance of ``x`` from a printed string in half-units of its last digit."""
+    unit = float(Decimal(1).scaleb(Decimal(printed).as_tuple().exponent))
+    return (x - float(printed)) / (0.5 * unit)
+
+
+def pr(cfg, item):
+    """A printed constant (string) from the printed table of ``cfg``."""
+    return cfg.pr.loc[cfg.pr["item"] == item, "printed"].iloc[0]
+
+
+# %% [markdown]
+# ## PyMRM implementation
+#
+# Two routes. The table cells come from a march in conversion (`model.hot_spot`,
+# `solve_ivp` DOP853 at rtol 1e-12) with the five sensitivity equations and an event at the
+# hot spot; since $F = 0$ there, $d\theta^*/dp = s_p(z^*)$. Each critical value is the
+# single root of a Richardson central difference of the objective (`model.crit_row`),
+# located by a scan of the whole window $\psi \in [0.05, 10^4]$ and zoomed to the peak's
+# curvature width; a highest node at a window end means no interior maximum. The pymrm
+# tube (`model.GeneralTube`) is page `D2.1`'s reduced tube generalised to Arrhenius $h$,
+# order $n$ and an inlet temperature: unit-velocity first-order upwind convection,
+# `construct_div`, the source by `NumJac`, `pymrm.newton`. Its hot spot is the vertex of a
+# parabola through the three cells at the peak, and the converged Jacobian gives all five
+# hot-spot sensitivities by one transposed solve (the discrete adjoint, the 1988 eqs. 30 to
+# 33 in discrete form), checked against the discrete forward route (one `splu`, five right
+# sides).
+#
+# ### Check values
+#
+# Before any claim, the page's functions are checked against values computed by a second
+# route (numpy and scipy, written apart from this page) at T, F4, the $\varepsilon \to 0$
+# point and the 1982 case.
+
+# %%
+@dataclass
+class Cfg:
+    """Everything a break row can change."""
+    rate: Rate = RATE
+    tb: object = None
+    pr: object = None
+    ae_e2: float = 2.0
+    ae_tb_inf: bool = False
+    wrt_time: bool = False
+    t4_over: str = "B"
+    largest_cell: bool = False
+    ladder0: int = 2000
+    ladder_ratio: float = 2.0
+    dagger_hi: float = 1e4
+    tube_thi: float = 0.0
+    t4_hi: float = 1e4
+    band_level: float = 1e-3
+    spread_target: float = 1.0
+    fd_ratio: float = 2.0
+    comp_dpsi: float = 0.0
+    n_dagger: float = 1.0
+
+
+C0 = Cfg(tb=TB, pr=PR)
+BASE = {}                                    # results of the base run reused by break rows
+
+
+def cell(cfg, tab, B, phi, crit):
+    """The printed string of one table cell."""
+    t = cfg.tb
+    m = (t.table == str(tab)) & (t.B == str(B)) & (t.phi == phi) & (t.criterion == str(crit))
+    return t.loc[m, "value"].iloc[0]
+
+
+def part_T(cfg, M):
+    """Pointwise sensitivities at T, the three routes and the finite-difference study (V1)."""
+    s, S, hs = t_sens(T_B, T_PSI, T_EPS, rate=cfg.rate)
+    M["T_zstar"], M["T_thetastar"], M["T_Tstar"] = hs["z"], hs["theta"], 1 + T_EPS * hs["theta"]
+    for i, p in enumerate(PHI):
+        M[f"T_s_{p}"], M[f"T_S_{p}"] = s[i], S[i]
+    _, sf = tform_forward(T_B, T_PSI, T_EPS, rate=cfg.rate)
+    _, sa = tform_adjoint(T_B, T_PSI, T_EPS, rate=cfg.rate)
+    s_ref = t_sens(T_B, T_PSI, T_EPS, rate=replace(cfg.rate, eq4_cool=1.0))[0]
+    M["v1_forward_gap"] = float(np.max(np.abs(sf / s_ref - 1)))
+    M["v1_adjoint_gap"] = float(np.max(np.abs(sa / s_ref - 1)))
+    # central differences of theta* in B and psi against the march's sensitivities
+    for k, (p, j) in enumerate((("B", 0), ("psi", 1))):
+        x0 = T_B if p == "B" else T_PSI
+
+        def th(x):
+            a = (x, T_PSI) if p == "B" else (T_B, x)
+            return hot_spot(a[0], a[1], T_EPS, rate=cfg.rate)["theta"]
+
+        def fd(m, x0=x0):
+            h = 0.01 * x0 / cfg.fd_ratio ** math.log2(m)       # m = 1, 2, 4, 8: h halves
+            return (th(x0 + h) - th(x0 - h)) / (2 * h)
+
+        oo = observed_orders(fd, [1, 2, 4, 8], ratio=2.0)
+        M[f"v1_fd_order_{p}_min"], M[f"v1_fd_order_{p}_max"] = min(oo["orders"]), max(oo["orders"])
+        hs_ = 10.0 ** -np.arange(1, 9) * x0
+        gaps = [abs((th(x0 + h) - th(x0 - h)) / (2 * h) / hs["s"][j] - 1) for h in hs_]
+        M[f"v1_fd_floor_{p}"] = min(gaps)
+        M[f"_fd_{p}"] = (hs_, gaps)
+    M["_eps_mach_companion"] = np.finfo(float).eps * abs(hs["theta"])
+
+
+def part_Trow(cfg, M):
+    """Table 3 row B = 20 (the test condition): all ten critical values."""
+    r = crit_row(T_B, T_EPS, window=WINDOW, rate=cfg.rate, find_roots=find_roots)
+    for i, p in enumerate(PHI):
+        M[f"T_psic_S_{p}"], M[f"T_psic_a_{p}"] = r["crit"][i], r["crit"][5 + i]
+    c1 = r["crit"][:5]
+    M["r4_spread_T"] = (np.max(c1) - np.min(c1)) / np.mean(c1)
+    M["r4_spread10_T"] = (np.max(r["crit"]) - np.min(r["crit"])) / np.mean(r["crit"])
+    M["_rowT"] = r
+    pc = r["crit"][0]
+    Tp = [1 + T_EPS * hot_spot(T_B, pc * f, T_EPS, rate=cfg.rate)["theta"] for f in (0.995, 1.005)]
+    M["r5_dTstar_1pct_ode"] = Tp[1] - Tp[0]
+
+
+def part_F4(cfg, M):
+    """R1: Figs. 3, 4 and 7 (B = 20, eps = 0.05), and the identity E16."""
+    r = crit_row(F4_B, F4_EPS, window=WINDOW, rate=cfg.rate, find_roots=find_roots)
+    for i, p in enumerate(PHI):
+        M[f"r1_F4_psic_S_{p}"], M[f"r1_F4_psic_a_{p}"] = r["crit"][i], r["crit"][5 + i]
+    M["F4_psic_S_psi0"], M["F4_psic_a_psi0"] = r["crit"][0], r["crit"][5]
+    M["F4_psic_S_B0"], M["F4_psic_a_B0"] = r["crit"][1], r["crit"][6]
+    c1 = r["crit"][:5]
+    M["r4_spread_F4"] = (np.max(c1) - np.min(c1)) / np.mean(c1)
+    M["_rowF4"] = r
+    fig7 = crit_row(float(pr(cfg, "fig7_psi")), F4_EPS, by="B", window=(5.0, 200.0), cols=range(5),
+                    rate=cfg.rate, find_roots=find_roots)
+    for i, p in enumerate(PHI):
+        M[f"r1_fig7_Bc_{p}"] = fig7["crit"][i]
+    M["F4_Bc_psi0_at_0p616"] = fig7["crit"][0]
+    M["_fig7"] = fig7
+    # E16: the maximum over B of S*_psi0 at the unrounded psi_c of the B0 column sits at B = 20
+    e16 = crit_row(r["crit"][1], F4_EPS, by="B", window=(5.0, 200.0), cols=[0], rate=cfg.rate,
+                   find_roots=find_roots)
+    M["r1_e16_Bc_gap"] = abs(e16["crit"][0] / F4_B - 1)
+    t4, _ = t4_row(F4_B, F4_EPS, cols=[0], rate=cfg.rate, find_roots=find_roots, n_scan=24,
+                   over=cfg.t4_over)
+    M["r4_e16_gap"] = abs(t4[0] / r["crit"][1] - 1)
+
+
+def part_F4_printed(cfg, M, r, fig7):
+    """Half-unit counts of the boxed Fig. 3, 4, 7 values."""
+    hS = [half_units(x, pr(cfg, "fig4_psic")) for x in r["crit"][:5]]
+    ha = [half_units(x, pr(cfg, "fig3_psic")) for x in r["crit"][5:]]
+    hB = [half_units(x, pr(cfg, "fig7_Bc")) for x in fig7["crit"][:5]]
+    for nm, h in (("S_0616", hS), ("a_0617", ha), ("fig7_200", hB)):
+        M[f"r1_n_round_{nm}"] = int(sum(abs(x) <= 1 for x in h))
+        M[f"r1_n_round_{nm}__margin"] = min(abs(abs(x) - 1) for x in h)
+    M["r1_hu_S_B0"] = hS[1]
+    M["r1_hu_fig7_max"] = max(abs(x) for x in hB)
+
+
+def part_rows(cfg, M):
+    """R2: all rows of Tables 2 and 3 (criteria (1) and (2), ten columns each)."""
+    rows = {}
+    for tab, (eps, Bs) in ROWS.items():
+        for B in Bs:
+            if (tab, B) == (3, 20) and "_rowT" in M:
+                rows[(tab, B)] = M["_rowT"]
+                continue
+            rows[(tab, B)] = crit_row(B, eps, window=WINDOW, rate=cfg.rate, find_roots=find_roots,
+                                      n_scan=24)
+    M["_rows"] = rows
+    e0 = rows[(2, int(E0_B))]["crit"]
+    M["E0_psic_S_psi0"], M["E0_psic_a_psi0"], M["E0_psic_S_B0"] = e0[0], e0[5], e0[1]
+
+
+def compare_tables(cfg, M, rows, cells=None):
+    """Half-unit comparison of every numeric sensitivity cell of Tables 2 and 3."""
+    out = []
+    for (tab, B), r in rows.items():
+        eps = ROWS[tab][0]
+        for k, col in enumerate(COLS):
+            phi, crit = PHI[k % 5], 1 + k // 5
+            p = cell(cfg, tab, B, phi, crit)
+            if p == "none":
+                continue
+            out.append((tab, B, phi, crit, eps, r["crit"][k], p, half_units(r["crit"][k], p), k))
+    within = [o for o in out if abs(o[7]) <= 1]
+    for tab in (2, 3):
+        sel = [o for o in out if o[0] == tab]
+        M[f"r2_t{tab}_n_numeric"] = len(sel)
+        M[f"r2_t{tab}_n_within"] = sum(abs(o[7]) <= 1 for o in sel)
+        M[f"r2_t{tab}_n_within__margin"] = min(abs(abs(o[7]) - 1) for o in sel)
+        big = [o for o in sel if o[1] >= 20]
+        M[f"r2_t{tab}_n_within_Bge20"] = sum(abs(o[7]) <= 1 for o in big)
+        M[f"r2_t{tab}_n_within_Bge20__margin"] = min(abs(abs(o[7]) - 1) for o in big)
+        M[f"_t{tab}_n_Bge20"] = len(big)
+    miss = [o for o in out if abs(o[7]) > 1]
+    M["r2_n_miss_Ble10"] = sum(o[1] <= 10 for o in miss)
+    M["r2_n_miss_Ble10__margin"] = min(abs(abs(o[7]) - 1) for o in out)
+    M["_miss"] = miss if cells is None else [o for o in out if (o[0], o[1], o[2], o[3]) in cells]
+    for o in M["_miss"]:
+        tab, B, phi, crit, eps, x, p, h, k = o
+        key = f"r2_miss_t{tab}_B{B}_{phi}{crit}"
+        M[key + "_hu"] = h
+        vmax = rows[(tab, B)]["vmax"][k]
+        vp = objectives(float(p), "psi", B, eps, rate=cfg.rate)[k]
+        M[key + "_deficit"] = 1 - vp / vmax
+    return out
+
+
+def part_bands(cfg, M, rows, miss):
+    """Width of the band where the objective is within ``band_level`` of its maximum."""
+    for o in miss:
+        tab, B, phi, crit, eps, x, p, h, k = o
+        f = lambda q: objectives(q, "psi", B, eps, rate=cfg.rate)[k]
+        lo, hi = band(f, x, rows[(tab, B)]["vmax"][k], WINDOW, level=cfg.band_level,
+                      find_roots=find_roots)
+        M[f"r2_miss_t{tab}_B{B}_{phi}{crit}_band"] = (hi - lo) / x
+
+
+def part_dagger(cfg, M):
+    """The four double-dagger sensitivity cells: interior maxima on the whole window."""
+    dag = []
+    base_rows = M["_rows"] if "_rows" in M else BASE["_rows"]
+    for tab, (eps, Bs) in ROWS.items():
+        for B in Bs[:2]:
+            r = (base_rows[(tab, B)] if (cfg.n_dagger, cfg.dagger_hi) == (1.0, 1e4) else
+                 crit_row(B, eps, window=(WINDOW[0], cfg.dagger_hi), n=cfg.n_dagger, rate=cfg.rate,
+                          find_roots=find_roots, n_scan=24))
+            for k, col in enumerate(COLS):
+                if cell(C0, tab, B, PHI[k % 5], 1 + k // 5) == "none":
+                    dag.append((tab, B, PHI[k % 5], 1 + k // 5, r["crit"][k]))
+    M["r2_dagger_n_interior"] = sum(np.isfinite(d[4]) for d in dag)
+    for tab, B, phi, crit, x in dag:
+        if np.isfinite(x):
+            M[f"r2_dagger_t{tab}_B{B}_{phi}{crit}"] = x
+    M["_dagger"] = dag
+
+
+def part_ae(cfg, M):
+    """R3 and V2, V3: the Adler-Enig criterion, the 1982 case and the large-B limits."""
+    kw = dict(e2=cfg.ae_e2, theta_bar_inf=cfg.ae_tb_inf)
+    for thi, nm in ((0.0, "thi0"), (1.0, "thip1"), (-1.0, "thim1")):
+        M[f"P82_alphac_{nm}"] = ae_alpha_c(P82_BETA, P82_EPS, thi, **kw)
+    tb, zb, Q = ae_closed(P82_BETA, P82_EPS, **kw)
+    M["P82_thetabar"], M["P82_zbar"] = tb, zb
+    M["P82_thetax"] = M["P82_alphac_thi0"] * (1 - P82_BETA * tb * math.exp(-tb / (1 + P82_EPS * tb)) / zb)
+    M["P82_theta_minus"], M["P82_theta_plus"] = theta_pm(1 / P82_EPS)
+    for thi, nm in ((0.0, "thi0"), (1.0, "thip1"), (-1.0, "thim1")):
+        M[f"P82_thetastar_a13_{nm}"] = hot_spot(13.0, 13.0 / P82_BETA, P82_EPS, 1.0, thi, rate=cfg.rate)["theta"]
+    M["r3_p711_factor"] = M["P82_thetastar_a13_thip1"] / M["P82_thetastar_a13_thi0"]
+    M["r3_p711_increase"] = M["P82_thetastar_a13_thip1"] - M["P82_thetastar_a13_thi0"]
+    M["r3_p711_decrease"] = M["P82_thetastar_a13_thi0"] - M["P82_thetastar_a13_thim1"]
+    M["T_psic_AE"] = ae_psi_c(T_B, T_EPS, find_roots=find_roots, **kw)
+    M["T_zbar_AE"] = ae_closed(T_B / M["T_psic_AE"], T_EPS, **kw)[1]
+    pd_, _ = ae_direct(T_B, T_EPS, find_roots=find_roots, bracket=(0.4, 2.0), wrt_time=cfg.wrt_time)
+    M["v2_ae_two_routes_gap"] = abs(pd_ / M["T_psic_AE"] - 1)
+    M["v2_eq35b_gap"] = abs(ae_alpha_c(1e-9, T_EPS, **kw) - 4 / (1 - 4 * T_EPS))
+    M["eq35b_eps0p1"] = 4 / (1 - 4 * T_EPS)
+    M["v2_quartic_n1_gap"] = abs(quartic_theta_bar(1.0, 20.0) / (2 * 20.0 / 18.0) - 1)
+    M["quartic_thetabar_n2_g20"] = quartic_theta_bar(2.0, 20.0)
+    pc2, thx = ae_direct(F4_B, F4_EPS, n=2.0, find_roots=find_roots, bracket=(0.4, 2.0),
+                         wrt_time=cfg.wrt_time)
+    M["AE_n2_eps0p05_B20"] = pc2
+    M["v2_quartic_n2_gap"] = abs(thx / M["quartic_thetabar_n2_g20"] - 1)
+    M["v2_quartic_inf_gap"] = abs(quartic_theta_bar(2.0, 1e7) / (1 + math.sqrt(2)) - 1)
+    # the column (3) cells
+    ae = {}
+    for tab, (eps, Bs) in ROWS.items():
+        for B in Bs:
+            ae[(tab, B)] = ae_psi_c(B, eps, find_roots=find_roots, **kw)
+    M["_ae"] = ae
+    for eps, B, nm in ((0.1, 40, "AE_eps0p1_B40"), (0.1, 50, "AE_eps0p1_B50"), (0.0, 20, "AE_eps0_B20")):
+        M[nm] = ae[(3 if eps else 2, B)]
+    M["AE_eps0_B1000"] = ae_psi_c(1000.0, 0.0, find_roots=find_roots, **kw)
+    M["airy_2946"] = airy_constant()
+    M["eq10_thetaM_eps0p1"] = eq10_theta_m(0.1)
+    tm = M["eq10_thetaM_eps0p1"]
+    M["semenov_psic_n0_eps0p1"] = tm / math.exp(tm / (1 + 0.1 * tm))
+    # large B (V3): residual of the AE psi_c against eq. 11 and its rate in B
+    for eps, en in ((0.0, "eps0"), (0.1, "eps0p1")):
+        res = []
+        for B in (100.0, 1000.0, 10000.0):
+            r_ = ae_psi_c(B, eps, find_roots=find_roots, **kw) / eq11_psi_c(B, eps, const=float(pr(cfg, "eq7_const"))) - 1
+            M[f"r4_aelim_res_{en}_B{int(B)}"] = r_
+            res.append(r_)
+        M[f"r4_aelim_slope_{en}"] = math.log10(abs(res[2] / res[1]))
+        M[f"r4_semenov_limit_{en}"] = eq11_psi_c(1e300, eps)
+
+
+def part_ae_printed(cfg, M):
+    """Half-units of the 1982 constants and of the column (3) cells."""
+    for nm, it in (("thi0", "f4_alphac"), ("thip1", "f5_alphac"), ("thim1", "f6_alphac")):
+        M[f"r3_hu_alphac_{nm}"] = half_units(M[f"P82_alphac_{nm}"], pr(cfg, it))
+    M["r3_hu_f1b_alphac"] = half_units(M["P82_alphac_thi0"], pr(cfg, "f1b_alphac"))
+    M["P82_thetax_halfunits_455"] = abs(half_units(M["P82_thetax"], pr(cfg, "f1b_thetax")))
+    M["r3_hu_thetaplus"] = half_units(M["P82_theta_plus"], pr(cfg, "f1b_thetaplus"))
+    M["r4_hu_airy"] = half_units(M["airy_2946"], pr(cfg, "eq7_const"))
+    M["eq7_B1000"] = eq11_psi_c(1000.0, 0.0, const=float(pr(cfg, "eq7_const")))
+    num, dag = [], []
+    for (tab, B), x in M["_ae"].items():
+        p = cell(cfg, tab, B, "AE", 3)
+        if p == "none":
+            bound = 4.0 if tab == 2 else 4 / (1 - 4 * 0.1)     # (35a), (35b) at theta^i = 0
+            dag.append(not np.isfinite(x) and B <= bound)
+        else:
+            num.append((tab, B, half_units(x, p)))
+    M["r3_ae_n_numeric"] = len(num)
+    M["r3_ae_n_within"] = sum(abs(h) <= 1 for _, _, h in num)
+    M["r3_ae_n_within__margin"] = min(abs(abs(h) - 1) for _, _, h in num)
+    M["r3_ae_n_dagger_match"] = int(sum(dag))
+    for tab, B, h in num:
+        if abs(h) > 1 or (tab, B) in BASE.get("_ae_off", ()):
+            M[f"r3_ae_hu_t{tab}_B{B}"] = h
+
+
+def part_gaps(cfg, M, rows, ae, rowF4, aeF4):
+    """R3: the generalised psi_c (min and max over ten columns) above the AE value."""
+    for tab, B in ((2, 10), (2, 20), (2, 30), (3, 20), (3, 30), (3, 40), (3, 50)):
+        c = rows[(tab, B)]["crit"]
+        en = "eps0" if tab == 2 else "eps0p1"
+        M[f"r3_gap_{en}_B{B}_min"] = np.min(c) / ae[(tab, B)] - 1
+        M[f"r3_gap_{en}_B{B}_max"] = np.max(c) / ae[(tab, B)] - 1
+    M["r3_gap_eps0p05_B20_min"] = np.min(rowF4["crit"]) / aeF4 - 1
+    M["r3_gap_eps0p05_B20_max"] = np.max(rowF4["crit"]) / aeF4 - 1
+
+
+def part_t4(cfg, M):
+    """Table 4: maximum of S* over B at fixed psi, every row."""
+    t4 = {}
+    for lab, eps in T4_ROWS.items():
+        for B in T4_B:
+            t4[(lab, B)] = t4_row(B, eps, rate=cfg.rate, find_roots=find_roots, n_scan=48,
+                                  over=cfg.t4_over)
+    M["_t4"] = t4
+
+
+def part_t4_printed(cfg, M, t4):
+    num, dag = [], []
+    for (lab, B), (v, nmax) in t4.items():
+        for i, p in enumerate(PHI):
+            s_ = cell(cfg, 4, B, p, lab)
+            if s_ == "none":
+                dag.append(not np.isfinite(v[i]))
+            elif np.isfinite(v[i]):
+                num.append(half_units(v[i], s_))
+            else:
+                num.append(np.inf)
+    M["r4_t4_n_numeric"] = len(num)
+    M["r4_t4_n_within"] = sum(abs(h) <= 1 for h in num)
+    M["r4_t4_n_within__margin"] = min(abs(abs(h) - 1) for h in num if np.isfinite(h))
+    M["r4_t4_n_dagger_match"] = int(sum(dag))
+    v7 = t4[("a", 7)][0][0]
+    M["r4_t4_B7_psi0"] = v7
+    M["r4_t4_B7_hu_t4"] = half_units(v7, cell(cfg, 4, 7, "psi0", "a"))
+    M["r4_t4_B7_hu_t3"] = half_units(v7, cell(cfg, 3, 7, "B0", 1))
+
+
+SPREAD_MEMO = {}
+
+
+def spread(B, eps, rate=RATE, n=1.0, thi=0.0):
+    """Relative spread (max - min)/mean of criterion (1) over the five phi."""
+    key = (round(B, 12), eps, rate, n, thi)
+    if key not in SPREAD_MEMO:
+        r = crit_row(B, eps, window=WINDOW, cols=range(5), n=n, thi=thi, rate=rate,
+                     find_roots=find_roots, n_scan=24, rtol=1e-11)
+        c = r["crit"][:5]
+        SPREAD_MEMO[key] = (np.max(c) - np.min(c)) / np.mean(c)
+    return SPREAD_MEMO[key]
+
+
+def part_spread(cfg, M):
+    """R4: the B at which the spread over the five phi is 1 % and 0.1 %, per eps."""
+    for eps, en in ((0.0, "eps0"), (0.05, "eps0p05"), (0.1, "eps0p1")):
+        lo, hi = SPREAD_RANGE[eps]
+        for tgt, tn in ((1e-2, "1pct"), (1e-3, "01pct")):
+            t_ = tgt * cfg.spread_target
+            r = find_roots(lambda B: math.log(spread(B, eps, cfg.rate) / t_), lo, hi, n_scan=6,
+                           log=True, xtol=1e-4)
+            if len(r["roots"]) != 1:
+                raise RuntimeError(f"spread {tn} at eps = {eps}: {r['message']}")
+            M[f"r4_B_spread_{tn}_{en}"] = r["roots"][0]
+
+
+def part_ext(cfg, M):
+    """Beyond the printed numbers (labelled so): spread at eps = 0.05, B = 20 for other n, theta^i."""
+    for kw, nm in ((dict(n=0.5), "n0p5"), (dict(n=2.0), "n2"), (dict(thi=1.0), "thip1"),
+                   (dict(thi=-1.0), "thim1")):
+        M[f"r4_ext_spread_{nm}"] = spread(F4_B, F4_EPS, cfg.rate, **kw)
+
+
+def part_tube(cfg, M):
+    """R5 and V4: the pymrm tube at T, its grid ladder, psi_c on the tube, continuation."""
+    q0 = tube_hot_spot(T_B, T_PSI, T_EPS, n_z=2000)
+    ze = q0["zeta_end"]
+    M["r5_zeta_end"] = ze
+    M["v4_fwd_adj_gap"] = float(np.max(np.abs(q0["fwd"] / q0["adj"] - 1)))
+    lad = [cfg.ladder0 * 2 ** k for k in range(5)]
+
+    def cells(nz):                        # the cells actually used for ladder label nz
+        return int(round(cfg.ladder0 * cfg.ladder_ratio ** math.log2(nz / cfg.ladder0)))
+
+    vals = {}
+
+    def at(nz):
+        if nz not in vals:
+            q = tube_hot_spot(T_B, T_PSI, T_EPS, thi=cfg.tube_thi, n_z=cells(nz), zeta_end=ze,
+                              largest_cell=cfg.largest_cell)
+            vals[nz] = np.array([q["theta"], q["s"][0]])
+        return vals[nz]
+
+    s, S, hs = t_sens(T_B, T_PSI, T_EPS)
+    for j, (nm, ref) in enumerate((("theta", hs["theta"]), ("s_psi0", s[0]))):
+        oj = observed_orders(lambda nz: at(nz)[j], lad, ratio=2.0)
+        M[f"v4_order_{nm}_min"], M[f"v4_order_{nm}_max"] = min(oj["orders"][-3:]), max(oj["orders"][-3:])
+        M[f"r5_{nm}_extrap_gap_over_err"] = abs(oj["extrapolated"] - ref) / oj["error_estimate"]
+        M[f"r5_{nm}_finest"] = oj["values"][-1]
+        M[f"r5_{nm}_extrap"] = oj["extrapolated"]
+        M[f"_{nm}_ladder"] = oj
+    # round-off companion at the finest level: another ordering and a tighter newton
+    nz = lad[-1]
+    tb_ = GeneralTube(T_B, T_PSI * (1 + cfg.comp_dpsi), T_EPS, 1.0, 0.0, ze, cells(nz)).solve(tol=1e-12)
+    th2, _, adj2 = tb_.sensitivities(cfg.largest_cell, permc_spec="MMD_AT_PLUS_A")
+    fin = np.abs(at(lad[-1]) - at(lad[-2]))
+    M["v4_companion_over_finest"] = float(np.max(np.abs(np.array([th2, adj2[1]]) - at(nz)) / fin))
+    # psi_c of the psi0 column (criterion 1) on the tube, on the same ladder
+    def psic(nzz):
+        u0 = {}
+
+        def S0(p):
+            q = tube_hot_spot(T_B, p, T_EPS, thi=cfg.tube_thi, n_z=cells(nzz), zeta_end=ze, u0=u0.get("u"),
+                              largest_cell=cfg.largest_cell)
+            u0["u"] = q["tube"].u
+            return abs(q["S"][0])
+
+        def dS(p, h=3e-4 * 0.73):
+            d1 = (S0(p + h) - S0(p - h)) / (2 * h)
+            d2 = (S0(p + h / 2) - S0(p - h / 2)) / h
+            return (4 * d2 - d1) / 3
+
+        r = find_roots(dS, 0.70, 0.76, n_scan=3, xtol=1e-12)
+        if len(r["roots"]) != 1:
+            raise RuntimeError(f"tube psi_c at n_z = {nzz}: {r['message']}")
+        return r["roots"][0]
+
+    try:
+        op = observed_orders(psic, lad[:4], ratio=2.0)
+        M["v4_order_psic_min"], M["v4_order_psic_max"] = min(op["orders"]), max(op["orders"])
+        M["r5_psic_extrap"] = op["extrapolated"]
+        M["_psic_err_est"] = op["error_estimate"]
+        M["r5_psic_extrap_gap_over_err"] = abs(op["extrapolated"] - BASE.get("T_psic_S_psi0", M.get("T_psic_S_psi0", np.nan))) / op["error_estimate"]
+        M["_psic_ladder"] = op
+    except RuntimeError as e:             # the other tube claims still record (a crash is no catch)
+        print(f"tube psi_c: {e}")
+    # continuation of the hot spot through the sensitive region (psi up through psi_c)
+    pc = BASE.get("T_psic_S_psi0", 0.730983)
+    tube = GeneralTube(T_B, 0.6, T_EPS, 1.0, 0.0, ze, 4000).solve()
+    params = list(np.linspace(0.6, pc * 0.995, 16)) + [pc * 1.005] + list(np.linspace(pc * 1.02, 0.9, 6))
+
+    def fun(x, p):
+        tube.psi = p
+        return tube.residual(np.asarray(x).reshape(tube.shape))
+
+    cr = continuation(fun, tube.u, params, newton_kwargs=dict(tol=1e-10, maxfev=60))
+    if not cr.success:
+        raise RuntimeError(f"continuation: {cr.message}")
+    Ts = []
+    for x in cr.xs:
+        tube.u = np.asarray(x).reshape(tube.shape)
+        Ts.append(1 + T_EPS * tube.hot_spot(cfg.largest_cell)[0])
+    M["r5_dTstar_1pct_tube"] = Ts[16] - Ts[15]
+    M["_cont"] = (np.array(cr.params), np.array(Ts))
+
+
+import time as _time
+TIMES = {}
+ALL = ("T", "Trow", "F4", "rows", "bands", "dagger", "ae", "t4", "spread", "ext", "tube")
+
+
+def study(cfg, parts=ALL):
+    """Run the requested parts; printed comparisons use the base solves where not rerun."""
+    M = {}
+    if "T" in parts:
+        _t = _time.time()
+        part_T(cfg, M)
+        TIMES['T'] = TIMES.get('T', 0.0) + _time.time() - _t
+    if "Trow" in parts:
+        _t = _time.time()
+        part_Trow(cfg, M)
+        TIMES['Trow'] = TIMES.get('Trow', 0.0) + _time.time() - _t
+    if "F4" in parts:
+        _t = _time.time()
+        part_F4(cfg, M)
+        TIMES['F4'] = TIMES.get('F4', 0.0) + _time.time() - _t
+    if "rows" in parts:
+        _t = _time.time()
+        part_rows(cfg, M)
+        TIMES['rows'] = TIMES.get('rows', 0.0) + _time.time() - _t
+    if "ae" in parts:
+        _t = _time.time()
+        part_ae(cfg, M)
+        TIMES['ae'] = TIMES.get('ae', 0.0) + _time.time() - _t
+    if "t4" in parts:
+        _t = _time.time()
+        part_t4(cfg, M)
+        TIMES['t4'] = TIMES.get('t4', 0.0) + _time.time() - _t
+    if "spread" in parts:
+        _t = _time.time()
+        part_spread(cfg, M)
+        TIMES['spread'] = TIMES.get('spread', 0.0) + _time.time() - _t
+    if "ext" in parts:
+        _t = _time.time()
+        part_ext(cfg, M)
+        TIMES['ext'] = TIMES.get('ext', 0.0) + _time.time() - _t
+    if "tube" in parts:
+        _t = _time.time()
+        part_tube(cfg, M)
+        TIMES['tube'] = TIMES.get('tube', 0.0) + _time.time() - _t
+    B_ = {**BASE, **M}
+    if "printed" in parts or "F4" in parts:
+        part_F4_printed(cfg, M, B_["_rowF4"], B_["_fig7"])
+    if "printed" in parts or "rows" in parts:
+        compare_tables(cfg, M, B_["_rows"], cells=BASE.get("_miss_cells"))
+    if "bands" in parts:
+        part_bands(cfg, M, B_["_rows"], B_["_miss"] if "_miss" in B_ else M["_miss"])
+    if "dagger" in parts:
+        part_dagger(cfg, M)
+    if "printed" in parts or "ae" in parts:
+        for k in ("_ae", "P82_alphac_thi0", "P82_alphac_thip1", "P82_alphac_thim1", "P82_thetax",
+                  "P82_theta_plus", "airy_2946"):
+            M.setdefault(k, B_[k])
+        part_ae_printed(cfg, M)
+        part_gaps(cfg, M, B_["_rows"], M["_ae"], B_["_rowF4"],
+                  ae_psi_c(F4_B, F4_EPS, find_roots=find_roots, e2=cfg.ae_e2, theta_bar_inf=cfg.ae_tb_inf))
+    if "printed" in parts or "t4" in parts:
+        part_t4_printed(cfg, M, B_["_t4"])
+    return M
+
+
+import time as _time
+_t0 = _time.time()
+M = study(C0)
+BASE.update(M)
+BASE["_miss_cells"] = {(o[0], o[1], o[2], o[3]) for o in M["_miss"]}
+BASE["_ae_off"] = {(int(k.split("_t")[1][0]), int(k.split("_B")[1])) for k in M if k.startswith("r3_ae_hu_t")}
+CV = {k: M[k] for k in load_data("check_values.csv", page=PAGE)["name"]}
+with contextlib.redirect_stdout(io.StringIO()):
+    DEV = assert_check_values(CV, page=PAGE)
+say("Check values: <<n:d>> of <<t:d>> rows agree, each inside its own tolerance "
+    "(rtol 1e-11 to 4.4e-8); worst relative deviation <<w:.1e>>.",
+    n=len(DEV), t=len(CV), w=max(abs(v) for v in DEV.values()))
+
+# %% [markdown]
+# ## Results
+#
+# ### R1: the case of Figs. 3, 4 and 7 ($B$ = 20, $\varepsilon$ = 0.05)
+
+# %%
+rF4 = M["_rowF4"]
+fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+pp = np.linspace(0.55, 0.70, 301)
+vv = np.array([objectives(p, "psi", F4_B, F4_EPS) for p in pp])
+for i, p in enumerate(PHI):
+    ax[0].plot(pp, vv[:, i], label=p)
+    ax[1].semilogy(pp, vv[:, 5 + i], label=p)
+    ax[0].axvline(rF4["crit"][i], color=f"C{i}", lw=0.6, ls=":")
+    ax[1].axvline(rF4["crit"][5 + i], color=f"C{i}", lw=0.6, ls=":")
+ax[0].set(xlabel="Semenov number psi", ylabel="|S*_phi|", title="criterion (1), cf. Fig. 4")
+ax[1].set(xlabel="Semenov number psi", ylabel="|s*_phi|", title="criterion (2), cf. Fig. 3")
+ax[0].legend(fontsize=8)
+plt.tight_layout()
+plt.show()
+say("The five maxima of $|S^*_\\phi|$ lie at $\\psi$ = <<a:.6f>> ($\\psi^o$), <<b:.6f>> ($B^o$), "
+    "<<c:.6f>> ($T^i$), <<d:.6f>> ($\\varepsilon$) and <<e:.6f>> ($n$); <<nS:d>> of 5 round to the boxed "
+    "0.616 (Fig. 4), the $B^o$ curve sits <<hb:.2f>> half-units from it. The paper reads \"the same value "
+    "for ψc (up to three significant figures)\" (p. 97). The five maxima of $|s^*_\\phi|$ lie at "
+    "<<f:.6f>> to <<g:.6f>>; <<na:d>> of 5 round to the boxed 0.617 (Fig. 3).",
+    a=M["r1_F4_psic_S_psi0"], b=M["r1_F4_psic_S_B0"], c=M["r1_F4_psic_S_Ti"], d=M["r1_F4_psic_S_eps"],
+    e=M["r1_F4_psic_S_n"], nS=M["r1_n_round_S_0616"], hb=M["r1_hu_S_B0"],
+    f=min(M[f"r1_F4_psic_a_{p}"] for p in PHI), g=max(M[f"r1_F4_psic_a_{p}"] for p in PHI),
+    na=M["r1_n_round_a_0617"])
+say("Fig. 7 plots $S^*_\\phi$ against $B$ at the rounded $\\psi$ = 0.616 with a boxed $B_c$ = 20.0. The five "
+    "maxima over $B$ lie at $B$ = <<lo:.4f>> to <<hi:.4f>>; <<n7:d>> of 5 round to 20.0 (largest distance "
+    "<<h7:.2f>> half-units). At the unrounded $\\psi_c$ of the $B^o$ column the maximum of $S^*_{\\psi^o}$ "
+    "over $B$ is at $B$ = 20 to <<g16:.0e>> (relative): the identity E16 below. The boxed 20.0 belongs to "
+    "the unrounded $\\psi$, not to the 0.616 in the legend.",
+    lo=min(M[f"r1_fig7_Bc_{p}"] for p in PHI), hi=max(M[f"r1_fig7_Bc_{p}"] for p in PHI),
+    n7=M["r1_n_round_fig7_200"], h7=M["r1_hu_fig7_max"], g16=max(M["r1_e16_Bc_gap"], 1e-12))
+
+# %% [markdown]
+# ### R2: Tables 2 and 3, cell by cell
+#
+# Every numeric sensitivity cell is compared in half-units of its last printed digit. A
+# cell beyond one half-unit is listed with the deficit $1 - |S(\psi_{printed})|/\max|S|$
+# and the width of the band where the objective is within 1e-3 of its maximum (relative
+# to $\psi_c$): a flat maximum leaves the printed digit undecidable rather than wrong.
+
+# %%
+say("Table 2 ($\\varepsilon$ = 0): <<w2:d>> of <<n2:d>> numeric sensitivity cells within one half-unit; "
+    "<<w2b:d>> of <<n2b:d>> at $B \\ge$ 20. Table 3 ($\\varepsilon$ = 0.1): <<w3:d>> of <<n3:d>>; "
+    "<<w3b:d>> of <<n3b:d>> at $B \\ge$ 20, among them all ten cells of the row $B$ = 20 (test condition T). "
+    "Of the <<nm:d>> cells beyond one half-unit, <<nb:d>> are at $B \\le$ 10.",
+    w2=M["r2_t2_n_within"], n2=M["r2_t2_n_numeric"], w2b=M["r2_t2_n_within_Bge20"], n2b=M["_t2_n_Bge20"],
+    w3=M["r2_t3_n_within"], n3=M["r2_t3_n_numeric"], w3b=M["r2_t3_n_within_Bge20"], n3b=M["_t3_n_Bge20"],
+    nm=len(M["_miss"]), nb=M["r2_n_miss_Ble10"])
+print(f"{'cell':<26}{'printed':>9}{'half-units':>12}{'deficit':>11}{'1e-3 band':>11}")
+for o in M["_miss"]:
+    key = f"r2_miss_t{o[0]}_B{o[1]}_{o[2]}{o[3]}"
+    print(f"Table {o[0]} B = {o[1]:<3} {o[2]:>4}({o[3]})   {o[6]:>9}{M[key + '_hu']:12.2f}"
+          f"{M[key + '_deficit']:11.2e}{M[key + '_band']:11.3g}")
+dg = M["_dagger"]
+say("The four sensitivity cells printed \"‡ No runaway for any ψ\": the model has an interior maximum "
+    "on $\\psi \\in [0.05, 10^4]$ in <<k:d>> of 4 (<<lst>>). The rule behind the dagger is not stated.",
+    k=M["r2_dagger_n_interior"],
+    lst="; ".join(f"Table {t} B = {B} {p}({c}) at psi = {x:.4g}" if np.isfinite(x) else
+                  f"Table {t} B = {B} {p}({c}) none" for t, B, p, c, x in dg))
+
+# %% [markdown]
+# ### R3: Adler-Enig, the 1982 criterion
+
+# %%
+say("**The 1982 case** ($\\gamma$ = 20, $\\beta$ = 20, $n$ = 1): $\\alpha_c$ = <<a0:.6f>>, <<a1:.6f>> and "
+    "<<am:.6f>> for $\\theta^i$ = 0, 1, -1, at <<h0:.2f>>, <<h1:.2f>> and <<hm:.2f>> half-units of the printed "
+    "14.31, 12.49 and 14.82 (Figs. 4 to 6). The tangent isocline of Fig. 1b is $\\theta_x$ = <<tx:.5f>>, "
+    "<<htx:.2f>> half-units from the printed 4.55; $\\theta_+$ = <<tp:.4f>> (<<htp:.2f>> half-units of 358.9). "
+    "At $\\alpha$ = 13 the hot spot is $\\theta^*$ = <<t0:.4f>> ($\\theta^i$ = 0), <<t1:.4f>> (1) and <<tm:.4f>> "
+    "(-1): raising $\\theta^i$ by one multiplies it by <<fa:.3f>> and adds <<inc:.3f>>; the paper says \"by a "
+    "factor greater than four\" (1982, p. 711), true of the increase, not of the factor. Lowering it by one "
+    "takes off <<dec:.3f>> (\"only about 0.25\").",
+    a0=M["P82_alphac_thi0"], a1=M["P82_alphac_thip1"], am=M["P82_alphac_thim1"],
+    h0=M["r3_hu_alphac_thi0"], h1=M["r3_hu_alphac_thip1"], hm=M["r3_hu_alphac_thim1"],
+    tx=M["P82_thetax"], htx=M["P82_thetax_halfunits_455"], tp=M["P82_theta_plus"], htp=M["r3_hu_thetaplus"],
+    t0=M["P82_thetastar_a13_thi0"], t1=M["P82_thetastar_a13_thip1"], tm=M["P82_thetastar_a13_thim1"],
+    fa=M["r3_p711_factor"], inc=M["r3_p711_increase"], dec=M["r3_p711_decrease"])
+off = sorted(k for k in M if k.startswith("r3_ae_hu_t"))
+say("**Column (3) of Tables 2 and 3**: <<w:d>> of <<n:d>> numeric cells within one half-unit; off: "
+    "<<lst>>. The <<nd:d>> dagger cells are inside the no-runaway regions (35a), (35b), where the "
+    "construction has no root.", w=M["r3_ae_n_within"], n=M["r3_ae_n_numeric"], nd=M["r3_ae_n_dagger_match"],
+    lst="; ".join(f"Table {k[10]} B = {k.split('_B')[1]} at {M[k]:.2f} half-units" for k in off))
+fig, ax = plt.subplots(figsize=(6.5, 4))
+for tab, (eps, Bs) in ROWS.items():
+    Bv = [B for B in Bs if np.isfinite(M["_ae"][(tab, B)])]
+    lo_ = [np.nanmin(M["_rows"][(tab, B)]["crit"]) for B in Bs]
+    hi_ = [np.nanmax(M["_rows"][(tab, B)]["crit"]) for B in Bs]
+    ax.fill_between(Bs, lo_, hi_, alpha=0.3, label=f"ten columns, eps = {eps:g}")
+    ax.plot(Bv, [M["_ae"][(tab, B)] for B in Bv], "o-", label=f"Adler-Enig, eps = {eps:g}")
+ax.set(xscale="log", yscale="log", xlabel="B", ylabel="psi_c")
+ax.legend(fontsize=8)
+plt.tight_layout()
+plt.show()
+say("The generalised $\\psi_c$ lies above the Adler-Enig value by <<a:.2%>> to <<b:.2%>> at $\\varepsilon$ = 0.1, "
+    "$B$ = 20; <<c:.2%>> to <<d:.2%>> at $B$ = 30; <<e:.2%>> to <<f:.2%>> at $B$ = 40; <<g:.3%>> to <<h:.3%>> at "
+    "$B$ = 50. At $\\varepsilon$ = 0: <<i:.2%>> to <<j:.2%>> at $B$ = 10, <<k:.4%>> to <<l:.4%>> at $B$ = 20, "
+    "<<m:.4%>> to <<n:.4%>> at $B$ = 30. At F4 ($\\varepsilon$ = 0.05, $B$ = 20): <<o:.2%>> to <<p:.2%>>.",
+    a=M["r3_gap_eps0p1_B20_min"], b=M["r3_gap_eps0p1_B20_max"], c=M["r3_gap_eps0p1_B30_min"],
+    d=M["r3_gap_eps0p1_B30_max"], e=M["r3_gap_eps0p1_B40_min"], f=M["r3_gap_eps0p1_B40_max"],
+    g=M["r3_gap_eps0p1_B50_min"], h=M["r3_gap_eps0p1_B50_max"], i=M["r3_gap_eps0_B10_min"],
+    j=M["r3_gap_eps0_B10_max"], k=M["r3_gap_eps0_B20_min"], l=M["r3_gap_eps0_B20_max"],
+    m=M["r3_gap_eps0_B30_min"], n=M["r3_gap_eps0_B30_max"], o=M["r3_gap_eps0p05_B20_min"],
+    p=M["r3_gap_eps0p05_B20_max"])
+
+# %% [markdown]
+# ### R4: how parameter-free is the boundary?
+
+# %%
+fig, ax = plt.subplots(figsize=(6.5, 4))
+for eps in (0.0, 0.05, 0.1):
+    pts = sorted((k[0], v) for k, v in SPREAD_MEMO.items() if k[1] == eps and k[2] == RATE
+                 and k[3] == 1.0 and k[4] == 0.0)
+    ax.loglog([p[0] for p in pts], [p[1] for p in pts], "o-", label=f"eps = {eps:g}")
+for t_ in (1e-2, 1e-3):
+    ax.axhline(t_, color="gray", lw=0.8, ls="--")
+ax.set(xlabel="B", ylabel="(max - min)/mean of criterion (1) over five phi")
+ax.legend(fontsize=8)
+plt.tight_layout()
+plt.show()
+say("The spread of criterion (1) over the five $\\phi$ falls below 1 % from $B$ = <<a1:.3f>> "
+    "($\\varepsilon$ = 0), <<b1:.3f>> (0.05) and <<c1:.3f>> (0.1), and below 0.1 % from $B$ = <<a2:.3f>>, "
+    "<<b2:.3f>> and <<c2:.3f>> (single roots of the computed spread). At T it is <<sT:.2%>> (<<sT10:.2%>> over "
+    "all ten columns), at F4 <<sF:.3%>>. The paper's \"B > 7 and ε < 0.1\" (p. 98) is therefore not the "
+    "region where the five choices agree: at $\\varepsilon$ = 0.1 that needs $B$ above <<c1:.1f>> for 1 %.",
+    a1=M["r4_B_spread_1pct_eps0"], b1=M["r4_B_spread_1pct_eps0p05"], c1=M["r4_B_spread_1pct_eps0p1"],
+    a2=M["r4_B_spread_01pct_eps0"], b2=M["r4_B_spread_01pct_eps0p05"], c2=M["r4_B_spread_01pct_eps0p1"],
+    sT=M["r4_spread_T"], sT10=M["r4_spread10_T"], sF=M["r4_spread_F4"])
+say("**Table 4** (maximum over $B$ at fixed $\\psi$, read at $T^i$ = 1): <<w:d>> of <<n:d>> numeric cells within "
+    "one half-unit; <<nd:d>> of the dagger cells have no maximum in the model. Its $\\psi^o$ column is the "
+    "$B^o$ column (1) of Tables 2 and 3 (identity E16, here to <<g:.0e>> at F4); at $B$ = 7 the model gives "
+    "<<v:.5f>>, <<h4:.2f>> half-units from Table 4's 3.85 and <<h3:.2f>> from Table 3's 3.84.",
+    w=M["r4_t4_n_within"], n=M["r4_t4_n_numeric"], nd=M["r4_t4_n_dagger_match"], g=max(M["r4_e16_gap"], 1e-12),
+    v=M["r4_t4_B7_psi0"], h4=M["r4_t4_B7_hu_t4"], h3=M["r4_t4_B7_hu_t3"])
+say("**Large B** (Adler-Enig route, $n$ = 1): against eq. 11 with the printed 2.946 the residual is "
+    "<<r1:.3%>>, <<r2:.3%>>, <<r3:.3%>> at $B$ = 100, 1000, 10000 ($\\varepsilon$ = 0) and <<q1:.3%>>, "
+    "<<q2:.3%>>, <<q3:.3%>> ($\\varepsilon$ = 0.1); it falls by a factor $10^{<<s1:.3f>>}$ and $10^{<<s2:.3f>>}$ "
+    "per decade between the last two, so it is a correction of higher order than the eq. 11 term, measured "
+    "here, not assumed. The limits are $e^{-1}$ = <<l1:.6f>> and $\\theta_M/h(\\theta_M)$ = <<l2:.6f>>. The "
+    "constant 2.946 is <<ha:.2f>> half-units from $2^{1/3}|a_1|$ = <<ai:.6f>> ($a_1$ the first zero of Ai; an "
+    "identification of this page, not stated in the paper).",
+    r1=M["r4_aelim_res_eps0_B100"], r2=M["r4_aelim_res_eps0_B1000"], r3=M["r4_aelim_res_eps0_B10000"],
+    q1=M["r4_aelim_res_eps0p1_B100"], q2=M["r4_aelim_res_eps0p1_B1000"], q3=M["r4_aelim_res_eps0p1_B10000"],
+    s1=-M["r4_aelim_slope_eps0"], s2=-M["r4_aelim_slope_eps0p1"], l1=M["r4_semenov_limit_eps0"],
+    l2=M["r4_semenov_limit_eps0p1"], ha=M["r4_hu_airy"], ai=M["airy_2946"])
+say("**Beyond the printed numbers** (an extension, not the paper's): at $\\varepsilon$ = 0.05, $B$ = 20 the "
+    "spread over the five $\\phi$ is <<a:.3%>> for $n$ = 0.5, <<b:.3%>> for $n$ = 2, <<c:.3%>> for "
+    "$\\theta^i$ = 1 and <<d:.3%>> for $\\theta^i$ = -1, against <<e:.3%>> at $n$ = 1, $\\theta^i$ = 0. The "
+    "paper says only that its conclusions hold \"for a wide range of values of the reaction order, n, as well "
+    "as the initial temperature\" (p. 100).",
+    a=M["r4_ext_spread_n0p5"], b=M["r4_ext_spread_n2"], c=M["r4_ext_spread_thip1"],
+    d=M["r4_ext_spread_thim1"], e=M["r4_spread_F4"])
+
+# %% [markdown]
+# ### R5: the pymrm tube
+
+# %%
+pc_, Tc_ = M["_cont"]
+plt.figure(figsize=(5.5, 3.6))
+plt.plot(pc_, Tc_, "o-", ms=3)
+plt.axvline(M["T_psic_S_psi0"], color="k", lw=0.8, ls=":")
+plt.xlabel("psi")
+plt.ylabel("T* (pymrm tube, 4000 cells)")
+plt.title("continuation along psi at T (B = 20, eps = 0.1)")
+plt.tight_layout()
+plt.show()
+lt, ls_, lp = M["_theta_ladder"], M["_s_psi0_ladder"], M["_psic_ladder"]
+say("At T the tube gives $\\theta^*$ = <<t:.6f>> on 32000 cells, extrapolated <<te:.8f>> against the march's "
+    "<<tr:.8f>> (<<gt:.2f>> error estimates); $s^*_{\\psi^o}$ extrapolated <<se:.6f>> against <<sr:.6f>> "
+    "(<<gs:.2f>> error estimates). $\\psi_c$ of the $\\psi^o$ column on the tube, extrapolated on 2000 to "
+    "16000 cells: <<pe:.6f>> against <<pref:.6f>> (<<gp:.2f>> error estimates). Along the continuation, a 1 % "
+    "step of $\\psi$ across $\\psi_c$ moves $T^*$ by <<dT:.4f>> on the tube and <<dTo:.4f>> by the march "
+    "(<<dK:.0f>> K at an ambient of 600 K, for scale only).",
+    t=lt["values"][-1], te=lt["extrapolated"], tr=M["T_thetastar"], gt=M["r5_theta_extrap_gap_over_err"],
+    se=ls_["extrapolated"], sr=M["T_s_psi0"], gs=M["r5_s_psi0_extrap_gap_over_err"], pe=M["r5_psic_extrap"],
+    gp=M["r5_psic_extrap_gap_over_err"], pref=M["T_psic_S_psi0"], dT=M["r5_dTstar_1pct_tube"],
+    dTo=M["r5_dTstar_1pct_ode"], dK=600 * M["r5_dTstar_1pct_ode"])
+
+# %% [markdown]
+# ## Validation
+#
+# None of these uses the printed numbers.
+
+# %%
+hB, gB = M["_fd_B"]
+say("**V1 three routes.** At T the theta-form march with the chain rule, the paper's forward equations "
+    "(eq. 16, Table 1) and its adjoint (eqs. 30 to 33, one march for all five) agree to <<f:.0e>> and "
+    "<<a:.0e>> (relative, largest over the five $s^*$). Central differences of $\\theta^*$: observed orders "
+    "<<o1:.3f>> to <<o2:.3f>> in $B$ and <<o3:.3f>> to <<o4:.3f>> in $\\psi$ (theory 2, steps 0.01 to 0.00125 "
+    "relative); the best agreement over steps 1e-1 to 1e-8 is <<fb:.0e>> in $B$ and <<fp:.0e>> in $\\psi$, "
+    "where the integrator's floor $10^{-12}|\\theta^*|/h$ dominates the round-off companion "
+    "$\\epsilon_{mach}|\\theta^*|/h$ (<<em:.0e>> at $h$ = 1).",
+    f=max(M["v1_forward_gap"], 1e-16), a=max(M["v1_adjoint_gap"], 1e-16), o1=M["v1_fd_order_B_min"],
+    o2=M["v1_fd_order_B_max"], o3=M["v1_fd_order_psi_min"], o4=M["v1_fd_order_psi_max"],
+    fb=M["v1_fd_floor_B"], fp=M["v1_fd_floor_psi"], em=M["_eps_mach_companion"])
+say("**V2 Adler-Enig.** The 1982 back-integration and the direct criterion (largest $\\theta''$ before the hot "
+    "spot equal to zero) agree to <<g:.0e>> at T. The $\\beta \\to 0$ limit of the construction meets (35b) to "
+    "<<b:.0e>>. The quartic (eqs. 17, 18) gives eq. 12 at $n$ = 1 to <<q1:.0e>>, $1 + \\sqrt{2}$ as "
+    "$\\gamma \\to \\infty$ at $n$ = 2 to <<qi:.0e>>, and at $n$ = 2, $\\gamma$ = 20 the inflexion temperature "
+    "of the direct route at criticality to <<q2:.0e>> (a flat maximum of $\\theta''$).",
+    g=max(M["v2_ae_two_routes_gap"], 1e-16), b=M["v2_eq35b_gap"], q1=max(M["v2_quartic_n1_gap"], 1e-16),
+    qi=M["v2_quartic_inf_gap"], q2=M["v2_quartic_n2_gap"])
+say("**V4 grid ladder** (2000 to 32000 cells, fixed domain of three hot-spot lengths): observed orders of "
+    "$\\theta^*$ <<a:.3f>> to <<b:.3f>>, of $s^*_{\\psi^o}$ <<c:.3f>> to <<d:.3f>> (three finest), of the tube's "
+    "$\\psi_c$ <<e:.3f>> to <<f:.3f>> (theory 1). Discrete forward and adjoint sensitivities agree to <<fa:.0e>>. "
+    "A second ordering with a tighter Newton tolerance moves $\\theta^*$ and $s^*_{\\psi^o}$ on the finest grid by "
+    "at most <<cp:.1e>> of the finest difference.", a=M["v4_order_theta_min"], b=M["v4_order_theta_max"], c=M["v4_order_s_psi0_min"],
+    d=M["v4_order_s_psi0_max"], e=M["v4_order_psic_min"], f=M["v4_order_psic_max"],
+    fa=max(M["v4_fwd_adj_gap"], 1e-16), cp=max(M["v4_companion_over_finest"], 1e-16))
+say("**V5 check values.** <<n:d>> values from a second route agree, each inside its own tolerance.", n=len(DEV))
+
+# %% [markdown]
+# ### The claims
+
+# %%
+RTOL = 1e-6
+STRUCTURAL = {
+    "P82_theta_minus": "eq. 6, a closed form", "P82_theta_plus": "eq. 6, a closed form",
+    "eq35b_eps0p1": "(35b), a closed form", "airy_2946": "2^(1/3)|a1|, a special-function constant",
+    "eq10_thetaM_eps0p1": "eq. 10, a closed form", "semenov_psic_n0_eps0p1": "theta_M/h(theta_M), a closed form",
+    "quartic_thetabar_n2_g20": "root of the printed quartic (eqs. 17, 18)",
+    "r4_semenov_limit_eps0": "e^-1", "r4_semenov_limit_eps0p1": "theta_M/h(theta_M) at eps = 0.1",
+    "r2_t2_n_numeric": "printed numeric cells", "r2_t3_n_numeric": "printed numeric cells",
+    "r3_ae_n_numeric": "printed numeric cells", "r4_t4_n_numeric": "printed numeric cells",
+    "r1_e16_Bc_gap": "equal mixed partials of ln T* in ln B and ln psi (E16)",
+    "v2_quartic_n1_gap": "the n = 1 quartic factors to eq. 12",
+    "v2_quartic_inf_gap": "the gamma -> inf quartic is theta^2 - 2 theta - (n - 1)",
+    "v4_fwd_adj_gap": "forward and adjoint use the same factors: (J^-1 P)^T g = P^T (J^-T g)",
+    "eq7_B1000": None,
+}
+STRUCTURAL.pop("eq7_B1000")
+BOUNDS = {
+    "v1_forward_gap": (None, 1e-8, "tolerance", "eq. 16 route against the theta-form march (rtol 1e-12)"),
+    "v1_adjoint_gap": (None, 1e-8, "tolerance", "adjoint eqs. 30 to 33 against the theta-form march"),
+    "v1_fd_floor_B": (None, 1e-6, "tolerance", "integrator floor 1e-12 |theta*|/h at the best step"),
+    "v1_fd_floor_psi": (None, 1e-6, "tolerance", "integrator floor 1e-12 |theta*|/h at the best step"),
+    "r1_e16_Bc_gap": (None, 1e-7, "identity", STRUCTURAL["r1_e16_Bc_gap"]),
+    "r4_e16_gap": (None, 1e-6, "identity", "Table 4 psi0 column = Tables 2, 3 B0 column (1), E16"),
+    "v2_ae_two_routes_gap": (None, 1e-7, "tolerance", "1982 construction against the direct criterion (plan stop rule)"),
+    "v2_eq35b_gap": (None, 1e-6, "theory", "beta -> 0 limit, deviation O(beta) at beta = 1e-9"),
+    "v2_quartic_n1_gap": (None, 1e-12, "identity", STRUCTURAL["v2_quartic_n1_gap"]),
+    "v2_quartic_inf_gap": (None, 1e-5, "theory", STRUCTURAL["v2_quartic_inf_gap"] + "; O(1/gamma)"),
+    "v2_quartic_n2_gap": (None, 1e-4, "tolerance", "flat maximum of theta'' located to its noise"),
+    "v4_fwd_adj_gap": (None, 1e-10, "identity", STRUCTURAL["v4_fwd_adj_gap"]),
+    "v4_companion_over_finest": (None, 1e-2, "chosen", "plan: 100-fold margin under the finest difference"),
+    "r5_theta_extrap_gap_over_err": (None, 10.0, "chosen", "plan stop rule: within ten error estimates"),
+    "r5_s_psi0_extrap_gap_over_err": (None, 10.0, "chosen", "plan stop rule: within ten error estimates"),
+    "r5_psic_extrap_gap_over_err": (None, 10.0, "chosen", "plan stop rule: within ten error estimates"),
+}
+for k in ("v1_fd_order_B", "v1_fd_order_psi"):
+    for e in ("min", "max"):
+        BOUNDS[f"{k}_{e}"] = (1.8, 2.2, "theory", "central difference: 2")
+for k in ("theta", "s_psi0", "psic"):
+    for e in ("min", "max"):
+        BOUNDS[f"v4_order_{k}_{e}"] = (0.8, 1.2, "theory", "first-order upwind: 1 (plan stop rule)")
+COUNT_MARGIN = 1e-3
+LOOSE = ("_deficit", "_band", "r4_B_spread", "r4_spread", "r4_ext_spread", "r5_psic_extrap", "v4_")
+SKIP = {"T_zbar_AE", "r5_zeta_end", "E0_psic_S_psi0", "E0_psic_a_psi0", "E0_psic_S_B0"}
+
+
+def register(M):
+    """Register every reported number with its kind."""
+    for name, v in M.items():
+        if name.startswith("_") or name.endswith("__margin") or name in SKIP:
+            continue
+        if name in BOUNDS:
+            lo, hi, basis, note = BOUNDS[name]
+            claims.bound(name, v, min=lo, max=hi, basis=basis, structural=name in STRUCTURAL, note=note)
+        elif name + "__margin" in M:
+            claims.exact(name, v, margin=M[name + "__margin"], min_margin=COUNT_MARGIN)
+        elif isinstance(v, (int, np.integer)):
+            claims.exact(name, v, structural=name in STRUCTURAL, note=STRUCTURAL.get(name))
+        else:
+            rt = 1e-4 if any(s_ in name for s_ in LOOSE) else RTOL
+            claims.value(name, v, rtol=rt, note=("structural: " + STRUCTURAL[name]) if name in STRUCTURAL else None)
+            if name in STRUCTURAL:
+                claims.metrics[name]["structural"] = True
+
+
+register(M)
+print(f"{len(claims.metrics)} claims registered")
+
+# %% [markdown]
+# ### The break table
+#
+# Every non-structural number registered above has a row that moves it. Each row injects
+# one defect through `Cfg` (a reading of the paper, a printed entry, a solver or grid
+# setting) and reruns the parts of the study the defect reaches; the claims it fails are
+# counted. Only finite values are recorded. One row maximises the signed $S^*$: the
+# $\varepsilon$ and $n$ sensitivities are negative, so their signed maximum lies on the
+# window end and no critical value exists; the $|S^*|$ route above shows the interior
+# maximum, so those four cells record the failure itself (refresh checklist rule 11).
+
+# %%
+def shift_printed(cfg):
+    """Every printed number one unit up in its last digit (a misread table)."""
+    def up(s_):
+        try:
+            d = Decimal(s_)
+        except Exception:
+            return s_
+        return str(d + Decimal(1).scaleb(d.as_tuple().exponent))
+    tb, prd = cfg.tb.copy(), cfg.pr.copy()
+    tb["value"] = [v if v == "none" else up(v) for v in tb["value"]]
+    prd["printed"] = [up(v) for v in prd["printed"]]
+    return replace(cfg, tb=tb, pr=prd)
+
+
+def dagger_as_number(cfg):
+    """Read the dagger of Table 3 column (3) at B = 4 and the four of Table 4 as numbers."""
+    tb = cfg.tb.copy()
+    for t, B, p, c, v in ((3, 4, "AE", "3", "10.5"), (4, 7, "B0", "a", "3.85"), (4, 7, "B0", "b", "1.22"),
+                          (4, 10, "B0", "a", "1.57"), (4, 7, "eps", "a", "3.85")):
+        m = (tb.table == str(t)) & (tb.B == str(B)) & (tb.phi == p) & (tb.criterion == c)
+        tb.loc[m, "value"] = v
+    return replace(cfg, tb=tb)
+
+
+def part_comp(cfg, M):
+    """The round-off companion alone, against the base ladder."""
+    lt = np.array([BASE["_theta_ladder"]["values"], BASE["_s_psi0_ladder"]["values"]])
+    nz = C0.ladder0 * 16
+    tb_ = GeneralTube(T_B, T_PSI * (1 + cfg.comp_dpsi), T_EPS, 1.0, 0.0, BASE["r5_zeta_end"], nz).solve(tol=1e-12)
+    th2, _, adj2 = tb_.sensitivities(False, permc_spec="MMD_AT_PLUS_A")
+    M["v4_companion_over_finest"] = float(np.max(np.abs(np.array([th2, adj2[1]]) - lt[:, -1])
+                                                / np.abs(lt[:, -1] - lt[:, -2])))
+
+
+BY_FAILURE = {"T_psic_S_eps", "T_psic_a_eps", "T_psic_S_n", "T_psic_a_n"}
+SIGNED_ROW = "signed maximum for eps and n (reading M5)"
+DEFECTS = [
+    ("eq. 4 as printed, cooling (1/psi0)(T - 1) (M1)", replace(C0, rate=Rate(eq4_cool=1 / T_EPS)), ("T",)),
+    ("S* normalised by theta*, not T* (M2)", replace(C0, rate=Rate(norm_theta=True)), ("T",)),
+    ("eps derivative at fixed B, psi (M4)", replace(C0, rate=Rate(eps_fixed_bpsi=True)), ("T",)),
+    ("march sensitivity sources F_B, F_psi misprinted", replace(C0, rate=Rate(fb_drop_one=True)), ("T",)),
+    (SIGNED_ROW, replace(C0, rate=Rate(signed=True)), ("Trow",)),
+    ("h = exp(theta) at eps > 0", replace(C0, rate=Rate(exp_only=True)), ("T", "Trow", "F4", "ae", "ext", "t4b7")),
+    ("theta_bar = 2 (gamma -> inf) in E10 at finite gamma", replace(C0, ae_tb_inf=True), ("ae",)),
+    ("e^-1 for e^-2 in eq. 15", replace(C0, ae_e2=1.0), ("ae",)),
+    ("inflexion in the temperature-time plane (E13)", replace(C0, wrt_time=True), ("ae",)),
+    ("Table 4 maximised over psi instead of B", replace(C0, t4_over="psi"), ("e16",)),
+    ("tube hot spot as the largest cell value", replace(C0, largest_cell=True), ("tube",)),
+    ("grid ladder 1.5 apart, labelled 2", replace(C0, ladder_ratio=1.5), ("tube",)),
+    ("companion solve at psi 1e-6 high", replace(C0, comp_dpsi=1e-6), ("comp",)),
+    ("every printed number one unit up in its last digit", shift_printed(C0), ("printed",)),
+    ("flat-peak band at 1e-2, not 1e-3", replace(C0, band_level=1e-2), ("bands",)),
+    ("spread thresholds read as 2 % and 0.2 %", replace(C0, spread_target=2.0), ("spread",)),
+    ("double-dagger rows at order n = 1.05", replace(C0, n_dagger=1.05), ("dagger",)),
+    ("double-dagger rows scanned to psi = 100 only", replace(C0, dagger_hi=100.0), ("dagger",)),
+    ("double daggers read as numbers", dagger_as_number(C0), ("printed",)),
+    ("tube inlet theta^i = 0.01, not 0", replace(C0, tube_thi=0.01), ("tube",)),
+    ("Table 4 dagger rows scanned to psi = 0.1 only", replace(C0, t4_hi=0.1), ("t4dag",)),
+    ("finite-difference steps 1.5 apart, labelled 2", replace(C0, fd_ratio=1.5), ("T",)),
+]
+CONTROLS = [("control: clean rerun of the cheap parts", C0, ("T", "comp"))]
+claims.define_rows([r_ for r_, _, _ in CONTROLS + DEFECTS])
+
+
+def study_b(cfg, parts):
+    """The study for a break row, with the two parts only rows need."""
+    Mb = study(cfg, tuple(p for p in parts if p in ALL or p == "printed"))
+    if "comp" in parts:
+        part_comp(cfg, Mb)
+    if "e16" in parts:
+        t4, _ = t4_row(F4_B, F4_EPS, cols=[0], rate=cfg.rate, find_roots=find_roots, n_scan=24, over=cfg.t4_over)
+        Mb["r4_e16_gap"] = abs(t4[0] / BASE["_rowF4"]["crit"][1] - 1)
+    if "t4dag" in parts:                  # the Table 4 rows that hold a double dagger
+        t4 = dict(BASE["_t4"])
+        for lab, B in (("a", 7), ("b", 7), ("a", 10)):
+            t4[(lab, B)] = t4_row(B, T4_ROWS[lab], window=(WINDOW[0], cfg.t4_hi), rate=cfg.rate,
+                                  find_roots=find_roots, n_scan=48)
+        part_t4_printed(cfg, Mb, t4)
+    if "t4b7" in parts:
+        Mb["r4_t4_B7_psi0"] = t4_row(7, 0.1, cols=[0], rate=cfg.rate, find_roots=find_roots, n_scan=48)[0][0]
+    return Mb
+
+
+BREAK, CRASH = [], set()
+_tb = _time.time()
+for row, c_, parts in CONTROLS + DEFECTS:
+    try:
+        with np.errstate(all="ignore"):
+            Mb = study_b(c_, parts)
+    except (ValueError, RuntimeError, np.linalg.LinAlgError, IndexError, KeyError) as e:
+        print(f"{row}: {type(e).__name__}: {e}")
+        Mb = {}
+    for name in claims.metrics:
+        if claims.metrics[name].get("structural"):
+            continue
+        x_ = Mb.get(name, None)
+        if x_ is None:
+            continue
+        if row == SIGNED_ROW and name in BY_FAILURE:
+            if not np.isfinite(x_):
+                BREAK.append((row, name, claims.breaks(row, name, float("nan"), detects_by_failure=True)))
+            continue
+        if isinstance(x_, (float, np.floating)) and not np.isfinite(x_):
+            continue                      # only finite values (rule 11)
+        BREAK.append((row, name, claims.breaks(row, name, x_)))
+    if not any(name in Mb for name in claims.metrics):
+        CRASH.add(row)
+
+# %%
+# The break table: one line per row, with the claims it fails.
+by_row = {}
+for r_, m_, c_ in BREAK:
+    by_row.setdefault(r_, []).append(c_)
+_bad = [(r_, m_) for r_, m_, c_ in BREAK if r_.startswith("control") and c_]
+assert not _bad, f"a control row failed a claim: {_bad}"
+print(f"{'injected defect':<56} {'claims failed':>13}")
+for r_, cs in by_row.items():
+    print(f"{r_[:56]:<56} {sum(cs):13d}")
+_caught = {m_ for r_, m_, c_ in BREAK if c_ and r_ not in CRASH}
+print(f"rows that only crash: {', '.join(sorted(CRASH)) or 'none'}")
+_open = sorted(k_ for k_ in claims.metrics if k_ not in _caught
+               and not claims.metrics[k_].get("structural"))
+print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are failed by at "
+      f"least one row; open: {', '.join(_open) or 'none'}")
+
+# %% [markdown]
+# ## What pymrm adds
+#
+# Not the tables: the 154 critical values come from a scipy march with sensitivity
+# equations, because at $\varepsilon$ = 0 and large $B$ the maxima are far narrower than
+# any grid of a first-order tube resolves. pymrm contributes the second route and the
+# checks. `GeneralTube` is page `D2.1`'s reduced tube generalised to the Arrhenius factor,
+# order $n$ and an inlet temperature (unit-velocity `construct_convflux_upwind`,
+# `construct_div`, the source by `NumJac`, `pymrm.newton`), and it carries the 1988 adjoint
+# idea in discrete form: the converged Jacobian gives all five hot-spot sensitivities from
+# one transposed solve, equal to the discrete forward route to round-off, and converging at
+# first order to the march. `pymrm.continuation` follows the hot spot along $\psi$ through
+# the sensitive region. `pymrm.checks.find_roots` gives every critical value, Adler-Enig
+# root and spread threshold as the single root on its range, and
+# `pymrm.checks.observed_orders` the orders and extrapolations.
+
+# %% [markdown]
+# ## Reuse
+#
+# - `model.t_sens(B, psi, eps, n, thi)` returns $s^*$ and $S^*$ for the five inputs at one
+#   state; `model.crit_row` the critical values of one table row; `model.ae_psi_c` the
+#   Adler-Enig boundary in one back-integration per $\beta$ ($n$ = 1).
+# - The boundary is parameter-free only above the $B$ found in R4; below it, state which
+#   input the criterion was computed for.
+# - `model.GeneralTube` takes any pointwise rate in `source`; its `sensitivities` method
+#   gives hot-spot sensitivities to any parameter with one extra column of $\partial G/\partial p$.
+# - Related pages: `D2.1` (Barkelew's diagram), `D2.2` (Van Welsenaere and Froment's
+#   criteria), `D2.4` (multiplicity), `C2.10`.
+
+# %%
+# Claims: prints every registered number, writes agreement.json for CI, and
+# raises when a claim fails its own check or has no break row.
+claims.report();   # the semicolon keeps the notebook from echoing the payload

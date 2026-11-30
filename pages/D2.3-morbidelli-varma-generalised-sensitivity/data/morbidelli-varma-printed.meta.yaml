@@ -1,0 +1,42 @@
+dataset_id: morbidelli-varma-printed
+title: "Printed constants of the figures and text of Morbidelli and Varma (1988) and (1982)"
+status: complete
+
+source:
+  authors: ["Morbidelli, M.", "Varma, A."]
+  year: 1988
+  title: "A generalized criterion for parametric sensitivity: application to thermal explosion theory"
+  container: "Chemical Engineering Science 43, 91-102 (1988); and Morbidelli, M., Varma, A., Parametric sensitivity and runaway in tubular reactors, AIChE Journal 28, 705-713 (1982), doi 10.1002/aic.690280502"
+  doi: "10.1016/0009-2509(88)87129-X"
+  access: >
+    Journal PDFs held outside the repository (~/papers/pymrm-gallery/), lawful access. No
+    PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "1988: Figs 3 and 4 boxes and text (p. 97), Fig. 7 legend and box (p. 100), eq. 7 (p. 93), region statement (p. 98). 1982: Fig. 1b and caption (p. 706), Figs 4 and 5 (p. 710), Fig. 6 and text (p. 711)"
+  resolution: "1988 PDF pages 3 to 10 (journal page = PDF page + 90) at 300 ppi; 1982 PDF pages 2, 6, 7 (journal page = PDF page + 704) at 200 ppi; every entry read from the page image (the 1988 OCR layer is unusable)"
+  operator: "Claude Opus 5.5 (assisted)"
+  date: 2026-11-30
+  estimated_error: >
+    None beyond the printed precision; entries are printed labels and boxes, kept as strings
+    (read with dtype=str). No curve is digitised.
+
+conditions: >
+  1988 figures: n = 1, T^i = 1, B = 20 (Figs 3, 4) or psi = 0.616 (Fig. 7), eps = 0.05.
+  1982 figures: gamma = 20, beta = 20, n = 1, theta^i as stated per row. All quantities
+  dimensionless.
+
+columns:
+  - {name: item, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: paper, unit: "-", description: "1988 (Chem. Eng. Sci.) or 1982 (AIChE J.)"}
+  - {name: meaning, unit: "-", description: "what the entry is"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v.
+  Rural Telephone, 1991). Extraction for scientific research by a research organisation
+  with lawful access is covered by Art. 15n Auteurswet (implementing DSM Directive (EU)
+  2019/790 Art. 3). No figure or page image is reproduced.

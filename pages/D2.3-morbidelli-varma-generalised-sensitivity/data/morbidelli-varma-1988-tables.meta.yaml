@@ -1,0 +1,46 @@
+dataset_id: morbidelli-varma-1988-tables
+title: "Critical Semenov numbers psi_c of Tables 2, 3 and 4 of Morbidelli and Varma (1988)"
+status: complete
+
+source:
+  authors: ["Morbidelli, M.", "Varma, A."]
+  year: 1988
+  title: "A generalized criterion for parametric sensitivity: application to thermal explosion theory"
+  container: "Chemical Engineering Science 43, 91-102"
+  doi: "10.1016/0009-2509(88)87129-X"
+  access: >
+    Scanned journal PDF held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 2 (p. 98), Table 3 (p. 99), Table 4 (p. 100)"
+  resolution: "PDF pages 8 to 10 (journal page = PDF page + 90) rendered at 300 ppi; every cell read from the page image. The OCR text layer of this scan is unusable and is not used"
+  operator: "Claude Opus 5.5 (assisted)"
+  date: 2026-11-30
+  estimated_error: >
+    None beyond the printed precision (three significant figures); entries are kept as
+    printed strings (read with dtype=str). The double dagger, "No runaway for any psi"
+    (Tables 2, 3) or "No solution" (Table 4), is stored as the string "none".
+
+conditions: >
+  n = 1 and T^i = 1 throughout. Table 2: eps = 0; Table 3: eps = 0.1. Table 4: (a) eps =
+  0.1, (b) eps = 0; its caption prints "T^i = 0", read as T^i = 1 (absolute temperature
+  over ambient; see the page). Criterion (1): maximum of S* = d ln T*/d ln phi over psi;
+  (2): maximum of s* = dT*/dphi over psi; (3): Adler and Enig (1964), phi = AE; Table 4:
+  maximum of S* over B at fixed psi. All quantities dimensionless.
+
+columns:
+  - {name: table, unit: "-", description: "table number of the 1988 paper (2, 3 or 4)"}
+  - {name: B, unit: "-", description: "heat of reaction parameter B (row label)"}
+  - {name: phi, unit: "-", description: "perturbed input: psi0, B0, Ti, eps, n, or AE for column (3)"}
+  - {name: criterion, unit: "-", description: "1, 2 or 3 (Tables 2, 3); a or b (Table 4)"}
+  - {name: value, unit: "-", description: "printed critical psi_c, a string; none for the double dagger"}
+  - {name: page, unit: "-", description: "journal page"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v.
+  Rural Telephone, 1991). Extraction for scientific research by a research organisation
+  with lawful access is covered by Art. 15n Auteurswet (implementing DSM Directive (EU)
+  2019/790 Art. 3). No figure or page image is reproduced.

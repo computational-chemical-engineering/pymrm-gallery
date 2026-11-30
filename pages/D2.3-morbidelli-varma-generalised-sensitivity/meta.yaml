@@ -1,0 +1,68 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D2.3
+slug: morbidelli-varma-generalised-sensitivity
+title: "Morbidelli and Varma (1982, 1988): generalised parametric sensitivity and runaway"
+section: D
+status: planned
+tier: T1
+priority: P2
+structures: [S2]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  - authors: ["Morbidelli, M.", "Varma, A."]
+    year: 1988
+    title: "A generalized criterion for parametric sensitivity: application to thermal explosion theory"
+    container: "Chemical Engineering Science 43, 91-102"
+    doi: 10.1016/0009-2509(88)87129-X
+  - authors: ["Morbidelli, M.", "Varma, A."]
+    year: 1982
+    title: "Parametric sensitivity and runaway in tubular reactors"
+    container: "AIChE Journal 28, 705-713"
+    doi: 10.1002/aic.690280502
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 517
+datasets:
+  - morbidelli-varma-1988-tables.csv
+  - morbidelli-varma-printed.csv
+  - check_values.csv
+
+validation:
+  - the hot-spot sensitivities at the test condition by three routes (theta-form march with the chain rule, the paper's forward eq. 16, its adjoint eqs. 30 to 33), and central differences with observed order 2
+  - the Adler-Enig boundary by the 1982 back-integration and by the direct second-derivative criterion, the beta -> 0 limit against (35b), the quartic of eqs. 17 and 18 against eq. 12, its gamma -> inf limit and the inflexion temperature at n = 2
+  - the pymrm tube on a five-level grid ladder with observed orders, extrapolated hot spot, sensitivity and critical psi against the march, discrete forward against discrete adjoint, and a round-off companion
+  - every function against independent check values from a second route
+  - every number the page states is a registered claim with a break row that moves it
+
+adds: >
+  Not the tables: the 154 critical values come from a scipy march with sensitivity
+  equations. pymrm contributes the second route, page D2.1's tube generalised to the
+  Arrhenius factor, order and inlet temperature (construct_convflux_upwind, construct_div,
+  NumJac, pymrm.newton), with the hot-spot sensitivities from one transposed solve of the
+  converged Jacobian (the discrete adjoint), pymrm.continuation along psi, and the checks
+  (pymrm.checks.find_roots for every critical value and threshold, pymrm.checks.observed_orders).
+
+agreement: >
+  Of the 136 numeric sensitivity cells of Tables 2 and 3, 63 <!-- claim: r2_t2_n_within --> of
+  69 <!-- claim: r2_t2_n_numeric --> (Table 2) and 57 <!-- claim: r2_t3_n_within --> of
+  67 <!-- claim: r2_t3_n_numeric --> (Table 3) follow within one half-unit of the printed digit;
+  15 <!-- claim: r2_n_miss_Ble10 --> of the misses are at B of 10 or less, several on flat maxima.
+  The five perturbed inputs agree to 1 % from B = 10.661 <!-- claim: r4_B_spread_1pct_eps0 --> at
+  eps = 0, 15.202 <!-- claim: r4_B_spread_1pct_eps0p05 --> at eps = 0.05 and
+  24.158 <!-- claim: r4_B_spread_1pct_eps0p1 --> at eps = 0.1. Adler-Enig column:
+  8 <!-- claim: r3_ae_n_within --> of 11 <!-- claim: r3_ae_n_numeric --> cells; Table 4:
+  28 <!-- claim: r4_t4_n_within --> of 36 <!-- claim: r4_t4_n_numeric -->.
+
+caveats: >
+  The model is pseudo-homogeneous; neither paper prints data or a physical value, so
+  nothing is compared with a real reactor. Readings of the paper (the cooling term of
+  eq. 4, normalisation by T*, B0 and psi0 fixed when eps varies, the magnitude of the eps
+  and n sensitivities, T^i = 1 in Table 4) are stated on the page and each is tested by a
+  break row. The identification of 2.946 with the Airy constant is the page's, not the
+  paper's.

@@ -1,0 +1,1950 @@
+{
+  "page": "D2.3",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "T_zstar": {
+      "kind": "value",
+      "value": 0.8123933094664387,
+      "rtol": 1e-06
+    },
+    "T_thetastar": {
+      "kind": "value",
+      "value": 6.0127292712498095,
+      "rtol": 1e-06
+    },
+    "T_Tstar": {
+      "kind": "value",
+      "value": 1.601272927124981,
+      "rtol": 1e-06
+    },
+    "T_s_psi0": {
+      "kind": "value",
+      "value": 53.74185004393958,
+      "rtol": 1e-06
+    },
+    "T_S_psi0": {
+      "kind": "value",
+      "value": 2.5171466306698345,
+      "rtol": 1e-06
+    },
+    "T_s_B0": {
+      "kind": "value",
+      "value": 1.2936838041775103,
+      "rtol": 1e-06
+    },
+    "T_S_B0": {
+      "kind": "value",
+      "value": 1.6158192426325046,
+      "rtol": 1e-06
+    },
+    "T_s_Ti": {
+      "kind": "value",
+      "value": 3.3090031808247176,
+      "rtol": 1e-06
+    },
+    "T_S_Ti": {
+      "kind": "value",
+      "value": 2.06648293665084,
+      "rtol": 1e-06
+    },
+    "T_s_eps": {
+      "kind": "value",
+      "value": -78.81839395174717,
+      "rtol": 1e-06
+    },
+    "T_S_eps": {
+      "kind": "value",
+      "value": -4.92223359407333,
+      "rtol": 1e-06
+    },
+    "T_s_n": {
+      "kind": "value",
+      "value": -1.685032655303189,
+      "rtol": 1e-06
+    },
+    "T_S_n": {
+      "kind": "value",
+      "value": -1.0523082147704794,
+      "rtol": 1e-06
+    },
+    "v1_forward_gap": {
+      "kind": "bound",
+      "value": 2.156053113822054e-13,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "eq. 16 route against the theta-form march (rtol 1e-12)"
+    },
+    "v1_adjoint_gap": {
+      "kind": "bound",
+      "value": 8.490985692333197e-13,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "adjoint eqs. 30 to 33 against the theta-form march"
+    },
+    "v1_fd_order_B_min": {
+      "kind": "bound",
+      "value": 1.9968705318668023,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "central difference: 2"
+    },
+    "v1_fd_order_B_max": {
+      "kind": "bound",
+      "value": 1.99921677031777,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "central difference: 2"
+    },
+    "v1_fd_floor_B": {
+      "kind": "bound",
+      "value": 2.0097368214067046e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "integrator floor 1e-12 |theta*|/h at the best step"
+    },
+    "v1_fd_order_psi_min": {
+      "kind": "bound",
+      "value": 2.0016596327441714,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "central difference: 2"
+    },
+    "v1_fd_order_psi_max": {
+      "kind": "bound",
+      "value": 2.0064512494077564,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "central difference: 2"
+    },
+    "v1_fd_floor_psi": {
+      "kind": "bound",
+      "value": 1.4287082628072767e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "integrator floor 1e-12 |theta*|/h at the best step"
+    },
+    "T_psic_S_psi0": {
+      "kind": "value",
+      "value": 0.7309833946074834,
+      "rtol": 1e-06
+    },
+    "T_psic_a_psi0": {
+      "kind": "value",
+      "value": 0.7359754759608537,
+      "rtol": 1e-06
+    },
+    "T_psic_S_B0": {
+      "kind": "value",
+      "value": 0.7513653910170792,
+      "rtol": 1e-06
+    },
+    "T_psic_a_B0": {
+      "kind": "value",
+      "value": 0.7708385240609394,
+      "rtol": 1e-06
+    },
+    "T_psic_S_Ti": {
+      "kind": "value",
+      "value": 0.7370951242877269,
+      "rtol": 1e-06
+    },
+    "T_psic_a_Ti": {
+      "kind": "value",
+      "value": 0.7474786051427379,
+      "rtol": 1e-06
+    },
+    "T_psic_S_eps": {
+      "kind": "value",
+      "value": 0.7390329494909691,
+      "rtol": 1e-06
+    },
+    "T_psic_a_eps": {
+      "kind": "value",
+      "value": 0.7491523398162699,
+      "rtol": 1e-06
+    },
+    "T_psic_S_n": {
+      "kind": "value",
+      "value": 0.7399606606856107,
+      "rtol": 1e-06
+    },
+    "T_psic_a_n": {
+      "kind": "value",
+      "value": 0.7503229831357567,
+      "rtol": 1e-06
+    },
+    "r4_spread_T": {
+      "kind": "value",
+      "value": 0.027554874590805654,
+      "rtol": 0.0001
+    },
+    "r4_spread10_T": {
+      "kind": "value",
+      "value": 0.053480985904721126,
+      "rtol": 0.0001
+    },
+    "r5_dTstar_1pct_ode": {
+      "kind": "value",
+      "value": 0.040481702232824546,
+      "rtol": 1e-06
+    },
+    "r1_F4_psic_S_psi0": {
+      "kind": "value",
+      "value": 0.6163533935190627,
+      "rtol": 1e-06
+    },
+    "r1_F4_psic_a_psi0": {
+      "kind": "value",
+      "value": 0.6167212186798928,
+      "rtol": 1e-06
+    },
+    "r1_F4_psic_S_B0": {
+      "kind": "value",
+      "value": 0.6169583973076391,
+      "rtol": 1e-06
+    },
+    "r1_F4_psic_a_B0": {
+      "kind": "value",
+      "value": 0.6174383078672778,
+      "rtol": 1e-06
+    },
+    "r1_F4_psic_S_Ti": {
+      "kind": "value",
+      "value": 0.616529255866709,
+      "rtol": 1e-06
+    },
+    "r1_F4_psic_a_Ti": {
+      "kind": "value",
+      "value": 0.6169593643264595,
+      "rtol": 1e-06
+    },
+    "r1_F4_psic_S_eps": {
+      "kind": "value",
+      "value": 0.6165522347002911,
+      "rtol": 1e-06
+    },
+    "r1_F4_psic_a_eps": {
+      "kind": "value",
+      "value": 0.6169775125957017,
+      "rtol": 1e-06
+    },
+    "r1_F4_psic_S_n": {
+      "kind": "value",
+      "value": 0.6165134259775389,
+      "rtol": 1e-06
+    },
+    "r1_F4_psic_a_n": {
+      "kind": "value",
+      "value": 0.6169305164718534,
+      "rtol": 1e-06
+    },
+    "F4_psic_S_psi0": {
+      "kind": "value",
+      "value": 0.6163533935190627,
+      "rtol": 1e-06
+    },
+    "F4_psic_a_psi0": {
+      "kind": "value",
+      "value": 0.6167212186798928,
+      "rtol": 1e-06
+    },
+    "F4_psic_S_B0": {
+      "kind": "value",
+      "value": 0.6169583973076391,
+      "rtol": 1e-06
+    },
+    "F4_psic_a_B0": {
+      "kind": "value",
+      "value": 0.6174383078672778,
+      "rtol": 1e-06
+    },
+    "r4_spread_F4": {
+      "kind": "value",
+      "value": 0.0009812229918113528,
+      "rtol": 0.0001
+    },
+    "r1_fig7_Bc_psi0": {
+      "kind": "value",
+      "value": 20.071104673740685,
+      "rtol": 1e-06
+    },
+    "r1_fig7_Bc_B0": {
+      "kind": "value",
+      "value": 20.10885874755037,
+      "rtol": 1e-06
+    },
+    "r1_fig7_Bc_Ti": {
+      "kind": "value",
+      "value": 20.074431801670073,
+      "rtol": 1e-06
+    },
+    "r1_fig7_Bc_eps": {
+      "kind": "value",
+      "value": 20.083632123865986,
+      "rtol": 1e-06
+    },
+    "r1_fig7_Bc_n": {
+      "kind": "value",
+      "value": 20.075677446014627,
+      "rtol": 1e-06
+    },
+    "F4_Bc_psi0_at_0p616": {
+      "kind": "value",
+      "value": 20.071104673740685,
+      "rtol": 1e-06
+    },
+    "r1_e16_Bc_gap": {
+      "kind": "bound",
+      "value": 3.4778957491710116e-11,
+      "max": 1e-07,
+      "basis": "identity",
+      "structural": true,
+      "note": "equal mixed partials of ln T* in ln B and ln psi (E16)"
+    },
+    "r4_e16_gap": {
+      "kind": "bound",
+      "value": 2.4405466536592257e-09,
+      "max": 1e-06,
+      "basis": "identity",
+      "note": "Table 4 psi0 column = Tables 2, 3 B0 column (1), E16"
+    },
+    "P82_alphac_thi0": {
+      "kind": "value",
+      "value": 14.308707374665882,
+      "rtol": 1e-06
+    },
+    "P82_alphac_thip1": {
+      "kind": "value",
+      "value": 12.491365211920234,
+      "rtol": 1e-06
+    },
+    "P82_alphac_thim1": {
+      "kind": "value",
+      "value": 14.821688667071502,
+      "rtol": 1e-06
+    },
+    "P82_thetabar": {
+      "kind": "value",
+      "value": 2.2222222222222223,
+      "rtol": 1e-06
+    },
+    "P82_zbar": {
+      "kind": "value",
+      "value": 8.792679254960564,
+      "rtol": 1e-06
+    },
+    "P82_thetax": {
+      "kind": "value",
+      "value": 4.52039796079769,
+      "rtol": 1e-06
+    },
+    "P82_theta_minus": {
+      "kind": "value",
+      "value": 1.1145618000168156,
+      "rtol": 1e-06,
+      "note": "structural: eq. 6, a closed form",
+      "structural": true
+    },
+    "P82_theta_plus": {
+      "kind": "value",
+      "value": 358.8854381999832,
+      "rtol": 1e-06,
+      "note": "structural: eq. 6, a closed form",
+      "structural": true
+    },
+    "P82_thetastar_a13_thi0": {
+      "kind": "value",
+      "value": 1.5992091210516741,
+      "rtol": 1e-06
+    },
+    "P82_thetastar_a13_thip1": {
+      "kind": "value",
+      "value": 5.9001547495781175,
+      "rtol": 1e-06
+    },
+    "P82_thetastar_a13_thim1": {
+      "kind": "value",
+      "value": 1.3632843572540607,
+      "rtol": 1e-06
+    },
+    "r3_p711_factor": {
+      "kind": "value",
+      "value": 3.6894203965633023,
+      "rtol": 1e-06
+    },
+    "r3_p711_increase": {
+      "kind": "value",
+      "value": 4.300945628526444,
+      "rtol": 1e-06
+    },
+    "r3_p711_decrease": {
+      "kind": "value",
+      "value": 0.2359247637976134,
+      "rtol": 1e-06
+    },
+    "T_psic_AE": {
+      "kind": "value",
+      "value": 0.7205524777323835,
+      "rtol": 1e-06
+    },
+    "v2_ae_two_routes_gap": {
+      "kind": "bound",
+      "value": 1.1324274851176597e-14,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "1982 construction against the direct criterion (plan stop rule)"
+    },
+    "v2_eq35b_gap": {
+      "kind": "bound",
+      "value": 5.023208515808619e-10,
+      "max": 1e-06,
+      "basis": "theory",
+      "note": "beta -> 0 limit, deviation O(beta) at beta = 1e-9"
+    },
+    "eq35b_eps0p1": {
+      "kind": "value",
+      "value": 6.666666666666667,
+      "rtol": 1e-06,
+      "note": "structural: (35b), a closed form",
+      "structural": true
+    },
+    "v2_quartic_n1_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "the n = 1 quartic factors to eq. 12"
+    },
+    "quartic_thetabar_n2_g20": {
+      "kind": "value",
+      "value": 2.5942112171554954,
+      "rtol": 1e-06,
+      "note": "structural: root of the printed quartic (eqs. 17, 18)",
+      "structural": true
+    },
+    "AE_n2_eps0p05_B20": {
+      "kind": "value",
+      "value": 0.8187710806150786,
+      "rtol": 1e-06
+    },
+    "v2_quartic_n2_gap": {
+      "kind": "bound",
+      "value": 6.959343101797799e-09,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "flat maximum of theta'' located to its noise"
+    },
+    "v2_quartic_inf_gap": {
+      "kind": "bound",
+      "value": 1.41421369725947e-07,
+      "max": 1e-05,
+      "basis": "theory",
+      "structural": true,
+      "note": "the gamma -> inf quartic is theta^2 - 2 theta - (n - 1); O(1/gamma)"
+    },
+    "AE_eps0p1_B40": {
+      "kind": "value",
+      "value": 0.5591537427690391,
+      "rtol": 1e-06
+    },
+    "AE_eps0p1_B50": {
+      "kind": "value",
+      "value": 0.5324972541613188,
+      "rtol": 1e-06
+    },
+    "AE_eps0_B20": {
+      "kind": "value",
+      "value": 0.543869626895918,
+      "rtol": 1e-06
+    },
+    "AE_eps0_B1000": {
+      "kind": "value",
+      "value": 0.37788900059733543,
+      "rtol": 1e-06
+    },
+    "airy_2946": {
+      "kind": "value",
+      "value": 2.9458307433534534,
+      "rtol": 1e-06,
+      "note": "structural: 2^(1/3)|a1|, a special-function constant",
+      "structural": true
+    },
+    "eq10_thetaM_eps0p1": {
+      "kind": "value",
+      "value": 1.2701665379258318,
+      "rtol": 1e-06,
+      "note": "structural: eq. 10, a closed form",
+      "structural": true
+    },
+    "semenov_psic_n0_eps0p1": {
+      "kind": "value",
+      "value": 0.4115319456437722,
+      "rtol": 1e-06,
+      "note": "structural: theta_M/h(theta_M), a closed form",
+      "structural": true
+    },
+    "r4_aelim_res_eps0_B100": {
+      "kind": "value",
+      "value": -0.005470917918733331,
+      "rtol": 1e-06
+    },
+    "r4_aelim_res_eps0_B1000": {
+      "kind": "value",
+      "value": -0.0021867741356768056,
+      "rtol": 1e-06
+    },
+    "r4_aelim_res_eps0_B10000": {
+      "kind": "value",
+      "value": -0.0003508489860758468,
+      "rtol": 1e-06
+    },
+    "r4_aelim_slope_eps0": {
+      "kind": "value",
+      "value": -0.7946837027898357,
+      "rtol": 1e-06
+    },
+    "r4_semenov_limit_eps0": {
+      "kind": "value",
+      "value": 0.36787944117144233,
+      "rtol": 1e-06,
+      "note": "structural: e^-1",
+      "structural": true
+    },
+    "r4_aelim_res_eps0p1_B100": {
+      "kind": "value",
+      "value": -0.005384204462339448,
+      "rtol": 1e-06
+    },
+    "r4_aelim_res_eps0p1_B1000": {
+      "kind": "value",
+      "value": -0.0034880676838933145,
+      "rtol": 1e-06
+    },
+    "r4_aelim_res_eps0p1_B10000": {
+      "kind": "value",
+      "value": -0.0005924161604443645,
+      "rtol": 1e-06
+    },
+    "r4_aelim_slope_eps0p1": {
+      "kind": "value",
+      "value": -0.7699580064960534,
+      "rtol": 1e-06
+    },
+    "r4_semenov_limit_eps0p1": {
+      "kind": "value",
+      "value": 0.4115319456437722,
+      "rtol": 1e-06,
+      "note": "structural: theta_M/h(theta_M) at eps = 0.1",
+      "structural": true
+    },
+    "r4_B_spread_1pct_eps0": {
+      "kind": "value",
+      "value": 10.661474700064,
+      "rtol": 0.0001
+    },
+    "r4_B_spread_01pct_eps0": {
+      "kind": "value",
+      "value": 13.592413675198452,
+      "rtol": 0.0001
+    },
+    "r4_B_spread_1pct_eps0p05": {
+      "kind": "value",
+      "value": 15.202246350735141,
+      "rtol": 0.0001
+    },
+    "r4_B_spread_01pct_eps0p05": {
+      "kind": "value",
+      "value": 19.962066066379716,
+      "rtol": 0.0001
+    },
+    "r4_B_spread_1pct_eps0p1": {
+      "kind": "value",
+      "value": 24.157887126501493,
+      "rtol": 0.0001
+    },
+    "r4_B_spread_01pct_eps0p1": {
+      "kind": "value",
+      "value": 33.35048359372991,
+      "rtol": 0.0001
+    },
+    "r4_ext_spread_n0p5": {
+      "kind": "value",
+      "value": 0.0003756747735145198,
+      "rtol": 0.0001
+    },
+    "r4_ext_spread_n2": {
+      "kind": "value",
+      "value": 0.008034277666889366,
+      "rtol": 0.0001
+    },
+    "r4_ext_spread_thip1": {
+      "kind": "value",
+      "value": 0.0005700957555291029,
+      "rtol": 0.0001
+    },
+    "r4_ext_spread_thim1": {
+      "kind": "value",
+      "value": 0.001207927751011025,
+      "rtol": 0.0001
+    },
+    "v4_fwd_adj_gap": {
+      "kind": "bound",
+      "value": 1.099120794378905e-14,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "forward and adjoint use the same factors: (J^-1 P)^T g = P^T (J^-T g)"
+    },
+    "v4_order_theta_min": {
+      "kind": "bound",
+      "value": 0.9984002301735775,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind: 1 (plan stop rule)"
+    },
+    "v4_order_theta_max": {
+      "kind": "bound",
+      "value": 0.99959646346523,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind: 1 (plan stop rule)"
+    },
+    "r5_theta_extrap_gap_over_err": {
+      "kind": "bound",
+      "value": 0.0003726837500771185,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "plan stop rule: within ten error estimates"
+    },
+    "r5_theta_finest": {
+      "kind": "value",
+      "value": 6.011257135678303,
+      "rtol": 1e-06
+    },
+    "r5_theta_extrap": {
+      "kind": "value",
+      "value": 6.012729820095361,
+      "rtol": 1e-06
+    },
+    "v4_order_s_psi0_min": {
+      "kind": "bound",
+      "value": 1.0252942358791355,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind: 1 (plan stop rule)"
+    },
+    "v4_order_s_psi0_max": {
+      "kind": "bound",
+      "value": 1.1038229155983579,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind: 1 (plan stop rule)"
+    },
+    "r5_s_psi0_extrap_gap_over_err": {
+      "kind": "bound",
+      "value": 0.5382287862011836,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "plan stop rule: within ten error estimates"
+    },
+    "r5_s_psi0_finest": {
+      "kind": "value",
+      "value": 53.74205232601886,
+      "rtol": 1e-06
+    },
+    "r5_s_psi0_extrap": {
+      "kind": "value",
+      "value": 53.74161426909102,
+      "rtol": 1e-06
+    },
+    "v4_companion_over_finest": {
+      "kind": "bound",
+      "value": 8.155796279594277e-08,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "plan: 100-fold margin under the finest difference"
+    },
+    "v4_order_psic_min": {
+      "kind": "bound",
+      "value": 0.9897025140048544,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind: 1 (plan stop rule)"
+    },
+    "v4_order_psic_max": {
+      "kind": "bound",
+      "value": 1.0830970673535154,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind: 1 (plan stop rule)"
+    },
+    "r5_psic_extrap": {
+      "kind": "value",
+      "value": 0.730982696959287,
+      "rtol": 0.0001
+    },
+    "r5_psic_extrap_gap_over_err": {
+      "kind": "bound",
+      "value": 0.01853272977988152,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "plan stop rule: within ten error estimates"
+    },
+    "r5_dTstar_1pct_tube": {
+      "kind": "value",
+      "value": 0.040450454584131545,
+      "rtol": 1e-06
+    },
+    "r1_n_round_S_0616": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.026851955077789924,
+      "min_margin": 0.001
+    },
+    "r1_n_round_a_0617": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.12338426544433645,
+      "min_margin": 0.001
+    },
+    "r1_n_round_fig7_200": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.42209347481369264,
+      "min_margin": 0.001
+    },
+    "r1_hu_S_B0": {
+      "kind": "value",
+      "value": 1.9167946152782722,
+      "rtol": 1e-06
+    },
+    "r1_hu_fig7_max": {
+      "kind": "value",
+      "value": 2.17717495100743,
+      "rtol": 1e-06
+    },
+    "r2_t2_n_numeric": {
+      "kind": "exact",
+      "value": 69,
+      "structural": true,
+      "note": "printed numeric cells"
+    },
+    "r2_t2_n_within": {
+      "kind": "exact",
+      "value": 63,
+      "margin": 0.032314040827795765,
+      "min_margin": 0.001
+    },
+    "r2_t2_n_within_Bge20": {
+      "kind": "exact",
+      "value": 20,
+      "margin": 0.5697514708777875,
+      "min_margin": 0.001
+    },
+    "r2_t3_n_numeric": {
+      "kind": "exact",
+      "value": 67,
+      "structural": true,
+      "note": "printed numeric cells"
+    },
+    "r2_t3_n_within": {
+      "kind": "exact",
+      "value": 57,
+      "margin": 0.013613288767921006,
+      "min_margin": 0.001
+    },
+    "r2_t3_n_within_Bge20": {
+      "kind": "exact",
+      "value": 39,
+      "margin": 0.013613288767921006,
+      "min_margin": 0.001
+    },
+    "r2_n_miss_Ble10": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.013613288767921006,
+      "min_margin": 0.001
+    },
+    "r2_miss_t2_B3_B01_hu": {
+      "kind": "value",
+      "value": 6.864318164374197,
+      "rtol": 1e-06
+    },
+    "r2_miss_t2_B3_B01_deficit": {
+      "kind": "value",
+      "value": 1.2952215133754663e-07,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B3_B02_hu": {
+      "kind": "value",
+      "value": 6.864317794738071,
+      "rtol": 1e-06
+    },
+    "r2_miss_t2_B3_B02_deficit": {
+      "kind": "value",
+      "value": 1.2952215133754663e-07,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B4_B01_hu": {
+      "kind": "value",
+      "value": -2.2548638895550255,
+      "rtol": 1e-06
+    },
+    "r2_miss_t2_B4_B01_deficit": {
+      "kind": "value",
+      "value": 1.5188216206940552e-07,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B4_B02_hu": {
+      "kind": "value",
+      "value": -2.2548638895550255,
+      "rtol": 1e-06
+    },
+    "r2_miss_t2_B4_B02_deficit": {
+      "kind": "value",
+      "value": 1.5188216206940552e-07,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B7_psi02_hu": {
+      "kind": "value",
+      "value": 1.0728703457117295,
+      "rtol": 1e-06
+    },
+    "r2_miss_t2_B7_psi02_deficit": {
+      "kind": "value",
+      "value": 0.00039218233855808915,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B10_psi02_hu": {
+      "kind": "value",
+      "value": 1.0564461187061447,
+      "rtol": 1e-06
+    },
+    "r2_miss_t2_B10_psi02_deficit": {
+      "kind": "value",
+      "value": 9.661390209891874e-05,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B4_psi01_hu": {
+      "kind": "value",
+      "value": 1.0201243186036102,
+      "rtol": 1e-06
+    },
+    "r2_miss_t3_B4_psi01_deficit": {
+      "kind": "value",
+      "value": 7.56135658963597e-06,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B4_eps1_hu": {
+      "kind": "value",
+      "value": -1.050480193945269,
+      "rtol": 1e-06
+    },
+    "r2_miss_t3_B4_eps1_deficit": {
+      "kind": "value",
+      "value": 3.4881072035197747e-06,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B4_n1_hu": {
+      "kind": "value",
+      "value": 1.2406329893442702,
+      "rtol": 1e-06
+    },
+    "r2_miss_t3_B4_n1_deficit": {
+      "kind": "value",
+      "value": 3.2820394013644005e-06,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B4_Ti2_hu": {
+      "kind": "value",
+      "value": -1.3464334300032021,
+      "rtol": 1e-06
+    },
+    "r2_miss_t3_B4_Ti2_deficit": {
+      "kind": "value",
+      "value": 3.720779584437395e-08,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B7_B01_hu": {
+      "kind": "value",
+      "value": 1.791776138047041,
+      "rtol": 1e-06
+    },
+    "r2_miss_t3_B7_B01_deficit": {
+      "kind": "value",
+      "value": 2.7795779755646066e-07,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B7_Ti1_hu": {
+      "kind": "value",
+      "value": 1.0723103850964755,
+      "rtol": 1e-06
+    },
+    "r2_miss_t3_B7_Ti1_deficit": {
+      "kind": "value",
+      "value": 6.815791360526013e-06,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B7_B02_hu": {
+      "kind": "value",
+      "value": 122.94126386297876,
+      "rtol": 1e-06
+    },
+    "r2_miss_t3_B7_B02_deficit": {
+      "kind": "value",
+      "value": 8.478735088135458e-06,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B10_B01_hu": {
+      "kind": "value",
+      "value": 1.053119463563057,
+      "rtol": 1e-06
+    },
+    "r2_miss_t3_B10_B01_deficit": {
+      "kind": "value",
+      "value": 6.770467474770392e-06,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B10_B02_hu": {
+      "kind": "value",
+      "value": 2.494640470746674,
+      "rtol": 1e-06
+    },
+    "r2_miss_t3_B10_B02_deficit": {
+      "kind": "value",
+      "value": 5.24967546100541e-08,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B30_B02_hu": {
+      "kind": "value",
+      "value": -1.0221406005070932,
+      "rtol": 1e-06
+    },
+    "r2_miss_t3_B30_B02_deficit": {
+      "kind": "value",
+      "value": 0.0010617676744206772,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B3_B01_band": {
+      "kind": "value",
+      "value": 2.0129081461037215,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B3_B02_band": {
+      "kind": "value",
+      "value": 2.0129081469365593,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B4_B01_band": {
+      "kind": "value",
+      "value": 0.3200479245201252,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B4_B02_band": {
+      "kind": "value",
+      "value": 0.3200479245201252,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B7_psi02_band": {
+      "kind": "value",
+      "value": 0.016900122770724915,
+      "rtol": 0.0001
+    },
+    "r2_miss_t2_B10_psi02_band": {
+      "kind": "value",
+      "value": 0.004368943679551551,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B4_psi01_band": {
+      "kind": "value",
+      "value": 0.07468422402726846,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B4_eps1_band": {
+      "kind": "value",
+      "value": 0.07746097921998091,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B4_n1_band": {
+      "kind": "value",
+      "value": 0.08633520631427068,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B4_Ti2_band": {
+      "kind": "value",
+      "value": 0.33937253978224374,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B7_B01_band": {
+      "kind": "value",
+      "value": 0.2879513513192326,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B7_Ti1_band": {
+      "kind": "value",
+      "value": 0.0740651473381318,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B7_B02_band": {
+      "kind": "value",
+      "value": 39.28120433570784,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B10_B01_band": {
+      "kind": "value",
+      "value": 0.08228743213649724,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B10_B02_band": {
+      "kind": "value",
+      "value": 7.416344242133305,
+      "rtol": 0.0001
+    },
+    "r2_miss_t3_B30_B02_band": {
+      "kind": "value",
+      "value": 0.0015721247361978388,
+      "rtol": 0.0001
+    },
+    "r2_dagger_n_interior": {
+      "kind": "exact",
+      "value": 2
+    },
+    "r2_dagger_t3_B4_B01": {
+      "kind": "value",
+      "value": 682.6035530823497,
+      "rtol": 1e-06
+    },
+    "r2_dagger_t3_B4_psi02": {
+      "kind": "value",
+      "value": 0.7187228645548889,
+      "rtol": 1e-06
+    },
+    "r3_hu_alphac_thi0": {
+      "kind": "value",
+      "value": -0.25852506682362275,
+      "rtol": 1e-06
+    },
+    "r3_hu_alphac_thip1": {
+      "kind": "value",
+      "value": 0.2730423840468177,
+      "rtol": 1e-06
+    },
+    "r3_hu_alphac_thim1": {
+      "kind": "value",
+      "value": 0.3377334143003452,
+      "rtol": 1e-06
+    },
+    "r3_hu_f1b_alphac": {
+      "kind": "value",
+      "value": -0.25852506682362275,
+      "rtol": 1e-06
+    },
+    "P82_thetax_halfunits_455": {
+      "kind": "value",
+      "value": 5.920407840461905,
+      "rtol": 1e-06
+    },
+    "r3_hu_thetaplus": {
+      "kind": "value",
+      "value": -0.29123600033585717,
+      "rtol": 1e-06
+    },
+    "r4_hu_airy": {
+      "kind": "value",
+      "value": -0.3385132930935342,
+      "rtol": 1e-06
+    },
+    "eq7_B1000": {
+      "kind": "value",
+      "value": 0.37871716950835305,
+      "rtol": 1e-06
+    },
+    "r3_ae_n_numeric": {
+      "kind": "exact",
+      "value": 11,
+      "structural": true,
+      "note": "printed numeric cells"
+    },
+    "r3_ae_n_within": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.0054916773625244275,
+      "min_margin": 0.001
+    },
+    "r3_ae_n_dagger_match": {
+      "kind": "exact",
+      "value": 3
+    },
+    "r3_ae_hu_t2_B20": {
+      "kind": "value",
+      "value": -2.2607462081640772,
+      "rtol": 1e-06
+    },
+    "r3_ae_hu_t3_B40": {
+      "kind": "value",
+      "value": -1.692514461921979,
+      "rtol": 1e-06
+    },
+    "r3_ae_hu_t3_B50": {
+      "kind": "value",
+      "value": -1.0054916773625244,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0_B10_min": {
+      "kind": "value",
+      "value": 0.028151162452810352,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0_B10_max": {
+      "kind": "value",
+      "value": 0.04782126909607376,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0_B20_min": {
+      "kind": "value",
+      "value": 0.0019139377724595175,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0_B20_max": {
+      "kind": "value",
+      "value": 0.0019183631032320125,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0_B30_min": {
+      "kind": "value",
+      "value": 0.0001385096171233613,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0_B30_max": {
+      "kind": "value",
+      "value": 0.00013879471930144938,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0p1_B20_min": {
+      "kind": "value",
+      "value": 0.014476276464868265,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0p1_B20_max": {
+      "kind": "value",
+      "value": 0.06978818043455881,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0p1_B30_min": {
+      "kind": "value",
+      "value": 0.012267139666587878,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0p1_B30_max": {
+      "kind": "value",
+      "value": 0.017780128914906657,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0p1_B40_min": {
+      "kind": "value",
+      "value": 0.004797867538339329,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0p1_B40_max": {
+      "kind": "value",
+      "value": 0.005468755284952387,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0p1_B50_min": {
+      "kind": "value",
+      "value": 0.001686581287716482,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0p1_B50_max": {
+      "kind": "value",
+      "value": 0.0017830625352461826,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0p05_B20_min": {
+      "kind": "value",
+      "value": 0.011586697326270823,
+      "rtol": 1e-06
+    },
+    "r3_gap_eps0p05_B20_max": {
+      "kind": "value",
+      "value": 0.01336730717434298,
+      "rtol": 1e-06
+    },
+    "r4_t4_n_numeric": {
+      "kind": "exact",
+      "value": 36,
+      "structural": true,
+      "note": "printed numeric cells"
+    },
+    "r4_t4_n_within": {
+      "kind": "exact",
+      "value": 28,
+      "margin": 0.04010735067263482,
+      "min_margin": 0.001
+    },
+    "r4_t4_n_dagger_match": {
+      "kind": "exact",
+      "value": 0
+    },
+    "r4_t4_B7_psi0": {
+      "kind": "value",
+      "value": 3.8489588805773973,
+      "rtol": 1e-06
+    },
+    "r4_t4_B7_hu_t4": {
+      "kind": "value",
+      "value": -0.20822388452055307,
+      "rtol": 1e-06
+    },
+    "r4_t4_B7_hu_t3": {
+      "kind": "value",
+      "value": 1.7917761154794931,
+      "rtol": 1e-06
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "T_zstar": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_thetastar": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_Tstar": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_s_psi0": [
+      "march sensitivity sources F_B, F_psi misprinted",
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_S_psi0": [
+      "S* normalised by theta*, not T* (M2)",
+      "march sensitivity sources F_B, F_psi misprinted",
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_s_B0": [
+      "march sensitivity sources F_B, F_psi misprinted",
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_S_B0": [
+      "S* normalised by theta*, not T* (M2)",
+      "march sensitivity sources F_B, F_psi misprinted",
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_s_Ti": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_S_Ti": [
+      "S* normalised by theta*, not T* (M2)",
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_s_eps": [
+      "eps derivative at fixed B, psi (M4)",
+      "march sensitivity sources F_B, F_psi misprinted",
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_S_eps": [
+      "S* normalised by theta*, not T* (M2)",
+      "eps derivative at fixed B, psi (M4)",
+      "march sensitivity sources F_B, F_psi misprinted",
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_s_n": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_S_n": [
+      "S* normalised by theta*, not T* (M2)",
+      "h = exp(theta) at eps > 0"
+    ],
+    "v1_forward_gap": [
+      "eq. 4 as printed, cooling (1/psi0)(T - 1) (M1)",
+      "eps derivative at fixed B, psi (M4)",
+      "march sensitivity sources F_B, F_psi misprinted",
+      "h = exp(theta) at eps > 0"
+    ],
+    "v1_adjoint_gap": [
+      "eq. 4 as printed, cooling (1/psi0)(T - 1) (M1)",
+      "eps derivative at fixed B, psi (M4)",
+      "march sensitivity sources F_B, F_psi misprinted",
+      "h = exp(theta) at eps > 0"
+    ],
+    "v1_fd_order_B_min": [
+      "finite-difference steps 1.5 apart, labelled 2"
+    ],
+    "v1_fd_order_B_max": [
+      "finite-difference steps 1.5 apart, labelled 2"
+    ],
+    "v1_fd_floor_B": [
+      "march sensitivity sources F_B, F_psi misprinted"
+    ],
+    "v1_fd_order_psi_min": [
+      "finite-difference steps 1.5 apart, labelled 2"
+    ],
+    "v1_fd_order_psi_max": [
+      "finite-difference steps 1.5 apart, labelled 2"
+    ],
+    "v1_fd_floor_psi": [
+      "march sensitivity sources F_B, F_psi misprinted"
+    ],
+    "v4_companion_over_finest": [
+      "companion solve at psi 1e-6 high",
+      "tube inlet theta^i = 0.01, not 0"
+    ],
+    "T_psic_S_psi0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_psic_a_psi0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_psic_S_B0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_psic_a_B0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_psic_S_Ti": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_psic_a_Ti": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_psic_S_eps": [
+      "signed maximum for eps and n (reading M5)",
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_psic_a_eps": [
+      "signed maximum for eps and n (reading M5)",
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_psic_S_n": [
+      "signed maximum for eps and n (reading M5)",
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_psic_a_n": [
+      "signed maximum for eps and n (reading M5)",
+      "h = exp(theta) at eps > 0"
+    ],
+    "r5_dTstar_1pct_ode": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r4_spread_T": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r4_spread10_T": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_F4_psic_S_psi0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_F4_psic_a_psi0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_F4_psic_S_B0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_F4_psic_a_B0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_F4_psic_S_Ti": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_F4_psic_a_Ti": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_F4_psic_S_eps": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_F4_psic_a_eps": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_F4_psic_S_n": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_F4_psic_a_n": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "F4_psic_S_psi0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "F4_psic_a_psi0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "F4_psic_S_B0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "F4_psic_a_B0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r4_spread_F4": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_fig7_Bc_psi0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_fig7_Bc_B0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_fig7_Bc_Ti": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_fig7_Bc_eps": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_fig7_Bc_n": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "F4_Bc_psi0_at_0p616": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r4_e16_gap": [
+      "h = exp(theta) at eps > 0",
+      "Table 4 maximised over psi instead of B"
+    ],
+    "P82_alphac_thi0": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "P82_alphac_thip1": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "P82_alphac_thim1": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "P82_thetabar": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma"
+    ],
+    "P82_zbar": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "P82_thetax": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "P82_thetastar_a13_thi0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "P82_thetastar_a13_thip1": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "P82_thetastar_a13_thim1": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r3_p711_factor": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r3_p711_increase": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r3_p711_decrease": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "T_psic_AE": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "v2_ae_two_routes_gap": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15",
+      "inflexion in the temperature-time plane (E13)"
+    ],
+    "v2_eq35b_gap": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma"
+    ],
+    "AE_n2_eps0p05_B20": [
+      "inflexion in the temperature-time plane (E13)"
+    ],
+    "v2_quartic_n2_gap": [
+      "inflexion in the temperature-time plane (E13)"
+    ],
+    "AE_eps0p1_B40": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "AE_eps0p1_B50": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "AE_eps0_B20": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "AE_eps0_B1000": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r4_aelim_res_eps0_B100": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r4_aelim_res_eps0_B1000": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r4_aelim_res_eps0_B10000": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r4_aelim_slope_eps0": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r4_aelim_res_eps0p1_B100": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r4_aelim_res_eps0p1_B1000": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r4_aelim_res_eps0p1_B10000": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r4_aelim_slope_eps0p1": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r4_ext_spread_n0p5": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r4_ext_spread_n2": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r4_ext_spread_thip1": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r4_ext_spread_thim1": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "r1_n_round_S_0616": [
+      "h = exp(theta) at eps > 0",
+      "every printed number one unit up in its last digit"
+    ],
+    "r1_n_round_a_0617": [
+      "h = exp(theta) at eps > 0",
+      "every printed number one unit up in its last digit"
+    ],
+    "r1_n_round_fig7_200": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r1_hu_S_B0": [
+      "h = exp(theta) at eps > 0",
+      "every printed number one unit up in its last digit"
+    ],
+    "r1_hu_fig7_max": [
+      "h = exp(theta) at eps > 0",
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_hu_alphac_thi0": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15",
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_hu_alphac_thip1": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15",
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_hu_alphac_thim1": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15",
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_hu_f1b_alphac": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15",
+      "every printed number one unit up in its last digit"
+    ],
+    "P82_thetax_halfunits_455": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15",
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_hu_thetaplus": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r4_hu_airy": [
+      "every printed number one unit up in its last digit"
+    ],
+    "eq7_B1000": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_ae_n_within": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15",
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_ae_n_dagger_match": [
+      "double daggers read as numbers"
+    ],
+    "r3_ae_hu_t2_B20": [
+      "e^-1 for e^-2 in eq. 15",
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_ae_hu_t3_B40": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15",
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_ae_hu_t3_B50": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15",
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_gap_eps0_B10_min": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0_B10_max": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0_B20_min": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0_B20_max": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0_B30_min": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0_B30_max": [
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0p1_B20_min": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0p1_B20_max": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0p1_B30_min": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0p1_B30_max": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0p1_B40_min": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0p1_B40_max": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0p1_B50_min": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0p1_B50_max": [
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0p05_B20_min": [
+      "h = exp(theta) at eps > 0",
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r3_gap_eps0p05_B20_max": [
+      "h = exp(theta) at eps > 0",
+      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "e^-1 for e^-2 in eq. 15"
+    ],
+    "r4_t4_B7_psi0": [
+      "h = exp(theta) at eps > 0"
+    ],
+    "v4_order_theta_min": [
+      "grid ladder 1.5 apart, labelled 2"
+    ],
+    "v4_order_theta_max": [
+      "grid ladder 1.5 apart, labelled 2"
+    ],
+    "r5_theta_extrap_gap_over_err": [
+      "tube inlet theta^i = 0.01, not 0"
+    ],
+    "r5_theta_finest": [
+      "grid ladder 1.5 apart, labelled 2",
+      "tube inlet theta^i = 0.01, not 0"
+    ],
+    "r5_theta_extrap": [
+      "tube inlet theta^i = 0.01, not 0"
+    ],
+    "v4_order_s_psi0_min": [
+      "tube hot spot as the largest cell value",
+      "grid ladder 1.5 apart, labelled 2"
+    ],
+    "v4_order_s_psi0_max": [
+      "grid ladder 1.5 apart, labelled 2"
+    ],
+    "r5_s_psi0_finest": [
+      "tube hot spot as the largest cell value",
+      "grid ladder 1.5 apart, labelled 2",
+      "tube inlet theta^i = 0.01, not 0"
+    ],
+    "r5_s_psi0_extrap": [
+      "tube hot spot as the largest cell value",
+      "tube inlet theta^i = 0.01, not 0"
+    ],
+    "v4_order_psic_min": [
+      "tube hot spot as the largest cell value",
+      "grid ladder 1.5 apart, labelled 2"
+    ],
+    "v4_order_psic_max": [
+      "tube hot spot as the largest cell value"
+    ],
+    "r5_psic_extrap": [
+      "tube hot spot as the largest cell value",
+      "tube inlet theta^i = 0.01, not 0"
+    ],
+    "r5_psic_extrap_gap_over_err": [
+      "tube hot spot as the largest cell value",
+      "tube inlet theta^i = 0.01, not 0"
+    ],
+    "r5_dTstar_1pct_tube": [
+      "tube hot spot as the largest cell value",
+      "grid ladder 1.5 apart, labelled 2",
+      "tube inlet theta^i = 0.01, not 0"
+    ],
+    "r5_s_psi0_extrap_gap_over_err": [
+      "tube inlet theta^i = 0.01, not 0"
+    ],
+    "r2_t2_n_within": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_t2_n_within_Bge20": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_t3_n_within": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_t3_n_within_Bge20": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_n_miss_Ble10": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B3_B01_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B3_B01_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B3_B02_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B3_B02_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B4_B01_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B4_B01_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B4_B02_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B4_B02_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B7_psi02_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B7_psi02_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B10_psi02_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B10_psi02_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B4_psi01_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B4_psi01_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B4_eps1_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B4_eps1_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B4_n1_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B4_n1_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B4_Ti2_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B4_Ti2_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B7_B01_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B7_B01_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B7_Ti1_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B7_Ti1_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B7_B02_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B7_B02_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B10_B01_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B10_B01_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B10_B02_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B10_B02_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B30_B02_hu": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t3_B30_B02_deficit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r4_t4_n_within": [
+      "every printed number one unit up in its last digit",
+      "Table 4 dagger rows scanned to psi = 0.1 only"
+    ],
+    "r4_t4_n_dagger_match": [
+      "Table 4 dagger rows scanned to psi = 0.1 only"
+    ],
+    "r4_t4_B7_hu_t4": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r4_t4_B7_hu_t3": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_t2_B3_B01_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t2_B3_B02_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t2_B4_B01_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t2_B4_B02_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t2_B7_psi02_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t2_B10_psi02_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t3_B4_psi01_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t3_B4_eps1_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t3_B4_n1_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t3_B4_Ti2_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t3_B7_B01_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t3_B7_Ti1_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t3_B7_B02_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t3_B10_B01_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t3_B10_B02_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r2_miss_t3_B30_B02_band": [
+      "flat-peak band at 1e-2, not 1e-3"
+    ],
+    "r4_B_spread_1pct_eps0": [
+      "spread thresholds read as 2 % and 0.2 %"
+    ],
+    "r4_B_spread_01pct_eps0": [
+      "spread thresholds read as 2 % and 0.2 %"
+    ],
+    "r4_B_spread_1pct_eps0p05": [
+      "spread thresholds read as 2 % and 0.2 %"
+    ],
+    "r4_B_spread_01pct_eps0p05": [
+      "spread thresholds read as 2 % and 0.2 %"
+    ],
+    "r4_B_spread_1pct_eps0p1": [
+      "spread thresholds read as 2 % and 0.2 %"
+    ],
+    "r4_B_spread_01pct_eps0p1": [
+      "spread thresholds read as 2 % and 0.2 %"
+    ],
+    "r2_dagger_n_interior": [
+      "double-dagger rows scanned to psi = 100 only"
+    ],
+    "r2_dagger_t3_B4_B01": [
+      "double-dagger rows at order n = 1.05"
+    ],
+    "r2_dagger_t3_B4_psi02": [
+      "double-dagger rows at order n = 1.05"
+    ]
+  },
+  "rows": {
+    "defined": 23,
+    "recorded": 23
+  },
+  "rows_nan": {
+    "T_psic_S_eps": [
+      "signed maximum for eps and n (reading M5)"
+    ],
+    "T_psic_a_eps": [
+      "signed maximum for eps and n (reading M5)"
+    ],
+    "T_psic_S_n": [
+      "signed maximum for eps and n (reading M5)"
+    ],
+    "T_psic_a_n": [
+      "signed maximum for eps and n (reading M5)"
+    ]
+  },
+  "rows_by_failure": {
+    "signed maximum for eps and n (reading M5)": [
+      "T_psic_S_eps",
+      "T_psic_S_n",
+      "T_psic_a_eps",
+      "T_psic_a_n"
+    ]
+  }
+}
