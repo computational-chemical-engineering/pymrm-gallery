@@ -25,7 +25,7 @@ lambda_s/lambda_f = 40.4 <!-- claim: fig4_fit_lam --> (36.8 <!-- claim: fig4_fit
 over the 5 px origin uncertainty of the digitisation) with an rms residual of
 0.0028 <!-- claim: fig4_fit_rms -->. In that bed the largest two-phase solid minus one-phase
 temperature difference is -0.00997 <!-- claim: maxdiff_signed_t005 --> at tau = 0.05, a round time near the
-fitted 200 s curve (tau = 0.0535 <!-- claim: fig4_fit_tau200 -->), a displacement at half temperature of
+fitted 200 s curve (tau = 0.0535 <!-- claim: fig4_fit_tau200 -->); at half temperature that displaces the one-phase curve by
 0.28 <!-- claim: offset_over_line_width --> of the drawn line width; at the foot the paper's dashed line is
 visible beside the solid one.
 Eq. 17 with the paper's Nu correlations gives a delta inside Yagi's band only for Re 7.03 <!-- claim: Re_cross_eq18_delta07 -->

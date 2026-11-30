@@ -108,7 +108,8 @@ def show(frame, uuid, digits=None):
 # model has a single temperature and lumps every axial spreading mechanism into one
 # effective conductivity. Yagi, Kunii and Wakao measured that conductivity as
 # $\lambda_0 + \delta\,Re\,Pr\,\lambda_f$ with $0.7 < \delta < 0.8$ (the paper's
-# Eqs. 8 and 9). Vortmeyer and Schaefer derived the flow-dependent part instead from h:
+# Eqs. 8 and 9; the printed-numbers file ties the lower limit to lead shot and steel balls and the upper to
+# glass beads and limestone, so the two limits are material-specific). Vortmeyer and Schaefer derived the flow-dependent part instead from h:
 # heat that must pass between gas and solid spreads the thermal front as a
 # conductivity would. Their statements under test:
 
@@ -120,8 +121,8 @@ say("\n".join(f"- **{r.id}** (p. {r.journal_page}): \"{r.quote}\"" for r in ST_.
 # S0 and S2 rest on Fig. 4, S1 on Figs. 1 and 2. This page tests each at its own
 # strength: Fig. 4 by solving both models and measuring their difference, Figs. 1 and 2
 # by recomputing the two lines and locating where they meet. Not repeated here: the
-# Danckwerts conditions themselves (page `A2.1`) and dispersion from interphase exchange
-# in a tube (page `A2.3`).
+# Danckwerts conditions themselves (page `A2.1`) and dispersion from exchange across a tube
+# section (page `A2.3`, Taylor-Aris).
 
 # %% [markdown]
 # ## The published model
@@ -179,14 +180,15 @@ say("\n".join(f"- **{r.id}** (p. {r.journal_page}): \"{r.quote}\"" for r in ST_.
 # rates $n!\,[q^n]\,g$: speed 1, variance $2(1/Pe_0 + 1/St) = 2/Pe$, third cumulant
 # $6/St^2$, fourth $24/St^3$. The one-phase model has the same speed and variance rate
 # and no higher cumulants: Eq. 15 matches the first two cumulants exactly, and what Eq. 13
-# discards is the skewness, $\gamma = (6/St^2)\tau/(2\tau/Pe)^{3/2}$, which decays as
+# discards is, to leading order, the skewness, $\gamma = (6/St^2)\tau/(2\tau/Pe)^{3/2}$, which decays as
 # $\tau^{-1/2}$.
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
 # The printed numbers come from `vortmeyer-schaefer-1974-printed-numbers.csv` (each row
-# with its equation and page). Assumptions of this page:
+# with its equation and page). Not reproduced: the paper's Appendix (beds where the fluid
+# heat capacity matters, liquid beds) and its Eqs. 31 to 33 and 36 to 37. Assumptions of this page:
 #
 # - **A1** Pr = 0.71 for Fig. 4 (the value of the Figs. 1 and 2 legends; Fig. 4 prints no Pr).
 # - **A2** $\lambda_s/\lambda_f$ is not printed. The check values and the model results
@@ -244,7 +246,7 @@ CV = load_data("check_values.csv", page=PAGE).set_index("name")
 # ## PyMRM implementation
 #
 # Both models are linear, so each is assembled once (`model.py`) as one constant system
-# $M\,dx/d\tau = A x + b$ and every solve reuses one LU factorisation.
+# $M\,dx/d\tau = A x + b$ and each scheme factorises its matrix once.
 #
 # - **Layout.** The two-phase state is `(n, 2)`, fields $(\theta, u)$ last, placed with
 #   `BlockLayout.from_fields`; each field's operators are built on the `(n, 1)` shape. Gas
@@ -262,10 +264,10 @@ CV = load_data("check_values.csv", page=PAGE).set_index("name")
 #   (`construct_boundary_value_matrices`), and `{"outflow": True}` at the exit.
 # - **Convection scheme.** First-order upwind adds a numerical diffusion of order
 #   $\Delta\zeta/2$ to $1/Pe$, the very quantity under test (the break row "first-order
-#   upwind convection" shows what it does to every profile claim). The page uses linear
+#   upwind convection" shows what it does to the profile claims). The page uses linear
 #   second-order upwind, written as a `ConvFluxTVD` limiter (`model.linear_upwind`): its flux is affine in the cell values,
-#   which `model.py` checks, so the operator is a constant matrix. The profiles are smooth
-#   and monotone; the space orders of V3 confirm second order.
+#   which `model.py` checks, so the operator is a constant matrix. The profiles are smooth;
+#   the space orders of V3 are consistent with second order (they are printed there).
 # - **Time.** BDF2 with one implicit Euler start step, two step sizes and Richardson in
 #   time; then Richardson in space on 810, 2430 and 7290 cells (ratio 3, so $\zeta$ = 0.05
 #   and 0.15 are cell centres at every level). Boundary values and the exit temperature
@@ -530,8 +532,8 @@ show(pd.DataFrame(rows, columns=["tau", "theta2(0)", "phi1(0)", "zeta(theta2 = 0
                                  "at zeta"]), "d25r2", digits="5f")
 say(f"The largest difference between the two-phase solid and the one-phase temperature is "
     f"{PR['maxdiff_signed_t005']:.5f} at τ = 0.05 (ζ = {PR['maxdiff_zeta_t005']:.4f}, just "
-    f"behind the half-temperature point) and {PR['maxdiff_signed_t015']:.5f} at τ = 0.15: about "
-    f"{100 * abs(PR['maxdiff_signed_t005']):.0f} % of the temperature rise, shrinking as the skewness decays. It does not hinge on the unprinted "
+    f"behind the half-temperature point) and {PR['maxdiff_signed_t015']:.5f} at τ = 0.15: "
+    f"{100 * abs(PR['maxdiff_signed_t005']):.2f} % of the temperature rise at τ = 0.05 and {100 * abs(PR['maxdiff_signed_t015']):.2f} % at τ = 0.15. It does not hinge on the unprinted "
     f"conductivity: {SE['maxdiff_signed_t005_r20']:.5f} at λs/λf = {LAMS[0]:g} and "
     f"{SE['maxdiff_signed_t005_r60']:.5f} at {LAMS[1]:g}. The gas leads the solid at half temperature by "
     f"{PR['lead_gas_solid_half_t005']:.6f} at τ = 0.05, which is 1/St = {GR['inv_St_fig4']:.6f} to "
@@ -773,8 +775,8 @@ say(f"Exit-curve variance: {MO['exit_var_two_phase_r40']:.7f} for the two-phase 
     f"{MO['exit_var_one_phase_pymrm']:.7f} for the one-phase model (closed form "
     f"{MO['exit_var_one_phase_r40']:.7f}, agreement to below 1e-6 relative, here "
     f"{MO['exit_var_one_phase_vs_closed']:.0e}). The gap is {MO['exit_var_gap_r40']:.3e}, "
-    f"{100 * MO['exit_var_gap_rel']:.2f} % of the variance: the two sets of boundary conditions give "
-    f"exit variances {100 * MO['exit_var_gap_rel']:.2f} % apart, which the paper's Eqs. 27 to 30 do not show. "
+    f"{100 * MO['exit_var_gap_rel']:.2f} % of the variance: the two models, each with its own boundary conditions, give "
+    f"exit variances {100 * MO['exit_var_gap_rel']:.2f} % apart. "
     f"The mean is 1 for both to below 1e-9 (here {MO['exit_mean_dev']:.0e}).")
 
 # %% [markdown]
@@ -1037,35 +1039,35 @@ say(f"**How equivalent are the two models?** Eq. 15 is the exact variance closur
     f"the third grows at 6/St² = {GR['kappa3_rate']:.3e} per unit τ. It is not an identity: in the "
     f"paper's own Fig. 4 bed the largest two-phase minus one-phase temperature difference is "
     f"{PR['maxdiff_signed_t005']:.5f} at τ = 0.05 and {PR['maxdiff_signed_t015']:.5f} at τ = 0.15, "
-    f"about {100 * abs(PR['maxdiff_signed_t005']):.0f} % of the rise, against a grid error below 1e-5 (largest estimate "
-    f"{PR['space_err_max']:.0e}) and a check-value agreement inside each row's tolerance; it stays "
-    f"between {SE['maxdiff_signed_t005_r60']:.4f} and {SE['maxdiff_signed_t005_r20']:.4f} for "
-    f"λs/λf from {LAMS[1]:g} to {LAMS[0]:g}. At half temperature that difference displaces the one-phase "
+    f"{100 * abs(PR['maxdiff_signed_t005']):.2f} % of the rise at τ = 0.05 and {100 * abs(PR['maxdiff_signed_t015']):.2f} % at τ = 0.15, against a grid error below 1e-5 (largest estimate "
+    f"{PR['space_err_max']:.0e}) and a check-value agreement inside each row's tolerance; at τ = 0.05 it is "
+    f"{SE['maxdiff_signed_t005_r60']:.4f} at λs/λf = {LAMS[1]:g} and "
+    f"{SE['maxdiff_signed_t005_r20']:.4f} at {LAMS[0]:g}. At half temperature that difference displaces the one-phase "
     f"curve by {PR['half_offset_t005']:.5f} in ζ, {OFFSET_RATIO:.2f} of the drawn line's mean horizontal "
     f"width ({F4['fig4_line_width_zeta']:.4f}), too little to see there. At the foot, where the paper's "
     f"dashed one-phase line does emerge beside the solid line, the two-phase solid lies up to "
     f"{PR['foot_diff_t005']:.4f} above the one-phase curve; the dashed line is not digitised, so that part "
-    f"is not tested. S2 holds to about {100 * abs(PR['maxdiff_signed_t005']):.0f} % of the rise. Eq. 13 "
+    f"is not tested. S2 holds to {100 * abs(PR['maxdiff_signed_t005']):.2f} % of the rise at τ = 0.05 and {100 * abs(PR['maxdiff_signed_t015']):.2f} % at τ = 0.15. Eq. 13 "
     f"itself, which S0 says Fig. 4 shows well fulfilled, holds less closely: gas and solid second "
     f"derivatives differ by {100 * PR['eq13_rms_t005']:.0f} % (τ = 0.05) and "
     f"{100 * PR['eq13_rms_t015']:.0f} % (τ = 0.15) of the rms solid second derivative over "
-    f"{EQ13_LO:g} < ζ < {EQ13_HI:g}; the two models still agree to about 1 % because that residual enters "
-    f"the solid balance only at order 1/St². The one-phase temperature is the solid's: the gas runs up to "
-    f"{PR['gas_solid_max_t005']:.3f} above it at τ = 0.05. The two sets of boundary conditions give exit "
+    f"{EQ13_LO:g} < ζ < {EQ13_HI:g}; the two models still agree to {100 * abs(PR['maxdiff_signed_t005']):.2f} % (τ = 0.05) and {100 * abs(PR['maxdiff_signed_t015']):.2f} % (τ = 0.15) of the rise because that residual enters "
+    f"the solid balance only at order 1/St². The one-phase temperature stands for the solid's: the gas runs up to "
+    f"{PR['gas_solid_max_t005']:.3f} above the two-phase solid at τ = 0.05. The two models, each with its own boundary conditions, give exit "
     f"variances {100 * MO['exit_var_gap_rel']:.2f} % apart. For the paper's correlation check (S1), "
     f"Eq. 17 gives a δ inside Yagi's band only for Re {F12['Re_cross_eq18_delta07']:.1f} to "
     f"{F12['Re_cross_eq18_delta08']:.1f} in Fig. 1 and from {F12['Re_cross_eq19_delta07']:.1f} to "
     f"{P('fig2_Re_hi'):g} in Fig. 2; the paper prints no data and no scatter, so its \"within "
     f"experimental accuracy\" is not tested here. Over Fig. 1 Eq. 17 gives δ from "
     f"{F12['delta_eff_eq18_Re0p6']:.2f} to {F12['delta_eff_eq18_Re13']:.2f}, and the two figures are "
-    f"joined by a jump of {F12['Nu_jump_eq19_over_eq18_Re13']:.2f} in Nu at Re = {P('nu18_Re_hi'):g}.")
+    f"joined by a jump in Nu by a factor of {F12['Nu_jump_eq19_over_eq18_Re13']:.2f} at Re = {P('nu18_Re_hi'):g}.")
 print(f"notebook run time (here {time.time() - T_START:.0f} s)")
 
 # %% [markdown]
 # ## What pymrm adds
 #
 # The paper solved both models numerically but printed neither the method nor the
-# solid properties. pymrm reproduces its Fig. 4 with both models on one grid
+# solid properties. pymrm fits its Fig. 4 (three fitted parameters) with both models on one grid
 # (`construct_grad`, `construct_div`, `ConvFluxTVD` with a linear second-order upwind
 # limiter, `shapes_d` for the gas exit value in the solid's outlet condition,
 # `construct_boundary_value_matrices` for the solid face value in the gas inlet,
@@ -1078,14 +1080,14 @@ print(f"notebook run time (here {time.time() - T_START:.0f} s)")
 #
 # ## Reuse
 #
-# `model.TwoPhase` and `model.OnePhase` take the dimensionless groups, so any gas-solid bed
-# with negligible gas capacity fits: compute St, β0 and Pe0 from the bed (`bed_groups` uses
+# `model.TwoPhase` and `model.OnePhase` take the dimensionless groups, so any one-dimensional gas-solid bed
+# with negligible gas capacity and constant properties fits: compute St, β0 and Pe0 from the bed (`bed_groups` uses
 # the paper's correlations; pass `nu` or `lam0_over_lamf` for others). The one-phase model is
 # safe where the largest difference above is small against what the application needs;
-# it shrinks with St (V4) and with time, as the skewness decays; the one-phase temperature is the solid's, and the gas runs ahead of it (the gas-solid difference is quoted in the finding above). Before reusing the numbers:
+# it shrinks with St (V4) and, over the tested window (τ = 0.05 to 0.15), with time; the one-phase temperature stands for the solid's, and the gas runs ahead of the two-phase solid (the gas-solid difference is quoted in the finding above). Before reusing the numbers:
 # λs/λf = 40 is a fit to a digitised figure; Pr = 0.71 for Fig. 4 is an assumption; Figs. 1 and 2
 # compare correlations, not data. Related pages: `A2.1` (Danckwerts conditions), `A2.3`
-# (dispersion from interphase exchange, the same structure), `A2.6` (axial dispersion
+# (Taylor-Aris dispersion, a comparable exchange-driven closure), `A2.6` (axial dispersion
 # correlations), `A3.12` (stagnant bed conductivity), `D1.1` (fixed-bed model ladder) and `D2.1`
 # (runaway of a cooled fixed bed).
 

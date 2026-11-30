@@ -4317,11 +4317,12 @@ models:
       the two-phase gas-solid heat model. Eq. 15 is the exact variance closure of the
       two-phase model in an unbounded bed; in the paper's own Fig. 4 bed both models are solved on one pymrm grid,
       their largest solid temperature difference is -0.00997 <!-- claim: maxdiff_signed_t005 --> at
-      tau = 0.05, near the first curve of Fig. 4, 0.28 <!-- claim: offset_over_line_width -->
-      of the drawn line width at half temperature, and the unprinted solid
+      tau = 0.05, near the first curve of Fig. 4; at half temperature that difference displaces the
+      one-phase curve by 0.28 <!-- claim: offset_over_line_width -->
+      of the drawn line width, and the unprinted solid
       conductivity is recovered from the digitised figure.
     section: D
-    status: planned
+    status: published
     tier: T1
     priority: P2
     structures: [S4, S7]
