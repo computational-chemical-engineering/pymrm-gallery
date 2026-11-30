@@ -90,6 +90,12 @@
       "min_margin": 0.001,
       "note": "printed lambda0 (of 6) more than one half-unit from the root of eq. 35"
     },
+    "r2_l0_second_halfunits": {
+      "kind": "value",
+      "value": 1.0099777570989232,
+      "rtol": 1e-06,
+      "note": "second largest printed lambda0 deviation, in half-units"
+    },
     "r2_u0_cells_off_print": {
       "kind": "exact",
       "value": 6,
@@ -245,6 +251,13 @@
       "margin": 0.0014244367045288323,
       "min_margin": 0.001,
       "note": "nodes with gx >= 50 (of 40) where reading (a) exceeds 0.01"
+    },
+    "r3_a_nodes_round_fail": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.06467353855555506,
+      "min_margin": 0.001,
+      "note": "nodes with gx >= 50 (of 40) where reading (a) rounds to 0.02 or more, the failure at the one digit the paper prints"
     },
     "r3_b_nodes_fail": {
       "kind": "exact",
@@ -508,6 +521,9 @@
     "r2_l0_cells_off_print": [
       "B = l csch l, not squared (Table III)"
     ],
+    "r2_l0_second_halfunits": [
+      "B = l csch l, not squared (Table III)"
+    ],
     "r2_u0_cells_off_print": [
       "(2 pi)^(1/2) -> pi^(1/2) in eq. 33",
       "B = l csch l, not squared (Table III)"
@@ -658,6 +674,9 @@
       "eq. 25 prefactor 1 % high",
       "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37",
       "nu = 0 inside the exact route at nu = 0.01"
+    ],
+    "r3_a_nodes_round_fail": [
+      "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37"
     ],
     "r3_b_nodes_fail": [
       "(gx/3)^(1/2) for (gx/5)^(1/2) in eq. 37"
