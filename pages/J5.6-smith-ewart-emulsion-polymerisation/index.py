@@ -222,7 +222,7 @@ LADDER = (1600, 3200, 6400, 12800, 25600)
 T_END = {"upper": 1.40, "lower": 1.71}     # scaled march horizons, past each t_1
 
 
-M_ASYM, ALPHA_ASYM = 0.3, 1e10      # the large-alpha asymptote of the slope is checked here
+M_ASYM, ALPHA_ASYM = 0.3, 1e6       # the large-alpha asymptote of the slope is checked here
 
 
 @dataclass(frozen=True)
@@ -455,7 +455,7 @@ def part_p1(cfg, M):
         M["r1_scan_n_min_at_or_above_half"] = int(sum(h for h, mm in zip(has, grid) if mm >= 0.5))
         M["_scan"] = (grid, has)
         # the slope at m = 0.3 (between the plateau threshold and 1/2) and the large-alpha
-        # asymptote s = 1/2 + (2m - 1)/(4a), a = sqrt(8 alpha), checked at alpha = 1e10
+        # asymptote s = 1/2 + (2m - 1)/(4a), a = sqrt(8 alpha), checked at alpha = 1e6
         M["r1_m03_min_slope"] = smin(M_ASYM / law.term)[1]
         dev = float(slope_closed(ALPHA_ASYM, M_ASYM, law)) - 0.5
         M["r1_asym_dev"] = dev
@@ -800,7 +800,7 @@ say("**Exponents.** Dimensional analysis alone ($N$ per cm$^3$, $\\rho$ per cm$^
 say("The Laplace transform of (28) gives (29) directly. $E_{5/3}(y)$ changes sign once on "
     "[-3, 0], at $y_1$ = <<y:.6f>> (<<hy:.2f>> half-units from the printed -2.13). The five printed "
     "terms of (29) alone put the root at <<y4:.6f>> (<<hy4:.2f>> half-units): \"By using a method of "
-    "successive approximation\" (p. 598) the authors must have used more: the sum to $n$ = <<k29:d>> is "
+    "successive approximation\" (p. 598): the five-term root rounds to <<y4:.2f>> but, cut as the constants of eq. 30 and $t_1$ are, it is the printed -2.13, so the digits do not show how many terms the method used; the sum to $n$ = <<k29:d>> is "
     "the shortest from which every longer sum rounds to -2.13. The $t_1$ constant "
     "$(-y_1/4.366)^{3/5}$ is <<t:.6f>> (<<ht:.2f>> half-units from the printed 0.650; from the printed "
     "2.13 and 4.36, <<tp:.6f>>, <<htp:.2f>> half-units): truncated again, 0.651 by rounding either way. "
@@ -930,7 +930,7 @@ BOUNDS = {"v1_T_gap": (None, 1e-12, "identity", "recursion against closed form (
           "r4_ml_last_term": (None, 1e-16, "tolerance", "series stopped below 1e-17 relative"),
           "v3_upper_N_conservation": (None, 1e-12, "identity", STRUCTURAL["v3_upper_N_conservation"]),
           "v3_finest_over_roundoff": (100.0, None, "chosen", "plan: finest difference 100 times round-off"),
-          "r1_asym_gap": (None, 1e-3, "chosen", "asymptote of the slope: O(1/a) remainder and round-off at a = 3e5")}
+          "r1_asym_gap": (None, 1e-3, "chosen", "asymptote of the slope: O(1/a) remainder and round-off at a = 2828")}
 for k in ORDER_KEYS:
     BOUNDS[f"v3_{k}_order_min"] = (0.9, 1.1, "theory", "first-order upwind and implicit Euler: 1")
     BOUNDS[f"v3_{k}_order_max"] = (0.9, 1.1, "theory", "first-order upwind and implicit Euler: 1")
@@ -1103,7 +1103,7 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 #   desorption group (desorption proportional to $n$, no re-entry unless added as in A3);
 #   `model.recursion` handles other laws, at the cost of a truncation level.
 # - The Case 2 premise is a statement about $\beta$ and $m$, not about the system: check
-#   $\beta \gtrsim 10$ and $m \ll 1/2$ before using $\bar n = 1/2$ or the $N$ law.
+#   $\beta$ above the 10 % value of R1 and $m \ll \alpha = 1/\beta$ (both sides of eq. 10) before using $\bar n = 1/2$ or the $N$ law; $m \ll 1/2$ alone is not enough.
 # - `model.stage_closed(Stage(q=...))` gives the bounds for another area law; `StageIPBE`
 #   takes another nucleation rule in `inflow`, which is where a real micelle model goes.
 # - Related pages: `J5.3` (bulk free-radical kinetics), `J5.1` (moments), `J5.2`

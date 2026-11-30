@@ -18,17 +18,17 @@ physical values; the page works in the paper's dimensionless groups.
   1.1309 <!-- claim: r3_hu_c_y --> half-units from the printed `4.36` and that of t_1
   1.6244 <!-- claim: r4_hu_t1_const --> from the printed `0.650`: both equal the exact value cut, not rounded.
   The root y_1 = -2.1337 <!-- claim: r4_y1 --> holds as printed, but the five printed terms of eq. 29
-  give a root of -2.1354 <!-- claim: r4_y1_n4 -->, 1.0851 <!-- claim: r4_hu_y1_n4 --> half-units off.
+  give a root of -2.1354 <!-- claim: r4_y1_n4 -->, 1.0851 <!-- claim: r4_hu_y1_n4 --> half-units off by rounding; cut, it is the printed value.
 - The exponents `2/5` and `3/5` follow from the area law alone (a sphere growing at constant volume
   rate, `a ~ (t - tau)^(2/3)`); dimensional analysis leaves one exponent free and the capture rule
   sets only k. The area bound ends Stage I 1.2332 <!-- claim: r4_ratio_t1 --> times later with
   0.70187 <!-- claim: r4_ratio_k --> times the particles.
 - A population balance in particle volume, which does not use the paper's integral equation,
   reproduces both bounds: the extrapolated stage end is 1.3587 <!-- claim: r5_upper_t1_ext -->
-  (upper, error estimate 0.000052 <!-- claim: r5_upper_t1_err_est -->) and
-  1.6755 <!-- claim: r5_lower_t1_ext --> (lower, error estimate 0.000030 <!-- claim: r5_lower_t1_err_est -->)
+  (upper) and
+  1.6755 <!-- claim: r5_lower_t1_ext --> (lower)
   in units of t*, against the closed forms 1.3587 <!-- claim: r3_ts1_upper --> and
-  1.6755 <!-- claim: r4_ts1_lower -->; the gaps are far inside those error estimates.
+  1.6755 <!-- claim: r4_ts1_lower -->; the finest grid alone is off by its error estimates 0.000052 <!-- claim: r5_upper_t1_err_est --> and 0.000030 <!-- claim: r5_lower_t1_err_est -->.
 - The paper reads `beta > 1` from eq. 10 (p. 595) and expects nbar near one half "if beta is
   sufficiently large". The exact solution of eq. 1 at `m = 0` puts that at beta of
   9.6723 <!-- claim: r1_beta_10pct_m0 --> for `10 %` and 99.667 <!-- claim: r1_beta_1pct_m0 --> for
@@ -42,11 +42,11 @@ physical values; the page works in the paper's dimensionless groups.
   already gone above it (at `m = 0.3` the smallest slope is 0.45584 <!-- claim: r1_m03_min_slope -->).
   Any dip below `1/2` is gone from `m = 1/2` on: the closed form at `m = 1/2` has none, and none of
   the 8 <!-- claim: r1_scan_n_at_or_above_half --> scanned m at or above `1/2` (of
-  25 <!-- claim: r1_scan_n_m --> up to `10`) has a minimum (minima found: 0 <!-- claim: r1_scan_n_min_at_or_above_half -->);
+  25 <!-- claim: r1_scan_n_m --> up to `10`) has a slope minimum below `1/2` (minima found: 0 <!-- claim: r1_scan_n_min_at_or_above_half -->);
   there the slope falls from `1` to `1/2`, the paper's "transition from case 1 to case 3 without ever
   realizing case 2" (p. 596). The boundary sits at `m = 1/2` because the large-alpha slope is
-  `s = 1/2 + (2m - 1)/(4a) + O(a^-2)` with `a = sqrt(8 alpha)`; at `m = 0.3` and `alpha = 1e10` the
-  page finds s - 1/2 = -3.5363e-7 <!-- claim: r1_asym_dev -->, within 0.00022 <!-- claim: r1_asym_gap -->
+  `s = 1/2 + (2m - 1)/(4a) + O(a^-2)` with `a = sqrt(8 alpha)`; at `m = 0.3` and `alpha = 1e6` the
+  page finds s - 1/2 = -3.5368e-5 <!-- claim: r1_asym_dev -->, within 0.00035 <!-- claim: r1_asym_gap -->
   (relative) of the asymptote.
 
 ## Things to know before reusing this
