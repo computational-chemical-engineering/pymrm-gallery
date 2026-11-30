@@ -4284,6 +4284,31 @@ models:
     page: pages/D2.2-van-welsenaere-froment-runaway/
     related: [D2.1, D2.3, C2.10, C2.1, B1.1]
 
+  - id: D2.3
+    slug: morbidelli-varma-generalised-sensitivity
+    title: "Morbidelli and Varma (1982, 1988): generalised parametric sensitivity and runaway"
+    description: >
+      Whether the runaway boundary of a cooled tube, defined by the largest
+      hot-spot sensitivity, depends on which input is perturbed, how the computed
+      spread varies with the heat-of-reaction parameter, and how the recomputed
+      critical values compare with the printed tables.
+    section: D
+    status: published
+    tier: T1
+    priority: P2
+    structures: [S2]
+    phases: [gas-solid]
+    reference:
+      authors: ["Morbidelli, M.", "Varma, A."]
+      year: 1988
+      container: "Chemical Engineering Science 43(1) 91-102"
+      doi: 10.1016/0009-2509(88)87129-X
+    predicts: [Parametric sensitivity criterion]
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, continuation]
+    data: {tier: 6, method: table, status: complete}
+    page: pages/D2.3-morbidelli-varma-generalised-sensitivity/
+    related: [D2.1, D2.2, D2.4, C2.10]
+
   - id: D3.1
     slug: xu-froment-reformer-tube
     title: "Steam methane reformer tube"
