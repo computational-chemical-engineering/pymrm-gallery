@@ -4313,13 +4313,11 @@ models:
     slug: mehta-sams-luss-wrong-way
     title: "Mehta, Sams and Luss (1981): wrong-way behaviour of a packed bed"
     description: >
-      The wrong-way temperature excursion of an adiabatic packed bed after a step down of
-      the feed temperature: whether the paper's prediction of the peak without the
-      transient (eq 59 at the exit of a finite bed, eq 34 in the long-bed limit) is the
-      peak of the full transient model, independent of v_c, and how far eq 34 sits above
-      the finite-bed peak over the feed temperatures of Figs 4 and 5.
+      The wrong-way temperature excursion of an adiabatic packed bed after a feed-temperature
+      step down, checking the finite-bed exit peak against corrected eq 59, its independence
+      of v_c, and the gap to the long-bed limit eq 34 over the R4 feed-temperature sweep.
     section: D
-    status: planned
+    status: published
     page: pages/D2.6-mehta-sams-luss-wrong-way/
     tier: T1
     priority: P2

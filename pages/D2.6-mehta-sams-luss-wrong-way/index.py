@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Mehta, Sams and Luss (1981): wrong-way behaviour of a packed bed"
-# description: "Whether the paper's prediction of the wrong-way temperature peak without the transient (eq 59 at the exit of a finite bed, eq 34 in the long-bed limit) is the peak of the full transient model, independent of v_c, and how far the simple expression eq 34 sits above the finite-bed peak."
+# description: "Whether corrected eq 59 predicts the finite-bed exit peak of the full transient model, whether the peak is independent of v_c, and how far the long-bed limit eq 34 sits above the finite-bed peak."
 # categories: [sec:D, struct:S4, tier:T1, data:tier0, phase:gas-solid]
 # date: 2026-11-30
 # ---
@@ -23,17 +23,17 @@
 # **Catalog ID:** `D2.6` · **Structures:** `S4` (transient convection and reaction,
 # hyperbolic) · **Tier:** T1
 #
-# When the feed temperature of an adiabatic packed bed is stepped down, the exit
-# temperature first rises: the cold front moves at the thermal speed, the reactant at a
-# speed $v_c$ times faster, so cold feed carrying unburnt reactant reaches the hot bed
-# ahead of the front. Mehta, Sams and Luss wrote the pseudo-homogeneous plug-flow model
+# When the feed temperature of an adiabatic packed bed with a first-order exothermic
+# reaction is stepped down, the exit temperature first rises: the cold front moves at the
+# thermal speed, the reactant at a speed $v_c$ times faster, so cold feed carrying unburnt
+# reactant reaches the hot bed ahead of the front. Mehta, Sams and Luss wrote the pseudo-homogeneous plug-flow model
 # on its characteristics and derived the peak from steady states alone: "A simple
 # expression is derived for predicing [sic] the maximum transient temperature rise"
 # (abstract, p. 234). This page solves the full transient model with pymrm and asks
-# whether the paper's no-transient prediction (eq 59 at the exit of a finite bed, eq 34 in
-# the long-bed limit) is the peak of the transient, whether it is independent of $v_c$ as
-# p. 244 states, how far eq 34 sits above the finite-bed peak over the paper's range of
-# feed temperatures, and why a fixed-grid model does not see the peak.
+# whether corrected eq 59 predicts the finite-bed exit peak, whether the peak is
+# independent of $v_c$ as stated on p. 244, how far eq 34 sits above the finite-bed peak
+# over the R4 sweep, and how much of the excursion the tested fixed-grid upwind scheme
+# captures.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -104,9 +104,9 @@ def say(text, **v):
 #
 # A packed bed with an exothermic reaction runs at a steady state in which the gas
 # heats up along the bed as the reactant burns. Lower the feed temperature in a step
-# and the bed is expected to cool. It does, eventually, but first the exit temperature
-# rises, sometimes far above anything seen at steady state: the wrong-way behaviour
-# reported in experiments and simulations before this paper (pp. 234, 235). The mechanism is
+# and the bed is expected to cool. It cools eventually, but in the first-order adiabatic
+# case the exit temperature first rises above its initial steady-state value, an instance
+# of wrong-way behaviour, observed by many investigators before this paper (p. 234). The mechanism is
 # the difference in propagation speeds. The solid carries most of the heat capacity, so
 # a temperature change travels at the thermal speed; the reactant travels with the gas,
 # $v_c$ times faster ($v_c \gg 1$ for gas-solid beds, p. 237). Cold feed that has
@@ -128,8 +128,9 @@ def say(text, **v):
 # runaway criteria), `D2.3` (generalised parametric sensitivity and runaway) and `I1.2` (a
 # two-phase monolith, where interphase transfer smooths the front). Here the model is pseudo-homogeneous, the front is a jump, and the peak
 # sits on it. Not covered: intraparticle diffusion ($\phi_0 > 0$; the paper does not
-# state its effectiveness factor for intermediate $\phi_0$, so Figs 11, 13 dashed and
-# 14 cannot be reproduced), cooled first-order transients (not in the paper),
+# state its effectiveness factor for intermediate $\phi_0$, so reproducing Figs 11, 13
+# dashed and 14 would require assuming one), cooled first-order transients (not analysed
+# in the paper),
 # steady-state multiplicity (outside this model, p. 244) and part 2 of the series.
 
 # %% [markdown]
@@ -137,14 +138,17 @@ def say(text, **v):
 #
 # In the paper's groups (eq 1, p. 235): $x = C_A/C_{A0}$, $y = T/T_0$,
 # $f(y) = k(T)/k(T_0) = \exp[\gamma(1 - 1/y)]$, $\gamma = E/RT_0$,
-# $\beta = (-\Delta H)C_{A0}/(\rho_f c_f T_0)$, $z$ the length scaled by $u/k(T_0)$ and $t$
+# $\beta = (-\Delta H)C_{A0}/(\rho_f c_f T_0)$, $z$ the length scaled by $u/[k(T_0)C_{A0}^{n-1}]$ and $t$
 # **thermal** time: the time scale holds the bed's whole heat capacity, so the temperature
 # characteristic has unit slope (eqs 25 to 27) and "After one thermal residence time
 # ($t = z_r$) the peak exits the reactor" (p. 240). One fluid residence time is $z_r/v_c$.
 #
-# $$\frac{1}{v_c}\frac{\partial x}{\partial t} + \frac{\partial x}{\partial z} = -x^n f(y),
-# \qquad \frac{\partial y}{\partial t} + \frac{\partial y}{\partial z} = \beta x^n f(y) + U(y_w - y)
+# $$\frac{1}{v_c}\frac{\partial x}{\partial t} + \frac{\partial x}{\partial z} = -x^n H(x) f(y),
+# \qquad \frac{\partial y}{\partial t} + \frac{\partial y}{\partial z} = \beta x^n H(x) f(y) + U(y_w - y)
 # \qquad\text{(eqs 2, 3)}$$
+#
+# where $H(x)$ is the unit step (it matters only for $n = 0$ after depletion; the page's
+# transient model is first order, $x > 0$).
 #
 # with $x(0,t) = 1$, $y(0,t) = \theta$ for $t \ge 0$ and the steady state with feed
 # temperature 1 as initial state (eqs 4a to 4d). The steady states (eqs 5, 6) are $x_i, y_i$
@@ -160,14 +164,13 @@ def say(text, **v):
 # | 39, 40, 41 | $dy_p/d\theta$ along $\theta$ | integrated as cross-checks of 35 and 34 |
 # | 45, 46 | $G(y) = \mathrm{Ei}(\gamma/y) - e^{\gamma/(1+\beta)}\mathrm{Ei}[\gamma(1/y - 1/(1+\beta))]$; $G(y(T)) = \zeta e^\gamma + G(y_-(\tau))$ | 46 corrected: printed with minus signs on both $E_1$ terms (M3) |
 # | 48 | $x(T) = x_n(\tau)\,[y(T) - 1 - \beta]/[y_-(\tau) - 1 - \beta]$ | |
-# | 59 | $J(y_-) - J(1) = J(y_n(z)) - J(\theta)$ | corrected: printed with $\theta e^{\gamma/\theta}$ not divided by $\gamma$, as printed its only root lies below $\\theta$ (M2) |
+# | 59 | $J(y_-) - J(1) = J(y_n(z)) - J(\theta)$ | corrected: printed with $\theta e^{\gamma/\theta}$ not divided by $\gamma$, at T the printed equation's sole positive root lies below $\\theta$ (M2) |
 #
 # Here $(\zeta, \tau)$ are the characteristic coordinates of eq 25 ($z = \zeta + \tau$,
 # $t = \zeta/v_c + \tau$), OE is the cold front $t = z$, and $y_-(z)$ is the temperature
 # just ahead of it, which is the exit peak when $z = z_r$ (first order, adiabatic). The
 # paper also cites eq 13a for the first-order case on p. 242 where 13b is meant, and dates
-# Hansen and Jorgensen 1977 on p. 234 where the body and the reference list say 1974;
-# neither changes a number.
+# Hansen and Jorgensen 1977 on p. 234 where the body and the reference list say 1974.
 #
 # | symbol | code |
 # |---|---|
@@ -178,19 +181,18 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Every parameter is a printed entry of the paper, read as a string from the data file
-# below. The test condition T of Figs 9, 10 and 13: $\gamma = 12$, $\beta = 0.15$,
+# The parameters taken from the paper are read as strings from the data file below. The test condition T of Figs 9, 10 and 13: $\gamma = 12$, $\beta = 0.15$,
 # $\theta = 0.98$, $v_c = 500$, $z_r = 2$, first order, adiabatic, $\phi_0 = 0$.
 #
 # - **A1 Time.** $t$ is thermal time, from the paper's definition (eq 1), its unit
 #   slope of the temperature characteristic (eq 26) and Fig. 13, whose exit temperature
-#   drops at the time equal to the printed exit position. Read as fluid residence time
-#   ($t' = v_c t$) the front would leave after one fluid residence time $z_r/v_c$; a break
-#   row below takes that reading.
+#   drops at the right end of the time axis, labelled 2.0 like the exit position ($z$ = 2.0). A break row below treats the
+#   plotted times as fluid-time numbers and divides them by $v_c$, placing the plotted
+#   front exit at $z_r/v_c$ in thermal units.
 # - **A2 Bed length** of Figs 7, 8 and 10 is not printed (an axis tick $Z_r$ only). The
-#   page uses $z_r = 2$ of Fig. 13 for every first-order result.
+#   page uses $z_r = 2$ from Fig. 13 for the baseline first-order case and varies $z_r$ in R4.
 # - **A3 The paper's $\theta^*$** (p. 239, "a certain critical value") is not defined.
-#   The page marks the feed temperature at which $y_p = 10$, a gridline of the log axis
+#   The page marks the feed temperature at which $y_p = 10$, a labelled tick of the log axis
 #   of Figs 4 and 5, as its own marker.
 # - **A4 Physics range.** The paper calls high peaks "unrealistically high values"
 #   (p. 239). The page runs the transient model only where $y \le 2.5$ and shades
@@ -296,9 +298,7 @@ say("Printed parameters (strings): Fig. 7 $\\gamma$ = <<g>>, $\\beta$ = <<b>>, $
 # completion lengths labelled in Figs 7 and 8 ($z_{ci}$, $z_{cn}$), kept as the printed
 # strings and read from 300 ppi page images (the text layer garbles formulas). The paper
 # prints no table and no experiment; its numbers are dimensionless model results.
-# Nothing is digitised from a curve: at the printed scale the line width of Fig. 13 is
-# comparable to the difference between eq 59 and eq 34 (R3), so its peak cannot decide
-# between them. No dataset is borrowed from another page. A
+# Nothing is digitised from a curve. No dataset is borrowed from another page. A
 # second file, `check_values.csv`, holds values of the page's functions at the test
 # conditions computed by a separate route; it is not data about the world.
 #
@@ -317,8 +317,8 @@ say("Printed parameters (strings): Fig. 7 $\\gamma$ = <<g>>, $\\beta$ = <<b>>, $
 #
 # **A general solver on the characteristic grid** (`characteristics.box_scheme`): the
 # trapezoidal rule along both families of characteristics, second order, with the
-# initial state on OBC and the front ODEs (eqs 50 to 53) on OE. It uses none of the
-# closed forms, so it checks each of them.
+# initial state on OBC and the front ODEs (eqs 50 to 53) on OE. It uses no
+# closed forms and checks the first-order characteristic solution at the points in V2.
 #
 # **The transient model in the front frame** (`model.FrontFrame`, pymrm). In
 # $s = z - t$ the temperature has no transport and the concentration moves at $v_c - 1$:
@@ -336,7 +336,7 @@ say("Printed parameters (strings): Fig. 7 $\\gamma$ = <<g>>, $\\beta$ = <<b>>, $
 # $d = 1$ as a coefficient, so the operator is assembled once), `construct_div` gives the
 # divergence ($\nu = 0$), `NumJac` the Jacobian of the pointwise source, and each implicit
 # Euler step is one `pymrm.newton` solve whose `success` is checked. The exit at lab time
-# $t$ is at $s = z_r - t$, read by linear interpolation between cell centres. The part
+# $t$ is at $s = z_r - t$, read by linear interpolation between cell centres and by the nearest cell value beyond them. The part
 # $s > z_r - t$ is the bed continued past its exit, which nothing upstream sees.
 #
 # **The same physics in the lab frame** (`model.LabFrame`): upwind for $x$ and $y$ on a
@@ -346,9 +346,9 @@ say("Printed parameters (strings): Fig. 7 $\\gamma$ = <<g>>, $\\beta$ = <<b>>, $
 #
 # ### Check values
 #
-# Before any claim, the page's functions are checked against values computed by a
-# second route (numpy and scipy, written apart from this page) at T, at Fig. 8 and on
-# the sweeps.
+# Before any claim is registered, selected steady-state and characteristic values are
+# checked against values computed by a second route (numpy and scipy, written apart from
+# this page) at T, at Fig. 8 and on the sweeps.
 
 # %%
 STEADY = {}
@@ -416,8 +416,8 @@ def ladder(vals, ns):
 # %% [markdown]
 # ### The study
 #
-# `study(cfg, parts)` computes every number the page reports; the break table reruns it
-# with one defect at a time, and only the parts the defect reaches. Model runs are cached
+# `study(cfg, parts)` computes the numerical results used for the claims; the break table
+# reruns it with one defect at a time, for the parts that defect reaches. Model runs are cached
 # by every argument they depend on, so a defect that enters only the closed forms or a
 # read reuses the runs.
 
@@ -785,9 +785,9 @@ say("The completion lengths of the zeroth-order beds are $z_{ci}$ = <<a:.6f>> an
     "<<b:.6f>> for Fig. 7 (adiabatic, eq 13a; printed <<pa>>, <<pb>>: <<ha:+.3f>> and <<hb:+.3f>> "
     "half-units) and <<c:.6f>>, <<d:.6f>> for Fig. 8 (cooled, eqs 10 and 17; printed <<pc>>, <<pd>>: "
     "<<hc:+.3f>> and <<hd:+.3f>> half-units). <<n:d>> of <<nt:d>> printed lengths are what the exact "
-    "values round to, so the paper's length and time scales are the ones read here. The "
-    "limiting peaks are $y_p$ = <<p34:.6f>> (eq 34, Fig. 7) and <<p35:.6f>> (eq 35, Fig. 8); "
-    "the spikes of Figs 7 and 8 reach about these heights by eye, which is orientation only.",
+    "values round to, consistent with the paper's length scale and its labels $t = z_{ci}$ and "
+    "$t = z_{cn}$. The limiting peaks are $y_p$ = <<p34:.6f>> (eq 34, Fig. 7) and <<p35:.6f>> "
+    "(eq 35, Fig. 8).",
     a=M["r1_zci_fig7"], b=M["r1_zcn_fig7"], c=M["r1_zci_fig8"], d=M["r1_zcn_fig8"],
     pa=printed(PR, "zci_fig7"), pb=printed(PR, "zcn_fig7"), pc=printed(PR, "zci_fig8"),
     pd=printed(PR, "zcn_fig8"), ha=M["r1_hu_zci_fig7"], hb=M["r1_hu_zcn_fig7"],
@@ -854,13 +854,13 @@ say("The paper states that for sufficiently small $\\theta$ the limiting peak \"
     "($\\beta$ = 0.2) and <<b:.5f>> ($\\beta$ = 0.3), where both peaks are already near $y$ = "
     "<<ya:.0f>> and <<yb:.0f>>, far outside the model's physics. For $\\beta$ = 0.15 the cooled "
     "peak stays below the adiabatic one down to $\\theta$ = 0.94 (log ratio <<c:.3f>> there). The "
-    "statement holds on the figure's range for two of its three pairs, and only where neither "
-    "number means anything physically.",
+    "statement is borne out for two of the three pairs in the scanned interval, with both "
+    "crossings at peaks in the paper's unrealistically high range.",
     n=M["r2_n_cross"], a=M["r2_cross_g12_b2"], b=M["r2_cross_g12_b3"],
     ya=M["r2_cross_yp_g12_b2"], yb=M["r2_cross_yp_g12_b3"], c=M["r2_nocross_logratio_g12_b15"])
 
 # %% [markdown]
-# ### R3: the printed transient (Figs 9, 10, 13) by the full model
+# ### R3: the exit history and temperature profiles (Figs 13 and 10) by the full model
 #
 # The pymrm model at $N$ = 1600 cells and $\Delta t = 2 \times 10^{-3}$: the exit history (Fig. 13)
 # and the profiles at the times of Fig. 10, with the characteristic solution (eqs 13b,
@@ -921,7 +921,7 @@ claims.bound("r3_zcr_model_in_err", M["r3_zcr_model_in_err"], max=1.0, basis="ch
              note="z_cr from the model's front history within 1 error estimate of the closed form")
 inc = M["_eq43_inc"]
 n_rise = claims.count("r3_eq43_rising_steps", inc, 0.0, min_margin=1e-12, relative=False,
-                      note="steps between OBC and OE on which the exit temperature rises (eq 43)")
+                      note="sampled exit increments after OBC through front arrival on which the temperature rises (eq 43)")
 claims.exact("r3_eq43_n_steps", len(inc), structural=True,
              note="steps of dt = DT_H between z_r/v_c and z_r: set by the step, no defect moves it")
 for t in TOBS:
@@ -936,7 +936,7 @@ claims.bound("v3_dt_order_max", M["v3_dt_order_max"], min=0.7, max=1.3, basis="t
 claims.bound("v3_companion_over_diff", M["v3_companion_over_diff"], max=1e-2, basis="tolerance",
              note="newton tol 1e-12 and a second permc_spec against the finest h difference")
 say("**The peak.** The model's exit peak is $y_-(z_r)$ on its front, integrated from the paper's "
-    "front ODEs (eqs 50 to 53), of which eq 59 is the closed form. It converges in $\\Delta t$ with "
+    "front ODEs (eqs 50 to 53); corrected eq 59 gives $y_-(z_r)$ once $y_n(z_r)$ is known. It converges in $\\Delta t$ with "
     "orders <<o1:.4f>> to <<o2:.4f>> and extrapolates to <<pe:.8f>>; eq 59 (corrected) gives "
     "<<p59:.8f>>, a distance of <<r:.4f>> error estimates (the error at $\\Delta t = 10^{-3}$ is "
     "<<e3:.2e>>). This checks the closed form and its correction, not a second route to the peak; "
@@ -952,14 +952,15 @@ say("**The peak.** The model's exit peak is $y_-(z_r)$ on its front, integrated 
     e34=M["r3_eq34_in_err"],
     p34=M["r3_yp_eq34"], g=M["r3_gap"], gf=M["r3_gap_frac"], ex=M["r3_excursion"],
     yi=M["r3_yi_exit"], j=M["r3_jump"], js=M["r3_jump_over_step"], yn=M["r3_yn_exit"])
-say("**The exit history.** On the <<n:d>> steps between OBC ($t = z_r/v_c$) and the front "
-    "($t = z_r$) the model's exit temperature rises on <<nr:d>> (eq 43). "
+say("**The exit history.** Among the <<n:d>> increments between sampled exit values after OBC "
+    "($t = z_r/v_c$) through the front arrival ($t = z_r$), the model's exit temperature rises "
+    "on <<nr:d>> (eq 43). "
     "Extrapolated on both axes (orders in $h$ <<h1:.3f>> to <<h2:.3f>>, in $\\Delta t$ <<d1:.3f>> to "
     "<<d2:.3f>>), the exit values at $t$ = 1.6, 1.9, 1.98 are <<a:.6f>>, <<b:.6f>>, <<c:.6f>> "
     "against <<ac:.6f>>, <<bc:.6f>>, <<cc:.6f>> from the characteristics, at most <<w:.2f>> error "
-    "estimates apart (largest estimate <<ee:.1e>>). The round-off companion (newton tol "
-    "$10^{-12}$ and a second ordering) moves them by less than 1 % of the finest difference "
-    "(here <<cp:.1e>>). The "
+    "estimates apart (largest estimate <<ee:.1e>>). Separate runs at $N$ = 800 with Newton tolerance "
+    "$10^{-12}$ or a second ordering change the exit samples by less than 1 % of the smallest "
+    "finest-grid difference (here <<cp:.1e>>). The "
     "critical length where the front first exceeds $1 + \\beta$ is $z_{cr}$ = <<zc:.6f>> "
     "(closed form), and <<zm:.6f>> from the model's front history (<<zr:.2f>> error estimates).",
     n=len(inc), nr=n_rise, h1=M["v3_h_order_min"], h2=M["v3_h_order_max"],
@@ -1012,13 +1013,15 @@ claims.value("r4_longbed_rate_34", M["r4_longbed_rate_34"], rtol=1e-6)
 claims.value("r4_f_thb", M["r4_f_thb"], rtol=1e-9)
 claims.value("r4_longbed_rate_dev", M["r4_longbed_rate_dev"], rtol=1e-4)
 say("At $\\theta$ = 0.97 eq 34 gives <<a:.4f>>; the exit peak of a bed of length 2 is <<b:.4f>> "
-    "and of length 1 <<c:.4f>> (at $\\theta$ = 0.98, length 1: <<d:.4f>>). Eq 34 sits more than "
-    "0.01 above the peak of the $z_r$ = 2 bed for $\\theta$ below <<e:.6f>> and more than 0.1 below "
-    "<<f:.6f>> (single roots). The model reproduces eq 59 at the three further points "
+    "and of length 1 <<c:.4f>> (at $\\theta$ = 0.98, length 1: <<d:.4f>>). On the R4 interval, the "
+    "reported crossings of the 0.01 and 0.1 overshoots of eq 34 over the peak of the $z_r$ = 2 bed "
+    "are $\\theta$ = <<e:.6f>> and <<f:.6f>>, respectively, with the larger gaps on the "
+    "lower-$\\theta$ side. The model reproduces eq 59 at the three further points "
     "($\\theta$, $z_r$) = (0.98, 1), (0.98, 5), (0.97, 2) within <<w:.2f>> error estimates "
-    "(orders <<o1:.3f>> to <<o2:.3f>>). The approach to eq 34 is exponential in the bed length, "
-    "with leading term $\\beta x_n(z_r) f(y_p)/f(\\theta + \\beta)$: the gap decays at <<k1:.5f>> per unit length between $z_r$ = 3 and 4 and <<k2:.5f>> between "
-    "4 and 5, against the rate $f(\\theta + \\beta)$ = <<fr:.5f>> of $x_n$ (<<dv:+.2e>> relative).",
+    "(orders <<o1:.3f>> to <<o2:.3f>>). The approach to eq 34 is asymptotically exponential in the bed length, "
+    "with leading term $\\beta x_n(z_r) f(y_p)/f(\\theta + \\beta)$: the gap decays at <<k1:.5f>> per "
+    "unit length between $z_r$ = 3 and 4 and <<k2:.5f>> between 4 and 5, against the rate "
+    "$f(\\theta + \\beta)$ = <<fr:.5f>> of $x_n$ (<<dv:.2e>> relative).",
     a=M["r4_yp_97"], b=M["r4_ym_97_zr2"], c=M["r4_ym_97_zr1"], d=M["r4_ym_98_zr1"],
     e=M["r4_theta_gap_001"], f=M["r4_theta_gap_01"], w=M["r4_model_in_err_max"],
     o1=M["r4_model_order_min"], o2=M["r4_model_order_max"],
@@ -1060,9 +1063,9 @@ claims.bound("r5_peak_spread", M["r5_peak_spread"], max=1e-12, basis="identity",
 say("The peaks at the four $v_c$ differ by <<p:.1e>> (round-off). After extrapolation the exit "
     "values at $\\tau$ = 1.5, 1.9, 1.98 spread across $v_c$ by <<a:.1e>>, <<b:.1e>>, <<c:.1e>>: "
     "<<ra:.2f>>, <<rb:.2f>>, <<rc:.2f>> of the largest error estimate at that $\\tau$, and every value "
-    "is within <<w:.2f>> error estimates of the characteristic solution. The exit histories collapse "
-    "on $\\tau$, so the whole transient, not only its peak, is independent of $v_c$ apart from the "
-    "delay $z_r/v_c$. That is a property of this model: p. 244 itself expects heat transfer and "
+    "is within <<w:.2f>> error estimates of the characteristic solution. The exit histories "
+    "agree within the estimated errors at the sampled $\\tau$; the characteristic time map accounts "
+    "for both the delay $z_r/v_c$ and the time scale $1 - 1/v_c$. That is a property of this model: p. 244 itself expects heat transfer and "
     "dispersion to cut the peak when $v_c$ is close to 1, which the model leaves out.",
     p=M["r5_peak_spread"], a=M["r5_spread_tau1.5"], b=M["r5_spread_tau1.9"],
     c=M["r5_spread_tau1.98"], ra=M["r5_spread_over_err_tau1.5"], rb=M["r5_spread_over_err_tau1.9"],
@@ -1094,8 +1097,8 @@ claims.bound("r6_order_max", M["r6_order_max"], max=0.5, basis="chosen",
 claims.value("r6_order_min", M["r6_order_min"], rtol=1e-3)
 say("At $N$ = 1600 the lab-frame model reaches <<p:.5f>> at $t$ = <<tp:.4f>>, <<s:.1%>> of the "
     "excursion at the last cell centre (<<s1:.1%>> at $N$ = 100). The successive differences grow: "
-    "observed orders <<o1:.2f>> to <<o2:.2f>> on <<nl:d>> levels, so there is no asymptotic regime to extrapolate from and no claim of a "
-    "limit is made. The spike behind the front is narrow (the exit history climbs "
+    "observed orders <<o1:.2f>> to <<o2:.2f>> on <<nl:d>> levels, so these levels give no basis for "
+    "a limit extrapolation. The spike just ahead of the front is narrow (the exit history climbs "
     "from <<a:.4f>> at $t$ = 1.98 to <<b:.4f>> at 2.0), while implicit upwind smears a contact "
     "discontinuity over a width of order $(h t)^{1/2}$, which shrinks only as the square root "
     "of the cell size. This is upwind and "
@@ -1112,8 +1115,9 @@ say("At $N$ = 1600 the lab-frame model reaches <<p:.5f>> at $t$ = <<tp:.4f>>, <<
 # - **V1 limits and identities**: eq 41 integrated equals eq 34; eqs 39, 40 integrated
 #   equal eq 35; eq 34 is eq 59 with $y_n = \theta + \beta$ (the same formula, by
 #   construction); eq 13b against DOP853 of the steady balance.
-# - **V2 a general solver**: the box scheme on the characteristic grid against the closed
-#   forms at four points.
+# - **V2 a general solver**: the box scheme on the characteristic grid against the
+#   closed-form temperatures at three interior points and on the front, with one concentration comparison and
+#   an eq 46 residual.
 # - **V3 the pymrm model**: orders in $h$ and $\Delta t$, Richardson, a round-off
 #   companion (above).
 
@@ -1126,29 +1130,28 @@ claims.bound("v2_box_max_rel", M["v2_box_max_rel"], max=1e-9, basis="tolerance",
 claims.bound("v2_eq46_residual", M["v2_eq46_residual"], max=1e-8, basis="tolerance",
              note="eqs 45, 46 (corrected) evaluated on the box solution, relative to zeta e^gamma")
 say("Eq 13b (corrected) meets DOP853 of the steady balance to <<a:.1e>> at 200 cell centres. The box "
-    "scheme converges with order <<o:.4f>> and, extrapolated, meets eqs 45, 46, 48 and 59 at four "
+    "scheme converges with order <<o:.4f>> and, extrapolated, meets the characteristic solution at four "
     "points to <<b:.1e>> (relative), and eq 46 (corrected) evaluated on the box solution leaves a "
-    "relative residual of <<c:.1e>>: the corrected forms of eqs 13b, 46 and 59 are the solutions "
-    "of the paper's own equations; the printed forms are not (break rows below).",
+    "relative residual of <<c:.1e>>, supporting the corrections to eqs 46 and 59 (break rows below).",
     a=M["v1_13b_vs_dop853"], o=M["v2_box_order"], b=M["v2_box_max_rel"], c=M["v2_eq46_residual"])
 claims.value("v1_eq59p_left_min", M["v1_eq59p_left_min"], rtol=1e-9)
 claims.value("v1_eq59p_left_max", M["v1_eq59p_left_max"], rtol=1e-9)
 claims.value("v1_eq59p_right", M["v1_eq59p_right"], rtol=1e-9)
 lo, hi, rt = M["v1_eq59p_left_min"], M["v1_eq59p_left_max"], M["v1_eq59p_right"]
 say("Eq 59 as printed has no solution with $y_-$ in [1, 50] at T: its left side spans "
-    "[<<lo:.4g>>, <<hi:.4g>>] there while its right side is <<rt:.4g>>. Its only root is "
-    "<<pr:.6f>>, below the feed temperature $\\theta$, so it cannot be the peak. Eq 56 integrated "
+    "[<<lo:.4g>>, <<hi:.4g>>] there while its right side is <<rt:.4g>>. Its only positive root at T is "
+    "<<pr:.6f>>, below the feed temperature $\\theta$ and outside the peak range, so it cannot be the peak. Eq 56 integrated "
     "(here by quadrature, in `gap_longbed`) has the right one, and it is the corrected eq 59.",
     lo=lo, hi=hi, rt=rt, pr=M["r3_eq59_printed_root"])
 
 # %% [markdown]
 # ### The break table
 #
-# Every non-structural number registered above has a row that moves it. Each row injects
+# Every non-structural registered claim has a break row that fails it. Each row injects
 # one defect through `Cfg` (a misprint, a reading of the paper, a model or solver
 # setting) and reruns the parts of the study the defect reaches; the claims it fails are
-# counted. Only finite values are recorded. The row for eq 59 as printed records its only
-# root (below $\\theta$) in place of the peak, so every claim built on eq 59 moves. The
+# counted. Only finite values are recorded. The row for eq 59 as printed uses the computed
+# positive root (below $\\theta$ at T) in place of the peak and fails the claims it reaches. The
 # control fails nothing.
 
 # %%
@@ -1176,7 +1179,7 @@ DEFECTS = [
     ("R5 exit read at t = tau (no delay z_r/v_c, no factor 1 - 1/v_c)",
      replace(C0, vc_read="lab"), ("vc",)),
     ("R3 run in the lab frame at N = 1600", replace(C0, frame="lab"), ("peak", "exit")),
-    ("second level of every ladder at 5/8, read as a halving", replace(C0, mislabel=True),
+    ("second level of the selected R3 and R4 ladders at 5/8, read as a halving", replace(C0, mislabel=True),
      ("peak", "peak4", "exit")),
     ("first cell fixed at 0.05 on the h ladder", replace(C0, first_cell=0.05), ("exit",)),
     ("round-off companion with theta 1e-6 high", replace(C0, comp_dtheta=1e-6), ("exit",)),
@@ -1235,17 +1238,17 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 say("- **Eq 59 is the peak.** The model's exit peak $y_-(z_r)$ on its front, extrapolated in "
     "$\\Delta t$, is <<pe:.8f>> against eq 59's <<p59:.8f>>: <<r:.2f>> of its error estimates "
     "(<<e:.1e>>), a check of the closed form and its correction; the box scheme is the second "
-    "route. The paper's prediction without the transient holds for the finite bed, once "
-    "eq 59 is corrected (M2).\n"
+    "route. Corrected eq 59 (M2) predicts the finite-bed exit peak at the tested points.\n"
     "- **Eq 34 is an upper limit, not the finite-bed peak.** At T it is <<g:.5f>> high "
-    "(<<gf:.2%>> of the excursion). For $z_r$ = 2 it overshoots by 0.01 below $\\theta$ = "
-    "<<t1:.5f>> and by 0.1 below <<t2:.5f>>; at $\\theta$ = 0.97 it gives <<a:.3f>> against "
-    "<<b:.3f>> ($z_r$ = 2) and <<c:.3f>> ($z_r$ = 1). The gap closes exponentially with length, at "
-    "<<k:.4f>> per unit between $z_r$ = 4 and 5 against $f(\\theta + \\beta)$ = <<fr:.4f>>.\n"
-    "- **Independent of $v_c$**: the peak by construction (spread at most 1e-12, here <<ps:.0e>>), and the exit "
-    "history after the shift to $\\tau$: spread at most <<sr:.2f>> of the error estimate.\n"
-    "- **A fixed grid does not see it**: <<s:.1%>> of the excursion at $N$ = 1600, with no "
-    "measurable convergence.",
+    "(<<gf:.2%>> of the excursion). For $z_r$ = 2 on the R4 interval it exceeds the peak by more than 0.01 below $\\theta$ = "
+    "<<t1:.5f>> and by more than 0.1 below <<t2:.5f>>; at $\\theta$ = 0.97 it gives <<a:.3f>> against "
+    "<<b:.3f>> ($z_r$ = 2) and <<c:.3f>> ($z_r$ = 1). The gap closes asymptotically exponentially with length, at "
+    "<<k:.4f>> per unit between $z_r$ = 4 and 5 against the limiting rate $f(\\theta + \\beta)$ = <<fr:.4f>>.\n"
+    "- **The peak is independent of $v_c$** by construction (spread at most 1e-12, here <<ps:.0e>>). "
+    "At the sampled $\\tau$, the exit values spread by at most <<sr:.2f>> of the largest error "
+    "estimate at each $\\tau$.\n"
+    "- **Lab-frame upwind with implicit Euler** captures <<s:.1%>> of the excursion at $N$ = 1600, "
+    "with negative observed orders on the tested ladder.",
     pe=M["r3_peak_ext"], p59=M["r3_eq59"], r=M["r3_peak_in_err"], e=M["r3_peak_err"],
     g=M["r3_gap"], gf=M["r3_gap_frac"], t1=M["r4_theta_gap_001"], t2=M["r4_theta_gap_01"],
     a=M["r4_yp_97"], b=M["r4_ym_97_zr2"], c=M["r4_ym_97_zr1"], k=M["r4_longbed_rate_45"],
@@ -1255,8 +1258,9 @@ say("- **Eq 59 is the peak.** The model's exit peak $y_-(z_r)$ on its front, ext
 # %% [markdown]
 # ## What pymrm adds
 #
-# Not the peak value: in the front frame the peak is the paper's own ODE on OE (eqs 50 to
-# 53), integrated with the model, and eq 59 is its closed form. The closed forms, the
+# Not the peak value: the front-frame peak is the temperature given by the paper's ODE on
+# OE at the exit (eqs 50 to 53), integrated with the model and given in closed form by
+# corrected eq 59. The closed forms, the
 # $y_p$ curves of Figs 4 and 5, the sweeps and the box scheme are scipy. pymrm contributes
 # the transient models and their checks: the interior of the bed in the front frame (the
 # exit history, the profiles, the $v_c$ collapse), with `construct_convflux_upwind` taking
@@ -1275,9 +1279,9 @@ say("- **Eq 59 is the peak.** The model's exit peak $y_-(z_r)$ on its front, ext
 #   use it, not eq 34, for a bed of finite length.
 # - `model.FrontFrame` is the pattern for a moving discontinuity whose speed is known: put
 #   the grid in its frame, carry the front's own ODEs as extra unknowns, and pass the
-#   inflow through `shapes_d`. Fluid-solid heat transfer or axial dispersion (what p. 244
-#   expects to lower the peak) would put transport back on the temperature and need its
-#   own frame or a fine grid at the front.
+#   inflow through `shapes_d`. Fluid-solid heat transfer or axial dispersion, which p. 244
+#   expects to lower the peak when $v_c$ is close to 1, would change the temperature
+#   equations.
 # - Related pages: `D1.1` (steady pseudo-homogeneous bed), `D2.2` (runaway criteria), `D2.3` (parametric sensitivity),
 #   `I1.2` (monolith light-off, two-phase), `I1.7` (reverse-flow reactor).
 

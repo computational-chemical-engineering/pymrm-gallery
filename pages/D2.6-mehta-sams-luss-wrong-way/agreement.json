@@ -289,7 +289,7 @@
       "value": 997,
       "margin": 1.2017362882588145e-08,
       "min_margin": 1e-12,
-      "note": "steps between OBC and OE on which the exit temperature rises (eq 43)"
+      "note": "sampled exit increments after OBC through front arrival on which the temperature rises (eq 43)"
     },
     "r3_eq43_n_steps": {
       "kind": "exact",
@@ -779,7 +779,7 @@
       "box scheme: OE data by explicit Euler"
     ],
     "r3_exit_err_max": [
-      "second level of every ladder at 5/8, read as a halving",
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving",
       "first cell fixed at 0.05 on the h ladder"
     ],
     "r3_eq43_rising_steps": [
@@ -787,28 +787,28 @@
       "first cell fixed at 0.05 on the h ladder"
     ],
     "r3_exit_ext_t1.6": [
-      "second level of every ladder at 5/8, read as a halving",
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving",
       "first cell fixed at 0.05 on the h ladder"
     ],
     "r3_exit_ext_t1.9": [
-      "second level of every ladder at 5/8, read as a halving",
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving",
       "first cell fixed at 0.05 on the h ladder"
     ],
     "r3_exit_ext_t1.98": [
-      "second level of every ladder at 5/8, read as a halving",
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving",
       "first cell fixed at 0.05 on the h ladder"
     ],
     "v3_h_order_min": [
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "v3_h_order_max": [
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "v3_dt_order_min": [
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "v3_dt_order_max": [
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "v3_companion_over_diff": [
       "round-off companion with theta 1e-6 high"
@@ -840,47 +840,47 @@
     ],
     "r3_peak_err": [
       "x_i in place of x_n as the front inflow",
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "r3_peak_ext": [
       "x_i in place of x_n as the front inflow",
       "R3 run in the lab frame at N = 1600",
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "r3_peak_err_dt1e3": [
       "x_i in place of x_n as the front inflow",
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "r3_peak_in_err": [
       "x_i in place of x_n as the front inflow",
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "r3_eq34_in_err": [
       "x_i in place of x_n as the front inflow",
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "v3_peak_dt_order_min": [
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "v3_peak_dt_order_max": [
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "r3_zcr_model_ext": [
       "z_cr read from the first cell, not the front",
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "r3_zcr_model_in_err": [
       "z_cr read from the first cell, not the front",
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "r4_model_in_err_max": [
       "x_i in place of x_n as the front inflow"
     ],
     "r4_model_order_min": [
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "r4_model_order_max": [
-      "second level of every ladder at 5/8, read as a halving"
+      "second level of the selected R3 and R4 ladders at 5/8, read as a halving"
     ],
     "r6_share_1600": [
       "R6 read at t = 1.6, not the maximum"
