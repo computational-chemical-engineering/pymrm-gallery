@@ -159,8 +159,8 @@ def y_minus(z, c, printed13b=False, printed59=False):
     """Eq 59: temperature just right of OE at ``z`` (the exit peak when z = z_r).
 
     Corrected (misprint M2): J(y_-) = J(y_n) - J(theta) + J(1). As printed the last
-    term of eq 59 reads gamma{... + exp(gamma)/gamma - theta exp(gamma/theta)}, which has
-    no root; then nan is returned.
+    term of eq 59 reads gamma{... + exp(gamma)/gamma - theta exp(gamma/theta)}; J increases
+    on y > 0 and tends to -inf at 0+, so it has one root, below theta (searched from 0.01).
     """
     g, th = c.gamma, c.theta
     yn = y_n1(z, th, c, printed13b)
@@ -168,7 +168,8 @@ def y_minus(z, c, printed13b=False, printed59=False):
         rhs = J(yn, c) + g * (expi(g / th) - expi(g) + np.exp(g) / g - th * np.exp(g / th))
     else:
         rhs = J(yn, c) - J(th, c) + J(1.0, c)
-    r = find_roots(lambda y: float(J(y, c) - rhs), 1.0, 1e12, n_scan=80, log=True, xtol=1e-14)
+    lo = 1e-2 if printed59 else 1.0
+    r = find_roots(lambda y: float(J(y, c) - rhs), lo, 1e12, n_scan=80, log=True, xtol=1e-14)
     if len(r["roots"]) == 0:
         return float("nan")
     if len(r["roots"]) != 1:

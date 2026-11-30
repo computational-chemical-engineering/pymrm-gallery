@@ -223,6 +223,11 @@
       "value": 0.7096751208882991,
       "rtol": 1e-09
     },
+    "r3_eq59_printed_root": {
+      "kind": "value",
+      "value": 0.6755332603733122,
+      "rtol": 1e-09
+    },
     "r3_peak_ext": {
       "kind": "value",
       "value": 1.301771833113761,
@@ -236,9 +241,14 @@
     "r3_peak_in_err": {
       "kind": "bound",
       "value": 0.008373548308165047,
-      "max": 10.0,
+      "max": 1.0,
       "basis": "chosen",
-      "note": "the extrapolated model peak within 10 of its own error estimates of eq 59"
+      "note": "the extrapolated model peak within 1 of its own error estimates of eq 59; eq 34 lies about 10 estimates away, so the bound separates the two"
+    },
+    "r3_eq34_in_err": {
+      "kind": "value",
+      "value": 10.185177171220353,
+      "rtol": 0.001
     },
     "v3_peak_dt_order_min": {
       "kind": "bound",
@@ -270,9 +280,9 @@
     "r3_zcr_model_in_err": {
       "kind": "bound",
       "value": 0.0027177677557303896,
-      "max": 10.0,
+      "max": 1.0,
       "basis": "chosen",
-      "note": "z_cr from the model's front history within 10 error estimates of the closed form"
+      "note": "z_cr from the model's front history within 1 error estimate of the closed form"
     },
     "r3_eq43_rising_steps": {
       "kind": "exact",
@@ -642,8 +652,11 @@
       "eq 59 as printed (M2)"
     ],
     "r3_zcr": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r3_eq59_printed_root": [
       "gamma read 0.1 high (12.1 for 12)",
-      "eq 59 as printed (M2)"
+      "eq 13b as printed (M1)"
     ],
     "r3_exit_closed_t1.6": [
       "gamma read 0.1 high (12.1 for 12)",
@@ -676,12 +689,10 @@
       "eq 59 as printed (M2)"
     ],
     "r4_theta_gap_001": [
-      "gamma read 0.1 high (12.1 for 12)",
-      "eq 59 as printed (M2)"
+      "gamma read 0.1 high (12.1 for 12)"
     ],
     "r4_theta_gap_01": [
-      "gamma read 0.1 high (12.1 for 12)",
-      "eq 59 as printed (M2)"
+      "gamma read 0.1 high (12.1 for 12)"
     ],
     "r4_longbed_rate_45": [
       "gamma read 0.1 high (12.1 for 12)"
@@ -841,7 +852,12 @@
       "second level of every ladder at 5/8, read as a halving"
     ],
     "r3_peak_in_err": [
-      "x_i in place of x_n as the front inflow"
+      "x_i in place of x_n as the front inflow",
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "r3_eq34_in_err": [
+      "x_i in place of x_n as the front inflow",
+      "second level of every ladder at 5/8, read as a halving"
     ],
     "v3_peak_dt_order_min": [
       "second level of every ladder at 5/8, read as a halving"
@@ -854,7 +870,8 @@
       "second level of every ladder at 5/8, read as a halving"
     ],
     "r3_zcr_model_in_err": [
-      "z_cr read from the first cell, not the front"
+      "z_cr read from the first cell, not the front",
+      "second level of every ladder at 5/8, read as a halving"
     ],
     "r4_model_in_err_max": [
       "x_i in place of x_n as the front inflow"
@@ -887,59 +904,5 @@
   "rows": {
     "defined": 19,
     "recorded": 19
-  },
-  "rows_nan": {
-    "r3_eq59": [
-      "eq 59 as printed (M2)"
-    ],
-    "r3_gap": [
-      "eq 59 as printed (M2)"
-    ],
-    "r3_gap_frac": [
-      "eq 59 as printed (M2)"
-    ],
-    "r3_excursion": [
-      "eq 59 as printed (M2)"
-    ],
-    "r3_jump": [
-      "eq 59 as printed (M2)"
-    ],
-    "r3_jump_over_step": [
-      "eq 59 as printed (M2)"
-    ],
-    "r3_zcr": [
-      "eq 59 as printed (M2)"
-    ],
-    "r4_ym_97_zr2": [
-      "eq 59 as printed (M2)"
-    ],
-    "r4_ym_97_zr1": [
-      "eq 59 as printed (M2)"
-    ],
-    "r4_ym_98_zr1": [
-      "eq 59 as printed (M2)"
-    ],
-    "r4_theta_gap_001": [
-      "eq 59 as printed (M2)"
-    ],
-    "r4_theta_gap_01": [
-      "eq 59 as printed (M2)"
-    ]
-  },
-  "rows_by_failure": {
-    "eq 59 as printed (M2)": [
-      "r3_eq59",
-      "r3_excursion",
-      "r3_gap",
-      "r3_gap_frac",
-      "r3_jump",
-      "r3_jump_over_step",
-      "r3_zcr",
-      "r4_theta_gap_001",
-      "r4_theta_gap_01",
-      "r4_ym_97_zr1",
-      "r4_ym_97_zr2",
-      "r4_ym_98_zr1"
-    ]
   }
 }

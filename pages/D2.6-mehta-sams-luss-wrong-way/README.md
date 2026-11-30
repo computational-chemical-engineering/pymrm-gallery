@@ -13,11 +13,19 @@ of Figs 4 and 5.
 
 ## Findings
 
-- Eq 59 (corrected) is the peak of the full transient model: the model's exit peak,
-  extrapolated in the time step, is 1.30177 <!-- claim: r3_peak_ext --> against eq 59's
+- Eq 59 (corrected) is the finite-bed peak. The model's exit temperature rises on
+  <!-- claim: r3_eq43_rising_steps --> of <!-- claim: r3_eq43_n_steps --> steps up to the
+  moment the front leaves the bed (eq 43), so the peak is y_- on the front at t = z_r. It
+  comes from the paper's front ODEs (eqs 50 to 53) in the Newton system: extrapolated in the
+  time step it is 1.30177 <!-- claim: r3_peak_ext --> against eq 59's
   1.30177 <!-- claim: r3_eq59 -->, 0.0084 <!-- claim: r3_peak_in_err --> of its error
-  estimates apart; the front ODEs see no grid, so the peak does not depend on the cell count.
-- Eq 34 is the long-bed upper limit, not the finite-bed peak: at the printed condition it
+  estimates apart. That checks the closed form and its correction, not a second route to the
+  peak; the independent route is the box scheme on the characteristic grid (no closed forms),
+  which meets eq 59 to 1e-9 <!-- claim: v2_box_max_rel -->. The front ODEs see no grid, so the
+  peak does not depend on the cell count.
+- Eq 34 is the long-bed upper limit, not the finite-bed peak: p. 242 calls eq 57 with
+  y_n = theta + beta (which is eq 34) "an upper limit on the highest temperature in the
+  reactor"; at the printed condition it
   is 0.0024024 <!-- claim: r3_gap --> higher, 1.5818 % <!-- claim: r3_gap_frac --> of the
   excursion. For a bed of length 2 the overshoot reaches `0.01` at theta =
   0.97452 <!-- claim: r4_theta_gap_001 --> and `0.1` at theta =
@@ -36,7 +44,7 @@ of Figs 4 and 5.
   This is upwind at a contact discontinuity in any code; the front frame removes the
   discontinuity from the grid.
 - Misprints: eq 13b lacks exp(-gamma) on its second term, eq 59 has theta exp(gamma/theta) not
-  divided by gamma (as printed it has no root), eq 46 has the wrong sign on both E1 terms. The
+  divided by gamma (as printed its only root, y_- = 0.67553 <!-- claim: r3_eq59_printed_root -->, lies below the feed temperature theta, so it cannot be the peak), eq 46 has the wrong sign on both E1 terms. The
   page uses the corrected forms and shows each against a general solver (a box scheme on the
   characteristic grid, which needs none of the closed forms).
 
@@ -47,7 +55,7 @@ of Figs 4 and 5.
   peak temperature" (p. 244). Neither the paper nor the page computes that.
 - Eq 34 is not wrong: it is the long-bed limit the paper says it is (p. 242). Use eq 59 for a
   bed of finite length.
-- Peaks above about y = 2 are outside the model's physics (p. 239); the page shades them.
+- The paper calls high peaks "unrealistically high values" (p. 239); the page treats y > 2 as outside the model and shades it.
 - Not covered: intraparticle diffusion (phi_0 > 0; the effectiveness factor for intermediate
   phi_0 is not stated), cooled first-order transients, multiplicity, part 2 of the series.
 

@@ -125,8 +125,8 @@ def say(text, **v):
 # axial dispersion "are expected to reduce considerably the peak temperature" (p. 244).
 #
 # This page complements `D1.1` (steady pseudo-homogeneous ladder), `D2.2` (steady
-# runaway criteria) and `I1.2` (a two-phase monolith, where interphase transfer smooths
-# the front). Here the model is pseudo-homogeneous, the front is a jump, and the peak
+# runaway criteria), `D2.3` (generalised parametric sensitivity and runaway) and `I1.2` (a
+# two-phase monolith, where interphase transfer smooths the front). Here the model is pseudo-homogeneous, the front is a jump, and the peak
 # sits on it. Not covered: intraparticle diffusion ($\phi_0 > 0$; the paper does not
 # state its effectiveness factor for intermediate $\phi_0$, so Figs 11, 13 dashed and
 # 14 cannot be reproduced), cooled first-order transients (not in the paper),
@@ -160,7 +160,7 @@ def say(text, **v):
 # | 39, 40, 41 | $dy_p/d\theta$ along $\theta$ | integrated as cross-checks of 35 and 34 |
 # | 45, 46 | $G(y) = \mathrm{Ei}(\gamma/y) - e^{\gamma/(1+\beta)}\mathrm{Ei}[\gamma(1/y - 1/(1+\beta))]$; $G(y(T)) = \zeta e^\gamma + G(y_-(\tau))$ | 46 corrected: printed with minus signs on both $E_1$ terms (M3) |
 # | 48 | $x(T) = x_n(\tau)\,[y(T) - 1 - \beta]/[y_-(\tau) - 1 - \beta]$ | |
-# | 59 | $J(y_-) - J(1) = J(y_n(z)) - J(\theta)$ | corrected: printed with $\theta e^{\gamma/\theta}$ not divided by $\gamma$, which has no root (M2) |
+# | 59 | $J(y_-) - J(1) = J(y_n(z)) - J(\theta)$ | corrected: printed with $\theta e^{\gamma/\theta}$ not divided by $\gamma$, as printed its only root lies below $\\theta$ (M2) |
 #
 # Here $(\zeta, \tau)$ are the characteristic coordinates of eq 25 ($z = \zeta + \tau$,
 # $t = \zeta/v_c + \tau$), OE is the cold front $t = z$, and $y_-(z)$ is the temperature
@@ -486,7 +486,8 @@ def part_closed(cfg, M):
     M["r3_yp_eq34"] = yp_eq34(c1)
     M["r3_gap"] = M["r3_yp_eq34"] - ym
     M["r3_gap_frac"] = M["r3_gap"] / M["r3_excursion"]
-    M["r3_zcr"] = zcr(c1, p13) if not p59 else float("nan")
+    M["r3_zcr"] = zcr(c1, p13)
+    M["r3_eq59_printed_root"] = y_minus(zr, c1, p13, True)    # the only root of eq 59 as printed
     for t, v in exit_closed(cfg, c1).items():
         M[f"r3_exit_closed_t{t:g}"] = v
     # R4: the finite-bed peak against eq 34 (beta = 0.15, gamma = 12)
@@ -569,7 +570,7 @@ def part_peak(cfg, M):
     ym = y_minus(c1.z_r, c1, cfg.printed13b, cfg.printed59)
     if cfg.frame == "lab":
         M["r3_peak_ext"] = lab_run(c1, LAB_LAD[-1])["peak"]
-        M["r3_peak_in_err"] = float("nan")
+        M["r3_peak_in_err"] = M["r3_eq34_in_err"] = float("nan")
         return
     P = _peak_ladder(c1, N_PEAK, DT_LAD, cfg, zcr_ref=True)
     o = P["o"]
@@ -578,6 +579,7 @@ def part_peak(cfg, M):
     M["r3_peak_ext"], M["r3_peak_err"] = o["extrapolated"], o["error_estimate"]
     M["r3_peak_in_err"] = abs(o["extrapolated"] - ym) / o["error_estimate"]
     M["r3_peak_err_dt1e3"] = o["values"][2] - o["extrapolated"]
+    M["r3_eq34_in_err"] = abs(yp_eq34(c1) - o["extrapolated"]) / o["error_estimate"]
     z = P["z"]
     zc = zcr(c1) if not cfg.printed59 else float("nan")
     M["r3_zcr_model_ext"] = z["extrapolated"]
@@ -903,17 +905,20 @@ claims.value("r3_exit_err_max", M["r3_exit_err_max"], rtol=1e-3)
 claims.value("r3_jump", M["r3_jump"], rtol=1e-9)
 claims.value("r3_jump_over_step", M["r3_jump_over_step"], rtol=1e-9)
 claims.value("r3_zcr", M["r3_zcr"], rtol=1e-9)
+claims.value("r3_eq59_printed_root", M["r3_eq59_printed_root"], rtol=1e-9)
 claims.value("r3_peak_ext", M["r3_peak_ext"], rtol=1e-8)
 claims.value("r3_peak_err_dt1e3", M["r3_peak_err_dt1e3"], rtol=1e-4)
-claims.bound("r3_peak_in_err", M["r3_peak_in_err"], max=10.0, basis="chosen",
-             note="the extrapolated model peak within 10 of its own error estimates of eq 59")
+claims.bound("r3_peak_in_err", M["r3_peak_in_err"], max=1.0, basis="chosen",
+             note="the extrapolated model peak within 1 of its own error estimates of eq 59; "
+                  "eq 34 lies about 10 estimates away, so the bound separates the two")
+claims.value("r3_eq34_in_err", M["r3_eq34_in_err"], rtol=1e-3)
 claims.bound("v3_peak_dt_order_min", M["v3_peak_dt_order_min"], min=0.9, max=1.1, basis="theory")
 claims.bound("v3_peak_dt_order_max", M["v3_peak_dt_order_max"], min=0.9, max=1.1, basis="theory")
 claims.bound("v3_peak_h_diff", M["v3_peak_h_diff"], max=1e-12, basis="identity", structural=True,
              note="the front ODEs see no grid: the peak differs across N only by newton round-off")
 claims.value("r3_zcr_model_ext", M["r3_zcr_model_ext"], rtol=1e-7)
-claims.bound("r3_zcr_model_in_err", M["r3_zcr_model_in_err"], max=10.0, basis="chosen",
-             note="z_cr from the model's front history within 10 error estimates of the closed form")
+claims.bound("r3_zcr_model_in_err", M["r3_zcr_model_in_err"], max=1.0, basis="chosen",
+             note="z_cr from the model's front history within 1 error estimate of the closed form")
 inc = M["_eq43_inc"]
 n_rise = claims.count("r3_eq43_rising_steps", inc, 0.0, min_margin=1e-12, relative=False,
                       note="steps between OBC and OE on which the exit temperature rises (eq 43)")
@@ -930,17 +935,21 @@ claims.bound("v3_dt_order_min", M["v3_dt_order_min"], min=0.7, max=1.3, basis="t
 claims.bound("v3_dt_order_max", M["v3_dt_order_max"], min=0.7, max=1.3, basis="theory")
 claims.bound("v3_companion_over_diff", M["v3_companion_over_diff"], max=1e-2, basis="tolerance",
              note="newton tol 1e-12 and a second permc_spec against the finest h difference")
-say("**The peak.** The model's exit peak, $y_-(z_r)$ on its front, converges in $\\Delta t$ with "
+say("**The peak.** The model's exit peak is $y_-(z_r)$ on its front, integrated from the paper's "
+    "front ODEs (eqs 50 to 53), of which eq 59 is the closed form. It converges in $\\Delta t$ with "
     "orders <<o1:.4f>> to <<o2:.4f>> and extrapolates to <<pe:.8f>>; eq 59 (corrected) gives "
     "<<p59:.8f>>, a distance of <<r:.4f>> error estimates (the error at $\\Delta t = 10^{-3}$ is "
-    "<<e3:.2e>>). Across the $h$ ladder the peak differs by at most 1e-12 (here <<hd:.1e>>): "
-    "the front ODEs see no grid. So the paper's no-transient prediction is the peak of the full "
-    "model at T. The long-bed limit eq 34 gives <<p34:.6f>>, <<g:.5f>> higher: "
+    "<<e3:.2e>>). This checks the closed form and its correction, not a second route to the peak; "
+    "the independent route is the box scheme on the characteristic grid (V2 below), which uses no "
+    "closed form. Across the $h$ ladder the peak differs by at most 1e-12 (here <<hd:.1e>>): "
+    "the front ODEs see no grid. The long-bed limit eq 34 gives <<p34:.6f>>, <<g:.5f>> higher "
+    "(<<e34:.1f>> error estimates of the peak): "
     "<<gf:.2%>> of the excursion <<ex:.6f>> above the initial exit temperature <<yi:.6f>>. "
     "The jump across the front at the exit is <<j:.6f>>, <<js:.3f>> times the feed step "
     "$1 - \\theta$ (eq 58 says more than 1 times), down to the new steady state <<yn:.6f>>.",
     o1=M["v3_peak_dt_order_min"], o2=M["v3_peak_dt_order_max"], pe=M["r3_peak_ext"],
     p59=M["r3_eq59"], r=M["r3_peak_in_err"], e3=M["r3_peak_err_dt1e3"], hd=M["v3_peak_h_diff"],
+    e34=M["r3_eq34_in_err"],
     p34=M["r3_yp_eq34"], g=M["r3_gap"], gf=M["r3_gap_frac"], ex=M["r3_excursion"],
     yi=M["r3_yi_exit"], j=M["r3_jump"], js=M["r3_jump_over_step"], yn=M["r3_yn_exit"])
 say("**The exit history.** On the <<n:d>> steps between OBC ($t = z_r/v_c$) and the front "
@@ -1126,9 +1135,11 @@ claims.value("v1_eq59p_left_min", M["v1_eq59p_left_min"], rtol=1e-9)
 claims.value("v1_eq59p_left_max", M["v1_eq59p_left_max"], rtol=1e-9)
 claims.value("v1_eq59p_right", M["v1_eq59p_right"], rtol=1e-9)
 lo, hi, rt = M["v1_eq59p_left_min"], M["v1_eq59p_left_max"], M["v1_eq59p_right"]
-say("Eq 59 as printed has no solution at T: its left side spans [<<lo:.4g>>, <<hi:.4g>>] for $y$ in "
-    "[1, 50] while its right side is <<rt:.4g>>. Eq 56 integrated (here by quadrature, in "
-    "`gap_longbed`) does have one, and it is the corrected eq 59.", lo=lo, hi=hi, rt=rt)
+say("Eq 59 as printed has no solution with $y_-$ in [1, 50] at T: its left side spans "
+    "[<<lo:.4g>>, <<hi:.4g>>] there while its right side is <<rt:.4g>>. Its only root is "
+    "<<pr:.6f>>, below the feed temperature $\\theta$, so it cannot be the peak. Eq 56 integrated "
+    "(here by quadrature, in `gap_longbed`) has the right one, and it is the corrected eq 59.",
+    lo=lo, hi=hi, rt=rt, pr=M["r3_eq59_printed_root"])
 
 # %% [markdown]
 # ### The break table
@@ -1136,11 +1147,9 @@ say("Eq 59 as printed has no solution at T: its left side spans [<<lo:.4g>>, <<h
 # Every non-structural number registered above has a row that moves it. Each row injects
 # one defect through `Cfg` (a misprint, a reading of the paper, a model or solver
 # setting) and reruns the parts of the study the defect reaches; the claims it fails are
-# counted. Only finite values are recorded. One row records nan by design: eq 59 as
-# printed has no root (shown above by the scan of both sides, and by eq 56 by
-# quadrature, which has one), so the claims built on eq 59 record nan with the failure as
-# the detection; every one of them is also failed by a finite row. The control fails
-# nothing.
+# counted. Only finite values are recorded. The row for eq 59 as printed records its only
+# root (below $\\theta$) in place of the peak, so every claim built on eq 59 moves. The
+# control fails nothing.
 
 # %%
 def printed_row(item, new, parts):
@@ -1175,7 +1184,6 @@ DEFECTS = [
     printed_row("zci_fig7", ".498", ("closed",)),
     printed_row("yw_fig4", ".95", ("sweep",)),
 ]
-NAN59 = "eq 59 as printed (M2)"
 CONTROLS = [("control: clean rerun of the closed forms", C0, ("closed",))]
 claims.define_rows([r_ for r_, _, _ in CONTROLS + DEFECTS])
 BREAK, CRASH = [], set()
@@ -1196,8 +1204,6 @@ for row, c_, parts in CONTROLS + DEFECTS:
             continue
         x_ = Mb[name]
         if isinstance(x_, (float, np.floating)) and not np.isfinite(x_):
-            if row == NAN59:      # no root: the failure is the detection (rule 11)
-                BREAK.append((row, name, claims.breaks(row, name, x_, detects_by_failure=True)))
             continue
         BREAK.append((row, name, claims.breaks(row, name, x_)))
     if not any(name in Mb for name in claims.metrics):
@@ -1213,7 +1219,7 @@ assert not _bad, f"a control row failed a claim: {_bad}"
 print(f"{'injected defect':<52} {'claims failed':>13}")
 for r_, cs in by_row.items():
     print(f"{r_[:52]:<52} {sum(cs):13d}")
-_caught = {m_ for r_, m_, c_ in BREAK if c_ and r_ not in CRASH and r_ != NAN59}
+_caught = {m_ for r_, m_, c_ in BREAK if c_ and r_ not in CRASH}
 print(f"rows that only crash: {', '.join(sorted(CRASH)) or 'none'}")
 _open = sorted(k_ for k_ in claims.metrics if k_ not in _caught
                and not claims.metrics[k_].get("structural"))
@@ -1226,9 +1232,10 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # The closing numbers, each against its own error.
 
 # %%
-say("- **Eq 59 is the peak.** The full transient model's exit peak at T, extrapolated in "
+say("- **Eq 59 is the peak.** The model's exit peak $y_-(z_r)$ on its front, extrapolated in "
     "$\\Delta t$, is <<pe:.8f>> against eq 59's <<p59:.8f>>: <<r:.2f>> of its error estimates "
-    "(<<e:.1e>>). The paper's prediction without the transient holds for the finite bed, once "
+    "(<<e:.1e>>), a check of the closed form and its correction; the box scheme is the second "
+    "route. The paper's prediction without the transient holds for the finite bed, once "
     "eq 59 is corrected (M2).\n"
     "- **Eq 34 is an upper limit, not the finite-bed peak.** At T it is <<g:.5f>> high "
     "(<<gf:.2%>> of the excursion). For $z_r$ = 2 it overshoots by 0.01 below $\\theta$ = "
@@ -1271,7 +1278,7 @@ say("- **Eq 59 is the peak.** The full transient model's exit peak at T, extrapo
 #   inflow through `shapes_d`. Fluid-solid heat transfer or axial dispersion (what p. 244
 #   expects to lower the peak) would put transport back on the temperature and need its
 #   own frame or a fine grid at the front.
-# - Related pages: `D1.1` (steady pseudo-homogeneous bed), `D2.2` (runaway criteria),
+# - Related pages: `D1.1` (steady pseudo-homogeneous bed), `D2.2` (runaway criteria), `D2.3` (parametric sensitivity),
 #   `I1.2` (monolith light-off, two-phase), `I1.7` (reverse-flow reactor).
 
 # %%
