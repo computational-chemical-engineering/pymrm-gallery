@@ -1,0 +1,40 @@
+# Provenance sidecar. Schema: docs/data-strategy.md
+dataset_id: contois1959-printed-numbers
+title: >
+  Numbers printed in the running text of Contois (1959): the four regression slopes
+  of Fig. 4 (p. 47), the constants and results of the batch example (p. 49) and the
+  replicate standard error of R (p. 42).
+status: complete
+
+source:
+  authors: ["Contois, D. E."]
+  year: 1959
+  title: >
+    Kinetics of bacterial growth: relationship between population density and
+    specific growth rate of continuous cultures
+  container: "Journal of General Microbiology 21, 40-50 (1959)"
+  doi: "10.1099/00221287-21-1-40"
+
+acquisition:
+  method: transcription
+  detail: >
+    Read from 400 ppi renders (the scan's native resolution) of PDF pages 3, 8 and
+    10, at digit scale; the text layer was not used. Values as printed, the mid-dot
+    written as a point. Each row names its page and the sentence it comes from.
+  date: 2026-11-29
+  operator: "Claude Opus 5.5 (assisted)"
+
+estimated_error: >
+  Half a unit of the last printed digit. batch_t1 is printed as "c. 10 hr." and is
+  an approximate time, not a rounded one.
+
+columns:
+  - {name: name, unit: "-", description: "quantity"}
+  - {name: value, unit: "see unit", description: "value as printed"}
+  - {name: unit, unit: "-", description: "unit as printed (mM h for the slopes of 1/R against 1/Se)"}
+  - {name: journal_page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page (journal page minus 39)"}
+  - {name: context, unit: "-", description: "where the number is printed"}
+
+rows: 13
+license: "Numbers transcribed from a 1959 journal article; no text block or image reproduced."
