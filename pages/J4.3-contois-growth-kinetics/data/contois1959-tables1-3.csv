@@ -1,0 +1,36 @@
+culture,table,journal_page,carbon_source,limiting_nutrient,S0_mM,row,R_per_h,Pe_OD,cS0_minus_Pe_OD,Se_mM,Se_route
+1A,1,44,glucose,glucose,5.55,1,1.07,0.49,2.03,4.48,eq2
+1A,1,44,glucose,glucose,5.55,2,0.97,1.83,0.69,1.53,eq2
+1A,1,44,glucose,glucose,5.55,3,0.74,2.20,0.32,0.71,eq2
+1A,1,44,glucose,glucose,5.55,4,0.49,2.37,0.15,0.34,eq2
+1A,1,44,glucose,glucose,5.55,5,0.46,2.40,0.12,0.25,eq2
+1A,1,44,glucose,glucose,5.55,6,0.00,2.52,0.00,0.00,eq2
+1B,1,44,glucose,ammonium,3.75,1,1.01,0.35,1.66,3.10,eq2
+1B,1,44,glucose,ammonium,3.75,2,0.83,0.71,1.30,2.42,eq2
+1B,1,44,glucose,ammonium,3.75,3,0.79,1.14,0.87,1.62,eq2
+1B,1,44,glucose,ammonium,3.75,4,0.44,1.78,0.23,0.43,eq2
+1B,1,44,glucose,ammonium,3.75,5,0.29,1.83,0.18,0.33,eq2
+1B,1,44,glucose,ammonium,3.75,6,0.00,2.01,0.00,0.00,eq2
+2A,2,44,succinic acid,succinic acid,8.47,1,0.45,0.78,1.17,5.07,eq2
+2A,2,44,succinic acid,succinic acid,8.47,2,0.22,1.71,0.25,1.07,eq2
+2A,2,44,succinic acid,succinic acid,8.47,3,0.21,1.65,0.30,1.31,eq2
+2A,2,44,succinic acid,succinic acid,8.47,4,0.17,1.74,0.21,0.93,eq2
+2A,2,44,succinic acid,succinic acid,8.47,5,0.00,1.95,0.00,0.00,eq2
+2B,2,44,succinic acid,succinic acid,16.95,1,0.52,0.15,3.86,16.31,eq2
+2B,2,44,succinic acid,succinic acid,16.95,2,0.45,1.18,2.83,11.96,eq2
+2B,2,44,succinic acid,succinic acid,16.95,3,0.42,2.17,1.84,7.78,eq2
+2B,2,44,succinic acid,succinic acid,16.95,4,0.19,3.63,0.38,1.61,eq2
+2B,2,44,succinic acid,succinic acid,16.95,5,0.00,4.01,0.00,0.00,eq2
+3A,3,45,succinate,ammonium,3.75,1,0.54,0.37,1.77,,chemical analysis
+3A,3,45,succinate,ammonium,3.75,2,0.49,0.77,1.36,2.48,chemical analysis
+3A,3,45,succinate,ammonium,3.75,3,0.45,1.35,0.78,1.48,chemical analysis
+3A,3,45,succinate,ammonium,3.75,4,0.42,1.63,0.50,0.90,chemical analysis
+3A,3,45,succinate,ammonium,3.75,5,0.27,1.98,0.15,0.26,chemical analysis
+3A,3,45,succinate,ammonium,3.75,6,0.00,2.13,0.00,0.00,chemical analysis
+3B,3,45,succinate,ammonium,7.50,1,0.54,0.20,3.76,7.14,chemical analysis
+3B,3,45,succinate,ammonium,7.50,2,0.50,1.43,2.53,4.24,chemical analysis
+3B,3,45,succinate,ammonium,7.50,3,0.44,2.36,1.60,3.26,chemical analysis
+3B,3,45,succinate,ammonium,7.50,4,0.37,3.26,0.70,1.16,chemical analysis
+3B,3,45,succinate,ammonium,7.50,5,0.26,3.59,0.37,0.38,chemical analysis
+3B,3,45,succinate,ammonium,7.50,6,0.17,3.59,0.37,0.18,chemical analysis
+3B,3,45,succinate,ammonium,7.50,7,0.00,3.96,0.00,0.10,chemical analysis

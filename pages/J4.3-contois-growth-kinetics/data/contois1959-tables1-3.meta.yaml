@@ -1,0 +1,80 @@
+# Provenance sidecar. Schema: docs/data-strategy.md
+dataset_id: contois1959-tables1-3
+title: >
+  Tables 1, 2 and 3 of Contois (1959), journal pp. 44-45 (PDF pp. 5-6): specific
+  growth rate, population density and limiting-nutrient concentration of six
+  steady chemostat cultures of Aerobacter aerogenes, transcribed cell by cell.
+status: complete
+
+source:
+  authors: ["Contois, D. E."]
+  year: 1959
+  title: >
+    Kinetics of bacterial growth: relationship between population density and
+    specific growth rate of continuous cultures
+  container: "Journal of General Microbiology 21, 40-50 (1959)"
+  doi: "10.1099/00221287-21-1-40"
+  tables: "Table 1 and Table 2, p. 44 (PDF p. 5); Table 3, p. 45 (PDF p. 6)"
+  footnotes_as_printed: >
+    Tables 1 and 2: "* Values of R and Pe are averages of several determinations."
+    "+ This term is an estimate of the concentration of the limiting nutrient in
+    units of population density. The quantity cS0 is constant for each culture and
+    equal to the value of Pe at R equal to zero." "++ Estimates of this term were
+    calculated by means of equation (2) in the text and are expressed as
+    millimoles per l." Table 3: "* Values of R, Pe, and Se are averages of several
+    determinations." and "++ Estimates of this term were made by direct chemical
+    analysis and are expressed in millimoles per l." (daggers printed as daggers)
+
+acquisition:
+  method: transcription
+  detail: >
+    PDF pages 5 and 6 rendered with `pdftoppm -r 400 -gray`, the scan's native
+    resolution (CCITT bilevel at 400 ppi), and read in crops of each culture block
+    at digit scale. The text layer was not used. Every cell is stored as printed
+    (two decimals, the British mid-dot written as a point). The one dash of the
+    tables (3A row 1, Se) is left empty. S0 is the feed concentration printed in
+    each culture's heading ("limiting at a concentration of ... mM. in the
+    inflowing medium").
+  ppi_native: 400
+  rendered_at_ppi: 400
+  date: 2026-11-29
+  operator: "Claude Opus 5.5 (assisted)"
+
+transcription_checks:
+  column_identity: >
+    Pe + (cS0 - Pe) = cS0 with cS0 the Pe of the culture's R = 0 row: 33 of 35
+    rows exact; 2A row 2 (1.71 + 0.25 = 1.96 against 1.95) and 3A row 1
+    (0.37 + 1.77 = 2.14 against 2.13) are off by 0.01, inside the 0.015 rounding
+    allowance of three rounded entries, so not misprints. The identity also
+    separates the look-alike digits 3 and 8 of this typeface.
+  eq2_column: >
+    Every Table 1-2 Se with R > 0 (18 rows) follows from Se = S0 (cS0 - Pe)/cS0
+    within the propagated half units of its four printed entries; Table 3's Se is
+    a measurement and differs from eq. (2) by up to 0.55 mM.
+  what_it_cannot_check: >
+    R has no companion column; a misread R is checked only by its row's position
+    in the monotone R column of each culture.
+
+estimated_error: >
+  Half a unit of the last printed digit (0.005) in every cell. The paper states a
+  replicate standard error of R of c. 2 % of the mean (p. 42); no error is stated
+  for Pe or Se. The number of determinations behind each average is not printed.
+
+columns:
+  - {name: culture, unit: "-", description: "culture label as printed (1A, 1B, 2A, 2B, 3A, 3B)"}
+  - {name: table, unit: "-", description: "table number"}
+  - {name: journal_page, unit: "-", description: "journal page of the table"}
+  - {name: carbon_source, unit: "-", description: "carbon source named in the culture heading"}
+  - {name: limiting_nutrient, unit: "-", description: "limiting nutrient named in the culture heading"}
+  - {name: S0_mM, unit: "mM", description: "limiting nutrient in the inflowing medium, from the heading"}
+  - {name: row, unit: "-", description: "row number within the culture, top to bottom"}
+  - {name: R_per_h, unit: "1/h", description: "specific growth rate R (equal to the dilution rate at equilibrium)"}
+  - {name: Pe_OD, unit: "optical density", description: "population density at equilibrium, Beckman DU, 1.0 cm, 420 mu (p. 41)"}
+  - {name: cS0_minus_Pe_OD, unit: "optical density", description: "(cS0 - Pe), the limiting nutrient in units of population density"}
+  - {name: Se_mM, unit: "mM", description: "limiting nutrient at equilibrium; empty where a dash is printed"}
+  - {name: Se_route, unit: "-", description: "eq2 (Tables 1-2, computed by eq. 2) or chemical analysis (Table 3)"}
+
+rows: 35
+license: >
+  Transcription of tables of experimental measurements from a 1959 journal
+  article. No page image is reproduced and the PDF is not committed.
