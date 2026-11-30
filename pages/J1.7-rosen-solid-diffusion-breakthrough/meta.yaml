@@ -58,7 +58,8 @@ agreement: >
   of the stated range is 0.0140 <!-- claim: r3_a_T --> of the feed (0.0128 <!-- claim: r3_a_gx50_nu0 -->
   without a film), and it reaches 0.01 only from a bed length group of
   81.3 <!-- claim: r3_gx_a_nu0 --> (no film) and 121.9 <!-- claim: r3_gx_a_nu0p01 -->
-  (largest film group): the statement does not hold in this reading. In throughput on fractions
+  (largest film group): as a sharp bound the statement does not hold in this reading;
+  at the one digit the paper prints, 0 <!-- claim: r3_a_nodes_round_fail --> ladder nodes fail. In throughput on fractions
   0.05 <!-- claim: r3_band_lo --> to 0.95 <!-- claim: r3_band_hi --> its largest error there is
   0.73 % <!-- claim: r3_b_T -->, and it holds from 30.9 <!-- claim: r3_gx_b_nu0 --> and
   32.2 <!-- claim: r3_gx_b_nu0p01 -->: within "1 percent" on that band. The largest error sits at
