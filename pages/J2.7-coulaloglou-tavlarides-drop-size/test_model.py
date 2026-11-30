@@ -48,7 +48,8 @@ def test_check_value_d32():
 def test_stored_claim():
     """A stored claim of the page is reproduced: breakage alone at the calibrated S."""
     stored = load_claims(PAGE)
-    m = SteadyPBE(8, N_T, PHI_T, stored["r3_S"], x_from_efficiency())
+    page_p = replace(PRINTED, theta=PRINTED.theta / 60)   # the page's reading: theta = 10 in the kernels' unit
+    m = SteadyPBE(8, N_T, PHI_T, stored["r3_S"], x_from_efficiency(), p=page_p)
     d32b = m.stats(m.breakage_only())["d32"] * 10
     assert abs(d32b / stored["r3_d32_brk_mm"] - 1) < 1e-6
 
