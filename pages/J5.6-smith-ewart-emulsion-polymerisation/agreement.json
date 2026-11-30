@@ -137,15 +137,15 @@
     },
     "r1_asym_dev": {
       "kind": "value",
-      "value": -3.5363111522412893e-07,
+      "value": -3.53678463337892e-05,
       "rtol": 1e-06
     },
     "r1_asym_gap": {
       "kind": "bound",
-      "value": 0.00021983845417161696,
+      "value": 0.0003537591434445986,
       "max": 0.001,
       "basis": "chosen",
-      "note": "asymptote of the slope: O(1/a) remainder and round-off at a = 3e5"
+      "note": "asymptote of the slope: O(1/a) remainder and round-off at a = 2828"
     },
     "r1_eq8_alpha": {
       "kind": "value",

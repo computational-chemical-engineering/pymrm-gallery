@@ -23,13 +23,14 @@ diffusion; the paper's model is solid diffusion, and the page uses it.
 
 ## Findings
 
-- **Reading (a), concentration: the statement does not hold at its lower end.** The
+- **Reading (a), concentration: above a sharp "1 percent" at the lower end, inside its rounding everywhere.** The
   largest error of eq. 37 is 0.0128 <!-- claim: r3_a_gx50_nu0 --> of the feed at the
   shortest stated bed without a film and 0.0140 <!-- claim: r3_a_T --> with the largest
   stated film; it falls to the stated "1 percent" at a bed length group of 81.3 <!-- claim: r3_gx_a_nu0 -->
-  and 121.9 <!-- claim: r3_gx_a_nu0p01 --> respectively. It exceeds "1 percent" at
+  and 121.9 <!-- claim: r3_gx_a_nu0p01 --> respectively. Taken as a sharp bound, "1 percent" is exceeded at
   12 <!-- claim: r3_a_nodes_fail --> of the 40 <!-- claim: r3_nodes_big_total --> ladder
-  nodes inside the stated range. With the largest film its floor, however long
+  nodes inside the stated range; at the one digit the paper prints, at
+  0 <!-- claim: r3_a_nodes_round_fail -->. With the largest film its floor, however long
   the bed, is 0.0059 <!-- claim: r3_floor_nu0p01 -->.
 - **Reading (b), throughput on fractions 0.05 <!-- claim: r3_band_lo --> to 0.95 <!-- claim: r3_band_hi -->: within "1 percent".**
   The largest error is 0.59 % <!-- claim: r3_b_gx50_nu0 --> and 0.73 % <!-- claim: r3_b_T -->
@@ -50,7 +51,7 @@ diffusion; the paper's model is solid diffusion, and the page uses it.
   1 <!-- claim: r2_u_cells_off_print --> of the 5 <!-- claim: r2_u_total --> finite entries; at the σθ row printed "1.0" the print "0.808" is
   12.8 <!-- claim: r2_u_st1p0_halfunits --> half-units from 0.814416 <!-- claim: r2_u_st1p0 -->.
   The saddle-point columns: λ0 misses its print in
-  3 <!-- claim: r2_l0_cells_off_print --> of 6 <!-- claim: r2_l0_total --> rows; u0 in
+  3 <!-- claim: r2_l0_cells_off_print --> of 6 <!-- claim: r2_l0_total --> rows, two of them at the rounding boundary (at most 1.01 <!-- claim: r2_l0_second_halfunits --> half-units); u0 in
   6 <!-- claim: r2_u0_cells_off_print -->, δ0 in 5 <!-- claim: r2_d0_cells_off_print -->,
   u0(1 + δ0) in 6 <!-- claim: r2_p_cells_off_print --> of 7 <!-- claim: r2_sp_total -->. Rosen's last
   column agrees with his own printed $u_0$ and $\delta_0$ in every row
