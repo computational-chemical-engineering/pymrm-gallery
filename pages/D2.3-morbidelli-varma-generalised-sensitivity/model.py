@@ -263,7 +263,7 @@ def _width(x, v):
 
 def crit_row(other, eps, by="psi", window=(0.05, 1e4), cols=range(10), n=1.0, thi=0.0,
              rate=RATE, find_roots=None, n_scan=40, rtol=1e-12, rtol_scan=1e-9,
-             rel_h=3e-4, h_width=0.0125):
+             rel_h=3e-4, h_width=0.0125, xtol_rel=1e-13):
     """Critical psi (``by="psi"``) or B (``by="B"``) of every column of one table row.
 
     A scan of the whole window (log grid, ``n_scan`` points, all ten objectives
@@ -335,7 +335,7 @@ def crit_row(other, eps, by="psi", window=(0.05, 1e4), cols=range(10), n=1.0, th
             d2 = (obj(x + h / 2) - obj(x - h / 2)) / h
             return (4 * d2 - d1) / 3
 
-        r = find_roots(dobj, xs[0], xs[2], n_scan=3, xtol=1e-13 * xs[1])
+        r = find_roots(dobj, xs[0], xs[2], n_scan=3, xtol=xtol_rel * xs[1])
         if len(r["roots"]) != 1:
             raise RuntimeError(f"crit_row column {c} at {by} other = {other:g}: {r['message']}")
         out["crit"][c] = r["roots"][0]

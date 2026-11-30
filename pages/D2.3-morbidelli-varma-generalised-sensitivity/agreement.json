@@ -713,6 +713,20 @@
       "value": 0.040450454584131545,
       "rtol": 1e-06
     },
+    "r5_psic_budget": {
+      "kind": "bound",
+      "value": 1.575353181237915e-10,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "ODE rtol 1e-10, difference step 0.05 of psi_c, root xtol 1e-10 psi_c, all at once"
+    },
+    "r4_B_root_budget": {
+      "kind": "bound",
+      "value": 1.02976960292267e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "B threshold at the page's root tolerance against 1e-9"
+    },
     "r1_n_round_S_0616": {
       "kind": "exact",
       "value": 1,
@@ -734,6 +748,16 @@
     "r1_hu_S_B0": {
       "kind": "value",
       "value": 1.9167946152782722,
+      "rtol": 1e-06
+    },
+    "r1_hu_S_max_nonB0": {
+      "kind": "value",
+      "value": 1.1044694005821754,
+      "rtol": 1e-06
+    },
+    "r1_hu_S_min_nonB0": {
+      "kind": "value",
+      "value": 1.02685195507779,
       "rtol": 1e-06
     },
     "r1_hu_fig7_max": {
@@ -942,6 +966,21 @@
       "kind": "value",
       "value": 0.0010617676744206772,
       "rtol": 0.0001
+    },
+    "r2_miss_deficit_max": {
+      "kind": "value",
+      "value": 0.0010617676744206772,
+      "rtol": 0.0001
+    },
+    "r2_miss_deficit_max15": {
+      "kind": "value",
+      "value": 0.00039218233855808915,
+      "rtol": 0.0001
+    },
+    "r2_miss_Bge20_hu": {
+      "kind": "value",
+      "value": 1.0221406005070932,
+      "rtol": 1e-06
     },
     "r2_miss_t2_B3_B01_band": {
       "kind": "value",
@@ -1199,6 +1238,10 @@
       "value": 28,
       "margin": 0.04010735067263482,
       "min_margin": 0.001
+    },
+    "r4_t4_n_dagger": {
+      "kind": "exact",
+      "value": 4
     },
     "r4_t4_n_dagger_match": {
       "kind": "exact",
@@ -1543,6 +1586,14 @@
       "h = exp(theta) at eps > 0",
       "every printed number one unit up in its last digit"
     ],
+    "r1_hu_S_max_nonB0": [
+      "h = exp(theta) at eps > 0",
+      "every printed number one unit up in its last digit"
+    ],
+    "r1_hu_S_min_nonB0": [
+      "h = exp(theta) at eps > 0",
+      "every printed number one unit up in its last digit"
+    ],
     "r1_hu_fig7_max": [
       "h = exp(theta) at eps > 0",
       "every printed number one unit up in its last digit"
@@ -1832,9 +1883,21 @@
     "r2_miss_t3_B30_B02_deficit": [
       "every printed number one unit up in its last digit"
     ],
+    "r2_miss_deficit_max": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_deficit_max15": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r2_miss_Bge20_hu": [
+      "every printed number one unit up in its last digit"
+    ],
     "r4_t4_n_within": [
       "every printed number one unit up in its last digit",
       "Table 4 dagger rows scanned to psi = 0.1 only"
+    ],
+    "r4_t4_n_dagger": [
+      "double daggers read as numbers"
     ],
     "r4_t4_n_dagger_match": [
       "Table 4 dagger rows scanned to psi = 0.1 only"
@@ -1919,11 +1982,17 @@
     ],
     "r2_dagger_t3_B4_psi02": [
       "double-dagger rows at order n = 1.05"
+    ],
+    "r5_psic_budget": [
+      "psi_c re-solved with ODE rtol 1e-6"
+    ],
+    "r4_B_root_budget": [
+      "B thresholds with root tolerance 1e-2"
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 25,
+    "recorded": 25
   },
   "rows_nan": {
     "T_psic_S_eps": [

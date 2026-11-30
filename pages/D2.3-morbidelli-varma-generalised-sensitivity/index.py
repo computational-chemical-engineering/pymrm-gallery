@@ -248,6 +248,8 @@ class Cfg:
     fd_ratio: float = 2.0
     comp_dpsi: float = 0.0
     n_dagger: float = 1.0
+    bud_rtol: float = 1e-10          # psi_c budget: ODE tolerance of the perturbed solve
+    bud_xtol_B: float = 1e-4         # root tolerance of the B thresholds
 
 
 C0 = Cfg(tb=TB, pr=PR)
@@ -341,6 +343,10 @@ def part_F4_printed(cfg, M, r, fig7):
         M[f"r1_n_round_{nm}"] = int(sum(abs(x) <= 1 for x in h))
         M[f"r1_n_round_{nm}__margin"] = min(abs(abs(x) - 1) for x in h)
     M["r1_hu_S_B0"] = hS[1]
+    # the normalised maxima that miss the boxed 0.616 apart from the B0 curve (index 1)
+    far = [abs(x) for i, x in enumerate(hS) if i != 1 and abs(x) > 1]
+    M["r1_hu_S_max_nonB0"] = max(far, default=float("nan"))
+    M["r1_hu_S_min_nonB0"] = min(far, default=float("nan"))
     M["r1_hu_fig7_max"] = max(abs(x) for x in hB)
 
 
@@ -391,7 +397,17 @@ def compare_tables(cfg, M, rows, cells=None):
         vmax = rows[(tab, B)]["vmax"][k]
         vp = objectives(float(p), "psi", B, eps, rate=cfg.rate)[k]
         M[key + "_deficit"] = 1 - vp / vmax
+    M["r2_miss_deficit_max"] = max((M[f"r2_miss_t{o[0]}_B{o[1]}_{o[2]}{o[3]}_deficit"] for o in M["_miss"]),
+                                   default=float("nan"))
+    dfs = sorted((M[f"r2_miss_t{o[0]}_B{o[1]}_{o[2]}{o[3]}_deficit"] for o in M["_miss"]), reverse=True)
+    M["r2_miss_deficit_max15"] = dfs[1] if len(dfs) > 1 else float("nan")   # the largest of all but one
+    M["r2_miss_Bge20_hu"] = max((abs(o[7]) for o in M["_miss"] if o[1] >= 20), default=float("nan"))
     return out
+
+
+def lab(o):
+    """Label of a miss tuple: table, B, column."""
+    return f"Table {o[0]}, $B$ = {o[1]}, {o[2]}({o[3]})"
 
 
 def part_bands(cfg, M, rows, miss):
@@ -535,6 +551,7 @@ def part_t4_printed(cfg, M, t4):
     M["r4_t4_n_numeric"] = len(num)
     M["r4_t4_n_within"] = sum(abs(h) <= 1 for h in num)
     M["r4_t4_n_within__margin"] = min(abs(abs(h) - 1) for h in num if np.isfinite(h))
+    M["r4_t4_n_dagger"] = len(dag)
     M["r4_t4_n_dagger_match"] = int(sum(dag))
     v7 = t4[("a", 7)][0][0]
     M["r4_t4_B7_psi0"] = v7
@@ -554,6 +571,21 @@ def spread(B, eps, rate=RATE, n=1.0, thi=0.0):
         c = r["crit"][:5]
         SPREAD_MEMO[key] = (np.max(c) - np.min(c)) / np.mean(c)
     return SPREAD_MEMO[key]
+
+
+def part_budget(cfg, M):
+    """Error budget of the critical values: psi_c at T with the ODE tolerance, the difference step
+    and the root tolerance all changed, and the B threshold of R4 with a tighter root tolerance."""
+    ref = M["T_psic_S_psi0"] if "T_psic_S_psi0" in M else BASE["T_psic_S_psi0"]
+    alt = crit_row(T_B, T_EPS, window=WINDOW, cols=[0], rate=cfg.rate, find_roots=find_roots,
+                   rtol=cfg.bud_rtol, rel_h=0.05, xtol_rel=1e-10)
+    M["r5_psic_budget"] = abs(alt["crit"][0] / ref - 1)
+    lo, hi = SPREAD_RANGE[0.1]
+    Bs = [find_roots(lambda B: math.log(spread(B, 0.1, cfg.rate) / 1e-2), lo, hi, n_scan=6, log=True,
+                     xtol=x_)["roots"] for x_ in (cfg.bud_xtol_B, 1e-9)]
+    if any(len(b) != 1 for b in Bs):
+        raise RuntimeError("B threshold budget: no single root")
+    M["r4_B_root_budget"] = abs(Bs[0][0] / Bs[1][0] - 1)
 
 
 def part_spread(cfg, M):
@@ -661,7 +693,7 @@ def part_tube(cfg, M):
 
 import time as _time
 TIMES = {}
-ALL = ("T", "Trow", "F4", "rows", "bands", "dagger", "ae", "t4", "spread", "ext", "tube")
+ALL = ("T", "Trow", "F4", "rows", "bands", "dagger", "ae", "t4", "spread", "ext", "tube", "budget")
 
 
 def study(cfg, parts=ALL):
@@ -703,6 +735,10 @@ def study(cfg, parts=ALL):
         _t = _time.time()
         part_tube(cfg, M)
         TIMES['tube'] = TIMES.get('tube', 0.0) + _time.time() - _t
+    if "budget" in parts:
+        _t = _time.time()
+        part_budget(cfg, M)
+        TIMES['budget'] = TIMES.get('budget', 0.0) + _time.time() - _t
     B_ = {**BASE, **M}
     if "printed" in parts or "F4" in parts:
         part_F4_printed(cfg, M, B_["_rowF4"], B_["_fig7"])
@@ -759,11 +795,13 @@ plt.tight_layout()
 plt.show()
 say("The five maxima of $|S^*_\\phi|$ lie at $\\psi$ = <<a:.6f>> ($\\psi^o$), <<b:.6f>> ($B^o$), "
     "<<c:.6f>> ($T^i$), <<d:.6f>> ($\\varepsilon$) and <<e:.6f>> ($n$); <<nS:d>> of 5 round to the boxed "
-    "0.616 (Fig. 4), the $B^o$ curve sits <<hb:.2f>> half-units from it. The paper reads \"the same value "
+    "0.616 (Fig. 4), the $B^o$ curve sits <<hb:.2f>> half-units from it and the $T^i$, $\\varepsilon$ and $n$ curves "
+    "<<mn:.2f>> to <<mx:.2f>>. The paper reads \"the same value "
     "for ψc (up to three significant figures)\" (p. 97). The five maxima of $|s^*_\\phi|$ lie at "
     "<<f:.6f>> to <<g:.6f>>; <<na:d>> of 5 round to the boxed 0.617 (Fig. 3).",
     a=M["r1_F4_psic_S_psi0"], b=M["r1_F4_psic_S_B0"], c=M["r1_F4_psic_S_Ti"], d=M["r1_F4_psic_S_eps"],
     e=M["r1_F4_psic_S_n"], nS=M["r1_n_round_S_0616"], hb=M["r1_hu_S_B0"],
+    mn=M["r1_hu_S_min_nonB0"], mx=M["r1_hu_S_max_nonB0"],
     f=min(M[f"r1_F4_psic_a_{p}"] for p in PHI), g=max(M[f"r1_F4_psic_a_{p}"] for p in PHI),
     na=M["r1_n_round_a_0617"])
 say("Fig. 7 plots $S^*_\\phi$ against $B$ at the rounded $\\psi$ = 0.616 with a boxed $B_c$ = 20.0. The five "
@@ -786,10 +824,15 @@ say("Fig. 7 plots $S^*_\\phi$ against $B$ at the rounded $\\psi$ = 0.616 with a 
 say("Table 2 ($\\varepsilon$ = 0): <<w2:d>> of <<n2:d>> numeric sensitivity cells within one half-unit; "
     "<<w2b:d>> of <<n2b:d>> at $B \\ge$ 20. Table 3 ($\\varepsilon$ = 0.1): <<w3:d>> of <<n3:d>>; "
     "<<w3b:d>> of <<n3b:d>> at $B \\ge$ 20, among them all ten cells of the row $B$ = 20 (test condition T). "
-    "Of the <<nm:d>> cells beyond one half-unit, <<nb:d>> are at $B \\le$ 10.",
+    "Of the <<nm:d>> cells beyond one half-unit, <<nb:d>> are at $B \\le$ 10; in all but one the objective at "
+    "the printed $\\psi_c$ is within <<d15:.1e>> of its maximum; the exception, <<cm>>, is within <<dm:.1e>>. "
+    "The one cell at $B \\ge$ 20, <<c20>>, is <<h50:.3f>> half-units from the printed digit.",
     w2=M["r2_t2_n_within"], n2=M["r2_t2_n_numeric"], w2b=M["r2_t2_n_within_Bge20"], n2b=M["_t2_n_Bge20"],
     w3=M["r2_t3_n_within"], n3=M["r2_t3_n_numeric"], w3b=M["r2_t3_n_within_Bge20"], n3b=M["_t3_n_Bge20"],
-    nm=len(M["_miss"]), nb=M["r2_n_miss_Ble10"])
+    nm=len(M["_miss"]), nb=M["r2_n_miss_Ble10"], dm=M["r2_miss_deficit_max"],
+    d15=M["r2_miss_deficit_max15"], h50=M["r2_miss_Bge20_hu"],
+    cm=lab(max(M["_miss"], key=lambda o: M[f"r2_miss_t{o[0]}_B{o[1]}_{o[2]}{o[3]}_deficit"])),
+    c20=lab(max((o for o in M["_miss"] if o[1] >= 20), key=lambda o: abs(o[7]))))
 print(f"{'cell':<26}{'printed':>9}{'half-units':>12}{'deficit':>11}{'1e-3 band':>11}")
 for o in M["_miss"]:
     key = f"r2_miss_t{o[0]}_B{o[1]}_{o[2]}{o[3]}"
@@ -864,16 +907,24 @@ plt.show()
 say("The spread of criterion (1) over the five $\\phi$ falls below 1 % from $B$ = <<a1:.3f>> "
     "($\\varepsilon$ = 0), <<b1:.3f>> (0.05) and <<c1:.3f>> (0.1), and below 0.1 % from $B$ = <<a2:.3f>>, "
     "<<b2:.3f>> and <<c2:.3f>> (single roots of the computed spread). At T it is <<sT:.2%>> (<<sT10:.2%>> over "
-    "all ten columns), at F4 <<sF:.3%>>. The paper's \"B > 7 and ε < 0.1\" (p. 98) is therefore not the "
-    "region where the five choices agree: at $\\varepsilon$ = 0.1 that needs $B$ above <<c1:.1f>> for 1 %.",
+    "all ten columns), at F4 <<sF:.3%>>. The paper names no tolerance: it calls the choices "
+    "\"virtually indistinguishable\" for \"even moderate values of B and ε^-1\" (p. 99), and its \"B > 7 and "
+    "ε < 0.1\" (p. 98) marks very sharp maxima, not agreement. Its own Table 3 shows the spread the model gives "
+    "at the test condition ($B$ = 20, $\\varepsilon$ = 0.1), <<sT:.4%>>. Against these spreads the critical "
+    "values carry an error of at most <<eb:.1e>> (ODE tolerance, difference step and root tolerance changed "
+    "together; the tube route agrees within <<gp:.2f>> error estimates), the $B$ thresholds <<bb:.1e>> (root "
+    "tolerance), and the cell comparison is limited by the printed digit on flat maxima (R2 deficit at most "
+    "<<dm:.1e>>).",
     a1=M["r4_B_spread_1pct_eps0"], b1=M["r4_B_spread_1pct_eps0p05"], c1=M["r4_B_spread_1pct_eps0p1"],
     a2=M["r4_B_spread_01pct_eps0"], b2=M["r4_B_spread_01pct_eps0p05"], c2=M["r4_B_spread_01pct_eps0p1"],
-    sT=M["r4_spread_T"], sT10=M["r4_spread10_T"], sF=M["r4_spread_F4"])
+    sT=M["r4_spread_T"], sT10=M["r4_spread10_T"], sF=M["r4_spread_F4"],
+    eb=M["r5_psic_budget"], gp=M["r5_psic_extrap_gap_over_err"], bb=M["r4_B_root_budget"],
+    dm=M["r2_miss_deficit_max"])
 say("**Table 4** (maximum over $B$ at fixed $\\psi$, read at $T^i$ = 1): <<w:d>> of <<n:d>> numeric cells within "
-    "one half-unit; <<nd:d>> of the dagger cells have no maximum in the model. Its $\\psi^o$ column is the "
+    "one half-unit; the model has a maximum over $B$ at each of the <<nt:d>> cells printed \"No solution\" (<<nd:d>> of <<nt:d>> match). Its $\\psi^o$ column is the "
     "$B^o$ column (1) of Tables 2 and 3 (identity E16, here to <<g:.0e>> at F4); at $B$ = 7 the model gives "
     "<<v:.5f>>, <<h4:.2f>> half-units from Table 4's 3.85 and <<h3:.2f>> from Table 3's 3.84.",
-    w=M["r4_t4_n_within"], n=M["r4_t4_n_numeric"], nd=M["r4_t4_n_dagger_match"], g=max(M["r4_e16_gap"], 1e-12),
+    w=M["r4_t4_n_within"], n=M["r4_t4_n_numeric"], nd=M["r4_t4_n_dagger_match"], nt=M["r4_t4_n_dagger"], g=max(M["r4_e16_gap"], 1e-12),
     v=M["r4_t4_B7_psi0"], h4=M["r4_t4_B7_hu_t4"], h3=M["r4_t4_B7_hu_t3"])
 say("**Large B** (Adler-Enig route, $n$ = 1): against eq. 11 with the printed 2.946 the residual is "
     "<<r1:.3%>>, <<r2:.3%>>, <<r3:.3%>> at $B$ = 100, 1000, 10000 ($\\varepsilon$ = 0) and <<q1:.3%>>, "
@@ -986,6 +1037,8 @@ BOUNDS = {
     "v2_quartic_n2_gap": (None, 1e-4, "tolerance", "flat maximum of theta'' located to its noise"),
     "v4_fwd_adj_gap": (None, 1e-10, "identity", STRUCTURAL["v4_fwd_adj_gap"]),
     "v4_companion_over_finest": (None, 1e-2, "chosen", "plan: 100-fold margin under the finest difference"),
+    "r5_psic_budget": (None, 1e-9, "tolerance", "ODE rtol 1e-10, difference step 0.05 of psi_c, root xtol 1e-10 psi_c, all at once"),
+    "r4_B_root_budget": (None, 1e-6, "tolerance", "B threshold at the page's root tolerance against 1e-9"),
     "r5_theta_extrap_gap_over_err": (None, 10.0, "chosen", "plan stop rule: within ten error estimates"),
     "r5_s_psi0_extrap_gap_over_err": (None, 10.0, "chosen", "plan stop rule: within ten error estimates"),
     "r5_psic_extrap_gap_over_err": (None, 10.0, "chosen", "plan stop rule: within ten error estimates"),
@@ -1094,6 +1147,8 @@ DEFECTS = [
     ("tube inlet theta^i = 0.01, not 0", replace(C0, tube_thi=0.01), ("tube",)),
     ("Table 4 dagger rows scanned to psi = 0.1 only", replace(C0, t4_hi=0.1), ("t4dag",)),
     ("finite-difference steps 1.5 apart, labelled 2", replace(C0, fd_ratio=1.5), ("T",)),
+    ("psi_c re-solved with ODE rtol 1e-6", replace(C0, bud_rtol=1e-6), ("budget",)),
+    ("B thresholds with root tolerance 1e-2", replace(C0, bud_xtol_B=1e-2), ("budget",)),
 ]
 CONTROLS = [("control: clean rerun of the cheap parts", C0, ("T", "comp"))]
 claims.define_rows([r_ for r_, _, _ in CONTROLS + DEFECTS])
@@ -1159,6 +1214,10 @@ _open = sorted(k_ for k_ in claims.metrics if k_ not in _caught
                and not claims.metrics[k_].get("structural"))
 print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are failed by at "
       f"least one row; open: {', '.join(_open) or 'none'}")
+
+print("\nclaims no row can move (structural), with the reason:")
+for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structural")):
+    print(f"  {k_}: {STRUCTURAL[k_]}")
 
 # %% [markdown]
 # ## What pymrm adds
