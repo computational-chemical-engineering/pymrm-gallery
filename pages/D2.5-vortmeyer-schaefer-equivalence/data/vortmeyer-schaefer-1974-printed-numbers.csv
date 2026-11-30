@@ -1,0 +1,31 @@
+# Vortmeyer and Schaefer (1974), Chem. Eng. Sci. 29, 485-491, doi 10.1016/0009-2509(74)80059-X. Journal page = PDF page + 484.
+# Every value read from the page images (100 to 600 dpi renders); the text layer was not used. Read with dtype=str.
+quantity,value,unit,where,journal_page,pdf_page,note
+delta_lo,0.7,-,Eq. 9 and Fig. 1 legend,486,2,Yagi's delta for lead shot and steel balls
+delta_hi,0.8,-,Eq. 9 and Fig. 1 legend,486,2,Yagi's delta for glass beads and limestone pieces
+nu18_c,0.89,-,Eq. 18,487,3,Littman and Sliva
+nu18_m,0.41,-,Eq. 18,487,3,
+nu18_Re_lo,0.6,-,Eq. 18,487,3,range of Eq. 18 and of Fig. 1
+nu18_Re_hi,13,-,Eq. 18,487,3,
+nu19_c,1.75,-,Eq. 19,487,3,from Bird Stewart Lightfoot at eps 0.4
+nu19_m,0.49,-,Eq. 19,487,3,
+pr_exp,1/3,-,Eqs. 19 and 19a,487,3,exponent of Pr
+nu19_Re_lo,13,-,Eq. 19,487,3,
+nu19_Re_hi,180,-,Eq. 19,487,3,
+fig2_Re_hi,36,-,Fig. 2 caption,487,3,Fig. 2 covers 13 < Re < 36
+nu19a_c,1.03,-,Eq. 19a,487,3,
+nu19a_m,0.59,-,Eq. 19a,487,3,
+nu19a_Re_lo,180,-,Eq. 19a,487,3,
+eps_fig12,0.4,-,text below Fig. 2,487,3,void fraction assumed for Eqs. 19 and 19a and Figs. 1 and 2
+Pr_fig12,0.71,-,Figs. 1 and 2 legends,487,3,air
+krup_a,0.280,-,Krupiczka relation,489,5,unnumbered equation
+krup_b,0.757,-,Krupiczka relation,489,5,coefficient of log10 eps
+krup_c,0.057,-,Krupiczka relation,489,5,coefficient of log10(lambda_s/lambda_f)
+Re_fig4,15,-,Fig. 4 legend and text,489,5,
+eps_fig4,0.38,-,Fig. 4 legend,489,5,
+L_fig4,0.312,m,Fig. 4 legend,489,5,
+d_fig4,0.003,m,Fig. 4 legend,489,5,printed 0.003m
+theta0_fig4,293,K,Fig. 4 caption,489,5,initial bed temperature
+Tinf_fig4,433,K,Fig. 4 caption,489,5,inlet air temperature
+t1_fig4,200,s,Fig. 4 curve label,489,5,
+t2_fig4,600,s,Fig. 4 curve label,489,5,

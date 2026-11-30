@@ -1,0 +1,51 @@
+dataset_id: vortmeyer-schaefer-1974-fig4
+title: "Figure 4: computed temperature profiles of an initially cold glass bed heated by air, 200 s and 600 s"
+status: complete
+source:
+  authors:
+  - Vortmeyer, D.
+  - Schaefer, R. J.
+  year: 1974
+  container: "Chemical Engineering Science 29, 485-491 (Equivalence of one- and two-phase models for heat transfer processes in packed beds: one dimensional theory)"
+  doi: 10.1016/0009-2509(74)80059-X
+  access: institutional subscription (lawful access); scanned PDF, text layer not used
+  licence: all rights reserved (facts extracted; no page image reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    The authors' computed solutions of their two-phase and one-phase models, digitised
+    (data tier 4 by method); not measurements.
+acquisition:
+  method: digitised
+  figure: Figure 4, journal page 489 (PDF page 5)
+  tool: poppler pdftoppm 600 dpi grey render; numpy row scans (builder script fig4_dig_builder.py in the build notes, not committed)
+  procedure: >
+    Axis calibration on the x-axis line (rows 3932 to 3937, centre 3934.5 = temperature 0), the
+    0.5 tick of the temperature axis (row 3578.5) and the four zeta ticks 0.1 to 0.4 (columns
+    872.5, 1226.5, 1580.5, 1932.5, fitted line: 3534.00 px per unit zeta, zeta = 0 at column
+    519.50). At each temperature level 0.10 to 0.90 in steps of 0.05 the pixel row is scanned
+    for dark runs inside a window per curve; the first two runs are the twin solid lines, left
+    the solid temperature, right the gas temperature (6 to 16 px wide in the rows used; the left run at the foot levels includes the dashed one-phase line). A level is
+    kept only when the two runs are the twin pair (within 60 px). The dashed one-phase line is
+    visible only at the foot and the top and is not digitised. Two rows of the 600 s window
+    fall on the legend lines (zeta near 0.28) and are flagged use = legend; the 200 s level
+    0.50 (curve label) and the 600 s levels 0.10 and 0.85 gave no twin pair and are absent.
+  operator: "Claude Opus 5.5 (assisted; builder re-run of the planning agent's pixel-centre method), reviewed by the gallery maintainers"
+  date: "2026-11-29"
+  estimated_error: >
+    zeta +-0.0003 per line centre (1 px); a shared origin uncertainty of +-0.0014 in zeta
+    (5 px, tick fit against the axis line); temperature levels exact to the row (1/712 per px).
+columns:
+  - {name: curve, unit: "-", description: "time label of the curve, 200s or 600s"}
+  - {name: T, unit: "-", description: "dimensionless temperature level of the scanned row"}
+  - {name: row_px, unit: px, description: "pixel row of the scan (600 dpi render)"}
+  - {name: solid_px_first, unit: px, description: "first dark column of the left line"}
+  - {name: solid_px_last, unit: px, description: "last dark column of the left line"}
+  - {name: gas_px_first, unit: px, description: "first dark column of the right line"}
+  - {name: gas_px_last, unit: px, description: "last dark column of the right line"}
+  - {name: zeta_solid, unit: "-", description: "zeta = x/L of the left line centre (solid temperature)"}
+  - {name: zeta_gas, unit: "-", description: "zeta of the right line centre (gas temperature)"}
+  - {name: use, unit: "-", description: "yes, or legend for a row that hit the legend lines"}
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered
+  by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). The original page images are NOT reproduced.
