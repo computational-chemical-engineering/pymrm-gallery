@@ -16,7 +16,7 @@ Kinetics
 FTTube
     The pymrm finite-volume tube (upwind in z, cylindrical conduction in r).
 march_1d
-    The 1-D model by scipy's Radau, a second route with no pymrm.
+    The 1-D model by scipy's Radau, with no pymrm; the page's 1-D numbers come from it.
 hot_spot
     Bounded maximum of a profile, from a local cubic.
 regrid
@@ -399,7 +399,8 @@ def critical_tc(tube, ceilings, lo, hi, guess=None, step=0.5, min_step=1e-4, jum
     ceilings = sorted(ceilings)
     top = ceilings[-1]
     try:
-        tube.solve(lo, guess=guess, maxfev=maxfev)
+        with np.errstate(over="ignore", invalid="ignore", divide="ignore"):   # a poor guess is retried by the ramp
+            tube.solve(lo, guess=guess, maxfev=maxfev)
     except RuntimeError:                  # a poor guess: ramp up from the flat inlet state
         g = None
         for t in (lo - 24.0, lo - 12.0, lo - 6.0, lo - 3.0, lo):
@@ -416,7 +417,9 @@ def critical_tc(tube, ceilings, lo, hi, guess=None, step=0.5, min_step=1e-4, jum
             h = min(h, max(0.6 * (top - Ta) / slope, min_step))
         b = min(a + h, hi)
         try:
-            tube.solve(b, guess=c_a, maxfev=maxfev)
+            # a trial step past the fold may diverge; it is rejected and retried with half the step
+            with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+                tube.solve(b, guess=c_a, maxfev=maxfev)
             Tb = tube_hot_spot(tube)[0]
         except RuntimeError:
             Tb = np.nan

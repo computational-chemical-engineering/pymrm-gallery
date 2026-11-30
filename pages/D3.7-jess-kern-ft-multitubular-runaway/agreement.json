@@ -274,9 +274,12 @@
       "rtol": 0.0001
     },
     "r3_gap_minus_fig8_gap_K": {
-      "kind": "value",
+      "kind": "bound",
       "value": -0.023365828124468635,
-      "rtol": 0.0001
+      "min": -0.28,
+      "max": 0.28,
+      "basis": "chosen",
+      "note": "model gap minus Fig. 8 gap within the reading error of a difference of two crossings"
     },
     "r3_255_minus_TC1D_K": {
       "kind": "value",
@@ -297,6 +300,11 @@
       "kind": "value",
       "value": 0.42896039641811967,
       "rtol": 1e-07
+    },
+    "r3_255_minus_fig8_1D_K": {
+      "kind": "value",
+      "value": 3.240000000000009,
+      "rtol": 0.0001
     },
     "r5_base_margin_K": {
       "kind": "value",
@@ -597,6 +605,13 @@
       "kind": "value",
       "value": 0.9403146286148076,
       "rtol": 1e-07
+    },
+    "v5_max_ratio": {
+      "kind": "bound",
+      "value": 0.09082159217858633,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "2-D rows: extrapolated value within one error estimate of the second route"
     }
   },
   "quoted": {},
@@ -798,6 +813,16 @@
     "r3_U_for_255": [
       "inlet concentration p/(R T_in) (A3 alternative)"
     ],
+    "v5_max_ratio": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27",
+      "shift run backwards",
+      "s(T) = 1 in R5",
+      "forward differences over 10 % in R4",
+      "finest ladder levels built with 900 (z) and 30 (r) cells",
+      "lambda_rad 15 % high"
+    ],
     "r3_TC2D_450_C": [
       "U_wall dropped from the series",
       "lambda_rad 15 % high"
@@ -843,7 +868,6 @@
     "r3_gap_minus_fig8_gap_K": [
       "U_wall dropped from the series",
       "d_R/(4 lambda) in eq 27",
-      "Fig. 8 read 0.3 K right and 1 K up",
       "lambda_rad 15 % high"
     ],
     "r3_255_minus_TC1D_K": [
@@ -864,6 +888,9 @@
     "r3_TC1D_minus_fig8_K": [
       "U_wall dropped from the series",
       "d_R/(4 lambda) in eq 27"
+    ],
+    "r3_255_minus_fig8_1D_K": [
+      "every printed number one unit up in its last digit"
     ],
     "r5_base_margin_K": [
       "U_wall dropped from the series",

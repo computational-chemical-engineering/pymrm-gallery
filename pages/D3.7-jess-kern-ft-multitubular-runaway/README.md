@@ -18,7 +18,11 @@ finds:
 - with the axial maximum at 450 C as the criterion the limits are
   248.952 <!-- claim: r3_TC2D_450_C --> C (2-D) and 252.189 <!-- claim: r3_TC1D_450_C --> C (1-D),
   a gap of 3.237 <!-- claim: r3_gap_K --> K, the same as Fig. 8 of the paper read at that ceiling
-  (3.26 <!-- claim: r3_fig8_gap_K --> K) and not the printed 8 K; the printed 255 C needs a 1-D
+  (3.26 <!-- claim: r3_fig8_gap_K --> K; the two gaps differ by
+  -0.023 <!-- claim: r3_gap_minus_fig8_gap_K --> K, inside the reading error of a difference) and
+  not the printed 8 K; both limits sit 0.45 <!-- claim: r3_TC2D_minus_fig8_K --> and
+  0.43 <!-- claim: r3_TC1D_minus_fig8_K --> K above Fig. 8's crossings, outside its reading
+  error; the page does not name the cause; the printed 255 C needs a 1-D
   coefficient 1.0542 <!-- claim: r3_U255_over_Uoverall --> times eq 27's value;
 - the gap equals the effect of a 14.9 <!-- claim: r4_gap_in_lam_pct --> % change of the radial
   conductivity (2.167 <!-- claim: r4_S_lam_K_per_10pct --> K for a tenth more conductivity; the
@@ -29,11 +33,15 @@ finds:
   35.22 <!-- claim: r5_post_margin_K --> K, 3.17 <!-- claim: r5_margin_gain_over_gap --> times the
   1-D/2-D gap.
 
-pymrm computes both tubes on one assembly (`construct_convflux_upwind` in z, `construct_grad` and
-`construct_div` in r with the wall in series as a Robin condition, `NumJac`, `newton` on the whole
-grid), the continuation along the cooling temperature and every root (`pymrm.checks.find_roots`),
-and the orders and extrapolations (`pymrm.checks.observed_orders`). The 1-D second route is a
-scipy march; independent check values come from collocation in r with Radau in z.
+pymrm computes the 2-D tube (`construct_convflux_upwind` in z, `construct_grad` and `construct_div`
+in r with the wall in series as a Robin condition, `NumJac`, `newton` on the whole grid) and its
+continuation along the cooling temperature, every root (`pymrm.checks.find_roots`), and the orders
+and extrapolations (`pymrm.checks.observed_orders`). The 1-D numbers come from a scipy march
+(Radau at the operating point, LSODA for the critical roots); the 1-D pymrm finite-volume tube on
+the same assembly is their second route. Independent check values come from collocation in r with
+Radau in z. Claimed numbers: the 2-D values (operating point, 2-D limits, sensitivities, Post
+rescaling) are pymrm; the 1-D values (1-D limits, the 1-D operating point) are scipy; the closed
+forms and Post's arithmetic are numpy.
 
 The page does not claim that 255 C is a typo, that the critical hot spots are physical (the
 kinetics are fitted near the operating range), any plant validation, that Post's cobalt

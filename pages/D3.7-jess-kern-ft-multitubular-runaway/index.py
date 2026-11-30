@@ -59,9 +59,10 @@ from gallery_bootstrap import setup
 setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
 
 # %%
-# Imports. pymrm contributes the 1-D and 2-D tubes (construct_convflux_upwind, construct_grad,
-# construct_div, NumJac, newton) and the checks (find_roots, observed_orders); the 1-D second
-# route is scipy's Radau, the closed forms are numpy (closed_forms.py).
+# Imports. pymrm contributes the 2-D tube (construct_convflux_upwind, construct_grad,
+# construct_div, NumJac, newton) and the checks (find_roots, observed_orders); the 1-D numbers
+# are scipy's march (Radau, LSODA for the critical roots), with the 1-D pymrm tube as their
+# second route; the closed forms are numpy (closed_forms.py).
 import contextlib
 import io
 import re
@@ -259,8 +260,9 @@ def half_units(x, printed):
 # 1200 at $n_r$ = 10 and $n_r$ = 5 to 40 at $n_z$ = 300, combined as
 # $q \approx q_z^{ext} + q_r^{ext} - q(300, 10)$. Other conditions use three grids, (300, 10),
 # (150, 10), (300, 5), with the theoretical orders (1 in z, 2 in r) measured on the full
-# ladders below. The second route for the 1-D model is `model.march_1d` (scipy Radau,
-# rtol 1e-12, an event at $dT/dz = 0$), and for the 2-D model the check values.
+# ladders below. The 1-D numbers come from `model.march_1d` (scipy Radau,
+# rtol 1e-12, an event at $dT/dz = 0$), with the 1-D pymrm tube as their second route; the 2-D
+# model has the check values.
 
 # %%
 NZ, NR = 300, 10
@@ -534,6 +536,7 @@ def part_r3d(cfg, M):
     M["r3_TC2D_minus_247_K"] = g("r3_TC2D_450_C") - _num(pj.TC_2D)
     M["r3_TC2D_minus_fig8_K"] = g("r3_TC2D_450_C") - fx("r0", 450.0)
     M["r3_TC1D_minus_fig8_K"] = g("r3_TC1D_450_C") - fx("1D", 450.0)
+    M["r3_255_minus_fig8_1D_K"] = M["r3_255_minus_TC1D_K"] + M["r3_TC1D_minus_fig8_K"]
     M["r5_base_margin_K"] = g("r3_TC2D_450_C") - (T224 - TK)
 
 
@@ -774,7 +777,7 @@ for name in ALL:                 # the base run, part by part, so BASE fills as 
     M.update(Mp)
     BASE.update(Mp)
     TIMES[name] = time.time() - t0
-print("seconds per part: " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()))
+print("seconds per part (here " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
 # ### Check values
@@ -811,42 +814,71 @@ def check_values():
         P_D_eq9_tau2_m2_s=BASE["r5_D_eq9_tau2"], P_D_JK_gasbasis_500K_m2_s=cf.D_app_jk(500.0, p),
         P_ratio_DJK_over_DPost_500K=BASE["c_DJK_over_DPost_500K"], TP_scale_at_T=BASE["c_scale_post_224"],
     )
-    # grid rows: (value, error estimate)
-    e_tc, err_tc = BASE["r3_TC2D_450_C"], et["err"] + BASE["v4_TC2D_ext3_minus_full_K"]
-    corr_b = abs(BASE["r3_TC2D_450_C"] - BASE["_tc_res"][(NZ, NR)][CEIL])
+    return C
+
+
+def grid_rows(Mx):
+    """The 2-D rows met under V5: (extrapolated value, error estimate) from the study results Mx.
+    A row is built only when its value is in Mx; the error estimates fall back on the base run."""
+    g = lambda k: Mx.get(k, BASE.get(k))
+    G, eo, et = {}, g("_E_op"), g("_E_tc")
+    err_tc = et["err"] + g("v4_TC2D_ext3_minus_full_K")
+    if "_E_op" in Mx:
+        for k, kk in (("Tmax_ax", "Tmax_ax"), ("zmax_ax", "zmax_ax"), ("Tmax_r035dR", "Tmax_r035"),
+                      ("zmax_r035dR", "zmax_r035"), ("XCO", "XCO"), ("XH2", "XH2"), ("SCH4", "SCH4"),
+                      ("SCO2", "SCO2"), ("T_axis_z1p5", "T_axis_z1p5"), ("Twint1_z1p5", "Twint1"),
+                      ("Twint2_z1p5", "Twint2")):
+            G[f"T2D_{k}"] = (eo[kk]["ext"], eo[kk]["err"])
+    tr = g("_tc_res")[(NZ, NR)]
+    corr_b = abs(g("r3_TC2D_450_C") - tr[CEIL])
+
     def err3(e3, q0):            # three-grid error, scaled from the base case
         return err_tc * max(abs(e3 - q0) / corr_b, 0.1)
-    G = {f"T2D_{k}": (eo[kk]["ext"], eo[kk]["err"]) for k, kk in (
-        ("Tmax_ax", "Tmax_ax"), ("zmax_ax", "zmax_ax"), ("Tmax_r035dR", "Tmax_r035"),
-        ("zmax_r035dR", "zmax_r035"), ("XCO", "XCO"), ("XH2", "XH2"), ("SCH4", "SCH4"), ("SCO2", "SCO2"),
-        ("T_axis_z1p5", "T_axis_z1p5"), ("Twint1_z1p5", "Twint1"), ("Twint2_z1p5", "Twint2"))}
-    tr = BASE["_tc_res"][(NZ, NR)]
-    G["TC_2D_ceil450_C"] = (e_tc, err_tc)
-    G["TC_2D_ceil400_C"] = (BASE["r3_TC2D_400_C"], err3(BASE["r3_TC2D_400_C"], tr[CEIL400]))
-    G["TC_gap_1D_minus_2D_ceil450_K"] = (BASE["r3_gap_K"], err_tc)
-    G["T2D_margin_K"] = (BASE["r5_base_margin_K"], err_tc)
-    for k_, n_ in (("TC_2D_lam_x1p05_ceil450_C", "r4_TC2D_lam_plus_C"), ("TC_2D_aint_x1p05_ceil450_C", "r4_TC2D_aint_plus_C"),
-                   ("TP2D_TC_ceil450_C", "r5_post_TC2D_C"), ("TP2D_Tcool_same_XCO_C", "r5_post_Tx_C")):
-        G[k_] = (BASE[n_], 2 * err_tc)
-    G["TP2D_margin_K"] = (BASE["r5_post_margin_K"], 4 * err_tc)
-    G["TP2D_Tmax_ax"] = (BASE["r5_post_Tmax_224_C"], eo["Tmax_ax"]["err"] * 2)
-    G["TP2D_XCO"] = (BASE["r5_post_XCO_224"], eo["XCO"]["err"] * 2)
-    ratios = {k: abs(v - CV.loc[k, "value"]) / e for k, (v, e) in G.items()}
-    for k in G:
-        C[k] = CV.loc[k, "value"] if ratios[k] <= 10.0 else G[k][0]   # met under V5
-    return C, ratios, G
+    if "r3_TC2D_450_C" in Mx:
+        G["TC_2D_ceil450_C"] = (Mx["r3_TC2D_450_C"], err_tc)
+    if "r3_TC2D_400_C" in Mx:
+        G["TC_2D_ceil400_C"] = (Mx["r3_TC2D_400_C"], err3(Mx["r3_TC2D_400_C"], tr[CEIL400]))
+    for k_, n_, e_ in (("TC_gap_1D_minus_2D_ceil450_K", "r3_gap_K", err_tc), ("T2D_margin_K", "r5_base_margin_K", err_tc),
+                       ("TC_2D_lam_x1p05_ceil450_C", "r4_TC2D_lam_plus_C", 2 * err_tc),
+                       ("TC_2D_aint_x1p05_ceil450_C", "r4_TC2D_aint_plus_C", 2 * err_tc),
+                       ("TP2D_TC_ceil450_C", "r5_post_TC2D_C", 2 * err_tc),
+                       ("TP2D_Tcool_same_XCO_C", "r5_post_Tx_C", 2 * err_tc),
+                       ("TP2D_margin_K", "r5_post_margin_K", 4 * err_tc),
+                       ("TP2D_Tmax_ax", "r5_post_Tmax_224_C", eo["Tmax_ax"]["err"] * 2),
+                       ("TP2D_XCO", "r5_post_XCO_224", eo["XCO"]["err"] * 2)):
+        if n_ in Mx:
+            G[k_] = (Mx[n_], e_)
+    return G
 
 
-CVC, V5R, V5G = check_values()
+def v5_ratios(Mx):
+    """|extrapolated - check value| / error estimate for every 2-D row Mx holds."""
+    G = grid_rows(Mx)
+    return {k: abs(v - CV.loc[k, "value"]) / e for k, (v, e) in G.items()}, G
+
+
+CVC = check_values()
+V5R, V5G = v5_ratios(BASE)
+BASE["v5_max_ratio"] = max(V5R.values())
 print("2-D rows, |extrapolated - check value| / error estimate:")
 for k, r_ in V5R.items():
     print(f"  {k:32s} {V5G[k][0]:.9g} (error estimate {V5G[k][1]:.1e}): {r_:.2f}")
+assert BASE["v5_max_ratio"] <= 10.0, "V5: a 2-D row is further than ten error estimates from its check value"
+# The table needs a value for every row; the grid rows get their extrapolated values and are judged by
+# V5 above, so only a failure of a row that is not a grid row stops the page.
 with contextlib.redirect_stdout(io.StringIO()):
-    DEV = assert_check_values(CVC, page=PAGE)
-say("Check values: <<n:d>> of <<t:d>> rows agree, <<g:d>> of them 2-D grid rows met within ten error "
-    "estimates of the extrapolated value (largest ratio <<w:.2f>>); the other rows agree within their own "
-    "tolerance (worst relative deviation <<d:.1e>>).", n=len(DEV), t=len(CV), g=len(V5R),
-    w=max(V5R.values()), d=max(abs(v) for k, v in DEV.items() if k not in V5R))
+    try:
+        assert_check_values({**CVC, **{k: v for k, (v, _) in V5G.items()}}, page=PAGE)
+    except AssertionError as e_:
+        _bad = [ln for ln in str(e_).splitlines()[1:] if ln.split(":")[0].strip() not in V5G]
+        if _bad:
+            raise AssertionError("check value(s) fail:\n" + "\n".join(_bad)) from None
+DEV = {k: float(v) / float(CV.loc[k, "value"]) - 1.0 for k, v in CVC.items()}
+assert len(DEV) + len(V5G) == len(CV) and all(abs(d_) <= float(CV.loc[k, "rtol"]) for k, d_ in DEV.items())
+say("Check values: <<n:d>> of <<t:d>> rows agree within their own tolerance (worst relative deviation "
+    "<<d:.1e>>); the other <<g:d>> are 2-D grid rows, met when the extrapolated value lies within ten "
+    "error estimates of the check value (largest ratio <<w:.2f>>).",
+    n=len(DEV), t=len(CV), g=len(V5R), w=BASE["v5_max_ratio"], d=max(abs(v) for v in DEV.values()))
 
 # %% [markdown]
 # ## Results
@@ -926,7 +958,7 @@ say("With the axial maximum at 450 C as the criterion, the 2-D tube is critical 
     "<<d1:+.2f>> K (1-D), against a reading error of 0.2 K, and the gaps differ by <<dgg:+.3f>> K. The "
     "printed 1-D limit, 255 C, is <<d255:.2f>> K above the model's and above the paper's own 1-D curve; "
     "the printed 2-D limit, 247 C, is <<d247:.2f>> K below the model's. The model reaches 255 C only with "
-    "$U_{overall}$ = <<U:.2f>> W/(m2 K), <<Ur:.4f>> times eq 27's value, and no printed input gives that. "
+    "$U_{overall}$ = <<U:.2f>> W/(m2 K), <<Ur:.4f>> times eq 27's value. "
     "The two extrapolations of the 2-D limit (three grids and the full ladders) agree to <<e:.1e>> K and the "
     "1-D limit is a march at rtol 1e-10, so every distance above is a property of the model, not of the "
     "grid; against the figure the reading error (0.2 K) decides.", t2=BASE["r3_TC2D_450_C"], t1=BASE["r3_TC1D_450_C"], g=BASE["r3_gap_K"],
@@ -1016,6 +1048,7 @@ say("**V5 check values.** <<n:d>> values from a second route agree (see the chec
 
 # %%
 COUNT_MARGIN = 1e-3
+FIG8_DIFF_ERR = 0.28        # K, reading error of a difference of two crossings (0.2 K each, in quadrature)
 STRUCTURAL = {
     "v2_invariant_max_K": "E18: temperature and the heat released move together under the same operator",
 }
@@ -1025,6 +1058,9 @@ BOUNDS = {
     "v2_invariant_max_K": (None, 1e-8, "identity", STRUCTURAL["v2_invariant_max_K"]),
     "v3_rate": (0.8, 1.2, "theory", "2-D -> 1-D with U = h_w at rate 1/lambda_rad"),
     "v3_rate_coarse": (0.7, 1.3, "theory", "2-D -> 1-D with U = h_w at rate 1/lambda_rad"),
+    "r3_gap_minus_fig8_gap_K": (-FIG8_DIFF_ERR, FIG8_DIFF_ERR, "chosen",
+                                "model gap minus Fig. 8 gap within the reading error of a difference of two crossings"),
+    "v5_max_ratio": (None, 1.0, "chosen", "2-D rows: extrapolated value within one error estimate of the second route"),
     "v4_companion_over_finest": (None, 1e-2, "chosen", "plan: round-off 100 times below the finest difference"),
     "v4_TC2D_ext3_minus_full_K": (None, 5e-3, "chosen", "plan error budget: about 1e-3 K after extrapolation"),
     "v4_1D_Tmax_gap_over_err": (None, 1.0, "chosen", "extrapolated value within one error estimate of the second route"),
@@ -1129,6 +1165,9 @@ for row, c_, parts in CONTROLS + DEFECTS:
         except (ValueError, RuntimeError, np.linalg.LinAlgError, IndexError, KeyError, ZeroDivisionError) as e:
             print(f"{row} [{p_}]: {type(e).__name__}: {str(e)[:90]}")
             CRASH.add(row)
+    _r5 = [r_ for r_ in v5_ratios(Mb)[0].values() if np.isfinite(r_)]   # the check-row comparison under this row
+    if _r5:
+        Mb["v5_max_ratio"] = max(_r5)
     for name in claims.metrics:
         if claims.metrics[name].get("structural"):
             continue
@@ -1157,7 +1196,7 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 print("\nclaims no row can move (structural), with the reason:")
 for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structural")):
     print(f"  {k_}: {STRUCTURAL[k_]}")
-print(f"\nrun time: {time.time() - T_START:.0f} s (" + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
+print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
 # ## What the numbers say
@@ -1169,10 +1208,10 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
     "within half a unit) but not their printed limits. On one definition (450 C on the axis) the 2-D limit "
     "is <<t2:.3f>> C and the 1-D limit <<t1:.3f>> C (extrapolations agreeing to <<e:.0e>> K): a gap of "
     "<<g:.2f>> K, which matches Fig. 8 read at the same ceiling (<<fg:.2f>> K; the difference, <<dgg:+.3f>> K, "
-    "is inside the 0.3 K reading error of a difference) and not the printed 8 K. Both model limits sit "
+    "is inside the <<re:.2f>> K reading error of a difference) and not the printed 8 K. Both model limits sit "
     "<<s2:.2f>> and <<s1:.2f>> K above the figure's crossings, more than its reading error, a common shift "
-    "that leaves the gap alone. The text's 255 C sits "
-    "<<d255:.2f>> K above the 1-D curve of the paper's own figure; the model needs a 1-D coefficient "
+    "that leaves the gap alone. The printed 255 C, in the text and on Fig. 8's label, lies "
+    "<<d255:.2f>> K right of Fig. 8's own 1-D curve; the model needs a 1-D coefficient "
     "<<pc:.1f>> % above eq 27 to reach it. The gap is the effect of a <<gl:.0f>> % change of "
     "$\\lambda_{rad}$ (<<sl:.2f>> K per 10 %) or of a similar change of $\\alpha_{W,int}$ (<<sa:.2f>> K per "
     "10 %), and the pellet diffusivity moves the margin to runaway by <<dm:.1f>> K, <<gg:.1f>> times the "
@@ -1181,14 +1220,14 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
     "and the pellet are each as large or larger.",
     k=BASE["r1_n_within"], n=len(H), t2=BASE["r3_TC2D_450_C"], t1=BASE["r3_TC1D_450_C"],
     g=BASE["r3_gap_K"], fg=BASE["r3_fig8_gap_K"], e=BASE["v4_TC2D_ext3_minus_full_K"],
-    dgg=BASE["r3_gap_minus_fig8_gap_K"], s2=BASE["r3_TC2D_minus_fig8_K"], s1=BASE["r3_TC1D_minus_fig8_K"], d255=BASE["r3_255_minus_TC1D_K"] + BASE["r3_TC1D_minus_fig8_K"],
+    dgg=BASE["r3_gap_minus_fig8_gap_K"], s2=BASE["r3_TC2D_minus_fig8_K"], s1=BASE["r3_TC1D_minus_fig8_K"], d255=BASE["r3_255_minus_fig8_1D_K"], re=FIG8_DIFF_ERR,
     pc=100 * (BASE["r3_U255_over_Uoverall"] - 1), gl=BASE["r4_gap_in_lam_pct"], sl=BASE["r4_S_lam_K_per_10pct"],
     sa=BASE["r4_S_aint_K_per_10pct"], dm=BASE["r5_post_margin_K"] - BASE["r5_base_margin_K"],
     gg=BASE["r5_margin_gain_over_gap"])
 
 # %% [markdown]
-# What the page does not claim: that 255 C is a typo or what Jess and Kern computed (the text
-# and Fig. 8 disagree, and the page reports both against the model); that the hot spots at the
+# What the page does not claim: that 255 C is a typo or what Jess and Kern computed (the printed 255 C,
+# in the text and on Fig. 8's label, lies right of Fig. 8's own 1-D curve, and the page reports both against the model); that the hot spots at the
 # limit are physical (the iron catalyst sinters above about 260 C and eqs 13-15 are fitted near
 # the operating range, so the boundary is located with extrapolated kinetics); any comparison
 # with a plant; that Post's diffusivity, measured for Zr-promoted cobalt on silica, applies to
@@ -1198,17 +1237,19 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 # %% [markdown]
 # ## What pymrm adds
 #
-# pymrm computes both tubes, the continuation along the cooling temperature and the critical
-# roots. The 2-D tube is one steady grid of $(n_z, n_r, 6)$ unknowns:
+# pymrm computes the 2-D tube, the continuation along the cooling temperature and the critical
+# roots; the 1-D numbers come from a scipy march (Radau at the operating point, LSODA for the
+# critical roots), and the 1-D pymrm finite-volume tube on the same assembly is their second
+# route. The 2-D tube is one steady grid of $(n_z, n_r, 6)$ unknowns:
 # `construct_convflux_upwind` in z, `construct_grad` and `construct_div` with `nu = 1` in r
 # with the wall in series as one Robin dictionary, zero radial diffusivity for the five
 # concentrations, the source through `NumJac`, and `newton` for the whole grid, started from
 # the converged state at the last cooling temperature. `pymrm.checks.find_roots` locates
 # every root (the critical temperatures, the equal-conversion temperatures, the coefficients
 # for 255 C and for the 2-D limit, the isothermal closed form, the refit of $D$), and
-# `pymrm.checks.observed_orders` gives the orders and extrapolations. The second routes are
-# not pymrm: scipy's Radau for the 1-D tube, and collocation in r with Radau in z for the
-# check values. The closed forms and Post's arithmetic are numpy. Beyond the paper, the page
+# `pymrm.checks.observed_orders` gives the orders and extrapolations. The claimed 2-D values
+# are pymrm, the claimed 1-D values are scipy, and the check values come from collocation in r
+# with Radau in z. The closed forms and Post's arithmetic are numpy. Beyond the paper, the page
 # adds one definition for both limits, the comparison with Fig. 8, the sensitivities and limit
 # cases of section 7 applied to iron, and the pellet lever from Post et al.
 

@@ -27,7 +27,7 @@ reference:
     doi: 10.1002/aic.690350706
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 240
+runtime_seconds: 205
 datasets:
   - jess-kern-2009-table1.csv
   - jess-kern-2009-printed.csv
@@ -40,16 +40,18 @@ validation:
   - the isothermal FT-only tube against its closed form (partial fractions), with the observed order
   - the adiabatic invariant (temperature against heat released) in every cell of the 1-D and 2-D tubes
   - the 2-D tube approaching the 1-D tube with U = h_w as the radial conductivity grows, at rate 1/lambda
-  - grid ladders in z and r on their own, with observed orders, extrapolation and a round-off companion; the 1-D finite-volume tube against a Radau march
+  - grid ladders in z and r on their own, with observed orders, extrapolation and a round-off companion; the 1-D pymrm finite-volume tube against the scipy march it is checked with
   - selected outputs against independent check values from a second route
   - each non-structural claim has a break row that moves it
 
 adds: >
-  pymrm computes both tubes on one assembly (construct_convflux_upwind in z, construct_grad and
-  construct_div in r with the wall in series as a Robin condition, NumJac, newton on the whole
-  grid), the continuation along the cooling temperature and every root (pymrm.checks.find_roots),
-  and the orders and extrapolations (pymrm.checks.observed_orders). The 1-D second route is
-  scipy's Radau; the closed forms are numpy.
+  pymrm computes the 2-D tube (construct_convflux_upwind in z, construct_grad and construct_div in
+  r with the wall in series as a Robin condition, NumJac, newton on the whole grid) and its
+  continuation along the cooling temperature, every root (pymrm.checks.find_roots), and the orders
+  and extrapolations (pymrm.checks.observed_orders). The 1-D numbers come from a scipy march
+  (Radau at the operating point, LSODA for the critical roots); the 1-D pymrm finite-volume tube
+  on the same assembly is their second route. The 2-D values are pymrm, the 1-D values are scipy,
+  and the closed forms are numpy.
 
 agreement: >
   At 224 C, 6 <!-- claim: r1_n_within --> of 8 printed numbers lie within half a unit (misses: the
