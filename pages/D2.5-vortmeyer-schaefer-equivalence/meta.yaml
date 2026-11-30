@@ -1,0 +1,62 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D2.5
+slug: vortmeyer-schaefer-equivalence
+title: "Vortmeyer-Schaefer equivalence of one- and two-phase bed heat models"
+section: D
+status: planned
+tier: T1
+priority: P2
+structures: [S4, S7]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Vortmeyer, D.", "Schaefer, R. J."]
+  year: 1974
+  container: "Chemical Engineering Science 29, 485-491"
+  doi: 10.1016/0009-2509(74)80059-X
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 120
+datasets:
+  - vortmeyer-schaefer-1974-printed-numbers.csv
+  - vortmeyer-schaefer-1974-statements.csv
+  - vortmeyer-schaefer-1974-fig4.csv
+  - check_values.csv
+
+validation:
+  - >-
+    All check values of an independent route (Laplace transform in time, exact in space,
+    inverted numerically) reproduced within their tolerances: groups, cumulant rates,
+    Figs. 1 and 2 crossings, both models' profiles at two times and the exit variances.
+  - >-
+    The discrete energy balance at every BDF2 step and the exit mean of 1 to round-off; time
+    and space orders on three levels each against the round-off of the march; the
+    approach of the two models as St grows; the Fig. 4 fit repeated on a finer grid.
+
+adds: >
+  Both models of the paper on one pymrm grid (construct_grad, construct_div, ConvFluxTVD with
+  a linear second-order upwind limiter, shapes_d and construct_boundary_value_matrices for the
+  coupled boundary conditions, BlockLayout, compute_boundary_values), exit moments from two
+  steady solves of the same operator, find_roots for every crossing. It measures the size of
+  the one-phase error the paper only illustrates and recovers the unprinted solid
+  conductivity from the digitised Fig. 4; the models are the paper's.
+
+agreement: >
+  No measurements: Fig. 4 is the authors' computed solution, digitised. The gap between its
+  two solid lines is 0.00474 <!-- claim: fig4_gap_mean --> against the model's gas lead
+  1/St = 0.004678 <!-- claim: inv_St_fig4 -->; a fit to the solid line returns
+  lambda_s/lambda_f = 40.4 <!-- claim: fig4_fit_lam --> (36.8 <!-- claim: fig4_fit_lam_origin_lo --> to 44.6 <!-- claim: fig4_fit_lam_origin_hi -->
+  over the 5 px origin uncertainty of the digitisation) with an rms residual of
+  0.0028 <!-- claim: fig4_fit_rms --> in temperature. The largest two-phase minus one-phase
+  difference in that bed is -0.00997 <!-- claim: maxdiff_signed_t005 --> at tau = 0.05.
+
+caveats: >
+  lambda_s/lambda_f, rho_s c_s and the gas properties of Fig. 4 are not printed: the times are
+  fitted and the conductivity ratio is a fit to a digitised figure, not a property of the
+  authors' glass. Pr = 0.71 for Fig. 4 is taken from the legends of Figs. 1 and 2. Figs. 1 and 2
+  compare two correlations and carry no data.

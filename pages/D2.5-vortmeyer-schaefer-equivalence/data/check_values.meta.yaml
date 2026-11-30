@@ -1,0 +1,70 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions and solves at one test condition"
+status: complete
+
+source:
+  authors: ["Vortmeyer, D.", "Schaefer, R. J."]
+  year: 1974
+  container: "Chemical Engineering Science 29, 485-491"
+  doi: "10.1016/0009-2509(74)80059-X"
+  access: >
+    The equations are those of the paper: the two-phase model with negligible gas capacity
+    (Eqs. 5, 6), the one-phase model (Eq. 7), the equivalence lambda_ax = lambda_0 +
+    mdot^2 c^2/(h a) (Eq. 15) and its dimensionless form (Eq. 17), the heat transfer correlations
+    (Eqs. 18, 19, 19a), the boundary conditions (Eqs. 20, 21, 24 for the two-phase model, 25, 26
+    for the one-phase model), Krupiczka's stagnant conductivity relation and the Fig. 4 bed data
+    (p. 489), all read from the page images. The cumulant rates (EQUATIONS.md E11) and the exit
+    moment equations (E12) are derived from those equations in the build plan, not printed in the
+    paper. The values are not read from the paper but computed from its equations by a second
+    route.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  route: >
+    Closed forms in plain Python for the groups, correlations, crossings and cumulant rates; the
+    bed problems by Laplace transform in time, solved exactly in space (cubic and quadratic
+    characteristic roots, the boundary conditions as a 3 x 3 and a 2 x 2 linear system) and
+    inverted by the fixed Talbot rule in mpmath at 40 digits, with exit moments from the Taylor
+    series of the transforms at s -> 0.
+  cross_checks: >
+    Talbot with 32 and 44 nodes agree to 1e-13; the two-phase and one-phase profiles at
+    (zeta, tau) = (0.05, 0.05) against a node-based central-difference method of lines with exact
+    time (scipy expm), Richardson on N = 500 and 1000: 0.4729931502 against 0.4729932099 and
+    0.4827714276 against 0.4827715103; the two-phase exit mean (1.0000000000) and variance
+    (0.0209021734 against 0.0209021734) from the steady moment equations by central differences,
+    Richardson on N = 2000 and 4000; the one-phase exit variance against its closed form to
+    1e-14; the cumulant rates against the Taylor series of the exact growth exponent to 1e-14;
+    the closed-form crossings against brentq roots to 1e-13.
+  resolution: >
+    12 significant digits (rounding up to 5e-12 relative). Each row's rtol is the agreement the
+    page must reach: 1e-11 for closed forms evaluated by the page's functions; 1e-3 for profile
+    values, half-temperature positions and the two-phase exit variance from the pymrm solves;
+    1e-2 for the gas-solid lead (a difference of two roots); 2e-2 for the largest two-phase minus
+    one-phase difference and its location; 5e-2 for the exit-variance gap (a difference of two
+    variances).
+  operator: "Claude Opus 5.5 (assisted): plan agent's script check_values.py (mpmath, numpy, scipy; no pymrm, no page code), 2026-11-29"
+  date: 2026-11-29
+  estimated_error: >
+    None beyond floating point for the closed-form rows (inputs are float64: about 1e-16);
+    below 1e-13 absolute for the Laplace-route rows (Talbot node test); every rtol is at least
+    1e-11 and looser than the route's error.
+
+conditions: >
+  Test condition T, the Fig. 4 bed of p. 489: Re = 15, Pr = 0.71 (the Figs. 1-2 legend value for
+  air), eps = 0.38, L = 0.312 m, d = 0.003 m (L/d = 104), Nu from Eq. 19, a = 6(1 - eps)/d, so
+  St = h a L/(mdot c) = 213.780892872, beta0 = (1 - eps) h/(mdot c) = 0.342597584731;
+  lambda_s/lambda_f = 40 (an assumption: not printed; a fit to the digitised Fig. 4 returns 38.5 to
+  41), so lambda_0/lambda_f = 6.48488400322 by Krupiczka's relation, Pe0 = mdot c L/lambda_0 =
+  170.797195362 and Pe = mdot c L/lambda_ax = 94.943466728 by Eq. 15. Dimensionless variables
+  zeta = x/L and tau = t w/L with w = mdot c/((1 - eps) rho_s c_s); cold bed (0) at tau = 0, inlet
+  gas 1 for tau > 0. Profile rows at tau = 0.05 and 0.15 (names t005, t015), at zeta = 0 (z0) and
+  zeta = tau (zt); theta2 = two-phase solid, u2 = two-phase gas, phi1 = one-phase temperature.
+  Exit rows: moments of the exit-temperature response to an inlet impulse (two-phase exit
+  T_+ = u(1) - theta_zeta(1)/Pe0). Figs. 1-2 rows: eps = 0.4, Pr = 0.71 as stated on p. 487;
+  delta_eff = Re Pr/(6(1 - eps) Nu). Cumulant rows: unbounded bed, rates per unit tau.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; dimensionless as defined in EQUATIONS.md E10 to E12"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
