@@ -1,0 +1,42 @@
+dataset_id: jess-kern-2009-fig8
+title: "Fig. 8 of Jess and Kern (2009): maximum axial temperature against the cooling temperature, digitised"
+status: complete
+
+source:
+  authors: ["Jess, A.", "Kern, C."]
+  year: 2009
+  title: "Modeling of multi-tubular reactors for Fischer-Tropsch synthesis"
+  container: "Chemical Engineering & Technology 32(8), 1164-1175"
+  doi: "10.1002/ceat.200900131"
+  access: >
+    Journal PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No
+    PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: digitised
+  figure: "Fig. 8 (p. 1171)"
+  resolution: "PDF page 8 (journal page = PDF page + 1163) at 300 ppi; axes calibrated on the frame lines (210 and 260 C at x = 171 and 960 px of the crop, 200 and 500 C at y = 551 and 87 px): 15.78 px/K in T_cool, 1.547 px/K in T_max; dark pixels (grey < 128) scanned along columns at whole T_cool and along rows at T_max = 400, 450, 480 C; a point is the centre of a dark run 2 to 6 px wide (line about 3 px)"
+  operator: "Claude Opus 5.5 (assisted), pixel scan in Python"
+  date: 2026-11-30
+  estimated_error: "0.2 K in T_cool, 1 K in T_max (line width and frame calibration)"
+
+conditions: >
+  Iron catalyst, Table 1 conditions, T_in = T_cool. Curve r0 is the two-dimensional model on
+  the axis. Curve pair is the lower line of the column scan, where the two-dimensional curve at
+  r = 0.35 d_R and the one-dimensional curve lie within a line width of each other (216 to 235 C);
+  it is not attributed to either. Curve 1D is the one-dimensional curve in its steep part; the
+  two-dimensional curves at r = 0 and r = 0.35 d_R overlap there and are read as r0. Label
+  leader lines and the dotted tangent construction were excluded by position.
+
+columns:
+  - {name: curve, unit: "-", description: "r0, pair or 1D (see conditions)"}
+  - {name: T_cool_C, unit: "C", description: "inlet and cooling temperature"}
+  - {name: T_max_C, unit: "C", description: "maximum axial temperature"}
+  - {name: read_along, unit: "-", description: "column: T_max read at a set T_cool; row: T_cool read at a set T_max"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v.
+  Rural Telephone, 1991). Extraction for scientific research by a research organisation
+  with lawful access is covered by Art. 15n Auteurswet (implementing DSM Directive (EU)
+  2019/790 Art. 3). No figure or page image is reproduced.

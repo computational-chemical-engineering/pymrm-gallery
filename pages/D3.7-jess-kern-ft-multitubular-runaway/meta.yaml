@@ -1,0 +1,71 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D3.7
+slug: jess-kern-ft-multitubular-runaway
+title: "Fixed-bed FT (ARGE-type)"
+section: D
+status: planned
+tier: T1
+priority: P2
+structures: [S6, S2]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  - authors: ["Jess, A.", "Kern, C."]
+    year: 2009
+    title: "Modeling of multi-tubular reactors for Fischer-Tropsch synthesis"
+    container: "Chemical Engineering & Technology 32(8), 1164-1175"
+    doi: 10.1002/ceat.200900131
+  - authors: ["Post, M. F. M.", "van 't Hoog, A. C.", "Minderhoud, J. K.", "Sie, S. T."]
+    year: 1989
+    title: "Diffusion limitations in Fischer-Tropsch catalysts"
+    container: "AIChE Journal 35(7), 1107-1114"
+    doi: 10.1002/aic.690350706
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 240
+datasets:
+  - jess-kern-2009-table1.csv
+  - jess-kern-2009-printed.csv
+  - jess-kern-2009-fig8.csv
+  - post-1989-table4.csv
+  - post-1989-printed.csv
+  - check_values.csv
+
+validation:
+  - the isothermal FT-only tube against its closed form (partial fractions), with the observed order
+  - the adiabatic invariant (temperature against heat released) in every cell of the 1-D and 2-D tubes
+  - the 2-D tube approaching the 1-D tube with U = h_w as the radial conductivity grows, at rate 1/lambda
+  - grid ladders in z and r on their own, with observed orders, extrapolation and a round-off companion; the 1-D finite-volume tube against a Radau march
+  - selected outputs against independent check values from a second route
+  - each non-structural claim has a break row that moves it
+
+adds: >
+  pymrm computes both tubes on one assembly (construct_convflux_upwind in z, construct_grad and
+  construct_div in r with the wall in series as a Robin condition, NumJac, newton on the whole
+  grid), the continuation along the cooling temperature and every root (pymrm.checks.find_roots),
+  and the orders and extrapolations (pymrm.checks.observed_orders). The 1-D second route is
+  scipy's Radau; the closed forms are numpy.
+
+agreement: >
+  At 224 C, 6 <!-- claim: r1_n_within --> of 8 printed numbers lie within half a unit (misses: the
+  1-D conversion and the CO conversion printed as 32 %). Runaway limits at the 450 C ceiling:
+  2-D 248.952 <!-- claim: r3_TC2D_450_C --> C, 1-D 252.189 <!-- claim: r3_TC1D_450_C --> C,
+  gap 3.237 <!-- claim: r3_gap_K --> K against the printed 8 K and Fig. 8's
+  3.26 <!-- claim: r3_fig8_gap_K --> K. Fig. 8 crossings: both limits lie about
+  0.45 <!-- claim: r3_TC2D_minus_fig8_K --> K above the digitised curves, outside the 0.2 K
+  reading error; 0 <!-- claim: r2_fig8_cross_n_within --> of 6 crossings within it. Post's
+  Table 4: 27 <!-- claim: r5_phi_n_within --> of 29 Thiele moduli within half a unit.
+
+caveats: >
+  The paper defines no runaway criterion; the page uses the cooling temperature at which the
+  axial maximum reaches 450 C and reads Fig. 8 at the same ceiling. The page states its readings
+  of the heats of reaction (per mol of H2), the inlet concentration (constant molar density), the
+  sign of the cooling term of eq 28 and the wall thickness; each is a break row. The limits are
+  located with kinetics fitted near the operating range. The pellet rescaling uses a diffusivity
+  measured for cobalt on silica and is a sensitivity, not a claim about the iron pellet. No plant
+  or reactor data are compared.

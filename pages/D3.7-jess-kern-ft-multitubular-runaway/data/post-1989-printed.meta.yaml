@@ -1,0 +1,40 @@
+dataset_id: post-1989-printed
+title: "Printed constants of Post et al. (1989) used by the page"
+status: complete
+
+source:
+  authors: ["Post, M. F. M.", "van 't Hoog, A. C.", "Minderhoud, J. K.", "Sie, S. T."]
+  year: 1989
+  title: "Diffusion limitations in Fischer-Tropsch catalysts"
+  container: "AIChE Journal 35(7), 1107-1114"
+  doi: "10.1002/aic.690350706"
+  access: >
+    Journal PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No
+    PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 4 footnote (p. 1111), text and Table 5 (p. 1113)"
+  resolution: "PDF pages 5 and 7 (journal page = PDF page + 1106) at 300 ppi; every entry read from the image"
+  operator: "Claude Opus 5.5 (assisted)"
+  date: 2026-11-30
+  estimated_error: "none beyond the printed precision; entries kept as strings (read with dtype=str), ranges split into two rows"
+
+conditions: >
+  Post et al.'s values for D (gas basis), eq 9 inputs and the Wilke and Chang estimate of
+  Table 5; 'about' and 'of the order of' entries are marked in meaning.
+
+columns:
+  - {name: item, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: unit, unit: "-", description: "printed unit"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+  - {name: meaning, unit: "-", description: "what the entry is"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v.
+  Rural Telephone, 1991). Extraction for scientific research by a research organisation
+  with lawful access is covered by Art. 15n Auteurswet (implementing DSM Directive (EU)
+  2019/790 Art. 3). No figure or page image is reproduced.
