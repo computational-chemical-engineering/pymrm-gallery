@@ -4289,10 +4289,11 @@ models:
     title: "Morbidelli and Varma (1982, 1988): generalised parametric sensitivity and runaway"
     description: >
       Whether the runaway boundary of a cooled tube, defined by the largest
-      hot-spot sensitivity, is the same whichever input is perturbed, and from
-      which heat of reaction the printed tables follow cell by cell.
+      hot-spot sensitivity, depends on which input is perturbed, how the computed
+      spread varies with the heat-of-reaction parameter, and how the recomputed
+      critical values compare with the printed tables.
     section: D
-    status: planned
+    status: published
     tier: T1
     priority: P2
     structures: [S2]

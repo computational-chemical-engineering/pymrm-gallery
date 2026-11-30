@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "Morbidelli and Varma (1982, 1988): generalised parametric sensitivity and runaway"
-# description: "Whether the runaway boundary of a cooled tube, defined as the Semenov number of the largest hot-spot sensitivity, is the same whichever input is perturbed, from which heat of reaction the 154 printed critical values follow cell by cell, and how far it lies above the Adler-Enig boundary."
+# description: "Whether the runaway boundary of a cooled tube, defined by the Semenov number at peak hot-spot sensitivity, depends on which input is perturbed, how the recomputed critical values compare with the printed tables, and how far those values lie above the Adler-Enig boundary at the conditions tested."
 # categories: [sec:D, struct:S2, tier:T1, data:tier6, phase:gas-solid]
 # date: 2026-11-30
 # ---
@@ -26,12 +26,15 @@
 # A cooled plug-flow tube with an exothermic reaction (equivalently a Semenov batch with
 # reactant consumption) runs away when its hot spot becomes sensitive to small changes of
 # its inputs. Morbidelli and Varma (1988) define the boundary as the Semenov number
-# $\psi_c$ at which the sensitivity of the hot spot is largest, and claim that the boundary
-# is the same whichever input $\phi$ in $\{\psi^o, B^o, T^i, \varepsilon, n\}$ is perturbed,
-# with either normalisation, and close to the Adler-Enig boundary that their 1982 paper
-# evaluates with one integration. The papers print 154 critical values and no physical
-# data. This page recomputes every one of them, cell by cell, and measures from which heat
-# of reaction $B$ the five choices of $\phi$ agree to 1 % and to 0.1 %.
+# $\psi_c$ at which the sensitivity of the hot spot is largest, and claim that the sensitive
+# region is the same whichever input $\phi$ in $\{\psi^o, B^o, T^i, \varepsilon, n\}$ is
+# perturbed, in cases of practical interest. They give normalised and unnormalised criteria
+# and report that the critical value approaches the Adler-Enig boundary at large $B$. Their
+# 1982 paper gives that boundary by one back-integration per $\beta$ for $n$ = 1. The 1988
+# tables report critical values and double-dagger entries, and the 1982 figures label
+# critical values; neither paper reports experimental reactor data. This page compares the
+# 1988 table entries cell by cell, checks selected 1982 figure labels, and locates where the
+# spread over the five inputs crosses 1 % and 0.1 % in the searched $B$ intervals.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -59,7 +62,7 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 
 # %%
 # Imports. pymrm contributes the tube (upwind convection, construct_div, NumJac, newton,
-# continuation) and the checks (find_roots, observed_orders); the 154 table cells come
+# continuation) and the checks (find_roots, observed_orders); the sensitivity-based table values come
 # from scipy's solve_ivp with sensitivity equations.
 import contextlib
 import io
@@ -130,14 +133,14 @@ def say(text, **v):
 # $$\frac{d\theta}{dz} = F = B - \frac{B}{\psi}\,\frac{\theta}{(1-z)^n h(\theta)},\qquad
 # \theta(0) = \theta^i.$$
 #
-# The hot spot is where $F = 0$; $T^* = 1 + \varepsilon\theta^*$. The objective
+# An interior hot spot is where $F$ crosses zero downwards; there $T^* = 1 + \varepsilon\theta^*$. The objective
 # sensitivities are $s^*_\phi = dT^*/d\phi$ (eq. 34a) and
 # $S^*_\phi = d\ln T^*/d\ln\phi = (\phi/T^*)\,s^*_\phi$ (eq. 34b), with
 # $\psi^o = \varepsilon\psi$, $B^o = \varepsilon B$, $T^i = 1 + \varepsilon\theta^i$.
-# Criterion (1) takes $\psi_c$ at the maximum of $S^*_\phi$ over $\psi$, criterion (2) at the
-# maximum of $s^*_\phi$; column (3) is Adler and Enig's criterion (a positive second
-# derivative of the profile before the hot spot). Table 4 maximises $S^*_\phi$ over $B$ at
-# fixed $\psi$ instead.
+# In this calculation criterion (1) maximises $|S^*_\phi|$ over $\psi$, and criterion (2)
+# maximises $|s^*_\phi|$. Column (3) uses Adler and Enig's criterion of positive curvature of
+# temperature with respect to conversion before the hot spot. The Table 4 calculation
+# maximises $|S^*_\phi|$ over $B$ at fixed $\psi$.
 #
 # | symbol | meaning | code |
 # |---|---|---|
@@ -148,18 +151,21 @@ def say(text, **v):
 # | $s^*_\phi$, $S^*_\phi$ | absolute and normalised sensitivity | `s`, `S` in `t_sens` |
 # | $\alpha$, $\beta$, $\gamma$ (1982) | $B$, $B/\psi$, $1/\varepsilon$ (1988 p. 94) | `ae_*` |
 #
-# Readings (each tested by a number below): eq. 4 prints the cooling term as
-# $(1/\psi^o)(T-1)$, which with the paper's own notation must be $(1/\psi)(T-1)$; the
+# Readings (the break table varies the cooling term, normalisation, fixed groups and
+# sensitivity magnitudes): equation 4 prints the cooling term as $-(1/\psi^o)(T-1)$, which is
+# $-(1/\psi)(T-1)$ in the form consistent with the paper's other equations; the
 # normalisation is by $T^*$, not by $\theta^*$; when $\varepsilon$ varies, $B^o$, $\psi^o$
 # and $T^i$ stay fixed (Table 1); the $\varepsilon$ and $n$ sensitivities are negative and
-# their magnitude is maximised; the Table 4 caption "$T^i$ = 0" is read as $T^i$ = 1. The
-# $\varepsilon = 0$ entries (Table 2) use the limits divided by $\varepsilon$, which leaves
-# every maximum in place.
+# their magnitude is maximised; the Table 4 caption "$T^i$ = 0" is read as $T^i$ = 1. For the
+# $\varepsilon = 0$ comparisons, this page uses the limiting sensitivities, dividing by
+# $\varepsilon$ before taking the limit for the normalised $\psi^o$, $B^o$, $\varepsilon$ and
+# $n$ sensitivities and the unnormalised $n$ sensitivity. For positive $\varepsilon$, this
+# constant rescaling preserves the peak locations.
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# All quantities are dimensionless; neither paper prints a physical value. The tables use
+# All quantities are dimensionless; neither paper reports experimental data or physical reactor parameters. The tables use
 # $n$ = 1 and $T^i$ = 1 ($\theta^i$ = 0). The test condition T is $B$ = 20,
 # $\varepsilon$ = 0.1, $\psi$ = 0.75; F4 is the case of the 1988 Figs. 3, 4 and 7 ($B$ = 20,
 # $\varepsilon$ = 0.05); P82 is the 1982 case ($\gamma$ = 20, $\beta$ = 20, $n$ = 1).
@@ -209,9 +215,9 @@ def pr(cfg, item):
 # Two routes. The table cells come from a march in conversion (`model.hot_spot`,
 # `solve_ivp` DOP853 at rtol 1e-12) with the five sensitivity equations and an event at the
 # hot spot; since $F = 0$ there, $d\theta^*/dp = s_p(z^*)$. Each critical value is the
-# single root of a Richardson central difference of the objective (`model.crit_row`),
-# located by a scan of the whole window $\psi \in [0.05, 10^4]$ and zoomed to the peak's
-# curvature width; a highest node at a window end means no interior maximum. The pymrm
+# single root found for a Richardson central difference of the objective in the selected
+# bracket (`model.crit_row`), after a log-grid scan of $\psi \in [0.05, 10^4]$ refined to the
+# peak's curvature width; a higher endpoint makes the search reject the interior candidate. The pymrm
 # tube (`model.GeneralTube`) is page `D2.1`'s reduced tube generalised to Arrhenius $h$,
 # order $n$ and an inlet temperature: unit-velocity first-order upwind convection,
 # `construct_div`, the source by `NumJac`, `pymrm.newton`. Its hot spot is the vertex of a
@@ -804,21 +810,23 @@ say("The five maxima of $|S^*_\\phi|$ lie at $\\psi$ = <<a:.6f>> ($\\psi^o$), <<
     mn=M["r1_hu_S_min_nonB0"], mx=M["r1_hu_S_max_nonB0"],
     f=min(M[f"r1_F4_psic_a_{p}"] for p in PHI), g=max(M[f"r1_F4_psic_a_{p}"] for p in PHI),
     na=M["r1_n_round_a_0617"])
-say("Fig. 7 plots $S^*_\\phi$ against $B$ at the rounded $\\psi$ = 0.616 with a boxed $B_c$ = 20.0. The five "
+say("Fig. 7 plots the normalised sensitivity curves against $B$ at the rounded $\\psi$ = 0.616, with the "
+    "$\\varepsilon$ and $n$ curves shown as magnitudes and a boxed $B_c$ = 20.0. The five "
     "maxima over $B$ lie at $B$ = <<lo:.4f>> to <<hi:.4f>>; <<n7:d>> of 5 round to 20.0 (largest distance "
     "<<h7:.2f>> half-units). At the unrounded $\\psi_c$ of the $B^o$ column the maximum of $S^*_{\\psi^o}$ "
-    "over $B$ is at $B$ = 20 to <<g16:.0e>> (relative): the identity E16 below. The boxed 20.0 belongs to "
-    "the unrounded $\\psi$, not to the 0.616 in the legend.",
+    "over $B$ is at $B$ = 20 to <<g16:.0e>> (relative): the identity E16 below. The boxed 20.0 is consistent "
+    "with the unrounded $\\psi_c$ of the model's $B^o$ column; at the legend's 0.616, none of the five "
+    "computed maxima rounds to 20.0.",
     lo=min(M[f"r1_fig7_Bc_{p}"] for p in PHI), hi=max(M[f"r1_fig7_Bc_{p}"] for p in PHI),
     n7=M["r1_n_round_fig7_200"], h7=M["r1_hu_fig7_max"], g16=max(M["r1_e16_Bc_gap"], 1e-12))
 
 # %% [markdown]
 # ### R2: Tables 2 and 3, cell by cell
 #
-# Every numeric sensitivity cell is compared in half-units of its last printed digit. A
-# cell beyond one half-unit is listed with the deficit $1 - |S(\psi_{printed})|/\max|S|$
-# and the width of the band where the objective is within 1e-3 of its maximum (relative
-# to $\psi_c$): a flat maximum leaves the printed digit undecidable rather than wrong.
+# Every numeric sensitivity cell is compared in half-units of its last printed digit. For a
+# cell more than one half-unit away, the page reports $1-f(\psi_{\mathrm{printed}})/f_{\max}$
+# and the width of the band where the objective is within 1e-3 of its peak, relative to
+# $\psi_c$, with $f=|S^*_\phi|$ for criterion (1) and $f=|s^*_\phi|$ for criterion (2).
 
 # %%
 say("Table 2 ($\\varepsilon$ = 0): <<w2:d>> of <<n2:d>> numeric sensitivity cells within one half-unit; "
@@ -851,8 +859,8 @@ say("The four sensitivity cells printed \"‡ No runaway for any ψ\": the model
 # %%
 say("**The 1982 case** ($\\gamma$ = 20, $\\beta$ = 20, $n$ = 1): $\\alpha_c$ = <<a0:.6f>>, <<a1:.6f>> and "
     "<<am:.6f>> for $\\theta^i$ = 0, 1, -1, at <<h0:.2f>>, <<h1:.2f>> and <<hm:.2f>> half-units of the printed "
-    "14.31, 12.49 and 14.82 (Figs. 4 to 6). The tangent isocline of Fig. 1b is $\\theta_x$ = <<tx:.5f>>, "
-    "<<htx:.2f>> half-units from the printed 4.55; $\\theta_+$ = <<tp:.4f>> (<<htp:.2f>> half-units of 358.9). "
+    "14.31, 12.49 and 14.82 (Figs. 4 to 6). For the tangent isocline of Fig. 1b the slope is $\\theta_x$ = <<tx:.5f>>, "
+    "<<htx:.2f>> half-units from the printed 4.55. The computed $\\theta_+$ is <<tp:.4f>> (<<htp:.2f>> half-units from 358.9). "
     "At $\\alpha$ = 13 the hot spot is $\\theta^*$ = <<t0:.4f>> ($\\theta^i$ = 0), <<t1:.4f>> (1) and <<tm:.4f>> "
     "(-1): raising $\\theta^i$ by one multiplies it by <<fa:.3f>> and adds <<inc:.3f>>; the paper says \"by a "
     "factor greater than four\" (1982, p. 711), true of the increase, not of the factor. Lowering it by one "
@@ -904,43 +912,42 @@ ax.set(xlabel="B", ylabel="(max - min)/mean of criterion (1) over five phi")
 ax.legend(fontsize=8)
 plt.tight_layout()
 plt.show()
-say("The spread of criterion (1) over the five $\\phi$ falls below 1 % from $B$ = <<a1:.3f>> "
-    "($\\varepsilon$ = 0), <<b1:.3f>> (0.05) and <<c1:.3f>> (0.1), and below 0.1 % from $B$ = <<a2:.3f>>, "
-    "<<b2:.3f>> and <<c2:.3f>> (single roots of the computed spread). At T it is <<sT:.2%>> (<<sT10:.2%>> over "
+say("For $n$ = 1 and $\\theta^i$ = 0, the spread of criterion (1) over the five $\\phi$ crosses 1 % at "
+    "$B$ = <<a1:.3f>> ($\\varepsilon$ = 0), <<b1:.3f>> (0.05) and <<c1:.3f>> (0.1), and 0.1 % at $B$ = "
+    "<<a2:.3f>>, <<b2:.3f>> and <<c2:.3f>>, with one root found per tolerance in each search bracket. At T it is <<sT:.2%>> (<<sT10:.2%>> over "
     "all ten columns), at F4 <<sF:.3%>>. The paper names no tolerance: it calls the choices "
     "\"virtually indistinguishable\" for \"even moderate values of B and ε^-1\" (p. 99), and its \"B > 7 and "
-    "ε < 0.1\" (p. 98) marks very sharp maxima, not agreement. Its own Table 3 shows the spread the model gives "
-    "at the test condition ($B$ = 20, $\\varepsilon$ = 0.1), <<sT:.4%>>. Against these spreads the critical "
-    "values carry an error of at most <<eb:.1e>> (ODE tolerance, difference step and root tolerance changed "
-    "together; the tube route agrees within <<gp:.2f>> error estimates), the $B$ thresholds <<bb:.1e>> (root "
-    "tolerance), and the cell comparison is limited by the printed digit on flat maxima (R2 deficit at most "
-    "<<dm:.1e>>).",
+    "ε < 0.1\" (p. 98) marks very sharp maxima, not agreement. The printed criterion (1) values in Table 3 show "
+    "a spread at the test condition ($B$ = 20, $\\varepsilon$ = 0.1). The computed spread is <<sT:.4%>>. At T, "
+    "the $\\psi^o$ critical value moves by <<eb:.1e>> relative when the ODE tolerance, difference step and "
+    "root tolerance change together, and the tube route agrees within <<gp:.2f>> error estimates. The 1 % $B$ "
+    "crossing at $\\varepsilon$ = 0.1 moves by <<bb:.1e>> relative under the root-tolerance change. At the "
+    "printed values in the R2 misses the objective deficit is at most <<dm:.1e>>.",
     a1=M["r4_B_spread_1pct_eps0"], b1=M["r4_B_spread_1pct_eps0p05"], c1=M["r4_B_spread_1pct_eps0p1"],
     a2=M["r4_B_spread_01pct_eps0"], b2=M["r4_B_spread_01pct_eps0p05"], c2=M["r4_B_spread_01pct_eps0p1"],
     sT=M["r4_spread_T"], sT10=M["r4_spread10_T"], sF=M["r4_spread_F4"],
     eb=M["r5_psic_budget"], gp=M["r5_psic_extrap_gap_over_err"], bb=M["r4_B_root_budget"],
     dm=M["r2_miss_deficit_max"])
 say("**Table 4** (maximum over $B$ at fixed $\\psi$, read at $T^i$ = 1): <<w:d>> of <<n:d>> numeric cells within "
-    "one half-unit; the model has a maximum over $B$ at each of the <<nt:d>> cells printed \"No solution\" (<<nd:d>> of <<nt:d>> match). Its $\\psi^o$ column is the "
-    "$B^o$ column (1) of Tables 2 and 3 (identity E16, here to <<g:.0e>> at F4); at $B$ = 7 the model gives "
+    "one half-unit. The search finds a local maximum over $B$ at a $\\psi$ in the search window for each of the <<nt:d>> cells printed \"No solution\" (<<nd:d>> of <<nt:d>> match). Table 4's $\\psi^o$ column and the "
+    "$B^o$ criterion (1) columns of Tables 2 and 3 share the mixed-partial stationarity condition (E16); the selected model peaks agree to <<g:.0e>> at F4. At $B$ = 7 the model gives "
     "<<v:.5f>>, <<h4:.2f>> half-units from Table 4's 3.85 and <<h3:.2f>> from Table 3's 3.84.",
     w=M["r4_t4_n_within"], n=M["r4_t4_n_numeric"], nd=M["r4_t4_n_dagger_match"], nt=M["r4_t4_n_dagger"], g=max(M["r4_e16_gap"], 1e-12),
     v=M["r4_t4_B7_psi0"], h4=M["r4_t4_B7_hu_t4"], h3=M["r4_t4_B7_hu_t3"])
-say("**Large B** (Adler-Enig route, $n$ = 1): against eq. 11 with the printed 2.946 the residual is "
-    "<<r1:.3%>>, <<r2:.3%>>, <<r3:.3%>> at $B$ = 100, 1000, 10000 ($\\varepsilon$ = 0) and <<q1:.3%>>, "
-    "<<q2:.3%>>, <<q3:.3%>> ($\\varepsilon$ = 0.1); it falls by a factor $10^{<<s1:.3f>>}$ and $10^{<<s2:.3f>>}$ "
-    "per decade between the last two, so it is a correction of higher order than the eq. 11 term, measured "
-    "here, not assumed. The limits are $e^{-1}$ = <<l1:.6f>> and $\\theta_M/h(\\theta_M)$ = <<l2:.6f>>. The "
+say("**Large B** (Adler-Enig route, $n$ = 1): against eq. 11 with the printed 2.946 gives relative "
+    "residuals of <<r1:.3%>>, <<r2:.3%>>, <<r3:.3%>> at $B$ = 100, 1000, 10000 ($\\varepsilon$ = 0) and <<q1:.3%>>, "
+    "<<q2:.3%>>, <<q3:.3%>> ($\\varepsilon$ = 0.1). From $B$ = 1000 to 10000 their magnitudes decrease by factors "
+    "of $10^{<<s1:.3f>>}$ and $10^{<<s2:.3f>>}$, faster over that decade than the $B^{-2/3}$ term in eq. 11. The limits are $e^{-1}$ = <<l1:.6f>> and $\\theta_M/h(\\theta_M)$ = <<l2:.6f>>. The "
     "constant 2.946 is <<ha:.2f>> half-units from $2^{1/3}|a_1|$ = <<ai:.6f>> ($a_1$ the first zero of Ai; an "
     "identification of this page, not stated in the paper).",
     r1=M["r4_aelim_res_eps0_B100"], r2=M["r4_aelim_res_eps0_B1000"], r3=M["r4_aelim_res_eps0_B10000"],
     q1=M["r4_aelim_res_eps0p1_B100"], q2=M["r4_aelim_res_eps0p1_B1000"], q3=M["r4_aelim_res_eps0p1_B10000"],
     s1=-M["r4_aelim_slope_eps0"], s2=-M["r4_aelim_slope_eps0p1"], l1=M["r4_semenov_limit_eps0"],
     l2=M["r4_semenov_limit_eps0p1"], ha=M["r4_hu_airy"], ai=M["airy_2946"])
-say("**Beyond the printed numbers** (an extension, not the paper's): at $\\varepsilon$ = 0.05, $B$ = 20 the "
-    "spread over the five $\\phi$ is <<a:.3%>> for $n$ = 0.5, <<b:.3%>> for $n$ = 2, <<c:.3%>> for "
+say("**Beyond the printed numbers**, this page computes the spread over the five $\\phi$ at "
+    "$\\varepsilon$ = 0.05, $B$ = 20 as <<a:.3%>> for $n$ = 0.5, <<b:.3%>> for $n$ = 2, <<c:.3%>> for "
     "$\\theta^i$ = 1 and <<d:.3%>> for $\\theta^i$ = -1, against <<e:.3%>> at $n$ = 1, $\\theta^i$ = 0. The "
-    "paper says only that its conclusions hold \"for a wide range of values of the reaction order, n, as well "
+    "paper states that its conclusions hold \"for a wide range of values of the reaction order, n, as well "
     "as the initial temperature\" (p. 100).",
     a=M["r4_ext_spread_n0p5"], b=M["r4_ext_spread_n2"], c=M["r4_ext_spread_thip1"],
     d=M["r4_ext_spread_thim1"], e=M["r4_spread_F4"])
@@ -979,19 +986,20 @@ say("At T the tube gives $\\theta^*$ = <<t:.6f>> on 32000 cells, extrapolated <<
 hB, gB = M["_fd_B"]
 say("**V1 three routes.** At T the theta-form march with the chain rule, the paper's forward equations "
     "(eq. 16, Table 1) and its adjoint (eqs. 30 to 33, one march for all five) agree to <<f:.0e>> and "
-    "<<a:.0e>> (relative, largest over the five $s^*$). Central differences of $\\theta^*$: observed orders "
-    "<<o1:.3f>> to <<o2:.3f>> in $B$ and <<o3:.3f>> to <<o4:.3f>> in $\\psi$ (theory 2, steps 0.01 to 0.00125 "
-    "relative); the best agreement over steps 1e-1 to 1e-8 is <<fb:.0e>> in $B$ and <<fp:.0e>> in $\\psi$, "
-    "where the integrator's floor $10^{-12}|\\theta^*|/h$ dominates the round-off companion "
-    "$\\epsilon_{mach}|\\theta^*|/h$ (<<em:.0e>> at $h$ = 1).",
+    "<<a:.0e>> (relative, largest over the five $s^*$). Central differences of $\\theta^*$ give observed orders "
+    "of <<o1:.3f>> to <<o2:.3f>> in $B$ and <<o3:.3f>> to <<o4:.3f>> in $\\psi$ (theory 2, relative steps 0.01 "
+    "to 0.00125). Over relative steps 1e-1 to 1e-8, the smallest observed relative gaps are <<fb:.0e>> in $B$ "
+    "and <<fp:.0e>> in $\\psi$. The nominal integrator scale $10^{-12}|\\theta^*|/h$ exceeds the round-off "
+    "scale $\\epsilon_{mach}|\\theta^*|/h$ (<<em:.0e>> at $h$ = 1).",
     f=max(M["v1_forward_gap"], 1e-16), a=max(M["v1_adjoint_gap"], 1e-16), o1=M["v1_fd_order_B_min"],
     o2=M["v1_fd_order_B_max"], o3=M["v1_fd_order_psi_min"], o4=M["v1_fd_order_psi_max"],
     fb=M["v1_fd_floor_B"], fp=M["v1_fd_floor_psi"], em=M["_eps_mach_companion"])
 say("**V2 Adler-Enig.** The 1982 back-integration and the direct criterion (largest $\\theta''$ before the hot "
-    "spot equal to zero) agree to <<g:.0e>> at T. The $\\beta \\to 0$ limit of the construction meets (35b) to "
-    "<<b:.0e>>. The quartic (eqs. 17, 18) gives eq. 12 at $n$ = 1 to <<q1:.0e>>, $1 + \\sqrt{2}$ as "
-    "$\\gamma \\to \\infty$ at $n$ = 2 to <<qi:.0e>>, and at $n$ = 2, $\\gamma$ = 20 the inflexion temperature "
-    "of the direct route at criticality to <<q2:.0e>> (a flat maximum of $\\theta''$).",
+    "spot equal to zero) agree to <<g:.0e>> at T. At $\\beta = 10^{-9}$ and $\\varepsilon$ = 0.1 the "
+    "construction is within <<b:.0e>> of the bound in (35b). The quartic (eqs. 17, 18) agrees with eq. 12 to "
+    "<<q1:.0e>> at $n$ = 1, $\\gamma$ = 20, and with the direct inflexion temperature at criticality to <<q2:.0e>> "
+    "at $n$ = 2, $\\gamma$ = 20 (a flat maximum of $\\theta''$). For $n$ = 2, $\\gamma = 10^7$, its root agrees "
+    "with the limiting $1 + \\sqrt{2}$ to <<qi:.0e>>.",
     g=max(M["v2_ae_two_routes_gap"], 1e-16), b=M["v2_eq35b_gap"], q1=max(M["v2_quartic_n1_gap"], 1e-16),
     qi=M["v2_quartic_inf_gap"], q2=M["v2_quartic_n2_gap"])
 say("**V4 grid ladder** (2000 to 32000 cells, fixed domain of three hot-spot lengths): observed orders of "
@@ -1082,10 +1090,10 @@ print(f"{len(claims.metrics)} claims registered")
 # Every non-structural number registered above has a row that moves it. Each row injects
 # one defect through `Cfg` (a reading of the paper, a printed entry, a solver or grid
 # setting) and reruns the parts of the study the defect reaches; the claims it fails are
-# counted. Only finite values are recorded. One row maximises the signed $S^*$: the
-# $\varepsilon$ and $n$ sensitivities are negative, so their signed maximum lies on the
-# window end and no critical value exists; the $|S^*|$ route above shows the interior
-# maximum, so those four cells record the failure itself (refresh checklist rule 11).
+# counted. Only finite values are recorded. One break row maximises the signed
+# sensitivities at T. The search returns no interior critical value for the four
+# $\varepsilon$ and $n$ objectives, and those cells record the failure itself (refresh
+# checklist rule 11).
 
 # %%
 def shift_printed(cfg):
@@ -1222,18 +1230,18 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 # %% [markdown]
 # ## What pymrm adds
 #
-# Not the tables: the 154 critical values come from a scipy march with sensitivity
-# equations, because at $\varepsilon$ = 0 and large $B$ the maxima are far narrower than
-# any grid of a first-order tube resolves. pymrm contributes the second route and the
+# Not the tables: the sensitivity-based table values come from a SciPy march with sensitivity
+# equations, which refines the narrow peaks at $\varepsilon$ = 0 and large $B$. The
+# Adler-Enig column uses the 1982 back-integration. pymrm contributes the second route and the
 # checks. `GeneralTube` is page `D2.1`'s reduced tube generalised to the Arrhenius factor,
 # order $n$ and an inlet temperature (unit-velocity `construct_convflux_upwind`,
 # `construct_div`, the source by `NumJac`, `pymrm.newton`), and it carries the 1988 adjoint
 # idea in discrete form: the converged Jacobian gives all five hot-spot sensitivities from
 # one transposed solve, equal to the discrete forward route to round-off, and converging at
 # first order to the march. `pymrm.continuation` follows the hot spot along $\psi$ through
-# the sensitive region. `pymrm.checks.find_roots` gives every critical value, Adler-Enig
-# root and spread threshold as the single root on its range, and
-# `pymrm.checks.observed_orders` the orders and extrapolations.
+# the sensitive region. `pymrm.checks.find_roots` locates bracketed roots for the
+# sensitivity peaks, the Adler-Enig calculation at fixed $B$ and the spread crossings, and
+# `pymrm.checks.observed_orders` gives the observed orders and extrapolations.
 
 # %% [markdown]
 # ## Reuse
@@ -1241,10 +1249,11 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 # - `model.t_sens(B, psi, eps, n, thi)` returns $s^*$ and $S^*$ for the five inputs at one
 #   state; `model.crit_row` the critical values of one table row; `model.ae_psi_c` the
 #   Adler-Enig boundary in one back-integration per $\beta$ ($n$ = 1).
-# - The boundary is parameter-free only above the $B$ found in R4; below it, state which
-#   input the criterion was computed for.
-# - `model.GeneralTube` takes any pointwise rate in `source`; its `sensitivities` method
-#   gives hot-spot sensitivities to any parameter with one extra column of $\partial G/\partial p$.
+# - State which input the criterion was computed for, or give the measured spread over the
+#   five inputs as in R4.
+# - `model.GeneralTube` implements its pointwise rate in `source`, and `sensitivities` gives
+#   the hot-spot sensitivities for the five model parameters using one column of
+#   $\partial G/\partial p$ per parameter.
 # - Related pages: `D2.1` (Barkelew's diagram), `D2.2` (Van Welsenaere and Froment's
 #   criteria), `D2.4` (multiplicity), `C2.10`.
 
