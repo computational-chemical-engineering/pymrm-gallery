@@ -1,0 +1,945 @@
+{
+  "page": "D2.6",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_hu_zci_fig7": {
+      "kind": "value",
+      "value": 0.3577016839171332,
+      "rtol": 1e-06
+    },
+    "r1_hu_zcn_fig7": {
+      "kind": "value",
+      "value": -0.35888863730160203,
+      "rtol": 1e-06
+    },
+    "r1_hu_zci_fig8": {
+      "kind": "value",
+      "value": 0.9295838332803452,
+      "rtol": 1e-06
+    },
+    "r1_hu_zcn_fig8": {
+      "kind": "value",
+      "value": 0.0076837237212856735,
+      "rtol": 1e-06
+    },
+    "r1_n_within_half_unit": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.07041616671965478,
+      "min_margin": 0.05,
+      "note": "printed completion lengths that the exact value rounds to"
+    },
+    "r1_yp_eq34": {
+      "kind": "value",
+      "value": 1.3041722295937344,
+      "rtol": 1e-09
+    },
+    "r1_zci_fig7": {
+      "kind": "value",
+      "value": 0.4878211491580414,
+      "rtol": 1e-09
+    },
+    "r1_zcn_fig7": {
+      "kind": "value",
+      "value": 0.6081794443186508,
+      "rtol": 1e-09
+    },
+    "r1_zci_fig8": {
+      "kind": "value",
+      "value": 0.5255352080833599,
+      "rtol": 1e-09
+    },
+    "r1_zcn_fig8": {
+      "kind": "value",
+      "value": 0.6729961581381394,
+      "rtol": 1e-09
+    },
+    "r1_yp_eq35": {
+      "kind": "value",
+      "value": 1.529389930455812,
+      "rtol": 1e-09
+    },
+    "r2_th10_ad_g12_b15": {
+      "kind": "value",
+      "value": 0.9693249673233914,
+      "rtol": 1e-09
+    },
+    "r2_th10_ad_g12_b2": {
+      "kind": "value",
+      "value": 0.978510655912119,
+      "rtol": 1e-09
+    },
+    "r2_th10_ad_g12_b3": {
+      "kind": "value",
+      "value": 0.9880916263317355,
+      "rtol": 1e-09
+    },
+    "r2_th10_ad_b15_g10": {
+      "kind": "value",
+      "value": 0.9487819676356326,
+      "rtol": 1e-09
+    },
+    "r2_th10_ad_b15_g16": {
+      "kind": "value",
+      "value": 0.9874734690641062,
+      "rtol": 1e-09
+    },
+    "r2_th10_ad_b15_g20": {
+      "kind": "value",
+      "value": 0.9943409573203134,
+      "rtol": 1e-09
+    },
+    "r2_th10_co_g12_b15": {
+      "kind": "value",
+      "value": 0.9504156260917934,
+      "rtol": 1e-07
+    },
+    "r2_th10_co_g12_b2": {
+      "kind": "value",
+      "value": 0.9730500689224559,
+      "rtol": 1e-07
+    },
+    "r2_th10_co_g12_b3": {
+      "kind": "value",
+      "value": 0.987384063559209,
+      "rtol": 1e-07
+    },
+    "v1_eq41_gap": {
+      "kind": "bound",
+      "value": 2.1538326677728037e-14,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "eq 34 is eq 41 integrated in theta; the gap is the DOP853 tolerance"
+    },
+    "v1_eq3940_gap": {
+      "kind": "bound",
+      "value": 5.921929613350585e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "eqs 39, 40 by DOP853 (rtol 1e-12) against eq 35 by quadrature"
+    },
+    "v1_zc_event_gap": {
+      "kind": "bound",
+      "value": 5.88418203051333e-15,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "z_ci of Fig. 8 by quadrature against a DOP853 event on x = 0"
+    },
+    "r2_n_cross": {
+      "kind": "exact",
+      "value": 2,
+      "note": "betas of Fig. 4 with a crossing on [0.94, 0.999]"
+    },
+    "r2_nocross_logratio_g12_b15": {
+      "kind": "value",
+      "value": -0.6275405665455391,
+      "rtol": 1e-07
+    },
+    "r2_cross_g12_b2": {
+      "kind": "value",
+      "value": 0.964118738922815,
+      "rtol": 1e-07
+    },
+    "r2_cross_yp_g12_b2": {
+      "kind": "value",
+      "value": 2871.8260558915003,
+      "rtol": 1e-05
+    },
+    "r2_cross_g12_b3": {
+      "kind": "value",
+      "value": 0.9858053110076145,
+      "rtol": 1e-07
+    },
+    "r2_cross_yp_g12_b3": {
+      "kind": "value",
+      "value": 368.42055632384915,
+      "rtol": 1e-05
+    },
+    "r3_eq59": {
+      "kind": "value",
+      "value": 1.3017698596737761,
+      "rtol": 1e-09
+    },
+    "r3_yp_eq34": {
+      "kind": "value",
+      "value": 1.3041722295937344,
+      "rtol": 1e-09
+    },
+    "r3_gap": {
+      "kind": "value",
+      "value": 0.002402369919958236,
+      "rtol": 1e-08
+    },
+    "r3_gap_frac": {
+      "kind": "value",
+      "value": 0.01581833738455889,
+      "rtol": 1e-08
+    },
+    "r3_excursion": {
+      "kind": "value",
+      "value": 0.1518724668436593,
+      "rtol": 1e-09
+    },
+    "r3_yi_exit": {
+      "kind": "value",
+      "value": 1.1498973928301168,
+      "rtol": 1e-09
+    },
+    "r3_yn_exit": {
+      "kind": "value",
+      "value": 1.1294149329933807,
+      "rtol": 1e-09
+    },
+    "r3_peak_err": {
+      "kind": "value",
+      "value": 0.0002356754761965174,
+      "rtol": 0.001
+    },
+    "r3_exit_err_max": {
+      "kind": "value",
+      "value": 0.0016391849684858073,
+      "rtol": 0.001
+    },
+    "r3_jump": {
+      "kind": "value",
+      "value": 0.17235492668039543,
+      "rtol": 1e-09
+    },
+    "r3_jump_over_step": {
+      "kind": "value",
+      "value": 8.617746334019763,
+      "rtol": 1e-09
+    },
+    "r3_zcr": {
+      "kind": "value",
+      "value": 0.7096751208882991,
+      "rtol": 1e-09
+    },
+    "r3_peak_ext": {
+      "kind": "value",
+      "value": 1.301771833113761,
+      "rtol": 1e-08
+    },
+    "r3_peak_err_dt1e3": {
+      "kind": "value",
+      "value": 0.000474315449424223,
+      "rtol": 0.0001
+    },
+    "r3_peak_in_err": {
+      "kind": "bound",
+      "value": 0.008373548308165047,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "the extrapolated model peak within 10 of its own error estimates of eq 59"
+    },
+    "v3_peak_dt_order_min": {
+      "kind": "bound",
+      "value": 1.009045217567521,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory"
+    },
+    "v3_peak_dt_order_max": {
+      "kind": "bound",
+      "value": 1.0182252476062024,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory"
+    },
+    "v3_peak_h_diff": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "the front ODEs see no grid: the peak differs across N only by newton round-off"
+    },
+    "r3_zcr_model_ext": {
+      "kind": "value",
+      "value": 0.7096745125053153,
+      "rtol": 1e-07
+    },
+    "r3_zcr_model_in_err": {
+      "kind": "bound",
+      "value": 0.0027177677557303896,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "z_cr from the model's front history within 10 error estimates of the closed form"
+    },
+    "r3_eq43_rising_steps": {
+      "kind": "exact",
+      "value": 997,
+      "margin": 1.2017362882588145e-08,
+      "min_margin": 1e-12,
+      "note": "steps between OBC and OE on which the exit temperature rises (eq 43)"
+    },
+    "r3_eq43_n_steps": {
+      "kind": "exact",
+      "value": 997,
+      "structural": true,
+      "note": "steps of dt = DT_H between z_r/v_c and z_r: set by the step, no defect moves it"
+    },
+    "r3_exit_closed_t1.6": {
+      "kind": "value",
+      "value": 1.1588865952564156,
+      "rtol": 1e-09
+    },
+    "r3_exit_ext_t1.6": {
+      "kind": "value",
+      "value": 1.1588829087929302,
+      "rtol": 1e-06
+    },
+    "r3_exit_closed_t1.9": {
+      "kind": "value",
+      "value": 1.2039029447880345,
+      "rtol": 1e-09
+    },
+    "r3_exit_ext_t1.9": {
+      "kind": "value",
+      "value": 1.2038917330432661,
+      "rtol": 1e-06
+    },
+    "r3_exit_closed_t1.98": {
+      "kind": "value",
+      "value": 1.2645459026015038,
+      "rtol": 1e-09
+    },
+    "r3_exit_ext_t1.98": {
+      "kind": "value",
+      "value": 1.2646435661944302,
+      "rtol": 1e-06
+    },
+    "r3_exit_in_err_max": {
+      "kind": "bound",
+      "value": 0.05958058108391315,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "each extrapolated exit value within 10 of its error estimates of the closed form"
+    },
+    "v3_h_order_min": {
+      "kind": "bound",
+      "value": 0.8974837120784557,
+      "min": 0.7,
+      "max": 1.3,
+      "basis": "theory"
+    },
+    "v3_h_order_max": {
+      "kind": "bound",
+      "value": 1.064849123002259,
+      "min": 0.7,
+      "max": 1.3,
+      "basis": "theory"
+    },
+    "v3_dt_order_min": {
+      "kind": "bound",
+      "value": 0.9998341580952351,
+      "min": 0.7,
+      "max": 1.3,
+      "basis": "theory"
+    },
+    "v3_dt_order_max": {
+      "kind": "bound",
+      "value": 1.0087114385232263,
+      "min": 0.7,
+      "max": 1.3,
+      "basis": "theory"
+    },
+    "v3_companion_over_diff": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.01,
+      "basis": "tolerance",
+      "note": "newton tol 1e-12 and a second permc_spec against the finest h difference"
+    },
+    "r4_yp_97": {
+      "kind": "value",
+      "value": 2.4032130843140704,
+      "rtol": 1e-09
+    },
+    "r4_ym_97_zr2": {
+      "kind": "value",
+      "value": 2.121986990782304,
+      "rtol": 1e-09
+    },
+    "r4_ym_97_zr1": {
+      "kind": "value",
+      "value": 1.302789583586368,
+      "rtol": 1e-09
+    },
+    "r4_ym_98_zr1": {
+      "kind": "value",
+      "value": 1.221438970059136,
+      "rtol": 1e-09
+    },
+    "r4_theta_gap_001": {
+      "kind": "value",
+      "value": 0.9745226376104267,
+      "rtol": 1e-09
+    },
+    "r4_theta_gap_01": {
+      "kind": "value",
+      "value": 0.9706282729697056,
+      "rtol": 1e-09
+    },
+    "r4_model_in_err_max": {
+      "kind": "bound",
+      "value": 0.13920317315212227,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "each extrapolated model peak within 10 of its error estimates of eq 59"
+    },
+    "r4_model_order_min": {
+      "kind": "bound",
+      "value": 1.0160963716187021,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory"
+    },
+    "r4_model_order_max": {
+      "kind": "bound",
+      "value": 1.146698693447743,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory"
+    },
+    "r4_longbed_rate_45": {
+      "kind": "value",
+      "value": 3.9770088601341445,
+      "rtol": 1e-06
+    },
+    "r4_longbed_rate_34": {
+      "kind": "value",
+      "value": 3.9768043323936877,
+      "rtol": 1e-06
+    },
+    "r4_f_thb": {
+      "kind": "value",
+      "value": 3.977012755157355,
+      "rtol": 1e-09
+    },
+    "r4_longbed_rate_dev": {
+      "kind": "value",
+      "value": -9.793841384553303e-07,
+      "rtol": 0.0001
+    },
+    "r5_spread_tau1.5": {
+      "kind": "value",
+      "value": 8.037628082946391e-05,
+      "rtol": 0.01
+    },
+    "r5_spread_over_err_tau1.5": {
+      "kind": "bound",
+      "value": 0.18112788865940493,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "spread across v_c below the largest error estimate"
+    },
+    "r5_spread_tau1.9": {
+      "kind": "value",
+      "value": 0.0002979866778201057,
+      "rtol": 0.01
+    },
+    "r5_spread_over_err_tau1.9": {
+      "kind": "bound",
+      "value": 0.3482677307695955,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "spread across v_c below the largest error estimate"
+    },
+    "r5_spread_tau1.98": {
+      "kind": "value",
+      "value": 0.002081186289526249,
+      "rtol": 0.01
+    },
+    "r5_spread_over_err_tau1.98": {
+      "kind": "bound",
+      "value": 0.32352254140686604,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "spread across v_c below the largest error estimate"
+    },
+    "r5_rows_in_err_max": {
+      "kind": "bound",
+      "value": 0.5596297219510575,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "every extrapolated exit value within 10 error estimates of the tau row"
+    },
+    "r5_peak_spread": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "the front ODEs contain no v_c"
+    },
+    "r6_share_1600": {
+      "kind": "value",
+      "value": 0.3512957308148785,
+      "rtol": 1e-06
+    },
+    "r6_share_100": {
+      "kind": "value",
+      "value": 0.09388036133028721,
+      "rtol": 1e-06
+    },
+    "r6_peak_1600": {
+      "kind": "value",
+      "value": 1.2032472661237696,
+      "rtol": 1e-08
+    },
+    "r6_t_peak_1600": {
+      "kind": "value",
+      "value": 1.9187204777010334,
+      "rtol": 1e-06
+    },
+    "r6_order_max": {
+      "kind": "bound",
+      "value": -0.09295264873889628,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "no measurable convergence: every observed order below 0.5"
+    },
+    "r6_order_min": {
+      "kind": "value",
+      "value": -0.18905218107717314,
+      "rtol": 0.001
+    },
+    "v1_13b_vs_dop853": {
+      "kind": "bound",
+      "value": 6.106226635438361e-14,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "eq 13b (corrected) against DOP853 (rtol 1e-13) at 200 cell centres"
+    },
+    "v2_box_order": {
+      "kind": "bound",
+      "value": 2.0000527480362353,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v2_box_max_rel": {
+      "kind": "bound",
+      "value": 1.4498324762968196e-10,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "box scheme, Richardson on 1000, 2000, 4000 nodes per unit, against the closed forms"
+    },
+    "v2_eq46_residual": {
+      "kind": "bound",
+      "value": 7.576805849396351e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "eqs 45, 46 (corrected) evaluated on the box solution, relative to zeta e^gamma"
+    },
+    "v1_eq59p_left_min": {
+      "kind": "value",
+      "value": -16759.60057776654,
+      "rtol": 1e-09
+    },
+    "v1_eq59p_left_max": {
+      "kind": "value",
+      "value": 70.69881861282433,
+      "rtol": 1e-09
+    },
+    "v1_eq59p_right": {
+      "kind": "value",
+      "value": -2243289.5866453396,
+      "rtol": 1e-09
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "r1_hu_zci_fig7": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "printed zci_fig7 .488 -> .498"
+    ],
+    "r1_hu_zcn_fig7": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r1_hu_zci_fig8": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r1_hu_zcn_fig8": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r1_n_within_half_unit": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "printed zci_fig7 .488 -> .498"
+    ],
+    "r1_yp_eq34": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r1_zci_fig7": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r1_zcn_fig7": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r1_zci_fig8": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r1_zcn_fig8": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r1_yp_eq35": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "v1_eq3940_gap": [
+      "F(theta) replaced by f(theta) in eq 40"
+    ],
+    "v1_zc_event_gap": [
+      "DOP853 completion event at x = 0.001, not 0"
+    ],
+    "r3_eq59": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)",
+      "eq 59 as printed (M2)"
+    ],
+    "r3_yp_eq34": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r3_gap": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)",
+      "eq 59 as printed (M2)"
+    ],
+    "r3_gap_frac": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)",
+      "eq 59 as printed (M2)"
+    ],
+    "r3_excursion": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)",
+      "eq 59 as printed (M2)"
+    ],
+    "r3_yi_exit": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)"
+    ],
+    "r3_yn_exit": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)"
+    ],
+    "r3_jump": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)",
+      "eq 59 as printed (M2)"
+    ],
+    "r3_jump_over_step": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)",
+      "eq 59 as printed (M2)"
+    ],
+    "r3_zcr": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 59 as printed (M2)"
+    ],
+    "r3_exit_closed_t1.6": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "time read as fluid residence time (t' = v_c t)"
+    ],
+    "r3_exit_closed_t1.9": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "time read as fluid residence time (t' = v_c t)"
+    ],
+    "r3_exit_closed_t1.98": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "time read as fluid residence time (t' = v_c t)"
+    ],
+    "r4_yp_97": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r4_ym_97_zr2": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)",
+      "eq 59 as printed (M2)"
+    ],
+    "r4_ym_97_zr1": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)",
+      "eq 59 as printed (M2)"
+    ],
+    "r4_ym_98_zr1": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 13b as printed (M1)",
+      "eq 59 as printed (M2)"
+    ],
+    "r4_theta_gap_001": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 59 as printed (M2)"
+    ],
+    "r4_theta_gap_01": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "eq 59 as printed (M2)"
+    ],
+    "r4_longbed_rate_45": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r4_longbed_rate_34": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r4_f_thb": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r4_longbed_rate_dev": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "v1_13b_vs_dop853": [
+      "eq 13b as printed (M1)"
+    ],
+    "v1_eq59p_left_min": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "v1_eq59p_left_max": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "v1_eq59p_right": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r2_th10_ad_g12_b15": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r2_th10_ad_g12_b2": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r2_th10_ad_g12_b3": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r2_th10_ad_b15_g10": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r2_th10_ad_b15_g16": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r2_th10_ad_b15_g20": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r2_th10_co_g12_b15": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "printed yw_fig4 .9 -> .95"
+    ],
+    "r2_th10_co_g12_b2": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "printed yw_fig4 .9 -> .95"
+    ],
+    "r2_th10_co_g12_b3": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "printed yw_fig4 .9 -> .95"
+    ],
+    "r2_n_cross": [
+      "printed yw_fig4 .9 -> .95"
+    ],
+    "r2_nocross_logratio_g12_b15": [
+      "gamma read 0.1 high (12.1 for 12)",
+      "printed yw_fig4 .9 -> .95"
+    ],
+    "r2_cross_g12_b2": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r2_cross_yp_g12_b2": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r2_cross_g12_b3": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "r2_cross_yp_g12_b3": [
+      "gamma read 0.1 high (12.1 for 12)"
+    ],
+    "v2_box_order": [
+      "box scheme: OE data by explicit Euler"
+    ],
+    "v2_box_max_rel": [
+      "eq 13b as printed (M1)",
+      "box scheme: OE data by explicit Euler"
+    ],
+    "v2_eq46_residual": [
+      "eq 46 as printed (M3)",
+      "box scheme: OE data by explicit Euler"
+    ],
+    "r3_exit_err_max": [
+      "second level of every ladder at 5/8, read as a halving",
+      "first cell fixed at 0.05 on the h ladder"
+    ],
+    "r3_eq43_rising_steps": [
+      "R3 run in the lab frame at N = 1600",
+      "first cell fixed at 0.05 on the h ladder"
+    ],
+    "r3_exit_ext_t1.6": [
+      "second level of every ladder at 5/8, read as a halving",
+      "first cell fixed at 0.05 on the h ladder"
+    ],
+    "r3_exit_ext_t1.9": [
+      "second level of every ladder at 5/8, read as a halving",
+      "first cell fixed at 0.05 on the h ladder"
+    ],
+    "r3_exit_ext_t1.98": [
+      "second level of every ladder at 5/8, read as a halving",
+      "first cell fixed at 0.05 on the h ladder"
+    ],
+    "v3_h_order_min": [
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "v3_h_order_max": [
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "v3_dt_order_min": [
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "v3_dt_order_max": [
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "v3_companion_over_diff": [
+      "round-off companion with theta 1e-6 high"
+    ],
+    "r5_spread_tau1.5": [
+      "R5 exit read at t = tau (no delay z_r/v_c, no factor 1 - 1/v_c)"
+    ],
+    "r5_spread_over_err_tau1.5": [
+      "R5 exit read at t = tau (no delay z_r/v_c, no factor 1 - 1/v_c)"
+    ],
+    "r5_spread_tau1.9": [
+      "R5 exit read at t = tau (no delay z_r/v_c, no factor 1 - 1/v_c)"
+    ],
+    "r5_spread_over_err_tau1.9": [
+      "R5 exit read at t = tau (no delay z_r/v_c, no factor 1 - 1/v_c)"
+    ],
+    "r5_spread_tau1.98": [
+      "R5 exit read at t = tau (no delay z_r/v_c, no factor 1 - 1/v_c)"
+    ],
+    "r5_spread_over_err_tau1.98": [
+      "R5 exit read at t = tau (no delay z_r/v_c, no factor 1 - 1/v_c)"
+    ],
+    "r5_rows_in_err_max": [
+      "R5 exit read at t = tau (no delay z_r/v_c, no factor 1 - 1/v_c)"
+    ],
+    "r3_exit_in_err_max": [
+      "time read as fluid residence time (t' = v_c t)",
+      "first cell fixed at 0.05 on the h ladder"
+    ],
+    "r3_peak_err": [
+      "x_i in place of x_n as the front inflow",
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "r3_peak_ext": [
+      "x_i in place of x_n as the front inflow",
+      "R3 run in the lab frame at N = 1600",
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "r3_peak_err_dt1e3": [
+      "x_i in place of x_n as the front inflow",
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "r3_peak_in_err": [
+      "x_i in place of x_n as the front inflow"
+    ],
+    "v3_peak_dt_order_min": [
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "v3_peak_dt_order_max": [
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "r3_zcr_model_ext": [
+      "z_cr read from the first cell, not the front",
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "r3_zcr_model_in_err": [
+      "z_cr read from the first cell, not the front"
+    ],
+    "r4_model_in_err_max": [
+      "x_i in place of x_n as the front inflow"
+    ],
+    "r4_model_order_min": [
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "r4_model_order_max": [
+      "second level of every ladder at 5/8, read as a halving"
+    ],
+    "r6_share_1600": [
+      "R6 read at t = 1.6, not the maximum"
+    ],
+    "r6_share_100": [
+      "R6 read at t = 1.6, not the maximum"
+    ],
+    "r6_peak_1600": [
+      "R6 read at t = 1.6, not the maximum"
+    ],
+    "r6_t_peak_1600": [
+      "R6 read at t = 1.6, not the maximum"
+    ],
+    "r6_order_max": [
+      "R6 read at t = 1.6, not the maximum"
+    ],
+    "r6_order_min": [
+      "R6 read at t = 1.6, not the maximum"
+    ]
+  },
+  "rows": {
+    "defined": 19,
+    "recorded": 19
+  },
+  "rows_nan": {
+    "r3_eq59": [
+      "eq 59 as printed (M2)"
+    ],
+    "r3_gap": [
+      "eq 59 as printed (M2)"
+    ],
+    "r3_gap_frac": [
+      "eq 59 as printed (M2)"
+    ],
+    "r3_excursion": [
+      "eq 59 as printed (M2)"
+    ],
+    "r3_jump": [
+      "eq 59 as printed (M2)"
+    ],
+    "r3_jump_over_step": [
+      "eq 59 as printed (M2)"
+    ],
+    "r3_zcr": [
+      "eq 59 as printed (M2)"
+    ],
+    "r4_ym_97_zr2": [
+      "eq 59 as printed (M2)"
+    ],
+    "r4_ym_97_zr1": [
+      "eq 59 as printed (M2)"
+    ],
+    "r4_ym_98_zr1": [
+      "eq 59 as printed (M2)"
+    ],
+    "r4_theta_gap_001": [
+      "eq 59 as printed (M2)"
+    ],
+    "r4_theta_gap_01": [
+      "eq 59 as printed (M2)"
+    ]
+  },
+  "rows_by_failure": {
+    "eq 59 as printed (M2)": [
+      "r3_eq59",
+      "r3_excursion",
+      "r3_gap",
+      "r3_gap_frac",
+      "r3_jump",
+      "r3_jump_over_step",
+      "r3_zcr",
+      "r4_theta_gap_001",
+      "r4_theta_gap_01",
+      "r4_ym_97_zr1",
+      "r4_ym_97_zr2",
+      "r4_ym_98_zr1"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions at one test condition"
+status: complete
+
+source:
+  authors: ["Mehta, P. S.", "Sams, W. N.", "Luss, D."]
+  year: 1981
+  container: "AIChE Journal 27(2), 234-246 (1981)"
+  doi: "10.1002/aic.690270210"
+  access: >
+    The equations are those of the paper (the pseudo-homogeneous packed-bed model, steady profiles
+    eqs 5, 6, 10, 13a, 13b, 17; the transient model on characteristics eqs 23, 24; the peak estimates
+    eqs 34, 35, 39 to 41, 43, 45, 46, 48 and the finite-bed exit condition eq 59), with the readings
+    and misprints stated in the build plan's equations file (eq 13b missing exp(-gamma); eq 59 missing
+    1/gamma; eq 46 signs of the E1 terms). The values are not read from the paper but computed from its
+    equations by a second route; the half-unit rows compare those values with printed constants.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits (rounding up to 5e-12 relative); each row's rtol (1e-11 or looser) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script d26_check_values.py (numpy and scipy, no pymrm, no page code; closed forms with the exponential integral and brentq, asserted against adaptive quadrature or DOP853 of the steady ODEs, eq 41 and eqs 39-40 integrated in theta, and an independent second-order box scheme on the characteristic grid with three levels and Richardson extrapolation), 2026-11-30"
+  date: 2026-11-30
+  estimated_error: "none beyond floating point for the closed-form rows; rows from quadrature, ODE or the box scheme carry the route's own error, stated in each row's rtol"
+
+conditions: >
+  Test condition T (the paper's Figs 7, 9, 10, 13): gamma = 12, beta = 0.15, theta = 0.98, adiabatic
+  (U = 0), v_c = 500, z_r = 2; rows T0_ for n = 0, T1_ for n = 1, T_ for any n. Secondary condition
+  T8 (Fig. 8): gamma = 12, beta = 0.22, theta = 0.98, U = 1, y_w = 0.9, n = 0. Sweep rows (Figs 4, 5)
+  name their parameters. All in the paper's dimensionless groups as defined in the equations file.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; dimensionless as defined in the equations file"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
