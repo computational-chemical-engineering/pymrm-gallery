@@ -4433,6 +4433,39 @@ models:
     page: pages/D3.5-ethylene-oxide-multitubular-runaway/
     related: [C2.11, C2.10, D2.2, D2.1, D1.1, D2.3]
 
+  - id: D3.7
+    slug: jess-kern-ft-multitubular-runaway
+    title: "Fixed-bed FT (ARGE-type)"
+    description: >
+      Jess and Kern's cooled iron-catalyst Fischer-Tropsch tube, 2-D with a wall in series
+      and 1-D, rebuilt from the stated equations and Table 1 and checked against the printed
+      operating point. On one definition of the runaway limit the 1-D/2-D gap is the size of
+      the paper's own Fig. 8 read at the same ceiling, not the printed 8 K; the page sets it
+      against the radial conductivity, the wall coefficient and a pellet diffusivity from Post
+      et al. (1989).
+    section: D
+    status: published
+    tier: T1
+    priority: P2
+    structures: [S6, S2]
+    phases: [gas-solid]
+    predicts: [hot spot temperature, runaway boundary, conversion, selectivity]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton,
+                compute_boundary_values, find_roots, observed_orders]
+    reference:
+      authors: ["Jess, A.", "Kern, C."]
+      year: 2009
+      container: "Chemical Engineering & Technology 32(8) 1164-1175"
+      doi: 10.1002/ceat.200900131
+    data: {tier: 6, method: table, status: complete}
+    note: >
+      Second source: Post, van 't Hoog, Minderhoud and Sie, AIChE J. 35(7) 1107-1114 (1989),
+      doi 10.1002/aic.690350706, used only for the pellet diffusivity. The page compares the tube model with
+      Jess and Kern's simulation results and the pellet calculation with quantities derived
+      from Post et al.'s microreactor experiments.
+    page: pages/D3.7-jess-kern-ft-multitubular-runaway/
+    related: [D1.1, D2.2, D2.3, D3.5, C2.7, F2.3]
+
   # ---------------------------------------------------------------- section E
   - id: E2.1
     slug: kunii-levenspiel-bubbling-bed

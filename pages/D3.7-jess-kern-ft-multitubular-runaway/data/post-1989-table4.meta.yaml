@@ -1,0 +1,45 @@
+dataset_id: post-1989-table4
+title: "Table 4 of Post et al. (1989): particle size and H2 conversion on Zr-promoted cobalt"
+status: complete
+
+source:
+  authors: ["Post, M. F. M.", "van 't Hoog, A. C.", "Minderhoud, J. K.", "Sie, S. T."]
+  year: 1989
+  title: "Diffusion limitations in Fischer-Tropsch catalysts"
+  container: "AIChE Journal 35(7), 1107-1114"
+  doi: "10.1002/aic.690350706"
+  access: >
+    Journal PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No
+    PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 4 (p. 1111)"
+  resolution: "PDF page 5 (journal page = PDF page + 1106) at 300 ppi; every entry read from the image"
+  operator: "Claude Opus 5.5 (assisted)"
+  date: 2026-11-30
+  estimated_error: "none beyond the printed precision; entries kept as strings (read with dtype=str), '~1.0' kept as printed"
+
+conditions: >
+  Feed H2 + CO, H2/CO = 2 mol/mol, 2.1 MPa (footnote). k and k0 in 1e-4 m3/(m3 cat s); phi
+  computed by the authors with D = 1.2e-9 m2/s. The last three 8A rows (511 K) share one printed
+  k0, eta and phi (a brace): column merged marks them, and the page counts them as one entry.
+
+columns:
+  - {name: sample, unit: "-", description: "sample number"}
+  - {name: dia_mm, unit: "mm", description: "particle diameter 2R"}
+  - {name: T_K, unit: "K", description: "temperature"}
+  - {name: GHSV, unit: "Nm3/(m3 cat h)", description: "gas hourly space velocity, as printed"}
+  - {name: conv_H2_pct, unit: "%", description: "H2 conversion"}
+  - {name: k_1e4, unit: "1e-4 m3/(m3 cat s)", description: "observed rate constant"}
+  - {name: k0_1e4, unit: "1e-4 m3/(m3 cat s)", description: "intrinsic rate constant"}
+  - {name: eta, unit: "-", description: "k/k0 as printed"}
+  - {name: phi, unit: "-", description: "(R^2 k0/D)^(1/2) as printed"}
+  - {name: merged, unit: "-", description: "8A-511 for the three rows under one brace, else empty"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v.
+  Rural Telephone, 1991). Extraction for scientific research by a research organisation
+  with lawful access is covered by Art. 15n Auteurswet (implementing DSM Directive (EU)
+  2019/790 Art. 3). No figure or page image is reproduced.
