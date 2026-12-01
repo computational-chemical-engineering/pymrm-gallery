@@ -4309,6 +4309,66 @@ models:
     page: pages/D2.3-morbidelli-varma-generalised-sensitivity/
     related: [D2.1, D2.2, D2.4, C2.10]
 
+  - id: D2.5
+    slug: vortmeyer-schaefer-equivalence
+    title: "Vortmeyer-Schaefer equivalence of one- and two-phase bed heat models"
+    description: >
+      lambda_ax = lambda_0 + mdot^2 c^2/(h a): the one-phase axial conductivity equivalent to
+      the two-phase gas-solid heat model. Eq. 15 is the exact variance closure of the
+      two-phase model in an unbounded bed; in the paper's own Fig. 4 bed both models are solved on one pymrm grid,
+      their largest solid temperature difference is -0.00997 <!-- claim: maxdiff_signed_t005 --> at
+      tau = 0.05, near the first curve of Fig. 4; at half temperature that difference displaces the
+      one-phase curve by 0.28 <!-- claim: offset_over_line_width -->
+      of the drawn line width, and the unprinted solid
+      conductivity is recovered from the digitised figure.
+    section: D
+    status: published
+    tier: T1
+    priority: P2
+    structures: [S4, S7]
+    phases: [gas-solid]
+    predicts: [axial effective conductivity from the gas-solid heat transfer coefficient,
+               accuracy of the one-phase model against the two-phase model, Fig. 4 reproduction]
+    pymrm_api: [construct_grad, construct_div, ConvFluxTVD, construct_boundary_value_matrices,
+                BlockLayout, compute_boundary_values, find_roots]
+    reference:
+      authors: ["Vortmeyer, D.", "Schaefer, R. J."]
+      year: 1974
+      container: "Chemical Engineering Science 29, 485-491"
+      doi: 10.1016/0009-2509(74)80059-X
+    data:
+      tier: 4
+      method: digitised
+      status: complete
+      note: >
+        The digitised Fig. 4 curves are the authors' computed solutions, not measurements;
+        Figs. 1 and 2 compare two correlations and are recomputed, not digitised.
+    page: pages/D2.5-vortmeyer-schaefer-equivalence/
+    related: [A2.1, A2.3, A3.12, A2.6, D1.1, D2.1]
+  - id: D2.6
+    slug: mehta-sams-luss-wrong-way
+    title: "Mehta, Sams and Luss (1981): wrong-way behaviour of a packed bed"
+    description: >
+      The wrong-way temperature excursion of an adiabatic packed bed after a feed-temperature
+      step down, checking the finite-bed exit peak against corrected eq 59, its independence
+      of v_c, and the gap to the long-bed limit eq 34 over the R4 feed-temperature sweep.
+    section: D
+    status: published
+    page: pages/D2.6-mehta-sams-luss-wrong-way/
+    tier: T1
+    priority: P2
+    structures: [S4]
+    phases: [gas-solid]
+    reference:
+      authors: ["Mehta, P. S.", "Sams, W. N.", "Luss, D."]
+      year: 1981
+      container: "AIChE Journal 27(2), 234-246"
+      doi: 10.1002/aic.690270210
+    predicts: [Transient temperature excursion on cooling]
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
+    data: {tier: 0, method: table, status: complete}
+    related: [D1.1, D2.2, D2.3, I1.2, I1.7]
+
   - id: D3.1
     slug: xu-froment-reformer-tube
     title: "Steam methane reformer tube"
@@ -6721,6 +6781,61 @@ models:
       two as transcription checks; both error-carrying axes are refined; and every
       non-structural claim has a break-table row that fails it.
     related: [J4.1, J4.6, J4.8, J4.9, C1.1, B1.1, D2.1, A2.8]
+
+  - id: J4.3
+    slug: contois-growth-kinetics
+    title: "Contois: does doubling the feed double the half-saturation constant?"
+    description: >
+      Contois (1959) concluded from six chemostat cultures of Aerobacter aerogenes
+      that Monod's half-saturation constant A is proportional to the feed
+      concentration, A = b S0, which makes the specific growth rate depend on
+      population density, R = u_m S/(B P + S). Within one culture that law is
+      Monod exactly; only a change of feed separates them, and Contois ran that
+      experiment twice. Refitting his Tables 1-3 with R_m common to each pair
+      (what his Fig. 4 draws, reproducing the four printed slopes within
+      1.8 % <!-- claim: m3_dev_maxabs -->), doubling the feed raised A by
+      a factor of 1.587 <!-- claim: A_ratio_pair2 --> and 1.563 <!-- claim: A_ratio_pair3 -->,
+      between 1 and 2; pair 2's 95 % interval contains 2. Constant A is rejected at 5 % in 6 <!-- claim: monod_rejected_count -->
+      of 6 tests and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6, so
+      proportionality is not established by these tables; Novick's intercept is
+      not shown to be small, and in pair 2 not shown to be real. pymrm marches eqs. (11) and (12) in batch and
+      in a chemostat against closed forms and finds thresholds as unique roots.
+    section: J
+    status: published
+    tier: T2
+    priority: P2
+    structures: [S1]
+    phases: [liquid]
+    predicts:
+      - the A ratio of two chemostat cultures that differ only in feed concentration,
+        on five routes, against Monod (ratio 1) and eq. (8) (ratio equal to the feed ratio)
+      - the washout rate and the steady density of a Contois chemostat, and its
+        transient after a step in dilution rate
+      - the batch growth of the paper's p. 49 example under eq. (11)
+    pymrm_api:
+      - newton
+      - NumJac
+      - pymrm.checks.find_roots
+      - pymrm.checks.observed_orders
+    reference:
+      authors: ["Contois, D. E."]
+      year: 1959
+      title: >
+        Kinetics of bacterial growth: relationship between population density and
+        specific growth rate of continuous cultures
+      container: "Journal of General Microbiology 21, 40-50 (1959)"
+      doi: 10.1099/00221287-21-1-40
+      note: >
+        ORIGIN_CONSULTED: all eleven pages read from 400 ppi renders. The catalogue
+        line also names Moser (1958) and Tessier, which are not on disk; Contois
+        cites Moser only as a chemostat reference and does not cite Tessier, and
+        nothing on the page is attributed to either.
+    data:
+      tier: 1
+      method: table
+      status: complete
+    page: pages/J4.3-contois-growth-kinetics/
+    related: [J4.1, J4.2, J4.4, J4.6]
 
   - id: J4.4
     slug: luedeking-piret

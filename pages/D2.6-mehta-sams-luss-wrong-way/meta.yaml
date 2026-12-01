@@ -1,0 +1,44 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D2.6
+slug: mehta-sams-luss-wrong-way
+title: "Mehta, Sams and Luss (1981): wrong-way behaviour of a packed bed"
+section: D
+status: published
+tier: T1
+priority: P2
+structures: [S4]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  - authors: ["Mehta, P. S.", "Sams, W. N.", "Luss, D."]
+    year: 1981
+    title: "Wrong-way behavior of packed-bed reactors: 1. The pseudo-homogeneous model"
+    container: "AIChE Journal 27(2), 234-246"
+    doi: 10.1002/aic.690270210
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 205
+datasets:
+  - mehta-sams-luss-1981-printed.csv
+  - check_values.csv
+
+validation:
+  - selected steady-state and characteristic values against independent check values from a second route
+  - eq 41 and eqs 39, 40 integrated in theta against eqs 34 and 35; eq 13b against DOP853 of the steady balance
+  - a second-order box scheme on the characteristic grid against the closed-form temperatures at three interior points and on the front, with one concentration comparison and an eq 46 residual
+  - the front-frame pymrm model on h and dt ladders with observed orders, Richardson extrapolation and a round-off companion
+  - every non-structural registered claim has a break row that fails it
+
+adds: >
+  Not the peak value: the front-frame peak is the temperature given by the paper's ODE on
+  the cold front at the exit, in closed form by corrected eq 59. pymrm contributes the transient models and their
+  checks: the bed in the frame of the temperature front (construct_convflux_upwind with
+  the moving inflow value through shapes_d, construct_div, NumJac, one pymrm.newton per
+  implicit Euler step with the three front ODEs in the same system), the lab-frame
+  contrast model, pymrm.checks.find_roots for every root and pymrm.checks.observed_orders
+  for every ladder.

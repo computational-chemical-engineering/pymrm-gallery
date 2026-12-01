@@ -1,0 +1,42 @@
+dataset_id: mehta-sams-luss-1981-printed
+title: "Printed parameters and completion lengths of Mehta, Sams and Luss (1981), Figs 4, 5, 7, 8 and 13"
+status: complete
+
+source:
+  authors: ["Mehta, P. S.", "Sams, W. N.", "Luss, D."]
+  year: 1981
+  title: "Wrong-way behavior of packed-bed reactors: 1. The pseudo-homogeneous model"
+  container: "AIChE Journal 27(2), 234-246"
+  doi: "10.1002/aic.690270210"
+  access: >
+    Journal PDF held outside the repository (~/papers/pymrm-gallery/), lawful access.
+    No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "legends, captions and labels of Figs 4 and 5 (p. 239), Figs 7 and 8 (p. 240) and Fig. 13 (p. 243)"
+  resolution: "PDF pages rendered at 300 ppi and read from crops; journal page = PDF page + 233 (offset 233); the text layer is unusable for formulas and is not used for any entry"
+  operator: "Claude Opus 5.5 (assisted)"
+  date: 2026-11-30
+  estimated_error: >
+    None beyond the printed precision: entries are kept as the printed strings (read
+    with dtype=str), leading zeros as printed. Nothing is digitised from a curve.
+
+conditions: >
+  Dimensionless groups of the paper's eq 1 (p. 235). Figs 7 and 8 are zeroth-order
+  transients (adiabatic and cooled); Fig. 13 is the first-order adiabatic exit history.
+  The bed length of Figs 7 and 8 is not printed (axis tick Z_r only).
+
+columns:
+  - {name: item, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "page of the PDF file"}
+  - {name: meaning, unit: "-", description: "what the entry is and where it is printed"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v.
+  Rural Telephone, 1991). Extraction for scientific research by a research organisation
+  with lawful access is covered by Art. 15n Auteurswet (implementing DSM Directive (EU)
+  2019/790 Art. 3). No figure or page image is reproduced.

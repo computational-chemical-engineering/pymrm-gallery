@@ -1,0 +1,1634 @@
+{
+  "page": "J4.3",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "sumgap_max_over_allowance": {
+      "kind": "value",
+      "value": 0.6666666666666667,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "se_eq2_max_over_allowance": {
+      "kind": "value",
+      "value": 0.8516390672524473,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "t3_max_abs_Se_measured_minus_eq2": {
+      "kind": "value",
+      "value": 0.5516666666666659,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_dev_maxabs": {
+      "kind": "value",
+      "value": 0.05286679791767712,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_dev_maxabs": {
+      "kind": "value",
+      "value": 0.017831349349080483,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_3B_eq2_Se": {
+      "kind": "value",
+      "value": 2.3364905521842094,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_pair3_eq2_Se": {
+      "kind": "value",
+      "value": 3.7612872238500312,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "monod_p05_Se_scale_2B": {
+      "kind": "value",
+      "value": 0.8348840778365282,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_rev_dev_maxabs": {
+      "kind": "value",
+      "value": 0.12766290760426768,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_contois9_pair2_halfunit": {
+      "kind": "value",
+      "value": 0.03289738577773307,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_rev_2A": {
+      "kind": "value",
+      "value": 4.12724624183162,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_rev_2B": {
+      "kind": "value",
+      "value": 5.8436425638387695,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_rev_3A": {
+      "kind": "value",
+      "value": 0.4780403233557823,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_rev_3B": {
+      "kind": "value",
+      "value": 0.7233509186034571,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_2A": {
+      "kind": "value",
+      "value": 3.8534924803786987,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_slope_2A": {
+      "kind": "value",
+      "value": 3.7252627386176345,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_2B": {
+      "kind": "value",
+      "value": 5.831940087504305,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_slope_2B": {
+      "kind": "value",
+      "value": 5.9126909143658155,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_3A": {
+      "kind": "value",
+      "value": 0.4775718278116634,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_slope_3A": {
+      "kind": "value",
+      "value": 0.462861391042686,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_3B": {
+      "kind": "value",
+      "value": 0.7183416950885966,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_slope_3B": {
+      "kind": "value",
+      "value": 0.7235422863586369,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_2A_dev": {
+      "kind": "value",
+      "value": 0.05286679791767712,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_slope_2A_dev": {
+      "kind": "value",
+      "value": 0.017831349349080483,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_2B_dev": {
+      "kind": "value",
+      "value": -0.01153557838910102,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_slope_2B_dev": {
+      "kind": "value",
+      "value": 0.002151002434883864,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_3A_dev": {
+      "kind": "value",
+      "value": 0.016110271939709486,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_slope_3A_dev": {
+      "kind": "value",
+      "value": -0.015188529696412711,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "sep_slope_3B_dev": {
+      "kind": "value",
+      "value": -0.0023032012658380507,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_slope_3B_dev": {
+      "kind": "value",
+      "value": 0.004919842164773591,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_1A": {
+      "kind": "value",
+      "value": 1.0937112615249944,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_1B": {
+      "kind": "value",
+      "value": 1.0274939730251103,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_2A": {
+      "kind": "value",
+      "value": 0.5137970245330016,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_2B": {
+      "kind": "value",
+      "value": 0.5032358087392407,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_3A": {
+      "kind": "value",
+      "value": 0.5016050393387638,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_3B": {
+      "kind": "value",
+      "value": 0.49424764494860585,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "S0_ratio_pair2": {
+      "kind": "value",
+      "value": 2.0011806375442736,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "printed_slope_ratio_pair2": {
+      "kind": "value",
+      "value": 1.6120218579234973,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_int_pair2": {
+      "kind": "value",
+      "value": 1.6057871130522101,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_pair2": {
+      "kind": "value",
+      "value": 1.587187623861368,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_se_pair2": {
+      "kind": "value",
+      "value": 0.15649857552003404,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_z_from_S0_ratio_pair2": {
+      "kind": "value",
+      "value": 2.645346849370578,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_z_from_one_pair2": {
+      "kind": "value",
+      "value": 3.752031747957985,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "F_monod_vs_m3_pair2": {
+      "kind": "value",
+      "value": 15.08274782984795,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_fieller_lo_pair2": {
+      "kind": "value",
+      "value": 1.1977710757059294,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_fieller_hi_pair2": {
+      "kind": "value",
+      "value": 2.019873360786756,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "F_contois10_pooled_pair2": {
+      "kind": "value",
+      "value": 7.493943207113945,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_contois10_pooled_pair2": {
+      "kind": "value",
+      "value": 0.0409131849236299,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "novick_lo_pair2": {
+      "kind": "value",
+      "value": -0.018328474849134663,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "novick_hi_pair2": {
+      "kind": "value",
+      "value": 4.062320837213592,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "resid_sd_rel_pair2": {
+      "kind": "value",
+      "value": 0.07061779270286749,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_monod_vs_m3_pair2": {
+      "kind": "value",
+      "value": 0.011599040267890682,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "F_contois9_vs_m3_pair2": {
+      "kind": "value",
+      "value": 6.094924978564443,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_contois9_vs_m3_pair2": {
+      "kind": "value",
+      "value": 0.05661421964409535,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_separate_lines_pair2": {
+      "kind": "value",
+      "value": 1.3736537495695915,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "loo_A_ratio_min_pair2": {
+      "kind": "value",
+      "value": 1.4760921105466325,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "loo_A_ratio_max_pair2": {
+      "kind": "value",
+      "value": 1.8606646750129574,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "novick_a_over_bS0low_pair2": {
+      "kind": "value",
+      "value": 0.7050438341334101,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_ratio_obs_pair2": {
+      "kind": "value",
+      "value": 0.9794447704259086,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_ratio_obs_relse_pair2": {
+      "kind": "value",
+      "value": 0.26553803103638973,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_ratio_monod_pair2": {
+      "kind": "value",
+      "value": 1.104543590358601,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_z_monod_pair2": {
+      "kind": "value",
+      "value": 0.452672023815394,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_z_eq8_pair2": {
+      "kind": "value",
+      "value": 0.07821639929525855,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "S0_ratio_pair3": {
+      "kind": "value",
+      "value": 2.0,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "printed_slope_ratio_pair3": {
+      "kind": "value",
+      "value": 1.5319148936170213,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "m3_int_pair3": {
+      "kind": "value",
+      "value": 1.9068164779102545,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_pair3": {
+      "kind": "value",
+      "value": 1.5631942960909229,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_se_pair3": {
+      "kind": "value",
+      "value": 0.10630446166087397,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_z_from_S0_ratio_pair3": {
+      "kind": "value",
+      "value": 4.109006311537028,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_z_from_one_pair3": {
+      "kind": "value",
+      "value": 5.29793658038165,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "F_monod_vs_m3_pair3": {
+      "kind": "value",
+      "value": 60.82724402864274,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_fieller_lo_pair3": {
+      "kind": "value",
+      "value": 1.344421724386117,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_fieller_hi_pair3": {
+      "kind": "value",
+      "value": 1.8603260094577174,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "F_contois10_pooled_pair3": {
+      "kind": "value",
+      "value": 3.6768751578178356,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_contois10_pooled_pair3": {
+      "kind": "value",
+      "value": 0.09668223689286483,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "novick_lo_pair3": {
+      "kind": "value",
+      "value": 0.16235007311974933,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "novick_hi_pair3": {
+      "kind": "value",
+      "value": 1.9034173200960498,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "resid_sd_rel_pair3": {
+      "kind": "value",
+      "value": 0.04935521576275343,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_monod_vs_m3_pair3": {
+      "kind": "value",
+      "value": 0.00010717505744401541,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "F_contois9_vs_m3_pair3": {
+      "kind": "value",
+      "value": 10.48063104551876,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_contois9_vs_m3_pair3": {
+      "kind": "value",
+      "value": 0.01430482280438242,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_separate_lines_pair3": {
+      "kind": "value",
+      "value": 1.4563564978401569,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "loo_A_ratio_min_pair3": {
+      "kind": "value",
+      "value": 1.5345192494397875,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "loo_A_ratio_max_pair3": {
+      "kind": "value",
+      "value": 1.7524824193596826,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "novick_a_over_bS0low_pair3": {
+      "kind": "value",
+      "value": 0.7755861643857249,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_ratio_obs_pair3": {
+      "kind": "value",
+      "value": 0.9853322957044914,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_ratio_obs_relse_pair3": {
+      "kind": "value",
+      "value": 0.03772014207901847,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_ratio_monod_pair3": {
+      "kind": "value",
+      "value": 1.0456814117410818,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_z_monod_pair3": {
+      "kind": "value",
+      "value": 1.5759505914967888,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "Rc_z_eq8_pair3": {
+      "kind": "value",
+      "value": 0.39173602860987783,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "A_ratio_nls_rel_pair2": {
+      "kind": "value",
+      "value": 1.6107540806870944,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "A_ratio_nls_abs_pair2": {
+      "kind": "value",
+      "value": 1.7708796603859338,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "nls_rel_p_monod_vs_m3_pair2": {
+      "kind": "value",
+      "value": 0.008689436045513038,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "nls_rel_p_contois9_vs_m3_pair2": {
+      "kind": "value",
+      "value": 0.1057271003933679,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "nls_abs_p_monod_vs_m3_pair2": {
+      "kind": "value",
+      "value": 0.009183011040734981,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "nls_abs_p_contois9_vs_m3_pair2": {
+      "kind": "value",
+      "value": 0.36500833506581215,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "A_ratio_nls_rel_pair3": {
+      "kind": "value",
+      "value": 1.60799311614684,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "A_ratio_nls_abs_pair3": {
+      "kind": "value",
+      "value": 1.6738710438603503,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "nls_rel_p_monod_vs_m3_pair3": {
+      "kind": "value",
+      "value": 0.002412976098238841,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "nls_rel_p_contois9_vs_m3_pair3": {
+      "kind": "value",
+      "value": 0.08534852400434619,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "nls_abs_p_monod_vs_m3_pair3": {
+      "kind": "value",
+      "value": 0.011040137811153317,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "nls_abs_p_contois9_vs_m3_pair3": {
+      "kind": "value",
+      "value": 0.2889441826696842,
+      "rtol": 0.0001,
+      "note": "R-space fit by least_squares, tolerances 1e-15"
+    },
+    "n_rows_total": {
+      "kind": "exact",
+      "value": 35
+    },
+    "n_rows_growing": {
+      "kind": "exact",
+      "value": 29
+    },
+    "sumgap_rows_nonzero": {
+      "kind": "exact",
+      "value": 2
+    },
+    "se_eq2_rows_checked": {
+      "kind": "exact",
+      "value": 18
+    },
+    "se_eq2_rows_within_rounding": {
+      "kind": "exact",
+      "value": 18,
+      "margin": 0.1483609327475527,
+      "min_margin": 0.1,
+      "note": "values of se_eq2_ratio_list below 1.0"
+    },
+    "monod_rejected_count": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.7680191946421864,
+      "min_margin": 0.5,
+      "note": "values of p_monod_list below 0.05"
+    },
+    "contois9_rejected_count": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.13228439288190688,
+      "min_margin": 0.1,
+      "note": "values of p_contois9_list below 0.05"
+    },
+    "contois10_rejected_count": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.18173630152740206,
+      "min_margin": 0.1,
+      "note": "values of p_contois10_list below 0.05"
+    },
+    "routes_below_rho_count": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.1150825531876778,
+      "min_margin": 0.05,
+      "note": "values of r_over_rho_list below 1.0"
+    },
+    "loo_below_rho_count_pair2": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.07021653112921822,
+      "min_margin": 0.05,
+      "note": "values of loo_over_rho_pair2_list below 1.0"
+    },
+    "loo_below_rho_count_pair3": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.12375879032015868,
+      "min_margin": 0.05,
+      "note": "values of loo_over_rho_pair3_list below 1.0"
+    },
+    "batch_R0": {
+      "kind": "value",
+      "value": 0.45454545454545453,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "batch_R_at_1e8": {
+      "kind": "value",
+      "value": 0.4524036173250833,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "batch_R0_eq2_closure": {
+      "kind": "value",
+      "value": 0.45452478399272395,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "batch_R0_halfunits_from_printed": {
+      "kind": "value",
+      "value": 1.0909090909090313,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "batch_R0_eq2_closure_halfunits_from_printed": {
+      "kind": "value",
+      "value": 1.0495679854478634,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "batch_R_at_1e8_halfunits_from_printed": {
+      "kind": "value",
+      "value": 0.8072346501665217,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "batch_t_1e6_to_1e8_h": {
+      "kind": "value",
+      "value": 10.141062471534754,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "batch_t_pure_exponential_h": {
+      "kind": "value",
+      "value": 10.131374409173802,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "batch_t_excess_rel": {
+      "kind": "value",
+      "value": 0.0009562436417491771,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "chemostat_um_washout_D": {
+      "kind": "value",
+      "value": 0.45454545454545453,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "chemostat_beta_cB": {
+      "kind": "value",
+      "value": 0.09090909090909091,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "chemostat_t_step_closed_h": {
+      "kind": "value",
+      "value": 25.349087462226315,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "pstar_D025_root": {
+      "kind": "value",
+      "value": 0.8999999999999938,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "pstar_D040_root": {
+      "kind": "value",
+      "value": 0.5999999999999998,
+      "rtol": 1e-09,
+      "note": "closed form or find_roots (brentq xtol 1e-12)"
+    },
+    "batch_printed_within_half_unit": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.09090909090903132,
+      "min_margin": 0.05,
+      "note": "printed 0.454 and 0.452 within half a unit"
+    },
+    "batch_truncation_matches": {
+      "kind": "exact",
+      "value": 2
+    },
+    "batch_march_order": {
+      "kind": "bound",
+      "value": 1.0174117000677394,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "backward Euler is first order; worst order of the five-level ladder"
+    },
+    "chem_march_order": {
+      "kind": "bound",
+      "value": 0.9692045562576806,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "backward Euler is first order; worst order of the five-level ladder"
+    },
+    "batch_march_roundoff_margin": {
+      "kind": "bound",
+      "value": 1168013790.1345823,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "finest successive difference over n max(tol, eps)/|slope| at the event"
+    },
+    "chem_march_roundoff_margin": {
+      "kind": "bound",
+      "value": 2972628.9190800334,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "finest successive difference over n max(tol, eps)/|slope| at the event"
+    },
+    "batch_march_richardson_gap": {
+      "kind": "bound",
+      "value": 5.3937679820315054e-06,
+      "max": 2e-05,
+      "basis": "chosen",
+      "note": "first-order Richardson leaves O(dt^2); measured on the ladder"
+    },
+    "chem_march_richardson_gap": {
+      "kind": "bound",
+      "value": 1.112767541111559e-05,
+      "max": 5e-05,
+      "basis": "chosen",
+      "note": "first-order Richardson leaves O(dt^2); measured on the ladder"
+    },
+    "chem_invariant_max": {
+      "kind": "bound",
+      "value": 8.881784197001252e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "note": "d(s + p)/dt = D(1 - s - p) is linear, kept by backward Euler to round-off"
+    },
+    "identity_eq9_to_eq10": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.0,
+      "basis": "identity",
+      "structural": true,
+      "note": "sympy simplifies the difference to 0; an identity of the printed equations"
+    },
+    "identity_eq12_is_eq11_in_one_culture": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.0,
+      "basis": "identity",
+      "structural": true,
+      "note": "sympy simplifies the difference to 0; an identity of the printed equations"
+    },
+    "identity_washout_independent_of_S0": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.0,
+      "basis": "identity",
+      "structural": true,
+      "note": "sympy simplifies the difference to 0; an identity of the printed equations"
+    },
+    "identity_novick_ratio": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.0,
+      "basis": "identity",
+      "structural": true,
+      "note": "sympy simplifies the difference to 0; an identity of the printed equations"
+    }
+  },
+  "quoted": {
+    "A_ratio_pair2": [
+      "1.587"
+    ],
+    "A_ratio_pair3": [
+      "1.563"
+    ],
+    "A_ratio_se_pair2": [
+      "0.156"
+    ],
+    "A_ratio_se_pair3": [
+      "0.106"
+    ],
+    "monod_rejected_count": [
+      "6"
+    ],
+    "contois9_rejected_count": [
+      "1"
+    ],
+    "novick_a_over_bS0low_pair2": [
+      "0.705"
+    ],
+    "novick_a_over_bS0low_pair3": [
+      "0.776"
+    ],
+    "m3_dev_maxabs": [
+      "1.8 %"
+    ],
+    "A_ratio_pair3_eq2_Se": [
+      "3.76"
+    ],
+    "batch_t_1e6_to_1e8_h": [
+      "10.141"
+    ],
+    "p_contois9_vs_m3_pair2": [
+      "0.057"
+    ],
+    "A_ratio_fieller_lo_pair2": [
+      "1.198"
+    ],
+    "A_ratio_fieller_hi_pair2": [
+      "2.020"
+    ],
+    "A_ratio_fieller_lo_pair3": [
+      "1.344"
+    ],
+    "A_ratio_fieller_hi_pair3": [
+      "1.860"
+    ],
+    "p_contois10_pooled_pair2": [
+      "0.041"
+    ],
+    "p_contois9_pair2_halfunit": [
+      "0.033"
+    ],
+    "resid_sd_rel_pair2": [
+      "7.1 %"
+    ],
+    "resid_sd_rel_pair3": [
+      "4.9 %"
+    ],
+    "contois10_rejected_count": [
+      "1"
+    ],
+    "novick_lo_pair2": [
+      "-0.02"
+    ],
+    "novick_hi_pair2": [
+      "4.06"
+    ],
+    "novick_lo_pair3": [
+      "0.16"
+    ],
+    "novick_hi_pair3": [
+      "1.90"
+    ],
+    "chem_march_order": [
+      "between 0.9 and 1.1"
+    ],
+    "batch_march_order": [
+      "between 0.9 and 1.1"
+    ]
+  },
+  "breaks": {
+    "sumgap_max_over_allowance": [
+      "Table 1: Pe of 1A row 2 read 1.85 instead of 1.83"
+    ],
+    "se_eq2_max_over_allowance": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 1: Se of 1A row 1 read 4.18 instead of 4.48"
+    ],
+    "t3_max_abs_Se_measured_minus_eq2": [
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "sep_dev_maxabs": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 2: 2A row 4 left out of the transcription",
+      "p. 47: printed slope of 2B read 5.30 instead of 5.90",
+      "p. 47: printed slope of 3A read 0.42 instead of 0.47",
+      "separate lines regressed as 1/Se on 1/R"
+    ],
+    "m3_dev_maxabs": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 2: 2A row 4 left out of the transcription",
+      "p. 47: printed slope of 2B read 5.30 instead of 5.90",
+      "p. 47: printed slope of 3A read 0.42 instead of 0.47",
+      "each culture its own intercept in the pair fits"
+    ],
+    "sep_slope_3B_eq2_Se": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "separate lines regressed as 1/Se on 1/R"
+    ],
+    "A_ratio_pair3_eq2_Se": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "monod_p05_Se_scale_2B": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "sep_rev_dev_maxabs": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 2: 2A row 4 left out of the transcription",
+      "p. 47: printed slope of 3A read 0.42 instead of 0.47"
+    ],
+    "sep_slope_rev_2A": [
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "sep_slope_rev_2B": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)"
+    ],
+    "sep_slope_rev_3A": [
+      "Table 3: Se from eq. (2) instead of the chemical analysis"
+    ],
+    "sep_slope_rev_3B": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "sep_slope_2A": [
+      "Table 2: 2A row 4 left out of the transcription",
+      "separate lines regressed as 1/Se on 1/R"
+    ],
+    "m3_slope_2A": [
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "sep_slope_2B": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "separate lines regressed as 1/Se on 1/R"
+    ],
+    "m3_slope_2B": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "sep_slope_3A": [
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "separate lines regressed as 1/Se on 1/R"
+    ],
+    "m3_slope_3A": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "each culture its own intercept in the pair fits"
+    ],
+    "sep_slope_3B": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "separate lines regressed as 1/Se on 1/R"
+    ],
+    "m3_slope_3B": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "each culture its own intercept in the pair fits"
+    ],
+    "sep_slope_2A_dev": [
+      "Table 2: 2A row 4 left out of the transcription",
+      "separate lines regressed as 1/Se on 1/R"
+    ],
+    "m3_slope_2A_dev": [
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "sep_slope_2B_dev": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "p. 47: printed slope of 2B read 5.30 instead of 5.90",
+      "separate lines regressed as 1/Se on 1/R"
+    ],
+    "m3_slope_2B_dev": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription",
+      "p. 47: printed slope of 2B read 5.30 instead of 5.90",
+      "each culture its own intercept in the pair fits"
+    ],
+    "sep_slope_3A_dev": [
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "p. 47: printed slope of 3A read 0.42 instead of 0.47",
+      "separate lines regressed as 1/Se on 1/R"
+    ],
+    "m3_slope_3A_dev": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "p. 47: printed slope of 3A read 0.42 instead of 0.47",
+      "each culture its own intercept in the pair fits"
+    ],
+    "sep_slope_3B_dev": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "separate lines regressed as 1/Se on 1/R"
+    ],
+    "m3_slope_3B_dev": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "each culture its own intercept in the pair fits"
+    ],
+    "Rc_1A": [
+      "Table 1: Se of 1A row 1 read 4.18 instead of 4.48"
+    ],
+    "Rc_1B": [
+      "Table 1: R of 1B row 1 read 1.07 instead of 1.01"
+    ],
+    "Rc_2A": [
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "Rc_2B": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)"
+    ],
+    "Rc_3A": [
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "Rc_3B": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "S0_ratio_pair2": [
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high"
+    ],
+    "printed_slope_ratio_pair2": [
+      "p. 47: printed slope of 2B read 5.30 instead of 5.90"
+    ],
+    "m3_int_pair2": [
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_se_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_z_from_S0_ratio_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_z_from_one_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "F_monod_vs_m3_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_fieller_lo_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "A_ratio_fieller_hi_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "F_contois10_pooled_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "p_contois10_pooled_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "novick_lo_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "novick_hi_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "resid_sd_rel_pair2": [
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "p_monod_vs_m3_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "F_contois9_vs_m3_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "p_contois9_vs_m3_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_separate_lines_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "loo_A_ratio_min_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "loo_A_ratio_max_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "novick_a_over_bS0low_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "Rc_ratio_obs_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "Rc_ratio_obs_relse_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "Rc_ratio_monod_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "Rc_z_monod_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "Rc_z_eq8_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "S0_ratio_pair3": [
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "printed_slope_ratio_pair3": [
+      "p. 47: printed slope of 3A read 0.42 instead of 0.47"
+    ],
+    "m3_int_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_se_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_z_from_S0_ratio_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_z_from_one_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "each culture its own intercept in the pair fits"
+    ],
+    "F_monod_vs_m3_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_fieller_lo_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "A_ratio_fieller_hi_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "F_contois10_pooled_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "p_contois10_pooled_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "novick_lo_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "novick_hi_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "resid_sd_rel_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "p_monod_vs_m3_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "each culture its own intercept in the pair fits"
+    ],
+    "F_contois9_vs_m3_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75",
+      "each culture its own intercept in the pair fits"
+    ],
+    "p_contois9_vs_m3_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75",
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_separate_lines_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "loo_A_ratio_min_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "loo_A_ratio_max_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "novick_a_over_bS0low_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75",
+      "each culture its own intercept in the pair fits"
+    ],
+    "Rc_ratio_obs_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "Rc_ratio_obs_relse_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "Rc_ratio_monod_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "Rc_z_monod_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "Rc_z_eq8_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "A_ratio_nls_rel_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "A_ratio_nls_abs_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "nls_rel_p_monod_vs_m3_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "nls_rel_p_contois9_vs_m3_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "nls_abs_p_monod_vs_m3_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "nls_abs_p_contois9_vs_m3_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "A_ratio_nls_rel_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "A_ratio_nls_abs_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "nls_rel_p_monod_vs_m3_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "nls_rel_p_contois9_vs_m3_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "nls_abs_p_monod_vs_m3_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "nls_abs_p_contois9_vs_m3_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
+    "n_rows_total": [
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "n_rows_growing": [
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "sumgap_rows_nonzero": [
+      "Table 1: Pe of 1A row 2 read 1.85 instead of 1.83"
+    ],
+    "se_eq2_rows_checked": [
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "se_eq2_rows_within_rounding": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription",
+      "Table 1: Se of 1A row 1 read 4.18 instead of 4.48"
+    ],
+    "monod_rejected_count": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "each culture its own intercept in the pair fits"
+    ],
+    "contois9_rejected_count": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "each culture its own intercept in the pair fits"
+    ],
+    "contois10_rejected_count": [
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 2: 2A row 4 left out of the transcription",
+      "each culture its own intercept in the pair fits"
+    ],
+    "routes_below_rho_count": [
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 3: Se from eq. (2) instead of the chemical analysis"
+    ],
+    "loo_below_rho_count_pair2": [
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "loo_below_rho_count_pair3": [
+      "Table 3: Se from eq. (2) instead of the chemical analysis"
+    ],
+    "p_contois9_pair2_halfunit": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
+      "Table 2: S0 of 2A read 2 % high",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "batch_R0": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "batch_R_at_1e8": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "batch_R0_eq2_closure": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "batch_R0_halfunits_from_printed": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "batch_R0_eq2_closure_halfunits_from_printed": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "batch_R_at_1e8_halfunits_from_printed": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "batch_t_1e6_to_1e8_h": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "batch_t_pure_exponential_h": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "batch_t_excess_rel": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "chemostat_um_washout_D": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "chemostat_beta_cB": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "chemostat_t_step_closed_h": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "batch_printed_within_half_unit": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "batch_truncation_matches": [
+      "p. 49: b = 0.11 instead of 0.1"
+    ],
+    "pstar_D025_root": [
+      "p. 49: b = 0.11 instead of 0.1",
+      "chemostat roots and march with cB taken as b"
+    ],
+    "pstar_D040_root": [
+      "p. 49: b = 0.11 instead of 0.1",
+      "chemostat roots and march with cB taken as b"
+    ],
+    "batch_march_order": [
+      "trapezoidal steps (theta = 1/2) instead of backward Euler"
+    ],
+    "chem_march_order": [
+      "trapezoidal steps (theta = 1/2) instead of backward Euler"
+    ],
+    "batch_march_roundoff_margin": [
+      "newton tolerance loosened to 1e-2 in both marches"
+    ],
+    "chem_march_roundoff_margin": [
+      "newton tolerance loosened to 1e-2 in both marches"
+    ],
+    "batch_march_richardson_gap": [
+      "substrate balance with yield factor 1.1"
+    ],
+    "chem_march_richardson_gap": [
+      "chemostat roots and march with cB taken as b",
+      "substrate balance with yield factor 1.1"
+    ],
+    "chem_invariant_max": [
+      "substrate balance with yield factor 1.1"
+    ]
+  },
+  "rows": {
+    "defined": 20,
+    "recorded": 20
+  },
+  "rows_nan": {
+    "A_ratio_fieller_lo_pair2": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_fieller_hi_pair2": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "F_contois10_pooled_pair2": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "p_contois10_pooled_pair2": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "novick_lo_pair2": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "novick_hi_pair2": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_fieller_lo_pair3": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "A_ratio_fieller_hi_pair3": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "F_contois10_pooled_pair3": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "p_contois10_pooled_pair3": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "novick_lo_pair3": [
+      "each culture its own intercept in the pair fits"
+    ],
+    "novick_hi_pair3": [
+      "each culture its own intercept in the pair fits"
+    ]
+  }
+}

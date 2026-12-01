@@ -1,0 +1,77 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J4.3
+slug: contois-growth-kinetics
+title: "Contois: does doubling the feed double the half-saturation constant?"
+section: J
+status: published
+tier: T2
+priority: P2
+structures: [S1]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 32
+datasets:
+  - contois1959-tables1-3.csv
+  - contois1959-printed-numbers.csv
+  - check_values.csv
+
+reference:                       # the origin, on disk and read
+  authors: ["Contois, D. E."]
+  year: 1959
+  title: >
+    Kinetics of bacterial growth: relationship between population density and
+    specific growth rate of continuous cultures
+  container: "Journal of General Microbiology 21, 40-50 (1959)"
+  doi: 10.1099/00221287-21-1-40
+  note: >
+    ORIGIN_CONSULTED. All eleven pages read from 400 ppi renders of the scan (its
+    native resolution); identity confirmed from the title page (running head
+    "CONTOIS, D. E. (1959). J. gen. Microbiol. 21, 40-50", title, by-line, Summary).
+    The text layer was not used for any number or formula. Moser (1958), named on
+    the catalogue line, is cited by Contois only as a chemostat reference; Tessier
+    is not cited. Neither is on disk and nothing on the page is attributed to them.
+
+data:
+  tier: 1
+  method: table
+  status: complete
+  note: >
+    Tables 1-3 (six chemostat cultures, 35 rows) and the numbers printed in the
+    running text, transcribed; no figure is digitised.
+
+validation:
+  - "Every row of an independent check-value table (explicit normal equations, Cramer's rule, incomplete beta, closed forms checked against solve_ivp) reproduced by the page's functions"
+  - "The tables check themselves: column identity and eq. (2) within rounding, no misprint found in the columns they cover (R and Table 3's S_e have no companion column)"
+  - "Symbolic identities (sympy): eq. (9) to eq. (10), eq. (12) equal to Monod within one culture, washout independent of S0 under eq. (8), Novick's algebra"
+  - "Batch and chemostat marches against closed forms, orders between 0.9 and 1.1 <!-- claim: chem_march_order --> on five levels, invariant s + p = 1 kept to round-off"
+  - "A break table; every non-structural claim fails at least one row"
+
+adds: >
+  Nothing to the headline, which is numpy and scipy least squares on the printed
+  tables. pymrm carries eqs. (11) and (12) in a batch and a chemostat march
+  (backward Euler, newton + NumJac((1, 2))), checked against closed forms with
+  pymrm.checks.observed_orders, and finds event times, steady
+  densities and a verdict-flipping data sensitivity as unique roots with
+  pymrm.checks.find_roots. The chemostat march illustrates the paper's dynamic
+  claim; no data test it.
+
+agreement: >
+  Doubling the feed raised A by a factor of 1.587 <!-- claim: A_ratio_pair2 --> and
+  1.563 <!-- claim: A_ratio_pair3 --> in Contois's two pairs, between 1 and 2 (pair 2's 95 % interval, 1.198 <!-- claim: A_ratio_fieller_lo_pair2 --> to 2.020 <!-- claim: A_ratio_fieller_hi_pair2 -->, contains 2); constant A is
+  rejected at 5 % in 6 <!-- claim: monod_rejected_count --> of 6 tests and A = b S0 in
+  1 <!-- claim: contois9_rejected_count --> of 6. The common-R_m fit reproduces the four
+  printed slopes within 1.8 % <!-- claim: m3_dev_maxabs -->, not exactly.
+
+caveats: >
+  Fits use the printed averages as independent points with errors in R only;
+  the individual determinations are not printed. Pair 3's verdict depends on
+  which Se column is used (measured or eq. 2). The catalogue line names Moser
+  and Tessier, whose papers are not on disk; nothing here is about their laws.
+
+related: [J4.1, J4.2, J4.4, J4.6]
