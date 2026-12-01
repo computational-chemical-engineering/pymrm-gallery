@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Stefan tube: what the Carty and Schrodt profiles decide"
-# description: "The ternary Stefan tube of Carty and Schrodt (1975), as reprinted by Taylor and Krishna (1993): the printed points decide the diffusion-induced convection of the Maxwell-Stefan model, not its multicomponent interaction."
+# description: "Taylor and Krishna's (1993) account of the Carty and Schrodt (1975) ternary Stefan tube. Under the page's rule, the plotted points distinguish Maxwell-Stefan from linear and separate binary Stefan profiles. The vapour-vapour interaction remains undecided."
 # categories: [sec:A, struct:S9, tier:T0, data:tier4, phase:gas]
 # date: 2026-12-01
 # ---
@@ -27,8 +27,8 @@
 # **Catalog ID:** `A4.8` · **Structures:** `S9` (implicit multicomponent flux) · **Tier:** T0
 #
 # Acetone and methanol evaporate from a liquid pool at the bottom of a tube and diffuse up
-# through stagnant air; a stream of air across the top keeps the vapour there at essentially
-# nothing. Taylor and Krishna (1993) present the experiment of Carty and Schrodt (1975) as
+# through stagnant air; a stream of gas across the top keeps the mole fraction of the vapours there at
+# essentially nothing. Taylor and Krishna (1993) present the experiment of Carty and Schrodt (1975) as
 # "An Experimental Test of the Maxwell-Stefan Equations". This page asks what the printed
 # composition points can and cannot tell apart: the Maxwell-Stefan model, the same model without
 # the acetone-methanol friction, and the cheaper effective-diffusivity routes the book itself
@@ -100,13 +100,12 @@ def say(text, **v):
 # are swept away; the carrier gas (air) does not dissolve, so its net flux is zero and the
 # diffusion flux of air down the tube is balanced by a convective flux up the tube. For one vapour
 # this is Stefan diffusion. For two vapours in one carrier the Maxwell-Stefan equations couple the
-# three species, and the composition profiles carry two signatures: the diffusion-induced
-# convection (the air profile is not linear) and the friction between the two vapours (the
-# acetone/methanol ratio changes along the tube).
+# three species. In the model used here, diffusion-induced convection makes the air profile nonlinear,
+# and including acetone-methanol friction changes the vapour ratio along the tube.
 #
 # **Source decision.** The experiment is R. Carty and J. T. Schrodt, *Ind. Eng. Chem. Fundam.* 14,
-# 276-278 (1975). That paper is not on disk and was not read. The page is built from its reprint in
-# R. Taylor and R. Krishna, *Multicomponent Mass Transfer*, Wiley 1993: Example 2.1.1 ("Multicomponent
+# 276-278 (1975). That paper is not on disk and was not read. The page is built from the account in
+# R. Taylor and R. Krishna, *Multicomponent Mass Transfer*, Wiley 1993, drawing on Example 2.1.1 ("Multicomponent
 # Diffusion in a Stefan Tube: An Experimental Test of the Maxwell-Stefan Equations", pp. 21-23),
 # Section 8.3 (the exact matrix solution) and Section 8.6 with Example 8.6.1 (the effective-diffusivity
 # route), all read from page images. **The data points are the book's re-plot of the experiment
@@ -148,18 +147,20 @@ def say(text, **v):
 #   fluxes solve $(y_\delta - y_0) = [\exp(\Phi) - I]((y_0) + [\Phi]^{-1}(\phi))$.
 # - **Stagnant air** (p. 204): for Stefan diffusion the rate factor $\ln(y_{3\delta}/y_{30})$ is an exact
 #   eigenvalue of $[\Phi]$ "regardless of the values" of the $D_{ij}$. Summing the rows of $[\Phi]$ shows
-#   it: the air profile is $y_3 = y_{30}^{1-\eta}$ for any diffusivities, so the air points test the
-#   diffusion-induced convection without a diffusivity.
+#   it: summing the vapour balances gives $y_3 = y_{30}^{1-\eta}$ for the page's zero-vapour top
+#   boundary, independent of the constant pair diffusivities. The air points can check this predicted profile
+#   shape.
 # - **Effective-diffusivity route** (Eqs 8.6.2-8.6.8, 6.1.13): $(y_i - y_{i0})/(y_{i\delta} - y_{i0}) =
 #   (e^{\Phi_i \eta} - 1)/(e^{\Phi_i} - 1)$, $\Phi_i = N_t l/(c_t D_{i,eff})$, $J_{i0} = c_t k_i \Xi_i
 #   (y_{i0} - y_{i\delta})$, $\Xi = \Phi/(e^{\Phi} - 1)$, $k_i = D_{i,eff}/l$, with the dilute limit
 #   $D_{i,eff} = D_{i3}$ (Example 8.6.1) and the bootstrap $N_i = J_{i0} + y_{i0} N_t$, $N_t = N_1 + N_2$
 #   at the interface (Eq 8.6.4 is "at $\eta = 0$"). Wilke's rule (Eq 6.1.14) replaces $D_{i,eff}$ in the
-#   same route. Constant $D_{i,eff}$ without the convective term gives linear profiles (Eq 8.6.11); binary
-#   Stefan diffusion of one vapour gives $1 - y_i = (1 - y_{i0})^{1-\eta}$ (Eqs 8.2.9, 8.2.18, 8.2.19).
+#   same route. Constant $D_{i,eff}$ without the convective term gives linear profiles (Eq 8.6.11). For
+#   separate binary Stefan diffusion of one vapour with $y_{i\delta} = 0$, $1 - y_i = (1 - y_{i0})^{1-\eta}$
+#   (Eqs 8.2.9, 8.2.18, 8.2.19).
 # - **Friction removed** ($1/D_{12} = 0$, the page's own limit from the first equation): $dy_i/d\eta =
-#   -y_3 N_i l/(c_t D_{i3})$, so $y_i = y_{i0}(1 - y_3(\eta))/(1 - y_{30})$ and the ratio $y_1/y_2$ is $y_{10}/y_{20}$ at every
-#   $z$, whatever $D_{13}$ and $D_{23}$ are.
+#   -y_3 N_i l/(c_t D_{i3})$. With zero vapour fractions at the top, $y_i = y_{i0}(1 - y_3(\eta))/(1 - y_{30})$
+#   and $y_1/y_2 = y_{10}/y_{20}$ below the top, whatever the constant $D_{13}$ and $D_{23}$.
 #
 # | symbol | code |
 # |---|---|
@@ -174,14 +175,14 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Every constant is a printed string in `taylor-krishna-1993-printed.csv` (Examples 2.1.1 and 8.6.1),
-# converted to SI once in `closed_form.make_par`. Assumptions: steady state (the book argues the liquid
+# The printed model inputs from Examples 2.1.1 and 8.6.1 are stored as strings in
+# `taylor-krishna-1993-printed.csv` and converted to SI in `closed_form.make_par`. Assumptions: steady state (the book argues the liquid
 # level falls slowly: quasi-steady); ideal gas at constant $T$ and $P$, so $c_t$ and the $D_{ij}$ are
 # constants (p. 22); air insoluble ($N_3 = 0$); the top composition is zero for both vapours
 # (Example 8.6.1 prints 0.0, Example 2.1.1 says "essentially nothing"; the page uses 0). Neither
 # example prints $c_t$ or $R$: **the page uses $c_t = P/(R T)$ with $P$ in Pa, $T$ in K and the
 # CODATA 2018 value $R$ = 8.314462618 J/(mol K)**, and counts half-units of the last printed digit
-# against that choice (R1). The book prints no uncertainty for any constant.
+# against that choice (R1). The two examples give no uncertainty for the three Maxwell-Stefan diffusivities.
 
 # %%
 # Parameters, each a printed string of the book (unit in the table), then SI in PAR.
@@ -254,9 +255,9 @@ print(_d.groupby("species").size().to_string())
 # Jacobian; one `newton` solve with `success` checked. Operators are assembled once in `__init__`. The friction-free
 # and equal-diffusivity variants are one argument (`inv_d12`, `d_ms`).
 #
-# **What pymrm contributes here is this finite-volume model and its order study; it reproduces the closed
-# form and adds no result the closed form lacks.** Every headline number below comes from the closed forms
-# and the digitised points.
+# **pymrm contributes the finite-volume model and its order study. The two vapour fluxes and midplane acetone
+# mole fraction converge towards their closed-form values on the tested grids.** Every headline number below
+# comes from the closed forms and the digitised points.
 
 # %%
 # %% [markdown]
@@ -558,13 +559,15 @@ B = BASE
 HU = B["_hu"]
 say("At $c_t$ = <<ct:.4f>> mol/m3 the closed form gives the Maxwell-Stefan fluxes $N_1$ = <<n1:.4e>> and $N_2$ = "
     "<<n2:.4e>> mol/(m2 s) (printed <<p1>> and <<p2>>), and Example 8.6.1's effective route <<e1:.4e>> and "
-    "<<e2:.4e>> (printed <<q1>> and <<q2>>). Of the <<n:d>> printed numbers of the two examples <<k:d>> lie "
-    "within half a unit of their last digit at this $c_t$; outside: <<miss>>. A $c_t$ between <<lo:.5f>> and "
+    "<<e2:.4e>> (printed <<q1>> and <<q2>>). Of the <<n:d>> printed outputs checked from the two examples, the "
+    "recomputation at this $c_t$ matches <<k:d>> within half a unit of their last printed digit. The outputs "
+    "outside that tolerance are <<miss>>. A $c_t$ between <<lo:.5f>> and "
     "<<hi:.5f>> mol/m3 would put all four printed fluxes inside; the window lies <<w1:.1f>> to <<w2:.1f>> "
     "parts in 10 000 below $P/(R T)$. The page does not know the cause (the examples print neither $c_t$ "
     "nor $R$) and does not pick one. Example 8.6.1 calls its fluxes \"in excellent agreement\" with the exact "
-    "ones (p. 207), and says of the profiles that \"the good results obtained here must be considered to be somewhat "
-    "fortuitous\" (p. 207); against the Maxwell-Stefan fluxes they differ by <<g1:+.2f>> % and <<g2:+.2f>> %.",
+    "ones (p. 207) and cautions that \"the good results obtained here must be considered to be somewhat "
+    "fortuitous\" (p. 207). The recomputed effective-route fluxes differ from the Maxwell-Stefan fluxes by "
+    "<<g1:+.2f>> % and <<g2:+.2f>> %.",
     ct=B["T_ct_mol_m3"], n1=B["T_ms_N1"], n2=B["T_ms_N2"], p1=PRINTED["N1_ms"], p2=PRINTED["N2_ms"],
     e1=B["T_eff_N1"], e2=B["T_eff_N2"], q1=PRINTED["N1_eff"], q2=PRINTED["N2_eff"], n=len(HU),
     k=B["r1_n_within"],
@@ -602,10 +605,11 @@ plt.show()
 say("The Maxwell-Stefan curves, with nothing fitted, miss the <<n:d>> points by rms <<r:.4f>> in mole "
     "fraction (acetone <<ra:.4f>>, methanol <<rm:.4f>>, air <<rr:.4f>>); the mean residuals "
     "(point minus curve) are <<ma:+.4f>>, <<mm:+.4f>> and <<mr:+.4f>>. Within one reading error lie "
-    "<<c1:d>> of <<n:d>> points and within two <<c2:d>> of <<n:d>> (decided by one point, at <<b2:.2f>> and "
-    "<<a2:.2f>>). The air curve is "
-    "$y_3 = y_{30}^{1-\\eta}$ for any diffusivities, so the air series tests the convection alone; its mean "
-    "residual is <<mr:+.4f>>. The <<nc:d>> stations with all three markers sum to 1 + <<ce:.4f>> "
+    "<<c1:d>> of <<n:d>> points and within two <<c2:d>> of <<n:d>> (the nearest points on either side are at "
+    "<<b2:.2f>> and <<a2:.2f>> reading errors). With the specified endpoints, the air curve is "
+    "$y_3 = y_{30}^{1-\\eta}$ for any constant pair diffusivities. The air series checks this predicted profile "
+    "shape and has mean residual <<mr:+.4f>>. Across the <<nc:d>> stations with all three markers, the plotted "
+    "mole fractions sum to 1 + <<ce:.4f>> on average "
     "(standard deviation <<cs:.4f>>): closure of the re-plotted points, not a model result. "
     "The page names no cause for the acetone offset or for the closure excess.",
     n=B["D_n_data"], r=B["D_rms_ms"], ra=B["D_rms_ms_acetone"], rm=B["D_rms_ms_methanol"], rr=B["D_rms_ms_air"],
@@ -660,12 +664,14 @@ say("Rule inputs: $D_{read}$ = <<dr:.5f>>, $D_D$ of Maxwell-Stefan = <<dm:.5f>>,
     "(<<rn:.4f>>, t <<tn:+.2f>>), Example 8.6.1 (<<re:.4f>>, t <<te:+.2f>>) and constant Wilke diffusivities "
     "(<<rw:.4f>>, t <<tw:+.2f>>) are not separable by these points, although their fluxes differ from "
     "Maxwell-Stefan by <<fn1:+.1f>> % and <<fn2:+.1f>> %, <<fe1:+.2f>> % and <<fe2:+.2f>> %, <<fw1:+.1f>> % and "
-    "<<fw2:+.1f>> %. The profile fit does not follow the flux error: the Wilke profiles, whose fluxes are "
-    "<<fw1:+.0f>> % off, have rms <<rw:.4f>>, <<cmp>> than Maxwell-Stefan's <<rm:.4f>>. The points form three "
-    "correlated series; with the series as the unit t is <<sl:.2f>> for the linear and <<sb:.2f>> for the binary "
-    "route (<<dof:d>> degrees of freedom), so the failure rests on the rms gap and the sign in every series, not "
-    "on the t. Only the acetone and methanol points can separate the friction-free route: its air series equals "
-    "that of Maxwell-Stefan.",
+    "<<fw2:+.1f>> %. The profile fit does not follow the flux error: the Wilke acetone flux differs by "
+    "<<fw1:+.0f>> % from Maxwell-Stefan, while the Wilke profiles have rms <<rw:.4f>>, <<cmp>> than "
+    "Maxwell-Stefan's <<rm:.4f>>. The points form three correlated series. With the series as the unit, t is "
+    "<<sl:.2f>> for the linear and <<sb:.2f>> for the binary route (<<dof:d>> degrees of freedom). The verdict "
+    "uses the point-paired t, the rms gap and the sign in every series, so its t part leans on treating the "
+    "points as independent. The friction-free and Maxwell-Stefan routes predict the same air profile, so their "
+    "air series cannot satisfy the positive-gap condition; the vapour-ratio slope below is the separate "
+    "friction comparison.",
     dr=B["D_read_err_rms"], dm=B["dd_ms"], de=B["dd_eff"], dw=B["dd_wilke"], pat=B["verdict_pattern"],
     nf=B["n_fail"], ns=B["n_labels_same_other_reading"], po=B["_verdict_pattern_other"], rd=B["D_reading_diff_rms"],
     rl=B["D_rms_linear"], tl=B["D_paired_t_linear"], rb=B["D_rms_binary"], tb=B["D_paired_t_binary"],
@@ -678,8 +684,9 @@ say("Rule inputs: $D_{read}$ = <<dr:.5f>>, $D_D$ of Maxwell-Stefan = <<dm:.5f>>,
 # %% [markdown]
 # ### R4: the interaction fingerprint
 #
-# Without the acetone-methanol friction the ratio $y_1/y_2$ is constant along the tube for any $D_{13}$ and
-# $D_{23}$; with it the ratio rises (the less diffusive acetone is dragged by methanol). The slope of the
+# With zero vapour fractions at the top, removing acetone-methanol friction makes $y_1/y_2$ constant below the
+# top for any constant $D_{13}$ and $D_{23}$. With the printed diffusivities and friction included, the model
+# ratio rises. The slope of the
 # station ratios against $z$ (weighted least squares, weights from the reading errors, standard error scaled
 # by $\sqrt{\chi^2/(n-2)}$ when that exceeds one) is the fingerprint. The interaction is **decided** only if
 # the scaled $|slope/SE| \ge 3$.
@@ -696,13 +703,13 @@ ax.set_xlabel("z [m]")
 ax.set_ylabel("acetone / methanol")
 ax.legend(fontsize=8)
 plt.show()
-say("The data ratio rises with slope <<s:.3f>> 1/m; the weighted fit has $\\chi^2$ = <<c:.1f>> on <<d:d>> degrees of "
-    "freedom, so the reading-only standard error <<sr:.3f>> 1/m is scaled to <<ss:.3f>> 1/m: the slope is "
+say("The fitted slope of the data ratio is <<s:.3f>> 1/m. The weighted fit has $\\chi^2$ = <<c:.1f>> on <<d:d>> degrees of "
+    "freedom, so the reading-only standard error <<sr:.3f>> 1/m is scaled to <<ss:.3f>> 1/m. The slope is "
     "<<t:.2f>> scaled standard errors from zero (reading-only: <<tr:.1f>>, which the scatter of the points does not "
     "support) and <<tm:+.2f>> from the Maxwell-Stefan slope <<sm:.3f>> 1/m. Example 8.6.1's slope is <<se:.3f>> 1/m; the "
-    "friction-free slope is zero for any diffusivities (<<sn:.0e>> here), so no diffusivity uncertainty can produce a "
-    "slope. A $\\pm 10$ % change in one pair diffusivity moves the Maxwell-Stefan slope between <<lo:.3f>> and "
-    "<<hi:.3f>> 1/m. Verdict: **<<v>>** (the margin to the |t| = 3 line is <<m:.2f>>).",
+    "friction-free slope is zero for any constant diffusivities (<<sn:.0e>> here), so no diffusivity uncertainty "
+    "can produce a slope. Across the tested one-at-a-time changes of $-10$ % and $+10$ % in pair diffusivities, the "
+    "Maxwell-Stefan slope ranges from <<lo:.3f>> to <<hi:.3f>> 1/m. Verdict: **<<v>>** (the margin to the |t| = 3 line is <<m:.2f>>).",
     s=B["D_ratio_slope_data_per_m"], c=B["D_ratio_slope_chi2"], d=FP["dof"], sr=B["D_ratio_slope_se_read_per_m"],
     ss=B["D_ratio_slope_se_scaled_per_m"], t=B["D_ratio_t_friction"], tr=B["t_read_only"],
     tm=B["D_ratio_t_vs_ms"], sm=B["D_ratio_slope_ms_per_m"], se=B["D_ratio_slope_eff_per_m"],
@@ -713,8 +720,8 @@ say("On the model side, removing the friction changes the fluxes by <<f1:+.1f>> 
     "<<s12:.4f>> (fluxes <<a12:+.2f>> % and <<b12:+.2f>> %), in $D_{13}$ by <<s13:.4f>> (<<a13:+.2f>> %, <<b13:+.2f>> %) "
     "and in $D_{23}$ by <<s23:.4f>> (<<a23:+.2f>> %, <<b23:+.2f>> %). A common scale of all $D$ or of $c_t$ moves "
     "no profile at all (<<sc:.0e>> here): the profiles carry ratios of diffusivities and never the flux level, "
-    "so the printed diffusivities are not validated by the points. Example 8.6.1 differs from Maxwell-Stefan "
-    "by at most <<se_:.4f>> (acetone), <<sm_:.4f>> (methanol) and <<sa_:.4f>> (air).",
+    "so the printed diffusivities are not validated by the points. The page's reconstruction of the "
+    "effective-diffusivity route differs from Maxwell-Stefan by at most <<se_:.4f>> (acetone), <<sm_:.4f>> (methanol) and <<sa_:.4f>> (air).",
     f1=100 * B["T_nf_N1_relgap"], f2=100 * B["T_nf_N2_relgap"], pm=B["T_sep_ms_nf_max"], pe=B["T_sep_ms_nf_eta"],
     s12=B["T_sens_maxprof_D12x1p1"], a12=100 * B["T_sens_N1_D12x1p1"], b12=100 * B["T_sens_N2_D12x1p1"],
     s13=B["T_sens_maxprof_D13x1p1"], a13=100 * B["T_sens_N1_D13x1p1"], b13=100 * B["T_sens_N2_D13x1p1"],
@@ -725,12 +732,12 @@ say("On the model side, removing the friction changes the fluxes by <<f1:+.1f>> 
 # %% [markdown]
 # ## Validation
 #
-# **V1 second routes.** Each closed form against a route that shares none of its algebra: the exact matrix solution
-# against the Maxwell-Stefan ODEs integrated and shot on the fluxes (DOP853); the exact solution against the
-# augmented exponential, which also holds when $[\Phi]$ is singular; the friction-free closed form against the
-# augmented exponential with $1/D_{12} = 0$ and against shooting; the effective route against shooting; the
-# stagnant-air identity; the equal-diffusivity limit, in which the effective route is exact by construction
-# (Eqs 8.3.34-8.3.36, 6.1.12).
+# **V1 second routes.** The checks compare the exact matrix fluxes and sampled vapour profiles with DOP853
+# shooting, and sampled matrix profiles with the augmented exponential, which also holds for singular $[\Phi]$.
+# Friction-free fluxes are compared with the augmented-exponential and shooting solutions at $1/D_{12} = 0$. The
+# effective-route fluxes are compared with shooting. The checks also cover the stagnant-air identity and the
+# equal-diffusivity flux limit, in which the effective route is exact by construction (Eqs 8.3.34-8.3.36,
+# 6.1.12).
 
 # %%
 say("**V1.** Fluxes: exact solution against shooting <<a:.1e>> (relative; profiles at three positions <<b:.1e>>); "
@@ -745,12 +752,12 @@ say("**V1.** Fluxes: exact solution against shooting <<a:.1e>> (relative; profil
     i=B["eq_d_gap"], j=B["scale_flux_gap"], k=B["scale_profile_gap"])
 
 # %% [markdown]
-# **V2 finite-volume ladder.** `StefanTube` on $n_z = 20 \cdot 2^k$, $k = 0 \ldots 4$: the fluxes at the $z = 0$ face
-# and the face composition at $z = l/2$ against the closed form, with `observed_orders` (theory 2) and the
-# Richardson value from the finest triple against the closed form in units of its error estimate; the
-# round-off companion is the finest grid solved again with a looser Newton tolerance and another column
-# ordering, against the finest difference. The vapour ratio is checked on the friction-free grid at every cell
-# and interior face.
+# **V2 finite-volume ladder.** For `StefanTube` on $n_z = 20 \cdot 2^k$, $k = 0 \ldots 4$, the two vapour fluxes at
+# $z = 0$ and the acetone face mole fraction at $z = l/2$ are compared with the closed form using
+# `observed_orders` (theory 2) and the Richardson value from the finest triple in units of its error estimate;
+# the round-off companion is the finest grid solved again with a looser Newton tolerance and another column
+# ordering, against the finest difference. The vapour ratio is checked at every cell centre, interior face and
+# interface face on the two friction-free test grids.
 
 # %%
 CTOT = cf.c_total(PAR)
@@ -764,20 +771,21 @@ ax.set_xlabel("cells $n_z$")
 ax.set_ylabel("relative error against the closed form")
 ax.legend()
 plt.show()
-say("**V2.** Observed orders (min to max over the three triples): $N_1$ <<a1:.4f>> to <<a2:.4f>>, $N_2$ <<b1:.4f>> to "
-    "<<b2:.4f>>, face composition at $l/2$ <<c1:.4f>> to <<c2:.4f>> (theory 2). The Richardson values lie <<g1:.3f>>, "
+say("**V2.** Observed orders over the three triples run from <<a1:.4f>> to <<a2:.4f>> for $N_1$, <<b1:.4f>> to "
+    "<<b2:.4f>> for $N_2$, and <<c1:.4f>> to <<c2:.4f>> for the acetone face mole fraction at $l/2$ (theory 2). The Richardson values lie <<g1:.3f>>, "
     "<<g2:.3f>> and <<g3:.3f>> error estimates from the closed form. $N_1$ is <<e20:.2e>> (relative) from the closed "
     "form at $n_z$ = 20 and <<e320:.2e>> at 320. The round-off companion changes the finest values by <<cp:.1e>> of the "
-    "finest difference. Flux non-uniformity over the ladder: below <<nu:.0e>> (the Newton residual, structural). "
-    "Friction removed: the vapour ratio departs from $y_{10}/y_{20}$ by <<fr:.0e>> on every cell and interior face.",
+    "finest difference. Maximum relative face-flux non-uniformity over the ladder is about <<nu:.0e>>. "
+    "With friction removed, the maximum relative deviation of the vapour ratio from $y_{10}/y_{20}$ is about "
+    "<<fr:.0e>> across the checked cell centres, interior faces and interface faces.",
     a1=B["fv_n1_order_min"], a2=B["fv_n1_order_max"], b1=B["fv_n2_order_min"], b2=B["fv_n2_order_max"],
     c1=B["fv_xf1_order_min"], c2=B["fv_xf1_order_max"], g1=B["fv_n1_gap_over_err"], g2=B["fv_n2_gap_over_err"],
     g3=B["fv_xf1_gap_over_err"], e20=B["fv_n1_relerr_nz20"], e320=B["fv_n1_relerr_nz320"],
     cp=B["fv_companion_over_finest"], nu=max(B["fv_nonuniformity"], 1e-16), fr=max(B["fv_nofric_ratio_dev"], 1e-16))
 
 # %% [markdown]
-# **V3 check values.** All rows of `data/check_values.csv` are reproduced by the page's functions to their
-# tolerance (printed in "Check values" above). A row the functions could not reproduce would stop the page.
+# **V3 check values.** All rows of `data/check_values.csv` are reproduced within their tolerance. "Check values"
+# above reports the number of agreeing rows and the worst relative deviation. A row the functions could not reproduce would stop the page.
 
 # %% [markdown]
 # ### The claims
@@ -878,7 +886,7 @@ print(f"{len(claims.metrics)} claims registered")
 # `Cfg` record (a reading of the paper, a loader argument, a method or grid setting) and reruns the whole study;
 # the claims it fails are counted. Only finite values are recorded; a part that raises is reported separately.
 # The first row drops the Stefan bootstrap from the finite-volume model; the swap of $D_{13}$ and $D_{23}$ and of
-# the interface composition move the physics; $T$ read as degrees Celsius changes every flux and no profile.
+# the interface composition move the physics; reading $T$ as degrees Celsius in $c_t$ rescales the vapour fluxes and leaves the model profiles unchanged.
 
 # %%
 def d_swapped(p):
@@ -954,16 +962,16 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s)")
 # The finding, each number set against its own error.
 
 # %%
-say("**The printed points decide the diffusion-induced convection of the Maxwell-Stefan model, not its multicomponent "
-    "interaction.** The two routes that lack the convective profile shape fail the rule (linear profiles: rms <<rl:.4f>>, "
+say("**The printed points distinguish Maxwell-Stefan from the linear and separate binary Stefan profiles under the "
+    "page's rule. The vapour-vapour interaction remains undecided.** The two routes that lack the convective profile shape fail the rule (linear profiles: rms <<rl:.4f>>, "
     "t <<tl:+.2f>>; each vapour with only its own Stefan flux: <<rb:.4f>>, <<tb:+.2f>>), against <<rm:.4f>> for "
     "Maxwell-Stefan. The points form three correlated series; with the series as the unit t is <<sl:.2f>> and "
-    "<<sb:.2f>>, so the failure rests on the rms gap and the sign in every series. The three routes that keep it cannot be separated from Maxwell-Stefan (rms <<rn:.4f>>, <<re:.4f>>, "
+    "<<sb:.2f>>. The verdict uses the point-paired t, the rms gap and the sign in every series. The three routes that keep it cannot be separated from Maxwell-Stefan (rms <<rn:.4f>>, <<re:.4f>>, "
     "<<rw:.4f>>; t <<tn:+.2f>>, <<te:+.2f>>, <<tw:+.2f>>) although their fluxes differ from it by up to <<fmax:.0f>> %. "
     "The friction fingerprint is undecided: the ratio slope is <<t:.2f>> scaled standard errors from zero and "
     "<<tm:+.2f>> from the Maxwell-Stefan slope. Maxwell-Stefan is not consistent with the points within their "
-    "reading error (<<c1:d>> of <<n:d>> within one, <<c2:d>> within two), and an acetone offset (mean residual "
-    "<<ma:+.4f>>) that no route explains dominates its misfit. A4.9 is the page where the interaction is decisive.",
+    "reading error (<<c1:d>> of <<n:d>> within one, <<c2:d>> within two); acetone has the largest species rms "
+    "residual (mean residual <<ma:+.4f>>). A4.9 is the page where the interaction is decisive.",
     rl=B["D_rms_linear"], tl=B["D_paired_t_linear"], rb=B["D_rms_binary"], tb=B["D_paired_t_binary"],
     rm=B["D_rms_ms"], rn=B["D_rms_nofric"], re=B["D_rms_eff"], rw=B["D_rms_wilke"], tn=B["D_paired_t_nofric"],
     te=B["D_paired_t_eff"], tw=B["D_paired_t_wilke"], sl=B["D_series_t_linear"], sb=B["D_series_t_binary"],
@@ -979,7 +987,7 @@ say("**The printed points decide the diffusion-induced convection of the Maxwell
 # (undecided); that the printed diffusivities are validated (the profiles are blind to a common scale of the
 # diffusivities and of $c_t$); that the effective-diffusivity fluxes agree "excellently" in the page's own voice (the
 # book's words, with the gaps printed); a cause for the acetone offset or the closure excess, or the validity of the
-# quasi-steady assumption (the liquid data are not in the source); anything about Arnold's experiments; that the
+# quasi-steady assumption (Example 2.1.1 gives only a qualitative argument about the falling liquid level); anything about Arnold's experiments; that the
 # lines of the book's Figure 8.11 are the curves of Eq 8.6.2 (not tested); that pymrm adds a result beyond the
 # closed form.
 
@@ -987,10 +995,9 @@ say("**The printed points decide the diffusion-induced convection of the Maxwell
 # ## What pymrm adds
 #
 # Nothing the closed form lacks, on this page. pymrm contributes the finite-volume tube (`construct_grad` with
-# Dirichlet ends, `construct_div`, `NumJac`, a checked `newton`, and `observed_orders` for the ladder), which
-# reproduces the exact solution at second order and carries the Stefan bootstrap at every face; it is the pattern for
-# the steady multicomponent Stefan problems the closed form cannot cover (non-uniform $T$ or $P$, reactions at the
-# wall, composition-dependent $D_{ij}$, more than three species). Every headline number here comes from the
+# Dirichlet ends, `construct_div`, `NumJac`, a checked `newton`, and `observed_orders` for the ladder). It applies
+# the Stefan bootstrap at every face. The two vapour fluxes and midplane acetone mole fraction converge towards
+# their closed-form values at about second order on the tested grids. Every headline number here comes from the
 # closed forms of `closed_form.py` and from the digitised points; the friction-free and equal-diffusivity variants
 # of the finite-volume model are one argument. What the page adds to the book is the comparison: the six routes on
 # the points with a verdict rule fixed before the run, and the sensitivities that show which feature of the profiles
@@ -1000,14 +1007,14 @@ say("**The printed points decide the diffusion-induced convection of the Maxwell
 # ## Reuse
 #
 # - `model.StefanTube(d_ms, length, c_t, y0, yd, n_z)` is a steady ternary Stefan tube with one stagnant carrier.
-#   For another system change the `d_ms` matrix, the end compositions and the length; for more species generalise
-#   `model.ms_b_matrix` (the structure is the same, only the matrix order changes). Variable $T$ or $P$ makes `c_t`
-#   and `d_ms` fields: pass them per face to `flux`.
+#   For another ternary system, change `d_ms`, the end compositions and the length. For more species, generalise
+#   `model.ms_b_matrix` together with the state, boundary data and flux shapes. For variable $T$ or $P$, adapt
+#   `flux` to use facewise `c_t` and `d_ms`.
 # - `closed_form.ms_fluxes` and `closed_form.ms_profile` give the exact ternary solution for constant $c_t$ and
 #   $D_{ij}$; `route_set` returns the six routes at one parameter set; `verdicts` applies the separability rule,
 #   `ratio_fingerprint` the ratio slope. Read the points with `closed_form.load_points`.
-# - For a Stefan tube the shape of the air profile ($y_3 = y_{30}^{1-\eta}$) is a check on any data set before
-#   interaction is discussed.
+# - For a constant-property Stefan tube with stagnant air and zero vapour fractions at the top, use
+#   $y_3 = y_{30}^{1-\eta}$ as a check on the air profile before interaction is discussed.
 # - Related pages: `A4.9` (Duncan-Toor: the interaction decisive), `A4.2` (Maxwell-Stefan against Fick), `A4.1`
 #   (Wilke's rule), `A4.3` (dusty gas model).
 #

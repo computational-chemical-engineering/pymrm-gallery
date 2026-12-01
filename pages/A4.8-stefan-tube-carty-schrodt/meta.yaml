@@ -33,8 +33,8 @@ reference_read_from:
   note: >
     Example 2.1.1 (pp. 21-23, Figure 2.5), Section 8.3 (pp. 162-167, exact matrix solution), Section 8.6
     and Example 8.6.1 (pp. 204-208, Figure 8.11), Eqs 6.1.13-6.1.14 (p. 126) and the reference list (p. 556),
-    read from page images, the figures from the native scan. Every equation and
-    printed number on the page was read from those images, not from the text layer.
+    read from page images, the figures from the native scan. The book equations and
+    quoted printed values were read from page images.
 
 pymrm_min_version: "3.4.0"
 runtime_seconds: 21
@@ -44,14 +44,14 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - six routes on the 20 <!-- claim: D_n_data --> digitised points with a verdict rule fixed before the run (paired t of the squared residuals, the sign of all three series means, and the rms gap against the reading error and the change of one pair diffusivity): the two routes without the convective profile shape fail, with rms 0.1093 <!-- claim: D_rms_linear --> and 0.0705 <!-- claim: D_rms_binary --> against 0.0171 <!-- claim: D_rms_ms --> for Maxwell-Stefan. With the three species series as the unit, t is 1.88 <!-- claim: D_series_t_linear --> and 1.83 <!-- claim: D_series_t_binary -->, so the failure rests on the rms gap and the sign in every series. The page reports a break row for each reading, loader argument and numerical setting that moves a verdict, a rule input or a count"
+  - "PRIMARY - six routes on the 20 <!-- claim: D_n_data --> digitised points with a verdict rule fixed before the run (paired t of the squared residuals, the sign of all three series means, and the rms gap against the reading error and the change of one pair diffusivity): the two routes without the convective profile shape fail, with rms 0.1093 <!-- claim: D_rms_linear --> and 0.0705 <!-- claim: D_rms_binary --> against 0.0171 <!-- claim: D_rms_ms --> for Maxwell-Stefan. With the three species series as the unit, t is 1.88 <!-- claim: D_series_t_linear --> and 1.83 <!-- claim: D_series_t_binary -->. The verdict uses the point-paired t, the rms gap and the sign in every series. The break table reports how the listed reading, loader and numerical defects affect the claims"
   - "the friction fingerprint (the acetone/methanol ratio slope) is undecided, 1.72 <!-- claim: D_ratio_t_friction --> scaled standard errors from zero"
-  - "6 <!-- claim: r1_n_within --> of the 8 <!-- claim: r1_n_printed --> printed numbers of Examples 2.1.1 and 8.6.1 lie within half a unit of their last digit at c_t = P/(R T)"
-  - "finite-volume tube on a ladder of grids against the exact solution: observed orders at the theoretical second order, error on the finest grid of 3.1e-6 <!-- claim: fv_n1_relerr_nz320 --> (relative, acetone flux); second routes by shooting and the check values from an independent script"
+  - "recomputing at c_t = P/(R T) matches 6 <!-- claim: r1_n_within --> of the 8 <!-- claim: r1_n_printed --> checked outputs from Examples 2.1.1 and 8.6.1 within half a unit of their last printed digit"
+  - "finite-volume tube on a ladder of grids against the exact solution: on the grid ladder the two vapour fluxes and the midplane acetone mole fraction converge towards their closed-form values at about second order, and the finest-grid acetone flux has relative error 3.1e-6 <!-- claim: fv_n1_relerr_nz320 -->; validation also uses shooting and the check values from a separate script"
 
 adds: >
   Nothing the closed form lacks: pymrm contributes the finite-volume tube (construct_grad, construct_div,
-  NumJac, a checked newton, observed_orders) that reproduces the exact solution at second order. What
+  NumJac, a checked newton, observed_orders). On the tested grids, the vapour fluxes and midplane acetone mole fraction converge to their closed-form values at about second order. What
   the page adds to the book is the comparison of six routes on the points, with the sensitivities that
   show which feature of the profiles the points can see.
 

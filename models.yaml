@@ -168,10 +168,10 @@ models:
     slug: stefan-tube-carty-schrodt
     title: "Stefan tube / Arnold diffusion"
     description: >
-      The ternary Stefan tube of Carty and Schrodt (acetone, methanol, air) as
-      reprinted by Taylor and Krishna: the printed composition points decide the
-      diffusion-induced convection of the Maxwell-Stefan model, not its
-      multicomponent interaction. Routes without the convective profile shape fail;
+      Taylor and Krishna plot composition points from the ternary Stefan tube of
+      Carty and Schrodt (acetone, methanol, air). Under the page's rule, those points
+      distinguish Maxwell-Stefan from the linear and separate binary Stefan profiles.
+      The vapour-vapour interaction remains undecided. Routes without the convective profile shape fail;
       Maxwell-Stefan, Maxwell-Stefan without the acetone-methanol friction, the
       effective-diffusivity route of the book's Example 8.6.1 and constant Wilke
       diffusivities cannot be separated by the points although their fluxes differ.
@@ -189,7 +189,7 @@ models:
       doi: null
       note: >
         The origin of the points, cited and not read. The page reads the
-        experiment from its reprint in Taylor and Krishna (1993), Figure 2.5.
+        experimental points from Taylor and Krishna's (1993) Figure 2.5.
     reference_read_from:
       authors: ["Taylor, R.", "Krishna, R."]
       year: 1993
