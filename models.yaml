@@ -4345,6 +4345,29 @@ models:
         Figs. 1 and 2 compare two correlations and are recomputed, not digitised.
     page: pages/D2.5-vortmeyer-schaefer-equivalence/
     related: [A2.1, A2.3, A3.12, A2.6, D1.1, D2.1]
+  - id: D2.6
+    slug: mehta-sams-luss-wrong-way
+    title: "Mehta, Sams and Luss (1981): wrong-way behaviour of a packed bed"
+    description: >
+      The wrong-way temperature excursion of an adiabatic packed bed after a feed-temperature
+      step down, checking the finite-bed exit peak against corrected eq 59, its independence
+      of v_c, and the gap to the long-bed limit eq 34 over the R4 feed-temperature sweep.
+    section: D
+    status: published
+    page: pages/D2.6-mehta-sams-luss-wrong-way/
+    tier: T1
+    priority: P2
+    structures: [S4]
+    phases: [gas-solid]
+    reference:
+      authors: ["Mehta, P. S.", "Sams, W. N.", "Luss, D."]
+      year: 1981
+      container: "AIChE Journal 27(2), 234-246"
+      doi: 10.1002/aic.690270210
+    predicts: [Transient temperature excursion on cooling]
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
+    data: {tier: 0, method: table, status: complete}
+    related: [D1.1, D2.2, D2.3, I1.2, I1.7]
 
   - id: D3.1
     slug: xu-froment-reformer-tube
