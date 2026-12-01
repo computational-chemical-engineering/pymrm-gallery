@@ -28,11 +28,11 @@
 # once with a one-dimensional pseudo-homogeneous model, and print the runaway limits:
 # "The two-dimensional model leads to a critical cooling temperature of 247 °C, whereas the
 # one-dimensional model leads to 255 °C" (p. 1170). From that 8 K gap they advise that the
-# two-dimensional model "should be preferred" (p. 1170). This page rebuilds both models from
-# the stated equations and Table 1, checks them against every printed number at the
-# operating point (224 C), and then locates both runaway limits on one definition, sets them
-# against the text and against the paper's own Fig. 8, measures what moves the limit, and
-# rescales the pellet to the diffusivity Post et al. (1989) measured.
+# two-dimensional model "should be preferred" if all heat transfer data are available
+# (p. 1170). This page rebuilds both models from the stated equations and Table 1, checks them
+# against selected printed numbers at the operating point (224 C), and then locates both
+# runaway limits on one definition, compares them with the text and Fig. 8, measures what
+# moves the limit, and rescales the pellet to the diffusivity inferred by Post et al. (1989).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -102,11 +102,11 @@ def say(text, **v):
 # ## Background
 #
 # Fixed-bed Fischer-Tropsch reactors are bundles of a few thousand narrow tubes in boiling
-# water. The synthesis releases about 150 kJ per mol of CO, the iron catalyst sinters above
-# about 260 C (p. 1170), and the selectivity to methane rises with temperature, so the
-# cooling temperature is set as high as the tube allows without a temperature runaway. Jess
-# and Kern give the limit as a critical cooling temperature (with the inlet at the cooling
-# temperature) and find it 8 K lower with radial conduction resolved than with a lumped wall
+# water. The main FT reaction releases about 150 kJ per mol of CO. Jess and Kern chose 250 C
+# as the maximum allowable bed temperature, because the iron catalyst starts to deactivate by
+# sintering at about 260 C (p. 1170). They give the runaway limit as a critical cooling
+# temperature (with the inlet at the cooling temperature) and find it 8 K lower with radial
+# conduction resolved than with a lumped wall
 # coefficient. A designer who used the 1-D limit would run the bed above the 2-D limit. The
 # question here is whether the model they state gives those limits and that gap, and what
 # else of the same size moves the limit.
@@ -120,13 +120,15 @@ def say(text, **v):
 # %% [markdown]
 # ## The published model
 #
-# Effective rates per kg of catalyst and per mol of H2 (eqs 13-15, p. 1166), valid "for
-# T > 220 °C" with pore diffusion fully developed (p. 1167):
+# Effective H2 rates per kg of catalyst (eqs 13-15, p. 1166). The paper specifies fully
+# developed pore diffusion for a 3 mm particle at T > 220 °C (p. 1167) and also gives
+# T > 230 °C for the eq 13 approximation:
 #
 # $$r_{FT} = \frac{k_{FT}\,c_{H_2}}{1 + 1.6\,c_{H_2O}/c_{CO}},\quad k_{FT} = 5.1\,e^{-52000/RT};\qquad
 # r_M = k_M c_{H_2},\quad k_M = 27.3\,e^{-70000/RT};\qquad r_S = k_S c_{H_2O},\quad k_S = 155\,e^{-70000/RT}$$
 #
-# in m3/(kg s), with $r_S$ the H2 formed by the shift. Mass balances with constant
+# The $k_i$ are in m3/(kg s), and the $r_i$ are in mol H2/(kg catalyst s), with $r_S$ the rate of
+# H2 formation by the shift. Mass balances with constant
 # superficial velocity, no dispersion of mass (p. 1168), and the stoichiometry of eqs 1-3 per
 # mol of H2 (only the H2 balance, eq 20, is printed):
 #
@@ -142,9 +144,10 @@ def say(text, **v):
 # -\lambda_{rad}\frac{\partial T}{\partial r}\Big|_R = \alpha_{W,int}(T_{W,int,1} - T_{W,int,2}) = U_{wall}(T_{W,int,2} - T_{cool}),$$
 #
 # so the bed sees $h_w = (1/\alpha_{W,int} + 1/U_{wall})^{-1}$ with
-# $U_{wall} = (d_{wall}/\lambda_{wall} + 1/\alpha_{W,ex})^{-1}$. The 1-D model (eqs 27, 28)
-# lumps the bed into $U_{overall} = (d_R/(8\lambda_{rad}) + 1/\alpha_{W,int} + d_{wall}/\lambda_{wall}
-# + 1/\alpha_{W,ex})^{-1}$ and a source $4U_{overall}(T_{cool} - T)/d_R$.
+# $U_{wall} = (d_{wall}/\lambda_{wall} + 1/\alpha_{W,ex})^{-1}$. In the 1-D model, eq 27 gives
+# $U_{overall} = (d_R/(8\lambda_{rad}) + 1/\alpha_{W,int} + d_{wall}/\lambda_{wall}
+# + 1/\alpha_{W,ex})^{-1}$. The page uses the sign-corrected cooling term
+# $4U_{overall}(T_{cool} - T)/d_R$ in eq 28.
 #
 # | symbol | code | meaning |
 # |---|---|---|
@@ -153,22 +156,23 @@ def say(text, **v):
 # | $h_w$, $U_{wall}$, $U_{overall}$ | `cf.h_wall`, `cf.u_wall`, `cf.u_overall` | eqs 25-27 |
 # | $T_c^*$ | `critical_tc` | cooling temperature at which the axial maximum reaches a ceiling |
 #
-# **Readings the page has to make** (each decided by a printed number, and each a break row
-# below): A1, the heats in eq 22 are per mol of H2 ($-76$, $-68.67$, $-41$ kJ), since the rates
-# are; the literal per-reaction values run the tube away at 224 C. A3, constant
+# **Readings the page has to make** (the break table varies the heat basis, inlet
+# concentration, cooling sign and wall thickness, among other inputs): A1, the page uses heats
+# per mol of H2 ($-76$, $-68.67$, $-41$ kJ) in eq 22 to match the rate basis; the 1-D break row
+# substitutes the printed per-reaction heats at 224 C. A3, constant
 # $\rho_{mol}$ = 563 mol/m3 at the inlet as in Table 1, against $p/(RT_{in})$. M1, eq 28 is
 # printed with $+U_{overall}4(T - T_{cool})/d_R$, which heats a hot bed; the page uses the loss
 # $4U_{overall}(T_{cool} - T)/d_R$. A2, "8.800" in eq 6 is 8800 J/mol. A5, $R$ = 8.314
 # J/(mol K) (not printed). A6, $T_{in} = T_{cool}$ (figure captions). A7,
-# $d_{wall}$ = (5.6 - 4.6)/2 cm. A8, the paper defines no runaway criterion; the page takes
-# $T_c^*$ as the cooling temperature at which the axial maximum reaches 450 C (and 400 C as a
-# companion), a crossing of a continuous function below the jump, and reads Fig. 8 at the
-# same ceiling.
+# $d_{wall}$ = (5.6 - 4.6)/2 cm. A8, the paper gives no explicit runaway criterion; the page takes
+# $T_c^*$ as the cooling temperature at which the axial maximum first reaches the 450 C
+# ceiling on the followed branch, with 400 C and 480 C as companion ceilings, and reads Fig. 8
+# at the same ceilings.
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Every constant comes from the data files below (printed strings), not from typed numbers.
+# The tabulated model inputs are read from the data files below as printed strings.
 # Assumptions of the paper kept by the page: steady state, pseudo-homogeneous bed, constant
 # $u_s$, $\rho_{mol}$, $c_p$ and pressure, no mass dispersion, no axial heat dispersion,
 # heats of reaction at 298 K. The 2-D model has no radial mass dispersion (A4), so each
@@ -250,19 +254,21 @@ def half_units(x, printed):
 # state is one `newton` solve of the whole grid (natural column order: the layout is block
 # lower bidiagonal in z). Every solve is checked; a failed solve raises.
 #
-# The axial maximum is the maximum of a cubic through seven values around the largest (the
-# axis value is $(9T_1 - T_2)/8$, second order in r). $T_c^*$ is found by continuation along
+# The axial maximum is estimated from the local maximum of a cubic fitted to seven values
+# around the largest (the axis value is $(9T_1 - T_2)/8$, second order in r). $T_c^*$ is found by continuation along
 # $T_{cool}$ from a converged lower state (`D1.1`'s pattern), with steps that shrink as the
-# maximum approaches the ceiling and a failed solve never taken as a side; inside the final
-# bracket `pymrm.checks.find_roots` returns the single root.
+# maximum approaches the ceiling and a failed solve never taken as a side. Converged solves
+# bracket each crossing, and the code requires `pymrm.checks.find_roots` to return one detected
+# root per bracket.
 #
 # Grids: production $n_z$ = 300, $n_r$ = 10. Each axis has its own ladder, $n_z$ = 150 to
 # 1200 at $n_r$ = 10 and $n_r$ = 5 to 40 at $n_z$ = 300, combined as
 # $q \approx q_z^{ext} + q_r^{ext} - q(300, 10)$. Other conditions use three grids, (300, 10),
 # (150, 10), (300, 5), with the theoretical orders (1 in z, 2 in r) measured on the full
-# ladders below. The 1-D numbers come from `model.march_1d` (scipy Radau,
-# rtol 1e-12, an event at $dT/dz = 0$), with the 1-D pymrm tube as their second route; the 2-D
-# model has the check values.
+# ladders below. The 1-D numbers come from `model.march_1d` (SciPy Radau
+# at rtol 1e-12 at the operating point, LSODA at rtol 1e-10 for the critical roots, with an
+# event at $dT/dz = 0$). The 1-D pymrm tube is a second route for selected results, and the 2-D
+# model has independent check values.
 
 # %%
 NZ, NR = 300, 10
@@ -893,16 +899,16 @@ say("At $T_{in} = T_{cool}$ = 224 C the 2-D tube peaks on the axis at <<T:.3f>> 
     "converts <<x1:.3f>> % and peaks at <<T1:.3f>> C; the 2-D profile at r = 0.35 $d_R$ peaks "
     "<<d35:.2f>> K above it (the paper: the two \"almost exactly\" coincide, p. 1170). Of the "
     "<<n:d>> printed numbers at this point, <<k:d>> lie within half a unit of their last digit; outside: "
-    "<<miss>>. The 1-D conversion misses by <<o:.3f>> of a half-unit, and the local inlet reading A3 "
-    "moves it further up (a break row below); the CO conversion printed as 32 % beside the 2-D model's own "
-    "31.5 % is a rounding the page cannot reproduce from one number.",
+    "<<miss>>. The 1-D conversion is <<o:.3f>> half-units beyond the tolerance, and the local inlet "
+    "reading A3 moves it further up (a break row below). The 2-D result is within half a unit of the "
+    "printed 31.5 % and outside half a unit of the printed 32 %.",
     T=BASE["r1_T2D_Tmax_ax_C"], z=BASE["r1_T2D_zmax_ax"], x=100 * BASE["r1_T2D_XCO"],
     h=100 * BASE["r1_T2D_XH2"], m=100 * BASE["r1_T2D_SCH4"], c=100 * BASE["r1_T2D_SCO2"],
     x1=100 * BASE["r1_T1D_XCO"], T1=BASE["r1_T1D_Tmax_C"], d35=BASE["r1_T035_minus_T1D_K"],
     n=len(H), k=BASE["r1_n_within"], o=abs(H["X_1D_224"]) - 1,
     miss=", ".join(f"{k_} printed {PJ[k_]} ({v_:+.3f} half-units)" for k_, v_ in H.items() if abs(v_) > 1))
-say("Fig. 7's wall temperatures at z = 1.5 m (eq 26 with the series wall): bed side of the wall "
-    "<<w1:.2f>> C, inner wall surface <<w2:.2f>> C, axis <<ax:.2f>> C.", w1=BASE["r1_T2D_Twint1_C"],
+say("At Fig. 7's axial position, z = 1.5 m, the model gives <<w1:.2f>> C on the bed side of the wall and "
+    "<<w2:.2f>> C at the inner wall surface (eq 26 with the series wall), and <<ax:.2f>> C on the axis.", w1=BASE["r1_T2D_Twint1_C"],
     w2=BASE["r1_T2D_Twint2_C"], ax=BASE["r1_T2D_T_axis_z1p5_C"])
 print(f"{'printed':10s} {'value':>9s} {'half-units':>10s}")
 for k, v in H.items():
@@ -938,9 +944,9 @@ say("Fig. 5 labels: the 2-D tube converts <<a:.2f>>, <<b:.2f>> and <<c:.2f>> % o
     "points within the reading error: 2-D axis <<r0:d>> of <<t0:d>> (mean model minus figure "
     "<<b0:+.2f>> K); the lower trace, against the 2-D curve at 0.35 $d_R$ <<p1:d>> of <<t1:d>> "
     "(<<b1:+.2f>> K), against the 1-D curve <<p2:d>> of <<t2:d>> (<<b2:+.2f>> K); the six crossings of "
-    "400, 450 and 480 C, <<cr:d>> of <<tc:d>> within 0.2 K. The model curves are on the production grid; "
-    "its departure from the extrapolated maximum at 224 C, <<ge:.2f>> K, is small against the 1 K reading "
-    "error.", a=100 * BASE["r2_XCO_215"], b=100 * BASE["r2_XCO_235"], c=100 * BASE["r2_XCO_245"],
+    "400, 450 and 480 C, <<cr:d>> of <<tc:d>> within 0.2 K. The 2-D sweep curves use the production grid. "
+    "At 224 C, the production-grid axial maximum differs from the extrapolated value by <<ge:.2f>> K, "
+    "small compared with the 1 K reading error.", a=100 * BASE["r2_XCO_215"], b=100 * BASE["r2_XCO_235"], c=100 * BASE["r2_XCO_245"],
     n=BASE["r2_fig5_n_within"], r0=BASE["r2_fig8_r0_n_within"], t0=BASE["_n_r0"],
     b0=BASE["r2_fig8_r0_bias_K"], p1=BASE["r2_fig8_pair_r035_n_within"], t1=BASE["_n_pair_r035"],
     b1=BASE["r2_fig8_pair_r035_bias_K"], p2=BASE["r2_fig8_pair_1D_n_within"], t2=BASE["_n_pair_1D"],
@@ -957,11 +963,12 @@ say("With the axial maximum at 450 C as the criterion, the 2-D tube is critical 
     "<<f2:.2f>> and <<f1:.2f>> C, a gap of <<fg:.2f>> K; model minus figure is <<d2:+.2f>> K (2-D) and "
     "<<d1:+.2f>> K (1-D), against a reading error of 0.2 K, and the gaps differ by <<dgg:+.3f>> K. The "
     "printed 1-D limit, 255 C, is <<d255:.2f>> K above the model's and above the paper's own 1-D curve; "
-    "the printed 2-D limit, 247 C, is <<d247:.2f>> K below the model's. The model reaches 255 C only with "
-    "$U_{overall}$ = <<U:.2f>> W/(m2 K), <<Ur:.4f>> times eq 27's value. "
-    "The two extrapolations of the 2-D limit (three grids and the full ladders) agree to <<e:.1e>> K and the "
-    "1-D limit is a march at rtol 1e-10, so every distance above is a property of the model, not of the "
-    "grid; against the figure the reading error (0.2 K) decides.", t2=BASE["r3_TC2D_450_C"], t1=BASE["r3_TC1D_450_C"], g=BASE["r3_gap_K"],
+    "the printed 2-D limit, 247 C, is <<d247:.2f>> K below the model's. With the other inputs fixed, a "
+    "1-D coefficient $U_{overall}$ = <<U:.2f>> W/(m2 K), <<Ur:.4f>> times eq 27's value, gives a 450 C "
+    "crossing at 255 C. "
+    "The two extrapolations of the 2-D 450 C limit (three grids and the full ladders) differ by "
+    "<<e:.1e>> K. The 1-D limit is a march at rtol 1e-10. The Fig. 8 crossing comparison uses a 0.2 K "
+    "reading error.", t2=BASE["r3_TC2D_450_C"], t1=BASE["r3_TC1D_450_C"], g=BASE["r3_gap_K"],
     dg=BASE["r3_printed_gap_minus_gap_K"], g4=BASE["r3_gap_400_K"], f2=BASE["r3_TC2D_450_C"] - BASE["r3_TC2D_minus_fig8_K"],
     f1=BASE["r3_TC1D_450_C"] - BASE["r3_TC1D_minus_fig8_K"], fg=BASE["r3_fig8_gap_K"],
     d2=BASE["r3_TC2D_minus_fig8_K"], d1=BASE["r3_TC1D_minus_fig8_K"], dgg=BASE["r3_gap_minus_fig8_gap_K"],
@@ -972,9 +979,10 @@ say("With the axial maximum at 450 C as the criterion, the 2-D tube is critical 
 # ### R4: what moves the limit (section 7, p. 1173, applied to iron by the page)
 
 # %%
-say("Central differences over $\\pm$5 % of the 2-D limit: <<sl:.3f>> K per 10 % of $\\lambda_{rad}$ and "
-    "<<sa:.3f>> K per 10 % of $\\alpha_{W,int}$ (each a re-solved $T_c^*$, extrapolated). The 1-D/2-D gap "
-    "equals the effect of a <<gl:.1f>> % change of $\\lambda_{rad}$. In the limit "
+say("Central differences of the 2-D limit, with each parameter varied by $\\pm$5 %, give <<sl:.3f>> K per "
+    "10 % of $\\lambda_{rad}$ and <<sa:.3f>> K per 10 % of $\\alpha_{W,int}$ (each $T_c^*$ re-solved and "
+    "extrapolated). At this local sensitivity, the 1-D/2-D gap corresponds to a <<gl:.1f>> % change of "
+    "$\\lambda_{rad}$. In the limit "
     "$\\lambda_{rad} \\to \\infty$ the bed is flat and the tube is the 1-D tube with $U = h_w$: "
     "$T_c^*$ = <<c2:.2f>> C (Table 2's case II, here for iron); with $\\alpha_{W,int} \\to \\infty$ as "
     "well, $U = U_{wall}$: <<c3:.2f>> C (case III). The 1-D coefficient that reproduces the 2-D limit is "
@@ -991,8 +999,8 @@ say("**Post's Table 4 recomputed.** $\\phi = R\\sqrt{k^0/D}$ with $D$ = 1.2e-9 m
     "<<pt:d>> single rows within half a unit of the printed $\\phi$; the sphere law of eq 8 gives the "
     "printed $\\eta$ within half a unit in <<en:d>> of <<et:d>> rows with a numeric $\\eta$. A least-squares "
     "fit of $\\ln\\eta$ over the <<fn:d>> rows with printed $\\eta$ < 0.95 gives $D$ = <<D:.3e>> m2/s "
-    "(standard error <<se:.1f>> % in $\\ln D$), <<Dr:.3f>> times the printed graphical value. Eq 9 with "
-    "Table 5 gives <<d1:.2e>> to <<d2:.2e>> m2/s for tortuosity 1 to 2.", pn=BASE["r5_phi_n_within"],
+    "(approximate relative standard error <<se:.1f>> % for $D$), <<Dr:.3f>> times the printed graphical value. Eq 9 with "
+    "Table 5 gives <<d1:.2e>> to <<d2:.2e>> m2/s as tortuosity decreases from 2 to 1.", pn=BASE["r5_phi_n_within"],
     pt=BASE["_r5_phi_n"], en=BASE["r5_eta_n_within"], et=BASE["_r5_eta_n"], fn=BASE["_r5_fit_n"],
     D=BASE["r5_D_fit"], se=100 * BASE["r5_D_fit_se_lnD"], Dr=BASE["r5_D_fit_over_printed"],
     d1=BASE["r5_D_eq9_tau2"], d2=BASE["r5_D_eq9_tau1"])
@@ -1000,9 +1008,9 @@ say("**Jess and Kern's pellet in Post's basis.** Eqs 10-12 with the same Henry c
     "H2 diffusivity <<r:.4f>> times Post's at 500 K (E15). In the strong-diffusion limit the effective "
     "constants scale with $\\sqrt{D}$, so a pellet with Post's $D$ multiplies eqs 13-15 by "
     "$s(T) = \\sqrt{D_{Post}/D_{app,JK}(T)}$ (<<s:.4f>> at 224 C), a page extension. The 2-D tube then "
-    "converts <<x:.2f>> % at 224 C and peaks at <<tm:.2f>> C; it reaches the base conversion at "
-    "<<tx:.2f>> C and runs away at <<tc:.2f>> C, a margin of <<mp:.2f>> K against <<mb:.2f>> K for the "
-    "stated pellet. Of the <<dm:.2f>> K gained, <<ms:.2f>> K come from the constant factor and <<mt:+.2f>> K "
+    "converts <<x:.2f>> % at 224 C and peaks at <<tm:.2f>> C. It reaches the base conversion at "
+    "<<tx:.2f>> C and the 450 C ceiling at a cooling temperature of <<tc:.2f>> C, a margin of "
+    "<<mp:.2f>> K compared with <<mb:.2f>> K for the stated pellet. Of the <<dm:.2f>> K gained, <<ms:.2f>> K come from the constant factor and <<mt:+.2f>> K "
     "from its $T^{-1/2}$ dependence; the gain is <<gg:.2f>> times the 1-D/2-D gap. With the refitted "
     "$D$ the margin is <<md:.2f>> K.", r=BASE["c_DJK_over_DPost_500K"], s=BASE["c_scale_post_224"],
     x=100 * BASE["r5_post_XCO_224"], tm=BASE["r5_post_Tmax_224_C"], tx=BASE["r5_post_Tx_C"],
@@ -1013,7 +1021,7 @@ say("**Jess and Kern's pellet in Post's basis.** Eqs 10-12 with the same Henry c
 # %% [markdown]
 # ## Validation
 #
-# None of these uses the printed numbers.
+# These checks use identities, grid comparisons and independently computed reference values.
 
 # %%
 e_op, e_tc = BASE["_E_op"], BASE["_E_tc"]
@@ -1031,8 +1039,9 @@ say("**V4 grids.** Observed orders on the three finest levels: 2-D maximum at 22
     "<<b:.3f>> in r, CO conversion <<c:.3f>> and <<d:.3f>>, $T_c^*$ <<e:.3f>> and <<f:.3f>> (theory 1 and "
     "2). The three-grid extrapolation of $T_c^*$ differs from the full ladders by <<g:.1e>> K. The 1-D "
     "finite-volume tube converges at order <<h:.3f>> to the march (<<i:.2f>> error estimates away at "
-    "224 C, <<j:.2f>> for $T_c^*$). A second solve on the finest z level with Newton tolerance 1e-12 and "
-    "another column ordering moves the maximum and the conversion by <<k:.1e>> of the finest difference.",
+    "224 C, <<j:.2f>> for $T_c^*$). A second solve on the finest z level uses Newton tolerance 1e-12 and "
+    "another column ordering. The larger of the changes in the maximum and conversion, each relative to "
+    "its finest-grid difference, is <<k:.1e>>.",
     a=BASE["v4_op_Tmax_ax_order_z"], b=BASE["v4_op_Tmax_ax_order_r"], c=BASE["v4_op_XCO_order_z"],
     d=BASE["v4_op_XCO_order_r"], e=BASE["v4_TC2D_order_z"], f=BASE["v4_TC2D_order_r"],
     g=BASE["v4_TC2D_ext3_minus_full_K"], h=BASE["v4_1D_Tmax_order_z"], i=BASE["v4_1D_Tmax_gap_over_err"],
@@ -1041,7 +1050,8 @@ print("z ladder orders (T_max, X_CO, T_c*):", [np.round(e_op[k]["oz"], 3) for k 
       np.round(e_tc["oz"], 3))
 print("r ladder orders (T_max, X_CO, T_c*):", [np.round(e_op[k]["orr"], 3) for k in ("Tmax_ax", "XCO")],
       np.round(e_tc["orr"], 3))
-say("**V5 check values.** <<n:d>> values from a second route agree (see the check-value cell).", n=len(DEV))
+say("**Check values.** <<n:d>> non-grid rows meet their own tolerances. The check-value cell also "
+    "reports the separate V5 results for the extrapolated grid rows.", n=len(DEV))
 
 # %% [markdown]
 # ### The claims
@@ -1103,8 +1113,8 @@ print(f"{len(claims.metrics)} claims registered")
 # Every non-structural number registered above has a row that moves it. Each row injects one
 # defect through `Cfg` (a reading of the paper, a printed entry, a method or grid setting) and
 # reruns the parts of the study the defect reaches; the claims it fails are counted. Only
-# finite values are recorded; a defect that leaves no solution (the printed sign of eq 28 runs
-# every cooling temperature away, so no $T_c^*$ exists) records its crash separately.
+# finite values are recorded. A part that raises, for example when the critical-temperature
+# search with eq 28's printed sign fails to find a bracketed root, is reported separately.
 
 # %%
 def shift_printed(cfg):
@@ -1206,18 +1216,17 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # %%
 say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n:d>> printed numbers "
     "within half a unit) but not their printed limits. On one definition (450 C on the axis) the 2-D limit "
-    "is <<t2:.3f>> C and the 1-D limit <<t1:.3f>> C (extrapolations agreeing to <<e:.0e>> K): a gap of "
-    "<<g:.2f>> K, which matches Fig. 8 read at the same ceiling (<<fg:.2f>> K; the difference, <<dgg:+.3f>> K, "
-    "is inside the <<re:.2f>> K reading error of a difference) and not the printed 8 K. Both model limits sit "
-    "<<s2:.2f>> and <<s1:.2f>> K above the figure's crossings, more than its reading error, a common shift "
-    "that leaves the gap alone. The printed 255 C, in the text and on Fig. 8's label, lies "
+    "is <<t2:.3f>> C (its two extrapolations agree to <<e:.0e>> K) and the 1-D limit is <<t1:.3f>> C. The "
+    "gap is <<g:.2f>> K and agrees with Fig. 8 at the same ceiling (<<fg:.2f>> K), with a difference of "
+    "<<dgg:+.3f>> K inside the <<re:.2f>> K reading error of a difference. The paper prints an 8 K gap. Both model limits sit "
+    "<<s2:.2f>> and <<s1:.2f>> K above the figure's crossings, more than its reading error, while the gap "
+    "agrees within the reading error of the difference. The printed 255 C, in the text and on Fig. 8's label, lies "
     "<<d255:.2f>> K right of Fig. 8's own 1-D curve; the model needs a 1-D coefficient "
-    "<<pc:.1f>> % above eq 27 to reach it. The gap is the effect of a <<gl:.0f>> % change of "
-    "$\\lambda_{rad}$ (<<sl:.2f>> K per 10 %) or of a similar change of $\\alpha_{W,int}$ (<<sa:.2f>> K per "
-    "10 %), and the pellet diffusivity moves the margin to runaway by <<dm:.1f>> K, <<gg:.1f>> times the "
-    "gap. The 2-D model is still the better model of the tube, but on these numbers the choice between 1-D "
-    "and 2-D is not the largest uncertainty in the limit: the radial conductivity, the wall coefficient "
-    "and the pellet are each as large or larger.",
+    "<<pc:.1f>> % above eq 27 to reach it. At the local sensitivities, the gap corresponds to a "
+    "<<gl:.0f>> % change of $\\lambda_{rad}$ (<<sl:.2f>> K per 10 %) or a similar change of "
+    "$\\alpha_{W,int}$ (<<sa:.2f>> K per 10 %). The pellet diffusivity moves the margin to runaway by "
+    "<<dm:.1f>> K, <<gg:.1f>> times the gap. The tested changes in radial conductivity, wall coefficient "
+    "and pellet diffusivity put the 1-D/2-D gap in the context of other model sensitivities.",
     k=BASE["r1_n_within"], n=len(H), t2=BASE["r3_TC2D_450_C"], t1=BASE["r3_TC1D_450_C"],
     g=BASE["r3_gap_K"], fg=BASE["r3_fig8_gap_K"], e=BASE["v4_TC2D_ext3_minus_full_K"],
     dgg=BASE["r3_gap_minus_fig8_gap_K"], s2=BASE["r3_TC2D_minus_fig8_K"], s1=BASE["r3_TC1D_minus_fig8_K"], d255=BASE["r3_255_minus_fig8_1D_K"], re=FIG8_DIFF_ERR,
@@ -1228,9 +1237,9 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 # %% [markdown]
 # What the page does not claim: that 255 C is a typo or what Jess and Kern computed (the printed 255 C,
 # in the text and on Fig. 8's label, lies right of Fig. 8's own 1-D curve, and the page reports both against the model); that the hot spots at the
-# limit are physical (the iron catalyst sinters above about 260 C and eqs 13-15 are fitted near
-# the operating range, so the boundary is located with extrapolated kinetics); any comparison
-# with a plant; that Post's diffusivity, measured for Zr-promoted cobalt on silica, applies to
+# limit are physical (the iron catalyst starts to deactivate by sintering at about 260 C, and
+# the page applies eqs 13-15 at bed temperatures above the paper's allowed maximum); any comparison
+# with a plant; that Post's diffusivity, inferred from experiments with Zr-promoted cobalt on silica, applies to
 # Jess and Kern's iron pellet (R5 is a sensitivity); anything for cobalt; C5+ selectivity,
 # pressure drop or gas contraction (constant $u_s$ and $\rho_{mol}$).
 
@@ -1244,9 +1253,8 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 # `construct_convflux_upwind` in z, `construct_grad` and `construct_div` with `nu = 1` in r
 # with the wall in series as one Robin dictionary, zero radial diffusivity for the five
 # concentrations, the source through `NumJac`, and `newton` for the whole grid, started from
-# the converged state at the last cooling temperature. `pymrm.checks.find_roots` locates
-# every root (the critical temperatures, the equal-conversion temperatures, the coefficients
-# for 255 C and for the 2-D limit, the isothermal closed form, the refit of $D$), and
+# the converged state at the last cooling temperature. `pymrm.checks.find_roots` is used
+# for bracketed scalar searches, including the critical temperatures.
 # `pymrm.checks.observed_orders` gives the orders and extrapolations. The claimed 2-D values
 # are pymrm, the claimed 1-D values are scipy, and the check values come from collocation in r
 # with Radau in z. The closed forms and Post's arithmetic are numpy. Beyond the paper, the page
@@ -1261,8 +1269,8 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 #   (fields last, a pointwise source). `dim=1` with `U` gives the lumped tube on the same
 #   assembly.
 # - `model.critical_tc(tube, ceilings, lo, hi)` follows the start-up branch and returns the
-#   critical cooling temperature for each ceiling; state the ceiling, since the paper's
-#   graphical construction is not a definition.
+#   critical cooling temperature for each ceiling; state the ceiling, since the paper
+#   states no criterion for its limits.
 # - `closed_forms.h_wall`, `u_overall` and `u_bi_corrected` give the wall coefficients;
 #   `scale_post` rescales effective rate constants to another pellet diffusivity in the
 #   strong-diffusion limit.

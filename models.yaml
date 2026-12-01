@@ -4384,7 +4384,7 @@ models:
       against the radial conductivity, the wall coefficient and a pellet diffusivity from Post
       et al. (1989).
     section: D
-    status: planned
+    status: published
     tier: T1
     priority: P2
     structures: [S6, S2]
@@ -4400,9 +4400,9 @@ models:
     data: {tier: 6, method: table, status: complete}
     note: >
       Second source: Post, van 't Hoog, Minderhoud and Sie, AIChE J. 35(7) 1107-1114 (1989),
-      doi 10.1002/aic.690350706, used only for the pellet diffusivity. Neither paper prints
-      reactor or plant measurements; the page compares with printed numbers and a digitised
-      figure.
+      doi 10.1002/aic.690350706, used only for the pellet diffusivity. The page compares the tube model with
+      Jess and Kern's simulation results and the pellet calculation with quantities derived
+      from Post et al.'s microreactor experiments.
     page: pages/D3.7-jess-kern-ft-multitubular-runaway/
     related: [D1.1, D2.2, D2.3, D3.5, C2.7, F2.3]
 

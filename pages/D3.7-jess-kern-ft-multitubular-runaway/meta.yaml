@@ -4,7 +4,7 @@ id: D3.7
 slug: jess-kern-ft-multitubular-runaway
 title: "Fixed-bed FT (ARGE-type)"
 section: D
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: [S6, S2]
@@ -27,7 +27,7 @@ reference:
     doi: 10.1002/aic.690350706
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 205
+runtime_seconds: 202
 datasets:
   - jess-kern-2009-table1.csv
   - jess-kern-2009-printed.csv
@@ -39,7 +39,7 @@ datasets:
 validation:
   - the isothermal FT-only tube against its closed form (partial fractions), with the observed order
   - the adiabatic invariant (temperature against heat released) in every cell of the 1-D and 2-D tubes
-  - the 2-D tube approaching the 1-D tube with U = h_w as the radial conductivity grows, at rate 1/lambda
+  - at 224 C, the 2-D maximum approaching the 1-D maximum with U = h_w at an observed rate near 1/lambda over the tested conductivities
   - grid ladders in z and r on their own, with observed orders, extrapolation and a round-off companion; the 1-D pymrm finite-volume tube against the scipy march it is checked with
   - selected outputs against independent check values from a second route
   - each non-structural claim has a break row that moves it
@@ -47,8 +47,8 @@ validation:
 adds: >
   pymrm computes the 2-D tube (construct_convflux_upwind in z, construct_grad and construct_div in
   r with the wall in series as a Robin condition, NumJac, newton on the whole grid) and its
-  continuation along the cooling temperature, every root (pymrm.checks.find_roots), and the orders
-  and extrapolations (pymrm.checks.observed_orders). The 1-D numbers come from a scipy march
+  continuation along the cooling temperature, bracketed scalar roots (pymrm.checks.find_roots), and
+  the orders and extrapolations (pymrm.checks.observed_orders). The 1-D numbers come from a scipy march
   (Radau at the operating point, LSODA for the critical roots); the 1-D pymrm finite-volume tube
   on the same assembly is their second route. The 2-D values are pymrm, the 1-D values are scipy,
   and the closed forms are numpy.
@@ -67,7 +67,7 @@ caveats: >
   The paper defines no runaway criterion; the page uses the cooling temperature at which the
   axial maximum reaches 450 C and reads Fig. 8 at the same ceiling. The page states its readings
   of the heats of reaction (per mol of H2), the inlet concentration (constant molar density), the
-  sign of the cooling term of eq 28 and the wall thickness; each is a break row. The limits are
-  located with kinetics fitted near the operating range. The pellet rescaling uses a diffusivity
-  measured for cobalt on silica and is a sensitivity, not a claim about the iron pellet. No plant
-  or reactor data are compared.
+  sign of the cooling term of eq 28 and the wall thickness; each is a break row. The rate expressions are
+  applied at bed temperatures above the paper's allowed maximum. The pellet rescaling is a
+  sensitivity using a diffusivity inferred from experiments with cobalt on silica, not a claim
+  about the iron pellet. No plant data are compared.
