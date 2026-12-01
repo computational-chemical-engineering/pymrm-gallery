@@ -176,7 +176,7 @@ models:
       effective-diffusivity route of the book's Example 8.6.1 and constant Wilke
       diffusivities cannot be separated by the points although their fluxes differ.
     section: A
-    status: planned
+    status: published
     page: pages/A4.8-stefan-tube-carty-schrodt/
     tier: T0
     priority: P1
