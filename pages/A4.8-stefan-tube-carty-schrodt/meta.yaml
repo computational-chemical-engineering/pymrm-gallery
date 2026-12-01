@@ -1,0 +1,69 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: A4.8
+slug: stefan-tube-carty-schrodt
+title: "Stefan tube / Arnold diffusion"
+section: A
+status: planned
+tier: T0
+priority: P1
+structures: [S9]
+phases: [gas]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Carty, R.", "Schrodt, J. T."]
+  year: 1975
+  title: "Concentration profiles in ternary gaseous diffusion"
+  container: "Industrial & Engineering Chemistry Fundamentals 14, 276-278 (1975)"
+  doi: null
+  note: >
+    The ORIGIN of the experiment, cited and not read: the paper is not on disk. The page's data points
+    are the re-plot of Carty and Schrodt's points in Taylor and Krishna (1993), Figure 2.5 (also Figure
+    8.11), read from a scan; they are not the published measurements.
+
+reference_read_from:
+  authors: ["Taylor, R.", "Krishna, R."]
+  year: 1993
+  container: "Multicomponent Mass Transfer, Wiley, New York (1st ed.), ISBN 0-471-57417-1"
+  doi: null
+  note: >
+    Example 2.1.1 (pp. 21-23, Figure 2.5), Section 8.3 (pp. 162-167, exact matrix solution), Section 8.6
+    and Example 8.6.1 (pp. 204-208, Figure 8.11), Eqs 6.1.13-6.1.14 (p. 126) and the reference list (p. 556),
+    read from page images, the figures from the native scan. Every equation and
+    printed number on the page was read from those images, not from the text layer.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 25
+datasets:
+  - taylor-krishna-1993-printed.csv
+  - taylor-krishna-1993-fig2-5-carty-schrodt.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - six routes on the 20 <!-- claim: D_n_data --> digitised points with a verdict rule fixed before the run (paired t of the squared residuals, the sign of all three series means, and the rms gap against the reading error and the change of one pair diffusivity): the two routes without the convective profile shape fail, with rms 0.1093 <!-- claim: D_rms_linear --> and 0.0705 <!-- claim: D_rms_binary --> against 0.0171 <!-- claim: D_rms_ms --> for Maxwell-Stefan. The page reports a break row for every reading, loader argument and numerical setting that enters the verdict"
+  - "the friction fingerprint (the acetone/methanol ratio slope) is undecided, 1.72 <!-- claim: D_ratio_t_friction --> scaled standard errors from zero"
+  - "6 <!-- claim: r1_n_within --> of the printed numbers of Examples 2.1.1 and 8.6.1 lie within half a unit of their last digit at c_t = P/(R T)"
+  - "finite-volume tube on a ladder of grids against the exact solution: observed orders at the theoretical second order, error on the finest grid of 3.1e-6 <!-- claim: fv_n1_relerr_nz320 --> (relative, acetone flux); second routes by shooting and the check values from an independent script"
+
+adds: >
+  Nothing the closed form lacks: pymrm contributes the finite-volume tube (construct_grad, construct_div,
+  NumJac, a checked newton, observed_orders) that reproduces the exact solution at second order. What
+  the page adds to the book is the comparison of six routes on the points, with the sensitivities that
+  show which feature of the profiles the points can see.
+
+agreement: >
+  Maxwell-Stefan with the printed diffusivities misses the 20 <!-- claim: D_n_data --> points by rms
+  0.0171 <!-- claim: D_rms_ms -->, with 1 <!-- claim: D_count_within_u_ms --> point inside its reading
+  error. Maxwell-Stefan without the acetone-methanol friction (0.0134 <!-- claim: D_rms_nofric -->), the
+  effective-diffusivity route of Example 8.6.1 (0.0188 <!-- claim: D_rms_eff -->) and constant Wilke
+  diffusivities (0.0142 <!-- claim: D_rms_wilke -->) cannot be separated from it by these points.
+
+caveats: >
+  The points are the book's re-plot of the experiment, read from a scan; the error of the re-plot against
+  the original measurements is unknown. The examples print neither c_t nor R; two of the four printed fluxes
+  miss at c_t = P/(R T). The page names no cause for the acetone offset or the closure excess of the points
+  and does not validate the printed diffusivities: the profiles are blind to a common scale of them.

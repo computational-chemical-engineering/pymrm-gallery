@@ -1,0 +1,82 @@
+dataset_id: taylor-krishna-1993-fig2-5-carty-schrodt
+title: Stefan-tube composition profiles, acetone-methanol-air (Carty and Schrodt 1975, re-plotted in Taylor and Krishna 1993, Fig. 2.5)
+status: complete
+
+source:
+  authors:
+    - "Taylor, R."
+    - "Krishna, R."
+  year: 1993
+  container: "Multicomponent Mass Transfer, Wiley, New York (1st ed.), ISBN 0-471-57417-1"
+  doi: ""
+  access: "personal copy of the book (scan), lawful access"
+  licence: "all rights reserved (facts extracted; figure image not reproduced)"
+  origin_of_points:
+    authors: ["Carty, R.", "Schrodt, J. T."]
+    year: 1975
+    container: "Ind. Eng. Chem. Fundam. 14, 276-278 (as cited in the book's reference list, p. 556)"
+    consulted: false
+    note: >
+      The points are the book's re-plot of the original experiment; the original paper is not on disk and was
+      not read. Every statement about the data is a statement about the book's figure.
+
+acquisition:
+  method: digitised
+  figure: "Figure 2.5, book p. 23 (PDF page 54; the print captions it 'Figure 2.4', a duplicate number); second reading from Figure 8.11, p. 208 (PDF 240), which plots the same points"
+  tool: "programmatic extraction from the native 600 ppi JBIG2 page image (poppler pdfimages, numpy, scipy.ndimage)"
+  procedure: >
+    Native page image extracted without resampling. Axis lines fitted per row/column (the scan is rotated by
+    about 0.4 degrees); tick centres found as ink runs beside the axis lines: y ticks 0.2 to 1.0, x ticks 0.05
+    to 0.25 m, plus the axis intersection; an affine map (6 parameters, least squares on 11 points) converts
+    pixels to (z, x). Tick residuals of the affine map: rms 1.2e-3 in x and 2.6e-4 m in z (Fig. 2.5), 2.0e-3 and
+    3.9e-4 m (Fig. 8.11). Markers isolated by morphological opening with a disk of radius 6 px (removes the
+    10 px curves and the lettering) and located by their area centroid; three blobs where two markers overlap
+    (station 2 air+acetone, station 4 air+methanol, station 7 methanol+acetone) were split by fitting two
+    synthetic marker templates (square side 54.3 px, circle diameter 54.8 px, equilateral triangle side
+    65.4 px, opened with the same disk) that minimise the XOR with the blob. Triangles are referenced by their
+    area centroid: the top boundary triangle then reads x = 1.0009 (Fig. 2.5) and 0.9969 (Fig. 8.11) against
+    the boundary value 1, while the bounding-box centre would read 1.0095 and 1.0055.
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers"
+  date: 2026-12-01
+  estimated_error: >
+    x_read_err per point: sqrt(s_rep^2 + s_cal^2 + (|dx/dz| s_z)^2) with s_rep = 0.0023 (rms difference of the
+    two independent readings over the 20 data points, used per reading: conservative by sqrt 2), s_cal =
+    0.0020 (larger affine tick rms of the two figures), s_z = 0.0004 m, dx/dz from the Maxwell-Stefan curve at
+    the point; 0.0030 to 0.0037. Largest two-reading difference 0.0084 (air, station 7). This is the error of
+    reading the book's re-plot; the error of the re-plot against the original measurements is unknown.
+
+validation:
+  two_readings: "Fig. 2.5 minus Fig. 8.11 over 20 data points: x mean -0.0002, rms 0.0023, max 0.0084; z mean +0.0005 m, rms 0.0006 m"
+  station_z: "the three species of one station agree in z to within 0.0013 m (station 3), consistent with one port per station"
+  closure: "sum of the three mole fractions at the six complete stations: 0.9958, 1.0092, 1.0122, 1.0059, 1.0088, 1.0130 (mean 1.0075, sd 0.0064)"
+  boundary: "top triangle at z = 0.2391 m and x = 1.0009 (Fig. 2.5): path length 0.238 m and boundary value 1"
+  note: >
+    The closure excess (mean +0.0075) is about two reading errors; it may come from the measurements, the
+    re-plot or the reading, and the sidecar does not attribute it.
+
+missing:
+  - "air at station 1 (z = 0.049 m): no triangle in either figure"
+  - "acetone and methanol boundary markers at the tube top (x = 0): overlap each other and the axis; not read (boundary value, not data)"
+
+columns:
+  - {name: station, unit: "-", description: "1..7 from the liquid surface; 8 = top boundary marker"}
+  - {name: species, unit: "-", description: "acetone | methanol | air"}
+  - {name: z_m, unit: m, description: "distance from the liquid surface, Fig. 2.5 reading"}
+  - {name: x, unit: "-", description: "mole fraction, Fig. 2.5 reading (primary)"}
+  - {name: z_m_fig811, unit: m, description: "distance, Fig. 8.11 reading"}
+  - {name: x_fig811, unit: "-", description: "mole fraction, Fig. 8.11 reading"}
+  - {name: x_read_err, unit: "-", description: "1-sigma reading error of x"}
+  - {name: z_read_err_m, unit: m, description: "1-sigma reading error of z"}
+  - {name: role, unit: "-", description: "data | boundary"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural Telephone, 1991).
+  Extraction for scientific research by a research organisation with lawful access is covered by Art. 15n
+  Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). The original figure image is NOT reproduced;
+  the points are re-plotted from the extracted coordinates.
+
+parameters_verified: >
+  Example 2.1.1 (pp. 21-22) and Example 8.6.1 (pp. 206-207), read from 150 dpi page images: interface vapour
+  y1 = 0.319, y2 = 0.528; top of the tube y1 = y2 = 0.0 (stated in Example 8.6.1; Example 2.1.1 says
+  "essentially nothing"); 99.4 kPa; 328.5 K; diffusion path 0.238 m (238 mm); D12 = 8.48, D13 = 13.72,
+  D23 = 19.91 mm2/s. The book prints no uncertainty for any of these and does not print c_t.

@@ -1,0 +1,46 @@
+# A4.8: Stefan tube, what the Carty and Schrodt profiles decide
+
+Acetone and methanol evaporate into a tube and diffuse up through stagnant air. Taylor and Krishna (1993)
+present the experiment of Carty and Schrodt (1975) as a test of the Maxwell-Stefan equations. This page asks
+what the printed points can tell apart: the Maxwell-Stefan model, the same model without the acetone-methanol
+friction, and the cheaper effective-diffusivity routes the book itself prints.
+
+- **Structures:** `S9` (implicit multicomponent flux)
+- **Reference:** the experiment is Carty and Schrodt (1975), Ind. Eng. Chem. Fundam. 14, 276-278, cited and
+  not read; the page is built from its reprint in Taylor and Krishna (1993), *Multicomponent Mass Transfer*,
+  Wiley, Example 2.1.1 and Example 8.6.1 and the exact-solution section between them (ISBN 0-471-57417-1)
+- **Data:** the points are the book's re-plot of the profiles, read from a scan: not the published measurements
+- **Status:** planned in `models.yaml` until the maintainers publish it
+- **Runtime:** see `meta.yaml` `runtime_seconds`
+
+## Finding
+
+The printed points decide the diffusion-induced convection of the Maxwell-Stefan model, not its multicomponent
+interaction.
+
+- Maxwell-Stefan with the printed diffusivities, nothing fitted, misses the 20 <!-- claim: D_n_data --> points
+  by rms 0.0171 <!-- claim: D_rms_ms -->; 1 <!-- claim: D_count_within_u_ms --> of them lies within its reading error.
+- The routes without the convective profile shape fail the rule fixed before the run: linear profiles (rms
+  0.1093 <!-- claim: D_rms_linear -->, paired t 5.05 <!-- claim: D_paired_t_linear -->) and each vapour with only
+  its own Stefan flux (0.0705 <!-- claim: D_rms_binary -->, 4.72 <!-- claim: D_paired_t_binary -->).
+- Maxwell-Stefan without the acetone-methanol friction (0.0134 <!-- claim: D_rms_nofric -->, paired t
+  -2.38 <!-- claim: D_paired_t_nofric -->), Example 8.6.1 (0.0188 <!-- claim: D_rms_eff -->) and constant Wilke
+  diffusivities (0.0142 <!-- claim: D_rms_wilke -->) cannot be separated from it by these points, although
+  their fluxes differ. The page never says one of them fits better.
+- The friction fingerprint (the acetone/methanol ratio slope) is undecided: 1.72 <!-- claim: D_ratio_t_friction -->
+  scaled standard errors from zero.
+- At c_t = P/(R T), 6 <!-- claim: r1_n_within --> of the printed numbers of Examples 2.1.1 and 8.6.1 lie within half
+  a unit of their last digit; neither example prints c_t or R.
+
+## Numerical error
+
+The finite-volume tube reproduces the exact solution at second order; its acetone flux is
+3.1e-6 <!-- claim: fv_n1_relerr_nz320 --> (relative) from the closed form on the finest grid. pymrm adds no result
+beyond the closed form on this page.
+
+## Files
+
+`index.py` (the notebook source, paired with `index.ipynb`), `closed_form.py` (exact solution, routes,
+statistics), `model.py` (finite-volume tube), `test_model.py`, `data/` (printed constants, digitised points,
+independent check values, each with a provenance sidecar), `meta.yaml`. The agreement file `agreement.json` is
+written by the notebook.

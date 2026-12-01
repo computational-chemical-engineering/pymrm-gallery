@@ -1,0 +1,44 @@
+# Carty and Schrodt (1975) Stefan-tube composition profiles, as re-plotted by Taylor and Krishna (1993), Figure 2.5.
+#
+# Digitised from the native 600 ppi scan of R. Taylor and R. Krishna, Multicomponent Mass Transfer, Wiley 1993,
+# p. 23 (Figure 2.5, captioned "Figure 2.4" in the print), with a second independent reading of the same points
+# from Figure 8.11 (p. 208). The book attributes the points to Carty, R. and Schrodt, J. T., Ind. Eng. Chem.
+# Fundam. 14, 276-278 (1975), which was not consulted. The source figure image is NOT reproduced; these are the
+# extracted coordinates. Condition (Example 2.1.1): acetone(1)-methanol(2)-air(3), 99.4 kPa, 328.5 K, path 0.238 m.
+#
+# Stations 1-7 share one z per station (three species read at one port); station 1 has no air marker in either
+# figure. Station 8 is the boundary marker x_air = 1 at the tube top (role boundary, not data); the acetone and
+# methanol boundary markers at x = 0 overlap the axis and were not read.
+#
+# columns:
+#   station        - 1..7 measuring station from the liquid surface, 8 = top boundary marker
+#   species        - acetone | methanol | air
+#   z_m            - distance from the liquid surface [m], Figure 2.5 reading
+#   x              - mole fraction [-], Figure 2.5 reading (primary)
+#   z_m_fig811     - z [m], independent reading of Figure 8.11
+#   x_fig811       - mole fraction [-], independent reading of Figure 8.11
+#   x_read_err     - 1-sigma reading error of x [-] (reproducibility, calibration, z error times local slope)
+#   z_read_err_m   - 1-sigma reading error of z [m]
+#   role           - data | boundary
+station,species,z_m,x,z_m_fig811,x_fig811,x_read_err,z_read_err_m,role
+1,acetone,0.0487,0.2682,0.0485,0.2685,0.0030,0.0004,data
+1,methanol,0.0487,0.4565,0.0486,0.4575,0.0030,0.0004,data
+2,acetone,0.0734,0.2517,0.0732,0.2512,0.0030,0.0004,data
+2,methanol,0.0740,0.4587,0.0739,0.4575,0.0030,0.0004,data
+2,air,0.0739,0.2854,0.0735,0.2868,0.0031,0.0004,data
+3,acetone,0.0957,0.2361,0.0952,0.2353,0.0030,0.0004,data
+3,methanol,0.0966,0.4305,0.0959,0.4280,0.0031,0.0004,data
+3,air,0.0970,0.3426,0.0966,0.3437,0.0032,0.0004,data
+4,acetone,0.1216,0.2250,0.1212,0.2250,0.0030,0.0004,data
+4,methanol,0.1206,0.3822,0.1201,0.3840,0.0031,0.0004,data
+4,air,0.1214,0.4050,0.1209,0.4050,0.0032,0.0004,data
+5,acetone,0.1479,0.1859,0.1473,0.1879,0.0030,0.0004,data
+5,methanol,0.1474,0.3093,0.1467,0.3099,0.0031,0.0004,data
+5,air,0.1481,0.5108,0.1473,0.5092,0.0034,0.0004,data
+6,acetone,0.1729,0.1599,0.1724,0.1598,0.0031,0.0004,data
+6,methanol,0.1731,0.2511,0.1727,0.2511,0.0032,0.0004,data
+6,air,0.1738,0.5979,0.1730,0.5955,0.0035,0.0004,data
+7,acetone,0.1951,0.1245,0.1947,0.1245,0.0031,0.0004,data
+7,methanol,0.1947,0.1719,0.1944,0.1719,0.0033,0.0004,data
+7,air,0.1949,0.7166,0.1940,0.7250,0.0037,0.0004,data
+8,air,0.2391,1.0009,0.2376,0.9969,0.0043,0.0004,boundary

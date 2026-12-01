@@ -164,6 +164,45 @@ models:
     page: pages/A4.9-duncan-toor/
     related: [A4.2, A4.3, A4.8, B1.11, H1.9]
 
+  - id: A4.8
+    slug: stefan-tube-carty-schrodt
+    title: "Stefan tube / Arnold diffusion"
+    description: >
+      The ternary Stefan tube of Carty and Schrodt (acetone, methanol, air) as
+      reprinted by Taylor and Krishna: the printed composition points decide the
+      diffusion-induced convection of the Maxwell-Stefan model, not its
+      multicomponent interaction. Routes without the convective profile shape fail;
+      Maxwell-Stefan, Maxwell-Stefan without the acetone-methanol friction, the
+      effective-diffusivity route of the book's Example 8.6.1 and constant Wilke
+      diffusivities cannot be separated by the points although their fluxes differ.
+    section: A
+    status: planned
+    page: pages/A4.8-stefan-tube-carty-schrodt/
+    tier: T0
+    priority: P1
+    structures: [S9]
+    phases: [gas]
+    reference:
+      authors: ["Carty, R.", "Schrodt, J. T."]
+      year: 1975
+      container: "Industrial & Engineering Chemistry Fundamentals 14, 276-278"
+      doi: null
+      note: >
+        The origin of the points, cited and not read. The page reads the
+        experiment from its reprint in Taylor and Krishna (1993), Figure 2.5.
+    reference_read_from:
+      authors: ["Taylor, R.", "Krishna, R."]
+      year: 1993
+      container: "Multicomponent Mass Transfer, Wiley, ISBN 0-471-57417-1"
+      doi: null
+      note: >
+        Example 2.1.1, Section 8.3 and Example 8.6.1, read from page images; the
+        data points are the book's re-plot, read from a 600 ppi scan.
+    predicts: [composition profiles in a Stefan tube, evaporation fluxes, diffusion-induced convection, acetone-methanol ratio along the tube]
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, observed_orders]
+    data: {tier: 4, method: digitised, status: complete}
+    related: [A4.9, A4.2, A4.1, A4.3]
+
   - id: A4.2
     slug: maxwell-stefan-vs-fick
     title: "Maxwell–Stefan vs Fick for multicomponent mixtures"
