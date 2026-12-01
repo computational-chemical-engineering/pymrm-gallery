@@ -19,17 +19,20 @@ The printed points decide the diffusion-induced convection of the Maxwell-Stefan
 interaction.
 
 - Maxwell-Stefan with the printed diffusivities, nothing fitted, misses the 20 <!-- claim: D_n_data --> points
-  by rms 0.0171 <!-- claim: D_rms_ms -->; 1 <!-- claim: D_count_within_u_ms --> of them lies within its reading error.
+  by rms 0.0171 <!-- claim: D_rms_ms -->; 1 <!-- claim: D_count_within_u_ms --> of them lies within its reading error and 5 <!-- claim: D_count_within_2u_ms --> within twice it.
 - The routes without the convective profile shape fail the rule fixed before the run: linear profiles (rms
   0.1093 <!-- claim: D_rms_linear -->, paired t 5.05 <!-- claim: D_paired_t_linear -->) and each vapour with only
   its own Stefan flux (0.0705 <!-- claim: D_rms_binary -->, 4.72 <!-- claim: D_paired_t_binary -->).
+  The points form three correlated series; with the series as the unit t is 1.88 <!-- claim: D_series_t_linear --> and
+  1.83 <!-- claim: D_series_t_binary -->; the failure rests on the rms gap and the sign in every series.
 - Maxwell-Stefan without the acetone-methanol friction (0.0134 <!-- claim: D_rms_nofric -->, paired t
   -2.38 <!-- claim: D_paired_t_nofric -->), Example 8.6.1 (0.0188 <!-- claim: D_rms_eff -->) and constant Wilke
   diffusivities (0.0142 <!-- claim: D_rms_wilke -->) cannot be separated from it by these points, although
-  their fluxes differ. The page never says one of them fits better.
+  their fluxes differ. The page never says one of them fits better. Only the acetone and methanol points can
+  separate the friction-free route.
 - The friction fingerprint (the acetone/methanol ratio slope) is undecided: 1.72 <!-- claim: D_ratio_t_friction -->
   scaled standard errors from zero.
-- At c_t = P/(R T), 6 <!-- claim: r1_n_within --> of the printed numbers of Examples 2.1.1 and 8.6.1 lie within half
+- At c_t = P/(R T), 6 <!-- claim: r1_n_within --> of the 8 <!-- claim: r1_n_printed --> printed numbers of Examples 2.1.1 and 8.6.1 lie within half
   a unit of their last digit; neither example prints c_t or R.
 
 ## Numerical error

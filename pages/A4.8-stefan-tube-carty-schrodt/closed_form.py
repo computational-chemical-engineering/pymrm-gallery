@@ -387,6 +387,17 @@ def rms(r):
     return float(np.sqrt(np.mean(np.asarray(r) ** 2)))
 
 
+def series_t(r_route, r_ref, k):
+    """t of the series means of ``r_route^2 - r_ref^2`` with the species series ``k`` as the unit.
+
+    The three series are the units of scatter (the points of one series are correlated); the
+    degrees of freedom are the number of series minus one.
+    """
+    dd = r_route ** 2 - r_ref ** 2
+    m = np.array([dd[k == i].mean() for i in np.unique(k)])
+    return float(m.mean() / (m.std(ddof=1) / np.sqrt(len(m))))
+
+
 def paired_t(r_route, r_ref):
     """Paired t of ``r_route^2 - r_ref^2`` at point level (the points are not independent: see the page)."""
     dd = r_route ** 2 - r_ref ** 2
@@ -506,11 +517,11 @@ def route_set(p, eff_bootstrap="interface"):
     )
 
 
-def verdicts(res, ms_name="ms", t_min=3.0, gap_factor=3.0):
+def verdicts(res, ms_name="ms", t_min=3.0, gap_factor=3.0, sign_floor=1e-12):
     """Route verdicts by the rule fixed before the run.
 
     A route FAILS when its paired t is at least ``t_min``, all three series means of
-    ``r^2 - r_ms^2`` are positive, and its rms exceeds the Maxwell-Stefan rms by at least
+    ``r^2 - r_ms^2`` are positive (strictly: above ``sign_floor``, so a mean at round-off is not positive), and its rms exceeds the Maxwell-Stefan rms by at least
     ``gap_factor (D_read + D_D)``; otherwise it is NOT SEPARABLE.
 
     Parameters
@@ -534,7 +545,7 @@ def verdicts(res, ms_name="ms", t_min=3.0, gap_factor=3.0):
         s = np.array([r["t"] / t_min, (r["rms"] - res[ms_name]["rms"]) / (gap_factor * (res["_read"] + dd)),
                       np.min(r["means"]) / np.mean(np.abs(r["means"]))])
         thr = np.array([1.0, 1.0, 0.0])
-        met = s >= thr
+        met = np.array([s[0] >= 1.0, s[1] >= 1.0, np.min(r["means"]) > sign_floor])
         dist = np.abs(s - thr)
         # FAILS needs all three: it flips when the nearest criterion flips. NOT SEPARABLE needs one
         # unmet: it flips only when every unmet criterion flips.

@@ -348,6 +348,7 @@ def _part_printed(cfg, M, c):
     M["T_ct_window_lo"] = max((float(PRINTED[s]) - hw(PRINTED[s])) / v for s, v in fl) * ct
     M["T_ct_window_hi"] = min((float(PRINTED[s]) + hw(PRINTED[s])) / v for s, v in fl) * ct
     a = np.abs(np.array(list(hu.values())))
+    M["r1_n_printed"] = len(hu)
     M["r1_n_within"], M["r1_n_within__margin"] = int(np.sum(a <= 1.0)), float(np.min(np.abs(a - 1.0)))
 
 
@@ -389,12 +390,11 @@ def _part_data(cfg, M, c):
     ru = np.abs(res["ms"]) / pts.u                     # |residual| in reading errors
     M["D_count_within_2u_ms"] = int(np.sum(ru <= 2.0))
     M["D_count_within_u_ms"], M["D_count_within_u_ms__margin"] = int(np.sum(ru <= 1.0)), float(np.min(np.abs(ru - 1.0)))
-    M["D_count_within_3u_ms"], M["D_count_within_3u_ms__margin"] = int(np.sum(ru <= 3.0)), float(
-        np.min(np.abs(ru - 3.0)) / 3.0)
     M["resid_u_below_2"] = float(ru[ru <= 2.0].max()) if np.any(ru <= 2.0) else np.nan
     M["resid_u_above_2"] = float(ru[ru > 2.0].min()) if np.any(ru > 2.0) else np.nan
     for nm in ("nofric", "eff", "wilke", "binary", "linear"):
         M[f"D_paired_t_{nm}"] = cf.paired_t(res[nm], res["ms"])
+        M[f"D_series_t_{nm}"] = cf.series_t(res[nm], res["ms"], pts.k)
         for i, sp in enumerate(cf.SPECIES):
             M[f"mean_dr2_{nm}_{sp}"] = float(cf.series_means(res[nm], res["ms"], pts.k)[i])
             if nm == "nofric" and sp == "air":      # equal to round-off: keep the magnitude
@@ -440,7 +440,7 @@ def _part_verdict(cfg, M, c, pts, res):
         M["_rms_other"] = {nm: M2[f"D_rms_{nm}"] for nm in cf.ROUTE_NAMES}
     M["n_fail"] = sum(v["label"] == "FAILS" for v in V.values())
     M["verdict_pattern"] = " ".join(f"{nm}:{'F' if v['label'] == 'FAILS' else 'N'}" for nm, v in V.items())
-    M["verdict_pattern__margin"] = min(v["margin"] for v in V.values())
+    M["verdict_pattern__margin"] = min(v["margin"] for nm, v in V.items() if nm != "nofric")
 
 
 def _part_fingerprint(cfg, M, c, pts, res):
@@ -537,7 +537,8 @@ def study(cfg, parts, M):
 # Before any claim, the page's functions are checked against values computed by a second route
 # (`data/check_values.csv`: numpy and scipy, written apart from this page, the Maxwell-Stefan ODEs integrated
 # and shot on the fluxes, closed forms and extremum roots by independent code). Every row must agree within its
-# own tolerance.
+# own tolerance. `closed_form.py` is a port of that script, so these rows catch transcription errors; the
+# independent routes are the shooting (V1) and the finite-volume model (V2).
 
 # %%
 BASE = {}
@@ -562,7 +563,8 @@ say("At $c_t$ = <<ct:.4f>> mol/m3 the closed form gives the Maxwell-Stefan fluxe
     "<<hi:.5f>> mol/m3 would put all four printed fluxes inside; the window lies <<w1:.1f>> to <<w2:.1f>> "
     "parts in 10 000 below $P/(R T)$. The page does not know the cause (the examples print neither $c_t$ "
     "nor $R$) and does not pick one. Example 8.6.1 calls its fluxes \"in excellent agreement\" with the exact "
-    "ones (p. 207); against the Maxwell-Stefan fluxes they differ by <<g1:+.2f>> % and <<g2:+.2f>> %.",
+    "ones (p. 207), and says of the profiles that \"the good results obtained here must be considered to be somewhat "
+    "fortuitous\" (p. 207); against the Maxwell-Stefan fluxes they differ by <<g1:+.2f>> % and <<g2:+.2f>> %.",
     ct=B["T_ct_mol_m3"], n1=B["T_ms_N1"], n2=B["T_ms_N2"], p1=PRINTED["N1_ms"], p2=PRINTED["N2_ms"],
     e1=B["T_eff_N1"], e2=B["T_eff_N2"], q1=PRINTED["N1_eff"], q2=PRINTED["N2_eff"], n=len(HU),
     k=B["r1_n_within"],
@@ -600,22 +602,22 @@ plt.show()
 say("The Maxwell-Stefan curves, with nothing fitted, miss the <<n:d>> points by rms <<r:.4f>> in mole "
     "fraction (acetone <<ra:.4f>>, methanol <<rm:.4f>>, air <<rr:.4f>>); the mean residuals "
     "(point minus curve) are <<ma:+.4f>>, <<mm:+.4f>> and <<mr:+.4f>>. Within one reading error lie "
-    "<<c1:d>> of <<n:d>> points and within three <<c3:d>> of <<n:d>> (points at <<b2:.2f>> and <<a2:.2f>> "
-    "reading errors straddle the 2-error line, so the page counts at 1 and 3). The air curve is "
+    "<<c1:d>> of <<n:d>> points and within two <<c2:d>> of <<n:d>> (decided by one point, at <<b2:.2f>> and "
+    "<<a2:.2f>>). The air curve is "
     "$y_3 = y_{30}^{1-\\eta}$ for any diffusivities, so the air series tests the convection alone; its mean "
     "residual is <<mr:+.4f>>. The <<nc:d>> stations with all three markers sum to 1 + <<ce:.4f>> "
     "(standard deviation <<cs:.4f>>): closure of the re-plotted points, not a model result. "
     "The page names no cause for the acetone offset or for the closure excess.",
     n=B["D_n_data"], r=B["D_rms_ms"], ra=B["D_rms_ms_acetone"], rm=B["D_rms_ms_methanol"], rr=B["D_rms_ms_air"],
     ma=B["D_mean_resid_ms_acetone"], mm=B["D_mean_resid_ms_methanol"], mr=B["D_mean_resid_ms_air"],
-    c1=B["D_count_within_u_ms"], c3=B["D_count_within_3u_ms"], b2=B["resid_u_below_2"], a2=B["resid_u_above_2"],
+    c1=B["D_count_within_u_ms"], c2=B["D_count_within_2u_ms"], b2=B["resid_u_below_2"], a2=B["resid_u_above_2"],
     ce=B["D_closure_mean_excess"], cs=B["D_closure_sd"], nc=B["D_n_complete_stations"])
 
 # %% [markdown]
 # ### R3: six routes on the points
 #
 # A route **fails** when its paired t of $r^2 - r_{ms}^2$ is at least 3, all three series means of
-# $r^2 - r_{ms}^2$ are positive, and its rms exceeds the Maxwell-Stefan rms by at least
+# $r^2 - r_{ms}^2$ are positive (above $10^{-12}$), and its rms exceeds the Maxwell-Stefan rms by at least
 # $3 (D_{read} + D_D)$, with $D_{read}$ the rms of the reading errors and $D_D$ the largest change of
 # an rms under $\pm 10$ % in one pair diffusivity (of that route and of Maxwell-Stefan; zero for profiles
 # that contain no diffusivity). Otherwise the route is **not separable** from Maxwell-Stefan; never "better".
@@ -659,14 +661,19 @@ say("Rule inputs: $D_{read}$ = <<dr:.5f>>, $D_D$ of Maxwell-Stefan = <<dm:.5f>>,
     "(<<rw:.4f>>, t <<tw:+.2f>>) are not separable by these points, although their fluxes differ from "
     "Maxwell-Stefan by <<fn1:+.1f>> % and <<fn2:+.1f>> %, <<fe1:+.2f>> % and <<fe2:+.2f>> %, <<fw1:+.1f>> % and "
     "<<fw2:+.1f>> %. The profile fit does not follow the flux error: the Wilke profiles, whose fluxes are "
-    "<<fw1:+.0f>> % off, have rms <<rw:.4f>>, <<cmp>> than Maxwell-Stefan's <<rm:.4f>>.",
+    "<<fw1:+.0f>> % off, have rms <<rw:.4f>>, <<cmp>> than Maxwell-Stefan's <<rm:.4f>>. The points form three "
+    "correlated series; with the series as the unit t is <<sl:.2f>> for the linear and <<sb:.2f>> for the binary "
+    "route (<<dof:d>> degrees of freedom), so the failure rests on the rms gap and the sign in every series, not "
+    "on the t. Only the acetone and methanol points can separate the friction-free route: its air series equals "
+    "that of Maxwell-Stefan.",
     dr=B["D_read_err_rms"], dm=B["dd_ms"], de=B["dd_eff"], dw=B["dd_wilke"], pat=B["verdict_pattern"],
     nf=B["n_fail"], ns=B["n_labels_same_other_reading"], po=B["_verdict_pattern_other"], rd=B["D_reading_diff_rms"],
     rl=B["D_rms_linear"], tl=B["D_paired_t_linear"], rb=B["D_rms_binary"], tb=B["D_paired_t_binary"],
     rm=B["D_rms_ms"], rn=B["D_rms_nofric"], tn=B["D_paired_t_nofric"], re=B["D_rms_eff"], te=B["D_paired_t_eff"],
     rw=B["D_rms_wilke"], tw=B["D_paired_t_wilke"], fn1=100 * B["T_nf_N1_relgap"], fn2=100 * B["T_nf_N2_relgap"],
     fe1=100 * B["T_eff_N1_relgap"], fe2=100 * B["T_eff_N2_relgap"], fw1=100 * B["wilke_N1_gap"],
-    fw2=100 * B["wilke_N2_gap"], cmp="smaller" if B["D_rms_wilke"] < B["D_rms_ms"] else "larger")
+    fw2=100 * B["wilke_N2_gap"], cmp="smaller" if B["D_rms_wilke"] < B["D_rms_ms"] else "larger",
+    sl=B["D_series_t_linear"], sb=B["D_series_t_binary"], dof=len(cf.SPECIES) - 1)
 
 # %% [markdown]
 # ### R4: the interaction fingerprint
@@ -782,15 +789,16 @@ ROUTES5 = ("nofric", "eff", "wilke", "binary", "linear")
 SP3 = cf.SPECIES
 CLAIMED = (
     ["T_ct_mol_m3", "T_ms_N1", "T_ms_N2", "T_eff_N1", "T_eff_N2", "T_eff_Phi1", "T_eff_Phi2"] + HU_KEYS
-    + ["r1_n_within", "T_ct_window_lo", "T_ct_window_hi", "T_eff_N1_relgap", "T_eff_N2_relgap",
+    + ["r1_n_printed", "r1_n_within", "T_ct_window_lo", "T_ct_window_hi", "T_eff_N1_relgap", "T_eff_N2_relgap",
        "T_nf_N1_relgap", "T_nf_N2_relgap", "wilke_N1_gap", "wilke_N2_gap"]
     + ["D_n_data", "D_reading_diff_rms", "D_read_err_rms", "D_rms_ms"]
     + [f"D_rms_ms_{s}" for s in SP3] + [f"D_mean_resid_ms_{s}" for s in SP3]
-    + ["D_count_within_u_ms", "D_count_within_3u_ms", "resid_u_below_2", "resid_u_above_2", "D_n_complete_stations", "D_closure_mean_excess",
+    + ["D_count_within_u_ms", "D_count_within_2u_ms", "resid_u_below_2", "resid_u_above_2", "D_n_complete_stations", "D_closure_mean_excess",
        "D_closure_sd"]
     + [f"D_rms_{r}" for r in ROUTES5] + [f"D_paired_t_{r}" for r in ROUTES5]
     + [f"mean_dr2_{r}_{s}" for r in ROUTES5 for s in SP3]
-    + [f"dd_{r}" for r in ("ms",) + ROUTES5] + ["verdict_pattern", "n_fail", "n_labels_same_other_reading"]
+    + [f"dd_{r}" for r in ("ms", "eff", "wilke")] + ["verdict_pattern", "verdict_nofric",
+                                                                          "D_series_t_linear", "D_series_t_binary", "n_fail", "n_labels_same_other_reading"]
     + ["D_ratio_n_stations", "D_ratio_slope_data_per_m", "D_ratio_slope_chi2", "D_ratio_slope_se_read_per_m",
        "D_ratio_slope_se_scaled_per_m", "D_ratio_slope_ms_per_m", "D_ratio_slope_eff_per_m", "D_ratio_t_friction",
        "t_read_only", "D_ratio_t_vs_ms", "D_ratio_slope_ms_band_lo", "D_ratio_slope_ms_band_hi", "nofric_ratio_slope",
@@ -805,6 +813,7 @@ CLAIMED = (
        "fv_nofric_ratio_dev"]
 )
 STRUCT = {
+    "r1_n_printed": "the number of printed entries of the two examples that the page compares is fixed by the source",
     "nofric_ratio_slope": "without the acetone-methanol friction the vapour ratio is y10/y20 at every z, for any D13 and D23",
     "v1_e5_vs_e6": "the exact solution and the augmented exponential are one linear ODE integrated by the same matrix exponential",
     "v1_air_profile_gap": "the column sums of [Phi] make the air profile y30^(1-eta) for any diffusivities",
@@ -813,16 +822,12 @@ STRUCT = {
     "scale_flux_gap": "a common scale of all D scales every flux",
     "scale_profile_gap": "profiles depend on the groups N l/(c_t D) only, so a common scale of all D (or c_t) moves none",
     "mean_dr2_nofric_air": "the air profile is the same for the friction-free and the full Maxwell-Stefan route, so the two residuals coincide",
-    "dd_nofric": "the friction-free profile contains no diffusivity",
-    "dd_binary": "the binary-Stefan profile contains no diffusivity",
-    "dd_linear": "the linear profile contains no diffusivity",
+    "verdict_nofric": "the air series of the friction-free route equals that of Maxwell-Stefan exactly, so its "
+                      "sign-in-every-series criterion is never met and no row can move the label",
     "fv_nonuniformity": "the flux is uniform because the cell balances are the Newton residual (rule 25)",
 }
 BOUNDS = {
     "mean_dr2_nofric_air": (None, 1e-12, "identity", None),
-    "dd_nofric": (None, 1e-12, "identity", None),
-    "dd_binary": (None, 1e-12, "identity", None),
-    "dd_linear": (None, 1e-12, "identity", None),
     "nofric_ratio_slope": (None, 1e-10, "identity", None),
     "v1_ms_vs_shoot": (None, 1e-10, "tolerance", "shooting at rtol 1e-12"),
     "v1_profile_vs_shoot": (None, 1e-9, "tolerance", "shooting at rtol 1e-12"),
@@ -854,6 +859,8 @@ def register(M):
             lo, hi, basis, note = BOUNDS[name]
             claims.bound(name, v, min=lo, max=hi, basis=basis, structural=name in STRUCT,
                          note=STRUCT.get(name, note))
+        elif name in STRUCT and isinstance(v, (int, str)):
+            claims.exact(name, v, structural=True, note=STRUCT[name])
         elif name + "__margin" in M:
             claims.exact(name, v, margin=M[name + "__margin"], min_margin=COUNT_MARGIN)
         elif isinstance(v, (int, str)):
@@ -950,18 +957,19 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s)")
 say("**The printed points decide the diffusion-induced convection of the Maxwell-Stefan model, not its multicomponent "
     "interaction.** The two routes that lack the convective profile shape fail the rule (linear profiles: rms <<rl:.4f>>, "
     "t <<tl:+.2f>>; each vapour with only its own Stefan flux: <<rb:.4f>>, <<tb:+.2f>>), against <<rm:.4f>> for "
-    "Maxwell-Stefan. The three routes that keep it cannot be separated from Maxwell-Stefan (rms <<rn:.4f>>, <<re:.4f>>, "
+    "Maxwell-Stefan. The points form three correlated series; with the series as the unit t is <<sl:.2f>> and "
+    "<<sb:.2f>>, so the failure rests on the rms gap and the sign in every series. The three routes that keep it cannot be separated from Maxwell-Stefan (rms <<rn:.4f>>, <<re:.4f>>, "
     "<<rw:.4f>>; t <<tn:+.2f>>, <<te:+.2f>>, <<tw:+.2f>>) although their fluxes differ from it by up to <<fmax:.0f>> %. "
     "The friction fingerprint is undecided: the ratio slope is <<t:.2f>> scaled standard errors from zero and "
-    "<<tm:+.2f>> from the Maxwell-Stefan slope. Maxwell-Stefan itself is consistent with the points only by count: "
-    "<<c1:d>> of <<n:d>> points lie within one reading error, and an acetone offset (mean residual <<ma:+.4f>>) that no "
-    "route explains dominates its misfit. A4.9 is the page where the interaction is decisive.",
+    "<<tm:+.2f>> from the Maxwell-Stefan slope. Maxwell-Stefan is not consistent with the points within their "
+    "reading error (<<c1:d>> of <<n:d>> within one, <<c2:d>> within two), and an acetone offset (mean residual "
+    "<<ma:+.4f>>) that no route explains dominates its misfit. A4.9 is the page where the interaction is decisive.",
     rl=B["D_rms_linear"], tl=B["D_paired_t_linear"], rb=B["D_rms_binary"], tb=B["D_paired_t_binary"],
     rm=B["D_rms_ms"], rn=B["D_rms_nofric"], re=B["D_rms_eff"], rw=B["D_rms_wilke"], tn=B["D_paired_t_nofric"],
-    te=B["D_paired_t_eff"], tw=B["D_paired_t_wilke"],
+    te=B["D_paired_t_eff"], tw=B["D_paired_t_wilke"], sl=B["D_series_t_linear"], sb=B["D_series_t_binary"],
     fmax=100 * max(abs(B[k_]) for k_ in ("T_nf_N1_relgap", "T_nf_N2_relgap", "T_eff_N1_relgap", "T_eff_N2_relgap",
                                           "wilke_N1_gap", "wilke_N2_gap")),
-    t=B["D_ratio_t_friction"], tm=B["D_ratio_t_vs_ms"], c1=B["D_count_within_u_ms"], n=B["D_n_data"],
+    t=B["D_ratio_t_friction"], tm=B["D_ratio_t_vs_ms"], c1=B["D_count_within_u_ms"], c2=B["D_count_within_2u_ms"], n=B["D_n_data"],
     ma=B["D_mean_resid_ms_acetone"])
 
 # %% [markdown]
@@ -1019,8 +1027,10 @@ SAYS = {
     "D_n_data": ["20"], "D_rms_ms": ["0.0171"], "D_count_within_u_ms": ["1"],
     "D_rms_linear": ["0.1093"], "D_rms_binary": ["0.0705"], "D_rms_nofric": ["0.0134"],
     "D_rms_eff": ["0.0188"], "D_rms_wilke": ["0.0142"], "D_ratio_t_friction": ["1.72"],
-    "r1_n_within": ["6"], "fv_n1_relerr_nz320": ["3.1e-6"],
-    "D_paired_t_linear": ["5.05"], "D_paired_t_binary": ["4.72"], "D_paired_t_nofric": ["-2.38"],
+    "r1_n_within": ["6"], "r1_n_printed": ["8"], "fv_n1_relerr_nz320": ["3.1e-6"],
+    "D_paired_t_linear": ["5.05"], "D_paired_t_binary": ["4.72"],
+    "D_series_t_linear": ["1.88"], "D_series_t_binary": ["1.83"], "D_count_within_2u_ms": ["5"],
+    "T_halfunits_ms_N2": ["1.98"], "T_halfunits_eff_N2": ["1.65"], "D_paired_t_nofric": ["-2.38"],
 }
 for _k, _lits in SAYS.items():
     for _lit in _lits:

@@ -37,16 +37,16 @@ reference_read_from:
     printed number on the page was read from those images, not from the text layer.
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 25
+runtime_seconds: 21
 datasets:
   - taylor-krishna-1993-printed.csv
   - taylor-krishna-1993-fig2-5-carty-schrodt.csv
   - check_values.csv
 
 validation:
-  - "PRIMARY - six routes on the 20 <!-- claim: D_n_data --> digitised points with a verdict rule fixed before the run (paired t of the squared residuals, the sign of all three series means, and the rms gap against the reading error and the change of one pair diffusivity): the two routes without the convective profile shape fail, with rms 0.1093 <!-- claim: D_rms_linear --> and 0.0705 <!-- claim: D_rms_binary --> against 0.0171 <!-- claim: D_rms_ms --> for Maxwell-Stefan. The page reports a break row for every reading, loader argument and numerical setting that enters the verdict"
+  - "PRIMARY - six routes on the 20 <!-- claim: D_n_data --> digitised points with a verdict rule fixed before the run (paired t of the squared residuals, the sign of all three series means, and the rms gap against the reading error and the change of one pair diffusivity): the two routes without the convective profile shape fail, with rms 0.1093 <!-- claim: D_rms_linear --> and 0.0705 <!-- claim: D_rms_binary --> against 0.0171 <!-- claim: D_rms_ms --> for Maxwell-Stefan. With the three species series as the unit, t is 1.88 <!-- claim: D_series_t_linear --> and 1.83 <!-- claim: D_series_t_binary -->, so the failure rests on the rms gap and the sign in every series. The page reports a break row for each reading, loader argument and numerical setting that moves a verdict, a rule input or a count"
   - "the friction fingerprint (the acetone/methanol ratio slope) is undecided, 1.72 <!-- claim: D_ratio_t_friction --> scaled standard errors from zero"
-  - "6 <!-- claim: r1_n_within --> of the printed numbers of Examples 2.1.1 and 8.6.1 lie within half a unit of their last digit at c_t = P/(R T)"
+  - "6 <!-- claim: r1_n_within --> of the 8 <!-- claim: r1_n_printed --> printed numbers of Examples 2.1.1 and 8.6.1 lie within half a unit of their last digit at c_t = P/(R T)"
   - "finite-volume tube on a ladder of grids against the exact solution: observed orders at the theoretical second order, error on the finest grid of 3.1e-6 <!-- claim: fv_n1_relerr_nz320 --> (relative, acetone flux); second routes by shooting and the check values from an independent script"
 
 adds: >
@@ -58,12 +58,13 @@ adds: >
 agreement: >
   Maxwell-Stefan with the printed diffusivities misses the 20 <!-- claim: D_n_data --> points by rms
   0.0171 <!-- claim: D_rms_ms -->, with 1 <!-- claim: D_count_within_u_ms --> point inside its reading
-  error. Maxwell-Stefan without the acetone-methanol friction (0.0134 <!-- claim: D_rms_nofric -->), the
+  error and 5 <!-- claim: D_count_within_2u_ms --> inside twice it. Maxwell-Stefan without the acetone-methanol friction (0.0134 <!-- claim: D_rms_nofric -->), the
   effective-diffusivity route of Example 8.6.1 (0.0188 <!-- claim: D_rms_eff -->) and constant Wilke
   diffusivities (0.0142 <!-- claim: D_rms_wilke -->) cannot be separated from it by these points.
 
 caveats: >
   The points are the book's re-plot of the experiment, read from a scan; the error of the re-plot against
   the original measurements is unknown. The examples print neither c_t nor R; two of the four printed fluxes
+  (the two N2 values, at 1.98 <!-- claim: T_halfunits_ms_N2 --> and 1.65 <!-- claim: T_halfunits_eff_N2 --> half-units)
   miss at c_t = P/(R T). The page names no cause for the acetone offset or the closure excess of the points
   and does not validate the printed diffusivities: the profiles are blind to a common scale of them.

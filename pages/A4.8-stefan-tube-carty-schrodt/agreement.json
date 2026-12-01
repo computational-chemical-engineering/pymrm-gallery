@@ -84,6 +84,12 @@
       "value": -0.9075630252070032,
       "rtol": 1e-06
     },
+    "r1_n_printed": {
+      "kind": "exact",
+      "value": 8,
+      "structural": true,
+      "note": "the number of printed entries of the two examples that the page compares is fixed by the source"
+    },
     "r1_n_within": {
       "kind": "exact",
       "value": 6,
@@ -185,11 +191,9 @@
       "margin": 0.2991574631287932,
       "min_margin": 0.02
     },
-    "D_count_within_3u_ms": {
+    "D_count_within_2u_ms": {
       "kind": "exact",
-      "value": 7,
-      "margin": 0.20821452815938857,
-      "min_margin": 0.02
+      "value": 5
     },
     "resid_u_below_2": {
       "kind": "value",
@@ -348,14 +352,6 @@
       "value": 0.0021729563146300167,
       "rtol": 1e-06
     },
-    "dd_nofric": {
-      "kind": "bound",
-      "value": 0.0,
-      "max": 1e-12,
-      "basis": "identity",
-      "structural": true,
-      "note": "the friction-free profile contains no diffusivity"
-    },
     "dd_eff": {
       "kind": "value",
       "value": 0.002941583312429462,
@@ -366,27 +362,27 @@
       "value": 0.00018612666588665658,
       "rtol": 1e-06
     },
-    "dd_binary": {
-      "kind": "bound",
-      "value": 0.0,
-      "max": 1e-12,
-      "basis": "identity",
-      "structural": true,
-      "note": "the binary-Stefan profile contains no diffusivity"
-    },
-    "dd_linear": {
-      "kind": "bound",
-      "value": 0.0,
-      "max": 1e-12,
-      "basis": "identity",
-      "structural": true,
-      "note": "the linear profile contains no diffusivity"
-    },
     "verdict_pattern": {
       "kind": "exact",
       "value": "nofric:N eff:N wilke:N binary:F linear:F",
       "margin": 0.21820489024425052,
       "min_margin": 0.02
+    },
+    "verdict_nofric": {
+      "kind": "exact",
+      "value": "NOT SEPARABLE",
+      "structural": true,
+      "note": "the air series of the friction-free route equals that of Maxwell-Stefan exactly, so its sign-in-every-series criterion is never met and no row can move the label"
+    },
+    "D_series_t_linear": {
+      "kind": "value",
+      "value": 1.8795774734992472,
+      "rtol": 1e-06
+    },
+    "D_series_t_binary": {
+      "kind": "value",
+      "value": 1.829386407326865,
+      "rtol": 1e-06
     },
     "n_fail": {
       "kind": "exact",
@@ -774,6 +770,9 @@
     "r1_n_within": [
       "6"
     ],
+    "r1_n_printed": [
+      "8"
+    ],
     "fv_n1_relerr_nz320": [
       "3.1e-6"
     ],
@@ -782,6 +781,21 @@
     ],
     "D_paired_t_binary": [
       "4.72"
+    ],
+    "D_series_t_linear": [
+      "1.88"
+    ],
+    "D_series_t_binary": [
+      "1.83"
+    ],
+    "D_count_within_2u_ms": [
+      "5"
+    ],
+    "T_halfunits_ms_N2": [
+      "1.98"
+    ],
+    "T_halfunits_eff_N2": [
+      "1.65"
     ],
     "D_paired_t_nofric": [
       "-2.38"
@@ -984,7 +998,7 @@
       "z measured from the tube top",
       "D12 divided by 3"
     ],
-    "D_count_within_3u_ms": [
+    "D_count_within_2u_ms": [
       "interface composition swapped (acetone and methanol)",
       "z measured from the tube top",
       "air triangles read at the bounding-box centre (+0.0086)",
@@ -1231,6 +1245,24 @@
       "interface composition swapped (acetone and methanol)",
       "z measured from the tube top",
       "Example 8.6.1 bootstrap at the top composition"
+    ],
+    "D_series_t_linear": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "air triangles read at the bounding-box centre (+0.0086)",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped"
+    ],
+    "D_series_t_binary": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "air triangles read at the bounding-box centre (+0.0086)",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
+      "stations without an air marker dropped"
     ],
     "n_fail": [
       "interface composition swapped (acetone and methanol)",
