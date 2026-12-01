@@ -1,0 +1,45 @@
+dataset_id: taylor-krishna-1993-printed
+title: "Printed data and results of Examples 2.1.1 and 8.6.1 (Taylor and Krishna 1993) used by the page"
+status: complete
+
+source:
+  authors: ["Taylor, R.", "Krishna, R."]
+  year: 1993
+  title: "Multicomponent Mass Transfer"
+  container: "Wiley, New York (1st ed.), ISBN 0-471-57417-1"
+  doi: ""
+  access: >
+    Personal copy of the book (scan) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+  origin_of_points:
+    authors: ["Carty, R.", "Schrodt, J. T."]
+    year: 1975
+    container: "Ind. Eng. Chem. Fundam. 14, 276-278 (as cited in the book's reference list, p. 556)"
+    consulted: false
+
+acquisition:
+  method: table
+  figure: "Example 2.1.1 (book pp. 21-22) and Example 8.6.1 (pp. 206-207)"
+  resolution: "PDF pages 52, 53, 238 and 239 (book page = PDF page - 31 for pp. 21-22, - 32 for pp. 206-207) at 110 ppi page images; every entry read from the image"
+  operator: "Claude Sonnet 5.5 (assisted)"
+  date: 2026-12-01
+  estimated_error: "none beyond the printed precision; entries are kept as strings (read with dtype=str)"
+
+conditions: >
+  Acetone(1)-methanol(2)-air(3) in a Stefan tube, 99.4 kPa and 328.5 K. The examples print neither
+  the total concentration nor the gas constant.
+
+columns:
+  - {name: item, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: unit, unit: "-", description: "printed unit"}
+  - {name: page, unit: "-", description: "book page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+  - {name: meaning, unit: "-", description: "what the entry is"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

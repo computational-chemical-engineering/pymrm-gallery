@@ -1,0 +1,37 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions at one test condition"
+status: complete
+
+source:
+  authors: ["Taylor, R.", "Krishna, R."]
+  year: 1993
+  container: "Multicomponent Mass Transfer, Wiley, New York (1st ed.), ISBN 0-471-57417-1"
+  doi: ""
+  access: >
+    The equations are those of Taylor and Krishna (1993): Eqs 2.1.16 and Example 2.1.1 (the
+    Maxwell-Stefan ODEs of the Stefan tube), Eqs 8.3.2-8.3.14 (the exact matrix solution), Eq 6.1.14
+    (Wilke), Eqs 8.2.9 and 8.2.18-8.2.19 (binary Stefan diffusion), Eqs 8.6.2-8.6.11 and Example
+    8.6.1 (effective diffusivity method), with the readings stated in the build plan's equations
+    file (c_t and R not printed, top composition, bootstrap at the interface). The values are not
+    read from the book but computed from its equations by a second route; the half-unit rows
+    compare those values with printed constants, and the D_ rows are functions of the digitised
+    CSV of the page.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-11 or looser) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script a48_check_values.py (numpy and scipy, no pymrm, no page code; closed forms with brentq and hybr roots, the Maxwell-Stefan ODEs by shooting with DOP853 at rtol 1e-13 as the second route), 2026-12-01"
+  date: 2026-12-01
+  estimated_error: "none beyond floating point for the closed-form rows; each row's rtol is the agreement the page must reach"
+
+conditions: >
+  Test condition T (Examples 2.1.1 and 8.6.1): acetone(1)-methanol(2)-air(3), 99.4 kPa, 328.5 K,
+  path 0.238 m, interface (0.319, 0.528), top (0, 0), air stagnant, diffusivities 8.48, 13.72 and
+  19.91 mm2/s, c_t = P/(R T) with R = 8.314462618 J/(mol K). Rows T_ are routes at T, EQ_ the
+  equal-diffusivity limit, D_ the statistics on the digitised points. Units as named in each row.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations file"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
