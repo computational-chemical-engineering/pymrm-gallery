@@ -1,0 +1,1048 @@
+{
+  "page": "D3.7",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c_Uwall": {
+      "kind": "value",
+      "value": 1379.310344827586,
+      "rtol": 1e-07
+    },
+    "c_Uoverall": {
+      "kind": "value",
+      "value": 363.7938501515807,
+      "rtol": 1e-07
+    },
+    "c_hw": {
+      "kind": "value",
+      "value": 544.6293494704992,
+      "rtol": 1e-07
+    },
+    "c_Bi": {
+      "kind": "value",
+      "value": 1.9883293710827747,
+      "rtol": 1e-07
+    },
+    "c_eta_eq13_over_eq5_240C": {
+      "kind": "value",
+      "value": 0.2696192155428294,
+      "rtol": 1e-07
+    },
+    "c_DJK_over_DPost_500K": {
+      "kind": "value",
+      "value": 2.0785,
+      "rtol": 1e-07
+    },
+    "c_scale_post_224": {
+      "kind": "value",
+      "value": 0.6956107193793066,
+      "rtol": 1e-07
+    },
+    "r1_T1D_XCO": {
+      "kind": "value",
+      "value": 0.313487093922062,
+      "rtol": 1e-07
+    },
+    "r1_T1D_XH2": {
+      "kind": "value",
+      "value": 0.2828989377513841,
+      "rtol": 1e-07
+    },
+    "r1_T1D_SCH4": {
+      "kind": "value",
+      "value": 0.05585754588123635,
+      "rtol": 1e-07
+    },
+    "r1_T1D_SCO2": {
+      "kind": "value",
+      "value": 0.08546969369925214,
+      "rtol": 1e-07
+    },
+    "r1_T1D_zmax": {
+      "kind": "value",
+      "value": 1.44769468316553,
+      "rtol": 1e-06
+    },
+    "r1_T1D_Tmax_C": {
+      "kind": "value",
+      "value": 242.66640485273774,
+      "rtol": 1e-07
+    },
+    "r1_T2D_Tmax_ax_C": {
+      "kind": "value",
+      "value": 249.98580143232323,
+      "rtol": 0.0001
+    },
+    "r1_T2D_zmax_ax": {
+      "kind": "value",
+      "value": 1.5169914657805899,
+      "rtol": 0.001
+    },
+    "r1_T2D_Tmax_r035_C": {
+      "kind": "value",
+      "value": 243.16500529640655,
+      "rtol": 0.0001
+    },
+    "r1_T2D_zmax_r035": {
+      "kind": "value",
+      "value": 1.512205781167223,
+      "rtol": 0.001
+    },
+    "r1_T2D_XCO": {
+      "kind": "value",
+      "value": 0.31475059995041654,
+      "rtol": 0.0001
+    },
+    "r1_T2D_XH2": {
+      "kind": "value",
+      "value": 0.28365933419768574,
+      "rtol": 0.0001
+    },
+    "r1_T2D_SCH4": {
+      "kind": "value",
+      "value": 0.056027163437615476,
+      "rtol": 0.0001
+    },
+    "r1_T2D_SCO2": {
+      "kind": "value",
+      "value": 0.08632837885767997,
+      "rtol": 0.0001
+    },
+    "r1_T2D_T_axis_z1p5_C": {
+      "kind": "value",
+      "value": 249.98250946847668,
+      "rtol": 0.0001
+    },
+    "r1_T2D_Twint1_C": {
+      "kind": "value",
+      "value": 236.5614023939391,
+      "rtol": 0.0001
+    },
+    "r1_T2D_Twint2_C": {
+      "kind": "value",
+      "value": 228.95994860032982,
+      "rtol": 0.0001
+    },
+    "v4_op_Tmax_ax_order_z": {
+      "kind": "bound",
+      "value": 0.9701512650329369,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind in z (plan stop rule)"
+    },
+    "v4_op_Tmax_ax_order_r": {
+      "kind": "bound",
+      "value": 1.9545892825288909,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "second-order finite volumes in r (plan stop rule)"
+    },
+    "v4_op_XCO_order_z": {
+      "kind": "bound",
+      "value": 0.9915925167570023,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind in z (plan stop rule)"
+    },
+    "v4_op_XCO_order_r": {
+      "kind": "bound",
+      "value": 1.9849993763994394,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "second-order finite volumes in r (plan stop rule)"
+    },
+    "r1_T035_minus_T1D_K": {
+      "kind": "value",
+      "value": 0.4986004436688063,
+      "rtol": 0.0001
+    },
+    "v4_companion_over_finest": {
+      "kind": "bound",
+      "value": 8.787129107369465e-12,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "plan: round-off 100 times below the finest difference"
+    },
+    "v4_1D_Tmax_order_z": {
+      "kind": "bound",
+      "value": 0.9693838413710592,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind in z (plan stop rule)"
+    },
+    "v4_1D_Tmax_gap_over_err": {
+      "kind": "bound",
+      "value": 0.028157023704950355,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "extrapolated value within one error estimate of the second route"
+    },
+    "v4_1D_XCO_order_z": {
+      "kind": "bound",
+      "value": 0.9921715749140134,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind in z (plan stop rule)"
+    },
+    "v4_1D_XCO_gap_over_err": {
+      "kind": "bound",
+      "value": 0.007141850044672777,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "extrapolated value within one error estimate of the second route"
+    },
+    "r3_TC2D_450_C": {
+      "kind": "value",
+      "value": 248.9523262245426,
+      "rtol": 0.0001
+    },
+    "r3_TC2D_400_C": {
+      "kind": "value",
+      "value": 248.84418866808792,
+      "rtol": 0.0001
+    },
+    "r3_TC2D_480_C": {
+      "kind": "value",
+      "value": 248.9701927935117,
+      "rtol": 0.0001
+    },
+    "r3_TC1D_450_C": {
+      "kind": "value",
+      "value": 252.1889603964181,
+      "rtol": 1e-07
+    },
+    "r3_TC1D_400_C": {
+      "kind": "value",
+      "value": 252.1730499681305,
+      "rtol": 1e-07
+    },
+    "r3_TC1D_480_C": {
+      "kind": "value",
+      "value": 252.19211103663247,
+      "rtol": 1e-07
+    },
+    "r3_U_for_255": {
+      "kind": "value",
+      "value": 383.5291644154731,
+      "rtol": 1e-07
+    },
+    "v4_TC1D_FV_order_z": {
+      "kind": "bound",
+      "value": 0.9934898806550747,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind in z (plan stop rule)"
+    },
+    "v4_TC1D_FV_gap_over_err": {
+      "kind": "bound",
+      "value": 0.005933319228677446,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "extrapolated value within one error estimate of the second route"
+    },
+    "r3_gap_K": {
+      "kind": "value",
+      "value": 3.2366341718755223,
+      "rtol": 0.0001
+    },
+    "r3_gap_400_K": {
+      "kind": "value",
+      "value": 3.3288613000425755,
+      "rtol": 0.0001
+    },
+    "r3_printed_gap_minus_gap_K": {
+      "kind": "value",
+      "value": 4.763365828124478,
+      "rtol": 0.0001
+    },
+    "r3_fig8_gap_K": {
+      "kind": "value",
+      "value": 3.259999999999991,
+      "rtol": 0.0001
+    },
+    "r3_gap_minus_fig8_gap_K": {
+      "kind": "bound",
+      "value": -0.023365828124468635,
+      "min": -0.28,
+      "max": 0.28,
+      "basis": "chosen",
+      "note": "model gap minus Fig. 8 gap within the reading error of a difference of two crossings"
+    },
+    "r3_255_minus_TC1D_K": {
+      "kind": "value",
+      "value": 2.8110396035818894,
+      "rtol": 0.0001
+    },
+    "r3_TC2D_minus_247_K": {
+      "kind": "value",
+      "value": 1.9523262245425883,
+      "rtol": 0.0001
+    },
+    "r3_TC2D_minus_fig8_K": {
+      "kind": "value",
+      "value": 0.4523262245425883,
+      "rtol": 0.0001
+    },
+    "r3_TC1D_minus_fig8_K": {
+      "kind": "value",
+      "value": 0.42896039641811967,
+      "rtol": 1e-07
+    },
+    "r3_255_minus_fig8_1D_K": {
+      "kind": "value",
+      "value": 3.240000000000009,
+      "rtol": 0.0001
+    },
+    "r5_base_margin_K": {
+      "kind": "value",
+      "value": 24.95232622454259,
+      "rtol": 0.0001
+    },
+    "v4_TC2D_order_z": {
+      "kind": "bound",
+      "value": 0.9926325440974403,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind in z (plan stop rule)"
+    },
+    "v4_TC2D_order_r": {
+      "kind": "bound",
+      "value": 1.9590933177180343,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "second-order finite volumes in r (plan stop rule)"
+    },
+    "v4_TC2D_ext3_minus_full_K": {
+      "kind": "bound",
+      "value": 0.0012217416559963112,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "plan error budget: about 1e-3 K after extrapolation"
+    },
+    "r4_S_lam_K_per_10pct": {
+      "kind": "value",
+      "value": 2.1667199725745263,
+      "rtol": 0.0001
+    },
+    "r4_TC2D_lam_plus_C": {
+      "kind": "value",
+      "value": 249.99157714913773,
+      "rtol": 0.0001
+    },
+    "r4_S_aint_K_per_10pct": {
+      "kind": "value",
+      "value": 1.8545427720301575,
+      "rtol": 0.0001
+    },
+    "r4_TC2D_aint_plus_C": {
+      "kind": "value",
+      "value": 249.8417892256559,
+      "rtol": 0.0001
+    },
+    "r4_gap_in_lam_pct": {
+      "kind": "value",
+      "value": 14.937944048347463,
+      "rtol": 0.0001
+    },
+    "r4_TC1D_caseII_C": {
+      "kind": "value",
+      "value": 274.4575948342923,
+      "rtol": 1e-07
+    },
+    "r4_TC1D_caseIII_C": {
+      "kind": "value",
+      "value": 332.63359646440017,
+      "rtol": 1e-07
+    },
+    "r4_U1D_equal_2D": {
+      "kind": "value",
+      "value": 342.08067909763463,
+      "rtol": 1e-07
+    },
+    "r2_XCO_215": {
+      "kind": "value",
+      "value": 0.24879886804738738,
+      "rtol": 0.0001
+    },
+    "r2_XCO_235": {
+      "kind": "value",
+      "value": 0.41850043109157187,
+      "rtol": 0.0001
+    },
+    "r2_XCO_245": {
+      "kind": "value",
+      "value": 0.5562720983813443,
+      "rtol": 0.0001
+    },
+    "r2_fig5_n_within": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.04988000991669139,
+      "min_margin": 0.001
+    },
+    "r2_fig8_r0_n_within": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.09251871583518323,
+      "min_margin": 0.001
+    },
+    "r2_fig8_r0_bias_K": {
+      "kind": "value",
+      "value": -0.972331983744543,
+      "rtol": 0.02
+    },
+    "r2_fig8_pair_r035_n_within": {
+      "kind": "exact",
+      "value": 20,
+      "margin": 0.27768854171307567,
+      "min_margin": 0.001
+    },
+    "r2_fig8_pair_r035_bias_K": {
+      "kind": "value",
+      "value": -0.23416676793388264,
+      "rtol": 0.05
+    },
+    "r2_fig8_pair_1D_n_within": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.0765113028127189,
+      "min_margin": 0.001
+    },
+    "r2_fig8_pair_1D_bias_K": {
+      "kind": "value",
+      "value": -0.6594923342969679,
+      "rtol": 0.05
+    },
+    "r2_fig8_cross_n_within": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.2105551831623984,
+      "min_margin": 0.001
+    },
+    "r1_n_within": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.025812155876053566,
+      "min_margin": 0.001
+    },
+    "r1_X1D_halfunits": {
+      "kind": "value",
+      "value": -1.0258121558760536,
+      "rtol": 0.0001
+    },
+    "r5_phi_n_within": {
+      "kind": "exact",
+      "value": 27,
+      "margin": 0.017061513498318526,
+      "min_margin": 0.001
+    },
+    "r5_eta_n_within": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.02473333567083369,
+      "min_margin": 0.001
+    },
+    "r5_D_fit": {
+      "kind": "value",
+      "value": 1.3629007733019923e-09,
+      "rtol": 1e-07
+    },
+    "r5_D_fit_se_lnD": {
+      "kind": "value",
+      "value": 0.0366600247613138,
+      "rtol": 1e-07
+    },
+    "r5_D_fit_over_printed": {
+      "kind": "value",
+      "value": 1.135750644418327,
+      "rtol": 1e-07
+    },
+    "r5_Dm_table5": {
+      "kind": "value",
+      "value": 2.1647586244784508e-08,
+      "rtol": 1e-07
+    },
+    "r5_D_eq9_tau1": {
+      "kind": "value",
+      "value": 1.7998669107363632e-09,
+      "rtol": 1e-07
+    },
+    "r5_D_eq9_tau2": {
+      "kind": "value",
+      "value": 8.999334553681816e-10,
+      "rtol": 1e-07
+    },
+    "r5_post_TC2D_C": {
+      "kind": "value",
+      "value": 275.0924650271177,
+      "rtol": 0.0001
+    },
+    "r5_post_Tx_C": {
+      "kind": "value",
+      "value": 239.8740482431639,
+      "rtol": 0.0001
+    },
+    "r5_post_margin_K": {
+      "kind": "value",
+      "value": 35.21841678395381,
+      "rtol": 0.0001
+    },
+    "r5_post_XCO_224": {
+      "kind": "value",
+      "value": 0.21628098170776425,
+      "rtol": 0.0001
+    },
+    "r5_post_Tmax_224_C": {
+      "kind": "value",
+      "value": 239.26148289207674,
+      "rtol": 0.0001
+    },
+    "r5_const_TC2D_C": {
+      "kind": "value",
+      "value": 268.6028700494033,
+      "rtol": 0.0001
+    },
+    "r5_const_Tx_C": {
+      "kind": "value",
+      "value": 238.70230074395155,
+      "rtol": 0.0001
+    },
+    "r5_const_margin_K": {
+      "kind": "value",
+      "value": 29.90056930545174,
+      "rtol": 0.0001
+    },
+    "r5_D136_TC2D_C": {
+      "kind": "value",
+      "value": 271.26204521412063,
+      "rtol": 1e-07
+    },
+    "r5_D136_Tx_C": {
+      "kind": "value",
+      "value": 237.12208899901137,
+      "rtol": 1e-07
+    },
+    "r5_D136_margin_K": {
+      "kind": "value",
+      "value": 34.139956215109265,
+      "rtol": 1e-07
+    },
+    "r5_split_const_K": {
+      "kind": "value",
+      "value": 4.948243080909151,
+      "rtol": 0.0001
+    },
+    "r5_split_Tdep_K": {
+      "kind": "value",
+      "value": 5.317847478502074,
+      "rtol": 0.0001
+    },
+    "r5_margin_gain_over_gap": {
+      "kind": "value",
+      "value": 3.1718414915771485,
+      "rtol": 0.0001
+    },
+    "v1_iso_gap_over_err": {
+      "kind": "bound",
+      "value": 0.0017803510097615504,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "extrapolated value within one error estimate of the second route"
+    },
+    "v1_iso_order_z": {
+      "kind": "bound",
+      "value": 0.9980738144937776,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind"
+    },
+    "v2_invariant_max_K": {
+      "kind": "bound",
+      "value": 1.6200374375330284e-12,
+      "max": 1e-08,
+      "basis": "identity",
+      "structural": true,
+      "note": "E18: temperature and the heat released move together under the same operator"
+    },
+    "v3_rate": {
+      "kind": "bound",
+      "value": 1.00689479561678,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "2-D -> 1-D with U = h_w at rate 1/lambda_rad"
+    },
+    "v3_rate_coarse": {
+      "kind": "bound",
+      "value": 1.014004365935665,
+      "min": 0.7,
+      "max": 1.3,
+      "basis": "theory",
+      "note": "2-D -> 1-D with U = h_w at rate 1/lambda_rad"
+    },
+    "r3_U255_over_Uoverall": {
+      "kind": "value",
+      "value": 1.0542486198039613,
+      "rtol": 1e-07
+    },
+    "r4_U1D_equal_2D_over_Uoverall": {
+      "kind": "value",
+      "value": 0.9403146286148076,
+      "rtol": 1e-07
+    },
+    "v5_max_ratio": {
+      "kind": "bound",
+      "value": 0.09082159217858633,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "2-D rows: extrapolated value within one error estimate of the second route"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c_Uwall": [
+      "wall thickness d_ex - d_in (A7 alternative)"
+    ],
+    "c_Uoverall": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27",
+      "wall thickness d_ex - d_in (A7 alternative)"
+    ],
+    "c_hw": [
+      "U_wall dropped from the series",
+      "wall thickness d_ex - d_in (A7 alternative)"
+    ],
+    "c_Bi": [
+      "U_wall dropped from the series",
+      "wall thickness d_ex - d_in (A7 alternative)"
+    ],
+    "c_eta_eq13_over_eq5_240C": [
+      "every printed number one unit up in its last digit"
+    ],
+    "c_DJK_over_DPost_500K": [
+      "every printed number one unit up in its last digit"
+    ],
+    "c_scale_post_224": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r1_T1D_XCO": [
+      "heats per mol of reaction (A1 literal)",
+      "eq 28 cooling sign as printed (M1)",
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "shift run backwards"
+    ],
+    "r1_T1D_XH2": [
+      "heats per mol of reaction (A1 literal)",
+      "eq 28 cooling sign as printed (M1)",
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "shift run backwards"
+    ],
+    "r1_T1D_SCH4": [
+      "heats per mol of reaction (A1 literal)",
+      "eq 28 cooling sign as printed (M1)",
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "shift run backwards"
+    ],
+    "r1_T1D_SCO2": [
+      "heats per mol of reaction (A1 literal)",
+      "eq 28 cooling sign as printed (M1)",
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "shift run backwards"
+    ],
+    "r1_T1D_zmax": [
+      "heats per mol of reaction (A1 literal)",
+      "eq 28 cooling sign as printed (M1)",
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "shift run backwards"
+    ],
+    "r1_T1D_Tmax_C": [
+      "heats per mol of reaction (A1 literal)",
+      "eq 28 cooling sign as printed (M1)",
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "shift run backwards"
+    ],
+    "r1_n_within": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "shift run backwards",
+      "every printed number one unit up in its last digit"
+    ],
+    "r1_X1D_halfunits": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "shift run backwards",
+      "every printed number one unit up in its last digit"
+    ],
+    "r5_phi_n_within": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r5_eta_n_within": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r5_D_fit": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r5_D_fit_se_lnD": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r5_D_fit_over_printed": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r5_Dm_table5": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r5_D_eq9_tau1": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r5_D_eq9_tau2": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r1_T2D_Tmax_ax_C": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r1_T2D_zmax_ax": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r1_T2D_Tmax_r035_C": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r1_T2D_zmax_r035": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r1_T2D_XCO": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r1_T2D_XH2": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r1_T2D_SCH4": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards"
+    ],
+    "r1_T2D_SCO2": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r1_T2D_T_axis_z1p5_C": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r1_T2D_Twint1_C": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r1_T2D_Twint2_C": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards"
+    ],
+    "v4_op_Tmax_ax_order_z": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_op_Tmax_ax_order_r": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_op_XCO_order_z": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_op_XCO_order_r": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r1_T035_minus_T1D_K": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "shift run backwards",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_companion_over_finest": [
+      "companion solve at T_cool 1e-3 K high"
+    ],
+    "v4_1D_Tmax_order_z": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_1D_Tmax_gap_over_err": [
+      "U_wall dropped from the series",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_1D_XCO_order_z": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_1D_XCO_gap_over_err": [
+      "U_wall dropped from the series",
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "r3_U_for_255": [
+      "inlet concentration p/(R T_in) (A3 alternative)"
+    ],
+    "v5_max_ratio": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27",
+      "shift run backwards",
+      "s(T) = 1 in R5",
+      "forward differences over 10 % in R4",
+      "finest ladder levels built with 900 (z) and 30 (r) cells",
+      "lambda_rad 15 % high"
+    ],
+    "r3_TC2D_450_C": [
+      "U_wall dropped from the series",
+      "lambda_rad 15 % high"
+    ],
+    "r3_TC2D_400_C": [
+      "U_wall dropped from the series",
+      "lambda_rad 15 % high"
+    ],
+    "r3_TC2D_480_C": [
+      "U_wall dropped from the series",
+      "lambda_rad 15 % high"
+    ],
+    "r3_TC1D_450_C": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27"
+    ],
+    "r3_TC1D_400_C": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27"
+    ],
+    "r3_TC1D_480_C": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27"
+    ],
+    "r3_gap_K": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27",
+      "lambda_rad 15 % high"
+    ],
+    "r3_gap_400_K": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27",
+      "lambda_rad 15 % high"
+    ],
+    "r3_printed_gap_minus_gap_K": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27",
+      "lambda_rad 15 % high"
+    ],
+    "r3_fig8_gap_K": [
+      "Fig. 8 read 0.3 K right and 1 K up"
+    ],
+    "r3_gap_minus_fig8_gap_K": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27",
+      "lambda_rad 15 % high"
+    ],
+    "r3_255_minus_TC1D_K": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27",
+      "every printed number one unit up in its last digit"
+    ],
+    "r3_TC2D_minus_247_K": [
+      "U_wall dropped from the series",
+      "every printed number one unit up in its last digit",
+      "lambda_rad 15 % high"
+    ],
+    "r3_TC2D_minus_fig8_K": [
+      "U_wall dropped from the series",
+      "Fig. 8 read 0.3 K right and 1 K up",
+      "lambda_rad 15 % high"
+    ],
+    "r3_TC1D_minus_fig8_K": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27"
+    ],
+    "r3_255_minus_fig8_1D_K": [
+      "every printed number one unit up in its last digit"
+    ],
+    "r5_base_margin_K": [
+      "U_wall dropped from the series",
+      "lambda_rad 15 % high"
+    ],
+    "r4_TC1D_caseII_C": [
+      "U_wall dropped from the series",
+      "wall thickness d_ex - d_in (A7 alternative)"
+    ],
+    "r4_TC1D_caseIII_C": [
+      "wall thickness d_ex - d_in (A7 alternative)"
+    ],
+    "r3_U255_over_Uoverall": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27"
+    ],
+    "r4_U1D_equal_2D_over_Uoverall": [
+      "U_wall dropped from the series",
+      "d_R/(4 lambda) in eq 27",
+      "1-D coefficient matched to the 2-D limit at 400 C"
+    ],
+    "r5_post_TC2D_C": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_post_Tx_C": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_post_margin_K": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_post_XCO_224": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_post_Tmax_224_C": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_const_TC2D_C": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_const_Tx_C": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_const_margin_K": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_D136_TC2D_C": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_D136_Tx_C": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_D136_margin_K": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_split_const_K": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_split_Tdep_K": [
+      "s(T) = 1 in R5"
+    ],
+    "r5_margin_gain_over_gap": [
+      "s(T) = 1 in R5"
+    ],
+    "r4_S_lam_K_per_10pct": [
+      "forward differences over 10 % in R4"
+    ],
+    "r4_TC2D_lam_plus_C": [
+      "forward differences over 10 % in R4"
+    ],
+    "r4_S_aint_K_per_10pct": [
+      "forward differences over 10 % in R4"
+    ],
+    "r4_TC2D_aint_plus_C": [
+      "forward differences over 10 % in R4"
+    ],
+    "r4_gap_in_lam_pct": [
+      "forward differences over 10 % in R4"
+    ],
+    "r2_fig5_n_within": [
+      "every printed number one unit up in its last digit",
+      "lambda_rad 15 % high"
+    ],
+    "r2_fig8_r0_n_within": [
+      "Fig. 8 read 0.3 K right and 1 K up",
+      "lambda_rad 15 % high"
+    ],
+    "r2_fig8_r0_bias_K": [
+      "Fig. 8 read 0.3 K right and 1 K up",
+      "lambda_rad 15 % high"
+    ],
+    "r2_fig8_pair_r035_n_within": [
+      "Fig. 8 read 0.3 K right and 1 K up",
+      "lambda_rad 15 % high"
+    ],
+    "r2_fig8_pair_r035_bias_K": [
+      "Fig. 8 read 0.3 K right and 1 K up",
+      "lambda_rad 15 % high"
+    ],
+    "r2_fig8_pair_1D_n_within": [
+      "Fig. 8 read 0.3 K right and 1 K up",
+      "lambda_rad 15 % high"
+    ],
+    "r2_fig8_pair_1D_bias_K": [
+      "Fig. 8 read 0.3 K right and 1 K up",
+      "lambda_rad 15 % high"
+    ],
+    "r2_fig8_cross_n_within": [
+      "Fig. 8 read 0.3 K right and 1 K up"
+    ],
+    "v4_TC1D_FV_order_z": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_TC1D_FV_gap_over_err": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_TC2D_order_z": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_TC2D_order_r": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v4_TC2D_ext3_minus_full_K": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v1_iso_gap_over_err": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells",
+      "closed form E17 without water inhibition"
+    ],
+    "v1_iso_order_z": [
+      "finest ladder levels built with 900 (z) and 30 (r) cells"
+    ],
+    "v3_rate": [
+      "V3 limit with U_overall instead of h_w"
+    ],
+    "v3_rate_coarse": [
+      "V3 limit with U_overall instead of h_w"
+    ],
+    "r4_U1D_equal_2D": [
+      "1-D coefficient matched to the 2-D limit at 400 C"
+    ],
+    "r2_XCO_215": [
+      "lambda_rad 15 % high"
+    ],
+    "r2_XCO_235": [
+      "lambda_rad 15 % high"
+    ],
+    "r2_XCO_245": [
+      "lambda_rad 15 % high"
+    ]
+  },
+  "rows": {
+    "defined": 18,
+    "recorded": 18
+  }
+}

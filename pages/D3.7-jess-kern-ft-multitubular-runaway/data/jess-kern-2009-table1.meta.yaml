@@ -1,0 +1,40 @@
+dataset_id: jess-kern-2009-table1
+title: "Table 1 of Jess and Kern (2009): media and reaction conditions of the fixed-bed FT tube"
+status: complete
+
+source:
+  authors: ["Jess, A.", "Kern, C."]
+  year: 2009
+  title: "Modeling of multi-tubular reactors for Fischer-Tropsch synthesis"
+  container: "Chemical Engineering & Technology 32(8), 1164-1175"
+  doi: "10.1002/ceat.200900131"
+  access: >
+    Journal PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No
+    PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 1 (p. 1169)"
+  resolution: "PDF page 6 (journal page = PDF page + 1163) at 150 and 300 ppi page images; every entry read from the image"
+  operator: "Claude Opus 5.5 (assisted)"
+  date: 2026-11-30
+  estimated_error: "none beyond the printed precision; entries kept as strings (read with dtype=str)"
+
+conditions: >
+  "All values at 24 bar and 240 C" (table title). Iron catalyst rows only; the cobalt bulk
+  density, kinematic viscosity and gas conductivity are not used by the page and not extracted.
+
+columns:
+  - {name: item, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: unit, unit: "-", description: "printed unit"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+  - {name: meaning, unit: "-", description: "row label of the table"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v.
+  Rural Telephone, 1991). Extraction for scientific research by a research organisation
+  with lawful access is covered by Art. 15n Auteurswet (implementing DSM Directive (EU)
+  2019/790 Art. 3). No figure or page image is reproduced.
