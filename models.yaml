@@ -3793,12 +3793,12 @@ models:
     title: "Power-law + Arrhenius"
     description: >
       Levenspiel's power-law and Arrhenius rate laws fitted to the book's own printed tables, with Rawlings
-      and Ekerdt's Example 9.1 as a cross-check. A baseline fit determines the slopes (order, activation
-      energy) and the rate at the centre of the data, not the prefactor at the conventional reference: the
-      prefactor correlates with its slope on every printed design and is several times less certain than the
-      centred rate. Also reports what the printed integer precision of Example 3.1 can exclude under two
-      readings of the charge, which of Table 2.1's cells the doubling rule reproduces, and why a T^m prefactor
-      cannot be told from a different activation energy. The Example 3.1 points have no source in the book.
+      and Ekerdt's Example 9.1 as a cross-check. On the designs tested, a baseline fit estimates the slopes
+      (order, activation energy). The conventional log prefactor correlates strongly with its slope and has a
+      standard error several times that of the centred log rate constant. Also reports what the printed integer
+      precision of Example 3.1 can exclude under two readings of the charge, which of Table 2.1's cells the
+      doubling rule reproduces, and how weakly a T^m prefactor is constrained on the reconstructed Arrhenius
+      design. The Example 3.1 points have no source in the book.
     section: C
     status: planned
     page: pages/C1.5-power-law-arrhenius/
@@ -3826,7 +3826,7 @@ models:
         doi: null
         note: >
           Cross-check only: Eq 5.37 and k0 = A T^B (p. 204), Example 9.1 and Section 9.2.6 (pp. 514-533).
-    predicts: [order and rate constant of an n-th order batch law with their uncertainty, activation energy and its correlation with the prefactor, temperature rise that doubles a rate, apparent activation energy of a T^m prefactor]
+    predicts: [order and rate constant of an n-th order batch law with their uncertainty, activation energy and its correlation with the prefactor, temperature rise that doubles a rate, apparent activation energy of an Arrhenius law with a T^m prefactor]
     pymrm_api: [construct_convflux_upwind, construct_div, compute_boundary_values, NumJac, newton, observed_orders, residual_check]
     data: {tier: 4, method: table, status: complete}
     related: [C1.1, C1.2, C1.3, C2.1, C2.8]

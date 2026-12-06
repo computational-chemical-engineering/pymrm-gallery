@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Power-law + Arrhenius: what a baseline empirical fit determines"
-# description: "Levenspiel's (1999) power-law and Arrhenius rate laws, fitted to the book's own printed tables, with Rawlings and Ekerdt's (2025) Example 9.1 as a cross-check. A baseline fit determines the slopes (order, activation energy) and the rate at the centre of the data, not the prefactor at the conventional reference."
+# description: "Levenspiel's (1999) power-law and Arrhenius rate laws, fitted to the book's own printed tables, with Rawlings and Ekerdt's (2025) Example 9.1 as a cross-check. On the designs tested, a baseline fit estimates the slopes (order, activation energy) and gives smaller standard errors for the centred log rate constants than for the conventional log prefactors."
 # categories: [sec:C, struct:S1, tier:T0, data:tier4]
 # date: 2026-12-06
 # ---
@@ -27,9 +27,9 @@
 # **Catalog ID:** `C1.5` · **Structures:** `S1` · **Tier:** T0
 #
 # The simplest rate law is a power of the concentration times an Arrhenius factor,
-# $-r_A = k_0 e^{-E/RT} C_A^{\,n}$. Levenspiel (1999) fits it to a batch table graphically and states that the
-# frequency factor $k_0$ "does not affect the temperature sensitivity"; Rawlings and Ekerdt (2025) warn that
-# plus/minus limits on $k_0$ and $E$ "are misleading". This page asks what a least-squares fit of that baseline
+# $-r_A = k_0 e^{-E/RT} C_A^{\,n}$. Levenspiel (1999) fits the concentration dependence to a batch table graphically and
+# states that the frequency factor $k_0$ "does not affect the temperature sensitivity"; Rawlings and Ekerdt (2025) warn
+# that plus/minus limits on $\ln k_0$ and $E$ "are misleading". This page asks what a least-squares fit of that baseline
 # law to the books' own printed tables determines, and in which parameterisation that is visible.
 
 # %%
@@ -102,25 +102,26 @@ def say(text, **v):
 # Example 9.1 and Section 9.2.6, pp. 514-533). Neither book is a paper that reports a measurement of a
 # reaction: the page tests what the printed numbers can and cannot determine.
 #
-# **The data have no source.** Example 3.1 prints seven batch points under "Reported data", and the book labels
+# **The book gives no source for the Example 3.1 batch points.** Example 3.1 prints seven batch points under "Reported data", and the book labels
 # the same points "Reported experimental data, seven points" (p. 65), with no source given. The page calls
 # them the book's example data and never says they were measured on a reaction. Problems 2.11 and 2.13 are
 # the book's own problem tables (an ant running speed against temperature, a growing time against mean
 # temperature): they enter as printed tables, never as kinetics, and the page says nothing about biology.
 # Rawlings and Ekerdt's Example 9.1 is synthetic by their own account (the data are generated from the model).
 #
-# **What the books say, and the question.** Levenspiel fits Example 3.1 graphically (order 1.4, then 1.43 from
-# tangents), rejects first and second order because their plots are not straight lines (p. 61), and gives no uncertainty. His finding 4 (p. 29) says
+# **What the books say, and the question.** Levenspiel fits the batch data graphically (order 1.4 in
+# Example 3.1 and 1.43 from tangents in Example 3.2), rejects first and second order because their plots are not straight
+# lines (p. 61), and gives the fitted values without uncertainty estimates. His finding 4 (p. 29) says
 # that "the value of the frequency factor $k_0$ does not affect the temperature sensitivity". Rawlings and
 # Ekerdt (p. 518) report $\ln k_0 = 1 \pm 0.15$ and $E = 100 \pm 60$ and add that "these limits are misleading".
 # What do the printed numbers determine in a power-law + Arrhenius fit, and what do they leave open? The
-# page's answer is one message: **a baseline power-law + Arrhenius fit determines the slopes (order $n$,
-# activation energy $E$) and the rate at the centre of the data, not the prefactor at the conventional
-# reference.** On every printed design the prefactor correlates with its slope almost perfectly and is several times
-# less certain than the rate at the centre of the design, where the correlation is zero (the numbers are in
-# "What the numbers say"). A
-# correlation of a linear fit depends on the abscissae only, so no noise level and no printed precision can
-# produce or remove it. The mechanistic rate forms of `C1.1` to `C1.3` (Langmuir-Hinshelwood, Eley-Rideal,
+# page's finding is one message: **on the designs tested, a baseline power-law + Arrhenius fit estimates the slopes
+# (order $n$, activation energy $E$) and gives smaller standard errors for the centred log rate constants than for the
+# conventional log prefactors.** In each of the four designs tested, the conventional log prefactor correlates strongly
+# with its slope and its standard error is several times that of the centred log rate constant, where the correlation
+# is zero to round-off (the numbers are in "What the numbers say"). In the unweighted Arrhenius fits with a common
+# positive error variance, the intercept-slope correlation depends only on the abscissae and is invariant to rescaling
+# that variance. The mechanistic rate forms of `C1.1` to `C1.3` (Langmuir-Hinshelwood, Eley-Rideal,
 # Mars-van Krevelen) are not repeated here; this page is the empirical baseline they are compared against.
 
 # %% [markdown]
@@ -130,13 +131,13 @@ def say(text, **v):
 # |---|---|---|
 # | E1 | $-r_A = k\,C_A^{\,n} = k_0 e^{-E/RT} C_A^{\,n}$ (Eq. 2, p. 14; Eqs. 34-35, p. 27) | the fitted law |
 # | E3 | $\ln(k_2/k_1) = (E/R)(1/T_1 - 1/T_2)$; doubling rise $\Delta T_2 = \ln 2\,R\bar T^2/E$, exact for the geometric mean $\bar T$ | Table 2.1 |
-# | E4 | $C_A^{1-n} - C_{A0}^{1-n} = (n-1)\,k\,t$, and $C_A = C_{A0} e^{-kt}$ at $n = 1$ (Eq. 29, p. 46) | closed form of every fit |
+# | E4 | $C_A^{1-n} - C_{A0}^{1-n} = (n-1)\,k\,t$ for $n\ne1$ (Eq. 29, p. 46), and $C_A = C_{A0}e^{-kt}$ at $n=1$ (from Eq. 28) | closed form for the batch concentration fits |
 # | E5 | $t_F = (F^{1-n} - 1)\,C_{A0}^{1-n}/(k(n-1))$ (Eq. 33b, p. 49) | fractional-life route |
-# | E6 | $k = k_0' T^m e^{-E/RT}$, $0 \le m \le 1$ (Eq. 36, p. 27); $k_0 = A T^B$, $-2 \le B \le 1$ (Rawlings and Ekerdt Eq. 5.37, p. 204) | temperature in the prefactor |
+# | E6 | $k = k_0' T^m e^{-E/RT}$, $0 \le m \le 1$ (Eq. 36, p. 27); $k_0 = A T^B$, $-2 \le B \le 1$ (Rawlings and Ekerdt, text following Eq. 5.37, p. 204) | temperature in the prefactor |
 # | E7 | $k_c = k_p (RT)^n$: $E_c = E_p + nRT_\mathrm{eff}$ (Example 3.4, pp. 73-74) | the same fact, with $m = n$ |
 # | E8 | nonlinear least squares of E4 on $C_A(t)$; $\mathrm{cov} = s^2 (J^T J)^{-1}$, $s^2 = \mathrm{RSS}/(N-2)$ | the order and its uncertainty |
 # | E10 | $\ln k = \ln k_0 - (E/R)(1/T)$ by linear least squares; centred at $1/T_c = \overline{1/T}$ | Arrhenius fits |
-# | E11 | box half-side $\sqrt{\chi^2(2, 0.95)\,\sigma^2 [(X^TX)^{-1}]_{jj}}$ (Rawlings and Ekerdt Eqs. 9.10, 9.12) | their "$\pm$" limits |
+# | E11 | box half-side $\sqrt{\chi^2(2, 0.95)\,\sigma^2 [(X^TX)^{-1}]_{jj}}$, derived from the ellipse in Rawlings and Ekerdt Eqs. 9.10 and 9.12 | comparison with their printed "$\pm$" limits |
 # | E14 | $\mathrm{d}(vC)/\mathrm{d}\tau + kC^n = 0$, upwind finite volumes | the pymrm model (backward Euler in $\tau$) |
 #
 # Units: $C$ in mol/L, $t$ in s, $k$ for order $n$ in L$^{n-1}$ mol$^{1-n}$ s$^{-1}$ (so $k$ at $n = 1$ is in s$^{-1}$
@@ -149,17 +150,17 @@ def say(text, **v):
 # ## Parameters and assumptions
 #
 # - Test condition P (the finite-volume model's condition): Example 3.1's printed law, $n = 1.4$,
-#   $k = 0.005$ L$^{0.4}$ mol$^{-0.4}$ s$^{-1}$, $C_{A0} = 10$ mol/L, $0 \le t \le 300$ s. The batch reactor is
-#   plug flow with $\tau = t$.
+#   $k = 0.005$ L$^{0.4}$ mol$^{-0.4}$ s$^{-1}$, $C_{A0} = 10$ mol/L, $0 \le t \le 300$ s. The constant-volume batch
+#   balance has the form of the plug-flow balance with $\tau = t$.
 # - $C_{A0} = 10$ mol/L is taken as the charge (exact) in the fit: six readings, two parameters, four degrees
 #   of freedom. The case where $C_{A0}$ is a rounded reading too (seven points, three parameters, still four
 #   degrees of freedom) is reported beside it wherever a verdict depends on it.
-# - The printed concentrations are integers; rounding to the nearest integer is a uniform error of half-width
-#   0.5 mol/L, standard deviation $0.5/\sqrt{3}$ mol/L (its value is printed in R2). That, and nothing else, is the "printed
-#   precision" below.
+# - The printed concentrations are integers. The page models rounding to the nearest integer as a uniform error of
+#   half-width 0.5 mol/L and standard deviation $0.5/\sqrt{3}$ mol/L (its value is printed in R2). That, and nothing
+#   else, is the "printed precision" below.
 # - Every in-sample statistic is in-sample, the book's graphical answers included: agreement with them is
 #   "consistent", never "confirmed". The only out-of-sample numbers are leave-one-out.
-# - Every statistic is printed with its degrees of freedom. A book answer is "consistent" with a fit when the
+# - The joint F comparison and the temperature-effect t tests report their degrees of freedom. A book answer is "consistent" with a fit when the
 #   joint statistic $Q < F(2, 4, 0.95)$. A temperature effect in Problems 2.11 and 2.13 is called decided when
 #   the two-sided $p < 0.0027$ and the scatter is at least three times the printed-precision floor. A Table 2.1
 #   or Rawlings and Ekerdt number is "reproduced" within one half-unit of its last printed digit.
@@ -167,15 +168,15 @@ def say(text, **v):
 # %% [markdown]
 # ## The data
 #
-# Eight printed tables, each with a `data/*.meta.yaml` sidecar, loaded as strings exactly as printed:
-# Table 2.1 (computed by the book), Example 3.1 (batch points, and the fractional-life readings from its
-# smoothed curve), Example 3.2 (the differential table), Problems 2.11 and 2.13, and two files of printed scalars
-# (one per book). The numbers are facts transcribed from page images (no figure or page image is reproduced).
+# Eight source CSVs, each with a `data/*.meta.yaml` sidecar, are loaded as strings. They contain Table 2.1 (computed by
+# the book), the Example 3.1 batch points and fractional-life readings (read from its smoothed curve), the Example 3.2
+# differential table, the Problems 2.11 and 2.13 tables, and one compilation of printed scalars per book. The numbers
+# are facts transcribed from page images (no figure or page image is reproduced).
 # No other page's data are used. What the page's own computation finds in them, each stated where it is computed:
 #
 # - Table 2.1 prints no rule. Entry 2000 $^\circ$C / 160 kJ/mol prints 185, the doubling rule gives 186.12.
-# - Example 3.2's third column prints two expressions (rows $t = 120$ and 180 s) that evaluate to 0.02290 and
-#   0.01299, not the printed 0.0238 and 0.0108; the fourth column follows the printed values.
+# - Example 3.2's third-column expressions at $t = 120$ and 180 s evaluate to $-0.02290$ and $-0.01299$. The printed
+#   slopes are $-0.0238$ and $-0.0108$, and the fourth column uses their magnitudes.
 # - Example 3.4 prints $E = 7394$ J/mol, computed from $k_1$ and $k_2$ rounded to two digits; the unrounded ratio gives
 #   7420.86 J/mol.
 # - Figure E3.1d labels its abscissa $\ln C_{A0}$ while the points sit at $\log_{10} C_{A0}$.
@@ -344,12 +345,12 @@ print(f"baseline study: {len(BASE)} quantities in {time.time() - T_START:.1f} s"
 # %% [markdown]
 # ### Check values
 #
-# Before any claim, the page's functions are checked against values computed by a second route
-# (`data/check_values.csv`: numpy and scipy, written apart from this page, with its own cross-checks: brentq roots
+# Before any claim, the page compares its baseline results with precomputed values in `data/check_values.csv`.
+# The reference script, written apart from this page, uses numpy and scipy and includes cross-checks using brentq roots
 # against closed forms, a nested one-dimensional least-squares route, lstsq against centred sums, matrix inverses
-# against box formulas, central differences, DOP853 against the integrated law). Every row must agree within its own
-# tolerance. `closed_form.py` is a port of that script, so these rows catch transcription errors; the independent
-# routes of the page are V1 to V3.
+# against box formulas, central differences and DOP853 against the integrated law. Every row must agree within its own
+# tolerance. `closed_form.py` is a port of that script, so these rows catch transcription errors; the second routes
+# that the page itself runs are V1 to V3.
 
 # %%
 CVC = {k: BASE[k] for k in CV.index}
@@ -371,8 +372,8 @@ say("**Table 2.1.** The geometric-mean rule reproduces <<a:d>> of <<n:d>> cells 
     "digit (R = 8.314462618, +273.15); with Levenspiel's R = 8.314 and +273, <<b:d>> of <<n:d>>; the arithmetic-mean "
     "rule only <<c:d>> of <<n:d>>, and it misses 2000 $^\\circ$C / 40 kJ/mol by <<ar:.2f>> K against the printed 744 (the "
     "geometric rule gives <<g:.2f>> K). Two cells are outside one half-unit under the first convention: "
-    "2000 $^\\circ$C / 160 kJ/mol prints 185 and the rule gives <<d2:.2f>> K, <<h2:.2f>> half-units away under every "
-    "convention tested (no cause is named); 1000 $^\\circ$C / 40 kJ/mol prints 233 and the rule gives <<d1:.2f>> K, "
+    "2000 $^\\circ$C / 160 kJ/mol prints 185 and the rule gives <<d2:.2f>> K, <<h2:.2f>> half-units away under that "
+    "convention (no cause is named); 1000 $^\\circ$C / 40 kJ/mol prints 233 and the rule gives <<d1:.2f>> K, "
     "<<h1:.2f>> half-units (<<h1b:.2f>> with 8.314 and +273: convention-dependent). Rows scale as $\\bar T^2$: the rise is "
     "<<ratio:.2f>> times larger at 2000 $^\\circ$C than at 0 $^\\circ$C (where the 40 kJ/mol rise is <<z0:.3f>> K) at any $E$ (finding 3). **Finding 4 is the "
     "model side of the main message:** the doubling root with $k_0 = 1$ and with $k_0 = 10^{12}$ agrees to "
@@ -417,8 +418,8 @@ plt.show()
 p_, cov_, s2_ = B["_p"], B["_cov"], B["_s2"]
 say("**Fit.** $n$ = <<n:.4f>> (standard error <<se:.4f>>, 95 % interval [<<lo:.3f>>, <<hi:.3f>>] on <<dof:d>> degrees of "
     "freedom), $k$ = <<k:.6f>> L$^{0.456}$ mol$^{-0.456}$ s$^{-1}$ at $n$ = <<n:.4f>>, residual standard deviation "
-    "<<s:.3f>> mol/L. The printed precision alone is <<sr:.3f>> mol/L, so the scatter is "
-    "<<s_over:.2f>> times the rounding floor (an observation; the page names no cause). The book's graphical answers, "
+    "<<s:.3f>> mol/L. The rounding-error model gives a standard deviation of <<sr:.3f>> mol/L, and the observed scatter is "
+    "<<s_over:.2f>> times that scale (an observation; the page names no cause). The book's graphical answers, "
     "recomputed from its printed columns: fractional life gives $n$ = <<fl:.3f>> (printed 1.4; $k$ = <<flk:.6f>> from "
     "Eq. (i), <<flh:.2f>> half-units from the printed 0.005); the differential method on the printed columns gives "
     "<<dn:.3f>> (printed 1.43, <<dnh:.1f>> half-units of its last digit), and <<dne:.3f>> when the two expressions of "
@@ -441,9 +442,9 @@ say("**Fit.** $n$ = <<n:.4f>> (standard error <<se:.4f>>, 95 % interval [<<lo:.3
 # tests, each with its own meaning. A Wald distance of $n$ from the integer, in standard errors of the fit's residual
 # scatter and in standard errors if only the printed rounding scattered the data; a profile
 # $\Delta\chi^2 = (\mathrm{RSS}(n\ \mathrm{fixed}, k\ \mathrm{refit}) - \mathrm{RSS}(\hat n))/\sigma_r^2$ with
-# $\sigma_r$ the rounding standard deviation; and the **box test**, the smallest possible largest residual of the
-# integer-order law over $k$, which must not exceed the rounding half-width 0.5 mol/L if the law is to produce
-# the printed integers. An order is "excluded by the printed digits" only when the box test fails *and* the profile
+# $\sigma_r$ the rounding standard deviation; and the **box test**, which minimizes the largest absolute residual of the
+# integer-order law over $k$ (and, when the charge is a rounded reading, over $C_{A0}$ too); a compatible fit must have
+# a maximum absolute residual of at most the rounding half-width 0.5 mol/L to produce the printed integers. An order is "excluded by the printed digits" only when the box test fails *and* the profile
 # $\Delta\chi^2 \ge 9$ (fixed before the run), and the verdict is printed under both readings of $C_{A0}$, exact
 # and a rounded reading.
 
@@ -474,18 +475,19 @@ say("| order | Wald, residual SE | Wald, rounding SE | profile $\\sigma$ | box, 
     c2=B["R2_n2_minimax_C0free_activeset_C0"])
 
 # %% [markdown]
-# **The prefactor is the poorly determined parameter.** $k$ is the rate at $C_A$ = 1 mol/L, outside the data's
-# centre. Its estimate is strongly anti-correlated with $n$, and the rate at the concentration where the
-# correlation vanishes, $C_\mathrm{ref}$, is far better determined.
+# **The prefactor at 1 mol/L is the poorly determined parameter.** At the conventional reference $C_A$ = 1 mol/L, the
+# rate $k C_A^{\,n}$ has the same numerical value as $k$ in the stated units, and 1 mol/L lies outside the data's
+# centre. The estimate of $k$ is strongly anti-correlated with $n$, and the effective first-order rate constant at
+# the concentration where the correlation vanishes, $C_\mathrm{ref}$, is far better determined.
 
 # %%
 say("In mol/L the correlation of $\\ln k$ with $n$ is <<rho:.4f>>; in SI ($C$ in mol/m$^3$, $k$ = <<ksi:.4e>> "
     "(m$^3$/mol)$^{n-1}$/s) it is <<rsi:.5f>>: the unit of concentration changes the correlation, never the order. "
     "The concentration that decorrelates is $C_\\mathrm{ref}$ = <<cref:.2f>> mol/L, inside the data's range; there "
-    "the rate $k_\\mathrm{ref} = k\\,C_\\mathrm{ref}^{\\,n-1}$ has standard error <<seref:.4f>> in $\\ln k_\\mathrm{ref}$, "
+    "the effective first-order rate constant $k_\\mathrm{ref} = k\\,C_\\mathrm{ref}^{\\,n-1}$ has standard error <<seref:.4f>> in $\\ln k_\\mathrm{ref}$, "
     "and the standard error of $\\ln k$ at 1 mol/L is <<ratio:.2f>> times larger (<<rsi_ratio:.1f>> times in SI units). "
-    "Over the 95 % interval of $n$ ($k$ refit at each end) the correlation runs from <<rlo:.4f>> to <<rhi:.4f>>, so the "
-    "prefactor stays undetermined at 1 mol/L wherever $n$ lies in the interval. A central-difference Jacobian at the "
+    "At the ends of the 95 % interval of $n$ ($k$ refit at each end), the correlations of $\\ln k$ at 1 mol/L with $n$ "
+    "are <<rlo:.4f>> and <<rhi:.4f>>. A central-difference Jacobian at the "
     "optimum of the nested one-dimensional roots gives <<rfd:.4f>> (relative gap <<rgap:.1e>>). "
     "The centred correlation is below 1e-10 (here <<cc:.1e>>), zero to round-off.",
     rlo=B["R2_rho_n_ci_min"], rhi=B["R2_rho_n_ci_max"], rfd=B["R2_rho_fd"], rgap=B["v1_rho_fd_gap"],
@@ -542,21 +544,21 @@ say("Leave-one-out root-mean-square prediction error: <<f:.3f>> mol/L with the o
 # %% [markdown]
 # ### R3. The Arrhenius pair (Rawlings and Ekerdt Example 9.1; Levenspiel Problems 2.11 and 2.13)
 #
-# Rawlings and Ekerdt's design is not printed as a table (Figure 9.7 shows ten points; Section 9.2.6 says ten
-# evenly spaced temperatures): the page takes ten temperatures evenly spaced in $T$ over 300 to 500 K and the
-# variance 0.001 in $\ln k$ that the example prints. The text does not say what "$\pm$" means; the page tests the
-# reading that the limits are the half-sides of the box around the joint 95 % ellipse, $\chi^2(2, 0.95)$ = 5.99
-# as printed, against the marginal reading $1.96\,\sigma$.
+# Rawlings and Ekerdt's design is not printed as a table. Figure 9.7 shows ten points for Example 9.1, and Section
+# 9.2.6 describes ten evenly spaced temperatures for Figure 9.13. The page reconstructs the Example 9.1 design as ten
+# temperatures evenly spaced in $T$ over 300 to 500 K, using the variance 0.001 in $\ln k$ that the example prints. The
+# text points to the rectangle in Figure 9.10. The page compares the half-sides of the box around the joint 95 %
+# ellipse, using $\chi^2(2, 0.95)$ = 5.99 as printed, with the marginal half-widths $1.96\,\sigma$.
 
 # %%
-say("**Their printed limits are the box half-sides of the joint ellipse.** The box half-sides on this design "
+say("**The joint ellipse's box half-sides reproduce their printed limits.** The box half-sides on this design "
     "are <<bl:.4f>> for $\\ln k_0$ (printed 0.15, <<hbl:.2f>> half-units), <<be:.2f>> K for $E$ (printed 60, "
     "<<hbe:.2f>> half-units) and <<bm:.4f>> for $\\ln k_m$ at $T_m$ = 400 K (printed 0.025, <<hbm:.2f>> half-units); "
-    "marginal $1.96\\,\\sigma$ intervals miss by <<zl:.1f>>, <<ze:.1f>> and <<zm:.1f>> half-units. The limits are "
-    "reproduced; what they mean is the box, not a marginal interval, and the correlation between $\\ln k_0$ and $E$ "
-    "is <<rho:.4f>> at $1/T$ = 0 (the standard error of $\\ln k_0$ is <<ratio:.2f>> times that of the rate at the "
-    "centre of the design). Rawlings and Ekerdt centre at $T_m$ = 400 K, the mean temperature: the correlation is "
-    "<<r400:.3f>> there, not zero; it is zero at $T_c$ = <<tc:.2f>> K, the mean of $1/T$. "
+    "marginal $1.96\\,\\sigma$ intervals miss by <<zl:.1f>>, <<ze:.1f>> and <<zm:.1f>> half-units. The box half-sides "
+    "reproduce the printed limits within their precision. The correlation between $\\ln k_0$ and $E$ "
+    "is <<rho:.4f>> at $1/T$ = 0, and the standard error of $\\ln k_0$ is <<ratio:.2f>> times that of the "
+    "centred log rate constant. Rawlings and Ekerdt centre at $T_m$ = 400 K, the mean temperature, where the correlation is "
+    "<<r400:.3f>>, not zero. The correlation is zero at $T_c$ = <<tc:.2f>> K, the harmonic mean of the temperatures. "
     "Section 9.2.6: adding a third measurement at 375 K gives an $E$ box of <<b375:.2f>> K and at 300 or 500 K "
     "<<b300:.2f>> K (the text says \"from 82 to 72\"; 72 is <<h72:.2f>> half-units from <<b300:.2f>>).",
     bl=B["R3_re91_box_lnk0"], hbl=B["R3_re91_halfunits_box_lnk0"], be=B["R3_re91_box_E_K"],
@@ -622,18 +624,17 @@ plt.show()
 # %% [markdown]
 # ### R4. Temperature in the prefactor moves into the slope (Levenspiel Eq. 36 and Example 3.4; Rawlings and Ekerdt Eq. 5.37)
 #
-# For $k = A T^m e^{-E/RT}$ the local slope of $\ln k$ against $-1/T$ is $E + mRT$ exactly, so a fit over a range
-# of $T$ cannot tell a $T^m$ prefactor from a different $E$.
+# For $k = A T^m e^{-E/RT}$ the local slope of $\ln k$ against $-1/(RT)$ is $E + mRT$ exactly. On the
+# ten-temperature design tested here, allowing a $T^m$ prefactor makes $E$ much less precise.
 
 # %%
 say("**Apparent activation energy.** $E_\\mathrm{app} = E + mRT$: <<eapp:.2f>> J/mol at $E$ = 100 kJ/mol, $m$ = 1, "
     "400 K. Applying $m$ = 1 to Table 2.1's own cells moves <<mv:d>> of <<n:d>> of them beyond a half-unit of their "
-    "last printed digit ($RT/E$ from <<rte_lo:.4f>> to <<rte_hi:.2f>>), so a printed $E$ of that table is a local apparent "
-    "value. **Example 3.4** is the case $m = n$ = 2 ($p_A = C_A R T$): the secant over 400 to 500 K is "
+    "last printed digit ($RT/E$ from <<rte_lo:.4f>> to <<rte_hi:.2f>>). **Example 3.4** is the case $m = n$ = 2 ($p_A = C_A R T$): the secant over 400 to 500 K is "
     "$E + 2RT_\\mathrm{eff}$ with $T_\\mathrm{eff}$ = <<teff:.2f>> K, <<e34:.2f>> J/mol with R = 8.314 from the "
     "unrounded $k_1$, $k_2$; the printed 7394 comes from $k$ rounded to two digits (<<e34r:.2f>> J/mol, "
-    "<<e34h:.2f>> half-units from the printed value). **$B$ is not identified on Rawlings and Ekerdt's design:** "
-    "fitting $\\ln k = \\ln A + B\\ln T - E/T$ to the ten temperatures gives a standard error of $B$ of "
+    "<<e34h:.2f>> half-units from the printed value). **$B$ is weakly constrained on the reconstructed Rawlings and Ekerdt design.** "
+    "Fitting $\\ln k = \\ln A + B\\ln T - (E/R)/T$ to the ten temperatures gives a standard error of $B$ of "
     "<<seb:.3f>> (95 % half-width <<hwb:.2f>> against the stated range $-2 \\le B \\le 1$), a correlation of $B$ "
     "with $E$ of <<rbe:.4f>>, and a standard error of $E/R$ of <<see:.0f>> K against <<see2:.1f>> K with $B$ fixed.",
     eapp=B["R4_Eapp_m1_100kJ_400K"], mv=B["R4_t21_m1_cells_moved_beyond_1hu"], n=B["R1_t21_n_cells"],
@@ -647,7 +648,7 @@ say("**Apparent activation energy.** $E_\\mathrm{app} = E + mRT$: <<eapp:.2f>> J
 #
 # ### V1. Second routes
 #
-# Each row of the check values is the page's function against a second route. The page also records the gap of
+# Each row of the check values compares the page's result with a precomputed reference value. The page also records the gap of
 # each second route that is not a re-run of the same equations: the doubling root by `brentq` with two $k_0$,
 # the nested one-dimensional roots (envelope theorem) against the Levenberg-Marquardt optimum, `DOP853`
 # against the closed form at the fitted law, `lstsq` against the centred sums, the inverse matrix against the box
@@ -683,7 +684,7 @@ for k_ in V1:
 # %%
 say("The FV faces agree with the recursion to below 1e-10 (here <<g:.1e>>, relative); the observed orders of $C(300\\ \\mathrm{s})$ on "
     "the three finest pairs lie in [<<o3a:.4f>>, <<o3b:.4f>>]; the orders of $C(60\\ \\mathrm{s})$ are <<o6l>> (all pairs), and <<nm:d>> of <<nt:d>> finest pairs at 60 s lie outside the window "
-    "[0.95, 1.05] fixed before the run for both outlet values, a recorded miss (the window is not moved); the orders still rise towards 1; "
+    "[0.95, 1.05] fixed before the run for both sampling times, a recorded miss (the window is not moved); the orders still rise towards 1; "
     "the finest of the three 60 s orders is <<o6f:.3f>> and the Richardson value of $C(60\\ \\mathrm{s})$ is <<g6:.1e>> of its "
     "error estimate away; the 60-cell grid gives $C(300\\ \\mathrm{s})$ = <<c300:.5f>> and $C(60\\ \\mathrm{s})$ = <<c60:.5f>> mol/L; "
     "the Richardson value at 480 cells is <<ri:.1e>> (relative) from the closed form, <<gr:.1e>> of the error estimate "
@@ -919,24 +920,25 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s)")
 # %% [markdown]
 # ## What the numbers say
 #
-# The message, per design, with the verdict rule fixed before the run: the prefactor is called *not determined
-# at the conventional reference* for a design when its correlation with the slope is at least 0.95 in magnitude, its
-# standard error is at least three times that of the centred rate, and the centred correlation is below 1e-10.
+# The message, per design, with the verdict rule fixed before the run. A design meets the prefactor-precision
+# criterion when the correlation of the conventional log prefactor with the slope is at least 0.95 in magnitude, its
+# standard error is at least three times that of the centred log rate constant, and the magnitude of the centred
+# correlation is below 1e-10.
 
 # %%
-say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (prefactor over centred rate) | centred correlation | verdict |\n"
+say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (log prefactor over centred log rate constant) | centred correlation | verdict |\n"
     "|---|---|---|---|---|---|\n"
     "| Example 3.1, mol/L | $C$ = 1 mol/L | <<r1:.4f>> | <<q1:.2f>> | below 1e-10 (here <<c1:.0e>>) | <<m1>> |\n"
     "| Example 3.1, SI | $C$ = 1 mol/m$^3$ | <<r1s:.5f>> | <<q1s:.1f>> | | |\n"
     "| R&E Example 9.1 | $1/T$ = 0 | <<r2:.4f>> | <<q2:.2f>> | below 1e-10 (here <<c2:.0e>>) | <<m2>> |\n"
     "| Problem 2.11 | $1/T$ = 0 | <<r3:.5f>> | <<q3:.1f>> | below 1e-10 (here <<c3:.0e>>) | <<m3>> |\n"
     "| Problem 2.13 | $1/T$ = 0 | <<r4:.6f>> | <<q4:.1f>> | below 1e-10 (here <<c4:.0e>>) | <<m4>> |\n\n"
-    "**A baseline power-law + Arrhenius fit determines the slopes ($n$, $E$) and the rate at the centre of the data, "
-    "not the prefactor at the conventional reference.** The correlation of a linear fit depends on the abscissae only "
-    "(a printed-precision floor or a noise level scales the standard errors and leaves $\\rho$ unchanged), so the "
-    "centred correlation stays below 1e-10 (the largest of the four, here <<cmax:.0e>>), and the "
-    "result on the three Arrhenius designs holds whatever the rates; the nonlinear Example 3.1 fit's correlation depends on the "
-    "fitted $k$ and $n$. In the unit of Example 3.1 ($C$ in mol/L) the correlation is <<r1:.4f>>; in SI it is "
+    "**On the designs tested, a baseline power-law + Arrhenius fit estimates the slopes ($n$, $E$) and gives smaller "
+    "standard errors for the centred log rate constants than for the conventional log prefactors.** For the three "
+    "unweighted Arrhenius fits, a common positive error variance scales both standard errors equally, leaving their "
+    "ratio and the parameter correlation fixed by the design. Across the four designs the largest centred correlation "
+    "is below 1e-10 (here <<cmax:.0e>>). The nonlinear Example 3.1 fit's correlation depends on the fitted $k$ and $n$. "
+    "In the unit of Example 3.1 ($C$ in mol/L) the correlation is <<r1:.4f>>; in SI it is "
     "<<r1s:.5f>>. The order itself is determined to <<se:.3f>> (dof 4); the book's printed 1.4 and 1.43 lie inside the joint region, "
     "and orders 1 and 2 are excluded by the printed digits only if $C_{A0}$ = 10 mol/L is taken as exact.",
     r1=B["R2_nls_rho_lnk_n_molL"], q1=B["R2_nls_se_ratio_lnk_over_lnkref"], c1=B["corr_centred_ex31"], m1=B["msg_ex31"],
@@ -952,9 +954,9 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (prefactor ov
 # excluded without the $C_{A0}$ condition, or that Levenspiel's 1.4 and 1.43 are right or wrong (inside the joint
 # region is "consistent", and the fit is in-sample); that the ant or growing-season tables are kinetics, or anything
 # about biology; that Arrhenius' law fits any data in the page's own voice (the quotation is the book's); that
-# Rawlings and Ekerdt's limits are wrong (they are reproduced; what they mean is stated); causes of the printed
+# Rawlings and Ekerdt's limits are wrong (the box half-sides reproduce them); causes of the printed
 # 185, of the Example 3.2 expressions, of the 7394 or of the 72 (each is a recomputation, no cause is named); that
-# $m$ or $B$ is determined by any printed material (the $T^m$ prefactor and $B$ are not identified); that pymrm
+# $m$ or $B$ is determined by any printed material (the $T^m$ prefactor and $B$ are weakly constrained on the reconstructed design); that pymrm
 # adds a result beyond the closed form.
 
 # %% [markdown]
@@ -971,9 +973,10 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (prefactor ov
 # %% [markdown]
 # ## Reuse
 #
-# - `closed_form.r2` fits an n-th order law to any batch table (`fit_power`, `nls_stats`), gives the decorrelating
-#   reference concentration, the box and profile tests against a printed precision (`minimax_c0fixed`,
-#   `fit_k_only`) and the leave-one-out error; replace the CSV and the printed precision. `closed_form.arrhenius`
+# - For a constant-volume batch concentration-time table in the expected format, `closed_form.r2` gives the n-th order
+#   fit (`fit_power`, `nls_stats`), its decorrelating reference concentration, the box and profile tests
+#   (`minimax_c0fixed`, `fit_k_only`) and the leave-one-out error with the corresponding printed precision; replace the
+#   CSV and the printed precision. `closed_form.arrhenius`
 #   fits $\ln k$ against $1/T$ and returns the centred intercept and the correlation.
 # - To report a power-law or Arrhenius fit, give the rate at the centre of the data (the concentration or temperature
 #   where the correlation vanishes), the slope, and the correlation of the conventional prefactor with its slope.
@@ -989,7 +992,7 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (prefactor ov
 # Chapter 3, pp. 46-49 (Eqs. 28, 29, 33b), pp. 60-66 (Examples 3.1 and 3.2), pp. 72-74 (Example 3.4).
 #
 # Rawlings, J. B. and Ekerdt, J. G. (2025). *Chemical Reactor Analysis and Design Fundamentals*, 2nd ed., 5th
-# printing. Nob Hill Publishing, Madison, ISBN 978-0-9759377-2-9. Read for this page, as a cross-check only: Eq. 5.37
+# printing. Nob Hill Publishing, Santa Barbara, ISBN 978-0-9759377-2-9. Read for this page, as a cross-check only: Eq. 5.37
 # and $k_0 = A T^B$ (p. 204); Example 9.1, Eqs. 9.9-9.13 (pp. 514-520); Section 9.2.6 (pp. 530-533).
 
 # %%

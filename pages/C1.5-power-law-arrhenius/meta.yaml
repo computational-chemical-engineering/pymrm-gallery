@@ -35,7 +35,7 @@ reference_read_from:
       images of a scan; no figure or page image is stored.
   - authors: ["Rawlings, J. B.", "Ekerdt, J. G."]
     year: 2025
-    container: "Chemical Reactor Analysis and Design Fundamentals, 2nd ed., 5th printing, Nob Hill Publishing, Madison, ISBN 978-0-9759377-2-9"
+    container: "Chemical Reactor Analysis and Design Fundamentals, 2nd ed., 5th printing, Nob Hill Publishing, Santa Barbara, ISBN 978-0-9759377-2-9"
     doi: null
     note: >
       Cross-check only: Eq 5.37 and k0 = A T^B (p. 204), Example 9.1 with Eqs 9.9-9.13 (pp. 514-520) and
@@ -55,10 +55,10 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - the message, with a verdict rule fixed before the run: on every printed design the prefactor correlates with its slope at |rho| of at least 0.95 and its standard error is at least three times that of the rate at the centre of the data, where the correlation is zero. Example 3.1 gives rho(ln k, n) of -0.9837 <!-- claim: R2_nls_rho_lnk_n_molL --> in mol/L and -0.99930 <!-- claim: R2_nls_rho_lnk_n_SI --> in SI units (standard-error ratios 5.57 <!-- claim: R2_nls_se_ratio_lnk_over_lnkref --> and 26.8 <!-- claim: R2_nls_se_ratio_SI -->), the Rawlings and Ekerdt design 0.9867 <!-- claim: R3_re91_rho_lnk0_E --> (6.16 <!-- claim: R3_re91_se_ratio_lnk0_over_lnkc -->), Problem 2.11 0.99983 <!-- claim: R3_ants_rho_lnk0_E --> (54 <!-- claim: R3_ants_se_ratio -->) and Problem 2.13 0.999984 <!-- claim: R3_melon_rho_lnk0_E --> (177 <!-- claim: R3_melon_se_ratio -->)"
+  - "PRIMARY, with a verdict rule fixed before the run. In each of the four designs tested, the conventional log prefactor correlates with its slope at |rho| of at least 0.95 and its standard error is at least three times that of the centred log rate constant, where the correlation is zero to round-off. Example 3.1 gives rho(ln k, n) of -0.9837 <!-- claim: R2_nls_rho_lnk_n_molL --> in mol/L and -0.99930 <!-- claim: R2_nls_rho_lnk_n_SI --> in SI units (standard-error ratios 5.57 <!-- claim: R2_nls_se_ratio_lnk_over_lnkref --> and 26.8 <!-- claim: R2_nls_se_ratio_SI -->), the Rawlings and Ekerdt design 0.9867 <!-- claim: R3_re91_rho_lnk0_E --> (6.16 <!-- claim: R3_re91_se_ratio_lnk0_over_lnkc -->), Problem 2.11 0.99983 <!-- claim: R3_ants_rho_lnk0_E --> (54 <!-- claim: R3_ants_se_ratio -->) and Problem 2.13 0.999984 <!-- claim: R3_melon_rho_lnk0_E --> (177 <!-- claim: R3_melon_se_ratio -->)"
   - "the Example 3.1 order from nonlinear least squares with the charge exact is 1.456 <!-- claim: R2_nls_n --> with standard error 0.081 <!-- claim: R2_nls_se_n --> on 4 <!-- claim: R2_nls_dof --> degrees of freedom; the printed integers exclude order 1 only if C_A0 is exact (box test 0.571 <!-- claim: R2_n1_minimax_C0exact_mol_L --> mol/L against 0.5 with it exact, 0.474 <!-- claim: R2_n1_minimax_C0free_mol_L --> with it a rounded reading)"
   - "Table 2.1 is reproduced within one half-unit of its last printed digit in 14 <!-- claim: R1_t21_n_within_1hu_codata_27315 --> of 16 <!-- claim: R1_t21_n_cells --> cells (15 <!-- claim: R1_t21_n_within_1hu_book_8314_273 --> with Levenspiel's R = 8.314 and +273); the 2000 C / 160 kJ/mol cell is 2.24 <!-- claim: R1_t21_halfunits_2000C_160kJ --> half-units from the rule"
-  - "Rawlings and Ekerdt's printed limits are the half-sides of the box around the joint 95 % ellipse (0.41 <!-- claim: R3_re91_halfunits_box_E --> half-units for E), not marginal intervals"
+  - "the half-sides of the box around the joint 95 % ellipse reproduce Rawlings and Ekerdt's printed limits within their precision (0.41 <!-- claim: R3_re91_halfunits_box_E --> half-units for E)"
   - "the plug-flow finite-volume model (backward Euler in the residence time) agrees with its recursion to newton tolerance and converges at order one, the smallest observed order on the three finest pairs of the outlet value is 0.996 <!-- claim: fv_order_t300_min -->; the fit through a 60-cell model moves the order by 0.20 <!-- claim: v3_n_shift_60_in_se --> standard errors"
 
 adds: >
@@ -69,12 +69,12 @@ adds: >
   data, with the correlation and the uncertainty of each.
 
 agreement: >
-  New page: there is no baseline. Levenspiel's graphical Example 3.1 answers are consistent with the joint 95 % region
-  of the page's fit (order 1.4 and 1.43 at k = 0.005), which is in-sample; the best-fit order is 1.456 <!-- claim: R2_nls_n -->
+  New page: there is no baseline. Levenspiel's graphical answers in Examples 3.1 and 3.2 are consistent with the joint 95 % region
+  of the page's fit (orders 1.4 and 1.43 at k = 0.005), which is in-sample; the best-fit order is 1.456 <!-- claim: R2_nls_n -->
   with leave-one-out prediction error 0.178 <!-- claim: R2_loo_rms_free_mol_L --> mol/L.
 
 caveats: >
   The Example 3.1 points are printed with no source, so no agreement with experiment is claimed. The Arrhenius fits of
   Problems 2.11 and 2.13 use the book's problem tables, never reaction data. Table 2.1 prints no rule: the
   cell 2000 C / 160 kJ/mol disagrees with the geometric-mean rule by 2.24 <!-- claim: R1_t21_halfunits_2000C_160kJ --> half-units
-  under every convention tested, and the page names no cause. All fits are in-sample except leave-one-out.
+  with R = 8.314462618 and +273.15, and the page names no cause. All fits are in-sample except leave-one-out.
