@@ -1,6 +1,6 @@
 # C1.5: Power-law + Arrhenius, what a baseline empirical fit determines
 
-Levenspiel (1999) fits a power law to a batch table by eye and states that the frequency factor does not affect the
+Levenspiel (1999) fits a power law to a batch table graphically and states that the frequency factor does not affect the
 temperature sensitivity; Rawlings and Ekerdt (2025) warn that plus/minus limits on a rate constant and an activation
 energy are misleading. This page fits the baseline law to the books' own printed tables and asks what the numbers
 determine.
@@ -26,7 +26,7 @@ the data, not the prefactor at the conventional reference.**
   in SI units; the prefactor is 5.57 <!-- claim: R2_nls_se_ratio_lnk_over_lnkref --> times (26.8 <!-- claim: R2_nls_se_ratio_SI --> in SI) less certain than the rate at the concentration where the correlation vanishes.
 - Rawlings and Ekerdt's design: 0.9867 <!-- claim: R3_re91_rho_lnk0_E -->, ratio 6.16 <!-- claim: R3_re91_se_ratio_lnk0_over_lnkc -->. Problem 2.11: 0.99983 <!-- claim: R3_ants_rho_lnk0_E -->, ratio 54 <!-- claim: R3_ants_se_ratio -->. Problem 2.13: 0.999984 <!-- claim: R3_melon_rho_lnk0_E -->, ratio 177 <!-- claim: R3_melon_se_ratio -->. The correlation of a linear fit depends on the abscissae only, so no noise level or
   printed precision can produce or remove it.
-- The printed integers of Example 3.1 exclude first order only if the charge is exact: the box test gives 0.571 <!-- claim: R2_n1_minimax_C0exact_mol_L --> mol/L against a rounding half-width of 0.5 with it exact, 0.474 <!-- claim: R2_n1_minimax_C0free_mol_L --> with it a rounded reading.
+- The printed integers of Example 3.1 exclude first order only if the charge is exact: the box test gives 0.571 <!-- claim: R2_n1_minimax_C0exact_mol_L --> mol/L against half a printed unit with it exact, 0.474 <!-- claim: R2_n1_minimax_C0free_mol_L --> with it a rounded reading.
 - Table 2.1 is reproduced within one half-unit of its last printed digit in 14 <!-- claim: R1_t21_n_within_1hu_codata_27315 -->
   of 16 <!-- claim: R1_t21_n_cells --> cells; 2000 C / 160 kJ/mol is 2.24 <!-- claim: R1_t21_halfunits_2000C_160kJ -->
   half-units from the rule, for no cause the page names.

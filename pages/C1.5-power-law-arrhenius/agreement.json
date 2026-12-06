@@ -305,6 +305,54 @@
       "value": 0.5000000481306044,
       "rtol": 1e-05
     },
+    "R2_n1_minimax_C0free_activeset_mol_L": {
+      "kind": "value",
+      "value": 0.4740672441046947,
+      "rtol": 1e-06
+    },
+    "R2_n2_minimax_C0free_activeset_mol_L": {
+      "kind": "value",
+      "value": 0.49999999999999994,
+      "rtol": 1e-06
+    },
+    "R2_n2_minimax_C0free_activeset_C0": {
+      "kind": "value",
+      "value": 10.5,
+      "rtol": 1e-06
+    },
+    "R2_n1_profile_dchi2_reading": {
+      "kind": "value",
+      "value": 9.48399276829388,
+      "rtol": 1e-06
+    },
+    "R2_n2_profile_dchi2_reading": {
+      "kind": "value",
+      "value": 9.096071439560115,
+      "rtol": 1e-06
+    },
+    "R2_n2_C0free_box_excess_mol_L": {
+      "kind": "bound",
+      "value": -5.551115123125783e-17,
+      "min": -1e-09,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "active-set solve at round-off: the box equals the half-width"
+    },
+    "R2_rho_fd": {
+      "kind": "value",
+      "value": -0.9837423860269893,
+      "rtol": 1e-06
+    },
+    "R2_rho_n_ci_min": {
+      "kind": "value",
+      "value": -0.9851397065589855,
+      "rtol": 1e-06
+    },
+    "R2_rho_n_ci_max": {
+      "kind": "value",
+      "value": -0.98228702105704,
+      "rtol": 1e-06
+    },
     "R2_n2_minimax_C0free_C0": {
       "kind": "value",
       "value": 10.49999973046863,
@@ -319,7 +367,7 @@
     "excl_n1_C0reading": {
       "kind": "exact",
       "value": "not excluded",
-      "margin": 0.05186542193959198,
+      "margin": 0.05186551179061061,
       "min_margin": 0.005
     },
     "excl_n2_C0exact": {
@@ -330,9 +378,7 @@
     },
     "excl_n2_C0reading": {
       "kind": "exact",
-      "value": "tie",
-      "margin": 0.9518693956090942,
-      "min_margin": 0.005
+      "value": "not excluded"
     },
     "R3_re91_box_E_K": {
       "kind": "value",
@@ -620,10 +666,31 @@
     },
     "v1_profile_gap_n": {
       "kind": "bound",
-      "value": 7.771561172376096e-16,
+      "value": 6.580513911558228e-12,
       "max": 1e-09,
       "basis": "tolerance",
       "note": "least squares at 1e-15 against nested brentq roots"
+    },
+    "v1_rho_fd_gap": {
+      "kind": "bound",
+      "value": 7.304110829653356e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "central difference step 1e-6, truncation plus round-off"
+    },
+    "v1_box_c0free_n1_gap": {
+      "kind": "bound",
+      "value": 9.476611149863598e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "bounded search xatol 1e-13 in ln k against the active-set solve"
+    },
+    "v1_box_c0free_n2_gap": {
+      "kind": "bound",
+      "value": 9.626120889283386e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "bounded search xatol 1e-13 in ln k against the active-set solve"
     },
     "v1_dop853_gap": {
       "kind": "bound",
@@ -689,6 +756,18 @@
       "max": 1.05,
       "basis": "theory",
       "note": "backward Euler: first order; at 60 s the three finest orders still rise"
+    },
+    "fv_t60_pairs_outside_window": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.1363311422837088,
+      "min_margin": 0.005
+    },
+    "fv_t60_pairs_total": {
+      "kind": "exact",
+      "value": 3,
+      "structural": true,
+      "note": "the three finest pairs of the ladder are the pairs the window is applied to"
     },
     "fv_gap_over_err_t300": {
       "kind": "bound",
@@ -1056,6 +1135,7 @@
       "C_A0 read as 9.95 mol/L"
     ],
     "R2_n1_minimax_C0free_mol_L": [
+      "bounded search of the C_A0-reading box stopped at 1e-3 in ln k",
       "C_A0 treated as exact in the reading case"
     ],
     "R2_n2_wald_se_units": [
@@ -1079,9 +1159,47 @@
       "C_A0 read as 9.95 mol/L"
     ],
     "R2_n2_minimax_C0free_mol_L": [
+      "bounded search of the C_A0-reading box stopped at 1e-3 in ln k",
       "C_A0 treated as exact in the reading case"
     ],
+    "R2_n1_minimax_C0free_activeset_mol_L": [
+      "C_A0 treated as exact in the reading case"
+    ],
+    "R2_n2_minimax_C0free_activeset_mol_L": [
+      "C_A0 treated as exact in the reading case"
+    ],
+    "R2_n2_minimax_C0free_activeset_C0": [
+      "C_A0 treated as exact in the reading case"
+    ],
+    "R2_n1_profile_dchi2_reading": [
+      "t = 0 reading dropped from the C_A0-free fit (6 points, 3 parameters)",
+      "printed precision read as the half-width 0.5 mol/L",
+      "C_A0 treated as exact in the reading case"
+    ],
+    "R2_n2_profile_dchi2_reading": [
+      "t = 0 reading dropped from the C_A0-free fit (6 points, 3 parameters)",
+      "printed precision read as the half-width 0.5 mol/L",
+      "C_A0 treated as exact in the reading case"
+    ],
+    "R2_n2_C0free_box_excess_mol_L": [
+      "C_A0 treated as exact in the reading case"
+    ],
+    "R2_rho_fd": [
+      "C_A0 read as 9.95 mol/L",
+      "second routes fed a different convention"
+    ],
+    "R2_rho_n_ci_min": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R2_rho_n_ci_max": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
     "R2_n2_minimax_C0free_C0": [
+      "bounded search of the C_A0-reading box stopped at 1e-3 in ln k",
       "C_A0 treated as exact in the reading case"
     ],
     "excl_n1_C0exact": [
@@ -1290,6 +1408,15 @@
     "v1_profile_gap_n": [
       "second routes fed a different convention"
     ],
+    "v1_rho_fd_gap": [
+      "second routes fed a different convention"
+    ],
+    "v1_box_c0free_n1_gap": [
+      "bounded search of the C_A0-reading box stopped at 1e-3 in ln k"
+    ],
+    "v1_box_c0free_n2_gap": [
+      "bounded search of the C_A0-reading box stopped at 1e-3 in ln k"
+    ],
     "v1_dop853_gap": [
       "second routes fed a different convention"
     ],
@@ -1317,6 +1444,10 @@
     ],
     "fv_order_t60_finest": [
       "printed times read by the coarsest grid's cell index"
+    ],
+    "fv_t60_pairs_outside_window": [
+      "printed times read by the coarsest grid's cell index",
+      "FV outlet and faces read one face upstream"
     ],
     "fv_gap_over_err_t300": [
       "newton limited to 2 iterations, success not checked"
@@ -1394,7 +1525,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 28,
+    "recorded": 28
   }
 }

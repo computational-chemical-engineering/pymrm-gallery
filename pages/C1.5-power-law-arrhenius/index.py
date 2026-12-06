@@ -27,7 +27,7 @@
 # **Catalog ID:** `C1.5` · **Structures:** `S1` · **Tier:** T0
 #
 # The simplest rate law is a power of the concentration times an Arrhenius factor,
-# $-r_A = k_0 e^{-E/RT} C_A^{\,n}$. Levenspiel (1999) fits it to a batch table by eye and states that the
+# $-r_A = k_0 e^{-E/RT} C_A^{\,n}$. Levenspiel (1999) fits it to a batch table graphically and states that the
 # frequency factor $k_0$ "does not affect the temperature sensitivity"; Rawlings and Ekerdt (2025) warn that
 # plus/minus limits on $k_0$ and $E$ "are misleading". This page asks what a least-squares fit of that baseline
 # law to the books' own printed tables determines, and in which parameterisation that is visible.
@@ -110,7 +110,7 @@ def say(text, **v):
 # Rawlings and Ekerdt's Example 9.1 is synthetic by their own account (the data are generated from the model).
 #
 # **What the books say, and the question.** Levenspiel fits Example 3.1 graphically (order 1.4, then 1.43 from
-# tangents), rejects first and second order by eye, and gives no uncertainty. His finding 4 (p. 29) says
+# tangents), rejects first and second order because their plots are not straight lines (p. 61), and gives no uncertainty. His finding 4 (p. 29) says
 # that "the value of the frequency factor $k_0$ does not affect the temperature sensitivity". Rawlings and
 # Ekerdt (p. 518) report $\ln k_0 = 1 \pm 0.15$ and $E = 100 \pm 60$ and add that "these limits are misleading".
 # What do the printed numbers determine in a power-law + Arrhenius fit, and what do they leave open? The
@@ -269,6 +269,9 @@ def _part_p(cfg, M):
         M[f"fv_order_{tag}_min"], M[f"fv_order_{tag}_max"] = float(o.min()), float(o.max())
         M[f"fv_order_{tag}_finest"] = float(o[-1])
         M[f"fv_gap_over_err_{tag}"] = float(abs(st["extrapolated"] - ref) / st["error_estimate"])
+        M[f"fv_{tag}_pairs_outside_window"] = int(np.sum((o < 0.95) | (o > 1.05)))
+        M[f"fv_{tag}_pairs_total"] = int(len(o))
+        M[f"fv_{tag}_pairs_outside_window__margin"] = float(np.min(np.minimum(np.abs(o - 0.95), np.abs(o - 1.05))) / 0.1)
         M[f"_orders_{tag}"] = np.array(st["orders"])
         M[f"_err_{tag}"] = np.abs(np.array(vals) - ref)
     # round-off companion at the finest level: another newton tolerance, column ordering and starting guess
@@ -308,14 +311,12 @@ def _part_verdict(cfg, M):
         box = M[f"R2_{tag}_minimax_C0exact_mol_L"]
         M[f"excl_{tag}_C0exact"] = "excluded" if (box > 0.5 and dchi >= 9.0) else "not excluded"
         M[f"excl_{tag}_C0exact__margin"] = float(min(abs(box - 0.5) / 0.5, abs(dchi - 9.0) / 9.0))
-        boxf = M[f"R2_{tag}_minimax_C0free_mol_L"]
-        if abs(boxf - 0.5) <= 1e-6:
-            M[f"excl_{tag}_C0reading"] = "tie"
-            M[f"excl_{tag}_C0reading__margin"] = float((1e-6 - abs(boxf - 0.5)) / 1e-6)
-        else:
-            M[f"excl_{tag}_C0reading"] = "excluded" if (boxf > 0.5 and dchi >= 9.0) else "not excluded"
-            M[f"excl_{tag}_C0reading__margin"] = float(min(abs(boxf - 0.5) / 0.5, abs(dchi - 9.0) / 9.0))
-    M["R2_n2_C0free_gap_to_edge"] = M["R2_n2_minimax_C0free_mol_L"] - 0.5
+        # C_A0 a reading: its own box (active-set value) and its own profile; "box > 0.5" is read at the 1e-9 the
+        # active-set solve resolves, so a box that equals the half-width is not an excess
+        boxf, dchif = M[f"R2_{tag}_minimax_C0free_activeset_mol_L"], M[f"R2_{tag}_profile_dchi2_reading"]
+        M[f"excl_{tag}_C0reading"] = "excluded" if (boxf > 0.5 + 1e-9 and dchif >= 9.0) else "not excluded"
+        if abs(boxf - 0.5) > 1e-9:       # a zero margin (n = 2) is the finding, printed as the box excess
+            M[f"excl_{tag}_C0reading__margin"] = float(min(abs(boxf - 0.5) / 0.5, abs(dchif - 9.0) / 9.0))
 
 
 PARTS = ("r1", "r2", "r3", "r4", "p", "verdict")
@@ -373,7 +374,7 @@ say("**Table 2.1.** The geometric-mean rule reproduces <<a:d>> of <<n:d>> cells 
     "2000 $^\\circ$C / 160 kJ/mol prints 185 and the rule gives <<d2:.2f>> K, <<h2:.2f>> half-units away under every "
     "convention tested (no cause is named); 1000 $^\\circ$C / 40 kJ/mol prints 233 and the rule gives <<d1:.2f>> K, "
     "<<h1:.2f>> half-units (<<h1b:.2f>> with 8.314 and +273: convention-dependent). Rows scale as $\\bar T^2$: the rise is "
-    "<<ratio:.2f>> times larger at 2000 $^\\circ$C than at 0 $^\\circ$C at any $E$ (finding 3). **Finding 4 is the "
+    "<<ratio:.2f>> times larger at 2000 $^\\circ$C than at 0 $^\\circ$C (where the 40 kJ/mol rise is <<z0:.3f>> K) at any $E$ (finding 3). **Finding 4 is the "
     "model side of the main message:** the doubling root with $k_0 = 1$ and with $k_0 = 10^{12}$ agrees to "
     "below 1e-10 (here <<k0gap:.1e>>), so the prefactor drops out of the temperature sensitivity entirely. Figure 2.2's straight line "
     "through the doublings from 1000 to 2000 K doubles the rate over <<f22:.2f>> K starting from 376 K (printed 87); "
@@ -381,7 +382,7 @@ say("**Table 2.1.** The geometric-mean rule reproduces <<a:d>> of <<n:d>> cells 
     "<<e23h:.2f>> half-units.",
     a=B["R1_t21_n_within_1hu_codata_27315"], b=B["R1_t21_n_within_1hu_book_8314_273"],
     c=B["R1_t21_n_within_1hu_arith_mean"], n=B["R1_t21_n_cells"], ar=B["R1_t21_arith_2000C_40kJ"],
-    g=B["R1_t21_dT_2000C_40kJ"], d2=B["R1_t21_dT_2000C_160kJ"], h2=B["R1_t21_halfunits_2000C_160kJ"],
+    g=B["R1_t21_dT_2000C_40kJ"], z0=B["R1_t21_dT_0C_40kJ"], d2=B["R1_t21_dT_2000C_160kJ"], h2=B["R1_t21_halfunits_2000C_160kJ"],
     d1=B["R1_t21_dT_1000C_40kJ"], h1=B["R1_t21_halfunits_1000C_40kJ"], h1b=B["R1_t21_halfunits_1000C_40kJ_book"],
     ratio=B["R1_t21_ratio_2000C_over_0C"], k0gap=B["R1_k0_free_gap"], f22=B["R1_fig22_dT_from_376K"],
     e23=B["R1_ex23_E_J_mol_R8314"], e23h=B["R1_ex23_halfunits_vs_422000"])
@@ -435,7 +436,8 @@ say("**Fit.** $n$ = <<n:.4f>> (standard error <<se:.4f>>, 95 % interval [<<lo:.3
     nf=B["R2_c0free_n"], nfse=B["R2_c0free_se_n"], c0f=B["R2_c0free_C0"])
 
 # %% [markdown]
-# **First and second order, against the printed digits.** Levenspiel rejects orders 1 and 2 "by eye". Three
+# **First and second order, against the printed digits.** Levenspiel rejects first order because the plot "does not give a straight line, so first-order kinetics cannot
+# reasonably represent the data", and second order on the same ground (p. 61). Three
 # tests, each with its own meaning. A Wald distance of $n$ from the integer, in standard errors of the fit's residual
 # scatter and in standard errors if only the printed rounding scattered the data; a profile
 # $\Delta\chi^2 = (\mathrm{RSS}(n\ \mathrm{fixed}, k\ \mathrm{refit}) - \mathrm{RSS}(\hat n))/\sigma_r^2$ with
@@ -453,18 +455,23 @@ say("| order | Wald, residual SE | Wald, rounding SE | profile $\\sigma$ | box, 
     "The book's order 1.4 is excluded neither way (box <<bn:.3f>> mol/L); the box interval of $n$ with "
     "$C_{A0}$ exact is [<<lo:.3f>>, <<hi:.3f>>]. With $C_{A0}$ exact, orders 1 and 2 are excluded: the box test fails "
     "for both and $\\Delta\\chi^2$ is <<d1:.1f>> and <<d2:.1f>> against the threshold 9. Order 2 fails the "
-    "exact-$C_{A0}$ box by <<m2:.3f>> mol/L (order 1 by <<m1:.3f>>), and with $C_{A0}$ a reading the box value for order 2 is "
-    "<<f2:.7f>> mol/L at $C_{A0}$ = <<c2:.4f>> mol/L: the reading's own half-width 0.5 mol/L binds, a tie that the "
-    "digits cannot resolve (the verdict is printed as `tie`). Order 1 is not excluded when $C_{A0}$ is a reading "
-    "(box <<f1:.3f>> mol/L). **The printed integers exclude order 1 only if $C_{A0}$ = 10 is taken as exact.**",
+    "exact-$C_{A0}$ box by <<m2:.3f>> mol/L (order 1 by <<m1:.3f>>). With $C_{A0}$ a reading the fit is refit with its own "
+    "profile ($n$ fixed, $k$ and $C_{A0}$ refit): $\\Delta\\chi^2$ is <<e1:.3f>> for order 1 and <<e2:.3f>> for order 2, "
+    "and the box value for order 1 is <<f1:.3f>> mol/L, below the half-width: order 1 is not excluded. "
+    "With $C_{A0}$ a reading the box value for order 2 equals the half-width (<<f2:.7f>> mol/L at $C_{A0}$ = <<c2:.4f>> mol/L): "
+    "by the rule fixed before the run, order 2 is not excluded, with zero margin. Two routes give it: the active-set "
+    "(equioscillation) solution, <<f2:.7f>> mol/L, and the bounded search, <<fb:.9f>> mol/L, which differs by the search's "
+    "tolerance (relative gap <<gp:.1e>>, bound 1e-6). The box excess over the half-width is below 1e-9 mol/L in magnitude "
+    "(here <<ex:.1e>> mol/L). **The printed integers exclude order 1 only if $C_{A0}$ = 10 is taken as exact.**",
     w1=B["R2_n1_wald_se_units"], r1=B["R2_n1_wald_se_units_rounding"], p1=B["R2_n1_profile_sigma_rounding"],
-    b1=B["R2_n1_minimax_C0exact_mol_L"], f1=B["R2_n1_minimax_C0free_mol_L"], v1=B["excl_n1_C0exact"],
+    b1=B["R2_n1_minimax_C0exact_mol_L"], f1=B["R2_n1_minimax_C0free_activeset_mol_L"], v1=B["excl_n1_C0exact"],
     u1=B["excl_n1_C0reading"], w2=B["R2_n2_wald_se_units"], r2=B["R2_n2_wald_se_units_rounding"],
-    p2=B["R2_n2_profile_sigma_rounding"], b2=B["R2_n2_minimax_C0exact_mol_L"], f2=B["R2_n2_minimax_C0free_mol_L"],
+    p2=B["R2_n2_profile_sigma_rounding"], b2=B["R2_n2_minimax_C0exact_mol_L"], f2=B["R2_n2_minimax_C0free_activeset_mol_L"], fb=B["R2_n2_minimax_C0free_mol_L"],
+    gp=B["v1_box_c0free_n2_gap"], ex=B["R2_n2_C0free_box_excess_mol_L"], e1=B["R2_n1_profile_dchi2_reading"], e2=B["R2_n2_profile_dchi2_reading"],
     v2=B["excl_n2_C0exact"], u2=B["excl_n2_C0reading"], bn=B["R2_n14_minimax_C0exact_mol_L"],
     lo=B["R2_box_n_lo_C0exact"], hi=B["R2_box_n_hi_C0exact"], d1=B["R2_n1_profile_dchi2_rounding"],
     d2=B["R2_n2_profile_dchi2_rounding"], m2=B["R2_n2_minimax_C0exact_mol_L"] - 0.5, m1=B["R2_n1_minimax_C0exact_mol_L"] - 0.5,
-    c2=B["R2_n2_minimax_C0free_C0"])
+    c2=B["R2_n2_minimax_C0free_activeset_C0"])
 
 # %% [markdown]
 # **The prefactor is the poorly determined parameter.** $k$ is the rate at $C_A$ = 1 mol/L, outside the data's
@@ -477,7 +484,11 @@ say("In mol/L the correlation of $\\ln k$ with $n$ is <<rho:.4f>>; in SI ($C$ in
     "The concentration that decorrelates is $C_\\mathrm{ref}$ = <<cref:.2f>> mol/L, inside the data's range; there "
     "the rate $k_\\mathrm{ref} = k\\,C_\\mathrm{ref}^{\\,n-1}$ has standard error <<seref:.4f>> in $\\ln k_\\mathrm{ref}$, "
     "and the standard error of $\\ln k$ at 1 mol/L is <<ratio:.2f>> times larger (<<rsi_ratio:.1f>> times in SI units). "
+    "Over the 95 % interval of $n$ ($k$ refit at each end) the correlation runs from <<rlo:.4f>> to <<rhi:.4f>>, so the "
+    "prefactor stays undetermined at 1 mol/L wherever $n$ lies in the interval. A central-difference Jacobian at the "
+    "optimum of the nested one-dimensional roots gives <<rfd:.4f>> (relative gap <<rgap:.1e>>). "
     "The centred correlation is below 1e-10 (here <<cc:.1e>>), zero to round-off.",
+    rlo=B["R2_rho_n_ci_min"], rhi=B["R2_rho_n_ci_max"], rfd=B["R2_rho_fd"], rgap=B["v1_rho_fd_gap"],
     rho=B["R2_nls_rho_lnk_n_molL"], ksi=B["R2_nls_k_SI"], rsi=B["R2_nls_rho_lnk_n_SI"],
     cref=B["R2_nls_Cref_decorrelating_mol_L"], seref=B["R2_nls_se_lnkref"],
     ratio=B["R2_nls_se_ratio_lnk_over_lnkref"], rsi_ratio=B["R2_nls_se_ratio_SI"], cc=B["corr_centred_ex31"])
@@ -647,6 +658,9 @@ say("**Apparent activation energy.** $E_\\mathrm{app} = E + mRT$: <<eapp:.2f>> J
 V1_BOUNDS = {
     "v1_doubling_gap": (None, 1e-9, "tolerance", "brentq xtol 1e-14 on the doubling condition"),
     "v1_profile_gap_n": (None, 1e-9, "tolerance", "least squares at 1e-15 against nested brentq roots"),
+    "v1_rho_fd_gap": (None, 1e-9, "tolerance", "central difference step 1e-6, truncation plus round-off"),
+    "v1_box_c0free_n1_gap": (None, 1e-6, "tolerance", "bounded search xatol 1e-13 in ln k against the active-set solve"),
+    "v1_box_c0free_n2_gap": (None, 1e-6, "tolerance", "bounded search xatol 1e-13 in ln k against the active-set solve"),
     "v1_dop853_gap": (None, 1e-9, "tolerance", "DOP853 at rtol 1e-13"),
     "v1_lstsq_gap_arrhenius": (None, 1e-9, "tolerance", "QR/SVD against the centred sums"),
     "v1_box_matrix_gap": (None, 1e-9, "identity", None),
@@ -668,13 +682,16 @@ for k_ in V1:
 
 # %%
 say("The FV faces agree with the recursion to below 1e-10 (here <<g:.1e>>, relative); the observed orders of $C(300\\ \\mathrm{s})$ on "
-    "the three finest pairs lie in [<<o3a:.4f>>, <<o3b:.4f>>]; at $C(60\\ \\mathrm{s})$ the orders are <<o6l>> and still rise towards 1; "
+    "the three finest pairs lie in [<<o3a:.4f>>, <<o3b:.4f>>]; the orders of $C(60\\ \\mathrm{s})$ are <<o6l>> (all pairs), and <<nm:d>> of <<nt:d>> finest pairs at 60 s lie outside the window "
+    "[0.95, 1.05] fixed before the run for both outlet values, a recorded miss (the window is not moved); the orders still rise towards 1; "
+    "the finest of the three 60 s orders is <<o6f:.3f>> and the Richardson value of $C(60\\ \\mathrm{s})$ is <<g6:.1e>> of its "
+    "error estimate away; the 60-cell grid gives $C(300\\ \\mathrm{s})$ = <<c300:.5f>> and $C(60\\ \\mathrm{s})$ = <<c60:.5f>> mol/L; "
     "the Richardson value at 480 cells is <<ri:.1e>> (relative) from the closed form, <<gr:.1e>> of the error estimate "
     "away. The round-off companion (newton tolerance 1e-10, another column ordering and another starting guess at 480 cells) differs "
     "from the 1e-12 solve by below 1e-2 (here <<co:.1e>>) of the finest grid-to-grid difference, and the scale-free backward error of "
     "the finest solve is below 1e-8 (here <<be:.1e>>). The finest grid is <<e480:.1e>> from the closed form, the 240-cell grid "
     "<<e240:.1e>>.",
-    g=B["fv_vs_recursion_gap"], o3a=B["fv_order_t300_min"], o3b=B["fv_order_t300_max"], o6l=", ".join(f"{o:.3f}" for o in B["_orders_t60"]), ri=B["P_be_richardson_err_rel_n480"], gr=B["fv_gap_over_err_t300"],
+    g=B["fv_vs_recursion_gap"], o3a=B["fv_order_t300_min"], o3b=B["fv_order_t300_max"], o6l=", ".join(f"{o:.3f}" for o in B["_orders_t60"]), ri=B["P_be_richardson_err_rel_n480"], gr=B["fv_gap_over_err_t300"], o6f=B["fv_order_t60_finest"], g6=B["fv_gap_over_err_t60"], c300=B["P_be_C_t300_n60"], c60=B["P_be_C_t60_n60"], nm=B["fv_t60_pairs_outside_window"], nt=B["fv_t60_pairs_total"],
     co=B["fv_companion_over_finest"], be=B["fv_backward_error"], e480=B["P_be_err_rel_t300_n480"],
     e240=B["P_be_err_rel_t300_n240"])
 
@@ -740,6 +757,9 @@ CLAIMED = (
     + [f"R2_{t}_{q}" for t in ("n1", "n2") for q in ("wald_se_units", "wald_se_units_rounding",
                                                     "profile_sigma_rounding", "profile_dchi2_rounding",
                                                     "minimax_C0exact_mol_L", "minimax_C0free_mol_L")]
+    + ["R2_n1_minimax_C0free_activeset_mol_L", "R2_n2_minimax_C0free_activeset_mol_L",
+       "R2_n2_minimax_C0free_activeset_C0", "R2_n1_profile_dchi2_reading", "R2_n2_profile_dchi2_reading",
+       "R2_n2_C0free_box_excess_mol_L", "R2_rho_fd", "R2_rho_n_ci_min", "R2_rho_n_ci_max"]
     + ["R2_n2_minimax_C0free_C0", "excl_n1_C0exact", "excl_n1_C0reading", "excl_n2_C0exact", "excl_n2_C0reading"]
     # R3
     + ["R3_re91_box_E_K", "R3_re91_box_lnk0", "R3_re91_box_lnkm_Tm400", "R3_re91_halfunits_box_E",
@@ -757,13 +777,14 @@ CLAIMED = (
        "R4_re91_z95_halfwidth_B", "R4_re91_rho_B_E", "R4_re91_se_E_3par_K", "R4_Teff_400_500_K"]
     # V1 to V3
     + list(V1)
-    + ["fv_vs_recursion_gap", "fv_order_t300_min", "fv_order_t300_max", "fv_order_t60_finest",
+    + ["fv_vs_recursion_gap", "fv_order_t300_min", "fv_order_t300_max", "fv_order_t60_finest", "fv_t60_pairs_outside_window", "fv_t60_pairs_total",
        "fv_gap_over_err_t300", "fv_gap_over_err_t60", "fv_companion_over_finest", "fv_backward_error",
        "P_be_err_rel_t300_n240", "P_be_err_rel_t300_n480", "P_be_richardson_err_rel_n480",
        "P_be_C_t300_n60", "P_be_C_t60_n60", "P_befit_n_n60", "P_befit_n_n120", "P_befit_n_n240", "P_befit_order_n",
        "v3_gap_to_closed_form", "v3_n_shift_60_in_se", "v3_fv_vs_recursion_gap", "v3_sens_fd_gap"]
 )
 STRUCT = {
+    "fv_t60_pairs_total": "the three finest pairs of the ladder are the pairs the window is applied to",
     "R1_t21_n_cells": "the number of cells of Table 2.1 is fixed by the source",
     "R1_k0_free_gap": "the doubling rise from k(T2)/k(T1) = 2 does not contain k0: ln k(T2) - ln k(T1) is "
                       "free of ln k0 for any k0, so the two roots are one equation",
@@ -774,6 +795,7 @@ BOUNDS = {
     "R1_k0_free_gap": (None, 1e-10, "identity", None),
     **V1_BOUNDS,
     "corr_centred_max": (None, 1e-10, "identity", None),
+    "R2_n2_C0free_box_excess_mol_L": (-1e-9, 1e-9, "tolerance", "active-set solve at round-off: the box equals the half-width"),
     "fv_vs_recursion_gap": (None, 1e-10, "tolerance", "newton step tolerance 1e-12 on order-one concentrations"),
     "fv_order_t300_min": (0.95, 1.05, "theory", "backward Euler: first order"),
     "fv_order_t300_max": (0.95, 1.05, "theory", "backward Euler: first order"),
@@ -849,6 +871,7 @@ DEFECTS = [
     ("abscissa of the differential line in natural logs against log10 rates", replace(C0, diff_x_ln=True)),
     ("fractional-life slope read as n - 1", replace(C0, slope_sign=1.0)),
     ("printed precision read as the half-width 0.5 mol/L", replace(C0, sig_round=0.5)),
+    ("bounded search of the C_A0-reading box stopped at 1e-3 in ln k", replace(C0, box_xatol=1e-3)),
     ("C_A0 treated as exact in the reading case", replace(C0, free_fixed=True)),
     ("R&E design read as 9 temperatures", replace(C0, re_n=9)),
     ("Example 3.4 pressure order read as 1", replace(C0, ex34_order=1.0)),
@@ -911,7 +934,9 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (prefactor ov
     "**A baseline power-law + Arrhenius fit determines the slopes ($n$, $E$) and the rate at the centre of the data, "
     "not the prefactor at the conventional reference.** The correlation of a linear fit depends on the abscissae only "
     "(a printed-precision floor or a noise level scales the standard errors and leaves $\\rho$ unchanged), so the "
-    "result holds whatever the data. In the unit of Example 3.1 ($C$ in mol/L) the correlation is <<r1:.4f>>; in SI it is "
+    "centred correlation stays below 1e-10 (the largest of the four, here <<cmax:.0e>>), and the "
+    "result on the three Arrhenius designs holds whatever the rates; the nonlinear Example 3.1 fit's correlation depends on the "
+    "fitted $k$ and $n$. In the unit of Example 3.1 ($C$ in mol/L) the correlation is <<r1:.4f>>; in SI it is "
     "<<r1s:.5f>>. The order itself is determined to <<se:.3f>> (dof 4); the book's printed 1.4 and 1.43 lie inside the joint region, "
     "and orders 1 and 2 are excluded by the printed digits only if $C_{A0}$ = 10 mol/L is taken as exact.",
     r1=B["R2_nls_rho_lnk_n_molL"], q1=B["R2_nls_se_ratio_lnk_over_lnkref"], c1=B["corr_centred_ex31"], m1=B["msg_ex31"],
@@ -919,7 +944,7 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (prefactor ov
     q2=B["R3_re91_se_ratio_lnk0_over_lnkc"], c2=B["corr_centred_re91"], m2=B["msg_re91"],
     r3=B["R3_ants_rho_lnk0_E"], q3=B["R3_ants_se_ratio"], c3=B["corr_centred_ants"], m3=B["msg_ants"],
     r4=B["R3_melon_rho_lnk0_E"], q4=B["R3_melon_se_ratio"], c4=B["corr_centred_melon"], m4=B["msg_melon"],
-    se=B["R2_nls_se_n"])
+    se=B["R2_nls_se_n"], cmax=B["corr_centred_max"])
 
 # %% [markdown]
 # What the page does not claim: that the Example 3.1 numbers are measurements or that any fit agrees with

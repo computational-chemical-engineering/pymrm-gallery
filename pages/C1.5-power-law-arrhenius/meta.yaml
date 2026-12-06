@@ -42,7 +42,7 @@ reference_read_from:
       Section 9.2.6 with Figure 9.19 (pp. 530-533); the example data are synthetic by the authors' account.
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 10
+runtime_seconds: 13
 datasets:
   - levenspiel-1999-table2-1.csv
   - levenspiel-1999-ex3-1-batch.csv

@@ -11,13 +11,15 @@ uses) and T(K) = theta(C) + 273.15.
 Every reading the page could get wrong is a field of :class:`Cfg`, so that each row of the break table is the
 same study with one field changed.
 """
+import itertools
 import math
+import warnings
 from dataclasses import dataclass
 
 import numpy as np
 from scipy import stats
 from scipy.integrate import solve_ivp
-from scipy.optimize import brentq, least_squares, minimize_scalar
+from scipy.optimize import brentq, fsolve, least_squares, minimize_scalar
 
 R_GAS = 8.314462618
 R_BOOK = 8.314
@@ -46,6 +48,7 @@ class Cfg:
     box_marginal: bool = False      # 1.96 sigma instead of the box of the joint ellipse
     diff_log10_as_ln: bool = False  # intercept of the log10 line read as a natural log
     sig_round: float = SIG_ROUND    # printed-precision standard deviation of C, mol/L
+    box_xatol: float = 1e-13        # bounded search tolerance in ln k of the C_A0-reading box
     free_fixed: bool = False        # the C_A0 "reading" case treated as exact
     idx: str = "face"               # "face" or "coarse" (printed times read by the coarsest grid's index)
     fv_shift: int = 0               # outlet read this many faces upstream
@@ -207,16 +210,23 @@ def gauss_newton(f, j, p, it=200):
     return p
 
 
+def fd_jac(t, lk, n, c0=10.0, h=1e-6):
+    """Central-difference dC/d(ln k), dC/dn of E4: no line shared with ``jac_closed``."""
+    d = lambda a, b: c_closed(t, a, b, c0)
+    return np.column_stack([(d(lk + h, n) - d(lk - h, n)) / (2 * h), (d(lk, n + h) - d(lk, n - h)) / (2 * h)])
+
+
 def profile_fit(t, c, c0=10.0):
     """Second route of the NLS optimum: for each n solve dRSS/dlnk = 0 by brentq, then dRSS/dn = 0 along that
-    curve (by the envelope theorem the profile derivative is 2 sum r dC/dn)."""
+    curve (by the envelope theorem the profile derivative is 2 sum r dC/dn). The sensitivities are central
+    differences of E4, so the route shares no derivative with the analytic Jacobian of the fit."""
     def lk_of(n):
-        g = lambda lk: float(np.sum((c_closed(t, lk, n, c0) - c) * jac_closed(t, lk, n, c0)[:, 0]))
+        g = lambda lk: float(np.sum((c_closed(t, lk, n, c0) - c) * fd_jac(t, lk, n, c0)[:, 0]))
         return brentq(g, math.log(1e-4), math.log(0.1), xtol=1e-15, rtol=1e-15)
 
     def dn(n):
         lk = lk_of(n)
-        return float(np.sum((c_closed(t, lk, n, c0) - c) * jac_closed(t, lk, n, c0)[:, 1]))
+        return float(np.sum((c_closed(t, lk, n, c0) - c) * fd_jac(t, lk, n, c0)[:, 1]))
     n = brentq(dn, 1.2, 1.7, xtol=1e-15, rtol=1e-15)
     return np.array([lk_of(n), n])
 
@@ -235,7 +245,7 @@ def minimax_c0fixed(t, c, n, c0=10.0):
     return float(np.max(np.abs(c_closed(t, lk, n, c0) - c))), lk
 
 
-def minimax_c0free(t_all, c_all, n, c0=10.0):
+def minimax_c0free(t_all, c_all, n, c0=10.0, xatol=1e-13):
     """Same with C_A0 a rounded reading too (the t = 0 row is a reading): the inner equioscillation in C_A0,
     the outer bounded search in ln k."""
     def inner(lk):
@@ -244,8 +254,33 @@ def minimax_c0free(t_all, c_all, n, c0=10.0):
         return float(np.max(np.abs(c_closed(t_all, lk, n, x0) - c_all))), x0
     lk0 = minimax_c0fixed(t_all[1:], c_all[1:], n, c0)[1]
     s = minimize_scalar(lambda x: inner(x)[0], bounds=(lk0 - 0.5, lk0 + 0.5), method="bounded",
-                        options={"xatol": 1e-13})
+                        options={"xatol": xatol})
     return s.fun, inner(s.x)[1]
+
+
+def minimax_activeset(t_all, c_all, n, c0=10.0):
+    """Second route of the C_A0-reading box: with two parameters (ln k, C_A0) the minimax residual equioscillates on
+    three points. Every triple of readings and sign pattern is solved for (ln k, C_A0, h) with ``fsolve``; the
+    smallest h whose residuals all lie inside [-h, h] is the box value. Returns (h, C_A0, the active indices)."""
+    lk0 = minimax_c0fixed(t_all[1:], c_all[1:], n, c0)[1]
+    best = None
+    for sub in itertools.combinations(range(len(t_all)), 3):
+        for sg in itertools.product((1.0, -1.0), repeat=3):
+            for dl in (0.0,):
+                res = lambda q: c_closed(t_all, q[0], n, q[1]) - c_all
+                eq = lambda x: res(x[:2])[list(sub)] - np.array(sg) * x[2]
+                with np.errstate(all="ignore"), warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    sol = fsolve(eq, [lk0 + dl, c0, 0.4], xtol=1e-15)   # accepted by the equation residual below
+                    if not sol[2] > 0:
+                        continue
+                    rr = res(sol[:2])
+                if (np.all(np.isfinite(rr)) and np.max(np.abs(rr)) <= sol[2] * (1 + 1e-12)
+                        and np.max(np.abs(eq(sol))) < 1e-9 and (best is None or sol[2] < best[0])):
+                    best = (float(sol[2]), float(sol[1]), sub)
+    if best is None:
+        raise RuntimeError("no feasible active set for the C_A0-reading box")
+    return best
 
 
 def nls_stats(p, f, j, nobs, dof_n=False):
@@ -278,6 +313,11 @@ def r2(b, fl, dtab, cfg, M):
     p2 = profile_fit(t, c, c0_v1)                  # second route: nested 1-D roots
     M["v1_profile_gap_n"] = rel(nhat, p2[1])
     M["v1_profile_gap_k"] = rel(khat, math.exp(p2[0]))
+    # correlation of ln k with n from the second route's optimum and a central-difference Jacobian
+    S_fd = nls_stats(p2, lambda q: c_closed(t, q[0], q[1], c0_v1) - c,
+                     lambda q: fd_jac(t, q[0], q[1], c0_v1), nd)
+    M["v1_rho_fd_gap"] = abs(S_fd["rho"] - rho) / abs(rho)
+    M["R2_rho_fd"] = S_fd["rho"]
     M["R2_nls_n"], M["R2_nls_k_book_units"], M["R2_nls_rss"] = nhat, khat, rss
     M["R2_nls_s_mol_L"], M["R2_nls_dof"], M["R2_t975_dof4"] = math.sqrt(s2), dof, tq
     M["R2_nls_se_n"], M["R2_nls_se_lnk"] = se[1], se[0]
@@ -323,8 +363,16 @@ def r2(b, fl, dtab, cfg, M):
         if cfg.free_fixed:
             mf, c0f = minimax_c0fixed(t_all[1:], c_all[1:], nn, c0)[0], c0
         else:
-            mf, c0f = minimax_c0free(t_all, c_all, nn, c0)
+            mf, c0f = minimax_c0free(t_all, c_all, nn, c0, cfg.box_xatol)
         M[f"R2_{tag}_minimax_C0free_mol_L"], M[f"R2_{tag}_minimax_C0free_C0"] = mf, c0f
+        if cfg.free_fixed:
+            ha, ca = mf, c0f
+        else:
+            ha, ca, _ = minimax_activeset(t_all, c_all, nn, c0)
+        M[f"R2_{tag}_minimax_C0free_activeset_mol_L"] = ha
+        M[f"R2_{tag}_minimax_C0free_activeset_C0"] = ca
+        M[f"R2_{tag}_C0free_box_excess_mol_L"] = ha - 0.5
+        M[f"v1_box_c0free_{tag}_gap"] = abs(mf - ha) / ha
     M["R2_n14_minimax_C0exact_mol_L"] = minimax_c0fixed(t, c, 1.4, c0)[0]
     g = lambda nn: minimax_c0fixed(t, c, nn, c0)[0] - 0.5
     for key, lo, hi in (("lo", 1.0, nhat), ("hi", nhat, 2.0)):
@@ -344,6 +392,23 @@ def r2(b, fl, dtab, cfg, M):
     rssf = float(np.sum(ff(pf) ** 2))
     covf = rssf / (len(tf) - 3) * np.linalg.inv(jf(pf).T @ jf(pf))
     M["R2_c0free_n"], M["R2_c0free_C0"], M["R2_c0free_se_n"] = pf[1], pf[2], math.sqrt(covf[1, 1])
+    # the profile of the C_A0-reading case: n fixed, ln k and C_A0 refit, against its own free optimum
+    for nn, tag in ((1.0, "n1"), (2.0, "n2")):
+        if cfg.free_fixed:
+            M[f"R2_{tag}_profile_dchi2_reading"] = M[f"R2_{tag}_profile_dchi2_rounding"]
+            continue
+        fn = lambda q: c_closed(tf, q[0], nn, q[1]) - cf_
+        sn = least_squares(fn, [math.log(0.005 if nn < 1.5 else 0.002), c0], xtol=1e-15, ftol=1e-15, gtol=1e-15,
+                           method="lm")
+        M[f"R2_{tag}_profile_dchi2_reading"] = (float(np.sum(fn(sn.x) ** 2)) - rssf) / sig_r ** 2
+    # the correlation of ln k with n over the 95 % interval of n (k refit at each end)
+    rho_ends = []
+    for nn in (nhat - tq * se[1], nhat + tq * se[1]):
+        lkn = fit_k_only(t, c, nn, c0)[0]
+        jn = jac_closed(t, lkn, nn, c0)
+        cn = np.linalg.inv(jn.T @ jn)
+        rho_ends.append(cn[0, 1] / math.sqrt(cn[0, 0] * cn[1, 1]))
+    M["R2_rho_n_ci_min"], M["R2_rho_n_ci_max"] = min(rho_ends), max(rho_ends)
     # relative-error variant: least squares on ln C (same model E4)
     pl, fl_, jl_ = fit_power(t, c, c0, x0=(p[0], p[1]), log_objective=True)
     covl = float(np.sum(fl_(pl) ** 2)) / dof * np.linalg.inv(jl_(pl).T @ jl_(pl))
