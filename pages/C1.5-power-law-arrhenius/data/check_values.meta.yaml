@@ -1,0 +1,37 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions at one test condition"
+status: complete
+
+source:
+  authors: ["Levenspiel, O.", "Rawlings, J. B.", "Ekerdt, J. G."]
+  year: 2025
+  container: "Levenspiel, Chemical Reaction Engineering, Wiley, New York (3rd ed., 1999), ISBN 0-471-25424-X; Rawlings and Ekerdt, Chemical Reactor Analysis and Design Fundamentals, Nob Hill, Madison (2nd ed., 5th printing, 2025), ISBN 978-0-9759377-2-9"
+  doi: ""
+  access: >
+    The equations are those of the two books as listed in the build plan's equations file: Levenspiel Eqs 2, 34-36
+    (pp. 14, 27), Table 2.1, Figure 2.2, Example 2.3, Eqs 28-29 and 33b (pp. 46, 49), Examples 3.1, 3.2 and 3.4
+    and Problems 2.11 and 2.13; Rawlings and Ekerdt Eq 5.37 (p. 204), Example 9.1 with Eqs 9.9-9.13 and
+    Section 9.2.6. The values are not read from the books but computed from their equations and printed tables
+    by a second route; the half-unit rows compare those values with printed constants, and the rows named R1_ to R4_
+    are functions of the page's printed-table CSVs.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-11 or looser) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script c15_check_values.py (numpy and scipy, no pymrm, no page code; brentq roots, a nested one-dimensional least-squares route, lstsq against centred sums, matrix inverses against box formulas, central differences, DOP853 at rtol 1e-13), 2026-12-06"
+  date: 2026-12-06
+  estimated_error: "none beyond floating point for the closed-form rows; the minimax rows are checked against a 2001- or 4001-point scan (rtol 1e-9 with C_A0 exact, 1e-6 with it free)"
+
+conditions: >
+  Test condition P: Levenspiel Example 3.1's batch run with the printed law, -r_A = k C_A^n, n = 1.4,
+  k = 0.005 L^0.4 mol^-0.4 s^-1, C_A0 = 10 mol/L, 0 <= t <= 300 s (constant-volume batch = plug flow with
+  tau = t). Rows R1_ to R4_ are computed from the printed tables (Table 2.1, Example 3.1, Problems 2.11 and 2.13,
+  Rawlings and Ekerdt Example 9.1); rows P_ are the closed form, the backward-Euler ladder (upwind finite volumes,
+  15 x 2^k cells) and the fit through it. C in mol/L, t in s, E in J/mol, R = 8.314462618 J/(mol K) unless the
+  row says 8.314, T/K = theta/C + 273.15 unless the row says 273.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations file"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

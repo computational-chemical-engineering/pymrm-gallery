@@ -1,0 +1,40 @@
+dataset_id: rawlings-ekerdt-2025-printed
+title: "Printed scalars of Rawlings and Ekerdt (2025) Eq 5.37 and Section 9.2 used by the page"
+status: complete
+
+source:
+  authors: ["Rawlings, J. B.", "Ekerdt, J. G."]
+  year: 2025
+  title: "Chemical Reactor Analysis and Design Fundamentals"
+  container: "Nob Hill Publishing, Santa Barbara (2nd ed., paperback, fifth printing March 2025)"
+  doi: ""
+  access: >
+    Personal copy of the book (born-digital PDF) held outside the repository (~/papers/pymrm-gallery/),
+    lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "p. 204 (Eq 5.37), Example 9.1 (pp. 515-520), Section 9.2.6 (pp. 530-533)"
+  resolution: "PDF pages 238, 549-554, 564-567 (book page + 34) at 90-100 dpi renders; born-digital text layer checked against the renders"
+  operator: "Claude Opus 5.5 (assisted, planning stage)"
+  date: 2026-12-06
+  estimated_error: "none beyond the printed precision; entries kept as strings"
+
+conditions: >
+  Cross-check source (Levenspiel is the page's target). Example 9.1 data are synthetic: 'To generate
+  these data we assume the model is correct' (p. 516); E is scaled by the gas constant (K).
+
+columns:
+  - {name: item, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: unit, unit: "-", description: "printed unit"}
+  - {name: page, unit: "-", description: "book page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+  - {name: meaning, unit: "-", description: "what the entry is"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

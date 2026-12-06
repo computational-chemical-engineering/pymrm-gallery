@@ -1,0 +1,1400 @@
+{
+  "page": "C1.5",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "R1_t21_dT_0C_40kJ": {
+      "kind": "value",
+      "value": 10.749841588810348,
+      "rtol": 1e-06
+    },
+    "R1_t21_dT_2000C_160kJ": {
+      "kind": "value",
+      "value": 186.1212038788476,
+      "rtol": 1e-06
+    },
+    "R1_t21_ratio_2000C_over_0C": {
+      "kind": "value",
+      "value": 69.25542198596997,
+      "rtol": 1e-06
+    },
+    "R1_t21_n_within_1hu_codata_27315": {
+      "kind": "exact",
+      "value": 14,
+      "margin": 0.030368969219125574,
+      "min_margin": 0.005
+    },
+    "R1_t21_n_within_1hu_book_8314_273": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.058694868108602805,
+      "min_margin": 0.005
+    },
+    "R1_t21_n_within_1hu_arith_mean": {
+      "kind": "exact",
+      "value": 13,
+      "margin": 0.14294384533826587,
+      "min_margin": 0.005
+    },
+    "R1_t21_n_cells": {
+      "kind": "exact",
+      "value": 16,
+      "structural": true,
+      "note": "the number of cells of Table 2.1 is fixed by the source"
+    },
+    "R1_t21_halfunits_2000C_160kJ": {
+      "kind": "value",
+      "value": 2.2424077576952186,
+      "rtol": 1e-06
+    },
+    "R1_t21_halfunits_1000C_40kJ": {
+      "kind": "value",
+      "value": 1.077341027312798,
+      "rtol": 1e-06
+    },
+    "R1_t21_arith_2000C_40kJ": {
+      "kind": "value",
+      "value": 725.5245718384269,
+      "rtol": 1e-06
+    },
+    "R1_fig22_dT_from_376K": {
+      "kind": "value",
+      "value": 87.05418719211826,
+      "rtol": 1e-06
+    },
+    "R1_ex23_E_J_mol_R8314": {
+      "kind": "value",
+      "value": 421885.03951815714,
+      "rtol": 1e-06
+    },
+    "R1_ex23_halfunits_vs_422000": {
+      "kind": "value",
+      "value": 0.22992096368572676,
+      "rtol": 1e-06
+    },
+    "R1_k0_free_gap": {
+      "kind": "bound",
+      "value": 2.3314683517128287e-15,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "the doubling rise from k(T2)/k(T1) = 2 does not contain k0: ln k(T2) - ln k(T1) is free of ln k0 for any k0, so the two roots are one equation"
+    },
+    "R2_nls_n": {
+      "kind": "value",
+      "value": 1.4555876309417288,
+      "rtol": 1e-06
+    },
+    "R2_nls_k_book_units": {
+      "kind": "value",
+      "value": 0.0047101993305835085,
+      "rtol": 1e-06
+    },
+    "R2_nls_s_mol_L": {
+      "kind": "value",
+      "value": 0.15331048915549264,
+      "rtol": 1e-06
+    },
+    "R2_nls_se_n": {
+      "kind": "value",
+      "value": 0.08066340064937903,
+      "rtol": 1e-06
+    },
+    "R2_nls_ci95_n_lo": {
+      "kind": "value",
+      "value": 1.231630127040152,
+      "rtol": 1e-06
+    },
+    "R2_nls_ci95_n_hi": {
+      "kind": "value",
+      "value": 1.6795451348433057,
+      "rtol": 1e-06
+    },
+    "R2_nls_dof": {
+      "kind": "exact",
+      "value": 4
+    },
+    "R2_sigma_round_mol_L": {
+      "kind": "value",
+      "value": 0.2886751345948129,
+      "rtol": 1e-06
+    },
+    "R2_nls_rho_lnk_n_molL": {
+      "kind": "value",
+      "value": -0.9837423860277078,
+      "rtol": 1e-06
+    },
+    "R2_nls_rho_lnk_n_SI": {
+      "kind": "value",
+      "value": -0.9993016593660997,
+      "rtol": 1e-08
+    },
+    "R2_nls_Cref_decorrelating_mol_L": {
+      "kind": "value",
+      "value": 5.926011114600025,
+      "rtol": 1e-06
+    },
+    "R2_nls_se_ratio_lnk_over_lnkref": {
+      "kind": "value",
+      "value": 5.568381217977813,
+      "rtol": 1e-06
+    },
+    "R2_nls_se_ratio_SI": {
+      "kind": "value",
+      "value": 26.762530816473035,
+      "rtol": 1e-06
+    },
+    "R2_n14_minimax_C0exact_mol_L": {
+      "kind": "value",
+      "value": 0.20907513020311796,
+      "rtol": 1e-06
+    },
+    "R2_box_n_lo_C0exact": {
+      "kind": "value",
+      "value": 1.0579609124113845,
+      "rtol": 1e-06
+    },
+    "R2_box_n_hi_C0exact": {
+      "kind": "value",
+      "value": 1.8826480719109717,
+      "rtol": 1e-06
+    },
+    "R2_book_n14_k0005_Q": {
+      "kind": "value",
+      "value": 1.3567235235010824,
+      "rtol": 1e-06
+    },
+    "R2_book_n143_k0005_Q": {
+      "kind": "value",
+      "value": 0.19671986940126984,
+      "rtol": 1e-06
+    },
+    "R2_F95_2_4": {
+      "kind": "value",
+      "value": 6.944271909999155,
+      "rtol": 1e-06
+    },
+    "R2_c0free_n": {
+      "kind": "value",
+      "value": 1.4699806034784397,
+      "rtol": 1e-06
+    },
+    "R2_c0free_se_n": {
+      "kind": "value",
+      "value": 0.0850965794511173,
+      "rtol": 1e-05
+    },
+    "R2_nlslog_n": {
+      "kind": "value",
+      "value": 1.4481223708735298,
+      "rtol": 1e-06
+    },
+    "R2_nlslog_se_n": {
+      "kind": "value",
+      "value": 0.03138989906225295,
+      "rtol": 1e-05
+    },
+    "R2_loo_rms_free_mol_L": {
+      "kind": "value",
+      "value": 0.17777393829662327,
+      "rtol": 1e-06
+    },
+    "R2_loo_rms_n1_mol_L": {
+      "kind": "value",
+      "value": 0.4968223640930829,
+      "rtol": 1e-06
+    },
+    "R2_loo_rms_n2_mol_L": {
+      "kind": "value",
+      "value": 0.4536521953485924,
+      "rtol": 1e-06
+    },
+    "R2_fraclife_n_from_printed_logs": {
+      "kind": "value",
+      "value": 1.3891891891891892,
+      "rtol": 1e-06
+    },
+    "R2_fraclife_k_from_eq_i": {
+      "kind": "value",
+      "value": 0.005022717715481737,
+      "rtol": 1e-06
+    },
+    "R2_fraclife_k_halfunits_vs_0005": {
+      "kind": "value",
+      "value": 0.04543543096347316,
+      "rtol": 1e-06
+    },
+    "R2_diff_lsq_n_printed_cols": {
+      "kind": "value",
+      "value": 1.3753729018495937,
+      "rtol": 1e-06
+    },
+    "R2_diff_lsq_n_expressions": {
+      "kind": "value",
+      "value": 1.3468836457327633,
+      "rtol": 1e-06
+    },
+    "R2_diff_n_halfunits_vs_143": {
+      "kind": "value",
+      "value": 10.925419630081246,
+      "rtol": 1e-06
+    },
+    "R2_n1_wald_se_units": {
+      "kind": "value",
+      "value": 5.648009224431775,
+      "rtol": 1e-06
+    },
+    "R2_n1_wald_se_units_rounding": {
+      "kind": "value",
+      "value": 2.999562321734963,
+      "rtol": 1e-06
+    },
+    "R2_n1_profile_sigma_rounding": {
+      "kind": "value",
+      "value": 3.360927065579465,
+      "rtol": 1e-06
+    },
+    "R2_n1_profile_dchi2_rounding": {
+      "kind": "value",
+      "value": 11.295830740144595,
+      "rtol": 1e-06
+    },
+    "R2_n1_minimax_C0exact_mol_L": {
+      "kind": "value",
+      "value": 0.5711467230676499,
+      "rtol": 1e-06
+    },
+    "R2_n1_minimax_C0free_mol_L": {
+      "kind": "value",
+      "value": 0.474067289030204,
+      "rtol": 1e-05
+    },
+    "R2_n2_wald_se_units": {
+      "kind": "value",
+      "value": 6.749186925860932,
+      "rtol": 1e-06
+    },
+    "R2_n2_wald_se_units_rounding": {
+      "kind": "value",
+      "value": 3.5843792034874746,
+      "rtol": 1e-06
+    },
+    "R2_n2_profile_sigma_rounding": {
+      "kind": "value",
+      "value": 3.2141292608171836,
+      "rtol": 1e-06
+    },
+    "R2_n2_profile_dchi2_rounding": {
+      "kind": "value",
+      "value": 10.330626905241214,
+      "rtol": 1e-06
+    },
+    "R2_n2_minimax_C0exact_mol_L": {
+      "kind": "value",
+      "value": 0.5969526648792041,
+      "rtol": 1e-06
+    },
+    "R2_n2_minimax_C0free_mol_L": {
+      "kind": "value",
+      "value": 0.5000000481306044,
+      "rtol": 1e-05
+    },
+    "R2_n2_minimax_C0free_C0": {
+      "kind": "value",
+      "value": 10.49999973046863,
+      "rtol": 1e-05
+    },
+    "excl_n1_C0exact": {
+      "kind": "exact",
+      "value": "excluded",
+      "margin": 0.14229344613529982,
+      "min_margin": 0.005
+    },
+    "excl_n1_C0reading": {
+      "kind": "exact",
+      "value": "not excluded",
+      "margin": 0.05186542193959198,
+      "min_margin": 0.005
+    },
+    "excl_n2_C0exact": {
+      "kind": "exact",
+      "value": "excluded",
+      "margin": 0.14784743391569044,
+      "min_margin": 0.005
+    },
+    "excl_n2_C0reading": {
+      "kind": "exact",
+      "value": "tie",
+      "margin": 0.9518693956090942,
+      "min_margin": 0.005
+    },
+    "R3_re91_box_E_K": {
+      "kind": "value",
+      "value": 57.958867866366646,
+      "rtol": 1e-06
+    },
+    "R3_re91_box_lnk0": {
+      "kind": "value",
+      "value": 0.15076321702631976,
+      "rtol": 1e-06
+    },
+    "R3_re91_box_lnkm_Tm400": {
+      "kind": "value",
+      "value": 0.0247808463309537,
+      "rtol": 1e-06
+    },
+    "R3_re91_halfunits_box_E": {
+      "kind": "value",
+      "value": 0.40822642672667087,
+      "rtol": 1e-06
+    },
+    "R3_re91_halfunits_box_lnk0": {
+      "kind": "value",
+      "value": 0.15264340526395248,
+      "rtol": 1e-06
+    },
+    "R3_re91_halfunits_box_lnkm": {
+      "kind": "value",
+      "value": 0.4383073380926014,
+      "rtol": 1e-06
+    },
+    "R3_re91_halfunits_z95_E": {
+      "kind": "value",
+      "value": 2.7182154478616125,
+      "rtol": 1e-06
+    },
+    "R3_re91_halfunits_z95_lnk0": {
+      "kind": "value",
+      "value": 5.85612434576864,
+      "rtol": 1e-06
+    },
+    "R3_re91_halfunits_z95_lnkm": {
+      "kind": "value",
+      "value": 10.31487757940909,
+      "rtol": 1e-06
+    },
+    "R3_re91_rho_lnk0_E": {
+      "kind": "value",
+      "value": 0.9867320783632543,
+      "rtol": 1e-06
+    },
+    "R3_re91_rho_lnkm400_E": {
+      "kind": "value",
+      "value": 0.15599680332005264,
+      "rtol": 1e-06
+    },
+    "R3_re91_Tc_mean_invT_K": {
+      "kind": "value",
+      "value": 389.6056537031091,
+      "rtol": 1e-06
+    },
+    "R3_re91_se_ratio_lnk0_over_lnkc": {
+      "kind": "value",
+      "value": 6.1592651305521855,
+      "rtol": 1e-06
+    },
+    "R3_fig919_box_E_next375K": {
+      "kind": "value",
+      "value": 82.09992457667957,
+      "rtol": 1e-06
+    },
+    "R3_fig919_box_E_next300K": {
+      "kind": "value",
+      "value": 71.10062033219089,
+      "rtol": 1e-06
+    },
+    "R3_fig919_halfunits_72_vs_box": {
+      "kind": "value",
+      "value": 1.7987593356182288,
+      "rtol": 1e-06
+    },
+    "R3_ants_E_J_mol": {
+      "kind": "value",
+      "value": 45046.763507567564,
+      "rtol": 1e-06
+    },
+    "R3_ants_se_E_J_mol": {
+      "kind": "value",
+      "value": 4576.624912559565,
+      "rtol": 1e-06
+    },
+    "R3_ants_t_slope": {
+      "kind": "value",
+      "value": 9.842791220216975,
+      "rtol": 1e-06
+    },
+    "R3_ants_p_two_sided": {
+      "kind": "value",
+      "value": 0.00222950716284973,
+      "rtol": 1e-06
+    },
+    "R3_ants_rho_lnk0_E": {
+      "kind": "value",
+      "value": 0.9998286478943021,
+      "rtol": 1e-06
+    },
+    "R3_ants_se_ratio": {
+      "kind": "value",
+      "value": 54.020535429566344,
+      "rtol": 1e-06
+    },
+    "R3_ants_s_over_round": {
+      "kind": "value",
+      "value": 4.086771660478987,
+      "rtol": 1e-06
+    },
+    "R3_ants_Tc_K": {
+      "kind": "value",
+      "value": 293.6495519436107,
+      "rtol": 1e-06
+    },
+    "R3_ants_ci95_E_lo_J_mol": {
+      "kind": "value",
+      "value": 30481.900463923004,
+      "rtol": 1e-06
+    },
+    "R3_ants_ci95_E_hi_J_mol": {
+      "kind": "value",
+      "value": 59611.626551212124,
+      "rtol": 1e-06
+    },
+    "R3_melon_E_J_mol": {
+      "kind": "value",
+      "value": 28208.99874543938,
+      "rtol": 1e-06
+    },
+    "R3_melon_se_E_J_mol": {
+      "kind": "value",
+      "value": 3387.922840439389,
+      "rtol": 1e-06
+    },
+    "R3_melon_t_slope": {
+      "kind": "value",
+      "value": 8.326340378454686,
+      "rtol": 1e-06
+    },
+    "R3_melon_p_two_sided": {
+      "kind": "value",
+      "value": 0.0011368026151107099,
+      "rtol": 1e-06
+    },
+    "R3_melon_rho_lnk0_E": {
+      "kind": "value",
+      "value": 0.9999840688360468,
+      "rtol": 1e-06
+    },
+    "R3_melon_se_ratio": {
+      "kind": "value",
+      "value": 177.15890133799874,
+      "rtol": 1e-06
+    },
+    "R3_melon_s_over_round": {
+      "kind": "value",
+      "value": 5.476116512993521,
+      "rtol": 1e-06
+    },
+    "R3_melon_Tc_K": {
+      "kind": "value",
+      "value": 296.4405266252783,
+      "rtol": 1e-06
+    },
+    "R3_melon_ci95_E_lo_J_mol": {
+      "kind": "value",
+      "value": 18802.616958313636,
+      "rtol": 1e-06
+    },
+    "R3_melon_ci95_E_hi_J_mol": {
+      "kind": "value",
+      "value": 37615.38053256513,
+      "rtol": 1e-06
+    },
+    "temp_ants": {
+      "kind": "exact",
+      "value": "decided",
+      "margin": 0.17425660635195184,
+      "min_margin": 0.005
+    },
+    "temp_melon": {
+      "kind": "exact",
+      "value": "decided",
+      "margin": 0.5789619944034408,
+      "min_margin": 0.005
+    },
+    "msg_ex31": {
+      "kind": "exact",
+      "value": "decided",
+      "margin": 0.03374238602770785,
+      "min_margin": 0.005
+    },
+    "msg_re91": {
+      "kind": "exact",
+      "value": "decided",
+      "margin": 0.03673207836325432,
+      "min_margin": 0.005
+    },
+    "msg_ants": {
+      "kind": "exact",
+      "value": "decided",
+      "margin": 0.04982864789430219,
+      "min_margin": 0.005
+    },
+    "msg_melon": {
+      "kind": "exact",
+      "value": "decided",
+      "margin": 0.04998406883604689,
+      "min_margin": 0.005
+    },
+    "corr_centred_max": {
+      "kind": "bound",
+      "value": 5.502677427613551e-15,
+      "max": 1e-10,
+      "basis": "identity"
+    },
+    "R4_Eapp_m1_100kJ_400K": {
+      "kind": "value",
+      "value": 103325.7850472,
+      "rtol": 1e-06
+    },
+    "R4_ex34_E_unrounded_R8314": {
+      "kind": "value",
+      "value": 7420.86194250536,
+      "rtol": 1e-06
+    },
+    "R4_ex34_E_from_printed_k_R8314": {
+      "kind": "value",
+      "value": 7394.235835935317,
+      "rtol": 1e-06
+    },
+    "R4_ex34_halfunits_7394_vs_printed_k": {
+      "kind": "value",
+      "value": 0.47167187063314486,
+      "rtol": 1e-06
+    },
+    "R4_t21_m1_cells_moved_beyond_1hu": {
+      "kind": "exact",
+      "value": 13,
+      "margin": 0.10328380484402189,
+      "min_margin": 0.005
+    },
+    "R4_re91_se_B": {
+      "kind": "value",
+      "value": 0.8552150244526949,
+      "rtol": 1e-06
+    },
+    "R4_re91_z95_halfwidth_B": {
+      "kind": "value",
+      "value": 1.6761906469648238,
+      "rtol": 1e-06
+    },
+    "R4_re91_rho_B_E": {
+      "kind": "value",
+      "value": -0.9974068948072227,
+      "rtol": 1e-06
+    },
+    "R4_re91_se_E_3par_K": {
+      "kind": "value",
+      "value": 329.0107263293718,
+      "rtol": 1e-06
+    },
+    "R4_Teff_400_500_K": {
+      "kind": "bound",
+      "value": 446.2871026284195,
+      "min": 446.2871021821324,
+      "max": 446.28710307470664,
+      "basis": "identity",
+      "structural": true,
+      "note": "T1 T2 ln(T2/T1)/(T2 - T1) at the printed 400 and 500 K of Example 3.4: no other quantity of the study enters it"
+    },
+    "v1_doubling_gap": {
+      "kind": "bound",
+      "value": 2.9753977059954195e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "brentq xtol 1e-14 on the doubling condition"
+    },
+    "v1_profile_gap_n": {
+      "kind": "bound",
+      "value": 7.771561172376096e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "least squares at 1e-15 against nested brentq roots"
+    },
+    "v1_dop853_gap": {
+      "kind": "bound",
+      "value": 2.353672812205332e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "DOP853 at rtol 1e-13"
+    },
+    "v1_lstsq_gap_arrhenius": {
+      "kind": "bound",
+      "value": 2.2878262888405215e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "QR/SVD against the centred sums"
+    },
+    "v1_box_matrix_gap": {
+      "kind": "bound",
+      "value": 5.995204332975845e-15,
+      "max": 1e-09,
+      "basis": "identity"
+    },
+    "v1_fd_gap_Eapp": {
+      "kind": "bound",
+      "value": 5.870925967599305e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "central difference step 1e-9 in 1/T, truncation plus round-off"
+    },
+    "v1_seB_gap": {
+      "kind": "bound",
+      "value": 5.712796902201944e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "residual route against the matrix inverse, condition number of the design"
+    },
+    "fv_vs_recursion_gap": {
+      "kind": "bound",
+      "value": 2.6645352591003757e-15,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "newton step tolerance 1e-12 on order-one concentrations"
+    },
+    "fv_order_t300_min": {
+      "kind": "bound",
+      "value": 0.9961629503888231,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "backward Euler: first order"
+    },
+    "fv_order_t300_max": {
+      "kind": "bound",
+      "value": 0.9990922113826264,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "backward Euler: first order"
+    },
+    "fv_order_t60_finest": {
+      "kind": "bound",
+      "value": 0.9815105934161392,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "backward Euler: first order; at 60 s the three finest orders still rise"
+    },
+    "fv_gap_over_err_t300": {
+      "kind": "bound",
+      "value": 0.0008427684325165845,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "Richardson value within ten error estimates of the closed form"
+    },
+    "fv_gap_over_err_t60": {
+      "kind": "bound",
+      "value": 0.01702146486604283,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "Richardson value within ten error estimates of the closed form"
+    },
+    "fv_companion_over_finest": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off 100 times below the finest grid-to-grid difference"
+    },
+    "fv_backward_error": {
+      "kind": "bound",
+      "value": 1.3879340757656027e-16,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "residual_check on the finest solve"
+    },
+    "P_be_err_rel_t300_n240": {
+      "kind": "value",
+      "value": 0.01006797497096308,
+      "rtol": 1e-05
+    },
+    "P_be_err_rel_t300_n480": {
+      "kind": "value",
+      "value": 0.005035033887006731,
+      "rtol": 1e-05
+    },
+    "P_be_richardson_err_rel_n480": {
+      "kind": "value",
+      "value": 2.092803050413039e-06,
+      "rtol": 0.0001
+    },
+    "P_be_C_t300_n60": {
+      "kind": "value",
+      "value": 1.0451596394004008,
+      "rtol": 1e-06
+    },
+    "P_be_C_t60_n60": {
+      "kind": "value",
+      "value": 5.286782289849166,
+      "rtol": 1e-06
+    },
+    "P_befit_n_n60": {
+      "kind": "value",
+      "value": 1.4716719444076085,
+      "rtol": 1e-06
+    },
+    "P_befit_n_n120": {
+      "kind": "value",
+      "value": 1.4635748993246653,
+      "rtol": 1e-06
+    },
+    "P_befit_n_n240": {
+      "kind": "value",
+      "value": 1.4595675867120095,
+      "rtol": 1e-06
+    },
+    "P_befit_order_n": {
+      "kind": "bound",
+      "value": 1.0147604506335421,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "backward Euler: first order in the fitted order"
+    },
+    "v3_gap_to_closed_form": {
+      "kind": "value",
+      "value": 2.7356842375203527e-05,
+      "rtol": 1e-06
+    },
+    "v3_n_shift_60_in_se": {
+      "kind": "value",
+      "value": 0.1994003889793048,
+      "rtol": 1e-06
+    },
+    "v3_fv_vs_recursion_gap": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "newton step tolerance 1e-12"
+    },
+    "v3_sens_fd_gap": {
+      "kind": "bound",
+      "value": 4.730485342646243e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "central difference with step 1e-6, relative to the largest sensitivity"
+    }
+  },
+  "quoted": {
+    "R2_nls_n": [
+      "1.456"
+    ],
+    "R2_nls_se_n": [
+      "0.081"
+    ],
+    "R2_nls_dof": [
+      "4"
+    ],
+    "R2_nls_rho_lnk_n_molL": [
+      "-0.9837"
+    ],
+    "R2_nls_rho_lnk_n_SI": [
+      "-0.99930"
+    ],
+    "R2_nls_se_ratio_lnk_over_lnkref": [
+      "5.57"
+    ],
+    "R2_nls_se_ratio_SI": [
+      "26.8"
+    ],
+    "R3_re91_rho_lnk0_E": [
+      "0.9867"
+    ],
+    "R3_re91_se_ratio_lnk0_over_lnkc": [
+      "6.16"
+    ],
+    "R3_ants_rho_lnk0_E": [
+      "0.99983"
+    ],
+    "R3_ants_se_ratio": [
+      "54"
+    ],
+    "R3_melon_rho_lnk0_E": [
+      "0.999984"
+    ],
+    "R3_melon_se_ratio": [
+      "177"
+    ],
+    "R2_n1_minimax_C0exact_mol_L": [
+      "0.571"
+    ],
+    "R2_n1_minimax_C0free_mol_L": [
+      "0.474"
+    ],
+    "R1_t21_n_within_1hu_codata_27315": [
+      "14"
+    ],
+    "R1_t21_n_within_1hu_book_8314_273": [
+      "15"
+    ],
+    "R1_t21_n_cells": [
+      "16"
+    ],
+    "R1_t21_halfunits_2000C_160kJ": [
+      "2.24"
+    ],
+    "R3_re91_halfunits_box_E": [
+      "0.41"
+    ],
+    "fv_order_t300_min": [
+      "0.996"
+    ],
+    "v3_n_shift_60_in_se": [
+      "0.20"
+    ],
+    "R2_loo_rms_free_mol_L": [
+      "0.178"
+    ]
+  },
+  "breaks": {
+    "R1_t21_dT_0C_40kJ": [
+      "Celsius offset 273 instead of 273.15 in Table 2.1 and Example 2.3",
+      "arithmetic-mean rule for the Table 2.1 cells",
+      "doubling read as tripling",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R1_t21_dT_2000C_160kJ": [
+      "Celsius offset 273 instead of 273.15 in Table 2.1 and Example 2.3",
+      "arithmetic-mean rule for the Table 2.1 cells",
+      "doubling read as tripling",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R1_t21_ratio_2000C_over_0C": [
+      "Celsius offset 273 instead of 273.15 in Table 2.1 and Example 2.3"
+    ],
+    "R1_t21_n_within_1hu_codata_27315": [
+      "Celsius offset 273 instead of 273.15 in Table 2.1 and Example 2.3",
+      "arithmetic-mean rule for the Table 2.1 cells",
+      "half-unit counted as a whole unit of the last digit",
+      "doubling read as tripling",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R1_t21_n_within_1hu_book_8314_273": [
+      "arithmetic-mean rule for the Table 2.1 cells",
+      "doubling read as tripling",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R1_t21_n_within_1hu_arith_mean": [
+      "half-unit counted as a whole unit of the last digit",
+      "doubling read as tripling",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R1_t21_halfunits_2000C_160kJ": [
+      "Celsius offset 273 instead of 273.15 in Table 2.1 and Example 2.3",
+      "arithmetic-mean rule for the Table 2.1 cells",
+      "half-unit counted as a whole unit of the last digit",
+      "doubling read as tripling",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R1_t21_halfunits_1000C_40kJ": [
+      "Celsius offset 273 instead of 273.15 in Table 2.1 and Example 2.3",
+      "arithmetic-mean rule for the Table 2.1 cells",
+      "half-unit counted as a whole unit of the last digit",
+      "doubling read as tripling",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R1_t21_arith_2000C_40kJ": [
+      "Celsius offset 273 instead of 273.15 in Table 2.1 and Example 2.3",
+      "doubling read as tripling",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R1_fig22_dT_from_376K": [
+      "Figure 2.2: start read as the right-hand label 463 K"
+    ],
+    "R1_ex23_E_J_mol_R8314": [
+      "Example 2.3: t1 = 30 min read as 30 s",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R1_ex23_halfunits_vs_422000": [
+      "Example 2.3: t1 = 30 min read as 30 s",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R2_nls_n": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_nls_k_book_units": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_nls_s_mol_L": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R2_nls_se_n": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R2_nls_ci95_n_lo": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R2_nls_ci95_n_hi": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R2_nls_dof": [
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)"
+    ],
+    "R2_sigma_round_mol_L": [
+      "printed precision read as the half-width 0.5 mol/L"
+    ],
+    "R2_nls_rho_lnk_n_molL": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_nls_rho_lnk_n_SI": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_nls_Cref_decorrelating_mol_L": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_nls_se_ratio_lnk_over_lnkref": [
+      "C_A0 read as 9.95 mol/L",
+      "centred at the mean abscissa (T, or C) instead of the decorrelating one"
+    ],
+    "R2_nls_se_ratio_SI": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_n14_minimax_C0exact_mol_L": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_box_n_lo_C0exact": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_box_n_hi_C0exact": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_book_n14_k0005_Q": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R2_book_n143_k0005_Q": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R2_F95_2_4": [
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)"
+    ],
+    "R2_c0free_n": [
+      "t = 0 reading dropped from the C_A0-free fit (6 points, 3 parameters)"
+    ],
+    "R2_c0free_se_n": [
+      "t = 0 reading dropped from the C_A0-free fit (6 points, 3 parameters)"
+    ],
+    "R2_nlslog_n": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_nlslog_se_n": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)"
+    ],
+    "R2_loo_rms_free_mol_L": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_loo_rms_n1_mol_L": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_loo_rms_n2_mol_L": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_fraclife_n_from_printed_logs": [
+      "fractional-life slope read as n - 1"
+    ],
+    "R2_fraclife_k_from_eq_i": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_fraclife_k_halfunits_vs_0005": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_diff_lsq_n_printed_cols": [
+      "abscissa of the differential line in natural logs against log10 rates"
+    ],
+    "R2_diff_lsq_n_expressions": [
+      "abscissa of the differential line in natural logs against log10 rates"
+    ],
+    "R2_diff_n_halfunits_vs_143": [
+      "abscissa of the differential line in natural logs against log10 rates"
+    ],
+    "R2_n1_wald_se_units": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R2_n1_wald_se_units_rounding": [
+      "C_A0 read as 9.95 mol/L",
+      "printed precision read as the half-width 0.5 mol/L"
+    ],
+    "R2_n1_profile_sigma_rounding": [
+      "C_A0 read as 9.95 mol/L",
+      "printed precision read as the half-width 0.5 mol/L"
+    ],
+    "R2_n1_profile_dchi2_rounding": [
+      "C_A0 read as 9.95 mol/L",
+      "printed precision read as the half-width 0.5 mol/L"
+    ],
+    "R2_n1_minimax_C0exact_mol_L": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_n1_minimax_C0free_mol_L": [
+      "C_A0 treated as exact in the reading case"
+    ],
+    "R2_n2_wald_se_units": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R2_n2_wald_se_units_rounding": [
+      "C_A0 read as 9.95 mol/L",
+      "printed precision read as the half-width 0.5 mol/L"
+    ],
+    "R2_n2_profile_sigma_rounding": [
+      "C_A0 read as 9.95 mol/L",
+      "printed precision read as the half-width 0.5 mol/L"
+    ],
+    "R2_n2_profile_dchi2_rounding": [
+      "C_A0 read as 9.95 mol/L",
+      "printed precision read as the half-width 0.5 mol/L"
+    ],
+    "R2_n2_minimax_C0exact_mol_L": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "R2_n2_minimax_C0free_mol_L": [
+      "C_A0 treated as exact in the reading case"
+    ],
+    "R2_n2_minimax_C0free_C0": [
+      "C_A0 treated as exact in the reading case"
+    ],
+    "excl_n1_C0exact": [
+      "printed precision read as the half-width 0.5 mol/L"
+    ],
+    "excl_n1_C0reading": [
+      "C_A0 treated as exact in the reading case"
+    ],
+    "excl_n2_C0exact": [
+      "printed precision read as the half-width 0.5 mol/L"
+    ],
+    "excl_n2_C0reading": [
+      "C_A0 treated as exact in the reading case"
+    ],
+    "R3_re91_box_E_K": [
+      "marginal 1.96 sigma for the box instead of the joint ellipse",
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_box_lnk0": [
+      "marginal 1.96 sigma for the box instead of the joint ellipse",
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_box_lnkm_Tm400": [
+      "marginal 1.96 sigma for the box instead of the joint ellipse",
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_halfunits_box_E": [
+      "marginal 1.96 sigma for the box instead of the joint ellipse",
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_halfunits_box_lnk0": [
+      "marginal 1.96 sigma for the box instead of the joint ellipse",
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_halfunits_box_lnkm": [
+      "marginal 1.96 sigma for the box instead of the joint ellipse",
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_halfunits_z95_E": [
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_halfunits_z95_lnk0": [
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_halfunits_z95_lnkm": [
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_rho_lnk0_E": [
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_rho_lnkm400_E": [
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_Tc_mean_invT_K": [
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_re91_se_ratio_lnk0_over_lnkc": [
+      "R&E design read as 9 temperatures"
+    ],
+    "R3_fig919_box_E_next375K": [
+      "marginal 1.96 sigma for the box instead of the joint ellipse"
+    ],
+    "R3_fig919_box_E_next300K": [
+      "marginal 1.96 sigma for the box instead of the joint ellipse"
+    ],
+    "R3_fig919_halfunits_72_vs_box": [
+      "marginal 1.96 sigma for the box instead of the joint ellipse"
+    ],
+    "R3_ants_E_J_mol": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R3_ants_se_E_J_mol": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "R in cal/(mol K), 1.987",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_ants_t_slope": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_ants_p_two_sided": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_ants_rho_lnk0_E": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13"
+    ],
+    "R3_ants_se_ratio": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13"
+    ],
+    "R3_ants_s_over_round": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "half-unit counted as a whole unit of the last digit",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_ants_Tc_K": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13"
+    ],
+    "R3_ants_ci95_E_lo_J_mol": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "R in cal/(mol K), 1.987",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_ants_ci95_E_hi_J_mol": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "R in cal/(mol K), 1.987",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_melon_E_J_mol": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R3_melon_se_E_J_mol": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "R in cal/(mol K), 1.987",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_melon_t_slope": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_melon_p_two_sided": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_melon_rho_lnk0_E": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13"
+    ],
+    "R3_melon_se_ratio": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13"
+    ],
+    "R3_melon_s_over_round": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "half-unit counted as a whole unit of the last digit",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_melon_Tc_K": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13"
+    ],
+    "R3_melon_ci95_E_lo_J_mol": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "R in cal/(mol K), 1.987",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "R3_melon_ci95_E_hi_J_mol": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "R in cal/(mol K), 1.987",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "temp_ants": [
+      "T in Celsius in the Arrhenius fits of Problems 2.11 and 2.13",
+      "half-unit counted as a whole unit of the last digit"
+    ],
+    "temp_melon": [
+      "half-unit counted as a whole unit of the last digit"
+    ],
+    "msg_ex31": [
+      "centred at the mean abscissa (T, or C) instead of the decorrelating one"
+    ],
+    "msg_re91": [
+      "centred at the mean abscissa (T, or C) instead of the decorrelating one"
+    ],
+    "msg_ants": [
+      "centred at the mean abscissa (T, or C) instead of the decorrelating one"
+    ],
+    "msg_melon": [
+      "centred at the mean abscissa (T, or C) instead of the decorrelating one"
+    ],
+    "corr_centred_max": [
+      "centred at the mean abscissa (T, or C) instead of the decorrelating one"
+    ],
+    "R4_Eapp_m1_100kJ_400K": [
+      "R in cal/(mol K), 1.987"
+    ],
+    "R4_ex34_E_unrounded_R8314": [
+      "R in cal/(mol K), 1.987",
+      "Example 3.4 pressure order read as 1"
+    ],
+    "R4_ex34_E_from_printed_k_R8314": [
+      "R in cal/(mol K), 1.987"
+    ],
+    "R4_ex34_halfunits_7394_vs_printed_k": [
+      "R in cal/(mol K), 1.987"
+    ],
+    "R4_t21_m1_cells_moved_beyond_1hu": [
+      "half-unit counted as a whole unit of the last digit",
+      "R in cal/(mol K), 1.987"
+    ],
+    "R4_re91_se_B": [
+      "R&E design read as 9 temperatures"
+    ],
+    "R4_re91_z95_halfwidth_B": [
+      "R&E design read as 9 temperatures"
+    ],
+    "R4_re91_rho_B_E": [
+      "R&E design read as 9 temperatures"
+    ],
+    "R4_re91_se_E_3par_K": [
+      "R&E design read as 9 temperatures"
+    ],
+    "v1_doubling_gap": [
+      "arithmetic-mean rule for the Table 2.1 cells",
+      "second routes fed a different convention"
+    ],
+    "v1_profile_gap_n": [
+      "second routes fed a different convention"
+    ],
+    "v1_dop853_gap": [
+      "second routes fed a different convention"
+    ],
+    "v1_lstsq_gap_arrhenius": [
+      "second routes fed a different convention"
+    ],
+    "v1_box_matrix_gap": [
+      "second routes fed a different convention"
+    ],
+    "v1_fd_gap_Eapp": [
+      "second routes fed a different convention"
+    ],
+    "v1_seB_gap": [
+      "second routes fed a different convention"
+    ],
+    "fv_vs_recursion_gap": [
+      "FV outlet and faces read one face upstream",
+      "newton limited to 2 iterations, success not checked"
+    ],
+    "fv_order_t300_min": [
+      "printed times read by the coarsest grid's cell index"
+    ],
+    "fv_order_t300_max": [
+      "printed times read by the coarsest grid's cell index"
+    ],
+    "fv_order_t60_finest": [
+      "printed times read by the coarsest grid's cell index"
+    ],
+    "fv_gap_over_err_t300": [
+      "newton limited to 2 iterations, success not checked"
+    ],
+    "fv_gap_over_err_t60": [
+      "printed times read by the coarsest grid's cell index"
+    ],
+    "fv_companion_over_finest": [
+      "printed times read by the coarsest grid's cell index",
+      "FV outlet and faces read one face upstream",
+      "round-off companion read one face upstream",
+      "newton limited to 2 iterations, success not checked"
+    ],
+    "fv_backward_error": [
+      "newton limited to 2 iterations, success not checked"
+    ],
+    "P_be_err_rel_t300_n240": [
+      "C_A0 read as 9.95 mol/L",
+      "printed times read by the coarsest grid's cell index",
+      "FV outlet and faces read one face upstream",
+      "newton limited to 2 iterations, success not checked"
+    ],
+    "P_be_err_rel_t300_n480": [
+      "C_A0 read as 9.95 mol/L",
+      "printed times read by the coarsest grid's cell index",
+      "FV outlet and faces read one face upstream",
+      "newton limited to 2 iterations, success not checked"
+    ],
+    "P_be_richardson_err_rel_n480": [
+      "C_A0 read as 9.95 mol/L",
+      "printed times read by the coarsest grid's cell index",
+      "FV outlet and faces read one face upstream",
+      "newton limited to 2 iterations, success not checked"
+    ],
+    "P_be_C_t300_n60": [
+      "C_A0 read as 9.95 mol/L",
+      "printed times read by the coarsest grid's cell index",
+      "FV outlet and faces read one face upstream",
+      "newton limited to 2 iterations, success not checked"
+    ],
+    "P_be_C_t60_n60": [
+      "C_A0 read as 9.95 mol/L",
+      "printed times read by the coarsest grid's cell index",
+      "FV outlet and faces read one face upstream",
+      "newton limited to 2 iterations, success not checked"
+    ],
+    "P_befit_n_n60": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "P_befit_n_n120": [
+      "C_A0 read as 9.95 mol/L",
+      "printed times read by the coarsest grid's cell index"
+    ],
+    "P_befit_n_n240": [
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "P_befit_order_n": [
+      "fit ladder 60, 120, 180 cells treated as a halving ladder"
+    ],
+    "v3_gap_to_closed_form": [
+      "fit ladder 60, 120, 180 cells treated as a halving ladder",
+      "C_A0 read as 9.95 mol/L"
+    ],
+    "v3_n_shift_60_in_se": [
+      "C_A0 read as 9.95 mol/L",
+      "t = 0 counted as a reading with C_A0 fixed (dof 5)",
+      "s^2 = RSS/n instead of RSS/(n - 2)"
+    ],
+    "v3_fv_vs_recursion_gap": [
+      "FV outlet and faces read one face upstream",
+      "newton limited to 2 iterations, success not checked"
+    ],
+    "v3_sens_fd_gap": [
+      "second routes fed a different convention"
+    ]
+  },
+  "rows": {
+    "defined": 27,
+    "recorded": 27
+  }
+}

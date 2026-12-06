@@ -3788,6 +3788,49 @@ models:
     page: pages/C2.10-o-xylene-phthalic-anhydride/
     related: [D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1]
 
+  - id: C1.5
+    slug: power-law-arrhenius
+    title: "Power-law + Arrhenius"
+    description: >
+      Levenspiel's power-law and Arrhenius rate laws fitted to the book's own printed tables, with Rawlings
+      and Ekerdt's Example 9.1 as a cross-check. A baseline fit determines the slopes (order, activation
+      energy) and the rate at the centre of the data, not the prefactor at the conventional reference: the
+      prefactor correlates with its slope on every printed design and is several times less certain than the
+      centred rate. Also reports what the printed integer precision of Example 3.1 can exclude under two
+      readings of the charge, which of Table 2.1's cells the doubling rule reproduces, and why a T^m prefactor
+      cannot be told from a different activation energy. The Example 3.1 points have no source in the book.
+    section: C
+    status: planned
+    page: pages/C1.5-power-law-arrhenius/
+    tier: T0
+    priority: P1
+    structures: [S1]
+    phases: [gas, liquid]
+    reference:
+      authors: ["Levenspiel, O."]
+      year: 1999
+      container: "Chemical Reaction Engineering, Wiley, New York (3rd ed.), ISBN 0-471-25424-X"
+      doi: null
+      note: >
+        The catalogue gives no citation; the target of the page is this textbook, Chapters 2 and 3.
+    reference_read_from:
+      - authors: ["Levenspiel, O."]
+        year: 1999
+        container: "Chemical Reaction Engineering, Wiley, New York (3rd ed.), ISBN 0-471-25424-X"
+        doi: null
+        note: >
+          Chapter 2 pp. 14-35 and Chapter 3 pp. 46-49, 60-66 and 72-74, read from page images.
+      - authors: ["Rawlings, J. B.", "Ekerdt, J. G."]
+        year: 2025
+        container: "Chemical Reactor Analysis and Design Fundamentals, 2nd ed., 5th printing, Nob Hill, ISBN 978-0-9759377-2-9"
+        doi: null
+        note: >
+          Cross-check only: Eq 5.37 and k0 = A T^B (p. 204), Example 9.1 and Section 9.2.6 (pp. 514-533).
+    predicts: [order and rate constant of an n-th order batch law with their uncertainty, activation energy and its correlation with the prefactor, temperature rise that doubles a rate, apparent activation energy of a T^m prefactor]
+    pymrm_api: [construct_convflux_upwind, construct_div, compute_boundary_values, NumJac, newton, observed_orders, residual_check]
+    data: {tier: 4, method: table, status: complete}
+    related: [C1.1, C1.2, C1.3, C2.1, C2.8]
+
   - id: C2.1
     slug: xu-froment-smr
     title: "Steam methane reforming kinetics (Xu & Froment)"
