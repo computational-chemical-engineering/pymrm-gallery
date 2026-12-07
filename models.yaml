@@ -6455,7 +6455,7 @@ models:
       with the leading and the next term, and which of the two guides (the consistency check of Eq 3.14, or the stability of
       the earlier moments) tracks it.
     section: J
-    status: planned
+    status: published
     page: pages/J2.1-hulburt-katz-population-balance/
     tier: T0
     priority: P1
