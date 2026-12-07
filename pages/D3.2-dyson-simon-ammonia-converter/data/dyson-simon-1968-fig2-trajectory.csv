@@ -1,0 +1,15 @@
+# Dyson and Simon (1968), Figure 2 (journal p. 607, PDF p. 3): vertices of the "PLAUSIBLE COLD SHOT TRAJECTORY"
+# (four bold adiabatic segments joined by dashed quench lines), read by eye on gridded 300 dpi crops
+# (5 F by 0.005 grid, tick-calibrated as in d32_fig2_noses.py). ORIENTATION ONLY: the paper prints none of the
+# trajectory's conditions (feed, inerts, inlet ammonia, quench temperature, bed sizes); the contours it is drawn
+# on are for a stoichiometric inert-free mixture. Reading error +-4 F, +-0.004 (bold strokes about 6 px wide,
+# stroke ends ill-defined). Temperature in deg F as printed.
+point,T_F,eta
+bed1_in,761,0.055
+bed1_out,938,0.186
+bed2_in,861,0.172
+bed2_out,931,0.221
+bed3_in,870,0.205
+bed3_out,906,0.237
+bed4_in,865,0.2215
+bed4_out,895,0.243

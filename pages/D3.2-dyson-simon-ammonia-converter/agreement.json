@@ -1,0 +1,1057 @@
+{
+  "page": "D3.2",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_dH0_half_TC": {
+      "kind": "value",
+      "value": -12516.93407305228,
+      "rtol": 1e-06
+    },
+    "r1_dH_real_TC": {
+      "kind": "value",
+      "value": -26123.021104193147,
+      "rtol": 1e-06
+    },
+    "r1_LR_fraction_TC": {
+      "kind": "value",
+      "value": 0.04169322352665256,
+      "rtol": 1e-06
+    },
+    "r1_dtad_P150": {
+      "kind": "value",
+      "value": 814.4784794271649,
+      "rtol": 1e-06
+    },
+    "r1_dtad_P225": {
+      "kind": "value",
+      "value": 818.0811902033244,
+      "rtol": 1e-06
+    },
+    "r1_dtad_P300": {
+      "kind": "value",
+      "value": 821.621288110082,
+      "rtol": 1e-06
+    },
+    "r1_dH_complex_step_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "tolerance"
+    },
+    "r1_dlnka_complex_step_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "tolerance"
+    },
+    "r1_dlngamma_complex_step_gap": {
+      "kind": "bound",
+      "value": 8.881784197001252e-16,
+      "max": 1e-09,
+      "basis": "tolerance"
+    },
+    "r1_eta_in": {
+      "kind": "value",
+      "value": 0.05587684742826811,
+      "rtol": 1e-06
+    },
+    "r2_Tm_TC": {
+      "kind": "value",
+      "value": 749.3601408211247,
+      "rtol": 1e-06
+    },
+    "r2_ratio_TC": {
+      "kind": "value",
+      "value": 2.7459258672139204,
+      "rtol": 1e-06
+    },
+    "r2_Teq_TC": {
+      "kind": "value",
+      "value": 794.8701845714955,
+      "rtol": 1e-06
+    },
+    "r2_approach_TC": {
+      "kind": "value",
+      "value": 45.51004375037087,
+      "rtol": 1e-06
+    },
+    "r2_Tm_route_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "K; the closed form D11 against the root of the complex-step derivative of the rate"
+    },
+    "r2_Tm_ideal_TC": {
+      "kind": "value",
+      "value": 740.0135063368682,
+      "rtol": 1e-06
+    },
+    "r2_ideal_identity_gap": {
+      "kind": "bound",
+      "value": 3.745957734983026e-15,
+      "max": 1e-09,
+      "basis": "identity"
+    },
+    "r2_nose_within_reading_error": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.0008690865695465933,
+      "min_margin": 1e-09
+    },
+    "r2_nose_gap_max": {
+      "kind": "value",
+      "value": 0.0016309134304534068,
+      "rtol": 1e-06
+    },
+    "r2_nose_T_inside": {
+      "kind": "exact",
+      "value": 5
+    },
+    "r3_exit_equilibrium_count": {
+      "kind": "exact",
+      "value": 19
+    },
+    "r3_beds_total": {
+      "kind": "exact",
+      "value": 24,
+      "structural": true,
+      "note": "four beds in each of two converters at three pressures: set by the design, no argument of the page moves it without moving the design itself"
+    },
+    "r3_final_eta_Q150": {
+      "kind": "value",
+      "value": 0.2977617639438762,
+      "rtol": 1e-06
+    },
+    "r3_s_Q150_b1": {
+      "kind": "value",
+      "value": 0.30948473620970995,
+      "rtol": 1e-06
+    },
+    "r3_s_Q150_b2": {
+      "kind": "value",
+      "value": 0.2390891764450751,
+      "rtol": 1e-06
+    },
+    "r3_s_Q150_b3": {
+      "kind": "value",
+      "value": 0.19914750256658678,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_fine_Q150": {
+      "kind": "value",
+      "value": 0.014033750064625969,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_pellet_Q150": {
+      "kind": "value",
+      "value": 0.016593217749478983,
+      "rtol": 0.0001
+    },
+    "r3_final_eta_Q225": {
+      "kind": "value",
+      "value": 0.3385868913975078,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_fine_Q225": {
+      "kind": "value",
+      "value": 0.008139106249210184,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_pellet_Q225": {
+      "kind": "value",
+      "value": 0.0103239493945453,
+      "rtol": 0.0001
+    },
+    "r3_final_eta_Q300": {
+      "kind": "value",
+      "value": 0.3674539322719676,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_fine_Q300": {
+      "kind": "value",
+      "value": 0.005236796958134646,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_pellet_Q300": {
+      "kind": "value",
+      "value": 0.007174656558077497,
+      "rtol": 0.0001
+    },
+    "r3_final_eta_I150": {
+      "kind": "value",
+      "value": 0.3544384076906935,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_fine_I150": {
+      "kind": "value",
+      "value": 0.021150045190377526,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_pellet_I150": {
+      "kind": "value",
+      "value": 0.024352426853397224,
+      "rtol": 0.0001
+    },
+    "r3_final_eta_I225": {
+      "kind": "value",
+      "value": 0.41676563509467407,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_fine_I225": {
+      "kind": "value",
+      "value": 0.014133978614801233,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_pellet_I225": {
+      "kind": "value",
+      "value": 0.016874970642009463,
+      "rtol": 0.0001
+    },
+    "r3_final_eta_I300": {
+      "kind": "value",
+      "value": 0.4618802163762253,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_fine_I300": {
+      "kind": "value",
+      "value": 0.010218502877436366,
+      "rtol": 1e-06
+    },
+    "r3_catalyst_pellet_I300": {
+      "kind": "value",
+      "value": 0.012729264029795757,
+      "rtol": 0.0001
+    },
+    "r3_ratio_min": {
+      "kind": "value",
+      "value": 1.066938384935758,
+      "rtol": 0.0001
+    },
+    "r3_ratio_max": {
+      "kind": "value",
+      "value": 2.2110003782954575,
+      "rtol": 0.0001
+    },
+    "r4_agree_total": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.005276497675284471,
+      "min_margin": 1e-09
+    },
+    "r4_marginal_total": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.014182448621583327,
+      "min_margin": 1e-09
+    },
+    "r4_fail_total": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.04212018500076299,
+      "min_margin": 1e-09
+    },
+    "r4_agree_quench": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.005276497675284471,
+      "min_margin": 1e-09
+    },
+    "r4_agree_intercooled": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.005276497675284471,
+      "min_margin": 1e-09
+    },
+    "r4_fail_is_last_intercooled_150_225": {
+      "kind": "exact",
+      "value": true
+    },
+    "r4_dist_Q150_b1": {
+      "kind": "value",
+      "value": -0.004723502324715529,
+      "rtol": 0.0001
+    },
+    "r4_dist_I150_b3": {
+      "kind": "value",
+      "value": -0.025796340040341724,
+      "rtol": 0.0001
+    },
+    "r4_dist_I150_b4": {
+      "kind": "value",
+      "value": -0.092120185000763,
+      "rtol": 0.0001
+    },
+    "r4_dist_I225_b3": {
+      "kind": "value",
+      "value": -0.035817551378416676,
+      "rtol": 0.0001
+    },
+    "r4_dist_I225_b4": {
+      "kind": "value",
+      "value": -0.12841782178074798,
+      "rtol": 0.0001
+    },
+    "r4_min_agree_margin": {
+      "kind": "value",
+      "value": 0.005276497675284471,
+      "rtol": 0.0001
+    },
+    "r4_xi39_min_I150_b4": {
+      "kind": "value",
+      "value": 1.0281643985496969,
+      "rtol": 0.0001
+    },
+    "r4_xi39_min_I225_b4": {
+      "kind": "value",
+      "value": 1.0427628028546412,
+      "rtol": 0.0001
+    },
+    "r4_xi39_roots_in_last_beds": {
+      "kind": "exact",
+      "value": 0
+    },
+    "r4_I39_below_fine": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.03855645820106379,
+      "min_margin": 1e-09
+    },
+    "r4_below_Tstar_beds": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 3.553370831641473,
+      "min_margin": 1e-09
+    },
+    "r4_above_Tstar_beds": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 3.553370831641473,
+      "min_margin": 1e-09
+    },
+    "r4_below_Tstar_agree": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 3.553370831641473,
+      "min_margin": 1e-09
+    },
+    "r4_above_Tstar_agree": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 3.553370831641473,
+      "min_margin": 1e-09
+    },
+    "r4_largest_grid_estimate": {
+      "kind": "bound",
+      "value": 3.2112440568052005e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "the largest verdict grid estimate stays below 1e-5 relative; the undecided rule uses each bed's own estimate"
+    },
+    "r4_min_margin_over_estimate": {
+      "kind": "bound",
+      "value": 2872.350151254363,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "the undecided rule: every verdict lies at least ten of its own grid estimates from its threshold"
+    },
+    "r4_undecided_beds": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 2872.350151254363,
+      "min_margin": 1e-09
+    },
+    "v1_exit_eta_gap": {
+      "kind": "bound",
+      "value": 4.996003610813204e-16,
+      "max": 1e-11,
+      "basis": "tolerance"
+    },
+    "v1_exit_T_gap": {
+      "kind": "bound",
+      "value": 2.2737367544323206e-13,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "K"
+    },
+    "v1_quench_s_gap": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-11,
+      "basis": "tolerance"
+    },
+    "v4_n2_balance_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-13,
+      "basis": "identity"
+    },
+    "v1_I_quad_gap": {
+      "kind": "bound",
+      "value": 2.6645352591003757e-15,
+      "max": 1e-11,
+      "basis": "tolerance"
+    },
+    "v1_I_march_gap": {
+      "kind": "bound",
+      "value": 6.272315999922284e-12,
+      "max": 1e-09,
+      "basis": "tolerance"
+    },
+    "v1_pellet_gap_over_est": {
+      "kind": "bound",
+      "value": 0.00599328774356335,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "the Richardson integral lies within ten of the bed's own grid estimates from the shooting rows"
+    },
+    "v1_pellet_gap_rel": {
+      "kind": "bound",
+      "value": 6.253869977435045e-09,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "v2_order_min_Q150_b1": {
+      "kind": "bound",
+      "value": 2.006247837493402,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "second-order finite volumes; window fixed before the run"
+    },
+    "v2_order_max_Q150_b1": {
+      "kind": "bound",
+      "value": 2.0233009505812314,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "second-order finite volumes; window fixed before the run"
+    },
+    "v2_gap_over_est_Q150_b1": {
+      "kind": "bound",
+      "value": 0.003345157252491079,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "the Richardson value of the two finest grids lies within ten error estimates of shooting"
+    },
+    "v2_roundoff_over_finest_Q150_b1": {
+      "kind": "bound",
+      "value": 1.6405431752108746e-06,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference"
+    },
+    "v2_order_min_I150_b4": {
+      "kind": "bound",
+      "value": 2.0000840838298326,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "second-order finite volumes; window fixed before the run"
+    },
+    "v2_order_max_I150_b4": {
+      "kind": "bound",
+      "value": 2.001434892299593,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "second-order finite volumes; window fixed before the run"
+    },
+    "v2_gap_over_est_I150_b4": {
+      "kind": "bound",
+      "value": 0.0009429962847111244,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "the Richardson value of the two finest grids lies within ten error estimates of shooting"
+    },
+    "v2_roundoff_over_finest_I150_b4": {
+      "kind": "bound",
+      "value": 2.1787294008579374e-05,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference"
+    },
+    "v2_backward_error": {
+      "kind": "bound",
+      "value": 1.6325100437781994e-16,
+      "max": 1e-08,
+      "basis": "tolerance"
+    },
+    "v3_gl_gap_pellet": {
+      "kind": "bound",
+      "value": 2.490008199629301e-12,
+      "max": 1e-10,
+      "basis": "tolerance"
+    },
+    "v3_gl_gap_eq39": {
+      "kind": "bound",
+      "value": 2.3803181647963356e-13,
+      "max": 1e-11,
+      "basis": "tolerance"
+    },
+    "v3_halfunit_rel_bound": {
+      "kind": "bound",
+      "value": 5.306373843007246e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "the printed precision of Table I moves I39 by less than a tenth of the 1 % AGREE threshold"
+    },
+    "v4_first_order_bed_gap": {
+      "kind": "bound",
+      "value": 1.7906756608621066e-06,
+      "max": 0.0001,
+      "basis": "theory",
+      "note": "second-order finite volumes on 400 cells"
+    },
+    "v5_x1_ref_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-15,
+      "basis": "identity",
+      "structural": true,
+      "note": "the typed reference N2 fraction of the design against the reference mixture of C2.3; zero by construction (x1_ref is read from it)"
+    },
+    "r4_cp6p3_agree": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.005890457348227169,
+      "min_margin": 1e-09
+    },
+    "r4_cp6p3_marginal": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.001060297544173281,
+      "min_margin": 1e-09
+    },
+    "r4_cp6p3_fail": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.023998326345248233,
+      "min_margin": 1e-09
+    },
+    "r4_cp7p7_agree": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.003772359204081991,
+      "min_margin": 1e-09
+    },
+    "r4_cp7p7_marginal": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.011450610939003111,
+      "min_margin": 1e-09
+    },
+    "r4_cp7p7_fail": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.006950007569206967,
+      "min_margin": 1e-09
+    },
+    "r4_beds_total": {
+      "kind": "exact",
+      "value": 21,
+      "structural": true,
+      "note": "seven distinct beds (bed 1 is shared) at each of three pressures; the label set is fixed by the design"
+    }
+  },
+  "quoted": {
+    "r4_agree_total": [
+      "17"
+    ],
+    "r4_marginal_total": [
+      "2"
+    ],
+    "r4_fail_total": [
+      "2"
+    ],
+    "r4_beds_total": [
+      "21"
+    ],
+    "r4_agree_quench": [
+      "12"
+    ],
+    "r4_dist_I150_b4": [
+      "-9.2%"
+    ],
+    "r4_dist_I225_b4": [
+      "-12.8%"
+    ],
+    "r4_xi39_min_I150_b4": [
+      "1.0282"
+    ],
+    "r4_xi39_min_I225_b4": [
+      "1.0428"
+    ],
+    "r4_cp6p3_agree": [
+      "16"
+    ],
+    "r4_cp6p3_marginal": [
+      "3"
+    ],
+    "r4_cp6p3_fail": [
+      "2"
+    ],
+    "r4_cp7p7_agree": [
+      "17"
+    ],
+    "r4_cp7p7_marginal": [
+      "1"
+    ],
+    "r4_cp7p7_fail": [
+      "3"
+    ],
+    "r2_nose_within_reading_error": [
+      "5"
+    ],
+    "r1_dH_real_TC": [
+      "-26123"
+    ],
+    "r2_Tm_TC": [
+      "749.4"
+    ],
+    "r4_undecided_beds": [
+      "0"
+    ],
+    "r4_below_Tstar_beds": [
+      "4"
+    ],
+    "r4_above_Tstar_beds": [
+      "17"
+    ],
+    "r4_above_Tstar_agree": [
+      "17"
+    ],
+    "r4_below_Tstar_agree": [
+      "0"
+    ]
+  },
+  "breaks": {
+    "r1_dH0_half_TC": [
+      "R = 8.314 in the heat of reaction and the rate",
+      "log10 where ln is needed in d ln Ka/dT (D3)"
+    ],
+    "r1_dH_real_TC": [
+      "R = 8.314 in the heat of reaction and the rate",
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "H2 term of d ln gamma/dT dropped (D4)"
+    ],
+    "r1_LR_fraction_TC": [
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "H2 term of d ln gamma/dT dropped (D4)"
+    ],
+    "r1_dtad_P150": [
+      "R = 8.314 in the heat of reaction and the rate",
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "H2 term of d ln gamma/dT dropped (D4)"
+    ],
+    "r1_dtad_P225": [
+      "R = 8.314 in the heat of reaction and the rate",
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "H2 term of d ln gamma/dT dropped (D4)"
+    ],
+    "r1_dtad_P300": [
+      "R = 8.314 in the heat of reaction and the rate",
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "H2 term of d ln gamma/dT dropped (D4)"
+    ],
+    "r1_dH_complex_step_gap": [
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "H2 term of d ln gamma/dT dropped (D4)"
+    ],
+    "r1_dlnka_complex_step_gap": [
+      "log10 where ln is needed in d ln Ka/dT (D3)"
+    ],
+    "r1_dlngamma_complex_step_gap": [
+      "H2 term of d ln gamma/dT dropped (D4)"
+    ],
+    "r1_eta_in": [
+      "inlet NH3 3 % instead of 2.5 %"
+    ],
+    "r2_Tm_TC": [
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "locus without the fugacity-coefficient terms (route unchanged)",
+      "ideal gas (all gamma_i = 1) in the locus and the noses",
+      "activation energy 1 % high in the locus and the noses"
+    ],
+    "r2_ratio_TC": [
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "locus without the fugacity-coefficient terms (route unchanged)",
+      "ideal gas (all gamma_i = 1) in the locus and the noses",
+      "activation energy 1 % high in the locus and the noses"
+    ],
+    "r2_Teq_TC": [
+      "locus without the fugacity-coefficient terms (route unchanged)",
+      "ideal gas (all gamma_i = 1) in the locus and the noses"
+    ],
+    "r2_approach_TC": [
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "locus without the fugacity-coefficient terms (route unchanged)",
+      "ideal gas (all gamma_i = 1) in the locus and the noses",
+      "activation energy 1 % high in the locus and the noses"
+    ],
+    "r2_Tm_route_gap": [
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "locus without the fugacity-coefficient terms (route unchanged)",
+      "ideal gas (all gamma_i = 1) in the locus and the noses",
+      "activation energy 1 % high in the locus and the noses"
+    ],
+    "r2_Tm_ideal_TC": [
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "activation energy 1 % high in the locus and the noses"
+    ],
+    "r2_ideal_identity_gap": [
+      "log10 where ln is needed in d ln Ka/dT (D3)"
+    ],
+    "r2_nose_within_reading_error": [
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "locus without the fugacity-coefficient terms (route unchanged)",
+      "ideal gas (all gamma_i = 1) in the locus and the noses",
+      "activation energy 1 % high in the locus and the noses"
+    ],
+    "r2_nose_gap_max": [
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "locus without the fugacity-coefficient terms (route unchanged)",
+      "ideal gas (all gamma_i = 1) in the locus and the noses",
+      "activation energy 1 % high in the locus and the noses"
+    ],
+    "r2_nose_T_inside": [
+      "log10 where ln is needed in d ln Ka/dT (D3)",
+      "Lewis-Randall term of the heat with the wrong sign (D4)",
+      "activation energy 1 % high in the locus and the noses"
+    ],
+    "r3_exit_equilibrium_count": [
+      "inlet NH3 3 % instead of 2.5 %",
+      "temperature cap 783.15 K in the converter"
+    ],
+    "r3_final_eta_Q150": [
+      "inlet NH3 3 % instead of 2.5 %",
+      "cold shot with eta_q = 0",
+      "temperature cap 783.15 K in the converter"
+    ],
+    "r3_s_Q150_b1": [
+      "inlet NH3 3 % instead of 2.5 %",
+      "temperature cap 783.15 K in the converter"
+    ],
+    "r3_s_Q150_b2": [
+      "inlet NH3 3 % instead of 2.5 %",
+      "cold shot with eta_q = 0",
+      "temperature cap 783.15 K in the converter"
+    ],
+    "r3_s_Q150_b3": [
+      "inlet NH3 3 % instead of 2.5 %",
+      "cold shot with eta_q = 0",
+      "temperature cap 783.15 K in the converter"
+    ],
+    "r3_final_eta_Q225": [
+      "inlet NH3 3 % instead of 2.5 %",
+      "cold shot with eta_q = 0",
+      "temperature cap 783.15 K in the converter"
+    ],
+    "r3_final_eta_Q300": [
+      "inlet NH3 3 % instead of 2.5 %",
+      "cold shot with eta_q = 0",
+      "temperature cap 783.15 K in the converter"
+    ],
+    "r3_final_eta_I150": [
+      "inlet NH3 3 % instead of 2.5 %",
+      "temperature cap 783.15 K in the converter"
+    ],
+    "r3_final_eta_I225": [
+      "inlet NH3 3 % instead of 2.5 %",
+      "temperature cap 783.15 K in the converter"
+    ],
+    "r3_final_eta_I300": [
+      "inlet NH3 3 % instead of 2.5 %",
+      "temperature cap 783.15 K in the converter"
+    ],
+    "r3_catalyst_fine_Q150": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_pellet_Q150": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_fine_Q225": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_pellet_Q225": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_fine_Q300": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_pellet_Q300": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_fine_I150": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_pellet_I150": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_fine_I225": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_pellet_I225": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_fine_I300": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "r3_catalyst_pellet_I300": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "v1_I_quad_gap": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "v1_I_march_gap": [
+      "Eq 15 factor 2 dropped in the bed integral"
+    ],
+    "v4_n2_balance_gap": [
+      "cold shot with eta_q = 0"
+    ],
+    "v1_exit_eta_gap": [
+      "exit fraction 0.95 in the model only",
+      "cold-shot temperature 400 K in the model only"
+    ],
+    "v1_exit_T_gap": [
+      "exit fraction 0.95 in the model only",
+      "cold-shot temperature 400 K in the model only"
+    ],
+    "v1_quench_s_gap": [
+      "exit fraction 0.95 in the model only",
+      "cold-shot temperature 400 K in the model only"
+    ],
+    "r3_ratio_min": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "band of the highest reading only"
+    ],
+    "r3_ratio_max": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "band of the highest reading only",
+      "pellet on 10 and 20 cells"
+    ],
+    "r4_agree_total": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "AGREE threshold 0.03 instead of 0.01",
+      "band of the highest reading only"
+    ],
+    "r4_marginal_total": [
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.04",
+      "AGREE threshold 0.03 instead of 0.01",
+      "FAIL threshold 0.10 instead of 0.05",
+      "band of the highest reading only"
+    ],
+    "r4_fail_total": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "FAIL threshold 0.10 instead of 0.05",
+      "band of the highest reading only"
+    ],
+    "r4_agree_quench": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the highest reading only"
+    ],
+    "r4_agree_intercooled": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "AGREE threshold 0.03 instead of 0.01",
+      "band of the highest reading only"
+    ],
+    "r4_fail_is_last_intercooled_150_225": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "FAIL threshold 0.10 instead of 0.05",
+      "band of the highest reading only"
+    ],
+    "r4_dist_Q150_b1": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the highest reading only",
+      "pellet on 10 and 20 cells"
+    ],
+    "r4_dist_I150_b3": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the highest reading only"
+    ],
+    "r4_dist_I150_b4": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the highest reading only"
+    ],
+    "r4_dist_I225_b3": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the highest reading only",
+      "pellet on 10 and 20 cells"
+    ],
+    "r4_dist_I225_b4": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "band of the highest reading only"
+    ],
+    "r4_xi39_min_I150_b4": [
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04"
+    ],
+    "r4_xi39_min_I225_b4": [
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04"
+    ],
+    "r4_xi39_roots_in_last_beds": [
+      "Eq 39 constant b0 lowered by 0.04"
+    ],
+    "r4_I39_below_fine": [
+      "Eq 39 constant b0 lowered by 0.1"
+    ],
+    "r4_below_Tstar_beds": [
+      "T* read 10 K high"
+    ],
+    "r4_above_Tstar_beds": [
+      "T* read 10 K high"
+    ],
+    "r4_below_Tstar_agree": [
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "T* of the neighbouring pressure",
+      "T* read 10 K high",
+      "AGREE threshold 0.03 instead of 0.01"
+    ],
+    "r4_above_Tstar_agree": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "T* of the neighbouring pressure",
+      "T* read 10 K high",
+      "band of the highest reading only"
+    ],
+    "r4_largest_grid_estimate": [
+      "pellet on 10 and 20 cells"
+    ],
+    "r4_min_margin_over_estimate": [
+      "pellet on 10 and 20 cells"
+    ],
+    "r4_undecided_beds": [
+      "pellet on 10 and 20 cells"
+    ],
+    "v1_pellet_gap_over_est": [
+      "pellet rate times (1 - eps) instead of divided by it"
+    ],
+    "v1_pellet_gap_rel": [
+      "pellet rate times (1 - eps) instead of divided by it",
+      "pellet on 10 and 20 cells"
+    ],
+    "r4_min_agree_margin": [
+      "Table I row of the neighbouring pressure",
+      "Eq 39 constant b0 lowered by 0.1",
+      "Eq 39 constant b0 lowered by 0.04",
+      "AGREE threshold 0.03 instead of 0.01",
+      "band of the highest reading only",
+      "pellet on 10 and 20 cells"
+    ],
+    "r4_cp6p3_agree": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4_cp6p3_marginal": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4_cp6p3_fail": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4_cp7p7_agree": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4_cp7p7_marginal": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4_cp7p7_fail": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "v2_order_min_Q150_b1": [
+      "surface rate read at the last cell centre"
+    ],
+    "v2_order_max_Q150_b1": [
+      "surface rate read at the last cell centre"
+    ],
+    "v2_gap_over_est_Q150_b1": [
+      "pellet rate times (1 - eps) in the ladder"
+    ],
+    "v2_roundoff_over_finest_Q150_b1": [
+      "round-off companion on 1500 cells instead of 1600"
+    ],
+    "v2_order_min_I150_b4": [
+      "surface rate read at the last cell centre"
+    ],
+    "v2_order_max_I150_b4": [
+      "surface rate read at the last cell centre"
+    ],
+    "v2_gap_over_est_I150_b4": [
+      "pellet rate times (1 - eps) in the ladder"
+    ],
+    "v2_roundoff_over_finest_I150_b4": [
+      "round-off companion on 1500 cells instead of 1600"
+    ],
+    "v2_backward_error": [
+      "residual evaluated with phi ten times larger"
+    ],
+    "v3_gl_gap_pellet": [
+      "quadrature of one panel of 4 points"
+    ],
+    "v3_gl_gap_eq39": [
+      "quadrature of one panel of 4 points"
+    ],
+    "v3_halfunit_rel_bound": [
+      "Table I printed to 3 digits"
+    ],
+    "v4_first_order_bed_gap": [
+      "first-order check solved as a cylinder (nu = 1)"
+    ]
+  },
+  "rows": {
+    "defined": 31,
+    "recorded": 31
+  }
+}

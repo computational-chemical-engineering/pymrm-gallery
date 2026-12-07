@@ -1,0 +1,47 @@
+dataset_id: dyson-simon-1968-fig2-trajectory
+title: "Figure 2: vertices of the plausible cold shot trajectory (orientation only)"
+status: complete
+
+source:
+  authors: ["Dyson, D. C.", "Simon, J. M."]
+  year: 1968
+  title: "A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst"
+  container: "Industrial & Engineering Chemistry Fundamentals 7(4), 605-610"
+  doi: "10.1021/i160028a013"
+  access: >
+    Publisher PDF obtained through the TU Eindhoven licence, held outside the repository
+    (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+provenance_tier:
+  tier: 4
+  note: "A trajectory the authors calculated for unstated industrial conditions (p. 607), digitised by eye."
+
+acquisition:
+  method: digitised
+  figure: "Figure 2, journal page 607 (PDF page 3): the bold segments and dashed lines labelled PLAUSIBLE COLD SHOT TRAJECTORY"
+  resolution: "PDF page 3 rendered at 300 dpi (native CCITT bilevel 300 ppi), crops enlarged 3x and 5x with a 5 F by 0.005 grid"
+  tool: "poppler pdftoppm; gridded crops (calibration of d32_fig2_noses.py); eye reading of stroke ends"
+  procedure: >
+    Stroke ends of the four bold segments read on the grid; each dashed quench line checked to pass through
+    its dashes between a bed exit and the next bed inlet. Not traced automatically (strokes overlap the V3 = 3
+    contour, two squares and each other).
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers"
+  date: 2026-12-07
+  estimated_error: "T +-4 F, eta +-0.004"
+
+conditions: >
+  "In Figure 2 a trajectory calculated for a plausible set of industrial conditions is displayed, so that one
+  may observe the approximate region of the eta, T plane which is of industrial importance" (p. 607). The
+  conditions are not printed (ledger C2.3 X13). Orientation only: no claim and no design input rests on it
+  except the statement that a chosen inlet lies near its start.
+columns:
+  - {name: point, unit: "-", description: "bed inlet or exit vertex"}
+  - {name: T_F, unit: "degF", description: "temperature as printed in deg F (reading +-4 F)"}
+  - {name: eta, unit: "-", description: "conversion based on nitrogen (reading +-0.004)"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

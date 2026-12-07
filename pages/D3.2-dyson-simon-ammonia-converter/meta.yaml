@@ -1,0 +1,62 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D3.2
+slug: dyson-simon-ammonia-converter
+title: "Ammonia synthesis converter (multi-bed, quench/intercooled)"
+section: D
+status: planned
+tier: T0
+priority: P1
+structures: [S2, S8]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Temkin, M. I.", "Pyzhev, V."]
+  year: 1940
+  title: "origin of the rate form (not consulted)"
+  container: "named in the abstract of Dyson and Simon (1968); the paper's reference list prints no entry for it"
+  doi: null
+  note: >
+    The ORIGIN of the rate form, named in the abstract of the paper read and not consulted. Temkin (1950) and Nielsen's
+    converter work (Nielsen 1956; Nielsen, Kjaer and Hansen 1964) are not consulted either; the page claims nothing about them.
+
+reference_read_from:
+  authors: ["Dyson, D. C.", "Simon, J. M."]
+  year: 1968
+  title: "A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst"
+  container: "Industrial & Engineering Chemistry Fundamentals 7(4), 605-610"
+  doi: "10.1021/i160028a013"
+  note: >
+    Read in full from the page images at 300 ppi (the document of page C2.3): the plug-flow balance (Eqs 14 and 15), Figure 2,
+    Eqs 39 and 40. It prints no converter design, heat of reaction or heat capacity. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 208
+datasets:
+  - dyson-simon-1968-fig2-noses.csv
+  - dyson-simon-1968-fig2-trajectory.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - two chosen four-bed converters (cold-shot and intercooled) at 150, 225 and 300 atm, the bed integral with Eq 39 against the band of the paper's pellet model under four readings (pellet solved with pymrm at every Gauss-Legendre node of every bed, Richardson of 400 and 800 cells), rule fixed before the run: Eq 39 agrees (AGREE) for 17 <!-- claim: r4_agree_total --> of 21 <!-- claim: r4_beds_total --> distinct beds, 12 <!-- claim: r4_agree_quench --> of them quench beds, is MARGINAL for 2 <!-- claim: r4_marginal_total --> and fails for 2 <!-- claim: r4_fail_total -->, the last intercooled bed at 150 and 225 atm, where Eq 39 stays above 1 over the whole bed (smallest values 1.0282 <!-- claim: r4_xi39_min_I150_b4 --> and 1.0428 <!-- claim: r4_xi39_min_I225_b4 -->); no verdict is undecided (0 <!-- claim: r4_undecided_beds -->)"
+  - "the maximum-rate locus, a closed form on Eqs 1, 2, 6 to 8 and 18, passes through 5 <!-- claim: r2_nose_within_reading_error --> of the 5 digitised maxima of Figure 2's contours within the reading error; the heat of reaction derived from Eq 2 and Eqs 6 to 8 is -26123 <!-- claim: r1_dH_real_TC --> cal/mol N2 at 150 atm and 723.15 K (not printed in the paper)"
+  - "heat-capacity sensitivity (the one unprinted constant): 16 <!-- claim: r4_cp6p3_agree -->, 3 <!-- claim: r4_cp6p3_marginal --> and 2 <!-- claim: r4_cp6p3_fail --> beds AGREE, MARGINAL and FAIL at 6.3 cal/(mol K); 17 <!-- claim: r4_cp7p7_agree -->, 1 <!-- claim: r4_cp7p7_marginal --> and 3 <!-- claim: r4_cp7p7_fail --> at 7.7 cal/(mol K)"
+
+adds: >
+  For the verdict, pymrm contributes the pellet solve at every quadrature node (B1.1's finite-volume Pellet through C2.3's mapping:
+  construct_grad, construct_div, NumJac, a checked newton), find_roots for the equilibrium, the bed exits, the maximum-rate locus and the
+  noses, and observed_orders and residual_check for the validation. The bed integral is a Gauss-Legendre quadrature in conversion and the locus a closed form,
+  and add nothing a calculator lacks. What the page adds to the paper is the question: Eq 40 with Eq 39 against the paper's own pellet model on the bed volume.
+
+agreement: >
+  Eq 39 agrees with the band of the pellet model for 17 <!-- claim: r4_agree_total --> of 21 <!-- claim: r4_beds_total --> distinct beds of the two chosen converters and fails
+  for the last intercooled bed at 150 and 225 atm.
+
+caveats: >
+  The converters, the heat capacity, the inlet and the exit rule are the page's choices (the paper prints no converter design, heat of reaction or heat capacity); the page does not
+  reproduce the paper's own converter computations (Figure 4) or compare with Nielsen's data, and claims nothing about Temkin and Pyzhev or Nielsen. The counts are for this family of converters,
+  not a rule, and the page names no cause for the failures of Eq 39.
