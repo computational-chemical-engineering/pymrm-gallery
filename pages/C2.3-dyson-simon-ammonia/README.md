@@ -17,11 +17,11 @@ pellet model independently and asks where the polynomial reproduces it and where
 be used at its edges.** On a map fixed before the run, with a rule fixed before the run, under four readings of the two
 inputs the paper does not state:
 
-- Eq 39 lies within the AGREE tolerance of the band of the readings at 110 <!-- claim: r3_agree_P150 -->, 105 <!-- claim: r3_agree_P225 -->
-  and 127 <!-- claim: r3_agree_P300 --> of the 176 points at 150, 225 and 300 atm, and fails (beyond the FAIL tolerance, or
+- Eq 39 lies within 0.02 <!-- claim: r3_agree_tolerance --> of the band of the readings at 110 <!-- claim: r3_agree_P150 -->, 105 <!-- claim: r3_agree_P225 -->
+  and 127 <!-- claim: r3_agree_P300 --> of the 176 points at 150, 225 and 300 atm, and fails (0.10 <!-- claim: r3_fail_tolerance --> or more from the band, or
   outside the physical range) at 23 <!-- claim: r3_fail_P150 -->, 31 <!-- claim: r3_fail_P225 --> and
-  15 <!-- claim: r3_fail_P300 -->. In the middle band of conversions it fails at 0 <!-- claim: r3_fail_P150_mid -->,
-  0 <!-- claim: r3_fail_P225_mid --> and 0 <!-- claim: r3_fail_P300_mid --> points.
+  15 <!-- claim: r3_fail_P300 -->. In the middle band of conversions it agrees at 48 <!-- claim: r3_agree_P150_mid -->, 46 <!-- claim: r3_agree_P225_mid --> and 45 <!-- claim: r3_agree_P300_mid --> and fails at 0 <!-- claim: r3_fail_P150_mid -->, 0 <!-- claim: r3_fail_P225_mid --> and 0 <!-- claim: r3_fail_P300_mid --> points.
+  The map point nearest to its threshold is 25.9 <!-- claim: r3_min_margin_over_estimate --> grid-error estimates from it (largest estimate 3.2e-5 <!-- claim: r3_largest_grid_estimate -->).
 - At the test condition of the notebook the effectiveness factor is 0.695120 <!-- claim: r2_xi_TC -->
   by three routes; the readings span 0.658981 <!-- claim: r2_band_low --> to 0.695120 <!-- claim: r2_band_high -->.
 - Reading-free anchors: on the equilibrium line Eq 39 exceeds 1, which the pellet cannot, for temperatures lower than

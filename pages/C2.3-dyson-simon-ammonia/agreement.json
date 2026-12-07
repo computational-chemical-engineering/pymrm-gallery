@@ -470,11 +470,28 @@
       "value": 3.1763467971573e-05,
       "max": 0.0001,
       "basis": "chosen",
-      "note": "the largest grid estimate stays below 1e-4, several times below the smallest decided margin printed above"
+      "note": "stays below 1e-4; the undecided rule uses each point's own estimate"
     },
     "r3_undecided_points": {
       "kind": "exact",
       "value": 0
+    },
+    "r3_min_margin_over_estimate": {
+      "kind": "bound",
+      "value": 25.9111822403793,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "the undecided rule: every map point lies at least ten of its own grid-error estimates from its threshold"
+    },
+    "r3_agree_tolerance": {
+      "kind": "value",
+      "value": 0.02,
+      "rtol": 1e-06
+    },
+    "r3_fail_tolerance": {
+      "kind": "value",
+      "value": 0.1,
+      "rtol": 1e-06
     },
     "r3_halfunit_threshold_ratio": {
       "kind": "bound",
@@ -528,6 +545,27 @@
     ],
     "r3_fail_P300_mid": [
       "0"
+    ],
+    "r3_agree_tolerance": [
+      "0.02"
+    ],
+    "r3_fail_tolerance": [
+      "0.10"
+    ],
+    "r3_agree_P150_mid": [
+      "48"
+    ],
+    "r3_agree_P225_mid": [
+      "46"
+    ],
+    "r3_agree_P300_mid": [
+      "45"
+    ],
+    "r3_min_margin_over_estimate": [
+      "25.9"
+    ],
+    "r3_largest_grid_estimate": [
+      "3.2e-5"
     ],
     "r2_xi_TC": [
       "0.695120"
@@ -760,6 +798,7 @@
     ],
     "r3_agree_P150_low": [
       "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
       "map solved on 50 and 100 cells",
       "band of one reading (A2a/A3a) instead of four"
     ],
@@ -775,6 +814,7 @@
     ],
     "r3_agree_P150_high": [
       "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
       "band of one reading (A2a/A3a) instead of four"
     ],
     "r3_fail_P150_high": [
@@ -783,6 +823,7 @@
     ],
     "r3_agree_P225_low": [
       "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
       "map solved on 50 and 100 cells",
       "band of one reading (A2a/A3a) instead of four"
     ],
@@ -800,14 +841,17 @@
     ],
     "r3_agree_P225_high": [
       "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
       "band of one reading (A2a/A3a) instead of four"
     ],
     "r3_fail_P225_high": [
       "Table I row of the neighbouring pressure",
+      "FAIL tolerance 0.12 instead of 0.10",
       "FAIL range rule (Eq 39 outside [0, 1]) dropped"
     ],
     "r3_agree_P300_low": [
       "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
       "map solved on 50 and 100 cells",
       "band of one reading (A2a/A3a) instead of four"
     ],
@@ -818,6 +862,7 @@
     ],
     "r3_agree_P300_mid": [
       "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
       "band of one reading (A2a/A3a) instead of four"
     ],
     "r3_fail_P300_mid": [
@@ -825,6 +870,7 @@
     ],
     "r3_agree_P300_high": [
       "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
       "band of one reading (A2a/A3a) instead of four"
     ],
     "r3_fail_P300_high": [
@@ -842,10 +888,12 @@
     ],
     "r3_fail_elsewhere_total": [
       "Table I row of the neighbouring pressure",
+      "FAIL tolerance 0.12 instead of 0.10",
       "FAIL range rule (Eq 39 outside [0, 1]) dropped"
     ],
     "r3_agree_P150": [
       "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
       "map solved on 50 and 100 cells",
       "band of one reading (A2a/A3a) instead of four"
     ],
@@ -855,16 +903,19 @@
     ],
     "r3_agree_P225": [
       "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
       "map solved on 50 and 100 cells",
       "band of one reading (A2a/A3a) instead of four"
     ],
     "r3_fail_P225": [
       "Table I row of the neighbouring pressure",
+      "FAIL tolerance 0.12 instead of 0.10",
       "map solved on 50 and 100 cells",
       "FAIL range rule (Eq 39 outside [0, 1]) dropped"
     ],
     "r3_agree_P300": [
       "Table I row of the neighbouring pressure",
+      "AGREE tolerance 0.03 instead of 0.02",
       "map solved on 50 and 100 cells",
       "band of one reading (A2a/A3a) instead of four"
     ],
@@ -879,6 +930,16 @@
     "r3_undecided_points": [
       "map solved on 50 and 100 cells",
       "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_min_margin_over_estimate": [
+      "map solved on 50 and 100 cells",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_tolerance": [
+      "AGREE tolerance 0.03 instead of 0.02"
+    ],
+    "r3_fail_tolerance": [
+      "FAIL tolerance 0.12 instead of 0.10"
     ],
     "r2_order_min": [
       "surface rate read at the last cell centre, not the face"
@@ -919,7 +980,7 @@
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 26,
+    "recorded": 26
   }
 }

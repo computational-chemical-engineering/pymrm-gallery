@@ -113,7 +113,7 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
-# Ammonia is made at 150 to 300 atm and 650 to 800 K over an iron catalyst that is used as 6- to 10-mm particles.
+# Ammonia is made at 150 to 300 atm and at temperatures near 650 to 800 K (the range of this page's map, a page choice, not a range the paper states) over an iron catalyst that is used as 6- to 10-mm particles.
 # At these sizes the reaction is limited by diffusion in the pores, and an industrial converter model needs the
 # effectiveness factor of the particle. Dyson and Simon printed a Temkin-type rate law fitted to laboratory data on
 # fine catalyst (their Eqs 1 to 19), the equations of a diffusion-reaction model of a spherical pellet with mass
@@ -414,7 +414,7 @@ print("cells      " + "  ".join(f"{n:10d}" for n in LADDER_NS))
 print("xi         " + "  ".join(f"{v:.8f}" for v in LAD["values"]))
 print("orders     " + "  " * 6 + "  ".join(f"{o:10.4f}" for o in LAD["orders"]))
 say("The three finest observed orders are <<o1:.4f>>, <<o2:.4f>> and <<o3:.4f>> (window [1.95, 2.05] fixed before the run). The Richardson "
-    "value is <<g:.1e>> from shooting, <<ge:.2f>> error estimates (<<ee:.1e>>); the finest difference is <<fd:.2e>>. Round-off companion at "
+    "value is <<g:.1e>> from shooting, <<ge:.1e>> error estimates (<<ee:.1e>>); the finest difference is <<fd:.2e>>. Round-off companion at "
     "1600 cells (`tol` 1e-12 with `stagnation=True` against the default 1e-11): <<rc:.1e>> of the finest difference. `residual_check` at "
     "1600 cells: backward error <<be:.1e>> (ok = <<ok>>).",
     o1=LAD["orders"][-3], o2=LAD["orders"][-2], o3=LAD["orders"][-1], g=abs(LAD["r2_ladder_extrapolated"] - XI_TC_SHOOT),
@@ -526,8 +526,10 @@ def run_map(ns=(400, 800), const=None, cache=None):
     return out
 
 
-def classify(MAPR, table=TABLE, readings=None, range_rule=True):
+def classify(MAPR, table=TABLE, readings=None, range_rule=True, agree_tol=None, fail_tol=None):
     """Band, distance and class (0 AGREE, 1 MARGINAL, 2 FAIL) of Eq 39 at every map point, with margins."""
+    at_ = AGREE_TOL if agree_tol is None else agree_tol
+    ft_ = FAIL_TOL if fail_tol is None else fail_tol
     xi = MAPR["xi"] if readings is None else MAPR["xi"][list(readings)]
     a, b = xi[:, 0], xi[:, 1]
     xr = b + (b - a) / 3.0                                   # Richardson, second order
@@ -539,17 +541,29 @@ def classify(MAPR, table=TABLE, readings=None, range_rule=True):
             x39[ip, it] = M.effectiveness_eq39(T, MAPR["eta"][ip, it], P, table)
     dist = np.maximum(np.maximum(lo - x39, x39 - hi), 0.0)
     rng = ((x39 > 1.0) | (x39 < 0.0)) & range_rule
-    fail = (dist >= FAIL_TOL) | rng
-    agree = (dist <= AGREE_TOL) & ~fail
+    fail = (dist >= ft_) | rng
+    agree = (dist <= at_) & ~fail
     cls = np.where(fail, 2, np.where(agree, 0, 1))
-    m_fail = np.maximum(np.maximum(dist - FAIL_TOL, x39 - 1.0), -x39)
-    m_agree = np.minimum(np.minimum(AGREE_TOL - dist, 1.0 - x39), x39)
-    m_marg = np.minimum(np.minimum(dist - AGREE_TOL, FAIL_TOL - dist), np.minimum(1.0 - x39, x39))
+    m_fail = np.maximum(np.maximum(dist - ft_, x39 - 1.0), -x39)
+    m_agree = np.minimum(np.minimum(at_ - dist, 1.0 - x39), x39)
+    m_marg = np.minimum(np.minimum(dist - at_, ft_ - dist), np.minimum(1.0 - x39, x39))
     margin = np.where(cls == 2, m_fail, np.where(cls == 0, m_agree, m_marg))
-    both = ((dist >= FAIL_TOL) | rng) & (dist <= AGREE_TOL)
+    both = ((dist >= ft_) | rng) & (dist <= at_)
     undecided = margin < 10.0 * est
     return dict(xr=xr, est=est, lo=lo, hi=hi, x39=x39, dist=dist, cls=cls, margin=margin, undecided=undecided,
-                both=both, xi=xi, eta=MAPR["eta"], ee=MAPR["ee"])
+                both=both, agree_tol=at_, fail_tol=ft_, xi=xi, eta=MAPR["eta"], ee=MAPR["ee"])
+
+
+def margin_over_est(CL):
+    """Smallest margin to the deciding threshold divided by the point's own grid estimate, over all map points (the undecided
+    rule needs 10; counting every point makes the bound a check, not a restatement of the rule): overall and per class."""
+    ok = np.ones_like(CL["undecided"])
+    ratio = CL["margin"] / CL["est"]
+    out = {"all": float(ratio[ok].min())}
+    for code, name in ((0, "AGREE"), (1, "MARGINAL"), (2, "FAIL")):
+        sel = ok & (CL["cls"] == code)
+        out[name] = float(ratio[sel].min()) if sel.any() else float("inf")
+    return out
 
 
 COLD = np.outer(TEMPS <= 700.0, FRACS >= 0.5)       # cold and near equilibrium
@@ -594,8 +608,9 @@ T_MAP = time.time() - t0
 assert not FAILS, FAILS
 GRID_EST = float(CL["est"].max())
 UNDEC = int(CL["undecided"].sum())
-print(f"map: {MAP['xi'].shape[2] * MAP['xi'].shape[3] * MAP['xi'].shape[4]} points x {len(READINGS)} readings x 2 grids solved in "
-      f"{T_MAP:.0f} s (here); failed solves: {len(FAILS)}")
+MOE = margin_over_est(CL)
+print(f"map: {MAP['xi'].shape[2] * MAP['xi'].shape[3] * MAP['xi'].shape[4]} points x {len(READINGS)} readings x 2 grids solved; "
+      f"failed solves: {len(FAILS)}")
 
 # %%
 hdr = f"{'':>9s} {'region':>7s} {'AGREE':>6s} {'MARGINAL':>9s} {'FAIL':>5s} {'undec.':>7s} {'total':>6s} {'min margin AGREE/FAIL':>24s}"
@@ -610,9 +625,11 @@ for ip, P in enumerate(PRESSURES):
           f"{176 - CNT[f'r3_agree_P{P}'] - CNT[f'r3_fail_P{P}'] - sum(CNT[f'r3_undecided_P{P}_{r}'] for r in REGIONS):9d} "
           f"{CNT[f'r3_fail_P{P}']:5d} {sum(CNT[f'r3_undecided_P{P}_{r}'] for r in REGIONS):7d} {176:6d}")
 say("Largest grid-error estimate of the band over the map: <<ge:.2e>> (the Richardson difference of 400 and 800 cells divided by 3, "
-    "largest over points and readings); smallest margin of any decided point to its threshold: <<mm:.2e>>; undecided points: <<un:d>> of "
+    "largest over points and readings); smallest margin of any decided point to its threshold: <<mm:.2e>>; smallest margin of any map point divided by that point's own grid estimate: <<mr:.1f>> "
+    "(AGREE <<ma:.1f>>, MARGINAL <<mg:.1f>>, FAIL <<mf:.1f>>; the undecided rule needs at least 10); undecided points: <<un:d>> of "
     "<<tot:d>>; points that satisfy both the AGREE and a FAIL condition (counted FAIL): <<bo:d>>.",
-    ge=GRID_EST, mm=float(CL["margin"][~CL["undecided"]].min()), un=UNDEC, tot=CL["cls"].size, bo=int(CL["both"].sum()))
+    ge=GRID_EST, mm=float(CL["margin"][~CL["undecided"]].min()), mr=MOE["all"], ma=MOE["AGREE"], mg=MOE["MARGINAL"], mf=MOE["FAIL"],
+    un=UNDEC, tot=CL["cls"].size, bo=int(CL["both"].sum()))
 
 # %%
 # Heat map of Delta = Eq 39 minus the band (0 inside) at every point, and xi against eta at three temperatures.
@@ -801,7 +818,7 @@ def halfunit_ratio(digits=None):
 # 1. "a higher pressure will cause a lower effectiveness factor": counted at fixed conversions (the same $\eta$ at every
 #    pressure; the paper's Eq 39 and the solve) over $T$ = 650 to 800 K and $\eta$ in {0.02, 0.05, 0.08, 0.11, 0.14} (all below the equilibrium
 #    conversion at every pressure and temperature, which is at least 0.19).
-# 2. "A larger value of the void fraction ... larger values of the effectiveness factors": the paper's own Eq 33 divides the rate by
+# 2. "a larger value of the void fraction (of the laboratory converter) would result in calculation of larger values of the effectiveness factors" (p. 609): the paper's own Eq 33 divides the rate by
 #    $1 - \epsilon$, so a larger $\epsilon$ raises the pellet rate and the Thiele modulus and **lowers** $\xi$. The page reports the contradiction (A6)
 #    and names no cause: the sign of $\xi(0.52) - \xi(0.40)$ at every map point and at TC.
 
@@ -852,8 +869,9 @@ say("**Pressure:** the solve gives $\\xi$ falling with pressure at <<ns:d>> of <
 # %% [markdown]
 # ## Validation
 #
-# - **V1 Second routes.** Shooting and `solve_bvp` against the finite-volume solve at TC and the edge rows (the check values),
-#   the equilibrium on the logarithmic form against the root of $V_3$, Eq 19 against Eq 1, the complex-step derivative against a central
+# - **V1 Second routes.** Shooting against `solve_bvp` at TC and three edge rows; finite volumes against shooting at TC. Shooting and `solve_bvp`
+#   are other discretisations of the same E9 equations, so they are a second route for the finite-volume solve at TC (gap printed below), and the shooting
+#   check rows reproduce the plan's independent script. Also the equilibrium on the logarithmic form against the root of $V_3$, Eq 19 against Eq 1, the complex-step derivative against a central
 #   difference, and Eq 39's roots by `numpy.roots`.
 # - **V2 Grid ladder** at TC: orders and Richardson above, the round-off companion bound and `residual_check`.
 # - **V3 Analytical limits.** E15 approached linearly; B1.1's first-order closed form recovered by the same `Pellet` with $R(y) = y$.
@@ -893,10 +911,11 @@ V = {}
 V.update(v_routes())
 V["v1_complex_step_gap"] = deriv_gap()
 V["v3_first_order_gap"] = first_order_gap()
-say("Shooting against `solve_bvp` at TC and the three edge rows: largest relative gap <<a:.1e>>. Complex step against a central difference of "
+say("Shooting against `solve_bvp` at TC and the three edge rows: largest relative gap <<a:.1e>>; finite volumes (Richardson of 800 and 1600 cells) against shooting at TC: <<tcg:.1e>>. Complex step against a central difference of "
     "the rate at equilibrium: <<b:.1e>>. B1.1's `Pellet` with $R(y) = y$ at $\\phi$ = 3 against $3(\\phi\\coth\\phi - 1)/\\phi^2$: <<c:.1e>> (200 cells). "
     "$u_\\mathrm{ref}$ independence (E18): <<d:.1e>>.",
-    a=V["v1_shoot_vs_bvp_gap"], b=V["v1_complex_step_gap"], c=V["v3_first_order_gap"], d=UREF_GAP)
+    a=V["v1_shoot_vs_bvp_gap"], b=V["v1_complex_step_gap"], c=V["v3_first_order_gap"], d=UREF_GAP,
+    tcg=abs(XI_TC_FV / XI_TC_SHOOT - 1.0))
 
 # %%
 # Typed constants against the printed strings (half-units of the last printed digit).
@@ -930,6 +949,9 @@ M0.update(CNT)
 M0["r2_xi_uref_gap"] = UREF_GAP
 M0["r3_largest_grid_estimate"] = GRID_EST
 M0["r3_undecided_points"] = UNDEC
+M0["r3_min_margin_over_estimate"] = MOE["all"]
+M0["r3_agree_tolerance"] = CL["agree_tol"]
+M0["r3_fail_tolerance"] = CL["fail_tol"]
 M0["r3_halfunit_threshold_ratio"] = halfunit_ratio()
 M0["v5_typed_constants_equal_printed"] = N_OK
 
@@ -948,7 +970,8 @@ BOUNDS = {
     "r2_ladder_gap_over_err": (None, 10.0, "chosen", "the Richardson value lies within ten error estimates of shooting"),
     "r2_roundoff_over_finest": (None, 1e-2, "chosen", "round-off at least 100 times below the finest difference"),
     "r2_xi_uref_gap": (None, 1e-9, "identity", None),
-    "r3_largest_grid_estimate": (None, 1e-4, "chosen", "the largest grid estimate stays below 1e-4, several times below the smallest decided margin printed above"),
+    "r3_largest_grid_estimate": (None, 1e-4, "chosen", "stays below 1e-4; the undecided rule uses each point's own estimate"),
+    "r3_min_margin_over_estimate": (10.0, None, "chosen", "the undecided rule: every map point lies at least ten of its own grid-error estimates from its threshold"),
     "r3_anchor_route_gap": (None, 1e-8, "tolerance", None),
     "r3_halfunit_threshold_ratio": (1.0e3, None, "chosen", "printed precision at least 1000 times below the smallest threshold"),
     "v1_shoot_vs_bvp_gap": (None, 1e-7, "tolerance", None),
@@ -1024,14 +1047,17 @@ def part_eqline(**kw):
     return eq_line_values(**kw)[0]
 
 
-def part_map(table=TABLE, ns=(400, 800), readings=None, range_rule=True):
+def part_map(table=TABLE, ns=(400, 800), readings=None, range_rule=True, agree_tol=None, fail_tol=None):
     if ns == (400, 800):
-        cl = classify(MAP, table, readings, range_rule)
+        cl = classify(MAP, table, readings, range_rule, agree_tol, fail_tol)
     else:
-        cl = classify(run_map(ns), table, readings, range_rule)
+        cl = classify(run_map(ns), table, readings, range_rule, agree_tol, fail_tol)
     out = count_claims(cl)
     out["r3_largest_grid_estimate"] = float(cl["est"].max())
     out["r3_undecided_points"] = int(cl["undecided"].sum())
+    out["r3_min_margin_over_estimate"] = margin_over_est(cl)["all"]
+    out["r3_agree_tolerance"] = cl["agree_tol"]
+    out["r3_fail_tolerance"] = cl["fail_tol"]
     return out
 
 
@@ -1061,6 +1087,8 @@ DEFECTS = [
                                                    (part_anchors, dict(const=with_c(ideal_gas=True)))]),
     ("Eq 38 read as D proportional to P", [(part_tc, dict(const=with_c(eq38_P_exponent=1.0))),
                                            (p_trend, dict(const=with_c(eq38_P_exponent=1.0)))]),
+    ("AGREE tolerance 0.03 instead of 0.02", [(part_map, dict(agree_tol=0.03))]),
+    ("FAIL tolerance 0.12 instead of 0.10", [(part_map, dict(fail_tol=0.12))]),
     ("map solved on 50 and 100 cells", [(part_map, dict(ns=(50, 100)))]),
     ("band of one reading (A2a/A3a) instead of four", [(part_map, dict(readings=(0,)))]),
     ("FAIL range rule (Eq 39 outside [0, 1]) dropped", [(part_map, dict(range_rule=False))]),
@@ -1138,14 +1166,14 @@ say("**Eq 39 is a faithful summary of the paper's own pellet model in the middle
     "or elsewhere (<<fe:d>>). Reading-free anchors, which do not depend on $\\delta$ or Eq 37: on the equilibrium line Eq 39 exceeds 1, which this pellet cannot (E18), below $T^*$ = <<t1:.1f>>, "
     "<<t2:.1f>> and <<t3:.1f>> K; at 650 K it is <<x1:.2f>>, <<x2:.2f>> and <<x3:.2f>> against the closed-form limit E15 of <<l1:.3f>>, <<l2:.3f>> and <<l3:.3f>>; its intercept at "
     "$\\eta \\to 0$ turns negative above $T_0$ = <<z1:.1f>>, <<z2:.1f>> and <<z3:.1f>> K. The largest grid-error estimate of the band is <<ge:.1e>>, the smallest decided margin "
-    "<<mm:.1e>>, and <<un:d>> points are undecided. The printed precision of Table I moves Eq 39 at TC by at most <<hu:.1e>>.",
+    "<<mm:.1e>>, and <<un:d>> points are undecided; the smallest margin of any map point is <<mr:.1f>> of its own grid-error estimates. The printed precision of Table I moves Eq 39 at TC by at most <<hu:.1e>>.",
     a1=AG[150], a2=AG[225], a3=AG[300], f1=FL[150], f2=FL[225], f3=FL[300], m1=176 - AG[150] - FL[150] - UN[150], m2=176 - AG[225] - FL[225] - UN[225],
     m3=176 - AG[300] - FL[300] - UN[300], b1=CNT["r3_agree_P150_mid"], b2=CNT["r3_agree_P225_mid"], b3=CNT["r3_agree_P300_mid"],
     g1=CNT["r3_fail_P150_mid"], g2=CNT["r3_fail_P225_mid"], g3=CNT["r3_fail_P300_mid"], ft=sum(FL.values()),
     fc=CNT["r3_fail_cold_near_eq_total"], fh=CNT["r3_fail_hot_low_total"], fe=CNT["r3_fail_elsewhere_total"],
     t1=AN["r3_Tstar_P150"], t2=AN["r3_Tstar_P225"], t3=AN["r3_Tstar_P300"], x1=EQ_LINE[150][0], x2=EQ_LINE[225][0], x3=EQ_LINE[300][0],
     l1=EQ_LINE[150][1], l2=EQ_LINE[225][1], l3=EQ_LINE[300][1], z1=AN["r3_T0_P150"], z2=AN["r3_T0_P225"], z3=AN["r3_T0_P300"],
-    ge=GRID_EST, mm=float(CL["margin"][~CL["undecided"]].min()), un=UNDEC, hu=HU)
+    ge=GRID_EST, mm=float(CL["margin"][~CL["undecided"]].min()), un=UNDEC, hu=HU, mr=MOE["all"])
 
 # %% [markdown]
 # **What the page does not claim.** Agreement with experiment (the paper's Figure 4 compares with Nielsen's data, which are only plotted, and
@@ -1196,6 +1224,9 @@ SAYS = {
     "r3_agree_P150": ["110"], "r3_agree_P225": ["105"], "r3_agree_P300": ["127"],
     "r3_fail_P150": ["23"], "r3_fail_P225": ["31"], "r3_fail_P300": ["15"],
     "r3_fail_P150_mid": ["0"], "r3_fail_P225_mid": ["0"], "r3_fail_P300_mid": ["0"],
+    "r3_agree_tolerance": ["0.02"], "r3_fail_tolerance": ["0.10"],
+    "r3_agree_P150_mid": ["48"], "r3_agree_P225_mid": ["46"], "r3_agree_P300_mid": ["45"],
+    "r3_min_margin_over_estimate": ["25.9"], "r3_largest_grid_estimate": ["3.2e-5"],
     "r2_xi_TC": ["0.695120"], "r2_band_low": ["0.658981"], "r2_band_high": ["0.695120"],
     "r3_Tstar_P150": ["717.1"], "r3_Tstar_P225": ["731.0"], "r3_Tstar_P300": ["704.3"],
     "r4_p_trend_solve": ["80"], "r4_p_trend_n": ["80"], "r4_eps_sign_negative": ["528"], "r4_eps_sign_n": ["528"],

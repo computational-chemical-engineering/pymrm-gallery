@@ -35,7 +35,7 @@ reference_read_from:
     effectiveness-factor polynomial (Eq 39, Table I) and Eq 40. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 106
+runtime_seconds: 102
 datasets:
   - dyson-simon-1968-printed.csv
   - dyson-simon-1968-table1.csv
@@ -44,7 +44,7 @@ datasets:
 validation:
   - "PRIMARY - an independent solve of the printed pellet model against Eq 39 on a fixed map (three pressures, sixteen temperatures, eleven conversions), under four readings of the two unstated inputs (delta in Eq 34, the inerts of Eq 37), with the AGREE, MARGINAL and FAIL rule fixed before the run: Eq 39 agrees within the AGREE tolerance of the band of the readings at 110 <!-- claim: r3_agree_P150 --> , 105 <!-- claim: r3_agree_P225 --> and 127 <!-- claim: r3_agree_P300 --> of the 176 points at 150, 225 and 300 atm and fails at 23 <!-- claim: r3_fail_P150 -->, 31 <!-- claim: r3_fail_P225 --> and 15 <!-- claim: r3_fail_P300 -->. In the middle band of conversions it fails at 0 <!-- claim: r3_fail_P150_mid -->, 0 <!-- claim: r3_fail_P225_mid --> and 0 <!-- claim: r3_fail_P300_mid --> points"
   - "reading-free anchors by find_roots with an independent second route: on the equilibrium line Eq 39 exceeds 1, which the pellet cannot, for temperatures lower than T* = 717.1 <!-- claim: r3_Tstar_P150 -->, 731.0 <!-- claim: r3_Tstar_P225 --> and 704.3 <!-- claim: r3_Tstar_P300 --> K"
-  - "the effectiveness factor at the test condition of the notebook is 0.695120 <!-- claim: r2_xi_TC --> by finite volumes, shooting and solve_bvp, inside the reading band from 0.658981 <!-- claim: r2_band_low --> to 0.695120 <!-- claim: r2_band_high -->; the finite-volume ladder is second order and the largest grid estimate on the map is a bound claim"
+  - "the effectiveness factor at the test condition of the notebook is 0.695120 <!-- claim: r2_xi_TC --> by finite volumes, shooting and solve_bvp, inside the reading band from 0.658981 <!-- claim: r2_band_low --> to 0.695120 <!-- claim: r2_band_high -->; the finite-volume ladder is second order and the largest grid estimate on the map is 3.2e-5 <!-- claim: r3_largest_grid_estimate -->, with the map point nearest to its threshold 25.9 <!-- claim: r3_min_margin_over_estimate --> of its own estimates from it"
   - "the two printed qualitative statements: a higher pressure gives a lower effectiveness factor at 80 <!-- claim: r4_p_trend_solve --> of 80 <!-- claim: r4_p_trend_n --> fixed points (holds); a larger void fraction gives larger effectiveness factors: contradicted by the paper's own Eq 33 at 528 <!-- claim: r4_eps_sign_negative --> of 528 <!-- claim: r4_eps_sign_n --> map points"
 
 adds: >
