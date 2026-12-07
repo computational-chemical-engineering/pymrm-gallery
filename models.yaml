@@ -4438,7 +4438,7 @@ models:
       checks the limit cycles at the selected figure-caption values and examines how far the limit of an infinite activation energy
       carries to a finite one.
     section: D
-    status: planned
+    status: published
     page: pages/D2.4-uppal-ray-poore-cstr-multiplicity/
     tier: T0
     priority: P1
