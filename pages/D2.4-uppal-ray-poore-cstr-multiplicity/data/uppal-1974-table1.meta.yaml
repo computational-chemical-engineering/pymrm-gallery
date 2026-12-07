@@ -1,0 +1,54 @@
+dataset_id: uppal-1974-table1
+title: "Uppal, Ray and Poore (1974) Table 1: the seven numerical cases at gamma -> infinity (folds, Hopf points, Da*)"
+status: complete
+
+source:
+  authors: ["Uppal, A.", "Ray, W. H.", "Poore, A. B."]
+  year: 1974
+  title: "On the dynamic behavior of continuous stirred tank reactors"
+  container: "Chemical Engineering Science 29(4) 967-985"
+  doi: "10.1016/0009-2509(74)80089-8"
+  access: >
+    PDF with 300 ppi bilevel page images held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 1, journal p. 975 (PDF page 9, printed rotated by 90 degrees)"
+  resolution: "PDF page 9 at 300 ppi (native), rotated and read at full resolution"
+  operator: "Claude Opus 5.5 (assisted, planning stage)"
+  date: 2026-12-07
+  estimated_error: >
+    printed precision (4 or 5 decimals; Da* 2 to 4 significant digits); entries kept as strings. The paper
+    does not state its rounding rule: of the 44 numeric cells of the m, s and Da columns, 21 round to the
+    closed-form value, 20 more equal its truncation, 3 match neither (see d24_PLAN.md R4).
+
+conditions: >
+  gamma -> infinity (p. 974: "In each of the numerical examples we have solved Eqs. (3) and (4) with
+  gamma -> infinity") and x2c = 0 (Fig. 4 legend, p. 973; the cases are the circled points 1-7 of Fig. 4).
+  m1, m2: conversions at the folds (roots of Eq 9) with Da1, Da2 the Damkohler numbers there; s1, s2: roots
+  of Eq 23 (tr A = 0) with Da3, Da4; Da*: the Damkohler number at which a limit cycle disappears (text,
+  pp. 977-980). Empty cells are blank in the table.
+
+columns:
+  - {name: case, unit: "-", description: "case number"}
+  - {name: beta, unit: "-", description: "dimensionless heat transfer coefficient hA tau/(V rho Cp), as printed"}
+  - {name: B, unit: "-", description: "dimensionless adiabatic temperature rise gamma (-dH) cAf/(rho Cp Tf), as printed"}
+  - {name: region, unit: "-", description: "region of Fig. 4, as printed"}
+  - {name: delta_signs, unit: "-", description: "signs of delta1, delta2 as printed (';' separates two entries)"}
+  - {name: m1, unit: "-", description: "conversion at the lower fold, as printed"}
+  - {name: Da1, unit: "-", description: "Da at m1, as printed"}
+  - {name: m2, unit: "-", description: "conversion at the upper fold, as printed"}
+  - {name: Da2, unit: "-", description: "Da at m2, as printed"}
+  - {name: s1, unit: "-", description: "lower root of tr A = 0, as printed"}
+  - {name: Da3, unit: "-", description: "Da at s1, as printed"}
+  - {name: s2, unit: "-", description: "upper root of tr A = 0, as printed"}
+  - {name: Da4, unit: "-", description: "Da at s2, as printed"}
+  - {name: Da_star, unit: "-", description: "Da at which the limit cycle disappears, as printed"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

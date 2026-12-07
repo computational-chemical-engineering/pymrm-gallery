@@ -1,0 +1,39 @@
+dataset_id: check-values
+title: "Independent check values for the page's closed forms and Table 1 reading at one test condition"
+status: complete
+
+source:
+  authors: ["Uppal, A.", "Ray, W. H.", "Poore, A. B."]
+  year: 1974
+  title: "On the dynamic behavior of continuous stirred tank reactors"
+  container: "Chemical Engineering Science 29(4) 967-985"
+  doi: "10.1016/0009-2509(74)80089-8"
+  access: >
+    The equations are those of Uppal, Ray and Poore (1974): Eqs 3 and 4 (the model), Eqs 7 to 14 (steady states and
+    folds), Eqs 17 to 27 (Jacobian, determinant, trace and the cubic of Eq 23), Eqs 28 and 29 (lines S and SM at
+    gamma -> infinity) and Eqs 31 to 33 (direction of the periodic branch), with Table 1 (p. 975) and the figure
+    captions, as listed in the build plan's equations file. The values are not read from the paper but computed from
+    its equations by a second route (complex-step Jacobian roots, a nested root search, the first Lyapunov
+    coefficient, DOP853); the Table 1 rows compare those values with the printed strings in half-units.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-11 to 1e-9) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script d24_check_values.py (numpy and scipy, no pymrm, no page code), 2026-12-07"
+  date: 2026-12-07
+  estimated_error: "none beyond floating point for the closed-form rows; the limit-cycle rows carry the DOP853 tolerance (rtol 1e-12 against 1e-13), within each row's rtol"
+
+conditions: >
+  Test condition P: gamma = 20, x2c = -2, beta = 3, B = 18.5 (the panel values of Fig. 2(e), a page choice; region IV).
+  Rows P_ are the folds, Hopf points, Eqs 19 and 20 at x1s = 0.45, the lines M, S, SM at P's gamma, x2c and beta, and
+  the printed forms of Eqs 9 and 10 (single-route rows by design). Rows INF_ are the lines at gamma -> infinity,
+  x2c = 0, 1 + beta = 4 and the zero lines of delta1 and delta2. Rows T1_ are Table 1's seven cases at gamma -> infinity,
+  x2c = 0: every x and Da cell, the half-unit counts, Eqs 31 and 32, the Lyapunov coefficient and omega. Rows G40_ are the
+  region classification at gamma = 40 against infinity, rows LC_ the case-6 limit cycle at Da = 0.320 and the Hopf periods.
+  All quantities are dimensionless.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; the prefix says the test condition"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -1,0 +1,1025 @@
+{
+  "page": "D2.4",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "typed_constants_equal_printed": {
+      "kind": "exact",
+      "value": 15
+    },
+    "typed_constants_total": {
+      "kind": "exact",
+      "value": 15,
+      "structural": true,
+      "note": "the number of typed constants compared with printed strings"
+    },
+    "r1_fold_gap": {
+      "kind": "bound",
+      "value": 5.70389430505073e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate: relative gap at most 1e-9"
+    },
+    "r1_fold_Da_gap": {
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r1_hopf_gap": {
+      "kind": "bound",
+      "value": 6.962785498822004e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r1_hopf_Da_gap": {
+      "kind": "bound",
+      "value": 1.839188260659053e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r1_omega_gap": {
+      "kind": "bound",
+      "value": 3.83026943495679e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r1_eq19_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r1_eq20_gap": {
+      "kind": "bound",
+      "value": 1.738770326976835e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r2_P_m1": {
+      "kind": "value",
+      "value": 0.3131980086487078,
+      "rtol": 1e-06
+    },
+    "r2_P_m2": {
+      "kind": "value",
+      "value": 0.5839289607674182,
+      "rtol": 1e-06
+    },
+    "r2_P_s1": {
+      "kind": "value",
+      "value": 0.2870117777810898,
+      "rtol": 1e-06
+    },
+    "r2_P_s2": {
+      "kind": "value",
+      "value": 0.8869824454275762,
+      "rtol": 1e-06
+    },
+    "r2_P_Da_ignition": {
+      "kind": "value",
+      "value": 0.48016836872484,
+      "rtol": 1e-06
+    },
+    "r2_P_Da_extinction": {
+      "kind": "value",
+      "value": 0.45214619313655646,
+      "rtol": 1e-06
+    },
+    "r2_P_hysteresis_width": {
+      "kind": "value",
+      "value": 0.028022175588283516,
+      "rtol": 1e-06
+    },
+    "r2_P_Da3": {
+      "kind": "value",
+      "value": 0.4790888864433599,
+      "rtol": 1e-06
+    },
+    "r2_P_Da4": {
+      "kind": "value",
+      "value": 0.7847429014664946,
+      "rtol": 1e-06
+    },
+    "r2_P_omega1": {
+      "kind": "value",
+      "value": 0.4556787651694223,
+      "rtol": 1e-06
+    },
+    "r2_P_omega2": {
+      "kind": "value",
+      "value": 4.748110030889966,
+      "rtol": 1e-06
+    },
+    "r3_P_B_M": {
+      "kind": "value",
+      "value": 16.79754601226994,
+      "rtol": 1e-06
+    },
+    "r3_P_B_S": {
+      "kind": "value",
+      "value": 10.818930766862728,
+      "rtol": 1e-06
+    },
+    "r3_P_B_SM": {
+      "kind": "value",
+      "value": 20.925349393354082,
+      "rtol": 1e-06
+    },
+    "r3_P_M_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r3_P_S_gap": {
+      "kind": "bound",
+      "value": 5.73022002182961e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r3_P_SM_gap": {
+      "kind": "bound",
+      "value": 2.2071448823251148e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r3_INF_B_M": {
+      "kind": "value",
+      "value": 16.0,
+      "rtol": 1e-06
+    },
+    "r3_INF_B_S": {
+      "kind": "value",
+      "value": 10.47213595499958,
+      "rtol": 1e-06
+    },
+    "r3_INF_B_SM": {
+      "kind": "value",
+      "value": 21.333333333333332,
+      "rtol": 1e-06
+    },
+    "r3_INF_M_gap": {
+      "kind": "bound",
+      "value": 1.1102230246251568e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r3_INF_S_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r3_INF_SM_gap": {
+      "kind": "bound",
+      "value": 1.4988010832439637e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r4_cells_round": {
+      "kind": "exact",
+      "value": 21,
+      "margin": 0.004535005693999894,
+      "min_margin": 1e-09
+    },
+    "r4_cells_trunc_only": {
+      "kind": "exact",
+      "value": 20,
+      "margin": 0.004535005693999894,
+      "min_margin": 1e-09
+    },
+    "r4_cells_neither": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.004535005693999894,
+      "min_margin": 1e-09
+    },
+    "r4_cells_total": {
+      "kind": "exact",
+      "value": 44,
+      "structural": true,
+      "note": "the number of numeric Table 1 cells (44)"
+    },
+    "r4_regions_match": {
+      "kind": "exact",
+      "value": 7
+    },
+    "r4_route_gap_x": {
+      "kind": "bound",
+      "value": 6.6227583892843145e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r4_route_gap_Da": {
+      "kind": "bound",
+      "value": 1.868747251527539e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r4_route_cases_same_count": {
+      "kind": "exact",
+      "value": 7
+    },
+    "r4_closest_call_halfunits": {
+      "kind": "value",
+      "value": 0.004535005693999894,
+      "rtol": 1e-06
+    },
+    "r2_c1_hysteresis_width": {
+      "kind": "value",
+      "value": 0.03750534490068946,
+      "rtol": 1e-06
+    },
+    "r2_c2_hysteresis_width": {
+      "kind": "value",
+      "value": 0.03591454540767065,
+      "rtol": 1e-06
+    },
+    "r2_c3_hysteresis_width": {
+      "kind": "value",
+      "value": 0.019140645256434538,
+      "rtol": 1e-06
+    },
+    "r2_c4_hysteresis_width": {
+      "kind": "value",
+      "value": 0.0004900798749388202,
+      "rtol": 1e-06
+    },
+    "r2_c7_hysteresis_width": {
+      "kind": "value",
+      "value": 0.0006013466463099526,
+      "rtol": 1e-06
+    },
+    "r4_c3_Da3_halfunits": {
+      "kind": "value",
+      "value": -19.3864662312206,
+      "rtol": 1e-06
+    },
+    "r4_c4_s2_halfunits": {
+      "kind": "value",
+      "value": 27.98352413128,
+      "rtol": 1e-06
+    },
+    "r4_c4_Da4_halfunits": {
+      "kind": "value",
+      "value": -4.4079994981104,
+      "rtol": 1e-06
+    },
+    "r4_c3_Da3_minus_text_low": {
+      "kind": "value",
+      "value": 0.00011067668843897649,
+      "rtol": 1e-06
+    },
+    "r4_c3_text_high_minus_Da3": {
+      "kind": "value",
+      "value": 6.932331156102312e-05,
+      "rtol": 1e-06
+    },
+    "r4_c3_Da3_inside_text_bracket": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 6.932331156102312e-05,
+      "min_margin": 1e-09
+    },
+    "r5_hopf_points": {
+      "kind": "exact",
+      "value": 12,
+      "structural": true,
+      "note": "twelve of the fourteen roots of tr A = 0 in Table 1 are Hopf points; the two saddles of cases 1 and 2 are excluded by their omega^2 < 0, which no argument of the page moves"
+    },
+    "r5_sign_agree_printed": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.012984794506625992,
+      "min_margin": 1e-09
+    },
+    "r5_sign_printed_total": {
+      "kind": "exact",
+      "value": 12,
+      "structural": true,
+      "note": "the number of printed signs of delta1, delta2 in Table 1"
+    },
+    "r5_sign_agree_l1": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.012984794506625992,
+      "min_margin": 1e-09
+    },
+    "r5_zero_line_beta3": {
+      "kind": "value",
+      "value": 11.015849092659844,
+      "rtol": 1e-06
+    },
+    "r5_zero_line_gap_beta3": {
+      "kind": "bound",
+      "value": 1.2900371633332433e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r5_zero_line_beta0p8": {
+      "kind": "value",
+      "value": 11.168404074623457,
+      "rtol": 1e-06
+    },
+    "r5_zero_line_gap_beta0p8": {
+      "kind": "bound",
+      "value": 1.1451742933211482e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "agreement gate"
+    },
+    "r5_c6_B_margin_to_delta1_zero": {
+      "kind": "value",
+      "value": 0.015849092659843578,
+      "rtol": 1e-06
+    },
+    "r5_c6_B_margin_rel": {
+      "kind": "value",
+      "value": 0.0014408266054403253,
+      "rtol": 1e-06
+    },
+    "r6_patterns_reproduced": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.003945376693355508,
+      "min_margin": 1e-09
+    },
+    "r6_patterns_total": {
+      "kind": "exact",
+      "value": 15,
+      "structural": true,
+      "note": "the number of caption values (fifteen)"
+    },
+    "r6_stable_cycles_found": {
+      "kind": "exact",
+      "value": 14
+    },
+    "r6_stable_cycles_stated": {
+      "kind": "exact",
+      "value": 14,
+      "structural": true,
+      "note": "the number of statements about a stable cycle in the text"
+    },
+    "r6_unstable_cycles_found": {
+      "kind": "exact",
+      "value": 4
+    },
+    "r6_unstable_cycles_stated": {
+      "kind": "exact",
+      "value": 4,
+      "structural": true,
+      "note": "the number of statements about an unstable cycle in the text"
+    },
+    "r6_statements_reproduced": {
+      "kind": "exact",
+      "value": 33
+    },
+    "r6_statements_total": {
+      "kind": "exact",
+      "value": 33,
+      "structural": true,
+      "note": "the number of statements tested"
+    },
+    "r6_cn_period_orders_outside_window": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.35519504332687235,
+      "min_margin": 1e-09
+    },
+    "r6_cn_period_orders_total": {
+      "kind": "exact",
+      "value": 3,
+      "structural": true,
+      "note": "the number of triples of the ladder"
+    },
+    "r6_cn_period_gap_rel": {
+      "kind": "bound",
+      "value": 1.7591921756853619e-07,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "the Richardson limit within 1e-6 of the check value"
+    },
+    "r6_cn_period_gap_over_estimate": {
+      "kind": "bound",
+      "value": 0.024427001327292606,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "within three Richardson error estimates"
+    },
+    "r6_cn_amp_orders_outside_window": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.26111027644582496,
+      "min_margin": 1e-09
+    },
+    "r6_cn_amp_orders_total": {
+      "kind": "exact",
+      "value": 3,
+      "structural": true,
+      "note": "the number of triples of the ladder"
+    },
+    "r6_cn_amp_gap_rel": {
+      "kind": "bound",
+      "value": 8.292932435606607e-08,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "the Richardson limit within 1e-6 of the check value"
+    },
+    "r6_cn_amp_gap_over_estimate": {
+      "kind": "bound",
+      "value": 0.01563465530019767,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "within three Richardson error estimates"
+    },
+    "r6_cn_single_cycle_orders_in_window": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.14269807762029013,
+      "min_margin": 1e-09
+    },
+    "r6_cn_amp_spread_order": {
+      "kind": "value",
+      "value": 2.9804573953005944,
+      "rtol": 0.001
+    },
+    "r6_cn_roundoff_over_finest_difference": {
+      "kind": "bound",
+      "value": 3.429374983306393e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "Newton tolerance times steps at least 1000 times below the finest difference"
+    },
+    "r6_cn_period_shift_over_estimate": {
+      "kind": "bound",
+      "value": 197.50935561876835,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "a 0.1 % shift of Da moves the period by more than its error estimate"
+    },
+    "r6_onset_linear_gap_rel": {
+      "kind": "bound",
+      "value": 2.9357834620161333e-06,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "the linear extrapolation within 1e-3 of 2 pi / omega2"
+    },
+    "r6_onset_gap_over_estimate": {
+      "kind": "bound",
+      "value": 0.9936814201552665,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "within three times the difference of the linear and quadratic extrapolations"
+    },
+    "r6_onset_quadratic_gap_rel": {
+      "kind": "bound",
+      "value": 1.8667937062462753e-08,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "the quadratic extrapolation within 1e-6 of 2 pi / omega2"
+    },
+    "r6_onset_period_hopf": {
+      "kind": "value",
+      "value": 2.0015725778555438,
+      "rtol": 1e-08
+    },
+    "r6_onset_march_vs_shot_period": {
+      "kind": "bound",
+      "value": 4.697324423050215e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "DOP853 rtol 1e-9 over 200 periods"
+    },
+    "r6_onset_march_vs_shot_amplitude": {
+      "kind": "bound",
+      "value": 1.5055040985969235e-06,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "DOP853 rtol 1e-9 over 200 periods"
+    },
+    "r7_cases_same_region": {
+      "kind": "exact",
+      "value": 3
+    },
+    "r7_route2_agrees_with_route1": {
+      "kind": "exact",
+      "value": 7
+    },
+    "r7_critical_cases": {
+      "kind": "exact",
+      "value": 4
+    },
+    "r7_c2_gamma_critical": {
+      "kind": "value",
+      "value": 88.68221122611402,
+      "rtol": 1e-06
+    },
+    "r7_c4_gamma_critical": {
+      "kind": "value",
+      "value": 324.00000000004627,
+      "rtol": 1e-06
+    },
+    "r7_c6_gamma_critical": {
+      "kind": "value",
+      "value": 75.91096107861472,
+      "rtol": 1e-06
+    },
+    "r7_c7_gamma_critical": {
+      "kind": "value",
+      "value": 3790.515631606979,
+      "rtol": 1e-06
+    },
+    "r7_gamma_all_same": {
+      "kind": "value",
+      "value": 3790.515631606979,
+      "rtol": 1e-06
+    },
+    "r7_route2_critical_pairs_agree": {
+      "kind": "exact",
+      "value": 4
+    },
+    "v1_jacobian_max_rel_error": {
+      "kind": "bound",
+      "value": 3.5270442526463755e-11,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "central-difference truncation and round-off"
+    },
+    "v2_orders_outside_window": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.2725587977578402,
+      "min_margin": 1e-09
+    },
+    "v2_orders_total": {
+      "kind": "exact",
+      "value": 4,
+      "structural": true,
+      "note": "the number of points whose order is measured (m1, m2, s1, s2)"
+    },
+    "v2_shortcut_vs_extrapolated": {
+      "kind": "bound",
+      "value": 2.045202451195216e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "the extrapolated limit of the ladder equals the shortcut within 1e-4 (the extrapolation leaves an error of order 1/gamma^2)"
+    },
+    "v2_roundoff_over_finest_difference": {
+      "kind": "bound",
+      "value": 2.8753700972731778e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "round-off at least 1000 times below the finest difference"
+    },
+    "v5_brackets_containing_closed_form": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 1.2118724840193273e-05,
+      "min_margin": 1e-09
+    },
+    "v5_brackets_total": {
+      "kind": "exact",
+      "value": 4,
+      "structural": true,
+      "note": "two folds and two Hopf points at P"
+    },
+    "v5_max_bracket_width": {
+      "kind": "value",
+      "value": 0.0050000000000000044,
+      "rtol": 1e-06
+    },
+    "check_values_worst_gap": {
+      "kind": "bound",
+      "value": 4.668976316679618e-11,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "assert_check_values raises before any claim when a row misses its rtol, so a defect in a function stops the page instead of moving this number"
+    },
+    "check_values_rows": {
+      "kind": "exact",
+      "value": 132,
+      "structural": true,
+      "note": "the number of rows of data/check_values.csv"
+    }
+  },
+  "quoted": {
+    "r1_fold_gap": [
+      "at most 1e-9"
+    ],
+    "r3_P_M_gap": [
+      "at most 1e-9"
+    ],
+    "r2_P_Da_ignition": [
+      "0.480168"
+    ],
+    "r2_P_Da_extinction": [
+      "0.452146"
+    ],
+    "r2_P_hysteresis_width": [
+      "0.028022"
+    ],
+    "r4_cells_total": [
+      "44"
+    ],
+    "r4_cells_round": [
+      "21"
+    ],
+    "r4_cells_trunc_only": [
+      "20"
+    ],
+    "r4_cells_neither": [
+      "3"
+    ],
+    "r4_regions_match": [
+      "7"
+    ],
+    "r5_sign_agree_printed": [
+      "12"
+    ],
+    "r5_sign_printed_total": [
+      "12"
+    ],
+    "r4_c3_Da3_halfunits": [
+      "-19.386"
+    ],
+    "r4_c3_Da3_minus_text_low": [
+      "0.00011"
+    ],
+    "r4_c3_text_high_minus_Da3": [
+      "0.000069"
+    ],
+    "r4_c4_s2_halfunits": [
+      "27.984"
+    ],
+    "r4_c4_Da4_halfunits": [
+      "-4.408"
+    ],
+    "r5_sign_agree_l1": [
+      "12"
+    ],
+    "r5_hopf_points": [
+      "12"
+    ],
+    "r5_c6_B_margin_to_delta1_zero": [
+      "0.0158"
+    ],
+    "r6_statements_reproduced": [
+      "33"
+    ],
+    "r6_statements_total": [
+      "33"
+    ],
+    "r7_cases_same_region": [
+      "3"
+    ],
+    "r7_gamma_all_same": [
+      "3790.5"
+    ],
+    "v5_brackets_containing_closed_form": [
+      "4"
+    ],
+    "v5_brackets_total": [
+      "4"
+    ]
+  },
+  "breaks": {
+    "r1_fold_gap": [
+      "model x2c = -1 where the closed forms keep -2",
+      "closed forms with x2c = -1 where the model keeps -2",
+      "Eq 9 constant term as printed",
+      "Eq 10 leading factor 2 as printed"
+    ],
+    "r1_fold_Da_gap": [
+      "model x2c = -1 where the closed forms keep -2",
+      "closed forms with x2c = -1 where the model keeps -2",
+      "Eq 9 constant term as printed",
+      "Eq 10 leading factor 2 as printed"
+    ],
+    "r1_hopf_gap": [
+      "model x2c = -1 where the closed forms keep -2",
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r1_hopf_Da_gap": [
+      "model x2c = -1 where the closed forms keep -2",
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r1_omega_gap": [
+      "model x2c = -1 where the closed forms keep -2",
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r1_eq19_gap": [
+      "model x2c = -1 where the closed forms keep -2",
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r1_eq20_gap": [
+      "model x2c = -1 where the closed forms keep -2",
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r3_P_B_M": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r3_P_B_S": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r3_P_B_SM": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r3_P_M_gap": [
+      "model x2c = -1 where the closed forms keep -2",
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r3_P_S_gap": [
+      "model x2c = -1 where the closed forms keep -2",
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r3_P_SM_gap": [
+      "model x2c = -1 where the closed forms keep -2",
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r3_INF_B_M": [
+      "gamma-infinity lines with beta 3.1 in the closed forms"
+    ],
+    "r3_INF_B_S": [
+      "gamma-infinity lines with beta 3.1 in the closed forms"
+    ],
+    "r3_INF_B_SM": [
+      "gamma-infinity lines with beta 3.1 in the closed forms"
+    ],
+    "r3_INF_M_gap": [
+      "gamma-infinity lines with beta 3.1 in the closed forms"
+    ],
+    "r3_INF_S_gap": [
+      "gamma-infinity lines with beta 3.1 in the closed forms"
+    ],
+    "r3_INF_SM_gap": [
+      "gamma-infinity lines with beta 3.1 in the closed forms"
+    ],
+    "r2_P_m1": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r2_P_m2": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r2_P_s1": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r2_P_s2": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r2_P_Da_ignition": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r2_P_Da_extinction": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r2_P_hysteresis_width": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r2_P_Da3": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r2_P_Da4": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r2_P_omega1": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r2_P_omega2": [
+      "closed forms with x2c = -1 where the model keeps -2"
+    ],
+    "r4_cells_round": [
+      "Eq 10 leading factor 2 as printed",
+      "cases 3 and 4 with B 0.5 % high",
+      "case 2 with B 0.5 % high"
+    ],
+    "r4_cells_trunc_only": [
+      "Eq 10 leading factor 2 as printed",
+      "cases 3 and 4 with B 0.5 % high",
+      "case 2 with B 0.5 % high"
+    ],
+    "r4_cells_neither": [
+      "Eq 10 leading factor 2 as printed",
+      "cases 3 and 4 with B 0.5 % high",
+      "case 2 with B 0.5 % high"
+    ],
+    "r4_regions_match": [
+      "Eq 10 leading factor 2 as printed"
+    ],
+    "r4_route_gap_x": [
+      "Eq 10 leading factor 2 as printed"
+    ],
+    "r4_route_gap_Da": [
+      "Eq 10 leading factor 2 as printed",
+      "Table 1 route 2 with model x2c = 0.5"
+    ],
+    "r4_route_cases_same_count": [
+      "Table 1 route 2 with model beta 20 % high"
+    ],
+    "r4_closest_call_halfunits": [
+      "case 2 with B 0.5 % high"
+    ],
+    "r2_c1_hysteresis_width": [
+      "Eq 10 leading factor 2 as printed"
+    ],
+    "r2_c2_hysteresis_width": [
+      "Eq 10 leading factor 2 as printed",
+      "case 2 with B 0.5 % high"
+    ],
+    "r2_c3_hysteresis_width": [
+      "Eq 10 leading factor 2 as printed",
+      "cases 3 and 4 with B 0.5 % high"
+    ],
+    "r2_c4_hysteresis_width": [
+      "Eq 10 leading factor 2 as printed",
+      "cases 3 and 4 with B 0.5 % high"
+    ],
+    "r2_c7_hysteresis_width": [
+      "Eq 10 leading factor 2 as printed"
+    ],
+    "r4_c3_Da3_halfunits": [
+      "cases 3 and 4 with B 0.5 % high"
+    ],
+    "r4_c4_s2_halfunits": [
+      "cases 3 and 4 with B 0.5 % high"
+    ],
+    "r4_c4_Da4_halfunits": [
+      "cases 3 and 4 with B 0.5 % high"
+    ],
+    "r4_c3_Da3_minus_text_low": [
+      "cases 3 and 4 with B 0.5 % high"
+    ],
+    "r4_c3_text_high_minus_Da3": [
+      "cases 3 and 4 with B 0.5 % high"
+    ],
+    "r4_c3_Da3_inside_text_bracket": [
+      "cases 3 and 4 with B 0.5 % high"
+    ],
+    "r5_sign_agree_printed": [
+      "b_i + 25 for b_i - 1 in Eqs 31 and 32"
+    ],
+    "r5_sign_agree_l1": [
+      "b_i + 25 for b_i - 1 in Eqs 31 and 32"
+    ],
+    "v1_jacobian_max_rel_error": [
+      "Jacobian without the factor 1/(1 + x2/gamma)^2"
+    ],
+    "v5_brackets_containing_closed_form": [
+      "Jacobian without the factor 1/(1 + x2/gamma)^2",
+      "Da offset of 0.01 in the continued residual"
+    ],
+    "v5_max_bracket_width": [
+      "continuation step 0.01 in Da"
+    ],
+    "r5_zero_line_beta3": [
+      "b_i + 1 for b_i - 1 in Eqs 31 and 32"
+    ],
+    "r5_zero_line_gap_beta3": [
+      "b_i + 1 for b_i - 1 in Eqs 31 and 32"
+    ],
+    "r5_zero_line_beta0p8": [
+      "b_i + 1 for b_i - 1 in Eqs 31 and 32"
+    ],
+    "r5_zero_line_gap_beta0p8": [
+      "b_i + 1 for b_i - 1 in Eqs 31 and 32"
+    ],
+    "r5_c6_B_margin_to_delta1_zero": [
+      "b_i + 1 for b_i - 1 in Eqs 31 and 32"
+    ],
+    "r5_c6_B_margin_rel": [
+      "b_i + 1 for b_i - 1 in Eqs 31 and 32"
+    ],
+    "r6_cn_period_orders_outside_window": [
+      "backward Euler for Crank-Nicolson (theta = 1)"
+    ],
+    "r6_cn_period_gap_rel": [
+      "backward Euler for Crank-Nicolson (theta = 1)",
+      "Crank-Nicolson march at Da 0.01 % off the check value's"
+    ],
+    "r6_cn_period_gap_over_estimate": [
+      "Crank-Nicolson march at Da 0.01 % off the check value's"
+    ],
+    "r6_cn_amp_orders_outside_window": [
+      "backward Euler for Crank-Nicolson (theta = 1)",
+      "Crank-Nicolson march at Da 0.01 % off the check value's"
+    ],
+    "r6_cn_amp_gap_rel": [
+      "backward Euler for Crank-Nicolson (theta = 1)",
+      "Crank-Nicolson march at Da 0.01 % off the check value's"
+    ],
+    "r6_cn_amp_gap_over_estimate": [
+      "Crank-Nicolson march at Da 0.01 % off the check value's"
+    ],
+    "r6_cn_single_cycle_orders_in_window": [
+      "backward Euler for Crank-Nicolson (theta = 1)",
+      "Crank-Nicolson march at Da 0.01 % off the check value's"
+    ],
+    "r6_cn_amp_spread_order": [
+      "backward Euler for Crank-Nicolson (theta = 1)",
+      "Crank-Nicolson march at Da 0.01 % off the check value's"
+    ],
+    "r6_cn_roundoff_over_finest_difference": [
+      "Newton tolerance 1e-3 in the round-off companion"
+    ],
+    "r6_cn_period_shift_over_estimate": [
+      "0.1 % shift of Da replaced by 1e-9"
+    ],
+    "r6_onset_linear_gap_rel": [
+      "Eq 33 evaluated with B = 11.5 while the model has 11"
+    ],
+    "r6_onset_gap_over_estimate": [
+      "Eq 33 evaluated with B = 11.5 while the model has 11"
+    ],
+    "r6_onset_quadratic_gap_rel": [
+      "onset ladder with epsilon 12.5 times larger",
+      "Eq 33 evaluated with B = 11.5 while the model has 11"
+    ],
+    "r6_onset_period_hopf": [
+      "Eq 33 evaluated with B = 11.5 while the model has 11"
+    ],
+    "r6_onset_march_vs_shot_period": [
+      "onset march at Da 0.1 % off the shot"
+    ],
+    "r6_onset_march_vs_shot_amplitude": [
+      "onset march at Da 0.1 % off the shot"
+    ],
+    "r6_patterns_reproduced": [
+      "all fifteen caption Da values 5 % high"
+    ],
+    "r6_stable_cycles_found": [
+      "all fifteen caption Da values 5 % high"
+    ],
+    "r6_unstable_cycles_found": [
+      "all fifteen caption Da values 5 % high"
+    ],
+    "r6_statements_reproduced": [
+      "all fifteen caption Da values 5 % high"
+    ],
+    "r7_cases_same_region": [
+      "classification at gamma = 1e4 instead of 40"
+    ],
+    "r7_route2_agrees_with_route1": [
+      "route 2 of the classification with model beta 10 % high"
+    ],
+    "r7_critical_cases": [
+      "classification at gamma = 1e4 instead of 40"
+    ],
+    "r7_c2_gamma_critical": [
+      "classification with x2c = -0.5 instead of 0"
+    ],
+    "r7_c4_gamma_critical": [
+      "classification with x2c = -0.5 instead of 0"
+    ],
+    "r7_c6_gamma_critical": [
+      "classification with x2c = -0.5 instead of 0"
+    ],
+    "r7_c7_gamma_critical": [
+      "classification with x2c = -0.5 instead of 0"
+    ],
+    "r7_gamma_all_same": [
+      "classification with x2c = -0.5 instead of 0"
+    ],
+    "r7_route2_critical_pairs_agree": [
+      "route 2 of the classification with model beta 10 % high"
+    ],
+    "v2_orders_outside_window": [
+      "gamma ladder on case 4, near line M, from gamma 340"
+    ],
+    "v2_shortcut_vs_extrapolated": [
+      "gamma ladder on case 4, near line M, from gamma 340",
+      "gamma-infinity shortcut with beta 1 % high"
+    ],
+    "v2_roundoff_over_finest_difference": [
+      "gamma ladder 1e6, 1e7, 1e8"
+    ],
+    "typed_constants_equal_printed": [
+      "beta of case 1 typed as 0.41"
+    ]
+  },
+  "rows": {
+    "defined": 29,
+    "recorded": 29
+  }
+}

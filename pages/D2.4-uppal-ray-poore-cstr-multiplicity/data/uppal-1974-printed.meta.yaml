@@ -1,0 +1,41 @@
+dataset_id: uppal-1974-printed
+title: "Uppal, Ray and Poore (1974): printed parameter values outside Table 1 (figure captions, text, figure legends)"
+status: complete
+
+source:
+  authors: ["Uppal, A.", "Ray, W. H.", "Poore, A. B."]
+  year: 1974
+  title: "On the dynamic behavior of continuous stirred tank reactors"
+  container: "Chemical Engineering Science 29(4) 967-985"
+  doi: "10.1016/0009-2509(74)80089-8"
+  access: >
+    PDF with 300 ppi bilevel page images held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: printed values (captions, text, legends)
+  figure: "Figs. 2, 4, 7-28 captions and legends and the text of pp. 976-977 (journal pages; PDF page = journal page - 966)"
+  resolution: "300 ppi native page images; captions read at full resolution"
+  operator: "Claude Opus 5.5 (assisted, planning stage)"
+  date: 2026-12-07
+  estimated_error: "printed precision; values kept as strings. The 'note' column paraphrases the paper's description of the phase plot at that Da (not a quotation); the phase-plot type letters are the paper's (Fig. 6)."
+
+conditions: >
+  All Da values belong to the gamma -> infinity, x2c = 0 cases of Table 1 (Figs. 7-28 captions state
+  gamma -> infinity; x2c = 0 from the Fig. 4 legend). The Fig. 2 rows give the gamma and x2c of each panel.
+
+columns:
+  - {name: name, unit: "-", description: "identifier"}
+  - {name: value_printed, unit: "-", description: "the number as printed"}
+  - {name: journal_page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+  - {name: where, unit: "-", description: "caption, text or legend"}
+  - {name: unit, unit: "-", description: "unit (all dimensionless)"}
+  - {name: note, unit: "-", description: "what the paper says holds at that value (paraphrase)"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.
