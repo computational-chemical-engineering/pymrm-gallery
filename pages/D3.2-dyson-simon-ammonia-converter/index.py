@@ -27,7 +27,7 @@
 # **Catalog ID:** `D3.2` · **Structures:** `S2` (adiabatic plug-flow bed), `S8` (a pellet solve nested in every quadrature node of every bed) · **Tier:** T0
 #
 # Dyson and Simon (1968) print a Temkin-type rate law for ammonia synthesis, the diffusion model of a spherical pellet and a polynomial for its
-# effectiveness factor (Eq 39, Table I), and recommend the product of the two (Eq 40) for the calculation of industrial converters. They print no converter
+# effectiveness factor (Eq 39, Table I), and use the product of the two as Eq 40 (p. 610). They print no converter
 # design. This page builds two four-bed converters of its own choosing (a cold-shot "quench" converter and an intercooled one) at 150, 225 and 300 atm and asks
 # the question a converter modeller has after page C2.3: **is the shortcut, Eq 40 with Eq 39, good enough to size the beds, or must the pellet be solved?**
 # The bed volume is an integral of 1/(V3 ξ) over the conversion, so it weights the effectiveness factor most where the bed approaches equilibrium, and
@@ -116,7 +116,7 @@ def say(text, **v):
 #
 # **Source.** D. C. Dyson and J. M. Simon, *A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst*, Ind. Eng. Chem.
 # Fundam. **7**(4), 605-610 (1968), doi 10.1021/i160028a013, read in full from the page images (journal page = PDF page + 604). It is the document of page
-# C2.3, which holds the rate law, the printed pellet model and the polynomial; this page imports them and does not rebuild them. Temkin and Pyzhev (1940),
+# C2.3, which holds the rate law, the printed pellet model and the polynomial; this page imports them and does not rebuild them. Temkin and Pyzhev (named in the abstract, not in the reference list; 1940 is the catalogue's citation),
 # Temkin (1950) and Nielsen's converter work (Nielsen 1956; Nielsen, Kjaer and Hansen 1964) are the origin of the rate form and of the converter data the paper
 # compares with. They were **not consulted** and the page claims nothing about them.
 #
@@ -124,7 +124,7 @@ def say(text, **v):
 #
 # - the plug-flow mole balance of its *laboratory* converter, for a feed without ammonia, Eqs 14 and 15 (p. 606): "The plug flow model is assumed for the
 #   laboratory converter whose feed contained no ammonia";
-# - the recommendation of Eq 40 (p. 610), Rate = V3 ξ with ξ from Eq 39, for catalyst of 6 to 10 mm;
+# - Eq 40 (p. 610), Rate = V3 ξ with ξ from Eq 39, for catalyst of 6 to 10 mm;
 # - Figure 2 (p. 607): rate contours in the conversion-temperature plane at 150 atm for a stoichiometric inert-free mixture, with temperature in degrees
 #   Fahrenheit, and a four-segment "plausible cold shot trajectory". The text says only that "a trajectory calculated for a plausible set of industrial
 #   conditions is displayed" (p. 607, across the column break); the conditions are not printed;
@@ -138,15 +138,16 @@ def say(text, **v):
 #
 # **Case-file corrections.** The case file speaks of a conversion-temperature plane "at 50 atm": Figure 2 is at 150 atm and Figure 3 at 300 atm. It says the
 # paper has no multi-bed quench design: right for design data, but Figure 2 does draw a four-bed cold-shot trajectory (without conditions). C2.3's note that
-# the trajectory region reaches about 810 K is read from a Fahrenheit axis: the hottest vertex of the trajectory reads 938 °F, 776 K.
+# the map "stays below 1000 °F, about 810 K" for Figure 2's plotted trajectory (its index, quoted, as read from the figure); the hottest vertex of the trajectory,
+# read on this page from the digitised vertices, is printed in "The data" below.
 #
 # **CHOSEN by this page (the paper prints none of them; each is labelled again below with its reason):** the heat capacity, the heat of reaction (derived, see
 # below), the inlet and cold-shot state, the bed inlet and limit temperatures, the exit rule, four beds, the pressures of Table I, the four readings of
 # C2.3, and the thresholds of the verdict.
 #
 # **The message, fixed before the run** (the page measures its own numbers and reports them as found):
-# **Eq 39 sizes a bed within the band of the paper's own pellet model only while the bed stays away from equilibrium at low temperature: in two chosen
-# four-bed converters at 150, 225 and 300 atm it agrees for 17 of 21 distinct beds (every quench bed), and fails for the last intercooled bed at 150 and
+# **In the two chosen converters, Eq 39 sizes a bed within the band of the paper's own pellet model except where the bed ends cold near equilibrium: at 150, 225 and 300 atm
+# it agrees for 17 of 21 distinct beds (every quench bed), and fails for the last intercooled bed at 150 and
 # 225 atm, where Eq 39 exceeds 1 over the whole bed and undersizes it by 9.2 and 12.8 %, below even the fine-catalyst volume.** The counts and
 # percentages above are the planner's expectation; the sections R3 and R4 print this page's own.
 
@@ -227,7 +228,8 @@ print(f"{len(LABELS)} distinct beds; design: " + ", ".join(f"{k} = {DV[k]}" for 
 #   that page about these rows, and whether each affects this page:** Table I is printed to seven digits and the half-unit effect of its printed precision
 #   on $I_{39}$ is computed here (it is far below the thresholds); Eq 39 is a cubic in $T$ and $\eta$ with no cross term; on the equilibrium line Eq 39 exceeds
 #   1 below $T^*$ at each pressure (C2.3's claims `r3_Tstar_P*`, loaded with `load_claims`, used below to split the beds descriptively); on C2.3's fixed map
-#   Eq 39 FAILs at 23, 31 and 15 of 176 points, mostly cold near equilibrium or hot at low conversion (the bed integral samples exactly the cold, near-equilibrium
+#   (C2.3's rule: AGREE within its agreement tolerance of the band, FAIL at its failure tolerance or more from the band or with Eq 39 outside [0, 1]) the counts of FAIL
+#   points per pressure, and where they lie, are printed below from its claims (the bed integral samples exactly the cold, near-equilibrium
 #   region); C2.3's readings of $\delta$ and of Eq 37 are reconstructions, which is why the band of the four readings is the reference here; and the void-fraction
 #   trend of the paper's pellet model is not reproduced by the solve (the default void fraction of the printed model is used here, and no claim of this page rests
 #   on the trend).
@@ -246,10 +248,16 @@ TABLE_STR = load_data("dyson-simon-1968-table1.csv", page=C23_PAGE, dtype=str)
 NOSES = load_data("dyson-simon-1968-fig2-noses.csv", page=PAGE)
 TRAJ = load_data("dyson-simon-1968-fig2-trajectory.csv", page=PAGE)
 C23_CLAIMS = load_claims(C23_PAGE)
+say("C2.3's rule on its fixed map: AGREE within <<at:.2f>> of the band, FAIL at <<ft:.2f>> or more from the band or with Eq 39 outside [0, 1]. Eq 39 FAILs at <<f1:d>>, <<f2:d>> and <<f3:d>> points at 150, 225 and 300 atm "
+    "(<<c:d>> cold near equilibrium, <<h:d>> hot at low conversion, <<e:d>> elsewhere).",
+    at=C23_CLAIMS["r3_agree_tolerance"], ft=C23_CLAIMS["r3_fail_tolerance"], f1=C23_CLAIMS["r3_fail_P150"], f2=C23_CLAIMS["r3_fail_P225"], f3=C23_CLAIMS["r3_fail_P300"],
+    c=C23_CLAIMS["r3_fail_cold_near_eq_total"], h=C23_CLAIMS["r3_fail_hot_low_total"], e=C23_CLAIMS["r3_fail_elsewhere_total"])
 for f_, pg in (("dyson-simon-1968-table1.csv", C23_PAGE), ("dyson-simon-1968-fig2-noses.csv", PAGE),
                ("dyson-simon-1968-fig2-trajectory.csv", PAGE), ("check_values.csv", PAGE)):
     print(cite_data(load_meta(f_, page=pg)))
 print(f"Table I rows at {list(TABLE.pressure_atm)} atm; {len(NOSES)} noses; {len(TRAJ)} trajectory vertices")
+_TF = float(TRAJ["T_F"].max())
+say("The hottest vertex of Figure 2's trajectory (orientation, read from the figure) reads <<tf:.0f>> °F, <<tk:.0f>> K.", tf=_TF, tk=(_TF - 32) / 1.8 + 273.15)
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -258,15 +266,15 @@ print(f"Table I rows at {list(TABLE.pressure_atm)} atm; {len(NOSES)} noses; {len
 # centre and Dirichlet surface, `construct_div` with `nu = 2` for the sphere, `NumJac` on shape `(n_r, 1)` and `newton`, the surface flux read at the face. The
 # rate in $y$ is pointwise, so the Jacobian is diagonal and the Laplacian enters analytically. This page calls it at **every Gauss-Legendre node of every bed**
 # (48 nodes per bed, four readings, two grids), starting each solve from the converged profile of the neighbouring node (the answer does not depend on the start). Every
-# solve is checked: `newton` must report success (`NewtonBreakdown` is caught, recorded and re-raised), and the effectiveness factor must lie in (0, 1); a failure
+# solve is checked: `newton` must report success (`NewtonBreakdown` raises), and the effectiveness factor must lie in (0, 1); a failure
 # stops the page, it is never skipped. `find_roots` gives the equilibrium conversion, the bed exits, the noses and the scan of Eq 39 = 1 along a bed (exactly one root,
 # or an explicit report of none). The bed quadrature, the adiabatic line, the mixing rules and the locus are numpy closed forms in `model.py` with no import of
 # C2.3; the rate, equilibrium and effectiveness callables are passed in, so the generic functions can serve another converter page.
 #
-# The independent jobs (one bed, one reading) run in forked worker processes when several cores exist; results are identical to a serial run.
+# The independent jobs (one bed, one reading) run in forked worker processes on Linux when several cores exist (about 230 s for the whole page on 16 cores), serially elsewhere (about 650 s); results are identical to a serial run.
 
 # %%
-PELLETS, FAILS = {}, []
+PELLETS = {}
 
 
 def pellet(n):
@@ -287,15 +295,10 @@ def setup_for(T, P, eta, reading, const=None):
 
 def xi_fv(setup, n, y_init=None, face_read=False, **kw):
     """Finite-volume effectiveness factor on n cells, newton success checked; the converged profile is returned."""
-    try:
-        xi, y, _ = C.effectiveness_pellet(setup.T_K, setup.P_atm, None, pellet=pellet(n), setup=setup, y_init=y_init, **kw)
-    except (NewtonBreakdown, RuntimeError, ValueError) as e_:
-        FAILS.append((setup.T_K, setup.P_atm, n, type(e_).__name__, str(e_)[:80]))
-        raise
+    xi, y, _ = C.effectiveness_pellet(setup.T_K, setup.P_atm, None, pellet=pellet(n), setup=setup, y_init=y_init, **kw)
     if face_read:                                   # break row: surface rate read at the last cell centre, not the face
         xi = xi / float(setup.rate_y(y[-1]))
     if not 0.0 < xi < 1.0:
-        FAILS.append((setup.T_K, setup.P_atm, n, "xi outside (0, 1)", xi))
         raise RuntimeError(f"xi = {xi}")
     return xi, y
 
@@ -557,7 +560,6 @@ ax.legend(fontsize=7, loc="upper right"); fig.tight_layout(); plt.show()
 t0 = time.time()
 RUN, CONV = run_all()
 T_RUN = time.time() - t0
-assert not FAILS, FAILS
 IG = {lab: integrals(r_) for lab, r_ in RUN.items()}
 VER = {lab: verdict(RUN[lab]) for lab in RUN}
 N_SOLVES = sum(len(r_["eta"]) * len(r_["xi"]) * len(NS) for r_ in RUN.values())
@@ -736,7 +738,6 @@ def cp_claims(cps=CP_VARIANTS, tags=("6p3", "7p7")):
     out = {}
     for cp, tag in zip(cps, tags):
         run, conv = run_all(design=dict(DV, cp=cp))
-        assert not FAILS, FAILS
         r4, ver = verdict_claims(run, conv, last_labels=LAST_I)
         for nm in ("agree", "marginal", "fail"):
             out[f"r4_cp{tag}_{nm}"] = r4[f"r4_{nm}_total"]
@@ -744,13 +745,24 @@ def cp_claims(cps=CP_VARIANTS, tags=("6p3", "7p7")):
         fl = [lab for lab, v in ver.items() if v["cls"] == 2]
         out[f"r4_cp{tag}_last_intercooled_fail"] = bool(set(LAST_I) <= set(fl))
         out[f"r4_cp{tag}_fail_labels"] = fl
+        if tag == "7p7":                                # the upper variant, where the third FAIL appears
+            out[f"r4_cp{tag}_nonlast_fail"] = len(set(fl) - set(LAST_I))
+            out[f"r4_cp{tag}_third_fail_is_I225_b3"] = bool(sorted(set(fl) - set(LAST_I)) == ["I225_b3"])
+    out["r4_cp_low"], out["r4_cp_high"] = cps
     return out
+
+
+def base_cp_claims(cp=DV["cp"]):
+    """The verdict class of bed 3 of the intercooled converter at 225 atm at one heat capacity (the bed that is the third FAIL at the upper variant)."""
+    run, conv = run_all(design=dict(DV, cp=cp), labels=["I225_b3"])
+    return {"r4_cp_base": cp, "r4_I225_b3_marginal_base": bool(verdict(run["I225_b3"])["cls"] == 1)}
 
 
 t0 = time.time()
 CPS = cp_claims()
 T_CP = time.time() - t0
 print({k: v for k, v in CPS.items() if not k.endswith("__margin")}, f"(here {T_CP:.0f} s)")
+CPS.update(base_cp_claims())
 
 # %%
 lab = "I150_b4"
@@ -787,10 +799,9 @@ say("**Sensitivity to the one unprinted constant** ($c_p$ = 7.0 above). With $c_
 # %% [markdown]
 # ## Validation
 #
-# Each check below could fail and prints its number. V1: second routes (complex-step heats, the locus by the root of the derivative of the rate itself, noses by a
-# bounded maximisation along each contour, bed exits on the logarithmic equilibrium, the cold shot by explicit species flows, the bed integral by `quad` and by a
+# Each check below could fail and prints its number. V1: second routes (complex-step heats, the locus by the root of the derivative of the rate itself, bed exits on the logarithmic equilibrium, the cold shot by explicit species flows, the bed integral by `quad` and by a
 # `solve_ivp` march in bed volume, the pellet integral by shooting). V2: a grid ladder of the pellet integral with observed orders. V3: quadrature and printed precision.
-# V4: analytical limits (the ideal-gas locus identity above, a first-order pellet with a closed form, the nitrogen balance of each converter). V5: `test_model.py` and the typed constants.
+# V4: analytical limits (the ideal-gas locus identity above, a first-order pellet with a closed form, the nitrogen balance of each converter). V5: `test_model.py` and the typed constants. The noses' second route, a bounded maximisation along each contour, exists only in the independent check values (`data/check_values.csv`), not in this page's computation.
 
 # %%
 def v1_exit_quench(design=None):
@@ -923,7 +934,7 @@ for lab in LAD_BEDS:
     print("  I      ", "  ".join(f"{v:.9e}" for v in o["values"]))
     print("  orders ", "  ".join(f"{v:.4f}" for v in o["orders"]), f"(window [1.95, 2.05])")
 say("**V2.** Pellet integral of the bed with the smallest AGREE margin (Q150 b1) and of a FAIL bed (I150 b4) on 100 to 1600 cells (A2a/A3a): the three observed orders are "
-    "<<a1:.4f>>, <<a2:.4f>>, <<a3:.4f>> and <<b1:.4f>>, <<b2:.4f>>, <<b3:.4f>> (window [1.95, 2.05] fixed before the run). The Richardson value of the two finest grids lies <<g1:.2f>> and <<g2:.2f>> "
+    "<<a1:.4f>>, <<a2:.4f>>, <<a3:.4f>> and <<b1:.4f>>, <<b2:.4f>>, <<b3:.4f>> (window [1.95, 2.05] fixed before the run). The Richardson value of the two finest grids lies <<g1:.1e>> and <<g2:.1e>> "
     "grid estimates from the shooting rows (<<r1:.1e>> and <<r2:.1e>> relative). Changing the Newton settings (`tol` 1e-12 with `stagnation=True` against the default 1e-11) moves the 1600-cell integral by <<c1:.1e>> and "
     "<<c2:.1e>> of the finest grid difference. `residual_check` of one 1600-cell node solution: backward error <<be:.1e>>.",
     a1=V2FULL[LAD_BEDS[0]]["orders"][0], a2=V2FULL[LAD_BEDS[0]]["orders"][1], a3=V2FULL[LAD_BEDS[0]]["orders"][2],
@@ -940,7 +951,6 @@ def v3_gl_values(gl=GL):
     """Gauss-Legendre 3 x 16 (``gl``) against 6 x 16 for the pellet integral (Richardson, every reading) and for Eq 39, every bed."""
     ref, _ = run_all(gl=GL_REF)
     run = RUN if gl == GL else run_all(gl=gl)[0]
-    assert not FAILS, FAILS
     gp = ge = 0.0
     for lab in RUN:
         a, b = integrals(run[lab]), integrals(ref[lab])
@@ -980,7 +990,12 @@ T0_ = time.time()
 V.update(v3_gl_values())
 V.update(v3_halfunit())
 V.update(v4_first_order())
-V["v5_x1_ref_gap"] = abs(D.DESIGN["x1_ref"] - C.REFERENCE_FEED[0])
+def v5_x1_gap(design=None):
+    """The reference N2 fraction typed in the design against the reference mixture of C2.3."""
+    return {"v5_x1_ref_gap": abs((D.DESIGN if design is None else design)["x1_ref"] - C.REFERENCE_FEED[0])}
+
+
+V.update(v5_x1_gap())
 say("**V3 and V4.** Gauss-Legendre 3 x 16 against 6 x 16 per bed: <<a:.1e>> relative for the pellet integral (Richardson, every reading) and <<b:.1e>> for Eq 39. The printed precision of Table I (half a unit of each entry's "
     "last digit) moves $I_{39}$ by at most <<c:.1e>> relative on the worst bed, against the 1 % threshold. A first-order pellet ($R(y) = y$) solved by B1.1's `Pellet` at the $\\phi$ of every node of Q150 b1 "
     "gives a bed integral within <<d:.1e>> of the one from $3(\\phi\\coth\\phi - 1)/\\phi^2$. The typed $x_1^0$ of the design differs from the reference mixture of C2.3 by <<e:.1e>>.",
@@ -1001,10 +1016,15 @@ for d_ in (R1, R2, nose_claims(), R3, R4, V):
 M0.update({k: v for k, v in CPS.items() if not k.endswith("_labels") and not k.endswith("_last_intercooled_fail")})
 M0["r1_dH_real_TC"] = R1["r1_dH_real_TC"]
 M0["r4_beds_total"] = len(LABELS)
+M0["r4_quench_beds_total"] = sum(l.startswith("Q") for l in VER)
+M0["r4_agree_tol"] = AGREE_TOL
+M0["r4_fail_tol"] = FAIL_TOL
 STRUCT = {
+    "r4_quench_beds_total": "the quench beds of the design (four per pressure at three pressures, set by the label list); fixed by the design",
+    "r4_agree_tol": "the AGREE threshold of the verdict rule, fixed before the run; the count claims show what moving it does",
+    "r4_fail_tol": "the FAIL threshold of the verdict rule, fixed before the run",
     "r4_beds_total": "seven distinct beds (bed 1 is shared) at each of three pressures; the label set is fixed by the design",
     "r3_beds_total": "four beds in each of two converters at three pressures: set by the design, no argument of the page moves it without moving the design itself",
-    "v5_x1_ref_gap": "the typed reference N2 fraction of the design against the reference mixture of C2.3; zero by construction (x1_ref is read from it)",
 }
 BOUNDS = {
     "r1_dH_complex_step_gap": (None, 1e-9, "tolerance", None),
@@ -1016,6 +1036,7 @@ BOUNDS = {
     "v1_exit_T_gap": (None, 1e-8, "tolerance", "K"),
     "v1_quench_s_gap": (None, 1e-11, "tolerance", None),
     "v4_n2_balance_gap": (None, 1e-13, "identity", None),
+    "v5_x1_ref_gap": (None, 1e-12, "tolerance", "the N2 fraction typed in the design against the reference mixture of C2.3"),
     "v1_I_quad_gap": (None, 1e-11, "tolerance", None),
     "v1_I_march_gap": (None, 1e-9, "tolerance", None),
     "v1_pellet_gap_over_est": (None, 10.0, "chosen", "the Richardson integral lies within ten of the bed's own grid estimates from the shooting rows"),
@@ -1025,7 +1046,7 @@ BOUNDS = {
     "v3_gl_gap_eq39": (None, 1e-11, "tolerance", None),
     "v3_halfunit_rel_bound": (None, 1e-3, "chosen", "the printed precision of Table I moves I39 by less than a tenth of the 1 % AGREE threshold"),
     "v4_first_order_bed_gap": (None, 1e-4, "theory", "second-order finite volumes on 400 cells"),
-    "r4_largest_grid_estimate": (None, 1e-5, "chosen", "the largest verdict grid estimate stays below 1e-5 relative; the undecided rule uses each bed's own estimate"),
+    "r4_largest_grid_estimate": (None, 1e-5, "chosen", "this page's own tolerance on the largest verdict grid estimate (relative), chosen with the measured value in view; the undecided rule uses each bed's own estimate"),
     "r4_min_margin_over_estimate": (10.0, None, "chosen", "the undecided rule: every verdict lies at least ten of its own grid estimates from its threshold"),
 }
 for lab in LAD_BEDS:
@@ -1043,7 +1064,7 @@ def register(M0):
         if name.endswith("__margin"):
             continue
         if name in STRUCT:
-            if name in BOUNDS or name == "v5_x1_ref_gap":
+            if name in BOUNDS:
                 claims.bound(name, v, max=1e-15, basis="identity", structural=True, note=STRUCT[name])
             else:
                 claims.exact(name, v, structural=True, note=STRUCT[name])
@@ -1103,7 +1124,6 @@ def part_verdict(**kw):
 
 def part_run(const=None, ns=NS):
     run, conv = run_all(const=const, ns=ns)
-    assert not FAILS, FAILS
     out = verdict_claims(run, conv)[0]
     out.update(v1_pellet(run))
     return out
@@ -1142,6 +1162,8 @@ DEFECTS = [
     ("band of the highest reading only", [(part_verdict, dict(readings=["A2bA3b"]))]),
     ("pellet on 10 and 20 cells", [(part_run, dict(ns=(10, 20)))]),
     ("heat capacities 5.0 and 9.0 instead of 6.3 and 7.7", [(part_cp, dict(cps=(5.0, 9.0), tags=("6p3", "7p7")))]),
+    ("base heat capacity 9.0 instead of 7.0 in the bed 3 verdict", [(lambda **kw: base_cp_claims(9.0), {})]),
+    ("reference N2 fraction typed as 0.2183", [(lambda **kw: v5_x1_gap(with_d(x1_ref=0.2183)), {})]),
     ("surface rate read at the last cell centre", [(part_v2, dict(face_read=True))]),
     ("pellet rate times (1 - eps) in the ladder", [(part_v2, dict(const=with_c(rate_times_one_minus_eps=True)))]),
     ("round-off companion on 1500 cells instead of 1600", [(part_v2, dict(comp_n=1500))]),
@@ -1170,7 +1192,6 @@ for row, parts in DEFECTS:
         BREAK.append((row, name, claims.breaks(row, name, x_)))
     if not any(r_ == row for r_, _, _ in BREAK):
         claims.breaks(row, next(iter(claims.metrics)), float("nan"))
-FAILS.clear()
 
 # %%
 by_row = {}
@@ -1194,13 +1215,14 @@ print(f"\nbreak table run time (here {time.time() - T_BREAK:.0f} s); total run t
 # ## What the numbers say
 
 # %%
-say("**Eq 39 sizes a bed within the band of the paper's own pellet model only while the bed stays away from equilibrium at low temperature: in these two chosen four-bed converters at 150, 225 and 300 atm it agrees "
+say("**In the two chosen converters, Eq 39 sizes a bed within the band of the paper's own pellet model except where the bed ends cold near equilibrium: at 150, 225 and 300 atm it agrees "
     "for <<a:d>> of <<n:d>> distinct beds (<<aq:d>> of the <<nq:d>> quench beds and <<ai:d>> of the <<ni:d>> intercooled beds), is MARGINAL for <<m:d>> and fails for the last intercooled bed at 150 and 225 atm, "
     "where Eq 39 exceeds 1 over the whole bed and undersizes it by <<d1:.1%>> and <<d2:.1%>>, below even the fine-catalyst volume.** (Counts in a chosen family of converters, not a rule: the "
-    "split by $T^*$ above is descriptive, and with $c_p$ = <<c2:.1f>> a third bed, <<l3>>, also FAILs.) "
+    "split by $T^*$ above is descriptive, and with $c_p$ = <<c2:.1f>> a third bed, <<l3>>, also FAILs: that bed is I225 b3 (<<t3>>), which is MARGINAL at the base $c_p$ = <<cb:.1f>> (<<mb>>).) "
     "A fixed-design count is all this page can offer; it names no cause for the failures of Eq 39.",
     a=R4["r4_agree_total"], n=len(VER), aq=R4["r4_agree_quench"], nq=sum(l.startswith("Q") for l in VER), ai=R4["r4_agree_intercooled"], ni=sum(l.startswith("I") for l in VER),
-    m=R4["r4_marginal_total"], d1=-R4["r4_dist_I150_b4"], d2=-R4["r4_dist_I225_b4"], c2=CP_VARIANTS[1], l3=", ".join(sorted(set(CPS["r4_cp7p7_fail_labels"]) - set(LAST_I))) or "none")
+    m=R4["r4_marginal_total"], d1=-R4["r4_dist_I150_b4"], d2=-R4["r4_dist_I225_b4"], c2=CP_VARIANTS[1], l3=", ".join(sorted(set(CPS["r4_cp7p7_fail_labels"]) - set(LAST_I))) or "none",
+    t3=CPS["r4_cp7p7_third_fail_is_I225_b3"], cb=CPS["r4_cp_base"], mb=CPS["r4_I225_b3_marginal_base"])
 print(f"run times: check rows (here {T_CHECK:.0f} s), converters and pellet (here {T_RUN:.0f} s), c_p variants (here {T_CP:.0f} s), break table (here {time.time() - T_BREAK:.0f} s)")
 print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids assembled in this process")
 
@@ -1235,7 +1257,7 @@ print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids as
 # Dyson, D. C. and Simon, J. M. (1968). *A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst.* Industrial & Engineering Chemistry Fundamentals
 # **7**(4), 605-610, doi 10.1021/i160028a013. Read in full for this page and page C2.3.
 #
-# Temkin, M. I. and Pyzhev, V. (1940); Temkin, M. (1950); Nielsen, A. (1956) and Nielsen, Kjaer and Hansen (1964): the origin of the rate form and of the converter data the paper compares with; not consulted.
+# Temkin, M. I. and Pyzhev, V. (named in the abstract, not in the reference list; 1940 is the catalogue's citation); Temkin, M. (1950); Nielsen, A. (1956) and Nielsen, Kjaer and Hansen (1964): the origin of the rate form and of the converter data the paper compares with; not consulted.
 
 # %%
 # Prose literals of README.md, meta.yaml and models.yaml, each checked against its claim; then the claims report.
@@ -1244,6 +1266,8 @@ SAYS = {
     "r4_dist_I150_b4": ["-9.2%"], "r4_dist_I225_b4": ["-12.8%"], "r4_xi39_min_I150_b4": ["1.0282"], "r4_xi39_min_I225_b4": ["1.0428"],
     "r4_cp6p3_agree": ["16"], "r4_cp6p3_marginal": ["3"], "r4_cp6p3_fail": ["2"], "r4_cp7p7_agree": ["17"], "r4_cp7p7_marginal": ["1"], "r4_cp7p7_fail": ["3"],
     "r2_nose_within_reading_error": ["5"], "r1_dH_real_TC": ["-26123"], "r2_Tm_TC": ["749.4"], "r4_undecided_beds": ["0"], "r4_below_Tstar_beds": ["4"],
+    "r4_cp_low": ["6.3"], "r4_cp_high": ["7.7"], "r4_cp_base": ["7.0"], "r4_quench_beds_total": ["12"], "r4_agree_tol": ["1%"], "r4_fail_tol": ["5%"],
+    "r4_cp7p7_nonlast_fail": ["1"],
     "r4_above_Tstar_beds": ["17"], "r4_above_Tstar_agree": ["17"], "r4_below_Tstar_agree": ["0"],
 }
 for _k, _lits in SAYS.items():

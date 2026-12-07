@@ -21,7 +21,7 @@ reference:
   container: "named in the abstract of Dyson and Simon (1968); the paper's reference list prints no entry for it"
   doi: null
   note: >
-    The ORIGIN of the rate form, named in the abstract of the paper read and not consulted. Temkin (1950) and Nielsen's
+    The ORIGIN of the rate form, named in the abstract of the paper read, not in its reference list (1940 is the catalogue's citation), and not consulted. Temkin (1950) and Nielsen's
     converter work (Nielsen 1956; Nielsen, Kjaer and Hansen 1964) are not consulted either; the page claims nothing about them.
 
 reference_read_from:
@@ -35,7 +35,7 @@ reference_read_from:
     Eqs 39 and 40. It prints no converter design, heat of reaction or heat capacity. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 208
+runtime_seconds: 228
 datasets:
   - dyson-simon-1968-fig2-noses.csv
   - dyson-simon-1968-fig2-trajectory.csv

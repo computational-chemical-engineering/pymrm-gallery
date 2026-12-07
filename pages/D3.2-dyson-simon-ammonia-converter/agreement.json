@@ -353,7 +353,7 @@
       "value": 3.2112440568052005e-06,
       "max": 1e-05,
       "basis": "chosen",
-      "note": "the largest verdict grid estimate stays below 1e-5 relative; the undecided rule uses each bed's own estimate"
+      "note": "this page's own tolerance on the largest verdict grid estimate (relative), chosen with the measured value in view; the undecided rule uses each bed's own estimate"
     },
     "r4_min_margin_over_estimate": {
       "kind": "bound",
@@ -513,10 +513,9 @@
     "v5_x1_ref_gap": {
       "kind": "bound",
       "value": 0.0,
-      "max": 1e-15,
-      "basis": "identity",
-      "structural": true,
-      "note": "the typed reference N2 fraction of the design against the reference mixture of C2.3; zero by construction (x1_ref is read from it)"
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "the N2 fraction typed in the design against the reference mixture of C2.3"
     },
     "r4_cp6p3_agree": {
       "kind": "exact",
@@ -554,11 +553,56 @@
       "margin": 0.006950007569206967,
       "min_margin": 1e-09
     },
+    "r4_cp7p7_nonlast_fail": {
+      "kind": "exact",
+      "value": 1
+    },
+    "r4_cp7p7_third_fail_is_I225_b3": {
+      "kind": "exact",
+      "value": true
+    },
+    "r4_cp_low": {
+      "kind": "value",
+      "value": 6.3,
+      "rtol": 1e-06
+    },
+    "r4_cp_high": {
+      "kind": "value",
+      "value": 7.7,
+      "rtol": 1e-06
+    },
+    "r4_cp_base": {
+      "kind": "value",
+      "value": 7.0,
+      "rtol": 1e-06
+    },
+    "r4_I225_b3_marginal_base": {
+      "kind": "exact",
+      "value": true
+    },
     "r4_beds_total": {
       "kind": "exact",
       "value": 21,
       "structural": true,
       "note": "seven distinct beds (bed 1 is shared) at each of three pressures; the label set is fixed by the design"
+    },
+    "r4_quench_beds_total": {
+      "kind": "exact",
+      "value": 12,
+      "structural": true,
+      "note": "the quench beds of the design (four per pressure at three pressures, set by the label list); fixed by the design"
+    },
+    "r4_agree_tol": {
+      "kind": "exact",
+      "value": 0.01,
+      "structural": true,
+      "note": "the AGREE threshold of the verdict rule, fixed before the run; the count claims show what moving it does"
+    },
+    "r4_fail_tol": {
+      "kind": "exact",
+      "value": 0.05,
+      "structural": true,
+      "note": "the FAIL threshold of the verdict rule, fixed before the run"
     }
   },
   "quoted": {
@@ -621,6 +665,27 @@
     ],
     "r4_below_Tstar_beds": [
       "4"
+    ],
+    "r4_cp_low": [
+      "6.3"
+    ],
+    "r4_cp_high": [
+      "7.7"
+    ],
+    "r4_cp_base": [
+      "7.0"
+    ],
+    "r4_quench_beds_total": [
+      "12"
+    ],
+    "r4_agree_tol": [
+      "1%"
+    ],
+    "r4_fail_tol": [
+      "5%"
+    ],
+    "r4_cp7p7_nonlast_fail": [
+      "1"
     ],
     "r4_above_Tstar_beds": [
       "17"
@@ -1010,6 +1075,27 @@
     "r4_cp7p7_fail": [
       "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
     ],
+    "r4_cp7p7_nonlast_fail": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4_cp7p7_third_fail_is_I225_b3": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4_cp_low": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4_cp_high": [
+      "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
+    ],
+    "r4_cp_base": [
+      "base heat capacity 9.0 instead of 7.0 in the bed 3 verdict"
+    ],
+    "r4_I225_b3_marginal_base": [
+      "base heat capacity 9.0 instead of 7.0 in the bed 3 verdict"
+    ],
+    "v5_x1_ref_gap": [
+      "reference N2 fraction typed as 0.2183"
+    ],
     "v2_order_min_Q150_b1": [
       "surface rate read at the last cell centre"
     ],
@@ -1051,7 +1137,7 @@
     ]
   },
   "rows": {
-    "defined": 31,
-    "recorded": 31
+    "defined": 33,
+    "recorded": 33
   }
 }

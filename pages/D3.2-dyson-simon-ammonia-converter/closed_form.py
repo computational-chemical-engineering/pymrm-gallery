@@ -3,8 +3,7 @@
 Routes that share nothing with ``model.py``'s algebra where it matters: Eqs 2 and 6 to 8 transcribed again with
 complex-capable arithmetic (complex-step derivatives of ln Ka, ln gamma_i and V3 instead of the analytic D3, D4,
 D11), the equilibrium on the logarithmic form (brentq), the cold shot by explicit species flows, the bed integral
-by ``scipy.integrate.quad`` and by a ``solve_ivp`` march in bed volume, the Figure 2 noses by a bounded
-maximisation along each contour, and the pellet by shooting from the centre (DOP853, series start, brentq on the
+by ``scipy.integrate.quad`` and by a ``solve_ivp`` march in bed volume, and the pellet by shooting from the centre (DOP853, series start, brentq on the
 centre value). They share the printed constants (the dictionary ``const`` of page C2.3), the rate-law structure
 of Eq 1 and Eq 29 of the pellet (through the setup object that page C2.3 builds); the solvers are different.
 """
@@ -14,12 +13,12 @@ import math
 
 import numpy as np
 from scipy.integrate import quad, solve_ivp
-from scipy.optimize import brentq, minimize_scalar
+from scipy.optimize import brentq
 
 import model as D
 
 __all__ = ["ka", "gammas", "v3", "dlnka_cs", "dh0_half_cs", "dlngamma_cs", "dh_real_cs", "dtad_cs", "eta_eq_log_form",
-           "tm_general", "tm_ideal_gas_ratio", "nose_by_contour", "mix_explicit", "quench_s_explicit", "bed_exit_log",
+           "tm_general", "tm_ideal_gas_ratio", "mix_explicit", "quench_s_explicit", "bed_exit_log",
            "converter_log", "bed_integral_quad", "bed_integral_march", "xi_shooting", "bed_integral_shooting",
            "halfunit_bound_I39", "half_unit", "pmap", "lean_rate", "xi_first_order_sphere", "thiele_sphere", "check_rows"]
 
@@ -116,28 +115,6 @@ def eta_eq_log_form_for(x_of_eta, eta, P, c):
 def tm_ideal_gas_ratio(c):
     """Ideal-gas limit of D11 as a function of T: ``E/(E + 2 dH0_half)`` (dH0 by complex step)."""
     return lambda T: c["eq19_E"] / (c["eq19_E"] + 2.0 * dh0_half_cs(T, c))
-
-
-def nose_by_contour(level_kmol, P, x_of_eta, c, T_lo=560.0, T_hi=800.0):
-    """Maximum conversion on the contour ``V3(T, eta) = level`` (kmol/(m3 h)): the contour ``eta(T)`` by brentq,
-    its maximum over T by a bounded maximisation refined from a scan of the whole window."""
-    def eta_of_T(T):
-        return brentq(lambda e: float(np.real(v3(T, P, x_of_eta(e), c))) - level, 1e-6, 0.9, xtol=1e-15, rtol=1e-15)
-
-    Ts = np.linspace(T_lo, T_hi, 121)
-    ys = []
-    for T in Ts:
-        try:
-            ys.append(eta_of_T(T))
-        except ValueError:
-            ys.append(-np.inf)
-    ys = np.array(ys)
-    i = int(np.nanargmax(ys))
-    if i in (0, len(Ts) - 1):
-        raise RuntimeError("nose_by_contour: the maximum lies at the window end")
-    r = minimize_scalar(lambda T: -eta_of_T(T), bounds=(Ts[i - 1], Ts[i + 1]), method="bounded",
-                        options={"xatol": 1e-8})
-    return float(-r.fun), float(r.x)
 
 
 # ------------------------------------------------------------------ the cold shot by explicit species flows (D7)
@@ -342,12 +319,13 @@ def _run_job(i):
 
 
 def pmap(thunks, processes=None):
-    """Run zero-argument callables, in forked worker processes when several cores exist (results in order, identical
+    """Run zero-argument callables, in forked worker processes on Linux when several cores exist (results in order, identical
     to a serial run: every job is independent and deterministic), otherwise serially."""
     import multiprocessing as mp
     import os
+    import sys
     n = min(len(thunks), processes or (os.cpu_count() or 1), 12)
-    if n < 2 or "fork" not in mp.get_all_start_methods():
+    if n < 2 or not sys.platform.startswith("linux") or "fork" not in mp.get_all_start_methods():
         return [t() for t in thunks]
     _JOBS[:] = list(thunks)
     try:

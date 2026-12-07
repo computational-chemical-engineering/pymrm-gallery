@@ -4523,7 +4523,7 @@ models:
     title: "Ammonia synthesis converter (multi-bed, quench/intercooled)"
     description: >
       Dyson and Simon print a rate law, a pellet model and a polynomial effectiveness factor (Eq 39) for
-      ammonia synthesis, and recommend Eq 40 for converters, but no converter design. Two chosen four-bed
+      ammonia synthesis, and use the rate with Eq 39 as Eq 40, but print no converter design. Two chosen four-bed
       converters (cold-shot and intercooled) at 150, 225 and 300 atm test whether Eq 39 sizes the beds
       within the band of the paper's own pellet model, solved with pymrm at every quadrature node of every bed.
     section: D
@@ -4541,7 +4541,7 @@ models:
       container: "named in the abstract of Dyson and Simon (1968); the paper's reference list prints no entry for it"
       doi: null
       note: >
-        The origin of the rate form, not consulted; Temkin (1950) and Nielsen's converter work are not consulted either.
+        The origin of the rate form, not consulted (1940 is the catalogue's citation); Temkin (1950) and Nielsen's converter work are not consulted either.
     reference_read_from:
       authors: ["Dyson, D. C.", "Simon, J. M."]
       year: 1968
