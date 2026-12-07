@@ -4548,6 +4548,46 @@ models:
     page: pages/D3.1-xu-froment-reformer-tube/
     related: [C2.1, D1.1, B1.1, C2.10, D3.5, A4.1, A4.5, C2.5]
 
+  - id: D3.2
+    slug: dyson-simon-ammonia-converter
+    title: "Ammonia synthesis converter (multi-bed, quench/intercooled)"
+    description: >
+      Dyson and Simon print a rate law, a pellet model and a polynomial effectiveness factor (Eq 39) for
+      ammonia synthesis, and use the rate with Eq 39 as Eq 40, but print no converter design. Two chosen four-bed
+      converters (cold-shot and intercooled) at 150, 225 and 300 atm test whether Eq 39 sizes the beds
+      within the band of the paper's own pellet model, solved with pymrm at every quadrature node of every bed.
+    section: D
+    status: published
+    page: pages/D3.2-dyson-simon-ammonia-converter/
+    tier: T0
+    priority: P1
+    structures: [S2, S8]
+    phases: [gas-solid]
+    predicts: [conversion and temperature along adiabatic beds, bed volumes, effectiveness-factor shortcut against the pellet model, maximum-rate locus]
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders, residual_check]
+    reference:
+      authors: ["Temkin, M. I.", "Pyzhev, V."]
+      year: 1940
+      container: "named in the abstract of Dyson and Simon (1968); the paper's reference list prints no entry for it"
+      doi: null
+      note: >
+        The origin of the rate form, not consulted (1940 is the catalogue's citation); Temkin (1950) and Nielsen's converter work are not consulted either.
+    reference_read_from:
+      authors: ["Dyson, D. C.", "Simon, J. M."]
+      year: 1968
+      container: "Industrial & Engineering Chemistry Fundamentals 7(4), 605-610"
+      doi: 10.1021/i160028a013
+      note: >
+        Read in full from the page images (the document of page C2.3). It prints no converter design, heat of
+        reaction or heat capacity: the converters, the heat of reaction (derived from Eq 2) and the heat capacity are the page's choices.
+    data: {tier: 4, method: digitised, status: complete}
+    note: >
+      Imports page C2.3 (rate law, Eq 39, pellet) and page B1.1 (Pellet). In the chosen converters Eq 39 agrees with
+      the band of the pellet model for 17 <!-- claim: r4_agree_total --> of 21 <!-- claim: r4_beds_total --> distinct beds and fails
+      for 2 <!-- claim: r4_fail_total -->, the last intercooled beds at two pressures. The page does not reproduce the paper's own
+      converter computations (Figure 4), whose conditions are not printed.
+    related: [C2.3, B1.1, D3.1, D3.6, C2.5]
+
   - id: D3.5
     slug: ethylene-oxide-multitubular-runaway
     title: "Ethylene oxide multitubular"

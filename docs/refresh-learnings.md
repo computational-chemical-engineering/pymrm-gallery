@@ -366,7 +366,9 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 339 | 2026-12-07 | `C2.3` | A loosened newton `tol` does not break a round-off companion (tol 1e-4 gave 1.5e-5 against 1.0e-5 of the finest difference); a companion on another grid (1500 cells) does. |
 | 340 | 2026-12-07 | `C2.3` | A defect that converges at lower order to the right limit (rate read at the last cell centre) fails only the order claim, because `observed_orders` extrapolates at the observed order (gap 0.0017 estimates); a gap claim needs its own row that moves the limit. |
 | 341 | 2026-12-07 | `C2.3` | A count set by a range rule (59 cold FAILs) resisted three input rows; only dropping the rule moved it (59 to 50), which is a valid row. |
-
 | 342 | 2026-12-07 | `D2.4` | Check printed closed forms against the paper's second copies and evaluate them where every term is active: Eq 9's slip shows only against Eqs 11 and 19, and Eq 10's also as m2 = 1.032 > 1. |
 | 343 | 2026-12-07 | `D2.4` | Cycle maxima from a Hermite interpolant through Crank-Nicolson steps scatter from cycle to cycle as dt^3 (fitted order 2.98 of the standard deviation over cycles); fix the averaging over cycles before the ladder run: single cycles put 4 of 6 orders outside [1.8, 2.2], the averaged values 0 of 6. |
 | 344 | 2026-12-07 | `D2.4` | Near a Hopf point find the cycle by shooting (`newton` from the normal-form amplitude): 0.2 s against 29 s per eps by a march (reviewer's timing); confirm with one march. |
+| 345 | 2026-12-07 | `D3.2` | `residual_check`'s backward error is scaled by an operator norm that grows about as n^2: a 1 % phi defect gives 5.7e-6 on 50 cells but 5.7e-9 on 1600, so a defect row for it needs a coarse grid. |
+| 346 | 2026-12-07 | `D3.2` | A first-order defect inflates the order-2 Richardson estimate with the gap (ratio about 2), so "within 10 estimates" still passes; the observed order catches it, and a gap claim needs a row that changes the converged solution. |
+| 347 | 2026-12-07 | `D3.2` | A swap of inputs can leave a count unchanged (the neighbouring pressure's T*: 4 stays 4); add a row that shifts the input one way (+10 K). |
