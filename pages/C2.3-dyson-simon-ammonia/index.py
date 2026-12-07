@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Ammonia synthesis: what Dyson and Simon's pellet model decides"
-# description: "Dyson and Simon (1968) print a Temkin-type rate law, a pellet diffusion model and a polynomial for its effectiveness factor. A pymrm solve of the printed pellet model shows where the polynomial summarises the model and where it must not be used."
+# description: "Dyson and Simon (1968) print a Temkin-type rate law, a pellet diffusion model and a polynomial for its effectiveness factor. A pymrm solve of the printed pellet model shows where the polynomial agrees or fails on the tested map."
 # categories: [sec:C, struct:S3, tier:T0, data:tier2, phase:gas-solid]
 # date: 2026-12-07
 # ---
@@ -26,11 +26,13 @@
 #
 # **Catalog ID:** `C2.3` · **Structures:** `S3` (steady 1-D spherical pellet BVP) · **Tier:** T0
 #
-# Dyson and Simon (1968) print a rate law for ammonia synthesis on industrial catalyst, the diffusion model of a
-# 2.85 mm pellet and a seven-constant polynomial (Eq 39, Table I) for the effectiveness factor of that model at
-# 150, 225 and 300 atm, without a stated range. This page asks one question only a solve can answer: **does an
-# independent solve of the printed pellet model reproduce Eq 39, and where does the polynomial fail?** The rate law
-# and the equilibrium are closed forms; the pellet solve is the one result the paper does not print.
+# Dyson and Simon (1968) print a rate law for ammonia synthesis on industrial catalyst, a diffusion model for an
+# equivalent sphere of radius 2.85 mm and a seven-constant polynomial (Eq 39, Table I) for the effectiveness factor
+# of the model at 150, 225 and 300 atm, without numerical temperature and conversion limits. This page asks whether an
+# independent solve of the printed pellet model reproduces Eq 39 on the tested map and where the polynomial fails:
+# **does an independent solve of the printed pellet model reproduce Eq 39, and where does the polynomial fail?** The
+# rate law and the equilibrium are closed forms; the page solves the pellet directly to compare individual
+# effectiveness factors with Eq 39.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -113,23 +115,23 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
-# Ammonia is made at 150 to 300 atm and at temperatures near 650 to 800 K (the range of this page's map, a page choice, not a range the paper states) over an iron catalyst that is used as 6- to 10-mm particles.
-# At these sizes the reaction is limited by diffusion in the pores, and an industrial converter model needs the
-# effectiveness factor of the particle. Dyson and Simon printed a Temkin-type rate law fitted to laboratory data on
+# This page models ammonia synthesis over iron catalyst at 150 to 300 atm and 650 to 800 K (the range of this page's map, a page choice, not a range the paper states), using the paper's equivalent sphere for 6- to 10-mm particles.
+# The effectiveness factor accounts for the effect of pore diffusion on the pellet reaction rate, and an industrial
+# converter model needs it. Dyson and Simon printed a Temkin-type rate law fitted to laboratory data on
 # fine catalyst (their Eqs 1 to 19), the equations of a diffusion-reaction model of a spherical pellet with mass
 # transfer by Fick diffusion and bulk flow (Eqs 20 to 38), and a polynomial in temperature and conversion that
 # summarises the effectiveness factor of that model at three pressures (Eq 39, Table I).
 #
 # **Source decision.** The paper read in full, from the page images, is D. C. Dyson and J. M. Simon,
 # *Ind. Eng. Chem. Fundam.* **7**(4), 605-610 (1968), doi 10.1021/i160028a013. **The origin of the rate law,
-# Temkin and Pyzhev (1940) (the abstract's wording; the body cites "the simple Temkin (1950) expression"), was not
-# consulted**, and the page says nothing about it or about a mechanism. The paper prints no value of the
-# effectiveness factor itself, only the polynomial Eq 39 that summarises it, so there is no printed pellet result to match.
+# Temkin and Pyzhev (named in the abstract, which prints no year and no reference-list entry; the body cites "the simple Temkin (1950) expression"), was not
+# consulted**, and the page says nothing about it or about a mechanism. The paper summarizes its calculated
+# effectiveness factors in Eq 39 and Table I; the page compares that summary with individual values from its pellet solve.
 #
 # **The question** is therefore decided by the printed model itself: solve it independently and compare with Eq 39
-# on a fixed map of the conversion-temperature plane, under every reading of the two inputs the paper does not
-# state. **The message the page tests: Eq 39 is a faithful summary of the paper's own pellet model in the middle
-# of the conversion-temperature plane and must not be used at its edges.** R1 rebuilds the rate law and the
+# on a fixed map of the conversion-temperature plane, under four readings of the two inputs the paper does not
+# state. **The message the page tests: Eq 39 agrees with the pellet-model band at nearly all sampled middle-conversion
+# points, and most failures occur at low temperatures near equilibrium or at high temperatures and low conversion.** R1 rebuilds the rate law and the
 # equilibrium, R2 the pellet, R3 compares Eq 39 with the solve, and R4 tests the two qualitative statements the
 # paper prints about pressure and void fraction.
 
@@ -143,18 +145,18 @@ def say(text, **v):
 # | E1 | $V_3 = 2k\,[K_a^2 a_1 (a_2^3/a_3^2)^\alpha - (a_3^2/a_2^3)^{1-\alpha}]$, $\alpha$ = 0.5 or 0.75, 0.5 preferred | Eq 1, p. 605 |
 # | E2 | $\log_{10}K_a = -2.691122\log_{10}T - 5.519265\times10^{-5}T + 1.848863\times10^{-7}T^2 + 2001.6/T + 2.6899$ | Eq 2 |
 # | E3 | $a_i = X_i\gamma_i P$ (Lewis-Randall, standard state 1 atm) with $\gamma_{1,2,3}$ from the correlations of Eqs 6 to 8 | Eqs 4 to 8, p. 606 |
-# | E7 | $k = 8.849\times10^{14}\exp(-40\,765/RT)$ kmol/(m$^3$ bed h), $R$ = 1.987 cal/(mol K); Eq 19 is the same law with prefactor 1.7698e15 | Eqs 18, 19, p. 607 |
-# | E8 | $X_1, X_2, X_3$ at conversion $\eta$ of N$_2$ from the reference mixture (H$_2$/N$_2$ = 3, 12.7 % inerts) | Eqs 10 to 13 |
+# | E7 | $k = 8.849\times10^{14}\exp(-40\,765/RT)$ kmol/(m$^3$ bed h), $R$ = 1.987 cal/(mol K); Eq 19 expands $V_3$ at $\alpha=0.5$ with prefactor 1.7698e15 | Eqs 18, 19, p. 607 |
+# | E8 | $X_1, X_2, X_3$ at conversion $\eta$ of N$_2$ from the reference mixture (H$_2$/N$_2$ = 3, 12.7 % inerts) | Eqs 10 to 13 and reference mixture after Eq 39 |
 # | E9 | pellet, $u = \ln(1 + X_3)$ on $\rho = r/R'$: $u'' + (2/\rho)u' = -\Lambda f(u)$, $\Lambda = 2R'^2/(C D_{3e})$, $u'(0) = 0$, $u(1) = \ln(1 + X_{3g})$ | Eqs 20 to 32, pp. 608-609 |
 # | E10 | $X_j$ from $X_3$ by Eq 29 (bulk flow kept), $\nu = (-1, -3, 2)$ | Eq 29, p. 609 |
 # | E11 | $\xi = 3(-u'(1))/(\Lambda f_s)$ | Eq 33 |
 # | E12 | $C = P/(\delta R T)$, $R'$ = 2.85 mm, $D_{ie} = \theta D_i/2$, $\theta$ = 0.52, Eq 37 for $D_i^0$, $D_i = D_i^0 (T/273)^{1.75}/P$, $\epsilon$ = 0.46 | Eqs 34 to 38, p. 609 |
-# | E13 | $\xi = b_0 + b_1T + b_2\eta + b_3T^2 + b_4\eta^2 + b_5T^3 + b_6\eta^3$ at 150, 225 and 300 atm | Eq 39, Table I, p. 610 |
+# | E13 | $\xi = b_0 + b_1T + b_2\eta + b_3T^2 + b_4\eta^2 + b_5T^3 + b_6\eta^3$ at 150, 225 and 300 atm | Eq 39, p. 609, and Table I, p. 610 |
 #
 # The page's own closed forms: E15, the near-equilibrium limit of the effectiveness factor (the first-order sphere
-# $3(\phi\coth\phi - 1)/\phi^2$ with the Temkin rate linearised at the equilibrium root); E16, the low-conversion
-# limit (an argument, not computed on this page, whose map starts at $\eta/\eta_\mathrm{eq}$ = 0.05: $\xi \to 0$ as $\eta \to 0$, because the surface rate diverges as $1/X_{3g}$ while the flux stays
-# bounded); E17, a reading of $\delta$; E18, the exact change of variables onto B1.1's pellet.
+# $3(\phi\coth\phi - 1)/\phi^2$ with the Temkin rate linearised at the equilibrium root); E17, a reading of $\delta$;
+# E18, the exact change of variables onto B1.1's pellet. At low conversion (E16), the surface rate diverges as
+# $1/X_{3g}$ and the map starts at $\eta/\eta_\mathrm{eq}$ = 0.05.
 #
 # **E18.** With $y = 1 - (u - u_s)/u_\mathrm{ref}$ and $u_\mathrm{ref} = u_\mathrm{eq} - u_s$ ($u_\mathrm{eq}$ the root of
 # $f$ along Eq 29), $\nabla^2 y = \phi^2 R(y)$, $y(1) = 1$ with $R(y) = f(u_s + u_\mathrm{ref}(1-y))/f(u_s)$,
@@ -165,13 +167,13 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Every printed constant is stored as the string printed (`dyson-simon-1968-printed.csv`, with the journal and PDF
-# page of each) and typed once in `model.CONSTANTS`; the page compares the two in half-units of the last printed
-# digit. Units are pinned throughout: $T$ in K; $P$ in atm (the standard state of $a_i$ is 1 atm, so $a_i$ is a
-# number); $V_3$ in **kmol NH$_3$/(m$^3$ bed h)** as printed (Figs 2 and 3 label lbmol/(ft$^3$ bed h):
-# 1 kmol/(m$^3$ h) = 0.0624279605761 lbmol/(ft$^3$ h)); $k$ of Eq 18 in the same unit with **$R$ = 1.987 cal/(mol K)** as
-# printed; $R'$ in mm (2.85, printed); $D_i^0$ in cm$^2$/s at 273 K (Eq 38 prints 273, not 273.15) and
-# $D_{ie}$ in m$^2$/s; the pellet rate $f$ in mol/(m$^3$ pellet s). Eq 34 prints no $R$: **the page uses
+# The constants of `model.CONSTANTS` that have a matching entry in `dyson-simon-1968-printed.csv` are compared against
+# the printed strings within half a unit of the last printed digit; Table I coefficients are loaded from their own CSV.
+# The printed-constants CSV records each entry's journal and PDF page. Units are pinned throughout: $T$ in K; $P$ in atm (the standard state of $a_i$ is 1 atm, so $a_i$ is a
+# number); $V_3$ in **kmol NH$_3$/(m$^3$ bed h)** as printed (Figs 2 and 3 label lbmol/(ft$^3$ bed h), with
+# 1 kmol/(m$^3$ h) = 0.0624279605761 lbmol/(ft$^3$ h)); $k$ of Eq 18 is on the same basis and uses the printed
+# $R$ = 1.987, in cal/(mol K); $R'$ in mm (2.85, printed); $D_i^0$ in cm$^2$/s at 273 K (Eq 38 prints 273, not 273.15) and
+# $D_{ie}$ in m$^2$/s; the pellet rate $f$ in mol/(m$^3$ pellet s). Eq 34 leaves the value and units of $R$ implicit. **The page uses
 # $C = P/(\delta R T)$ with $P$ in Pa and $R$ = 8.314462618 J/(mol K)**.
 #
 # **Ambiguities and misprints, each stated as a reading, none repaired silently.**
@@ -183,7 +185,7 @@ def say(text, **v):
 #   **A2b** $\delta$ from the paper's own Eqs 6 to 8 (E17).
 # - **A3** Eq 37's numerator is $1 - X_{ig}$ (inerts included) while its sum runs over the three reacting species only,
 #   and no inert diffusivity is printed. Readings: **A3a** as printed; **A3b** numerator without the inerts.
-# - **A4** the range of Eq 39 is not stated; the page's map domain (R3) is a page choice, fixed before the run.
+# - **A4** the paper gives no numerical temperature and conversion limits for Eq 39; the page's map domain (R3) was fixed before the run.
 # - **A5** no rule is printed for pressures between the three rows of Table I; the page uses only 150, 225 and 300 atm.
 # - **A6** the void-fraction sentence on p. 609 contradicts the paper's own Eq 33 (R4).
 # - **A7** Eq 6's superscript decimals print like commas ("0,125", "15,980", "5,941") and are read as decimal points.
@@ -191,8 +193,8 @@ def say(text, **v):
 #
 # The paper's own statements that this page **cannot check** from print: the centre mole-fraction sum "0.97 to 1.03"
 # (needs an inert diffusivity), the Prater temperature difference (no heat of reaction or conductivity is printed),
-# "other H$_2$/N$_2$ ratios ... negligible", the $\alpha$ = 0.75 law (no frequency factor is printed) and Figure 4
-# (Nielsen's data are only plotted). The page does not compare with experiment.
+# the negligible overall effect of other H$_2$/N$_2$ ratios on industrial converter design, the $\alpha$ = 0.75 fit (no
+# frequency factor is printed) and Figure 4 (Nielsen's data are only plotted). The page does not compare with experiment.
 
 # %%
 # Test condition TC and the readings. TC: 225 atm, 700 K, conversion 0.15 of the reference mixture.
@@ -241,8 +243,8 @@ CHECK_DEV = assert_check_values(CHECK_ROWS, page=PAGE)
 # import B1.1: the instance is passed in, loaded below with the `page_module` helper). `Pellet` assembles the constant
 # operators once (`construct_grad` with the outward-normal Neumann centre and Dirichlet surface,
 # `construct_div` with `nu = 2` for the sphere, `NumJac` on shape `(n_r, 1)`) and `solve_nonlinear` runs `newton`;
-# `effectiveness_pellet` raises unless `newton` reports success, and `NewtonBreakdown` is caught and counted by the
-# page, never skipped. The rate in $y$ is pointwise, so its Jacobian is diagonal and the Laplacian enters analytically.
+# `effectiveness_pellet` raises unless `newton` reports success. The normal solve logs and re-raises
+# `NewtonBreakdown`. The rate in $y$ is pointwise, so its Jacobian is diagonal and the Laplacian enters analytically.
 # The surface flux (hence $\xi$) is read from the face with `Pellet.eta_from`, not from the last cell. `find_roots`
 # gives the equilibrium conversion, $u_\mathrm{eq}$, $T^*$, $T_0$ and the $\eta$ roots (exactly one root or an error);
 # `observed_orders` and `residual_check` do the validation. Rate law, Eq 39 and E15 are numpy closed forms.
@@ -299,10 +301,10 @@ print(f"xi at TC: finite volume (Richardson of 800 and 1600 cells) {XI_TC_FV:.9f
 # ### R1. Rate law and equilibrium
 #
 # At TC the rate law of Eq 1 gives the rate below; the factored form $V_3 = 2k\,(a_3^2/a_2^3)^{1-\alpha}(K_a^2/Q - 1)$,
-# $Q = a_3^2/(a_1 a_2^3)$, is exact: $V_3$ vanishes at $Q = K_a^2$ and is linear in $K_a^2/Q - 1$ for every $\alpha$
-# ($\alpha$ sets the prefactor, not the order of vanishing). At zero ammonia $V_3 \sim a_3^{-2\alpha}$: singular but
-# integrable in a conversion integral. $\alpha$ is **chosen, not fitted** (p. 605: 0.5 and 0.75 are tried, 0.5
-# preferred); the page computes nothing about it.
+# $Q = a_3^2/(a_1 a_2^3)$, is exact: $V_3$ vanishes at $Q = K_a^2$, a first-order zero in $K_a^2/Q - 1$ at
+# equilibrium with positive activities. At zero ammonia $V_3 \sim a_3^{-2\alpha}$, so the reciprocal rate tends to
+# zero in the conversion integral. $\alpha$ is **chosen, not fitted**: the paper compares $\alpha$ = 0.5 and 0.75
+# (p. 605) and prefers 0.5 (p. 607). This page checks rate-law identities at both values without fitting $\alpha$.
 
 # %%
 def r1_values(const=None, factored_exponent_alpha=None, limit_exponent_alpha=None):
@@ -379,7 +381,7 @@ say("$\\xi$ at TC: finite volume <<a:.9f>>, shooting <<b:.9f>>, `solve_bvp` <<c:
     fs=PP_TC.f_s, p2=PP_TC.phi2)
 
 # %%
-# Grid ladder at TC: 25 x 2^k cells, observed orders from successive differences, Richardson, round-off companion.
+# Grid ladder at TC: 25 x 2^k cells, observed orders from successive differences, Richardson, sensitivity to Newton settings.
 LADDER_NS = [25 * 2**k for k in range(7)]
 
 
@@ -414,8 +416,8 @@ print("cells      " + "  ".join(f"{n:10d}" for n in LADDER_NS))
 print("xi         " + "  ".join(f"{v:.8f}" for v in LAD["values"]))
 print("orders     " + "  " * 6 + "  ".join(f"{o:10.4f}" for o in LAD["orders"]))
 say("The three finest observed orders are <<o1:.4f>>, <<o2:.4f>> and <<o3:.4f>> (window [1.95, 2.05] fixed before the run). The Richardson "
-    "value is <<g:.1e>> from shooting, <<ge:.1e>> error estimates (<<ee:.1e>>); the finest difference is <<fd:.2e>>. Round-off companion at "
-    "1600 cells (`tol` 1e-12 with `stagnation=True` against the default 1e-11): <<rc:.1e>> of the finest difference. `residual_check` at "
+    "value is <<g:.1e>> from shooting, <<ge:.1e>> error estimates (<<ee:.1e>>); the finest difference is <<fd:.2e>>. At 1600 cells, "
+    "changing the Newton settings (`tol` 1e-12 with `stagnation=True` against the default 1e-11) changes $\\xi$ by <<rc:.1e>> of the finest grid difference. `residual_check` at "
     "1600 cells: backward error <<be:.1e>> (ok = <<ok>>).",
     o1=LAD["orders"][-3], o2=LAD["orders"][-2], o3=LAD["orders"][-1], g=abs(LAD["r2_ladder_extrapolated"] - XI_TC_SHOOT),
     ge=LAD["r2_ladder_gap_over_err"], ee=LAD["error_estimate"], fd=LAD["finest_difference"], rc=LAD["r2_roundoff_over_finest"],
@@ -496,8 +498,8 @@ print(f"xi with u_ref = u_s against the default mapping: relative gap {UREF_GAP:
 # %% [markdown]
 # ### R3. Eq 39 against the solve
 #
-# **The map** (fixed before the run, a page choice because the paper states no range): $T$ = 650 to 800 K in steps of
-# 10 K (Figure 1's kinetic data span about 645 to 772 K, Figures 2 and 3's trajectories reach about 810 K), $\eta/\eta_\mathrm{eq}$ in
+# **The map** (fixed before the run, with page-selected temperature and conversion limits): $T$ = 650 to 800 K in steps of
+# 10 K (Figure 1's kinetic data span about 645 to 772 K, Figure 2's plotted trajectory stays below 1000 °F, about 810 K, as read from the figure), $\eta/\eta_\mathrm{eq}$ in
 # {0.05, 0.1, 0.2, ..., 0.9, 0.95} of the equilibrium conversion of the reference mixture, $P$ in {150, 225, 300} atm: 528 points
 # times four readings, each solved at 400 and 800 cells and Richardson-extrapolated (second order, ratio 2). **The band** is
 # $B = [\min, \max]$ of the extrapolated $\xi$ over the four readings; dist is the distance of Eq 39 from $B$ (0 inside).
@@ -675,9 +677,9 @@ fig.tight_layout()
 plt.show()
 
 # %% [markdown]
-# **Reading-free anchors.** They do not depend on $\delta$ or Eq 37: on the equilibrium line the pellet cannot reach $\xi$ = 1 ($\xi < 1$, E18)
-# while Eq 39 can; $T^*$ is where Eq 39 equals 1 on the equilibrium line, $T_0$ where its $\eta \to 0$ intercept crosses zero while the model tends to 0$^+$
-# (E16), and at 650 K the polynomial reaches 1 at a conversion below equilibrium. Each root is a `find_roots` result (exactly one root or an error),
+# **Anchors.** The bound and the polynomial crossings are independent of $\delta$ and Eq 37. The pellet's near-equilibrium limit is below 1 (E15).
+# $T^*$ is where Eq 39 equals 1 on the equilibrium line, $T_0$ is where its $\eta \to 0$ intercept crosses zero, and at 650 K the polynomial
+# reaches 1 at a conversion below equilibrium. Each root is a `find_roots` result (exactly one root or an error),
 # checked by an independent second route (`numpy.roots`, a brentq on a 151-point scan with the logarithmic equilibrium).
 
 # %%
@@ -768,8 +770,8 @@ def approach(const=None, bulk_flow=True, limit_bulk_flow=True):
 
 
 APP = approach()
-say("**The near-equilibrium limit E15** at 700 K and 225 atm is <<lim:.6f>>. The solve approaches it linearly in $1 - \\eta/\\eta_\\mathrm{eq}$: gaps "
-    "<<g2:.3e>> at $10^{-2}$ and <<g3:.3e>> at $10^{-3}$, a ratio of <<r:.2f>> per decade.",
+say("**The near-equilibrium limit E15** at 700 K and 225 atm is <<lim:.6f>>. The two gaps are consistent with linear approach in $1 - \\eta/\\eta_\\mathrm{eq}$ at TC: "
+    "<<g2:.3e>> at $10^{-2}$ and <<g3:.3e>> at $10^{-3}$, a ratio of <<r:.2f>>.",
     lim=APP["r3_eq_limit_T700_P225"], g2=APP["r3_approach_gap_1m1e-2"], g3=APP["r3_approach_gap_1m1e-3"], r=APP["r3_approach_ratio"])
 
 # %%
@@ -798,10 +800,10 @@ MIXED["r3_eq39_mixed_difference_scale"] = float(np.abs(_f39[1:, 1:] - _f39[:-1, 
                                                 / np.abs(_f39).max())
 say("**Edge row** (800 K, $\\eta = 0.1\\,\\eta_\\mathrm{eq}$, 300 atm): solve <<s:.4f>>, Eq 39 <<e:.4f>>. **Structure of Eq 39:** it has no $T$-$\\eta$ cross term. On a common grid "
     "(seven temperatures from 650 to 800 K, seven conversions from 0.02 to 0.2, 225 atm) the largest mixed second difference relative to the largest value is <<me:.1e>> "
-    "for Eq 39 (round-off) and <<ms:.3f>> for the solve (reading A2a/A3a); this is an observation, and no cause is claimed. **Printed precision:** each Table I entry moved by "
-    "half a unit of its last printed digit changes Eq 39 at TC by at most <<hu:.2e>>, <<rat:.0f>> times below the 0.02 threshold: no digit of Table I produces or removes a verdict.",
+    "for Eq 39 (round-off) and <<ms:.3f>> for the solve (reading A2a/A3a); this is an observation, and no cause is claimed. **Printed precision:** allowing each Table I coefficient to vary by "
+    "half a unit of its last printed digit changes Eq 39 at TC by at most <<hu:.2e>>, a factor of <<rat:.0f>> below the <<tol:.2f>> threshold.",
     s=EDGE["r3_edge_xi_solve"], e=EDGE["r3_edge_xi39"], ms=MIXED["r3_solve_mixed_difference_scale"], me=MIXED["r3_eq39_mixed_difference_scale"],
-    hu=HU, rat=AGREE_TOL / HU)
+    hu=HU, rat=AGREE_TOL / HU, tol=AGREE_TOL)
 
 
 def halfunit_ratio(digits=None):
@@ -819,8 +821,8 @@ def halfunit_ratio(digits=None):
 #    pressure; the paper's Eq 39 and the solve) over $T$ = 650 to 800 K and $\eta$ in {0.02, 0.05, 0.08, 0.11, 0.14} (all below the equilibrium
 #    conversion at every pressure and temperature, which is at least 0.19).
 # 2. "a larger value of the void fraction (of the laboratory converter) would result in calculation of larger values of the effectiveness factors" (p. 609): the paper's own Eq 33 divides the rate by
-#    $1 - \epsilon$, so a larger $\epsilon$ raises the pellet rate and the Thiele modulus and **lowers** $\xi$. The page reports the contradiction (A6)
-#    and names no cause: the sign of $\xi(0.52) - \xi(0.40)$ at every map point and at TC.
+#    $1 - \epsilon$, so a larger $\epsilon$ raises the pellet rate and the Thiele modulus. Under A2a/A3a the computed $\xi$ is **lower** at $\epsilon$ = 0.52
+#    than at 0.40, contrary to the printed trend. The page reports this (A6) and names no cause: the sign of $\xi(0.52) - \xi(0.40)$ at every map point and at TC.
 
 # %%
 ETA_TREND = np.array([0.02, 0.05, 0.08, 0.11, 0.14])
@@ -857,10 +859,10 @@ def eps_trend(const=None):
 
 PT = p_trend()
 ET = eps_trend()
-say("**Pressure:** the solve gives $\\xi$ falling with pressure at <<ns:d>> of <<n:d>> fixed-$(T,\\eta)$ points (smallest step between pressures "
-    "<<ms:.2e>>), Eq 39 at <<ne:d>> of <<n:d>>; at TC <<p1:.6f>> > <<p2:.6f>> > <<p3:.6f>> for 150, 225 and 300 atm: **the statement holds.** "
-    "**Void fraction:** $\\xi$ is lower at $\\epsilon$ = 0.52 than at 0.40 at <<nn:d>> of <<ntot:d>> map points; at TC <<e1:.6f>> (0.40), <<e2:.6f>> (0.46), "
-    "<<e3:.6f>> (0.52): **the statement is contradicted by the paper's own Eq 33.** Not checkable from print: the centre sum, the Prater "
+say("**Pressure:** for A2a/A3a the solve gives $\\xi$ falling with pressure at <<ns:d>> of <<n:d>> fixed-$(T,\\eta)$ points (smallest drop in $\\xi$ between adjacent pressures "
+    "<<ms:.2e>>). Eq 39 gives the same trend at <<ne:d>> of <<n:d>> points. At TC, <<p1:.6f>> > <<p2:.6f>> > <<p3:.6f>> for 150, 225 and 300 atm: **the statement holds.** "
+    "**Void fraction:** with the Eq 33 rate scaling and A2a/A3a, $\\xi$ is lower at $\\epsilon$ = 0.52 than at 0.40 at <<nn:d>> of <<ntot:d>> map points. "
+    "At TC it is <<e1:.6f>> (0.40), <<e2:.6f>> (0.46) and <<e3:.6f>> (0.52), contrary to the paper's trend. Not checkable from print: the centre sum, the Prater "
     "difference, the H$_2$/N$_2$ statement and the $\\alpha$ = 0.75 law.",
     ns=PT["r4_p_trend_solve"], n=PT["r4_p_trend_n"], ms=PT["r4_p_trend_solve__margin"], ne=PT["r4_p_trend_eq39"],
     p1=TC_BASE["r4_xi_TC_P150"], p2=TC_BASE["r2_xi_TC"], p3=TC_BASE["r4_xi_TC_P300"], nn=ET["r4_eps_sign_negative"],
@@ -873,8 +875,8 @@ say("**Pressure:** the solve gives $\\xi$ falling with pressure at <<ns:d>> of <
 #   are other discretisations of the same E9 equations, so they are a second route for the finite-volume solve at TC (gap printed below), and the shooting
 #   check rows reproduce the plan's independent script. Also the equilibrium on the logarithmic form against the root of $V_3$, Eq 19 against Eq 1, the complex-step derivative against a central
 #   difference, and Eq 39's roots by `numpy.roots`.
-# - **V2 Grid ladder** at TC: orders and Richardson above, the round-off companion bound and `residual_check`.
-# - **V3 Analytical limits.** E15 approached linearly; B1.1's first-order closed form recovered by the same `Pellet` with $R(y) = y$.
+# - **V2 Grid ladder** at TC: orders and Richardson above, sensitivity to Newton settings and `residual_check`.
+# - **V3 Analytical limits.** The two gaps to E15 at TC are consistent with linear approach; B1.1's first-order closed form recovered by the same `Pellet` with $R(y) = y$.
 # - **V4 Map grid error:** the largest estimate printed beside the smallest margin (R3).
 # - **V5 Check values and typed constants:** every check row reproduced; the typed constants against the printed strings.
 
@@ -935,10 +937,10 @@ print(f"typed constants equal to the printed strings within half a unit of the l
 # %% [markdown]
 # ### Claims and the break table
 #
-# Every number the page states beyond these prose f-strings is registered below: each claim has at least one row of the break table that
-# makes its own check fail, or is labelled structural with the reason. The map is solved once; a row that changes only Eq 39's constants
-# re-classifies the stored solves, and every other row reruns the quantities it targets with the defect injected through an argument
-# (a constant of `model.CONSTANTS`, a reading, a grid, a table).
+# Each claim registered below has at least one break-table row that makes its check fail, or is labelled structural with the reason.
+# Break-table rows reuse the stored pellet map for changes to Table I or to the classification, rerun the map for the coarse-grid defect,
+# and recompute the other targeted quantities with the defect injected through an argument (a constant of `model.CONSTANTS`, a reading,
+# a grid, a table).
 
 # %%
 M0 = {}
@@ -1092,7 +1094,7 @@ DEFECTS = [
     ("map solved on 50 and 100 cells", [(part_map, dict(ns=(50, 100)))]),
     ("band of one reading (A2a/A3a) instead of four", [(part_map, dict(readings=(0,)))]),
     ("FAIL range rule (Eq 39 outside [0, 1]) dropped", [(part_map, dict(range_rule=False))]),
-    ("round-off companion on 1500 cells instead of 1600", [(part_ladder, dict(comp_n=1500))]),
+    ("Newton-settings comparison on 1500 cells instead of 1600", [(part_ladder, dict(comp_n=1500))]),
     ("shooting reference of the pellet without bulk flow", [(part_ladder, dict(ref_kw=dict(bulk_flow=False)))]),
     ("eps-trend with the pellet rate times (1 - eps)", [(eps_trend, dict(const=with_c(rate_times_one_minus_eps=True)))]),
     ("Eq 19 prefactor 1.7698e14", [(part_r1, dict(const=with_c(eq19_prefactor=1.7698e14)))]),
@@ -1158,15 +1160,15 @@ for P in PRESSURES:
 AG = {P: CNT[f"r3_agree_P{P}"] for P in PRESSURES}
 FL = {P: CNT[f"r3_fail_P{P}"] for P in PRESSURES}
 UN = {P: sum(CNT[f"r3_undecided_P{P}_{r}"] for r in REGIONS) for P in PRESSURES}
-say("**Eq 39 is a faithful summary of the paper's own pellet model in the middle of the conversion-temperature plane and must not be used at its edges.** "
+say("**Eq 39 agrees with the pellet-model band at nearly all sampled middle-conversion points, and most failures occur at low temperatures near equilibrium or at high temperatures and low conversion.** "
     "Over the 176 points of each pressure the band of the four readings brackets Eq 39 within 0.02 (AGREE) at <<a1:d>>, <<a2:d>> and <<a3:d>> points at 150, 225 and "
-    "300 atm, and Eq 39 FAILs (more than 0.10 from the band, or outside [0, 1]) at <<f1:d>>, <<f2:d>> and <<f3:d>>; the others (<<m1:d>>, <<m2:d>>, <<m3:d>>) are MARGINAL. "
+    "300 atm, and Eq 39 FAILs (at least 0.10 from the band, or outside [0, 1]) at <<f1:d>>, <<f2:d>> and <<f3:d>>; the others (<<m1:d>>, <<m2:d>>, <<m3:d>>) are MARGINAL. "
     "In the middle band ($\\eta/\\eta_\\mathrm{eq}$ 0.2 to 0.4, 48 points per pressure) Eq 39 AGREEs at <<b1:d>>, <<b2:d>> and <<b3:d>> and FAILs at <<g1:d>>, <<g2:d>> and <<g3:d>>. "
     "The <<ft:d>> FAIL points lie cold and near equilibrium (T up to 700 K, $\\eta/\\eta_\\mathrm{eq}$ from 0.5: <<fc:d>>), hot at low conversion (T from 750 K, up to 0.1: <<fh:d>>) "
-    "or elsewhere (<<fe:d>>). Reading-free anchors, which do not depend on $\\delta$ or Eq 37: on the equilibrium line Eq 39 exceeds 1, which this pellet cannot (E18), below $T^*$ = <<t1:.1f>>, "
-    "<<t2:.1f>> and <<t3:.1f>> K; at 650 K it is <<x1:.2f>>, <<x2:.2f>> and <<x3:.2f>> against the closed-form limit E15 of <<l1:.3f>>, <<l2:.3f>> and <<l3:.3f>>; its intercept at "
-    "$\\eta \\to 0$ turns negative above $T_0$ = <<z1:.1f>>, <<z2:.1f>> and <<z3:.1f>> K. The largest grid-error estimate of the band is <<ge:.1e>>, the smallest decided margin "
-    "<<mm:.1e>>, and <<un:d>> points are undecided; the smallest margin of any map point is <<mr:.1f>> of its own grid-error estimates. The printed precision of Table I moves Eq 39 at TC by at most <<hu:.1e>>.",
+    "or elsewhere (<<fe:d>>). In the mapped temperature range, Eq 39 exceeds 1 on the equilibrium line below $T^*$ = <<t1:.1f>>, "
+    "<<t2:.1f>> and <<t3:.1f>> K. At 650 K Eq 39 is <<x1:.2f>>, <<x2:.2f>> and <<x3:.2f>>, compared with the default-reading near-equilibrium limits <<l1:.3f>>, <<l2:.3f>> and <<l3:.3f>> (E15). "
+    "In the same temperature range its $\\eta \\to 0$ intercept turns negative above $T_0$ = <<z1:.1f>>, <<z2:.1f>> and <<z3:.1f>> K. The largest grid-error estimate of the band is <<ge:.1e>>, the smallest decided margin "
+    "is <<mm:.1e>>, and <<un:d>> points are undecided. The smallest ratio of a deciding margin to its point's grid-error estimate is <<mr:.1f>>. The printed precision of Table I moves Eq 39 at TC by at most <<hu:.1e>>.",
     a1=AG[150], a2=AG[225], a3=AG[300], f1=FL[150], f2=FL[225], f3=FL[300], m1=176 - AG[150] - FL[150] - UN[150], m2=176 - AG[225] - FL[225] - UN[225],
     m3=176 - AG[300] - FL[300] - UN[300], b1=CNT["r3_agree_P150_mid"], b2=CNT["r3_agree_P225_mid"], b3=CNT["r3_agree_P300_mid"],
     g1=CNT["r3_fail_P150_mid"], g2=CNT["r3_fail_P225_mid"], g3=CNT["r3_fail_P300_mid"], ft=sum(FL.values()),
@@ -1177,19 +1179,19 @@ say("**Eq 39 is a faithful summary of the paper's own pellet model in the middle
 
 # %% [markdown]
 # **What the page does not claim.** Agreement with experiment (the paper's Figure 4 compares with Nielsen's data, which are only plotted, and
-# is not reproduced); that $\alpha$ = 0.5 is identified; anything about Temkin and Pyzhev (1940), which was not consulted, or about a mechanism;
-# that it reproduces the authors' own computation (the readings of $\delta$ and Eq 37 are reconstructions, and the paper prints no range of Eq 39);
+# is not reproduced); that $\alpha$ = 0.5 is identified; anything about Temkin and Pyzhev, which was not consulted, or about a mechanism;
+# that it reproduces the authors' own computation (the readings of $\delta$ and Eq 37 are reconstructions, and the paper prints no numerical temperature and conversion limits for Eq 39);
 # a cause for the void-fraction contradiction or for the failures of the polynomial (the missing $T$-$\eta$ term is an observation); that the Prater
 # temperature difference, the centre sum or the H$_2$/N$_2$ statement is confirmed; any converter result (page D3.2's).
 
 # %% [markdown]
 # ## What pymrm adds
 #
-# pymrm contributes **the pellet solve, the one result the paper does not print**: B1.1's finite-volume `Pellet` (`construct_grad`, `construct_div` with
-# `nu = 2`, `NumJac`, a checked `newton`) on the exact mapping E18, solved for every map point under every reading on two grids; `find_roots` for the equilibrium conversion,
-# $u_\mathrm{eq}$, $T^*$, $T_0$ and the $\eta$ roots (exactly one root, or an error); and `observed_orders` and `residual_check` for the validation.
+# pymrm contributes **the direct pellet solve for comparison with Eq 39**: B1.1's finite-volume `Pellet` (`construct_grad`, `construct_div` with
+# `nu = 2`, `NumJac`, a checked `newton`) on the exact mapping E18, which solves every map point under each of the four readings on two grids; `find_roots` for the equilibrium conversion,
+# $u_\mathrm{eq}$, $T^*$, $T_0$ and the $\eta$ roots (one root found per search, or an error); and `observed_orders` and `residual_check` for the validation.
 # The rate law, the equilibrium, Eq 39 and the near-equilibrium limit E15 are closed forms in numpy and add nothing a calculator lacks. What the page adds to the
-# paper is the comparison itself: Eq 39 against the solve on a fixed map under every reading of the two unstated inputs, with a rule fixed before the run.
+# paper is the comparison itself: Eq 39 against the solve on a fixed map under four readings of two unstated inputs, with a rule fixed before the run.
 
 # %% [markdown]
 # ## Reuse
@@ -1216,7 +1218,7 @@ say("**Eq 39 is a faithful summary of the paper's own pellet model in the middle
 # Dyson, D. C. and Simon, J. M. (1968). *A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst.* Industrial & Engineering
 # Chemistry Fundamentals **7**(4), 605-610, doi 10.1021/i160028a013. Read in full for this page (Eqs 1 to 40, Table I).
 #
-# Temkin, M. I. and Pyzhev, V. (1940), named in the abstract of the paper above; origin of the rate form, not consulted.
+# Temkin, M. I. and Pyzhev, V., named in the abstract of the paper above (not in its reference list); origin of the rate form, not consulted. The year 1940 is the catalogue's citation, not the paper's.
 
 # %%
 # Prose literals of this notebook, README.md, meta.yaml and models.yaml, each checked against its claim; then the claims report.

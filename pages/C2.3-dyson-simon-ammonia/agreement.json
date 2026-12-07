@@ -955,7 +955,7 @@
     ],
     "r2_roundoff_over_finest": [
       "surface rate read at the last cell centre, not the face",
-      "round-off companion on 1500 cells instead of 1600"
+      "Newton-settings comparison on 1500 cells instead of 1600"
     ],
     "r4_eps_sign_negative": [
       "eps-trend with the pellet rate times (1 - eps)"
