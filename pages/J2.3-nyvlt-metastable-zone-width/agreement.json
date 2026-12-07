@@ -1,0 +1,1115 @@
+{
+  "page": "J2.3",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_DtN_b2": {
+      "kind": "value",
+      "value": 1.7443918989868425,
+      "rtol": 1e-06
+    },
+    "r1_DtN_b5": {
+      "kind": "value",
+      "value": 2.193456688254154,
+      "rtol": 1e-06
+    },
+    "r1_DtN_b20": {
+      "kind": "value",
+      "value": 3.1020161970069986,
+      "rtol": 1e-06
+    },
+    "r1_slope_gap": {
+      "kind": "bound",
+      "value": 8.881784197001252e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "Eq. (16) is the logarithm of the chain (11)-(15), so the slope of log b on log Dt is m by algebra: an identity no argument of the page moves"
+    },
+    "r1_intercept": {
+      "kind": "value",
+      "value": -0.6655462488490693,
+      "rtol": 1e-06
+    },
+    "r1_intercept_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "fitted intercept against the terms of Eq. (16) at the test condition"
+    },
+    "r1_identity_gap": {
+      "kind": "bound",
+      "value": 1.7763568394002505e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "the same algebra at 200 random parameter sets: round-off by construction"
+    },
+    "r1_curv_m_app": {
+      "kind": "value",
+      "value": 3.9450612468988524,
+      "rtol": 1e-06
+    },
+    "r1_curv_shift": {
+      "kind": "bound",
+      "value": 0.0549387531011476,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "the curvature test of R1 should leave the three-rate slope within 0.1 of m, fixed before the run"
+    },
+    "r2_Pi_m2": {
+      "kind": "value",
+      "value": 0.6948165380537965,
+      "rtol": 1e-06
+    },
+    "r2_Pi_m4": {
+      "kind": "value",
+      "value": 0.7639139547067441,
+      "rtol": 1e-06
+    },
+    "r2_ustar_m4": {
+      "kind": "value",
+      "value": 0.9348912840267855,
+      "rtol": 1e-06
+    },
+    "r2_nstar_m4": {
+      "kind": "value",
+      "value": 0.28892623922513316,
+      "rtol": 1e-06
+    },
+    "r2_Pi_m10": {
+      "kind": "value",
+      "value": 0.8488507824280327,
+      "rtol": 1e-06
+    },
+    "r2_delta_n1e-4": {
+      "kind": "value",
+      "value": 0.2187168701270472,
+      "rtol": 1e-06
+    },
+    "r2_R11_n1e-4": {
+      "kind": "value",
+      "value": 0.00228420295684655,
+      "rtol": 1e-06
+    },
+    "r2_R15_n1e-4": {
+      "kind": "value",
+      "value": 0.9995427878976963,
+      "rtol": 1e-06
+    },
+    "r2_delta_n1e-2": {
+      "kind": "value",
+      "value": 0.553768090702579,
+      "rtol": 1e-06
+    },
+    "r2_delta_n1e-1": {
+      "kind": "value",
+      "value": 0.9177756594404669,
+      "rtol": 1e-06
+    },
+    "r2_R11_n1e-1": {
+      "kind": "value",
+      "value": 0.447235964068691,
+      "rtol": 1e-06
+    },
+    "r2_R15_n1e-1": {
+      "kind": "value",
+      "value": 0.8910409107374196,
+      "rtol": 1e-06
+    },
+    "r2_delta_n1": {
+      "kind": "value",
+      "value": 1.9967461897724585,
+      "rtol": 1e-06
+    },
+    "r2_delta_gap": {
+      "kind": "bound",
+      "value": 1.6357848409143116e-10,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "the four gam = 0 count events against the quadrature"
+    },
+    "r2_m_app_nref1e-6": {
+      "kind": "value",
+      "value": 5.000024680982896,
+      "rtol": 1e-06
+    },
+    "r2_m_app_nref1e-4": {
+      "kind": "value",
+      "value": 5.000971345799158,
+      "rtol": 1e-06
+    },
+    "r2_m_app_nref1e-2": {
+      "kind": "value",
+      "value": 5.039381798720247,
+      "rtol": 1e-06
+    },
+    "r2_m_app_nref1e-1": {
+      "kind": "value",
+      "value": 5.274303295331409,
+      "rtol": 1e-06
+    },
+    "r2_m_app_nref1": {
+      "kind": "value",
+      "value": 7.896046511391867,
+      "rtol": 1e-06
+    },
+    "r2_count_m_app_gap": {
+      "kind": "bound",
+      "value": 0.0009713457991580299,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "verdict (a): window fixed before the run"
+    },
+    "r2_nstar_event_gap": {
+      "kind": "bound",
+      "value": 3.573141782453604e-12,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "verdict (d): R11 and R15 at the count event at n* against Pi_4"
+    },
+    "r3_delta_p_gref1e-6": {
+      "kind": "value",
+      "value": 4.438366282449701,
+      "rtol": 1e-06
+    },
+    "r3_uP_gref1e-6": {
+      "kind": "value",
+      "value": 0.9999974212244973,
+      "rtol": 1e-06
+    },
+    "r3_fN_gref1e-6": {
+      "kind": "value",
+      "value": 0.9999896849378896,
+      "rtol": 1e-06
+    },
+    "r3_R15_gref1e-6": {
+      "kind": "value",
+      "value": 0.2253075473240485,
+      "rtol": 1e-06
+    },
+    "r3_m_app_gref1e-6": {
+      "kind": "value",
+      "value": 3.597664083891245,
+      "rtol": 1e-06
+    },
+    "r3_m_app_obs15_gref1e-6": {
+      "kind": "value",
+      "value": 3.999982333016325,
+      "rtol": 1e-06
+    },
+    "r3_delta_p_gref1e-4": {
+      "kind": "value",
+      "value": 3.287451039277942,
+      "rtol": 1e-06
+    },
+    "r3_uP_gref1e-4": {
+      "kind": "value",
+      "value": 0.9998284335608132,
+      "rtol": 1e-06
+    },
+    "r3_fN_gref1e-4": {
+      "kind": "value",
+      "value": 0.9993139108333117,
+      "rtol": 1e-06
+    },
+    "r3_R15_gref1e-4": {
+      "kind": "value",
+      "value": 0.30413485147459907,
+      "rtol": 1e-06
+    },
+    "r3_m_app_gref1e-4": {
+      "kind": "value",
+      "value": 3.476871397718437,
+      "rtol": 1e-06
+    },
+    "r3_delta_p_gref1e-2": {
+      "kind": "value",
+      "value": 2.1463341322894287,
+      "rtol": 1e-06
+    },
+    "r3_uP_gref1e-2": {
+      "kind": "value",
+      "value": 0.9913536488995583,
+      "rtol": 1e-06
+    },
+    "r3_fN_gref1e-2": {
+      "kind": "value",
+      "value": 0.9658605719276676,
+      "rtol": 1e-06
+    },
+    "r3_R15_gref1e-2": {
+      "kind": "value",
+      "value": 0.4618822549507293,
+      "rtol": 1e-06
+    },
+    "r3_m_app_gref1e-2": {
+      "kind": "value",
+      "value": 3.268143623981148,
+      "rtol": 1e-06
+    },
+    "r3_delta_p_gref1": {
+      "kind": "value",
+      "value": 1.0905347451920175,
+      "rtol": 1e-06
+    },
+    "r3_uP_gref1": {
+      "kind": "value",
+      "value": 0.8130218989717294,
+      "rtol": 1e-06
+    },
+    "r3_fN_gref1": {
+      "kind": "value",
+      "value": 0.43692709207167874,
+      "rtol": 1e-06
+    },
+    "r3_R15_gref1": {
+      "kind": "value",
+      "value": 0.7455259014499124,
+      "rtol": 1e-06
+    },
+    "r3_m_app_gref1": {
+      "kind": "value",
+      "value": 2.9068457975605266,
+      "rtol": 1e-06
+    },
+    "r3_delta_p_gref1e2": {
+      "kind": "value",
+      "value": 0.3597319064246407,
+      "rtol": 1e-06
+    },
+    "r3_uP_gref1e2": {
+      "kind": "value",
+      "value": 0.31693651431584235,
+      "rtol": 1e-06
+    },
+    "r3_fN_gref1e2": {
+      "kind": "value",
+      "value": 0.010089952201583489,
+      "rtol": 1e-06
+    },
+    "r3_R15_gref1e2": {
+      "kind": "value",
+      "value": 0.8810353172890895,
+      "rtol": 1e-06
+    },
+    "r3_m_app_gref1e2": {
+      "kind": "value",
+      "value": 2.578818253974141,
+      "rtol": 1e-06
+    },
+    "r3_delta_p_gref1e4": {
+      "kind": "value",
+      "value": 0.09482432189336445,
+      "rtol": 1e-06
+    },
+    "r3_uP_gref1e4": {
+      "kind": "value",
+      "value": 0.08508338061159303,
+      "rtol": 1e-06
+    },
+    "r3_fN_gref1e4": {
+      "kind": "value",
+      "value": 5.240575105286993e-05,
+      "rtol": 1e-06
+    },
+    "r3_R15_gref1e4": {
+      "kind": "value",
+      "value": 0.8972738102706846,
+      "rtol": 1e-06
+    },
+    "r3_m_app_gref1e4": {
+      "kind": "value",
+      "value": 2.5120646557819986,
+      "rtol": 1e-06
+    },
+    "r3_delta_p_gref1e6": {
+      "kind": "value",
+      "value": 0.023999789265464665,
+      "rtol": 1e-06
+    },
+    "r3_uP_gref1e6": {
+      "kind": "value",
+      "value": 0.021587644462026247,
+      "rtol": 1e-06
+    },
+    "r3_fN_gref1e6": {
+      "kind": "value",
+      "value": 2.1718059936298307e-07,
+      "rtol": 1e-06
+    },
+    "r3_R15_gref1e6": {
+      "kind": "value",
+      "value": 0.8994930840118059,
+      "rtol": 1e-06
+    },
+    "r3_m_app_gref1e6": {
+      "kind": "value",
+      "value": 2.5018954746944124,
+      "rtol": 1e-06
+    },
+    "r3_peak_below_count": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.10233591610875514,
+      "min_margin": 0.05
+    },
+    "r3_limit_gap": {
+      "kind": "bound",
+      "value": 0.0018954746944124246,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "verdict (b), second part: window fixed before the run"
+    },
+    "r3_fN_dominance": {
+      "kind": "bound",
+      "value": 0.9999896849378896,
+      "min": 0.9999,
+      "basis": "chosen",
+      "note": "verdict (c): window fixed before the run"
+    },
+    "r4_Sxx": {
+      "kind": "value",
+      "value": 2.6877662904898925,
+      "rtol": 1e-06
+    },
+    "r4_sigma_s": {
+      "kind": "value",
+      "value": 0.012199281259702998,
+      "rtol": 1e-06
+    },
+    "r4_mstar": {
+      "kind": "value",
+      "value": 5.986388756161699,
+      "rtol": 1e-06
+    },
+    "r4_ci_lo": {
+      "kind": "value",
+      "value": 3.650832190922632,
+      "rtol": 1e-06
+    },
+    "r4_ci_hi": {
+      "kind": "value",
+      "value": 4.423020354215679,
+      "rtol": 1e-06
+    },
+    "r4_mc_sigma_gap": {
+      "kind": "bound",
+      "value": 0.0018785427873981853,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "at least three times the 12-seed spread (printed in R4)"
+    },
+    "r4_mc_exclusion_gap": {
+      "kind": "bound",
+      "value": 5.000000000032756e-06,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "at least three times the 12-seed spread (printed in R4)"
+    },
+    "r4_outside_ci_count": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.05316810703138675,
+      "min_margin": 0.01
+    },
+    "r4_ci_margin": {
+      "kind": "value",
+      "value": 0.05316810703138675,
+      "rtol": 1e-06
+    },
+    "v1_nodepl_gap": {
+      "kind": "value",
+      "value": 6.58729071290054e-10,
+      "rtol": 0.001,
+      "atol": 1e-18
+    },
+    "r2_m_app_nodepl": {
+      "kind": "value",
+      "value": 5.0000000509286755,
+      "rtol": 1e-06
+    },
+    "v1_nodepl_gap_k78": {
+      "kind": "bound",
+      "value": 7.072120666862247e-13,
+      "max": 1e-10,
+      "basis": "chosen",
+      "note": "count event without consumption against ((m+1)n)^(1/(m+1)), Richardson on levels 7 and 8: a row chosen after the planned levels 4 and 5 missed the planned window"
+    },
+    "v2_order_min_count_n1e-2": {
+      "kind": "bound",
+      "value": 1.9893653192321352,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_order_max_count_n1e-2": {
+      "kind": "bound",
+      "value": 2.021240589375913,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_gap_count_n1e-2": {
+      "kind": "bound",
+      "value": 9.076073226310655e-13,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "Richardson value against the check value"
+    },
+    "v2_gap_over_est_count_n1e-2": {
+      "kind": "bound",
+      "value": 2.4287411022228755e-06,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "the Richardson value lies within three Richardson estimates of the check value"
+    },
+    "v2_companion_count_n1e-2": {
+      "kind": "bound",
+      "value": 1.31907686094078e-15,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "round-off of the solute balance u + y3 = s"
+    },
+    "v2_companion_over_finest_count_n1e-2": {
+      "kind": "bound",
+      "value": 2.1247573762904427e-09,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference of the ladder"
+    },
+    "v2_level0_gap_count_n1e-2": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "level-0 value against the check value of the numpy march"
+    },
+    "v2_order_min_peak_g1": {
+      "kind": "bound",
+      "value": 1.9961856773456972,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_order_max_peak_g1": {
+      "kind": "bound",
+      "value": 2.000195382817563,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_gap_peak_g1": {
+      "kind": "bound",
+      "value": 2.660094367001875e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "Richardson value against the check value"
+    },
+    "v2_gap_over_est_peak_g1": {
+      "kind": "bound",
+      "value": 9.33226396957309e-05,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "the Richardson value lies within three Richardson estimates of the check value"
+    },
+    "v2_companion_peak_g1": {
+      "kind": "bound",
+      "value": 9.251858538542972e-16,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "round-off of the solute balance u + y3 = s"
+    },
+    "v2_companion_over_finest_peak_g1": {
+      "kind": "bound",
+      "value": 9.921067417758205e-10,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference of the ladder"
+    },
+    "v2_level0_gap_peak_g1": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "level-0 value against the check value of the numpy march"
+    },
+    "v2_order_min_peak_g1e4": {
+      "kind": "bound",
+      "value": 1.981265341243375,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_order_max_peak_g1e4": {
+      "kind": "bound",
+      "value": 2.0006907142821424,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_gap_peak_g1e4": {
+      "kind": "bound",
+      "value": 4.639959527708015e-10,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "Richardson value against the check value"
+    },
+    "v2_gap_over_est_peak_g1e4": {
+      "kind": "bound",
+      "value": 0.0004226126663733759,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "the Richardson value lies within three Richardson estimates of the check value"
+    },
+    "v2_companion_peak_g1e4": {
+      "kind": "bound",
+      "value": 1.1669010769333477e-15,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "round-off of the solute balance u + y3 = s"
+    },
+    "v2_companion_over_finest_peak_g1e4": {
+      "kind": "bound",
+      "value": 3.736125052513183e-09,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference of the ladder"
+    },
+    "v3_gap_1e4": {
+      "kind": "value",
+      "value": -0.008951743230039555,
+      "rtol": 1e-06
+    },
+    "v3_gap_1e6": {
+      "kind": "value",
+      "value": -0.0014208713291272712,
+      "rtol": 1e-06
+    },
+    "v3_rate_1e4_1e6": {
+      "kind": "bound",
+      "value": 0.3996764327484167,
+      "min": 0.38,
+      "max": 0.42,
+      "basis": "theory",
+      "note": "m/(m+3g+3) = 0.4 with a window fixed before the run"
+    },
+    "v3_rate_1e6_1e8": {
+      "kind": "bound",
+      "value": 0.3999545871500138,
+      "min": 0.38,
+      "max": 0.42,
+      "basis": "theory",
+      "note": "m/(m+3g+3) = 0.4 with a window fixed before the run"
+    },
+    "r23_max_minR": {
+      "kind": "bound",
+      "value": 0.5831746001940746,
+      "max": 0.7639139547067441,
+      "basis": "theory",
+      "note": "verdict (d): the comparison-principle bound Pi_4 (E13), computed with the unscaled balance"
+    },
+    "r23_umax": {
+      "kind": "value",
+      "value": 0.9999986456409172,
+      "rtol": 1e-06
+    },
+    "r23_steps_u_ge_1": {
+      "kind": "exact",
+      "value": 0
+    },
+    "cn_vs_check_gap": {
+      "kind": "bound",
+      "value": 5.885970688623843e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "the model at production precision against the check values (largest relative gap over every row it computes)"
+    },
+    "r3_growth_limit_exponent": {
+      "kind": "exact",
+      "value": 2.5,
+      "structural": true,
+      "note": "the closed form (m + 3g + 3)/4 of the scaling of E15: an identity of the scaling, tested against the model by r3_limit_gap"
+    },
+    "chosen_m": {
+      "kind": "exact",
+      "value": 4.0,
+      "structural": true,
+      "note": "the page's nucleation order (CHOSEN): an input, not a result"
+    },
+    "chosen_g": {
+      "kind": "exact",
+      "value": 1.0,
+      "structural": true,
+      "note": "the page's growth order (CHOSEN): an input, not a result"
+    },
+    "chosen_sigma": {
+      "kind": "exact",
+      "value": 0.02,
+      "structural": true,
+      "note": "the page's relative error of one Dt_max (CHOSEN): an input, not a result"
+    }
+  },
+  "quoted": {
+    "r2_Pi_m4": [
+      "0.764"
+    ],
+    "chosen_m": [
+      "4"
+    ],
+    "chosen_g": [
+      "1"
+    ],
+    "r2_m_app_nref1e-4": [
+      "5.001"
+    ],
+    "r3_m_app_gref1e-6": [
+      "3.598"
+    ],
+    "r3_growth_limit_exponent": [
+      "2.5"
+    ],
+    "chosen_sigma": [
+      "2 %"
+    ],
+    "r4_mstar": [
+      "5.986"
+    ],
+    "r4_outside_ci_count": [
+      "12"
+    ],
+    "r4_ci_lo": [
+      "3.651"
+    ],
+    "r4_ci_margin": [
+      "0.053"
+    ]
+  },
+  "breaks": {
+    "r1_DtN_b2": [
+      "eps of (14) left out of Dt_N [eps_in_13=False]"
+    ],
+    "r1_DtN_b5": [
+      "eps of (14) left out of Dt_N [eps_in_13=False]"
+    ],
+    "r1_DtN_b20": [
+      "eps of (14) left out of Dt_N [eps_in_13=False]"
+    ],
+    "r1_intercept": [
+      "eps of (14) left out of Dt_N [eps_in_13=False]"
+    ],
+    "r1_intercept_gap": [
+      "eps of (14) left out of Dt_N [eps_in_13=False]"
+    ],
+    "r1_curv_m_app": [
+      "solubility curvature kappa0 [kappa0=0.3]"
+    ],
+    "r1_curv_shift": [
+      "solubility curvature kappa0 [kappa0=0.3]"
+    ],
+    "v1_nodepl_gap": [
+      "consumption left on in the no-depletion check [deplete=True]",
+      "theta of the method [theta=0.55]"
+    ],
+    "r2_m_app_nodepl": [
+      "consumption left on in the no-depletion check [deplete=True]",
+      "theta of the method [theta=0.55]"
+    ],
+    "v1_nodepl_gap_k78": [
+      "consumption left on in the no-depletion check [deplete=True]",
+      "theta of the method [theta=0.55]"
+    ],
+    "r2_delta_n1e-4": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]"
+    ],
+    "r2_R11_n1e-4": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_R15_n1e-4": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]"
+    ],
+    "r2_delta_n1e-2": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_delta_n1e-1": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_R11_n1e-1": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_R15_n1e-1": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_delta_n1": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_delta_gap": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_m_app_nref1e-6": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "count replaced by Nyvlt's rule (11) at P = c' Dt [rule='nyvlt']"
+    ],
+    "r2_m_app_nref1e-4": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "count replaced by Nyvlt's rule (11) at P = c' Dt [rule='nyvlt']"
+    ],
+    "r2_m_app_nref1e-2": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]",
+      "count replaced by Nyvlt's rule (11) at P = c' Dt [rule='nyvlt']"
+    ],
+    "r2_m_app_nref1e-1": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]",
+      "count replaced by Nyvlt's rule (11) at P = c' Dt [rule='nyvlt']"
+    ],
+    "r2_m_app_nref1": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]",
+      "count replaced by Nyvlt's rule (11) at P = c' Dt [rule='nyvlt']"
+    ],
+    "r2_count_m_app_gap": [
+      "count replaced by Nyvlt's rule (11) at P = c' Dt [rule='nyvlt']"
+    ],
+    "r2_nstar_event_gap": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r23_max_minR": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]"
+    ],
+    "r23_umax": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]",
+      "count replaced by Nyvlt's rule (11) at P = c' Dt [rule='nyvlt']",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r23_steps_u_ge_1": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]"
+    ],
+    "cn_vs_check_gap": [
+      "supersaturation not consumed in the count march [ph={'deplete': False}]",
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]",
+      "count replaced by Nyvlt's rule (11) at P = c' Dt [rule='nyvlt']",
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r2_Pi_m2": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_Pi_m4": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_ustar_m4": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_nstar_m4": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "r2_Pi_m10": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "v2_order_min_count_n1e-2": [
+      "theta of the method [theta=0.55]",
+      "Richardson applied at every level of the ladder [local_richardson=True]"
+    ],
+    "v2_order_max_count_n1e-2": [
+      "theta of the method [theta=0.55]",
+      "Richardson applied at every level of the ladder [local_richardson=True]"
+    ],
+    "v2_gap_count_n1e-2": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]",
+      "theta of the method [theta=0.55]"
+    ],
+    "v2_gap_over_est_count_n1e-2": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]"
+    ],
+    "v2_companion_count_n1e-2": [
+      "y3 without the birth mass [inconsistent_y3=True]"
+    ],
+    "v2_companion_over_finest_count_n1e-2": [
+      "y3 without the birth mass [inconsistent_y3=True]"
+    ],
+    "v2_level0_gap_count_n1e-2": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]",
+      "theta of the method [theta=0.55]"
+    ],
+    "v2_order_min_peak_g1": [
+      "theta of the method [theta=0.55]",
+      "Richardson applied at every level of the ladder [local_richardson=True]"
+    ],
+    "v2_order_max_peak_g1": [
+      "theta of the method [theta=0.55]",
+      "Richardson applied at every level of the ladder [local_richardson=True]"
+    ],
+    "v2_gap_peak_g1": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]",
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "theta of the method [theta=0.55]"
+    ],
+    "v2_gap_over_est_peak_g1": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]",
+      "deposition read from the first moment [ph={'dep_moment': 1}]"
+    ],
+    "v2_companion_peak_g1": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "y3 without the birth mass [inconsistent_y3=True]"
+    ],
+    "v2_companion_over_finest_peak_g1": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "y3 without the birth mass [inconsistent_y3=True]"
+    ],
+    "v2_level0_gap_peak_g1": [
+      "nucleation consumes 1.001 of the nuclei mass [nm=1.001]",
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "theta of the method [theta=0.55]"
+    ],
+    "v2_order_min_peak_g1e4": [
+      "theta of the method [theta=0.55]"
+    ],
+    "v2_order_max_peak_g1e4": [
+      "theta of the method [theta=0.55]",
+      "Richardson applied at every level of the ladder [local_richardson=True]"
+    ],
+    "v2_gap_peak_g1e4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "theta of the method [theta=0.55]"
+    ],
+    "v2_gap_over_est_peak_g1e4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]"
+    ],
+    "v2_companion_peak_g1e4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "y3 without the birth mass [inconsistent_y3=True]"
+    ],
+    "v2_companion_over_finest_peak_g1e4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "y3 without the birth mass [inconsistent_y3=True]"
+    ],
+    "r3_delta_p_gref1e-6": [
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_uP_gref1e-6": [
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_fN_gref1e-6": [
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_R15_gref1e-6": [
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_m_app_gref1e-6": [
+      "peak read through Nyvlt's (15) [observable='eq15']",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_m_app_obs15_gref1e-6": [
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_delta_p_gref1e-4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_uP_gref1e-4": [
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_fN_gref1e-4": [
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_R15_gref1e-4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_m_app_gref1e-4": [
+      "peak read through Nyvlt's (15) [observable='eq15']",
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_delta_p_gref1e-2": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_uP_gref1e-2": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_fN_gref1e-2": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_R15_gref1e-2": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_m_app_gref1e-2": [
+      "peak read through Nyvlt's (15) [observable='eq15']",
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_delta_p_gref1": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_uP_gref1": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_fN_gref1": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_R15_gref1": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_m_app_gref1": [
+      "peak read through Nyvlt's (15) [observable='eq15']",
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_delta_p_gref1e2": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_uP_gref1e2": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_fN_gref1e2": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_R15_gref1e2": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_m_app_gref1e2": [
+      "peak read through Nyvlt's (15) [observable='eq15']",
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_delta_p_gref1e4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_uP_gref1e4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_fN_gref1e4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_R15_gref1e4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_m_app_gref1e4": [
+      "peak read through Nyvlt's (15) [observable='eq15']",
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_delta_p_gref1e6": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_uP_gref1e6": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_fN_gref1e6": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_R15_gref1e6": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_m_app_gref1e6": [
+      "peak read through Nyvlt's (15) [observable='eq15']",
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "r3_peak_below_count": [
+      "peak read through Nyvlt's (15) [observable='eq15']"
+    ],
+    "r3_limit_gap": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]"
+    ],
+    "r3_fN_dominance": [
+      "growth rate constant times 1e3 [growth_factor=1000.0]"
+    ],
+    "v3_gap_1e4": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "nuclei at zero size in the moments [bs=0.0]"
+    ],
+    "v3_gap_1e6": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "nuclei at zero size in the moments [bs=0.0]"
+    ],
+    "v3_rate_1e4_1e6": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]",
+      "nuclei at zero size in the moments [bs=0.0]"
+    ],
+    "v3_rate_1e6_1e8": [
+      "deposition read from the first moment [ph={'dep_moment': 1}]"
+    ],
+    "r4_Sxx": [
+      "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
+    ],
+    "r4_sigma_s": [
+      "sigma of one Dt_max [sigma_rel=0.03]",
+      "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
+    ],
+    "r4_mstar": [
+      "sigma of one Dt_max [sigma_rel=0.03]",
+      "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
+    ],
+    "r4_ci_lo": [
+      "sigma of one Dt_max [sigma_rel=0.03]",
+      "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
+    ],
+    "r4_ci_hi": [
+      "sigma of one Dt_max [sigma_rel=0.03]",
+      "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
+    ],
+    "r4_mc_sigma_gap": [
+      "Monte Carlo errors scaled [mc_sigma_factor=1.1]"
+    ],
+    "r4_mc_exclusion_gap": [
+      "Monte Carlo exclusion test at a one-sided quantile [mc_z=1.645]"
+    ],
+    "r4_outside_ci_count": [
+      "sigma of one Dt_max [sigma_rel=0.03]",
+      "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
+    ],
+    "r4_ci_margin": [
+      "sigma of one Dt_max [sigma_rel=0.03]",
+      "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
+    ]
+  },
+  "rows": {
+    "defined": 17,
+    "recorded": 17
+  }
+}

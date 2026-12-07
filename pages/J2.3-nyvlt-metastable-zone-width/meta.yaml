@@ -1,0 +1,53 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J2.3
+slug: nyvlt-metastable-zone-width
+title: "Nucleation & growth kinetics"
+section: J
+status: planned
+tier: T0
+priority: P1
+structures: [S1]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Mullin, J. W.", "Mersmann, A."]
+  year: null
+  title: "Crystallization (Mullin); Crystallization Technology Handbook (Mersmann): not consulted"
+  container: "named in the catalogue with Nyvlt; origin not consulted"
+  doi: null
+  note: >
+    The catalogue names Mullin, Mersmann and Nyvlt. Mullin and Mersmann were not consulted and the page claims nothing from them.
+
+reference_read_from:
+  authors: ["Nyvlt, J."]
+  year: 1968
+  title: "Kinetics of nucleation in solutions"
+  container: "Journal of Crystal Growth 3-4, 377-383"
+  doi: "10.1016/0022-0248(68)90179-6"
+  note: >
+    Read in full from the page images at 300 ppi (7 pages): Eqs 8 to 10 (p. 378), Eqs 11 and 12 (p. 379), Eqs 13 to 16 (p. 380) and the undercooling ratio (p. 382).
+    The paper prints no table, no worked example, no fitted k or m and not its three cooling rates; its Figures 2 to 10 are cited, not read. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 142
+datasets:
+  - check_values.csv
+
+validation:
+  - "PRIMARY - Eq. (16) follows exactly from Eqs. (11) to (15) (identity), and in a batch cooling model that removes the nucleated mass the count detection gives a three-rate slope m_app of 5.001 <!-- claim: r2_m_app_nref1e-4 --> against m + 1 (verdict a, window 0.01) while the supersaturation peak gives 3.598 <!-- claim: r3_m_app_gref1e-6 --> at negligible growth and tends to (m + 3g + 3)/4 = 2.5 <!-- claim: r3_growth_limit_exponent --> at dominant growth"
+  - "Eqs. (11) and (15) cannot hold together in the page's balance: min(R11, R15) is at most Pi_4 = 0.764 <!-- claim: r2_Pi_m4 --> at every event of the page's grids; all 12 <!-- claim: r4_outside_ci_count --> model values of m_app lie outside the confidence interval of a three-rate fit at the chosen error, the nearest by 0.053 <!-- claim: r4_ci_margin -->; m and m + 1 are separable only below m* = 5.986 <!-- claim: r4_mstar -->"
+
+adds: >
+  pymrm contributes newton for each Crank-Nicolson step of the five-unknown model, find_roots for the detection events, the bound and the separation limit, and observed_orders for the step ladders. It adds no capability that scipy lacks: solve_ivp with events does the same job and the check values use it. What the page adds to the paper is the question and its measurement.
+
+agreement: >
+  The model at production precision reproduces the independent check values within the tolerance of its claim; the V1 verdict (no-depletion count against its closed form at the planned levels) is recorded as missed, with the measurement printed on the page.
+
+caveats: >
+  The detection rules, the batch model, the three cooling rates, m = 4 and g = 1 and the error of the maximum undercooling are the page's choices (the paper prints none of them); no data are used and no salt is judged.
+  Mullin and Mersmann were not consulted, and the page does not say which detection rule the paper's measurements follow.

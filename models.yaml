@@ -6462,6 +6462,33 @@ models:
       applies directly, which is an under-exploited fit.
     related: [J2.1, J2.4]
 
+  - id: J2.3
+    slug: nyvlt-metastable-zone-width
+    title: "Nucleation & growth kinetics"
+    description: >
+      Nyvlt reads the nucleation order off the slope of the log cooling rate against the log maximum undercooling
+      at three cooling rates. A batch cooling model that removes the nucleated mass, with a nucleus-count and a
+      supersaturation-peak detection of the page's own, tests what that slope measures and what three rates can
+      resolve; the paper prints no table and no number, so no data are used.
+    section: J
+    status: planned
+    tier: T0
+    priority: P1
+    structures: [S1]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Nyvlt, J."]
+      year: 1968
+      container: "Journal of Crystal Growth 3-4, 377-383"
+      doi: 10.1016/0022-0248(68)90179-6
+    pymrm_api: [newton, checks.find_roots, checks.observed_orders]
+    data: {tier: 6, method: none, status: final}
+    note: >
+      Read in full from the page images. The paper prints no table, no worked example, no fitted k or m and not the
+      three cooling rates; Mullin and Mersmann (the catalogue's other references) were not consulted. The detection rules,
+      the batch model and the three rates are the page's own choices.
+    related: [J2.1, J2.2, J2.6, J2.7]
+
   - id: J2.6
     slug: smoluchowski-coagulation-kinetics
     title: "Smoluchowski (1917): coagulation kinetics and Zsigmondy's counts"
