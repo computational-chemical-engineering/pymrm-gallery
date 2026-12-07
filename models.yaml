@@ -6404,6 +6404,43 @@ models:
       status: complete
     related: [J1.5, J1.6, J1.8, A2.3, A2.4, A2.6]
 
+  - id: J2.1
+    slug: hulburt-katz-population-balance
+    title: "Population balance equation"
+    description: >
+      Hulburt and Katz write the number balance of particles with an internal coordinate, reduce it to moment equations,
+      close them exactly for growth linear in size and with the leading terms of a Laguerre series for diffusion-controlled
+      growth, and offer two guides to the closure's adequacy, without printing a number. On the paper's own batch case with
+      nuclei of one size, which has an exact solution, the page measures how large the closure's miss of the first moment is
+      with the leading and the next term, and which of the two guides (the consistency check of Eq 3.14, or the stability of
+      the earlier moments) tracks it.
+    section: J
+    status: planned
+    page: pages/J2.1-hulburt-katz-population-balance/
+    tier: T0
+    priority: P1
+    structures: [S11, S1]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Ramkrishna, D."]
+      year: 2000
+      container: "Population Balances (monograph, Academic Press), the catalogue's origin of the population balance equation; not on disk, not consulted"
+      doi: null
+      note: >
+        The catalogue cites Ramkrishna (2000) next to the 1964 paper. It was not consulted and nothing on the page is taken from it;
+        the page does not call the 1964 paper the origin of the population balance.
+    reference_read_from:
+      authors: ["Hulburt, H. M.", "Katz, S."]
+      year: 1964
+      container: "Chemical Engineering Science 19(8) 555-574"
+      doi: 10.1016/0009-2509(64)85047-8
+      note: >
+        Read in full from the page images (journal pages 555 to 574): a theory paper that prints no table, figure or number.
+    predicts: [number density evolution, moment closure miss, adequacy of the closure]
+    pymrm_api: [construct_convflux_upwind, construct_div, newton, ConvFluxTVD, observed_orders, find_roots]
+    data: {tier: 6, method: analytical, status: complete}
+    related: [J2.2, J2.6, J2.7, J5.6]
+
   - id: J2.2
     slug: msmpr-crystalliser
     title: "MSMPR crystalliser and the population balance"
