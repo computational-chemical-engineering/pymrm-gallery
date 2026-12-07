@@ -26,7 +26,7 @@ reference:
     the direction of the periodic branch, Table 1 and the figure captions. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 170
+runtime_seconds: 165
 datasets:
   - uppal-1974-table1.csv
   - uppal-1974-printed.csv
@@ -34,9 +34,9 @@ datasets:
 
 validation:
   - "PRIMARY - the paper's closed forms for the folds, Hopf points, frequencies and the lines M, S and SM agree with an independent computation (roots of det J and tr J of the model, find_roots) to at most 1e-9 <!-- claim: r1_fold_gap -->, once the typesetting slips in Eqs 9 and 10 are corrected"
-  - "Table 1: 21 <!-- claim: r4_cells_round --> of 44 <!-- claim: r4_cells_total --> numeric cells round to the closed form, 20 <!-- claim: r4_cells_trunc_only --> more equal its truncation and 3 <!-- claim: r4_cells_neither --> match neither (case 3 Da3, contradicted by the paper's captions, and case 4 s2 with Da4, not reproduced)"
-  - "Eqs 31 and 32 against the first Lyapunov coefficient: 12 <!-- claim: r5_sign_agree_l1 --> of 12 <!-- claim: r5_hopf_points --> Hopf points agree in sign"
-  - "figure-caption statements reproduced: 33 <!-- claim: r6_statements_reproduced --> of 33 <!-- claim: r6_statements_total -->"
+  - "Table 1: 21 <!-- claim: r4_cells_round --> of 44 <!-- claim: r4_cells_total --> numeric cells round to the closed form, 20 <!-- claim: r4_cells_trunc_only --> more equal its truncation and 3 <!-- claim: r4_cells_neither --> match neither (case 3 Da3, contradicted by the paper's text (pp. 978-979), and case 4 s2 with Da4, not reproduced)"
+  - "the braces of Eqs 31 and 32 have the opposite sign of the first Lyapunov coefficient at 12 <!-- claim: r5_sign_agree_l1 --> of 12 <!-- claim: r5_hopf_points --> Hopf points"
+  - "statements the text makes about the fifteen phase plots, reproduced: 33 <!-- claim: r6_statements_reproduced --> of 33 <!-- claim: r6_statements_total -->"
   - "pymrm.continuation brackets 4 <!-- claim: v5_brackets_containing_closed_form --> of 4 <!-- claim: v5_brackets_total --> closed-form folds and Hopf points"
 
 adds: >

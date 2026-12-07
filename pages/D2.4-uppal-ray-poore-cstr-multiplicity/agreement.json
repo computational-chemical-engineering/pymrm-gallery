@@ -241,6 +241,11 @@
       "kind": "exact",
       "value": 7
     },
+    "r4_closest_call_halfunits": {
+      "kind": "value",
+      "value": 0.004535005693999894,
+      "rtol": 1e-06
+    },
     "r2_c1_hysteresis_width": {
       "kind": "value",
       "value": 0.03750534490068946,
@@ -350,6 +355,11 @@
       "value": 0.015849092659843578,
       "rtol": 1e-06
     },
+    "r5_c6_B_margin_rel": {
+      "kind": "value",
+      "value": 0.0014408266054403253,
+      "rtol": 1e-06
+    },
     "r6_patterns_reproduced": {
       "kind": "exact",
       "value": 15,
@@ -370,7 +380,7 @@
       "kind": "exact",
       "value": 14,
       "structural": true,
-      "note": "the number of statements about a stable cycle in the captions"
+      "note": "the number of statements about a stable cycle in the text"
     },
     "r6_unstable_cycles_found": {
       "kind": "exact",
@@ -380,7 +390,7 @@
       "kind": "exact",
       "value": 4,
       "structural": true,
-      "note": "the number of statements about an unstable cycle in the captions"
+      "note": "the number of statements about an unstable cycle in the text"
     },
     "r6_statements_reproduced": {
       "kind": "exact",
@@ -444,6 +454,17 @@
       "basis": "chosen",
       "note": "within three Richardson error estimates"
     },
+    "r6_cn_single_cycle_orders_in_window": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.14269807762029013,
+      "min_margin": 1e-09
+    },
+    "r6_cn_amp_spread_order": {
+      "kind": "value",
+      "value": 2.9804573953005944,
+      "rtol": 0.001
+    },
     "r6_cn_roundoff_over_finest_difference": {
       "kind": "bound",
       "value": 3.429374983306393e-05,
@@ -506,6 +527,10 @@
       "kind": "exact",
       "value": 7
     },
+    "r7_critical_cases": {
+      "kind": "exact",
+      "value": 4
+    },
     "r7_c2_gamma_critical": {
       "kind": "value",
       "value": 88.68221122611402,
@@ -534,12 +559,6 @@
     "r7_route2_critical_pairs_agree": {
       "kind": "exact",
       "value": 4
-    },
-    "r7_critical_cases": {
-      "kind": "exact",
-      "value": 4,
-      "structural": true,
-      "note": "the number of cases whose region differs at gamma = 40"
     },
     "v1_jacobian_max_rel_error": {
       "kind": "bound",
@@ -793,15 +812,18 @@
     ],
     "r4_cells_round": [
       "Eq 10 leading factor 2 as printed",
-      "cases 3 and 4 with B 0.5 % high"
+      "cases 3 and 4 with B 0.5 % high",
+      "case 2 with B 0.5 % high"
     ],
     "r4_cells_trunc_only": [
       "Eq 10 leading factor 2 as printed",
-      "cases 3 and 4 with B 0.5 % high"
+      "cases 3 and 4 with B 0.5 % high",
+      "case 2 with B 0.5 % high"
     ],
     "r4_cells_neither": [
       "Eq 10 leading factor 2 as printed",
-      "cases 3 and 4 with B 0.5 % high"
+      "cases 3 and 4 with B 0.5 % high",
+      "case 2 with B 0.5 % high"
     ],
     "r4_regions_match": [
       "Eq 10 leading factor 2 as printed"
@@ -816,11 +838,15 @@
     "r4_route_cases_same_count": [
       "Table 1 route 2 with model beta 20 % high"
     ],
+    "r4_closest_call_halfunits": [
+      "case 2 with B 0.5 % high"
+    ],
     "r2_c1_hysteresis_width": [
       "Eq 10 leading factor 2 as printed"
     ],
     "r2_c2_hysteresis_width": [
-      "Eq 10 leading factor 2 as printed"
+      "Eq 10 leading factor 2 as printed",
+      "case 2 with B 0.5 % high"
     ],
     "r2_c3_hysteresis_width": [
       "Eq 10 leading factor 2 as printed",
@@ -882,6 +908,9 @@
     "r5_c6_B_margin_to_delta1_zero": [
       "b_i + 1 for b_i - 1 in Eqs 31 and 32"
     ],
+    "r5_c6_B_margin_rel": [
+      "b_i + 1 for b_i - 1 in Eqs 31 and 32"
+    ],
     "r6_cn_period_orders_outside_window": [
       "backward Euler for Crank-Nicolson (theta = 1)"
     ],
@@ -901,6 +930,14 @@
       "Crank-Nicolson march at Da 0.01 % off the check value's"
     ],
     "r6_cn_amp_gap_over_estimate": [
+      "Crank-Nicolson march at Da 0.01 % off the check value's"
+    ],
+    "r6_cn_single_cycle_orders_in_window": [
+      "backward Euler for Crank-Nicolson (theta = 1)",
+      "Crank-Nicolson march at Da 0.01 % off the check value's"
+    ],
+    "r6_cn_amp_spread_order": [
+      "backward Euler for Crank-Nicolson (theta = 1)",
       "Crank-Nicolson march at Da 0.01 % off the check value's"
     ],
     "r6_cn_roundoff_over_finest_difference": [
@@ -946,6 +983,9 @@
     "r7_route2_agrees_with_route1": [
       "route 2 of the classification with model beta 10 % high"
     ],
+    "r7_critical_cases": [
+      "classification at gamma = 1e4 instead of 40"
+    ],
     "r7_c2_gamma_critical": [
       "classification with x2c = -0.5 instead of 0"
     ],
@@ -979,7 +1019,7 @@
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
+    "defined": 29,
+    "recorded": 29
   }
 }

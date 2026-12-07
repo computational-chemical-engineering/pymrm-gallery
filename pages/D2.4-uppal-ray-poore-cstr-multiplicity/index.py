@@ -116,13 +116,13 @@ def say(text, **v):
 # Jelinek, 1970). The paper treats the lumped CSTR only, so this page makes no statement about distributed reactors.
 #
 # **The question** is decided by what the printed material predicts and an independent computation on its own model.
-# The paper says its analytic criteria "predict the existence and stability character of limit cycles". The page tests
+# The paper says its analytic criteria "predict the existence and stability character of limit cycles" (abstract, p. 967). The page tests
 # that at the strength the paper prints it: R1 and R2 test the closed forms for the folds and Hopf points, R3 the lines
 # that bound the regions, R4 Table 1 cell by cell, R5 the direction of the periodic branch, R6 the limit cycles at the
 # figure-caption values, and R7 how far the limit gamma to infinity of Table 1 carries to a finite gamma (a page
 # choice). **The message the page tests: the paper's analytic criteria agree with an independent computation on its
 # model to a relative gap of 1e-9, once two typesetting slips in Eqs 9 and 10 are corrected, and Table 1 is reproduced
-# cell by cell to its printed digits except one cell its own captions contradict (case 3, Da3) and one pair nothing in
+# cell by cell to its printed digits except one cell its own text (pp. 978-979) contradicts (case 3, Da3) and one pair nothing in
 # the paper explains (case 4, s2).**
 
 # %% [markdown]
@@ -162,8 +162,8 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# **Test condition P** (a page choice, not a published case): $\gamma = 20$, $x_{2c} = -2$, $\beta = 3$, $B = 18.5$, the
-# panel values of the paper's Fig. 2(e). It lies in region IV ($s_1 < m_1 < m_2 < s_2$) and has $x_{2c} \ne 0$, so every
+# **Test condition P** (a page choice, not a published case): $\gamma = 20$ and $x_{2c} = -2$ as in the paper's Fig. 2(e); $\beta = 3$ and
+# $B = 18.5$ chosen by the page. It lies in region IV ($s_1 < m_1 < m_2 < s_2$) and has $x_{2c} \ne 0$, so every
 # $x_{2c}$ term of Eqs 9 to 27 is exercised. **Table 1's seven cases** are at $\gamma \to \infty$ and $x_{2c} = 0$ (the
 # legend of the paper's Fig. 4 reads $\gamma \to \infty$ and, on the next line, $X_{2c} = 0$; every Table 1 cell is reproduced on that
 # reading). Everything is dimensionless. The paper prints no experimental data, so nothing here is compared with an
@@ -414,6 +414,7 @@ def f_table(fold_fn=None, par_model_of=None, cases=None, b_shift=-1.0):
            "r4_cells_round__margin": study["min_margin"], "r4_cells_total": study["n_cells"],
            "r4_regions_match": study["regions_match"], "r4_route_gap_x": gx, "r4_route_gap_Da": gd, "r4_route_cases_same_count": n_same}
     out["r4_cells_trunc_only__margin"] = out["r4_cells_neither__margin"] = study["min_margin"]
+    out["r4_closest_call_halfunits"] = study["min_margin"]
     cells = pd.DataFrame(study["cells"])
     for k in (1, 2, 3, 4, 7):
         p = study["points"][k]
@@ -463,10 +464,10 @@ print(neither.assign(computed=lambda d: d.computed.map(lambda v: f"{v:.8f}"), ha
       [["case", "quantity", "printed", "computed", "halfunits"]].to_string(index=False))
 
 # %% [markdown]
-# **The three cells that match neither.** *Case 3, $Da_3$.* Table 1 prints 0.1039 and the closed form gives the value below. The paper's own captions
-# decide it: Fig. 14 (at $Da = 0.103$) shows three unstable steady states, so the lower one has already passed $s_1$ ($Da > Da_3$), and Fig. 15
-# (at $Da = 0.10282$) is described as the lower state passing to the left of $s_1$ ($Da < Da_3$). The computed $Da_3$ lies between the two caption
-# values (margins printed below), so the printed 0.1039 is contradicted by a second printed statement and the page calls it a **misprint** (0.1029 is
+# **The three cells that match neither.** *Case 3, $Da_3$.* Table 1 prints 0.1039 and the closed form gives the value below. The paper's own text (pp. 978-979)
+# decides it: Fig. 14 (at $Da = 0.103$) shows three unstable steady states, so the lower one has already passed $s_1$ ($Da > Da_3$), and Fig. 15
+# (at $Da = 0.10282$) is described as the lower state passing to the left of $s_1$ ($Da < Da_3$). The computed $Da_3$ lies between the two
+# values the text gives for the Figs. 14 and 15 states (margins printed below), so the printed 0.1039 is contradicted by a second printed statement and the page calls it a **misprint** (0.1029 is
 # what the closed form rounds to). The text of p. 976 also names "case 3" with $B = 22$ and $\beta = 3.0$ where Table 1 and p. 977 have case 2, a second
 # slip in the same paper. *Case 4, $s_2$ and $Da_4$.* Table 1 prints (0.9050, 0.2467); the closed form gives the pair printed in the table above.
 # The printed pair is not on the steady-state curve either, no second printed statement decides which number is wrong, and the page names no cause:
@@ -514,6 +515,7 @@ def f_zero(b_shift=-1.0):
         out[f"r5_zero_line_{tag}"] = Bd
         out[f"r5_zero_line_gap_{tag}"] = cf.rel(Bd, Bl)
     out["r5_c6_B_margin_to_delta1_zero"] = out["r5_zero_line_beta3"] - M.CASES[6][1]
+    out["r5_c6_B_margin_rel"] = out["r5_c6_B_margin_to_delta1_zero"] / M.CASES[6][1]
     return out
 
 
@@ -522,23 +524,23 @@ d6 = [h for h in HOP if h["case"] == 6 and h["i"] == 1][0]
 say("Signs of $\\delta_1$, $\\delta_2$: <<sp:d>> of <<st:d>> printed signs are reproduced, and the sign of the braces is opposite to the sign of $\\ell_1$ at <<sl:d>> of <<n:d>> Hopf points "
     "(the smallest ratio of a braces value to its largest term is <<mg:.3f>>). The zero line $\\delta_1 = 0$ at $\\beta = 3$ is at $B$ = <<z1:.6f>> and the zero of $\\ell_1$ "
     "differs by <<g1:.1e>>; $\\delta_2 = 0$ at $\\beta = 0.8$ is at $B$ = <<z2:.6f>> (<<g2:.1e>>). Case 6 has $\\delta_1 > 0$ by a margin of <<mb:.4f>> in $B$ "
-    "from the $\\delta_1 = 0$ line (<<pc:.2f>> % of $B$), so its sign is decided by the third decimal of the closed form, not by the rounding of the table.",
+    "from the $\\delta_1 = 0$ line, so a <<pc:.2f>> % larger $B$ reverses the sign.",
     sp=F_TAB["r5_sign_agree_printed"], st=F_TAB["r5_sign_printed_total"], sl=F_TAB["r5_sign_agree_l1"], n=F_TAB["r5_hopf_points"],
     mg=F_TAB["r5_sign_agree_l1__margin"], z1=F_ZERO["r5_zero_line_beta3"], g1=F_ZERO["r5_zero_line_gap_beta3"],
     z2=F_ZERO["r5_zero_line_beta0p8"], g2=F_ZERO["r5_zero_line_gap_beta0p8"], mb=F_ZERO["r5_c6_B_margin_to_delta1_zero"],
-    pc=100 * F_ZERO["r5_c6_B_margin_to_delta1_zero"] / M.CASES[6][1])
+    pc=100 * F_ZERO["r5_c6_B_margin_rel"])
 
 
 # %% [markdown]
 # ### R6: limit cycles at the caption values
 #
-# The captions of Figs. 7 to 28 give fifteen $Da$ values at which the paper describes the phase plot (types B, D, F, G, H, J of its Fig. 6): the number and
+# The captions of Figs. 7 to 28 give fifteen $Da$ values at which the text describes the phase plot (types B, D, F, G, H, J of its Fig. 6): the number and
 # stability of the steady states, a stable limit cycle, an unstable limit cycle. Each statement is tested here.
 # The steady states and their stability are closed forms (Eq 8 as $Da(x_{1s})$, Eqs 19 and 20). A **stable cycle** is a forward march from a point near the
 # unstable steady state (for types D and J, from just outside the unstable cycle) that converges to a periodic orbit; an **unstable cycle** is a march in reversed
 # time from near the stable focus that converges to a periodic orbit (an escape event stops a march that leaves the physical box). The march is DOP853 at rtol 1e-9;
-# a cycle is accepted when the last two amplitudes and periods agree to 1e-6 (relative) with an amplitude above 1e-5. The statements are the paper's description at each caption value, kept in the table
-# below with the case and the phase-plot type; they are paraphrases of the captions, not quotations.
+# a cycle is accepted when the last two amplitudes and periods agree to 1e-6 (relative) with an amplitude above 1e-5. The paper's description at each caption value is kept in the table
+# below as the printed CSV note, a paraphrase of the text and not a quotation; the table has one row for each statement tested (the steady-state pattern at each of the fifteen values, each stated stable cycle, each stated unstable cycle).
 
 # %%
 S_, U_, X_ = "stable", "unstable", "saddle"
@@ -570,7 +572,7 @@ def classify(x, par):
 
 def f_r6a(shift=1.0):
     """R6(a): every statement at the fifteen caption Da values (``shift`` multiplies every Da: the defect argument)."""
-    rows, n_pat, n_st, n_un, margins = [], 0, 0, 0, []
+    stm, n_pat, n_st, n_un, margins = [], 0, 0, 0, []
     n_st_total = n_un_total = 0
     for name, (k, pattern, stable_stated, around, t_fwd) in SPEC.items():
         par = M.case_par(k)
@@ -581,6 +583,9 @@ def f_r6a(shift=1.0):
         margins += [m_ for _, m_ in cls]
         ok_pat = got == pattern
         n_pat += int(ok_pat)
+        note = str(PRINTED.loc[name, "note"])
+        stm.append({"name": name, "Da": Da, "statement": "steady states " + "/".join(p_ for p_ in pattern), "computed": "/".join(got),
+                    "reproduced": "yes" if ok_pat else "no", "as stated (printed CSV note)": note})
         st = {lab: (x, M.branch_point(x, par)[0]) for lab, x in zip(("low", "mid", "up") if len(xs_all) == 3 else ("only",), xs_all)}
         ucyc = None
         if around and len(xs_all) in (1, 3):
@@ -591,6 +596,9 @@ def f_r6a(shift=1.0):
                 r = M.find_cycle(ys + np.array([1e-4, 0.0]), Da, par, xs, T_REV, reverse=True)
                 if r["kind"] == "cycle":
                     ucyc, n_un = r, n_un + 1
+            stm.append({"name": name, "Da": Da, "statement": f"unstable cycle around the {around} state",
+                        "computed": "-" if ucyc is None else f"T={ucyc['period']:.4f} A={ucyc['amp_x1']:.4f}",
+                        "reproduced": "yes" if ucyc is not None else "no", "as stated (printed CSV note)": note})
         scyc = None
         if stable_stated and len(xs_all) in (1, 3):
             n_st_total += 1
@@ -607,19 +615,20 @@ def f_r6a(shift=1.0):
                 r = M.find_cycle(y0, Da, par, xs, t_fwd)
                 if r["kind"] == "cycle" and (ucyc is None or r["amp_x1"] > ucyc["amp_x1"]):
                     scyc, n_st = r, n_st + 1
-        rows.append({"name": name, "case": k, "Da": Da, "states": "/".join(g[:3] for g in got), "paper": "/".join(p[:3] for p in pattern),
-                     "stable cycle": "-" if scyc is None else f"T={scyc['period']:.4f} A={scyc['amp_x1']:.4f}",
-                     "unstable cycle": "-" if ucyc is None else f"T={ucyc['period']:.4f} A={ucyc['amp_x1']:.4f}"})
+            stm.append({"name": name, "Da": Da, "statement": "stable limit cycle",
+                        "computed": "-" if scyc is None else f"T={scyc['period']:.4f} A={scyc['amp_x1']:.4f}",
+                        "reproduced": "yes" if scyc is not None else "no", "as stated (printed CSV note)": note})
     return {"r6_patterns_reproduced": n_pat, "r6_patterns_total": len(SPEC), "r6_stable_cycles_found": n_st,
             "r6_stable_cycles_stated": n_st_total, "r6_unstable_cycles_found": n_un, "r6_unstable_cycles_stated": n_un_total,
             "r6_statements_reproduced": n_pat + n_st + n_un, "r6_statements_total": len(SPEC) + n_st_total + n_un_total,
-            "r6_patterns_reproduced__margin": float(min(margins)), "_rows": pd.DataFrame(rows)}
+            "r6_patterns_reproduced__margin": float(min(margins)), "_rows": pd.DataFrame(stm)}
 
 
 t_ = time.time()
 F_R6A = f_r6a()
 TIMES["R6(a) caption values"] = time.time() - t_
 print(F_R6A["_rows"].to_string(index=False, float_format=lambda v: f"{v:.7g}"))
+assert len(F_R6A["_rows"]) == F_R6A["r6_statements_total"] and (F_R6A["_rows"]["reproduced"] == "yes").sum() == F_R6A["r6_statements_reproduced"]
 say("**Statements reproduced: <<r:d>> of <<t:d>>** (steady-state patterns <<p:d>> of <<pt:d>>, stable cycles <<s:d>> of <<st:d>>, unstable cycles <<u:d>> of <<ut:d>>); "
     "the smallest value of $\\min(|\\det A|, |\\operatorname{tr}A|)$ over the steady states of the fifteen values is <<mg:.2e>> (the margin of the stability classification). "
     "The march took (here <<sec:.0f>> s).",
@@ -631,8 +640,9 @@ say("**Statements reproduced: <<r:d>> of <<t:d>>** (steady-state patterns <<p:d>
 # **Case 6 at $Da = 0.320$ by Crank-Nicolson.** Case 6 at Fig. 24's $Da$ has one unstable steady state inside a stable cycle. The period and the amplitude (maximum of
 # $x_1$ minus $x_{1s}$, the height of the paper's dot, p. 976) are computed with Crank-Nicolson, one `pymrm.newton` solve per step, on the ladder $dt = 2.709/n$ with $n$ = 32 to 512, starting on the
 # reference cycle and marching 40 periods. The maximum of $x_1$ and the period are roots in time of the derivative of a cubic Hermite interpolant through the step values
-# (their slopes are $f_1$ itself), averaged over the cycles after the first 15 (the maximum of a sharp peak depends on where the grid falls inside it, an effect of order $dt^4$ that
-# the average over cycles removes). The orders come from successive differences of the three-level triples, the limit by Richardson extrapolation, and both are compared with the
+# (their slopes are $f_1$ itself), averaged over the cycles after the first 15. The maximum of a sharp peak depends on where the grid falls inside it, an effect that scatters the maxima
+# from cycle to cycle by an amount of order $dt^3$ (measured below) and that the average over cycles reduces. **The averaging was chosen after the first run of the ladder, and the
+# verdict on this ladder rests on it:** read on the last cycle alone, the same marches give the orders printed after the table. The orders come from successive differences of the three-level triples, the limit by Richardson extrapolation, and both are compared with the
 # check value from DOP853 at rtol 1e-12.
 
 # %%
@@ -646,7 +656,7 @@ T_CHECK, A_CHECK = CV.loc["LC_c6_Da0p320_period", "value"], CV.loc["LC_c6_Da0p32
 
 
 def cn_ladder(theta=0.5, tol=1e-13, da_march_shift=0.0):
-    lad, store = {}, {}
+    lad, store, last = {}, {}, {}
     Da_m = DA6 * (1.0 + da_march_shift)
     for n in NS:
         dt = T_STEP / n
@@ -654,8 +664,9 @@ def cn_ladder(theta=0.5, tol=1e-13, da_march_shift=0.0):
         t = dt * np.arange(len(Y))
         tm, vm = M.hermite_maxima(t, Y, F, 0)
         lad[n] = ((tm[-1] - tm[K0]) / (len(tm) - 1 - K0), float(np.mean(vm[K0:]) - XS6))
+        last[n] = (float(tm[-1] - tm[-2]), float(vm[-1] - XS6), float(np.std(vm[K0:])))
         store[n] = (Y, nit)
-    return lad, store
+    return lad, store, last
 
 
 def orbit_period(Da):
@@ -665,7 +676,7 @@ def orbit_period(Da):
 
 def f_r6b(theta=0.5, newton_tol=1e-13, da_march_shift=0.0):
     """R6(b): the Crank-Nicolson ladder at case 6, Da = 0.320."""
-    lad, store = cn_ladder(theta, newton_tol, da_march_shift)
+    lad, store, last = cn_ladder(theta, newton_tol, da_march_shift)
     out = {}
     res = {}
     for q, idx, ref in (("period", 0, T_CHECK), ("amp", 1, A_CHECK)):
@@ -678,7 +689,13 @@ def f_r6b(theta=0.5, newton_tol=1e-13, da_march_shift=0.0):
         out[f"r6_cn_{q}_gap_rel"] = abs(o["extrapolated"] - ref) / ref
         out[f"r6_cn_{q}_gap_over_estimate"] = abs(o["extrapolated"] - ref) / o["error_estimate"]
         res[q] = (ords, o)
-    out["_lad"], out["_res"], out["_store"] = lad, res, store
+    # the same marches read on the last cycle alone (no averaging): the orders and the spread of the maxima over cycles
+    ords1 = np.concatenate([np.array(observed_orders(lambda n, i=idx: last[int(n)][i], list(NS))["orders"]) for idx in (0, 1)])
+    inside = (ords1 >= WIN_CN[0]) & (ords1 <= WIN_CN[1])
+    out["r6_cn_single_cycle_orders_in_window"] = int(inside.sum())
+    out["r6_cn_single_cycle_orders_in_window__margin"] = float(np.min(np.minimum(np.abs(ords1 - WIN_CN[0]), np.abs(ords1 - WIN_CN[1]))) / (WIN_CN[1] - WIN_CN[0]))
+    out["r6_cn_amp_spread_order"] = float(np.polyfit(np.log([T_STEP / n for n in NS]), np.log([last[n][2] for n in NS]), 1)[0])
+    out["_lad"], out["_res"], out["_store"], out["_last"], out["_ords1"] = lad, res, store, last, ords1
     return out
 
 
@@ -706,6 +723,13 @@ for q in ("period", "amp"):
         f"relative gap <<g:.1e>>, <<e:.1f>> Richardson error estimates (estimate <<est:.1e>>).",
         o=", ".join(f"{v:.3f}" for v in ords), n=F_R6B[f"r6_cn_{q}_orders_outside_window"], t=F_R6B[f"r6_cn_{q}_orders_total"], x=o["extrapolated"],
         c=T_CHECK if q == "period" else A_CHECK, g=F_R6B[f"r6_cn_{q}_gap_rel"], e=F_R6B[f"r6_cn_{q}_gap_over_estimate"], est=o["error_estimate"])
+_o1 = F_R6B["_ords1"]
+_nt = F_R6B["r6_cn_period_orders_total"] + F_R6B["r6_cn_amp_orders_total"]
+say("Without the average over cycles (the last cycle of the same marches alone) the orders are <<o:s>> for the period and then the amplitude, and <<k:d>> of <<t:d>> lie inside the window "
+    "[1.8, 2.2], against <<ka:d>> of <<t:d>> outside it for the averaged values. The standard deviation of the maxima of $x_1$ over the averaged cycles at the five levels is <<sd:s>>; it falls as $dt$ to the power <<p:.2f>>, "
+    "so the scatter that the average reduces is of order $dt^3$ and the V3 pass rests on the average.",
+    o=", ".join(f"{v:.3f}" for v in _o1), k=F_R6B["r6_cn_single_cycle_orders_in_window"], t=_nt, sd=", ".join(f"{F_R6B['_last'][n][2]:.2e}" for n in NS),
+    p=F_R6B["r6_cn_amp_spread_order"], ka=F_R6B["r6_cn_period_orders_outside_window"] + F_R6B["r6_cn_amp_orders_outside_window"])
 say("Round-off companion: the Newton tolerance times the number of steps of the finest level is <<r:.1e>> of the finest difference of the period. A 0.1 % shift of $Da$ moves the period "
     "by <<s:.0f>> Richardson error estimates.", r=F_R6B["r6_cn_roundoff_over_finest_difference"], s=F_R6B["r6_cn_period_shift_over_estimate"])
 
@@ -808,6 +832,7 @@ def f_r7(gamma=40.0, x2c=0.0, model_x2c=None, model_beta_scale=1.0):
             crit[k] = cf.gamma_critical(k, r.region, g_lo=gamma, x2c=x2c)
     out = {"r7_cases_same_region": same, "r7_route2_agrees_with_route1": same2,
            "_same_cases": [int(r.case) for r in TABLE_STR.itertuples() if int(r.case) not in crit]}
+    out["r7_critical_cases"] = len(crit)
     for k, g in crit.items():
         out[f"r7_c{k}_gamma_critical"] = g
     if crit:
@@ -822,7 +847,6 @@ def f_r7(gamma=40.0, x2c=0.0, model_x2c=None, model_beta_scale=1.0):
             rd = cf.region(cf.folds_route2(dn, 600), cf.hopf_route2(dn, 600))
             ok += int(ru == pr and rd != pr)
         out["r7_route2_critical_pairs_agree"] = ok
-        out["r7_critical_cases"] = len(crit)
     return out
 
 
@@ -934,14 +958,13 @@ STRUCT = {
     "r5_hopf_points": "twelve of the fourteen roots of tr A = 0 in Table 1 are Hopf points; the two saddles of cases 1 and 2 are excluded by their omega^2 < 0, which no argument of the page moves",
     "r5_sign_printed_total": "the number of printed signs of delta1, delta2 in Table 1",
     "r6_patterns_total": "the number of caption values (fifteen)",
-    "r6_stable_cycles_stated": "the number of statements about a stable cycle in the captions",
-    "r6_unstable_cycles_stated": "the number of statements about an unstable cycle in the captions",
+    "r6_stable_cycles_stated": "the number of statements about a stable cycle in the text",
+    "r6_unstable_cycles_stated": "the number of statements about an unstable cycle in the text",
     "r6_statements_total": "the number of statements tested",
     "r6_cn_period_orders_total": "the number of triples of the ladder",
     "r6_cn_amp_orders_total": "the number of triples of the ladder",
     "v2_orders_total": "the number of points whose order is measured (m1, m2, s1, s2)",
     "v5_brackets_total": "two folds and two Hopf points at P",
-    "r7_critical_cases": "the number of cases whose region differs at gamma = 40",
 }
 BOUNDS = {
     "r1_fold_gap": (None, GATE, "tolerance", "agreement gate: relative gap at most 1e-9"),
@@ -976,7 +999,7 @@ BOUNDS = {
     "r6_onset_march_vs_shot_amplitude": (None, 1e-5, "tolerance", "DOP853 rtol 1e-9 over 200 periods"),
     "r6_onset_quadratic_gap_rel": (None, 1e-6, "chosen", "the quadratic extrapolation within 1e-6 of 2 pi / omega2"),
 }
-VALUE_RTOL = {"r6_onset_period_hopf": 1e-8}
+VALUE_RTOL = {"r6_onset_period_hopf": 1e-8, "r6_cn_amp_spread_order": 1e-3}
 
 
 def register(M0):
@@ -1044,6 +1067,7 @@ DEFECTS = [
     ("gamma-infinity shortcut with beta 1 % high", [(f_v2, {"beta_scale": 1.01})]),
     ("beta of case 1 typed as 0.41", [(typed_constants, {"cases": {**M.CASES, 1: (0.41, 15.0)}})]),
     ("cases 3 and 4 with B 0.5 % high", [(f_table, {"cases": {**M.CASES, 3: (3.0, 19.1), 4: (3.0, 16.3)}})]),
+    ("case 2 with B 0.5 % high", [(f_table, {"cases": {**M.CASES, 2: (3.0, 1.005 * M.CASES[2][1])}})]),
 ]
 claims.define_rows([r_ for r_, _ in DEFECTS])
 BREAK, CRASH = [], {}
@@ -1093,10 +1117,10 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 say("**The paper's analytic criteria agree with the independent computation to a relative gap of at most <<gate:.0e>>** at the "
     "points tested (the largest gap over the fold, Hopf-point, frequency, line and Table 1 comparisons is <<worst:.1e>>), once the "
     "two typesetting slips in Eqs 9 and 10 are corrected. **Table 1** has <<n:d>> numeric cells: <<r:d>> round to the closed form, <<t:d>> equal its truncation, "
-    "<<z:d>> match neither. Of those, case 3 $Da_3$ is contradicted by the paper's own figure captions (a misprint, with margins <<m1:.1e>> and <<m2:.1e>> in $Da$) and "
+    "<<z:d>> match neither. Of those, case 3 $Da_3$ is contradicted by the paper's own text (pp. 978-979) (a misprint, with margins <<m1:.1e>> and <<m2:.1e>> in $Da$) and "
     "case 4 $s_2$ with $Da_4$ is not reproduced, for a reason the paper does not let the page name. The region column matches in <<rg:d>> of 7 cases and the signs of $\\delta_1$, $\\delta_2$ "
-    "in <<sp:d>> of <<st:d>> printed entries, with the first Lyapunov coefficient agreeing with Eqs 31 and 32 at <<sl:d>> of <<nh:d>> Hopf points. Of the <<ns:d>> statements the captions make about the "
-    "phase plots of the fifteen values, <<sr:d>> are reproduced. The Crank-Nicolson period and amplitude ladders have <<po:d>> and <<ao:d>> of <<ot:d>> triples outside the window [1.8, 2.2]; "
+    "in <<sp:d>> of <<st:d>> printed entries, with the braces of Eqs 31 and 32 having the opposite sign of the first Lyapunov coefficient at <<sl:d>> of <<nh:d>> Hopf points. Of the <<ns:d>> statements the text makes about the "
+    "phase plots of the fifteen values, <<sr:d>> are reproduced. The Crank-Nicolson period and amplitude ladders have <<po:d>> and <<ao:d>> of <<ot:d>> triples outside the window [1.8, 2.2] when the maxima are averaged over cycles (a choice made after the first run; the last cycle alone puts only <<k1:d>> of <<k2:d>> orders inside it); "
     "the onset period extrapolates to $2\\pi/\\omega_2$ within <<og:.1e>>. At $\\gamma = 40$, <<g40:d>> of 7 cases keep their region.",
     gate=GATE, worst=max(M0[k_] for k_ in ("r1_fold_gap", "r1_fold_Da_gap", "r1_hopf_gap", "r1_hopf_Da_gap", "r1_omega_gap", "r1_eq19_gap", "r1_eq20_gap",
                                            "r3_P_M_gap", "r3_P_S_gap", "r3_P_SM_gap", "r3_INF_M_gap", "r3_INF_S_gap", "r3_INF_SM_gap", "r4_route_gap_x", "r4_route_gap_Da",
@@ -1105,7 +1129,8 @@ say("**The paper's analytic criteria agree with the independent computation to a
     m2=M0["r4_c3_text_high_minus_Da3"], rg=M0["r4_regions_match"], sp=M0["r5_sign_agree_printed"], st=M0["r5_sign_printed_total"],
     sl=M0["r5_sign_agree_l1"], nh=M0["r5_hopf_points"], ns=M0["r6_statements_total"], sr=M0["r6_statements_reproduced"],
     po=M0["r6_cn_period_orders_outside_window"], ao=M0["r6_cn_amp_orders_outside_window"], ot=M0["r6_cn_period_orders_total"],
-    og=M0["r6_onset_linear_gap_rel"], g40=M0["r7_cases_same_region"])
+    og=M0["r6_onset_linear_gap_rel"], g40=M0["r7_cases_same_region"], k1=M0["r6_cn_single_cycle_orders_in_window"],
+    k2=M0["r6_cn_period_orders_total"] + M0["r6_cn_amp_orders_total"])
 
 # %% [markdown]
 # **What the page does not claim.** It does not claim that Eqs 31 to 33 hold at finite $\gamma$ (the paper prints them for $\gamma \to \infty$ only) or anything about $Da^*$, the global
