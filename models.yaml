@@ -4391,6 +4391,36 @@ models:
     page: pages/D2.3-morbidelli-varma-generalised-sensitivity/
     related: [D2.1, D2.2, D2.4, C2.10]
 
+  - id: D2.4
+    slug: uppal-ray-poore-cstr-multiplicity
+    title: "Multiplicity & ignition/extinction"
+    description: >
+      Uppal, Ray and Poore print closed forms for the folds, the Hopf points and the direction of the
+      periodic branch of a cooled CSTR with a first-order reaction, and a table of seven numerical cases.
+      An independent computation on their model tests every criterion, Table 1 cell by cell, the limit
+      cycles at the figure-caption values and how far the limit of an infinite activation energy carries
+      to a finite one.
+    section: D
+    status: planned
+    page: pages/D2.4-uppal-ray-poore-cstr-multiplicity/
+    tier: T0
+    priority: P1
+    structures: [S1]
+    phases: [liquid]
+    reference:
+      authors: ["Uppal, A.", "Ray, W. H.", "Poore, A. B."]
+      year: 1974
+      container: "Chemical Engineering Science 29(4) 967-985"
+      doi: 10.1016/0009-2509(74)80089-8
+      note: >
+        The catalogue cites Hlavacek and Votruba as the origin of the analysis (no year is given); they were not
+        consulted. The page reads this paper in full from the page images: the model, the multiplicity and stability
+        criteria, the direction of the periodic branch, Table 1 and the figure captions.
+    predicts: [steady-state multiplicity, ignition and extinction points, Hopf bifurcation points, direction of the periodic branch, limit cycles]
+    pymrm_api: [find_roots, continuation, newton, check_jacobian, observed_orders]
+    data: {tier: 0, method: table, status: complete}
+    related: [D2.1, D2.2, D2.3, D2.6, I1.2, B1.1, B1.4, J4.2]
+
   - id: D2.5
     slug: vortmeyer-schaefer-equivalence
     title: "Vortmeyer-Schaefer equivalence of one- and two-phase bed heat models"

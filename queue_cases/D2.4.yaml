@@ -4,7 +4,7 @@ title: Multiplicity & ignition/extinction
 catalog_reference: Hlavacek & Votruba; Uppal–Ray–Poore (CSTR)
 priority: P1
 tier: T0
-structures: ''
+structures: [S1]
 status: unclaimed
 reference:
   authors:
@@ -24,16 +24,10 @@ paper:
     CONTINUOUS STIRRED TANK REACTORS", by-line A. Uppal and W. H. Ray (Department of Chemical Engineering,
     SUNY Buffalo) and A. B. Poore (Department of Mathematics, SUNY Buffalo), plus the abstract.'
 blocker: null
-notes: 'The 1976 sequel is also fetched and on disk: ''The classification of the dynamic behavior
-  of continuous stirred tank reactors - influence of reactor residence time'', CES 31(3) (1976) 205-214,
-  doi 10.1016/0009-2509(76)85058-0, PII 0009250976850580, file api-text/Uppal-Ray-Poore-1976-CES-31-205.ELSEVIER-API-TEXT.txt.
-
-
-  If the PDF arrives this is a strong page: the model is the standard dimensionless non-adiabatic
-  CSTR, and the validation is rank 2 in the builder brief — the paper''s own analytic multiplicity
-  and limit-cycle criteria, independently re-derived, checked against a numerical continuation. That
-  check can fail, which is the point.'
-updated: '2026-08-06'
+notes: 'PDF on disk (300 ppi). Validation: the paper''s fold, Hopf and Hopf-direction criteria re-derived and checked
+  against an independent computation on Eqs 3-4, and Table 1 cell by cell. The paper gives no criterion for where
+  limit cycles disappear (Table 1 Da*): that is numerical, and the page does not claim it.'
+updated: '2026-12-07'
 doi_source: Elsevier full text fetched and read 2026-08-02 with the authorised API key (PII 0009250974800898).
   Identity confirmed from the article's own header — title, journal, volume, issue and page range
   — and from the author list in the body. Text saved to ~/papers/pymrm-gallery/api-text/Uppal-Ray-Poore-1974-CES-29-967.ELSEVIER-API-TEXT.txt
@@ -41,7 +35,18 @@ upgrade: 'Retires the api-text route for this case (api-text/Uppal-Ray-Poore-197
   67 kB with 80 well-formed decimals, body mangled, only the figure labels clean). There is now a
   300 ppi page image. DO NOT QUOTE A CONSTANT FROM THE api-text FILE AGAIN.'
 page_range: The printed header gives 967-985. The request list recorded only the first page.
-not_on_disk: The 1976 sequel (CES 31, 205) did not arrive and remains api-text only.
+not_on_disk: 'The 1976 sequel PDF did not arrive; its api-text file is on disk but is not a source.'
 why_this_one_was_ranked_first: papers-requested.yaml called it the best of the Elsevier batch because
   the validation is the paper's OWN analytic multiplicity criteria re-derived - a check that can fail,
   rather than a curve that can be eyeballed.
+source_decision: 'DECIDED BY THE PLANNER 2026-12-07 FROM THE 300 PPI PAGE IMAGES. SOURCE: UPPAL, RAY AND POORE,
+  CHEM. ENG. SCI. 29 (1974) 967-985, READ IN FULL; PDF PAGE = JOURNAL PAGE - 966. Model Eqs 1-4 and groups (pp.
+  968-969), multiplicity Eqs 5-14 (p. 969), stability Eqs 15-27 (pp. 970-971), gamma -> infinity lines Eqs 28-29
+  (p. 972), Hopf direction Eqs 31-33 (p. 973, gamma -> infinity only), Table 1 (p. 975, printed rotated; seven
+  cases at gamma -> infinity, x2c = 0 from the Fig. 4 legend), figure captions pp. 977-983. MISPRINTS FOUND: Eq 9
+  constant term and denominator, Eq 10 leading factor 2, Table 1 case 3 Da3 (0.1039 for 0.1029), text p. 976 case
+  3 for case 2; Table 1 case 4 (s2, Da4) is not reproduced, cause undetermined. HLAVACEK AND VOTRUBA: ORIGIN NOT
+  CONSULTED (not on disk and not cited by the paper; its ref. 22, Hlavacek, Kubicek and Jelinek, CES 25 (1970)
+  1441, named for case 5, is not consulted either). THE 1976 SEQUEL (CES 31, 205) IS API-TEXT ONLY AND IS NOT A
+  SOURCE. THE API-TEXT OF THE 1974 PAPER IS RETIRED. STRUCTURE S1 ONLY: the paper treats the lumped CSTR; the
+  catalogue S3 (a distributed reactor, Hlavacek and Votruba) has no source on disk and is not built.'

@@ -1,0 +1,53 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D2.4
+slug: uppal-ray-poore-cstr-multiplicity
+title: "Multiplicity & ignition/extinction"
+section: D
+status: planned
+tier: T0
+priority: P1
+structures: [S1]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Uppal, A.", "Ray, W. H.", "Poore, A. B."]
+  year: 1974
+  title: "On the dynamic behavior of continuous stirred tank reactors"
+  container: "Chemical Engineering Science 29(4), 967-985"
+  doi: "10.1016/0009-2509(74)80089-8"
+  note: >
+    The catalogue cites Hlavacek and Votruba as the origin of the analysis (no year is given); they were not consulted.
+    The page reads this paper in full from the page images at 300 ppi: the model, the multiplicity and stability criteria,
+    the direction of the periodic branch, Table 1 and the figure captions. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 170
+datasets:
+  - uppal-1974-table1.csv
+  - uppal-1974-printed.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - the paper's closed forms for the folds, Hopf points, frequencies and the lines M, S and SM agree with an independent computation (roots of det J and tr J of the model, find_roots) to at most 1e-9 <!-- claim: r1_fold_gap -->, once the typesetting slips in Eqs 9 and 10 are corrected"
+  - "Table 1: 21 <!-- claim: r4_cells_round --> of 44 <!-- claim: r4_cells_total --> numeric cells round to the closed form, 20 <!-- claim: r4_cells_trunc_only --> more equal its truncation and 3 <!-- claim: r4_cells_neither --> match neither (case 3 Da3, contradicted by the paper's captions, and case 4 s2 with Da4, not reproduced)"
+  - "Eqs 31 and 32 against the first Lyapunov coefficient: 12 <!-- claim: r5_sign_agree_l1 --> of 12 <!-- claim: r5_hopf_points --> Hopf points agree in sign"
+  - "figure-caption statements reproduced: 33 <!-- claim: r6_statements_reproduced --> of 33 <!-- claim: r6_statements_total -->"
+  - "pymrm.continuation brackets 4 <!-- claim: v5_brackets_containing_closed_form --> of 4 <!-- claim: v5_brackets_total --> closed-form folds and Hopf points"
+
+adds: >
+  pymrm adds no capability here. The closed forms decide everything except the limit cycles away from onset, which solve_ivp also
+  computes. pymrm supplies the checked second routes: find_roots, continuation, newton, check_jacobian and observed_orders.
+
+agreement: >
+  The corrected closed forms agree with the independent computation to at most 1e-9 <!-- claim: r1_fold_gap -->. Table 1 is reproduced cell by cell
+  except case 3 Da3 and case 4 s2 with Da4.
+
+caveats: >
+  Hlavacek and Votruba, the catalogue's origin, were not consulted. The paper treats the lumped CSTR only; the page claims nothing about
+  distributed reactors, nothing about the global bifurcation Da*, and nothing at finite gamma for Eqs 31 to 33. The gamma comparison is a page choice.
+  The paper prints no experimental data. No cause is named for case 4 s2.

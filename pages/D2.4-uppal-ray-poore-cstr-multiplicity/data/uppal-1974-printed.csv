@@ -1,0 +1,26 @@
+name,value_printed,journal_page,pdf_page,where,unit,note
+fig7_case1_Da1,0.0006017,977,11,Fig. 7 caption (1); also Fig. 8 caption and text p. 976,-,case 1 (B = 15.0 beta = 0.4); 3 steady states upper and lower stable; upper inside a very thin unstable cycle (type H)
+fig9_case2_Da1,0.085,978,12,Fig. 9 caption (1); Fig. 10 caption,-,case 2 (B = 22.0 beta = 3.0); one unstable state inside a stable cycle
+fig9_case2_Da2,0.082,978,12,Fig. 9 caption (2); Fig. 11 caption,-,case 2; 3 steady states; upper unstable inside an enlarged stable cycle (type F)
+fig12_case3_Da1,0.150,979,13,Fig. 12 caption (1); Fig. 13 caption,-,case 3 (B = 19.0 beta = 3.0); stable cycle around a single unstable state (type B)
+fig12_case3_Da2,0.103,979,13,Fig. 12 caption (2); Fig. 14 caption,-,case 3; stable cycle encircles 3 unstable steady states (type G)
+fig12_case3_Da3,0.10282,979,13,Fig. 12 caption (3); Fig. 15 caption,-,case 3; lower state stable inside an unstable cycle inside the large stable cycle (type J)
+fig16_case4_Da1,0.20,980,14,Fig. 16 caption (1); Fig. 17 caption,-,case 4 (B = 16.2 beta = 3.0); type B
+fig16_case4_Da2,0.132,980,14,Fig. 16 caption (2); Fig. 18 caption,-,case 4; stable cycle encircles three unstable steady states (type G)
+fig16_case4_Da3,0.131,980,14,Fig. 16 caption (3); Fig. 19 caption (p. 981),-,case 4; stable cycle around one unstable state (type B)
+fig16_case4_Da4,0.12823,980,14,Fig. 16 caption (4); Fig. 20 caption (p. 981),-,case 4; stable state inside an unstable cycle inside a stable cycle (type D)
+fig21_case5_Da1,0.166,981,15,Fig. 21 caption (1); Fig. 22 caption (p. 982),-,case 5 (B = 14.0 beta = 3.0); type B
+fig21_case5_Da2,0.162,981,15,Fig. 21 caption (2); Fig. 23 caption (p. 982),-,case 5; type D
+fig24_case6_Da1,0.320,982,16,Fig. 24 caption (1); Fig. 25 caption,-,case 6 (B = 11.0 beta = 3.0); unstable state inside a stable cycle
+fig26_case7_Da1,0.1322,983,17,Fig. 26 caption (1); Fig. 27 caption,-,case 7 (B = 7.06 beta = 0.74); type B
+fig26_case7_Da2,0.1317,983,17,Fig. 26 caption (2); Fig. 28 caption,-,case 7; lower state stable; upper unstable inside a small stable cycle (type F)
+text_case2_lower,0.0843,977,11,text right column,-,case 2: Da between 0.0843 and 0.08911 (the value at s2) gives one unstable state inside a stable cycle
+text_case2_s2,0.08911,977,11,text right column,-,case 2: value at s2 (equals Table 1 Da4)
+fig4_x2c,0,973,7,Fig. 4 legend,-,legend reads gamma -> infinity and X2c = 0
+fig2_gamma_a,10,970,4,Fig. 2(a),-,x2c = 0
+fig2_gamma_b,20,970,4,Fig. 2(b),-,x2c = 0
+fig2_gamma_c,40,970,4,Fig. 2(c),-,x2c = 0
+fig2_gamma_e,20,970,4,Fig. 2(e),-,x2c = -2
+fig2_gamma_f,20,970,4,Fig. 2(f),-,x2c = +2
+text_case1_B,15,976,10,text right column,-,case 1 is B = 15 and beta = 0.4 in region IIIa
+text_case3_B_misprint,22,976,10,text right column,-,text names case 3 with B = 22 and beta = 3.0 in region IIIb; Table 1 and p. 977 call this case 2
