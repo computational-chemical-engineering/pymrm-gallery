@@ -1,0 +1,12 @@
+# Dyson and Simon (1968), Figure 2 (journal p. 607, PDF p. 3): maxima of the rate contours V3 = const in the
+# conversion-temperature plane, stoichiometric inert-free mixture, 150 atm. Digitised with d32_fig2_noses.py
+# (300 dpi render, tick-calibrated, traced line centres, parabola vertex). Temperature axis printed in deg F.
+# eta_nose: conversion of N2 at the top of the contour, reading error +-0.0025 (3 px: half the 3 px line plus
+# the largest tick-fit residual, 1.05 px). T_nose_F: the parabola vertex; the contour is flat there, so the
+# temperature is given as the interval within 1 px of the top (T_lo_F, T_hi_F) and is not used for a verdict.
+contour_V3_lbmol_ft3_h,eta_nose,T_nose_F,T_lo_F,T_hi_F
+0.1,0.5226,678.7,669,689
+0.5,0.3935,757.8,751,765
+1,0.3359,803.1,792,814
+3,0.2482,865.2,851,878
+10,0.1675,952.0,937,971

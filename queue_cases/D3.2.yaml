@@ -25,10 +25,11 @@ blocker: null
 scope: >
   READ THIS BEFORE DISPATCHING. The document supplies the RATE EXPRESSION and
   the pellet effectiveness-factor correction, plus an equilibrium treatment, a
-  conversion-temperature plane at 50 atm and a comparison against the reported
+  conversion-temperature planes at 150 and 300 atm (corrected 2026-12-07) and a comparison against the reported
   exit conversions of Nielsen's experimental converter. It does NOT contain a
   multi-bed quench or intercooled converter design with bed depths, quench
-  fractions and inlet temperatures - which is what D3.2's title names.
+  fractions and inlet temperatures - which is what D3.2's title names (Figure 2 draws a
+  qualitative four-bed cold-shot trajectory whose conditions are not printed).
   So D3.2 is buildable as "the Dyson-Simon rate law driving a multi-bed adiabatic
   converter", with the bed configuration stated as a chosen illustrative case
   rather than reproduced from a source, and that limitation named on the page.
@@ -39,11 +40,23 @@ validation_route: >
   PRINTED TABLE (Table I, constants for Equation 39) plus the paper's own
   equilibrium and rate arithmetic. The Nielsen exit-conversion comparison is a
   FIGURE; a page can stand without it. No maintainer needed for the printed part.
-notes: >
-  SHARED FILE with C2.3. Build C2.3 (the rate law) first and have D3.2 import
-  it. Do not dispatch two builders onto one transcription of Table I.
-updated: '2026-08-05'
+notes: 'Imports C2.3 (rate law, Eq 39, pellet; Table I by load_data, T* by load_claims) and B1.1 (Pellet). The
+  converter is a chosen illustration; validation is the printed Figure 2 (contour maxima, digitised) and
+  independent routes. A converter design paper (Nielsen) would complete the page.'
+updated: '2026-12-07'
 doi_source: >
   Verified against the document 2026-08-05 - the DOI stem i160028a013 is printed
   in the ACS download stamp on every page, with volume 7, issue 4, first page
   605.
+structures: [S2, S8]
+source_decision: 'PLANNER 2026-12-07 FROM THE PAGE IMAGES (300 DPI). SOURCE: DYSON AND SIMON, IND. ENG. CHEM. FUNDAM.
+  7(4) 605-610 (1968), THE DOCUMENT OF C2.3, READ IN FULL (PDF p. N = journal p. N + 604). WHAT IT PRINTS ABOUT A
+  REACTOR: the plug-flow mole balance of its laboratory converter (Eqs 14-17, p. 606, ammonia-free feed); Figure 2
+  (p. 607, 150 atm, stoichiometric inert-free mixture, temperature in deg F) with rate contours and a four-bed
+  "plausible cold shot trajectory" whose conditions are not printed; Figure 4 (p. 608), calculated minus measured
+  exit NH3 of Nielsen''s experimental converter, without run conditions. NOT PRINTED: any converter design (beds,
+  volumes, quench fractions, inlet temperatures, feed rate), the heat of reaction, a heat capacity. So the paper''s
+  own converter computations cannot be redone; the page builds two chosen four-bed converters on the printed rate
+  law and pellet, labelled as chosen. CASE-FILE CORRECTIONS: the conversion-temperature planes are at 150 and 300 atm
+  (not 50); Figure 2 does draw a multi-bed quench trajectory (qualitative). ORIGIN NOT CONSULTED: Temkin and Pyzhev
+  (1940), Temkin (1950), Nielsen''s converter work (Nielsen 1956; Nielsen, Kjaer and Hansen 1964): not on disk.'
