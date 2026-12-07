@@ -4434,9 +4434,9 @@ models:
     description: >
       Uppal, Ray and Poore print closed forms for the folds, the Hopf points and the direction of the
       periodic branch of a cooled CSTR with a first-order reaction, and a table of seven numerical cases.
-      An independent computation on their model tests every criterion, Table 1 cell by cell, the limit
-      cycles at the figure-caption values and how far the limit of an infinite activation energy carries
-      to a finite one.
+      An independent computation on their model tests selected criteria, compares the folds, Hopf points, regions and signs in Table 1,
+      checks the limit cycles at the selected figure-caption values and examines how far the limit of an infinite activation energy
+      carries to a finite one.
     section: D
     status: planned
     page: pages/D2.4-uppal-ray-poore-cstr-multiplicity/

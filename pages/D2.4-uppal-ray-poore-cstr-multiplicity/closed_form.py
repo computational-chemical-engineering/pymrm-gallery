@@ -226,7 +226,7 @@ def B_M_route2(par, lo, hi):
 
 
 def B_S_route2(par, lo, hi):
-    """B where max over the branch of tr J reaches zero (the Hopf points merge)."""
+    """B where max over the branch of tr J reaches zero (the trace roots merge)."""
     return one_root(lambda B: _extreme(trJ, {**par, "B": B}, 1.0), lo, hi)
 
 

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Multiplicity and ignition/extinction: what Uppal, Ray and Poore's criteria decide for the CSTR"
-# description: "Uppal, Ray and Poore (1974) print closed forms for the folds, the Hopf points and the direction of the periodic branch of a non-adiabatic CSTR. An independent computation on their model tests every one of them and Table 1 cell by cell."
+# description: "Uppal, Ray and Poore (1974) print closed forms for the folds, the Hopf points and the direction of the periodic branch of a non-adiabatic CSTR. An independent computation on their model tests those criteria at selected points and compares Table 1's folds, Hopf points, regions and signs."
 # categories: [sec:D, struct:S1, tier:T0, data:tier0]
 # date: 2026-12-07
 # ---
@@ -30,8 +30,8 @@
 # CSTR, where the steady states are multiple (Eqs 9 to 14), where they lose stability to oscillations (Eqs 19 to 29)
 # and in which direction the periodic branch grows (Eqs 31 to 33), and a table of seven numerical cases (Table 1).
 # This page asks whether those criteria are right: **do the paper's analytic criteria agree with an independent
-# computation on its model, and is Table 1 reproduced to its printed digits?** The page computes every printed
-# criterion, computes the same quantities by routes that never use it, and counts the printed cells that agree.
+# computation on its model, and how many cells of Table 1 does it reproduce to the printed digits?** The page evaluates selected printed
+# criteria, computes the same quantities by routes that do not use those criteria, and counts the tested Table 1 cells that agree.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -99,8 +99,8 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
-# A cooled continuous stirred tank reactor with a first-order exothermic reaction is the smallest model with
-# several steady states for the same inlet: a cold, low-conversion state, a hot, high-conversion state and an
+# A cooled continuous stirred tank reactor with a first-order exothermic reaction can have several steady states at
+# the same inlet conditions: a cold, low-conversion state, a hot, high-conversion state and an
 # unstable one between them. The tank is *ignited* when the inlet conditions move past the fold where the cold state
 # ends and *extinguished* at the fold where the hot state ends, and the two folds do not coincide, which is the
 # hysteresis. With a cooling coil the steady states can also lose stability to oscillations (a Hopf bifurcation),
@@ -110,20 +110,20 @@ def say(text, **v):
 # **Source decision.** The paper read in full, from the page images, is A. Uppal, W. H. Ray and A. B. Poore, *On the
 # dynamic behavior of continuous stirred tank reactors*, *Chem. Eng. Sci.* **29**(4), 967-985 (1974),
 # doi 10.1016/0009-2509(74)80089-8: the model (Eqs 1 to 4), the multiplicity criteria (Eqs 5 to 14), the stability
-# criteria (Eqs 15 to 29), the direction of the periodic branch (Eqs 30 to 33), Table 1 and the figure captions.
+# criteria (Eqs 15 to 29), the perturbation form and the direction of the periodic branch (Eqs 30 to 33), Table 1 and the figure captions.
 # **Hlavacek and Votruba, the catalogue's origin of the CSTR multiplicity analysis, were not consulted** (they are not
 # cited by the paper and not on disk), nor was the reference the paper names for case 5 (Hlavacek, Kubicek and
 # Jelinek, 1970). The paper treats the lumped CSTR only, so this page makes no statement about distributed reactors.
 #
 # **The question** is decided by what the printed material predicts and an independent computation on its own model.
 # The paper says its analytic criteria "predict the existence and stability character of limit cycles" (abstract, p. 967). The page tests
-# that at the strength the paper prints it: R1 and R2 test the closed forms for the folds and Hopf points, R3 the lines
-# that bound the regions, R4 Table 1 cell by cell, R5 the direction of the periodic branch, R6 the limit cycles at the
-# figure-caption values, and R7 how far the limit gamma to infinity of Table 1 carries to a finite gamma (a page
+# selected predictions: R1 and R2 test the closed forms for the folds and Hopf points, R3 the lines
+# that bound the regions, R4 compares the folds, Hopf points and regions in Table 1, R5 tests the direction of the periodic branch and the printed signs, R6 checks the limit cycles at the
+# selected figure-caption values, and R7 compares the gamma-to-infinity classifications of Table 1 with finite-gamma results (a page
 # choice). **The message the page tests: the paper's analytic criteria agree with an independent computation on its
-# model to a relative gap of 1e-9, once two typesetting slips in Eqs 9 and 10 are corrected, and Table 1 is reproduced
-# cell by cell to its printed digits except one cell its own text (pp. 978-979) contradicts (case 3, Da3) and one pair nothing in
-# the paper explains (case 4, s2).**
+# model to a relative gap of 1e-9, once two typesetting slips in Eqs 9 and 10 are corrected. Of the 44 fold and Hopf-point cells compared in Table 1,
+# 21 round to the printed entry, 20 match by truncation only and 3 match neither: case 3, Da3 is contradicted by the paper's text
+# (pp. 978-979), and case 4, s2 with Da4 is not reproduced, cause undetermined (the `Da*` column is not computed).**
 
 # %% [markdown]
 # ## The published model
@@ -146,14 +146,14 @@ def say(text, **v):
 # | folds $m_1 < m_2$ | roots of the quadratic in the numerator of $dDa/dx_{1s}$; $m_{1,2}$ | Eqs 9 to 11 |
 # | line M (folds exist) | $B \ge 4K^2/[(1 + \beta) - 4K/\gamma]$, $K = 1 + \beta + \beta x_{2c}/\gamma$ | Eqs 12 to 14 |
 # | determinant and trace | $\det A$, $\operatorname{tr} A$ on the branch | Eqs 19, 20 |
-# | Hopf points $s_1 < s_2$ | roots of the cubic $\operatorname{tr}A = 0$, coefficients $a_0, a_1, a_2$ | Eqs 23 to 27 |
-# | line S (Hopf points exist) | double root of the cubic; $B \ge 3 + \beta + 2\sqrt{2 + \beta}$ at $\gamma \to \infty$ | Eqs 24, 28 |
+# | trace-zero points $s_1 < s_2$ | physical roots of the cubic $\operatorname{tr}A = 0$, coefficients $a_0, a_1, a_2$; a Hopf point requires $\det A > 0$ | Eqs 19, 23 to 27 |
+# | line S (trace-zero points appear) | double root of the cubic; $B \ge 3 + \beta + 2\sqrt{2 + \beta}$ at $\gamma \to \infty$ | Eqs 24, 28 |
 # | line SM | $B = (1 + \beta)^3/\beta$ at $\gamma \to \infty$ | Eq 29 |
 # | direction of the periodic branch | $\delta_1$, $\delta_2$ at $\gamma \to \infty$ | Eqs 31 to 33 |
 #
 # **Two typesetting slips** are found by reading the page images against the paper's own later equations. In Eq 9
 # the constant term is printed $1 + \beta + \beta x_{2c}^2/\gamma$ (and the denominator carries $\beta x_2$ for
-# $\beta x_{2c}$, which is harmless): Eq 11 on the same page equals $b^2 - 4ac$ only with the squared bracket
+# $\beta x_{2c}$, which does not move the tested numerator roots): Eq 11 on the same page equals $b^2 - 4ac$ only with the squared bracket
 # $(1 + \beta + \beta x_{2c}/\gamma)^2$, and Eq 19 on p. 971 prints that squared bracket. In Eq 10 the numerator is
 # printed with a leading factor 2 that the quadratic formula for Eq 9 does not have. The page uses the corrected
 # forms and runs the as-printed forms as defects. The variables in the code: `x1`, `x2`, `par = {gamma, x2c, beta, B}`,
@@ -163,10 +163,9 @@ def say(text, **v):
 # ## Parameters and assumptions
 #
 # **Test condition P** (a page choice, not a published case): $\gamma = 20$ and $x_{2c} = -2$ as in the paper's Fig. 2(e); $\beta = 3$ and
-# $B = 18.5$ chosen by the page. It lies in region IV ($s_1 < m_1 < m_2 < s_2$) and has $x_{2c} \ne 0$, so every
-# $x_{2c}$ term of Eqs 9 to 27 is exercised. **Table 1's seven cases** are at $\gamma \to \infty$ and $x_{2c} = 0$ (the
-# legend of the paper's Fig. 4 reads $\gamma \to \infty$ and, on the next line, $X_{2c} = 0$; every Table 1 cell is reproduced on that
-# reading). Everything is dimensionless. The paper prints no experimental data, so nothing here is compared with an
+# $B = 18.5$ chosen by the page. It lies in region IV ($s_1 < m_1 < m_2 < s_2$) and uses $x_{2c} \ne 0$ to exercise the
+# coolant-temperature dependence of the formulas tested at P. **Table 1's seven cases** are at $\gamma \to \infty$. The page uses $x_{2c} = 0$, following the
+# legend of the paper's Fig. 4, which reads $\gamma \to \infty$ and, on the next line, $X_{2c} = 0$. Everything is dimensionless. The paper prints no experimental data, so nothing here is compared with an
 # experiment; the page's only references are the paper's printed numbers and independent computations.
 #
 # **Verdict rules, fixed before the run** (they decide each statement the page makes):
@@ -196,8 +195,8 @@ COUNT_MARGIN = 1e-9
 # ## The data
 #
 # Two datasets were read from the page images of the paper at their native 300 ppi: Table 1 (p. 975, printed rotated;
-# seven cases, 44 numeric cells and the Da* column, kept as strings as printed) and the printed values outside Table 1
-# (figure captions, text and legends, with the paper's description of the phase plot at each Da). The third file
+# seven cases, including 44 numeric fold and Hopf-point cells and the separate `Da*` column, kept as strings as printed) and the printed values outside Table 1
+# (figure captions, text and legends, with the page's paraphrase of the paper's description of the phase plot at each Da). The third file
 # holds the independent check values. No figure is digitised and no PDF or page image is stored here.
 
 # %%
@@ -222,16 +221,14 @@ TIMES["check values"] = time.time() - t_
 # $\gamma$, $x_{2c}$ kept), the analytic Jacobian, the steady-state branch, the Crank-Nicolson stepper (one `pymrm.newton`
 # solve per step, every solve checked) and the periodic-orbit shooting (`pymrm.newton` on the one-period map).
 # `closed_form.py` holds the printed closed forms (route 1) and the second routes: the complex-step Jacobian of
-# the model on the steady-state branch, whose roots of $\det J$ and $\operatorname{tr}J$ found by
-# `pymrm.checks.find_roots` are the folds and the Hopf points, and the first Lyapunov coefficient for the direction
+# the model on the steady-state branch, whose determinant and trace roots are found by
+# `pymrm.checks.find_roots` to locate the folds and the Hopf points (the latter require a positive determinant), and the first Lyapunov coefficient for the direction
 # of the periodic branch. The two routes share Eqs 3 and 4 and the linear identity of Eq 7 and nothing else.
 #
-# What the page uses from pymrm: `find_roots` (every fold, Hopf point, line and region boundary, raising unless the
-# expected number of roots is found), `continuation` (the folds and the Hopf crossings from the two-equation system
-# without Eq 8), `newton` (each Crank-Nicolson step and each shot), `check_jacobian` and `observed_orders`.
-# The two typed groups of constants (the test condition and the seven cases of Table 1) live in one place,
-# `model.TEST_PAR` and `model.CASES`, and every function takes them as a dict argument, so a break-table row changes a
-# constant with one call argument.
+# What the page uses from pymrm: `find_roots` (fold, trace-root, line and region-boundary searches, with root counts checked where required), `continuation` (the two branches at P that bracket folds and Hopf crossings),
+# `newton` (each Crank-Nicolson step and each shot), `check_jacobian` and `observed_orders`.
+# The two typed groups of constants (the test condition and the seven cases of Table 1) live in
+# `model.TEST_PAR` and `model.CASES`. The defect checks can vary those parameters through function arguments.
 
 # %%
 def typed_constants(cases=None, gamma=None):
@@ -335,10 +332,10 @@ ax.legend(fontsize=8, loc="lower right"); fig.tight_layout(); plt.show()
 # %% [markdown]
 # ### R3: the lines that bound the regions
 #
-# The paper's Figs. 2 and 4 draw three lines in the parameter plane: M (the folds exist), S (the Hopf points exist)
-# and SM (a Hopf point sits on a fold). The closed forms are Eq 12 (and its limits Eqs 13, 14), Eq 24 (Eq 28) and
-# Eq 29. Route 2 finds the same lines as the value of $B$ at which the minimum of $\det J$ over the branch reaches zero
-# (the cusp), the maximum of $\operatorname{tr}J$ reaches zero (the Hopf points merge), and $\operatorname{tr}J$ vanishes at the lower fold.
+# The paper's Figs. 2 and 4 draw three lines in the parameter plane: M (the fold threshold), S (the trace-root threshold)
+# and SM (a trace-zero point coincides with a fold). The printed conditions are Eq 12 (and its limits Eqs 13 and 14) for M, Eqs 24 and 28 for S, and
+# Eq 29 for SM at $\gamma \to \infty$. At the tested parameter slices, route 2 finds the lines at the value of $B$ where the minimum of $\det J$ over the branch reaches zero
+# (the cusp), the maximum of $\operatorname{tr}J$ reaches zero (the trace roots merge), or $\operatorname{tr}J$ vanishes at the lower fold.
 
 # %%
 def f_lines(par=None, par_model=None, beta_closed_inf=3.0):
@@ -393,11 +390,11 @@ fig.tight_layout(); plt.show()
 
 
 # %% [markdown]
-# ### R4: Table 1 cell by cell
+# ### R4: Table 1 folds, Hopf points and regions
 #
 # Table 1 gives, for seven cases at $\gamma \to \infty$, the folds with their $Da$, the Hopf points with their $Da$, the region of the
 # paper's Fig. 4, the signs of $\delta_1, \delta_2$ and $Da^*$ (where a limit cycle disappears, a global bifurcation the page does not compute).
-# Every $m$, $s$ and $Da$ cell (44 numeric cells) is computed from the closed forms and judged against its printed
+# Every $m$, $s$ and $Da$ cell (the numeric cells counted below) is computed from the closed forms and judged against its printed
 # string in half-units of its last digit (the verdict rules above). The region column and the sign column are checked against the ordering of
 # the computed points and the sign of $\delta_i$.
 
@@ -450,10 +447,11 @@ TIMES["R4, R5 (Table 1)"] = time.time() - t_
 CELLS, STUDY, HOP = F_TAB["_cells"], F_TAB["_study"], F_TAB["_hop"]
 _tr = CELLS[CELLS["trunc"]]
 assert (_tr.halfunits > 0).all()      # the text below says the computed value is the larger in every truncation-only cell
+assert (F_TAB["r4_cells_total"], F_TAB["r4_cells_round"], F_TAB["r4_cells_trunc_only"], F_TAB["r4_cells_neither"]) == (44, 21, 20, 3)  # the counts typed in the message cell
 _cl = CELLS.loc[CELLS["margin"].idxmin()]
 _half = 0.5 * 10.0 ** Decimal(_cl["printed"]).as_tuple().exponent
-say("Of the <<n:d>> numeric cells, <<r:d>> round to the closed-form value, <<t:d>> more equal its truncation but not its rounding (in every one the computed value "
-    "is the larger, by <<tmin:.2f>> to <<tmax:.2f>> half-units), and <<z:d>> match neither. The closest call to a decision boundary is <<mc:.4f>> half-units from a "
+say("Of the <<n:d>> numeric cells compared, <<r:d>> equal the rounded closed-form values, <<t:d>> more equal only their truncations (in every one the computed value "
+    "is larger by <<tmin:.2f>> to <<tmax:.2f>> half-units), and <<z:d>> match neither. The closest call to a decision boundary is <<mc:.4f>> half-units from a "
     "boundary (case <<cc:d>>, ``<<cq:s>>``: the computed <<cv:.10f>> against the printed <<cp:s>> is <<ch:.4f>> half-units, a margin of <<ma:.1e>> in the quantity, far above the "
     "closed form's round-off). The region column matches in <<rg:d>> of 7 cases.",
     n=F_TAB["r4_cells_total"], r=F_TAB["r4_cells_round"], t=F_TAB["r4_cells_trunc_only"], z=F_TAB["r4_cells_neither"],
@@ -470,7 +468,7 @@ print(neither.assign(computed=lambda d: d.computed.map(lambda v: f"{v:.8f}"), ha
 # values the text gives for the Figs. 14 and 15 states (margins printed below), so the printed 0.1039 is contradicted by a second printed statement and the page calls it a **misprint** (0.1029 is
 # what the closed form rounds to). The text of p. 976 also names "case 3" with $B = 22$ and $\beta = 3.0$ where Table 1 and p. 977 have case 2, a second
 # slip in the same paper. *Case 4, $s_2$ and $Da_4$.* Table 1 prints (0.9050, 0.2467); the closed form gives the pair printed in the table above.
-# The printed pair is not on the steady-state curve either, no second printed statement decides which number is wrong, and the page names no cause:
+# The printed pair lies off the steady-state curve, and the page leaves both the discrepancy and its cause unresolved:
 # it is **not reproduced**.
 
 # %%
@@ -479,7 +477,7 @@ say("Case 3, $Da_3$: computed <<c:.8f>> against the printed 0.1039, <<h:+.1f>> h
     c=float(CELLS[(CELLS.case == 3) & (CELLS.quantity == "Da3")].computed.iloc[0]), h=F_TAB["r4_c3_Da3_halfunits"],
     a=F_TAB["r4_c3_Da3_minus_text_low"], b=F_TAB["r4_c3_text_high_minus_Da3"], hs=F_TAB["r4_c4_s2_halfunits"], hd=F_TAB["r4_c4_Da4_halfunits"])
 say("Route 2 (roots of $\\det J$ and $\\operatorname{tr}J$) reproduces every fold and Hopf point of the seven cases: largest relative gap <<gx:.1e>> in $x$ and <<gd:.1e>> in $Da$, "
-    "with the same number of points found in <<ns:d>> of 7 cases. Cases 1 and 2 have $s_1$ between the folds: there $\\omega^2$ = <<o1:.4f>> and <<o2:.4f>> (a saddle, $\\omega^2 < 0$), which is why Table 1 leaves $s_1$ blank. "
+    "with the same number of points found in <<ns:d>> of 7 cases. Cases 1 and 2 have trace roots $s_1$ between the folds, with $\\det A = \\omega^2$ = <<o1:.4f>> and <<o2:.4f>>, respectively. Both are saddles, and Table 1 leaves $s_1$ blank for both cases. "
     "Hysteresis widths $Da_1 - Da_2$ of the cases with folds: "
     + ", ".join(f"case {k}: <<w{k}:.5f>>" for k in (1, 2, 3, 4, 7)) + ".",
     gx=F_TAB["r4_route_gap_x"], gd=F_TAB["r4_route_gap_Da"], ns=F_TAB["r4_route_cases_same_count"],
@@ -503,7 +501,7 @@ ax.set_title("blue: rounds, orange: truncation only, red: neither"); fig.tight_l
 # Eqs 31 to 33 (Poore, $\gamma \to \infty$ only) give $\delta_1$ and $\delta_2$: the sign says whether the periodic branch is stable or
 # unstable and on which side of the Hopf point it lies. The second route is the first Lyapunov coefficient $\ell_1$ of the model at the Hopf point
 # (Kuznetsov, *Elements of Applied Bifurcation Theory*, Eq. 3.20), computed from the model's own second and third derivatives with no use of Eqs 31 to 33.
-# The page finds that the braces of Eqs 31 and 32 have the opposite sign of $\ell_1$ at every Hopf point and the same zero set.
+# The page finds that the braces of Eqs 31 and 32 have the opposite sign of $\ell_1$ at the tested Hopf points, and the two tested zero crossings agree.
 
 # %%
 def f_zero(b_shift=-1.0):
@@ -522,9 +520,9 @@ def f_zero(b_shift=-1.0):
 F_ZERO = f_zero()
 d6 = [h for h in HOP if h["case"] == 6 and h["i"] == 1][0]
 say("Signs of $\\delta_1$, $\\delta_2$: <<sp:d>> of <<st:d>> printed signs are reproduced, and the sign of the braces is opposite to the sign of $\\ell_1$ at <<sl:d>> of <<n:d>> Hopf points "
-    "(the smallest ratio of a braces value to its largest term is <<mg:.3f>>). The zero line $\\delta_1 = 0$ at $\\beta = 3$ is at $B$ = <<z1:.6f>> and the zero of $\\ell_1$ "
-    "differs by <<g1:.1e>>; $\\delta_2 = 0$ at $\\beta = 0.8$ is at $B$ = <<z2:.6f>> (<<g2:.1e>>). Case 6 has $\\delta_1 > 0$ by a margin of <<mb:.4f>> in $B$ "
-    "from the $\\delta_1 = 0$ line, so a <<pc:.2f>> % larger $B$ reverses the sign.",
+    "(the smallest ratio of the absolute braces value to the sum of its absolute term magnitudes is <<mg:.3f>>). The zero line $\\delta_1 = 0$ at $\\beta = 3$ is at $B$ = <<z1:.6f>> and the zero of $\\ell_1$ "
+    "differs by <<g1:.1e>>; $\\delta_2 = 0$ at $\\beta = 0.8$ is at $B$ = <<z2:.6f>> (<<g2:.1e>>). Case 6 has $\\delta_1 > 0$, and the $\\delta_1 = 0$ line is <<mb:.4f>> higher in $B$ "
+    "(about <<pc:.2f>> %).",
     sp=F_TAB["r5_sign_agree_printed"], st=F_TAB["r5_sign_printed_total"], sl=F_TAB["r5_sign_agree_l1"], n=F_TAB["r5_hopf_points"],
     mg=F_TAB["r5_sign_agree_l1__margin"], z1=F_ZERO["r5_zero_line_beta3"], g1=F_ZERO["r5_zero_line_gap_beta3"],
     z2=F_ZERO["r5_zero_line_beta0p8"], g2=F_ZERO["r5_zero_line_gap_beta0p8"], mb=F_ZERO["r5_c6_B_margin_to_delta1_zero"],
@@ -534,11 +532,11 @@ say("Signs of $\\delta_1$, $\\delta_2$: <<sp:d>> of <<st:d>> printed signs are r
 # %% [markdown]
 # ### R6: limit cycles at the caption values
 #
-# The captions of Figs. 7 to 28 give fifteen $Da$ values at which the text describes the phase plot (types B, D, F, G, H, J of its Fig. 6): the number and
-# stability of the steady states, a stable limit cycle, an unstable limit cycle. Each statement is tested here.
-# The steady states and their stability are closed forms (Eq 8 as $Da(x_{1s})$, Eqs 19 and 20). A **stable cycle** is a forward march from a point near the
-# unstable steady state (for types D and J, from just outside the unstable cycle) that converges to a periodic orbit; an **unstable cycle** is a march in reversed
-# time from near the stable focus that converges to a periodic orbit (an escape event stops a march that leaves the physical box). The march is DOP853 at rtol 1e-9;
+# The captions of Figs. 7 to 28 give fifteen $Da$ values at which the text describes the phase plot (the paper's Fig. 6 classes the plots by type letters, which the table keeps where the text names one): the number and
+# stability of the steady states, a stable limit cycle, an unstable limit cycle. The page tests the steady-state counts and stability patterns and looks for the stated stable and unstable cycles.
+# The steady states and their stability are closed forms (Eq 8 as $Da(x_{1s})$, Eqs 19 and 20). A **stable cycle** is detected by a forward march from near the
+# highest-conversion unstable steady state or, where none is unstable, from beyond the unstable cycle, until it converges to a periodic orbit; an **unstable cycle** is detected by a march in reversed
+# time from near the stable focus until it converges to a periodic orbit (an escape event stops a march that leaves the physical box). The march is DOP853 at rtol 1e-9;
 # a cycle is accepted when the last two amplitudes and periods agree to 1e-6 (relative) with an amplitude above 1e-5. The paper's description at each caption value is kept in the table
 # below as the printed CSV note, a paraphrase of the text and not a quotation; the table has one row for each statement tested (the steady-state pattern at each of the fifteen values, each stated stable cycle, each stated unstable cycle).
 
@@ -639,11 +637,11 @@ say("**Statements reproduced: <<r:d>> of <<t:d>>** (steady-state patterns <<p:d>
 # %% [markdown]
 # **Case 6 at $Da = 0.320$ by Crank-Nicolson.** Case 6 at Fig. 24's $Da$ has one unstable steady state inside a stable cycle. The period and the amplitude (maximum of
 # $x_1$ minus $x_{1s}$, the height of the paper's dot, p. 976) are computed with Crank-Nicolson, one `pymrm.newton` solve per step, on the ladder $dt = 2.709/n$ with $n$ = 32 to 512, starting on the
-# reference cycle and marching 40 periods. The maximum of $x_1$ and the period are roots in time of the derivative of a cubic Hermite interpolant through the step values
-# (their slopes are $f_1$ itself), averaged over the cycles after the first 15. The maximum of a sharp peak depends on where the grid falls inside it, an effect that scatters the maxima
-# from cycle to cycle by an amount of order $dt^3$ (measured below) and that the average over cycles reduces. **The averaging was chosen after the first run of the ladder, and the
-# verdict on this ladder rests on it:** read on the last cycle alone, the same marches give the orders printed after the table. The orders come from successive differences of the three-level triples, the limit by Richardson extrapolation, and both are compared with the
-# check value from DOP853 at rtol 1e-12.
+# reference cycle and marching 40 periods. Peak times are roots of the derivative of a cubic Hermite interpolant through the step values
+# (with slopes $f_1$). The amplitude uses the interpolated peak values and the period the intervals between peaks, both averaged over the cycles after the first 15. The computed maxima scatter
+# from cycle to cycle by an amount of order $dt^3$ on this ladder (measured below), and the reported amplitudes average the peak values over cycles. **The averaging was chosen after the first run of the ladder, and the
+# verdict on this ladder rests on it:** read on the last cycle alone, the same marches give the orders printed after the table. The orders come from successive differences of the three-level triples and are checked against the convergence window. The Richardson limits are compared with the
+# DOP853 check values at rtol 1e-12.
 
 # %%
 DA6 = float(PRINTED.loc["fig24_case6_Da1", "value_printed"])
@@ -735,9 +733,8 @@ say("Round-off companion: the Newton tolerance times the number of steps of the 
 
 # %% [markdown]
 # **Onset of the cycle.** Near the Hopf point $s_2$ of case 6 the period of the stable cycle tends to the linear period $2\pi/\omega_2$ of Eq 33. The cycle at $Da_4(1 - \epsilon)$, with
-# $\epsilon$ = 4e-3, 2e-3, 1e-3, is found by shooting (`pymrm.newton` on the one-period map, a central-difference Jacobian of the shot), started from the normal-form amplitude; marching from the
-# unstable focus would take thousands of periods. The period is extrapolated to $\epsilon \to 0$ linearly (and quadratically, whose difference from the linear value is the extrapolation
-# estimate), and a 200-period DOP853 march from the shot at the largest $\epsilon$ checks that the orbit is the attracting one with the same period.
+# $\epsilon$ = 4e-3, 2e-3, 1e-3, is found by shooting (`pymrm.newton` on the one-period map, a central-difference Jacobian of the shot), started from the normal-form amplitude. The period is extrapolated to $\epsilon \to 0$ linearly (and quadratically, whose difference from the linear value is the extrapolation
+# estimate), and a 200-period DOP853 march from the shot at the largest $\epsilon$ checks its period and amplitude.
 
 # %%
 def f_r6c(eps_scale=1.0, march_check=True, march_offset=0.0, hopf_B=None):
@@ -779,8 +776,8 @@ def f_r6c(eps_scale=1.0, march_check=True, march_offset=0.0, hopf_B=None):
 t_ = time.time()
 F_R6C = f_r6c()
 TIMES["R6(c) onset"] = time.time() - t_
-say("Periods at $\\epsilon$ = 4e-3, 2e-3, 1e-3: <<a:.7f>>, <<b:.7f>>, <<c:.7f>>; linear extrapolation <<lin:.7f>>, quadratic <<quad:.7f>>, against $2\\pi/\\omega_2$ = <<h:.7f>> from Eq 33: "
-    "the linear limit is <<g:.1e>> from it, <<e:.1f>> of the difference between the linear and quadratic limits. The 200-period DOP853 march from the shot reproduces its period to "
+say("Periods at $\\epsilon$ = 4e-3, 2e-3, 1e-3: <<a:.7f>>, <<b:.7f>>, <<c:.7f>>; linear extrapolation <<lin:.7f>>, quadratic <<quad:.7f>>, against $2\\pi/\\omega_2$ = <<h:.7f>> from Eq 33. "
+    "The linear limit has relative gap <<g:.1e>>; its absolute gap is <<e:.1f>> times the difference between the linear and quadratic limits. The 200-period DOP853 march from the shot reproduces its period to "
     "<<mg:.1e>> and its amplitude to <<ma:.1e>> (relative).",
     a=F_R6C["_Ts"][0], b=F_R6C["_Ts"][1], c=F_R6C["_Ts"][2], lin=F_R6C["_lin"], quad=F_R6C["_quad"], h=F_R6C["r6_onset_period_hopf"],
     g=F_R6C["r6_onset_linear_gap_rel"], e=F_R6C["r6_onset_gap_over_estimate"], mg=F_R6C["r6_onset_march_vs_shot_period"],
@@ -811,8 +808,8 @@ fig.tight_layout(); plt.show()
 #
 # Table 1 is at $\gamma \to \infty$. The paper says the dependence of lines S, M and SM on $\gamma$ is slight for $\gamma > 40$ (p. 974, in the paper's words about
 # the lines, a qualitative statement the page does not test). A sharper question the page can answer is how many of the seven cases keep their printed region
-# at $\gamma = 40$ by the same ordering rule of the folds and Hopf points (route 1, and route 2 as a cross-check), and above which $\gamma$ each of the others does.
-# The $\gamma$ above which a case keeps its region is the single sign change of a +-1 label function of $\gamma$, found with `find_roots`.
+# at $\gamma = 40$ by the same ordering rule of the folds and trace-zero points (route 1, and route 2 as a cross-check), and searches for a return to the printed region for each case that differs.
+# A return to the printed region is located with `find_roots` as a sign change of a $\pm1$ label function of $\gamma$ for each case that differs at $\gamma = 40$.
 
 # %%
 def f_r7(gamma=40.0, x2c=0.0, model_x2c=None, model_beta_scale=1.0):
@@ -853,8 +850,8 @@ def f_r7(gamma=40.0, x2c=0.0, model_x2c=None, model_beta_scale=1.0):
 t_ = time.time()
 F_R7 = f_r7()
 TIMES["R7"] = time.time() - t_
-say("At $\\gamma = 40$, <<same:d>> of 7 cases keep their printed region (cases <<sc:s>>). Case 2 keeps its region above $\\gamma$ = <<c2:.3f>>, case 4 above <<c4:.3f>> "
-    "(equal to $4B/(B - 4(1 + \\beta))$ = <<f4:.3f>>), case 6 above <<c6:.3f>> and case 7 above <<c7:.2f>>; **all seven keep it above $\\gamma$ = <<all:.2f>>**. "
+say("At $\\gamma = 40$, <<same:d>> of 7 cases keep their printed region (cases <<sc:s>>). A return to the printed region was found at $\\gamma$ = <<c2:.3f>> for case 2, <<c4:.3f>> for case 4 "
+    "(equal to $4B/(B - 4(1 + \\beta))$ = <<f4:.3f>>), <<c6:.3f>> for case 6 and <<c7:.2f>> for case 7. **The largest threshold found is $\\gamma$ = <<all:.2f>>.** "
     "Route 2 gives the same classification at $\\gamma = 40$ in <<r2:d>> of 7 cases, and on either side of the critical values (a relative 1e-3) in <<pairs:d>> of <<nc:d>>. "
     "\"Slight\" is qualitative and the page does not call it wrong.",
     same=F_R7["r7_cases_same_region"], sc=", ".join(str(c) for c in F_R7["_same_cases"]), f4=4 * M.CASES[4][1] / (M.CASES[4][1] - 4 * (1 + M.CASES[4][0])), c2=F_R7["r7_c2_gamma_critical"], c4=F_R7["r7_c4_gamma_critical"], c6=F_R7["r7_c6_gamma_critical"],
@@ -864,11 +861,11 @@ say("At $\\gamma = 40$, <<same:d>> of 7 cases keep their printed region (cases <
 # %% [markdown]
 # ## Validation
 #
-# Five checks that do not use the paper's printed numbers: **V1** the analytic Jacobian of Eqs 3 and 4 (finite $\gamma$ and $x_{2c} \ne 0$) against `pymrm.checks.check_jacobian`;
-# **V2** the $\gamma \to \infty$ shortcuts against the finite-$\gamma$ closed forms at $\gamma$ = 1e2, 1e3, 1e4 (the gap is of order $1/\gamma$, observed order window [0.9, 1.1], with the
-# round-off companion $\varepsilon \gamma^2$ of the coefficient scale of Eq 23); **V3** the Crank-Nicolson ladder above (orders in [1.8, 2.2]); **V4** the onset extrapolation above;
-# **V5** `pymrm.continuation` in $Da$ on the two-equation system (without Eq 8), from low $Da$ on the lower branch and from high $Da$ on the upper branch: it stops at each fold and
-# reports the bracket, and the sign change of $\operatorname{Re}\lambda$ between continued points brackets each Hopf point.
+# Five checks use computed reference values or convergence criteria: **V1** checks the analytic Jacobian of Eqs 3 and 4 against `pymrm.checks.check_jacobian` at two finite-$\gamma$ states, with $x_{2c} \ne 0$ at P.
+# **V2** compares the $\gamma \to \infty$ shortcuts for the two folds and two trace roots of case 3 with finite-$\gamma$ closed forms at $\gamma$ = 1e2, 1e3, 1e4 (observed order window [0.9, 1.1] in $1/\gamma$, with the
+# round-off companion $\varepsilon \gamma^2$ for the coefficient scale of Eq 23). **V3** checks the Crank-Nicolson ladder above (orders in [1.8, 2.2]). **V4** checks the onset extrapolation above.
+# **V5** uses `pymrm.continuation` in $Da$ on the two-equation system at P (without Eq 8), starting on the lower branch at low $Da$ and the upper branch at high $Da$.
+# The page brackets each fold between the last successful step and the next requested step, and each Hopf point between continued states where the real part of a complex pair changes sign.
 
 # %%
 def f_v1(drop=False):
@@ -1032,7 +1029,7 @@ print(f"{register(M0)} claims registered; page computations so far (here {time.t
 #
 # Each claim above is registered with the check that decides it. The table injects one defect per row through a call argument of the same function the claim
 # uses (never by editing a result), and records the value every claim it moves takes with the defect. A row that leaves no finite value for a claim catches
-# nothing, so a study that raises is listed apart. The claims marked structural below are identities or counts of the page's own tables that no argument can move.
+# nothing, so a study that raises is listed apart. The claims marked structural below are identities, counts of the page's own tables, and the check-value gap, which is asserted before the claims (a defect stops the page instead of moving the claim).
 
 # %%
 FLIP = {**P, "x2c": -1.0}
@@ -1115,13 +1112,13 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 
 # %%
 say("**The paper's analytic criteria agree with the independent computation to a relative gap of at most <<gate:.0e>>** at the "
-    "points tested (the largest gap over the fold, Hopf-point, frequency, line and Table 1 comparisons is <<worst:.1e>>), once the "
-    "two typesetting slips in Eqs 9 and 10 are corrected. **Table 1** has <<n:d>> numeric cells: <<r:d>> round to the closed form, <<t:d>> equal its truncation, "
-    "<<z:d>> match neither. Of those, case 3 $Da_3$ is contradicted by the paper's own text (pp. 978-979) (a misprint, with margins <<m1:.1e>> and <<m2:.1e>> in $Da$) and "
-    "case 4 $s_2$ with $Da_4$ is not reproduced, for a reason the paper does not let the page name. The region column matches in <<rg:d>> of 7 cases and the signs of $\\delta_1$, $\\delta_2$ "
-    "in <<sp:d>> of <<st:d>> printed entries, with the braces of Eqs 31 and 32 having the opposite sign of the first Lyapunov coefficient at <<sl:d>> of <<nh:d>> Hopf points. Of the <<ns:d>> statements the text makes about the "
-    "phase plots of the fifteen values, <<sr:d>> are reproduced. The Crank-Nicolson period and amplitude ladders have <<po:d>> and <<ao:d>> of <<ot:d>> triples outside the window [1.8, 2.2] when the maxima are averaged over cycles (a choice made after the first run; the last cycle alone puts only <<k1:d>> of <<k2:d>> orders inside it); "
-    "the onset period extrapolates to $2\\pi/\\omega_2$ within <<og:.1e>>. At $\\gamma = 40$, <<g40:d>> of 7 cases keep their region.",
+    "points tested (the largest relative gap between the two computational routes is <<worst:.1e>>), once the "
+    "two typesetting slips in Eqs 9 and 10 are corrected. **Table 1** has <<n:d>> numeric fold and Hopf-point cells tested: <<r:d>> equal the rounded closed-form values, <<t:d>> equal only their truncations, "
+    "and <<z:d>> match neither. Of those, case 3 $Da_3$ is contradicted by the paper's own text (pp. 978-979) (a misprint, with margins <<m1:.1e>> and <<m2:.1e>> in $Da$) and "
+    "case 4 $s_2$ with $Da_4$ is not reproduced and the page names no cause. The region column matches in <<rg:d>> of 7 cases and the signs of $\\delta_1$, $\\delta_2$ "
+    "in <<sp:d>> of <<st:d>> printed entries, with the braces of Eqs 31 and 32 having the opposite sign of the first Lyapunov coefficient at <<sl:d>> of <<nh:d>> Hopf points. Of the <<ns:d>> phase-plot statements tested at the "
+    "fifteen values, <<sr:d>> are reproduced. The Crank-Nicolson period and amplitude ladders have <<po:d>> and <<ao:d>> of <<ot:d>> triples outside the window [1.8, 2.2] when the maxima are averaged over cycles (a choice made after the first run; the last cycle alone puts only <<k1:d>> of <<k2:d>> orders inside it); "
+    "the linear extrapolation of the onset period has a relative gap of <<og:.1e>> from $2\\pi/\\omega_2$. At $\\gamma = 40$, <<g40:d>> of 7 cases keep their region.",
     gate=GATE, worst=max(M0[k_] for k_ in ("r1_fold_gap", "r1_fold_Da_gap", "r1_hopf_gap", "r1_hopf_Da_gap", "r1_omega_gap", "r1_eq19_gap", "r1_eq20_gap",
                                            "r3_P_M_gap", "r3_P_S_gap", "r3_P_SM_gap", "r3_INF_M_gap", "r3_INF_S_gap", "r3_INF_SM_gap", "r4_route_gap_x", "r4_route_gap_Da",
                                            "r5_zero_line_gap_beta3", "r5_zero_line_gap_beta0p8")),
@@ -1142,10 +1139,9 @@ say("**The paper's analytic criteria agree with the independent computation to a
 # ## What pymrm adds
 #
 # **pymrm adds no capability here.** The steady states are closed forms, the folds and Hopf points are roots of the printed polynomials, and `scipy` finds the same roots and integrates the same ODEs.
-# What pymrm supplies on this page is checked tooling for the second routes: `find_roots` returns every sign change of the determinant, the trace and the region labels and raises unless the expected
-# number of roots is found, `continuation` follows each branch of the two-equation system without Eq 8 and reports the bracket of each fold, `newton` solves every Crank-Nicolson step and every
-# periodic-orbit shot (each solve's `success` is checked), and `check_jacobian` and `observed_orders` check the Jacobian and the orders. The only place a computation does what the paper's algebra
-# cannot is the limit cycle away from onset (its period, its amplitude and the phase-plot type at each caption value), and `solve_ivp` does that too.
+# What pymrm supplies on this page is checked tooling for the second routes: `find_roots` locates detected sign changes, with root counts checked in the comparisons; `continuation` follows the two outer branches at P so the page can construct fold and Hopf brackets;
+# `newton` solves each Crank-Nicolson step and each periodic-orbit shot, with its success checked; and `check_jacobian` and `observed_orders` check the Jacobian and the convergence orders.
+# For cycles away from onset, `solve_ivp` computes the trajectories that give their periods and amplitudes and check their presence at the selected caption values.
 
 # %% [markdown]
 # ## Reuse
