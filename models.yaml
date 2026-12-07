@@ -6424,7 +6424,7 @@ models:
     reference:
       authors: ["Ramkrishna, D."]
       year: 2000
-      container: "Population Balances (monograph, Academic Press), the catalogue's origin of the population balance equation; not on disk, not consulted"
+      container: "Population Balances (monograph, Academic Press), cited by the catalogue; not on disk, not consulted"
       doi: null
       note: >
         The catalogue cites Ramkrishna (2000) next to the 1964 paper. It was not consulted and nothing on the page is taken from it;

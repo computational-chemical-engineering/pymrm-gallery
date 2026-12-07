@@ -17,12 +17,12 @@ authors:
 reference:
   authors: ["Ramkrishna, D."]
   year: 2000
-  title: "Population Balances (origin of the population balance equation as cited by the catalogue; not consulted)"
+  title: "Population Balances (monograph; not consulted)"
   container: "Academic Press (monograph, not on disk)"
   doi: null
   note: >
     The catalogue cites Ramkrishna (2000) next to the 1964 paper. The monograph was not consulted and nothing on the page is taken from it;
-    the page does not call the 1964 paper the origin of the population balance equation.
+    nothing of it is claimed.
 
 reference_read_from:
   authors: ["Hulburt, H. M.", "Katz, S."]
@@ -35,7 +35,7 @@ reference_read_from:
     parameter value, so the page compares nothing with a printed number and digitises nothing. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 140
+runtime_seconds: 154
 datasets:
   - check_values.csv
 

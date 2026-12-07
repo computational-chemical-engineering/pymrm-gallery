@@ -161,11 +161,11 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Assumptions of the paper's case: batch, constant particle environment (the paper's own simplification, p. 566, "assuming the particle environment to be constant in time"), one growth law, nuclei of one size, an empty
-# vessel at $t = 0$, no agglomeration or breakage. Each choice below is **CHOSEN** by the page, not by the paper.
+# Assumptions of the paper's case: batch, constant particle environment (the paper's own simplification, p. 566, "assuming the particle environment to be constant in time"), one growth law, nuclei of one size, no agglomeration or breakage. Each choice below is **CHOSEN** by the page, not by the paper.
 #
 # | choice | value | why |
 # |---|---|---|
+# | CHOSEN start | empty vessel at $t = 0$ | the paper (p. 566) leaves the initial moments $\mu_n(0)$ open ("assignments of the $\mu_n(0)$"); an empty start gives the exact solution and a moment system that starts from known values |
 # | CHOSEN case L growth ratio $\kappa$ | 1 | the simplest linear law with both terms |
 # | CHOSEN test time of case D | $\tau = 12$, so $R = 5$ | the front is well inside the domain; the closure has already left its start-up regime |
 # | CHOSEN test time of case L | $\tau = \ln 3$, so $R_L = 5$ | the same front position as case D |
@@ -175,6 +175,12 @@ def say(text, **v):
 # | CHOSEN finite volumes | uniform cells on $[1, 8]$ (D) and $[1, 12]$ (L), $h = 1/64/2^k$ | the domain ends hold no particles (Validation, V4) |
 # | CHOSEN band of the stability guide | $0.5 \le \text{stab}/|e_1(2)| \le 2$ | "within a factor of 2", fixed before the run |
 # | CHOSEN order windows | $[0.9, 1.1]$ per quantity and case | first order, fixed before the run |
+# | CHOSEN time ladder | $h = 1/256$, $\text{round}(16\tau) \cdot 2^k$ steps | a space grid fine enough that the time error is what the ladder measures; a step of about 1/16 at the coarsest level, halved per level (V3) |
+# | CHOSEN test densities | Gamma $(\mu_0, a, \lambda)$ = (1.3, 2.2, 3.7) and Gamma + $k_3 L_3$ = (1, 2, 6.5, 0.05) | a $\lambda$ well above 1 where the closures are valid and a small level-3 term, so that the closure formulas are tested at values no limit or special case simplifies (V1) |
+# | CHOSEN second ODE routes | Radau in $\tau$ from $\tau_0$ = 1e-4 at rtol 1e-12, and DOP853 in $\ln\tau$ at rtol 1e-10 | a different method and start, and a looser tolerance; Radau at rtol 1e-10 is not used because it tripped the guard of Eq 3.12 in the right-hand side, so the looser tolerance is taken with DOP853 (V5) |
+# | CHOSEN limit ladder | $\tau$ = 1e6, 1e7, 1e8 | three levels for an order in $1/R$, far enough out that the extrapolation error is below the bound (V6) |
+# | CHOSEN threshold of "overstates" | $\text{chk}_2/|e_1(2)| > 2$ | the same factor of 2 as the band of the stability guide |
+# | CHOSEN crossover bracket | $\tau \in [100, 1000]$ | holds exactly one root of $|\text{chk}_3| = |\text{chk}_2|$; `find_roots` raises otherwise |
 #
 # The two guides are defined once (page choices, the paper gives no number): the error of the closure on the first moment is $e_1(l) = m_1(l)/m_1^{\text{exact}} - 1$; the consistency guide is
 # $\text{chk}_2 = (\text{Eq 3.14 on the closed moments})/m_3 - 1$ and, one level up, $\text{chk}_3 = (\mu_4\ \text{from A.13 at}\ n = 4,\ l = 3)/m_4 - 1$ with $m_4$ from its own moment equation; the stability guide is
@@ -198,9 +204,9 @@ say("Parameters: $\\kappa$ = <<k:g>>, test times $\\tau$ = <<tD:g>> (case D) and
 # %% [markdown]
 # ## The data
 #
-# **There are no data.** The paper prints no measurement and no number, so there is nothing to digitise and no `data/*.csv` of printed values. The only dataset is `check_values.csv` with its sidecar: 125 independent check
+# **There are no data.** The paper prints no measurement and no number, so there is nothing to digitise and no `data/*.csv` of printed values. The only dataset is `check_values.csv` with its sidecar: the independent check
 # values computed from the paper's equations by a second route written before the page (characteristics and quadrature for the exact solution, the matrix exponential of the semi-discrete operator for the finite volumes,
-# DOP853 in $\ln\tau$ against Radau for the closed systems, `brentq` for the limits and the crossover). The page's own functions must reproduce every row before the first claim is registered; a row they miss stops the page.
+# DOP853 in $\ln\tau$ against Radau for the closed systems, `find_roots` for the limits and the crossover). The page's own functions must reproduce every row before the first claim is registered; a row they miss stops the page.
 
 # %%
 print(cite_data(load_meta("check_values.csv", page=PAGE)))
@@ -281,10 +287,10 @@ def f_v2(vcoef=0.0, nucleation_scale=1.0, scheme="upwind", levels=LEVELS):
     return {"v2_orders_outside_window": int(np.sum((o_ < WIN[0]) | (o_ > WIN[1]))),
             "v2_orders_outside_window__margin": float(np.min(np.minimum(np.abs(o_ - WIN[0]), np.abs(o_ - WIN[1])))),
             "v2_orders_total": len(o_), "v2_order_min": float(o_.min()), "v2_order_max": float(o_.max()),
-            "v2_richardson_gap": float(max(gaps)), "v2_richardson_over_estimate": float(max(over)),
+            "v2_richardson_over_estimate": float(max(over)),
             "v2_m0_invariant": float(max(m0dev)), "v2_resolution_over_roundoff": float(min(ratios)),
             "v7_fv_miss_h64": abs(_m1_h64(store, npus) / ex1 - 1.0),
-            "v7_e1_gap": abs(e1_fv - (m1c / ex1 - 1.0)), "_detail": detail, "_store": store, "_npus": npus}
+            "v7_e1_gap": abs(e1_fv - (m1c / ex1 - 1.0)), **({"v2_richardson_gap": float(max(gaps))} if levels >= LEVELS else {}), "_detail": detail, "_store": store, "_npus": npus}
 
 
 def _m1_h64(store, npus):
@@ -430,7 +436,8 @@ def f_v5(tau0_second=P["tau0_second"]):
     for label, kw in (("Radau", {"method": "radau", "tau0": tau0_second}), ("DOP853 at the second tolerance", {"method": "dop853", "rtol": P["rtol_second"]})):
         g = cf.guides(TAUS, *cf.solve_closed(TAUS, 2, par=P, **kw), *cf.solve_closed(TAUS, 3, par=P, **kw))
         gaps[label] = {k: float(np.max(np.abs(g[k] - base[k]))) for k in base}
-    return {"v5_gap_second_route": float(max(max(d.values()) for d in gaps.values())), "_gaps": gaps}
+    v5 = float(max(max(d.values()) for d in gaps.values()))
+    return {"v5_gap_second_route": v5, "v5_ratio_uncertainty": v5 / float(np.min(np.abs(base["e1_l2"]))), "_gaps": gaps}
 
 
 def f_v6(r_ladder=None):
@@ -543,7 +550,7 @@ axs[2].set_ylim(0.8, 1.02); axs[2].set_title("ratio to the exact value, $\\tau \
 fig.tight_layout(); plt.show()
 
 say("**R3.** At the test time the first moment misses the exact one by <<e2:.3e>> with the leading term (Eq 3.12) and by <<e3:.3e>> with the next term (the gaps to the check values are <<g2:.1e>> and <<g3:.1e>>, bound 1e-7). "
-    "The closure's own $\\mu_{-1}$ misses by <<em:.3f>> there. $\\lambda$ of A.9 on the closed moments is <<lam:.3f>> at the test time and at least <<lmin:.4f>> on the grid, so the condition printed after Eq 3.12 ($\\lambda > 1$) holds on the grid and along the whole integration (the integrator would raise otherwise). "
+    "The closure's own $\\mu_{-1}$ misses by <<em:.3f>> there. $\\lambda$ of A.9 on the closed moments is <<lam:.3f>> at the test time and at least <<lmin:.4f>> on the grid, so the guard of Eq 3.12 ($\\mu_2 < 2\\mu_1^2/\\mu_0$, so that $\\lambda > 1$) holds on the grid and along the whole integration (the integrator would raise otherwise). "
     "The misses grow with $\\tau$ and stay below their limits $1 - \\sqrt{15}/4$ = <<l2:.5f>> and <<l3:.5f>> at <<c2:d>> and <<c3:d>> of <<n:d>> grid points; "
     "the next term beats the leading term at <<cb:d>> of <<n:d>> points. Static against dynamic, in the limit: Eq 3.12 on the exact moments misses $\\mu_{-1}$ by the factor <<st:.4f>>, while in the closed system the first moment, "
     "which feeds on the closure, reaches <<dy:.4f>> of its exact value. "
@@ -586,7 +593,7 @@ say("**R4.** The stability guide $\\text{stab}/|e_1(2)|$ lies in the band [<<b0:
 #
 # **V1** the closure formulas are exact by construction: Eqs 3.12, 3.14 and A.9 on a Gamma density (they must return its moments and shape), A.7, the corrected A.13 (at $n = -1, 0, 4$) and the derived level-3 closure on a Gamma + $k_3 L_3$ density whose moments are quadratures.
 # **V2** the space ladder of both cases (Results R1, R2). **V3** the time ladder at fixed $h$: backward Euler, one `newton` solve per step. **V4** the domain truncation: the share of every moment carried beyond the page's outer end in a run to four units further.
-# **V5** the closed systems by a second route: DOP853 in $\ln\tau$ against Radau in $\tau$ from a later start and against DOP853 at a looser tolerance. **V6** the limits: the closed systems at very large $\tau$, extrapolated in $1/R$, against the closed forms.
+# **V5** the closed systems by a second route: DOP853 in $\ln\tau$ against Radau in $\tau$ from $\tau_0$ = 1e-4 and against DOP853 at a looser tolerance. **V6** the limits: the closed systems at very large $\tau$, extrapolated in $1/R$, against the closed forms.
 # **V7** the closure miss against the finite volumes: $e_1(2)$ at the test time with the Richardson finite-volume $m_1$ in place of the exact one.
 
 # %%
@@ -598,12 +605,12 @@ say("**V1**: the closure formulas agree with their check values to a relative <<
     "**V3**: backward Euler at $h$ = 1/<<h:d>>: observed orders D <<o1:s>> ($m_1$), L <<o2:s>> ($m_3$), <<no:d>> of <<nt:d>> orders outside the window [<<w0:g>>, <<w1:g>>] (closest approach <<mg:.3f>>); "
     "the extrapolated $\\Delta\\tau \\to 0$ values equal the exact-in-time runs at the same $h$ within <<ov:.2f>> of their error estimates (bound 3); every Newton solve converged, with at most <<nit:d>> iterations per step. "
     "**V4**: the share of any moment beyond the outer end is at most <<tail:.1e>> at the first four levels of both cases (bound 1e-12). "
-    "**V5**: the closed systems by Radau and by DOP853 at rtol <<rt2:.0e>> differ from the DOP853 reference by at most <<v5:.1e>> (bound 1e-7). "
+    "**V5**: the closed systems by Radau (started at $\\tau_0$ = <<t02:.0e>>) and by DOP853 at rtol <<rt2:.0e>> differ from the DOP853 reference by at most <<v5:.1e>> (bound 1e-7). "
     "**V6**: extrapolated in $1/R$ from $\\tau$ = 1e6, 1e7, 1e8 (orders <<vo1:.4f>> to <<vo2:.4f>>, <<vn:d>> of <<vt:d>> outside the window), the five limits differ from their closed forms by at most <<v6:.1e>> (bound 1e-6). "
     "**V7**: $e_1(2)$ at the test time computed with the Richardson finite-volume $m_1$ differs from the exact-route value by <<v7:.1e>> (bound 1e-6).",
     v1=F_V1["v1_closure_gap"], h=4 * NPU0, o1=", ".join(f"{o:.3f}" for o in d3[("D", 1)]["orders"]), o2=", ".join(f"{o:.3f}" for o in d3[("L", 3)]["orders"]),
     no=F_V3["v3_orders_outside_window"], nt=F_V3["v3_orders_total"], w0=WIN[0], w1=WIN[1], mg=F_V3["v3_orders_outside_window__margin"], ov=F_V3["v3_time_gap_over_estimate"],
-    nit=F_V3["v3_newton_iterations_max"], tail=F_V4["v4_tail_fraction_max"], rt2=P["rtol_second"], v5=F_V5["v5_gap_second_route"], vo1=F_V6["_order_min"], vo2=F_V6["_order_max"],
+    nit=F_V3["v3_newton_iterations_max"], tail=F_V4["v4_tail_fraction_max"], t02=P["tau0_second"], rt2=P["rtol_second"], v5=F_V5["v5_gap_second_route"], vo1=F_V6["_order_min"], vo2=F_V6["_order_max"],
     v6=F_V6["v6_limit_gap"], vn=F_V6["v6_orders_outside_window"], vt=F_V6["v6_orders_total"], v7=F_V2["v7_e1_gap"])
 
 # %%
@@ -646,6 +653,7 @@ BOUNDS = {
     "r4_chk2_ratio_min": (5.2, None, "chosen", "the lower end of the statement that the consistency check overstates the miss at least 5.2-fold"),
     "r4_tau_cross_gap": (None, 1e-6, "chosen", "the crossover within 1e-6 relative of the check value"),
     "v5_gap_second_route": (None, 1e-7, "tolerance", "the closed systems by a second route within 1e-7 absolute"),
+    "v5_ratio_uncertainty": (None, 1e-4, "chosen", "the integration uncertainty moves the ratios to |e1(2)| by at most 1e-4, far below the band margin"),
     "v6_limit_gap": (None, 1e-6, "tolerance", "the extrapolated limits within 1e-6 absolute of the closed forms"),
 }
 MIN_MARGIN = {"v2_orders_outside_window": 1e-3, "v3_orders_outside_window": 1e-3, "v6_orders_outside_window": 1e-3, "r3_e1_l2_grid_below_limit": 1e-4, "r3_e1_l3_grid_below_limit": 1e-4,
@@ -683,13 +691,13 @@ print(f"{register(M0)} claims registered; page computations so far (here {time.t
 # ### Break table
 #
 # Each claim above is registered with the check that decides it. The table injects one defect per row through a call argument of the same function the claim uses (never by editing a result) and records the value every claim it
-# moves takes with the defect. A row that leaves no finite value for a claim catches nothing, so a study that raises is listed apart. Rows that run a ladder run its first four levels: the claims count the orders outside the window, so a shorter ladder cannot hide a miss.
+# moves takes with the defect. A row that leaves no finite value for a claim catches nothing, so a study that raises is listed apart. Rows that run a ladder run its first four levels: the claims count the orders outside the window, so a shorter ladder cannot hide a miss. Four levels alone leave the Richardson gap above its bound, so it is recorded only from the full ladder.
 # The claims marked structural are the page's own counts and the check-value gap, which is asserted before the claims.
 
 # %%
 DEFECTS = [
     ("face velocity evaluated at rho_f + sqrt(h)/8", [(f_v2, {"vcoef": 0.125, "levels": LEVELS_ROW})]),
-    ("nucleation flux multiplied by 1.001", [(f_v2, {"nucleation_scale": 1.001, "levels": LEVELS_ROW}), (f_v3, {"nucleation_scale": 1.001, "levels": LEVELS_ROW})]),
+    ("nucleation flux multiplied by 1.001", [(f_v2, {"nucleation_scale": 1.001}), (f_v3, {"nucleation_scale": 1.001, "levels": LEVELS_ROW})]),
     ("van Leer ConvFluxTVD in place of upwind", [(f_v2, {"scheme": "vanleer", "levels": LEVELS_ROW})]),
     ("Crank-Nicolson in place of backward Euler", [(f_v3, {"theta": 0.5, "levels": LEVELS_ROW})]),
     ("outer end of the domain at rho = 5.2 (D) and 5.5 (L)", [(f_v4, {"cuts": {"D": 5.2, "L": 5.5}})]),
@@ -754,10 +762,12 @@ say("**On the paper's own diffusion-controlled growth case the truncated Laguerr
     "while the formal consistency check (3.14) overstates it at least <<cm:.1f>>-fold and, beyond $\\tau$ = <<tc:.1f>>, rates the better closure as the worse.** "
     "Within a factor of 2 means $0.5 \\le \\text{stab}/|e_1(2)| \\le 2$, which holds at <<sb:d>> of <<n:d>> grid points (the smallest ratio is <<smin:.3f>>, so the band's margin is <<smg:.3f>>) and in the limit (<<slim:.4f>>); "
     "overstates means $\\text{chk}_2/|e_1(2)| > 2$, which holds at <<cc:d>> of <<n:d>> points (smallest <<cmin:.3f>>, limit <<clim:.4f>>). The next term beats the leading term at <<cb:d>> of <<n:d>> points. "
+    "The integration uncertainty of the guides (V5, at most <<v5:.1e>>) moves the ratios by at most <<ru:.0e>>, against a band margin of <<smg:.3f>>. "
     "The finite volumes reproduce the exact solution at first order and the closure miss at the test time to <<v7:.1e>> absolute.",
     l2=F_R3["r3_e1_l2_limit_abs"], l3=F_R3["r3_e1_l3_limit_abs"], cm=F_R4["r4_chk2_ratio_min"], tc=F_R4["r4_tau_cross"], sb=F_R4["r4_stab_in_band"], n=len(TAUS),
     smin=F_R4["r4_stab_ratio_min"], smg=F_R4["r4_stab_in_band__margin"], slim=F_R4["r4_stab_ratio_limit"], cc=F_R4["r4_chk2_over_count"], cmin=F_R4["r4_chk2_ratio_min"],
-    clim=F_R4["r4_chk2_ratio_limit"], cb=F_R3["r3_count_l3_better"], v7=F_V2["v7_e1_gap"])
+    clim=F_R4["r4_chk2_ratio_limit"], cb=F_R3["r3_count_l3_better"], v7=F_V2["v7_e1_gap"],
+    v5=F_V5["v5_gap_second_route"], ru=F_V5["v5_ratio_uncertainty"])
 
 # %% [markdown]
 # **What the page does not claim.** That the closure is inadequate in general: it tests one growth law, one nucleation law and a constant environment. That the paper's statement that "a very small number of terms of the Laguerre series will generally be found adequate" is refuted: the paper does not define "adequate"; the page gives the numbers. That the paper computed this case (it prints no example). That the consistency check is useless: it flags the miss, too strongly. That the paper is the origin of the population balance. Anything from Ramkrishna (2000). Any experimental agreement (there are no data). That the page's ladders say anything about other growth laws.
@@ -765,9 +775,9 @@ say("**On the paper's own diffusion-controlled growth case the truncated Laguerr
 # %% [markdown]
 # ## What pymrm adds
 #
-# **pymrm adds only the finite-volume operators here.** The balance in the size coordinate is assembled by `construct_convflux_upwind` (the face velocity, the nucleation flux as the inflow face value, the outflow boundary) and `construct_div`;
-# `pymrm.newton` solves each backward-Euler step (linear, so it converges in its first step and the second iteration confirms); `ConvFluxTVD` supplies the higher-order break row; `checks.observed_orders` gives the orders and Richardson values and `checks.find_roots` the crossover of the two guides.
-# Nothing else is pymrm: the exact solutions are closed form, the moment equations and the closures are NumPy and SciPy (`solve_ivp`, `expm`, `brentq` inside `limit_l3`), and the case has no coupling of domains or phases for pymrm to assemble.
+# **pymrm adds the finite-volume operators, Newton for the implicit steps, and the root finder and order checks.** The balance in the size coordinate is assembled by `construct_convflux_upwind` (the face velocity, the nucleation flux as the inflow face value, the outflow boundary) and `construct_div`;
+# `pymrm.newton` solves each backward-Euler step (linear, so it converges in its first step and the second iteration confirms); `ConvFluxTVD` supplies the higher-order break row; `checks.observed_orders` gives the orders and Richardson values and `checks.find_roots` the crossover of the two guides and the self-similar limit of the level-3 system.
+# Nothing else is pymrm: the exact solutions are closed form, the moment equations and the closures are NumPy and SciPy (`solve_ivp`, `expm`), and the case has no coupling of domains or phases for pymrm to assemble.
 
 # %% [markdown]
 # ## Reuse

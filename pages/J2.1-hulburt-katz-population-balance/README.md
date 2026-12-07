@@ -29,8 +29,8 @@ within a factor of 2 at every time (17 <!-- claim: r4_stab_in_band --> of 17 <!-
 
 ## What pymrm adds
 
-pymrm adds only the finite-volume operators here (`construct_convflux_upwind`, `construct_div`), `newton` for the implicit steps, `ConvFluxTVD` for a higher-order break row and `checks.observed_orders` and `find_roots`.
-The exact solutions are closed forms and the moment equations and closures are NumPy and SciPy.
+pymrm adds the finite-volume operators (`construct_convflux_upwind`, `construct_div`), Newton for the implicit steps, and the root finder and order checks (`ConvFluxTVD` serves a higher-order break row); the moment equations and closures are scipy.
+The exact solutions are closed forms.
 
 ## Not claimed
 

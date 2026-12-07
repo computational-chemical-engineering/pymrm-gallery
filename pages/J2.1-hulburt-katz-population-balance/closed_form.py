@@ -1,7 +1,7 @@
 """Closed forms, closures and second routes for page J2.1 (Hulburt and Katz, 1964).
 
-Everything here is NumPy and SciPy; pymrm enters only in ``model.py`` (the finite-volume
-balance) and in the page (``observed_orders``, ``find_roots``). The equations are the
+Everything here is NumPy and SciPy except the root finder: pymrm enters in ``model.py`` (the finite-volume
+balance), in ``limit_l3`` and ``tau_cross`` (``find_roots``) and in the page (``observed_orders``). The equations are the
 paper's; symbols follow it (``mu_n`` moments, ``lam`` and ``a`` of the Gamma form of
 Eqs A.1 to A.9). The page works in the dimensionless groups of its two cases:
 
@@ -264,17 +264,16 @@ def _limit_l3_root(c, scale=1.0):
 def limit_l3(k3_scale=1.0):
     """Self-similar limit of the level-3 system: the root ``c`` of ``3c = E16(1/2, c, 1/4, 3c/5)`` in (1/4, sqrt(1/8)).
 
-    Returns the root, ``e1``, ``chk3`` and ``stab`` in the limit. The root is bracketed by ``find_roots``
-    in the page; here a bracket scan keeps the module free of pymrm.
+    Returns the root, ``e1``, ``chk3`` and ``stab`` in the limit. The root is located by
+    ``pymrm.checks.find_roots`` (raising unless exactly one root lies in the interval), as in ``tau_cross``.
     """
-    from scipy.optimize import brentq
+    from pymrm.checks import find_roots
+
     lo, hi = 0.25 + 1e-9, math.sqrt(0.125) - 1e-9
-    xs = np.linspace(lo, hi, 400)
-    fs = [_limit_l3_root(x, k3_scale) for x in xs]
-    idx = [i for i in range(len(xs) - 1) if fs[i] * fs[i + 1] < 0]
-    if len(idx) != 1:
-        raise ValueError(f"{len(idx)} sign changes of the level-3 limit equation in the scan")
-    c = brentq(lambda x: _limit_l3_root(x, k3_scale), xs[idx[0]], xs[idx[0] + 1], xtol=1e-15, rtol=1e-15)
+    r = find_roots(lambda x: _limit_l3_root(x, k3_scale), lo, hi, n_scan=400, xtol=1e-15)
+    if len(r["roots"]) != 1:
+        raise ValueError(f"{len(r['roots'])} roots of the level-3 limit equation on ({lo}, {hi}): {r['message']}")
+    c = float(r["roots"][0])
     m3 = 3.0 * c / 5.0
     a, lam = gamma_params(0.5, c, 0.25)
     k3 = k_n(3, [0.5, c, 0.25, m3], a, lam)

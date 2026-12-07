@@ -23,7 +23,7 @@
     },
     "v2_order_min": {
       "kind": "bound",
-      "value": 0.9994798913797653,
+      "value": 0.9994798913840552,
       "min": 0.9,
       "max": 1.1,
       "basis": "theory",
@@ -37,16 +37,9 @@
       "basis": "theory",
       "note": "first-order upwind: observed orders in [0.9, 1.1]"
     },
-    "v2_richardson_gap": {
-      "kind": "bound",
-      "value": 2.4655283967665013e-06,
-      "max": 1e-05,
-      "basis": "chosen",
-      "note": "the Richardson value within 1e-5 of the exact moment (planning run: 4e-12 to 2.5e-6)"
-    },
     "v2_richardson_over_estimate": {
       "kind": "bound",
-      "value": 0.005688403873584329,
+      "value": 0.0056883312343349954,
       "max": 3.0,
       "basis": "chosen",
       "note": "within three Richardson error estimates"
@@ -60,7 +53,7 @@
     },
     "v2_resolution_over_roundoff": {
       "kind": "bound",
-      "value": 2975831.687319297,
+      "value": 2975831.741325195,
       "min": 1000.0,
       "basis": "theory",
       "note": "the finest successive difference at least 1000 times the round-off companion"
@@ -72,10 +65,17 @@
     },
     "v7_e1_gap": {
       "kind": "bound",
-      "value": 8.860459144166555e-09,
+      "value": 8.86034667857416e-09,
       "max": 1e-06,
       "basis": "chosen",
       "note": "the finite-volume route within 1e-6 absolute of the exact route"
+    },
+    "v2_richardson_gap": {
+      "kind": "bound",
+      "value": 2.465529074802291e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "the Richardson value within 1e-5 of the exact moment (planning run: 4e-12 to 2.5e-6)"
     },
     "v3_orders_outside_window": {
       "kind": "exact",
@@ -91,7 +91,7 @@
     },
     "v3_time_gap_over_estimate": {
       "kind": "bound",
-      "value": 0.08381748318900943,
+      "value": 0.08381748318996651,
       "max": 3.0,
       "basis": "chosen",
       "note": "within three Richardson error estimates"
@@ -104,7 +104,7 @@
     },
     "v4_tail_fraction_max": {
       "kind": "bound",
-      "value": 1.6882327318433204e-32,
+      "value": 1.6882327318434242e-32,
       "max": 1e-12,
       "basis": "chosen",
       "note": "at most 1e-12 of any moment beyond the outer end"
@@ -285,6 +285,13 @@
       "basis": "tolerance",
       "note": "the closed systems by a second route within 1e-7 absolute"
     },
+    "v5_ratio_uncertainty": {
+      "kind": "bound",
+      "value": 4.033510662507389e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "the integration uncertainty moves the ratios to |e1(2)| by at most 1e-4, far below the band margin"
+    },
     "v6_limit_gap": {
       "kind": "bound",
       "value": 3.0636211689749615e-07,
@@ -397,10 +404,6 @@
       "face velocity evaluated at rho_f + sqrt(h)/8",
       "van Leer ConvFluxTVD in place of upwind"
     ],
-    "v2_richardson_gap": [
-      "face velocity evaluated at rho_f + sqrt(h)/8",
-      "nucleation flux multiplied by 1.001"
-    ],
     "v2_richardson_over_estimate": [
       "nucleation flux multiplied by 1.001"
     ],
@@ -419,6 +422,9 @@
     ],
     "v7_e1_gap": [
       "face velocity evaluated at rho_f + sqrt(h)/8",
+      "nucleation flux multiplied by 1.001"
+    ],
+    "v2_richardson_gap": [
       "nucleation flux multiplied by 1.001"
     ],
     "v3_orders_outside_window": [
@@ -526,6 +532,9 @@
       "k3 raised by 5 % in the level-3 closure"
     ],
     "v5_gap_second_route": [
+      "second route started at tau = 1"
+    ],
+    "v5_ratio_uncertainty": [
       "second route started at tau = 1"
     ],
     "v6_limit_gap": [
