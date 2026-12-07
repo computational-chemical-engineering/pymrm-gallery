@@ -1,0 +1,80 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C1.5
+slug: power-law-arrhenius
+title: "Power-law + Arrhenius"
+section: C
+status: published
+tier: T0
+priority: P1
+structures: [S1]
+phases: [gas, liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Levenspiel, O."]
+  year: 1999
+  title: "Chemical Reaction Engineering"
+  container: "John Wiley & Sons, New York (3rd ed.), ISBN 0-471-25424-X"
+  doi: null
+  note: >
+    The catalogue gives no citation for C1.5. The target of the page is this textbook (Chapters 2 and 3):
+    the printed tables are the data, and the book gives no source for the Example 3.1 points.
+
+reference_read_from:
+  - authors: ["Levenspiel, O."]
+    year: 1999
+    container: "Chemical Reaction Engineering, Wiley, New York (3rd ed.), ISBN 0-471-25424-X"
+    doi: null
+    note: >
+      Chapter 2 pp. 14-35 (Eqs 2, 4-6, 34-36, Table 2.1, Figure 2.2, Example 2.3, Problems 2.11 and 2.13) and
+      Chapter 3 pp. 46-49 and 60-66 (Eqs 28, 29, 33b, Examples 3.1 and 3.2) and 72-74 (Example 3.4), read from page
+      images of a scan; no figure or page image is stored.
+  - authors: ["Rawlings, J. B.", "Ekerdt, J. G."]
+    year: 2025
+    container: "Chemical Reactor Analysis and Design Fundamentals, 2nd ed., 5th printing, Nob Hill Publishing, Santa Barbara, ISBN 978-0-9759377-2-9"
+    doi: null
+    note: >
+      Cross-check only: Eq 5.37 and k0 = A T^B (p. 204), Example 9.1 with Eqs 9.9-9.13 (pp. 514-520) and
+      Section 9.2.6 with Figure 9.19 (pp. 530-533); the example data are synthetic by the authors' account.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 13
+datasets:
+  - levenspiel-1999-table2-1.csv
+  - levenspiel-1999-ex3-1-batch.csv
+  - levenspiel-1999-ex3-1-fractional-life.csv
+  - levenspiel-1999-ex3-2-differential.csv
+  - levenspiel-1999-problem-2-11-ants.csv
+  - levenspiel-1999-problem-2-13-watermelon.csv
+  - levenspiel-1999-printed.csv
+  - rawlings-ekerdt-2025-printed.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY, with a verdict rule fixed before the run. In each of the four designs tested, the conventional log prefactor correlates with its slope at |rho| of at least 0.95 and its standard error is at least three times that of the centred log rate constant, where the correlation is zero to round-off. Example 3.1 gives rho(ln k, n) of -0.9837 <!-- claim: R2_nls_rho_lnk_n_molL --> in mol/L and -0.99930 <!-- claim: R2_nls_rho_lnk_n_SI --> in SI units (standard-error ratios 5.57 <!-- claim: R2_nls_se_ratio_lnk_over_lnkref --> and 26.8 <!-- claim: R2_nls_se_ratio_SI -->), the Rawlings and Ekerdt design 0.9867 <!-- claim: R3_re91_rho_lnk0_E --> (6.16 <!-- claim: R3_re91_se_ratio_lnk0_over_lnkc -->), Problem 2.11 0.99983 <!-- claim: R3_ants_rho_lnk0_E --> (54 <!-- claim: R3_ants_se_ratio -->) and Problem 2.13 0.999984 <!-- claim: R3_melon_rho_lnk0_E --> (177 <!-- claim: R3_melon_se_ratio -->)"
+  - "the Example 3.1 order from nonlinear least squares with the charge exact is 1.456 <!-- claim: R2_nls_n --> with standard error 0.081 <!-- claim: R2_nls_se_n --> on 4 <!-- claim: R2_nls_dof --> degrees of freedom; the printed integers exclude order 1 only if C_A0 is exact (box test 0.571 <!-- claim: R2_n1_minimax_C0exact_mol_L --> mol/L against 0.5 with it exact, 0.474 <!-- claim: R2_n1_minimax_C0free_mol_L --> with it a rounded reading)"
+  - "Table 2.1 is reproduced within one half-unit of its last printed digit in 14 <!-- claim: R1_t21_n_within_1hu_codata_27315 --> of 16 <!-- claim: R1_t21_n_cells --> cells (15 <!-- claim: R1_t21_n_within_1hu_book_8314_273 --> with Levenspiel's R = 8.314 and +273); the 2000 C / 160 kJ/mol cell is 2.24 <!-- claim: R1_t21_halfunits_2000C_160kJ --> half-units from the rule"
+  - "the half-sides of the box around the joint 95 % ellipse reproduce Rawlings and Ekerdt's printed limits within their precision (0.41 <!-- claim: R3_re91_halfunits_box_E --> half-units for E)"
+  - "the plug-flow finite-volume model (backward Euler in the residence time) agrees with its recursion to newton tolerance and converges at order one, the smallest observed order on the three finest pairs of the outlet value is 0.996 <!-- claim: fv_order_t300_min -->; the fit through a 60-cell model moves the order by 0.20 <!-- claim: v3_n_shift_60_in_se --> standard errors"
+
+adds: >
+  Nothing the closed form lacks: pymrm contributes the plug-flow finite-volume model of the fitted law
+  (construct_convflux_upwind, construct_div, NumJac, a checked newton, compute_boundary_values, observed_orders,
+  residual_check), which is backward Euler in the residence time. What the page adds to the books is the
+  parameterisation: the same printed tables fitted with the prefactor at the conventional reference and at the centre of the
+  data, with the correlation and the uncertainty of each.
+
+agreement: >
+  New page: there is no baseline. Levenspiel's graphical answers in Examples 3.1 and 3.2 are consistent with the joint 95 % region
+  of the page's fit (orders 1.4 and 1.43 at k = 0.005), which is in-sample; the best-fit order is 1.456 <!-- claim: R2_nls_n -->
+  with leave-one-out prediction error 0.178 <!-- claim: R2_loo_rms_free_mol_L --> mol/L.
+
+caveats: >
+  The Example 3.1 points are printed with no source, so no agreement with experiment is claimed. The Arrhenius fits of
+  Problems 2.11 and 2.13 use the book's problem tables, never reaction data. Table 2.1 prints no rule: the
+  cell 2000 C / 160 kJ/mol disagrees with the geometric-mean rule by 2.24 <!-- claim: R1_t21_halfunits_2000C_160kJ --> half-units
+  with R = 8.314462618 and +273.15, and the page names no cause. All fits are in-sample except leave-one-out.

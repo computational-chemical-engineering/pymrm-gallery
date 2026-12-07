@@ -1,0 +1,4 @@
+C_A0_mol_per_L,C_A_end_mol_per_L,interval_printed,t_F_s,log_tF_printed,log_CA0_printed
+10,8,0 -> 18.5,18.5,1.27,1.00
+5,4,59 -> 82,23,1.36,0.70
+2,1.6,180 -> 215,35,1.54,0.30

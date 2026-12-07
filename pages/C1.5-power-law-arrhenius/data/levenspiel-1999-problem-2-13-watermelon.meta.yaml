@@ -1,0 +1,37 @@
+dataset_id: levenspiel-1999-problem-2-13-watermelon
+title: "Levenspiel (1999) Problem 2.13: growing days of a watermelon against mean temperature"
+status: complete
+
+source:
+  authors: ["Levenspiel, O."]
+  year: 1999
+  title: "Chemical Reaction Engineering"
+  container: "John Wiley & Sons, New York (3rd ed.), ISBN 0-471-25424-X"
+  doi: ""
+  access: >
+    Personal copy of the book (scan) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Problem 2.13 table, book p. 35"
+  resolution: "PDF page 51 at 150 dpi"
+  operator: "Claude Opus 5.5 (assisted, planning stage)"
+  date: 2026-12-06
+  estimated_error: "printed precision: days integers, temperatures to 0.1 C"
+
+conditions: >
+  Textbook problem; the author's own six summers (1976-1988), growing days from planting on May 22 to
+  ripening, against the mean daytime temperature. Not reaction data.
+
+columns:
+  - {name: year, unit: "-", description: "year"}
+  - {name: growing_days, unit: "d", description: "number of growing days"}
+  - {name: mean_temp_C, unit: "C", description: "mean daytime temperature during the growing season"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.
