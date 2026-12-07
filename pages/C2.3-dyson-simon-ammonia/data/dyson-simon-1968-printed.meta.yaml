@@ -1,0 +1,44 @@
+dataset_id: dyson-simon-1968-printed
+title: "Printed constants of Dyson and Simon (1968) used by the page: Eqs 2, 6-8, 18-19, 36-38, pellet and mixture data"
+status: complete
+
+source:
+  authors: ["Dyson, D. C.", "Simon, J. M."]
+  year: 1968
+  title: "A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst"
+  container: "Industrial & Engineering Chemistry Fundamentals 7(4), 605-610"
+  doi: "10.1021/i160028a013"
+  access: >
+    Publisher PDF obtained through the TU Eindhoven licence, held outside the repository
+    (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Equations 2, 6, 7, 8 (pp. 605-606), 18-19 (p. 607), 36-38 (p. 609), Figure 1-3 labels and captions, text of pp. 605-610"
+  resolution: "PDF pages 1-6 at 300 dpi (native); each entry read from the image, equations at full resolution or 2x zoom"
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers"
+  date: 2026-12-07
+  estimated_error: "none beyond the printed precision; entries kept as strings, exactly as printed (read with dtype=str)"
+
+conditions: >
+  Scalars as printed, with journal page and PDF page (journal page = PDF page + 604). Units as the
+  paper states them: T in kelvin, P in atmospheres in Eqs 2, 6-8 and 38; R = 1.987 cal/(mol K) in
+  Eq 18; rate in kilogram-moles of ammonia per cubic metre of catalyst bed per hour in Eq 19; the
+  contour labels of Figures 2-3 in pound moles per cubic foot of bed per hour. Superscript decimals
+  in Eq 6 print like commas; "15,980" and "5,941" are read as 15.980 and 5.941 (the same glyph sits
+  in "0,125", which can only be 0.125).
+
+columns:
+  - {name: item, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: unit, unit: "-", description: "unit as printed or implied by the stated equation"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page of the on-disk file"}
+  - {name: meaning, unit: "-", description: "what the entry is"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

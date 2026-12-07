@@ -1,0 +1,37 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions at one test condition"
+status: complete
+
+source:
+  authors: ["Dyson, D. C.", "Simon, J. M."]
+  year: 1968
+  title: "A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst"
+  container: "Industrial & Engineering Chemistry Fundamentals 7(4), 605-610"
+  doi: "10.1021/i160028a013"
+  access: >
+    The equations are those of Dyson and Simon (1968): Eqs 1 and 2 (rate law and equilibrium constant), Eqs 4 to 8
+    (activities and fugacity coefficients), Eqs 11 to 13 (mole fractions), Eqs 18 and 19 (rate constant),
+    Eqs 22 to 38 (the pellet model and its constants) and Eq 39 with Table I, with the readings stated in the
+    build plan's equations file (delta in Eq 34, the inerts of Eq 37, R for Eq 34, the pellet rate basis, the
+    map domain). The values are not read from the paper but computed from its equations by a second route;
+    the rows compare nothing with printed numbers.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-8 to 1e-11) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script c23_check_values.py (numpy and scipy, no pymrm, no page code; closed forms with brentq and numpy.roots, the pellet by shooting with DOP853 at rtol 1e-13 and by solve_bvp), 2026-12-07"
+  date: 2026-12-07
+  estimated_error: "none beyond floating point for the closed-form rows; the pellet rows carry the shooting tolerance, within each row's rtol"
+
+conditions: >
+  Test condition TC: 225 atm, 700 K, conversion 0.15 of the reference mixture (H2/N2 = 3, 12.7 % inerts,
+  no NH3), alpha = 0.5, pellet radius 2.85 mm, theta 0.52, void fraction 0.46, delta = 1, Eq 37 as printed,
+  R = 1.987 cal/(mol K) in Eq 18 and 8.314462618 J/(mol K) in Eq 34. Rows R1_ are the rate law and equilibrium,
+  R2_ the pellet at TC and its variants, R3_ Eq 39, the anchors and edge points of the map. Units are named in
+  each row (T in K, P in atm, rates in kmol/(m3 bed h) unless the row says otherwise).
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
