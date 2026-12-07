@@ -40,21 +40,21 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - on the paper's own diffusion-controlled growth case the truncated Laguerre closure misses the first moment by at most 3.18% <!-- claim: r3_e1_l2_limit_abs --> with the leading term and 1.46% <!-- claim: r3_e1_l3_limit_abs --> with the next term; the next term is the better at 17 <!-- claim: r3_count_l3_better --> of 17 <!-- claim: r3_grid_points --> grid times"
-  - "the stability of the earlier moments estimates the leading-term miss within a factor of 2 at 17 <!-- claim: r4_stab_in_band --> of 17 <!-- claim: r3_grid_points --> grid times; the consistency check of Eq 3.14 overstates it at least 5.2 <!-- claim: r4_chk2_ratio_min -->-fold at 17 <!-- claim: r4_chk2_over_count --> of 17 <!-- claim: r3_grid_points --> times and the check one level up rates the better closure as the worse beyond tau = 277.5 <!-- claim: r4_tau_cross -->"
+  - "PRIMARY - in the empty-start batch case with the paper's diffusion-controlled growth law the first-moment misses stay below their respective limits on the grid, with limits of 3.18% <!-- claim: r3_e1_l2_limit_abs --> for the leading term and 1.46% <!-- claim: r3_e1_l3_limit_abs --> for the next term; the next term is the better at 17 <!-- claim: r3_count_l3_better --> of 17 <!-- claim: r3_grid_points --> grid times"
+  - "the stability of the earlier moments estimates the leading-term miss within a factor of 2 at 17 <!-- claim: r4_stab_in_band --> of 17 <!-- claim: r3_grid_points --> grid times; the consistency check of Eq 3.14 overstates it at least 5.2 <!-- claim: r4_chk2_ratio_min -->-fold at 17 <!-- claim: r4_chk2_over_count --> of 17 <!-- claim: r3_grid_points --> grid times and the check one level up rates the better closure as the worse at the grid times beyond tau = 277.5 <!-- claim: r4_tau_cross -->"
   - "finite-volume ladders, time exact: 0 <!-- claim: v2_orders_outside_window --> of 24 <!-- claim: v2_orders_total --> observed orders outside the window fixed before the run"
-  - "the closed moment equations, the second routes and the limits agree to at most 1e-7 <!-- claim: v5_gap_second_route --> and 1e-6 <!-- claim: v6_limit_gap --> in absolute gap"
+  - "the misses and adequacy guides agree with their second routes on the grid to at most 1e-7 <!-- claim: v5_gap_second_route --> in absolute gap, and their extrapolated limits agree with the closed forms to at most 1e-6 <!-- claim: v6_limit_gap -->"
 
 adds: >
-  pymrm adds only the finite-volume operators here: construct_convflux_upwind and construct_div for the balance in the size coordinate, newton for the
-  implicit steps, ConvFluxTVD for a higher-order break row, observed_orders and find_roots. The exact solutions are closed forms and the moment equations and
+  PyMRM adds construct_convflux_upwind and construct_div for the balance in the size coordinate, newton for the implicit steps, ConvFluxTVD for a
+  higher-order break row, and observed_orders and find_roots for the numerical checks. The exact solutions are closed forms and the moment equations and
   closures are NumPy and SciPy.
 
 agreement: >
-  The closed moment systems agree with their second routes (Radau, a looser DOP853 tolerance) to at most 1e-7 <!-- claim: v5_gap_second_route --> in absolute gap and with the closed forms of
-  the limit to at most 1e-6 <!-- claim: v6_limit_gap -->; the finite volumes reproduce the exact solution at first order.
+  The misses and adequacy guides agree with their second routes (Radau, a looser DOP853 tolerance) on the grid to at most 1e-7 <!-- claim: v5_gap_second_route --> in absolute gap. Their extrapolated limits agree with
+  the closed forms to at most 1e-6 <!-- claim: v6_limit_gap -->. The tested finite-volume moments converge at observed first order under space refinement.
 
 caveats: >
-  The paper prints no number, so nothing is compared with a printed value. The result is for one growth law, one nucleation law and a constant environment;
+  The paper gives no numerical example, so the page compares its results with independently computed values. The result is for one growth law, one nucleation law and a constant environment;
   the page does not claim the closure is inadequate in general, nor that the paper's remark that a very small number of terms will generally be found adequate is refuted
-  (the paper does not define adequate). Ramkrishna (2000) was not consulted and the page does not call the 1964 paper the origin of the population balance.
+  (the paper gives no numerical tolerance for adequacy). Ramkrishna (2000) was not consulted and the page does not call the 1964 paper the origin of the population balance.

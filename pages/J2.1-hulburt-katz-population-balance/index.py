@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Population balance equation: what Hulburt and Katz's Laguerre moment closure and its two adequacy guides decide"
-# description: "Hulburt and Katz (1964) close the moment equations of a population balance with the leading terms of a Laguerre series and offer two guides to its adequacy. On the balance's own diffusion-controlled growth case, which has an exact solution, the page measures how large the closure's miss is and which guide tracks it."
+# description: "Hulburt and Katz (1964) close the moment equations of a population balance with the leading term of a Laguerre series, outline higher-level closures and offer two guides to adequacy. On the balance's own diffusion-controlled growth case, which has an exact solution, the page measures how large the closure's miss is and which guide tracks it."
 # categories: [sec:J, struct:S1, struct:S11, tier:T0, data:tier6, phase:liquid-solid]
 # date: 2026-12-07
 # ---
@@ -29,7 +29,7 @@
 # Hulburt and Katz (1964) write a number balance for particles with an internal coordinate (their size), reduce it to
 # equations for the moments of the size distribution (Eq 2.15), close those exactly when growth is linear in size
 # (Eq 2.17) and, for diffusion-controlled growth (Eq 3.9), close them with the leading term of a Laguerre series (Eq 3.12). They offer
-# two guides to whether such a closure is adequate and print no number. This page asks, on the paper's own
+# two guides to whether such a closure is adequate and give no numerical example. This page asks, on the paper's own
 # batch case with nuclei of one size, **how large is the miss of the closure on the first moment, and which of the two adequacy guides tracks it?**
 # That case has an exact solution (characteristics), so the miss can be measured. The answer, with the numbers of this run, is in "What the numbers say".
 
@@ -131,11 +131,11 @@ def say(text, **v):
 # * **Case L**, $\phi = \beta_0 + \beta_1 r$ (Eqs 2.16, 3.5): $\langle r^{n-1}\phi\rangle = \beta_0\mu_{n-1} + \beta_1\mu_n$, so the moment equations close at every $n$ (Eqs 2.17, 3.6, 3.8).
 # * **Case D**, $\phi = \beta/r$ (Eq 3.9, "as suggested by certain forms of diffusional growth analysis"): $\langle r^{n-1}\phi\rangle = \beta\mu_{n-2}$ (Eq 3.10), so the equation for $\mu_1$ needs $\mu_{-1}$ and does not close. The paper closes it with the leading term of a Laguerre series (Eq 3.12):
 #
-# $$\mu_{-1} = \frac{\mu_0^2\mu_1}{2\mu_1^2 - \mu_0\mu_2}\quad(3.12),\qquad \text{checked by}\quad \mu_3 = \frac{\mu_2}{\mu_0\mu_1}(2\mu_0\mu_2 - \mu_1^2)\quad(3.14)\ \text{against}\ \frac{d\mu_3}{dt} = 3 g\beta\mu_1 + b r_0^3\quad(3.15).$$
+# $$\mu_{-1} = \frac{\mu_0^2\mu_1}{2\mu_1^2 - \mu_0\mu_2}\quad(3.12),\qquad \text{checked by}\quad \mu_3 = \frac{\mu_2}{\mu_0\mu_1}(2\mu_0\mu_2 - \mu_1^2)\quad(3.14)\ \text{against}\ \frac{d\mu_3}{dt} = 3 g\beta\mu_1 + b r_0^3\quad(3.15\text{ in batch form}).$$
 #
 # The Laguerre series of the Appendix is $f(r) = \frac{\lambda}{a}\,p^{(\lambda)}\!\left(\frac{\lambda r}{a}\right)\sum_n k_n L_n^{(\lambda)}\!\left(\frac{\lambda r}{a}\right)$ (A.5) with the Gamma weight $p^{(\lambda)}(z) = z^{\lambda-1}e^{-z}/(\lambda-1)!$ (A.1),
-# $a = \mu_1/\mu_0$ and $\lambda = a^2/(\mu_2/\mu_0 - a^2)$ (A.9), which make $k_1 = k_2 = 0$; the coefficients are $k_n = \sum_j (-1)^j\frac{(\lambda-1)!}{j!(n+\lambda-1-j)!}\frac{(\lambda/a)^{n-j}}{(n-j)!}\mu_{n-j}$ (A.7), and
-# truncating at $n = l$ gives every moment in terms of $\mu_0 \ldots \mu_l$ (A.12, A.13). The factorials of the non-integer $\lambda$ are read as Gamma functions. Leading term: $l = 2$ (Eq 3.12). Next level: $l = 3$, which
+# $a = \mu_1/\mu_0$ and $\lambda = a^2/(\mu_2/\mu_0 - a^2)$ (A.9) make $k_1 = k_2 = 0$; the coefficients are $k_n = \sum_j (-1)^j\frac{(\lambda-1)!}{j!(n+\lambda-1-j)!}\frac{(\lambda/a)^{n-j}}{(n-j)!}\mu_{n-j}$ (A.7), and
+# truncating at $n = l$ gives the nonnegative integer moments of the truncated density in terms of $\mu_0 \ldots \mu_l$ (A.12 and corrected A.13). The factorials of the non-integer $\lambda$ are read as Gamma functions. Leading term: $l = 2$ (Eq 3.12). Next level: $l = 3$, which
 # needs $\mu_{-1}$ from the four moments $\mu_0 \ldots \mu_3$ (p. 564); the Appendix prints only the general A.7 and A.13, so the page derives that closure from A.13 at $n = -1$
 # (the derivation holds for any $n > -\lambda$, while A.6 lists $n \ge 0$ only): $\mu_{-1} = \frac{\lambda}{a(\lambda-1)}(\mu_0 - 6k_3)$ with $k_3$ from A.7. Its sums are cross-checked against the general A.13 (Validation, V1).
 #
@@ -148,7 +148,7 @@ def say(text, **v):
 # **Dimensionless groups** (the page's, from the printed equations). Case D: $\rho = r/r_0$, $\tau = g\beta t/r_0^2$, $m_n = \mu_n\, g\beta/(b\,r_0^{n+2})$, $f^* = f g\beta/(b r_0)$; the moment equations are $dm_n/d\tau = n\,m_{n-2} + 1$.
 # Case L: $\kappa = \beta_1 r_0/\beta_0$, $\tau = g\beta_0 t/r_0$, $m_n = \mu_n\, g\beta_0/(b\,r_0^{n+1})$; $dm_n/d\tau = n(m_{n-1} + \kappa m_n) + 1$.
 # **Exact solutions** (derived on this page by characteristics; the paper prints none): case D, $f^* = \rho$ on $1 \le \rho \le R = \sqrt{1 + 2\tau}$, so $m_n = (R^{n+2} - 1)/(n+2)$ for $n \ne -2$ ($m_{-1} = R - 1$, $m_0 = \tau$, $m_2 = \tau + \tau^2$);
-# case L, $f^* = 1/(1 + \kappa\rho)$ on $1 \le \rho \le R_L = (1 + 1/\kappa)e^{\kappa\tau} - 1/\kappa$.
+# case L, $f^* = f g\beta_0/b = 1/(1 + \kappa\rho)$ on $1 \le \rho \le R_L = (1 + 1/\kappa)e^{\kappa\tau} - 1/\kappa$.
 #
 # | symbol | meaning | in the code |
 # |---|---|---|
@@ -172,17 +172,17 @@ def say(text, **v):
 # | CHOSEN judged moment | $m_1$ | $\mu_1$ drives the solute balance (Eqs 3.3, 3.11: $3 g\beta\mu_1$) |
 # | CHOSEN time grid of the guides | $\tau = 10^{k/2}$, $k = 0 \ldots 16$ | 17 points over eight decades |
 # | CHOSEN start of the closed systems | $\tau_0 = 10^{-6}$ on the exact moments | the closure is 0/0 at $\tau = 0$ |
-# | CHOSEN finite volumes | uniform cells on $[1, 8]$ (D) and $[1, 12]$ (L), $h = 1/64/2^k$ | the domain ends hold no particles (Validation, V4) |
+# | CHOSEN finite volumes | uniform cells on $[1, 8]$ (D) and $[1, 12]$ (L), $h = 1/64/2^k$ | at the test times, negligible fractions of the checked moments lie beyond the outer ends in the extended-domain runs (Validation, V4) |
 # | CHOSEN band of the stability guide | $0.5 \le \text{stab}/|e_1(2)| \le 2$ | "within a factor of 2", fixed before the run |
 # | CHOSEN order windows | $[0.9, 1.1]$ per quantity and case | first order, fixed before the run |
 # | CHOSEN time ladder | $h = 1/256$, $\text{round}(16\tau) \cdot 2^k$ steps | a space grid fine enough that the time error is what the ladder measures; a step of about 1/16 at the coarsest level, halved per level (V3) |
 # | CHOSEN test densities | Gamma $(\mu_0, a, \lambda)$ = (1.3, 2.2, 3.7) and Gamma + $k_3 L_3$ = (1, 2, 6.5, 0.05) | a $\lambda$ well above 1 where the closures are valid and a small level-3 term, so that the closure formulas are tested at values no limit or special case simplifies (V1) |
-# | CHOSEN second ODE routes | Radau in $\tau$ from $\tau_0$ = 1e-4 at rtol 1e-12, and DOP853 in $\ln\tau$ at rtol 1e-10 | a different method and start, and a looser tolerance; Radau at rtol 1e-10 is not used because it tripped the guard of Eq 3.12 in the right-hand side, so the looser tolerance is taken with DOP853 (V5) |
+# | CHOSEN second ODE routes | Radau in $\tau$ from $\tau_0$ = 1e-4 at rtol 1e-12, and DOP853 in $\ln\tau$ at rtol 1e-10 | a different method and start, and a looser tolerance: V5 uses Radau as the second method with a later start, and DOP853 for the looser-tolerance run |
 # | CHOSEN limit ladder | $\tau$ = 1e6, 1e7, 1e8 | three levels for an order in $1/R$, far enough out that the extrapolation error is below the bound (V6) |
 # | CHOSEN threshold of "overstates" | $\text{chk}_2/|e_1(2)| > 2$ | the same factor of 2 as the band of the stability guide |
-# | CHOSEN crossover bracket | $\tau \in [100, 1000]$ | holds exactly one root of $|\text{chk}_3| = |\text{chk}_2|$; `find_roots` raises otherwise |
+# | CHOSEN crossover bracket | $\tau \in [100, 1000]$ | search interval for the crossover of $|\text{chk}_3|$ and $|\text{chk}_2|$ |
 #
-# The two guides are defined once (page choices, the paper gives no number): the error of the closure on the first moment is $e_1(l) = m_1(l)/m_1^{\text{exact}} - 1$; the consistency guide is
+# The page defines numerical versions of the two guides and chooses the tolerances. The error of the closure on the first moment is $e_1(l) = m_1(l)/m_1^{\text{exact}} - 1$; the consistency guide is
 # $\text{chk}_2 = (\text{Eq 3.14 on the closed moments})/m_3 - 1$ and, one level up, $\text{chk}_3 = (\mu_4\ \text{from A.13 at}\ n = 4,\ l = 3)/m_4 - 1$ with $m_4$ from its own moment equation; the stability guide is
 # $\text{stab} = m_1(3)/m_1(2) - 1$, the change of the earlier moment $m_1$ when the next term is added.
 
@@ -204,7 +204,7 @@ say("Parameters: $\\kappa$ = <<k:g>>, test times $\\tau$ = <<tD:g>> (case D) and
 # %% [markdown]
 # ## The data
 #
-# **There are no data.** The paper prints no measurement and no number, so there is nothing to digitise and no `data/*.csv` of printed values. The only dataset is `check_values.csv` with its sidecar: the independent check
+# **There are no data.** The paper presents no measurements or numerical examples, so there is nothing to digitise and no `data/*.csv` of printed values. The only dataset is `check_values.csv` with its sidecar: the independent check
 # values computed from the paper's equations by a second route written before the page (characteristics and quadrature for the exact solution, the matrix exponential of the semi-discrete operator for the finite volumes,
 # DOP853 in $\ln\tau$ against Radau for the closed systems, `find_roots` for the limits and the crossover). The page's own functions must reproduce every row before the first claim is registered; a row they miss stops the page.
 
@@ -501,7 +501,7 @@ d_ = F_V2["_detail"]
 say("**R1** (case D) and **R2** (case L), finite volumes exact in time. Observed orders of $m_{-1}$, $m_1$, $m_3$ on the ladder $h$ = 1/<<h0:d>> to 1/<<h1:d>> (successive differences), window [<<w0:g>>, <<w1:g>>] per quantity and case: "
     "D: <<dm1:s>>; <<d1:s>>; <<d3:s>>. L: <<lm1:s>>; <<l1:s>>; <<l3:s>>. Of the <<nt:d>> orders, <<no:d>> lie outside the window (the closest approach to a window edge is <<mg:.3f>>). "
     "The Richardson values equal the exact moments to a relative <<rg:.1e>> at most (bound 1e-5, at most <<ro:.2f>> of their own error estimates, bound 3). "
-    "The first moment of case D at the coarsest level misses the exact one by a relative <<h64:.2e>>. The round-off companion $|m_0 - \\tau|/\\tau$, an exact invariant of the scheme, is at most <<m0:.1e>> (here); the finest successive differences are at least <<rr:.1e>> times larger. "
+    "The first moment of case D at the coarsest level misses the exact one by a relative <<h64:.2e>>. The relative deviation $|m_0 - \\tau|/\\tau$ from the zero-outflow identity is at most <<m0:.1e>> here (bound for the round-off companion); the relative differences between the finest two grids are at least <<rr:.1e>> times larger. "
     "**R2**: the moment equations 3.8 (matrix exponential and DOP853) differ from the quadrature moments $m_0 \\ldots m_3$ by at most <<r2:.1e>> relative (bound 1e-9).",
     h0=NPU0, h1=NPU0 * 2 ** (LEVELS - 1), w0=WIN[0], w1=WIN[1],
     dm1=", ".join(f"{o:.3f}" for o in d_[("D", -1)]["orders"]), d1=", ".join(f"{o:.3f}" for o in d_[("D", 1)]["orders"]), d3=", ".join(f"{o:.3f}" for o in d_[("D", 3)]["orders"]),
@@ -510,7 +510,7 @@ say("**R1** (case D) and **R2** (case L), finite volumes exact in time. Observed
     ro=F_V2["v2_richardson_over_estimate"], h64=F_V2["v7_fv_miss_h64"], m0=F_V2["v2_m0_invariant"], rr=F_V2["v2_resolution_over_roundoff"], r2=F_R2["r2_ode_gap"])
 
 # %% [markdown]
-# **A1 (R2).** The paper's introduction (p. 556) says "If the internal coordinates do appear in the equations of motion, the reduction is no longer exact." Case L has a growth rate $\phi = \beta_0 + \beta_1 r$ that contains the size, and its moment equations close exactly at every $n$, as Eq 2.17 (p. 560, "may be consistently closed off at any convenient value of n") says. The introduction's sentence is therefore narrower than the paper's own equation: it holds for growth laws outside the linear form.
+# **A1 (R2).** The paper's introduction (p. 556) says "If the internal coordinates do appear in the equations of motion, the reduction is no longer exact." Case L has a growth rate $\phi = \beta_0 + \beta_1 r$ that contains the size, and its moment equations close exactly at every $n$, as Eq 2.17 (p. 560, "may be consistently closed off at any convenient value of n") says. The exact moment closure for case L is an exception to the introduction's statement.
 
 # %%
 t_ = time.time()
@@ -523,7 +523,7 @@ e2, e3 = F_R3["_e"]
 # ### R3: the closures
 #
 # Case D on the grid $\tau = 10^{k/2}$ and at the test time: the closed systems of Eq 3.12 ($l = 2$) and of the next level ($l = 3$, the derived closure above) integrated in $\ln\tau$ from $\tau_0$ on the exact moments, the error of the first moment $e_1(l)$, and the limits $\tau \to \infty$ in closed form
-# (the self-similar solution, $R = 1$: $m_1 = cR^3$ with $3c(2c^2 - 1/8) = c/4$ for $l = 2$). The static closures (the closure formulas on the exact moments) are shown against the dynamic ones.
+# (from the self-similar form with the front at $\rho/R = 1$; for $l = 2$, $m_1 \sim cR^3$ with $3c(2c^2 - 1/8) = c/4$). The static closures (the closure formulas on the exact moments) are shown against the dynamic ones.
 
 # %%
 fig, axs = plt.subplots(1, 3, figsize=(13, 3.8))
@@ -550,9 +550,9 @@ axs[2].set_ylim(0.8, 1.02); axs[2].set_title("ratio to the exact value, $\\tau \
 fig.tight_layout(); plt.show()
 
 say("**R3.** At the test time the first moment misses the exact one by <<e2:.3e>> with the leading term (Eq 3.12) and by <<e3:.3e>> with the next term (the gaps to the check values are <<g2:.1e>> and <<g3:.1e>>, bound 1e-7). "
-    "The closure's own $\\mu_{-1}$ misses by <<em:.3f>> there. $\\lambda$ of A.9 on the closed moments is <<lam:.3f>> at the test time and at least <<lmin:.4f>> on the grid, so the guard of Eq 3.12 ($\\mu_2 < 2\\mu_1^2/\\mu_0$, so that $\\lambda > 1$) holds on the grid and along the whole integration (the integrator would raise otherwise). "
-    "The misses grow with $\\tau$ and stay below their limits $1 - \\sqrt{15}/4$ = <<l2:.5f>> and <<l3:.5f>> at <<c2:d>> and <<c3:d>> of <<n:d>> grid points; "
-    "the next term beats the leading term at <<cb:d>> of <<n:d>> points. Static against dynamic, in the limit: Eq 3.12 on the exact moments misses $\\mu_{-1}$ by the factor <<st:.4f>>, while in the closed system the first moment, "
+    "The leading closure's $\\mu_{-1}$ has a relative error of <<em:.3f>> there. $\\lambda$ of A.9 on the leading-level closed moments is <<lam:.3f>> at the test time and at least <<lmin:.4f>> on the grid, so the guard of Eq 3.12 ($\\mu_2 < 2\\mu_1^2/\\mu_0$, so that $\\lambda > 1$) holds at those outputs. The guard also checks the states at which the right-hand side is evaluated. "
+    "On the grid the misses grow with $\\tau$ and stay below their respective limits $1 - \\sqrt{15}/4$ = <<l2:.5f>> and <<l3:.5f>> at <<c2:d>> and <<c3:d>> of <<n:d>> points; "
+    "the next term beats the leading term at <<cb:d>> of <<n:d>> points. Static against dynamic, in the limit: Eq 3.12 on the exact moments gives <<st:.4f>> times the exact $\\mu_{-1}$, while in the closed system the first moment, "
     "which feeds on the closure, reaches <<dy:.4f>> of its exact value. "
     "**M2.** Eq A.13 as printed returns $\\mu_0$ with a relative error of <<m2:.4f>> on a Gamma + $k_3 L_3$ density (the corrected form: <<m2c:.1e>>); on the exact moments at the test time the corrected level-3 closure misses $\\mu_{-1}$ by <<s1:.4f>> and $\\mu_4$ by <<s4:.4f>>.",
     e2=F_R3["r3_e1_l2_tau12"], e3=F_R3["r3_e1_l3_tau12"], g2=F_R3["r3_e1_l2_gap"], g3=F_R3["r3_e1_l3_gap"], em=F_R3["r3_em1_l2_tau12"], lam=F_R3["r3_lambda_l2_tau12"],
@@ -564,7 +564,7 @@ say("**R3.** At the test time the first moment misses the exact one by <<e2:.3e>
 # ### R4: the two adequacy guides
 #
 # The paper's two guides, as defined above, on the grid and in the limit: $\text{chk}_2$ (Eq 3.14 against Eq 3.15 at the leading level), $\text{chk}_3$ (the same one level up), and $\text{stab}$ (the change of the earlier moment $m_1$ when the next term is added).
-# Each is compared with the actual leading-term miss $|e_1(2)|$ through the ratios $\text{stab}/|e_1(2)|$ and $\text{chk}_2/|e_1(2)|$. The point where $|\text{chk}_3| = |\text{chk}_2|$ is a root in $\ln\tau$ located by `find_roots`.
+# The stability guide and the leading-level consistency check are compared with the actual leading-term miss $|e_1(2)|$ through the ratios $\text{stab}/|e_1(2)|$ and $\text{chk}_2/|e_1(2)|$. The point where $|\text{chk}_3| = |\text{chk}_2|$ is a root in $\ln\tau$ located by `find_roots`.
 
 # %%
 g_ = F_R4["_g"]
@@ -582,8 +582,8 @@ fig.tight_layout(); plt.show()
 lim2, lim3 = F_R4["_lim"]
 say("**R4.** The stability guide $\\text{stab}/|e_1(2)|$ lies in the band [<<b0:g>>, <<b1:g>>] at <<sb:d>> of <<n:d>> grid points; its minimum is <<smin:.4f>> (distance to the band edge <<smg:.3f>>) and its limit is <<slim:.5f>>. "
     "The consistency guide $\\text{chk}_2/|e_1(2)|$ exceeds <<cm:g>> at <<cc:d>> of <<n:d>> points; its minimum is <<cmin:.3f>> and its limit is <<clim:.4f>>. "
-    "$|\\text{chk}_3|$ crosses $|\\text{chk}_2|$ at $\\tau$ = <<tc:.3f>> (the single root on [100, 1000]; gap to the check value <<tg:.1e>>): at <<ba:d>> of <<bt:d>> grid points beyond it the higher-level check is the larger, "
-    "at <<be:d>> of <<bn:d>> points below it the smaller. Beyond the crossover the consistency check rates the closure with the next term as the worse one.",
+    "The root search locates a crossover of $|\\text{chk}_3|$ and $|\\text{chk}_2|$ at $\\tau$ = <<tc:.3f>> in [100, 1000] (gap to the check value <<tg:.1e>>). At <<ba:d>> of <<bt:d>> grid points beyond it the higher-level check is the larger, "
+    "at <<be:d>> of <<bn:d>> points below it the smaller. At the grid points beyond the crossover the consistency check rates the closure with the next term as the worse one.",
     b0=BAND[0], b1=BAND[1], sb=F_R4["r4_stab_in_band"], n=len(TAUS), smin=F_R4["r4_stab_ratio_min"], smg=F_R4["r4_stab_in_band__margin"], slim=F_R4["r4_stab_ratio_limit"],
     cm=CHK_MIN, cc=F_R4["r4_chk2_over_count"], cmin=F_R4["r4_chk2_ratio_min"], clim=F_R4["r4_chk2_ratio_limit"], tc=F_R4["r4_tau_cross"], tg=F_R4["r4_tau_cross_gap"],
     ba=F_R4["r4_worse_beyond"], bt=F_R4["r4_beyond_points"], be=F_R4["r4_better_below"], bn=len(TAUS) - F_R4["r4_beyond_points"])
@@ -592,7 +592,7 @@ say("**R4.** The stability guide $\\text{stab}/|e_1(2)|$ lies in the band [<<b0:
 # ## Validation
 #
 # **V1** the closure formulas are exact by construction: Eqs 3.12, 3.14 and A.9 on a Gamma density (they must return its moments and shape), A.7, the corrected A.13 (at $n = -1, 0, 4$) and the derived level-3 closure on a Gamma + $k_3 L_3$ density whose moments are quadratures.
-# **V2** the space ladder of both cases (Results R1, R2). **V3** the time ladder at fixed $h$: backward Euler, one `newton` solve per step. **V4** the domain truncation: the share of every moment carried beyond the page's outer end in a run to four units further.
+# **V2** the space ladder of both cases (Results R1, R2). **V3** the time ladder at fixed $h$: backward Euler, one `newton` solve per step. **V4** the domain truncation: the share of $m_{-1}$, $m_1$ and $m_3$ carried beyond the page's outer end in a run extended by four units.
 # **V5** the closed systems by a second route: DOP853 in $\ln\tau$ against Radau in $\tau$ from $\tau_0$ = 1e-4 and against DOP853 at a looser tolerance. **V6** the limits: the closed systems at very large $\tau$, extrapolated in $1/R$, against the closed forms.
 # **V7** the closure miss against the finite volumes: $e_1(2)$ at the test time with the Richardson finite-volume $m_1$ in place of the exact one.
 
@@ -604,8 +604,8 @@ d3 = F_V3["_detail"]
 say("**V1**: the closure formulas agree with their check values to a relative <<v1:.1e>> at most (bound 1e-9), corrected A.13 included. "
     "**V3**: backward Euler at $h$ = 1/<<h:d>>: observed orders D <<o1:s>> ($m_1$), L <<o2:s>> ($m_3$), <<no:d>> of <<nt:d>> orders outside the window [<<w0:g>>, <<w1:g>>] (closest approach <<mg:.3f>>); "
     "the extrapolated $\\Delta\\tau \\to 0$ values equal the exact-in-time runs at the same $h$ within <<ov:.2f>> of their error estimates (bound 3); every Newton solve converged, with at most <<nit:d>> iterations per step. "
-    "**V4**: the share of any moment beyond the outer end is at most <<tail:.1e>> at the first four levels of both cases (bound 1e-12). "
-    "**V5**: the closed systems by Radau (started at $\\tau_0$ = <<t02:.0e>>) and by DOP853 at rtol <<rt2:.0e>> differ from the DOP853 reference by at most <<v5:.1e>> (bound 1e-7). "
+    "**V4**: at most <<tail:.1e>> of each of $m_{-1}$, $m_1$ and $m_3$ lies beyond the outer end at the test times on the first four levels of both cases (bound 1e-12). "
+    "**V5** compares the grid values of the misses and adequacy guides: Radau (started at $\\tau_0$ = <<t02:.0e>>) and DOP853 at rtol <<rt2:.0e>> differ from the DOP853 reference in those quantities by at most <<v5:.1e>> (bound 1e-7). "
     "**V6**: extrapolated in $1/R$ from $\\tau$ = 1e6, 1e7, 1e8 (orders <<vo1:.4f>> to <<vo2:.4f>>, <<vn:d>> of <<vt:d>> outside the window), the five limits differ from their closed forms by at most <<v6:.1e>> (bound 1e-6). "
     "**V7**: $e_1(2)$ at the test time computed with the Richardson finite-volume $m_1$ differs from the exact-route value by <<v7:.1e>> (bound 1e-6).",
     v1=F_V1["v1_closure_gap"], h=4 * NPU0, o1=", ".join(f"{o:.3f}" for o in d3[("D", 1)]["orders"]), o2=", ".join(f"{o:.3f}" for o in d3[("L", 3)]["orders"]),
@@ -691,7 +691,7 @@ print(f"{register(M0)} claims registered; page computations so far (here {time.t
 # ### Break table
 #
 # Each claim above is registered with the check that decides it. The table injects one defect per row through a call argument of the same function the claim uses (never by editing a result) and records the value every claim it
-# moves takes with the defect. A row that leaves no finite value for a claim catches nothing, so a study that raises is listed apart. Rows that run a ladder run its first four levels: the claims count the orders outside the window, so a shorter ladder cannot hide a miss. Four levels alone leave the Richardson gap above its bound, so it is recorded only from the full ladder.
+# moves takes with the defect. A row that leaves no finite value for a claim catches nothing, so a study that raises is listed apart. Some space and time break rows run the first four levels, so their order-miss counts cover the triples available on those levels. The Richardson gap is recorded only from the full space ladder.
 # The claims marked structural are the page's own counts and the check-value gap, which is asserted before the claims.
 
 # %%
@@ -757,20 +757,23 @@ for k_ in sorted(k_ for k_ in claims.metrics if claims.metrics[k_].get("structur
 # ## What the numbers say
 
 # %%
-say("**On the paper's own diffusion-controlled growth case the truncated Laguerre closure misses the first moment by at most 1 - $\\sqrt{15}/4$ = <<l2:.2%>> with the leading term and <<l3:.2%>> with the next term, "
-    "and of the paper's two adequacy guides its informal one is the better: the stability of the earlier moments estimates the leading-term miss within a factor of 2 at every time, "
-    "while the formal consistency check (3.14) overstates it at least <<cm:.1f>>-fold and, beyond $\\tau$ = <<tc:.1f>>, rates the better closure as the worse.** "
+say("**For the empty-start batch case with the paper's diffusion-controlled growth law, the first-moment misses have limits ($\\tau \\to \\infty$) of 1 - $\\sqrt{15}/4$ = <<l2:.2%>> for the leading term and <<l3:.2%>> for the next term, "
+    "and on the grid both misses stay below them (at <<g2:d>> and <<g3:d>> of <<n:d>> grid times). "
+    "The stability of the earlier moments estimates the leading-term miss within a factor of 2 at <<sb:d>> of <<n:d>> grid times, "
+    "while the formal consistency check (Eq 3.14) overstates it at least <<cm:.1f>>-fold at <<cc:d>> of <<n:d>> grid times. "
+    "Beyond $\\tau$ = <<tc:.1f>> the formal check rates the better closure as the worse at <<wb:d>> of <<bp:d>> grid times.** "
     "Within a factor of 2 means $0.5 \\le \\text{stab}/|e_1(2)| \\le 2$, which holds at <<sb:d>> of <<n:d>> grid points (the smallest ratio is <<smin:.3f>>, so the band's margin is <<smg:.3f>>) and in the limit (<<slim:.4f>>); "
     "overstates means $\\text{chk}_2/|e_1(2)| > 2$, which holds at <<cc:d>> of <<n:d>> points (smallest <<cmin:.3f>>, limit <<clim:.4f>>). The next term beats the leading term at <<cb:d>> of <<n:d>> points. "
-    "The integration uncertainty of the guides (V5, at most <<v5:.1e>>) moves the ratios by at most <<ru:.0e>>, against a band margin of <<smg:.3f>>. "
-    "The finite volumes reproduce the exact solution at first order and the closure miss at the test time to <<v7:.1e>> absolute.",
+    "In V5 the largest second-route gap across the guide quantities is <<v5:.1e>>; dividing it by the smallest reference $|e_1(2)|$ gives <<ru:.0e>>, compared with the band margin of <<smg:.3f>>. "
+    "The tested finite-volume moments converge at observed first order under space refinement; at the test time, using the Richardson finite-volume $m_1$ changes the closure miss by <<v7:.1e>> absolute.",
     l2=F_R3["r3_e1_l2_limit_abs"], l3=F_R3["r3_e1_l3_limit_abs"], cm=F_R4["r4_chk2_ratio_min"], tc=F_R4["r4_tau_cross"], sb=F_R4["r4_stab_in_band"], n=len(TAUS),
     smin=F_R4["r4_stab_ratio_min"], smg=F_R4["r4_stab_in_band__margin"], slim=F_R4["r4_stab_ratio_limit"], cc=F_R4["r4_chk2_over_count"], cmin=F_R4["r4_chk2_ratio_min"],
     clim=F_R4["r4_chk2_ratio_limit"], cb=F_R3["r3_count_l3_better"], v7=F_V2["v7_e1_gap"],
+    g2=F_R3["r3_e1_l2_grid_below_limit"], g3=F_R3["r3_e1_l3_grid_below_limit"], wb=F_R4["r4_worse_beyond"], bp=F_R4["r4_beyond_points"],
     v5=F_V5["v5_gap_second_route"], ru=F_V5["v5_ratio_uncertainty"])
 
 # %% [markdown]
-# **What the page does not claim.** That the closure is inadequate in general: it tests one growth law, one nucleation law and a constant environment. That the paper's statement that "a very small number of terms of the Laguerre series will generally be found adequate" is refuted: the paper does not define "adequate"; the page gives the numbers. That the paper computed this case (it prints no example). That the consistency check is useless: it flags the miss, too strongly. That the paper is the origin of the population balance. Anything from Ramkrishna (2000). Any experimental agreement (there are no data). That the page's ladders say anything about other growth laws.
+# **What the page does not claim.** That the closure is inadequate in general: it tests one growth law, one nucleation law and a constant environment. That the paper's statement that "a very small number of terms of the Laguerre series will generally be found adequate" is refuted: the page quantifies this case, and the paper gives no numerical tolerance for adequacy. That the paper computed this case (it prints no example). That the consistency check is useless: it flags the miss, too strongly. That the paper is the origin of the population balance. Anything from Ramkrishna (2000). Any experimental agreement (there are no data). That the page's ladders say anything about other growth laws.
 
 # %% [markdown]
 # ## What pymrm adds

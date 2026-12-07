@@ -23,7 +23,7 @@
     },
     "v2_order_min": {
       "kind": "bound",
-      "value": 0.9994798913840552,
+      "value": 0.9994798911353512,
       "min": 0.9,
       "max": 1.1,
       "basis": "theory",
@@ -39,21 +39,21 @@
     },
     "v2_richardson_over_estimate": {
       "kind": "bound",
-      "value": 0.0056883312343349954,
+      "value": 0.005689428185485925,
       "max": 3.0,
       "basis": "chosen",
       "note": "within three Richardson error estimates"
     },
     "v2_m0_invariant": {
       "kind": "bound",
-      "value": 5.31574784190525e-13,
+      "value": 4.474797527524594e-13,
       "max": 1e-11,
       "basis": "identity",
       "note": "the total number is an invariant of the scheme up to round-off"
     },
     "v2_resolution_over_roundoff": {
       "kind": "bound",
-      "value": 2975831.741325195,
+      "value": 9662033.331624033,
       "min": 1000.0,
       "basis": "theory",
       "note": "the finest successive difference at least 1000 times the round-off companion"
@@ -65,14 +65,14 @@
     },
     "v7_e1_gap": {
       "kind": "bound",
-      "value": 8.86034667857416e-09,
+      "value": 8.862048095359398e-09,
       "max": 1e-06,
       "basis": "chosen",
       "note": "the finite-volume route within 1e-6 absolute of the exact route"
     },
     "v2_richardson_gap": {
       "kind": "bound",
-      "value": 2.465529074802291e-06,
+      "value": 2.4655256259895564e-06,
       "max": 1e-05,
       "basis": "chosen",
       "note": "the Richardson value within 1e-5 of the exact moment (planning run: 4e-12 to 2.5e-6)"
@@ -91,7 +91,7 @@
     },
     "v3_time_gap_over_estimate": {
       "kind": "bound",
-      "value": 0.08381748318996651,
+      "value": 0.08381748318900943,
       "max": 3.0,
       "basis": "chosen",
       "note": "within three Richardson error estimates"
@@ -104,7 +104,7 @@
     },
     "v4_tail_fraction_max": {
       "kind": "bound",
-      "value": 1.6882327318434242e-32,
+      "value": 1.6882327318433204e-32,
       "max": 1e-12,
       "basis": "chosen",
       "note": "at most 1e-12 of any moment beyond the outer end"
