@@ -1,0 +1,40 @@
+dataset_id: levenspiel-1999-ex3-2-differential
+title: "Levenspiel (1999) Example 3.2: tangent slopes of the Example 3.1 curve and their logarithms"
+status: complete
+
+source:
+  authors: ["Levenspiel, O."]
+  year: 1999
+  title: "Chemical Reaction Engineering"
+  container: "John Wiley & Sons, New York (3rd ed.), ISBN 0-471-25424-X"
+  doi: ""
+  access: >
+    Personal copy of the book (scan) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Example 3.2, table on book p. 66 (columns 1-5)"
+  resolution: "PDF page 82 at 150 dpi, table re-read from a 300 dpi crop"
+  operator: "Claude Opus 5.5 (assisted, planning stage)"
+  date: 2026-12-06
+  estimated_error: "printed precision; column 3 expressions in rows t = 120 s and t = 180 s do not evaluate to the printed slopes (see c15_EQUATIONS.md M2, M3); kept as printed"
+
+conditions: >
+  Slopes read by the book from tangents to a smooth curve drawn by eye through the Example 3.1 data
+  (Fig. E3.2a).
+
+columns:
+  - {name: t_s, unit: "s", description: "time"}
+  - {name: C_A_mol_per_L, unit: "mol/L", description: "concentration"}
+  - {name: slope_expression_printed, unit: "-", description: "the printed tangent expression, a string"}
+  - {name: slope_printed, unit: "mol/(L s)", description: "dC_A/dt as printed"}
+  - {name: log10_rate_printed, unit: "-", description: "log10(-dC_A/dt) as printed"}
+  - {name: log10_CA_printed, unit: "-", description: "log10 C_A as printed"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

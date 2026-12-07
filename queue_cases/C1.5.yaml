@@ -20,7 +20,7 @@ paper:
     Wiley 1999, ISBN 0-471-25424-X). PDF page = book page + 16.
 blocker: null
 notes: null
-updated: '2026-08-06'
+updated: '2026-12-06'
 canonical_class: 'FLIPPED UNDER THE TEXTBOOK-CANONICAL CLASS approved by the maintainer 2026-08-02
   (docs/standing-decisions.yaml records the decision; AGENTS.md "Published work only" records the
   standard that still applies). The class had been INERT since approval because no qualifying monograph
@@ -35,6 +35,17 @@ e1_1_test: 'PASSED. Chapter 2 "Kinetics of Homogeneous Reactions" splits exactly
   add the mechanism and theory limits.'
 catalogue_note: C1.5's catalog_reference was "-" (empty) - no citation at all - so this fills a case
   that was previously unbuildable under AGENTS.md regardless of difficulty.
-other_sources_on_disk: 'Rawlings & Ekerdt 2nd edn also passes: their Ch. 5 eqs. 5.32/5.33 give the
+other_sources_on_disk: 'Rawlings & Ekerdt 2nd edn also passes: their Ch. 5 eq. 5.37 (p. 204; 5.32/5.33 are the TST equations in the 5th printing) gives the
   Arrhenius form with the weak prefactor dependence k0 = A T^B, -2 <= B <= 1, and the stated validity
   condition Ea >> B kB T - itself a testable claim, and their text layer is clean.'
+e1_1_target_pinned: 'PINNED BY THE COORDINATOR 2026-12-06, BEFORE DISPATCH; REFINED BY THE PLANNER FROM THE PAGE
+  IMAGES. THE E1.1 TARGET IS LEVENSPIEL, CHEMICAL REACTION ENGINEERING, 3RD ED. (WILEY 1999), CHAPTER 2 SECTIONS 2.1
+  (p. 14, Eqs 2, 4-6) AND 2.2 (p. 27, Eqs 33-36, Fig. 2.2, Table 2.1, findings 1-4, Example 2.3, pp. 27-29), WITH
+  CHAPTER 3 AS THE HOME OF THE FIT: Eqs 28-29 (p. 46), Eq 33b (p. 49), Examples 3.1-3.2 (pp. 60-66: the only printed
+  data set the book itself fits, seven batch points, no source given) and Section 3.3 with Example 3.4 (pp. 72-74).
+  PDF page = book page + 16. Problems 2.11 and 2.13 (p. 35) are used as printed problem tables, never as kinetics
+  data. RAWLINGS AND EKERDT, 2ND ED., 5TH PRINTING 2025, IS A CROSS-CHECK ONLY: Eq 5.37 with k0 = A T^B,
+  -2 <= B <= 1 (p. 204; the case yaml said 5.32/5.33, which are TST in this printing) for the modified-Arrhenius
+  statement, and Example 9.1 with Eq 9.13 and Section 9.2.6 (pp. 514-533, synthetic data) for estimation practice;
+  PDF page = book page + 34. The page does not adjudicate between the two books; a disagreement on a number is a
+  finding to report. Froment, De Wilde and Bischoff Ch. 1 is not used.'

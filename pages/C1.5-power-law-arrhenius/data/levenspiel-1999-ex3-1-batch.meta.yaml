@@ -1,0 +1,40 @@
+dataset_id: levenspiel-1999-ex3-1-batch
+title: "Levenspiel (1999) Example 3.1: batch concentration of A against time ('Reported data')"
+status: complete
+
+source:
+  authors: ["Levenspiel, O."]
+  year: 1999
+  title: "Chemical Reaction Engineering"
+  container: "John Wiley & Sons, New York (3rd ed.), ISBN 0-471-25424-X"
+  doi: ""
+  access: >
+    Personal copy of the book (scan) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Example 3.1, table on book p. 61 (columns 1-4)"
+  resolution: "PDF page 77 (book page + 16) at 150 dpi; every entry read from the image"
+  operator: "Claude Opus 5.5 (assisted, planning stage)"
+  date: 2026-12-06
+  estimated_error: "none beyond the printed precision: C_A printed to integers (half-unit 0.5 mol/L); entries kept as strings"
+
+conditions: >
+  Constant-volume batch reactor, A decomposing; temperature not stated. The book gives no source or
+  uncertainty for these numbers (it calls them 'Reported data', and 'Reported experimental data, seven
+  points' in Fig. E3.2a, p. 65). The page treats them as a textbook example, not as a measurement.
+  C_A0 = 10 is printed as 'C_A0 = 10' in column 2.
+
+columns:
+  - {name: t_s, unit: "s", description: "time, column 1"}
+  - {name: C_A_mol_per_L, unit: "mol/L", description: "concentration of A, column 2 (printed integers; first row printed 'C_A0 = 10')"}
+  - {name: ln_CA0_over_CA_printed, unit: "-", description: "column 3 as printed (calculated by the book)"}
+  - {name: inv_CA_printed, unit: "L/mol", description: "column 4 as printed (calculated by the book)"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

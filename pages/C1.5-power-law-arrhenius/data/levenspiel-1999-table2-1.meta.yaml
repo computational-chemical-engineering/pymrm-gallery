@@ -1,0 +1,37 @@
+dataset_id: levenspiel-1999-table2-1
+title: "Levenspiel (1999) Table 2.1: temperature rise needed to double the rate of reaction"
+status: complete
+
+source:
+  authors: ["Levenspiel, O."]
+  year: 1999
+  title: "Chemical Reaction Engineering"
+  container: "John Wiley & Sons, New York (3rd ed.), ISBN 0-471-25424-X"
+  doi: ""
+  access: >
+    Personal copy of the book (scan) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 2.1, book p. 28"
+  resolution: "PDF page 44 at 150 dpi"
+  operator: "Claude Opus 5.5 (assisted, planning stage)"
+  date: 2026-12-06
+  estimated_error: "printed precision (integers or one decimal); entries kept as strings; the rule used by the book is not stated"
+
+conditions: >
+  Computed table (no data): average temperatures 0, 400, 1000, 2000 C and activation energies 40, 160,
+  280, 400 kJ/mol. Footnote: 'Shows temperature sensitivity of reactions.'
+
+columns:
+  - {name: avg_temperature_C, unit: "C", description: "average temperature (row)"}
+  - {name: E_kJ_per_mol, unit: "kJ/mol", description: "activation energy (column)"}
+  - {name: dT_double_printed, unit: "C", description: "temperature rise that doubles the rate, as printed"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

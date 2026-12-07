@@ -1,0 +1,36 @@
+dataset_id: levenspiel-1999-problem-2-11-ants
+title: "Levenspiel (1999) Problem 2.11: running speed of ants against temperature"
+status: complete
+
+source:
+  authors: ["Levenspiel, O."]
+  year: 1999
+  title: "Chemical Reaction Engineering"
+  container: "John Wiley & Sons, New York (3rd ed.), ISBN 0-471-25424-X"
+  doi: ""
+  access: >
+    Personal copy of the book (scan) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Problem 2.11 table, book p. 35"
+  resolution: "PDF page 51 at 150 dpi"
+  operator: "Claude Opus 5.5 (assisted, planning stage)"
+  date: 2026-12-06
+  estimated_error: "printed precision: speeds to 5 m/hr, temperatures to 1 C"
+
+conditions: >
+  Textbook problem; the author writes 'Checking his results with Oregon ants, I find'. No method or
+  uncertainty given. Not reaction data.
+
+columns:
+  - {name: running_speed_m_per_hr, unit: "m/hr", description: "running speed"}
+  - {name: temperature_C, unit: "C", description: "temperature"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.
