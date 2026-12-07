@@ -3874,7 +3874,7 @@ models:
       sampled middle-conversion points, with failures concentrated in two regions of
       the map.
     section: C
-    status: planned
+    status: published
     page: pages/C2.3-dyson-simon-ammonia/
     tier: T0
     priority: P1
