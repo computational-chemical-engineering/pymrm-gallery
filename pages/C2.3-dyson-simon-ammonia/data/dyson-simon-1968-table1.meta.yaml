@@ -1,0 +1,50 @@
+dataset_id: dyson-simon-1968-table1
+title: "Dyson and Simon (1968) Table I: constants of the effectiveness-factor polynomial, Equation 39"
+status: complete
+
+source:
+  authors: ["Dyson, D. C.", "Simon, J. M."]
+  year: 1968
+  title: "A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst"
+  container: "Industrial & Engineering Chemistry Fundamentals 7(4), 605-610"
+  doi: "10.1021/i160028a013"
+  access: >
+    Publisher PDF obtained through the TU Eindhoven licence, held outside the repository
+    (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table I, journal p. 610 (PDF page 6; journal page = PDF page + 604)"
+  resolution: "PDF page 6 rendered at 300 dpi (the scan's native 300 ppi CCITT bilevel); every digit read from the image, the exponents of b3 and b5 also at 2x zoom"
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers"
+  date: 2026-12-07
+  estimated_error: >
+    Printed precision: 7 or 8 significant digits; entries kept as printed (read with dtype=str for
+    half-unit work). The b3 and b5 exponents (-4, -5, -5; -8, -8, -8) are confirmed by magnitude: any
+    other exponent makes the temperature cubic of Equation 39 differ from order one by orders of
+    magnitude at 700 K. The text layer of the PDF loses the "10^-4" of b3 (150 atm) and the exponent of
+    b5 (300 atm); the CSV follows the image.
+
+conditions: >
+  xi = b0 + b1 T + b2 eta + b3 T^2 + b4 eta^2 + b5 T^3 + b6 eta^3 (Equation 39, p. 609), with T in
+  kelvin and eta the conversion of nitrogen measured from the reference mixture (eta = 0): H2/N2 = 3
+  and 12.7 % inerts. Pellet: spheres of radius 2.85 mm equivalent to 6- to 10-mm industrial particles;
+  rate law Equation 19 (alpha = 0.5). Only three pressures are printed; the paper states no
+  temperature or conversion range for the polynomial and no rule for other pressures.
+
+columns:
+  - {name: pressure_atm, unit: "atm", description: "total pressure (row label)"}
+  - {name: b0, unit: "-", description: "constant term"}
+  - {name: b1, unit: "1/K", description: "coefficient of T"}
+  - {name: b2, unit: "-", description: "coefficient of eta"}
+  - {name: b3, unit: "1/K^2", description: "coefficient of T^2"}
+  - {name: b4, unit: "-", description: "coefficient of eta^2"}
+  - {name: b5, unit: "1/K^3", description: "coefficient of T^3"}
+  - {name: b6, unit: "-", description: "coefficient of eta^3"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

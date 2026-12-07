@@ -3863,6 +3863,43 @@ models:
     page: pages/C2.1-xu-froment-smr/
     related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4]
 
+  - id: C2.3
+    slug: dyson-simon-ammonia
+    title: "Ammonia synthesis"
+    description: >
+      Dyson and Simon print a Temkin-type rate law, the diffusion model of a spherical
+      pellet and a polynomial for its effectiveness factor (Eq 39, Table I), without
+      numerical temperature and conversion limits. A pymrm solve of the printed pellet
+      model under four readings of two unstated inputs finds agreement at nearly all
+      sampled middle-conversion points, with failures concentrated in two regions of
+      the map.
+    section: C
+    status: published
+    page: pages/C2.3-dyson-simon-ammonia/
+    tier: T0
+    priority: P1
+    structures: [S3]
+    phases: [gas-solid]
+    reference:
+      authors: ["Temkin, M. I.", "Pyzhev, V."]
+      year: 1940
+      container: "named in the abstract of Dyson and Simon (1968); the paper's reference list prints no entry for it"
+      doi: null
+      note: >
+        The origin of the rate form, named in the abstract of the paper read, which prints no
+        year (1940 is the catalogue's citation), and not consulted (the body cites Temkin, J. Phys. Chem. USSR 24, 1312 (1950)).
+    reference_read_from:
+      authors: ["Dyson, D. C.", "Simon, J. M."]
+      year: 1968
+      container: "Industrial & Engineering Chemistry Fundamentals 7(4), 605-610"
+      doi: 10.1021/i160028a013
+      note: >
+        Read in full from the page images: the rate law, the pellet model, Eq 39 and Table I.
+    predicts: [rate of ammonia synthesis, equilibrium conversion, effectiveness factor, agreement of a polynomial correlation with the pellet model on the tested map]
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, find_roots, observed_orders, residual_check]
+    data: {tier: 2, method: table, status: complete}
+    related: [B1.1, D3.2, C2.1, C1.1, A4.1]
+
   - id: C2.7
     slug: yates-satterfield-fischer-tropsch
     title: "Fischer-Tropsch on cobalt: the Yates-Satterfield rate law"

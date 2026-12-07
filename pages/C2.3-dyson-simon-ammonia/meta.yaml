@@ -1,0 +1,67 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.3
+slug: dyson-simon-ammonia
+title: "Ammonia synthesis"
+section: C
+status: published
+tier: T0
+priority: P1
+structures: [S3]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Temkin, M. I.", "Pyzhev, V."]
+  year: 1940
+  title: "origin of the rate form (not consulted)"
+  container: "named in the abstract of Dyson and Simon (1968); the paper's reference list prints no entry for it"
+  doi: null
+  note: >
+    The ORIGIN of the rate form, named in the abstract of the paper read (which prints no year; 1940 is the catalogue's
+    citation) and not consulted. The body of that paper
+    cites the simple Temkin (1950) expression (J. Phys. Chem. USSR 24, 1312), also not on disk and not read.
+
+reference_read_from:
+  authors: ["Dyson, D. C.", "Simon, J. M."]
+  year: 1968
+  title: "A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst"
+  container: "Industrial & Engineering Chemistry Fundamentals 7(4), 605-610"
+  doi: "10.1021/i160028a013"
+  note: >
+    Read in full from the page images at 300 ppi: the rate law (Eqs 1 to 19), the pellet model (Eqs 20 to 38), the
+    effectiveness-factor polynomial (Eq 39, Table I) and Eq 40. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 101
+datasets:
+  - dyson-simon-1968-printed.csv
+  - dyson-simon-1968-table1.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - an independent solve of the printed pellet model against Eq 39 on a fixed map (three pressures, sixteen temperatures, eleven conversions), under four readings of the two unstated inputs (delta in Eq 34, the inerts of Eq 37), with the AGREE, MARGINAL and FAIL rule fixed before the run: Eq 39 agrees within the AGREE tolerance of the band of the readings at 110 <!-- claim: r3_agree_P150 --> , 105 <!-- claim: r3_agree_P225 --> and 127 <!-- claim: r3_agree_P300 --> of the 176 points at 150, 225 and 300 atm and fails at 23 <!-- claim: r3_fail_P150 -->, 31 <!-- claim: r3_fail_P225 --> and 15 <!-- claim: r3_fail_P300 -->. In the middle band of conversions it fails at 0 <!-- claim: r3_fail_P150_mid -->, 0 <!-- claim: r3_fail_P225_mid --> and 0 <!-- claim: r3_fail_P300_mid --> points"
+  - "within the mapped temperature range, find_roots and a second route locate the crossings below which Eq 39 exceeds 1 on the equilibrium line at 717.1 <!-- claim: r3_Tstar_P150 -->, 731.0 <!-- claim: r3_Tstar_P225 --> and 704.3 <!-- claim: r3_Tstar_P300 --> K; the pellet's near-equilibrium limit is below 1"
+  - "the effectiveness factor at the test condition of the notebook is 0.695120 <!-- claim: r2_xi_TC --> by finite volumes, shooting and solve_bvp, at the upper end of the reading band from 0.658981 <!-- claim: r2_band_low --> to 0.695120 <!-- claim: r2_band_high -->; the finite-volume ladder is second order and the largest grid estimate on the map is 3.2e-5 <!-- claim: r3_largest_grid_estimate -->; the smallest ratio of a deciding margin to its point's grid-error estimate is 25.9 <!-- claim: r3_min_margin_over_estimate -->"
+  - "the two printed qualitative statements: for A2a/A3a a higher pressure gives a lower effectiveness factor at 80 <!-- claim: r4_p_trend_solve --> of 80 <!-- claim: r4_p_trend_n --> fixed points (holds); with the Eq 33 rate scaling and the readings A2a/A3a, the solve gives lower effectiveness factors at the larger of the two tested void fractions than at the smaller at 528 <!-- claim: r4_eps_sign_negative --> of 528 <!-- claim: r4_eps_sign_n --> map points, contrary to the paper's void-fraction trend"
+
+adds: >
+  For the direct pellet solve, pymrm contributes the finite-volume pellet (construct_grad, construct_div, NumJac, a
+  checked newton), find_roots for the equilibrium and the anchors, and observed_orders and residual_check for the
+  validation. The rate law, the equilibrium, Eq 39 and the near-equilibrium limit are closed forms
+  and add nothing a calculator lacks. What the page adds to the paper is the comparison of Eq 39 with the solve on a fixed map.
+
+agreement: >
+  Eq 39 agrees with the pellet-model band at nearly all sampled middle-conversion points, and most failures occur at low
+  temperatures near equilibrium or at high temperatures and low conversion. It agrees within the AGREE tolerance of the band of four readings at 110 <!-- claim: r3_agree_P150 -->,
+  105 <!-- claim: r3_agree_P225 --> and 127 <!-- claim: r3_agree_P300 --> of 176 points at 150, 225 and 300 atm
+  and fails at 23 <!-- claim: r3_fail_P150 -->, 31 <!-- claim: r3_fail_P225 --> and 15 <!-- claim: r3_fail_P300 -->.
+
+caveats: >
+  The map domain is a page choice (the paper gives no numerical temperature and conversion limits for Eq 39); delta in Eq 34 and the inerts of Eq 37 are
+  reconstructed readings, so the page does not claim to reproduce the authors' own computation. The origin of the rate
+  form (Temkin and Pyzhev) was not consulted and the page does not compare with experiment. The paper's void-fraction
+  trend is not reproduced under A2a/A3a with the Eq 33 rate scaling; the page names no cause for it or for the failures of the polynomial.
