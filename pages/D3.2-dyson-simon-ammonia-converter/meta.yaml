@@ -35,7 +35,7 @@ reference_read_from:
     Eqs 39 and 40. It prints no converter design, heat of reaction or heat capacity. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 228
+runtime_seconds: 224
 datasets:
   - dyson-simon-1968-fig2-noses.csv
   - dyson-simon-1968-fig2-trajectory.csv
@@ -43,14 +43,13 @@ datasets:
 
 validation:
   - "PRIMARY - two chosen four-bed converters (cold-shot and intercooled) at 150, 225 and 300 atm, the bed integral with Eq 39 against the band of the paper's pellet model under four readings (pellet solved with pymrm at every Gauss-Legendre node of every bed, Richardson of 400 and 800 cells), rule fixed before the run: Eq 39 agrees (AGREE) for 17 <!-- claim: r4_agree_total --> of 21 <!-- claim: r4_beds_total --> distinct beds, 12 <!-- claim: r4_agree_quench --> of them quench beds, is MARGINAL for 2 <!-- claim: r4_marginal_total --> and fails for 2 <!-- claim: r4_fail_total -->, the last intercooled bed at 150 and 225 atm, where Eq 39 stays above 1 over the whole bed (smallest values 1.0282 <!-- claim: r4_xi39_min_I150_b4 --> and 1.0428 <!-- claim: r4_xi39_min_I225_b4 -->); no verdict is undecided (0 <!-- claim: r4_undecided_beds -->)"
-  - "the maximum-rate locus, a closed form on Eqs 1, 2, 6 to 8 and 18, passes through 5 <!-- claim: r2_nose_within_reading_error --> of the 5 digitised maxima of Figure 2's contours within the reading error; the heat of reaction derived from Eq 2 and Eqs 6 to 8 is -26123 <!-- claim: r1_dH_real_TC --> cal/mol N2 at 150 atm and 723.15 K (not printed in the paper)"
-  - "heat-capacity sensitivity (the one unprinted constant): 16 <!-- claim: r4_cp6p3_agree -->, 3 <!-- claim: r4_cp6p3_marginal --> and 2 <!-- claim: r4_cp6p3_fail --> beds AGREE, MARGINAL and FAIL at 6.3 cal/(mol K); 17 <!-- claim: r4_cp7p7_agree -->, 1 <!-- claim: r4_cp7p7_marginal --> and 3 <!-- claim: r4_cp7p7_fail --> at 7.7 cal/(mol K)"
+  - "the maximum-rate locus, obtained by solving the condition derived from Eqs 1, 2, 6 to 8 and 18, passes within the reading error of 5 <!-- claim: r2_nose_within_reading_error --> of the 5 digitised maxima of Figure 2's contours; the heat of reaction derived from Eq 2 and Eqs 6 to 8 is -26123 <!-- claim: r1_dH_real_TC --> cal/mol N2 at 150 atm and 723.15 K (not printed in the paper)"
+  - "heat-capacity sensitivity (the chosen value): 16 <!-- claim: r4_cp6p3_agree -->, 3 <!-- claim: r4_cp6p3_marginal --> and 2 <!-- claim: r4_cp6p3_fail --> beds AGREE, MARGINAL and FAIL at 6.3 cal/(mol K); 17 <!-- claim: r4_cp7p7_agree -->, 1 <!-- claim: r4_cp7p7_marginal --> and 3 <!-- claim: r4_cp7p7_fail --> at 7.7 cal/(mol K)"
 
 adds: >
   For the verdict, pymrm contributes the pellet solve at every quadrature node (B1.1's finite-volume Pellet through C2.3's mapping:
   construct_grad, construct_div, NumJac, a checked newton), find_roots for the equilibrium, the bed exits, the maximum-rate locus and the
-  noses, and observed_orders and residual_check for the validation. The bed integral is a Gauss-Legendre quadrature in conversion and the locus a closed form,
-  and add nothing a calculator lacks. What the page adds to the paper is the question: Eq 40 with Eq 39 against the paper's own pellet model on the bed volume.
+  noses, and observed_orders and residual_check for the validation. The bed integral uses Gauss-Legendre quadrature in conversion, and the locus is obtained numerically from the stationarity condition. What the page adds to the paper is the question: Eq 40 with Eq 39 against the paper's own pellet model on the bed volume.
 
 agreement: >
   Eq 39 agrees with the band of the pellet model for 17 <!-- claim: r4_agree_total --> of 21 <!-- claim: r4_beds_total --> distinct beds of the two chosen converters and fails

@@ -30,8 +30,8 @@
 # effectiveness factor (Eq 39, Table I), and use the product of the two as Eq 40 (p. 610). They print no converter
 # design. This page builds two four-bed converters of its own choosing (a cold-shot "quench" converter and an intercooled one) at 150, 225 and 300 atm and asks
 # the question a converter modeller has after page C2.3: **is the shortcut, Eq 40 with Eq 39, good enough to size the beds, or must the pellet be solved?**
-# The bed volume is an integral of 1/(V3 ξ) over the conversion, so it weights the effectiveness factor most where the bed approaches equilibrium, and
-# the last beds of a converter end there.
+# The bed volume is an integral of 1/(V3 ξ) over the conversion, so small values of V3 near equilibrium can increase the contribution to bed volume.
+# The last beds of the chosen converters end at the selected fraction of equilibrium conversion or at the temperature cap.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -59,8 +59,8 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 
 # %%
 # Imports. pymrm contributes the pellet solve at every quadrature node (page B1.1's finite-volume Pellet through page C2.3's
-# effectiveness_pellet: construct_grad, construct_div, NumJac, newton), find_roots (equilibrium, exits, noses, the Eq 39 = 1 scan),
-# observed_orders and residual_check. The bed quadrature and the maximum-rate locus are numpy closed forms (model.py, closed_form.py).
+# effectiveness_pellet: construct_grad, construct_div, NumJac, newton), find_roots (equilibrium, uncapped exits, the maximum-rate temperature, noses, the Eq 39 = 1 root count in the last beds),
+# observed_orders and residual_check. The bed quadrature is numpy (model.py, closed_form.py); the maximum-rate locus solves its stationarity condition with find_roots.
 import importlib.util
 import re
 import time
@@ -116,9 +116,8 @@ def say(text, **v):
 #
 # **Source.** D. C. Dyson and J. M. Simon, *A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst*, Ind. Eng. Chem.
 # Fundam. **7**(4), 605-610 (1968), doi 10.1021/i160028a013, read in full from the page images (journal page = PDF page + 604). It is the document of page
-# C2.3, which holds the rate law, the printed pellet model and the polynomial; this page imports them and does not rebuild them. Temkin and Pyzhev (named in the abstract, not in the reference list; 1940 is the catalogue's citation),
-# Temkin (1950) and Nielsen's converter work (Nielsen 1956; Nielsen, Kjaer and Hansen 1964) are the origin of the rate form and of the converter data the paper
-# compares with. They were **not consulted** and the page claims nothing about them.
+# C2.3, which holds the rate law, the printed pellet model and the polynomial; this page imports them and does not rebuild them. Dyson and Simon name Temkin and Pyzhev in the abstract (1940 is the catalogue's citation), cite Temkin (1950) for the rate form and use
+# the converter measurements of Nielsen, Kjaer and Hansen (1964); they also cite Nielsen (1956) for diffusivity and catalyst corrections. These works were **not consulted** and the page claims nothing about them.
 #
 # **What the paper prints about a reactor** (every statement is attributed to where it is printed):
 #
@@ -132,8 +131,8 @@ def say(text, **v):
 #   named on p. 607: the Kutta-Merson algorithm).
 #
 # **What it does not print:** any converter design (beds, volumes, quench fractions, inlet temperatures, feed rate), the heat of reaction, a heat capacity.
-# The paper's own converter computations therefore cannot be redone, and this page does not try. What it can decide from the printed material alone is the
-# locus of maximum rate (a closed form on Eqs 1, 2, 6 to 8 and 18) and whether the maxima of Figure 2's printed contours lie on it. With a design of its own
+# The paper omits inputs needed to reproduce its converter computations from the paper alone, and this page does not attempt that reproduction. From the printed
+# kinetics the page derives the condition for maximum rate and solves it numerically; it checks five digitised Figure 2 contour maxima against the resulting locus. With a design of its own
 # choosing it can decide the question above.
 #
 # **Case-file corrections.** The case file speaks of a conversion-temperature plane "at 50 atm": Figure 2 is at 150 atm and Figure 3 at 300 atm. It says the
@@ -141,24 +140,23 @@ def say(text, **v):
 # the map "stays below 1000 °F, about 810 K" for Figure 2's plotted trajectory (its index, quoted, as read from the figure); the hottest vertex of the trajectory,
 # read on this page from the digitised vertices, is printed in "The data" below.
 #
-# **CHOSEN by this page (the paper prints none of them; each is labelled again below with its reason):** the heat capacity, the heat of reaction (derived, see
-# below), the inlet and cold-shot state, the bed inlet and limit temperatures, the exit rule, four beds, the pressures of Table I, the four readings of
-# C2.3, and the thresholds of the verdict.
+# **Inputs used by this page (details and reasons below):** the chosen heat capacity, inlet and cold-shot state, bed inlet and limit temperatures, exit rule, one four-bed
+# layout per converter and verdict thresholds, plus the derived heat of reaction, the pressures printed in Table I and C2.3's four readings.
 #
 # **The message, fixed before the run** (the page measures its own numbers and reports them as found):
-# **In the two chosen converters, Eq 39 sizes a bed within the band of the paper's own pellet model except where the bed ends cold near equilibrium: at 150, 225 and 300 atm
-# it agrees for 17 of 21 distinct beds (every quench bed), and fails for the last intercooled bed at 150 and
-# 225 atm, where Eq 39 exceeds 1 over the whole bed and undersizes it by 9.2 and 12.8 %, below even the fine-catalyst volume.** The counts and
+# **In the two chosen converters at the base heat capacity, Eq 39 is expected to agree within the 1 % tolerance of the paper's own pellet-model band for 17 of 21 distinct beds at 150, 225 and
+# 300 atm (every quench bed), and to fail for the last intercooled bed at 150 and 225 atm, where Eq 39 exceeds 1 over the whole bed and undersizes it by 9.2 and 12.8 %, below even
+# the fine-catalyst volume.** The counts and
 # percentages above are the planner's expectation; the sections R3 and R4 print this page's own.
 
 # %% [markdown]
 # ## The published model
 #
-# Every symbol is the paper's; "page" marks a derivation or a choice of this page. Equation numbers are the paper's.
+# Paper equations retain their printed numbers. Entries marked "page" use this page's own labels and introduce notation for its derivations and choices.
 #
 # | id | statement | where | code |
 # |---|---|---|---|
-# | Eq 1, 19 | rate law $V_3 = 2k(K_a^2 a_1 (a_2^3/a_3^2)^\alpha - (a_3^2/a_2^3)^{1-\alpha})$, $\alpha = 0.5$; $a_i = X_i \gamma_i P$ | p. 605, 607 | `C2.rate_nh3` (page C2.3) |
+# | Eqs 1, 4, 5, 19 | rate law $V_3 = 2k(K_a^2 a_1 (a_2^3/a_3^2)^\alpha - (a_3^2/a_2^3)^{1-\alpha})$, with $a_i = X_i \gamma_i P$ and $\alpha = 0.5$ in Eq 19 | pp. 605-607 | `C2.rate_nh3` (page C2.3) |
 # | Eq 2 | $K_a(T)$ (Gillespie and Beattie constant) | p. 605 | `C2.ka_gillespie_beattie` |
 # | Eqs 6 to 8 | pure-component fugacity coefficients $\gamma_2$, $\gamma_1$, $\gamma_3$ | p. 606 | `C2.fugacity_coefficients` |
 # | Eqs 11 to 13 | mole fractions from the conversion $\eta$ of nitrogen | p. 606 | `C2.mole_fractions` |
@@ -166,8 +164,8 @@ def say(text, **v):
 # | Eq 18 | $k = 8.849\times10^{14} e^{-40{,}765/RT}$, $R = 1.987$ | p. 607 | `C2.k_reverse` |
 # | Eq 39, Table I | $\xi$ as a cubic polynomial in $T$ and in $\eta$, three pressures | p. 609, 610 | `C2.effectiveness_eq39` |
 # | Eq 40 | Rate $= V_3 \cdot \xi$ | p. 610 | `D.bed_integral(v3, xi, ...)` |
-# | pellet | Eqs 22 to 38, mapped onto page B1.1's `Pellet` by C2.3 (E18) | pp. 608-609 | `C2.effectiveness_pellet` |
-# | D1 | **page:** the bed volume per unit reference-basis N2 flow, $W = F_1^0 I$, $I = \int 2\,d\eta/(V_3\xi)$ (Eqs 14, 15 and 40; $\xi = 1$ for fine catalyst) | Eqs 14, 15, 40 | `D.bed_integral` |
+# | pellet | Eqs 22 to 38, mapped onto page B1.1's `Pellet` by C2.3 | pp. 608-609 | `C2.effectiveness_pellet` |
+# | D1 | **page:** bed volume $W = F_1^0 I$, with volume per unit reference-basis N$_2$ flow $I = \int 2\,d\eta/(V_3\xi)$ (Eqs 14, 15 and 40, with $\xi = 1$ for fine catalyst) | Eqs 14, 15, 40 | `D.bed_integral` |
 # | D3 | **page:** ideal-gas heat of 1/2 N$_2$ + 3/2 H$_2$ = NH$_3$ from Eq 2 by van 't Hoff, $\Delta H^0_{1/2} = R T^2\, d\ln K_a/dT$ (the paper prints no heat of reaction) | Eq 2 | `D.dh0_half_cal` |
 # | D4 | **page:** Lewis-Randall correction with Eqs 6 to 8, $\Delta H = 2\Delta H^0_{1/2} - R T^2(-g_1 - 3 g_2 + 2 g_3)$, $g_i = (\partial\ln\gamma_i/\partial T)_P$ | Eqs 4 to 8 | `D.dh_real_full_cal` |
 # | D5 | **page:** adiabatic line $T = T_\mathrm{in} + \Delta T_\mathrm{ad}(\eta - \eta_\mathrm{in})$, $\Delta T_\mathrm{ad} = x_1^0(-\Delta H)/c_p$ | page | `D.adiabatic_line` |
@@ -176,22 +174,22 @@ def say(text, **v):
 # | D9 | **page:** a bed ends where $\eta = 0.9\eta_\mathrm{eq}(T)$ or at $T_\mathrm{cap}$ | page | `D.bed_exit` |
 # | D11 | **page:** maximum-rate locus at fixed composition: $K_a^2/Q = E_b^{\ast}/(E_b^{\ast} + \Delta H)$, $E_b^{\ast} = E + RT^2(1-\alpha)(2g_3 - 3g_2)$ | Eqs 1, 2, 6 to 8, 18 | `D.max_rate_temperature` |
 #
-# Eq 39 is a fit to the pellet model of the same paper; Eq 40 uses it as if it held along a whole converter. The test of this page is exactly that use.
+# Eq 39 is a fit to the pellet model of the same paper; Eq 40 uses it to correct the rate for 6- to 10-mm catalyst. This page tests that correction along its chosen beds.
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# **CHOSEN (none is printed):** each value below carries its reason.
+# **Inputs:** the table gives the reason for each value.
 #
 # | quantity | value | why |
 # |---|---|---|
-# | heat capacity $c_p$ | 7.0 cal/(mol K) per reference-basis mole | round and in the range of a N$_2$/H$_2$ mixture; the paper prints none (it is the one unprinted constant, so the verdict is repeated at 6.3 and 7.7) |
+# | heat capacity $c_p$ | 7.0 cal/(mol K) per reference-basis mole | round and in the range of a N$_2$/H$_2$ mixture; the paper gives no heat capacity, so the verdict is repeated at 6.3 and 7.7 |
 # | heat of reaction | $\Delta H$ at $T_\mathrm{REF}$ = 723.15 K, held constant along a bed | the mid temperature of the range; derived from Eq 2 (D3, D4), not printed |
-# | feed and cold shot | the reference mixture carrying 2.5 % NH$_3$ | recycle-like, and Figure 2's trajectory starts near $\eta$ = 0.055; an ammonia-free inlet is not computed (the rate diverges at $\eta$ = 0 while $\xi \to 0$) |
+# | feed and cold shot | the reference mixture carrying 2.5 % NH$_3$ | recycle-like, and Figure 2's trajectory starts near $\eta$ = 0.055; an ammonia-free inlet is not computed (the fine-catalyst rate is singular as $\eta \to 0^+$) |
 # | bed inlet $T_\mathrm{in}$ | 673.15 K | the low end of the mapped domain of C2.3 (650 to 800 K) |
 # | temperature cap $T_\mathrm{cap}$ | 793.15 K | the high end of that domain |
 # | cold shot $T_q$ | 423.15 K | a cold feed gas |
-# | exit rule | 0.9 of the equilibrium conversion at the bed's exit temperature, or $T_\mathrm{cap}$ | every bed then stays inside the mapped domain of C2.3 |
+# | exit rule | 0.9 of the equilibrium conversion at the bed's exit temperature, or $T_\mathrm{cap}$ | with the chosen inlet temperature, every bed stays within C2.3's mapped temperature range |
 # | beds | four | Figure 2 draws four |
 # | pressures | 150, 225, 300 atm | Table I |
 # | readings | C2.3's four (the compressibility $\delta$ of Eq 34 and the inerts in Eq 37) | the two inputs the paper leaves open; the pellet is solved under all four and the band of $I$ is the verdict's reference |
@@ -201,7 +199,7 @@ def say(text, **v):
 # **Verdict metric (D13).** For each bed, $I$ is computed with the pellet under each of the four readings (finite volumes on 400 and 800 cells at every node,
 # Richardson-extrapolated at second order), giving a band $[I_{\min}, I_{\max}]$; $I_{39}$ is the same integral with Eq 39. dist is 0 inside the band,
 # $(I_{39} - I_{\min})/I_{\min}$ below it and $(I_{39} - I_{\max})/I_{\max}$ above it. A verdict whose margin to its threshold is under ten of the bed's grid
-# estimates ($|I_{800} - I_{400}|/3$ relative to $I$, the largest over the readings) is "undecided" and would be counted in no class.
+# estimates ($|I_{800} - I_{400}|/3$ relative to $I$, the largest over the readings) is flagged "undecided".
 
 # %%
 C23_PAGE = "C2.3-dyson-simon-ammonia"
@@ -215,7 +213,7 @@ READINGS = {"A2aA3a": ("one", "printed"), "A2bA3a": ("lr", "printed"),
 AGREE_TOL, FAIL_TOL, UNDEC_FACTOR = 0.01, 0.05, 10.0
 GL = (3, 16)                                      # panels, points per panel
 NS = (400, 800)                                   # pellet cells for the verdict (Richardson at second order)
-CP_VARIANTS = (6.3, 7.7)                          # the sensitivity to the one unprinted constant
+CP_VARIANTS = (6.3, 7.7)                          # the sensitivity to the chosen heat capacity
 KINDS = (("quench", "Q"), ("intercooled", "I"))
 LABELS = [(f"{K}{P}_b{k}", kind, P, k) for P in PRESSURES for kind, K in KINDS
           for k in (range(1, 5) if kind == "quench" else range(2, 5))]    # 21 distinct beds (bed 1 is shared)
@@ -225,14 +223,12 @@ print(f"{len(LABELS)} distinct beds; design: " + ", ".join(f"{k} = {DV[k]}" for 
 # ## The data
 #
 # - `dyson-simon-1968-table1.csv` (Table I, Eq 39), loaded from page C2.3 with `load_data(..., page="C2.3-dyson-simon-ammonia")` and never retyped. **Findings of
-#   that page about these rows, and whether each affects this page:** Table I is printed to seven digits and the half-unit effect of its printed precision
-#   on $I_{39}$ is computed here (it is far below the thresholds); Eq 39 is a cubic in $T$ and $\eta$ with no cross term; on the equilibrium line Eq 39 exceeds
-#   1 below $T^*$ at each pressure (C2.3's claims `r3_Tstar_P*`, loaded with `load_claims`, used below to split the beds descriptively); on C2.3's fixed map
+#   that page about these rows, and whether each affects this page:** Table I reports coefficients to differing precision, and the effect on $I_{39}$ of half a unit in the last printed digit of each coefficient is bounded here (well below the thresholds); Eq 39 is a cubic in $T$ and $\eta$ with no cross term; on C2.3's sampled equilibrium line Eq 39 exceeds
+#   1 on the low-temperature side of $T^*$ at each of the three pressures (C2.3's claims `r3_Tstar_P*`, loaded with `load_claims`, used below to split the beds descriptively); on C2.3's fixed map
 #   (C2.3's rule: AGREE within its agreement tolerance of the band, FAIL at its failure tolerance or more from the band or with Eq 39 outside [0, 1]) the counts of FAIL
-#   points per pressure, and where they lie, are printed below from its claims (the bed integral samples exactly the cold, near-equilibrium
-#   region); C2.3's readings of $\delta$ and of Eq 37 are reconstructions, which is why the band of the four readings is the reference here; and the void-fraction
-#   trend of the paper's pellet model is not reproduced by the solve (the default void fraction of the printed model is used here, and no claim of this page rests
-#   on the trend).
+#   points per pressure, and where they lie, are printed below from its claims (some of the chosen beds sample the cold, near-equilibrium
+#   region); C2.3's readings of $\delta$ and of Eq 37 are reconstructions, which is why the band of the four readings is the reference here; and C2.3's solve gives the opposite
+#   void-fraction trend to the one stated in the paper, consistent with Eq 33 (this page uses the authors' estimated void fraction and draws no conclusion about that trend).
 # - `dyson-simon-1968-fig2-noses.csv`: five maxima of Figure 2's printed contours (p. 607), digitised for this page from the 300 dpi page image with a
 #   calibration on the printed ticks; the conversion reading error is ±0.0025. **A claim rests on them** (the count of noses within the reading error of the
 #   locus). Temperatures are given in °F as printed; each nose also carries the 1-pixel interval of its flat top.
@@ -264,14 +260,13 @@ say("The hottest vertex of Figure 2's trajectory (orientation, read from the fig
 #
 # `C.effectiveness_pellet` (page C2.3) solves the printed pellet with page B1.1's `Pellet("sphere", n_r)`: `construct_grad` with the outward-normal Neumann
 # centre and Dirichlet surface, `construct_div` with `nu = 2` for the sphere, `NumJac` on shape `(n_r, 1)` and `newton`, the surface flux read at the face. The
-# rate in $y$ is pointwise, so the Jacobian is diagonal and the Laplacian enters analytically. This page calls it at **every Gauss-Legendre node of every bed**
-# (48 nodes per bed, four readings, two grids), starting each solve from the converged profile of the neighbouring node (the answer does not depend on the start). Every
+# rate term in $y$ is pointwise and has a diagonal Jacobian; the Laplacian contributes analytically to the residual Jacobian. This page calls it at **every Gauss-Legendre node of every bed**
+# (48 nodes per bed, four readings, two grids), starting each solve after the first from the converged profile at the preceding node on that grid. Every
 # solve is checked: `newton` must report success (`NewtonBreakdown` raises), and the effectiveness factor must lie in (0, 1); a failure
-# stops the page, it is never skipped. `find_roots` gives the equilibrium conversion, the bed exits, the noses and the scan of Eq 39 = 1 along a bed (exactly one root,
-# or an explicit report of none). The bed quadrature, the adiabatic line, the mixing rules and the locus are numpy closed forms in `model.py` with no import of
+# stops the page, it is never skipped. `find_roots` is used for the equilibrium conversion, the uncapped bed exits, the maximum-rate temperature and the five noses (exactly one root, or an error); the Eq 39 = 1 scan counts the roots found in the two selected last intercooled beds. The bed quadrature, the adiabatic line and the mixing rules are numpy code in `model.py` with no import of
 # C2.3; the rate, equilibrium and effectiveness callables are passed in, so the generic functions can serve another converter page.
 #
-# The independent jobs (one bed, one reading) run in forked worker processes on Linux when several cores exist (about 230 s for the whole page on 16 cores), serially elsewhere (about 650 s); results are identical to a serial run.
+# The page submits one job per bed, covering all four readings. The jobs are independent and deterministic, and their results are collected in submission order. They run in forked worker processes on Linux when several cores exist (about 220 s for the whole page on 16 cores), serially elsewhere (about 650 s).
 
 # %%
 PELLETS = {}
@@ -395,7 +390,7 @@ print(f"check rows computed in (here {T_CHECK:.0f} s)")
 #
 # ### R1. The heat of reaction the paper does not print, and the adiabatic rise
 #
-# The paper prints neither a heat of reaction nor a heat capacity. The ideal-gas heat of the reaction follows from Eq 2 (the zero-pressure constant) by van 't
+# The paper prints neither a heat of reaction nor a heat capacity. The ideal-gas heat of the reaction follows from Eq 2 (the Gillespie and Beattie equation for $K_a(T)$) by van 't
 # Hoff (D3), and the departure from ideal gas from Eqs 6 to 8 with the Lewis-Randall rule the paper adopts (D4). The test condition TC of this page is 150 atm,
 # 723.15 K and η = 0.20 of the reference mixture.
 
@@ -432,11 +427,10 @@ say("At TC the ideal-gas heat of 1/2 N$_2$ + 3/2 H$_2$ = NH$_3$ is <<h0:.1f>> ca
 # %% [markdown]
 # ### R2. The maximum-rate locus and Figure 2
 #
-# At fixed composition and pressure the rate of the fine catalyst has a maximum in $T$ (D11): $K_a^2/Q = E_b^{\ast}/(E_b^{\ast} + \Delta H)$, a closed form on Eqs 1, 2, 6 to 8
-# and 18 (the frequency factor drops out; $\alpha$ cancels in $E_f^{\ast} - E_b^{\ast} = \Delta H$). At each contour maximum of Figure 2 the conversion is at a maximum along
-# $V_3$ = const, so $dV_3/dT = 0$ there: **each printed contour maximum ("nose") lies on the locus of the contour's mixture** (stoichiometric, inert-free, 150 atm).
-# The page computes the locus, finds the conversion where $V_3$ on the locus equals each printed contour label (a root, `find_roots`), and counts the noses within
-# the reading error ±0.0025 of the digitised conversion. The temperatures are orientation only (the tops are flat).
+# At fixed composition and pressure the rate of the fine catalyst has a maximum in $T$ (D11): $K_a^2/Q = E_b^{\ast}/(E_b^{\ast} + \Delta H)$, a stationarity condition derived from Eqs 1, 2, 6 to 8
+# and 18 (the frequency factor drops out; $\alpha$ cancels in $E_f^{\ast} - E_b^{\ast} = \Delta H$). At a smooth interior maximum of conversion along a calculated
+# $V_3$ = const contour, $\partial V_3/\partial T = 0$ at fixed conversion. The page computes the locus for the stoichiometric, inert-free mixture at 150 atm, finds the conversion where $V_3$ on the locus equals each of the five digitised contour labels (a root, `find_roots`), and counts the noses whose conversion gaps lie within
+# the reading error ±0.0025. The temperatures are orientation only (the tops are flat).
 
 # %%
 KA = lambda T, const=None: float(C.ka_gillespie_beattie(T, const))
@@ -527,7 +521,7 @@ print(NOSE_TABLE.round(4).to_string(index=False))
 NOSE_WITHIN = int(np.sum(np.abs(NS_["r2_nose_gaps"]) < NOSE_READ_ERR))
 say("**Figure 2 against the locus.** <<n:d>> of <<t:d>> digitised noses lie within the reading error ±<<re:.4f>> of the locus; the gaps (locus minus reading) are "
     "<<gs>>, the smallest margin to the reading error is <<mg:.4f>>, and <<ti:d>> of <<t:d>> locus temperatures fall inside the flat-top intervals of the reading "
-    "(orientation only). The locus is computed from Eqs 1, 2, 6 to 8 and 18 alone: the agreement with a figure the paper computed is a check of those equations as read by page C2.3.",
+    "(orientation only). The locus is found by solving the stationarity condition derived from Eqs 1, 2, 6 to 8 and 18; agreement with the printed contours checks the use of those equations as read by page C2.3.",
     n=NOSE_WITHIN, t=len(NOSES), re=NOSE_READ_ERR, gs=", ".join(f"{g:+.4f}" for g in NS_["r2_nose_gaps"]),
     mg=float((NOSE_READ_ERR - np.abs(NS_["r2_nose_gaps"])).min()), ti=NS_["r2_nose_T_inside"])
 
@@ -734,7 +728,7 @@ print({k: v for k, v in R4.items() if not k.endswith("__margin")})
 
 # %%
 def cp_claims(cps=CP_VARIANTS, tags=("6p3", "7p7")):
-    """The verdict counts of the whole converter family at other heat capacities (the one unprinted constant)."""
+    """The verdict counts of the whole converter family at other heat capacities."""
     out = {}
     for cp, tag in zip(cps, tags):
         run, conv = run_all(design=dict(DV, cp=cp))
@@ -776,10 +770,10 @@ ax.axhline(1.0, color="C3", ls="--", lw=1, label="1")
 ax.set_xlabel("conversion of nitrogen along the last intercooled bed at 150 atm"); ax.set_ylabel("effectiveness factor")
 ax.legend(fontsize=7); fig.tight_layout(); plt.show()
 say("**The verdict (R4).** Eq 39 AGREEs with the band of the pellet model (|dist| ≤ <<at:.2f>>) for <<a:d>> of the <<n:d>> distinct beds (<<aq:d>> of the <<nq:d>> quench beds and "
-    "<<ai:d>> of the <<ni:d>> intercooled beds), is MARGINAL for <<m:d>> (<<ml>>) and FAILs (|dist| ≥ <<ft:.2f>>) for <<f:d>> (<<fl>>). The smallest AGREE margin to the 1 % "
+    "<<ai:d>> of the <<ni:d>> beds exclusive to the intercooled converter), is MARGINAL for <<m:d>> (<<ml>>) and FAILs (|dist| ≥ <<ft:.2f>>) for <<f:d>> (<<fl>>). The smallest AGREE margin to the 1 % "
     "threshold is <<mg:.5f>> (dist <<dq:+.5f>> at Q150 b1). In the FAIL beds Eq 39 lies above 1 over the whole bed (no root of Eq 39 = 1 in the bed: <<nr:d>> roots; its smallest values "
     "<<x1:.4f>> and <<x2:.4f>>) and undersizes the bed by <<d1:.1%>> and <<d2:.1%>> relative to the band, below even the fine-catalyst volume (Eq 39 integral below the fine-catalyst integral for <<bf:d>> of the <<n:d>> beds). "
-    "No verdict is undecided: the largest grid estimate is <<ge:.1e>> against a smallest margin of <<mm:.4f>>, that is at least <<mr:.0f>> estimates.",
+    "No verdict is undecided. The largest grid estimate is <<ge:.1e>> and the smallest margin is <<mm:.4f>>. Each bed's margin is at least <<mr:.0f>> times its own grid estimate.",
     at=AGREE_TOL, ft=FAIL_TOL, a=R4["r4_agree_total"], n=len(VER), aq=R4["r4_agree_quench"], nq=sum(l.startswith("Q") for l in VER),
     ai=R4["r4_agree_intercooled"], ni=sum(l.startswith("I") for l in VER), m=R4["r4_marginal_total"], ml=", ".join(MARG_LABELS) or "none",
     f=R4["r4_fail_total"], fl=", ".join(FAIL_LABELS) or "none", mg=R4["r4_min_agree_margin"], dq=R4["r4_dist_Q150_b1"], nr=R4["r4_xi39_roots_in_last_beds"],
@@ -790,7 +784,7 @@ say("**Split by C2.3's T\\*.** Of the <<n:d>> beds, <<b:d>> end below the temper
     "family of converters; the page claims no rule linking $T^*$ to a bed's verdict.",
     n=len(VER), b=R4["r4_below_Tstar_beds"], ba=R4["r4_below_Tstar_agree"], ab=R4["r4_above_Tstar_beds"], aa=R4["r4_above_Tstar_agree"],
     t1=TSTAR[150], t2=TSTAR[225], t3=TSTAR[300])
-say("**Sensitivity to the one unprinted constant** ($c_p$ = 7.0 above). With $c_p$ = <<c1:.1f>>: <<a1:d>> AGREE, <<m1:d>> MARGINAL, <<f1:d>> FAIL; with <<c2:.1f>>: <<a2:d>> AGREE, <<m2:d>> MARGINAL, <<f2:d>> FAIL. "
+say("**Sensitivity to the chosen heat capacity** ($c_p$ = 7.0 above). With $c_p$ = <<c1:.1f>>: <<a1:d>> AGREE, <<m1:d>> MARGINAL, <<f1:d>> FAIL; with <<c2:.1f>>: <<a2:d>> AGREE, <<m2:d>> MARGINAL, <<f2:d>> FAIL. "
     "The FAIL beds are <<l1>> and <<l2>> respectively; the last intercooled beds at 150 and 225 atm FAIL at both (<<s1>> and <<s2>>). Each variant is solved the same way (pellet on all 21 beds of the changed converters).",
     c1=CP_VARIANTS[0], c2=CP_VARIANTS[1], a1=CPS["r4_cp6p3_agree"], m1=CPS["r4_cp6p3_marginal"], f1=CPS["r4_cp6p3_fail"], a2=CPS["r4_cp7p7_agree"], m2=CPS["r4_cp7p7_marginal"],
     f2=CPS["r4_cp7p7_fail"], l1=", ".join(CPS["r4_cp6p3_fail_labels"]), l2=", ".join(CPS["r4_cp7p7_fail_labels"]),
@@ -801,7 +795,7 @@ say("**Sensitivity to the one unprinted constant** ($c_p$ = 7.0 above). With $c_
 #
 # Each check below could fail and prints its number. V1: second routes (complex-step heats, the locus by the root of the derivative of the rate itself, bed exits on the logarithmic equilibrium, the cold shot by explicit species flows, the bed integral by `quad` and by a
 # `solve_ivp` march in bed volume, the pellet integral by shooting). V2: a grid ladder of the pellet integral with observed orders. V3: quadrature and printed precision.
-# V4: analytical limits (the ideal-gas locus identity above, a first-order pellet with a closed form, the nitrogen balance of each converter). V5: `test_model.py` and the typed constants. The noses' second route, a bounded maximisation along each contour, exists only in the independent check values (`data/check_values.csv`), not in this page's computation.
+# V4: analytical limits (the ideal-gas locus identity above, a first-order pellet with a closed form, the nitrogen balance of each converter). V5: the typed reference nitrogen fraction against C2.3's reference mixture. The noses' second route, a bounded maximisation along each contour, exists only in the independent check values (`data/check_values.csv`), not in this page's computation.
 
 # %%
 def v1_exit_quench(design=None):
@@ -866,7 +860,7 @@ V.update(v1_integrals())
 V.update(v1_pellet())
 say("**V1.** Exits and cold shots: the model and the second route (complex-step heats, equilibrium on the logarithmic form, cold shot by explicit N$_2$, H$_2$ and NH$_3$ flows) agree to <<a:.1e>> in conversion, "
     "<<b:.1e>> K and <<c:.1e>> in the cold-shot fraction. The bed integral by 6 x 16 Gauss-Legendre differs from `quad` by <<d:.1e>> and from a `solve_ivp` march in bed volume by <<e:.1e>> "
-    "(relative, fine catalyst and Eq 39, all <<n:d>> beds). The finite-volume pellet integral (Richardson of 400 and 800 cells) differs from the shooting rows of the check values by <<f:.1e>> relative "
+    "(relative, fine catalyst and Eq 39, all <<n:d>> beds). The finite-volume pellet integral, using Richardson-extrapolated effectiveness factors from 400 and 800 cells, differs from the shooting rows of the check values by <<f:.1e>> relative "
     "(at most <<g:.2f>> of the bed's own grid estimate) over the <<m:d>> pellet beds and four readings of the check values. The nitrogen balance of each converter from explicit flows closes to <<h:.1e>>.",
     a=V["v1_exit_eta_gap"], b=V["v1_exit_T_gap"], c=V["v1_quench_s_gap"], d=V["v1_I_quad_gap"], e=V["v1_I_march_gap"], n=len(RUN), f=V["v1_pellet_gap_rel"],
     g=V["v1_pellet_gap_over_est"], m=len(cf.PELLET_BEDS), h=V["v4_n2_balance_gap"])
@@ -1215,12 +1209,12 @@ print(f"\nbreak table run time (here {time.time() - T_BREAK:.0f} s); total run t
 # ## What the numbers say
 
 # %%
-say("**In the two chosen converters, Eq 39 sizes a bed within the band of the paper's own pellet model except where the bed ends cold near equilibrium: at 150, 225 and 300 atm it agrees "
-    "for <<a:d>> of <<n:d>> distinct beds (<<aq:d>> of the <<nq:d>> quench beds and <<ai:d>> of the <<ni:d>> intercooled beds), is MARGINAL for <<m:d>> and fails for the last intercooled bed at 150 and 225 atm, "
+say("**In the two chosen converters at the base heat capacity, Eq 39 agrees within the <<at:.0%>> tolerance of the paper's pellet-model band at 150, 225 and 300 atm "
+    "for <<a:d>> of <<n:d>> distinct beds (<<aq:d>> of the <<nq:d>> quench beds and <<ai:d>> of the <<ni:d>> beds exclusive to the intercooled converter), is MARGINAL for <<m:d>> and fails (<<ft:.0%>> or more) for the last intercooled bed at 150 and 225 atm, "
     "where Eq 39 exceeds 1 over the whole bed and undersizes it by <<d1:.1%>> and <<d2:.1%>>, below even the fine-catalyst volume.** (Counts in a chosen family of converters, not a rule: the "
     "split by $T^*$ above is descriptive, and with $c_p$ = <<c2:.1f>> a third bed, <<l3>>, also FAILs: that bed is I225 b3 (<<t3>>), which is MARGINAL at the base $c_p$ = <<cb:.1f>> (<<mb>>).) "
     "A fixed-design count is all this page can offer; it names no cause for the failures of Eq 39.",
-    a=R4["r4_agree_total"], n=len(VER), aq=R4["r4_agree_quench"], nq=sum(l.startswith("Q") for l in VER), ai=R4["r4_agree_intercooled"], ni=sum(l.startswith("I") for l in VER),
+    at=AGREE_TOL, ft=FAIL_TOL, a=R4["r4_agree_total"], n=len(VER), aq=R4["r4_agree_quench"], nq=sum(l.startswith("Q") for l in VER), ai=R4["r4_agree_intercooled"], ni=sum(l.startswith("I") for l in VER),
     m=R4["r4_marginal_total"], d1=-R4["r4_dist_I150_b4"], d2=-R4["r4_dist_I225_b4"], c2=CP_VARIANTS[1], l3=", ".join(sorted(set(CPS["r4_cp7p7_fail_labels"]) - set(LAST_I))) or "none",
     t3=CPS["r4_cp7p7_third_fail_is_I225_b3"], cb=CPS["r4_cp_base"], mb=CPS["r4_I225_b3_marginal_base"])
 print(f"run times: check rows (here {T_CHECK:.0f} s), converters and pellet (here {T_RUN:.0f} s), c_p variants (here {T_CP:.0f} s), break table (here {time.time() - T_BREAK:.0f} s)")
@@ -1230,15 +1224,15 @@ print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids as
 # **What the page does not claim.** That it reproduces the paper's converter computations (Figure 4, the Figure 2 trajectory) or agrees with Nielsen's data; anything about
 # Temkin and Pyzhev or Nielsen's converter work, which were not consulted; that the chosen converters are a design, an optimum or a real plant, or that $c_p$ = 7.0 cal/(mol K)
 # is a measured value; a general rule linking $T^*$ to the failure of a bed, or a cause for Eq 39's failure; anything at an ammonia-free inlet; that the paper prints a
-# heat of reaction (it is derived from Eq 2). The Figure 2 trajectory is shown for orientation only, in a different feed.
+# heat of reaction (it is derived from Eq 2). The Figure 2 trajectory is shown for orientation only, and the paper leaves its feed unspecified.
 
 # %% [markdown]
 # ## What pymrm adds
 #
 # pymrm contributes **the pellet solve at every quadrature node**: page B1.1's finite-volume `Pellet` (`construct_grad`, `construct_div` with `nu = 2`, `NumJac`, a checked `newton`)
-# through page C2.3's mapping, solved for 21 distinct beds, four readings and two grids at 48 nodes each; `find_roots` for the equilibrium conversion, the bed exits, the maximum-rate temperature
-# and the noses (one root per search, or an error) and for the scan of Eq 39 = 1 along a bed; and `observed_orders` and `residual_check` for the validation. **The bed itself is a
-# Gauss-Legendre quadrature in conversion (numpy) and the maximum-rate locus a closed form: pymrm adds nothing there**, and scipy shooting reproduces the whole page in the check values. What the page adds to the paper is
+# through page C2.3's mapping, solved for 21 distinct beds, four readings and two grids at 48 nodes each; `find_roots` for the equilibrium conversion, the uncapped bed exits, the maximum-rate temperature
+# and the noses (one root per search, or an error), and for counting the roots of Eq 39 = 1 in the two selected last intercooled beds; and `observed_orders` and `residual_check` for the validation. **The bed itself is a
+# Gauss-Legendre quadrature in conversion (numpy), and the maximum-rate locus solves its stationarity condition with `find_roots`. SciPy shooting supplies independent pellet-integral check values for a subset of the beds and all four readings.** What the page adds to the paper is
 # the question and its measurement: Eq 40 with Eq 39 against the paper's own pellet model on the bed volume, with the rule fixed before the run.
 
 # %% [markdown]
@@ -1247,9 +1241,10 @@ print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids as
 # `model.py` holds a converter that knows nothing of ammonia: `adiabatic_line`, `bed_exit(eta_in, T_in, dtad, eta_eq, frac, T_cap)`, `bed_nodes`, `bed_integral(v3, xi, ...)` (the rate and the
 # effectiveness factor are callables of $(T, \eta)$), `quench_step`, `intercool_step`, `flow_fractions` and `converter`. Another multi-bed converter page can pass its own rate, equilibrium and pellet
 # (page D3.6, the SO$_2$ converter, is the intended second user) and set its own `DESIGN`. The ammonia-specific part (`dh0_half_cal`, `dh_real_full_cal`, `dlngamma_dT`,
-# `max_rate_ratio`, `max_rate_temperature`) reads the printed constants of C2.3's `CONSTANTS`. To use Eq 40 in a converter model, check the last bed first: where the bed ends cold near equilibrium, solve the pellet
-# (`C2.effectiveness_pellet`) at the quadrature nodes instead of trusting Eq 39; for the beds that end hot the shortcut agreed with the pellet within the band here. To adapt: change `DESIGN` (the
-# heat capacity is the unprinted constant: repeat the verdict at two values), the pressures need a Table I row. Related pages: `C2.3` (the rate law, Eq 39 and the pellet), `B1.1` (`Pellet`),
+# `max_rate_ratio`, `max_rate_temperature`) reads the printed constants of C2.3's `CONSTANTS`. In the base runs the last intercooled beds at 150 and 225 atm failed, and every bed ending above its pressure-specific $T^*$ met the
+# agreement tolerance (a count in the chosen family, not a rule); at the higher heat capacity intercooled bed 3 at 225 atm also failed. Where Eq 39 matters for a bed, solve the pellet
+# (`C2.effectiveness_pellet`) at the quadrature nodes and compare. To adapt: change `DESIGN` (the
+# paper gives no heat capacity: repeat the verdict at two values), the pressures need a Table I row. Related pages: `C2.3` (the rate law, Eq 39 and the pellet), `B1.1` (`Pellet`),
 # `D3.1` (a nested pellet in a reformer tube, S8 as here), `D3.6` (multi-bed SO$_2$, not built), `C2.5` (adiabatic PFR on printed kinetics).
 #
 # ## References
@@ -1257,7 +1252,7 @@ print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids as
 # Dyson, D. C. and Simon, J. M. (1968). *A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst.* Industrial & Engineering Chemistry Fundamentals
 # **7**(4), 605-610, doi 10.1021/i160028a013. Read in full for this page and page C2.3.
 #
-# Temkin, M. I. and Pyzhev, V. (named in the abstract, not in the reference list; 1940 is the catalogue's citation); Temkin, M. (1950); Nielsen, A. (1956) and Nielsen, Kjaer and Hansen (1964): the origin of the rate form and of the converter data the paper compares with; not consulted.
+# Temkin, M. I. and Pyzhev, V. (named in the abstract with no reference-list entry, 1940 is the catalogue's citation) and Temkin, M. (1950) for the rate form. Nielsen, A. (1956) for diffusivity and catalyst corrections. Nielsen, Kjaer and Hansen (1964) for the converter measurements. These works were not consulted.
 
 # %%
 # Prose literals of README.md, meta.yaml and models.yaml, each checked against its claim; then the claims report.

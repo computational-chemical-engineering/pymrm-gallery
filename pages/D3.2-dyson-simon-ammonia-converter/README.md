@@ -8,21 +8,21 @@ with Eq 39 against the band of the paper's own pellet model, solved with pymrm a
   (named in the abstract, not in the reference list; 1940 is the catalogue's citation), Temkin (1950) and Nielsen's converter work were not consulted.
 - **Data:** Figure 2's contour maxima and trajectory (digitised, reading errors in the sidecars), independent check values; Table I and the rate law are loaded from page C2.3
 - **Status:** planned in `models.yaml` until the maintainers publish it
-- **Runtime:** see `meta.yaml` `runtime_seconds` (beds in parallel on a 16-core Linux workstation); about 650 s serial (one core, or any platform other than Linux)
+- **Runtime:** about 220 s with the beds in parallel on a 16-core Linux workstation (`meta.yaml` `runtime_seconds`); about 650 s serial (one core, or any platform other than Linux)
 
 ## Finding
 
-**In the two chosen converters, Eq 39 sizes a bed within the band of the pellet model except where the bed ends cold near equilibrium.** Eq 39 agrees (|dist| within 1% <!-- claim: r4_agree_tol --> of the band) for
+**In the two chosen converters at the base heat capacity, Eq 39 agrees (|dist| within 1% <!-- claim: r4_agree_tol --> of the pellet-model band) at 150, 225 and 300 atm for
 17 <!-- claim: r4_agree_total --> of 21 <!-- claim: r4_beds_total --> distinct beds (every quench bed, 12 <!-- claim: r4_agree_quench --> of 12 <!-- claim: r4_quench_beds_total -->), is MARGINAL for 2 <!-- claim: r4_marginal_total -->
 and fails (|dist| at or beyond 5% <!-- claim: r4_fail_tol -->) for 2 <!-- claim: r4_fail_total -->: the last intercooled bed at 150 and 225 atm, where Eq 39 exceeds 1 over the whole bed (smallest values 1.0282 <!-- claim: r4_xi39_min_I150_b4 -->
-and 1.0428 <!-- claim: r4_xi39_min_I225_b4 -->) and undersizes the bed (dist -9.2% <!-- claim: r4_dist_I150_b4 --> and -12.8% <!-- claim: r4_dist_I225_b4 -->), below even the fine-catalyst volume.
+and 1.0428 <!-- claim: r4_xi39_min_I225_b4 -->) and undersizes the bed (dist -9.2% <!-- claim: r4_dist_I150_b4 --> and -12.8% <!-- claim: r4_dist_I225_b4 -->), below even the fine-catalyst volume.**
 Beds ending below the temperature at which Eq 39 crosses 1 on the equilibrium line (page C2.3): 4 <!-- claim: r4_below_Tstar_beds -->, AGREE for 0 <!-- claim: r4_below_Tstar_agree -->;
 beds ending above it: 17 <!-- claim: r4_above_Tstar_beds -->, AGREE for 17 <!-- claim: r4_above_Tstar_agree -->. This is a count in the chosen family, not a rule. No verdict is undecided (0 <!-- claim: r4_undecided_beds -->).
 
-- **Heat capacity** (the one unprinted constant, a chosen value): at the lower variant, 6.3 <!-- claim: r4_cp_low --> cal/(mol K), the beds split 16 <!-- claim: r4_cp6p3_agree -->, 3 <!-- claim: r4_cp6p3_marginal --> and 2 <!-- claim: r4_cp6p3_fail -->
+- **Heat capacity** (the chosen value): at the lower variant, 6.3 <!-- claim: r4_cp_low --> cal/(mol K), the beds split 16 <!-- claim: r4_cp6p3_agree -->, 3 <!-- claim: r4_cp6p3_marginal --> and 2 <!-- claim: r4_cp6p3_fail -->
   (AGREE, MARGINAL, FAIL); at the upper variant, 7.7 <!-- claim: r4_cp_high --> cal/(mol K), they split 17 <!-- claim: r4_cp7p7_agree -->, 1 <!-- claim: r4_cp7p7_marginal --> and 3 <!-- claim: r4_cp7p7_fail -->;
   the third FAIL there (1 <!-- claim: r4_cp7p7_nonlast_fail --> bed beyond the last intercooled beds) is I225 b3, which is MARGINAL at the base value 7.0 <!-- claim: r4_cp_base --> cal/(mol K).
-- **The maximum-rate locus** (a closed form on Eqs 1, 2, 6 to 8 and 18) passes through 5 <!-- claim: r2_nose_within_reading_error --> of the 5 digitised maxima of Figure 2's contours within the reading error.
+- **The maximum-rate locus** (obtained by solving the condition derived from Eqs 1, 2, 6 to 8 and 18) passes within the reading error of 5 <!-- claim: r2_nose_within_reading_error --> of the 5 digitised maxima of Figure 2's contours.
 - **The heat of reaction** is not printed; derived from Eq 2 and Eqs 6 to 8 it is -26123 <!-- claim: r1_dH_real_TC --> cal/mol N2 at the test condition of the notebook (150 atm), where the maximum-rate temperature
   is 749.4 <!-- claim: r2_Tm_TC --> K.
 
