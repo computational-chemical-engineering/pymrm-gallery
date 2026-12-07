@@ -1,0 +1,925 @@
+{
+  "page": "C2.3",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_V3_TC_kmol_m3bed_h": {
+      "kind": "value",
+      "value": 147.21923283357538,
+      "rtol": 1e-06
+    },
+    "r1_V3_eq19_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "Eq 19 against Eq 1 differ only by the rounding of the printed prefactor 1.7698e15 = 2 x 8.849e14"
+    },
+    "r1_eta_eq_TC": {
+      "kind": "value",
+      "value": 0.48217027855316835,
+      "rtol": 1e-06
+    },
+    "r1_eta_eq_fugacity_shift": {
+      "kind": "value",
+      "value": 0.04385711788011787,
+      "rtol": 1e-06
+    },
+    "r1_eta_eq_route_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-11,
+      "basis": "tolerance"
+    },
+    "r1_factored_form_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity"
+    },
+    "r1_zero_nh3_limit_gap": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "r2_xi_TC": {
+      "kind": "value",
+      "value": 0.6951196364546969,
+      "rtol": 1e-06
+    },
+    "r2_xi_TC_eps040": {
+      "kind": "value",
+      "value": 0.7107917710534818,
+      "rtol": 1e-06
+    },
+    "r2_xi_TC_eps052": {
+      "kind": "value",
+      "value": 0.6772945890455808,
+      "rtol": 1e-06
+    },
+    "r2_band_low": {
+      "kind": "value",
+      "value": 0.6589808557837519,
+      "rtol": 1e-06
+    },
+    "r2_band_high": {
+      "kind": "value",
+      "value": 0.6951196364546969,
+      "rtol": 1e-06
+    },
+    "r2_xi39_inside_band": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.012512150204688988,
+      "min_margin": 1e-09
+    },
+    "r2_bulk_flow_effect": {
+      "kind": "value",
+      "value": 0.0071716414203850665,
+      "rtol": 1e-06
+    },
+    "r4_xi_TC_P150": {
+      "kind": "value",
+      "value": 0.7861310715438674,
+      "rtol": 1e-06
+    },
+    "r4_xi_TC_P300": {
+      "kind": "value",
+      "value": 0.6184381256992192,
+      "rtol": 1e-06
+    },
+    "r4_eps_sign_negative": {
+      "kind": "exact",
+      "value": 528,
+      "margin": 0.0029202538151413826,
+      "min_margin": 1e-09
+    },
+    "r4_eps_sign_n": {
+      "kind": "exact",
+      "value": 528,
+      "structural": true,
+      "note": "the number of map points (528)"
+    },
+    "r4_p_trend_solve": {
+      "kind": "exact",
+      "value": 80,
+      "margin": 0.021152978527701538,
+      "min_margin": 1e-09
+    },
+    "r4_p_trend_eq39": {
+      "kind": "exact",
+      "value": 80
+    },
+    "r4_p_trend_n": {
+      "kind": "exact",
+      "value": 80,
+      "structural": true,
+      "note": "the number of points of the fixed grid (16 temperatures times 5 conversions)"
+    },
+    "r3_Tstar_P150": {
+      "kind": "value",
+      "value": 717.1108527634698,
+      "rtol": 1e-06
+    },
+    "r3_T0_P150": {
+      "kind": "value",
+      "value": 785.8504200164073,
+      "rtol": 1e-06
+    },
+    "r3_eta_eq1_T650_P150": {
+      "kind": "value",
+      "value": 0.2825009215211952,
+      "rtol": 1e-06
+    },
+    "r3_eta_zero_T800_P150": {
+      "kind": "value",
+      "value": 0.003719980974652864,
+      "rtol": 1e-06
+    },
+    "r3_Tstar_P225": {
+      "kind": "value",
+      "value": 730.952895723622,
+      "rtol": 1e-06
+    },
+    "r3_T0_P225": {
+      "kind": "value",
+      "value": 754.5735914761443,
+      "rtol": 1e-06
+    },
+    "r3_eta_eq1_T650_P225": {
+      "kind": "value",
+      "value": 0.3285662294824344,
+      "rtol": 1e-06
+    },
+    "r3_eta_zero_T800_P225": {
+      "kind": "value",
+      "value": 0.018473888283143936,
+      "rtol": 1e-06
+    },
+    "r3_Tstar_P300": {
+      "kind": "value",
+      "value": 704.251321385922,
+      "rtol": 1e-06
+    },
+    "r3_T0_P300": {
+      "kind": "value",
+      "value": 752.2091269578832,
+      "rtol": 1e-06
+    },
+    "r3_eta_eq1_T650_P300": {
+      "kind": "value",
+      "value": 0.439718287360489,
+      "rtol": 1e-06
+    },
+    "r3_eta_zero_T800_P300": {
+      "kind": "value",
+      "value": 0.02555913928652494,
+      "rtol": 1e-06
+    },
+    "r3_anchor_route_gap": {
+      "kind": "bound",
+      "value": 4.774847184307873e-12,
+      "max": 1e-08,
+      "basis": "tolerance"
+    },
+    "r3_approach_gap_1m1e-2": {
+      "kind": "value",
+      "value": -0.0005864668532589157,
+      "rtol": 1e-06
+    },
+    "r3_approach_gap_1m1e-3": {
+      "kind": "value",
+      "value": -5.683598533390288e-05,
+      "rtol": 1e-06
+    },
+    "r3_approach_ratio": {
+      "kind": "value",
+      "value": 10.318583373078006,
+      "rtol": 1e-06
+    },
+    "r3_eq_limit_T700_P225": {
+      "kind": "value",
+      "value": 0.9324929051539815,
+      "rtol": 1e-06
+    },
+    "r3_edge_xi_solve": {
+      "kind": "value",
+      "value": 0.13621018658175166,
+      "rtol": 1e-06
+    },
+    "r3_edge_xi39": {
+      "kind": "value",
+      "value": 0.029385489472778602,
+      "rtol": 1e-06
+    },
+    "v1_shoot_vs_bvp_gap": {
+      "kind": "bound",
+      "value": 3.534039727526306e-11,
+      "max": 1e-07,
+      "basis": "tolerance"
+    },
+    "v1_complex_step_gap": {
+      "kind": "bound",
+      "value": 5.133750670443963e-11,
+      "max": 1e-07,
+      "basis": "tolerance"
+    },
+    "v3_first_order_gap": {
+      "kind": "bound",
+      "value": 8.528103399130238e-06,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "second-order scheme on 200 cells"
+    },
+    "r3_xi39_eq_line_T650_P150": {
+      "kind": "value",
+      "value": 2.2574927254256067,
+      "rtol": 1e-06
+    },
+    "r3_eq_limit_T650_P150": {
+      "kind": "value",
+      "value": 0.9874991302669627,
+      "rtol": 1e-06
+    },
+    "r3_xi39_eq_line_T650_P225": {
+      "kind": "value",
+      "value": 2.551532063355064,
+      "rtol": 1e-06
+    },
+    "r3_eq_limit_T650_P225": {
+      "kind": "value",
+      "value": 0.9849643231973282,
+      "rtol": 1e-06
+    },
+    "r3_xi39_eq_line_T650_P300": {
+      "kind": "value",
+      "value": 1.436340929191886,
+      "rtol": 1e-06
+    },
+    "r3_eq_limit_T650_P300": {
+      "kind": "value",
+      "value": 0.9822169976348771,
+      "rtol": 1e-06
+    },
+    "r2_order_min": {
+      "kind": "bound",
+      "value": 2.0041087166923424,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "second-order finite volumes; window fixed before the run"
+    },
+    "r2_order_max": {
+      "kind": "bound",
+      "value": 2.0154756859662553,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "second-order finite volumes; window fixed before the run"
+    },
+    "r2_ladder_gap_over_err": {
+      "kind": "bound",
+      "value": 0.0020904538620355895,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "the Richardson value lies within ten error estimates of shooting"
+    },
+    "r2_ladder_extrapolated": {
+      "kind": "value",
+      "value": 0.6951196359748167,
+      "rtol": 1e-06
+    },
+    "r2_roundoff_over_finest": {
+      "kind": "bound",
+      "value": 1.0164269238995395e-05,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference"
+    },
+    "r3_agree_P150_low": {
+      "kind": "exact",
+      "value": 18,
+      "margin": 0.0006035832622745922,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P150_low": {
+      "kind": "exact",
+      "value": 0,
+      "margin": Infinity,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P150_mid": {
+      "kind": "exact",
+      "value": 48,
+      "margin": 0.0046783059766999195,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P150_mid": {
+      "kind": "exact",
+      "value": 0,
+      "margin": Infinity,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P150_high": {
+      "kind": "exact",
+      "value": 44,
+      "margin": 0.0006660179745332333,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P150_high": {
+      "kind": "exact",
+      "value": 23,
+      "margin": 0.008202496682812033,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P225_low": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.0006415233282878845,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P225_low": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.0009529429562703149,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P225_mid": {
+      "kind": "exact",
+      "value": 46,
+      "margin": 0.0030957237846442436,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P225_mid": {
+      "kind": "exact",
+      "value": 0,
+      "margin": Infinity,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P225_high": {
+      "kind": "exact",
+      "value": 44,
+      "margin": 0.0005498511333088367,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P225_high": {
+      "kind": "exact",
+      "value": 29,
+      "margin": 0.0017498661277167427,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P300_low": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.003406304539723775,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P300_low": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.011537820470141534,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P300_mid": {
+      "kind": "exact",
+      "value": 45,
+      "margin": 0.00279189737706868,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P300_mid": {
+      "kind": "exact",
+      "value": 0,
+      "margin": Infinity,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P300_high": {
+      "kind": "exact",
+      "value": 67,
+      "margin": 0.0011016777175448626,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P300_high": {
+      "kind": "exact",
+      "value": 13,
+      "margin": 0.01536982907894835,
+      "min_margin": 1e-09
+    },
+    "r3_fail_cold_near_eq_total": {
+      "kind": "exact",
+      "value": 59
+    },
+    "r3_fail_hot_low_total": {
+      "kind": "exact",
+      "value": 4
+    },
+    "r3_fail_elsewhere_total": {
+      "kind": "exact",
+      "value": 6
+    },
+    "r3_agree_P150": {
+      "kind": "exact",
+      "value": 110,
+      "margin": 0.0006035832622745922,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P150": {
+      "kind": "exact",
+      "value": 23,
+      "margin": 0.008202496682812033,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P225": {
+      "kind": "exact",
+      "value": 105,
+      "margin": 0.0005498511333088367,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P225": {
+      "kind": "exact",
+      "value": 31,
+      "margin": 0.0009529429562703149,
+      "min_margin": 1e-09
+    },
+    "r3_agree_P300": {
+      "kind": "exact",
+      "value": 127,
+      "margin": 0.0011016777175448626,
+      "min_margin": 1e-09
+    },
+    "r3_fail_P300": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.011537820470141534,
+      "min_margin": 1e-09
+    },
+    "r2_xi_uref_gap": {
+      "kind": "bound",
+      "value": 1.0815792705898275e-12,
+      "max": 1e-09,
+      "basis": "identity"
+    },
+    "r3_largest_grid_estimate": {
+      "kind": "bound",
+      "value": 3.1763467971573e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "the largest grid estimate stays below 1e-4, several times below the smallest decided margin printed above"
+    },
+    "r3_undecided_points": {
+      "kind": "exact",
+      "value": 0
+    },
+    "r3_halfunit_threshold_ratio": {
+      "kind": "bound",
+      "value": 2525.4518191145135,
+      "min": 1000.0,
+      "basis": "chosen",
+      "note": "printed precision at least 1000 times below the smallest threshold"
+    },
+    "v5_typed_constants_equal_printed": {
+      "kind": "exact",
+      "value": 39
+    },
+    "r3_solve_mixed_difference_scale": {
+      "kind": "value",
+      "value": 0.02282409515948062,
+      "rtol": 1e-06
+    },
+    "r3_eq39_mixed_difference_scale": {
+      "kind": "bound",
+      "value": 1.0371302554306535e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "Eq 39 is additive in T and eta (no cross term), so its mixed difference is round-off by construction; no argument of the page can move it"
+    }
+  },
+  "quoted": {
+    "r3_agree_P150": [
+      "110"
+    ],
+    "r3_agree_P225": [
+      "105"
+    ],
+    "r3_agree_P300": [
+      "127"
+    ],
+    "r3_fail_P150": [
+      "23"
+    ],
+    "r3_fail_P225": [
+      "31"
+    ],
+    "r3_fail_P300": [
+      "15"
+    ],
+    "r3_fail_P150_mid": [
+      "0"
+    ],
+    "r3_fail_P225_mid": [
+      "0"
+    ],
+    "r3_fail_P300_mid": [
+      "0"
+    ],
+    "r2_xi_TC": [
+      "0.695120"
+    ],
+    "r2_band_low": [
+      "0.658981"
+    ],
+    "r2_band_high": [
+      "0.695120"
+    ],
+    "r3_Tstar_P150": [
+      "717.1"
+    ],
+    "r3_Tstar_P225": [
+      "731.0"
+    ],
+    "r3_Tstar_P300": [
+      "704.3"
+    ],
+    "r4_p_trend_solve": [
+      "80"
+    ],
+    "r4_p_trend_n": [
+      "80"
+    ],
+    "r4_eps_sign_negative": [
+      "528"
+    ],
+    "r4_eps_sign_n": [
+      "528"
+    ]
+  },
+  "breaks": {
+    "r1_V3_TC_kmol_m3bed_h": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "gamma_i = 1 in the equilibrium (ideal gas)"
+    ],
+    "r1_V3_eq19_gap": [
+      "Ka not squared in Eq 1",
+      "Eq 19 prefactor 1.7698e14"
+    ],
+    "r1_eta_eq_TC": [
+      "Ka not squared in Eq 1",
+      "gamma_i = 1 in the equilibrium (ideal gas)"
+    ],
+    "r1_eta_eq_fugacity_shift": [
+      "Ka not squared in Eq 1",
+      "gamma_i = 1 in the equilibrium (ideal gas)"
+    ],
+    "r1_eta_eq_route_gap": [
+      "Ka not squared in Eq 1",
+      "gamma_i = 1 in the equilibrium (ideal gas)"
+    ],
+    "r1_factored_form_gap": [
+      "Ka not squared in Eq 1",
+      "factored form with the exponent alpha swapped"
+    ],
+    "r1_zero_nh3_limit_gap": [
+      "Ka not squared in Eq 1",
+      "zero-ammonia limit with the exponent 2(1 - alpha)"
+    ],
+    "r2_xi_TC": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "M1 taken literally: R = 1.987 (read as metres) for R'",
+      "Eq 38 read as D proportional to P"
+    ],
+    "r2_xi_TC_eps040": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "M1 taken literally: R = 1.987 (read as metres) for R'",
+      "Eq 38 read as D proportional to P"
+    ],
+    "r2_xi_TC_eps052": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "M1 taken literally: R = 1.987 (read as metres) for R'",
+      "Eq 38 read as D proportional to P"
+    ],
+    "r2_band_low": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "M1 taken literally: R = 1.987 (read as metres) for R'",
+      "Eq 38 read as D proportional to P"
+    ],
+    "r2_band_high": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "M1 taken literally: R = 1.987 (read as metres) for R'",
+      "Eq 38 read as D proportional to P"
+    ],
+    "r2_xi39_inside_band": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "M1 taken literally: R = 1.987 (read as metres) for R'",
+      "Table I row of the neighbouring pressure",
+      "Eq 38 read as D proportional to P"
+    ],
+    "r2_bulk_flow_effect": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "M1 taken literally: R = 1.987 (read as metres) for R'",
+      "no bulk flow (diffusion-only closure) in the solve",
+      "Eq 38 read as D proportional to P"
+    ],
+    "r4_xi_TC_P150": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "M1 taken literally: R = 1.987 (read as metres) for R'",
+      "Eq 38 read as D proportional to P"
+    ],
+    "r4_xi_TC_P300": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "M1 taken literally: R = 1.987 (read as metres) for R'",
+      "Eq 38 read as D proportional to P"
+    ],
+    "r3_edge_xi_solve": [
+      "Ka not squared in Eq 1",
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "M1 taken literally: R = 1.987 (read as metres) for R'"
+    ],
+    "r3_edge_xi39": [
+      "Ka not squared in Eq 1",
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_approach_gap_1m1e-2": [
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "no bulk flow (diffusion-only closure) in the solve"
+    ],
+    "r3_approach_gap_1m1e-3": [
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "no bulk flow (diffusion-only closure) in the solve"
+    ],
+    "r3_approach_ratio": [
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)",
+      "no bulk flow (diffusion-only closure) in the solve"
+    ],
+    "r3_eq_limit_T700_P225": [
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)"
+    ],
+    "r3_xi39_eq_line_T650_P150": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_eq_limit_T650_P150": [
+      "R = 8.314 in Eq 18",
+      "M1 taken literally: R = 1.987 (read as metres) for R'"
+    ],
+    "r3_xi39_eq_line_T650_P225": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_eq_limit_T650_P225": [
+      "R = 8.314 in Eq 18",
+      "M1 taken literally: R = 1.987 (read as metres) for R'"
+    ],
+    "r3_xi39_eq_line_T650_P300": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_eq_limit_T650_P300": [
+      "R = 8.314 in Eq 18",
+      "M1 taken literally: R = 1.987 (read as metres) for R'"
+    ],
+    "r3_solve_mixed_difference_scale": [
+      "R = 8.314 in Eq 18",
+      "pellet rate times (1 - eps) instead of divided by it (A1)"
+    ],
+    "r4_p_trend_solve": [
+      "Eq 38 read as D proportional to P"
+    ],
+    "r4_p_trend_eq39": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_Tstar_P150": [
+      "Table I row of the neighbouring pressure",
+      "gamma_i = 1 in the equilibrium (ideal gas)"
+    ],
+    "r3_T0_P150": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_eta_eq1_T650_P150": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_eta_zero_T800_P150": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_Tstar_P225": [
+      "Table I row of the neighbouring pressure",
+      "gamma_i = 1 in the equilibrium (ideal gas)"
+    ],
+    "r3_T0_P225": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_eta_eq1_T650_P225": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_eta_zero_T800_P225": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_Tstar_P300": [
+      "Table I row of the neighbouring pressure",
+      "gamma_i = 1 in the equilibrium (ideal gas)"
+    ],
+    "r3_T0_P300": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_eta_eq1_T650_P300": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_eta_zero_T800_P300": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_anchor_route_gap": [
+      "Table I row of the neighbouring pressure",
+      "gamma_i = 1 in the equilibrium (ideal gas)"
+    ],
+    "r3_agree_P150_low": [
+      "Table I row of the neighbouring pressure",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P150_low": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_agree_P150_mid": [
+      "Table I row of the neighbouring pressure",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P150_mid": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_agree_P150_high": [
+      "Table I row of the neighbouring pressure",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P150_high": [
+      "Table I row of the neighbouring pressure",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_P225_low": [
+      "Table I row of the neighbouring pressure",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P225_low": [
+      "Table I row of the neighbouring pressure",
+      "map solved on 50 and 100 cells",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_P225_mid": [
+      "Table I row of the neighbouring pressure",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P225_mid": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_agree_P225_high": [
+      "Table I row of the neighbouring pressure",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P225_high": [
+      "Table I row of the neighbouring pressure",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_P300_low": [
+      "Table I row of the neighbouring pressure",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P300_low": [
+      "Table I row of the neighbouring pressure",
+      "band of one reading (A2a/A3a) instead of four",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_P300_mid": [
+      "Table I row of the neighbouring pressure",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P300_mid": [
+      "Table I row of the neighbouring pressure"
+    ],
+    "r3_agree_P300_high": [
+      "Table I row of the neighbouring pressure",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P300_high": [
+      "Table I row of the neighbouring pressure",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_fail_cold_near_eq_total": [
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_fail_hot_low_total": [
+      "Table I row of the neighbouring pressure",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_fail_elsewhere_total": [
+      "Table I row of the neighbouring pressure",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_P150": [
+      "Table I row of the neighbouring pressure",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P150": [
+      "Table I row of the neighbouring pressure",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_P225": [
+      "Table I row of the neighbouring pressure",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P225": [
+      "Table I row of the neighbouring pressure",
+      "map solved on 50 and 100 cells",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_agree_P300": [
+      "Table I row of the neighbouring pressure",
+      "map solved on 50 and 100 cells",
+      "band of one reading (A2a/A3a) instead of four"
+    ],
+    "r3_fail_P300": [
+      "Table I row of the neighbouring pressure",
+      "band of one reading (A2a/A3a) instead of four",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r3_largest_grid_estimate": [
+      "map solved on 50 and 100 cells"
+    ],
+    "r3_undecided_points": [
+      "map solved on 50 and 100 cells",
+      "FAIL range rule (Eq 39 outside [0, 1]) dropped"
+    ],
+    "r2_order_min": [
+      "surface rate read at the last cell centre, not the face"
+    ],
+    "r2_order_max": [
+      "surface rate read at the last cell centre, not the face"
+    ],
+    "r2_ladder_gap_over_err": [
+      "shooting reference of the pellet without bulk flow"
+    ],
+    "r2_ladder_extrapolated": [
+      "surface rate read at the last cell centre, not the face"
+    ],
+    "r2_roundoff_over_finest": [
+      "surface rate read at the last cell centre, not the face",
+      "round-off companion on 1500 cells instead of 1600"
+    ],
+    "r4_eps_sign_negative": [
+      "eps-trend with the pellet rate times (1 - eps)"
+    ],
+    "v5_typed_constants_equal_printed": [
+      "Eq 6 constant 15,980 read as 15980"
+    ],
+    "r2_xi_uref_gap": [
+      "phi^2 taken from the default reference in the u_ref test"
+    ],
+    "v1_shoot_vs_bvp_gap": [
+      "solve_bvp route on a pellet without bulk flow"
+    ],
+    "v1_complex_step_gap": [
+      "central difference step 0.1 u_s"
+    ],
+    "v3_first_order_gap": [
+      "first-order check solved as a cylinder (nu = 1)"
+    ],
+    "r3_halfunit_threshold_ratio": [
+      "Table I printed to 3 digits"
+    ]
+  },
+  "rows": {
+    "defined": 24,
+    "recorded": 24
+  }
+}

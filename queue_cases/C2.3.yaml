@@ -13,7 +13,7 @@ reference:
   container: Industrial & Engineering Chemistry Fundamentals 7(4) 605-610 (1968)
   doi: 10.1021/i160028a013
   affiliation: Chemical Engineering Department, Rice University, Houston, Texas
-  received: 'Received for review August 31, 1967; accepted July 5, 1968'
+  received: 'Received for review November 29, 1967; accepted July 23, 1968'
   origin_not_consulted:
     citation: Temkin, M. I. & Pyzhev, V., Acta Physicochim. URSS 12 (1940) 327
     note: >
@@ -59,8 +59,8 @@ what_it_carries: >
   a printed effectiveness-factor correlation for the industrial pellet (the
   "diffusion correction" of the title) obtained by solving the pellet problem
   and correlating the result. Includes an equilibrium treatment, a
-  conversion-temperature plane figure for a stoichiometric inert-free mixture at
-  50 atm, and a comparison against the "reported exit conversions from
+  conversion-temperature plane figures for a stoichiometric inert-free mixture at
+  150 and 300 atm, and a comparison against the "reported exit conversions from
   experimental converter of Nielsen et al."
   Table I gives the constants for Equation 39 - printed, and the natural
   reproduction target.
@@ -78,10 +78,16 @@ notes: >
   transcribe Table I.
   The effectiveness-factor correlation makes this a natural consumer of B1.1
   (published) and of the C1.1 LHHW page.
-updated: '2026-08-05'
+updated: '2026-12-07'
 doi_source: >
   crossref-verified 2026-08-02, and on 2026-08-05 upgraded to
   verified-against-the-document: the DOI stem i160028a013 appears in the ACS
   download stamp printed on every page of the file, alongside volume 7, issue 4,
   first page 605. Title, authors, container, volume, issue, page range and year
   all agree with the document.
+source_decision: 'PLANNER 2026-12-07 FROM THE PAGE IMAGES. TARGET: DYSON AND SIMON, IND. ENG. CHEM. FUNDAM. 7(4)
+  605-610 (1968), READ IN FULL (PDF p. N = journal p. N + 604). Received for review November 29, 1967; accepted
+  July 23, 1968 (p. 610; the dates this file carried before 2026-12-07 belong to the preceding article on PDF p. 1).
+  Figures 2-3 are at 150 and 300 atm (not 50 atm). ORIGIN NOT CONSULTED: Temkin and Pyzhev (1940), named only in the
+  abstract and absent from the reference list; the body cites "the simple Temkin (1950) expression" (J. Phys. Chem.
+  USSR 24, 1312), also not on disk and not read.'
