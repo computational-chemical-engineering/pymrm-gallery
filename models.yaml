@@ -4557,7 +4557,7 @@ models:
       converters (cold-shot and intercooled) at 150, 225 and 300 atm test whether Eq 39 sizes the beds
       within the band of the paper's own pellet model, solved with pymrm at every quadrature node of every bed.
     section: D
-    status: planned
+    status: published
     page: pages/D3.2-dyson-simon-ammonia-converter/
     tier: T0
     priority: P1
