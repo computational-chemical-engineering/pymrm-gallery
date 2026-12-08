@@ -10,7 +10,7 @@ Figs. 1 and 2, and compares the two sets of boundary conditions through exit-cur
 - **Structures:** `S4` (transient convection-dispersion), `S7` (two-phase exchange)
 - **Reference:** Vortmeyer & Schaefer (1974), Chem. Eng. Sci. 29, 485-491,
   doi:10.1016/0009-2509(74)80059-X
-- **Status:** planned (built, awaiting review)
+- **Status:** published in `models.yaml`
 - **Runtime:** about 2 min
 - **Files:** `index.py` (the page, paired with `index.ipynb`), `model.py` (`TwoPhase`,
   `OnePhase`, `march_bdf2`, `bed_groups` and the closed forms), `test_model.py`

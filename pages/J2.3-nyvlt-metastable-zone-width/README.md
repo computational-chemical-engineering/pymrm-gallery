@@ -5,7 +5,7 @@ Nyvlt (1968) reads the nucleation order m off the slope of log b against log Dt_
 - **Structures:** `S1` (batch initial-value problem in time, closed moments)
 - **Reference:** J. Nyvlt, J. Crystal Growth 3-4, 377-383 (1968), doi 10.1016/0022-0248(68)90179-6, read in full from the page images. Mullin and Mersmann were not consulted.
 - **Data:** none used (the paper prints no table; Figures 2 to 10 are cited, not read); independent check values with a provenance sidecar
-- **Status:** planned in `models.yaml` until the maintainers publish it
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -10,7 +10,7 @@ friction, and the cheaper effective-diffusivity routes the book itself prints.
   not read; the page uses Taylor and Krishna (1993), *Multicomponent Mass Transfer*, Wiley, Example 2.1.1,
   Example 8.6.1 and the exact-solution section between them (ISBN 0-471-57417-1)
 - **Data:** the points are the book's re-plot of the profiles, read from a scan: not the published measurements
-- **Status:** planned in `models.yaml` until the maintainers publish it
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

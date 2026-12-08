@@ -10,7 +10,7 @@ moment is with the leading and with the next term and which of the two guides tr
   the 1964 paper the origin of the population balance. The page reads H. M. Hulburt and S. Katz, *Chem. Eng. Sci.* 19(8), 555-574 (1964), doi 10.1016/0009-2509(64)85047-8, in full from the page images
   (journal pages 555 to 574); no PDF and no page image is stored.
 - **Data:** none. The paper prints no table, figure or numerical example, so nothing is digitised; `data/check_values.csv` holds independent check values from a second route
-- **Status:** planned in `models.yaml` until the maintainers publish it
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

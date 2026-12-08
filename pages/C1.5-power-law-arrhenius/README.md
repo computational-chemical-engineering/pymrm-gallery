@@ -12,7 +12,7 @@ determine.
   cross-check only
 - **Data:** printed tables transcribed from page images; the Example 3.1 points have no source in the book, and the
   problem tables (Problems 2.11 and 2.13) are never treated as kinetics
-- **Status:** planned in `models.yaml` until the maintainers publish it
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

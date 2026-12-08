@@ -8,7 +8,7 @@ and figure labels against the paper's own formulas, computes the separation leng
 - **Reference:** H.-K. Rhee, R. Aris and N. R. Amundson, *Phil. Trans. R. Soc. Lond. A* 267, 419-455 (1970), doi 10.1098/rsta.1970.0050, read from the page images (sections 1 to 5 and 7 to 10). D. M. Ruthven, *Principles of Adsorption and Adsorption Processes* (1984), section 8.4 only, is the second printed route for one solute.
   Helfferich (1968, Adv. Chem. Ser. no. 79) and Rhee (1968, Ph.D. thesis, University of Minnesota), as listed in the paper's references, were **not consulted**. No PDF and no page image is stored.
 - **Data:** `rhee1970-examples.csv` and `rhee1970-fig-labels.csv` hold printed numbers typed from the page images (strings as printed); nothing is digitised. `check_values.csv` holds independent check values from a second route.
-- **Status:** planned in `models.yaml` until the maintainers publish it
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

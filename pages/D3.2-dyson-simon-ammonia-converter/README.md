@@ -7,7 +7,7 @@ with Eq 39 against the band of the paper's own pellet model, solved with pymrm a
 - **Reference:** D. C. Dyson and J. M. Simon, Ind. Eng. Chem. Fundam. 7(4), 605-610 (1968), doi 10.1021/i160028a013, read in full from the page images. Temkin and Pyzhev
   (named in the abstract, not in the reference list; 1940 is the catalogue's citation), Temkin (1950) and Nielsen's converter work were not consulted.
 - **Data:** Figure 2's contour maxima and trajectory (digitised, reading errors in the sidecars), independent check values; Table I and the rate law are loaded from page C2.3
-- **Status:** planned in `models.yaml` until the maintainers publish it
+- **Status:** published in `models.yaml`
 - **Runtime:** about 220 s with the beds in parallel on a 16-core Linux workstation (`meta.yaml` `runtime_seconds`); about 650 s serial (one core, or any platform other than Linux)
 
 ## Finding
