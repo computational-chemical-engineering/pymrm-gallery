@@ -34,13 +34,13 @@ reference_read_from:
     The paper prints no table, no worked example, no fitted k or m and not its three cooling rates; its Figures 2 to 10 are cited, not read. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 142
+runtime_seconds: 185
 datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - Eq. (16) follows exactly from Eqs. (11) to (15) (identity), and in a batch cooling model that removes the nucleated mass the count detection gives a three-rate slope m_app of 5.001 <!-- claim: r2_m_app_nref1e-4 --> against m + 1 (verdict a, window 0.01) while the supersaturation peak gives 3.598 <!-- claim: r3_m_app_gref1e-6 --> at negligible growth and tends to (m + 3g + 3)/4 = 2.5 <!-- claim: r3_growth_limit_exponent --> at dominant growth"
-  - "Eqs. (11) and (15) cannot hold together in the page's balance: min(R11, R15) is at most Pi_4 = 0.764 <!-- claim: r2_Pi_m4 --> at every event of the page's grids; all 12 <!-- claim: r4_outside_ci_count --> model values of m_app lie outside the confidence interval of a three-rate fit at the chosen error, the nearest by 0.053 <!-- claim: r4_ci_margin -->; m and m + 1 are separable only below m* = 5.986 <!-- claim: r4_mstar -->"
+  - "PRIMARY - Eq. (16) follows exactly from Eqs. (11) to (15) (identity), and in a batch cooling model that removes the nucleated mass the count detection gives a three-rate slope m_app of 5.001 <!-- claim: r2_m_app_nref1e-4 --> against m + 1 (verdict a, window 0.01) while the supersaturation peak gives 3.598 <!-- claim: r3_m_app_gref1e-6 --> at the grid's smallest growth and tends to (m + 3g + 3)/4 = 2.5 <!-- claim: r3_growth_limit_exponent --> at dominant growth, while with less growth than the grid it rises slowly toward m and enters the three-rate interval below gam_ref = 4.8e-8 <!-- claim: r3_gref_enter_ci -->"
+  - "Eqs. (11) and (15) cannot hold together in the page's balance: min(R11, R15) is at most Pi_4 = 0.764 <!-- claim: r2_Pi_m4 --> at every event of the page's grids; all 12 <!-- claim: r4_outside_ci_count --> model values of m_app on the page's grids lie outside the confidence interval of a three-rate fit at the chosen error, the nearest by 0.053 <!-- claim: r4_ci_margin -->; m and m + 1 are separable only below m* = 5.986 <!-- claim: r4_mstar -->"
 
 adds: >
   pymrm contributes newton for each Crank-Nicolson step of the five-unknown model, find_roots for the detection events, the bound and the separation limit, and observed_orders for the step ladders. It adds no capability that scipy lacks: solve_ivp with events does the same job and the check values use it. What the page adds to the paper is the question and its measurement.

@@ -162,14 +162,15 @@ fmt = cf.fmt
 rows_ = [
     ("m", f"{Mo:g}", "-", "nucleation order of Eq. (8); one order chosen, results for other m only through the closed forms"),
     ("g", f"{Go:g}", "-", "growth order of $G = k_g P^g$; one order chosen"),
-    ("b", ", ".join(f"{b:g}" for b in BS), "K h$^{-1}$", "the three cooling rates; the paper prints none (the $b$ axes of its Figures 2-5, read by eye, span about this range; not a claim)"),
+    ("b", ", ".join(f"{b:g}" for b in BS), "K h$^{-1}$", f"the three cooling rates; CHOSEN: a {BS[-1] / BS[0]:g}-fold span of rates typical of laboratory cooling; the paper prints no rates"),
     ("$b_{ref}$", f"{BREF:g}", "K h$^{-1}$", "reference rate at which $\\gamma_{ref}$ and $n_{ref}$ are stated"),
-    ("$c'$", f"{C0['c_prime']:g}", "kg m$^{-3}$ K$^{-1}$", "solubility slope (R1 only; the dimensionless model does not need it)"),
-    ("$\\varepsilon$", f"{C0['eps']:g}", "-", "hydrate factor of (14) (R1 only)"),
-    ("$k$", f"{C0['k']:g}", "kg$^{-3}$ m$^{9}$ h$^{-1}$", "mass rate constant of (10) at $m = 4$ (R1 only)"),
-    ("$\\kappa_0$", f"{C0['kappa0']:g}", "-", "solubility curvature $c''\\Delta t_N(b_{ref})/c'$ in the R1 test of 'dc_s/dt constant'"),
-    ("$\\sigma$", f"{C0['sigma_rel']:g}", "-", "relative error of one $\\Delta t_{max}$, taken as known (R4); not an error stated by the paper"),
-    ("seed, draws", f"{C0['seed']}, {C0['n_draw']:g}", "-", "Monte Carlo of R4"),
+    ("$c'$", f"{C0['c_prime']:g}", "kg m$^{-3}$ K$^{-1}$", "solubility slope (R1 only; the dimensionless model does not need it); an R1 test value, the identity holds for any"),
+    ("$\\varepsilon$", f"{C0['eps']:g}", "-", "hydrate factor of (14) (R1 only); an R1 test value, the identity holds for any"),
+    ("$k$", f"{C0['k']:g}", "kg$^{-3}$ m$^{9}$ h$^{-1}$", "mass rate constant of (10) at $m = 4$ (R1 only); an R1 test value, the identity holds for any"),
+    ("$\\kappa_0$", f"{C0['kappa0']:g}", "-", "solubility curvature $c''\\Delta t_N(b_{ref})/c'$ in the R1 test of 'dc_s/dt constant'; a mild curvature, so that the test asks whether a curvature of that size matters for the slope (the bound `r1_curv_shift`; a larger value is its break row)"),
+    ("$\\sigma$", f"{C0['sigma_rel']:g}", "-", "relative error of one $\\Delta t_{max}$, taken as known (R4); assumed, the paper states none; the largest value for which verdict (e) holds is printed in R4"),
+    ("$h_0$ (peak march)", f"{M.h0_peak(1.0):g} min(1, $\\gamma^{{{-3 / (Mo + 3 * Go + 3):g}}}$)", "-", "level-0 step of the peak march, the step ladder is $h_0/2^k$ with $k = 4, 5$; the step shrinks with the growth-limit scale $\\gamma^{-3/(m+3g+3)}$ of R3, so that the peak, which moves to shorter times as $\\gamma$ grows, is resolved by about the same number of steps; the second order of the ladder is confirmed in V2"),
+    ("seed, draws", f"{C0['seed']}, {C0['n_draw']:g}", "-", "Monte Carlo of R4; the seed fixes the draws, and the draws are enough that the seed moves the two Monte Carlo results by less than the tolerance divided by three (asserted in R4, which prints the 12-seed spread)"),
 ]
 display(Markdown("| quantity | value | unit | role |\n|---|---|---|---|\n" + "\n".join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows_)))
 say("The count and peak groups are scanned on $n_{ref}$ = <<nr>> and $\\gamma_{ref}$ = <<gr>> (CHOSEN grids). **Assumptions:** linear cooling from saturation; $\\mathrm{d}c_s/\\mathrm{d}t$ constant except in the R1 curvature test; "
@@ -323,6 +324,42 @@ def part_peak(check, growth_factor=1.0, observable="peak", ph=None):
     return out
 
 
+ENTER_LG = (-9.0, -3.0)      # bracket of log10(gam_ref) for the crossing of the peak m_app and the interval's lower end
+ENTER_DEG = 6                # Chebyshev degree of the interpolant of the peak m_app over the bracket
+_ENTER_CACHE = {}
+
+
+def peak_m_app(lg, ph=None):
+    """Peak ``m_app`` at ``gam_ref = 10**lg`` by the page's route: CN march, Richardson on levels (4, 5), three rates."""
+    gams = [gam_at(10.0 ** lg, b) for b in BS]
+    return cf.m_app([M.event_richardson(g_, "peak", M.h0_peak(g_), None, ph)["s"] for g_ in gams], C0)
+
+
+def part_enter(sigma_rel=None):
+    """``gam_ref`` at which the peak ``m_app`` equals the lower end of the 95 % interval (one root by ``find_roots`` on log10).
+
+    The peak ``m_app`` is marched at Chebyshev nodes of the bracket (cached: the nodes do not depend on ``sigma_rel``), the root of the
+    interpolant minus the lower end is found, and the page's own route is then run at the root: its distance from the lower end is the error of the interpolant.
+    """
+    nodes = 0.5 * (ENTER_LG[0] + ENTER_LG[1]) + 0.5 * (ENTER_LG[1] - ENTER_LG[0]) * np.polynomial.chebyshev.chebpts1(ENTER_DEG + 1)
+    for x_ in nodes:
+        if x_ not in _ENTER_CACHE:
+            _ENTER_CACHE[x_] = peak_m_app(x_)
+    poly = np.polynomial.Chebyshev.fit(nodes, [_ENTER_CACHE[x_] for x_ in nodes], ENTER_DEG, domain=ENTER_LG)
+    lo = cf.three_rate_stats(C0, sigma_rel)["lo"]
+    out = find_roots(lambda lg: float(poly(lg)) - lo, *ENTER_LG, n_scan=64, xtol=1e-10)
+    if len(out["roots"]) != 1:
+        raise ValueError(f"crossing of the peak m_app and the interval's lower end: {out['message']}")
+    lg = out["roots"][0]
+    gap = abs(peak_m_app(lg) - lo)
+    if gap > ENTER_TOL:
+        raise ValueError(f"the interpolant misses the page's route at the root by {gap:.1e} in m_app")
+    return {"r3_gref_enter_ci": 10.0 ** lg, "_enter_gap": gap, "_enter_lg": lg}
+
+
+ENTER_TOL = 2e-5             # m_app, the route's own error at these growth groups (set after the measurement printed in R3)
+
+
 def part_v1(check, deplete=False, theta=0.5):
     """Count event without consumption against the closed form: the planned levels (4, 5) and, labelled as chosen after the miss, (7, 8)."""
     out = {}
@@ -381,7 +418,15 @@ def part_r4(mapps, sigma_rel=None, rates=None, mc_sigma_factor=1.0, mc_z=None):
     st = cf.three_rate_stats(C, sigma_rel)
     sd, fr = cf.monte_carlo(C, sigma_rel=sigma_rel)
     dist = [max(st["lo"] - m_, m_ - st["hi"]) for m_ in mapps]
-    return {"r4_Sxx": st["sxx"], "r4_sigma_s": st["sigma_s"], "r4_mstar": st["mstar"],
+
+    def margin(sg):
+        s_ = cf.three_rate_stats(C, sg)
+        return min(max(s_["lo"] - m_, m_ - s_["hi"]) for m_ in mapps)
+
+    smax = find_roots(margin, 1e-3, 3e-2, n_scan=64, xtol=1e-12)
+    if len(smax["roots"]) != 1:
+        raise ValueError(f"sigma at which verdict (e) fails: {smax['message']}")
+    return {"r4_sigma_max_pct": 100.0 * smax["roots"][0], "r4_Sxx": st["sxx"], "r4_sigma_s": st["sigma_s"], "r4_mstar": st["mstar"],
             "r4_ci_lo": st["lo"], "r4_ci_hi": st["hi"], "r4_mc_sigma_gap": abs(sd / st["sigma_s"] - 1.0),
             "r4_mc_exclusion_gap": abs(fr - 0.5),
             "r4_outside_ci_count": int(sum(d_ > 0 for d_ in dist)), "r4_ci_margin": min(dist),
@@ -412,7 +457,7 @@ say("The fitted slope of $\\log b$ on $\\log\\Delta t_{max}$ is <<sl:.6f>> = $m$
 # ### R2. Nyvlt's own balance with depletion ($\gamma = 0$): the bound, the count rule
 #
 # With growth off the model is Nyvlt's balance plus depletion: $\mathrm{d}u/\mathrm{d}s = 1 - u^m$, so $u < 1$ at every time (the comparison principle) and $P_N$ is a strict upper bound of $P$, approached only as $s \to \infty$.
-# Since $u$ is below $u$ of that equation, $s \ge s_0(u) = \int_0^u \mathrm{d}v/(1 - v^m)$, hence
+# For every $\gamma \ge 0$ the growth term is non-negative, so $\mathrm{d}u/\mathrm{d}s \le 1 - u^m$: $u < 1$ for every detection rule, and $s \ge s_0(u) = \int_0^u \mathrm{d}v/(1 - v^m)$, hence
 # $$\min(R_{11}, R_{15}) \le \Pi_m = \max_u \min\big(u^m,\ u/s_0(u)\big),$$
 # the root of $u^{*\,m-1}s_0(u^*) = 1$: Eqs. (11) and (15) cannot hold together in this model, less badly as $m$ grows. The bound is attained by the gam = 0 count event at $n^* = s_0(u^*) - u^*$, where $R_{11} = R_{15} = \Pi_m$.
 # **Count rule:** for $\gamma = 0$ the event is $F(u_d) = n$ with $F(u) = \int_0^u v^m/(1 - v^m)\,\mathrm{d}v$ and $\delta = u_d + n$ (elementary at $m = 4$: $F = -u + (\mathrm{artanh}\,u + \arctan u)/2$). Without depletion
@@ -444,16 +489,26 @@ for nr in cf.N_REF:
 #
 # With growth on, the peak of $u$ is the PEAK event. In the growth-dominated limit ($r_z \to 0$, $\gamma \to \infty$) the scaling $u = \lambda x$, $s = \lambda\theta$ with $\lambda = (6\gamma^3)^{-1/(m+3g+3)}$ leaves a parameter-free system, so
 # $\Delta t_P \propto b^{4/(m+3g+3)}$ and $m_{app} \to (m + 3g + 3)/4$ exactly; the leading correction (the birth size) scales as $\gamma^{-m/(m+3g+3)}$. At the other end ($\gamma \to 0$, negligible growth) the peak is where
-# nucleation consumption balances the cooling, $f_N = R_{11} \to 1$ and $m_{app}$ approaches the Nyvlt value only through (15), not (11) (R15 below).
+# nucleation consumption balances the cooling, $f_N = R_{11} \to 1$ and $m_{app}$ tends to $m$ only logarithmically; on the grid it is (15) that fails, not (11) (R15 below).
 
 # %%
 t0 = time.time()
 R3 = part_peak(CHECK)
 T_R3 = time.time() - t0
+t0 = time.time()
+R3e = part_enter()
+T_ENTER = time.time() - t0
+_lo0 = cf.three_rate_stats(C0)["lo"]
+assert R3e["_enter_gap"] < ENTER_TOL
+ENTER_RADAU = abs(cf.m_app([cf.ode_event(gam_at(R3e["r3_gref_enter_ci"], b), "peak")[0] for b in BS], C0) - _lo0)   # independent integrator at the root
 print(f"{'gam_ref':>8} {'delta_P':>10} {'u_P':>10} {'f_N=R11':>11} {'R15':>9} {'m_app':>8}")
 for gr in cf.GAM_REF:
     t = fmt(gr)
     print(f"{gr:8g} {R3[f'r3_delta_p_gref{t}']:10.6f} {R3[f'r3_uP_gref{t}']:10.7f} {R3[f'r3_fN_gref{t}']:11.4e} {R3[f'r3_R15_gref{t}']:9.5f} {R3[f'r3_m_app_gref{t}']:8.5f}")
+say("**Below the grid.** The peak $m_{app}$ keeps rising as growth falls below the smallest $\\gamma_{ref}$ of the grid (the peak slope tends to $m$ only logarithmically, $\\delta_P \\sim \\ln(1/\\gamma)/m$). "
+    "Marching the page's own route (CN, Richardson on levels (4, 5)) at <<nn:d>> Chebyshev nodes of $\\log_{10}\\gamma_{ref} \\in$ [<<l0:g>>, <<l1:g>>] and finding the root of the interpolant minus the lower end <<lo:.4f>> of the three-rate interval (one root, `find_roots`), "
+    "the peak $m_{app}$ enters the interval at $\\gamma_{ref}$ = <<ge:.4e>>. The page's route at that root is <<gp:.1e>> from the lower end (the interpolant's error, limit <<tl:.0e>>), and scipy's Radau at the root is <<gr:.1e>> from it.",
+    nn=ENTER_DEG + 1, l0=ENTER_LG[0], l1=ENTER_LG[1], lo=_lo0, ge=R3e["r3_gref_enter_ci"], gp=R3e["_enter_gap"], tl=ENTER_TOL, gr=ENTER_RADAU)
 say("With Nyvlt's (15) as the observable ($\\Delta t = P_{max}/c'$, i.e. $u_P$ in place of $\\delta$) at $\\gamma_{ref}$ = <<g1:g>> the same data give $m_{app}$ = <<m15:.5f>>: at negligible growth the peak sits where (11) holds "
     "($f_N$ = <<fn:.6f>>) and the miss is (15), not (11). The growth limit is $m_{app} \\to (m + 3g + 3)/4$ = <<lim:g>>; at $\\gamma_{ref}$ = <<g6:g>> the page finds <<m6:.5f>>.",
     g1=1e-6, m15=R3["r3_m_app_obs15_gref1e-6"], fn=R3["r3_fN_gref1e-6"], lim=(Mo + 3 * Go + 3) / 4, g6=1e6, m6=R3["r3_m_app_gref1e6"])
@@ -501,9 +556,10 @@ print(f"{'rule, grid point':<24} {'m_app':>8} {'distance outside the interval':>
 for lab, m_ in zip(labels_, mapps_base):
     print(f"{lab:<24} {m_:8.4f} {max(R4['r4_ci_lo'] - m_, m_ - R4['r4_ci_hi']):30.4f}")
 say("$S_{xx}$ = <<sxx:.5f>>, $\\sigma_s$ = <<ss:.6f>>, the 95 % interval at $m$ = <<m:g>> is [<<lo:.4f>>, <<hi:.4f>>], and $m^*$ = <<ms:.4f>> (root by `find_roots`, closed form agrees to <<cg:.0e>>). "
+    "With the assumed $\\sigma$ = <<sg:g>> %, verdict (e) (all 12 values outside the interval) holds up to $\\sigma$ = <<smx:.2f>> % (the root, by `find_roots`, of the smallest distance outside the interval). "
     "The Monte Carlo reproduces $\\sigma_s$ to <<mg:.1e>> and the exclusion fraction to <<fg:.1e>> (tolerance 5e-3; the seed spread over 12 seeds is <<s1:.1e>> and <<s2:.1e>>, three times the larger is below it).",
     sxx=R4["r4_Sxx"], ss=R4["r4_sigma_s"], m=Mo, lo=R4["r4_ci_lo"], hi=R4["r4_ci_hi"], ms=R4["r4_mstar"], cg=R4["_mstar_closed_gap"],
-    mg=R4["r4_mc_sigma_gap"], fg=R4["r4_mc_exclusion_gap"], s1=spread_sd, s2=spread_fr)
+    mg=R4["r4_mc_sigma_gap"], fg=R4["r4_mc_exclusion_gap"], s1=spread_sd, s2=spread_fr, sg=100 * C0["sigma_rel"], smx=R4["r4_sigma_max_pct"])
 fig, ax = plt.subplots(figsize=(5.5, 4))
 mgrid = np.linspace(1.0, 12.0, 100)
 zs = R4["r4_sigma_s"] * cf.three_rate_stats(C0)["z"]
@@ -565,7 +621,7 @@ say("(a) count $m_{app}$ at $n_{ref}$ = 1e-4: <<ma:.5f>>, <<ga:.5f>> from $m + 1
     nb=VERD["b_count"], nt=len(cf.GAM_REF), mb=VERD["b_margin"], lg=VERD["b_lim"], rb="met" if VERD["b_count"] == 7 and VERD["b_lim"] <= 0.005 else "missed",
     fc=VERD["c"], rc="met" if VERD["c"] >= 0.9999 else "missed",
     dm=VERD["d"], p4=R2b["r2_Pi_m4"], dn=VERD["d_n"], rd="met" if VERD["d"] <= R2b["r2_Pi_m4"] and VERD["d_n"] <= 1e-8 else "missed",
-    ne=VERD["e"], em=VERD["e_margin"], ml=min(mapps_base[5:]), lo=R4["r4_ci_lo"], re="met" if VERD["e"] == 12 else "missed")
+    ne=VERD["e"], em=VERD["e_margin"], ml=max(mapps_base[5:]), lo=R4["r4_ci_lo"], re="met" if VERD["e"] == 12 else "missed")
 
 # %% [markdown]
 # ## Claims and the break table
@@ -586,7 +642,7 @@ def finalise(M_):
     return out
 
 
-M0 = finalise({**R1, **R2b, **R2, **R3, **R4, **V1, **V2, **V3})
+M0 = finalise({**R1, **R2b, **R2, **R3, **R3e, **R4, **V1, **V2, **V3})
 MARGIN = {"r3_peak_below_count": R3["_peak_below_margin"], "r4_outside_ci_count": R4["r4_ci_margin"]}
 STRUCT = {
     "r1_slope_gap": "Eq. (16) is the logarithm of the chain (11)-(15), so the slope of log b on log Dt is m by algebra: an identity no argument of the page moves",
@@ -641,14 +697,14 @@ for name, v in M0.items():
     elif isinstance(v, (bool, int, np.integer)):
         claims.exact(name, v)
     else:
-        claims.value(name, v, rtol=1e-3 if name == "v1_nodepl_gap" else 1e-6, atol=1e-18 if name == "v1_nodepl_gap" else 0.0)
+        claims.value(name, v, rtol=1e-3 if name in ("v1_nodepl_gap", "r3_gref_enter_ci") else 1e-6, atol=1e-18 if name == "v1_nodepl_gap" else 0.0)
     nreg += 1
 print(f"{nreg} claims registered")
 
 # %%
 from functools import partial
 
-P_ = dict(r1=part_r1, bound=part_bound, count=partial(part_count, CHECK, REF), peak=partial(part_peak, CHECK),
+P_ = dict(r1=part_r1, bound=part_bound, count=partial(part_count, CHECK, REF), peak=partial(part_peak, CHECK), enter=part_enter,
           v1=partial(part_v1, CHECK), v2=partial(part_v2, CHECK), v3=partial(part_v3, CHECK), r4=partial(part_r4, mapps_base))
 
 
@@ -668,7 +724,7 @@ DEFECTS = [
     row("peak read through Nyvlt's (15)", ("peak", dict(observable="eq15"))),
     row("deposition read from the first moment", ("peak", dict(ph=dict(dep_moment=1))), ("v3", dict(dep_moment=1)), ("v2", dict(dep_moment=1))),
     row("growth rate constant times 1e3", ("peak", dict(growth_factor=1e3))),
-    row("sigma of one Dt_max", ("r4", dict(sigma_rel=0.03))),
+    row("sigma of one Dt_max", ("r4", dict(sigma_rel=0.03)), ("enter", dict(sigma_rel=0.03))),
     row("three rates 2, 5, 10 K/h", ("r4", dict(rates=(2.0, 5.0, 10.0)))),
     row("Monte Carlo errors scaled", ("r4", dict(mc_sigma_factor=1.1))),
     row("Monte Carlo exclusion test at a one-sided quantile", ("r4", dict(mc_z=1.645))),
@@ -722,13 +778,13 @@ print(f"\nbreak table run time (here {time.time() - T_BREAK:.0f} s)")
 
 # %%
 say("**Eq. (16) follows exactly from (11)-(15), but in a batch cooling model that removes the nucleated mass the two premises never hold together: $\\min(R_{11}, R_{15}) \\le \\Pi_4$ = <<p4:.3f>> at every event of the page's grids. "
-    "The slope of the three-rate line is therefore not $m$: at $m$ = <<m:g>>, $g$ = <<g:g>> it is $m + 1$ (<<c:.3f>> at one count threshold of the grid) for a nucleus-count detection before depletion, and from <<pk:.3f>> down to $(m + 3g + 3)/4$ = <<lim:g>> "
-    "for the supersaturation peak as growth goes from negligible (where (11) holds to <<fn:.0e>>) to dominant. At a <<sg:g>> % error on $\\Delta t_{max}$ a three-rate fit tells $m$ from $m + 1$ only below $m^*$ = <<ms:.3f>>.** "
-    "All <<ne:d>> of 12 model values of $m_{app}$ lie outside the confidence interval of a three-rate fit at $m$ = <<m:g>>; the nearest is <<l:.3f>> against the lower end <<lo:.3f>> (margin <<mg:.3f>>). "
+    "The slope of the three-rate line is therefore not $m$: at $m$ = <<m:g>>, $g$ = <<g:g>> it is $m + 1$ (<<c:.3f>> at one count threshold of the grid) for a nucleus-count detection before depletion, and from <<pk:.3f>> at the grid's smallest growth (where (11) holds to <<fn:.0e>>) down to $(m + 3g + 3)/4$ = <<lim:g>> "
+    "for the supersaturation peak as growth becomes dominant; with less growth the peak slope rises slowly toward $m$ and enters the three-rate interval below $\\gamma_{ref}$ = <<ge:.1e>>. At a <<sg:g>> % error on $\\Delta t_{max}$ a three-rate fit tells $m$ from $m + 1$ only below $m^*$ = <<ms:.3f>>.** "
+    "All <<ne:d>> of 12 model values of $m_{app}$ on the page's grids lie outside the confidence interval of a three-rate fit at $m$ = <<m:g>>; the nearest is <<l:.3f>> against the lower end <<lo:.3f>> (margin <<mg:.3f>>). "
     "This is a result for the page's model and its two chosen detection rules, at $m$ = <<m:g>> and $g$ = <<g:g>>; the paper defines no detection rule, so the page does not say which rule its measurements follow.",
     p4=PI4, m=Mo, g=Go, c=R2["r2_m_app_nref1e-4"], pk=R3["r3_m_app_gref1e-6"], lim=(Mo + 3 * Go + 3) / 4, fn=1.0 - R3["r3_fN_gref1e-6"], sg=100 * C0["sigma_rel"],
-    ms=R4["r4_mstar"], ne=R4["r4_outside_ci_count"], l=min(mapps_base[5:]), lo=R4["r4_ci_lo"], mg=R4["r4_ci_margin"])
-print(f"run times: check rows (here {T_CHECK:.0f} s), count marches (here {T_R2:.0f} s), peak marches (here {T_R3:.0f} s), validation (here {T_V:.0f} s), break table (here {time.time() - T_BREAK:.0f} s)")
+    ms=R4["r4_mstar"], ne=R4["r4_outside_ci_count"], l=max(mapps_base[5:]), lo=R4["r4_ci_lo"], mg=R4["r4_ci_margin"], ge=R3e["r3_gref_enter_ci"])
+print(f"run times: check rows (here {T_CHECK:.0f} s), count marches (here {T_R2:.0f} s), peak marches (here {T_R3:.0f} s), crossing below the grid (here {T_ENTER:.0f} s), validation (here {T_V:.0f} s), break table (here {time.time() - T_BREAK:.0f} s)")
 
 # %% [markdown]
 # **What the page does not claim.** That any salt's $m$ or $k$ is wrong (no data are used); anything about the linearity of Figures 2-5 (not read); which detection rule is right (the paper defines none); that the offset $m + 1$ is new
@@ -748,7 +804,7 @@ print(f"run times: check rows (here {T_CHECK:.0f} s), count marches (here {T_R2:
 # `model.py` holds `march_event(gam, rule, h, level, ph, theta)` for any $\gamma$ and detection rule, the ladder and Richardson helpers, and the switches `ph` (`m`, `g`, `nm`, `deplete`, `bs`, `dep_moment`, `inconsistent_y3`) that the break table uses;
 # `closed_form.py` holds Nyvlt's closed form, the count quadrature, the bound, the growth limit and the three-rate statistics with one constants dictionary `CONST`. To adapt: change `m`, `g` and the grids in `CONST`, or add a detection rule as
 # another event function of the state. **What this page hands to page J2.2** (the MSMPR crystalliser, planned): the kinetic forms $B = k_N P^m$ and $G = k_g P^g$, the groups $\gamma$ and $n$, and the rule that a zone-width $(k, m)$ is not a nucleation law until its
-# detection rule is fixed. **Related pages:** `J2.1` (the size-resolved population balance and the moment closure used here; under review when this page was built, referred to by its ID), `J2.2` (planned), `J2.6` (Smoluchowski's closed forms read against
+# detection rule is fixed. **Related pages:** `J2.1` (the size-resolved population balance and the moment closure used here), `J2.2` (planned), `J2.6` (Smoluchowski's closed forms read against
 # printed counts: a data page, where this page has none) and `J2.7` (a steady population balance with breakage and coalescence kernels; this page has no kernel and no size grid).
 #
 # ## References
@@ -762,7 +818,7 @@ print(f"run times: check rows (here {T_CHECK:.0f} s), count marches (here {T_R2:
 SAYS = {
     "r2_Pi_m4": ["0.764"], "chosen_m": ["4"], "chosen_g": ["1"], "r2_m_app_nref1e-4": ["5.001"], "r3_m_app_gref1e-6": ["3.598"],
     "r3_growth_limit_exponent": ["2.5"], "chosen_sigma": ["2 %"], "r4_mstar": ["5.986"], "r4_outside_ci_count": ["12"],
-    "r4_ci_lo": ["3.651"], "r4_ci_margin": ["0.053"],
+    "r4_ci_lo": ["3.651"], "r4_ci_margin": ["0.053"], "r3_gref_enter_ci": ["4.8e-8"],
 }
 for _k, _lits in SAYS.items():
     for _lit in _lits:

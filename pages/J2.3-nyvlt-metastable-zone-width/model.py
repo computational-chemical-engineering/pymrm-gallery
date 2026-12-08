@@ -169,7 +169,7 @@ def event_richardson(gam, rule, h0, level=None, ph=None, theta=0.5, ks=(4, 5)):
 
 
 def h0_peak(gam):
-    """Level-0 step of the peak march: 0.04 up to ``gam = 1`` and shrinking as the growth-limit scale ``gam^-0.4``."""
+    """Level-0 step of the peak march: 0.04 up to ``gam = 1`` and shrinking as the growth-limit scale ``gam^-0.3`` (``gam^(-3/(m + 3g + 3))``)."""
     return 0.04 * min(1.0, (6.0 * gam ** 3) ** (-1.0 / (M_ORDER + 3.0 * G_ORDER + 3.0)) / 6.0 ** (-0.1))
 
 

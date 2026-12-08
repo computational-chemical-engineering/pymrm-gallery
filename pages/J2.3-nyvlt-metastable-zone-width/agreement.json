@@ -375,6 +375,16 @@
       "basis": "chosen",
       "note": "verdict (c): window fixed before the run"
     },
+    "r3_gref_enter_ci": {
+      "kind": "value",
+      "value": 4.844493183165191e-08,
+      "rtol": 0.001
+    },
+    "r4_sigma_max_pct": {
+      "kind": "value",
+      "value": 2.33859955012947,
+      "rtol": 1e-06
+    },
     "r4_Sxx": {
       "kind": "value",
       "value": 2.6877662904898925,
@@ -696,6 +706,9 @@
     ],
     "r4_ci_margin": [
       "0.053"
+    ],
+    "r3_gref_enter_ci": [
+      "4.8e-8"
     ]
   },
   "breaks": {
@@ -1073,6 +1086,12 @@
     ],
     "v3_rate_1e6_1e8": [
       "deposition read from the first moment [ph={'dep_moment': 1}]"
+    ],
+    "r3_gref_enter_ci": [
+      "sigma of one Dt_max [sigma_rel=0.03]"
+    ],
+    "r4_sigma_max_pct": [
+      "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
     ],
     "r4_Sxx": [
       "three rates 2, 5, 10 K/h [rates=(2.0, 5.0, 10.0)]"
