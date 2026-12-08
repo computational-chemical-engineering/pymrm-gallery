@@ -6508,7 +6508,8 @@ models:
       supersaturation-peak detection of the page's own, tests what the three-rate apparent order measures and what three rates can
       resolve. The paper prints no table or numerical fits for individual substances, and the page uses no experimental data.
     section: J
-    status: planned
+    status: published
+    page: pages/J2.3-nyvlt-metastable-zone-width/
     tier: T0
     priority: P1
     structures: [S1]
