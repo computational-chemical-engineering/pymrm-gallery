@@ -1,0 +1,40 @@
+dataset_id: rhee1970-examples
+title: "Examples 1 to 5 of Rhee, Aris and Amundson (1970): Langmuir constants, concentrations and roots omega as printed"
+status: complete
+purpose: >
+  The printed inputs (K, c^i, c^e) and the printed roots omega^i, omega^e of the five numerical examples. The page uses the printed
+  concentrations as its inputs and compares its own roots of Eq 3.13 with the printed omega, entry by entry, in half-units of the last printed digit.
+
+source:
+  authors: ["Rhee, H.-K.", "Aris, R.", "Amundson, N. R."]
+  year: 1970
+  title: "On the theory of multicomponent chromatography"
+  container: "Philosophical Transactions of the Royal Society of London A 267 (1182), 419-455"
+  doi: "10.1098/rsta.1970.0050"
+  access: "institutional access to the journal PDF (lawful access); no PDF or page image is stored in the repository"
+  licence: "all rights reserved (facts typed)"
+
+acquisition:
+  method: "typed from the 300 ppi page image; each entry is a string as printed (parse with dtype=str)"
+  tables: "the tables that precede Figures 6, 8 and 17 and the tables of Examples 2 and 3 (journal pages 438, 439, 440, 452)"
+  operator: "Claude Sonnet 5.5 (assisted), checked against the page images"
+  date: 2026-12-08
+  resolution: "as printed (three decimals for omega, up to three for c)"
+  caveats: >
+    Nothing is digitised. The omega printed for Examples 1 and 4 are not all reproduced from the printed c^i (the page reports this entry by entry and
+    does not say which values the authors used). Example 5 has two entry rows: c^e = 0.05 for 0 < tau < 3.0 and pure solvent for tau > 3.0.
+
+columns:
+  - {name: example, unit: "-", description: "example number as printed"}
+  - {name: m, unit: "-", description: "solute index"}
+  - {name: K, unit: "L/mol", description: "Langmuir constant K_m"}
+  - {name: c_i, unit: "mol/L of fluid", description: "initial concentration c^i_m as printed"}
+  - {name: c_e, unit: "mol/L of fluid", description: "entry concentration c^e_m as printed"}
+  - {name: omega_i, unit: "-", description: "root omega^i_(m) as printed (units N K, dimensionless with N in mol/L adsorbent)"}
+  - {name: omega_e, unit: "-", description: "root omega^e_(m) as printed"}
+  - {name: remark, unit: "-", description: "the remark column of Example 5"}
+  - {name: journal_page, unit: "-", description: "journal page of the table"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural Telephone, 1991). Text and data mining for scientific
+  research with lawful access is covered by Art. 15n Auteurswet.

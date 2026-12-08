@@ -1,0 +1,37 @@
+dataset_id: check-values
+title: "Independent check values for the page's closed forms and finite-volume runs at the test conditions"
+status: complete
+
+source:
+  authors: ["Rhee, H.-K.", "Aris, R.", "Amundson, N. R."]
+  year: 1970
+  title: "On the theory of multicomponent chromatography"
+  container: "Philosophical Transactions of the Royal Society of London A 267 (1182), 419-455"
+  doi: "10.1098/rsta.1970.0050"
+  access: >
+    The equations are those of Rhee, Aris and Amundson (1970): the roots (3.13) and the inverse map (3.19), the characteristic directions (4.2), the jump
+    (5.2), the constant-state recurrence (7.4, 7.5), the simple-wave and shock rules (7.6 to 7.8), the absorption and transmission formulas (9.8, 9.21 to 9.24)
+    and Example 5, together with Ruthven (1984), Eq 8.15 for a single solute. The values are not read from the paper (apart from the printed counts they are compared with)
+    but computed from its equations by a second route (companion-matrix roots against brentq, the recurrence against the inverse map, the Rankine-Hugoniot
+    relation as an ODE against the closed shock paths, an ODE in omega_1 against Eq 9.22, quadrature of the exact profile, and a plain NumPy explicit march);
+    the page's functions must reproduce them.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-11 to 1e-8) is the agreement the page must reach"
+  operator: "plan agent's script j19_check_values.py (numpy and scipy, no pymrm, no page code), 2026-12-08"
+  date: 2026-12-08
+  estimated_error: "none beyond floating point for the closed-form rows; the ODE routes carry DOP853 rtol 1e-12, within each row's rtol"
+
+conditions: >
+  Rows R1_ are the roots omega of Examples 1, 2 and 4, the printed counts, the constant and transmitted states of Examples 1, 4 and 5, and the wave-type count.
+  Rows R2_ are the shock speeds, fan edges and mid-fan states of Examples 2 and 3 and the Ruthven (8.15) value. Rows R3_ are the event positions and times of
+  Example 5 (tau0 = 3), the front and the exact A3 concentration behind it at tau = 10, 27 to 30 and 90, the exact A3 inventory at tau = 10 and the separation of A1
+  from A2. Rows V_ are an explicit finite-volume march of Example 2 at n = 100 on L = 3 to tau = 3 (upwind, and minmod on the grid with one inlet ghost cell).
+  All quantities are dimensionless.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; the prefix says the group"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

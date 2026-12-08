@@ -1,0 +1,59 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.9
+slug: rhee-multicomponent-chromatography
+title: "Equilibrium theory / shock-wave"
+section: J
+status: planned
+tier: T0
+priority: P2
+structures: [S5]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Rhee, H.-K.", "Aris, R.", "Amundson, N. R."]
+  year: 1970
+  title: "On the theory of multicomponent chromatography"
+  container: "Philosophical Transactions of the Royal Society of London A 267 (1182), 419-455"
+  doi: "10.1098/rsta.1970.0050"
+  note: >
+    Read from the page images at 300 ppi (sections 1 to 5 and 7 to 10). Helfferich (1968) and Rhee (1968), cited by the paper for the h-transformation, are not on disk and were not consulted;
+    nothing on the page is taken from them. No PDF and no page image is stored in the repository.
+
+reference_read_from:
+  authors: ["Ruthven, D. M."]
+  year: 1984
+  title: "Principles of Adsorption and Adsorption Processes"
+  container: "Wiley, section 8.4 (Eqs 8.11, 8.13, 8.15) only"
+  doi: null
+  note: >
+    The second printed route for a single solute. It prints no interaction formula and no worked numbers; chapter 9 was not consulted.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 160
+datasets:
+  - rhee1970-examples.csv
+  - rhee1970-fig-labels.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - by the paper's own transmission formula (Eq 9.21, applied as it says, k = 2 and m = 3) the three solutes of Example 5 separate at x = 4.616 <!-- claim: r3_x_gamma --> (tau = 28.04 <!-- claim: r3_tau_gamma -->), not at the printed 'about 4.7': the difference is -0.0838 <!-- claim: r3_x_gamma_minus_printed -->, outside the rounding half-width of the printed number by a margin of 0.0338 <!-- claim: r3_verdict_a_margin -->, and the closed form agrees with a Rankine-Hugoniot ODE route to at most 1e-10 <!-- claim: r3_gap_gamma -->"
+  - "a conservative finite-volume march of Eq 1.1 that uses no wave theory puts the separation point within at most 3e-3 <!-- claim: r3_up_sep_gap --> of that value for upwind and for minmod (Richardson, first order) and at least 0.08 <!-- claim: r3_up_sep_dist47 --> from the printed 4.7"
+  - "the printed tables follow from Eqs 3.13 and 3.19 for 14 <!-- claim: r1_omega_within --> of 19 <!-- claim: r1_omega_total --> non-trivial omega (the five misses are initial-state roots of Examples 1 and 4); 10 <!-- claim: r1_fig16_within --> of 15 <!-- claim: r1_fig16_total --> Fig. 16 labels are within half a printed unit and all 15 <!-- claim: r1_fig16_within_25 --> within two and a half half-units; 13 <!-- claim: r1_wave_types --> of 13 <!-- claim: r1_wave_total --> printed wave types are reproduced"
+  - "finite-volume L1 orders (finest pair of successive differences) are 0.97 <!-- claim: r2_up_shock_order --> for upwind shocks and 0.71 <!-- claim: r2_up_fan_order --> for upwind fans; minmod gives 1.00 <!-- claim: r2_mm_shock_order --> and 1.03 <!-- claim: r2_mm_fan_order -->; none is a second-order result"
+
+adds: >
+  PyMRM adds the face values and boundary handling of the explicit march (construct_convflux_upwind, interp_cntr_to_stagg_tvd with minmod, construct_div) and the helpers find_roots and observed_orders.
+  It adds no capability beyond NumPy and SciPy here: the SSP-RK2 integrator, the f to c inversion and every closed form are NumPy and SciPy, and there is no newton and no NumJac.
+
+agreement: >
+  The closed forms agree with second routes (a Rankine-Hugoniot ODE, an ODE in omega_1, quadrature, the recurrence against the inverse map) to at most 1e-10 <!-- claim: r3_gap_gamma -->; the
+  conservation residual of the march is at most 1e-12 <!-- claim: r2_conservation --> of the pulse inventory.
+
+caveats: >
+  The paper does not say how 4.7 was obtained and the page does not claim the authors erred; it reports the disagreement and its size. Nothing is digitised (the figure labels are typed numbers), so no figure
+  overlay is made and nothing is said about the positions of lines in Figs. 16 or 17. The tests are for competitive Langmuir isotherms at one voidage, isothermal, without dispersion or a rate. The absorbed shock's decay is derived from Eq 9.8 as printed, not taken from the paper.

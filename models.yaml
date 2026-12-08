@@ -6375,6 +6375,42 @@ models:
     data: {tier: 6, method: table, status: complete}
     related: [J1.5, J1.6, J1.8]
 
+  - id: J1.9
+    slug: rhee-multicomponent-chromatography
+    title: "Equilibrium theory / shock-wave"
+    description: >
+      Rhee, Aris and Amundson solve the equilibrium chromatography of a Langmuir mixture with an h-transformation, shocks,
+      centred simple waves and closed forms for the interactions of waves, and their Example 5 ends with a column length
+      of "about 4.7" for the complete separation of three solutes. The page tests the printed tables and figure labels against
+      the paper's own formulas, evaluates the paper's own transmission formula for that length, and compares both with a
+      conservative finite-volume march of the balance that uses no wave theory.
+    section: J
+    status: planned
+    page: pages/J1.9-rhee-multicomponent-chromatography/
+    tier: T0
+    priority: P2
+    structures: [S5]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Rhee, H.-K.", "Aris, R.", "Amundson, N. R."]
+      year: 1970
+      container: "Philosophical Transactions of the Royal Society of London A 267 (1182), 419-455"
+      doi: 10.1098/rsta.1970.0050
+      note: >
+        Read from the page images (sections 1 to 5 and 7 to 10). Helfferich (1968) and Rhee (1968), cited by the paper for the
+        h-transformation, are not on disk and were not consulted.
+    reference_read_from:
+      authors: ["Ruthven, D. M."]
+      year: 1984
+      container: "Principles of Adsorption and Adsorption Processes (Wiley), section 8.4 only"
+      doi: null
+      note: >
+        Eqs 8.11, 8.13 and 8.15 read as the second printed route for a single solute; chapter 9 was not consulted.
+    predicts: [roots omega and states of the h-transformation, shock and simple-wave fronts of Langmuir mixtures, the column length at which three solutes separate, finite-volume orders of convergence per wave type]
+    pymrm_api: [construct_convflux_upwind, interp_cntr_to_stagg_tvd, construct_div, construct_grad, find_roots, observed_orders]
+    data: {tier: 2, method: table, status: complete}
+    related: [J1.1, J1.4, J1.5, J1.12, J1.13]
+
   - id: J1.10
     slug: van-deemter-plate-height
     title: "The van Deemter equation: the three terms, the constants they were read off, and what the Gaussian costs"
