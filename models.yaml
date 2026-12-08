@@ -6382,8 +6382,8 @@ models:
       Rhee, Aris and Amundson solve the equilibrium chromatography of a Langmuir mixture with an h-transformation, shocks,
       centred simple waves and closed forms for the interactions of waves, and their Example 5 ends with a column length
       of "about 4.7" for the complete separation of three solutes. The page tests the printed tables and figure labels against
-      the paper's own formulas, evaluates the paper's own transmission formula for that length, and compares both with a
-      conservative finite-volume march of the balance that uses no wave theory.
+      the paper's own formulas, computes the separation length from the transmission formula, and compares the computed and
+      printed lengths with an estimate from a conservative finite-volume march that uses the exact wave states to locate separation.
     section: J
     status: planned
     page: pages/J1.9-rhee-multicomponent-chromatography/
@@ -6397,8 +6397,8 @@ models:
       container: "Philosophical Transactions of the Royal Society of London A 267 (1182), 419-455"
       doi: 10.1098/rsta.1970.0050
       note: >
-        Read from the page images (sections 1 to 5 and 7 to 10). Helfferich (1968) and Rhee (1968), cited by the paper for the
-        h-transformation, are not on disk and were not consulted.
+        Read from the page images (sections 1 to 5 and 7 to 10). Helfferich (1968, Adv. Chem. Ser. no. 79) and Rhee (1968, Ph.D. thesis,
+        University of Minnesota), as listed in the paper's references, are not on disk and were not consulted.
     reference_read_from:
       authors: ["Ruthven, D. M."]
       year: 1984

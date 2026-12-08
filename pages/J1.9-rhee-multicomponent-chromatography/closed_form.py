@@ -353,7 +353,7 @@ def r1_wave_types(ex, N=NCAP, reverse=False):
 def r2_exact(jump="hugoniot", fan_sign=+1, ruthven_voidage=True, N=NCAP):
     """Examples 2 and 3: shock speeds (7.8) against (5.2), fan edges (7.6), mid-fan states by (3.19) and by (7.7), Ruthven (8.15).
 
-    ``jump="swapped"`` uses omega^l/D^r in (7.8); ``fan_sign=-1`` is Eq 7.7 as printed; ``ruthven_voidage=False`` drops the
+    ``jump="swapped"`` uses omega^i/D^r in place of omega^i/D^(k) in (7.8); ``fan_sign=-1`` is Eq 7.7 as printed; ``ruthven_voidage=False`` drops the
     factor (1 - eps) of Eq 8.15 (the defects of the break table).
     """
     S = Langmuir((5.0, 10.0, 15.0), N)

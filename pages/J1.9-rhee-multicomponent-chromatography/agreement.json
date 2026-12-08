@@ -625,7 +625,7 @@
       "pulse length tau0 = 3.6"
     ],
     "r2_shock_gap": [
-      "omega^l/D^r in the jump (7.8)"
+      "omega^i/D^r in place of omega^i/D^(k) in the jump (7.8)"
     ],
     "r2_fan_gap": [
       "Eq 7.7 with its printed sign"
