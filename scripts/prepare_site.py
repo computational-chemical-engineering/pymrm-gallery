@@ -19,6 +19,14 @@ Run by the ``build`` job of publish.yml before rendering. Two steps:
    directory's ``_metadata.yml`` into its documents, categories included, so the
    title block shows both the published and the modified date, and the listings
    can show, sort and filter by them, without editing or executing a notebook.
+3. Give every page an "Open in Colab" and a "Download notebook" link, both as
+   badges under the title (``_title-metadata.html``, from ``colab-url`` and
+   ``notebook-download``) and as margin links (``other-links``). Colab opens the
+   page's ``index.ipynb`` on GitHub at ``--gallery-ref`` (the release tag in
+   publish.yml, ``main`` by default). The download is a copy of the notebook
+   named after the page directory, put beside it and published as a page
+   resource, so the browser saves it instead of showing JSON. Every page under
+   ``pages/`` gets both links; a new page needs nothing.
 
 The dates come from the history of ``--repo`` (default: the current directory).
 When its HEAD is a release commit (``release gallery-...``, which rewrites the
@@ -30,11 +38,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 import yaml
+
+REPO_SLUG = "computational-chemical-engineering/pymrm-gallery"
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -67,6 +78,28 @@ def own_categories(nb_path: Path) -> list[str]:
     return list((yaml.safe_load(src.split("---")[1]) or {}).get("categories") or [])
 
 
+def colab_url(page: str, gallery_ref: str) -> str:
+    """Colab link that opens ``pages/<page>/index.ipynb`` at ``gallery_ref``."""
+    return (f"https://colab.research.google.com/github/{REPO_SLUG}/blob/"
+            f"{gallery_ref}/pages/{page}/index.ipynb")
+
+
+def notebook_links(page: str, gallery_ref: str) -> dict:
+    """The badge and margin-link metadata for one page directory name."""
+    colab = colab_url(page, gallery_ref)
+    download = f"{page}.ipynb"
+    return {
+        "colab-url": colab,
+        "notebook-download": download,
+        "resources": [download],
+        "other-links": [
+            {"text": "Open in Colab", "href": colab, "icon": "play-circle",
+             "target": "_blank"},
+            {"text": "Download notebook", "href": download, "icon": "download"},
+        ],
+    }
+
+
 def page_metadata(catalog_id: str, modified: str, ref: dict,
                   categories: list[str] = ()) -> dict:
     """The ``_metadata.yml`` content of one page; ``ref`` must carry a year.
@@ -95,6 +128,8 @@ def main() -> int:
                         help="confirm this directory is a disposable copy")
     parser.add_argument("--repo", type=Path, default=Path.cwd(),
                         help="git checkout to read the page history from")
+    parser.add_argument("--gallery-ref", default="main",
+                        help="git ref the Colab links open (the release tag in publish.yml)")
     args = parser.parse_args()
     if not args.copy:
         parser.error("deletes pages/*/index.py: run only in a disposable copy, with --copy")
@@ -119,12 +154,15 @@ def main() -> int:
         if not isinstance(ref.get("year"), int):
             no_year.append(page.name)
             continue
+        meta = page_metadata(catalog_id, modified, ref,
+                             own_categories(page / "index.ipynb"))
+        meta.update(notebook_links(page.name, args.gallery_ref))
+        shutil.copyfile(page / "index.ipynb", page / meta["notebook-download"])
         (page / "_metadata.yml").write_text(yaml.safe_dump(
-            page_metadata(catalog_id, modified, ref,
-                          own_categories(page / "index.ipynb")), allow_unicode=True,
-            sort_keys=False), encoding="utf-8")
+            meta, allow_unicode=True, sort_keys=False), encoding="utf-8")
     ok = len(pages) - len(missing) - len(no_year)
-    print(f"prepared {ok} of {len(pages)} pages (history at {rev})")
+    print(f"prepared {ok} of {len(pages)} pages (history at {rev}, "
+          f"Colab links at {args.gallery_ref})")
     if missing:
         print("no history for: " + ", ".join(missing), file=sys.stderr)
     if no_year:

@@ -35,3 +35,25 @@ def test_every_page_has_a_paper_year():
     missing = [p for p in pages
                if not isinstance(refs.get(p.split("-", 1)[0], {}).get("year"), int)]
     assert not missing
+
+
+def test_notebook_links_colab_and_download():
+    links = prepare_site.notebook_links("A2.4-tanks-in-series", "gallery-2026.12.09")
+    colab = ("https://colab.research.google.com/github/computational-chemical-engineering/"
+             "pymrm-gallery/blob/gallery-2026.12.09/pages/A2.4-tanks-in-series/index.ipynb")
+    assert links["colab-url"] == colab
+    assert links["notebook-download"] == "A2.4-tanks-in-series.ipynb"
+    assert links["resources"] == ["A2.4-tanks-in-series.ipynb"]
+    assert [(o["text"], o["href"]) for o in links["other-links"]] == [
+        ("Open in Colab", colab), ("Download notebook", "A2.4-tanks-in-series.ipynb")]
+    assert yaml.safe_load(yaml.safe_dump(links, sort_keys=False)) == links
+
+
+def test_site_shows_the_notebook_links():
+    """The badges and the margin-link download fix stay wired into the site."""
+    quarto = yaml.safe_load((ROOT / "_quarto.yml").read_text(encoding="utf-8"))
+    html = quarto["format"]["html"]
+    assert "templates/quarto/title-metadata.html" in html["template-partials"]
+    assert "templates/quarto/notebook-download.html" in html["include-after-body"]
+    partial = (ROOT / "templates/quarto/title-metadata.html").read_text(encoding="utf-8")
+    assert "$colab-url$" in partial and "$notebook-download$" in partial

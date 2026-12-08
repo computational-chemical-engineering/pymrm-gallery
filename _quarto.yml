@@ -62,6 +62,8 @@ format:
     citations-hover: true
     template-partials:
       - templates/quarto/title-metadata.html
+    include-after-body:
+      - templates/quarto/notebook-download.html
 
 language:
   title-block-published: "Added"

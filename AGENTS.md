@@ -216,6 +216,11 @@ no plotting and no data loading; `test_model.py` runs in seconds in its own
 pytest process with `GALLERY_OFFLINE=1`. Pages that still have a `build_page.py`
 keep it until they are refreshed; `templates/page-skeleton/` is the old layout.
 
+The "Open in Colab" and "Download notebook" badges and margin links are added to
+every page at publication (`scripts/prepare_site.py`, docs/page-infrastructure.md
+section 1.5). Do not put a Colab badge, download link or `other-links` in the
+notebook or its front matter; the page only has to run on a fresh Colab VM.
+
 Required in the notebook, in this order: Background · The published model ·
 Parameters and assumptions · The data · PyMRM implementation · Results ·
 Validation · What pymrm adds · Reuse.
