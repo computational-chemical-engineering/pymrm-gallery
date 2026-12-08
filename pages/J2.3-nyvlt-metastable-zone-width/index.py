@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Nyvlt's three-rate line: does its slope measure the nucleation order?"
-# description: "Nyvlt (1968) reads the nucleation order m off the slope of log b against log Dt_max. The same balance with the nucleated mass removed, solved with pymrm, shows what that slope measures for a nucleus-count and for a supersaturation-peak detection, and what three cooling rates can resolve."
+# description: "Nyvlt (1968) reads the nucleation order m off the slope of log b against log Dt_max. The same balance with the nucleated mass removed, solved with pymrm, tests what the three-rate apparent order measures for a nucleus-count and for a supersaturation-peak detection, and what three cooling rates can resolve."
 # categories: [sec:J, struct:S1, tier:T0, data:tier0, phase:liquid-solid]
 # date: 2026-12-07
 # ---
@@ -27,10 +27,10 @@
 # **Catalog ID:** `J2.3` · **Structures:** `S1` (batch initial-value problem in time, closed moments) · **Tier:** T0
 #
 # Nyvlt (1968) measures the metastable zone width of a cooled solution at "three different cooling rates b" (p. 379), equates the mass rate of nucleation with the supersaturation
-# rate at the zone limit (Eq. 11), and reads the nucleation order $m$ off the slope of $\log b$ against $\log \Delta t_{max}$ (Eq. 16, p. 380). The paper prints no table and no fitted number, so
-# this page tests what the printed material can decide: **(1)** is Eq. (16) exact, and **(2)** does the slope of the three-rate line equal $m$ in a batch cooling model that does not assume
-# (11) and (15) but removes the mass the nuclei take out of solution? The page proves the first, measures the second for two detection rules of its own (a nucleus count and the supersaturation peak,
-# the paper defines neither), and asks what three rates can resolve. All numbers are in the sections below, each computed by the page; no data are used and no salt is judged.
+# rate at the zone limit (Eq. 11), and reads the nucleation order $m$ off the slope of $\log b$ against $\log \Delta t_{max}$ (Eq. 16, p. 380). The paper prints no table and no numerical fits for individual substances, so
+# this page tests what the printed material can decide: **(1)** does Eq. (16) follow from (11)-(15) when the two concentration derivatives are identified, and **(2)** does the three-rate apparent order equal $m$ in a batch cooling model that does not assume
+# (11) and (15) but removes the mass the nuclei take out of solution? The page proves the identity, measures the apparent order for two detection rules of its own (a nucleus count and the supersaturation peak;
+# the paper records only the first appearance of crystals), and asks what three rates can resolve. The sections below report the chosen inputs and the computed results; no data are used and no salt is judged.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -93,14 +93,14 @@ def say(text, **v):
 #
 # **Source.** J. Nyvlt, *Kinetics of nucleation in solutions*, J. Crystal Growth **3-4**, 377-383 (1968), doi 10.1016/0022-0248(68)90179-6, read in full from the page images
 # (7 pages, journal page = PDF page + 376). **What it prints:** the nucleation law (Eqs. 1-10, pp. 377-378), the zone-limit balance (Eq. 11, p. 379), its logarithm (Eq. 12), the
-# supersaturation rate of a cooled solution (Eqs. 13-15, p. 380), the result (Eq. 16, p. 380), the undercooling ratio (p. 382), and Figures 1-10. **What it does not print:** a table, a worked
-# example, a fitted $k$ or $m$ for any substance, the three cooling rates, a detection criterion for "the first crystals", the least-squares details, or an error of $\Delta t_{max}$. Figures 2-10
+# supersaturation rate of a cooled solution (Eqs. 13-14, p. 380), the limit supersaturation (Eq. 15), the result (Eq. 16, p. 380), the undercooling ratio (p. 382), and Figures 1-10 (Fig. 1 is a schematic of the nucleation rate against the supersaturation). **What it does not print:** a table, a worked
+# example, fitted $k$ or $m$ values for individual substances, numerical values of the three cooling rates, a quantitative threshold for "the first crystals", the least-squares details, or an error of $\Delta t_{max}$. Figures 2-10
 # are cited on this page, not read; nothing is digitised. **Not consulted:** Mullin, *Crystallization*, and Mersmann, *Crystallization Technology Handbook*; the page claims nothing from them.
 #
 # **The claim under test.** The paper measures "the first crystals appeared" on cooling and the temperature at which they dissolved on slow reheating, "determined for three different cooling rates b" (p. 379).
 # It offers the linearity of the plots as support ("These plots are always linear", p. 379) and concludes that "their slopes equal to the order of nucleation m" (p. 380). The premises are Eq. (11),
 # valid "within a limited period during which it is possible to neglect the growth of just formed crystals" (p. 379), and Eq. (15), which sets the supersaturation at the limit equal to the solubility
-# slope times the measured undercooling. **The question:** the paper models no depletion of the solution by the nuclei it counts. If the nuclei are counted at the size $r_z$ of Eq. (9) and take their
+# slope times the measured undercooling. **The question:** the paper gives a rate balance at the zone limit, without tracking the solution's depletion up to that event. If the nuclei are counted at the size $r_z$ of Eq. (9) and take their
 # mass out of solution, can (11) and (15) both hold at the event, and what does the three-rate slope then measure? This page is the page's own model of that question (CHOSEN, labelled below), not the paper's.
 
 # %% [markdown]
@@ -120,7 +120,7 @@ def say(text, **v):
 #
 # Eq. (16) is the logarithm of the chain $P = c'\,\Delta t$, $A = kP^m$, $b = A/(\varepsilon c')$ with $c' = \mathrm{d}c_s/\mathrm{d}t$; it needs $\mathrm{d}c/\mathrm{d}t$ of (14) and $\mathrm{d}c_s/\mathrm{d}t$ of (15) to be one
 # number (the paper writes both; the page takes both as $c'$). It reads the same chain as: $\Delta t_{max} = \big(\varepsilon b/(k c'^{\,m-1})\big)^{1/m}$, so the slope of $\log b$ on $\log\Delta t_{max}$ is $m$ by construction.
-# The fit direction, the weights and the error model are not stated (the page fixes them in R4). Units: $c$, $c_s$, $P$ in kg m$^{-3}$ (Eq. 14 is dimensionless only for $c$ in mass per volume; the paper does not say),
+# The fit direction, the weights and the error model are not stated (the page fixes them in R4). Units: $c$, $c_s$, $P$ in kg m$^{-3}$ (the same units as $\rho_l$ in the dimensionless hydrate factor $\varepsilon$ of Eq. 14; the paper leaves the units of $c$ unstated),
 # $k$ in kg$^{1-m}$ m$^{3m-3}$ h$^{-1}$, the number rate constant $k_N$ of (8) (the paper's $k_0$ of (8); the paper uses $k_0$ for three constants) in m$^{-3}$ h$^{-1}$ (kg m$^{-3}$)$^{-m}$.
 #
 # **Misprints and unnumbered items, checked on the page images** (as printed, corrected, evidence):
@@ -131,7 +131,7 @@ def say(text, **v):
 # | p. 379 | "more that 25 different substances" | "more than 25" | p. 380 prints "more than 25 substances" |
 # | p. 382 | $\Delta t_0/\Delta t_f = (k/k_0)^{1/m}$ | $(k_f/k_0)^{1/m}$ | the captions of Figures 9 and 10 (p. 382) plot $(k_f/k_0)^{1/m}$; Eq. (16) at equal $b$, $m$, $\mathrm{d}c/\mathrm{d}t$ and $\varepsilon$ gives $(k_f/k_0)^{1/m}$ |
 #
-# **The page's model (CHOSEN, labelled).** The paper counts crystals at a size $r_z$ (Eq. 9) but writes no balance for the solution after nucleation. The page takes linear cooling from saturation,
+# **The page's model (CHOSEN, labelled).** The paper uses crystals of size $r_z$ in Eq. (9) and gives an instantaneous balance at the zone limit, without tracking subsequent solute depletion. The page takes linear cooling from saturation,
 # nuclei born at $r_z$ at the rate $B = k_N P^m$, optional growth $G = k_g P^g$ independent of size, and the deposited crystal mass returned to the solution balance as Nyvlt's $k_1$ does for cooling
 # (the factor $\varepsilon$ of (14) multiplies the deposited mass, the page's reading of (13)-(14)). With growth off the mass rate is exactly $kP^m$ of (10) and $\mathrm{d}P/\mathrm{d}\tau = 0$ is exactly (11):
 # the model contains Nyvlt's balance and adds depletion and growth. With size-independent growth the population balance closes in its moments, so no size grid is needed (page J2.1 treats the
@@ -146,13 +146,13 @@ def say(text, **v):
 #
 # **Two diagnostics at any event.** $R_{11} = kP^m/A = u^m$ (Nyvlt's (11) holds iff $R_{11} = 1$) and $R_{15} = P/(c'\Delta t) = u/s$ ((15) holds iff $R_{15} = 1$). At the supersaturation peak $R_{11}$ is the share of the deposition that is nucleation, $f_N = u_P^m$.
 #
-# **Detection rules (CHOSEN; the paper defines none, "the first crystals appeared" has no number attached).** NYVLT: $kP^m = A$ at $P = c'\Delta t$, which is $s = 1$. COUNT: the first time $y_0 = n$ (a nucleus count). PEAK: the first time $\mathrm{d}u/\mathrm{d}s = 0$
+# **Detection rules (CHOSEN; the paper observes the first appearance of crystals without specifying a quantitative threshold).** NYVLT: $kP^m = A$ at $P = c'\Delta t$, which is $s = 1$. COUNT: the first time $y_0 = n$ (a nucleus count). PEAK: the first time $\mathrm{d}u/\mathrm{d}s = 0$
 # (the supersaturation maximum, "a rapid drop in the supersaturation", p. 379). **Apparent order $m_{app}$ (CHOSEN, fixed before the run):** the least-squares slope $\hat s$ of $\ln\Delta t$ on $\ln b$ over the three rates with equal weights, $m_{app} = 1/\hat s$.
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Every value below is the page's design (CHOSEN); the paper prints none of them. They are held in one dictionary (`closed_form.CONST`) that every function of the page takes.
+# Every value below is the page's design (CHOSEN): the numbers are inputs chosen for this page. The paper gives the number of cooling rates in the text, and Figs. 2-5 show rates graphically. The notebook copies the reference parameters from `closed_form.CONST`.
 
 # %%
 C0 = dict(cf.CONST)
@@ -160,17 +160,17 @@ BS, BREF, Mo, Go = C0["b_rates"], C0["b_ref"], C0["m"], C0["g"]
 I_REF = list(BS).index(BREF)
 fmt = cf.fmt
 rows_ = [
-    ("m", f"{Mo:g}", "-", "nucleation order of Eq. (8); one order chosen, results for other m only through the closed forms"),
+    ("m", f"{Mo:g}", "-", "nucleation order of Eq. (8). The grids use one order, and R2 also evaluates the analytic bound at other orders"),
     ("g", f"{Go:g}", "-", "growth order of $G = k_g P^g$; one order chosen"),
-    ("b", ", ".join(f"{b:g}" for b in BS), "K h$^{-1}$", f"the three cooling rates; CHOSEN: a {BS[-1] / BS[0]:g}-fold span of rates typical of laboratory cooling; the paper prints no rates"),
+    ("b", ", ".join(f"{b:g}" for b in BS), "K h$^{-1}$", f"the three cooling rates (CHOSEN), spanning a factor of {BS[-1] / BS[0]:g}; the paper's text gives the number of rates, not their values"),
     ("$b_{ref}$", f"{BREF:g}", "K h$^{-1}$", "reference rate at which $\\gamma_{ref}$ and $n_{ref}$ are stated"),
     ("$c'$", f"{C0['c_prime']:g}", "kg m$^{-3}$ K$^{-1}$", "solubility slope (R1 only; the dimensionless model does not need it); an R1 test value, the identity holds for any"),
     ("$\\varepsilon$", f"{C0['eps']:g}", "-", "hydrate factor of (14) (R1 only); an R1 test value, the identity holds for any"),
     ("$k$", f"{C0['k']:g}", "kg$^{-3}$ m$^{9}$ h$^{-1}$", "mass rate constant of (10) at $m = 4$ (R1 only); an R1 test value, the identity holds for any"),
     ("$\\kappa_0$", f"{C0['kappa0']:g}", "-", "solubility curvature $c''\\Delta t_N(b_{ref})/c'$ in the R1 test of 'dc_s/dt constant'; a mild curvature, so that the test asks whether a curvature of that size matters for the slope (the bound `r1_curv_shift`; a larger value is its break row)"),
-    ("$\\sigma$", f"{C0['sigma_rel']:g}", "-", "relative error of one $\\Delta t_{max}$, taken as known (R4); assumed, the paper states none; the largest value for which verdict (e) holds is printed in R4"),
-    ("$h_0$ (peak march)", f"{M.h0_peak(1.0):g} min(1, $\\gamma^{{{-3 / (Mo + 3 * Go + 3):g}}}$)", "-", "level-0 step of the peak march, the step ladder is $h_0/2^k$ with $k = 4, 5$; the step shrinks with the growth-limit scale $\\gamma^{-3/(m+3g+3)}$ of R3, so that the peak, which moves to shorter times as $\\gamma$ grows, is resolved by about the same number of steps; the second order of the ladder is confirmed in V2"),
-    ("seed, draws", f"{C0['seed']}, {C0['n_draw']:g}", "-", "Monte Carlo of R4; the seed fixes the draws, and the draws are enough that the seed moves the two Monte Carlo results by less than the tolerance divided by three (asserted in R4, which prints the 12-seed spread)"),
+    ("$\\sigma$", f"{C0['sigma_rel']:g}", "-", "known standard deviation of the log error of one $\\Delta t_{max}$ (R4), approximately its relative standard deviation; the paper states no measurement error; R4 prints the boundary for verdict (e)"),
+    ("$h_0$ (peak march)", f"{M.h0_peak(1.0):g} min(1, $\\gamma^{{{-3 / (Mo + 3 * Go + 3):g}}}$)", "-", "level-0 step of the peak march; production uses $h_0/2^k$ with $k = 4, 5$. At large $\\gamma$ the step shrinks with the growth-limit scale $\\gamma^{-3/(m+3g+3)}$ of R3, keeping the step count approximately constant in that regime; V2 checks second order on selected ladders"),
+    ("seed, draws", f"{C0['seed']}, {C0['n_draw']:g}", "-", "Monte Carlo of R4; across the 12 seeds tested there, each result's spread is less than one third of the tolerance (asserted in R4, which prints the spreads)"),
 ]
 display(Markdown("| quantity | value | unit | role |\n|---|---|---|---|\n" + "\n".join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows_)))
 say("The count and peak groups are scanned on $n_{ref}$ = <<nr>> and $\\gamma_{ref}$ = <<gr>> (CHOSEN grids). **Assumptions:** linear cooling from saturation; $\\mathrm{d}c_s/\\mathrm{d}t$ constant except in the R1 curvature test; "
@@ -196,7 +196,7 @@ print(cite_data(meta_cv))
 # (`pymrm.checks.find_roots`, exactly one root or an error): for the count, $y_0 - n$ with the slopes of the model; for the peak, $\mathrm{d}u/\mathrm{d}s$ with the slopes along the solution. Production values are the Richardson combination of
 # the two finest levels of the ladder $h_k = h_0/2^k$ ($k = 4, 5$) at the order 2 that the ladder confirms (V2). `closed_form.py` is the second route (no import of `model.py`): Nyvlt's closed form, the quadrature of the count rule,
 # the bound $\Pi_m$ and the limit $m^*$ by `find_roots`, scipy's Radau with the event refined by switching the independent variable, a plain numpy Crank-Nicolson march, and a Monte Carlo.
-# **The contract:** every check value is reproduced by `closed_form.check_rows` before the first claim is registered, and the model is held to them in V2 and in the claim `cn_vs_check_gap`.
+# **The contract:** every check value is reproduced by `closed_form.check_rows` before the first claim is registered. V2 and the claim `cn_vs_check_gap` compare the model with the corresponding ladder and production check rows.
 
 # %%
 t0 = time.time()
@@ -438,7 +438,7 @@ def part_r4(mapps, sigma_rel=None, rates=None, mc_sigma_factor=1.0, mc_z=None):
 #
 # ### R1. Closure of Eq. (16), the p. 382 ratio, and a solubility curvature
 #
-# The chain (12) to (15) gives (16) exactly (Eq. 11 p. 379, Eqs. 13-16 p. 380). The page checks it at random parameter sets and at the test condition: the three rates give $\Delta t_N$, a log-log fit returns the slope and the intercept of (16).
+# With $\mathrm{d}c/\mathrm{d}t = \mathrm{d}c_s/\mathrm{d}t$ the chain (12) to (15) gives (16) exactly (Eq. 11 p. 379, Eqs. 13-16 p. 380). The page checks the identity at random parameter sets and, at the test condition, the three rates give $\Delta t_N$, a log-log fit returns the slope and the intercept of (16).
 # The premise "$\mathrm{d}c_s/\mathrm{d}t$ constant" is then broken by a solubility curvature, $c_s(T_{sat} - \Delta t) = c_{s0} - c'\Delta t + c''\Delta t^2/2$, for which (15) reads $P = c'\Delta t - c''\Delta t^2/2$ and $A = \varepsilon(c' - c''\Delta t)b$.
 
 # %%
@@ -447,9 +447,9 @@ dts_ = [R1[f"r1_DtN_b{b:g}"] for b in BS]
 print(f"{'b (K/h)':>8} {'Dt_N (K)':>10}")
 for b, d in zip(BS, dts_):
     print(f"{b:8g} {d:10.6f}")
-say("The fitted slope of $\\log b$ on $\\log\\Delta t_{max}$ is <<sl:.6f>> = $m$, the intercept <<ic:.6f>> against <<ic16:.6f>> read off the printed terms of (16), and the chain (11)-(15) reproduces (16) at random parameters to <<idg:.1e>> "
-    "(round-off: the identity is algebra, named structural in the claims). The p. 382 ratio $\\Delta t_0/\\Delta t_f$ at $k_f/k_0 = 2$ is <<rt:.6f>> $= 2^{1/m}$ with the corrected exponent base $k_f$. "
-    "**Curvature:** with $\\kappa_0 = c''\\Delta t_N(b_{ref})/c'$ = <<k0:g>> the three-rate slope reads $m_{app}$ = <<mc:.4f>> (a shift of <<sh:.3f>> from $m$), benign next to R2 and R3.",
+say("The fitted slope of $\\log b$ on $\\log\\Delta t_{max}$ is <<sl:.6f>> = $m$, the intercept <<ic:.6f>> against <<ic16:.6f>> read off the printed terms of (16), and, with the two concentration derivatives identified, the chain (11)-(15) reproduces (16) at random parameters to <<idg:.1e>> "
+    "(round-off: the identity is algebra, named structural in the claims). The p. 382 ratio $\\Delta t_0/\\Delta t_f$ at $k_f/k_0 = 2$ is <<rt:.6f>> $= 2^{1/m}$ with $k_f$ in the numerator of the corrected base. "
+    "**Curvature:** with $\\kappa_0 = c''\\Delta t_N(b_{ref})/c'$ = <<k0:g>>, the three-rate apparent order $m_{app}$ is <<mc:.4f>> (a shift of <<sh:.3f>> from $m$), smaller than the shifts in R2 and R3.",
     sl=Mo + R1["r1_slope_gap"], ic=R1["r1_intercept"], ic16=cf.eq16_intercept(C0), idg=R1["r1_identity_gap"], rt=CHECK["R1_ratio_p382_kf_over_k0_2"],
     k0=C0["kappa0"], mc=R1["r1_curv_m_app"], sh=R1["r1_curv_shift"])
 
@@ -459,7 +459,7 @@ say("The fitted slope of $\\log b$ on $\\log\\Delta t_{max}$ is <<sl:.6f>> = $m$
 # With growth off the model is Nyvlt's balance plus depletion: $\mathrm{d}u/\mathrm{d}s = 1 - u^m$, so $u < 1$ at every time (the comparison principle) and $P_N$ is a strict upper bound of $P$, approached only as $s \to \infty$.
 # For every $\gamma \ge 0$ the growth term is non-negative, so $\mathrm{d}u/\mathrm{d}s \le 1 - u^m$: $u < 1$ for every detection rule, and $s \ge s_0(u) = \int_0^u \mathrm{d}v/(1 - v^m)$, hence
 # $$\min(R_{11}, R_{15}) \le \Pi_m = \max_u \min\big(u^m,\ u/s_0(u)\big),$$
-# the root of $u^{*\,m-1}s_0(u^*) = 1$: Eqs. (11) and (15) cannot hold together in this model, less badly as $m$ grows. The bound is attained by the gam = 0 count event at $n^* = s_0(u^*) - u^*$, where $R_{11} = R_{15} = \Pi_m$.
+# attained at $u^*$, the root of $u^{*\,m-1}s_0(u^*) = 1$, where $\Pi_m = u^{*\,m}$: Eqs. (11) and (15) cannot hold together in this model, less badly as $m$ grows. The bound is attained by the gam = 0 count event at $n^* = s_0(u^*) - u^*$, where $R_{11} = R_{15} = \Pi_m$.
 # **Count rule:** for $\gamma = 0$ the event is $F(u_d) = n$ with $F(u) = \int_0^u v^m/(1 - v^m)\,\mathrm{d}v$ and $\delta = u_d + n$ (elementary at $m = 4$: $F = -u + (\mathrm{artanh}\,u + \arctan u)/2$). Without depletion
 # $\delta = ((m+1)n)^{1/(m+1)}$, so $\Delta t \propto b^{1/(m+1)}$ once $n(b)$ is scaled as above: **slope $m + 1$ exactly**. The local slope with depletion is $m/(1 - n/(\delta u_d^m))$, from $m + 1$ at $n \to 0$ upward without bound.
 
@@ -489,7 +489,7 @@ for nr in cf.N_REF:
 #
 # With growth on, the peak of $u$ is the PEAK event. In the growth-dominated limit ($r_z \to 0$, $\gamma \to \infty$) the scaling $u = \lambda x$, $s = \lambda\theta$ with $\lambda = (6\gamma^3)^{-1/(m+3g+3)}$ leaves a parameter-free system, so
 # $\Delta t_P \propto b^{4/(m+3g+3)}$ and $m_{app} \to (m + 3g + 3)/4$ exactly; the leading correction (the birth size) scales as $\gamma^{-m/(m+3g+3)}$. At the other end ($\gamma \to 0$, negligible growth) the peak is where
-# nucleation consumption balances the cooling, $f_N = R_{11} \to 1$ and $m_{app}$ tends to $m$ only logarithmically; on the grid it is (15) that fails, not (11) (R15 below).
+# nucleation consumption balances the cooling, $f_N = R_{11} \to 1$ and $m_{app}$ tends to $m$ only logarithmically; at the smallest growth of the grid (11) is nearly satisfied and (15) has the much larger discrepancy (see the table below).
 
 # %%
 t0 = time.time()
@@ -505,16 +505,16 @@ print(f"{'gam_ref':>8} {'delta_P':>10} {'u_P':>10} {'f_N=R11':>11} {'R15':>9} {'
 for gr in cf.GAM_REF:
     t = fmt(gr)
     print(f"{gr:8g} {R3[f'r3_delta_p_gref{t}']:10.6f} {R3[f'r3_uP_gref{t}']:10.7f} {R3[f'r3_fN_gref{t}']:11.4e} {R3[f'r3_R15_gref{t}']:9.5f} {R3[f'r3_m_app_gref{t}']:8.5f}")
-say("**Below the grid.** The peak $m_{app}$ keeps rising as growth falls below the smallest $\\gamma_{ref}$ of the grid (the peak slope tends to $m$ only logarithmically, $\\delta_P \\sim \\ln(1/\\gamma)/m$). "
-    "Marching the page's own route (CN, Richardson on levels (4, 5)) at <<nn:d>> Chebyshev nodes of $\\log_{10}\\gamma_{ref} \\in$ [<<l0:g>>, <<l1:g>>] and finding the root of the interpolant minus the lower end <<lo:.4f>> of the three-rate interval (one root, `find_roots`), "
-    "the peak $m_{app}$ enters the interval at $\\gamma_{ref}$ = <<ge:.4e>>. The page's route at that root is <<gp:.1e>> from the lower end (the interpolant's error, limit <<tl:.0e>>), and scipy's Radau at the root is <<gr:.1e>> from it.",
+say("**Below the grid.** The peak $m_{app}$ tends to $m$ logarithmically as growth tends to zero ($\\delta_P \\sim \\ln(1/\\gamma)/m$). "
+    "Marching the page's own route (CN, Richardson on levels (4, 5)) at <<nn:d>> Chebyshev nodes of $\\log_{10}\\gamma_{ref} \\in$ [<<l0:g>>, <<l1:g>>] and finding one root of the interpolant minus the lower end <<lo:.4f>> of the three-rate interval (`find_roots`) "
+    "locates an estimated crossing at $\\gamma_{ref}$ = <<ge:.4e>>. At that root the page's route is <<gp:.1e>> from the lower end in $m_{app}$ (limit <<tl:.0e>>), and scipy's Radau is <<gr:.1e>> from it.",
     nn=ENTER_DEG + 1, l0=ENTER_LG[0], l1=ENTER_LG[1], lo=_lo0, ge=R3e["r3_gref_enter_ci"], gp=R3e["_enter_gap"], tl=ENTER_TOL, gr=ENTER_RADAU)
-say("With Nyvlt's (15) as the observable ($\\Delta t = P_{max}/c'$, i.e. $u_P$ in place of $\\delta$) at $\\gamma_{ref}$ = <<g1:g>> the same data give $m_{app}$ = <<m15:.5f>>: at negligible growth the peak sits where (11) holds "
-    "($f_N$ = <<fn:.6f>>) and the miss is (15), not (11). The growth limit is $m_{app} \\to (m + 3g + 3)/4$ = <<lim:g>>; at $\\gamma_{ref}$ = <<g6:g>> the page finds <<m6:.5f>>.",
+say("With Nyvlt's (15) as the observable ($\\Delta t = P_{max}/c'$, i.e. $u_P$ in place of $\\delta$) at $\\gamma_{ref}$ = <<g1:g>> the same data give $m_{app}$ = <<m15:.5f>>. At that growth (11) is nearly satisfied at the peak "
+    "($f_N$ = <<fn:.6f>>) and (15) has the much larger discrepancy. The growth limit is $m_{app} \\to (m + 3g + 3)/4$ = <<lim:g>>; at $\\gamma_{ref}$ = <<g6:g>> the page finds <<m6:.5f>>.",
     g1=1e-6, m15=R3["r3_m_app_obs15_gref1e-6"], fn=R3["r3_fN_gref1e-6"], lim=(Mo + 3 * Go + 3) / 4, g6=1e6, m6=R3["r3_m_app_gref1e6"])
 
 # %% [markdown]
-# **The $(R_{15}, R_{11})$ plane.** Every event of the page is a point; Nyvlt's premises are the point (1, 1). The curve is the $\gamma = 0$ boundary $(u/s_0(u), u^m)$ and the shaded corner is the region the bound excludes.
+# **The $(R_{15}, R_{11})$ plane.** Each R2 count event and R3 peak grid event is a point; Nyvlt's premises are the point (1, 1). The curve is the $\gamma = 0$ boundary $(u/s_0(u), u^m)$ and the shaded corner is the region the bound excludes.
 
 # %%
 fig, axs = plt.subplots(1, 2, figsize=(11, 4.2))
@@ -542,9 +542,9 @@ fig.tight_layout()
 # %% [markdown]
 # ### R4. What three rates can resolve
 #
-# The model of the measurement (CHOSEN): $\ln\Delta t_i = s\ln b_i + c + \sigma\xi_i$ with $\sigma$ the relative error of one $\Delta t_{max}$, taken known, $\xi_i$ standard normal. The slope has standard error
-# $\sigma_s = \sigma/\sqrt{S_{xx}}$, $S_{xx} = \sum(\ln b_i - \overline{\ln b})^2$, the 95 % interval for $m$ is $[1/(s + z\sigma_s),\ 1/(s - z\sigma_s)]$, and $m$ and $m + 1$ are separable in expectation iff
-# $1/m - 1/(m+1) > z\sigma_s$, i.e. below $m^* = \big(\sqrt{1 + 4/(z\sigma_s)} - 1\big)/2$. A Monte Carlo at $m = m^*$ (seed and draws fixed in the parameters) checks both $\sigma_s$ and the exclusion fraction of 1/2 that the exact condition predicts.
+# The model of the measurement (CHOSEN): $\ln\Delta t_i = s\ln b_i + c + \sigma\xi_i$ with independent standard normal $\xi_i$ and known log-error standard deviation $\sigma$, approximately the relative standard deviation of one $\Delta t_{max}$. The slope has standard error
+# $\sigma_s = \sigma/\sqrt{S_{xx}}$, $S_{xx} = \sum(\ln b_i - \overline{\ln b})^2$, at the expected slope $s = 1/m$ the 95 % interval for $m$ is $[1/(s + z\sigma_s),\ 1/(s - z\sigma_s)]$ when both slope endpoints are positive, and its upper limit lies below $m + 1$ iff
+# $1/m - 1/(m+1) > z\sigma_s$, i.e. below $m^* = \big(\sqrt{1 + 4/(z\sigma_s)} - 1\big)/2$. A Monte Carlo at $m = m^*$ (seed and draws fixed in the parameters) checks both $\sigma_s$ and the exclusion fraction against the upper-side benchmark of 1/2.
 
 # %%
 mapps_base = [R2[f"r2_m_app_nref{fmt(n)}"] for n in cf.N_REF] + [R3[f"r3_m_app_gref{fmt(g)}"] for g in cf.GAM_REF]
@@ -556,7 +556,7 @@ print(f"{'rule, grid point':<24} {'m_app':>8} {'distance outside the interval':>
 for lab, m_ in zip(labels_, mapps_base):
     print(f"{lab:<24} {m_:8.4f} {max(R4['r4_ci_lo'] - m_, m_ - R4['r4_ci_hi']):30.4f}")
 say("$S_{xx}$ = <<sxx:.5f>>, $\\sigma_s$ = <<ss:.6f>>, the 95 % interval at $m$ = <<m:g>> is [<<lo:.4f>>, <<hi:.4f>>], and $m^*$ = <<ms:.4f>> (root by `find_roots`, closed form agrees to <<cg:.0e>>). "
-    "With the assumed $\\sigma$ = <<sg:g>> %, verdict (e) (all 12 values outside the interval) holds up to $\\sigma$ = <<smx:.2f>> % (the root, by `find_roots`, of the smallest distance outside the interval). "
+    "At the assumed $\\sigma$ = <<sg:g>> %, verdict (e) puts all 12 values outside the interval. Its boundary is $\\sigma$ = <<smx:.2f>> % (the root, by `find_roots`, of the smallest signed distance to the interval). "
     "The Monte Carlo reproduces $\\sigma_s$ to <<mg:.1e>> and the exclusion fraction to <<fg:.1e>> (tolerance 5e-3; the seed spread over 12 seeds is <<s1:.1e>> and <<s2:.1e>>, three times the larger is below it).",
     sxx=R4["r4_Sxx"], ss=R4["r4_sigma_s"], m=Mo, lo=R4["r4_ci_lo"], hi=R4["r4_ci_hi"], ms=R4["r4_mstar"], cg=R4["_mstar_closed_gap"],
     mg=R4["r4_mc_sigma_gap"], fg=R4["r4_mc_exclusion_gap"], s1=spread_sd, s2=spread_fr, sg=100 * C0["sigma_rel"], smx=R4["r4_sigma_max_pct"])
@@ -572,8 +572,8 @@ fig.tight_layout()
 # %% [markdown]
 # ## Validation
 #
-# **V1 (analytic).** With the consumption of supersaturation switched off the count event equals $((m+1)n)^{1/(m+1)}$ (Richardson on the planned levels $k = 4, 5$, window 1e-10); with depletion the $\gamma = 0$ count events equal the quadrature (R2).
-# **V2 (time step).** Ladders $h_k = h_0/2^k$, $k = 0, \dots, 5$ for the count at $n$ = 1e-2 ($h_0$ = 0.02), the peak at $\gamma$ = 1 ($h_0$ = 0.04) and the peak at $\gamma$ = 1e4 ($h_0$ = 0.004); orders from `observed_orders`, windows fixed before the run (theory 2); the level-0 values reproduce the check values of the plain numpy Crank-Nicolson march;
+# **V1 (analytic).** With the consumption of supersaturation switched off the analytic count event is $((m+1)n)^{1/(m+1)}$; the page compares it with the CN event (Richardson on the planned levels $k = 4, 5$, relative window 1e-10, missed: the measurement is printed in V1). With depletion it compares the $\gamma = 0$ count events with the quadrature (R2).
+# **V2 (time step).** Ladders $h_k = h_0/2^k$, $k = 0, \dots, 5$ for the count at $n$ = 1e-2 ($h_0$ = 0.02), the peak at $\gamma$ = 1 ($h_0$ = 0.04) and the peak at $\gamma$ = 1e4 ($h_0$ = 0.004); orders from `observed_orders`, windows fixed before the run (theory 2); the level-0 count and $\gamma = 1$ peak values reproduce the check values of the plain numpy Crank-Nicolson march;
 # the round-off companion is $\max|u + y_3 - s|/s$ over every step of every level. **V3 (growth limit).** $\delta_P/(\lambda\theta_p) - 1$ at $\gamma$ = 1e4, 1e6, 1e8 and its observed approach exponent against $m/(m + 3g + 3)$.
 # **V4 (Monte Carlo)** is in R4.
 
@@ -628,7 +628,7 @@ say("(a) count $m_{app}$ at $n_{ref}$ = 1e-4: <<ma:.5f>>, <<ga:.5f>> from $m + 1
 #
 # Every number registered below has at least one break-table row that makes its own check fail, or is labelled structural with the reason. A row injects its defect through an argument (a model switch, a physical
 # parameter, the detection rule, the method's theta, the Monte Carlo settings) into the same function that computes the claim; rows that touch only the statistics reuse the stored model values. The page reports
-# every non-finite result separately and records only finite values; a failed Newton solve raises and is reported, never skipped.
+# caught exceptions, including failed Newton solves, and records finite results, with a NaN placeholder for a row that has no finite result.
 
 # %%
 def finalise(M_):
@@ -777,18 +777,18 @@ print(f"\nbreak table run time (here {time.time() - T_BREAK:.0f} s)")
 # ## What the numbers say
 
 # %%
-say("**Eq. (16) follows exactly from (11)-(15), but in a batch cooling model that removes the nucleated mass the two premises never hold together: $\\min(R_{11}, R_{15}) \\le \\Pi_4$ = <<p4:.3f>> at every event of the page's grids. "
-    "The slope of the three-rate line is therefore not $m$: at $m$ = <<m:g>>, $g$ = <<g:g>> it is $m + 1$ (<<c:.3f>> at one count threshold of the grid) for a nucleus-count detection before depletion, and from <<pk:.3f>> at the grid's smallest growth (where (11) holds to <<fn:.0e>>) down to $(m + 3g + 3)/4$ = <<lim:g>> "
-    "for the supersaturation peak as growth becomes dominant; with less growth the peak slope rises slowly toward $m$ and enters the three-rate interval below $\\gamma_{ref}$ = <<ge:.1e>>. At a <<sg:g>> % error on $\\Delta t_{max}$ a three-rate fit tells $m$ from $m + 1$ only below $m^*$ = <<ms:.3f>>.** "
-    "All <<ne:d>> of 12 model values of $m_{app}$ on the page's grids lie outside the confidence interval of a three-rate fit at $m$ = <<m:g>>; the nearest is <<l:.3f>> against the lower end <<lo:.3f>> (margin <<mg:.3f>>). "
-    "This is a result for the page's model and its two chosen detection rules, at $m$ = <<m:g>> and $g$ = <<g:g>>; the paper defines no detection rule, so the page does not say which rule its measurements follow.",
-    p4=PI4, m=Mo, g=Go, c=R2["r2_m_app_nref1e-4"], pk=R3["r3_m_app_gref1e-6"], lim=(Mo + 3 * Go + 3) / 4, fn=1.0 - R3["r3_fN_gref1e-6"], sg=100 * C0["sigma_rel"],
+say("**With the two concentration derivatives identified, Eq. (16) follows exactly from (11)-(15). In the page's batch model the two premises never hold together: $\\min(R_{11}, R_{15}) \\le \\Pi_4$ = <<p4:.3f>> at every event of the page's grids. "
+    "At $m$ = <<m:g>>, $g$ = <<g:g>> the three-rate slope of a nucleus count is $m + 1$ without depletion and <<c:.3f>> with depletion at the count threshold <<nr:.0e>>. The peak slope is <<pk:.3f>> at the grid's smallest growth and falls to the limit $(m + 3g + 3)/4$ = <<lim:g>> "
+    "as growth becomes dominant; with less growth it rises slowly toward $m$, inside the three-rate interval below $\\gamma_{ref}$ = <<ge:.1e>>. At a <<sg:g>> % error a three-rate fit tells $m$ from $m + 1$ only below $m^*$ = <<ms:.3f>> (upper interval limit at the expected slope).** "
+    "All <<ne:d>> of 12 model values of $m_{app}$ on the page's grids lie outside the three-rate interval evaluated at the expected slope for $m$ = <<m:g>> and the chosen error; the nearest is <<l:.3f>> against the lower end <<lo:.3f>> (margin <<mg:.3f>>). "
+    "This is a result for the page's model and its two chosen detection rules, at $m$ = <<m:g>> and $g$ = <<g:g>>; the paper records the first appearance of crystals without specifying a quantitative threshold, so the page leaves its correspondence to these rules open.",
+    p4=PI4, m=Mo, g=Go, nr=cf.N_REF[1], c=R2["r2_m_app_nref1e-4"], pk=R3["r3_m_app_gref1e-6"], lim=(Mo + 3 * Go + 3) / 4, fn=1.0 - R3["r3_fN_gref1e-6"], sg=100 * C0["sigma_rel"],
     ms=R4["r4_mstar"], ne=R4["r4_outside_ci_count"], l=max(mapps_base[5:]), lo=R4["r4_ci_lo"], mg=R4["r4_ci_margin"], ge=R3e["r3_gref_enter_ci"])
 print(f"run times: check rows (here {T_CHECK:.0f} s), count marches (here {T_R2:.0f} s), peak marches (here {T_R3:.0f} s), crossing below the grid (here {T_ENTER:.0f} s), validation (here {T_V:.0f} s), break table (here {time.time() - T_BREAK:.0f} s)")
 
 # %% [markdown]
-# **What the page does not claim.** That any salt's $m$ or $k$ is wrong (no data are used); anything about the linearity of Figures 2-5 (not read); which detection rule is right (the paper defines none); that the offset $m + 1$ is new
-# (later literature on it was not consulted and nothing is cited); anything from Mullin or Mersmann; results for other $m$ or $g$ beyond the closed forms (the grids are one $m$ and one $g$); that growth kinetics can be read from zone widths;
+# **What the page does not claim.** That any salt's $m$ or $k$ is wrong (no data are used); anything about the linearity of Figures 2-5 (not read); which detection rule is right (the paper records first appearance without a quantitative threshold); that the offset $m + 1$ is new
+# (later literature on it was not consulted and nothing is cited); anything from Mullin or Mersmann; results for other $m$ or $g$ beyond the analytic relations and the R2 bound (the grids use one $m$ and one $g$); that growth kinetics can be read from zone widths;
 # that the error of $\Delta t_{max}$ is the one chosen (the paper states none); that pymrm adds a capability here.
 
 # %% [markdown]
@@ -796,12 +796,12 @@ print(f"run times: check rows (here {T_CHECK:.0f} s), count marches (here {T_R2:
 #
 # Nothing that scipy lacks. `pymrm.newton` solves each Crank-Nicolson step (five unknowns, analytic Jacobian, per-field `scale`), `pymrm.checks.find_roots` locates the detection events on the Hermite interpolant, the bound $\Pi_m$ and $m^*$,
 # and `pymrm.checks.observed_orders` reads the step ladders. scipy's `solve_ivp` with events does the same job (the check values use it, on a different integrator). The fixed-step march is chosen so that the time-step study
-# has a known order. What the page adds to the paper is the question and its measurement: whether Eq. (16) survives a balance that removes the nucleated mass, and what the three-rate slope then reads, with the windows fixed before the run.
+# has a known order. What the page adds to the paper is the question and its measurement: whether Eq. (16) survives a balance that removes the nucleated mass, and what the three-rate apparent order then reads. The planned verdict windows were fixed before the run; the crossing tolerance and the additional V1 comparison were chosen after their measurements.
 
 # %% [markdown]
 # ## Reuse
 #
-# `model.py` holds `march_event(gam, rule, h, level, ph, theta)` for any $\gamma$ and detection rule, the ladder and Richardson helpers, and the switches `ph` (`m`, `g`, `nm`, `deplete`, `bs`, `dep_moment`, `inconsistent_y3`) that the break table uses;
+# `model.py` holds `march_event(gam, rule, h, level, ph, theta)` for count and peak events within the march limit, the ladder and Richardson helpers, and the switches `ph` (`m`, `g`, `nm`, `deplete`, `bs`, `dep_moment`, `inconsistent_y3`) that the break table uses;
 # `closed_form.py` holds Nyvlt's closed form, the count quadrature, the bound, the growth limit and the three-rate statistics with one constants dictionary `CONST`. To adapt: change `m`, `g` and the grids in `CONST`, or add a detection rule as
 # another event function of the state. **What this page hands to page J2.2** (the MSMPR crystalliser, planned): the kinetic forms $B = k_N P^m$ and $G = k_g P^g$, the groups $\gamma$ and $n$, and the rule that a zone-width $(k, m)$ is not a nucleation law until its
 # detection rule is fixed. **Related pages:** `J2.1` (the size-resolved population balance and the moment closure used here), `J2.2` (planned), `J2.6` (Smoluchowski's closed forms read against

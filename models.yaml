@@ -6505,8 +6505,8 @@ models:
     description: >
       Nyvlt reads the nucleation order off the slope of the log cooling rate against the log maximum undercooling
       at three cooling rates. A batch cooling model that removes the nucleated mass, with a nucleus-count and a
-      supersaturation-peak detection of the page's own, tests what that slope measures and what three rates can
-      resolve; the paper prints no table and no number, so no data are used.
+      supersaturation-peak detection of the page's own, tests what the three-rate apparent order measures and what three rates can
+      resolve. The paper prints no table or numerical fits for individual substances, and the page uses no experimental data.
     section: J
     status: planned
     tier: T0
@@ -6521,8 +6521,8 @@ models:
     pymrm_api: [newton, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: none, status: final}
     note: >
-      Read in full from the page images. The paper prints no table, no worked example, no fitted k or m and not the
-      three cooling rates; Mullin and Mersmann (the catalogue's other references) were not consulted. The detection rules,
+      Read in full from the page images. The text gives no table, no worked example, no numerical fits for individual substances and no numerical values for the
+      three rates; Mullin and Mersmann (the catalogue's other references) were not consulted. The detection rules,
       the batch model and the three rates are the page's own choices.
     related: [J2.1, J2.2, J2.6, J2.7]
 
