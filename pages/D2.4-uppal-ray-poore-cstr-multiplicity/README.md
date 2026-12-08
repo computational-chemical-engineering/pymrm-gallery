@@ -10,7 +10,7 @@ criteria, computes the same quantities by independent routes, and counts the tes
   images (Eqs 1 to 33, Table 1, the figure captions). The page says nothing about distributed reactors.
 - **Data:** Table 1 and the printed caption and text values, transcribed from the page images as strings; no figure is digitised and
   no PDF or page image is stored
-- **Status:** planned in `models.yaml` until the maintainers publish it
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

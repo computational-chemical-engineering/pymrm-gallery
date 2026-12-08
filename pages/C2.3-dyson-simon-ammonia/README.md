@@ -8,7 +8,7 @@ This page solves the printed pellet model independently and asks where the polyn
 - **Reference:** D. C. Dyson and J. M. Simon, Ind. Eng. Chem. Fundam. 7(4), 605-610 (1968), doi 10.1021/i160028a013,
   read in full from the page images. The origin of the rate form, Temkin and Pyzhev (named in the abstract, not in the reference list; 1940 is the catalogue's citation), was not consulted.
 - **Data:** the printed constants and Table I, extracted from the page images (no figure is digitised)
-- **Status:** planned in `models.yaml` until the maintainers publish it
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
