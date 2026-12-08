@@ -1,0 +1,551 @@
+{
+  "page": "J2.1",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "v2_orders_outside_window": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.05270251251391045,
+      "min_margin": 0.001
+    },
+    "v2_orders_total": {
+      "kind": "exact",
+      "value": 24,
+      "structural": true,
+      "note": "the number of orders of the space ladders (three moments, two cases, four triples)"
+    },
+    "v2_order_min": {
+      "kind": "bound",
+      "value": 0.9994798911353512,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind: observed orders in [0.9, 1.1]"
+    },
+    "v2_order_max": {
+      "kind": "bound",
+      "value": 1.0472974874860896,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind: observed orders in [0.9, 1.1]"
+    },
+    "v2_richardson_over_estimate": {
+      "kind": "bound",
+      "value": 0.005689428185485925,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "within three Richardson error estimates"
+    },
+    "v2_m0_invariant": {
+      "kind": "bound",
+      "value": 4.474797527524594e-13,
+      "max": 1e-11,
+      "basis": "identity",
+      "note": "the total number is an invariant of the scheme up to round-off"
+    },
+    "v2_resolution_over_roundoff": {
+      "kind": "bound",
+      "value": 9662033.331624033,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "the finest successive difference at least 1000 times the round-off companion"
+    },
+    "v7_fv_miss_h64": {
+      "kind": "value",
+      "value": 5.271866523326452e-05,
+      "rtol": 0.0001
+    },
+    "v7_e1_gap": {
+      "kind": "bound",
+      "value": 8.862048095359398e-09,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "the finite-volume route within 1e-6 absolute of the exact route"
+    },
+    "v2_richardson_gap": {
+      "kind": "bound",
+      "value": 2.4655256259895564e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "the Richardson value within 1e-5 of the exact moment (planning run: 4e-12 to 2.5e-6)"
+    },
+    "v3_orders_outside_window": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.009732125728073804,
+      "min_margin": 0.001
+    },
+    "v3_orders_total": {
+      "kind": "exact",
+      "value": 18,
+      "structural": true,
+      "note": "the number of orders of the time ladders (three moments, two cases, three triples)"
+    },
+    "v3_time_gap_over_estimate": {
+      "kind": "bound",
+      "value": 0.08381748318900943,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "within three Richardson error estimates"
+    },
+    "v3_newton_iterations_max": {
+      "kind": "exact",
+      "value": 2,
+      "structural": true,
+      "note": "the system is linear: the first Newton step solves it and the second confirms a step at round-off; no argument of the page changes that"
+    },
+    "v4_tail_fraction_max": {
+      "kind": "bound",
+      "value": 1.6882327318433204e-32,
+      "max": 1e-12,
+      "basis": "chosen",
+      "note": "at most 1e-12 of any moment beyond the outer end"
+    },
+    "r2_ode_gap": {
+      "kind": "bound",
+      "value": 2.402522625288839e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "matrix exponential and DOP853 against quadrature"
+    },
+    "v1_closure_gap": {
+      "kind": "bound",
+      "value": 1.6118217871508023e-12,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "the closure formulas against the check values (their rtol is 1e-9 to 1e-11)"
+    },
+    "m2_mu0_printed_rel_gap": {
+      "kind": "value",
+      "value": -0.2116620046098644,
+      "rtol": 1e-06
+    },
+    "r3_e1_l2_tau12": {
+      "kind": "value",
+      "value": -0.0068872514040587696,
+      "rtol": 0.0001
+    },
+    "r3_e1_l3_tau12": {
+      "kind": "value",
+      "value": -0.001529665788022716,
+      "rtol": 0.0001
+    },
+    "r3_e1_l2_gap": {
+      "kind": "bound",
+      "value": 5.487693632844071e-13,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "the first-moment miss at the test time within 1e-7 absolute of the check value"
+    },
+    "r3_e1_l3_gap": {
+      "kind": "bound",
+      "value": 1.6728393843756795e-13,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "the first-moment miss at the test time within 1e-7 absolute of the check value"
+    },
+    "r3_em1_l2_tau12": {
+      "kind": "value",
+      "value": -0.013506978108714707,
+      "rtol": 0.0001
+    },
+    "r3_lambda_l2_tau12": {
+      "kind": "value",
+      "value": 9.010294261332064,
+      "rtol": 0.0001
+    },
+    "r3_lambda_min_grid": {
+      "kind": "value",
+      "value": 5.000939074286819,
+      "rtol": 0.0001
+    },
+    "r3_e1_l2_limit_abs": {
+      "kind": "value",
+      "value": 0.031754163448145745,
+      "rtol": 1e-08
+    },
+    "r3_e1_l3_limit_abs": {
+      "kind": "value",
+      "value": 0.014648705750527347,
+      "rtol": 1e-08
+    },
+    "r3_e1_l2_grid_below_limit": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.0004770818745317494,
+      "min_margin": 0.0001
+    },
+    "r3_e1_l3_grid_below_limit": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.0006372706887419821,
+      "min_margin": 0.0001
+    },
+    "r3_count_l3_better": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 7.2256070821064e-05,
+      "min_margin": 1e-06
+    },
+    "r3_grid_points": {
+      "kind": "exact",
+      "value": 17,
+      "structural": true,
+      "note": "the number of points of the page's grid"
+    },
+    "r3_static_mm1_l2_limit": {
+      "kind": "value",
+      "value": 0.8571428571428572,
+      "rtol": 1e-08
+    },
+    "r3_static_mm1_l3_miss_tau12": {
+      "kind": "value",
+      "value": -0.013632648927545787,
+      "rtol": 0.0001
+    },
+    "r3_static_mu4_l3_miss_tau12": {
+      "kind": "value",
+      "value": -0.014925568763980657,
+      "rtol": 0.0001
+    },
+    "r4_stab_in_band": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.056418026883632066,
+      "min_margin": 0.01
+    },
+    "r4_stab_ratio_min": {
+      "kind": "value",
+      "value": 0.5564180268836321,
+      "rtol": 0.0001
+    },
+    "r4_stab_ratio_limit": {
+      "kind": "value",
+      "value": 0.556350375074988,
+      "rtol": 1e-06
+    },
+    "r4_chk2_over_count": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 3.2490451361781876,
+      "min_margin": 0.5
+    },
+    "r4_chk2_ratio_min": {
+      "kind": "bound",
+      "value": 5.249045136178188,
+      "min": 5.2,
+      "basis": "chosen",
+      "note": "the lower end of the statement that the consistency check overstates the miss at least 5.2-fold"
+    },
+    "r4_chk2_ratio_limit": {
+      "kind": "value",
+      "value": 5.248655564138286,
+      "rtol": 1e-08
+    },
+    "r4_tau_cross": {
+      "kind": "value",
+      "value": 277.51000257856026,
+      "rtol": 1e-06
+    },
+    "r4_tau_cross_gap": {
+      "kind": "bound",
+      "value": 1.584621323047486e-12,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "the crossover within 1e-6 relative of the check value"
+    },
+    "r4_beyond_points": {
+      "kind": "exact",
+      "value": 12
+    },
+    "r4_worse_beyond": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.0011512543475781234,
+      "min_margin": 0.0001
+    },
+    "r4_better_below": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.001494015375377522,
+      "min_margin": 0.0001
+    },
+    "v5_gap_second_route": {
+      "kind": "bound",
+      "value": 4.150942034542027e-09,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "the closed systems by a second route within 1e-7 absolute"
+    },
+    "v5_ratio_uncertainty": {
+      "kind": "bound",
+      "value": 4.033510662507389e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "the integration uncertainty moves the ratios to |e1(2)| by at most 1e-4, far below the band margin"
+    },
+    "v6_limit_gap": {
+      "kind": "bound",
+      "value": 3.0636211689749615e-07,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "the extrapolated limits within 1e-6 absolute of the closed forms"
+    },
+    "v6_orders_outside_window": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.09793861249719904,
+      "min_margin": 0.001
+    },
+    "v6_orders_total": {
+      "kind": "exact",
+      "value": 5,
+      "structural": true,
+      "note": "the number of orders of the limit ladder (five quantities, one triple)"
+    },
+    "check_values_worst_gap": {
+      "kind": "bound",
+      "value": 5.774477473963202e-08,
+      "max": 1e-05,
+      "basis": "identity",
+      "structural": true,
+      "note": "assert_check_values raises before any claim when a row misses its rtol (1e-11 to 1e-5), so a defect in a function stops the page instead of moving this number"
+    },
+    "check_values_rows": {
+      "kind": "exact",
+      "value": 125,
+      "structural": true,
+      "note": "the number of rows of data/check_values.csv"
+    }
+  },
+  "quoted": {
+    "r3_e1_l2_limit_abs": [
+      "3.18%"
+    ],
+    "r3_e1_l3_limit_abs": [
+      "1.46%"
+    ],
+    "r3_e1_l2_grid_below_limit": [
+      "17"
+    ],
+    "r3_e1_l3_grid_below_limit": [
+      "17"
+    ],
+    "r3_count_l3_better": [
+      "17"
+    ],
+    "r3_grid_points": [
+      "17"
+    ],
+    "r4_stab_in_band": [
+      "17"
+    ],
+    "r4_chk2_over_count": [
+      "17"
+    ],
+    "r4_chk2_ratio_min": [
+      "at least 5.2"
+    ],
+    "r4_tau_cross": [
+      "277.5"
+    ],
+    "r4_worse_beyond": [
+      "12"
+    ],
+    "r4_beyond_points": [
+      "12"
+    ],
+    "v2_orders_outside_window": [
+      "0"
+    ],
+    "v2_orders_total": [
+      "24"
+    ],
+    "v3_orders_outside_window": [
+      "2"
+    ],
+    "v3_orders_total": [
+      "18"
+    ],
+    "m2_mu0_printed_rel_gap": [
+      "-0.2117"
+    ],
+    "v4_tail_fraction_max": [
+      "at most 1e-12"
+    ],
+    "v6_limit_gap": [
+      "at most 1e-6"
+    ],
+    "v5_gap_second_route": [
+      "at most 1e-7"
+    ],
+    "r2_ode_gap": [
+      "at most 1e-9"
+    ]
+  },
+  "breaks": {
+    "v2_orders_outside_window": [
+      "face velocity evaluated at rho_f + sqrt(h)/8",
+      "van Leer ConvFluxTVD in place of upwind"
+    ],
+    "v2_order_min": [
+      "face velocity evaluated at rho_f + sqrt(h)/8",
+      "van Leer ConvFluxTVD in place of upwind"
+    ],
+    "v2_order_max": [
+      "face velocity evaluated at rho_f + sqrt(h)/8",
+      "van Leer ConvFluxTVD in place of upwind"
+    ],
+    "v2_richardson_over_estimate": [
+      "nucleation flux multiplied by 1.001"
+    ],
+    "v2_m0_invariant": [
+      "face velocity evaluated at rho_f + sqrt(h)/8",
+      "nucleation flux multiplied by 1.001"
+    ],
+    "v2_resolution_over_roundoff": [
+      "face velocity evaluated at rho_f + sqrt(h)/8",
+      "nucleation flux multiplied by 1.001"
+    ],
+    "v7_fv_miss_h64": [
+      "face velocity evaluated at rho_f + sqrt(h)/8",
+      "nucleation flux multiplied by 1.001",
+      "van Leer ConvFluxTVD in place of upwind"
+    ],
+    "v7_e1_gap": [
+      "face velocity evaluated at rho_f + sqrt(h)/8",
+      "nucleation flux multiplied by 1.001"
+    ],
+    "v2_richardson_gap": [
+      "nucleation flux multiplied by 1.001"
+    ],
+    "v3_orders_outside_window": [
+      "Crank-Nicolson in place of backward Euler"
+    ],
+    "v3_time_gap_over_estimate": [
+      "nucleation flux multiplied by 1.001"
+    ],
+    "v4_tail_fraction_max": [
+      "outer end of the domain at rho = 5.2 (D) and 5.5 (L)"
+    ],
+    "r2_ode_gap": [
+      "factor n dropped from n beta1 mu_n in Eq 3.8"
+    ],
+    "r3_e1_l2_tau12": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12"
+    ],
+    "r3_e1_l3_tau12": [
+      "one-size closure in place of the level-3 closure",
+      "k3 halved in the level-3 closure"
+    ],
+    "r3_e1_l2_gap": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12"
+    ],
+    "r3_e1_l3_gap": [
+      "one-size closure in place of the level-3 closure",
+      "k3 halved in the level-3 closure"
+    ],
+    "r3_em1_l2_tau12": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12"
+    ],
+    "r3_lambda_l2_tau12": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12"
+    ],
+    "r3_lambda_min_grid": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12"
+    ],
+    "r3_e1_l2_limit_abs": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12"
+    ],
+    "r3_e1_l3_limit_abs": [
+      "k3 halved in the level-3 closure"
+    ],
+    "r3_e1_l2_grid_below_limit": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12"
+    ],
+    "r3_e1_l3_grid_below_limit": [
+      "one-size closure in place of the level-3 closure",
+      "k3 halved in the level-3 closure"
+    ],
+    "r3_count_l3_better": [
+      "one-size closure in place of the level-3 closure"
+    ],
+    "r3_static_mm1_l2_limit": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12"
+    ],
+    "r3_static_mm1_l3_miss_tau12": [
+      "Eq A.13 as printed"
+    ],
+    "r3_static_mu4_l3_miss_tau12": [
+      "Eq A.13 as printed"
+    ],
+    "r4_stab_in_band": [
+      "k3 halved in the level-3 closure"
+    ],
+    "r4_stab_ratio_min": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12",
+      "k3 halved in the level-3 closure",
+      "k3 raised by 5 % in the level-3 closure"
+    ],
+    "r4_stab_ratio_limit": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12",
+      "k3 halved in the level-3 closure",
+      "k3 raised by 5 % in the level-3 closure"
+    ],
+    "r4_chk2_over_count": [
+      "consistency checks fed the exact moments"
+    ],
+    "r4_chk2_ratio_min": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12",
+      "consistency checks fed the exact moments"
+    ],
+    "r4_chk2_ratio_limit": [
+      "one-size closure mu_(-1) = mu0^2/mu1 in place of Eq 3.12"
+    ],
+    "v1_closure_gap": [
+      "Eq A.13 as printed"
+    ],
+    "m2_mu0_printed_rel_gap": [
+      "Eq A.13 with its factorial in the M2 test"
+    ],
+    "r4_tau_cross": [
+      "k3 raised by 5 % in the level-3 closure"
+    ],
+    "r4_tau_cross_gap": [
+      "k3 raised by 5 % in the level-3 closure"
+    ],
+    "r4_beyond_points": [
+      "k3 raised by 5 % in the level-3 closure"
+    ],
+    "r4_worse_beyond": [
+      "k3 raised by 5 % in the level-3 closure"
+    ],
+    "r4_better_below": [
+      "k3 raised by 5 % in the level-3 closure"
+    ],
+    "v5_gap_second_route": [
+      "second route started at tau = 1"
+    ],
+    "v5_ratio_uncertainty": [
+      "second route started at tau = 1"
+    ],
+    "v6_limit_gap": [
+      "limit ladder at R = 20, 63, 200"
+    ],
+    "v6_orders_outside_window": [
+      "limit ladder at R = 20, 63, 200"
+    ]
+  },
+  "rows": {
+    "defined": 15,
+    "recorded": 15
+  }
+}
