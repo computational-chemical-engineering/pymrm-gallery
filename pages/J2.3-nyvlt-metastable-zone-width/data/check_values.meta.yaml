@@ -1,0 +1,33 @@
+dataset_id: check-values
+title: "Independent check values for the J2.3 page's functions (test condition TC: m = 4, g = 1, three cooling rates)"
+status: complete
+
+source:
+  authors: ["Nyvlt, J."]
+  year: 1968
+  title: "Kinetics of nucleation in solutions"
+  container: "Journal of Crystal Growth 3-4, 377-383"
+  doi: "10.1016/0022-0248(68)90179-6"
+  access: >
+    The equations are those of Nyvlt (1968): Eqs 8 to 10 (p. 378), Eqs 11 and 12 (p. 379), Eqs 13 to 16 (p. 380) and the undercooling ratio (p. 382),
+    with the page's own batch cooling model, detection rules and statistics stated in the build plan's equations file. The values are not read
+    from the paper (it prints no table and no fitted number) but computed from those equations by a second route; the rows compare nothing with printed numbers.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-11 to 5e-3) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script j23_check_values.py (numpy and scipy, no pymrm, no page code; closed forms, quadrature with scipy quad, Radau and DOP853 with the event refined by switching the independent variable, a numpy Crank-Nicolson march, a Monte Carlo with a fixed seed), 2026-12-07"
+  date: 2026-12-07
+  estimated_error: "none beyond floating point for the closed-form rows; the integration rows carry the integrator tolerance, within each row's rtol; the Monte Carlo rows carry 5e-3, at least three times their 12-seed spread"
+
+conditions: >
+  Test condition TC: m = 4, g = 1; cooling rates b = 2, 5 and 20 K/h with the reference rate 5 K/h; R1 rows with c' = 3.0 kg m^-3 K^-1, eps = 1.25, k = 0.01 kg^-3 m^9 h^-1 and
+  a solubility curvature kappa0 = 0.05 at the reference rate; R4 rows with a relative error sigma = 0.02 of one maximum undercooling. Rows R1_ are Nyvlt's closed form and its curved-solubility
+  variant, R2_ the count rule and the bound Pi_m, R3_ the supersaturation peak and the growth limit, R4_ the three-rate statistics, V_ the page's Crank-Nicolson scheme at one coarse step.
+  Dimensionless rows (the scaled time at an event, m_app, R11, R15) are named in the row; temperatures are in K.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

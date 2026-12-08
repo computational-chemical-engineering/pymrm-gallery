@@ -4,7 +4,7 @@ title: Nucleation & growth kinetics
 catalog_reference: Mullin; Mersmann; Nývlt
 priority: P1
 tier: T0
-structures: S1
+structures: [S1]
 status: unclaimed
 reference:
   authors:
@@ -23,32 +23,14 @@ paper:
     by-line "JAROSLAV NYVLT, Research Institute of Inorganic Chemistry, Usti nad Labem, Czechoslovakia",
     plus the abstract. (The OCR loses the acute accent: it prints "N~VLT".)'
 blocker: null
-notes: >
-  PRE-DISPATCH RENDER DONE, 2026-08-08 (coordinator), and it DEMOTES this case.
-  The table-vs-figure question is settled the wrong way: the paper is
-  FIGURE-ONLY. There is no table anywhere in the seven text pages. The primary
-  data - metastable zone width vs cooling rate for the four salts - are plotted
-  points on the log-log Figs. 2-5 (KCl, then three further salts in Figs. 3-5),
-  and the derived results are scatter plots too (Fig. 6 m vs molecular weight,
-  Figs. 7-10). The paper says its own dataset was reduced elsewhere: "the
-  experimental data of more than 25 substances were treated by the method of
-  least squares and yielded results whose preliminary evaluation shows some
-  interesting correlations" - the fitted k and m per substance are shown as
-  points, never printed as numbers.
-  Consequence: the `what_it_carries` route ("from the measured zone width at
-  various cooling rates b, k and the nucleation order m are extracted") requires
-  DIGITISING the authors' own plots, which is load-bearing digitisation and so
-  stalls at the review gate - the A3.14 precedent, and A3.12's owed figure
-  review is already an open maintainer item. Do not dispatch this as a
-  data-comparison page.
-  If it is built at all, the honest route is J1.4-shaped: prove the printed
-  structure - eqs. (12)-(16) close to log b = (m-1)log(...) - log a + log k +
-  m log(dt_max), whose slope IS the nucleation order m - and then MEASURE what
-  a three-cooling-rate design (the paper's own "three different cooling rates
-  b") can and cannot resolve about m. That needs no digitisation and no
-  maintainer. Decide the scope before dispatching; it is no longer the small
-  S1 the 2026-08-08 model-split note assumed.
-updated: '2026-08-08'
+notes: 'PDF on disk (300 ppi). Corrections to the 2026-08-08 render: (16) reads log b = (m-1) log(dc/dt) - log eps
+  + log k + m log Dt_max (eps the hydrate factor of (14), not "a"; t is temperature); Figs. 2-5 are KCl,
+  (NH4)2SO4, Na2HPO4.12H2O and Na2CrO4.4H2O. The page proves the closure, then asks what the slope measures in a
+  batch cooling model that removes the nucleated mass (nuclei at r_z, eqs. (9)-(10); optional growth G = k_g P^g):
+  (11) and (15) cannot hold together, a nucleus-count detection gives slope m + 1, the supersaturation peak gives
+  between m and (m + 3g + 3)/4; and it measures what three rates can resolve. Dimensionless; m = 4, g = 1 chosen.
+  Downstream: J2.2 (MSMPR) takes the kinetic forms, not a zone-width (k, m).'
+updated: '2026-12-07'
 doi_source: Elsevier full text fetched and read 2026-08-02 with the authorised API key (PII 0022024868901796).
   Identity confirmed from the article's own header — title, journal, volume, issue and page range
   — and from the author list in the body. Text saved to ~/papers/pymrm-gallery/api-text/Nyvlt-1968-JCrystGrowth-3-377.ELSEVIER-API-TEXT.txt
@@ -58,4 +40,11 @@ what_it_carries: 'The metastable-zone-width method: from the measured zone width
   the intended use - "Data obtained according to the described method may be used for calculation
   of crystal product size in a commercial crystallization unit" - which is the natural link to J2.2
   (MSMPR).'
-not_on_disk: The case's row also names Mullin and Mersmann; neither is on disk.
+not_on_disk: 'Mullin, Crystallization; Mersmann, Crystallization Technology Handbook: origin not consulted.'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-07 FROM THE 300 PPI PAGE IMAGES. SOURCE: NYVLT, J. CRYST. GROWTH
+  3-4 (1968) 377-383, READ IN FULL; PDF PAGE = JOURNAL PAGE - 376. FIGURE-ONLY PAPER, CONFIRMED: NO TABLE, NO WORKED
+  EXAMPLE, NO FITTED k OR m PRINTED, AND THE THREE COOLING RATES ARE NOT IN THE TEXT. USED: eqs (8)-(10) (p. 378),
+  (11)-(12) and the method (p. 379), (13)-(16) (p. 380), the undercooling ratio (p. 382). (16) RE-DERIVED: EXACT FROM
+  (12)-(15) PROVIDED dc/dt OF (14) IS dc_s/dt OF (15). MISPRINTS: p. 382 RATIO PRINTS k FOR k_f; EQ. (5) CITED BUT
+  UNNUMBERED (p. 378); RUNNING HEAD "MUCLEATION" (p. 379). NOTHING DIGITISED (A3.14): FIGS. 2-10 ARE CITED, NOT READ.
+  MULLIN, MERSMANN: ORIGIN NOT CONSULTED. THE API-TEXT IS RETIRED. STRUCTURE S1 (BATCH ODE-IVP, CLOSED MOMENTS).'
