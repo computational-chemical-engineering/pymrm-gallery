@@ -6385,7 +6385,7 @@ models:
       the paper's own formulas, computes the separation length from the transmission formula, and compares the computed and
       printed lengths with an estimate from a conservative finite-volume march that uses the exact wave states to locate separation.
     section: J
-    status: planned
+    status: published
     page: pages/J1.9-rhee-multicomponent-chromatography/
     tier: T0
     priority: P2
