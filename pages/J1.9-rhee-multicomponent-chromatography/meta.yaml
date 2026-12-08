@@ -34,7 +34,7 @@ reference_read_from:
     The second printed route for a single solute. It prints no interaction formula and no worked numbers; chapter 9 was not consulted.
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 160
+runtime_seconds: 300
 datasets:
   - rhee1970-examples.csv
   - rhee1970-fig-labels.csv
@@ -56,4 +56,4 @@ agreement: >
 
 caveats: >
   The paper does not say how 4.7 was obtained and the page does not claim the authors erred; it reports the disagreement and its size. Nothing is digitised (the figure labels are typed numbers), so no figure
-  overlay is made and nothing is said about the positions of lines in Figs. 16 or 17. The tests are for competitive Langmuir isotherms at one voidage, isothermal, without dispersion or a rate. The absorbed shock's decay is derived from Eq 9.8 as printed, not taken from the paper.
+  overlay is made and nothing is said about the positions of lines in Figs. 16 or 17. The tests are for competitive Langmuir isotherms at one voidage, isothermal, without dispersion or a rate. The absorbed shock is computed from Eq 9.8 as printed and checked against the march (V4); the page states no decay law.

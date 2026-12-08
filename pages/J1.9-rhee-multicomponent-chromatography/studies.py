@@ -179,6 +179,12 @@ def f_r2(slots=("up", "mm"), levels=6, scheme_ex3=None, schemes=None, **defects)
         sh, fa = res[("up", "shock")]["orders"], res[("up", "fan")]["orders"]
         out["r2_up_fan_not_below_shock"] = int(sum(f >= s for f, s in zip(fa, sh)))
         out["_up_pairs"] = len(sh)
+        hs = [3.0 / n for n in res[("up", "fan")]["ns"]]
+        e_h = [h * math.log(1.0 / h) for h in hs]                  # the error an h log(1/h) law would give, on the page's own ladder
+        d_h = [a - b for a, b in zip(e_h[:-1], e_h[1:])]           # its successive differences, as the page forms them
+        hl = _orders(d_h)
+        out["_hlog_orders"] = hl
+        out["r2_up_fan_below_hlog"] = int(sum(f < o for f, o in zip(fa, hl)))
     out["_ladders"] = res
     return out
 

@@ -318,6 +318,10 @@
       "kind": "exact",
       "value": 0
     },
+    "r2_up_fan_below_hlog": {
+      "kind": "exact",
+      "value": 4
+    },
     "r3_up_sep_gap": {
       "kind": "bound",
       "value": 0.0008886599223680847,
@@ -453,6 +457,9 @@
       "at most 1e-10"
     ],
     "r3_up_sep_gap": [
+      "at most 3e-3"
+    ],
+    "r3_mm_sep_gap": [
       "at most 3e-3"
     ],
     "r3_up_sep_dist47": [
@@ -665,6 +672,10 @@
       "march in c with f'(c) dc/dtau (not conservative)"
     ],
     "r2_up_fan_not_below_shock": [
+      "minmod in the upwind slot",
+      "Example 3 with minmod, Example 2 with upwind"
+    ],
+    "r2_up_fan_below_hlog": [
       "minmod in the upwind slot",
       "Example 3 with minmod, Example 2 with upwind"
     ],
