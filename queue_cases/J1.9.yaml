@@ -4,20 +4,32 @@ title: Equilibrium theory / shock–wave
 catalog_reference: Rhee, Aris & Amundson
 priority: P2
 tier: T0
-structures: S5
-status: needs-paper
-reference: {}
+structures: [S5]
+status: unclaimed
+reference:
+  authors: [Rhee, H.-K., Aris, R., Amundson, N. R.]
+  year: 1970
+  title: On the theory of multicomponent chromatography
+  container: Philosophical Transactions of the Royal Society of London A 267 (1182), 419-455
+  doi: 10.1098/rsta.1970.0050
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Rhee1970-multicomponent-chromatography-PTRSA267-419.pdf
+  also_on_disk: /home/eajfpeters/papers/pymrm-gallery/BOOK-Ruthven-1984-principles-of-adsorption-and-adsorption-processes-1ed.pdf
   open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
-  artifacts: []
-notes: '2026-11-19: arrived and on disk: rhee1970theory. Still needed (Zotero "Needed
-  for planned pages", see needed-remaining.bib): ruthven1984principles.'
-updated: '2026-11-19'
+  checked: '2026-12-08'
+blocker: null
+source_decision: 'DECIDED BY THE PLANNER 2026-12-08 FROM 300 PPI PAGE IMAGES. RHEE, ARIS, AMUNDSON, PHIL. TRANS.
+  R. SOC. A 267 (1970) 419-455; JOURNAL PAGE = PDF PAGE + 416. READ: SECTIONS 1-5, 7-10 (EQS 1.1-5.7, 7.1-7.9,
+  9.1-9.25, EXAMPLES 1-5, FIGS 6, 8, 16, 17). THE PAPER IS NOT RIEMANN-ONLY: SECTIONS 8-9 GIVE CLOSED FORMS FOR
+  ABSORPTION (9.8) AND TRANSMISSION (9.21, 9.22) AND SECTION 10 WORKS A THREE-SOLUTE PULSE (EXAMPLE 5). MISPRINTS:
+  (3.14) >=; (7.7) SIGN OF THE J TERM; 7(c) CASE NUMBERS; (9.4) PARENTHESIS. EXAMPLES 1, 4: 5 PRINTED omega^i NOT
+  REPRODUCED FROM THE PRINTED c^i (ROUNDED INPUTS). "ABOUT 4.7" (P. 453) IS 4.616 BY THE PAPER''S OWN (9.21).
+  RUTHVEN 1984 SECTION 8.4 (BOOK = PDF - 30), EQS 8.11, 8.13, 8.15: SECOND PRINTED ROUTE FOR M = 1 ONLY; IT PRINTS
+  NO INTERACTION FORMULA AND NO WORKED NUMBERS; CHAPTER 9 NOT USED. NOTHING DIGITISED. STRUCTURE S5.'
+notes: 'Both sources on disk. Page: Example 5 of the paper (eps 0.4, N 1, K 5/10/15, feed 0.05 each for tau < 3):
+  the A3 front is closed form ((9.21) twice, (9.8)), the A2/A3 separation is x_gamma = 4.6162 (tau_gamma = 28.04),
+  not "about 4.7"; a conservative explicit FV march (upwind, minmod) of (1.1) converges to it. Examples 2 and 3
+  (all shocks, all simple waves) give the per-wave-type L1 orders. Downstream: J1.5 owns finite-rate fronts; J1.12
+  takes the isothermal wave rules and the f -> c inversion.'
+not_on_disk: 'Helfferich (1968) h-transformation papers and Rhee (1968) thesis: cited by the paper, not consulted.'
+updated: '2026-12-08'

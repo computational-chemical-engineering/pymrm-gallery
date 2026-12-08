@@ -1,0 +1,38 @@
+dataset_id: rhee1970-fig-labels
+title: "Numerical labels printed on Figures 6, 8 and 16 of Rhee, Aris and Amundson (1970)"
+status: complete
+purpose: >
+  The labels the authors put on rays and shock lines of the physical-plane portraits of Examples 1, 4 and 5. They are numbers printed on the figures,
+  typed as strings; the page compares those that are concentrations of a transmitted or plateau state with its own values, in half-units of the last printed digit.
+
+source:
+  authors: ["Rhee, H.-K.", "Aris, R.", "Amundson, N. R."]
+  year: 1970
+  title: "On the theory of multicomponent chromatography"
+  container: "Philosophical Transactions of the Royal Society of London A 267 (1182), 419-455"
+  doi: "10.1098/rsta.1970.0050"
+  access: "institutional access to the journal PDF (lawful access); no PDF or page image is stored in the repository"
+  licence: "all rights reserved (facts typed)"
+
+acquisition:
+  method: "typed from the 300 ppi page image; each entry is a string as printed (parse with dtype=str). Nothing is digitised: no line or point position is read from a figure"
+  tables: "labels of Figure 6 (p. 439), Figure 8 (p. 440) and Figure 16 (p. 451)"
+  operator: "Claude Sonnet 5.5 (assisted), checked against the page images"
+  date: 2026-12-08
+  resolution: "as printed"
+  caveats: >
+    The label_id names the ray or line a label belongs to in the page's own terms (C1 and C2 are the (1)- and (2)-simple waves of Example 5;
+    head is the first ray; phi3_x is the ray on which phi3 = x on the left of S(3)). Which state a Fig. 16 label belongs to is the page's reading (the transmitted state across S(3) or S(2)).
+    A label can be a state the page computes or a ray label that is an input; the role column says which.
+
+columns:
+  - {name: label_id, unit: "-", description: "the page's name for the ray or state the label belongs to"}
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: journal_page, unit: "-", description: "journal page"}
+  - {name: quantity, unit: "-", description: "which concentration the label is (phi_i = K_i c_i, or c_3 in mol/L for Figure 8)"}
+  - {name: printed, unit: "-", description: "the label as printed (string)"}
+  - {name: role, unit: "-", description: "whether the page computes this entry or it is an input ray label"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural Telephone, 1991). Text and data mining for scientific
+  research with lawful access is covered by Art. 15n Auteurswet.

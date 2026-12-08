@@ -1,0 +1,34 @@
+label_id,figure,journal_page,quantity,printed,role
+fig6_ray_phi3_0.75,6,439,phi3,0.75,ray label
+fig6_state1_phi3,6,439,phi3,0.9,ray label (computed here: state 1 of Example 1)
+fig6_ray_phi3_0.8,6,439,phi3,0.8,ray label
+fig6_ray_phi3_0.7,6,439,phi3,0.7,ray label
+fig6_ray_phi3_0.6,6,439,phi3,0.6,ray label
+fig6_state2_phi3,6,439,phi3,0.53,ray label (computed here: state 2 of Example 1)
+fig6_ray_phi3_0.4,6,439,phi3,0.4,ray label
+fig6_ray_phi3_0.3,6,439,phi3,0.3,ray label
+fig6_ray_phi3_0.2,6,439,phi3,0.2,ray label
+fig8_ray_c3_0,8,440,c3,0,ray label
+fig8_ray_c3_0.02_left,8,440,c3,0.02,ray label
+fig8_ray_c3_0.04,8,440,c3,0.04,ray label
+fig8_ray_c3_0.06,8,440,c3,0.06,ray label
+fig8_state2_c3,8,440,c3,0.077,ray label (computed here: state 2 of Example 4)
+fig8_ray_c3_0.02_right,8,440,c3,0.02,ray label
+fig8_ray_c3_0.018,8,440,c3,0.018,ray label
+fig8_ray_c3_0.016,8,440,c3,0.016,ray label
+fig8_state1_c3,8,440,c3,0.0145,ray label (computed here: state 1 of Example 4)
+C1_head_mid_phi2,16,451,phi2,0.817,transmitted state (computed here)
+C1_head_right_phi1,16,451,phi1,0.475,transmitted state (computed here)
+C1_phi3_0.70_mid_phi2,16,451,phi2,0.753,transmitted state (computed here)
+C1_phi3_0.70_right_phi1,16,451,phi1,0.399,transmitted state (computed here)
+C1_phi3_0.60_mid_phi2,16,451,phi2,0.626,transmitted state (computed here)
+C1_phi3_0.60_right_phi1,16,451,phi1,0.247,transmitted state (computed here)
+C1_phi3_0.50_mid_phi2,16,451,phi2,0.498,transmitted state (computed here)
+C1_phi3_0.50_right_phi1,16,451,phi1,0.095,transmitted state (computed here)
+C2_head_right_phi2,16,451,phi2,0.419,transmitted state (computed here)
+C2_phi3_0.40_right_phi2,16,451,phi2,0.353,transmitted state (computed here)
+C2_phi3_0.35_right_phi2,16,451,phi2,0.268,transmitted state (computed here)
+C2_phi3_0.30_right_phi2,16,451,phi2,0.182,transmitted state (computed here)
+C2_phi3_0.25_right_phi2,16,451,phi2,0.096,transmitted state (computed here)
+plateau_A2A3_phi3,16,451,phi3,0.438,plateau (computed here)
+plateau_A3_phi3,16,451,phi3,0.194,plateau (computed here)

@@ -1,0 +1,727 @@
+{
+  "page": "J1.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_omega_within": {
+      "kind": "exact",
+      "value": 14,
+      "margin": 0.2531987334416499,
+      "min_margin": 0.05
+    },
+    "r1_omega_total": {
+      "kind": "exact",
+      "value": 19,
+      "structural": true,
+      "note": "the number of non-trivial printed omega of Examples 1 to 5"
+    },
+    "r1_omega_root_gap": {
+      "kind": "bound",
+      "value": 7.65609797781508e-14,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "both root finders solve the same polynomial; no argument of the page changes one of them alone"
+    },
+    "r1_back_rounds": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.29674782661695454,
+      "min_margin": 0.05
+    },
+    "r1_back_total": {
+      "kind": "exact",
+      "value": 5,
+      "structural": true,
+      "note": "the number of printed omega^i of Examples 1 and 4 that are mapped back"
+    },
+    "r1_states_gap": {
+      "kind": "bound",
+      "value": 2.6349293117770598e-14,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "(3.19) and (7.5) on the plateaus of Example 1 within 1e-12 relative"
+    },
+    "r1_fig68_c": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.4310205741527027,
+      "min_margin": 0.05
+    },
+    "r1_fig68_omega": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.17748008055351505,
+      "min_margin": 0.05
+    },
+    "r1_fig16_within": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.023413356905922278,
+      "min_margin": 0.01
+    },
+    "r1_fig16_total": {
+      "kind": "exact",
+      "value": 15,
+      "structural": true,
+      "note": "the number of Fig. 16 labels the page compares"
+    },
+    "r1_fig16_within_25": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.31491925891718786,
+      "min_margin": 0.05
+    },
+    "r1_fig16_max_half_units": {
+      "kind": "value",
+      "value": 2.185080741082812,
+      "rtol": 0.0001
+    },
+    "r1_fig16_gap": {
+      "kind": "bound",
+      "value": 2.883929590228935e-16,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "(3.19) at the transmitted omega and (9.24) within 1e-11 relative"
+    },
+    "r1_wave_types": {
+      "kind": "exact",
+      "value": 13
+    },
+    "r1_wave_total": {
+      "kind": "exact",
+      "value": 13,
+      "structural": true,
+      "note": "the number of printed waves of Examples 1 to 4"
+    },
+    "r2_shock_gap": {
+      "kind": "bound",
+      "value": 1.8257297564906374e-16,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "(7.8) and (5.2) within 1e-12 relative"
+    },
+    "r2_fan_gap": {
+      "kind": "bound",
+      "value": 1.9780901508730704e-15,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "(3.19) and (7.7) with + within 1e-11 relative"
+    },
+    "r2_ruthven_gap": {
+      "kind": "bound",
+      "value": 3.090765860739173e-15,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "Ruthven (8.15) and (3.19) within 1e-12 relative"
+    },
+    "r3_x_gamma": {
+      "kind": "value",
+      "value": 4.616179886593003,
+      "rtol": 1e-06
+    },
+    "r3_tau_gamma": {
+      "kind": "value",
+      "value": 28.04355127419519,
+      "rtol": 1e-06
+    },
+    "r3_x_alpha": {
+      "kind": "value",
+      "value": 1.451584812329513,
+      "rtol": 1e-06
+    },
+    "r3_tau_alpha": {
+      "kind": "value",
+      "value": 6.151842140765524,
+      "rtol": 1e-06
+    },
+    "r3_x_beta": {
+      "kind": "value",
+      "value": 2.4023022347847425,
+      "rtol": 1e-06
+    },
+    "r3_tau_beta": {
+      "kind": "value",
+      "value": 8.542827598268136,
+      "rtol": 1e-06
+    },
+    "r3_gap_gamma": {
+      "kind": "bound",
+      "value": 5.781785408646041e-13,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "(9.21) and the Rankine-Hugoniot ODE within 1e-10 relative"
+    },
+    "r3_gap_alpha": {
+      "kind": "bound",
+      "value": 6.516395107927802e-13,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "(9.21) and the Rankine-Hugoniot ODE within 1e-10 relative"
+    },
+    "r3_gap_beta": {
+      "kind": "bound",
+      "value": 7.255360564919111e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "(9.22) and the ODE in omega_1 within 1e-8 relative"
+    },
+    "r3_a3_inventory_gap": {
+      "kind": "bound",
+      "value": 6.6613381477509385e-15,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "quadrature of the exact A3 profile equals c^e tau0 within 1e-11 relative"
+    },
+    "r3_verdict_a": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.03382011340699691,
+      "min_margin": 0.03
+    },
+    "r3_verdict_a_margin": {
+      "kind": "bound",
+      "value": 0.03382011340699691,
+      "min": 0.03,
+      "basis": "chosen",
+      "note": "x_gamma lies outside 4.7 plus or minus 0.05 (the rounding half-width of 4.7) by at least 0.03"
+    },
+    "r3_verdict_c": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 1.4571724017318637,
+      "min_margin": 0.1
+    },
+    "r3_verdict_c_margin": {
+      "kind": "bound",
+      "value": 1.4571724017318637,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "tau_alpha and tau_beta lie at least 1 below the printed 10"
+    },
+    "r3_x_gamma_per_tau0": {
+      "kind": "value",
+      "value": 1.5387266288643344,
+      "rtol": 1e-06
+    },
+    "r3_sample_to_bed": {
+      "kind": "value",
+      "value": 0.6498880186001951,
+      "rtol": 1e-06
+    },
+    "r3_x_gamma_minus_x_beta": {
+      "kind": "bound",
+      "value": 2.213877651808261,
+      "min": 0.0,
+      "basis": "identity",
+      "structural": true,
+      "note": "both events scale with tau0 and no row changes their order"
+    },
+    "r3_x_gamma_minus_printed": {
+      "kind": "value",
+      "value": -0.08382011340699691,
+      "rtol": 1e-05
+    },
+    "r2_up_shock_order": {
+      "kind": "bound",
+      "value": 0.9677619967649753,
+      "min": 0.85,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind on shocks: finest-pair order in [0.85, 1.10], window fixed before the run"
+    },
+    "r2_up_shock_gap_ratio": {
+      "kind": "bound",
+      "value": 0.9288611073691979,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "the finest L1 error against the exact solution at most 4 times the last successive difference"
+    },
+    "r2_up_fan_order": {
+      "kind": "bound",
+      "value": 0.7090647980297926,
+      "min": 0.6,
+      "max": 0.9,
+      "basis": "theory",
+      "note": "first-order upwind on fans: finest-pair order in [0.60, 0.90]"
+    },
+    "r2_up_fan_gap_ratio": {
+      "kind": "bound",
+      "value": 1.3649568328548765,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "the finest L1 error against the exact solution at most 4 times the last successive difference"
+    },
+    "r2_mm_shock_order": {
+      "kind": "bound",
+      "value": 1.004596622691221,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "minmod on shocks: finest-pair order in [0.90, 1.10]"
+    },
+    "r2_mm_shock_gap_ratio": {
+      "kind": "bound",
+      "value": 0.8540377338499385,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "the finest L1 error against the exact solution at most 4 times the last successive difference"
+    },
+    "r2_mm_fan_order": {
+      "kind": "bound",
+      "value": 1.026849075997487,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "minmod on fans: finest-pair order in [0.90, 1.10]"
+    },
+    "r2_mm_fan_gap_ratio": {
+      "kind": "bound",
+      "value": 0.9818686196965772,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "the finest L1 error against the exact solution at most 4 times the last successive difference"
+    },
+    "r2_gap_nondecreasing": {
+      "kind": "exact",
+      "value": 0
+    },
+    "r2_conservation": {
+      "kind": "bound",
+      "value": 2.1630845263113463e-13,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "the inventory residual of a conservative scheme is round-off"
+    },
+    "r2_resolution_over_roundoff": {
+      "kind": "bound",
+      "value": 755719288.7063245,
+      "min": 100000000.0,
+      "basis": "theory",
+      "note": "the finest successive difference at least 1e8 times the round-off companion"
+    },
+    "r2_inversion_residual": {
+      "kind": "bound",
+      "value": 6.242196124320225e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "structural": true,
+      "note": "the Newton iteration of the f to c inversion runs to round-off whatever the scheme"
+    },
+    "r2_up_fan_not_below_shock": {
+      "kind": "exact",
+      "value": 0
+    },
+    "r2_up_fan_below_hlog": {
+      "kind": "exact",
+      "value": 4
+    },
+    "r3_up_sep_gap": {
+      "kind": "bound",
+      "value": 0.0008886599223680847,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "verdict (b): the Richardson separation point within 3e-3 of x_gamma"
+    },
+    "r3_up_sep_dist47": {
+      "kind": "bound",
+      "value": 0.084708773329365,
+      "min": 0.08,
+      "basis": "chosen",
+      "note": "verdict (b): at least 0.08 from the printed 4.7"
+    },
+    "r3_up_a3_order": {
+      "kind": "bound",
+      "value": 0.7106798666115216,
+      "min": 0.55,
+      "max": 0.95,
+      "basis": "theory",
+      "note": "upwind A3 L1 order at tau = 10, finest pair, in [0.55, 0.95]"
+    },
+    "r3_up_sep_order_min": {
+      "kind": "bound",
+      "value": 1.0123351452568297,
+      "min": 0.85,
+      "max": 1.15,
+      "basis": "theory",
+      "note": "upwind separation-point orders in [0.85, 1.15] at both pairs"
+    },
+    "r3_up_sep_order_max": {
+      "kind": "bound",
+      "value": 1.0225444910058348,
+      "min": 0.85,
+      "max": 1.15,
+      "basis": "theory",
+      "note": "upwind separation-point orders in [0.85, 1.15] at both pairs"
+    },
+    "r3_mm_sep_gap": {
+      "kind": "bound",
+      "value": 0.00045524075130920494,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "verdict (b): the Richardson separation point within 3e-3 of x_gamma"
+    },
+    "r3_mm_sep_dist47": {
+      "kind": "bound",
+      "value": 0.08427535415830611,
+      "min": 0.08,
+      "basis": "chosen",
+      "note": "verdict (b): at least 0.08 from the printed 4.7"
+    },
+    "r3_mm_a3_order": {
+      "kind": "bound",
+      "value": 1.0136733879208846,
+      "min": 0.85,
+      "max": 1.15,
+      "basis": "theory",
+      "note": "minmod A3 L1 order at tau = 10, finest pair, in [0.85, 1.15]"
+    },
+    "r3_conservation": {
+      "kind": "bound",
+      "value": 6.716849298982196e-14,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "the inventory residual of a conservative scheme is round-off"
+    },
+    "r3_resolution_over_roundoff": {
+      "kind": "bound",
+      "value": 3436091596.172638,
+      "min": 100000000.0,
+      "basis": "theory",
+      "note": "the finest successive difference at least 1e8 times the round-off companion"
+    },
+    "r3_inversion_residual": {
+      "kind": "bound",
+      "value": 5.298953917056199e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "structural": true,
+      "note": "the Newton iteration of the f to c inversion runs to round-off whatever the scheme"
+    },
+    "v4_up_front_gap": {
+      "kind": "bound",
+      "value": 0.007109169011926042,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "the Richardson front within 1e-2 of the closed form (9.8)"
+    },
+    "v4_mm_front_gap": {
+      "kind": "bound",
+      "value": 9.547335838711035e-05,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "the Richardson front within 1e-2 of the closed form (9.8)"
+    },
+    "v5_check_gap": {
+      "kind": "bound",
+      "value": 1.205924249347845e-12,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "the cell values of Example 2 at n = 100 within 1e-8 relative of the check values (upwind and minmod with the inlet ghost cell)"
+    },
+    "check_values_worst_gap": {
+      "kind": "bound",
+      "value": 3.920419544556353e-12,
+      "max": 1e-08,
+      "basis": "identity",
+      "structural": true,
+      "note": "assert_check_values raises before any claim when a row misses its rtol (1e-11 to 1e-8), so a defect in a function stops the page instead of moving this number"
+    },
+    "check_values_rows": {
+      "kind": "exact",
+      "value": 119,
+      "structural": true,
+      "note": "the number of rows of data/check_values.csv"
+    }
+  },
+  "quoted": {
+    "r3_x_gamma": [
+      "4.616"
+    ],
+    "r3_tau_gamma": [
+      "28.04"
+    ],
+    "r3_x_gamma_minus_printed": [
+      "-0.0838"
+    ],
+    "r3_verdict_a_margin": [
+      "0.0338"
+    ],
+    "r3_gap_gamma": [
+      "at most 1e-10"
+    ],
+    "r3_up_sep_gap": [
+      "at most 3e-3"
+    ],
+    "r3_mm_sep_gap": [
+      "at most 3e-3"
+    ],
+    "r3_up_sep_dist47": [
+      "at least 0.08"
+    ],
+    "r3_tau_alpha": [
+      "6.152"
+    ],
+    "r3_x_beta": [
+      "2.402"
+    ],
+    "r3_tau_beta": [
+      "8.543"
+    ],
+    "r3_x_gamma_per_tau0": [
+      "1.539"
+    ],
+    "r3_sample_to_bed": [
+      "0.650"
+    ],
+    "r1_omega_within": [
+      "14"
+    ],
+    "r1_omega_total": [
+      "19"
+    ],
+    "r1_back_rounds": [
+      "5"
+    ],
+    "r1_back_total": [
+      "5"
+    ],
+    "r1_fig16_within": [
+      "10"
+    ],
+    "r1_fig16_total": [
+      "15"
+    ],
+    "r1_fig16_within_25": [
+      "15"
+    ],
+    "r1_wave_types": [
+      "13"
+    ],
+    "r1_wave_total": [
+      "13"
+    ],
+    "r2_up_shock_order": [
+      "0.97"
+    ],
+    "r2_up_fan_order": [
+      "0.71"
+    ],
+    "r2_mm_shock_order": [
+      "1.00"
+    ],
+    "r2_mm_fan_order": [
+      "1.03"
+    ],
+    "r2_conservation": [
+      "at most 1e-12"
+    ]
+  },
+  "breaks": {
+    "v5_check_gap": [
+      "minmod inlet face limited without the ghost cell"
+    ],
+    "r1_omega_within": [
+      "N = 1.01 in the roots of Eq 3.13 and the states"
+    ],
+    "r1_back_rounds": [
+      "N = 1.01 in the roots of Eq 3.13 and the states"
+    ],
+    "r1_states_gap": [
+      "omega^e and omega^i exchanged in the recurrence (7.5)"
+    ],
+    "r1_fig68_c": [
+      "omega^e and omega^i exchanged in the recurrence (7.5)"
+    ],
+    "r1_fig68_omega": [
+      "N = 1.01 in the roots of Eq 3.13 and the states"
+    ],
+    "r1_fig16_within": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
+    ],
+    "r1_fig16_within_25": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
+    ],
+    "r1_fig16_max_half_units": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
+    ],
+    "r1_fig16_gap": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
+    ],
+    "r1_wave_types": [
+      "entropy rule reversed in (7.6) and (7.8)"
+    ],
+    "r3_x_gamma": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
+      "pulse length tau0 = 3.06",
+      "pulse length tau0 = 3.6"
+    ],
+    "r3_tau_gamma": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
+      "pulse length tau0 = 3.06",
+      "pulse length tau0 = 3.6"
+    ],
+    "r3_x_alpha": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
+      "pulse length tau0 = 3.06",
+      "pulse length tau0 = 3.6"
+    ],
+    "r3_tau_alpha": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
+      "pulse length tau0 = 3.06",
+      "pulse length tau0 = 3.6"
+    ],
+    "r3_x_beta": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
+      "pulse length tau0 = 3.06",
+      "pulse length tau0 = 3.6"
+    ],
+    "r3_tau_beta": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
+      "pulse length tau0 = 3.06",
+      "pulse length tau0 = 3.6"
+    ],
+    "r3_gap_gamma": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
+    ],
+    "r3_gap_alpha": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
+    ],
+    "r3_gap_beta": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
+    ],
+    "r3_a3_inventory_gap": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
+    ],
+    "r3_verdict_a": [
+      "pulse length tau0 = 3.06"
+    ],
+    "r3_verdict_a_margin": [
+      "pulse length tau0 = 3.06"
+    ],
+    "r3_verdict_c": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
+      "pulse length tau0 = 3.6"
+    ],
+    "r3_verdict_c_margin": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
+      "pulse length tau0 = 3.6"
+    ],
+    "r3_x_gamma_per_tau0": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
+    ],
+    "r3_sample_to_bed": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
+    ],
+    "r3_x_gamma_minus_printed": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
+      "pulse length tau0 = 3.06",
+      "pulse length tau0 = 3.6"
+    ],
+    "r2_shock_gap": [
+      "omega^i/D^r in place of omega^i/D^(k) in the jump (7.8)"
+    ],
+    "r2_fan_gap": [
+      "Eq 7.7 with its printed sign"
+    ],
+    "r2_ruthven_gap": [
+      "Eq 8.15 without the factor (1 - eps)"
+    ],
+    "r2_up_shock_order": [
+      "extra diffusive flux D = 0.01 h^(1/2)"
+    ],
+    "r2_up_shock_gap_ratio": [
+      "N = 1.05 in the march only (R2, V4)"
+    ],
+    "r2_up_fan_order": [
+      "minmod in the upwind slot",
+      "Example 3 with minmod, Example 2 with upwind"
+    ],
+    "r2_up_fan_gap_ratio": [
+      "N = 1.05 in the march only (R2, V4)"
+    ],
+    "r2_mm_shock_order": [
+      "extra diffusive flux D = 0.01 h^(1/2)",
+      "L1 over cells 0.1 from every wave edge only"
+    ],
+    "r2_mm_shock_gap_ratio": [
+      "N = 1.05 in the march only (R2, V4)"
+    ],
+    "r2_mm_fan_order": [
+      "extra diffusive flux D = 0.01 h^(1/2)"
+    ],
+    "r2_mm_fan_gap_ratio": [
+      "N = 1.05 in the march only (R2, V4)"
+    ],
+    "r2_gap_nondecreasing": [
+      "N = 1.05 in the march only (R2, V4)"
+    ],
+    "r2_conservation": [
+      "extra diffusive flux D = 0.01 h^(1/2)",
+      "march in c with f'(c) dc/dtau (not conservative)"
+    ],
+    "r2_resolution_over_roundoff": [
+      "extra diffusive flux D = 0.01 h^(1/2)",
+      "L1 over cells 0.1 from every wave edge only",
+      "march in c with f'(c) dc/dtau (not conservative)"
+    ],
+    "r2_up_fan_not_below_shock": [
+      "minmod in the upwind slot",
+      "Example 3 with minmod, Example 2 with upwind"
+    ],
+    "r2_up_fan_below_hlog": [
+      "minmod in the upwind slot",
+      "Example 3 with minmod, Example 2 with upwind"
+    ],
+    "r3_up_sep_gap": [
+      "N = 0.995 in the march only (R3)",
+      "march in c with f'(c) dc/dtau (not conservative)"
+    ],
+    "r3_up_sep_dist47": [
+      "N = 0.995 in the march only (R3)"
+    ],
+    "r3_up_a3_order": [
+      "minmod in the upwind slot"
+    ],
+    "r3_up_sep_order_min": [
+      "minmod in the upwind slot"
+    ],
+    "r3_up_sep_order_max": [
+      "minmod in the upwind slot"
+    ],
+    "r3_mm_sep_gap": [
+      "N = 0.995 in the march only (R3)"
+    ],
+    "r3_mm_sep_dist47": [
+      "N = 0.995 in the march only (R3)"
+    ],
+    "r3_mm_a3_order": [
+      "extra diffusive flux D = 0.01 h^(1/2)"
+    ],
+    "r3_conservation": [
+      "extra diffusive flux D = 0.01 h^(1/2)",
+      "march in c with f'(c) dc/dtau (not conservative)"
+    ],
+    "r3_resolution_over_roundoff": [
+      "extra diffusive flux D = 0.01 h^(1/2)",
+      "march in c with f'(c) dc/dtau (not conservative)"
+    ],
+    "v4_up_front_gap": [
+      "N = 1.05 in the march only (R2, V4)",
+      "march in c with f'(c) dc/dtau (not conservative)"
+    ],
+    "v4_mm_front_gap": [
+      "N = 1.05 in the march only (R2, V4)"
+    ]
+  },
+  "rows": {
+    "defined": 17,
+    "recorded": 17
+  }
+}
