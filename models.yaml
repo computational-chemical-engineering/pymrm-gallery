@@ -3471,8 +3471,8 @@ models:
     description: >
       Sohn adds the time a pellet needs without intrapellet diffusion resistance and the time it needs under
       diffusion control. The page computes the exact porous pellet two ways with pymrm that share the grid and spatial operators, checked against independent shooting and Chebyshev values, measures the
-      law's conversion error across the whole modulus range, and tests the paper's statements about where the
-      agreement is worst. The law is exact for a nonporous solid; for Sohn's kinetics on a sphere its largest error
+      law's conversion error across the modulus range 0.3 to 10, and tests the paper's statements about where the
+      agreement is worst. The law reproduces the nonporous shrinking core at the tested setting (sigma_s = 1, Sh* = 10); for Sohn's kinetics on a sphere the largest amount by which the law runs ahead
       is 0.0924 <!-- claim: R3_peak_dXmax_n1 --> (n = 1) and 0.0828 <!-- claim: R3_peak_dXmax_n3 --> (n = 3), at
       sigma-hat_N = 2.968 <!-- claim: R3_peak_sigma_n1 --> and 2.453 <!-- claim: R3_peak_sigma_n3 -->, not at 1.
     section: B
