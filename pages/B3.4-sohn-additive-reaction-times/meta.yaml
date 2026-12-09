@@ -32,7 +32,7 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - The exact porous pellet is computed two independent ways with pymrm (the time-free exposure BVP of the page's derivation D1, and Sohn's own time march of [24]-[25]) and checked against shooting and Chebyshev check values. For Sohn's kinetics on a sphere the law's largest conversion error is 0.0924 <!-- claim: R3_peak_dXmax_n1 --> (n = 1) and 0.0828 <!-- claim: R3_peak_dXmax_n3 --> (n = 3), at sigma-hat_N = 2.968 <!-- claim: R3_peak_sigma_n1 --> and 2.453 <!-- claim: R3_peak_sigma_n3 -->, not at sigma-hat_N = 1 where it is 0.0429 <!-- claim: R3_dXmax_n1_s1 --> and 0.0558 <!-- claim: R3_dXmax_n3_s1 -->."
+  - "PRIMARY - The exact porous pellet is computed two ways with pymrm that share the grid and spatial operators (the time-free exposure BVP of the page's derivation D1, and Sohn's own time march of [24]-[25]), checked against independent shooting and Chebyshev values. For Sohn's kinetics on a sphere the law's largest conversion error is 0.0924 <!-- claim: R3_peak_dXmax_n1 --> (n = 1) and 0.0828 <!-- claim: R3_peak_dXmax_n3 --> (n = 3), at sigma-hat_N = 2.968 <!-- claim: R3_peak_sigma_n1 --> and 2.453 <!-- claim: R3_peak_sigma_n3 -->, not at sigma-hat_N = 1 where it is 0.0429 <!-- claim: R3_dXmax_n1_s1 --> and 0.0558 <!-- claim: R3_dXmax_n3_s1 -->."
   - "The law is exact for the nonporous shrinking core: B3.1's pymrm shell equals Sohn's [2] to round-off for the slab and at second order for the cylinder and sphere. Under a rate constant ramped ten times faster than Sohn's Fig. 8 the law errs more: its largest gap (law minus exact) is 0.0697 <!-- claim: R5_dXmax_ramp5000 --> against -0.0554 <!-- claim: R5_dXmax_fig8 -->."
 
 adds: >
@@ -44,7 +44,7 @@ adds: >
 agreement: >
   The pymrm values agree with the independent check values within the windows fixed before the run, except two recorded misses: the slab gap of R1 is
   at round-off level, above the planned window, and the raw 400-cell value of the n = 1 crossing time is further from its check value than the planned raw
-  window (the Richardson values are within it). Sohn's printed figures are reproduced; his exact curves sit up to about one reading error off.
+  window (the Richardson values are within it). Sohn's dashed law curves set the reading error; his exact curves sit up to 1.36 <!-- claim: r2_max_offset_fig1 --> and 1.86 <!-- claim: r2_max_offset_fig2 --> reading errors off the page's.
 
 caveats: >
   Sh* = inf, the modulus scan, the deviation metrics, the two extra ramp factors and the Y history of the D2 check are the page's choices. The page

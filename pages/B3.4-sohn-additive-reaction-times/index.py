@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Sohn's law of additive reaction times: where its error is largest"
-# description: "Sohn (1978) adds the kinetic time and the diffusion time of a reacting pellet. The page measures the law's error against the exact porous pellet, computed two independent ways with pymrm, across the whole modulus range, and tests the paper's two statements about where the agreement is worst."
+# description: "Sohn (1978) adds the kinetic time and the diffusion time of a reacting pellet. The page measures the law's error against the exact porous pellet, computed two ways with pymrm that share the grid and spatial operators, checked against independent shooting and Chebyshev values, across the whole modulus range, and tests the paper's two statements about where the agreement is worst."
 # categories: [sec:B, struct:S3, struct:S1, tier:T1, data:tier4, phase:gas-solid]
 # date: 2026-12-09
 # ---
@@ -31,7 +31,7 @@
 # "exact for the reaction of a nonporous solid" (p. 89), compares it with exact porous-pellet curves at one modulus
 # (Figs. 1 and 2), and states that this modulus is the one "for which the deviation between the exact and the
 # approximate solutions is largest" (p. 92). He prints no number for the deviation. This page computes the exact
-# pellet two independent ways, measures the law's error over the whole modulus range, and tests where it peaks.
+# pellet two ways (a time-free BVP and Sohn's time march, which share the grid and the spatial operators), checks both against independent shooting and Chebyshev values, measures the law's error over the whole modulus range, and tests where it peaks.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -344,6 +344,7 @@ def part_r2(modulus_factor=1.0, law_shape=None):
         ratio = np.abs(solid.X.to_numpy() - ex) / err
         o[f"r2_read_err_fig{fig}"] = err
         o[f"r2_count_fig{fig}"] = int(np.sum(ratio <= 1.0))
+        o[f"r2_max_offset_fig{fig}"] = float(np.max(ratio))
         o[f"_r2_count_margin_fig{fig}"] = float(np.min(np.abs(ratio - 1.0)))
         o[f"_r2_total_fig{fig}"] = len(solid)
     return o
@@ -376,19 +377,22 @@ def part_r3_map(law_shape=None, length_scale="half"):
     return o
 
 
-def part_r3_rest(law_shape=None):
+def part_r3_rest(law_shape=None, F=3):
     o = {}
     for k in ("n1", "n3"):
         for s in (1.0, 1.5, 2.0, 3.0):
             for X in (0.5, 0.9):
                 def relt(n):
-                    pel = M.Pellet(n, s, k)
+                    pel = M.Pellet(n, s, k, F=F)
                     roots = find_roots(lambda t: pel.X(t) - X, 1e-3, float(cf.t_law(0.999, k, s)), n_scan=24,
                                        log=True, xtol=1e-13)["roots"]
                     if len(roots) != 1:
                         raise RuntimeError(f"{len(roots)} roots of X = {X}")
                     return (float(cf.t_law(X, k, s, shape=law_shape)) - roots[0]) / roots[0]
                 o[f"R3_relt_X{lab(X)}_{k}_s{lab(s)}"] = guarded(lambda: float(rich(relt)[0]))
+    A = {(X, s): abs(o[f"R3_relt_X{lab(X)}_n3_s{lab(s)}"]) for X in (0.5, 0.9) for s in (1.0, 1.5, 2.0, 3.0)}
+    o["r3_m2_gap_1p5_minus_1_n3"] = min(A[(X, 1.5)] - A[(X, 1.0)] for X in (0.5, 0.9))
+    o["r3_m2_gap_1p5_over_rest_n3"] = min(A[(X, 1.5)] - max(A[(X, s)] for s in (1.0, 2.0, 3.0)) for X in (0.5, 0.9))
     mins = []
     for s in (0.7, 1.0, 1.5):
         o[f"R3_dXmin_n3_s{lab(s)}"] = gx("n3", s, sign=-1, law_shape=law_shape)[0]
@@ -550,8 +554,8 @@ T_RESULTS = time.time() - T0
 # %%
 gG = max(abs(float(B32.G_of_xi((1 - x) ** (1 / 3), C["g_R1"])) - float(cf.g_F(x, 3) + C["g_R1"] / 6 * cf.p_F(x, 3)))
          for x in np.linspace(0.05, 0.95, 19))
-claims.bound("r1_slab_relgap", R["r1_slab_relgap"], max=1e-10, basis="theory",
-             note="linear profile in a slab: finite volume is exact, the gap is the round-off of the 400-cell solve")
+claims.bound("r1_slab_relgap", R["r1_slab_relgap"], max=1e-10, basis="chosen",
+             note="set after the planned 1e-12 window (verdict (a)) was missed: the measured round-off of the 400-cell solve is 3.0e-12")
 for F in (1, 2, 3):
     claims.value(f"R1_dtdX_F{F}_X0p5_sig1_Sh10", R[f"R1_dtdX_F{F}_X0p5_sig1_Sh10"], rtol=0, atol=1e-10)
 for F in (2, 3):
@@ -563,7 +567,7 @@ claims.bound("r1_grain_G_identity", gG, max=1e-14, basis="identity", structural=
              note="B3.2 G_of_xi = Sohn [17] with sigma_g^2 = g/6: the same polynomial")
 o2, o3 = R["_r1_orders_F2"], R["_r1_orders_F3"]
 say("""**R1.** For the slab the shell and [2] agree to round-off, as they must (the ash profile is linear): the largest
-relative gap of the five conversions is at most 1e-10 (here <<a:.1e>>). **Verdict (a) as fixed before the run (1e-12)
+relative gap of the five conversions is <<a:.1e>>, round-off. **Verdict (a) as fixed before the run (1e-12)
 is missed** at round-off level: the window was set below the round-off of a 400-cell solve. For the cylinder and the sphere $dt^{\\ast}_s/dX$ at $X = 0.5$ is
 <<f2:.10f>> and <<f3:.10f>> (Richardson), the 400-cell gap to [2] <<g2:.1e>> and <<g3:.1e>>, and the observed orders on
 25 to 400 cells are <<o2>> and <<o3>>: <<cnt>> of <<tot>> triples lie in the window [1.9, 2.1] fixed before the run; the
@@ -585,6 +589,8 @@ for k in ("n1", "n3"):
 claims.value("R2_initial_rate_n1_s1", R["R2_initial_rate_n1_s1"], rtol=0, atol=1e-7)
 for fig in (1, 2):
     claims.value(f"r2_read_err_fig{fig}", R[f"r2_read_err_fig{fig}"], rtol=0.01)
+    claims.value(f"r2_max_offset_fig{fig}", R[f"r2_max_offset_fig{fig}"], rtol=0.01,
+                 note="largest |solid - exact| over the reading error")
     claims.exact(f"r2_count_fig{fig}", R[f"r2_count_fig{fig}"], margin=R[f"_r2_count_margin_fig{fig}"], min_margin=0.01,
                  note="Sohn's solid points within the reading error measured on his dashed curve")
 
@@ -608,7 +614,7 @@ say("""**R2.** At $\\hat\\sigma_N = 1$ the exact conversion at $t^{\\ast}_N$ = 0
 $t^{\\ast}_N$ = <<c1:.6f>> ($n = 1$) and <<c3:.6f>> ($n = 3$), each the one root on (0.2, 5). The exact initial rate at
 $n = 1$ is <<ir:.6f>>, the law's is 1 (D5). The reading error measured on Sohn's dashed curve is <<r1:.4f>> (Fig. 1)
 and <<r2:.4f>> (Fig. 2); <<n1c>> of <<n1t>> solid points of Fig. 1 and <<n2c>> of <<n2t>> of Fig. 2 lie within it of
-the page's exact curve. His exact curves therefore sit up to about one reading error off the page's in places; his
+the page's exact curve. His exact curves sit up to <<m1:.2f>> (Fig. 1) and <<m2:.2f>> (Fig. 2) reading errors off the page's; his
 numerical method is not stated, and the page draws no conclusion about it.""",
     e1=", ".join(f"{R[f'R2_Xexact_n1_s1_t{lab(t)}']:.6f}" for t in (0.5, 1.0, 2.0)),
     e3=", ".join(f"{R[f'R2_Xexact_n3_s1_t{lab(t)}']:.6f}" for t in (0.5, 1.0, 2.0)),
@@ -616,7 +622,8 @@ numerical method is not stated, and the page draws no conclusion about it.""",
     l3=", ".join(f"{R[f'R2_Xlaw_n3_s1_t{lab(t)}']:.6f}" for t in (0.5, 1.0, 2.0)),
     c1=R["R2_tcross_n1_s1"], c3=R["R2_tcross_n3_s1"], ir=R["R2_initial_rate_n1_s1"],
     r1=R["r2_read_err_fig1"], r2=R["r2_read_err_fig2"], n1c=R["r2_count_fig1"], n1t=R["_r2_total_fig1"],
-    n2c=R["r2_count_fig2"], n2t=R["_r2_total_fig2"])
+    n2c=R["r2_count_fig2"], n2t=R["_r2_total_fig2"],
+    m1=R["r2_max_offset_fig1"], m2=R["r2_max_offset_fig2"])
 
 # %% [markdown]
 # ### R3. The error map: where the law errs most
@@ -640,6 +647,10 @@ for k in ("n1", "n3"):
     for s in (1.0, 1.5, 2.0, 3.0):
         for X in (0.5, 0.9):
             claims.value(f"R3_relt_X{lab(X)}_{k}_s{lab(s)}", R[f"R3_relt_X{lab(X)}_{k}_s{lab(s)}"], rtol=0, atol=1e-6)
+claims.bound("r3_m2_gap_1p5_minus_1_n3", R["r3_m2_gap_1p5_minus_1_n3"], min=0.0, basis="chosen",
+             note="|M2| at 1.5 minus |M2| at 1, n = 3, the smaller of the two conversions: positive when 1.5 is larger")
+claims.bound("r3_m2_gap_1p5_over_rest_n3", R["r3_m2_gap_1p5_over_rest_n3"], min=0.0, basis="chosen",
+             note="|M2| at 1.5 minus the largest |M2| at the other printed moduli, n = 3, the smaller over the two conversions")
 for s in (0.7, 1.0, 1.5):
     claims.value(f"R3_dXmin_n3_s{lab(s)}", R[f"R3_dXmin_n3_s{lab(s)}"], rtol=0, atol=1e-6)
 claims.value("R3_dXmin_peak_sigma_n3", R["R3_dXmin_peak_sigma_n3"], rtol=1e-4)
@@ -666,15 +677,16 @@ say("""**R3.** The law's largest conversion gap (M1) at $\\hat\\sigma_N = 1$ is 
 <<s3:.3f>> with <<p3:.4f>> ($n = 3$), <<q1:.2f>> and <<q3:.2f>> times the value at 1, at the edge of Sohn's
 diffusion-control regime. **Verdict (b): FAILS** for the paragraph's $n = 3$, margin
 $\\Delta X_{max}(1.5) - \\Delta X_{max}(1)$ = <<m3:.4f>> (<<m1:.4f>> for $n = 1$). **Verdict (c): holds**, the peaks lie
-<<c1:.2f>> and <<c3:.2f>> beyond 1.5. The relative time error M2 is printed below. The one reading where Sohn
+<<c1:.2f>> and <<c3:.2f>> beyond 1.5. The relative time error M2 (printed below) is also larger in magnitude at 1.5 than at 1 for $n = 3$ at both conversions
+(by at least <<w1:.4f>>), and on the printed moduli it is largest at 1.5, not near 3 (by at least <<w2:.4f>> over the
+next): for the paragraph's system the peak at the diffusion-control edge belongs to M1 only. The one reading where Sohn
 is nearly right is the late underprediction for $n = 3$: its most negative value peaks at $\\hat\\sigma_N$ =
 <<sm:.4f>> (<<vm:.4f>>). The grain model ($F_g = 3$) has the same shape: <<g1:.4f>>, <<g2:.4f>>, <<g3:.4f>> at
-$\\hat\\sigma_N$ = 1, 2, 3. Why (D5): the law has no diffusion resistance at $X = 0$, so it runs ahead early; the
-gap grows with the modulus until the transient in which diffusion matters at small $X$ gets short.""",
+$\\hat\\sigma_N$ = 1, 2, 3. Why (D5): the law has no diffusion resistance at $X = 0$, so it runs ahead early.""",
     a1=R["R3_dXmax_n1_s1"], a3=R["R3_dXmax_n3_s1"], s1=R["R3_peak_sigma_n1"], p1=R["R3_peak_dXmax_n1"],
     s3=R["R3_peak_sigma_n3"], p3=R["R3_peak_dXmax_n3"], q1=R["R3_ratio_peak_to_s1_n1"], q3=R["R3_ratio_peak_to_s1_n3"],
     m3=R["R3_margin_s1p5_minus_s1_n3"], m1=R["R3_margin_s1p5_minus_s1_n1"], c1=R["r3_peak_minus_1p5_n1"],
-    c3=R["r3_peak_minus_1p5_n3"],
+    c3=R["r3_peak_minus_1p5_n3"], w1=R["r3_m2_gap_1p5_minus_1_n3"], w2=R["r3_m2_gap_1p5_over_rest_n3"],
     sm=R["R3_dXmin_peak_sigma_n3"], vm=R["R3_dXmin_peak_value_n3"], g1=R["R3_dXmax_grainFg3_s1"],
     g2=R["R3_dXmax_grainFg3_s2"], g3=R["R3_dXmax_grainFg3_s3"])
 print("M2 = (t_law - t_exact)/t_exact")
@@ -708,8 +720,8 @@ $X$ from the diffusion asymptote (Sohn's Figs. 4 and 6 show the same curves appr
 # %% [markdown]
 # ### R5. Varying bulk conditions
 #
-# Verdicts fixed before the run: **(d)** Sohn's expectation for a faster temperature change (p. 95) fails if
-# $|gap|$ at the ramp factor 5000 exceeds that of Fig. 8's 500; it holds on the slow side if $|gap|$ at 50 is below
+# Verdicts fixed before the run: **(d)** Sohn's expectation of better agreement for a faster change (p. 95), tested on
+# Fig. 8's linear rate-constant ramp only, fails if $|gap|$ at the ramp factor 5000 exceeds that of Fig. 8's 500; it holds on the slow side if $|gap|$ at 50 is below
 # that of 500. **(e)** The march under $Y = 1/(1 + t)$ equals the constant march at equal $\tau$ within the time
 # error, at order 2 (D2).
 
@@ -747,7 +759,7 @@ say("""**R5.** Under Fig. 7's and Fig. 8's rate-constant histories the largest g
 <<g7:.4f>> and <<g8:.4f>>, late and with the law behind. At the time $\\hat\\sigma_N$ reaches 3, $t^{\\ast}_{Ni}$ =
 <<ts7:.6f>> and <<ts8:.6f>>, the exact conversion is <<x7:.4f>> and <<x8:.4f>> (Sohn: "$X \\approx 0.99$";
 reported, no verdict). With the ramp factor <<rs:g>> the gap is <<g50:.4f>>, with <<rf:g>> it is <<g5k:+.4f>>, the law
-now ahead. **Verdict (d): the fast side FAILS** (margin <<mf:.4f>>), **the slow side holds** (margin <<ms:.4f>>).
+now ahead. **Verdict (d): at the factor 5000 the fast side FAILS** (margin <<mf:.4f>>), **the slow side holds** (margin <<ms:.4f>>).
 **Verdict (e) holds:** the march under $Y = 1/(1 + t)$ at $t = e^2 - 1$ and the constant march at $\\tau = 2$ differ by
 <<l0:.2e>>, <<l1:.2e>>, <<l2:.2e>> on 200, 400, 800 steps, order <<yo:.3f>>; the law under $Y$ equals the law at
 $\\tau$ to <<li:.1e>>.""",
@@ -838,7 +850,9 @@ and <<b:.1e>>).
 finest difference. **V3.** The P2 time orders lie in [<<tlo:.3f>>, <<thi:.3f>>]; the Richardson value at constant $k$
 is within 1e-7 of P1 (here <<tv:.1e>>). **V4.** P1 Richardson values are within <<p1:.1e>> of the check values (raw 400 cells
 <<p1r:.1e>>, worst at `<<p1w>>`), P2 within <<p2:.1e>> (raw <<p2r:.1e>>), locations of extrema within <<lr:.1e>>
-relative. Windows missed (recorded, not widened): <<miss>>.""",
+relative. Windows missed (recorded, not widened): <<miss>>.
+The smallest verdict margin on the page is <<vmin:.4f>> (verdict (d)), against a worst raw 400-cell deviation of <<rawmax:.1e>>
+from the check values.""",
     a=R["v1_initial_rate_gap"], b=R["v1_slab_gap"],
     lo=min(R[f"v2_order_lo_{n}"] for n in ("X1_n1_s1", "X1_n1_s10", "dXmax_n1_s3", "dXmax_n3_s3")),
     hi=max(R[f"v2_order_hi_{n}"] for n in ("X1_n1_s1", "X1_n1_s10", "dXmax_n1_s3", "dXmax_n3_s3")),
@@ -848,7 +862,9 @@ relative. Windows missed (recorded, not widened): <<miss>>.""",
     thi=max(R[f"v3_order_hi_{n}"] for n in ("X1_n1", "X1_n3", "gap_fig8")),
     tv=max(R["v3_vs_P1_n1"], R["v3_vs_P1_n3"]), p1=R["v4_p1_rich_maxdev"], p1r=R["v4_p1_raw_maxdev"], p1w=R["_v4_p1_raw_worst"],
     miss=", ".join(f"{k} ({R[k]:.1e} against {w:g})" for k, w in V4W.items() if R[k] > w) or "none",
-    p2=R["v4_p2_rich_maxdev"], p2r=R["v4_p2_raw_maxdev"], lr=R["v4_location_maxrel"])
+    p2=R["v4_p2_rich_maxdev"], p2r=R["v4_p2_raw_maxdev"], lr=R["v4_location_maxrel"],
+    vmin=min(R["R5_margin_fast_ramp5000_minus_500"], R["R5_margin_slow_ramp500_minus_50"], R["R3_margin_s1p5_minus_s1_n3"]),
+    rawmax=max(R["v4_p1_raw_maxdev"], R["v4_p2_raw_maxdev"]))
 
 # %% [markdown]
 # ### The break table
@@ -862,6 +878,7 @@ DEFECTS = [
     ("core gradient from the first two cells (P8)", [(part_r1, dict(read="cell"))]),
     ("2 F_p s^2 -> F_p s^2 in [24]", [(part_r2, dict(modulus_factor=0.5)), (part_r4, dict(modulus_factor=0.5)),
                                       (part_r5, dict(modulus_factor=0.5))]),
+    ("pellet shape factor F_p = 2 in place of 3 in the M2 scan", [(part_r3_rest, dict(F=2))]),
     ("slab p_1 in place of p_3 in the law [37]", [(part_r2, dict(law_shape=1)), (part_r3_map, dict(law_shape=1)),
                                                   (part_r3_rest, dict(law_shape=1))]),
     ("F_p V_p/A_p in place of V_p/A_p in [28]", [(part_r3_map, dict(length_scale="radius")),

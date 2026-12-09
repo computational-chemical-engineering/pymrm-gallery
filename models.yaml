@@ -3470,7 +3470,7 @@ models:
     title: "Sohn law of additive reaction times"
     description: >
       Sohn adds the time a pellet needs without intrapellet diffusion resistance and the time it needs under
-      diffusion control. The page computes the exact porous pellet two independent ways with pymrm, measures the
+      diffusion control. The page computes the exact porous pellet two ways with pymrm that share the grid and spatial operators, checked against independent shooting and Chebyshev values, measures the
       law's conversion error across the whole modulus range, and tests the paper's statements about where the
       agreement is worst. The law is exact for a nonporous solid; for Sohn's kinetics on a sphere its largest error
       is 0.0924 <!-- claim: R3_peak_dXmax_n1 --> (n = 1) and 0.0828 <!-- claim: R3_peak_dXmax_n3 --> (n = 3), at
