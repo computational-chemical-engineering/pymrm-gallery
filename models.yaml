@@ -3478,7 +3478,8 @@ models:
       the note measured, eq 6 still tracks the table to 12 % <!-- claim: r3_gapwin_max -->; the asymptote X_r differs by
       35 % <!-- claim: r3_gapinf_T650 --> at 650 C.
     section: B
-    status: planned
+    status: published
+    page: pages/B3.5-cao-carbonation-deactivation/
     tier: T1
     priority: P1
     structures: [S1]
