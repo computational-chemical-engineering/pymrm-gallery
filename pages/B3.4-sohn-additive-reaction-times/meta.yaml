@@ -1,0 +1,52 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B3.4
+slug: sohn-additive-reaction-times
+title: "Sohn law of additive reaction times"
+section: B
+status: planned
+tier: T1
+priority: P1
+structures: [S3, S1]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Sohn, H. Y."]
+  year: 1978
+  title: "The law of additive reaction times in fluid-solid reactions"
+  container: "Metallurgical Transactions B 9B, 89-96"
+  doi: "10.1007/bf02822675"
+  note: >
+    Read in full from the page images at 300 ppi (8 pages): [1]-[18] (pp. 89-91), [19]-[37] (pp. 91-92), the regime criteria (pp. 92-93),
+    [39]-[42] and Figs. 7-8 (pp. 94-95). The paper prints no table and no numerical deviation; its results are Figs. 1-8. Figs. 1 and 2 are
+    digitised for an overlay only. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 250
+datasets:
+  - sohn-1978-figs1-2.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - The exact porous pellet is computed two independent ways with pymrm (the time-free exposure BVP of the page's derivation D1, and Sohn's own time march of [24]-[25]) and checked against shooting and Chebyshev check values. For Sohn's kinetics on a sphere the law's largest conversion error is 0.0924 <!-- claim: R3_peak_dXmax_n1 --> (n = 1) and 0.0828 <!-- claim: R3_peak_dXmax_n3 --> (n = 3), at sigma-hat_N = 2.968 <!-- claim: R3_peak_sigma_n1 --> and 2.453 <!-- claim: R3_peak_sigma_n3 -->, not at sigma-hat_N = 1 where it is 0.0429 <!-- claim: R3_dXmax_n1_s1 --> and 0.0558 <!-- claim: R3_dXmax_n3_s1 -->."
+  - "The law is exact for the nonporous shrinking core: B3.1's pymrm shell equals Sohn's [2] to round-off for the slab and at second order for the cylinder and sphere. Under a rate constant ramped ten times faster than Sohn's Fig. 8 the law errs more: its largest gap (law minus exact) is 0.0697 <!-- claim: R5_dXmax_ramp5000 --> against -0.0554 <!-- claim: R5_dXmax_fig8 -->."
+
+adds: >
+  pymrm contributes the two exact-pellet routes (construct_grad, construct_div, shapes_d and newton for the exposure BVP; newton per Crank-Nicolson
+  step on a BlockLayout state for the march), B3.1's Shell for the nonporous check, find_roots and observed_orders. It adds no capability that scipy
+  lacks: the check values come from shooting with solve_ivp and from Chebyshev collocation. What the page adds to the paper is the measurement of the
+  law's error over the modulus range and the test of two of the paper's statements.
+
+agreement: >
+  The pymrm values agree with the independent check values within the windows fixed before the run, except two recorded misses: the slab gap of R1 is
+  at round-off level, above the planned window, and the raw 400-cell value of the n = 1 crossing time is further from its check value than the planned raw
+  window (the Richardson values are within it). Sohn's printed figures are reproduced; his exact curves sit up to about one reading error off.
+
+caveats: >
+  Sh* = inf, the modulus scan, the deviation metrics, the two extra ramp factors and the Y history of the D2 check are the page's choices. The page
+  does not claim that Sohn's exact curves are wrong, that the law is poor, or anything for non-first-order gas kinetics, non-isothermal pellets,
+  varying D_e, finite Sh*, shapes other than the sphere beyond the R1 and slab checks, or temperature histories other than Fig. 7's and the linear family.

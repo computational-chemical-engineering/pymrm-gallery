@@ -173,7 +173,7 @@ problem would fill that gap in the meantime.
 | B3.1 | Shrinking core (Yagi–Kunii) | *5th Symp. Combust.* (1955) | Conversion with ash-layer/film/reaction control | S12 | T0 | **P1** |
 | B3.2 | Grain model | Szekely & Evans, *Chem. Eng. Sci.* 25 (1970) | Structure-resolved conversion | S3+S12 | T0 | P1 |
 | B3.3 | Random pore model | Bhatia & Perlmutter, *AIChE J* 26 (1980) | Rate maximum from pore overlap, ψ parameter | S3 | T0 | **P1** |
-| B3.4 | Sohn law of additive reaction times | *Metall. Trans.* (1978) | Closed-form conversion across regimes | S1 | T1 | P1 |
+| B3.4 | Sohn law of additive reaction times | *Metall. Trans. B* 9B, 89-96 (1978) | Closed-form conversion across regimes | S1 | T1 | P1 |
 | B3.5 | CaO carbonation deactivation | Grasa & Abanades, *IECR* 45 (2006) | Capacity decay over cycles | S1 | T1 | P1 |
 | B3.6 | Char combustion (Field; Baum–Street) | (1967); (1971) | Burnout with diffusion/kinetic control | S12 | T1 | P2 |
 | B3.7 | Kobayashi two-competing-rate devolatilisation | (1977) | Volatile yield vs heating rate | S1 | T1 | P2 |

@@ -1,0 +1,1429 @@
+{
+  "page": "B3.4",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_slab_relgap": {
+      "kind": "bound",
+      "value": 3.048894470225605e-12,
+      "max": 1e-10,
+      "basis": "theory",
+      "note": "linear profile in a slab: finite volume is exact, the gap is the round-off of the 400-cell solve"
+    },
+    "R1_dtdX_F1_X0p5_sig1_Sh10": {
+      "kind": "value",
+      "value": 2.1999999999998416,
+      "rtol": 0.0,
+      "atol": 1e-10
+    },
+    "R1_dtdX_F2_X0p5_sig1_Sh10": {
+      "kind": "value",
+      "value": 1.6002539616841212,
+      "rtol": 0.0,
+      "atol": 1e-10
+    },
+    "R1_dtdX_F3_X0p5_sig1_Sh10": {
+      "kind": "value",
+      "value": 1.2489757837160285,
+      "rtol": 0.0,
+      "atol": 1e-10
+    },
+    "r1_order_finest_F2": {
+      "kind": "bound",
+      "value": 1.9709410220653025,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "r1_gap400_F2": {
+      "kind": "bound",
+      "value": 2.768609774772557e-08,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "plan's window for the second-order shell at 400 cells"
+    },
+    "r1_order_finest_F3": {
+      "kind": "bound",
+      "value": 1.9717822527315156,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "r1_gap400_F3": {
+      "kind": "bound",
+      "value": 3.520629732189917e-08,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "plan's window for the second-order shell at 400 cells"
+    },
+    "r1_orders_in_window": {
+      "kind": "exact",
+      "value": 4,
+      "note": "triples of 25-400 cells inside [1.9, 2.1], F = 2, 3"
+    },
+    "r1_grain_G_identity": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-14,
+      "basis": "identity",
+      "structural": true,
+      "note": "B3.2 G_of_xi = Sohn [17] with sigma_g^2 = g/6: the same polynomial"
+    },
+    "R2_Xexact_n1_s1_t0p5": {
+      "kind": "value",
+      "value": 0.3181353761623948,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xlaw_n1_s1_t0p5": {
+      "kind": "value",
+      "value": 0.36088891793631334,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xexact_n1_s1_t1": {
+      "kind": "value",
+      "value": 0.5456627814144507,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xlaw_n1_s1_t1": {
+      "kind": "value",
+      "value": 0.5717196582086567,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xexact_n1_s1_t2": {
+      "kind": "value",
+      "value": 0.8108507248902992,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xlaw_n1_s1_t2": {
+      "kind": "value",
+      "value": 0.802561718331725,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_tcross_n1_s1": {
+      "kind": "value",
+      "value": 1.6609056426950184,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xexact_n3_s1_t0p5": {
+      "kind": "value",
+      "value": 0.09609798396068026,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xlaw_n3_s1_t0p5": {
+      "kind": "value",
+      "value": 0.11447690875648446,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xexact_n3_s1_t1": {
+      "kind": "value",
+      "value": 0.45489715957026317,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xlaw_n3_s1_t1": {
+      "kind": "value",
+      "value": 0.5035545823231519,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xexact_n3_s1_t2": {
+      "kind": "value",
+      "value": 0.9624594863582062,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_Xlaw_n3_s1_t2": {
+      "kind": "value",
+      "value": 0.9269797763890091,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_tcross_n3_s1": {
+      "kind": "value",
+      "value": 1.3325193350912545,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "R2_initial_rate_n1_s1": {
+      "kind": "value",
+      "value": 0.7431409520768201,
+      "rtol": 0.0,
+      "atol": 1e-07
+    },
+    "r2_read_err_fig1": {
+      "kind": "value",
+      "value": 0.010791814276061684,
+      "rtol": 0.01
+    },
+    "r2_count_fig1": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.16629777532211854,
+      "min_margin": 0.01,
+      "note": "Sohn's solid points within the reading error measured on his dashed curve"
+    },
+    "r2_read_err_fig2": {
+      "kind": "value",
+      "value": 0.00409930086025434,
+      "rtol": 0.01
+    },
+    "r2_count_fig2": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.21351293099144963,
+      "min_margin": 0.01,
+      "note": "Sohn's solid points within the reading error measured on his dashed curve"
+    },
+    "R3_dXmax_n1_s0p3": {
+      "kind": "value",
+      "value": 0.005206900622972299,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n1_s0p5": {
+      "kind": "value",
+      "value": 0.013676169520917788,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n1_s0p7": {
+      "kind": "value",
+      "value": 0.02471461261018748,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n1_s1": {
+      "kind": "value",
+      "value": 0.042912203951695725,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n1_s1p5": {
+      "kind": "value",
+      "value": 0.06876009124473115,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n1_s2": {
+      "kind": "value",
+      "value": 0.08412634723946506,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n1_s3": {
+      "kind": "value",
+      "value": 0.09242347523970285,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n1_s5": {
+      "kind": "value",
+      "value": 0.08152030000042139,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n1_s10": {
+      "kind": "value",
+      "value": 0.053394869911739556,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_t_at_dXmax_n1_s1": {
+      "kind": "value",
+      "value": 0.4604692865182595,
+      "rtol": 0.0001
+    },
+    "R3_t_at_dXmax_n1_s3": {
+      "kind": "value",
+      "value": 0.6660921589431638,
+      "rtol": 0.0001
+    },
+    "R3_peak_sigma_n1": {
+      "kind": "value",
+      "value": 2.9677761548799406,
+      "rtol": 0.0001
+    },
+    "R3_peak_dXmax_n1": {
+      "kind": "value",
+      "value": 0.09242932269792987,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_ratio_peak_to_s1_n1": {
+      "kind": "value",
+      "value": 2.153916932394646,
+      "rtol": 0.0001
+    },
+    "R3_margin_s1p5_minus_s1_n1": {
+      "kind": "bound",
+      "value": 0.025847887293035422,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "verdict (b): Sohn's 'largest at sigma = 1' fails when this margin is positive"
+    },
+    "r3_peak_minus_1p5_n1": {
+      "kind": "bound",
+      "value": 1.4677761548799406,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "verdict (c): the peak lies beyond sigma = 1.5"
+    },
+    "R3_relt_X0p5_n1_s1": {
+      "kind": "value",
+      "value": -0.09190791012258952,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p9_n1_s1": {
+      "kind": "value",
+      "value": 0.06449675127704387,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p5_n1_s1p5": {
+      "kind": "value",
+      "value": -0.14595321258104021,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p9_n1_s1p5": {
+      "kind": "value",
+      "value": 0.10569204006487533,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p5_n1_s2": {
+      "kind": "value",
+      "value": -0.17537499581139523,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p9_n1_s2": {
+      "kind": "value",
+      "value": 0.12588210590140653,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p5_n1_s3": {
+      "kind": "value",
+      "value": -0.17738845292161612,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p9_n1_s3": {
+      "kind": "value",
+      "value": 0.11687890290352765,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n3_s0p3": {
+      "kind": "value",
+      "value": 0.009168630692077776,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n3_s0p5": {
+      "kind": "value",
+      "value": 0.022409378902598937,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n3_s0p7": {
+      "kind": "value",
+      "value": 0.03698350505160138,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n3_s1": {
+      "kind": "value",
+      "value": 0.055770807361651874,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n3_s1p5": {
+      "kind": "value",
+      "value": 0.07426581061264571,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n3_s2": {
+      "kind": "value",
+      "value": 0.08138103709490661,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n3_s3": {
+      "kind": "value",
+      "value": 0.0815739920348363,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n3_s5": {
+      "kind": "value",
+      "value": 0.07033885315310033,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_n3_s10": {
+      "kind": "value",
+      "value": 0.048621129862728214,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_t_at_dXmax_n3_s1": {
+      "kind": "value",
+      "value": 0.8618154425678651,
+      "rtol": 0.0001
+    },
+    "R3_t_at_dXmax_n3_s3": {
+      "kind": "value",
+      "value": 0.8606874289949145,
+      "rtol": 0.0001
+    },
+    "R3_peak_sigma_n3": {
+      "kind": "value",
+      "value": 2.4533770983028287,
+      "rtol": 0.0001
+    },
+    "R3_peak_dXmax_n3": {
+      "kind": "value",
+      "value": 0.08280886325404842,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_ratio_peak_to_s1_n3": {
+      "kind": "value",
+      "value": 1.4848066071029835,
+      "rtol": 0.0001
+    },
+    "R3_margin_s1p5_minus_s1_n3": {
+      "kind": "bound",
+      "value": 0.01849500325099384,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "verdict (b): Sohn's 'largest at sigma = 1' fails when this margin is positive"
+    },
+    "r3_peak_minus_1p5_n3": {
+      "kind": "bound",
+      "value": 0.9533770983028287,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "verdict (c): the peak lies beyond sigma = 1.5"
+    },
+    "R3_relt_X0p5_n3_s1": {
+      "kind": "value",
+      "value": -0.05680064588301875,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p9_n3_s1": {
+      "kind": "value",
+      "value": 0.0808134826236411,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p5_n3_s1p5": {
+      "kind": "value",
+      "value": -0.07234478270928485,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p9_n3_s1p5": {
+      "kind": "value",
+      "value": 0.09279115732651966,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p5_n3_s2": {
+      "kind": "value",
+      "value": -0.06723127711409703,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p9_n3_s2": {
+      "kind": "value",
+      "value": 0.08061877990832099,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p5_n3_s3": {
+      "kind": "value",
+      "value": -0.03929443108106852,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_relt_X0p9_n3_s3": {
+      "kind": "value",
+      "value": 0.05237885690733351,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmin_n3_s0p7": {
+      "kind": "value",
+      "value": -0.030746147987425254,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmin_n3_s1": {
+      "kind": "value",
+      "value": -0.03837933546022165,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmin_n3_s1p5": {
+      "kind": "value",
+      "value": -0.03389555039409575,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmin_peak_sigma_n3": {
+      "kind": "value",
+      "value": 1.077508030231415,
+      "rtol": 0.0001
+    },
+    "R3_dXmin_peak_value_n3": {
+      "kind": "value",
+      "value": -0.03865689021177576,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_grainFg3_s1": {
+      "kind": "value",
+      "value": 0.07930113067046811,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_grainFg3_s2": {
+      "kind": "value",
+      "value": 0.08901873086065311,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R3_dXmax_grainFg3_s3": {
+      "kind": "value",
+      "value": 0.07714403126566481,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R4_devkin_s0p3_n1": {
+      "kind": "value",
+      "value": 0.008885318744540793,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R4_devdiff_s3_n1": {
+      "kind": "value",
+      "value": 0.21492191736698574,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R4_devkin_s0p3_n3": {
+      "kind": "value",
+      "value": 0.024987357582125076,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R4_devdiff_s3_n3": {
+      "kind": "value",
+      "value": 0.3225276800471915,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R4_devkin_s0p3_grainFg3": {
+      "kind": "value",
+      "value": 0.03373812516851985,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R4_devdiff_s3_grainFg3": {
+      "kind": "value",
+      "value": 0.12257611837125429,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R4_devkin_s0p3_shrinkcore": {
+      "kind": "value",
+      "value": 0.03260412517140143,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R4_devdiff_s3_shrinkcore": {
+      "kind": "value",
+      "value": 0.04544253026246867,
+      "rtol": 0.0,
+      "atol": 1e-06
+    },
+    "R4_spread_kin_s0p3": {
+      "kind": "value",
+      "value": 3.797064139004446,
+      "rtol": 0.0001
+    },
+    "R4_spread_diff_s3": {
+      "kind": "value",
+      "value": 7.0974850692583376,
+      "rtol": 0.0001
+    },
+    "R5_dXmax_fig7": {
+      "kind": "value",
+      "value": -0.06606874861968319,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_t_at_dXmax_fig7": {
+      "kind": "value",
+      "value": 0.1873168034193364,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_t_X0p999_fig7": {
+      "kind": "value",
+      "value": 0.22643064140266114,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_dXmax_fig8": {
+      "kind": "value",
+      "value": -0.05542578119578358,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_t_at_dXmax_fig8": {
+      "kind": "value",
+      "value": 0.12455957854175838,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_t_X0p999_fig8": {
+      "kind": "value",
+      "value": 0.18402872463403885,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_dXmax_ramp50": {
+      "kind": "value",
+      "value": -0.025015935104996535,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_t_at_dXmax_ramp50": {
+      "kind": "value",
+      "value": 0.30904863320922077,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_t_X0p999_ramp50": {
+      "kind": "value",
+      "value": 0.5201610697474934,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_dXmax_ramp5000": {
+      "kind": "value",
+      "value": 0.06974450603929644,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_t_at_dXmax_ramp5000": {
+      "kind": "value",
+      "value": 0.014781641679207985,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_t_X0p999_ramp5000": {
+      "kind": "value",
+      "value": 0.09668152222290843,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_t_sigma3_fig7": {
+      "kind": "value",
+      "value": 0.19942496892892378,
+      "rtol": 1e-06
+    },
+    "R5_Xexact_at_sigma3_fig7": {
+      "kind": "value",
+      "value": 0.9754404723121343,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_t_sigma3_fig8": {
+      "kind": "value",
+      "value": 0.198,
+      "rtol": 1e-06
+    },
+    "R5_Xexact_at_sigma3_fig8": {
+      "kind": "value",
+      "value": 0.9997383218735479,
+      "rtol": 0.0,
+      "atol": 1e-05
+    },
+    "R5_margin_fast_ramp5000_minus_500": {
+      "kind": "bound",
+      "value": 0.014318724843512862,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "verdict (d), fast side: Sohn's expectation fails when this margin is positive"
+    },
+    "R5_margin_slow_ramp500_minus_50": {
+      "kind": "bound",
+      "value": 0.030409846090787042,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "verdict (d), slow side: the expectation holds when this margin is positive"
+    },
+    "r5_Yvar_gap": {
+      "kind": "bound",
+      "value": 6.803403188593293e-07,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "verdict (e): equal within the time error"
+    },
+    "r5_Yvar_order": {
+      "kind": "bound",
+      "value": 1.9998014941578373,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "r5_law_Y_identity": {
+      "kind": "bound",
+      "value": 6.8833827526759706e-15,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "D2: [42] with Z = 1 is [39] in tau; the gap is the integrator tolerance"
+    },
+    "v1_initial_rate_gap": {
+      "kind": "bound",
+      "value": 1.4059864383852982e-12,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "V1 window"
+    },
+    "v1_slab_gap": {
+      "kind": "bound",
+      "value": 1.3124057396396438e-11,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "V1 window, slab check value (D4 route)"
+    },
+    "v2_order_lo_X1_n1_s1": {
+      "kind": "bound",
+      "value": 2.000009961408535,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v2_order_hi_X1_n1_s1": {
+      "kind": "bound",
+      "value": 2.000149467968157,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v2_rich_gap_X1_n1_s1": {
+      "kind": "bound",
+      "value": 4.5063952569535104e-13,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "V2 window"
+    },
+    "v2_order_lo_X1_n1_s10": {
+      "kind": "bound",
+      "value": 2.0028184743286603,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v2_order_hi_X1_n1_s10": {
+      "kind": "bound",
+      "value": 2.0108152069770484,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v2_rich_gap_X1_n1_s10": {
+      "kind": "bound",
+      "value": 1.6277397485442435e-10,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "V2 window"
+    },
+    "v2_order_lo_dXmax_n1_s3": {
+      "kind": "bound",
+      "value": 2.0000997536156304,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v2_order_hi_dXmax_n1_s3": {
+      "kind": "bound",
+      "value": 2.000489050667489,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v2_rich_gap_dXmax_n1_s3": {
+      "kind": "bound",
+      "value": 1.0497158697830855e-11,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "V2 window"
+    },
+    "v2_order_lo_dXmax_n3_s3": {
+      "kind": "bound",
+      "value": 2.0003201177094088,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v2_order_hi_dXmax_n3_s3": {
+      "kind": "bound",
+      "value": 2.0011924471461335,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v2_rich_gap_dXmax_n3_s3": {
+      "kind": "bound",
+      "value": 2.8063704138325818e-11,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "V2 window"
+    },
+    "v2_companion": {
+      "kind": "bound",
+      "value": 7.283987193238945e-12,
+      "max": 1e-11,
+      "basis": "identity",
+      "note": "telescoping sum of the finite-volume divergence: the newton residual"
+    },
+    "v2_finest_diff_over_companion": {
+      "kind": "bound",
+      "value": 59640.762746775166,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "orders fitted to differences far above round-off"
+    },
+    "v3_order_lo_X1_n1": {
+      "kind": "bound",
+      "value": 2.0000004355401373,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v3_order_hi_X1_n1": {
+      "kind": "bound",
+      "value": 2.000006648767954,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v3_order_lo_X1_n3": {
+      "kind": "bound",
+      "value": 2.000013366991544,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v3_order_hi_X1_n3": {
+      "kind": "bound",
+      "value": 2.000213020659559,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v3_order_lo_gap_fig8": {
+      "kind": "bound",
+      "value": 2.000037539586412,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v3_order_hi_gap_fig8": {
+      "kind": "bound",
+      "value": 2.0005577091396582,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory"
+    },
+    "v3_vs_P1_n1": {
+      "kind": "bound",
+      "value": 1.965094753586527e-14,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "V3 window"
+    },
+    "v3_vs_P1_n3": {
+      "kind": "bound",
+      "value": 1.0658141036401503e-14,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "V3 window"
+    },
+    "v4_p1_rich_maxdev": {
+      "kind": "bound",
+      "value": 3.869717879467771e-10,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "V4 window, fixed before the run"
+    },
+    "v4_p1_raw_maxdev": {
+      "kind": "value",
+      "value": 3.889427496961417e-05,
+      "rtol": 0.05,
+      "note": "V4 window 5e-06 missed"
+    },
+    "v4_p2_rich_maxdev": {
+      "kind": "bound",
+      "value": 2.427084366818377e-10,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "V4 window, fixed before the run"
+    },
+    "v4_p2_raw_maxdev": {
+      "kind": "bound",
+      "value": 2.2969005382955654e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "V4 window, fixed before the run"
+    },
+    "v4_location_maxrel": {
+      "kind": "bound",
+      "value": 6.119416979810666e-07,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "V4 window, fixed before the run"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "r1_slab_relgap": [
+      "D_e from [6] without its 1/2"
+    ],
+    "R1_dtdX_F1_X0p5_sig1_Sh10": [
+      "D_e from [6] without its 1/2"
+    ],
+    "R1_dtdX_F2_X0p5_sig1_Sh10": [
+      "D_e from [6] without its 1/2",
+      "core gradient from the first two cells (P8)"
+    ],
+    "R1_dtdX_F3_X0p5_sig1_Sh10": [
+      "D_e from [6] without its 1/2",
+      "core gradient from the first two cells (P8)"
+    ],
+    "r1_order_finest_F2": [
+      "core gradient from the first two cells (P8)"
+    ],
+    "r1_gap400_F2": [
+      "D_e from [6] without its 1/2",
+      "core gradient from the first two cells (P8)"
+    ],
+    "r1_order_finest_F3": [
+      "core gradient from the first two cells (P8)"
+    ],
+    "r1_gap400_F3": [
+      "D_e from [6] without its 1/2",
+      "core gradient from the first two cells (P8)"
+    ],
+    "r1_orders_in_window": [
+      "core gradient from the first two cells (P8)"
+    ],
+    "R2_Xexact_n1_s1_t0p5": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R2_Xlaw_n1_s1_t0p5": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R2_Xexact_n1_s1_t1": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R2_Xlaw_n1_s1_t1": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R2_Xexact_n1_s1_t2": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R2_Xlaw_n1_s1_t2": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R2_tcross_n1_s1": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R2_Xexact_n3_s1_t0p5": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R2_Xlaw_n3_s1_t0p5": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R2_Xexact_n3_s1_t1": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R2_Xlaw_n3_s1_t1": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R2_Xexact_n3_s1_t2": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R2_Xlaw_n3_s1_t2": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R2_tcross_n3_s1": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R2_initial_rate_n1_s1": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "r2_read_err_fig1": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "r2_count_fig1": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "r2_read_err_fig2": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "r2_count_fig2": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R4_devkin_s0p3_n1": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R4_devdiff_s3_n1": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R4_devkin_s0p3_n3": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R4_devdiff_s3_n3": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R4_devkin_s0p3_grainFg3": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R4_devdiff_s3_grainFg3": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R4_devkin_s0p3_shrinkcore": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R4_devdiff_s3_shrinkcore": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R4_spread_kin_s0p3": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R4_spread_diff_s3": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "R5_dXmax_fig7": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_at_dXmax_fig7": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_X0p999_fig7": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_dXmax_fig8": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_at_dXmax_fig8": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_X0p999_fig8": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_dXmax_ramp50": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "R5_t_at_dXmax_ramp50": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "R5_t_X0p999_ramp50": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "R5_dXmax_ramp5000": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_at_dXmax_ramp5000": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_X0p999_ramp5000": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_sigma3_fig7": [
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_Xexact_at_sigma3_fig7": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_t_sigma3_fig8": [
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_Xexact_at_sigma3_fig8": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_margin_fast_ramp5000_minus_500": [
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R5_margin_slow_ramp500_minus_50": [
+      "slow ramp factor typed as 5000"
+    ],
+    "v1_initial_rate_gap": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "v1_slab_gap": [
+      "2 F_p s^2 -> F_p s^2 in [24]"
+    ],
+    "v4_p1_rich_maxdev": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "v4_p1_raw_maxdev": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "v4_p2_rich_maxdev": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "v4_p2_raw_maxdev": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "v4_location_maxrel": [
+      "2 F_p s^2 -> F_p s^2 in [24]",
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]",
+      "slow ramp factor typed as 5000"
+    ],
+    "R3_dXmax_n1_s0p3": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n1_s0p5": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n1_s0p7": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n1_s1": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n1_s1p5": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n1_s2": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n1_s3": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n1_s5": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n1_s10": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_t_at_dXmax_n1_s1": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_t_at_dXmax_n1_s3": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_peak_sigma_n1": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_peak_dXmax_n1": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_ratio_peak_to_s1_n1": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_margin_s1p5_minus_s1_n1": [
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "r3_peak_minus_1p5_n1": [
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_relt_X0p5_n1_s1": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p9_n1_s1": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p5_n1_s1p5": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p9_n1_s1p5": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p5_n1_s2": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p9_n1_s2": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p5_n1_s3": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p9_n1_s3": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_dXmax_n3_s0p3": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n3_s0p5": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n3_s0p7": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n3_s1": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n3_s1p5": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n3_s2": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n3_s3": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n3_s5": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_dXmax_n3_s10": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_t_at_dXmax_n3_s1": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_t_at_dXmax_n3_s3": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_peak_sigma_n3": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_peak_dXmax_n3": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_ratio_peak_to_s1_n3": [
+      "slab p_1 in place of p_3 in the law [37]",
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_margin_s1p5_minus_s1_n3": [
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "r3_peak_minus_1p5_n3": [
+      "F_p V_p/A_p in place of V_p/A_p in [28]"
+    ],
+    "R3_relt_X0p5_n3_s1": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p9_n3_s1": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p5_n3_s1p5": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p9_n3_s1p5": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p5_n3_s2": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p9_n3_s2": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p5_n3_s3": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_relt_X0p9_n3_s3": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_dXmin_n3_s0p7": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_dXmin_n3_s1": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_dXmin_n3_s1p5": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_dXmin_peak_sigma_n3": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_dXmin_peak_value_n3": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_dXmax_grainFg3_s1": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_dXmax_grainFg3_s2": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "R3_dXmax_grainFg3_s3": [
+      "slab p_1 in place of p_3 in the law [37]"
+    ],
+    "r5_Yvar_gap": [
+      "Y on the boundary and on the kinetics",
+      "theta = 0.55 in the march"
+    ],
+    "r5_Yvar_order": [
+      "theta = 0.55 in the march"
+    ],
+    "v2_order_lo_X1_n1_s1": [
+      "W at the outer neighbour cell",
+      "Richardson at every level of the P1 ladder"
+    ],
+    "v2_order_hi_X1_n1_s1": [
+      "W at the outer neighbour cell",
+      "Richardson at every level of the P1 ladder"
+    ],
+    "v2_rich_gap_X1_n1_s1": [
+      "W at the outer neighbour cell"
+    ],
+    "v2_order_lo_X1_n1_s10": [
+      "W at the outer neighbour cell",
+      "Richardson at every level of the P1 ladder"
+    ],
+    "v2_order_hi_X1_n1_s10": [
+      "W at the outer neighbour cell",
+      "Richardson at every level of the P1 ladder"
+    ],
+    "v2_rich_gap_X1_n1_s10": [
+      "W at the outer neighbour cell"
+    ],
+    "v2_order_lo_dXmax_n1_s3": [
+      "W at the outer neighbour cell",
+      "Richardson at every level of the P1 ladder"
+    ],
+    "v2_order_hi_dXmax_n1_s3": [
+      "W at the outer neighbour cell",
+      "Richardson at every level of the P1 ladder"
+    ],
+    "v2_rich_gap_dXmax_n1_s3": [
+      "W at the outer neighbour cell"
+    ],
+    "v2_order_lo_dXmax_n3_s3": [
+      "W at the outer neighbour cell",
+      "Richardson at every level of the P1 ladder"
+    ],
+    "v2_order_hi_dXmax_n3_s3": [
+      "W at the outer neighbour cell",
+      "Richardson at every level of the P1 ladder"
+    ],
+    "v2_rich_gap_dXmax_n3_s3": [
+      "W at the outer neighbour cell"
+    ],
+    "v2_companion": [
+      "W at the outer neighbour cell",
+      "surface flux from the last two cells (P8)"
+    ],
+    "v2_finest_diff_over_companion": [
+      "W at the outer neighbour cell",
+      "Richardson at every level of the P1 ladder",
+      "surface flux from the last two cells (P8)"
+    ],
+    "v3_order_lo_X1_n1": [
+      "theta = 0.55 in the march",
+      "Richardson at every level of the P2 ladder"
+    ],
+    "v3_order_hi_X1_n1": [
+      "theta = 0.55 in the march",
+      "Richardson at every level of the P2 ladder"
+    ],
+    "v3_order_lo_X1_n3": [
+      "theta = 0.55 in the march",
+      "Richardson at every level of the P2 ladder"
+    ],
+    "v3_order_hi_X1_n3": [
+      "theta = 0.55 in the march",
+      "Richardson at every level of the P2 ladder"
+    ],
+    "v3_order_lo_gap_fig8": [
+      "theta = 0.55 in the march",
+      "Richardson at every level of the P2 ladder"
+    ],
+    "v3_order_hi_gap_fig8": [
+      "theta = 0.55 in the march",
+      "Richardson at every level of the P2 ladder"
+    ],
+    "v3_vs_P1_n1": [
+      "theta = 0.55 in the march"
+    ],
+    "v3_vs_P1_n3": [
+      "theta = 0.55 in the march"
+    ]
+  },
+  "rows": {
+    "defined": 12,
+    "recorded": 12
+  }
+}
