@@ -105,7 +105,7 @@ def perturb(P, **defect):
             Q["chain"]["cel"]["k3"][1] = float(v)
         elif key == "A1_lig":
             Q["chain"]["lig"]["k1"][0] = float(v)
-        elif key in ("overshoot_K", "halfunit_factor"):
+        elif key in ("overshoot_K", "halfunit_factor", "threshold"):
             Q[key] = float(v)
         else:
             raise KeyError(f"unknown defect {key!r}")

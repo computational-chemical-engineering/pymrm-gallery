@@ -17,8 +17,9 @@ reference:
   received: 5 February 2005; accepted 7 December 2006; available online 23 April 2007
   reference_read_from_note: >
     The catalogue names this as a REVIEW ("Di Blasi review"), so the reprint
-    route is what the case is designed around. Broido and Shafizadeh are the
-    origin of the competing char/tar/gas scheme; their papers are NOT on disk.
+    route is what the case is designed around. The review attributes the
+    competing schemes to Shafizadeh and Chin [88] and Bradbury et al. [91] and
+    never names Broido (planner, 2026-12-09); the origins are NOT on disk.
     Use reference_read_from for every rate constant taken from Di Blasi and name
     the origin under origin_not_consulted.
 paper:

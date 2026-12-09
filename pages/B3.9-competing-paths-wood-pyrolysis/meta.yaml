@@ -48,14 +48,14 @@ origin_not_consulted:
     note: "Table 1 sets with a global constant only; no path constants, nothing about their selectivity is claimed. Not consulted."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 126
+runtime_seconds: 160
 datasets:
   - diblasi-2008-table1.csv
   - diblasi-2008-table2.csv
   - check_values.csv
 
 validation:
-  - "PRIMARY - Any heat-up ending at the final temperature can only add char to the isothermal value there when the char path has the lowest activation energy. For a linear heat-up from 300 K <!-- claim: chosen_T0_K --> to 770 K <!-- claim: chosen_TF_K --> and a hold, [99] and [97] give char below the threshold only above beta* = 1.661 <!-- claim: r3_bstar_99 --> and 6.159 <!-- claim: r3_bstar_97 --> K/s; [14], [95] and [92] stay above it at every heating rate (floors 22.42 % <!-- claim: r3_floor_14 --> and 37.63 % <!-- claim: r3_floor_95 -->; [92] at least 22.8 % <!-- claim: r3_92_bound -->)"
+  - "PRIMARY - Any heat-up ending at the final temperature can only add char to the isothermal value there when the char path has the lowest activation energy. For a linear heat-up from 300 K <!-- claim: chosen_T0_K --> to 770 K <!-- claim: chosen_TF_K --> and a hold, [99] and [97] give char below the threshold only above beta* = 1.661 <!-- claim: r3_bstar_99 --> and 6.159 <!-- claim: r3_bstar_97 --> K/s; [14] and [95] stay above it at every heating rate (floors 22.42 % <!-- claim: r3_floor_14 --> and 37.63 % <!-- claim: r3_floor_95 -->), [92] at every heating rate of the grid (at least 22.8 % <!-- claim: r3_92_bound -->)"
   - "The CN march (Richardson on two levels) reproduces the independent quadrature and Radau check values; step ladders give second order. The isothermal char of the Table 2 chain does not depend on k1, and the activation step lowers the heat-up char at all 9 <!-- claim: r4_k1effect_negative --> (component, heating rate) pairs"
 
 adds: >
@@ -70,4 +70,4 @@ agreement: >
 caveats: >
   Kinetic control only (one uniform temperature, no transport, no secondary tar cracking). The final temperature, the threshold, the start
   temperature, the heating-rate grid, the hold and the gas constant are the page's choices; the review gives "about 770 K", "typical" char
-  yields and no gas constant. The half-unit corners treat jointly fitted constants as independent.
+  yields and no gas constant. The half-unit corners cover the rounding of the printed strings only, not the fit uncertainty of the constants, which the review does not print.

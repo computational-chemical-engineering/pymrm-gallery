@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Competing char, tar and gas paths in wood pyrolysis (Shafizadeh-Chin and Bradbury schemes, Di Blasi's review)"
-# description: "Di Blasi's review judges the one-component kinetic sets of its Table 1 by their isothermal char yields: only two predict the low char of fast pyrolysis. A heat-up to the fast-pyrolysis temperature, marched with pymrm, can only add char; the page finds the heating rate each of the two sets needs, what the printed precision allows, and what the Table 2 activation step changes."
+# description: "Di Blasi's review judges the one-component kinetic sets of its Table 1 by their isothermal char yields: only two predict the low char of fast pyrolysis. A heat-up to the fast-pyrolysis temperature, marched with pymrm, can only add char when the char path has the lowest activation energy; the page finds the heating rate each of the two sets needs, what the printed precision allows, and what the Table 2 activation step changes."
 # categories: [sec:B, struct:S1, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-09
 # ---
@@ -98,7 +98,7 @@ def say(text, **v):
 # solid, each with its own Arrhenius constant, so the split between them depends on temperature only through the ratios of the rate constants: a path with a lower activation energy wins at low
 # temperature. Char formation has the lowest activation energy in most of the Table 1 sets, which is why low temperatures make char and high temperatures make tar. Di Blasi's review (2008) collects
 # these sets in Table 1 and judges them by their isothermal char yields over about 550 to 725 K (Fig. 3, "kinetic control and one-component mechanisms"); the verdict is that "only the kinetic constants of
-# Refs. [97,99] predict a strong influence of temperature" and that the other sets are "not applicable for fast pyrolysis, where typical char yields are below 15%" (p. 54, repeated on p. 64).
+# Refs. [97,99] predict a strong influence of temperature" and that the other sets are "not applicable for fast pyrolysis, where typical char yields are below 15%" (p. 54; p. 64 repeats the verdict, not the threshold).
 #
 # A real sample is heated: it converts partly on the way up, at temperatures where char is favoured. The page computes what that does to the char yield of each set when a linear heat-up ends at the
 # fast-pyrolysis temperature, finds the heating rate above which the two favoured sets give char below the threshold, and tests how much of the verdict survives the printed precision of Table 1. The second
@@ -158,7 +158,7 @@ rows_ = [
     ("$R$", f"{P0['R']}", "J mol$^{-1}$ K$^{-1}$", "CHOSEN: the CODATA 2018 value; the review prints no $R$. The break table shows how a rounded value moves the temperature roots"),
     ("$T_0$", f"{P0['T0']:g}", "K", "CHOSEN start of the heat-up (room temperature)"),
     ("$T_F$", f"{P0['TF']:g}", "K", "CHOSEN: the review's \"about 770 K\" (pp. 48-49) made sharp; $T_{15}$ in R3 shows how the verdict moves with $T_F$"),
-    ("threshold", f"{P0['threshold']:g}", "-", "char yield of the p. 54 verdict, \"typical char yields are below 15%\", made sharp"),
+    ("threshold", f"{P0['threshold']:g}", "-", "CHOSEN: char yield of the p. 54 verdict, \"typical char yields are below 15%\", made sharp"),
     ("$\\beta$ grid", f"{len(P0['beta_grid'])} values, {min(P0['beta_grid']):g} to {max(P0['beta_grid']):g}", "K s$^{-1}$", "CHOSEN: four per decade; named values " + ", ".join(fmt(b) for b in P0["beta_named"])),
     ("hold", f"{P0['hold_efolds']:g} e-folds", "-", "CHOSEN: the hold at $T_F$ lasts this many times the slowest decay time, so the unconverted rest is below $e^{-30}$ of the solid left at the end of the ramp"),
     ("$T$ windows", f"[{P0['T_state'][0]:g}, {P0['T_state'][1]:g}]; [{P0['T_scan'][0]:g}, {P0['T_scan'][1]:g}]; [{P0['T_order'][0]:g}, {P0['T_order'][1]:g}]; [{P0['T_cross'][0]:g}, {P0['T_cross'][1]:g}]", "K",
@@ -262,9 +262,9 @@ def part_r1(P):
 
 
 def sign_margins(P, norm97):
-    """Signed margins (kJ/mol) of the six p. 54 sign statements: positive when the statement holds on [550, 725] K.
+    """Signed apparent activation energies (kJ/mol) of s_i between 550 and 725 K for the six p. 54 sign statements: positive when the statement holds on [550, 725] K.
 
-    The margin is the uniform shift of E_i that would make s_i equal at both ends: R ln(s_i(725)/s_i(550)) / (1/550 - 1/725).
+    The value is the apparent activation energy of s_i between 550 and 725 K (its sign is the statement's sign): R ln(s_i(725)/s_i(550)) / (1/550 - 1/725).
     """
     Ta, Tb = P["T_state"]
     m = []
@@ -477,6 +477,19 @@ def part_betastar(P, theta=0.5):
     return out
 
 
+THR_SHIFT = (-0.01, 0.01)
+
+
+def part_bthr(P, theta=0.5):
+    """beta* of [97] and [99] at the CHOSEN threshold moved down and up by one percentage point (the same machinery as ``part_betastar``)."""
+    out = {}
+    for sh, tag in zip(THR_SHIFT, ("lo", "hi")):
+        b = part_betastar(cf.perturb(P, threshold=P["threshold"] + sh), theta=theta)
+        for s in ("97", "99"):
+            out[f"r3_bstar_{s}_thr_{tag}"] = b[f"r3_bstar_{s}"]
+    return out
+
+
 V2_CASES = [("99_b10", ("set", "99", 10.0), "T_YC_99_b10", "V_cn_N64_YC_99_b10"), ("99_b1", ("set", "99", 1.0), "R3_YC_99_b1", None),
             ("97_b100", ("set", "97", 100.0), "R3_YC_97_b100", None), ("cel_b1", ("chain", "cel", 1.0, False), "R4_char_cel_b1", "V_cn_N64_char_cel_b1"),
             ("cel_b100", ("chain", "cel", 100.0, False), "R4_char_cel_b100", None)]
@@ -509,11 +522,11 @@ def part_v2(P, theta=0.5, local_richardson=False, gas_nu_defect=False):
     return out
 
 
-def part_v1(P):
+def part_v1(P, gas_nu_defect=False):
     """Structural identities: CN at constant T keeps every path ratio at any N (isothermal runs, beta = inf); units."""
     gap = 0.0
     TFr = P["TF"]
-    blocks = [M.one_component_block(cf.paths(P, s), np.inf, P["T0"], TFr) for s in cf.SETS] + [M.chain_block(P["chain"][c], np.inf, P["T0"], TFr) for c in cf.COMPONENTS]
+    blocks = [M.one_component_block(cf.paths(P, s), np.inf, P["T0"], TFr) for s in cf.SETS] + [M.chain_block(P["chain"][c], np.inf, P["T0"], TFr, gas_nu_defect=gas_nu_defect) for c in cf.COMPONENTS]
     bm = M.BatchMarch(blocks, P["R"])
     for N in (16, 64):
         r = bm.march(N)
@@ -550,9 +563,9 @@ for s in cf.SETS:
         print(f"[{s}]{'':<2} {T:6.0f} {R1[f'r1_ratio_{s}_{T:.0f}K']:18.5f}")
 r97 = P0["sets"]["97"]["range"]
 say("[97] at <<t0:g>> K: the sum of its paths is <<r:.4f>> times its printed global $k$; over the <<nc:d>> half-unit corners the ratio spans <<lo:.4f>> to <<hi:.4f>>, so the printed precision does not reach 1. "
-    "At <<t2:g>> K the ratio is <<r7:.5f>>: the paths reproduce the global constant in the drop-tube range only. With $k_W$ as a fourth path, [14]'s isothermal char would be <<a:.2f>> % at 550 K and <<b:.2f>> % at 725 K, "
+    "At <<t1:g>> K, the top of the TGA range, the ratio is <<r6:.4f>> and at <<t2:g>> K it is <<r7:.5f>>; the band was evaluated at <<t0:g>> K only, so the page says nothing about the rest of the range. With $k_W$ as a fourth path, [14]'s isothermal char would be <<a:.2f>> % at 550 K and <<b:.2f>> % at 725 K, "
     "against the review's \"the char yields remain high (20-30%)\" for the sets other than [97] and [99] (p. 54); the page therefore treats $k_W$ as the moisture evaporation p. 68 attributes to [14].",
-    t0=r97[0], t2=r97[2], r=R1[f"r1_ratio_97_{r97[0]:.0f}K"], nc=2 ** 8, lo=R1["r1_97_553K_band_lo"], hi=R1["r1_97_553K_band_hi"], r7=R1[f"r1_ratio_97_{r97[2]:.0f}K"], a=100 * R1["r1_sC_14_kW_550K"], b=100 * R1["r1_sC_14_kW_725K"])
+    t0=r97[0], t1=r97[1], t2=r97[2], r6=R1[f"r1_ratio_97_{r97[1]:.0f}K"], r=R1[f"r1_ratio_97_{r97[0]:.0f}K"], nc=2 ** 8, lo=R1["r1_97_553K_band_lo"], hi=R1["r1_97_553K_band_hi"], r7=R1[f"r1_ratio_97_{r97[2]:.0f}K"], a=100 * R1["r1_sC_14_kW_550K"], b=100 * R1["r1_sC_14_kW_725K"])
 fig, ax = plt.subplots(figsize=(6.2, 4.2))
 cols = dict(zip(cf.SETS, ["C0", "C1", "C2", "C3", "C4"]))
 for s in cf.SETS:
@@ -571,7 +584,7 @@ ax.legend(fontsize=7); fig.tight_layout()
 # ### R2. Isothermal selectivity and the p. 54 statements
 #
 # Di Blasi's p. 54 statements over Fig. 3-4's range: [14] and [99] "indicate that both liquid and gas yields increase with temperature"; "the gas [92] or the liquid [97] yields decrease as the temperature is increased
-# (though, in the latter case, this is hardly evident)"; very high char for [95] at low temperature. The page counts the six sign statements between 550 and 725 K with the margin of each, the uniform shift of $E_i$ that would flip it.
+# (though, in the latter case, this is hardly evident)"; very high char for [95] at low temperature. The page counts the six sign statements between 550 and 725 K with the apparent activation energy of $s_i$ between 550 and 725 K (its sign is the statement's sign).
 
 # %%
 R2 = part_r2(P0)
@@ -580,8 +593,8 @@ print(f"{'set':<6} {'s_C 550':>8} {'s_L 550':>8} {'s_G 550':>8} {'s_C 725':>8} {
 for s in cf.SETS:
     print(f"[{s}]{'':<2} " + " ".join(f"{100 * R2[f'r2_s{p}_{s}_{T:.0f}K']:8.2f}" for T in P0["T_state"] for p in "CLG"))
 print("[97] by printed k: " + " ".join(f"{100 * R2[f'r2_s{p}_97g_{T:.0f}K']:8.2f}" for T in P0["T_state"] for p in "CLG"))
-say("The six sign statements hold for <<a:d>> of <<n:d>> with $\\sum k$ and for <<b:d>> of <<n:d>> when [97] is normalised by its printed global $k$ (smallest margins <<ma:.2f>> and <<mb:.2f>> kJ/mol). "
-    "With $\\sum k$, [97]'s liquid rises by <<ds:.2f>> points between <<ta:g>> and <<tb:g>> K; normalised by the printed $k$ it falls by <<dg:.2f>> points, which is the \"hardly evident\" decrease of p. 54. Those normalised yields "
+say("The six sign statements hold for <<a:d>> of <<n:d>> with $\\sum k$ and for <<b:d>> of <<n:d>> when [97] is normalised by its printed global $k$ (smallest apparent activation energies of $s_i$ in magnitude <<ma:.2f>> and <<mb:.2f>> kJ/mol). "
+    "With $\\sum k$, [97]'s liquid rises by <<ds:.2f>> points between <<ta:g>> and <<tb:g>> K; normalised by the printed $k$ it falls by <<dg:.2f>> points, a decrease of the sign p. 54 calls \"hardly evident\". Those normalised yields "
     "sum to <<s5:.4f>> at <<ta:g>> K and <<s7:.4f>> at <<tb:g>> K, so they cannot be a mass balance: the page reports the reading as one the review's wording is consistent with and does not claim Di Blasi computed Figs. 3-4 that way. "
     "[92]'s char has its maximum at <<tp:.2f>> K (<<sp:.2f>> %), the root of $E_C = \\bar E(T)$. [95] gives <<s95:.1f>> % char at <<ta:g>> K, \"very high yields of char\", far below its printed range of <<r0:g>>-<<r1:g>> K.",
     n=len(SIGN_STATEMENTS), ta=P0["T_state"][0], tb=P0["T_state"][1], r0=P0["sets"]["95"]["range"][0], r1=P0["sets"]["95"]["range"][1], a=R2["r2_signs_sum"], b=R2["r2_signs_global"], ma=R2["_m_signs_sum"], mb=R2["_m_signs_global"], ds=R2["r2_dsL_97_points"], dg=-R2["r2_dsL_97g_points"],
@@ -602,7 +615,7 @@ ax.set_xlabel("T (K)"); ax.set_ylabel("isothermal char yield $s_C$ (%)"); ax.leg
 # ### R3. Heat-up to the final temperature: the message
 #
 # Each set heated at $\beta$ from $T_0$ to $T_F$ and held there until conversion is complete. The floor $s_C(T_F)$ is the exact lower bound of M4; $\beta^{\ast}$ is where $Y_C$ crosses the threshold; $T_{15}$ is where the isothermal char equals the threshold;
-# the corner ranges move every printed constant of a set by half a unit of its last digit (M7). The corners treat the constants as independent, which overstates the uncertainty of a jointly fitted set; for $\beta^{\ast}$ they are a corner range, not guaranteed extremes.
+# the corner ranges move every printed constant of a set by half a unit of its last digit (M7). The corners are the worst case of rounding: the box of values that round to the printed strings. They do not measure the fit uncertainty of the constants, which the review does not print; for $\beta^{\ast}$ they are a corner range, not guaranteed extremes.
 
 # %%
 R3 = part_r3c(P0)
@@ -613,22 +626,25 @@ G = part_grid(P0)
 T_GRID = time.time() - t0
 t0 = time.time()
 BS = part_betastar(P0)
+BT = part_bthr(P0)
 T_BSTAR = time.time() - t0
-print(f"{'set':<6} {'floor s_C(TF)':>14} {'corner band':>17} {'T15 (K)':>9} " + " ".join(f"{'Y_C b=' + fmt(b):>11}" for b in P0["beta_named"]))
+print(f"{'set':<6} {'s_C(TF)':>14} {'corner band':>17} {'T15 (K)':>9} " + " ".join(f"{'Y_C b=' + fmt(b):>11}" for b in P0["beta_named"]))
 for i, s in enumerate(cf.SETS):
     t15 = f"{R3[f'r3_T15_{s}_K']:9.2f}" if s != "92" else f"{'-':>9}"
     print(f"[{s}]{'':<2} {R3[f'r3_floor_{s}']:14.5f} {R3[f'r3_floor_{s}_band_lo']:8.4f}-{R3[f'r3_floor_{s}_band_hi']:<8.4f} {t15} " + " ".join(f"{G[f'r3_YC_{s}_b{fmt(b)}']:11.6f}" for b in P0["beta_named"]))
+print("s_C(TF) is a floor for [14], [95], [97], [99] (E_C lowest); for [92] it is not")
 say("**[99] and [97] give char below the threshold only above $\\beta^{\\ast}$ = <<b99:.3f>> and <<b97:.3f>> K/s** (half-unit corner ranges <<l99:.2f>>-<<h99:.2f>> and <<l97:.2f>>-<<h97:.2f>> K/s). "
-    "[14], [95] and [92] stay above it at every heating rate: their floors are <<f14:.2f>>, <<f95:.2f>> and <<f92:.2f>> % at $T_F$, and [92]'s isothermal char never falls to the threshold above <<tl:g>> K "
+    "[14] and [95] stay above it at every heating rate: their floors are <<f14:.2f>> and <<f95:.2f>> % at $T_F$. [92] stays above it at every heating rate of the grid (verdict (d)); its $s_C(T_F)$ = <<f92:.2f>> % is not a floor, since $E_G < E_C$. [92]'s isothermal char never falls to the threshold above <<tl:g>> K "
     "(infimum $A_C/\\sum A$ = <<inf:.4f>>, approached as $T \\to \\infty$). The isothermal char reaches the threshold at $T_{15}$ = <<t14:.1f>>, <<t95:.1f>>, <<t97:.1f>> and <<t99:.1f>> K for [14], [95], [97], [99]: "
-    "the split at $T_F$ would change only if $T_F$ moved past one of these.",
+    "the split at $T_F$ would change only if $T_F$ moved past one of these. Moving the CHOSEN threshold down or up by one percentage point moves $\\beta^{\\ast}$ to <<u97l:.3f>> and <<u97h:.3f>> K/s ([97]) and <<u99l:.3f>> and <<u99h:.3f>> K/s ([99]), a spread comparable to the rounding corners.",
     b99=BS["r3_bstar_99"], b97=BS["r3_bstar_97"], l99=R3b["r3_bstar_99_corner_lo"], h99=R3b["r3_bstar_99_corner_hi"], l97=R3b["r3_bstar_97_corner_lo"], h97=R3b["r3_bstar_97_corner_hi"],
     f14=100 * R3["r3_floor_14"], f95=100 * R3["r3_floor_95"], f92=100 * R3["r3_floor_92"], inf=R3["r3_92_inf"], tl=P0["T_scan"][0],
-    t14=R3["r3_T15_14_K"], t95=R3["r3_T15_95_K"], t97=R3["r3_T15_97_K"], t99=R3["r3_T15_99_K"])
+    u97l=BT["r3_bstar_97_thr_lo"], u97h=BT["r3_bstar_97_thr_hi"], u99l=BT["r3_bstar_99_thr_lo"], u99h=BT["r3_bstar_99_thr_hi"], t14=R3["r3_T15_14_K"], t95=R3["r3_T15_95_K"], t97=R3["r3_T15_97_K"], t99=R3["r3_T15_99_K"])
 fig, ax = plt.subplots(figsize=(6.4, 4.2))
 for i, s in enumerate(cf.SETS):
     ax.semilogx(P0["beta_grid"], 100 * G["_Y"][i], "o-", ms=3, color=cols[s], label=f"[{s}]")
-    ax.axhline(100 * R3[f"r3_floor_{s}"], color=cols[s], ls="--", lw=0.8)
+    if s != "92":
+        ax.axhline(100 * R3[f"r3_floor_{s}"], color=cols[s], ls="--", lw=0.8)
 for s in ("97", "99"):
     ax.axvline(BS[f"r3_bstar_{s}"], color=cols[s], ls=":", lw=1)
     ax.axvspan(R3b[f"r3_bstar_{s}_corner_lo"], R3b[f"r3_bstar_{s}_corner_hi"], color=cols[s], alpha=0.08)
@@ -672,7 +688,7 @@ ax.set_title("dotted: isothermal char at $T_F$", fontsize=8); ax.legend(fontsize
 # ## Validation
 #
 # **V1 (second routes and identities).** The CN Richardson values against every R3 and R4 check row (quadrature with the E1 ramp integral, Radau for the finite-$k_1$ chain), window 1e-8 absolute; at constant temperature CN keeps every path ratio at any $N$,
-# so $Y_C/(1 - Y) = s_C$ and char/(char + tar + gas) $= \nu_C k_3/(k_2 + k_3)$ hold to round-off (structural). **V2 (time step).** Ladders $N = 64 \cdot 2^j$, $j = 0, \dots, 5$, for [99] at 10 K/s (the test condition), [99] at 1 K/s, [97] at 100 K/s and cellulose at 1 and 100 K/s;
+# so $Y_C/(1 - Y) = s_C$ and char/(char + tar + gas) $= \nu_C k_3/(k_2 + k_3)$ hold to round-off (an identity of the scheme; the gas-stoichiometry row moves it). **V2 (time step).** Ladders $N = 64 \cdot 2^j$, $j = 0, \dots, 5$, for [99] at 10 K/s (the test condition), [99] at 1 K/s, [97] at 100 K/s and cellulose at 1 and 100 K/s;
 # orders from `observed_orders` with the window [1.9, 2.1] fixed before the run; Richardson within 1e-9 of the check value and within three Richardson estimates; level 0 reproduces the check rows of the numpy Crank-Nicolson march within 1e-11;
 # the round-off companion $\max|\sum y - 1|$ over every step at most 1e-12 and at least 100 times below the finest difference. $\beta^{\ast}$ at $N$ = 512, 1024, 2048: order in [1.9, 2.1], Richardson within 1e-8 (relative) of the check value.
 # **V3 (units).** Every rate constant in kJ/mol with $R$ and in cal/mol with $R$/4.184 (structural).
@@ -736,12 +752,11 @@ say("(a) <<na:d>> of 100 grid points lie above their floor and below the value a
 # corner width, the method's theta, the Richardson rule, a stoichiometric coefficient) into the same functions that compute the claims; only finite results are recorded.
 
 # %%
-PARTS = dict(r1=part_r1, r2=part_r2, r2pk=part_r2pk, r3c=part_r3c, r3bc=part_r3bc, grid=part_grid, chain=part_chain, r4c=part_r4c, bstar=part_betastar, v2=part_v2, v1=part_v1)
+PARTS = dict(r1=part_r1, r2=part_r2, r2pk=part_r2pk, r3c=part_r3c, r3bc=part_r3bc, grid=part_grid, chain=part_chain, r4c=part_r4c, bstar=part_betastar, bthr=part_bthr, v2=part_v2, v1=part_v1)
 M0 = {}
-for d_ in (R1, R2, R3, R3b, G, CHN, R4, BS, V2, V1):
+for d_ in (R1, R2, R3, R3b, G, CHN, R4, BS, BT, V2, V1):
     M0.update({k: v for k, v in d_.items() if not k.startswith("_")})
 STRUCT = {
-    "v1_iso_ratio_gap": "at constant temperature every CN increment of a product is k_i/k times the solid's decrease, so the ratio is exact at any N: round-off by construction",
     "v3_units_gap": "the same rate written in two unit systems: an identity no argument of the page moves",
 }
 MARGIN = {"r2_signs_sum": (R2["_m_signs_sum"], 0.1), "r2_signs_global": (R2["_m_signs_global"], 0.1), "r2_drop_top2_is_97_99": (R2["_m_drop"], 1.0),
@@ -761,7 +776,7 @@ BOUNDS = {
     "r4_lig_min_ln": (0.0, None, "theory", "k1 > k2 + k3 for lignin on the whole window (no crossing)"),
     "r4_iso_min_lig_hem": (0.0, None, "theory", "p. 58: lignin char above hemicellulose char at every T of the window"),
     "r4_iso_min_hem_cel": (0.0, None, "theory", "p. 58: hemicellulose char above cellulose char at every T of the window"),
-    "v1_iso_ratio_gap": (None, 1e-13, "identity", None), "v3_units_gap": (None, 1e-13, "identity", None),
+    "v1_iso_ratio_gap": (None, 1e-13, "identity", "CN keeps every path ratio at constant temperature"), "v3_units_gap": (None, 1e-13, "identity", None),
 }
 for s in ("97", "99"):
     BOUNDS[f"v2_bstar_order_{s}"] = (1.9, 2.1, "theory", "second order of CN; window fixed before the run")
@@ -805,7 +820,7 @@ def row(text, P_kw=None, **part_kw):
 
 
 DEFECTS = [
-    row("gas constant rounded", dict(R_gas=8.314), r1={}, r2={}, r2pk={}, r3c={}, r3bc={}, grid={}, chain={}, r4c={}, bstar={}, v2={}),
+    row("gas constant rounded", dict(R_gas=8.314), r1={}, r2={}, r2pk={}, r3c={}, r3bc={}, grid={}, chain={}, r4c={}, bstar={}, bthr={}, v2={}),
     row("[97] global E lowered", dict(E_global_97=148.0), r1={}, r2={}),
     row("[14] kW prefactor lowered", dict(kW_A_14=5.13e2), r1={}),
     row("[92] gas E raised", dict(E_G_92=120.0), r2={}),
@@ -821,7 +836,7 @@ DEFECTS = [
     row("lignin k1 prefactor lowered twentyfold", dict(A1_lig=4.8e7), r4c={}),
     row("theta of the method", None, v2=dict(theta=0.55), bstar=dict(theta=0.55)),
     row("Richardson applied at every level of the ladder", None, v2=dict(local_richardson=True)),
-    row("gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme", None, v2=dict(gas_nu_defect=True)),
+    row("gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme", None, v2=dict(gas_nu_defect=True), v1=dict(gas_nu_defect=True)),
 ]
 claims.define_rows([r_ for r_, _, _ in DEFECTS])
 BREAK, CRASH = [], {}
@@ -866,8 +881,8 @@ print(f"break table run time (here {T_BREAK:.0f} s)")
 
 # %%
 say("**For a set whose char path has the lowest activation energy, any heat-up that ends at $T_F$ can only add char to the isothermal value $s_C(T_F)$. Integrated over a linear heat-up from <<t0:g>> K to <<tf:g>> K and a hold, "
-    "Di Blasi's split survives with a condition the review does not state: [99] and [97] give char below the threshold only above $\\beta^{\\ast}$ = <<b99:.3f>> and <<b97:.3f>> K/s (corner ranges <<l99:.2f>>-<<h99:.2f>> and <<l97:.1f>>-<<h97:.1f>> K/s), "
-    "while [14], [95] and [92] stay above it at every heating rate (floors <<f14:.2f>> and <<f95:.2f>> % at $T_F$, [92] at least <<b92:.1f>> %), and [92] at any temperature above <<tl:g>> K (infimum <<inf:.2f>> %).** "
+    "Di Blasi's split survives with a condition the review gives in words only (\"high heating and heat transfer rates\", p. 48) and without a number: [99] and [97] give char below the threshold only above $\\beta^{\\ast}$ = <<b99:.3f>> and <<b97:.3f>> K/s (corner ranges <<l99:.2f>>-<<h99:.2f>> and <<l97:.1f>>-<<h97:.1f>> K/s), "
+    "while [14] and [95] stay above it at every heating rate (floors <<f14:.2f>> and <<f95:.2f>> % at $T_F$) and [92] at every heating rate of the grid (at least <<b92:.1f>> %); [92]'s isothermal char stays above it at any temperature above <<tl:g>> K (infimum <<inf:.2f>> %).** "
     "In Table 2's chain the activation step leaves the isothermal char unchanged and lowers the heat-up char at <<nn:d>> of <<npair:d>> points; p. 58's ordering holds on the window and at the <<nbt:d>> heating rates. "
     "This is a result of kinetic control: a real particle adds heat-transfer limits the page does not model, and 770 K and 15 % are approximate in the source.",
     t0=P0["T0"], tf=P0["TF"], b99=BS["r3_bstar_99"], b97=BS["r3_bstar_97"], l99=R3b["r3_bstar_99_corner_lo"], h99=R3b["r3_bstar_99_corner_hi"], l97=R3b["r3_bstar_97_corner_lo"], h97=R3b["r3_bstar_97_corner_hi"],
@@ -908,6 +923,7 @@ print(f"run times: check rows (here {T_CHECK:.0f} s), R1 to R3 closed forms and 
 SAYS = {
     "r3_bstar_99": ["1.661"], "r3_bstar_97": ["6.159"], "r3_bstar_99_corner_lo": ["0.66"], "r3_bstar_99_corner_hi": ["4.00"],
     "r3_bstar_97_corner_lo": ["2.23"], "r3_bstar_97_corner_hi": ["16.77"], "r3_floor_14": ["22.42 %"], "r3_floor_95": ["37.63 %"],
+    "r3_bstar_97_thr_lo": ["10.08"], "r3_bstar_97_thr_hi": ["3.894"], "r3_bstar_99_thr_lo": ["2.334"], "r3_bstar_99_thr_hi": ["1.205"],
     "r3_92_bound": ["22.8 %"], "r3_92_inf": ["15.18 %"], "r3_T15_97_K": ["707.35"], "r3_T15_99_K": ["663.38"],
     "r2_dsL_97_points": ["+16.90"], "r2_dsL_97g_points": ["-4.24"], "r2_sum_97g_550K": ["1.3622"], "r1_ratio_97_553K": ["1.347"],
     "r4_k1effect_negative": ["9"], "r4_Tx_cel_K": ["527.36"], "r4_Tx_hem_K": ["436.63"],

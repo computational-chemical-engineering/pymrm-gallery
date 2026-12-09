@@ -870,6 +870,26 @@
       "basis": "tolerance",
       "note": "verdict (c): CN beta* against the check values (relative)"
     },
+    "r3_bstar_97_thr_lo": {
+      "kind": "value",
+      "value": 10.081860203587752,
+      "rtol": 1e-08
+    },
+    "r3_bstar_99_thr_lo": {
+      "kind": "value",
+      "value": 2.3341666675599955,
+      "rtol": 1e-08
+    },
+    "r3_bstar_97_thr_hi": {
+      "kind": "value",
+      "value": 3.893877597704236,
+      "rtol": 1e-08
+    },
+    "r3_bstar_99_thr_hi": {
+      "kind": "value",
+      "value": 1.2049428166317504,
+      "rtol": 1e-08
+    },
     "v2_order_min_99_b10": {
       "kind": "bound",
       "value": 1.964365548626754,
@@ -1109,8 +1129,7 @@
       "value": 7.771561172376096e-16,
       "max": 1e-13,
       "basis": "identity",
-      "structural": true,
-      "note": "at constant temperature every CN increment of a product is k_i/k times the solid's decrease, so the ratio is exact at any N: round-off by construction"
+      "note": "CN keeps every path ratio at constant temperature"
     },
     "v3_units_gap": {
       "kind": "bound",
@@ -1181,6 +1200,18 @@
     ],
     "r3_floor_95": [
       "37.63 %"
+    ],
+    "r3_bstar_97_thr_lo": [
+      "10.08"
+    ],
+    "r3_bstar_97_thr_hi": [
+      "3.894"
+    ],
+    "r3_bstar_99_thr_lo": [
+      "2.334"
+    ],
+    "r3_bstar_99_thr_hi": [
+      "1.205"
     ],
     "r3_92_bound": [
       "22.8 %"
@@ -1882,6 +1913,18 @@
       "gas constant rounded [R_gas=8.314]",
       "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
     ],
+    "r3_bstar_97_thr_lo": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_bstar_99_thr_lo": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_bstar_97_thr_hi": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_bstar_99_thr_hi": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
     "v2_order_min_99_b10": [
       "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
       "Richardson applied at every level of the ladder [v2.local_richardson=True]"
@@ -1905,10 +1948,10 @@
       "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
     ],
     "v2_companion_99_b10": [
-      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ],
     "v2_companion_over_finest_99_b10": [
-      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ],
     "v2_order_min_99_b1": [
       "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
@@ -1926,10 +1969,10 @@
       "gas constant rounded [R_gas=8.314]"
     ],
     "v2_companion_99_b1": [
-      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ],
     "v2_companion_over_finest_99_b1": [
-      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ],
     "v2_order_min_97_b100": [
       "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
@@ -1949,10 +1992,10 @@
       "hold of 5 e-folds [hold_efolds=5.0]"
     ],
     "v2_companion_97_b100": [
-      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ],
     "v2_companion_over_finest_97_b100": [
-      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ],
     "v2_order_min_cel_b1": [
       "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
@@ -1975,10 +2018,10 @@
       "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
     ],
     "v2_companion_cel_b1": [
-      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ],
     "v2_companion_over_finest_cel_b1": [
-      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ],
     "v2_order_min_cel_b100": [
       "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
@@ -1998,10 +2041,13 @@
       "hold of 5 e-folds [hold_efolds=5.0]"
     ],
     "v2_companion_cel_b100": [
-      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ],
     "v2_companion_over_finest_cel_b100": [
-      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
+    ],
+    "v1_iso_ratio_gap": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True, v1.gas_nu_defect=True]"
     ]
   },
   "rows": {
