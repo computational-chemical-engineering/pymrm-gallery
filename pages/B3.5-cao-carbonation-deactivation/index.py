@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "CaO carbonation deactivation: does the temperature law carry its own fits?"
-# description: "Criado, Arias and Abanades (2018) compress their per-temperature fits of the Grasa-Abanades decay curve into a three-constant law (eq 6). The page tests what the 13 printed constants decide: eq 6 ties k X_r to one value at every temperature, the note's own table does not, and over the ten measured cycles the two still track each other while their asymptotes differ."
+# description: "Criado, Arias and Abanades (2018) propose, for the Grasa-Abanades decay curve, a three-constant law (eq 6) for the same temperatures as their per-temperature fits. The page tests what the 13 printed constants decide: eq 6 ties k X_r to one value at every temperature, the note's own table does not, and over N = 1 to 10, the cycles the note measured, the two still track each other while their asymptotes differ."
 # categories: [sec:B, struct:S1, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-09
 # ---
@@ -27,7 +27,7 @@
 # **Catalog ID:** `B3.5` · **Structures:** `S1` (eq 5 as an initial-value problem in the cycle number $N$) · **Tier:** T1
 #
 # The CO2 carrying capacity of a CaO sorbent falls from cycle to cycle. Grasa and Abanades (2006) described that decay with one curve in two constants, the deactivation constant $k$ and the residual conversion $X_r$.
-# Criado, Arias and Abanades (2018) refit that curve at five carbonation temperatures (a table inside their Figure 2) and compress the ten fitted numbers into a law in three constants, eq 6, from a product-layer model (eqs 2 to 5).
+# Criado, Arias and Abanades (2018) refit that curve at five carbonation temperatures (a table inside their Figure 2) and propose a law in three constants, eq 6, for the same temperatures, from a product-layer model (eqs 2 to 5).
 # This page holds the note to what it prints: does eq 6 follow from eqs 2 to 5, and does it carry the note's own per-temperature fits? The points behind the fits are printed only as figure markers, so the page uses the equations and the printed
 # numbers, nothing digitised.
 
@@ -134,7 +134,7 @@ def say(text, **v):
 # slopes $+E_h/R$ and $-E_h/R$ in $1/T$: one energy for both columns. (D5) $N^* = (1/X_r - 1/(1 - X_r))/k$.
 #
 # **Misprints and ambiguities (as printed, corrected, evidence).** M1: eqs 4 and 5 print no minus sign; a decay needs $d(S/S_0)/dN < 0$, and eq 6 is the integral only with the minus sign (D2); with the printed sign the solution has a pole
-# (R1). The note's eq 6 is consistent with the minus sign, so the slip did not enter its results. M2: $M_{CaO}$ is called "molecular volume" (p. 12597 and the nomenclature) with units kg/kmol: it is the molar mass.
+# (R1). Eq 6 agrees with the minus sign. M2: $M_{CaO}$ is called "molecular volume" (p. 12597 and the nomenclature) with units kg/kmol: it is the molar mass.
 # M3: eq 5 writes $dX_{K\text{-}D}/dN$ on the left and $X$ in the bracket: the same quantity. M4: "Grasa et al." for a two-author paper (reference 15). A1: "the table attached to the figure" (p. 12597) is the table inside the Figure 2 image.
 # A2: the 650 °C values of R4 are for $X_N$ (5 min); the table and eq 6 are for $(X_{K\text{-}D})_N$: different quantities. A3: the note does not say whether eq 6 was fitted to the points or to the table.
 
@@ -373,7 +373,7 @@ print(f"{'T (degC)':>8} {'k(T)':>10} {'X_r(T)':>10} {'N_p (printed sign)':>19} {
 for i, T in enumerate(T_EVAL):
     print(f"{T:8d} {R1[f'r1_k6_T{T}']:10.6f} {R1[f'r1_xr6_T{T}']:10.6f} {R1[f'r1_Np_T{T}']:19.6f} {R1['_stops'][i]:30.3f}")
 say("Eq 6 gives $k(T)X_r(T) = \\alpha_k\\beta_r$ = <<ab:.5f>> at every $T$ (D4). The march with the minus sign, after Richardson, lies <<g650:.1e>>, <<g450:.1e>> and <<g725:.1e>> (absolute, in $X$) from eq 6 at $N$ = 10 at 650, 450 and 725 °C. "
-    "With the printed sign the pole $N_p$ lies below $N$ = 2 at <<nn:d>> of 5 temperatures (largest <<npm:.3f>>, at 725 °C), and the march stops before $N$ = 2 at <<ns:d>> of 5: the printed eq 5 has no $X_2$ at any of the five temperatures. "
+    "With the printed sign the pole $N_p$ lies below $N$ = 2 at <<nn:d>> of 5 temperatures (largest <<npm:.3f>>, at 725 °C), and the march stops before $N$ = 2 at <<ns:d>> of 5: the printed eq 5, with $X(0) = 1$ (chosen), has no $X_2$ at any of the five temperatures. "
     "Eq 2's group recomputed from its printed factors is $\\kappa_{CaO}$ = <<kap:.5f>>, <<hu:.2f>> half-units of the last printed digit from the printed 2.21.",
     ab=R1["r1_ak_br"], g650=MARCH["r1_march_gap_T650"], g450=MARCH["r1_march_gap_T450"], g725=MARCH["r1_march_gap_T725"],
     nn=R1["r1_count_Np_below_2"], npm=R1["_np_max"], ns=R1["r1_count_march_stops_below_2"], kap=KAP["e2_kappa"], hu=KAP["e2_kappa_halfunits"])
@@ -435,7 +435,7 @@ axs[1].set_xlabel("1000/T (1/K)"); axs[1].set_ylabel("ln k, ln $X_r$"); axs[1].l
 fig.tight_layout()
 
 # %% [markdown]
-# ### R3. The ten measured cycles against the asymptote
+# ### R3. N = 1 to 10 against the asymptote
 #
 # Per temperature: the largest relative gap of eq 6 to the table's eq 1 on $N$ = 1 to 10 (the window), the relative gap of the two asymptotes $X_r$, and $N^*$ of both sets (D5). Under D4, $N^* = 1/(\alpha_k\beta_r) - 1/(k(1 - X_r))$
 # for eq 6, close to $1/(\alpha_k\beta_r)$ at every $T$. Figure: $X_N$ to $N$ = 60 (table dashed, eq 6 solid, the window shaded, $N^*$ marked), and the surface $X(N, T)$ of eq 6 on 450 to 725 °C only (eq 6 has no equilibrium term;
@@ -490,7 +490,7 @@ say("On $N$ = 1 to 10 the two curves differ by at most <<g:.4f>> (relative to th
 #
 # **V1 (analytic).** The march against eq 6 (R1, verdict (a)); the pole $N_p$ in closed form against scipy's DOP853 on the printed sign, stopped at $X - X_r$ = 1e10 (the event offset is $1/(K\cdot 10^{10})$).
 # **V2 (step ladder).** $\theta = 1/2$, $h_k = h_0/2^k$ with $h_0$ = 1/8, $k$ = 0 to 5, $X_{10}$ at 650, 450 and 725 °C: observed orders from `observed_orders` (window [1.9, 2.1] per case, fixed before the run); level 0 against the
-# numpy march with the quadratic root in closed form (check values, 1e-9); the round-off companion, the same march on $u = 1/(X - X_r)$, against eq 6 at every level (1e-12, and at least 100 times below the finest difference).
+# numpy march at 650 and 450 °C (the check values carry no 725 °C level-0 row) with the quadratic root in closed form (check values, 1e-9); the round-off companion, the same march on $u = 1/(X - X_r)$, against eq 6 at every level (1e-12, and at least 100 times below the finest difference).
 # The rest of the page is algebra on printed numbers: no grid, no ladder.
 
 # %%
@@ -676,10 +676,10 @@ print(f"\nbreak table run time (here {time.time() - T_BREAK:.1f} s)")
 # %%
 say("**Eq 6 ties the two fit parameters together: $k(T)X_r(T) = \\alpha_k\\beta_r$ = <<ab:.4f>> at every $T$. The note's own per-temperature fits do not obey that tie: their $k X_r$ runs from <<lo:.4f>> (550 °C) to <<hi:.4f>> (650 °C), "
     "and one common product needs the cells moved by <<lt:.1f>> log half-widths of their printed digits. No $(\\alpha_k, \\beta_r, E_h)$ reproduces the table within <<lf:.0f>> half-widths, a number set by the $k$ column alone (<<lk:.2f>> without $X_r$ and without the tie). "
-    "Over the ten measured cycles eq 6 still tracks those fits to <<gm:.0f>> % at worst (<<g650:.0f>> % at 650 °C, <<g725:.0f>> % at 725 °C). "
+    "Over $N$ = 1 to 10, the cycles the note measured, eq 6 still tracks those fits to <<gm:.0f>> % at worst (<<g650:.0f>> % at 650 °C, <<g725:.0f>> % at 725 °C). "
     "At 650 and 725 °C the gap sits in the asymptote $X_r$, which eq 6 puts <<gi:.0f>> % below the 650 °C fit and which the window dilutes because the decaying term exceeds the residual there ($N^*$ > <<nmin:.0f>> at every $T$). "
     "At 550 and 450 °C the asymptote gap is <<r550:.2f>> and <<r450:.2f>> times the window gap: there the two sets differ in $k$. Eq 6 is a correlation for $N \\le 10$ in 450 to 725 °C; "
-    "the note does not pin the long-cycle capacity.** Eq 6 is the integral of eq 5 only with the minus sign and $X(0) = 1$; as printed, eq 5 has a pole before $N$ = 2 at all five temperatures.",
+    "the note does not pin the long-cycle capacity.** Eq 6 is the integral of eq 5 only with the minus sign and $X(0) = 1$; as printed and with $X(0) = 1$ (chosen), eq 5 has a pole before $N$ = 2 at all five temperatures.",
     ab=R1["r1_ak_br"], lo=R2["r2_kxr_T550"], hi=R2["r2_kxr_T650"], lf=np.floor(min(R2["r2_lambda_all"], R2["r2_lambda_no725"])), gm=100 * R3["r3_gapwin_max"],
     g650=100 * R3["r3_gapwin_T650"], g725=100 * R3["r3_gapwin_T725"], nmin=np.floor(R3["r3_nstar_min"]), gi=100 * R3["r3_gapinf_T650"],
     lt=R2["r2_lambda_tie"], lk=R2["r2_lambda_k_only"], r550=R3["r3_ratio_T550"], r450=R3["r3_ratio_T450"])
@@ -695,7 +695,7 @@ print(f"run times: R1 (here {T_R1:.1f} s), ladder (here {T_V:.1f} s), break tabl
 #
 # Nothing that scipy lacks, and less than that. `pymrm.newton` solves each implicit step of eq 5 (one unknown, analytic Jacobian, `success` checked) and `pymrm.checks.observed_orders` reads the step ladder. The step is a quadratic
 # with a closed-form root, which the check values and `closed_form.theta_march_numpy` use; the march exists as the second route of D2, eq 6 from eq 5. The message of the page is algebra on 13 printed numbers plus one linear
-# programme (scipy `linprog`, no pymrm). What the page adds to the note is the question and its measurement: whether eq 6's structure carries the table it was introduced to explain, and where in $N$ the two part.
+# programme (scipy `linprog`, no pymrm). What the page adds to the note is the question and its measurement: whether eq 6's structure carries the note's own per-temperature table, and where in $N$ the two part.
 
 # %% [markdown]
 # ## Reuse

@@ -51,7 +51,7 @@ datasets:
 
 validation:
   - "PRIMARY - Eq 6 fixes k(T) X_r(T) = alpha_k beta_r = 0.0265 <!-- claim: r1_ak_br --> at every temperature. The note's own Figure 2 table does not: rho = 1.625 <!-- claim: r2_rho --> for the product intervals, and one common product needs the cells moved by 9.8 <!-- claim: r2_lambda_tie --> log half-widths. No (alpha_k, beta_r, E_h) reproduces the table within 30 <!-- claim: r2_lambda_all --> half-widths, a number set by the k column alone (30.30 <!-- claim: r2_lambda_k_only --> without X_r). Over N = 1 to 10 eq 6 tracks the table's curves to 12 % <!-- claim: r3_gapwin_max --> at worst; the asymptote X_r of eq 6 lies 35 % <!-- claim: r3_gapinf_T650 --> from the 650 C fit, and the gap sits in X_r at 650 and 725 C but in k at 550 and 450 C (asymptote gap 0.61 <!-- claim: r3_ratio_T550 --> and 1.10 <!-- claim: r3_ratio_T450 --> times the window gap)."
-  - "Eq 6 is the integral of eq 5 with a minus sign and X(0) = 1 (both chosen); a theta-method march of eq 5 with pymrm.newton reproduces it after Richardson, with observed orders near 2 and a round-off companion. With the printed sign eq 5 has a pole before N = 2 at all 5 <!-- claim: r1_count_Np_below_2 --> temperatures."
+  - "Eq 6 is the integral of eq 5 with a minus sign and X(0) = 1 (both chosen); a theta-method march of eq 5 with pymrm.newton reproduces it after Richardson, with observed orders near 2 and a round-off companion. With the printed sign and X(0) = 1 (chosen) eq 5 has a pole before N = 2 at all 5 <!-- claim: r1_count_Np_below_2 --> temperatures."
 
 adds: >
   pymrm contributes newton for each implicit step of eq 5 (one unknown, analytic Jacobian) and observed_orders for the

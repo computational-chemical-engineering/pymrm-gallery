@@ -3470,12 +3470,12 @@ models:
     title: "CaO carbonation deactivation"
     description: >
       Capacity decay of a CaO sorbent over carbonation/calcination cycles. Criado, Arias and Abanades (2018)
-      refit the Grasa-Abanades decay curve at five carbonation temperatures and compress the fits into a
-      three-constant temperature law (eq 6). The page tests what the printed constants decide: eq 6 fixes
+      refit the Grasa-Abanades decay curve at five carbonation temperatures and propose a
+      three-constant temperature law (eq 6) for the same temperatures. The page tests what the printed constants decide: eq 6 fixes
       k X_r = alpha_k beta_r = 0.0265 <!-- claim: r1_ak_br --> at every temperature, the note's own table does not
       (one common product needs 9.8 <!-- claim: r2_lambda_tie --> log half-widths; no constants reproduce the
-      table within 30 <!-- claim: r2_lambda_all -->, a number set by the k column alone), and over the ten measured
-      cycles eq 6 still tracks the table to 12 % <!-- claim: r3_gapwin_max -->; the asymptote X_r differs by
+      table within 30 <!-- claim: r2_lambda_all -->, a number set by the k column alone), and over N = 1 to 10, the cycles
+      the note measured, eq 6 still tracks the table to 12 % <!-- claim: r3_gapwin_max -->; the asymptote X_r differs by
       35 % <!-- claim: r3_gapinf_T650 --> at 650 C.
     section: B
     status: planned

@@ -1,14 +1,13 @@
 # B3.5 CaO carbonation deactivation: does the temperature law carry its own fits?
 
-**Finding.** Criado, Arias and Abanades (2018) compress their per-temperature fits of the Grasa-Abanades decay curve
-(eq 1) into a three-constant law, eq 6. Eq 6 ties the two fit parameters together: k(T) X_r(T) = alpha_k beta_r =
+**Finding.** Criado, Arias and Abanades (2018) propose, for the Grasa-Abanades decay curve (eq 1), a three-constant law (eq 6) for the same temperatures as their per-temperature fits. Eq 6 ties the two fit parameters together: k(T) X_r(T) = alpha_k beta_r =
 0.0265 <!-- claim: r1_ak_br --> at every temperature. The note's own fits (the table inside its Figure 2) do not obey
 that tie: their k X_r runs from 0.0255 <!-- claim: r2_kxr_T550 --> (550 C) to 0.0438 <!-- claim: r2_kxr_T650 -->
 (650 C), and one common product needs the cells moved by 9.8 <!-- claim: r2_lambda_tie --> log half-widths of their
 printed digits. No (alpha_k, beta_r, E_h) reproduces the table within 30 <!-- claim: r2_lambda_all --> half-widths.
 That larger number is not the tie: the k column alone, fitted by alpha_k exp(E_h/RT) without X_r, needs
 30.30 <!-- claim: r2_lambda_k_only --> (k at 650, 550 and 450 C does not lie on one Arrhenius line). The yardstick is the
-rounding of the printed digits; the note prints no fit uncertainty. Over the ten measured cycles eq 6 tracks those fits
+rounding of the printed digits; the note prints no fit uncertainty. Over N = 1 to 10, the cycles the note measured, eq 6 tracks those fits
 to 12 % <!-- claim: r3_gapwin_max --> at worst (450 C) and 6 % <!-- claim: r3_gapwin_T650 --> at 650 C. At 650 and 725 C
 the gap sits in the asymptote X_r, which eq 6 puts 35 % <!-- claim: r3_gapinf_T650 --> lower than the 650 C fit and
 which the window dilutes, because the decaying term exceeds the residual there (the smallest N* is
@@ -23,7 +22,7 @@ Res. 45, 8846 (2006); the page takes only the form of eq 1 and the two values th
 **What the page computes.**
 
 - R1: eq 5 follows from eqs 2 to 4; eq 6 is its integral only with a minus sign and X(0) = 1, both CHOSEN. With the
-  printed sign eq 5 has a pole N_p below N = 2 at all 5 <!-- claim: r1_count_Np_below_2 --> temperatures (largest
+  printed sign and X(0) = 1 (chosen) eq 5 has a pole N_p below N = 2 at all 5 <!-- claim: r1_count_Np_below_2 --> temperatures (largest
   1.185 <!-- claim: r1_Np_T725 -->). A theta-method march of eq 5 with `pymrm.newton` reproduces eq 6.
 - R2: the table against eq 6's structure, with the rounding of its printed digits:
   rho = 1.625 <!-- claim: r2_rho --> (a common k X_r needs rho no larger than one),
