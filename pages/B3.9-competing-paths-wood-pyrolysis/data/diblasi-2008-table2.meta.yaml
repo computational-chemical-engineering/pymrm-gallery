@@ -1,0 +1,52 @@
+dataset_id: diblasi-2008-table2
+title: "Di Blasi (2008) Table 2: multi-component mechanism and kinetic constants for wood pyrolysis (three components)"
+status: complete
+
+source:
+  authors: ["Di Blasi, C."]
+  year: 2008
+  title: "Modeling chemical and physical processes of wood and biomass pyrolysis"
+  container: "Progress in Energy and Combustion Science 34, 47-90"
+  doi: "10.1016/j.pecs.2006.12.001"
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no
+    page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+  origin_not_consulted: >
+    The table is attributed to Miller and Bellan [118] (caption). The text (p. 57) states that the
+    cellulose constants are those estimated by Bradbury et al. [91], that the activation-step estimates
+    for hemicellulose and lignin derive from [64], and that the final values were fitted to char yields
+    of [65,119] and [21] (p. 58). None of [118], [91], [64], [65], [119], [21] was consulted; cite as
+    "Miller and Bellan (Ref. 118) as printed in Di Blasi (2008) Table 2" (cellulose: "Bradbury et al.
+    (Ref. 91) constants, as used by Miller and Bellan and printed in Di Blasi (2008) Table 2").
+
+acquisition:
+  method: table
+  figure: "Table 2, journal p. 58 (PDF page 12; journal page = PDF page + 46)"
+  resolution: >
+    PDF page 12 rendered at 200 dpi, the constants re-read on a 400 dpi crop (born-digital vector text).
+    Every mantissa and exponent read from the image (the text layer drops the superscripts).
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers; three constants of each set re-read on the page image by the build agent, 2026-12-09"
+  date: 2026-12-09
+  estimated_error: >
+    Printed precision only (three significant digits for A, one decimal for E, two decimals for nu_C);
+    entries kept as strings. Units from the header: "Kinetic constants: A (s^-1), E (kJ/mol)". R not printed.
+
+conditions: >
+  Scheme printed above the table: C -k1-> A; A -k2-> TAR; A -k3-> nu_C CHAR + (1 - nu_C) GAS, applied
+  to each component C (cellulose, hemicellulose, lignin). First order in the reactant mass fraction,
+  Arrhenius rates (p. 57). nu_C printed in the k3 row of this file (the table prints it in its own row).
+  No tar-cracking step (the K4 of Fig. 11) is part of Table 2.
+
+columns:
+  - {name: component, unit: "-", description: "column of Table 2"}
+  - {name: step, unit: "-", description: "k1 activation, k2 tar, k3 char + gas"}
+  - {name: A_per_s, unit: "1/s", description: "pre-exponential factor as printed"}
+  - {name: E_kJ_per_mol, unit: "kJ/mol", description: "activation energy as printed"}
+  - {name: nu_C, unit: "-", description: "char mass fraction of the k3 products, as printed (blank on k1, k2 rows)"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.
