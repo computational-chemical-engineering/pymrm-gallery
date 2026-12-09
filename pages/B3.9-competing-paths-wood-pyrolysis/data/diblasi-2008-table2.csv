@@ -1,0 +1,10 @@
+component,step,A_per_s,E_kJ_per_mol,nu_C
+cellulose,k1,2.80e19,242.4,
+cellulose,k2,3.28e14,196.5,
+cellulose,k3,1.30e10,150.5,0.35
+hemicellulose,k1,2.10e16,186.7,
+hemicellulose,k2,8.75e15,202.4,
+hemicellulose,k3,2.60e11,145.7,0.60
+lignin,k1,9.60e8,107.6,
+lignin,k2,1.50e9,143.8,
+lignin,k3,7.70e6,111.4,0.75

@@ -1,0 +1,2011 @@
+{
+  "page": "B3.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_ratio_92_573K": {
+      "kind": "value",
+      "value": 1.0015107291019802,
+      "rtol": 1e-10
+    },
+    "r1_ratio_92_673K": {
+      "kind": "value",
+      "value": 0.99227912797292,
+      "rtol": 1e-10
+    },
+    "r1_ratio_95_733K": {
+      "kind": "value",
+      "value": 1.0534953059016783,
+      "rtol": 1e-10
+    },
+    "r1_ratio_95_878K": {
+      "kind": "value",
+      "value": 0.994217230067203,
+      "rtol": 1e-10
+    },
+    "r1_ratio_97_553K": {
+      "kind": "value",
+      "value": 1.346896698999268,
+      "rtol": 1e-10
+    },
+    "r1_ratio_97_673K": {
+      "kind": "value",
+      "value": 1.046077425084434,
+      "rtol": 1e-10
+    },
+    "r1_ratio_97_773K": {
+      "kind": "value",
+      "value": 0.9997597991485185,
+      "rtol": 1e-10
+    },
+    "r1_ratio_97_873K": {
+      "kind": "value",
+      "value": 1.0211849496703156,
+      "rtol": 1e-10
+    },
+    "r1_ratio_99_573K": {
+      "kind": "value",
+      "value": 0.9858770401082455,
+      "rtol": 1e-10
+    },
+    "r1_ratio_99_708K": {
+      "kind": "value",
+      "value": 0.9948472310894534,
+      "rtol": 1e-10
+    },
+    "r1_97_553K_band_lo": {
+      "kind": "bound",
+      "value": 1.0451987278587562,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "the band of the [97] ratio at 553 K excludes 1 when its lower end exceeds 1"
+    },
+    "r1_97_553K_band_hi": {
+      "kind": "value",
+      "value": 1.737895101190221,
+      "rtol": 1e-10
+    },
+    "r1_sC_14_kW_550K": {
+      "kind": "value",
+      "value": 0.003754221612017569,
+      "rtol": 1e-10
+    },
+    "r1_sC_14_kW_725K": {
+      "kind": "value",
+      "value": 0.01627761421204348,
+      "rtol": 1e-10
+    },
+    "r1_sC_14_kW_max": {
+      "kind": "bound",
+      "value": 0.01627761421204348,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "the four-path [14] char stays below 2 % at both ends of the window, against the review's 20-30 % for the sets other than [97], [99]"
+    },
+    "r2_sC_92_550K": {
+      "kind": "value",
+      "value": 0.2938211589062429,
+      "rtol": 1e-10
+    },
+    "r2_sL_92_550K": {
+      "kind": "value",
+      "value": 0.42163165544557357,
+      "rtol": 1e-10
+    },
+    "r2_sG_92_550K": {
+      "kind": "value",
+      "value": 0.2845471856481835,
+      "rtol": 1e-10
+    },
+    "r2_sC_92_725K": {
+      "kind": "value",
+      "value": 0.2969962468354728,
+      "rtol": 1e-10
+    },
+    "r2_sL_92_725K": {
+      "kind": "value",
+      "value": 0.5911925429771454,
+      "rtol": 1e-10
+    },
+    "r2_sG_92_725K": {
+      "kind": "value",
+      "value": 0.11181121018738184,
+      "rtol": 1e-10
+    },
+    "r2_sC_14_550K": {
+      "kind": "value",
+      "value": 0.3950244665351617,
+      "rtol": 1e-10
+    },
+    "r2_sL_14_550K": {
+      "kind": "value",
+      "value": 0.5303805808483889,
+      "rtol": 1e-10
+    },
+    "r2_sG_14_550K": {
+      "kind": "value",
+      "value": 0.07459495261644948,
+      "rtol": 1e-10
+    },
+    "r2_sC_14_725K": {
+      "kind": "value",
+      "value": 0.24725620770178708,
+      "rtol": 1e-10
+    },
+    "r2_sL_14_725K": {
+      "kind": "value",
+      "value": 0.6254563025697805,
+      "rtol": 1e-10
+    },
+    "r2_sG_14_725K": {
+      "kind": "value",
+      "value": 0.12728748972843248,
+      "rtol": 1e-10
+    },
+    "r2_sC_95_550K": {
+      "kind": "value",
+      "value": 0.9201684802798239,
+      "rtol": 1e-10
+    },
+    "r2_sL_95_550K": {
+      "kind": "value",
+      "value": 0.07729953977187157,
+      "rtol": 1e-10
+    },
+    "r2_sG_95_550K": {
+      "kind": "value",
+      "value": 0.002531979948304536,
+      "rtol": 1e-10
+    },
+    "r2_sC_95_725K": {
+      "kind": "value",
+      "value": 0.48970995653258004,
+      "rtol": 1e-10
+    },
+    "r2_sL_95_725K": {
+      "kind": "value",
+      "value": 0.4663858839665315,
+      "rtol": 1e-10
+    },
+    "r2_sG_95_725K": {
+      "kind": "value",
+      "value": 0.04390415950088847,
+      "rtol": 1e-10
+    },
+    "r2_sC_97_550K": {
+      "kind": "value",
+      "value": 0.37859343329297346,
+      "rtol": 1e-10
+    },
+    "r2_sL_97_550K": {
+      "kind": "value",
+      "value": 0.6055304289234008,
+      "rtol": 1e-10
+    },
+    "r2_sG_97_550K": {
+      "kind": "value",
+      "value": 0.01587613778362575,
+      "rtol": 1e-10
+    },
+    "r2_sC_97_725K": {
+      "kind": "value",
+      "value": 0.1364301143933899,
+      "rtol": 1e-10
+    },
+    "r2_sL_97_725K": {
+      "kind": "value",
+      "value": 0.7745428303486496,
+      "rtol": 1e-10
+    },
+    "r2_sG_97_725K": {
+      "kind": "value",
+      "value": 0.08902705525796058,
+      "rtol": 1e-10
+    },
+    "r2_sC_99_550K": {
+      "kind": "value",
+      "value": 0.40971702891637024,
+      "rtol": 1e-10
+    },
+    "r2_sL_99_550K": {
+      "kind": "value",
+      "value": 0.5205169753864985,
+      "rtol": 1e-10
+    },
+    "r2_sG_99_550K": {
+      "kind": "value",
+      "value": 0.0697659956971313,
+      "rtol": 1e-10
+    },
+    "r2_sC_99_725K": {
+      "kind": "value",
+      "value": 0.09108675312353864,
+      "rtol": 1e-10
+    },
+    "r2_sL_99_725K": {
+      "kind": "value",
+      "value": 0.7738638396517838,
+      "rtol": 1e-10
+    },
+    "r2_sG_99_725K": {
+      "kind": "value",
+      "value": 0.13504940722467754,
+      "rtol": 1e-10
+    },
+    "r2_sC_97g_550K": {
+      "kind": "value",
+      "value": 0.5157357816711095,
+      "rtol": 1e-10
+    },
+    "r2_sL_97g_550K": {
+      "kind": "value",
+      "value": 0.8248788320762677,
+      "rtol": 1e-10
+    },
+    "r2_sG_97g_550K": {
+      "kind": "value",
+      "value": 0.021627137741240966,
+      "rtol": 1e-10
+    },
+    "r2_sum_97g_550K": {
+      "kind": "value",
+      "value": 1.362241751488618,
+      "rtol": 1e-10
+    },
+    "r2_sC_97g_725K": {
+      "kind": "value",
+      "value": 0.13782598921202868,
+      "rtol": 1e-10
+    },
+    "r2_sL_97g_725K": {
+      "kind": "value",
+      "value": 0.7824675091312487,
+      "rtol": 1e-10
+    },
+    "r2_sG_97g_725K": {
+      "kind": "value",
+      "value": 0.08993792911572061,
+      "rtol": 1e-10
+    },
+    "r2_sum_97g_725K": {
+      "kind": "value",
+      "value": 1.010231427458998,
+      "rtol": 1e-10
+    },
+    "r2_signs_sum": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 3.1237934122897446,
+      "min_margin": 0.1
+    },
+    "r2_signs_global": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 1.000000000000012,
+      "min_margin": 0.1
+    },
+    "r2_dsL_97g_points": {
+      "kind": "bound",
+      "value": -4.2411322945018926,
+      "max": 0.0,
+      "basis": "theory",
+      "note": "p. 54: [97]'s liquid decreases with temperature (normalised by the printed global k)"
+    },
+    "r2_dsL_97_points": {
+      "kind": "value",
+      "value": 16.901240142524877,
+      "rtol": 1e-10
+    },
+    "r2_drop_92_points": {
+      "kind": "value",
+      "value": -0.3175087929229936,
+      "rtol": 1e-10
+    },
+    "r2_drop_14_points": {
+      "kind": "value",
+      "value": 14.776825883337462,
+      "rtol": 1e-10
+    },
+    "r2_drop_95_points": {
+      "kind": "value",
+      "value": 43.04585237472438,
+      "rtol": 1e-10
+    },
+    "r2_drop_97_points": {
+      "kind": "value",
+      "value": 24.216331889958358,
+      "rtol": 1e-10
+    },
+    "r2_drop_99_points": {
+      "kind": "value",
+      "value": 31.86302757928316,
+      "rtol": 1e-10
+    },
+    "r2_drop_top2_is_97_99": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 9.439506006620896,
+      "min_margin": 1.0
+    },
+    "r2_Tpk_92_K": {
+      "kind": "value",
+      "value": 629.6985380997668,
+      "rtol": 1e-10
+    },
+    "r2_sC_92_Tpk": {
+      "kind": "value",
+      "value": 0.30360911921728406,
+      "rtol": 1e-10
+    },
+    "r3_floor_92": {
+      "kind": "value",
+      "value": 0.29151220079280793,
+      "rtol": 1e-10
+    },
+    "r3_floor_92_band_lo": {
+      "kind": "value",
+      "value": 0.2865988886083298,
+      "rtol": 1e-10
+    },
+    "r3_floor_92_band_hi": {
+      "kind": "value",
+      "value": 0.29646569322296334,
+      "rtol": 1e-10
+    },
+    "r3_floor_14": {
+      "kind": "value",
+      "value": 0.22418462745830472,
+      "rtol": 1e-10
+    },
+    "r3_floor_14_band_lo": {
+      "kind": "value",
+      "value": 0.1687247546427521,
+      "rtol": 1e-10
+    },
+    "r3_floor_14_band_hi": {
+      "kind": "value",
+      "value": 0.30108024166285396,
+      "rtol": 1e-10
+    },
+    "r3_floor_95": {
+      "kind": "value",
+      "value": 0.37627709368138407,
+      "rtol": 1e-10
+    },
+    "r3_floor_95_band_lo": {
+      "kind": "value",
+      "value": 0.3397605848982404,
+      "rtol": 1e-10
+    },
+    "r3_floor_95_band_hi": {
+      "kind": "value",
+      "value": 0.41425542688017564,
+      "rtol": 1e-10
+    },
+    "r3_floor_97": {
+      "kind": "value",
+      "value": 0.10816826033822362,
+      "rtol": 1e-10
+    },
+    "r3_floor_97_band_lo": {
+      "kind": "value",
+      "value": 0.09376679145598672,
+      "rtol": 1e-10
+    },
+    "r3_floor_97_band_hi": {
+      "kind": "value",
+      "value": 0.1244776334387317,
+      "rtol": 1e-10
+    },
+    "r3_floor_99": {
+      "kind": "value",
+      "value": 0.06557041680030488,
+      "rtol": 1e-10
+    },
+    "r3_floor_99_band_lo": {
+      "kind": "value",
+      "value": 0.053775216882013976,
+      "rtol": 1e-10
+    },
+    "r3_floor_99_band_hi": {
+      "kind": "value",
+      "value": 0.07983654473530069,
+      "rtol": 1e-10
+    },
+    "r3_T15_14_K": {
+      "kind": "value",
+      "value": 1007.5367818369157,
+      "rtol": 1e-10
+    },
+    "r3_T15_95_K": {
+      "kind": "value",
+      "value": 918.8336976976749,
+      "rtol": 1e-10
+    },
+    "r3_T15_97_K": {
+      "kind": "value",
+      "value": 707.3548295145581,
+      "rtol": 1e-10
+    },
+    "r3_T15_99_K": {
+      "kind": "value",
+      "value": 663.378320789917,
+      "rtol": 1e-10
+    },
+    "r3_split_sets": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.041831739661776376,
+      "min_margin": 0.005
+    },
+    "r3_split_corners": {
+      "kind": "exact",
+      "value": 320,
+      "margin": 0.01872475464275211,
+      "min_margin": 0.005
+    },
+    "r3_92_inf": {
+      "kind": "bound",
+      "value": 0.15181667111174937,
+      "min": 0.15,
+      "basis": "chosen",
+      "note": "verdict (d): the [92] infimum above the threshold"
+    },
+    "r3_92_inf_corner_lo": {
+      "kind": "bound",
+      "value": 0.15078933601403263,
+      "min": 0.15,
+      "basis": "chosen",
+      "note": "verdict (d): the [92] infimum above the threshold at every corner"
+    },
+    "r3_92_sC_450K": {
+      "kind": "value",
+      "value": 0.22867998833882935,
+      "rtol": 1e-10
+    },
+    "r3_92_X450_b0.01": {
+      "kind": "value",
+      "value": 0.0022586366184498357,
+      "rtol": 1e-10
+    },
+    "r3_92_bound": {
+      "kind": "value",
+      "value": 0.2281634833432606,
+      "rtol": 1e-10
+    },
+    "r3_bstar_97_corner_lo": {
+      "kind": "value",
+      "value": 2.228001141987821,
+      "rtol": 1e-10
+    },
+    "r3_bstar_97_corner_hi": {
+      "kind": "value",
+      "value": 16.77071913591475,
+      "rtol": 1e-10
+    },
+    "r3_bstar_99_corner_lo": {
+      "kind": "value",
+      "value": 0.6598587639773389,
+      "rtol": 1e-10
+    },
+    "r3_bstar_99_corner_hi": {
+      "kind": "value",
+      "value": 4.001482224888778,
+      "rtol": 1e-10
+    },
+    "r3_YC_92_b0.01": {
+      "kind": "value",
+      "value": 0.2935378015133209,
+      "rtol": 1e-08
+    },
+    "r3_YC_92_b1": {
+      "kind": "value",
+      "value": 0.3000481911938704,
+      "rtol": 1e-08
+    },
+    "r3_YC_92_b100": {
+      "kind": "value",
+      "value": 0.29176856303690135,
+      "rtol": 1e-08
+    },
+    "r3_YC_92_b10000": {
+      "kind": "value",
+      "value": 0.2915148092648919,
+      "rtol": 1e-08
+    },
+    "r3_YC_14_b0.01": {
+      "kind": "value",
+      "value": 0.36795912590878876,
+      "rtol": 1e-08
+    },
+    "r3_YC_14_b1": {
+      "kind": "value",
+      "value": 0.2751068973878338,
+      "rtol": 1e-08
+    },
+    "r3_YC_14_b100": {
+      "kind": "value",
+      "value": 0.22587866245560223,
+      "rtol": 1e-08
+    },
+    "r3_YC_14_b10000": {
+      "kind": "value",
+      "value": 0.22420198845429856,
+      "rtol": 1e-08
+    },
+    "r3_YC_95_b0.01": {
+      "kind": "value",
+      "value": 0.9343599445652947,
+      "rtol": 1e-08
+    },
+    "r3_YC_95_b1": {
+      "kind": "value",
+      "value": 0.5907646440048628,
+      "rtol": 1e-08
+    },
+    "r3_YC_95_b100": {
+      "kind": "value",
+      "value": 0.38058835757396686,
+      "rtol": 1e-08
+    },
+    "r3_YC_95_b10000": {
+      "kind": "value",
+      "value": 0.37632062812377126,
+      "rtol": 1e-08
+    },
+    "r3_YC_97_b0.01": {
+      "kind": "value",
+      "value": 0.33753357609637463,
+      "rtol": 1e-08
+    },
+    "r3_YC_97_b1": {
+      "kind": "value",
+      "value": 0.19271288758766741,
+      "rtol": 1e-08
+    },
+    "r3_YC_97_b100": {
+      "kind": "value",
+      "value": 0.11319733444201224,
+      "rtol": 1e-08
+    },
+    "r3_YC_97_b10000": {
+      "kind": "value",
+      "value": 0.10822191039077864,
+      "rtol": 1e-08
+    },
+    "r3_YC_99_b0.01": {
+      "kind": "value",
+      "value": 0.3807012569862194,
+      "rtol": 1e-08
+    },
+    "r3_YC_99_b1": {
+      "kind": "value",
+      "value": 0.16606395309435867,
+      "rtol": 1e-08
+    },
+    "r3_YC_99_b100": {
+      "kind": "value",
+      "value": 0.07207276800042382,
+      "rtol": 1e-08
+    },
+    "r3_YC_99_b10000": {
+      "kind": "value",
+      "value": 0.06564113416261706,
+      "rtol": 1e-08
+    },
+    "v1_gap_YC_named": {
+      "kind": "bound",
+      "value": 1.1372014441235478e-12,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "CN Richardson against the quadrature check rows (absolute)"
+    },
+    "r3_a_count": {
+      "kind": "exact",
+      "value": 100,
+      "margin": 1.3505694180876437e-05,
+      "min_margin": 1e-06
+    },
+    "r3_92_grid_min": {
+      "kind": "value",
+      "value": 0.2915148092648919,
+      "rtol": 1e-10
+    },
+    "r3_bracket_97": {
+      "kind": "bound",
+      "value": 0.04177808960922136,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "verdict (c): Y_C(1e-2) above and Y_C(1e4) below the threshold"
+    },
+    "r3_bracket_99": {
+      "kind": "bound",
+      "value": 0.08435886583738293,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "verdict (c): Y_C(1e-2) above and Y_C(1e4) below the threshold"
+    },
+    "r4_char_cel_b0.01": {
+      "kind": "value",
+      "value": 0.13075212132259098,
+      "rtol": 1e-08
+    },
+    "r4_char_k1inf_cel_b0.01": {
+      "kind": "value",
+      "value": 0.14563342379624908,
+      "rtol": 1e-08
+    },
+    "r4_char_cel_b1": {
+      "kind": "value",
+      "value": 0.06254936090104919,
+      "rtol": 1e-08
+    },
+    "r4_char_k1inf_cel_b1": {
+      "kind": "value",
+      "value": 0.0675276453931497,
+      "rtol": 1e-08
+    },
+    "r4_char_cel_b100": {
+      "kind": "value",
+      "value": 0.02582413755561219,
+      "rtol": 1e-08
+    },
+    "r4_char_k1inf_cel_b100": {
+      "kind": "value",
+      "value": 0.02709960646691445,
+      "rtol": 1e-08
+    },
+    "r4_char_hem_b0.01": {
+      "kind": "value",
+      "value": 0.5604043537266359,
+      "rtol": 1e-08
+    },
+    "r4_char_k1inf_hem_b0.01": {
+      "kind": "value",
+      "value": 0.565203165438339,
+      "rtol": 1e-08
+    },
+    "r4_char_hem_b1": {
+      "kind": "value",
+      "value": 0.451746265011142,
+      "rtol": 1e-08
+    },
+    "r4_char_k1inf_hem_b1": {
+      "kind": "value",
+      "value": 0.4600759336826811,
+      "rtol": 1e-08
+    },
+    "r4_char_hem_b100": {
+      "kind": "value",
+      "value": 0.25391864170871026,
+      "rtol": 1e-08
+    },
+    "r4_char_k1inf_hem_b100": {
+      "kind": "value",
+      "value": 0.26190167839245276,
+      "rtol": 1e-08
+    },
+    "r4_char_lig_b0.01": {
+      "kind": "value",
+      "value": 0.6373846008913907,
+      "rtol": 1e-08
+    },
+    "r4_char_k1inf_lig_b0.01": {
+      "kind": "value",
+      "value": 0.6376425959339633,
+      "rtol": 1e-08
+    },
+    "r4_char_lig_b1": {
+      "kind": "value",
+      "value": 0.481608653147743,
+      "rtol": 1e-08
+    },
+    "r4_char_k1inf_lig_b1": {
+      "kind": "value",
+      "value": 0.48229389991947796,
+      "rtol": 1e-08
+    },
+    "r4_char_lig_b100": {
+      "kind": "value",
+      "value": 0.3416628258137444,
+      "rtol": 1e-08
+    },
+    "r4_char_k1inf_lig_b100": {
+      "kind": "value",
+      "value": 0.3426041113533978,
+      "rtol": 1e-08
+    },
+    "r4_k1effect_cel_b0.01_points": {
+      "kind": "value",
+      "value": -1.4881302473658098,
+      "rtol": 1e-08
+    },
+    "r4_k1effect_cel_b1_points": {
+      "kind": "value",
+      "value": -0.49782844921005126,
+      "rtol": 1e-08
+    },
+    "r4_k1effect_cel_b100_points": {
+      "kind": "value",
+      "value": -0.1275468911302261,
+      "rtol": 1e-08
+    },
+    "r4_k1effect_hem_b0.01_points": {
+      "kind": "value",
+      "value": -0.4798811711703155,
+      "rtol": 1e-08
+    },
+    "r4_k1effect_hem_b1_points": {
+      "kind": "value",
+      "value": -0.8329668671539114,
+      "rtol": 1e-08
+    },
+    "r4_k1effect_hem_b100_points": {
+      "kind": "value",
+      "value": -0.7983036683742506,
+      "rtol": 1e-08
+    },
+    "r4_k1effect_lig_b0.01_points": {
+      "kind": "value",
+      "value": -0.025799504257262296,
+      "rtol": 1e-08
+    },
+    "r4_k1effect_lig_b1_points": {
+      "kind": "value",
+      "value": -0.0685246771734982,
+      "rtol": 1e-08
+    },
+    "r4_k1effect_lig_b100_points": {
+      "kind": "value",
+      "value": -0.09412855396533915,
+      "rtol": 1e-08
+    },
+    "v1_gap_R4": {
+      "kind": "bound",
+      "value": 1.4090117961274018e-12,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "CN Richardson against the quadrature and Radau check rows (absolute)"
+    },
+    "r4_k1effect_negative": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.025799504257262296,
+      "min_margin": 0.001
+    },
+    "r4_order_heatup": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.02986238813660097,
+      "min_margin": 0.001
+    },
+    "r4_iso_cel_TF": {
+      "kind": "value",
+      "value": 0.017395909052273353,
+      "rtol": 1e-10
+    },
+    "r4_iso_hem_TF": {
+      "kind": "value",
+      "value": 0.1035469524174162,
+      "rtol": 1e-10
+    },
+    "r4_iso_lig_TF": {
+      "kind": "value",
+      "value": 0.3355485330876537,
+      "rtol": 1e-10
+    },
+    "r4_Tx_cel_K": {
+      "kind": "value",
+      "value": 527.356831876661,
+      "rtol": 1e-10
+    },
+    "r4_Tx_hem_K": {
+      "kind": "value",
+      "value": 436.6251930443717,
+      "rtol": 1e-10
+    },
+    "r4_lig_roots": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 1.6952528403383724,
+      "min_margin": 0.1
+    },
+    "r4_lig_min_ln": {
+      "kind": "bound",
+      "value": 1.6952528403383724,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "k1 > k2 + k3 for lignin on the whole window (no crossing)"
+    },
+    "r4_iso_min_lig_hem": {
+      "kind": "bound",
+      "value": 0.11462012915163389,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "p. 58: lignin char above hemicellulose char at every T of the window"
+    },
+    "r4_iso_min_hem_cel": {
+      "kind": "bound",
+      "value": 0.012417570205631648,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "p. 58: hemicellulose char above cellulose char at every T of the window"
+    },
+    "r3_bstar_97": {
+      "kind": "value",
+      "value": 6.159022781960534,
+      "rtol": 1e-08
+    },
+    "v2_bstar_order_97": {
+      "kind": "bound",
+      "value": 2.0026866156509184,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order of CN; window fixed before the run"
+    },
+    "r3_bstar_99": {
+      "kind": "value",
+      "value": 1.6611368493501395,
+      "rtol": 1e-08
+    },
+    "v2_bstar_order_99": {
+      "kind": "bound",
+      "value": 2.000027337108744,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order of CN; window fixed before the run"
+    },
+    "v1_gap_bstar_rel": {
+      "kind": "bound",
+      "value": 5.5116911035213434e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "verdict (c): CN beta* against the check values (relative)"
+    },
+    "v2_order_min_99_b10": {
+      "kind": "bound",
+      "value": 1.964365548626754,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_order_max_99_b10": {
+      "kind": "bound",
+      "value": 1.9994513576890918,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_gap_99_b10": {
+      "kind": "bound",
+      "value": 6.082773174043155e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "Richardson value against the check value (absolute)"
+    },
+    "v2_gap_over_est_99_b10": {
+      "kind": "bound",
+      "value": 0.00013511067520477192,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "the Richardson value lies within three Richardson estimates of the check value"
+    },
+    "v2_level0_gap_99_b10": {
+      "kind": "bound",
+      "value": 3.361533273960049e-12,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "level 0 against the check row of the numpy Crank-Nicolson march (relative)"
+    },
+    "v2_companion_99_b10": {
+      "kind": "bound",
+      "value": 6.217248937900877e-15,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "round-off of the mass balance sum y = 1"
+    },
+    "v2_companion_over_finest_99_b10": {
+      "kind": "bound",
+      "value": 4.6032551156135935e-07,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference of the ladder"
+    },
+    "v2_order_min_99_b1": {
+      "kind": "bound",
+      "value": 2.0000272001319552,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_order_max_99_b1": {
+      "kind": "bound",
+      "value": 2.001740666104289,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_gap_99_b1": {
+      "kind": "bound",
+      "value": 3.5868530368077245e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "Richardson value against the check value (absolute)"
+    },
+    "v2_gap_over_est_99_b1": {
+      "kind": "bound",
+      "value": 2.0486005083040275e-05,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "the Richardson value lies within three Richardson estimates of the check value"
+    },
+    "v2_companion_99_b1": {
+      "kind": "bound",
+      "value": 2.886579864025407e-15,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "round-off of the mass balance sum y = 1"
+    },
+    "v2_companion_over_finest_99_b1": {
+      "kind": "bound",
+      "value": 5.495484871319853e-08,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference of the ladder"
+    },
+    "v2_order_min_97_b100": {
+      "kind": "bound",
+      "value": 1.999101510213029,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_order_max_97_b100": {
+      "kind": "bound",
+      "value": 1.999986155165973,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_gap_97_b100": {
+      "kind": "bound",
+      "value": 1.2240208846492351e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "Richardson value against the check value (absolute)"
+    },
+    "v2_gap_over_est_97_b100": {
+      "kind": "bound",
+      "value": 6.791047906983943e-07,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "the Richardson value lies within three Richardson estimates of the check value"
+    },
+    "v2_companion_97_b100": {
+      "kind": "bound",
+      "value": 5.995204332975845e-15,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "round-off of the mass balance sum y = 1"
+    },
+    "v2_companion_over_finest_97_b100": {
+      "kind": "bound",
+      "value": 1.1087425157105124e-07,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference of the ladder"
+    },
+    "v2_order_min_cel_b1": {
+      "kind": "bound",
+      "value": 2.000070319669694,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_order_max_cel_b1": {
+      "kind": "bound",
+      "value": 2.0046150442206176,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_gap_cel_b1": {
+      "kind": "bound",
+      "value": 1.508099201075197e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "Richardson value against the check value (absolute)"
+    },
+    "v2_gap_over_est_cel_b1": {
+      "kind": "bound",
+      "value": 1.0174949783177175e-05,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "the Richardson value lies within three Richardson estimates of the check value"
+    },
+    "v2_level0_gap_cel_b1": {
+      "kind": "bound",
+      "value": 3.601563491884008e-13,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "level 0 against the check row of the numpy Crank-Nicolson march (relative)"
+    },
+    "v2_companion_cel_b1": {
+      "kind": "bound",
+      "value": 5.329070518200751e-15,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "round-off of the mass balance sum y = 1"
+    },
+    "v2_companion_over_finest_cel_b1": {
+      "kind": "bound",
+      "value": 1.198484928910167e-07,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference of the ladder"
+    },
+    "v2_order_min_cel_b100": {
+      "kind": "bound",
+      "value": 1.9629756232838302,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_order_max_cel_b100": {
+      "kind": "bound",
+      "value": 1.9994022151406723,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second order; window fixed before the run"
+    },
+    "v2_gap_cel_b100": {
+      "kind": "bound",
+      "value": 2.87811441346264e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "Richardson value against the check value (absolute)"
+    },
+    "v2_gap_over_est_cel_b100": {
+      "kind": "bound",
+      "value": 0.00011202469824008614,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "the Richardson value lies within three Richardson estimates of the check value"
+    },
+    "v2_companion_cel_b100": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-14,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "round-off of the mass balance sum y = 1"
+    },
+    "v2_companion_over_finest_cel_b100": {
+      "kind": "bound",
+      "value": 1.4404384420934429e-06,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "round-off at least 100 times below the finest difference of the ladder"
+    },
+    "v1_iso_ratio_gap": {
+      "kind": "bound",
+      "value": 7.771561172376096e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "structural": true,
+      "note": "at constant temperature every CN increment of a product is k_i/k times the solid's decrease, so the ratio is exact at any N: round-off by construction"
+    },
+    "v3_units_gap": {
+      "kind": "bound",
+      "value": 3.6637359812630166e-15,
+      "max": 1e-13,
+      "basis": "identity",
+      "structural": true,
+      "note": "the same rate written in two unit systems: an identity no argument of the page moves"
+    },
+    "chosen_T0_K": {
+      "kind": "exact",
+      "value": 300.0,
+      "structural": true,
+      "note": "a page choice (CHOSEN, see Parameters and assumptions): an input, not a result"
+    },
+    "chosen_TF_K": {
+      "kind": "exact",
+      "value": 770.0,
+      "structural": true,
+      "note": "a page choice (CHOSEN, see Parameters and assumptions): an input, not a result"
+    },
+    "chosen_threshold": {
+      "kind": "exact",
+      "value": 0.15,
+      "structural": true,
+      "note": "a page choice (CHOSEN, see Parameters and assumptions): an input, not a result"
+    },
+    "chosen_T_scan_lo_K": {
+      "kind": "exact",
+      "value": 450.0,
+      "structural": true,
+      "note": "a page choice (CHOSEN, see Parameters and assumptions): an input, not a result"
+    },
+    "chosen_T_state_lo_K": {
+      "kind": "exact",
+      "value": 550.0,
+      "structural": true,
+      "note": "a page choice (CHOSEN, see Parameters and assumptions): an input, not a result"
+    },
+    "chosen_T_state_hi_K": {
+      "kind": "exact",
+      "value": 725.0,
+      "structural": true,
+      "note": "a page choice (CHOSEN, see Parameters and assumptions): an input, not a result"
+    }
+  },
+  "quoted": {
+    "r3_bstar_99": [
+      "1.661"
+    ],
+    "r3_bstar_97": [
+      "6.159"
+    ],
+    "r3_bstar_99_corner_lo": [
+      "0.66"
+    ],
+    "r3_bstar_99_corner_hi": [
+      "4.00"
+    ],
+    "r3_bstar_97_corner_lo": [
+      "2.23"
+    ],
+    "r3_bstar_97_corner_hi": [
+      "16.77"
+    ],
+    "r3_floor_14": [
+      "22.42 %"
+    ],
+    "r3_floor_95": [
+      "37.63 %"
+    ],
+    "r3_92_bound": [
+      "22.8 %"
+    ],
+    "r3_92_inf": [
+      "15.18 %"
+    ],
+    "r3_T15_97_K": [
+      "707.35"
+    ],
+    "r3_T15_99_K": [
+      "663.38"
+    ],
+    "r2_dsL_97_points": [
+      "+16.90"
+    ],
+    "r2_dsL_97g_points": [
+      "-4.24"
+    ],
+    "r2_sum_97g_550K": [
+      "1.3622"
+    ],
+    "r1_ratio_97_553K": [
+      "1.347"
+    ],
+    "r4_k1effect_negative": [
+      "9"
+    ],
+    "r4_Tx_cel_K": [
+      "527.36"
+    ],
+    "r4_Tx_hem_K": [
+      "436.63"
+    ],
+    "chosen_T0_K": [
+      "300"
+    ],
+    "chosen_TF_K": [
+      "770"
+    ],
+    "chosen_T_scan_lo_K": [
+      "450"
+    ],
+    "chosen_T_state_lo_K": [
+      "550"
+    ],
+    "chosen_T_state_hi_K": [
+      "725"
+    ]
+  },
+  "breaks": {
+    "r1_ratio_92_573K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r1_ratio_92_673K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r1_ratio_95_733K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r1_ratio_95_878K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r1_ratio_97_553K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r1_ratio_97_673K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r1_ratio_97_773K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r1_ratio_97_873K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r1_ratio_99_573K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r1_ratio_99_708K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r1_97_553K_band_lo": [
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r1_97_553K_band_hi": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r1_sC_14_kW_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[14] kW prefactor lowered [kW_A_14=513.0]"
+    ],
+    "r1_sC_14_kW_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[14] kW prefactor lowered [kW_A_14=513.0]"
+    ],
+    "r1_sC_14_kW_max": [
+      "[14] kW prefactor lowered [kW_A_14=513.0]"
+    ],
+    "r2_sC_92_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[92] gas E raised [E_G_92=120.0]"
+    ],
+    "r2_sL_92_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[92] gas E raised [E_G_92=120.0]"
+    ],
+    "r2_sG_92_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[92] gas E raised [E_G_92=120.0]"
+    ],
+    "r2_sC_92_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[92] gas E raised [E_G_92=120.0]"
+    ],
+    "r2_sL_92_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[92] gas E raised [E_G_92=120.0]"
+    ],
+    "r2_sG_92_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[92] gas E raised [E_G_92=120.0]"
+    ],
+    "r2_sC_14_550K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sL_14_550K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sG_14_550K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sC_14_725K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sL_14_725K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sG_14_725K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sC_95_550K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sL_95_550K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sG_95_550K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sC_95_725K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sL_95_725K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sG_95_725K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sC_97_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_sL_97_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_sG_97_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_sC_97_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_sL_97_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_sG_97_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_sC_99_550K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sL_99_550K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sG_99_550K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sC_99_725K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sL_99_725K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sG_99_725K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sC_97g_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_sL_97g_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r2_sG_97g_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r2_sum_97g_550K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_sC_97g_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_sL_97g_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r2_sG_97g_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r2_sum_97g_725K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] global E lowered [E_global_97=148.0]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_signs_sum": [
+      "[92] gas E raised [E_G_92=120.0]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_signs_global": [
+      "[97] global E lowered [E_global_97=148.0]",
+      "[92] gas E raised [E_G_92=120.0]"
+    ],
+    "r2_dsL_97g_points": [
+      "[97] global E lowered [E_global_97=148.0]"
+    ],
+    "r2_dsL_97_points": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_drop_92_points": [
+      "gas constant rounded [R_gas=8.314]",
+      "[92] gas E raised [E_G_92=120.0]"
+    ],
+    "r2_drop_14_points": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_drop_95_points": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_drop_97_points": [
+      "gas constant rounded [R_gas=8.314]",
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_drop_99_points": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_drop_top2_is_97_99": [
+      "[97] char E raised [E_C_97=140.0]"
+    ],
+    "r2_Tpk_92_K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r2_sC_92_Tpk": [
+      "[92] char prefactor lowered [A_C_92=720000.0]"
+    ],
+    "r3_floor_92": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]",
+      "[92] char prefactor lowered [A_C_92=720000.0]"
+    ],
+    "r3_floor_92_band_lo": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]",
+      "[92] char prefactor lowered [A_C_92=720000.0]"
+    ],
+    "r3_floor_92_band_hi": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]",
+      "[92] char prefactor lowered [A_C_92=720000.0]"
+    ],
+    "r3_floor_14": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_14_band_lo": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_14_band_hi": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_95": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_95_band_lo": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_95_band_hi": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_97": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_97_band_lo": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_97_band_hi": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_99": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_99_band_lo": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_floor_99_band_hi": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_T15_14_K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_T15_95_K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_T15_97_K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_T15_99_K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_split_sets": [
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_split_corners": [
+      "corners at twice the half unit [halfunit_factor=2.0]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_92_inf": [
+      "[92] char prefactor lowered [A_C_92=720000.0]"
+    ],
+    "r3_92_inf_corner_lo": [
+      "[92] char prefactor lowered [A_C_92=720000.0]"
+    ],
+    "r3_92_sC_450K": [
+      "gas constant rounded [R_gas=8.314]",
+      "[92] char prefactor lowered [A_C_92=720000.0]"
+    ],
+    "r3_92_X450_b0.01": [
+      "gas constant rounded [R_gas=8.314]",
+      "[92] char prefactor lowered [A_C_92=720000.0]"
+    ],
+    "r3_92_bound": [
+      "gas constant rounded [R_gas=8.314]",
+      "[92] char prefactor lowered [A_C_92=720000.0]"
+    ],
+    "r3_bstar_97_corner_lo": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_bstar_97_corner_hi": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_bstar_99_corner_lo": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_bstar_99_corner_hi": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_YC_92_b0.01": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_YC_92_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_92_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_92_b10000": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_14_b0.01": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_YC_14_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_14_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_14_b10000": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_95_b0.01": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_YC_95_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_95_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_95_b10000": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_97_b0.01": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_YC_97_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_YC_97_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_97_b10000": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_99_b0.01": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r3_YC_99_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_YC_99_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_YC_99_b10000": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "v1_gap_YC_named": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_a_count": [
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_92_grid_min": [
+      "gas constant rounded [R_gas=8.314]",
+      "ramp overshoots TF and holds there [overshoot_K=60.0]",
+      "final temperature lowered [TF=650.0]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "r3_bracket_97": [
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r3_bracket_99": [
+      "final temperature lowered [TF=650.0]"
+    ],
+    "r4_char_cel_b0.01": [
+      "gas constant rounded [R_gas=8.314]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]",
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_char_k1inf_cel_b0.01": [
+      "gas constant rounded [R_gas=8.314]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]",
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_char_cel_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]",
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_char_k1inf_cel_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]",
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_char_cel_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]",
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_char_k1inf_cel_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]",
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_char_hem_b0.01": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_char_k1inf_hem_b0.01": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_char_hem_b1": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_char_k1inf_hem_b1": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_char_hem_b100": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_char_k1inf_hem_b100": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_char_lig_b0.01": [
+      "gas constant rounded [R_gas=8.314]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_char_k1inf_lig_b0.01": [
+      "gas constant rounded [R_gas=8.314]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_char_lig_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_char_k1inf_lig_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_char_lig_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_char_k1inf_lig_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_k1effect_cel_b0.01_points": [
+      "gas constant rounded [R_gas=8.314]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]",
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_k1effect_cel_b1_points": [
+      "gas constant rounded [R_gas=8.314]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]",
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_k1effect_cel_b100_points": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]",
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_k1effect_hem_b0.01_points": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_k1effect_hem_b1_points": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_k1effect_hem_b100_points": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_k1effect_lig_b0.01_points": [
+      "gas constant rounded [R_gas=8.314]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_k1effect_lig_b1_points": [
+      "gas constant rounded [R_gas=8.314]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_k1effect_lig_b100_points": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "v1_gap_R4": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]",
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_k1effect_negative": [
+      "cellulose E3 above E2 [E3_cel=250.0]"
+    ],
+    "r4_order_heatup": [
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_iso_cel_TF": [
+      "gas constant rounded [R_gas=8.314]",
+      "cellulose nu_C raised [nu_C_cel=0.36]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_iso_hem_TF": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_iso_lig_TF": [
+      "gas constant rounded [R_gas=8.314]",
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_Tx_cel_K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_Tx_hem_K": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "r4_lig_roots": [
+      "lignin k1 prefactor lowered twentyfold [A1_lig=48000000.0]"
+    ],
+    "r4_lig_min_ln": [
+      "lignin k1 prefactor lowered twentyfold [A1_lig=48000000.0]"
+    ],
+    "r4_iso_min_lig_hem": [
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r4_iso_min_hem_cel": [
+      "nu_C of cellulose and lignin swapped [nu_swap_cel_lig=True]"
+    ],
+    "r3_bstar_97": [
+      "gas constant rounded [R_gas=8.314]",
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v2_bstar_order_97": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "r3_bstar_99": [
+      "gas constant rounded [R_gas=8.314]",
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v2_bstar_order_99": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v1_gap_bstar_rel": [
+      "gas constant rounded [R_gas=8.314]",
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v2_order_min_99_b10": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
+      "Richardson applied at every level of the ladder [v2.local_richardson=True]"
+    ],
+    "v2_order_max_99_b10": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
+      "Richardson applied at every level of the ladder [v2.local_richardson=True]"
+    ],
+    "v2_gap_99_b10": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v2_gap_over_est_99_b10": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "v2_level0_gap_99_b10": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v2_companion_99_b10": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+    ],
+    "v2_companion_over_finest_99_b10": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+    ],
+    "v2_order_min_99_b1": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
+      "Richardson applied at every level of the ladder [v2.local_richardson=True]"
+    ],
+    "v2_order_max_99_b1": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
+      "Richardson applied at every level of the ladder [v2.local_richardson=True]"
+    ],
+    "v2_gap_99_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v2_gap_over_est_99_b1": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "v2_companion_99_b1": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+    ],
+    "v2_companion_over_finest_99_b1": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+    ],
+    "v2_order_min_97_b100": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
+      "Richardson applied at every level of the ladder [v2.local_richardson=True]"
+    ],
+    "v2_order_max_97_b100": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
+      "Richardson applied at every level of the ladder [v2.local_richardson=True]"
+    ],
+    "v2_gap_97_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v2_gap_over_est_97_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "v2_companion_97_b100": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+    ],
+    "v2_companion_over_finest_97_b100": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+    ],
+    "v2_order_min_cel_b1": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
+      "Richardson applied at every level of the ladder [v2.local_richardson=True]"
+    ],
+    "v2_order_max_cel_b1": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
+      "Richardson applied at every level of the ladder [v2.local_richardson=True]"
+    ],
+    "v2_gap_cel_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v2_gap_over_est_cel_b1": [
+      "gas constant rounded [R_gas=8.314]"
+    ],
+    "v2_level0_gap_cel_b1": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v2_companion_cel_b1": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+    ],
+    "v2_companion_over_finest_cel_b1": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+    ],
+    "v2_order_min_cel_b100": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
+      "Richardson applied at every level of the ladder [v2.local_richardson=True]"
+    ],
+    "v2_order_max_cel_b100": [
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]",
+      "Richardson applied at every level of the ladder [v2.local_richardson=True]"
+    ],
+    "v2_gap_cel_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]",
+      "theta of the method [v2.theta=0.55, bstar.theta=0.55]"
+    ],
+    "v2_gap_over_est_cel_b100": [
+      "gas constant rounded [R_gas=8.314]",
+      "hold of 5 e-folds [hold_efolds=5.0]"
+    ],
+    "v2_companion_cel_b100": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+    ],
+    "v2_companion_over_finest_cel_b100": [
+      "gas path stoichiometry: nu_C k3 in the chain, yield 0.99 in the one-component scheme [v2.gas_nu_defect=True]"
+    ]
+  },
+  "rows": {
+    "defined": 17,
+    "recorded": 17
+  }
+}

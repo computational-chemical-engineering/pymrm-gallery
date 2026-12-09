@@ -3465,6 +3465,51 @@ models:
         reconciled rather than retyped.
     related: [B3.1, B3.2, B3.4, B1.1]
 
+  - id: B3.9
+    slug: competing-paths-wood-pyrolysis
+    title: "Competing char, tar and gas paths in wood pyrolysis (Shafizadeh-Chin and Bradbury schemes, Di Blasi's review)"
+    description: >
+      Di Blasi's review judges the one-component kinetic sets of its Table 1 (three parallel first-order paths to
+      char, tar and gas) by their isothermal char yields and finds only two suited to fast pyrolysis. A batch
+      heat-up to the fast-pyrolysis temperature, marched with pymrm, can only add char for a set whose char path has
+      the lowest activation energy; the page finds the heating rate each of the two favoured sets needs, what the
+      printed precision of Table 1 supports, and what the active-intermediate step of the Table 2 chain changes.
+    section: B
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S1]
+    phases: [gas-solid]
+    reference:
+      authors: ["Di Blasi, C."]
+      year: 2008
+      container: "Progress in Energy and Combustion Science 34, 47-90"
+      doi: 10.1016/j.pecs.2006.12.001
+      note: >
+        The catalogue lists the case as Broido-Shafizadeh; the review names neither Broido nor that pairing. It
+        attributes the parallel scheme to Shafizadeh and Chin [88] (Fig. 1) and the active-intermediate scheme to
+        Bradbury et al. [91] (Fig. 11), and the page uses those attributions.
+    reference_read_from:
+      authors: ["Di Blasi, C."]
+      year: 2008
+      container: "Progress in Energy and Combustion Science 34, 47-90"
+      doi: 10.1016/j.pecs.2006.12.001
+      note: >
+        Read from the page images: Fig. 1 (p. 51), Table 1 (p. 52), Table 2 (p. 58), Fig. 11 (p. 62) and the text of
+        pp. 48-49, 51-54, 57-58, 61-62, 64, 66 and 68. Every constant is "Author (Ref.) as printed in Di Blasi (2008)
+        Table 1 or 2".
+    origin_not_consulted:
+      - citation: "Shafizadeh and Chin [88]; Bradbury, Sakai and Shafizadeh [91] (Refs. of the review)"
+        note: "Origins of the two schemes and of the Table 2 cellulose constants. Not consulted."
+      - citation: "Thurner and Mann [92], Chan et al. [14], Font et al. [95], Wagenaar et al. [97], Di Blasi and Branca [99], Miller and Bellan [118] (Refs. of the review)"
+        note: "Sources of the Table 1 three-path sets and of Table 2, used as printed in the review. Not consulted."
+      - citation: "Refs. [64], [93], [94], [96], [98] of the review"
+        note: "Table 1 sets with a global constant only; nothing about their selectivity is claimed. Not consulted."
+    predicts: [isothermal char, tar and gas selectivity of competing first-order paths, char yield under a heat-up and the heating rate that brings it below a threshold, consistency of printed global and path constants, effect of an active-intermediate step on char yield]
+    pymrm_api: [newton, checks.find_roots, checks.observed_orders]
+    data: {tier: 2, method: table, status: complete}
+    related: [B3.7, B3.8, C1.5, B3.1]
+
   - id: C1.1
     slug: lhhw-hougen-watson
     title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the 1947 codimer estimation, re-run"

@@ -1,0 +1,73 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B3.9
+slug: competing-paths-wood-pyrolysis
+title: "Competing char, tar and gas paths in wood pyrolysis (Shafizadeh-Chin and Bradbury schemes, Di Blasi's review)"
+section: B
+status: planned
+tier: T1
+priority: P1
+structures: [S1]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Di Blasi, C."]
+  year: 2008
+  title: "Modeling chemical and physical processes of wood and biomass pyrolysis"
+  container: "Progress in Energy and Combustion Science 34, 47-90"
+  doi: "10.1016/j.pecs.2006.12.001"
+  note: >
+    The catalogue lists the case as Broido-Shafizadeh; the review names neither Broido nor that pairing. It attributes the
+    parallel char/tar/gas scheme to Shafizadeh and Chin [88] (Fig. 1) and the active-intermediate scheme to Bradbury et al. [91] (Fig. 11).
+
+reference_read_from:
+  authors: ["Di Blasi, C."]
+  year: 2008
+  title: "Modeling chemical and physical processes of wood and biomass pyrolysis"
+  container: "Progress in Energy and Combustion Science 34, 47-90"
+  doi: "10.1016/j.pecs.2006.12.001"
+  note: >
+    Read from the page images (journal page = PDF page + 46): Fig. 1 (p. 51), Table 1 (p. 52), Table 2 (p. 58), Fig. 11 (p. 62) and the text of
+    pp. 48-49, 51-54, 57-58, 61-62, 64, 66 and 68. The text layer drops the superscript exponents of Tables 1 and 2, so every constant was read
+    from the images. Figs. 2-4 are cited, not digitised. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - citation: "Shafizadeh, F. and Chin, P. P. S. (Ref. 88 of the review)"
+    note: "Origin of the one-component scheme of Fig. 1. Not consulted."
+  - citation: "Bradbury, A. G. W., Sakai, Y. and Shafizadeh, F. (Ref. 91 of the review)"
+    note: "Origin of the active-intermediate scheme (Fig. 11) and of the cellulose constants of Table 2. Not consulted."
+  - citation: "Thurner and Mann [92], Chan et al. [14], Font et al. [95], Wagenaar et al. [97], Di Blasi and Branca [99] (Refs. of the review)"
+    note: "The five three-path sets of Table 1, used as printed in the review. Not consulted."
+  - citation: "Miller and Bellan [118] (Ref. of the review)"
+    note: "Source of Table 2 (caption). Not consulted."
+  - citation: "Ward and Braslaw [64], Gorton and Knight [93], Nunn et al. [94], Samolada and Vasalos [96], Reina et al. [98] (Refs. of the review)"
+    note: "Table 1 sets with a global constant only; no path constants, nothing about their selectivity is claimed. Not consulted."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 126
+datasets:
+  - diblasi-2008-table1.csv
+  - diblasi-2008-table2.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - Any heat-up ending at the final temperature can only add char to the isothermal value there when the char path has the lowest activation energy. For a linear heat-up from 300 K <!-- claim: chosen_T0_K --> to 770 K <!-- claim: chosen_TF_K --> and a hold, [99] and [97] give char below the threshold only above beta* = 1.661 <!-- claim: r3_bstar_99 --> and 6.159 <!-- claim: r3_bstar_97 --> K/s; [14], [95] and [92] stay above it at every heating rate (floors 22.42 % <!-- claim: r3_floor_14 --> and 37.63 % <!-- claim: r3_floor_95 -->; [92] at least 22.8 % <!-- claim: r3_92_bound -->)"
+  - "The CN march (Richardson on two levels) reproduces the independent quadrature and Radau check values; step ladders give second order. The isothermal char of the Table 2 chain does not depend on k1, and the activation step lowers the heat-up char at all 9 <!-- claim: r4_k1effect_negative --> (component, heating rate) pairs"
+
+adds: >
+  pymrm contributes newton for each Crank-Nicolson step of the block-diagonal batch model, find_roots for beta*, T15, the [92] char maximum and the
+  k1 = k2 + k3 crossings, and observed_orders for the step ladders. It adds no capability that scipy lacks: the model is linear and a quadrature
+  with the exponential integral solves it exactly. What the page adds to the review is the question and its measurement.
+
+agreement: >
+  No experimental data are compared. The page's functions reproduce the independent check values within each row's tolerance; Di Blasi's printed
+  statements of p. 54, p. 58 and p. 66 are tested as stated on the page.
+
+caveats: >
+  Kinetic control only (one uniform temperature, no transport, no secondary tar cracking). The final temperature, the threshold, the start
+  temperature, the heating-rate grid, the hold and the gas constant are the page's choices; the review gives "about 770 K", "typical" char
+  yields and no gas constant. The half-unit corners treat jointly fitted constants as independent.
