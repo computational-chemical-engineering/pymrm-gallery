@@ -5,8 +5,8 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
-    "threads": "1"
+    "openblas_coretype": "default",
+    "threads": "default"
   },
   "metrics": {
     "c8_rA3_TC": {
@@ -215,7 +215,7 @@
       "value": 6.161275193742692e-14,
       "max": 1e-10,
       "basis": "tolerance",
-      "note": "three-level extrapolation of the gap to the equilibrium of route 1"
+      "note": "three-level extrapolation of the gap to the equilibrium (the first of the two computations of R2)"
     },
     "c7_S_row1": {
       "kind": "value",

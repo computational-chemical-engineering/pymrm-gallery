@@ -16,15 +16,15 @@ as an importable API for the methanol reactor page D3.3.
 
 ## Finding
 
-**Graaf's printed A3B2C3 model, put in the paper's perfectly mixed reactor, reproduces the paper's evidence for two
-methanol routes.**
+**Graaf's printed A3B2C3 model, put in the paper's perfectly mixed reactor, reproduces the water overshoot behind the paper's evidence for two
+methanol routes and puts a CO2 share of the methanol below Table 6's that is consistent with the model's own scatter.**
 
 - Water rises above the shift equilibrium at all three pressures of feed 7: the maximum of Q2/Kp2 is
   1.237 <!-- claim: c3_peak_p15 -->, 1.717 <!-- claim: c3_peak_p30 --> and 2.204 <!-- claim: c3_peak_p50 -->, and
-  with the CO2 route removed its largest value over the window is 0.972 <!-- claim: c3_noC_sup_max -->; each maximum stays more than ten per cent above 1 after the five per cent
+  with the CO2 route removed its largest value over the window (Fig. 3's range extended down toward the small-flow limit, where it sits) is 0.972 <!-- claim: c3_noC_sup_max -->; each maximum stays more than ten per cent above 1 after the five per cent
   allowance on Q2 and the lower standard-state reading.
 - At the Table 6 points (matched Q2 on the high-flow branch, three pressures, two standard-state readings, a five per
-  cent allowance on Q2) Q2 is matched, so the model's water is matched within -0.044 <!-- claim: c5_eW_min --> to
+  cent allowance on Q2) Q2 is matched and the model's water is within -0.044 <!-- claim: c5_eW_min --> to
   0.077 <!-- claim: c5_eW_max --> (relative); the free quantity, methanol, deviates by
   -0.017 <!-- claim: c5_eM_min --> to 0.424 <!-- claim: c5_eM_max -->, and the model puts 50.3 <!-- claim: c5_s_true_min --> to
   51.9 <!-- claim: c5_s_true_max --> per cent of the methanol on the CO2 route, below the share Table 6 prints. The
