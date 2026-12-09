@@ -47,15 +47,6 @@ paper:
     5 pp, complete. Born-digital (real text layer; the page images are figures
     only, at 600 ppi).
 blocker: null
-text_layer:
-  quality: >
-    Excellent - born-digital ACS. Text, subscripts and the ligature-heavy
-    typography extract correctly (the only artefact is the fi/ffi ligatures
-    rendering as "eﬃcient", harmless). No page render needed for text; figures
-    are embedded images at 600 ppi.
-  render_at: >
-    Text: not applicable. Figure images are 600 x 600 ppi native - render at 600
-    if a curve must be digitised, not above.
 what_it_carries: >
   Carrying capacity of a high-purity natural Ca material measured across
   450-725 C, i.e. across and below the 650 C / 10-15 vol % CO2 reference
@@ -67,22 +58,42 @@ what_it_carries: >
   schemes propose operating the carbonator BELOW 650 C, and "there is a lack of
   correlations for estimating the evolution of the carrying capacity along
   cycling at temperatures below 650 C".
-validation_route: >
-  PRINTED PARAMETERS at minimum (the readjusted decay-curve constants are the
-  paper's deliverable). The cycle-by-cycle capacity data are likely FIGURES in a
-  5-page note - check before promising a comparison, because a figure route
-  needs the review gate and no maintainer is available as of 2026-08-05.
-notes: >
-  Cross-links: B3.10 (oxygen-carrier reduction/oxidation) was unblocked in the
-  same drop from another Spanish CSIC paper, and I1.8 (chemical looping
-  combustion reactor) stays needs-paper. The three are one looping cluster;
-  decide scope before dispatching.
-  A page here is a genuinely good pymrm demonstration - N-cycle capacity decay is
-  S1 plus a recursion, and the interesting result (capacity vs cycle vs
-  temperature surface) is a sweep the note could only sample.
-updated: '2026-08-05'
+updated: '2026-12-09'
 doi_source: >
   Read from the document 2026-08-05: the "Cite This" line and the ACS download
   stamp give the journal, year, volume, issue and page range. The DOI above is
   the standard ACS form for that article; it has NOT been resolved against
   Crossref. The case previously had an empty reference block.
+source_decision: 'DECIDED BY THE PLANNER 2026-12-09 FROM THE 300 PPI PAGE IMAGES. REPRINT ROUTE (AGENTS.md). READ:
+  CRIADO, ARIAS, ABANADES, IND. ENG. CHEM. RES. 57 (2018) 12595-12599, RESEARCH NOTE, IN FULL; PDF PAGE = JOURNAL
+  PAGE - 12594. ORIGIN GRASA & ABANADES, IECR 45 (2006) 8846: NOT ON DISK, NOT READ (origin_not_consulted). E1.1
+  TEST PASSED: THE NOTE PRINTS THE 2006 FORM AS ITS EQ 1, ATTRIBUTES IT ("THE EQUATION PROPOSED BY GRASA ET AL.",
+  p. 12597), REFITS IT AND EXTENDS IT; THE 2006 PARAMETERS (k 0.52, X_r 0.075) ARE QUOTED SECOND-HAND (p. 12597).
+  USED: EQS 1-5 (p. 12597), EQ 6 AND ITS CONSTANTS 2.55e-2, 1.04, 29.3e3 J/mol (p. 12598, BODY TEXT), THE TABLE
+  INSIDE THE FIG. 2 IMAGE (k, X_r AT 725, 650, 550, 500, 450 C; p. 12596), THE 650 C X_N VALUES 0.55/0.075. RE-DERIVED:
+  EQ 5 EXACT FROM EQS 2-4; EQ 6 FROM EQ 5 ONLY WITH THE SIGN REVERSED AND X(0) = 1 ASSUMED. MISPRINTS: NO MINUS
+  SIGN IN EQS 4-5; M_CaO CALLED "MOLECULAR VOLUME". NOTHING DIGITISED. R NOT PRINTED (CHOSEN 8.314462618). STRUCTURE
+  [S1] (EQ 5 AS AN IVP IN N).'
+origin_not_consulted:
+  authors:
+  - Grasa, G. S.
+  - Abanades, J. C.
+  year: 2006
+  title: CO2 capture capacity of CaO in long series of carbonation/calcination cycles
+  container: Industrial & Engineering Chemistry Research 45, 8846 (2006)
+  doi: null
+  note: 'origin_not_consulted: not on disk. Title, volume and first page from reference 15 of the 2018 note.'
+reference_read_from_note: Prints the 2006 curve as eq 1 (p. 12597) and quotes its k = 0.52, X_r = 0.075; every constant
+  on the page names the document it came from. DOI in the standard ACS form, not resolved against Crossref.
+text_layer:
+  quality: Born-digital, prose extracts well, but eqs 1, 5 and 6 come out scrambled and the Fig. 2 table is not
+    in it (part of the figure raster). Read formulas and the table from 300 ppi renders.
+validation_route: 'PRINTED NUMBERS ONLY: the Fig. 2 table (ten fitted values, printed) and the eq 6 constants. The
+  (X_K-D)_N points of Figs. 2-3 are markers only: not digitised, no claim rests on them.'
+notes: 'The page asks what the printed numbers decide. Eq 6 forces k(T) X_r(T) = alpha_k beta_r at every T; the
+  note''s own Fig. 2 fits break that by a factor 1.7 between 550 and 650 C, beyond any rounding of their printed
+  digits (no alpha_k, beta_r, E_h reproduces the table within 30 half-units). Over the ten measured cycles eq 6
+  still tracks those fits within 12 %, because there the decaying term dominates (N* > 22 at every T); the gap sits
+  in X_r, the long-cycle capacity (35 % at 650 C). Dimensionless X; T in K; R chosen. The surface X(N, T) is eq
+  6 itself (closed form), not a sweep the note lacked. Hands to the looping cluster (B3.10, I1.8): eq 6 as a per-cycle
+  closure inside 450-725 C and N <= 10, its X_r caveat, and X_N (5 min) kept apart from (X_K-D)_N.'

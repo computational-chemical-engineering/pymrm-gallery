@@ -1,0 +1,68 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B3.5
+slug: cao-carbonation-deactivation
+title: "CaO carbonation deactivation"
+section: B
+status: planned
+tier: T1
+priority: P1
+structures: [S1]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
+  year: 2018
+  title: "Effect of the Carbonation Temperature on the CO2 Carrying Capacity of CaO"
+  container: "Industrial & Engineering Chemistry Research 57(37), 12595-12599 (2018), Research Note"
+  doi: 10.1021/acs.iecr.8b02111
+  note: >
+    The catalogue names Grasa & Abanades (2006), which is not on disk. This 2018 note by the same group prints that
+    curve as its eq 1, attributes it, refits it at five carbonation temperatures and extends it (eqs 2 to 6). The
+    DOI is the standard ACS form printed in the page footers, not resolved against Crossref.
+
+reference_read_from:
+  authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
+  year: 2018
+  container: "Industrial & Engineering Chemistry Research 57(37), 12595-12599"
+  doi: 10.1021/acs.iecr.8b02111
+  note: >
+    Read in full from the page images at 300 ppi (5 pages; journal page = PDF page + 12594). Prints the 2006 curve
+    as eq 1 (p. 12597) and quotes its k and X_r; eqs 2 to 5 (p. 12597); eq 6 and its three constants in the body
+    text below Figure 3 (p. 12598); the table inside the Figure 2 image (p. 12596). Every constant on the page names
+    the document it came from. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Grasa, G. S.", "Abanades, J. C."]
+    year: 2006
+    container: "Industrial & Engineering Chemistry Research 45, 8846"
+    role: >
+      Reference 15 of the 2018 note and the origin of eq 1. Not on disk and not read. The page takes from it only
+      the form of eq 1 and the two values the note quotes (p. 12597), written as quoted by Criado et al. (2018).
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 15
+datasets:
+  - criado-2018-fig2-table.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - Eq 6 fixes k(T) X_r(T) = alpha_k beta_r = 0.0265 <!-- claim: r1_ak_br --> at every temperature. The note's own Figure 2 table does not: no (alpha_k, beta_r, E_h) reproduces it within 30 <!-- claim: r2_lambda_all --> half-units of its printed digits, and rho = 1.625 <!-- claim: r2_rho --> for the product intervals. Over N = 1 to 10 eq 6 tracks the table's curves to 12 % <!-- claim: r3_gapwin_max --> at worst; the asymptote X_r of eq 6 lies 35 % <!-- claim: r3_gapinf_T650 --> from the 650 C fit."
+  - "Eq 6 is the integral of eq 5 with a minus sign and X(0) = 1 (both chosen); a theta-method march of eq 5 with pymrm.newton reproduces it after Richardson, with observed orders near 2 and a round-off companion. With the printed sign eq 5 has a pole before N = 2 at all 5 <!-- claim: r1_count_Np_below_2 --> temperatures."
+
+adds: >
+  pymrm contributes newton for each implicit step of eq 5 (one unknown, analytic Jacobian) and observed_orders for the
+  step ladder. It adds nothing that scipy lacks: the step is a quadratic with a closed-form root, and the message is
+  algebra on printed numbers plus one scipy linprog.
+
+agreement: >
+  No figure points are compared: they are not printed. The page compares eq 6 with the note's own printed table and
+  reports the measured gaps; it does not claim that eq 6 or the table is wrong, or anything about the data.
+
+caveats: >
+  R, the minus sign of eq 5, X(0) = 1, the rounding model, the window N = 1 to 10 and the verdict thresholds are the
+  page's choices. Grasa and Abanades (2006) was not consulted. Eq 6 is not evaluated outside 450 to 725 C.
