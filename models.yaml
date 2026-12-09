@@ -3476,7 +3476,8 @@ models:
       the lowest activation energy; the page finds the heating rate each of the two favoured sets needs, what the
       printed precision of Table 1 supports, and what the active-intermediate step of the Table 2 chain changes.
     section: B
-    status: planned
+    status: published
+    page: pages/B3.9-competing-paths-wood-pyrolysis/
     tier: T1
     priority: P1
     structures: [S1]

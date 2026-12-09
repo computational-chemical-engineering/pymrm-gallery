@@ -6,7 +6,7 @@ Di Blasi's review (2008) collects one-component kinetic sets for wood pyrolysis 
 - **Reference:** C. Di Blasi, Prog. Energy Combust. Sci. 34, 47-90 (2008), doi:10.1016/j.pecs.2006.12.001, read from the page images. Every constant is "Author (Ref.) as printed in Di Blasi (2008) Table 1 or 2"; no origin paper was consulted.
 - **Name:** the gallery catalogue lists this case as "Broido-Shafizadeh". The source names neither Broido nor that pairing, so the page uses the review's own attributions (Shafizadeh and Chin for the parallel scheme, Bradbury et al. for the active-intermediate scheme).
 - **Data:** Tables 1 and 2 of the review as CSV extractions (strings as printed, from the page images), and independent check values, each with a provenance sidecar. No figure is digitised and no experimental point is used.
-- **Status:** planned in `models.yaml`
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
