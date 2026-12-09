@@ -15,15 +15,14 @@ authors:
     orcid: null
 
 reference:
-  authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
-  year: 2018
-  title: "Effect of the Carbonation Temperature on the CO2 Carrying Capacity of CaO"
-  container: "Industrial & Engineering Chemistry Research 57(37), 12595-12599 (2018), Research Note"
-  doi: 10.1021/acs.iecr.8b02111
+  authors: ["Grasa, G. S.", "Abanades, J. C."]
+  year: 2006
+  title: "CO2 capture capacity of CaO in long series of carbonation/calcination cycles"
+  container: "Industrial & Engineering Chemistry Research 45, 8846 (2006)"
+  doi: null
   note: >
-    The catalogue names Grasa & Abanades (2006), which is not on disk. This 2018 note by the same group prints that
-    curve as its eq 1, attributes it, refits it at five carbonation temperatures and extends it (eqs 2 to 6). The
-    DOI is the standard ACS form printed in the page footers, not resolved against Crossref.
+    The ORIGIN of eq 1, cited and not read: not on disk. Title, volume and first page from reference 15 of Criado et
+    al. (2018).
 
 reference_read_from:
   authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
@@ -45,13 +44,13 @@ origin_not_consulted:
       the form of eq 1 and the two values the note quotes (p. 12597), written as quoted by Criado et al. (2018).
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 15
+runtime_seconds: 13
 datasets:
   - criado-2018-fig2-table.csv
   - check_values.csv
 
 validation:
-  - "PRIMARY - Eq 6 fixes k(T) X_r(T) = alpha_k beta_r = 0.0265 <!-- claim: r1_ak_br --> at every temperature. The note's own Figure 2 table does not: no (alpha_k, beta_r, E_h) reproduces it within 30 <!-- claim: r2_lambda_all --> half-units of its printed digits, and rho = 1.625 <!-- claim: r2_rho --> for the product intervals. Over N = 1 to 10 eq 6 tracks the table's curves to 12 % <!-- claim: r3_gapwin_max --> at worst; the asymptote X_r of eq 6 lies 35 % <!-- claim: r3_gapinf_T650 --> from the 650 C fit."
+  - "PRIMARY - Eq 6 fixes k(T) X_r(T) = alpha_k beta_r = 0.0265 <!-- claim: r1_ak_br --> at every temperature. The note's own Figure 2 table does not: rho = 1.625 <!-- claim: r2_rho --> for the product intervals, and one common product needs the cells moved by 9.8 <!-- claim: r2_lambda_tie --> log half-widths. No (alpha_k, beta_r, E_h) reproduces the table within 30 <!-- claim: r2_lambda_all --> half-widths, a number set by the k column alone (30.30 <!-- claim: r2_lambda_k_only --> without X_r). Over N = 1 to 10 eq 6 tracks the table's curves to 12 % <!-- claim: r3_gapwin_max --> at worst; the asymptote X_r of eq 6 lies 35 % <!-- claim: r3_gapinf_T650 --> from the 650 C fit, and the gap sits in X_r at 650 and 725 C but in k at 550 and 450 C (asymptote gap 0.61 <!-- claim: r3_ratio_T550 --> and 1.10 <!-- claim: r3_ratio_T450 --> times the window gap)."
   - "Eq 6 is the integral of eq 5 with a minus sign and X(0) = 1 (both chosen); a theta-method march of eq 5 with pymrm.newton reproduces it after Richardson, with observed orders near 2 and a round-off companion. With the printed sign eq 5 has a pole before N = 2 at all 5 <!-- claim: r1_count_Np_below_2 --> temperatures."
 
 adds: >

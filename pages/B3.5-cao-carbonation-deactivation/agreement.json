@@ -288,6 +288,26 @@
       "value": 0.5522147311783983,
       "rtol": 1e-07
     },
+    "r2_lambda_k_only": {
+      "kind": "value",
+      "value": 30.297261765271635,
+      "rtol": 1e-07
+    },
+    "r2_lambda_xr_only": {
+      "kind": "value",
+      "value": 6.871212648392825,
+      "rtol": 1e-07
+    },
+    "r2_lambda_two_energies": {
+      "kind": "value",
+      "value": 30.297261765271635,
+      "rtol": 1e-07
+    },
+    "r2_lambda_tie": {
+      "kind": "value",
+      "value": 9.771466804088467,
+      "rtol": 1e-07
+    },
     "r2_count_consistent": {
       "kind": "exact",
       "value": 3
@@ -363,6 +383,16 @@
       "value": 3.995621717449782,
       "rtol": 1e-09
     },
+    "r3_gapwin_k_T725": {
+      "kind": "value",
+      "value": 0.007180248124545319,
+      "rtol": 1e-09
+    },
+    "r3_gapwin_xr_T725": {
+      "kind": "value",
+      "value": 0.06660995328500474,
+      "rtol": 1e-09
+    },
     "r3_X6_T650_N10": {
       "kind": "value",
       "value": 0.10209476076028304,
@@ -398,6 +428,16 @@
       "value": 5.566700038444545,
       "rtol": 1e-09
     },
+    "r3_gapwin_k_T650": {
+      "kind": "value",
+      "value": 0.05256067709110579,
+      "rtol": 1e-09
+    },
+    "r3_gapwin_xr_T650": {
+      "kind": "value",
+      "value": 0.11080636921869824,
+      "rtol": 1e-09
+    },
     "r3_X6_T550_N10": {
       "kind": "value",
       "value": 0.06577867125154128,
@@ -426,6 +466,21 @@
     "r3_Nstar_eq6_T550": {
       "kind": "value",
       "value": 37.157221239746846,
+      "rtol": 1e-09
+    },
+    "r3_ratio_T550": {
+      "kind": "value",
+      "value": 0.612829804167353,
+      "rtol": 1e-09
+    },
+    "r3_gapwin_k_T550": {
+      "kind": "value",
+      "value": 0.06161546698734599,
+      "rtol": 1e-09
+    },
+    "r3_gapwin_xr_T550": {
+      "kind": "value",
+      "value": 0.008755850241563001,
       "rtol": 1e-09
     },
     "r3_X6_T500_N10": {
@@ -458,6 +513,21 @@
       "value": 37.29174063559989,
       "rtol": 1e-09
     },
+    "r3_ratio_T500": {
+      "kind": "value",
+      "value": 5.687871790055588,
+      "rtol": 1e-09
+    },
+    "r3_gapwin_k_T500": {
+      "kind": "value",
+      "value": 0.005804425087543974,
+      "rtol": 1e-09
+    },
+    "r3_gapwin_xr_T500": {
+      "kind": "value",
+      "value": 0.02139615373637005,
+      "rtol": 1e-09
+    },
     "r3_X6_T450_N10": {
       "kind": "value",
       "value": 0.037073700964076424,
@@ -486,6 +556,21 @@
     "r3_Nstar_eq6_T450": {
       "kind": "value",
       "value": 37.404999106963835,
+      "rtol": 1e-09
+    },
+    "r3_ratio_T450": {
+      "kind": "value",
+      "value": 1.0965932730604364,
+      "rtol": 1e-09
+    },
+    "r3_gapwin_k_T450": {
+      "kind": "value",
+      "value": 0.1045458310185241,
+      "rtol": 1e-09
+    },
+    "r3_gapwin_xr_T450": {
+      "kind": "value",
+      "value": 0.028965455594810008,
       "rtol": 1e-09
     },
     "r3_gapwin_max": {
@@ -658,19 +743,18 @@
       "basis": "chosen",
       "note": "round-off at least 100 times below the finest difference of the ladder"
     },
-    "r1_verdict_a": {
-      "kind": "exact",
-      "value": true,
-      "margin": 0.40764352934183734,
-      "min_margin": 0.05
-    },
     "r1_d3_prop_gap": {
       "kind": "bound",
       "value": 2.220446049250313e-16,
       "max": 1e-12,
       "basis": "identity",
-      "structural": true,
-      "note": "D3: eq 5 integrated from eq 2's X_0 gives curves proportional to h(T) (K X_0 = k' at every T), an identity evaluated at arbitrary constants; no argument of the page enters it"
+      "note": "D3: eq 5 integrated from eq 2's X_0 gives curves proportional to h(T) (K X_0 = k' at every T); starting both temperatures from one X(0), as eq 6 does, breaks it"
+    },
+    "r1_verdict_a": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.40764352934183734,
+      "min_margin": 0.05
     }
   },
   "quoted": {
@@ -685,6 +769,18 @@
     ],
     "r2_lambda_all": [
       "30"
+    ],
+    "r2_lambda_tie": [
+      "9.8"
+    ],
+    "r2_lambda_k_only": [
+      "30.30"
+    ],
+    "r3_ratio_T550": [
+      "0.61"
+    ],
+    "r3_ratio_T450": [
+      "1.10"
     ],
     "r3_gapwin_max": [
       "12 %"
@@ -927,6 +1023,22 @@
       "beta_r 10 % high [beta_r_factor=1.1]",
       "lambda* by linprog with the smaller log half-width [lp_side='smaller']"
     ],
+    "r2_lambda_k_only": [
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "lambda* by linprog with the smaller log half-width [lp_side='smaller']"
+    ],
+    "r2_lambda_xr_only": [
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "lambda* by linprog with the smaller log half-width [lp_side='smaller']"
+    ],
+    "r2_lambda_two_energies": [
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "lambda* by linprog with the smaller log half-width [lp_side='smaller']"
+    ],
+    "r2_lambda_tie": [
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "lambda* by linprog with the smaller log half-width [lp_side='smaller']"
+    ],
     "r2_count_consistent": [
       "alpha_k ten times smaller [alpha_k_factor=0.1]",
       "alpha_k five times larger [alpha_k_factor=5.0]",
@@ -987,6 +1099,16 @@
       "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
       "window N = 1..40, past N* [n_window=40]"
     ],
+    "r3_gapwin_k_T725": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']"
+    ],
+    "r3_gapwin_xr_T725": [
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "window N = 1..40, past N* [n_window=40]"
+    ],
     "r3_X6_T650_N10": [
       "alpha_k ten times smaller [alpha_k_factor=0.1]",
       "alpha_k five times larger [alpha_k_factor=5.0]",
@@ -1021,6 +1143,16 @@
       "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
       "window N = 1..40, past N* [n_window=40]"
     ],
+    "r3_gapwin_k_T650": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']"
+    ],
+    "r3_gapwin_xr_T650": [
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "window N = 1..40, past N* [n_window=40]"
+    ],
     "r3_X6_T550_N10": [
       "alpha_k ten times smaller [alpha_k_factor=0.1]",
       "alpha_k five times larger [alpha_k_factor=5.0]",
@@ -1046,6 +1178,22 @@
       "alpha_k ten times smaller [alpha_k_factor=0.1]",
       "alpha_k five times larger [alpha_k_factor=5.0]",
       "beta_r 10 % high [beta_r_factor=1.1]"
+    ],
+    "r3_ratio_T550": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']"
+    ],
+    "r3_gapwin_k_T550": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']"
+    ],
+    "r3_gapwin_xr_T550": [
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "window N = 1..40, past N* [n_window=40]"
     ],
     "r3_X6_T500_N10": [
       "alpha_k ten times smaller [alpha_k_factor=0.1]",
@@ -1074,6 +1222,23 @@
       "alpha_k five times larger [alpha_k_factor=5.0]",
       "beta_r 10 % high [beta_r_factor=1.1]"
     ],
+    "r3_ratio_T500": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "window N = 1..40, past N* [n_window=40]"
+    ],
+    "r3_gapwin_k_T500": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']"
+    ],
+    "r3_gapwin_xr_T500": [
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "window N = 1..40, past N* [n_window=40]"
+    ],
     "r3_X6_T450_N10": [
       "alpha_k ten times smaller [alpha_k_factor=0.1]",
       "alpha_k five times larger [alpha_k_factor=5.0]",
@@ -1100,6 +1265,23 @@
       "alpha_k ten times smaller [alpha_k_factor=0.1]",
       "alpha_k five times larger [alpha_k_factor=5.0]",
       "beta_r 10 % high [beta_r_factor=1.1]"
+    ],
+    "r3_ratio_T450": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "window N = 1..40, past N* [n_window=40]"
+    ],
+    "r3_gapwin_k_T450": [
+      "alpha_k ten times smaller [alpha_k_factor=0.1]",
+      "alpha_k five times larger [alpha_k_factor=5.0]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']"
+    ],
+    "r3_gapwin_xr_T450": [
+      "beta_r 10 % high [beta_r_factor=1.1]",
+      "the table replaced by eq 6's own values rounded to its digits [table='eq6_rounded']",
+      "window N = 1..40, past N* [n_window=40]"
     ],
     "r3_gapwin_max": [
       "alpha_k ten times smaller [alpha_k_factor=0.1]",
@@ -1159,6 +1341,9 @@
     "e2_kappa_halfunits": [
       "M_CaO as the molar mass to four digits [M_CaO=56.08]"
     ],
+    "r1_d3_prop_gap": [
+      "both temperatures of D3 started from X(0) = 1 [d3_x0=1.0]"
+    ],
     "v2_order_min_T650": [
       "theta of the method [theta=0.55]",
       "Richardson applied at every level of the ladder [local_richardson=True]"
@@ -1209,8 +1394,8 @@
     ]
   },
   "rows": {
-    "defined": 14,
-    "recorded": 14
+    "defined": 15,
+    "recorded": 15
   },
   "rows_nan": {
     "r1_march_gap_T650": [

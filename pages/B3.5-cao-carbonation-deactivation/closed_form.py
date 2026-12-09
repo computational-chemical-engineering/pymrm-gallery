@@ -169,6 +169,34 @@ def lambda_lp(C, table, drop=(), side="larger"):
     return float(lam), dict(alpha_k=math.exp(a), beta_r=math.exp(bb), E_h=c * C["R"])
 
 
+def _lp_one_column(rows):
+    """Smallest lambda with ln y_i within lambda w_i of a + c x over the rows (x, ln y, w): two free parameters."""
+    A, b = [], []
+    for x, ly, w, _ in rows:
+        A.append([1.0, x, -w]); b.append(ly)
+        A.append([-1.0, -x, -w]); b.append(-ly)
+    res = linprog([0, 0, 1], A_ub=A, b_ub=b, bounds=[(None, None)] * 2 + [(0, None)], method="highs")
+    if res.status != 0:
+        raise RuntimeError(f"linprog: {res.message}")
+    return float(res.x[2])
+
+
+def lambda_parts(C, table, side="larger"):
+    """Where lambda* comes from: the k column alone (alpha_k exp(E_h/RT)), the X_r column alone (own energy), the two
+    columns with separate energies and no tie (the larger of the two), and the tie alone (one common product, no
+    Arrhenius form: the largest ln(P_i/P_j) over the summed log half-widths of the four cells of the pair)."""
+    rows = _log_rows(C, table, side=side)
+    lk = _lp_one_column([r for r in rows if r[3] == "k"])
+    lx = _lp_one_column([r for r in rows if r[3] == "xr"])
+    P = {}
+    for (x, ly, w, col) in rows:
+        p_ = P.setdefault(x, [0.0, 0.0])
+        p_[0] += ly; p_[1] += w
+    pairs = [(a, b) for a in P for b in P if a != b]
+    lt = max((P[a][0] - P[b][0]) / (P[a][1] + P[b][1]) for a, b in pairs)
+    return dict(k_only=lk, xr_only=lx, two_energies=max(lk, lx), tie=float(lt))
+
+
 def lambda_enum(C, table, drop=()):
     """Second route for lambda*: for fixed c = E_h/R the best ln alpha_k and ln beta_r are weighted Chebyshev
     centres, so lambda(c) is the maximum of lines (r_i - r_j)/(w_i + w_j); its minimum is at a vertex."""
@@ -226,7 +254,10 @@ def window_gaps(C, table, T, n_window=None):
     xt = e1(N, r["k"], r["xr"])
     gapwin = float(np.max(np.abs(e6(C, T, N) / xt - 1.0)))
     gapinf = abs(xr6(C, T) / r["xr"] - 1.0)
-    return dict(xtab10=float(e1(C["n_end"], r["k"], r["xr"])), gapwin=gapwin, gapinf=gapinf,
+    # one ingredient at a time: eq 6's k with the table's X_r, and the table's k with eq 6's X_r
+    gapwin_k = float(np.max(np.abs(e1(N, k6(C, T), r["xr"]) / xt - 1.0)))
+    gapwin_xr = float(np.max(np.abs(e1(N, r["k"], xr6(C, T)) / xt - 1.0)))
+    return dict(xtab10=float(e1(C["n_end"], r["k"], r["xr"])), gapwin=gapwin, gapinf=gapinf, gapwin_k=gapwin_k, gapwin_xr=gapwin_xr,
                 nstar_tab=n_star(r["k"], r["xr"]), nstar_eq6=n_star(k6(C, T), xr6(C, T)))
 
 
@@ -239,9 +270,10 @@ def r4_rows(C, table):
                 ratio_eq6=C["xr_2018"] / xr6(C, 650))
 
 
-def d3_proportional_gap(T1=450, T2=725):
+def d3_proportional_gap(T1=450, T2=725, d3_x0=None):
     """D3 identity at arbitrary (CHOSEN, not printed) k', S0, S_r, h0: eq 5 (minus sign) from eq 2's X_0 = S0 h/kappa
-    gives X_N(T1)/X_N(T2) = h(T1)/h(T2) at every N. Returns the largest relative departure over N = 0..60."""
+    gives X_N(T1)/X_N(T2) = h(T1)/h(T2) at every N. Returns the largest relative departure over N = 0..60.
+    ``d3_x0`` replaces eq 2's X_0 at both temperatures (eq 6 assumes X(0) = 1)."""
     C = CONST
     kp, S0, Sr, kap = 0.4, 1.0, 0.08, 2.21
     h0 = kap / S0 / math.exp(-C["E_h"] / (C["R"] * t_kelvin(C, 650)))
@@ -250,6 +282,7 @@ def d3_proportional_gap(T1=450, T2=725):
     for T in (T1, T2):
         h = h0 * math.exp(-C["E_h"] / (C["R"] * t_kelvin(C, T)))
         K, xr, x0 = kp * kap / (S0 * h), Sr * h / kap, S0 * h / kap
+        x0 = x0 if d3_x0 is None else d3_x0
         X.append(xr + 1.0 / (1.0 / (x0 - xr) + K * N)); hs.append(h)
     return float(np.max(np.abs(X[0] / X[1] / (hs[0] / hs[1]) - 1.0)))
 

@@ -4,11 +4,16 @@
 (eq 1) into a three-constant law, eq 6. Eq 6 ties the two fit parameters together: k(T) X_r(T) = alpha_k beta_r =
 0.0265 <!-- claim: r1_ak_br --> at every temperature. The note's own fits (the table inside its Figure 2) do not obey
 that tie: their k X_r runs from 0.0255 <!-- claim: r2_kxr_T550 --> (550 C) to 0.0438 <!-- claim: r2_kxr_T650 -->
-(650 C), and no (alpha_k, beta_r, E_h) reproduces the table within 30 <!-- claim: r2_lambda_all --> half-units of its
-printed digits. Over the ten measured cycles eq 6 still tracks those fits to 12 % <!-- claim: r3_gapwin_max --> at
-worst (6 % <!-- claim: r3_gapwin_T650 --> at 650 C), because there the decaying term exceeds the residual (the smallest
-N* is 22.03 <!-- claim: r3_nstar_min -->); the disagreement sits in the asymptote X_r, which eq 6 puts
-35 % <!-- claim: r3_gapinf_T650 --> below the 650 C fit. Eq 6 is a correlation for N up to 10 in 450-725 C; the
+(650 C), and one common product needs the cells moved by 9.8 <!-- claim: r2_lambda_tie --> log half-widths of their
+printed digits. No (alpha_k, beta_r, E_h) reproduces the table within 30 <!-- claim: r2_lambda_all --> half-widths.
+That larger number is not the tie: the k column alone, fitted by alpha_k exp(E_h/RT) without X_r, needs
+30.30 <!-- claim: r2_lambda_k_only --> (k at 650, 550 and 450 C does not lie on one Arrhenius line). The yardstick is the
+rounding of the printed digits; the note prints no fit uncertainty. Over the ten measured cycles eq 6 tracks those fits
+to 12 % <!-- claim: r3_gapwin_max --> at worst (450 C) and 6 % <!-- claim: r3_gapwin_T650 --> at 650 C. At 650 and 725 C
+the gap sits in the asymptote X_r, which eq 6 puts 35 % <!-- claim: r3_gapinf_T650 --> lower than the 650 C fit and
+which the window dilutes, because the decaying term exceeds the residual there (the smallest N* is
+22.03 <!-- claim: r3_nstar_min -->). At 550 and 450 C the asymptote gap is 0.61 <!-- claim: r3_ratio_T550 --> and
+1.10 <!-- claim: r3_ratio_T450 --> times the window gap: there the two sets differ in k. Eq 6 is a correlation for N up to 10 in 450-725 C; the
 note does not pin the long-cycle capacity.
 
 **Source.** Read in full: Y. A. Criado, B. Arias, J. C. Abanades, Ind. Eng. Chem. Res. 57(37), 12595-12599 (2018),
