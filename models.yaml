@@ -3476,7 +3476,8 @@ models:
       is 0.0924 <!-- claim: R3_peak_dXmax_n1 --> (n = 1) and 0.0828 <!-- claim: R3_peak_dXmax_n3 --> (n = 3), at
       sigma-hat_N = 2.968 <!-- claim: R3_peak_sigma_n1 --> and 2.453 <!-- claim: R3_peak_sigma_n3 -->, not at 1.
     section: B
-    status: planned
+    status: published
+    page: pages/B3.4-sohn-additive-reaction-times/
     tier: T1
     priority: P1
     structures: [S3, S1]

@@ -5,7 +5,7 @@ Sohn (1978) proposes that the time a pellet needs to reach a conversion is the s
 - **Structures:** `S3` (steady pellet BVP at every time), `S1` (the law's differential form in time)
 - **Reference:** H. Y. Sohn, Metall. Trans. B 9B, 89-96 (1978), doi:10.1007/bf02822675, read in full from the page images.
 - **Data:** Figs. 1 and 2 digitised for an overlay and one count (computed curves, not experiment); independent check values with a provenance sidecar
-- **Status:** planned in `models.yaml`
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
