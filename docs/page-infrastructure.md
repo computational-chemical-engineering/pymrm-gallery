@@ -39,9 +39,21 @@ job-level `permissions: contents: write`:
    `execute: enabled`) and `_freeze/` is not committed, so rendering the tag tree is
    safe. The stale comment in `publish.yml` about a committed `_freeze/` is corrected.
 5. The "Open in Colab" badge and download link are generated from the page path and the
-   tag through a Quarto filter (`_extensions/` or a `_metadata.yml` the job writes),
-   never through Quarto syntax in a notebook. They exist only once the tag is pushed,
-   because `build` needs `release`. Not built yet (a TODO in `publish.yml`).
+   tag, never through Quarto syntax in a notebook. As built (2026-12-09):
+   `scripts/prepare_site.py --gallery-ref <tag>` writes `colab-url`,
+   `notebook-download`, `resources` and `other-links` into each page's
+   `_metadata.yml`, and copies `index.ipynb` to `<page-dir>.ipynb` beside it (a page
+   resource, so the site serves it). Colab opens
+   `github/<repo>/blob/<tag>/pages/<page>/index.ipynb`, the tag's notebook, whose
+   bootstrap already names the tag. Each page shows both as badges under the title
+   (`templates/quarto/title-metadata.html`; the download badge is inline SVG because
+   Quarto takes the first `data:` image as the page's preview) and as margin links
+   under "Other Links"; `templates/quarto/notebook-download.html` gives the margin
+   link the `download` attribute. The `build` job fails when a rendered page lacks
+   the Colab link at the tag or its download file. Every directory under `pages/`
+   gets both; a new page needs nothing. They exist only once the tag is pushed,
+   because `build` needs `release`; a local render without `--gallery-ref` links
+   Colab to `main`.
 
 An organisation tag ruleset could refuse the bot's push; check before the first deploy.
 

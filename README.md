@@ -63,7 +63,7 @@ For each catalogued model, one page that shows:
    discretisation, a limit the original could not reach.
 
 Every page is a downloadable Jupyter notebook that runs unmodified in Google
-Colab.
+Colab: each page has an "Open in Colab" and a "Download notebook" badge.
 
 ## Who it is for
 

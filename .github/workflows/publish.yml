@@ -14,9 +14,6 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-# TODO (refresh plan, step 1): the "Open in Colab" badge and download link
-# filter (docs/page-infrastructure.md, section 1.5) is not built yet.
-
 jobs:
   # Tags the release (docs/page-infrastructure.md, section 1). The release commit
   # rewrites GALLERY_REF = "main" to the tag in every migrated page and lives only
@@ -103,16 +100,27 @@ jobs:
       # no `execute: enabled`, so .ipynb pages are not executed, and _freeze/ is
       # not committed (.gitignore). Executing the pages is execute.yml's job.
       # prepare_site.py removes the paired index.py scripts, which make Quarto
-      # skip a page silently, and writes each page's modified date and catalog
-      # ID. The count check fails the build when a page is missing from the site.
+      # skip a page silently, and writes each page's modified date, catalog ID
+      # and its "Open in Colab" (at the tag) and "Download notebook" links. The
+      # checks fail the build when a page is missing from the site or lacks
+      # either link.
       - name: Render site
+        env:
+          TAG: ${{ needs.release.outputs.tag }}
         run: |
-          python scripts/prepare_site.py --copy
+          python scripts/prepare_site.py --copy --gallery-ref "$TAG"
           quarto render
           want=$(ls pages/*/index.ipynb | wc -l)
           got=$(ls _site/pages/*/index.html | wc -l)
           echo "rendered $got of $want pages"
           test "$got" -eq "$want"
+          bad=0
+          for nb in pages/*/index.ipynb; do
+            p=$(basename "$(dirname "$nb")"); h="_site/pages/$p/index.html"
+            grep -qF "colab.research.google.com/github/computational-chemical-engineering/pymrm-gallery/blob/$TAG/pages/$p/index.ipynb" "$h" \
+              && test -s "_site/pages/$p/$p.ipynb" || { echo "no notebook links: $p"; bad=1; }
+          done
+          test "$bad" -eq 0
 
       - uses: actions/upload-pages-artifact@v3
         with: {path: _site}

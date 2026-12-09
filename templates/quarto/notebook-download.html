@@ -1,0 +1,8 @@
+<script>
+// The "Download notebook" margin link (other-links, scripts/prepare_site.py)
+// cannot carry a download attribute through Quarto's metadata: add it here so
+// the browser saves the .ipynb instead of showing its JSON.
+document.querySelectorAll('a[href$=".ipynb"]').forEach(function (a) {
+  if (!/^https?:/.test(a.getAttribute('href'))) a.setAttribute('download', '');
+});
+</script>
