@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Competing char, tar and gas paths in wood pyrolysis (Shafizadeh-Chin and Bradbury schemes, Di Blasi's review)"
-# description: "Di Blasi's review judges the one-component kinetic sets of its Table 1 by their isothermal char yields: only two predict the low char of fast pyrolysis. A heat-up to the fast-pyrolysis temperature, marched with pymrm, can only add char when the char path has the lowest activation energy; the page finds the heating rate each of the two sets needs, what the printed precision allows, and what the Table 2 activation step changes."
+# description: "Di Blasi's review judges the one-component kinetic sets of its Table 1 by their predicted char yields against temperature (read here as isothermal selectivities): only two appear suitable, in principle, for fast pyrolysis. A heat-up to the fast-pyrolysis temperature that stays at or below it, marched with pymrm, cannot take the char below the isothermal value at that temperature when the char path has the lowest activation energy; the page finds the heating rate each of the two sets needs, what the printed precision allows, and what the Table 2 activation step changes."
 # categories: [sec:B, struct:S1, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-09
 # ---
@@ -27,10 +27,10 @@
 # **Catalog ID:** `B3.9` · **Structures:** `S1` (batch initial-value problem in time, one uniform temperature) · **Tier:** T1
 #
 # In the one-component scheme Di Blasi's review attributes to Shafizadeh and Chin (Fig. 1, p. 51), dry wood decomposes along three parallel first-order paths to char, tar
-# (liquids) and gas. Table 1 (p. 52) prints the kinetic constants of five such three-path sets; Di Blasi compares their char yields "under kinetic conditions" (Fig. 3) and concludes on p. 54 that only the sets of
-# Refs. [97] and [99] suit fast pyrolysis, "where typical char yields are below 15%". Fast pyrolysis means a high heating rate and a "primary conversion temperature of about 770 K" (pp. 48-49), and, as the review notes on p. 53,
+# (liquids) and gas. Table 1 (p. 52) prints the kinetic constants of five such three-path sets; Di Blasi compares char yields "under kinetic conditions" (Fig. 3: four of these sets and the global-only [64] and [98]; [95] is discussed in the text only) and concludes on p. 54 that only the sets of
+# Refs. [97] and [99] appear suitable, in principle, for fast pyrolysis, "where typical char yields are below 15%". Fast pyrolysis means a high heating rate and a "primary conversion temperature of about 770 K" (pp. 48-49), and, as the review notes on p. 53,
 # high temperatures cannot be reached "without going through the low-temperature region". This page asks **what a heat-up does to that verdict, and what the printed precision of Table 1 can support**. It also
-# runs the active-intermediate chain of Table 2 (the scheme Fig. 11 attributes to Bradbury et al.) under the same heat-up. No experimental data are used; the review's constants are the inputs and its printed statements are what the page tests.
+# runs the active-intermediate chain of Table 2 (the scheme of Bradbury et al. [91], to which Fig. 11 adds a tar-cracking step the page leaves out) under the same heat-up. No experimental data are used; the review's constants are the inputs and its printed statements are what the page tests.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -95,9 +95,9 @@ def say(text, **v):
 # ## Background
 #
 # Pyrolysis turns wood into char, condensable tar (bio-oil) and permanent gas. In a one-component scheme the products form along parallel first-order paths from the
-# solid, each with its own Arrhenius constant, so the split between them depends on temperature only through the ratios of the rate constants: a path with a lower activation energy wins at low
-# temperature. Char formation has the lowest activation energy in most of the Table 1 sets, which is why low temperatures make char and high temperatures make tar. Di Blasi's review (2008) collects
-# these sets in Table 1 and judges them by their isothermal char yields over about 550 to 725 K (Fig. 3, "kinetic control and one-component mechanisms"); the verdict is that "only the kinetic constants of
+# solid, each with its own Arrhenius constant, so the split between them depends on temperature only through the ratios of the rate constants: a path with a lower activation energy gains share at low
+# temperature. Char formation has the lowest activation energy in four of the five three-path sets of Table 1 (not [92]), which is why low temperatures favour char and, over 550 to 725 K, higher temperatures favour tar. Di Blasi's review (2008) collects
+# these sets in Table 1 and judges them (Fig. 3 plots four of the five) by their predicted char yields against temperature under kinetic conditions, set against measured yields (Fig. 3, "kinetic control and one-component mechanisms"; the page reads the predictions as isothermal selectivities over about 550 to 725 K and reads no symbol); the verdict is that "only the kinetic constants of
 # Refs. [97,99] predict a strong influence of temperature" and that the other sets are "not applicable for fast pyrolysis, where typical char yields are below 15%" (p. 54; p. 64 repeats the verdict, not the threshold).
 #
 # A real sample is heated: it converts partly on the way up, at temperatures where char is favoured. The page computes what that does to the char yield of each set when a linear heat-up ends at the
@@ -119,10 +119,10 @@ def say(text, **v):
 # $$Y_i(\infty) = \int_{T_0}^{T_F} \frac{k_i}{\beta}\, e^{-I(T)/\beta}\, dT + s_i(T_F)\, e^{-I(T_F)/\beta}.$$
 #
 # **Conversion-weighted average** (exact, M4): $dY_C = s_C(T(t))\,dX$ with conversion $X = 1 - Y$, so the char yield is the average of $s_C$ over the temperatures at which conversion happens. With $E_C$ smallest and $T \le T_F$,
-# $Y_C \ge s_C(T_F)$ for any heat-up ending at $T_F$; on a linear ramp the conversion moves to higher $T$ as $\beta$ grows, so $Y_C(\beta)$ falls strictly toward $s_C(T_F)$ and crosses a threshold at most once ($\beta^{\ast}$).
+# $Y_C \ge s_C(T_F)$ for any heat-up that stays at or below $T_F$ and ends there; on a linear ramp the conversion moves to higher $T$ as $\beta$ grows, so $Y_C(\beta)$ falls strictly toward $s_C(T_F)$ and crosses a threshold at most once ($\beta^{\ast}$).
 # For [92], $Y_C \ge (1 - X_{450})\min(s_C(450\,\mathrm{K}), s_C(T_F))$, with $X_{450}$ the conversion reached at 450 K (unimodal $s_C$). This weighted-average bound is a standard property of parallel first-order reactions; the page does not claim it is new.
 #
-# **Table 2 chain** (p. 58; Fig. 11, p. 62, attributes the scheme to Bradbury et al. [91]; Table 2 itself is Miller and Bellan's [118], with Bradbury's cellulose constants, p. 57). For each component $C$: $C \xrightarrow{k_1} A$, $A \xrightarrow{k_2}$ tar, $A \xrightarrow{k_3} \nu_C$ char $+ (1-\nu_C)$ gas:
+# **Table 2 chain** (p. 58; p. 57 builds it on Bradbury et al. [91], and Fig. 11, p. 62, shows their scheme with an added tar-cracking step K4 that the page leaves out; Table 2 itself is Miller and Bellan's [118], with Bradbury's cellulose constants, p. 57). For each component $C$: $C \xrightarrow{k_1} A$, $A \xrightarrow{k_2}$ tar, $A \xrightarrow{k_3} \nu_C$ char $+ (1-\nu_C)$ gas:
 #
 # $$\frac{dC}{dt} = -k_1 C, \quad \frac{dA}{dt} = k_1 C - (k_2 + k_3) A, \quad \frac{d\,\mathrm{char}}{dt} = \nu_C k_3 A, \quad \frac{d\,\mathrm{tar}}{dt} = k_2 A, \quad \frac{d\,\mathrm{gas}}{dt} = (1-\nu_C) k_3 A .$$
 #
@@ -138,7 +138,7 @@ def say(text, **v):
 # | $k_1, k_2, k_3, \nu_C$ | `P["chain"][c]` | Table 2 constants of component `c` |
 #
 # **Ambiguities and misprints the page relies on** (each checked on the page images):
-# - **[14]'s fourth constant $k_W$** (printed in the mechanism $k = k_C + k_T + k_G + k_W$) is a moisture-evaporation rate: p. 68 cites [14] for the activation energy of moisture evaporation. The page uses three dry-wood paths and shows the four-path reading as an alternative in R1.
+# - **[14]'s fourth constant $k_W$** (printed in the mechanism $k = k_C + k_T + k_G + k_W$) is read here as a moisture-evaporation rate: p. 68 cites [14] for the activation energy of moisture evaporation. The page uses three dry-wood paths and shows the four-path reading as an alternative in R1.
 # - **[97]**: the printed global $k$ and the sum of the printed path constants disagree at the low end of the TGA range (R1). Di Blasi's Figs. 3-4 were not digitised; the page's model uses $\sum k$ (the mechanism printed in the same row) and reports the reading normalised by the printed global $k$ as an alternative that the p. 54 wording is consistent with.
 # - **[92]** prints both individual paths and a lumped pair; the page uses the individual paths (three products, Fig. 1). **[99]** prints two global fits, (a) and (b); the page uses the three paths and compares their sum with fit (b) in R1.
 # - Table 1's caption says "(same data as in Fig. 1)"; the data are plotted in Fig. 2 (p. 51: "Table 1 and Fig. 2 present a summary"). Fig. 1's caption says "(activation energies are expressed as cal/mol)" but the figure prints no activation energy. Table 1 prints "Ward and Brashlaw [64]"; the reference list has Braslaw. None of these changes a number on this page.
@@ -599,8 +599,8 @@ say("The six sign statements hold for <<a:d>> of <<n:d>> with $\\sum k$ and for 
     "[92]'s char has its maximum at <<tp:.2f>> K (<<sp:.2f>> %), the root of $E_C = \\bar E(T)$. [95] gives <<s95:.1f>> % char at <<ta:g>> K, \"very high yields of char\", far below its printed range of <<r0:g>>-<<r1:g>> K.",
     n=len(SIGN_STATEMENTS), ta=P0["T_state"][0], tb=P0["T_state"][1], r0=P0["sets"]["95"]["range"][0], r1=P0["sets"]["95"]["range"][1], a=R2["r2_signs_sum"], b=R2["r2_signs_global"], ma=R2["_m_signs_sum"], mb=R2["_m_signs_global"], ds=R2["r2_dsL_97_points"], dg=-R2["r2_dsL_97g_points"],
     s5=R2["r2_sum_97g_550K"], s7=R2["r2_sum_97g_725K"], tp=R2["r2_Tpk_92_K"], sp=100 * R2["r2_sC_92_Tpk"], s95=100 * R2["r2_sC_95_550K"])
-say("Char drop from <<ta:g>> to <<tb:g>> K among the four Fig. 3 sets: " + ", ".join(f"[{s}] <<d{s}:.2f>>" for s in R2["_drop_order"]) + " points; the two largest are [97] and [99] by a margin of <<m:.2f>> points, "
-    "the ranking behind \"only the kinetic constants of Refs. [97,99] predict a strong influence of temperature\". [95] (absent from Fig. 3 and fitted at <<r0:g>>-<<r1:g>> K) drops <<d95:.2f>> points, outside this ranking.",
+say("Char drop from <<ta:g>> to <<tb:g>> K among the four Fig. 3 sets with path constants: " + ", ".join(f"[{s}] <<d{s}:.2f>>" for s in R2["_drop_order"]) + " points; the two largest are [97] and [99] by a margin of <<m:.2f>> points, "
+    "the ranking consistent with \"only the kinetic constants of Refs. [97,99] predict a strong influence of temperature\". [95] (absent from Fig. 3 and fitted at <<r0:g>>-<<r1:g>> K) drops <<d95:.2f>> points, outside this ranking.",
     ta=P0["T_state"][0], tb=P0["T_state"][1], r0=P0["sets"]["95"]["range"][0], r1=P0["sets"]["95"]["range"][1], m=R2["_m_drop"], d95=R2["r2_drop_95_points"], **{f"d{s}": R2[f"r2_drop_{s}_points"] for s in ("14", "92", "97", "99")})
 fig, ax = plt.subplots(figsize=(6.2, 4.0))
 T_ = np.linspace(450.0, 1100.0, 400)
@@ -673,7 +673,7 @@ print(f"{'component':<10} " + " ".join(f"{'b=' + fmt(b) + ': finite, k1->inf, di
 for c in cf.COMPONENTS:
     print(f"{c:<10} " + " ".join(f"{CHN[f'r4_char_{c}_b{fmt(b)}']:12.6f} {CHN[f'r4_char_k1inf_{c}_b{fmt(b)}']:12.6f} {CHN[f'r4_k1effect_{c}_b{fmt(b)}_points']:12.3f}  " for b in R4_BETAS))
 say("$k_1 = k_2 + k_3$ at <<tc:.2f>> K for cellulose and <<th:.2f>> K for hemicellulose; for lignin $\\ln(k_1/(k_2 + k_3))$ runs from <<l0:.3f>> to <<l1:.3f>> on [<<a:g>>, <<b:g>>] K, with <<nr:d>> roots. "
-    "So \"not rate-limiting\" holds for cellulose and hemicellulose above those temperatures only, and for lignin on the whole window.",
+    "So k1 exceeds k2 + k3, the page's reading of \"not rate-limiting\" (p. 66, said of the cellulose mechanism), above those temperatures only for cellulose and hemicellulose, and on the whole window for lignin.",
     tc=R4["r4_Tx_cel_K"], th=R4["r4_Tx_hem_K"], l0=R4["_lig_ln_ends"][0], l1=R4["_lig_ln_ends"][1], a=P0["T_cross"][0], b=P0["T_cross"][1], nr=R4["r4_lig_roots"])
 fig, ax = plt.subplots(figsize=(6.2, 4.0))
 bb = R4_BETAS
@@ -687,9 +687,9 @@ ax.set_title("dotted: isothermal char at $T_F$", fontsize=8); ax.legend(fontsize
 # %% [markdown]
 # ## Validation
 #
-# **V1 (second routes and identities).** The CN Richardson values against every R3 and R4 check row (quadrature with the E1 ramp integral, Radau for the finite-$k_1$ chain), window 1e-8 absolute; at constant temperature CN keeps every path ratio at any $N$,
+# **V1 (second routes and identities).** The CN Richardson values against the check rows of the named $Y_C$, the Table 2 heat-up chars and $\beta^{\ast}$ (quadrature with the E1 ramp integral, Radau for the finite-$k_1$ chain), window 1e-8 absolute; at constant temperature CN keeps every path ratio at any $N$,
 # so $Y_C/(1 - Y) = s_C$ and char/(char + tar + gas) $= \nu_C k_3/(k_2 + k_3)$ hold to round-off (an identity of the scheme; the gas-stoichiometry row moves it). **V2 (time step).** Ladders $N = 64 \cdot 2^j$, $j = 0, \dots, 5$, for [99] at 10 K/s (the test condition), [99] at 1 K/s, [97] at 100 K/s and cellulose at 1 and 100 K/s;
-# orders from `observed_orders` with the window [1.9, 2.1] fixed before the run; Richardson within 1e-9 of the check value and within three Richardson estimates; level 0 reproduces the check rows of the numpy Crank-Nicolson march within 1e-11;
+# orders from `observed_orders` with the window [1.9, 2.1] fixed before the run; Richardson within 1e-9 of the check value and within three Richardson estimates; level 0 reproduces the check rows of the numpy Crank-Nicolson march within 1e-11 (where such a row exists, as the level-0 column of the printed table shows);
 # the round-off companion $\max|\sum y - 1|$ over every step at most 1e-12 and at least 100 times below the finest difference. $\beta^{\ast}$ at $N$ = 512, 1024, 2048: order in [1.9, 2.1], Richardson within 1e-8 (relative) of the check value.
 # **V3 (units).** Every rate constant in kJ/mol with $R$ and in cal/mol with $R$/4.184 (structural).
 
@@ -880,7 +880,7 @@ print(f"break table run time (here {T_BREAK:.0f} s)")
 # ## What the numbers say
 
 # %%
-say("**For a set whose char path has the lowest activation energy, any heat-up that ends at $T_F$ can only add char to the isothermal value $s_C(T_F)$. Integrated over a linear heat-up from <<t0:g>> K to <<tf:g>> K and a hold, "
+say("**For a set whose char path has the lowest activation energy, any heat-up that stays at or below $T_F$ and ends there can only add char to the isothermal value $s_C(T_F)$. Integrated over a linear heat-up from <<t0:g>> K to <<tf:g>> K and a hold, "
     "Di Blasi's split survives with a condition the review gives in words only (\"high heating and heat transfer rates\", p. 48) and without a number: [99] and [97] give char below the threshold only above $\\beta^{\\ast}$ = <<b99:.3f>> and <<b97:.3f>> K/s (corner ranges <<l99:.2f>>-<<h99:.2f>> and <<l97:.1f>>-<<h97:.1f>> K/s), "
     "while [14] and [95] stay above it at every heating rate (floors <<f14:.2f>> and <<f95:.2f>> % at $T_F$) and [92] at every heating rate of the grid (at least <<b92:.1f>> %); [92]'s isothermal char stays above it at any temperature above <<tl:g>> K (infimum <<inf:.2f>> %).** "
     "In Table 2's chain the activation step leaves the isothermal char unchanged and lowers the heat-up char at <<nn:d>> of <<npair:d>> points; p. 58's ordering holds on the window and at the <<nbt:d>> heating rates. "
@@ -914,7 +914,7 @@ print(f"run times: check rows (here {T_CHECK:.0f} s), R1 to R3 closed forms and 
 #
 # ## References
 #
-# Di Blasi, C. (2008). *Modeling chemical and physical processes of wood and biomass pyrolysis.* Progress in Energy and Combustion Science **34**, 47-90, doi 10.1016/j.pecs.2006.12.001. Read from the page images for Fig. 1, Tables 1 and 2, Fig. 11 and the text of pp. 48-49, 51-54, 57-58, 61-62, 64, 66 and 68.
+# Di Blasi, C. (2008). *Modeling chemical and physical processes of wood and biomass pyrolysis.* Progress in Energy and Combustion Science **34**, 47-90, doi 10.1016/j.pecs.2006.12.001. Read from the page images for Fig. 1, Tables 1 and 2, Fig. 11 and the text of pp. 48-49, 51-54, 57-58, 61-62, 64, 66 and 68; also p. 63 (Fig. 13), the reference list, and a search of pp. 47-90 for Broido.
 #
 # Not consulted (cited through the review only): Shafizadeh and Chin [88]; Bradbury, Sakai and Shafizadeh [91]; Thurner and Mann [92]; Chan et al. [14]; Font et al. [95]; Wagenaar et al. [97]; Di Blasi and Branca [99]; Miller and Bellan [118]; and the sets with a global constant only, [64], [93], [94], [96], [98].
 

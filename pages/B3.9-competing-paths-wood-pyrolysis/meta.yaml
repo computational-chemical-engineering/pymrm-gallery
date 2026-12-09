@@ -22,7 +22,7 @@ reference:
   doi: "10.1016/j.pecs.2006.12.001"
   note: >
     The catalogue lists the case as Broido-Shafizadeh; the review names neither Broido nor that pairing. It attributes the
-    parallel char/tar/gas scheme to Shafizadeh and Chin [88] (Fig. 1) and the active-intermediate scheme to Bradbury et al. [91] (Fig. 11).
+    parallel char/tar/gas scheme to Shafizadeh and Chin [88] (Fig. 1) and the active-intermediate scheme to Bradbury et al. [91] (Fig. 11, extended there by a tar-cracking step the page leaves out).
 
 reference_read_from:
   authors: ["Di Blasi, C."]
@@ -32,7 +32,7 @@ reference_read_from:
   doi: "10.1016/j.pecs.2006.12.001"
   note: >
     Read from the page images (journal page = PDF page + 46): Fig. 1 (p. 51), Table 1 (p. 52), Table 2 (p. 58), Fig. 11 (p. 62) and the text of
-    pp. 48-49, 51-54, 57-58, 61-62, 64, 66 and 68. The text layer drops the superscript exponents of Tables 1 and 2, so every constant was read
+    pp. 48-49, 51-54, 57-58, 61-62, 64, 66 and 68; also p. 63 (Fig. 13), the reference list, and a search of pp. 47-90 for Broido. The text layer drops the superscript exponents of Tables 1 and 2, so every constant was read
     from the images. Figs. 2-4 are cited, not digitised. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
@@ -55,7 +55,7 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - Any heat-up ending at the final temperature can only add char to the isothermal value there when the char path has the lowest activation energy. For a linear heat-up from 300 K <!-- claim: chosen_T0_K --> to 770 K <!-- claim: chosen_TF_K --> and a hold, [99] and [97] give char below the threshold only above beta* = 1.661 <!-- claim: r3_bstar_99 --> and 6.159 <!-- claim: r3_bstar_97 --> K/s; [14] and [95] stay above it at every heating rate (floors 22.42 % <!-- claim: r3_floor_14 --> and 37.63 % <!-- claim: r3_floor_95 -->), [92] at every heating rate of the grid (at least 22.8 % <!-- claim: r3_92_bound -->)"
+  - "PRIMARY - Any heat-up that stays at or below the final temperature and ends there can only add char to the isothermal value there when the char path has the lowest activation energy. For a linear heat-up from 300 K <!-- claim: chosen_T0_K --> to 770 K <!-- claim: chosen_TF_K --> and a hold, [99] and [97] give char below the threshold only above beta* = 1.661 <!-- claim: r3_bstar_99 --> and 6.159 <!-- claim: r3_bstar_97 --> K/s; [14] and [95] stay above it at every heating rate (floors 22.42 % <!-- claim: r3_floor_14 --> and 37.63 % <!-- claim: r3_floor_95 -->), [92] at every heating rate of the grid (at least 22.8 % <!-- claim: r3_92_bound -->)"
   - "The CN march (Richardson on two levels) reproduces the independent quadrature and Radau check values; step ladders give second order. The isothermal char of the Table 2 chain does not depend on k1, and the activation step lowers the heat-up char at all 9 <!-- claim: r4_k1effect_negative --> (component, heating rate) pairs"
 
 adds: >
