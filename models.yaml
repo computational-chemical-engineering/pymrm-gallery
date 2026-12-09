@@ -3465,6 +3465,45 @@ models:
         reconciled rather than retyped.
     related: [B3.1, B3.2, B3.4, B1.1]
 
+  - id: B3.5
+    slug: cao-carbonation-deactivation
+    title: "CaO carbonation deactivation"
+    description: >
+      Capacity decay of a CaO sorbent over carbonation/calcination cycles. Criado, Arias and Abanades (2018)
+      refit the Grasa-Abanades decay curve at five carbonation temperatures and propose a
+      three-constant temperature law (eq 6) for the same temperatures. The page tests what the printed constants decide: eq 6 fixes
+      k X_r = alpha_k beta_r = 0.0265 <!-- claim: r1_ak_br --> at every temperature, the note's own table does not
+      (one common product needs 9.8 <!-- claim: r2_lambda_tie --> log half-widths; no constants reproduce the
+      table within 30 <!-- claim: r2_lambda_all -->, a number set by the k column alone), and over N = 1 to 10, the cycles
+      the note measured, eq 6 still tracks the table to 12 % <!-- claim: r3_gapwin_max -->; the asymptote X_r differs by
+      35 % <!-- claim: r3_gapinf_T650 --> at 650 C.
+    section: B
+    status: published
+    page: pages/B3.5-cao-carbonation-deactivation/
+    tier: T1
+    priority: P1
+    structures: [S1]
+    phases: [gas-solid]
+    predicts:
+      - CO2 carrying capacity per cycle against cycle number and carbonation temperature (eq 6, 450-725 C)
+      - whether a three-constant temperature law carries a table of per-temperature fits
+    pymrm_api: [newton, observed_orders]
+    reference:
+      authors: ["Grasa, G. S.", "Abanades, J. C."]
+      year: 2006
+      container: "Industrial & Engineering Chemistry Research 45, 8846 (2006)"
+      doi: null
+      note: >
+        The origin of eq 1, cited and not read: not on disk. Title, volume and first page from reference 15 of
+        Criado et al. (2018).
+    reference_read_from:
+      authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
+      year: 2018
+      container: "Industrial & Engineering Chemistry Research 57(37) 12595-12599"
+      doi: "10.1021/acs.iecr.8b02111"
+    data: {tier: 2, method: table, status: complete}
+    related: [B3.1, B3.2, B3.3, B3.10, I1.8]
+
   - id: C1.1
     slug: lhhw-hougen-watson
     title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the 1947 codimer estimation, re-run"
