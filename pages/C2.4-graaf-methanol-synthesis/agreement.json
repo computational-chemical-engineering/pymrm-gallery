@@ -192,7 +192,7 @@
       "value": 0.9721572820264289,
       "max": 1.0,
       "basis": "theory",
-      "note": "a perfectly mixed reactor with route B only cannot pass the shift equilibrium"
+      "note": "a perfectly mixed reactor fed without water, with route B only, cannot pass the shift equilibrium"
     },
     "c4_order_min": {
       "kind": "bound",
@@ -423,6 +423,12 @@
     "c5_eW_max": [
       "0.077"
     ],
+    "c5_eM_min": [
+      "-0.017"
+    ],
+    "c5_eM_max": [
+      "0.424"
+    ],
     "c1_Kp2_halfunits": [
       "0.64"
     ],
@@ -611,15 +617,18 @@
       "round-off companion on reading E2"
     ],
     "c4_order_min": [
-      "small-flow ladder refined by 3, orders taken for 2"
+      "small-flow ladder refined by 3, orders taken for 2 (tests the post-processing)",
+      "small-flow ladder starting at phi = 1e-4 (physical: the ladder is not yet asymptotic)"
     ],
     "c4_order_max": [
-      "small-flow ladder refined by 3, orders taken for 2"
+      "small-flow ladder refined by 3, orders taken for 2 (tests the post-processing)",
+      "small-flow ladder starting at phi = 1e-4 (physical: the ladder is not yet asymptotic)"
     ],
     "c4_limit_gap": [
       "E2 in the reactor, E1 in the equilibrium reference",
-      "shift without reverse term (Kp2 = 1e30) in the reactor",
-      "small-flow ladder refined by 3, orders taken for 2"
+      "Kp2 = 1e30 (with Kp1 = Kp3/Kp2 also driven to zero) in the reactor",
+      "small-flow ladder refined by 3, orders taken for 2 (tests the post-processing)",
+      "small-flow ladder starting at phi = 1e-4 (physical: the ladder is not yet asymptotic)"
     ],
     "c7_S_row1": [
       "S = y_H2O/(y_CH3OH + y_H2O)"
@@ -660,7 +669,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 28,
+    "recorded": 28
   }
 }

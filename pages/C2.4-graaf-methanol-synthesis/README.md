@@ -21,13 +21,15 @@ methanol routes.**
 
 - Water rises above the shift equilibrium at all three pressures of feed 7: the maximum of Q2/Kp2 is
   1.237 <!-- claim: c3_peak_p15 -->, 1.717 <!-- claim: c3_peak_p30 --> and 2.204 <!-- claim: c3_peak_p50 -->, and
-  with the CO2 route removed its largest value over the window is 0.972 <!-- claim: c3_noC_sup_max -->.
+  with the CO2 route removed its largest value over the window is 0.972 <!-- claim: c3_noC_sup_max -->; each maximum stays more than ten per cent above 1 after the five per cent
+  allowance on Q2 and the lower standard-state reading.
 - At the Table 6 points (matched Q2 on the high-flow branch, three pressures, two standard-state readings, a five per
-  cent allowance on Q2) the model gives the measured water within -0.044 <!-- claim: c5_eW_min --> to
-  0.077 <!-- claim: c5_eW_max --> (relative) but puts 50.3 <!-- claim: c5_s_true_min --> to
+  cent allowance on Q2) Q2 is matched, so the model's water is matched within -0.044 <!-- claim: c5_eW_min --> to
+  0.077 <!-- claim: c5_eW_max --> (relative); the free quantity, methanol, deviates by
+  -0.017 <!-- claim: c5_eM_min --> to 0.424 <!-- claim: c5_eM_max -->, and the model puts 50.3 <!-- claim: c5_s_true_min --> to
   51.9 <!-- claim: c5_s_true_max --> per cent of the methanol on the CO2 route, below the share Table 6 prints. The
-  one-sample z statistic against Table 7's scatter lies between -0.92 <!-- claim: c5_z_lo --> and
-  -0.55 <!-- claim: c5_z_hi -->: consistent within the model's own scatter. Three rows decide no bias.
+  water-to-methanol ratio from which Table 6 infers its split gives a one-sample z statistic against Table 7's scatter
+  between -0.92 <!-- claim: c5_z_lo --> and -0.55 <!-- claim: c5_z_hi -->: consistent by the page's rule. Three rows decide no bias.
 - The quoted equilibrium correlation reproduces Table 6's printed Kp2 within 0.64 <!-- claim: c1_Kp2_halfunits -->
   half-units of its last digit. Table 9's gas entropy of CO2 lies 9.1 <!-- claim: c6_Sgas_CO2_gap_shomate --> J/(mol K)
   from two independent routes (misprint M5); five misprints are listed on the page.
@@ -38,7 +40,7 @@ Nothing printed allows a run-by-run comparison or a refit.
 
 There is no discretised model. The reactor and equilibrium solves are checked by residual_check and by second routes
 (closed-form shift, derivative root of the maximum, one Newton solve per matched point); a round-off companion at a
-tighter tolerance and 245 independent check values bound them. pymrm contributes newton, NumJac and find_roots;
+tighter tolerance and every value of check_values.csv bound them. pymrm contributes newton, NumJac and find_roots;
 scipy.optimize would do the same.
 
 ## Files

@@ -168,11 +168,16 @@ def say(text, **v):
 #   `C2.5`), or divided by $1.013^2$ (E2, the paper's standard pressure). $K_{p2}$ is the same in both. Both enter
 #   every band.
 # - **CHOSEN** activity 1 (Fig. 3's lines carry an activity correction whose value is not printed). By S2 below it
-#   moves only the $\phi_v/W$ axis, so no claim depends on it.
-# - **CHOSEN** $\phi_v$ is the total outlet flow at 25 C and 1.013 bar (eq 39 as a balance needs it); by S2 no claim
-#   depends on this reading either.
+#   moves only the $\phi_v/W$ axis, so no height and no Table 6 result depends on it; the positions of maxima and
+#   crossings do.
+# - **CHOSEN** $\phi_v$ is the total outlet flow at 25 C and 1.013 bar (eq 39 as a balance needs it); by S2 no height
+#   and no Table 6 result depends on this reading either; the positions of maxima and crossings do.
 # - **CHOSEN** test conditions TC and IC (below) and the Table 6 rule: pressures 15, 30, 50 bar (Table 6 prints
 #   none), the high-flow branch (Fig. 3's arrows lie right of each maximum), and $\sigma_S$ from Table 7.
+#   Reasons: the C3 rule is that 0.95 times the smaller E1/E2 maximum must reach 1.10, outside the paper's
+#   "within 10%" band (p. 3191, quote on the ledger) after the Q2 allowance; the C5 rule is $|z| < 2$ with
+#   $\sigma_S$ built from Table 7's mean deviations combined as independent errors; PHI_WINDOW is the Fig. 3 window,
+#   and the largest value of the no-CO2-route case over it depends on the window's low end.
 # - Validity: the paper fitted 210 to 245 C and 15 to 50 bar; nothing on this page goes outside it.
 
 # %%
@@ -181,7 +186,7 @@ TC = (499.3, 50.0, np.array([0.08, 0.10, 0.79, 0.02, 0.01]))     # T (K), p (bar
 IC = (518.15, 50.0, np.array([0.10, 0.04, 0.82, 0.03, 0.01]))
 Q_FACTORS = (0.95, 1.0, 1.05)        # CHOSEN allowance for the SRK step not reproduced
 STDS = ("bar", "atm")                # readings E1, E2
-OVERSHOOT_BOUND, OVERSHOOT_SAFETY = 1.10, 0.95   # C3 rule, fixed before the run
+OVERSHOOT_BOUND, OVERSHOOT_SAFETY = 1.10, 0.95   # C3 rule, fixed in the plan before the run
 Z_BOUND = 2.0                        # C5 rule: CONSISTENT if |z| < 2 at both band ends
 S_GAS_TOL = 2.0                      # C6: J/(mol K), larger than every standard-state convention
 PHI_WINDOW = (1e-5, 6e-3)            # m3/(s kg), the Fig. 3 window
@@ -203,7 +208,7 @@ print(f"constants: {len(K0.par)}; TC {TC[0]} K, {TC[1]} bar; IC {IC[0]} K, {IC[1
 # one of two routes to the gas entropy of Table 9. C2.5 uses those rows for heat capacities and flags only its H2O row
 # (extrapolated below 500 K), which this page does not use; 500 K lies inside the CO and CO2 ranges.
 #
-# `check_values.csv` holds 245 check values computed from the paper's equations by a separate script (plain Python and
+# `check_values.csv` holds every value of `check_values.csv`, computed from the paper's equations by a separate script (plain Python and
 # scipy, no pymrm, no page code). The page's functions reproduce every row before the first claim.
 
 # %%
@@ -249,10 +254,11 @@ print(f"feed 7: y = {FEED7[:3]}, T = {T7} K, p = {PRESSURES} bar; Table 6: {len(
 # points are roots by `find_roots` (exactly one, or an error). `equilibrium_composition` solves the A and B equilibria
 # in their two extents with `newton` and `NumJac((2,))`. There is no discretised model, hence no convergence study.
 #
-# Second routes (`closed_form.py`): the rate law in factored form; $K_{p2}$ in power form; the equilibrium with the
+# Second routes (`closed_form.py`): the rate law in factored form; the equilibrium with the
 # shift solved in closed form and one root search; the maximum as the root of $d(Q_2/K_{p2})/d\ln\phi$ by implicit
 # differentiation (complex step); each matched point as one Newton solve in the extents and $\ln\phi$ together; the
 # gas entropy by Shomate and by the rigid-rotor harmonic-oscillator model.
+# The power form of $K_{p2}$ is the same formula written differently: an identity check, not a second route.
 
 # %%
 def study_rates(kin=K0, chk=None):
@@ -399,11 +405,11 @@ def study_no_route_c(factor=0.0, chk=None):
     return out
 
 
-def study_limit(kin_cstr=K0, kin_ref=K0, ratio=2.0, chk=None):
+def study_limit(kin_cstr=K0, kin_ref=K0, ratio=2.0, phi0=1e-6, chk=None):
     """C4: the small-flow limit at 50 bar: the outlet methanol approaches the route-1 equilibrium, first order."""
     yeq = cf.equilibrium_route1(FEED7, T7, 50.0, kin_ref)[0]
     sb = M.SpinningBasket(kin_cstr, FEED7, T7, 50.0)
-    phis = [1e-6 / ratio ** k for k in range(5)]
+    phis = [phi0 / ratio ** k for k in range(5)]
     g = [sb.state(ph)[1][3] - yeq[3] for ph in phis]
     orders = [np.log2((g[k] - g[k + 1]) / (g[k + 1] - g[k + 2])) for k in range(3)]   # ladder ratio 2
     lim = (g[2] - 6.0 * g[3] + 8.0 * g[4]) / 3.0      # three-level Richardson for g = L + a phi + b phi^2, ratio 2
@@ -429,8 +435,9 @@ R2 = study_equilibrium(chk=CHK)
 EQ_INV = {"Kp3": M.EQUIL_VBF["Kp3"], "Kp2": (-M.EQUIL_VBF["Kp2"][0], -M.EQUIL_VBF["Kp2"][1])}   # VB&F's K3* = 1/Kp2
 EQ_I2028 = {"Kp3": M.EQUIL_VBF["Kp3"], "Kp2": (M.EQUIL_VBF["Kp2"][0], 2.028)}
 EQ_S3067 = {"Kp3": (3067.0, M.EQUIL_VBF["Kp3"][1]), "Kp2": M.EQUIL_VBF["Kp2"]}
-EQ_IRREV = {"Kp3": M.EQUIL_VBF["Kp3"], "Kp2": (0.0, 30.0)}      # Kp2 = 1e30: no reverse term in B
-CHK["BRK_R2_1e3_inverse_Kp2_T499.3"] = study_equilibrium(eq=EQ_INV)["c1_1e3Kp2"]
+EQ_IRREV = {"Kp3": M.EQUIL_VBF["Kp3"], "Kp2": (0.0, 30.0)}      # Kp2 = 1e30, with Kp1 = Kp3/Kp2 driven to zero as well
+with np.errstate(invalid="ignore", divide="ignore"):     # the inverted constant leaves the shift without a root
+    CHK["BRK_R2_1e3_inverse_Kp2_T499.3"] = study_equilibrium(eq=EQ_INV)["c1_1e3Kp2"]
 CHK["BRK_R2_1e3Kp2_icpt2.028_halfunits"] = study_equilibrium(eq=EQ_I2028)["c1_Kp2_halfunits"]
 T, p, y = TC
 f_tc = M.fugacities_ideal(y, p)
@@ -464,8 +471,8 @@ plt.show()
 # ### R3: the water overshoot of Fig. 3 in the paper's reactor
 #
 # Feed 7 at 499.3 K (Table 5), 15, 30 and 50 bar, $\phi_v/W$ over the Fig. 3 window, activity 1 (CHOSEN). A steady
-# perfectly mixed reactor evaluates $r_B$ at its outlet, so without a second water source the outlet cannot pass the
-# shift equilibrium: $Q_2/K_{p2} > 1$ needs route C. The paper's own words (p. 3190): "more water is formed than is
+# perfectly mixed reactor fed without water (feed 7, like every feed of Table 5) has the outlet water $W r_B/F_\mathrm{out}$
+# with $r_B$ at the outlet, so it is positive only while $Q_2 < K_{p2}$: $Q_2/K_{p2} > 1$ needs route C. The paper's own words (p. 3190): "more water is formed than is
 # predicted thermodynamically", explained by "a second water-yielding reaction".
 
 # %%
@@ -532,7 +539,9 @@ say("**The printed model reproduces the overshoot.** The maximum of $Q_2/K_{p2}$
 say("**Small-flow limit (C4).** At 50 bar the outlet methanol approaches the equilibrium of route 1 as "
     "$\\phi_v/W \\to 0$: on the ladder $\\phi_v/W = 10^{-6}/2^k$, $k = 0..4$, the gaps are <<g0:.3e>> to <<g4:.3e>>, "
     "the observed orders <<o0:.5f>>, <<o1:.5f>>, <<o2:.5f>> (first order, a linear approach) and the three-level "
-    "extrapolated gap (Richardson in $\\phi$ and $\\phi^2$) to the equilibrium is below 1e-10 (here <<L:.1e>>).",
+    "extrapolated gap (Richardson in $\\phi$ and $\\phi^2$) to the equilibrium is below 1e-10 (here <<L:.1e>>). The "
+    "extrapolation formula is the one rule not fixed in the plan before the run: the planned Aitken extrapolation "
+    "missed the 1e-10 bound and was replaced by the three-level Richardson form.",
     g0=R4["_gaps"][0], g4=R4["_gaps"][4], o0=R4["_orders"][0], o1=R4["_orders"][1], o2=R4["_orders"][2],
     L=R4["c4_limit_gap"])
 
@@ -776,7 +785,7 @@ say("$R\\ln A$ reproduces Table 9's $-\\Delta S_\\mathrm{ads}$ within <<a:.2f>> 
 # %% [markdown]
 # ## Validation
 #
-# The page's functions reproduce 245 independent check values (cell below). Within the page: the equilibrium by two
+# The page's functions reproduce every independent check value of `check_values.csv` (cell below). Within the page: the equilibrium by two
 # routes, the Fig. 3 maximum by maximisation and by the root of its derivative, the matched points by a root search
 # and by one Newton solve, the rate law in printed and factored form, the gas entropy by Shomate and by the rigid
 # rotor, the small-flow limit (C4) against the equilibrium, and the identities S1 to S3. A round-off companion solves
@@ -832,7 +841,7 @@ BOUNDS = {
     "c2_Q3_gap": (None, 1e-10, "tolerance", "equilibrium solved to tol 1e-13"),
     "c2_route_gap": (None, 1e-10, "tolerance", None),
     "c3_route_gap": (None, 1e-9, "tolerance", "bounded Brent xatol 1e-10 in ln(phi)"),
-    "c3_noC_sup_max": (None, 1.0, "theory", "a perfectly mixed reactor with route B only cannot pass the shift equilibrium"),
+    "c3_noC_sup_max": (None, 1.0, "theory", "a perfectly mixed reactor fed without water, with route B only, cannot pass the shift equilibrium"),
     "c3_companion_gap": (None, 1e-10, "tolerance", "newton tol 1e-12 against 1e-13 with stagnation"),
     "c4_order_min": (0.99, 1.01, "theory", "first-order approach to the equilibrium as phi_v/W -> 0"),
     "c4_order_max": (0.99, 1.01, "theory", "first-order approach to the equilibrium as phi_v/W -> 0"),
@@ -890,8 +899,9 @@ DEFECTS += [
     ("derivative-root route on reading E2", [(study_fig3, dict(deriv_std="atm"))]),
     ("round-off companion on reading E2", [(study_companion, dict(std="atm"))]),
     ("E2 in the reactor, E1 in the equilibrium reference", [(study_limit, dict(kin_cstr=replace(K0, std="atm")))]),
-    ("shift without reverse term (Kp2 = 1e30) in the reactor", [(study_limit, dict(kin_cstr=replace(K0, eq=EQ_IRREV)))]),
-    ("small-flow ladder refined by 3, orders taken for 2", [(study_limit, dict(ratio=3.0))]),
+    ("Kp2 = 1e30 (with Kp1 = Kp3/Kp2 also driven to zero) in the reactor", [(study_limit, dict(kin_cstr=replace(K0, eq=EQ_IRREV)))]),
+    ("small-flow ladder refined by 3, orders taken for 2 (tests the post-processing)", [(study_limit, dict(ratio=3.0))]),
+    ("small-flow ladder starting at phi = 1e-4 (physical: the ladder is not yet asymptotic)", [(study_limit, dict(phi0=1e-4))]),
     ("S = y_H2O/(y_CH3OH + y_H2O)", [(study_tab6_arith, dict(s_def="fraction"))]),
     ("Q2 screening band 5 %", [(study_tab6_arith, dict(q_tol=0.05))]),
     ("k_C3 / 3 in the Table 6 band", [(study_band, dict(kin=K0.edited("k_C3", A=A_["k_C3"] / 3)))]),
@@ -951,12 +961,12 @@ print(f"\nbreak table run time (here {time.time() - T_BREAK:.0f} s); total run t
 say("**Graaf's printed A3B2C3 model, put in the paper's perfectly mixed reactor, reproduces the paper's evidence for two "
     "methanol routes.** Water rises above the shift equilibrium at all three pressures (maximum $Q_2/K_{p2}$ <<a:.3f>>, "
     "<<b:.3f>> and <<c:.3f>> at 15, 30 and 50 bar) and stays below 1 (at most <<s0:.3f>>) with the CO2 route removed. At "
-    "the Table 6 points the model gives the measured water within <<w0:+.1%>> to <<w1:+.1%>> but puts <<t0:.1f>> to "
+    "the Table 6 points Q2 is matched, so the water is matched within <<w0:+.1%>> to <<w1:+.1%>> while the free quantity, methanol, deviates by <<m0:+.1%>> to <<m1:+.1%>>, and the model puts <<t0:.1f>> to "
     "<<t1:.1f>> % of the methanol on the CO2 route against the <<p0>> to <<p1>> % the paper infers; the gap in "
     "$y_\\mathrm{H_2O}/y_\\mathrm{CH_3OH}$ is <<v>> with the model's own scatter (Table 7), $z$ between <<zl:.2f>> and "
     "<<zh:.2f>>. Nothing printed allows a run-by-run comparison.",
     a=R3["c3_peak_p15"], b=R3["c3_peak_p30"], c=R3["c3_peak_p50"], s0=R3["c3_noC_sup_max"], w0=R5["c5_eW_min"],
-    w1=R5["c5_eW_max"], t0=R5["c5_s_true_min"], t1=R5["c5_s_true_max"], v=R5["c5_verdict"].lower(), zl=R5["c5_z_lo"],
+    w1=R5["c5_eW_max"], m0=R5["c5_eM_min"], m1=R5["c5_eM_max"], t0=R5["c5_s_true_min"], t1=R5["c5_s_true_max"], v=R5["c5_verdict"].lower(), zl=R5["c5_z_lo"],
     zh=R5["c5_z_hi"], p0=TAB6.pct_CH3OH_from_CO2.min(), p1=TAB6.pct_CH3OH_from_CO2.max())
 
 # %% [markdown]
@@ -973,7 +983,7 @@ say("**Graaf's printed A3B2C3 model, put in the paper's perfectly mixed reactor,
 # `residual_check` on every solution), finds the crossings and the matched points (`find_roots`, one root or an error),
 # and nothing else: the rate law is a closed form, and `scipy.optimize` would do all of the solving equally well. What
 # the page adds to the paper is the test itself: the printed model in the paper's own reactor against the paper's own
-# inferences, with every rule fixed before the run, and the rate law as an importable, checked API for page D3.3.
+# inferences, with every rule fixed in the plan before the run except C4's extrapolation (below), and the rate law as an importable, checked API for page D3.3.
 
 # %% [markdown]
 # ## Reuse
@@ -1013,7 +1023,7 @@ say("**Graaf's printed A3B2C3 model, put in the paper's perfectly mixed reactor,
 # Prose literals of README.md and meta.yaml, each checked against its claim; then the claims report.
 SAYS = {"c3_peak_p15": ["1.237"], "c3_peak_p30": ["1.717"], "c3_peak_p50": ["2.204"], "c3_noC_sup_max": ["0.972"],
         "c5_s_true_min": ["50.3"], "c5_s_true_max": ["51.9"], "c5_z_lo": ["-0.92"], "c5_z_hi": ["-0.55"],
-        "c5_eW_min": ["-0.044"], "c5_eW_max": ["0.077"], "c1_Kp2_halfunits": ["0.64"],
+        "c5_eW_min": ["-0.044"], "c5_eW_max": ["0.077"], "c5_eM_min": ["-0.017"], "c5_eM_max": ["0.424"], "c1_Kp2_halfunits": ["0.64"],
         "c6_Sgas_CO2_gap_shomate": ["9.1"]}
 for _k, _lits in SAYS.items():
     for _lit in _lits:
