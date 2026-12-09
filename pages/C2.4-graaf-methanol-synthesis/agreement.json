@@ -1,0 +1,666 @@
+{
+  "page": "C2.4",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c8_rA3_TC": {
+      "kind": "value",
+      "value": 0.0009223012350036533,
+      "rtol": 1e-06
+    },
+    "c8_rB2_TC": {
+      "kind": "value",
+      "value": -8.231207990360445e-05,
+      "rtol": 1e-06
+    },
+    "c8_rC3_TC": {
+      "kind": "value",
+      "value": 0.0010512753021943311,
+      "rtol": 1e-06
+    },
+    "c8_rA3_IC": {
+      "kind": "value",
+      "value": 0.004204901798706746,
+      "rtol": 1e-06
+    },
+    "c8_rB2_IC": {
+      "kind": "value",
+      "value": -0.0007014722737936635,
+      "rtol": 1e-06
+    },
+    "c8_rC3_IC": {
+      "kind": "value",
+      "value": 0.0007894538591935686,
+      "rtol": 1e-06
+    },
+    "c8_rB2_negative": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 8.231207990360445e-05,
+      "min_margin": 1e-06
+    },
+    "s3_factored_gap": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "the factored form is the printed form rearranged"
+    },
+    "c1_1e3Kp2": {
+      "kind": "value",
+      "value": 7.53680818527371,
+      "rtol": 1e-06
+    },
+    "c1_Kp2_halfunits": {
+      "kind": "bound",
+      "value": 0.6383629452580308,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "AGREE: within half a unit of the last printed digit of Table 6's 7.54"
+    },
+    "s1_Kp2_power_gap": {
+      "kind": "bound",
+      "value": 1.8784973576657649e-13,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "two evaluations of one correlation (the power form carries about |a| eps of round-off); no argument changes one without the other"
+    },
+    "c2_yeq_CH3OH_p15": {
+      "kind": "value",
+      "value": 0.04244472206149035,
+      "rtol": 1e-06
+    },
+    "c2_yeq_CH3OH_p50": {
+      "kind": "value",
+      "value": 0.12300497088394717,
+      "rtol": 1e-06
+    },
+    "c2_yeq_H2O_p50": {
+      "kind": "value",
+      "value": 0.02824934284921288,
+      "rtol": 1e-06
+    },
+    "c2_route_gap": {
+      "kind": "bound",
+      "value": 1.3322676295501878e-15,
+      "max": 1e-10,
+      "basis": "tolerance"
+    },
+    "c2_Q3_gap": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "equilibrium solved to tol 1e-13"
+    },
+    "s1_rates_vanish": {
+      "kind": "bound",
+      "value": 4.28656710231652e-16,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "eq 26 is built into equilibrium_constants: at the A and B equilibrium route C vanishes too, for any constants"
+    },
+    "c2_yeq_CH3OH_p50_E2": {
+      "kind": "value",
+      "value": 0.12212527551694136,
+      "rtol": 1e-06
+    },
+    "c3_peak_p15": {
+      "kind": "value",
+      "value": 1.236764941251182,
+      "rtol": 1e-06
+    },
+    "c3_peak_phi_p15": {
+      "kind": "value",
+      "value": 0.00025491238150910636,
+      "rtol": 1e-06
+    },
+    "c3_cross_p15": {
+      "kind": "value",
+      "value": 0.0008467010364431713,
+      "rtol": 1e-06
+    },
+    "c3_peak_p15_E2": {
+      "kind": "value",
+      "value": 1.2305109252356479,
+      "rtol": 1e-06
+    },
+    "c3_peak_p30": {
+      "kind": "value",
+      "value": 1.7172458998527926,
+      "rtol": 1e-06
+    },
+    "c3_peak_phi_p30": {
+      "kind": "value",
+      "value": 0.0004198692528382869,
+      "rtol": 1e-06
+    },
+    "c3_cross_p30": {
+      "kind": "value",
+      "value": 0.002275961960516056,
+      "rtol": 1e-06
+    },
+    "c3_peak_p30_E2": {
+      "kind": "value",
+      "value": 1.7084397729393122,
+      "rtol": 1e-06
+    },
+    "c3_peak_p50": {
+      "kind": "value",
+      "value": 2.204053991488432,
+      "rtol": 1e-06
+    },
+    "c3_peak_phi_p50": {
+      "kind": "value",
+      "value": 0.0004914486881084888,
+      "rtol": 1e-06
+    },
+    "c3_cross_p50": {
+      "kind": "value",
+      "value": 0.004027291818668407,
+      "rtol": 1e-06
+    },
+    "c3_peak_p50_E2": {
+      "kind": "value",
+      "value": 2.1941201257379586,
+      "rtol": 1e-06
+    },
+    "c3_overshoot_count": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.06271398088533205,
+      "min_margin": 0.001
+    },
+    "c3_route_gap": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "bounded Brent xatol 1e-10 in ln(phi)"
+    },
+    "c3_noC_sup_max": {
+      "kind": "bound",
+      "value": 0.9721572820264289,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "a perfectly mixed reactor with route B only cannot pass the shift equilibrium"
+    },
+    "c4_order_min": {
+      "kind": "bound",
+      "value": 0.9986908119222219,
+      "min": 0.99,
+      "max": 1.01,
+      "basis": "theory",
+      "note": "first-order approach to the equilibrium as phi_v/W -> 0"
+    },
+    "c4_order_max": {
+      "kind": "bound",
+      "value": 0.9996730835739741,
+      "min": 0.99,
+      "max": 1.01,
+      "basis": "theory",
+      "note": "first-order approach to the equilibrium as phi_v/W -> 0"
+    },
+    "c4_limit_gap": {
+      "kind": "bound",
+      "value": 6.161275193742692e-14,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "three-level extrapolation of the gap to the equilibrium of route 1"
+    },
+    "c7_S_row1": {
+      "kind": "value",
+      "value": 55.96330275229358,
+      "rtol": 1e-06
+    },
+    "c7_S_row2": {
+      "kind": "value",
+      "value": 60.65573770491803,
+      "rtol": 1e-06
+    },
+    "c7_S_row3": {
+      "kind": "value",
+      "value": 60.909090909090914,
+      "rtol": 1e-06
+    },
+    "c7_S_within": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.7028186985268521,
+      "min_margin": 0.001
+    },
+    "c7_Q_within": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.012466843501326347,
+      "min_margin": 0.001
+    },
+    "c5_sigma_S": {
+      "kind": "value",
+      "value": 0.3137293385021047,
+      "rtol": 1e-06
+    },
+    "c5_z_lo": {
+      "kind": "value",
+      "value": -0.9163952837436001,
+      "rtol": 1e-06
+    },
+    "c5_z_hi": {
+      "kind": "value",
+      "value": -0.5548584683833314,
+      "rtol": 1e-06
+    },
+    "c5_verdict": {
+      "kind": "exact",
+      "value": "CONSISTENT",
+      "margin": 1.0836047162563998,
+      "min_margin": 0.01
+    },
+    "c5_rows_below": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.014916655319704542,
+      "min_margin": 0.001
+    },
+    "c5_readings": {
+      "kind": "exact",
+      "value": 54
+    },
+    "c5_route_gap": {
+      "kind": "bound",
+      "value": 9.43245481721533e-13,
+      "max": 1e-09,
+      "basis": "tolerance"
+    },
+    "c5_s_true_min": {
+      "kind": "value",
+      "value": 50.29421833673421,
+      "rtol": 1e-06
+    },
+    "c5_s_true_max": {
+      "kind": "value",
+      "value": 51.93150910093831,
+      "rtol": 1e-06
+    },
+    "c5_eM_min": {
+      "kind": "value",
+      "value": -0.016941990207444135,
+      "rtol": 1e-06
+    },
+    "c5_eM_max": {
+      "kind": "value",
+      "value": 0.424453613947517,
+      "rtol": 1e-06
+    },
+    "c5_eW_min": {
+      "kind": "value",
+      "value": -0.0440059246434813,
+      "rtol": 1e-06
+    },
+    "c5_eW_max": {
+      "kind": "value",
+      "value": 0.07698233218681194,
+      "rtol": 1e-06
+    },
+    "c6_dS_CO_over_allow": {
+      "kind": "bound",
+      "value": 0.5030413075485408,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "half a unit of the printed entropy plus the rounding of A"
+    },
+    "c6_Sgas_CO_gap_shomate": {
+      "kind": "bound",
+      "value": 0.4834952899599898,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "larger than every standard-state and calorie convention"
+    },
+    "c6_Sgas_CO_gap_rrho": {
+      "kind": "bound",
+      "value": 0.5311232703379005,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "larger than every standard-state and calorie convention"
+    },
+    "c6_dS_CO2_over_allow": {
+      "kind": "bound",
+      "value": 0.6478085481088252,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "half a unit of the printed entropy plus the rounding of A"
+    },
+    "c6_Sgas_CO2_gap_shomate": {
+      "kind": "bound",
+      "value": 9.106668291717511,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "beyond every standard-state and calorie convention"
+    },
+    "c6_Sgas_CO2_gap_rrho": {
+      "kind": "bound",
+      "value": 9.109308431221109,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "beyond every standard-state and calorie convention"
+    },
+    "c6_route_gap": {
+      "kind": "bound",
+      "value": 0.04762798037791072,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "two independent routes to the ideal-gas entropy"
+    },
+    "c3_companion_gap": {
+      "kind": "bound",
+      "value": 6.699085730588195e-13,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "newton tol 1e-12 against 1e-13 with stagnation"
+    },
+    "s2_KW_peak_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "the three rates share the denominator D, so the reactor locus cannot depend on K_H2O/K_H2^0.5"
+    },
+    "s2_activity_gap": {
+      "kind": "bound",
+      "value": 3.469446951953614e-18,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "one factor on all three rates rescales only phi_v/W"
+    },
+    "s3_eq39_gap": {
+      "kind": "bound",
+      "value": 1.1246559239452836e-13,
+      "max": 1e-11,
+      "basis": "identity",
+      "structural": true,
+      "note": "eq 39 is the reactor's own balance, satisfied by every converged solution"
+    }
+  },
+  "quoted": {
+    "c3_peak_p15": [
+      "1.237"
+    ],
+    "c3_peak_p30": [
+      "1.717"
+    ],
+    "c3_peak_p50": [
+      "2.204"
+    ],
+    "c3_noC_sup_max": [
+      "0.972"
+    ],
+    "c5_s_true_min": [
+      "50.3"
+    ],
+    "c5_s_true_max": [
+      "51.9"
+    ],
+    "c5_z_lo": [
+      "-0.92"
+    ],
+    "c5_z_hi": [
+      "-0.55"
+    ],
+    "c5_eW_min": [
+      "-0.044"
+    ],
+    "c5_eW_max": [
+      "0.077"
+    ],
+    "c1_Kp2_halfunits": [
+      "0.64"
+    ],
+    "c6_Sgas_CO2_gap_shomate": [
+      "9.1"
+    ]
+  },
+  "breaks": {
+    "c8_rA3_TC": [
+      "k_A3 pre-exponential x 10",
+      "K_CO pre-exponential x 10",
+      "K_CO2 pre-exponential x 10",
+      "K_H2O_sqrtK_H2 pre-exponential x 10",
+      "Kp2 read as VB&F's K3* (1/Kp2)"
+    ],
+    "c8_rB2_TC": [
+      "k_B2 pre-exponential x 10",
+      "K_CO pre-exponential x 10",
+      "K_CO2 pre-exponential x 10",
+      "K_H2O_sqrtK_H2 pre-exponential x 10",
+      "Kp2 read as VB&F's K3* (1/Kp2)"
+    ],
+    "c8_rC3_TC": [
+      "k_C3 pre-exponential x 10",
+      "K_CO pre-exponential x 10",
+      "K_CO2 pre-exponential x 10",
+      "K_H2O_sqrtK_H2 pre-exponential x 10"
+    ],
+    "c8_rA3_IC": [
+      "k_A3 pre-exponential x 10",
+      "K_CO pre-exponential x 10",
+      "K_CO2 pre-exponential x 10",
+      "K_H2O_sqrtK_H2 pre-exponential x 10",
+      "Kp2 read as VB&F's K3* (1/Kp2)"
+    ],
+    "c8_rB2_IC": [
+      "k_B2 pre-exponential x 10",
+      "K_CO pre-exponential x 10",
+      "K_CO2 pre-exponential x 10",
+      "K_H2O_sqrtK_H2 pre-exponential x 10",
+      "Kp2 read as VB&F's K3* (1/Kp2)"
+    ],
+    "c8_rC3_IC": [
+      "k_C3 pre-exponential x 10",
+      "K_CO pre-exponential x 10",
+      "K_CO2 pre-exponential x 10",
+      "K_H2O_sqrtK_H2 pre-exponential x 10"
+    ],
+    "c8_rB2_negative": [
+      "Kp2 read as VB&F's K3* (1/Kp2)"
+    ],
+    "c5_sigma_S": [
+      "sigma_S from Table 7's A3B1C2 row"
+    ],
+    "c5_z_lo": [
+      "k_C3 pre-exponential x 10",
+      "k_C3 / 3 in the Table 6 band",
+      "sigma_S from Table 7's A3B1C2 row"
+    ],
+    "c5_z_hi": [
+      "k_C3 pre-exponential x 10",
+      "k_C3 / 3 in the Table 6 band",
+      "sigma_S from Table 7's A3B1C2 row"
+    ],
+    "c5_verdict": [
+      "k_C3 pre-exponential x 10",
+      "k_C3 / 3 in the Table 6 band"
+    ],
+    "c5_rows_below": [
+      "k_C3 pre-exponential x 10"
+    ],
+    "c5_readings": [
+      "k_C3 / 3 in the Table 6 band"
+    ],
+    "c5_route_gap": [
+      "matched points: Newton route on reading E2"
+    ],
+    "c5_s_true_min": [
+      "k_C3 pre-exponential x 10",
+      "k_C3 / 3 in the Table 6 band"
+    ],
+    "c5_s_true_max": [
+      "k_C3 pre-exponential x 10",
+      "k_C3 / 3 in the Table 6 band"
+    ],
+    "c5_eM_min": [
+      "k_C3 pre-exponential x 10",
+      "k_C3 / 3 in the Table 6 band"
+    ],
+    "c5_eM_max": [
+      "k_C3 pre-exponential x 10",
+      "k_C3 / 3 in the Table 6 band"
+    ],
+    "c5_eW_min": [
+      "k_C3 pre-exponential x 10",
+      "k_C3 / 3 in the Table 6 band"
+    ],
+    "c5_eW_max": [
+      "k_C3 pre-exponential x 10",
+      "k_C3 / 3 in the Table 6 band"
+    ],
+    "c1_1e3Kp2": [
+      "Kp2 read as VB&F's K3* (1/Kp2)",
+      "Kp2 intercept 2.028"
+    ],
+    "c1_Kp2_halfunits": [
+      "Kp2 read as VB&F's K3* (1/Kp2)",
+      "Kp2 intercept 2.028"
+    ],
+    "c2_yeq_CH3OH_p15": [
+      "Kp2 read as VB&F's K3* (1/Kp2)",
+      "Kp2 intercept 2.028",
+      "Kp3 slope 3067"
+    ],
+    "c2_yeq_CH3OH_p50": [
+      "Kp2 read as VB&F's K3* (1/Kp2)",
+      "Kp2 intercept 2.028",
+      "Kp3 slope 3067"
+    ],
+    "c2_yeq_H2O_p50": [
+      "Kp2 read as VB&F's K3* (1/Kp2)",
+      "Kp2 intercept 2.028",
+      "Kp3 slope 3067"
+    ],
+    "c2_route_gap": [
+      "Kp2 read as VB&F's K3* (1/Kp2)",
+      "Kp3 slope 3067 in the Newton equilibrium route only"
+    ],
+    "c2_Q3_gap": [
+      "Kp3 = Kp1/Kp2 in the eq 26 check"
+    ],
+    "c2_yeq_CH3OH_p50_E2": [
+      "Kp2 read as VB&F's K3* (1/Kp2)",
+      "Kp2 intercept 2.028",
+      "Kp3 slope 3067"
+    ],
+    "c3_peak_p15": [
+      "k_C3 = 0 (no CO2 route) in the Fig. 3 sweep"
+    ],
+    "c3_peak_phi_p15": [
+      "k_C3 = 0 (no CO2 route) in the Fig. 3 sweep",
+      "catalyst activity of Table 8 (methanol) in the Fig. 3 sweep"
+    ],
+    "c3_peak_p15_E2": [
+      "k_C3 = 0 (no CO2 route) in the Fig. 3 sweep"
+    ],
+    "c3_peak_p30": [
+      "k_C3 = 0 (no CO2 route) in the Fig. 3 sweep"
+    ],
+    "c3_peak_phi_p30": [
+      "k_C3 = 0 (no CO2 route) in the Fig. 3 sweep",
+      "catalyst activity of Table 8 (methanol) in the Fig. 3 sweep"
+    ],
+    "c3_peak_p30_E2": [
+      "k_C3 = 0 (no CO2 route) in the Fig. 3 sweep"
+    ],
+    "c3_peak_p50": [
+      "k_C3 = 0 (no CO2 route) in the Fig. 3 sweep"
+    ],
+    "c3_peak_phi_p50": [
+      "k_C3 = 0 (no CO2 route) in the Fig. 3 sweep",
+      "catalyst activity of Table 8 (methanol) in the Fig. 3 sweep"
+    ],
+    "c3_peak_p50_E2": [
+      "k_C3 = 0 (no CO2 route) in the Fig. 3 sweep"
+    ],
+    "c3_overshoot_count": [
+      "k_C3 = 0 (no CO2 route) in the Fig. 3 sweep"
+    ],
+    "c3_noC_sup_max": [
+      "no-CO2-route sweep with k_C3/3 instead of 0"
+    ],
+    "c3_cross_p15": [
+      "catalyst activity of Table 8 (methanol) in the Fig. 3 sweep"
+    ],
+    "c3_cross_p30": [
+      "catalyst activity of Table 8 (methanol) in the Fig. 3 sweep"
+    ],
+    "c3_cross_p50": [
+      "catalyst activity of Table 8 (methanol) in the Fig. 3 sweep"
+    ],
+    "c3_route_gap": [
+      "derivative-root route on reading E2"
+    ],
+    "c3_companion_gap": [
+      "round-off companion on reading E2"
+    ],
+    "c4_order_min": [
+      "small-flow ladder refined by 3, orders taken for 2"
+    ],
+    "c4_order_max": [
+      "small-flow ladder refined by 3, orders taken for 2"
+    ],
+    "c4_limit_gap": [
+      "E2 in the reactor, E1 in the equilibrium reference",
+      "shift without reverse term (Kp2 = 1e30) in the reactor",
+      "small-flow ladder refined by 3, orders taken for 2"
+    ],
+    "c7_S_row1": [
+      "S = y_H2O/(y_CH3OH + y_H2O)"
+    ],
+    "c7_S_row2": [
+      "S = y_H2O/(y_CH3OH + y_H2O)"
+    ],
+    "c7_S_row3": [
+      "S = y_H2O/(y_CH3OH + y_H2O)"
+    ],
+    "c7_S_within": [
+      "S = y_H2O/(y_CH3OH + y_H2O)"
+    ],
+    "c7_Q_within": [
+      "Q2 screening band 5 %"
+    ],
+    "c6_dS_CO_over_allow": [
+      "eq 34 with log10 in place of ln"
+    ],
+    "c6_Sgas_CO_gap_shomate": [
+      "S_gas evaluated at 600 K"
+    ],
+    "c6_Sgas_CO_gap_rrho": [
+      "S_gas evaluated at 600 K",
+      "symmetry number 2 for CO"
+    ],
+    "c6_dS_CO2_over_allow": [
+      "eq 34 with log10 in place of ln"
+    ],
+    "c6_Sgas_CO2_gap_shomate": [
+      "S_gas evaluated at 600 K"
+    ],
+    "c6_Sgas_CO2_gap_rrho": [
+      "S_gas evaluated at 600 K"
+    ],
+    "c6_route_gap": [
+      "symmetry number 2 for CO"
+    ]
+  },
+  "rows": {
+    "defined": 27,
+    "recorded": 27
+  }
+}

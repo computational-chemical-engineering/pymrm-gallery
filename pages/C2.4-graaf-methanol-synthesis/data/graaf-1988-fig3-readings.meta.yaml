@@ -1,0 +1,49 @@
+dataset_id: graaf-1988-fig3-readings
+title: "Graaf et al. (1988) Figure 3: maxima and 1.0 crossings of the model lines (figure reading, outside every claim)"
+status: complete
+
+source:
+  authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+  year: 1988
+  title: "Kinetics of low-pressure methanol synthesis"
+  container: "Chemical Engineering Science 43(12), 3185-3195"
+  doi: "10.1016/0009-2509(88)85127-3"
+  access: >
+    Publisher PDF (scan, Pergamon 1988) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository. DOI resolved on Crossref 2026-12-09;
+    the PDF's own metadata title is its PII 0009-2509(88)85127-3.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: digitised
+  figure: "Figure 3 (p. 3190, PDF p. 6): f_CO f_H2O/(Kp2 f_CO2 f_H2) against 1e3 phi_v/W, feed 7, 499.3 K; lines = model A3B2C3 with an activity correction for feed 7 that is not printed"
+  resolution: "PDF page 6 rendered at 300 dpi (native)"
+  method_detail: >
+    Frame and ticks located by pixel counts on the render: frame x = 1450 to 2154 px, y = 182 to 770 px;
+    inward x ticks every 112.25 px (1.0 per tick, 0 at the left frame), y ticks at 770, 652, 534, 416,
+    298 px (0, 0.5, 1.0, 1.5, 2.0; 236 px per unit). Each line traced by column scans every 5 to 6 px,
+    taking the centre of the 3 to 4 px line run and skipping columns crossed by a symbol or the dashed
+    y = 1 line. Maxima are the highest line-centre values of the scan; crossings interpolate the two
+    columns bracketing 1.0. The 50 bar line does not reach 1.0 inside the axis (1.03 at 6.1).
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers"
+  date: 2026-12-09
+  estimated_error: "ratio +-0.01 at the maxima (2 px), +-0.005 at the crossings; phi as in the reading_error column (flat maxima are poorly located in phi)"
+
+conditions: >
+  Lines only, no symbols. The x position of every line feature carries the unprinted feed-7 activity
+  factor; only the maximum heights are activity-free (c24_EQUATIONS.md, structural identity S2). Use: an
+  overlay labelled as a figure reading, never a claim.
+
+columns:
+  - {name: pressure_bar, unit: "bar", description: "line pressure (caption symbols: circles 50, squares 30, triangles 15 bar)"}
+  - {name: quantity, unit: "-", description: "line maximum or crossing of 1.0"}
+  - {name: phi_v_over_W_1e3, unit: "1e-3 m3/(s kg)", description: "abscissa of the feature"}
+  - {name: ratio, unit: "-", description: "ordinate of the feature"}
+  - {name: reading_error_ratio, unit: "-", description: "estimated reading error of the ordinate"}
+  - {name: reading_error_phi_1e3, unit: "1e-3 m3/(s kg)", description: "estimated reading error of the abscissa"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

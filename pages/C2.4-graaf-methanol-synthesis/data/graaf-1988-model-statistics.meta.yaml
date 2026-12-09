@@ -1,0 +1,40 @@
+dataset_id: graaf-1988-model-statistics
+title: "Graaf et al. (1988) Tables 7, 8 and 10: model deviations and catalyst activities"
+status: complete
+
+source:
+  authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+  year: 1988
+  title: "Kinetics of low-pressure methanol synthesis"
+  container: "Chemical Engineering Science 43(12), 3185-3195"
+  doi: "10.1016/0009-2509(88)85127-3"
+  access: >
+    Publisher PDF (scan, Pergamon 1988) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository. DOI resolved on Crossref 2026-12-09;
+    the PDF's own metadata title is its PII 0009-2509(88)85127-3.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Tables 7, 8 (p. 3191) and 10 (p. 3194)"
+  resolution: "PDF pages at 300 dpi (native CCITT bilevel); each entry read from a native-resolution crop of the page image"
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers"
+  date: 2026-12-09
+  estimated_error: "none beyond the printed precision; strings as printed"
+
+conditions: >
+  Deviations 'defined by the objective function OF_SARR [eq. (28)]' (footnotes), read by the page as mean absolute relative deviations in percent over the 89 experiments of feeds 1-5 (an interpretation: the paper does not print the normalisation). Activities: observed over calculated rate for the 18 experiments of feed 6.
+
+columns:
+  - {name: table, unit: "-", description: "table number"}
+  - {name: model, unit: "-", description: "kinetic model or literature source"}
+  - {name: r_CH3OH_dev_pct, unit: "%", description: "methanol rate deviation"}
+  - {name: r_H2O_dev_pct, unit: "%", description: "water rate deviation"}
+  - {name: activity_methanol, unit: "-", description: "Table 8, as printed with +-"}
+  - {name: activity_water, unit: "-", description: "Table 8, as printed with +-"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.
