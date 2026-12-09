@@ -1,0 +1,61 @@
+dataset_id: sohn-1978-figs1-2
+title: "Sohn (1978) Figs. 1 and 2 - exact and additive-law conversion curves at sigma_N = 1, read at fixed times"
+status: complete
+
+source:
+  authors: ["Sohn, H. Y."]
+  year: 1978
+  container: "Metallurgical Transactions B 9B, 89-96 (March 1978)"
+  doi: "10.1007/bf02822675"
+  access: "institutional subscription, TU Eindhoven (lawful access); PDF not redistributed"
+  licence: "not redistributable; only these digitised coordinates are stored"
+
+conditions: >
+  NOT EXPERIMENTAL DATA. Both figures plot computed curves: the solid line is Sohn's numerical
+  solution of eqs. [24], [25], [29]-[32] (method not stated in the paper, computed by S. Y. Han), the
+  dashed line is the closed form [37] (g_N(X) + sigma_N^2 p_Fp(X) = t*_N). Fig. 1: sigma_N = 1, n = 3,
+  F_p = 3 (journal p. 92, PDF p. 4). Fig. 2: sigma_N = 1, n = 1, F_p = 3 (journal p. 93, PDF p. 5).
+  External mass transfer negligible (BC [30]).
+
+acquisition:
+  method: digitised
+  figure: "Figure 1 (p. 92, right column, bottom) and Figure 2 (p. 93, left column, top)"
+  tool: "poppler pdftoppm -r 300 (native 300 ppi CCITT scan) + PIL/numpy column scan"
+  procedure: >
+    Each panel was cropped from the page image (Fig. 1: x 1300-2350, y 2400-3020 of PDF p. 4;
+    Fig. 2: x 250-1260, y 130-620 of PDF p. 5). The plot frame was located as the rows and columns
+    with the longest dark runs (Fig. 1: left 130, right 992.5, top 27.5, bottom 461.5 px in the crop;
+    Fig. 2: 103.5, 964, 36.5, 470 px) and taken as t*_N = 0 and 2.0, X = 1.0 and 0.0, which the tick
+    labels confirm. At each abscissa t*_N = 0.2, 0.4, ..., 1.9 the pixel column (and the columns 2 px
+    either side) was scanned for runs of dark pixels; a curve value is the run centre. Runs inside the
+    legend block, the frame ticks (X < 0.035 or X > 0.97) and runs where solid and dashed merge into one
+    run (Fig. 1 at t*_N = 0.4; Fig. 2 at 1.4, 1.6, 1.8) are not recorded. Solid and dashed are told apart
+    by the crossing visible in each panel (Fig. 1 near t*_N = 1.45, Fig. 2 near 1.7): dashed above solid
+    before it, solid above dashed after it; a single run at a column where the dashed line shows a gap is
+    recorded as solid.
+  operator: "Claude Opus 5.5 (assisted)"
+  date: 2026-12-09
+  estimated_error: >
+    One pixel is 0.0023 in X and 0.0023 in t*_N; the lines are 4-5 px thick. The dashed curve is a
+    closed form, so its readings measure the whole reading error: largest |read - closed form| is 0.011
+    in Fig. 1 (at t*_N = 1.6 and 1.8, where the curves are steep) and 0.0041 in Fig. 2.
+  completeness: >
+    13 points from Fig. 1 (7 solid, 6 dashed) and 11 from Fig. 2 (6 solid, 5 dashed). Figs. 3-8 are not
+    digitised: no result of the page needs them.
+
+columns:
+  - {name: figure, unit: "-", description: "1 or 2"}
+  - {name: curve, unit: "-", description: "exact (solid) or law (dashed, eq. [37])"}
+  - {name: t_star_N, unit: "-", description: "dimensionless time t*_N = b k C_Ab t, eq. [27]"}
+  - {name: X, unit: "-", description: "pellet conversion, eq. [32]"}
+  - {name: column_px, unit: "px", description: "pixel column of the reading in the panel crop"}
+  - {name: note, unit: "-", description: "how the run was assigned"}
+
+notes: >
+  Used only for an overlay and one count (how many solid-curve points lie within the measured reading
+  error of the page's exact curve). No claim of the page rests on these points alone.
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural Telephone,
+  1991). Extraction for scientific research by a research organisation with lawful access is covered by
+  Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure image is reproduced.

@@ -3465,6 +3465,37 @@ models:
         reconciled rather than retyped.
     related: [B3.1, B3.2, B3.4, B1.1]
 
+  - id: B3.4
+    slug: sohn-additive-reaction-times
+    title: "Sohn law of additive reaction times"
+    description: >
+      Sohn adds the time a pellet needs without intrapellet diffusion resistance and the time it needs under
+      diffusion control. The page computes the exact porous pellet two ways with pymrm that share the grid and spatial operators, checked against independent shooting and Chebyshev values, measures the
+      law's conversion error across the modulus range 0.3 to 10, and tests the paper's statements about where the
+      agreement is worst. The law reproduces the nonporous shrinking core at the tested setting (sigma_s = 1, Sh* = 10); for Sohn's kinetics on a sphere the largest amount by which the law runs ahead
+      is 0.0924 <!-- claim: R3_peak_dXmax_n1 --> (n = 1) and 0.0828 <!-- claim: R3_peak_dXmax_n3 --> (n = 3), at
+      sigma-hat_N = 2.968 <!-- claim: R3_peak_sigma_n1 --> and 2.453 <!-- claim: R3_peak_sigma_n3 -->, not at 1.
+    section: B
+    status: published
+    page: pages/B3.4-sohn-additive-reaction-times/
+    tier: T1
+    priority: P1
+    structures: [S3, S1]
+    phases: [gas-solid]
+    predicts: [conversion-time history of a porous pellet, error of the additive-times law against modulus]
+    pymrm_api: [construct_grad, construct_div, compute_boundary_values, newton, BlockLayout, construct_coefficient_matrix, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Sohn, H. Y."]
+      year: 1978
+      container: "Metallurgical Transactions B 9B, 89-96"
+      doi: 10.1007/bf02822675
+    data: {tier: 4, method: digitised, status: complete, own_tier: 6}
+    note: >
+      Read in full from the page images; the paper prints no table and no numerical deviation. Figs. 1 and 2 are
+      digitised for an overlay only. Sh* = inf, the modulus scan, the deviation metrics and the extra ramp factors
+      are the page's choices.
+    related: [B3.1, B3.2, B3.3, B1.1, B1.2]
+
   - id: C1.1
     slug: lhhw-hougen-watson
     title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the 1947 codimer estimation, re-run"
