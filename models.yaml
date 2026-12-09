@@ -4095,7 +4095,7 @@ models:
       methanol routes: water above the shift equilibrium (Fig. 3) and the
       methanol split of Table 6.
     section: C
-    status: planned
+    status: published
     tier: T1
     priority: P1
     structures: [S1]
@@ -4114,6 +4114,7 @@ models:
       is no parity test and no refit. The equilibrium constants are cited from
       Graaf et al. (1986), not consulted; the page uses the forms quoted by
       Vanden Bussche and Froment (1996), page C2.5. D3.3 imports GraafKinetics.
+    page: pages/C2.4-graaf-methanol-synthesis/
     related: [C1.1, C2.1, C2.5, D3.1, D3.3]
 
   - id: C2.5

@@ -11,7 +11,7 @@ as an importable API for the methanol reactor page D3.3.
   al. (1986), which was not consulted; the page uses the forms quoted by Vanden Bussche and Froment (1996, page C2.5).
 - **Data:** the printed constants and Tables 5, 6, 7, 8, 9 and 10, extracted from the page images; eye readings of
   the Fig. 3 lines as an overlay only. No measured rate is printed, so none is used.
-- **Status:** planned in `models.yaml`
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
