@@ -4084,6 +4084,39 @@ models:
       method. No reactor design (see D3.9).
     page: pages/C2.9-broderick-gates-dbt-hds/
     related: [C2.1, C2.11, C2.7, C2.10, D3.9]
+  - id: C2.4
+    slug: graaf-methanol-synthesis
+    title: "Methanol synthesis"
+    description: >
+      The three-reaction LHHW rate law of Graaf, Stamhuis and Beenackers (model
+      A3B2C3, eqs 43-51) as an importable API for the methanol reactor page, and
+      the paper's own perfectly mixed spinning-basket reactor (eqs 39-40) used to
+      test whether the printed model reproduces the paper's evidence for two
+      methanol routes: water above the shift equilibrium (Fig. 3) and the
+      methanol split of Table 6.
+    section: C
+    status: published
+    tier: T1
+    priority: P1
+    structures: [S1]
+    phases: [gas-solid]
+    predicts: [reaction rate, approach to equilibrium, equilibrium composition]
+    pymrm_api: [newton, NumJac, find_roots, residual_check]
+    reference:
+      authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+      year: 1988
+      container: "Chemical Engineering Science 43(12), 3185-3195"
+      doi: 10.1016/0009-2509(88)85127-3
+    data: {tier: 2, method: table, status: complete}
+    note: >
+      Built from Graaf et al. (1988) itself. The constants are eqs 46-51, not a
+      table; the run-by-run rates are only plotted (Figs 3, 4 and 7), so there
+      is no parity test and no refit. The equilibrium constants are cited from
+      Graaf et al. (1986), not consulted; the page uses the forms quoted by
+      Vanden Bussche and Froment (1996), page C2.5. D3.3 imports GraafKinetics.
+    page: pages/C2.4-graaf-methanol-synthesis/
+    related: [C1.1, C2.1, C2.5, D3.1, D3.3]
+
   - id: C2.5
     slug: vandenbussche-froment-methanol-co2-route
     title: "Methanol synthesis from CO2: does the printed kinetic model reproduce its own reactor simulations (Vanden Bussche and Froment)"

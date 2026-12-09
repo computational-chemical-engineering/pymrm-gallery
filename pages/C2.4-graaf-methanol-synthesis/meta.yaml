@@ -1,0 +1,62 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.4
+slug: graaf-methanol-synthesis
+title: "Methanol synthesis"
+section: C
+status: published
+tier: T1
+priority: P1
+structures: [S1]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+  year: 1988
+  title: "Kinetics of low-pressure methanol synthesis"
+  container: "Chemical Engineering Science 43(12), 3185-3195"
+  doi: "10.1016/0009-2509(88)85127-3"
+  note: >
+    Read in full from the page images at 300 ppi: the reactions (eqs 1-3), eq 26, the reactor balances (eqs 39-40),
+    the rate law of model A3B2C3 (eqs 43-45) and its constants (eqs 46-51), Tables 5 to 10. The equilibrium
+    constants are cited from Graaf et al. (1986), Chem. Eng. Sci. 41, 2883-2890, which was not consulted; the page
+    uses the two-term forms quoted by Vanden Bussche and Froment, J. Catal. 161 (1996), p. 5 (page C2.5). No PDF and
+    no page image is stored in the repository.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 25
+datasets:
+  - graaf-1988-printed.csv
+  - graaf-1988-table5.csv
+  - graaf-1988-table6.csv
+  - graaf-1988-model-statistics.csv
+  - graaf-1988-fig3-readings.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - the printed model in the paper's own perfectly mixed spinning basket (eqs 39-40), feed 7 of Table 5: the outlet water rises above the shift equilibrium at all three pressures, with maximum Q2/Kp2 of 1.237 <!-- claim: c3_peak_p15 -->, 1.717 <!-- claim: c3_peak_p30 --> and 2.204 <!-- claim: c3_peak_p50 --> (by bounded maximisation and by the root of the derivative), and with the CO2 route removed its largest value over the window (Fig. 3's range extended down toward the small-flow limit, where it sits) is 0.972 <!-- claim: c3_noC_sup_max -->; each maximum stays more than ten per cent above 1 after the five per cent allowance on Q2 and the lower standard-state reading"
+  - "Table 6: at matched Q2 on the high-flow branch, over three pressures, two standard-state readings and a five per cent allowance on Q2, the model's CO2 share of methanol is 50.3 <!-- claim: c5_s_true_min --> to 51.9 <!-- claim: c5_s_true_max --> per cent; the one-sample z statistic of the water-to-methanol ratio against Table 7's scatter lies between -0.92 <!-- claim: c5_z_lo --> and -0.55 <!-- claim: c5_z_hi --> (consistent)"
+  - "the quoted equilibrium correlation gives Table 6's printed Kp2 within 0.64 <!-- claim: c1_Kp2_halfunits --> half-units of its last digit; the equilibrium of feed 7 by two routes; the small-flow limit of the reactor approaches it at first order; every value of check_values.csv reproduced"
+  - "Table 9: the adsorption entropies follow from eqs 49-50; the printed gas entropy of CO2 at 500 K lies 9.1 <!-- claim: c6_Sgas_CO2_gap_shomate --> J/(mol K) from two independent routes (misprint M5)"
+
+adds: >
+  Little. pymrm solves the perfectly mixed reactor and the equilibrium (newton with NumJac, residual_check) and finds
+  the crossings and matched points (find_roots); scipy.optimize would do the same. The rate law is a closed form. What
+  the page adds is the test of the printed model against the paper's own inferences in the paper's own reactor, and
+  the rate law as an importable, checked API for page D3.3.
+
+agreement: >
+  The printed A3B2C3 model, in the paper's perfectly mixed reactor, reproduces the water overshoot of Fig. 3 (maximum
+  Q2/Kp2 1.237 <!-- claim: c3_peak_p15 -->, 1.717 <!-- claim: c3_peak_p30 --> and 2.204 <!-- claim: c3_peak_p50 -->)
+  and, at the Table 6 points, puts 50.3 <!-- claim: c5_s_true_min --> to 51.9 <!-- claim: c5_s_true_max --> per cent
+  of the methanol on the CO2 route; its water-to-methanol ratio is consistent with Table 7's scatter. No run-by-run
+  rate is printed, so there is no run-by-run comparison.
+
+caveats: >
+  Ideal-gas fugacities (the paper's SRK step has no printed inputs), the standard state of Kp1 and Kp3, the pressure
+  of each Table 6 run and the catalyst activity of the Fig. 3 lines are page readings; the equilibrium constants are
+  Vanden Bussche and Froment's quotation of a paper not consulted. Three Table 6 rows decide no bias.

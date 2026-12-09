@@ -1,0 +1,6 @@
+pressure_bar,quantity,phi_v_over_W_1e3,ratio,reading_error_ratio,reading_error_phi_1e3
+50,line maximum,0.82,2.146,0.01,0.10
+30,line maximum,0.70,1.72,0.01,0.15
+15,line maximum,0.47,1.25,0.01,0.10
+30,line crossing of 1.0,3.53,1.00,0.005,0.05
+15,line crossing of 1.0,1.345,1.00,0.005,0.03

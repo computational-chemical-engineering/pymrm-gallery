@@ -1,0 +1,41 @@
+dataset_id: graaf-1988-table6
+title: "Graaf et al. (1988) Table 6: relative amounts of methanol formed from CO and from CO2 (feed 7)"
+status: complete
+
+source:
+  authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+  year: 1988
+  title: "Kinetics of low-pressure methanol synthesis"
+  container: "Chemical Engineering Science 43(12), 3185-3195"
+  doi: "10.1016/0009-2509(88)85127-3"
+  access: >
+    Publisher PDF (scan, Pergamon 1988) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository. DOI resolved on Crossref 2026-12-09;
+    the PDF's own metadata title is its PII 0009-2509(88)85127-3.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 6 (p. 3191, PDF p. 7)"
+  resolution: "PDF pages at 300 dpi (native CCITT bilevel); each entry read from a native-resolution crop of the page image"
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers"
+  date: 2026-12-09
+  estimated_error: "none beyond the printed precision; strings as printed"
+
+conditions: >
+  Feed 7 (Table 5) at 499.3 K; pressure and phi_v/W of each row not printed. Q2 = f_CO f_H2O/(f_CO2 f_H2) with SRK fugacities (p. 3188). Percent columns are 100 y_H2O/y_CH3OH and its complement (recomputed: 55.96, 60.66, 60.91).
+
+columns:
+  - {name: row, unit: "-", description: "row order as printed"}
+  - {name: Q2_1e3, unit: "-", description: "1e3 f_CO f_H2O/(f_CO2 f_H2)"}
+  - {name: Kp2_1e3, unit: "-", description: "1e3 K_p2 at 499.3 K"}
+  - {name: y_CH3OH, unit: "-", description: "outlet mole fraction methanol"}
+  - {name: y_H2O, unit: "-", description: "outlet mole fraction water"}
+  - {name: pct_CH3OH_from_CO, unit: "%", description: "printed"}
+  - {name: pct_CH3OH_from_CO2, unit: "%", description: "printed"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

@@ -37,23 +37,26 @@ what_it_carries: >
   The three-reaction LHHW model (CO hydrogenation, CO2 hydrogenation, water-gas
   shift) that is the field standard for low-pressure methanol synthesis, fitted
   to spinning-basket data, with model discrimination among candidate mechanisms
-  and the resulting rate and adsorption constants tabulated. This is the direct
+  and the resulting rate and adsorption constants printed as eqs 46-51. This is the direct
   counterpart of C2.1 (Xu & Froment for SMR) and should be built in the same
   shape: rate law, printed constants, parity against the paper's own runs.
 validation_route: >
-  PRINTED TABLES (rate and adsorption constants; the model-discrimination
-  tables). Confirm the exact table inventory off the renders before promising a
-  parity plot - whether the raw run-by-run rates are printed or only plotted has
-  NOT been checked and decides whether a maintainer is needed.
+  Printed constants (eqs 46-51), Table 6 and the Fig. 3 argument in the paper's own CSTR; no run
+  data printed.
+source_decision: 'PLANNER 2026-12-09 FROM THE PAGE IMAGES. TARGET: GRAAF, STAMHUIS AND BEENACKERS, CHEM. ENG. SCI.
+  43(12) 3185-3195 (1988), READ IN FULL (PDF p. N = journal p. N + 3184); DOI 10.1016/0009-2509(88)85127-3 RESOLVED ON
+  CROSSREF 2026-12-09 (the PDF metadata title is the PII). TABLES 5-10 PRINT CONDITIONS, THREE NEAR-EQUILIBRIUM RUNS
+  (TABLE 6) AND MODEL STATISTICS; THE RATES ARE ONLY PLOTTED (FIGS 3, 4, 7): NO PARITY, NO REFIT, NO MAINTAINER
+  NEEDED. CONSTANTS ARE EQS 46-51 (NOT TABULATED). ORIGIN NOT CONSULTED: GRAAF ET AL. (1986) CHEM. ENG. SCI. 41,
+  2883 (THE EQUILIBRIUM CONSTANTS); THE PAGE USES THE TWO-TERM FORMS QUOTED BY VANDEN BUSSCHE AND FROMENT, J. CATAL.
+  161 (1996) P. 5 (C2.5), CHECKED AGAINST TABLE 6 (7.54E-3 AT 499.3 K). SRK INPUTS AND THE FEED-7 ACTIVITY NOT PRINTED.'
+structures: [S1]
 notes: >
-  SHARED FILE with D3.3 (methanol synthesis reactor). Build C2.4 first; D3.3
-  imports the kinetics.
-  DO NOT CONFUSE WITH C2.5. C2.5 is Vanden Bussche & Froment, J. Catal. 161:1
-  (1996), the CO2-based alternative, and it is NOT on disk - see the trap note
-  on queue_cases/C2.5.yaml. The Vanden Bussche & Froment paper that IS on disk
-  uses THESE (Graaf's) kinetics, so it is evidence for C2.4 and D3.3, not for
-  C2.5. The C2.4-vs-C2.5 comparison page the catalogue asks for cannot be built
-  yet.
+  SHARED FILE with D3.3 (methanol synthesis reactor), which imports C2.4's GraafKinetics. C2.5 (Vanden Bussche and
+  Froment, J. Catal. 161, 1996) is published and its PDF is on disk; the C2.4-vs-C2.5 comparison is buildable once
+  C2.4 exists. The Vanden Bussche and Froment STAR paper (Can. J. Chem. Eng. 74, 729, 1996, on disk) uses Graaf's
+  kinetics at 240 C and 9.8 MPa (5.0 against a plant 5.1 mol% methanol) and prints no constants: a consistency
+  source for D3.3 only. Five misprints recorded (c24 ledger M1-M5).
 updated: '2026-08-05'
 doi_source: >
   Read from the document 2026-08-05. The catalogue row named the journal,

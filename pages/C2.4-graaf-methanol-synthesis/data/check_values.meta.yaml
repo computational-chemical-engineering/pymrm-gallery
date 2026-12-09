@@ -1,0 +1,39 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions"
+status: complete
+
+source:
+  authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+  year: 1988
+  title: "Kinetics of low-pressure methanol synthesis"
+  container: "Chemical Engineering Science 43(12), 3185-3195"
+  doi: "10.1016/0009-2509(88)85127-3"
+  access: >
+    The equations are those of Graaf, Stamhuis and Beenackers (1988): eqs 1-3 (reactions), eq 26 (Kp3 = Kp1 Kp2),
+    eqs 39-40 (the perfectly mixed spinning basket), eqs 43-51 (the rate law of model A3B2C3 and its constants),
+    eq 34 (adsorption entropy) with Tables 5, 6, 7 and 9, and the readings stated in the build plan's equations
+    file (ideal-gas fugacities, Kp standard state E1 or E2, phi_v as the total outlet flow at 25 C and 1.013 bar,
+    the high-flow branch for Table 6). The equilibrium constants are the two-term forms quoted by Vanden Bussche
+    and Froment, J. Catal. 161, 1-10 (1996), p. 5. The values are not read from the paper but computed from its
+    equations by a second route; the rows compare nothing with printed numbers except where a row name says so.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-5 to 1e-11) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script c24_check_values.py (plain Python and scipy, no pymrm, no page code; Newton with complex-step Jacobians for the reactor, brentq and a closed-form shift quadratic for the equilibrium, bounded Brent and an implicit-differentiation derivative root for the Fig. 3 maxima, Shomate and rigid-rotor harmonic-oscillator entropies), 2026-12-09"
+  date: 2026-12-09
+  estimated_error: "none beyond floating point for the closed-form rows; the reactor rows carry the Newton tolerance 1e-14 and the root-finder tolerances, within each row's rtol"
+
+conditions: >
+  TC: 499.3 K, 50 bar, y (CO, CO2, H2, CH3OH, H2O) = (0.08, 0.10, 0.79, 0.02, 0.01). IC: 518.15 K, 50 bar,
+  y = (0.10, 0.04, 0.82, 0.03, 0.01). Feed 7 of Table 5 at 499.3 K and 15, 30, 50 bar. R = 8.314 J/(mol K) in eqs
+  46-51; CODATA 2018 constants in the entropy routes. Rows R1_ are the rate law, R2_ the equilibrium, R3_ the
+  spinning basket (Fig. 3) and its small-flow limit, R4_ Table 6, R5_ Table 9; BRK_ rows are the same quantities
+  under a named defect. Units: T in K, fugacities in bar, rates in mol/(s kg), phi_v/W in m3/(s kg), entropies in
+  J/(mol K).
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the conditions"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
