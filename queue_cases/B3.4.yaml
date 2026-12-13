@@ -4,7 +4,7 @@ title: Sohn law of additive reaction times
 catalog_reference: Metall. Trans. (1978)
 priority: P1
 tier: T1
-structures: S1
+structures: [S3, S1]
 status: unclaimed
 reference:
   authors: ["Sohn, H. Y."]
@@ -57,21 +57,24 @@ what_it_carries: >
   numerical criteria for the chemical-control and diffusion-control asymptotic
   regimes "remain identical for all systems considered".
   Passes the E1.1 test outright.
-validation_route: >
-  ANALYTICAL, and unusually strong. The law is an additivity claim that can be
-  tested against a directly solved fluid-solid particle problem in pymrm across
-  the regime map, with the ERROR of the approximation measured rather than
-  asserted, and the "exact for a nonporous solid" claim confirmed as an
-  identity. Both B3.1 (published) and B3.2 (unblocked in the same drop) are the
-  two limits it bridges. No data needed, no figures, NO MAINTAINER.
-notes: >
-  This is the best-shaped page in the section-B half of this drop: a closed-form
-  claim with explicitly stated validity limits, two sibling cases already or
-  newly available to bound it, and a validation route that is a measurement of
-  the approximation's own error. Build after B3.2.
-  Watch the handoff.md "check that cannot fail" trap: if the additivity residual
-  is computed from the same solve that generated both limits, it may be
-  structural. Use an independently discretised particle solve for the reference.
+validation_route: 'ANALYTICAL. The law is tested against an exact pellet solution computed two independent ways
+  (the time-free exposure BVP D1 and Sohn''s own time march of [24]-[25]); its two limits are the closed forms
+  [33] and [35], never a solve. Correction to the 2026-08-05 text: B3.1 and B3.2 are not "the two limits it
+  bridges". B3.1 (nonporous shrinking core) is the case where the law is exact (R1); B3.2 is a semi-infinite slab
+  of grains with no pellet scale, so it has no X and no sigma-hat; only its grain law G (= Sohn [17], g = 6
+  sigma_g^2) is used, as an identity.'
+notes: 'PDF on disk (300 ppi, text layer unusable). The page measures the law''s error instead of asserting it:
+  exact for a nonporous solid; for the porous pellet with Sohn''s kinetics (Erofeev n = 1, 3, sphere) the largest
+  conversion gap is 0.092 (n = 1) and 0.083 (n = 3) at sigma-hat_N = 2.97 and 2.45, the edge of Sohn''s diffusion
+  regime, not at 1 where he says it is largest; a ten times faster k-ramp than Fig. 8 errs more, not less. The
+  varying-concentration case is exact by a time change (derived). Dimensionless throughout; Sh* = inf.'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-09 FROM THE 300 PPI PAGE IMAGES. SOURCE: SOHN, METALL. TRANS. B 9B
+  (1978) 89-96, READ IN FULL; PDF PAGE = JOURNAL PAGE - 88 (FOLIOS ON ALL 8 PAGES). NO TABLE AND NO NUMERICAL
+  DEVIATION PRINTED: THE RESULTS ARE FIGS. 1-8. USED: [2]-[10] (p. 90), [24]-[37] (pp. 91-92), [39]-[42] (p. 94), THE
+  CRITERIA 0.3 AND 3 (pp. 92-93), "THE DEVIATION ... IS LARGEST" AT sigma_N = 1 (p. 92), THE FIG. 7 AND 8 RAMPS (p. 94)
+  AND "MORE RAPIDLY OR LESS RAPIDLY ... BETTER" (p. 95). RE-DERIVED EXACT AS PRINTED: [6], [28], [35], [42]. MISPRINTS:
+  CAPITAL P IN [2] AND IN THE FIG. 1-2 LEGENDS; sigma_N WITHOUT HAT IN THE p. 92 CRITERIA; THREE TYPOS. FIGS. 1-2
+  DIGITISED FOR AN OVERLAY ONLY. STRUCTURE [S3, S1].'
 updated: '2026-08-05'
 doi_source: >
   crossref-auto until 2026-08-05, now verified-against-the-document: the DOI
