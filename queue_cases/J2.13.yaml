@@ -1,0 +1,31 @@
+id: J2.13
+section: J
+title: Paracetamol cooling-antisolvent crystallisation
+catalog_reference: Nagy et al., Journal of Process Control 18 (2008)
+priority: P1
+tier: T2
+structures: S11+S1
+status: needs-paper
+reference:
+  authors:
+  - Nagy, Z. K.
+  - Fujiwara, M.
+  - Braatz, R. D.
+  year: 2008
+  title: Modelling and control of combined cooling and antisolvent crystallization
+    processes
+  container: Journal of Process Control 18 856-864
+  doi: 10.1016/j.jprocont.2008.06.002
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

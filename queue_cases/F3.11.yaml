@@ -1,0 +1,34 @@
+id: F3.11
+section: F
+title: Reactive distillation for fuel ethers with multiplicity
+catalog_reference: Mohl et al., Chemical Engineering Science 54 (1999)
+priority: P3
+tier: T1
+structures: S7+S10
+status: needs-paper
+reference:
+  authors:
+  - Mohl, K.-D.
+  - Kienle, A.
+  - Gilles, E.-D.
+  - Rapmund, P.
+  - Sundmacher, K.
+  - Hoffmann, U.
+  year: 1999
+  title: 'Steady-state multiplicities in reactive distillation columns for the production
+    of fuel ethers MTBE and TAME: theoretical analysis and experimental verification'
+  container: Chemical Engineering Science 54 1029-1043
+  doi: 10.1016/S0009-2509(98)00327-3
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

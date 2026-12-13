@@ -1,0 +1,32 @@
+id: J1.28
+section: J
+title: Continuous multi-column Protein A capture
+catalog_reference: Baur et al., Biotechnology Journal 11 (2016)
+priority: P2
+tier: T3
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Baur, D.
+  - Angarita, M.
+  - Müller-Späth, T.
+  - Steinebach, F.
+  year: 2016
+  title: Comparison of batch and continuous multi-column protein A capture processes
+    by optimal design
+  container: Biotechnology Journal 11 920-931
+  doi: 10.1002/biot.201500481
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

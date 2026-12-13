@@ -1,0 +1,32 @@
+id: J3.38
+section: J
+title: Full-cell 1-D CO2 electrolyser with buffer layer
+catalog_reference: Delacourt et al., Journal of The Electrochemical Society 155 (2008)
+priority: P2
+tier: T2
+structures: S7+S10+S3
+status: needs-paper
+reference:
+  authors:
+  - Delacourt, C.
+  - Ridgway, P. L.
+  - Kerr, J. B.
+  - Newman, J.
+  year: 2008
+  title: Design of an Electrochemical Cell Making Syngas (CO+H2) from CO2 and H2O
+    Reduction at Room Temperature
+  container: Journal of The Electrochemical Society 155 B42
+  doi: 10.1149/1.2801871
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

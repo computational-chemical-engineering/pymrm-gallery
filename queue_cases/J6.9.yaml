@@ -1,0 +1,34 @@
+id: J6.9
+section: J
+title: Photon flux in flow photomicroreactors by actinometry
+catalog_reference: Roibu et al., Scientific Reports 8 (2018)
+priority: P1
+tier: T2
+structures: S2+S6
+status: needs-paper
+reference:
+  authors:
+  - Roibu, A.
+  - Fransen, S.
+  - Leblebici, M. E.
+  - Meir, G.
+  - Van Gerven, T.
+  - Kuhn, S.
+  year: 2018
+  title: An accessible visible-light actinometer for the determination of photon flux
+    and optical pathlength in flow photo microreactors
+  container: Scientific Reports 8 5421
+  doi: 10.1038/s41598-018-23735-2
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

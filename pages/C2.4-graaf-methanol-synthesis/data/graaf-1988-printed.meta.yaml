@@ -1,0 +1,41 @@
+dataset_id: graaf-1988-printed
+title: "Printed constants and scalars of Graaf et al. (1988) used by the page: eqs 46-51, Notation, Table 9"
+status: complete
+
+source:
+  authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+  year: 1988
+  title: "Kinetics of low-pressure methanol synthesis"
+  container: "Chemical Engineering Science 43(12), 3185-3195"
+  doi: "10.1016/0009-2509(88)85127-3"
+  access: >
+    Publisher PDF (scan, Pergamon 1988) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository. DOI resolved on Crossref 2026-12-09;
+    the PDF's own metadata title is its PII 0009-2509(88)85127-3.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Eqs 46-51 (p. 3192), Notation (p. 3194), Table 9 (p. 3193), abstract and text of pp. 3185, 3191"
+  resolution: "PDF pages at 300 dpi (native CCITT bilevel); each entry read from a native-resolution crop of the page image"
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers"
+  date: 2026-12-09
+  estimated_error: "none beyond the printed precision; entries kept as strings, exactly as printed (read with dtype=str); the +- column is the printed confidence interval (eq 52, 99 % F-based, one parameter at a time)"
+
+conditions: >
+  Journal page = PDF page + 3184. Arrhenius forms as printed: value = A exp(E/(R T)) with the printed numerator E (negative for rate constants, positive for adsorption constants), R = 8.314 J/(mol K). Units of the pre-exponentials are not printed with eqs 46-51; they follow from the dimensions of eqs 43-45 (fugacities in bar, rates in mol/(s kg)) and agree with the axis labels of Figs 5-6.
+
+columns:
+  - {name: item, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: pm_printed, unit: "-", description: "printed +- interval, a string"}
+  - {name: unit, unit: "-", description: "unit (stated or from the dimensions of eqs 43-45)"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+  - {name: meaning, unit: "-", description: "what the entry is"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

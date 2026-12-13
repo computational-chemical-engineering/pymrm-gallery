@@ -1,12 +1,21 @@
 id: J6.3
 section: J
 title: Non-thermal plasma reactor (DBD)
-catalog_reference: Bogaerts et al.
+catalog_reference: Bogaerts et al.; Aerts et al., ChemSusChem 8 (2015)
 priority: P3
 tier: T3
 structures: S1
 status: needs-paper
-reference: {}
+reference:
+  authors:
+  - Aerts, R.
+  - Somers, W.
+  - Bogaerts, A.
+  year: 2015
+  title: 'Carbon Dioxide Splitting in a Dielectric Barrier Discharge Plasma: A Combined
+    Experimental and Computational Study'
+  container: ChemSusChem 8 702-716
+  doi: 10.1002/cssc.201402818
 paper:
   on_disk: null
   open_access: null
@@ -14,9 +23,8 @@ paper:
 blocker:
   kind: paper
   question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
+  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
+    PDF requested from zotero.
   artifacts: []
 notes: null
 updated: '2026-07-31'

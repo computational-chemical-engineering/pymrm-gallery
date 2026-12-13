@@ -1,0 +1,30 @@
+id: J3.25
+section: J
+title: Organic redox flow cell, 0-D cycling model
+catalog_reference: Modak & Kwabi, Journal of The Electrochemical Society 168 (2021)
+priority: P1
+tier: T3
+structures: S1+S10
+status: needs-paper
+reference:
+  authors:
+  - Modak, S. V.
+  - Kwabi, D. G.
+  year: 2021
+  title: A Zero-Dimensional Model for Electrochemical Behavior and Capacity Retention
+    in Organic Flow Cells
+  container: Journal of The Electrochemical Society 168 080528
+  doi: 10.1149/1945-7111/ac1c1f
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

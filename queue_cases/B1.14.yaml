@@ -1,0 +1,32 @@
+id: B1.14
+section: B
+title: Fischer-Tropsch Co pellet with local chain growth
+catalog_reference: Vervloet et al., Catalysis Science & Technology 2 (2012)
+priority: P1
+tier: T1
+structures: S3
+status: needs-paper
+reference:
+  authors:
+  - Vervloet, D.
+  - Kapteijn, F.
+  - Nijenhuis, J.
+  - van Ommen, J. R.
+  year: 2012
+  title: 'Fischer-Tropsch reaction-diffusion in a cobalt catalyst particle: aspects
+    of activity and selectivity for a variable chain growth probability'
+  container: Catalysis Science & Technology 2 1221-1233
+  doi: 10.1039/c2cy20060k
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,36 @@
+dataset_id: check-values
+title: "Independent check values for the B3.5 page's functions (test condition TC: 650 degC = 923.15 K, N = 10, eq 6 constants as printed)"
+status: complete
+
+source:
+  authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
+  year: 2018
+  title: "Effect of the Carbonation Temperature on the CO2 Carrying Capacity of CaO"
+  container: "Industrial & Engineering Chemistry Research 57(37), 12595-12599 (2018), Research Note"
+  doi: "10.1021/acs.iecr.8b02111 (standard ACS form; not resolved against Crossref)"
+  access: >
+    The equations are those of the 2018 note: eqs 1 to 5 (p. 12597), eq 6 and its constants (p. 12598), the table printed
+    inside the Figure 2 image (p. 12596) and the 650 degC X_N values (p. 12597), with the page's own choices (R, the minus
+    sign of eq 5, X(0) = 1, the rounding model, the window N = 1..10) stated in the build plan's equations file. The values
+    are not read from the paper but computed from those equations and printed numbers by a second route.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: synthetic            # computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-11 to 1e-8) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script b35_check_values.py (numpy and scipy, no pymrm, no page code; closed forms against mpmath at 40 digits and exact rationals, DOP853 on eq 5 with the minus sign and on the printed sign with an event at X - X_r = 1e10, HiGHS linprog against vertex enumeration, np.polyfit against the closed-form slope, brentq on eq 1, a numpy theta = 1/2 march with the quadratic step root in closed form), 2026-12-09"
+  date: 2026-12-09
+  estimated_error: "none beyond floating point for the closed-form rows; the pole rows carry the event offset 1/(K 1e10), within their rtol 1e-9; the lambda rows carry the linprog tolerance, within 1e-8"
+
+conditions: >
+  Test condition TC: 650 degC (923.15 K), N = 10, alpha_k = 2.55e-2, beta_r = 1.04, E_h = 29.3e3 J/mol, R = 8.314462618 J/(mol K)
+  (CHOSEN; R is not printed), T[K] = T[degC] + 273.15. Per-temperature rows at 725, 650, 550, 500 and 450 degC. Rows R1_ are eq 6
+  and the pole of eq 5 with its printed sign, R2_ the Figure 2 table against eq 6's structure (rounding half a unit of the last
+  printed digit), R3_ the window N = 1..10 against the asymptote X_r, R4_ the 650 degC X_N curves of the note (0.55, 0.075) and
+  of Grasa and Abanades (2006) as quoted by the note (0.52, 0.075), V_ the theta = 1/2 march at one coarse step h = 1/8.
+  E_kappa_CaO is the group V_CaCO3 rho_CaO / M_CaO of eq 2 recomputed from its printed factors. Energies in J/mol; all else dimensionless.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -1,0 +1,30 @@
+id: J3.51
+section: J
+title: 2-D flow-between capacitive deionization cell
+catalog_reference: Hemmatifar et al., The Journal of Physical Chemistry C 119 (2015)
+priority: P3
+tier: T2
+structures: S6+S10+S4
+status: needs-paper
+reference:
+  authors:
+  - Hemmatifar, A.
+  - Stadermann, M.
+  - Santiago, J. G.
+  year: 2015
+  title: Two-Dimensional Porous Electrode Model for Capacitive Deionization
+  container: The Journal of Physical Chemistry C 119 24681-24694
+  doi: 10.1021/acs.jpcc.5b05847
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

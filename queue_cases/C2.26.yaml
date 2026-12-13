@@ -1,0 +1,31 @@
+id: C2.26
+section: C
+title: Acid-catalysed cellulose to HMF and levulinic acid
+catalog_reference: Girisuta et al., Green Chemistry 8 (2006)
+priority: P1
+tier: T1
+structures: S1+S2
+status: needs-paper
+reference:
+  authors:
+  - Girisuta, B.
+  - Janssen, L. P. B. M.
+  - Heeres, H. J.
+  year: 2006
+  title: A kinetic study on the decomposition of 5-hydroxymethylfurfural into levulinic
+    acid
+  container: Green Chemistry 8 701-709
+  doi: 10.1039/b518176c
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

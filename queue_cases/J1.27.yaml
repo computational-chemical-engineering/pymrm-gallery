@@ -1,0 +1,32 @@
+id: J1.27
+section: J
+title: Ligand-assisted displacement chromatography of rare earths
+catalog_reference: Ding et al., Green Chemistry 22 (2020)
+priority: P2
+tier: T3
+structures: S4+S5+S10
+status: needs-paper
+reference:
+  authors:
+  - Ding, Y.
+  - Harvey, D.
+  - Wang, N.-H. L.
+  year: 2020
+  title: Two-zone ligand-assisted displacement chromatography for producing high-purity
+    praseodymium, neodymium, and dysprosium with high yield and high productivity
+    from crude mixtures derived from waste magnets
+  container: Green Chemistry 22 3769-3783
+  doi: 10.1039/d0gc00495b
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

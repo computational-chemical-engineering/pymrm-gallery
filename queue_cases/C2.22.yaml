@@ -1,0 +1,35 @@
+id: C2.22
+section: C
+title: CO-insertion Fischer-Tropsch with full product distribution
+catalog_reference: Todic et al., Industrial & Engineering Chemistry Research 52 (2013)
+priority: P1
+tier: T1
+structures: S1
+status: needs-paper
+reference:
+  authors:
+  - Todic, B.
+  - Bhatelia, T.
+  - Froment, G. F.
+  - Ma, W.
+  - Jacobs, G.
+  - Davis, B. H.
+  - Bukur, D. B.
+  year: 2013
+  title: Kinetic Model of Fischer-Tropsch Synthesis in a Slurry Reactor on Co-Re/Al2O3
+    Catalyst
+  container: Industrial & Engineering Chemistry Research 52 669-679
+  doi: 10.1021/ie3028312
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

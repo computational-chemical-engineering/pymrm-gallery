@@ -1,0 +1,33 @@
+id: I1.26
+section: I
+title: Conductive packed foams for heat-limited tubular reactors
+catalog_reference: Fratalocchi et al., Chemical Engineering Journal 349 (2018)
+priority: P2
+tier: T3
+structures: S6+S7
+status: needs-paper
+reference:
+  authors:
+  - Fratalocchi, L.
+  - Visconti, C. G.
+  - Groppi, G.
+  - Lietti, L.
+  - Tronconi, E.
+  year: 2018
+  title: Intensifying heat transfer in Fischer-Tropsch tubular reactors through the
+    adoption of conductive packed foams
+  container: Chemical Engineering Journal 349 829-837
+  doi: 10.1016/j.cej.2018.05.108
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,31 @@
+id: J3.14
+section: J
+title: PEM electrolyser model with validation (Garcia-Valverde)
+catalog_reference: Garcia-Valverde et al., International Journal of Hydrogen Energy
+  37 (2012)
+priority: P1
+tier: T1
+structures: S1+S10
+status: needs-paper
+reference:
+  authors:
+  - Garcia-Valverde, R.
+  - Espinosa, N.
+  - Urbina, A.
+  year: 2012
+  title: Simple PEM water electrolyser model and experimental validation
+  container: International Journal of Hydrogen Energy 37 1927-1938
+  doi: 10.1016/j.ijhydene.2011.09.027
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

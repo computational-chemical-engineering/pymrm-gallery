@@ -1,0 +1,32 @@
+id: J1.21
+section: J
+title: CO2/H2 adsorption on activated carbon, pre-combustion PSA
+catalog_reference: Casas et al., Adsorption 18 (2012)
+priority: P1
+tier: T2
+structures: S4+S5+S7
+status: needs-paper
+reference:
+  authors:
+  - Casas, N.
+  - Schell, J.
+  - Pini, R.
+  - Mazzotti, M.
+  year: 2012
+  title: 'Fixed bed adsorption of CO2/H2 mixtures on activated carbon: experiments
+    and modeling'
+  container: Adsorption 18 143-161
+  doi: 10.1007/s10450-012-9389-z
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

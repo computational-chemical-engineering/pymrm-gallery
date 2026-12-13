@@ -1,0 +1,28 @@
+id: A2.11
+section: A
+title: 'Packed-bed dispersion: Delgado review and resolved simulations'
+catalog_reference: Delgado, Heat and Mass Transfer 42 (2006)
+priority: P2
+tier: T2
+structures: S4
+status: needs-paper
+reference:
+  authors:
+  - Delgado, J. M. P. Q.
+  year: 2006
+  title: A critical review of dispersion in packed beds
+  container: Heat and Mass Transfer 42 279-310
+  doi: 10.1007/s00231-005-0019-0
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

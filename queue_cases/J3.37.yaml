@@ -1,0 +1,30 @@
+id: J3.37
+section: J
+title: Lithium-sulfur cell, polysulfide model
+catalog_reference: Kumaresan et al., Journal of The Electrochemical Society 155 (2008)
+priority: P2
+tier: T2
+structures: S1+S10+S8
+status: needs-paper
+reference:
+  authors:
+  - Kumaresan, K.
+  - Mikhaylik, Y.
+  - White, R. E.
+  year: 2008
+  title: A Mathematical Model for a Lithium-Sulfur Cell
+  container: Journal of The Electrochemical Society 155 A576
+  doi: 10.1149/1.2937304
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

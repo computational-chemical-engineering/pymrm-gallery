@@ -1,0 +1,31 @@
+id: J7.4
+section: J
+title: Solar ZnO dissociation with an ablative bed
+catalog_reference: Schunk et al., Chemical Engineering Journal 150 (2009)
+priority: P2
+tier: T2
+structures: S4+S12
+status: needs-paper
+reference:
+  authors:
+  - Schunk, L. O.
+  - Lipinski, W.
+  - Steinfeld, A.
+  year: 2009
+  title: Heat transfer model of a solar receiver-reactor for the thermal dissociation
+    of ZnO - Experimental validation at 10 kW and scale-up to 1 MW
+  container: Chemical Engineering Journal 150 502-508
+  doi: 10.1016/j.cej.2009.03.012
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

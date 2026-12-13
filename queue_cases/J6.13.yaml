@@ -1,0 +1,30 @@
+id: J6.13
+section: J
+title: CO2 vibrational kinetics in microwave plasma
+catalog_reference: Kozak & Bogaerts, Plasma Sources Science and Technology 23 (2014)
+priority: P3
+tier: T2
+structures: S1
+status: needs-paper
+reference:
+  authors:
+  - Kozak, T.
+  - Bogaerts, A.
+  year: 2014
+  title: 'Splitting of CO2 by vibrational excitation in non-equilibrium plasmas: a
+    reaction kinetics model'
+  container: Plasma Sources Science and Technology 23 045004
+  doi: 10.1088/0963-0252/23/4/045004
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

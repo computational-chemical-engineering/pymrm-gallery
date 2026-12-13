@@ -1,0 +1,29 @@
+id: J3.20
+section: J
+title: Concentrated LiPF6 electrolyte transport properties
+catalog_reference: Valoen & Reimers, Journal of The Electrochemical Society 152 (2005)
+priority: P1
+tier: T1
+structures: S4+S10
+status: needs-paper
+reference:
+  authors:
+  - Valoen, L. O.
+  - Reimers, J. N.
+  year: 2005
+  title: Transport Properties of LiPF6-Based Li-Ion Battery Electrolytes
+  container: Journal of The Electrochemical Society 152 A882
+  doi: 10.1149/1.1872737
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

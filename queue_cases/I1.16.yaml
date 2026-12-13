@@ -1,0 +1,29 @@
+id: I1.16
+section: I
+title: Gas-liquid mass transfer in Taylor flow
+catalog_reference: van Baten & Krishna, Chemical Engineering Science 59 (2004)
+priority: P1
+tier: T1
+structures: S6+S4
+status: needs-paper
+reference:
+  authors:
+  - van Baten, J. M.
+  - Krishna, R.
+  year: 2004
+  title: CFD simulations of mass transfer from Taylor bubbles rising in circular capillaries
+  container: Chemical Engineering Science 59 2535-2545
+  doi: 10.1016/j.ces.2004.03.010
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

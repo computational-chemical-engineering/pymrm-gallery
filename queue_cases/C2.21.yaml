@@ -1,0 +1,35 @@
+id: C2.21
+section: C
+title: Methanol synthesis kinetic models compared on one data set
+catalog_reference: Slotboom et al., Chemical Engineering Journal 389 (2020)
+priority: P1
+tier: T1
+structures: S1+S2
+status: needs-paper
+reference:
+  authors:
+  - Slotboom, Y.
+  - Bos, M. J.
+  - Pieper, J.
+  - Vrieswijk, V.
+  - Likozar, B.
+  - Kersten, S. R. A.
+  - Brilman, D. W. F.
+  year: 2020
+  title: Critical assessment of steady-state kinetic models for the synthesis of methanol
+    over an industrial Cu/ZnO/Al2O3 catalyst
+  container: Chemical Engineering Journal 389 124181
+  doi: 10.1016/j.cej.2020.124181
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

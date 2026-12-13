@@ -1,0 +1,34 @@
+id: J3.45
+section: J
+title: CO2 GDE flow cell at high single-pass conversion
+catalog_reference: Kas et al., ACS Sustainable Chemistry & Engineering 9 (2021)
+priority: P2
+tier: T3
+structures: S2+S8+S10
+status: needs-paper
+reference:
+  authors:
+  - Kas, R.
+  - Star, A. G.
+  - Yang, K.
+  - Van Cleve, T.
+  - Neyerlin, K. C.
+  - Smith, W. A.
+  year: 2021
+  title: Along the Channel Gradients Impact on the Spatioactivity of Gas Diffusion
+    Electrodes at High Conversions during CO2 Electroreduction
+  container: ACS Sustainable Chemistry & Engineering 9 1286-1296
+  doi: 10.1021/acssuschemeng.0c07694
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,32 @@
+id: C2.34
+section: C
+title: Pd methane oxidation kinetics, dry and wet
+catalog_reference: 'Hurtado et al., Applied Catalysis B: Environmental 51 (2004)'
+priority: P2
+tier: T2
+structures: S2+S1
+status: needs-paper
+reference:
+  authors:
+  - Hurtado, P.
+  - Ordonez, S.
+  - Sastre, H.
+  - Diez, F. V.
+  year: 2004
+  title: Development of a kinetic model for the oxidation of methane over Pd/Al2O3
+    at dry and wet conditions
+  container: 'Applied Catalysis B: Environmental 51 229-238'
+  doi: 10.1016/j.apcatb.2004.03.006
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

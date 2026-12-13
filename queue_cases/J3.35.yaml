@@ -1,0 +1,33 @@
+id: J3.35
+section: J
+title: Flow-through porous electrode mass transfer
+catalog_reference: Milshtein et al., Journal of The Electrochemical Society 164 (2017)
+priority: P2
+tier: T2
+structures: S3+S4+S5
+status: needs-paper
+reference:
+  authors:
+  - Milshtein, J. D.
+  - Tenny, K. M.
+  - Barton, J. L.
+  - Drake, J.
+  - Darling, R. M.
+  - Brushett, F. R.
+  year: 2017
+  title: Quantifying Mass Transfer Rates in Redox Flow Batteries
+  container: Journal of The Electrochemical Society 164 E3265-E3275
+  doi: 10.1149/2.0201711jes
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,31 @@
+id: J4.13
+section: J
+title: One-stage partial nitritation-anammox biofilm
+catalog_reference: Hao et al., Biotechnology and Bioengineering 77 (2002)
+priority: P1
+tier: T1
+structures: S3+S7
+status: needs-paper
+reference:
+  authors:
+  - Hao, X.
+  - Heijnen, J. J.
+  - van Loosdrecht, M. C. M.
+  year: 2002
+  title: Sensitivity analysis of a biofilm model describing a one-stage completely
+    autotrophic nitrogen removal (CANON) process
+  container: Biotechnology and Bioengineering 77 266-277
+  doi: 10.1002/bit.10105
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,43 @@
+dataset_id: criado-2018-fig2-table
+title: "Criado, Arias & Abanades (2018) Fig. 2 table - eq 1 fitted to (X_K-D)_N at five carbonation temperatures (k, X_r as printed)"
+status: complete
+
+source:
+  authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
+  year: 2018
+  container: "Industrial & Engineering Chemistry Research 57(37), 12595-12599 (2018), Research Note"
+  doi: "10.1021/acs.iecr.8b02111 (standard ACS form; not resolved against Crossref)"
+  access: "institutional subscription, TU Eindhoven (lawful access); PDF not redistributed"
+  licence: "not redistributable; only these ten printed numbers and their labels are stored"
+
+conditions: >
+  Fitted parameters, not measurements. Each row is the paper's fit of eq 1 (X_N = 1/(1/(1 - X_r) + k N) + X_r,
+  "the equation proposed by Grasa et al.", p. 12597) to its (X_K-D)_N points, N = 1..10, at one carbonation
+  temperature: 15 vol % CO2 in air, 5 min carbonation, calcination at 900 deg C in air, Imeco limestone
+  (98.7 % CaCO3), 63-100 um, about 3 mg in a TG (pp. 12595-12596). (X_K-D)_N is the conversion at the end of the
+  fast kinetically controlled stage (p. 12597). Fit method, weights and parameter uncertainty are not printed.
+
+acquisition:
+  method: table                # the table printed inside the Figure 2 image, transcribed as printed numbers; nothing digitised
+  figure: "Figure 2 (p. 12596, right column, bottom; PDF p. 2): the table in the upper right of the plot frame"
+  tool: "poppler pdftoppm -r 300 of PDF p. 2 (the figure is an embedded 600 ppi greyscale raster); PIL crop x 1720-2280, y 2090-2400"
+  procedure: >
+    The table cells were read as text from the crop: columns Symbol, Temperature (degC), k, X_r. Every digit is
+    sharp at 300 ppi; the text layer of the PDF does not contain them (they are part of the image). The values are
+    stored as printed (k to two decimals, X_r to three); a printed entry stands for half a unit of its last digit
+    either side. No marker or curve in Figs. 1-3 was digitised.
+  operator: "Claude Opus 5.5 (assisted), planner for B3.5"
+  date: 2026-12-09
+  estimated_error: "none from reading (printed digits); rounding half a unit of the last printed digit: k +-0.005, X_r +-0.0005"
+
+columns:
+  - {name: symbol, unit: "-", description: "marker of the series in Figs. 2 and 3"}
+  - {name: T_degC, unit: "degC", description: "carbonation temperature as printed"}
+  - {name: k, unit: "1 per cycle (dimensionless)", description: "deactivation constant of eq 1, fitted"}
+  - {name: X_r, unit: "mol CO2 / mol CaO (dimensionless)", description: "residual conversion of eq 1, fitted"}
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991);
+  extraction for scientific research is covered by Art. 15n Auteurswet
+  (DSM Art. 3). The Figure 2 image is NOT reproduced; only the ten printed
+  numbers and their row labels are stored.

@@ -1,0 +1,28 @@
+id: A3.16
+section: A
+title: Gunn Nusselt correlation and its DNS successors
+catalog_reference: Gunn, International Journal of Heat and Mass Transfer 21 (1978)
+priority: P1
+tier: T1
+structures: S3+S4
+status: needs-paper
+reference:
+  authors:
+  - Gunn, D. J.
+  year: 1978
+  title: Transfer of heat or mass to particles in fixed and fluidised beds
+  container: International Journal of Heat and Mass Transfer 21 467-476
+  doi: 10.1016/0017-9310(78)90080-7
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

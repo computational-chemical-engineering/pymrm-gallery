@@ -1,0 +1,33 @@
+id: J3.40
+section: J
+title: Transient vanadium flow battery with membrane crossover
+catalog_reference: Knehr et al., Journal of The Electrochemical Society 159 (2012)
+priority: P2
+tier: T2
+structures: S4+S7+S10
+status: needs-paper
+reference:
+  authors:
+  - Knehr, K. W.
+  - Agar, E.
+  - Dennison, C. R.
+  - Kalidindi, A. R.
+  - Kumbur, E. C.
+  year: 2012
+  title: A Transient Vanadium Flow Battery Model Incorporating Vanadium Crossover
+    and Water Transport through the Membrane
+  container: Journal of The Electrochemical Society 159 A1446-A1459
+  doi: 10.1149/2.017209jes
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'
