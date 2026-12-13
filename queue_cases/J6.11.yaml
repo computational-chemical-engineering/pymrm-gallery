@@ -5,7 +5,7 @@ catalog_reference: Vermeiren & Bogaerts, The Journal of Physical Chemistry C 124
 priority: P2
 tier: T3
 structures: S2+S1
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Vermeiren, V.
@@ -15,15 +15,12 @@ reference:
   container: The Journal of Physical Chemistry C 124 18401-18415
   doi: 10.1021/acs.jpcc.0c04257
 paper:
-  on_disk: null
+  on_disk: [Vermeiren2020-plasma-co2-conversion-quench-or-JPCC124-18401-repository-copy.pdf, Wang2017-gliding-arc-plasma-co2-conversion-ChemEngJ330-11-repository-copy.pdf, Sun2017-co-2-conversion-gliding-arc-JCO2Util17-220-repository-copy.pdf]
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 3 of 3 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

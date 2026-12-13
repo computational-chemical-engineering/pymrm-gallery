@@ -5,7 +5,7 @@ catalog_reference: Chen et al., Journal of The Electrochemical Society 167 (2020
 priority: P1
 tier: T1
 structures: S8+S10+S3
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Chen, C.-H.
@@ -20,15 +20,12 @@ reference:
   container: Journal of The Electrochemical Society 167 080534
   doi: 10.1149/1945-7111/ab9050
 paper:
-  on_disk: null
+  on_disk: [Chen2020-development-experimental-techniques-parameterization-multi-JElectrochemSoc167-080534.pdf, Ecker2015-parameterization-physico-chemical-model-lithium-JElectrochemSoc162-A1836.pdf, Ecker2015-parameterization-physico-chemical-model-lithium-JElectrochemSoc162-A1849.pdf, Schmalstieg2018-full-cell-parameterization-high-power-JElectrochemSoc165-A3799.pdf]
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

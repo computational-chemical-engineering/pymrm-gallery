@@ -5,7 +5,7 @@ catalog_reference: Bogaerts et al.; Aerts et al., ChemSusChem 8 (2015)
 priority: P3
 tier: T3
 structures: S1
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Aerts, R.
@@ -17,14 +17,11 @@ reference:
   container: ChemSusChem 8 702-716
   doi: 10.1002/cssc.201402818
 paper:
-  on_disk: null
+  on_disk: Aerts2015-carbon-dioxide-splitting-dielectric-barrier-ChemSusChem8-702-repository-copy.pdf
   open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
-    PDF requested from zotero.
-  artifacts: []
+  checked: '2026-12-13'
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 1 of 1 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+blocker: null
 notes: null
-updated: '2026-07-31'
+updated: '2026-12-13'

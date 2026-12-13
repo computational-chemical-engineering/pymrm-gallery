@@ -5,7 +5,7 @@ catalog_reference: Ni, International Journal of Hydrogen Energy 37 (2012)
 priority: P2
 tier: T3
 structures: S6+S7+S9+S10
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Ni, M.
@@ -15,15 +15,12 @@ reference:
   container: International Journal of Hydrogen Energy 37 6389-6399
   doi: 10.1016/j.ijhydene.2012.01.072
 paper:
-  on_disk: null
+  on_disk: Ni2012-2d-thermal-modeling-solid-oxide-IJHE37-6389.pdf
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

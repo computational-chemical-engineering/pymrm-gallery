@@ -5,7 +5,7 @@ catalog_reference: Matros & Bunimovich, Catal. Rev. 38 (1996)
 priority: P1
 tier: T1
 structures: S4
-status: needs-paper
+status: unclaimed
 reference:
   authors: ["Matros, Y. Sh.", "Bunimovich, G. A."]
   year: 1996
@@ -15,30 +15,17 @@ reference:
     Unchanged from the 2026-07-31 record and still NOT verified against a
     document - the paper is not on disk.
 paper:
-  on_disk: null
+  on_disk: Matros1996-reverse-flow-fixed-bed-catalytic-reactors-CatalRev38-1.pdf
   open_access: null
-  checked: '2026-08-05'
-blocker:
-  kind: paper
-  question: >
-    Does the Vanden Bussche & Froment (1996) reversed-flow paper now on disk
-    carry enough of the reverse-flow reactor model to source I1.7 by the
-    AGENTS.md reprint route? It states the principle ("a bell shaped temperature
-    wave is generated in a fixed bed, by alternating the direction of the feed
-    flow at fixed intervals"), simulates a reversed-flow reactor as its baseline,
-    and reports its drawbacks quantitatively - but it is about the STAR
-    variant, on one chemistry, and it does not review or derive the general
-    reverse-flow model that I1.7 names. ANSWER THIS BEFORE REQUESTING MATROS &
-    BUNIMOVICH.
-  detail: >
-    Matros & Bunimovich, Catal. Rev. 38 (1996), is not on disk and no
-    open-access copy has been found.
-  artifacts: []
+  checked: '2026-12-13'
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 near_miss_on_disk: >
   `VandenBussche1996-STAR-reversed-flow-methanol-CJChE74-729.pdf` - Vanden Bussche, K. M. &
   Froment, G. F., Can. J. Chem. Eng. 74 (1996) 729-734. Arrived 2026-08-05.
   Recorded so nobody identifies it twice. It is mapped to D3.3; it is NOT C2.5
   (see queue_cases/C2.5.yaml) and it is not, on its own, I1.7.
 notes: null
-updated: '2026-08-05'
+updated: '2026-12-13'
 doi_source: 'crossref-auto — unverified.'

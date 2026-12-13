@@ -5,7 +5,7 @@ catalog_reference: Girisuta et al., Green Chemistry 8 (2006)
 priority: P1
 tier: T1
 structures: S1+S2
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Girisuta, B.
@@ -17,15 +17,12 @@ reference:
   container: Green Chemistry 8 701-709
   doi: 10.1039/b518176c
 paper:
-  on_disk: null
+  on_disk: [Girisuta2006-kinetic-decomposition-5-hydroxymethylfurfural-levulinic-GreenChem8-701-repository-copy.pdf, Girisuta2007-kinetic-acid-catalyzed-hydrolysis-cellulose-IECR46-1696-repository-copy.pdf, Fachri2015-experimental-kinetic-modeling-sulfuric-acid-ACSSusChemEng3-3024-repository-copy.pdf]
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 3 of 3 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

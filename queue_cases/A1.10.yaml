@@ -5,7 +5,7 @@ catalog_reference: Beetstra et al., AIChE Journal 53 (2007)
 priority: P1
 tier: T1
 structures: S3+S1
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Beetstra, R.
@@ -17,15 +17,12 @@ reference:
   container: AIChE Journal 53 489-501
   doi: 10.1002/aic.11065
 paper:
-  on_disk: null
+  on_disk: [Beetstra2007-drag-force-intermediate-reynolds-number-AIChEJ53-489.pdf, Tenneti2011-drag-law-monodisperse-gassolid-systems-IJMF37-1072.pdf, Tang2015-new-drag-correlation-fully-resolved-AIChEJ61-688.pdf, Hill2001-moderate-reynolds-number-flows-ordered-random-arrays-JFM448-243.pdf]
   open_access: false
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

@@ -5,18 +5,14 @@ catalog_reference: Palsson
 priority: P3
 tier: T1
 structures: ''
-status: needs-paper
+status: unclaimed
 reference: {}
 paper:
-  on_disk: null
+  on_disk: Orth2010-what-is-flux-balance-analysis-NatBiotechnol28-245-PMC-author-manuscript.pdf
   open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
-  artifacts: []
+  checked: '2026-12-13'
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: null
-updated: '2026-07-31'
+updated: '2026-12-13'
