@@ -1,0 +1,32 @@
+id: I1.29
+section: I
+title: Sorption-enhanced DME synthesis
+catalog_reference: van Kampen et al., Journal of CO2 Utilization 37 (2020)
+priority: P2
+tier: T3
+structures: S4+S5+S7
+status: needs-paper
+reference:
+  authors:
+  - van Kampen, J.
+  - Boon, J.
+  - Vente, J.
+  - van Sint Annaland, M.
+  year: 2020
+  title: 'Sorption enhanced dimethyl ether synthesis for high efficiency carbon conversion:
+    Modelling and cycle design'
+  container: Journal of CO2 Utilization 37 295-308
+  doi: 10.1016/j.jcou.2019.12.021
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

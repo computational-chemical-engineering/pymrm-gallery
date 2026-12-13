@@ -1,0 +1,32 @@
+id: J3.43
+section: J
+title: Bipolar membrane electrodialysis process model
+catalog_reference: Culcasi et al., Chemical Engineering Journal 437 (2022)
+priority: P2
+tier: T3
+structures: S2+S1+S10
+status: needs-paper
+reference:
+  authors:
+  - Culcasi, A.
+  - Gurreri, L.
+  - Cipollina, A.
+  - Tamburini, A.
+  - Micale, G.
+  year: 2022
+  title: A comprehensive multi-scale model for bipolar membrane electrodialysis (BMED)
+  container: Chemical Engineering Journal 437 135317
+  doi: 10.1016/j.cej.2022.135317
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

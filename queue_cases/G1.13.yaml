@@ -1,0 +1,32 @@
+id: G1.13
+section: G
+title: Flow-through reductive catalytic fractionation of lignin
+catalog_reference: Anderson et al., ACS Sustainable Chemistry & Engineering 6 (2018)
+priority: P2
+tier: T3
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Anderson, E. M.
+  - Stone, M. L.
+  - Hülsey, M. J.
+  - Beckham, G. T.
+  year: 2018
+  title: Kinetic Studies of Lignin Solvolysis and Reduction by Reductive Catalytic
+    Fractionation Decoupled in Flow-Through Reactors
+  container: ACS Sustainable Chemistry & Engineering 6 7951-7959
+  doi: 10.1021/acssuschemeng.8b01256
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,33 @@
+id: J4.18
+section: J
+title: Syngas and CO2 gas fermentation in a bubble column
+catalog_reference: Benalcázar et al., Biotechnology for Biofuels 13 (2020)
+priority: P2
+tier: T3
+structures: S4+S7+S10
+status: needs-paper
+reference:
+  authors:
+  - Benalcázar, E. A.
+  - Noorman, H. J.
+  - Maciel Filho, R.
+  - Posada, J. A.
+  year: 2020
+  title: 'Modeling ethanol production through gas fermentation: a biothermodynamics
+    and mass transfer-based hybrid model for microbial growth in a large-scale bubble
+    column bioreactor'
+  container: Biotechnology for Biofuels 13 59
+  doi: 10.1186/s13068-020-01695-y
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

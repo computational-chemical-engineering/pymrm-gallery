@@ -1,0 +1,32 @@
+id: I1.25
+section: I
+title: Methane CPOX on Rh foam with spatial profiles
+catalog_reference: Schwiedernoch et al., Chemical Engineering Science 58 (2003)
+priority: P2
+tier: T2
+structures: S7+S4+S10
+status: needs-paper
+reference:
+  authors:
+  - Schwiedernoch, R.
+  - Tischer, S.
+  - Correa, C.
+  - Deutschmann, O.
+  year: 2003
+  title: Experimental and numerical study on the transient behavior of partial oxidation
+    of methane in a catalytic monolith
+  container: Chemical Engineering Science 58 633-642
+  doi: 10.1016/S0009-2509(02)00589-4
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

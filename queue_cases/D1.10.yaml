@@ -1,0 +1,31 @@
+id: D1.10
+section: D
+title: Slender packed beds from resolved simulations
+catalog_reference: S6
+priority: P2
+tier: T2
+structures: S6
+status: needs-paper
+reference:
+  authors:
+  - Das, S.
+  - Deen, N. G.
+  - Kuipers, J. A. M.
+  year: 2017
+  title: A DNS study of flow and heat transfer through slender fixed-bed reactors
+    randomly packed with spherical particles
+  container: Chemical Engineering Science 160 1-19
+  doi: 10.1016/j.ces.2016.11.008
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,31 @@
+id: J3.42
+section: J
+title: CO2 electroreduction MEA with carbonate crossover
+catalog_reference: Weng et al., Energy & Environmental Science 12 (2019)
+priority: P2
+tier: T3
+structures: S7+S10+S9
+status: needs-paper
+reference:
+  authors:
+  - Weng, L.-C.
+  - Bell, A. T.
+  - Weber, A. Z.
+  year: 2019
+  title: 'Towards membrane-electrode assembly systems for CO2 reduction: a modeling
+    study'
+  container: Energy & Environmental Science 12 1950-1968
+  doi: 10.1039/C9EE00909D
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

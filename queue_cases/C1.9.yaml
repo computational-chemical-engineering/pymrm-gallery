@@ -1,0 +1,30 @@
+id: C1.9
+section: C
+title: First-principles kMC TOF with stagnation-flow transport
+catalog_reference: Matera & Reuter, Physical Review B 82 (2010)
+priority: P3
+tier: T3
+structures: S3+S10
+status: needs-paper
+reference:
+  authors:
+  - Matera, S.
+  - Reuter, K.
+  year: 2010
+  title: 'Transport limitations and bistability for in situ CO oxidation at RuO2(110):
+    First-principles based multiscale modeling'
+  container: Physical Review B 82 085446
+  doi: 10.1103/PhysRevB.82.085446
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,28 @@
+id: I2.2
+section: I
+title: Thermal runaway in microwave-heated materials
+catalog_reference: Kriegsmann, Journal of Applied Physics 71 (1992)
+priority: P2
+tier: T2
+structures: S3
+status: needs-paper
+reference:
+  authors:
+  - Kriegsmann, G. A.
+  year: 1992
+  title: 'Thermal runaway in microwave heated ceramics: A one-dimensional model'
+  container: Journal of Applied Physics 71 1960-1966
+  doi: 10.1063/1.351191
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

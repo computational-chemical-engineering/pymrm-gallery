@@ -1,0 +1,30 @@
+id: J3.31
+section: J
+title: LiFePO4 electrode, shrinking-core discharge
+catalog_reference: Srinivasan & Newman, Journal of The Electrochemical Society 151
+  (2004)
+priority: P2
+tier: T1
+structures: S12+S8+S10
+status: needs-paper
+reference:
+  authors:
+  - Srinivasan, V.
+  - Newman, J.
+  year: 2004
+  title: Discharge Model for the Lithium Iron-Phosphate Electrode
+  container: Journal of The Electrochemical Society 151 A1517
+  doi: 10.1149/1.1785012
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

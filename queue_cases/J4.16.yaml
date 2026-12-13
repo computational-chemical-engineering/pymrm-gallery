@@ -1,0 +1,31 @@
+id: J4.16
+section: J
+title: Aerobic granular sludge SBR
+catalog_reference: de Kreuk et al., Biotechnology and Bioengineering 97 (2007)
+priority: P2
+tier: T2
+structures: S3+S4+S7
+status: needs-paper
+reference:
+  authors:
+  - de Kreuk, M. K.
+  - Picioreanu, C.
+  - Hosseini, M.
+  - Xavier, J. B.
+  year: 2007
+  title: 'Kinetic model of a granular sludge SBR: Influences on nutrient removal'
+  container: Biotechnology and Bioengineering 97 801-815
+  doi: 10.1002/bit.21196
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

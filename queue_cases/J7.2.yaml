@@ -1,0 +1,34 @@
+id: J7.2
+section: J
+title: Ceria redox kinetics and oxygen diffusion
+catalog_reference: Bulfin et al., The Journal of Physical Chemistry C 117 (2013)
+priority: P1
+tier: T2
+structures: S1+S3+S4
+status: needs-paper
+reference:
+  authors:
+  - Bulfin, B.
+  - Lowe, A. J.
+  - Keogh, K. A.
+  - Murphy, B. E.
+  - Luebben, O.
+  - Krasnikov, S. A.
+  - Shvets, I. V.
+  year: 2013
+  title: Analytical Model of CeO2 Oxidation and Reduction
+  container: The Journal of Physical Chemistry C 117 24129-24137
+  doi: 10.1021/jp406578z
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

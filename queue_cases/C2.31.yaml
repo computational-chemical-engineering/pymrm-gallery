@@ -1,0 +1,32 @@
+id: C2.31
+section: C
+title: Explicit CO2 solubility in aqueous alkanolamines
+catalog_reference: Gabrielsen et al., Industrial & Engineering Chemistry Research
+  44 (2005)
+priority: P1
+tier: T2
+structures: S10
+status: needs-paper
+reference:
+  authors:
+  - Gabrielsen, J.
+  - Michelsen, M. L.
+  - Stenby, E. H.
+  - Kontogeorgis, G. M.
+  year: 2005
+  title: A Model for Estimating CO2 Solubility in Aqueous Alkanolamines
+  container: Industrial & Engineering Chemistry Research 44 3348-3354
+  doi: 10.1021/ie048857i
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

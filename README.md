@@ -82,9 +82,9 @@ Colab: each page has an "Open in Colab" and a "Download notebook" badge.
 |---|---|
 | [`docs/handoff.md`](docs/handoff.md) | **Start here.** Current state, papers and API access, what to build next, and the lessons worth not relearning |
 | [`docs/taxonomy.md`](docs/taxonomy.md) | Classification scheme: physical domain, mathematical structure codes (`S1`–`S13`), model tiers, build priorities, the page contract |
-| [`docs/catalog-A-foundations.md`](docs/catalog-A-foundations.md) | Transport closures, catalyst particle models, reaction kinetics (98 entries) |
-| [`docs/catalog-B-reactors.md`](docs/catalog-B-reactors.md) | Fixed bed, fluidised bed, bubble column, trickle bed, membrane, structured/intensified (104 entries) |
-| [`docs/catalog-C-adjacent.md`](docs/catalog-C-adjacent.md) | Adsorption, crystallisation/PBE, electrochemical, biochemical, polymerisation, emerging (64 entries) |
+| [`docs/catalog-A-foundations.md`](docs/catalog-A-foundations.md) | Transport closures, catalyst particle models, reaction kinetics (135 entries) |
+| [`docs/catalog-B-reactors.md`](docs/catalog-B-reactors.md) | Fixed bed, fluidised bed, bubble column, trickle bed, membrane, structured/intensified, electrified (156 entries) |
+| [`docs/catalog-C-adjacent.md`](docs/catalog-C-adjacent.md) | Adsorption, crystallisation/PBE, electrochemical, biochemical, polymerisation, emerging, solar thermochemical, pharmaceutical (151 entries) |
 | [`docs/pdf-requests.md`](docs/pdf-requests.md) | Papers still needed to build planned pages, in priority order, with what each one is needed for |
 | [`docs/pdf-findings.md`](docs/pdf-findings.md) | What was found in the papers already supplied, and what remains to extract from each |
 | [`docs/data-strategy.md`](docs/data-strategy.md) | Where experimental data comes from, the legal position on digitising figures, the provenance sidecar format |
@@ -92,8 +92,9 @@ Colab: each page has an "Open in Colab" and a "Download notebook" badge.
 
 ## Scope at a glance
 
-**266 models** catalogued across ten sections, 154 of them flagged as realistic
-first-wave pages. The classification is deliberately two-dimensional:
+**442 models** catalogued across ten sections, 220 of them flagged as realistic
+first-wave pages (266 from the first survey of 2026-07, 176 added on 2026-12-13 from a
+survey of 2000 to 2026, see [`docs/catalog-extension-2026-12.yaml`](docs/catalog-extension-2026-12.yaml)). The classification is deliberately two-dimensional:
 by physical domain (what a human browses) and by mathematical structure (what an
 agent matches on). The structure axis is what lets a bioengineer looking at
 diffusion-limited enzyme kinetics discover that it is the same model as a

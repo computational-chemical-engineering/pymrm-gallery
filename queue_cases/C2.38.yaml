@@ -1,0 +1,31 @@
+id: C2.38
+section: C
+title: Methylcyclohexane dehydrogenation on Pt/Al2O3
+catalog_reference: Usman et al., Industrial & Engineering Chemistry Research 51 (2012)
+priority: P2
+tier: T3
+structures: S1+S2
+status: needs-paper
+reference:
+  authors:
+  - Usman, M. R.
+  - Cresswell, D. L.
+  - Garforth, A. A.
+  year: 2012
+  title: Detailed Reaction Kinetics for the Dehydrogenation of Methylcyclohexane over
+    Pt Catalyst
+  container: Industrial & Engineering Chemistry Research 51 158-170
+  doi: 10.1021/ie201539v
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

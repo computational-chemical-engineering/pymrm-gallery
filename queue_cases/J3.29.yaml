@@ -1,0 +1,33 @@
+id: J3.29
+section: J
+title: Lithium plating and the ageing knee
+catalog_reference: Yang et al., Journal of Power Sources 360 (2017)
+priority: P2
+tier: T1
+structures: S8+S10+S1
+status: needs-paper
+reference:
+  authors:
+  - Yang, X.-G.
+  - Leng, Y.
+  - Zhang, G.
+  - Ge, S.
+  - Wang, C.-Y.
+  year: 2017
+  title: 'Modeling of lithium plating induced aging of lithium-ion batteries: Transition
+    from linear to nonlinear aging'
+  container: Journal of Power Sources 360 28-40
+  doi: 10.1016/j.jpowsour.2017.05.110
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

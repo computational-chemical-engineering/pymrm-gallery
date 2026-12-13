@@ -1,0 +1,32 @@
+id: B2.7
+section: B
+title: Propane dehydrogenation with coke formation
+catalog_reference: 'Lobera et al., Applied Catalysis A: General 349 (2008)'
+priority: P1
+tier: T2
+structures: S2+S4
+status: needs-paper
+reference:
+  authors:
+  - Lobera, M. P.
+  - Tellez, C.
+  - Herguido, J.
+  - Menendez, M.
+  year: 2008
+  title: Transient kinetic modelling of propane dehydrogenation over a Pt-Sn-K/Al2O3
+    catalyst
+  container: 'Applied Catalysis A: General 349 156-164'
+  doi: 10.1016/j.apcata.2008.07.025
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

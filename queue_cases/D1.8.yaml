@@ -1,0 +1,30 @@
+id: D1.8
+section: D
+title: Radial voidage and velocity in narrow packed tubes
+catalog_reference: S3+S10
+priority: P1
+tier: T1
+structures: S3+S10
+status: needs-paper
+reference:
+  authors:
+  - Vortmeyer, D.
+  - Schuster, J.
+  year: 1983
+  title: Evaluation of steady flow profiles in rectangular and circular packed beds
+    by a variational method
+  container: Chemical Engineering Science 38 1691-1699
+  doi: 10.1016/0009-2509(83)85026-X
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,31 @@
+id: I1.14
+section: I
+title: Open-cell foam pressure drop and mass transfer
+catalog_reference: Giani et al., Industrial & Engineering Chemistry Research 44 (2005)
+priority: P1
+tier: T1
+structures: S2+S3
+status: needs-paper
+reference:
+  authors:
+  - Giani, L.
+  - Groppi, G.
+  - Tronconi, E.
+  year: 2005
+  title: Mass-transfer characterization of metallic foams as supports for structured
+    catalysts
+  container: Industrial & Engineering Chemistry Research 44 4993-5002
+  doi: 10.1021/ie0490886
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

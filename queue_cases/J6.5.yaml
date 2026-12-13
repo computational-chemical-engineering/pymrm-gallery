@@ -1,12 +1,19 @@
 id: J6.5
 section: J
 title: Sonochemical reactor
-catalog_reference: —
+catalog_reference: Storey & Szeri, Proceedings of the Royal Society A 456 (2000)
 priority: P3
 tier: T3
 structures: S1
 status: needs-paper
-reference: {}
+reference:
+  authors:
+  - Storey, B. D.
+  - Szeri, A. J.
+  year: 2000
+  title: Water vapour, sonoluminescence and sonochemistry
+  container: Proceedings of the Royal Society A 456 1685-1709
+  doi: 10.1098/rspa.2000.0582
 paper:
   on_disk: null
   open_access: null
@@ -14,9 +21,8 @@ paper:
 blocker:
   kind: paper
   question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
+  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
+    PDF requested from zotero.
   artifacts: []
 notes: null
 updated: '2026-07-31'

@@ -1,0 +1,31 @@
+id: H2.3
+section: H
+title: Gas permeation with real-gas and non-ideal effects
+catalog_reference: Scholz et al., Industrial & Engineering Chemistry Research 52 (2013)
+priority: P2
+tier: T2
+structures: S2+S7+S10
+status: needs-paper
+reference:
+  authors:
+  - Scholz, M.
+  - Harlacher, T.
+  - Melin, T.
+  - Wessling, M.
+  year: 2013
+  title: Modeling Gas Permeation by Linking Nonideal Effects
+  container: Industrial & Engineering Chemistry Research 52 1079-1088
+  doi: 10.1021/ie202689m
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

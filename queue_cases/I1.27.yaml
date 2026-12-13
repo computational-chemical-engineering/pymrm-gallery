@@ -1,0 +1,32 @@
+id: I1.27
+section: I
+title: Heat transfer in 3D-printed POCS
+catalog_reference: Busse et al., Chemical Engineering and Processing - Process Intensification
+  124 (2018)
+priority: P2
+tier: T3
+structures: S6
+status: needs-paper
+reference:
+  authors:
+  - Busse, C.
+  - Freund, H.
+  - Schwieger, W.
+  year: 2018
+  title: Intensification of heat transfer in catalytic reactors by additively manufactured
+    periodic open cellular structures (POCS)
+  container: Chemical Engineering and Processing - Process Intensification 124 199-214
+  doi: 10.1016/j.cep.2018.01.023
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

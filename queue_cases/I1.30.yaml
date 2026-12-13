@@ -1,0 +1,32 @@
+id: I1.30
+section: I
+title: Sorption-enhanced water-gas shift on hydrotalcite
+catalog_reference: Boon et al., Chemical Engineering Science 122 (2015)
+priority: P2
+tier: T3
+structures: S4+S5+S7
+status: needs-paper
+reference:
+  authors:
+  - Boon, J.
+  - Cobden, P. D.
+  - van Dijk, H. A. J.
+  - van Sint Annaland, M.
+  year: 2015
+  title: High-temperature pressure swing adsorption cycle design for sorption-enhanced
+    water-gas shift
+  container: Chemical Engineering Science 122 219-231
+  doi: 10.1016/j.ces.2014.09.034
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

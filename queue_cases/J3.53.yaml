@@ -1,0 +1,33 @@
+id: J3.53
+section: J
+title: Double layer in CO2 electroreduction (GMPNP)
+catalog_reference: Bohra et al., Energy & Environmental Science 12 (2019)
+priority: P3
+tier: T3
+structures: S3+S10
+status: needs-paper
+reference:
+  authors:
+  - Bohra, D.
+  - Chaudhry, J. H.
+  - Burdyny, T.
+  - Pidko, E. A.
+  - Smith, W. A.
+  year: 2019
+  title: Modeling the electrical double layer to understand the reaction environment
+    in a CO2 electrocatalytic system
+  container: Energy & Environmental Science 12 3380-3389
+  doi: 10.1039/C9EE02485A
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'
