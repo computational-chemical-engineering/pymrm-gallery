@@ -1,0 +1,29 @@
+id: J3.41
+section: J
+title: 2-D co-electrolysis SOEC (H2O + CO2)
+catalog_reference: Ni, International Journal of Hydrogen Energy 37 (2012)
+priority: P2
+tier: T3
+structures: S6+S7+S9+S10
+status: needs-paper
+reference:
+  authors:
+  - Ni, M.
+  year: 2012
+  title: 2D thermal modeling of a solid oxide electrolyzer cell (SOEC) for syngas
+    production by H2O/CO2 co-electrolysis
+  container: International Journal of Hydrogen Energy 37 6389-6399
+  doi: 10.1016/j.ijhydene.2012.01.072
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

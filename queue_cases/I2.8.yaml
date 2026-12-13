@@ -1,0 +1,31 @@
+id: I2.8
+section: I
+title: Electrified steam cracking versus fired furnace
+catalog_reference: Cattry et al., Green Chemistry 27 (2025)
+priority: P3
+tier: T3
+structures: S2+S6
+status: needs-paper
+reference:
+  authors:
+  - Cattry, A.
+  - Vuppanapalli, C.
+  - Mallapragada, D. S.
+  year: 2025
+  title: Comparative reactor, process, techno-economic, and life cycle emissions assessment
+    of ethylene production via electrified and thermal steam cracking
+  container: Green Chemistry 27 13357-13374
+  doi: 10.1039/d5gc02960k
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

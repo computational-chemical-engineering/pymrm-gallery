@@ -1,0 +1,30 @@
+id: E2.13
+section: E
+title: 'FCC riser: Weekman-Nace and ten-lump kinetics'
+catalog_reference: Weekman & Nace, AIChE Journal 16 (1970)
+priority: P1
+tier: T0
+structures: S2+S1+S7
+status: needs-paper
+reference:
+  authors:
+  - Weekman, V. W.
+  - Nace, D. M.
+  year: 1970
+  title: Kinetics of catalytic cracking selectivity in fixed, moving, and fluid bed
+    reactors
+  container: AIChE Journal 16 397-404
+  doi: 10.1002/aic.690160316
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

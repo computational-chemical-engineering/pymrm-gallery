@@ -1,0 +1,31 @@
+id: B3.12
+section: B
+title: Ranzi multistep biomass pyrolysis kinetics
+catalog_reference: Ranzi et al., Energy & Fuels 22 (2008)
+priority: P1
+tier: T1
+structures: S1
+status: needs-paper
+reference:
+  authors:
+  - Ranzi, E.
+  - Cuoci, A.
+  - Faravelli, T.
+  - Frassoldati, A.
+  year: 2008
+  title: Chemical Kinetics of Biomass Pyrolysis
+  container: Energy & Fuels 22 4292-4300
+  doi: 10.1021/ef800551t
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

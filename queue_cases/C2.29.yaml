@@ -1,0 +1,31 @@
+id: C2.29
+section: C
+title: CO2 hydrogenation on K-promoted Fe (RWGS + FT)
+catalog_reference: Riedel et al., Industrial & Engineering Chemistry Research 40 (2001)
+priority: P1
+tier: T2
+structures: S1+S2
+status: needs-paper
+reference:
+  authors:
+  - Riedel, T.
+  - Schaub, G.
+  - Jun, K.-W.
+  - Lee, K.-W.
+  year: 2001
+  title: Kinetics of CO2 Hydrogenation on a K-Promoted Fe Catalyst
+  container: Industrial & Engineering Chemistry Research 40 1355-1363
+  doi: 10.1021/ie000084k
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

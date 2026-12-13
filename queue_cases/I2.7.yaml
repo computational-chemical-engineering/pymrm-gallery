@@ -1,0 +1,31 @@
+id: I2.7
+section: I
+title: Microwave-heated catalytic bed, gas-solid temperature gap
+catalog_reference: Durka et al., International Journal of Hydrogen Energy 36 (2011)
+priority: P3
+tier: T3
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Durka, T.
+  - Stefanidis, G. D.
+  - Van Gerven, T.
+  - Stankiewicz, A. I.
+  year: 2011
+  title: Microwave-activated methanol steam reforming for hydrogen production
+  container: International Journal of Hydrogen Energy 36 12843-12852
+  doi: 10.1016/j.ijhydene.2011.07.009
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

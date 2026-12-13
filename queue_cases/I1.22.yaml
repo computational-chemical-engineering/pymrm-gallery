@@ -1,0 +1,29 @@
+id: I1.22
+section: I
+title: Hydrotalcite CO2 sorption and sorption-enhanced SMR
+catalog_reference: Ding & Alpay, Chemical Engineering Science 55 (2000)
+priority: P2
+tier: T1
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Ding, Y.
+  - Alpay, E.
+  year: 2000
+  title: Adsorption-enhanced steam-methane reforming
+  container: Chemical Engineering Science 55 3929-3940
+  doi: 10.1016/s0009-2509(99)00597-7
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

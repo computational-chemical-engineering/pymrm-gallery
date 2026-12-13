@@ -1,0 +1,31 @@
+id: D2.9
+section: D
+title: Bifurcation of adiabatic OCM reactors
+catalog_reference: Sarsani et al., Chemical Engineering Journal 328 (2017)
+priority: P2
+tier: T3
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Sarsani, S.
+  - West, D.
+  - Liang, W.
+  - Balakotaiah, V.
+  year: 2017
+  title: Autothermal oxidative coupling of methane with ambient feed temperature
+  container: Chemical Engineering Journal 328 484-496
+  doi: 10.1016/j.cej.2017.07.002
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

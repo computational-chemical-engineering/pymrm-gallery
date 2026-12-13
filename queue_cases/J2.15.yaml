@@ -1,0 +1,29 @@
+id: J2.15
+section: J
+title: Plug-flow antisolvent crystalliser
+catalog_reference: Alvarez & Myerson, Crystal Growth & Design 10 (2010)
+priority: P2
+tier: T3
+structures: S11+S5+S6
+status: needs-paper
+reference:
+  authors:
+  - Alvarez, A.
+  - Myerson, A. S.
+  year: 2010
+  title: Continuous Plug Flow Crystallization of Pharmaceutical Compounds
+  container: Crystal Growth & Design 10 2219-2228
+  doi: 10.1021/cg901496s
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

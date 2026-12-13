@@ -1,12 +1,23 @@
 id: J3.12
 section: J
 title: Electrodialysis / capacitive deionisation
-catalog_reference: —
+catalog_reference: Biesheuvel et al., Journal of Colloid and Interface Science 360
+  (2011)
 priority: P3
 tier: T3
 structures: S10
 status: needs-paper
-reference: {}
+reference:
+  authors:
+  - Biesheuvel, P. M.
+  - Zhao, R.
+  - Porada, S.
+  - van der Wal, A.
+  year: 2011
+  title: Theory of membrane capacitive deionization including the effect of the electrode
+    pore space
+  container: Journal of Colloid and Interface Science 360 239-248
+  doi: 10.1016/j.jcis.2011.04.049
 paper:
   on_disk: null
   open_access: null
@@ -14,9 +25,8 @@ paper:
 blocker:
   kind: paper
   question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
+  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
+    PDF requested from zotero.
   artifacts: []
 notes: null
 updated: '2026-07-31'

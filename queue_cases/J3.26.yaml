@@ -1,0 +1,32 @@
+id: J3.26
+section: J
+title: 1-D solid oxide steam electrolysis cell
+catalog_reference: Udagawa et al., Journal of Power Sources 166 (2007)
+priority: P2
+tier: T1
+structures: S2+S7+S9+S10
+status: needs-paper
+reference:
+  authors:
+  - Udagawa, J.
+  - Aguiar, P.
+  - Brandon, N. P.
+  year: 2007
+  title: 'Hydrogen production through steam electrolysis: Model-based steady state
+    performance of a cathode-supported intermediate temperature solid oxide electrolysis
+    cell'
+  container: Journal of Power Sources 166 127-136
+  doi: 10.1016/j.jpowsour.2006.12.081
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

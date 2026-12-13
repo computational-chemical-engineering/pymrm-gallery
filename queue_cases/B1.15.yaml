@@ -1,0 +1,34 @@
+id: B1.15
+section: B
+title: H12-NEC dehydrogenation on egg-shell Pt pellets
+catalog_reference: Peters et al., Energy & Environmental Science 8 (2015)
+priority: P1
+tier: T3
+structures: S3
+status: needs-paper
+reference:
+  authors:
+  - Peters, W.
+  - Seidel, A.
+  - Herzog, S.
+  - Boesmann, A.
+  - Schwieger, W.
+  - Wasserscheid, P.
+  year: 2015
+  title: Macrokinetic effects in perhydro-N-ethylcarbazole dehydrogenation and H2
+    productivity optimization by using egg-shell catalysts
+  container: Energy & Environmental Science 8 3013-3021
+  doi: 10.1039/C5EE02024G
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

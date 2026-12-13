@@ -1,0 +1,32 @@
+id: B1.16
+section: B
+title: OCM microkinetic pellet with intraparticle radicals
+catalog_reference: Kechagiopoulos et al., Industrial & Engineering Chemistry Research
+  53 (2014)
+priority: P2
+tier: T2
+structures: S3+S8+S10
+status: needs-paper
+reference:
+  authors:
+  - Kechagiopoulos, P. N.
+  - Thybaut, J. W.
+  - Marin, G. B.
+  year: 2014
+  title: 'Oxidative coupling of methane: A microkinetic model accounting for intraparticle
+    surface-intermediates concentration profiles'
+  container: Industrial & Engineering Chemistry Research 53 1825-1840
+  doi: 10.1021/ie403160s
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,34 @@
+id: J1.32
+section: J
+title: 'DAC benchmark: sorbent TVSA versus KOH contactor'
+catalog_reference: Sabatino et al., Joule 5 (2021)
+priority: P3
+tier: T3
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Sabatino, F.
+  - Grimm, A.
+  - Gallucci, F.
+  - van Sint Annaland, M.
+  - Kramer, G. J.
+  - Gazzani, M.
+  year: 2021
+  title: A comparative energy and costs assessment and optimization for direct air
+    capture technologies
+  container: Joule 5 2047-2076
+  doi: 10.1016/j.joule.2021.05.023
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

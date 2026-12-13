@@ -1,0 +1,31 @@
+id: I1.17
+section: I
+title: Packed-bed chemical-looping combustion
+catalog_reference: Noorman et al., Industrial & Engineering Chemistry Research 46
+  (2007)
+priority: P1
+tier: T2
+structures: S4+S5+S8+S12
+status: needs-paper
+reference:
+  authors:
+  - Noorman, S.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2007
+  title: Packed Bed Reactor Technology for Chemical-Looping Combustion
+  container: Industrial & Engineering Chemistry Research 46 4212-4220
+  doi: 10.1021/ie061178i
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

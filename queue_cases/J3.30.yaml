@@ -1,0 +1,30 @@
+id: J3.30
+section: J
+title: Battery heat generation, thermal-electrochemical coupling
+catalog_reference: Bernardi et al., Journal of The Electrochemical Society 132 (1985)
+priority: P2
+tier: T1
+structures: S1+S8+S10
+status: needs-paper
+reference:
+  authors:
+  - Bernardi, D.
+  - Pawlikowski, E.
+  - Newman, J.
+  year: 1985
+  title: A General Energy Balance for Battery Systems
+  container: Journal of The Electrochemical Society 132 5-12
+  doi: 10.1149/1.2113792
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

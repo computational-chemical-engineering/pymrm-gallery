@@ -1,0 +1,32 @@
+id: J7.3
+section: J
+title: Solar ceria reticulated-porous-ceramic reactor
+catalog_reference: Marxer et al., Energy & Environmental Science 10 (2017)
+priority: P2
+tier: T2
+structures: S1+S4
+status: needs-paper
+reference:
+  authors:
+  - Marxer, D.
+  - Furler, P.
+  - Takacs, M.
+  - Steinfeld, A.
+  year: 2017
+  title: Solar thermochemical splitting of CO2 into separate streams of CO and O2
+    with high selectivity, stability, conversion, and efficiency
+  container: Energy & Environmental Science 10 1142-1149
+  doi: 10.1039/c6ee03776c
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,32 @@
+id: C2.23
+section: C
+title: Methanol steam reforming on Cu/ZnO/Al2O3 (Peppley)
+catalog_reference: 'Peppley et al., Applied Catalysis A: General 179 (1999)'
+priority: P1
+tier: T1
+structures: S1+S2
+status: needs-paper
+reference:
+  authors:
+  - Peppley, B. A.
+  - Amphlett, J. C.
+  - Kearns, L. M.
+  - Mann, R. F.
+  year: 1999
+  title: Methanol-steam reforming on Cu/ZnO/Al2O3 catalysts. Part 2. A comprehensive
+    kinetic model
+  container: 'Applied Catalysis A: General 179 31-49'
+  doi: 10.1016/s0926-860x(98)00299-3
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

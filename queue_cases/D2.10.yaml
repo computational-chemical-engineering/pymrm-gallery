@@ -1,0 +1,31 @@
+id: D2.10
+section: D
+title: Methanation under periodic H2 forcing
+catalog_reference: Kreitz et al., Chemical Engineering Science 195 (2019)
+priority: P2
+tier: T3
+structures: S4+S6
+status: needs-paper
+reference:
+  authors:
+  - Kreitz, B.
+  - Wehinger, G. D.
+  - Turek, T.
+  year: 2019
+  title: Dynamic simulation of the CO2 methanation in a micro-structured fixed-bed
+    reactor
+  container: Chemical Engineering Science 195 541-552
+  doi: 10.1016/j.ces.2018.09.053
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

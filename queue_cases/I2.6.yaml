@@ -1,0 +1,33 @@
+id: I2.6
+section: I
+title: Programmable pulsed Joule heating
+catalog_reference: Dong et al., Nature 605 (2022)
+priority: P2
+tier: T3
+structures: S1
+status: needs-paper
+reference:
+  authors:
+  - Dong, Q.
+  - Yao, Y.
+  - Cheng, S.
+  - Alexopoulos, K.
+  - Gao, J.
+  - Srinivas, S.
+  year: 2022
+  title: Programmable heating and quenching for efficient thermochemical synthesis
+  container: Nature 605 470-476
+  doi: 10.1038/s41586-022-04568-6
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

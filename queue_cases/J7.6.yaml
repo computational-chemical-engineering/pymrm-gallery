@@ -1,0 +1,30 @@
+id: J7.6
+section: J
+title: Moving particle bed with solid heat recuperation
+catalog_reference: Ermanoski et al., Journal of Solar Energy Engineering 135 (2013)
+priority: P3
+tier: T3
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Ermanoski, I.
+  - Siegel, N. P.
+  - Stechel, E. B.
+  year: 2013
+  title: A New Reactor Concept for Efficient Solar-Thermochemical Fuel Production
+  container: Journal of Solar Energy Engineering 135 031002
+  doi: 10.1115/1.4023356
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

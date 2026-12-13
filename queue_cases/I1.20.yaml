@@ -1,0 +1,39 @@
+id: I1.20
+section: I
+title: Wall-flow particulate filter and regeneration
+catalog_reference: Bissett, Chemical Engineering Science 39 (1984); Konstandopoulos
+  & Johnson, SAE Technical Paper Series (1989)
+priority: P2
+tier: T1
+structures: S7+S10+S4+S12
+status: needs-paper
+reference:
+  authors:
+  - Bissett, E. J.
+  year: 1984
+  title: Mathematical model of the thermal regeneration of a wall-flow monolith diesel
+    particulate filter
+  container: Chemical Engineering Science 39 1233-1244
+  doi: 10.1016/0009-2509(84)85084-8
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'
+also:
+  authors:
+  - Konstandopoulos, A. G.
+  - Johnson, J. H.
+  year: 1989
+  title: 'Wall-flow diesel particulate filters: their pressure drop and collection
+    efficiency'
+  container: SAE Technical Paper Series 890405
+  doi: 10.4271/890405

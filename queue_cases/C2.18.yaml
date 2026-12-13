@@ -1,12 +1,20 @@
 id: C2.18
 section: C
 title: CO2 hydrogenation to methanol/DME
-catalog_reference: —
+catalog_reference: Ng et al., Chemical Engineering Science 54 (1999)
 priority: P2
 tier: T3
 structures: ''
 status: needs-paper
-reference: {}
+reference:
+  authors:
+  - Ng, K. L.
+  - Chadwick, D.
+  - Toseland, B. A.
+  year: 1999
+  title: Kinetics and modelling of dimethyl ether synthesis from synthesis gas
+  container: Chemical Engineering Science 54 3587-3592
+  doi: 10.1016/s0009-2509(98)00514-4
 paper:
   on_disk: null
   open_access: null
@@ -14,9 +22,8 @@ paper:
 blocker:
   kind: paper
   question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
+  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
+    PDF requested from zotero.
   artifacts: []
 notes: null
 updated: '2026-07-31'

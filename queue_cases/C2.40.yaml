@@ -1,0 +1,30 @@
+id: C2.40
+section: C
+title: Supercritical water gasification of cellulose and lignin
+catalog_reference: Resende & Savage, AIChE Journal 56 (2010)
+priority: P2
+tier: T3
+structures: S1
+status: needs-paper
+reference:
+  authors:
+  - Resende, F. L. P.
+  - Savage, P. E.
+  year: 2010
+  title: Kinetic model for noncatalytic supercritical water gasification of cellulose
+    and lignin
+  container: AIChE Journal 56 2412-2420
+  doi: 10.1002/aic.12165
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

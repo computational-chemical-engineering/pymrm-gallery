@@ -1,0 +1,29 @@
+id: C1.8
+section: C
+title: DFT-based microkinetics of methanol synthesis on Cu
+catalog_reference: Grabow & Mavrikakis, ACS Catalysis 1 (2011)
+priority: P2
+tier: T2
+structures: S10+S1+S2
+status: needs-paper
+reference:
+  authors:
+  - Grabow, L. C.
+  - Mavrikakis, M.
+  year: 2011
+  title: Mechanism of methanol synthesis on Cu through CO2 and CO hydrogenation
+  container: ACS Catalysis 1 365-384
+  doi: 10.1021/cs200055d
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

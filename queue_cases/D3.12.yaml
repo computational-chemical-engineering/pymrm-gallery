@@ -1,0 +1,28 @@
+id: D3.12
+section: D
+title: Dynamic stratified downdraft biomass gasifier (Di Blasi)
+catalog_reference: Di Blasi, Chemical Engineering Science 55 (2000)
+priority: P2
+tier: T2
+structures: S4+S5+S7
+status: needs-paper
+reference:
+  authors:
+  - Di Blasi, C.
+  year: 2000
+  title: Dynamic behaviour of stratified downdraft gasifiers
+  container: Chemical Engineering Science 55 2931-2944
+  doi: 10.1016/s0009-2509(99)00562-x
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

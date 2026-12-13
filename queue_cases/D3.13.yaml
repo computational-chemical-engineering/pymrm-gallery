@@ -1,0 +1,33 @@
+id: D3.13
+section: D
+title: Perhydro-dibenzyltoluene dehydrogenation reactor
+catalog_reference: Fikrt et al., Applied Energy 194 (2017)
+priority: P2
+tier: T3
+structures: S1+S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Fikrt, A.
+  - Brehmer, R.
+  - Milella, V.-O.
+  - Mueller, K.
+  - Bosmann, A.
+  - Preuster, P.
+  year: 2017
+  title: Dynamic power supply by hydrogen bound to a liquid organic hydrogen carrier
+  container: Applied Energy 194 1-8
+  doi: 10.1016/j.apenergy.2017.02.070
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

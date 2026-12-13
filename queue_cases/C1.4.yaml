@@ -1,12 +1,24 @@
 id: C1.4
 section: C
 title: Microkinetic / mean-field surface
-catalog_reference: Dumesic; Deutschmann (DETCHEM)
+catalog_reference: Dumesic; Deutschmann (DETCHEM); Maestri et al., Journal of Catalysis
+  259 (2008)
 priority: P2
 tier: T1
 structures: ''
 status: needs-paper
-reference: {}
+reference:
+  authors:
+  - Maestri, M.
+  - Vlachos, D. G.
+  - Beretta, A.
+  - Groppi, G.
+  - Tronconi, E.
+  year: 2008
+  title: 'Steam and dry reforming of methane on Rh: Microkinetic analysis and hierarchy
+    of kinetic models'
+  container: Journal of Catalysis 259 211-222
+  doi: 10.1016/j.jcat.2008.08.008
 paper:
   on_disk: null
   open_access: null
@@ -14,9 +26,8 @@ paper:
 blocker:
   kind: paper
   question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
+  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
+    PDF requested from zotero.
   artifacts: []
 notes: null
 updated: '2026-07-31'

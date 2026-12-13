@@ -1,0 +1,30 @@
+id: C2.28
+section: C
+title: Soybean-oil transesterification (Noureddini-Zhu)
+catalog_reference: Noureddini & Zhu, Journal of the American Oil Chemists Society
+  74 (1997)
+priority: P1
+tier: T1
+structures: S1
+status: needs-paper
+reference:
+  authors:
+  - Noureddini, H.
+  - Zhu, D.
+  year: 1997
+  title: Kinetics of transesterification of soybean oil
+  container: Journal of the American Oil Chemists Society 74 1457-1463
+  doi: 10.1007/s11746-997-0254-2
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

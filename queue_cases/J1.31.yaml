@@ -1,0 +1,34 @@
+id: J1.31
+section: J
+title: Post-combustion capture benchmark across technologies
+catalog_reference: Zanco et al., ACS Engineering Au 1 (2021)
+priority: P3
+tier: T3
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Zanco, S. E.
+  - Perez-Calvo, J.-F.
+  - Gasos, A.
+  - Cordiano, B.
+  - Becattini, V.
+  - Mazzotti, M.
+  year: 2021
+  title: 'Postcombustion CO2 Capture: A Comparative Techno-Economic Assessment of
+    Three Technologies Using a Solvent, an Adsorbent, and a Membrane'
+  container: ACS Engineering Au 1 50-72
+  doi: 10.1021/acsengineeringau.1c00002
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,32 @@
+id: I1.23
+section: I
+title: Chemical-looping fuel reactor with Cu carrier
+catalog_reference: Abad et al., Combustion and Flame 157 (2010)
+priority: P2
+tier: T1
+structures: S7+S11+S12
+status: needs-paper
+reference:
+  authors:
+  - Abad, A.
+  - Adanez, J.
+  - Garcia-Labiano, F.
+  - de Diego, L. F.
+  - Gayan, P.
+  year: 2010
+  title: Modeling of the chemical-looping combustion of methane using a Cu-based oxygen-carrier
+  container: Combustion and Flame 157 602-615
+  doi: 10.1016/j.combustflame.2009.10.010
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

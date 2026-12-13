@@ -1,0 +1,33 @@
+id: I2.4
+section: I
+title: Electrified reverse water-gas shift
+catalog_reference: Zheng et al., Chemical Engineering Journal 466 (2023)
+priority: P2
+tier: T3
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Zheng, L.
+  - Ambrosetti, M.
+  - Beretta, A.
+  - Groppi, G.
+  - Tronconi, E.
+  year: 2023
+  title: Electrified CO2 valorization driven by direct Joule heating of catalytic
+    cellular substrates
+  container: Chemical Engineering Journal 466 143154
+  doi: 10.1016/j.cej.2023.143154
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

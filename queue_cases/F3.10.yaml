@@ -1,0 +1,30 @@
+id: F3.10
+section: F
+title: KOH air contactor for direct air capture
+catalog_reference: Holmes & Keith, Philosophical Transactions of the Royal Society
+  A 370 (2012)
+priority: P2
+tier: T3
+structures: S3+S6+S7
+status: needs-paper
+reference:
+  authors:
+  - Holmes, G.
+  - Keith, D. W.
+  year: 2012
+  title: An air-liquid contactor for large-scale capture of CO2 from air
+  container: Philosophical Transactions of the Royal Society A 370 4380-4403
+  doi: 10.1098/rsta.2012.0137
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'
