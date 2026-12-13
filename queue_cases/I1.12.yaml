@@ -1,12 +1,23 @@
 id: I1.12
 section: I
 title: Rotating packed bed / HiGee
-catalog_reference: Ramshaw
+catalog_reference: Ramshaw; Joel et al., International Journal of Greenhouse Gas Control
+  21 (2014)
 priority: P3
 tier: T2
 structures: S3
 status: needs-paper
-reference: {}
+reference:
+  authors:
+  - Joel, A. S.
+  - Wang, M.
+  - Ramshaw, C.
+  - Oko, E.
+  year: 2014
+  title: Process analysis of intensified absorber for post-combustion CO2 capture
+    through modelling and simulation
+  container: International Journal of Greenhouse Gas Control 21 91-100
+  doi: 10.1016/j.ijggc.2013.12.005
 paper:
   on_disk: null
   open_access: null
@@ -14,9 +25,8 @@ paper:
 blocker:
   kind: paper
   question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
+  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
+    PDF requested from zotero.
   artifacts: []
 notes: null
 updated: '2026-07-31'

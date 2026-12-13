@@ -1,0 +1,31 @@
+id: J3.22
+section: J
+title: Planar CO2 electroreduction boundary layer
+catalog_reference: Gupta et al., Journal of Applied Electrochemistry 36 (2006)
+priority: P1
+tier: T1
+structures: S3+S10
+status: needs-paper
+reference:
+  authors:
+  - Gupta, N.
+  - Gattrell, M.
+  - MacDougall, B.
+  year: 2006
+  title: Calculation for the cathode surface concentrations in the electrochemical
+    reduction of CO2 in KHCO3 solutions
+  container: Journal of Applied Electrochemistry 36 161-172
+  doi: 10.1007/s10800-005-9058-y
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

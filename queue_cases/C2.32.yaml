@@ -1,0 +1,30 @@
+id: C2.32
+section: C
+title: Hydrothermal liquefaction of microalgae, lumped kinetics
+catalog_reference: Valdez et al., Bioresource Technology 163 (2014)
+priority: P1
+tier: T2
+structures: S1
+status: needs-paper
+reference:
+  authors:
+  - Valdez, P. J.
+  - Tocco, V. J.
+  - Savage, P. E.
+  year: 2014
+  title: A general kinetic model for the hydrothermal liquefaction of microalgae
+  container: Bioresource Technology 163 123-127
+  doi: 10.1016/j.biortech.2014.04.013
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

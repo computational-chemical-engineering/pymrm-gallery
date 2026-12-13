@@ -1,0 +1,31 @@
+id: I1.18
+section: I
+title: Sorption-enhanced SMR in an adiabatic CaO bed
+catalog_reference: Fernandez et al., Chemical Engineering Science 84 (2012)
+priority: P1
+tier: T2
+structures: S4+S5+S7
+status: needs-paper
+reference:
+  authors:
+  - Fernandez, J. R.
+  - Abanades, J. C.
+  - Murillo, R.
+  year: 2012
+  title: Modeling of sorption enhanced steam methane reforming in an adiabatic fixed
+    bed reactor
+  container: Chemical Engineering Science 84 1-11
+  doi: 10.1016/j.ces.2012.07.039
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,34 @@
+id: I2.3
+section: I
+title: Induction-heated catalyst bed with magnetic nanoparticles
+catalog_reference: Almind et al., Catalysis Today 342 (2020)
+priority: P2
+tier: T3
+structures: S4+S6+S7
+status: needs-paper
+reference:
+  authors:
+  - Almind, M. R.
+  - Vendelbo, S. B.
+  - Hansen, M. F.
+  - Vinum, M. G.
+  - Frandsen, C.
+  - Mortensen, P. M.
+  - Engbaek, J. S.
+  year: 2020
+  title: Improving performance of induction-heated steam methane reforming
+  container: Catalysis Today 342 13-20
+  doi: 10.1016/j.cattod.2019.05.005
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

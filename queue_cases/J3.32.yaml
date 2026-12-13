@@ -1,0 +1,29 @@
+id: J3.32
+section: J
+title: Capacitive charging and desalination by porous electrodes
+catalog_reference: Biesheuvel & Bazant, Physical Review E 81 (2010)
+priority: P2
+tier: T1
+structures: S4+S10
+status: needs-paper
+reference:
+  authors:
+  - Biesheuvel, P. M.
+  - Bazant, M. Z.
+  year: 2010
+  title: Nonlinear dynamics of capacitive charging and desalination by porous electrodes
+  container: Physical Review E 81 031502
+  doi: 10.1103/PhysRevE.81.031502
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,30 @@
+id: J3.18
+section: J
+title: SEI growth and capacity fade
+catalog_reference: Pinson & Bazant, Journal of The Electrochemical Society 160 (2013)
+priority: P1
+tier: T1
+structures: S3+S12+S1
+status: needs-paper
+reference:
+  authors:
+  - Pinson, M. B.
+  - Bazant, M. Z.
+  year: 2013
+  title: 'Theory of SEI Formation in Rechargeable Batteries: Capacity Fade, Accelerated
+    Aging and Lifetime Prediction'
+  container: Journal of The Electrochemical Society 160 A243-A250
+  doi: 10.1149/2.044302jes
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

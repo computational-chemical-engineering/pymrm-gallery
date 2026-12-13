@@ -1,0 +1,32 @@
+id: E2.14
+section: E
+title: Calcium-looping CFB carbonator
+catalog_reference: Alonso et al., Chemical Engineering Science 64 (2009)
+priority: P2
+tier: T2
+structures: S7+S11
+status: needs-paper
+reference:
+  authors:
+  - Alonso, M.
+  - Rodriguez, N.
+  - Grasa, G.
+  - Abanades, J. C.
+  year: 2009
+  title: Modelling of a fluidized bed carbonator reactor to capture CO2 from a combustion
+    flue gas
+  container: Chemical Engineering Science 64 883-891
+  doi: 10.1016/j.ces.2008.10.044
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

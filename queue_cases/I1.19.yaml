@@ -1,0 +1,31 @@
+id: I1.19
+section: I
+title: Kinetic identification from transient flow ramps
+catalog_reference: Hone et al., Reaction Chemistry & Engineering 2 (2017)
+priority: P1
+tier: T3
+structures: S2+S4
+status: needs-paper
+reference:
+  authors:
+  - Hone, C. A.
+  - Holmes, N.
+  - Akien, G. R.
+  - Bourne, R. A.
+  year: 2017
+  title: Rapid multistep kinetic model generation from transient flow data
+  container: Reaction Chemistry & Engineering 2 103-108
+  doi: 10.1039/c6re00109b
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

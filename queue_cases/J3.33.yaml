@@ -1,0 +1,29 @@
+id: J3.33
+section: J
+title: 1-D two-phase PEM electrolyser MEA
+catalog_reference: Garcia-Salaberri, Journal of Power Sources 521 (2022)
+priority: P2
+tier: T2
+structures: S3+S7+S10
+status: needs-paper
+reference:
+  authors:
+  - Garcia-Salaberri, P. A.
+  year: 2022
+  title: '1D two-phase, non-isothermal modeling of a proton exchange membrane water
+    electrolyzer: An optimization perspective'
+  container: Journal of Power Sources 521 230915
+  doi: 10.1016/j.jpowsour.2021.230915
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,31 @@
+id: J3.19
+section: J
+title: Li-ion thermal runaway, oven test
+catalog_reference: Hatchard et al., Journal of The Electrochemical Society 148 (2001)
+priority: P1
+tier: T1
+structures: S1+S4
+status: needs-paper
+reference:
+  authors:
+  - Hatchard, T. D.
+  - MacNeil, D. D.
+  - Basu, A.
+  - Dahn, J. R.
+  year: 2001
+  title: Thermal Model of Cylindrical and Prismatic Lithium-Ion Cells
+  container: Journal of The Electrochemical Society 148 A755
+  doi: 10.1149/1.1377592
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

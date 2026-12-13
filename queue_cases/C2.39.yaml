@@ -1,0 +1,32 @@
+id: C2.39
+section: C
+title: OME formation kinetics from formaldehyde and methanol
+catalog_reference: Schmitz et al., Industrial & Engineering Chemistry Research 54
+  (2015)
+priority: P2
+tier: T3
+structures: S1
+status: needs-paper
+reference:
+  authors:
+  - Schmitz, N.
+  - Burger, J.
+  - Hasse, H.
+  year: 2015
+  title: Reaction Kinetics of the Formation of Poly(oxymethylene) Dimethyl Ethers
+    from Formaldehyde and Methanol in Aqueous Solutions
+  container: Industrial & Engineering Chemistry Research 54 12553-12560
+  doi: 10.1021/acs.iecr.5b04046
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

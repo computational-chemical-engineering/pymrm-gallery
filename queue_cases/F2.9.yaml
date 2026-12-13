@@ -1,0 +1,32 @@
+id: F2.9
+section: F
+title: Methane pyrolysis in a liquid-metal bubble column
+catalog_reference: Geissler et al., Chemical Engineering Journal 299 (2016)
+priority: P1
+tier: T3
+structures: S2+S7
+status: needs-paper
+reference:
+  authors:
+  - Geissler, T.
+  - Abanades, A.
+  - Heinzel, A.
+  - Mehravaran, K.
+  year: 2016
+  title: Hydrogen production via methane pyrolysis in a liquid metal bubble column
+    reactor with a packed bed
+  container: Chemical Engineering Journal 299 192-200
+  doi: 10.1016/j.cej.2016.04.066
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

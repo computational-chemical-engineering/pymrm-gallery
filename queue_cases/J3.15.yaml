@@ -1,0 +1,33 @@
+id: J3.15
+section: J
+title: Pressurised PEM electrolysis gas crossover
+catalog_reference: Schalenbach et al., International Journal of Hydrogen Energy 38
+  (2013)
+priority: P1
+tier: T1
+structures: S3
+status: needs-paper
+reference:
+  authors:
+  - Schalenbach, M.
+  - Carmo, M.
+  - Fritz, D. L.
+  - Mergel, J.
+  - Stolten, D.
+  year: 2013
+  title: 'Pressurized PEM water electrolysis: Efficiency and gas crossover'
+  container: International Journal of Hydrogen Energy 38 14921-14933
+  doi: 10.1016/j.ijhydene.2013.09.013
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

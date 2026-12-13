@@ -1,0 +1,30 @@
+id: H2.2
+section: H
+title: Multicomponent hollow-fibre gas-separation module (Coker)
+catalog_reference: Coker et al., AIChE Journal 44 (1998)
+priority: P1
+tier: T1
+structures: S2+S7+S10
+status: needs-paper
+reference:
+  authors:
+  - Coker, D. T.
+  - Freeman, B. D.
+  - Fleming, G. K.
+  year: 1998
+  title: Modeling multicomponent gas separation using hollow-fiber membrane contactors
+  container: AIChE Journal 44 1289-1302
+  doi: 10.1002/aic.690440607
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

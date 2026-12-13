@@ -3495,6 +3495,44 @@ models:
       digitised for an overlay only. Sh* = inf, the modulus scan, the deviation metrics and the extra ramp factors
       are the page's choices.
     related: [B3.1, B3.2, B3.3, B1.1, B1.2]
+  - id: B3.5
+    slug: cao-carbonation-deactivation
+    title: "CaO carbonation deactivation"
+    description: >
+      Capacity decay of a CaO sorbent over carbonation/calcination cycles. Criado, Arias and Abanades (2018)
+      refit the Grasa-Abanades decay curve at five carbonation temperatures and propose a
+      three-constant temperature law (eq 6) for the same temperatures. The page tests what the printed constants decide: eq 6 fixes
+      k X_r = alpha_k beta_r = 0.0265 <!-- claim: r1_ak_br --> at every temperature, the note's own table does not
+      (one common product needs 9.8 <!-- claim: r2_lambda_tie --> log half-widths; no constants reproduce the
+      table within 30 <!-- claim: r2_lambda_all -->, a number set by the k column alone), and over N = 1 to 10, the cycles
+      the note measured, eq 6 still tracks the table to 12 % <!-- claim: r3_gapwin_max -->; the asymptote X_r differs by
+      35 % <!-- claim: r3_gapinf_T650 --> at 650 C.
+    section: B
+    status: published
+    page: pages/B3.5-cao-carbonation-deactivation/
+    tier: T1
+    priority: P1
+    structures: [S1]
+    phases: [gas-solid]
+    predicts:
+      - CO2 carrying capacity per cycle against cycle number and carbonation temperature (eq 6, 450-725 C)
+      - whether a three-constant temperature law carries a table of per-temperature fits
+    pymrm_api: [newton, observed_orders]
+    reference:
+      authors: ["Grasa, G. S.", "Abanades, J. C."]
+      year: 2006
+      container: "Industrial & Engineering Chemistry Research 45, 8846 (2006)"
+      doi: null
+      note: >
+        The origin of eq 1, cited and not read: not on disk. Title, volume and first page from reference 15 of
+        Criado et al. (2018).
+    reference_read_from:
+      authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
+      year: 2018
+      container: "Industrial & Engineering Chemistry Research 57(37) 12595-12599"
+      doi: "10.1021/acs.iecr.8b02111"
+    data: {tier: 2, method: table, status: complete}
+    related: [B3.1, B3.2, B3.3, B3.10, I1.8]
 
   - id: C1.1
     slug: lhhw-hougen-watson
@@ -4115,6 +4153,39 @@ models:
       method. No reactor design (see D3.9).
     page: pages/C2.9-broderick-gates-dbt-hds/
     related: [C2.1, C2.11, C2.7, C2.10, D3.9]
+  - id: C2.4
+    slug: graaf-methanol-synthesis
+    title: "Methanol synthesis"
+    description: >
+      The three-reaction LHHW rate law of Graaf, Stamhuis and Beenackers (model
+      A3B2C3, eqs 43-51) as an importable API for the methanol reactor page, and
+      the paper's own perfectly mixed spinning-basket reactor (eqs 39-40) used to
+      test whether the printed model reproduces the paper's evidence for two
+      methanol routes: water above the shift equilibrium (Fig. 3) and the
+      methanol split of Table 6.
+    section: C
+    status: published
+    tier: T1
+    priority: P1
+    structures: [S1]
+    phases: [gas-solid]
+    predicts: [reaction rate, approach to equilibrium, equilibrium composition]
+    pymrm_api: [newton, NumJac, find_roots, residual_check]
+    reference:
+      authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+      year: 1988
+      container: "Chemical Engineering Science 43(12), 3185-3195"
+      doi: 10.1016/0009-2509(88)85127-3
+    data: {tier: 2, method: table, status: complete}
+    note: >
+      Built from Graaf et al. (1988) itself. The constants are eqs 46-51, not a
+      table; the run-by-run rates are only plotted (Figs 3, 4 and 7), so there
+      is no parity test and no refit. The equilibrium constants are cited from
+      Graaf et al. (1986), not consulted; the page uses the forms quoted by
+      Vanden Bussche and Froment (1996), page C2.5. D3.3 imports GraafKinetics.
+    page: pages/C2.4-graaf-methanol-synthesis/
+    related: [C1.1, C2.1, C2.5, D3.1, D3.3]
+
   - id: C2.5
     slug: vandenbussche-froment-methanol-co2-route
     title: "Methanol synthesis from CO2: does the printed kinetic model reproduce its own reactor simulations (Vanden Bussche and Froment)"

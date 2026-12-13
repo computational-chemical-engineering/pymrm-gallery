@@ -1,0 +1,31 @@
+id: I1.32
+section: I
+title: Immobilised two-enzyme packed microreactor
+catalog_reference: Abdul Halim et al., Journal of Biotechnology 168 (2013)
+priority: P3
+tier: T3
+structures: S4+S3
+status: needs-paper
+reference:
+  authors:
+  - Abdul Halim, A.
+  - Szita, N.
+  - Baganz, F.
+  year: 2013
+  title: Characterization and multi-step transketolase-omega-transaminase bioconversions
+    in an immobilized enzyme microreactor (IEMR) with packed tube
+  container: Journal of Biotechnology 168 567-575
+  doi: 10.1016/j.jbiotec.2013.09.001
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

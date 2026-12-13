@@ -1,0 +1,31 @@
+id: J3.44
+section: J
+title: Thin-gap flow cell for organic electrosynthesis
+catalog_reference: Rode et al., Journal of The Electrochemical Society 155 (2008)
+priority: P2
+tier: T3
+structures: S2+S10
+status: needs-paper
+reference:
+  authors:
+  - Rode, S.
+  - Attour, A.
+  - Lapicque, F.
+  - Matlosz, M.
+  year: 2008
+  title: Thin-Gap Single-Pass High-Conversion Reactor for Organic Electrosynthesis
+  container: Journal of The Electrochemical Society 155 E193
+  doi: 10.1149/1.2996568
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,29 @@
+id: J6.10
+section: J
+title: Plasma CO2 conversion benchmark
+catalog_reference: Snoeckx & Bogaerts, Chemical Society Reviews 46 (2017)
+priority: P2
+tier: T2
+structures: S1+S10
+status: needs-paper
+reference:
+  authors:
+  - Snoeckx, R.
+  - Bogaerts, A.
+  year: 2017
+  title: Plasma technology - a novel solution for CO2 conversion?
+  container: Chemical Society Reviews 46 5805-5863
+  doi: 10.1039/c6cs00066e
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

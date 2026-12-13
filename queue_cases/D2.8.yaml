@@ -1,0 +1,31 @@
+id: D2.8
+section: D
+title: Dynamic fixed-bed CO2 methanation (Bremer)
+catalog_reference: Bremer et al., AIChE Journal 63 (2017)
+priority: P1
+tier: T2
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Bremer, J.
+  - Raetze, K. H. G.
+  - Sundmacher, K.
+  year: 2017
+  title: 'CO2 methanation: Optimal start-up control of a fixed-bed reactor for power-to-gas
+    applications'
+  container: AIChE Journal 63 23-31
+  doi: 10.1002/aic.15496
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

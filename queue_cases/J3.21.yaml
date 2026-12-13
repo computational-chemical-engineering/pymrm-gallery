@@ -1,0 +1,31 @@
+id: J3.21
+section: J
+title: Vanadium flow battery capacity loss by crossover
+catalog_reference: Tang et al., Journal of Power Sources 196 (2011)
+priority: P1
+tier: T1
+structures: S1
+status: needs-paper
+reference:
+  authors:
+  - Tang, A.
+  - Bao, J.
+  - Skyllas-Kazacos, M.
+  year: 2011
+  title: Dynamic modelling of the effects of ion diffusion and side reactions on the
+    capacity loss for vanadium redox flow battery
+  container: Journal of Power Sources 196 10737-10747
+  doi: 10.1016/j.jpowsour.2011.09.003
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

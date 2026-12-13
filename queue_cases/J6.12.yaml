@@ -1,0 +1,33 @@
+id: J6.12
+section: J
+title: Plasma nitrogen fixation to NOx in a gliding arc
+catalog_reference: Vervloessem et al., ACS Sustainable Chemistry & Engineering 8 (2020)
+priority: P2
+tier: T3
+structures: S2+S1
+status: needs-paper
+reference:
+  authors:
+  - Vervloessem, E.
+  - Aghaei, M.
+  - Jardali, F.
+  - Hafezkhiabani, N.
+  - Bogaerts, A.
+  year: 2020
+  title: 'Plasma-Based N2 Fixation into NOx: Insights from Modeling toward Optimum
+    Yields and Energy Costs in a Gliding Arc Plasmatron'
+  container: ACS Sustainable Chemistry & Engineering 8 9711-9720
+  doi: 10.1021/acssuschemeng.0c01815
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

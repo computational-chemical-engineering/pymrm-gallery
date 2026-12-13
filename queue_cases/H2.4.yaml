@@ -1,0 +1,30 @@
+id: H2.4
+section: H
+title: Fixed-carrier facilitated-transport membrane for CO2
+catalog_reference: Hussain & Hagg, Journal of Membrane Science 359 (2010)
+priority: P3
+tier: T3
+structures: S2+S7
+status: needs-paper
+reference:
+  authors:
+  - Hussain, A.
+  - Hagg, M.-B.
+  year: 2010
+  title: A feasibility study of CO2 capture from flue gas by a facilitated transport
+    membrane
+  container: Journal of Membrane Science 359 140-148
+  doi: 10.1016/j.memsci.2009.11.035
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

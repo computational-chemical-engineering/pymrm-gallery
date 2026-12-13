@@ -1,0 +1,32 @@
+id: J3.46
+section: J
+title: Bipolar membrane water dissociation
+catalog_reference: Bui et al., ACS Applied Materials & Interfaces 12 (2020)
+priority: P2
+tier: T3
+structures: S3+S10
+status: needs-paper
+reference:
+  authors:
+  - Bui, J. C.
+  - Digdaya, I.
+  - Xiang, C.
+  - Bell, A. T.
+  - Weber, A. Z.
+  year: 2020
+  title: Understanding Multi-Ion Transport Mechanisms in Bipolar Membranes
+  container: ACS Applied Materials & Interfaces 12 52509-52526
+  doi: 10.1021/acsami.0c12686
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

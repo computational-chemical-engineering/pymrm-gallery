@@ -1,12 +1,24 @@
 id: H1.14
 section: H
 title: Electrodialysis / ion-exchange membrane
-catalog_reference: —
+catalog_reference: Ortiz et al., Journal of Membrane Science 252 (2005)
 priority: P3
 tier: T2
 structures: S10
 status: needs-paper
-reference: {}
+reference:
+  authors:
+  - Ortiz, J. M.
+  - Sotoca, J. A.
+  - Exposito, E.
+  - Gallud, F.
+  - Garcia-Garcia, V.
+  - Montiel, V.
+  year: 2005
+  title: 'Brackish water desalination by electrodialysis: batch recirculation operation
+    modeling'
+  container: Journal of Membrane Science 252 65-75
+  doi: 10.1016/j.memsci.2004.11.021
 paper:
   on_disk: null
   open_access: null
@@ -14,9 +26,8 @@ paper:
 blocker:
   kind: paper
   question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
+  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
+    PDF requested from zotero.
   artifacts: []
 notes: null
 updated: '2026-07-31'

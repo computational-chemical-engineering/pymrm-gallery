@@ -1,12 +1,20 @@
 id: C2.17
 section: C
 title: Methanation / Sabatier
-catalog_reference: —
+catalog_reference: 'Koschany et al., Applied Catalysis B: Environmental 181 (2016)'
 priority: P1
 tier: T2
 structures: ''
 status: needs-paper
-reference: {}
+reference:
+  authors:
+  - Koschany, F.
+  - Schlereth, D.
+  - Hinrichsen, O.
+  year: 2016
+  title: On the kinetics of the methanation of carbon dioxide on coprecipitated NiAl(O)x
+  container: 'Applied Catalysis B: Environmental 181 504-516'
+  doi: 10.1016/j.apcatb.2015.07.026
 paper:
   on_disk: null
   open_access: null
@@ -14,9 +22,8 @@ paper:
 blocker:
   kind: paper
   question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
+  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
+    PDF requested from zotero.
   artifacts: []
 notes: null
 updated: '2026-07-31'
