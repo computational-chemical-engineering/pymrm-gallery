@@ -1,0 +1,31 @@
+id: J3.28
+section: J
+title: IT-SOFC with direct internal reforming
+catalog_reference: Aguiar et al., Journal of Power Sources 138 (2004)
+priority: P2
+tier: T1
+structures: S2+S7+S10
+status: needs-paper
+reference:
+  authors:
+  - Aguiar, P.
+  - Adjiman, C. S.
+  - Brandon, N. P.
+  year: 2004
+  title: 'Anode-supported intermediate temperature direct internal reforming solid
+    oxide fuel cell. I: model-based steady-state performance'
+  container: Journal of Power Sources 138 120-136
+  doi: 10.1016/j.jpowsour.2004.06.040
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

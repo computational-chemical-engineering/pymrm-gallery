@@ -1,0 +1,35 @@
+id: C2.33
+section: C
+title: Plasma-enabled ammonia synthesis microkinetics
+catalog_reference: Mehta et al., Nature Catalysis 1 (2018)
+priority: P1
+tier: T3
+structures: S1+S10
+status: needs-paper
+reference:
+  authors:
+  - Mehta, P.
+  - Barboun, P.
+  - Herrera, F. A.
+  - Kim, J.
+  - Rumbach, P.
+  - Go, D. B.
+  - Hicks, J. C.
+  - Schneider, W. F.
+  year: 2018
+  title: Overcoming ammonia synthesis scaling relations with plasma-enabled catalysis
+  container: Nature Catalysis 1 269-275
+  doi: 10.1038/s41929-018-0045-1
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

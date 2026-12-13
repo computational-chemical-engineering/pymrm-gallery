@@ -1,0 +1,32 @@
+id: J4.19
+section: J
+title: Enzymatic PET hydrolysis kinetics
+catalog_reference: Arnling Bååth et al., JACS Au 2 (2022)
+priority: P2
+tier: T3
+structures: S1
+status: needs-paper
+reference:
+  authors:
+  - Arnling Bååth, J.
+  - Jensen, K.
+  - Borch, K.
+  - Westh, P.
+  year: 2022
+  title: Sabatier Principle for Rationalizing Enzymatic Hydrolysis of a Synthetic
+    Polyester
+  container: JACS Au 2 1223-1231
+  doi: 10.1021/jacsau.2c00204
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,30 @@
+id: J3.23
+section: J
+title: CO2 reduction gas-diffusion electrode (Burdyny-Smith)
+catalog_reference: Burdyny & Smith, Energy & Environmental Science 12 (2019)
+priority: P1
+tier: T2
+structures: S3+S10
+status: needs-paper
+reference:
+  authors:
+  - Burdyny, T.
+  - Smith, W. A.
+  year: 2019
+  title: CO2 reduction on gas-diffusion electrodes and why catalytic performance must
+    be assessed at commercially-relevant conditions
+  container: Energy & Environmental Science 12 1442-1453
+  doi: 10.1039/C8EE03134G
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

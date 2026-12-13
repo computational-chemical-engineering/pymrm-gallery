@@ -1,0 +1,32 @@
+id: J2.14
+section: J
+title: Multistage MSMPR cascade for an API
+catalog_reference: Su et al., Chemical Engineering and Processing - Process Intensification
+  89 (2015)
+priority: P2
+tier: T2
+structures: S11+S1+S7
+status: needs-paper
+reference:
+  authors:
+  - Su, Q.
+  - Nagy, Z. K.
+  - Rielly, C. D.
+  year: 2015
+  title: 'Pharmaceutical crystallisation processes from batch to continuous operation
+    using MSMPR stages: Modelling, design, and control'
+  container: Chemical Engineering and Processing - Process Intensification 89 41-53
+  doi: 10.1016/j.cep.2015.01.001
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,35 @@
+id: I1.21
+section: I
+title: Cu-chabazite NH3-SCR monolith with NH3 storage
+catalog_reference: 'Olsson et al., Applied Catalysis B: Environmental 174-175 (2015)'
+priority: P2
+tier: T1
+structures: S4+S7+S8
+status: needs-paper
+reference:
+  authors:
+  - Olsson, L.
+  - Wijayanti, K.
+  - Leistner, K.
+  - Kumar, A.
+  - Joshi, S. Y.
+  - Kamasamudram, K.
+  - Currier, N. W.
+  - Yezerets, A.
+  year: 2015
+  title: A multi-site kinetic model for NH3-SCR over Cu/SSZ-13
+  container: 'Applied Catalysis B: Environmental 174-175 212-224'
+  doi: 10.1016/j.apcatb.2015.02.037
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

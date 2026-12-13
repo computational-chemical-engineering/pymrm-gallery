@@ -1,0 +1,31 @@
+id: B3.11
+section: B
+title: Random pore model for cyclic CaO carbonation
+catalog_reference: Grasa et al., AIChE Journal 55 (2009)
+priority: P1
+tier: T1
+structures: S1+S3
+status: needs-paper
+reference:
+  authors:
+  - Grasa, G.
+  - Murillo, R.
+  - Alonso, M.
+  - Abanades, J. C.
+  year: 2009
+  title: Application of the random pore model to the carbonation cyclic reaction
+  container: AIChE Journal 55 1246-1255
+  doi: 10.1002/aic.11746
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

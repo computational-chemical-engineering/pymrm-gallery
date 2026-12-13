@@ -1,0 +1,32 @@
+id: D1.9
+section: D
+title: Winterberg-Tsotsas radial transport coefficients
+catalog_reference: S6+S3
+priority: P2
+tier: T1
+structures: S6+S3
+status: needs-paper
+reference:
+  authors:
+  - Winterberg, M.
+  - Tsotsas, E.
+  - Krischke, A.
+  - Vortmeyer, D.
+  year: 2000
+  title: A simple and coherent set of coefficients for modelling of heat and mass
+    transport with and without chemical reaction in tubes filled with spheres
+  container: Chemical Engineering Science 55 967-979
+  doi: 10.1016/S0009-2509(99)00379-6
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

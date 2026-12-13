@@ -1,12 +1,22 @@
 id: J6.4
 section: J
 title: Microwave / induction-heated reactor
-catalog_reference: —
+catalog_reference: Ayappa et al., Chemical Engineering Science 46 (1991)
 priority: P3
 tier: T3
 structures: S6
 status: needs-paper
-reference: {}
+reference:
+  authors:
+  - Ayappa, K. G.
+  - Davis, H. T.
+  - Crapiste, G.
+  - Davis, E. A.
+  - Gordon, J.
+  year: 1991
+  title: 'Microwave heating: an evaluation of power formulations'
+  container: Chemical Engineering Science 46 1005-1016
+  doi: 10.1016/0009-2509(91)85093-d
 paper:
   on_disk: null
   open_access: null
@@ -14,9 +24,8 @@ paper:
 blocker:
   kind: paper
   question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
+  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
+    PDF requested from zotero.
   artifacts: []
 notes: null
 updated: '2026-07-31'

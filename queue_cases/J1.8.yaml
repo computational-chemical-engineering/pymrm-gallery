@@ -1,12 +1,20 @@
 id: J1.8
 section: J
 title: General rate model
-catalog_reference: Guiochon; Gu
+catalog_reference: Guiochon; Gu; von Lieres & Andersson, Computers & Chemical Engineering
+  34 (2010)
 priority: P1
 tier: T1
 structures: S4+S8
 status: needs-paper
-reference: {}
+reference:
+  authors:
+  - von Lieres, E.
+  - Andersson, J.
+  year: 2010
+  title: A fast and accurate solver for the general rate model of column liquid chromatography
+  container: Computers & Chemical Engineering 34 1180-1191
+  doi: 10.1016/j.compchemeng.2010.03.008
 paper:
   on_disk: null
   open_access: null
@@ -14,9 +22,8 @@ paper:
 blocker:
   kind: paper
   question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
+  detail: Source named in the catalogue extension of 2026-12-13 (docs/catalog-extension-2026-12.yaml);
+    PDF requested from zotero.
   artifacts: []
 notes: null
 updated: '2026-07-31'

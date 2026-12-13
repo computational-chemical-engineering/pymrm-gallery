@@ -9,6 +9,8 @@ exactly what a modeller needs when deciding whether it applies to their case.
 Legend: **S** = structure code, **T** = tier, **P** = build priority
 (see [taxonomy.md](taxonomy.md)).
 
+Entries added on 2026-12-13 continue each subsection's numbering (and open H2, I2, J7 and J8); their verified references and selection notes are in [`catalog-extension-2026-12.yaml`](catalog-extension-2026-12.yaml).
+
 ---
 
 ## A1 — Momentum / pressure drop in porous media
@@ -24,6 +26,7 @@ Legend: **S** = structure code, **T** = tier, **P** = build priority
 | A1.7 | Geldart classification | *Powder Technol.* 7:285 (1973) | Fluidisation regime from ρ, d_p | — | T0 | P1 |
 | A1.8 | Gidaspow / Syamlal–O'Brien / Wen–Yu drag | Gidaspow (1994); Syamlal & O'Brien (1989) § | Gas–solid interphase drag closures | S1 ‡ | T1 | P2 |
 | A1.9 | EMMS drag | Li & Kwauk (1994) | Meso-scale-corrected drag, heterogeneous flow | S1 | T3 | P3 |
+| A1.10 | Gas-solid drag from particle-resolved DNS | Beetstra et al., *AIChE Journal* 53 (2007) | Drag F(phi, Re) in dense suspensions; bed expansion | S3+S1 | T1 | P1 |
 
 † `A1.6`'s page is built from Wen & Yu's *A.I.Ch.E. Journal* **12**(3) 610–612
 communication, not from the Symposium Series paper listed here. The Symposium
@@ -76,6 +79,7 @@ constant quoted from the paper.
 | A2.8 | Zwietering segregation | *Chem. Eng. Sci.* 11 (1959) | Micromixing bounds on conversion | S1 | T0 | P2 |
 | A2.9 | Baldyga–Bourne engulfment | *Chem. Eng. Sci.* (1989) | Micromixing-limited selectivity | S1 | T1 | P2 |
 | A2.10 | Compartment models from CFD | Bezzo & Macchietto (2004) | Reduced-order mixing from CFD fields | S7 | T2 | P3 |
+| A2.11 | Packed-bed dispersion: Delgado review and resolved simulations | Delgado, *Heat and Mass Transfer* 42 (2006) | Axial and radial dispersion D_L, D_T versus Pe and Sc | S4 | T2 | P2 |
 
 **Gallery angle for A2.** A2.3 is the single best "pymrm improves on the
 original" candidate in the whole catalog: solve the actual 2D Graetz problem
@@ -102,6 +106,7 @@ exercise to start from.
 | A3.13 | Zehner–Bauer–Schlünder | (1970s) | Stagnant bed conductivity incl. radiation | S6 | T1 | P2 |
 | A3.14 | Martin–Nilles wall heat transfer | *Chem. Ing. Tech.* 65 (1993) | h_w in tubular packed beds | S6 | T1 | P2 |
 | A3.15 | Graetz–Nusselt problem | Graetz (1883) | Developing thermal/concentration BL in a tube | S6 | T0 | P1 |
+| A3.16 | Gunn Nusselt correlation and its DNS successors | Gunn, *International Journal of Heat and Mass Transfer* 21 (1978) | Fluid-particle Nu(phi, Re, Pr) in dense beds | S3+S4 | T1 | P1 |
 
 ## A4 — Multicomponent diffusion
 
@@ -142,6 +147,9 @@ exercise. It is the perfect "why this library exists" demonstration.
 | B1.11 | Multicomponent pellet with MS/DGM | Ethanol dehydrogenation, SMR pellets | Coupled selectivity in pellets | S9+S3 | T1 | P2 |
 | B1.12 | Contour-averaged non-spherical pellet | Peters (this suite's `particle_model` project) | η for arbitrary pellet shape via 1D reduction | S13 | T3 | *deferred* |
 | B1.13 | Bimodal / macro–micro pellet | — | Two-scale intraparticle resistance | S8 | T2 | P2 |
+| B1.14 | Fischer-Tropsch Co pellet with local chain growth | Vervloet et al., *Catalysis Science & Technology* 2 (2012) | Effectiveness and C5+ selectivity versus particle size | S3 | T1 | P1 |
+| B1.15 | H12-NEC dehydrogenation on egg-shell Pt pellets | Peters et al., *Energy & Environmental Science* 8 (2015) | LOHC H2 productivity versus temperature and shell thickness | S3 | T3 | P1 |
+| B1.16 | OCM microkinetic pellet with intraparticle radicals | Kechagiopoulos et al., *Industrial & Engineering Chemistry Research* 53 (2014) | C2 selectivity versus pellet size and pore radical quenching | S3+S8+S10 | T2 | P2 |
 
 **Gallery angle for B1.** B1.1 + B1.5 together are the flagship pages: the
 analytical η(φ) is exact, the Weisz–Hicks multiplicity is a genuinely hard
@@ -165,6 +173,8 @@ problem would fill that gap in the meantime.
 | B2.4 | Beeckman–Froment pore blockage | *IEC Fundam.* 18 (1979) | Percolation-type deactivation | S3 | T2 | P3 |
 | B2.5 | Sintering (Ruckenstein–Pulvermacher) | *AIChE J* 19 (1973) | Metal area loss | S1 | T2 | P3 |
 | B2.6 | Poisoning shell-progressive | Wheeler | Moving poison front in pellet | S12 | T1 | P2 |
+| B2.7 | Propane dehydrogenation with coke formation | Lobera et al., *Applied Catalysis A: General* 349 (2008) | Propene yield and activity loss versus time on stream | S2+S4 | T2 | P1 |
+| B2.8 | Methane cracking to filamentous carbon on Ni | Snoeck et al., *Journal of Catalysis* 169 (1997) | Carbon growth rate and catalyst deactivation | S1+S4 | T1 | P2 |
 
 ## B3 — Non-catalytic gas–solid reaction
 
@@ -180,6 +190,12 @@ problem would fill that gap in the meantime.
 | B3.8 | CPD / FG-DVC coal pyrolysis | Fletcher & Kerstein; Solomon | Network pyrolysis | S1 | T2 | P3 |
 | B3.9 | Broido–Shafizadeh biomass pyrolysis | Di Blasi review, *PECS* 34 (2008) | Competing char/tar/gas paths | S1 | T1 | P1 |
 | B3.10 | Oxygen-carrier reduction/oxidation | Abad & Adánez, *Chem. Eng. Sci.* (2007) | CLC particle conversion | S12 | T1 | P2 |
+| B3.11 | Random pore model for cyclic CaO carbonation | Grasa et al., *AIChE Journal* 55 (2009) | Carbonation conversion per calcium-looping cycle | S1+S3 | T1 | P1 |
+| B3.12 | Ranzi multistep biomass pyrolysis kinetics | Ranzi et al., *Energy & Fuels* 22 (2008) | Mass loss and product lumps of cellulose, hemicellulose, lignin | S1 | T1 | P1 |
+| B3.13 | PET chemical depolymerisation (hydrolysis, glycolysis) | Wan et al., *Industrial & Engineering Chemistry Research* 40 (2001) | Depolymerisation conversion versus time and temperature | S1+S12 | T2 | P1 |
+| B3.14 | Thermally thick wood-particle pyrolysis | Park et al., *Combustion and Flame* 157 (2010) | Centre temperature and mass loss of a pyrolysing particle | S4+S12+S13 | T1 | P2 |
+| B3.15 | Metal-hydride hydrogen store, 2-D heat and mass transfer | Askri et al., *International Journal of Hydrogen Energy* 28 (2003) | Absorption fronts, bed temperature and loading time | S6+S4+S10 | T2 | P2 |
+| B3.16 | Aqueous wollastonite carbonation, shrinking core | Huijgen et al., *Chemical Engineering Science* 61 (2006) | Mineral carbonation conversion versus size, T and pCO2 | S1+S12 | T2 | P2 |
 
 ---
 
@@ -190,9 +206,12 @@ problem would fill that gap in the meantime.
 | C1.1 | Langmuir–Hinshelwood–Hougen–Watson | Hougen & Watson (1943, 1947) | Surface-reaction-controlled rates | S1 | T0 | P1 |
 | C1.2 | Eley–Rideal | — | Gas-phase attack on adsorbed species | S1 | T0 | P1 |
 | C1.3 | Mars–van Krevelen | *Chem. Eng. Sci. Spec. Suppl.* 3 (1954) | Redox oxidation kinetics | S1 | T0 | P1 |
-| C1.4 | Microkinetic / mean-field surface | Dumesic; Deutschmann (DETCHEM) | Elementary-step coverage-resolved rates | S1/S10 | T1 | P2 |
+| C1.4 | Microkinetic / mean-field surface | Dumesic; Deutschmann (DETCHEM); Maestri et al., *Journal of Catalysis* 259 (2008) | Elementary-step coverage-resolved rates | S1/S10 | T1 | P2 |
 | C1.5 | Power-law + Arrhenius | — | Baseline empirical fit | S1 | T0 | P1 |
 | C1.6 | Sabatier / volcano correlation | — | Activity vs binding energy | — | T1 | P3 |
+| C1.7 | Catalytic resonance under oscillating binding energy | Ardagh et al., *ACS Catalysis* 9 (2019) | Time-averaged turnover frequency versus forcing frequency | S1 | T3 | P1 |
+| C1.8 | DFT-based microkinetics of methanol synthesis on Cu | Grabow & Mavrikakis, *ACS Catalysis* 1 (2011) | Methanol and CO rates and surface coverages | S10+S1+S2 | T2 | P2 |
+| C1.9 | First-principles kMC TOF with stagnation-flow transport | Matera & Reuter, *Physical Review B* 82 (2010) | CO oxidation rate with transport limitation on RuO2(110) | S3+S10 | T3 | P3 |
 
 ## C2 — Named industrial kinetics (each is a page with its own data)
 
@@ -214,10 +233,30 @@ problem would fill that gap in the meantime.
 | C2.14 | Methanol-to-olefins / hydrocarbon pool | Gayubo, Bos et al. | Deactivating, autocatalytic | T2 | P2 |
 | C2.15 | Oxidative coupling of methane | Stansch, Mleczko & Baerns (1997) | 10-step network | T2 | P2 |
 | C2.16 | Propylene ammoxidation | — | Mars–van Krevelen industrial case | T2 | P3 |
-| C2.17 | Methanation / Sabatier | — | Power-to-gas relevance | T2 | P1 |
-| C2.18 | CO2 hydrogenation to methanol/DME | — | Modern, active field | T3 | P2 |
+| C2.17 | Methanation / Sabatier | Koschany et al., *Applied Catalysis B: Environmental* 181 (2016) | Power-to-gas relevance | T2 | P1 |
+| C2.18 | CO2 hydrogenation to methanol/DME | Ng et al., *Chemical Engineering Science* 54 (1999) | Modern, active field | T3 | P2 |
 | C2.19 | Ethanol dehydrogenation | (in this suite's teacher exercises) | Already has an exercise to build from | T2 | P1 |
 | C2.20 | Claus process | — | Industrial sulfur recovery | T2 | P3 |
+| C2.21 | Methanol synthesis kinetic models compared on one data set | Slotboom et al., *Chemical Engineering Journal* 389 (2020) | Outlet methanol and CO2 conversion per kinetic model | T1 | P1 |
+| C2.22 | CO-insertion Fischer-Tropsch with full product distribution | Todic et al., *Industrial & Engineering Chemistry Research* 52 (2013) | Carbon-number distribution and olefin/paraffin ratio | T1 | P1 |
+| C2.23 | Methanol steam reforming on Cu/ZnO/Al2O3 (Peppley) | Peppley et al., *Applied Catalysis A: General* 179 (1999) | Methanol conversion and CO selectivity | T1 | P1 |
+| C2.24 | CO2 absorption kinetics in loaded concentrated MEA | Aboudheir et al., *Chemical Engineering Science* 58 (2003) | CO2 absorption flux in a laminar-jet absorber | T1 | P1 |
+| C2.25 | CO2 absorption into aqueous piperazine | Bishnoi & Rochelle, *Chemical Engineering Science* 55 (2000) | Absorption rate constant and CO2 solubility | T1 | P1 |
+| C2.26 | Acid-catalysed cellulose to HMF and levulinic acid | Girisuta et al., *Green Chemistry* 8 (2006) | Glucose, HMF and levulinic acid yields versus time | T1 | P1 |
+| C2.27 | Polyolefin and polystyrene pyrolysis kinetics | Westerhout et al., *Industrial & Engineering Chemistry Research* 36 (1997) | Plastic mass loss and product lumps in pyrolysis | T1 | P1 |
+| C2.28 | Soybean-oil transesterification (Noureddini-Zhu) | Noureddini & Zhu, *Journal of the American Oil Chemists Society* 74 (1997) | Glyceride and methyl ester concentrations versus time | T1 | P1 |
+| C2.29 | CO2 hydrogenation on K-promoted Fe (RWGS + FT) | Riedel et al., *Industrial & Engineering Chemistry Research* 40 (2001) | CO2 and CO conversion and hydrocarbon yield | T2 | P1 |
+| C2.30 | Ammonia decomposition kinetics (Ni-Pt, Ru) | Chellappa et al., *Applied Catalysis A: General* 227 (2002) | NH3 conversion with H2 inhibition versus T and p | T2 | P1 |
+| C2.31 | Explicit CO2 solubility in aqueous alkanolamines | Gabrielsen et al., *Industrial & Engineering Chemistry Research* 44 (2005) | CO2 partial pressure versus loading | T2 | P1 |
+| C2.32 | Hydrothermal liquefaction of microalgae, lumped kinetics | Valdez et al., *Bioresource Technology* 163 (2014) | Biocrude, aqueous, gas and solid yields | T2 | P1 |
+| C2.33 | Plasma-enabled ammonia synthesis microkinetics | Mehta et al., *Nature Catalysis* 1 (2018) | NH3 rate versus N binding energy with vibrational excitation | T3 | P1 |
+| C2.34 | Pd methane oxidation kinetics, dry and wet | Hurtado et al., *Applied Catalysis B: Environmental* 51 (2004) | Methane light-off and water inhibition | T2 | P2 |
+| C2.35 | Methanol kinetics with a dynamic catalyst state (Seidel) | Seidel et al., *Chemical Engineering Science* 175 (2018) | Transient methanol response to feed-gas switches | T2 | P2 |
+| C2.36 | High-temperature RWGS kinetics on Ni (Wolf-Jess-Kern) | Wolf et al., *Chemical Engineering & Technology* 39 (2016) | CO2 conversion versus T and residence time | T2 | P2 |
+| C2.37 | Mechanistic polymer pyrolysis with chain-length moments | Levine & Broadbelt, *Polymer Degradation and Stability* 94 (2009) | Product spectrum of polyolefin pyrolysis | T2 | P2 |
+| C2.38 | Methylcyclohexane dehydrogenation on Pt/Al2O3 | Usman et al., *Industrial & Engineering Chemistry Research* 51 (2012) | MCH conversion versus W/F, T and p | T3 | P2 |
+| C2.39 | OME formation kinetics from formaldehyde and methanol | Schmitz et al., *Industrial & Engineering Chemistry Research* 54 (2015) | Oxymethylene ether chain-length distribution versus time | T3 | P2 |
+| C2.40 | Supercritical water gasification of cellulose and lignin | Resende & Savage, *AIChE Journal* 56 (2010) | H2, CO, CO2 and CH4 yields versus time | T3 | P2 |
 
 **Gallery angle for C2.** Kinetics pages are the ones with the best data
 situation: kinetic papers publish rate-vs-conversion tables and parity plots,

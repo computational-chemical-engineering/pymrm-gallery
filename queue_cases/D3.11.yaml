@@ -1,0 +1,29 @@
+id: D3.11
+section: D
+title: Ammonia converter instability and load flexibility
+catalog_reference: Morud & Skogestad, AIChE Journal 44 (1998)
+priority: P2
+tier: T1
+structures: S2+S4+S10
+status: needs-paper
+reference:
+  authors:
+  - Morud, J. C.
+  - Skogestad, S.
+  year: 1998
+  title: Analysis of instability in an industrial ammonia reactor
+  container: AIChE Journal 44 888-895
+  doi: 10.1002/aic.690440414
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

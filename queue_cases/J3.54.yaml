@@ -1,0 +1,33 @@
+id: J3.54
+section: J
+title: Electrochemical pH-swing CO2 capture with quinones
+catalog_reference: Jin et al., Energy & Environmental Science 13 (2020)
+priority: P3
+tier: T3
+structures: S1+S10
+status: needs-paper
+reference:
+  authors:
+  - Jin, S.
+  - Wu, M.
+  - Gordon, R. G.
+  - Aziz, M. J.
+  - Kwabi, D. G.
+  year: 2020
+  title: pH swing cycle for CO2 capture electrochemically driven through proton-coupled
+    electron transfer
+  container: Energy & Environmental Science 13 3706-3722
+  doi: 10.1039/d0ee01834a
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,32 @@
+id: J6.15
+section: J
+title: Plasma-catalytic NH3 synthesis in a DBD
+catalog_reference: van 't Veer et al., The Journal of Physical Chemistry C 124 (2020)
+priority: P3
+tier: T3
+structures: S1+S10
+status: needs-paper
+reference:
+  authors:
+  - van 't Veer, K.
+  - Engelmann, Y.
+  - Reniers, F.
+  - Bogaerts, A.
+  year: 2020
+  title: 'Plasma-Catalytic Ammonia Synthesis in a DBD Plasma: Role of Microdischarges
+    and Their Afterglows'
+  container: The Journal of Physical Chemistry C 124 22871-22883
+  doi: 10.1021/acs.jpcc.0c05110
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

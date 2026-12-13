@@ -1,0 +1,31 @@
+id: H2.1
+section: H
+title: Membrane processes for post-combustion CO2 capture
+catalog_reference: Merkel et al., Journal of Membrane Science 359 (2010)
+priority: P1
+tier: T1
+structures: S2+S7+S10
+status: needs-paper
+reference:
+  authors:
+  - Merkel, T. C.
+  - Lin, H.
+  - Wei, X.
+  - Baker, R.
+  year: 2010
+  title: 'Power plant post-combustion carbon dioxide capture: An opportunity for membranes'
+  container: Journal of Membrane Science 359 126-139
+  doi: 10.1016/j.memsci.2009.10.041
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

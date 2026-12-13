@@ -1,0 +1,34 @@
+id: I1.24
+section: I
+title: Three-way catalyst with oxygen storage
+catalog_reference: Kumar et al., Chemical Engineering Science 73 (2012)
+priority: P2
+tier: T2
+structures: S4+S7
+status: needs-paper
+reference:
+  authors:
+  - Kumar, P.
+  - Makki, I.
+  - Kerns, J.
+  - Grigoriadis, K.
+  - Franchek, M.
+  - Balakotaiah, V.
+  year: 2012
+  title: A low-dimensional model for describing the oxygen storage capacity and transient
+    behavior of a three-way catalytic converter
+  container: Chemical Engineering Science 73 373-387
+  doi: 10.1016/j.ces.2011.12.001
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

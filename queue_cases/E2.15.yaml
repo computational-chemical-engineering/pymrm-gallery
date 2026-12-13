@@ -1,0 +1,32 @@
+id: E2.15
+section: E
+title: Sorption-enhanced SMR in a bubbling fluidised bed
+catalog_reference: Johnsen et al., Chemical Engineering Science 61 (2006)
+priority: P3
+tier: T2
+structures: S7+S1
+status: needs-paper
+reference:
+  authors:
+  - Johnsen, K.
+  - Ryu, H. J.
+  - Grace, J. R.
+  - Lim, C. J.
+  year: 2006
+  title: Sorption-enhanced steam reforming of methane in a fluidized bed reactor with
+    dolomite as CO2-acceptor
+  container: Chemical Engineering Science 61 1195-1202
+  doi: 10.1016/j.ces.2005.08.022
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

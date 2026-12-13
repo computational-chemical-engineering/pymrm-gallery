@@ -1,0 +1,30 @@
+id: J1.19
+section: J
+title: Steric mass-action ion exchange (Brooks-Cramer)
+catalog_reference: Brooks & Cramer, AIChE Journal 38 (1992)
+priority: P1
+tier: T1
+structures: S4+S5+S10
+status: needs-paper
+reference:
+  authors:
+  - Brooks, C. A.
+  - Cramer, S. M.
+  year: 1992
+  title: 'Steric mass-action ion exchange: Displacement profiles and induced salt
+    gradients'
+  container: AIChE Journal 38 1969-1978
+  doi: 10.1002/aic.690381212
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,30 @@
+id: D1.11
+section: D
+title: Catalyst particle design for flexible CO2 methanation
+catalog_reference: S8+S4
+priority: P2
+tier: T3
+structures: S8+S4
+status: needs-paper
+reference:
+  authors:
+  - Zimmermann, R. T.
+  - Bremer, J.
+  - Sundmacher, K.
+  year: 2020
+  title: Optimal catalyst particle design for flexible fixed-bed CO2 methanation reactors
+  container: Chemical Engineering Journal 387 123704
+  doi: 10.1016/j.cej.2019.123704
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,33 @@
+id: J1.26
+section: J
+title: Equilibrium-theory TSA, step-isotherm adsorbents
+catalog_reference: Joss et al., Industrial & Engineering Chemistry Research 54 (2015)
+priority: P2
+tier: T3
+structures: S5+S7
+status: needs-paper
+reference:
+  authors:
+  - Joss, L.
+  - Gazzani, M.
+  - Hefti, M.
+  - Marx, D.
+  - Mazzotti, M.
+  year: 2015
+  title: 'Temperature Swing Adsorption for the Recovery of the Heavy Component: An
+    Equilibrium-Based Shortcut Model'
+  container: Industrial & Engineering Chemistry Research 54 3027-3038
+  doi: 10.1021/ie5048829
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,31 @@
+id: C2.36
+section: C
+title: High-temperature RWGS kinetics on Ni (Wolf-Jess-Kern)
+catalog_reference: Wolf et al., Chemical Engineering & Technology 39 (2016)
+priority: P2
+tier: T2
+structures: S2+S3
+status: needs-paper
+reference:
+  authors:
+  - Wolf, A.
+  - Jess, A.
+  - Kern, C.
+  year: 2016
+  title: 'Syngas Production via Reverse Water-Gas Shift Reaction over a Ni-Al2O3 Catalyst:
+    Catalyst Stability, Reaction Kinetics, and Modeling'
+  container: Chemical Engineering & Technology 39 1040-1048
+  doi: 10.1002/ceat.201500548
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

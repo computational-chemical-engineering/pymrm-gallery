@@ -1,0 +1,34 @@
+id: J3.49
+section: J
+title: Silicon/graphite composite negative electrode DFN
+catalog_reference: Ai et al., Journal of Power Sources 527 (2022)
+priority: P2
+tier: T3
+structures: S8+S10
+status: needs-paper
+reference:
+  authors:
+  - Ai, W.
+  - Kirkaldy, N.
+  - Jiang, Y.
+  - Offer, G.
+  - Wang, H.
+  - Wu, B.
+  year: 2022
+  title: A composite electrode model for lithium-ion batteries with silicon/graphite
+    negative electrodes
+  container: Journal of Power Sources 527 231142
+  doi: 10.1016/j.jpowsour.2022.231142
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

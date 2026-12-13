@@ -1,0 +1,33 @@
+id: J8.2
+section: J
+title: Continuous spin freeze-drying with infrared heating
+catalog_reference: Van Bockstal et al., European Journal of Pharmaceutics and Biopharmaceutics
+  114 (2017)
+priority: P2
+tier: T3
+structures: S12+S3+S13
+status: needs-paper
+reference:
+  authors:
+  - Van Bockstal, P.-J.
+  - Mortier, S. T. F. C.
+  - De Meyer, L.
+  - Corver, J. A. W. M.
+  year: 2017
+  title: Mechanistic modelling of infrared mediated energy transfer during the primary
+    drying step of a continuous freeze-drying process
+  container: European Journal of Pharmaceutics and Biopharmaceutics 114 11-21
+  doi: 10.1016/j.ejpb.2017.01.001
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

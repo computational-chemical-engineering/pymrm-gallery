@@ -1,0 +1,34 @@
+id: I2.1
+section: I
+title: Joule-heated SiSiC foam methane reformer
+catalog_reference: Zheng et al., AIChE Journal 69 (2023)
+priority: P1
+tier: T3
+structures: S4+S6+S7
+status: needs-paper
+reference:
+  authors:
+  - Zheng, L.
+  - Ambrosetti, M.
+  - Marangoni, D.
+  - Beretta, A.
+  - Groppi, G.
+  - Tronconi, E.
+  year: 2023
+  title: Electrified methane steam reforming on a washcoated SiSiC foam for low-carbon
+    hydrogen production
+  container: AIChE Journal 69 e17620
+  doi: 10.1002/aic.17620
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

@@ -1,0 +1,32 @@
+id: J1.25
+section: J
+title: Ammonia synthesis loop with absorbent separation
+catalog_reference: Malmali et al., Industrial & Engineering Chemistry Research 55
+  (2016)
+priority: P2
+tier: T3
+structures: S1+S2
+status: needs-paper
+reference:
+  authors:
+  - Malmali, M.
+  - Wei, Y.
+  - McCormick, A.
+  - Cussler, E. L.
+  year: 2016
+  title: Ammonia Synthesis at Reduced Pressure via Reactive Separation
+  container: Industrial & Engineering Chemistry Research 55 8922-8932
+  doi: 10.1021/acs.iecr.6b01880
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

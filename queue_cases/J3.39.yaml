@@ -1,0 +1,33 @@
+id: J3.39
+section: J
+title: Reverse electrodialysis stack with brines
+catalog_reference: Tedesco et al., Chemical Engineering Research and Design 93 (2015)
+priority: P2
+tier: T2
+structures: S2+S10
+status: needs-paper
+reference:
+  authors:
+  - Tedesco, M.
+  - Cipollina, A.
+  - Tamburini, A.
+  - Bogle, I. D. L.
+  - Micale, G.
+  year: 2015
+  title: A simulation tool for analysis and design of reverse electrodialysis using
+    concentrated brines
+  container: Chemical Engineering Research and Design 93 441-456
+  doi: 10.1016/j.cherd.2014.05.009
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

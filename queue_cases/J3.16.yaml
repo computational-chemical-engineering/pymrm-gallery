@@ -1,0 +1,31 @@
+id: J3.16
+section: J
+title: PEMFC cathode catalyst layer (Eikerling-Kornyshev)
+catalog_reference: Eikerling & Kornyshev, Journal of Electroanalytical Chemistry 453
+  (1998)
+priority: P1
+tier: T1
+structures: S3+S10
+status: needs-paper
+reference:
+  authors:
+  - Eikerling, M.
+  - Kornyshev, A. A.
+  year: 1998
+  title: Modelling the performance of the cathode catalyst layer of polymer electrolyte
+    fuel cells
+  container: Journal of Electroanalytical Chemistry 453 89-106
+  doi: 10.1016/s0022-0728(98)00214-9
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

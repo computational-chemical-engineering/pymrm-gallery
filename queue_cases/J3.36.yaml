@@ -1,0 +1,30 @@
+id: J3.36
+section: J
+title: All-solid-state thin-film Li-ion battery
+catalog_reference: Danilov et al., Journal of The Electrochemical Society 158 (2011)
+priority: P2
+tier: T2
+structures: S3+S4+S10
+status: needs-paper
+reference:
+  authors:
+  - Danilov, D.
+  - Niessen, R. A. H.
+  - Notten, P. H. L.
+  year: 2011
+  title: Modeling All-Solid-State Li-Ion Batteries
+  container: Journal of The Electrochemical Society 158 A215
+  doi: 10.1149/1.3521414
+paper:
+  on_disk: null
+  open_access: true
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'

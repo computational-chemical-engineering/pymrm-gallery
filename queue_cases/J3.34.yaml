@@ -1,0 +1,31 @@
+id: J3.34
+section: J
+title: Alkaline electrolyser process model with gas impurity
+catalog_reference: Haug et al., International Journal of Hydrogen Energy 42 (2017)
+priority: P2
+tier: T2
+structures: S1+S7
+status: needs-paper
+reference:
+  authors:
+  - Haug, P.
+  - Kreitz, B.
+  - Koj, M.
+  - Turek, T.
+  year: 2017
+  title: Process modelling of an alkaline water electrolyzer
+  container: International Journal of Hydrogen Energy 42 15689-15707
+  doi: 10.1016/j.ijhydene.2017.05.031
+paper:
+  on_disk: null
+  open_access: false
+  checked: '2026-12-13'
+blocker:
+  kind: paper
+  question: ''
+  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
+    Details and all references: docs/catalog-extension-2026-12.yaml.'
+  artifacts: []
+notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
+  the paper prints its equations and data before building.'
+updated: '2026-12-13'
