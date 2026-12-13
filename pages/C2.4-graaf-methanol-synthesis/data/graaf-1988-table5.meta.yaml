@@ -1,0 +1,41 @@
+dataset_id: graaf-1988-table5
+title: "Graaf et al. (1988) Table 5: experimental conditions (catalyst Cu-Zn-Al)"
+status: complete
+
+source:
+  authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+  year: 1988
+  title: "Kinetics of low-pressure methanol synthesis"
+  container: "Chemical Engineering Science 43(12), 3185-3195"
+  doi: "10.1016/0009-2509(88)85127-3"
+  access: >
+    Publisher PDF (scan, Pergamon 1988) held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository. DOI resolved on Crossref 2026-12-09;
+    the PDF's own metadata title is its PII 0009-2509(88)85127-3.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 5 (p. 3190, PDF p. 6)"
+  resolution: "PDF pages at 300 dpi (native CCITT bilevel); each entry read from a native-resolution crop of the page image"
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers"
+  date: 2026-12-09
+  estimated_error: "none beyond the printed precision; strings as printed; each feed row sums to 1.000"
+
+conditions: >
+  Feed mole fractions of CO, CO2, H2 (no CH3OH or H2O in the feed); pressures in bar; temperatures in K; 1e3 phi_v/W in m3/(s kg) with phi_v at 25 C and 1.013 bar.
+
+columns:
+  - {name: feed, unit: "-", description: "feed number"}
+  - {name: y_CO, unit: "-", description: "feed mole fraction CO"}
+  - {name: y_CO2, unit: "-", description: "feed mole fraction CO2"}
+  - {name: y_H2, unit: "-", description: "feed mole fraction H2"}
+  - {name: p_bar, unit: "bar", description: "pressures used"}
+  - {name: T_K, unit: "K", description: "temperatures used"}
+  - {name: phi_v_over_W_1e3_m3_s-1_kg-1, unit: "1e-3 m3/(s kg)", description: "range of 1e3 phi_v/W"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.
