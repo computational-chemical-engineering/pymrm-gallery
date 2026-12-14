@@ -96,8 +96,8 @@ def say(text, **v):
 # fitted at 725, 650, 550, 500 and 450 °C (p. 12596); the 650 °C fit of the 5 min capacity $X_N$ and the two values it quotes from the literature (p. 12597). **What it does not print:** the value of $R$, the fit method, weights or
 # uncertainties of the table and of eq 6, the initial value from which eq 5 is integrated, the $(X_{K\text{-}D})_N$ points as numbers (Figures 1 to 3 show markers only), and $X_N$ at any temperature but 650 °C.
 #
-# **Origin, not consulted.** G. S. Grasa, J. C. Abanades, *CO2 capture capacity of CaO in long series of carbonation/calcination cycles*, Ind. Eng. Chem. Res. **45**, 8846 (2006): reference 15 of the note, not on disk and not read.
-# The page takes from it only what the note prints: the form of eq 1 and the two values $k$ = 0.52, $X_r$ = 0.075, written here "as quoted by Criado et al. (2018), p. 12597". It claims nothing else about the 2006 paper.
+# **Origin, checked.** G. S. Grasa, J. C. Abanades, *CO2 capture capacity of CaO in long series of carbonation/calcination cycles*, Ind. Eng. Chem. Res. **45**(26), 8846-8851 (2006), doi 10.1021/ie0606946: reference 15 of the note, read for this check from the page images (6 pages, 8846 to 8851): eq 5 on p. 8850 is the form of the note's eq 1, and Table 1 (p. 8850; limestone, calcination below 950 °C for at most 20 min, carbonation at 650 °C) prints $k$ = 0.52, $X_r$ = 0.075, the two values the note quotes. Its eq 4 (p. 8850) integrates the decay with the same minus sign and the same start, $X$ = 1 at $N$ = 0, that this page chooses for the note's eq 5.
+# The page takes from it only these: the form of eq 1, the two values, and the sign and start of its eq 4. It claims nothing else about the 2006 paper.
 #
 # **The claim under test.** The note says eq 6 follows "by integrating eq 5 with N" (p. 12597), that it is "analogous to eq 1" (p. 12598), and that "A reasonable good agreement" with the measured points is obtained with its three
 # constants (p. 12598), with eqs 2 to 6 holding "between 450 and 725 °C". The points are not printed, so the page cannot test the agreement with the data. It tests what the printed material decides: **does eq 6 follow from eqs 2 to 5,
@@ -149,7 +149,7 @@ def say(text, **v):
 # %%
 C0 = dict(cf.CONST)
 print(f"eq 6 constants (Criado et al. 2018, text p. 12598): alpha_k = {C0['alpha_k']:.3g}, beta_r = {C0['beta_r']:.3g}, E_h = {C0['E_h']:.4g} J/mol")
-print(f"650 degC X_N fits (Criado et al. 2018, p. 12597): k = {C0['k_2018']}, X_r = {C0['xr_2018']}; as quoted by Criado et al. (2018), p. 12597, from Grasa & Abanades (2006): k = {C0['k_2006']}, X_r = {C0['xr_2006']}")
+print(f"650 degC X_N fits (Criado et al. 2018, p. 12597): k = {C0['k_2018']}, X_r = {C0['xr_2018']}; Grasa & Abanades (2006), Table 1, p. 8850 (quoted by Criado et al. 2018, p. 12597): k = {C0['k_2006']}, X_r = {C0['xr_2006']}")
 print(f"eq 2 factors (Criado et al. 2018, p. 12597): V_CaCO3 = {C0['V_CaCO3']} m3/kmol, rho_CaO = {C0['rho_CaO']:g} kg/m3, M_CaO = {C0['M_CaO']:g} kg/kmol, kappa_CaO printed {C0['kappa_printed']}")
 print(f"CHOSEN: R = {C0['R']} J/(mol K), T0 = {C0['T0']} K, window N = 1..{C0['n_window']}, plots to N = {C0['n_plot']}, "
       f"ladder h = {C0['h0']} / 2^k, k = 0..{C0['levels'] - 1}")
@@ -316,7 +316,7 @@ def part_d3(d3_x0=None):
 
 
 def part_r4(table="printed", k_2006=None, xr_2018=None, beta_r_factor=1.0):
-    """R4: the 650 degC X_N curves of 2018 and 2006 (as quoted), and X_r of X_N against (X_K-D)_N."""
+    """R4: the 650 degC X_N curves of 2018 and 2006 (Table 1 of 2006, quoted by the note), and X_r of X_N against (X_K-D)_N."""
     over = {k_: v for k_, v in (("k_2006", k_2006), ("xr_2018", xr_2018)) if v is not None}
     C = consts(beta_r_factor=beta_r_factor, **over)
     r = cf.r4_rows(C, get_table(C, table))
@@ -476,7 +476,7 @@ fig.tight_layout()
 # %% [markdown]
 # ### R4. The 5 min capacity at 650 °C: the note's fit against the 2006 values it quotes
 #
-# Eq 1 with this note's $X_N$ fit at 650 °C (p. 12597) and with the values $k$ = 0.52, $X_r$ = 0.075 as quoted by Criado et al. (2018), p. 12597, from Grasa and Abanades (2006). The note calls them "in agreement" and prints no tolerance;
+# Eq 1 with this note's $X_N$ fit at 650 °C (p. 12597) and with the values $k$ = 0.52, $X_r$ = 0.075 of Grasa and Abanades (2006), Table 1, p. 8850 (quoted by Criado et al. 2018, p. 12597). The note calls them "in agreement" and prints no tolerance;
 # the page reports the gap. Then $X_r$ of $X_N$ against $X_r$ of $(X_{K\text{-}D})_N$ at 650 °C (A2: different quantities, kept apart).
 
 # %%
@@ -687,7 +687,7 @@ print(f"run times: R1 (here {T_R1:.1f} s), ladder (here {T_V:.1f} s), break tabl
 
 # %% [markdown]
 # **What the page does not claim.** That eq 6 or the table is wrong, or that eq 6 misfits the data: the points are not used, and Figure 3 is the note's comparison. That $X_r$ is statistically unidentifiable (no data, no uncertainties
-# are printed). Anything read in Grasa and Abanades (2006): only the form of eq 1 and the two quoted numbers, both via the note. That the misprinted sign entered the note's results: eq 6 agrees with the minus sign. Anything above 725 °C
+# are printed). Anything taken from Grasa and Abanades (2006) beyond the form of eq 1, the two numbers and the sign and start of its eq 4. That the misprinted sign entered the note's results: eq 6 agrees with the minus sign. Anything above 725 °C
 # or below 450 °C, or about other sorbents ("could be valid, by tuning", p. 12598, is the note's hedge). $X_N$ curves at other temperatures (only 650 °C is printed). That pymrm adds a capability here.
 
 # %% [markdown]
@@ -711,7 +711,7 @@ print(f"run times: R1 (here {T_R1:.1f} s), ladder (here {T_V:.1f} s), break tabl
 #
 # Criado, Y. A., Arias, B., Abanades, J. C. (2018). *Effect of the Carbonation Temperature on the CO2 Carrying Capacity of CaO.* Industrial & Engineering Chemistry Research **57**(37), 12595-12599, doi 10.1021/acs.iecr.8b02111. Read in full for this page.
 #
-# Grasa, G. S., Abanades, J. C. (2006). *CO2 capture capacity of CaO in long series of carbonation/calcination cycles.* Industrial & Engineering Chemistry Research **45**, 8846. Not consulted; cited through the 2018 note.
+# Grasa, G. S., Abanades, J. C. (2006). *CO2 capture capacity of CaO in long series of carbonation/calcination cycles.* Industrial & Engineering Chemistry Research **45**(26), 8846-8851. doi:10.1021/ie0606946. Checked for eq 5, Table 1 and eq 4 (p. 8850).
 
 # %%
 # Prose literals of README.md, meta.yaml and models.yaml, each checked against its claim; then the claims report.
