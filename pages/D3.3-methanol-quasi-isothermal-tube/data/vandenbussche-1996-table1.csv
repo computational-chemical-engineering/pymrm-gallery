@@ -1,0 +1,12 @@
+item,printed,units,page,pdf_page
+diameter,4,m,730,2
+length,8.4,m,730,2
+feed_temperature,513.2,K,730,2
+feed_pressure,9.8,MPa,730,2
+mass_flow_rate,59.9,kg/s,730,2
+y_CO,4.10,mol%,730,2
+y_H2O,0.10,mol%,730,2
+y_MeOH,0.60,mol%,730,2
+y_H2,81.10,mol%,730,2
+y_CO2,3.00,mol%,730,2
+y_inert,11.10,mol%,730,2
