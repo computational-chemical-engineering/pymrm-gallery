@@ -1,0 +1,28 @@
+dataset_id: skarstrom-1960-printed
+title: "Numbers printed in Skarstrom's US Patent 2,944,627 (worked drier example, Fig. 3 argument, nitrogen and oxygen examples)"
+status: complete
+
+source:
+  authors: ["Skarstrom, C. W."]
+  year: 1960
+  title: "Method and apparatus for fractionating gaseous mixtures by adsorption"
+  container: "US Patent 2,944,627, patented July 12, 1960 (filed Feb. 12, 1958; Esso Research and Engineering Company), columns 8 to 14"
+  doi: null
+  access: "Patent PDF held outside the repository (public document). No PDF and no page image is stored in this repository."
+  licence: "public document (facts transcribed)"
+
+acquisition:
+  method: table
+  figure: "text of columns 8-11, 13, 14"
+  operator: "Claude Sonnet 5.5 (assisted), read from 150 dpi page images"
+  date: 2026-12-14
+  estimated_error: "none (transcription); the patent's 'about' values are printed to the digits given"
+
+columns:
+  - {name: name, unit: "-", description: "quantity"}
+  - {name: value, unit: "see unit", description: "printed value, read as a string"}
+  - {name: unit, unit: "-", description: "unit as printed"}
+  - {name: where, unit: "-", description: "column of the patent"}
+
+redistribution_basis: >
+  Numerical values are facts; the patent text is not reproduced.

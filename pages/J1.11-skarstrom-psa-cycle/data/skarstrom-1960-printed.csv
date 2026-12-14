@@ -1,0 +1,32 @@
+name,value,unit,where
+rule_R,0.185,s.c.f.m.,col. 9 (worked rule)
+rule_D,0.5,s.c.f.m.,col. 9 (worked rule)
+rule_P1_over_P0,3.7,-,col. 9 (worked rule)
+example_total_primary,1.0,s.c.f.m.,col. 8
+example_withdrawn,0.5,s.c.f.m.,col. 8
+example_feed_pressure,40,psig,col. 8
+example_on_cycle,3,min,col. 8
+example_vessel_length,12,in,col. 8
+example_vessel_diameter,1.5,in,col. 8 (printed "1 1/2")
+example_feed_moisture,4000,mol ppm,col. 8
+example_product_moisture,1,mol ppm,col. 9
+max_bed_volumes_per_on_cycle,15,gross adsorbent volumes,col. 10
+fig3_partial_pressure_start,16,mm Hg,col. 10
+fig3_partial_pressure_after_four_steps,0.0625,mm Hg,col. 11
+n2_feed_pressure,85,psia,col. 14
+n2_product_oxygen,0.105,mole fraction,col. 14
+n2_product_argon,0.01,mole fraction,col. 14
+n2_product_flow,0.8,s.c.f.m.,col. 14
+n2_feed_flow,2.0,s.c.f.m.,col. 14
+n2_feed_nitrogen,0.78,mole fraction,col. 14
+n2_secondary_per_cycle,0.2,s.c.f.,col. 14
+n2_cycles_per_minute,6,1/min,col. 14
+n2_product_nitrogen_flow,0.71,s.c.f.m.,col. 14
+n2_recovery,0.45,-,col. 14 (printed "approximately 45%")
+n2_secondary_total,1.2,s.c.f.m.,col. 14
+o2_feed,1.00,s.c.f.m.,col. 13
+o2_primary,0.11,s.c.f.m.,col. 13
+o2_secondary,0.795,s.c.f.m.,col. 13
+fig3_pressure_high,60,psia,col. 10
+fig3_pressure_low,15,psia,col. 10
+fig3_reductions,4,-,cols. 10-11 (printed pressures 16; 4; 1; 1/4; 0.0625 mm Hg)

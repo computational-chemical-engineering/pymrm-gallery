@@ -1,0 +1,28 @@
+dataset_id: ruthven-1984-table-11-5
+title: "Parameters of Ruthven's Table 11.5 (CO2-He on silica gel) and the Fig. 11.21 caption (air drier)"
+status: complete
+
+source:
+  authors: ["Ruthven, D. M."]
+  year: 1984
+  title: "Principles of Adsorption and Adsorption Processes"
+  container: "Wiley-Interscience, New York; Table 11.5 (p. 368) and the caption of Fig. 11.21 (p. 366)"
+  doi: null
+  access: "Book held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts transcribed; table and figure not reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 11.5; caption of Fig. 11.21"
+  operator: "Claude Sonnet 5.5 (assisted), read from 150 and 300 dpi page images"
+  date: 2026-12-14
+  estimated_error: "none (transcription); the Fig. 11.21 axis label prints alpha = 20 and K = 9084, the caption 2.0 and 9000: the caption is used"
+
+columns:
+  - {name: name, unit: "-", description: "parameter"}
+  - {name: value, unit: "see unit", description: "printed value, read as a string"}
+  - {name: unit, unit: "-", description: "unit as printed"}
+  - {name: where, unit: "-", description: "table or caption"}
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); the table is not reproduced.

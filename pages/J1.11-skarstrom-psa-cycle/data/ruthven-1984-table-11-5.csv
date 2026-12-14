@@ -1,0 +1,30 @@
+name,value,unit,where
+feed_co2_percent,1.09,mol % in He,Table 11.5
+feed_pressure,4.0,atm,Table 11.5
+purge_pressure,1.33,atm,Table 11.5
+column_length,61,cm,Table 11.5
+cross_section,11.4,cm2,Table 11.5
+bed_porosity,0.42,-,Table 11.5
+K,52.7,-,Table 11.5
+time_steps_2_and_4_over_tstar,0.25,-,Table 11.5
+temperature,25,degC,Table 11.5
+alpha,1.5,-,Table 11.5
+feed_rate,0.15,SCFM,Table 11.5
+tstar,180,s,Table 11.5
+dimensionless_time,10.91,-,Table 11.5
+linear_combination,0.0188,-,Table 11.5
+k,0.0467,1/s,Table 11.5 (at high pressure; k alpha 1/P)
+drier_Pe,1000,-,Fig. 11.21 caption
+drier_vL_over_vH,2.0,-,Fig. 11.21 caption
+drier_length,0.5,m,Fig. 11.21 caption
+drier_half_cycle,270,s,Fig. 11.21 caption
+drier_K,9000,-,Fig. 11.21 caption
+drier_k,2.8e-4,1/s,Fig. 11.21 caption
+drier_vH,25,cm/s,Fig. 11.21 caption
+drier_PH,5,atm,Fig. 11.21 caption
+drier_PL,1,atm,Fig. 11.21 caption
+drier_porosity,0.4,-,Fig. 11.21 caption
+Pe_fig1122,1000,-,Fig. 11.22 legend (set with k = 0.0467)
+Pe_fig1122_b,53,-,Fig. 11.22 legend (set with k infinite)
+Pe_fig1122_c,60,-,Fig. 11.22 legend (set with k = 0.39)
+k_fig1122_c,0.39,1/s,Fig. 11.22 legend
