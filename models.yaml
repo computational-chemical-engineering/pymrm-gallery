@@ -6672,7 +6672,8 @@ models:
       cycle puts that boundary, finds it again as an extrapolated root of the one-cycle patch drift in pymrm, and
       compares it with the purge target from the finite-rate cyclic steady state.
     section: J
-    status: planned
+    status: published
+    page: pages/J1.11-skarstrom-psa-cycle/
     tier: T0
     priority: P2
     structures: [S4, S7]
