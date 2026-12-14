@@ -1,0 +1,626 @@
+{
+  "page": "D3.3",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_dH_A": {
+      "kind": "value",
+      "value": -98379.43556814069,
+      "rtol": 1e-06,
+      "unit": "J/mol"
+    },
+    "r1_dH_B": {
+      "kind": "value",
+      "value": 39684.874476115125,
+      "rtol": 1e-06,
+      "unit": "J/mol"
+    },
+    "r1_dH_C": {
+      "kind": "value",
+      "value": -58694.56109202556,
+      "rtol": 1e-06,
+      "unit": "J/mol"
+    },
+    "r1_dH_C_identity": {
+      "kind": "bound",
+      "value": 1.2396306367766608e-16,
+      "max": 1e-14,
+      "basis": "identity",
+      "structural": true,
+      "note": "dH_C = dH_A + dH_B: Kp1 = Kp3/Kp2 makes the slopes add"
+    },
+    "r1_yeq_TC": {
+      "kind": "value",
+      "value": 0.06789099531039212,
+      "rtol": 1e-05
+    },
+    "r1_Teq_MBAR": {
+      "kind": "value",
+      "value": 549.4050013669851,
+      "rtol": 1e-07,
+      "unit": "K"
+    },
+    "r1_Teq_MBAR_lo": {
+      "kind": "value",
+      "value": 548.5429908644015,
+      "rtol": 1e-07,
+      "unit": "K"
+    },
+    "r1_Teq_MBAR_hi": {
+      "kind": "value",
+      "value": 550.2624196258296,
+      "rtol": 1e-07,
+      "unit": "K"
+    },
+    "r1_Teq_plant": {
+      "kind": "value",
+      "value": 547.6761143016038,
+      "rtol": 1e-07,
+      "unit": "K"
+    },
+    "r1_Teq_STAR": {
+      "kind": "value",
+      "value": 538.6760065426162,
+      "rtol": 1e-07,
+      "unit": "K"
+    },
+    "r1_T_ad_eq": {
+      "kind": "value",
+      "value": 578.5753004847061,
+      "rtol": 1e-07,
+      "unit": "K"
+    },
+    "r1_y_ad_eq": {
+      "kind": "value",
+      "value": 0.032457798753180125,
+      "rtol": 1e-05
+    },
+    "r2_T_iso_star": {
+      "kind": "value",
+      "value": 508.1852161383948,
+      "rtol": 1e-07,
+      "unit": "K"
+    },
+    "r2_y_iso_star": {
+      "kind": "value",
+      "value": 0.06848492240389492,
+      "rtol": 1e-06
+    },
+    "r2_approach_iso": {
+      "kind": "value",
+      "value": 0.97888082577032,
+      "rtol": 1e-06
+    },
+    "r2_T_iso_inside_graaf": {
+      "kind": "exact",
+      "value": true,
+      "margin": 9.964783861605156,
+      "min_margin": 1.0,
+      "note": "margin in K to 518.15 K"
+    },
+    "r2_tau_min": {
+      "kind": "value",
+      "value": 3.053599305117619,
+      "rtol": 1e-06
+    },
+    "r2_tau_min_ratio": {
+      "kind": "value",
+      "value": 0.16506393861955412,
+      "rtol": 1e-06
+    },
+    "r2_tau_min_lo": {
+      "kind": "value",
+      "value": 2.938757604422301,
+      "rtol": 1e-06
+    },
+    "r2_tau_min_hi": {
+      "kind": "value",
+      "value": 3.1736185816200577,
+      "rtol": 1e-06
+    },
+    "r2_T_opt_tau_min": {
+      "kind": "value",
+      "value": 541.6000461414097,
+      "rtol": 1e-07,
+      "unit": "K"
+    },
+    "r3_Tc_star": {
+      "kind": "value",
+      "value": 494.5817484734943,
+      "rtol": 1e-07
+    },
+    "r3_y_star": {
+      "kind": "value",
+      "value": 0.0712456677271914,
+      "rtol": 1e-06
+    },
+    "r3_T_max": {
+      "kind": "value",
+      "value": 540.5584693075687,
+      "rtol": 1e-07
+    },
+    "r3_rise": {
+      "kind": "value",
+      "value": 45.97672083407434,
+      "rtol": 1e-06
+    },
+    "r3_tau_max": {
+      "kind": "value",
+      "value": 3.935624878074892,
+      "rtol": 1e-05
+    },
+    "r3_T_out": {
+      "kind": "value",
+      "value": 496.6103051222855,
+      "rtol": 1e-07
+    },
+    "r3_approach": {
+      "kind": "value",
+      "value": 0.9613639398040996,
+      "rtol": 1e-06
+    },
+    "r3_hot_zone_above_graaf": {
+      "kind": "exact",
+      "value": true,
+      "margin": 22.40846930756868,
+      "min_margin": 1.0,
+      "note": "margin in K to 518.15 K"
+    },
+    "r4_Delta_design": {
+      "kind": "value",
+      "value": 0.002760745323296477,
+      "rtol": 0.0001
+    },
+    "r4_margin_design": {
+      "kind": "value",
+      "value": 0.002260745323296477,
+      "rtol": 0.0001
+    },
+    "r4_verdict_design": {
+      "kind": "exact",
+      "value": "BEATS",
+      "margin": 0.002260745323296477,
+      "min_margin": 0.0001,
+      "note": "distance of Delta to the nearer of +-5e-4"
+    },
+    "r4_NTU_lo": {
+      "kind": "value",
+      "value": 4.150723096724294,
+      "rtol": 0.0001
+    },
+    "r4_NTU_hi": {
+      "kind": "value",
+      "value": 78.59200353510005,
+      "rtol": 0.0001
+    },
+    "r4_NTU_even": {
+      "kind": "value",
+      "value": 3.8212373094615972,
+      "rtol": 0.0001
+    },
+    "r4_NTU_peak": {
+      "kind": "value",
+      "value": 10.790349781610132,
+      "rtol": 0.0001
+    },
+    "r4_Delta_peak": {
+      "kind": "value",
+      "value": 0.0027659254223972307,
+      "rtol": 0.0001
+    },
+    "r4_Tc_peak": {
+      "kind": "value",
+      "value": 495.1017383087297,
+      "rtol": 0.0001
+    },
+    "r4_Delta_ntu_min": {
+      "kind": "value",
+      "value": -0.00990402451941407,
+      "rtol": 0.0001
+    },
+    "r4_corners_beats": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 3.591313777842776,
+      "min_margin": 0.5,
+      "note": "smallest |Delta - 5e-4| over the corners, relative to 5e-4"
+    },
+    "r4_corner_min_margin": {
+      "kind": "value",
+      "value": 0.001795656888921388,
+      "rtol": 0.001
+    },
+    "r4_dDelta_p_halfunit": {
+      "kind": "value",
+      "value": 2.4820935839581226e-06,
+      "rtol": 0.05
+    },
+    "v1_gap": {
+      "kind": "bound",
+      "value": 1.3877787807814457e-17,
+      "max": 1e-12,
+      "basis": "theory",
+      "note": "the trapezoidal scheme's fixed point is the equilibrium; tau 2000 is far beyond the approach length"
+    },
+    "v2_gap_K": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-06,
+      "basis": "theory",
+      "unit": "K",
+      "note": "tau 4000 is far beyond the approach length; root tolerance 1e-12 K"
+    },
+    "v3_C": {
+      "kind": "bound",
+      "value": 7.209240419643873e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "a linear invariant of E7 that both schemes keep to round-off"
+    },
+    "v3_H": {
+      "kind": "bound",
+      "value": 1.3473580395936353e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "a linear invariant of E7 that both schemes keep to round-off"
+    },
+    "v3_O": {
+      "kind": "bound",
+      "value": 5.139921410301651e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "a linear invariant of E7 that both schemes keep to round-off"
+    },
+    "v3_energy": {
+      "kind": "bound",
+      "value": 4.725875301496118e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "a linear invariant of E7 that both schemes keep to round-off"
+    },
+    "v5_orders_inside": {
+      "kind": "exact",
+      "value": 13,
+      "margin": 0.015832879765507887,
+      "min_margin": 0.001,
+      "note": "orders inside [1.95, 2.05] of 20; margin: the nearest order's distance to a window edge"
+    },
+    "v5_companion": {
+      "kind": "bound",
+      "value": 1.1224233929197982e-07,
+      "max": 0.01,
+      "basis": "tolerance",
+      "note": "newton tol 1e-10 against 1e-12, over the finest grid difference"
+    },
+    "r4_root_orders_inside": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.04916968491205349,
+      "min_margin": 0.001,
+      "note": "orders inside [1.95, 2.05] of 5; margin: the nearest order's distance to a window edge"
+    },
+    "v6_dy_gap": {
+      "kind": "bound",
+      "value": 1.7465415558248765e-08,
+      "max": 1e-06,
+      "basis": "theory",
+      "note": "central difference of +-0.01 K: truncation and round-off of two solves"
+    },
+    "v7_NTU_Delta_500": {
+      "kind": "value",
+      "value": 0.03844925005962405,
+      "rtol": 0.001
+    },
+    "v7_NTU_Delta_1000": {
+      "kind": "value",
+      "value": 0.038383134952001595,
+      "rtol": 0.001
+    },
+    "v7_NTU_Delta_2000": {
+      "kind": "value",
+      "value": 0.03835082811792789,
+      "rtol": 0.001
+    },
+    "v8_opt_gap_K": {
+      "kind": "bound",
+      "value": 3.920306653526495e-06,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "unit": "K",
+      "note": "bounded maximisation xatol 1e-8 K on a flat maximum"
+    },
+    "v8_peak_gap": {
+      "kind": "bound",
+      "value": 1.8116100841680804e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "bounded maximisation xatol 1e-6 in NTU on a flat maximum"
+    },
+    "v8_taumin_gap": {
+      "kind": "bound",
+      "value": 6.507017147328042e-13,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "route 2 solve_ivp rtol 1e-12, bounded minimisation xatol 1e-7 K"
+    }
+  },
+  "quoted": {
+    "r4_Delta_design": [
+      "0.00276"
+    ],
+    "r4_margin_design": [
+      "0.00226"
+    ],
+    "r4_NTU_lo": [
+      "4.151"
+    ],
+    "r4_NTU_hi": [
+      "78.59"
+    ],
+    "r4_NTU_peak": [
+      "10.79"
+    ],
+    "r4_Delta_peak": [
+      "0.00277"
+    ],
+    "r4_NTU_even": [
+      "3.821"
+    ],
+    "r3_Tc_star": [
+      "494.58"
+    ],
+    "r3_T_max": [
+      "540.56"
+    ],
+    "r3_rise": [
+      "46.0"
+    ],
+    "r2_T_iso_star": [
+      "508.19"
+    ],
+    "r2_y_iso_star": [
+      "0.06848"
+    ],
+    "r3_y_star": [
+      "0.07125"
+    ],
+    "r2_tau_min_ratio": [
+      "0.165"
+    ],
+    "r4_corners_beats": [
+      "8"
+    ],
+    "r4_corner_min_margin": [
+      "0.00180"
+    ],
+    "v5_orders_inside": [
+      "13"
+    ],
+    "r1_Teq_MBAR": [
+      "549.41"
+    ],
+    "r1_T_ad_eq": [
+      "578.58"
+    ]
+  },
+  "breaks": {
+    "r1_dH_A": [
+      "heats from the log10 slopes read as ln"
+    ],
+    "r1_dH_B": [
+      "heats from the log10 slopes read as ln"
+    ],
+    "r1_dH_C": [
+      "heats from the log10 slopes read as ln"
+    ],
+    "r1_yeq_TC": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "C2.4's returned y used, inert dropped (A6)"
+    ],
+    "r1_Teq_MBAR": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "C2.4's returned y used, inert dropped (A6)"
+    ],
+    "r1_Teq_MBAR_lo": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "C2.4's returned y used, inert dropped (A6)"
+    ],
+    "r1_Teq_MBAR_hi": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "C2.4's returned y used, inert dropped (A6)"
+    ],
+    "r1_Teq_plant": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "C2.4's returned y used, inert dropped (A6)"
+    ],
+    "r1_Teq_STAR": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "C2.4's returned y used, inert dropped (A6)"
+    ],
+    "r1_T_ad_eq": [
+      "heats from the log10 slopes read as ln",
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)"
+    ],
+    "r1_y_ad_eq": [
+      "heats from the log10 slopes read as ln",
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)"
+    ],
+    "r2_T_iso_star": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "pressure read as 9.8 bar",
+      "catalyst activity 0.15 in the isothermal tube"
+    ],
+    "r2_y_iso_star": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "pressure read as 9.8 bar",
+      "catalyst activity 0.15 in the isothermal tube"
+    ],
+    "r2_approach_iso": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "pressure read as 9.8 bar",
+      "catalyst activity 0.15 in the isothermal tube"
+    ],
+    "r2_T_iso_inside_graaf": [
+      "catalyst activity 0.15 in the isothermal tube"
+    ],
+    "r4_Delta_design": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "no heat of reaction (dH = 0)",
+      "design tube at NTU 1.5"
+    ],
+    "r4_margin_design": [
+      "Kp1 and Kp3 at the 1.013 bar standard state (E2)",
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "no heat of reaction (dH = 0)",
+      "design tube at NTU 1.5"
+    ],
+    "r4_verdict_design": [
+      "no heat of reaction (dH = 0)",
+      "design tube at NTU 1.5"
+    ],
+    "v1_gap": [
+      "C2.4's returned y used, inert dropped (A6)"
+    ],
+    "r3_Tc_star": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "wall coefficient times 3.84 (a = 64 W/(kg K))"
+    ],
+    "r3_y_star": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "wall coefficient times 3.84 (a = 64 W/(kg K))"
+    ],
+    "r3_T_max": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "wall coefficient times 3.84 (a = 64 W/(kg K))"
+    ],
+    "r3_rise": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "wall coefficient times 3.84 (a = 64 W/(kg K))"
+    ],
+    "r3_tau_max": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "wall coefficient times 3.84 (a = 64 W/(kg K))"
+    ],
+    "r3_T_out": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "wall coefficient times 3.84 (a = 64 W/(kg K))"
+    ],
+    "r3_approach": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "wall coefficient times 3.84 (a = 64 W/(kg K))"
+    ],
+    "r3_hot_zone_above_graaf": [
+      "wall coefficient times 3.84 (a = 64 W/(kg K))"
+    ],
+    "r4_NTU_lo": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "C = 33 J/(K mol) in the NTU scan"
+    ],
+    "r4_NTU_hi": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "C = 33 J/(K mol) in the NTU scan"
+    ],
+    "r4_NTU_even": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "C = 33 J/(K mol) in the NTU scan"
+    ],
+    "r4_NTU_peak": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "C = 33 J/(K mol) in the NTU scan"
+    ],
+    "r4_Delta_peak": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "C = 33 J/(K mol) in the NTU scan"
+    ],
+    "r4_Tc_peak": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "C = 33 J/(K mol) in the NTU scan"
+    ],
+    "r4_Delta_ntu_min": [
+      "shift heat dropped (dH_B = 0, dH_C = dH_A)",
+      "C = 33 J/(K mol) in the NTU scan"
+    ],
+    "r4_dDelta_p_halfunit": [
+      "pressure read as 9.8 bar"
+    ],
+    "r2_tau_min": [
+      "minimum catalyst for the plant's 5.1 mol% instead of 5.0"
+    ],
+    "r2_tau_min_ratio": [
+      "minimum catalyst for the plant's 5.1 mol% instead of 5.0"
+    ],
+    "r2_tau_min_lo": [
+      "minimum catalyst for the plant's 5.1 mol% instead of 5.0"
+    ],
+    "r2_tau_min_hi": [
+      "minimum catalyst for the plant's 5.1 mol% instead of 5.0"
+    ],
+    "r2_T_opt_tau_min": [
+      "minimum catalyst for the plant's 5.1 mol% instead of 5.0"
+    ],
+    "r4_corners_beats": [
+      "no heat of reaction in every corner"
+    ],
+    "r4_corner_min_margin": [
+      "no heat of reaction in every corner"
+    ],
+    "v2_gap_K": [
+      "inconsistent heats in the tube (dH_C = dH_A)"
+    ],
+    "v3_energy": [
+      "inconsistent heats in the tube (dH_C = dH_A)"
+    ],
+    "v3_C": [
+      "stoichiometry: CO dropped from A, 2 H2 in C"
+    ],
+    "v3_H": [
+      "stoichiometry: CO dropped from A, 2 H2 in C"
+    ],
+    "v3_O": [
+      "stoichiometry: CO dropped from A, 2 H2 in C"
+    ],
+    "v5_orders_inside": [
+      "source in the cell (implicit Euler, order 1)"
+    ],
+    "v5_companion": [
+      "round-off companion on 3000 cells"
+    ],
+    "v6_dy_gap": [
+      "NumJac forward differences in the sensitivities"
+    ],
+    "v8_opt_gap_K": [
+      "NumJac forward differences in the sensitivities"
+    ],
+    "v8_peak_gap": [
+      "peak by bounded maximisation on 250 cells (envelope on 500)"
+    ],
+    "v7_NTU_Delta_500": [
+      "isothermal reference 1 % longer"
+    ],
+    "v7_NTU_Delta_1000": [
+      "isothermal reference 1 % longer"
+    ],
+    "v7_NTU_Delta_2000": [
+      "isothermal reference 1 % longer"
+    ],
+    "r4_root_orders_inside": [
+      "R4 roots from the 250, 500, 1100 ladder"
+    ],
+    "v8_taumin_gap": [
+      "minimum-catalyst route 2 at 97.5 bar"
+    ]
+  },
+  "rows": {
+    "defined": 21,
+    "recorded": 21
+  }
+}

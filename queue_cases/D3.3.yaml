@@ -73,10 +73,8 @@ scope: >
   discipline: name the missing component on the page.
 
 validation_route: >
-  PRINTED TABLES from Graaf (constants) and Vanden Bussche's Table 2 (operating
-  conditions) plus its stated "+5 percent" conversion result, which is a
-  reproducible target for a transient solve. The concentration-vs-time curves
-  in the 1996 paper are FIGURES; a page can stand without them.
+  Table 1 conditions and Graaf's kinetics through C2.4; equilibrium, long-tube and two-route checks; no printed
+  reactor result is reproducible (planner 2026-12-14).
 notes: >
   SHARED FILE with C2.4 (the kinetics page). Build C2.4 first.
   The reversed-flow half also touches I1.7, which is catalogued to Matros &
@@ -92,3 +90,22 @@ doi_source: >
   file's own Subject metadata prints that volume and page range, which agree
   with the printed article. No verified DOI is recorded for Graaf; see
   queue_cases/C2.4.yaml.
+source_decision: 'PLANNER 2026-12-14 FROM THE PAGE IMAGES (300 DPI). KINETICS: GRAAF, STAMHUIS AND BEENACKERS,
+  CHEM. ENG. SCI. 43(12) 3185-3195 (1988), DOI 10.1016/0009-2509(88)85127-3 (RESOLVED FOR C2.4, 2026-12-09), USED
+  THROUGH PAGE C2.4 (IMPORTED, NOT RETYPED). CONDITIONS: VANDEN BUSSCHE AND FROMENT, CAN. J. CHEM. ENG. 74 729-734
+  (1996), DOI 10.1002/CJCE.5450740524, READ IN FULL (PDF p. N = journal p. N + 728). IT PRINTS NO REACTOR MODEL
+  (ONLY THE INLET CONDITIONS EQS 2-5; THE MODEL IS VANDEN BUSSCHE ET AL. 1993, CES 48 3335, NOT ON DISK), NO
+  CATALYST OR BED DATA, NO HEATS, NO MULTITUBULAR DESIGN (ONE SENTENCE, p. 729). TABLE 1 (p. 730) GIVES THE FEED,
+  9.8 MPa, 513.2 K, 59.9 kg/s AND THE 4 m x 8.4 m VESSEL; TABLE 2 (p. 731) THE TIME-AVERAGED EXIT METHANOL (MBAR 5.0,
+  RFR 5.04, 5.26 mol%); TEXT: PLANT 5.1, STAR 5.6 mol%. THE MBAR, RFR AND STAR RESULTS AND THE "+5 PERCENT" CANNOT
+  BE REBUILT. NO LURGI DESIGN IS ON DISK: THE PAGE BUILDS A CHOSEN COOLED TUBE ON TABLE 1 AND SAYS SO.
+  CASE-FILE CORRECTIONS: THE OPERATING CONDITIONS ARE TABLE 1, NOT TABLE 2 (TABLE 2 IS RESULTS); THE "+5 PERCENT"
+  IS NOT A REPRODUCIBLE TARGET (MODEL, CATALYST, RECYCLE FRACTION AND PHASE TIMES NOT PRINTED); GRAAF''S DOI IS NOW
+  VERIFIED. ORIGIN NOT CONSULTED: GRAAF ET AL. (1986) (EQUILIBRIUM CONSTANTS, VIA C2.4), VANDEN BUSSCHE ET AL.
+  (1993) (THE REACTOR MODEL), ANY LURGI REACTOR PUBLICATION.'
+structures: [S2]
+planner_notes: 'Imports C2.4 (GraafKinetics, equilibrium_constants, GRAAF1988, EQUIL_VBF, equilibrium_composition) with
+  page_module, as D3.1 imports C2.1. The tube, its cooling, rho_b, C and the inert reading are page choices on
+  Vanden Bussche''s Table 1 feed and pressure. The reversed-flow and STAR results are quoted, not computed (I1.7
+  owns reversed flow). A published Lurgi tube design with plant data, or Vanden Bussche et al. (1993), would let
+  the page test a real reactor.'

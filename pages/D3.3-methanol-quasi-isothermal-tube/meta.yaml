@@ -1,0 +1,62 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D3.3
+slug: methanol-quasi-isothermal-tube
+title: "Methanol synthesis reactor (Lurgi/quasi-isothermal)"
+section: D
+status: planned
+tier: T1
+priority: P1
+structures: [S2]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Vanden Bussche, K. M.", "Froment, G. F."]
+  year: 1996
+  title: "The STAR configuration for methanol synthesis in reversed flow reactors"
+  container: "The Canadian Journal of Chemical Engineering 74, 729-734"
+  doi: "10.1002/cjce.5450740524"
+  note: >
+    Read in full from the page images at 300 dpi (journal page = PDF page + 728): Table 1 (the feed, 9.8 MPa, 513.2 K,
+    59.9 kg/s and the 4 m by 8.4 m vessel), Table 2 and the printed exit fractions. It prints no reactor model (described
+    in Vanden Bussche et al. 1993, not consulted), no catalyst, heat or multitubular design. No PDF and no page image is
+    stored in the repository.
+
+reference_kinetics:
+  authors: ["Graaf, G. H.", "Stamhuis, E. J.", "Beenackers, A. A. C. M."]
+  year: 1988
+  title: "Kinetics of low-pressure methanol synthesis"
+  container: "Chemical Engineering Science 43(12), 3185-3195"
+  doi: "10.1016/0009-2509(88)85127-3"
+  note: >
+    The rate law of model A3B2C3 (eqs 43-51) and the equilibrium constants, used through page C2.4 (imported, not retyped).
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 200
+datasets:
+  - vandenbussche-1996-table1.csv
+  - vandenbussche-1996-printed.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - the verdict rule fixed before the run (BEATS when the best cooled tube exceeds the best isothermal tube at equal catalyst by half the last printed digit of the MBAR's computed exit fraction): the chosen Lurgi-like tube beats the best isothermal tube by 0.00276 <!-- claim: r4_Delta_design --> (margin 0.00226 <!-- claim: r4_margin_design -->) at its best coolant temperature 494.58 <!-- claim: r3_Tc_star --> K; BEATS over NTU 4.151 <!-- claim: r4_NTU_lo --> to 78.59 <!-- claim: r4_NTU_hi -->; 8 <!-- claim: r4_corners_beats --> of the eight corners BEAT, smallest margin 0.00180 <!-- claim: r4_corner_min_margin -->"
+  - "two routes: every check value of an independent solve_ivp route (DOP853 with forward sensitivities) agrees within its rtol; long isothermal and adiabatic tubes reach the equilibrium and the adiabatic equilibrium; C, H, O and adiabatic energy invariants hold on every face; dy/dT_c from the Jacobian against central differences; optima against bounded maximisation"
+  - "grid ladders (trapezoidal scheme, order 2): 13 <!-- claim: v5_orders_inside --> of the ladder's orders inside the window fixed before the run; the misses are the hot spot read by a parabola through three faces"
+
+adds: >
+  pymrm builds and solves the tube (construct_convflux_upwind, construct_div, NumJac, newton, compute_boundary_values) and gives the exact
+  derivatives of the discrete model from its Jacobian, so every optimum is a root (find_roots) and the peak an envelope root; observed_orders
+  for the ladders. It adds no capability the problem needs: scipy solve_ivp with forward sensitivities does the whole computation.
+
+agreement: >
+  No printed reactor result of either paper is reproducible (the reactor model and the MBAR design are not printed); the page reproduces
+  its independent check values and quotes VB's printed exit fractions.
+
+caveats: >
+  The tube, its cooling, the bulk density, the heat-capacity flow and the inert are the page's choices on VB's Table 1; no Lurgi design is
+  on disk. The hot zone (540.56 <!-- claim: r3_T_max --> K) and 98 bar lie outside Graaf's fitted ranges: extrapolated kinetics. Ideal gas,
+  intrinsic rates (activity 1), constant heats and heat capacity.

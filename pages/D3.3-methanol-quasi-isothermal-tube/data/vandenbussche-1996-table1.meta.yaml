@@ -1,0 +1,40 @@
+dataset_id: vandenbussche-1996-table1
+title: "Process conditions of Vanden Bussche and Froment (1996), Table 1 (MBAR and RFR simulations)"
+status: complete
+
+source:
+  authors: ["Vanden Bussche, K. M.", "Froment, G. F."]
+  year: 1996
+  title: "The STAR configuration for methanol synthesis in reversed flow reactors"
+  container: "The Canadian Journal of Chemical Engineering 74, 729-734"
+  doi: "10.1002/cjce.5450740524"
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no
+    page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 1 (p. 730)"
+  resolution: "PDF page at 300 dpi; every cell read from a native-resolution crop of the page image (the text layer is not used for digits)"
+  operator: "Claude Opus 5.5 (build agent), for the gallery maintainers"
+  date: 2026-12-14
+  estimated_error: "none beyond the printed precision; entries kept as strings, exactly as printed (read with dtype=str)"
+
+conditions: >
+  Journal page = PDF page + 728. The six feed entries sum to 100.00 mol%. The table names the last component
+  "Inert"; the text (p. 730) names methane and nitrogen as the loop inerts, the Nomenclature (p. 734) lists Ar among
+  the model's components. The feed temperature is the MBAR inlet (240 C, p. 730).
+
+columns:
+  - {name: item, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: units, unit: "-", description: "unit as printed"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.
