@@ -5,7 +5,7 @@ catalog_reference: Cechetto et al., Fuel Processing Technology 216 (2021)
 priority: P1
 tier: T3
 structures: S2+S7
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Cechetto, V.
@@ -19,15 +19,12 @@ reference:
   container: Fuel Processing Technology 216 106772
   doi: 10.1016/j.fuproc.2021.106772
 paper:
-  on_disk: null
+  on_disk: Cechetto2021-h2-production-ammonia-decomposition-catalytic-FuelProcessTechnol216-106772.pdf
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

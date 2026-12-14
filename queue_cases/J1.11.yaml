@@ -5,18 +5,14 @@ catalog_reference: (1960)
 priority: P2
 tier: T0
 structures: S4+S7
-status: needs-paper
+status: unclaimed
 reference: {}
 paper:
-  on_disk: null
+  on_disk: [BOOK-Ruthven-1984-principles-of-adsorption-and-adsorption-processes-1ed.pdf, PATENT-Skarstrom1960-fractionating-gaseous-mixtures-adsorption-US2944627.pdf]
   open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
-  artifacts: []
+  checked: '2026-12-13'
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: null
-updated: '2026-07-31'
+updated: '2026-12-13'

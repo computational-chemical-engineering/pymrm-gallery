@@ -5,7 +5,7 @@ catalog_reference: Roibu et al., Scientific Reports 8 (2018)
 priority: P1
 tier: T2
 structures: S2+S6
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Roibu, A.
@@ -20,15 +20,12 @@ reference:
   container: Scientific Reports 8 5421
   doi: 10.1038/s41598-018-23735-2
 paper:
-  on_disk: null
+  on_disk: Roibu2018-accessible-visible-light-actinometer-determination-SciRep8-5421.pdf
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

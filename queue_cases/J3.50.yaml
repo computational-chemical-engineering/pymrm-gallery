@@ -5,7 +5,7 @@ catalog_reference: O'Kane et al., Physical Chemistry Chemical Physics 24 (2022)
 priority: P3
 tier: T2
 structures: S8+S10+S1
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - O'Kane, S. E. J.
@@ -19,15 +19,12 @@ reference:
   container: Physical Chemistry Chemical Physics 24 7909-7922
   doi: 10.1039/D2CP00417H
 paper:
-  on_disk: null
+  on_disk: OKane2022-lithium-ion-battery-degradation-how-PCCP24-7909.pdf
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

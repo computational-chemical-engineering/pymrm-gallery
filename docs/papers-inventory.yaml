@@ -4907,3 +4907,1711 @@
     2026-08-05 evening drop; one of each survives at the top level under its new name. The same
     thing happened on 2026-08-05 with "process-calculation-by-watson (1).pdf" and with the "(1)"
     suffix on the Westerterp file, where the "(1)" was mistaken for a part number.
+
+# ---- Added 2026-12-13: catalogue-extension and zotero arrivals (title pages verified by pymrm-gallery) ----
+
+- file: BOOK-Ruthven-1984-principles-of-adsorption-and-adsorption-processes-1ed.pdf
+  old_names: []
+  kind: book
+  identity: >-
+    title and copyright pages: D. M. Ruthven, Principles of Adsorption and Adsorption Processes, Wiley-Interscience, New York 1984, ISBN 0-471-86606-7; Internet Archive scan, 472 pp, 360 ppi, OCR text layer (read numbers from the images)
+  doi: null
+  verified_by: >-
+    title and copyright pages, pymrm-gallery 2026-12-01
+  native_ppi: 360
+  pages: 472
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J1.2, role: "origin", status: needs-paper}
+    - {case: J1.6, role: "origin", status: needs-paper}
+    - {case: J1.9, role: "origin", status: unclaimed}
+    - {case: J1.11, role: "origin", status: unclaimed}
+    - {case: J1.12, role: "origin", status: needs-paper}
+    - {case: J1.14, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-01 via zotero; Zotero key ruthven1984principles, item BTILX66I.
+
+- file: Ray1972-mathematical-modeling-polymerization-reactors-JMacromolSciC8-1.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Ray1972-mathematical-modeling-polymerization-reactors-JMacromolSciC8-1
+  doi: "10.1080/15321797208068168"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 3150
+  pages: 57
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J5.1, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key ray1972mathematical, item Z8WMNDKR.
+
+- file: Matros1996-reverse-flow-fixed-bed-catalytic-reactors-CatalRev38-1.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Matros1996-reverse-flow-fixed-bed-catalytic-reactors-CatalRev38-1
+  doi: "10.1080/01614949608006453"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 3150
+  pages: 69
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: I1.7, role: "origin", status: unclaimed}
+    - {case: D3.10, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key matros1996reverse, item W2RT4ETA.
+
+- file: Flory1936-molecular-size-distribution-condensation-polymers-JACS58-1877.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Flory1936-molecular-size-distribution-condensation-polymers-JACS58-1877
+  doi: "10.1021/ja01301a016"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 9
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J5.2, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key flory1936molecular, item MMTKK33I.
+
+- file: Thomas1944-heterogeneous-ion-exchange-flowing-system-JACS66-1664.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Thomas1944-heterogeneous-ion-exchange-flowing-system-JACS66-1664
+  doi: "10.1021/ja01238a017"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 3
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J1.6, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key thomas1944heterogeneous, item Z7XQJMSK.
+
+- file: Orth2010-what-is-flux-balance-analysis-NatBiotechnol28-245-PMC-author-manuscript.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Orth2010-what-is-flux-balance-analysis-NatBiotechnol28-245-PMC-author-manuscript
+  doi: "10.1038/nbt.1614"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 7
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J4.12, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key orth2010what, item YXXIMXN7.
+
+- file: Baum1971-combustion-behaviour-coal-particles-CombustSciTechnol3-231.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Baum1971-combustion-behaviour-coal-particles-CombustSciTechnol3-231
+  doi: "10.1080/00102207108952290"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 3150
+  pages: 14
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: B3.6, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key baum1971predicting, item Z6MA9KGL.
+
+- file: Giani2005-mass-transfer-metallic-foams-structured-catalysts-IECR44-4993.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Giani2005-mass-transfer-metallic-foams-structured-catalysts-IECR44-4993
+  doi: "10.1021/ie0490886"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 10
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: I1.5, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key giani2005mass, item PDX7Q84M.
+
+- file: Stansch1997-OCM-kinetics-La2O3-CaO-IECR36-2568.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Stansch1997-OCM-kinetics-La2O3-CaO-IECR36-2568
+  doi: "10.1021/ie960562k"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 12
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C2.15, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key stansch1997comprehensive, item 46W93B5X.
+
+- file: Bos1995-methanol-to-lower-olefins-kinetics-reactor-IECR34-3808.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Bos1995-methanol-to-lower-olefins-kinetics-reactor-IECR34-3808
+  doi: "10.1021/ie00038a018"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 9
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C2.14, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key bos1995conversion, item ADYPXG5I.
+
+- file: Gayubo2000-methanol-to-olefins-SAPO-34-kinetics-IECR39-292.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Gayubo2000-methanol-to-olefins-SAPO-34-kinetics-IECR39-292
+  doi: "10.1021/ie990188z"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 9
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C2.14, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key gayubo2000kinetic, item 3KBM7P6B.
+
+- file: PATENT-Broughton1961-continuous-sorption-moving-inlets-outlets-US2985589.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    PATENT-Broughton1961-continuous-sorption-moving-inlets-outlets-US2985589
+  doi: null
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 300
+  pages: 13
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: I1.10, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key broughton1961continuous, item PQHUHH65.
+
+- file: PATENT-Skarstrom1960-fractionating-gaseous-mixtures-adsorption-US2944627.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    PATENT-Skarstrom1960-fractionating-gaseous-mixtures-adsorption-US2944627
+  doi: null
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 300
+  pages: 23
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J1.11, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key skarstrom1960method, item 7KEJMV6A.
+
+- file: Schmider2021-reaction-kinetics-co-co2-methanation-nickel-IECR60-5792.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Schmider, Ind. Eng. Chem. Res. 60, 5792-5805 (2021); journal version
+  doi: "10.1021/acs.iecr.1c00389"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 14
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C2.17, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key schmider2021reaction, item UTXR84ZB.
+
+- file: Nestler2020-kinetic-modelling-methanol-synthesis-commercial-ChemEngJ394-124881.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Nestler, Chemical Engineering Journal 394, 124881 (2020); journal version
+  doi: "10.1016/j.cej.2020.124881"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 13
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C2.21, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key nestler2020kinetic, item K9Y9MEUR.
+
+- file: Derks2006-kinetics-absorption-carbon-dioxide-aqueous-CES61-6837-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Derks, Chemical Engineering Science 61, 6837-6854 (2006); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.ces.2006.07.009"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 19
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C2.25, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key derks2006kinetics, item W5T3JDCF.
+
+- file: Girisuta2006-kinetic-decomposition-5-hydroxymethylfurfural-levulinic-GreenChem8-701-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Girisuta, Green Chem. 8, 701 (2006); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1039/b518176c"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 10
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C2.26, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key girisuta2006kinetic, item J796H35J.
+
+- file: Girisuta2007-kinetic-acid-catalyzed-hydrolysis-cellulose-IECR46-1696-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Girisuta, Ind. Eng. Chem. Res. 46, 1696-1708 (2007); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1021/ie061186z"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 14
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C2.26, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key girisuta2007kinetic, item BVUX5Z9A.
+
+- file: Fachri2015-experimental-kinetic-modeling-sulfuric-acid-ACSSusChemEng3-3024-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Fachri, ACS Sustainable Chem. Eng. 3, 3024-3034 (2015); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1021/acssuschemeng.5b00023"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 12
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C2.26, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key fachri2015experimental, item MPR5DGVU.
+
+- file: Kulikovsky2014-physicallybased-analytical-polarization-curve-pem-JElectrochemSoc161-F263.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Kulikovsky, J. Electrochem. Soc. 161, F263-F270 (2014); journal version
+  doi: "10.1149/2.028403jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 9
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.16, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key kulikovsky2014physically, item TPKNGBRA.
+
+- file: Chen2020-development-experimental-techniques-parameterization-multi-JElectrochemSoc167-080534.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Chen, J. Electrochem. Soc. 167, 080534 (2020); journal version
+  doi: "10.1149/1945-7111/ab9050"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 23
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.17, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key chen2020development, item 2HN74VTP.
+
+- file: Doyle1996-comparison-modeling-predictions-experimental-data-JElectrochemSoc143-1890.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Doyle, J. Electrochem. Soc. 143, 1890-1903 (1996); journal version
+  doi: "10.1149/1.1836921"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 15
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.17, role: "secondary", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key doyle1996comparison, item 9KVW8VKX.
+
+- file: Ecker2015-parameterization-physico-chemical-model-lithium-JElectrochemSoc162-A1836.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Ecker, J. Electrochem. Soc. 162, A1836-A1848 (2015); journal version
+  doi: "10.1149/2.0551509jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 14
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.17, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key ecker2015parameterization, item PMUPFKA2.
+
+- file: Ecker2015-parameterization-physico-chemical-model-lithium-JElectrochemSoc162-A1849.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Ecker, J. Electrochem. Soc. 162, A1849-A1857 (2015); journal version
+  doi: "10.1149/2.0541509jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 10
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.17, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key ecker2015physico, item 596KE9HW.
+
+- file: Schmalstieg2018-full-cell-parameterization-high-power-JElectrochemSoc165-A3799.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Schmalstieg, J. Electrochem. Soc. 165, A3799-A3810 (2018); journal version
+  doi: "10.1149/2.0321816jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 13
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.17, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key schmalstieg2018full, item PPVAAZEX.
+
+- file: Pinson2013-theory-sei-formation-rechargeable-batteries-JElectrochemSoc160-A243.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Pinson, J. Electrochem. Soc. 160, A243-A250 (2013); journal version
+  doi: "10.1149/2.044302jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 9
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.18, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key pinson2013theory, item FGNFM53G.
+
+- file: Ploehn2004-solvent-diffusion-model-aging-lithium-JElectrochemSoc151-A456.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Ploehn, J. Electrochem. Soc. 151, A456 (2004); journal version
+  doi: "10.1149/1.1644601"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 8
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.18, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key ploehn2004solvent, item 6FDLAAJB.
+
+- file: Single2018-identifying-mechanism-continued-growth-solidelectrolyte-ChemSusChem11-1950-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Single, ChemSusChem 11, 1950-1955 (2018); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1002/cssc.201800077"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 4
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J3.18, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key single2018identifying, item PRGAB5DK.
+
+- file: Safari2009-multimodal-physics-aging-model-life-JElectrochemSoc156-A145.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Safari, J. Electrochem. Soc. 156, A145 (2009); journal version
+  doi: "10.1149/1.3043429"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 10
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.18, role: "secondary", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key safari2009multimodal, item V94EQJ4H.
+
+- file: Hatchard2001-thermal-model-cylindrical-prismatic-lithium-JElectrochemSoc148-A755.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Hatchard, J. Electrochem. Soc. 148, A755 (2001); journal version
+  doi: "10.1149/1.1377592"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 8
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.19, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key hatchard2001thermal, item 9R2XBTJ5.
+
+- file: Valoen2005-transport-properties-lipf-sub-6-JElectrochemSoc152-A882.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Valoen, J. Electrochem. Soc. 152, A882 (2005); journal version
+  doi: "10.1149/1.1872737"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 11
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.20, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key valoen2005transport, item 6YJNPBB5.
+
+- file: Landesfeind2019-temperature-concentration-dependence-ionic-transport-JElectrochemSoc166-A3079.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Landesfeind, J. Electrochem. Soc. 166, A3079-A3097 (2019); journal version
+  doi: "10.1149/2.0571912jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 20
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.20, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key landesfeind2019temperature, item F3KZIMAJ.
+
+- file: Gupta2006-calculation-cathode-surface-concentrations-electrochemical-JApplElectrochem36-161-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Gupta, J Appl Electrochem 36, 161-172 (2006); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1007/s10800-005-9058-y"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 13
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J3.22, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key gupta2006calculation, item DDNJGU6D.
+
+- file: Cornet2009-simple-reliable-formula-assessment-maximum-BiotechnolProg25-424-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Cornet, Biotechnology Progress 25, 424-435 (2009); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1002/btpr.138"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 40
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J4.14, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key cornet2009simple, item CUNU8FZ3.
+
+- file: Gallucci2015-experimental-demonstration-chemical-looping-combustion-ChemEngJ274-156-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Gallucci, Chemical Engineering Journal 274, 156-168 (2015); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.cej.2015.03.081"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 28
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: I1.17, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key gallucci2015experimental, item XWM9KCN9.
+
+- file: StampiBombelli2020-analysis-direct-capture-hbox-co-Adsorption26-1183.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Stampi-Bombelli, Adsorption 26, 1183-1197 (2020); journal version
+  doi: "10.1007/s10450-020-00249-w"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 15
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J1.15, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key stampibombelli2020analysis, item HC74B9ND.
+
+- file: Aillet2015-impact-diffusion-limitation-microphotoreactors-AIChEJ61-1284-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Aillet, AIChE Journal 61, 1284-1299 (2015); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1002/aic.14718"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 17
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.7, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key aillet2015impact, item LLIJPQAU.
+
+- file: Visan2019-photocatalytic-reactor-design-guidelines-kinetic-IECR58-5349-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Visan, Industrial & Engineering Chemistry Research 58, 5349-5357 (2019); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1021/acs.iecr.9b00381"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 10
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.8, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key visan2019photocatalytic, item 34DGUCVL.
+
+- file: Roibu2018-accessible-visible-light-actinometer-determination-SciRep8-5421.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Roibu, Sci Rep 8, 5421 (2018); journal version
+  doi: "10.1038/s41598-018-23735-2"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 10
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.9, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key roibu2018accessible, item YQ9GVCV9.
+
+- file: Aillet2014-accurate-measurement-photon-flux-received-IJCRE12-257-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Aillet, International Journal of Chemical Reactor Engineering 12, 257-269 (2014); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1515/ijcre-2013-0121"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 15
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.9, role: "secondary", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key aillet2014accurate, item KE7LVEYV.
+
+- file: Ackermann2014-diffusion-oxygen-ceria-elevated-temperatures-JPCC118-5216.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Ackermann, The Journal of Physical Chemistry C 118, 5216-5225 (2014); journal version
+  doi: "10.1021/jp500755t"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 10
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J7.2, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key ackermann2014diffusion, item 2VMEI9NR.
+
+- file: Geissler2016-hydrogen-production-methane-pyrolysis-liquid-ChemEngJ299-192-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Geissler, Chemical Engineering Journal 299, 192-200 (2016); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.cej.2016.04.066"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 19
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: F2.9, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key geissler2016hydrogen, item NJN7448A.
+
+- file: Ambrosetti2021-numerical-investigation-electrically-heated-methane-FrontChemEng3-747636.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Ambrosetti, Front. Chem. Eng. 3, 747636 (2021); journal version
+  doi: "10.3389/fceng.2021.747636"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 17
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: I2.1, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key ambrosetti2021numerical, item TV38WBZE.
+
+- file: Modak2021-zero-dimensional-model-electrochemical-behavior-JElectrochemSoc168-080528.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Modak, J. Electrochem. Soc. 168, 080528 (2021); journal version
+  doi: "10.1149/1945-7111/ac1c1f"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 14
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.25, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key modak2021zero, item KXUMMC3X.
+
+- file: Zhu2005-modeling-elementary-heterogeneous-chemistry-electrochemistry-JElectrochemSoc152-A2427.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Zhu, J. Electrochem. Soc. 152, A2427 (2005); journal version
+  doi: "10.1149/1.2116607"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 15
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.27, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key zhu2005modeling, item QVK2MGZ8.
+
+- file: Arora1999-mathematical-modeling-lithium-deposition-overcharge-JElectrochemSoc146-3543.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Arora, J. Electrochem. Soc. 146, 3543-3553 (1999); journal version
+  doi: "10.1149/1.1392512"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 12
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.29, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key arora1999mathematical, item LYLZCI6N.
+
+- file: OKane2020-physical-origin-differential-voltage-minimum-JElectrochemSoc167-090540.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    O'Kane, J. Electrochem. Soc. 167, 090540 (2020); journal version
+  doi: "10.1149/1945-7111/ab90ac"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 12
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.29, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key okane2020physical, item BP8VKKD2.
+
+- file: Bernardi1985-general-energy-balance-battery-systems-JElectrochemSoc132-5.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Bernardi, J. Electrochem. Soc. 132, 5-12 (1985); journal version
+  doi: "10.1149/1.2113792"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 9
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.30, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key bernardi1985general, item Q6DZ7ZMY.
+
+- file: Gu2000-thermal-electrochemical-modeling-battery-systems-JElectrochemSoc147-2910.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Gu, J. Electrochem. Soc. 147, 2910 (2000); journal version
+  doi: "10.1149/1.1393625"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 14
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.30, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key gu2000thermal, item IA82FRFA.
+
+- file: Srinivasan2004-discharge-model-lithium-iron-phosphate-JElectrochemSoc151-A1517.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Srinivasan, J. Electrochem. Soc. 151, A1517 (2004); journal version
+  doi: "10.1149/1.1785012"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 14
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.31, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key srinivasan2004discharge, item BKVB8LMC.
+
+- file: Prada2013-simplified-electrochemical-thermal-aging-model-JElectrochemSoc160-A616-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Prada, J. Electrochem. Soc. 160, A616-A628 (2013); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1149/2.053304jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 43
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J3.31, role: "secondary", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key prada2013simplified, item WQYAVQNC.
+
+- file: Biesheuvel2010-nonlinear-dynamics-capacitive-charging-desalination-PRE81-031502-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Biesheuvel, Phys. Rev. E 81, 031502 (2010); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1103/physreve.81.031502"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 21
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J3.32, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key biesheuvel2010nonlinear, item WPGZG3CY.
+
+- file: Withoeck2025-novel-hybrid-model-pyrolysis-polystyrene-ChemEngJ505-159455-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Withoeck, Chemical Engineering Journal 505, 159455 (2025); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.cej.2025.159455"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 39
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C2.37, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key withoeck2025novel, item RYW7MTP2.
+
+- file: Milshtein2017-quantifying-mass-transfer-rates-redox-JElectrochemSoc164-E3265.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Milshtein, J. Electrochem. Soc. 164, E3265-E3275 (2017); journal version
+  doi: "10.1149/2.0201711jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 12
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.35, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key milshtein2017quantifying, item IUCEYFQE.
+
+- file: Danilov2011-modeling-all-solid-state-li-JElectrochemSoc158-A215.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Danilov, J. Electrochem. Soc. 158, A215 (2011); journal version
+  doi: "10.1149/1.3521414"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 9
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.36, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key danilov2011modeling, item BE3IEA5Q.
+
+- file: Fabre2011-charge-discharge-simulation-all-solid-JElectrochemSoc159-A104.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Fabre, J. Electrochem. Soc. 159, A104-A115 (2011); journal version
+  doi: "10.1149/2.041202jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 13
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.36, role: "secondary", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key fabre2011charge, item ATUX3BZH.
+
+- file: Kumaresan2008-mathematical-model-lithiumsulfur-cell-JElectrochemSoc155-A576.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Kumaresan, J. Electrochem. Soc. 155, A576 (2008); journal version
+  doi: "10.1149/1.2937304"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 8
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.37, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key kumaresan2008mathematical, item 8IQ8RL5N.
+
+- file: Snoeckx2017-plasma-technology-novel-solution-co-ChemSocRev46-5805.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Snoeckx, Chem. Soc. Rev. 46, 5805-5863 (2017); journal version
+  doi: "10.1039/c6cs00066e"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 300
+  pages: 60
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J6.10, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key snoeckx2017plasma, item WMV9Y6NF.
+
+- file: Bogaerts2018-plasma-technology-emerging-technology-energy-ACSEnergyLett3-1013.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Bogaerts, ACS Energy Letters 3, 1013-1027 (2018); journal version
+  doi: "10.1021/acsenergylett.8b00184"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 15
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.10, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key bogaerts2018plasma, item IPX2UG8U.
+
+- file: Aerts2015-carbon-dioxide-splitting-dielectric-barrier-ChemSusChem8-702-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Aerts, ChemSusChem 8, 702-716 (2015); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1002/cssc.201402818"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 17
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.3, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key aerts2015carbon, item JSBGLYPE.
+
+- file: Boon2015-high-temperature-pressure-swing-adsorption-CES122-219-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Boon, Chemical Engineering Science 122, 219-231 (2015); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.ces.2014.09.034"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 133
+  pages: 15
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: I1.30, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key boon2015high, item ATNXEBD2.
+
+- file: vanSelow2009-carbon-capture-sorption-enhanced-watergas-IECR48-4184-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    van Selow, Ind. Eng. Chem. Res. 48, 4184-4193 (2009); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1021/ie801713a"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 13
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: I1.30, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key vanselow2009carbon, item 3PMTQBG8.
+
+- file: Ni2012-2d-thermal-modeling-solid-oxide-IJHE37-6389.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Ni, International Journal of Hydrogen Energy 37, 6389-6399 (2012); journal version
+  doi: "10.1016/j.ijhydene.2012.01.072"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 11
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J3.41, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key ni20122d, item PM2STZE9.
+
+- file: Verbrugge2017-thermodynamic-model-substitutional-materials-application-JElectrochemSoc164-E3243.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Verbrugge, J. Electrochem. Soc. 164, E3243-E3253 (2017); journal version
+  doi: "10.1149/2.0341708jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 12
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.48, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key verbrugge2017thermodynamic, item AYLFPIZK.
+
+- file: Chen2015-metabolic-modeling-synthesis-gas-fermentation-BiotechnolBiofuels8-89.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Chen, Biotechnol Biofuels 8, 89 (2015); journal version
+  doi: "10.1186/s13068-015-0272-5"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 12
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J4.18, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key chen2015metabolic, item 5RRX6SRG.
+
+- file: ArnlingBaath2022-sabatier-principle-rationalizing-enzymatic-hydrolysis-JACSAu2-1223-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Arnling Bååth, JACS Au 2, 1223-1231 (2022); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1021/jacsau.2c00204"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 22
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J4.19, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key arnlingbaath2022sabatier, item 4HQ3ZV8J.
+
+- file: Tournier2020-engineered-pet-depolymerase-break-down-Nature580-216-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Tournier, Nature 580, 216-219 (2020); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1038/s41586-020-2149-4"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 16
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J4.19, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key tournier2020engineered, item AE6L44TD.
+
+- file: Vermeiren2020-plasma-co2-conversion-quench-or-JPCC124-18401-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Vermeiren, The Journal of Physical Chemistry C 124, 18401-18415 (2020); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1021/acs.jpcc.0c04257"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 50
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.11, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key vermeiren2020plasma, item CFARBBDP.
+
+- file: vandenBekerom2019-importance-thermal-dissociation-co2-microwave-PSST28-055015.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    van den Bekerom, Plasma Sources Sci. Technol. 28, 055015 (2019); journal version
+  doi: "10.1088/1361-6595/aaf519"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 15
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J6.11, role: "secondary", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key vandenbekerom2019importance, item 39ITCKTB.
+
+- file: Wolf2020-implications-thermo-chemical-instability-contracted-PSST29-025005.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Wolf, Plasma Sources Sci. Technol. 29, 025005 (2020); journal version
+  doi: "10.1088/1361-6595/ab5eca"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 12
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J6.11, role: "secondary", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key wolf2020implications, item XZXFPD43.
+
+- file: Wang2017-gliding-arc-plasma-co2-conversion-ChemEngJ330-11-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Wang, Chemical Engineering Journal 330, 11-25 (2017); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.cej.2017.07.133"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 31
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.11, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key wang2017gliding, item L9ABU4WS.
+
+- file: Sun2017-co-2-conversion-gliding-arc-JCO2Util17-220-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Sun, Journal of CO2 Utilization 17, 220-234 (2017); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.jcou.2016.12.009"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 30
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.11, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key sun2017co, item 2TKAJ4L6.
+
+- file: Vervloessem2020-plasma-n-2-fixation-no-ACSSusChemEng8-9711-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Vervloessem, ACS Sustainable Chem. Eng. 8, 9711-9720 (2020); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1021/acssuschemeng.0c01815"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 39
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.12, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key vervloessem2020plasma, item KNX3SAMF.
+
+- file: Wang2017-nitrogen-fixation-gliding-arc-plasma-ChemSusChem10-2145-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Wang, ChemSusChem 10, 2145-2157 (2017); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1002/cssc.201700095"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 15
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.12, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key wang2017nitrogen, item 54XCRIIU.
+
+- file: VanBockstal2017-mechanistic-modelling-infrared-mediated-energy-EurJPharmBiopharm114-11-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Van Bockstal, European Journal of Pharmaceutics and Biopharmaceutics 114, 11-21 (2017); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.ejpb.2017.01.001"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 32
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J8.2, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key vanbockstal2017mechanistic, item U2QWTPHW.
+
+- file: OKane2022-lithium-ion-battery-degradation-how-PCCP24-7909.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    O'Kane, Phys. Chem. Chem. Phys. 24, 7909-7922 (2022); journal version
+  doi: "10.1039/d2cp00417h"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 14
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J3.50, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key okane2022lithium, item LBJPDCQG.
+
+- file: Berthelot2017-modeling-co2-splitting-microwave-plasma-JPCC121-8236-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Berthelot, J. Phys. Chem. C 121, 8236-8251 (2017); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1021/acs.jpcc.6b12840"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 33
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.13, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key berthelot2017modeling, item 3VBMA9YI.
+
+- file: Snoeckx2015-plasma-dry-reforming-improving-conversion-RSCAdv5-29799-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Snoeckx, RSC Adv. 5, 29799-29808 (2015); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1039/c5ra01100k"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 13
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.14, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key snoeckx2015plasma, item SS9RFRWY.
+
+- file: Wang2018-modeling-plasma-co-2-ch-JPCC122-8704-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Wang, J. Phys. Chem. C 122, 8704-8723 (2018); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1021/acs.jpcc.7b10619"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 44
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.14, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key wang2018modeling, item 76FMW6YN.
+
+- file: Matera2009-first-principles-approach-heat-mass-CatalLett133-156-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Matera, Catal Lett 133, 156-159 (2009); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1007/s10562-009-0168-8"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 4
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: C1.9, role: "secondary", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key matera2009first, item Q9GK4FS5.
+
+- file: Haneishi2019-enhancement-fixed-bed-flow-reactions-SciRep9-222.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Haneishi, Sci Rep 9, 222 (2019); journal version
+  doi: "10.1038/s41598-018-35988-y"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 12
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: I2.7, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key haneishi2019enhancement, item HEFCMGWZ.
+
+- file: Sabatino2021-comparative-energy-costs-assessment-optimization-Joule5-2047-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Sabatino, Joule 5, 2047-2076 (2021); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.joule.2021.05.023"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 32
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J1.32, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key sabatino2021comparative, item IIFKSKPQ.
+
+- file: Smith2016-na-ion-desalination-nid-enabled-JElectrochemSoc163-A530.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Smith, J. Electrochem. Soc. 163, A530-A539 (2016); journal version
+  doi: "10.1149/2.0761603jes"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: 227
+  pages: 12
+  text_layer: >-
+    scan with OCR layer; read numbers from the page image
+  supports:
+    - {case: J3.52, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key smith2016na, item 3C6DK9HX.
+
+- file: Smith2017-theoretical-evaluation-electrochemical-cell-architectures-ElectrochimActa230-333-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Smith, Electrochimica Acta 230, 333-341 (2017); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.electacta.2017.02.006"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 26
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J3.52, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key smith2017theoretical, item XFH4UFR7.
+
+- file: vantVeer2020-plasma-catalytic-ammonia-synthesis-dbd-JPCC124-22871-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    van 't Veer, J. Phys. Chem. C 124, 22871-22883 (2020); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1021/acs.jpcc.0c05110"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 64
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.15, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key vantveer2020plasma, item 465XDEAI.
+
+- file: Loubiere2016-continuous-flow-photochemistry-need-chemical-CEP104-120-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Loubiere, Chemical Engineering and Processing: Process Intensification 104, 120-132 (2016); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.cep.2016.02.008"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 15
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J6.7, role: "secondary", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key loubiere2016continuous, item MLW5VT9L.
+
+- file: Renken2007-ionic-liquid-synthesis-microstructured-reactor-CEP46-840-repository-copy.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Renken, Chemical Engineering and Processing: Process Intensification 46, 840-845 (2007); repository or preprint copy (Zotero tag gallery:journal-pdf-needed)
+  doi: "10.1016/j.cep.2007.05.020"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 6
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: I1.28, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key renken2007ionic, item GE2LSW77.
+
+- file: Benalcazar2020-modeling-ethanol-production-through-gas-BiotechnolBiofuels13-59.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Benalcázar, Biotechnol Biofuels 13, 59 (2020); journal version
+  doi: "10.1186/s13068-020-01695-y"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 19
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J4.18, role: "origin", status: needs-paper}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key almeidabenalcazar2020modeling, item 9U6S3TRJ.
+
+- file: AbdulHalim2013-characterization-multi-step-transketolase-transaminase-JBiotechnol168-567.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Abdul Halim, Journal of Biotechnology 168, 567-575 (2013); journal version
+  doi: "10.1016/j.jbiotec.2013.09.001"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 9
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: I1.32, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key abdulhalim2013characterization, item R7B8RD37.
+
+- file: Joss2015-temperature-swing-adsorption-recovery-heavy-IECR54-3027.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Joss, Ind. Eng. Chem. Res. 54, 3027-3038 (2015); journal version
+  doi: "10.1021/ie5048829"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 12
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J1.26, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key joss2015temperature, item PE5BX2J6.
+
+- file: Geisselbrecht2024-modeling-continuous-dehydrogenation-perhydrodibenzyltoluene-cuboid-EnergyTechnol12-2300813.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Geißelbrecht, Energy Tech 12, 2300813 (2024); journal version
+  doi: "10.1002/ente.202300813"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 9
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: D3.13, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key geisselbrecht2024modeling, item LJP8G7B6.
+
+- file: Hill2001-moderate-reynolds-number-flows-ordered-random-arrays-JFM448-243.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    HILL, J. Fluid Mech. 448, 243-278 (2001); journal version
+  doi: "10.1017/s0022112001005936"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 36
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: A1.10, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key hill2001moderate, item Y94B3WFW.
+
+- file: Morud1998-analysis-instability-industrial-ammonia-reactor-AIChEJ44-888.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Morud, AIChE Journal 44, 888-895 (1998); journal version
+  doi: "10.1002/aic.690440414"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 8
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: D3.11, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key morud1998analysis, item 2Y4UYNER.
+
+- file: Fikrt2017-dynamic-power-supply-hydrogen-bound-ApplEnergy194-1.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Fikrt, Applied Energy 194, 1-8 (2017); journal version
+  doi: "10.1016/j.apenergy.2017.02.070"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 8
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: D3.13, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key fikrt2017dynamic, item MPNV9HMC.
+
+- file: Tang2015-new-drag-correlation-fully-resolved-AIChEJ61-688.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    , AIChE Journal 61, 688-698 (2015); journal version
+  doi: "10.1002/aic.14645"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 11
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: A1.10, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key tang2015new, item 3JRGY8TD.
+
+- file: Tenneti2011-drag-law-monodisperse-gassolid-systems-IJMF37-1072.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Tenneti, International Journal of Multiphase Flow 37, 1072-1092 (2011); journal version
+  doi: "10.1016/j.ijmultiphaseflow.2011.05.010"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 21
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: A1.10, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key tenneti2011drag, item MP4A3RW9.
+
+- file: Fahr2023-design-thermodynamic-analysis-large-scale-ChemEngJ471-144612.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Fahr, Chemical Engineering Journal 471, 144612 (2023); journal version
+  doi: "10.1016/j.cej.2023.144612"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 15
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: D3.11, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key fahr2023design, item KDPRXCHD.
+
+- file: Cechetto2021-h2-production-ammonia-decomposition-catalytic-FuelProcessTechnol216-106772.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Cechetto, Fuel Processing Technology 216, 106772 (2021); journal version
+  doi: "10.1016/j.fuproc.2021.106772"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 9
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: H1.15, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key cechetto2021h2, item 8TQHL65L.
+
+- file: Beetstra2007-drag-force-intermediate-reynolds-number-AIChEJ53-489.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Beetstra, AIChE Journal 53, 489-501 (2007); journal version
+  doi: "10.1002/aic.11065"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 13
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: A1.10, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key beetstra2007drag, item DEIIXAHR.
+
+- file: Hefti2016-potential-phase-change-adsorbents-co2-tsa-FaradayDiscuss192-153.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Hefti, Faraday Discuss. 192, 153-179 (2016); journal version
+  doi: "10.1039/c6fd00040a"
+  verified_by: >-
+    title page (title, first author, journal; page 1 checked on its own for the first-page trap), pymrm-gallery 2026-12-13
+  native_ppi: null
+  pages: 27
+  text_layer: >-
+    born-digital; not assessed beyond the identity check, verify numerics against the page image
+  supports:
+    - {case: J1.26, role: "origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-13 via zotero; Zotero key hefti2016potential, item 48JD6BGU.

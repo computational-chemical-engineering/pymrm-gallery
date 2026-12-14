@@ -5,21 +5,19 @@ catalog_reference: Gayubo, Bos et al.
 priority: P2
 tier: T2
 structures: ''
-status: needs-paper
+status: unclaimed
 reference:
   doi: 10.1021/ie990188z
 paper:
-  on_disk: null
+  on_disk: [Bos1995-methanol-to-lower-olefins-kinetics-reactor-IECR34-3808.pdf, Gayubo2000-methanol-to-olefins-SAPO-34-kinetics-IECR39-292.pdf]
   open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-  artifacts: []
+  checked: '2026-12-13'
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'DOI corrected 2026-11-19: Gayubo et al. 2000, Ind. Eng. Chem. Res. (first
   named in the catalogue); Bos et al. 1995 is 10.1021/ie00038a018. Both are candidate
   matches by author and topic. The previous DOI was a supporting-information file
   of an unrelated 2018 paper.'
-updated: '2026-07-31'
+updated: '2026-12-13'
 doi_source: crossref-auto
