@@ -1,0 +1,30 @@
+ref,author_as_printed,feedstock,system,T_range_K,mechanism,constant,A_per_s,E_kJ_per_mol
+92,Thurner and Mann,"Oak, 650 um",Isothermal tube furnace,573-673,dY/dt = -kY; k = kC + kG + kL,k,2.47e6,106.5
+92,Thurner and Mann,"Oak, 650 um",Isothermal tube furnace,573-673,dY/dt = -kY; k = kC + kG + kL,kL+kG,1.73e6,106.5
+92,Thurner and Mann,"Oak, 650 um",Isothermal tube furnace,573-673,dY/dt = -kY; k = kC + kG + kL,kC,7.4e5,106.5
+92,Thurner and Mann,"Oak, 650 um",Isothermal tube furnace,573-673,dY/dt = -kY; k = kC + kG + kL,kL,4.12e6,112.7
+92,Thurner and Mann,"Oak, 650 um",Isothermal tube furnace,573-673,dY/dt = -kY; k = kC + kG + kL,kG,1.43e4,88.6
+93,Gorton and Knight,"Hardwood, 300-350 um",Isothermal entrained-flow reactor,677-822,dY/dt = -kY,k,1.483e6,89.52
+64,Ward and Brashlaw,Wild cherry,Isothermal tube furnace,538-593,dY/dt = -k(Y - YCinf); YCinf = 0.25 - 0.30,k,11.9e11,173.7
+94,Nunn et al.,"Sweet gum, hardwood, 45-88 um, 100 mg",Screen heater (1000 K/min),600-1400,dYV/dt = k(YVinf - YV); YVinf = 0.93,kL+kG,33.38e4,69
+14,Chan et al.,-,-,-,dY/dt = -kY; k = kC + kT + kG + kW,kC,1.08e7,121
+14,Chan et al.,-,-,-,dY/dt = -kY; k = kC + kT + kG + kW,kT,2e8,133
+14,Chan et al.,-,-,-,dY/dt = -kY; k = kC + kT + kG + kW,kG,1.3e8,140
+14,Chan et al.,-,-,-,dY/dt = -kY; k = kC + kT + kG + kW,kW,5.13e6,92.1
+95,Font et al.,"Almond shells, 300-500 um, 2 mg",Pyroprobe 100,733-878,dY/dt = -kY,k,1.885e6,108
+95,Font et al.,"Almond shells, 300-500 um, 2 mg",Pyroprobe 100,733-878,dY/dt = -kY,kC,2.98e3,73
+95,Font et al.,"Almond shells, 300-500 um, 2 mg",Pyroprobe 100,733-878,dY/dt = -kY,kL,5.85e6,119
+95,Font et al.,"Almond shells, 300-500 um, 2 mg",Pyroprobe 100,733-878,dY/dt = -kY,kG,1.52e7,139
+96,Samolada and Vasalos,"Fir wood, 300-425 um, 2 g",Isothermal batch fluid-bed,673-773,dYV/dt = k(YVinf - YV); YVinf = 0.005,kG+kL,2.40e4,94
+97,Wagenaar et al.,"Pine, 100-125 um",TGA; Drop tube,553-673; 773-873,dY/dt = -kY; k = kC + kG + kL,k,1.4e10,150
+97,Wagenaar et al.,"Pine, 100-125 um",TGA; Drop tube,553-673; 773-873,dY/dt = -kY; k = kC + kG + kL,kC,3.05e7,125
+97,Wagenaar et al.,"Pine, 100-125 um",TGA; Drop tube,553-673; 773-873,dY/dt = -kY; k = kC + kG + kL,kL,9.28e9,149
+97,Wagenaar et al.,"Pine, 100-125 um",TGA; Drop tube,553-673; 773-873,dY/dt = -kY; k = kC + kG + kL,kG,1.11e11,177
+98,Reina et al.,"Forest waste, <=1000 um, 25 mg",Isothermal TGA,498-598,"dY/dt = -k(Y - YCinf), YCinf ~= 0.25",k,7.68e7,124.87
+98,Reina et al.,"Forest waste, <=1000 um, 25 mg",Isothermal TGA,973-1173,"dY/dt = -k(Y - YCinf), YCinf <= 0.15",k,6.33e2,91.53
+99,Di Blasi and Branca,"Beech, <80 um, 9 mg",Tube furnace,573-708,dY/dt = -kY,k (a),2.4e5,95.4
+99,Di Blasi and Branca,"Beech, <80 um, 9 mg",Tube furnace,573-708,dY/dt = -kY,k (b),4.4e9,141
+99,Di Blasi and Branca,"Beech, <80 um, 9 mg",Tube furnace,573-708,dY/dt = -kY,kL+kG,1.5e10,149
+99,Di Blasi and Branca,"Beech, <80 um, 9 mg",Tube furnace,573-708,dY/dt = -kY,kC,3.3e6,112
+99,Di Blasi and Branca,"Beech, <80 um, 9 mg",Tube furnace,573-708,dY/dt = -kY,kG,4.4e9,153
+99,Di Blasi and Branca,"Beech, <80 um, 9 mg",Tube furnace,573-708,dY/dt = -kY,kL,1.1e10,148
