@@ -7624,7 +7624,7 @@ models:
       (long-chain limit 1.875 <!-- claim: r3_lch_limit --> at a combination share of one half), and the instantaneous polydispersity stays below 2 at every finite chain length in the model's domain.
       In the chosen isothermal batch B0, accumulated polydispersity reaches 2.3526 <!-- claim: r4_b0_pdi --> as alpha varies at fixed beta = 0, against 1.9970 <!-- claim: r4_b0_frozen --> at frozen conditions.
     section: J
-    status: planned
+    status: published
     tier: T0
     priority: P1
     structures: [S1]
@@ -7639,7 +7639,9 @@ models:
       note: >
         Section V.C read from the page images. It plots calculated styrene distributions in Figs. 14-17; rebuilding the curves from Ray's account would require the missing numerical rate constants and base conditions.
     data: {tier: 0, method: table, status: complete}
+    page: pages/J5.1-ray-free-radical-moments/
     related: [J5.3, J5.6, J5.2, J5.7]
+
   - id: J5.3
     slug: chiu-gel-effect
     title: "The gel effect without a switch: Chiu, Carratt and Soong's diffusion-controlled termination"
