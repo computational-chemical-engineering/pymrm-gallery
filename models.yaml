@@ -4668,7 +4668,7 @@ models:
       isothermal tube against a chosen wall-cooled tube fed at its coolant temperature, at equal catalyst, with every
       optimum a root of a derivative of the discrete model. At these conditions and equal catalyst, the chosen cooled tube beats the best isothermal tube.
     section: D
-    status: planned
+    status: published
     tier: T1
     priority: P1
     structures: [S2]
@@ -4691,6 +4691,7 @@ models:
       the chosen tube beats the best isothermal tube by 0.00276 <!-- claim: r4_Delta_design --> in methanol mole
       fraction, and 8 <!-- claim: r4_corners_beats --> of the eight corners beat it. VB's MBAR, RFR and STAR results
       are quoted, not computed.
+    page: pages/D3.3-methanol-quasi-isothermal-tube/
     related: [C2.4, D3.5, D3.7, D3.1, C2.5, I1.7]
 
   - id: D3.5

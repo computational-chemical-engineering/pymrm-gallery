@@ -897,7 +897,7 @@ plt.show()
 say("**At Vanden Bussche and Froment's Table 1 feed and 9.8 MPa on Graaf's kinetics, the exactly isothermal tube is not the best tube: at the chosen catalyst load of the Table 1 vessel "
     "per feed a wall-cooled tube fed at its coolant temperature beats the best isothermal tube by at least 5e-4 in methanol mole fraction for every cooling number "
     "between NTU <<lo:.4f>> and <<hi:.3f>> (roots), by up to <<dp:.6f>> at NTU <<pk:.3f>>, and the chosen Lurgi-like tube <<v>> it by <<dd:.6f>> at its best coolant "
-    "temperature (margin <<mg:.6f>> over the threshold).** On the scanned window, weaker cooling falls behind the isothermal tube $\\Delta$ changing sign at NTU <<ev:.4f>> "
+    "temperature (margin <<mg:.6f>> over the threshold).** On the scanned window, weaker cooling falls behind the isothermal tube, $\\Delta$ changing sign at NTU <<ev:.4f>> "
     "(down to NTU <<n0:g>>, $\\Delta$ = <<d0:.5f>>); stronger cooling approaches it, "
     "with NTU $\\Delta$ equal to <<v5:.4f>>, <<v10:.4f>> and <<v7:.4f>> at NTU 500, 1000 and 2000. At the design tube, "
     "<<nb:d>> of <<nc:d>> corners BEAT (inert N$_2$ or CH$_4$, activity 0.5, C 27 or 33, feed at 513.2 K, $k_{B2}$ at either end of eq 47's printed interval), "

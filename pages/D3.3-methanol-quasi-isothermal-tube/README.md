@@ -13,7 +13,7 @@ catalyst, the best isothermal tube with a chosen wall-cooled tube fed at its coo
   was not consulted.
 - **Data:** Table 1 and the five printed exit methanol fractions, read as strings from the page images; independent check
   values of a second route. Nothing is digitised.
-- **Status:** planned in `models.yaml`
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds` (independent jobs run in forked processes on Linux)
 
 ## Finding
