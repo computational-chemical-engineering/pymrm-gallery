@@ -1,0 +1,37 @@
+dataset_id: check-values
+title: "Independent check values for the B3.9 page's functions (test condition: [99], T0 = 300 K, beta = 10 K/s, TF = 770 K)"
+status: complete
+
+source:
+  authors: ["Di Blasi, C."]
+  year: 2008
+  title: "Modeling chemical and physical processes of wood and biomass pyrolysis"
+  container: "Progress in Energy and Combustion Science 34, 47-90"
+  doi: "10.1016/j.pecs.2006.12.001"
+  access: >
+    The constants are those of Di Blasi's Table 1 (p. 52) and Table 2 (p. 58), in data/diblasi-2008-table1.csv and
+    data/diblasi-2008-table2.csv; the equations are the page's (first-order competing paths, isothermal selectivity,
+    linear heat-up from 300 K to 770 K and a hold, the Table 2 chain, half-unit corners of the printed constants). The
+    values are not read from the paper but computed from those equations and constants by a second route; the rows
+    compare nothing with printed numbers.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-11 to 1e-8) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script b39_check_values.py (numpy, scipy and mpmath, no pymrm, no page code; closed forms, the exact ramp integral through the exponential integral E1, scipy quad on two routes, Radau and DOP853 in time for the cross-checked rows, a numpy Crank-Nicolson march for the V_cn rows, brentq on the closed forms), 2026-12-09"
+  date: 2026-12-09
+  estimated_error: "none beyond floating point for the closed-form rows; the quadrature and integration rows agree between their two routes to 6.5e-15 or better, well inside each row's rtol"
+
+conditions: >
+  Gas constant R = 8.314462618 J/(mol K) (a page choice: the review prints none). Test condition: set [99], T0 = 300 K,
+  beta = 10 K/s, TF = 770 K. Rows T_ are the test condition, R1_ the consistency of the printed global constants and the
+  four-path [14] alternative, R2_ the isothermal selectivities at 550 and 725 K and the [92] char maximum, R3_ the heat-up
+  to 770 K (floors s_C(TF), T15, Y_C on the beta grid, beta*, half-unit corner bands, the [92] bounds), R4_ the Table 2
+  chain (isothermal char, the k1 = k2 + k3 crossings, heat-up char with finite k1 and with k1 to infinity), V_ the page's
+  Crank-Nicolson grid at N = 64. Units in the row name (K, K/s, 1/s); yields and selectivities are mass fractions.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
