@@ -5,7 +5,7 @@ catalog_reference: Morud & Skogestad, AIChE Journal 44 (1998)
 priority: P2
 tier: T1
 structures: S2+S4+S10
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Morud, J. C.
@@ -15,15 +15,12 @@ reference:
   container: AIChE Journal 44 888-895
   doi: 10.1002/aic.690440414
 paper:
-  on_disk: null
+  on_disk: [Morud1998-analysis-instability-industrial-ammonia-reactor-AIChEJ44-888.pdf, Fahr2023-design-thermodynamic-analysis-large-scale-ChemEngJ471-144612.pdf]
   open_access: false
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

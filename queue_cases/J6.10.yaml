@@ -5,7 +5,7 @@ catalog_reference: Snoeckx & Bogaerts, Chemical Society Reviews 46 (2017)
 priority: P2
 tier: T2
 structures: S1+S10
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Snoeckx, R.
@@ -15,15 +15,12 @@ reference:
   container: Chemical Society Reviews 46 5805-5863
   doi: 10.1039/c6cs00066e
 paper:
-  on_disk: null
+  on_disk: [Snoeckx2017-plasma-technology-novel-solution-co-ChemSocRev46-5805.pdf, Bogaerts2018-plasma-technology-emerging-technology-energy-ACSEnergyLett3-1013.pdf]
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

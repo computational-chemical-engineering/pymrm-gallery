@@ -5,22 +5,20 @@ catalog_reference: Matros & Bunimovich, Catal. Rev. 38 (1996)
 priority: P2
 tier: T1
 structures: ''
-status: needs-paper
+status: unclaimed
 reference:
   doi: 10.1080/01614949608006453
 paper:
-  on_disk: /home/eajfpeters/papers/pymrm-gallery/Bunimovich1995-SO2-oxidation-reverse-flow-reactor-CES50-565.pdf
+  on_disk: [/home/eajfpeters/papers/pymrm-gallery/Bunimovich1995-SO2-oxidation-reverse-flow-reactor-CES50-565.pdf, Matros1996-reverse-flow-fixed-bed-catalytic-reactors-CatalRev38-1.pdf]
   open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-  artifacts: []
+  checked: '2026-12-13'
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: '2026-11-19: arrived and on disk: bunimovich1995so2. Still needed (Zotero "Needed
   for planned pages", see needed-remaining.bib): matros1996reverse. DOI corrected
   2026-11-19: Matros & Bunimovich, Catal. Rev. 38 (1996), the review the catalogue
   names. The previous DOI was Bunimovich et al. 1995 (Chem. Eng. Sci. 50, 565), a
   related paper that is now on disk.'
-updated: '2026-11-19'
+updated: '2026-12-13'
 doi_source: crossref-auto

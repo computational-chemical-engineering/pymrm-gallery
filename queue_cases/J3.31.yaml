@@ -6,7 +6,7 @@ catalog_reference: Srinivasan & Newman, Journal of The Electrochemical Society 1
 priority: P2
 tier: T1
 structures: S12+S8+S10
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Srinivasan, V.
@@ -16,15 +16,12 @@ reference:
   container: Journal of The Electrochemical Society 151 A1517
   doi: 10.1149/1.1785012
 paper:
-  on_disk: null
+  on_disk: Srinivasan2004-discharge-model-lithium-iron-phosphate-JElectrochemSoc151-A1517.pdf
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

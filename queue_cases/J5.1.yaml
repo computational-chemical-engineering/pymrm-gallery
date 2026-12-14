@@ -5,7 +5,7 @@ catalog_reference: Ray, Rev. Macromol. Chem. 8 (1972)
 priority: P1
 tier: T0
 structures: S1
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Ray, W. H.
@@ -14,18 +14,14 @@ reference:
   container: Journal of Macromolecular Science, Part C 8(1) 1-56
   doi: 10.1080/15321797208068168
 paper:
-  on_disk: null
+  on_disk: Ray1972-mathematical-modeling-polymerization-reactors-JMacromolSciC8-1.pdf
   open_access: null
-  checked: '2026-08-02'
-blocker:
-  kind: paper
-  question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall. CrossRef
-    could not resolve a DOI confidently from the catalogue citation either, so the citation
-    below is as the catalogue records it.
-  artifacts: []
+  checked: '2026-12-13'
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: null
-updated: '2026-08-02'
+updated: '2026-12-13'
 doi_source: 'crossref-verified 2026-08-02 — resolved from the catalogue citation and then
   checked field by field against the Crossref record: title, container, volume, issue, page
   range and year all agree with the catalogue''s own citation string. NOT verified against

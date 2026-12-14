@@ -1,0 +1,28 @@
+# Sohn, H. Y. (1978), Metall. Trans. B 9B, 89-96. Figs. 1 (p. 92: sigma_N = 1, n = 3, F_p = 3) and 2 (p. 93: sigma_N = 1, n = 1, F_p = 3).
+# Curve centres read at fixed abscissae from the 300 ppi page images; method and reading error in the .meta.yaml.
+# curve: exact = solid line "EXACT SOLUTION"; law = dashed line g_N(X) + sigma_N^2 P_Fp(X) = t*_N (eq. [37]).
+figure,curve,t_star_N,X,column_px,note
+1,law,0.6,0.1866,390,dashed above solid
+1,exact,0.6,0.1475,390,
+1,law,0.8,0.3456,476,
+1,exact,0.8,0.2857,476,
+1,law,1.0,0.5058,561,
+1,exact,1.0,0.4459,561,
+1,exact,1.2,0.6083,647,single run: dashed line in a gap at this column
+1,exact,1.6,0.8571,820,solid above dashed beyond the crossing
+1,law,1.6,0.8306,820,
+1,exact,1.8,0.9343,906,
+1,law,1.8,0.8917,908,dashed read 2 px right (gap at 906)
+1,exact,1.9,0.9574,947,read 2 px left of 949
+1,law,1.9,0.9078,947,read 2 px left of 949
+2,exact,0.2,0.1326,190,single run: dashed line in a gap at this column
+2,law,0.4,0.3091,276,dashed above solid
+2,exact,0.4,0.2549,276,
+2,law,0.6,0.4118,362,
+2,exact,0.6,0.3633,362,
+2,law,0.8,0.4994,448,
+2,exact,0.8,0.4591,448,
+2,law,1.0,0.5721,534,
+2,exact,1.0,0.5444,534,
+2,law,1.2,0.6367,620,
+2,exact,1.2,0.6159,620,

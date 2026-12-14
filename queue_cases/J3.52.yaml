@@ -5,7 +5,7 @@ catalog_reference: Smith & Dmello, Journal of The Electrochemical Society 163 (2
 priority: P3
 tier: T3
 structures: S8+S10+S4
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Smith, K. C.
@@ -16,15 +16,12 @@ reference:
   container: Journal of The Electrochemical Society 163 A530-A539
   doi: 10.1149/2.0761603jes
 paper:
-  on_disk: null
+  on_disk: [Smith2016-na-ion-desalination-nid-enabled-JElectrochemSoc163-A530.pdf, Smith2017-theoretical-evaluation-electrochemical-cell-architectures-ElectrochimActa230-333-repository-copy.pdf]
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 1 of 2 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

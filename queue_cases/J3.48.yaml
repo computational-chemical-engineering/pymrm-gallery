@@ -5,7 +5,7 @@ catalog_reference: Verbrugge et al., Journal of The Electrochemical Society 164 
 priority: P2
 tier: T3
 structures: S1+S10
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Verbrugge, M.
@@ -20,15 +20,12 @@ reference:
   container: Journal of The Electrochemical Society 164 E3243-E3253
   doi: 10.1149/2.0341708jes
 paper:
-  on_disk: null
+  on_disk: Verbrugge2017-thermodynamic-model-substitutional-materials-application-JElectrochemSoc164-E3243.pdf
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

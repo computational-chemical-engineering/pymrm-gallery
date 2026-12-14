@@ -5,7 +5,7 @@ catalog_reference: Joss et al., Industrial & Engineering Chemistry Research 54 (
 priority: P2
 tier: T3
 structures: S5+S7
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Joss, L.
@@ -19,15 +19,12 @@ reference:
   container: Industrial & Engineering Chemistry Research 54 3027-3038
   doi: 10.1021/ie5048829
 paper:
-  on_disk: null
+  on_disk: [Joss2015-temperature-swing-adsorption-recovery-heavy-IECR54-3027.pdf, Hefti2016-potential-phase-change-adsorbents-co2-tsa-FaradayDiscuss192-153.pdf]
   open_access: false
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'

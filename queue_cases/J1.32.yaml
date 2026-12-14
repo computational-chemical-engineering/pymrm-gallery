@@ -5,7 +5,7 @@ catalog_reference: Sabatino et al., Joule 5 (2021)
 priority: P3
 tier: T3
 structures: S4+S7
-status: needs-paper
+status: unclaimed
 reference:
   authors:
   - Sabatino, F.
@@ -20,15 +20,12 @@ reference:
   container: Joule 5 2047-2076
   doi: 10.1016/j.joule.2021.05.023
 paper:
-  on_disk: null
+  on_disk: Sabatino2021-comparative-energy-costs-assessment-optimization-Joule5-2047-repository-copy.pdf
   open_access: true
   checked: '2026-12-13'
-blocker:
-  kind: paper
-  question: ''
-  detail: 'PDF not on disk; requested from zotero on 2026-12-13 (TR09 browser route).
-    Details and all references: docs/catalog-extension-2026-12.yaml.'
-  artifacts: []
+  identified_by: >
+    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 1 of 1 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+blocker: null
 notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
   the paper prints its equations and data before building.'
 updated: '2026-12-13'
