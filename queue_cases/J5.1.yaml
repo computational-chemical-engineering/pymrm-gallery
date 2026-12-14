@@ -4,14 +4,13 @@ title: Method of moments (free radical)
 catalog_reference: Ray, Rev. Macromol. Chem. 8 (1972)
 priority: P1
 tier: T0
-structures: S1
 status: unclaimed
 reference:
   authors:
   - Ray, W. H.
   year: 1972
   title: On the mathematical modeling of polymerization reactors
-  container: Journal of Macromolecular Science, Part C 8(1) 1-56
+  container: 'Journal of Macromolecular Science, Part C: Reviews in Macromolecular Chemistry 8(1) 1-56'
   doi: 10.1080/15321797208068168
 paper:
   on_disk: Ray1972-mathematical-modeling-polymerization-reactors-JMacromolSciC8-1.pdf
@@ -20,10 +19,25 @@ paper:
   identified_by: >
     Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
 blocker: null
-notes: null
-updated: '2026-12-13'
-doi_source: 'crossref-verified 2026-08-02 — resolved from the catalogue citation and then
-  checked field by field against the Crossref record: title, container, volume, issue, page
-  range and year all agree with the catalogue''s own citation string. NOT verified against
-  the document itself, because no copy could be obtained; the builder must still confirm the
-  title page when the PDF arrives, as on F3.5 and G1.7.'
+updated: '2026-12-14'
+doi_source: 'verified 2026-12-14 against the cover sheet (DOI printed) and the title page of the PDF on disk'
+source_decision: 'PLANNER 2026-12-14 FROM THE PAGE IMAGES (300 DPI). RAY, J. MACROMOL. SCI.-REVS. MACROMOL. CHEM.
+  C8(1) 1-56 (1972), DOI 10.1080/15321797208068168, ON DISK. CHECKED AGAINST THE DOCUMENT: TITLE, AUTHOR, AFFILIATION
+  AND RUNNING HEAD ON PDF p. 2 (= JOURNAL p. 1); DOI, JOURNAL, 8:1, 1-56 ON THE PUBLISHER COVER SHEET (PDF p. 1).
+  JOURNAL PAGE = PDF PAGE - 1. THE FREE-RADICAL MATERIAL IS SECTION V.C ONLY (pp. 42-50): MECHANISM EQ 178
+  (ATTRIBUTED TO HAMIELEC, HODGINS AND TEBBENS, AICHE J. 13, 1087 (1967), CITED, NOT CONSULTED, NOT NEEDED), QSSA EQS
+  186-190 (ASSERTED BY CITATION), RADICAL CLD EQ 194, ISOTHERMAL BATCH EQS 195-197, DEAD-POLYMER CLD EQ 198,
+  GENERATING-FUNCTION MOMENTS EQS 202-207, CONSTANT-CONDITION AVERAGES EQS 208-216, AND ON p. 48 THE STATEMENTS
+  "1.5 <= MU_W/MU_N <= 2.0" FOR POLYMER FORMED AT ANY INSTANT AND "LARGER THAN 2 MUST BE DUE TO VARIATIONS IN
+  OPERATING CONDITIONS ... WITH TIME". NO RATE CONSTANT, NO TABLE, NO DATA; FIGS. 14-17 (STYRENE CLD AFTER 1 h)
+  CANNOT BE REBUILT; NO FREE-RADICAL CSTR OR SEGREGATION RESULT (CITED ONLY). SECTIONS II AND III WORK THE LIVING
+  AND POLYCONDENSATION EXAMPLES, NOT USED. MISPRINTS: EQ 185 LACKS 1/2 ON K_TC (EQS 198, 203, 204 CARRY IT); EQ 200
+  PRINTS MU_W = LAMBDA1/LAMBDA0; EQ 204 A MISSING PLUS; EQ 209 A BRACKET; EQ 211 M FOR M1; EQS 213, 216 AND THE
+  "SAME AVERAGES" SENTENCE ARE LONG-CHAIN FORMS STATED AS EQUALITIES. CASE-FILE CORRECTIONS: THE DOCUMENT IS NOW
+  CHECKED (DOI_SOURCE SAID IT WAS NOT); CONTAINER AS PRINTED ON THE COVER SHEET.'
+structures: [S1]
+notes: 'Ray prints no constants: the page works in Ray''s equations rewritten in dimensionless groups (nu0, kap,
+  C_m, C_s, q; tau = k_d t) and labels every group value CHOSEN. Tests the p. 48 paragraph (band and drift) with
+  Ray''s two routes, the moments 204-207 and the distribution 198. J5.3 owns QSSA and the gel effect, J5.2 the
+  most probable distribution, J5.7 the PBE. Hamielec et al. (1967), not on disk, would add styrene constants;
+  nothing in the message needs them.'

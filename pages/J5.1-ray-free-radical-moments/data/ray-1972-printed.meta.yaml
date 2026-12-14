@@ -1,0 +1,42 @@
+dataset_id: ray-1972-printed
+title: "Polydispersity values printed by Ray (1972) for free-radical dead polymer: the band of p. 48, eq 216 and the growing polymer of p. 46"
+status: complete
+
+source:
+  authors: ["Ray, W. H."]
+  year: 1972
+  title: "On the mathematical modeling of polymerization reactors"
+  container: "Journal of Macromolecular Science, Part C: Reviews in Macromolecular Chemistry 8(1) 1-56"
+  doi: "10.1080/15321797208068168"
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no
+    page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "text of pp. 46 and 48 and eq 216 (p. 48)"
+  resolution: "PDF page at 130 to 300 dpi; every entry read from the page image (the text layer of this scan is not used for digits)"
+  operator: "Claude Sonnet 5.5 (build agent), for the gallery maintainers"
+  date: 2026-12-14
+  estimated_error: "none beyond the printed precision; entries kept as strings, exactly as printed (read with dtype=str)"
+
+conditions: >
+  Journal page = PDF page - 1. N1_lower and N1_upper are the two ends of "1.5 <= mu_w/mu_n <= 2.0" for the dead polymer
+  formed at any instant (p. 48); N2_eq216 is the right-hand side of eq 216; N3_growing is the sentence before eq 202 (p. 46);
+  N4_measured is "larger than 2" (p. 48). Ray prints no other polydispersity, no molar mass and no batch result.
+
+columns:
+  - {name: id, unit: "-", description: "short name"}
+  - {name: printed, unit: "-", description: "the entry as printed, a string"}
+  - {name: quantity, unit: "-", description: "what the entry bounds or approximates"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: pdf_page, unit: "-", description: "PDF page"}
+  - {name: location, unit: "-", description: "equation or text"}
+  - {name: what, unit: "-", description: "what the entry is"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

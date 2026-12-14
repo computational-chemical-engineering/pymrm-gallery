@@ -1,0 +1,544 @@
+{
+  "page": "J5.1",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_sympy_nonzero": {
+      "kind": "exact",
+      "value": 0
+    },
+    "r1_m2_growing_pdi": {
+      "kind": "value",
+      "value": 1.999,
+      "rtol": 1e-06
+    },
+    "r1_eq216_gap": {
+      "kind": "value",
+      "value": 0.0004999999999997229,
+      "rtol": 0.001
+    },
+    "r1_m6_identity": {
+      "kind": "bound",
+      "value": 2.2737367544323206e-13,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true
+    },
+    "g4_identity": {
+      "kind": "bound",
+      "value": 1.1015494072452725e-16,
+      "max": 1e-15,
+      "basis": "identity",
+      "structural": true
+    },
+    "r2_gap_tc": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "two quadratures summed in opposite orders on the same nodes; round-off of 45000 chain lengths"
+    },
+    "r2_gap_b0": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "two quadratures summed in opposite orders on the same nodes; round-off of 45000 chain lengths"
+    },
+    "r2_gap_b1": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "two quadratures summed in opposite orders on the same nodes; round-off of 45000 chain lengths"
+    },
+    "r3_count_ge2": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 1.4999997488551742e-07,
+      "min_margin": 5e-08
+    },
+    "r3_max_gap_to_2": {
+      "kind": "value",
+      "value": 2.9999993755858156e-07,
+      "rtol": 0.001
+    },
+    "r3_lower_count": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 2.9558762240319166e-05,
+      "min_margin": 1e-05
+    },
+    "verdict_band": {
+      "kind": "exact",
+      "value": "BAND HOLDS",
+      "margin": 2.9999993755858156e-07,
+      "min_margin": 1e-08
+    },
+    "r3_alpha_c": {
+      "kind": "value",
+      "value": 0.9,
+      "rtol": 1e-09
+    },
+    "r3_alpha_s": {
+      "kind": "value",
+      "value": 0.5857864376269045,
+      "rtol": 1e-09
+    },
+    "r3_lch_limit": {
+      "kind": "value",
+      "value": 1.875,
+      "rtol": 1e-09
+    },
+    "r3_lch_slope": {
+      "kind": "value",
+      "value": -2.0,
+      "rtol": 1e-06
+    },
+    "r3_quad_gap": {
+      "kind": "value",
+      "value": 0.125,
+      "rtol": 1e-06
+    },
+    "r3_quad_gap_events": {
+      "kind": "value",
+      "value": 0.04166666666666674,
+      "rtol": 1e-06
+    },
+    "r3_grid_total": {
+      "kind": "exact",
+      "value": 400400,
+      "structural": true,
+      "note": "400 values of 1 - alpha times 1001 values of beta: the size of the grid, set by the grid definition"
+    },
+    "r3_lch_closed_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "exact rational arithmetic, cubic extrapolation from 1e-6 to 4e-6"
+    },
+    "verdict_quadratic": {
+      "kind": "exact",
+      "value": "QUADRATIC",
+      "margin": 0.075,
+      "min_margin": 0.01
+    },
+    "r3_g7_gap": {
+      "kind": "bound",
+      "value": 3.7969627442180354e-14,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "closed form G7 against eqs 208 and 209 on the 400 x 1001 grid, relative"
+    },
+    "r3_pdi_b0": {
+      "kind": "value",
+      "value": 1.9970049930089897,
+      "rtol": 1e-06
+    },
+    "r3_pdi_b05": {
+      "kind": "value",
+      "value": 1.873002372627155,
+      "rtol": 1e-06
+    },
+    "r3_pdi_b1": {
+      "kind": "value",
+      "value": 1.4995000000000003,
+      "rtol": 1e-06
+    },
+    "r4_b0_pdi": {
+      "kind": "value",
+      "value": 2.3525843855289805,
+      "rtol": 1e-06
+    },
+    "r4_tc_pdi": {
+      "kind": "value",
+      "value": 1.9437718917994755,
+      "rtol": 1e-06
+    },
+    "r4_b1_pdi": {
+      "kind": "value",
+      "value": 1.7689141314250936,
+      "rtol": 1e-06
+    },
+    "r4_b0_frozen": {
+      "kind": "value",
+      "value": 1.9970079800478877,
+      "rtol": 1e-06
+    },
+    "r4_tc_frozen": {
+      "kind": "value",
+      "value": 1.9105599832214253,
+      "rtol": 1e-06
+    },
+    "r4_b1_max": {
+      "kind": "value",
+      "value": 1.7689141314250936,
+      "rtol": 1e-06
+    },
+    "r4_tau_star": {
+      "kind": "value",
+      "value": 0.4440454620678534,
+      "rtol": 1e-06
+    },
+    "r4_X_star": {
+      "kind": "value",
+      "value": 0.5490556611910172,
+      "rtol": 1e-06
+    },
+    "r4_g9": {
+      "kind": "value",
+      "value": 2.3611562566477953,
+      "rtol": 1e-06
+    },
+    "verdict_drift": {
+      "kind": "exact",
+      "value": "DRIFT LIFTS",
+      "margin": 0.0029920199521122903,
+      "min_margin": 0.001
+    },
+    "verdict_b1": {
+      "kind": "exact",
+      "value": "B1 INSIDE",
+      "margin": 0.28108586857490625,
+      "min_margin": 0.05
+    },
+    "r4_tau_gap": {
+      "kind": "bound",
+      "value": 2.936539900133539e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "root of Simpson n = 2048 against brentq on adaptive quad"
+    },
+    "r4_g9_richardson_gap": {
+      "kind": "bound",
+      "value": 4.9456981719863e-10,
+      "max": 5e-09,
+      "basis": "theory",
+      "note": "order-1 Richardson of the 1/nu0 ladder leaves O(1/nu0^2)"
+    },
+    "v1_frozen_gap": {
+      "kind": "bound",
+      "value": 2.9620750296999176e-13,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "constant integrand: Simpson is exact to round-off"
+    },
+    "v3_orders_inside": {
+      "kind": "exact",
+      "value": 24,
+      "margin": 0.09488195361701779,
+      "min_margin": 0.05
+    },
+    "v3_orders_total": {
+      "kind": "exact",
+      "value": 24,
+      "structural": true,
+      "note": "2 cases x 6 averages x 2 orders of the four-level ladder"
+    },
+    "v3_roundoff_ratio": {
+      "kind": "bound",
+      "value": 15451.6,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "the finest ladder difference must exceed the forward-minus-reversed summation difference by 100 (floored at machine epsilon)"
+    },
+    "v4_check_ratio": {
+      "kind": "bound",
+      "value": 0.1627475931798017,
+      "max": 1.0,
+      "basis": "tolerance",
+      "note": "largest |deviation| / rtol over the 42 check values"
+    },
+    "v5_tail_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-15,
+      "basis": "tolerance",
+      "note": "relative to the moment, three moments, N = 2000, 5000, 10000"
+    },
+    "v6_ivp_gap": {
+      "kind": "bound",
+      "value": 1.5265566588595902e-12,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "solve_ivp DOP853 rtol 1e-12 against Simpson n = 2048"
+    },
+    "v7_balance_tc": {
+      "kind": "value",
+      "value": 0.001479898041472305,
+      "rtol": 1e-06
+    },
+    "v7_balance_b1": {
+      "kind": "value",
+      "value": 0.0018792565509648806,
+      "rtol": 1e-06
+    },
+    "v7_balance_max": {
+      "kind": "bound",
+      "value": 0.0018792565509648806,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "10/nu0: the O(1/nu) inconsistency of eq 196 (monomer consumed by initiation and transfer is dropped)"
+    }
+  },
+  "quoted": {
+    "r3_lch_limit": [
+      "1.875"
+    ],
+    "r3_quad_gap": [
+      "0.125"
+    ],
+    "r3_quad_gap_events": [
+      "0.042"
+    ],
+    "r3_grid_total": [
+      "400400"
+    ],
+    "r3_lch_slope": [
+      "-2.000"
+    ],
+    "r3_count_ge2": [
+      "0"
+    ],
+    "r3_max_gap_to_2": [
+      "3.0e-07"
+    ],
+    "r3_alpha_c": [
+      "0.9000"
+    ],
+    "r3_alpha_s": [
+      "0.5858"
+    ],
+    "r3_lower_count": [
+      "0"
+    ],
+    "r4_b0_pdi": [
+      "2.3526"
+    ],
+    "r4_b0_frozen": [
+      "1.9970"
+    ],
+    "r4_tau_star": [
+      "0.4440"
+    ],
+    "r4_X_star": [
+      "0.5491"
+    ],
+    "r4_b1_pdi": [
+      "1.7689"
+    ],
+    "r4_tc_pdi": [
+      "1.9438"
+    ],
+    "r4_tc_frozen": [
+      "1.9106"
+    ],
+    "r3_pdi_b0": [
+      "1.9970"
+    ],
+    "r3_pdi_b05": [
+      "1.8730"
+    ],
+    "r3_pdi_b1": [
+      "1.4995"
+    ],
+    "r1_m2_growing_pdi": [
+      "1.999"
+    ],
+    "v3_orders_inside": [
+      "24"
+    ],
+    "v3_orders_total": [
+      "24"
+    ],
+    "v7_balance_tc": [
+      "1.48e-03"
+    ],
+    "v7_balance_b1": [
+      "1.88e-03"
+    ],
+    "r1_eq216_gap": [
+      "5.0e-04"
+    ]
+  },
+  "breaks": {
+    "r1_sympy_nonzero": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)"
+    ],
+    "r3_lch_limit": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)"
+    ],
+    "r3_lch_slope": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)",
+      "eq 206 without dF/ds in every function (drop_f1)"
+    ],
+    "r3_quad_gap": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)"
+    ],
+    "r3_quad_gap_events": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)"
+    ],
+    "r3_lch_closed_gap": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)"
+    ],
+    "verdict_quadratic": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)"
+    ],
+    "r3_pdi_b0": [
+      "eq 206 without dF/ds in every function (drop_f1)"
+    ],
+    "r3_pdi_b05": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)",
+      "eq 206 without dF/ds in every function (drop_f1)"
+    ],
+    "r3_pdi_b1": [
+      "eq 206 without dF/ds in every function (drop_f1)"
+    ],
+    "r1_eq216_gap": [
+      "eq 206 without dF/ds in every function (drop_f1)"
+    ],
+    "r1_m2_growing_pdi": [
+      "eq 200 as printed (mu_w = lambda1/lambda0)"
+    ],
+    "r3_g7_gap": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)",
+      "eq 206 without dF/ds in every function (drop_f1)"
+    ],
+    "r4_b0_pdi": [
+      "eq 206 without dF/ds in every function (drop_f1)",
+      "constant conditions in the batches (frozen)"
+    ],
+    "r4_tc_pdi": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)",
+      "eq 206 without dF/ds in every function (drop_f1)",
+      "constant conditions in the batches (frozen)"
+    ],
+    "r4_b1_pdi": [
+      "eq 206 without dF/ds in every function (drop_f1)",
+      "constant conditions in the batches (frozen)",
+      "B1 run with q = 0 (the B0 groups)"
+    ],
+    "r4_b0_frozen": [
+      "eq 206 without dF/ds in every function (drop_f1)"
+    ],
+    "r4_tc_frozen": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)",
+      "eq 206 without dF/ds in every function (drop_f1)"
+    ],
+    "r4_b1_max": [
+      "eq 206 without dF/ds in every function (drop_f1)",
+      "constant conditions in the batches (frozen)",
+      "B1 run with q = 0 (the B0 groups)"
+    ],
+    "verdict_drift": [
+      "constant conditions in the batches (frozen)"
+    ],
+    "verdict_b1": [
+      "B1 run with q = 0 (the B0 groups)"
+    ],
+    "v7_balance_tc": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)"
+    ],
+    "v7_balance_b1": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)",
+      "B1 run with q = 0 (the B0 groups)"
+    ],
+    "v7_balance_max": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)"
+    ],
+    "r3_alpha_c": [
+      "eq 206 without dF/ds in every function (drop_f1)"
+    ],
+    "r3_alpha_s": [
+      "eq 206 without dF/ds in every function (drop_f1)"
+    ],
+    "r4_tau_star": [
+      "eq 206 without dF/ds in every function (drop_f1)",
+      "tau* with eq 206 without dF/ds in the Simpson route only"
+    ],
+    "r4_X_star": [
+      "eq 206 without dF/ds in every function (drop_f1)",
+      "tau* with eq 206 without dF/ds in the Simpson route only"
+    ],
+    "r4_tau_gap": [
+      "tau* with eq 206 without dF/ds in the Simpson route only"
+    ],
+    "r3_count_ge2": [
+      "two constant conditions mixed in one dead polymer (alpha 0.999 and 0.99, half the monomer each)"
+    ],
+    "r3_max_gap_to_2": [
+      "eq 206 without dF/ds in the grid only, alpha_c from the undefected root",
+      "two constant conditions mixed in one dead polymer (alpha 0.999 and 0.99, half the monomer each)"
+    ],
+    "r3_lower_count": [
+      "eq 206 without dF/ds in the grid only, alpha_c from the undefected root"
+    ],
+    "verdict_band": [
+      "eq 206 without dF/ds in the grid only, alpha_c from the undefected root",
+      "two constant conditions mixed in one dead polymer (alpha 0.999 and 0.99, half the monomer each)"
+    ],
+    "r2_gap_tc": [
+      "eq 198 route with the combination term unhalved (half = 1); other routes unchanged",
+      "moment route with eq 206 without dF/ds; other routes unchanged",
+      "moment route counting dead polymer of length one (include_n1); other routes unchanged",
+      "eq 198 truncated without the closed-form tail (r2 at N = 5000)"
+    ],
+    "r2_gap_b0": [
+      "moment route with eq 206 without dF/ds; other routes unchanged",
+      "moment route counting dead polymer of length one (include_n1); other routes unchanged",
+      "eq 198 truncated without the closed-form tail (r2 at N = 5000)"
+    ],
+    "r2_gap_b1": [
+      "eq 198 route with the combination term unhalved (half = 1); other routes unchanged",
+      "moment route with eq 206 without dF/ds; other routes unchanged",
+      "eq 198 truncated without the closed-form tail (r2 at N = 5000)"
+    ],
+    "v6_ivp_gap": [
+      "eq 198 route with the combination term unhalved (half = 1); other routes unchanged",
+      "moment route with eq 206 without dF/ds; other routes unchanged"
+    ],
+    "v1_frozen_gap": [
+      "moment route with eq 206 without dF/ds; other routes unchanged"
+    ],
+    "v5_tail_gap": [
+      "eq 198 truncated without the closed-form tail (r2 at N = 5000)"
+    ],
+    "v3_orders_inside": [
+      "trapezoid rule instead of Simpson"
+    ],
+    "v4_check_ratio": [
+      "trapezoid rule instead of Simpson"
+    ],
+    "r4_g9": [
+      "G9 with the monomer fraction to the first power (power = 1)"
+    ],
+    "r4_g9_richardson_gap": [
+      "G9 with the monomer fraction to the first power (power = 1)"
+    ],
+    "v3_roundoff_ratio": [
+      "round-off companion on a 16384, 32768, 65536 ladder"
+    ]
+  },
+  "rows": {
+    "defined": 15,
+    "recorded": 15
+  },
+  "rows_nan": {
+    "v7_balance_tc": [
+      "constant conditions in the batches (frozen)"
+    ],
+    "v7_balance_b1": [
+      "constant conditions in the batches (frozen)"
+    ],
+    "v7_balance_max": [
+      "constant conditions in the batches (frozen)"
+    ]
+  }
+}
