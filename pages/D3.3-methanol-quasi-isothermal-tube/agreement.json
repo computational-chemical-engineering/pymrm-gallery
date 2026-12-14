@@ -291,6 +291,12 @@
       "min_margin": 0.001,
       "note": "orders inside [1.95, 2.05] of 20; margin: the nearest order's distance to a window edge"
     },
+    "v5_orders_total": {
+      "kind": "exact",
+      "value": 20,
+      "structural": true,
+      "note": "design count: quantities times ladder pairs, fixed by the plan; no defect changes it"
+    },
     "v5_companion": {
       "kind": "bound",
       "value": 1.1224233929197982e-07,
@@ -407,6 +413,15 @@
     ],
     "r1_T_ad_eq": [
       "578.58"
+    ],
+    "r1_y_ad_eq": [
+      "0.03246"
+    ],
+    "r2_T_opt_tau_min": [
+      "541.60"
+    ],
+    "v5_orders_total": [
+      "20"
     ]
   },
   "breaks": {

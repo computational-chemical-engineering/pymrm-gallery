@@ -26,7 +26,7 @@ acquisition:
 
 conditions: >
   Test condition TC: the Table 1 feed (CO 4.10, CO2 3.00, H2 81.10, CH3OH 0.60, H2O 0.10, inert 11.10 mol%) at 98 bar
-  and 513.2 K, ideal gas, activity 1, Kp1 and Kp3 with fugacities in bar; the tube at the Table 1 catalyst per feed
+  and 513.2 K, ideal gas, activity 1, Kp1 and Kp3 with fugacities in bar; the tube at the chosen catalyst load of the Table 1 vessel per feed
   tau_T1 = rho_b (V/m_dot) M_mix with the design cooling a = 4 U/(d_t rho_b), coolant and inlet at 513.2 K. Rows R1_
   are the heats, the equilibrium and the temperatures at which equilibrium leaves each printed exit fraction (with
   half-unit edges); R2_ the best isothermal tube and the minimum isothermal catalyst for 5.0 mol%; R3_ the chosen

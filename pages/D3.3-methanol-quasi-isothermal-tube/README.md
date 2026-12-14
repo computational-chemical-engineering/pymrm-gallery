@@ -18,25 +18,28 @@ catalyst, the best isothermal tube with a chosen wall-cooled tube fed at its coo
 
 ## Finding
 
-**At Vanden Bussche and Froment's Table 1 feed and 9.8 MPa on Graaf's kinetics, the quasi-isothermal tube is not the best
-tube: at the Table 1 catalyst per feed a wall-cooled tube fed at its coolant temperature beats the best isothermal tube for
+**At Vanden Bussche and Froment's Table 1 feed and 9.8 MPa on Graaf's kinetics, the exactly isothermal tube is not the best
+tube: at the chosen catalyst load of the Table 1 vessel per feed a wall-cooled tube fed at its coolant temperature beats the best isothermal tube for
 every cooling number NTU between 4.151 <!-- claim: r4_NTU_lo --> and 78.59 <!-- claim: r4_NTU_hi --> (by up to
 0.00277 <!-- claim: r4_Delta_peak --> in methanol mole fraction at NTU 10.79 <!-- claim: r4_NTU_peak -->), and the chosen
 Lurgi-like tube beats it by 0.00276 <!-- claim: r4_Delta_design --> (margin 0.00226 <!-- claim: r4_margin_design --> over
 the threshold) at its best coolant temperature, 494.58 <!-- claim: r3_Tc_star --> K.** The best isothermal tube runs at
 508.19 <!-- claim: r2_T_iso_star --> K and gives 0.06848 <!-- claim: r2_y_iso_star -->; the chosen tube gives
 0.07125 <!-- claim: r3_y_star --> with a hot spot of 540.56 <!-- claim: r3_T_max --> K, 46.0 <!-- claim: r3_rise --> K above
-the coolant. Weaker cooling loses to the isothermal tube (break-even at NTU 3.821 <!-- claim: r4_NTU_even -->). At the
+the coolant. Weaker cooling falls behind the isothermal tube (Delta changes sign at NTU 3.821 <!-- claim: r4_NTU_even -->). At the
 chosen tube, 8 <!-- claim: r4_corners_beats --> of the eight corners (inert, activity, heat capacity, inlet temperature,
 the printed interval of one rate constant) beat the isothermal tube, the smallest margin 0.00180 <!-- claim: r4_corner_min_margin -->.
 
 - **What the printed feed allows:** the equilibrium of the Table 1 feed leaves exactly the computed MBAR exit fraction
-  at 549.41 <!-- claim: r1_Teq_MBAR --> K, and one adiabatic bed fed at the Table 1 temperature ends at its adiabatic
-  equilibrium of 578.58 <!-- claim: r1_T_ad_eq --> K, below the printed MBAR exit fraction.
+  at 549.41 <!-- claim: r1_Teq_MBAR --> K, and one adiabatic bed fed at the Table 1 temperature can at most reach its adiabatic
+  equilibrium, 578.58 <!-- claim: r1_T_ad_eq --> K with the chosen heat capacity, where the methanol fraction is
+  0.03246 <!-- claim: r1_y_ad_eq -->, below the printed MBAR exit fraction.
 - **Minimum isothermal catalyst** for the MBAR's computed exit: 0.165 <!-- claim: r2_tau_min_ratio --> of the Table 1
-  amount, above Graaf's temperature range; with the chosen bulk density and inert this is not VB's MBAR catalyst.
-- **Grid ladders:** 13 <!-- claim: v5_orders_inside --> of the ladder's observed orders lie inside the window fixed before
-  the run; the misses are the hot-spot temperature and position read by a parabola through three faces.
+  vessel's catalyst load at the chosen bulk density, at 541.60 <!-- claim: r2_T_opt_tau_min --> K, above Graaf's temperature range (to 518.15 K); with the chosen bulk density and inert this is not VB's MBAR catalyst.
+- **Grid ladders:** 13 <!-- claim: v5_orders_inside --> of 20 <!-- claim: v5_orders_total --> of the ladder's observed orders lie inside the window fixed before
+  the run; the misses are the hot-spot temperature and position read by a parabola through three faces. The tube check values use 4000 and 8000 cells
+  because the planned 2000/4000 pair misses the hot-spot position rows; the position error depends on where the maximum falls between faces, so that agreement
+  is not evidence of order-2 behaviour of the read-off.
 
 ## Limits and misprints
 
@@ -47,7 +50,7 @@ recycle fraction and phase times are not printed) and are only quoted. The hot z
 fitted ranges (extrapolated kinetics). The case file named Table 2 for the operating conditions: they are in Table 1.
 VB's misprints (none touches a number used here): "Beenhakkers" for Beenackers and "Belgain" (p. 734), "Neophitydes"
 against "Neophytides" (p. 734), "(b)" printed twice in the Fig. 7 caption (p. 733), Figs 6 and 9 citing Table 1 for a
-reactor that VB feed at the lower RFR inlet temperature (p. 730).
+reactor that VB feed at the lower RFR inlet temperature (Fig. 6 caption p. 732, Fig. 9 caption p. 734; RFR inlet temperature p. 730).
 
 ## Files
 

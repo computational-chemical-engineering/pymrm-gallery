@@ -72,5 +72,5 @@ def test_cooled_tube_test_condition_and_sensitivity():
 def test_stored_claim_is_loadable():
     from gallery_utils import load_claims
     stored = load_claims("D3.3-methanol-quasi-isothermal-tube")
-    assert stored["r4_verdict_design"] == "BEATS" or np.isfinite(stored["r4_Delta_design"])
+    assert stored["r4_verdict_design"] == "BEATS" and np.isfinite(stored["r4_Delta_design"])
     assert abs(stored["r1_dH_A"] / CHECK.loc["R1_dH_A_J_per_mol", "value"] - 1.0) < 1e-9

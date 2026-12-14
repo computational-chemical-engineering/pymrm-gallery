@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Methanol synthesis tube: is the quasi-isothermal tube the best tube?"
-# description: "Graaf's methanol kinetics (page C2.4) at Vanden Bussche and Froment's Table 1 feed and 9.8 MPa: the best isothermal tube against a chosen wall-cooled tube fed at its coolant temperature, at equal catalyst, solved with pymrm and decided by exact derivatives of the discrete model."
+# description: "Graaf's methanol kinetics (page C2.4) at Vanden Bussche and Froment's Table 1 feed and 9.8 MPa: the best isothermal tube against a chosen wall-cooled tube fed at its coolant temperature, at equal catalyst, solved with pymrm and decided by roots of derivatives of the discrete model."
 # categories: [sec:D, struct:S2, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-14
 # ---
@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `D3.3` · **Structures:** `S2` (a steady wall-cooled plug-flow tube, one sparse finite-volume Newton system) · **Tier:** T1
 #
-# Vanden Bussche and Froment (1996) open their paper with the sentence that multitubular reactors "provide quasi isothermal conditions, yielding higher
+# Vanden Bussche and Froment (1996) write in their first paragraph that multitubular reactors "provide quasi isothermal conditions, yielding higher
 # conversions" (p. 729), and argue for their reversed-flow reactor that a temperature that falls towards the exit "allows for a higher carbon conversion"
 # (p. 730). They print the feed, pressure and vessel of a real methanol loop (Table 1) and use Graaf, Stamhuis and Beenackers' (1988) kinetics, but no
 # multitubular design. This page takes Graaf's rate law from page C2.4, puts it at the Table 1 feed and 9.8 MPa, and asks whether the quasi-isothermal
@@ -471,8 +471,9 @@ print(f"{len(jobs)} jobs in (here {T_MAIN:.0f} s)")
 # %% [markdown]
 # ### Check values
 #
-# The page's functions against the second route's values (`check_values.csv`, sidecar): tube rows are Richardson values of the two finest grids of
-# their ladder; every row must agree within its own rtol before the first claim.
+# The page's functions against the second route's values (`check_values.csv`, sidecar): tube rows are Richardson values of 4000 and 8000 cells: the planned 2000/4000 pair misses the hot-spot position rows (1.1e-5 against rtol 1e-7).
+# The hot spot is read by a parabola through three faces, as the plan fixed before the run; its position error depends on where the maximum falls between faces,
+# so the 4000/8000 agreement is not evidence of order-2 behaviour of that read-off. Every row must agree within its own rtol before the first claim.
 
 # %%
 def rich_pair(tag, key):
@@ -798,7 +799,7 @@ say("The van 't Hoff slopes of the equilibrium correlation give $\\Delta H_A$ = 
     thi=R1["r1_Teq_MBAR_hi"], p=PRS["plant_p730"], tp=R1["r1_Teq_plant"], s=PRS["STAR_p734"], ts=R1["r1_Teq_STAR"], ta=R1["r1_T_ad_eq"], ya=100 * R1["r1_y_ad_eq"])
 
 # %% [markdown]
-# ### R2. The quasi-isothermal ideal: the best isothermal tube at the Table 1 catalyst
+# ### R2. The quasi-isothermal ideal: the best isothermal tube at the chosen catalyst load
 
 # %%
 R2 = B2["r2"]
@@ -809,7 +810,7 @@ for lab, tau_ in (("tau_T1", TAU_T1), ("tau_min", TM["r2_tau_min"])):
     tb_ = make_tube(500, iso=True, tau=tau_)
     curves[lab] = np.array([tb_.solve_at(T).y_out() for T in TI])
 fig, ax = plt.subplots(figsize=(7.2, 4.2))
-ax.plot(TI, 100 * curves["tau_T1"], "C0-", label=f"isothermal tube, Table 1 catalyst ({TAU_T1:.2f} kg s/mol)")
+ax.plot(TI, 100 * curves["tau_T1"], "C0-", label=f"isothermal tube, chosen catalyst load ({TAU_T1:.2f} kg s/mol)")
 ax.plot(TI, 100 * curves["tau_min"], "C1-", label=f"isothermal tube, minimum catalyst for {PRS['MBAR_T2']} mol% ({TM['r2_tau_min']:.3f} kg s/mol)")
 ax.plot(TG, 100 * YG, "k--", label="equilibrium (E10)")
 ax.plot(R2["r2_T_iso_star"], 100 * R2["r2_y_iso_star"], "C0o")
@@ -822,15 +823,15 @@ ax.legend(fontsize=7.5)
 ax.set_title("Isothermal tubes (500 cells) and the equilibrium")
 plt.tight_layout()
 plt.show()
-say("At the Table 1 catalyst per feed, <<tau:.4f>> kg s/mol (Ar inert, CHOSEN $\\rho_b$), the best isothermal tube runs at $T^*_{iso}$ = <<T:.3f>> K "
-    "(the one root of the exact derivative on 460 to 580 K; <<ins>> Graaf's fitted range, <<g0:.2f>> to <<g1:.2f>> K) and gives <<y:.6f>>, an approach "
+say("At the chosen catalyst load of the Table 1 vessel, <<tau:.4f>> kg s/mol (Ar inert, CHOSEN $\\rho_b$), the best isothermal tube runs at $T^*_{iso}$ = <<T:.3f>> K "
+    "(the one root of the derivative on 460 to 580 K; <<ins>> Graaf's fitted range, <<g0:.2f>> to <<g1:.2f>> K) and gives <<y:.6f>>, an approach "
     "<<ap:.4f>> to the equilibrium at that temperature (methanol formed over methanol formable). The smallest isothermal catalyst that reaches the MBAR's computed "
-    "<<m>> mol% is <<tm:.4f>> kg s/mol, <<r:.4f>> of the Table 1 amount, at <<to:.3f>> K, <<ins2>> Graaf's range<<ex>>; the printed digit of "
+    "<<m>> mol% is <<tm:.4f>> kg s/mol, <<r:.4f>> of that load, at <<to:.3f>> K, <<ins2>> Graaf's range<<ex>>; the printed digit of "
     "<<m>> moves it between <<tlo:.4f>> and <<thi:.4f>> kg s/mol. This ratio is not VB's MBAR catalyst: their design is not printed, and the bulk density and "
     "the inert are this page's choices.",
     tau=TAU_T1, T=R2["r2_T_iso_star"], ins="inside" if R2["r2_T_iso_inside_graaf"] else "outside",
     ins2="above" if TM["r2_T_opt_tau_min"] > T_GRAAF[1] else "inside", ex=" (extrapolated kinetics)" if TM["r2_T_opt_tau_min"] > T_GRAAF[1] else "", g0=T_GRAAF[0], g1=T_GRAAF[1], y=R2["r2_y_iso_star"],
-    ap=R2["r2_approach_iso"], m=PRS["MBAR_T2"], tm=TM["r2_tau_min"], r=TM["r2_tau_min_ratio"], to=TM["r2_T_opt_tau_min"], tlo=TM["r2_tau_min_hi"], thi=TM["r2_tau_min_lo"])
+    ap=R2["r2_approach_iso"], m=PRS["MBAR_T2"], tm=TM["r2_tau_min"], r=TM["r2_tau_min_ratio"], to=TM["r2_T_opt_tau_min"], tlo=TM["r2_tau_min_lo"], thi=TM["r2_tau_min_hi"])
 
 # %% [markdown]
 # ### R3. The chosen cooled tube at its best coolant temperature
@@ -893,10 +894,10 @@ ax.legend(fontsize=7, ncol=2)
 ax.set_title("Cooled minus best isothermal tube at equal catalyst")
 plt.tight_layout()
 plt.show()
-say("**At Vanden Bussche and Froment's Table 1 feed and 9.8 MPa on Graaf's kinetics, the quasi-isothermal tube is not the best tube: at the Table 1 catalyst per "
-    "feed a wall-cooled tube fed at its coolant temperature beats the best isothermal tube by at least 5e-4 in methanol mole fraction for every cooling number "
+say("**At Vanden Bussche and Froment's Table 1 feed and 9.8 MPa on Graaf's kinetics, the exactly isothermal tube is not the best tube: at the chosen catalyst load of the Table 1 vessel "
+    "per feed a wall-cooled tube fed at its coolant temperature beats the best isothermal tube by at least 5e-4 in methanol mole fraction for every cooling number "
     "between NTU <<lo:.4f>> and <<hi:.3f>> (roots), by up to <<dp:.6f>> at NTU <<pk:.3f>>, and the chosen Lurgi-like tube <<v>> it by <<dd:.6f>> at its best coolant "
-    "temperature (margin <<mg:.6f>> over the threshold).** On the scanned window, weaker cooling loses to the isothermal tube below the break-even at NTU <<ev:.4f>> "
+    "temperature (margin <<mg:.6f>> over the threshold).** On the scanned window, weaker cooling falls behind the isothermal tube $\\Delta$ changing sign at NTU <<ev:.4f>> "
     "(down to NTU <<n0:g>>, $\\Delta$ = <<d0:.5f>>); stronger cooling approaches it, "
     "with NTU $\\Delta$ near <<v7:.4f>> at NTU 2000, so $\\Delta$ falls as 1/NTU (the feed enters at the coolant temperature). At the design tube, "
     "<<nb:d>> of <<nc:d>> corners BEAT (inert N$_2$ or CH$_4$, activity 0.5, C 27 or 33, feed at 513.2 K, $k_{B2}$ at either end of eq 47's printed interval), "
@@ -978,6 +979,8 @@ for k_ in ("v3_C", "v3_H", "v3_O", "v3_energy"):
     claims.bound(k_, CL[k_], max=1e-12, basis="identity", note="a linear invariant of E7 that both schemes keep to round-off")
 claims.exact("v5_orders_inside", CL["v5_orders_inside"], margin=V5P["_margin"], min_margin=1e-3,
              note=f"orders inside [1.95, 2.05] of {V5P['_orders'].size}; margin: the nearest order's distance to a window edge")
+claims.exact("v5_orders_total", int(V5P["_orders"].size), structural=True,
+             note="design count: quantities times ladder pairs, fixed by the plan; no defect changes it")
 claims.bound("v5_companion", CL["v5_companion"], max=1e-2, basis="tolerance", note="newton tol 1e-10 against 1e-12, over the finest grid difference")
 claims.exact("r4_root_orders_inside", CL["r4_root_orders_inside"], margin=R4O["_margin"], min_margin=1e-3,
              note=f"orders inside [1.95, 2.05] of {R4O['_orders'].size}; margin: the nearest order's distance to a window edge")
@@ -987,7 +990,8 @@ for k_ in ("v7_NTU_Delta_500", "v7_NTU_Delta_1000", "v7_NTU_Delta_2000"):
 claims.bound("v8_opt_gap_K", CL["v8_opt_gap_K"], max=1e-4, basis="tolerance", unit="K", note="bounded maximisation xatol 1e-8 K on a flat maximum")
 claims.bound("v8_peak_gap", CL["v8_peak_gap"], max=1e-6, basis="tolerance", note="bounded maximisation xatol 1e-6 in NTU on a flat maximum")
 claims.bound("v8_taumin_gap", CL["v8_taumin_gap"], max=1e-6, basis="tolerance", note="route 2 solve_ivp rtol 1e-12, bounded minimisation xatol 1e-7 K")
-STRUCT = {"r1_dH_C_identity": "Kp1 = Kp3/Kp2 makes the van 't Hoff slopes add (E4)"}
+STRUCT = {"r1_dH_C_identity": "Kp1 = Kp3/Kp2 makes the van 't Hoff slopes add (E4)",
+          "v5_orders_total": "quantities times ladder pairs, fixed by the plan"}
 print(f"{len(claims.metrics)} claims registered (here {time.time() - T_START:.0f} s)")
 
 # %% [markdown]
@@ -1074,7 +1078,7 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # **What the page does not claim.** A Lurgi reactor, a plant or a published design (none is on disk: the missing component is a published Lurgi tube
 # design with plant data, or the reactor model of Vanden Bussche et al., 1993); that the chosen tube is optimal (the optimal temperature progression is not
 # computed; only that it beats the best isothermal tube at equal catalyst); VB's MBAR, RFR or STAR results or their "+5 percent" (their model is not
-# printed; the page quotes them); that the ratio of the minimum isothermal catalyst to the Table 1 amount measures VB's MBAR catalyst; that the hot zone is
+# printed; the page quotes them); that the ratio of the minimum isothermal catalyst to the chosen load measures VB's MBAR catalyst; that the hot zone is
 # safe or inside Graaf's ranges (it lies above 518.15 K, and 98 bar lies above Graaf's 50 bar, as in VB's own use); that intrinsic rates hold in industrial
 # pellets; fugacity effects (ideal gas); a rule beyond these conditions (that quasi-isothermal is never best); anything about reversed flow beyond VB's
 # printed numbers (page I1.7); the economics of VB's Tables 3 and 5.
@@ -1083,12 +1087,13 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # ## What pymrm adds
 #
 # The tube is `construct_convflux_upwind` with `construct_div`, the source by `NumJac` averaged over the faces of each cell, and a checked `newton`
-# continued in the coolant temperature; the outlet is read with `compute_boundary_values`. The converged Jacobian gives $dy_{out}/dT_c$ and
-# $dy_{out}/da$ by one sparse LU solve each, so every optimum is a root of an exact derivative of the discrete model (`find_roots`, one root or an error)
+# continued in the coolant temperature; the outlet is read with `compute_boundary_values`. The sensitivities $dy_{out}/dT_c$ and
+# $dy_{out}/da$ are one scipy `splu` solve each on pymrm's convection operator minus a complex-step source Jacobian written in `model.py` (NumJac's forward
+# differences move $dy_{out}/dT_c$ in its fifth digit), so every optimum is a root of an exact derivative of the discrete model (`find_roots`, one root or an error)
 # and the peak of $\Delta$ is an envelope root; `find_roots` also gives the equilibrium temperatures, the adiabatic equilibrium, the minimum catalyst, the
 # window edges and the break-even, and `observed_orders` the ladders. Page C2.4's `equilibrium_composition` (a pymrm `newton`) gives the equilibrium.
 # **pymrm adds no capability this problem needs:** scipy's `solve_ivp` with forward sensitivities does the whole computation (it is how the check
-# values were made); pymrm adds the exact derivatives of the discrete model at the cost of one sparse solve each. What the page adds to the papers is the
+# values were made); pymrm provides the operators, `NumJac` for the solve, `newton` with continuation, `find_roots` and `observed_orders`. What the page adds to the papers is the
 # question and its measurement: the quasi-isothermal tube against a cooled tube at equal catalyst on Graaf's kinetics at VB's conditions, with the
 # verdict rule fixed before the run.
 
@@ -1110,7 +1115,7 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # Graaf, G. H., Stamhuis, E. J. and Beenackers, A. A. C. M. (1988). *Kinetics of low-pressure methanol synthesis.* Chemical Engineering Science
 # **43**(12), 3185-3195, doi 10.1016/0009-2509(88)85127-3. Used through page C2.4.
 #
-# Not consulted: Vanden Bussche, K. M., Neophytides, S. N., Zolotarskii, I. A. and Froment, G. F. (1993), Chem. Eng. Sci. 48, 3335 (the reactor model);
+# Not consulted: Vanden Bussche, K. M., Neophytides, S. G., Zolotarskii, I. A. and Froment, G. F. (1993), Chem. Eng. Sci. 48, 3335 (the reactor model);
 # Graaf et al. (1986) (the equilibrium constants, through page C2.4); any Lurgi reactor publication.
 
 # %%
@@ -1120,6 +1125,7 @@ SAYS = {
     "r4_Delta_peak": ["0.00277"], "r4_NTU_even": ["3.821"], "r3_Tc_star": ["494.58"], "r3_T_max": ["540.56"], "r3_rise": ["46.0"],
     "r2_T_iso_star": ["508.19"], "r2_y_iso_star": ["0.06848"], "r3_y_star": ["0.07125"], "r2_tau_min_ratio": ["0.165"], "r4_corners_beats": ["8"],
     "r4_corner_min_margin": ["0.00180"], "v5_orders_inside": [str(CL["v5_orders_inside"])], "r1_Teq_MBAR": ["549.41"], "r1_T_ad_eq": ["578.58"],
+    "r1_y_ad_eq": ["0.03246"], "r2_T_opt_tau_min": ["541.60"], "v5_orders_total": ["20"],
 }
 for _k, _lits in SAYS.items():
     for _lit in _lits:
