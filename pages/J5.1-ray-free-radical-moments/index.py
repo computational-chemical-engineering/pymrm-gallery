@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Free-radical moments (Ray, 1972): what the polydispersity band 1.5 to 2.0 allows"
-# description: "Ray's free-radical moment equations in dimensionless groups, tests his statement that dead polymer formed at any instant has 1.5 <= mu_w/mu_n <= 2.0 and that larger values must come from variations with time, by his two routes: the moments and the dead-polymer distribution."
+# description: "Ray's free-radical moment equations in dimensionless groups, tests his statement that dead polymer formed at any instant has 1.5 <= mu_w/mu_n <= 2.0 and that larger values must come from variations with time or special phenomena such as the gel effect, by his two routes: the moments and the dead-polymer distribution."
 # categories: [sec:J, struct:S1, tier:T0, data:tier0, phase:liquid]
 # date: 2026-12-14
 # ---
@@ -28,13 +28,13 @@
 #
 # Ray (1972) works the free-radical polymerisation of styrene in a batch reactor with a generating function and states that the dead polymer
 # formed at any instant has a polydispersity between 1.5 and 2.0, and that measured values above 2 must come from variations in operating
-# conditions with time. He shows only the two end cases and prints no rate constant, so this page rewrites his equations in dimensionless groups
+# conditions with time or special phenomena such as the gel effect. He shows only the two end cases and prints no rate constant, so this page rewrites his equations in dimensionless groups
 # (every group value is CHOSEN and labelled) and asks what his own equations say between the ends, at finite chain length, and in his own isothermal
 # batch where monomer and initiator deplete.
 #
 # **Ray's band is exactly what his moment equations give for long chains at constant conditions, and only then: the dead polymer made at any
-# instant has $\mathrm{PDI}_{inst} = 2 - \beta^2/2 - (3 - 3\beta/2 - \beta^2)/\mu + O(1/\mu^2)$ ($\beta$ the combination share of the
-# chain-stopping events, $\mu$ the growing-chain number average of eq 199), never reaches 2 at any chain length, and leaves Ray's printed
+# instant has $\mathrm{PDI}_{inst} = 2 - \beta^2/2 - (3 - 3\beta/2 - \beta^2)/\mu + O(1/\mu^2)$ ($\beta$ the share of growing chains stopped by combination,
+#  $\mu$ the growing-chain number average of eq 199), never reaches 2 at any chain length, and leaves Ray's printed
 # precision on the low side only for short chains; in his isothermal batch the drift of the probability of propagation alone lifts accumulated polymer
 # above the band (CHOSEN batch B0, no combination), where frozen conditions stay below 2.** The numbers are in Results; a different verdict would be a result.
 
@@ -173,8 +173,8 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # - eq 200 (p. 45) prints $\mu_w = \lambda_1/\lambda_0$; eq 66 (p. 18) defines $\mu_w = \lambda_2/\lambda_1$, and the right-hand side of eq 200 is that;
 # - eq 204 (p. 46) lacks a plus sign between $k_{fs}S$ and $k_f M_1$; eq 209 (p. 47) has a bracket that does not close; eq 211 (p. 47) prints $M$
 #   for $M_1$;
-# - eqs 213 and 216 and the sentence after eq 213 ("The chain length distribution averages are therefore the same as for the growing polymer") state long-chain forms as equalities: for $n \ge 2$ the exact normalised distribution of eq 210
-#   is $(1-\alpha)\alpha^{n-2}$, the dead number average is the growing one plus 1, and $(2+\alpha)/2$ is below 1.5 for every finite chain.
+# - eq 213 and the sentence after it ("The chain length distribution averages are therefore the same as for the growing polymer") state long-chain forms as equalities: for $n \ge 2$ the exact normalised distribution of eq 210
+#   is $(1-\alpha)\alpha^{n-2}$ and the dead number average is the growing one plus 1; eq 216 is exact and marks its 1.5 as approximate ($(2+\alpha)/2 \approx 1.5$, short of 1.5 for every finite chain).
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -192,7 +192,7 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # | $\tau_{end}$ | batch end | 2 (CHOSEN: 86 % of the initiator spent) |
 #
 # Per initial monomer, with $a = C_s + C_m m + (1-q)p/\nu_0$ and $b = q p/\nu_0$ (G4; $a + b = m(1/\alpha - 1)$ with $1/\alpha - 1 = C_s/m + C_m +
-# p/(\nu_0 m)$), the combination share of the stopping events is $\beta = b/(a+b)$ (G5). **Test condition TC** has every term active, **B0** is
+# p/(\nu_0 m)$), the share of growing chains stopped by combination is $\beta = b/(a+b)$ (G5, the CHOSEN abscissa of the blend test in R3). **Test condition TC** has every term active, **B0** is
 # disproportionation only (the drift claim) and **B1** is combination only. Batches are named by their groups only; none is claimed to be styrene.
 #
 # **Also CHOSEN:** the instantaneous rows use $\alpha = 0.999$; the grids of R3 (400 log-spaced $1-\alpha$ from $10^{-7}$ to 0.999, 1001 values of
@@ -324,7 +324,8 @@ def lch_study(half=0.5, drop_f1=False):
     lim, slope = cf.lch_limit_and_slope(0.5, half=half, drop_f1=drop_f1)
     gap = lim - blend(0.5)
     closed = abs(lim - (2.0 - 0.5**2 / 2.0))
-    return {"r3_lch_limit": lim, "r3_lch_slope": slope, "r3_quad_gap": gap, "r3_lch_closed_gap": closed,
+    gap_events = lim - (2.0 - 0.5 / 3.0)  # the linear blend at e = b/(2-b) = 1/3, the share of termination events
+    return {"r3_lch_limit": lim, "r3_lch_slope": slope, "r3_quad_gap": gap, "r3_quad_gap_events": gap_events, "r3_lch_closed_gap": closed,
             "verdict_quadratic": "QUADRATIC" if closed <= 1e-9 and gap >= 0.05 else "NOT DECIDED", "_margin": gap - 0.05}
 
 
@@ -506,16 +507,15 @@ say("- **M1 (eq 185 without the 1/2).** With the factor as printed the monomer u
     d=batch_study()["v7_balance_b1"])
 say("- **M2 (eq 200 printed as lambda1/lambda0).** The growing polymer would have $\\mu_w/\\mu_n$ = <<a:.0f>> at every chain length; eq 201 gives <<b:.3f>> at "
     "$\\alpha$ = <<c:.3f>>.", a=cf.growing_pdi(ALPHA_INST, True), b=S_INST["r1_m2_growing_pdi"], c=ALPHA_INST)
-say("- **M6 (eqs 213 and 216 as equalities).** At $\\beta$ = 0 the dead number average at $\\alpha$ = <<c:.3f>> is <<a:.1f>> against the growing "
+say("- **M6 (eq 213 and the sentence after it as equalities; eq 216 exact with an approximate 1.5).** At $\\beta$ = 0 the dead number average at $\\alpha$ = <<c:.3f>> is <<a:.1f>> against the growing "
     "<<b:.1f>>, i.e. the growing value plus 1; at $\\beta$ = 1 eq 216's \"approximately 1.5\" is $\\mu_w/\\mu_n$ = <<d:.4f>>, "
-    "<<e:.1e>> below 1.5.", a=mun_dead0, b=mun_grow, c=ALPHA_INST, d=S_INST["r3_pdi_b1"], e=S_INST["r1_eq216_gap"])
+    "<<e:.1e>> short of 1.5.", a=mun_dead0, b=mun_grow, c=ALPHA_INST, d=S_INST["r3_pdi_b1"], e=S_INST["r1_eq216_gap"])
 
 # %% [markdown]
 # ### R2. Ray's two routes agree, and why
 #
 # Under the QSSA the radical distribution (eq 194) is exact, so the dead-moment hierarchy is closed at every order: eqs 204-207 are exact
-# consequences of eq 198, not an approximation, for the stated hypotheses (QSSA, no transfer to polymer). No closure is involved. Where such a
-# closure would be needed, the boundary is the QSSA itself, which needs constants Ray does not print (page J5.3 measures one). The two routes are
+# consequences of eq 198, not an approximation, for the stated hypotheses (QSSA, no transfer to polymer). No closure is involved. The two routes are
 # summed in opposite orders: over time first (moments) or over chain length first (eq 198 to $N$ plus the closed-form geometric tail).
 
 # %%
@@ -580,9 +580,10 @@ say("- The low edge at Ray's printed precision is reached at $\\alpha_c$ = <<a:.
 say("- **Verdict: <<v:s>>** (smallest margin to a threshold <<m:.1e>>).", v=S_BAND["verdict_band"],
     m=min(S_BAND["r3_max_gap_to_2"], float(np.min(S_BAND["_low"]) - LOWER)))
 say("- Long chains at $\\beta$ = 0.5: the exact-rational limit is <<l:.6f>> (difference from $2 - \\beta^2/2$: <<c:.1e>>, bound 1e-9), with slope <<s:.6f>> in $1-\\alpha$ "
-    "(sympy series: $-(3 - 3\\beta/2 - \\beta^2)$); the linear blend of the two printed edges gives <<b:.3f>>, so the gap is <<g:.3f>> = <<h:.1f>> half units. "
+    "(sympy series: $-(3 - 3\\beta/2 - \\beta^2)$); the linear blend of the two printed edges gives <<b:.3f>>, so the gap is <<g:.3f>> = <<h:.1f>> half units in $\\beta$, the share of growing chains stopped by combination (the CHOSEN abscissa). "
+    "Counted as a share of termination events (a combination counted once, $e = \\beta/(2-\\beta)$ = 1/3) the same limit lies <<ge:.3f>> from its blend, inside half a unit: the verdict holds in the chosen abscissa only. "
     "**Verdict: <<v:s>>**.", l=S_LCH["r3_lch_limit"], c=S_LCH["r3_lch_closed_gap"], s=S_LCH["r3_lch_slope"], b=blend(0.5),
-    g=S_LCH["r3_quad_gap"], h=S_LCH["r3_quad_gap"] / half_unit(PR.loc["N1_lower", "printed"]), v=S_LCH["verdict_quadratic"])
+    g=S_LCH["r3_quad_gap"], h=S_LCH["r3_quad_gap"] / half_unit(PR.loc["N1_lower", "printed"]), ge=S_LCH["r3_quad_gap_events"], v=S_LCH["verdict_quadratic"])
 say("- At $\\alpha$ = <<a:.3f>>: $\\mu_w/\\mu_n$ = <<p0:.6f>> at $\\beta$ = 0, <<p5:.6f>> at 0.5 and <<p1:.4f>> at 1 (growing polymer: <<g:.3f>>).",
     a=ALPHA_INST, p0=S_INST["r3_pdi_b0"], p5=S_INST["r3_pdi_b05"], p1=S_INST["r3_pdi_b1"], g=S_INST["r1_m2_growing_pdi"])
 print(f"R3 (here {time.time() - T_R3:.1f} s)")
@@ -626,7 +627,7 @@ say("- **B1** (combination only): accumulated $\\mu_w/\\mu_n$ = <<a:.6f>> at $\\
 say("- **TC** (every term active): accumulated <<a:.6f>>, frozen <<f:.6f>>.", a=S_B["r4_tc_pdi"], f=S_B["r4_tc_frozen"])
 say("- **Long-chain closed form (G9)** for $q = 0$, $C_m = C_s = 0$: $2\\kappa^2(1-e^{-\\tau})\\int_0^\\tau m^2 d\\tau'/X^2$ = <<g:.6f>> at B0 (equal to "
     "$2\\langle\\nu\\rangle\\langle 1/\\nu\\rangle$ over the converted monomer, hence at least 2 by the Cauchy-Schwarz inequality, with equality only for constant $\\nu$). "
-    "The exact value approaches it at order 1 in $1/\\nu_0$: observed orders <<o1:.4f>> and <<o2:.4f>> on $\\nu_0$ = 1e3, 1e4, 1e5, 1e6; the order-1 Richardson "
+    "The exact value approaches it at order 1 in $1/\\nu_0$: observed orders <<o1:.4f>> and <<o2:.4f>> (printed; the claim is the Richardson gap) on $\\nu_0$ = 1e3, 1e4, 1e5, 1e6; the order-1 Richardson "
     "extrapolation is <<r:.1e>> from G9. **Hypotheses of the inequality:** $q = 0$, no transfer to monomer or solvent, and the long-chain limit; at finite $\\nu_0$ it is not a theorem.",
     g=S_G9["r4_g9"], o1=S_G9["_orders"][0], o2=S_G9["_orders"][1], r=S_G9["r4_g9_richardson_gap"])
 print(f"R4 (here {time.time() - T_R4:.1f} s)")
@@ -726,6 +727,8 @@ claims.value("r3_alpha_s", V["r3_alpha_s"], rtol=1e-9)
 claims.value("r3_lch_limit", V["r3_lch_limit"], rtol=1e-9)
 claims.value("r3_lch_slope", V["r3_lch_slope"], rtol=1e-6)
 claims.value("r3_quad_gap", V["r3_quad_gap"], rtol=1e-6)
+claims.value("r3_quad_gap_events", V["r3_quad_gap_events"], rtol=1e-6)
+claims.exact("r3_grid_total", int(n_grid), structural=True, note="400 values of 1 - alpha times 1001 values of beta: the size of the grid, set by the grid definition")
 claims.bound("r3_lch_closed_gap", V["r3_lch_closed_gap"], max=1e-9, basis="tolerance", note="exact rational arithmetic, cubic extrapolation from 1e-6 to 4e-6")
 claims.exact("verdict_quadratic", V["verdict_quadratic"], margin=S_LCH["_margin"], min_margin=0.01)
 claims.bound("r3_g7_gap", V["r3_g7_gap"], max=1e-12, basis="tolerance", note="closed form G7 against eqs 208 and 209 on the 400 x 1001 grid, relative")
@@ -848,7 +851,7 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # %%
 # Prose literals of README.md, meta.yaml and models.yaml, each checked against its claim; then the claims report.
 SAYS = {
-    "r3_lch_limit": ["1.875"], "r3_quad_gap": ["0.125"], "r3_lch_slope": ["-2.000"], "r3_count_ge2": ["0"], "r3_max_gap_to_2": ["3.0e-07"],
+    "r3_lch_limit": ["1.875"], "r3_quad_gap": ["0.125"], "r3_quad_gap_events": ["0.042"], "r3_grid_total": ["400400"], "r3_lch_slope": ["-2.000"], "r3_count_ge2": ["0"], "r3_max_gap_to_2": ["3.0e-07"],
     "r3_alpha_c": ["0.9000"], "r3_alpha_s": ["0.5858"], "r3_lower_count": ["0"], "r4_b0_pdi": ["2.3526"], "r4_b0_frozen": ["1.9970"],
     "r4_tau_star": ["0.4440"], "r4_X_star": ["0.5491"], "r4_b1_pdi": ["1.7689"], "r4_tc_pdi": ["1.9438"], "r4_tc_frozen": ["1.9106"],
     "r3_pdi_b0": ["1.9970"], "r3_pdi_b05": ["1.8730"], "r3_pdi_b1": ["1.4995"], "r1_m2_growing_pdi": ["1.999"], "v3_orders_inside": ["24"],

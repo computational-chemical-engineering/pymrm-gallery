@@ -7619,9 +7619,9 @@ models:
     title: "Method of moments (free radical)"
     description: >
       Ray's (1972) free-radical moment equations in dimensionless groups, used to test his statement that the dead polymer formed at
-      any instant has 1.5 <= mu_w/mu_n <= 2.0 and that larger values must come from variations with time, by his two routes: the
+      any instant has "1.5 <= mu_w/mu_n <= 2.0" and that larger values must come from variations with time or special phenomena such as the gel effect, by his two routes: the
       moments and the dead-polymer distribution. At constant conditions the band is what his equations give for long chains
-      (long-chain limit 1.875 <!-- claim: r3_lch_limit --> at a combination share of 0.5), the polydispersity stays below 2 at every chain length, and in his own
+      (long-chain limit 1.875 <!-- claim: r3_lch_limit --> at a combination share of one half), the polydispersity stays below 2 at every chain length, and in his own
       isothermal batch the drift of alpha alone lifts accumulated polymer to 2.3526 <!-- claim: r4_b0_pdi --> for the chosen groups.
     section: J
     status: planned

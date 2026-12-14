@@ -106,6 +106,17 @@
       "value": 0.125,
       "rtol": 1e-06
     },
+    "r3_quad_gap_events": {
+      "kind": "value",
+      "value": 0.04166666666666674,
+      "rtol": 1e-06
+    },
+    "r3_grid_total": {
+      "kind": "exact",
+      "value": 400400,
+      "structural": true,
+      "note": "400 values of 1 - alpha times 1001 values of beta: the size of the grid, set by the grid definition"
+    },
     "r3_lch_closed_gap": {
       "kind": "bound",
       "value": 0.0,
@@ -284,6 +295,12 @@
     "r3_quad_gap": [
       "0.125"
     ],
+    "r3_quad_gap_events": [
+      "0.042"
+    ],
+    "r3_grid_total": [
+      "400400"
+    ],
     "r3_lch_slope": [
       "-2.000"
     ],
@@ -363,6 +380,9 @@
       "eq 206 without dF/ds in every function (drop_f1)"
     ],
     "r3_quad_gap": [
+      "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)"
+    ],
+    "r3_quad_gap_events": [
       "eq 185 as printed in every function: the combination term without the 1/2 (half = 1)"
     ],
     "r3_lch_closed_gap": [
