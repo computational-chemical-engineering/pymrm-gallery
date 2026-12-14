@@ -1,0 +1,62 @@
+dataset_id: diblasi-2008-table1
+title: "Di Blasi (2008) Table 1: kinetic constants for one-component mechanisms of wood/biomass pyrolysis"
+status: complete
+
+source:
+  authors: ["Di Blasi, C."]
+  year: 2008
+  title: "Modeling chemical and physical processes of wood and biomass pyrolysis"
+  container: "Progress in Energy and Combustion Science 34, 47-90"
+  doi: "10.1016/j.pecs.2006.12.001"
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no
+    page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+  origin_not_consulted: >
+    Every row is a constant of another study AS PRINTED IN Di Blasi's Table 1: Thurner and Mann [92],
+    Gorton and Knight [93], Ward and Braslaw [64] (printed "Brashlaw" in the table), Nunn et al. [94],
+    Chan et al. [14], Font et al. [95], Samolada and Vasalos [96], Wagenaar et al. [97], Reina et al. [98],
+    Di Blasi and Branca [99]. None of these papers was consulted; cite each as "Author (Ref.) as printed
+    in Di Blasi (2008) Table 1".
+
+acquisition:
+  method: table
+  figure: "Table 1, journal p. 52 (PDF page 6; journal page = PDF page + 46)"
+  resolution: >
+    PDF page 6 rendered at 200 dpi, the kinetic-constant column re-read at 400 dpi crops (born-digital
+    vector text). Every mantissa and exponent read from the image; the text layer drops the superscript
+    exponents (it prints "2.47 10 exp(...)" for 2.47 x 10^6).
+  operator: "Claude Opus 5.5 (planning agent, think), for the gallery maintainers; three constants of each set re-read on the page image by the build agent, 2026-12-09"
+  date: 2026-12-09
+  estimated_error: >
+    Printed precision only; entries kept as strings exactly as printed (read with dtype=str for half-unit
+    work). Two mantissas are printed unnormalised and kept so: "11.9 x 10^11" ([64]) and "33.38 x 10^4"
+    ([94]). Units from the column header: "Kinetic constants: E (kJ/mol), A (s^-1)". The gas constant R
+    is not printed anywhere in the review.
+
+conditions: >
+  One row per printed constant. ref = the review's reference number. mechanism = the "Reaction mechanism"
+  cell as printed (Y solid mass fraction, YV volatile fraction, YCinf and YVinf asymptotes). constant = the
+  printed left-hand side: k global, kC char, kL liquids/tar, kT tar ([14] only), kG gas, kW water ([14]
+  only; moisture evaporation, see Di Blasi p. 68 and the page's section The data), sums as printed. [99] (a)
+  and (b) are the two global fits of p. 53 (the text prints model (b) as E = 141.2 kJ/mol; the table 141).
+  [97] lists two systems and two ranges (TGA 553-673 K; drop tube 773-873 K) without saying which constant
+  belongs to which. [14] prints a dash for feedstock, system and range. Caption misprint: "(same data as
+  in Fig. 1)" means Fig. 2 (p. 53).
+
+columns:
+  - {name: ref, unit: "-", description: "reference number in Di Blasi (2008)"}
+  - {name: author_as_printed, unit: "-", description: "Author (Ref.) cell, spelling as printed"}
+  - {name: feedstock, unit: "-", description: "Feedstock (variety, size, mass) cell"}
+  - {name: system, unit: "-", description: "Experimental system cell"}
+  - {name: T_range_K, unit: "K", description: "T_r cell (temperature range)"}
+  - {name: mechanism, unit: "-", description: "Reaction mechanism cell"}
+  - {name: constant, unit: "-", description: "printed left-hand side of the kinetic-constant line"}
+  - {name: A_per_s, unit: "1/s", description: "pre-exponential factor as printed"}
+  - {name: E_kJ_per_mol, unit: "kJ/mol", description: "activation energy as printed"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.
