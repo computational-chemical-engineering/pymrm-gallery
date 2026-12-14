@@ -50,7 +50,7 @@ validation:
 adds: >
   pymrm builds and solves the tube (construct_convflux_upwind, construct_div, NumJac, newton with continuation, compute_boundary_values), finds every
   optimum as a root (find_roots) and the peak as an envelope root, and gives observed_orders for the ladders. The sensitivities are one scipy splu solve on
-  pymrm's convection operator minus a complex-step source Jacobian written in model.py (NumJac's forward differences move dy_out/dT_c in its fifth digit).
+  pymrm's convection operator minus a complex-step source Jacobian written in model.py (NumJac's forward differences move dy_out/dT_c in its fifth digit; the break row "NumJac forward differences in the sensitivities" fails its claims).
   pymrm adds no capability the problem needs: scipy solve_ivp with forward sensitivities does the whole computation.
 
 agreement: >
@@ -58,6 +58,6 @@ agreement: >
   its independent check values and quotes VB's printed exit fractions.
 
 caveats: >
-  The tube, its cooling, the bulk density, the heat-capacity flow and the inert are the page's choices on VB's Table 1; no Lurgi design is
+  The tube, its cooling, the bulk density, the molar heat capacity of the feed and the inert are the page's choices on VB's Table 1; no Lurgi design is
   on disk. The hot zone (540.56 <!-- claim: r3_T_max --> K) and 98 bar lie outside Graaf's fitted ranges: extrapolated kinetics. Ideal gas,
   intrinsic rates (activity 1), constant heats and heat capacity.

@@ -2,7 +2,7 @@
 
 Vanden Bussche and Froment (1996) write that multitubular reactors "provide quasi isothermal conditions, yielding higher
 conversions" (p. 729) and argue for their reversed-flow reactor that a temperature falling towards the exit "allows for a
-higher carbon conversion" (p. 730). They print the feed, pressure and vessel of a real methanol loop (Table 1) but no
+higher carbon conversion" (p. 730). They print the feed, pressure and vessel of a methanol reactor case (Table 1) but no
 multitubular design. This page puts Graaf's kinetics (page C2.4, imported) at that feed and 9.8 MPa and compares, at equal
 catalyst, the best isothermal tube with a chosen wall-cooled tube fed at its coolant temperature.
 
@@ -31,7 +31,7 @@ chosen tube, 8 <!-- claim: r4_corners_beats --> of the eight corners (inert, act
 the printed interval of one rate constant) beat the isothermal tube, the smallest margin 0.00180 <!-- claim: r4_corner_min_margin -->.
 
 - **What the printed feed allows:** the equilibrium of the Table 1 feed leaves exactly the computed MBAR exit fraction
-  at 549.41 <!-- claim: r1_Teq_MBAR --> K, and one adiabatic bed fed at the Table 1 temperature can at most reach its adiabatic
+  at 549.41 <!-- claim: r1_Teq_MBAR --> K, and one adiabatic bed fed at the Table 1 temperature ends, in the long-tube limit, at its adiabatic
   equilibrium, 578.58 <!-- claim: r1_T_ad_eq --> K with the chosen heat capacity, where the methanol fraction is
   0.03246 <!-- claim: r1_y_ad_eq -->, below the printed MBAR exit fraction.
 - **Minimum isothermal catalyst** for the MBAR's computed exit: 0.165 <!-- claim: r2_tau_min_ratio --> of the Table 1
@@ -43,7 +43,7 @@ the printed interval of one rate constant) beat the isothermal tube, the smalles
 
 ## Limits and misprints
 
-No Lurgi tube design is on disk: the tube, its cooling, the bulk density, the heat-capacity flow and the inert are this
+No Lurgi tube design is on disk: the tube, its cooling, the bulk density, the molar heat capacity of the feed and the inert are this
 page's choices, and the missing component is a published Lurgi tube design with plant data (or the reactor model of
 Vanden Bussche et al., 1993). VB's MBAR, RFR and STAR results and their "+5 percent" cannot be rebuilt (model, catalyst,
 recycle fraction and phase times are not printed) and are only quoted. The hot zone and the pressure lie outside Graaf's

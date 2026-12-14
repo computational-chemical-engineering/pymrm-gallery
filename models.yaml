@@ -4687,7 +4687,7 @@ models:
     data: {tier: 2, method: table, status: complete}
     note: >
       Imports page C2.4 (GraafKinetics, equilibrium_composition). The tube, its cooling, the bulk density, the
-      heat-capacity flow and the inert are page choices on Table 1; no Lurgi design is on disk. At the chosen catalyst load of the Table 1 vessel
+      molar heat capacity of the feed and the inert are page choices on Table 1; no Lurgi design is on disk. At the chosen catalyst load of the Table 1 vessel
       the chosen tube beats the best isothermal tube by 0.00276 <!-- claim: r4_Delta_design --> in methanol mole
       fraction, and 8 <!-- claim: r4_corners_beats --> of the eight corners beat it. VB's MBAR, RFR and STAR results
       are quoted, not computed.

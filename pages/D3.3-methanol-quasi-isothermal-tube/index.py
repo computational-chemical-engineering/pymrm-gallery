@@ -28,7 +28,7 @@
 #
 # Vanden Bussche and Froment (1996) write in their first paragraph that multitubular reactors "provide quasi isothermal conditions, yielding higher
 # conversions" (p. 729), and argue for their reversed-flow reactor that a temperature that falls towards the exit "allows for a higher carbon conversion"
-# (p. 730). They print the feed, pressure and vessel of a real methanol loop (Table 1) and use Graaf, Stamhuis and Beenackers' (1988) kinetics, but no
+# (p. 730). They print the feed, pressure and vessel of a methanol reactor case (Table 1) and use Graaf, Stamhuis and Beenackers' (1988) kinetics, but no
 # multitubular design. This page takes Graaf's rate law from page C2.4, puts it at the Table 1 feed and 9.8 MPa, and asks whether the quasi-isothermal
 # tube is the goal: at equal catalyst, does the best isothermal tube or a wall-cooled tube whose temperature rises and then falls give more methanol?
 
@@ -140,7 +140,7 @@ NU, SPECIES = C24.NU, C24.SPECIES
 # quasi-isothermal reactor is a published Lurgi tube design with plant data (or Vanden Bussche et al., 1993, for the reactor model).
 #
 # **What this page chooses** (each labelled CHOSEN below, with why): the inert's molar mass, the bulk density, the tube, the wall coefficient,
-# the heat-capacity flow, the inlet temperature, the coolant window and the verdict threshold. With these the Table 1 vessel fixes the catalyst
+# the molar heat capacity of the feed, the inlet temperature, the coolant window and the verdict threshold. With these the Table 1 vessel fixes the catalyst
 # per mol of feed, and Graaf's kinetics decide, without any design, the best isothermal tube; with a chosen cooling they decide the question above.
 
 # %% [markdown]
@@ -179,7 +179,7 @@ NU, SPECIES = C24.NU, C24.SPECIES
 # - CHOSEN: inert = Ar (VB's Nomenclature lists Ar among the model's components, p. 734; the text names methane and nitrogen as the loop inerts, p. 730):
 #   only its molar mass matters (mass flow to molar flow). N$_2$ and CH$_4$ are corners of the verdict.
 # - CHOSEN: CIAAW standard atomic weights for the molar masses; bulk density $\rho_b$ = 1200 kg/m$^3$ (neither paper prints one); the whole Table 1 vessel holds catalyst.
-# - CHOSEN: tube diameter 0.040 m and wall coefficient U = 200 W/(m$^2$ K), so $a = 4U/(d_t \rho_b)$: "Lurgi-like" means a typical tube size, not a design.
+# - CHOSEN: tube diameter 0.040 m and wall coefficient U = 200 W/(m$^2$ K), so $a = 4U/(d_t \rho_b)$: both are chosen values, and "Lurgi-like" means only a multitubular, boiling-water-cooled tube, not a design.
 # - CHOSEN: $C$ = 30 J/(K mol$_{feed}$), constant (neither paper prints a heat capacity); corners 27 and 33.
 # - CHOSEN: the feed enters at the coolant temperature (a preheated feed); corner: the feed at Table 1's 513.2 K.
 # - CHOSEN: isobaric, ideal gas $f_j = y_j p$ and fugacities in bar in $K_{p1}, K_{p3}$ (page C2.4's readings F1 and E1); activity 1 (Graaf's intrinsic rates; corner 0.5).
@@ -263,7 +263,7 @@ print(PR[["item", "printed", "units", "page", "location"]].to_string(index=False
 # (order 2). `pymrm.newton` solves it, with the source Jacobian by `NumJac`, continued in the coolant temperature from 460 K in steps of at most 5 K
 # (a failed step is retried in 0.5 K steps; no temperature is skipped). The outlet is read with `compute_boundary_values`. The sensitivities
 # $dy_{out}/dT_c$ and $dy_{out}/da$ solve $J\,du/d\phi = -\partial g/\partial\phi$ once by `splu` on the Jacobian at the converged state, with the
-# source blocks by complex step (exact to round-off; the forward differences of `NumJac` move $dy_{out}/dT_c$ in its fifth digit, measured below).
+# source blocks by complex step (exact to round-off; the forward differences of `NumJac` move $dy_{out}/dT_c$ in its fifth digit: the break row "NumJac forward differences in the sensitivities" fails its claims).
 # Every optimum is the one root of that exact derivative on the coolant window (`find_roots`, an error unless exactly one root). Values quoted at a
 # condition are Richardson extrapolations of two grids (order 2), and every ladder is printed.
 
@@ -471,7 +471,7 @@ print(f"{len(jobs)} jobs in (here {T_MAIN:.0f} s)")
 # %% [markdown]
 # ### Check values
 #
-# The page's functions against the second route's values (`check_values.csv`, sidecar): tube rows are Richardson values of 4000 and 8000 cells: the planned 2000/4000 pair misses the hot-spot position rows (1.1e-5 against rtol 1e-7).
+# The page's functions against the second route's values (`check_values.csv`, sidecar): tube rows are Richardson values of 4000 and 8000 cells: the planned 2000/4000 pair misses the rtol of the hot-spot position rows.
 # The hot spot is read by a parabola through three faces, as the plan fixed before the run; its position error depends on where the maximum falls between faces,
 # so the 4000/8000 agreement is not evidence of order-2 behaviour of that read-off. Every row must agree within its own rtol before the first claim.
 
@@ -793,7 +793,7 @@ say("The van 't Hoff slopes of the equilibrium correlation give $\\Delta H_A$ = 
     "Equilibrium leaves exactly the MBAR's computed <<m>> mol% at <<tm:.3f>> K (half-unit interval <<tlo:.3f>> to <<thi:.3f>> K), the plant's <<p>> mol% at <<tp:.3f>> K "
     "and the STAR's <<s>> mol% at <<ts:.3f>> K. These are the temperatures at which full equilibrium of the Table 1 feed gives each printed fraction; "
     "reading them as bounds on the reactors' exit temperatures would need the exits at or below equilibrium, which VB do not state, so the page draws no "
-    "such inference. One adiabatic bed fed at 513.2 K ends at most at its adiabatic equilibrium, <<ta:.3f>> K and <<ya:.3f>> mol% (with the chosen C), "
+    "such inference. One adiabatic bed fed at 513.2 K ends, in the long-tube limit, at its adiabatic equilibrium, <<ta:.3f>> K and <<ya:.3f>> mol% (with the chosen C), "
     "below the MBAR's printed <<m>> mol%.",
     a=R1["r1_dH_A"], b=R1["r1_dH_B"], c=R1["r1_dH_C"], y=R1["r1_yeq_TC"], m=PRS["MBAR_T2"], tm=R1["r1_Teq_MBAR"], tlo=R1["r1_Teq_MBAR_lo"],
     thi=R1["r1_Teq_MBAR_hi"], p=PRS["plant_p730"], tp=R1["r1_Teq_plant"], s=PRS["STAR_p734"], ts=R1["r1_Teq_STAR"], ta=R1["r1_T_ad_eq"], ya=100 * R1["r1_y_ad_eq"])
@@ -899,11 +899,11 @@ say("**At Vanden Bussche and Froment's Table 1 feed and 9.8 MPa on Graaf's kinet
     "between NTU <<lo:.4f>> and <<hi:.3f>> (roots), by up to <<dp:.6f>> at NTU <<pk:.3f>>, and the chosen Lurgi-like tube <<v>> it by <<dd:.6f>> at its best coolant "
     "temperature (margin <<mg:.6f>> over the threshold).** On the scanned window, weaker cooling falls behind the isothermal tube $\\Delta$ changing sign at NTU <<ev:.4f>> "
     "(down to NTU <<n0:g>>, $\\Delta$ = <<d0:.5f>>); stronger cooling approaches it, "
-    "with NTU $\\Delta$ near <<v7:.4f>> at NTU 2000, so $\\Delta$ falls as 1/NTU (the feed enters at the coolant temperature). At the design tube, "
+    "with NTU $\\Delta$ equal to <<v5:.4f>>, <<v10:.4f>> and <<v7:.4f>> at NTU 500, 1000 and 2000. At the design tube, "
     "<<nb:d>> of <<nc:d>> corners BEAT (inert N$_2$ or CH$_4$, activity 0.5, C 27 or 33, feed at 513.2 K, $k_{B2}$ at either end of eq 47's printed interval), "
     "the smallest margin <<cm:.6f>>. The printed half-unit of 9.8 MPa moves $\\Delta$ by <<dpr:.1e>>, far inside the margin.",
     lo=R4R["r4_NTU_lo"], hi=R4R["r4_NTU_hi"], dp=R4R["r4_Delta_peak"], pk=R4R["r4_NTU_peak"], v=R4D["r4_verdict_design"], dd=R4D["r4_Delta_design"],
-    mg=R4D["r4_margin_design"], ev=R4R["r4_NTU_even"], n0=NTU_WINDOW[0], d0=R4R["r4_Delta_ntu_min"], v7=V7[2], nb=COR["r4_corners_beats"], nc=len(CORNERS), cm=COR["r4_corner_min_margin"],
+    mg=R4D["r4_margin_design"], ev=R4R["r4_NTU_even"], n0=NTU_WINDOW[0], d0=R4R["r4_Delta_ntu_min"], v5=V7[0], v10=V7[1], v7=V7[2], nb=COR["r4_corners_beats"], nc=len(CORNERS), cm=COR["r4_corner_min_margin"],
     dpr=PRE["r4_dDelta_p_halfunit"])
 
 # %% [markdown]
@@ -1089,7 +1089,7 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # The tube is `construct_convflux_upwind` with `construct_div`, the source by `NumJac` averaged over the faces of each cell, and a checked `newton`
 # continued in the coolant temperature; the outlet is read with `compute_boundary_values`. The sensitivities $dy_{out}/dT_c$ and
 # $dy_{out}/da$ are one scipy `splu` solve each on pymrm's convection operator minus a complex-step source Jacobian written in `model.py` (NumJac's forward
-# differences move $dy_{out}/dT_c$ in its fifth digit), so every optimum is a root of an exact derivative of the discrete model (`find_roots`, one root or an error)
+# differences move $dy_{out}/dT_c$ in its fifth digit; the break row "NumJac forward differences in the sensitivities" fails its claims), so every optimum is a root of an exact derivative of the discrete model (`find_roots`, one root or an error)
 # and the peak of $\Delta$ is an envelope root; `find_roots` also gives the equilibrium temperatures, the adiabatic equilibrium, the minimum catalyst, the
 # window edges and the break-even, and `observed_orders` the ladders. Page C2.4's `equilibrium_composition` (a pymrm `newton`) gives the equilibrium.
 # **pymrm adds no capability this problem needs:** scipy's `solve_ivp` with forward sensitivities does the whole computation (it is how the check
