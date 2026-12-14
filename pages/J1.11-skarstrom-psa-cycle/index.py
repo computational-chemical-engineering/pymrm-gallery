@@ -55,6 +55,7 @@ from gallery_bootstrap import setup
 setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
 
 # %%
+import itertools
 import math
 import numpy as np
 import pandas as pd
@@ -73,6 +74,22 @@ claims = Claims(PAGE.split("-")[0])
 def md(text):
     """Render a computed Markdown paragraph."""
     display(Markdown(text))
+
+
+def half_unit(printed):
+    """Half a unit of the last printed digit of a printed string."""
+    decimals = len(printed.split(".")[1]) if "." in printed else 0
+    return 0.5 * 10.0 ** (-decimals)
+
+
+def gc_band(strings):
+    """Range of gamma_c over half a unit of the last printed digit of eps, K, P_H and P_L (printed strings).
+
+    gamma_c is monotone in each of the four, so the extremes sit at the corners of the box.
+    """
+    vals = [cf.gcrit_vol({**P, **{k: float(strings[k]) + sg * half_unit(strings[k]) for k, sg in zip(strings, signs)}})
+            for signs in itertools.product((-1.0, 1.0), repeat=len(strings))]
+    return min(vals), max(vals)
 
 
 def halves(value, printed, scale=1.0):
@@ -138,7 +155,7 @@ md(f"""| quantity | value | source |
 |---|---|---|
 | bed voidage eps, equilibrium constant K | {P['eps']}, {P['K']} | Table 11.5 |
 | pressures P_H, P_L (atm), ratio r | {P['PH']}, {P['PL']}, {G['r']:.4f} | Table 11.5 |
-| step 1 and 3 duration t* v_H/L, steps 2 and 4 | {P['thetaF']}, {P['pfrac']} of it | Table 11.5 |
+| feed and purge (Table 11.5's steps 1 and 3) duration t* v_H/L, pressurisation and blowdown | {P['thetaF']}, {P['pfrac']} of it | Table 11.5 |
 | purge to feed alpha = v_L/v_H (equal step times, so alpha = gamma) | {P['alpha']} | Table 11.5 |
 | k at P_H (1/s), k proportional to 1/P | {P['kH']} | Table 11.5 and its note |
 | Pe | {P['Pe']:.0f} | Fig. 11.22 legend (Pe = 10^3 with k = 0.0467) |
@@ -146,9 +163,9 @@ md(f"""| quantity | value | source |
 
 # %% [markdown]
 # **CHOSEN by the page, none printed (and why).**
-# - *Pressurisation with feed through the feed end, product end closed* (Skarstrom's valves 13 and 14 admit the feed; Ruthven's Fig. 11.19 shows the same). *Countercurrent blowdown through the feed end, purge from the product end.* Reason: the printed Table 11.4 does not give step 1.
-# - *Exponential pressure history P(t) in steps 1 and 3.* Reason: it makes the face velocity constant in time in each step, so each step has one operator; the equilibrium results do not depend on P(t) (G3).
-# - *Dispersion D = v_H L/Pe, uniform in x in steps 1 and 3* (D proportional to v in the feed and purge, as Ruthven writes). Reason: the dispersion claim below holds for uniform D; a D proportional to the local velocity is a break row.
+# - *Pressurisation with feed through the feed end, product end closed* (Skarstrom's valves 13 and 14 admit the feed; Ruthven's Fig. 11.19 draws the feed entering the feed end, and a stream leaving the product end, which the page does not model). *Countercurrent blowdown through the feed end, purge from the product end.* Reason: the printed Table 11.4 does not give step 1.
+# - *Exponential pressure history P(t) in pressurisation and blowdown.* Reason: it makes the face velocity constant in time in each step, so each step has one operator; the equilibrium results do not depend on P(t) (G3).
+# - *Dispersion D = v_H L/Pe, uniform in x in pressurisation and blowdown* (D proportional to v in the feed and purge, as Ruthven writes). Reason: the dispersion claim below holds for uniform D; a D proportional to the local velocity is a break row.
 # - *k = k_H P_H/P(t)* (Ruthven's note to Table 11.5).
 # - *Purge by a clean gas in the equilibrium results* (equilibrium theory's hypothesis); *the other bed's product as the purge in the finite-rate headline* (Table 11.4's inlet condition, closed by the symmetry of a two-bed cyclic steady state: this bed's own feed-step outlet at the same step index, let down to P_L). The clean purge is the named comparison.
 # - *The purge to feed ratio is by actual volume, feed step only* (the gas that pressurises the bed is not counted). A ratio in moles is gamma/r; Fig. 11.20a is not labelled with its basis, and the page reports both.
@@ -174,7 +191,7 @@ md(f"""| quantity | value | source |
 #
 # The bed is `Bed` in `model.py`. Every convective flux is `construct_convflux_upwind` with a face velocity field (uniform in the feed and purge, linear in x in the pressure steps, where the gas holdup of the closed bed changes), dispersion is `construct_grad` with a face coefficient, and `construct_div` closes the balance (Cartesian). Boundary conditions use the outward normal; the physical equation of each is in a comment in `Bed._transport`:
 #
-# - inlet (feed end in steps 1 and 2, product end in the purge): the Danckwerts flux condition, total flux w c_in;
+# - inlet (feed end in pressurisation and feed, product end in the purge): the Danckwerts flux condition, total flux w c_in;
 # - outlet and closed end: `{"outflow": True}`, the first-order convective outlet with no dispersive flux (w = 0 at a closed end).
 #
 # Product and exhaust values are read as face values with `compute_boundary_values` under the same dictionaries (pitfall P8), never from the last cell. The state is `(n, 2)` (gas, adsorbed) with the linear driving force; the equilibrium bed is the same balance with Q = c'. The model is linear (linear isotherm, trace key component, prescribed pressure history), so every backward-Euler step is one sparse solve with a matrix factorised once per step type (once per step index in the pressure steps, where k varies as 1/P). Neither `newton` nor `NumJac` is used: Newton would converge in one iteration on the same matrix and `NumJac` would rebuild a Jacobian that is known. The cyclic steady state of a linear cycle is a linear periodic problem, solved by GMRES with one cycle per matrix-vector product.
@@ -271,6 +288,8 @@ Lt = ladder(lambda Nt: root_be(P, 400, Nt), NT_LADDER)
 root_400, leak_400 = root_exact(P, 400, with_leak=True)
 root_400_inf = root_exact(P, 400, Pe=np.inf)
 root_400_53, leak_400_53 = root_exact(P, 400, with_leak=True, Pe=53.0)
+N_PE = (400, 800, 1600)
+PE53 = ladder(lambda n: root_exact(P, n, Pe=53.0) - root_exact(P, n, Pe=np.inf), N_PE)   # shift of the root at Pe = 53
 slope_res = slope_identity(P, 400)
 fin_diff = abs(L3["values"][-1] - L3["values"][-2])
 md(f"""**The root.** Exactly one root on [0.5, 2.5] at every level. Exact in time, the root is {L3['values'][-1]:.7f} at n = 1600 against the closed form {GC:.7f}; its error halves with n (errors {', '.join(f'{v - GC:.3e}' for v in L3['values'])}), observed orders {', '.join(f'{o:.4f}' for o in L3['orders'])}, and the first-order extrapolation of the two finest levels is {L3['rich1']:.9f}, which differs from the closed form by {abs(L3['rich1'] - GC):.1e} (the competing reading, Skarstrom's 1, is {L3['rich1'] - 1.0:.4f} away from it).
@@ -279,7 +298,7 @@ md(f"""**The root.** Exactly one root on [0.5, 2.5] at every level. Exact in tim
 
 **Slope identity.** In feed and purge upwind with backward Euler moves the first moment exactly (w times the mass per step), so d(gamma) - d(0) = -beta' theta_F gamma to round-off; relative residual (here {slope_res:.1e}). All discretisation error sits in the pressure steps.
 
-**Dispersion.** At Pe = {P['Pe']:.0f} (D uniform in x within each step, and no trace crossing either end) the root equals the root without dispersion to (here {abs(root_400 - root_400_inf):.1e}) and the trace leaving through the ends is (here {abs(leak_400):.1e}) of the patch. These are the two hypotheses of the statement: at Pe = 53 (Fig. 11.22 legend) the root moves by {root_400_53 - root_400_inf:.3e} and {leak_400_53:.3e} of the patch leaves through the ends. A claim that dispersion never moves the boundary is not made.""")
+**Dispersion.** At Pe = {P['Pe']:.0f} (D uniform in x within each step, and no trace crossing either end) the root equals the root without dispersion to (here {abs(root_400 - root_400_inf):.1e}) and the trace leaving through the ends is (here {abs(leak_400):.1e}) of the patch. These are the two hypotheses of the statement: at Pe = 53 (Fig. 11.22 legend) the root moves by {PE53['rich1']:.3e} (first-order extrapolation of the shifts {', '.join(f'{v:.3e}' for v in PE53['values'])} on n = {N_PE[0]}, {N_PE[1]}, {N_PE[2]}) and {leak_400_53:.3e} of the patch leaves through the ends. A claim that dispersion never moves the boundary is not made.""")
 
 gam = np.linspace(0.5, 2.0, 7)
 f_d = exact_drift_fn(P, 400)
@@ -294,15 +313,17 @@ ax.legend(fontsize=8); plt.show()
 # %% [markdown]
 # ### R4. Cyclic steady state of the full cycle
 #
-# Equilibrium bed, feed of the key component, clean purge. The cyclic steady state of this linear cycle solves (I - A) X = b with GMRES, one cycle per matrix-vector product; successive substitution from a clean bed is the second route. The product purity phi is the mean over the feed step of the product-end concentration relative to the feed. Rules fixed before the run: the bed **cleans** if phi(1.1 gamma_c) is at most 1e-4 on n = 200, 400 and 800; it **fills** if phi(0.9 gamma_c) is at least 1e-2; Skarstrom's equality **fills** if phi(1.0) and the closed form G9(1.0) are both at least 1e-3.
+# Equilibrium bed at Pe = infinity (equilibrium theory's hypothesis: no dispersion), feed of the key component, clean purge. The cyclic steady state of this linear cycle solves (I - A) X = b with GMRES, one cycle per matrix-vector product; successive substitution from a clean bed is the second route. The product purity phi is the mean over the feed step of the product-end concentration relative to the feed. Rules fixed before the run: the bed **cleans** if phi(1.1 gamma_c) is at most 1e-4 on n = 200, 400 and 800; it **fills** if phi(0.9 gamma_c) is at least 1e-2; Skarstrom's equality **fills** if phi(1.0) and the closed form G9(1.0) are both at least 1e-3.
 
 # %%
 N_V = (200, 400, 800)
-PHI = {f: [phi_css(P, f * GC, n) for n in N_V] for f in (1.1, 0.9)}
-PHI["eq"] = [phi_css(P, 1.0, n) for n in N_V]
+PHI = {f: [phi_css(P, f * GC, n, Pe=np.inf) for n in N_V] for f in (1.1, 0.9)}
+PHI["eq"] = [phi_css(P, 1.0, n, Pe=np.inf) for n in N_V]
 G9 = {"eq": cf.phi_eq(P, 1.0), "090": cf.phi_eq(P, 0.9 * GC), "110": cf.phi_eq(P, 1.1 * GC)}
 FR = cf.fronts(P, P["alpha"])
-md(f"""| purge ratio | phi on n = {N_V[0]}, {N_V[1]}, {N_V[2]} | closed form G9 |
+md(f"""At Pe = infinity.
+
+| purge ratio | phi on n = {N_V[0]}, {N_V[1]}, {N_V[2]} | closed form G9 |
 |---|---|---|
 | 1.1 gamma_c = {1.1 * GC:.4f} | {', '.join(f'{v:.2e}' for v in PHI[1.1])} | {G9['110']:.1f} |
 | gamma = 1 (Skarstrom's equality) | {', '.join(f'{v:.4f}' for v in PHI['eq'])} | {G9['eq']:.5f} |
@@ -338,6 +359,7 @@ for name, coupled in (("coupled", True), ("clean", False)):
     vals = [target(P, n, coupled) for n in N_R5]
     d = np.diff(vals)
     R5[name] = {"values": vals, "order": math.log(abs(d[0] / d[1])) / math.log(2.0), "ext": 2.0 * vals[-1] - vals[-2],
+                "ext_coarse": 2.0 * vals[1] - vals[0],
                 "phi_alpha": [phi_css(P, P["alpha"], n, equilibrium=False, coupled=coupled) for n in N_R5]}
 md(f"""| purge | gamma_target on n = {N_R5[0]}, {N_R5[1]}, {N_R5[2]} | observed order | extrapolated | phi at alpha = {P['alpha']} on the same grids |
 |---|---|---|---|---|
@@ -424,11 +446,11 @@ ROWS = [
     "product oxygen read as 0.15",
     "P1/P0 read as 7.4",
     "Fig. 11.20(a) compared with the actual-volume form",
-    "pressure steps frozen (no flow in steps 1 and 3)",
+    "pressure steps frozen (no flow in pressurisation and blowdown)",
     "feed velocity error 1.0 sqrt(dx)",
     "feed velocity error 1.0 sqrt(dt)",
     "feed steps 545.5 rounded",
-    "D proportional to |w| in steps 1 and 3",
+    "D proportional to |w| in pressurisation and blowdown",
     "Pe = 53 for the dispersion claims",
     "Pe read as 530 for the Pe = 53 claims",
     "K read as 5.27 (a decade low)",
@@ -494,6 +516,13 @@ for key in ("gcrit_co2", "excess_co2", "mol_co2", "gcrit_air", "excess_air", "we
 claims.value("r2_overlay_max_dev", OV, rtol=1e-3)
 CF_K = closed_forms({**P, "K": 5.27})
 CF_B0 = closed_forms(P, bp=0.0)
+T5_PRINTED = {"eps": T5["bed_porosity"], "K": T5["K"], "PH": T5["feed_pressure"], "PL": T5["purge_pressure"]}
+GC_BAND = gc_band(T5_PRINTED)
+claims.value("r2_gcrit_co2_lo", GC_BAND[0], rtol=1e-6)
+claims.value("r2_gcrit_co2_hi", GC_BAND[1], rtol=1e-6)
+md(f"**Band of gamma_c.** gamma_c = {CF['gcrit_co2']:.4f} for Table 11.5; over half a unit of the last printed digit of eps ({T5_PRINTED['eps']}), K ({T5_PRINTED['K']}), P_H ({T5_PRINTED['PH']}) and P_L ({T5_PRINTED['PL']}) it lies in [{GC_BAND[0]:.4f}, {GC_BAND[1]:.4f}] (corners of the box: gamma_c is monotone in each).")
+B("K read as 5.27 (a decade low)", "r2_gcrit_co2_lo", gc_band({**T5_PRINTED, "K": "5.27"})[0])
+B("K read as 5.27 (a decade low)", "r2_gcrit_co2_hi", gc_band({**T5_PRINTED, "K": "5.27"})[1])
 B("K read as 5.27 (a decade low)", "r2_beta_co2", CF_K["beta_co2"])
 for key in ("gcrit_co2", "excess_co2", "mol_co2", "gcrit_air", "excess_air", "weak", "share"):
     B("beta' = 0 in the closed form (Skarstrom's assumption)", f"r2_{key}", CF_B0[key])
@@ -525,14 +554,14 @@ claims.bound("r3_time_limit_gap", abs(Lt["rich1"] - L3["values"][1]), max=1e-9, 
 claims.bound("r3_pe_shift", abs(root_400 - root_400_inf), max=1e-12, basis="theory",
              note="uniform D in x within each step and no trace crossing the ends: dispersion leaves the first moment")
 claims.bound("r3_pe_leak", abs(leak_400), max=1e-12, basis="theory", note="trace leaving through the ends at Pe = 1000")
-claims.value("r3_pe53_shift", root_400_53 - root_400_inf, rtol=0.01)
+claims.value("r3_pe53_shift", PE53["rich1"], rtol=0.01)
 claims.value("r3_pe53_leak", leak_400_53, rtol=0.05)
 
 frozen = root_exact(P, 400, freeze_pressure=True)
 rich_short = 2.0 * L3["values"][1] - L3["values"][0]                     # undefected, same shortened ladder (n = 200, 400)
 rich_frozen = 2.0 * frozen - root_exact(P, 200, freeze_pressure=True)
-B("pressure steps frozen (no flow in steps 1 and 3)", "r3_root_gap_to_closed_form", abs(rich_frozen - GC))
-B("pressure steps frozen (no flow in steps 1 and 3)", "r3_root_above_skarstrom", rich_frozen - 1.0)
+B("pressure steps frozen (no flow in pressurisation and blowdown)", "r3_root_gap_to_closed_form", abs(rich_frozen - GC))
+B("pressure steps frozen (no flow in pressurisation and blowdown)", "r3_root_above_skarstrom", rich_frozen - 1.0)
 md(f"""**Break row on a shortened ladder.** With the pressure steps frozen the extrapolated root on n = 200, 400 is {rich_frozen:.6f} (distance from the closed form {abs(rich_frozen - GC):.4f}); the undefected extrapolation on the same two levels is {rich_short:.9f}, {abs(rich_short - GC):.1e} from it.""")
 c_sp = 1.0
 Ld = ladder(lambda n: root_exact(P, n, wdefect=c_sp * math.sqrt(1.0 / n)), N_SP)
@@ -547,7 +576,7 @@ slope_rd = slope_identity(P, 400, dt=P["thetaF"] / 545.5, steps_rounding=True)
 B("feed steps 545.5 rounded", "r3_slope_identity_residual", slope_rd)
 B("feed steps 545.5 rounded", "r3_roundoff_companion", fin_diff / max(slope_rd * cf.groups(P)["beta"] * P["thetaF"] * GC, 1e-18))
 r_loc, lk_loc = root_exact(P, 400, with_leak=True, dispersion_pressure="local")
-B("D proportional to |w| in steps 1 and 3", "r3_pe_shift", abs(r_loc - root_400_inf))
+B("D proportional to |w| in pressurisation and blowdown", "r3_pe_shift", abs(r_loc - root_400_inf))
 B("Pe = 53 for the dispersion claims", "r3_pe_shift", abs(root_400_53 - root_400_inf))
 B("Pe = 53 for the dispersion claims", "r3_pe_leak", abs(leak_400_53))
 r_530, lk_530 = root_exact(P, 400, with_leak=True, Pe=530.0)
@@ -555,12 +584,12 @@ B("Pe read as 530 for the Pe = 53 claims", "r3_pe53_shift", r_530 - root_400_inf
 B("Pe read as 530 for the Pe = 53 claims", "r3_pe53_leak", lk_530)
 
 # %% [markdown]
-# **R4 and V3 to V5: the verdicts, G9 far from the boundary, the two routes and the trace balance.** V3 compares the closed form G9 with the cyclic steady state at gamma = 0.3 (far from gamma_c), n = 400, 800, 1600; windows fixed before the run: observed order in [0.95, 1.05] and the first-order extrapolation within 1e-7 of G9. V4: GMRES against successive substitution, state gap at most 1e-8. V5: fed (pressurisation plus feed) minus product, blowdown and purge exhaust, per cycle, at most 1e-11 relative, from face values.
+# **R4 and V3 to V5: the verdicts, G9 far from the boundary, the two routes and the trace balance.** V3 compares the closed form G9 with the cyclic steady state at gamma = 0.3 (far from gamma_c) at Pe = infinity, G9's hypothesis (no dispersion), n = 400, 800, 1600; windows fixed before the run: observed order in [0.95, 1.05] and the first-order extrapolation within 1e-7 of G9. V4: GMRES against successive substitution, state gap at most 1e-8. V5: fed (pressurisation plus feed) minus product, blowdown and purge exhaust, per cycle, at most 1e-11 relative, from face values.
 
 # %%
 N_V3 = (400, 800, 1600)
 G9_03 = cf.phi_eq(P, 0.3)
-V3 = ladder(lambda n: phi_css(P, 0.3, n), N_V3)
+V3 = ladder(lambda n: phi_css(P, 0.3, n, Pe=np.inf), N_V3)
 BED4 = Bed(P, 100, nt_of(100), 1.1 * GC, equilibrium=True)
 BED4L = Bed(P, 100, nt_of(100), P["alpha"])
 X_g, _ = BED4.css()
@@ -573,7 +602,7 @@ bal_eq = balance(P, 200, 1.3, equilibrium=True)
 bal_ldf = balance(P, 100, 1.3, equilibrium=False)
 md(f"""**Verdicts.** CLEANS: phi(1.1 gamma_c) is {max(PHI[1.1]):.1e} at most (rule: at most 1e-4). FILLS: phi(0.9 gamma_c) is {min(PHI[0.9]):.4f} at least (rule: at least 1e-2). EQUALITY FILLS: phi(1.0) is {min(PHI['eq']):.4f} at least and G9(1.0) is {G9['eq']:.5f} (rule: at least 1e-3 each). All three rules hold, with margins {1e-4 / max(PHI[1.1]):.0f}, {min(PHI[0.9]) / 1e-2:.1f} and {min(min(PHI['eq']), G9['eq']) / 1e-3:.1f} times their thresholds.
 
-**V3, G9 far from the boundary.** At gamma = 0.3 the closed form is {G9_03:.7f}; the cyclic steady state differs from it by {', '.join(f'{v - G9_03:.2e}' for v in V3['values'])} on n = {N_V3[0]}, {N_V3[1]}, {N_V3[2]}, observed order {V3['orders'][0]:.3f}, and the first-order extrapolation differs by {V3['rich1'] - G9_03:.2e}. **The order is outside the window [0.95, 1.05] fixed before the run, and the extrapolated difference is above the 1e-7 fixed with it: both are recorded misses.** The gap does shrink by factors {(V3['values'][0] - G9_03) / (V3['values'][1] - G9_03):.2f} and {(V3['values'][1] - G9_03) / (V3['values'][2] - G9_03):.2f} per doubling, so the ladder is not yet in its first-order range.
+**V3, G9 far from the boundary, at Pe = infinity (G9's hypothesis).** At gamma = 0.3 the closed form is {G9_03:.7f}; the cyclic steady state differs from it by {', '.join(f'{v - G9_03:.2e}' for v in V3['values'])} on n = {N_V3[0]}, {N_V3[1]}, {N_V3[2]}, observed order {V3['orders'][0]:.3f} (window [0.95, 1.05] fixed before the run: {'inside' if 0.95 <= V3['orders'][0] <= 1.05 else 'outside'}), and the first-order extrapolation differs by {V3['rich1'] - G9_03:.2e} (bound 1e-7 fixed with it: {'inside' if abs(V3['rich1'] - G9_03) <= 1e-7 else 'outside'}).
 
 **V4.** The two routes to the cyclic steady state differ by (here {gap_eq:.1e}) in the equilibrium cycle at 1.1 gamma_c and (here {gap_ldf:.1e}) in the finite-rate cycle at alpha = 1.5 (n = 100). **V5.** The trace balance closes to (here {bal_eq:.1e}) (equilibrium, n = 200) and (here {bal_ldf:.1e}) (finite rate, n = 100).""")
 
@@ -590,27 +619,28 @@ claims.value("r4_front_end_of_feed", FR["z2"], rtol=1e-6)
 claims.value("r4_front_end_of_purge", FR["z4"], rtol=1e-6)
 claims.value("r4_lmin_over_L", FR["lmin"], rtol=1e-6)
 claims.value("v3_gap_finest", V3["values"][-1] - G9_03, rtol=0.05)
-claims.value("v3_order", float(V3["orders"][0]), rtol=0.05)
-claims.value("v3_extrapolated_gap", V3["rich1"] - G9_03, rtol=0.05)
+claims.bound("v3_order", float(V3["orders"][0]), min=0.95, max=1.05, basis="theory", note="first order; window fixed before the run; Pe = infinity, G9's hypothesis")
+claims.bound("v3_extrapolated_gap", abs(V3["rich1"] - G9_03), max=1e-7, basis="chosen", note="first-order extrapolation against G9 at Pe = infinity; bound fixed before the run")
 claims.bound("v4_gap_equilibrium", gap_eq, max=1e-8, basis="tolerance", note="GMRES 1e-12 against substitution 1e-11")
 claims.bound("v4_gap_finite_rate", gap_ldf, max=1e-8, basis="tolerance", note="GMRES 1e-12 against substitution 1e-11")
 claims.bound("v5_balance_equilibrium", bal_eq, max=1e-11, basis="identity", note="face values; inventory change zero at the cyclic steady state")
 claims.bound("v5_balance_finite_rate", bal_ldf, max=1e-11, basis="identity", note="face values; inventory change zero at the cyclic steady state")
 
 Kb = {**P, "K": 5.27}
-B("K read as 5.27 (a decade low)", "r4_phi_110_max", phi_css(P, 1.1 * GC, 200, P_bed=Kb))
-B("purge velocity 1.25 times", "r4_phi_090_min", phi_css(P, 0.9 * GC, 200, purge_factor=1.25))
-B("purge velocity 1.1 times", "r4_phi_100_min", phi_css(P, 1.0, 200, purge_factor=1.1))
+B("K read as 5.27 (a decade low)", "r4_phi_110_max", phi_css(P, 1.1 * GC, 200, P_bed=Kb, Pe=np.inf))
+B("purge velocity 1.25 times", "r4_phi_090_min", phi_css(P, 0.9 * GC, 200, purge_factor=1.25, Pe=np.inf))
+B("purge velocity 1.1 times", "r4_phi_100_min", phi_css(P, 1.0, 200, purge_factor=1.1, Pe=np.inf))
 B("K read as 527 (a decade high)", "r4_G9_100_min", cf.phi_eq({**P, "K": 527.0}, 1.0))
 B("K read as 5.27 (a decade low)", "r4_G9_100", cf.phi_eq(Kb, 1.0))
 B("K read as 5.27 (a decade low)", "r4_G9_090", cf.phi_eq(Kb, 0.9 * cf.gcrit_vol(Kb)))
 B("K read as 5.27 (a decade low)", "r4_front_end_of_feed", cf.fronts(Kb, P["alpha"])["z2"])
 B("K read as 5.27 (a decade low)", "r4_front_end_of_purge", cf.fronts(Kb, P["alpha"])["z4"])
 B("K read as 5.27 (a decade low)", "r4_lmin_over_L", cf.fronts(Kb, P["alpha"])["lmin"])
-V3b = ladder(lambda n: phi_css(P, 0.3, n, press_feed_conc="P_H"), N_V3)
-B("feed during pressurisation at the P_H concentration", "v3_gap_finest", V3b["values"][-1] - G9_03)
-B("feed during pressurisation at the P_H concentration", "v3_order", float(V3b["orders"][0]))
-B("feed during pressurisation at the P_H concentration", "v3_extrapolated_gap", V3b["rich1"] - G9_03)
+V3b = phi_css(P, 0.3, 400, Pe=np.inf, press_feed_conc="P_H")
+B("feed during pressurisation at the P_H concentration", "v3_gap_finest", V3b - G9_03)
+B("feed during pressurisation at the P_H concentration", "v3_extrapolated_gap", abs(V3b - G9_03))
+V3w = ladder(lambda n: phi_css(P, 0.3, n, Pe=np.inf, wdefect=1.0 * math.sqrt(1.0 / n)), N_V3)
+B("feed velocity error 1.0 sqrt(dx)", "v3_order", float(V3w["orders"][0]))
 Bt = Bed(P, 100, nt_of(100), 1.1 * GC, equilibrium=True)
 Xt, _ = Bt.css(tol_krylov=1e-4, tol_state=1e-2)
 Btl = Bed(P, 100, nt_of(100), P["alpha"])
@@ -643,6 +673,10 @@ claims.bound("v7_closed_form_worst_dev", worst_dev(COMPUTED, "closed"), max=1e-1
              note="every closed-form row of the check table")
 
 
+claims.value("r5_target_coupled_n200", tc["ext_coarse"], rtol=0.01)
+md(f"**Spread over the ladder.** The first-order extrapolation from n = {N_R5[0]}, {N_R5[1]} gives {tc['ext_coarse']:.4f} (coupled) and {tcl['ext_coarse']:.4f} (clean), against {tc['ext']:.4f} and {tcl['ext']:.4f} from n = {N_R5[1]}, {N_R5[2]}. P(t), D and k in the pressure steps are CHOSEN and were not varied.")
+
+
 def short_target(n_pair, coupled, **kw):
     """First-order extrapolated target on a two-level shortened ladder."""
     a, b = (target(P, n, coupled, lo=1.15, hi=10.0, n_scan=8, **kw) for n in n_pair)
@@ -654,11 +688,16 @@ base_c = short_target(NP, True)
 base_cl = short_target(NP, False)
 k_c = short_target(NP, True, kscale=0.5)
 k_cl = short_target(NP, False, kscale=0.5)
-B("k read as half of Table 11.5", "r5_target_coupled", k_c[0])
-B("k read as half of Table 11.5", "r5_target_clean", k_cl[0])
-B("purge velocity 0.5 times in the finite-rate target", "r5_inside_band", short_target(NP, True, purge_factor=0.5)[0])
+# a shortened ladder's undefected value is off the production one, so each row records the production value plus the
+# defect's shift on the same shortened ladder
+SHIFT_K_C, SHIFT_K_CL = k_c[0] - base_c[0], k_cl[0] - base_cl[0]
+SHIFT_PF = short_target(NP, True, purge_factor=0.5)[0] - base_c[0]
+B("k read as half of Table 11.5", "r5_target_coupled", tc["ext"] + SHIFT_K_C)
+B("k read as half of Table 11.5", "r5_target_clean", tcl["ext"] + SHIFT_K_CL)
+B("k read as half of Table 11.5", "r5_target_coupled_n200", tc["ext_coarse"] + SHIFT_K_C)
+B("purge velocity 0.5 times in the finite-rate target", "r5_inside_band", tc["ext"] + SHIFT_PF)
 B("k read as half of Table 11.5", "v6_finite_rate_worst_dev",
-  worst_dev(check_rows(P, k_cl[0], k_c[0]), "fv"))
+  worst_dev(check_rows(P, tcl["ext"] + SHIFT_K_CL, tc["ext"] + SHIFT_K_C), "fv"))
 gc_k = cf.gcrit_vol({**P, "K": 0.527})
 B("K read as 0.527 in gamma_c only", "r5_moved_coupled", tc["ext"] - gc_k)
 B("K read as 0.527 in gamma_c only", "r5_moved_clean", tcl["ext"] - gc_k)
@@ -674,7 +713,9 @@ ord_def = {}
 def order3(coupled, c=0.0):
     """Observed order of the target on n = 50, 100, 200 (bracket [1, 10], the coarse levels need the room);
     ``c`` is the coefficient of a feed velocity error ``c sqrt(dx)``."""
-    v = [target(P, n, coupled, lo=1.0, hi=10.0, n_scan=6, wdefect=c * math.sqrt(1.0 / n)) for n in NP3]
+    known = dict(zip(N_R5, R5["coupled" if coupled else "clean"]["values"]))      # undefected roots already found in R5
+    v = [known[n] if c == 0.0 and n in known else
+         target(P, n, coupled, lo=1.0, hi=10.0, n_scan=6, wdefect=c * math.sqrt(1.0 / n)) for n in NP3]
     d = np.diff(v)
     return math.log(abs(d[0] / d[1])) / math.log(2.0)
 
@@ -684,7 +725,7 @@ for name, coupled in (("coupled", True), ("clean", False)):
     ord_def[name] = order3(coupled, c=-1.0)
 B("feed velocity error -1.0 sqrt(dx) in the finite-rate ladder", "r5_order_coupled", ord_def["coupled"])
 B("feed velocity error -1.0 sqrt(dx) in the finite-rate ladder", "r5_order_clean", ord_def["clean"])
-md(f"""**Break rows on shortened ladders, against the undefected value on the same ladder.** Extrapolated targets on n = {NP[0]}, {NP[1]} (coupled, clean): undefected {base_c[0]:.4f}, {base_cl[0]:.4f}; with k read as half of Table 11.5 {k_c[0]:.4f}, {k_cl[0]:.4f}; with the purge velocity halved (coupled) {short_target(NP, True, purge_factor=0.5)[0]:.4f}. Observed orders on n = {NP3[0]}, {NP3[1]}, {NP3[2]} (coupled, clean): undefected {ord_base['coupled']:.3f}, {ord_base['clean']:.3f}; with a feed velocity error of -1.0 sqrt(dx) {ord_def['coupled']:.3f}, {ord_def['clean']:.3f}.""")
+md(f"""**Break rows on shortened ladders, against the undefected value on the same ladder.** Extrapolated targets on n = {NP[0]}, {NP[1]} (coupled, clean): undefected {base_c[0]:.4f}, {base_cl[0]:.4f}; with k read as half of Table 11.5 {k_c[0]:.4f}, {k_cl[0]:.4f}; with the purge velocity halved (coupled) {base_c[0] + SHIFT_PF:.4f}. Observed orders on n = {NP3[0]}, {NP3[1]}, {NP3[2]} (coupled, clean): undefected {ord_base['coupled']:.3f}, {ord_base['clean']:.3f}; with a feed velocity error of -1.0 sqrt(dx) {ord_def['coupled']:.3f}, {ord_def['clean']:.3f}.""")
 
 # %% [markdown]
 # ### The break table
@@ -694,7 +735,7 @@ md(f"""**Break rows on shortened ladders, against the undefected value on the sa
 # %% [markdown]
 # ## What pymrm adds
 #
-# The answer to "where is the boundary" is a closed form (G5), and a closed form is all that equilibrium theory needs. What pymrm contributes is the cycle that closed form idealises: the bed operators (`construct_convflux_upwind` with a face velocity field, `construct_grad` and `construct_div` for dispersion, Danckwerts and outflow conditions written as dictionaries and described with `describe_bc`, product and exhaust values as face values from `compute_boundary_values`), the `(n, 2)` gas and adsorbed layout with a linear driving force, and the checks (`find_roots` for the drift root and the finite-rate target, `observed_orders` for the ladders). The model is linear, so no Newton iteration and no numerical Jacobian are used; the cyclic steady state is one GMRES solve per condition instead of hundreds of start-up cycles. What the page can say only because the cycle is solved: that the boundary is a root of the discrete cycle at the derived place (and exactly 1 when the pressure steps are frozen), that 10 % more or less purge decides cleaning or filling, what Skarstrom's equality leaves in the product, what the finite rates and the second bed add (the finite-rate target and its gap to the equilibrium boundary), and that dispersion leaves the root unchanged only under the two hypotheses stated at R3. Where the page falls short: the cyclic steady state of the finite-volume equilibrium bed approaches its closed form slowly near gamma_c, and V3 records that its ladder is not in the first-order window; a scheme of higher order would be needed to test G9 more sharply there. The equilibrium theory, its closed forms and the rule it tests are not pymrm's, and a scipy time march of the same bed would give the same numbers.
+# The answer to "where is the boundary" is a closed form (G5), and a closed form is all that equilibrium theory needs. What pymrm contributes is the cycle that closed form idealises: the bed operators (`construct_convflux_upwind` with a face velocity field, `construct_grad` and `construct_div` for dispersion, Danckwerts and outflow conditions written as dictionaries and described with `describe_bc`, product and exhaust values as face values from `compute_boundary_values`), the `(n, 2)` gas and adsorbed layout with a linear driving force, and the checks (`find_roots` for the drift root and the finite-rate target, `observed_orders` for the ladders). The model is linear, so no Newton iteration and no numerical Jacobian are used; the cyclic steady state is one GMRES solve per condition instead of hundreds of start-up cycles. What the page can say only because the cycle is solved: that the boundary is a root of the discrete cycle at the derived place (and exactly 1 when the pressure steps are frozen), that 10 % more or less purge decides cleaning or filling, what Skarstrom's equality leaves in the product, what the finite rates and the second bed add (the finite-rate target and its gap to the equilibrium boundary), and that dispersion leaves the root unchanged only under the two hypotheses stated at R3. Where the page falls short: near gamma_c the cyclic steady state of the finite-volume equilibrium bed approaches its closed form slowly, so only the verdicts are claimed there; a scheme of higher order would be needed to test G9 more sharply. The equilibrium theory, its closed forms and the rule it tests are not pymrm's, and a scipy time march of the same bed would give the same numbers.
 
 # %% [markdown]
 # ## Reuse

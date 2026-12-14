@@ -23,13 +23,13 @@ Ruthven's printed finite rates add.
 ## Finding
 
 **Skarstrom's balance is the boundary equilibrium theory finds when the bed holds nearly all of the key component
-(beta' -> 0). Ruthven's equations put it at gamma_c = (P_H/P_L)^beta' feed volumes (derived by the page; Ruthven prints
-only curves): 1.015037 <!-- claim: r2_gcrit_co2 --> for his CO2 system, 1.0001 <!-- claim: r2_gcrit_air --> for his
+(beta' -> 0). Ruthven's equations put it at gamma_c = (P_H/P_L)^beta' feed volumes by actual volume (CHOSEN) (derived by the page; Ruthven prints
+only curves): 1.0150 <!-- claim: r2_gcrit_co2 --> (1.0145 <!-- claim: r2_gcrit_co2_lo --> to 1.0156 <!-- claim: r2_gcrit_co2_hi --> over the printed digits of Table 11.5) for his CO2 system, 1.0001 <!-- claim: r2_gcrit_air --> for his
 air drier (the balance is short by 0.00012 <!-- claim: r2_excess_air --> there), and 1.688 <!-- claim: r2_weak --> for a
 chosen weakly adsorbed case, where Skarstrom's rule supplies 59 % <!-- claim: r2_share -->. A pymrm solution of the cycle
 finds the boundary there as a root: the extrapolated drift root is within 1e-8 <!-- claim: r3_root_gap_to_closed_form -->
 of the closed form and at least 0.01 <!-- claim: r3_root_above_skarstrom --> above 1 (and exactly 1 when the pressure steps
-are frozen). At cyclic steady state a tenth more purge than the boundary cleans the bed (product purity below
+are frozen). At cyclic steady state a tenth more purge than the boundary cleans the bed (at Pe = infinity, equilibrium theory's hypothesis; product purity below
 1e-4 <!-- claim: r4_phi_110_max --> of the feed on every grid) and a tenth less fills it (above
 1e-2 <!-- claim: r4_phi_090_min -->), and at Skarstrom's equality itself the closed form leaves 0.0054 <!-- claim: r4_G9_100 -->
 of the feed key component in the product. At Ruthven's printed finite rates a product at the chosen purity (Skarstrom's
@@ -48,18 +48,17 @@ above the equilibrium boundary.**
   and caption disagree on two parameters (the caption is used).
 - **Limits of the finding:** (1) Fig. 11.20(a) is not labelled with its basis; the closed form in moles lies within
   0.020 <!-- claim: r2_overlay_max_dev --> of every digitised point, which is the reading error, and the curves fall as
-  1/r at beta' = 0, so they are molar; Ruthven's rule of thumb is by actual volume. (2) The pressure history, the
+  1/r at beta' = 0, consistent with a molar basis; Ruthven's rule of thumb is by actual volume. (2) The pressure history, the
   pressurisation step, D and k in the pressure steps are not printed; the page chose them (labelled CHOSEN on the page);
   the equilibrium results do not depend on them, the finite-rate numbers do. (3) Dispersion leaves the drift root
   unchanged only for D uniform in z within each step and no trace crossing either end: at Pe = 53 the root moves by
-  -8.9e-5 <!-- claim: r3_pe53_shift -->. (4) **V3 misses its pre-set window:** far from the boundary the closed-form
-  product purity G9 is approached at observed order 1.46 <!-- claim: v3_order --> on the three finest grids, outside the
-  window fixed before the run, and the first-order extrapolation is -2.1e-6 <!-- claim: v3_extrapolated_gap --> from G9,
-  above the bound fixed before the run: the ladder is not yet in its first-order range, and near the boundary the
-  finite-volume cyclic steady state approaches G9 more slowly still, so only the verdicts are claimed there. (5) The
-  finite-rate target depends on the chosen P(t), D and k in the pressure steps; the coupling of the beds raises it by
+  -6.3e-5 <!-- claim: r3_pe53_shift --> (the first-order extrapolation of the shifts on n = 400, 800, 1600). (4) **V3 holds at Pe = infinity, G9's hypothesis (no dispersion):** far from the boundary the closed-form product purity G9
+  is approached at observed order 1.01 <!-- claim: v3_order --> (inside the window fixed before the run) on the three
+  finest grids, and the first-order extrapolation is within 1e-7 <!-- claim: v3_extrapolated_gap --> of G9; near the boundary the
+  finite-volume cyclic steady state approaches G9 more slowly, so only the verdicts are claimed there. (5) The
+  finite-rate target depends on the chosen P(t), D and k in the pressure steps (CHOSEN, not varied); the first-order extrapolation from the two coarser grids is 1.2608 <!-- claim: r5_target_coupled_n200 --> against the headline value from the two finer ones; the coupling of the beds raises it by
   0.023 <!-- claim: r5_gap_coupled_minus_clean --> over a clean purge. (6) Recovery and enrichment (Fig. 11.20b, c) are not
-  tested; the equilibrium theory is isothermal, linear and trace, and Ruthven reports large deviations from experiment for
+  tested; the equilibrium theory is isothermal, linear and trace, with no pressure drop, and Ruthven reports large deviations from experiment for
   this system.
 
 ## Files

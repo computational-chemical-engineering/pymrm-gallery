@@ -50,7 +50,7 @@ origin_not_consulted:
     note: "Not on disk; Table 11.4 is Ruthven's summary of their model."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 320
+runtime_seconds: 300
 datasets:
   - ruthven-1984-table-11-5.csv
   - skarstrom-1960-printed.csv
@@ -60,7 +60,7 @@ datasets:
 validation:
   - "PRIMARY - the verdicts fixed before the run: the boundary is a root of the cycle at the derived place (extrapolated drift root within 1e-8 of r^beta', at least 0.01 above 1: observed orders in the window 0.95 to 1.05 on the space and time ladders); at cyclic steady state the purity at 1.1 gamma_c is below 1e-4 <!-- claim: r4_phi_110_max --> and at 0.9 gamma_c above 1e-2 <!-- claim: r4_phi_090_min -->, at Skarstrom's equality 0.0054 <!-- claim: r4_G9_100 --> in closed form; the finite-rate target is 1.265 <!-- claim: r5_target_coupled --> coupled and 1.242 <!-- claim: r5_target_clean --> clean"
   - "two routes: every one of the 43 check values (closed forms of a separate script and two finite-volume roots within 1 %) agrees; cyclic steady state by GMRES against successive substitution; the trace balance of one cycle closes from face values; the exact-time drift root against its backward-Euler limit"
-  - "recorded misses: V3, the closed-form purity against the cyclic steady state at gamma = 0.3, has observed order 1.46 <!-- claim: v3_order --> against the window 0.95 to 1.05 fixed before the run, and its first-order extrapolation is -2.1e-6 <!-- claim: v3_extrapolated_gap --> from the closed form against the bound 1e-7"
+  - "V3, the closed-form purity against the cyclic steady state at gamma = 0.3 at Pe = infinity (G9's hypothesis, no dispersion): the observed order is 1.01 <!-- claim: v3_order --> (inside the window fixed before the run), and the first-order extrapolation is within 1e-7 <!-- claim: v3_extrapolated_gap --> of the closed form"
 
 adds: >
   pymrm builds and solves the bed through the four steps (construct_convflux_upwind with a face velocity field,
@@ -80,4 +80,4 @@ caveats: >
   The pressure history, the pressurisation step, D and k in the pressure steps are not printed; the page chose them and
   the finite-rate numbers depend on them. Equilibrium theory is isothermal, linear and trace; Ruthven reports large
   deviations from experiment for this system. Dispersion leaves the drift root unchanged only for D uniform in z within
-  each step and no trace crossing either end. The ladder of V3 is not yet in its first-order range (recorded miss).
+  each step and no trace crossing either end.

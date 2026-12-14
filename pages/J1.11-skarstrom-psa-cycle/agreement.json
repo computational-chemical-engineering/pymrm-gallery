@@ -102,6 +102,16 @@
       "value": 0.020000000000000018,
       "rtol": 0.001
     },
+    "r2_gcrit_co2_lo": {
+      "kind": "value",
+      "value": 1.0144991020178853,
+      "rtol": 1e-06
+    },
+    "r2_gcrit_co2_hi": {
+      "kind": "value",
+      "value": 1.0155884509872466,
+      "rtol": 1e-06
+    },
     "r3_root_gap_to_closed_form": {
       "kind": "bound",
       "value": 2.886579864025407e-15,
@@ -190,7 +200,7 @@
     },
     "r3_pe53_shift": {
       "kind": "value",
-      "value": -8.94780069020662e-05,
+      "value": -6.309687129602004e-05,
       "rtol": 0.01
     },
     "r3_pe53_leak": {
@@ -200,21 +210,21 @@
     },
     "r4_phi_110_max": {
       "kind": "bound",
-      "value": 1.5566198867292286e-06,
+      "value": 1.2498569433040909e-08,
       "max": 0.0001,
       "basis": "chosen",
       "note": "CLEANS: phi(1.1 gamma_c) at n = 200, 400, 800, threshold fixed before the run"
     },
     "r4_phi_090_min": {
       "kind": "bound",
-      "value": 0.08186433464005584,
+      "value": 0.07632060286231088,
       "min": 0.01,
       "basis": "chosen",
       "note": "FILLS: phi(0.9 gamma_c) at n = 200, 400, 800, threshold fixed before the run"
     },
     "r4_phi_100_min": {
       "kind": "bound",
-      "value": 0.012002102478788338,
+      "value": 0.01036062407884467,
       "min": 0.001,
       "basis": "chosen",
       "note": "EQUALITY FILLS: phi(1.0) at n = 200, 400, 800, threshold fixed before the run"
@@ -253,18 +263,23 @@
     },
     "v3_gap_finest": {
       "kind": "value",
-      "value": 1.670011441778918e-05,
+      "value": 1.580716401572424e-05,
       "rtol": 0.05
     },
     "v3_order": {
-      "kind": "value",
-      "value": 1.4627406291003415,
-      "rtol": 0.05
+      "kind": "bound",
+      "value": 1.0106104996161485,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first order; window fixed before the run; Pe = infinity, G9's hypothesis"
     },
     "v3_extrapolated_gap": {
-      "kind": "value",
-      "value": -2.1214905407962448e-06,
-      "rtol": 0.05
+      "kind": "bound",
+      "value": 2.618842032120483e-09,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "first-order extrapolation against G9 at Pe = infinity; bound fixed before the run"
     },
     "v4_gap_equilibrium": {
       "kind": "bound",
@@ -367,6 +382,11 @@
       "max": 1e-11,
       "basis": "tolerance",
       "note": "every closed-form row of the check table"
+    },
+    "r5_target_coupled_n200": {
+      "kind": "value",
+      "value": 1.2608140789320441,
+      "rtol": 0.01
     }
   },
   "quoted": {},
@@ -391,6 +411,12 @@
     ],
     "r1_purge_ratio_in_band": [
       "P1/P0 read as 7.4"
+    ],
+    "r2_gcrit_co2_lo": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "r2_gcrit_co2_hi": [
+      "K read as 5.27 (a decade low)"
     ],
     "r2_beta_co2": [
       "K read as 5.27 (a decade low)"
@@ -420,10 +446,10 @@
       "Fig. 11.20(a) compared with the actual-volume form"
     ],
     "r3_root_gap_to_closed_form": [
-      "pressure steps frozen (no flow in steps 1 and 3)"
+      "pressure steps frozen (no flow in pressurisation and blowdown)"
     ],
     "r3_root_above_skarstrom": [
-      "pressure steps frozen (no flow in steps 1 and 3)"
+      "pressure steps frozen (no flow in pressurisation and blowdown)"
     ],
     "r3_order_min": [
       "feed velocity error 1.0 sqrt(dx)"
@@ -450,7 +476,7 @@
       "feed steps 545.5 rounded"
     ],
     "r3_pe_shift": [
-      "D proportional to |w| in steps 1 and 3",
+      "D proportional to |w| in pressurisation and blowdown",
       "Pe = 53 for the dispersion claims"
     ],
     "r3_pe_leak": [
@@ -492,11 +518,11 @@
     "v3_gap_finest": [
       "feed during pressurisation at the P_H concentration"
     ],
-    "v3_order": [
-      "feed during pressurisation at the P_H concentration"
-    ],
     "v3_extrapolated_gap": [
       "feed during pressurisation at the P_H concentration"
+    ],
+    "v3_order": [
+      "feed velocity error 1.0 sqrt(dx)"
     ],
     "v4_gap_equilibrium": [
       "GMRES stopped at 1e-4"
@@ -514,6 +540,9 @@
       "k read as half of Table 11.5"
     ],
     "r5_target_clean": [
+      "k read as half of Table 11.5"
+    ],
+    "r5_target_coupled_n200": [
       "k read as half of Table 11.5"
     ],
     "r5_inside_band": [
