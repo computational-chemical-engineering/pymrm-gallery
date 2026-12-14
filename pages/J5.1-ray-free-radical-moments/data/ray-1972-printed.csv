@@ -1,0 +1,6 @@
+id,printed,quantity,page,pdf_page,location,what
+N1_lower,1.5,mu_w/mu_n,48,49,text after eq 216,lower edge of the polydispersity of the dead polymer formed at any instant
+N1_upper,2.0,mu_w/mu_n,48,49,text after eq 216,upper edge of the same band
+N2_eq216,1.5,mu_w/mu_n,48,49,eq 216,approximate polydispersity of dead polymer from combination only ((2 + alpha)/2 approximately 1.5)
+N3_growing,2,mu_w/mu_n,46,47,text before eq 202,polydispersity of the growing polymer ("always approximately 2")
+N4_measured,2,mu_w/mu_n,48,49,text after eq 216,value above which a measured polydispersity is attributed to variations with time ("larger than 2")
