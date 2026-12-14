@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Skarstrom's purge rule: where equilibrium theory puts the boundary of a PSA cycle"
-# description: "Skarstrom's 1960 patent sizes the purge of a heatless drier with one balance. This page derives where the equilibrium theory of the four-step cycle puts that boundary, finds it again as a root in a pymrm solution of the cycle at cyclic steady state, and measures how much more purge Ruthven's printed rates ask for."
+# description: "Skarstrom's 1960 patent sizes the purge of a heatless drier with one balance. This page derives where the equilibrium theory of the four-step cycle puts that boundary, finds it again as an extrapolated root of the one-cycle patch drift in pymrm, and compares it with the purge target from the finite-rate cyclic steady state."
 # categories: [sec:J, struct:S4, struct:S7, tier:T0, data:tier2, phase:gas-solid]
 # date: 2026-12-14
 # ---
@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `J1.11` · **Structures:** `S4` (the transient bed through a four-step cycle) and `S7` (gas and adsorbed phases coupled by a linear driving force, and two beds coupled through the purge) · **Tier:** T0
 #
-# **Skarstrom's balance is the boundary equilibrium theory finds when the bed holds nearly all of the key component (beta' -> 0); Ruthven's equations put it at gamma_c = (P_H/P_L)^beta' feed volumes (derived by this page; Ruthven prints only curves), a pymrm solution of the four-step cycle finds the boundary there as a root, at cyclic steady state 10 % more purge cleans the bed and 10 % less (and Skarstrom's equality itself) lets it fill, and at Ruthven's printed finite rates a 1-in-4000 product needs a purge inside his "one to two times".**
+# **Skarstrom's balance is the beta' -> 0 limit of the equilibrium boundary for a trace key component with a linear isotherm (the gas holds a vanishing fraction of the key component); Ruthven's equations put the boundary at gamma_c = (P_H/P_L)^beta' feed volumes (derived by this page; Ruthven plots only curves); a pymrm solution finds this boundary again as the extrapolated root of the one-cycle drift; at cyclic steady state of the equilibrium CO2 case 10 % more purge meets the cleaning criterion and 10 % less (and Skarstrom's equality itself) meets the filling criterion; and at Ruthven's printed finite rates a 1-in-4000 product needs a purge inside his "one to two times".**
 #
 # The numbers behind each clause are printed below, each as computed by this page, with the check that could have contradicted it.
 
@@ -101,18 +101,18 @@ def halves(value, printed, scale=1.0):
 # %% [markdown]
 # ## Background
 #
-# **What Skarstrom claims.** In his patent (US 2,944,627, 1960) Skarstrom dries air with two adsorbent beds that swap roles every few minutes: while one bed adsorbs at the high pressure and delivers dry product, a part of that product is let down and sent backwards through the other bed at the low pressure, which cleans it. For the stabilised cycle he gives one balance, R = (R + D)/(P1/P0) (column 9), with R the purge and D the recovered dry product in standard volumes per minute and P1/P0 the pressure ratio. He states its meaning: "the moisture removed in the secondary effluent product in each desorption cycle will equal the moisture removed from the feed gas stream during the adsorption cycle" (column 9). Claims 18 to 24 claim operation at and above it. In actual volumes the rule says that the purge volume measured at the low pressure equals the feed volume measured at the high pressure: a purge to feed ratio gamma = 1. He argues it from partial pressures: on reducing the pressure "the water retained by the adsorbent still has a vapor pressure of 16" mm Hg while the stream shows 4 (column 10).
+# **What Skarstrom claims.** In his patent (US 2,944,627, 1960) Skarstrom dries air with two adsorbent beds that swap roles every few minutes: while one bed adsorbs at the high pressure and delivers dry product, a part of that product is let down and sent backwards through the other bed at the low pressure, which cleans it. For the stabilised cycle he gives one balance, R = (R + D)/(P1/P0) (column 9), with R the purge and D the recovered dry product in standard volumes per minute and P1/P0 the pressure ratio. He states its meaning: "the moisture removed in the secondary effluent product in each desorption cycle will equal the moisture removed from the feed gas stream during the adsorption cycle" (column 9). Claim 19 specifies excess purge initially and substantial equality in the second phase; claim 21 specifies purge above the balance. In actual volumes the rule equates the low-pressure purge volume with the high-pressure total primary effluent volume, giving gamma = 1 when the trace model identifies the latter with feed-step throughput. He argues it from partial pressures: on reducing the pressure "the water retained by the adsorbent still has a vapor pressure of 16" mm Hg while the stream shows 4 (column 10).
 #
 # **What Ruthven prints.** Ruthven (1984, section 11.3) gives the equilibrium theory of the same four-step cycle (eqs. 11.5 to 11.9) and shows the critical purge to feed ratio only as curves (Fig. 11.20a, "Critical Purge/Feed" against P_H/P_L for several values of beta'). He also gives a rule of thumb, that the purge "measured at low pressure, should generally be between one and two times the volume of the feed stream" (p. 362), a dynamic model (Table 11.4) and a parameter set for CO2 in helium on silica gel (Table 11.5).
 #
-# **The question.** Is Skarstrom's balance the boundary between a cycle that cleans the bed and one that lets it fill, and what do Ruthven's own finite rates add? The patent prints no isotherm and no capacity, so none of its figures can be rebuilt; this page tests the rule, not the experiment. Nothing here uses the four original papers Ruthven cites for the theory (Shendalman and Mitchell 1972, Chan, Hill and Wong 1981, Mitchell and Shendalman 1973, Raghavan, Hassan and Ruthven 1984): they are cited, not consulted.
+# **The question.** Is Skarstrom's balance the boundary between a cycle that cleans the bed and one that lets it fill, and what do Ruthven's own finite rates add? The patent gives no isotherm or adsorption capacity for the examples. This page tests the purge rule using Ruthven's model, not the experiment. Nothing here uses the four original papers Ruthven cites for the theory (Shendalman and Mitchell 1972, Chan, Hill and Wong 1981, Mitchell and Shendalman 1973, Raghavan, Hassan and Ruthven 1984): they are cited, not consulted.
 
 # %% [markdown]
 # ## The published model
 #
 # **Equilibrium theory (Ruthven eqs. 11.5 to 11.9, book pp. 363 to 364).** For a trace key component on a non-adsorbed carrier (K_2 = 0) with a linear isotherm q = K c and no pressure drop, the key component obeys [1 + (1 - eps)K/eps] dy/dt + v dy/dz + (1 - eps)K/eps y d ln p/dt = 0 (eq. 11.7), and its characteristics satisfy dt/[1 + aK] = dz/v = d ln y / [-a K d ln p/dt] with a = (1 - eps)/eps (eq. 11.8 as corrected: the third member printed in the book is impossible, and the corrected form reproduces eq. 11.7 and the shape of Fig. 11.20a). The group beta' = [1 + aK_2]/[1 + aK_1] (eq. 11.9) is beta = 1/(1 + kappa) with kappa = (1 - eps)K/eps.
 #
-# **Dynamic model (Ruthven Table 11.4, after Raghavan, Hassan and Ruthven).** dc/dt + d(v c)/dz - D_L d2c/dz2 + ((1 - eps)/eps) d q_bar/dt = 0 with the linear driving force d q_bar/dt = k (K c - q_bar), a Danckwerts inlet and a zero-gradient outlet, k varying as 1/P (Table 11.5 note). Table 11.4 as printed has slips in its step 2 (no adsorption term, a sign and a symbol); the page writes the same balance for all four steps.
+# **Dynamic model used on the page (adapted from Ruthven's Table 11.4, after Raghavan, Hassan and Ruthven).** The page uses dc/dt + d(v c)/dz - D_L d2c/dz2 + ((1 - eps)/eps) d q_bar/dt = 0 with the linear driving force d q_bar/dt = k (K c - q_bar), a Danckwerts condition at an inlet and a zero gradient at an outlet, with k varying as 1/P (Table 11.5 note). Table 11.4's step 2 omits the adsorption term and pairs its convection and pressure-velocity signs as for velocity measured along -z. The page uses a single balance with signed velocity along +z for all four steps.
 #
 # **The four steps (Ruthven Fig. 11.18 and 11.19).** 1 pressurisation, 2 feed at the high pressure, 3 countercurrent blowdown, 4 purge from the product end.
 #
@@ -125,14 +125,14 @@ def halves(value, printed, scale=1.0):
 # | beta', kappa | eq. 11.9, (1 - eps)K/eps | `beta`, `kap` |
 # | r | P_H/P_L | `r` |
 # | gamma | purge volume over feed volume, both actual (v_L t_L/(v_H t_H)) | `gamma` |
-# | phi | mean over the feed step of the product-end c' (C/C0 of Ruthven's Fig. 11.22) | `phi_css` |
+# | phi | mean over the feed step of the product-end c' (the page's own definition, CHOSEN) | `phi_css` |
 #
-# **What the page derives (labelled G on the page, none printed by either source).** (G4) A characteristic moves toward the product end by beta' (r^beta' v_H t_H - v_L t_L) per cycle, because the gas in the voids carries the front during blowdown and repressurisation: in a pressure step with the product end closed x_p = 1 - x obeys x_p P^beta' = const. (G5) The drift vanishes at gamma_c = r^beta' in actual volumes, (P_L/P_H)^(1 - beta') in moles. (G8, G9) The cyclic steady state is a set of front positions and, for gamma at or below gamma_c, a closed-form product purity phi. Skarstrom's balance is gamma = 1, which is gamma_c at beta' = 0.
+# **What the page derives (labelled G on the page).** (G4) A characteristic moves toward the product end by beta' (r^beta' v_H t_H - v_L t_L) per cycle, because the gas in the voids carries the front during blowdown and repressurisation: in a pressure step with the product end closed x_p = 1 - x obeys x_p P^beta' = const. (G5) The drift of an interior front vanishes at gamma_c = r^beta' in actual volumes, (P_L/P_H)^(1 - beta') in moles; the actual-volume boundary reduces to Skarstrom's rule as beta' approaches zero. (G8, G9) The cyclic steady state is a set of front positions and, for gamma at or below gamma_c, a closed-form product purity phi. Skarstrom's balance is gamma = 1, which is gamma_c at beta' = 0.
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Test condition T is Ruthven's Table 11.5 (CO2 in He on silica gel), the only fully printed parameter set. Everything marked **CHOSEN** is a choice of this page that neither source prints, with its reason.
+# Test condition T uses Ruthven's Table 11.5 (CO2 in He on silica gel), with Pe from Fig. 11.22 and the modelling choices below. Everything marked **CHOSEN** is a choice of this page, with its reason; the choices below include how the page implements the sources' prescriptions.
 
 # %%
 tab = load_data("ruthven-1984-table-11-5.csv", page=PAGE, dtype=str)
@@ -162,12 +162,12 @@ md(f"""| quantity | value | source |
 | kappa, beta' = 1/(1 + kappa) | {G['kap']:.4f}, {G['beta']:.6f} | derived (eq. 11.9, K_2 = 0) |""")
 
 # %% [markdown]
-# **CHOSEN by the page, none printed (and why).**
-# - *Pressurisation with feed through the feed end, product end closed* (Skarstrom's valves 13 and 14 admit the feed; Ruthven's Fig. 11.19 draws the feed entering the feed end, and a stream leaving the product end, which the page does not model). *Countercurrent blowdown through the feed end, purge from the product end.* Reason: the printed Table 11.4 does not give step 1.
+# **Modelling choices and their sources.**
+# - *Pressurisation with feed through the feed end, product end closed* (Ruthven's Fig. 11.19 draws the feed entering the feed end, and a stream leaving the product end, which the page does not model). *Countercurrent blowdown through the feed end, purge from the product end.* Reason: Table 11.4 leaves the pressurisation equations and boundary conditions unspecified.
 # - *Exponential pressure history P(t) in pressurisation and blowdown.* Reason: it makes the face velocity constant in time in each step, so each step has one operator; the equilibrium results do not depend on P(t) (G3).
 # - *Dispersion D = v_H L/Pe, uniform in x in pressurisation and blowdown* (D proportional to v in the feed and purge, as Ruthven writes). Reason: the dispersion claim below holds for uniform D; a D proportional to the local velocity is a break row.
 # - *k = k_H P_H/P(t)* (Ruthven's note to Table 11.5).
-# - *Purge by a clean gas in the equilibrium results* (equilibrium theory's hypothesis); *the other bed's product as the purge in the finite-rate headline* (Table 11.4's inlet condition, closed by the symmetry of a two-bed cyclic steady state: this bed's own feed-step outlet at the same step index, let down to P_L). The clean purge is the named comparison.
+# - *Purge by a clean gas in the equilibrium results* (CHOSEN; the hypothesis of the page's derivation of G9); *the other bed's product as the purge in the finite-rate headline* (Table 11.4's inlet condition, closed by the symmetry of a two-bed cyclic steady state: this bed's own feed-step outlet at the same step index, let down to P_L). The clean purge is the named comparison.
 # - *The purge to feed ratio is by actual volume, feed step only* (the gas that pressurises the bed is not counted). A ratio in moles is gamma/r; Fig. 11.20a is not labelled with its basis, and the page reports both.
 # - *The target of the finite-rate study*, a product with 1 part in 4000 of the feed key component, is Skarstrom's drier (4000 mol parts per million in, about one out, columns 8 and 9) applied to Ruthven's system.
 # - *Grids and tolerances*, fixed before the run: upwind convection, backward Euler with 544 n/100 steps in the feed step (every step a whole number of steps), n = 100 to 1600 cells; cyclic steady state by GMRES (relative residual 1e-12, then one cycle changes the state by at most 1e-10), successive substitution as the second route (1e-11, at most 3000 cycles); thresholds 1e-4, 1e-2, 1e-3, 0.05 and the band [1, 2].
@@ -179,12 +179,12 @@ md(f"""| quantity | value | source |
 # %% [markdown]
 # ## The data
 #
-# Everything the page reads is a printed number (no point is taken from a figure for any result): Ruthven's Table 11.5 and the caption of his Fig. 11.21, the numbers of the patent's worked drier example, its Fig. 3 argument and its nitrogen and oxygen examples, each as strings with a sidecar; and the check values, a table of independent numbers computed by a separate script from the same equations (no page code, no pymrm).
+# The model and the patent arithmetic use printed numbers from Ruthven's Table 11.5, the caption of his Fig. 11.21, the Fig. 11.22 legend and the patent's worked drier example, its Fig. 3 argument and its nitrogen and oxygen examples, each as strings with a sidecar; the overlay and its deviation use digitised Fig. 11.20(a) points. The check values are a table of independent numbers computed by a separate script from the same equations (no page code, no pymrm).
 #
 # - The patent's numbers are what its text prints. Its "about" values are printed to the digits given, and the standard conditions of its s.c.f.m. are not printed.
 # - The Fig. 11.21 label prints alpha = 20 and K = 9084 against the caption's 2.0 and 9000: the caption is used.
-# - The digitised points of Fig. 11.20(a) (reading error about 0.02, `ruthven-1984-fig11-20a.csv`) are used for one overlay and one deviation; no result rests on them.
-# - Neither source prints a boundary value, a cyclic-steady-state purity or a finite-rate purge, so there is nothing printed to agree or disagree with there: the page reports what it computes.
+# - The digitised points of Fig. 11.20(a) (reading error about 0.02, `ruthven-1984-fig11-20a.csv`) are used for the overlay and its deviation comparisons. The cycle calculations use the model inputs independently of those points.
+# - Ruthven plots the equilibrium boundary in Fig. 11.20(a). The page computes the drift root, cyclic-steady-state product concentration and purge target for its selected conditions.
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -231,12 +231,12 @@ md(f"""| printed | recomputed | distance in half units |
 | partial pressure {S['fig3_partial_pressure_after_four_steps']} mm Hg after four 4:1 steps from 16 | {fig3:.4f} | {r1['fig3']:.2f} |
 | nitrogen product {S['n2_product_nitrogen_flow']} s.c.f.m. | {n2:.4f} | {r1['n2']:.2f} |
 | nitrogen recovery "approximately 45%" | {100 * n2_rec:.2f} % | {r1['n2_rec']:.2f} |""")
-md(f"""**Two things the patent does not state.** Its worked example fixes D = {S['rule_D']} and the total primary effluent {S['example_total_primary']} s.c.f.m., so the purge is {float(S['example_total_primary']) - float(S['example_withdrawn']):.1f} by difference and the actual-volume purge to feed ratio is {purge_ratio:.2f} (inside Ruthven's one to two). Two inconsistencies of the patent's own text, printed only for the record and never used below: the oxygen example leaves {o2_gap:.3f} of {S['o2_feed']} s.c.f.m. unaccounted, and the drier example passes {nvol:.1f} gross adsorbent volumes per on cycle where it prefers "about {S['max_bed_volumes_per_on_cycle']}" (column 10; a standard temperature equal to room temperature CHOSEN). The patent prints no isotherm, so Figs. 2 and 4 to 8 are not rebuilt, and the rule's assumptions are not stated.""")
+md(f"""**The worked example and two comparisons.** Its worked example gives D about {S['rule_D']} and total primary effluent about {S['example_total_primary']} s.c.f.m., implying about {float(S['example_total_primary']) - float(S['example_withdrawn']):.1f} s.c.f.m. of purge by difference and an actual-volume purge to primary effluent ratio of about {purge_ratio:.2f} (inside Ruthven's one to two if the primary effluent approximates the feed throughput). Two comparisons with the patent's text are checked below. The oxygen example leaves {o2_gap:.3f} of {S['o2_feed']} s.c.f.m. unaccounted. Using the printed total primary effluent as the on-cycle feed throughput and the chosen standard-state conversion (CHOSEN, a standard temperature equal to room temperature), the drier example gives {nvol:.1f} gross adsorbent volumes per on cycle against the preferred maximum of "about {S['max_bed_volumes_per_on_cycle']}" (column 10). The patent prints no isotherm, so Figs. 2 and 4 to 8 are not rebuilt, and the rule's assumptions are not stated.""")
 
 # %% [markdown]
 # ### R2. The boundary in closed form
 #
-# From the characteristics (page derivation G4, G5) the drift of an interior front per cycle vanishes at gamma_c = r^beta' in actual volumes, (P_L/P_H)^(1 - beta') in moles; Skarstrom's rule is beta' = 0. Ruthven prints the curves of Fig. 11.20(a) only, with no closed form and no stated basis: the page derives the form and overlays the digitised points, a consistency check with a reading error of about 0.02 and nothing more.
+# From the characteristics (page derivation G4, G5) the drift of an interior front per cycle vanishes at gamma_c = r^beta' in actual volumes and (P_L/P_H)^(1 - beta') in moles. The actual-volume boundary reduces to Skarstrom's rule as beta' approaches zero. Ruthven prints the curves of Fig. 11.20(a) only, with no closed form and no stated basis: the page derives the form and overlays the digitised points, a consistency check with a reading error of about 0.02 and nothing more.
 
 # %%
 CF = {}
@@ -264,7 +264,7 @@ md(f"""| case | beta' | critical purge/feed, actual volume | in moles |
 | CO2 on silica gel (Table 11.5) | {CF['beta_co2']:.6f} | 1 + {CF['excess_co2']:.6f} | {CF['mol_co2']:.4f} |
 | weak case, beta' = 0.4 at r = 3.7 (CHOSEN) | 0.4 | {CF['weak']:.4f} | {cf.gcrit_mol(P_WEAK):.4f} |
 
-For Ruthven's drier the balance is exact to a part in {1.0 / CF['excess_air']:.0f}; for the CO2 system Skarstrom's balance (gamma = 1) is {100 * CF['excess_co2']:.2f} % short of the boundary; in the weak case it supplies {100 * CF['share']:.0f} % of the purge the boundary asks for. The closed form in moles lies within {OV:.3f} of all {len(y_d)} digitised points of Fig. 11.20(a) (largest distance, at beta' = 0 and P_H/P_L = 4, where the curves are steep; the reading error is about 0.02); in actual volumes the largest distance is {overlay_dev('vol'):.2f}. That the digitised curves are molar follows from their falling as 1/r at beta' = 0, as the closed form does; Ruthven's own rule of thumb is by actual volume.""")
+For Ruthven's drier the balance is accurate to a part in {1.0 / CF['excess_air']:.0f}. For the CO2 system the boundary is {100 * CF['excess_co2']:.2f} % above Skarstrom's balance (gamma = 1). In the weak case the balance supplies {100 * CF['share']:.0f} % of the purge the boundary asks for. The closed form in moles lies within {OV:.3f} of all {len(y_d)} digitised points of Fig. 11.20(a) (largest distance, at beta' = 0 and P_H/P_L = 4, where the curves are steep; the reading error is about 0.02); in actual volumes the largest distance is {overlay_dev('vol'):.2f}. The digitised curves are consistent with a molar basis, since they fall as 1/r at beta' = 0, as the closed form does. Ruthven's rule of thumb is by actual volume.""")
 
 fig, ax = plt.subplots(figsize=(6.4, 4.0))
 rr = np.linspace(2.0, 20.0, 200)
@@ -292,13 +292,13 @@ N_PE = (400, 800, 1600)
 PE53 = ladder(lambda n: root_exact(P, n, Pe=53.0) - root_exact(P, n, Pe=np.inf), N_PE)   # shift of the root at Pe = 53
 slope_res = slope_identity(P, 400)
 fin_diff = abs(L3["values"][-1] - L3["values"][-2])
-md(f"""**The root.** Exactly one root on [0.5, 2.5] at every level. Exact in time, the root is {L3['values'][-1]:.7f} at n = 1600 against the closed form {GC:.7f}; its error halves with n (errors {', '.join(f'{v - GC:.3e}' for v in L3['values'])}), observed orders {', '.join(f'{o:.4f}' for o in L3['orders'])}, and the first-order extrapolation of the two finest levels is {L3['rich1']:.9f}, which differs from the closed form by {abs(L3['rich1'] - GC):.1e} (the competing reading, Skarstrom's 1, is {L3['rich1'] - 1.0:.4f} away from it).
+md(f"""**The root.** The search found one root on [0.5, 2.5] at each tested level. Exact in time, the root is {L3['values'][-1]:.7f} at n = 1600 against the closed form {GC:.7f}; its error halves with n (errors {', '.join(f'{v - GC:.3e}' for v in L3['values'])}), observed orders {', '.join(f'{o:.4f}' for o in L3['orders'])}, and the first-order extrapolation of the two finest levels is {L3['rich1']:.9f}, which differs from the closed form by {abs(L3['rich1'] - GC):.1e} (the competing reading, Skarstrom's 1, is {L3['rich1'] - 1.0:.4f} away from it).
 
 **Time.** With backward Euler on n = 400 and 272 to 4352 steps the roots are {', '.join(f'{v:.7f}' for v in Lt['values'])}, observed orders {', '.join(f'{o:.4f}' for o in Lt['orders'])}; the first-order limit differs from the exact-time root at n = 400 ({L3['values'][1]:.7f}) by {abs(Lt['rich1'] - L3['values'][1]):.1e}.
 
-**Slope identity.** In feed and purge upwind with backward Euler moves the first moment exactly (w times the mass per step), so d(gamma) - d(0) = -beta' theta_F gamma to round-off; relative residual (here {slope_res:.1e}). All discretisation error sits in the pressure steps.
+**Slope identity.** For the interior patch, upwind with backward Euler reproduces the feed and purge first-moment increments (w times the mass per step) when endpoint contributions are negligible. The purge-slope identity d(gamma) - d(0) = -beta' theta_F gamma has relative residual (here {slope_res:.1e}). The pressure steps account for the remaining drift error under these interior-patch conditions.
 
-**Dispersion.** At Pe = {P['Pe']:.0f} (D uniform in x within each step, and no trace crossing either end) the root equals the root without dispersion to (here {abs(root_400 - root_400_inf):.1e}) and the trace leaving through the ends is (here {abs(leak_400):.1e}) of the patch. These are the two hypotheses of the statement: at Pe = 53 (Fig. 11.22 legend) the root moves by {PE53['rich1']:.3e} (first-order extrapolation of the shifts {', '.join(f'{v:.3e}' for v in PE53['values'])} on n = {N_PE[0]}, {N_PE[1]}, {N_PE[2]}) and {leak_400_53:.3e} of the patch leaves through the ends. A claim that dispersion never moves the boundary is not made.""")
+**Dispersion.** At Pe = {P['Pe']:.0f}, with D uniform in x within each step, the root changes from the dispersion-free value by (here {abs(root_400 - root_400_inf):.1e}) and the net trace loss through the ends is (here {abs(leak_400):.1e}) of the patch. The interior first-moment argument assumes negligible endpoint contributions. At Pe = 53 (Fig. 11.22 legend), the root moves by {PE53['rich1']:.3e} (first-order extrapolation of the shifts {', '.join(f'{v:.3e}' for v in PE53['values'])} on n = {N_PE[0]}, {N_PE[1]}, {N_PE[2]}) and {leak_400_53:.3e} of the patch leaves through the ends.""")
 
 gam = np.linspace(0.5, 2.0, 7)
 f_d = exact_drift_fn(P, 400)
@@ -313,7 +313,7 @@ ax.legend(fontsize=8); plt.show()
 # %% [markdown]
 # ### R4. Cyclic steady state of the full cycle
 #
-# Equilibrium bed at Pe = infinity (equilibrium theory's hypothesis: no dispersion), feed of the key component, clean purge. The cyclic steady state of this linear cycle solves (I - A) X = b with GMRES, one cycle per matrix-vector product; successive substitution from a clean bed is the second route. The product purity phi is the mean over the feed step of the product-end concentration relative to the feed. Rules fixed before the run: the bed **cleans** if phi(1.1 gamma_c) is at most 1e-4 on n = 200, 400 and 800; it **fills** if phi(0.9 gamma_c) is at least 1e-2; Skarstrom's equality **fills** if phi(1.0) and the closed form G9(1.0) are both at least 1e-3.
+# Equilibrium bed at Pe = infinity (equilibrium theory's hypothesis: no dispersion), feed of the key component, clean purge. The cyclic steady state of this linear cycle solves (I - A) X = b with GMRES, one cycle per matrix-vector product; successive substitution from a clean bed is the second route. The relative product impurity phi is the mean over the feed step of the product-end key-component concentration divided by its feed concentration. Rules fixed before the run: the bed **cleans** if phi(1.1 gamma_c) is at most 1e-4 on n = 200, 400 and 800; it **fills** if phi(0.9 gamma_c) is at least 1e-2; Skarstrom's equality **fills** if phi(1.0) and the closed form G9(1.0) are both at least 1e-3.
 
 # %%
 N_V = (200, 400, 800)
@@ -329,7 +329,7 @@ md(f"""At Pe = infinity.
 | gamma = 1 (Skarstrom's equality) | {', '.join(f'{v:.4f}' for v in PHI['eq'])} | {G9['eq']:.5f} |
 | 0.9 gamma_c = {0.9 * GC:.4f} | {', '.join(f'{v:.4f}' for v in PHI[0.9])} | {G9['090']:.5f} |
 
-At the printed alpha = {P['alpha']} the equilibrium cycle is {P['alpha'] / GC:.3f} times gamma_c: the front reaches {FR['z2']:.4f} of the bed at the end of the feed (a pure product needs it below 1, and a bed longer than {FR['lmin']:.4f} of its length), and {FR['z4']:.4f} at the end of the purge (below 0: the bed is clean after every purge). Near gamma_c the finite-volume cyclic steady state approaches G9 only slowly (numerical dispersion accumulates over the many cycles a patch stays in the bed), so only the verdicts are claimed there; G9 itself is checked far from gamma_c in V3.""")
+At the printed alpha = {P['alpha']}, the equilibrium purge ratio is {P['alpha'] / GC:.3f} times gamma_c. In the closed form the front reaches {FR['z2']:.4f} of the bed at the end of feed. A pure product requires the front to stay upstream of the product end, with a minimum bed length of {FR['lmin']:.4f} times the modelled length. The end-of-purge front coordinate is {FR['z4']:.4f}, below zero, so the closed-form cycle leaves the bed clean after purge. The finite-volume cyclic-steady-state concentration approaches G9 slowly near gamma_c, where the page checks the verdicts. V3 checks G9 farther from gamma_c.""")
 bed4 = Bed(P, 400, nt_of(400), P["alpha"], equilibrium=True)
 X4, phi4, info4 = bed4.css(record=True)
 GAMS = np.linspace(0.2, 1.3 * GC, 18)
@@ -384,7 +384,7 @@ ax.set_xlabel("gamma"); ax.set_ylabel("phi (CSS)"); ax.legend(fontsize=7); plt.s
 # %% [markdown]
 # ## Validation
 #
-# Each could have failed; each number is a registered claim, and the break table at the end shows the defect that makes each claim fail.
+# Each could have failed. The break table at the end shows a defect that makes each registered claim fail.
 #
 # **V7, the page's functions against independent check values.** The check values are one table of 43 numbers computed by a separate script (numpy and scipy, no pymrm, no page code) from the same printed numbers and equations; the page's own functions reproduce every row before any claim is registered, the finite-rate rows within their stated tolerance of 1 %.
 
@@ -600,7 +600,7 @@ gap_eq = float(np.max(np.abs(X_g - X_s)))
 gap_ldf = float(np.max(np.abs(XL_g - XL_s)))
 bal_eq = balance(P, 200, 1.3, equilibrium=True)
 bal_ldf = balance(P, 100, 1.3, equilibrium=False)
-md(f"""**Verdicts.** CLEANS: phi(1.1 gamma_c) is {max(PHI[1.1]):.1e} at most (rule: at most 1e-4). FILLS: phi(0.9 gamma_c) is {min(PHI[0.9]):.4f} at least (rule: at least 1e-2). EQUALITY FILLS: phi(1.0) is {min(PHI['eq']):.4f} at least and G9(1.0) is {G9['eq']:.5f} (rule: at least 1e-3 each). All three rules hold, with margins {1e-4 / max(PHI[1.1]):.0f}, {min(PHI[0.9]) / 1e-2:.1f} and {min(min(PHI['eq']), G9['eq']) / 1e-3:.1f} times their thresholds.
+md(f"""**Verdicts.** CLEANS: the maximum phi(1.1 gamma_c) is {max(PHI[1.1]):.1e} (rule: at most 1e-4). FILLS: phi(0.9 gamma_c) is {min(PHI[0.9]):.4f} at least (rule: at least 1e-2). EQUALITY FILLS: phi(1.0) is {min(PHI['eq']):.4f} at least and G9(1.0) is {G9['eq']:.5f} (rule: at least 1e-3 each). All three rules hold, with margins {1e-4 / max(PHI[1.1]):.0f}, {min(PHI[0.9]) / 1e-2:.1f} and {min(min(PHI['eq']), G9['eq']) / 1e-3:.1f} times their thresholds.
 
 **V3, G9 far from the boundary, at Pe = infinity (G9's hypothesis).** At gamma = 0.3 the closed form is {G9_03:.7f}; the cyclic steady state differs from it by {', '.join(f'{v - G9_03:.2e}' for v in V3['values'])} on n = {N_V3[0]}, {N_V3[1]}, {N_V3[2]}, observed order {V3['orders'][0]:.3f} (window [0.95, 1.05] fixed before the run: {'inside' if 0.95 <= V3['orders'][0] <= 1.05 else 'outside'}), and the first-order extrapolation differs by {V3['rich1'] - G9_03:.2e} (bound 1e-7 fixed with it: {'inside' if abs(V3['rich1'] - G9_03) <= 1e-7 else 'outside'}).
 
@@ -653,7 +653,7 @@ B("product read under a zero-gradient dictionary", "v5_balance_finite_rate",
   balance(P, 100, 1.3, equilibrium=False, outlet_read="zero_gradient"))
 
 # %% [markdown]
-# **R5 and V6: the finite-rate target.** Rules fixed before the run: INSIDE, MOVED, observed orders in [0.9, 1.2] (a coupled and a clean ladder of one order each), the check values' tolerance 1e-2 on the extrapolated target. The break rows of this section run on shortened ladders (n = 50, 100 for the extrapolated target, n = 50, 100, 200 for the order); each is compared with the undefected value on the same shortened ladder, printed below.
+# **R5 and V6: the finite-rate target.** Rules fixed before the run: INSIDE, MOVED, observed orders in [0.9, 1.2] (a coupled and a clean ladder of one order each), the check values' tolerance 1e-2 on the extrapolated target. The k and purge-velocity break rows use shortened target ladders (n = 50, 100), and the feed-velocity break row uses a shortened order ladder (n = 50, 100, 200). The corresponding undefected values are printed below.
 
 # %%
 tc, tcl = R5["coupled"], R5["clean"]
@@ -674,7 +674,7 @@ claims.bound("v7_closed_form_worst_dev", worst_dev(COMPUTED, "closed"), max=1e-1
 
 
 claims.value("r5_target_coupled_n200", tc["ext_coarse"], rtol=0.01)
-md(f"**Spread over the ladder.** The first-order extrapolation from n = {N_R5[0]}, {N_R5[1]} gives {tc['ext_coarse']:.4f} (coupled) and {tcl['ext_coarse']:.4f} (clean), against {tc['ext']:.4f} and {tcl['ext']:.4f} from n = {N_R5[1]}, {N_R5[2]}. P(t), D and k in the pressure steps are CHOSEN and were not varied.")
+md(f"**Spread over the ladder.** The first-order extrapolation from n = {N_R5[0]}, {N_R5[1]} gives {tc['ext_coarse']:.4f} (coupled) and {tcl['ext_coarse']:.4f} (clean), against {tc['ext']:.4f} and {tcl['ext']:.4f} from n = {N_R5[1]}, {N_R5[2]}. The headline depends on the CHOSEN P(t), D and k prescriptions in the pressure steps; only k is varied, by the k break row, across the whole cycle.")
 
 
 def short_target(n_pair, coupled, **kw):
@@ -735,13 +735,13 @@ md(f"""**Break rows on shortened ladders, against the undefected value on the sa
 # %% [markdown]
 # ## What pymrm adds
 #
-# The answer to "where is the boundary" is a closed form (G5), and a closed form is all that equilibrium theory needs. What pymrm contributes is the cycle that closed form idealises: the bed operators (`construct_convflux_upwind` with a face velocity field, `construct_grad` and `construct_div` for dispersion, Danckwerts and outflow conditions written as dictionaries and described with `describe_bc`, product and exhaust values as face values from `compute_boundary_values`), the `(n, 2)` gas and adsorbed layout with a linear driving force, and the checks (`find_roots` for the drift root and the finite-rate target, `observed_orders` for the ladders). The model is linear, so no Newton iteration and no numerical Jacobian are used; the cyclic steady state is one GMRES solve per condition instead of hundreds of start-up cycles. What the page can say only because the cycle is solved: that the boundary is a root of the discrete cycle at the derived place (and exactly 1 when the pressure steps are frozen), that 10 % more or less purge decides cleaning or filling, what Skarstrom's equality leaves in the product, what the finite rates and the second bed add (the finite-rate target and its gap to the equilibrium boundary), and that dispersion leaves the root unchanged only under the two hypotheses stated at R3. Where the page falls short: near gamma_c the cyclic steady state of the finite-volume equilibrium bed approaches its closed form slowly, so only the verdicts are claimed there; a scheme of higher order would be needed to test G9 more sharply. The equilibrium theory, its closed forms and the rule it tests are not pymrm's, and a scipy time march of the same bed would give the same numbers.
+# The answer to "where is the boundary" is a closed form (G5), and a closed form is all that equilibrium theory needs. What pymrm contributes is the cycle that closed form idealises: the bed operators (`construct_convflux_upwind` with a face velocity field, `construct_grad` and `construct_div` for dispersion, Danckwerts and outflow conditions written as dictionaries and described with `describe_bc`, product and exhaust values as face values from `compute_boundary_values`), the `(n, 2)` gas and adsorbed layout with a linear driving force, and the checks (`find_roots` for the drift root and the finite-rate target, `observed_orders` for the ladders). The model is linear, so no Newton iteration and no numerical Jacobian are used; the cyclic steady state is one GMRES solve per condition instead of hundreds of start-up cycles. What the page can say only because the cycle is solved: the discrete one-cycle drift root approaches the derived boundary and extrapolates to 1 to the displayed precision when the pressure steps are frozen on the shortened ladder; the CO2 cyclic steady states give the cleaning and filling verdicts at the tested ratios and the product concentration at Skarstrom's equality; the finite-rate runs give the purge target, its gap to the equilibrium boundary and its change under two-bed coupling; and the interior-patch run at Pe = 1000 leaves the root unchanged to round-off under the stated dispersion and endpoint assumptions. Where the page falls short: near gamma_c the cyclic steady state of the finite-volume equilibrium bed approaches its closed form slowly, so the page checks the verdicts there. The equilibrium theory, its closed forms and Skarstrom's rule are independent of pymrm.
 
 # %% [markdown]
 # ## Reuse
 #
 # - Change `P` (isotherm constant, voidage, pressures, step times, k, Pe) to size the purge of another linear, trace-component PSA bed: `cf.gcrit_vol` gives the equilibrium boundary and `target` the finite-rate purge for a chosen product purity (`TARGET` in `studies.py`).
-# - A non-linear isotherm or a bulk (non-trace) component needs `newton` and `NumJac` on the same layout; the operators and the cycle bookkeeping carry over.
+# - A non-linear isotherm or a bulk (non-trace) component could use `newton` and `NumJac` with an appropriate state layout.
 # - Other regenerations of the same bed (thermal swing, vacuum swing, a four-bed cycle) are separate pages. Related pages: `J1.9` (equilibrium theory of multicomponent chromatography by characteristics), `J1.10` (the two-phase column with the same operators) and `J1.5` (the linear-driving-force constant behind k).
 
 # %%

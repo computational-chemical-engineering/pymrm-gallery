@@ -38,10 +38,10 @@ reference_read_from:
 origin_not_consulted:
   - authors: ["Shendalman, L. H.", "Mitchell, J. E."]
     container: "Chemical Engineering Science 27, 1449 (1972) (Ruthven ref. 26)"
-    note: "Not on disk, not read; the equilibrium theory is used as Ruthven prints it."
+    note: "Not on disk, not read; the page uses Ruthven's presentation of the equilibrium theory with the correction to eq. 11.8."
   - authors: ["Chan, Y. N. I.", "Hill, F. B.", "Wong, Y. W."]
     container: "Chemical Engineering Science 36, 243 (1981) (Ruthven ref. 27)"
-    note: "Not on disk, not read; Fig. 11.20 is Ruthven's reprint of their results; the page derives the ratio."
+    note: "Not on disk, not read; Ruthven attributes the results in Fig. 11.20 to Chan, Hill and Wong; the page derives the ratio."
   - authors: ["Mitchell, J. E.", "Shendalman, L. H."]
     container: "AIChE Symposium Series 69(134), 25 (1973) (Ruthven ref. 29)"
     note: "Not on disk; Table 11.5 is used as Ruthven prints it; no experimental point is reproduced."
@@ -58,7 +58,7 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - the verdicts fixed before the run: the boundary is a root of the cycle at the derived place (extrapolated drift root within 1e-8 of r^beta', at least 0.01 above 1: observed orders in the window 0.95 to 1.05 on the space and time ladders); at cyclic steady state the purity at 1.1 gamma_c is below 1e-4 <!-- claim: r4_phi_110_max --> and at 0.9 gamma_c above 1e-2 <!-- claim: r4_phi_090_min -->, at Skarstrom's equality 0.0054 <!-- claim: r4_G9_100 --> in closed form; the finite-rate target is 1.265 <!-- claim: r5_target_coupled --> coupled and 1.242 <!-- claim: r5_target_clean --> clean"
+  - "PRIMARY - the verdicts fixed before the run: the boundary is found again as the extrapolated root of the one-cycle drift (within 1e-8 of r^beta', at least 0.01 above 1: observed orders in the window 0.95 to 1.05 on the space and time ladders); at cyclic steady state of the equilibrium CO2 case the relative product concentration at 1.1 gamma_c is below 1e-4 <!-- claim: r4_phi_110_max --> and at 0.9 gamma_c above 1e-2 <!-- claim: r4_phi_090_min -->, at Skarstrom's equality 0.0054 <!-- claim: r4_G9_100 --> in closed form; the finite-rate target is 1.265 <!-- claim: r5_target_coupled --> coupled and 1.242 <!-- claim: r5_target_clean --> clean"
   - "two routes: every one of the 43 check values (closed forms of a separate script and two finite-volume roots within 1 %) agrees; cyclic steady state by GMRES against successive substitution; the trace balance of one cycle closes from face values; the exact-time drift root against its backward-Euler limit"
   - "V3, the closed-form purity against the cyclic steady state at gamma = 0.3 at Pe = infinity (G9's hypothesis, no dispersion): the observed order is 1.01 <!-- claim: v3_order --> (inside the window fixed before the run), and the first-order extrapolation is within 1e-7 <!-- claim: v3_extrapolated_gap --> of the closed form"
 
@@ -72,12 +72,12 @@ adds: >
 
 agreement: >
   Skarstrom's printed purge arithmetic agrees with the printed digits within half a unit of the last printed digit in every
-  case checked. Neither source prints a boundary value, a cyclic-steady-state purity or a finite-rate purge, so there is
-  nothing printed to agree or disagree with for the page's results; Ruthven's Fig. 11.20(a) is compared by a digitised
-  overlay, largest distance 0.020 <!-- claim: r2_overlay_max_dev --> against a reading error of about 0.02.
+  case checked. The page computes the drift root, cyclic-steady-state product concentration and purge target for its
+  selected conditions. Ruthven's Fig. 11.20(a) is compared by a digitised overlay, with a largest distance of
+  0.020 <!-- claim: r2_overlay_max_dev --> against a reading error of about 0.02.
 
 caveats: >
-  The pressure history, the pressurisation step, D and k in the pressure steps are not printed; the page chose them and
-  the finite-rate numbers depend on them. Equilibrium theory is isothermal, linear and trace; Ruthven reports large
-  deviations from experiment for this system. Dispersion leaves the drift root unchanged only for D uniform in z within
-  each step and no trace crossing either end.
+  The finite-rate results use the page's chosen pressure history, pressurisation boundary conditions and pressure-step
+  dispersion and mass-transfer prescriptions. Equilibrium theory is isothermal, linear and trace; Ruthven reports large
+  deviations from experiment for this system. Dispersion leaves the interior drift root unchanged when D is uniform in z
+  within each step and endpoint contributions are negligible.
