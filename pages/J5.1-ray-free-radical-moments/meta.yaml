@@ -1,0 +1,50 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J5.1
+slug: ray-free-radical-moments
+title: "Method of moments (free radical)"
+section: J
+status: planned
+tier: T0
+priority: P1
+structures: [S1]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Ray, W. H."]
+  year: 1972
+  title: "On the mathematical modeling of polymerization reactors"
+  container: "Journal of Macromolecular Science, Part C: Reviews in Macromolecular Chemistry 8(1) 1-56"
+  doi: "10.1080/15321797208068168"
+  note: >
+    Section V.C (pp. 42-50) read from the page images (journal page = PDF page - 1); title, author and running head checked on PDF p. 2, DOI on the
+    publisher cover sheet. It prints no rate constant, no table and no result of section V.C; Figs. 14-17 (the weight distribution of styrene
+    polymer after 1 h) carry legends only. The mechanism of eq 178 is attributed to Hamielec, Hodgins and Tebbens, AIChE J. 13, 1087 (1967), not consulted.
+    No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 25
+datasets:
+  - ray-1972-printed.csv
+  - check_values.csv
+
+validation:
+  - "BAND HOLDS: no grid point of the grid of alpha and beta reaches the printed upper edge (count 0 <!-- claim: r3_count_ge2 -->, largest value 3.0e-07 <!-- claim: r3_max_gap_to_2 --> below 2) and none with alpha at or above 0.9000 <!-- claim: r3_alpha_c --> falls below the low edge at Ray's printed precision (count 0 <!-- claim: r3_lower_count -->); QUADRATIC: the long-chain limit at a combination share of one half is 1.875 <!-- claim: r3_lch_limit -->, 0.125 <!-- claim: r3_quad_gap --> above the linear blend of the printed edges"
+  - "DRIFT LIFTS: batch B0 accumulates 2.3526 <!-- claim: r4_b0_pdi --> against 1.9970 <!-- claim: r4_b0_frozen --> at frozen conditions, crossing the high edge at Ray's printed precision at tau 0.4440 <!-- claim: r4_tau_star -->; batch B1 stays at 1.7689 <!-- claim: r4_b1_pdi -->"
+  - "two routes: the moment equations and the sum of eq 198 over many chain lengths plus the closed-form tail agree to round-off; the solve_ivp route, quad, sympy re-derivations and the check values of a second route agree within their bounds; Simpson orders 24 <!-- claim: v3_orders_inside --> of 24 <!-- claim: v3_orders_total --> inside the window fixed before the run"
+
+adds: >
+  pymrm adds nothing to the solve: the quasi-steady-state approximation makes every right-hand side explicit, so the problem is a quadrature (composite Simpson, checked by
+  scipy quad and solve_ivp). pymrm contributes the checks: find_roots (through page J5.3's single_root, which raises unless exactly one root is found) for the band edge, the
+  switch and the crossing time, and observed_orders for the Simpson ladder and the 1/nu0 ladder.
+
+agreement: >
+  Ray prints no constant and no result of section V.C that can be rebuilt; the page tests the sentence of p. 48 against his own equations and reports its numbers as found.
+
+caveats: >
+  Every group value is the page's choice (none is printed) and no batch is claimed to be styrene. The QSSA and the long-chain hypothesis are Ray's assumptions, not tested here.
+  The drift result is an existence result for the chosen groups; the constant-condition statements and the q = 0 long-chain inequality are general.

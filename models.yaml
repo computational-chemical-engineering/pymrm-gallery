@@ -7614,6 +7614,32 @@ models:
         Technical Report No. 1 that the catalogue cites; the matrix is the same.
     data: {tier: 6, method: table, status: complete}
     related: [J4.9, J4.1]
+  - id: J5.1
+    slug: ray-free-radical-moments
+    title: "Method of moments (free radical)"
+    description: >
+      Ray's (1972) free-radical moment equations in dimensionless groups, used to test his statement that the dead polymer formed at
+      any instant has 1.5 <= mu_w/mu_n <= 2.0 and that larger values must come from variations with time, by his two routes: the
+      moments and the dead-polymer distribution. At constant conditions the band is what his equations give for long chains
+      (long-chain limit 1.875 <!-- claim: r3_lch_limit --> at a combination share of 0.5), the polydispersity stays below 2 at every chain length, and in his own
+      isothermal batch the drift of alpha alone lifts accumulated polymer to 2.3526 <!-- claim: r4_b0_pdi --> for the chosen groups.
+    section: J
+    status: planned
+    tier: T0
+    priority: P1
+    structures: [S1]
+    phases: [liquid]
+    predicts: [Mn, Mw, PDI]
+    pymrm_api: [checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Ray, W. H."]
+      year: 1972
+      container: "Journal of Macromolecular Science, Part C: Reviews in Macromolecular Chemistry 8(1) 1-56"
+      doi: 10.1080/15321797208068168
+      note: >
+        Section V.C read from the page images. It prints no rate constant, table or result of section V.C; Figs. 14-17 cannot be rebuilt.
+    data: {tier: 0, method: table, status: complete}
+    related: [J5.3, J5.6, J5.2, J5.7]
   - id: J5.3
     slug: chiu-gel-effect
     title: "The gel effect without a switch: Chiu, Carratt and Soong's diffusion-controlled termination"

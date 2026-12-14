@@ -1,0 +1,35 @@
+dataset_id: check-values
+title: "Independent check values for the free-radical moment page's functions (test condition TC and the named points)"
+status: complete
+
+source:
+  authors: ["Ray, W. H."]
+  year: 1972
+  title: "On the mathematical modeling of polymerization reactors"
+  container: "Journal of Macromolecular Science, Part C: Reviews in Macromolecular Chemistry 8(1) 1-56"
+  doi: "10.1080/15321797208068168"
+  access: >
+    The equations are eqs 190-216 of Ray (1972), section V.C, rewritten in the page's dimensionless groups. The test
+    conditions are the page's choices (Ray prints no rate constant): the values are not read from the paper but computed
+    from its equations by a second route; no row compares anything with a printed number.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-11 to 1e-9) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script j51_check_values.py (numpy, scipy and sympy as it uses them, no pymrm, no page code; adaptive quadrature and composite Gauss-Legendre of the moment equations, the dead-polymer distribution of eq 198 summed over n = 2..45000, exact rational arithmetic for the long-chain limit, brentq for the roots), 2026-12-14"
+  date: 2026-12-14
+  estimated_error: "none beyond floating point for the closed-form rows; the quadrature rows carry the quadrature tolerance (1e-13), within each row's rtol"
+
+conditions: >
+  Rows inst_ are the polymer formed at one instant at alpha = 0.999 (eqs 199 and 201 for the growing polymer, eqs 208 and 209
+  for the dead polymer) at combination shares beta = 0, 0.5 and 1; lch_ are the long-chain limit of the polydispersity at
+  beta = 0.5, its slope in 1 - alpha and its gap to the linear blend of the printed band edges; alpha_ are the two roots
+  that bound the band. Rows tc_ are the test condition TC (nu0 = 1000, kap = 1, C_m = C_s = 1e-4, q = 0.5, tau = 2);
+  b0_ and b1_ the batches with C_m = C_s = 0 and kap = 2 at q = 0 and q = 1; frozen_ the same batches at constant conditions.
+  Moments are per initial monomer; M2, M500 and M2000 are the dead polymer of those chain lengths per initial monomer.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
