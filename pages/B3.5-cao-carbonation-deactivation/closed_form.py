@@ -21,7 +21,7 @@ CONST = dict(
     d_alpha_k=0.005e-2, d_beta_r=0.005, d_E_h=0.05e3,
     # CHOSEN: R is not printed (nomenclature "universal gas constant, J/mol K"); T[K] = T[degC] + 273.15
     R=8.314462618, T0=273.15,
-    # 650 degC X_N (5 min) fits, text p. 12597: this note, and Grasa & Abanades (2006) as quoted by the note
+    # 650 degC X_N (5 min) fits, text p. 12597: this note, and Grasa & Abanades (2006), Table 1, p. 8850 (quoted by the note)
     k_2018=0.55, xr_2018=0.075, k_2006=0.52, xr_2006=0.075,
     # eq 2 factors, text p. 12597 (M_CaO is printed as "molecular volume" with units kg/kmol: the molar mass)
     V_CaCO3=3.69e-2, rho_CaO=3350.0, M_CaO=56.0, kappa_printed="2.21",

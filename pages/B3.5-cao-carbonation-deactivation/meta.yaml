@@ -19,10 +19,11 @@ reference:
   year: 2006
   title: "CO2 capture capacity of CaO in long series of carbonation/calcination cycles"
   container: "Industrial & Engineering Chemistry Research 45, 8846 (2006)"
-  doi: null
+  doi: 10.1021/ie0606946
   note: >
-    The ORIGIN of eq 1, cited and not read: not on disk. Title, volume and first page from reference 15 of Criado et
-    al. (2018).
+    The ORIGIN of eq 1. Checked from the page images (6 pages, 8846-8851) after the page was built: eq 5 (p. 8850)
+    is the form of eq 1; Table 1 (p. 8850, limestone, calcination below 950 C for at most 20 min, carbonation at
+    650 C) prints k = 0.52, X_r = 0.075; eq 4 (p. 8850) integrates with a minus sign from X = 1 at N = 0.
 
 reference_read_from:
   authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
@@ -34,14 +35,6 @@ reference_read_from:
     as eq 1 (p. 12597) and quotes its k and X_r; eqs 2 to 5 (p. 12597); eq 6 and its three constants in the body
     text below Figure 3 (p. 12598); the table inside the Figure 2 image (p. 12596). Every constant on the page names
     the document it came from. No PDF and no page image is stored in the repository.
-
-origin_not_consulted:
-  - authors: ["Grasa, G. S.", "Abanades, J. C."]
-    year: 2006
-    container: "Industrial & Engineering Chemistry Research 45, 8846"
-    role: >
-      Reference 15 of the 2018 note and the origin of eq 1. Not on disk and not read. The page takes from it only
-      the form of eq 1 and the two values the note quotes (p. 12597), written as quoted by Criado et al. (2018).
 
 pymrm_min_version: "3.4.0"
 runtime_seconds: 13
@@ -64,4 +57,4 @@ agreement: >
 
 caveats: >
   R, the minus sign of eq 5, X(0) = 1, the rounding model, the window N = 1 to 10 and the verdict thresholds are the
-  page's choices. Grasa and Abanades (2006) was not consulted. Eq 6 is not evaluated outside 450 to 725 C.
+  page's choices; the sign and the start are the ones Grasa and Abanades (2006) use in their eq 4 (p. 8850). Eq 6 is not evaluated outside 450 to 725 C.

@@ -3522,10 +3522,10 @@ models:
       authors: ["Grasa, G. S.", "Abanades, J. C."]
       year: 2006
       container: "Industrial & Engineering Chemistry Research 45, 8846 (2006)"
-      doi: null
+      doi: 10.1021/ie0606946
       note: >
-        The origin of eq 1, cited and not read: not on disk. Title, volume and first page from reference 15 of
-        Criado et al. (2018).
+        The origin of eq 1. Checked from the page images after the page was built: eq 5 (p. 8850) is the form of
+        eq 1, Table 1 (p. 8850) prints k = 0.52, X_r = 0.075, and eq 4 integrates with a minus sign from X = 1 at N = 0.
     reference_read_from:
       authors: ["Criado, Y. A.", "Arias, B.", "Abanades, J. C."]
       year: 2018

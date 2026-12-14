@@ -16,8 +16,9 @@ which the window dilutes, because the decaying term exceeds the residual there (
 note does not pin the long-cycle capacity.
 
 **Source.** Read in full: Y. A. Criado, B. Arias, J. C. Abanades, Ind. Eng. Chem. Res. 57(37), 12595-12599 (2018),
-doi 10.1021/acs.iecr.8b02111 (reprint route). Origin, not consulted: G. S. Grasa, J. C. Abanades, Ind. Eng. Chem.
-Res. 45, 8846 (2006); the page takes only the form of eq 1 and the two values the note quotes from it (p. 12597).
+doi 10.1021/acs.iecr.8b02111 (reprint route). Origin, checked after the build: G. S. Grasa, J. C. Abanades, Ind. Eng.
+Chem. Res. 45, 8846-8851 (2006), doi 10.1021/ie0606946. Its p. 8850 prints eq 1 (as its eq 5), k = 0.52 and X_r = 0.075
+(Table 1), and integrates with the minus sign and X = 1 at N = 0 (eq 4) that the page chooses for the note's eq 5.
 
 **What the page computes.**
 
