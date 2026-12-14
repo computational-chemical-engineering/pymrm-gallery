@@ -28,15 +28,15 @@
 #
 # Ray (1972) works the free-radical polymerisation of styrene in a batch reactor with a generating function and states that the dead polymer
 # formed at any instant has a polydispersity between 1.5 and 2.0, and that measured values above 2 must come from variations in operating
-# conditions with time or special phenomena such as the gel effect. He shows only the two end cases and prints no rate constant, so this page rewrites his equations in dimensionless groups
+# conditions with time or special phenomena such as the gel effect. He shows only the two end cases and gives no numerical rate constants for the example, so this page rewrites his equations in dimensionless groups
 # (every group value is CHOSEN and labelled) and asks what his own equations say between the ends, at finite chain length, and in his own isothermal
 # batch where monomer and initiator deplete.
 #
-# **Ray's band is exactly what his moment equations give for long chains at constant conditions, and only then: the dead polymer made at any
-# instant has $\mathrm{PDI}_{inst} = 2 - \beta^2/2 - (3 - 3\beta/2 - \beta^2)/\mu + O(1/\mu^2)$ ($\beta$ the share of growing chains stopped by combination,
-#  $\mu$ the growing-chain number average of eq 199), never reaches 2 at any chain length, and leaves Ray's printed
-# precision on the low side only for short chains; in his isothermal batch the drift of the probability of propagation alone lifts accumulated polymer
-# above the band (CHOSEN batch B0, no combination), where frozen conditions stay below 2.** The numbers are in Results; a different verdict would be a result.
+# **Ray's band is the range of instantaneous polydispersities in the long-chain limit: the dead polymer made at any instant has
+# $\mathrm{PDI}_{inst} = 2 - \beta^2/2 - (3 - 3\beta/2 - \beta^2)/\mu + O(1/\mu^2)$ ($\beta$ the share of growing chains stopped by combination,
+# $\mu$ the growing-chain number average of eq 199). The instantaneous polydispersity never reaches 2 at any finite chain length, and on the tested
+# grid it leaves Ray's printed precision on the low side only for short growing chains. In the CHOSEN isothermal batch B0 (no combination, so
+# $\beta = 0$ throughout) the accumulated polydispersity rises above the band as $\alpha$ drifts, where frozen conditions stay below 2.** The numbers are in Results; a different verdict would be a result.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -123,7 +123,7 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # doi 10.1080/15321797208068168, read from the page images (journal page = PDF page - 1). The free-radical material is section V.C (pp. 42-50): the
 # mechanism of eq 178 (attributed on p. 42 to Hamielec, Hodgins and Tebbens, cited, not consulted), the quasi-steady-state approximation (QSSA)
 # of eqs 186-190, the radical chain-length distribution of eq 194, the isothermal batch of eqs 195-197, the dead-polymer distribution of eq 198,
-# the moments of eqs 202-207 and the constant-condition averages of eqs 208-216.
+# the generating function and moments of eqs 202-207, and the constant-condition solution and end cases of eqs 208-216.
 #
 # **What Ray prints** (each statement attributed to its page):
 #
@@ -139,10 +139,10 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # - Figs. 14 to 17 (p. 48 to p. 51), the weight distribution of styrene polymer after 1 h at varied temperature, initiator, monomer and solvent
 #   concentration, "by solving numerically the differential equations (198)" (p. 49).
 #
-# **What Ray does not print:** any rate constant or initiator efficiency, the base conditions of Figs. 14 to 17, any polydispersity of a plotted curve,
+# **What Ray does not give for this example:** any numerical value of a rate constant or of the initiator efficiency, the base conditions of Figs. 14 to 17, any polydispersity of a plotted curve,
 # the polydispersity between the two end cases (the band is a range with no formula or curve), the polydispersity of accumulated dead polymer in the
 # batch with depleting monomer and initiator, any free-radical result for a continuous reactor, and any validity test of the QSSA or of the long-chain
-# hypothesis (LCH). Figs. 14 to 17 therefore cannot be rebuilt and are **not** reproduced here; there is no experimental comparison in section V.C.
+# hypothesis (LCH). Rebuilding Figs. 14 to 17 from Ray's account would require the missing numerical rate constants and base conditions. Section V.C gives no experimental comparison.
 #
 # **The question.** The two end cases give 2 (no combination, long chains) and 1.5 (only combination, long chains). What do Ray's own equations say
 # in between, at finite chain length, and for the accumulated polymer of his own batch?
@@ -156,7 +156,7 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # | Ray's equation | content | page form |
 # |---|---|---|
 # | 178 | initiation, propagation, transfer to monomer and solvent, combination ($k_{tc}$), disproportionation ($k_{td}$) | groups $C_m, C_s, q$ below |
-# | 179, 195 | $I = I_0 e^{-k_d t}$ | $p = e^{-\tau/2}$ |
+# | 179, 195 | $I = I_0 e^{-k_d t}$ | $I/I_0 = e^{-\tau} = p^2$, with $p = P/P_0 = e^{-\tau/2}$ |
 # | 186, 187 | QSSA: $P = \{2 f k_d I/(k_{tc} + k_{td})\}^{1/2}$ | $P = P_0\,p$ |
 # | 190 | $\alpha = k_p M_1/(k_p M_1 + k_{fs}S + k_f M_1 + (k_{tc}+k_{td})P)$ | `state()['alpha']` |
 # | 194, 199-201 | $P_n = (1-\alpha)P\alpha^{n-1}$, $\mu_n = 1/(1-\alpha)$, $\mu_w/\mu_n = 1+\alpha$ | `closed_form.growing_pdi` |
@@ -165,8 +165,8 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # | 203-207 | generating function of the dead polymer and its moments | `model.rates`, `model.moments` |
 # | 208, 209 | constant-condition $\mu_n$ and $\mu_w$ | `closed_form.dead_mun`, `dead_muw`, `pdi_inst` |
 #
-# **Misprints and limits of the printed equations** (the first, second and fourth are tested by numbers in R1 and V7 and kept as break-table rows; the typographical ones in
-# the third change no number):
+# **Misprints and limits of the printed equations.** R1 gives numerical examples for eqs 185, 200 and 213. The break table has rows for eqs 185 and 200,
+# and V7 gives the corrected monomer-balance residuals.
 #
 # - eq 185 (p. 44) has the combination term $k_{tc}\sum P_m P_{n-m}$ without the factor $\tfrac12$ that eqs 198, 203 and 204 carry; with eq 182's
 #   loss of $(k_{tc}+k_{td})P P_n$ per radical, the term as printed would create twice the monomer units it removes. The page uses the $\tfrac12$;
@@ -179,8 +179,8 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Ray prints no constant, so everything is computed in dimensionless groups obtained from his equations (G1 to G6); **every value below is CHOSEN
-# by this page, with its reason, and none is printed by Ray.** Time is $\tau = k_d t$; $P_0 = (2 f k_d I_0/(k_{tc}+k_{td}))^{1/2}$ (eq 187 at $I_0$);
+# Ray prints no numerical rate constants for this example, so the equations are evaluated in dimensionless groups (G1 to G6). **The input values for the
+# groups below are CHOSEN by this page, with their reasons.** Time is $\tau = k_d t$; $P_0 = (2 f k_d I_0/(k_{tc}+k_{td}))^{1/2}$ (eq 187 at $I_0$);
 # $p = P/P_0 = e^{-\tau/2}$ (eqs 179, 195); $m = M_1/M_{10} = \exp\{2\kappa(p-1)\}$ (eq 197).
 #
 # | group | meaning | values |
@@ -188,17 +188,17 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # | $\nu_0 = k_p M_{10}/((k_{tc}+k_{td})P_0)$ | initial kinetic chain length | 1000 (CHOSEN: the order of a free-radical kinetic chain) |
 # | $\kappa = k_p P_0/k_d$ | monomer conversion number; limiting conversion $1 - e^{-2\kappa}$ | 1 (TC), 2 (B0, B1) (CHOSEN: limiting conversion 0.865 and 0.982) |
 # | $C_m = k_f/k_p$, $C_s = k_{fs}S/(k_p M_{10})$ | transfer to monomer and to solvent ($S$ constant, as Ray treats it) | $10^{-4}$ each at TC (CHOSEN: every term active), 0 at B0 and B1 |
-# | $q = k_{tc}/(k_{tc}+k_{td})$ | combination share of the terminations | 0.5 (TC), 0 (B0), 1 (B1) |
+# | $q = k_{tc}/(k_{tc}+k_{td})$ | combination share of radical-radical terminations | 0.5 (TC), 0 (B0), 1 (B1) |
 # | $\tau_{end}$ | batch end | 2 (CHOSEN: 86 % of the initiator spent) |
 #
-# Per initial monomer, with $a = C_s + C_m m + (1-q)p/\nu_0$ and $b = q p/\nu_0$ (G4; $a + b = m(1/\alpha - 1)$ with $1/\alpha - 1 = C_s/m + C_m +
-# p/(\nu_0 m)$), the share of growing chains stopped by combination is $\beta = b/(a+b)$ (G5, the CHOSEN abscissa of the blend test in R3). **Test condition TC** has every term active, **B0** is
+# With stopping rates scaled by $k_p M_{10}$, let $a = C_s + C_m m + (1-q)p/\nu_0$ and $b = q p/\nu_0$ (G4). Then $a + b = m(1/\alpha - 1)$ with $1/\alpha - 1 = C_s/m + C_m +
+# p/(\nu_0 m)$, and the share of growing chains stopped by combination is $\beta = b/(a+b)$ (G5, the CHOSEN abscissa of the blend test in R3). **Test condition TC** has every term active, **B0** is
 # disproportionation only (the drift claim) and **B1** is combination only. Batches are named by their groups only; none is claimed to be styrene.
 #
-# **Also CHOSEN:** the instantaneous rows use $\alpha = 0.999$; the grids of R3 (400 log-spaced $1-\alpha$ from $10^{-7}$ to 0.999, 1001 values of
-# $\beta$); composite Simpson on uniform $\tau$ with 2048 intervals; the distribution truncated at $N = 45000$ (45 times the largest growing chain
-# length) plus its closed-form tail; the linear blend of the two printed band edges as the competing reading of "depending on the relative amounts";
-# the thresholds from half a unit of the last printed digit (below); the monomer-balance bound 0.01.
+# **Also CHOSEN:** the instantaneous rows use $\alpha = 0.999$. The R3 grids use 400 log-spaced values of $1-\alpha$ from $10^{-7}$ to 0.999 and 1001 values of
+# $\beta$. The time integration uses composite Simpson on uniform $\tau$ with 2048 intervals. The distribution is truncated at $N = 45000$ (about 45 times the
+# largest growing-chain number average in the batch cases, which occurs at the start of B0 and B1) and includes its closed-form tail. The linear blend of the two printed band edges
+# tests one reading of "depending on the relative amounts." The thresholds are half a unit of the last printed digit (below), and the monomer-balance bound is 0.01.
 #
 # **Assumptions Ray makes and this page inherits, not tests:** the QSSA (eqs 186-190), the LCH in the monomer balance (eq 196: monomer consumed by
 # initiation and transfer is dropped), constant solvent, isothermal operation, no transfer to polymer, no gel effect.
@@ -208,7 +208,7 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 #
 # `data/ray-1972-printed.csv` holds the only printed numbers the page uses: the two edges of "1.5 $\le \mu_w/\mu_n \le$ 2.0" (p. 48), the "$\approx$ 1.5" of
 # eq 216, the growing polymer's "approximately 2" (p. 46) and the "larger than 2" (p. 48), each kept as the printed string and read with `dtype=str`.
-# Ray prints no data of any other kind (no table, no result, no experiment in section V.C); nothing is digitised. `data/check_values.csv`
+# Ray presents calculated batch distributions in Figs. 14-17, with numerical conditions in the legends. No figure values are digitised. `data/check_values.csv`
 # holds 42 values computed by a second route (a script that uses numpy, scipy and exact rational arithmetic and shares no code with this page): the
 # page's functions must reproduce them before the first claim is registered.
 
@@ -249,10 +249,10 @@ print(f"printed edges {LOWER_PRINTED} and {UPPER_PRINTED}; thresholds at the pri
 # ## PyMRM implementation
 #
 # **Nothing here is a PDE.** Under the QSSA the radical distribution is algebraic (eq 194), so every right-hand side of eqs 198 and 204-207 is an
-# explicit function of $\tau$ and the "initial value problem" is a quadrature. Three routes to the dead-polymer state share the groups and nothing
-# else: (1) the moment equations integrated by composite Simpson on a uniform grid (`model.moments`, with `scipy.integrate.quad` as a second
-# quadrature); (2) the distribution of eq 198 for every chain length up to $N$ on the same Simpson nodes, summed over $n$ and closed by the geometric
-# tail (`model.distribution`); (3) eq 198 and the moments as one initial value problem for `scipy.integrate.solve_ivp` (DOP853, rtol $10^{-12}$).
+# explicit function of $\tau$ and the "initial value problem" is a quadrature. All three routes to the dead-polymer state share the groups and state equations. The first two share the Simpson nodes and weights, the distribution
+# and IVP routes share the geometric tail, and the Simpson and IVP moment calculations share the moment rates. The routes are (1) the moment equations integrated by composite
+# Simpson on a uniform grid (`model.moments`, with `scipy.integrate.quad` as a second quadrature); (2) eq 198 for $2 \le n \le N$ on the same Simpson nodes, summed over $n$ and
+# closed by the geometric tail (`model.distribution`); (3) the truncated distribution, tail and moments as one IVP for `scipy.integrate.solve_ivp` (DOP853, rtol $10^{-12}$).
 # The instantaneous polydispersity at constant conditions is eqs 208 and 209 (`closed_form.pdi_inst`), with the page's closed form G7 and the
 # exact-rational long-chain limit. Crossings are roots (`pymrm.checks.find_roots` through page J5.3's `single_root`, which raises unless it finds
 # exactly one), orders come from `pymrm.checks.observed_orders`, and every defect of the break table enters through an argument of these functions.
@@ -424,7 +424,7 @@ def v1_study(half=0.5, drop_f1=False):
 
 
 def orders_study(rule="simpson"):
-    """Observed orders of the six averages of TC and B0 on the 64, 128, 256, 512 ladder, against the window [3.9, 4.1]."""
+    """Observed orders of the three moments, two chain-length averages and polydispersity of TC and B0 on the 64, 128, 256, 512 ladder, against the window [3.9, 4.1]."""
     orders = []
     for par in (TC, B0):
         for q in QS:
@@ -491,8 +491,8 @@ print(f"worst relative deviation from a check value (here {max(abs(v) for v in C
 #
 # ### R1. What Ray prints and does not, and the equations re-derived
 #
-# Eqs 192-194 follow from eqs 181 and 182 under the QSSA, and eqs 204, 205 and 207 follow from eq 203 with eq 193, by sympy; the page's closed
-# form G7 of eqs 208 and 209 and their long-chain limit are checked the same way. The misprints of eq 185, eq 200 and the long-chain equalities are tested by a number.
+# Sympy verifies eqs 192-194 from eqs 181 and 182 under the QSSA, and eqs 204 (with the missing plus sign restored), 205 and 207 from eq 203 with eq 193.
+# The page's closed form G7 of eqs 208 and 209 and its long-chain limit are checked the same way. The misprints of eq 185, eq 200 and the long-chain equalities are tested by a number.
 
 # %%
 T_SYMPY = time.time()
@@ -501,8 +501,8 @@ S_INST = inst_study()
 print(f"sympy: {S1['_total'] - S1['r1_sympy_nonzero']} of {S1['_total']} residuals simplify to exactly 0 ({S1['r1_sympy_nonzero']} do not); "
       f"time (here {S1['_seconds']:.1f} s)")
 mun_dead0, mun_grow = cf.dead_mun(ALPHA_INST, 0.0), 1.0 / (1.0 - ALPHA_INST)
-say("- **M1 (eq 185 without the 1/2).** With the factor as printed the monomer units in dead polymer exceed the monomer converted by "
-    "<<a:.3f>> at TC and <<b:.3f>> at B1, against <<c:.2e>> and <<d:.2e>> with the 1/2 (V7).",
+say("- **M1 (eq 185 without the 1/2).** With eq 185 as printed the fractional excess of monomer units in dead polymer over converted monomer, "
+    "$\\Lambda_1/X - 1$, is <<a:.3f>> at TC and <<b:.3f>> at B1, against <<c:.2e>> and <<d:.2e>> with the 1/2 (V7).",
     a=batch_study(half=1.0)["v7_balance_tc"], b=batch_study(half=1.0)["v7_balance_b1"], c=CHECK["tc_lam1_over_X_minus_1"],
     d=batch_study()["v7_balance_b1"])
 say("- **M2 (eq 200 printed as lambda1/lambda0).** The growing polymer would have $\\mu_w/\\mu_n$ = <<a:.0f>> at every chain length; eq 201 gives <<b:.3f>> at "
@@ -514,9 +514,9 @@ say("- **M6 (eq 213 and the sentence after it as equalities; eq 216 exact with a
 # %% [markdown]
 # ### R2. Ray's two routes agree, and why
 #
-# Under the QSSA the radical distribution (eq 194) is exact, so the dead-moment hierarchy is closed at every order: eqs 204-207 are exact
-# consequences of eq 198, not an approximation, for the stated hypotheses (QSSA, no transfer to polymer). No closure is involved. The two routes are
-# summed in opposite orders: over time first (moments) or over chain length first (eq 198 to $N$ plus the closed-form geometric tail).
+# Under the QSSA the radical distribution (eq 194) is exact, so the dead-moment hierarchy is closed at every order. With the plus sign
+# restored in eq 204, eqs 204-207 follow exactly from eq 198 under the stated hypotheses (QSSA, no transfer to polymer). No closure is involved. The moment route sums over
+# chain length before integrating in time. The eq 198 route integrates each chain length up to $N$ before summing, then adds the closed-form geometric tail.
 
 # %%
 T_R2 = time.time()
@@ -573,15 +573,15 @@ say("- Over the <<n:d>> grid points ($1-\\alpha$ from 1e-7 to 0.999, 1001 values
     n=n_grid, c=S_BAND["r3_count_ge2"], u=UPPER_PRINTED, g=S_BAND["r3_max_gap_to_2"], e=EPS_GRID[np.unravel_index(S_BAND["_F"].argmax(), S_BAND["_F"].shape)[0]],
     b=BETA_GRID[np.unravel_index(S_BAND["_F"].argmax(), S_BAND["_F"].shape)[1]])
 say("- The low edge at Ray's printed precision is reached at $\\alpha_c$ = <<a:.6f>> (growing $\\mu_n$ = <<m:.1f>>): **<<c:d>> of <<n:d>>** grid points with "
-    "$\\alpha \\ge \\alpha_c$ fall below <<lo:.2f>>. Above $\\alpha_s = 2 - \\sqrt{2}$ = <<s:.6f>> the minimum over $\\beta$ is at $\\beta$ = 1 (**<<i:d>>** interior minima among the "
-    "<<k:d>> grid values of $\\alpha$ above it) and below it at $\\beta$ = 0.",
+    "$\\alpha \\ge \\alpha_c$ fall below <<lo:.2f>>. The two pure-case curves cross at $\\alpha_s = 2 - \\sqrt{2}$ = <<s:.6f>>. Among the "
+    "<<k:d>> sampled $\\alpha$ values above it, **<<i:d>>** have a grid minimum away from $\\beta$ = 1.",
     a=ROOTS["r3_alpha_c"], m=1.0 / (1.0 - ROOTS["r3_alpha_c"]), c=S_BAND["r3_lower_count"], n=S_BAND["_low"].size, lo=LOWER,
     s=ROOTS["r3_alpha_s"], i=S_BAND["_interior"], k=int(np.sum(S_BAND["_alpha"] > 2 - math.sqrt(2))))
 say("- **Verdict: <<v:s>>** (smallest margin to a threshold <<m:.1e>>).", v=S_BAND["verdict_band"],
     m=min(S_BAND["r3_max_gap_to_2"], float(np.min(S_BAND["_low"]) - LOWER)))
-say("- Long chains at $\\beta$ = 0.5: the exact-rational limit is <<l:.6f>> (difference from $2 - \\beta^2/2$: <<c:.1e>>, bound 1e-9), with slope <<s:.6f>> in $1-\\alpha$ "
+say("- Long chains at $\\beta$ = 0.5: exact-rational extrapolation gives <<l:.6f>> at $1-\\alpha$ = 0 (difference from $2 - \\beta^2/2$: <<c:.1e>>, bound 1e-9), with slope <<s:.6f>> in $1-\\alpha$ "
     "(sympy series: $-(3 - 3\\beta/2 - \\beta^2)$); the linear blend of the two printed edges gives <<b:.3f>>, so the gap is <<g:.3f>> = <<h:.1f>> half units in $\\beta$, the share of growing chains stopped by combination (the CHOSEN abscissa). "
-    "Counted as a share of termination events (a combination counted once, $e = \\beta/(2-\\beta)$ = 1/3) the same limit lies <<ge:.3f>> from its blend, inside half a unit: the verdict holds in the chosen abscissa only. "
+    "Counted as a share of termination events (a combination counted once, $e = \\beta/(2-\\beta)$ = 1/3) the same limit lies <<ge:.3f>> from its blend, inside half a unit. Of the two tested blends, only the one linear in $\\beta$ gives a gap of at least half a unit. "
     "**Verdict: <<v:s>>**.", l=S_LCH["r3_lch_limit"], c=S_LCH["r3_lch_closed_gap"], s=S_LCH["r3_lch_slope"], b=blend(0.5),
     g=S_LCH["r3_quad_gap"], h=S_LCH["r3_quad_gap"] / half_unit(PR.loc["N1_lower", "printed"]), ge=S_LCH["r3_quad_gap_events"], v=S_LCH["verdict_quadratic"])
 say("- At $\\alpha$ = <<a:.3f>>: $\\mu_w/\\mu_n$ = <<p0:.6f>> at $\\beta$ = 0, <<p5:.6f>> at 0.5 and <<p1:.4f>> at 1 (growing polymer: <<g:.3f>>).",
@@ -606,10 +606,10 @@ plt.show()
 # %% [markdown]
 # ### R4. Drift in Ray's own batch
 #
-# The batch of eqs 195-197 depletes monomer and initiator, so $\alpha$ and $\beta$ drift. For the accumulated dead polymer Ray prints no polydispersity (his
+# The batch of eqs 195-197 depletes monomer and initiator. $\alpha$ drifts in the chosen batches, and $\beta$ drifts in TC. For the accumulated dead polymer Ray prints no polydispersity (his
 # Figs. 14-17 show distributions only). **Rules fixed before the run:** DRIFT LIFTS iff the accumulated polydispersity of B0 at $\tau_{end}$ is at least the upper edge
-# at Ray's printed precision (2.05) while the frozen value (constant conditions at the initial state, eqs 208 and 209) is below 2; B1 INSIDE iff the maximum over
-# $0 < \tau \le \tau_{end}$ of the accumulated polydispersity of B1 is at most 2.05.
+# at Ray's printed precision (2.05) while the frozen value (constant conditions at the initial state, eqs 208 and 209) is below 2; B1 INSIDE iff the largest accumulated polydispersity
+# found by the B1 scan on $[0.05, \tau_{end}]$ and its local refinement is at most 2.05.
 
 # %%
 T_R4 = time.time()
@@ -617,18 +617,18 @@ S_B = batch_study()
 S_T = tau_study()
 S_G9 = g9_study()
 say("- **B0** (no combination): accumulated $\\mu_w/\\mu_n$ = <<a:.6f>> at $\\tau$ = <<t:.0f>>, against <<f:.6f>> at frozen conditions: **<<v:s>>**, margin <<m:.4f>> "
-    "(smallest of the distances to 2.05 and to 2). It crosses 2.05 at $\\tau^*$ = <<ts:.6f>> (monomer conversion <<xs:.6f>>), a root found by `single_root` on "
-    "[0.05, 2] (one root), and a second route (`brentq` on adaptive `quad`) agrees to <<g:.1e>>.",
+    "(smallest of the distances to 2.05 and to 2). It crosses 2.05 at $\\tau^*$ = <<ts:.6f>> (monomer conversion <<xs:.6f>>), the single root detected by the Simpson-route scan on "
+    "[0.05, 2]. The root from `brentq` on adaptive `quad` agrees to <<g:.1e>>.",
     a=S_B["r4_b0_pdi"], t=TAU_END, f=S_B["r4_b0_frozen"], v=S_B["verdict_drift"], m=S_B["_margin_drift"], ts=S_T["r4_tau_star"],
     xs=S_T["r4_X_star"], g=S_T["r4_tau_gap"])
-say("- **B1** (combination only): accumulated $\\mu_w/\\mu_n$ = <<a:.6f>> at $\\tau$ = <<t:.0f>>; the maximum over $0 < \\tau \\le \\tau_{end}$ is at $\\tau$ = <<ta:.2f>> "
-    "(the scan maximum is at the end of the window, so the maximum is at or beyond the end) and equals <<mx:.6f>>: **<<v:s>>**, margin <<m:.4f>>.",
+say("- **B1** (combination only): accumulated $\\mu_w/\\mu_n$ = <<a:.6f>> at $\\tau$ = <<t:.0f>>. The largest value found by the scan on $[0.05, \\tau_{end}]$ and local refinement is <<mx:.6f>>, "
+    "with the scan maximum at $\\tau$ = <<ta:.2f>>. **<<v:s>>**, margin <<m:.4f>>.",
     a=S_B["r4_b1_pdi"], t=TAU_END, ta=S_B["_b1_argmax_tau"], mx=S_B["r4_b1_max"], v=S_B["verdict_b1"], m=S_B["_margin_b1"])
 say("- **TC** (every term active): accumulated <<a:.6f>>, frozen <<f:.6f>>.", a=S_B["r4_tc_pdi"], f=S_B["r4_tc_frozen"])
 say("- **Long-chain closed form (G9)** for $q = 0$, $C_m = C_s = 0$: $2\\kappa^2(1-e^{-\\tau})\\int_0^\\tau m^2 d\\tau'/X^2$ = <<g:.6f>> at B0 (equal to "
     "$2\\langle\\nu\\rangle\\langle 1/\\nu\\rangle$ over the converted monomer, hence at least 2 by the Cauchy-Schwarz inequality, with equality only for constant $\\nu$). "
-    "The exact value approaches it at order 1 in $1/\\nu_0$: observed orders <<o1:.4f>> and <<o2:.4f>> (printed; the claim is the Richardson gap) on $\\nu_0$ = 1e3, 1e4, 1e5, 1e6; the order-1 Richardson "
-    "extrapolation is <<r:.1e>> from G9. **Hypotheses of the inequality:** $q = 0$, no transfer to monomer or solvent, and the long-chain limit; at finite $\\nu_0$ it is not a theorem.",
+    "The observed orders of approach in $1/\\nu_0$ are <<o1:.4f>> and <<o2:.4f>> (printed; the claim is the Richardson gap) on $\\nu_0$ = 1e3, 1e4, 1e5, 1e6. The order-1 Richardson "
+    "extrapolation is <<r:.1e>> from G9 (the claimed gap). **Hypotheses of the inequality:** $q = 0$, no transfer to monomer or solvent, and the long-chain limit; at finite $\\nu_0$ it is not a theorem.",
     g=S_G9["r4_g9"], o1=S_G9["_orders"][0], o2=S_G9["_orders"][1], r=S_G9["r4_g9_richardson_gap"])
 print(f"R4 (here {time.time() - T_R4:.1f} s)")
 
@@ -653,11 +653,11 @@ plt.show()
 #
 # Each check could fail; the number is printed and every one is a claim with a break row.
 #
-# - **V1** the frozen batch against eqs 208-211 ($\mu_n$, $\mu_w/\mu_n$ and $M_n$ at $n$ = 2, 500, 2000);
+# - **V1** frozen TC and B0 against eqs 208-210 ($\mu_n$, $\mu_w/\mu_n$ and $M_n$ at $n$ = 2, 500, 2000);
 # - **V2** the sympy re-derivations of R1;
-# - **V3** the orders of the Simpson ladder on 64, 128, 256, 512 intervals for the six averages of TC and B0, against the window [3.9, 4.1] fixed before the
+# - **V3** the orders of the Simpson ladder on 64, 128, 256, 512 intervals for the three moments, two chain-length averages and polydispersity of TC and B0, against the window [3.9, 4.1] fixed before the
 #   run and applied to each order (a miss is recorded, never re-windowed), and a round-off companion (forward minus reversed summation at the finest level);
-# - **V4** the check values, reproduced from the production Simpson values;
+# - **V4** reproduction of the check values, using the production Simpson rule for the time-integrated quantities;
 # - **V5** the closed-form tail of the truncated distribution;
 # - **V6** the `solve_ivp` route;
 # - **V7** the monomer balance $\Lambda_1/X - 1$ with $\Lambda_1$ the monomer units in dead polymer per initial monomer and $X$ eq 197's conversion.
@@ -669,15 +669,15 @@ S_V3 = orders_study()
 S_V3R = roundoff_study()
 S_V5 = v5_study()
 S_V6 = v6_study()
-print(f"V1: largest relative gap to eqs 208-211 (here {S_V1['v1_frozen_gap']:.1e}; bound 1e-12)")
+print(f"V1: largest relative gap to eqs 208-210 (here {S_V1['v1_frozen_gap']:.1e}; bound 1e-12)")
 o = S_V3["_orders"]
 print(f"V3: {S_V3['v3_orders_inside']} of {o.size} observed orders inside [3.9, 4.1]; range {o.min():.4f} to {o.max():.4f}; smallest distance to a window edge {S_V3['_margin']:.3f}")
 print(f"V3 round-off companion: finest difference over the summation-order difference, smallest ratio (here {S_V3R['v3_roundoff_ratio']:.1e}; at least 100)")
 print(f"V4: largest deviation from a check value in units of its rtol (here {max(abs(CHECK_DEV[k]) / float(r) for k, r in zip(load_data('check_values.csv', page=PAGE).name, load_data('check_values.csv', page=PAGE).rtol)):.2e}; at most 1)")
 print(f"V5: tail closed form against the truncated gap at N = 2000, 5000, 10000, B0 (here {S_V5['v5_tail_gap']:.1e}; bound 1e-15)")
 print(f"V6: solve_ivp route against the Simpson moments (here {S_V6['v6_ivp_gap']:.1e}; bound 1e-9)")
-say("V7: $\\Lambda_1/X - 1$ = <<a:.2e>> (TC), <<b:.2e>> (B0), <<c:.2e>> (B1); bound 0.01 = 10/$\\nu_0$ (CHOSEN): the $O(1/\\nu)$ inconsistency of eq 196, which drops "
-    "monomer consumed by initiation and transfer.", a=S_B["v7_balance_tc"], b=S_B["v7_balance_b0"], c=S_B["v7_balance_b1"])
+say("V7: $\\Lambda_1/X - 1$ = <<a:.2e>> (TC), <<b:.2e>> (B0), <<c:.2e>> (B1). The chosen bound is 0.01 = 10/$\\nu_0$. The residual compares the dead polymer counted from $n=2$ "
+    "with the conversion from eq 196, which drops monomer consumed by initiation and transfer.", a=S_B["v7_balance_tc"], b=S_B["v7_balance_b0"], c=S_B["v7_balance_b1"])
 print(f"validation (here {time.time() - T_VAL:.1f} s)")
 
 # %%
@@ -697,7 +697,7 @@ print(f"G4 identity, largest residual over the nodes (here {G4:.1e}); dead minus
 # %% [markdown]
 # ## Claims and the break table
 #
-# Every number above that is stated in a README or in metadata is a claim; each has a break-table row that makes its own check fail. A row injects one defect
+# The reported results marked in the README and metadata are checked against claims. Each nonstructural claim fails under at least one break-table row. A row injects one defect
 # through a call argument (the same function the claim uses) and reruns the studies that use it. Rows that act on one route only are named so; the other routes
 # are unchanged. A claim no row can move is named structural.
 
@@ -836,7 +836,7 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 #
 # `model.py` holds Ray's moment equations for any set of the groups $\nu_0, \kappa, C_m, C_s, q$ (`moments`, `distribution`, `ivp_route`); `closed_form.py` holds the
 # constant-condition averages, the exact long-chain limit and the geometric tail. To adapt: pass other groups, or compute them from a rate-constant set
-# (page J5.3 prints PMMA constants, and Ray's styrene constants are in Hamielec et al. (1967), not consulted here). The QSSA and the LCH are inherited; use page J5.3's
+# (page J5.3 prints PMMA constants, and Ray attributes the mechanism to Hamielec, Hodgins and Tebbens (1967), not consulted here; whether that paper prints the constants behind Figs. 14 to 17 is not checked). The QSSA and the LCH are inherited; use page J5.3's
 # non-QSSA system where they fail (high conversion, gel effect). Related pages: `J5.3` (bulk kinetics and the gel effect, imported for `single_root`),
 # `J5.6` (emulsion), `J5.2` (planned: the most probable distribution) and `J5.7` (planned: the full distribution by a population balance).
 #
@@ -845,7 +845,7 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # Ray, W. H. (1972). *On the mathematical modeling of polymerization reactors.* Journal of Macromolecular Science, Part C: Reviews in Macromolecular Chemistry
 # **8**(1), 1-56, doi 10.1080/15321797208068168. Section V.C read from the page images; Fig. 14-17 legends not used.
 #
-# Not consulted: Hamielec, A. E., Hodgins, J. W. and Tebbens, K. (1967), AIChE J. 13, 1087 (the mechanism and the styrene constants); Flory (1936), J. Am. Chem. Soc. 58,
+# Not consulted: Hamielec, A. E., Hodgins, J. W. and Tebbens, K. (1967), AIChE J. 13, 1087 (the mechanism, as attributed by Ray; whether it prints the constants behind Figs. 14 to 17 is not checked); Flory (1936), J. Am. Chem. Soc. 58,
 # 1877 (the most probable distribution); Ray (1969), Can. J. Chem. Eng. 47, 503 (the QSSA).
 
 # %%
