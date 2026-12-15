@@ -53,7 +53,6 @@
       "value": 0.0,
       "max": 1e-14,
       "basis": "identity",
-      "structural": true,
       "note": "algebraic identity: (1 - phi) F3/2 expands to the three coefficients of eq. 7"
     },
     "r2_cells": {
@@ -89,7 +88,6 @@
       "value": 1.457167719820518e-16,
       "max": 1e-14,
       "basis": "identity",
-      "structural": true,
       "note": "F_sim reproduces the printed top row by construction"
     },
     "r2_Fsim_T": {
@@ -238,7 +236,7 @@
     },
     "r3_ratio1000_min_eq17": {
       "kind": "value",
-      "value": 1.5345673049570745,
+      "value": 1.534567304957074,
       "rtol": 0.01
     },
     "r3_ratio1000_max_eq17": {
@@ -249,12 +247,12 @@
     "r3_factor_holds": {
       "kind": "exact",
       "value": 1,
-      "margin": 0.034567304957074496,
+      "margin": 0.03456730495707405,
       "min_margin": 0.01
     },
     "r3_ratio_T": {
       "kind": "value",
-      "value": 1.1328001674035737,
+      "value": 1.132800167403574,
       "rtol": 0.01
     },
     "r3_ratio_phi01_Re105": {
@@ -272,6 +270,36 @@
       "value": 2.9954999830801214,
       "rtol": 0.01
     },
+    "r3_z_edge_lo": {
+      "kind": "value",
+      "value": 2.976483805239012,
+      "rtol": 0.01
+    },
+    "r3_z_edge_hi": {
+      "kind": "value",
+      "value": 3.0145423940738967,
+      "rtol": 0.01
+    },
+    "r3_sd_at_z3": {
+      "kind": "value",
+      "value": 0.02494417403210493,
+      "rtol": 0.01
+    },
+    "r3_z_agree_max": {
+      "kind": "value",
+      "value": 2.5102338303083327,
+      "rtol": 0.01
+    },
+    "r3_sigma_beetstra": {
+      "kind": "value",
+      "value": 0.025,
+      "rtol": 0.01
+    },
+    "r4_rz_step": {
+      "kind": "value",
+      "value": 0.005,
+      "rtol": 0.01
+    },
     "r3_ten_over_tang_min": {
       "kind": "value",
       "value": 0.778373818798756,
@@ -286,6 +314,12 @@
       "kind": "exact",
       "value": 8,
       "margin": 0.24612749092020136,
+      "min_margin": 0.05
+    },
+    "r3_ten_below_count_tang_sd": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 1.4495855733792968,
       "min_margin": 0.05
     },
     "r3_ten_total": {
@@ -500,6 +534,24 @@
       "structural": true,
       "note": "Tang cells"
     },
+    "r4_rz_same_min_rounded": {
+      "kind": "exact",
+      "value": 18,
+      "margin": 15.0,
+      "min_margin": 1.0
+    },
+    "r4_rz_same_max_rounded": {
+      "kind": "exact",
+      "value": 25,
+      "margin": 8.0,
+      "min_margin": 1.0
+    },
+    "r4_rz_threshold": {
+      "kind": "exact",
+      "value": 33,
+      "structural": true,
+      "note": "the Richardson-Zaki rule's threshold, fixed before the run"
+    },
     "r4_rz_undecided_holds": {
       "kind": "exact",
       "value": 1,
@@ -588,6 +640,9 @@
     "r1_fig2_const_miss": [
       "Hill's F3 used without the conversion"
     ],
+    "r1_hkl_conversion_gap": [
+      "Hill's F3 used without the conversion"
+    ],
     "r2_max_abs": [
       "8 % and 3 % counted on the middle row"
     ],
@@ -604,6 +659,9 @@
       "deviation sign reversed (F_sim = F (1 + d))"
     ],
     "r2_Fsim_phi06_Re1049": [
+      "deviation sign reversed (F_sim = F (1 + d))"
+    ],
+    "r2_top_reproduced": [
       "deviation sign reversed (F_sim = F (1 + d))"
     ],
     "r2_middle_outside": [
@@ -655,6 +713,19 @@
       "Beetstra's SD read as 25 %"
     ],
     "r3_z_phi03_Re105_eq17": [
+      "Beetstra's SD read as 25 %"
+    ],
+    "r3_z_edge_lo": [
+      "Beetstra's SD read as 25 %",
+      "Tang's F read as the total force (times 1 - phi)",
+      "no rescaling of Tang's value to Beetstra's Re"
+    ],
+    "r3_z_edge_hi": [
+      "Beetstra's SD read as 25 %",
+      "Tang's F read as the total force (times 1 - phi)",
+      "no rescaling of Tang's value to Beetstra's Re"
+    ],
+    "r3_sigma_beetstra": [
       "Beetstra's SD read as 25 %"
     ],
     "r3_ten_below_count": [
@@ -710,8 +781,8 @@
     ],
     "r4_gap_minabslog_ge500": [
       "Tang's F read as the total force (times 1 - phi)",
-      "eq. 17 root read on the interstitial Re (that route only)",
-      "eq. 21 used in the eq. 17 root (that route only)"
+      "Tang's F divided by (1 - phi)",
+      "eq. 17 root read on the interstitial Re (that route only)"
     ],
     "r4_gap_frac_le100": [
       "Tang's F read as the total force (times 1 - phi)",
@@ -721,7 +792,32 @@
       "Tang's F read as the total force (times 1 - phi)",
       "eq. 17 root read on the interstitial Re (that route only)"
     ],
+    "r3_sd_at_z3": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "no rescaling of Tang's value to Beetstra's Re"
+    ],
+    "r3_z_agree_max": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "no rescaling of Tang's value to Beetstra's Re"
+    ],
+    "r3_ten_below_count_tang_sd": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r4_rz_same_min_rounded": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "Richardson-Zaki index read as n + 1",
+      "Richardson-Zaki constants moved by 0.05 instead of 0.005"
+    ],
+    "r4_rz_same_max_rounded": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "Richardson-Zaki index read as n + 1",
+      "Richardson-Zaki constants moved by 0.05 instead of 0.005"
+    ],
     "r3_factor_holds": [
+      "Tang's F divided by (1 - phi)"
+    ],
+    "r4_apart_holds": [
       "Tang's F divided by (1 - phi)"
     ],
     "r3_ten_over_tang_min": [
@@ -738,9 +834,6 @@
     ],
     "r4_rebed_T": [
       "eq. 17 root read on the interstitial Re (that route only)"
-    ],
-    "r4_apart_holds": [
-      "eq. 21 used in the eq. 17 root (that route only)"
     ],
     "r4_stokes_gap": [
       "closed viscous limit drops 1 - phi (closed form only)"
@@ -801,6 +894,9 @@
     ],
     "r4_rz_phi06_Re1000_White": [
       "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_step": [
+      "Richardson-Zaki constants moved by 0.05 instead of 0.005"
     ],
     "r4_n0_phi0.1": [
       "Stokes coefficient 15 instead of 10 (closed forms)"

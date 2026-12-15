@@ -11,7 +11,7 @@ import numpy as np
 
 __all__ = ["f_stokes", "alpha16", "f17", "f17_phi0_printed", "alpha_inf", "alpha7", "df8", "f_ergun", "f_sn", "f_white",
            "f_wenyu", "f21_tang", "f43_tenneti", "n_rz", "re_stokes_closed", "re_inertial_closed", "n0_stokes",
-           "n_inf", "wy_index", "hkl_from_hill"]
+           "n_inf", "wy_index", "hkl_from_hill", "RZ_CONSTS"]
 
 
 def f_stokes(phi, c=10.0):
@@ -119,7 +119,12 @@ def f43_tenneti(phi, Re, convert=True):
     return (1 - phi) * ft if convert else ft
 
 
-def n_rz(Re_t, reading="n", n_viscous=4.65):
+# The printed constants of Richardson and Zaki's eqs. 33 to 36 (reprint p. S94): index 4.65 below Re_t = 0.2 (eq. 33),
+# 4.35 Re_t^-0.03 up to 1 (eq. 34), 4.45 Re_t^-0.1 up to 500 (eq. 35), 2.39 above (eq. 36).
+RZ_CONSTS = dict(n_viscous=4.65, c_mid=4.35, e_mid=-0.03, c_high=4.45, e_high=-0.1, n_turb=2.39)
+
+
+def n_rz(Re_t, reading="n", consts=RZ_CONSTS):
     """Richardson and Zaki index at d/D -> 0, eqs. 33 to 36 (reprint p. S94); ``reading="n+1"`` adds one unit of index.
 
     Parameters
@@ -128,17 +133,17 @@ def n_rz(Re_t, reading="n", n_viscous=4.65):
         Reynolds number of the single particle at its terminal velocity.
     reading : str
         ``"n"`` (the index of V_c/V_i = eps^n) or ``"n+1"`` (A1.8's alternative reading of a velocity ratio).
-    n_viscous : float
-        The 4.65 of eq. 33.
+    consts : dict
+        The six printed constants (``RZ_CONSTS``): 4.65 of eq. 33, 4.35 and -0.03 of eq. 34, 4.45 and -0.1 of eq. 35, 2.39 of eq. 36.
     """
     if Re_t < 0.2:
-        n = n_viscous
+        n = consts["n_viscous"]
     elif Re_t < 1:
-        n = 4.35 * Re_t ** -0.03
+        n = consts["c_mid"] * Re_t ** consts["e_mid"]
     elif Re_t < 500:
-        n = 4.45 * Re_t ** -0.1
+        n = consts["c_high"] * Re_t ** consts["e_high"]
     else:
-        n = 2.39
+        n = consts["n_turb"]
     return n + (1.0 if reading == "n+1" else 0.0)
 
 

@@ -30,12 +30,15 @@ data agree within three combined standard deviations (the page's choice) at 4 <!
 <!-- claim: r3_pairs200_total --> cells near Re = 200 and 8 <!-- claim: r3_pairs1000_disagree --> of 8
 <!-- claim: r3_pairs1000_total --> near Re = 1000, by a factor of 1.5 <!-- claim: r3_ratio1000_min_eq21 --> to
 2.1 <!-- claim: r3_ratio1000_max_eq21 --> at Re = 1049.4. Tenneti's law is below Tang's data beyond three standard deviations at
-8 <!-- claim: r3_ten_below_count --> of 9 <!-- claim: r3_ten_total --> cells at Re = 100 with phi up to 0.5. Through the
-expansion balance F Re = (1 - phi) Ar/18 (derived by the page; Beetstra's two beta-n rules are its limits), the gap becomes a
+8 <!-- claim: r3_ten_below_count --> of 9 <!-- claim: r3_ten_total --> cells at Re = 100 with phi up to 0.5 (sigma as for the pairs,
+0.025 <!-- claim: r3_sigma_beetstra --> standing for the "average deviation of 2.5%" Tenneti prints for its law, p. 1089 (an average deviation, not an SD); Tang's DeltaF alone gives
+9 <!-- claim: r3_ten_below_count_tang_sd --> of 9 <!-- claim: r3_ten_total -->). Through the
+expansion balance F Re = (1 - phi) Ar/18 (derived by the page; Beetstra's two beta-n rules are its limits), the gap between eq. 17 and Tang's data becomes a
 factor of up to 1.55 <!-- claim: r4_gap_phi06_Re1000 --> in the gas velocity that holds the same bed at phi = 0.6, against at
 most 8.7 % <!-- claim: r4_gap_frac_le100 --> at Re up to 100. Richardson-Zaki cannot arbitrate: its position relative to
 the two DNS velocities is the same under three single-sphere laws at 21 <!-- claim: r4_rz_same_all --> of
-66 <!-- claim: r4_rz_total --> cells.**
+66 <!-- claim: r4_rz_total --> cells (18 <!-- claim: r4_rz_same_min_rounded --> to 25 <!-- claim: r4_rz_same_max_rounded --> when one constant
+of eqs. 33 to 36 moves by 0.005 <!-- claim: r4_rz_step -->; the rule needs fewer than 33 <!-- claim: r4_rz_threshold -->).**
 
 Every verdict has a rule fixed before the run and a printed margin; a miss would be reported as a miss.
 
@@ -55,8 +58,10 @@ Every verdict has a rule fixed before the run and a printed margin; a miss would
   and Beetstra's data is disputed in print (Tang p. 696 and Beetstra p. 495, both quoted on the page); the page names none.
   (3) Both standard deviations are over configurations, not standard errors, and Beetstra's "2.5%" is applied to every cell;
   using them is conservative. (4) One of the 20 pairs turns on the rescaling law: z = 3.22 <!-- claim: r3_z_phi03_Re105_eq21 -->
-  under eq. 21 and 3.00 <!-- claim: r3_z_phi03_Re105_eq17 --> under eq. 17, so it is undecided; the TOGETHER verdict
-  (the gap below the threshold fixed before the run, at Re up to 100) does not survive reading the eq. 17 root on the interstitial Reynolds number. (5) The
+  under eq. 21 and 2.995 <!-- claim: r3_z_phi03_Re105_eq17 --> under eq. 17, so it is undecided; rounding of the printed entries moves it between
+  2.977 <!-- claim: r3_z_edge_lo --> and 3.015 <!-- claim: r3_z_edge_hi -->: the disagree/undecided split is within rounding (z = 3 at a Beetstra SD of
+  0.0249 <!-- claim: r3_sd_at_z3 -->, against the 0.025 <!-- claim: r3_sigma_beetstra --> used). The 4 <!-- claim: r3_pairs100_agree --> AGREE cells are robust: their largest z
+  over the rounding corners is 2.51 <!-- claim: r3_z_agree_max -->. (5) The
   expansion balance assumes a homogeneous bed of particles at rest on average; Richardson-Zaki's position is a comparison, not an
   explanation, and its index at phi = 0.1 is not decided. (6) Viscous-limit Richardson-Zaki index of eq. 6: 9.42 <!-- claim: r4_n0_phi0.1 -->
   at phi = 0.1, 5.83 <!-- claim: r4_n0_phi0.4 --> at 0.4, 4.97 <!-- claim: r4_n0_phi0.6 --> at 0.6; Tenneti's law is outside its stated

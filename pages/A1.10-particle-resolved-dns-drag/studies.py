@@ -6,6 +6,7 @@ bracket ``[1e-8, 2000]`` of the particle Reynolds number and raise unless the sc
 """
 from __future__ import annotations
 
+import itertools
 import math
 
 import numpy as np
@@ -16,6 +17,7 @@ import closed_form as cf
 BRACKET = (1.0e-8, 2000.0)        # CHOSEN: bracket of every bed-balance root (Re of the bed)
 SIG_B = 0.025                     # Beetstra p. 494: the data error "on average 2.5%" (an SD over configurations)
 K_SIGMA = 3.0                     # CHOSEN
+RZ_K = 33                         # CHOSEN: Richardson-Zaki is UNDECIDED when fewer than this many of the 66 cells have one position
 PAIRS = {105.0: "100", 210.0: "200", 1049.4: "1000"}      # Table 2 Re -> Tang Table 3 Re (CHOSEN near-matching pairs)
 T_CELL = (105.0, 0.4)             # CHOSEN test condition: a Table 2 cell next to Tang's (0.4, 100)
 
@@ -23,7 +25,7 @@ DEFAULTS = dict(ergun_a=150.0, ergun_b=1.75, phi0_coef_exact=True, hkl_dF=True, 
                 count_rows="top", deviation_sign="sim_minus_F", middle_compare="eq6", wenyu_beta=3.7,
                 sigma_beetstra=SIG_B, tang_as_total=False, rescale="eq21", tenneti_conversion=True,
                 beetstra_re="superficial", stokes_closed_drop_voidage=False, alpha_inf_coef=0.413,
-                wy_beta_sign=-1.0, rz_index_reading="n", stokes_coef=10.0, alpha_term3=3.0, root_law="eq17")
+                wy_beta_sign=-1.0, rz_index_reading="n", stokes_coef=10.0, alpha_term3=3.0, rz_step=0.005)
 
 ROOTS_PER_SOLVE: list[int] = []   # every solve of the page records its root count here (V4)
 
@@ -56,9 +58,31 @@ def table2_cells(df):
     return cells
 
 
+T3_HALF: dict = {}    # {(Re, phi): (half unit of F_d, half unit of DeltaF)}, set by table3_cells from the printed strings
+
+
+def _half_unit(s):
+    """Half a unit of the last printed digit of the string ``s``."""
+    return 0.5 * 10.0 ** -len(s.split(".")[1]) if "." in s else 0.5
+
+
 def table3_cells(df):
-    """``{(Re, phi): (F_d, DeltaF)}`` as floats from the Table 3 strings."""
+    """``{(Re, phi): (F_d, DeltaF)}`` as floats from the Table 3 strings; the half units of the printed digits go to ``T3_HALF``."""
+    T3_HALF.clear()
+    for r in df.itertuples():
+        T3_HALF[(float(r.Re), float(r.phi))] = (_half_unit(r.F_d), _half_unit(r.DeltaF))
     return {(float(r.Re), float(r.phi)): (float(r.F_d), float(r.DeltaF)) for r in df.itertuples()}
+
+
+def _z_corners(F17, d, ft, sd, half, sigma_b, sign, law_ratio):
+    """Range of ``z = |ln r|/sigma`` over the half-unit corners of the printed entries: the Table 2 deviation ``d`` (half unit 0.0005),
+    Tang's ``F_d`` and ``DeltaF`` (half units in ``half``); ``law_ratio`` is the rescaling factor law(Re_B)/law(Re_T)."""
+    zs = []
+    for e1, e2, e3 in itertools.product((-1, 0, 1), repeat=3):
+        Fs = _f_sim(F17, d + e1 * 0.0005, sign)
+        f, s = ft + e2 * half[0], sd + e3 * half[1]
+        zs.append(abs(math.log(Fs / (f * law_ratio))) / math.hypot(sigma_b, s / f))
+    return min(zs), max(zs)
 
 
 def _f_sim(F17, d, sign):
@@ -98,7 +122,7 @@ def compute(t2, t3, **defect):
     gap0 = float(cf.f17_phi0_printed(105.0, exact=D["phi0_coef_exact"]) / cf.f17(0.0, 105.0) - 1)
     M["r1_B9_identity_gap"] = abs(gap0)
     pp = np.array([0.1, 0.3, 0.5, 0.6])
-    M["r1_hkl_conversion_gap"] = float(np.max(np.abs(cf.hkl_from_hill(pp) - cf.alpha7(pp))))
+    M["r1_hkl_conversion_gap"] = float(np.max(np.abs(cf.hkl_from_hill(pp, converted=D["hkl_conversion"]) - cf.alpha7(pp))))
     # ------------------------------------------------------------------ R2 recovered data
     keys = list(t2)
     Re_c = np.array([k[0] for k in keys]); phi_c = np.array([k[1] for k in keys])
@@ -111,7 +135,7 @@ def compute(t2, t3, **defect):
     dc = d1 if D["count_rows"] == "top" else d2
     M["r2_max_abs"] = float(np.max(np.abs(dc))); M["r2_mean_abs"] = float(np.mean(np.abs(dc)))
     M["r2_Fsim_T"] = FS[T_CELL]; M["r2_Fsim_phi06_Re1049"] = FS[(1049.4, 0.6)]
-    M["r2_top_reproduced"] = float(np.max(np.abs((Fsim - F17c) / Fsim - d1))) if D["deviation_sign"] == "sim_minus_F" else float("nan")
+    M["r2_top_reproduced"] = float(np.max(np.abs((Fsim - F17c) / Fsim - d1)))
     band = 0.0005 / (1 - d1)
     M["r2_band_max"] = float(band.max())
     # middle row
@@ -140,7 +164,7 @@ def compute(t2, t3, **defect):
     dev = np.array([abs(f - float(cf.f21_tang(p, Re))) / f for (Re, p), (f, s) in TF.items()])
     M["r3_eq21_mean_dev"] = float(dev.mean()); M["r3_eq21_max_dev"] = float(dev.max())
     L = {"eq21": cf.f21_tang, "eq17": cf.f17, None: lambda p, R: 1.0}
-    cnt = {}; ratios = {}; zmargin = np.inf
+    cnt = {}; ratios = {}; zcorner = {}; agree_cells = []; zmargin = np.inf
     for ReB, ReT_s in PAIRS.items():
         ReT = float(ReT_s); agr = dis = und = 0
         for (Re_k, p_k) in keys:
@@ -151,18 +175,22 @@ def compute(t2, t3, **defect):
                 continue
             ft, sd = TF[tk]
             sig = math.hypot(D["sigma_beetstra"], sd / ft)
-            out = []
+            out = []; zc = []
+            sc = scale(p_k); half = (T3_HALF[tk][0] * sc, T3_HALF[tk][1] * sc)
             for name in ("eq21", "eq17"):
                 law = L[D["rescale"]] if D["rescale"] is None else L[name]
-                r = FS[(ReB, p_k)] / (ft * float(law(p_k, ReB)) / float(law(p_k, ReT)))
+                lr = float(law(p_k, ReB)) / float(law(p_k, ReT))
+                r = FS[(ReB, p_k)] / (ft * lr)
                 out += [r, abs(math.log(r)) / sig]
+                zc.append(_z_corners(float(cf.f17(p_k, ReB)), t2[(ReB, p_k)][2], ft, sd, half, D["sigma_beetstra"], D["deviation_sign"], lr))
             ratios[(ReB, p_k)] = out                       # r21, z21, r17, z17
+            zcorner[(ReB, p_k)] = zc                       # [(lo, hi) under eq. 21, (lo, hi) under eq. 17]
             z21, z17 = out[1], out[3]
             zmargin = min(zmargin, abs(z21 - K_SIGMA), abs(z17 - K_SIGMA))
             if z21 > K_SIGMA and z17 > K_SIGMA:
                 dis += 1
             elif z21 <= K_SIGMA and z17 <= K_SIGMA:
-                agr += 1
+                agr += 1; agree_cells.append((ReB, p_k))
             else:
                 und += 1
         cnt[ReT_s] = (agr, dis, und)
@@ -180,6 +208,12 @@ def compute(t2, t3, **defect):
                                and min(M["r3_ratio1000_max_eq21"], M["r3_ratio1000_max_eq17"]) >= 2.0)
     M["r3_ratio_T"] = ratios[(105.0, 0.4)][0]; M["r3_ratio_phi01_Re105"] = ratios[(105.0, 0.1)][0]
     M["r3_z_phi03_Re105_eq21"] = ratios[(105.0, 0.3)][1]; M["r3_z_phi03_Re105_eq17"] = ratios[(105.0, 0.3)][3]
+    # the edge cell under the rounding of the printed entries, the Beetstra SD at which z17 = 3, and the AGREE cells' largest z
+    M["r3_z_edge_lo"], M["r3_z_edge_hi"] = zcorner[(105.0, 0.3)][1]
+    ft_e, sd_e = TF[(100.0, 0.3)]
+    sb2 = (abs(math.log(ratios[(105.0, 0.3)][2])) / K_SIGMA) ** 2 - (sd_e / ft_e) ** 2      # z17 = 3: hypot(sigma_B, DeltaF/F) = |ln r|/3
+    M["r3_sd_at_z3"] = math.sqrt(sb2) if sb2 > 0 else float("nan")
+    M["r3_z_agree_max"] = max(zcorner[c][j][1] for c in agree_cells for j in (0, 1))
     # Tenneti against Tang at Re = 100 (phi <= 0.5) and against Beetstra's recovered data at Re = 105
     conv = D["tenneti_conversion"]
     tt = [(p, TF[(100.0, p)]) for (Re, p) in TF if Re == 100.0 and p <= 0.5 + 1e-12]
@@ -189,6 +223,10 @@ def compute(t2, t3, **defect):
     M["r3_ten_below_count"] = int(np.sum((rat < 1) & (zt > K_SIGMA))); M["r3_ten_total"] = len(tt)
     M["r3_ten_z_margin"] = float(np.min(np.abs(zt - K_SIGMA)))
     M["r3_ten_below_holds"] = int(M["r3_ten_below_count"] >= 7)
+    zt_tang = np.array([abs(math.log(r)) / (s / f) for r, (p, (f, s)) in zip(rat, tt)])      # Tang's DeltaF alone, no Beetstra term
+    M["r3_ten_below_count_tang_sd"] = int(np.sum((rat < 1) & (zt_tang > K_SIGMA)))
+    M["r3_ten_z_margin_tang_sd"] = float(np.min(np.abs(zt_tang - K_SIGMA)))
+    M["r3_sigma_beetstra"] = D["sigma_beetstra"]
     tb = [float(cf.f43_tenneti(p, 105.0, conv)) / FS[(105.0, p)] for p in (0.1, 0.2, 0.3, 0.4, 0.5)]
     M["r3_ten_over_beetstra_max"] = max(tb)
     M["r3_ten_over_eq17_phi02_Re300"] = float(cf.f43_tenneti(0.2, 300.0, conv) / cf.f17(0.2, 300.0))
@@ -196,8 +234,6 @@ def compute(t2, t3, **defect):
     pT, ReT0 = 0.4, 105.0
     A18_T = FS[T_CELL] * ReT0 / (1 - pT)
     law17 = (lambda p, R: cf.f17(p, R / (1 - p))) if D["beetstra_re"] == "interstitial" else cf.f17
-    if D["root_law"] == "eq21":
-        law17 = cf.f21_tang
     M["r4_A18_T"] = A18_T
     M["r4_rebed_T"] = re_bed(law17, pT, A18_T, what="T")
     stokes_only = lambda p, R: cf.f_stokes(p)
@@ -222,19 +258,26 @@ def compute(t2, t3, **defect):
     singles = {"SN": lambda R: cf.f_sn(R), "eq17phi0": lambda R: cf.f17(0.0, R), "White": cf.f_white}
     gap = {}; pos = {nm: {"in": 0, "above": 0, "below": 0} for nm in singles}; margin = np.inf
     same = above_all = 0; rzv = {}
+    variants = [{**cf.RZ_CONSTS, k: cf.RZ_CONSTS[k] + sg * D["rz_step"]} for k in cf.RZ_CONSTS for sg in (-1, 1)]
+    same_var = [0] * len(variants)
     for (Re, p), (f, s) in TF.items():
         A18 = f * Re / (1 - p)
         rb = re_bed(law17, p, A18, what=f"tang {Re} {p}")
         gap[(Re, p)] = Re / rb
-        lo, hi = min(Re, rb), max(Re, rb); flags = []
+        lo, hi = min(Re, rb), max(Re, rb); flags = []; Rts = {}; fl_var = [[] for _ in variants]
         for nm, sfun in singles.items():
-            Rt = re_terminal(sfun, A18, what=f"{nm} {Re} {p}")
+            Rt = Rts[nm] = re_terminal(sfun, A18, what=f"{nm} {Re} {p}")
             rz = Rt * (1 - p) ** cf.n_rz(Rt, D["rz_index_reading"])
+            for iv, cv in enumerate(variants):
+                rzx = Rt * (1 - p) ** cf.n_rz(Rt, D["rz_index_reading"], cv)
+                fl_var[iv].append("in" if lo <= rzx <= hi else ("above" if rzx > hi else "below"))
             rzv[(Re, p, nm)] = rz
             w = "in" if lo <= rz <= hi else ("above" if rz > hi else "below")
             pos[nm][w] += 1; flags.append(w)
             margin = min(margin, abs(rz - lo) / lo, abs(rz - hi) / hi)
         above_all += all(w == "above" for w in flags); same += len(set(flags)) == 1
+        for iv in range(len(variants)):
+            same_var[iv] += len(set(fl_var[iv])) == 1
     raw["gap"] = gap; raw["rz"] = rzv
     M["r4_gap_phi06_Re1000"] = gap[(1000.0, 0.6)]; M["r4_gap_phi04_Re100"] = gap[(100.0, 0.4)]
     M["r4_gap_max"] = max(gap.values())
@@ -245,7 +288,9 @@ def compute(t2, t3, **defect):
         for w in ("in", "above", "below"):
             M[f"r4_rz_{nm}_{w}"] = pos[nm][w]
     M["r4_rz_above_all"] = above_all; M["r4_rz_same_all"] = same; M["r4_rz_total"] = len(TF)
-    M["r4_rz_margin"] = float(margin); M["r4_rz_undecided_holds"] = int(same < 33)
+    M["r4_rz_same_min_rounded"] = min(same_var + [same]); M["r4_rz_same_max_rounded"] = max(same_var + [same])
+    M["r4_rz_step"] = D["rz_step"]; M["r4_rz_threshold"] = RZ_K; M["r4_rz_margin_rounded"] = RZ_K - M["r4_rz_same_max_rounded"]
+    M["r4_rz_margin"] = float(margin); M["r4_rz_undecided_holds"] = int(same < RZ_K)
     for nm in singles:
         M[f"r4_rz_phi06_Re1000_{nm}"] = rzv[(1000.0, 0.6, nm)]
     M["r4_rebed_phi06_Re1000"] = 1000.0 / gap[(1000.0, 0.6)]
