@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `I1.7` · **Structures:** `S3` (the relaxed steady state as a boundary-value problem), `S4` (the switched bed marched in time) and `S10` (the quasi-steady conversion as algebraic rows of the same Newton system) · **Tier:** T1
 #
-# **At the Fig. 6 parameter set with the reverse rate removed (the case of eq. 22; feed 200 C and bed 2.5 s CHOSEN) the relaxed steady state traps heat at 491.5 C, 2.915 adiabatic rises above the feed, and obeys eq. 22 once its $u$ is squared. The pymrm cyclic steady state of the switched bed tends to it as the half-cycle $H = t_c/(2\gamma)$ shrinks (the bed ends only as $\sqrt{H}$). Switching costs $T_{max}$ more than the printed precision (3.95 K) only beyond $H_x$ = 0.87 s (grid n = 100), and the bed goes out at $H_{ext}$ = 1.33 s: eq. 37 with the exact relaxed fold (1.11 s) is conservative, eq. 37 as the review prescribes it, with $L_R^{\ast}$ from eq. 36 (1.85 s), is not, and the ranges of the p. 24 cycle rule (to 2.5 s) and of p. 19 (to 3.80 s) contain cycles on which the bed is out. All of this at this one short bed, with the time step of the page (its time error is measured below).**
+# **At the Fig. 6 parameter set with the reverse rate removed (the case of eq. 22; feed 200 C and bed 2.5 s CHOSEN) the relaxed steady state traps heat at 491.5 C, 2.915 adiabatic rises above the feed, and obeys eq. 22 once its $u$ is squared. The pymrm cyclic steady state of the switched bed tends to it as the half-cycle $H = t_c/(2\gamma)$ shrinks (the bed-end deficit falls with order 0.45 to 0.46, near the one half of an estimate derived below for $H \ll \lambda$ with a resolved layer). Switching costs $T_{max}$ more than the printed precision (3.95 K) only beyond $H_x$ = 0.92 s (Richardson value on n = 50, 100 with N = 2n; its error is the n = 50 to 100 difference, 0.051 s; this ladder is dominated by the time error), and the bed goes out at $H_{ext}$ = 1.33 s: eq. 37 with the exact relaxed fold (1.11 s) is conservative, eq. 37 with $L_R^{\ast}$ from eq. 36 (1.85 s) is not, and the ranges of the p. 24 cycle rule (to 2.5 s) and of p. 19 (to 3.80 s) contain cycles on which the bed is out. All of this at this one short bed, with the time step of the page (its time error is measured below).**
 #
 # Matros and Bunimovich (1996) review how a reverse-flow bed traps the heat of a lean exothermic reaction. Their quantitative theory is the limit of very fast switching, and the review prints no switched-bed result. This page solves that limit as printed (two equations corrected), then solves the switched bed itself with pymrm at cyclic steady state, and measures how the trapped heat changes with the half-cycle against the review's own switching rules.
 
@@ -95,9 +95,9 @@ TIMES = {}
 #
 # $$0 = \lambda T'' + \tfrac{1}{2}\Delta T_{ad}\,[w(x_\to,T) + w(x_\leftarrow,T)],\quad x_\to' = w(x_\to,T),\quad x_\leftarrow' = -w(x_\leftarrow,T),$$
 #
-# $\lambda T'(0) = (T(0) - T_{inp})/2$, $\lambda T'(\tau_c) = -(T(\tau_c) - T_{inp})/2$ (the cycle average of the end conditions, "similar to eqs 4 and 5"), $x_\to(0) = 0$, $x_\leftarrow(\tau_c) = 0$. **Two printed signs are wrong:** eq. 17 prints the reaction term with a minus (the bed would cool where it reacts) and eq. 19 prints $(x_\to - x_\leftarrow)$ where integrating eq. 17 gives $(x_\leftarrow - x_\to)$; eq. 22 prints $u$ where $u^2$ is needed for its units (K/m against K/s on the left side). With these corrected one integration gives $\lambda T' = \tfrac12\Delta T_{ad}(x_\leftarrow - x_\to)$, hence $T(0) = T_{inp} + \Delta T_{ad}x_{out}$ (eq. 20) and the symmetry $T(\tau) = T(\tau_c - \tau)$ with the maximum where $x_\to = x_\leftarrow$ (eq. 21). For the irreversible reaction $(1-x_\to)(1-x_\leftarrow)$ is constant, which gives eq. 22 corrected, $\int_{T_{inp}+\Delta T_{ad}x_{out}}^{T_{max}} k\,dT = (1-\sqrt{1-x_{out}})^2\,\Delta T_{ad}/(2\lambda)$, in closed form with the exponential integral (derived here, labelled **G11**).
+# $\lambda T'(0) = (T(0) - T_{inp})/2$, $\lambda T'(\tau_c) = -(T(\tau_c) - T_{inp})/2$ (the cycle average of the end conditions, "similar to eqs. (4) and (5)"), $x_\to(0) = 0$, $x_\leftarrow(\tau_c) = 0$. **Two printed signs are wrong:** eq. 17 prints the reaction term with a minus (the bed would cool where it reacts) and eq. 19 prints $(x_\to - x_\leftarrow)$ where integrating eq. 17 gives $(x_\leftarrow - x_\to)$; eq. 22 prints $u$ where $u^2$ is needed for its units (K/m against K/s on the left side). With these corrected one integration gives $\lambda T' = \tfrac12\Delta T_{ad}(x_\leftarrow - x_\to)$, hence $T(0) = T_{inp} + \Delta T_{ad}x_{out}$ (eq. 20) and the symmetry $T(\tau) = T(\tau_c - \tau)$ with the maximum where $x_\to = x_\leftarrow$ (eq. 21). For the irreversible reaction $(1-x_\to)(1-x_\leftarrow)$ is constant, which gives eq. 22 corrected, $\int_{T_{inp}+\Delta T_{ad}x_{out}}^{T_{max}} k\,dT = (1-\sqrt{1-x_{out}})^2\,\Delta T_{ad}/(2\lambda)$, in closed form with the exponential integral (derived here, labelled **G11**).
 #
-# **The review's estimates (cited by the review to Matros, Wicke and Vortmeyer, Eigenberger and Nieken, not consulted).** Eq. 31, $T_R^{lim} \ge x_e\sqrt{(E/mR)\,\Delta T_{ad}/(k(1-e^{-Ze}))/\lambda}$ with $m = 2$ (a Frank-Kamenetskii estimate of the long-bed maximum temperature, read as an implicit equation); eq. 36, $\tau_c^{\ast} > 4\lambda\,((T_R^{lim} - T_{inp})/(\Delta T_{ad}x_{out}) - 1)$ for the shortest bed that holds the high-temperature state; eq. 28 for the speed $u_F$ of the creeping heat front; eq. 37, $L^{\ast} \approx L_R^{\ast} + (t_c/2)u_F$; the unnumbered rule on p. 24, $2(L/u)\varepsilon \le t_c \le 2(L/u)\gamma$; and the extinction limit of p. 19, $t_c > 2L/u_F$.
+# **The review's estimates (cited by the review to Matros, Wicke and Vortmeyer, Eigenberger and Nieken, not consulted).** Eq. 31, $T_R^{lim} \ge x_e\sqrt{(E/mR)\,\Delta T_{ad}/(k(1-e^{-Ze}))/\lambda}$ with $m = 2$ (a Frank-Kamenetskii estimate of the long-bed maximum temperature, read as an implicit equation); eq. 36, $\tau_c^{\ast} > 4\lambda\,((T_R^{lim} - T_{inp})/(\Delta T_{ad}x_{out}) - 1)$ for the shortest bed that holds the high-temperature state; eq. 28 for the speed $u_F$ of the creeping heat front (the review takes $u_F$ "from Eqs. (30) and (33)", p. 24, without fixing $T_F$; the page **CHOSE** $T_F$ = the maximum temperature of the upper relaxed state of the bed under test, the state the front leaves behind; the alternative, $T_F$ at the fold, is reported with R5); eq. 37, $L^{\ast} \approx L_R^{\ast} + (t_c/2)u_F$; the unnumbered rule on p. 24, $2(L/u)\varepsilon \le t_c \le 2(L/u)\gamma$; and the extinction limit of p. 19, $t_c > 2L/u_F$.
 #
 # | symbol | meaning | code |
 # |---|---|---|
@@ -114,7 +114,7 @@ TIMES = {}
 #
 # The six numbers of the Fig. 6 caption are read from the page image and kept as strings (`data/matros-1996-fig6-caption.csv`); every parameter below is computed from them. **Not printed with Fig. 6:** the inlet temperature, the bed length, $u$, $\gamma$, $\lambda_{ef}$ separately, the gas constant. The page therefore **CHOSE** (each labelled where used): the inlet temperature 200 C (Fig. 7 curve 3, the inlet that makes the three states of Fig. 6 consistent with eq. 20), the space time $\tau_c = 2.5$ s (the abscissa of Fig. 6), $R = 8.314462618$ J/(mol K) and 0 C = 273.15 K. The case of eq. 22 is **irreversible** (the reverse rate removed, $k_{0-} = 0$): it is the case with a closed form, and the switched bed is solved for it. The printed reversible caption is solved in the relaxed limit only.
 #
-# **Assumptions as the review has them:** pseudohomogeneous, adiabatic, one reaction, quasi-steady gas phase (the review notes that this lowers the maximum temperature relative to models with gas capacity, p. 26).
+# **Assumptions as the review has them:** pseudohomogeneous, adiabatic, one reaction, quasi-steady gas phase (the review reports, from Van den Bussche et al. [80], that gas-phase capacity lowers the maximum temperature below the quasi-steady value, p. 26).
 
 # %%
 cap = load_data("matros-1996-fig6-caption.csv", page=PAGE, dtype=str)
@@ -228,7 +228,7 @@ def overlay(n=200, p=p0, **dk):
 dT_ov, dX_ov = overlay()
 md(f"Eq. 22 corrected on the pymrm upper state: relative residual {eq22_rel():.1e} (the pymrm values are Richardson values of the ladder). "
    f"**Overlay on the digitised Fig. 6** (the printed caption, Tinp 200 C CHOSEN): the computed upper state has Tmax {Tm_rev['upper']:.1f} C and x_out {100 * x_rev['upper']:.1f} % where the figure shows about 510 C and 96 %; "
-   f"largest deviation {np.max(np.abs(dT_ov)):.1f} K in T and {np.max(np.abs(dX_ov)):.1f} % in conversion over {dT_ov.size} and {dX_ov.size} digitised points. The caption does not give the curves of its figure; the page names no cause (the review prints no second parameter set).")
+   f"largest deviation {np.max(np.abs(dT_ov)):.1f} K in T and {np.max(np.abs(dX_ov)):.1f} % in conversion over {dT_ov.size} and {dX_ov.size} digitised points; {int(np.sum(np.abs(dT_ov) < 5.0))} of {dT_ov.size} temperatures lie within 5 K and {int(np.sum(np.abs(dX_ov) < 2.0))} of {dX_ov.size} conversions within 2 %. The caption does not give the curves of its figure; the page names no cause (the review prints no second parameter set).")
 
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(14, 3.8))
@@ -350,13 +350,12 @@ plt.tight_layout()
 plt.show()
 
 # %% [markdown]
-# **R5. How long may the half-cycle be?** $T_{max}$ of the cyclic steady state against $H$ on grid n = 100 (figure), then three numbers each extrapolated on the grids n = 50, 100, 200: the half-cycle $H_x$ beyond which switching moves $T_{max}$ below the relaxed value by more than the printed-precision band (the root of $T_{max,R} - T_{max,CSS}(H) - \text{band}$ by `find_roots`, on [0.4, 1.1]; the band is the largest half-unit move of a caption value), the half-cycle $H_{ext}$ at which the bed goes out (a bisection between a lit and an out state to a bracket of 1e-3, and by the Floquet route: $(1 - \mu)^2$ is linear in $H$ near the fold, fitted on three lit points 0.06, 0.04, 0.02 below the bisection's lit end), and the verdicts, each fixed before the run: **INSIDE P24** iff $H_x \le \tau_c/2$ (half of the p. 24 rule's upper end); **37 CONSERVATIVE** iff $H_{ext}$ is at least 0.1 above eq. 37 with the exact fold; **37 WITH 36 OVER** iff eq. 37 with $L_R^{\ast}$ from eq. 36 exceeds $H_{ext}$ by at least 0.1; **P24 AND P19 CONTAIN OUT** iff $H_{ext}$ is at least 0.5 below both the p. 24 rule's upper end and the p. 19 limit. **These rules are tested at one condition only: a short bed (2.5 s; the review calls beds over 3 s long) with inlet 200 C; the p. 24 rule is stated for long beds at low inlet temperature.**
+# **R5. How long may the half-cycle be?** $T_{max}$ of the cyclic steady state against $H$ on grid n = 100 (figure), then three numbers: the half-cycle $H_x$ (a first-order Richardson value on the grids n = 50, 100 with N = 2n, its error the difference of the two; the ladder is a joint (h, dt) ladder that the time error dominates, V3) beyond which switching moves $T_{max}$ below the relaxed value by more than the printed-precision band (the root of $T_{max,R} - T_{max,CSS}(H) - \text{band}$ by `find_roots`, on [0.4, 1.1]; the band is the largest half-unit move of a caption value), the half-cycle $H_{ext}$ at which the bed goes out (extrapolated on the grids n = 50, 100, 200, which removes the time error as well as the grid error because N = 2n grows with n: a bisection between a lit and an out state to a bracket of 1e-3, and by the Floquet route: $(1 - \mu)^2$ is linear in $H$ near the fold, fitted on three lit points 0.06, 0.04, 0.02 below the bisection's lit end), and the verdicts, each fixed before the run: **INSIDE P24** iff $H_x \le \tau_c/2$ (half of the p. 24 rule's upper end); **37 CONSERVATIVE** iff $H_{ext}$ is at least 0.1 above eq. 37 with the exact fold; **37 WITH 36 OVER** iff eq. 37 with $L_R^{\ast}$ from eq. 36 exceeds $H_{ext}$ by at least 0.1; **P24 AND P19 CONTAIN OUT** iff $H_{ext}$ is at least 0.5 below both the p. 24 rule's upper end and the p. 19 limit. The front speed in eq. 37 and in the p. 19 limit uses $T_F$ = the maximum temperature of the upper relaxed state (CHOSEN, above). **These rules are tested at one condition only: a short bed (2.5 s; the review calls beds over 3 s long) with inlet 200 C; the p. 24 rule is stated for long beds at low inlet temperature.**
 
 # %%
 t0 = time.time()
 GRIDS = (50, 100, 200)
-# Stop rule of the plan, applied: the run is over 200 s (printed in the time split), so the n = 200 level of H_x is dropped
-# (H_x is reported on n = 100 with the n = 50 to 100 difference as its error; the H_ext ladder keeps all three grids).
+# The H_x ladder has two levels (n = 50, 100; its n = 200 level costs more than the page can spend); H_ext keeps all three grids.
 HX_GRIDS = (50, 100)
 G = {}
 for n in GRIDS:
@@ -365,7 +364,13 @@ for n in GRIDS:
     G[n] = dict(rel=rel, sw=sw, TmR=rel["Tmax"])
     if n in HX_GRIDS:
         G[n]["Hx"] = st.h_x(sw, rel["Tmax"], BAND)
-    G[n]["ext"] = st.h_ext(sw)
+    ext_kw = {}
+    if n == 200:    # warm start of the continuation, a failed (out) evaluation at maxfev 14 costs about a third of one at 30, bracket from n = 100
+        for H_w in (0.6, 1.0):
+            sw.at(H_w)
+        sw.maxfev = 14
+        ext_kw = dict(H_lit=round(G[100]["ext"]["lo"] - 0.1, 2), step=0.05)
+    G[n]["ext"] = st.h_ext(sw, **ext_kw)
     TIMES[f"H_x and H_ext n = {n}"] = time.time() - t0
     t0 = time.time()
 sw100 = G[100]["sw"]
@@ -379,18 +384,31 @@ def extrap(vals):
     return r["extrapolated"], r["orders"]
 
 
-Hx = G[100]["Hx"]
+Hx100 = G[100]["Hx"]
 Hx_err = abs(G[100]["Hx"] - G[50]["Hx"])
+Hx = 2.0 * G[100]["Hx"] - G[50]["Hx"]   # first-order Richardson: with N = 2n the time error (first order, V3) dominates the joint ladder
 Hext_fl, Hext_fl_ord = extrap({n: G[n]["ext"]["floquet"] for n in GRIDS})
 Hext_bi, Hext_bi_ord = extrap({n: G[n]["ext"]["bisect"] for n in GRIDS})
 H37_exact = rows["eq37_H_ext_s"]
 GW = rows["eq28_gamma_omega"]
 H37_eq36 = (pI["tauc"] - rows["eq36_tauc_exactTR_s"]) / GW
 P24, P19 = rows["p24_rule_H_upper_s"], rows["p19_H_ext_s"]
+H_IN, H_C37, H_C37O, H_OUT = 0.5 * P24, 0.1, 0.1, 0.5
+# T_F of eq. 28 at the fold instead of the CHOSEN upper-state maximum (reported; the verdicts keep the CHOSEN T_F)
+TF_FOLD = rows["irr_fold_Tmax_K"]
+
+
+def h37_at(T_F, fold_from="exact"):
+    return cf.eq37_H(T_F, pI, fold_from=fold_from, tau_fold=rows["irr_fold_tauc_s"], tau_eq36=rows["eq36_tauc_exactTR_s"])
+
+
+H37_TF = h37_at(TF_FOLD)
+M37_TF = Hext_fl - H37_TF - H_C37
 md("| n | H_x | H_ext, bisection (bracket mid) | H_ext, Floquet route | lit end of the bracket |\n|---|---|---|---|---|\n"
    + "\n".join(f"| {n} | {G[n].get('Hx', float('nan')):.4f} | {G[n]['ext']['bisect']:.4f} | {G[n]['ext']['floquet']:.4f} | {G[n]['ext']['lo']:.4f} |" for n in GRIDS)
-   + f"\n\nH_x on n = 100: {Hx:.3f} (error {Hx_err:.3f} from the n = 50 to 100 difference, no extrapolation: the n = 200 level of H_x is dropped by the plan's 200 s stop rule). Extrapolated: H_ext = {Hext_fl:.3f} (Floquet) and {Hext_bi:.3f} (bisection). Printed rules in the same units: eq. 37 with the exact fold {H37_exact:.3f}; eq. 37 with eq. 36 {H37_eq36:.3f}; p. 24 rule upper end {P24:g}; p. 19 limit {P19:.3f}. "
-   f"Printed-precision band {BAND:.3f} K (E 84 to 84.5 kJ/mol). $\\gamma\\omega$ of eq. 28 at the upper relaxed T_max: {GW:.4f}.")
+   + f"\n\n**T_F of eq. 28 (CHOSEN).** The page takes the maximum temperature of the upper relaxed state ({rows['irr_upper_Tmax_K']:.1f} K), the state the creeping front leaves behind; the review takes $u_F$ \"from Eqs. (30) and (33)\" and does not fix $T_F$. With $T_F$ at the fold ({TF_FOLD:.1f} K) eq. 37 gives {H37_TF:.3f} instead of {H37_exact:.3f}, and the margin of 37 CONSERVATIVE over its threshold {H_C37:g} falls from {Hext_fl - H37_exact - H_C37:.3f} to {M37_TF:.3f}; the verdict uses the CHOSEN $T_F$ and the threshold unchanged."
+   + f"\n\nH_x: {Hx:.3f} (first-order Richardson value of n = 50, 100 with N = 2n; {Hx100:.3f} on n = 100; its error {Hx_err:.3f} is the n = 50 to 100 difference; this ladder is dominated by the time error, see the time-step sensitivity below). Extrapolated: H_ext = {Hext_fl:.3f} (Floquet) and {Hext_bi:.3f} (bisection). Printed rules in the same units: eq. 37 with the exact fold {H37_exact:.3f}; eq. 37 with eq. 36 {H37_eq36:.3f}; p. 24 rule upper end {P24:g}; p. 19 limit {P19:.3f}. "
+   f"Printed-precision band {BAND:.3f} K (E 84 to 84.5 kJ/mol). $\\gamma\\omega$ of eq. 28 at T_F = the upper relaxed T_max (CHOSEN): {GW:.4f}.")
 
 # %%
 Hg = np.array([H for H in H_FIG if sw100.cache.get(round(H, 9)) is not None])
@@ -408,7 +426,7 @@ plt.show()
 # %% [markdown]
 # ## Validation
 #
-# Every number the page states is a claim in the cell below with a break-table row that moves it (or is labelled structural with the reason). The checks, each fixed before the run: **V1** orders of the relaxed ladders in [1.9, 2.1] and the Richardson values against the check rows; **V2** the cycle average of the switched heat residual equals the relaxed residual on the interior rows of a random state (the two end rows differ: the cycle average of an alternating end condition is a first-order closure of the averaged Robin condition, which is why the relaxed bed uses the averaged condition directly); **V3** the time ladder of the switched step (N = 50 to 400 steps per half-cycle, orders in [0.9, 1.1]) and the production N within 0.1 K of the extrapolation at $H$ = 1.0; **V4** Newton shooting against plain substitution; **V5** the cycle balance from face values at every cyclic steady state; **V6** the symmetry of the relaxed state; **V7** the ladders of $H_x$ and $H_{ext}$ (orders in [0.8, 2.2]).
+# Every number the page states is a claim in the cell below with a break-table row that moves it (or is labelled structural with the reason). The checks, each fixed before the run: **V1** orders of the relaxed ladders in [1.9, 2.1] and the Richardson values against the check rows; **V2** the cycle average of the switched heat residual equals the relaxed residual on the interior rows of a random state (the two end rows differ: the cycle average of an alternating end condition is a first-order closure of the averaged Robin condition, which is why the relaxed bed uses the averaged condition directly); **V3** the time ladder of the switched step (N = 50 to 400 steps per half-cycle, orders in [0.9, 1.1]) and the production N within 0.1 K of the extrapolation at $H$ = 1.0; **V4** Newton shooting against plain substitution; **V5** the cycle balance from face values at every cyclic steady state; **V6** the symmetry of the relaxed state; **V7** the ladder of $H_{ext}$ (orders in [0.8, 2.2]; $H_x$ has no order test: its two-level ladder is dominated by the time error).
 
 # %%
 t0 = time.time()
@@ -525,6 +543,7 @@ claims.value("r2_trapping_ratio", trap, rtol=1e-6)
 claims.bound("r2_eq22_residual_rel", eq22_rel(), max=1e-6, basis="tolerance")
 n_in_T = claims.count("r2_overlay_T_within", np.abs(dT_ov), 5.0, min_margin=0.01, above=False)
 n_in_X = claims.count("r2_overlay_x_within", np.abs(dX_ov), 2.0, min_margin=0.01, above=False)
+claims.exact("r2_overlay_T_total", int(dT_ov.size), structural=True, note="the number of digitised temperature points in the data file; no model input moves it")
 rows_def(["lam in eq. 22 doubled (averaging factor lost)"])
 B("lam in eq. 22 doubled (averaging factor lost)", "r2_eq22_residual_rel", lambda: eq22_rel(2.0 * pI["lam"]))
 B("half the reaction heat lost (half_reaction False)", "r2_rev_upper_Tmax_C", lambda: st.relaxed_ladder(p0, "upper", "Tmax", half_reaction=False)["extrapolated"] - p0["zero_c"])
@@ -572,6 +591,8 @@ oi, omargin = orders_inside(ords4)
 ratio4 = defs4[1] / defs4a[1]
 claims.value("r4_gap_H005_K", gaps4[2], rtol=1e-6)
 claims.exact("r4_deficit_orders_inside", oi, margin=omargin, min_margin=0.01)
+claims.value("r4_deficit_order_first", ords4[0], rtol=1e-3)    # H = 0.2 to 0.1
+claims.value("r4_deficit_order_second", ords4[1], rtol=1e-3)   # H = 0.1 to 0.05
 claims.exact("r4_limit", lv, margin=lmargin, min_margin=0.05)
 claims.value("r4_cause_ratio", ratio4, rtol=1e-5)
 claims.exact("r4_cause", bool(ratio4 >= 3.0), margin=float(ratio4 - 3.0), min_margin=0.3)
@@ -580,9 +601,22 @@ rows_def(["numerical conduction (convection upwind)", "alternating ends replaced
           "outlet read from the last cell (outlet_face cell)"])
 
 
+N_UP = 50   # the upwind rows run on n = 50 and are read against the undefected n = 50 values printed below
+rel_up = st.relaxed_state(pI, N_UP)
+
+
+def up_numbers(**dk):
+    """The three gaps and the deficit orders of R4 on n = 50 (``convection`` is the defect argument)."""
+    sw = st.Sweep(pI, N_UP, rel_up["T"], maxfev=30, **dk)
+    return r4_numbers(sw, rel_up["Tmax"], pI)
+
+
+UP0 = up_numbers()      # undefected n = 50
+UP1 = up_numbers(convection="upwind")
+
+
 def up_gap():
-    sw = st.Sweep(pI, N4, rel4["T"], maxfev=30, convection="upwind")
-    return TmR4 - sw.at(0.05)["Tmax"]
+    return UP1[1][2]
 
 
 def cell_balance():
@@ -592,20 +626,30 @@ def cell_balance():
 
 B("numerical conduction (convection upwind)", "r4_gap_H005_K", up_gap)
 B("alternating ends replaced by averaged ends at both ends", "r4_deficit_orders_inside", lambda: orders_inside(ords4a)[0])
-B("numerical conduction (convection upwind)", "r4_limit", lambda: limit_verdict([up_gap() + 0.0] * 3, ords4)[0])
+B("numerical conduction (convection upwind)", "r4_limit", lambda: limit_verdict(UP1[1], UP1[3])[0])
 B("alternating ends replaced by averaged ends at both ends", "r4_limit", lambda: limit_verdict(gaps4a, ords4a)[0])
+B("alternating ends replaced by averaged ends at both ends", "r4_deficit_order_first", lambda: ords4a[0])
+B("alternating ends replaced by averaged ends at both ends", "r4_deficit_order_second", lambda: ords4a[1])
 B("alternating ends replaced by averaged ends at both ends", "r4_cause_ratio", lambda: defs4a[1] / defs4a[1])
 B("alternating ends replaced by averaged ends at both ends", "r4_cause", lambda: bool(defs4a[1] / defs4a[1] >= 3.0))
 B("outlet read from the last cell (outlet_face cell)", "r4_balance_max_K", cell_balance)
 
 # ---- R5
-H_IN, H_C37, H_C37O, H_OUT = 0.5 * P24, 0.1, 0.1, 0.5
-claims.value("r5_Hx", Hx, rtol=max(Hx_err / Hx, 1e-3))   # measured n = 50 to 100 difference
+def v_inside(hx, p24):
+    return bool(hx <= 0.5 * p24)
+
+
+def v_out(hext, p24, p19):
+    return bool(hext <= min(p24, p19) - H_OUT)
+
+
+claims.value("r5_Hx", Hx, rtol=max(Hx_err / Hx, 1e-3))   # first-order Richardson value; the n = 50 to 100 difference is its error
+claims.value("r5_Hx_err", Hx_err, rtol=1e-2)
 claims.value("r5_Hext", Hext_fl, rtol=max(abs(G[200]["ext"]["floquet"] - Hext_fl) / Hext_fl, 1e-3))   # measured Richardson correction
-claims.exact("r5_inside_p24", bool(Hx <= H_IN), margin=float(H_IN - Hx), min_margin=max(0.05, Hx_err))
+claims.exact("r5_inside_p24", v_inside(Hx, P24), margin=float(H_IN - Hx), min_margin=max(0.05, Hx_err))
 claims.exact("r5_37_conservative", bool(Hext_fl - H37_exact >= H_C37), margin=float(abs(Hext_fl - H37_exact - H_C37)), min_margin=0.02)
 claims.exact("r5_37_with_36_over", bool(H37_eq36 - Hext_fl >= H_C37O), margin=float(abs(H37_eq36 - Hext_fl - H_C37O)), min_margin=0.02)
-claims.exact("r5_p24_p19_contain_out", bool(Hext_fl <= min(P24, P19) - H_OUT), margin=float(abs(min(P24, P19) - H_OUT - Hext_fl)), min_margin=0.1)
+claims.exact("r5_p24_p19_contain_out", v_out(Hext_fl, P24, P19), margin=float(abs(min(P24, P19) - H_OUT - Hext_fl)), min_margin=0.1)
 routes_gap = abs(G[200]["ext"]["bisect"] - G[200]["ext"]["floquet"])
 claims.bound("r5_ext_routes_gap", routes_gap, max=1e-2, basis="tolerance")
 claims.value("r5_band_K", BAND, rtol=1e-6)
@@ -613,7 +657,9 @@ claims.value("r5_H37_exact", H37_exact, rtol=1e-6)
 claims.value("r5_H37_eq36", H37_eq36, rtol=1e-6)
 claims.value("r5_p19_H", P19, rtol=1e-6)
 claims.value("r5_p24_H", P24, rtol=1e-6)
-rows_def(["band from the dTad move only", "front speed taken at the fold temperature", "bed of 3.5 s (tauc 3.5)", "eq. 37 with L_R* from eq. 36 (fold_from eq36)", "eq. 37 with the exact fold (fold_from exact)", "bisection to a bracket of 0.05 in one route only"])
+claims.value("r5_H37_TF_fold", H37_TF, rtol=1e-6)
+claims.value("r5_37_margin_TF_fold", M37_TF, rtol=0.1)   # margin over the threshold 0.1 of the 37 CONSERVATIVE verdict with T_F at the fold
+rows_def(["band from the dTad move only", "front speed taken at the fold temperature", "bed of 3.5 s (tauc 3.5)", "t_c/gamma taken for H", "eq. 37 with L_R* from eq. 36 (fold_from eq36)", "eq. 37 with the exact fold (fold_from exact)", "bisection to a bracket of 0.05 in one route only"])
 n_row = 50
 
 
@@ -644,16 +690,25 @@ except Exception as e:
     print("row bed of 3.5 s:", type(e).__name__, str(e)[:100])
 B("bed of 3.5 s (tauc 3.5)", "r5_Hx", lambda: RS["t35"]["Hx"])
 B("bed of 3.5 s (tauc 3.5)", "r5_Hext", lambda: RS["t35"]["ext"]["floquet"])
-B("bed of 3.5 s (tauc 3.5)", "r5_inside_p24", lambda: bool(RS["t35"]["Hx"] <= H_IN))
-B("bed of 3.5 s (tauc 3.5)", "r5_p24_p19_contain_out", lambda: bool(RS["t35"]["ext"]["floquet"] <= min(P24, P19) - H_OUT))
-B("bed of 3.5 s (tauc 3.5)", "r5_37_conservative", lambda: bool(RS["t35"]["ext"]["floquet"] - H37_exact >= H_C37))
-B("bed of 3.5 s (tauc 3.5)", "r5_37_with_36_over", lambda: bool(H37_eq36 - RS["t35"]["ext"]["floquet"] >= H_C37O))
+# the closed-form bounds that depend on the bed length (p. 24 rule, p. 19 limit, eq. 37 with the exact fold, eq. 37 with eq. 36) at the 3.5 s bed
+RB35 = cf.all_rows(cf.params(strings, tauc=3.5), rev=False)
+P24_35, P19_35, H37_35 = RB35["p24_rule_H_upper_s"], RB35["p19_H_ext_s"], RB35["eq37_H_ext_s"]
+H36_35 = (3.5 - RB35["eq36_tauc_exactTR_s"]) / RB35["eq28_gamma_omega"]
+B("bed of 3.5 s (tauc 3.5)", "r5_inside_p24", lambda: v_inside(RS["t35"]["Hx"], P24_35))
+B("bed of 3.5 s (tauc 3.5)", "r5_p19_H", lambda: P19_35)
+B("t_c/gamma taken for H", "r5_inside_p24", lambda: v_inside(Hx, P24 / 2.0))
+B("t_c/gamma taken for H", "r5_p24_p19_contain_out", lambda: v_out(Hext_fl, P24 / 2.0, P19 / 2.0))
+B("t_c/gamma taken for H", "r5_p24_H", lambda: P24 / 2.0)
+B("t_c/gamma taken for H", "r5_p19_H", lambda: P19 / 2.0)
 B("band from the dTad move only", "r5_band_K", lambda: abs(rows["band_dTmax_dTad_K"]))
 B("eq. 37 with L_R* from eq. 36 (fold_from eq36)", "r5_H37_exact", lambda: H37_eq36)
 B("eq. 37 with the exact fold (fold_from exact)", "r5_H37_eq36", lambda: H37_exact)
-B("bed of 3.5 s (tauc 3.5)", "r5_p24_H", lambda: P24 * 3.5 / pI["tauc"])
+B("bed of 3.5 s (tauc 3.5)", "r5_p24_H", lambda: P24_35)
 B("front speed taken at the fold temperature", "r5_p19_H", lambda: pI["tauc"] / cf.gamma_omega(rows["irr_fold_Tmax_K"], pI))
 B("eq. 37 with L_R* from eq. 36 (fold_from eq36)", "r5_37_conservative", lambda: bool(Hext_fl - H37_eq36 >= H_C37))
+B("eq. 37 with L_R* from eq. 36 (fold_from eq36)", "r5_H37_TF_fold", lambda: h37_at(TF_FOLD, "eq36"))
+B("eq. 37 with L_R* from eq. 36 (fold_from eq36)", "r5_37_margin_TF_fold", lambda: Hext_fl - h37_at(TF_FOLD, "eq36") - H_C37)
+B("front speed taken at the fold temperature", "r5_H37_exact", lambda: H37_TF)
 B("eq. 37 with the exact fold (fold_from exact)", "r5_37_with_36_over", lambda: bool(H37_exact - Hext_fl >= H_C37O))
 B("bisection to a bracket of 0.05 in one route only", "r5_ext_routes_gap",
   lambda: (lambda e: abs(e["bisect"] - e["floquet"]))(st.h_ext(G[50]["sw"], tol=0.05)))
@@ -672,6 +727,18 @@ rows_def(["time error of order sqrt(dt) (dt_defect 0.5)", "production N = n/2 (c
           "second start in the cold basin (constant inlet temperature)"])
 B("time error of order sqrt(dt) (dt_defect 0.5)", "v3_orders_inside",
   lambda: int(np.sum((lambda o: (o >= 0.9) & (o <= 1.1))(np.array(v3_ladder(0.1, dt_defect=0.5)["orders"])))))
+
+
+def hx_err_pair(**dk):
+    """|H_x(n = 100) - H_x(n = 50)| with the defect argument applied on both grids (the claim's own ladder)."""
+    v = []
+    for n in (50, 100):
+        rel = st.relaxed_state(pI, n)
+        v.append(st.h_x(st.Sweep(pI, n, rel["T"], **dk), rel["Tmax"], BAND))
+    return abs(v[1] - v[0])
+
+
+B("time error of order sqrt(dt) (dt_defect 0.5)", "r5_Hx_err", lambda: hx_err_pair(dt_defect=0.5))
 B("production N = n/2 (coarse time step)", "v3_production_gap_K",
   lambda: abs(st.css_at(pI, n3, 1.0, rel3["T"], N=n3 // 2)["Tmax"] - V3[1.0]["extrapolated"]))
 
@@ -685,15 +752,18 @@ B("shooting and substitution stopped at 1e-3 (css_tol)", "v4_state_gap_K", lambd
 B("second start in the cold basin (constant inlet temperature)", "v4_two_starts_gap_K",
   lambda: float(np.max(np.abs(cA["T0"] - bed4.css(H4, np.full(n4, pI["Tinp"]), tol=1e-9)["T0"]))))
 
-for lit_, nm in (("491.5", "r2_irr_upper_Tmax_C"), ("2.915", "r2_trapping_ratio"), ("3.95", "r5_band_K"), ("0.87", "r5_Hx"),
+for lit_, nm in (("491.5", "r2_irr_upper_Tmax_C"), ("2.915", "r2_trapping_ratio"), ("3.95", "r5_band_K"), ("0.92", "r5_Hx"), ("0.051", "r5_Hx_err"), ("0.45", "r4_deficit_order_first"), ("0.46", "r4_deficit_order_second"),
                   ("1.33", "r5_Hext"), ("2.5", "r5_p24_H"), ("1.11", "r5_H37_exact"), ("1.85", "r5_H37_eq36"), ("3.80", "r5_p19_H")):
     claims.says(lit_, nm)
 
-# ---- V7: orders of the H_ext ladders (H_x has no ladder: its n = 200 level is dropped by the stop rule)
+# ---- V7: orders of the H_ext ladders (H_x has a two-level ladder only, dominated by the time error)
 ords7 = list(Hext_fl_ord) + list(Hext_bi_ord)
 v7_in = int(sum(0.8 <= o <= 2.2 for o in ords7))
 v7_edge = float(min(min(abs(o - 0.8), abs(o - 2.2)) for o in ords7))
 claims.exact("v7_Hext_orders_inside", v7_in, margin=v7_edge, min_margin=0.02)
+v7_miss = [f"{nm} order {o:.2f}" for nm, os_ in (("Floquet", Hext_fl_ord), ("bisection", Hext_bi_ord)) for o in os_ if not 0.8 <= o <= 2.2]
+md(f"**V7.** Orders of the H_ext ladder (n = 50, 100, 200): Floquet route {np.round(Hext_fl_ord, 2).tolist()}, bisection route {np.round(Hext_bi_ord, 2).tolist()}; {v7_in} of {len(ords7)} inside [0.8, 2.2]. "
+   + ("V7 is met." if not v7_miss else "V7 is missed: " + ", ".join(v7_miss) + f" lies outside; the quoted H_ext is the Floquet extrapolation ({Hext_fl:.3f}), and the two routes differ by {routes_gap:.1e} at n = 200."))
 rows_def(["rate error of order sqrt(h) on the H_ext ladder (h_defect 1.0)"])
 
 
@@ -702,7 +772,7 @@ def hext_short(**dk):
     vals = {}
     for n in ns:
         rel = st.relaxed_state(pI, n)
-        vals[n] = st.h_ext(st.Sweep(pI, n, rel["T"], **dk))["floquet"]
+        vals[n] = st.h_ext(st.Sweep(pI, n, rel["T"], **dk), tol=5e-3)["floquet"]   # the undefected ladder and the row use the same bracket
     return observed_orders(lambda n: vals[n], ns)["orders"]
 
 
@@ -716,17 +786,22 @@ rel_ts = st.relaxed_state(pI, 50)
 sw_ts = st.Sweep(pI, 50, rel_ts["T"], N=200)
 ts_hx = st.h_x(sw_ts, rel_ts["Tmax"], BAND)
 ts_hext = st.h_ext(sw_ts)["floquet"]
+N_NEED = 2 * n3 * v3_prod_gap / 0.1       # first order in dt (V3): the production N = 2 n3 has gap v3_prod_gap
 md(f"**Time-step sensitivity of the verdict numbers (n = 50).** N = 2n = 100: H_x {G[50]['Hx']:.3f}, H_ext {G[50]['ext']['floquet']:.3f}; N = 4n = 200: H_x {ts_hx:.3f}, H_ext {ts_hext:.3f}. "
-   f"The production time step misses the rule of V3 (the gap to the N-extrapolated T_max at H = 1.0 is {v3_prod_gap:.2f} K against the limit 0.1 K, raising N does not reach it): the verdict numbers carry this time error, which the page reports and does not remove.")
+   f"One first-order Richardson step in N gives H_x {2 * ts_hx - G[50]['Hx']:.3f} and H_ext {2 * ts_hext - G[50]['ext']['floquet']:.3f}, against the quoted H_x {Hx:.3f} and H_ext {Hext_fl:.3f}: "
+   f"the H_ext ladder grows N with n, so its extrapolation removes the time error as well as the grid error, while H_x, a two-level ladder dominated by the time error, is quoted as a Richardson value with the n = 50 to 100 difference as its error. "
+   f"The production time step misses the rule of V3 (the gap to the N-extrapolated T_max at H = 1.0 is {v3_prod_gap:.2f} K against the limit 0.1 K): meeting that rule would need about N = {N_NEED:.0f} steps per half-cycle (first order in dt), which the page does not run.")
 
 md(f"**Rows on n = 50.** Undefected n = 50 values beside the defected rows: H_x {G[50]['Hx']:.3f}, H_ext (Floquet) {G[50]['ext']['floquet']:.3f}, route gap {base50:.1e}; "
-   f"the bed of 3.5 s gives " + (f"H_x {RS['t35']['Hx']:.3f}, H_ext {RS['t35']['ext']['floquet']:.3f}" if tauc35_ok else "no result (listed above)") + ".")
+   f"the bed of 3.5 s gives " + (f"H_x {RS['t35']['Hx']:.3f}, H_ext {RS['t35']['ext']['floquet']:.3f} with every bound recomputed for that bed (p. 24 {P24_35:g}, p. 19 {P19_35:.3f}, eq. 37 exact fold {H37_35:.3f}, eq. 37 with eq. 36 {H36_35:.3f}): "
+   f"INSIDE P24 {v_inside(RS['t35']['Hx'], P24_35)}, CONTAIN OUT {v_out(RS['t35']['ext']['floquet'], P24_35, P19_35)} (this row does not fail it; the row t_c/gamma taken for H does), 37 CONSERVATIVE {RS['t35']['ext']['floquet'] - H37_35 >= H_C37}, 37 WITH 36 OVER {H36_35 - RS['t35']['ext']['floquet'] >= H_C37O}" if tauc35_ok else "no result (listed above)") + ". "
+   f"Upwind convection on n = 50: gap to the relaxed T_max {UP1[1][2]:.2f} K at H = 0.05 against {UP0[1][2]:.2f} K undefected on the same grid; LIMIT {limit_verdict(UP0[1], UP0[3])[0]} undefected, {limit_verdict(UP1[1], UP1[3])[0]} upwind.")
 TIMES["break rows and claims"] = time.time() - T_START - sum(TIMES.values())
 
 # %% [markdown]
 # ## What pymrm adds
 #
-# The review's theory is the $t_c \to 0$ limit; nothing in it computes a finite half-cycle. pymrm contributes the means to solve the switched bed itself, which is what the answer to the page's question needs. `construct_grad` and `construct_div` give the conduction with the Danckwerts and zero-gradient ends written as outward-normal conditions; `interp_cntr_to_stagg` and `compute_boundary_values` give the central convective face values and the outlet temperature; the quasi-steady conversion enters as algebraic rows of the same Newton system, with the rate by `NumJac` on an `(n, 2)` array; `newton` solves each backward-Euler step, and the step Jacobians it factorises are reused as the shooting Jacobian of the cycle map, so the cyclic steady state costs four or five half-cycle marches where plain substitution needs hundreds (V4). The same operators give the relaxed bed as the exact cycle average, the bordered S-curve and its fold, and `find_roots` and `observed_orders` give $H_x$, $H_{ext}$ and the orders. **What pymrm does not add:** the relaxed theory, its estimates and Fig. 6 are the review's; the page corrects two printed signs and one exponent, finds that Fig. 6 is not reproduced by its own caption, and adds the switched-bed measurement that the review does not print.
+# The review's theory is the $t_c \to 0$ limit; nothing in it computes a finite half-cycle. pymrm contributes the means to solve the switched bed itself, which is what the answer to the page's question needs. `construct_grad` and `construct_div` give the conduction with the Danckwerts and zero-gradient ends written as outward-normal conditions; `interp_cntr_to_stagg` and `compute_boundary_values` give the central convective face values and the outlet temperature; the quasi-steady conversion enters as algebraic rows of the same Newton system, with the rate by `NumJac` on an `(n, 2)` array; `newton` solves each backward-Euler step, and the step Jacobians it factorises are reused as the shooting Jacobian of the cycle map, so the cyclic steady state costs four or five half-cycle marches where plain substitution needs hundreds (V4). The same operators give the relaxed bed as the cycle average of the switched bed on interior rows (its end rows use the averaged Robin condition, which is second order; the literal average of the switched end rows is first order, and V2 is checked on interior rows only), the bordered S-curve and its fold, and `find_roots` and `observed_orders` give $H_x$, $H_{ext}$ and the orders. **What pymrm does not add:** the relaxed theory, its estimates and Fig. 6 are the review's; the page corrects two printed signs and one exponent, finds that Fig. 6 is not reproduced by its own caption, and adds the switched-bed measurement that the review does not print.
 
 # %% [markdown]
 # ## Reuse

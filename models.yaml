@@ -6253,7 +6253,8 @@ models:
       - the minimum space time for the high-temperature state (the extinction fold) against the review's estimate
         (eq. 36), and the long-bed maximum temperature against its estimate (eq. 31)
       - the cyclic steady state of the switched bed and how it approaches the relaxed state as the half-cycle
-        shrinks, the bed ends only as the square root of the half-cycle
+        shrinks, the bed-end deficit falling near the one half power of the half-cycle, as an estimate derived on the
+        page gives for a half-cycle much shorter than the conduction time with a resolved layer
       - the half-cycle beyond which switching moves the maximum temperature by more than the printed precision,
         and the half-cycle at which the bed goes out, against the review's switching rules (eq. 37 and the p. 24 cycle rule)
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, compute_boundary_values, find_roots, observed_orders]
@@ -6262,13 +6263,13 @@ models:
       year: 1996
       container: "Catalysis Reviews - Science and Engineering 38(1) 1-68"
       doi: 10.1080/01614949608006453
-    data: {tier: 2, method: digitised, status: complete}
+    data: {tier: 2, method: stated in text, status: complete}
     origin_not_consulted: >
       Boreskov, Bunimovich, Matros, Kiselev and Zolotarski, Doklady Akademii Nauk SSSR 268, 646 (1983) (ref. 71 of the
       review) and Matros, Catalytic Processes under Unsteady State Conditions, Elsevier (1989) (ref. 20 of the review).
       Neither is on disk or was consulted; the relaxed model, eq. 22 and eqs. 31 and 36 are used as the review prints
       them, corrected where marked on the page.
-    related: [D2.6, I1.2, I1.9]
+    related: [D2.6, I1.2, I1.9, J1.11]
 
   # ---------------------------------------------------------------- section J
   - id: J1.1

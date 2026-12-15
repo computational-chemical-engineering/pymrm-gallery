@@ -89,6 +89,12 @@
       "margin": 0.17099457457918554,
       "min_margin": 0.01
     },
+    "r2_overlay_T_total": {
+      "kind": "exact",
+      "value": 66,
+      "structural": true,
+      "note": "the number of digitised temperature points in the data file; no model input moves it"
+    },
     "r3_scurve_gap_rel": {
       "kind": "bound",
       "value": 0.0008102012800550451,
@@ -127,6 +133,16 @@
       "margin": 0.05197774171442299,
       "min_margin": 0.01
     },
+    "r4_deficit_order_first": {
+      "kind": "value",
+      "value": 0.451977741714423,
+      "rtol": 0.001
+    },
+    "r4_deficit_order_second": {
+      "kind": "value",
+      "value": 0.46075248835318966,
+      "rtol": 0.001
+    },
     "r4_limit": {
       "kind": "exact",
       "value": true,
@@ -152,41 +168,46 @@
     },
     "r5_Hx": {
       "kind": "value",
-      "value": 0.8695880172829988,
-      "rtol": 0.058840629827640635
+      "value": 0.9207551239104997,
+      "rtol": 0.05557080845794403
+    },
+    "r5_Hx_err": {
+      "kind": "value",
+      "value": 0.0511671066275009,
+      "rtol": 0.01
     },
     "r5_Hext": {
       "kind": "value",
-      "value": 1.3266882801836561,
-      "rtol": 0.014341538496429176
+      "value": 1.3260564395995473,
+      "rtol": 0.013998021345778346
     },
     "r5_inside_p24": {
       "kind": "exact",
       "value": true,
-      "margin": 0.38041198271700116,
+      "margin": 0.32924487608950026,
       "min_margin": 0.0511671066275009
     },
     "r5_37_conservative": {
       "kind": "exact",
       "value": true,
-      "margin": 0.11865055511939357,
+      "margin": 0.11801871453528476,
       "min_margin": 0.02
     },
     "r5_37_with_36_over": {
       "kind": "exact",
       "value": true,
-      "margin": 0.41920763937330385,
+      "margin": 0.41983947995741266,
       "min_margin": 0.02
     },
     "r5_p24_p19_contain_out": {
       "kind": "exact",
       "value": true,
-      "margin": 0.6733117198163439,
+      "margin": 0.6739435604004527,
       "min_margin": 0.1
     },
     "r5_ext_routes_gap": {
       "kind": "bound",
-      "value": 0.009614654140640555,
+      "value": 0.009134898252326051,
       "max": 0.01,
       "basis": "tolerance"
     },
@@ -215,6 +236,16 @@
       "value": 2.5,
       "rtol": 1e-06
     },
+    "r5_H37_TF_fold": {
+      "kind": "value",
+      "value": 1.1917079882073753,
+      "rtol": 1e-06
+    },
+    "r5_37_margin_TF_fold": {
+      "kind": "value",
+      "value": 0.03434845139217199,
+      "rtol": 0.1
+    },
     "v3_orders_inside": {
       "kind": "exact",
       "value": 3,
@@ -241,7 +272,7 @@
     "v7_Hext_orders_inside": {
       "kind": "exact",
       "value": 1,
-      "margin": 0.04327115101234269,
+      "margin": 0.06303440583375475,
       "min_margin": 0.02
     }
   },
@@ -256,7 +287,16 @@
       "3.95"
     ],
     "r5_Hx": [
-      "0.87"
+      "0.92"
+    ],
+    "r5_Hx_err": [
+      "0.051"
+    ],
+    "r4_deficit_order_first": [
+      "0.45"
+    ],
+    "r4_deficit_order_second": [
+      "0.46"
     ],
     "r5_Hext": [
       "1.33"
@@ -336,6 +376,12 @@
       "numerical conduction (convection upwind)",
       "alternating ends replaced by averaged ends at both ends"
     ],
+    "r4_deficit_order_first": [
+      "alternating ends replaced by averaged ends at both ends"
+    ],
+    "r4_deficit_order_second": [
+      "alternating ends replaced by averaged ends at both ends"
+    ],
     "r4_cause_ratio": [
       "alternating ends replaced by averaged ends at both ends"
     ],
@@ -352,37 +398,50 @@
       "bed of 3.5 s (tauc 3.5)"
     ],
     "r5_inside_p24": [
-      "bed of 3.5 s (tauc 3.5)"
+      "bed of 3.5 s (tauc 3.5)",
+      "t_c/gamma taken for H"
+    ],
+    "r5_p19_H": [
+      "bed of 3.5 s (tauc 3.5)",
+      "t_c/gamma taken for H",
+      "front speed taken at the fold temperature"
     ],
     "r5_p24_p19_contain_out": [
+      "t_c/gamma taken for H"
+    ],
+    "r5_p24_H": [
+      "t_c/gamma taken for H",
       "bed of 3.5 s (tauc 3.5)"
-    ],
-    "r5_37_conservative": [
-      "eq. 37 with L_R* from eq. 36 (fold_from eq36)"
-    ],
-    "r5_37_with_36_over": [
-      "bed of 3.5 s (tauc 3.5)",
-      "eq. 37 with the exact fold (fold_from exact)"
     ],
     "r5_band_K": [
       "band from the dTad move only"
     ],
     "r5_H37_exact": [
-      "eq. 37 with L_R* from eq. 36 (fold_from eq36)"
+      "eq. 37 with L_R* from eq. 36 (fold_from eq36)",
+      "front speed taken at the fold temperature"
     ],
     "r5_H37_eq36": [
       "eq. 37 with the exact fold (fold_from exact)"
     ],
-    "r5_p24_H": [
-      "bed of 3.5 s (tauc 3.5)"
+    "r5_37_conservative": [
+      "eq. 37 with L_R* from eq. 36 (fold_from eq36)"
     ],
-    "r5_p19_H": [
-      "front speed taken at the fold temperature"
+    "r5_H37_TF_fold": [
+      "eq. 37 with L_R* from eq. 36 (fold_from eq36)"
+    ],
+    "r5_37_margin_TF_fold": [
+      "eq. 37 with L_R* from eq. 36 (fold_from eq36)"
+    ],
+    "r5_37_with_36_over": [
+      "eq. 37 with the exact fold (fold_from exact)"
     ],
     "r5_ext_routes_gap": [
       "bisection to a bracket of 0.05 in one route only"
     ],
     "v3_orders_inside": [
+      "time error of order sqrt(dt) (dt_defect 0.5)"
+    ],
+    "r5_Hx_err": [
       "time error of order sqrt(dt) (dt_defect 0.5)"
     ],
     "v3_production_gap_K": [
@@ -399,7 +458,7 @@
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 24,
+    "recorded": 24
   }
 }

@@ -53,8 +53,8 @@ adds: >
 
 agreement: >
   The review's relaxed theory is reproduced after two sign corrections and one exponent: the relaxed states, eq. 22 and the extinction fold agree with an independent closed-form route (largest relative gap
-  6.9e-09 <!-- claim: v1_gap_max_rel -->). Fig. 6 is not reproduced by its own caption: of the digitised temperatures 22 <!-- claim: r2_overlay_T_within --> lie within the reading error of the computed curves.
+  6.9e-09 <!-- claim: v1_gap_max_rel -->). Fig. 6 is not reproduced by its own caption: 22 <!-- claim: r2_overlay_T_within --> of 66 <!-- claim: r2_overlay_T_total --> digitised temperatures lie within the reading error of the computed curves.
 
 caveats: >
   The inlet temperature and bed of Fig. 6 are not printed (chosen). The rules are tested at one short bed and one inlet temperature. The production time step misses the page's own
-  rule for its time error (1.7 <!-- claim: v3_production_gap_K --> K at the largest half-cycle checked); the half-cycle limits carry that error. H_x has no grid extrapolation (the plan's run-time stop rule).
+  rule for its time error (1.7 <!-- claim: v3_production_gap_K --> K at the largest half-cycle checked); the extrapolated H_ext removes the time error as well as the grid error (the number of steps grows with the grid), while H_x, a two-level ladder dominated by the time error, is a Richardson value with the n = 50 to 100 difference (0.051 <!-- claim: r5_Hx_err --> s) as its error.
