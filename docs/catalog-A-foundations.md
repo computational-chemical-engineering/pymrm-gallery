@@ -26,7 +26,7 @@ Entries added on 2026-12-13 continue each subsection's numbering (and open H2, I
 | A1.7 | Geldart classification | *Powder Technol.* 7:285 (1973) | Fluidisation regime from ρ, d_p | — | T0 | P1 |
 | A1.8 | Gidaspow / Syamlal–O'Brien / Wen–Yu drag | Gidaspow (1994); Syamlal & O'Brien (1989) § | Gas–solid interphase drag closures | S1 ‡ | T1 | P2 |
 | A1.9 | EMMS drag | Li & Kwauk (1994) | Meso-scale-corrected drag, heterogeneous flow | S1 | T3 | P3 |
-| A1.10 | Gas-solid drag from particle-resolved DNS | Beetstra et al., *AIChE Journal* 53 (2007) | Drag F(phi, Re) in dense suspensions; bed expansion | S3+S1 | T1 | P1 |
+| A1.10 | Gas-solid drag from particle-resolved DNS | Beetstra et al., *AIChE Journal* 53 (2007) | Drag F(phi, Re) in dense suspensions; bed expansion | S3 ‡ | T1 | P1 |
 
 † `A1.6`'s page is built from Wen & Yu's *A.I.Ch.E. Journal* **12**(3) 610–612
 communication, not from the Symposium Series paper listed here. The Symposium
@@ -39,7 +39,8 @@ recorded as `origin_not_consulted` in `models.yaml`.
 and `A1.7`: they are algebraic closures with no operator, grid or solve
 (`pymrm_api: []`). Corrected 2026-08-02 (`A1.6`) and 2026-08-03 (`A1.8`). Note
 that `check_metadata.py` compares `meta.yaml` against `models.yaml` only and
-would not have caught the mismatch with this file.
+would not have caught the mismatch with this file. `A1.10` was catalogued `S3+S1` and is
+built as `S3` for the same reason (pymrm `find_roots` only); corrected 2026-12-15.
 
 § `A1.8`'s page is built from the **MFIX Documentation Theory Guide**, Syamlal,
 Rogers & O'Brien (1993), DOE/METC-94/1004,
