@@ -1,0 +1,28 @@
+dataset_id: matros-1996-fig6-caption
+title: "The six values printed in the caption of Fig. 6 of Matros and Bunimovich (1996)"
+status: complete
+
+source:
+  authors: ["Matros, Yu. Sh.", "Bunimovich, G. A."]
+  year: 1996
+  title: "Reverse-flow operation in fixed bed catalytic reactors"
+  container: "Catalysis Reviews - Science and Engineering 38(1) 1-68, Fig. 6 caption, p. 20"
+  doi: 10.1080/01614949608006453
+  access: "Article PDF held outside the repository (lawful access). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (six printed numbers transcribed)"
+
+acquisition:
+  method: table
+  figure: "Fig. 6 caption, journal page 20 (PDF page 21), read from a 150 dpi and a 300 dpi render"
+  operator: "Claude Sonnet 5.5 (assisted), 2026-12-14"
+  date: 2026-12-14
+  estimated_error: "none (transcription). Printed as: dT_ad = 100 C; lambda_ef/(u^2 rho_g^0 c_p) = 0.166 s; k_0 = 3.13 10^6 1/s; E = 84 kJ/mole; E_ = 160 kJ/mole; k_0- = 9.8 10^10 1/s. The caption prints no inlet temperature, bed length, velocity or gamma."
+
+columns:
+  - {name: name, unit: "-", description: "page's name of the quantity (dTad, lam, k0, E, Em, k0m)"}
+  - {name: value, unit: "see unit", description: "printed value, read as a string (dtype=str); the page computes everything from these strings"}
+  - {name: unit, unit: "-", description: "unit as printed"}
+  - {name: where, unit: "-", description: "where it is printed"}
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991). The article text and figure are not reproduced.
