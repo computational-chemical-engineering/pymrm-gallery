@@ -4352,7 +4352,8 @@ models:
       newton. It finds the conversion and residence time that the 76 mol % needs, and the residence time beyond which the
       stirred tank crosses the best a plug-flow reactor can give. It tests what the order differences between the desired and the humin steps contribute to that crossover. The paper calls ~76 mol % the highest obtainable yield in a CISTR and does not state the conversion behind it; in the rebuilt model the CISTR reaches exactly 76 mol % at X = 99.849 % <!-- claim: a_X76 --> and its yield keeps rising along the conversion grid, so on this model 76 mol % is not a maximum.
     section: C
-    status: planned
+    status: published
+    page: pages/C2.26-girisuta-cellulose-levulinic-acid/
     tier: T1
     priority: P1
     structures: [S1]
