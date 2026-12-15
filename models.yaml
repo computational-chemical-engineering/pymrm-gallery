@@ -904,11 +904,12 @@ models:
     slug: particle-resolved-dns-drag
     title: "Drag from particle-resolved DNS: Beetstra's law against its own data, the next DNS, and a bed"
     description: >
-      Beetstra, van der Hoef and Kuipers fitted one drag law to 35 <!-- claim: r2_cells --> lattice-Boltzmann simulations of static random
-      sphere arrays. This page recovers those simulations from the paper's deviation table, confirms the printed
-      fit precision, sets them beside a later immersed-boundary DNS printed in the same normalisation and a third
+      Beetstra, van der Hoef and Kuipers fitted one drag law to lattice-Boltzmann results for static random
+      sphere arrays at 35 <!-- claim: r2_cells --> conditions. This page recovers the drag values from the paper's deviation table, checks the printed
+      fit precision against those deviations, sets the recovered values beside a later immersed-boundary DNS printed in the same normalisation and a third
       DNS law, and carries the difference into the force balance of a homogeneously expanded bed, with
-      Richardson and Zaki as the experimental comparison.
+      Richardson and Zaki as the experimental comparison. The printed fit band is not the uncertainty a user inherits: the gap to Tang's DNS is
+      larger at higher Reynolds numbers, it becomes a bed-velocity factor (eq. 17 against Tang's data), and Richardson and Zaki are undecided by the page's rule.
     section: A
     status: planned
     tier: T1
@@ -919,7 +920,7 @@ models:
       - the dimensionless drag F(phi, Re) of static random sphere arrays from three DNS laws, in one normalisation
       - the lattice-Boltzmann drag values recovered from the printed deviation table, and how the paper's other
         two comparison rows close on them
-      - where in (phi, Re) two DNS data sets agree within their standard deviations and where they do not
+      - which matched (phi, Re) pairs agree or disagree at three times the chosen log-ratio uncertainty scale under both rescalings
       - the gas velocity that holds a homogeneously expanded bed at a given voidage, its viscous and inertial
         closed forms, and the Richardson-Zaki index the drag laws imply
     pymrm_api:
@@ -939,7 +940,7 @@ models:
         year: 2011
         container: "International Journal of Multiphase Flow 37, 1072-1092"
         doi: 10.1016/j.ijmultiphaseflow.2011.05.010
-        note: "Eq. 43 only; its F is the total force, so F_Beetstra = (1 - phi) F_Tenneti (eqs. 33, 35)."
+        note: "Eq. 43 uses a dimensionless total fluid-particle force, so F_Beetstra = (1 - phi) F_Tenneti (eqs. 33, 35)."
       - authors: ["Hill, R. J.", "Koch, D. L.", "Ladd, A. J. C."]
         year: 2001
         container: "Journal of Fluid Mechanics 448, 243-278"

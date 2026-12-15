@@ -35,7 +35,7 @@ reference_also:
     year: 2011
     container: "International Journal of Multiphase Flow 37, 1072-1092"
     doi: "10.1016/j.ijmultiphaseflow.2011.05.010"
-    note: "Eq. 43 only; its F is the total force, so F_Beetstra = (1 - phi) F_Tenneti (eqs. 33, 35); journal page = PDF page + 1071."
+    note: "Eq. 43 only; it uses a dimensionless total fluid-particle force, so F_Beetstra = (1 - phi) F_Tenneti (eqs. 33, 35); journal page = PDF page + 1071."
   - authors: ["Hill, R. J.", "Koch, D. L.", "Ladd, A. J. C."]
     year: 2001
     container: "Journal of Fluid Mechanics 448, 243-278"
@@ -66,9 +66,9 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - the verdicts, each with its rule fixed before the run and its margin printed: eq. 17 against Beetstra's own recovered data, largest deviation 0.080 <!-- claim: r2_max_abs --> and mean 0.031 <!-- claim: r2_mean_abs --> over 35 <!-- claim: r2_cells --> cells; recovered data against Tang's DNS, in agreement within three combined standard deviations at 4 <!-- claim: r3_pairs100_agree --> of 6 <!-- claim: r3_pairs100_total --> cells near Re = 100 and in disagreement at 6 <!-- claim: r3_pairs200_disagree --> of 6 near Re = 200 and 8 <!-- claim: r3_pairs1000_disagree --> of 8 near Re = 1000; gas-velocity gap between eq. 17 and Tang's data of 1.55 <!-- claim: r4_gap_phi06_Re1000 --> at phi = 0.6, Re = 1000"
+  - "PRIMARY - the verdicts, each with its rule fixed before the run and threshold distances printed: eq. 17 against Beetstra's own recovered data (largest absolute deviation 0.080 <!-- claim: r2_max_abs --> and mean absolute deviation 0.031 <!-- claim: r2_mean_abs --> over 35 <!-- claim: r2_cells --> cells; the fit band printed by Beetstra is not the uncertainty a user inherits), recovered data against Tang's DNS (agreement within three times the chosen log-ratio uncertainty scale at 4 <!-- claim: r3_pairs100_agree --> of 6 <!-- claim: r3_pairs100_total --> matched cells near Re = 100 and disagreement at 6 <!-- claim: r3_pairs200_disagree --> of 6 near Re = 200 and 8 <!-- claim: r3_pairs1000_disagree --> of 8 near Re = 1000, so the gap to Tang's DNS is larger at Re >= 200), and the bed-velocity factor between eq. 17 and Tang's data of 1.55 <!-- claim: r4_gap_phi06_Re1000 --> at phi = 0.6, Re = 1000; the Richardson-Zaki comparison is undecided by the page's rule"
   - "two routes: every check value of an independent script (numpy and scipy brentq) agrees within its rtol; the closed forms of the viscous and inertial limits and Beetstra's beta-n rules agree with the find_roots roots (registered bounds); the phi = 0 identity of p. 498 holds with the exact coefficient"
-  - "no discretisation exists on this page (no grid, ladder or observed order); every root is the single root of find_roots on its chosen bracket"
+  - "no discretisation exists on this page (no grid, ladder or observed order); the page uses algebraic balances without spatial discretisation and requires each bracket scan to return exactly one root with no reported failures"
 
 adds: >
   pymrm contributes little: find_roots (pymrm.checks) for the expansion roots and terminal velocities, which turns "one root" into a
@@ -81,8 +81,8 @@ agreement: >
   and Tang's printed average deviation holds (mean 0.040 <!-- claim: r3_eq21_mean_dev -->). The Fig. 2 caption of Beetstra's paper does not follow from its eqs. 7 and 8 (constant miss 0.0086 <!-- claim: r1_fig2_const_miss -->).
 
 caveats: >
-  Static arrays only (the paper states this). The cause of the gap between Tang's and Beetstra's data is disputed in print and is not
-  named here. Both standard deviations are over configurations, not standard errors; Beetstra's 2.5 % is applied to every cell. The pair
+  Static arrays only (the paper states this). Tang et al. attribute under-resolution to the Beetstra law and Beetstra et al. report their own resolution test; the
+  page leaves the cause of the gap open. Tang's standard deviations describe scatter over configurations, and the page applies Beetstra's average 2.5 % error as a fractional uncertainty proxy at each matched cell. The pair
   verdicts depend on the rescaling law (one cell turns on it) and on the chosen thresholds. The expansion balance assumes a homogeneous
   bed of particles at rest on average; Richardson-Zaki's position is a comparison, not an explanation. Table 2's middle row is not
   eq. 7 on eq. 6.

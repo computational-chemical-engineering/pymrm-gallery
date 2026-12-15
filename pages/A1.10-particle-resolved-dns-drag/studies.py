@@ -14,8 +14,9 @@ from pymrm.checks import find_roots
 
 import closed_form as cf
 
+BRACKET_INERTIAL_HI = 1.0e7        # CHOSEN: upper end of the bracket of the inertial-limit checks (Ar/18 = 1e5)
 BRACKET = (1.0e-8, 2000.0)        # CHOSEN: bracket of every bed-balance root (Re of the bed)
-SIG_B = 0.025                     # Beetstra p. 494: the data error "on average 2.5%" (an SD over configurations)
+SIG_B = 0.025                     # Beetstra p. 494: the data error "on average 2.5%" (an average error estimated from scatter over configurations)
 K_SIGMA = 3.0                     # CHOSEN
 RZ_K = 33                         # CHOSEN: Richardson-Zaki is UNDECIDED when fewer than this many of the 66 cells have one position
 PAIRS = {105.0: "100", 210.0: "200", 1049.4: "1000"}      # Table 2 Re -> Tang Table 3 Re (CHOSEN near-matching pairs)
@@ -240,7 +241,7 @@ def compute(t2, t3, **defect):
     M["r4_stokes_general_T"] = re_bed(stokes_only, pT, 50.0, what="stokes T")
     M["r4_stokes_closed_T"] = float(cf.re_stokes_closed(pT, 50.0, D["stokes_closed_drop_voidage"]))
     inertial_only = lambda p, R: cf.alpha_inf(p) * R
-    M["r4_inertial_general_T"] = re_bed(inertial_only, pT, 1.0e5, hi=1e7, what="inertial T")
+    M["r4_inertial_general_T"] = re_bed(inertial_only, pT, 1.0e5, hi=BRACKET_INERTIAL_HI, what="inertial T")
     M["r4_inertial_closed_T"] = float(cf.re_inertial_closed(pT, 1.0e5, D["alpha_inf_coef"]))
     for p in (0.1, 0.4, 0.6):
         M[f"r4_n0_phi{p}"] = float(cf.n0_stokes(p, D["stokes_coef"]))
@@ -251,7 +252,7 @@ def compute(t2, t3, **defect):
     wy_v = lambda p, R: (1 - p) ** (sg * 3.7)
     wy_i = lambda p, R: 0.1 * R * (1 - p) ** (sg * 3.7)
     n_v = math.log(re_bed(wy_v, pT, 50.0, what="wy v") / re_bed(wy_v, 0.0, 50.0, what="wy v0")) / math.log(1 - pT)
-    n_i = math.log(re_bed(wy_i, pT, 1e5, 1e7, "wy i") / re_bed(wy_i, 0.0, 1e5, 1e7, "wy i0")) / math.log(1 - pT)
+    n_i = math.log(re_bed(wy_i, pT, 1e5, BRACKET_INERTIAL_HI, "wy i") / re_bed(wy_i, 0.0, 1e5, BRACKET_INERTIAL_HI, "wy i0")) / math.log(1 - pT)
     M["r4_wy_index_viscous"] = n_v; M["r4_wy_index_inertial"] = n_i
     M["r4_wy_closed_viscous"] = float(cf.wy_index(3.7, 0.0)); M["r4_wy_closed_inertial"] = float(cf.wy_index(3.7, 1.0))
     # velocity gap and Richardson-Zaki at Tang's cells
