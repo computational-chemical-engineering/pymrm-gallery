@@ -12,8 +12,9 @@ derivative at zero). The seven concentrations sum to ``C_CEL,0`` for every t, an
 that sum, which is the round-off companion of the page.
 
 ``Network.march`` takes the steps of the variable-step BDF2 formula (one backward-Euler step first), each
-solved by ``pymrm.newton`` with a ``pymrm.NumJac`` Jacobian on the unknowns scaled by ``C_CEL,0`` (the species run
-from 1 down to 1e-11 of it). The Newton solve of a step starts from a positive explicit predictor. ``success``
+solved by ``pymrm.newton`` with a ``pymrm.NumJac`` Jacobian on the unknowns scaled by ``C_CEL,0`` (the default; the species run
+from 1 down to 1e-11 of it) or, with ``jac="exact"``, the analytic Jacobian, which the long and extinction marches use because
+NumJac's perturbation is a fixed 1e-6 for unknowns below 1. The Newton solve of a step starts from a positive explicit predictor. ``success``
 is checked at every step. ``Cistr.solve`` solves the steady stirred-tank balance (eqs 34-38) with ``newton``
 in ``ln C``.
 

@@ -54,7 +54,7 @@ validation:
   - "time-step ladder (BDF2 with a backward-Euler start, N = 200 to 6400 at tau = 100 min): the observed orders of C_CEL and C_LA inside the windows fixed before the run; the round-off companion (the seven concentrations sum to C_CEL,0) below the bound; Richardson values within the windows against the check table"
 
 adds: >
-  pymrm.newton with NumJac solves each BDF2 step of the seven-species network and the stirred-tank balances in ln C; find_roots locates the maxima, the conversions, the conversion of 76 mol %
+  pymrm.newton solves every BDF2 step, with a pymrm.NumJac Jacobian on the ladders that stay above 1e-6 of C_CEL,0 and the exact Jacobian on the marches that reach the finite extinction (NumJac's perturbation is a fixed 1e-6 for unknowns below 1, and the scaled species fall to about 1e-20); newton in ln C with an analytic derivative solves the stirred-tank balances. scipy LSODA gives the PFR supremum of the adverse corners, the robustness values and the break rows; the scipy event route gives the X = 99 % values at 0.1 M and at 200 °C. The network is seven-species; find_roots locates the maxima, the conversions, the conversion of 76 mol %
   and the crossover; observed_orders reads the ladders. pymrm adds no capability the problem needs: scipy solve_ivp, brentq and fsolve do all of it, and the check values use them.
 
 agreement: >

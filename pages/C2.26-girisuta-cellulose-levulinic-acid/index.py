@@ -60,7 +60,7 @@ from gallery_bootstrap import setup
 setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
 
 # %%
-# Imports. pymrm contributes newton and NumJac (every BDF2 step of the seven-species network and the stirred-tank balances),
+# Imports. pymrm contributes newton (every BDF2 step and the stirred-tank balances), NumJac (the BDF2 steps of the ladders; the long marches use the exact Jacobian),
 # find_roots (maxima, conversions, the crossover) and observed_orders (the time-step ladders). The second routes in
 # closed_form.py use numpy and scipy; studies.py holds the marches and scans that the claims and the break table share.
 import time
@@ -248,8 +248,8 @@ ax.set_xlabel("concentration of the reactant, M"); ax.set_ylabel(r"$\sigma = R_1
 ax.set_title("Selectivity of the three steps (150 C, 1 M)"); plt.show()
 
 # %% [markdown]
-# Each desired step has a lower order than its humin side step (the paper says so for glucose and HMF, p. 1703, and calls the cellulose orders
-# 0.98 and 1.01 "similar"), so its selectivity rises as the reactant is depleted. A plug-flow reactor runs at the high concentrations
+# The glucose and HMF steps have a lower order than their humin side steps (the paper says so, p. 1703, and calls the cellulose orders
+# 0.98 and 1.01 "similar"), so their selectivities rise as the reactant is depleted. A plug-flow reactor runs at the high concentrations
 # at the inlet, a stirred tank at the low outlet concentrations. The rest of the page measures what that does.
 #
 # **G06 and the temperature.** The 2006 paper states that "The yield at full HMF conversion is independent of the temperature" (p. 701).
@@ -264,7 +264,7 @@ md(f"At 1 M and 0.1 M HMF the yield at full conversion changes by {abs(yinf['hmf
    f"(E2H = 111) and {abs(yinf['hmf_YLA_inf_181C_1M_0p1M_E2H111p3'] - yinf['hmf_YLA_inf_98C_1M_0p1M_E2H111p3']):.4f} (111.3) between 98 and 181 °C; "
    f"over the half-unit corners of (E1H, E2H) for both readings the largest change is {dYinf:.4f}. The digitised Fig. 14 (140 to 195 °C) reads as "
    f"C_H+ = C_H2SO4: the model t90 deviates from the solid and dotted curves (0.05 and 1 M) by at most {100 * f14['sd']:.1f} %. The dashed curve, labelled 0.5 M, "
-   f"deviates from the model at 0.1 M by at most {100 * f14['d01']:.1f} % and at 0.5 M by {100 * f14['d05']:.0f} %: probably a legend misprint, an observation from a figure reading and nothing more.")
+   f"deviates from the model at 0.1 M by at most {100 * f14['d01']:.1f} % and at 0.5 M by {100 * f14['d05']:.0f} %: an observation from a figure reading, not a finding about the legend.")
 
 # %% [markdown]
 # ### R2. The batch (PFR) in residence time
@@ -414,7 +414,7 @@ md(f"(a) {'holds' if va else 'FAILS'}: X(0.76) = {X76:.6f} and τ(0.76) = {tau76
 # So in that variant the stirred tank never reaches the best the PFR can give, and the crossover cannot exist: verdict (d).
 # For the printed orders ($a_C = 0.98 < b_C = 1.01$, $a_G = 1.09 < b_G = 1.30$, $a_H = 0.88 < b_H = 1.23$) each selectivity tends to 1 as the concentration tends to zero, so $\Psi_{CISTR} \to 1$
 # as $X \to 1$. This is a property of the fitted power law far below the fitted concentrations (the cellulose factor goes as $((1-X)C_{CEL,0})^{0.03}$): the page states it only to
-# explain why $\Psi_{CISTR}(X)$ has no interior maximum, not as a prediction. The 76 mol % of the paper is therefore the value at a conversion the paper chose, not a maximum.
+# explain why $\Psi_{CISTR}(X)$ has no interior maximum, not as a prediction. The 76 mol % of the paper is therefore the value at a conversion the paper does not state, not a maximum.
 #
 # **Basis of the comparison.** The ranking of the paper is at equal conversion (CHOSEN basis of R3). At equal residence time (the basis of R4; the paper does not compare there) the stirred tank is *below* the PFR
 # for residence times shorter than the crossover with the PFR curve itself and above the PFR maximum beyond $\tau_x$; both are reported.
@@ -473,7 +473,7 @@ lap("validation")
 # Every number above is a claim with a break row that moves it, or is labelled structural. A row injects a defect through a call argument or a parameter
 # (never by editing a result): the six constants of the network (`eq16_as_printed`, `H_factor`, `E2H`, `k2RG`, the orders and activation energies), a heat-up
 # argument, or a defect in one route only (the march, `newton`, the conversion-domain integration, the exact Jacobian), which is what moves a route gap. A row on a shortened ladder is compared with the undefected shortened ladder.
-# The supremum of the break rows is computed by scipy (LSODA) instead of the pymrm march, to keep the page's runtime short: the break table moves it by far more than the two routes differ.
+# The supremum of the break rows is computed by scipy (LSODA, as for the robustness values) instead of the pymrm march, to keep the page's runtime short: the break table moves it by far more than the two routes differ.
 
 # %%
 ROWS = ["eq. 16 as printed (E2C in k2G)", "C_H+ = 2 C_H2SO4", "E2H = 120 kJ/mol", "k2RG = 0.0131 (one printed unit high)",
@@ -529,7 +529,7 @@ claims.exact("a_verdict", va, margin=va_margin, min_margin=0.005, note="X(0.76) 
 claims.value("a_X76_low_corner", adv_c["X76_low"], rtol=1e-6); claims.value("a_tau76_low_corner", adv_c["tau76_low"], rtol=1e-6)
 claims.exact("b_roots_150", cr150["n_cross"]); claims.exact("b_roots_200", cr200["n_cross"])
 claims.value("b_taux_150", cr150["cross"][1], rtol=1e-6); claims.value("b_taux_200", cr200["cross"][1], rtol=1e-6)
-claims.bound("b_dev", maxrel([(cr150["cross"][1], chk["cross_tau_min_150C"]), (cr200["cross"][1], chk["cross_tau_min_200C"])]), max=1e-6, basis="tolerance", note="tau_x against the check table (rtol 1e-7)")
+claims.bound("b_dev", maxrel([(cr150["cross"][1], chk["cross_tau_min_150C"]), (cr200["cross"][1], chk["cross_tau_min_200C"])]), max=1e-6, basis="tolerance", note="tau_x against the check table (rtol 1e-6)")
 claims.exact("b_window", vb, margin=vb_margin, min_margin=0.05, note="420 min < tau_x < 600 min at the printed values and both adverse corners")
 claims.value("b_taux_low_corner", adv_c["taux_low"], rtol=1e-6); claims.value("b_taux_high_corner", adv_c["taux_high"], rtol=1e-6)
 claims.count("d_below_count", below_e, 0.0, min_margin=1e-4, relative=False, note="equal-order variant: sigma_C sigma_G sigma_H minus Psi_CISTR at the 22 conversions")
@@ -680,7 +680,8 @@ lap("break rows 8-18")
 # %% [markdown]
 # ## What pymrm adds
 #
-# `pymrm.newton` with `pymrm.NumJac` solves every BDF2 step of the seven-species network and `newton` in ln C the stirred-tank balances;
+# `pymrm.newton` solves every BDF2 step, with a `pymrm.NumJac` Jacobian on the ladders that stay above 1e-6 of C_CEL,0 and the exact Jacobian on the marches that reach the finite extinction (NumJac's perturbation is a fixed 1e-6 for unknowns below 1, and the scaled species fall to about 1e-20); `newton` in ln C with an analytic derivative solves the stirred-tank balances. scipy LSODA gives the PFR supremum of the adverse corners, the robustness values and the break rows; the scipy event route gives the X = 99 % values at 0.1 M and at 200 °C.
+#
 # `pymrm.checks.find_roots` locates the maxima, the conversions, X(76 %) and the crossover as roots (and returns no root where the equal-order variant has none);
 # `pymrm.checks.observed_orders` reads the time-step ladders. The network is stiff (the HMF time scale is about 1 min against 24 min for cellulose at 150 °C) and not Lipschitz at zero
 # (orders 0.88 and 0.98): that is what pitfalls P9 and P7 are about, and why the page starts each Newton solve from a positive predictor, scales the unknowns by $C_{CEL,0}$ and uses
