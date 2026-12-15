@@ -1,0 +1,32 @@
+dataset_id: check-values
+title: "Independent check values for the I1.7 page's closed forms and quadratures (test condition T = Fig. 6 caption, irreversible case, Tinp 200 C, tauc 2.5 s)"
+status: complete
+
+source:
+  authors: ["Matros, Yu. Sh.", "Bunimovich, G. A."]
+  year: 1996
+  title: "Reverse-flow operation in fixed bed catalytic reactors"
+  container: "Catalysis Reviews - Science and Engineering 38(1) 1-68 (eqs. 17-23, 28, 31, 36, 37, the p. 24 rule and p. 26 stabilisation time; Fig. 6 caption p. 20)"
+  doi: 10.1080/01614949608006453
+  access: >
+    Closed forms and quadratures derived from the review's printed equations as the page corrects them (sign of the
+    reaction term of eqs. 17 and 19, u squared in eq. 22), computed by a separate script. Nothing is read from a
+    figure. No PDF and no page image is stored in this repository.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-8 to 1e-11) is the agreement the page's functions must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script i17_check_values.py (numpy and scipy, no pymrm, no page code), 2026-12-14"
+  date: 2026-12-14
+  estimated_error: "none beyond floating point (ODE tolerance 1e-13, root tolerances 1e-13 to 1e-15)"
+
+conditions: >
+  Test condition T: the Fig. 6 caption values with k0_ = 0 (the irreversible case of eq. 22; the rev_ rows use the
+  printed reversible caption), Tinp = 200 C = 473.15 K, tauc = 2.5 s, R = 8.314462618 J/(mol K), 0 C = 273.15 K,
+  eps_g/gamma = 1e-3 (p. 18).
+
+columns:
+  - {name: name, unit: "-", description: "quantity; prefixes irr_ (irreversible relaxed state), rev_ (printed reversible caption), eq31_, eq36_, eq28_, eq37_, p19_, p24_, eq40_, band_, bl_"}
+  - {name: value, unit: "see name", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

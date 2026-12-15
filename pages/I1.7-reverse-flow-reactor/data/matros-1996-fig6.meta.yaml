@@ -1,0 +1,30 @@
+dataset_id: matros-1996-fig6
+title: "Fig. 6(a) temperature and (b) conversion profiles of Matros and Bunimovich (1996), digitised"
+status: complete
+
+source:
+  authors: ["Matros, Yu. Sh.", "Bunimovich, G. A."]
+  year: 1996
+  title: "Reverse-flow operation in fixed bed catalytic reactors"
+  container: "Catalysis Reviews - Science and Engineering 38(1) 1-68, Fig. 6, p. 20"
+  doi: 10.1080/01614949608006453
+  access: "Article PDF held outside the repository (lawful access). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (points extracted; figure not reproduced)"
+
+acquisition:
+  method: digitised
+  tool: "dark-pixel runs in three-pixel-wide columns of a 300 dpi page render, axis calibration from the minor tick marks (own script)"
+  figure: "Fig. 6(a) curves 1 to 3 (T in C) and Fig. 6(b) curves 2 and 3 (conversion in %), tau_c from 0.05 to 2.45 s every 0.1 s; columns where a curve label or a figure letter overlaps the curves are left out; curve 1 of (b) hugs the axis and is not digitised"
+  operator: "Claude Sonnet 5.5 (assisted), 2026-12-14"
+  date: 2026-12-14
+  estimated_error: "+-5 K in T and +-2 % in conversion (line width of 3 to 5 pixels is 3 to 5 K and about 1 %, plus a calibration offset of 2 to 4 K: curve 1, which the figure draws at the level of the inlet, reads 201 to 205 C); +-0.02 s in tau_c. The inlet temperature of the figure is not printed; it is not used to calibrate."
+
+columns:
+  - {name: quantity, unit: "-", description: "T_C (temperature in C, panel a) or x_percent (conversion in %, panel b)"}
+  - {name: curve, unit: "-", description: "curve number printed in the figure (1 lower, 2 middle, 3 upper state)"}
+  - {name: tau_s, unit: "s", description: "abscissa tau_c as labelled in the figure"}
+  - {name: value, unit: "C or %", description: "digitised ordinate"}
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is covered
+  by Art. 15n Auteurswet (DSM Art. 3). The original figure image is NOT reproduced. Overlay only; no result rests on these points.

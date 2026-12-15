@@ -4,16 +4,7 @@ title: Reverse-flow reactor
 catalog_reference: Matros & Bunimovich, Catal. Rev. 38 (1996)
 priority: P1
 tier: T1
-structures: S4
 status: unclaimed
-reference:
-  authors: ["Matros, Y. Sh.", "Bunimovich, G. A."]
-  year: 1996
-  container: Catalysis Reviews 38(1) 1–68
-  doi: 10.1080/01614949608006453
-  note: >
-    Unchanged from the 2026-07-31 record and still NOT verified against a
-    document - the paper is not on disk.
 paper:
   on_disk: Matros1996-reverse-flow-fixed-bed-catalytic-reactors-CatalRev38-1.pdf
   open_access: null
@@ -26,6 +17,39 @@ near_miss_on_disk: >
   Froment, G. F., Can. J. Chem. Eng. 74 (1996) 729-734. Arrived 2026-08-05.
   Recorded so nobody identifies it twice. It is mapped to D3.3; it is NOT C2.5
   (see queue_cases/C2.5.yaml) and it is not, on its own, I1.7.
-notes: null
-updated: '2026-12-13'
-doi_source: 'crossref-auto — unverified.'
+updated: '2026-12-14'
+source_decision: 'PLANNER 2026-12-14 FROM THE PAGE IMAGES (300 DPI). ONE DOCUMENT, ON DISK, READ: YU. SH. MATROS AND
+  G. A. BUNIMOVICH, "REVERSE-FLOW OPERATION IN FIXED BED CATALYTIC REACTORS", CATAL. REV.-SCI. ENG. 38(1), 1-68
+  (1996), MARCEL DEKKER (AUTHORS AS PRINTED: YURII SH. MATROS, GRIGORI A. BUNIMOVICH, MATROS TECHNOLOGIES,
+  CHESTERFIELD, MISSOURI); DOI 10.1080/01614949608006453 PRINTED ON THE PUBLISHER COVER SHEET (PDF 1).
+  JOURNAL PAGE = PDF PAGE - 1. READ: PP. 1-2 (CONTENTS), 10-27 (SECTION III A-D: MODELS, RELAXED STEADY STATE,
+  ESTIMATES), 48-49 (VOC), 58-60 (NOTATION, GROUPS). PRINTS: THE PSEUDOHOMOGENEOUS MODEL EQS 1-5 WITH THE
+  QUASI-STEADY MASS BALANCE EQ 7 AND THE CYCLE BALANCE EQ 6; THE REFLECTION RULE FOR THE CYCLE (P. 14); BORESKOV
+  ET AL.S RELAXED STEADY STATE EQS 17-21 (T_C -> 0); THE TMAX-CONVERSION RELATION EQ 22 (IRREVERSIBLE) AND THE
+  FRANK-KAMENETSKII STEP EQ 23; THE CREEPING-FRONT BALANCE EQ 28; THE ESTIMATES EQS 31, 32, 36, 37, THE UNNUMBERED
+  CYCLE-DURATION RULE (P. 24) AND STABILISATION TIME (P. 26); ONE COMPLETE PARAMETER SET (FIG. 6 CAPTION) WITH FIGS 6 AND 7 (THE
+  AUTHORS OWN RELAXED CALCULATIONS, P. 19). NOT PRINTED: TINP AND THE BED OF FIG. 6, GAMMA, U AND LAMBDA_EF
+  SEPARATELY, R, ANY SWITCHED-BED (FINITE T_C) RESULT WITH NUMBERS, ANY VOC KINETICS. MISPRINTS: EQ 17 AND EQ 19
+  SIGN; EQ 22 U FOR U^2 (UNITS); EQ 6 UPPER LIMITS; EQ 23 THETA; EQS 2, 7 RHO FOR C_INP; FIG. 7 CURVES 4 AND 5 BOTH
+  300 C; P. 23 "TWO TIMES LESS" AGAINST M = 2 OF EQ 31. FIG. 6 IS NOT REPRODUCED BY ITS OWN CAPTION (UPPER STATE
+  475.7 C, 91.1 % AGAINST ABOUT 510 C, 96 % READ OFF THE FIGURE). THE REVIEWED ORIGINALS (BORESKOV ET AL. [71],
+  MATROS [20], EIGENBERGER AND NIEKEN [29, 53], WICKE AND VORTMEYER [92], SNYDER AND SUBRAMANIAM [117]) ARE CITED
+  BY THE REVIEW, NOT ON DISK, NOT CONSULTED, NOT NEEDED. THE 1995 CES PAPER (D3.10) IS NOT USED. CASE-FILE
+  CORRECTIONS: THE PAPER IS ON DISK (THE NOTE SAID NOT); TITLE ADDED; CONTAINER AS PRINTED; DOI VERIFIED; STRUCTURES
+  S4 -> S3+S4+S10.'
+structures: S3+S4+S10
+reference:
+  authors: ["Matros, Yu. Sh.", "Bunimovich, G. A."]
+  year: 1996
+  title: Reverse-flow operation in fixed bed catalytic reactors
+  container: Catalysis Reviews - Science and Engineering 38(1) 1-68 (Marcel Dekker)
+  doi: 10.1080/01614949608006453
+  note: >
+    Verified 2026-12-14 against the page images: title and running head (PDF 2, journal p. 1), DOI on the
+    publisher cover sheet (PDF 1). Journal page = PDF page - 1.
+doi_source: 'publisher cover sheet (PDF 1), checked by the planner 2026-12-14'
+notes: 'Tests the review''s switching rules (eq. 37, the p. 24 cycle rule and the p. 19 limit) against a pymrm solution of the
+  switched bed at cyclic steady state, anchored by Boreskov''s relaxed steady state (eqs 17-22, corrected) as the
+  fast-switching limit, at the Fig. 6 parameter set with the reverse rate removed (the case of eq. 22). Fig. 6 itself
+  is solved at its caption (relaxed only) and does not match its curves; overlay only. The VOC statement "dT_ad as
+  low as 20-30 C" (p. 49) is not tested (no VOC kinetics or bed printed). D3.10 owns the SO2 paper.'
