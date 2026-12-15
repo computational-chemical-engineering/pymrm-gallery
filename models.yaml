@@ -6686,6 +6686,78 @@ models:
       status: complete
     related: [J1.5, J1.6, J1.8, A2.3, A2.4, A2.6]
 
+  - id: J1.11
+    slug: skarstrom-psa-cycle
+    title: "Skarstrom's purge rule: where equilibrium theory puts the boundary of a PSA cycle"
+    description: >
+      Skarstrom's 1960 patent sizes the purge of a heatless drier by equating the actual volume of low-pressure purge
+      with that of the high-pressure total primary effluent. This page derives where the equilibrium theory of the
+      cycle puts that boundary, finds it again as an extrapolated root of the one-cycle patch drift in pymrm, and
+      compares it with the purge target from the finite-rate cyclic steady state.
+    section: J
+    status: published
+    page: pages/J1.11-skarstrom-psa-cycle/
+    tier: T0
+    priority: P2
+    structures: [S4, S7]
+    phases: [gas-solid]
+    predicts:
+      - the critical purge-to-feed ratio of a Skarstrom cycle, (P_H/P_L)^beta' by actual volume and (P_L/P_H)^(1-beta')
+        by moles, of which Skarstrom's balance is the limit beta' -> 0
+      - the equilibrium cyclic steady state of the four-step cycle (feed pressurisation, feed, countercurrent blowdown,
+        purge), with closed-form front positions plotted alongside pymrm profiles and a quantitative check of the
+        relative product concentration at gamma = 0.3 and Pe = infinity
+      - whether 10 % more or less purge than the equilibrium boundary meets the stated cleaning or filling criterion, and
+        what Skarstrom's equality leaves in the product for CO2 on silica gel
+      - the purge needed for a chosen product purity at Ruthven's printed LDF and dispersion values, with the second
+        bed supplying the purge
+    pymrm_api:
+      - construct_convflux_upwind
+      - construct_grad
+      - construct_div
+      - construct_coefficient_matrix
+      - compute_boundary_values
+      - describe_bc
+      - find_roots
+      - observed_orders
+    reference:
+      authors: ["Skarstrom, C. W."]
+      year: 1960
+      container: "US Patent 2,944,627, Method and apparatus for fractionating gaseous mixtures by adsorption (filed
+        Feb. 12, 1958; Esso Research and Engineering Company)"
+      doi: null
+    reference_read_from:
+      authors: ["Ruthven, D. M."]
+      year: 1984
+      container: "Principles of Adsorption and Adsorption Processes, Wiley-Interscience, New York, section 11.3,
+        pp. 361-368, ISBN 0-471-86606-7"
+      doi: null
+      note: >
+        Second document, not a reprint of the patent: equilibrium theory (eqs. 11.5-11.9, Fig. 11.20), the dynamic
+        model (Table 11.4) and the parameter set (Table 11.5) read from its page images.
+    origin_not_consulted:
+      - authors: ["Shendalman, L. H.", "Mitchell, J. E."]
+        container: "Chemical Engineering Science 27, 1449 (1972) (Ruthven ref. 26)"
+        note: "Not on disk, not read; the page uses Ruthven's presentation of the equilibrium theory with the correction to eq. 11.8."
+      - authors: ["Chan, Y. N. I.", "Hill, F. B.", "Wong, Y. W."]
+        container: "Chemical Engineering Science 36, 243 (1981) (Ruthven ref. 27)"
+        note: "Not on disk, not read; Ruthven attributes the results in Fig. 11.20 to Chan, Hill and Wong; the page derives the ratio."
+      - authors: ["Mitchell, J. E.", "Shendalman, L. H."]
+        container: "AIChE Symposium Series 69(134), 25 (1973) (Ruthven ref. 29)"
+        note: "Not on disk; Table 11.5 is used as Ruthven prints it; no experimental point is reproduced."
+      - authors: ["Raghavan, N. S.", "Hassan, M. M.", "Ruthven, D. M."]
+        container: "AIChE Journal, in press in 1984 (Ruthven ref. 31)"
+        note: "Not on disk; Table 11.4 is Ruthven's summary of their model."
+    data:
+      tier: 2
+      method: table
+      status: complete
+      note: >
+        Printed numbers from Ruthven's Table 11.5, the Fig. 11.21 caption and the Fig. 11.22 legend, and the patent's
+        worked examples. Digitised Fig. 11.20(a) points supply the overlay and its deviation comparisons. The patent
+        prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
+    related: [J1.9, J1.10, J1.5]
+
   - id: J2.1
     slug: hulburt-katz-population-balance
     title: "Population balance equation"

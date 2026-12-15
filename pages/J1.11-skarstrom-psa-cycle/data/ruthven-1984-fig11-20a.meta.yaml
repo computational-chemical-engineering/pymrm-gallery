@@ -1,0 +1,30 @@
+dataset_id: ruthven-1984-fig11-20a
+title: "Critical purge/feed against P_H/P_L, one curve per beta' (Ruthven 1984, Fig. 11.20(a)), digitised"
+status: complete
+
+source:
+  authors: ["Ruthven, D. M."]
+  year: 1984
+  title: "Principles of Adsorption and Adsorption Processes"
+  container: "Wiley-Interscience, New York; Fig. 11.20(a), p. 364 (reprinted after Chan, Hill and Wong, Chem. Eng. Sci. 36, 1981; the original was not consulted)"
+  doi: null
+  access: "Book held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (points extracted; figure not reproduced)"
+
+acquisition:
+  method: digitised
+  tool: "dark-pixel runs on a 300 dpi page render, axis calibration from the tick marks (own script)"
+  figure: "Fig. 11.20(a)"
+  operator: "Claude Opus 5.5 (assisted), 2026-12-14"
+  date: 2026-12-14
+  estimated_error: "about +-0.02 in the ordinate (line width plus a calibration offset of about 0.01); +-0.1 in P_H/P_L. The beta' = 1 line reads 0.988 at every abscissa. The basis of the ratio (moles, standard or actual volume) is not printed."
+
+columns:
+  - {name: beta_prime, unit: "-", description: "eq. 11.9 parameter of the curve"}
+  - {name: PH_over_PL, unit: "-", description: "pressure ratio"}
+  - {name: critical_purge_feed, unit: "-", description: "digitised ordinate"}
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is covered
+  by Art. 15n Auteurswet (DSM Art. 3). The original figure image is NOT reproduced. Overlay and consistency count only;
+  no result rests on these points.
