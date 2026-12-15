@@ -1,0 +1,31 @@
+dataset_id: beetstra-2007-table2
+title: "Table 2 of Beetstra, van der Hoef and Kuipers (2007): relative deviations of 35 lattice-Boltzmann drag values from three correlations"
+status: complete
+
+source:
+  authors: ["Beetstra, R.", "van der Hoef, M. A.", "Kuipers, J. A. M."]
+  year: 2007
+  title: "Drag force of intermediate Reynolds number flow past mono- and bidisperse arrays of spheres"
+  container: "AIChE Journal 53(2) 489-501, Table 2 on journal page 498"
+  doi: "10.1002/aic.11065"
+  access: "Institutional subscription (lawful access). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts transcribed; table not reproduced as an image)"
+
+acquisition:
+  method: table
+  figure: "Table 2, journal page 498 (PDF page 10)"
+  operator: "Claude Sonnet 5.5 (assisted), read from a 300 dpi page image; the plan agent's independent reading of the same image agrees at every entry"
+  date: 2026-12-15
+  estimated_error: >
+    none (transcription). Every entry is a string with three decimals and its sign read from the image; the text layer
+    of the PDF drops the minus signs, so the cross-check compares magnitudes: the multiset of the 105 magnitudes equals the
+    multiset of the numbers in the text layer (105 of 105). The sign of each entry rests on the image alone.
+
+columns:
+  - {name: Re, unit: "-", description: "particle Reynolds number of the simulation cell, as printed (string)"}
+  - {name: phi, unit: "-", description: "solids volume fraction, as printed (string)"}
+  - {name: row, unit: "-", description: "top (eq. 17), middle ('correlation (7) by Hill et al.'), bottom (Wen and Yu / Ergun)"}
+  - {name: deviation, unit: "-", description: "relative deviation (F_sim - F)/F_sim of the lattice-Boltzmann drag from that correlation, as printed (string, signed)"}
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); the table is not reproduced as an image.
