@@ -1,0 +1,825 @@
+{
+  "page": "A1.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_items_within_half_unit": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.0999999999999881,
+      "min_margin": 0.05
+    },
+    "r1_items_total": {
+      "kind": "exact",
+      "value": 7,
+      "structural": true,
+      "note": "the number of printed arithmetic items listed in the table"
+    },
+    "r1_ergun_alpha_phi05": {
+      "kind": "value",
+      "value": 0.3888888888888889,
+      "rtol": 0.001
+    },
+    "r1_fig2_const_phi05": {
+      "kind": "value",
+      "value": 0.228925,
+      "rtol": 0.001
+    },
+    "r1_fig2_const_miss": {
+      "kind": "value",
+      "value": 0.008575,
+      "rtol": 0.001
+    },
+    "r1_fig2_dF_phi05": {
+      "kind": "value",
+      "value": 2.0,
+      "rtol": 0.001
+    },
+    "r1_B9_identity_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "note": "eq. 17 at phi = 0 against the p. 498 form with the exact coefficient"
+    },
+    "r1_hkl_conversion_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-14,
+      "basis": "identity",
+      "structural": true,
+      "note": "algebraic identity: (1 - phi) F3/2 expands to the three coefficients of eq. 7"
+    },
+    "r2_cells": {
+      "kind": "exact",
+      "value": 35,
+      "structural": true,
+      "note": "rows of the transcribed table"
+    },
+    "r2_max_abs": {
+      "kind": "value",
+      "value": 0.08,
+      "rtol": 0.01
+    },
+    "r2_mean_abs": {
+      "kind": "value",
+      "value": 0.031142857142857146,
+      "rtol": 0.01
+    },
+    "r2_verdict_8": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.0050000000000000044,
+      "min_margin": 0.001
+    },
+    "r2_verdict_3": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.0038571428571428576,
+      "min_margin": 0.001
+    },
+    "r2_top_reproduced": {
+      "kind": "bound",
+      "value": 1.457167719820518e-16,
+      "max": 1e-14,
+      "basis": "identity",
+      "structural": true,
+      "note": "F_sim reproduces the printed top row by construction"
+    },
+    "r2_Fsim_T": {
+      "kind": "value",
+      "value": 31.786608869328912,
+      "rtol": 1e-06
+    },
+    "r2_Fsim_phi06_Re1049": {
+      "kind": "value",
+      "value": 454.6478691784858,
+      "rtol": 0.001
+    },
+    "r2_middle_outside": {
+      "kind": "exact",
+      "value": 31
+    },
+    "r2_middle_max_gap": {
+      "kind": "value",
+      "value": 0.04352238407113673,
+      "rtol": 0.01
+    },
+    "r2_bottom_re21_within": {
+      "kind": "exact",
+      "value": 4
+    },
+    "r2_bottom_re21_total": {
+      "kind": "exact",
+      "value": 5,
+      "structural": true,
+      "note": "phi >= 0.3 cells at Re = 21 in the table"
+    },
+    "r2_bottom_max_gap": {
+      "kind": "value",
+      "value": 0.03249234145368263,
+      "rtol": 0.01
+    },
+    "r2_phi02_Re21_beta_minus_assumed": {
+      "kind": "value",
+      "value": 0.021887560438432985,
+      "rtol": 0.05
+    },
+    "r2_phi02_Re21_implied_ergun_b": {
+      "kind": "value",
+      "value": 1.359019661209065,
+      "rtol": 0.01
+    },
+    "r2_phi02_Re105_beta_minus_assumed": {
+      "kind": "value",
+      "value": 0.025279846774215464,
+      "rtol": 0.05
+    },
+    "r2_phi02_Re105_implied_ergun_b": {
+      "kind": "value",
+      "value": 0.8907615858325668,
+      "rtol": 0.01
+    },
+    "r2_phi02_Re210_beta_minus_assumed": {
+      "kind": "value",
+      "value": 0.01900774104301206,
+      "rtol": 0.05
+    },
+    "r2_phi02_Re210_implied_ergun_b": {
+      "kind": "value",
+      "value": 0.7261188860462224,
+      "rtol": 0.01
+    },
+    "r3_eq21_mean_dev": {
+      "kind": "value",
+      "value": 0.040035496687891955,
+      "rtol": 0.01
+    },
+    "r3_eq21_max_dev": {
+      "kind": "value",
+      "value": 0.10205014095154578,
+      "rtol": 0.05
+    },
+    "r3_verdict_tang_4pct": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.004964503312108043,
+      "min_margin": 0.001
+    },
+    "r3_pairs100_agree": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.004500016919878558,
+      "min_margin": 0.001
+    },
+    "r3_pairs100_disagree": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.004500016919878558,
+      "min_margin": 0.001
+    },
+    "r3_pairs100_undecided": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.004500016919878558,
+      "min_margin": 0.001
+    },
+    "r3_pairs100_total": {
+      "kind": "exact",
+      "value": 6,
+      "structural": true,
+      "note": "cells with a near-matching pair"
+    },
+    "r3_pairs200_disagree": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.004500016919878558,
+      "min_margin": 0.001
+    },
+    "r3_pairs200_total": {
+      "kind": "exact",
+      "value": 6,
+      "structural": true,
+      "note": "cells with a near-matching pair"
+    },
+    "r3_pairs1000_disagree": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.004500016919878558,
+      "min_margin": 0.001
+    },
+    "r3_pairs1000_total": {
+      "kind": "exact",
+      "value": 8,
+      "structural": true,
+      "note": "cells with a near-matching pair"
+    },
+    "r3_spread_holds": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.004500016919878558,
+      "min_margin": 0.001
+    },
+    "r3_ratio1000_min_eq21": {
+      "kind": "value",
+      "value": 1.5448701482285443,
+      "rtol": 0.01
+    },
+    "r3_ratio1000_max_eq21": {
+      "kind": "value",
+      "value": 2.137246148719398,
+      "rtol": 0.01
+    },
+    "r3_ratio1000_min_eq17": {
+      "kind": "value",
+      "value": 1.5345673049570745,
+      "rtol": 0.01
+    },
+    "r3_ratio1000_max_eq17": {
+      "kind": "value",
+      "value": 2.0919838506797186,
+      "rtol": 0.01
+    },
+    "r3_factor_holds": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.034567304957074496,
+      "min_margin": 0.01
+    },
+    "r3_ratio_T": {
+      "kind": "value",
+      "value": 1.1328001674035737,
+      "rtol": 0.01
+    },
+    "r3_ratio_phi01_Re105": {
+      "kind": "value",
+      "value": 0.9456353550759897,
+      "rtol": 0.01
+    },
+    "r3_z_phi03_Re105_eq21": {
+      "kind": "value",
+      "value": 3.216826841898181,
+      "rtol": 0.01
+    },
+    "r3_z_phi03_Re105_eq17": {
+      "kind": "value",
+      "value": 2.9954999830801214,
+      "rtol": 0.01
+    },
+    "r3_ten_over_tang_min": {
+      "kind": "value",
+      "value": 0.778373818798756,
+      "rtol": 0.01
+    },
+    "r3_ten_over_tang_max": {
+      "kind": "value",
+      "value": 0.9186940765646303,
+      "rtol": 0.01
+    },
+    "r3_ten_below_count": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.24612749092020136,
+      "min_margin": 0.05
+    },
+    "r3_ten_total": {
+      "kind": "exact",
+      "value": 9,
+      "structural": true,
+      "note": "cells at Re = 100 with phi up to 0.5"
+    },
+    "r3_ten_below_holds": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.24612749092020136,
+      "min_margin": 0.05
+    },
+    "r3_ten_over_beetstra_max": {
+      "kind": "value",
+      "value": 0.8465259908053874,
+      "rtol": 0.01
+    },
+    "r3_ten_over_eq17_phi02_Re300": {
+      "kind": "value",
+      "value": 0.6458659164134624,
+      "rtol": 0.01
+    },
+    "r4_rebed_T": {
+      "kind": "value",
+      "value": 105.40418959312036,
+      "rtol": 0.0001
+    },
+    "r4_stokes_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "closed form against the find_roots root, at the test condition"
+    },
+    "r4_inertial_gap": {
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "closed form against the find_roots root, at the test condition"
+    },
+    "r4_n0_phi0.1": {
+      "kind": "value",
+      "value": 9.42242444705393,
+      "rtol": 0.01
+    },
+    "r4_n0_phi0.4": {
+      "kind": "value",
+      "value": 5.83368449836843,
+      "rtol": 0.01
+    },
+    "r4_n0_phi0.6": {
+      "kind": "value",
+      "value": 4.965469266320131,
+      "rtol": 0.01
+    },
+    "r4_n_inf_T": {
+      "kind": "value",
+      "value": 2.3514624676530955,
+      "rtol": 0.01
+    },
+    "r4_stokes_velocity_ratio_RZ": {
+      "kind": "value",
+      "value": 0.5462621052259434,
+      "rtol": 0.01
+    },
+    "r4_wy_index_viscous": {
+      "kind": "value",
+      "value": 4.7,
+      "rtol": 0.01
+    },
+    "r4_wy_index_inertial": {
+      "kind": "value",
+      "value": 2.3499999999999988,
+      "rtol": 0.01
+    },
+    "r4_wy_gap": {
+      "kind": "bound",
+      "value": 1.3322676295501878e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "root-solver index against (1 + beta)/(1 + s)"
+    },
+    "r4_gap_phi06_Re1000": {
+      "kind": "value",
+      "value": 1.553069426822443,
+      "rtol": 0.01
+    },
+    "r4_gap_phi04_Re100": {
+      "kind": "value",
+      "value": 1.0741655393967269,
+      "rtol": 0.01
+    },
+    "r4_gap_max": {
+      "kind": "value",
+      "value": 1.553069426822443,
+      "rtol": 0.01
+    },
+    "r4_gap_maxabslog_le100": {
+      "kind": "value",
+      "value": 0.08300625587627486,
+      "rtol": 0.01
+    },
+    "r4_gap_minabslog_ge500": {
+      "kind": "value",
+      "value": 0.15570714203262012,
+      "rtol": 0.01
+    },
+    "r4_gap_frac_le100": {
+      "kind": "value",
+      "value": 0.0865486058406213,
+      "rtol": 0.01
+    },
+    "r4_together_holds": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.016993744123725146,
+      "min_margin": 0.005
+    },
+    "r4_apart_holds": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.055707142032620116,
+      "min_margin": 0.01
+    },
+    "r4_rz_SN_in": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_SN_above": {
+      "kind": "exact",
+      "value": 46,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_SN_below": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_phi06_Re1000_SN": {
+      "kind": "value",
+      "value": 596.7957145065943,
+      "rtol": 0.01
+    },
+    "r4_rz_eq17phi0_in": {
+      "kind": "exact",
+      "value": 28,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_eq17phi0_above": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_eq17phi0_below": {
+      "kind": "exact",
+      "value": 22,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_phi06_Re1000_eq17phi0": {
+      "kind": "value",
+      "value": 510.0874761591356,
+      "rtol": 0.01
+    },
+    "r4_rz_White_in": {
+      "kind": "exact",
+      "value": 31,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_White_above": {
+      "kind": "exact",
+      "value": 26,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_White_below": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_phi06_Re1000_White": {
+      "kind": "value",
+      "value": 566.7502778803113,
+      "rtol": 0.01
+    },
+    "r4_rz_above_all": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_all": {
+      "kind": "exact",
+      "value": 21,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_total": {
+      "kind": "exact",
+      "value": 66,
+      "structural": true,
+      "note": "Tang cells"
+    },
+    "r4_rz_undecided_holds": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 12.0,
+      "min_margin": 1.0
+    },
+    "r4_roots_max": {
+      "kind": "exact",
+      "value": 1,
+      "structural": true,
+      "note": "find_roots raises unless it returns exactly one root; a count other than 1 stops the page"
+    }
+  },
+  "quoted": {
+    "r2_max_abs": [
+      "0.080"
+    ],
+    "r2_mean_abs": [
+      "0.031"
+    ],
+    "r2_cells": [
+      "35"
+    ],
+    "r3_pairs100_agree": [
+      "4"
+    ],
+    "r3_pairs100_total": [
+      "6"
+    ],
+    "r3_pairs200_disagree": [
+      "6"
+    ],
+    "r3_pairs1000_disagree": [
+      "8"
+    ],
+    "r3_ratio1000_min_eq21": [
+      "1.5"
+    ],
+    "r3_ratio1000_max_eq21": [
+      "2.1"
+    ],
+    "r3_ten_below_count": [
+      "8"
+    ],
+    "r3_ten_total": [
+      "9"
+    ],
+    "r4_gap_phi06_Re1000": [
+      "1.55"
+    ],
+    "r4_gap_frac_le100": [
+      "8.7 %"
+    ],
+    "r4_rz_same_all": [
+      "21"
+    ],
+    "r4_rz_total": [
+      "66"
+    ]
+  },
+  "breaks": {
+    "r1_items_within_half_unit": [
+      "Ergun b = 1.5 instead of 1.75"
+    ],
+    "r1_ergun_alpha_phi05": [
+      "Ergun b = 1.5 instead of 1.75"
+    ],
+    "r2_bottom_max_gap": [
+      "Ergun b = 1.5 instead of 1.75",
+      "Wen-Yu beta = 2.7",
+      "Ergun a = 180"
+    ],
+    "r1_B9_identity_gap": [
+      "phi = 0 limit with the rounded 0.145"
+    ],
+    "r1_fig2_dF_phi05": [
+      "eq. 8 term dF left out of eq. 7"
+    ],
+    "r2_middle_max_gap": [
+      "eq. 8 term dF left out of eq. 7",
+      "middle row compared with the top row"
+    ],
+    "r1_fig2_const_phi05": [
+      "Hill's F3 used without the conversion"
+    ],
+    "r1_fig2_const_miss": [
+      "Hill's F3 used without the conversion"
+    ],
+    "r2_max_abs": [
+      "8 % and 3 % counted on the middle row"
+    ],
+    "r2_mean_abs": [
+      "8 % and 3 % counted on the middle row"
+    ],
+    "r2_verdict_8": [
+      "8 % and 3 % counted on the middle row"
+    ],
+    "r2_verdict_3": [
+      "8 % and 3 % counted on the middle row"
+    ],
+    "r2_Fsim_T": [
+      "deviation sign reversed (F_sim = F (1 + d))"
+    ],
+    "r2_Fsim_phi06_Re1049": [
+      "deviation sign reversed (F_sim = F (1 + d))"
+    ],
+    "r2_middle_outside": [
+      "middle row compared with the top row"
+    ],
+    "r2_phi02_Re21_beta_minus_assumed": [
+      "Wen-Yu beta = 2.7"
+    ],
+    "r2_phi02_Re105_beta_minus_assumed": [
+      "Wen-Yu beta = 2.7"
+    ],
+    "r2_phi02_Re210_beta_minus_assumed": [
+      "Wen-Yu beta = 2.7"
+    ],
+    "r2_bottom_re21_within": [
+      "Ergun a = 180"
+    ],
+    "r2_phi02_Re21_implied_ergun_b": [
+      "Ergun a = 180"
+    ],
+    "r2_phi02_Re105_implied_ergun_b": [
+      "Ergun a = 180"
+    ],
+    "r2_phi02_Re210_implied_ergun_b": [
+      "Ergun a = 180"
+    ],
+    "r3_pairs100_agree": [
+      "Beetstra's SD read as 25 %",
+      "no rescaling of Tang's value to Beetstra's Re"
+    ],
+    "r3_pairs100_disagree": [
+      "Beetstra's SD read as 25 %",
+      "no rescaling of Tang's value to Beetstra's Re"
+    ],
+    "r3_pairs100_undecided": [
+      "Beetstra's SD read as 25 %",
+      "no rescaling of Tang's value to Beetstra's Re"
+    ],
+    "r3_pairs200_disagree": [
+      "Beetstra's SD read as 25 %"
+    ],
+    "r3_pairs1000_disagree": [
+      "Beetstra's SD read as 25 %"
+    ],
+    "r3_spread_holds": [
+      "Beetstra's SD read as 25 %"
+    ],
+    "r3_z_phi03_Re105_eq21": [
+      "Beetstra's SD read as 25 %"
+    ],
+    "r3_z_phi03_Re105_eq17": [
+      "Beetstra's SD read as 25 %"
+    ],
+    "r3_ten_below_count": [
+      "Beetstra's SD read as 25 %",
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_ten_below_holds": [
+      "Beetstra's SD read as 25 %",
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_eq21_mean_dev": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r3_eq21_max_dev": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r3_verdict_tang_4pct": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r3_ratio_T": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r3_ratio_phi01_Re105": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r3_ratio1000_min_eq21": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r3_ratio1000_max_eq21": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r3_ratio1000_min_eq17": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r3_ratio1000_max_eq17": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r4_gap_phi06_Re1000": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r4_gap_phi04_Re100": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r4_gap_max": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r4_gap_maxabslog_le100": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r4_gap_minabslog_ge500": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "eq. 17 root read on the interstitial Re (that route only)",
+      "eq. 21 used in the eq. 17 root (that route only)"
+    ],
+    "r4_gap_frac_le100": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r4_together_holds": [
+      "Tang's F read as the total force (times 1 - phi)",
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r3_factor_holds": [
+      "Tang's F divided by (1 - phi)"
+    ],
+    "r3_ten_over_tang_min": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_ten_over_tang_max": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_ten_over_beetstra_max": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_ten_over_eq17_phi02_Re300": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r4_rebed_T": [
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r4_apart_holds": [
+      "eq. 21 used in the eq. 17 root (that route only)"
+    ],
+    "r4_stokes_gap": [
+      "closed viscous limit drops 1 - phi (closed form only)"
+    ],
+    "r4_inertial_gap": [
+      "asymptote with 0.44 for 0.413 (asymptote only)"
+    ],
+    "r4_wy_index_viscous": [
+      "Wen-Yu exponent sign flipped"
+    ],
+    "r4_wy_index_inertial": [
+      "Wen-Yu exponent sign flipped"
+    ],
+    "r4_wy_gap": [
+      "Wen-Yu exponent sign flipped"
+    ],
+    "r4_rz_SN_in": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_SN_above": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_SN_below": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_eq17phi0_in": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_eq17phi0_above": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_eq17phi0_below": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_White_in": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_White_above": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_White_below": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_above_all": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_same_all": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_undecided_holds": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_phi06_Re1000_SN": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_phi06_Re1000_eq17phi0": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_phi06_Re1000_White": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_n0_phi0.1": [
+      "Stokes coefficient 15 instead of 10 (closed forms)"
+    ],
+    "r4_n0_phi0.4": [
+      "Stokes coefficient 15 instead of 10 (closed forms)"
+    ],
+    "r4_n0_phi0.6": [
+      "Stokes coefficient 15 instead of 10 (closed forms)"
+    ],
+    "r4_stokes_velocity_ratio_RZ": [
+      "Stokes coefficient 15 instead of 10 (closed forms)"
+    ],
+    "r4_n_inf_T": [
+      "3 phi (1 - phi) term replaced by 2 phi (1 - phi) (inertial index)"
+    ]
+  },
+  "rows": {
+    "defined": 22,
+    "recorded": 22
+  }
+}

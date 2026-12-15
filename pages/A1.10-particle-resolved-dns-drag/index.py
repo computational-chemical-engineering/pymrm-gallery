@@ -1,0 +1,489 @@
+# ---
+# jupyter:
+#   jupytext:
+#     cell_metadata_filter: -all
+#     formats: ipynb,py:percent
+#     text_representation:
+#       extension: .py
+#       format_name: percent
+#       format_version: '1.3'
+#       jupytext_version: 1.19.6
+#   kernelspec:
+#     display_name: Python 3
+#     language: python
+#     name: python3
+# ---
+
+# %% [markdown]
+# ---
+# title: "Drag from particle-resolved DNS: Beetstra's law against its own data, the next DNS, and a bed"
+# description: "Beetstra, van der Hoef and Kuipers fitted one drag law to 35 lattice-Boltzmann simulations of static random sphere arrays. This page recovers those simulations from the printed deviation table, sets them beside a later DNS in the same normalisation and a third DNS law, and carries the difference into the force balance of a homogeneously expanded bed."
+# categories: [sec:A, struct:S3, tier:T1, data:tier2, phase:gas-solid]
+# date: 2026-12-15
+# ---
+#
+# # Drag from particle-resolved DNS: Beetstra's law against its own data, the next DNS, and a bed
+#
+# **Catalog ID:** `A1.10` · **Structures:** `S3` (algebraic closures and one scalar force balance; no operator, grid or solve) · **Tier:** T1
+#
+# **Eq. 17 reproduces Beetstra's own simulations to the printed 8 % (largest deviation 0.080, mean 0.031 over the 35 cells of Table 2), but that is not the uncertainty a user inherits. Against Tang et al.'s DNS of the same kind of arrays in the same normalisation, Beetstra's recovered data agree within three combined standard deviations at 4 of the 6 cells near Re = 100 and differ beyond three at all 6 cells near Re = 200 and all 8 near Re = 1000, by a factor of 1.5 to 2.1 at Re = 1049.4; Tenneti's law sits below Tang's data beyond three standard deviations at 8 of the 9 cells at Re = 100 with phi up to 0.5. Through the expansion balance F Re = (1 - phi) Ar/18 (derived here; Beetstra's two beta-n rules are its limits), the gap becomes a factor of up to 1.55 in the gas velocity that holds the same bed at phi = 0.6, against at most 8.7 % at Re <= 100. Richardson-Zaki cannot arbitrate: its position relative to the two DNS velocities is the same under three single-sphere laws at only 21 of the 66 cells.**
+#
+# Every verdict has its rule fixed before the run and prints its margin. pymrm contributes little here (`find_roots`), and the page says so plainly.
+
+# %%
+# Bootstrap: the pymrm this page was checked with, and the gallery files it was
+# published with. Works in a checkout, in CI and on a fresh Colab VM.
+GALLERY_REF = "main"  # replaced by the release tag at publication
+PYMRM = ">=3.4.0,<4"  # equals meta.yaml pymrm_min_version, up to the next major
+PAGE = "A1.10-particle-resolved-dns-drag"  # equals the page directory
+
+import os, sys, urllib.request
+from pathlib import Path
+_shared = next((p / "shared" for p in (Path.cwd(), *Path.cwd().parents)
+                if (p / "shared" / "gallery_bootstrap.py").is_file()), None)
+if _shared is None:
+    _shared = (Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+               / "pymrm-gallery" / GALLERY_REF)
+    _shared.mkdir(parents=True, exist_ok=True)
+    urllib.request.urlretrieve(
+        "https://raw.githubusercontent.com/computational-chemical-engineering/"
+        f"pymrm-gallery/{GALLERY_REF}/shared/gallery_bootstrap.py",
+        _shared / "gallery_bootstrap.py")
+sys.path.insert(0, str(_shared))
+sys.modules.pop("gallery_bootstrap", None)
+from gallery_bootstrap import setup
+setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
+
+# %%
+import math
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from IPython.display import Markdown, display
+from pymrm.checks import find_roots
+from gallery_utils import load_data, load_meta, cite_data, assert_check_values, Claims
+import closed_form as cf
+import studies as SD
+
+plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
+claims = Claims(PAGE.split("-")[0])
+
+
+def md(text):
+    """Render a computed Markdown paragraph."""
+    display(Markdown(text))
+
+
+# %% [markdown]
+# ## Background
+#
+# **What Beetstra et al. did.** Beetstra, van der Hoef and Kuipers (2007) simulated the flow past static random arrays of monodisperse spheres with the lattice-Boltzmann method, at packing fractions phi = 0.1 to 0.6 and particle Reynolds numbers Re from 21.0 to 1049.4, and fitted one drag law, eq. 17, to the result. The simulated drag values themselves are not printed. Table 2 prints, for 35 (phi, Re) cells, the relative deviation of each value from three correlations (eq. 17, Hill-Koch-Ladd's eq. 7, and Wen-Yu or Ergun), so the data can be recovered from the table: that is the first thing this page does.
+#
+# **The question.** The paper states its precision twice: the data carry an error "on average 2.5%" (p. 494) and the fit stays within "the maximum deviation of the simulation data with Eq. 17 is 8%, where the average deviation is only 3%" (p. 498). A user of eq. 17 in a fluidised-bed model inherits a different uncertainty: how far the law sits from what another fully resolved simulation finds. Two later DNS are on disk: Tang, Peters, Kuipers, Kriebitzsch and van der Hoef (2015) print 66 drag values with their standard deviations (Table 3) in the same normalisation, and Tenneti, Garg and Subramaniam (2011) print a law (eq. 43). How large is the spread between them, where in (phi, Re), and what does it do to the gas velocity that holds a homogeneously expanded bed?
+#
+# **What is not claimed.** Neither paper is said to be right: the cause of the gap between Tang's and Beetstra's data is disputed in print and the page names none (see The data). Everything concerns static arrays; nothing here is about moving particles, fluidised-bed experiments or why Richardson-Zaki's index differs from them. The bidisperse part of Beetstra's paper (eq. 18) is not used.
+
+# %% [markdown]
+# ## The published model
+#
+# All laws are in the normalisation of Beetstra's eq. 1, `F = F_d / (3 pi mu d U)`, with `F_d` the drag force on a particle, `F_d = (1 - phi) F_(g->s)` (`F_(g->s)` is the total fluid force), `U` the superficial velocity and `Re = rho_g U d / mu` (eq. 2). Tang's `F_d` is the same quantity (their p. 690). Tenneti's `F` is the total force over `3 pi mu D (1 - phi) |W|` (their eqs. 33 and 35), so `F_Beetstra = (1 - phi) F_Tenneti` with the same Re (their eq. 29).
+#
+# | item | law | code |
+# |---|---|---|
+# | Stokes limit, eq. 6 (printed in eqs. 17 and 21) | `F(phi,0) = 10 phi/(1-phi)^2 + (1-phi)^2 (1 + 1.5 sqrt(phi))` | `cf.f_stokes` |
+# | Beetstra eq. 16 | `alpha = 0.413/(24(1-phi)^2) [ (1-phi)^-1 + 3 phi (1-phi) + 8.4 Re^-0.343 ] / [ 1 + 10^(3 phi) Re^-((1+4 phi)/2) ]` | `cf.alpha16` |
+# | Beetstra eq. 17 (= eq. 21 on p. 499) | `F = F(phi,0) + alpha Re` | `cf.f17` |
+# | Hill-Koch-Ladd in this normalisation, eqs. 7 and 8 | `alpha = 0.03365(1-phi) + 0.106 phi(1-phi) + 0.0116/(1-phi)^4 + dF/Re`, `dF = (6 phi - 10 phi^2)/(1-phi)^2` | `cf.alpha7` |
+# | Tang et al. eq. 21 | `F = F(phi,0) + [0.11 phi(1+phi) - 0.00456/(1-phi)^4 + (0.169(1-phi) + 0.0644/(1-phi)^4) Re^-0.343] Re` | `cf.f21_tang` |
+# | Tenneti et al. eq. 43 | `F_T = F_isol/(1-phi)^3 + 5.81 phi/(1-phi)^3 + 0.48 phi^(1/3)/(1-phi)^4 + phi^3 Re (0.95 + 0.61 phi^3/(1-phi)^2)` | `cf.f43_tenneti` |
+# | Single sphere (Beetstra Table 1) | Schiller and Nauman `1 + 0.15 Re^0.687` (below 1000, `0.44 Re/24` above); White `1 + 0.25 Re^0.5/(1+Re^-0.5) + 0.4 Re/24` | `cf.f_sn`, `cf.f_white` |
+# | Ergun and Wen-Yu rows of Table 2 (Beetstra eqs. 3 to 5, p. 492) | `F = (150 phi + 1.75 Re)/(18(1-phi)^2)`; `F = F(0,Re) (1-phi)^-3.7` with Schiller and Nauman, as Beetstra describes Wen and Yu | `cf.f_ergun`, `cf.f_wenyu` |
+# | Richardson-Zaki (1954, eqs. 33 to 36 at d/D = 0, reprint page S94) | index 4.65 (Re_t < 0.2), 4.35 Re_t^-0.03 (0.2 to 1), 4.45 Re_t^-0.1 (1 to 500), 2.39 (above 500) | `cf.n_rz` |
+#
+# **Derived here (labelled "derived here" wherever used).** (G1) A recovered simulation value: `F_sim = F_17/(1 - d)` for the top-row deviation `d = (F_sim - F)/F_sim`. (G4) A homogeneously expanded bed holds when drag plus pressure force balance the buoyant weight, per particle `F_(g->s) = V_p (rho_p - rho_g) g`, that is `F(phi, Re) Re = (1 - phi) Ar/18` with `Ar = rho_g (rho_p - rho_g) g d^3/mu^2`. (G5) Its viscous limit is `Re = (1 - phi)(Ar/18)/F(phi,0)` with Richardson-Zaki index `n0 = 1 - ln F(phi,0)/ln(1 - phi)`; its inertial limit from eq. 16 at Re to infinity is `Re = sqrt((1 - phi)(Ar/18)/alpha_inf)` with `alpha_inf = 0.413/24 (1 + 3 phi (1-phi)^2)/(1-phi)^3` and index `n_inf = 2 - ln(1 + 3 phi (1-phi)^2)/(2 ln(1-phi))`. (G6) A law `F = c Re^s (1-phi)^-beta` gives index `n = (1 + beta)/(1 + s)`: `s = 0` gives `beta = n - 1` and `s = 1` gives `beta = 2n - 1`, the two rules Beetstra prints on p. 492.
+#
+# **Printed misprints and inconsistencies found.** The Fig. 2 caption (p. 495) gives alpha = 0.2375 + 1.85/Re for eq. 7 at phi = 0.5, which eqs. 7 and 8 as printed do not give (measured below). Page 493 says "phi = 0.4 - 0.9" for the 35 combinations: Table 2 spans phi = 0.1 to 0.6, so 0.4 to 0.9 is the voidage. The Table 2 footnote says "phi < 0.2" for Wen-Yu: the phi = 0.2 column is Wen-Yu too (measured below). References 11 and 22 carry the wrong journal and volume for Wen and Yu and for Richardson and Zaki.
+
+# %% [markdown]
+# ## Parameters and assumptions
+#
+# Every constant is printed in the sources (the table above). The choices below are the page's own, each labelled CHOSEN, with its reason; none is printed anywhere.
+#
+# - **CHOSEN test condition** phi = 0.4, Re = 105: a Table 2 cell next to Tang's (0.4, 100); it gives the check values one point.
+# - **CHOSEN near-matching pairs** of Beetstra Re and Tang Re: (105, 100), (210, 200), (1049.4, 1000), the closest in each Re group. **CHOSEN rescaling:** Tang's value is moved to Beetstra's Re by the ratio of a law at the two Re. Eq. 21 is the basis; eq. 17 is the other, and a verdict is only AGREE or DISAGREE when both rescalings give it, else UNDECIDED with both z printed.
+# - **CHOSEN uncertainty** `sigma = hypot(0.025, DeltaF/F_d)` of the log ratio: Beetstra's "on average 2.5%" is applied to every cell because no per-cell value is printed, and `DeltaF` is Tang's printed standard deviation. **Both are standard deviations over configurations, not standard errors** (10 to 30 configurations in Beetstra, 10 to 20 in Tang), so using them is conservative: standard errors would be 3 to 5 times smaller. **CHOSEN threshold** `k = 3` combined standard deviations (z = |ln r|/sigma).
+# - **CHOSEN basis of Re:** the superficial Re of eq. 2 throughout; the interstitial reading is reported where it moves a verdict.
+# - **CHOSEN expansion hypotheses (G4):** a homogeneous bed, particles at rest on average, and the static-array drag applying to it. **CHOSEN single-sphere law** for Richardson-Zaki's terminal velocity: Schiller and Nauman (the law Tang and Tenneti use); eq. 17 at phi = 0 and White are reported. **CHOSEN** Richardson-Zaki at d/D = 0 (eqs. 33 to 36).
+# - **CHOSEN bracket** `[1e-8, 2000]` for the Re of every bed-balance root; the solver must find exactly one root in it.
+# - **CHOSEN thresholds fixed before the run** (stated with each verdict below): 0.075 to 0.085 and 0.025 to 0.035 for "8 %" and "3 %"; 3 for the combined standard deviations; 1.5 and 2.0 for the factor; 7 of 9 for Tenneti; 0.10 in ln of a velocity ratio for "apart" and "together"; 33 of 66 for Richardson-Zaki.
+#
+# There is no discretisation: no grid, no ladder, no observed order and no round-off companion exist on this page, so checklist rule 36 does not apply. Every number below is an evaluation of a printed law or a root of an algebraic balance.
+
+# %% [markdown]
+# ## The data
+#
+# Two tables are transcribed digit by digit from the page images into `data/*.csv` as strings (read with `dtype=str`; every value is computed from these strings), each with a `.meta.yaml` provenance sidecar. No digitised figure data are used.
+#
+# - `beetstra-2007-table2.csv`: the three deviation rows of Table 2 (journal page 498) for the 35 cells, three decimals, signs read from the image. The PDF text layer drops minus signs, so the build-time cross-check compared the magnitudes with the text layer; the signs rest on the image.
+# - `tang-2015-table3.csv`: Table 3 (journal page 694), `F_d` and `DeltaF` at Re = 50, 100, 200, 500, 800 and 1000 and phi = 0.1 to 0.6, with the digits as printed.
+# - `check_values.csv`: values computed by a second route (the plan's own script, numpy and scipy, none of this page's code) at the test condition and named points; the page's functions must reproduce them before the first claim is registered.
+#
+# **Where the sources disagree about the gap.** Beetstra et al. report a grid test at the densest, fastest case: the difference in alpha between d = 25 and d = 34 lattice spacings "was only 2.2%, which is comparable to the error in the simulation data itself" (p. 495), and note that the phi = 0.60 systems "showed some ordering" (p. 500). Tang et al. write that "BVK drag law is under resolved" at constant resolution for phi from 0.2 to 0.6 (p. 696). The page quotes both and names no cause of its own. Both papers concern static arrays: Beetstra et al. stress that the relation "is for static arrays of spheres, whereas in many practical applications the particles are moving about" (p. 501). Tenneti et al. print no data table, so their law enters only as a law; they note that the Beetstra law subtracts "the contribution of mean pressure gradient" and theirs does not (p. 1079), which is the origin of the factor 1 - phi.
+
+# %%
+t2_df = load_data("beetstra-2007-table2.csv", page=PAGE, dtype=str)
+t3_df = load_data("tang-2015-table3.csv", page=PAGE, dtype=str)
+for nm in ("beetstra-2007-table2.csv", "tang-2015-table3.csv"):
+    print(cite_data(load_meta(nm, page=PAGE)))
+t2 = SD.table2_cells(t2_df)
+t3 = SD.table3_cells(t3_df)
+
+# %% [markdown]
+# ## PyMRM implementation
+#
+# `closed_form.py` holds every printed law and the closed-form limits (numpy only). `studies.py` holds the data recovery, the pair verdicts and the bed-balance roots; each of its roots is `pymrm.checks.find_roots` on the chosen bracket, scanned on a logarithmic grid, and the page stops unless the scan returns exactly one root (V4). `studies.compute` is the single function every claim and every break row calls; a break row is one keyword of it. The page's functions are first held to the independent check values.
+
+# %%
+M, RAW = SD.compute(t2, t3)
+CHECK = SD.check_computed(M, RAW)
+CHECK_DEV = assert_check_values(CHECK, page=PAGE)
+print(f"solves: {M['r4_solves']}, roots per solve between {M['r4_roots_min']} and {M['r4_roots_max']}")
+
+# %% [markdown]
+# ## Results
+#
+# ### R1. What the source prints, and what it does not
+#
+# The source's own arithmetic, recomputed and compared in half units of the last printed digit (a distance of 1 is the edge of rounding).
+
+# %%
+labels = ["Ergun alpha at phi = 0.5 (Fig. 2 caption)", "HKL Cd, dilute and inertial (p. 490)", "Gibilaro F(0,0) (p. 493)",
+          "Gibilaro Cd at Re to infinity (p. 493)", "0.413 x 8.4/24 (p. 498)", "beta = n - 1 for n = 4.65 (p. 492)",
+          "beta = 2n - 1 for n = 2.4 (p. 492)"]
+printed = ["0.389", "1.09", "0.96", "0.448", "0.145", "3.65", "3.8"]
+r1 = pd.DataFrame({"item": labels, "printed": printed, "half-unit distance": np.round(M["r1_half_unit_dist"], 3)})
+display(r1)
+md(f"**{M['r1_items_within_half_unit']} of {M['r1_items_total']}** printed arithmetic items are within half a unit of their last printed digit "
+   f"(smallest margin {M['r1_margin']:.2f} half units). The one miss is the Fig. 2 caption: eqs. 7 and 8 as printed give "
+   f"alpha = {M['r1_fig2_const_phi05']:.6f} + {M['r1_fig2_dF_phi05']:.3f}/Re at phi = 0.5, the caption prints 0.2375 + 1.85/Re; "
+   f"the constant misses by {M['r1_fig2_const_miss']:.6f}. Which of the two is right is not decidable from the paper. "
+   f"The conversion behind eq. 7 (Hill et al. eq. 7 with `F_B = (1 - phi) F_H` and `Re_B = 2 Re_H`, derived here) reproduces its three coefficients exactly (largest gap {M['r1_hkl_conversion_gap']:.1e}).")
+
+# %% [markdown]
+# ### R2. Beetstra's data, recovered
+#
+# The recovered value in each cell is `F_sim = F_17/(1 - d_top)` (derived here, G1). By construction it reproduces the printed top row. The other two rows are then cross-checks of the paper's own table.
+
+# %%
+keys = RAW["keys"]
+rec = pd.DataFrame({"Re": [k[0] for k in keys], "phi": [k[1] for k in keys],
+                    "F_sim": [RAW["Fsim"][k] for k in keys], "d_top": RAW["d1"], "d_middle": RAW["d2"], "d_bottom": RAW["d3"]})
+display(rec.round(4))
+md(f"Printed fit precision, measured on the {M['r2_cells']} cells: largest |d| = **{M['r2_max_abs']:.3f}**, mean |d| = **{M['r2_mean_abs']:.4f}**. "
+   f"Rule fixed before the run: 8 % holds iff the largest lies in [0.075, 0.085) (margin {M['r2_v8_margin']:.3f}), 3 % iff the mean lies in [0.025, 0.035) (margin {M['r2_v3_margin']:.4f}): "
+   f"8 %: **{'holds' if M['r2_v8'] else 'does not hold'}**, 3 %: **{'holds' if M['r2_v3'] else 'does not hold'}**. "
+   f"The rounding of the printed deviations moves a recovered value by at most {M['r2_band_max']:.1e} (relative).\n\n"
+   f"*Middle row.* Read as eq. 7 and eq. 8 on top of eq. 6 it does not reproduce the top row: {M['r2_middle_outside']} of {M['r2_cells']} cells lie outside the rounding of the two printed entries, "
+   f"largest gap {M['r2_middle_max_gap']:.4f}. The page says only that the middle row is not eq. 7 on eq. 6; which Stokes fit it uses is in a paper that is not on disk (Hill, Koch and Ladd, J. Fluid Mech. 448, 213).\n\n"
+   f"*Bottom row.* Wen-Yu (beta = 3.7, Schiller and Nauman, as Beetstra describes it) for phi <= 0.2 and Ergun above: it closes on the top row within rounding at {M['r2_bottom_re21_within']} of the {M['r2_bottom_re21_total']} Ergun cells at Re = 21, up to {M['r2_bottom_max_gap']:.4f} elsewhere. "
+   f"The footnote says phi < 0.2, but the phi = 0.2 column is Wen-Yu: the implied exponent differs from 3.7 by {M['r2_phi02_Re21_beta_minus_assumed']:.4f}, {M['r2_phi02_Re105_beta_minus_assumed']:.4f} and {M['r2_phi02_Re210_beta_minus_assumed']:.4f} at Re = 21, 105, 210, "
+   f"while an Ergun b implied by the same entries is {M['r2_phi02_Re21_implied_ergun_b']:.3f}, {M['r2_phi02_Re105_implied_ergun_b']:.3f}, {M['r2_phi02_Re210_implied_ergun_b']:.3f} against 1.75. "
+   "A law is not 'checked' by this: the bottom row only shows that Beetstra's own table is consistent with the Wen-Yu column at phi = 0.2 and with Ergun at low Re.")
+
+# %% [markdown]
+# ### R3. Between DNS
+#
+# First the transcription check on Tang's own table: eq. 21 against Table 3 (their printed "average relative deviation" is 4 %). Then the 20 near-matching pairs.
+
+# %%
+md(f"Tang's eq. 21 against their Table 3 (all {len(t3)} cells): mean |relative deviation| = **{M['r3_eq21_mean_dev']:.4f}**, largest {M['r3_eq21_max_dev']:.4f}. "
+   f"Rule fixed before the run: the transcription is consistent with the printed \"average relative deviation\" iff the mean lies in [0.035, 0.045), the half unit of the printed integer percent (margin {M['r3_v3_margin']:.4f}): "
+   f"**{'holds' if M['r3_v3'] else 'does not hold'}**.")
+rows = []
+for (ReB, p), (r21, z21, r17, z17) in RAW["ratios"].items():
+    verdict = "DISAGREE" if (z21 > 3 and z17 > 3) else ("AGREE" if (z21 <= 3 and z17 <= 3) else "UNDECIDED")
+    rows.append(dict(Re_Beetstra=ReB, phi=p, ratio_eq21=r21, z_eq21=z21, ratio_eq17=r17, z_eq17=z17, verdict=verdict))
+pairs = pd.DataFrame(rows)
+display(pairs.round(3))
+md(f"Ratio `r = F_sim/F_Tang(moved to Beetstra's Re)`, `z = |ln r|/sigma` (CHOSEN sigma and k = 3 above). Counts: Re near 100, {M['r3_pairs100_agree']} agree, {M['r3_pairs100_disagree']} disagree, {M['r3_pairs100_undecided']} undecided "
+   f"(of {M['r3_pairs100_total']}); Re near 200, {M['r3_pairs200_disagree']} of {M['r3_pairs200_total']} disagree; Re near 1000, {M['r3_pairs1000_disagree']} of {M['r3_pairs1000_total']} disagree. "
+   f"The undecided cell (phi = 0.3, Re = 105) has z = {M['r3_z_phi03_Re105_eq21']:.3f} under the eq. 21 rescaling and {M['r3_z_phi03_Re105_eq17']:.3f} under eq. 17: the verdict turns on the rescaling law, and the smallest distance of any z from 3 is {M['r3_z_margin']:.4f}. "
+   f"At the test condition (phi = 0.4, Re = 105) the ratio is {M['r3_ratio_T']:.4f}; at phi = 0.1, Re = 105 it is {M['r3_ratio_phi01_Re105']:.4f}. "
+   f"SPREAD (rule: disagree at all of the Re ~ 200 and all of the Re ~ 1000 pairs, agree at 3 or more of the 6 at Re ~ 100): **{'holds' if M['r3_spread_holds'] else 'does not hold'}**. "
+   f"At Re = 1049.4 the ratio runs {M['r3_ratio1000_min_eq21']:.3f} to {M['r3_ratio1000_max_eq21']:.3f} (eq. 21 rescaling) and {M['r3_ratio1000_min_eq17']:.3f} to {M['r3_ratio1000_max_eq17']:.3f} (eq. 17); "
+   f"FACTOR (rule: smallest at least 1.5 and largest at least 2.0 under both): **{'holds' if M['r3_factor_holds'] else 'does not hold'}** (smallest margin {M['r3_factor_margin']:.3f}).")
+md(f"**Tenneti's law (eq. 43, converted by `1 - phi`)** against Tang's data at Re = 100, phi = 0.1 to 0.5: the ratio lies between {M['r3_ten_over_tang_min']:.3f} and {M['r3_ten_over_tang_max']:.3f}; "
+   f"it is below the data beyond 3 sigma at **{M['r3_ten_below_count']} of {M['r3_ten_total']}** cells (smallest distance of z from 3: {M['r3_ten_z_margin']:.3f}). TENNETI BELOW (rule: at least 7 of 9): **{'holds' if M['r3_ten_below_holds'] else 'does not hold'}**. "
+   f"Against Beetstra's recovered data at Re = 105 the ratio is at most {M['r3_ten_over_beetstra_max']:.3f}. At phi = 0.2, Re = 300 (the edge of Tenneti's stated Re range) it is {M['r3_ten_over_eq17_phi02_Re300']:.3f} of eq. 17. "
+   "Tenneti's law is stated for 0.1 <= phi <= 0.5 and Re <= 300 (abstract), so it is not drawn beyond that.")
+
+# %%
+fig, axs = plt.subplots(1, 3, figsize=(13, 4.0))
+phis = np.linspace(0.08, 0.62, 80)
+for ax, (ReB, ReTs) in zip(axs, [(105.0, "100"), (210.0, "200"), (1049.4, "1000")]):
+    ReT = float(ReTs)
+    ax.plot(phis, cf.f17(phis, ReT) * (1 - phis) ** 2, "C0-", label="eq. 17 (Beetstra)")
+    ax.plot(phis, cf.f21_tang(phis, ReT) * (1 - phis) ** 2, "C1--", label="eq. 21 (Tang)")
+    if ReT <= 300:
+        pm = phis[phis <= 0.5]
+        ax.plot(pm, cf.f43_tenneti(pm, ReT) * (1 - pm) ** 2, "C2:", label="eq. 43 (Tenneti, converted)")
+    kk = [k for k in RAW["keys"] if k[0] == ReB]
+    ax.errorbar([k[1] for k in kk], [RAW["Fsim"][k] * (1 - k[1]) ** 2 for k in kk],
+                yerr=[0.025 * RAW["Fsim"][k] * (1 - k[1]) ** 2 for k in kk], fmt="C0o", capsize=2, label=f"Beetstra data, Re = {ReB:g} (2.5 % SD)")
+    tt = [(k, v) for k, v in t3.items() if k[0] == ReT]
+    ax.errorbar([k[1] for k, v in tt], [v[0] * (1 - k[1]) ** 2 for k, v in tt], yerr=[v[1] * (1 - k[1]) ** 2 for k, v in tt],
+                fmt="C1s", mfc="none", capsize=2, label=f"Tang data, Re = {ReT:g} (SD)")
+    ax.set_xlabel("phi"); ax.set_title(f"Re near {ReT:g}"); ax.set_yscale("log")
+axs[0].set_ylabel("F (1 - phi)^2"); axs[0].legend(fontsize=7)
+fig.tight_layout(); plt.show()
+
+# %% [markdown]
+# ### R4. A homogeneously expanded bed
+#
+# **Closed forms first** (derived here, G5 and G6). The Stokes limit is shared by eqs. 17 and 21 (both print eq. 6). Its Richardson-Zaki index is above the viscous 4.65 at every phi tried, and the inertial limit of eq. 17 has its own.
+
+# %%
+M_int, _ = SD.compute(t2, t3, beetstra_re="interstitial")
+md(f"Viscous-limit index `n0` of eq. 6: {M['r4_n0_phi0.1']:.3f} at phi = 0.1, {M['r4_n0_phi0.4']:.3f} at 0.4, {M['r4_n0_phi0.6']:.3f} at 0.6, all above Richardson-Zaki's 4.65; at phi = 0.4 the viscous-limit velocity of eq. 6 is "
+   f"{M['r4_stokes_velocity_ratio_RZ']:.3f} of the velocity Richardson-Zaki's 4.65 gives. Inertial-limit index of eq. 17 at phi = 0.4: {M['r4_n_inf_T']:.4f}. "
+   f"A Wen-Yu type law with beta = 3.7 recovers Beetstra's two rules from the root solver: index {M['r4_wy_index_viscous']:.3f} for `s = 0` (n - 1 = beta) and {M['r4_wy_index_inertial']:.3f} for `s = 1` (2n - 1 = beta), against the closed form to {M['r4_wy_gap']:.1e}. "
+   f"At the test condition the viscous and inertial closed forms agree with the general root solver to {M['r4_stokes_gap']:.1e} and {M['r4_inertial_gap']:.1e}. "
+   f"The bed root at `Ar/18 = {M['r4_A18_T']:.2f}` (from the recovered datum at the test condition) is Re = {M['r4_rebed_T']:.4f}, not 105, by the 0.6 % residual of that cell's eq. 17 fit.")
+md(f"**Velocity gap at Tang's 66 cells** (derived here, G7): `Ar/18` from the cell by G4, `Re_B` the eq. 17 root of the same balance, gap `Re_T/Re_B`. "
+   f"At phi = 0.6, Re = 1000 the gap is **{M['r4_gap_phi06_Re1000']:.3f}** (largest of all {len(t3)} cells {M['r4_gap_max']:.3f}); at phi = 0.4, Re = 100 it is {M['r4_gap_phi04_Re100']:.3f}. "
+   f"Over the cells with Re up to 100 the largest |ln gap| is {M['r4_gap_maxabslog_le100']:.4f} (a factor {1 + M['r4_gap_pct_le100'] / 100:.3f}, {M['r4_gap_pct_le100']:.1f} %); over those with Re from 500 the smallest is {M['r4_gap_minabslog_ge500']:.4f}. "
+   f"TOGETHER (rule: largest |ln gap| below 0.10 at Re up to 100, margin {M['r4_together_margin']:.4f}): **{'holds' if M['r4_together_holds'] else 'does not hold'}**; "
+   f"APART (smallest above 0.10 at Re from 500, margin {M['r4_apart_margin']:.4f}): **{'holds' if M['r4_apart_holds'] else 'does not hold'}**. "
+   f"Basis check (CHOSEN superficial Re): reading the eq. 17 root on the interstitial Re instead gives gaps up to {M_int['r4_gap_maxabslog_le100']:.3f} in |ln| at Re up to 100, so TOGETHER **{'holds' if M_int['r4_together_holds'] else 'does not hold'}** on that basis.")
+
+# %%
+def terminal_curve(single, A18s):
+    return np.array([SD.re_terminal(single, a) for a in A18s])
+
+
+def bed_curve(law, p, A18s):
+    return np.array([SD.re_bed(law, p, a, what="curve") for a in A18s])
+
+
+fig, axs = plt.subplots(1, 2, figsize=(11, 4.2))
+A18s = np.geomspace(3.0e2, 3.0e4, 24)
+for ax, p in zip(axs, (0.3, 0.6)):
+    ax.plot(18 * A18s, bed_curve(cf.f17, p, A18s), "C0-", label="eq. 17 root")
+    ax.plot(18 * A18s, bed_curve(cf.f21_tang, p, A18s), "C1--", label="eq. 21 root")
+    bands = []
+    for single in (cf.f_sn, lambda R: cf.f17(0.0, R), cf.f_white):
+        Rt = terminal_curve(single, A18s)
+        bands.append(Rt * (1 - p) ** np.array([cf.n_rz(r) for r in Rt]))
+    ax.fill_between(18 * A18s, np.min(bands, axis=0), np.max(bands, axis=0), color="0.7", alpha=0.6, label="Richardson-Zaki, three single-sphere laws")
+    tt = [(k, v) for k, v in t3.items() if abs(k[1] - p) < 1e-9]
+    ax.plot([18 * v[0] * k[0] / (1 - p) for k, v in tt], [k[0] for k, v in tt], "ks", mfc="none", label="Tang cells (Ar from F_d, Re)")
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("Ar"); ax.set_ylabel("Re of the bed"); ax.set_title(f"phi = {p}")
+axs[0].legend(fontsize=7)
+fig.tight_layout(); plt.show()
+
+# %%
+posrows = []
+for nm, label in (("SN", "Schiller and Nauman (CHOSEN)"), ("eq17phi0", "eq. 17 at phi = 0"), ("White", "White")):
+    posrows.append({"single-sphere law": label, "inside": M[f"r4_rz_{nm}_in"], "above": M[f"r4_rz_{nm}_above"], "below": M[f"r4_rz_{nm}_below"]})
+display(pd.DataFrame(posrows))
+md(f"Richardson-Zaki's velocity (index from eqs. 33 to 36 at the single particle's terminal Re, derived at the cell's `Ar/18`, `d/D = 0`) relative to the interval between the two DNS velocities `[Re_B, Re_T]`, at the {M['r4_rz_total']} Tang cells. "
+   f"At phi = 0.6, Re = 1000 it is {M['r4_rz_phi06_Re1000_SN']:.1f} (Schiller and Nauman), {M['r4_rz_phi06_Re1000_eq17phi0']:.1f} (eq. 17 at phi = 0) and {M['r4_rz_phi06_Re1000_White']:.1f} (White), against {M['r4_rebed_phi06_Re1000']:.1f} for eq. 17 and 1000 for Tang's data. "
+   f"The position is the same under the three single-sphere laws at **{M['r4_rz_same_all']} of {M['r4_rz_total']}** cells and above the interval under all three at {M['r4_rz_above_all']}; "
+   f"smallest relative distance of a position from an interval edge: {M['r4_rz_margin']:.1e}. "
+   f"RZ UNDECIDED (rule: the same position under all three at fewer than 33 of 66): **{'holds' if M['r4_rz_undecided_holds'] else 'does not hold'}**. "
+   "No claim follows about why Richardson-Zaki differs from either DNS; its index is not decided at phi = 0.1, where it moves by about 0.3 per 5 % of single-sphere drag.")
+
+# %% [markdown]
+# ## Validation
+#
+# Each check could fail and prints its number.
+#
+# - **V1 check values.** All rows of `check_values.csv` (the second route) are reproduced (the cell above prints how many and the worst relative deviation).
+# - **V2 shortcuts against the general root solver.** The closed forms of the viscous and inertial limits and the Wen-Yu index rules are second routes to the root solver at one point each (R4 above; bounds registered below).
+# - **V3 transcriptions.** Tang's eq. 21 reproduces his Table 3 to the printed "4 %" (R3); the Table 2 and Table 3 entries were compared with the PDF text layers at build time (sidecars).
+# - **V4 one root.** Every bed-balance and terminal-velocity solve returned exactly one root on its bracket; the page stops otherwise.
+# - **V5 identities.** The phi = 0 limit printed on p. 498 equals eq. 17 at phi = 0 when the exact coefficient 0.413 x 8.4/24 is used (the printed 0.145 gives a gap, registered below), and the Hill-Koch-Ladd conversion reproduces eq. 7.
+
+# %%
+print(f"V4: {M['r4_solves']} solves, each with exactly {M['r4_roots_max']} root (largest root count {M['r4_roots_max']}, smallest {M['r4_roots_min']})")
+print(f"V5: phi = 0 identity gap {M['r1_B9_identity_gap']:.1e}; conversion gap {M['r1_hkl_conversion_gap']:.1e}")
+
+# %%
+# Claims: every number the page states, with the break row(s) that move it. A row is one keyword of studies.compute.
+S = []                                    # (name, kind, getter, options)
+
+
+def val(name, key, rtol):
+    S.append((name, "value", key if callable(key) else (lambda M, k=key: M[k]), dict(rtol=rtol)))
+
+
+def bnd(name, key, max, basis, structural=False, note=None):
+    S.append((name, "bound", lambda M, k=key: M[k], dict(max=max, basis=basis, structural=structural, note=note)))
+
+
+def ex(name, key, margin=None, min_margin=None, structural=False, note=None):
+    S.append((name, "exact", lambda M, k=key: M[k], dict(margin=margin, min_margin=min_margin, structural=structural, note=note)))
+
+
+zm = lambda M: M["r3_z_margin"]
+# R1
+ex("r1_items_within_half_unit", "r1_items_within_half_unit", lambda M: M["r1_margin"], 0.05)
+ex("r1_items_total", "r1_items_total", structural=True, note="the number of printed arithmetic items listed in the table")
+val("r1_ergun_alpha_phi05", "r1_ergun_alpha_phi05", 1e-3)
+val("r1_fig2_const_phi05", "r1_fig2_const_phi05", 1e-3)
+val("r1_fig2_const_miss", "r1_fig2_const_miss", 1e-3)
+val("r1_fig2_dF_phi05", "r1_fig2_dF_phi05", 1e-3)
+bnd("r1_B9_identity_gap", "r1_B9_identity_gap", 1e-13, "identity", note="eq. 17 at phi = 0 against the p. 498 form with the exact coefficient")
+bnd("r1_hkl_conversion_gap", "r1_hkl_conversion_gap", 1e-14, "identity", structural=True,
+    note="algebraic identity: (1 - phi) F3/2 expands to the three coefficients of eq. 7")
+# R2
+ex("r2_cells", "r2_cells", structural=True, note="rows of the transcribed table")
+val("r2_max_abs", "r2_max_abs", 0.01)
+val("r2_mean_abs", "r2_mean_abs", 0.01)
+ex("r2_verdict_8", "r2_v8", lambda M: M["r2_v8_margin"], 1e-3)
+ex("r2_verdict_3", "r2_v3", lambda M: M["r2_v3_margin"], 1e-3)
+bnd("r2_top_reproduced", "r2_top_reproduced", 1e-14, "identity", structural=True, note="F_sim reproduces the printed top row by construction")
+val("r2_Fsim_T", "r2_Fsim_T", 1e-6)
+val("r2_Fsim_phi06_Re1049", "r2_Fsim_phi06_Re1049", 1e-3)
+ex("r2_middle_outside", "r2_middle_outside")
+val("r2_middle_max_gap", "r2_middle_max_gap", 0.01)
+ex("r2_bottom_re21_within", "r2_bottom_re21_within")
+ex("r2_bottom_re21_total", "r2_bottom_re21_total", structural=True, note="phi >= 0.3 cells at Re = 21 in the table")
+val("r2_bottom_max_gap", "r2_bottom_max_gap", 0.01)
+for Re in (21, 105, 210):
+    val(f"r2_phi02_Re{Re}_beta_minus_assumed", f"r2_phi02_Re{Re}_beta_minus_assumed", 0.05)
+    val(f"r2_phi02_Re{Re}_implied_ergun_b", f"r2_phi02_Re{Re}_implied_ergun_b", 0.01)
+# R3
+val("r3_eq21_mean_dev", "r3_eq21_mean_dev", 0.01)
+val("r3_eq21_max_dev", "r3_eq21_max_dev", 0.05)
+ex("r3_verdict_tang_4pct", "r3_v3", lambda M: M["r3_v3_margin"], 1e-3)
+for k, names in (("100", ("agree", "disagree", "undecided")), ("200", ("disagree",)), ("1000", ("disagree",))):
+    for w in names:
+        ex(f"r3_pairs{k}_{w}", f"r3_pairs{k}_{w}", zm, 1e-3)
+    ex(f"r3_pairs{k}_total", f"r3_pairs{k}_total", structural=True, note="cells with a near-matching pair")
+ex("r3_spread_holds", "r3_spread_holds", zm, 1e-3)
+for w in ("min_eq21", "max_eq21", "min_eq17", "max_eq17"):
+    val(f"r3_ratio1000_{w}", f"r3_ratio1000_{w}", 0.01)
+ex("r3_factor_holds", "r3_factor_holds", lambda M: M["r3_factor_margin"], 0.01)
+val("r3_ratio_T", "r3_ratio_T", 0.01)
+val("r3_ratio_phi01_Re105", "r3_ratio_phi01_Re105", 0.01)
+val("r3_z_phi03_Re105_eq21", "r3_z_phi03_Re105_eq21", 0.01)
+val("r3_z_phi03_Re105_eq17", "r3_z_phi03_Re105_eq17", 0.01)
+val("r3_ten_over_tang_min", "r3_ten_over_tang_min", 0.01)
+val("r3_ten_over_tang_max", "r3_ten_over_tang_max", 0.01)
+ex("r3_ten_below_count", "r3_ten_below_count", lambda M: M["r3_ten_z_margin"], 0.05)
+ex("r3_ten_total", "r3_ten_total", structural=True, note="cells at Re = 100 with phi up to 0.5")
+ex("r3_ten_below_holds", "r3_ten_below_holds", lambda M: M["r3_ten_z_margin"], 0.05)
+val("r3_ten_over_beetstra_max", "r3_ten_over_beetstra_max", 0.01)
+val("r3_ten_over_eq17_phi02_Re300", "r3_ten_over_eq17_phi02_Re300", 0.01)
+# R4
+val("r4_rebed_T", "r4_rebed_T", 1e-4)
+bnd("r4_stokes_gap", "r4_stokes_gap", 1e-9, "tolerance", note="closed form against the find_roots root, at the test condition")
+bnd("r4_inertial_gap", "r4_inertial_gap", 1e-9, "tolerance", note="closed form against the find_roots root, at the test condition")
+for p in (0.1, 0.4, 0.6):
+    val(f"r4_n0_phi{p}", f"r4_n0_phi{p}", 0.01)
+val("r4_n_inf_T", "r4_n_inf_T", 0.01)
+val("r4_stokes_velocity_ratio_RZ", "r4_stokes_velocity_ratio_RZ", 0.01)
+val("r4_wy_index_viscous", "r4_wy_index_viscous", 0.01)
+val("r4_wy_index_inertial", "r4_wy_index_inertial", 0.01)
+bnd("r4_wy_gap", "r4_wy_gap", 1e-9, "tolerance", note="root-solver index against (1 + beta)/(1 + s)")
+for k in ("gap_phi06_Re1000", "gap_phi04_Re100", "gap_max", "gap_maxabslog_le100", "gap_minabslog_ge500"):
+    val(f"r4_{k}", f"r4_{k}", 0.01)
+val("r4_gap_frac_le100", lambda M: M["r4_gap_pct_le100"] / 100, 0.01)
+ex("r4_together_holds", "r4_together_holds", lambda M: M["r4_together_margin"], 0.005)
+ex("r4_apart_holds", "r4_apart_holds", lambda M: M["r4_apart_margin"], 0.01)
+for nm in ("SN", "eq17phi0", "White"):
+    for w in ("in", "above", "below"):
+        ex(f"r4_rz_{nm}_{w}", f"r4_rz_{nm}_{w}", lambda M: M["r4_rz_margin"], 1e-5)
+    val(f"r4_rz_phi06_Re1000_{nm}", f"r4_rz_phi06_Re1000_{nm}", 0.01)
+ex("r4_rz_above_all", "r4_rz_above_all", lambda M: M["r4_rz_margin"], 1e-5)
+ex("r4_rz_same_all", "r4_rz_same_all", lambda M: M["r4_rz_margin"], 1e-5)
+ex("r4_rz_total", "r4_rz_total", structural=True, note="Tang cells")
+ex("r4_rz_undecided_holds", "r4_rz_undecided_holds", lambda M: abs(33 - M["r4_rz_same_all"]), 1)
+ex("r4_roots_max", "r4_roots_max", structural=True, note="find_roots raises unless it returns exactly one root; a count other than 1 stops the page")
+
+GET = {name: g for name, kind, g, o in S}
+for name, kind, g, o in S:
+    x = g(M)
+    if kind == "value":
+        claims.value(name, x, rtol=o["rtol"])
+    elif kind == "bound":
+        claims.bound(name, x, max=o["max"], basis=o["basis"], structural=o["structural"], note=o["note"])
+    else:
+        mg = o["margin"]
+        claims.exact(name, int(x), margin=None if mg is None else mg(M), min_margin=o["min_margin"], structural=o["structural"], note=o["note"])
+
+ALLNAMES = [s[0] for s in S]
+RZ_NAMES = [f"r4_rz_{nm}_{w}" for nm in ("SN", "eq17phi0", "White") for w in ("in", "above", "below")]
+BETA = [f"r2_phi02_Re{R}_beta_minus_assumed" for R in (21, 105, 210)]
+ERGB = [f"r2_phi02_Re{R}_implied_ergun_b" for R in (21, 105, 210)]
+GAPS = ["r4_gap_phi06_Re1000", "r4_gap_phi04_Re100", "r4_gap_max", "r4_gap_maxabslog_le100", "r4_gap_minabslog_ge500", "r4_gap_frac_le100"]
+RATIOS = ["r3_ratio1000_min_eq21", "r3_ratio1000_max_eq21", "r3_ratio1000_min_eq17", "r3_ratio1000_max_eq17"]
+PAIRN = ["r3_pairs100_agree", "r3_pairs100_disagree", "r3_pairs100_undecided", "r3_pairs200_disagree", "r3_pairs1000_disagree"]
+TEN = ["r3_ten_over_tang_min", "r3_ten_over_tang_max", "r3_ten_below_count", "r3_ten_below_holds",
+       "r3_ten_over_beetstra_max", "r3_ten_over_eq17_phi02_Re300"]
+ROWS = [
+    ("Ergun b = 1.5 instead of 1.75", dict(ergun_b=1.5), ["r1_items_within_half_unit", "r1_ergun_alpha_phi05", "r2_bottom_max_gap"]),
+    ("phi = 0 limit with the rounded 0.145", dict(phi0_coef_exact=False), ["r1_B9_identity_gap"]),
+    ("eq. 8 term dF left out of eq. 7", dict(hkl_dF=False), ["r1_fig2_dF_phi05", "r2_middle_max_gap"]),
+    ("Hill's F3 used without the conversion", dict(hkl_conversion=False), ["r1_fig2_const_phi05", "r1_fig2_const_miss"]),
+    ("8 % and 3 % counted on the middle row", dict(count_rows="middle"), ["r2_max_abs", "r2_mean_abs", "r2_verdict_8", "r2_verdict_3"]),
+    ("deviation sign reversed (F_sim = F (1 + d))", dict(deviation_sign="F_minus_Fsim"), ["r2_Fsim_T", "r2_Fsim_phi06_Re1049"]),
+    ("middle row compared with the top row", dict(middle_compare="top"), ["r2_middle_outside", "r2_middle_max_gap"]),
+    ("Wen-Yu beta = 2.7", dict(wenyu_beta=2.7), BETA + ["r2_bottom_max_gap"]),
+    ("Ergun a = 180", dict(ergun_a=180.0), ["r2_bottom_re21_within", "r2_bottom_max_gap"] + ERGB),
+    ("Beetstra's SD read as 25 %", dict(sigma_beetstra=0.25),
+     PAIRN + ["r3_spread_holds", "r3_z_phi03_Re105_eq21", "r3_z_phi03_Re105_eq17", "r3_ten_below_count", "r3_ten_below_holds"]),
+    ("Tang's F read as the total force (times 1 - phi)", dict(tang_as_total=True),
+     ["r3_eq21_mean_dev", "r3_eq21_max_dev", "r3_verdict_tang_4pct", "r3_ratio_T", "r3_ratio_phi01_Re105"] + RATIOS + GAPS + ["r4_together_holds"]),
+    ("Tang's F divided by (1 - phi)", dict(tang_as_total="divide"), ["r3_factor_holds"]),
+    ("no rescaling of Tang's value to Beetstra's Re", dict(rescale=None), ["r3_pairs100_agree", "r3_pairs100_disagree", "r3_pairs100_undecided"]),
+    ("Tenneti's F not converted by 1 - phi", dict(tenneti_conversion=False), TEN),
+    ("eq. 17 root read on the interstitial Re (that route only)", dict(beetstra_re="interstitial"),
+     ["r4_rebed_T"] + GAPS + ["r4_together_holds"]),
+    ("eq. 21 used in the eq. 17 root (that route only)", dict(root_law="eq21"), ["r4_apart_holds", "r4_gap_minabslog_ge500"]),
+    ("closed viscous limit drops 1 - phi (closed form only)", dict(stokes_closed_drop_voidage=True), ["r4_stokes_gap"]),
+    ("asymptote with 0.44 for 0.413 (asymptote only)", dict(alpha_inf_coef=0.44), ["r4_inertial_gap"]),
+    ("Wen-Yu exponent sign flipped", dict(wy_beta_sign=1.0), ["r4_wy_index_viscous", "r4_wy_index_inertial", "r4_wy_gap"]),
+    ("Richardson-Zaki index read as n + 1", dict(rz_index_reading="n+1"),
+     RZ_NAMES + ["r4_rz_above_all", "r4_rz_same_all", "r4_rz_undecided_holds"] + [f"r4_rz_phi06_Re1000_{n}" for n in ("SN", "eq17phi0", "White")]),
+    ("Stokes coefficient 15 instead of 10 (closed forms)", dict(stokes_coef=15.0),
+     ["r4_n0_phi0.1", "r4_n0_phi0.4", "r4_n0_phi0.6", "r4_stokes_velocity_ratio_RZ"]),
+    ("3 phi (1 - phi) term replaced by 2 phi (1 - phi) (inertial index)", dict(alpha_term3=2.0), ["r4_n_inf_T"]),
+]
+claims.define_rows([r[0] for r in ROWS])
+pd.set_option("display.width", 200)
+table = []
+for label, kw, names in ROWS:
+    Mb, _ = SD.compute(t2, t3, **kw)
+    moved = [n for n in names if claims.breaks(label, n, GET[n](Mb))]
+    table.append(dict(row=label, defect=str(kw), claims_targeted=len(names), claims_failing=len(moved)))
+display(pd.DataFrame(table).drop(columns="defect"))
+uncovered = [n for n in ALLNAMES if n not in {m for r in ROWS for m in r[2]}]
+print("claims with no row (structural, labelled so):", len(uncovered))
+
+# the page's headline numbers are claims; the literals below are those the title cell writes
+for lit, nm in [("0.080", "r2_max_abs"), ("0.031", "r2_mean_abs"), ("35", "r2_cells"), ("4", "r3_pairs100_agree"),
+                ("6", "r3_pairs100_total"), ("6", "r3_pairs200_disagree"), ("8", "r3_pairs1000_disagree"),
+                ("1.5", "r3_ratio1000_min_eq21"), ("2.1", "r3_ratio1000_max_eq21"), ("8", "r3_ten_below_count"),
+                ("9", "r3_ten_total"), ("1.55", "r4_gap_phi06_Re1000"), ("8.7 %", "r4_gap_frac_le100"),
+                ("21", "r4_rz_same_all"), ("66", "r4_rz_total")]:
+    claims.says(lit, nm)
+
+# %% [markdown]
+# ## What pymrm adds
+#
+# Little, and the page says so. The one pymrm call is `find_roots` (`pymrm.checks`), used for the bed-balance and terminal-velocity roots: it scans the bracket and returns every root, which turns "one root" into a statement the page checks and stops on. Everything else is closed-form evaluation of printed laws and arithmetic on two printed tables; scipy's `brentq` would do the same work. There is no operator, grid, `NumJac` or Newton solve, so nothing here exercises pymrm's discretisation, and the page does not claim a pymrm advantage. What the page does add to the sources is the comparison itself: the data recovered from a deviation table, the pair verdicts with their rules and margins, and the balance that carries the gap into a bed velocity (all derived here and labelled).
+
+# %% [markdown]
+# ## Reuse
+#
+# - `closed_form.py` evaluates Beetstra's eq. 17, Tang's eq. 21, Tenneti's eq. 43 (with the `1 - phi` conversion), Ergun, Wen-Yu as Beetstra describes it, the single-sphere laws and Richardson-Zaki's index; each takes the printed constants as keyword arguments. `studies.re_bed(F, phi, A18)` solves the expansion balance for any `F(phi, Re)`, so a different drag law can be put in as a function.
+# - The bed balance assumes a homogeneous bed of particles at rest on average, with the static-array drag; it is not a fluidised-bed model, and nothing here concerns moving particles.
+# - A user who needs one drag law with an uncertainty should take the spread between the laws shown here as the minimum uncertainty at the conditions where the verdicts say DISAGREE, and the printed 8 % only as the fit precision against Beetstra's own data.
+# - Related pages: `A1.8` (closures against Richardson-Zaki; its Gidaspow and Wen-Yu question stays open here), `A1.5` (Richardson-Zaki), `A1.1` (Ergun), `A1.6` and `A1.7` (minimum fluidisation).
+
+# %%
+# Claims: prints every registered number, writes agreement.json for CI, and
+# raises when a claim fails its own check or has no break row.
+claims.report();   # the semicolon keeps the notebook from echoing the payload

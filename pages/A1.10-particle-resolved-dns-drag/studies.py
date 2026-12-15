@@ -1,0 +1,318 @@
+"""Studies for page A1.10: data recovery, pair verdicts and bed-expansion roots.
+
+Every number the page's claims and its break rows use comes from :func:`compute`, called with the baseline or with one
+defect as a keyword (the defects and their defaults are in :data:`DEFAULTS`). The roots use ``pymrm.checks.find_roots`` on the
+bracket ``[1e-8, 2000]`` of the particle Reynolds number and raise unless the scan finds exactly one.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from pymrm.checks import find_roots
+
+import closed_form as cf
+
+BRACKET = (1.0e-8, 2000.0)        # CHOSEN: bracket of every bed-balance root (Re of the bed)
+SIG_B = 0.025                     # Beetstra p. 494: the data error "on average 2.5%" (an SD over configurations)
+K_SIGMA = 3.0                     # CHOSEN
+PAIRS = {105.0: "100", 210.0: "200", 1049.4: "1000"}      # Table 2 Re -> Tang Table 3 Re (CHOSEN near-matching pairs)
+T_CELL = (105.0, 0.4)             # CHOSEN test condition: a Table 2 cell next to Tang's (0.4, 100)
+
+DEFAULTS = dict(ergun_a=150.0, ergun_b=1.75, phi0_coef_exact=True, hkl_dF=True, hkl_conversion=True,
+                count_rows="top", deviation_sign="sim_minus_F", middle_compare="eq6", wenyu_beta=3.7,
+                sigma_beetstra=SIG_B, tang_as_total=False, rescale="eq21", tenneti_conversion=True,
+                beetstra_re="superficial", stokes_closed_drop_voidage=False, alpha_inf_coef=0.413,
+                wy_beta_sign=-1.0, rz_index_reading="n", stokes_coef=10.0, alpha_term3=3.0, root_law="eq17")
+
+ROOTS_PER_SOLVE: list[int] = []   # every solve of the page records its root count here (V4)
+
+
+def one_root(f, lo, hi, what, n_scan=64):
+    """The single root of ``f`` on ``[lo, hi]`` (log scan); raises unless the scan finds exactly one and nothing failed."""
+    res = find_roots(f, lo, hi, n_scan=n_scan, log=True, xtol=1e-12)
+    ROOTS_PER_SOLVE.append(len(res["roots"]))
+    if len(res["roots"]) != 1 or res["failed"]:
+        raise RuntimeError(f"{what}: {len(res['roots'])} roots, failed {res['failed']}: {res['message']}")
+    return float(res["roots"][0])
+
+
+def re_bed(F, phi, A18, hi=BRACKET[1], what="bed"):
+    """Root of ``F(phi, Re) Re = (1 - phi) Ar/18`` (derived balance G4); ``A18 = Ar/18``."""
+    return one_root(lambda R: float(F(phi, R)) * R - (1 - phi) * A18, BRACKET[0], hi, what)
+
+
+def re_terminal(single, A18, what="terminal"):
+    """Terminal Reynolds number of one sphere: root of ``F(0, Re) Re = Ar/18``."""
+    return one_root(lambda R: float(single(R)) * R - A18, 1e-8, 1e7, what)
+
+
+def table2_cells(df):
+    """``{(Re, phi): (Re_str, phi_str, top, middle, bottom)}`` from the Table 2 strings, in printed order."""
+    cells = {}
+    for (re_s, phi_s), g in df.groupby(["Re", "phi"], sort=False):
+        v = dict(zip(g["row"], g["deviation"]))
+        cells[(float(re_s), float(phi_s))] = (re_s, phi_s, float(v["top"]), float(v["middle"]), float(v["bottom"]))
+    return cells
+
+
+def table3_cells(df):
+    """``{(Re, phi): (F_d, DeltaF)}`` as floats from the Table 3 strings."""
+    return {(float(r.Re), float(r.phi)): (float(r.F_d), float(r.DeltaF)) for r in df.itertuples()}
+
+
+def _f_sim(F17, d, sign):
+    return F17 / (1 - d) if sign == "sim_minus_F" else F17 * (1 + d)
+
+
+def compute(t2, t3, **defect):
+    """All the page's numbers, for the baseline or with the defects given as keywords.
+
+    Parameters
+    ----------
+    t2, t3 : dict
+        The output of :func:`table2_cells` and :func:`table3_cells`.
+    **defect
+        Overrides of :data:`DEFAULTS`.
+    """
+    D = {**DEFAULTS, **defect}
+    ROOTS_PER_SOLVE.clear()
+    unknown = set(defect) - set(DEFAULTS)
+    if unknown:
+        raise KeyError(f"unknown defect {unknown}")
+    M, raw = {}, {}
+    # ------------------------------------------------------------------ R1 printed arithmetic
+    ergun_alpha = D["ergun_b"] / (18 * 0.25)
+    items = [(ergun_alpha, 0.389), (24 * cf.alpha7(0.0), 1.09), (17.3 / 18, 0.96), (24 * 0.336 / 18, 0.448),
+             (0.413 * 8.4 / 24, 0.145), (4.65 - 1, 3.65), (2 * 2.4 - 1, 3.8)]
+    half = [0.5 * 10.0 ** -(len(s.split(".")[1])) for s in ("0.389", "1.09", "0.96", "0.448", "0.145", "3.65", "3.8")]
+    dist = [abs(v - p) / h for (v, p), h in zip(items, half)]
+    M["r1_half_unit_dist"] = dist
+    M["r1_items_within_half_unit"] = sum(x <= 1.0 for x in dist)
+    M["r1_items_total"] = len(dist)
+    M["r1_ergun_alpha_phi05"] = ergun_alpha
+    alpha_c = (cf.alpha7(0.5) if D["hkl_conversion"] else cf.hkl_from_hill(0.5, converted=False))
+    M["r1_fig2_const_phi05"] = alpha_c
+    M["r1_fig2_const_miss"] = 0.2375 - alpha_c
+    M["r1_fig2_dF_phi05"] = float(cf.df8(0.5)) if D["hkl_dF"] else 0.0
+    gap0 = float(cf.f17_phi0_printed(105.0, exact=D["phi0_coef_exact"]) / cf.f17(0.0, 105.0) - 1)
+    M["r1_B9_identity_gap"] = abs(gap0)
+    pp = np.array([0.1, 0.3, 0.5, 0.6])
+    M["r1_hkl_conversion_gap"] = float(np.max(np.abs(cf.hkl_from_hill(pp) - cf.alpha7(pp))))
+    # ------------------------------------------------------------------ R2 recovered data
+    keys = list(t2)
+    Re_c = np.array([k[0] for k in keys]); phi_c = np.array([k[1] for k in keys])
+    d1 = np.array([t2[k][2] for k in keys]); d2 = np.array([t2[k][3] for k in keys]); d3 = np.array([t2[k][4] for k in keys])
+    F17c = cf.f17(phi_c, Re_c)
+    Fsim = _f_sim(F17c, d1, D["deviation_sign"])
+    FS = dict(zip(keys, Fsim))
+    raw.update(keys=keys, Fsim=FS, d1=d1, d2=d2, d3=d3)
+    M["r2_cells"] = len(keys)
+    dc = d1 if D["count_rows"] == "top" else d2
+    M["r2_max_abs"] = float(np.max(np.abs(dc))); M["r2_mean_abs"] = float(np.mean(np.abs(dc)))
+    M["r2_Fsim_T"] = FS[T_CELL]; M["r2_Fsim_phi06_Re1049"] = FS[(1049.4, 0.6)]
+    M["r2_top_reproduced"] = float(np.max(np.abs((Fsim - F17c) / Fsim - d1))) if D["deviation_sign"] == "sim_minus_F" else float("nan")
+    band = 0.0005 / (1 - d1)
+    M["r2_band_max"] = float(band.max())
+    # middle row
+    s2 = (cf.f_stokes(phi_c) + np.array([cf.alpha7(p, R, with_df=D["hkl_dF"]) for p, R in zip(phi_c, Re_c)]) * Re_c) / (1 - d2)
+    if D["middle_compare"] == "top":
+        s2 = F17c / (1 - d1); d2c = d1
+    else:
+        d2c = d2
+    r2 = np.abs(s2 / Fsim - 1)
+    M["r2_middle_max_gap"] = float(r2.max())
+    M["r2_middle_outside"] = int(np.sum(r2 > band + 0.0005 / (1 - d2c)))
+    # bottom row
+    f3 = np.where(phi_c <= 0.2, cf.f_wenyu(phi_c, Re_c, D["wenyu_beta"]), cf.f_ergun(phi_c, Re_c, D["ergun_a"], D["ergun_b"]))
+    r3 = np.abs(f3 / (1 - d3) / Fsim - 1)
+    M["r2_bottom_max_gap"] = float(r3.max())
+    m21 = (Re_c == 21.0) & (phi_c >= 0.3)
+    M["r2_bottom_re21_within"] = int(np.sum(r3[m21] <= band[m21] + 0.0005 / (1 - d3[m21])))
+    M["r2_bottom_re21_total"] = int(m21.sum())
+    for Re in (21.0, 105.0, 210.0):
+        f3i = FS[(Re, 0.2)] * (1 - t2[(Re, 0.2)][4])
+        M[f"r2_phi02_Re{int(Re)}_beta_minus_assumed"] = float(-math.log(f3i / float(cf.f_sn(Re))) / math.log(0.8)) - D["wenyu_beta"]
+        M[f"r2_phi02_Re{int(Re)}_implied_ergun_b"] = (f3i - D["ergun_a"] * 0.2 / (18 * 0.64)) * 18 * 0.64 / Re
+    # ------------------------------------------------------------------ R3 between DNS
+    scale = lambda p: {False: 1.0, True: 1 - p, "divide": 1 / (1 - p)}[D["tang_as_total"]]
+    TF = {k: (v[0] * scale(k[1]), v[1] * scale(k[1])) for k, v in t3.items()}
+    dev = np.array([abs(f - float(cf.f21_tang(p, Re))) / f for (Re, p), (f, s) in TF.items()])
+    M["r3_eq21_mean_dev"] = float(dev.mean()); M["r3_eq21_max_dev"] = float(dev.max())
+    L = {"eq21": cf.f21_tang, "eq17": cf.f17, None: lambda p, R: 1.0}
+    cnt = {}; ratios = {}; zmargin = np.inf
+    for ReB, ReT_s in PAIRS.items():
+        ReT = float(ReT_s); agr = dis = und = 0
+        for (Re_k, p_k) in keys:
+            if Re_k != ReB:
+                continue
+            tk = next((k for k in TF if k[0] == ReT and abs(k[1] - p_k) < 1e-9), None)
+            if tk is None:
+                continue
+            ft, sd = TF[tk]
+            sig = math.hypot(D["sigma_beetstra"], sd / ft)
+            out = []
+            for name in ("eq21", "eq17"):
+                law = L[D["rescale"]] if D["rescale"] is None else L[name]
+                r = FS[(ReB, p_k)] / (ft * float(law(p_k, ReB)) / float(law(p_k, ReT)))
+                out += [r, abs(math.log(r)) / sig]
+            ratios[(ReB, p_k)] = out                       # r21, z21, r17, z17
+            z21, z17 = out[1], out[3]
+            zmargin = min(zmargin, abs(z21 - K_SIGMA), abs(z17 - K_SIGMA))
+            if z21 > K_SIGMA and z17 > K_SIGMA:
+                dis += 1
+            elif z21 <= K_SIGMA and z17 <= K_SIGMA:
+                agr += 1
+            else:
+                und += 1
+        cnt[ReT_s] = (agr, dis, und)
+    raw["ratios"] = ratios
+    for k, (a, dd, u) in cnt.items():
+        M[f"r3_pairs{k}_agree"] = a; M[f"r3_pairs{k}_disagree"] = dd; M[f"r3_pairs{k}_undecided"] = u
+        M[f"r3_pairs{k}_total"] = a + dd + u
+    M["r3_z_margin"] = float(zmargin)
+    M["r3_spread_holds"] = int(cnt["200"][1] == 6 and cnt["1000"][1] == 8 and cnt["200"][0] + cnt["200"][2] + cnt["200"][1] == 6
+                               and cnt["1000"][0] + cnt["1000"][1] + cnt["1000"][2] == 8 and cnt["100"][0] >= 3)
+    r1000 = [(v[0], v[2]) for (R, p), v in ratios.items() if R == 1049.4]
+    M["r3_ratio1000_min_eq21"] = min(a for a, b in r1000); M["r3_ratio1000_max_eq21"] = max(a for a, b in r1000)
+    M["r3_ratio1000_min_eq17"] = min(b for a, b in r1000); M["r3_ratio1000_max_eq17"] = max(b for a, b in r1000)
+    M["r3_factor_holds"] = int(min(M["r3_ratio1000_min_eq21"], M["r3_ratio1000_min_eq17"]) >= 1.5
+                               and min(M["r3_ratio1000_max_eq21"], M["r3_ratio1000_max_eq17"]) >= 2.0)
+    M["r3_ratio_T"] = ratios[(105.0, 0.4)][0]; M["r3_ratio_phi01_Re105"] = ratios[(105.0, 0.1)][0]
+    M["r3_z_phi03_Re105_eq21"] = ratios[(105.0, 0.3)][1]; M["r3_z_phi03_Re105_eq17"] = ratios[(105.0, 0.3)][3]
+    # Tenneti against Tang at Re = 100 (phi <= 0.5) and against Beetstra's recovered data at Re = 105
+    conv = D["tenneti_conversion"]
+    tt = [(p, TF[(100.0, p)]) for (Re, p) in TF if Re == 100.0 and p <= 0.5 + 1e-12]
+    rat = np.array([float(cf.f43_tenneti(p, 100.0, conv)) / f for p, (f, s) in tt])
+    zt = np.array([abs(math.log(r)) / math.hypot(D["sigma_beetstra"], s / f) for r, (p, (f, s)) in zip(rat, tt)])
+    M["r3_ten_over_tang_min"] = float(rat.min()); M["r3_ten_over_tang_max"] = float(rat.max())
+    M["r3_ten_below_count"] = int(np.sum((rat < 1) & (zt > K_SIGMA))); M["r3_ten_total"] = len(tt)
+    M["r3_ten_z_margin"] = float(np.min(np.abs(zt - K_SIGMA)))
+    M["r3_ten_below_holds"] = int(M["r3_ten_below_count"] >= 7)
+    tb = [float(cf.f43_tenneti(p, 105.0, conv)) / FS[(105.0, p)] for p in (0.1, 0.2, 0.3, 0.4, 0.5)]
+    M["r3_ten_over_beetstra_max"] = max(tb)
+    M["r3_ten_over_eq17_phi02_Re300"] = float(cf.f43_tenneti(0.2, 300.0, conv) / cf.f17(0.2, 300.0))
+    # ------------------------------------------------------------------ R4 bed expansion
+    pT, ReT0 = 0.4, 105.0
+    A18_T = FS[T_CELL] * ReT0 / (1 - pT)
+    law17 = (lambda p, R: cf.f17(p, R / (1 - p))) if D["beetstra_re"] == "interstitial" else cf.f17
+    if D["root_law"] == "eq21":
+        law17 = cf.f21_tang
+    M["r4_A18_T"] = A18_T
+    M["r4_rebed_T"] = re_bed(law17, pT, A18_T, what="T")
+    stokes_only = lambda p, R: cf.f_stokes(p)
+    M["r4_stokes_general_T"] = re_bed(stokes_only, pT, 50.0, what="stokes T")
+    M["r4_stokes_closed_T"] = float(cf.re_stokes_closed(pT, 50.0, D["stokes_closed_drop_voidage"]))
+    inertial_only = lambda p, R: cf.alpha_inf(p) * R
+    M["r4_inertial_general_T"] = re_bed(inertial_only, pT, 1.0e5, hi=1e7, what="inertial T")
+    M["r4_inertial_closed_T"] = float(cf.re_inertial_closed(pT, 1.0e5, D["alpha_inf_coef"]))
+    for p in (0.1, 0.4, 0.6):
+        M[f"r4_n0_phi{p}"] = float(cf.n0_stokes(p, D["stokes_coef"]))
+    M["r4_n_inf_T"] = float(cf.n_inf(pT, D["alpha_term3"]))
+    M["r4_stokes_velocity_ratio_RZ"] = float((1 - pT) ** (1 - 4.65) / cf.f_stokes(pT, D["stokes_coef"]))
+    sg = D["wy_beta_sign"]
+    wy_v = lambda p, R: (1 - p) ** (-sg * 3.7 * -1)           # F = (1 - phi)^(sg * beta) with sg = -1 for eq. 4
+    wy_v = lambda p, R: (1 - p) ** (sg * 3.7)
+    wy_i = lambda p, R: 0.1 * R * (1 - p) ** (sg * 3.7)
+    n_v = math.log(re_bed(wy_v, pT, 50.0, what="wy v") / re_bed(wy_v, 0.0, 50.0, what="wy v0")) / math.log(1 - pT)
+    n_i = math.log(re_bed(wy_i, pT, 1e5, 1e7, "wy i") / re_bed(wy_i, 0.0, 1e5, 1e7, "wy i0")) / math.log(1 - pT)
+    M["r4_wy_index_viscous"] = n_v; M["r4_wy_index_inertial"] = n_i
+    M["r4_wy_closed_viscous"] = float(cf.wy_index(3.7, 0.0)); M["r4_wy_closed_inertial"] = float(cf.wy_index(3.7, 1.0))
+    # velocity gap and Richardson-Zaki at Tang's cells
+    singles = {"SN": lambda R: cf.f_sn(R), "eq17phi0": lambda R: cf.f17(0.0, R), "White": cf.f_white}
+    gap = {}; pos = {nm: {"in": 0, "above": 0, "below": 0} for nm in singles}; margin = np.inf
+    same = above_all = 0; rzv = {}
+    for (Re, p), (f, s) in TF.items():
+        A18 = f * Re / (1 - p)
+        rb = re_bed(law17, p, A18, what=f"tang {Re} {p}")
+        gap[(Re, p)] = Re / rb
+        lo, hi = min(Re, rb), max(Re, rb); flags = []
+        for nm, sfun in singles.items():
+            Rt = re_terminal(sfun, A18, what=f"{nm} {Re} {p}")
+            rz = Rt * (1 - p) ** cf.n_rz(Rt, D["rz_index_reading"])
+            rzv[(Re, p, nm)] = rz
+            w = "in" if lo <= rz <= hi else ("above" if rz > hi else "below")
+            pos[nm][w] += 1; flags.append(w)
+            margin = min(margin, abs(rz - lo) / lo, abs(rz - hi) / hi)
+        above_all += all(w == "above" for w in flags); same += len(set(flags)) == 1
+    raw["gap"] = gap; raw["rz"] = rzv
+    M["r4_gap_phi06_Re1000"] = gap[(1000.0, 0.6)]; M["r4_gap_phi04_Re100"] = gap[(100.0, 0.4)]
+    M["r4_gap_max"] = max(gap.values())
+    M["r4_gap_maxabslog_le100"] = max(abs(math.log(v)) for (R, p), v in gap.items() if R <= 100)
+    M["r4_gap_minabslog_ge500"] = min(abs(math.log(v)) for (R, p), v in gap.items() if R >= 500)
+    M["r4_together_holds"] = int(M["r4_gap_maxabslog_le100"] < 0.10); M["r4_apart_holds"] = int(M["r4_gap_minabslog_ge500"] > 0.10)
+    for nm in singles:
+        for w in ("in", "above", "below"):
+            M[f"r4_rz_{nm}_{w}"] = pos[nm][w]
+    M["r4_rz_above_all"] = above_all; M["r4_rz_same_all"] = same; M["r4_rz_total"] = len(TF)
+    M["r4_rz_margin"] = float(margin); M["r4_rz_undecided_holds"] = int(same < 33)
+    for nm in singles:
+        M[f"r4_rz_phi06_Re1000_{nm}"] = rzv[(1000.0, 0.6, nm)]
+    M["r4_rebed_phi06_Re1000"] = 1000.0 / gap[(1000.0, 0.6)]
+    M["r4_roots_max"] = max(ROOTS_PER_SOLVE); M["r4_roots_min"] = min(ROOTS_PER_SOLVE); M["r4_solves"] = len(ROOTS_PER_SOLVE)
+    M["r4_gap_pct_le100"] = (math.exp(M["r4_gap_maxabslog_le100"]) - 1) * 100
+    # verdicts (rules fixed before the run) and their margins
+    M["r1_margin"] = 1.0 - max(dist)
+    M["r2_v8"] = int(0.075 <= M["r2_max_abs"] < 0.085); M["r2_v8_margin"] = min(M["r2_max_abs"] - 0.075, 0.085 - M["r2_max_abs"])
+    M["r2_v3"] = int(0.025 <= M["r2_mean_abs"] < 0.035); M["r2_v3_margin"] = min(M["r2_mean_abs"] - 0.025, 0.035 - M["r2_mean_abs"])
+    M["r3_v3"] = int(0.035 <= M["r3_eq21_mean_dev"] < 0.045)
+    M["r3_v3_margin"] = min(M["r3_eq21_mean_dev"] - 0.035, 0.045 - M["r3_eq21_mean_dev"])
+    M["r3_factor_margin"] = min(M["r3_ratio1000_min_eq21"] - 1.5, M["r3_ratio1000_min_eq17"] - 1.5,
+                                M["r3_ratio1000_max_eq21"] - 2.0, M["r3_ratio1000_max_eq17"] - 2.0)
+    M["r4_apart_margin"] = M["r4_gap_minabslog_ge500"] - 0.10; M["r4_together_margin"] = 0.10 - M["r4_gap_maxabslog_le100"]
+    M["r4_stokes_gap"] = abs(M["r4_stokes_closed_T"] / M["r4_stokes_general_T"] - 1)
+    M["r4_inertial_gap"] = abs(M["r4_inertial_closed_T"] / M["r4_inertial_general_T"] - 1)
+    M["r4_wy_gap"] = max(abs(M["r4_wy_index_viscous"] - M["r4_wy_closed_viscous"]), abs(M["r4_wy_index_inertial"] - M["r4_wy_closed_inertial"]))
+    return M, raw
+
+
+def check_computed(M, raw):
+    """The page's values for every row of ``data/check_values.csv`` (names as in the file), from :func:`compute`."""
+    C = {
+        "F6_T": cf.f_stokes(0.4), "alpha16_T": cf.alpha16(0.4, 105.0), "F17_T": cf.f17(0.4, 105.0),
+        "F17_phi06_Re1049p4": cf.f17(0.6, 1049.4), "F17_phi01_Re105": cf.f17(0.1, 105.0), "F17_phi05_Re21": cf.f17(0.5, 21.0),
+        "F17_phi0_Re105": cf.f17(0.0, 105.0), "F17_phi0_printed_form_Re105": cf.f17_phi0_printed(105.0),
+        "alpha_inf_T": cf.alpha_inf(0.4), "alpha16_T_Re1e12_over_alpha_inf": cf.alpha16(0.4, 1e12) / cf.alpha_inf(0.4),
+        "F21_tang_T": cf.f21_tang(0.4, 105.0), "F43_tenneti_beetstra_norm_T": cf.f43_tenneti(0.4, 105.0),
+        "F_ergun_T": cf.f_ergun(0.4, 105.0), "ergun_alpha_phi05": M["r1_ergun_alpha_phi05"],
+        "hkl_alpha7_const_phi05": M["r1_fig2_const_phi05"], "hkl_dF8_phi05": M["r1_fig2_dF_phi05"],
+        "hkl_Cd_dilute_inertial": 24 * cf.alpha7(0.0), "gibilaro_F00": 17.3 / 18, "gibilaro_Cd_inf": 24 * 0.336 / 18,
+        "phi0_limit_coefficient": 0.413 * 8.4 / 24, "rz_beta_viscous": 4.65 - 1, "rz_beta_inertial": 2 * 2.4 - 1,
+        "table2_cells": M["r2_cells"], "table2_top_max_abs": M["r2_max_abs"], "table2_top_mean_abs": M["r2_mean_abs"],
+        "Fsim_T": M["r2_Fsim_T"], "Fsim_phi06_Re1049p4": M["r2_Fsim_phi06_Re1049"], "Fsim_phi01_Re105": raw["Fsim"][(105.0, 0.1)],
+        "Fsim_rounding_band_max": M["r2_band_max"], "middle_row_eq6_max_abs_gap": M["r2_middle_max_gap"],
+        "middle_row_eq6_cells_outside_rounding": M["r2_middle_outside"], "bottom_row_max_abs_gap": M["r2_bottom_max_gap"],
+        "bottom_row_re21_ergun_cells_within_rounding": M["r2_bottom_re21_within"],
+        "tang_eq21_vs_table3_mean_abs": M["r3_eq21_mean_dev"], "tang_eq21_vs_table3_max_abs": M["r3_eq21_max_dev"],
+        "pairs_Re100_agree": M["r3_pairs100_agree"], "pairs_Re100_disagree": M["r3_pairs100_disagree"],
+        "pairs_Re100_undecided": M["r3_pairs100_undecided"], "pairs_Re200_disagree": M["r3_pairs200_disagree"],
+        "pairs_Re1000_disagree": M["r3_pairs1000_disagree"],
+        "ratio_B_over_T_phi06_Re1049p4_eq21shift": raw["ratios"][(1049.4, 0.6)][0],
+        "ratio_B_over_T_phi06_Re1049p4_eq17shift": raw["ratios"][(1049.4, 0.6)][2],
+        "ratio_B_over_T_phi01_Re105_eq21shift": M["r3_ratio_phi01_Re105"], "ratio_B_over_T_T_eq21shift": M["r3_ratio_T"],
+        "zscore_phi03_Re105_eq21shift": M["r3_z_phi03_Re105_eq21"], "zscore_phi03_Re105_eq17shift": M["r3_z_phi03_Re105_eq17"],
+        "ratio_B_over_T_min_Re1049p4": M["r3_ratio1000_min_eq21"],
+        "tenneti_over_tang_Re100_max": M["r3_ten_over_tang_max"], "tenneti_vs_tang_Re100_points_beyond_3sigma": M["r3_ten_below_count"],
+        "tenneti_vs_tang_Re100_points": M["r3_ten_total"], "tenneti_over_tang_Re100_min": M["r3_ten_over_tang_min"],
+        "tenneti_over_beetstra_data_Re105_max": M["r3_ten_over_beetstra_max"],
+        "tenneti_over_beetstra_eq17_phi02_Re300": M["r3_ten_over_eq17_phi02_Re300"],
+        "A18_T": M["r4_A18_T"], "rebed_F17_at_A18_T": M["r4_rebed_T"], "rebed_stokes_general_T": M["r4_stokes_general_T"],
+        "rebed_stokes_closed_T": M["r4_stokes_closed_T"], "rebed_inertial_general_T": M["r4_inertial_general_T"],
+        "rebed_inertial_closed_T": M["r4_inertial_closed_T"], "n0_stokes_phi0.1": M["r4_n0_phi0.1"],
+        "n0_stokes_phi0.4": M["r4_n0_phi0.4"], "n0_stokes_phi0.6": M["r4_n0_phi0.6"], "n_inf_eq17_T": M["r4_n_inf_T"],
+        "stokes_velocity_ratio_vs_rz465_T": M["r4_stokes_velocity_ratio_RZ"], "wy_type_index_viscous": M["r4_wy_index_viscous"],
+        "wy_type_index_inertial": M["r4_wy_index_inertial"], "velocity_gap_phi06_Re1000": M["r4_gap_phi06_Re1000"],
+        "velocity_gap_max": M["r4_gap_max"], "velocity_gap_max_abs_log_Re_le_100": M["r4_gap_maxabslog_le100"],
+        "velocity_gap_min_abs_log_Re_ge_500": M["r4_gap_minabslog_ge500"], "rebed_F17_at_tang_phi06_Re1000": M["r4_rebed_phi06_Re1000"],
+        "re_rz_tang_phi06_Re1000_SN": M["r4_rz_phi06_Re1000_SN"], "re_rz_tang_phi06_Re1000_eq17phi0": M["r4_rz_phi06_Re1000_eq17phi0"],
+        "re_rz_tang_phi06_Re1000_White": M["r4_rz_phi06_Re1000_White"], "velocity_gap_phi04_Re100": M["r4_gap_phi04_Re100"],
+        "rz_above_under_all_three_single_sphere_laws": M["r4_rz_above_all"],
+        "rz_same_position_under_all_three_single_sphere_laws": M["r4_rz_same_all"],
+    }
+    for nm in ("SN", "eq17phi0", "White"):
+        for w in ("in", "above", "below"):
+            C[f"rz_position_{nm}_{w}"] = M[f"r4_rz_{nm}_{w}"]
+    for Re in (21, 105, 210):
+        C[f"phi02_Re{Re}_implied_wenyu_beta"] = M[f"r2_phi02_Re{Re}_beta_minus_assumed"] + 3.7
+        C[f"phi02_Re{Re}_implied_ergun_b"] = M[f"r2_phi02_Re{Re}_implied_ergun_b"]
+    return {k: float(v) for k, v in C.items()}
