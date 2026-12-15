@@ -6241,7 +6241,8 @@ models:
       signs and one exponent, and then solves the switched bed itself with pymrm at cyclic steady state to measure how
       long a half-cycle may be before the trapped heat changes or is lost, and how the review's switching rules compare.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.7-reverse-flow-reactor/
     tier: T1
     priority: P1
     structures: [S3, S4, S10]
