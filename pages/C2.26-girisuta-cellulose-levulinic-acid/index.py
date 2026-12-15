@@ -31,7 +31,7 @@
 # at every conversion, reaching "~76 mol %". Their Fig. 16 compares the two reactors at equal conversion only and prints no
 # conversion or residence time for the 76 mol %. This page rebuilds the network from the printed tables, marches the batch
 # (the PFR in residence time) with pymrm, solves the stirred tank with `newton`, and asks what conversion and residence time sit
-# behind the 76 mol %, and what in the rate laws makes the stirred tank win.
+# behind the 76 mol %, and which order differences in the rate laws the stirred tank's advantage rests on.
 #
 # <!-- Page for the refreshed layout (docs/page-infrastructure.md): index.py is the source, index.ipynb its pair. -->
 
@@ -92,8 +92,8 @@ def md(text):
 # ## Background
 #
 # Levulinic acid is a platform chemical that dilute-acid hydrolysis of cellulose delivers in three steps: cellulose to glucose,
-# glucose to 5-hydroxymethylfurfural (HMF), HMF to levulinic and formic acid. Each step has a parallel loss to humins and,
-# for cellulose, to other decomposition products (Scheme 3 of the paper). The paper fits power laws to batch data,
+# glucose to 5-hydroxymethylfurfural (HMF), HMF to levulinic and formic acid. Scheme 3 gives each step a parallel loss to
+# decomposition products for cellulose and to humins for glucose and HMF. The paper fits power laws to batch data,
 # takes the glucose constants from a separate study and the HMF constants from the 2006 Green Chemistry paper by the same
 # authors, and uses the network to compare ideal reactors.
 #
@@ -133,23 +133,23 @@ def md(text):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# The twenty-four constants of Tables 2-4 are read as strings from `data/` and every computation uses them. R = 8.3144e-3
-# kJ/(mol K) is printed (2007 nomenclature). **CHOSEN** by this page, each with its reason (the papers state none of them):
+# The twenty-four constants of Tables 2-4 are read as strings from `data/` for the rebuilt cellulose network. R = 8.3144e-3
+# kJ/(mol K) is printed (2007 nomenclature). **CHOSEN** by this page, with the supporting printed values where available:
 #
-# - $T[K] = T[°C] + 273.15$, since no offset is printed.
+# - $T[K] = T[°C] + 273.15$ (CHOSEN).
 # - $C_{H^+} = C_{H_2SO_4}$: neither paper relates the two. The digitised Fig. 14 of the 2006 paper supports it (section "The data"); $C_{H^+} = 2\,C_{H_2SO_4}$ is reported without a verdict.
 # - $C_{CEL,0} = 0.110$ M (1.7 wt %) and 0.50 M (7.7 wt %): eq. 8 prints no numbers. The printed pair "0.15 M ... 30 mol %" (p. 1699) gives 0.50 M at 7.7 wt %, and 0.110 M scales that to 1.7 wt %; the band [0.09, 0.116] M is reported.
 # - $E_{2H}$ = 111.3 kJ/mol in the network (2007 Table 3, the paper that carries the page) and 111 in the HMF-only rows (2006 Table 2, that model's own paper).
 # - `max(c, 0)` in the rates, because $c^{0.88}$ and $c^{0.98}$ have an infinite slope at zero.
 # - Isothermal batch, PFR and CISTR: eqs 29-38 contain no $T(t)$. The heat-up law (eq. 5, $T_i$ = 298.15 K, $h$ = 0.596 and 0.359 per min) is used only for the Fig. 4 batch.
 # - The time marches (BDF2 with a backward-Euler start), the conversion grids (0.05 to 0.95 in steps of 0.05, then 0.99, 0.995, 0.999: 22 points; a 139-point grid to $1-10^{-6}$ for monotonicity), and the equal-order variant with $k_2$ matched at $C_{ref} = C_{CEL,0}$.
-# - Half-unit corners of the printed digits, and a linearised adverse corner (all 24 constants moved together, each in the damaging direction), for the robustness of the verdicts. The papers print no covariances, so the printed standard deviations are listed but support no verdict.
+# - Half-unit corners of the printed digits, and a linearised adverse corner (all 24 constants moved together, each in the damaging direction), for the robustness of the verdicts. The 2007 paper's estimates (Tables 2-4) print no covariances, so the printed standard deviations are listed but support no verdict.
 
 # %% [markdown]
 # ## The data
 #
 # `data/` holds the printed parameter tables (`girisuta-2007-tables-2-4.csv`, `girisuta-2006-table2.csv`, strings as printed),
-# two digitised figure sets used for overlays only (Fig. 14 of the 2006 paper, Fig. 16 of the 2007 paper: labelled digitised,
+# two digitised figure sets used for overlays and deviation readings (Fig. 14 of the 2006 paper, Fig. 16 of the 2007 paper: labelled digitised;
 # no verdict rests on them) and `check_values.csv`, 80 values from a script that uses numpy and scipy only and none of this page's code. Each
 # has a provenance sidecar.
 
@@ -185,10 +185,10 @@ lap("data")
 # use the exact Jacobian of the rates instead, and the page compares the two at one state (V3). A linear multistep step keeps the
 # invariant $\sum_i C_i = C_{CEL,0}$ up to round-off: that is the round-off companion.
 #
-# **The CISTR** is three algebraic equations in sequence (`model.Cistr`), each solved by `newton` in $\ln C$ with a residual
-# relative to $C$ (the concentrations span 1e-4 of the feed). **Maxima and crossings** are roots (`pymrm.checks.find_roots`): the glucose and
-# HMF maxima are roots of $dC/dt$ on a fourth-order Hermite interpolant of the march, the conversions roots of $X(t) - X$, the stirred-tank
-# conversions roots in $u = \ln(1-X)$. **Orders** come from `pymrm.checks.observed_orders` and the quoted batch values are the Richardson values of the ladders.
+# **The CISTR** is three algebraic equations in sequence (`model.Cistr`). Glucose and HMF are solved by `newton` in $\ln C$ with residuals
+# relative to $C$ (the concentrations span 1e-4 of the feed), and LA follows directly from its balance. **Maxima and crossings** are roots (`pymrm.checks.find_roots`): the glucose and
+# HMF maxima are roots of the kinetic right-hand side evaluated at the Hermite-interpolated state, the batch conversions are roots of $X(t) - X$, and the stirred-tank
+# conversions are roots in $u = \ln(1-X)$. **Orders** come from `pymrm.checks.observed_orders` and the quoted batch values are the Richardson values of the ladders.
 #
 # Nothing here is beyond scipy (`solve_ivp`, `brentq`, `fsolve` do all of it, and the check values and the second routes in
 # `closed_form.py` use them): the fixed-step march exists so that the time-step study has a known order.
@@ -232,7 +232,7 @@ print(f"X(0.76) = {X76:.9f}, tau(0.76) = {tau76:.4f} min; tau_x = {cr150['cross'
 
 # %%
 Kt = {TC: cf.kvec(P, TC, 1.0) for TC in (150.0, 200.0)}
-rows = [{"step": s, "T (C)": int(TC), "k1 (1/min)": Kt[TC]["k1"][i], "k2 (1/min)": Kt[TC]["k2"][i],
+rows = [{"step": s, "T (C)": int(TC), "k1 (M^(1-a)/min)": Kt[TC]["k1"][i], "k2 (M^(1-b)/min)": Kt[TC]["k2"][i],
          "a": Kt[TC]["a"][i], "b": Kt[TC]["b"][i]} for TC in Kt for i, s in enumerate(cf.STEPS)]
 print(pd.DataFrame(rows).set_index(["T (C)", "step"]).to_string(float_format=lambda v: f"{v:.6g}"))
 md(f"Table 3 of the 2007 paper equals Table 2 of the 2006 paper in {len(equal_entries)} of {len(t2)} printed entries; the entry that differs is "
@@ -248,8 +248,8 @@ ax.set_xlabel("concentration of the reactant, M"); ax.set_ylabel(r"$\sigma = R_1
 ax.set_title("Selectivity of the three steps (150 C, 1 M)"); plt.show()
 
 # %% [markdown]
-# The glucose and HMF steps have a lower order than their humin side steps (the paper says so, p. 1703, and calls the cellulose orders
-# 0.98 and 1.01 "similar"), so their selectivities rise as the reactant is depleted. A plug-flow reactor runs at the high concentrations
+# The page traces the crossover to the order differences between the desired and the humin steps (the paper notes the order difference for glucose and HMF, p. 1703, and calls the cellulose orders
+# 0.98 and 1.01 "similar"): a lower order of the desired step makes its selectivity rise as the reactant is depleted. A plug-flow reactor runs at the high concentrations
 # at the inlet, a stirred tank at the low outlet concentrations. The rest of the page measures what that does.
 #
 # **G06 and the temperature.** The 2006 paper states that "The yield at full HMF conversion is independent of the temperature" (p. 701).
@@ -260,16 +260,16 @@ dYinf = S.temperature_independence(P)
 g06 = S.g06_values(P)
 yinf = {n: g06[n] for n in g06 if "YLA_inf" in n}
 f14 = S.fig14_deviations(P, fig14)
-md(f"At 1 M and 0.1 M HMF the yield at full conversion changes by {abs(yinf['hmf_YLA_inf_181C_1M_0p1M_E2H111'] - yinf['hmf_YLA_inf_98C_1M_0p1M_E2H111']):.4f} "
-   f"(E2H = 111) and {abs(yinf['hmf_YLA_inf_181C_1M_0p1M_E2H111p3'] - yinf['hmf_YLA_inf_98C_1M_0p1M_E2H111p3']):.4f} (111.3) between 98 and 181 °C; "
-   f"over the half-unit corners of (E1H, E2H) for both readings the largest change is {dYinf:.4f}. The digitised Fig. 14 (140 to 195 °C) reads as "
-   f"C_H+ = C_H2SO4: the model t90 deviates from the solid and dotted curves (0.05 and 1 M) by at most {100 * f14['sd']:.1f} %. The dashed curve, labelled 0.5 M, "
+md(f"At 1 M acid and 0.1 M initial HMF the yield at full conversion changes by {abs(yinf['hmf_YLA_inf_181C_1M_0p1M_E2H111'] - yinf['hmf_YLA_inf_98C_1M_0p1M_E2H111']):.4f} "
+   f"(E2H = 111) and {abs(yinf['hmf_YLA_inf_181C_1M_0p1M_E2H111p3'] - yinf['hmf_YLA_inf_98C_1M_0p1M_E2H111p3']):.4f} (111.3) between 98 and 181 °C. "
+   f"Across the half-unit corners of (E1H, E2H) for both readings the largest change is {dYinf:.4f}. With "
+   f"C_H+ = C_H2SO4, the model t90 deviates from the digitised solid and dotted curves (0.05 and 1 M, 140 to 195 °C) by at most {100 * f14['sd']:.1f} %. The dashed curve, labelled 0.5 M, "
    f"deviates from the model at 0.1 M by at most {100 * f14['d01']:.1f} % and at 0.5 M by {100 * f14['d05']:.0f} %: an observation from a figure reading, not a finding about the legend.")
 
 # %% [markdown]
 # ### R2. The batch (PFR) in residence time
 #
-# At the test condition (150 °C, 1 M, 0.110 M) the glucose and HMF maxima are roots of $dC/dt$ on the Hermite interpolant of the march at every level of the ladder; the
+# At the test condition (150 °C, 1 M, 0.110 M) the glucose and HMF maxima are roots of the kinetic right-hand side evaluated at the Hermite-interpolated state at every level of the ladder. The
 # reported values are Richardson values.
 
 # %%
@@ -280,8 +280,7 @@ for TC, CH in ((150.0, 1.0), (150.0, 0.1), (200.0, 1.0), (200.0, 0.1)):
     Y99[(TC, CH)] = S.pfr_at_X_scipy(P, 0.99, C0, TC, CH)
 md(f"Glucose passes through a maximum of {100 * gl_Y:.2f} % at {gl_t:.2f} min and HMF through {100 * hm_Y:.3f} % at {hm_t:.2f} min. At X = 99 % the LA yield is "
    f"{100 * xs[0.99]['Y']['value']:.2f} % after {xs[0.99]['tau']['value']:.1f} min (1 M, 150 °C; 0.1 M: {100 * Y99[(150.0, 0.1)][1]:.2f} % after {Y99[(150.0, 0.1)][0]:.0f} min; "
-   f"200 °C: {100 * Y99[(200.0, 1.0)][1]:.2f} % after {Y99[(200.0, 1.0)][0]:.2f} min, 0.1 M: {100 * Y99[(200.0, 0.1)][1]:.2f} % after {Y99[(200.0, 0.1)][0]:.2f} min). "
-   "Read by eye, Figs. 13 and 14 of the paper sit near these values; that is a reading and no claim.")
+   f"200 °C: {100 * Y99[(200.0, 1.0)][1]:.2f} % after {Y99[(200.0, 1.0)][0]:.2f} min, 0.1 M: {100 * Y99[(200.0, 0.1)][1]:.2f} % after {Y99[(200.0, 0.1)][0]:.2f} min).")
 
 # Fig. 4 batch (200 C, 0.05 M, 0.50 M): isothermal against the eq. 5 heat-up
 t_iso, Y_iso = f4[None]["t"]["value"], f4[None]["Y"]["value"]
@@ -289,12 +288,12 @@ ratio = {h: f4[h]["t"]["value"] / t_iso for h in (0.596, 0.359)}
 dYh = {h: abs(f4[h]["Y"]["value"] - Y_iso) / Y_iso for h in (0.596, 0.359)}
 md(f"Fig. 4 batch (200 °C, 0.05 M, 0.50 M, isothermal): glucose maximum {100 * Y_iso:.2f} % at {t_iso:.2f} min. With the eq. 5 heat-up (T_i = 298.15 K, CHOSEN) the maximum moves to "
    f"{f4[0.596]['t']['value']:.2f} min (h = 0.596 per min) and {f4[0.359]['t']['value']:.2f} min (h = 0.359): {min(ratio.values()):.2f} to {max(ratio.values()):.2f} times later, while its height moves by at most {100 * max(dYh.values()):.1f} %. "
-   "Heat-up moves the time, not the height.")
+   "Heat-up changes the peak time much more than the peak height.")
 # printed measured maximum: 0.15 M, 30 mol %, at 7.7 wt %; the model above it at every variant and every C0 in the rounding band
 C0_band = (0.475, 0.50, 0.525)
 above = np.array([[S.glucose_max_single(P, c0, v) for c0 in C0_band] for v in (None, 0.596, 0.359)])
-md(f"The paper prints a measured maximum of 0.15 M, 30 mol %, at 7.7 wt %. The model maximum is at least {100 * above.min():.2f} % over the three variants and C_CEL,0 in {C0_band} M "
-   "(the rounding band of the pair 0.15 M, 30 mol %). A sampled maximum underestimates the curve's, so this says nothing about the quality of the model.")
+md(f"The paper prints a measured maximum of 0.15 M, 30 mol %, at 7.7 wt %. The model maximum is at least {100 * above.min():.2f} % across the three variants and the sampled C_CEL,0 values {C0_band} M, "
+   "chosen from the rounding band of the pair 0.15 M, 30 mol %. The experimental curve could peak between samples, so this is a comparison with the reported sampled maximum.")
 lap("R2 prose")
 t_grid = np.logspace(-1.5, 3.3, 400)
 fig, axs = plt.subplots(1, 2, figsize=(10, 3.6))
@@ -337,8 +336,8 @@ plt.tight_layout(); plt.show()
 # ### R4. The yield against residence time: the message
 #
 # The paper compares the reactors at equal conversion. A design asks for yield at a residence time. The PFR yield is the batch yield at $\tau = t$; the CISTR yield is the parametric curve
-# $(\tau(X), \Psi(X))$. The PFR yield rises with residence time to a maximum (the supremum of the batch yield: the intermediates are used up, asserted below $10^{-13}\,C_{CEL,0}$ at the end of the march);
-# the stirred tank passes it only at a longer residence time $\tau_x$, the root of $\Psi_{CISTR}(X) = \Psi_{PFR,\max}$.
+# $(\tau(X), \Psi(X))$. The PFR yield approaches the batch-yield supremum as residence time increases. The intermediates are asserted below $10^{-13}\,C_{CEL,0}$ at the end of the marches.
+# The stirred-tank yield crosses the PFR supremum at the residence time $\tau_x$, found from $\Psi_{CISTR}(X) = \Psi_{PFR,\max}$.
 
 # %%
 sup150, sup200, supE_v = s150["value"], s200["value"], sE["value"]
@@ -363,21 +362,23 @@ plt.tight_layout(); plt.show()
 psi999 = float(S.cistr_curve(P, [0.999], C0)["psi"][0])
 pfr_at76 = xs[X76]
 md(f"**The 76 mol % of the stirred tank needs X = {100 * X76:.3f} % and a residence time of {tau76:.0f} min ({tau76 / 1440:.1f} days) at 150 °C, 1 M, 0.110 M.** A PFR at that conversion gives {100 * pfr_at76['Y']['value']:.2f} % in {pfr_at76['tau']['value']:.0f} min, "
-   f"and at most {100 * sup150:.2f} % at any residence time. The stirred tank passes that maximum only beyond τ_x = {cr150['cross'][1]:.1f} min ({cr150['cross'][1] / 60:.1f} h; X = {100 * cr150['cross'][0]:.2f} %). At 200 °C: PFR maximum {100 * sup200:.2f} %, τ_x = {cr200['cross'][1]:.2f} min. "
-   f"For the paper's \"about 76 mol %\" read as 75.5 to 76.5 %, the conversion runs from {100 * cr150[0.755][0]:.3f} to {100 * cr150[0.765][0]:.3f} % and the residence time from {cr150[0.755][1]:.0f} to {cr150[0.765][1]:.0f} min.")
+   f"and at most {100 * sup150:.2f} % at any residence time. The stirred tank crosses that yield at τ_x = {cr150['cross'][1]:.1f} min ({cr150['cross'][1] / 60:.1f} h; X = {100 * cr150['cross'][0]:.2f} %). At 200 °C: PFR maximum {100 * sup200:.2f} %, τ_x = {cr200['cross'][1]:.2f} min. "
+   f"For the paper's \"about 76 mol %\" read as 75.5 to 76.5 %, the conversion runs from {100 * cr150[0.755][0]:.3f} to {100 * cr150[0.765][0]:.3f} % and the residence time from {cr150[0.755][1]:.0f} to {cr150[0.765][1]:.0f} min. "
+   f"The paper calls ~76 mol % the highest obtainable yield in a CISTR and does not state the conversion behind it. In the rebuilt model the CISTR reaches exactly 76 mol % at X = {100 * X76:.3f} % and τ = {tau76:.0f} min; "
+   f"its yield keeps rising along the 139-point conversion grid (no decrease) to {100 * psi999:.2f} % at X = 0.999, so on this model 76 mol % is not a maximum.")
 adv_c = adv["corners"]
 ms_c0 = {c0: S.message_set(P, c0, temps=(150.0,))[150.0] for c0 in (0.09, 0.116)}
 ms_h2 = S.message_set(P, temps=(150.0,), H_factor=2)[150.0]
 ms_e2 = S.message_set(P, temps=(150.0,), E2H=P["E2H_G06"])[150.0]
 md(f"Robustness at 150 °C. Half-unit rounding of the 24 printed constants, moved together in the damaging direction (a linearised corner, not a bound): X(76 %) {100 * adv_c['X76_low']:.2f} %, τ(76 %) {adv_c['tau76_low']:.0f} min at the low corner; "
-   f"τ_x from {adv_c['taux_low']:.1f} to {adv_c['taux_high']:.1f} min. C_CEL,0 over [0.09, 0.116] M: τ_x from {ms_c0[0.116]['taux']:.1f} to {ms_c0[0.09]['taux']:.1f} min. "
+   f"τ_x from {adv_c['taux_low']:.1f} to {adv_c['taux_high']:.1f} min. At C_CEL,0 = 0.116 and 0.09 M, τ_x is {ms_c0[0.116]['taux']:.1f} and {ms_c0[0.09]['taux']:.1f} min, respectively. "
    f"E2H = 111 in the network: τ_x = {ms_e2['taux']:.2f} min. With C_H+ = 2 C_H2SO4 (reported, no verdict) τ_x = {ms_h2['taux']:.1f} min and τ(76 %) = {ms_h2['tau76']:.0f} min.")
 lap("R4 and robustness")
 
 # %% [markdown]
 # **Verdicts**, each with its margin printed; a miss is recorded and never re-windowed. Rules fixed before the run:
 # (a) X(0.76) > 0.99 and τ(0.76) > 1440 min at the printed values and at the adverse-low half-unit corner;
-# (b) exactly one crossover at 150 and at 200 °C, and 420 min < τ_x(150 °C) < 600 min at the printed values and at both adverse corners;
+# (b) one crossover found in each nominal root search at 150 and 200 °C, and 420 min < τ_x(150 °C) < 600 min at the printed values and at both adverse corners;
 # (c) Ψ_CISTR strictly increasing along the 139-point grid (zero decreases), at both temperatures;
 # (d) in the equal-order variant (derived below) Ψ_CISTR(X) stays below σ_C σ_G σ_H at every conversion of the grid, so that no crossover exists.
 
@@ -401,7 +402,7 @@ psi_e, tau_e, K_e = S.cistr_psi(P, C0, 150.0, 1.0, equal_orders=True)
 prod_e = cf.equal_order_sup(K_e)
 below_e = prod_e - np.array([psi_e(x) for x in S.X_GRID])
 md(f"(a) {'holds' if va else 'FAILS'}: X(0.76) = {X76:.6f} and τ(0.76) = {tau76:.0f} min at the printed values, {adv_c['X76_low']:.5f} and {adv_c['tau76_low']:.0f} min at the low corner (smallest relative distance to a threshold {va_margin:.3f}). "
-   f"(b) {'holds' if vb else 'FAILS'}: one root at 150 °C and {cr200['n_cross']} at 200 °C, τ_x = {cr150['cross'][1]:.1f} min with corners {adv_c['taux_low']:.1f} and {adv_c['taux_high']:.1f} min (smallest relative distance to 420 or 600 min: {vb_margin:.3f}). "
+   f"(b) The 150 °C time window {'holds' if vb else 'FAILS'}: τ_x = {cr150['cross'][1]:.1f} min with corners {adv_c['taux_low']:.1f} and {adv_c['taux_high']:.1f} min (smallest relative distance to 420 or 600 min: {vb_margin:.3f}). The nominal searches recorded {cr150['n_cross']} root(s) at 150 °C and {cr200['n_cross']} at 200 °C. "
    f"(c) {'holds' if n_dec == 0 else 'FAILS'}: {n_dec} decreases along the 139-point grid at both temperatures; Ψ_CISTR = {100 * psi_c[150.0]['psi'][-1]:.2f} % at X = 1 - 1e-6, still rising. "
    f"(d) {'holds' if (below_e > 0).all() else 'FAILS'}: σ_C σ_G σ_H = {prod_e:.5f}, Ψ_CISTR(0.999) = {psi_e(0.999):.5f}, margin {below_e[-1]:.2e}, and no crossover.")
 
@@ -413,11 +414,11 @@ md(f"(a) {'holds' if va else 'FAILS'}: X(0.76) = {X76:.6f} and τ(0.76) = {tau76
 # $\Psi = \sigma_H(\tau R_{1G} - C_{HMF})/C_0 < \sigma_H\sigma_G(\tau R_{1C} - C_{GLC})/C_0 < \sigma_C\sigma_G\sigma_H X < \sigma_C\sigma_G\sigma_H$ for every finite $\tau$ (hypothesis: equal orders within each step, any $k_2$).
 # So in that variant the stirred tank never reaches the best the PFR can give, and the crossover cannot exist: verdict (d).
 # For the printed orders ($a_C = 0.98 < b_C = 1.01$, $a_G = 1.09 < b_G = 1.30$, $a_H = 0.88 < b_H = 1.23$) each selectivity tends to 1 as the concentration tends to zero, so $\Psi_{CISTR} \to 1$
-# as $X \to 1$. This is a property of the fitted power law far below the fitted concentrations (the cellulose factor goes as $((1-X)C_{CEL,0})^{0.03}$): the page states it only to
-# explain why $\Psi_{CISTR}(X)$ has no interior maximum, not as a prediction. The 76 mol % of the paper is therefore the value at a conversion the paper does not state, not a maximum.
+# as $X \to 1$. This is a property of the fitted power law far below the fitted concentrations (the cellulose factor goes as $((1-X)C_{CEL,0})^{0.03}$). It puts the extrapolated supremum at the boundary $X \to 1$.
+# The paper calls ~76 mol % the highest obtainable yield in a CISTR and does not state the conversion behind it; on the rebuilt model the CISTR yield keeps rising along the conversion grid (verdict (c)), so on this model 76 mol % is not a maximum.
 #
-# **Basis of the comparison.** The ranking of the paper is at equal conversion (CHOSEN basis of R3). At equal residence time (the basis of R4; the paper does not compare there) the stirred tank is *below* the PFR
-# for residence times shorter than the crossover with the PFR curve itself and above the PFR maximum beyond $\tau_x$; both are reported.
+# **Basis of the comparison.** The ranking of the paper is at equal conversion (CHOSEN basis of R3). At equal residence time (the basis of R4; the paper does not compare there) R4 plots both yields
+# and reports $\tau_x$, where the stirred-tank yield crosses the PFR supremum.
 
 # %% [markdown]
 # ## Validation
@@ -425,9 +426,9 @@ md(f"(a) {'holds' if va else 'FAILS'}: X(0.76) = {X76:.6f} and τ(0.76) = {tau76
 # Each item can fail; the number is printed.
 #
 # - **V1 analytical.** The 2006 paper's HMF-only network has a closed form (derived here with the Gauss hypergeometric function; the paper integrates numerically). Started with HMF only (140 °C, 1 M, 0.1 M), the page's full-network march must reproduce the closed-form $t_{90}$ and $Y_{LA}(X = 0.9)$ (Richardson, window 1e-8). The extinction time and the yield at full conversion come from the closed form only: the march cannot resolve a finite extinction.
-# - **V2 theorem.** The equal-order PFR supremum from the march against $\sigma_C\sigma_G\sigma_H$ (window 1e-8). With equal orders the selectivity split is constant at every step, so the product holds to round-off at any step size.
-# - **V3 time-step ladder** at the test condition, $\tau$ = 100 min, N = 200 · 2^j, j = 0..5: the orders of C_CEL in [1.95, 2.05] and of C_LA in [1.85, 2.05] (every order of the quantity; windows fixed before the run); Richardson C_LA within 1e-8 of the check row; round-off companion $\max|\sum y - C_0|/C_0$ at most 1e-13 at every level and at least 100 times below the finest C_LA difference. The orders of C_GLC and C_HMF are printed and not judged (the start-step error partly cancels the BDF2 error at $\tau$ = 100 min). The NumJac Jacobian against the exact one at one state.
-# - **V4 stirred tank.** `newton` in ln C against bracketed root finding (`brentq`) on the whole grid (window 1e-10); three conversions also against the check table.
+# - **V2 theorem.** The equal-order PFR supremum from the march against $\sigma_C\sigma_G\sigma_H$ (window 1e-8). With equal orders the selectivity split is constant at every step, so the march reproduces the product of the step selectivities to round-off; checked at the production step.
+# - **V3 time-step ladder** at the test condition, $\tau$ = 100 min, N = 200 · 2^j, j = 0..5: the orders of C_CEL in [1.95, 2.05] and of C_LA in [1.85, 2.05] (every order of the quantity; windows fixed before the run); Richardson C_LA within 1e-8 of the check row; round-off companion $\max|\sum y - C_0|/C_0$ at most 1e-13 at every level and at least 100 times below the finest C_LA difference. The orders of C_GLC and C_HMF are printed for the $\tau$ = 100 min ladder and not judged. The NumJac Jacobian against the exact one at one state.
+# - **V4 stirred tank.** `newton` in ln C against bracketed root finding (`brentq`) on the 22-point conversion grid (window 1e-10). The conversions and residence times at the three target yields are checked separately against the check table.
 # - **V5 conversion.** $\tau$ and $Y_{LA}$ at X = 0.99, 0.999 and X(0.76) from `find_roots` on the march against the conversion-domain integration (eqs 29-32 with $dt/dX = C_0/(R_{1C}+R_{2C})$; window 1e-8).
 
 # %%
@@ -473,7 +474,7 @@ lap("validation")
 # Every number above is a claim with a break row that moves it, or is labelled structural. A row injects a defect through a call argument or a parameter
 # (never by editing a result): the six constants of the network (`eq16_as_printed`, `H_factor`, `E2H`, `k2RG`, the orders and activation energies), a heat-up
 # argument, or a defect in one route only (the march, `newton`, the conversion-domain integration, the exact Jacobian), which is what moves a route gap. A row on a shortened ladder is compared with the undefected shortened ladder.
-# The supremum of the break rows is computed by scipy (LSODA, as for the robustness values) instead of the pymrm march, to keep the page's runtime short: the break table moves it by far more than the two routes differ.
+# The break rows for the R4 supremum use scipy LSODA, as do the robustness values, to keep the page's runtime short. The equal-order validation break reruns the march.
 
 # %%
 ROWS = ["eq. 16 as printed (E2C in k2G)", "C_H+ = 2 C_H2SO4", "E2H = 120 kJ/mol", "k2RG = 0.0131 (one printed unit high)",
