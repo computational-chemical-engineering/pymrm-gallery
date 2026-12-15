@@ -1,0 +1,66 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.26
+slug: girisuta-cellulose-levulinic-acid
+title: "Acid-catalysed cellulose to HMF and levulinic acid (Girisuta et al.): batch yields, and the residence time behind the stirred tank's 76 mol %"
+section: C
+status: planned
+tier: T1
+priority: P1
+structures: [S1]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+  year: 2007
+  title: "Kinetic study on the acid-catalyzed hydrolysis of cellulose to levulinic acid"
+  container: "Industrial & Engineering Chemistry Research 46(6) 1696-1708"
+  doi: "10.1021/ie061186z"
+  note: >
+    Read from the University of Groningen repository copy of the published version (cover sheet: version of record; journal page = PDF page + 1694), from the
+    page images at 300 dpi: Scheme 3, eqs 9-38, Tables 2-4 and the printed statements of pp. 1698-1706. No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+  year: 2006
+  title: "A kinetic study on the decomposition of 5-hydroxymethylfurfural into levulinic acid"
+  container: "Green Chemistry 8(8) 701-709"
+  doi: "10.1039/b518176c"
+  note: >
+    The catalogue reference and the origin of the HMF step (its Table 2 equals the 2007 Table 3 except E2H, 111 against 111.3). Read from the University of Groningen
+    repository copy of the published version (journal page = PDF page + 699): eqs 6-13, Table 2 and the statements of pp. 701 and 706.
+
+origin_not_consulted:
+  - authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+    container: "Chemical Engineering Research and Design 84 339 (2006) (ref. 26 of the 2007 paper)"
+    note: "Not on disk, not read. Origin of the glucose constants; every glucose value on the page is the 2007 paper's Table 2 as printed."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 160
+datasets:
+  - girisuta-2007-tables-2-4.csv
+  - girisuta-2006-table2.csv
+  - girisuta-2006-fig14.csv
+  - girisuta-2007-fig16.csv
+  - check_values.csv
+
+validation:
+  - "PRIMARY - the verdicts, each with its rule fixed before the run and its margin printed: (a) the stirred tank reaches the printed 76 mol % only at X = 99.849 % <!-- claim: a_X76 --> and tau = 13779 <!-- claim: a_tau76 --> min, and at the adverse-low half-unit corner at 99.661 % <!-- claim: a_X76_low_corner --> and 6020 <!-- claim: a_tau76_low_corner --> min; (b) the stirred tank passes the PFR maximum of 59.85 % <!-- claim: r4_sup_150 --> only beyond tau_x = 519.6 <!-- claim: b_taux_150 --> min (corners 487.4 <!-- claim: b_taux_low_corner --> and 557.0 <!-- claim: b_taux_high_corner --> min); (c) no decrease of the stirred-tank yield along the 139-point conversion grid (<!-- claim: c_decreases --> decreases); (d) in the equal-order variant the stirred tank stays below the product of the step selectivities at 22 <!-- claim: d_below_count --> of 22 conversions (margin 1.26e-3 <!-- claim: d_margin_X999 --> at X = 0.999)"
+  - "two routes: every one of the 80 rows of the independent check table agrees within its rtol; the batch by the pymrm march against the closed forms and scipy routes (HMF-only closed form, conversion-domain integration, equal-order product, bracketed root finding for the stirred tank)"
+  - "time-step ladder (BDF2 with a backward-Euler start, N = 200 to 6400 at tau = 100 min): the observed orders of C_CEL and C_LA inside the windows fixed before the run; the round-off companion (the seven concentrations sum to C_CEL,0) below the bound; Richardson values within the windows against the check table"
+
+adds: >
+  pymrm.newton with NumJac solves each BDF2 step of the seven-species network and the stirred-tank balances in ln C; find_roots locates the maxima, the conversions, the conversion of 76 mol %
+  and the crossover; observed_orders reads the ladders. pymrm adds no capability the problem needs: scipy solve_ivp, brentq and fsolve do all of it, and the check values use them.
+
+agreement: >
+  The rebuilt network from the printed tables reproduces the printed ranking of the reactors at every conversion of the grid and the printed "~76 mol %" as the value at a conversion the paper does not state.
+  Digitised points of Fig. 16 are within 1.2 <!-- claim: r3_fig16_dev_points --> points of the rebuilt curves (a reading, no verdict).
+
+caveats: >
+  Ideal isothermal reactors and a pseudo-homogeneous power-law model; C_H+ = C_H2SO4, C_CEL,0 = 0.110 M and the heat-up start temperature are the page's choices (labelled CHOSEN); the glucose constants are Table 2 of
+  the 2007 paper as printed (the paper they come from was not consulted). The stirred-tank yield tends to 1 as X tends to 1 only as an extrapolation of the power law to vanishing concentrations.

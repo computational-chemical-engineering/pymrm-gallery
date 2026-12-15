@@ -1,0 +1,9 @@
+step,table,parameter,estimate,sd,unit,T_R_C,page
+H,2,k1RH,0.340,0.010,M^(1-aH-alphaH)/min,140,706
+H,2,E1H,110.5,0.7,kJ/mol,140,706
+H,2,k2RH,0.117,0.008,M^(1-bH-betaH)/min,140,706
+H,2,E2H,111,2.0,kJ/mol,140,706
+H,2,aH,0.88,0.01,-,140,706
+H,2,bH,1.23,0.03,-,140,706
+H,2,alphaH,1.38,0.02,-,140,706
+H,2,betaH,1.07,0.04,-,140,706

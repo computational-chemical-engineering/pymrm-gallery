@@ -1,0 +1,13 @@
+T_C,curve_as_labelled,batch_time_min
+140,C_H2SO4=0.05 M (solid),221
+140,C_H2SO4=0.5 M (dashed),89.1
+140,C_H2SO4=1 M (dotted),4.09
+160,C_H2SO4=0.05 M (solid),49.4
+160,C_H2SO4=0.5 M (dashed),19.8
+160,C_H2SO4=1 M (dotted),0.946
+180,C_H2SO4=0.05 M (solid),12.8
+180,C_H2SO4=0.5 M (dashed),5.15
+180,C_H2SO4=1 M (dotted),0.244
+195,C_H2SO4=0.05 M (solid),4.97
+195,C_H2SO4=0.5 M (dashed),2.04
+195,C_H2SO4=1 M (dotted),0.0931

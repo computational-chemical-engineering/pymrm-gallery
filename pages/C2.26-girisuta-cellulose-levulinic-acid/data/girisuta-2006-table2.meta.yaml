@@ -1,0 +1,43 @@
+dataset_id: girisuta-2006-table2
+title: "Girisuta, Janssen and Heeres (2006) Table 2: power-law kinetic parameters of HMF decomposition in sulfuric acid"
+status: complete
+
+source:
+  authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+  year: 2006
+  title: "A kinetic study on the decomposition of 5-hydroxymethylfurfural into levulinic acid"
+  container: "Green Chemistry 8(8), 701-709"
+  doi: "10.1039/b518176c"
+  access: >
+    Read from the University of Groningen repository copy of the published version (cover sheet: version of record;
+    journal page numbers as printed, journal page = PDF page + 699). Held outside the repository (lawful access).
+    No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+acquisition:
+  method: table
+  figure: "Table 2, p. 706"
+  resolution: "Page image at 130 dpi of the born-digital page, every digit read from the image; entries kept as strings as printed (E2H prints as 111, without a decimal)."
+  operator: "Claude Opus 5.5 (planning agent, think), 2026-12-15; re-read on the page image by the build agent (Claude Sonnet 5.5), 2026-12-15"
+  date: 2026-12-15
+  estimated_error: "printed precision only; the sd column is the paper's standard deviation"
+
+conditions: >
+  Reference temperature T_R = 140 C (table footnote and text after eqs 8-9). Equal to the 2007 paper's Table 3 in every entry except E2H (111 here,
+  111.3 there). Units as in girisuta-2007-tables-2-4.
+
+columns:
+  - {name: step, unit: "-", description: "H (HMF)"}
+  - {name: table, unit: "-", description: "printed table number"}
+  - {name: parameter, unit: "-", description: "symbol as in the paper, ASCII"}
+  - {name: estimate, unit: "see unit", description: "printed estimate, as a string"}
+  - {name: sd, unit: "see unit", description: "printed standard deviation"}
+  - {name: unit, unit: "-", description: "unit of the estimate"}
+  - {name: T_R_C, unit: "C", description: "reference temperature"}
+  - {name: page, unit: "-", description: "journal page"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

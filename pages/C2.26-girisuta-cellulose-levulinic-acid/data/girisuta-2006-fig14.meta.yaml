@@ -1,0 +1,36 @@
+dataset_id: girisuta-2006-fig14
+title: "Girisuta, Janssen and Heeres (2006) Fig. 14: model batch time for 90 % HMF conversion against temperature (digitised, evidence only)"
+status: complete
+
+source:
+  authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+  year: 2006
+  title: "A kinetic study on the decomposition of 5-hydroxymethylfurfural into levulinic acid"
+  container: "Green Chemistry 8(8), 701-709"
+  doi: "10.1039/b518176c"
+  access: "Fig. 14, p. 708 (PDF page 9 of the University of Groningen repository copy, version of record), held outside the repository (lawful access); no PDF and no page image is stored here"
+  licence: "all rights reserved (facts extracted; figure not reproduced)"
+
+acquisition:
+  method: digitised
+  tool: "pixel-run extraction from a 300 dpi render (pdftoppm), no interactive tool"
+  figure: "Fig. 14, p. 708"
+  operator: "planner, Opus 5.5 (think agent), 2026-12-15"
+  date: 2026-12-15
+  estimated_error: "about 1 px = 0.9 % in time on the log axis"
+  detail: >
+    Plot frame located from dark pixel runs: x = 234.5 px (100 C) to 935.0 px (200 C), y = 89.5 px (10^4 min) to 788.0 px (10^-2 min), log axis. At each temperature the dark pixel runs in nine columns
+    (x0 - 4 ... x0 + 4) were clustered by height; clusters from tick marks and legend text were discarded by position. Value = 10^(4 - 6 (y - 89.5)/(788.0 - 89.5)).
+    Columns at 100-120 C were crossed by the legend and tick labels and are not used.
+
+quantity: "model batch time for X_HMF = 90 % at C_HMF,0 = 0.1 M (caption); curves as labelled in the legend"
+use: "Evidence only (the C_H+ = C_H2SO4 choice and the probable legend misprint). No page verdict rests on these points."
+
+columns:
+  - {name: T_C, unit: "C", description: "temperature"}
+  - {name: curve_as_labelled, unit: "-", description: "curve and its legend label as printed (dashed labelled 0.5 M)"}
+  - {name: batch_time_min, unit: "min", description: "digitised batch time"}
+
+redistribution_basis: >
+  Numerical values read from a figure are facts and are not protected by copyright (Feist Publications v. Rural Telephone, 1991); extraction for scientific research by a research
+  organisation with lawful access is covered by Art. 15n Auteurswet (DSM Directive (EU) 2019/790 Art. 3). The figure image is NOT reproduced.
