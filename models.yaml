@@ -911,7 +911,8 @@ models:
       Richardson and Zaki as the experimental comparison. The printed fit band is not the uncertainty a user inherits: the gap to Tang's DNS is
       larger at higher Reynolds numbers, it becomes a bed-velocity factor (eq. 17 against Tang's data), and Richardson and Zaki are undecided by the page's rule.
     section: A
-    status: planned
+    status: published
+    page: pages/A1.10-particle-resolved-dns-drag/
     tier: T1
     priority: P1
     structures: [S3]
