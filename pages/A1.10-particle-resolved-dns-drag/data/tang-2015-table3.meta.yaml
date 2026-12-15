@@ -1,0 +1,31 @@
+dataset_id: tang-2015-table3
+title: "Table 3 of Tang et al. (2015): average dimensionless drag force and its standard deviation in random arrays"
+status: complete
+
+source:
+  authors: ["Tang, Y.", "Peters, E. A. J. F.", "Kuipers, J. A. M.", "Kriebitzsch, S. H. L.", "van der Hoef, M. A."]
+  year: 2015
+  title: "A new drag correlation from fully resolved simulations of flow past monodisperse static arrays of spheres"
+  container: "AIChE Journal 61(2) 688-698, Table 3 on journal page 694"
+  doi: "10.1002/aic.14645"
+  access: "Institutional subscription (lawful access). No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts transcribed; table not reproduced as an image)"
+
+acquisition:
+  method: table
+  figure: "Table 3, journal page 694 (PDF page 7)"
+  operator: "Claude Sonnet 5.5 (assisted), read from a 300 dpi page image"
+  date: 2026-12-15
+  estimated_error: >
+    none (transcription). Every entry is a string with the digits as printed (trailing zeros kept). All 132 strings
+    (66 F_d, 66 DeltaF) occur in the text layer of the PDF with the multiplicity printed; the cell positions rest on the image.
+    F_d is the average over 10 to 20 random configurations and DeltaF the standard deviation (Tang p. 694).
+
+columns:
+  - {name: Re, unit: "-", description: "particle Reynolds number, as printed (string)"}
+  - {name: phi, unit: "-", description: "solids volume fraction, as printed (string)"}
+  - {name: F_d, unit: "-", description: "average dimensionless drag force F_d/(3 pi mu d U), U superficial, as printed (string)"}
+  - {name: DeltaF, unit: "-", description: "standard deviation of F_d over configurations, as printed (string)"}
+
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); the table is not reproduced as an image.

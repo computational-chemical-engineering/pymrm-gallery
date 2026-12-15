@@ -4,7 +4,7 @@ title: Gas-solid drag from particle-resolved DNS
 catalog_reference: Beetstra et al., AIChE Journal 53 (2007)
 priority: P1
 tier: T1
-structures: S3+S1
+structures: S3
 status: unclaimed
 reference:
   authors:
@@ -12,9 +12,8 @@ reference:
   - van der Hoef, M. A.
   - Kuipers, J. A. M.
   year: 2007
-  title: Drag force of intermediate Reynolds number flow past mono- and bidisperse
-    arrays of spheres
-  container: AIChE Journal 53 489-501
+  title: Drag force of intermediate Reynolds number flow past mono- and bidisperse arrays of spheres
+  container: AIChE Journal 53(2) 489-501
   doi: 10.1002/aic.11065
 paper:
   on_disk: [Beetstra2007-drag-force-intermediate-reynolds-number-AIChEJ53-489.pdf, Tenneti2011-drag-law-monodisperse-gassolid-systems-IJMF37-1072.pdf, Tang2015-new-drag-correlation-fully-resolved-AIChEJ61-688.pdf, Hill2001-moderate-reynolds-number-flows-ordered-random-arrays-JFM448-243.pdf]
@@ -23,6 +22,29 @@ paper:
   identified_by: >
     Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+source_decision: 'PLANNER 2026-12-15 FROM THE PAGE IMAGES (300 DPI). ORIGIN READ IN FULL: R. BEETSTRA, M. A. VAN DER
+  HOEF AND J. A. M. KUIPERS, "DRAG FORCE OF INTERMEDIATE REYNOLDS NUMBER FLOW PAST MONO- AND BIDISPERSE ARRAYS OF
+  SPHERES", AICHE J. 53(2) 489-501, FEBRUARY 2007, DOI 10.1002/AIC.11065 (PUBLISHED ONLINE JANUARY 2, 2007); 13 PDF
+  PAGES, JOURNAL PAGE = PDF PAGE + 488. PRINTS THE NORMALISATION (EQ. 1: F = F_D/(3 PI MU D U), U SUPERFICIAL,
+  F_D = (1 - PHI) F_G->S), RE (EQ. 2), THE STOKES LAW EQ. 6 (FROM REF. I, JFM 528, 233, 2005, NOT ON DISK), THE
+  MONODISPERSE LAW EQS. 16-17 (= EQ. 21) WITH EVERY COEFFICIENT, THE PHI = 0 LIMIT, TABLE 1 (SINGLE-SPHERE LAWS),
+  TABLE 2 (35 CELLS: RELATIVE DEVIATIONS OF THE LB DATA FROM EQ. 17, FROM HILL ET AL. EQ. 7, FROM WEN-YU/ERGUN; THE
+  DATA THEMSELVES ARE NOT PRINTED), THE DATA ERROR "ON AVERAGE 2.5%" (SD OVER CONFIGURATIONS), "MAXIMUM DEVIATION 8%,
+  AVERAGE 3%", THE RZ LIMITS N = 4.65 AND 2.4 WITH BETA = N - 1 AND 2N - 1, AND THE BIDISPERSE CORRECTION EQ. 18
+  (FIGURES ONLY, NOT USED). SECOND DNS SOURCES, ON DISK, READ WHERE USED: TANG, PETERS, KUIPERS, KRIEBITZSCH, VAN DER
+  HOEF, AICHE J. 61(2) 688-698 (2015), DOI 10.1002/AIC.14645 (EQ. 21 AND TABLE 3: 66 DNS VALUES WITH SDS, SAME
+  NORMALISATION, PP. 690, 694); TENNETI, GARG, SUBRAMANIAM, INT. J. MULTIPHASE FLOW 37, 1072-1092 (2011), DOI
+  10.1016/J.IJMULTIPHASEFLOW.2011.05.010 (EQ. 43; F IS THE TOTAL FORCE, F_BEETSTRA = (1 - PHI) F_TENNETI; NO DATA
+  TABLE); HILL, KOCH, LADD, J. FLUID MECH. 448, 243-278 (2001), DOI 10.1017/S0022112001005936 (EQS. 3, 4, 7: THE
+  CONVERSION BEHIND BEETSTRA EQ. 7). RICHARDSON-ZAKI EQS. 33-36 FROM THE 1997 REPRINT (S94), AS A1.5. NOT ON DISK, NOT
+  NEEDED: REF. I (EQ. 6 USED AS PRINTED), HILL ET AL. JFM 448:213 (THE STOKES FIT TABLE 2 MIDDLE ROW NEEDS: ACQUIRE
+  BEFORE THE PAGE SAYS MORE THAN "NOT EQ. 6"), WEN AND YU 1966 SYMPOSIUM PAPER (USED ONLY AS BEETSTRA DESCRIBES IT).
+  MISPRINTS AND INCONSISTENCIES: FIG. 2 CAPTION 0.2375 + 1.85/RE AGAINST EQS. 7-8 (0.2289 + 2.000/RE); P. 493 "PHI =
+  0.4 - 0.9" (VOIDAGE); TABLE 2 FOOTNOTE "PHI < 0.2" (THE PHI = 0.2 COLUMN IS WEN-YU); TABLE 2 BOTTOM ROW CLOSES ON
+  THE TOP ROW TO 3.2 % ONLY; REFS. 11 AND 22 (WRONG JOURNAL/VOLUME). CASE-FILE CORRECTIONS: CONTAINER WITH ISSUE 53(2),
+  STRUCTURES S3+S1 -> S3, NOTES REWRITTEN; ALL BIBLIOGRAPHIC FIELDS VERIFIED ON THE TITLE PAGE.'
+notes: 'Equations and data confirmed on the images: eq. 17 complete; the 35 LB values are recoverable from Table 2
+  (top row) to 5.3e-4. The page compares them with Tang et al. (2015) Table 3 and Tenneti et al. (2011) eq. 43 and
+  carries the gap into the homogeneous-expansion balance F Re = (1 - phi) Ar/18 (derived; reproduces Beetstra
+  p. 492 beta = n - 1, 2n - 1). Algebraic page: S3 by the section-A convention, pymrm find_roots only.'
+updated: '2026-12-15'
