@@ -1,0 +1,580 @@
+{
+  "page": "J1.11",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_R_halfunits": {
+      "kind": "bound",
+      "value": 0.37037037037035425,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "half a unit of the last printed digit (a distance of at most 1 is consistent with rounding)"
+    },
+    "r1_P1P0_halfunits": {
+      "kind": "bound",
+      "value": 0.4365813826891607,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "half a unit of the last printed digit (a distance of at most 1 is consistent with rounding)"
+    },
+    "r1_fig3_halfunits": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "half a unit of the last printed digit (a distance of at most 1 is consistent with rounding)"
+    },
+    "r1_n2_flow_halfunits": {
+      "kind": "bound",
+      "value": 0.39999999999997815,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "half a unit of the last printed digit (a distance of at most 1 is consistent with rounding)"
+    },
+    "r1_n2_recovery_halfunits": {
+      "kind": "bound",
+      "value": 0.7692307692307776,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "half a unit of the last printed digit (a distance of at most 1 is consistent with rounding)"
+    },
+    "r1_purge_ratio_in_band": {
+      "kind": "bound",
+      "value": 1.85,
+      "min": 1.0,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "Ruthven's rule of thumb: between one and two times the feed volume"
+    },
+    "r1_bed_volumes": {
+      "kind": "value",
+      "value": 65.68329389882562,
+      "rtol": 0.01
+    },
+    "r2_beta_co2": {
+      "kind": "value",
+      "value": 0.013554508487704122,
+      "rtol": 1e-06
+    },
+    "r2_gcrit_co2": {
+      "kind": "value",
+      "value": 1.0150370134593054,
+      "rtol": 1e-06
+    },
+    "r2_excess_co2": {
+      "kind": "value",
+      "value": 0.015037013459305427,
+      "rtol": 1e-06
+    },
+    "r2_mol_co2": {
+      "kind": "value",
+      "value": 0.3374998069752191,
+      "rtol": 1e-06
+    },
+    "r2_gcrit_air": {
+      "kind": "value",
+      "value": 1.0001192158985128,
+      "rtol": 1e-06
+    },
+    "r2_excess_air": {
+      "kind": "value",
+      "value": 0.00011921589851281099,
+      "rtol": 1e-06
+    },
+    "r2_weak": {
+      "kind": "value",
+      "value": 1.6876434167551815,
+      "rtol": 1e-06
+    },
+    "r2_share": {
+      "kind": "value",
+      "value": 0.5925422337869761,
+      "rtol": 1e-06
+    },
+    "r2_overlay_max_dev": {
+      "kind": "value",
+      "value": 0.020000000000000018,
+      "rtol": 0.001
+    },
+    "r2_gcrit_co2_lo": {
+      "kind": "value",
+      "value": 1.0144991020178853,
+      "rtol": 1e-06
+    },
+    "r2_gcrit_co2_hi": {
+      "kind": "value",
+      "value": 1.0155884509872466,
+      "rtol": 1e-06
+    },
+    "r3_root_gap_to_closed_form": {
+      "kind": "bound",
+      "value": 2.886579864025407e-15,
+      "max": 1e-08,
+      "basis": "theory",
+      "note": "extrapolated drift root against r^beta' (ROOT AT CLOSED FORM)"
+    },
+    "r3_root_above_skarstrom": {
+      "kind": "bound",
+      "value": 0.015037013459302528,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "the competing reading, Skarstrom's 1, is excluded by 0.01, over 100 times the finest grid error"
+    },
+    "r3_order_min": {
+      "kind": "bound",
+      "value": 0.9999999999911788,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order scheme; window fixed before the run"
+    },
+    "r3_order_max": {
+      "kind": "bound",
+      "value": 1.0000000000378046,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order scheme; window fixed before the run"
+    },
+    "r3_finest_error": {
+      "kind": "value",
+      "value": -6.35525646879298e-05,
+      "rtol": 0.01
+    },
+    "r3_slope_identity_residual": {
+      "kind": "bound",
+      "value": 3.698195199811794e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "d(gamma) - d(0) = -beta' theta_F gamma, upwind with backward Euler moves the first moment exactly"
+    },
+    "r3_roundoff_companion": {
+      "kind": "bound",
+      "value": 114486122653.6,
+      "min": 10000.0,
+      "basis": "theory",
+      "note": "finest root difference over the round-off of the exact first moment"
+    },
+    "r3_time_order_min": {
+      "kind": "bound",
+      "value": 0.9999744838195459,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "backward Euler; window fixed before the run"
+    },
+    "r3_time_order_max": {
+      "kind": "bound",
+      "value": 0.9999936774504649,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "backward Euler; window fixed before the run"
+    },
+    "r3_time_limit_gap": {
+      "kind": "bound",
+      "value": 1.780353642288901e-12,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "first-order limit in time against the exact-time root on the same grid"
+    },
+    "r3_pe_shift": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-15,
+      "max": 1e-12,
+      "basis": "theory",
+      "note": "uniform D in x within each step and no trace crossing the ends: dispersion leaves the first moment"
+    },
+    "r3_pe_leak": {
+      "kind": "bound",
+      "value": 3.4416913763379853e-15,
+      "max": 1e-12,
+      "basis": "theory",
+      "note": "trace leaving through the ends at Pe = 1000"
+    },
+    "r3_pe53_shift": {
+      "kind": "value",
+      "value": -6.309687129602004e-05,
+      "rtol": 0.01
+    },
+    "r3_pe53_leak": {
+      "kind": "value",
+      "value": 6.104038598431227e-05,
+      "rtol": 0.05
+    },
+    "r4_phi_110_max": {
+      "kind": "bound",
+      "value": 1.2498569433040909e-08,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "CLEANS: phi(1.1 gamma_c) at n = 200, 400, 800, threshold fixed before the run"
+    },
+    "r4_phi_090_min": {
+      "kind": "bound",
+      "value": 0.07632060286231088,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "FILLS: phi(0.9 gamma_c) at n = 200, 400, 800, threshold fixed before the run"
+    },
+    "r4_phi_100_min": {
+      "kind": "bound",
+      "value": 0.01036062407884467,
+      "min": 0.001,
+      "basis": "chosen",
+      "note": "EQUALITY FILLS: phi(1.0) at n = 200, 400, 800, threshold fixed before the run"
+    },
+    "r4_G9_100_min": {
+      "kind": "bound",
+      "value": 0.005426763998448708,
+      "min": 0.001,
+      "basis": "chosen",
+      "note": "EQUALITY FILLS: the closed form G9(1.0)"
+    },
+    "r4_G9_100": {
+      "kind": "value",
+      "value": 0.005426763998448708,
+      "rtol": 1e-06
+    },
+    "r4_G9_090": {
+      "kind": "value",
+      "value": 0.06100484170611014,
+      "rtol": 1e-06
+    },
+    "r4_front_end_of_feed": {
+      "kind": "value",
+      "value": 0.16269393896303472,
+      "rtol": 1e-06
+    },
+    "r4_front_end_of_purge": {
+      "kind": "value",
+      "value": -0.07171617494761406,
+      "rtol": 1e-06
+    },
+    "r4_lmin_over_L": {
+      "kind": "value",
+      "value": 0.15010335645366385,
+      "rtol": 1e-06
+    },
+    "v3_gap_finest": {
+      "kind": "value",
+      "value": 1.580716401572424e-05,
+      "rtol": 0.05
+    },
+    "v3_order": {
+      "kind": "bound",
+      "value": 1.0106104996161485,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first order; window fixed before the run; Pe = infinity, G9's hypothesis"
+    },
+    "v3_extrapolated_gap": {
+      "kind": "bound",
+      "value": 2.618842032120483e-09,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "first-order extrapolation against G9 at Pe = infinity; bound fixed before the run"
+    },
+    "v4_gap_equilibrium": {
+      "kind": "bound",
+      "value": 1.8253576428151064e-10,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "GMRES 1e-12 against substitution 1e-11"
+    },
+    "v4_gap_finite_rate": {
+      "kind": "bound",
+      "value": 2.7321228612819937e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "GMRES 1e-12 against substitution 1e-11"
+    },
+    "v5_balance_equilibrium": {
+      "kind": "bound",
+      "value": 1.1506042473235171e-14,
+      "max": 1e-11,
+      "basis": "identity",
+      "note": "face values; inventory change zero at the cyclic steady state"
+    },
+    "v5_balance_finite_rate": {
+      "kind": "bound",
+      "value": 3.5281071768816287e-15,
+      "max": 1e-11,
+      "basis": "identity",
+      "note": "face values; inventory change zero at the cyclic steady state"
+    },
+    "r5_target_coupled": {
+      "kind": "value",
+      "value": 1.2651781381192313,
+      "rtol": 0.01
+    },
+    "r5_target_clean": {
+      "kind": "value",
+      "value": 1.241993061837866,
+      "rtol": 0.01
+    },
+    "r5_inside_band": {
+      "kind": "bound",
+      "value": 1.2651781381192313,
+      "min": 1.0,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "INSIDE: Ruthven's one to two times, coupled, extrapolated"
+    },
+    "r5_moved_coupled": {
+      "kind": "bound",
+      "value": 0.2501411246599259,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "MOVED: half a unit of the printed alpha = 1.5"
+    },
+    "r5_moved_clean": {
+      "kind": "bound",
+      "value": 0.22695604837856065,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "MOVED: half a unit of the printed alpha = 1.5"
+    },
+    "r5_order_coupled": {
+      "kind": "bound",
+      "value": 1.0857904700891092,
+      "min": 0.9,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first order; window fixed before the run"
+    },
+    "r5_order_clean": {
+      "kind": "bound",
+      "value": 1.0795612527079084,
+      "min": 0.9,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first order; window fixed before the run"
+    },
+    "r5_gap_coupled_minus_clean": {
+      "kind": "value",
+      "value": 0.023185076281365236,
+      "rtol": 0.05
+    },
+    "r5_phi_at_alpha_max": {
+      "kind": "bound",
+      "value": 9.169612950533118e-05,
+      "max": 0.00025,
+      "basis": "chosen",
+      "note": "the product at the printed alpha = 1.5 is below 1 in 4000 on every grid of both purges"
+    },
+    "v6_finite_rate_worst_dev": {
+      "kind": "bound",
+      "value": 0.0008313052975618129,
+      "max": 0.01,
+      "basis": "tolerance",
+      "note": "extrapolated targets against the check table's finite-volume rows"
+    },
+    "v7_closed_form_worst_dev": {
+      "kind": "bound",
+      "value": 2.8552715747309776e-12,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "every closed-form row of the check table"
+    },
+    "r5_target_coupled_n200": {
+      "kind": "value",
+      "value": 1.2608140789320441,
+      "rtol": 0.01
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "r1_R_halfunits": [
+      "D read as 0.05 s.c.f.m."
+    ],
+    "r1_P1P0_halfunits": [
+      "40 psig read as absolute"
+    ],
+    "r1_bed_volumes": [
+      "40 psig read as absolute"
+    ],
+    "r1_fig3_halfunits": [
+      "three pressure reductions read for four"
+    ],
+    "r1_n2_flow_halfunits": [
+      "product oxygen read as 0.15"
+    ],
+    "r1_n2_recovery_halfunits": [
+      "product oxygen read as 0.15"
+    ],
+    "r1_purge_ratio_in_band": [
+      "P1/P0 read as 7.4"
+    ],
+    "r2_gcrit_co2_lo": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "r2_gcrit_co2_hi": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "r2_beta_co2": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "r2_gcrit_co2": [
+      "beta' = 0 in the closed form (Skarstrom's assumption)"
+    ],
+    "r2_excess_co2": [
+      "beta' = 0 in the closed form (Skarstrom's assumption)"
+    ],
+    "r2_mol_co2": [
+      "beta' = 0 in the closed form (Skarstrom's assumption)"
+    ],
+    "r2_gcrit_air": [
+      "beta' = 0 in the closed form (Skarstrom's assumption)"
+    ],
+    "r2_excess_air": [
+      "beta' = 0 in the closed form (Skarstrom's assumption)"
+    ],
+    "r2_weak": [
+      "beta' = 0 in the closed form (Skarstrom's assumption)"
+    ],
+    "r2_share": [
+      "beta' = 0 in the closed form (Skarstrom's assumption)"
+    ],
+    "r2_overlay_max_dev": [
+      "Fig. 11.20(a) compared with the actual-volume form"
+    ],
+    "r3_root_gap_to_closed_form": [
+      "pressure steps frozen (no flow in pressurisation and blowdown)"
+    ],
+    "r3_root_above_skarstrom": [
+      "pressure steps frozen (no flow in pressurisation and blowdown)"
+    ],
+    "r3_order_min": [
+      "feed velocity error 1.0 sqrt(dx)"
+    ],
+    "r3_order_max": [
+      "feed velocity error 1.0 sqrt(dx)"
+    ],
+    "r3_finest_error": [
+      "feed velocity error 1.0 sqrt(dx)"
+    ],
+    "r3_time_order_min": [
+      "feed velocity error 1.0 sqrt(dt)"
+    ],
+    "r3_time_order_max": [
+      "feed velocity error 1.0 sqrt(dt)"
+    ],
+    "r3_time_limit_gap": [
+      "feed velocity error 1.0 sqrt(dt)"
+    ],
+    "r3_slope_identity_residual": [
+      "feed steps 545.5 rounded"
+    ],
+    "r3_roundoff_companion": [
+      "feed steps 545.5 rounded"
+    ],
+    "r3_pe_shift": [
+      "D proportional to |w| in pressurisation and blowdown",
+      "Pe = 53 for the dispersion claims"
+    ],
+    "r3_pe_leak": [
+      "Pe = 53 for the dispersion claims"
+    ],
+    "r3_pe53_shift": [
+      "Pe read as 530 for the Pe = 53 claims"
+    ],
+    "r3_pe53_leak": [
+      "Pe read as 530 for the Pe = 53 claims"
+    ],
+    "r4_phi_110_max": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "r4_phi_090_min": [
+      "purge velocity 1.25 times"
+    ],
+    "r4_phi_100_min": [
+      "purge velocity 1.1 times"
+    ],
+    "r4_G9_100_min": [
+      "K read as 527 (a decade high)"
+    ],
+    "r4_G9_100": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "r4_G9_090": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "r4_front_end_of_feed": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "r4_front_end_of_purge": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "r4_lmin_over_L": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "v3_gap_finest": [
+      "feed during pressurisation at the P_H concentration"
+    ],
+    "v3_extrapolated_gap": [
+      "feed during pressurisation at the P_H concentration"
+    ],
+    "v3_order": [
+      "feed velocity error 1.0 sqrt(dx)"
+    ],
+    "v4_gap_equilibrium": [
+      "GMRES stopped at 1e-4"
+    ],
+    "v4_gap_finite_rate": [
+      "GMRES stopped at 1e-4"
+    ],
+    "v5_balance_equilibrium": [
+      "product read under a zero-gradient dictionary"
+    ],
+    "v5_balance_finite_rate": [
+      "product read under a zero-gradient dictionary"
+    ],
+    "r5_target_coupled": [
+      "k read as half of Table 11.5"
+    ],
+    "r5_target_clean": [
+      "k read as half of Table 11.5"
+    ],
+    "r5_target_coupled_n200": [
+      "k read as half of Table 11.5"
+    ],
+    "r5_inside_band": [
+      "purge velocity 0.5 times in the finite-rate target"
+    ],
+    "v6_finite_rate_worst_dev": [
+      "k read as half of Table 11.5"
+    ],
+    "r5_moved_coupled": [
+      "K read as 0.527 in gamma_c only"
+    ],
+    "r5_moved_clean": [
+      "K read as 0.527 in gamma_c only"
+    ],
+    "r5_gap_coupled_minus_clean": [
+      "coupling in one route only"
+    ],
+    "r5_phi_at_alpha_max": [
+      "alpha read as 1.0"
+    ],
+    "v7_closed_form_worst_dev": [
+      "K read as 5.27 (a decade low)"
+    ],
+    "r5_order_coupled": [
+      "feed velocity error -1.0 sqrt(dx) in the finite-rate ladder"
+    ],
+    "r5_order_clean": [
+      "feed velocity error -1.0 sqrt(dx) in the finite-rate ladder"
+    ]
+  },
+  "rows": {
+    "defined": 27,
+    "recorded": 27
+  }
+}

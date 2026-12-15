@@ -1,12 +1,9 @@
 id: J1.11
 section: J
 title: Skarstrom PSA cycle
-catalog_reference: (1960)
 priority: P2
 tier: T0
-structures: S4+S7
 status: unclaimed
-reference: {}
 paper:
   on_disk: [BOOK-Ruthven-1984-principles-of-adsorption-and-adsorption-processes-1ed.pdf, PATENT-Skarstrom1960-fractionating-gaseous-mixtures-adsorption-US2944627.pdf]
   open_access: null
@@ -14,5 +11,38 @@ paper:
   identified_by: >
     Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
 blocker: null
-notes: null
 updated: '2026-12-13'
+catalog_reference: Skarstrom, US Patent 2,944,627 (1960)
+source_decision: 'PLANNER 2026-12-14 FROM THE PAGE IMAGES (300 DPI). TWO DOCUMENTS ON DISK, BOTH READ.
+  (1) C. W. SKARSTROM, US PATENT 2,944,627, "METHOD AND APPARATUS FOR FRACTIONATING GASEOUS MIXTURES BY ADSORPTION",
+  FILED FEB. 12, 1958, SER. NO. 714,780 (THE OCR LAYER OF THE DRAWING SHEETS READS "FEB. 2"; THE IMAGES PRINT 12),
+  PATENTED JULY 12, 1960, ASSIGNOR TO ESSO RESEARCH AND ENGINEERING COMPANY, 36 CLAIMS (CL. 183-47), C.I.P. OF SER. NO.
+  670,342 (JULY 5, 1957, ABANDONED); DRAWING SHEETS PDF 1-9, COLUMNS 1-26 ON PDF 10-22, DISCLAIMER OF CLAIMS 1, 3, 13,
+  15, 23 (FILED FEB. 24, 1966) ON PDF 23. PRINTS THE PURGE RULE R = (R+D)/(P1/P0) (COL. 9) WITH ITS MEANING (EACH
+  DESORPTION REMOVES THE MOISTURE THE ADSORPTION TOOK UP) AND ONE WORKED NUMBER (0.185 SCFM); THE SAME RULE AS CLAIMS
+  18-24 (NOT DISCLAIMED); THE FIG. 3 PARTIAL-PRESSURE ARGUMENT; A DRIER EXAMPLE (12 X 1 1/2 IN, MOBILBEADS, 4000 PPM,
+  1.0 SCFM, 40 PSIG, 3 MIN) AND OXYGEN AND NITROGEN EXAMPLES. NO ISOTHERM, NO CAPACITY, NO DERIVATION: FIGS. 2, 4-8
+  CANNOT BE REBUILT. (2) D. M. RUTHVEN, PRINCIPLES OF ADSORPTION AND ADSORPTION PROCESSES, WILEY 1984, SECTION 11.3,
+  PP. 361-368 (PDF = PAGE + 30): THE CYCLE (FIGS. 11.18, 11.19), "BETWEEN ONE AND TWO TIMES" (PP. 362-363), EQUILIBRIUM
+  THEORY EQS. 11.5-11.9 WITH FIG. 11.20 (CURVES ONLY, NO CLOSED FORM), THE DYNAMIC MODEL TABLE 11.4, THE PARAMETER SET
+  TABLE 11.5 (CO2-HE ON SILICA GEL) AND FIGS. 11.21-11.22. SHENDALMAN AND MITCHELL (CES 27, 1449, 1972), CHAN, HILL
+  AND WONG (CES 36, 243, 1981), MITCHELL AND SHENDALMAN (AICHE SYMP. SER. 69(134), 25, 1973) AND RAGHAVAN, HASSAN AND
+  RUTHVEN (AICHE J., IN PRESS 1984) ARE CITED BY RUTHVEN, NOT ON DISK, NOT CONSULTED, NOT NEEDED. MISPRINTS: EQ. 11.8
+  THIRD MEMBER; "RATION" (FIG. 11.20); TABLE 11.4 STEP 2 (NO ADSORPTION TERM, SIGNS, SYMBOLS); FIG. 11.21 LABEL (ALPHA
+  20, K 9084) AGAINST ITS CAPTION (2.0, 9000). PATENT INCONSISTENCIES: THE OXYGEN EXAMPLE MISSES 0.095 OF 1.00 SCFM;
+  THE DRIER EXAMPLE PASSES ABOUT 66 BED VOLUMES PER ON CYCLE AGAINST THE PREFERRED "ABOUT 15". CASE-FILE CORRECTIONS:
+  REFERENCE FILLED (WAS EMPTY), CATALOG_REFERENCE COMPLETED, STRUCTURES KEPT S4+S7 WITH THE MEANING IN NOTES.'
+structures: S4+S7
+reference:
+  authors:
+  - Skarstrom, C. W.
+  year: 1960
+  title: Method and apparatus for fractionating gaseous mixtures by adsorption
+  container: US Patent 2,944,627 (filed Feb. 12, 1958, Ser. No. 714,780; Esso Research and Engineering Company)
+  patent: US 2,944,627
+  doi: null
+notes: 'Tests the patent''s purge rule against the equilibrium theory Ruthven prints (eqs. 11.5-11.9; the critical
+  ratio is derived by the page, Fig. 11.20(a) is overlay only) and against a pymrm solution of the four-step cycle to
+  cyclic steady state at Ruthven''s Table 11.5 parameters. S7 = gas/adsorbed LDF exchange in an (n_z, 2) layout plus
+  the two-bed purge coupling closed by CSS symmetry (R5). Nothing in the message needs the four uncited originals.
+  J1.12 owns the other regenerations; no figure of the patent is reproduced (no isotherm printed).'
