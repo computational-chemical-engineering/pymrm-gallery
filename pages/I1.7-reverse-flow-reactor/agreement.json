@@ -1,0 +1,464 @@
+{
+  "page": "I1.7",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "cv_worst_rel": {
+      "kind": "bound",
+      "value": 3.8469227803261674e-12,
+      "max": 1e-08,
+      "basis": "tolerance"
+    },
+    "v1_orders_inside": {
+      "kind": "exact",
+      "value": 24,
+      "margin": 0.05949442765970514,
+      "min_margin": 0.01
+    },
+    "v1_gap_max_rel": {
+      "kind": "bound",
+      "value": 6.9420242887474615e-09,
+      "max": 1e-07,
+      "basis": "tolerance"
+    },
+    "v1_residual_n400": {
+      "kind": "bound",
+      "value": 1.6955850057343014e-09,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "structural": true,
+      "note": "Newton residual of the finest relaxed solve, set by the solver tolerance, not by any model input"
+    },
+    "v2_interior_identity": {
+      "kind": "bound",
+      "value": 6.9884182734190616e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "the cycle average of the two half residuals is the relaxed residual by construction of the operators; no input moves it"
+    },
+    "v6_symmetry_K": {
+      "kind": "bound",
+      "value": 8.662937034387141e-11,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "structural": true,
+      "note": "the relaxed operators are mirror symmetric by construction; the solution inherits it to the Newton tolerance"
+    },
+    "r2_rev_upper_Tmax_C": {
+      "kind": "value",
+      "value": 475.718844733002,
+      "rtol": 1e-06
+    },
+    "r2_rev_upper_xout": {
+      "kind": "value",
+      "value": 0.9113996450349344,
+      "rtol": 1e-06
+    },
+    "r2_irr_upper_Tmax_C": {
+      "kind": "value",
+      "value": 491.54509903428016,
+      "rtol": 1e-06
+    },
+    "r2_trapping_ratio": {
+      "kind": "value",
+      "value": 2.9154509903428014,
+      "rtol": 1e-06
+    },
+    "r2_eq22_residual_rel": {
+      "kind": "bound",
+      "value": 8.597559907733775e-09,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "r2_overlay_T_within": {
+      "kind": "exact",
+      "value": 22,
+      "margin": 0.18614583412057187,
+      "min_margin": 0.01
+    },
+    "r2_overlay_x_within": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.17099457457918554,
+      "min_margin": 0.01
+    },
+    "r2_overlay_T_total": {
+      "kind": "exact",
+      "value": 66,
+      "structural": true,
+      "note": "the number of digitised temperature points in the data file; no model input moves it"
+    },
+    "r3_scurve_gap_rel": {
+      "kind": "bound",
+      "value": 0.0008102012800550451,
+      "max": 0.001,
+      "basis": "tolerance"
+    },
+    "r3_fold_tauc_s": {
+      "kind": "value",
+      "value": 1.77176960637659,
+      "rtol": 1e-06
+    },
+    "r3_fold_gap_to_row_rel": {
+      "kind": "bound",
+      "value": 3.379135726788718e-08,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "r3_eq31_minus_exact_K": {
+      "kind": "value",
+      "value": -5.125300652072724,
+      "rtol": 1e-06
+    },
+    "r3_eq36_short_pct": {
+      "kind": "value",
+      "value": 27.370327918998527,
+      "rtol": 1e-06
+    },
+    "r4_gap_H005_K": {
+      "kind": "value",
+      "value": 0.6159544894517239,
+      "rtol": 1e-06
+    },
+    "r4_deficit_orders_inside": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.05197774171442299,
+      "min_margin": 0.01
+    },
+    "r4_deficit_order_first": {
+      "kind": "value",
+      "value": 0.451977741714423,
+      "rtol": 0.001
+    },
+    "r4_deficit_order_second": {
+      "kind": "value",
+      "value": 0.46075248835318966,
+      "rtol": 0.001
+    },
+    "r4_limit": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.05197774171442299,
+      "min_margin": 0.05
+    },
+    "r4_cause_ratio": {
+      "kind": "value",
+      "value": 6.239017837906144,
+      "rtol": 1e-05
+    },
+    "r4_cause": {
+      "kind": "exact",
+      "value": true,
+      "margin": 3.239017837906144,
+      "min_margin": 0.3
+    },
+    "r4_balance_max_K": {
+      "kind": "bound",
+      "value": 4.949640697304858e-11,
+      "max": 1e-09,
+      "basis": "identity"
+    },
+    "r5_Hx": {
+      "kind": "value",
+      "value": 0.9207551239104997,
+      "rtol": 0.05557080845794403
+    },
+    "r5_Hx_err": {
+      "kind": "value",
+      "value": 0.0511671066275009,
+      "rtol": 0.01
+    },
+    "r5_Hext": {
+      "kind": "value",
+      "value": 1.3260564395995473,
+      "rtol": 0.013998021345778346
+    },
+    "r5_inside_p24": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.32924487608950026,
+      "min_margin": 0.0511671066275009
+    },
+    "r5_37_conservative": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.11801871453528476,
+      "min_margin": 0.02
+    },
+    "r5_37_with_36_over": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.41983947995741266,
+      "min_margin": 0.02
+    },
+    "r5_p24_p19_contain_out": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.6739435604004527,
+      "min_margin": 0.1
+    },
+    "r5_ext_routes_gap": {
+      "kind": "bound",
+      "value": 0.009134898252326051,
+      "max": 0.01,
+      "basis": "tolerance"
+    },
+    "r5_band_K": {
+      "kind": "value",
+      "value": 3.954353853318935,
+      "rtol": 1e-06
+    },
+    "r5_H37_exact": {
+      "kind": "value",
+      "value": 1.1080377250642626,
+      "rtol": 1e-06
+    },
+    "r5_H37_eq36": {
+      "kind": "value",
+      "value": 1.84589591955696,
+      "rtol": 1e-06
+    },
+    "r5_p19_H": {
+      "kind": "value",
+      "value": 3.803870463491719,
+      "rtol": 1e-06
+    },
+    "r5_p24_H": {
+      "kind": "value",
+      "value": 2.5,
+      "rtol": 1e-06
+    },
+    "r5_H37_TF_fold": {
+      "kind": "value",
+      "value": 1.1917079882073753,
+      "rtol": 1e-06
+    },
+    "r5_37_margin_TF_fold": {
+      "kind": "value",
+      "value": 0.03434845139217199,
+      "rtol": 0.1
+    },
+    "v3_orders_inside": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.040587258362425827,
+      "min_margin": 0.01
+    },
+    "v3_production_gap_K": {
+      "kind": "value",
+      "value": 1.6631778296037965,
+      "rtol": 1e-06
+    },
+    "v4_state_gap_K": {
+      "kind": "bound",
+      "value": 6.289815246418584e-08,
+      "max": 1e-07,
+      "basis": "tolerance"
+    },
+    "v4_two_starts_gap_K": {
+      "kind": "bound",
+      "value": 1.4779288903810084e-12,
+      "max": 1e-07,
+      "basis": "tolerance"
+    },
+    "v7_Hext_orders_inside": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.06303440583375475,
+      "min_margin": 0.02
+    }
+  },
+  "quoted": {
+    "r2_irr_upper_Tmax_C": [
+      "491.5"
+    ],
+    "r2_trapping_ratio": [
+      "2.915"
+    ],
+    "r5_band_K": [
+      "3.95"
+    ],
+    "r5_Hx": [
+      "0.92"
+    ],
+    "r5_Hx_err": [
+      "0.051"
+    ],
+    "r4_deficit_order_first": [
+      "0.45"
+    ],
+    "r4_deficit_order_second": [
+      "0.46"
+    ],
+    "r5_Hext": [
+      "1.33"
+    ],
+    "r5_p24_H": [
+      "2.5"
+    ],
+    "r5_H37_exact": [
+      "1.11"
+    ],
+    "r5_H37_eq36": [
+      "1.85"
+    ],
+    "r5_p19_H": [
+      "3.80"
+    ]
+  },
+  "breaks": {
+    "cv_worst_rel": [
+      "lam 1 % high in the closed forms"
+    ],
+    "v1_orders_inside": [
+      "x of first order (x_scheme upwind_cell)",
+      "rate error of order sqrt(h) (h_defect 0.5)"
+    ],
+    "v1_gap_max_rel": [
+      "doubled relaxed reaction source (half_reaction False)",
+      "Robin coefficient 1 at both ends (bc_average False)"
+    ],
+    "r2_eq22_residual_rel": [
+      "lam in eq. 22 doubled (averaging factor lost)"
+    ],
+    "r2_rev_upper_Tmax_C": [
+      "doubled relaxed reaction source (half_reaction False)",
+      "Robin coefficient 1 at both ends (bc_average False)"
+    ],
+    "r2_rev_upper_xout": [
+      "doubled relaxed reaction source (half_reaction False)",
+      "Robin coefficient 1 at both ends (bc_average False)"
+    ],
+    "r2_irr_upper_Tmax_C": [
+      "doubled relaxed reaction source (half_reaction False)",
+      "Robin coefficient 1 at both ends (bc_average False)"
+    ],
+    "r2_trapping_ratio": [
+      "doubled relaxed reaction source (half_reaction False)",
+      "Robin coefficient 1 at both ends (bc_average False)"
+    ],
+    "r2_overlay_T_within": [
+      "Robin coefficient 1 at both ends (bc_average False)"
+    ],
+    "r2_overlay_x_within": [
+      "doubled relaxed reaction source (half_reaction False)"
+    ],
+    "r3_scurve_gap_rel": [
+      "Robin coefficient 1 at both ends (bc_average False)"
+    ],
+    "r3_fold_tauc_s": [
+      "fold read from eq. 36 (fold_from eq36)"
+    ],
+    "r3_fold_gap_to_row_rel": [
+      "Robin coefficient 1 at both ends (bc_average False)"
+    ],
+    "r3_eq31_minus_exact_K": [
+      "eq. 31 read with m = 1"
+    ],
+    "r3_eq36_short_pct": [
+      "eq. 36 with the eq. 31 estimate of T_R^lim"
+    ],
+    "r4_gap_H005_K": [
+      "numerical conduction (convection upwind)"
+    ],
+    "r4_deficit_orders_inside": [
+      "alternating ends replaced by averaged ends at both ends"
+    ],
+    "r4_limit": [
+      "numerical conduction (convection upwind)",
+      "alternating ends replaced by averaged ends at both ends"
+    ],
+    "r4_deficit_order_first": [
+      "alternating ends replaced by averaged ends at both ends"
+    ],
+    "r4_deficit_order_second": [
+      "alternating ends replaced by averaged ends at both ends"
+    ],
+    "r4_cause_ratio": [
+      "alternating ends replaced by averaged ends at both ends"
+    ],
+    "r4_cause": [
+      "alternating ends replaced by averaged ends at both ends"
+    ],
+    "r4_balance_max_K": [
+      "outlet read from the last cell (outlet_face cell)"
+    ],
+    "r5_Hx": [
+      "bed of 3.5 s (tauc 3.5)"
+    ],
+    "r5_Hext": [
+      "bed of 3.5 s (tauc 3.5)"
+    ],
+    "r5_inside_p24": [
+      "bed of 3.5 s (tauc 3.5)",
+      "t_c/gamma taken for H"
+    ],
+    "r5_p19_H": [
+      "bed of 3.5 s (tauc 3.5)",
+      "t_c/gamma taken for H",
+      "front speed taken at the fold temperature"
+    ],
+    "r5_p24_p19_contain_out": [
+      "t_c/gamma taken for H"
+    ],
+    "r5_p24_H": [
+      "t_c/gamma taken for H",
+      "bed of 3.5 s (tauc 3.5)"
+    ],
+    "r5_band_K": [
+      "band from the dTad move only"
+    ],
+    "r5_H37_exact": [
+      "eq. 37 with L_R* from eq. 36 (fold_from eq36)",
+      "front speed taken at the fold temperature"
+    ],
+    "r5_H37_eq36": [
+      "eq. 37 with the exact fold (fold_from exact)"
+    ],
+    "r5_37_conservative": [
+      "eq. 37 with L_R* from eq. 36 (fold_from eq36)"
+    ],
+    "r5_H37_TF_fold": [
+      "eq. 37 with L_R* from eq. 36 (fold_from eq36)"
+    ],
+    "r5_37_margin_TF_fold": [
+      "eq. 37 with L_R* from eq. 36 (fold_from eq36)"
+    ],
+    "r5_37_with_36_over": [
+      "eq. 37 with the exact fold (fold_from exact)"
+    ],
+    "r5_ext_routes_gap": [
+      "bisection to a bracket of 0.05 in one route only"
+    ],
+    "v3_orders_inside": [
+      "time error of order sqrt(dt) (dt_defect 0.5)"
+    ],
+    "r5_Hx_err": [
+      "time error of order sqrt(dt) (dt_defect 0.5)"
+    ],
+    "v3_production_gap_K": [
+      "production N = n/2 (coarse time step)"
+    ],
+    "v4_state_gap_K": [
+      "shooting and substitution stopped at 1e-3 (css_tol)"
+    ],
+    "v4_two_starts_gap_K": [
+      "second start in the cold basin (constant inlet temperature)"
+    ],
+    "v7_Hext_orders_inside": [
+      "rate error of order sqrt(h) on the H_ext ladder (h_defect 1.0)"
+    ]
+  },
+  "rows": {
+    "defined": 24,
+    "recorded": 24
+  }
+}

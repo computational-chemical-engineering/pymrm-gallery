@@ -6308,18 +6308,43 @@ models:
 
   - id: I1.7
     slug: reverse-flow-reactor
-    title: "Reverse-flow reactor for autothermal oxidation"
+    title: "Reverse-flow reactor: how long may the half-cycle be?"
+    description: >
+      Matros and Bunimovich's 1996 review uses a relaxed model to explain how a reverse-flow bed traps the heat of a
+      lean exothermic reaction in the limit of very fast switching. This page solves that limit after correcting two
+      signs and one exponent, and then solves the switched bed itself with pymrm at cyclic steady state to measure how
+      long a half-cycle may be before the trapped heat changes or is lost, and how the review's switching rules compare.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.7-reverse-flow-reactor/
     tier: T1
     priority: P1
-    structures: [S4, S5]
+    structures: [S3, S4, S10]
     phases: [gas-solid]
+    predicts:
+      - the relaxed (fast-switching) steady state of a reverse-flow bed, its three states and the maximum
+        temperature far above the adiabatic outlet temperature, with the review's Tmax-conversion relation (eq. 22)
+        corrected and checked
+      - the minimum space time for the high-temperature state (the extinction fold) against the review's estimate
+        (eq. 36), and the long-bed maximum temperature against its estimate (eq. 31)
+      - the cyclic steady state of the switched bed and how its maximum temperature approaches the relaxed value over
+        the tested half-cycles, with the observed bed-end deficit falling near the one half power predicted for a
+        half-cycle much shorter than the conduction time with a resolved layer
+      - the estimated half-cycle at which the drop in maximum temperature reaches the caption-precision band, and the
+        estimated extinction half-cycle, against the review's switching rules (eq. 37 and the p. 24 cycle rule)
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, compute_boundary_values, find_roots, observed_orders]
     reference:
-      authors: ["Matros, Y. Sh.", "Bunimovich, G. A."]
+      authors: ["Matros, Yu. Sh.", "Bunimovich, G. A."]
       year: 1996
-      container: "Catalysis Reviews 38(1) 1–68"
-    related: [D2.6, I1.9]
+      container: "Catalysis Reviews - Science and Engineering 38(1) 1-68"
+      doi: 10.1080/01614949608006453
+    data: {tier: 2, method: stated in text, status: complete}
+    origin_not_consulted: >
+      Boreskov, Bunimovich, Matros, Kiselev and Zolotarski, Doklady Akademii Nauk SSSR 268, 646 (1983) (ref. 71 of the
+      review) and Matros, Catalytic Processes under Unsteady State Conditions, Elsevier (1989) (ref. 20 of the review).
+      Neither is on disk or was consulted; the relaxed model, eq. 22 and eqs. 31 and 36 are used as the review prints
+      them, corrected where marked on the page.
+    related: [D2.6, I1.2, I1.9, J1.11]
 
   # ---------------------------------------------------------------- section J
   - id: J1.1
