@@ -6236,10 +6236,10 @@ models:
     slug: reverse-flow-reactor
     title: "Reverse-flow reactor: how long may the half-cycle be?"
     description: >
-      Matros and Bunimovich's 1996 review explains how a reverse-flow bed traps the heat of a lean exothermic
-      reaction, entirely in the limit of very fast switching. This page solves that limit, corrects two printed
-      equations, and then solves the switched bed itself with pymrm at cyclic steady state, to measure how long a
-      half-cycle may be before the trapped heat changes or is lost, and how the review's switching rules compare.
+      Matros and Bunimovich's 1996 review uses a relaxed model to explain how a reverse-flow bed traps the heat of a
+      lean exothermic reaction in the limit of very fast switching. This page solves that limit after correcting two
+      signs and one exponent, and then solves the switched bed itself with pymrm at cyclic steady state to measure how
+      long a half-cycle may be before the trapped heat changes or is lost, and how the review's switching rules compare.
     section: I
     status: planned
     tier: T1
@@ -6252,11 +6252,11 @@ models:
         corrected and checked
       - the minimum space time for the high-temperature state (the extinction fold) against the review's estimate
         (eq. 36), and the long-bed maximum temperature against its estimate (eq. 31)
-      - the cyclic steady state of the switched bed and how it approaches the relaxed state as the half-cycle
-        shrinks, the bed-end deficit falling near the one half power of the half-cycle, as an estimate derived on the
-        page gives for a half-cycle much shorter than the conduction time with a resolved layer
-      - the half-cycle beyond which switching moves the maximum temperature by more than the printed precision,
-        and the half-cycle at which the bed goes out, against the review's switching rules (eq. 37 and the p. 24 cycle rule)
+      - the cyclic steady state of the switched bed and how its maximum temperature approaches the relaxed value over
+        the tested half-cycles, with the observed bed-end deficit falling near the one half power predicted for a
+        half-cycle much shorter than the conduction time with a resolved layer
+      - the estimated half-cycle at which the drop in maximum temperature reaches the caption-precision band, and the
+        estimated extinction half-cycle, against the review's switching rules (eq. 37 and the p. 24 cycle rule)
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, compute_boundary_values, find_roots, observed_orders]
     reference:
       authors: ["Matros, Yu. Sh.", "Bunimovich, G. A."]

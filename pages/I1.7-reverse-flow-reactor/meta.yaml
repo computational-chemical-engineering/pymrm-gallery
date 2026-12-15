@@ -22,7 +22,7 @@ reference:
   doi: "10.1080/01614949608006453"
   note: >
     Read from the page images (journal pages 1 to 2, 10 to 27, 48 to 49, 58 to 60; journal page = PDF page minus one): the
-    models, the relaxed steady state, the estimates and the Fig. 6 caption. It prints no switched-bed result. No PDF and no
+    models, the relaxed steady state, the estimates and the Fig. 6 caption. Fig. 5 prints switched-bed profiles with only bed length and cycle duration specified. No PDF and no
     page image is stored in the repository.
 
 origin_not_consulted:
@@ -41,20 +41,20 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - the verdicts fixed before the run: LIMIT (the cyclic steady state tends to the relaxed state: gaps decreasing, at most a quarter of the printed-precision band at the smallest half-cycle, deficit orders in 0.40 to 0.65) is True <!-- claim: r4_limit -->; CAUSE (alternating ends cause the deficit: at least 3 times the averaged-end deficit) is True <!-- claim: r4_cause -->; INSIDE P24 (H_x at most half the p. 24 rule's upper end) is True <!-- claim: r5_inside_p24 -->; 37 CONSERVATIVE is True <!-- claim: r5_37_conservative -->; 37 WITH 36 OVER is True <!-- claim: r5_37_with_36_over -->; P24 AND P19 CONTAIN OUT is True <!-- claim: r5_p24_p19_contain_out -->"
-  - "two routes: all 39 check values of an independent closed-form script are reproduced (worst relative gap 3.8e-12 <!-- claim: cv_worst_rel -->); the relaxed ladders reach them (largest relative gap 6.9e-09 <!-- claim: v1_gap_max_rel -->); the cyclic steady state by Newton shooting against plain substitution agrees to 6.3e-08 <!-- claim: v4_state_gap_K --> K; the cycle balance closes to 4.9e-11 <!-- claim: r4_balance_max_K --> K"
+  - "PRIMARY - the verdicts fixed before the run: LIMIT (the maximum-temperature gap decreases over the three tested half-cycles, is at most a quarter of the printed-precision band at the smallest half-cycle, and the deficit orders are in 0.40 to 0.65) is True <!-- claim: r4_limit -->; CAUSE (at the middle tested half-cycle, the alternating-end deficit is at least 3 times the averaged-end deficit) is True <!-- claim: r4_cause -->; INSIDE P24 (H_x at most half the p. 24 rule's upper end) is True <!-- claim: r5_inside_p24 -->; 37 CONSERVATIVE is True <!-- claim: r5_37_conservative -->; 37 WITH 36 OVER is True <!-- claim: r5_37_with_36_over -->; P24 AND P19 CONTAIN OUT is True <!-- claim: r5_p24_p19_contain_out -->"
+  - "two routes: the page's closed-form functions reproduce all 39 independent check values (worst relative gap 3.8e-12 <!-- claim: cv_worst_rel -->); the relaxed ladders agree with the corresponding temperature and conversion check values (largest relative gap 6.9e-09 <!-- claim: v1_gap_max_rel -->); the cyclic steady state by Newton shooting agrees with plain substitution to 6.3e-08 <!-- claim: v4_state_gap_K --> K, and the cycle balance closes to 4.9e-11 <!-- claim: r4_balance_max_K --> K"
 
 adds: >
-  pymrm solves the switched bed itself, which the review's relaxed theory cannot: construct_grad and construct_div for the conduction
+  pymrm solves the switched bed itself with fully specified parameters, which the review's relaxed theory does not do: construct_grad and construct_div for the conduction
   with Danckwerts and zero-gradient ends, interp_cntr_to_stagg and compute_boundary_values for the convective face values and the
   outlet temperature, the quasi-steady conversion as algebraic rows of one Newton system with the rate by NumJac, newton for each
-  backward-Euler step, and the step Jacobians reused for the shooting Jacobian of the cycle map. find_roots and observed_orders give
+  backward-Euler step, and banded solves with the step Jacobians for the sensitivities that assemble the shooting Jacobian of the cycle map. find_roots and observed_orders give
   the half-cycle limits and the orders. The relaxed theory, its estimates and Fig. 6 are the review's.
 
 agreement: >
-  The review's relaxed theory is reproduced after two sign corrections and one exponent: the relaxed states, eq. 22 and the extinction fold agree with an independent closed-form route (largest relative gap
-  6.9e-09 <!-- claim: v1_gap_max_rel -->). Fig. 6 is not reproduced by its own caption: 22 <!-- claim: r2_overlay_T_within --> of 66 <!-- claim: r2_overlay_T_total --> digitised temperatures lie within the reading error of the computed curves.
+  The review's relaxed theory is reproduced after two sign corrections and one exponent correction: the relaxed states, eq. 22 and the extinction fold agree with an independent closed-form route. The relaxed-state comparisons have a largest relative gap of
+  6.9e-09 <!-- claim: v1_gap_max_rel -->. With the printed caption and the chosen inlet temperature and space time, the computed curves differ from Fig. 6. 22 <!-- claim: r2_overlay_T_within --> of 66 <!-- claim: r2_overlay_T_total --> digitised temperatures lie within the reading error of the computed curves.
 
 caveats: >
-  The inlet temperature and bed of Fig. 6 are not printed (chosen). The rules are tested at one short bed and one inlet temperature. The production time step misses the page's own
-  rule for its time error (1.7 <!-- claim: v3_production_gap_K --> K at the largest half-cycle checked); the extrapolated H_ext removes the time error as well as the grid error (the number of steps grows with the grid), while H_x, a two-level ladder dominated by the time error, is a Richardson value with the n = 50 to 100 difference (0.051 <!-- claim: r5_Hx_err --> s) as its error.
+  The inlet temperature and bed of Fig. 6 are not printed (chosen). The rules are tested at one short bed and one inlet temperature, both chosen by the page; the p. 24 rule is stated for long beds at low inlet temperature. The production time step misses the page's own
+  rule for its time error (1.7 <!-- claim: v3_production_gap_K --> K at the largest half-cycle checked). The extrapolation of H_ext accounts for time and grid error by increasing the number of steps with the grid. H_x, from a two-level ladder dominated by time error, is a Richardson value with the n = 50 to 100 difference (0.051 <!-- claim: r5_Hx_err --> s) as an error indicator.

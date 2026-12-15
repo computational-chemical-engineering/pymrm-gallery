@@ -323,33 +323,33 @@
       "rate error of order sqrt(h) (h_defect 0.5)"
     ],
     "v1_gap_max_rel": [
-      "half the reaction heat lost (half_reaction False)",
+      "doubled relaxed reaction source (half_reaction False)",
       "Robin coefficient 1 at both ends (bc_average False)"
     ],
     "r2_eq22_residual_rel": [
       "lam in eq. 22 doubled (averaging factor lost)"
     ],
     "r2_rev_upper_Tmax_C": [
-      "half the reaction heat lost (half_reaction False)",
+      "doubled relaxed reaction source (half_reaction False)",
       "Robin coefficient 1 at both ends (bc_average False)"
     ],
     "r2_rev_upper_xout": [
-      "half the reaction heat lost (half_reaction False)",
+      "doubled relaxed reaction source (half_reaction False)",
       "Robin coefficient 1 at both ends (bc_average False)"
     ],
     "r2_irr_upper_Tmax_C": [
-      "half the reaction heat lost (half_reaction False)",
+      "doubled relaxed reaction source (half_reaction False)",
       "Robin coefficient 1 at both ends (bc_average False)"
     ],
     "r2_trapping_ratio": [
-      "half the reaction heat lost (half_reaction False)",
+      "doubled relaxed reaction source (half_reaction False)",
       "Robin coefficient 1 at both ends (bc_average False)"
     ],
     "r2_overlay_T_within": [
       "Robin coefficient 1 at both ends (bc_average False)"
     ],
     "r2_overlay_x_within": [
-      "half the reaction heat lost (half_reaction False)"
+      "doubled relaxed reaction source (half_reaction False)"
     ],
     "r3_scurve_gap_rel": [
       "Robin coefficient 1 at both ends (bc_average False)"
