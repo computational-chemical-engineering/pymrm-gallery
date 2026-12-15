@@ -1,0 +1,51 @@
+dataset_id: girisuta-2007-tables-2-4
+title: "Girisuta, Janssen and Heeres (2007) Tables 2, 3 and 4: power-law kinetic parameters of glucose, HMF and cellulose in dilute sulfuric acid"
+status: complete
+
+source:
+  authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+  year: 2007
+  title: "Kinetic study on the acid-catalyzed hydrolysis of cellulose to levulinic acid"
+  container: "Industrial & Engineering Chemistry Research 46(6), 1696-1708"
+  doi: "10.1021/ie061186z"
+  access: >
+    Read from the University of Groningen repository copy of the published version (cover sheet: version of record;
+    journal page numbers as printed, journal page = PDF page + 1694). Held outside the repository (lawful access).
+    No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+  origin_not_consulted: >
+    Table 2 (glucose) is printed with the citation to Girisuta et al., Chem. Eng. Res. Des. 84, 339 (2006) (ref. 26 of the
+    2007 paper): not on disk, not consulted; cite its values as "as printed in Girisuta et al. (2007) Table 2".
+    Table 3 (HMF) is cited to ref. 30, which is the 2006 Green Chemistry paper (dataset girisuta-2006-table2).
+
+acquisition:
+  method: table
+  figure: "Table 2 (p. 1701), Tables 3 and 4 (p. 1702)"
+  resolution: >
+    Page images at 130 dpi and 300 dpi of the born-digital pages, every digit read from the image. Entries kept as
+    strings exactly as printed (read with dtype=str for half-unit work); the printed trailing zeros are kept (0.340, 0.410, 1.30).
+  operator: "Claude Opus 5.5 (planning agent, think), 2026-12-15; every row re-read on the page image by the build agent (Claude Sonnet 5.5), 2026-12-15"
+  date: 2026-12-15
+  estimated_error: "printed precision only (half a unit of the last printed digit); the sd column is the paper's standard deviation, not a rounding allowance"
+
+conditions: >
+  One row per printed parameter. step: G glucose (Table 2), H HMF (Table 3), C cellulose (Table 4). The pre-exponential
+  constants k1R and k2R are printed at the reference temperature T_R (footnotes: 140 C for Tables 2 and 3, 175 C for Table 4).
+  Units from the table rows: orders dimensionless, E in kJ/mol, k in M^(1-order sum)/min. Printed misprint, not in this table: eq. 16 prints E2C in the
+  rate constant of the glucose side step (read E2G). Table 3 prints E2H = 111.3; the 2006 paper's Table 2 prints 111.
+
+columns:
+  - {name: step, unit: "-", description: "G, H or C"}
+  - {name: table, unit: "-", description: "printed table number"}
+  - {name: parameter, unit: "-", description: "symbol as in the paper, ASCII"}
+  - {name: estimate, unit: "see unit", description: "printed estimate, as a string"}
+  - {name: sd, unit: "see unit", description: "printed standard deviation"}
+  - {name: unit, unit: "-", description: "unit of the estimate"}
+  - {name: T_R_C, unit: "C", description: "reference temperature of the table footnote"}
+  - {name: page, unit: "-", description: "journal page"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access
+  is covered by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or
+  page image is reproduced.

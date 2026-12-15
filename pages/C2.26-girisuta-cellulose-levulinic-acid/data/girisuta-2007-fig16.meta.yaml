@@ -1,0 +1,36 @@
+dataset_id: girisuta-2007-fig16
+title: "Girisuta, Janssen and Heeres (2007) Fig. 16: LA yield in a PFR and a CISTR against cellulose conversion (digitised, overlay only)"
+status: complete
+
+source:
+  authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+  year: 2007
+  title: "Kinetic study on the acid-catalyzed hydrolysis of cellulose to levulinic acid"
+  container: "Industrial & Engineering Chemistry Research 46(6), 1696-1708"
+  doi: "10.1021/ie061186z"
+  access: "Fig. 16, p. 1706 (PDF page 12 of the University of Groningen repository copy, version of record), held outside the repository (lawful access); no PDF and no page image is stored here"
+  licence: "all rights reserved (facts extracted; figure not reproduced)"
+
+acquisition:
+  method: digitised
+  tool: "pixel-run extraction from a 300 dpi render, no interactive tool"
+  figure: "Fig. 16, p. 1706"
+  operator: "planner, Opus 5.5 (think agent), 2026-12-15"
+  date: 2026-12-15
+  estimated_error: "about 0.2 points in Psi; near X = 100 the curves are steep, so 1 px in X (0.16 % conversion) moves the CISTR reading by up to about 0.8 points at X = 99 %"
+  detail: >
+    Rendered at 300 dpi. Frames from dark pixel runs: (a) x 596.5-1207.5 px (X 0-100), y 213.5-823.5 px (Psi 100-0); (b) x 1440.5-2051.5 px, y 216.5-826.5 px. Dark runs in three columns at each X, clustered;
+    right-frame tick marks (multiples of 10) and legend text discarded. The curve ends at the frame (X = 100 %) are not read: the frame line hides them.
+
+quantity: "model LA yield Psi_LA in a PFR (solid) and a CISTR (dashed) against cellulose conversion; x_CEL,0 = 1.7 wt %, C_H2SO4 = 1 M; panel (a) 150 C, (b) 200 C"
+use: "Labelled comparison with the page's rebuild only (R3). No page verdict rests on these points."
+
+columns:
+  - {name: T_C, unit: "C", description: "temperature of the panel"}
+  - {name: X_CEL_percent, unit: "mol %", description: "cellulose conversion"}
+  - {name: Psi_LA_PFR_percent, unit: "mol %", description: "digitised PFR yield"}
+  - {name: Psi_LA_CISTR_percent, unit: "mol %", description: "digitised CISTR yield"}
+
+redistribution_basis: >
+  Numerical values read from a figure are facts and are not protected by copyright (Feist Publications v. Rural Telephone, 1991); extraction for scientific research by a research
+  organisation with lawful access is covered by Art. 15n Auteurswet (DSM Directive (EU) 2019/790 Art. 3). The figure image is NOT reproduced.

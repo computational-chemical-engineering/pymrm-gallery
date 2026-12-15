@@ -1,0 +1,36 @@
+dataset_id: check-values
+title: "Independent check values for the Girisuta page's functions (150 C, 1 M, 0.110 M test condition and the named points)"
+status: complete
+
+source:
+  authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+  year: 2007
+  title: "Kinetic study on the acid-catalyzed hydrolysis of cellulose to levulinic acid"
+  container: "Industrial & Engineering Chemistry Research 46(6), 1696-1708"
+  doi: "10.1021/ie061186z"
+  access: >
+    The model is the 2007 paper's Scheme 3, eqs 9-24, 28-38 and Tables 2-4, with the HMF step also read from Girisuta, Janssen and Heeres,
+    Green Chem. 8(8) 701-709 (2006), doi 10.1039/b518176c (eqs 6-13, Table 2). Both read from the University of Groningen repository copy of the
+    published version. The values are not read from the papers but computed from their equations by a second route;
+    no row compares anything with a printed number.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-7 to 1e-11) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script c226_check_values.py (numpy and scipy only: solve_ivp Radau and LSODA, brentq, fsolve, quad; no pymrm, no page code), 2026-12-15"
+  date: 2026-12-15
+  estimated_error: "none beyond floating point for the closed-form rows; the integrator rows carry rtol 1e-12 with a second integrator agreeing, within each row's rtol"
+
+conditions: >
+  Test condition: 150 C, C_H+ = C_H2SO4 = 1 M, C_CEL,0 = 0.110 M (1.7 wt %), isothermal, T[K] = T[C] + 273.15, E2H = 111.3 in the network and
+  111 in the HMF-only rows (the 2006 paper's closed-form network at 140 C, 1 M, 0.1 M). Rows: rate constants at 150 and 200 C; HMF-only t90,
+  yield, finite extinction time and selectivity; the PFR (batch) concentrations at 100 min, the glucose and HMF maxima, tau and yield at X = 0.99 and 0.999
+  and the supremum at tau = 2e4 min; the Fig. 4 batch (200 C, 0.05 M, 0.50 M, with and without eq 5 heat-up at h = 0.596 and 0.359 per min, T_i = 298.15 K);
+  the CISTR at named conversions and at yields 0.755, 0.76 and 0.765; the crossover; the equal-order and swapped-order variants; the adverse
+  half-unit corners. Units are named in each row (times in min, concentrations over C_CEL,0 as fractions).
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

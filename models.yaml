@@ -4341,6 +4341,52 @@ models:
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
     related: [C2.1, C2.10, C1.1]
 
+  - id: C2.26
+    slug: girisuta-cellulose-levulinic-acid
+    title: "Acid-catalysed cellulose to HMF and levulinic acid (Girisuta et al.): batch yields, and the residence time behind the stirred tank's 76 mol %"
+    description: >
+      Girisuta, Janssen and Heeres (2007) model cellulose -> glucose -> HMF -> levulinic acid in dilute sulfuric
+      acid with power-law rates and humin side steps, and conclude that "at any conversion level" a stirred tank beats
+      a plug-flow reactor, reaching "~76 mol %". The page rebuilds the network from the three printed parameter
+      tables, marches the batch (the plug-flow reactor in residence time) with pymrm and solves the stirred tank with
+      newton. It finds the conversion and residence time that the 76 mol % needs, and the residence time beyond which the
+      stirred tank crosses the best a plug-flow reactor can give. It tests what the order differences between the desired and the humin steps contribute to that crossover. The paper calls ~76 mol % the highest obtainable yield in a CISTR and does not state the conversion behind it; in the rebuilt model the CISTR reaches exactly 76 mol % at X = 99.849 % <!-- claim: a_X76 --> and its yield keeps rising along the conversion grid, so on this model 76 mol % is not a maximum.
+    section: C
+    status: published
+    page: pages/C2.26-girisuta-cellulose-levulinic-acid/
+    tier: T1
+    priority: P1
+    structures: [S1]
+    phases: [liquid-solid]
+    predicts:
+      - glucose, HMF and levulinic acid yields against batch time (plug-flow residence time), with the glucose and HMF maxima located by a root of the derivative
+      - levulinic acid yield against cellulose conversion in a plug-flow reactor and a CISTR, and the conversion and residence time at which the CISTR reaches the printed 76 mol %
+      - the residence time at which a CISTR crosses the best plug-flow yield, and the order differences it rests on
+      - the HMF-only network of the 2006 paper in closed form (yield and time against conversion, finite extinction time) and the weak temperature dependence of the yield at full HMF conversion under the tested conditions
+    pymrm_api: [NumJac, newton, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+      year: 2007
+      container: "Industrial & Engineering Chemistry Research 46(6) 1696-1708"
+      doi: 10.1021/ie061186z
+      note: >
+        Read from the University of Groningen repository copy of the published version (cover sheet: version of
+        record; journal page numbers as printed). Carries the page: Scheme 3, eqs 9-38, Tables 2-4, Fig. 16.
+    reference_secondary:
+      authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+      year: 2006
+      container: "Green Chemistry 8(8) 701-709"
+      doi: 10.1039/b518176c
+      note: >
+        The catalogue reference; origin of the HMF step (its Table 2 is the 2007 Table 3, except E2H 111 against
+        111.3). Read from the University of Groningen repository copy of the published version.
+    origin_not_consulted:
+      - authors: ["Girisuta, B.", "Janssen, L. P. B. M.", "Heeres, H. J."]
+        container: "Chemical Engineering Research and Design 84 339 (2006) (ref. 26 of the 2007 paper)"
+        note: >
+          Not on disk, not read. Origin of the glucose constants; the page takes its glucose kinetic parameters from Table 2 of the 2007 paper as printed.
+    data: {tier: 2, method: table, status: complete}
+    related: [B3.9, C1.5, C2.11, C2.7, C2.8, C2.13]
   - id: D1.1
     slug: froment-fixed-bed-ladder
     title: "Five fixed-bed models on one reactor: what each rung of Froment's ladder buys"

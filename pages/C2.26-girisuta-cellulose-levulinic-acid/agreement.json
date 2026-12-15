@@ -1,0 +1,659 @@
+{
+  "page": "C2.26",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_k_dev": {
+      "kind": "bound",
+      "value": 1.2652101588628284e-12,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "12 rate constants against the check table (rtol 1e-11)"
+    },
+    "r1_table3_equal": {
+      "kind": "exact",
+      "value": 7,
+      "structural": true,
+      "note": "entries of 2007 Table 3 equal to 2006 Table 2 as printed strings: a comparison of printed text no row can move"
+    },
+    "r1_table3_total": {
+      "kind": "exact",
+      "value": 8,
+      "structural": true,
+      "note": "entries of 2006 Table 2"
+    },
+    "r1_g06_dev": {
+      "kind": "bound",
+      "value": 3.2985836284638026e-12,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "four t90, the extinction time and four yields at full conversion against the check table"
+    },
+    "r1_g06_dYinf": {
+      "kind": "bound",
+      "value": 0.005617809160339826,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "window of the 2006 statement 'independent of the temperature', fixed before the run: 0.01 in yield"
+    },
+    "r1_fig14_dev_solid_dotted": {
+      "kind": "value",
+      "value": 0.030018391231339536,
+      "rtol": 0.05,
+      "unit": "-",
+      "note": "digitised reading; evidence only"
+    },
+    "r1_fig14_dev_dashed_as_0p1": {
+      "kind": "value",
+      "value": 0.01271896250631166,
+      "rtol": 0.05,
+      "unit": "-",
+      "note": "digitised reading; evidence only"
+    },
+    "r1_fig14_dev_dashed_as_0p5": {
+      "kind": "value",
+      "value": 0.8847243644807877,
+      "rtol": 0.05,
+      "unit": "-",
+      "note": "digitised reading; evidence only"
+    },
+    "r2_max_dev": {
+      "kind": "bound",
+      "value": 3.554753824630552e-09,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "Richardson values of the 4 test-condition and 7 Fig. 4 maxima against the check table"
+    },
+    "r2_glc_max_Y": {
+      "kind": "value",
+      "value": 0.3408500520631285,
+      "rtol": 0.0001
+    },
+    "r2_glc_max_t": {
+      "kind": "value",
+      "value": 23.219044220311975,
+      "rtol": 0.0001
+    },
+    "r2_hmf_max_Y": {
+      "kind": "value",
+      "value": 0.005134566082537881,
+      "rtol": 0.0001
+    },
+    "r2_hmf_max_t": {
+      "kind": "value",
+      "value": 23.851865863564953,
+      "rtol": 0.0001
+    },
+    "r2_Y99_150C_1M": {
+      "kind": "value",
+      "value": 0.5431796865338097,
+      "rtol": 0.0001
+    },
+    "r2_t99_150C_1M": {
+      "kind": "value",
+      "value": 103.48437475422095,
+      "rtol": 0.0001
+    },
+    "r2_Y99_150C_0p1M": {
+      "kind": "value",
+      "value": 0.47601750382073693,
+      "rtol": 0.0001
+    },
+    "r2_t99_150C_0p1M": {
+      "kind": "value",
+      "value": 939.9085335633984,
+      "rtol": 0.0001
+    },
+    "r2_Y99_200C_1M": {
+      "kind": "value",
+      "value": 0.43230218347686994,
+      "rtol": 0.0001
+    },
+    "r2_t99_200C_1M": {
+      "kind": "value",
+      "value": 1.0043792017880768,
+      "rtol": 0.0001
+    },
+    "r2_Y99_200C_0p1M": {
+      "kind": "value",
+      "value": 0.3653260732989771,
+      "rtol": 0.0001
+    },
+    "r2_t99_200C_0p1M": {
+      "kind": "value",
+      "value": 9.090833638335164,
+      "rtol": 0.0001
+    },
+    "r2_heatup_time_ratio_min": {
+      "kind": "bound",
+      "value": 2.2549777436689236,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "heat-up moves the glucose maximum at least twice as late; window fixed before the run"
+    },
+    "r2_heatup_height_move_max": {
+      "kind": "bound",
+      "value": 0.015700006012679867,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "heat-up moves the glucose maximum height by at most 2 %; window fixed before the run"
+    },
+    "r2_model_above_printed_min": {
+      "kind": "bound",
+      "value": 0.3260566465907039,
+      "min": 0.305,
+      "basis": "chosen",
+      "note": "the printed 0.15 M, 30 mol % rounds to at most 0.305; 9 model maxima (3 variants x 3 C0)"
+    },
+    "r3_rank_equal_X": {
+      "kind": "exact",
+      "value": 44,
+      "margin": 0.0002865840489212438,
+      "min_margin": 0.0001,
+      "note": "CISTR above PFR at 22 conversions x 2 temperatures"
+    },
+    "r3_rank_temperature": {
+      "kind": "exact",
+      "value": 44,
+      "margin": 0.0001782786577393164,
+      "min_margin": 0.0001,
+      "note": "150 C above 200 C at 22 conversions x 2 reactors"
+    },
+    "c_decreases": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.00026499028174366783,
+      "min_margin": 1e-05,
+      "note": "decreases of Psi_CISTR along the 139-point grid at 150 and 200 C"
+    },
+    "c_psi_X999": {
+      "kind": "value",
+      "value": 0.7717556280428982,
+      "rtol": 1e-06
+    },
+    "r3_fig16_dev_points": {
+      "kind": "value",
+      "value": 1.163593121309269,
+      "rtol": 0.05,
+      "note": "digitised reading; evidence only"
+    },
+    "a_dev": {
+      "kind": "bound",
+      "value": 2.6528779173418116e-12,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "X and tau at Psi = 0.755, 0.76, 0.765 against the check table"
+    },
+    "a_X76": {
+      "kind": "value",
+      "value": 0.9984872303595829,
+      "rtol": 1e-06
+    },
+    "a_tau76": {
+      "kind": "value",
+      "value": 13779.000905508958,
+      "rtol": 1e-06
+    },
+    "a_X755": {
+      "kind": "value",
+      "value": 0.9982129328785843,
+      "rtol": 1e-06
+    },
+    "a_tau755": {
+      "kind": "value",
+      "value": 11695.212016968973,
+      "rtol": 1e-06
+    },
+    "a_X765": {
+      "kind": "value",
+      "value": 0.9987265287861131,
+      "rtol": 1e-06
+    },
+    "a_tau765": {
+      "kind": "value",
+      "value": 16322.408364882582,
+      "rtol": 1e-06
+    },
+    "a_pfr_Y_at_X76": {
+      "kind": "value",
+      "value": 0.5793066795438264,
+      "rtol": 1e-06
+    },
+    "a_pfr_tau_at_X76": {
+      "kind": "value",
+      "value": 143.57513536426595,
+      "rtol": 1e-06
+    },
+    "a_verdict": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.0066807517377179635,
+      "min_margin": 0.005,
+      "note": "X(0.76) > 0.99 and tau(0.76) > 1440 min at the printed values and the adverse-low corner"
+    },
+    "a_X76_low_corner": {
+      "kind": "value",
+      "value": 0.9966139442203408,
+      "rtol": 1e-06
+    },
+    "a_tau76_low_corner": {
+      "kind": "value",
+      "value": 6020.137381546915,
+      "rtol": 1e-06
+    },
+    "b_roots_150": {
+      "kind": "exact",
+      "value": 1
+    },
+    "b_roots_200": {
+      "kind": "exact",
+      "value": 1
+    },
+    "b_taux_150": {
+      "kind": "value",
+      "value": 519.6256746223704,
+      "rtol": 1e-06
+    },
+    "b_taux_200": {
+      "kind": "value",
+      "value": 4.198194171501201,
+      "rtol": 1e-06
+    },
+    "b_dev": {
+      "kind": "bound",
+      "value": 1.7352412617910318e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "tau_x against the check table (rtol 1e-6)"
+    },
+    "b_window": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.07169774281343355,
+      "min_margin": 0.05,
+      "note": "420 min < tau_x < 600 min at the printed values and both adverse corners"
+    },
+    "b_taux_low_corner": {
+      "kind": "value",
+      "value": 487.40607588581156,
+      "rtol": 1e-06
+    },
+    "b_taux_high_corner": {
+      "kind": "value",
+      "value": 556.9813543119399,
+      "rtol": 1e-06
+    },
+    "d_below_count": {
+      "kind": "exact",
+      "value": 22,
+      "margin": 0.0012638710391968955,
+      "min_margin": 0.0001,
+      "note": "equal-order variant: sigma_C sigma_G sigma_H minus Psi_CISTR at the 22 conversions"
+    },
+    "d_margin_X999": {
+      "kind": "value",
+      "value": 0.0012638710391968955,
+      "rtol": 0.0001
+    },
+    "r4_sup_150": {
+      "kind": "value",
+      "value": 0.5984511372216924,
+      "rtol": 1e-06
+    },
+    "r4_sup_200": {
+      "kind": "value",
+      "value": 0.47657053198376476,
+      "rtol": 1e-06
+    },
+    "r4_sup_dev": {
+      "kind": "bound",
+      "value": 3.0787367100160168e-09,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "Richardson supremum of the march against the check table"
+    },
+    "r4_taux_C0_lo": {
+      "kind": "value",
+      "value": 514.9974181874786,
+      "rtol": 1e-06
+    },
+    "r4_taux_C0_hi": {
+      "kind": "value",
+      "value": 537.6002994777283,
+      "rtol": 1e-06
+    },
+    "r4_taux_H2": {
+      "kind": "value",
+      "value": 257.0285559214623,
+      "rtol": 1e-06
+    },
+    "r4_tau76_H2": {
+      "kind": "value",
+      "value": 6077.026729897757,
+      "rtol": 1e-06
+    },
+    "r4_taux_E2H111": {
+      "kind": "value",
+      "value": 519.6927234914825,
+      "rtol": 1e-06
+    },
+    "v1_t90_dev": {
+      "kind": "bound",
+      "value": 1.6189170004565767e-09,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "HMF-only march (Richardson) against the closed form"
+    },
+    "v1_Y90_dev": {
+      "kind": "bound",
+      "value": 7.89233123299482e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "HMF-only march (Richardson) against the closed form"
+    },
+    "v2_dev": {
+      "kind": "bound",
+      "value": 1.7763568394002505e-15,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "equal-order PFR supremum by the march against the product of selectivities"
+    },
+    "v3_cel_order_min": {
+      "kind": "bound",
+      "value": 2.0018579919402955,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "BDF2 is second order; window fixed before the run, applied to every order of the quantity"
+    },
+    "v3_cel_order_max": {
+      "kind": "bound",
+      "value": 2.0149235388861255,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "BDF2 is second order; window fixed before the run, applied to every order of the quantity"
+    },
+    "v3_la_order_min": {
+      "kind": "bound",
+      "value": 1.8828064812889163,
+      "min": 1.85,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "BDF2 is second order; window fixed before the run, applied to every order of the quantity"
+    },
+    "v3_la_order_max": {
+      "kind": "bound",
+      "value": 1.995594352678587,
+      "min": 1.85,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "BDF2 is second order; window fixed before the run, applied to every order of the quantity"
+    },
+    "v3_rich_dev": {
+      "kind": "bound",
+      "value": 7.13707870581004e-10,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "Richardson C_LA at tau = 100 min against the check table"
+    },
+    "v3_companion": {
+      "kind": "bound",
+      "value": 5.662137425588298e-15,
+      "max": 1e-13,
+      "basis": "tolerance",
+      "note": "round-off companion max|sum y - C0|/C0 over the ladder"
+    },
+    "v3_companion_margin": {
+      "kind": "bound",
+      "value": 8803584.215686275,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "finest C_LA difference over the companion: the orders are not fitted to round-off"
+    },
+    "v3_jac_dev": {
+      "kind": "bound",
+      "value": 1.6584481093151176e-05,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "NumJac forward differences against the exact Jacobian, relative to its largest entry"
+    },
+    "v4_dev": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-15,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "newton in ln C against brentq, Psi and tau on the 22 conversions"
+    },
+    "v5_dev": {
+      "kind": "bound",
+      "value": 2.426573275648991e-09,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "march (Richardson) against the conversion-domain integration, tau and C_LA at three conversions"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "r1_k_dev": [
+      "eq. 16 as printed (E2C in k2G)"
+    ],
+    "b_taux_150": [
+      "eq. 16 as printed (E2C in k2G)"
+    ],
+    "b_taux_200": [
+      "eq. 16 as printed (E2C in k2G)"
+    ],
+    "b_dev": [
+      "eq. 16 as printed (E2C in k2G)"
+    ],
+    "v3_rich_dev": [
+      "eq. 16 as printed (E2C in k2G)"
+    ],
+    "r2_t99_150C_1M": [
+      "C_H+ = 2 C_H2SO4"
+    ],
+    "r2_t99_150C_0p1M": [
+      "C_H+ = 2 C_H2SO4"
+    ],
+    "r2_t99_200C_1M": [
+      "C_H+ = 2 C_H2SO4"
+    ],
+    "r2_t99_200C_0p1M": [
+      "C_H+ = 2 C_H2SO4"
+    ],
+    "r1_g06_dev": [
+      "C_H+ = 2 C_H2SO4"
+    ],
+    "r1_fig14_dev_solid_dotted": [
+      "C_H+ = 2 C_H2SO4"
+    ],
+    "r1_fig14_dev_dashed_as_0p1": [
+      "C_H+ = 2 C_H2SO4"
+    ],
+    "r1_fig14_dev_dashed_as_0p5": [
+      "C_H+ = 2 C_H2SO4"
+    ],
+    "b_window": [
+      "C_H+ = 2 C_H2SO4"
+    ],
+    "r1_g06_dYinf": [
+      "E2H = 120 kJ/mol"
+    ],
+    "r2_max_dev": [
+      "k2RG = 0.0131 (one printed unit high)"
+    ],
+    "r2_glc_max_Y": [
+      "k2RG = 0.0131 (one printed unit high)"
+    ],
+    "r2_glc_max_t": [
+      "k2RG = 0.0131 (one printed unit high)"
+    ],
+    "r2_hmf_max_Y": [
+      "k2RG = 0.0131 (one printed unit high)"
+    ],
+    "r2_hmf_max_t": [
+      "k2RG = 0.0131 (one printed unit high)"
+    ],
+    "r2_Y99_150C_1M": [
+      "k2RG = 0.0131 (one printed unit high)"
+    ],
+    "r2_Y99_150C_0p1M": [
+      "k2RG = 0.0131 (one printed unit high)"
+    ],
+    "r2_Y99_200C_1M": [
+      "k2RG = 0.0131 (one printed unit high)"
+    ],
+    "r2_Y99_200C_0p1M": [
+      "k2RG = 0.0131 (one printed unit high)"
+    ],
+    "r2_heatup_time_ratio_min": [
+      "no heat-up (T_i = T_oven)"
+    ],
+    "r2_heatup_height_move_max": [
+      "slow heat-up (h = 0.15 per min)"
+    ],
+    "r2_model_above_printed_min": [
+      "k2RG = 0.020"
+    ],
+    "a_X76": [
+      "k2RG = 0.0013"
+    ],
+    "a_tau76": [
+      "k2RG = 0.0013"
+    ],
+    "a_X755": [
+      "k2RG = 0.0013"
+    ],
+    "a_tau755": [
+      "k2RG = 0.0013"
+    ],
+    "a_X765": [
+      "k2RG = 0.0013"
+    ],
+    "a_tau765": [
+      "k2RG = 0.0013"
+    ],
+    "a_dev": [
+      "k2RG = 0.0013"
+    ],
+    "a_verdict": [
+      "k2RG = 0.0013"
+    ],
+    "a_pfr_Y_at_X76": [
+      "k2RG = 0.0013"
+    ],
+    "a_pfr_tau_at_X76": [
+      "k2RG = 0.0013"
+    ],
+    "a_X76_low_corner": [
+      "k2RG = 0.0013"
+    ],
+    "a_tau76_low_corner": [
+      "k2RG = 0.0013"
+    ],
+    "b_taux_low_corner": [
+      "k2RG = 0.0013"
+    ],
+    "b_taux_high_corner": [
+      "k2RG = 0.0013"
+    ],
+    "r4_sup_150": [
+      "k2RG = 0.0013"
+    ],
+    "r4_sup_200": [
+      "k2RG = 0.0013"
+    ],
+    "r4_sup_dev": [
+      "k2RG = 0.0013"
+    ],
+    "r4_taux_C0_lo": [
+      "k2RG = 0.0013"
+    ],
+    "r4_taux_C0_hi": [
+      "k2RG = 0.0013"
+    ],
+    "r4_taux_H2": [
+      "k2RG = 0.0013"
+    ],
+    "r4_tau76_H2": [
+      "k2RG = 0.0013"
+    ],
+    "r4_taux_E2H111": [
+      "k2RG = 0.0013"
+    ],
+    "r3_rank_equal_X": [
+      "orders of the glucose and HMF steps swapped"
+    ],
+    "c_decreases": [
+      "orders of the glucose and HMF steps swapped"
+    ],
+    "r3_fig16_dev_points": [
+      "orders of the glucose and HMF steps swapped"
+    ],
+    "c_psi_X999": [
+      "orders of the glucose and HMF steps swapped"
+    ],
+    "r3_rank_temperature": [
+      "E1 and E2 swapped for cellulose and glucose"
+    ],
+    "b_roots_150": [
+      "equal orders in all three steps"
+    ],
+    "b_roots_200": [
+      "equal orders in all three steps"
+    ],
+    "d_below_count": [
+      "equal orders in the cellulose step only"
+    ],
+    "d_margin_X999": [
+      "equal orders in the cellulose step only"
+    ],
+    "v1_t90_dev": [
+      "march only: a_H = 0.89"
+    ],
+    "v1_Y90_dev": [
+      "march only: a_H = 0.89"
+    ],
+    "v2_dev": [
+      "march only: b_H = a_H + 0.01"
+    ],
+    "v4_dev": [
+      "newton only: a_G = 1.10"
+    ],
+    "v5_dev": [
+      "conversion-domain route only: k1RC = 0.411"
+    ],
+    "v3_cel_order_min": [
+      "backward-Euler steps instead of BDF2"
+    ],
+    "v3_cel_order_max": [
+      "backward-Euler steps instead of BDF2"
+    ],
+    "v3_la_order_min": [
+      "backward-Euler steps instead of BDF2"
+    ],
+    "v3_la_order_max": [
+      "backward-Euler steps instead of BDF2"
+    ],
+    "v3_companion": [
+      "decomposition lump left out of the invariant"
+    ],
+    "v3_companion_margin": [
+      "decomposition lump left out of the invariant"
+    ],
+    "v3_jac_dev": [
+      "exact Jacobian only: a_H = 0.89"
+    ]
+  },
+  "rows": {
+    "defined": 19,
+    "recorded": 19
+  }
+}

@@ -4,25 +4,64 @@ title: Acid-catalysed cellulose to HMF and levulinic acid
 catalog_reference: Girisuta et al., Green Chemistry 8 (2006)
 priority: P1
 tier: T1
-structures: S1+S2
+structures:
+- S1
 status: unclaimed
+source_decision: 'DECIDED BY THE PLANNER 2026-12-15 FROM THE PAGE IMAGES (300 DPI). THE PAGE IS CARRIED
+  BY GIRISUTA, JANSSEN AND HEERES, IND. ENG. CHEM. RES. 46(6) (2007) 1696-1708 [G07; JOURNAL PAGE = PDF
+  PAGE + 1694]: SCHEME 3, EQS 9-24 AND TABLES 2-4 (PP. 1701-1702), EQS 28-38 AND THE "~76 MOL %" CISTR
+  STATEMENT (PP. 1705-1706). THE CATALOGUE REFERENCE, GREEN CHEM. 8(8) (2006) 701-709 [G06; JOURNAL PAGE
+  = PDF PAGE + 699], COVERS HMF -> LA + FA AND HUMINS ONLY. IT IS THE ORIGIN OF THE HMF STEP: ITS TABLE
+  2 EQUALS G07 TABLE 3 EXCEPT E2H (111 AGAINST 111.3). THE PAGE USES IT FOR THAT STEP, ITS CLOSED FORM
+  AND FIG. 14. THE GLUCOSE STEP IS G07 TABLE 2, WHICH G07 CITES TO GIRISUTA ET AL., CHEM. ENG. RES. DES.
+  84 (2006) 339: NOT ON DISK, NOT CONSULTED, AND NOTHING WAITS FOR IT. ALL THREE FILES ARE UNIVERSITY
+  OF GRONINGEN REPOSITORY COPIES OF THE VERSION OF RECORD (COVER SHEET), WITH JOURNAL FOLIOS. FACHRI ET
+  AL. 2015 (D-FRUCTOSE, NOT CELLULOSE) IS NOT USED; IT SERVES ONLY AS A THIRD READING OF E2H = 111. STRUCTURE
+  S1.'
 reference:
   authors:
-  - Girisuta, B.
-  - Janssen, L. P. B. M.
-  - Heeres, H. J.
+  - Girisuta
+  - B.
+  - Janssen
+  - L. P. B. M.
+  - Heeres
+  - H. J.
+  year: 2007
+  title: Kinetic study on the acid-catalyzed hydrolysis of cellulose to levulinic acid
+  container: Industrial & Engineering Chemistry Research 46(6) 1696-1708
+  doi: 10.1021/ie061186z
+reference_secondary:
+  authors:
+  - Girisuta
+  - B.
+  - Janssen
+  - L. P. B. M.
+  - Heeres
+  - H. J.
   year: 2006
-  title: A kinetic study on the decomposition of 5-hydroxymethylfurfural into levulinic
-    acid
-  container: Green Chemistry 8 701-709
+  title: A kinetic study on the decomposition of 5-hydroxymethylfurfural into levulinic acid
+  container: Green Chemistry 8(8) 701-709
   doi: 10.1039/b518176c
 paper:
-  on_disk: [Girisuta2006-kinetic-decomposition-5-hydroxymethylfurfural-levulinic-GreenChem8-701-repository-copy.pdf, Girisuta2007-kinetic-acid-catalyzed-hydrolysis-cellulose-IECR46-1696-repository-copy.pdf, Fachri2015-experimental-kinetic-modeling-sulfuric-acid-ACSSusChemEng3-3024-repository-copy.pdf]
+  on_disk:
+  - Girisuta2006-kinetic-decomposition-5-hydroxymethylfurfural-levulinic-GreenChem8-701-repository-copy.pdf
+  - Girisuta2007-kinetic-acid-catalyzed-hydrolysis-cellulose-IECR46-1696-repository-copy.pdf
+  - Fachri2015-experimental-kinetic-modeling-sulfuric-acid-ACSSusChemEng3-3024-repository-copy.pdf
   open_access: true
   checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 3 of 3 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+  identified_by: 'Title pages, folios and cover sheets read on the 300 dpi images 2026-12-15. The three
+    files are repository copies of the PUBLISHED versions ("Publisher''s PDF, also known as Version of
+    record") with one cover page each, so journal page, equation and table numbers are as printed. The
+    old note ("check equations and data against the journal version") is resolved; only an erratum would
+    be missing. Fachri 2015 verified: Fachri, Abdilla, van de Bovenkamp, Rasrendra, Heeres, "Experimental
+    and Kinetic Modeling Studies on the Sulfuric Acid Catalyzed Conversion of D-Fructose to 5-Hydroxymethylfurfural
+    and Levulinic Acid in Water", ACS Sustainable Chem. Eng. 3(12) 3024-3034, doi 10.1021/acssuschemeng.5b00023.'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'G06 alone (HMF -> LA) cannot carry the catalogue line: it has no glucose or cellulose and no intermediate.
+  G07 prints the whole chain with its constants, so nothing waits for a paper. Misprints: G07 eq 16 prints
+  E2C in k2G (read E2G); G07 Table 3 E2H 111.3 against G06 111; G07 p. 1705 cites eqs 29-32 for the PFR
+  "with t replaced by tau" (they contain no t); G06 Fig. 14 dashed curve labelled 0.5 M sits on the model''s
+  0.1 M (figure reading). Not stated in either paper: C_H+ against C_H2SO4 (page: C_H+ = C_H2SO4, CHOSEN,
+  supported by G06 Fig. 14); numbers for G07 eq 8 (C_CEL,0); the conversion behind "~76 mol %"; T_i. Title
+  kept close to the catalogue (the page computes the whole chain).'
+updated: '2026-12-15'
