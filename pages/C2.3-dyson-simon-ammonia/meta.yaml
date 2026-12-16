@@ -55,7 +55,7 @@ adds: >
   and add nothing a calculator lacks. What the page adds to the paper is the comparison of Eq 39 with the solve on a fixed map.
 
 agreement: >
-  Eq 39 agrees with the pellet-model band at nearly all sampled middle-conversion points, and most failures occur at low
+  Eq 39 agrees with the pellet-model band at nearly all sampled points with eta/eta_eq from 0.2 to 0.4, and most failures occur at low
   temperatures near equilibrium or at high temperatures and low conversion. It agrees within the AGREE tolerance of the band of four readings at 110 <!-- claim: r3_agree_P150 -->,
   105 <!-- claim: r3_agree_P225 --> and 127 <!-- claim: r3_agree_P300 --> of 176 points at 150, 225 and 300 atm
   and fails at 23 <!-- claim: r3_fail_P150 -->, 31 <!-- claim: r3_fail_P225 --> and 15 <!-- claim: r3_fail_P300 -->.

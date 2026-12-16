@@ -4061,7 +4061,7 @@ models:
       pellet and a polynomial for its effectiveness factor (Eq 39, Table I), without
       numerical temperature and conversion limits. A pymrm solve of the printed pellet
       model under four readings of two unstated inputs finds agreement at nearly all
-      sampled middle-conversion points, with failures concentrated in two regions of
+      sampled points with eta/eta_eq from 0.2 to 0.4, with failures concentrated in two regions of
       the map.
     section: C
     status: published
