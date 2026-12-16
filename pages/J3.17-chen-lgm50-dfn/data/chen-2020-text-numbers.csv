@@ -1,0 +1,39 @@
+key,value,unit,page,where
+Up_coef,-0.8090;4.4875;0.0428;18.5138;0.5542;17.7326;15.7890;0.3117;17.5842;15.9308;0.3120,V and -,12,"eq. 8: a x + b - c1 tanh(d1 (x - e1)) - c2 tanh(d2 (x - e2)) + c3 tanh(d3 (x - e3))"
+Un_coef,1.9793;39.3631;0.2482;0.0909;29.8538;0.1234;0.04478;14.9159;0.2769;0.0205;30.4444;0.6103,V and -,12,"eq. 9: a exp(-b x) + c0 - c1 tanh(d1 (x - e1)) - c2 tanh(d2 (x - e2)) - c3 tanh(d3 (x - e3))"
+De_coef,8.794e-11;-3.972e-10;4.862e-10,m2 s-1,17,"eq. 23: coefficients of c^2, c, 1 with c in mol dm-3"
+sigma_e_coef,0.1297;-2.51;3.329,S m-1,17,"eq. 24: coefficients of c^3, c^1.5, c with c in mol dm-3"
+tplus_coef,-0.1287;0.4106;-0.4717;0.4492,-,17,"eq. 25: coefficients of c^3, c^2, c, 1 with c in mol dm-3"
+area,0.1027,m2,17,electrode plate area A
+i1C_printed,48.69,A m-2,17,applied current density at 1C (5 A)
+I1C,5,A,17,1C current
+rated_Ah,5,Ah,8,rated capacity between 2.5 and 4.2 V
+V_low,2.5,V,4,lower voltage limit of the validation discharges
+V_high,4.2,V,4,upper voltage limit
+rest_h,2,h,4,rest after each discharge
+T,298.15,K,5,temperature of the isothermal model
+plating_area_p_cm2,1027,cm2,5,"Table II, electrode plating area (positive)"
+tau_p,4.8,-,5,"Table II, tortuosity (positive; both entries 4.8)"
+tau_n1,14.25,-,5,"Table II, tortuosity (negative, first entry)"
+tau_n2,13.93,-,5,"Table II, tortuosity (negative, second entry)"
+tau_s,3.27,-,5,"Table II, tortuosity (separator; both entries 3.27)"
+loading_p_mg_cm2,24.69,mg cm-2,5,"Table II, electrode loading (positive)"
+Mcoat_mg_cm2,24.99,mg cm-2,12,eq. 5 coating mass per area
+ma_g_mol,96.03,g mol-1,12,eq. 5 molecular mass of the lithiated active material
+rho_g_cm3,4.95,g cm-3,12,eq. 6 crystal density of NMC 811
+cmax_p_eq5_printed,51765,mol m-3,12,eq. 5 result
+cmax_p_eq6_printed,51545,mol m-3,12,eq. 6 result
+Q_n_mAh_cm2,5.07,mAh cm-2,12,eq. 7 negative capacity per area
+cmax_n_eq7_printed,29603,mol m-3,12,eq. 7 result
+deli_mAh_cm2,4.7,mAh cm-2,11,capacity on delithiation of the positive half cell
+deli_mol_cm2_printed,1.75e-4,mol cm-2,11,moles of electrons transferred
+z_printed,0.318,-,11,stoichiometry Li0.318BO2
+Li_ICP,0.833,-,10,lithium per formula unit from ICP-OES (Li0.833MO2)
+M_ICP_g_mol,94.87,g mol-1,10,molecular weight of Li0.833MO2
+khat_p_printed,1.12e-9,m s-1,16,eq. 22 (positive)
+khat_n_printed,2.12e-10,m s-1,16,eq. 22 (negative)
+Ea_p_kJ_mol,17.8,kJ mol-1,16,activation energy (positive)
+Ea_n_kJ_mol,35.0,kJ mol-1,16,activation energy (negative)
+grid_particle,10,-,5,points in each particle (paper's simulations)
+grid_electrode,20,-,5,points in each electrode
+grid_separator,20,-,5,points in the separator

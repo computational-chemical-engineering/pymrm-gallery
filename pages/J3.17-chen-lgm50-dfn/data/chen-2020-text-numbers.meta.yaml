@@ -1,0 +1,29 @@
+dataset_id: chen-2020-text-numbers
+title: "Chen et al. (2020): printed coefficients and numbers from the text (eqs. 5-9, 23-25, Table II and the parameterisation text)"
+status: complete
+
+source:
+  authors: ["Chen, C.-H.", "Brosa Planella, F.", "O'Regan, K.", "Gastol, D.", "Widanage, W. D.", "Kendrick, E."]
+  year: 2020
+  title: "Development of Experimental Techniques for Parameterization of Multi-scale Lithium-ion Battery Models"
+  container: "Journal of The Electrochemical Society 167, 080534"
+  doi: "10.1149/1945-7111/ab9050"
+  access: "Eqs. 5-9 (pp. 11-12), eqs. 23-25 and the plate area (p. 17), Table II (p. 5), the test protocol (p. 4), rated capacity (p. 8), the ICP composition (p. 10). Read from the open-access journal version (no page folios; page numbers count from the first article page; PDF page = page + 1). No PDF and no page image is stored in the repository."
+  licence: "CC BY-NC-ND 4.0 (printed values extracted as facts; no figure or page image reproduced)"
+
+acquisition:
+  method: table
+  tool: "typed from the 300 dpi page images (pdftoppm), every entry checked on the image; the text layer was used for search only"
+  operator: "Claude Opus 5.5 (assisted), build agent, 2026-12-16"
+  date: 2026-12-16
+  estimated_error: "none beyond the printed precision: entries are kept as printed strings and the page reads them with dtype=str"
+
+conditions: >
+  One printed value or coefficient list per row (semicolon-separated, in the order of the printed formula as described in 'where'); 'page' is the article page. Coefficients are kept as printed strings, so their half units follow from the digits.
+
+columns:
+  - {name: key, unit: "-", description: "short name used by the page"}
+  - {name: value, unit: "as unit", description: "printed value(s)"}
+  - {name: unit, unit: "-", description: "unit"}
+  - {name: page, unit: "-", description: "article page"}
+  - {name: where, unit: "-", description: "where it is printed"}

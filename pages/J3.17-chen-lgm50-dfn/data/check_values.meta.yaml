@@ -1,0 +1,32 @@
+dataset_id: check-values
+title: "Independent check values for the Chen et al. (2020) LG M50 page's functions (tuned set at 1C, the named points and the printed arithmetic)"
+status: complete
+
+source:
+  authors: ["Chen, C.-H.", "Brosa Planella, F.", "O'Regan, K.", "Gastol, D.", "Widanage, W. D.", "Kendrick, E."]
+  year: 2020
+  title: "Development of Experimental Techniques for Parameterization of Multi-scale Lithium-ion Battery Models"
+  container: "Journal of The Electrochemical Society 167, 080534"
+  doi: "10.1149/1945-7111/ab9050"
+  access: >
+    The model is the paper's Table I (read with the factor 2 of eq. 15, F eta / 2RT and the solid potentials in the terminal voltage), eqs. 8-9 and 23-24,
+    Table VII with the Table IX tuned values, read from the open-access journal version (no page folios; page numbers count from the first article page).
+    The values are not read from the paper but computed from its equations and printed numbers by a second route; no row compares a model output with a measurement.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-11 to 2e-2) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script j317_check_values.py (numpy and scipy only: sparse splu Newton with a column-grouped finite-difference Jacobian, brentq, polyfit; no pymrm, no page code), 2026-12-16; the three capacity-corner rows corrected by the coordinator 2026-12-16 to the printed half units of the electrode length and width"
+  date: 2026-12-16
+  estimated_error: "none beyond floating point for the A rows (finite-difference slopes and bands 1e-6); the B rows are Richardson values on f = 2, 4, 8 (f = 1, 2, 4 for the event times of C/2, 1.5C and depletion runs) with rtol three times the spread of two estimates, never below 1e-6; sensitivities and low-rate gaps on the paper grid (f = 2)"
+
+conditions: >
+  Test condition (CHOSEN): Table VII with the Table IX tuned values (c_max 33133 and 63104 mol m-3, x_p at 100 % SOC 0.27, b = 1.5, D_s,p = 4e-15, D_s,n = 3.3e-14 m2 s-1 at 1C,
+  1.3e-14 at C/2, 6.3e-14 at 1.5C), T = 298.15 K, c_e0 = 1000 mol m-3, t+ = 0.2594, J = 2 a j0 sinh(F eta / 2RT), OCPs eqs. 8-9, electrolyte eqs. 23-24, discharge from 100 % SOC
+  at 1C = 5 A / 0.1027 m2 to 2.5 V; F and R CODATA 2018. Depletion rows: the first time the smallest cell value of c_e reaches 10 mol m-3. Row names carry units.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

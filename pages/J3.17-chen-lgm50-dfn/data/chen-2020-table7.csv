@@ -1,0 +1,18 @@
+key,parameter,unit,positive,separator,negative
+L,Electrode thickness (L_k),m,75.6e-6,12e-6,85.2e-6
+collector,Current collector thickness,m,16e-6,,12e-6
+length,Electrode length,m,1.58,,
+width,Electrode width,m,6.5e-2,,
+R,Mean particle radius (R_k),m,5.22e-6,,5.86e-6
+eps,Electrolyte volume fraction (eps_k),%,33.5,47,25
+act,Active material volume fraction (eps_act_k),%,66.5,,75
+b,Bruggeman exponent (b),-,2.43,2.57,2.91
+Ds,Solid phase lithium diffusivity (D_s_k),m2 s-1,1.48e-15,,1.74e-15
+sigma_s,Solid phase electronic conductivity (sigma_s_k),S m-1,0.18,,215
+cmax,Maximum concentration (c_s_k^max),mol m-3,51765,,29583
+x0,Stoichiometry at 0% SOC,-,0.9084,,0.0279
+x100,Stoichiometry at 100% SOC,-,0.2661,,0.9014
+tplus,Transference number (t+),-,,0.2594,
+ce0,Initial electrolyte concentration (c_e0),mol m-3,,1000,
+Ea,Activation energy,J mol-1,17.8e3,,35.0e3
+m,Reaction rate (m_k),A m-2 (m3 mol-1)^1.5,3.42e-6,,6.48e-7
