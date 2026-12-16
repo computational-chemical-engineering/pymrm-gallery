@@ -551,7 +551,7 @@ fig.tight_layout(); plt.show()
 
 say("**R3.** At the test time the first moment misses the exact one by <<e2:.3e>> with the leading term (Eq 3.12) and by <<e3:.3e>> with the next term (the gaps to the check values are <<g2:.1e>> and <<g3:.1e>>, bound 1e-7). "
     "The leading closure's $\\mu_{-1}$ has a relative error of <<em:.3f>> there. $\\lambda$ of A.9 on the leading-level closed moments is <<lam:.3f>> at the test time and at least <<lmin:.4f>> on the grid, so the guard of Eq 3.12 ($\\mu_2 < 2\\mu_1^2/\\mu_0$, so that $\\lambda > 1$) holds at those outputs. The guard also checks the states at which the right-hand side is evaluated. "
-    "On the grid the misses grow with $\\tau$ and stay below their respective limits $1 - \\sqrt{15}/4$ = <<l2:.5f>> and <<l3:.5f>> at <<c2:d>> and <<c3:d>> of <<n:d>> points; "
+    "On the grid the misses stay below their respective limits $1 - \\sqrt{15}/4$ = <<l2:.5f>> and <<l3:.5f>> at <<c2:d>> and <<c3:d>> of <<n:d>> points; "
     "the next term beats the leading term at <<cb:d>> of <<n:d>> points. Static against dynamic, in the limit: Eq 3.12 on the exact moments gives <<st:.4f>> times the exact $\\mu_{-1}$, while in the closed system the first moment, "
     "which feeds on the closure, reaches <<dy:.4f>> of its exact value. "
     "**M2.** Eq A.13 as printed returns $\\mu_0$ with a relative error of <<m2:.4f>> on a Gamma + $k_3 L_3$ density (the corrected form: <<m2c:.1e>>); on the exact moments at the test time the corrected level-3 closure misses $\\mu_{-1}$ by <<s1:.4f>> and $\\mu_4$ by <<s4:.4f>>.",
@@ -761,7 +761,7 @@ say("**For the empty-start batch case with the paper's diffusion-controlled grow
     "and on the grid both misses stay below them (at <<g2:d>> and <<g3:d>> of <<n:d>> grid times). "
     "The stability of the earlier moments estimates the leading-term miss within a factor of 2 at <<sb:d>> of <<n:d>> grid times, "
     "while the formal consistency check (Eq 3.14) overstates it at least <<cm:.1f>>-fold at <<cc:d>> of <<n:d>> grid times. "
-    "Beyond $\\tau$ = <<tc:.1f>> the formal check rates the better closure as the worse at <<wb:d>> of <<bp:d>> grid times.** "
+    "Beyond $\\tau$ = <<tc:.1f>> the check one level up is the larger although its closure is the better, at <<wb:d>> of <<bp:d>> grid times.** "
     "Within a factor of 2 means $0.5 \\le \\text{stab}/|e_1(2)| \\le 2$, which holds at <<sb:d>> of <<n:d>> grid points (the smallest ratio is <<smin:.3f>>, so the band's margin is <<smg:.3f>>) and in the limit (<<slim:.4f>>); "
     "overstates means $\\text{chk}_2/|e_1(2)| > 2$, which holds at <<cc:d>> of <<n:d>> points (smallest <<cmin:.3f>>, limit <<clim:.4f>>). The next term beats the leading term at <<cb:d>> of <<n:d>> points. "
     "In V5 the largest second-route gap across the guide quantities is <<v5:.1e>>; dividing it by the smallest reference $|e_1(2)|$ gives <<ru:.0e>>, compared with the band margin of <<smg:.3f>>. "
@@ -800,7 +800,7 @@ say("**For the empty-start batch case with the paper's diffusion-controlled grow
 SAYS = {
     "r3_e1_l2_limit_abs": ["3.18%"], "r3_e1_l3_limit_abs": ["1.46%"],
     "r3_e1_l2_grid_below_limit": ["17"], "r3_e1_l3_grid_below_limit": ["17"], "r3_count_l3_better": ["17"], "r3_grid_points": ["17"],
-    "r4_stab_in_band": ["17"], "r4_chk2_over_count": ["17"], "r4_chk2_ratio_min": ["at least 5.2"], "r4_tau_cross": ["277.5"],
+    "r4_stab_in_band": ["17"], "r4_stab_ratio_min": ["0.556"], "r4_chk2_over_count": ["17"], "r4_chk2_ratio_min": ["at least 5.2"], "r4_tau_cross": ["277.5"],
     "r4_worse_beyond": ["12"], "r4_beyond_points": ["12"],
     "v2_orders_outside_window": ["0"], "v2_orders_total": ["24"], "v3_orders_outside_window": ["2"], "v3_orders_total": ["18"],
     "m2_mu0_printed_rel_gap": ["-0.2117"], "v4_tail_fraction_max": ["at most 1e-12"],
