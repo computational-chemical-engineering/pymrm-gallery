@@ -376,7 +376,7 @@ md(f"Robustness at 150 °C. Half-unit rounding of the 24 printed constants, move
 lap("R4 and robustness")
 
 # %% [markdown]
-# **Verdicts**, each with its margin printed; a miss is recorded and never re-windowed. Rules fixed before the run:
+# **Verdicts**, each with its margin printed; a miss is recorded and never re-windowed. Rules fixed in the plan, after a planning computation (the windows 420 to 600 min and [1.85, 2.05] included):
 # (a) X(0.76) > 0.99 and τ(0.76) > 1440 min at the printed values and at the adverse-low half-unit corner;
 # (b) one crossover found in each nominal root search at 150 and 200 °C, and 420 min < τ_x(150 °C) < 600 min at the printed values and at both adverse corners;
 # (c) Ψ_CISTR strictly increasing along the 139-point grid (zero decreases), at both temperatures;
@@ -528,6 +528,7 @@ claims.value("a_X765", cr150[0.765][0], rtol=1e-6); claims.value("a_tau765", cr1
 claims.value("a_pfr_Y_at_X76", pfr_at76["Y"]["value"], rtol=1e-6); claims.value("a_pfr_tau_at_X76", pfr_at76["tau"]["value"], rtol=1e-6)
 claims.exact("a_verdict", va, margin=va_margin, min_margin=0.005, note="X(0.76) > 0.99 and tau(0.76) > 1440 min at the printed values and the adverse-low corner")
 claims.value("a_X76_low_corner", adv_c["X76_low"], rtol=1e-6); claims.value("a_tau76_low_corner", adv_c["tau76_low"], rtol=1e-6)
+claims.value("a_X76_high_corner", adv_c["X76_high"], rtol=1e-6); claims.value("a_tau76_high_corner", adv_c["tau76_high"], rtol=1e-6)
 claims.exact("b_roots_150", cr150["n_cross"]); claims.exact("b_roots_200", cr200["n_cross"])
 claims.value("b_taux_150", cr150["cross"][1], rtol=1e-6); claims.value("b_taux_200", cr200["cross"][1], rtol=1e-6)
 claims.bound("b_dev", maxrel([(cr150["cross"][1], chk["cross_tau_min_150C"]), (cr200["cross"][1], chk["cross_tau_min_200C"])]), max=1e-6, basis="tolerance", note="tau_x against the check table (rtol 1e-6)")
@@ -626,7 +627,7 @@ va7 = verdict_a(ms7["X76"], ms7["tau76"], adv7["X76_low"], adv7["tau76_low"])
 row(7, {"a_X76": ms7["X76"], "a_tau76": ms7["tau76"], "a_X755": ms7["X755"], "a_tau755": ms7["tau755"], "a_X765": ms7["X765"], "a_tau765": ms7["tau765"],
         "a_dev": maxrel([(ms7["X755"], chk["cistr_X_at_psi75p5"]), (ms7["tau755"], chk["cistr_tau_min_at_psi75p5"]), (ms7["X76"], chk["cistr_X_at_psi76"]),
                          (ms7["tau76"], chk["cistr_tau_min_at_psi76"]), (ms7["X765"], chk["cistr_X_at_psi76p5"]), (ms7["tau765"], chk["cistr_tau_min_at_psi76p5"])]),
-        "a_verdict": va7[0], "a_pfr_Y_at_X76": y76_7[1], "a_pfr_tau_at_X76": y76_7[0], "a_X76_low_corner": adv7["X76_low"], "a_tau76_low_corner": adv7["tau76_low"],
+        "a_verdict": va7[0], "a_pfr_Y_at_X76": y76_7[1], "a_pfr_tau_at_X76": y76_7[0], "a_X76_low_corner": adv7["X76_low"], "a_tau76_low_corner": adv7["tau76_low"], "a_X76_high_corner": adv7["X76_high"], "a_tau76_high_corner": adv7["tau76_high"],
         "b_taux_low_corner": adv7["taux_low"], "b_taux_high_corner": adv7["taux_high"], "r4_sup_150": ms7["sup"],
         "r4_sup_200": ms7_all[200.0]["sup"],
         "r4_sup_dev": maxrel([(ms7["sup"], chk["pfr_YLA_sup_150C"]), (ms7_all[200.0]["sup"], chk["pfr_YLA_sup_200C"])]),

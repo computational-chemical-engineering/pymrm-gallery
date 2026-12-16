@@ -260,7 +260,7 @@ def adverse(P: dict, C0: float, TC: float, CH: float, tend: float = 2e4, dX: flo
                 vals.append(quantities(Q))
             sens[(s, key)] = (vals[0] - vals[1]) / 2.0
     corners = {}
-    for j, lab in ((0, "X76_low"), (1, "tau76_low"), (2, "taux_low"), (2, "taux_high")):
+    for j, lab in ((0, "X76_low"), (1, "tau76_low"), (0, "X76_high"), (1, "tau76_high"), (2, "taux_low"), (2, "taux_high")):
         Q = copy.deepcopy(P)
         for (s, key), v in sens.items():
             sgn = -np.sign(v[j]) if lab.endswith("low") else np.sign(v[j])
