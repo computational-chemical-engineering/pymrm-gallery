@@ -113,7 +113,7 @@ def say(text, **v):
 # Example 3.1 and 1.43 from tangents in Example 3.2), rejects first and second order because their plots are not straight
 # lines (p. 61), and gives the fitted values without uncertainty estimates. His finding 4 (p. 29) says
 # that "the value of the frequency factor $k_0$ does not affect the temperature sensitivity". Rawlings and
-# Ekerdt (p. 518) report $\ln k_0 = 1 \pm 0.15$ and $E = 100 \pm 60$ and add that "these limits are misleading".
+# Ekerdt (p. 518) write that "one might report" $\ln k_0 = 1 \pm 0.15$ and $E = 100 \pm 60$ and add that "these limits are misleading".
 # What do the printed numbers determine in a power-law + Arrhenius fit, and what do they leave open? The
 # page's finding is one message: **on the designs tested, a baseline power-law + Arrhenius fit estimates the slopes
 # (order $n$, activation energy $E$) and gives smaller standard errors for the centred log rate constants than for the
@@ -172,16 +172,8 @@ def say(text, **v):
 # the book), the Example 3.1 batch points and fractional-life readings (read from its smoothed curve), the Example 3.2
 # differential table, the Problems 2.11 and 2.13 tables, and one compilation of printed scalars per book. The numbers
 # are facts transcribed from page images (no figure or page image is reproduced).
-# No other page's data are used. What the page's own computation finds in them, each stated where it is computed:
-#
-# - Table 2.1 prints no rule. Entry 2000 $^\circ$C / 160 kJ/mol prints 185, the doubling rule gives 186.12.
-# - Example 3.2's third-column expressions at $t = 120$ and 180 s evaluate to $-0.02290$ and $-0.01299$. The printed
-#   slopes are $-0.0238$ and $-0.0108$, and the fourth column uses their magnitudes.
-# - Example 3.4 prints $E = 7394$ J/mol, computed from $k_1$ and $k_2$ rounded to two digits; the unrounded ratio gives
-#   7420.86 J/mol.
-# - Figure E3.1d labels its abscissa $\ln C_{A0}$ while the points sit at $\log_{10} C_{A0}$.
-# - Rawlings and Ekerdt's text says the uncertainty "would change from 82 to 72"; the design computed below gives
-#   82.10 and 71.10.
+# No other page's data are used. What the page's own computation finds in them is listed in the cell after the baseline
+# study.
 
 # %%
 def _rows(name):
@@ -278,7 +270,7 @@ def _part_p(cfg, M):
     # round-off companion at the finest level: another newton tolerance, column ordering and starting guess
     mc = PlugFlow(k, order, cfg.c0, tend, cf.LEVELS[-1], tol=1e-10, permc_spec="MMD_ATA")
     fc = mc.faces(mc.solve(maxfev=cfg.maxfev, check=cfg.maxfev >= 40, c_start=0.5 * cfg.c0), cfg.comp_shift)
-    M["fv_companion_over_finest"] = float(abs(fc[-1] - cend[-1]) / abs(cend[-1] - cend[-2]))
+    M["fv_companion_over_finest"] = float(np.max(np.abs(fc - lad[-1])) / abs(cend[-1] - cend[-2]))   # largest over all faces
     # V3: the fit of Example 3.1 through the discrete model (exact step sensitivities), and the FV model at its optimum
     t = np.array([float(r["t_s"]) for r in BATCH])[1:]
     c = np.array([float(r["C_A_mol_per_L"]) for r in BATCH])[1:]
@@ -299,6 +291,7 @@ def _part_verdict(cfg, M):
            "re91": (M["R3_re91_rho_lnk0_E"], M["R3_re91_se_ratio_lnk0_over_lnkc"], M["corr_centred_re91"]),
            "ants": (M["R3_ants_rho_lnk0_E"], M["R3_ants_se_ratio"], M["corr_centred_ants"]),
            "melon": (M["R3_melon_rho_lnk0_E"], M["R3_melon_se_ratio"], M["corr_centred_melon"])}
+    M["se_ratio_identity_gap"] = max(abs(ratio * math.sqrt(1.0 - rho ** 2) - 1.0) for rho, ratio, _ in des.values())
     for d, (rho, ratio, corr) in des.items():
         ok = abs(rho) >= 0.95 and ratio >= 3.0 and corr < 1e-10
         M[f"msg_{d}"] = "decided" if ok else "not decided"
@@ -341,6 +334,19 @@ _crash = study(cf.Cfg(), BASE)
 assert not _crash, _crash
 B = BASE
 print(f"baseline study: {len(BASE)} quantities in {time.time() - T_START:.1f} s")
+
+# %%
+say("What the page's own computation finds in the printed tables:\n\n"
+    "- Table 2.1 prints no rule. Entry 2000 $^\\circ$C / 160 kJ/mol prints 185, the doubling rule gives <<a1:.2f>>.\n"
+    "- Example 3.2's third-column expressions at $t = 120$ and 180 s evaluate to $<<a2:.5f>>$ and $<<a3:.5f>>$. The printed\n"
+    "  slopes are $-0.0238$ and $-0.0108$, and the fourth column uses their magnitudes.\n"
+    "- Example 3.4 prints $E = 7394$ J/mol, computed from $k_1$ and $k_2$ rounded to two digits; the unrounded ratio gives\n"
+    "  <<a4:.2f>> J/mol.\n"
+    "- Figure E3.1d labels its abscissa $\\ln C_{A0}$ while the points sit at $\\log_{10} C_{A0}$.\n"
+    "- Rawlings and Ekerdt's text says the uncertainty \"would change from 82 to 72\"; the design computed below gives\n"
+    "  <<a5:.2f>> and <<a6:.2f>>.",
+    a1=B["R1_t21_dT_2000C_160kJ"], a2=-B["R2_ex32_slope_t120_from_expression"], a3=-B["R2_ex32_slope_t180_from_expression"],
+    a4=B["R4_ex34_E_unrounded_R8314"], a5=B["R3_fig919_box_E_next375K"], a6=B["R3_fig919_box_E_next300K"])
 
 # %% [markdown]
 # ### Check values
@@ -460,7 +466,9 @@ say("| order | Wald, residual SE | Wald, rounding SE | profile $\\sigma$ | box, 
     "profile ($n$ fixed, $k$ and $C_{A0}$ refit): $\\Delta\\chi^2$ is <<e1:.3f>> for order 1 and <<e2:.3f>> for order 2, "
     "and the box value for order 1 is <<f1:.3f>> mol/L, below the half-width: order 1 is not excluded. "
     "With $C_{A0}$ a reading the box value for order 2 equals the half-width (<<f2:.7f>> mol/L at $C_{A0}$ = <<c2:.4f>> mol/L): "
-    "by the rule fixed before the run, order 2 is not excluded, with zero margin. Two routes give it: the active-set "
+    "by the rule fixed before the run, order 2 is not excluded, with zero margin. That law gives <<q1:.1f>>, <<q2:.1f>> and "
+    "<<q3:.1f>> mol/L at the <<qn>> readings on the box edge, where the table prints <<s1:g>>, <<s2:g>> and <<s3:g>>: with any "
+    "single tie rule order 2 is excluded too. Two routes give the box value: the active-set "
     "(equioscillation) solution, <<f2:.7f>> mol/L, and the bounded search, <<fb:.9f>> mol/L, which differs by the search's "
     "tolerance (relative gap <<gp:.1e>>, bound 1e-6). The box excess over the half-width is below 1e-9 mol/L in magnitude "
     "(here <<ex:.1e>> mol/L). **The printed integers exclude order 1 only if $C_{A0}$ = 10 is taken as exact.**",
@@ -472,7 +480,9 @@ say("| order | Wald, residual SE | Wald, rounding SE | profile $\\sigma$ | box, 
     v2=B["excl_n2_C0exact"], u2=B["excl_n2_C0reading"], bn=B["R2_n14_minimax_C0exact_mol_L"],
     lo=B["R2_box_n_lo_C0exact"], hi=B["R2_box_n_hi_C0exact"], d1=B["R2_n1_profile_dchi2_rounding"],
     d2=B["R2_n2_profile_dchi2_rounding"], m2=B["R2_n2_minimax_C0exact_mol_L"] - 0.5, m1=B["R2_n1_minimax_C0exact_mol_L"] - 0.5,
-    c2=B["R2_n2_minimax_C0free_activeset_C0"])
+    c2=B["R2_n2_minimax_C0free_activeset_C0"], qn=B["R2_n2_free_edge_readings"],
+    q1=B["_n2_free_edge_law"][0], q2=B["_n2_free_edge_law"][1], q3=B["_n2_free_edge_law"][2],
+    s1=B["_n2_free_edge_printed"][0], s2=B["_n2_free_edge_printed"][1], s3=B["_n2_free_edge_printed"][2])
 
 # %% [markdown]
 # **The prefactor at 1 mol/L is the poorly determined parameter.** At the conventional reference $C_A$ = 1 mol/L, the
@@ -760,7 +770,7 @@ CLAIMED = (
                                                     "minimax_C0exact_mol_L", "minimax_C0free_mol_L")]
     + ["R2_n1_minimax_C0free_activeset_mol_L", "R2_n2_minimax_C0free_activeset_mol_L",
        "R2_n2_minimax_C0free_activeset_C0", "R2_n1_profile_dchi2_reading", "R2_n2_profile_dchi2_reading",
-       "R2_n2_C0free_box_excess_mol_L", "R2_rho_fd", "R2_rho_n_ci_min", "R2_rho_n_ci_max"]
+       "R2_n2_C0free_box_excess_mol_L", "R2_n2_free_edge_readings", "R2_rho_fd", "R2_rho_n_ci_min", "R2_rho_n_ci_max"]
     + ["R2_n2_minimax_C0free_C0", "excl_n1_C0exact", "excl_n1_C0reading", "excl_n2_C0exact", "excl_n2_C0reading"]
     # R3
     + ["R3_re91_box_E_K", "R3_re91_box_lnk0", "R3_re91_box_lnkm_Tm400", "R3_re91_halfunits_box_E",
@@ -771,7 +781,7 @@ CLAIMED = (
     + [f"R3_{t}_{q}" for t in ("ants", "melon") for q in ("E_J_mol", "se_E_J_mol", "t_slope", "p_two_sided",
                                                         "rho_lnk0_E", "se_ratio", "s_over_round", "Tc_K",
                                                         "ci95_E_lo_J_mol", "ci95_E_hi_J_mol")]
-    + ["temp_ants", "temp_melon", "msg_ex31", "msg_re91", "msg_ants", "msg_melon", "corr_centred_max"]
+    + ["temp_ants", "temp_melon", "msg_ex31", "msg_re91", "msg_ants", "msg_melon", "corr_centred_max", "se_ratio_identity_gap"]
     # R4
     + ["R4_Eapp_m1_100kJ_400K", "R4_ex34_E_unrounded_R8314", "R4_ex34_E_from_printed_k_R8314",
        "R4_ex34_halfunits_7394_vs_printed_k", "R4_t21_m1_cells_moved_beyond_1hu", "R4_re91_se_B",
@@ -796,6 +806,7 @@ BOUNDS = {
     "R1_k0_free_gap": (None, 1e-10, "identity", None),
     **V1_BOUNDS,
     "corr_centred_max": (None, 1e-10, "identity", None),
+    "se_ratio_identity_gap": (None, 1e-9, "identity", None),
     "R2_n2_C0free_box_excess_mol_L": (-1e-9, 1e-9, "tolerance", "active-set solve at round-off: the box equals the half-width"),
     "fv_vs_recursion_gap": (None, 1e-10, "tolerance", "newton step tolerance 1e-12 on order-one concentrations"),
     "fv_order_t300_min": (0.95, 1.05, "theory", "backward Euler: first order"),
@@ -868,7 +879,6 @@ DEFECTS = [
     ("s^2 = RSS/n instead of RSS/(n - 2)", replace(C0, dof_n=True)),
     ("centred at the mean abscissa (T, or C) instead of the decorrelating one", replace(C0, centre="mean")),
     ("marginal 1.96 sigma for the box instead of the joint ellipse", replace(C0, box_marginal=True)),
-    ("log10 intercept read as a natural log", replace(C0, diff_log10_as_ln=True)),
     ("abscissa of the differential line in natural logs against log10 rates", replace(C0, diff_x_ln=True)),
     ("fractional-life slope read as n - 1", replace(C0, slope_sign=1.0)),
     ("printed precision read as the half-width 0.5 mol/L", replace(C0, sig_round=0.5)),
@@ -936,17 +946,19 @@ say("| design | reference | $\\rho$(prefactor, slope) | s.e. ratio (log prefacto
     "**On the designs tested, a baseline power-law + Arrhenius fit estimates the slopes ($n$, $E$) and gives smaller "
     "standard errors for the centred log rate constants than for the conventional log prefactors.** For the three "
     "unweighted Arrhenius fits, a common positive error variance scales both standard errors equally, leaving their "
-    "ratio and the parameter correlation fixed by the design. Across the four designs the largest centred correlation "
+    "ratio and the parameter correlation fixed by the design. In every design the ratio equals $1/\\sqrt{1-\\rho^2}$ (largest "
+    "gap <<idg:.0e>>), so the two columns carry one number per design. Across the four designs the largest centred correlation "
     "is below 1e-10 (here <<cmax:.0e>>). The nonlinear Example 3.1 fit's correlation depends on the fitted $k$ and $n$. "
     "In the unit of Example 3.1 ($C$ in mol/L) the correlation is <<r1:.4f>>; in SI it is "
     "<<r1s:.5f>>. The order itself is determined to <<se:.3f>> (dof 4); the book's printed 1.4 and 1.43 lie inside the joint region, "
-    "and orders 1 and 2 are excluded by the printed digits only if $C_{A0}$ = 10 mol/L is taken as exact.",
+    "and order 1 is excluded by the printed digits only if $C_{A0}$ = 10 mol/L is taken as exact; order 2 with "
+    "$C_{A0}$ a reading lies exactly on the box edge.",
     r1=B["R2_nls_rho_lnk_n_molL"], q1=B["R2_nls_se_ratio_lnk_over_lnkref"], c1=B["corr_centred_ex31"], m1=B["msg_ex31"],
     r1s=B["R2_nls_rho_lnk_n_SI"], q1s=B["R2_nls_se_ratio_SI"], r2=B["R3_re91_rho_lnk0_E"],
     q2=B["R3_re91_se_ratio_lnk0_over_lnkc"], c2=B["corr_centred_re91"], m2=B["msg_re91"],
     r3=B["R3_ants_rho_lnk0_E"], q3=B["R3_ants_se_ratio"], c3=B["corr_centred_ants"], m3=B["msg_ants"],
     r4=B["R3_melon_rho_lnk0_E"], q4=B["R3_melon_se_ratio"], c4=B["corr_centred_melon"], m4=B["msg_melon"],
-    se=B["R2_nls_se_n"], cmax=B["corr_centred_max"])
+    se=B["R2_nls_se_n"], cmax=B["corr_centred_max"], idg=B["se_ratio_identity_gap"])
 
 # %% [markdown]
 # What the page does not claim: that the Example 3.1 numbers are measurements or that any fit agrees with

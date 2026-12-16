@@ -338,6 +338,10 @@
       "basis": "tolerance",
       "note": "active-set solve at round-off: the box equals the half-width"
     },
+    "R2_n2_free_edge_readings": {
+      "kind": "exact",
+      "value": 3
+    },
     "R2_rho_fd": {
       "kind": "value",
       "value": -0.9837423860269893,
@@ -602,6 +606,12 @@
       "max": 1e-10,
       "basis": "identity"
     },
+    "se_ratio_identity_gap": {
+      "kind": "bound",
+      "value": 1.322386644631024e-12,
+      "max": 1e-09,
+      "basis": "identity"
+    },
     "R4_Eapp_m1_100kJ_400K": {
       "kind": "value",
       "value": 103325.7850472,
@@ -785,7 +795,7 @@
     },
     "fv_companion_over_finest": {
       "kind": "bound",
-      "value": 0.0,
+      "value": 3.5127828598470843e-13,
       "max": 0.01,
       "basis": "chosen",
       "note": "round-off 100 times below the finest grid-to-grid difference"
@@ -1184,6 +1194,9 @@
     "R2_n2_C0free_box_excess_mol_L": [
       "C_A0 treated as exact in the reading case"
     ],
+    "R2_n2_free_edge_readings": [
+      "C_A0 treated as exact in the reading case"
+    ],
     "R2_rho_fd": [
       "C_A0 read as 9.95 mol/L",
       "second routes fed a different convention"
@@ -1372,6 +1385,9 @@
     "corr_centred_max": [
       "centred at the mean abscissa (T, or C) instead of the decorrelating one"
     ],
+    "se_ratio_identity_gap": [
+      "centred at the mean abscissa (T, or C) instead of the decorrelating one"
+    ],
     "R4_Eapp_m1_100kJ_400K": [
       "R in cal/(mol K), 1.987"
     ],
@@ -1456,7 +1472,6 @@
       "printed times read by the coarsest grid's cell index"
     ],
     "fv_companion_over_finest": [
-      "printed times read by the coarsest grid's cell index",
       "FV outlet and faces read one face upstream",
       "round-off companion read one face upstream",
       "newton limited to 2 iterations, success not checked"
@@ -1525,7 +1540,7 @@
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
+    "defined": 27,
+    "recorded": 27
   }
 }

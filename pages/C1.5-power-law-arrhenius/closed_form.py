@@ -261,7 +261,7 @@ def minimax_c0free(t_all, c_all, n, c0=10.0, xatol=1e-13):
 def minimax_activeset(t_all, c_all, n, c0=10.0):
     """Second route of the C_A0-reading box: with two parameters (ln k, C_A0) the minimax residual equioscillates on
     three points. Every triple of readings and sign pattern is solved for (ln k, C_A0, h) with ``fsolve``; the
-    smallest h whose residuals all lie inside [-h, h] is the box value. Returns (h, C_A0, the active indices)."""
+    smallest h whose residuals all lie inside [-h, h] is the box value. Returns (h, C_A0, the active indices, ln k)."""
     lk0 = minimax_c0fixed(t_all[1:], c_all[1:], n, c0)[1]
     best = None
     for sub in itertools.combinations(range(len(t_all)), 3):
@@ -277,7 +277,7 @@ def minimax_activeset(t_all, c_all, n, c0=10.0):
                     rr = res(sol[:2])
                 if (np.all(np.isfinite(rr)) and np.max(np.abs(rr)) <= sol[2] * (1 + 1e-12)
                         and np.max(np.abs(eq(sol))) < 1e-9 and (best is None or sol[2] < best[0])):
-                    best = (float(sol[2]), float(sol[1]), sub)
+                    best = (float(sol[2]), float(sol[1]), sub, float(sol[0]))
     if best is None:
         raise RuntimeError("no feasible active set for the C_A0-reading box")
     return best
@@ -361,14 +361,18 @@ def r2(b, fl, dtab, cfg, M):
         M[f"R2_{tag}_profile_sigma_rounding"] = math.sqrt(dchi)
         M[f"R2_{tag}_minimax_C0exact_mol_L"] = minimax_c0fixed(t, c, nn, c0)[0]
         if cfg.free_fixed:
-            mf, c0f = minimax_c0fixed(t_all[1:], c_all[1:], nn, c0)[0], c0
+            (mf, lkf), c0f = minimax_c0fixed(t_all[1:], c_all[1:], nn, c0), c0
         else:
             mf, c0f = minimax_c0free(t_all, c_all, nn, c0, cfg.box_xatol)
         M[f"R2_{tag}_minimax_C0free_mol_L"], M[f"R2_{tag}_minimax_C0free_C0"] = mf, c0f
         if cfg.free_fixed:
-            ha, ca = mf, c0f
+            ha, ca, lka = mf, c0f, lkf
         else:
-            ha, ca, _ = minimax_activeset(t_all, c_all, nn, c0)
+            ha, ca, _, lka = minimax_activeset(t_all, c_all, nn, c0)
+        res_e = c_closed(t_all, lka, nn, ca) - c_all
+        edge = np.abs(res_e) > 0.5 - 1e-9          # readings at the half-width of the printed integers
+        M[f"R2_{tag}_free_edge_readings"] = int(np.sum(edge))
+        M[f"_{tag}_free_edge_law"], M[f"_{tag}_free_edge_printed"] = c_closed(t_all, lka, nn, ca)[edge], c_all[edge]
         M[f"R2_{tag}_minimax_C0free_activeset_mol_L"] = ha
         M[f"R2_{tag}_minimax_C0free_activeset_C0"] = ca
         M[f"R2_{tag}_C0free_box_excess_mol_L"] = ha - 0.5
