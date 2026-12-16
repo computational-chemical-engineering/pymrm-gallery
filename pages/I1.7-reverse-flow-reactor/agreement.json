@@ -246,6 +246,27 @@
       "value": 0.03434845139217199,
       "rtol": 0.1
     },
+    "r5_long_Hx": {
+      "kind": "value",
+      "value": 2.4055800338909674,
+      "rtol": 0.05557080845794403
+    },
+    "r5_long_Hext": {
+      "kind": "value",
+      "value": 2.8337789748811946,
+      "rtol": 0.02
+    },
+    "r5_long_inside_p24": {
+      "kind": "exact",
+      "value": false,
+      "margin": 0.6555800338909674,
+      "min_margin": 0.3
+    },
+    "r5_long_p24_H": {
+      "kind": "value",
+      "value": 3.5,
+      "rtol": 1e-06
+    },
     "v3_orders_inside": {
       "kind": "exact",
       "value": 3,
@@ -274,6 +295,12 @@
       "value": 1,
       "margin": 0.06303440583375475,
       "min_margin": 0.02
+    },
+    "v7_Hext_orders_total": {
+      "kind": "exact",
+      "value": 2,
+      "structural": true,
+      "note": "two three-level ladders give one observed order each; no model input moves the count"
     }
   },
   "quoted": {
@@ -435,6 +462,18 @@
     "r5_37_with_36_over": [
       "eq. 37 with the exact fold (fold_from exact)"
     ],
+    "r5_long_Hx": [
+      "the page's bed of 2.5 s instead of the long bed"
+    ],
+    "r5_long_Hext": [
+      "the page's bed of 2.5 s instead of the long bed"
+    ],
+    "r5_long_inside_p24": [
+      "the page's bed of 2.5 s instead of the long bed"
+    ],
+    "r5_long_p24_H": [
+      "the page's bed of 2.5 s instead of the long bed"
+    ],
     "r5_ext_routes_gap": [
       "bisection to a bracket of 0.05 in one route only"
     ],
@@ -458,7 +497,7 @@
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 25,
+    "recorded": 25
   }
 }
