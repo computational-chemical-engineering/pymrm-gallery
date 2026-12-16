@@ -5,7 +5,7 @@ Chen, Brosa Planella, O'Regan, Gastol, Widanage and Kendrick (2020) measure the 
 - **Structures:** `S8` (a resolved particle in every electrode cell, tied to the electrode scale by the surface flux), `S10` (algebraic potentials with a gauge row and Butler-Volmer coupling), `S3` (finite-volume operators in x and r inside each implicit step)
 - **Reference:** C.-H. Chen, F. Brosa Planella, K. O'Regan, D. Gastol, W. D. Widanage and E. Kendrick, J. Electrochem. Soc. 167, 080534 (2020), doi 10.1149/1945-7111/ab9050, read from the open-access journal version (no page folios; page numbers count from the first article page). M. Doyle et al., J. Electrochem. Soc. 143(6) 1890-1903 (1996), doi 10.1149/1.1836921, cited for its abstract only. Not consulted: Nyman et al. (origin of eqs. 23-25), Ecker et al. and Schmalstieg et al. (cited by Chen et al. for literature values the page does not use), PyBaMM. No PDF and no page image is stored in the repository.
 - **Data:** the printed Tables VI to IX and the printed coefficients and numbers of the text as strings, and 110 independent check values; each with a provenance sidecar. Nothing is digitised.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

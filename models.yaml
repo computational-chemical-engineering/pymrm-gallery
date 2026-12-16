@@ -7173,7 +7173,8 @@ models:
       capacity window is close to the rated capacity and that, in the model, the per-rate diffusivity changes the fully
       relaxed voltage only through the discharged charge, since that voltage is the open-circuit voltage at that charge.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.17-chen-lgm50-dfn/
     tier: T1
     priority: P1
     structures: [S8, S10, S3]
