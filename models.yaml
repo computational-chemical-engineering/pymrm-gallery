@@ -7161,6 +7161,46 @@ models:
     data: {tier: 0, method: table, status: complete}
     related: [J3.4, J3.5, J3.2, J3.7, B1.1]
 
+  - id: J3.17
+    slug: chen-lgm50-dfn
+    title: "DFN with a measured parameter set, LG M50 (Chen et al.): what the tuned parameters do"
+    description: >
+      Chen et al. (2020) measure the parameters of a commercial 21700 cell (LG M50), tune eight of them until a
+      Doyle-Fuller-Newman model matches discharges at C/2, 1C and 1.5C, and print the set. The page builds the full
+      P2D cell from the printed equations and numbers in pymrm, with solid diffusion in every particle, and tests what
+      the paper says about its own model: that the measured Bruggeman exponents deplete the electrolyte within minutes
+      at 1C, and that the negative-electrode diffusivity is the more sensitive one. It shows that the tuned maximum
+      concentrations restore the rated capacity and that the per-rate diffusivity fits the discharged charge, since
+      the rest voltage is the open-circuit voltage at that charge.
+    section: J
+    status: planned
+    tier: T1
+    priority: P1
+    structures: [S8, S10, S3]
+    phases: [liquid-solid]
+    predicts:
+      - discharge voltage and capacity at C/2, 1C and 1.5C with the printed (tuned) parameter set
+      - the capacity and electrode balance implied by the measured and the tuned parameter sets
+      - the time at which the electrolyte depletes with the measured Bruggeman exponents, and which exponent causes it
+      - the sensitivity of the discharged capacity and of the rest voltage to the printed parameters at each rate
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Chen, C.-H.", "Brosa Planella, F.", "O'Regan, K.", "Gastol, D.", "Widanage, W. D.", "Kendrick, E."]
+      year: 2020
+      container: "Journal of The Electrochemical Society 167 080534"
+      doi: 10.1149/1945-7111/ab9050
+    also:
+      authors: ["Doyle, M.", "Newman, J.", "Gozdz, A. S.", "Schmutz, C. N.", "Tarascon, J.-M."]
+      year: 1996
+      container: "Journal of The Electrochemical Society 143(6) 1890-1903"
+      doi: 10.1149/1.1836921
+      note: >
+        Cited for its abstract only (model against measured discharges; the carbon diffusivity fitted to rate
+        data; solution-phase diffusion limitation at high rates). DOI from docs/papers-inventory.yaml; the scan
+        prints none.
+    data: {tier: 2, method: table, status: complete}
+    related: [J3.4, J3.5, J3.1, D1.4, J1.7]
+
   - id: J4.1
     slug: monod
     title: "Monod: what a growth curve can and cannot pick out of the family"

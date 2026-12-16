@@ -1,0 +1,9 @@
+key,parameter,unit,experiments,simulations,variation_pct
+Dsp,Positive electrode diffusion coefficient,m2 s-1,1.48e-15,4e-15,170
+Dsn,Negative electrode diffusion coefficient,m2 s-1,1.74e-15,3.3e-14,1797
+cmax_p,Positive electrode maximum concentration,mol m-3,51765,63104,22
+cmax_n,Negative electrode maximum concentration,mol m-3,29583,33133,12
+xp100,Positive electrode 100% SOC stoichiometry,-,0.2661,0.27,1.47
+b,Bruggeman constants (pos/sep/neg),-,2.43/2.57/2.91,1.5,38/42/48
+Dsn_C2,Negative electrode diffusion coefficient at C/2 (caption),m2 s-1,,1.3e-14,
+Dsn_1p5C,Negative electrode diffusion coefficient at 1.5C (caption),m2 s-1,,6.3e-14,

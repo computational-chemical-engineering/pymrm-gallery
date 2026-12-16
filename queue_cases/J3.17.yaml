@@ -20,12 +20,29 @@ reference:
   container: Journal of The Electrochemical Society 167 080534
   doi: 10.1149/1945-7111/ab9050
 paper:
-  on_disk: [Chen2020-development-experimental-techniques-parameterization-multi-JElectrochemSoc167-080534.pdf, Ecker2015-parameterization-physico-chemical-model-lithium-JElectrochemSoc162-A1836.pdf, Ecker2015-parameterization-physico-chemical-model-lithium-JElectrochemSoc162-A1849.pdf, Schmalstieg2018-full-cell-parameterization-high-power-JElectrochemSoc165-A3799.pdf]
+  on_disk: [Chen2020-development-experimental-techniques-parameterization-multi-JElectrochemSoc167-080534.pdf, Doyle1996-comparison-modeling-predictions-experimental-data-JElectrochemSoc143-1890.pdf, Ecker2015-parameterization-physico-chemical-model-lithium-JElectrochemSoc162-A1836.pdf, Ecker2015-parameterization-physico-chemical-model-lithium-JElectrochemSoc162-A1849.pdf, Schmalstieg2018-full-cell-parameterization-high-power-JElectrochemSoc165-A3799.pdf]
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-16'
+  identified_by: 'C20 title page read on the 300 dpi image (PDF 2): title, six authors, running head 2020 167 080534,
+    DOI, submitted 25 Feb 2020, published 15 May 2020, CC BY-NC-ND 4.0. PDF 1 is an IOP cover sheet. Doyle 1996
+    added to on_disk (the inventory lists it for J3.17 as secondary).'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'C20 prints the equations (Table I), the parameter set (Table VII), the tuned values (Table IX), the OCV fits
+  (eqs 8-9) and the electrolyte fits (eqs 23-25), so the DFN can be built from print. It does not print the measured
+  curves or the OCV data its own simulations interpolate (p. 12; PyBaMM only), so model-against-measurement and the
+  RMSE of Table VIII cannot be tested. Misprints: Table I Butler-Volmer argument RT/F inverted and no factor 2 against
+  eq 15; terminal voltage written with phi_e; c_max,n 29603 (text) vs 29583 (tables); m_n 6.48e-7 is 2.7 % above
+  eq 20 on the printed inputs; eq 24 called electronic conductivity. Not stated: F and R; a number for "a few
+  minutes"; the BV prefactor the code used. Title: the catalogue title plus a subtitle (see models.yaml).'
+updated: '2026-12-16'
+
+source_decision: 'DECIDED BY THE PLANNER 2026-12-16 FROM THE PAGE IMAGES (300 DPI). THE PAGE IS CARRIED BY CHEN,
+  BROSA PLANELLA, O''REGAN, GASTOL, WIDANAGE AND KENDRICK, J. ELECTROCHEM. SOC. 167 (2020) 080534 [C20; NO FOLIOS
+  PRINTED: ARTICLE PAGE = PDF PAGE - 1]: TABLE I (P2D EQUATIONS, P. 5), TABLE II (P. 5), EQS 3-9 (PP. 7-12), TABLE VI
+  AND EQS 15-22 (PP. 15-16), EQS 23-26 AND THE TUNING TEXT (P. 17), TABLE VII (P. 18), TABLES VIII-IX (P. 19). THE
+  MEASURED AND SIMULATED DISCHARGES (FIG. 17) ARE A FIGURE ONLY; NO VERDICT RESTS ON THEM. ECKER ET AL. 2015 I/II AND
+  SCHMALSTIEG ET AL. 2018 ARE CITED BY C20 (REFS 19-21) ONLY FOR LITERATURE ACTIVATION ENERGIES AND EXCHANGE CURRENTS
+  (TEXT LAYER: 43.6 AND 53.4, 78.1 AND 48.9 KJ/MOL, AS C20 SAYS); THE PAGE IS ISOTHERMAL AND USES NONE OF THEIR
+  NUMBERS. DOYLE ET AL. 1996 IS CITED ONLY AS THE CLASSIC MODEL-AGAINST-DISCHARGE COMPARISON (C20 REF 10), FOR WHAT
+  ITS ABSTRACT SAYS. NYMAN ET AL. 2008 (ORIGIN OF EQS 23-25) AND PYBAMM (THE PAPER''S CODE AND ITS OCV DATA) ARE NOT
+  CONSULTED. NOTHING WAITS FOR A PAPER OR SUPPLEMENT. STRUCTURE S8+S10+S3.'
