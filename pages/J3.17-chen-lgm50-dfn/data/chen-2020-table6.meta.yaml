@@ -1,0 +1,33 @@
+dataset_id: chen-2020-table6
+title: "Chen et al. (2020) Table VI: charge-transfer resistance and exchange current density at 25 to 60 C"
+status: complete
+
+source:
+  authors: ["Chen, C.-H.", "Brosa Planella, F.", "O'Regan, K.", "Gastol, D.", "Widanage, W. D.", "Kendrick, E."]
+  year: 2020
+  title: "Development of Experimental Techniques for Parameterization of Multi-scale Lithium-ion Battery Models"
+  container: "Journal of The Electrochemical Society 167, 080534"
+  doi: "10.1149/1945-7111/ab9050"
+  access: "Table VI and footnote b, p. 16. Read from the open-access journal version (no page folios; page numbers count from the first article page; PDF page = page + 1). No PDF and no page image is stored in the repository."
+  licence: "CC BY-NC-ND 4.0 (printed values extracted as facts; no figure or page image reproduced)"
+
+acquisition:
+  method: table
+  tool: "typed from the 300 dpi page images (pdftoppm), every entry checked on the image; the text layer was used for search only"
+  operator: "Claude Opus 5.5 (assisted), build agent, 2026-12-16"
+  date: 2026-12-16
+  estimated_error: "none beyond the printed precision: entries are kept as printed strings and the page reads them with dtype=str"
+
+conditions: >
+  EIS at 50 % SOC of the half cells (footnote a). area_cm2 is footnote b, the surface area used for j0 (50.83 cm2 positive, 59.09 cm2 negative).
+
+columns:
+  - {name: electrode, unit: "-", description: "NMC (positive) or Graphite-SiOx (negative)"}
+  - {name: quantity, unit: "-", description: "Rct or j0"}
+  - {name: unit, unit: "-", description: "Ohm or mA cm-2"}
+  - {name: T25, unit: "as unit", description: "25 C"}
+  - {name: T30, unit: "as unit", description: "30 C"}
+  - {name: T40, unit: "as unit", description: "40 C"}
+  - {name: T50, unit: "as unit", description: "50 C"}
+  - {name: T60, unit: "as unit", description: "60 C"}
+  - {name: area_cm2, unit: "cm2", description: "footnote b surface area"}

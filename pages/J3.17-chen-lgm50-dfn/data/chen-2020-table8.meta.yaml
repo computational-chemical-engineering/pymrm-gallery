@@ -1,0 +1,27 @@
+dataset_id: chen-2020-table8
+title: "Chen et al. (2020) Table VIII: RMSE and peak error of the paper's simulations against its measurements"
+status: complete
+
+source:
+  authors: ["Chen, C.-H.", "Brosa Planella, F.", "O'Regan, K.", "Gastol, D.", "Widanage, W. D.", "Kendrick, E."]
+  year: 2020
+  title: "Development of Experimental Techniques for Parameterization of Multi-scale Lithium-ion Battery Models"
+  container: "Journal of The Electrochemical Society 167, 080534"
+  doi: "10.1149/1945-7111/ab9050"
+  access: "Table VIII, p. 19. Read from the open-access journal version (no page folios; page numbers count from the first article page; PDF page = page + 1). No PDF and no page image is stored in the repository."
+  licence: "CC BY-NC-ND 4.0 (printed values extracted as facts; no figure or page image reproduced)"
+
+acquisition:
+  method: table
+  tool: "typed from the 300 dpi page images (pdftoppm), every entry checked on the image; the text layer was used for search only"
+  operator: "Claude Opus 5.5 (assisted), build agent, 2026-12-16"
+  date: 2026-12-16
+  estimated_error: "none beyond the printed precision: entries are kept as printed strings and the page reads them with dtype=str"
+
+conditions: >
+  Reported only: the measured curves are printed as a figure (Fig. 17), so the page cannot recompute these numbers.
+
+columns:
+  - {name: crate, unit: "-", description: "C-rate"}
+  - {name: rmse_mV, unit: "mV", description: "root-mean-squared error"}
+  - {name: peak_error_mV, unit: "mV", description: "peak error"}
