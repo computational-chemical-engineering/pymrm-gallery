@@ -73,7 +73,8 @@ from decimal import Decimal
 import numpy as np
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
-from pymrm.checks import observed_orders
+from pymrm.checks import find_roots, observed_orders
+from scipy.interpolate import CubicSpline
 from gallery_utils import Claims, assert_check_values, cite_data, load_data, load_meta
 import closed_forms as cf
 from closed_forms import TK, one_root
@@ -164,8 +165,8 @@ def say(text, **v):
 # printed with $+U_{overall}4(T - T_{cool})/d_R$, which heats a hot bed; the page uses the loss
 # $4U_{overall}(T_{cool} - T)/d_R$. A2, "8.800" in eq 6 is 8800 J/mol. A5, $R$ = 8.314
 # J/(mol K) (not printed). A6, $T_{in} = T_{cool}$ (figure captions). A7,
-# $d_{wall}$ = (5.6 - 4.6)/2 cm. A8, the paper gives no explicit runaway criterion; the page takes
-# $T_c^*$ as the cooling temperature at which the axial maximum first reaches the 450 C
+# $d_{wall}$ = (5.6 - 4.6)/2 cm. A8, the paper states no runaway criterion in its text; Fig. 8 marks
+# $T_{ignition}$ by a dotted tangent construction on its 1-D curve. The page takes $T_c^*$ as the cooling temperature at which the axial maximum first reaches the 450 C
 # ceiling on the followed branch, with 400 C and 480 C as companion ceilings, and reads Fig. 8
 # at the same ceilings.
 
@@ -210,6 +211,11 @@ _diff = [k for k in PAR if np.any(np.abs(np.subtract(PAR[k], cf.PAR[k])) > 1e-15
 assert not _diff, f"model defaults differ from the tables: {_diff}"
 T224 = 224.0 + TK
 CEIL, CEIL400, CEIL480 = 450.0 + TK, 400.0 + TK, 480.0 + TK
+CEIL350 = 350.0 + TK
+SENS_UNIT = 0.1                          # sensitivities are stated per 10 % change of the input
+R_EXTRA_DIGIT = 5e-4                     # R = 8.314 and the same constant with one more digit, 8.3145
+SWEEP_T = np.arange(216.0, 236.0)        # the Fig. 8 sweep's cooling temperatures (C)
+TAN_T = np.arange(216.0, 244.0)          # the tangent construction's sweep (C), to the steep branch's foot
 print(f"h_w = {cf.h_wall(PAR):.3f} W/(m2 K), U_overall = {cf.u_overall(PAR):.3f} W/(m2 K), "
       f"Bi_w = {cf.biot_wall(PAR):.4f}, tau_L = {cf.tau_L(PAR):.1f} kg s/m3, "
       f"dT_ad,FT = {cf.dT_ad_ft(PAR):.1f} K")
@@ -393,6 +399,8 @@ def ext3(res, k):
 # %%
 def part_closed(cfg, M):
     p = cfg.par
+    M["c_R"] = p["R"]
+    M["c_R_5digit"] = p["R"] + R_EXTRA_DIGIT
     M["c_Uwall"] = cf.u_wall(p)
     M["c_Uoverall"] = U1(cfg)
     M["c_hw"] = hw(cfg)
@@ -546,17 +554,83 @@ def part_r3d(cfg, M):
     M["r5_base_margin_K"] = g("r3_TC2D_450_C") - (T224 - TK)
 
 
+def tangent_cross(low, steep):
+    """T_cool (C) where a line of slope ``s`` through ``(x0, y0)`` meets the steep line through two points.
+
+    ``low = (x0, y0, s)`` in (T_cool, T_max); ``steep = ((xa, ya), (xb, yb))`` as (T_cool, T_max).
+    """
+    (x0, y0, s), ((xa, ya), (xb, yb)) = low, steep
+    k = (xb - xa) / (yb - ya)                       # dT_cool/dT_max along the steep line
+    t_max = (y0 + s * (xa - k * ya - x0)) / (1.0 - s * k)
+    return xa + k * (t_max - ya)
+
+
+def dotted_lines(f8):
+    """Fig. 8's two dotted lines from the csv: ``(x0, y0, slope)`` of the low one, two points of the steep one."""
+    d = f8[f8.read_along == "dotted"]
+    pt = lambda c: d[d.curve == c][["T_cool_C", "T_max_C"]].astype(float).to_numpy()
+    (x1, y1), (x2, y2) = pt("tan_low")
+    return (x1, y1, (y2 - y1) / (x2 - x1)), (tuple(pt("tan_steep")[0]), tuple(pt("tan_steep")[1]))
+
+
+def part_r3tf(cfg, M):
+    """Fig. 8's own tangent construction: the intersection of its two dotted lines."""
+    M["r3_fig8_tangent_1D_C"] = tangent_cross(*dotted_lines(cfg.f8))
+    M["r3_255_minus_fig8_tangent_K"] = _num(cfg.pj.TC_1D) - M["r3_fig8_tangent_1D_C"]
+
+
+def model_tangent(cfg, sw_col, c350, c400, slope):
+    """The construction on a model curve: tangent of slope ``slope`` (spline of the sweep, root of its
+    derivative), met by the line through the 350 C and 400 C crossings (T_cool in C)."""
+    cs = CubicSpline(TAN_T, sw_col)
+    dcs = cs.derivative()
+    r = find_roots(lambda x: float(dcs(x)) - slope, TAN_T[1], TAN_T[-2], n_scan=2, xtol=1e-9)
+    if len(r["roots"]) != 1:
+        raise RuntimeError(f"tangent point: {r['message']}")
+    x0 = r["roots"][0]
+    return tangent_cross((x0, float(cs(x0)), slope), ((c350, 350.0), (c400, 400.0)))
+
+
+def part_r3t(cfg, M):
+    """The tangent construction of Fig. 8 on the model: 1-D march, and 2-D axial maximum on the
+    three-grid extrapolation (rule 36: the quantity is a difference of crossings of a curve)."""
+    (x1, y1, slope), _ = dotted_lines(cfg.f8)
+    sw1 = np.array([march(cfg, T + TK)["Tmax"] - TK for T in TAN_T])
+    c1 = [tc_march(cfg, c, 235.0 + TK, 275.0 + TK) - TK for c in (CEIL350, CEIL400)]
+    M["r3_TC1D_tangent_C"] = model_tangent(cfg, sw1, c1[0], c1[1], slope)
+    res = {}
+    for g_ in E3_GRIDS:
+        tb = tube2(cfg, *g_)
+        sw = []
+        for T in TAN_T:
+            tb.solve(T + TK)
+            sw.append(tube_hot_spot(tb)[0] - TK)
+        c2, _ = tc_fn(cfg, [CEIL350, CEIL400], 244.0 + TK)(*g_, None)
+        res[g_] = {"t": model_tangent(cfg, np.array(sw), c2[CEIL350], c2[CEIL400], slope)}
+    M["r3_TC2D_tangent_C"] = ext3(res, "t")
+    M["_r3_tangent_grid_K"] = abs(M["r3_TC2D_tangent_C"] - res[(NZ, NR)]["t"])
+    M["r3_gap_tangent_K"] = M["r3_TC1D_tangent_C"] - M["r3_TC2D_tangent_C"]
+    M["r3_247_minus_TC2D_tangent_K"] = _num(cfg.pj.TC_2D) - M["r3_TC2D_tangent_C"]
+
+
+def part_r3x(cfg, M):
+    """CO conversion of the 1-D march just below the 1-D limit (above 1: negative CO behind the hot spot)."""
+    tc = (M["r3_TC1D_450_C"] if "r3_TC1D_450_C" in M else BASE["r3_TC1D_450_C"]) - 0.001
+    M["r3_XCO_out_below_TC1D"] = march(cfg, tc + TK)["XCO"]
+
+
 def part_r4(cfg, M):
     base = M.get("r3_TC2D_450_C", BASE.get("r3_TC2D_450_C"))
     b0 = M.get("_tc_res", BASE.get("_tc_res"))[(NZ, NR)][CEIL]
     h = 0.05 if cfg.central else 0.10
+    M["r4_sens_unit_pct"] = 100 * SENS_UNIT
     for name, kw in (("lam", "lam_scale"), ("aint", "a_scale")):
         tp = tc_ext3(cfg, [CEIL], b0 + TK + 0.2, **{kw: 1 + h})[0][CEIL]
         if cfg.central:
             tm = tc_ext3(cfg, [CEIL], b0 + TK - 1.8, **{kw: 1 - h})[0][CEIL]
-            M[f"r4_S_{name}_K_per_10pct"] = (tp - tm) / (2 * h) * 0.1
+            M[f"r4_S_{name}_K_per_10pct"] = (tp - tm) / (2 * h) * SENS_UNIT
         else:
-            M[f"r4_S_{name}_K_per_10pct"] = (tp - base) / h * 0.1
+            M[f"r4_S_{name}_K_per_10pct"] = (tp - base) / h * SENS_UNIT
         M[f"r4_TC2D_{name}_plus_C"] = tp
     M["r4_gap_in_lam_pct"] = 10.0 * (M.get("r3_gap_K", BASE.get("r3_gap_K"))
                                      / M["r4_S_lam_K_per_10pct"])
@@ -589,7 +663,7 @@ def part_r2(cfg, M):
         M[f"r2_XCO_{T:.0f}"] = ext3(res, "XCO")
     tb = tube2(cfg, NZ, NR)
     sw = []
-    for T in np.arange(216.0, 236.0):
+    for T in SWEEP_T:
         tb.solve(T + TK)
         sw.append((T, tube_hot_spot(tb)[0] - TK, tube_hot_spot(tb, "r035")[0] - TK,
                    march(cfg, T + TK)["Tmax"] - TK))
@@ -644,6 +718,10 @@ def part_printed(cfg, M):
     M["r1_n_within"] = int(sum(abs(v) <= 1 for v in hu.values()))
     M["r1_n_within__margin"] = float(min(abs(abs(v) - 1) for v in hu.values()))
     M["r1_X1D_halfunits"] = hu["X_1D_224"]
+    M["r1_printed_XCO_224_pct"] = _num(pj.XCO_224)
+    # the paper prints no R: the constant with one more digit (8.3145 at the page's 8.314)
+    m5 = march(replace(cfg, par=dict(cfg.par, R=cfg.par["R"] + R_EXTRA_DIGIT)), T224, ceiling=1000.0 + TK)
+    M["r1_X1D_halfunits_R83145"] = half_units(100 * m5["XCO"], pj["X_1D_224"])
 
 
 def part_post(cfg, M):
@@ -759,7 +837,7 @@ def part_v(cfg, M):
 
 
 ALL = ("closed", "r1m", "r1", "r3", "r3m", "r3u", "r3fv", "r3d", "r3lad", "r4", "r4m", "r4u", "r2",
-       "fig", "printed", "post", "r5", "v", "ratios")
+       "fig", "r3tf", "r3t", "r3x", "printed", "post", "r5", "v", "ratios")
 
 
 def study(cfg, parts=ALL, r5_cases=("post", "const", "D136"), M=None):
@@ -899,13 +977,15 @@ say("At $T_{in} = T_{cool}$ = 224 C the 2-D tube peaks on the axis at <<T:.3f>> 
     "converts <<x1:.3f>> % and peaks at <<T1:.3f>> C; the 2-D profile at r = 0.35 $d_R$ peaks "
     "<<d35:.2f>> K above it (the paper: the two \"almost exactly\" coincide, p. 1170). Of the "
     "<<n:d>> printed numbers at this point, <<k:d>> lie within half a unit of their last digit; outside: "
-    "<<miss>>. The 1-D conversion is <<o:.3f>> half-units beyond the tolerance, and the local inlet "
+    "<<miss>>. The 1-D conversion is <<o:.3f>> half-units beyond the tolerance, with R = <<R:.3f>> J/(mol K) (not printed; "
+    "with <<R5:.4f>> the miss is <<h5:+.2f>> half-units, inside), and the local inlet "
     "reading A3 moves it further up (a break row below). The 2-D result is within half a unit of the "
     "printed 31.5 % and outside half a unit of the printed 32 %.",
     T=BASE["r1_T2D_Tmax_ax_C"], z=BASE["r1_T2D_zmax_ax"], x=100 * BASE["r1_T2D_XCO"],
     h=100 * BASE["r1_T2D_XH2"], m=100 * BASE["r1_T2D_SCH4"], c=100 * BASE["r1_T2D_SCO2"],
     x1=100 * BASE["r1_T1D_XCO"], T1=BASE["r1_T1D_Tmax_C"], d35=BASE["r1_T035_minus_T1D_K"],
-    n=len(H), k=BASE["r1_n_within"], o=abs(H["X_1D_224"]) - 1,
+    n=len(H), k=BASE["r1_n_within"], o=abs(H["X_1D_224"]) - 1, R=BASE["c_R"], R5=BASE["c_R_5digit"],
+    h5=BASE["r1_X1D_halfunits_R83145"],
     miss=", ".join(f"{k_} printed {PJ[k_]} ({v_:+.3f} half-units)" for k_, v_ in H.items() if abs(v_) > 1))
 say("At Fig. 7's axial position, z = 1.5 m, the model gives <<w1:.2f>> C on the bed side of the wall and "
     "<<w2:.2f>> C at the inner wall surface (eq 26 with the series wall), and <<ax:.2f>> C on the axis.", w1=BASE["r1_T2D_Twint1_C"],
@@ -963,9 +1043,16 @@ say("With the axial maximum at 450 C as the criterion, the 2-D tube is critical 
     "<<f2:.2f>> and <<f1:.2f>> C, a gap of <<fg:.2f>> K; model minus figure is <<d2:+.2f>> K (2-D) and "
     "<<d1:+.2f>> K (1-D), against a reading error of 0.2 K, and the gaps differ by <<dgg:+.3f>> K. The "
     "printed 1-D limit, 255 C, is <<d255:.2f>> K above the model's and above the paper's own 1-D curve; "
-    "the printed 2-D limit, 247 C, is <<d247:.2f>> K below the model's. With the other inputs fixed, a "
+    "the printed 2-D limit, 247 C, is <<d247:.2f>> K below the model's. Fig. 8 marks $T_{ignition}$ by "
+    "two dotted tangents on its 1-D curve that meet at <<fa:.2f>> C, <<fb:.2f>> K below the figure's own "
+    "255 C label; the same construction on the model gives <<ta:.2f>> C (1-D) and <<tb:.2f>> C (2-D, "
+    "three-grid extrapolation, <<tg:.2f>> K from the production grid), a gap of <<tg2:.2f>> K, so the "
+    "printed 247 C lies below the model's 2-D limit on the 450 C criterion and <<t247:.2f>> K above it "
+    "on the tangent construction. With the other inputs fixed, a "
     "1-D coefficient $U_{overall}$ = <<U:.2f>> W/(m2 K), <<Ur:.4f>> times eq 27's value, gives a 450 C "
     "crossing at 255 C. "
+    "Just below the 1-D 450 C limit the march converts <<xo:.3f>> of the CO, more than all of it: the "
+    "modelled CO concentration is negative behind the hot spots near the limits. "
     "The two extrapolations of the 2-D 450 C limit (three grids and the full ladders) differ by "
     "<<e:.1e>> K. The 1-D limit is a march at rtol 1e-10. The Fig. 8 crossing comparison uses a 0.2 K "
     "reading error.", t2=BASE["r3_TC2D_450_C"], t1=BASE["r3_TC1D_450_C"], g=BASE["r3_gap_K"],
@@ -973,7 +1060,10 @@ say("With the axial maximum at 450 C as the criterion, the 2-D tube is critical 
     f1=BASE["r3_TC1D_450_C"] - BASE["r3_TC1D_minus_fig8_K"], fg=BASE["r3_fig8_gap_K"],
     d2=BASE["r3_TC2D_minus_fig8_K"], d1=BASE["r3_TC1D_minus_fig8_K"], dgg=BASE["r3_gap_minus_fig8_gap_K"],
     d255=BASE["r3_255_minus_TC1D_K"], d247=BASE["r3_TC2D_minus_247_K"], U=BASE["r3_U_for_255"],
-    Ur=BASE["r3_U255_over_Uoverall"], e=BASE["v4_TC2D_ext3_minus_full_K"])
+    Ur=BASE["r3_U255_over_Uoverall"], e=BASE["v4_TC2D_ext3_minus_full_K"],
+    fa=BASE["r3_fig8_tangent_1D_C"], fb=BASE["r3_255_minus_fig8_tangent_K"], ta=BASE["r3_TC1D_tangent_C"],
+    tb=BASE["r3_TC2D_tangent_C"], tg=BASE["_r3_tangent_grid_K"], tg2=BASE["r3_gap_tangent_K"],
+    t247=BASE["r3_247_minus_TC2D_tangent_K"], xo=BASE["r3_XCO_out_below_TC1D"])
 
 # %% [markdown]
 # ### R4: what moves the limit (section 7, p. 1173, applied to iron by the page)
@@ -1060,6 +1150,7 @@ say("**Check values.** <<n:d>> non-grid rows meet their own tolerances. The chec
 COUNT_MARGIN = 1e-3
 FIG8_DIFF_ERR = 0.28        # K, reading error of a difference of two crossings (0.2 K each, in quadrature)
 STRUCTURAL = {
+    "r4_sens_unit_pct": "the unit of the sensitivities is a convention (K per 10 %), not a result",
     "v2_invariant_max_K": "E18: temperature and the heat released move together under the same operator",
 }
 BOUNDS = {
@@ -1082,7 +1173,7 @@ for k in ("v4_op_Tmax_ax_order_z", "v4_op_XCO_order_z", "v4_TC2D_order_z", "v4_1
     BOUNDS[k] = (0.9, 1.1, "theory", "first-order upwind in z (plan stop rule)")
 for k in ("v4_op_Tmax_ax_order_r", "v4_op_XCO_order_r", "v4_TC2D_order_r"):
     BOUNDS[k] = (1.8, 2.2, "theory", "second-order finite volumes in r (plan stop rule)")
-LOOSE = {"r2_fig8_r0_bias_K": 0.02, "r2_fig8_pair_r035_bias_K": 0.05, "r2_fig8_pair_1D_bias_K": 0.05,
+LOOSE = {"r3_TC1D_tangent_C": 1e-6, "r2_fig8_r0_bias_K": 0.02, "r2_fig8_pair_r035_bias_K": 0.05, "r2_fig8_pair_1D_bias_K": 0.05,
          "r1_T2D_zmax_ax": 1e-3, "r1_T2D_zmax_r035": 1e-3, "r1_T1D_zmax": 1e-6}
 RTOL = 1e-4                 # extrapolated grid values; the closed forms and march values are tighter
 TIGHT = ("c_", "r1_T1D", "r3_TC1D", "r3_U", "r4_TC1D", "r4_U1D", "r5_D", "r5_phi", "r5_eta")
@@ -1141,6 +1232,13 @@ def shift_fig8(cfg):
     return replace(cfg, f8=f8)
 
 
+def shift_dotted(cfg):
+    """Fig. 8's steep dotted line read 1 K to the right in T_cool."""
+    f8 = cfg.f8.copy()
+    f8["T_cool_C"] = [f"{float(v) + 1.0:.3f}" if c == "tan_steep" else v for v, c in zip(f8.T_cool_C, f8.curve)]
+    return replace(cfg, f8=f8)
+
+
 P_FULLWALL = dict(PAR, wall_frac=1.0)
 DEFECTS = [  # (row, configuration, parts rerun)
     ("heats per mol of reaction (A1 literal)", replace(C0, heat_basis="per_reaction"), ("r1m",)),
@@ -1161,7 +1259,10 @@ DEFECTS = [  # (row, configuration, parts rerun)
     ("V3 limit with U_overall instead of h_w", replace(C0, v3_U="U_overall"), ("v",)),
     ("closed form E17 without water inhibition", replace(C0, iso_K_w=0.0), ("v",)),
     ("1-D coefficient matched to the 2-D limit at 400 C", replace(C0, u_eq_key="r3_TC2D_400_C"), ("r4u", "ratios")),
-    ("lambda_rad 15 % high", replace(C0, par=dict(PAR, lam_rad=1.15 * PAR["lam_rad"])), ("r3", "r3d", "r2", "fig")),
+    ("lambda_rad 15 % high", replace(C0, par=dict(PAR, lam_rad=1.15 * PAR["lam_rad"])), ("r3", "r3d", "r2", "fig", "r3t")),
+    ("steep dotted line of Fig. 8 shifted 1 K in T_cool", shift_dotted(C0), ("r3tf",)),
+    ("R = 8.31 (not printed)", replace(C0, par=dict(PAR, R=8.31)), ("closed", "r1m", "printed")),
+    ("methanation and shift off", replace(C0, par=dict(PAR, k0=(PAR["k0"][0], 0.0, 0.0))), ("r3x",)),
 ]
 CONTROLS = [("control: clean rerun of the cheap parts", C0, ("closed", "r1m", "printed", "post"))]
 claims.define_rows([r_ for r_, _, _ in CONTROLS + DEFECTS])
@@ -1238,7 +1339,7 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 # What the page does not claim: that 255 C is a typo or what Jess and Kern computed (the printed 255 C,
 # in the text and on Fig. 8's label, lies right of Fig. 8's own 1-D curve, and the page reports both against the model); that the hot spots at the
 # limit are physical (the iron catalyst starts to deactivate by sintering at about 260 C, and
-# the page applies eqs 13-15 at bed temperatures above the paper's allowed maximum); any comparison
+# the page applies eqs 13-15 at bed temperatures above the paper's allowed maximum, and the modelled CO concentration is negative behind the hot spots near the limits, as the R3 numbers show); any comparison
 # with a plant; that Post's diffusivity, inferred from experiments with Zr-promoted cobalt on silica, applies to
 # Jess and Kern's iron pellet (R5 is a sensitivity); anything for cobalt; C5+ selectivity,
 # pressure drop or gas contraction (constant $u_s$ and $\rho_{mol}$).
@@ -1270,7 +1371,7 @@ say("The stated model reproduces Jess and Kern's operating point (<<k:d>> of <<n
 #   assembly.
 # - `model.critical_tc(tube, ceilings, lo, hi)` follows the start-up branch and returns the
 #   critical cooling temperature for each ceiling; state the ceiling, since the paper
-#   states no criterion for its limits.
+#   gives its criterion only as a construction in Fig. 8.
 # - `closed_forms.h_wall`, `u_overall` and `u_bi_corrected` give the wall coefficients;
 #   `scale_post` rescales effective rate constants to another pellet diffusivity in the
 #   strong-diffusion limit.
