@@ -171,7 +171,7 @@ single_root = J53.single_root      # pymrm.checks.find_roots wrapper: raises unl
 # - eq 185 (p. 44) has the combination term $k_{tc}\sum P_m P_{n-m}$ without the factor $\tfrac12$ that eqs 198, 203 and 204 carry; with eq 182's
 #   loss of $(k_{tc}+k_{td})P P_n$ per radical, the term as printed would create twice the monomer units it removes. The page uses the $\tfrac12$;
 # - eq 200 (p. 45) prints $\mu_w = \lambda_1/\lambda_0$; eq 66 (p. 18) defines $\mu_w = \lambda_2/\lambda_1$, and the right-hand side of eq 200 is that;
-# - eq 204 (p. 46) lacks a plus sign between $k_{fs}S$ and $k_f M_1$; eq 209 (p. 47) has a bracket that does not close; eq 211 (p. 47) prints $M$
+# - eq 204 (p. 46) lacks a plus sign between $k_{fs}S$ and $k_f M_1$; eq 209 (p. 47) has a closing bracket with no opening one; eq 211 (p. 47) prints $M$
 #   for $M_1$;
 # - eq 213 and the sentence after it ("The chain length distribution averages are therefore the same as for the growing polymer") state long-chain forms as equalities: for $n \ge 2$ the exact normalised distribution of eq 210
 #   is $(1-\alpha)\alpha^{n-2}$ and the dead number average is the growing one plus 1; eq 216 is exact and marks its 1.5 as approximate ($(2+\alpha)/2 \approx 1.5$, short of 1.5 for every finite chain).
@@ -368,7 +368,7 @@ def batch_study(half=0.5, drop_f1=False, frozen=False, q_b1=1.0, rule="simpson",
                           options={"xatol": 1e-10})
     b1_max = max(v[j], -res.fun)
     lifts = r["b0"]["pdi"] >= UPPER_HALF and fr["b0"] < UPPER_PRINTED
-    return {"r4_b0_pdi": r["b0"]["pdi"], "r4_tc_pdi": r["tc"]["pdi"], "r4_b1_pdi": r["b1"]["pdi"],
+    return {"r4_b0_pdi": r["b0"]["pdi"], "r4_b0_kap1_pdi": D.moments(dict(B0, kap=TC["kap"]), TAU_END, frozen=frozen, **kw)["pdi"], "r4_tc_pdi": r["tc"]["pdi"], "r4_b1_pdi": r["b1"]["pdi"],
             "r4_b0_frozen": fr["b0"], "r4_tc_frozen": fr["tc"], "r4_b1_max": b1_max,
             "verdict_drift": "DRIFT LIFTS" if lifts else "NO LIFT", "verdict_b1": "B1 INSIDE" if b1_max <= UPPER_HALF else "B1 OUTSIDE",
             "v7_balance_tc": r["tc"]["bal"], "v7_balance_b1": r["b1"]["bal"],
@@ -729,12 +729,13 @@ claims.value("r3_lch_slope", V["r3_lch_slope"], rtol=1e-6)
 claims.value("r3_quad_gap", V["r3_quad_gap"], rtol=1e-6)
 claims.value("r3_quad_gap_events", V["r3_quad_gap_events"], rtol=1e-6)
 claims.exact("r3_grid_total", int(n_grid), structural=True, note="400 values of 1 - alpha times 1001 values of beta: the size of the grid, set by the grid definition")
+claims.exact("r3_lower_total", int(S_BAND["_low"].size), structural=True, note="343 grid values of alpha at or above alpha_c times 1001 values of beta")
 claims.bound("r3_lch_closed_gap", V["r3_lch_closed_gap"], max=1e-9, basis="tolerance", note="exact rational arithmetic, cubic extrapolation from 1e-6 to 4e-6")
 claims.exact("verdict_quadratic", V["verdict_quadratic"], margin=S_LCH["_margin"], min_margin=0.01)
 claims.bound("r3_g7_gap", V["r3_g7_gap"], max=1e-12, basis="tolerance", note="closed form G7 against eqs 208 and 209 on the 400 x 1001 grid, relative")
 for tag in ("b0", "b05", "b1"):
     claims.value(f"r3_pdi_{tag}", V[f"r3_pdi_{tag}"], rtol=RT)
-for k_ in ("r4_b0_pdi", "r4_tc_pdi", "r4_b1_pdi", "r4_b0_frozen", "r4_tc_frozen", "r4_b1_max", "r4_tau_star", "r4_X_star", "r4_g9"):
+for k_ in ("r4_b0_pdi", "r4_b0_kap1_pdi", "r4_tc_pdi", "r4_b1_pdi", "r4_b0_frozen", "r4_tc_frozen", "r4_b1_max", "r4_tau_star", "r4_X_star", "r4_g9"):
     claims.value(k_, V[k_], rtol=RT)
 claims.exact("verdict_drift", V["verdict_drift"], margin=S_B["_margin_drift"], min_margin=1e-3)
 claims.exact("verdict_b1", V["verdict_b1"], margin=S_B["_margin_b1"], min_margin=0.05)
@@ -852,7 +853,7 @@ print(f"break table (here {T_BREAK:.0f} s); total run time (here {time.time() - 
 # Prose literals of README.md, meta.yaml and models.yaml, each checked against its claim; then the claims report.
 SAYS = {
     "r3_lch_limit": ["1.875"], "r3_quad_gap": ["0.125"], "r3_quad_gap_events": ["0.042"], "r3_grid_total": ["400400"], "r3_lch_slope": ["-2.000"], "r3_count_ge2": ["0"], "r3_max_gap_to_2": ["3.0e-07"],
-    "r3_alpha_c": ["0.9000"], "r3_alpha_s": ["0.5858"], "r3_lower_count": ["0"], "r4_b0_pdi": ["2.3526"], "r4_b0_frozen": ["1.9970"],
+    "r3_alpha_c": ["0.9000"], "r3_alpha_s": ["0.5858"], "r3_lower_count": ["0"], "r3_lower_total": ["343343"], "r4_b0_kap1_pdi": ["2.0158"], "r4_b0_pdi": ["2.3526"], "r4_b0_frozen": ["1.9970"],
     "r4_tau_star": ["0.4440"], "r4_X_star": ["0.5491"], "r4_b1_pdi": ["1.7689"], "r4_tc_pdi": ["1.9438"], "r4_tc_frozen": ["1.9106"],
     "r3_pdi_b0": ["1.9970"], "r3_pdi_b05": ["1.8730"], "r3_pdi_b1": ["1.4995"], "r1_m2_growing_pdi": ["1.999"], "v3_orders_inside": ["24"],
     "v3_orders_total": ["24"], "v7_balance_tc": ["1.48e-03"], "v7_balance_b1": ["1.88e-03"], "r1_eq216_gap": ["5.0e-04"],
