@@ -92,9 +92,9 @@ def md(text):
 # %% [markdown]
 # ## Background
 #
-# A DFN model needs some thirty parameters, and for a commercial cell most of them have to be measured after
-# taking it apart. Chen et al. do that for the LG M50 (NMC 811 positive, graphite-SiOx negative) and collect
-# 37 parameters in their Table VII. With those values their simulations did not match the discharges, so they tuned
+# A DFN model "requires over 30 parameters" (Chen et al., p. 1), and for a commercial cell most of them have to be measured after
+# taking it apart. Chen et al. do that for the LG M50 (NMC 811 positive, graphite-SiOx negative) and collect 37 parameters in their Table VII
+# (the model needs 35 of them: p. 1 and p. 17). "In order to improve the fit between simulations and experiments" (p. 17) they tuned
 # eight (Table IX): both solid diffusivities, both maximum concentrations, the positive stoichiometry at 100 % SOC and
 # the three Bruggeman exponents (all set to 1.5). The paper (p. 17) gives the reasons in words: the Table VII exponents
 # give "unphysical simulation results in which the electrolyte depletes after a few minutes of a 1C discharge"; the
@@ -214,6 +214,8 @@ lap("C/2 and 1.5C ladders")
 DEP = {"VIIb": S.event_ladder(cf.parameters(s, "tuned", b_n=PM["b_n"], b_s=PM["b_s"], b_p=PM["b_p"]), 1.0, dt=2.5, ce_floor=10.0, keep_f=2),
        "meas": S.event_ladder(PM, 1.0, dt=2.5, ce_floor=10.0, keep_f=2),
        "bn": S.event_ladder(cf.parameters(s, "tuned", b_n=PM["b_n"]), 1.0, dt=2.5, ce_floor=10.0, keep_f=2)}
+VIIb_set = cf.parameters(s, "tuned", b_n=PM["b_n"], b_s=PM["b_s"], b_p=PM["b_p"])
+LEVEL = {fl: S.event_ladder(VIIb_set, 1.0, fs=(2, 4), dt=2.5, ce_floor=fl) for fl in (100.0, 1.0)}      # the depletion level moved from 10 mol/m3
 ALONE = {k: S.event_ladder(cf.parameters(s, "tuned", **{f"b_{k}": PM[f"b_{k}"]}), 1.0, ce_floor=10.0, keep_f=2) for k in ("p", "s")}
 lap("depletion and single-exponent ladders")
 SENS = {(k, p): S.sensitivity(dict(PT, Dsn=DSN[k]), CRATE[k], p) for k in ("C2", "1C", "1p5C") for p in ("Dsn", "Dsp", "b")}
@@ -305,6 +307,8 @@ plt.tight_layout(); plt.show()
 RUN = {"1C": L1["by_f"][2]["run"], "C2": EV["C2"]["run"], "1p5C": EV["1p5C"]["run"]}
 VREST = {k: S.rest(RUN[k]) for k in RUN}
 GAP = {k: VREST[k] - cf.ocv_path(PT if k == "1C" else dict(PT, Dsn=DSN[k]), RUN[k]["Q"]) for k in RUN}
+gap1h = S.rest(RUN["1C"], duration=3600.0) - cf.ocv_path(PT, RUN["1C"]["Q"])
+tau_gap = 3600.0 / np.log(abs(gap1h / GAP["1C"]))      # decay time of the gap to the OCV path between the 1 h and 2 h rests
 lap("2 h rests")
 slope = rows["B_1C_dOCV_dQ_at_Qcut_V_per_Ah"]
 mv_per_pct = -slope * Qcut["1C"] * 0.01 * 1e3
@@ -324,14 +328,18 @@ After the two-hour rest the voltage equals the OCV path at the discharged charge
 
 # %% [markdown]
 # **Why the rest voltage is the OCV at the discharged charge (C3).** With zero current the lithium in each electrode is fixed at its
-# value after the discharge (each electrode's charge balance), and after a rest long against the slowest particle mode every
-# particle is uniform at that content. The hypothesis is a rest much longer than $R^2/(\mu_1^2D_s)$, $\tan\mu_1 = \mu_1$, which the cell
-# below evaluates. So tuning $D_{s,n}$ per rate "to match the final voltage" (the voltage after relaxation) is a fit of the discharged
-# charge.
+# value after the discharge (each electrode's charge balance), and a complete rest leaves every particle uniform and all particles of an
+# electrode at the same content. This is an identity of the model; the gap after a finite rest measures the rest. The slowest mode is not
+# the zero-flux mode of one particle, $R^2/(\mu_1^2D_s)$ with $\tan\mu_1 = \mu_1$, but the exchange between positive particles, whose
+# surfaces stay near a common value: the cell below measures its decay time from the gaps after 1 h and 2 h. In the model $D_{s,n}$
+# therefore moves the voltage after relaxation only through the discharged charge. Reading the paper's "final voltage" as that voltage is
+# the page's reading; the paper notes that the diffusion coefficients "affect both the discharge period and the final concentration"
+# (p. 17).
 
 # %%
 md(f"""$\\mu_1$ = {rows['A_mu1_sphere']:.5f}; slowest particle mode {rows['A_tau_relax_p_s']:.1f} s (positive, $D_{{s,p}}$ = 4e-15) and
-{rows['A_tau_relax_n_1C_s']:.1f} s (negative at 1C) against a {S.T_REST:.0f} s rest.""")
+{rows['A_tau_relax_n_1C_s']:.1f} s (negative at 1C) against a {S.T_REST:.0f} s rest. The gap to the OCV path decays with {tau_gap:.0f} s between the 1 h and 2 h rests,
+{tau_gap / rows['A_tau_relax_p_s']:.1f} times the zero-flux particle mode.""")
 DR = {}
 for k in ("C2", "1p5C"):
     r = S.discharge(dict(PT, Dsn=DSN[k]), 2, 1.0, 10.0)
@@ -347,8 +355,8 @@ md(f"""At 1C with the C/2 diffusivity ({DSN['C2']:.2g}) the cell passes {DR['C2'
 # set, and for one Table VII exponent at a time with the others at 1.5.
 
 # %%
-cases = [("Table VII b, rest tuned", DEP["VIIb"]["run"]), ("measured set", DEP["meas"]["run"]), ("b_n = 2.91 alone", DEP["bn"]["run"]),
-         ("b_p = 2.43 alone", ALONE["p"]["run"]), ("b_s = 2.57 alone", ALONE["s"]["run"]), ("b = 1.5 (tuned)", RUN["1C"])]
+cases = [("Table VII b, rest tuned", DEP["VIIb"]["run"]), ("measured set", DEP["meas"]["run"]), (f"b_n = {PM['b_n']:.2f} alone", DEP["bn"]["run"]),
+         (f"b_p = {PM['b_p']:.2f} alone", ALONE["p"]["run"]), (f"b_s = {PM['b_s']:.2f} alone", ALONE["s"]["run"]), ("b = 1.5 (tuned)", RUN["1C"])]
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
 for lab, r in cases:
     ax[0].semilogy(r["t"] / 60, r["ce_min"], label=lab)
@@ -363,7 +371,8 @@ plt.tight_layout(); plt.show()
 b15_min = L1["by_f"][2]["ce_trace_min"]
 eb = {k: rows[f"A_eps_b_{k}_meas"] for k in "nsp"}
 md(f"""With the Table VII exponents (rest tuned) the electrolyte at the positive collector reaches 10 mol m⁻³ after {DEP['VIIb']['rich']:.1f} s
-({DEP['VIIb']['rich'] / 60:.1f} min); with the whole measured set after {DEP['meas']['rich']:.1f} s. With $b_n$ = 2.91 alone it depletes after
+({DEP['VIIb']['rich'] / 60:.1f} min); with the whole measured set after {DEP['meas']['rich']:.1f} s. For the Table VII exponents a depletion level of 100 to 1 mol m⁻³ instead
+of 10 gives {LEVEL[100.0]['rich']:.1f} to {LEVEL[1.0]['rich']:.1f} s (f = 2 and 4 Richardson). With $b_n$ = {PM['b_n']:.2f} alone it depletes after
 {DEP['bn']['rich']:.1f} s; with $b_p$ alone or $b_s$ alone it does not deplete before 2.5 V (smallest $c_e$ at the cut-off {ALONE['p']['rich_ce']:.1f} and
 {ALONE['s']['rich_ce']:.1f} mol m⁻³). With b = 1.5 the smallest $c_e$ over the 1C discharge (all step ends, f = 2) is {b15_min:.1f} mol m⁻³. The measured
 $\\varepsilon^b$ is {eb['n']:.4f} in the negative against {eb['s']:.4f} (separator) and {eb['p']:.4f} (positive): salt released in the negative cannot
@@ -396,9 +405,16 @@ L1b = S.ladder_1c(PT, fs=(2,), dt=10.0)                       # the undefected b
 var = S.discharge(dict(PT, bv_factor=1.0), 2, 1.0, 10.0, nodes=S.GRID_NODES)
 dV_bv = float(np.max(L1b["by_f"][2]["Vgrid"] - np.array([var["model"].voltage(var["nodes"][t], var["I"]) for t in S.GRID_NODES])))
 dQ_bv = var["Q"] / L1b["by_f"][2]["Q"] - 1
+def bv_ratios(bvf):
+    """At 1.5C: S_Dsn / S_Dsp and |S_b| / S_Dsn with the Butler-Volmer prefactor ``bvf`` (2 is eq. 15, 1 is Table I as printed)."""
+    P = dict(PT, Dsn=DSN["1p5C"], bv_factor=bvf)
+    a, b, c = (S.sensitivity(P, 1.5, k) for k in ("Dsn", "Dsp", "b"))
+    return a / b, abs(c) / a
+BV15 = bv_ratios(1.0)
 lap("Table I Butler-Volmer variant")
 md(f"""With the Table I prefactor (no factor 2) the 1C voltage is up to {1e3 * dV_bv:.1f} mV lower over the nodes 300 to 3300 s and the capacity changes by
-{100 * dQ_bv:.2f} %; the printed 1C RMSE is {RMSE['1C']:.0f} mV. The page decides nothing about which form the paper's code used.""")
+{100 * dQ_bv:.2f} %; the printed 1C RMSE is {RMSE['1C']:.0f} mV. The page decides nothing about which form the paper's code used.
+With the Table I form at 1.5C the diffusivity ratio is {BV15[0]:.2f} (against {SR['1p5C']:.2f}) and the Bruggeman ratio {BV15[1]:.2f} (against {SB['1p5C']:.2f}): the readings keep their sign.""")
 
 # %% [markdown]
 # ## Validation
@@ -408,8 +424,9 @@ md(f"""With the Table I prefactor (no factor 2) the 1C voltage is up to {1e3 * d
 # against the check rows (the contract above, and a bound on the largest deviation in units of each row's rtol). **V4** C3 (the rest)
 # and C4 (the low-rate limit). **V5** round-off companions: salt and lithium per electrode against the charge passed, at most 1e-12,
 # each at least 100 times below the finest grid difference of t_cut. **LU** the cached-factorisation route against a fresh
-# factorisation at every iteration (f = 1, 1C to 600 s). The paper-grid statement (p. 5): "we did not observe noticeable variations"
-# with finer meshes; tested as the largest |V(f = 2) - V(Richardson)| at 300, 600, ..., 3300 s against 3.6 mV.
+# factorisation at every iteration (f = 1, 1C to 600 s). The paper-grid statement (pp. 5-6): "we did not observe noticeable variations"
+# with finer meshes; tested as the largest |V(f = 2) - V(Richardson)| at 300, 600, ..., 3300 s against 3.6 mV. Outside that window (the first
+# steps and the knee before the cut-off) the difference is larger; it is reported as two separate values.
 
 # %%
 TL = S.time_ladder(PT)
@@ -424,11 +441,14 @@ comp = max(abs(v) for f in L1["fs"] for v in L1["by_f"][f]["comp"].values())
 tdiff = abs(L1["by_f"][4]["t_cut"] / L1["by_f"][2]["t_cut"] - 1)
 pg = {f: float(np.max(np.abs(L1["by_f"][f]["Vgrid"] - L1["rich_grid"]))) for f in (1, 2)}
 pg_dt = abs(L1["by_f"][2]["t_cut"] / Rv["t_cut"] - 1)
+RG = {f: S.discharge(PT, f, 1.0, 10.0) for f in (1, 2, 4)}            # step ends every 10 s, for the start and the knee
+pg_start, pg_end = (1e3 * x for x in S.step_end_edges(RG))
 v3 = max(abs(dev_rows[n]) / r for n, r in load_data("check_values.csv", page=PAGE).set_index("name")["rtol"].items() if n.startswith("B_1C"))
 md(f"""V1 orders: V(600) {v1['V600']:.3f}, V(3000) {v1['V3000']:.3f}, t_cut {v1['t_cut']:.3f}. V2: {int(np.sum(v2 > 1.9))} of {v2.size} orders inside the window
 (the smallest, {v2.min():.3f}, from dt = 40, 20, 10 s, is a miss and is recorded as one); orders V(600) {', '.join(f'{o:.3f}' for o in v2[0])}; V(3000) {', '.join(f'{o:.3f}' for o in v2[1])}.
 Largest deviation of the 1C rows from the check table: {v3:.2f} of their rtol. Companions: largest {comp:.1e} (bound 1e-12) against a finest relative t_cut difference of
 {tdiff:.1e}. Cached against fresh factorisation: {lu_gap:.1e} V at 600 s. Paper grid: {1e3 * pg[2]:.2f} mV (f = 1: {1e3 * pg[1]:.2f} mV) against 3.6 mV, t_cut {pg_dt:.1e} relative.
+At the step ends outside 300 to 3300 s the paper grid is {pg_start:.1f} mV off at the first steps (up to 290 s) and {pg_end:.1f} mV before the cut-off (after 3300 s).
 Low rate: mean gaps {', '.join(f'{1e3 * LOW['gaps'][c]:.3f}' for c in LOW['gaps'])} mV at C/20, C/40, C/80, order {float(np.ravel(LOW['orders'])[0]):.3f}, limit at I = 0 {1e3 * LOW['limit']:.4f} mV.""")
 
 # %% [markdown]
@@ -442,11 +462,12 @@ Low rate: mean gaps {', '.join(f'{1e3 * LOW['gaps'][c]:.3f}' for c in LOW['gaps'
 ROWS = ["c_max,n = 33133 and c_max,p = 63104 in the measured set", "x_n at 100 % SOC = 0.8014", "x_p at 0 % SOC = 0.9184", "c_max,p = 51765 in the tuned set",
         "x_n at 0 % SOC = 0.0379", "x_n at 100 % SOC = 0.6014 (OCV ends only)", "S_n = 54.09 cm2 in Table VI", "j0_n(25 C) = 3.03e-2 in eq. 20",
         "j0_p(25 C) = 2.70e-1 in eq. 20", "length 1.580 and width 6.50e-2 (one more printed digit)", "b_n = 2.0 with b_p, b_s at Table VII",
-        "b_n = 2.91 alone in the b = 1.5 run", "b_n = 2.2 alone", "b_p = 3.5 alone", "b_s = 4.0 alone", "D_s,n x 10 at every rate",
+        f"b_n = {PM['b_n']:.2f} alone in the b = 1.5 run", "b_n = 2.2 alone", "b_p = 3.5 alone", "b_s = 4.0 alone", "D_s,n x 10 at every rate",
         "D_e x 3 at 1.5C", "rest of 300 s", "c_max,n = 29583 in the OCV path only", "D_s,p = 1.48e-15 in the relaxation time",
         "f = 1 as the paper grid", "C/40 run at C/30", "OCV path + 1 mV (closed-form route only)", "surface value from the last shell",
         "backward Euler", "t+ = 0.2694 (page model only)", "c_e = c_e0 at x = L", "particle surface flux 1 % high (particles only)",
-        "bv_factor = 1.9 in the variant", "fresh-LU route only: t+ = 0.2694", "D_s,n = 3.3e-14 at C/2 and 1.5C"]
+        "bv_factor = 1.9 in the variant", "fresh-LU route only: t+ = 0.2694", "D_s,n = 3.3e-14 at C/2 and 1.5C",
+        "D_s,p x 2 in the 1C run and its rests"]
 claims.define_rows(ROWS)
 TOL_RICH = 1e-5
 
@@ -458,6 +479,7 @@ claims.value("k1_tuned_window", QT["cell"], rtol=1e-9, unit="Ah")
 claims.bound("k1_tuned_nominal_3pct", QT["cell"], min=4.85, max=5.15, basis="chosen", unit="Ah", note="tuned window within 3 % of the rated 5 Ah, fixed before the run")
 claims.value("k1_tuned_lo_corner", tun_lo, rtol=1e-9, unit="Ah")
 claims.value("k1_tuned_hi_corner", tun_hi, rtol=1e-9, unit="Ah")
+claims.value("k1_tuned_hi_corner_area", cf.capacity_corner(s, "tuned", 1, "n", area_printed=True), rtol=1e-9, unit="Ah")
 claims.exact("k1_tuned_corners_within_3pct", bool(4.85 <= tun_lo and tun_hi <= 5.15), margin=abs(tun_hi - 5.15), min_margin=0.005,
              note="the planned verdict 'within 3 % at both corners' at the printed half units: a miss at the upper corner, recorded as a miss")
 claims.bound("k2_NP_meas", abs(1 - QM["NP"]), max=0.02, basis="chosen", note="measured windows balanced to 2 %, fixed before the run")
@@ -488,6 +510,8 @@ claims.value("k4_kn_ratio_value", rows["A_k_n_printed_over_eq20"], rtol=1e-9)
 claims.value("c6_j0p_over", rows["A_j0_p_model_over_TableVI"], rtol=1e-9)
 claims.value("c6_j0n_over", rows["A_j0_n_model_over_TableVI"], rtol=1e-9)
 claims.value("a2_bv_dV_mV", 1e3 * dV_bv, rtol=1e-3)
+claims.value("a2_bv_ratio_1p5C", BV15[0], rtol=0.03)
+claims.value("a2_bv_bratio_1p5C", BV15[1], rtol=0.03)
 
 # ---- R2
 for k in CRATE:
@@ -495,12 +519,15 @@ for k in CRATE:
 claims.bound("k9_rest_gap_max", max(abs(v) for v in GAP.values()), max=1e-6, basis="theory", unit="V", note="C3: rest voltage minus OCV path at the discharged charge, three rates, f = 2; Newton and the 2 h rest relaxation set the residue")
 claims.value("k9_mV_per_pct", mv_per_pct, rtol=1e-4)
 claims.value("k9_tau_p", rows["A_tau_relax_p_s"], rtol=1e-9, unit="s")
+claims.value("k9_gap_decay_s", tau_gap, rtol=0.02, unit="s")
 for k in ("C2", "1p5C"):
     claims.value(f"r2_1C_Q_with_{k}", DR[k]["Q"], rtol=1e-6, unit="Ah")
     claims.value(f"r2_1C_Vocv_with_{k}", DR[k]["Vocv"], rtol=1e-6, unit="V")
 
 # ---- R3
 claims.value("k5_tdep_VIIb", DEP["VIIb"]["rich"], rtol=1e-3, unit="s")
+claims.value("k5_tdep_level100", LEVEL[100.0]["rich"], rtol=3e-3, unit="s")
+claims.value("k5_tdep_level1", LEVEL[1.0]["rich"], rtol=3e-3, unit="s")
 claims.bound("k5_tdep_VIIb_10min", DEP["VIIb"]["rich"], max=600.0, basis="chosen", unit="s", note="'a few minutes' read as at most 10 min")
 claims.value("k5_tdep_meas", DEP["meas"]["rich"], rtol=2e-3, unit="s")
 claims.bound("k5_tdep_meas_10min", DEP["meas"]["rich"], max=600.0, basis="chosen", unit="s", note="'a few minutes' read as at most 10 min")
@@ -531,12 +558,14 @@ for nm in ("V600", "V3000", "t_cut"):
     claims.bound(f"v1_order_{nm}", v1[nm], min=1.9, max=2.1, basis="theory", note="second-order scheme; window fixed before the run")
 v2_in = claims.count("v2_orders_above_1p9", v2.ravel(), 1.9, min_margin=0.005, relative=False, note="orders of V(600) and V(3000) above the lower end of the window fixed before the run; a miss is recorded, not re-windowed")
 claims.value("v2_order_min", v2.min(), rtol=1e-3)
-claims.bound("v2_order_max", v2.max(), min=1.9, max=2.1, basis="theory", note="BDF2; every order of V(600) and V(3000)")
+claims.bound("v2_order_max", v2.max(), min=1.9, max=2.1, basis="theory", note="BDF2; the largest of the four orders of V(600) and V(3000); the smallest is v2_order_min")
 claims.bound("v3_dev_in_rtol", v3, max=1.0, basis="tolerance", note="largest |deviation| of the 1C check rows in units of their rtol")
 claims.bound("v5_companion", comp, max=1e-12, basis="tolerance", note="salt and lithium per electrode against the charge passed, f = 1, 2, 4")
 claims.bound("v5_margin", tdiff / comp, min=100.0, basis="chosen", note="finest relative t_cut difference over the companion")
 claims.bound("v_lu_gap", lu_gap, max=1e-8, basis="tolerance", unit="V", note="cached against fresh factorisation, V at 600 s, f = 1; newton tol 1e-11")
 claims.bound("k10_paper_grid_mV", 1e3 * pg[2], max=3.6, basis="chosen", note="'noticeable' read as 10 % of the smallest RMSE of Table VIII (36 mV)")
+claims.value("k10_start_mV", pg_start, rtol=0.05, unit="mV")
+claims.value("k10_end_mV", pg_end, rtol=0.05, unit="mV")
 claims.bound("k10_paper_grid_dtcut", pg_dt, max=1e-3, basis="chosen", note="relative t_cut change within 1e-3")
 claims.bound("k11_order", float(np.ravel(LOW["orders"])[0]), min=0.95, max=1.05, basis="theory", note="the gap to the OCV path is O(I)")
 claims.bound("k11_limit_mV", abs(1e3 * LOW["limit"]), max=0.05, basis="theory", note="first-order Richardson of the gap to I = 0 (window 0.05 mV)")
@@ -560,7 +589,8 @@ rec(R[0], "k1_meas_window", cf.capacities(cf.parameters(s0, "measured"))["cell"]
 rec(R[0], "k1_meas_short_pct", 100 * (1 - cf.capacities(cf.parameters(s0, "measured"))["cell"] / 5))
 s1 = ss(x100_n="0.8014")
 for nm, v in (("k1_tuned_window", cf.capacities(cf.parameters(s1))["cell"]), ("k1_tuned_nominal_3pct", cf.capacities(cf.parameters(s1))["cell"]),
-              ("k1_tuned_lo_corner", cf.capacity_corner(s1, "tuned", -1, "n")), ("k1_tuned_hi_corner", cf.capacity_corner(s1, "tuned", 1, "n"))):
+              ("k1_tuned_lo_corner", cf.capacity_corner(s1, "tuned", -1, "n")), ("k1_tuned_hi_corner", cf.capacity_corner(s1, "tuned", 1, "n")),
+              ("k1_tuned_hi_corner_area", cf.capacity_corner(s1, "tuned", 1, "n", area_printed=True))):
     rec(R[1], nm, v)
 rec(R[2], "k2_NP_meas", abs(1 - cf.capacities(cf.parameters(ss(x0_p="0.9184"), "measured"))["NP"]))
 rec(R[3], "k2_xp_at_xn0_tuned", cf.capacities(cf.parameters(ss(tuned_cmax_p=s["cmax_p"])))["xp_at_xn0"])
@@ -591,6 +621,9 @@ rec(R[10], "k5_tdep_VIIb", S.shifted(DEP["VIIb"]["rich"], d10["rich"], base12["V
 rec(R[10], "k5_tdep_VIIb_10min", S.shifted(DEP["VIIb"]["rich"], d10["rich"], base12["VIIb"]))
 rec(R[10], "k5_tdep_meas", S.shifted(DEP["meas"]["rich"], d10m["rich"], base12["meas"]))
 rec(R[10], "k5_tdep_meas_10min", S.shifted(DEP["meas"]["rich"], d10m["rich"], base12["meas"]))
+for nm, fl in (("k5_tdep_level100", 100.0), ("k5_tdep_level1", 1.0)):      # claim plus the effect of b_n = 2.0 on the step of the rows (dt 10 s)
+    lv = [S.event_ladder(cf.parameters(s, "tuned", b_n=bn, b_s=PM["b_s"], b_p=PM["b_p"]), 1.0, fs=(2, 4), dt=10.0, ce_floor=fl)["rich"] for bn in (PM["b_n"], 2.0)]
+    rec(R[10], nm, S.shifted(LEVEL[fl]["rich"], lv[1], lv[0]))
 d11 = S.discharge(cf.parameters(s, "tuned", b_n=PM["b_n"]), 2, 1.0, 10.0, ce_floor=10.0)
 rec(R[11], "k5_b15_cemin", float(d11["ce_min"].min()))
 a12 = S.event_ladder(cf.parameters(s, "tuned", b_n=2.2), 1.0, fs=(2,), ce_floor=10.0)
@@ -606,8 +639,8 @@ S15 = {(k, p): S.sensitivity(dict(PT, Dsn=10 * DSN[k]), CRATE[k], p) for k in CR
 SR15 = {k: S15[(k, "Dsn")] / S15[(k, "Dsp")] for k in CRATE}
 for k in CRATE:
     rec(R[15], f"k7_ratio_{k}", SR15[k])
-for k in ("C2", "1C"):      # S_b held at its undefected value: the row moves the denominator
-    rec(R[15], f"k8_bratio_{k}", abs(SENS[(k, "b")]) / S15[(k, "Dsn")])
+for k in ("C2", "1C"):      # numerator and denominator from the one defected parameter set (D_s,n x 10)
+    rec(R[15], f"k8_bratio_{k}", abs(S.sensitivity(dict(PT, Dsn=10 * DSN[k]), CRATE[k], "b")) / S15[(k, "Dsn")])
 rec(R[15], "k7_neg_more_sensitive", int(sum(v > 1 for v in SR15.values())))
 P16 = dict(PT, Dsn=DSN["1p5C"], De_factor=3.0)
 SB16 = abs(S.sensitivity(P16, 1.5, "b")) / S.sensitivity(P16, 1.5, "Dsn")
@@ -622,6 +655,7 @@ rec(R[18], "k9_mV_per_pct", -cf.ocv_slope(P18, Qcut["1C"]) * Qcut["1C"] * 0.01 *
 for k in ("C2", "1p5C"):
     rec(R[18], f"r2_1C_Vocv_with_{k}", cf.ocv_path(P18, DR[k]["Q"]))
 rec(R[19], "k9_tau_p", PT["Rp"] ** 2 / (rows["A_mu1_sphere"] ** 2 * PM["Dsp"]))
+rec(R[20], "k10_start_mV", 1e3 * S.step_end_edges(RG, coarse=1)[0]); rec(R[20], "k10_end_mV", 1e3 * S.step_end_edges(RG, coarse=1)[1])
 rec(R[20], "k10_paper_grid_mV", 1e3 * pg[1]); rec(R[20], "k10_paper_grid_dtcut", abs(L1["by_f"][1]["t_cut"] / Rv["t_cut"] - 1))
 for k in ("C2", "1p5C"):
     rec(R[20], f"r2_1C_Q_with_{k}", S.discharge(dict(PT, Dsn=DSN[k]), 1, 1.0, 10.0)["Q"])
@@ -653,12 +687,18 @@ c27 = S.discharge(PT, 1, 1.0, 10.0, model_kw={"js_factor": 1.01})
 rec(R[27], "v5_companion", max(abs(v) for v in S.companions(c27).values()))
 v28 = S.discharge(dict(PT, bv_factor=1.9), 2, 1.0, 10.0, nodes=S.GRID_NODES)
 rec(R[28], "a2_bv_dV_mV", 1e3 * float(np.max(L1b["by_f"][2]["Vgrid"] - np.array([v28["model"].voltage(v28["nodes"][t], v28["I"]) for t in S.GRID_NODES]))))
+BV28 = bv_ratios(1.9)
+rec(R[28], "a2_bv_ratio_1p5C", BV28[0]); rec(R[28], "a2_bv_bratio_1p5C", BV28[1])
 f29 = S.discharge(dict(PT, tplus=0.2694), 1, 1.0, 2.5, nodes=(600.0,), t_end=600.0, fresh=True)
 rec(R[29], "v_lu_gap", abs(f29["model"].voltage(f29["y"], f29["I"]) - cached["model"].voltage(cached["y"], cached["I"])))
 for k in ("C2", "1p5C"):
     d30 = S.discharge(dict(PT, Dsn=PT["Dsn"]), 2, CRATE[k], 10.0 / CRATE[k])
     rec(R[30], f"r2_Q_{k}", S.shifted(Qcut[k], d30["Q"], RUN[k]["Q"]))
 lap("break rows 23-30")
+r31 = S.discharge(dict(PT, Dsp=2 * PT["Dsp"]), 2, 1.0, 2.5)          # the 1C run of RUN, with the positive diffusivity doubled
+g31 = {d: S.rest(r31, duration=d) - cf.ocv_path(PT, r31["Q"]) for d in (3600.0, S.T_REST)}
+rec(R[31], "k9_gap_decay_s", 3600.0 / np.log(abs(g31[3600.0] / g31[S.T_REST])))
+lap("break row 31")
 
 # %% [markdown]
 # ## What pymrm adds

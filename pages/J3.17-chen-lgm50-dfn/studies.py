@@ -126,6 +126,23 @@ def time_ladder(P, dts=(40.0, 20.0, 10.0, 5.0), f=2, t_end=3000.0, scheme="BDF2"
     return {"values": vals, "orders": orders}      # rows: V(600), V(3000); columns: successive triples
 
 
+def step_end_edges(runs, coarse=2, dt=10.0, t_lo=300.0, t_hi=3300.0):
+    """Largest |V(coarse) - V_Richardson| (V) at the step ends before ``t_lo`` and after ``t_hi``.
+
+    ``runs`` maps f to a discharge on the step ``dt``; the Richardson value is formed from
+    f = 2 and 4 at every step end below the earliest cut-off of the grids involved. Returns (start, end)."""
+    t_end = min(runs[f]["t_end"] for f in {coarse, 2, 4})
+    ts = [dt * k for k in range(1, int(np.floor((t_end - 1e-9) / dt)) + 1)]
+
+    def at(f, t):
+        i = int(np.argmin(np.abs(np.asarray(runs[f]["t"]) - t)))
+        assert abs(runs[f]["t"][i] - t) < 1e-6, (f, t)
+        return runs[f]["V"][i]
+
+    err = {t: abs(at(coarse, t) - (at(4, t) + (at(4, t) - at(2, t)) / 3.0)) for t in ts}
+    return max(e for t, e in err.items() if t < t_lo), max(e for t, e in err.items() if t > t_hi)
+
+
 def sensitivity(P, crate, key, f=2, dt=None, step=0.1):
     """S = dln Q_cut / dln p by central differences of +-``step`` in ln p, every other
     parameter fixed and the coupled model re-solved; ``key="b"`` scales all three

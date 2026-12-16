@@ -114,20 +114,22 @@ def capacities(P):
                 xp_at_xn0=P["xp100"] + Qn / Qp_full)
 
 
-def capacity_corner(s, which, side, electrode):
+def capacity_corner(s, which, side, electrode, area_printed=False):
     """Window capacity (Ah) of one electrode with every printed input moved by half a
-    unit in one direction: ``side=+1`` the largest, ``-1`` the smallest window."""
+    unit in one direction: ``side=+1`` the largest, ``-1`` the smallest window. The plate
+    area is length times width, or with ``area_printed`` the printed area itself."""
     def v(key):
         return float(s[key]) + side * half_unit(s[key])
+    area = v("area") if area_printed else v("length") * v("width")
     pre = "tuned_" if which == "tuned" else ""
     if electrode == "n":
         cm = s[f"{pre}cmax_n"] if which == "tuned" else s["cmax_n"]
         dx = (float(s["x100_n"]) + side * half_unit(s["x100_n"])) - (float(s["x0_n"]) - side * half_unit(s["x0_n"]))
-        return window(float(cm) + side * half_unit(cm), v("act_n") / 100, v("L_n"), v("length") * v("width"), dx)
+        return window(float(cm) + side * half_unit(cm), v("act_n") / 100, v("L_n"), area, dx)
     cm = s["tuned_cmax_p"] if which == "tuned" else s["cmax_p"]
     x100 = s["tuned_xp100"] if which == "tuned" else s["x100_p"]
     dx = (float(s["x0_p"]) + side * half_unit(s["x0_p"])) - (float(x100) - side * half_unit(x100))
-    return window(float(cm) + side * half_unit(cm), v("act_p") / 100, v("L_p"), v("length") * v("width"), dx)
+    return window(float(cm) + side * half_unit(cm), v("act_p") / 100, v("L_p"), area, dx)
 
 
 # -- OCV path and bands (C2, C3) ------------------------------------------------------

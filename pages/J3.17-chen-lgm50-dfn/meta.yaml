@@ -40,7 +40,7 @@ origin_not_consulted:
     note: "Cited by Chen et al. for literature activation energies and exchange currents; the page is isothermal and uses none of their numbers."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 191
+runtime_seconds: 247
 datasets:
   - chen-2020-table6.csv
   - chen-2020-table7.csv
@@ -51,7 +51,7 @@ datasets:
 
 validation:
   - "contract: all 110 rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
-  - "grid ladder f = 1, 2, 4 at 1C: observed orders of V(600), V(3000) and t_cut inside [1.9, 2.1]; time ladder dt = 40 to 5 s: 3 of 4 orders inside the window, the coarsest V(3000) order 1.890 <!-- claim: v2_order_min --> recorded as a miss"
+  - "grid ladder f = 1, 2, 4 at 1C: observed orders of V(600), V(3000) and t_cut inside [1.9, 2.1]; time ladder dt = 40 to 5 s: 3 <!-- claim: v2_orders_above_1p9 --> of 4 orders inside the window, the coarsest V(3000) order 1.890 <!-- claim: v2_order_min --> recorded as a miss"
   - "the 2 h rest voltage equals the OCV path at the discharged charge within 1e-6 V at three rates (here 6.5e-8 <!-- claim: k9_rest_gap_max --> V); the low-rate gap to the OCV path is first order in the current"
   - "round-off companions: salt and lithium per electrode against the charge passed at most 1e-12; cached against fresh factorisation 1e-8 V"
 

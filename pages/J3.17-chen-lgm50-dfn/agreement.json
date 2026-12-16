@@ -55,6 +55,12 @@
       "rtol": 1e-09,
       "unit": "Ah"
     },
+    "k1_tuned_hi_corner_area": {
+      "kind": "value",
+      "value": 5.130526141335131,
+      "rtol": 1e-09,
+      "unit": "Ah"
+    },
     "k1_tuned_corners_within_3pct": {
       "kind": "exact",
       "value": false,
@@ -146,6 +152,16 @@
       "value": 54.60166713274983,
       "rtol": 0.001
     },
+    "a2_bv_ratio_1p5C": {
+      "kind": "value",
+      "value": 1.1401011388716018,
+      "rtol": 0.03
+    },
+    "a2_bv_bratio_1p5C": {
+      "kind": "value",
+      "value": 2.294677506887586,
+      "rtol": 0.03
+    },
     "r2_Q_C2": {
       "kind": "value",
       "value": 4.942914142245297,
@@ -183,6 +199,12 @@
       "rtol": 1e-09,
       "unit": "s"
     },
+    "k9_gap_decay_s": {
+      "kind": "value",
+      "value": 786.2505362350736,
+      "rtol": 0.02,
+      "unit": "s"
+    },
     "r2_1C_Q_with_C2": {
       "kind": "value",
       "value": 4.789819078362043,
@@ -211,6 +233,18 @@
       "kind": "value",
       "value": 266.6794712179144,
       "rtol": 0.001,
+      "unit": "s"
+    },
+    "k5_tdep_level100": {
+      "kind": "value",
+      "value": 171.08035644281725,
+      "rtol": 0.003,
+      "unit": "s"
+    },
+    "k5_tdep_level1": {
+      "kind": "value",
+      "value": 322.12418892959005,
+      "rtol": 0.003,
       "unit": "s"
     },
     "k5_tdep_VIIb_10min": {
@@ -360,7 +394,7 @@
       "min": 1.9,
       "max": 2.1,
       "basis": "theory",
-      "note": "BDF2; every order of V(600) and V(3000)"
+      "note": "BDF2; the largest of the four orders of V(600) and V(3000); the smallest is v2_order_min"
     },
     "v3_dev_in_rtol": {
       "kind": "bound",
@@ -397,6 +431,18 @@
       "max": 3.6,
       "basis": "chosen",
       "note": "'noticeable' read as 10 % of the smallest RMSE of Table VIII (36 mV)"
+    },
+    "k10_start_mV": {
+      "kind": "value",
+      "value": 14.117379406627162,
+      "rtol": 0.05,
+      "unit": "mV"
+    },
+    "k10_end_mV": {
+      "kind": "value",
+      "value": 6.147202382594141,
+      "rtol": 0.05,
+      "unit": "mV"
     },
     "k10_paper_grid_dtcut": {
       "kind": "bound",
@@ -442,6 +488,9 @@
       "x_n at 100 % SOC = 0.8014"
     ],
     "k1_tuned_hi_corner": [
+      "x_n at 100 % SOC = 0.8014"
+    ],
+    "k1_tuned_hi_corner_area": [
       "x_n at 100 % SOC = 0.8014"
     ],
     "k2_NP_meas": [
@@ -496,6 +545,12 @@
       "b_n = 2.0 with b_p, b_s at Table VII"
     ],
     "k5_tdep_meas_10min": [
+      "b_n = 2.0 with b_p, b_s at Table VII"
+    ],
+    "k5_tdep_level100": [
+      "b_n = 2.0 with b_p, b_s at Table VII"
+    ],
+    "k5_tdep_level1": [
       "b_n = 2.0 with b_p, b_s at Table VII"
     ],
     "k5_b15_cemin": [
@@ -559,6 +614,12 @@
     "k9_tau_p": [
       "D_s,p = 1.48e-15 in the relaxation time"
     ],
+    "k10_start_mV": [
+      "f = 1 as the paper grid"
+    ],
+    "k10_end_mV": [
+      "f = 1 as the paper grid"
+    ],
     "k10_paper_grid_mV": [
       "f = 1 as the paper grid"
     ],
@@ -611,6 +672,12 @@
     "a2_bv_dV_mV": [
       "bv_factor = 1.9 in the variant"
     ],
+    "a2_bv_ratio_1p5C": [
+      "bv_factor = 1.9 in the variant"
+    ],
+    "a2_bv_bratio_1p5C": [
+      "bv_factor = 1.9 in the variant"
+    ],
     "v_lu_gap": [
       "fresh-LU route only: t+ = 0.2694"
     ],
@@ -619,10 +686,13 @@
     ],
     "r2_Q_1p5C": [
       "D_s,n = 3.3e-14 at C/2 and 1.5C"
+    ],
+    "k9_gap_decay_s": [
+      "D_s,p x 2 in the 1C run and its rests"
     ]
   },
   "rows": {
-    "defined": 31,
-    "recorded": 31
+    "defined": 32,
+    "recorded": 32
   }
 }
