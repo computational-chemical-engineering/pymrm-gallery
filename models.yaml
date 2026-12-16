@@ -171,7 +171,7 @@ models:
       Taylor and Krishna plot composition points from the ternary Stefan tube of
       Carty and Schrodt (acetone, methanol, air). Under the page's rule, those points
       distinguish Maxwell-Stefan from the linear and separate binary Stefan profiles.
-      The vapour-vapour interaction remains undecided. Routes without the convective profile shape fail;
+      The vapour-vapour interaction is undecided under the page's rule and turns on one station. Routes without the common total flux fail;
       Maxwell-Stefan, Maxwell-Stefan without the acetone-methanol friction, the
       effective-diffusivity route of the book's Example 8.6.1 and constant Wilke
       diffusivities cannot be separated by the points although their fluxes differ.
