@@ -52,7 +52,7 @@ datasets:
 validation:
   - "contract: all 110 rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
   - "grid ladder f = 1, 2, 4 at 1C: observed orders of V(600), V(3000) and t_cut inside [1.9, 2.1]; time ladder dt = 40 to 5 s: 3 <!-- claim: v2_orders_above_1p9 --> of 4 orders inside the window, the coarsest V(3000) order 1.890 <!-- claim: v2_order_min --> recorded as a miss"
-  - "the 2 h rest voltage equals the OCV path at the discharged charge within 1e-6 V at three rates (here 6.5e-8 <!-- claim: k9_rest_gap_max --> V); the low-rate gap to the OCV path is first order in the current"
+  - "at the three tested rates the 2 h rest voltage is within 1e-6 V of the OCV at the discharged charge (largest gap 6.5e-8 <!-- claim: k9_rest_gap_max --> V); the mean gap to the OCV path has an observed order close to one across the tested low currents"
   - "round-off companions: salt and lithium per electrode against the charge passed at most 1e-12; cached against fresh factorisation 1e-8 V"
 
 adds: >
@@ -61,11 +61,12 @@ adds: >
   Nothing here is beyond scipy: the check values solve the same system with splu and a column-grouped finite-difference Jacobian.
 
 agreement: >
-  Not compared with measurements: the discharges are printed only as a figure (Fig. 17). The model reproduces the paper's own
-  statements: with the Table VII Bruggeman exponents the electrolyte at the positive collector depletes after 266.7 <!-- claim: k5_tdep_VIIb --> s
-  at 1C, and the negative diffusivity outweighs the positive one at all three rates.
+  Not compared with measurements: the discharges are printed only as a figure (Fig. 17). Under the page's readings, the Table VII
+  Bruggeman exponents with the rest of the set tuned bring the minimum electrolyte concentration to the chosen depletion threshold at
+  266.7 <!-- claim: k5_tdep_VIIb --> s at 1C, and discharge capacity is more sensitive to the negative diffusivity than to the positive
+  diffusivity at all three tested rates.
 
 caveats: >
   Isothermal DFN with the printed OCP fits (the paper's simulations interpolate unprinted OCV data); the factor 2 in Butler-Volmer, the depletion
-  level, the reading of "a few minutes" and "noticeable", and F and R are page choices (CHOSEN). The sensitivities are one at a time at
-  10 % on one grid.
+  level, the reading of "a few minutes" and "noticeable", and F and R are page choices (CHOSEN). The sensitivities use one-at-a-time steps of
+  ±0.1 in ln p on one grid.

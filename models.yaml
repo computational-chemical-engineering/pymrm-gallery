@@ -7165,13 +7165,13 @@ models:
     slug: chen-lgm50-dfn
     title: "DFN with a measured parameter set, LG M50 (Chen et al.): what the tuned parameters do"
     description: >
-      Chen et al. (2020) measure the parameters of a commercial 21700 cell (LG M50), tune eight of them until a
-      Doyle-Fuller-Newman model matches discharges at C/2, 1C and 1.5C, and print the set. The page builds the full
+      Chen et al. (2020) measure the parameters of a commercial 21700 cell (LG M50), tune eight of them to improve the
+      agreement of a Doyle-Fuller-Newman model with discharges at C/2, 1C and 1.5C, and print the set. The page builds the full
       P2D cell from the printed equations and numbers in pymrm, with solid diffusion in every particle, and tests what
       the paper says about its own model: that the measured Bruggeman exponents deplete the electrolyte within minutes
-      at 1C, and that the negative-electrode diffusivity is the more sensitive one. It shows that the tuned maximum
-      concentrations restore the rated capacity and that, in the model, the per-rate diffusivity moves the voltage after
-      relaxation only through the discharged charge, since the rest voltage is the open-circuit voltage at that charge.
+      at 1C, and that the negative-electrode diffusivity is the more sensitive one. It shows that the tuned stoichiometric
+      capacity window is close to the rated capacity and that, in the model, the per-rate diffusivity changes the fully
+      relaxed voltage only through the discharged charge, since that voltage is the open-circuit voltage at that charge.
     section: J
     status: planned
     tier: T1
@@ -7181,8 +7181,8 @@ models:
     predicts:
       - discharge voltage and capacity at C/2, 1C and 1.5C with the printed (tuned) parameter set
       - the capacity and electrode balance implied by the measured and the tuned parameter sets
-      - the time at which the electrolyte depletes with the measured Bruggeman exponents, and which exponent causes it
-      - the sensitivity of the discharged capacity and of the rest voltage to the two solid diffusivities and the Bruggeman exponents at each rate
+      - the time to the chosen depletion threshold with the measured Bruggeman exponents at 1C, and which measured exponent reaches that threshold when substituted alone into the tuned set
+      - the local sensitivity of discharged capacity to each solid diffusivity and to the common Bruggeman exponent at each tested rate, and the implied sensitivity of the fully relaxed voltage
     pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
     reference:
       authors: ["Chen, C.-H.", "Brosa Planella, F.", "O'Regan, K.", "Gastol, D.", "Widanage, W. D.", "Kendrick, E."]
