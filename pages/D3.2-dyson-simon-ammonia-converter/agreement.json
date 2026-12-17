@@ -580,6 +580,24 @@
       "kind": "exact",
       "value": true
     },
+    "r4_tin703_fail_total": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.0068249573449379805,
+      "min_margin": 1e-09
+    },
+    "r4_tin734_nonagree_total": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.005276497675284471,
+      "min_margin": 1e-09
+    },
+    "r4_c23rule_fail_total": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.007879814999237011,
+      "min_margin": 1e-09
+    },
     "r4_beds_total": {
       "kind": "exact",
       "value": 21,
@@ -596,13 +614,13 @@
       "kind": "exact",
       "value": 0.01,
       "structural": true,
-      "note": "the AGREE threshold of the verdict rule, fixed before the run; the count claims show what moving it does"
+      "note": "the AGREE threshold of the verdict rule, fixed in the plan, with the planner's check values known; the count claims show what moving it does"
     },
     "r4_fail_tol": {
       "kind": "exact",
       "value": 0.05,
       "structural": true,
-      "note": "the FAIL threshold of the verdict rule, fixed before the run"
+      "note": "the FAIL threshold of the verdict rule, fixed in the plan, with the planner's check values known"
     }
   },
   "quoted": {
@@ -1087,6 +1105,15 @@
     "r4_cp_high": [
       "heat capacities 5.0 and 9.0 instead of 6.3 and 7.7"
     ],
+    "r4_tin703_fail_total": [
+      "variant inlet 673.15 K"
+    ],
+    "r4_tin734_nonagree_total": [
+      "variant inlet 673.15 K"
+    ],
+    "r4_c23rule_fail_total": [
+      "C2.3 verdict thresholds with FAIL at 0.05"
+    ],
     "r4_cp_base": [
       "base heat capacity 9.0 instead of 7.0 in the bed 3 verdict"
     ],
@@ -1137,7 +1164,7 @@
     ]
   },
   "rows": {
-    "defined": 33,
-    "recorded": 33
+    "defined": 35,
+    "recorded": 35
   }
 }

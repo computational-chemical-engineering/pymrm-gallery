@@ -1,0 +1,698 @@
+{
+  "page": "J3.17",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "k1_meas_window": {
+      "kind": "value",
+      "value": 4.545013943663154,
+      "rtol": 1e-09,
+      "unit": "Ah"
+    },
+    "k1_meas_short_pct": {
+      "kind": "value",
+      "value": 9.099721126736926,
+      "rtol": 1e-09
+    },
+    "k1_meas_upper_corner": {
+      "kind": "bound",
+      "value": 4.6284212651073515,
+      "max": 4.75,
+      "basis": "chosen",
+      "unit": "Ah",
+      "note": "the measured set falls short of 5 Ah even at the upper half-unit corner; 4.75 = 5 % below the rating, fixed before the run"
+    },
+    "k1_tuned_window": {
+      "kind": "value",
+      "value": 5.0904217623429435,
+      "rtol": 1e-09,
+      "unit": "Ah"
+    },
+    "k1_tuned_nominal_3pct": {
+      "kind": "bound",
+      "value": 5.0904217623429435,
+      "min": 4.85,
+      "max": 5.15,
+      "basis": "chosen",
+      "unit": "Ah",
+      "note": "tuned window within 3 % of the rated 5 Ah, fixed before the run"
+    },
+    "k1_tuned_lo_corner": {
+      "kind": "value",
+      "value": 4.998128153480943,
+      "rtol": 1e-09,
+      "unit": "Ah"
+    },
+    "k1_tuned_hi_corner": {
+      "kind": "value",
+      "value": 5.183828687864332,
+      "rtol": 1e-09,
+      "unit": "Ah"
+    },
+    "k1_tuned_hi_corner_area": {
+      "kind": "value",
+      "value": 5.130526141335131,
+      "rtol": 1e-09,
+      "unit": "Ah"
+    },
+    "k1_tuned_corners_within_3pct": {
+      "kind": "exact",
+      "value": false,
+      "margin": 0.033828687864331464,
+      "min_margin": 0.005,
+      "note": "the planned verdict 'within 3 % at both corners' at the printed half units: a miss at the upper corner, recorded as a miss"
+    },
+    "k2_NP_meas": {
+      "kind": "bound",
+      "value": 0.012155923864220264,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "measured windows balanced to 2 %, fixed before the run"
+    },
+    "k2_xp_at_xn0_tuned": {
+      "kind": "bound",
+      "value": 0.8529404585393597,
+      "max": 0.8784,
+      "basis": "chosen",
+      "note": "tuned positive stops at least 0.03 short of its printed 0 % limit"
+    },
+    "k3_ocv0_corner_mV": {
+      "kind": "bound",
+      "value": 4.096706300947489,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "|V - 2.5| at every rounding corner of the 0 % end within 10 mV"
+    },
+    "k3_ocv100_over_band": {
+      "kind": "bound",
+      "value": 0.39904750114244886,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "the 100 % end inside its rounding band"
+    },
+    "k3_band100_mV": {
+      "kind": "value",
+      "value": 17.763557505027197,
+      "rtol": 1e-06
+    },
+    "k3_band0_mV": {
+      "kind": "value",
+      "value": 1.7609112147812749,
+      "rtol": 1e-06
+    },
+    "k4_tableVI_in_rounding": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.0001848392967651498,
+      "min_margin": 1e-05,
+      "note": "Table VI entries reproduced by eq. 18 within the half units of R_ct, j0 and S"
+    },
+    "k4_tableVI_worst_pct": {
+      "kind": "value",
+      "value": 0.2904707128691286,
+      "rtol": 1e-06
+    },
+    "k4_kp_ratio_dev": {
+      "kind": "bound",
+      "value": 0.00028939905559433043,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "printed m_p within 0.5 % of eq. 20"
+    },
+    "k4_kn_ratio": {
+      "kind": "bound",
+      "value": 1.0274606727703939,
+      "min": 1.005,
+      "basis": "chosen",
+      "note": "printed m_n more than 0.5 % above eq. 20 (outside rounding)"
+    },
+    "k4_kn_ratio_value": {
+      "kind": "value",
+      "value": 1.0274606727703939,
+      "rtol": 1e-09
+    },
+    "c6_j0p_over": {
+      "kind": "value",
+      "value": 1.218694827817942,
+      "rtol": 1e-09
+    },
+    "c6_j0n_over": {
+      "kind": "value",
+      "value": 1.1507573427610944,
+      "rtol": 1e-09
+    },
+    "a2_bv_dV_mV": {
+      "kind": "value",
+      "value": 54.60166713274983,
+      "rtol": 0.001
+    },
+    "a2_bv_ratio_1p5C": {
+      "kind": "value",
+      "value": 1.1401011388716018,
+      "rtol": 0.03
+    },
+    "a2_bv_bratio_1p5C": {
+      "kind": "value",
+      "value": 2.294677506887586,
+      "rtol": 0.03
+    },
+    "r2_Q_C2": {
+      "kind": "value",
+      "value": 4.942914142245297,
+      "rtol": 1e-05,
+      "unit": "Ah"
+    },
+    "r2_Q_1C": {
+      "kind": "value",
+      "value": 4.937796856809666,
+      "rtol": 1e-05,
+      "unit": "Ah"
+    },
+    "r2_Q_1p5C": {
+      "kind": "value",
+      "value": 4.916966383957122,
+      "rtol": 1e-05,
+      "unit": "Ah"
+    },
+    "k9_rest_gap_max": {
+      "kind": "bound",
+      "value": 6.500223781458203e-08,
+      "max": 1e-06,
+      "basis": "theory",
+      "unit": "V",
+      "note": "C3: rest voltage minus OCV path at the discharged charge, three rates, f = 2; Newton and the 2 h rest relaxation set the residue"
+    },
+    "k9_mV_per_pct": {
+      "kind": "value",
+      "value": 84.54316248833568,
+      "rtol": 0.0001
+    },
+    "k9_tau_p": {
+      "kind": "value",
+      "value": 337.3875281896024,
+      "rtol": 1e-09,
+      "unit": "s"
+    },
+    "k9_gap_decay_s": {
+      "kind": "value",
+      "value": 786.2505362350736,
+      "rtol": 0.02,
+      "unit": "s"
+    },
+    "r2_1C_Q_with_C2": {
+      "kind": "value",
+      "value": 4.789819078362043,
+      "rtol": 1e-06,
+      "unit": "Ah"
+    },
+    "r2_1C_Vocv_with_C2": {
+      "kind": "value",
+      "value": 3.155659601573193,
+      "rtol": 1e-06,
+      "unit": "V"
+    },
+    "r2_1C_Q_with_1p5C": {
+      "kind": "value",
+      "value": 4.981023737030208,
+      "rtol": 1e-06,
+      "unit": "Ah"
+    },
+    "r2_1C_Vocv_with_1p5C": {
+      "kind": "value",
+      "value": 2.8987262434623364,
+      "rtol": 1e-06,
+      "unit": "V"
+    },
+    "k5_tdep_VIIb": {
+      "kind": "value",
+      "value": 266.6794712179144,
+      "rtol": 0.001,
+      "unit": "s"
+    },
+    "k5_tdep_level100": {
+      "kind": "value",
+      "value": 171.08035644281725,
+      "rtol": 0.003,
+      "unit": "s"
+    },
+    "k5_tdep_level1": {
+      "kind": "value",
+      "value": 322.12418892959005,
+      "rtol": 0.003,
+      "unit": "s"
+    },
+    "k5_tdep_VIIb_10min": {
+      "kind": "bound",
+      "value": 266.6794712179144,
+      "max": 600.0,
+      "basis": "chosen",
+      "unit": "s",
+      "note": "'a few minutes' read as at most 10 min"
+    },
+    "k5_tdep_meas": {
+      "kind": "value",
+      "value": 196.1092202720624,
+      "rtol": 0.002,
+      "unit": "s"
+    },
+    "k5_tdep_meas_10min": {
+      "kind": "bound",
+      "value": 196.1092202720624,
+      "max": 600.0,
+      "basis": "chosen",
+      "unit": "s",
+      "note": "'a few minutes' read as at most 10 min"
+    },
+    "k6_tdep_bn": {
+      "kind": "value",
+      "value": 439.2122523632961,
+      "rtol": 0.003,
+      "unit": "s"
+    },
+    "k6_cemin_bp": {
+      "kind": "value",
+      "value": 187.44896596579702,
+      "rtol": 0.0001
+    },
+    "k6_cemin_bs": {
+      "kind": "value",
+      "value": 463.75509019518404,
+      "rtol": 0.0001
+    },
+    "k6_depleting_count": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 2.1430074671421626,
+      "min_margin": 0.1,
+      "note": "of the three single-exponent runs (b_n, b_p, b_s alone), those that deplete before 2.5 V (f = 2)"
+    },
+    "k6_bn_is_the_one": {
+      "kind": "exact",
+      "value": true,
+      "note": "the depleting single-exponent run is b_n's"
+    },
+    "k5_b15_cemin": {
+      "kind": "bound",
+      "value": 479.97929251320653,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "b = 1.5: smallest c_e over the 1C discharge (all step ends, f = 2) stays above 100 mol/m3"
+    },
+    "k7_ratio_C2": {
+      "kind": "value",
+      "value": 15.607959276892906,
+      "rtol": 0.03
+    },
+    "k8_bratio_C2": {
+      "kind": "value",
+      "value": 0.09597419745014385,
+      "rtol": 0.03
+    },
+    "k7_ratio_1C": {
+      "kind": "value",
+      "value": 4.508955104432975,
+      "rtol": 0.03
+    },
+    "k8_bratio_1C": {
+      "kind": "value",
+      "value": 0.44130033959027426,
+      "rtol": 0.03
+    },
+    "k7_ratio_1p5C": {
+      "kind": "value",
+      "value": 1.4091733614719877,
+      "rtol": 0.03
+    },
+    "k8_bratio_1p5C": {
+      "kind": "value",
+      "value": 1.8203009481049952,
+      "rtol": 0.03
+    },
+    "k7_neg_more_sensitive": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.3430032640079419,
+      "min_margin": 0.1,
+      "note": "rates at which S_Dsn > S_Dsp"
+    },
+    "k8_b_over_Dsn": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.5990018435205364,
+      "min_margin": 0.1,
+      "note": "rates at which |S_b| > S_Dsn"
+    },
+    "k8_only_1p5C": {
+      "kind": "exact",
+      "value": true
+    },
+    "v1_order_V600": {
+      "kind": "bound",
+      "value": 1.9941872974694377,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second-order scheme; window fixed before the run"
+    },
+    "v1_order_V3000": {
+      "kind": "bound",
+      "value": 2.001628992549855,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second-order scheme; window fixed before the run"
+    },
+    "v1_order_t_cut": {
+      "kind": "bound",
+      "value": 1.9970061721080816,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "second-order scheme; window fixed before the run"
+    },
+    "v2_orders_above_1p9": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.009546475318412684,
+      "min_margin": 0.005,
+      "note": "orders of V(600) and V(3000) above the lower end of the window fixed before the run; a miss is recorded, not re-windowed"
+    },
+    "v2_order_min": {
+      "kind": "value",
+      "value": 1.8904535246815872,
+      "rtol": 0.001
+    },
+    "v2_order_max": {
+      "kind": "bound",
+      "value": 1.996586526796114,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "BDF2; the largest of the four orders of V(600) and V(3000); the smallest is v2_order_min"
+    },
+    "v3_dev_in_rtol": {
+      "kind": "bound",
+      "value": 0.3336445701668011,
+      "max": 1.0,
+      "basis": "tolerance",
+      "note": "largest |deviation| of the 1C check rows in units of their rtol"
+    },
+    "v5_companion": {
+      "kind": "bound",
+      "value": 1.9206858326015208e-13,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "salt and lithium per electrode against the charge passed, f = 1, 2, 4"
+    },
+    "v5_margin": {
+      "kind": "bound",
+      "value": 1536790028.750289,
+      "min": 100.0,
+      "basis": "chosen",
+      "note": "finest relative t_cut difference over the companion"
+    },
+    "v_lu_gap": {
+      "kind": "bound",
+      "value": 7.105427357601002e-15,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "unit": "V",
+      "note": "cached against fresh factorisation, V at 600 s, f = 1; newton tol 1e-11"
+    },
+    "k10_paper_grid_mV": {
+      "kind": "bound",
+      "value": 2.2416330487828873,
+      "max": 3.6,
+      "basis": "chosen",
+      "note": "'noticeable' read as 10 % of the smallest RMSE of Table VIII (36 mV)"
+    },
+    "k10_start_mV": {
+      "kind": "value",
+      "value": 14.117379406627162,
+      "rtol": 0.05,
+      "unit": "mV"
+    },
+    "k10_end_mV": {
+      "kind": "value",
+      "value": 6.147202382594141,
+      "rtol": 0.05,
+      "unit": "mV"
+    },
+    "k10_paper_grid_dtcut": {
+      "kind": "bound",
+      "value": 0.0003934039505423259,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "relative t_cut change within 1e-3"
+    },
+    "k11_order": {
+      "kind": "bound",
+      "value": 0.9929701355887542,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "the gap to the OCV path is O(I)"
+    },
+    "k11_limit_mV": {
+      "kind": "bound",
+      "value": 0.0049187326725836505,
+      "max": 0.05,
+      "basis": "theory",
+      "note": "first-order Richardson of the gap to I = 0 (window 0.05 mV)"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "k1_meas_upper_corner": [
+      "c_max,n = 33133 and c_max,p = 63104 in the measured set"
+    ],
+    "k1_meas_window": [
+      "c_max,n = 33133 and c_max,p = 63104 in the measured set"
+    ],
+    "k1_meas_short_pct": [
+      "c_max,n = 33133 and c_max,p = 63104 in the measured set"
+    ],
+    "k1_tuned_window": [
+      "x_n at 100 % SOC = 0.8014"
+    ],
+    "k1_tuned_nominal_3pct": [
+      "x_n at 100 % SOC = 0.8014"
+    ],
+    "k1_tuned_lo_corner": [
+      "x_n at 100 % SOC = 0.8014"
+    ],
+    "k1_tuned_hi_corner": [
+      "x_n at 100 % SOC = 0.8014"
+    ],
+    "k1_tuned_hi_corner_area": [
+      "x_n at 100 % SOC = 0.8014"
+    ],
+    "k2_NP_meas": [
+      "x_p at 0 % SOC = 0.9184"
+    ],
+    "k2_xp_at_xn0_tuned": [
+      "c_max,p = 51765 in the tuned set"
+    ],
+    "k3_ocv0_corner_mV": [
+      "x_n at 0 % SOC = 0.0379"
+    ],
+    "k3_band0_mV": [
+      "x_n at 0 % SOC = 0.0379"
+    ],
+    "k3_ocv100_over_band": [
+      "x_n at 100 % SOC = 0.6014 (OCV ends only)"
+    ],
+    "k3_band100_mV": [
+      "x_n at 100 % SOC = 0.6014 (OCV ends only)"
+    ],
+    "k4_tableVI_in_rounding": [
+      "S_n = 54.09 cm2 in Table VI"
+    ],
+    "k4_tableVI_worst_pct": [
+      "S_n = 54.09 cm2 in Table VI"
+    ],
+    "k4_kn_ratio": [
+      "j0_n(25 C) = 3.03e-2 in eq. 20"
+    ],
+    "k4_kn_ratio_value": [
+      "j0_n(25 C) = 3.03e-2 in eq. 20"
+    ],
+    "c6_j0n_over": [
+      "j0_n(25 C) = 3.03e-2 in eq. 20"
+    ],
+    "k4_kp_ratio_dev": [
+      "j0_p(25 C) = 2.70e-1 in eq. 20"
+    ],
+    "c6_j0p_over": [
+      "j0_p(25 C) = 2.70e-1 in eq. 20"
+    ],
+    "k1_tuned_corners_within_3pct": [
+      "length 1.580 and width 6.50e-2 (one more printed digit)"
+    ],
+    "k5_tdep_VIIb": [
+      "b_n = 2.0 with b_p, b_s at Table VII"
+    ],
+    "k5_tdep_VIIb_10min": [
+      "b_n = 2.0 with b_p, b_s at Table VII"
+    ],
+    "k5_tdep_meas": [
+      "b_n = 2.0 with b_p, b_s at Table VII"
+    ],
+    "k5_tdep_meas_10min": [
+      "b_n = 2.0 with b_p, b_s at Table VII"
+    ],
+    "k5_tdep_level100": [
+      "b_n = 2.0 with b_p, b_s at Table VII"
+    ],
+    "k5_tdep_level1": [
+      "b_n = 2.0 with b_p, b_s at Table VII"
+    ],
+    "k5_b15_cemin": [
+      "b_n = 2.91 alone in the b = 1.5 run"
+    ],
+    "k6_depleting_count": [
+      "b_n = 2.2 alone",
+      "b_p = 3.5 alone"
+    ],
+    "k6_bn_is_the_one": [
+      "b_n = 2.2 alone"
+    ],
+    "k6_tdep_bn": [
+      "b_n = 2.2 alone"
+    ],
+    "k6_cemin_bp": [
+      "b_p = 3.5 alone"
+    ],
+    "k6_cemin_bs": [
+      "b_s = 4.0 alone"
+    ],
+    "k7_ratio_C2": [
+      "D_s,n x 10 at every rate"
+    ],
+    "k7_ratio_1C": [
+      "D_s,n x 10 at every rate"
+    ],
+    "k7_ratio_1p5C": [
+      "D_s,n x 10 at every rate"
+    ],
+    "k8_bratio_C2": [
+      "D_s,n x 10 at every rate"
+    ],
+    "k8_bratio_1C": [
+      "D_s,n x 10 at every rate"
+    ],
+    "k7_neg_more_sensitive": [
+      "D_s,n x 10 at every rate"
+    ],
+    "k8_bratio_1p5C": [
+      "D_e x 3 at 1.5C"
+    ],
+    "k8_only_1p5C": [
+      "D_e x 3 at 1.5C"
+    ],
+    "k8_b_over_Dsn": [
+      "D_e x 3 at 1.5C"
+    ],
+    "k9_rest_gap_max": [
+      "rest of 300 s"
+    ],
+    "k9_mV_per_pct": [
+      "c_max,n = 29583 in the OCV path only"
+    ],
+    "r2_1C_Vocv_with_C2": [
+      "c_max,n = 29583 in the OCV path only"
+    ],
+    "r2_1C_Vocv_with_1p5C": [
+      "c_max,n = 29583 in the OCV path only"
+    ],
+    "k9_tau_p": [
+      "D_s,p = 1.48e-15 in the relaxation time"
+    ],
+    "k10_start_mV": [
+      "f = 1 as the paper grid"
+    ],
+    "k10_end_mV": [
+      "f = 1 as the paper grid"
+    ],
+    "k10_paper_grid_mV": [
+      "f = 1 as the paper grid"
+    ],
+    "k10_paper_grid_dtcut": [
+      "f = 1 as the paper grid"
+    ],
+    "r2_1C_Q_with_C2": [
+      "f = 1 as the paper grid"
+    ],
+    "r2_1C_Q_with_1p5C": [
+      "f = 1 as the paper grid"
+    ],
+    "k11_order": [
+      "C/40 run at C/30"
+    ],
+    "k11_limit_mV": [
+      "OCV path + 1 mV (closed-form route only)"
+    ],
+    "v1_order_V600": [
+      "surface value from the last shell"
+    ],
+    "v1_order_V3000": [
+      "surface value from the last shell"
+    ],
+    "v1_order_t_cut": [
+      "surface value from the last shell"
+    ],
+    "v2_order_min": [
+      "backward Euler"
+    ],
+    "v2_order_max": [
+      "backward Euler"
+    ],
+    "v2_orders_above_1p9": [
+      "backward Euler"
+    ],
+    "v3_dev_in_rtol": [
+      "t+ = 0.2694 (page model only)"
+    ],
+    "r2_Q_1C": [
+      "t+ = 0.2694 (page model only)"
+    ],
+    "v5_companion": [
+      "c_e = c_e0 at x = L",
+      "particle surface flux 1 % high (particles only)"
+    ],
+    "v5_margin": [
+      "c_e = c_e0 at x = L"
+    ],
+    "a2_bv_dV_mV": [
+      "bv_factor = 1.9 in the variant"
+    ],
+    "a2_bv_ratio_1p5C": [
+      "bv_factor = 1.9 in the variant"
+    ],
+    "a2_bv_bratio_1p5C": [
+      "bv_factor = 1.9 in the variant"
+    ],
+    "v_lu_gap": [
+      "fresh-LU route only: t+ = 0.2694"
+    ],
+    "r2_Q_C2": [
+      "D_s,n = 3.3e-14 at C/2 and 1.5C"
+    ],
+    "r2_Q_1p5C": [
+      "D_s,n = 3.3e-14 at C/2 and 1.5C"
+    ],
+    "k9_gap_decay_s": [
+      "D_s,p x 2 in the 1C run and its rests"
+    ]
+  },
+  "rows": {
+    "defined": 32,
+    "recorded": 32
+  }
+}

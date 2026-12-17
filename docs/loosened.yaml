@@ -767,6 +767,10 @@
   metric: v4_march_stop_gap
   date: 2026-11-30
   reason: "second review (think verdict 2026-11-29): the main reading is now reading B, theta = 10 in the kernels' time unit, so the old defect row 'theta = 10 s' is the baseline and no longer a defect; its role passes to the new row 'theta 10 min read as 600 s (reading A)', which catches this claim"
+- page: C1.5
+  metric: fv_companion_over_finest
+  date: 2026-12-16
+  reason: "second review (Fable 5.2, 2026-12-16): the round-off companion is now the maximum over all faces (3.5e-13) instead of the outlet value, which was exactly 0; the row 'printed times read by the coarsest grid's cell index' moved only the outlet value, and three finite rows still catch the claim"
 - page: D2.3
   metric: T_S_psi0
   date: 2026-12-17

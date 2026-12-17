@@ -470,6 +470,7 @@ print(neither.assign(computed=lambda d: d.computed.map(lambda v: f"{v:.8f}"), ha
 # slip in the same paper. *Case 4, $s_2$ and $Da_4$.* Table 1 prints (0.9050, 0.2467); the closed form gives the pair printed in the table above.
 # The printed pair lies off the steady-state curve, and the page leaves both the discrepancy and its cause unresolved:
 # it is **not reproduced**.
+# The printed $Da_3$ = 0.1039 also exceeds the printed $Da_1$ = 0.10307 of the same case, which cannot be: $Da(m_1)$ is the largest $Da$ on the branch up to $m_2$, and $s_1 < m_1$.
 
 # %%
 say("Case 3, $Da_3$: computed <<c:.8f>> against the printed 0.1039, <<h:+.1f>> half-units; the text brackets it between 0.10282 and 0.103, "
@@ -830,6 +831,20 @@ def f_r7(gamma=40.0, x2c=0.0, model_x2c=None, model_beta_scale=1.0):
     out = {"r7_cases_same_region": same, "r7_route2_agrees_with_route1": same2,
            "_same_cases": [int(r.case) for r in TABLE_STR.itertuples() if int(r.case) not in crit]}
     out["r7_critical_cases"] = len(crit)
+    # shift of the lines M, S, SM in B at beta = 3 between ``gamma`` and the limit gamma -> infinity (p. 974: "slight")
+    pl = {**P, "gamma": gamma, "x2c": x2c, "beta": 3.0}
+    b_m = cf.B_M_eq12(pl)
+    b_s = cf.B_S_route2(pl, 8.0, 14.0)           # Eq 24 is dominated by round-off at gamma ~ 1e4, so line S comes from route 2
+
+    def sm_line(B):
+        q = {**pl, "B": B}
+        a2, a1, a0 = cf.cubic_coeffs(q)
+        x = cf.m_eq10(q)[0]
+        return x ** 3 + a2 * x ** 2 + a1 * x + a0
+    b_sm = cf.one_root(sm_line, P["B"], 40.0, n_scan=32)
+    out["r7_M_shift_g40_pct"] = 100 * (b_m / (4 * 4.0) - 1)
+    out["r7_S_shift_g40_pct"] = 100 * (b_s / cf.B_S_eq28(3.0) - 1)
+    out["r7_SM_shift_g40_pct"] = 100 * (b_sm / cf.B_SM_eq29(3.0) - 1)
     for k, g in crit.items():
         out[f"r7_c{k}_gamma_critical"] = g
     if crit:
@@ -853,10 +868,12 @@ TIMES["R7"] = time.time() - t_
 say("At $\\gamma = 40$, <<same:d>> of 7 cases keep their printed region (cases <<sc:s>>). A return to the printed region was found at $\\gamma$ = <<c2:.3f>> for case 2, <<c4:.3f>> for case 4 "
     "(equal to $4B/(B - 4(1 + \\beta))$ = <<f4:.3f>>), <<c6:.3f>> for case 6 and <<c7:.2f>> for case 7. **The largest threshold found is $\\gamma$ = <<all:.2f>>.** "
     "Route 2 gives the same classification at $\\gamma = 40$ in <<r2:d>> of 7 cases, and on either side of the critical values (a relative 1e-3) in <<pairs:d>> of <<nc:d>>. "
-    "\"Slight\" is qualitative and the page does not call it wrong.",
+    "At $\\beta = 3$ the lines M, S and SM lie <<dm:.2f>>, <<ds:.2f>> and <<dsm:.2f>> % higher in $B$ at $\\gamma = 40$ than in the limit; p. 974 calls this dependence \"slight\", "
+    "which is qualitative and the page does not call it wrong.",
     same=F_R7["r7_cases_same_region"], sc=", ".join(str(c) for c in F_R7["_same_cases"]), f4=4 * M.CASES[4][1] / (M.CASES[4][1] - 4 * (1 + M.CASES[4][0])), c2=F_R7["r7_c2_gamma_critical"], c4=F_R7["r7_c4_gamma_critical"], c6=F_R7["r7_c6_gamma_critical"],
     c7=F_R7["r7_c7_gamma_critical"], all=F_R7["r7_gamma_all_same"], r2=F_R7["r7_route2_agrees_with_route1"],
-    pairs=F_R7["r7_route2_critical_pairs_agree"], nc=F_R7["r7_critical_cases"])
+    pairs=F_R7["r7_route2_critical_pairs_agree"], nc=F_R7["r7_critical_cases"],
+    dm=F_R7["r7_M_shift_g40_pct"], ds=F_R7["r7_S_shift_g40_pct"], dsm=F_R7["r7_SM_shift_g40_pct"])
 
 # %% [markdown]
 # ## Validation
@@ -996,7 +1013,7 @@ BOUNDS = {
     "r6_onset_march_vs_shot_amplitude": (None, 1e-5, "tolerance", "DOP853 rtol 1e-9 over 200 periods"),
     "r6_onset_quadratic_gap_rel": (None, 1e-6, "chosen", "the quadratic extrapolation within 1e-6 of 2 pi / omega2"),
 }
-VALUE_RTOL = {"r6_onset_period_hopf": 1e-8, "r6_cn_amp_spread_order": 1e-3}
+VALUE_RTOL = {"r7_M_shift_g40_pct": 1e-3, "r7_S_shift_g40_pct": 1e-3, "r7_SM_shift_g40_pct": 1e-3, "r6_onset_period_hopf": 1e-8, "r6_cn_amp_spread_order": 1e-3}
 
 
 def register(M0):
@@ -1172,6 +1189,8 @@ SAYS = {
     "r5_sign_agree_l1": ["12"], "r5_hopf_points": ["12"], "r5_c6_B_margin_to_delta1_zero": ["0.0158"],
     "r6_statements_reproduced": ["33"], "r6_statements_total": ["33"],
     "r7_cases_same_region": ["3"], "r7_gamma_all_same": ["3790.5"],
+    "r7_M_shift_g40_pct": ["11.11"], "r7_S_shift_g40_pct": ["10.09"], "r7_SM_shift_g40_pct": ["7.28"],
+    "r3_P_S_gap": ["at most 1e-9"],
     "v5_brackets_containing_closed_form": ["4"], "v5_brackets_total": ["4"],
 }
 for _k, _lits in SAYS.items():

@@ -21,6 +21,18 @@
       "structural": true,
       "note": "the number of non-trivial printed omega of Examples 1 to 5"
     },
+    "r1_omega_distinct_within": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.2531987334416499,
+      "min_margin": 0.05
+    },
+    "r1_omega_distinct_total": {
+      "kind": "exact",
+      "value": 13,
+      "structural": true,
+      "note": "the number of distinct (K set, state, solute) non-trivial printed omega: Examples 2, 3 and 5 print the same state and roots; no argument of the page changes this count"
+    },
     "r1_omega_root_gap": {
       "kind": "bound",
       "value": 7.65609797781508e-14,
@@ -234,7 +246,7 @@
       "min": 0.85,
       "max": 1.1,
       "basis": "theory",
-      "note": "first-order upwind on shocks: finest-pair order in [0.85, 1.10], window fixed before the run"
+      "note": "first-order upwind on shocks: finest-pair order in [0.85, 1.10], window fixed in the plan"
     },
     "r2_up_shock_gap_ratio": {
       "kind": "bound",
@@ -248,7 +260,7 @@
       "value": 0.7090647980297926,
       "min": 0.6,
       "max": 0.9,
-      "basis": "theory",
+      "basis": "chosen",
       "note": "first-order upwind on fans: finest-pair order in [0.60, 0.90]"
     },
     "r2_up_fan_gap_ratio": {
@@ -341,7 +353,7 @@
       "value": 0.7106798666115216,
       "min": 0.55,
       "max": 0.95,
-      "basis": "theory",
+      "basis": "chosen",
       "note": "upwind A3 L1 order at tau = 10, finest pair, in [0.55, 0.95]"
     },
     "r3_up_sep_order_min": {
@@ -486,6 +498,12 @@
     "r1_omega_total": [
       "19"
     ],
+    "r1_omega_distinct_within": [
+      "8"
+    ],
+    "r1_omega_distinct_total": [
+      "13"
+    ],
     "r1_back_rounds": [
       "5"
     ],
@@ -528,6 +546,9 @@
       "minmod inlet face limited without the ghost cell"
     ],
     "r1_omega_within": [
+      "N = 1.01 in the roots of Eq 3.13 and the states"
+    ],
+    "r1_omega_distinct_within": [
       "N = 1.01 in the roots of Eq 3.13 and the states"
     ],
     "r1_back_rounds": [

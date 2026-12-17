@@ -56,6 +56,7 @@ def f_r1(ex, printed, N=cf.NCAP, entropy="normal", recurrence_swap=False, transm
     hu16 = np.array(g["half_units"])
     return {
         "r1_omega_within": o["within"], "r1_omega_within__margin": _margin(o["hu"]), "r1_omega_total": o["nontrivial"],
+        "r1_omega_distinct_within": o["distinct_within"], "r1_omega_distinct_within__margin": _margin(o["distinct_hu"]), "r1_omega_distinct_total": o["distinct_total"],
         "r1_omega_root_gap": o["root_gap"],
         "r1_back_rounds": b["rounds"], "r1_back_rounds__margin": _margin(b["hu"]), "r1_back_total": b["total"],
         "r1_states_gap": s["gap"],
@@ -255,7 +256,7 @@ def f_r3(slots=("up", "mm"), levels=4, schemes=None, **defects):
         r = ex5_ladder((schemes or SLOTS)[slot], levels=levels, **defects)
         res[slot] = r
         out[f"r3_{slot}_sep_gap"] = abs(r["sep_richardson"] - xg)
-        out[f"r3_{slot}_sep_dist47"] = abs(r["sep_richardson"] - 4.7)
+        out[f"r3_{slot}_sep_dist47"] = abs(r["sep_richardson"] - float(cf.PRINTED_LENGTH))
         out[f"r3_{slot}_a3_order"] = r["l1_orders"][-1]
         if slot == "up":
             out["r3_up_sep_order_min"], out["r3_up_sep_order_max"] = min(r["sep_orders"]), max(r["sep_orders"])

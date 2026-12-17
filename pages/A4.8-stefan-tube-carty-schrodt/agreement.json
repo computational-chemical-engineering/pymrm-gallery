@@ -431,6 +431,21 @@
       "value": 1.7215791588006282,
       "rtol": 1e-06
     },
+    "D_ratio_t_friction_no_st1": {
+      "kind": "value",
+      "value": 4.853591241423606,
+      "rtol": 1e-06
+    },
+    "D_ratio_t_friction_ols": {
+      "kind": "value",
+      "value": 3.0790762813173584,
+      "rtol": 1e-06
+    },
+    "D_gap_ratio_binary": {
+      "kind": "value",
+      "value": 9.99782678645836,
+      "rtol": 1e-06
+    },
     "t_read_only": {
       "kind": "value",
       "value": 5.885952690271189,
@@ -766,6 +781,15 @@
     ],
     "D_ratio_t_friction": [
       "1.72"
+    ],
+    "D_ratio_t_friction_no_st1": [
+      "4.85"
+    ],
+    "D_ratio_t_friction_ols": [
+      "3.08"
+    ],
+    "D_gap_ratio_binary": [
+      "10.0"
     ],
     "r1_n_within": [
       "6"
@@ -1312,6 +1336,26 @@
     "D_ratio_t_friction": [
       "z measured from the tube top",
       "standard error of the ratio slope not chi2-scaled",
+      "stations without an air marker dropped",
+      "reading error taken as the reproducibility alone (0.0023)"
+    ],
+    "D_ratio_t_friction_no_st1": [
+      "z measured from the tube top",
+      "standard error of the ratio slope not chi2-scaled",
+      "missing air marker of station 1 filled by closure",
+      "reading error taken as the reproducibility alone (0.0023)"
+    ],
+    "D_ratio_t_friction_ols": [
+      "z measured from the tube top",
+      "stations without an air marker dropped"
+    ],
+    "D_gap_ratio_binary": [
+      "D13 and D23 swapped",
+      "interface composition swapped (acetone and methanol)",
+      "z measured from the tube top",
+      "air triangles read at the bounding-box centre (+0.0086)",
+      "D12 divided by 3",
+      "missing air marker of station 1 filled by closure",
       "stations without an air marker dropped",
       "reading error taken as the reproducibility alone (0.0023)"
     ],
