@@ -767,3 +767,179 @@
   metric: v4_march_stop_gap
   date: 2026-11-30
   reason: "second review (think verdict 2026-11-29): the main reading is now reading B, theta = 10 in the kernels' time unit, so the old defect row 'theta = 10 s' is the baseline and no longer a defect; its role passes to the new row 'theta 10 min read as 600 s (reading A)', which catches this claim"
+- page: D2.3
+  metric: T_S_psi0
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: T_S_B0
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: T_S_Ti
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: T_s_eps
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: T_S_eps
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: T_S_n
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: v1_forward_gap
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: v1_adjoint_gap
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: T_psic_S_eps
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: T_psic_a_eps
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: T_psic_S_n
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: T_psic_a_n
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: P82_alphac_thi0
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: P82_alphac_thip1
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: P82_alphac_thim1
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: P82_thetabar
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: P82_zbar
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: P82_thetax
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: T_psic_AE
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: v2_ae_two_routes_gap
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: v2_eq35b_gap
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: AE_n2_eps0p05_B20
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: v2_quartic_n2_gap
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: AE_eps0p1_B40
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: AE_eps0p1_B50
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r4_aelim_res_eps0p1_B100
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_hu_alphac_thi0
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_hu_alphac_thip1
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_hu_alphac_thim1
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_hu_f1b_alphac
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: P82_thetax_halfunits_455
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_ae_n_within
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_ae_hu_t3_B40
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_ae_hu_t3_B50
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_gap_eps0p1_B20_min
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_gap_eps0p1_B20_max
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_gap_eps0p1_B30_min
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_gap_eps0p1_B30_max
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_gap_eps0p1_B40_min
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_gap_eps0p1_B40_max
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_gap_eps0p1_B50_min
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_gap_eps0p1_B50_max
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_gap_eps0p05_B20_min
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: D2.3
+  metric: r3_gap_eps0p05_B20_max
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
