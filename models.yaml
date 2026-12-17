@@ -7142,7 +7142,7 @@ models:
       below 0.2262 <!-- claim: r5_literal_bound -->. At that root Eq. 26 on the
       dry thickness gives R_mem = 0.27875 <!-- claim: r4_R_star --> Ohm cm2,
       -2.19 <!-- claim: r4_R_gap_pct --> % against the printed 0.285, and the swollen
-      thickness gives 0.30470 <!-- claim: r6_R_swollen_star -->; the paper does not say
+      conduction path over the same dry extent gives 0.30470 <!-- claim: r6_R_swollen_star -->; the paper does not say
       which it used.
     section: J
     status: published
