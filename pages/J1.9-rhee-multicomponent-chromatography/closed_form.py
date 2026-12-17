@@ -150,7 +150,7 @@ def omega_of(S, c):
 def r1_omega(ex, N=NCAP):
     """Omega of Examples 1 to 5 from the printed c, against the printed omega: counts, misses, and the root-finder gap."""
     nontriv, within, misses, gap = 0, 0, [], 0.0
-    rows, hus = {}, []
+    rows, hus, distinct = {}, [], {}
     for key in ("1", "2", "3", "4", "5"):
         e = ex[key]
         S = Langmuir(e["K"], N)
@@ -168,12 +168,14 @@ def r1_omega(ex, N=NCAP):
                 nontriv += 1
                 hu = half_units(wa[k], pr[k])
                 hus.append(hu)
+                distinct[(tuple(e["K"]), tuple(c), k)] = hu            # Examples 2, 3 and 5 print the same state and roots once each
                 within += hu <= 1.0
                 if hu > 1.0:
                     misses.append((key, side, k + 1, pr[k], float(wa[k]), float(hu)))
                 if key in ("1", "2", "4"):                            # Examples 3 and 5 repeat the numbers of Example 2
                     rows[f"R1_ex{key}_omega{side}_{k + 1}"] = float(wa[k])
-    return {"rows": rows, "nontrivial": nontriv, "within": int(within), "misses": misses, "root_gap": gap, "hu": hus}
+    return {"rows": rows, "nontrivial": nontriv, "within": int(within), "misses": misses, "root_gap": gap, "hu": hus,
+            "distinct_total": len(distinct), "distinct_within": int(sum(h <= 1.0 for h in distinct.values())), "distinct_hu": list(distinct.values())}
 
 
 def omega_table(ex, N=NCAP):

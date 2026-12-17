@@ -531,6 +531,21 @@
       "kind": "exact",
       "value": 4
     },
+    "r7_M_shift_g40_pct": {
+      "kind": "value",
+      "value": 11.111111111111116,
+      "rtol": 0.001
+    },
+    "r7_S_shift_g40_pct": {
+      "kind": "value",
+      "value": 10.091939722958054,
+      "rtol": 0.001
+    },
+    "r7_SM_shift_g40_pct": {
+      "kind": "value",
+      "value": 7.279868693176361,
+      "rtol": 0.001
+    },
     "r7_c2_gamma_critical": {
       "kind": "value",
       "value": 88.68221122611402,
@@ -697,6 +712,18 @@
     ],
     "r7_gamma_all_same": [
       "3790.5"
+    ],
+    "r7_M_shift_g40_pct": [
+      "11.11"
+    ],
+    "r7_S_shift_g40_pct": [
+      "10.09"
+    ],
+    "r7_SM_shift_g40_pct": [
+      "7.28"
+    ],
+    "r3_P_S_gap": [
+      "at most 1e-9"
     ],
     "v5_brackets_containing_closed_form": [
       "4"
@@ -985,6 +1012,18 @@
     ],
     "r7_critical_cases": [
       "classification at gamma = 1e4 instead of 40"
+    ],
+    "r7_M_shift_g40_pct": [
+      "classification at gamma = 1e4 instead of 40",
+      "classification with x2c = -0.5 instead of 0"
+    ],
+    "r7_S_shift_g40_pct": [
+      "classification at gamma = 1e4 instead of 40",
+      "classification with x2c = -0.5 instead of 0"
+    ],
+    "r7_SM_shift_g40_pct": [
+      "classification at gamma = 1e4 instead of 40",
+      "classification with x2c = -0.5 instead of 0"
     ],
     "r7_c2_gamma_critical": [
       "classification with x2c = -0.5 instead of 0"

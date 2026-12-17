@@ -20,10 +20,10 @@ once two typesetting slips in Eqs 9 and 10 are corrected. Of the 44 <!-- claim: 
 and 20 <!-- claim: r4_cells_trunc_only --> match by truncation only; 3 <!-- claim: r4_cells_neither --> match neither: case 3 Da3, which the paper's text (pp. 978-979) contradicts, and case 4 s2 with Da4,
 not reproduced, cause undetermined (the `Da*` column is not computed).**
 
-- At a test condition of the page (gamma = 20 and x2c = -2 as in the paper's Fig. 2(e); beta = 3 and B = 18.5 chosen by the page) the ignition point is 0.480168 <!-- claim: r2_P_Da_ignition -->,
+- At a test condition of the page (gamma = 20 and x2c = -2 as in the paper's Fig. 2(e); beta = 3 and B = 18.5 are inputs chosen by the page) the ignition point is 0.480168 <!-- claim: r2_P_Da_ignition -->,
   the extinction point 0.452146 <!-- claim: r2_P_Da_extinction --> and the hysteresis 0.028022 <!-- claim: r2_P_hysteresis_width --> wide
   in Da; the lines M, S and SM agree with the second route to at most 1e-9 <!-- claim: r3_P_M_gap --> <!-- claim: r3_P_S_gap --> <!-- claim: r3_P_SM_gap -->.
-- The worst relative gap between the two computational routes in R1 to R5 is 5.7e-14 <!-- claim: r3_P_S_gap --> (line S at the test condition), against the gate of 1e-9 <!-- claim: r1_fold_gap -->.
+- Every relative gap between the two computational routes in R1 to R5 is at most 1e-9 <!-- claim: r3_P_S_gap --> (here 5.7e-14 at worst, line S at the test condition).
 - Of the 44 <!-- claim: r4_cells_total --> numeric fold and Hopf-point cells tested in Table 1, 21 <!-- claim: r4_cells_round --> equal the rounded closed-form values, 20 <!-- claim: r4_cells_trunc_only -->
   more equal only their truncations, and 3 <!-- claim: r4_cells_neither --> match neither. The closest call between rounding and truncation is 0.0045 <!-- claim: r4_closest_call_halfunits --> half-units from a decision boundary. The region column matches in 7 <!-- claim: r4_regions_match --> of 7 cases
   and the printed signs of delta1 and delta2 in 12 <!-- claim: r5_sign_agree_printed --> of 12 <!-- claim: r5_sign_printed_total --> entries.
@@ -34,8 +34,7 @@ not reproduced, cause undetermined (the `Da*` column is not computed).**
 - The braces of Eqs 31 and 32 have the opposite sign of the first Lyapunov coefficient at 12 <!-- claim: r5_sign_agree_l1 --> of 12 <!-- claim: r5_hopf_points -->
   Hopf points; case 6 is decided by a margin of 0.0158 <!-- claim: r5_c6_B_margin_to_delta1_zero --> in B from the delta1 = 0 line.
 - Of the statements tested about the fifteen phase plots, 33 <!-- claim: r6_statements_reproduced --> of 33 <!-- claim: r6_statements_total --> are reproduced.
-- Of the seven cases, 3 <!-- claim: r7_cases_same_region --> keep their printed region at gamma = 40 (p. 974 calls the dependence of lines S, M and SM on gamma slight above 40, which the page does not test). Of the returns to the printed
-  region the page found, the largest is at gamma 3790.5 <!-- claim: r7_gamma_all_same -->. This is a page choice.
+- With x2c = 0, 3 <!-- claim: r7_cases_same_region --> of the seven cases keep their printed region at gamma = 40; the other four return to it at larger gamma, the last (case 7) at gamma 3790.5 <!-- claim: r7_gamma_all_same -->. At beta = 3 the lines M, S and SM lie 11.11 <!-- claim: r7_M_shift_g40_pct -->, 10.09 <!-- claim: r7_S_shift_g40_pct --> and 7.28 <!-- claim: r7_SM_shift_g40_pct --> % higher in B at gamma = 40 than in the limit; p. 974 calls this dependence slight.
 - `pymrm.continuation` on the two-equation system brackets 4 <!-- claim: v5_brackets_containing_closed_form --> of 4 <!-- claim: v5_brackets_total -->
   closed-form folds and Hopf points.
 

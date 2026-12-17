@@ -407,9 +407,9 @@ def _part_data(cfg, M, c):
 
 
 def _part_verdict(cfg, M, c, pts, res):
-    """The verdict rule fixed before the run: D_D from +-10 % in one diffusivity."""
+    """The page's verdict rule: D_D from +-10 % in one diffusivity."""
     p, ll, ct, rs, n_ms, n_eff, n_nf, deff, nt_eff = (c[k] for k in ("p", "ll", "ct", "rs", "n_ms", "n_eff", "n_nf", "deff", "nt_eff"))
-    # ---- the verdict rule (fixed before the run): D_D from +-10 % in one diffusivity
+    # ---- the verdict rule: D_D from +-10 % in one diffusivity
     dd = {nm: 0.0 for nm in cf.ROUTE_NAMES}
     slopes_ms = []
     for (i, j, f_) in PERT:
@@ -458,6 +458,10 @@ def _part_fingerprint(cfg, M, c, pts, res):
     M["nofric_ratio_slope"] = abs(fp["route"]["nofric"])
     M["D_ratio_t_friction"], M["t_read_only"] = fp["t"], fp["t_read"]
     M["D_ratio_t_vs_ms"] = (fp["slope"] - fp["route"]["ms"]) / fp["se"]
+    M["D_ratio_t_friction_ols"] = cf.ratio_ols_t(fp["z"], fp["r"])
+    pts1 = cf.load_points(DATA, cfg.reading, cfg.air_shift, cfg.z_from_top, ll, **dict(cfg.load, drop_incomplete=True))
+    M["D_ratio_t_friction_no_st1"] = cf.ratio_fingerprint(pts1, {}, ll, cfg.scale_se)["t"]
+    M["D_gap_ratio_binary"] = (M["D_rms_binary"] - M["D_rms_ms"]) / (M["D_read_err_rms"] + M["dd_ms"])
     M["D_ratio_slope_ms_band_lo"], M["D_ratio_slope_ms_band_hi"] = min(M["_slopes_ms"]), max(M["_slopes_ms"])
     M["interaction_verdict"] = "DECIDED" if abs(fp["t"]) >= 3.0 else "UNDECIDED"
     M["interaction_verdict__margin"] = float(abs(abs(fp["t"]) - 3.0))
@@ -565,7 +569,7 @@ say("At $c_t$ = <<ct:.4f>> mol/m3 the closed form gives the Maxwell-Stefan fluxe
     "<<hi:.5f>> mol/m3 would put all four printed fluxes inside; the window lies <<w1:.1f>> to <<w2:.1f>> "
     "parts in 10 000 below $P/(R T)$. The page does not know the cause (the examples print neither $c_t$ "
     "nor $R$) and does not pick one. Example 8.6.1 calls its fluxes \"in excellent agreement\" with the exact "
-    "ones (p. 207) and cautions that \"the good results obtained here must be considered to be somewhat "
+    "ones (p. 207) and cautions that \"The good results obtained here must be considered to be somewhat "
     "fortuitous\" (p. 207). The recomputed effective-route fluxes differ from the Maxwell-Stefan fluxes by "
     "<<g1:+.2f>> % and <<g2:+.2f>> %.",
     ct=B["T_ct_mol_m3"], n1=B["T_ms_N1"], n2=B["T_ms_N2"], p1=PRINTED["N1_ms"], p2=PRINTED["N2_ms"],
@@ -625,7 +629,11 @@ say("The Maxwell-Stefan curves, with nothing fitted, miss the <<n:d>> points by 
 # $3 (D_{read} + D_D)$, with $D_{read}$ the rms of the reading errors and $D_D$ the largest change of
 # an rms under $\pm 10$ % in one pair diffusivity (of that route and of Maxwell-Stefan; zero for profiles
 # that contain no diffusivity). Otherwise the route is **not separable** from Maxwell-Stefan; never "better".
-# The rule was fixed before the run.
+# The rule was written in the build plan, with the planning numbers known.
+
+# %%
+say("The two FAILS labels hold for any t threshold up to <<tt:.2f>> and any gap factor up to <<gg:.1f>>.",
+    tt=B["D_paired_t_binary"], gg=B["D_gap_ratio_binary"])
 
 # %%
 NAMES = dict(ms="Maxwell-Stefan", nofric="MS without 1-2 friction", eff="Example 8.6.1 (D13, D23)",
@@ -658,7 +666,7 @@ plt.show()
 say("Rule inputs: $D_{read}$ = <<dr:.5f>>, $D_D$ of Maxwell-Stefan = <<dm:.5f>>, of Example 8.6.1 = <<de:.5f>>, of "
     "Wilke = <<dw:.5f>>. Verdicts: **<<pat>>** (F fails, N not separable; <<nf:d>> of 5 routes fail). The same "
     "rule on the independent Figure 8.11 reading gives the same label for <<ns:d>> of 5 routes (pattern <<po>>; "
-    "the two readings differ by rms <<rd:.4f>>). The routes without the convective profile shape fail: the "
+    "the two readings differ by rms <<rd:.4f>>). The routes without the common total flux fail: the "
     "linear profiles (rms <<rl:.4f>>, t <<tl:+.2f>>) and the binary Stefan profiles (rms <<rb:.4f>>, t "
     "<<tb:+.2f>>). Maxwell-Stefan (rms <<rm:.4f>>), Maxwell-Stefan without the acetone-methanol friction "
     "(<<rn:.4f>>, t <<tn:+.2f>>), Example 8.6.1 (<<re:.4f>>, t <<te:+.2f>>) and constant Wilke diffusivities "
@@ -709,12 +717,15 @@ say("The fitted slope of the data ratio is <<s:.3f>> 1/m. The weighted fit has $
     "support) and <<tm:+.2f>> from the Maxwell-Stefan slope <<sm:.3f>> 1/m. Example 8.6.1's slope is <<se:.3f>> 1/m; the "
     "friction-free slope is zero for any constant diffusivities (<<sn:.0e>> here), so no diffusivity uncertainty "
     "can produce a slope. Across the tested one-at-a-time changes of $-10$ % and $+10$ % in pair diffusivities, the "
-    "Maxwell-Stefan slope ranges from <<lo:.3f>> to <<hi:.3f>> 1/m. Verdict: **<<v>>** (the margin to the |t| = 3 line is <<m:.2f>>).",
+    "Maxwell-Stefan slope ranges from <<lo:.3f>> to <<hi:.3f>> 1/m. Verdict: **<<v>>** (the margin to the |t| = 3 line is <<m:.2f>>). "
+    "The label rests on station 1 and on the weights: without station 1 the same fit gives t = <<t1:.2f>>, and an "
+    "equal-weight fit of all seven ratios gives <<to:.2f>>.",
     s=B["D_ratio_slope_data_per_m"], c=B["D_ratio_slope_chi2"], d=FP["dof"], sr=B["D_ratio_slope_se_read_per_m"],
     ss=B["D_ratio_slope_se_scaled_per_m"], t=B["D_ratio_t_friction"], tr=B["t_read_only"],
     tm=B["D_ratio_t_vs_ms"], sm=B["D_ratio_slope_ms_per_m"], se=B["D_ratio_slope_eff_per_m"],
     sn=abs(B["nofric_ratio_slope"]) + 1e-18, lo=B["D_ratio_slope_ms_band_lo"], hi=B["D_ratio_slope_ms_band_hi"],
-    v=B["interaction_verdict"], m=B["interaction_verdict__margin"])
+    v=B["interaction_verdict"], m=B["interaction_verdict__margin"],
+    t1=B["D_ratio_t_friction_no_st1"], to=B["D_ratio_t_friction_ols"])
 say("On the model side, removing the friction changes the fluxes by <<f1:+.1f>> % and <<f2:+.1f>> % but the profiles by at "
     "most <<pm:.4f>> in mole fraction (at $\\eta$ = <<pe:.3f>>); $+10$ % in $D_{12}$ moves the profiles by at most "
     "<<s12:.4f>> (fluxes <<a12:+.2f>> % and <<b12:+.2f>> %), in $D_{13}$ by <<s13:.4f>> (<<a13:+.2f>> %, <<b13:+.2f>> %) "
@@ -809,7 +820,7 @@ CLAIMED = (
                                                                           "D_series_t_linear", "D_series_t_binary", "n_fail", "n_labels_same_other_reading"]
     + ["D_ratio_n_stations", "D_ratio_slope_data_per_m", "D_ratio_slope_chi2", "D_ratio_slope_se_read_per_m",
        "D_ratio_slope_se_scaled_per_m", "D_ratio_slope_ms_per_m", "D_ratio_slope_eff_per_m", "D_ratio_t_friction",
-       "t_read_only", "D_ratio_t_vs_ms", "D_ratio_slope_ms_band_lo", "D_ratio_slope_ms_band_hi", "nofric_ratio_slope",
+       "D_ratio_t_friction_no_st1", "D_ratio_t_friction_ols", "D_gap_ratio_binary", "t_read_only", "D_ratio_t_vs_ms", "D_ratio_slope_ms_band_lo", "D_ratio_slope_ms_band_hi", "nofric_ratio_slope",
        "interaction_verdict", "T_ms_ratio12_top", "T_nf_ratio12", "T_sep_ms_nf_max", "T_sep_ms_nf_eta",
        "T_sep_ms_eff_max_acetone", "T_sep_ms_eff_max_methanol", "T_sep_ms_eff_max_air", "T_sep_ms_eff_eta_air"]
     + [f"T_sens_{q}_D{ij}x1p1" for ij in ("12", "13", "23") for q in ("maxprof", "N1", "N2")]
@@ -963,13 +974,14 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s)")
 
 # %%
 say("**The printed points distinguish Maxwell-Stefan from the linear and separate binary Stefan profiles under the "
-    "page's rule. The vapour-vapour interaction remains undecided.** The two routes that lack the convective profile shape fail the rule (linear profiles: rms <<rl:.4f>>, "
+    "page's rule. The vapour-vapour interaction remains undecided.** The two routes that lack the common total flux fail the page's rule (linear profiles: rms <<rl:.4f>>, "
     "t <<tl:+.2f>>; each vapour with only its own Stefan flux: <<rb:.4f>>, <<tb:+.2f>>), against <<rm:.4f>> for "
     "Maxwell-Stefan. The points form three correlated series; with the series as the unit t is <<sl:.2f>> and "
     "<<sb:.2f>>. The verdict uses the point-paired t, the rms gap and the sign in every series. The three routes that keep it cannot be separated from Maxwell-Stefan (rms <<rn:.4f>>, <<re:.4f>>, "
     "<<rw:.4f>>; t <<tn:+.2f>>, <<te:+.2f>>, <<tw:+.2f>>) although their fluxes differ from it by up to <<fmax:.0f>> %. "
-    "The friction fingerprint is undecided: the ratio slope is <<t:.2f>> scaled standard errors from zero and "
-    "<<tm:+.2f>> from the Maxwell-Stefan slope. Maxwell-Stefan is not consistent with the points within their "
+    "The friction fingerprint is undecided under the page's rule: the ratio slope is <<t:.2f>> scaled standard errors from zero and "
+    "<<tm:+.2f>> from the Maxwell-Stefan slope, and the label rests on station 1 (without it t is <<t1:.2f>>) and on the weights "
+    "(equal weights give <<to:.2f>>). Maxwell-Stefan is not consistent with the points within their "
     "reading error (<<c1:d>> of <<n:d>> within one, <<c2:d>> within two); acetone has the largest species rms "
     "residual (mean residual <<ma:+.4f>>). A4.9 is the page where the interaction is decisive.",
     rl=B["D_rms_linear"], tl=B["D_paired_t_linear"], rb=B["D_rms_binary"], tb=B["D_paired_t_binary"],
@@ -977,7 +989,7 @@ say("**The printed points distinguish Maxwell-Stefan from the linear and separat
     te=B["D_paired_t_eff"], tw=B["D_paired_t_wilke"], sl=B["D_series_t_linear"], sb=B["D_series_t_binary"],
     fmax=100 * max(abs(B[k_]) for k_ in ("T_nf_N1_relgap", "T_nf_N2_relgap", "T_eff_N1_relgap", "T_eff_N2_relgap",
                                           "wilke_N1_gap", "wilke_N2_gap")),
-    t=B["D_ratio_t_friction"], tm=B["D_ratio_t_vs_ms"], c1=B["D_count_within_u_ms"], c2=B["D_count_within_2u_ms"], n=B["D_n_data"],
+    t=B["D_ratio_t_friction"], t1=B["D_ratio_t_friction_no_st1"], to=B["D_ratio_t_friction_ols"], tm=B["D_ratio_t_vs_ms"], c1=B["D_count_within_u_ms"], c2=B["D_count_within_2u_ms"], n=B["D_n_data"],
     ma=B["D_mean_resid_ms_acetone"])
 
 # %% [markdown]
@@ -1000,7 +1012,7 @@ say("**The printed points distinguish Maxwell-Stefan from the linear and separat
 # their closed-form values at about second order on the tested grids. Every headline number here comes from the
 # closed forms of `closed_form.py` and from the digitised points; the friction-free and equal-diffusivity variants
 # of the finite-volume model are one argument. What the page adds to the book is the comparison: the six routes on
-# the points with a verdict rule fixed before the run, and the sensitivities that show which feature of the profiles
+# the points with the page's verdict rule, and the sensitivities that show which feature of the profiles
 # the points can see.
 
 # %% [markdown]
@@ -1034,6 +1046,7 @@ SAYS = {
     "D_n_data": ["20"], "D_rms_ms": ["0.0171"], "D_count_within_u_ms": ["1"],
     "D_rms_linear": ["0.1093"], "D_rms_binary": ["0.0705"], "D_rms_nofric": ["0.0134"],
     "D_rms_eff": ["0.0188"], "D_rms_wilke": ["0.0142"], "D_ratio_t_friction": ["1.72"],
+    "D_ratio_t_friction_no_st1": ["4.85"], "D_ratio_t_friction_ols": ["3.08"], "D_gap_ratio_binary": ["10.0"],
     "r1_n_within": ["6"], "r1_n_printed": ["8"], "fv_n1_relerr_nz320": ["3.1e-6"],
     "D_paired_t_linear": ["5.05"], "D_paired_t_binary": ["4.72"],
     "D_series_t_linear": ["1.88"], "D_series_t_binary": ["1.83"], "D_count_within_2u_ms": ["5"],
