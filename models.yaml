@@ -7486,7 +7486,8 @@ models:
       1.8 % <!-- claim: m3_dev_maxabs -->), doubling the feed raised A by
       a factor of 1.587 <!-- claim: A_ratio_pair2 --> and 1.563 <!-- claim: A_ratio_pair3 -->,
       between 1 and 2; pair 2's 95 % interval contains 2. Constant A is rejected at 5 % in 6 <!-- claim: monod_rejected_count -->
-      of 6 tests and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6, so
+      of 6 tests with R_m common to the pair (in 1 <!-- claim: monod_free_Rm_rejected_count --> of 2 pairs
+      with one R_m per culture) and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6, so
       proportionality is not established by these tables; Novick's intercept is
       not shown to be small, and in pair 2 not shown to be real. pymrm marches eqs. (11) and (12) in batch and
       in a chemostat against closed forms and finds thresholds as unique roots.

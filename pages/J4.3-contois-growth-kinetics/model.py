@@ -12,7 +12,7 @@ Eq. (7), the linearisation every fit uses, is ``1/R = 1/R_m + (A/R_m)(1/Se)``.
 import numpy as np
 import scipy.sparse as sp
 from scipy.interpolate import CubicSpline
-from scipy.optimize import least_squares
+from scipy.optimize import least_squares, minimize_scalar
 from scipy.stats import f as f_dist, t as t_dist
 
 from pymrm import NumJac, newton
@@ -260,6 +260,48 @@ def pair_test(d, c1, c2, se="measured", drop=None, S0_override=None, slopes_prin
         out["m3_slope_2_over_printed"] = float(s2 / slopes_printed[c2])
         out["printed_slope_ratio"] = slopes_printed[c2] / slopes_printed[c1]
     return out
+
+
+def monod_free_Rm_p(d, c1, c2, se="measured", drop=None):
+    """Monod's A-common test when each culture keeps its own R_m (four parameters).
+
+    The restricted model is 1/R = i_g (1 + A/S_e) with one intercept i_g per culture and one
+    A common to the pair; for a given A it is linear in the i_g, so the residual sum is
+    minimised over A by a scan of ln A followed by a bounded refinement. It is tested against
+    two separate lines, F(1, n - 4).
+
+    Returns
+    -------
+    float
+        The p value.
+    """
+    k, x, y, _, _, _ = _pair_xy(d, c1, c2, se, drop, None)
+    n = len(y)
+    X4 = np.column_stack([1.0 * (k == 0), 1.0 * (k == 1), x * (k == 0), x * (k == 1)])
+    rss4 = ols(X4, y)[1]
+
+    def rss(lnA):
+        z = 1.0 + np.exp(lnA) * x
+        return ols(np.column_stack([(k == 0) * z, (k == 1) * z]), y)[1]
+    grid = np.linspace(np.log(1e-3), np.log(200.0), 400)
+    vals = np.array([rss(g) for g in grid])
+    i = int(np.argmin(vals))
+    lo, hi = grid[max(i - 1, 0)], grid[min(i + 1, len(grid) - 1)]
+    best = minimize_scalar(rss, bounds=(lo, hi), method="bounded", options={"xatol": 1e-12})
+    rss_r = min(float(best.fun), float(vals[i]))
+    F = (rss_r - rss4) / (rss4 / (n - 4))
+    return float(f_dist.sf(F, 1, n - 4))
+
+
+def loo_pvalues(d, c1, c2, se="measured"):
+    """Monod and eq. (9) p values (against the common-R_m fit) with each row of the pair left out."""
+    pm, p9 = [], []
+    for c in (c1, c2):
+        for row in culture_rows(d, c, se).row.astype(int):
+            t = pair_test(d, c1, c2, se, drop=(c, row))
+            pm.append(t["p_monod_vs_m3"])
+            p9.append(t["p_contois9_vs_m3"])
+    return np.array(pm), np.array(p9)
 
 
 def loo_ratios(d, c1, c2, se="measured"):
@@ -535,6 +577,8 @@ def analyse_tables(raw, slopes_printed, se3="measured", common_intercept=True,
         out[f"m3_slope_{c1}_dev"] = t["m3_slope_1_over_printed"] - 1.0
         out[f"m3_slope_{c2}_dev"] = t["m3_slope_2_over_printed"] - 1.0
         loo = loo_ratios(d, c1, c2, se)
+        out[f"p_monod_free_Rm_{pr}"] = monod_free_Rm_p(d, c1, c2, se)
+        out[f"loo_p_monod_list_{pr}"], out[f"loo_p_contois9_list_{pr}"] = loo_pvalues(d, c1, c2, se)
         out[f"loo_A_ratio_min_{pr}"], out[f"loo_A_ratio_max_{pr}"] = float(loo.min()), float(loo.max())
         out[f"loo_over_rho_{pr}_list"] = list(loo / t["S0_ratio"])
         out[f"loo_A_ratio_count_below_S0_ratio_{pr}"] = int(np.sum(loo < t["S0_ratio"]))
@@ -562,6 +606,7 @@ def analyse_tables(raw, slopes_printed, se3="measured", common_intercept=True,
             r_over_rho.append(q["A_ratio"] / t["S0_ratio"])
     out["p_monod_list"], out["p_contois9_list"] = p_monod, p_c9
     out["p_contois10_list"] = p_c10
+    out["p_monod_free_Rm_list"] = [out[f"p_monod_free_Rm_{pr}"] for pr in PAIRS]
     out["r_over_rho_list"] = r_over_rho
     out["m3_dev_maxabs"] = max(abs(out[f"m3_slope_{c}_dev"]) for c in FIT_CULTURES)
     out["A_ratio_pair3_eq2_Se"] = pair_test(d, "3A", "3B", "eq2")["A_ratio"]
