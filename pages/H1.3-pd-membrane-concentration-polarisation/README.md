@@ -37,8 +37,8 @@ paper, which was not available: the page is built from the 2009 paper only.
   towards zero where the outlet nears equilibrium. All of these lie outside the paper's
   "(4–7%)" depletion (Gz 365.53 <!-- claim: r2_gz_depl_hi --> to
   845.87 <!-- claim: r2_gz_depl_lo -->), so outside its validation conditions; over the whole
-  scanned Graetz window at this beta the module total falls past -2 % only inside that
-  band.
+  scanned Graetz window at this beta the module total falls past -2 % only between those
+  two -2 % roots.
 - **The profile matters.** The wall Reynolds number is 7.4612 <!-- claim: r1_rewall_lo --> to
   13.43 <!-- claim: r1_rewall_hi --> (assumed Schmidt range), far from small suction. With a
   plug profile the averaged film misses the module total by
@@ -49,14 +49,14 @@ paper, which was not available: the page is built from the 2009 paper only.
   Schmidt range), so the profile is still developing: a judgement, not measured.
 - **Printed numbers.** Fig. 9's reference fluxes give a membrane permeance times thickness
   that spreads by 1.0638 <!-- claim: r3_spread_pct --> %; of the pairs of each thinner panel
-  with the 100 micrometre panel, 1 <!-- claim: r3_n_exceed --> differs by more than the
+  with the 100 micrometre panel, 1 <!-- claim: r3_n_exceed --> of the three pairs differs by more than the
   half-units of the two printed fluxes (half of the last significant digit: the trailing zero of
-  a printed integer such as 1880 is a placeholder). Eq. (1) with Eq. (6) as printed gives CPC 0.80493 <!-- claim: r5_cpc_printed -->
+  a printed integer such as 1880 is a placeholder). The paper prints these fluxes with an approximately-equal sign and its membrane model has surface steps ("less that 10% for a 1 μm-thick membrane", sic, p. 617), so the page does not call this spread a misprint. Eq. (1) with Eq. (6) as printed gives CPC 0.80493 <!-- claim: r5_cpc_printed -->
   at the test condition against 0.70788 <!-- claim: r5_cpc_exact --> for the exact film (M5:
   which form the authors coded is not decidable).
-- **Fig. 10 (figure reads).** The membrane permeance implied by Eq. (10) drops by
+- **Fig. 10 (figure reads).** The membrane permeance implied by Eq. (10), with the permeate taken as pure H2 at the printed pressure, drops by
   20.463 <!-- claim: r6_drop_pct --> % from 10 to 26 bar, against a reading error of
-  4.1761 <!-- claim: r6_read_err_pct --> %. With the printed Re and an assumed viscosity the
+  4.1761 <!-- claim: r6_read_err_pct --> %; the tests used a sweep gas, and a constant permeate H2 pressure of 4.9548 <!-- claim: r6_pperm_equal_kpa --> kPa equalises the two ends and leaves a spread of 9.63 <!-- claim: r6_spread_at_equal_pct --> % over the four pressures. With the printed Re and an assumed viscosity the
   printed depletion needs a tube 1.5071 <!-- claim: r6_L_mm_lo --> to
   2.5635 <!-- claim: r6_L_mm_hi --> mm long: a question the printed material raises, not
   decided here.

@@ -27,7 +27,8 @@ acquisition:
     dtype=str) and compared in half-units of their last printed digit. Each entry was read
     from the page image. Fig. 9 prints its reference flux as 'Flux^Referene' (sic). Table 4
     prints the Reynolds range with an approximately-equal sign and Table 5 'Re' with a
-    tilde-equals sign: both are approximate by the paper's own notation.
+    tilde-equals sign: both are approximate by the paper's own notation. Fig. 9 prints all
+    four reference fluxes with an approximately-equal sign.
 
 conditions: >
   Fig. 9: 500 degC, retentate 1000 kPa, permeate 200 kPa (pure H2), x_H2 = 1 for the

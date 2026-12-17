@@ -46,10 +46,13 @@ adds: >
 agreement: >
   With the equilibrium constants of page C2.1 and an assumed ±10 % band in both (chosen,
   not measured), the f = 0 state of p. 251 is consistent with 5 <!-- claim: r1_n_consistent -->
-  of 5 printed cells and Table 1's 645 C row with 4 <!-- claim: r5_n_consistent --> of 4; at
+  of 5 printed cells, each tested alone (the four printed dry fractions sum to 99.84 <!-- claim: r1_printed_dry_sum -->
+  %, 1.03 <!-- claim: r1_dry_sum_allowance --> of their rounding allowance short of 100, so no K
+  reproduces all at once), and Table 1's 645 C row with 4 <!-- claim: r5_n_consistent --> of 4; at
   ±5 % the 645 C row is consistent with 3 <!-- claim: r5_n_consistent_band5 --> of 4.
   "> 95%" H2 and "< 100 ppm" carbon oxides need more removal than the stated 99.9 %: the dry carbon oxides are 257.41 <!-- claim: r2_999_COx_ppm --> ppm, not under the stated
-  100 ppm, and the dry H2 is 94.129 <!-- claim: r2_999_H2 --> %, not over the stated 95 %.
+  100 ppm, and the dry H2 is 94.129 <!-- claim: r2_999_H2 --> %, missing 95 % only if 99.9 % is read as exact (read as rounded, 1 - f = 0.0005 gives
+  95.954 <!-- claim: r2_9995_H2 --> %).
   Clause (a), "> 80%" at 450 C, has no removal condition and holds: chi/4 reaches 80 % at
   1 - f = 0.0010122 <!-- claim: r2_om_star_chi4 -->.
   Table 1's conversion is the carbon-based one (82 % at 641.12 <!-- claim: r3_Tstar_X --> C;

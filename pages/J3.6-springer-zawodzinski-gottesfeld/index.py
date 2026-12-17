@@ -7,7 +7,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.7
+#       jupytext_version: 1.19.6
 #   kernelspec:
 #     display_name: Python 3
 #     language: python
@@ -67,6 +67,7 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # observed_orders); the correlations and the gas side are closed forms.
 import contextlib
 import io
+import itertools
 import math
 import re
 from dataclasses import dataclass, field, replace
@@ -182,7 +183,7 @@ def say(text, **v):
 #   with $T = 273 + T_{cell}$, the conversion Eqs. 22 and 25 print.
 # - An equivalent weight of 1100 g/mol only to express $c_f^{\ast}$ as a dry density.
 # - $t_{mem}$ = 0.0175 cm is taken as the dry thickness in Eq. 26 (the paper does not say
-#   which); R6 brackets the other reading.
+#   which); R6 adds the swollen conduction path over the same dry extent.
 #
 # The 30 °C isotherm is used at 80 °C as the paper does ("we are assuming that the 30°C
 # data applies to membrane equilibrium with water vapor at 80°C", p. 2336). $P_{sat}$ comes
@@ -352,6 +353,15 @@ def part_props(cfg, b, M):
     M["r1_psat_80C"] = b["ps"]
     M["r1_xsat_80C"] = b["ps"] / b["P"]
     M["r1_xsat_hu"] = hu(M["r1_xsat_80C"], pn["x_I_w"])
+    # largest shift of P_sat/P over the 16 sign combinations of half-unit changes in the
+    # four printed coefficients of Eq. 15, in half-units of the last digit of x^I_w
+    halves = [0.5 * float(Decimal(10) ** Decimal(pn[k]).as_tuple().exponent)
+              for k in ("eq15_c0", "eq15_c1", "eq15_c2", "eq15_c3")]
+    shifts = [abs(psat(b["T"], dict(C, **{f"eq15_c{i}": C[f"eq15_c{i}"] + s_ * h_
+                                          for i, (s_, h_) in enumerate(zip(sg, halves))}))
+                  / b["P"] - M["r1_xsat_80C"])
+              for sg in itertools.product((-1, 1), repeat=4)]
+    M["r1_xsat_allow_hu"] = max(shifts) / (0.5 * float(Decimal(10) ** Decimal(pn["x_I_w"]).as_tuple().exponent))
     M["r1_lambda_a1"] = lam_eq16(1.0, C)
     M["r1_lambda_a1_hu"] = hu(M["r1_lambda_a1"], pn["lambda_sat_30C"])
     M["r1_ndrag14"] = ndrag(14.0, C)
@@ -392,6 +402,11 @@ def part_gas(cfg, b, M):
     M["r2_relhum1"], M["r2_relhum4"] = C["x_w1"] / xI, C["x_w4"] / xI
     M["r2_relhum1_hu"] = hu(M["r2_relhum1"], pn["RelHum1"])
     M["r2_relhum4_hu"] = hu(M["r2_relhum4"], pn["RelHum4"])
+    # largest shift of x_w4/x^I when x_w4 and x^I move by half a unit of their last digits
+    hw, hI = (0.5 * float(Decimal(10) ** Decimal(pn[k]).as_tuple().exponent) for k in ("x_w4", "x_I_w"))
+    M["r2_relhum4_allow_hu"] = (((C["x_w4"] + hw) / (xI - hI) - M["r2_relhum4"])
+                                / (0.5 * float(Decimal(10) ** Decimal(pn["RelHum4"]).as_tuple().exponent)))
+    M["r2_alpha_max_nuH2"] = 0.5 * C["nu_H"] * xI / (1.0 - xI)
     TK = cfg.tafel_T_K or 273.0 + b["T"]
     for tag, xl in (("xliq077", C["x_liq4"]), ("xliq0", 0.0)):
         M[f"r7_vcell_{tag}"] = vcell_eq27(C["J"], C["R_mem"], C["x_O3"], xl, C, TK, RGAS)
@@ -603,11 +618,11 @@ say("Check values: <<n:d>> of <<t:d>> rows agree, each inside its own tolerance 
 say("Eq. 16 at $a$ = 1 gives $\\lambda$ = <<la:.3f>> (text: 14, <<lah:.3f>> half-units); "
     "Eq. 18 gives $n_{drag}(14)$ = <<nd:.4f>> (p. 2340: 1.59, <<ndh:.2f>> half-units). At 80 °C "
     "Eq. 15 gives $P_{sat}$ = <<ps:.6f>> atm, so $P_{sat}/P$ = <<xs:.6f>>, <<xsh:.2f>> half-units of the last digit "
-    "of Table I's 0.1558: the printed inlet fraction does not round from Eq. 15. The interface "
+    "of Table I's 0.1558, inside the <<xsa:.2f>> that rounding of Eq. 15's four coefficients allows. The interface "
     "values are $\\lambda_2$ = <<l2:.4f>> (Eq. 16 at $x_{w2}$) and $\\lambda_3$ = <<l3:.4f>> (Eq. 17 "
     "at $x_{w3}$, above saturation).",
     la=M["r1_lambda_a1"], lah=M["r1_lambda_a1_hu"], nd=M["r1_ndrag14"], ndh=M["r1_ndrag14_hu"],
-    ps=M["r1_psat_80C"], xs=M["r1_xsat_80C"], xsh=M["r1_xsat_hu"], l2=M["r1_lambda2"], l3=M["r1_lambda3"])
+    ps=M["r1_psat_80C"], xs=M["r1_xsat_80C"], xsh=M["r1_xsat_hu"], xsa=M["r1_xsat_allow_hu"], l2=M["r1_lambda2"], l3=M["r1_lambda3"])
 say("p. 2340: \"the effect D becomes almost independent of water content (Fig. 3), at a level of "
     "1.2 · 10<sup>-6</sup> cm<sup>2</sup>/s\". Eq. 22 at 30 °C runs from <<mn:.4f>>e-6 to <<mx:.4f>>e-6 "
     "cm²/s over $\\lambda$ = 6 to 14 and rounds to 1.2e-6 only for $\\lambda$ between <<lo:.3f>> "
@@ -628,18 +643,17 @@ say("Solved for $\\alpha$ with the printed $x^I_w$ = 0.1558, Eq. 8 at $x_{w1}$ g
     "Eq. 7 at $x_{w4}$ <<a4:.4f>> and at $x_{O4}$ <<ao:.4f>>: <<n:d>> of <<t:d>> round to Table I's "
     "$\\alpha$ = 0.4. The relative humidities are $x_{w1}/x^I$ = <<h1:.6f>> (<<h1h:.2f>> half-units "
     "from Rel Hum<sub>1</sub> = 0.6515) and $x_{w4}/x^I$ = <<h4:.6f>> (<<h4h:.2f>> half-units from "
-    "Rel Hum<sub>4</sub> = 1.4535): the second is a few units off in its fourth decimal.",
+    "Rel Hum<sub>4</sub> = 1.4535): the second is <<h4h:.2f>> half-units off, inside the <<h4a:.2f>> that half-unit rounding of $x_{w4}$ and $x^I_w$ allows.",
     a1=M["r2_alpha_xw1"], a4=M["r2_alpha_xw4"], ao=M["r2_alpha_xO4"], n=_n_r2, t=len(M["_r2_inside"]),
-    h1=M["r2_relhum1"], h1h=M["r2_relhum1_hu"], h4=M["r2_relhum4"], h4h=M["r2_relhum4_hu"])
+    h1=M["r2_relhum1"], h1h=M["r2_relhum1_hu"], h4=M["r2_relhum4"], h4h=M["r2_relhum4_hu"], h4a=M["r2_relhum4_allow_hu"])
 
 # %% [markdown]
 # ### R3: the membrane profile, solved with pymrm
 #
 # At the assumed $c_f$ = 1.8e-3 mol/cm³ (not the authors' value), extrapolated on the
 # ladder. The plot shows the profile and the split of the constant net flux into drag and
-# back-diffusion along the membrane; the Fig. 4 read is overlaid but carries no weight
-# (its caption holds gas flows constant at $\nu_H$ = 1 at 1 A/cm², so the 0.5 A/cm² curve
-# is at $\nu_H$ = 2 by the flow rule of p. 2338, against Table I's 4).
+# back-diffusion along the membrane; the Fig. 4 read at 0.5 A/cm² is overlaid (the caption's
+# $\nu_H$ = 1 at 1 A/cm² contradicts the text of p. 2338, which sides with Table I; see R4).
 
 # %%
 say("At $c_f$ = 1.8e-3 mol/cm³: $\\alpha$ = <<a:.5f>> ($\\beta$ = <<be:.5f>>), $R_{mem}$ = <<R:.5f>> "
@@ -680,12 +694,14 @@ say("The bordered Newton solve with the row $\\alpha$ - 0.4 = 0 gives $c_f^{\\as
     "11-point scan rise); rounding $x_{w2}$ "
     "and $x_{w3}$ by half a unit and using the printed $x^I_w$ = 0.1558 for $P_{sat}/P$ (which "
     "gives <<px:.5f>>) keep it below 0.285: <<n:d>> of <<t:d>> cases, largest <<mx:.5f>>. At "
-    "$c_f^{\\ast}$, $\\lambda(t_{mem}/2)$ = <<lm:.3f>>, <<f4:.1f>> reading errors from the Fig. 4 read "
-    "(illustrative only).",
+    "$c_f^{\\ast}$, $\\lambda(t_{mem}/2)$ = <<lm:.3f>>, <<f4:.2f>> reading errors from the Fig. 4 read. "
+    "The caption of Fig. 4 ($\\nu_H$ = 1 at 1 A/cm²) contradicts the text of p. 2338, \"The J = 0.5 A/cm² "
+    "curve, corresponding to the values of Table I\". Eq. 8 sides with the text: at $\\nu_H$ = 2 it allows "
+    "$\\alpha$ up to <<amax:.4f>> only.",
     cf=M["r4_cf_star"], rho=M["r4_rhodry_star"], g=max(M["r4_bordered_vs_roots"], 1e-16),
     R=M["r4_R_star"], pct=M["r4_R_gap_pct"], h=M["r4_R_hu"], lo=M["r4_R_band_lo"],
     hi=M["r4_R_band_hi"], px=M["r4_R_printed_xI"], n=_n_sens, t=len(M["_r4_sens_below"]),
-    mx=M["r4_sens_max_R"], lm=M["r4_lam_mid_star"], f4=M["r4_fig4_dev"],
+    mx=M["r4_sens_max_R"], lm=M["r4_lam_mid_star"], f4=M["r4_fig4_dev"], amax=M["r2_alpha_max_nuH2"],
     nm=int(sum(v > 0 for v in M["_r4_band_steps"])), nt=len(M["_r4_band_steps"]))
 
 # %% [markdown]
@@ -705,16 +721,16 @@ say("With $\\lambda_2$ = <<l2:.4f>> the bound is $\\alpha$ < <<bd:.4f>>. The sca
     nr=M["r5_literal_n_roots"])
 
 # %% [markdown]
-# ### R6: the thickness convention brackets the printed resistance
+# ### R6: the thickness convention and the printed resistance
 #
 # Eq. 26 integrates $dz/\sigma$ on the dry coordinate. If $t_{mem}$ = 0.0175 cm is instead
 # a wet thickness reached by the swelling $(1 + s\lambda)$, the resistance is
-# $\int (1 + s\lambda)\,dz/\sigma$. The paper does not say which; the page does not name a
+# $\int (1 + s\lambda)\,dz/\sigma$ over the same dry extent. The paper does not say which; the page does not name a
 # cause for the gap (rule 16).
 
 # %%
 say("At $c_f^{\\ast}$ the dry reading gives <<rd:.5f>> and the swollen reading <<rs:.5f>> Ω cm²; the "
-    "printed 0.285 lies at <<pos:.3f>> of the way between them. For comparison, keeping "
+    "printed 0.285 lies at <<pos:.3f>> of the way between these two readings. For comparison, keeping "
     "$\\alpha$ = 0.4 and re-rooting $c_f$, the printed 0.285 would need $\\lambda_2$ = <<l2r:.4f>> "
     "instead of <<l2:.4f>>.",
     rd=M["r4_R_star"], rs=M["r6_R_swollen_star"], pos=M["r6_bracket_pos"],

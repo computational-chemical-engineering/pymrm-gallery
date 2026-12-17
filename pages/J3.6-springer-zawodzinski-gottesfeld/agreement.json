@@ -3,7 +3,7 @@
   "format": 2,
   "env": {
     "pymrm": "3.4.1",
-    "numpy": "2.5.3",
+    "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
     "threads": "1"
@@ -22,6 +22,11 @@
     "r1_xsat_hu": {
       "kind": "value",
       "value": -3.1627062770495096,
+      "rtol": 1e-06
+    },
+    "r1_xsat_allow_hu": {
+      "kind": "value",
+      "value": 3.2684076325995015,
       "rtol": 1e-06
     },
     "r1_lambda_a1": {
@@ -142,6 +147,16 @@
     "r2_relhum4_hu": {
       "kind": "value",
       "value": -7.098844672657201,
+      "rtol": 1e-06
+    },
+    "r2_relhum4_allow_hu": {
+      "kind": "value",
+      "value": 15.750530065914425,
+      "rtol": 1e-06
+    },
+    "r2_alpha_max_nuH2": {
+      "kind": "value",
+      "value": 0.36910684671878696,
       "rtol": 1e-06
     },
     "r7_vcell_xliq077": {
@@ -509,6 +524,9 @@
       "printed x_I_w 0.1558 -> 0.1556",
       "printed eq15_c0 -2.1794 -> -2.1784"
     ],
+    "r1_xsat_allow_hu": [
+      "printed eq15_c0 -2.1794 -> -2.1784"
+    ],
     "r1_lambda_a1": [
       "printed eq16_c1 17.81 -> 17.91"
     ],
@@ -601,6 +619,14 @@
     ],
     "r2_relhum4_hu": [
       "printed x_w4 0.2264 -> 0.2265",
+      "printed x_I_w 0.1558 -> 0.1556"
+    ],
+    "r2_relhum4_allow_hu": [
+      "printed x_w4 0.2264 -> 0.2265",
+      "printed x_I_w 0.1558 -> 0.1556"
+    ],
+    "r2_alpha_max_nuH2": [
+      "printed nu_H 4 -> 3",
       "printed x_I_w 0.1558 -> 0.1556"
     ],
     "r7_vcell_xliq077": [
