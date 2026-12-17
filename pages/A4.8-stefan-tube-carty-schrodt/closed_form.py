@@ -26,8 +26,9 @@ max_sep
     Largest difference of two profiles, as a root of the analytic derivative difference.
 Points, load_points, residuals, rms, paired_t, series_means, closure
     Statistics on the digitised points (E17).
-ratio_fingerprint
-    The acetone/methanol ratio against z and its weighted slope (E15, E17).
+ratio_fingerprint, ratio_ols_t
+    The acetone/methanol ratio against z and its weighted slope (E15, E17); the equal-weight slope
+    over its residual standard error.
 half_units
     Distance of a number from a printed string in half-units of its last digit.
 """
@@ -466,6 +467,16 @@ def ratio_fingerprint(pts, ratio_fns, length, scale_se=True):
                 t_read=float(b[1] / se_read), n=len(zr), route=route, z=zr, r=rr, u=ur)
 
 
+def ratio_ols_t(z, r):
+    """Equal-weight least-squares slope of ``r`` on ``z`` over its residual standard error."""
+    z, r = np.asarray(z, float), np.asarray(r, float)
+    sxx = np.sum((z - z.mean()) ** 2)
+    slope = np.sum((z - z.mean()) * (r - r.mean())) / sxx
+    resid = r - r.mean() - slope * (z - z.mean())
+    se = np.sqrt(np.sum(resid ** 2) / (len(z) - 2) / sxx)
+    return float(slope / se)
+
+
 def half_units(x, printed):
     """Distance of ``x`` from a printed string in half-units of its last digit."""
     d = Decimal(printed)
@@ -518,7 +529,7 @@ def route_set(p, eff_bootstrap="interface"):
 
 
 def verdicts(res, ms_name="ms", t_min=3.0, gap_factor=3.0, sign_floor=1e-12):
-    """Route verdicts by the rule fixed before the run.
+    """Route verdicts by the page's rule.
 
     A route FAILS when its paired t is at least ``t_min``, all three series means of
     ``r^2 - r_ms^2`` are positive (strictly: above ``sign_floor``, so a mean at round-off is not positive), and its rms exceeds the Maxwell-Stefan rms by at least

@@ -132,8 +132,8 @@ def say(text, **v):
 # | p. 382 | $\Delta t_0/\Delta t_f = (k/k_0)^{1/m}$ | $(k_f/k_0)^{1/m}$ | the captions of Figures 9 and 10 (p. 382) plot $(k_f/k_0)^{1/m}$; Eq. (16) at equal $b$, $m$, $\mathrm{d}c/\mathrm{d}t$ and $\varepsilon$ gives $(k_f/k_0)^{1/m}$ |
 #
 # **The page's model (CHOSEN, labelled).** The paper uses crystals of size $r_z$ in Eq. (9) and gives an instantaneous balance at the zone limit, without tracking subsequent solute depletion. The page takes linear cooling from saturation,
-# nuclei born at $r_z$ at the rate $B = k_N P^m$, optional growth $G = k_g P^g$ independent of size, and the deposited crystal mass returned to the solution balance as Nyvlt's $k_1$ does for cooling
-# (the factor $\varepsilon$ of (14) multiplies the deposited mass, the page's reading of (13)-(14)). With growth off the mass rate is exactly $kP^m$ of (10) and $\mathrm{d}P/\mathrm{d}\tau = 0$ is exactly (11):
+# nuclei born at $r_z$ at the rate $B = k_N P^m$, optional growth $G = k_g P^g$ independent of size, and the deposited crystal mass taken out of the solution balance, $\mathrm{d}P/\mathrm{d}\tau = c'b - \dot M/\varepsilon$
+# (the factor $\varepsilon$ of (14) converts deposited mass to supersaturation, as it does for cooling in $k_1$; the page's reading of (13)-(14)). With growth off the mass rate is exactly $kP^m$ of (10) and $\mathrm{d}P/\mathrm{d}\tau = 0$ is exactly (11):
 # the model contains Nyvlt's balance and adds depletion and growth. With size-independent growth the population balance closes in its moments, so no size grid is needed (page J2.1 treats the
 # size-resolved balance; this page keeps the moment form). Scaled with $P_N = (\varepsilon c' b/k)^{1/m}$ (Nyvlt's $P_{max}$), $\tau_N = P_N/(c' b)$, $u = P/P_N$ and $s = \tau/\tau_N = \Delta t/\Delta t_N$:
 #
@@ -152,7 +152,7 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Every value below is the page's design (CHOSEN): the numbers are inputs chosen for this page. The paper gives the number of cooling rates in the text, and Figs. 2-5 show rates graphically. The notebook copies the reference parameters from `closed_form.CONST`.
+# Every value below is the page's design (CHOSEN): the numbers are inputs chosen for this page. The paper gives the number of cooling rates in the text, and Figs. 2-5 show rates graphically. The three rates were set by eye near the marker rows on the b axes of Figures 2 to 5; no value is digitised, and a narrower span changes verdict (e) (break table). The notebook copies the reference parameters from `closed_form.CONST`.
 
 # %%
 C0 = dict(cf.CONST)

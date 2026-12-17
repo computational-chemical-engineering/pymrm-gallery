@@ -286,7 +286,7 @@ say("**Constant states and labels.** The plateau states of Example 1 from (3.19)
 #
 # Example 2 saturates a clean bed with the feed: three shocks. Example 3 elutes the saturated bed with pure solvent: three centred simple waves. Both are exact from the wave rules ($\sigma^s$ by 7.8 and by 5.2; fan edges by 7.6; mid-fan states by 3.19 and by 7.7 with "+"); the midpoint of the single-solute $A_3$ fan is also checked with Ruthven's Eq 8.15, with $\xi/\tau$ mapped to Rhee's variables.
 # **The finite-volume march** solves Eq 1.1 on $L$ = 3 to $\tau$ = 3 with $n = 100\cdot 2^k$ cells, $k$ = 0 to 5, for upwind and minmod. **CHOSEN metric:** the L1 distance of the cell values to cell averages of the exact profile (8-point Gauss-Legendre quadrature per smooth piece, split at the exact wave edges), summed over species and averaged over nine snapshots in $[2, 3]$
-# (the time average reduces the sensitivity to the sub-cell phase of a shock); orders come from **successive differences** (a fine solution restricted by cell pairs), never from the exact solution. **Theory, stated before the run:** a self-sharpening shock keeps a fixed width in cells, so it contributes $O(h)$ to the L1 error of the two schemes here; a centred fan starts from a jump that the first step smears over a cell,
+# (the time average reduces the sensitivity to the sub-cell phase of a shock); orders come from **successive differences** (a fine solution restricted by cell pairs), never from the exact solution. **Theory, stated in the plan after a planning run on these ladders:** a self-sharpening shock keeps a fixed width in cells, so it contributes $O(h)$ to the L1 error of the two schemes here; a centred fan starts from a jump that the first step smears over a cell,
 # and that $O(h)$ offset is expected to be carried along the characteristics, so an order above 1 is not expected on it (minmod is not expected to give 2); first-order upwind also smooths the fan corners and the early narrow fan, which slows its approach to 1 (whether an $h\log(1/h)$ law would explain the measured fan orders is compared below).
 
 # %%
@@ -326,7 +326,7 @@ for a, kind, wt, ttl in ((ax[0], "ex2", "shock", "Example 2: three shocks"), (ax
 ax[0].set_ylabel("c (mol/L), solutes 1, 2, 3")
 fig.tight_layout(); plt.show()
 say("The finest successive-difference orders are upwind shocks <<us:.3f>>, upwind fans <<uf:.3f>>, minmod shocks <<ms:.3f>>, minmod fans <<mf:.3f>>; their last difference compares n = <<n:d>> against <<n2:d>> cells. The upwind fan order is below the upwind shock order at <<nb:d>> of <<np:d>> level pairs. Successive differences of the model error magnitudes $h\\log(1/h)$ give orders <<hl:s>> on this ladder; the measured orders from differences of the upwind fan solutions are lower at <<nh:d>> of <<np:d>> pairs (a miss, recorded). Against the exact solution the finest L1 error is within <<g1:.2f>> to <<g2:.2f>> times the last successive difference for the four ladders, and it falls at every level (non-decreasing steps: <<nd:d>>). "
-    "The windows were fixed before the run and are applied per scheme and wave type; a miss is recorded, never re-windowed.",
+    "The windows were fixed in the plan, after a planning run on these ladders and before the page was built, and are applied per scheme and wave type; a miss is recorded, never re-windowed.",
     n=F_R2["_ladders"][("up", "shock")]["ns"][-2], n2=F_R2["_ladders"][("up", "shock")]["ns"][-1],
     us=F_R2["r2_up_shock_order"], uf=F_R2["r2_up_fan_order"], ms=F_R2["r2_mm_shock_order"], mf=F_R2["r2_mm_fan_order"],
     nb=F_R2["_up_pairs"] - F_R2["r2_up_fan_not_below_shock"], np=F_R2["_up_pairs"], nbad=F_R2["r2_up_fan_not_below_shock"],
@@ -346,12 +346,12 @@ E5 = cf.Example5()
 say("**Message.** By the paper's own transmission formula (9.21), applied as the paper says (k = 2, m = 3, p. 450), the three solutes of Example 5 separate at **$x_\\gamma$ = <<xg:.3f>> ($\\tau_\\gamma$ = <<tg:.2f>>)**, which is <<d:.4f>> below the 4.7 quoted on p. 453 (<<hu:.2f>> half-units of the printed 4.7). "
     "The closed form and the ODE route agree to <<gg:.0e>> (here). Also $x_\\alpha$ = <<xa:.4f>> ($\\tau_\\alpha$ = <<ta:.3f>>) and $x_\\beta$ = <<xb:.4f>> ($\\tau_\\beta$ = <<tb:.3f>>). The paper says \"By $\\tau$ = 10, $A_1$ has been separated from $A_2$ and $A_3$\" (p. 453): $\\tau_\\alpha$ and $\\tau_\\beta$ are both below 10 (the smaller margin is <<mc:.3f>>), "
     "and $x_\\beta < x_\\gamma$, so the separation of $A_2$ from $A_3$ is the last event. Because the solution is self-similar, $x_\\gamma$ = <<kk:.5f>> $\\tau_0$ and the sample-to-bed volume ratio $\\tau_0/x_\\gamma$ is <<sb:.3f>>, not 3/4.7. "
-    "The page reports a disagreement with the printed 4.7 and its size; the paper does not say how 4.7 was obtained (X1; Fig. 16 is a construction whose method for curved shocks is not stated, X3).",
+    "The page reports a difference from the printed 4.7 and its size; the paper does not say how 4.7 was obtained (X1; Fig. 16 is a construction whose method for curved shocks is not stated, X3).",
     xg=F_R3C["r3_x_gamma"], tg=F_R3C["r3_tau_gamma"], d=abs(F_R3C["r3_x_gamma_minus_printed"]), hu=cf.half_units(F_R3C["r3_x_gamma"], "4.7"), gg=F_R3C["r3_gap_gamma"],
     xa=F_R3C["r3_x_alpha"], ta=F_R3C["r3_tau_alpha"], xb=F_R3C["r3_x_beta"], tb=F_R3C["r3_tau_beta"], mc=F_R3C["r3_verdict_c_margin"], kk=F_R3C["r3_x_gamma_per_tau0"], sb=F_R3C["r3_sample_to_bed"])
 
 # %% [markdown]
-# **The finite-volume check.** The conservative march of (1.1) on $L$ = 6 to $\tau$ = 30 with $n = 200\cdot 2^k$ cells, $k$ = 0 to 3, upwind and minmod, uses no wave theory to advance the solution. **CHOSEN post-processing**, fixed before the run (it uses the exact wave states to locate the separation): the front of $A_3$ at $\tau$ = 10 and at $\tau$ = 27, 27.5, ..., 30 is the last
+# **The finite-volume check.** The conservative march of (1.1) on $L$ = 6 to $\tau$ = 30 with $n = 200\cdot 2^k$ cells, $k$ = 0 to 3, upwind and minmod, uses no wave theory to advance the solution. **CHOSEN post-processing**, fixed in the plan (it uses the exact wave states to locate the separation): the front of $A_3$ at $\tau$ = 10 and at $\tau$ = 27, 27.5, ..., 30 is the last
 # downward crossing of half the exact left state of $c_3$ (closed form), linear between cell centres; the separation time is the single root returned by `find_roots` for the difference between the cubic spline through the seven front positions and the exact tail of the $(2)$-wave, $x = (\tau - \tau_0)/\sigma$, over $\tau \in [27, 30]$; Richardson extrapolation uses first order on the two finest levels.
 # The L1 distance of $c_3$ at $\tau$ = 10 to the exact profile has successive-difference orders as in R2.
 
@@ -417,6 +417,7 @@ STRUCT = {
     "check_values_worst_gap": "assert_check_values raises before any claim when a row misses its rtol (1e-11 to 1e-8), so a defect in a function stops the page instead of moving this number",
     "check_values_rows": "the number of rows of data/check_values.csv",
     "r1_omega_total": "the number of non-trivial printed omega of Examples 1 to 5",
+    "r1_omega_distinct_total": "the number of distinct (K set, state, solute) non-trivial printed omega: Examples 2, 3 and 5 print the same state and roots; no argument of the page changes this count",
     "r1_back_total": "the number of printed omega^i of Examples 1 and 4 that are mapped back",
     "r1_fig16_total": "the number of Fig. 16 labels the page compares",
     "r1_wave_total": "the number of printed waves of Examples 1 to 4",
@@ -439,8 +440,8 @@ BOUNDS = {
     "r3_a3_inventory_gap": (None, 1e-11, "tolerance", "quadrature of the exact A3 profile equals c^e tau0 within 1e-11 relative"),
     "r3_verdict_a_margin": (0.03, None, "chosen", "x_gamma lies outside 4.7 plus or minus 0.05 (the rounding half-width of 4.7) by at least 0.03"),
     "r3_verdict_c_margin": (1.0, None, "chosen", "tau_alpha and tau_beta lie at least 1 below the printed 10"),
-    "r2_up_shock_order": (0.85, 1.10, "theory", "first-order upwind on shocks: finest-pair order in [0.85, 1.10], window fixed before the run"),
-    "r2_up_fan_order": (0.60, 0.90, "theory", "first-order upwind on fans: finest-pair order in [0.60, 0.90]"),
+    "r2_up_shock_order": (0.85, 1.10, "theory", "first-order upwind on shocks: finest-pair order in [0.85, 1.10], window fixed in the plan"),
+    "r2_up_fan_order": (0.60, 0.90, "chosen", "first-order upwind on fans: finest-pair order in [0.60, 0.90]"),
     "r2_mm_shock_order": (0.90, 1.10, "theory", "minmod on shocks: finest-pair order in [0.90, 1.10]"),
     "r2_mm_fan_order": (0.90, 1.10, "theory", "minmod on fans: finest-pair order in [0.90, 1.10]"),
     "r2_conservation": (None, 1e-12, "identity", "the inventory residual of a conservative scheme is round-off"),
@@ -453,7 +454,7 @@ BOUNDS = {
     "r3_mm_sep_dist47": (0.08, None, "chosen", "verdict (b): at least 0.08 from the printed 4.7"),
     "r3_up_sep_order_min": (0.85, 1.15, "theory", "upwind separation-point orders in [0.85, 1.15] at both pairs"),
     "r3_up_sep_order_max": (0.85, 1.15, "theory", "upwind separation-point orders in [0.85, 1.15] at both pairs"),
-    "r3_up_a3_order": (0.55, 0.95, "theory", "upwind A3 L1 order at tau = 10, finest pair, in [0.55, 0.95]"),
+    "r3_up_a3_order": (0.55, 0.95, "chosen", "upwind A3 L1 order at tau = 10, finest pair, in [0.55, 0.95]"),
     "r3_mm_a3_order": (0.85, 1.15, "theory", "minmod A3 L1 order at tau = 10, finest pair, in [0.85, 1.15]"),
     "v5_check_gap": (None, 1e-8, "tolerance", "the cell values of Example 2 at n = 100 within 1e-8 relative of the check values (upwind and minmod with the inlet ghost cell)"),
     "v4_up_front_gap": (None, 1e-2, "chosen", "the Richardson front within 1e-2 of the closed form (9.8)"),
@@ -462,7 +463,7 @@ BOUNDS = {
 for _s in ("up", "mm"):
     for _w in ("shock", "fan"):
         BOUNDS[f"r2_{_s}_{_w}_gap_ratio"] = (None, 4.0, "chosen", "the finest L1 error against the exact solution at most 4 times the last successive difference")
-MIN_MARGIN = {"r1_omega_within": 0.05, "r1_back_rounds": 0.05, "r1_fig68_c": 0.05, "r1_fig68_omega": 0.05, "r1_fig16_within": 0.01, "r1_fig16_within_25": 0.05,
+MIN_MARGIN = {"r1_omega_within": 0.05, "r1_omega_distinct_within": 0.05, "r1_back_rounds": 0.05, "r1_fig68_c": 0.05, "r1_fig68_omega": 0.05, "r1_fig16_within": 0.01, "r1_fig16_within_25": 0.05,
               "r3_verdict_a": 0.03, "r3_verdict_c": 0.1}
 VALUE_RTOL = {"r1_fig16_max_half_units": 1e-4, "r3_x_gamma_minus_printed": 1e-5}
 
@@ -561,7 +562,7 @@ say("**By the paper's own transmission formula (9.21), applied as p. 450 says (k
     "Verdict (b): the first-order Richardson extrapolates of the finite-volume separation point are within 3e-3 of $x_\\gamma$ for both schemes and at least 0.08 from 4.7. "
     "Verdict (c): $x_\\beta < x_\\gamma$ (by <<xb:.3f>>) and $\\tau_\\alpha$, $\\tau_\\beta$ are below 10 (margin <<mc:.3f>>). "
     "The roots from (3.13) match <<w:d>> of <<wt:d>> non-trivial printed $\\omega$ within half a printed unit (the <<nm:d>> misses are the $\\omega^i$ of Examples 1 and 4). Of the Fig. 16 labels checked, <<fl:d>> of <<ft:d>> are within half a unit and all are within 2.5 half-units. The wave rules reproduce <<wv:d>> of <<wvt:d>> printed wave types. "
-    "The finite-volume L1 orders (finest pair) are close to 1 and none is a second-order result: upwind <<us:.2f>> on shocks and <<uf:.2f>> on fans (slower, as the theory above expects); minmod <<ms:.2f>> and <<mf:.2f>>.",
+    "The finite-volume L1 orders (finest pair) are close to 1 and none is a second-order result: upwind <<us:.2f>> on shocks and <<uf:.2f>> on fans (slower, as the qualitative argument above expects); minmod <<ms:.2f>> and <<mf:.2f>>.",
     xg=F_R3C["r3_x_gamma"], tg=F_R3C["r3_tau_gamma"], gu=F_R3["r3_up_sep_gap"], gm=F_R3["r3_mm_sep_gap"], d=min(F_R3["r3_up_sep_dist47"], F_R3["r3_mm_sep_dist47"]),
     xd=abs(F_R3C["r3_x_gamma_minus_printed"]), ma=F_R3C["r3_verdict_a_margin"], mc=F_R3C["r3_verdict_c_margin"], xb=F_R3C["r3_x_gamma_minus_x_beta"],
     w=F_R1["r1_omega_within"], wt=F_R1["r1_omega_total"], nm=F_R1["r1_omega_total"] - F_R1["r1_omega_within"], fl=F_R1["r1_fig16_within"], ft=F_R1["r1_fig16_total"], wv=F_R1["r1_wave_types"], wvt=F_R1["r1_wave_total"],
@@ -573,7 +574,7 @@ say("The break table fails the separation-point order claims of the upwind slot 
     lo=_rmm["r3_up_sep_order_min"], hi=_rmm["r3_up_sep_order_max"])
 
 # %% [markdown]
-# **What the page does not claim.** That the authors erred in how they got 4.7 (the paper does not say how it was obtained; the page reports the disagreement and its size). That the printed $c^i$ of Examples 1 and 4 are rounded (the page says "consistent with"). Anything about experiments (the paper reports no experimental data for the examples) or mass-transfer rates (page `J1.5` owns finite-rate fronts).
+# **What the page does not claim.** That the authors erred in how they got 4.7 (the paper does not say how it was obtained; the page reports the difference and its size). That the printed $c^i$ of Examples 1 and 4 are rounded (the page says "consistent with"). Anything about experiments (the paper reports no experimental data for the examples) or mass-transfer rates (page `J1.5` owns finite-rate fronts).
 # Anything about the positions of lines in Figs. 16 or 17 (nothing is digitised). Anything from Helfferich (1968), Rhee (1968) or Ruthven's chapter 9 (not consulted). A decay law for the absorbed shock as the paper's (the paper describes continuous decay without disappearance during absorption and gives the shock path in (9.8), which the page uses as printed). That pymrm adds capability. A second-order result for any scheme on these solutions.
 # The minmod separation-point orders carry no claim (the locator has a sub-cell phase).
 
@@ -605,7 +606,7 @@ SAYS = {
     "r3_x_gamma": ["4.616"], "r3_tau_gamma": ["28.04"], "r3_x_gamma_minus_printed": ["-0.0838"], "r3_verdict_a_margin": ["0.0338"], "r3_gap_gamma": ["at most 1e-10"],
     "r3_up_sep_gap": ["at most 3e-3"], "r3_mm_sep_gap": ["at most 3e-3"], "r3_up_sep_dist47": ["at least 0.08"], "r3_tau_alpha": ["6.152"], "r3_x_beta": ["2.402"], "r3_tau_beta": ["8.543"],
     "r3_x_gamma_per_tau0": ["1.539"], "r3_sample_to_bed": ["0.650"],
-    "r1_omega_within": ["14"], "r1_omega_total": ["19"], "r1_back_rounds": ["5"], "r1_back_total": ["5"], "r1_fig16_within": ["10"], "r1_fig16_total": ["15"],
+    "r1_omega_within": ["14"], "r1_omega_total": ["19"], "r1_omega_distinct_within": ["8"], "r1_omega_distinct_total": ["13"], "r1_back_rounds": ["5"], "r1_back_total": ["5"], "r1_fig16_within": ["10"], "r1_fig16_total": ["15"],
     "r1_fig16_within_25": ["15"], "r1_wave_types": ["13"], "r1_wave_total": ["13"],
     "r2_up_shock_order": ["0.97"], "r2_up_fan_order": ["0.71"], "r2_mm_shock_order": ["1.00"], "r2_mm_fan_order": ["1.03"], "r2_conservation": ["at most 1e-12"],
 }
