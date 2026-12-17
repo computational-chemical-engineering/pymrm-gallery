@@ -1,0 +1,37 @@
+dataset_id: grace-1986-table2
+title: Grace (1986), Table 2 (terminal settling velocity of spheres), as printed
+status: complete
+source:
+  authors: ["Grace, J. R."]
+  year: 1986
+  title: "Contacting modes and behaviour classification of gas-solid and other two-phase suspensions"
+  container: "Canadian Journal of Chemical Engineering 64(3) 353-363"
+  doi: 10.1002/cjce.5450640301
+  pages: "Table 2 and its definitions, p. 355 (PDF page = journal page - 352)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no table image reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Correlations adapted by Grace from Clift et al. (1978); accuracy not stated. The same coefficients are rows t2_*
+    of E2.3's data/grace-1986-printed-numbers.csv; this page keeps its own copy of the printed strings and copies
+    E2.3's three terminal-velocity functions (not imported). E2.3's findings on these rows: the pieces join with
+    relative jumps of 1.17e-4 at d* = 3.8, -4.29e-4 at 7.58 and -6.97e-4 at 227. Every size this page uses at the
+    CHOSEN gas has d* below 3.8 (piece 1), so the jumps enter only the scans over the range of applicability.
+acquisition:
+  method: table
+  date: 2026-12-17
+  tool: transcribed from page images
+  procedure: "Read on a 300 dpi render of PDF page 3 by the planner; equation strings kept exactly as printed."
+  operator: "Claude Opus 5.5 (planner), 2026-12-17"
+  estimated_error: "exact as printed"
+use: "U_ts for the Wen and Chen correlation, which prints no terminal-velocity method (a page choice, CHOSEN)."
+columns:
+- {name: table, unit: "-", description: "T2"}
+- {name: row, unit: "-", description: "piece 1-4 or def"}
+- {name: quantity, unit: "-", description: "dstar_range, vstar_range, equation or a definition"}
+- {name: printed, unit: "-", description: "as printed (string)"}
+- {name: page, unit: "-", description: "journal page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3).

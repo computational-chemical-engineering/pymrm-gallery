@@ -1,0 +1,70 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: E1.6
+slug: wen-chen-elutriation-tdh
+title: "Elutriation and TDH (Wen & Chen): the TDH is a convention, the correlation vanishes for the finest fines, and Table 2 is not what it gives"
+section: E
+status: planned
+tier: T1
+priority: P2
+structures: [S1]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Wen, C. Y.", "Chen, L. H."]
+  year: 1982
+  title: "Fluidized bed freeboard phenomena: entrainment and elutriation"
+  container: "AIChE Journal 28(1) 117-128"
+  doi: "10.1002/aic.690280117"
+  note: >
+    Read from the journal version, from the page images: eqs 2, 6-18, the TDH paragraph of p. 121, Tables 1 and 2,
+    the range of applicability and the mean-deviation formula of p. 124, the text of pp. 123 and 125, Appendices 1
+    and 2. No PDF and no page image is stored in the repository.
+
+also:
+  authors: ["Grace, J. R."]
+  year: 1986
+  title: "Contacting modes and behaviour classification of gas-solid and other two-phase suspensions"
+  container: "Canadian Journal of Chemical Engineering 64(3) 353-363"
+  doi: "10.1002/cjce.5450640301"
+  note: >
+    Table 2 (terminal velocity of spheres) only; the three terminal-velocity functions are copied from the E2.3 page.
+
+origin_not_consulted:
+  - authors: ["George, S. E. and Grace, J. R.", "Geldart et al.", "Tanaka and Shinohara", "Leva"]
+    container: "sources Wen and Chen cite"
+    note: "Not consulted; their numbers and rules enter only as Wen and Chen print or quote them."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 50
+datasets:
+  - wen-chen-1982-printed-tables.csv
+  - grace-1986-table2.csv
+  - check_values.csv
+
+validation:
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "backward-Euler ladder of the pymrm batch solve: observed orders per quantity, Richardson values against the exact solution, and a mass-balance round-off companion at every step"
+  - "scipy Radau against the exact batch solution; roots of eq 18 against the TDH closed forms"
+  - "the slope bound of the correlation on a scan of the range of applicability; the analytic slope against a finite-difference second route"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  pymrm's newton with backward-Euler steps and a NumJac Jacobian solves the batch elutriation as the S1 template,
+  checked against its exact solution; checks.find_roots gives every root and checks.observed_orders the step
+  ladder. pymrm adds no capability beyond the exact solution or scipy for this case.
+
+agreement: >
+  No measured data are judged. The printed arithmetic of Table 1, eqs 14-16 and the equivalent diameter holds; two
+  calculated entries of Table 2 cannot come from the paper's correlation at any state in its range of applicability,
+  and the paper's own deviation measure ranks the velocity blocks the other way round from the text.
+
+caveats: >
+  The gas state, particle density and terminal-velocity method behind Table 2 are not printed: the Table 2 verdicts
+  are bounds over the range of applicability, and the levels shown use page choices (CHOSEN). The second Table 2
+  size is read as 45.5 um for the levels and the batch. The batch bed composition and the TDH illustration ratio are
+  page choices; no TDH of a real bed is computed.

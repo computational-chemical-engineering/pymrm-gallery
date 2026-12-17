@@ -1,0 +1,16 @@
+table,row,quantity,printed,page
+T2,1,dstar_range,<=3.8,355
+T2,1,vstar_range,<=0.624,355
+T2,1,equation,v* = (d*)^2/18 - 3.1234 x 10^-4 (d*)^5 + 1.6415 x 10^-6 (d*)^8 - 7.278 x 10^-10 (d*)^11,355
+T2,2,dstar_range,3.8 to 7.58,355
+T2,2,vstar_range,0.624 to 1.63,355
+T2,2,equation,log10 v* = -1.5446 + 2.9162w - 1.0432w^2,355
+T2,3,dstar_range,7.58 to 227,355
+T2,3,vstar_range,1.63 to 28,355
+T2,3,equation,log10 v* = -1.64758 + 2.94786w - 1.09703w^2 + 0.17129w^3,355
+T2,4,dstar_range,227 to 3350,355
+T2,4,vstar_range,28 to 91.7,355
+T2,4,equation,log10 v* = 5.1837 - 4.51034w + 1.687w^2 - 0.189135w^3,355
+T2,def,dstar,dp[rho g Delta rho/mu^2]^1/3,355
+T2,def,w,log10 dp*,355
+T2,def,vstar,vT[rho^2/mu g Delta rho]^1/3,355

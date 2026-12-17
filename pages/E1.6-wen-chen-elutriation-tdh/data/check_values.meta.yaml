@@ -1,0 +1,35 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (printed-number audit, correlation, TDH and batch)"
+status: complete
+
+source:
+  authors: ["Wen, C. Y.", "Chen, L. H."]
+  year: 1982
+  container: "AIChE Journal 28(1) 117-128"
+  doi: "10.1002/aic.690280117"
+  access: >
+    The equations are those of Wen and Chen (1982): eqs 2, 6, 10, 12, 14-18, the TDH rules of p. 121, Tables 1
+    and 2, the range of applicability (p. 124) and Geldart et al.'s form of Appendix 2, with the terminal velocity
+    of Grace, Can. J. Chem. Eng. 64(3) (1986) 353-363, Table 2 (doi 10.1002/cjce.5450640301), and the page's
+    stated readings (CHOSEN: g = 9.81, rho_s = 2650, gas 1.18 kg/m3 and 1.75e-5 kg/(m s) with the alternative
+    1.177 and 1.846e-5, row 2 of Table 2 read as 45.5 um, the batch bed of four equal fines cuts and 50 % coarse).
+    The values are computed from these equations by a second route, not read from the papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script e16_check_values.py (numpy and scipy: brentq, solve_ivp Radau; no pymrm, no page code; closed forms with rounding corners, finite-difference slopes, a numpy Newton backward-Euler and Crank-Nicolson march for the planning rows), 2026-12-17"
+  date: 2026-12-17
+  estimated_error: "none beyond floating point for the closed-form rows; rows from difference quotients, roots and the ODE routes carry their own error, stated in each row's rtol"
+
+conditions: >
+  Test condition: Table 2, d_p = 30 um, U0 = 0.99 m/s, D_c = 0.374 m, rho_s = 2650 kg/m3, rho_g = 1.18 kg/m3,
+  mu = 1.75e-5 kg/(m s), g = 9.81 m/s2. Rows t1_ are Table 1, repc_/locus_/dc_/eq6_ the printed constants, T_ the
+  test condition, t2_ the Table 2 audit, C_ the shape of the correlation, H_ the TDH, B_ the batch (theta = A t/W0),
+  K_ break-row planning values. SI units.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
