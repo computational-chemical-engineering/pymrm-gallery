@@ -7212,11 +7212,11 @@ models:
     title: "SEI growth and capacity fade (Pinson & Bazant): how exact the square-root law is, and what the printed diffusivities say about accelerated aging"
     description: >
       Pinson and Bazant (2013) model SEI growth on graphite as first-order solvent reduction behind a layer the solvent
-      must diffuse through, giving a closed form that turns from linear to square-root growth in time, and use it with
-      an Arrhenius diffusivity for accelerated aging. The page solves the full moving-boundary problem in pymrm, with the
-      transient profile, the solvent carried by the new solid and, on a sphere, the curvature, and shows that the closed
-      form's error is a fixed function of time times the solvent volume fraction, while curvature matters more at the
-      printed particle size. It checks Ploehn et al.'s (2004) printed growth constants and diffusivities, extrapolates
+      must diffuse through, giving a closed form that turns from linear to square-root growth in time, and use its
+      large-time form with an Arrhenius diffusivity for accelerated aging. The page solves the full moving-boundary problem in pymrm, with the
+      transient profile, the solvent carried by the new solid and, on a sphere, the curvature, and finds that the planar
+      closed form's relative error is approximately proportional to the solvent volume scale at fixed dimensionless time,
+      while the outward curvature correction is larger in the ten-year comparisons at the printed particle size. It checks Ploehn et al.'s (2004) printed growth constants and diffusivities, extrapolates
       them from 30-60 C to 15 C as an accelerated-aging test, and tests the per-cycle rule on the printed silicon fade
       rates. No measured data are compared.
     section: J

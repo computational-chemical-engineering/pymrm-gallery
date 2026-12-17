@@ -28,8 +28,8 @@
 #
 # Pinson and Bazant (2013) model the growth of the solid-electrolyte interphase (SEI) on graphite as first-order reduction
 # of an electrolyte species that must diffuse through the layer already formed. With a quasi-steady concentration profile
-# and a constant area they obtain a closed form that turns from linear to square-root growth in time, and they use it with
-# an Arrhenius diffusivity for accelerated aging and lifetime prediction. Ploehn, Ramadass and White (2004), whom Pinson
+# and a constant area they obtain a closed form that turns from linear to square-root growth in time, and they use its
+# large-time form with an Arrhenius diffusivity for accelerated aging and lifetime prediction. Ploehn, Ramadass and White (2004), whom Pinson
 # and Bazant cite for the square-root law, solved the diffusion-limited growth exactly in time and printed their
 # parameters. This page solves the growing layer in full with pymrm, as a moving-boundary problem with a finite reaction
 # rate, and tests the arithmetic of the square-root law and of the printed numbers. No measured capacity data are compared.
@@ -93,7 +93,7 @@ def md(text):
 # ## Background
 #
 # Lithium that reacts with the electrolyte at the negative electrode is lost for cycling; the product stays as the SEI.
-# Pinson and Bazant (2013, p. A244) assume "linear solvent diffusion in the SEI" and first-order reaction at the graphite
+# Pinson and Bazant (2013, p. A244) assume that solvent transport through the SEI is driven by a concentration gradient proportional to the thickness (linear, quasi-steady diffusion) and first-order reaction at the graphite
 # surface, and add that "for practical battery electrodes it is reasonable to assume a constant surface area as we do in
 # our initial model". Their closed form, eq. [3], grows linearly while the reaction limits and as the square root of time
 # once diffusion through the layer limits; experimental data "suggest that the large time limit is reached within a few
@@ -108,9 +108,9 @@ def md(text):
 #
 # **The question.** How large are the errors of the closed form at the printed parameters, and what do the printed
 # numbers (not the figures) support about Arrhenius extrapolation and the per-cycle rule? The printed numbers test the
-# arithmetic of the square-root law, not the mechanism: Ploehn et al. restate an electron-conduction model (their eqs. 1-3)
-# that gives the same time law, and Single, Latz and Horstmann (2018; arXiv copy, provisional) state that several
-# transport mechanisms do.
+# arithmetic of the square-root law. Ploehn et al. restate an electron-conduction model (their eqs. 1-3) with the same
+# large-time square-root law, and Single, Latz and Horstmann (2018; arXiv copy, provisional) state qualitatively that several
+# transport mechanisms give square-root growth.
 
 # %% [markdown]
 # ## The published model
@@ -147,16 +147,16 @@ def md(text):
 # | $w=1-c/c_{eq}$ | solvent deficit, the cell unknown | `w` |
 # | $c_b/c_{eq}$ | value at the reacting face | `cb` |
 # | $\xi=(r-R)/s$ | Landau coordinate | `xf`, `xc` |
-# | $\varepsilon=Vc_{eq}$ | volume fraction of solvent in the solid | `eps` |
+# | $\varepsilon=Vc_{eq}$ | outer-face solvent concentration times the SEI product molar volume | `eps` |
 # | $\hat R=Rk/D$ | particle radius | `Rhat` |
 # | vol | SEI volume per unit graphite area $=\hat n$ | `vol` |
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Every printed number is read from the data files as a string (its half unit follows from its digits). Constants that
-# neither paper prints are CHOSEN: $F$, $R$ and $k_B$ (CODATA 2018), 1 cal = 4.184 J, $T=\theta+273.15$ K and
-# $M(\mathrm{Li_2CO_3})=73.888$ g/mol (Ploehn prints $c_P$ as 2.11 g/cm³ and calls it a molar concentration). Further
+# Every printed number is read from the data files as a string (its half unit follows from its digits). The page uses the following
+# CHOSEN values and conversions: $F$, $R$ and $k_B$ (CODATA 2018), 1 cal = 4.184 J, $T=\theta+273.15$ K and
+# $M(\mathrm{Li_2CO_3})=73.888$ g/mol (Ploehn prints $c_P$ as 2.11 g/cm³ and defines it as a molar concentration). Further
 # page choices, each labelled where it is used: outward growth; $t_c=1$ h for the sphere and the figure of R1 ($k$ is
 # not printed; Pinson says the large-time limit is reached "within a few days"), with the 1-day value as the sensitivity;
 # the 400-day horizon of R6 (Pinson's procedure, p. A246); unweighted least squares in $\ln D$; $\tau\propto$ 1/C-rate;
@@ -181,12 +181,12 @@ md(f"""| quantity | value | source |
 # %% [markdown]
 # ## The data
 #
-# Three files of printed numbers, each with a provenance sidecar; nothing is digitised and no figure is used.
+# Three files hold printed numbers, each with a provenance sidecar. No numerical data are digitised from figures.
 # `pinson-2013-printed.csv` holds the numbers of pp. A244, A246 and A248 (the LiF values and c = 1 M are the authors'
 # stated choices, the radius is "approximately 5 µm", the two diffusivities are one-digit fits of eq. [4] to data of
 # Liu et al., the silicon fade rates are read by the authors from data of Ji et al.; neither is consulted).
 # `ploehn-2004-table1.csv` holds Table I (both cells; the areas are "estimated") with $c_P$ and $Z_P$ from p. A458;
-# `ploehn-2004-table3.csv` holds Table III and the one-parameter $R^2$ of Table II. No uncertainties are printed.
+# `ploehn-2004-table3.csv` holds Table III and the one-parameter $R^2$ of Table II. No uncertainties are printed for the diffusivities, fitted slopes or Arrhenius parameters.
 # `check_values.csv` holds independent values computed by a second route (numpy and scipy, not the page's code).
 
 # %%
@@ -205,7 +205,7 @@ print(DATA["ploehn-2004-table3"].to_string(index=False))
 # the gradient as a `shapes_d` boundary unknown (Dirichlet, outward normal; the other face has $w=0$). One implicit step
 # solves the cells, $w_b$ and $\ln\hat s$ together: the reacting-face row
 # $\varepsilon\hat c_b^2+\hat c_b-(\partial_\xi\hat c)_0/\hat s=0$ and the volume row BDF2[vol] $=a_0\hat c_b$, so the
-# lithium lost is exactly the integral of the reaction. The Jacobian is bordered: the tridiagonal cell block from
+# computed lithium loss follows the time discretization's quadrature of the reaction. The Jacobian is bordered: the tridiagonal cell block from
 # `NumJac((n, 1), axes_diagonals=[0])`, the two border columns from a rectangular `NumJac`, the face-0 row from the
 # gradient operator; `newton(solver="splu")` reuses the factorisation while each step contracts by 0.3 or better. Time is
 # variable-step BDF2 (backward Euler first) on a geometric grid, $m$ steps per tenth of a decade of $\hat t$, from
@@ -217,8 +217,8 @@ print(DATA["ploehn-2004-table3"].to_string(index=False))
 # the face gradient with `compute_boundary_values` under the same condition, and `find_roots` gives $\lambda$ on
 # $[0.5,2]\sqrt{\varepsilon/2}$.
 #
-# **Richardson.** Every quoted transient value is extrapolated in the cell width and the step (both order 2) from
-# $N=40$, $m=16$ with $N=80$ and $m=32$; its spread is the same formula on $N=20$ and $m=8$. Ladders: $N=10,20,40,80$ at
+# **Richardson.** The transient solution values are Richardson-extrapolated in cell width and time step, assuming order 2
+# in each, from $N=40$, $m=16$ with $N=80$ and $m=32$. The spread compares with the corresponding extrapolation on $N=20$ and $m=8$. Ladders: $N=10,20,40,80$ at
 # $m=16$ (V1), $m=4,8,16,32$ at $N=40$ (V2).
 
 # %%
@@ -339,7 +339,7 @@ for lab, e, col in (("P", EPS_P, "C0"), ("MP", EPS_MP, "C3")):
     ax.semilogx(R["t"][g], R["gap_pert"] / e, col + "-", lw=0.8, label=f"C4, ε = {e:.4g}")
 ax.axhline(-1 / 6, color="k", ls=":", lw=0.8)
 ax.set_xlabel("t^ = t ε k² / D"); ax.set_ylabel("(s / s_eq3 - 1) / ε"); ax.legend(fontsize=8)
-ax.set_title("the closed form overstates s by a fixed function of t^ times ε (dotted: -1/6, the first order in ε)", fontsize=9); plt.show()
+ax.set_title("planar thickness gap divided by ε, with its first-order approximation (dotted: large-time limit -1/6)", fontsize=9); plt.show()
 GEND = {lab: float(RUN[lab]["gap"][np.where(RUN[lab]["t"] == 1e4)[0][0]] / e) for lab, e in (("P", EPS_P), ("MP", EPS_MP))}
 md(" ".join(f"ε = {e:.4g}: largest |gap|/ε on T_GRID {RUN[lab]['maxgap'] / e:.4f} at t^ = {RUN[lab]['maxgap_t']:.3f}; "
             f"gap/ε at t^ = 1e4 {GEND[lab]:.4f} (eq. 23 limit {cf.lam_limit_over_eps(e):.4f}); largest |gap - C4| {RUN[lab]['route_gap'] / e ** 2:.4f} ε²; "
@@ -397,7 +397,7 @@ md(f"HE over MP: {rows['A_ratio_HE_MP_30C']:.3f} at 30 °C, {rows['A_ratio_HE_MP
 # %% [markdown]
 # ### R6. Accelerated aging on the printed numbers
 #
-# Pinson's procedure (p. A246): fit $D(T)$ at 30-60 °C, predict a lower temperature. Applied to Ploehn's printed MP
+# Pinson and Bazant fit $D(T)$ and $k(T)$ using 30-60 °C data (p. A246) and illustrate lower-temperature capacity-fade prediction at 15 °C (p. A247). Applied to Ploehn's printed MP
 # diffusivities: the 30, 40 and 60 °C line evaluated at 15 °C against the printed 15 °C value, and the capacity loss of
 # eq. 25 after 400 days (CHOSEN horizon) with each. Absolute losses carry Ploehn's order-of-magnitude area estimate;
 # the ratio does not. No data points are drawn: Ploehn's Fig. 3 and Pinson's Fig. 8 are figures and are not compared.
@@ -414,8 +414,8 @@ ax.set_xlabel("(time / days)^1/2"); ax.set_ylabel("capacity loss x (%), eq. 25")
 ax.set_title("MP cell, Table I and III numbers (lines only, no data)", fontsize=9); plt.show()
 md(f"D(15 °C) from the line: {X15['ratio']:.4f} of the printed value (corners {X15['lo']:.4f} to {X15['hi']:.4f}); capacity loss after 400 days "
    f"{100 * rows['A_MP_x_400d_15C_extrapD']:.2f} % against {100 * rows['A_MP_x_400d_15C_printedD']:.2f} % with the printed value "
-   f"(ratio {math.sqrt(X15['ratio']):.4f}). The miss is {cf.arrhenius_miss_over_se(P):.2f} prediction standard errors of the three-point line "
-   "(one degree of freedom): not separated from its scatter.")
+   f"(ratio {math.sqrt(X15['ratio']):.4f}). The log-diffusivity miss is {cf.arrhenius_miss_over_se(P):.2f} prediction standard errors of the three-point line "
+   "(one degree of freedom).")
 
 # %% [markdown]
 # ### R7. Fade per cycle and the unstable SEI
@@ -431,7 +431,7 @@ md(f"D(15 °C) from the line: {X15['ratio']:.4f} of the printed value (corners {
 # %%
 NCY = cf.per_cycle_exponent(P)
 QG = float(np.max(np.abs(cf.unstable_q([0.5, 1.0, 5.0]) - cf.unstable_q_ode([0.5, 1.0, 5.0]))))
-md(f"n = {NCY[0]:.4f} (range {NCY[1]:.4f} to {NCY[2]:.4f}); the √τ rule predicts a fade ratio {rows['S_ratio_sqrt_tau']:.3f} against the printed 2. "
+md(f"n = {NCY[0]:.4f} (range {NCY[1]:.4f} to {NCY[2]:.4f}). The √τ rule predicts a fade ratio {rows['S_ratio_sqrt_tau']:.3f} against 2 from the printed rates. "
    f"Unstable SEI: printed Q(t) against the ODE, largest gap {QG:.0e} at θ = 0.5, 1, 5. Long-term slope over the stable prefactor at t0 = 1: "
    f"{rows['U_long_slope_over_stable_prefactor_t0_1']:.4f}; the printed form read literally gives {rows['U_printed_reading_1_over_2sqrt_t0_t0_1']:.1f}.")
 
@@ -452,13 +452,21 @@ COMP = max(max(r["balance"], r["quadrature"]) for r in RUN.values() if "balance"
 FINEST = min(RUN[k]["finest_diff"] for k in ("P", "MP"))
 QS10 = abs(RUN["QS_P"]["s"][np.where(RUN["QS_P"]["t"] == 10.0)[0][0]] / cf.s_eq3(10.0) - 1)
 QSC5 = float(np.max(np.abs(RUN["QS_G60"]["excess"] - np.array(C5[60]))))
+def in_window(values, lo, hi):
+    """Count of values with lo <= value <= hi, and the smallest distance of any value to an edge, relative to lo."""
+    v = np.asarray(values, dtype=float).ravel()
+    return int(np.sum((v >= lo) & (v <= hi))), float(np.min(np.minimum(np.abs(v - lo), np.abs(v - hi))) / lo)
+
+
+W1 = (1.8, 2.2)
+W4 = (1.9, 2.1)
 md("V1 grid orders (coarse, fine triple): " + "; ".join(f"{k} {v[0]:.3f}, {v[1]:.3f}" for k, v in V1.items())
-   + f". {int(sum((v > 1.8).sum() for v in V1.values()))} of 6 inside [1.8, 2.2]; {int(sum(v[0] <= 1.8 for v in V1.values()))} of 3 coarse triples (N = 10, 20, 40) miss, "
+   + f". {in_window(np.array(list(V1.values())), *W1)[0]} of 6 inside [{W1[0]}, {W1[1]}]; {3 - in_window([v[0] for v in V1.values()], *W1)[0]} of 3 coarse triples (N = 10, 20, 40) miss, "
    + f"and the order is higher on the finer triple in {int(sum(v[1] > v[0] for v in V1.values()))} of 3 cases. "
    + "V2 time orders: " + "; ".join(f"{k} {v[0]:.3f}, {v[1]:.3f}" for k, v in V2.items())
-   + f", {int(sum((v > 1.8).sum() for v in V2.values()))} of 6 inside the window.")
+   + f", {in_window(np.array(list(V2.values())), *W1)[0]} of 6 inside [{W1[0]}, {W1[1]}].")
 md("V4 similarity-problem orders (coarse, fine): " + "; ".join(f"{k} {o[0]:.3f}, {o[1]:.3f}" for k, o in zip(BVP, V4o))
-   + f"; {int((V4o > 1.9).sum())} of 6 inside [1.9, 2.1] ({int((V4o[:, 0] <= 1.9).sum())} of 3 coarse triples miss). Richardson λ against eq. 23: "
+   + f"; {in_window(V4o, *W4)[0]} of 6 inside [{W4[0]}, {W4[1]}] ({3 - in_window(V4o[:, 0], *W4)[0]} of 3 coarse triples miss). Richardson λ against eq. 23: "
    + ", ".join(f"{k} {abs(BVP[k]['rel_to_eq23']):.1e}" for k in BVP) + f"; {int(sum(abs(BVP[k]['rel_to_eq23']) < 1e-9 for k in BVP))} of 3 within 1e-9.")
 md(f"V5 companions: largest {COMP:.1e} (bound 1e-12), against a finest relative ladder difference of {FINEST:.1e}. "
    f"V6: the quasi-steady planar mode at t^ = 10 against eq. [3]: at most 1e-7 (here {QS10:.0e}); a BDF2 time-discretisation residual, not an identity, and the bound was set by the builder after the plan. "
@@ -469,7 +477,7 @@ lap("results and validation")
 # %% [markdown]
 # ### Claims and the break table
 #
-# Every number above is registered below with its check. A row injects a defect through a call argument or a printed
+# The claims below register selected result quantities with their checks. A row injects a defect through a call argument or a printed
 # value and recomputes the claim with the same function. Rows on the transient run on the short level set (the four
 # Richardson runs and their two coarser partners) or on the ladder whose order they target.
 
@@ -545,7 +553,7 @@ claims.value("k10_lam_rel_max", rel10.max(), rtol=0.05, note="largest |Richardso
 claims.count("k10_lam_within_1e9", rel10, 1e-9, min_margin=0.1, above=False, note="planned: within 1e-9 at all three; measured count")
 claims.value("k10_order_coarse_min", o10[:, 0].min(), rtol=1e-3)
 claims.value("k10_order_fine_min", o10[:, 1].min(), rtol=1e-3)
-claims.count("k10_orders_in_window", o10.ravel(), 1.9, min_margin=0.005, note="orders above 1.9 (all are below 2.1); window [1.9, 2.1] fixed before the run")
+claims.exact("k10_orders_in_window", in_window(o10, *W4)[0], margin=in_window(o10, *W4)[1], min_margin=0.005, note="orders inside the window [1.9, 2.1] fixed before the run (lo <= order <= hi)")
 for row, kw in (("Stefan factor 1 (eq. 23 and the similarity problem)", {"stefan_factor": 1.0}), ("upwind face values in the similarity problem", {"conv": "upwind"})):
     Bb = {k: S.bvp_lambda(e, **kw) for k, e in (("P", EPS_P), ("HE", EPS_HE), ("MP", EPS_MP))}
     rb, ob = k10(Bb)
@@ -553,7 +561,7 @@ for row, kw in (("Stefan factor 1 (eq. 23 and the similarity problem)", {"stefan
     claims.breaks(row, "k10_lam_within_1e9", int((rb < 1e-9).sum()))
     claims.breaks(row, "k10_order_coarse_min", ob[:, 0].min())
     claims.breaks(row, "k10_order_fine_min", ob[:, 1].min())
-    claims.breaks(row, "k10_orders_in_window", int((ob.ravel() > 1.9).sum()))
+    claims.breaks(row, "k10_orders_in_window", in_window(ob, *W4)[0])
 
 for T in (30, 60):
     claims.bound(f"k2_area_{T}C_hi", AF[T][2], max=1.6, basis="chosen", note="equalising area factor at the largest half-unit corner")
@@ -644,18 +652,18 @@ v1 = np.array([V1[k] for k in V1])
 v2 = np.array([V2[k] for k in V2])
 claims.value("k11_v1_coarse_min", v1[:, 0].min(), rtol=1e-3)
 claims.value("k11_v1_fine_min", v1[:, 1].min(), rtol=1e-3)
-claims.count("k11_v1_in_window", v1.ravel(), 1.8, min_margin=0.005, note="grid orders above 1.8 (all below 2.2); window [1.8, 2.2] fixed before the run")
+claims.exact("k11_v1_in_window", in_window(v1, *W1)[0], margin=in_window(v1, *W1)[1], min_margin=0.005, note="grid orders inside the window [1.8, 2.2] fixed before the run (lo <= order <= hi)")
 claims.value("k11_v2_min", v2.min(), rtol=1e-3)
-claims.count("k11_v2_in_window", v2.ravel(), 1.8, min_margin=0.005, note="time orders above 1.8 (all below 2.2); window [1.8, 2.2] fixed before the run")
+claims.exact("k11_v2_in_window", in_window(v2, *W1)[0], margin=in_window(v2, *W1)[1], min_margin=0.005, note="time orders inside the window [1.8, 2.2] fixed before the run (lo <= order <= hi)")
 UP = S.planar(EPS_P, lv=[(n, 16) for n in S.NS], conv="upwind")
 BE = S.planar(EPS_P, lv=[(40, m) for m in S.MS], scheme="BE")
 v1b = np.vstack((UP["orders_grid"], v1[1:]))
 v2b = np.vstack((BE["orders_time"], v2[1:]))
 claims.breaks("upwind convective face values (grid ladder, eps_P)", "k11_v1_coarse_min", v1b[:, 0].min())
 claims.breaks("upwind convective face values (grid ladder, eps_P)", "k11_v1_fine_min", v1b[:, 1].min())
-claims.breaks("upwind convective face values (grid ladder, eps_P)", "k11_v1_in_window", int((v1b.ravel() > 1.8).sum()))
+claims.breaks("upwind convective face values (grid ladder, eps_P)", "k11_v1_in_window", in_window(v1b, *W1)[0])
 claims.breaks("backward Euler (time ladder, eps_P)", "k11_v2_min", v2b.min())
-claims.breaks("backward Euler (time ladder, eps_P)", "k11_v2_in_window", int((v2b.ravel() > 1.8).sum()))
+claims.breaks("backward Euler (time ladder, eps_P)", "k11_v2_in_window", in_window(v2b, *W1)[0])
 claims.bound("k11_companion", COMP, max=1e-12, basis="identity", structural=True,
              note="sum of the solved cell rows plus the boundary fluxes, and vol against the BDF2 quadrature: zero to the solve's round-off")
 claims.bound("k11_companion_over_finest", COMP / FINEST, max=1e-2, basis="identity", structural=True,
@@ -706,16 +714,16 @@ claims.breaks("C5 with t_c = 1 day (closed-form route only)", "v6_qs_sphere_vs_C
 # %%
 KP, KMP = RUN["P"]["maxgap"] / EPS_P, RUN["MP"]["maxgap"] / EPS_MP
 C5LO15, C5HI15, C5LO60, C5HI60 = (cf.c5_excess_pct(P, cf.val(P, k) + sg * P[k][1]) for k in ("D_15C", "D_60C") for sg in (-1.0, 1.0))
-md(f"""**Solved in full with pymrm as a moving-boundary problem, Pinson and Bazant's quasi-steady closed form overstates the SEI thickness by a
-fraction {KP:.4f} ε at most on T_GRID at ε = {EPS_P:.2g} ({KMP:.4f} ε at Ploehn's ε = {EPS_MP:.3f}), that is {100 * RUN['P']['maxgap']:.2f} % and
-{100 * RUN['MP']['maxgap']:.1f} %, settling toward the eq. 23 limit, {cf.lam_limit_over_eps(EPS_P):.4f} ε and {cf.lam_limit_over_eps(EPS_MP):.4f} ε (-ε/6 to first order in ε, derived).
+md(f"""**For the full pymrm moving-boundary solution, the maximum absolute thickness gap relative to Pinson and Bazant's quasi-steady closed form is
+{KP:.4f} ε on T_GRID at ε = {EPS_P:.2g} ({KMP:.4f} ε at Ploehn's ε = {EPS_MP:.3f}), that is {100 * RUN['P']['maxgap']:.2f} % and
+{100 * RUN['MP']['maxgap']:.1f} %. The signed relative gap settles toward the eq. 23 limits of {cf.lam_limit_over_eps(EPS_P):.4f} ε and {cf.lam_limit_over_eps(EPS_MP):.4f} ε (-ε/6 to first order in ε, derived).
 Ploehn's printed λ agree with eq. 23 within the rounding of his printed c_eq and c_P, and the quasi-steady values lie {K1['HE']['qs_distance']:.1f} and
-{K1['MP']['qs_distance']:.1f} half-widths of that rounding range above them. On a sphere of Pinson's 5 µm the curvature matters more than the transient:
-outward growth loses about (2/3)(s/R) more lithium, {100 * RUN['G15']['excess'][-1]:.2f} % at 15 °C and {100 * RUN['G60']['excess'][-1]:.2f} % at 60 °C after ten
-years with his diffusivities (t_c = 1 h, outward growth CHOSEN; his one-digit D alone spans {C5LO15:.2f} to {C5HI15:.2f} % and {C5LO60:.2f} to {C5HI60:.2f} %; his radius
-is approximate; inward growth reverses the sign). Ploehn's printed diffusivities reproduce his activation energies; their 30-60 °C Arrhenius line predicts
-{100 * (1 - math.sqrt(X15['ratio'])):.0f} % less capacity loss at 15 °C than his 15 °C value, a miss of {cf.arrhenius_miss_over_se(P):.1f} prediction standard errors of that
-three-point line (one degree of freedom), not separated from its scatter; no uncertainty is printed. With τ proportional to 1/C-rate (CHOSEN), the half units of
+{K1['MP']['qs_distance']:.1f} half-widths of that rounding range above them. In the ten-year comparisons for Pinson's approximate 5 µm particle radius and t_c = 1 h, the outward curvature correction is larger than the planar transient correction.
+Outward growth loses about (2/3)(s_[3]/R) more lithium than planar growth, {100 * RUN['G15']['excess'][-1]:.2f} % at 15 °C and {100 * RUN['G60']['excess'][-1]:.2f} % at 60 °C
+with his diffusivities (outward growth CHOSEN). With just the rounding of his one-digit D, C5 gives ranges of {C5LO15:.2f} to {C5HI15:.2f} % and {C5LO60:.2f} to {C5HI60:.2f} %, respectively.
+The inward-growth break case reverses the sign of the curvature correction. Ploehn's printed diffusivities reproduce his activation energies. Their 30-60 °C Arrhenius line predicts
+{100 * (1 - math.sqrt(X15['ratio'])):.0f} % less capacity loss at 15 °C than the loss obtained with his printed diffusivity. The log-diffusivity miss is {cf.arrhenius_miss_over_se(P):.1f} prediction standard errors of that
+three-point line (one degree of freedom). Table III gives point estimates for the diffusivities (no uncertainties). With τ proportional to 1/C-rate (CHOSEN), the half units of
 Pinson's two one-digit silicon fade rates bound the per-cycle exponent to {NCY[1]:.2f}-{NCY[2]:.2f}; 0 and 1 lie outside for that rounding.** The printed numbers test the arithmetic of the square-root law, not the mechanism, and no measured
 capacity data are compared.""")
 
@@ -725,9 +733,8 @@ capacity data are compared.""")
 # pymrm builds the Landau-mapped finite-volume operators (`construct_grad` with the reacting-face value as a `shapes_d`
 # boundary unknown, `interp_cntr_to_stagg`, `construct_div` with exact shell weights), `NumJac` the blocks of the bordered
 # Jacobian and `newton` solves each BDF2 step; it also solves the similarity problem, `checks.find_roots` gives λ and
-# the closed-form inversions, and `checks.observed_orders` the ladders. That solve is the only route on the page to the
-# transient with a finite reaction rate and to the transient sphere: no closed form covers them, and it is what shows
-# that the closed form's error is a function of $\hat t$ times ε. Nothing here is beyond scipy: the independent check
+# the closed-form inversions, and `checks.observed_orders` the ladders. The pymrm solve gives the main finite-rate planar
+# and spherical transient results and agrees with a first-order ε scaling of the planar relative thickness gap on the tested grid. Nothing here is beyond scipy: the independent check
 # values solve the same physics with Chebyshev collocation and Radau. Compared with the battery pages J3.4, J3.5 and
 # J3.17, which model one discharge, this page models years of film growth on the negative particle, a moving boundary,
 # Arrhenius extrapolation and per-cycle fade.
@@ -737,11 +744,10 @@ capacity data are compared.""")
 #
 # `model.SEILayer` is a moving-boundary layer with a first-order reaction at the inner face, convection of the solvent
 # by the new solid and an optional spherical shell; change the reacting-face row for another kinetics, `growth` for the
-# direction, `nu` for the geometry. `model.SimilarityBVP` is the diffusion-limited similarity problem of any Stefan-type
-# growth. Nothing is reused from J3.4, J3.5 or J3.17 (no electrolyte, potentials, OCPs or solid diffusion enter;
+# direction, `nu` for the geometry. `model.SimilarityBVP` solves the planar diffusion-limited Stefan similarity problem with fixed solvent concentrations at both faces. Nothing is reused from J3.4, J3.5 or J3.17 (no electrolyte, potentials, OCPs or solid diffusion enter;
 # Pinson's "single particle model" is not J3.5's SPM). Related: J3.5, J3.4, J3.17 (battery siblings on the time scale of
-# one discharge), B3.1 and B3.2 (quasi-steady moving fronts; this page is the transient one). Limits: the transient and
-# curvature corrections are computed for the stated k (through t_c), R and outward growth only.
+# one discharge), B3.1 and B3.2 (quasi-steady moving fronts; this page is the transient one). Limits: the main spherical transient and
+# curvature corrections use the stated k (through t_c), R and outward growth.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
