@@ -247,6 +247,16 @@
       "value": 6020.137381546915,
       "rtol": 1e-06
     },
+    "a_X76_high_corner": {
+      "kind": "value",
+      "value": 0.9994455350288449,
+      "rtol": 1e-06
+    },
+    "a_tau76_high_corner": {
+      "kind": "value",
+      "value": 38552.03333469396,
+      "rtol": 1e-06
+    },
     "b_roots_150": {
       "kind": "exact",
       "value": 1
@@ -556,6 +566,12 @@
       "k2RG = 0.0013"
     ],
     "a_tau76_low_corner": [
+      "k2RG = 0.0013"
+    ],
+    "a_X76_high_corner": [
+      "k2RG = 0.0013"
+    ],
+    "a_tau76_high_corner": [
       "k2RG = 0.0013"
     ],
     "b_taux_low_corner": [

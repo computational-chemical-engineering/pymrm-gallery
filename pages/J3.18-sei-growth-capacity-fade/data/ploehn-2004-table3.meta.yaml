@@ -1,0 +1,32 @@
+dataset_id: ploehn-2004-table3
+title: "Ploehn, Ramadass and White (2004): Table III (solvent diffusivities, infinite-temperature diffusivities, activation energies) and the one-parameter R2 of Table II"
+status: complete
+
+source:
+  authors: ["Ploehn, H. J.", "Ramadass, P.", "White, R. E."]
+  year: 2004
+  title: "Solvent Diffusion Model for Aging of Lithium-Ion Battery Cells"
+  container: "Journal of The Electrochemical Society 151(3) A456-A462"
+  doi: "10.1149/1.1644601"
+  access: "Journal version, Tables II and III (p. A460; journal page = PDF page + 454; PDF page 1 is a cover sheet). No PDF and no page image is stored in the repository."
+  licence: "printed values extracted as facts; no text, figure or page image reproduced"
+
+acquisition:
+  method: table
+  tool: "typed from the page images (pdftoppm, 150 and 300 dpi), every entry checked on the image; the text layer was used for search only"
+  operator: "Claude Opus 5.5 (assisted), build agent, 2026-12-17"
+  date: 2026-12-17
+  estimated_error: "none beyond the printed precision: entries are kept as printed strings and the page reads them with dtype=str. No uncertainties are printed."
+
+conditions: >
+  D_S in units of 1e-23 m2/s as the column header prints it (the List of Symbols on p. A461 gives cm2/s; the table is used). D_S0 and E_a are the
+  Arrhenius fit of each cell. R2_this_work is the one-parameter linear correlation coefficient of Table II, column 'This work'.
+
+columns:
+  - {name: cell, unit: "-", description: "HE or MP prototype"}
+  - {name: quantity, unit: "-", description: "D_S, D_S0, E_a or R2_this_work"}
+  - {name: T_C, unit: "C", description: "storage temperature (empty for the fit values)"}
+  - {name: value, unit: "as unit", description: "printed value"}
+  - {name: unit, unit: "-", description: "unit as printed"}
+  - {name: table, unit: "-", description: "table number"}
+  - {name: page, unit: "-", description: "journal page"}

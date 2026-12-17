@@ -98,7 +98,7 @@ T_START = time.time()
 #
 # **The experiment that decides it** is two cultures that differ, by design, in $S_0$. The page treats
 # equal conditions apart from the feed as a premise (the yields $c = cS_0/S_0$ of the
-# two cultures of a pair differ by +2.8 % and -7.0 %).
+# two cultures of a pair differ; the size is printed in the cell of the Tables below).
 # Contois ran it twice: cultures 2A and 2B (succinate limited, Table 2) and 3A and
 # 3B (ammonium limited, Table 3), each pair with the feed doubled. Monod predicts
 # an $A$ ratio $r = A_2/A_1$ of 1; eq. (8) predicts $r = \rho = S_{0,2}/S_{0,1}$,
@@ -201,6 +201,13 @@ T_START = time.time()
 PN = load_data("contois1959-printed-numbers.csv", page=PAGE)
 PV = {r.name: float(r.value) for r in PN.itertuples()}
 SLOPES = {c: PV[f"slope_{c}"] for c in M.FIT_CULTURES}           # p. 47
+_PS = load_data("contois1959-printed-numbers.csv", page=PAGE, dtype=str).set_index("name").value
+SLOPE_HALF = 0.5 * 10.0 ** -max(len(_PS[f"slope_{c}"].split(".")[-1]) for c in M.FIT_CULTURES)  # half unit of the last printed digit
+
+
+def slope_halfunits(out, slopes):
+    """Distance of each common-R_m slope from its printed value, in half units of the last printed digit."""
+    return [abs(out[f"m3_slope_{c}"] - slopes[c]) / SLOPE_HALF for c in M.FIT_CULTURES]
 D0, D1 = 0.25, 0.40          # 1/h, page choice: a step of the dilution rate
 TARGET = 1.01                # event: p reaches 1.01 p*(D1)
 T_END_BATCH, T_END_CHEM = 14.0, 40.0                 # h, windows of the two marches
@@ -255,10 +262,18 @@ for _pr in M.PAIRS:                      # a bounded Fieller interval is require
 
 
 def halfunit_p(raw):
-    """Pair 2's eq. (9) p when 2A row 2's printed R of 0.22 is read as 0.215."""
-    r = raw.copy()
-    r.loc[(r.culture == "2A") & (r.row == "2"), "R_per_h"] = "0.215"
-    return M.pair_test(M.numeric_tables(r), "2A", "2B")["p_contois9_vs_m3"]
+    """Half a unit of one printed R: pair 2's eq. (9) p with 2A row 2's 0.22 read as 0.215, its
+    eq. (10) p with that cell read as 0.225, and pair 3's eq. (10) p with 3A row 5's 0.27 read as 0.265."""
+    def read(culture, row, value):
+        r = raw.copy()
+        r.loc[(r.culture == culture) & (r.row == row), "R_per_h"] = value
+        return M.numeric_tables(r)
+    return {"p_contois9_pair2_halfunit":
+            M.pair_test(read("2A", "2", "0.215"), "2A", "2B")["p_contois9_vs_m3"],
+            "p_contois10_pair2_halfunit":
+            M.pair_test(read("2A", "2", "0.225"), "2A", "2B")["p_contois10_pooled"],
+            "p_contois10_pair3_halfunit":
+            M.pair_test(read("3A", "5", "0.265"), "3A", "3B")["p_contois10_pooled"]}
 
 
 _dd = M.numeric_tables(RAW)
@@ -268,6 +283,7 @@ _gap = TAB[np.rint(TAB.Pe * 100 + TAB.dP * 100).astype(int) != np.rint(TAB.cS0 *
 _ratio = np.array(DATA["se_eq2_ratio_list"])
 _t3 = TAB[(TAB.table == "3") & TAB.Se.notna()]
 _w = (_t3.Se - _t3.Se_eq2).abs().idxmax()
+_yc = {c: float(g.cS0.iloc[0] / g.S0.iloc[0]) for c, g in TAB.groupby("culture")}
 display(Markdown(
     f"**{DATA['n_rows_total']} rows**, {DATA['n_rows_growing']} with $R > 0$. The column "
     f"identity holds exactly in {DATA['n_rows_total'] - DATA['sumgap_rows_nonzero']} of "
@@ -283,7 +299,10 @@ display(Markdown(
     f"{DATA['t3_max_abs_Se_measured_minus_eq2']:.3f} mM ({_t3.loc[_w, 'culture']} row "
     f"{_t3.loc[_w, 'row']}: {_t3.loc[_w, 'Se_mM']} measured, {_t3.loc[_w, 'Se_eq2']:.2f} by "
     f"eq. (2)). 3B rows 5 and 6 share $P_e$ = 3.59 but have measured $S_e$ 0.38 and 0.18, and "
-    f"3B's $R = 0$ row prints $S_e$ = 0.10, not 0."))
+    f"3B's $R = 0$ row prints $S_e$ = 0.10, not 0.\n\n"
+    f"The yields $c = cS_0/S_0$ of a pair's two cultures differ by "
+    f"{100 * (_yc['2B'] / _yc['2A'] - 1):+.1f} % (pair 2) and "
+    f"{100 * (_yc['3B'] / _yc['3A'] - 1):+.1f} % (pair 3)."))
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -428,7 +447,21 @@ N_ROUTES_BELOW = int(np.sum(_rr < 1))
 N_MONOD_REJ = int(np.sum(np.array(DATA["p_monod_list"]) < 0.05))
 N_C9_REJ = int(np.sum(np.array(DATA["p_contois9_list"]) < 0.05))
 N_C10_REJ = int(np.sum(np.array(DATA["p_contois10_list"]) < 0.05))
-P_HALF = halfunit_p(RAW)
+HALF = halfunit_p(RAW)
+P_HALF = HALF["p_contois9_pair2_halfunit"]
+P_FREE = DATA["p_monod_free_Rm_list"]
+N_FREE_REJ = int(np.sum(np.array(P_FREE) < 0.05))
+
+
+def loo_label(pr, i):
+    """Culture and row of the i-th leave-one-out refit of a pair, in the order ``loo_pvalues`` runs."""
+    c1, c2 = M.PAIRS[pr]
+    labels = [(c, r) for c in (c1, c2) for r in M.culture_rows(TAB, c, "measured").row]
+    return f"{labels[i][0]} row {labels[i][1]}"
+
+
+_lm2, _l93 = np.array(DATA["loo_p_monod_list_pair2"]), np.array(DATA["loo_p_contois9_list_pair3"])
+N_LOO_M2, N_LOO_C93 = int(np.sum(_lm2 < 0.05)), int(np.sum(_l93 < 0.05))
 display(Markdown(
     "| pair | " + " | ".join(ROUTES) + " | ρ |\n|---|" + "---|" * (len(ROUTES) + 1) + "\n" +
     "\n".join(f"| {p} | " + " | ".join(f"{v:.3f}" for v in vals) + f" | {rho:.3f} |"
@@ -440,11 +473,17 @@ display(Markdown(
     f"{len(DATA['loo_over_rho_pair2_list'])} below $\\rho$), pair 3 between "
     f"{DATA['loo_A_ratio_min_pair3']:.3f} and {DATA['loo_A_ratio_max_pair3']:.3f} "
     f"({DATA['loo_A_ratio_count_below_S0_ratio_pair3']} of "
-    f"{len(DATA['loo_over_rho_pair3_list'])}).\n\n"
+    f"{len(DATA['loo_over_rho_pair3_list'])}). The verdicts are less stable: pair 2's Monod p stays "
+    f"below 0.05 in {N_LOO_M2} of {len(_lm2)} refits and reaches {_lm2.max():.2f} without "
+    f"{loo_label('pair2', int(_lm2.argmax()))}, and pair 3's eq. (9) p stays below 0.05 in "
+    f"{N_LOO_C93} of {len(_l93)} refits and reaches {_l93.max():.2f} without "
+    f"{loo_label('pair3', int(_l93.argmax()))}.\n\n"
     f"The three fitted routes give six F tests per hypothesis (two pairs, three error "
     f"treatments: 1/R least squares, R-space relative, R-space absolute). **Monod is "
     f"rejected at 5 % in {N_MONOD_REJ} of 6**, the largest p "
-    f"{max(DATA['p_monod_list']):.3g}. **Eq. (9) is rejected in {N_C9_REJ} of 6**: only "
+    f"{max(DATA['p_monod_list']):.3g}, with $R_m$ common to the pair in every test. With one $R_m$ per "
+    f"culture (two separate lines against one common $A$, F(1, n - 4)) Monod is rejected in "
+    f"**{N_FREE_REJ} of 2** pairs: p = {P_FREE[0]:.2f} (pair 2) and {P_FREE[1]:.3f} (pair 3). **Eq. (9) is rejected in {N_C9_REJ} of 6**: only "
     f"pair 3 by 1/R least squares (p = {DATA['p_contois9_vs_m3_pair3']:.3g}); the p values "
     f"range from {min(DATA['p_contois9_list']):.3g} to {max(DATA['p_contois9_list']):.3g}, "
     f"and pair 2's {DATA['p_contois9_vs_m3_pair2']:.4f} is undecided by the printed "
@@ -454,7 +493,10 @@ display(Markdown(
     f"p = {DATA['p_contois10_pooled_pair2']:.3g} (pair 2) and F = "
     f"{DATA['F_contois10_pooled_pair3']:.2f}, p = {DATA['p_contois10_pooled_pair3']:.3g} (pair 3), "
     f"rejected in {N_C10_REJ} of 2. The pair that rejects depends on the form: pooling eq. (10) "
-    f"also assumes $c$ common to the pair.\n\n"
+    f"also assumes $c$ common to the pair. Half a unit of one printed R reverses both verdicts: "
+    f"reading 2A row 2's R of 0.22 as 0.225 gives p = {HALF['p_contois10_pair2_halfunit']:.3f} "
+    f"(pair 2) and reading 3A row 5's R of 0.27 as 0.265 gives p = "
+    f"{HALF['p_contois10_pair3_halfunit']:.3f} (pair 3).\n\n"
     f"**Scatter against the stated 2 %.** The residual scatter of R about the relative R-space "
     f"fit is {DATA['resid_sd_rel_pair2']:.1%} (pair 2) and {DATA['resid_sd_rel_pair3']:.1%} "
     f"(pair 3), {DATA['resid_sd_rel_pair2'] / 0.02:.1f} and {DATA['resid_sd_rel_pair3'] / 0.02:.1f} "
@@ -638,14 +680,14 @@ display(Markdown(
     f"{DATA['A_ratio_pair3']:.2f} ± {DATA['A_ratio_se_pair3']:.2f} (pair 3, "
     f"{DATA['A_ratio_fieller_lo_pair3']:.2f} to {DATA['A_ratio_fieller_hi_pair3']:.2f}); pair 2's "
     f"interval contains $\\rho$, pair 3's does not. Constant A (Monod) is rejected at 5 % in {N_MONOD_REJ} "
-    f"of 6 tests. Proportional A (eq. 8) is rejected in only {N_C9_REJ} of 6: the tables do "
+    f"of 6 tests with $R_m$ common to the pair, and in {N_FREE_REJ} of 2 pairs with one $R_m$ per culture. Proportional A (eq. 8) is rejected in only {N_C9_REJ} of 6: the tables do "
     f"not consistently reject it, but they do not establish it either, and Novick's $a$ is "
     f"{DATA['novick_a_over_bS0low_pair2']:.2f} and {DATA['novick_a_over_bS0low_pair3']:.2f} of "
     f"$b'S_0$ of the low-feed culture at the point estimate, not shown to be small and in pair 2 "
     f"not shown to be real. The errors behind these statements: the residual scatter of R is "
     f"{DATA['resid_sd_rel_pair2']:.1%} and {DATA['resid_sd_rel_pair3']:.1%}, against the stated "
     f"2 %; one printed cell moves pair 2's eq. (9) p to {P_HALF:.3f}; Fig. 5's form rejects pair 2 "
-    f"instead of pair 3; the standard errors assume R errors only, independent rows and the printed "
+    f"instead of pair 3 at the printed digits only; the standard errors assume R errors only, independent rows and the printed "
     f"averages; the slope reproduction leaves up to {100 * DATA['m3_dev_maxabs']:.1f} % unexplained "
     f"(probably the individual determinations); Table 3's $S_e$ column alone moves pair 3's r to "
     f"{DATA['A_ratio_pair3_eq2_Se']:.2f}."))
@@ -695,7 +737,7 @@ for k, v in IDENT.items():
 DATA_VALUES = (
     ["sumgap_max_over_allowance", "se_eq2_max_over_allowance", "t3_max_abs_Se_measured_minus_eq2",
      "sep_dev_maxabs", "m3_dev_maxabs", "sep_slope_3B_eq2_Se", "A_ratio_pair3_eq2_Se",
-     "monod_p05_Se_scale_2B", "sep_rev_dev_maxabs", "p_contois9_pair2_halfunit"]
+     "monod_p05_Se_scale_2B", "sep_rev_dev_maxabs", *HALF]
     + [f"sep_slope_rev_{c}" for c in M.FIT_CULTURES]
     + [f"{k}_{c}" for c in M.FIT_CULTURES for k in ("sep_slope", "m3_slope")]
     + [f"{k}_dev" for k in (f"{p}_slope_{c}" for c in M.FIT_CULTURES for p in ("sep", "m3"))]
@@ -707,7 +749,7 @@ DATA_VALUES = (
         "novick_lo", "novick_hi", "resid_sd_rel", "p_monod_vs_m3",
         "F_contois9_vs_m3", "p_contois9_vs_m3", "A_ratio_separate_lines", "loo_A_ratio_min",
         "loo_A_ratio_max", "novick_a_over_bS0low", "Rc_ratio_obs", "Rc_ratio_obs_relse",
-        "Rc_ratio_monod", "Rc_z_monod", "Rc_z_eq8")])
+        "Rc_ratio_monod", "Rc_z_monod", "Rc_z_eq8", "p_monod_free_Rm")])
 NLS_VALUES = [f"{k}_{pr}" for pr in M.PAIRS for k in (
     "A_ratio_nls_rel", "A_ratio_nls_abs", "nls_rel_p_monod_vs_m3", "nls_rel_p_contois9_vs_m3",
     "nls_abs_p_monod_vs_m3", "nls_abs_p_contois9_vs_m3")]
@@ -718,6 +760,9 @@ DATA_COUNTS = {
     "monod_rejected_count": ("p_monod_list", 0.05, 0.5),
     "contois9_rejected_count": ("p_contois9_list", 0.05, 0.1),
     "contois10_rejected_count": ("p_contois10_list", 0.05, 0.1),
+    "monod_free_Rm_rejected_count": ("p_monod_free_Rm_list", 0.05, 0.1),
+    "loo_monod_rejected_count_pair2": ("loo_p_monod_list_pair2", 0.05, 0.1),
+    "loo_contois9_rejected_count_pair3": ("loo_p_contois9_list_pair3", 0.05, 0.05),
     "routes_below_rho_count": ("r_over_rho_list", 1.0, 0.05),
     "loo_below_rho_count_pair2": ("loo_over_rho_pair2_list", 1.0, 0.05),
     "loo_below_rho_count_pair3": ("loo_over_rho_pair3_list", 1.0, 0.05),
@@ -731,7 +776,7 @@ CLOSED_VALUES = ["batch_R0", "batch_R_at_1e8", "batch_R0_eq2_closure",
 
 def data_claims(out):
     """The table claims from an analyse_tables result: values, exact and counts."""
-    r = {k: out[k] for k in DATA_VALUES + NLS_VALUES + DATA_EXACT if k != "p_contois9_pair2_halfunit"}
+    r = {k: out[k] for k in DATA_VALUES + NLS_VALUES + DATA_EXACT if k not in HALF}
     for name, (key, thr, _) in DATA_COUNTS.items():
         r[name] = int(np.sum(np.asarray(out[key]) < thr))
     return r
@@ -757,7 +802,9 @@ def march_claims(lb, lc):
 
 
 DC = data_claims(DATA)
-DC["p_contois9_pair2_halfunit"] = P_HALF
+DC.update(HALF)
+claims.count("m3_slopes_rounding_to_printed_count", slope_halfunits(DATA, SLOPES), 1.0, above=False,
+             min_margin=0.2, note="common-R_m slopes within half a unit of the last printed digit of p. 47")
 for k in DATA_VALUES:
     claims.value(k, DC[k], rtol=1e-6, note="least squares on the printed tables")
 for k in NLS_VALUES:
@@ -810,8 +857,11 @@ def drop_row(culture, row):
 def tables(raw=None, slopes=None, **kw):
     """analyse_tables on a (corrupted) table, as table claims."""
     raw = RAW if raw is None else raw
-    r = data_claims(M.analyse_tables(raw, SLOPES if slopes is None else slopes, **kw))
-    r["p_contois9_pair2_halfunit"] = halfunit_p(raw)
+    slopes = SLOPES if slopes is None else slopes
+    out = M.analyse_tables(raw, slopes, **kw)
+    r = data_claims(out)
+    r.update(halfunit_p(raw))
+    r["m3_slopes_rounding_to_printed_count"] = int(np.sum(np.array(slope_halfunits(out, slopes)) < 1))
     return r
 
 
@@ -945,6 +995,10 @@ SAYS = {
     "A_ratio_fieller_lo_pair2": ["1.198"], "A_ratio_fieller_hi_pair2": ["2.020"],
     "A_ratio_fieller_lo_pair3": ["1.344"], "A_ratio_fieller_hi_pair3": ["1.860"],
     "p_contois10_pooled_pair2": ["0.041"], "p_contois9_pair2_halfunit": ["0.033"],
+    "monod_free_Rm_rejected_count": ["1"], "p_monod_free_Rm_pair2": ["0.56"],
+    "p_monod_free_Rm_pair3": ["0.034"], "p_contois10_pair2_halfunit": ["0.065"],
+    "p_contois10_pair3_halfunit": ["0.039"],
+    "m3_slopes_rounding_to_printed_count": ["1"],
     "resid_sd_rel_pair2": ["7.1 %"], "resid_sd_rel_pair3": ["4.9 %"],
     "contois10_rejected_count": ["1"],
     "novick_lo_pair2": ["-0.02"], "novick_hi_pair2": ["4.06"],

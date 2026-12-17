@@ -1,0 +1,30 @@
+dataset_id: pinson-2013-printed
+title: "Pinson and Bazant (2013): the numbers printed on pp. A244, A246 and A248 (LiF values, concentration, radius, diffusivities, activation energy, silicon fade rates)"
+status: complete
+
+source:
+  authors: ["Pinson, M. B.", "Bazant, M. Z."]
+  year: 2013
+  title: "Theory of SEI Formation in Rechargeable Batteries: Capacity Fade, Accelerated Aging and Lifetime Prediction"
+  container: "Journal of The Electrochemical Society 160(2) A243-A250"
+  doi: "10.1149/2.044302jes"
+  access: "Journal version, pp. A244, A246 and A248 (journal page = PDF page + 241; PDF page 1 is a cover sheet). No PDF and no page image is stored in the repository."
+  licence: "printed values extracted as facts; no text, figure or page image reproduced"
+
+acquisition:
+  method: table
+  tool: "typed from the page images (pdftoppm, 150 dpi), every entry checked on the image; the text layer was used for search only"
+  operator: "Claude Opus 5.5 (assisted), build agent, 2026-12-17"
+  date: 2026-12-17
+  estimated_error: "none beyond the printed precision: entries are kept as printed strings and the page reads them with dtype=str. The LiF values and c = 1 M are the authors' stated choices, the radius is printed as approximate."
+
+conditions: >
+  One printed number per row; 'page' is the journal page. The diffusivities come from the authors' fit of eq. [4] to the data of Liu et al.
+  (not consulted), the activation energy from the data of Smith et al. (not consulted), the fade rates from the data of Ji et al. (not consulted).
+
+columns:
+  - {name: key, unit: "-", description: "short name used by the page"}
+  - {name: value, unit: "as unit", description: "printed value"}
+  - {name: unit, unit: "-", description: "unit as printed"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: where, unit: "-", description: "where it is printed"}

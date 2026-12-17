@@ -9,6 +9,16 @@
     "threads": "1"
   },
   "metrics": {
+    "c_R": {
+      "kind": "value",
+      "value": 8.314,
+      "rtol": 1e-07
+    },
+    "c_R_5digit": {
+      "kind": "value",
+      "value": 8.3145,
+      "rtol": 1e-07
+    },
     "c_Uwall": {
       "kind": "value",
       "value": 1379.310344827586,
@@ -334,6 +344,13 @@
       "basis": "chosen",
       "note": "plan error budget: about 1e-3 K after extrapolation"
     },
+    "r4_sens_unit_pct": {
+      "kind": "value",
+      "value": 10.0,
+      "rtol": 0.0001,
+      "note": "structural: the unit of the sensitivities is a convention (K per 10 %), not a result",
+      "structural": true
+    },
     "r4_S_lam_K_per_10pct": {
       "kind": "value",
       "value": 2.1667199725745263,
@@ -434,6 +451,41 @@
       "margin": 0.2105551831623984,
       "min_margin": 0.001
     },
+    "r3_fig8_tangent_1D_C": {
+      "kind": "value",
+      "value": 250.78587911450265,
+      "rtol": 0.0001
+    },
+    "r3_255_minus_fig8_tangent_K": {
+      "kind": "value",
+      "value": 4.214120885497351,
+      "rtol": 0.0001
+    },
+    "r3_TC1D_tangent_C": {
+      "kind": "value",
+      "value": 251.38351414763017,
+      "rtol": 1e-06
+    },
+    "r3_TC2D_tangent_C": {
+      "kind": "value",
+      "value": 246.56209972252194,
+      "rtol": 0.0001
+    },
+    "r3_gap_tangent_K": {
+      "kind": "value",
+      "value": 4.82141442510823,
+      "rtol": 0.0001
+    },
+    "r3_247_minus_TC2D_tangent_K": {
+      "kind": "value",
+      "value": 0.4379002774780645,
+      "rtol": 0.0001
+    },
+    "r3_XCO_out_below_TC1D": {
+      "kind": "value",
+      "value": 1.035147629752817,
+      "rtol": 0.0001
+    },
     "r1_n_within": {
       "kind": "exact",
       "value": 6,
@@ -443,6 +495,16 @@
     "r1_X1D_halfunits": {
       "kind": "value",
       "value": -1.0258121558760536,
+      "rtol": 0.0001
+    },
+    "r1_printed_XCO_224_pct": {
+      "kind": "value",
+      "value": 32.0,
+      "rtol": 0.0001
+    },
+    "r1_X1D_halfunits_R83145": {
+      "kind": "value",
+      "value": -0.5318178853013222,
       "rtol": 0.0001
     },
     "r5_phi_n_within": {
@@ -616,6 +678,12 @@
   },
   "quoted": {},
   "breaks": {
+    "c_R": [
+      "R = 8.31 (not printed)"
+    ],
+    "c_R_5digit": [
+      "R = 8.31 (not printed)"
+    ],
     "c_Uwall": [
       "wall thickness d_ex - d_in (A7 alternative)"
     ],
@@ -633,49 +701,58 @@
       "wall thickness d_ex - d_in (A7 alternative)"
     ],
     "c_eta_eq13_over_eq5_240C": [
-      "every printed number one unit up in its last digit"
+      "every printed number one unit up in its last digit",
+      "R = 8.31 (not printed)"
     ],
     "c_DJK_over_DPost_500K": [
-      "every printed number one unit up in its last digit"
+      "every printed number one unit up in its last digit",
+      "R = 8.31 (not printed)"
     ],
     "c_scale_post_224": [
-      "every printed number one unit up in its last digit"
+      "every printed number one unit up in its last digit",
+      "R = 8.31 (not printed)"
     ],
     "r1_T1D_XCO": [
       "heats per mol of reaction (A1 literal)",
       "eq 28 cooling sign as printed (M1)",
       "inlet concentration p/(R T_in) (A3 alternative)",
-      "shift run backwards"
+      "shift run backwards",
+      "R = 8.31 (not printed)"
     ],
     "r1_T1D_XH2": [
       "heats per mol of reaction (A1 literal)",
       "eq 28 cooling sign as printed (M1)",
       "inlet concentration p/(R T_in) (A3 alternative)",
-      "shift run backwards"
+      "shift run backwards",
+      "R = 8.31 (not printed)"
     ],
     "r1_T1D_SCH4": [
       "heats per mol of reaction (A1 literal)",
       "eq 28 cooling sign as printed (M1)",
       "inlet concentration p/(R T_in) (A3 alternative)",
-      "shift run backwards"
+      "shift run backwards",
+      "R = 8.31 (not printed)"
     ],
     "r1_T1D_SCO2": [
       "heats per mol of reaction (A1 literal)",
       "eq 28 cooling sign as printed (M1)",
       "inlet concentration p/(R T_in) (A3 alternative)",
-      "shift run backwards"
+      "shift run backwards",
+      "R = 8.31 (not printed)"
     ],
     "r1_T1D_zmax": [
       "heats per mol of reaction (A1 literal)",
       "eq 28 cooling sign as printed (M1)",
       "inlet concentration p/(R T_in) (A3 alternative)",
-      "shift run backwards"
+      "shift run backwards",
+      "R = 8.31 (not printed)"
     ],
     "r1_T1D_Tmax_C": [
       "heats per mol of reaction (A1 literal)",
       "eq 28 cooling sign as printed (M1)",
       "inlet concentration p/(R T_in) (A3 alternative)",
-      "shift run backwards"
+      "shift run backwards",
+      "R = 8.31 (not printed)"
     ],
     "r1_n_within": [
       "inlet concentration p/(R T_in) (A3 alternative)",
@@ -685,7 +762,17 @@
     "r1_X1D_halfunits": [
       "inlet concentration p/(R T_in) (A3 alternative)",
       "shift run backwards",
+      "every printed number one unit up in its last digit",
+      "R = 8.31 (not printed)"
+    ],
+    "r1_printed_XCO_224_pct": [
       "every printed number one unit up in its last digit"
+    ],
+    "r1_X1D_halfunits_R83145": [
+      "inlet concentration p/(R T_in) (A3 alternative)",
+      "shift run backwards",
+      "every printed number one unit up in its last digit",
+      "R = 8.31 (not printed)"
     ],
     "r5_phi_n_within": [
       "every printed number one unit up in its last digit"
@@ -1039,10 +1126,31 @@
     ],
     "r2_XCO_245": [
       "lambda_rad 15 % high"
+    ],
+    "r3_TC1D_tangent_C": [
+      "lambda_rad 15 % high"
+    ],
+    "r3_TC2D_tangent_C": [
+      "lambda_rad 15 % high"
+    ],
+    "r3_gap_tangent_K": [
+      "lambda_rad 15 % high"
+    ],
+    "r3_247_minus_TC2D_tangent_K": [
+      "lambda_rad 15 % high"
+    ],
+    "r3_fig8_tangent_1D_C": [
+      "steep dotted line of Fig. 8 shifted 1 K in T_cool"
+    ],
+    "r3_255_minus_fig8_tangent_K": [
+      "steep dotted line of Fig. 8 shifted 1 K in T_cool"
+    ],
+    "r3_XCO_out_below_TC1D": [
+      "methanation and shift off"
     ]
   },
   "rows": {
-    "defined": 18,
-    "recorded": 18
+    "defined": 21,
+    "recorded": 21
   }
 }

@@ -45,3 +45,7 @@ r0,248.66,480.00,row
 1D,251.54,400.00,row
 1D,251.76,450.00,row
 1D,251.95,480.00,row
+tan_low,220.0,232.96,dotted
+tan_low,250.0,295.96,dotted
+tan_steep,250.806,300.0,dotted
+tan_steep,252.069,450.0,dotted

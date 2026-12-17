@@ -342,6 +342,14 @@
       "basis": "chosen",
       "note": "theory 2; the inlet face at tau = 0.05 is short of asymptotic on 810 cells"
     },
+    "space_order_theta0_fine": {
+      "kind": "bound",
+      "value": 1.870830286729946,
+      "min": 1.7,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "theta2(0, 0.05) on 2430, 7290 and 21870 cells, Richardson in time first"
+    },
     "space_order_max": {
       "kind": "bound",
       "value": 2.080619566473339,
@@ -621,6 +629,12 @@
       "value": 31,
       "structural": true,
       "note": "digitised rows, a data count"
+    },
+    "tau_round_first": {
+      "kind": "exact",
+      "value": 0.05,
+      "structural": true,
+      "note": "the chosen round time of the profile reads"
     },
     "check_values_reproduced": {
       "kind": "exact",
@@ -1072,6 +1086,9 @@
     ],
     "maxdiff_signed_t005_r60": [
       "one-phase with lambda_ax = lambda_0"
+    ],
+    "space_order_theta0_fine": [
+      "first-order upwind convection"
     ],
     "time_order_min": [
       "implicit Euler for BDF2"

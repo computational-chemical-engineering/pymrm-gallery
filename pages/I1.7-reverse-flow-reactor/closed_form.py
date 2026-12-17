@@ -180,7 +180,7 @@ def eq37_H(Tmax, p, fold_from="exact", tau_fold=None, tau_eq36=None):
 
 
 def band_moves(p):
-    """``Tmax`` moves of the upper state when one printed caption value moves by half a unit of its last digit.
+    """``Tmax`` moves of the upper state when one printed caption value is raised by half a unit of its last digit.
 
     Returns ``{"E": ..., "dTad": ..., "lam": ..., "k0": ...}`` in K.
     """

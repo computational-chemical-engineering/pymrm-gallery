@@ -158,7 +158,7 @@ say("\n".join(f"- **{r.id}** (p. {r.journal_page}): \"{r.quote}\"" for r in ST_.
 # that the two sets correspond by differentiating conditions that hold at one point;
 # this page does not take that as shown and measures the correspondence (R5).
 #
-# **Dimensionless form** (derived here, not printed): $\zeta = x/L$,
+# **Dimensionless form** (scaled equations derived here; the Notation prints $\zeta = x/L$ and $w$): $\zeta = x/L$,
 # $\tau = t\,w/L$ with the front speed $w = \dot m_f c_f/((1-\varepsilon)\rho_s c_s)$, and
 #
 # | group | definition | code |
@@ -197,6 +197,7 @@ say("\n".join(f"- **{r.id}** (p. {r.journal_page}): \"{r.quote}\"" for r in ST_.
 #   printed). R2 reports round times $\tau$ = 0.05 and 0.15 near the fitted Fig. 4 times; R3
 #   fits the two times.
 # - **A4** Spheres, $a = 6(1-\varepsilon)/d$, as the paper states after Eq. 17.
+# - **A5** ε = 0.4 in Figs. 1 and 2 (printed for Eqs. 19 and 19a only).
 
 # %%
 PN = load_data("vortmeyer-schaefer-1974-printed-numbers.csv", page=PAGE, dtype=str).set_index("quantity")
@@ -267,7 +268,7 @@ CV = load_data("check_values.csv", page=PAGE).set_index("name")
 #   upwind convection" shows what it does to the profile claims). The page uses linear
 #   second-order upwind, written as a `ConvFluxTVD` limiter (`model.linear_upwind`): its flux is affine in the cell values,
 #   which `model.py` checks, so the operator is a constant matrix. The profiles are smooth;
-#   the space orders of V3 are consistent with second order (they are printed there).
+#   the space orders of V3 are printed there, with the lowest also one grid level finer.
 # - **Time.** BDF2 with one implicit Euler start step, two step sizes and Richardson in
 #   time; then Richardson in space on 810, 2430 and 7290 cells (ratio 3, so $\zeta$ = 0.05
 #   and 0.15 are cell centres at every level). Boundary values and the exit temperature
@@ -480,6 +481,17 @@ def moment_study(ladder=LADDER_MOM, lam_ratio=LAM, nu_eq="19", exchange_factor=1
 GR = groups_study()
 F12 = figs12_study()
 PR, PR_ORD, PR_ERR = profile_study()
+
+
+def fine_order_study(limiter="linear"):
+    """V3: the space order of the lowest read, theta2(0, 0.05), one grid level finer."""
+    ladder = (2430, 7290, 21870)
+    q = [M.richardson(*(profile_level(n, dt, limiter=limiter)["theta2_z0_t005"] for dt in DTS[::-1]), 2, 2)
+         for n in ladder]
+    return dict(space_order_theta0_fine=math.log(abs(q[0] - q[1]) / abs(q[1] - q[2])) / math.log(3))
+
+
+FO = fine_order_study()
 MO = moment_study()
 COMPUTED = {**GR, **F12, **PR, **MO}
 DEV = assert_check_values({r: COMPUTED[r] for r in CV.index}, page=PAGE)
@@ -671,7 +683,7 @@ def fig4_study(nu_eq="19", origin_px=0.0, lam0_zero=False, n=LADDER[0], dt=DTS[0
 
 
 F4 = {**gap_study(), **fig4_study()}
-if F4["fig4_fit_bound_hits"] or F4["fig4_fit_rms"] > 0.006:   # the plan's stop rule for Fig. 4
+if F4["fig4_fit_bound_hits"] or F4["fig4_fit_rms"] > 0.006:   # the stop rule fixed before the fit
     raise RuntimeError("Fig. 4 not reproduced: a fit parameter on its bound or rms above 0.006")
 say(f"(a) Over the {len(FIG4)} levels the gap between the two solid lines is "
     f"{F4['fig4_gap_mean']:.5f} ± {F4['fig4_gap_se']:.5f} (mean ± standard error) against the "
@@ -870,8 +882,8 @@ say(f"**V2.** The discrete energy balance holds at every step to below 1e-10 (he
     f"**V3.** Time orders {TO['time_order_min']:.3f} to {TO['time_order_max']:.3f} (steps 2e-4, "
     f"1e-4, 5e-5 at 810 cells); space orders {PR['space_order_min']:.2f} to "
     f"{PR['space_order_max']:.2f} over every read (810, 2430, 7290 cells; the lowest is "
-    f"{min((k for k in PR_ORD if not k.startswith(NO_ORDER)), key=PR_ORD.get)}, not yet asymptotic on "
-    f"the coarsest grid, its error estimate inside the largest one below) and "
+    f"{min((k for k in PR_ORD if not k.startswith(NO_ORDER)), key=PR_ORD.get)}, which rises to "
+    f"{FO['space_order_theta0_fine']:.2f} one level finer (2430, 7290, 21870 cells); its error estimate is inside the largest one below) and "
     f"{MO['exit_var_order_min']:.2f} to {MO['exit_var_order_max']:.2f} for the exit variances "
     f"({LADDER_MOM[0]}, {LADDER_MOM[1]}, {LADDER_MOM[2]} cells). The "
     f"largest space-error estimate of a quoted read is {PR['space_err_max']:.1e}. The smallest "
@@ -918,6 +930,8 @@ claims.value("lead_over_invSt_t005", PR["lead_over_invSt_t005"], rtol=1e-3)
 claims.value("lead_over_invSt_t015", PR["lead_over_invSt_t015"], rtol=1e-3)
 claims.bound("space_order_min", PR["space_order_min"], min=1.5, max=2.2, basis="chosen",
              note="theory 2; the inlet face at tau = 0.05 is short of asymptotic on 810 cells")
+claims.bound("space_order_theta0_fine", FO["space_order_theta0_fine"], min=1.7, max=2.2, basis="theory",
+             note="theta2(0, 0.05) on 2430, 7290 and 21870 cells, Richardson in time first")
 claims.bound("space_order_max", PR["space_order_max"], min=1.5, max=2.2, basis="theory")
 claims.bound("space_err_max", PR["space_err_max"], max=1e-5, basis="chosen",
              note="finest grid against the extrapolated value, largest over the reads")
@@ -957,6 +971,7 @@ for n_ in ("limit_maxdiff_t005", "limit_maxdiff_interior_t005"):
 claims.exact("limit_maxdiff_zeta", LI["limit_maxdiff_zeta"])
 claims.exact("fig4_levels_used", len(FIG4), structural=True, note="digitised rows, a data count")
 claims.exact("fig4_levels_total", len(FIG4_ALL), structural=True, note="digitised rows, a data count")
+claims.exact("tau_round_first", TAUS[0], structural=True, note="the chosen round time of the profile reads")
 claims.exact("check_values_reproduced", len(DEV), structural=True, note="rows of check_values.csv")
 
 
@@ -982,6 +997,7 @@ ROWS = [
     ("Eq. 21 with the inward normal", [(profile_metrics, dict(bc21_sign=-1.0)),
                                        (moment_study, dict(bc21_sign=-1.0))]),
     ("first-order upwind convection", [(profile_metrics, dict(limiter="upwind")),
+                                       (fine_order_study, dict(limiter="upwind")),
                                        (moment_study, dict(limiter="upwind"))]),
     ("implicit Euler for BDF2", [(time_order_study, dict(order=1))]),
     ("beta0 doubled in Eqs. 20, 21 and 24", [(moment_study, dict(beta_factor=2.0))]),
@@ -1052,7 +1068,7 @@ say(f"**How equivalent are the two models?** Eq. 15 is the exact variance closur
     f"derivatives differ by {100 * PR['eq13_rms_t005']:.0f} % (τ = 0.05) and "
     f"{100 * PR['eq13_rms_t015']:.0f} % (τ = 0.15) of the rms solid second derivative over "
     f"{EQ13_LO:g} < ζ < {EQ13_HI:g}; the two models still agree to {100 * abs(PR['maxdiff_signed_t005']):.2f} % (τ = 0.05) and {100 * abs(PR['maxdiff_signed_t015']):.2f} % (τ = 0.15) of the rise because that residual enters "
-    f"the solid balance only at order 1/St². The one-phase temperature stands for the solid's: the gas runs up to "
+    f"the solid balance only at order 1/St². S3 holds the same way: its conclusion to those percentages of the rise, its premise (Eq. 13 well fulfilled) only to the residual just quoted. The one-phase temperature stands for the solid's: the gas runs up to "
     f"{PR['gas_solid_max_t005']:.3f} above the two-phase solid at τ = 0.05. The two models, each with its own boundary conditions, give exit "
     f"variances {100 * MO['exit_var_gap_rel']:.2f} % apart. For the paper's correlation check (S1), "
     f"Eq. 17 gives a δ inside Yagi's band only for Re {F12['Re_cross_eq18_delta07']:.1f} to "
@@ -1067,7 +1083,7 @@ print(f"notebook run time (here {time.time() - T_START:.0f} s)")
 # ## What pymrm adds
 #
 # The paper solved both models numerically but printed neither the method nor the
-# solid properties. pymrm fits its Fig. 4 (three fitted parameters) with both models on one grid
+# solid properties. pymrm fits the solid line of its Fig. 4 with the two-phase model (three fitted parameters) and runs both models on one grid
 # (`construct_grad`, `construct_div`, `ConvFluxTVD` with a linear second-order upwind
 # limiter, `shapes_d` for the gas exit value in the solid's outlet condition,
 # `construct_boundary_value_matrices` for the solid face value in the gas inlet,

@@ -17,7 +17,7 @@ models use. The page
   inferred space-time factor is 0.047 <!-- claim: a_spread_dex --> dex on that
   basis and 0.143 <!-- claim: a_spread_other_basis_dex --> dex with plain ppm;
 - compares with the measured markers: root-mean-square misses of 6.3 <!-- claim: rms_fig19_pp -->
-  percentage points for CO and 14.7 <!-- claim: rms_fig20_pp --> for propylene.
+  percentage points for CO and 13.3 <!-- claim: rms_fig20_pp --> for propylene.
   Table I was fitted to these runs, so this is reproduction, not validation;
 - checks that the adsorption constants and activation energies used by `I1.2`
   (Oh and Cavendish 1982) are Voltz's, unit-converted at face value; on the C6

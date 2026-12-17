@@ -4769,7 +4769,7 @@ models:
     description: >
       The wrong-way temperature excursion of an adiabatic packed bed after a feed-temperature
       step down, checking the finite-bed exit peak against corrected eq 59, its independence
-      of v_c, and the gap to the long-bed limit eq 34 over the R4 feed-temperature sweep.
+      of v_c, and the gap to the long-bed limit eq 34 over theta in [0.97, 0.999] for a bed of length 2.
     section: D
     status: published
     page: pages/D2.6-mehta-sams-luss-wrong-way/
@@ -7242,6 +7242,48 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [J3.4, J3.5, J3.1, D1.4, J1.7]
 
+  - id: J3.18
+    slug: sei-growth-capacity-fade
+    title: "SEI growth and capacity fade (Pinson & Bazant): how exact the square-root law is, and what the printed diffusivities say about accelerated aging"
+    description: >
+      Pinson and Bazant (2013) model SEI growth on graphite as first-order solvent reduction behind a layer the solvent
+      must diffuse through, giving a closed form that turns from linear to square-root growth in time, and use its
+      large-time form with an Arrhenius diffusivity for accelerated aging. The page solves the full moving-boundary problem in pymrm, with the
+      transient profile, the solvent carried by the new solid and, on a sphere, the curvature, and finds that the planar
+      closed form's relative error is approximately proportional to the solvent volume scale at fixed dimensionless time,
+      while the outward curvature correction is larger in the ten-year comparisons at the printed particle size. It checks Ploehn et al.'s (2004) printed growth constants and diffusivities, extrapolates
+      them from 30-60 C to 15 C as an accelerated-aging test, and tests the per-cycle rule on the printed silicon fade
+      rates. No measured data are compared.
+    section: J
+    status: published
+    page: pages/J3.18-sei-growth-capacity-fade/
+    tier: T1
+    priority: P1
+    structures: [S12, S4, S3]
+    phases: [liquid-solid]
+    predicts:
+      - SEI thickness and lithium loss against time from the moving-boundary solution with a finite reaction rate, planar and on a sphere, against the quasi-steady closed form
+      - the growth constant of the exact diffusion-limited solution from the printed concentrations, against the printed values and the quasi-steady value
+      - activation energies from the printed diffusivities and the capacity loss at 15 C predicted from 30-60 C
+      - the per-cycle fade exponent allowed by the printed silicon fade rates, and the unstable-SEI capacity law
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, compute_boundary_values, newton, checks.find_roots, checks.observed_orders, NumJac]
+    reference:
+      authors: ["Pinson, M. B.", "Bazant, M. Z."]
+      year: 2013
+      container: "Journal of The Electrochemical Society 160(2) A243-A250"
+      doi: 10.1149/2.044302jes
+    also:
+      authors: ["Ploehn, H. J.", "Ramadass, P.", "White, R. E."]
+      year: 2004
+      container: "Journal of The Electrochemical Society 151(3) A456-A462"
+      doi: 10.1149/1.1644601
+      note: >
+        The exact diffusion-limited solution (eqs 17-25) and Tables I and III (growth constants, diffusivities,
+        activation energies) for the Broussely et al. cells. Single, Latz and Horstmann (2018, ChemSusChem 11 1950,
+        doi 10.1002/cssc.201800077) are cited from an arXiv copy for a qualitative point only, as provisional.
+    data: {tier: 2, method: table, status: complete}
+    related: [J3.5, J3.4, J3.17, B3.1, B3.2]
+
   - id: J4.1
     slug: monod
     title: "Monod: what a growth curve can and cannot pick out of the family"
@@ -7567,7 +7609,8 @@ models:
       1.8 % <!-- claim: m3_dev_maxabs -->), doubling the feed raised A by
       a factor of 1.587 <!-- claim: A_ratio_pair2 --> and 1.563 <!-- claim: A_ratio_pair3 -->,
       between 1 and 2; pair 2's 95 % interval contains 2. Constant A is rejected at 5 % in 6 <!-- claim: monod_rejected_count -->
-      of 6 tests and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6, so
+      of 6 tests with R_m common to the pair (in 1 <!-- claim: monod_free_Rm_rejected_count --> of 2 pairs
+      with one R_m per culture) and A = b S0 in 1 <!-- claim: contois9_rejected_count --> of 6, so
       proportionality is not established by these tables; Novick's intercept is
       not shown to be small, and in pair 2 not shown to be real. pymrm marches eqs. (11) and (12) in batch and
       in a chemostat against closed forms and finds thresholds as unique roots.

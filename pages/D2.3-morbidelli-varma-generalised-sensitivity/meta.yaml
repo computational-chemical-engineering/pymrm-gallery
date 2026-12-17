@@ -50,7 +50,7 @@ adds: >
   sensitivity, Adler-Enig and spread searches, pymrm.checks.observed_orders).
 
 agreement: >
-  Of the 136 numeric sensitivity cells of Tables 2 and 3, 63 <!-- claim: r2_t2_n_within --> of
+  Of the numeric sensitivity cells of Tables 2 and 3, 63 <!-- claim: r2_t2_n_within --> of
   69 <!-- claim: r2_t2_n_numeric --> (Table 2) and 57 <!-- claim: r2_t3_n_within --> of
   67 <!-- claim: r2_t3_n_numeric --> (Table 3) follow within one half-unit of the printed digit;
   15 <!-- claim: r2_n_miss_Ble10 --> of the misses are at B of 10 or less, several on flat maxima.
