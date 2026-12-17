@@ -1,0 +1,35 @@
+dataset_id: nist-webbook-shomate
+title: Gas-phase Shomate coefficients, all temperature ranges (NIST WebBook)
+status: complete
+source:
+  authors: ["Chase, M. W., Jr."]
+  year: 1998
+  container: NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem. Ref. Data Monograph 9, via the NIST Chemistry WebBook (SRD 69)
+  doi: 10.18434/T4D303
+  access: public web database, https://webbook.nist.gov/cgi/cbook.cgi?ID=<CAS>&Units=SI&Mask=1
+provenance_tier:
+  tier: 1
+  note: Evaluated reference data.
+acquisition:
+  method: table
+  tool: curl + a parsing script (HTML table "Gas Phase Heat Capacity (Shomate Equation)"); no hand transcription
+  procedure: >
+    Retrieved 2026-12-17 for CH4, CO, CO2, H2, H2O, O2, N2; every range kept. The low-temperature rows equal those of
+    pages C2.5 (nist-webbook-thermo.csv) and D3.1 (nist-webbook-ch4-shomate.csv). With F, h(298.15 K) reproduces the
+    H column (dfH) to 0.003 kJ/mol. The ranges meet with small enthalpy steps (CH4 -12.91 J/mol at 1300 K, CO2 -3.17 at
+    1200 K, H2O -2.93 at 1700 K, O2 -1.71 at 700 K, CO -0.32 at 1300 K, H2 +0.18 at 1000 K).
+  operator: Claude Opus 5.5 (think agent, planner), 2026-12-17
+  estimated_error: as stated by NIST-JANAF; H2O row valid from 500 K (not used below 700 K)
+redistribution_basis: Factual reference data, US government work; coefficients only.
+columns:
+- {name: species, unit: "-", description: gas-phase species}
+- {name: T_min_K, unit: K, description: lower end of the range}
+- {name: T_max_K, unit: K, description: upper end of the range}
+- {name: A, unit: J/(mol K), description: Shomate coefficient (t = T/1000)}
+- {name: B, unit: J/(mol K), description: Shomate coefficient}
+- {name: C, unit: J/(mol K), description: Shomate coefficient}
+- {name: D, unit: J/(mol K), description: Shomate coefficient}
+- {name: E, unit: J/(mol K), description: Shomate coefficient}
+- {name: F, unit: kJ/mol, description: Shomate coefficient}
+- {name: G, unit: J/(mol K), description: Shomate coefficient}
+- {name: H, unit: kJ/mol, description: enthalpy of formation at 298.15 K}

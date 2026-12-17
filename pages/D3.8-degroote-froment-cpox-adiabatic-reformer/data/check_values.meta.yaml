@@ -1,0 +1,43 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (feed 1 of De Groote and Froment at 808 K, the nine printed outlet columns)"
+status: complete
+
+source:
+  authors: ["De Groote, A. M.", "Froment, G. F."]
+  year: 1996
+  title: "Simulation of the catalytic partial oxidation of methane to synthesis gas"
+  container: "Applied Catalysis A: General 138(2), 245-264"
+  doi: "10.1016/0926-860X(95)00299-5"
+  access: >
+    Further sources, each cited on its own: Chase (1998), NIST-JANAF Thermochemical Tables, 4th ed., doi
+    10.18434/T4D303; Xu and Froment, AIChE J. 35(1), 88-96 (1989), doi 10.1002/aic.690350109, through page C2.1.
+    The equations are those of De Groote and Froment (1996): reactions (1)-(8), the Table 1 rate forms, the
+    reduction factor of p. 249, the plug-flow equations of p. 250, the effectiveness factors of p. 251 and the
+    printed Tables 2-6, read from 300 dpi page images (journal page = PDF page + 244). Enthalpies and
+    equilibrium constants are NIST-JANAF (Chase 1998, doi 10.18434/T4D303) through the NIST WebBook Shomate rows
+    (route A) and the JANAF tables themselves (route B); the Smith-Van Ness-Abbott rows are page H1.5's
+    data/svna-thermo.csv. The Xu-Froment constants are page C2.1's data/xu-froment-1989-parameters.csv. The values
+    are computed from these equations and data by a second route, not read from the papers; the audit rows
+    recompute printed numbers from other printed numbers.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol (1e-11 to 0.5 for route-difference rows) is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script d38_check_values.py (numpy and scipy only: brentq, nested brentq for the equilibria, solve_ivp Radau at rtol 1e-10 and atol 1e-13 for the plug flow, CubicSpline for route B; no pymrm, no page code), 2026-12-17"
+  date: 2026-12-17
+  estimated_error: "none beyond floating point for the closed-form rows; the root and integrator rows carry their route's own tolerance, stated in each row's rtol"
+
+conditions: >
+  Test condition: feed 1 of Table 5 (y0 O2 0.19945, CH4 0.33352, H2 0.00010, H2O 0.46693, F_t0 10490.40 Nm3/h,
+  T0 808 K); the adiabatic equilibrium at the printed BV outlet pressure 24.992 bar (rows E_) and at 25.331 bar
+  (the plug flow, rows P_); the nine printed outlet columns T3 feeds 1-4 (VDR), T4 feeds 1-4 (BV), T6 feed 5
+  (VDR). Rows A_ audit the printed tables, K_ are equilibrium constants and reaction enthalpies, Q_ the
+  quotients of the printed outlets (with half-unit corners), H_ their enthalpy balance, E_ adiabatic
+  equilibria, P_ the plug-flow model of the page (r5-r8 = 0, A1 = 1 kmol/(kg_cat s (mol-%)^2), E1 = 90 kJ/mol,
+  rho_b = 1177.6 kg/m3, constant pressure). R = 8.314462618 J/(mol K), 22.414 Nm3/kmol. Units as named in each row.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
