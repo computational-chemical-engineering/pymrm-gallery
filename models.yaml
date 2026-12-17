@@ -4972,7 +4972,7 @@ models:
       nearly exhaust oxygen end within the stated tolerance of the adiabatic equilibrium temperature at the model
       pressure.
     section: D
-    status: planned
+    status: published
     tier: T1
     priority: P2
     structures: [S2, S10]

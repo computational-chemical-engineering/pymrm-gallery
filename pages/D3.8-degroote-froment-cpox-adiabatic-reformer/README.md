@@ -5,7 +5,7 @@ De Groote and Froment (1996) simulate an adiabatic fixed bed for the catalytic p
 - **Structures:** `S2` (adiabatic plug flow, finite volumes in z), `S10` (the adiabatic equilibrium as one algebraic system; the enthalpy row in every cell)
 - **References:** A. M. De Groote and G. F. Froment, Appl. Catal. A 138(2) 245-264 (1996), doi 10.1016/0926-860X(95)00299-5 (journal page = PDF page + 244); NIST-JANAF Thermochemical Tables, 4th ed. (Chase 1998), doi 10.18434/T4D303; Xu and Froment, AIChE J. 35(1) 88-96 (1989), doi 10.1002/aic.690350109, Tables 5-6 through page C2.1 (R5 only)
 - **Data:** the printed Tables 2-7 as strings, NIST Shomate rows and JANAF tables, and 532 independent check values; each with a provenance sidecar. Nothing is digitised.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
