@@ -135,13 +135,13 @@
     },
     "bias_se_fig19_pp": {
       "kind": "value",
-      "value": 0.8527443195807161,
+      "value": 1.5114720170557474,
       "rtol": 0.05,
       "unit": "percentage points"
     },
     "bias_se_fig20_pp": {
       "kind": "value",
-      "value": 2.025636523790944,
+      "value": 4.234615928762664,
       "rtol": 0.05,
       "unit": "percentage points"
     },
@@ -153,19 +153,19 @@
     },
     "bias_fig19_pp": {
       "kind": "value",
-      "value": -0.8956553132844767,
+      "value": -1.031163599925641,
       "rtol": 0.1,
       "unit": "percentage points"
     },
     "rms_fig20_pp": {
       "kind": "value",
-      "value": 14.70883929220579,
+      "value": 13.317050693584882,
       "rtol": 0.05,
       "unit": "percentage points"
     },
     "bias_fig20_pp": {
       "kind": "value",
-      "value": 2.66206379931587,
+      "value": 1.64030786833731,
       "rtol": 0.1,
       "unit": "percentage points"
     },
@@ -222,24 +222,24 @@
       "Table I k0_a3 read as 3.98e-15",
       "Table I E_a1 with its sign lost",
       "propylene in plain ppm in the rates",
-      "adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)"
+      "adsorption-group exponent 1 in the maximum (with k_a3 = 0 no root: d ln r/dCO > 0)"
     ],
     "co_max_550F": [
       "Table I k0_a1 10 % high",
       "Table I k0_a2 read as 2.80e-3",
       "Table I E_a1 with its sign lost",
       "propylene in plain ppm in the rates",
-      "adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)"
+      "adsorption-group exponent 1 in the maximum (with k_a3 = 0 no root: d ln r/dCO > 0)"
     ],
     "co_max_700F": [
       "Table I k0_a1 10 % high",
       "Table I k0_a2 read as 2.80e-3",
       "Table I E_a1 with its sign lost",
       "propylene in plain ppm in the rates",
-      "adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)"
+      "adsorption-group exponent 1 in the maximum (with k_a3 = 0 no root: d ln r/dCO > 0)"
     ],
     "co_max_closed_form_relgap": [
-      "adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)"
+      "adsorption-group exponent 1 in the maximum (with k_a3 = 0 no root: d ln r/dCO > 0)"
     ],
     "a_fit": [
       "Table I k0_r1 10 % high",
@@ -303,9 +303,12 @@
     ],
     "bias_se_fig19_pp": [
       "Table I k0_a1 10 % high",
+      "Table I k0_a2 read as 2.80e-3",
+      "Table I E_a2 read as -560",
       "Table I k0_a3 read as 3.98e-15",
       "Table I E_a1 with its sign lost",
-      "propylene in plain ppm in the rates"
+      "propylene in plain ppm in the rates",
+      "O2 not consumed"
     ],
     "rms_fig19_pp": [
       "Table I k0_r2 10 % high",
@@ -319,10 +322,8 @@
       "Table I k0_r2 10 % high",
       "Table I k0_a1 10 % high",
       "Table I k0_a2 read as 2.80e-3",
-      "Table I E_a2 read as -560",
       "Table I k0_a3 read as 3.98e-15",
       "Table I E_a1 with its sign lost",
-      "propylene in plain ppm in the rates",
       "O2 not consumed"
     ],
     "bias_se_fig20_pp": [
@@ -349,7 +350,6 @@
       "Table I k0_a2 read as 2.80e-3",
       "Table I k0_a3 read as 3.98e-15",
       "Table I E_a1 with its sign lost",
-      "propylene in plain ppm in the rates",
       "O2 not consumed"
     ],
     "bias_fig20_pp": [
@@ -386,7 +386,7 @@
       "Table I k0_a2 read as 2.80e-3",
       "Table I E_a1 with its sign lost",
       "propylene in plain ppm in the rates",
-      "adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)"
+      "adsorption-group exponent 1 in the maximum (with k_a3 = 0 no root: d ln r/dCO > 0)"
     ]
   },
   "rows": {
@@ -398,7 +398,7 @@
       "Table I k0_a3 read as 3.98e-15"
     ],
     "co_max_closed_form_relgap": [
-      "adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)"
+      "adsorption-group exponent 1 in the maximum (with k_a3 = 0 no root: d ln r/dCO > 0)"
     ],
     "order_min": [
       "ladder without refinement, one grid four times (refused, nan)",
@@ -413,7 +413,7 @@
     ]
   },
   "rows_by_failure": {
-    "adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)": [
+    "adsorption-group exponent 1 in the maximum (with k_a3 = 0 no root: d ln r/dCO > 0)": [
       "co_max_closed_form_relgap"
     ],
     "refinement ratio declared as 3 for a ladder of 2 (refused, nan)": [

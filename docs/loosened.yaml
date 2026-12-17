@@ -943,3 +943,31 @@
   metric: r3_gap_eps0p05_B20_max
   date: 2026-12-17
   reason: "break row renamed, not removed: 'signed maximum for eps and n (reading M5)' is now 'signed maximum for eps and n (reading of the maximum as signed)' (plan label removed, second review 2026-12-17)"
+- page: C2.13
+  metric: co_max_400F
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)' is now '... (with k_a3 = 0 no root: d ln r/dCO > 0)' (second review 2026-12-17: with the full law exponent 1 has a maximum at 5.49 % CO)"
+- page: C2.13
+  metric: co_max_550F
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)' is now '... (with k_a3 = 0 no root: d ln r/dCO > 0)' (second review 2026-12-17: with the full law exponent 1 has a maximum at 5.49 % CO)"
+- page: C2.13
+  metric: co_max_700F
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)' is now '... (with k_a3 = 0 no root: d ln r/dCO > 0)' (second review 2026-12-17: with the full law exponent 1 has a maximum at 5.49 % CO)"
+- page: C2.13
+  metric: co_max_closed_form_relgap
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)' is now '... (with k_a3 = 0 no root: d ln r/dCO > 0)' (second review 2026-12-17: with the full law exponent 1 has a maximum at 5.49 % CO)"
+- page: C2.13
+  metric: feeds_above_max
+  date: 2026-12-17
+  reason: "break row renamed, not removed: 'adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)' is now '... (with k_a3 = 0 no root: d ln r/dCO > 0)' (second review 2026-12-17: with the full law exponent 1 has a maximum at 5.49 % CO)"
+- page: C2.13
+  metric: bias_fig19_pp
+  date: 2026-12-17
+  reason: "second review 2026-12-17 (rule 35): bias redefined as the mean of the seven curve means; the row 'Table I E_a2 read as -560' no longer moves it past tolerance; still caught by k0_r1, k0_r2, k0_a1, k0_a2, k0_a3, E_a1 and O2 rows"
+- page: C2.13
+  metric: rms_fig20_pp
+  date: 2026-12-17
+  reason: "second review 2026-12-17: with the Figure 20 marker re-filed from E to D, the row 'propylene in plain ppm in the rates' no longer moves the rms past tolerance; still caught by k0_a2, k0_a3, E_a1 and 'O2 not consumed'"
