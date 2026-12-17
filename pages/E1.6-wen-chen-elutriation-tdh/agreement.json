@@ -589,7 +589,7 @@
       "value": 0.38882301432387295,
       "max": 0.5,
       "basis": "theory",
-      "note": "identity of the class: d ln E/d ln d_p <= 1/2 (V5)"
+      "note": "branchwise cap: d ln E/d ln d_p <= 1/2 within a branch (V5)"
     },
     "k6_margin": {
       "kind": "bound",

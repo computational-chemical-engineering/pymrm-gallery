@@ -5157,17 +5157,18 @@ models:
       Wen and Chen let the entrainment flux above a fluidized bed decay exponentially from its value at the bed surface
       to the elutriation rate, correlate the elutriation rate constant per particle size from a wall-friction force
       balance, and estimate the transport disengaging height from the decay law, with a one per cent excess over the
-      elutriation flux as their example. The page checks every printed number
-      that can be checked: the averages of the decay constant, the continuity of the friction correlation and the
-      equivalent column diameter hold, but two calculated entries of Table 2 cannot come from the correlation at any
-      state in the paper's stated range, and the paper's own deviation measure ranks the two velocity blocks the other
-      way round from the text, by that measure: one row carries the order, and the root mean square of ln(cal/exp)
-      turns it round. The correlation vanishes as the square root of particle size for the finest fines and
-      peaks at an intermediate size; its sixth power of velocity is closeness to the terminal velocity. The TDH moves
+      elutriation flux as their example. The page checks selected printed numbers. The audited Table 1 averages, eqs
+      14-16 and equivalent diameter agree within rounding. The 65.5 um row requires slopes above the branchwise cap and
+      the scanned maximum, and the 30 um value exceeds the bound at the printed column diameter using the paper's
+      gas-property and particle-density limits. The paper's deviation measure ranks the velocity blocks in the reverse
+      order from the text. Omitting the 89.5 um row at 1.22 m/s nearly closes the gap, and the root mean square of
+      ln(cal/exp) reverses the order. The correlation vanishes as the square root of particle size for the finest fines
+      and peaks at an intermediate size; in the 30 um example, the velocity exponent reaches six close to the terminal
+      velocity, below the stated velocity range. The TDH moves
       by the logarithm of ten over the decay constant per decade of the chosen fraction, and Tanaka and Shinohara's
-      rule is the shorter whenever it exists, except in a narrow window, an identity of the decay law. A batch
-      elutriation of a bed with half fines at George and Grace's sizes, solved in pymrm and checked against its exact
-      solution, shows that the paper's eq 2 with a fixed bed weight is the dilute limit. No measured data are judged:
+      rule is the shorter whenever it exists, except in a narrow window, an identity of the decay law. The page compares
+      fixed- and varying-weight batch elutriation for a chosen bed with half fines, checking pymrm against the exact
+      solution. The fixed-weight equation is the dilute limit of the page's batch balance. No measured data are judged:
       the paper prints them only in figures and one table.
     section: E
     status: planned

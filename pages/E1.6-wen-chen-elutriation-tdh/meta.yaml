@@ -55,18 +55,19 @@ validation:
 
 adds: >
   pymrm's newton with backward-Euler steps and a NumJac Jacobian solves the batch elutriation as the S1 template,
-  checked against its exact solution; checks.find_roots gives every root and checks.observed_orders the step
-  ladder. pymrm adds no capability beyond the exact solution or scipy for this case.
+  checked against its exact solution; checks.find_roots locates roots on the supplied brackets, and
+  checks.observed_orders evaluates the step ladder. pymrm adds no capability beyond the exact solution or scipy for this case.
 
 agreement: >
-  No measured data are judged. The printed arithmetic of Table 1, eqs 14-16 and the equivalent diameter holds; two
-  calculated entries of Table 2 cannot come from the paper's correlation at any state in its range of applicability,
-  and the paper's own deviation measure ranks the velocity blocks the other way round from the text, by that measure
-  only: one row carries the order, and the root mean square of ln(cal/exp) turns it round.
+  No measured data are judged. The audited Table 1 averages, eqs 14-16 and equivalent diameter agree within rounding.
+  The 65.5 um row requires slopes above the branchwise cap and the scanned maximum, and the 30 um value exceeds the
+  bound at the printed column diameter using the paper's gas-property and particle-density limits. The paper's
+  deviation measure ranks the velocity blocks in the reverse order from the text. Omitting the 89.5 um row at 1.22 m/s
+  nearly closes the gap, and the root mean square of ln(cal/exp) reverses the order.
 
 caveats: >
   The gas state, particle density and terminal-velocity method behind Table 2 are not printed: K4 and K7 are bounds
-  over the paper's whole range of applicability (p. 124) at the printed D_c, for any terminal velocity that does not
-  fall with size; K8 uses printed numbers only, and the levels shown use page choices (CHOSEN). The second Table 2
+  at the printed D_c using the paper's gas-property and particle-density limits (p. 124), for any terminal velocity
+  that does not fall with size, with K4 a branchwise cap; K8 uses printed numbers only, and the levels shown use page choices (CHOSEN). The second Table 2
   size is read as 45.5 um for the levels and the batch. The batch bed composition and the TDH illustration ratio are
   page choices; no TDH of a real bed is computed.
