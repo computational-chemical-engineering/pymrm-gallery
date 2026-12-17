@@ -4,24 +4,59 @@ title: SEI growth and capacity fade
 catalog_reference: Pinson & Bazant, Journal of The Electrochemical Society 160 (2013)
 priority: P1
 tier: T1
-structures: S3+S12+S1
+source_decision: 'DECIDED BY THE PLANNER 2026-12-17 FROM THE PAGE IMAGES (150 AND 300 DPI). THE PAGE IS CARRIED BY
+  PINSON AND BAZANT, J. ELECTROCHEM. SOC. 160(2) A243-A250 (2013) [JOURNAL PAGE = PDF PAGE + 241; PDF 1 IS A COVER
+  SHEET]: THE SINGLE-PARTICLE SEI MODEL EQS 1-4 WITH FINITE REACTION RATE, EQ 9 (E = 0.52 EV), THE PRINTED LIF VALUES,
+  C = 1 M, R = 5 UM AND D AT 15 AND 60 C (P. A244), THE FRESH-SURFACE RULE AND SILICON FADE RATES (P. A248) AND THE
+  UNSTABLE-SEI CLOSED FORM (P. A249). PLOEHN, RAMADASS AND WHITE, J. ELECTROCHEM. SOC. 151(3) A456-A462 (2004)
+  [JOURNAL PAGE = PDF PAGE + 454], WHICH PINSON CITES FOR THE SQRT(T) LAW, SUPPLIES THE EXACT TRANSIENT SOLUTION
+  (EQS 17-25) AND THE ONLY FULL PARAMETER TABLES (TABLES I AND III) FOR THE BROUSSELY ET AL. CELLS THAT PINSON ALSO USES
+  IN FIG. 8 (BOTH CITE BROUSSELY ET AL., J. POWER SOURCES 97-98 (2001) 13). SINGLE, LATZ AND HORSTMANN 2018 IS AN ARXIV
+  V2 COPY (4 PAGES, NO SI, NO JOURNAL CITATION PRINTED): USED ONLY FOR ITS QUALITATIVE STATEMENT THAT OTHER TRANSPORT
+  MECHANISMS ALSO GIVE SQRT(T), MARKED PROVISIONAL. NOTHING WAITS FOR A PAPER: THE MEASURED CAPACITY DATA (LIU 2010,
+  SMITH 2011, BROUSSELY 2001, JI 2012) ARE NOT USED AND NOT CONSULTED. STRUCTURES S12, S4, S3.'
+structures: [S12, S4, S3]
 status: unclaimed
 reference:
   authors:
   - Pinson, M. B.
   - Bazant, M. Z.
   year: 2013
-  title: 'Theory of SEI Formation in Rechargeable Batteries: Capacity Fade, Accelerated
-    Aging and Lifetime Prediction'
-  container: Journal of The Electrochemical Society 160 A243-A250
+  title: 'Theory of SEI Formation in Rechargeable Batteries: Capacity Fade, Accelerated Aging and Lifetime Prediction'
+  container: Journal of The Electrochemical Society 160(2) A243-A250
   doi: 10.1149/2.044302jes
+reference_secondary:
+  authors:
+  - Ploehn, H. J.
+  - Ramadass, P.
+  - White, R. E.
+  year: 2004
+  title: Solvent Diffusion Model for Aging of Lithium-Ion Battery Cells
+  container: Journal of The Electrochemical Society 151(3) A456-A462
+  doi: 10.1149/1.1644601
+reference_provisional:
+  authors:
+  - Single, F.
+  - Latz, A.
+  - Horstmann, B.
+  year: 2018
+  title: Identifying the Mechanism of Continued Growth of the Solid-Electrolyte Interphase
+  container: ChemSusChem 11 1950-1955 (from docs/papers-inventory.yaml; the copy on disk prints no journal citation)
+  doi: 10.1002/cssc.201800077
+  read_from: arXiv:1812.03841v2 (11 Dec 2018), main text only, 4 pages; the supporting information is not on disk
 paper:
   on_disk: [Pinson2013-theory-sei-formation-rechargeable-batteries-JElectrochemSoc160-A243.pdf, Ploehn2004-solvent-diffusion-model-aging-lithium-JElectrochemSoc151-A456.pdf, Single2018-identifying-mechanism-continued-growth-solidelectrolyte-ChemSusChem11-1950-repository-copy.pdf]
   open_access: true
   checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml. 1 of 3 files are repository or preprint copies: check equations and data against the journal version when it arrives.
+  identified_by: 'Title pages and folios read on the page images 2026-12-17. Pinson 2013 and Ploehn 2004 are the
+    journal versions (ECS typesetting, journal folios A243-A250 and A456-A462, DOIs printed) behind one IOPscience cover
+    sheet each, so page, equation and table numbers are as printed. Single 2018 is the arXiv v2 text ("Received 11 January
+    2018"): treat its equations and wording as provisional until the journal version is on disk.'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
+notes: 'Pinson prints no k, no capacity-to-thickness conversion and no fitted values for Smith or Broussely (figures
+  only), so its fits cannot be tested; the page tests the model statement and the printed arithmetic. Misprints:
+  Pinson p. A249 "1/(2t0^(1/2))" is (2t0)^(-1/2); Ploehn p. A461 "2.2 times larger" carbon area should be sqrt(2.2)
+  (D ~ A^-2 under eq 25); Ploehn Fig. 2/3 captions swap the float potentials; Ploehn List of Symbols gives cm2/s and cm2
+  where the tables print m2/s and m2 (tables used). Not stated: M(Li2CO3) for c_P (page: 73.888, CHOSEN), N0 in moles,
+  R and the kelvin offset, the growth direction (page: outward, Pinson Fig. 1). Title narrowed to what the page tests.'
 updated: '2026-12-13'

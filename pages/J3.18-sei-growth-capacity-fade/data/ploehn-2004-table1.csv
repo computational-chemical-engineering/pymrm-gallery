@@ -1,0 +1,13 @@
+key,HE,MP,unit,page,where
+rated_capacity,40,5,Ah,A459,Table I
+float_potential,3.8,3.9,V,A459,Table I (the captions of Figs. 2 and 3 print 3.9 V for HE and 3.8 V for MP)
+Q0_15C,,4.98,Ah,A459,Table I initial capacity at 15 C
+Q0_30C,50.93,4.98,Ah,A459,Table I initial capacity at 30 C
+Q0_40C,,4.96,Ah,A459,Table I initial capacity at 40 C
+Q0_60C,49.16,5.01,Ah,A459,Table I initial capacity at 60 C
+c_eq,2.636e-3,4.541e-3,mol cm-3,A459,Table I (assumed characteristics)
+lambda,0.21168,0.27493,-,A459,Table I (assumed characteristics)
+A_collector,1.33,0.165,m2,A459,Table I (estimated)
+A_anode,173,21.5,m2,A459,Table I (estimated)
+c_P,2.11,2.11,g cm-3,A458,"text, SEI thickness: product Li2CO3, c_P = 2.11 g/cm3"
+Z_P,2,2,-,A458,"text, SEI thickness: Z_P = 2"
