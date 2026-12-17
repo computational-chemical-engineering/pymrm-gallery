@@ -5171,7 +5171,7 @@ models:
       solution. The fixed-weight equation is the dilute limit of the page's batch balance. No measured data are judged:
       the paper prints them only in figures and one table.
     section: E
-    status: planned
+    status: published
     page: pages/E1.6-wen-chen-elutriation-tdh/
     tier: T1
     priority: P2

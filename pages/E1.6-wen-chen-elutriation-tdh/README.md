@@ -5,7 +5,7 @@ Wen and Chen (1982) let the flux of solids above a bubbling fluidized bed decay 
 - **Structures:** `S1` (the batch elutriation, an ODE initial-value problem in time, by backward-Euler steps and `newton`)
 - **Reference:** C. Y. Wen and L. H. Chen, AIChE J. 28(1) 117-128 (1982), doi 10.1002/aic.690280117 (journal page = PDF page + 116); terminal velocity from J. R. Grace, Can. J. Chem. Eng. 64(3) 353-363 (1986), Table 2, doi 10.1002/cjce.5450640301 (the three functions copied from E2.3). George and Grace (1980), Geldart et al. (1979), Tanaka and Shinohara (1978) and Leva (1951) are cited as Wen and Chen cite them; the originals were not consulted.
 - **Data:** Wen and Chen's Tables 1 and 2, range of applicability and constants, and Grace's Table 2, as printed strings, and independent check values; each with a provenance sidecar. Nothing is digitised.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
