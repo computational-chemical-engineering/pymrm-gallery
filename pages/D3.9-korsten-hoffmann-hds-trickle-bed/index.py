@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Hydrotreater trickle bed (Korsten & Hoffmann, 1996)"
-# description: "The printed mass-transfer table of a three-phase hydrotreater model is a consistent fingerprint of its correlations, and with those coefficients H2S transfer from the oil to the gas is the dominant film resistance."
+# description: "The printed mass-transfer table of a three-phase hydrotreater model has transfer-coefficient checks consistent with its printed correlations, and in the standard-run model H2S transfer from the oil to the gas is the largest film resistance."
 # categories: [sec:D, sec:G, struct:S7, struct:S2, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-17
 # ---
@@ -27,11 +27,12 @@
 # **Catalog IDs:** `D3.9`, `G1.9` · **Structures:** `S7`, `S2`, `S10` · **Tier:** T1
 #
 # Korsten and Hoffmann (1996) model the hydrodesulfurization of a vacuum gas oil in a pilot trickle
-# bed with three phases (gas, liquid, catalyst surface), film mass transfer on both sides of the
+# bed with three phases (gas, liquid, solid catalyst), film mass transfer on both sides of the
 # liquid and a Langmuir-Hinshelwood rate inhibited by H2S. They print the correlations, the
-# mass-transfer coefficients they computed for their standard run (Table 2) and the fitted kinetics;
-# every measurement is printed only as figure symbols. This page asks what the printed numbers decide:
-# whether Table 2 follows from the printed correlations, and which film resistance is by far the largest in the model at the
+# mass-transfer coefficients they computed for their standard run (Table 2) and the fitted kinetics.
+# The reactor conversion and H2S concentration measurements used for comparison appear as figure
+# symbols. This page asks what the printed numbers decide:
+# whether Table 2 is consistent with the printed correlations, and which film resistance is by far the largest in the model at the
 # standard run (370 C, 10 MPa, WHSV 0.85 1/h). It never compares with the measurements.
 
 # %%
@@ -102,10 +103,10 @@ def say(text, **v):
 #
 # In a trickle-bed hydrotreater the oil flows down over the catalyst as a film while hydrogen flows
 # with it as gas. The sulfur compounds react at the catalyst surface with dissolved hydrogen; the H2S
-# produced must cross the liquid film back to the oil and from the oil to the gas, and on the way it
-# adsorbs on the catalyst and slows the reaction. A pilot reactor runs at a liquid mass velocity far
-# below an industrial one (the paper: "about 70" times, p. 1356; recomputed in R6), so its film
-# coefficients are lower.
+# produced transfers from the catalyst surface into the oil and can then transfer to the gas.
+# Adsorption at the catalyst surface slows the reaction. The pilot bed in Table 2 runs at a liquid mass
+# velocity well below the industrial comparison ("about 70" times lower, p. 1356, recomputed in R6),
+# and its film coefficients are lower.
 #
 # Korsten and Hoffmann (AIChE J. 42 (1996) 1350-1360) write a steady three-phase plug-flow model of
 # their pilot reactor and fit the stoichiometric coefficient of H2S, the reaction orders, the H2S
@@ -120,7 +121,7 @@ def say(text, **v):
 # Satterfield's criterion (Eq. 38) are of the same order of magnitude. Consequently, the assumption
 # that mass transfer in pilot plant reactors could be neglected is very doubtful."
 #
-# The paper prints its measured conversions only as figure symbols (Figs 2, 3, 6-12), so the page
+# The paper shows its measured conversions as figure symbols (Figs 2, 3, 6-12), so the page
 # judges no measurement. It tests the printed numbers and the model's consequences.
 
 # %% [markdown]
@@ -135,18 +136,19 @@ def say(text, **v):
 # u_L\frac{dc_1^L}{dz} = \nu_1 r,$$
 #
 # $$k_i^Sa_S\,(c_i^L-c_i^S) = -\nu_i r\quad (i = 1, 2, 4),\qquad
-# r = \rho_b\zeta\,k_{app}\frac{(c_1^S)^{m_1}(c_2^S)^{m_2}}{(1+K_4c_4^S)^2}\quad\text{(eq 39 per unit mass, p. 1356)},$$
+# r = \rho_b\zeta\,k_{app}\frac{(c_1^S)^{m_1}(c_2^S)^{m_2}}{(1+K_4c_4^S)^2}\quad\text{(eq 39, p. 1356, converted to a bed-volume rate)},$$
 #
 # with the wetting-corrected rate constant $1/k_{app} - 1/k_{in} = A/G_L^B$ (eq 41, p. 1358), Henry
 # coefficients $H_i = v_N/(\lambda_i\rho_L)$ (eq 27) from the solubilities of eqs 28 (H2, T in C)
 # and 29 (H2S, $\lambda_4 = \exp(3.3670 - 0.008470\,T)$, unit of T not printed), the density of
 # eqs 24-26 (Standing and Katz as the paper prints it), the feed sulfur $c_1^L = \rho_L w_1/M_1$
-# (eq 23) and inlet conditions p2 = p20, p4 = 0, c4L = 0 (eqs 18-22). The coefficients of Table 2 come
-# from eq 30 (gas-liquid, Goto and Smith as the paper cites them), eq 36 (liquid-solid, van
-# Krevelen and Krekels), eq 37 ($a_S = 6(1-\epsilon)/d_P$), eq 33 (diffusivity, Tyn and Calus) with
-# eqs 34-35, and the viscosity of eqs 31-32 (Glaso). The originals were not consulted; the page uses
-# the forms the paper prints. Satterfield's criterion (eq 38, p. 1356): mass transfer cannot be
-# neglected if $10\,d_P(-\nu_i r)/(3c_i^L) > k_i^S$.
+# (eq 23) and inlet conditions p2 = p20, p4 = 0, c4L = 0 (eqs 18-22). The paper gives eq 30
+# (gas-liquid, Goto and Smith), eq 36 (liquid-solid, van Krevelen and Krekels), eq 37
+# ($a_S = 6(1-\epsilon)/d_P$), eq 33 (diffusivity, Tyn and Calus) with eqs 34-35, and eqs 31-32 for
+# viscosity (Glaso), with a separately cited pressure correction. The originals were not consulted;
+# the page uses the forms the paper prints. Under Satterfield's criterion (eq 38, p. 1356), mass
+# transfer cannot be neglected if $10\,d_P(-\nu_i r)/(3c_i^L) > k_i^S$, where $r$ in this criterion is
+# on a catalyst-volume basis.
 #
 # | symbol | code (`model.py`) | meaning |
 # |---|---|---|
@@ -175,10 +177,10 @@ def say(text, **v):
 #   carries the message: with T in K the outlet sulfur and the H2S figures change (disclosed in R3);
 # - the 15.6 C density as the specific gravity of eqs 31 and 35;
 # - feed saturated with pure hydrogen at 10 MPa (oil vapour neglected);
-# - $\rho_b\zeta = G_L/(\text{WHSV}\,L)$ (no catalyst density is printed; the bed contact time is then
-#   $\rho_L/$WHSV whatever the cross-section);
+# - $\rho_b\zeta = G_L/(\text{WHSV}\,L)$ (no catalyst bulk density is printed; with $G_L=\rho_L u_L$, the
+#   catalyst mass divided by the volumetric liquid feed rate is $\rho_L/\text{WHSV}$);
 # - $u_G$ of pure H2 as an ideal gas for the gas/oil sweep of R5; $M_S$ = 32.06 g/mol;
-# - the rounding-corner rule (every printed input at plus or minus half a unit of its last digit);
+# - the rounding-corner rule (each input selected for a given check at plus or minus half a unit of its last digit);
 # - every threshold of the claims (printed with its margin where the claim is made), the
 #   removal-by-limit definition of a resistance's effect, the elasticity
 #   $\ln(S(2\nu)/S(\nu/2))/\ln 4$, the axial grid (stretching $\beta_{map}$ = 4, N = 200 to 1600) and
@@ -218,8 +220,8 @@ print(TAB[TAB.table != "T1"][["table", "quantity", "column", "printed", "units",
 # u_L)$ an algebraic row ($\beta = u_G/RT$); an infinite $k_i^Sa_S$ sets $c_i^S = c_i^L$. The same code
 # solves these DAE variants. The second route integrates the same equations with scipy's `solve_ivp`
 # (Radau, and LSODA for the check table; rtol 1e-11, atol 1e-22 in mol/cm3) with the surface balance
-# solved as one bracketed scalar root in r at every right-hand-side call; the two routes share the
-# parameter set and the rate expression, nothing else.
+# solved as one bracketed scalar root in r at every right-hand-side call. The routes use the same
+# parameter set and rate expression with different numerical solvers.
 #
 # Before any result the page's functions reproduce all rows of the independent check table.
 
@@ -258,8 +260,8 @@ print(f"pymrm ladder N = {', '.join(str(n) for n in S.LADDER)}: {R2['_t_ladder']
 #
 # ### R1: Table 2 against the printed correlations
 #
-# Each printed coefficient is inverted for the property it carries, with every input at its rounding
-# corners. Exponents: the ratio of the industrial to the pilot coefficient fixes the industrial $G_L$
+# Each printed transfer coefficient is inverted for the property it carries, using rounding corners
+# for the inputs selected for that inversion. Exponents: the ratio of the industrial to the pilot coefficient fixes the industrial $G_L$
 # (eq 30: exponent 0.4; eq 36: 0.5). Species: ratios within a column depend only on the diffusivities
 # ($D^{1/2}$ for eq 30, $D^{2/3}$ for eq 36), and $a_S = k_2^Sa_S/k_2^S$ in both columns. Viscosity:
 # each of the ten transfer coefficients gives an interval of $\mu_L$.
@@ -306,22 +308,22 @@ plt.tight_layout()
 plt.show()
 
 # %%
-say("**Table 2 is a consistent fingerprint of the printed correlations.** The five pilot/industrial "
-    "pairs share the industrial $G_L$ interval [<<lo:.4f>>, <<hi:.4f>>] g/(cm2 s) (printed 0.4; gap "
-    "<<gap:+.6f>>, the verdict needs a gap of at most 0); <<n:d>> of <<nt:d>> species and area ratios "
-    "overlap the printed diffusivity powers (smallest margin <<sm:.5f>>); the ten transfer coefficients "
-    "share one viscosity, <<mlo:.4f>> to <<mhi:.4f>> mPa s (gap <<mgap:+.4f>>), <<plo:.0f>> to <<phi:.0f>> % "
-    "above Glaso's value without the pressure correction the paper names but does not print; the packing "
-    "area is <<aS:.2f>> 1/cm (epsilon = <<eps:.3f>> by eq 37; neither is printed). The density of eqs 24-26 "
-    "and $G_L/u_L$ of the Fig. 4 legend overlap at their corners (margin <<rov:.2e>> g/cm3), and the "
-    "eq 38 entry implies a dissolved hydrogen whose corner interval contains the printed solubility at "
-    "10 MPa (margin <<c2m:.2e>> mol/cm3). The diffusivity $D_1$ with eqs 33-35 gives <<mud1:.5f>> mPa s, "
-    "<<d1:.5f>> below the shared interval at its upper corner; deciding whether that is a misprint needs "
-    "the critical volumes of Reid et al. (1987), which the paper cites and the page did not consult (M8; "
-    "nothing in R2-R5 uses $D_1$ except through the printed coefficients). Satterfield's ratio, left side "
-    "over $k_2^S$, is <<s1:.3f>> (pilot) and <<s2:.4f>> (industrial): the inequality of eq 38 is false in "
-    "<<nf:d>> of 2 columns, so the criterion as printed calls hydrogen transfer negligible in both, where "
-    "the paper reads the pilot as the same order of magnitude.",
+say("The five pilot/industrial pairs share the industrial $G_L$ interval [<<lo:.4f>>, <<hi:.4f>>] "
+    "g/(cm2 s) (printed 0.4, gap <<gap:+.6f>>, which must be at most 0). The species-ratio checks against "
+    "powers of the printed diffusivities and the packing-area comparison give <<n:d>> of <<nt:d>> overlaps "
+    "(smallest margin <<sm:.5f>>). The ten transfer coefficients share a viscosity interval of <<mlo:.4f>> "
+    "to <<mhi:.4f>> mPa s (gap <<mgap:+.4f>>), <<plo:.0f>> to <<phi:.0f>> % above Glaso's value without the "
+    "pressure correction the paper names. The pilot packing area is <<aS:.2f>> 1/cm (epsilon = <<eps:.3f>> "
+    "by eq 37, both inferred). The density of eqs 24-26 and $G_L/u_L$ of the Fig. 4 legend overlap at "
+    "their corners (margin <<rov:.2e>> g/cm3), and the eq 38 entry implies a dissolved hydrogen "
+    "concentration whose corner interval contains the concentration calculated from eqs 27-28 at 10 MPa "
+    "(margin <<c2m:.2e>> mol/cm3). The diffusivity $D_1$ with eqs 33-35 gives <<mud1:.5f>> mPa s, "
+    "<<d1:.5f>> below the shared interval at its upper corner. The discrepancy leaves the cause "
+    "unresolved (M8). The Reid et al. (1987) critical volumes cited for H2 and H2S were not consulted. "
+    "R2-R5 take the transfer coefficients directly from Table 2. Satterfield's ratio, left side over "
+    "$k_2^S$, is <<s1:.3f>> (pilot) and <<s2:.4f>> (industrial), so the inequality of eq 38 is false in "
+    "<<nf:d>> of 2 columns. The paper describes the pilot terms as being of the same order of magnitude "
+    "and doubts that pilot liquid-solid transfer can be neglected.",
     lo=A["A_GLi_common_lo"], hi=A["A_GLi_common_hi"], gap=R1["k1_GLi_gap"], n=R1["k2_sp_count"],
     nt=A["A_sp_count_total"], sm=R1["k2_sp_margin_min"], mlo=R1["k3_mu_lo"], mhi=R1["k3_mu_hi"],
     mgap=R1["k3_mu_gap"], plo=100 * (R1["k3_lo_over_glaso"] - 1), phi=100 * (R1["k3_hi_over_glaso"] - 1),
@@ -374,19 +376,18 @@ plt.show()
 
 # %%
 say("The outlet sulfur is <<S:.2f>> ppm (Richardson on the pymrm ladder; Radau <<Sr:.4f>> ppm) and the "
-    "outlet H2S partial pressure <<p4:.5f>> MPa. The liquid holds more H2S than is in equilibrium with "
-    "the gas all along the bed: <<m:.3f>> times at mid-bed and <<o:.3f>> times at the outlet. Its H2S "
+    "outlet H2S partial pressure <<p4:.5f>> MPa. The liquid holds <<m:.3f>> times the H2S in equilibrium "
+    "with the gas at mid-bed and <<o:.3f>> times at the outlet. Its H2S "
     "maximum, c4L = <<c4:.4e>> mol/cm3, sits at z = <<zm:.3f>> cm, where the liquid holds <<sm:.1f>> times "
-    "its gas equilibrium; toward the inlet, where the gas still holds almost no H2S, the ratio grows "
-    "without bound. Hydrogen stays close to saturation (c2L/c2* = <<h2:.4f>> at mid-bed). At the inlet the "
+    "its gas equilibrium. The computed ratio rises toward the inlet, where the gas holds almost no H2S. "
+    "Hydrogen is close to saturation at mid-bed (c2L/c2* = <<h2:.4f>>). At the inlet the "
     "surface sulfur is <<c1s:.4f>> of the liquid value and H2S adsorption already divides the rate by "
-    "<<inh:.3f>>. Read by eye, Fig. 4 (p. 1353) separates the two readings of eq 29 only at the outlet: its "
-    "liquid H2S there is close to the C reading (<<c4o:.2f>> mol/m3 here) and several times the K reading "
-    "(<<c4k:.2f>> mol/m3, R3); the gas H2S and the liquid H2S maximum fit both. The position of the "
-    "maximum does not point to a model difference, because the top is flat: c4L at 5 cm is <<f5:.3f>> of "
-    "its maximum. The figure's curves end beyond the printed <<L0:.1f>> cm catalyst section (by eye at "
+    "<<inh:.3f>>. Read by eye, the outlet liquid H2S in Fig. 4a (p. 1353) is close to the C reading "
+    "(<<c4o:.2f>> mol/m3 here) and several times the K reading (<<c4k:.2f>> mol/m3, R3). The plotted gas "
+    "H2S and liquid H2S maximum look compatible with both readings. The computed maximum is broad, with "
+    "c4L at 5 cm equal to <<f5:.3f>> of its maximum. The figure's curves end beyond the printed <<L0:.1f>> cm catalyst section (by eye at "
     "<<L1:.1f>> cm on its axis; R3 gives the model at that length). The page does not digitise Fig. 4 and "
-    "makes no claim about it.",
+    "makes no claim on its curves; it claims the model values that it compares with them by eye.",
     S=R2["r2_S_out"], Sr=R2["r2_S_radau"], p4=R2["r2_p4_out"], m=R2["r2_sat4_mid"], o=R2["r2_sat4_out"],
     c4=R2["r2_c4max"], zm=R2["r2_c4max_z"], sm=R2["r2_c4max_over_eq"], h2=R2["r2_sat2_mid"],
     c1s=R2["r2_inlet_c1S_over_c1L"], inh=R2["r2_inlet_inhibition"], c4o=R2["r2_c4L_out_mol_m3"],
@@ -430,19 +431,20 @@ pd.DataFrame({"S, ppm": [R3[f"r3_S_{k}"] for k in lab] + [R3["r3_S_all"], R3["r3
              index=[lab[k] + " removed" for k in lab] + ["all five removed", "K4 = 0"]).round(5)
 
 # %%
-say("**Of the five film resistances only the escape of H2S from the oil matters much.** Removing the H2S gas-liquid resistance lowers "
+say("**Of the five film resistances, removing the H2S oil-to-gas resistance changes the outlet most, by far.** Removing the H2S gas-liquid resistance lowers "
     "the outlet sulfur <<f:.2f>>-fold, from <<S0:.1f>> to <<S4:.2f>> ppm (S/S_base = <<r4:.4f>>; the "
     "verdict needs at most 0.25), <<sh:.0f>> % of the log effect of removing all five resistances "
     "(<<Sall:.2f>> ppm); its log effect is <<nx:.2f>> times the next largest (liquid-solid H2S; the verdict "
-    "needs at least 5). The hydrogen films that Satterfield's criterion tests change the outlet by "
-    "<<g2:.2f>> % (gas-liquid; |ln| = <<lg2:.4f>> against at most 0.05) and <<l2:.2f>> % (liquid-solid; "
-    "<<ll2:.4f>> against at most 0.01). Without H2S inhibition ($K_4$ = 0) the outlet would be <<k0:.3f>> ppm "
+    "needs at least 5). Removing the hydrogen films changes the outlet by "
+    "<<g2:.2f>> % (gas-liquid, |ln| = <<lg2:.4f>> against at most 0.05) and <<l2:.2f>> % (liquid-solid, "
+    "|ln| = <<ll2:.4f>> against at most 0.01). Eq 38 tests the latter film. Without H2S inhibition ($K_4$ = 0) the outlet would be <<k0:.3f>> ppm "
     "and removing the H2S gas-liquid resistance is <<si:.3f>> of that inhibition's log effect. With the "
     "catalyst loading of 160 g over the 3 cm tube (<<rb:.4f>> g/cm3 instead of the CHOSEN <<rg:.4f>>) the "
-    "outlet is <<Sb:.1f>> ppm and the same removal lowers it <<fb:.2f>>-fold. With the bed length read from "
-    "Fig. 4a's axis by eye (<<L1:.1f>> cm instead of <<L0:.1f>>) the outlet is <<SL:.0f>> ppm and the "
-    "removal <<fL:.2f>>-fold at the CHOSEN $\\rho_b\\zeta$, <<SL2:.0f>> ppm and <<fL2:.2f>>-fold at "
-    "$\\rho_b\\zeta = G_L/(\\text{WHSV}\\,L)$ for that length (second route).",
+    "outlet is <<Sb:.1f>> ppm and the same removal lowers it <<fb:.2f>>-fold. Using the Fig. 4a "
+    "curve endpoint as a sensitivity case (<<L1:.1f>> cm by eye, versus the printed <<L0:.1f>> cm catalyst "
+    "section), the outlet is <<SL:.0f>> ppm and the removal <<fL:.2f>>-fold at the CHOSEN $\\rho_b\\zeta$, or "
+    "<<SL2:.0f>> ppm and <<fL2:.2f>>-fold at $\\rho_b\\zeta = G_L/(\\text{WHSV}\\,L)$ for that length "
+    "(second route).",
     f=1 / R3["r3_ratio_gl4"], S0=R3["_S_short"], S4=R3["r3_S_gl4"], r4=R3["k9_ratio_gl4"],
     sh=100 * R3["k9_share_of_five"], Sall=R3["r3_S_all"], nx=R3["k9_log_gl4_over_next"],
     g2=100 * (1 - R3["r3_ratio_gl2"]), lg2=R3["k10_log_gl2"], l2=100 * (1 - R3["r3_ratio_ls2"]),
@@ -455,9 +457,9 @@ say("**The unit of T in eq 29 (CHOSEN: C).** With T in K the H2S solubility fall
     "<<l4k:.5f>> Nl/(kg MPa), and the second route gives an outlet of <<Sk:.2f>> ppm instead of <<S:.2f>>; "
     "the liquid then holds <<smk:.0f>> times its gas equilibrium at its H2S maximum (z = <<zk:.2f>> cm; "
     "<<sok:.3f>> at the outlet), and removing the H2S gas-liquid resistance lowers the outlet <<fk:.1f>>-fold. Under the K "
-    "reading that resistance <<still>> the largest of the five (log effect <<nk:.2f>> times the next). Fig. 4 "
-    "separates the readings only at the outlet liquid H2S (R2), which agrees with the C reading, the reading "
-    "the page uses; the gas/oil damping verdict of R5 holds under the C reading only.",
+    "reading that resistance <<still>> the largest of the five (log effect <<nk:.2f>> times the next). At the "
+    "liquid outlet, Fig. 4a's H2S curve is visually closer to the C reading used by the page (R2). The "
+    "gas/oil damping verdict of R5 holds under the C reading only.",
     l4c=M.lambda_h2s(), l4k=M.lambda_h2s(unit="K"), Sk=R3["kread_S_out"], S=R2["r2_S_radau"],
     smk=R3["kread_sat_max"], zk=R3["kread_sat_max_z"], sok=R3["kread_sat_out"], fk=R3["kread_gl4_factor"],
     still="is still" if _klargest else "is no longer", nk=R3["kread_log_gl4_over_next"])
@@ -465,11 +467,13 @@ say("**The unit of T in eq 29 (CHOSEN: C).** With T in K the H2S solubility fall
 # %% [markdown]
 # ### R4: stoichiometry
 #
-# Eq 23 counts one "mole" of sulfur compound per 420 g of oil, which carries 420/32.06 sulfur atoms.
+# Eq 23 counts one "mole" of the lumped sulfur compound per 420 g of sulfur, equivalent to 420/32.06 mol
+# of sulfur atoms.
 # The H2S balances are linear in $(p_4, c_4^L, c_4^S)$ with source $\nu_4 r$ and zero inlet, and H2S
-# enters the rate only as $K_4c_4^S$: every sulfur profile depends on $K_4\nu_4$ only, and
-# $(\nu_4, K_4) \to (\lambda\nu_4, K_4/\lambda)$ multiplies every H2S quantity by $\lambda$. That is an
-# identity of the model class, checked here on the discrete solution at N = 400.
+# enters the rate only as $K_4c_4^S$: with zero inlet H2S and all other parameters fixed, the sulfur profiles depend on $\nu_4$ and
+# $K_4$ through their product. The transformation $(\nu_4, K_4) \to (\lambda\nu_4, K_4/\lambda)$ multiplies
+# the H2S state variables $(p_4, c_4^L, c_4^S)$ by $\lambda$. That is an identity of the model
+# equations, checked here at the outlet for sulfur and gas-phase H2S partial pressure at N = 400.
 
 # %%
 say("The fitted $\\nu_4$ = 9 against the sulfur balance <<nb:.3f>>: it releases <<pc:.1f>> % of the "
@@ -491,7 +495,7 @@ say("The fitted $\\nu_4$ = 9 against the sulfur balance <<nb:.3f>>: it releases 
 # last as 2305), with $u_G$ of pure H2 as an ideal gas (CHOSEN). Three versions of the model: the printed coefficients, H2S at gas-liquid
 # equilibrium (that resistance removed) and $K_4$ = 0. The curves are the second route on a sweep; the
 # markers at the three legend values are the pymrm Richardson values. No measured points are shown: the
-# paper prints them only as figure symbols.
+# paper shows them as figure symbols.
 
 # %%
 phis = np.linspace(300.0, 2500.0, 12)
@@ -510,24 +514,23 @@ plt.show()
 
 # %%
 say("From 665 to 2309 Nl/kg the outlet sulfur falls <<rp:.3f>>-fold with the printed coefficients, "
-    "<<re:.2f>>-fold with H2S at gas-liquid equilibrium (second route; the pymrm Richardson value "
-    "<<rer:.3f>> has not reached its asymptotic order on the 400-1600 ladder, and its gap to the second "
-    "route is <<gp:.2f>> of its tolerance, the verdict needs at most 1) and <<rk:.4f>>-fold with $K_4$ = 0. "
+    "<<re:.2f>>-fold with H2S at gas-liquid equilibrium (second route) and <<rk:.4f>>-fold with $K_4$ = 0. "
+    "Across the three equilibrium runs, the largest Richardson-Radau outlet gap is <<gp:.2f>> of its "
+    "tolerance (the verdict needs at most 1). "
     "The H2S gas-liquid resistance damps the gas/oil effect by a factor <<d:.3f>> (the verdict needs at "
     "least 2). Under the K reading of eq 29 the same sweep gives <<krp:.3f>>-fold and <<kre:.3f>>-fold, a "
-    "damping of <<kd:.3f>>: the damping verdict holds under the C reading only. With $K_4$ = 0 H2S no longer "
-    "enters the rate and only hydrogen consumption responds to the gas rate (the <<rk:.4f>>-fold above; "
-    "the verdict needs at most 1.10), so in this model the gas/oil effect is H2S inhibition, as the "
-    "abstract says, and the oil-to-gas transfer of H2S limits it.",
-    rp=R5["r5_ratio_printed"], re=R5["r5_ratio_eq_radau"], rer=R5["r5_ratio_eq"], gp=R5["v2_r5_eq_gap_over_tol"],
+    "damping of <<kd:.3f>>: the damping verdict holds under the C reading only. With $K_4$ = 0, gas rate "
+    "affects outlet sulfur through hydrogen availability, leaving a <<rk:.4f>>-fold change (the verdict "
+    "needs at most 1.10). H2S inhibition accounts for most of the gas/oil effect in this model, "
+    "consistent with the abstract, and the oil-to-gas transfer of H2S damps it.",
+    rp=R5["r5_ratio_printed"], re=R5["r5_ratio_eq_radau"], gp=R5["v2_r5_eq_gap_over_tol"],
     rk=R5["r5_ratio_K4zero"], d=R5["k12_damping"], krp=R5["kread_r5_ratio_printed"],
     kre=R5["kread_r5_ratio_eq"], kd=R5["kread_damping"])
 
 # %% [markdown]
 # ### R6: printed text numbers
 #
-# Reported without verdicts: each is a number the text states next to the quantity the page computes
-# from the printed inputs.
+# R6 reports computed values without verdicts, alongside the paper's numbers or ranges where available.
 
 # %%
 r6 = [("L_b/d_P (p. 1353)", "400", R1["r6_Lb_over_dp"]), ("G_L industrial/pilot (p. 1356)", "about 70", R1["r6_GL_ratio"]),
@@ -559,13 +562,14 @@ say("The \"1.6 %\" drop of $K_4$ is <<a:.3f>> % of the 370 C value and <<b:.3f>>
 #   applied per quantity;
 # - V2: the Richardson values of the outlet sulfur, the c4L maximum and its z against the Radau route
 #   within max(3 times the change of the extrapolant between the last two pairs, 1e-7 relative);
-# - V3: the two linear invariants (H2S, H2) in every cell and run, relative residual at most 1e-12
-#   (exact for the conservative upwind form);
-# - V4: the limits L1 ($K_4$ = 0, $\nu_2$ = 0, no liquid-solid resistance; $S = 20000\,e^{-Da}$) and
-#   L2 (also H2S at gas-liquid equilibrium; a closed form solved by `find_roots`) on the pymrm ladder
-#   against their closed forms by the V2 rule, with their orders in the V1 window;
-# - V5: the equilibrium-limit variant against the ODE with $k_4^La_L$ times 10 and 100: the gap must fall
-#   as 1/$k_4^La_L$ (ratio of the two gaps in [5, 20]; first order gives 10).
+# - V3: the two linear invariants (H2S, H2) in every cell on every level of the standard-run ladder,
+#   with relative residual at most 1e-12 (exact for the conservative upwind form);
+# - V4: the limits L1 ($K_4$ = 0, $\nu_2$ = 0, no liquid-solid resistance, $S = 20000\,e^{-Da}$) and
+#   L2 ($\nu_2$ = 0, no liquid-solid resistance, H2S inhibition retained, H2S at gas-liquid equilibrium,
+#   closed form solved by `find_roots`) on the pymrm ladder against their closed forms by the V2 rule,
+#   with their orders in the V1 window;
+# - V5: the equilibrium-limit variant compared with the ODE at $k_4^La_L$ times 10 and 100. The two gaps
+#   must have a ratio in [5, 20], with a ratio of 10 expected for first-order scaling in $1/k_4^La_L$.
 
 # %%
 for k in ("S_out", "c4max_z", "c4max", "p4_out"):
@@ -588,7 +592,7 @@ print(f"Second-route gap at the standard run: |LSODA - Radau| = {abs(CV['M_S_out
 # %% [markdown]
 # ### Claims
 #
-# Every number the page states is registered with how it is checked. Values carry their tolerance;
+# The registry lists how each quantitative claim is checked. Values carry their tolerance;
 # verdicts are bounds whose threshold was fixed before the run (CHOSEN, margins printed above);
 # identities are bounds labelled as identities.
 
@@ -619,7 +623,7 @@ BOUNDS = [  # name, min, max, basis, note
     ("k4_rho_overlap", 0.0, None, "chosen", "eqs 24-26 and G_L/u_L corner intervals overlap; " + CH),
     ("k5_inside_margin", 0.0, None, "chosen", "c2* corner interval inside the eq 38 interval; " + CH),
     ("k6_nu4_over_balance", None, 0.80, "chosen", "identity of arithmetic (nu4 M_S / M1); " + CH),
-    ("k7_S_ratio_dev", None, 1e-8, "identity", "K4 nu4 symmetry of the model class, discrete solution at N = 400"),
+    ("k7_S_ratio_dev", None, 1e-8, "identity", "K4 nu4 symmetry of the model equations, outlet values, discrete solution at N = 400"),
     ("k7_p4_ratio_dev", None, 1e-8, "identity", "H2S scales with nu4 at fixed K4 nu4, discrete solution at N = 400"),
     ("k8_e4_over_e2", 10.0, None, "chosen", "paper's model class at the printed numbers; " + CH),
     ("k9_ratio_gl4", None, 0.25, "chosen", "exact limit, all other resistances kept; " + CH),
@@ -767,21 +771,23 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # ## What the numbers say
 
 # %%
-say("**Table 2 is a consistent fingerprint of the printed correlations: the pilot and industrial columns "
-    "follow the exponents of eqs 30 and 36 with one industrial $G_L$ (common interval <<glo:.4f>>-<<ghi:.4f>> "
-    "g/(cm2 s), printed 0.4), every species ratio follows the printed diffusivities to rounding (<<n:d>> "
-    "of 7), the ten coefficients share one liquid viscosity (<<mlo:.4f>>-<<mhi:.4f>> mPa s, <<plo:.0f>>-<<phi:.0f>> % "
-    "above Glaso's low-pressure value, which the unprinted pressure correction would have to supply) and one packing area "
-    "(<<aS:.2f>> 1/cm, epsilon = <<eps:.3f>>, unprinted), $u_L$ of Fig. 4 is $G_L$ over the Standing-Katz "
-    "density, and the dissolved hydrogen behind the eq 38 entry is the printed solubility at 10 MPa. With "
+say("**The Table 2 transfer-coefficient checks are consistent with the exponents of eqs 30 and 36 at a "
+    "common industrial $G_L$ (common interval <<glo:.4f>>-<<ghi:.4f>> g/(cm2 s), printed 0.4). The "
+    "species-ratio checks against the printed diffusivities and the packing-area check all overlap at "
+    "their rounding corners (<<n:d>> of 7). The ten coefficients give a shared viscosity interval "
+    "(<<mlo:.4f>>-<<mhi:.4f>> mPa s, <<plo:.0f>>-<<phi:.0f>> % above Glaso's low-pressure value) and "
+    "compatible packing areas (pilot <<aS:.2f>> 1/cm, epsilon = <<eps:.3f>>, unprinted). Fig. 4's $u_L$ is "
+    "consistent with $G_L$ over the Standing-Katz density, and the dissolved hydrogen implied by the eq 38 "
+    "entry is consistent with the solubility calculated from eq 28 at 10 MPa. With "
     "those numbers and $\\lambda_4$ read with T in C (CHOSEN), the model solved in pymrm at the standard "
-    "run has H2S leaving the oil as by far the largest of its five film resistances: the liquid holds "
-    "<<m:.2f>> times the H2S in equilibrium with the gas at mid-bed and <<o:.2f>> times at the outlet "
-    "(<<smx:.1f>> times at its H2S maximum, z = <<zm:.2f>> cm, and more toward the inlet, where the gas "
-    "holds almost no H2S), and removing that one gas-liquid resistance lowers "
-    "the outlet sulfur <<f:.1f>>-fold (<<S0:.0f>> to <<S4:.0f>> ppm, <<sh:.0f>> % of the combined effect of all "
-    "five film resistances), while the hydrogen films that Satterfield's criterion tests change it by "
-    "<<g2:.1f>> % and <<l2:.1f>> %. The same resistance damps the gas/oil effect from <<re:.1f>>-fold to "
+    "run has H2S leaving the oil as by far the largest of its five film resistances for outlet sulfur. "
+    "The liquid holds <<m:.2f>> times the H2S in equilibrium with the gas at mid-bed and <<o:.2f>> times "
+    "at the outlet (<<smx:.1f>> times at its H2S maximum, z = <<zm:.2f>> cm, and more toward the inlet, "
+    "where the gas holds almost no H2S). Removing that one gas-liquid resistance lowers "
+    "the outlet sulfur <<f:.1f>>-fold (<<S0:.0f>> to <<S4:.0f>> ppm, <<sh:.0f>> % of the log effect of "
+    "removing all five film resistances). Removing the gas-liquid and liquid-solid hydrogen films changes "
+    "it by <<g2:.1f>> % and <<l2:.1f>> %, respectively; Satterfield's criterion tests the liquid-solid "
+    "film. The same resistance damps the gas/oil effect from <<re:.1f>>-fold to "
     "<<rp:.1f>>-fold between 665 and 2309 Nl/kg (under the C reading only). The sulfur predictions see the H2S stoichiometry only "
     "through $K_4\\nu_4$ (exact), and the fitted $\\nu_4$ = 9 releases <<pc:.0f>> % of the removed sulfur as "
     "H2S.** With T in K in eq 29 the outlet would be <<Sk:.0f>> ppm and the H2S gas-liquid resistance "
@@ -791,13 +797,13 @@ say("**Table 2 is a consistent fingerprint of the printed correlations: the pilo
     plo=100 * (R1["k3_lo_over_glaso"] - 1), phi=100 * (R1["k3_hi_over_glaso"] - 1), aS=R1["k3_aS_pilot"],
     eps=R1["k3_eps"], m=R2["r2_sat4_mid"], o=R2["r2_sat4_out"], smx=R2["r2_c4max_over_eq"], zm=R2["r2_c4max_z"],
     f=1 / R3["r3_ratio_gl4"], S0=R3["_S_short"], S4=R3["r3_S_gl4"], sh=100 * R3["k9_share_of_five"],
-    g2=100 * (1 - R3["r3_ratio_gl2"]), l2=100 * (1 - R3["r3_ratio_ls2"]), re=R5["r5_ratio_eq"],
+    g2=100 * (1 - R3["r3_ratio_gl2"]), l2=100 * (1 - R3["r3_ratio_ls2"]), re=R5["r5_ratio_eq_radau"],
     rp=R5["r5_ratio_printed"], pc=100 * R1["k6_nu4_over_balance"], Sk=R3["kread_S_out"],
     still="is still" if _klargest else "is no longer", fk=R3["kread_gl4_factor"])
 
 # %% [markdown]
-# **What the page does not claim.** It does not reproduce or judge the measurements (figure-only), it
-# does not claim that Fig. 4 was reproduced (by eye only), that the authors' program used
+# **What the page does not claim.** It does not reproduce or judge the measurements (shown in
+# figures), it does not claim that Fig. 4 was reproduced (by eye only), that the authors' program used
 # $\rho_b\zeta = G_L/(\text{WHSV}\,L)$, $\lambda_4$ in C or $v_N$ = 22.414 L/mol (only that these are the
 # page's choices and reproduce Table 2 where Table 2 depends on them), that $D_1$ is misprinted, that
 # $\nu_4$ = 9 is wrong (it is a fit), or that the H2S gas-liquid limitation holds at other pressures,
@@ -816,8 +822,8 @@ say("**Table 2 is a consistent fingerprint of the printed correlations: the pilo
 # outlet and `pymrm.checks.find_roots` the c4L maximum and the L2 closed form. Said plainly: co-current
 # plug flow with every condition at the inlet is an initial-value problem that scipy's `solve_ivp`
 # solves (the page's second route does, in a fraction of a second per run), and pymrm adds no
-# capability beyond scipy for this case. Its form carries over unchanged to what the paper sets aside
-# (liquid axial dispersion, counter-current gas), which the page does not build.
+# capability beyond scipy for this case. This implementation solves the co-current plug-flow equations
+# with both inlets at z = 0.
 #
 # What the page adds to the gallery: G1.8 computes one partially wetted pellet (no bed, no H2S); G1.5
 # and G1.7 are wetting and hydrodynamic correlations; G1.1 a two-phase flow map; C2.9 audits DBT

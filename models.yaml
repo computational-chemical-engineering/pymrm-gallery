@@ -4964,14 +4964,16 @@ models:
     description: >
       Korsten and Hoffmann model vacuum gas oil hydrodesulfurization in a pilot trickle bed with gas, liquid and
       catalyst-surface balances, Henry's law, film mass transfer and Langmuir-Hinshelwood kinetics inhibited by H2S,
-      and print the computed mass-transfer coefficients of their standard run. The page audits that table: one
-      viscosity, one packing area and the printed exponents reproduce every coefficient to its rounding, and the
-      dissolved hydrogen behind Satterfield's criterion is the printed solubility. Solved in pymrm with the printed
-      numbers, H2S leaving the oil is by far the largest of the five film resistances: the liquid holds many times the H2S in equilibrium with
-      the gas, and removing that one gas-liquid resistance lowers the outlet sulfur about sevenfold, while the hydrogen
-      films that Satterfield's criterion tests change it by a few percent at most. The same resistance damps the
-      gas/oil effect; the sulfur predictions depend on the H2S stoichiometry only through K4 times nu4. No measured
-      data are judged: the paper prints them only in figures.
+      and print the computed mass-transfer coefficients of their standard run. The page audits that table. With the
+      printed diffusivities, the transfer-coefficient checks give overlapping ranges for the inferred industrial mass
+      velocity, packing area and viscosity. The hydrogen concentration implied by Satterfield's criterion is consistent
+      with the solubility calculated from eq 28. In the standard-run model with T read in C in eq 29, H2S leaving the
+      oil is by far the largest of the five film resistances in its effect on outlet sulfur: the liquid holds many
+      times the equilibrium H2S near its peak, and removing that one gas-liquid resistance lowers the outlet sulfur
+      about sevenfold. Removing either hydrogen film changes it by a few percent at most; Satterfield's criterion
+      tests the liquid-solid hydrogen film. The same resistance damps the gas/oil effect; the sulfur predictions
+      depend on the H2S stoichiometry only through K4 times nu4. The reactor conversion and H2S concentration
+      measurements used for model comparison appear in figures. The page tests the printed inputs and model outputs.
     section: D
     status: planned
     page: pages/D3.9-korsten-hoffmann-hds-trickle-bed/

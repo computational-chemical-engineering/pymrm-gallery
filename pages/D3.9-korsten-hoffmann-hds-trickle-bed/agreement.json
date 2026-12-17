@@ -524,7 +524,7 @@
       "value": 5.10702591327572e-15,
       "max": 1e-08,
       "basis": "identity",
-      "note": "K4 nu4 symmetry of the model class, discrete solution at N = 400"
+      "note": "K4 nu4 symmetry of the model equations, outlet values, discrete solution at N = 400"
     },
     "k7_p4_ratio_dev": {
       "kind": "bound",
