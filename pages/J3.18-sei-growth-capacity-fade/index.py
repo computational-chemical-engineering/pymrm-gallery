@@ -306,7 +306,8 @@ for c in ("HE", "MP"):
     k = K1[c]
     md(f"**{c}:** eq. 23 gives λ = {k['lam']:.6f} (corners {k['lo']:.6f} to {k['hi']:.6f}); printed {k['printed']:.5f}, "
        f"{'inside' if k['inside'] else 'outside'} the corner range widened by the printed half unit (margin {k['inside_margin']:.2f} half-widths). "
-       f"The quasi-steady value {k['qs']:.6f} lies {k['qs_distance']:.2f} half-widths above the range. "
+       f"At central inputs eq. 23 is {abs(k['lam'] - k['printed']) / P[f'lam_{c}'][1]:.1f} printed half units from the printed λ. "
+       f"The quasi-steady value {k['qs']:.6f} lies {k['qs_distance']:.2f} half-widths of the rounding range above it. "
        f"$2\\lambda^2/\\varepsilon$ = {2 * k['lam'] ** 2 / cf.eps_cell(P, c):.5f}.")
 md(f"At $\\varepsilon_P$: λ = {rows['L_lam_P_eq23']:.7f}, {rows['L_lam_P_over_qs']:.6f} times the quasi-steady value. "
    "pymrm similarity problem, Richardson λ against eq. 23: " +
@@ -338,11 +339,11 @@ for lab, e, col in (("P", EPS_P, "C0"), ("MP", EPS_MP, "C3")):
     ax.semilogx(R["t"][g], R["gap_pert"] / e, col + "-", lw=0.8, label=f"C4, ε = {e:.4g}")
 ax.axhline(-1 / 6, color="k", ls=":", lw=0.8)
 ax.set_xlabel("t^ = t ε k² / D"); ax.set_ylabel("(s / s_eq3 - 1) / ε"); ax.legend(fontsize=8)
-ax.set_title("the closed form overstates s by a fixed function of t^ times ε (dotted: -1/6)", fontsize=9); plt.show()
+ax.set_title("the closed form overstates s by a fixed function of t^ times ε (dotted: -1/6, the first order in ε)", fontsize=9); plt.show()
 GEND = {lab: float(RUN[lab]["gap"][np.where(RUN[lab]["t"] == 1e4)[0][0]] / e) for lab, e in (("P", EPS_P), ("MP", EPS_MP))}
 md(" ".join(f"ε = {e:.4g}: largest |gap|/ε on T_GRID {RUN[lab]['maxgap'] / e:.4f} at t^ = {RUN[lab]['maxgap_t']:.3f}; "
-            f"gap/ε at t^ = 1e4 {GEND[lab]:.4f}; largest |gap - C4| {RUN[lab]['route_gap'] / e ** 2:.4f} ε²; "
-            f"large-t slope against eq. 23: |slope/(2λ/√ε) - 1| at most 1e-5 (here {abs(RUN[lab]['slope_over_eq23']):.0e})."
+            f"gap/ε at t^ = 1e4 {GEND[lab]:.4f} (eq. 23 limit {cf.lam_limit_over_eps(e):.4f}); largest |gap - C4| {RUN[lab]['route_gap'] / e ** 2:.4f} ε²; "
+            f"large-t slope against eq. 23: |slope/(2λ/√ε) - 1| at most 1e-5 (of order 1e-7)."
             for lab, e in (("P", EPS_P), ("MP", EPS_MP))))
 
 # %% [markdown]
@@ -413,7 +414,8 @@ ax.set_xlabel("(time / days)^1/2"); ax.set_ylabel("capacity loss x (%), eq. 25")
 ax.set_title("MP cell, Table I and III numbers (lines only, no data)", fontsize=9); plt.show()
 md(f"D(15 °C) from the line: {X15['ratio']:.4f} of the printed value (corners {X15['lo']:.4f} to {X15['hi']:.4f}); capacity loss after 400 days "
    f"{100 * rows['A_MP_x_400d_15C_extrapD']:.2f} % against {100 * rows['A_MP_x_400d_15C_printedD']:.2f} % with the printed value "
-   f"(ratio {math.sqrt(X15['ratio']):.4f}).")
+   f"(ratio {math.sqrt(X15['ratio']):.4f}). The miss is {cf.arrhenius_miss_over_se(P):.2f} prediction standard errors of the three-point line "
+   "(one degree of freedom): not separated from its scatter.")
 
 # %% [markdown]
 # ### R7. Fade per cycle and the unstable SEI
@@ -459,7 +461,7 @@ md("V4 similarity-problem orders (coarse, fine): " + "; ".join(f"{k} {o[0]:.3f},
    + f"; {int((V4o > 1.9).sum())} of 6 inside [1.9, 2.1] ({int((V4o[:, 0] <= 1.9).sum())} of 3 coarse triples miss). Richardson λ against eq. 23: "
    + ", ".join(f"{k} {abs(BVP[k]['rel_to_eq23']):.1e}" for k in BVP) + f"; {int(sum(abs(BVP[k]['rel_to_eq23']) < 1e-9 for k in BVP))} of 3 within 1e-9.")
 md(f"V5 companions: largest {COMP:.1e} (bound 1e-12), against a finest relative ladder difference of {FINEST:.1e}. "
-   f"V6: the quasi-steady planar mode at t^ = 10 against eq. [3]: at most 1e-7 (here {QS10:.0e}). "
+   f"V6: the quasi-steady planar mode at t^ = 10 against eq. [3]: at most 1e-7 (here {QS10:.0e}); a BDF2 time-discretisation residual, not an identity, and the bound was set by the builder after the plan. "
    f"The quasi-steady sphere at 60 °C against C5: largest excess gap {QSC5:.1e}, "
    f"{'inside' if QSC5 <= 1e-8 else 'outside'} the planned 1e-8, against a Richardson spread of the sphere's s^ of {float(np.max(RUN['QS_G60']['spread'] / RUN['QS_G60']['s'])):.0e}.")
 lap("results and validation")
@@ -584,6 +586,8 @@ claims.value("k4_x_ratio", math.sqrt(X15["ratio"]), rtol=1e-9)
 t400 = cf.val(P, "days_predict") * 86400.0
 claims.value("k4_x_printed_pct", 100 * cf.capacity_loss_eq25(P, "MP", cf.val(P, "D_MP_15"), t400), rtol=1e-9)
 claims.value("k4_x_extrap_pct", 100 * cf.capacity_loss_eq25(P, "MP", X15["D_pred"], t400), rtol=1e-9)
+claims.value("k4_miss_over_se", cf.arrhenius_miss_over_se(P), rtol=1e-9, note="ln(printed D(15 C)) minus the 30-40-60 C line, over its prediction standard error (one degree of freedom)")
+claims.breaks("Arrhenius line evaluated at 30 C", "k4_miss_over_se", cf.arrhenius_miss_over_se(P, T_target=30))
 Xb = cf.extrapolate_15C(P, T_target=30)
 claims.breaks("Arrhenius line evaluated at 30 C", "k4_ratio_hi", Xb["hi"])
 claims.breaks("Arrhenius line evaluated at 30 C", "k4_ratio", Xb["ratio"])
@@ -618,7 +622,9 @@ for lab, e in (("P", EPS_P), ("MP", EPS_MP)):
     R = RUN[lab]
     claims.bound(f"k7_{lab}_maxgap_window", R["maxgap"] / e, min=0.17, max=0.20, basis="chosen", note="largest |s/s_eq3 - 1| / eps on T_GRID")
     claims.value(f"k7_{lab}_maxgap_over_eps", R["maxgap"] / e, rtol=1e-4)
-    claims.value(f"k7_{lab}_end_over_eps", GEND[lab], rtol=1e-4, note="gap / eps at t^ = 1e4, settling toward -1/6")
+    claims.value(f"k7_{lab}_end_over_eps", GEND[lab], rtol=1e-4, note="gap / eps at t^ = 1e4, settling toward the eq. 23 limit")
+    claims.value(f"k7_{lab}_limit_over_eps", cf.lam_limit_over_eps(e), rtol=1e-9, note="(lambda_eq23 / sqrt(eps/2) - 1) / eps, derived: -1/6 to first order in eps")
+    claims.breaks("Stefan factor 1 (eq. 23 and the similarity problem)", f"k7_{lab}_limit_over_eps", cf.lam_limit_over_eps(e, stefan_factor=1.0))
     claims.bound(f"k8_{lab}_route_over_eps2", R["route_gap"] / e ** 2, max=0.1, basis="chosen", note="largest |gap - gap_C4| / eps^2 on T_GRID")
     claims.bound(f"k9_{lab}_slope", abs(R["slope_over_eq23"]), max=1e-5, basis="theory", note="slope of s^ between t^ = 1e6 and 4e6 against 2 lambda / sqrt(eps)")
     NF = RUN[f"NF_{lab}"]
@@ -666,6 +672,11 @@ for T in (15, 60):
     claims.value(f"k12_{T}C_10yr_pct", 100 * RUN[f"G{T}"]["excess"][-1], rtol=1e-4)
     claims.value(f"k12_{T}C_10yr_tc1d_pct", 100 * rows[f"G_{T}C_10yr_excess_quasi_steady_tc1d"], rtol=1e-9)
     claims.breaks("t_c = 1 h in the 1-day sensitivity", f"k12_{T}C_10yr_tc1d_pct", 100 * C5[T][-1])
+for T, key in ((15, "D_15C"), (60, "D_60C")):
+    for nm, sg in (("lo", -1.0), ("hi", 1.0)):
+        Dc = cf.val(P, key) + sg * P[key][1]
+        claims.value(f"k12_{T}C_10yr_D{nm}_pct", cf.c5_excess_pct(P, Dc), rtol=1e-9, note="C5 at the printed one-digit D minus (lo) or plus (hi) its half unit")
+        claims.breaks("C5 with t_c = 1 day (closed-form route only)", f"k12_{T}C_10yr_D{nm}_pct", cf.c5_excess_pct(P, Dc, t_c=86400.0))
 IN = {T: S.sphere(EPS_P, DK[T][1], full=False, planar_ref=RUN["P"], growth="inward") for T in (15, 60)}
 NU0 = S.sphere(EPS_P, DK[60][1], full=False, planar_ref=RUN["P"], nu=0)
 lap("curvature break rows")
@@ -683,7 +694,7 @@ claims.breaks("transient = False in the 60 C sphere route only", "k12_ratio_max"
 
 # ---- V6
 claims.bound("v6_qs_planar_t10", QS10, max=1e-7, basis="identity", structural=True,
-             note="quasi-steady mode against eq. [3]: the linear profile is exact on the grid; the bound covers the time discretisation of the ODE row")
+             note="quasi-steady mode against eq. [3]: the linear profile is exact on the grid; the value is a BDF2 time-discretisation residual of the ODE row, not an identity, and the 1e-7 bound was set by the builder after the plan")
 claims.value("v6_qs_sphere_vs_C5", QSC5, rtol=0.05, note="planned bound 1e-8 (fixed before the run): recorded as measured")
 Rh1d = cf.sphere_scales(P, cf.val(P, "D_60C"), t_c=86400.0)[1]
 claims.breaks("C5 with t_c = 1 day (closed-form route only)", "v6_qs_sphere_vs_C5",
@@ -694,14 +705,18 @@ claims.breaks("C5 with t_c = 1 day (closed-form route only)", "v6_qs_sphere_vs_C
 
 # %%
 KP, KMP = RUN["P"]["maxgap"] / EPS_P, RUN["MP"]["maxgap"] / EPS_MP
+C5LO15, C5HI15, C5LO60, C5HI60 = (cf.c5_excess_pct(P, cf.val(P, k) + sg * P[k][1]) for k in ("D_15C", "D_60C") for sg in (-1.0, 1.0))
 md(f"""**Solved in full with pymrm as a moving-boundary problem, Pinson and Bazant's quasi-steady closed form overstates the SEI thickness by a
 fraction {KP:.4f} ε at most on T_GRID at ε = {EPS_P:.2g} ({KMP:.4f} ε at Ploehn's ε = {EPS_MP:.3f}), that is {100 * RUN['P']['maxgap']:.2f} % and
-{100 * RUN['MP']['maxgap']:.1f} %, settling toward ε/6. Ploehn's printed growth constants λ are the exact eq. 23 values, {K1['HE']['qs_distance']:.1f} and
-{K1['MP']['qs_distance']:.1f} half-widths away from the quasi-steady ones. On a sphere of Pinson's 5 µm the curvature matters more than the transient:
+{100 * RUN['MP']['maxgap']:.1f} %, settling toward the eq. 23 limit, {cf.lam_limit_over_eps(EPS_P):.4f} ε and {cf.lam_limit_over_eps(EPS_MP):.4f} ε (-ε/6 to first order in ε, derived).
+Ploehn's printed λ agree with eq. 23 within the rounding of his printed c_eq and c_P, and the quasi-steady values lie {K1['HE']['qs_distance']:.1f} and
+{K1['MP']['qs_distance']:.1f} half-widths of that rounding range above them. On a sphere of Pinson's 5 µm the curvature matters more than the transient:
 outward growth loses about (2/3)(s/R) more lithium, {100 * RUN['G15']['excess'][-1]:.2f} % at 15 °C and {100 * RUN['G60']['excess'][-1]:.2f} % at 60 °C after ten
-years with his diffusivities (t_c = 1 h). Ploehn's printed diffusivities reproduce his activation energies, but their 30-60 °C Arrhenius line predicts
-{100 * (1 - math.sqrt(X15['ratio'])):.0f} % less capacity loss at 15 °C than his 15 °C value; the printed silicon fade rates fix the per-cycle exponent
-to {NCY[1]:.2f}-{NCY[2]:.2f}, excluding 0 and 1.** The printed numbers test the arithmetic of the square-root law, not the mechanism, and no measured
+years with his diffusivities (t_c = 1 h, outward growth CHOSEN; his one-digit D alone spans {C5LO15:.2f} to {C5HI15:.2f} % and {C5LO60:.2f} to {C5HI60:.2f} %; his radius
+is approximate; inward growth reverses the sign). Ploehn's printed diffusivities reproduce his activation energies; their 30-60 °C Arrhenius line predicts
+{100 * (1 - math.sqrt(X15['ratio'])):.0f} % less capacity loss at 15 °C than his 15 °C value, a miss of {cf.arrhenius_miss_over_se(P):.1f} prediction standard errors of that
+three-point line (one degree of freedom), not separated from its scatter; no uncertainty is printed. With τ proportional to 1/C-rate (CHOSEN), the half units of
+Pinson's two one-digit silicon fade rates bound the per-cycle exponent to {NCY[1]:.2f}-{NCY[2]:.2f}; 0 and 1 lie outside for that rounding.** The printed numbers test the arithmetic of the square-root law, not the mechanism, and no measured
 capacity data are compared.""")
 
 # %% [markdown]

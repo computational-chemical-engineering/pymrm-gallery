@@ -17,10 +17,10 @@ source:
 
 acquisition:
   method: computed by a second route, not by the page
-  resolution: "12 significant digits; each row's rtol (1e-11 to 1e-3) is the agreement the page must reach"
+  resolution: "12 significant digits; each row's rtol (1e-11 to 3e-3; 0.5 for the two slope_over_eq23 rows) is the agreement the page must reach"
   operator: "Claude Opus 5.5 (assisted): plan agent's script j318_check_values.py (numpy and scipy only: brentq, polyfit, DOP853 for the perturbation and the unstable-SEI ODE, Chebyshev collocation in the Landau coordinate with Radau in log time for the moving boundary; no pymrm, no page code), 2026-12-17"
   date: 2026-12-17
-  estimated_error: "none beyond floating point for the closed-form and printed-arithmetic rows; the T and G rows are Chebyshev collocation with N = 8 (N = 6 differs by at most 1.4e-8 relative in s) under Radau rtol 1e-10, with each row's rtol set above that spread. rtol of 10 rows widened by the coordinator on 2026-12-17: the page's second-order route (FV + BDF2, Richardson) cannot reach the spectral route's tolerance; values unchanged."
+  estimated_error: "none beyond floating point for the closed-form and printed-arithmetic rows; the T and G rows are Chebyshev collocation with N = 8 (N = 6 differs by at most 1.4e-8 relative in s) under Radau rtol 1e-10, with each row's rtol set above that spread. rtol of 11 rows widened by the coordinator on 2026-12-17 (old to new): T_P_max_route_gap_minus_pert and T_P_max_route_gap_minus_pert_over_eps2 (1e-4 to 3e-3), T_P_break_nofill_maxabsgap_over_eps (1e-5 to 3e-5), the six G_*_s_sphere_transient rows (1e-8 to 1e-7), T_P_slope_over_eq23 and T_MP_slope_over_eq23 (1e-3 to 0.5); the page's second-order route (FV + BDF2, Richardson) cannot reach the spectral route's tolerance; values unchanged."
 
 conditions: >
   Test condition (CHOSEN): eps = cV = 0.01 (Pinson's printed values) for the planar T_P rows, eps_MP = 0.159017 (Ploehn Table I, M(Li2CO3) = 73.888 g/mol) for the

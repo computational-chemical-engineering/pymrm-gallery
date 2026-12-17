@@ -62,7 +62,7 @@ adds: >
 agreement: >
   Not compared with measurements. The quasi-steady closed form overstates the thickness by at most 0.1867 <!-- claim: k7_P_maxgap_over_eps --> eps
   on the output grid at Pinson's eps; the 30-60 C Arrhenius line of Ploehn's MP diffusivities gives 0.8032 <!-- claim: k4_x_ratio --> of the
-  capacity loss obtained at 15 C with the printed value.
+  capacity loss obtained at 15 C with the printed value, a miss of 1.3 <!-- claim: k4_miss_over_se --> prediction standard errors of that three-point line (one degree of freedom).
 
 caveats: >
   Outward growth, t_c = 1 h (k is not printed), the output grid, the 400-day horizon, the unweighted Arrhenius fit, tau proportional to 1/C-rate,

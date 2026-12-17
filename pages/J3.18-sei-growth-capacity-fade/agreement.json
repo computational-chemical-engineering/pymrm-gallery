@@ -201,6 +201,12 @@
       "value": 4.610237802125462,
       "rtol": 1e-09
     },
+    "k4_miss_over_se": {
+      "kind": "value",
+      "value": 1.323658301129276,
+      "rtol": 1e-09,
+      "note": "ln(printed D(15 C)) minus the 30-40-60 C line, over its prediction standard error (one degree of freedom)"
+    },
     "k5_n": {
       "kind": "value",
       "value": 0.5244139345502852,
@@ -274,7 +280,13 @@
       "kind": "value",
       "value": -0.1671888559172996,
       "rtol": 0.0001,
-      "note": "gap / eps at t^ = 1e4, settling toward -1/6"
+      "note": "gap / eps at t^ = 1e4, settling toward the eq. 23 limit"
+    },
+    "k7_P_limit_over_eps": {
+      "kind": "value",
+      "value": -0.16603087588611398,
+      "rtol": 1e-09,
+      "note": "(lambda_eq23 / sqrt(eps/2) - 1) / eps, derived: -1/6 to first order in eps"
     },
     "k8_P_route_over_eps2": {
       "kind": "bound",
@@ -307,7 +319,13 @@
       "kind": "value",
       "value": -0.15832770825575604,
       "rtol": 0.0001,
-      "note": "gap / eps at t^ = 1e4, settling toward -1/6"
+      "note": "gap / eps at t^ = 1e4, settling toward the eq. 23 limit"
+    },
+    "k7_MP_limit_over_eps": {
+      "kind": "value",
+      "value": -0.15723215227564963,
+      "rtol": 1e-09,
+      "note": "(lambda_eq23 / sqrt(eps/2) - 1) / eps, derived: -1/6 to first order in eps"
     },
     "k8_MP_route_over_eps2": {
       "kind": "bound",
@@ -409,13 +427,37 @@
       "value": 5.5638792245980895,
       "rtol": 1e-09
     },
+    "k12_15C_10yr_Dlo_pct": {
+      "kind": "value",
+      "value": 1.2864229647024716,
+      "rtol": 1e-09,
+      "note": "C5 at the printed one-digit D minus (lo) or plus (hi) its half unit"
+    },
+    "k12_15C_10yr_Dhi_pct": {
+      "kind": "value",
+      "value": 1.659963113750762,
+      "rtol": 1e-09,
+      "note": "C5 at the printed one-digit D minus (lo) or plus (hi) its half unit"
+    },
+    "k12_60C_10yr_Dlo_pct": {
+      "kind": "value",
+      "value": 5.225808572823687,
+      "rtol": 1e-09,
+      "note": "C5 at the printed one-digit D minus (lo) or plus (hi) its half unit"
+    },
+    "k12_60C_10yr_Dhi_pct": {
+      "kind": "value",
+      "value": 6.176120874582658,
+      "rtol": 1e-09,
+      "note": "C5 at the printed one-digit D minus (lo) or plus (hi) its half unit"
+    },
     "v6_qs_planar_t10": {
       "kind": "bound",
       "value": 9.42690669969437e-09,
       "max": 1e-07,
       "basis": "identity",
       "structural": true,
-      "note": "quasi-steady mode against eq. [3]: the linear profile is exact on the grid; the bound covers the time discretisation of the ODE row"
+      "note": "quasi-steady mode against eq. [3]: the linear profile is exact on the grid; the value is a BDF2 time-discretisation residual of the ODE row, not an identity, and the 1e-7 bound was set by the builder after the plan"
     },
     "v6_qs_sphere_vs_C5": {
       "kind": "value",
@@ -516,6 +558,9 @@
     "k3_MP_resid_maxabs": [
       "MP fit without 15 C"
     ],
+    "k4_miss_over_se": [
+      "Arrhenius line evaluated at 30 C"
+    ],
     "k4_ratio_hi": [
       "Arrhenius line evaluated at 30 C"
     ],
@@ -553,6 +598,9 @@
     "k13_hi": [
       "Pinson's hot point at 90 C"
     ],
+    "k7_P_limit_over_eps": [
+      "Stefan factor 1 (eq. 23 and the similarity problem)"
+    ],
     "k7_P_maxgap_window": [
       "no filling term (pymrm route only)",
       "transient = False in the planar route"
@@ -570,6 +618,9 @@
     "k9_P_slope": [
       "lambda by the quasi-steady route",
       "transient = False in the planar route"
+    ],
+    "k7_MP_limit_over_eps": [
+      "Stefan factor 1 (eq. 23 and the similarity problem)"
     ],
     "k7_MP_maxgap_window": [
       "no filling term (pymrm route only)"
@@ -606,6 +657,18 @@
     ],
     "k12_60C_10yr_tc1d_pct": [
       "t_c = 1 h in the 1-day sensitivity"
+    ],
+    "k12_15C_10yr_Dlo_pct": [
+      "C5 with t_c = 1 day (closed-form route only)"
+    ],
+    "k12_15C_10yr_Dhi_pct": [
+      "C5 with t_c = 1 day (closed-form route only)"
+    ],
+    "k12_60C_10yr_Dlo_pct": [
+      "C5 with t_c = 1 day (closed-form route only)"
+    ],
+    "k12_60C_10yr_Dhi_pct": [
+      "C5 with t_c = 1 day (closed-form route only)"
     ],
     "k12_ratio_min": [
       "inward growth (sphere route)",

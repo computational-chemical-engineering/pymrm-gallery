@@ -7230,7 +7230,7 @@ models:
       - the growth constant of the exact diffusion-limited solution from the printed concentrations, against the printed values and the quasi-steady value
       - activation energies from the printed diffusivities and the capacity loss at 15 C predicted from 30-60 C
       - the per-cycle fade exponent allowed by the printed silicon fade rates, and the unstable-SEI capacity law
-    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, compute_boundary_values, newton, checks.find_roots, checks.observed_orders]
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, compute_boundary_values, newton, checks.find_roots, checks.observed_orders, NumJac]
     reference:
       authors: ["Pinson, M. B.", "Bazant, M. Z."]
       year: 2013

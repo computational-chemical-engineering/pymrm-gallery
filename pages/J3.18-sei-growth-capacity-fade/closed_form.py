@@ -141,6 +141,12 @@ def lam_eq23(eps, route="eq23", stefan_factor=2.0):
     return float(roots[0])
 
 
+def lam_limit_over_eps(eps, stefan_factor=2.0):
+    """K7: the large-time limit of (s / s_eq3 - 1) / eps from eq. 23, (lambda / sqrt(eps / 2) - 1) / eps
+    (-1/6 to first order in eps). ``stefan_factor=1`` is the break row."""
+    return (lam_eq23(eps, stefan_factor=stefan_factor) / math.sqrt(eps / 2.0) - 1.0) / eps
+
+
 def lam_check(P, cell, route="eq23", M_P=M_LI2CO3):
     """K1: eq. 23 lambda at the printed c_eq, c_P, its corner range, and the distance of the
     quasi-steady value from the range in half-widths (the range widened by the printed lambda's half unit)."""
@@ -225,6 +231,20 @@ def extrapolate_15C(P, T_target=15, fit_temps=(30, 40, 60), cell="MP"):
     lo, hi = corner_range(ratio, c, h)
     Ea, D0 = arrhenius_fit(temps, c[:-1])
     return {"ratio": ratio(*c), "lo": lo, "hi": hi, "Ea": Ea, "D_pred": float(arrhenius_D(Ea, D0, T_target))}
+
+
+def arrhenius_miss_over_se(P, fit_temps=(30, 40, 60), T_target=15, cell="MP"):
+    """K4: ln of the printed D at 15 C minus the line's prediction at ``T_target``, over the prediction standard
+    error s sqrt(1 + 1/n + (x0 - xbar)^2 / Sxx) of the unweighted line of ln D on 1/T (s from the n - 2 residual
+    degrees of freedom). Only the printed strings enter."""
+    x = 1.0 / (np.asarray(fit_temps, dtype=float) + T_ZERO)
+    y = np.log([val(P, f"D_{cell}_{T}") for T in fit_temps])
+    b, a = np.polyfit(x, y, 1)
+    n = len(x)
+    s = math.sqrt(float(np.sum((y - (a + b * x)) ** 2)) / (n - 2))
+    x0 = 1.0 / (T_target + T_ZERO)
+    se = s * math.sqrt(1.0 + 1.0 / n + (x0 - x.mean()) ** 2 / float(np.sum((x - x.mean()) ** 2)))
+    return float((math.log(val(P, f"D_{cell}_15")) - (a + b * x0)) / se)
 
 
 # ---------------------------------------------------------------- Pinson p. A248 (fresh surface)
@@ -322,6 +342,12 @@ def sphere_qs(t_hat, Rh, growth="outward"):
         raise ValueError(f"C5: {len(r)} roots at t^ = {t_hat}")
     s = float(r[0])
     return s, shell_volume(s, Rh, growth) / float(s_eq3(t_hat)) - 1.0
+
+
+def c5_excess_pct(P, D, years=10.0, t_c=3600.0):
+    """C5: the lithium-loss excess (%) of an outward-growing sphere over the planar eq. [3] after ``years``, for a
+    diffusivity ``D`` (m2/s) and the time scale ``t_c`` (s)."""
+    return 100.0 * sphere_qs(years * YEAR / (2.0 * t_c), sphere_scales(P, D, t_c)[1])[1]
 
 
 def sphere_scales(P, D, t_c=3600.0):
