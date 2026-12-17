@@ -5,7 +5,7 @@ Pinson and Bazant (2013) model SEI growth on graphite as first-order reduction o
 - **Structures:** `S12` (the layer thickness is fixed by a Stefan condition: the transient solve and the similarity eigenvalue), `S4` (a 1D transient PDE marched on a Landau-mapped grid), `S3` (Ploehn's similarity problem, a steady 1D BVP)
 - **Reference:** M. B. Pinson and M. Z. Bazant, J. Electrochem. Soc. 160(2) A243-A250 (2013), doi:10.1149/2.044302jes. H. J. Ploehn, P. Ramadass and R. E. White, J. Electrochem. Soc. 151(3) A456-A462 (2004), doi:10.1149/1.1644601. F. Single, A. Latz and B. Horstmann (2018), cited from an arXiv copy for a qualitative point only, provisional. Not consulted: Liu et al., Smith et al., Broussely et al., Ji et al. and Park et al., whose data the two papers use. No PDF and no page image is stored in the repository.
 - **Data:** the printed numbers of Pinson pp. A244, A246, A248 and of Ploehn Tables I to III as strings, and 190 independent check values; each with a provenance sidecar. Nothing is digitised.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

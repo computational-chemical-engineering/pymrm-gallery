@@ -7220,7 +7220,8 @@ models:
       them from 30-60 C to 15 C as an accelerated-aging test, and tests the per-cycle rule on the printed silicon fade
       rates. No measured data are compared.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.18-sei-growth-capacity-fade/
     tier: T1
     priority: P1
     structures: [S12, S4, S3]
