@@ -4,15 +4,54 @@ title: Autothermal reformer / catalytic partial oxidation
 catalog_reference: De Groote & Froment (1996)
 priority: P2
 tier: T1
-structures: ''
+structures: [S2, S10]
 status: unclaimed
+source_decision: 'DECIDED BY THE PLANNER 2026-12-17 FROM THE PAGE IMAGES (300 DPI; THE TEXT LAYER IS GARBLED). THE PAGE IS
+  CARRIED BY DE GROOTE AND FROMENT, APPL. CATAL. A 138 (1996) 245-264 [JOURNAL PAGE = PDF PAGE + 244]: REACTIONS (1)-(8),
+  TABLE 1 RATE FORMS (NO CONSTANTS), THE REDUCTION FACTOR (X_O2)^12 (P. 249), THE PLUG-FLOW EQUATIONS (P. 250), THE
+  EFFECTIVENESS FACTORS (P. 251), TABLES 2-7 (FEEDS AT 808 K AND 25.331 BAR, NINE SIMULATED OUTLETS, THE INDUSTRIAL
+  COLUMN). IT PRINTS NO KINETIC OR EQUILIBRIUM CONSTANT, NO BED DENSITY, HEAT CAPACITY, REACTION ENTHALPY OR FRICTION
+  FACTOR. CITED, NOT PRINTED: TRIMM AND LAM (CHEM. ENG. SCI. 35 (1980) 1405) FOR THE COMBUSTION CONSTANTS; XU AND FROMENT
+  (AICHE J. 35 (1989) 88, 97) FOR REFORMING AND SHIFT, WHOSE TABLES 5-6 THE PAGE TAKES FROM PAGE C2.1; WAGNER AND FROMENT
+  [16], UNPUBLISHED (1992), FOR COKING: NEVER OBTAINABLE. THE MESSAGE RESTS ON THE PRINTED NUMBERS AND NIST-JANAF DATA
+  ONLY; NOTHING WAITS FOR A PAPER (TRIMM AND LAM WOULD ONLY REPLACE A CHOSEN COMBUSTION RATE IN R5). STRUCTURES S2, S10.'
 reference:
-  doi: 10.1016/0926-860x(95)00299-5
+  authors:
+  - De Groote, A. M.
+  - Froment, G. F.
+  year: 1996
+  title: Simulation of the catalytic partial oxidation of methane to synthesis gas
+  container: 'Applied Catalysis A: General 138(2) 245-264'
+  doi: 10.1016/0926-860X(95)00299-5
+reference_secondary:
+  authors:
+  - Xu, J.
+  - Froment, G. F.
+  year: 1989
+  title: 'Methane steam reforming, methanation and water-gas shift: I. Intrinsic kinetics'
+  container: AIChE Journal 35(1) 88-96
+  doi: 10.1002/aic.690350109
+  used_for: Tables 5-6 constants through page C2.1 (R5 only); De Groote and Froment cite it [12] and print no constant
+reference_data:
+  authors:
+  - Chase, M. W., Jr.
+  year: 1998
+  title: NIST-JANAF Thermochemical Tables, 4th edition
+  container: J. Phys. Chem. Ref. Data Monograph 9 (via the NIST Chemistry WebBook, SRD 69, and janaf.nist.gov)
+  doi: 10.18434/T4D303
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/DeGroote1996-catalytic-partial-oxidation-methane-ApplCatalA138-245.pdf
   open_access: null
   checked: '2026-07-31'
+paper_identified_by: 'Title page and folios read on the page images 2026-12-17: Applied Catalysis A: General 138 (1996)
+  245-264, both authors (Universiteit Gent), received 1 June 1995, revised 16 October 1995, accepted 20 October 1995;
+  SSDI 0926-860X(95)00299-5 printed. Scan of the journal pages, no cover sheet. Case-file doi corrected to the printed
+  capital X; structures filled.'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Misprints: Table 3 feed 3 x_CO 73.28 against its own F_CO (73.59; C-bal 56 half-units off); Table 2 F0_CH4 3483
+  against the 3498.76 the feed-1 runs used; "25 bar" is 25 atm (25.331, 25.33125 bar); Fig. 3 axis label 1800 printed
+  twice. Not stated: every rate and equilibrium constant, Cp, Delta H, f, rho_b, Nm3 reference, air composition (feed B''s
+  61.423 bar implies 20.8 % O2). The printed outlets are SMR/WGS equilibria of the C2.1 correlations (WGS 2.7 % lower)
+  and carry 22-45 kJ per mol CH4 less enthalpy than the 808 K feed. Title narrowed to what the page tests.'
+updated: '2026-12-17'
 doi_source: crossref-auto
