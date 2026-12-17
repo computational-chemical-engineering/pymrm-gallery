@@ -4,13 +4,39 @@ title: Korsten–Hoffmann hydrotreater
 catalog_reference: AIChE J 42 (1996)
 priority: P2
 tier: T1
-structures: S7
+structures: [S7, S2, S10]
 status: unclaimed
-reference: {}
+source_decision: 'DECIDED BY THE PLANNER 2026-12-17 FROM THE PAGE IMAGES (300 DPI; THE OCR TEXT LAYER LOCATED PASSAGES
+  ONLY). THE PAGE IS CARRIED BY KORSTEN AND HOFFMANN, AICHE J. 42(5) (1996) 1350-1360 [JOURNAL PAGE = PDF PAGE + 1349]:
+  THE MODEL EQS 7-23 AND 39 (PP. 1353-1356), THE CORRELATIONS EQS 24-37 (PP. 1354-1356), TABLE 1 (VGO, P. 1352), TABLE 2
+  (COMPUTED MASS-TRANSFER COEFFICIENTS, PILOT AND INDUSTRIAL, 10 MPA, 370 C, WHSV 0.85 1/H, P. 1356), THE FIG. 4 LEGEND
+  (U_L, U_G), THE KINETICS (NU, M1, M2, K4, P. 1357; K_IN, A, B, P. 1358; DELTA H_ADS, E_A, K0, P. 1359). EVERY
+  MEASUREMENT (SULFUR, H2S) IS PRINTED ONLY AS FIGURE SYMBOLS (FIGS 2, 3, 6-12): NO VERDICT ON MEASURED DATA. CITED, NOT
+  PRINTED: GOTO AND SMITH (1975), VAN KREVELEN-KREKELS VIA FROMENT AND BISCHOFF (1990), AHMED (1989) AND THE API HANDBOOK
+  (1984) FOR CORRELATIONS WHOSE CONSTANTS THE PAPER PRINTS, EXCEPT THE API VISCOSITY PRESSURE CORRECTION; REID ET AL.
+  (1987) FOR THE CRITICAL VOLUMES OF H2 AND H2S (NEEDED ONLY TO DECIDE THE D1 OBSERVATION M8, NOT FOR THE MESSAGE);
+  SATTERFIELD ET AL. (1969) FOR EQ 38; FRYE AND MOSBY (1967) FOR DELTA H_ADS; KORSTEN AND HOFFMANN, ERDOEL ERDGAS KOHLE
+  111 (1995) 468, FOR THE PILOT PLANT. NOTHING WAITS FOR A PAPER. ONE PAGE SERVES D3.9 AND G1.9. STRUCTURES S7, S2, S10.'
+reference:
+  authors:
+  - Korsten, H.
+  - Hoffmann, U.
+  year: 1996
+  title: Three-phase reactor model for hydrotreating in pilot trickle-bed reactors
+  container: AIChE Journal 42(5) 1350-1360
+  doi: 10.1002/aic.690420515
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Korsten1996-three-phase-hydrotreating-trickle-bed-AIChEJ42-1350.pdf
   open_access: null
   checked: '2026-07-31'
+paper_identified_by: 'Title page and folios read on the page images 2026-12-17: AIChE Journal May 1996 Vol. 42, No. 5,
+  pp. 1350-1360, both authors (Institut fur Chemische Verfahrenstechnik, TU Clausthal), manuscript received Dec. 27, 1994,
+  revision received Aug. 16, 1995; the DOI is printed in the Wiley download line on every page. Case file had the DOI
+  only; reference completed, structures filled.'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Served by the D3.9 page (pages/D3.9-korsten-hoffmann-hds-trickle-bed/); see queue_cases/D3.9.yaml for the
+  not-stated items and misprints. The paper is a pilot-plant study: its only industrial numbers are the industrial
+  column of Table 2 and the Satterfield criterion (eq 38), which the page audits; it simulates no industrial reactor,
+  and the page does not either (eq 41 would be extrapolated 13-fold in G_L and rho_b is not printed).'
+updated: '2026-12-17'
+doi_source: crossref-auto
