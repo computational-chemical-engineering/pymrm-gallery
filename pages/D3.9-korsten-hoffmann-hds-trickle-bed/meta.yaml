@@ -5,7 +5,7 @@ covers: [D3.9, G1.9]
 slug: korsten-hoffmann-hds-trickle-bed
 title: "Hydrotreater trickle bed (Korsten & Hoffmann): the printed coefficients make H2S transfer to the gas the dominant film resistance"
 section: D
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: [S7, S2, S10]

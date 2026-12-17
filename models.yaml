@@ -4975,7 +4975,7 @@ models:
       depend on the H2S stoichiometry only through K4 times nu4. The reactor conversion and H2S concentration
       measurements used for model comparison appear in figures. The page tests the printed inputs and model outputs.
     section: D
-    status: planned
+    status: published
     page: pages/D3.9-korsten-hoffmann-hds-trickle-bed/
     tier: T1
     priority: P2
@@ -5946,7 +5946,7 @@ models:
     slug: korsten-hoffmann-hds-trickle-bed
     title: "Korsten-Hoffmann hydrotreater"
     section: G
-    status: planned
+    status: published
     covered_by: D3.9          # one page for both catalogue entries (same paper)
     page: pages/D3.9-korsten-hoffmann-hds-trickle-bed/
     tier: T1

@@ -6,7 +6,7 @@ Korsten and Hoffmann (1996) model vacuum gas oil hydrodesulfurization in a pilot
 - **Reference:** H. Korsten and U. Hoffmann, AIChE J. 42(5) 1350-1360 (1996), doi 10.1002/aic.690420515 (journal page = PDF page + 1349). The correlations of Goto and Smith, van Krevelen and Krekels, Standing and Katz, Glaso, Tyn and Calus and Riazi and Daubert are used in the forms the paper prints; the originals were not consulted.
 - **Data:** Table 1, Table 2 and the Fig. 4 legend as printed strings, and independent check values; each with a provenance sidecar. Nothing is digitised.
 - **Catalogue:** one page for `D3.9` and `G1.9`
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

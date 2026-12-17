@@ -252,8 +252,8 @@ TIMES["R3-R5, limits"] = time.time() - _t
 for d_ in (R1, R2, R3, R4, R5, R7, LIM):
     BASE.update({k: v for k, v in d_.items() if not k.startswith("_")})
 _fv1600 = R2["_fvs"][-1]
-print(f"pymrm ladder N = {', '.join(str(n) for n in S.LADDER)}: {R2['_t_ladder']:.1f} s "
-      f"(newton iterations at N = 1600: {_fv1600.nit})")
+print(f"pymrm ladder N = {', '.join(str(n) for n in S.LADDER)} (here {R2['_t_ladder']:.1f} s; "
+      f"newton iterations at N = 1600: {_fv1600.nit})")
 
 # %% [markdown]
 # ## Results
