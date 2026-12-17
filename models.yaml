@@ -4958,6 +4958,41 @@ models:
     page: pages/D3.7-jess-kern-ft-multitubular-runaway/
     related: [D1.1, D2.2, D2.3, D3.5, C2.7, F2.3]
 
+  - id: D3.8
+    slug: degroote-froment-cpox-adiabatic-reformer
+    title: "Autothermal reformer / catalytic partial oxidation"
+    description: >
+      De Groote and Froment simulate an adiabatic fixed bed for catalytic partial oxidation of methane on nickel,
+      with reforming progressively less throttled as oxygen is consumed or running in parallel. They print feed and
+      outlet results and omit numerical kinetic and equilibrium constants. The page tests the consistent printed
+      outlets: they are close to reforming equilibrium with C2.1's correlation (7 <!-- claim: r2_n_smr_corner_has_1 --> of 8 within rounding), fit a common shift
+      intercept, and carry less enthalpy than the stated 808 K feed. The calculated adiabatic equilibrium of feed 1
+      lies 84.4 <!-- claim: r4_gap_VDR1 --> to 121.4 <!-- claim: r4_gap_BV1 --> K above its printed outlets. In the page's model with Xu-Froment kinetics and a
+      chosen combustion rate, the peak and residual oxygen vary with the combustion rate, and the Radau runs that
+      nearly exhaust oxygen end within the stated tolerance of the adiabatic equilibrium temperature at the model
+      pressure.
+    section: D
+    status: published
+    tier: T1
+    priority: P2
+    structures: [S2, S10]
+    phases: [gas-solid]
+    predicts: [outlet composition, adiabatic equilibrium temperature, approach to equilibrium, energy balance, temperature peak]
+    pymrm_api: [newton, NumJac, construct_convflux_upwind, construct_div, find_roots, observed_orders]
+    reference:
+      authors: ["De Groote, A. M.", "Froment, G. F."]
+      year: 1996
+      container: "Applied Catalysis A: General 138(2) 245-264"
+      doi: 10.1016/0926-860X(95)00299-5
+    data: {tier: 2, method: table, status: complete}
+    note: >
+      Second sources: Xu and Froment, AIChE J. 35(1) 88-96 (1989), doi 10.1002/aic.690350109, Tables 5-6 through page
+      C2.1 (kinetics of the model only); NIST-JANAF Thermochemical Tables (Chase 1998), doi 10.18434/T4D303, for baseline enthalpies
+      and equilibrium constants. The comparisons also use C2.1's equilibrium correlation and an SVNA enthalpy band. The comparison is with the authors' simulated outlets; no measured data are
+      judged.
+    page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
+    related: [D3.1, C2.1, I1.9, D3.7, D3.5]
+
   - id: D3.9
     slug: korsten-hoffmann-hds-trickle-bed
     title: "Hydrotreater trickle bed (Korsten & Hoffmann): the printed coefficients make H2S transfer to the gas the dominant film resistance"

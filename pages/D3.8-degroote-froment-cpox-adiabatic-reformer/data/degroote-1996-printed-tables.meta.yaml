@@ -1,0 +1,30 @@
+dataset_id: degroote-1996-printed-tables
+title: De Groote and Froment (1996), Tables 2-7 as printed
+status: complete
+source:
+  authors: ["De Groote, A. M.", "Froment, G. F."]
+  year: 1996
+  container: "Applied Catalysis A: General 138(2) 245-264"
+  doi: 10.1016/0926-860X(95)00299-5
+  pages: "Table 2 p. 251, Tables 3-4 p. 252, Table 5 p. 253, Table 6 p. 260, Table 7 p. 262 (PDF = page - 244)"
+provenance_tier:
+  tier: 2
+  note: Printed tables (the authors' simulation results; the Table 2 Industrial column is plant data).
+acquisition:
+  method: table
+  tool: transcribed from page images
+  procedure: >
+    The PDF is a scan with a garbled text layer (not used). Pages rendered at 300 dpi with pdftoppm; every cell read
+    on the full page and re-read on full-resolution crops of Tables 3, 4 and 5. Values kept as printed strings
+    (trailing zeros kept, "100", "6" and "3 or 6" as printed) so that half a unit of the last digit can be taken.
+  operator: Claude Opus 5.5 (think agent, planner), 2026-12-17
+  estimated_error: half a unit of the last printed digit; no uncertainty is printed
+use: "All verdicts of R1-R4 rest on these strings; no figure is digitised."
+columns:
+- {name: table, unit: "-", description: "T2..T7"}
+- {name: page, unit: "-", description: "journal page"}
+- {name: column, unit: "-", description: "feed number, A/B, or industrial/VDR/BV"}
+- {name: quantity, unit: "-", description: "quantity code (x_CH4 ... C_bal; y_*; F_t0; ...)"}
+- {name: value, unit: "see unit", description: "as printed (string)"}
+- {name: unit, unit: "-", description: "unit as printed"}
+redistribution_basis: Facts (numbers) from a published table.

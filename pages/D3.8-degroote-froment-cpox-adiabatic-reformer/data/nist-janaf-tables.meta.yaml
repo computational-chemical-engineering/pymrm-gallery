@@ -1,0 +1,29 @@
+dataset_id: nist-janaf-tables
+title: NIST-JANAF tables, 298.15-2000 K rows (route B)
+status: complete
+source:
+  authors: ["Chase, M. W., Jr."]
+  year: 1998
+  container: NIST-JANAF Thermochemical Tables, 4th ed., J. Phys. Chem. Ref. Data Monograph 9 (janaf.nist.gov)
+  doi: 10.18434/T4D303
+  access: https://janaf.nist.gov/tables/<id>.txt (C-067 CH4, C-093 CO, C-095 CO2, H-050 H2, H-064 H2O, O-029 O2, N-023 N2, C-002 graphite, H-063 liquid water)
+provenance_tier:
+  tier: 1
+  note: Evaluated reference data (the tables the Shomate rows were fitted to).
+acquisition:
+  method: table
+  tool: "curl + a script copying the rows at 298.15 K and 300-2000 K in 100 K steps (liquid water, 298.15 K only)"
+  operator: Claude Opus 5.5 (think agent, planner), 2026-12-17
+  estimated_error: as printed (3 decimals in kJ/mol); a not-a-knot cubic spline in T on the 100 K grid is used between rows
+redistribution_basis: Factual reference data, US government work.
+columns:
+- {name: species, unit: "-", description: "species (C_graphite = C-002 reference state, H2O_liquid = H-063)"}
+- {name: table, unit: "-", description: "JANAF table id"}
+- {name: T_K, unit: K, description: temperature}
+- {name: Cp, unit: J/(mol K), description: heat capacity}
+- {name: S, unit: J/(mol K), description: entropy at 1 bar}
+- {name: minus_G_minus_HTr_over_T, unit: J/(mol K), description: "-[G - H(298.15)]/T"}
+- {name: H_minus_HTr, unit: kJ/mol, description: "H - H(298.15)"}
+- {name: dfH, unit: kJ/mol, description: enthalpy of formation}
+- {name: dfG, unit: kJ/mol, description: Gibbs energy of formation}
+- {name: log10_Kf, unit: "-", description: log10 of the formation equilibrium constant}

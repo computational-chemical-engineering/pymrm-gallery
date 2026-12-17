@@ -1,0 +1,258 @@
+# De Groote and Froment, Appl. Catal. A 138 (1996) 245-264, doi 10.1016/0926-860X(95)00299-5. Printed Tables 2-7 transcribed
+# as printed (strings) from 300 dpi page images (scan; the text layer is garbled and was not used). page = journal page (PDF = page - 244).
+# T2 Industrial/VDR/BV comparison; T3 VDR feeds 1-4; T4 BV feeds 1-4; T5 feeds 1-5; T6 VDR feeds 2, 5; T7 VDR air feeds A, B.
+table,page,column,quantity,value,unit
+T2,251,industrial,F_CH4_0,3483,Nm3/h
+T2,251,VDR,F_CH4_0,3483,Nm3/h
+T2,251,BV,F_CH4_0,3483,Nm3/h
+T2,251,industrial,O2_CH4,0.598,mol/mol
+T2,251,VDR,O2_CH4,0.598,mol/mol
+T2,251,BV,O2_CH4,0.598,mol/mol
+T2,251,industrial,H2O_CH4,1.4,mol/mol
+T2,251,VDR,H2O_CH4,1.4,mol/mol
+T2,251,BV,H2O_CH4,1.4,mol/mol
+T2,251,industrial,p_t0,25,bar
+T2,251,VDR,p_t0,25,bar
+T2,251,BV,p_t0,25,bar
+T2,251,VDR,T_max,1444,K
+T2,251,BV,T_max,1210,K
+T2,251,industrial,y_O2,0,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,VDR,y_O2,0.00026,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,BV,y_O2,0,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,industrial,y_CH4,0.008,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,VDR,y_CH4,0.0055,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,BV,y_CH4,0.010,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,industrial,y_H2,0.456,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,VDR,y_H2,0.458,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,BV,y_H2,0.456,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,industrial,y_CO,0.160,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,VDR,y_CO,0.156,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,BV,y_CO,0.153,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,industrial,y_CO2,0.07,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,VDR,y_CO2,0.06,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,BV,y_CO2,0.068,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,industrial,y_H2O,0.306,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,VDR,y_H2O,0.318,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,BV,y_H2O,0.312,"mol fraction (outlet; printed under ""Product yields"")"
+T2,251,industrial,T_out,1223,K
+T2,251,VDR,T_out,1247,K
+T2,251,BV,T_out,1210,K
+T2,251,industrial,F_H2,6976,Nm3/h
+T2,251,VDR,F_H2,6925,Nm3/h
+T2,251,BV,F_H2,6872,Nm3/h
+T2,251,industrial,F_CO,2444,Nm3/h
+T2,251,VDR,F_CO,2355,Nm3/h
+T2,251,BV,F_CO,2307,Nm3/h
+T3,252,1,x_CH4,97.61,%
+T3,252,2,x_CH4,98.37,%
+T3,252,3,x_CH4,92.85,%
+T3,252,4,x_CH4,93.01,%
+T3,252,1,x_O2,99.81,%
+T3,252,2,x_O2,100,%
+T3,252,3,x_O2,99.30,%
+T3,252,4,x_O2,100,%
+T3,252,1,x_CO,67.31,%
+T3,252,2,x_CO,80.97,%
+T3,252,3,x_CO,73.28,%
+T3,252,4,x_CO,92.96,%
+T3,252,1,x_CO2,27.38,%
+T3,252,2,x_CO2,5.25,%
+T3,252,3,x_CO2,16.28,%
+T3,252,4,x_CO2,-5.19,%
+T3,252,1,T_max,1444,K
+T3,252,2,T_max,1782,K
+T3,252,3,T_max,1305,K
+T3,252,4,T_max,1540,K
+T3,252,1,ax_max,1.3963,m
+T3,252,2,ax_max,0.5224,m
+T3,252,3,ax_max,1.7731,m
+T3,252,4,ax_max,0.7344,m
+T3,252,1,T_out,1247,K
+T3,252,2,T_out,1412,K
+T3,252,3,T_out,1159,K
+T3,252,4,T_out,1274,K
+T3,252,1,p_t_out,25.140,bar
+T3,252,2,p_t_out,25.221,bar
+T3,252,3,p_t_out,25.112,bar
+T3,252,4,p_t_out,25.207,bar
+T3,252,1,H2_CO,2.9407,mol/mol
+T3,252,2,H2_CO,2.0825,mol/mol
+T3,252,3,H2_CO,2.3513,mol/mol
+T3,252,4,H2_CO,1.6030,mol/mol
+T3,252,1,F_CO,2355,Nm3/h
+T3,252,2,F_CO,2829,Nm3/h
+T3,252,3,F_CO,2576,Nm3/h
+T3,252,4,F_CO,3254,Nm3/h
+T3,252,1,F_H2,6925,Nm3/h
+T3,252,2,F_H2,5891,Nm3/h
+T3,252,3,F_H2,6057,Nm3/h
+T3,252,4,F_H2,5216,Nm3/h
+T3,252,1,C_bal,97.07,%
+T3,252,2,C_bal,87.85,%
+T3,252,3,C_bal,97.81,%
+T3,252,4,C_bal,95.55,%
+T4,252,1,x_CH4,95.51,%
+T4,252,2,x_CH4,97.24,%
+T4,252,3,x_CH4,91.84,%
+T4,252,4,x_CH4,96.29,%
+T4,252,1,x_O2,100,%
+T4,252,2,x_O2,100,%
+T4,252,3,x_O2,99.87,%
+T4,252,4,x_O2,100,%
+T4,252,1,x_CO,65.94,%
+T4,252,2,x_CO,86.90,%
+T4,252,3,x_CO,74.55,%
+T4,252,4,x_CO,95.03,%
+T4,252,1,x_CO2,29.51,%
+T4,252,2,x_CO2,4.76,%
+T4,252,3,x_CO2,17.22,%
+T4,252,4,x_CO2,-6.57,%
+T4,252,1,T_max,1210,K
+T4,252,2,T_max,1393,K
+T4,252,3,T_max,1153,K
+T4,252,4,T_max,1319,K
+T4,252,1,ax_max,5.9335,m
+T4,252,2,ax_max,1.2747,m
+T4,252,3,ax_max,6,m
+T4,252,4,ax_max,1.9228,m
+T4,252,1,T_out,1210,K
+T4,252,2,T_out,1393,K
+T4,252,3,T_out,1153,K
+T4,252,4,T_out,1318,K
+T4,252,1,p_t_out,24.992,bar
+T4,252,2,p_t_out,25.106,bar
+T4,252,3,p_t_out,24.908,bar
+T4,252,4,p_t_out,25.077,bar
+T4,252,1,H2_CO,2.9793,mol/mol
+T4,252,2,H2_CO,1.9714,mol/mol
+T4,252,3,H2_CO,2.3240,mol/mol
+T4,252,4,H2_CO,1.6300,mol/mol
+T4,252,1,F_CO,2307,Nm3/h
+T4,252,2,F_CO,3036,Nm3/h
+T4,252,3,F_CO,2609,Nm3/h
+T4,252,4,F_CO,3326,Nm3/h
+T4,252,1,F_H2,6872,Nm3/h
+T4,252,2,F_H2,5985,Nm3/h
+T4,252,3,F_H2,6064,Nm3/h
+T4,252,4,F_H2,5422,Nm3/h
+T4,252,1,C_bal,99.94,%
+T4,252,2,C_bal,94.42,%
+T4,252,3,C_bal,99.95,%
+T4,252,4,C_bal,93.35,%
+T6,260,2,p_t0,25.33125,bar
+T6,260,5,p_t0,25.33125,bar
+T6,260,2,x_CH4,98.37,%
+T6,260,5,x_CH4,95.61,%
+T6,260,2,x_O2,100,%
+T6,260,5,x_O2,100,%
+T6,260,2,x_CO,80.97,%
+T6,260,5,x_CO,84.36,%
+T6,260,2,x_CO2,5.25,%
+T6,260,5,x_CO2,5.03,%
+T6,260,2,T_max,1782,K
+T6,260,5,T_max,1776,K
+T6,260,2,ax_max,0.5224,m
+T6,260,5,ax_max,0.3397,m
+T6,260,2,T_out,1412,K
+T6,260,5,T_out,1361,K
+T6,260,2,p_t_out,25.221,bar
+T6,260,5,p_t_out,25.265,bar
+T6,260,2,H2_CO,2.0825,mol/mol
+T6,260,5,H2_CO,2.1787,mol/mol
+T6,260,2,F_CO,2829,Nm3/h
+T6,260,5,F_CO,2938,Nm3/h
+T6,260,2,F_H2,5891,Nm3/h
+T6,260,5,F_H2,6401,Nm3/h
+T6,260,2,C_bal,87.85,%
+T6,260,5,C_bal,93.78,%
+T7,262,A,p_t0,25.33125,bar
+T7,262,B,p_t0,61.423,bar
+T7,262,A,x_CH4,98.17,%
+T7,262,B,x_CH4,89.09,%
+T7,262,A,x_O2,100,%
+T7,262,B,x_O2,100,%
+T7,262,A,x_CO,70.05,%
+T7,262,B,x_CO,72.77,%
+T7,262,A,x_CO2,7.67,%
+T7,262,B,x_CO2,8.00,%
+T7,262,A,T_max,1292,K
+T7,262,B,T_max,1461,K
+T7,262,A,ax_max,5.0017,m
+T7,262,B,ax_max,1.4116,m
+T7,262,A,T_out,1291,K
+T7,262,B,T_out,1286,K
+T7,262,A,p_t_out,24.553,bar
+T7,262,B,p_t_out,61.096,bar
+T7,262,A,H2_CO,2.3150,mol/mol
+T7,262,B,H2_CO,2.0255,mol/mol
+T7,262,A,F_CO,2440,Nm3/h
+T7,262,B,F_CO,2535,Nm3/h
+T7,262,A,F_H2,5648,Nm3/h
+T7,262,B,F_H2,5134,Nm3/h
+T7,262,A,C_bal,79.55,%
+T7,262,B,C_bal,91.68,%
+T5,253,1,F_t0,10490.40,Nm3/h
+T5,253,2,F_t0,5583.78,Nm3/h
+T5,253,3,F_t0,11661.36,Nm3/h
+T5,253,4,F_t0,6215.76,Nm3/h
+T5,253,5,F_t0,6184.26,Nm3/h
+T5,253,1,p_t0,25.331,bar
+T5,253,2,p_t0,25.331,bar
+T5,253,3,p_t0,25.331,bar
+T5,253,4,p_t0,25.331,bar
+T5,253,5,p_t0,25.331,bar
+T5,253,1,T0,808,K
+T5,253,2,T0,808,K
+T5,253,3,T0,808,K
+T5,253,4,T0,808,K
+T5,253,5,T0,808,K
+T5,253,1,O2_CH4,0.598,mol/mol
+T5,253,2,O2_CH4,0.598,mol/mol
+T5,253,3,O2_CH4,0.598,mol/mol
+T5,253,4,O2_CH4,0.598,mol/mol
+T5,253,5,O2_CH4,0.598,mol/mol
+T5,253,1,H2O_CH4,1.4,mol/mol
+T5,253,2,H2O_CH4,0.0,mol/mol
+T5,253,3,H2O_CH4,1.4,mol/mol
+T5,253,4,H2O_CH4,0.0,mol/mol
+T5,253,5,H2O_CH4,0.0,mol/mol
+T5,253,1,y_O2,0.19945,mol fraction (feed)
+T5,253,2,y_O2,0.37419,mol fraction (feed)
+T5,253,3,y_O2,0.17950,mol fraction (feed)
+T5,253,4,y_O2,0.33676,mol fraction (feed)
+T5,253,5,y_O2,0.33680,mol fraction (feed)
+T5,253,1,y_CH4,0.33352,mol fraction (feed)
+T5,253,2,y_CH4,0.62571,mol fraction (feed)
+T5,253,3,y_CH4,0.30017,mol fraction (feed)
+T5,253,4,y_CH4,0.56314,mol fraction (feed)
+T5,253,5,y_CH4,0.56320,mol fraction (feed)
+T5,253,1,y_H2,0.00010,mol fraction (feed)
+T5,253,2,y_H2,0.00010,mol fraction (feed)
+T5,253,3,y_H2,0.00010,mol fraction (feed)
+T5,253,4,y_H2,0.00010,mol fraction (feed)
+T5,253,5,y_H2,0.10000,mol fraction (feed)
+T5,253,1,y_CO2,0,mol fraction (feed)
+T5,253,2,y_CO2,0,mol fraction (feed)
+T5,253,3,y_CO2,0.10000,mol fraction (feed)
+T5,253,4,y_CO2,0.10000,mol fraction (feed)
+T5,253,5,y_CO2,0,mol fraction (feed)
+T5,253,1,y_H2O,0.46693,mol fraction (feed)
+T5,253,2,y_H2O,0,mol fraction (feed)
+T5,253,3,y_H2O,0.42023,mol fraction (feed)
+T5,253,4,y_H2O,0,mol fraction (feed)
+T5,253,5,y_H2O,0,mol fraction (feed)
+T5,253,1,d_r,1.20,m
+T5,253,2,d_r,1.20,m
+T5,253,3,d_r,1.20,m
+T5,253,4,d_r,1.20,m
+T5,253,5,d_r,1.20,m
+T5,253,1,l,3 or 6,m
+T5,253,2,l,3 or 6,m
+T5,253,3,l,3 or 6,m
+T5,253,4,l,3 or 6,m
+T5,253,5,l,3,m
+T5,253,1,d_p,0.0050,m
+T5,253,2,d_p,0.0050,m
+T5,253,3,d_p,0.0050,m
+T5,253,4,d_p,0.0050,m
+T5,253,5,d_p,0.0050,m
