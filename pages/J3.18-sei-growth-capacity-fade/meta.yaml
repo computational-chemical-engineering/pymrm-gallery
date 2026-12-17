@@ -1,0 +1,70 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.18
+slug: sei-growth-capacity-fade
+title: "SEI growth and capacity fade (Pinson & Bazant): how exact the square-root law is, and what the printed diffusivities say about accelerated aging"
+section: J
+status: published
+tier: T1
+priority: P1
+structures: [S12, S4, S3]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Pinson, M. B.", "Bazant, M. Z."]
+  year: 2013
+  title: "Theory of SEI Formation in Rechargeable Batteries: Capacity Fade, Accelerated Aging and Lifetime Prediction"
+  container: "Journal of The Electrochemical Society 160(2) A243-A250"
+  doi: "10.1149/2.044302jes"
+  note: >
+    Read from the journal version, from the page images: eqs. [1]-[4], [9]-[11],
+    the unnumbered forms and numbers of pp. A244, A246, A248 and A249. No PDF and no page image is stored in the repository.
+
+also:
+  authors: ["Ploehn, H. J.", "Ramadass, P.", "White, R. E."]
+  year: 2004
+  title: "Solvent Diffusion Model for Aging of Lithium-Ion Battery Cells"
+  container: "Journal of The Electrochemical Society 151(3) A456-A462"
+  doi: "10.1149/1.1644601"
+  note: >
+    Eqs. 1-3, 9-26, Tables I-III and the text of pp. A458 and A461, read from the journal version.
+    Single, Latz and Horstmann (2018, ChemSusChem 11 1950, doi 10.1002/cssc.201800077) are cited from an arXiv copy for a qualitative
+    point only, as provisional.
+
+origin_not_consulted:
+  - authors: ["Liu et al.", "Smith et al.", "Broussely et al.", "Ji et al.", "Park et al."]
+    container: "the data sources of Pinson and Bazant and of Ploehn et al."
+    note: "Not consulted; their numbers enter only as Pinson and Bazant or Ploehn et al. print them."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 150
+datasets:
+  - pinson-2013-printed.csv
+  - ploehn-2004-table1.csv
+  - ploehn-2004-table3.csv
+  - check_values.csv
+
+validation:
+  - "contract: all 190 rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "grid ladder N = 10 to 80 and time ladder m = 4 to 32 of the moving-boundary solve; the coarse grid triple misses its window (order 1.657 <!-- claim: k11_v1_coarse_min --> against [1.8, 2.2]), recorded as a miss"
+  - "similarity problem: Richardson lambda against eq. 23 within 1e-9 at 1 <!-- claim: k10_lam_within_1e9 --> of 3 values, recorded as measured"
+  - "round-off companions (solvent balance, BDF2 quadrature of the lithium loss) below 1e-12"
+
+adds: >
+  pymrm builds the Landau-mapped finite-volume operators (construct_grad with a shapes_d boundary unknown, interp_cntr_to_stagg, construct_div),
+  NumJac the blocks of the bordered Jacobian, newton solves each BDF2 step with a reused splu factorisation; find_roots gives the growth constant
+  and observed_orders the ladders. Nothing here is beyond scipy: the check values solve the same physics with Chebyshev collocation and Radau.
+
+agreement: >
+  Not compared with measurements. The maximum absolute thickness gap relative to the quasi-steady closed form is 0.1867 <!-- claim: k7_P_maxgap_over_eps --> eps
+  on the output grid at Pinson's eps. The 30-60 C Arrhenius line of Ploehn's MP diffusivities gives 0.8032 <!-- claim: k4_x_ratio --> of the
+  capacity loss obtained at 15 C with the printed diffusivity. The log-diffusivity miss is 1.3 <!-- claim: k4_miss_over_se --> prediction standard errors of that three-point line (one degree of freedom).
+
+caveats: >
+  Outward growth, t_c = 1 h (k is not printed), the output grid, the 400-day horizon, the unweighted Arrhenius fit, tau proportional to 1/C-rate,
+  M(Li2CO3) and the constants are page choices (CHOSEN). Pinson's diffusivities have one digit and his radius is approximate; Ploehn's areas are
+  order-of-magnitude estimates, and Table III gives point estimates for diffusivities and Arrhenius parameters.

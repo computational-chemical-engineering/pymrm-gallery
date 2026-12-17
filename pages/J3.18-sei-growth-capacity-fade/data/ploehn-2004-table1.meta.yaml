@@ -1,0 +1,32 @@
+dataset_id: ploehn-2004-table1
+title: "Ploehn, Ramadass and White (2004): Table I (published and assumed characteristics of the HE and MP cells) and c_P, Z_P from p. A458"
+status: complete
+
+source:
+  authors: ["Ploehn, H. J.", "Ramadass, P.", "White, R. E."]
+  year: 2004
+  title: "Solvent Diffusion Model for Aging of Lithium-Ion Battery Cells"
+  container: "Journal of The Electrochemical Society 151(3) A456-A462"
+  doi: "10.1149/1.1644601"
+  access: "Journal version, Table I (p. A459) and the text of p. A458 (journal page = PDF page + 454; PDF page 1 is a cover sheet). No PDF and no page image is stored in the repository."
+  licence: "printed values extracted as facts; no text, figure or page image reproduced"
+
+acquisition:
+  method: table
+  tool: "typed from the page images (pdftoppm, 150 and 300 dpi), every entry checked on the image; the text layer was used for search only"
+  operator: "Claude Opus 5.5 (assisted), build agent, 2026-12-17"
+  date: 2026-12-17
+  estimated_error: "none beyond the printed precision: entries are kept as printed strings and the page reads them with dtype=str. The authors mark the areas as estimated and c_eq, lambda as assumed."
+
+conditions: >
+  Columns HE and MP are the two prototype cells of Broussely et al. as Ploehn et al. tabulate them (Broussely et al. not consulted).
+  Units are those printed in the table (the List of Symbols on p. A461 gives cm2 for the anode area; the table prints m2).
+  c_P and Z_P are printed once in the text and apply to both cells.
+
+columns:
+  - {name: key, unit: "-", description: "short name used by the page"}
+  - {name: HE, unit: "as unit", description: "HE prototype value as printed"}
+  - {name: MP, unit: "as unit", description: "MP prototype value as printed"}
+  - {name: unit, unit: "-", description: "unit as printed"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: where, unit: "-", description: "where it is printed"}

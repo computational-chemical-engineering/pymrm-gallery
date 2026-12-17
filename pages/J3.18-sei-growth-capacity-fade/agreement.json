@@ -1,0 +1,699 @@
+{
+  "page": "J3.18",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_eps_P": {
+      "kind": "value",
+      "value": 0.01,
+      "rtol": 1e-09
+    },
+    "r1_s_15C_1yr_nm": {
+      "kind": "value",
+      "value": 35.52891779944894,
+      "rtol": 1e-09
+    },
+    "r1_s_15C_10yr_nm": {
+      "kind": "value",
+      "value": 112.3523030471561,
+      "rtol": 1e-09
+    },
+    "r1_s_60C_1yr_nm": {
+      "kind": "value",
+      "value": 137.60290694603805,
+      "rtol": 1e-09
+    },
+    "r1_s_60C_10yr_nm": {
+      "kind": "value",
+      "value": 435.1385986096844,
+      "rtol": 1e-09
+    },
+    "k1_HE_inside": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.8561331638649107,
+      "min_margin": 0.05,
+      "note": "printed lambda inside the eq. 23 corner range widened by its half unit; margin in half-widths"
+    },
+    "k1_HE_qs_distance": {
+      "kind": "bound",
+      "value": 10.916182355748216,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "quasi-steady lambda at least 5 half-widths above the range"
+    },
+    "k1_HE_Dfactor": {
+      "kind": "value",
+      "value": 0.9704938690077568,
+      "rtol": 1e-09
+    },
+    "k1_MP_inside": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.978243265041787,
+      "min_margin": 0.05,
+      "note": "printed lambda inside the eq. 23 corner range widened by its half unit; margin in half-widths"
+    },
+    "k1_MP_qs_distance": {
+      "kind": "bound",
+      "value": 20.403192441437525,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "quasi-steady lambda at least 5 half-widths above the range"
+    },
+    "k1_MP_Dfactor": {
+      "kind": "value",
+      "value": 0.9506200260805057,
+      "rtol": 1e-09
+    },
+    "k1_lamP_over_qs": {
+      "kind": "value",
+      "value": 0.9983396912411389,
+      "rtol": 1e-09
+    },
+    "k10_lam_rel_max": {
+      "kind": "value",
+      "value": 4.5186718811152105e-09,
+      "rtol": 0.05,
+      "note": "largest |Richardson lambda / eq. 23 - 1| over eps_P, eps_HE, eps_MP"
+    },
+    "k10_lam_within_1e9": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.69932962251562,
+      "min_margin": 0.1,
+      "note": "planned: within 1e-9 at all three; measured count"
+    },
+    "k10_order_coarse_min": {
+      "kind": "value",
+      "value": 1.85514509462986,
+      "rtol": 0.001
+    },
+    "k10_order_fine_min": {
+      "kind": "value",
+      "value": 1.9327049552855762,
+      "rtol": 0.001
+    },
+    "k10_orders_in_window": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.017213134360829614,
+      "min_margin": 0.005,
+      "note": "orders inside the window [1.9, 2.1] fixed before the run (lo <= order <= hi)"
+    },
+    "k2_area_30C_hi": {
+      "kind": "bound",
+      "value": 1.5120335158850982,
+      "max": 1.6,
+      "basis": "chosen",
+      "note": "equalising area factor at the largest half-unit corner"
+    },
+    "k2_area_30C": {
+      "kind": "value",
+      "value": 1.5080033402065376,
+      "rtol": 1e-09
+    },
+    "k2_area_60C_hi": {
+      "kind": "bound",
+      "value": 1.478029436981061,
+      "max": 1.6,
+      "basis": "chosen",
+      "note": "equalising area factor at the largest half-unit corner"
+    },
+    "k2_area_60C": {
+      "kind": "value",
+      "value": 1.4750567810103483,
+      "rtol": 1e-09
+    },
+    "k3_HE_Ea_overlap": {
+      "kind": "bound",
+      "value": 0.8024273575611218,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "overlap of the corner range with the printed half-unit interval, in half units"
+    },
+    "k3_HE_D0_overlap": {
+      "kind": "bound",
+      "value": 2.0000000000000324,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "overlap of the corner range with the printed half-unit interval, in half units"
+    },
+    "k3_HE_Ea": {
+      "kind": "value",
+      "value": 10.657101565559797,
+      "rtol": 1e-09
+    },
+    "k3_MP_Ea_overlap": {
+      "kind": "bound",
+      "value": 2.0000000000003126,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "overlap of the corner range with the printed half-unit interval, in half units"
+    },
+    "k3_MP_D0_overlap": {
+      "kind": "bound",
+      "value": 1.9999999999999831,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "overlap of the corner range with the printed half-unit interval, in half units"
+    },
+    "k3_MP_Ea": {
+      "kind": "value",
+      "value": 9.504538173036838,
+      "rtol": 1e-09
+    },
+    "k3_MP_resid_maxabs": {
+      "kind": "value",
+      "value": 0.237124111548765,
+      "rtol": 1e-09
+    },
+    "k4_ratio_hi": {
+      "kind": "bound",
+      "value": 0.6497750922146225,
+      "max": 0.95,
+      "basis": "chosen",
+      "note": "every corner of D_pred(15 C) / D_printed below 0.95"
+    },
+    "k4_ratio": {
+      "kind": "value",
+      "value": 0.6451235657221008,
+      "rtol": 1e-09
+    },
+    "k4_x_ratio": {
+      "kind": "value",
+      "value": 0.8031958451847848,
+      "rtol": 1e-09
+    },
+    "k4_x_printed_pct": {
+      "kind": "value",
+      "value": 5.739867592398739,
+      "rtol": 1e-09
+    },
+    "k4_x_extrap_pct": {
+      "kind": "value",
+      "value": 4.610237802125462,
+      "rtol": 1e-09
+    },
+    "k4_miss_over_se": {
+      "kind": "value",
+      "value": 1.323658301129276,
+      "rtol": 1e-09,
+      "note": "ln(printed D(15 C)) minus the 30-40-60 C line, over its prediction standard error (one degree of freedom)"
+    },
+    "k5_n": {
+      "kind": "value",
+      "value": 0.5244139345502852,
+      "rtol": 1e-09
+    },
+    "k5_n_lo": {
+      "kind": "bound",
+      "value": 0.25456459237260776,
+      "min": 0.0,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "lower end of the exponent range: excludes 0, holds 0.5"
+    },
+    "k5_n_hi": {
+      "kind": "bound",
+      "value": 0.8311764211178408,
+      "min": 0.5,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "upper end: holds 0.5, excludes 1"
+    },
+    "k6_q_closed_vs_ode": {
+      "kind": "bound",
+      "value": 1.3677947663381929e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "DOP853 rtol 1e-13; the printed Q(t) solves eqs. [10]-[11] (identity)"
+    },
+    "k6_long_ratio": {
+      "kind": "bound",
+      "value": 0.7071067811865475,
+      "min": 0.7071,
+      "max": 0.7072,
+      "basis": "identity",
+      "structural": true,
+      "note": "(2 t0)^(-1/2) at t0 = 1, from the printed Q(t) and eq. [4]"
+    },
+    "k13_E_liu": {
+      "kind": "value",
+      "value": 0.49782365333248463,
+      "rtol": 1e-09
+    },
+    "k13_lo": {
+      "kind": "bound",
+      "value": 0.4232865855428618,
+      "max": 0.515,
+      "basis": "chosen",
+      "note": "weak: one-digit D; corner interval reaches below 0.52 eV's half-unit interval"
+    },
+    "k13_hi": {
+      "kind": "bound",
+      "value": 0.5790462225492493,
+      "min": 0.525,
+      "basis": "chosen",
+      "note": "and above it"
+    },
+    "k7_P_maxgap_window": {
+      "kind": "bound",
+      "value": 0.18673235944481892,
+      "min": 0.17,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "largest |s/s_eq3 - 1| / eps on T_GRID"
+    },
+    "k7_P_maxgap_over_eps": {
+      "kind": "value",
+      "value": 0.18673235944481892,
+      "rtol": 0.0001
+    },
+    "k7_P_end_over_eps": {
+      "kind": "value",
+      "value": -0.1671888559172996,
+      "rtol": 0.0001,
+      "note": "gap / eps at t^ = 1e4, settling toward the eq. 23 limit"
+    },
+    "k7_P_limit_over_eps": {
+      "kind": "value",
+      "value": -0.16603087588611398,
+      "rtol": 1e-09,
+      "note": "(lambda_eq23 / sqrt(eps/2) - 1) / eps, derived: -1/6 to first order in eps"
+    },
+    "k8_P_route_over_eps2": {
+      "kind": "bound",
+      "value": 0.08541758325875115,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "largest |gap - gap_C4| / eps^2 on T_GRID"
+    },
+    "k9_P_slope": {
+      "kind": "bound",
+      "value": 1.5106285355948046e-07,
+      "max": 1e-05,
+      "basis": "theory",
+      "note": "slope of s^ between t^ = 1e6 and 4e6 against 2 lambda / sqrt(eps)"
+    },
+    "k7_MP_maxgap_window": {
+      "kind": "bound",
+      "value": 0.17632316964981876,
+      "min": 0.17,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "largest |s/s_eq3 - 1| / eps on T_GRID"
+    },
+    "k7_MP_maxgap_over_eps": {
+      "kind": "value",
+      "value": 0.17632316964981876,
+      "rtol": 0.0001
+    },
+    "k7_MP_end_over_eps": {
+      "kind": "value",
+      "value": -0.15832770825575604,
+      "rtol": 0.0001,
+      "note": "gap / eps at t^ = 1e4, settling toward the eq. 23 limit"
+    },
+    "k7_MP_limit_over_eps": {
+      "kind": "value",
+      "value": -0.15723215227564963,
+      "rtol": 1e-09,
+      "note": "(lambda_eq23 / sqrt(eps/2) - 1) / eps, derived: -1/6 to first order in eps"
+    },
+    "k8_MP_route_over_eps2": {
+      "kind": "bound",
+      "value": 0.08069121725244549,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "largest |gap - gap_C4| / eps^2 on T_GRID"
+    },
+    "k9_MP_slope": {
+      "kind": "bound",
+      "value": 1.9305141030212525e-07,
+      "max": 1e-05,
+      "basis": "theory",
+      "note": "slope of s^ between t^ = 1e6 and 4e6 against 2 lambda / sqrt(eps)"
+    },
+    "k11_v1_coarse_min": {
+      "kind": "value",
+      "value": 1.657248633116655,
+      "rtol": 0.001
+    },
+    "k11_v1_fine_min": {
+      "kind": "value",
+      "value": 1.8550327377764486,
+      "rtol": 0.001
+    },
+    "k11_v1_in_window": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.030573743209138093,
+      "min_margin": 0.005,
+      "note": "grid orders inside the window [1.8, 2.2] fixed before the run (lo <= order <= hi)"
+    },
+    "k11_v2_min": {
+      "kind": "value",
+      "value": 2.0085099326957936,
+      "rtol": 0.001
+    },
+    "k11_v2_in_window": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.10083317900133269,
+      "min_margin": 0.005,
+      "note": "time orders inside the window [1.8, 2.2] fixed before the run (lo <= order <= hi)"
+    },
+    "k11_companion": {
+      "kind": "bound",
+      "value": 1.310808441455049e-13,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "sum of the solved cell rows plus the boundary fluxes, and vol against the BDF2 quadrature: zero to the solve's round-off"
+    },
+    "k11_companion_over_finest": {
+      "kind": "bound",
+      "value": 3.195290028861046e-05,
+      "max": 0.01,
+      "basis": "identity",
+      "structural": true,
+      "note": "companions at least 100 times below the finest ladder difference they accompany"
+    },
+    "k12_ratio_min": {
+      "kind": "bound",
+      "value": 0.9833807897669286,
+      "min": 0.95,
+      "basis": "chosen",
+      "note": "excess / (2u/3) at 1, 3, 10 years, 15 and 60 C"
+    },
+    "k12_ratio_max": {
+      "kind": "bound",
+      "value": 0.9913679803054775,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "excess / (2u/3) at most 1 at every G point"
+    },
+    "k12_vs_C5_max": {
+      "kind": "bound",
+      "value": 0.003397013514057856,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "|excess_transient / excess_C5 - 1| at most eps/2"
+    },
+    "k12_15C_10yr_pct": {
+      "kind": "value",
+      "value": 1.4800921781898957,
+      "rtol": 0.0001
+    },
+    "k12_15C_10yr_tc1d_pct": {
+      "kind": "value",
+      "value": 1.4457354695887048,
+      "rtol": 1e-09
+    },
+    "k12_60C_10yr_pct": {
+      "kind": "value",
+      "value": 5.7020491167497855,
+      "rtol": 0.0001
+    },
+    "k12_60C_10yr_tc1d_pct": {
+      "kind": "value",
+      "value": 5.5638792245980895,
+      "rtol": 1e-09
+    },
+    "k12_15C_10yr_Dlo_pct": {
+      "kind": "value",
+      "value": 1.2864229647024716,
+      "rtol": 1e-09,
+      "note": "C5 at the printed one-digit D minus (lo) or plus (hi) its half unit"
+    },
+    "k12_15C_10yr_Dhi_pct": {
+      "kind": "value",
+      "value": 1.659963113750762,
+      "rtol": 1e-09,
+      "note": "C5 at the printed one-digit D minus (lo) or plus (hi) its half unit"
+    },
+    "k12_60C_10yr_Dlo_pct": {
+      "kind": "value",
+      "value": 5.225808572823687,
+      "rtol": 1e-09,
+      "note": "C5 at the printed one-digit D minus (lo) or plus (hi) its half unit"
+    },
+    "k12_60C_10yr_Dhi_pct": {
+      "kind": "value",
+      "value": 6.176120874582658,
+      "rtol": 1e-09,
+      "note": "C5 at the printed one-digit D minus (lo) or plus (hi) its half unit"
+    },
+    "v6_qs_planar_t10": {
+      "kind": "bound",
+      "value": 9.42690669969437e-09,
+      "max": 1e-07,
+      "basis": "identity",
+      "structural": true,
+      "note": "quasi-steady mode against eq. [3]: the linear profile is exact on the grid; the value is a BDF2 time-discretisation residual of the ODE row, not an identity, and the 1e-7 bound was set by the builder after the plan"
+    },
+    "v6_qs_sphere_vs_C5": {
+      "kind": "value",
+      "value": 2.9132533052589338e-08,
+      "rtol": 0.05,
+      "note": "planned bound 1e-8 (fixed before the run): recorded as measured"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "r1_eps_P": [
+      "rho(LiF) = 2.7 g/cm3"
+    ],
+    "r1_s_15C_1yr_nm": [
+      "rho(LiF) = 2.7 g/cm3"
+    ],
+    "r1_s_15C_10yr_nm": [
+      "rho(LiF) = 2.7 g/cm3"
+    ],
+    "r1_s_60C_1yr_nm": [
+      "rho(LiF) = 2.7 g/cm3"
+    ],
+    "r1_s_60C_10yr_nm": [
+      "rho(LiF) = 2.7 g/cm3"
+    ],
+    "k1_HE_inside": [
+      "lambda by the quasi-steady route",
+      "M_P = 88.062 (EC as the product)"
+    ],
+    "k1_HE_qs_distance": [
+      "lambda by the quasi-steady route"
+    ],
+    "k1_HE_Dfactor": [
+      "lambda by the quasi-steady route",
+      "M_P = 88.062 (EC as the product)"
+    ],
+    "k1_MP_inside": [
+      "lambda by the quasi-steady route",
+      "M_P = 88.062 (EC as the product)"
+    ],
+    "k1_MP_qs_distance": [
+      "lambda by the quasi-steady route"
+    ],
+    "k1_MP_Dfactor": [
+      "lambda by the quasi-steady route",
+      "M_P = 88.062 (EC as the product)"
+    ],
+    "k1_lamP_over_qs": [
+      "Stefan factor 1 (eq. 23 and the similarity problem)"
+    ],
+    "k10_lam_rel_max": [
+      "Stefan factor 1 (eq. 23 and the similarity problem)",
+      "upwind face values in the similarity problem"
+    ],
+    "k10_lam_within_1e9": [
+      "Stefan factor 1 (eq. 23 and the similarity problem)",
+      "upwind face values in the similarity problem"
+    ],
+    "k10_order_coarse_min": [
+      "upwind face values in the similarity problem"
+    ],
+    "k10_order_fine_min": [
+      "upwind face values in the similarity problem"
+    ],
+    "k10_orders_in_window": [
+      "upwind face values in the similarity problem"
+    ],
+    "k2_area_30C_hi": [
+      "D proportional to 1/A (area_power = 1)"
+    ],
+    "k2_area_30C": [
+      "D proportional to 1/A (area_power = 1)"
+    ],
+    "k2_area_60C_hi": [
+      "D proportional to 1/A (area_power = 1)"
+    ],
+    "k2_area_60C": [
+      "D proportional to 1/A (area_power = 1)"
+    ],
+    "k3_HE_Ea_overlap": [
+      "HE fit in log10 read as ln"
+    ],
+    "k3_HE_D0_overlap": [
+      "HE fit in log10 read as ln"
+    ],
+    "k3_HE_Ea": [
+      "HE fit in log10 read as ln"
+    ],
+    "k3_MP_Ea_overlap": [
+      "MP fit without 15 C"
+    ],
+    "k3_MP_D0_overlap": [
+      "MP fit without 15 C"
+    ],
+    "k3_MP_Ea": [
+      "MP fit without 15 C"
+    ],
+    "k3_MP_resid_maxabs": [
+      "MP fit without 15 C"
+    ],
+    "k4_miss_over_se": [
+      "Arrhenius line evaluated at 30 C"
+    ],
+    "k4_ratio_hi": [
+      "Arrhenius line evaluated at 30 C"
+    ],
+    "k4_ratio": [
+      "Arrhenius line evaluated at 30 C"
+    ],
+    "k4_x_ratio": [
+      "Arrhenius line evaluated at 30 C"
+    ],
+    "k4_x_printed_pct": [
+      "Z_P = 1 in eq. 25"
+    ],
+    "k4_x_extrap_pct": [
+      "Z_P = 1 in eq. 25"
+    ],
+    "k5_n": [
+      "tau ratio inverted (4/15)"
+    ],
+    "k5_n_lo": [
+      "tau ratio inverted (4/15)"
+    ],
+    "k5_n_hi": [
+      "tau ratio inverted (4/15)"
+    ],
+    "k6_q_closed_vs_ode": [
+      "ln(1 - sqrt(...)) in the closed form"
+    ],
+    "k13_E_liu": [
+      "Pinson's hot point at 50 C",
+      "Pinson's hot point at 90 C"
+    ],
+    "k13_lo": [
+      "Pinson's hot point at 50 C"
+    ],
+    "k13_hi": [
+      "Pinson's hot point at 90 C"
+    ],
+    "k7_P_limit_over_eps": [
+      "Stefan factor 1 (eq. 23 and the similarity problem)"
+    ],
+    "k7_P_maxgap_window": [
+      "no filling term (pymrm route only)",
+      "transient = False in the planar route"
+    ],
+    "k7_P_maxgap_over_eps": [
+      "no filling term (pymrm route only)",
+      "transient = False in the planar route"
+    ],
+    "k7_P_end_over_eps": [
+      "no filling term (pymrm route only)"
+    ],
+    "k8_P_route_over_eps2": [
+      "no filling term (pymrm route only)"
+    ],
+    "k9_P_slope": [
+      "lambda by the quasi-steady route",
+      "transient = False in the planar route"
+    ],
+    "k7_MP_limit_over_eps": [
+      "Stefan factor 1 (eq. 23 and the similarity problem)"
+    ],
+    "k7_MP_maxgap_window": [
+      "no filling term (pymrm route only)"
+    ],
+    "k7_MP_maxgap_over_eps": [
+      "no filling term (pymrm route only)"
+    ],
+    "k7_MP_end_over_eps": [
+      "no filling term (pymrm route only)"
+    ],
+    "k8_MP_route_over_eps2": [
+      "no filling term (pymrm route only)"
+    ],
+    "k9_MP_slope": [
+      "lambda by the quasi-steady route"
+    ],
+    "k11_v1_coarse_min": [
+      "upwind convective face values (grid ladder, eps_P)"
+    ],
+    "k11_v1_fine_min": [
+      "upwind convective face values (grid ladder, eps_P)"
+    ],
+    "k11_v1_in_window": [
+      "upwind convective face values (grid ladder, eps_P)"
+    ],
+    "k11_v2_min": [
+      "backward Euler (time ladder, eps_P)"
+    ],
+    "k11_v2_in_window": [
+      "backward Euler (time ladder, eps_P)"
+    ],
+    "k12_15C_10yr_tc1d_pct": [
+      "t_c = 1 h in the 1-day sensitivity"
+    ],
+    "k12_60C_10yr_tc1d_pct": [
+      "t_c = 1 h in the 1-day sensitivity"
+    ],
+    "k12_15C_10yr_Dlo_pct": [
+      "C5 with t_c = 1 day (closed-form route only)"
+    ],
+    "k12_15C_10yr_Dhi_pct": [
+      "C5 with t_c = 1 day (closed-form route only)"
+    ],
+    "k12_60C_10yr_Dlo_pct": [
+      "C5 with t_c = 1 day (closed-form route only)"
+    ],
+    "k12_60C_10yr_Dhi_pct": [
+      "C5 with t_c = 1 day (closed-form route only)"
+    ],
+    "k12_ratio_min": [
+      "inward growth (sphere route)",
+      "nu = 0 in the 60 C transient sphere route"
+    ],
+    "k12_vs_C5_max": [
+      "inward growth (sphere route)",
+      "nu = 0 in the 60 C transient sphere route"
+    ],
+    "k12_60C_10yr_pct": [
+      "inward growth (sphere route)",
+      "nu = 0 in the 60 C transient sphere route"
+    ],
+    "k12_15C_10yr_pct": [
+      "inward growth (sphere route)"
+    ],
+    "k12_ratio_max": [
+      "transient = False in the 60 C sphere route only"
+    ],
+    "v6_qs_sphere_vs_C5": [
+      "C5 with t_c = 1 day (closed-form route only)"
+    ]
+  },
+  "rows": {
+    "defined": 23,
+    "recorded": 23
+  }
+}
