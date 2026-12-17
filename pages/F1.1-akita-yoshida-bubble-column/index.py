@@ -452,6 +452,9 @@ def study(K, C):
     M["f12_log_se"] = float(lr.std(ddof=1) / np.sqrt(lr.size))
     M["f12_bias_z"] = float(lr.mean() / (lr.std(ddof=1) / np.sqrt(lr.size)))
     dev = (f.kla_calc_per_h / f.kla_obs_per_h - 1).to_numpy()
+    gl = (f.liquid == "glycol").to_numpy()
+    M["f12_geo_ratio_glycol"] = float(10**lr[gl].mean())
+    M["f12_glycol_bias_z"] = float(lr[gl].mean() / (lr[gl].std(ddof=1) / np.sqrt(gl.sum())))
     M["f12_mean_abs_dev"] = float(np.mean(np.abs(dev)))
     M["f12_worst_dev"] = float(dev[np.argmax(np.abs(dev))])
     for Dc in (7.7, 15.0):
@@ -594,10 +597,14 @@ plt.show()
 say("The <<n:d>> markers have a geometric-mean ratio calculated/observed of <<g:.3f>>, "
     "<<z:.1f>> standard errors <<side>> 1, and a mean absolute deviation of <<mad:pct1>>; the "
     "largest deviation is <<w:+pct1>>. In the 7.7 cm column the ratio is <<g7:.3f>>, in the "
-    "15.0 cm column <<g15:.3f>>.",
+    "15.0 cm column <<g15:.3f>>. The pooled figure hides an offset by liquid: the <<ng:d>> "
+    "glycol markers have a geometric-mean ratio of <<gg:.3f>>, <<zg:.1f>> standard errors "
+    "<<sideg>> 1, so the paper's own calculation underpredicts the glycol solutions.",
     n=M["f12_n"], g=M["f12_geo_ratio"], z=abs(M["f12_bias_z"]),
     side="below" if M["f12_bias_z"] < 0 else "above", mad=M["f12_mean_abs_dev"],
-    w=M["f12_worst_dev"], g7=M["f12_geo_ratio_D7"], g15=M["f12_geo_ratio_D15"])
+    w=M["f12_worst_dev"], ng=int((C.f12.liquid == "glycol").sum()),
+    gg=M["f12_geo_ratio_glycol"], zg=abs(M["f12_glycol_bias_z"]),
+    sideg="below" if M["f12_glycol_bias_z"] < 0 else "above", g7=M["f12_geo_ratio_D7"], g15=M["f12_geo_ratio_D15"])
 
 # %% [markdown]
 # ## Validation
@@ -632,8 +639,8 @@ say("The combination gives $aD = <<c:.4f>>\\,N_{Bo}^{<<pb:.4f>>}N_{Ga}^{<<pg:.4f
     "three equations imply. On the Table II points the printed eq. 24 gives <<a:.3f>> times "
     "the area of eq. 21 with eq. 19 (from <<lo:.3f>> to <<hi:.3f>>); the unrounded "
     "combination gives <<ai:.3f>> times, which is the effect of eq. 23 standing in for "
-    "eq. 11 alone. The rounding of the exponents therefore takes back most of what the "
-    "rounded coefficient adds, on these points; it need not elsewhere.",
+    "eq. 11 alone. The simplified exponents therefore take back most of what the larger "
+    "printed coefficient adds, on these points; it need not elsewhere.",
     c=M["eq24_implied_coef"], pb=M["eq24_implied_Bo_exp"], pg=M["eq24_implied_Ga_exp"],
     pe=M["eq24_implied_eps_exp"], r=M["eq24_coef_printed_over_implied"],
     c24=PRINTED["c_eq24"], p24=PRINTED["p_eq24"], q24=PRINTED["q_eq24"], e24=PRINTED["e_eq24"],
@@ -717,7 +724,8 @@ say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 
 # - For $k_La$, eq. 18 and the product of eqs. 19, 21 and 32 are not the same
 #   correlation: the ratio printed in Results is the size of the choice. Use one
 #   consistently. Prefer eq. 21 with eq. 19 for the area: eq. 24 agrees with it on
-#   the Table II points only because two roundings nearly cancel (Validation 2).
+#   the Table II points because its simplified exponents offset its larger printed
+#   coefficient there (Validation 2).
 # - Use eq. 11 itself rather than eq. 23 outside the holdup window of Validation 3.
 # - The 1973 paper suggests the larger coefficient for electrolyte solutions; the page
 #   applies it to the sulfite rows only.
@@ -731,9 +739,8 @@ say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 
 # Every number registered below has a row that moves it. Each row mistypes one
 # published constant, or changes one input of the data, and reruns the whole study;
 # the claims it fails are counted. A row under which one of the root searches no
-# longer finds exactly one root makes the study raise; such a row records nan, which
-# catches no claim, so every claim also has a row that moves it to a finite value
-# (the counts of table entries and the worst Table IV class by a dropped table row).
+# longer finds exactly one root makes the study raise, so the four mistyped constants of
+# eq. 23 are changed by a few percent only.
 # The controls fail nothing.
 
 # %%
@@ -764,8 +771,11 @@ for name, v in M.items():
 BREAK_K = [k for k in K if not k.startswith("t4_D") and not k.startswith("t4_UG")]
 
 
+FACTOR = {"b_Ga": 1.01, "a_eq23": 1.02, "b_eq23": 1.01, "e_eq23": 1.01}
+
+
 def mistyped(name):
-    v = K[name] * 1.1 if K[name] != 0 else 0.1
+    v = K[name] * FACTOR.get(name, 1.1) if K[name] != 0 else 0.1
     return f"{name} {PRINTED[name]} -> {v:.6g}", {**K, name: v}, C
 
 
