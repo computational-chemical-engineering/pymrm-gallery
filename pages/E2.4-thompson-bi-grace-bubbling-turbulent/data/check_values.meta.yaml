@@ -1,0 +1,36 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (closures, transition, ADPFR closed form and its rounding corners, Pe windows, joint fit, P_T readings, f_Pe refit, band excursion, gas split, Table 1 statistics, readings, second order)"
+status: complete
+
+source:
+  authors: ["Thompson, M. L.", "Bi, H.", "Grace, J. R."]
+  year: 1999
+  container: "Chemical Engineering Science 54, 2175-2185"
+  doi: "10.1016/S0009-2509(98)00354-6"
+  access: >
+    The equations are those of Thompson, Bi and Grace (1999): eqs 1-5, 14-16, 27-37 (pp. 2177-2180), Table 1
+    (p. 2179) and Table 2 (p. 2181), with the page's stated readings (CHOSEN: reaction reading A, eps_mf window
+    [0.40, 0.60] and the joint fit rule, P_T the gamma CDF with mean 0.485 m/s and sd 0.2 m/s, D_t = 0.102 m, eq 4 as
+    total flux for u_H < 0, unweighted least squares for the f_Pe refit, the test condition k_r 2.41 1/s, U 0.50 m/s,
+    eps_mf 0.50, m = 1, k_2 C_IN = k_r for second order). The values are computed from these equations by a second
+    route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script e24_check_values.py (numpy and scipy: gammainc, eig, solve, minimize (Nelder-Mead), minimize_scalar, brentq, solve_bvp; no pymrm, no page code; closed forms with rounding corners), 2026-12-17"
+  date: 2026-12-17
+  estimated_error: "none beyond floating point for the closed-form, eigen and table rows; rows from fits, root finds and solve_bvp carry their own error, stated in each row's rtol"
+
+conditions: >
+  Rows C_ are closures at Table 2's values, TC_ the test condition, X_ the exact shortcuts against solve_bvp, U_ the
+  transition velocity, A_ the ADPFR column with the printed eq 37 (C1), W_ the Pe-multiplier windows, F_ the joint
+  fit, G_ the held-out GBT column, L_ the f_Pe refit, B_ the band excursion, Q_ the gas split, D_ Table 1 statistics,
+  R_ the readings, N_ second order (solve_bvp), K_ break-row planning values. Names ending in _plus1 hold a count or
+  a signed quantity plus 1.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations (SI)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

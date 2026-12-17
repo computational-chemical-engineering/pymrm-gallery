@@ -1,0 +1,44 @@
+dataset_id: thompson-bi-grace-1999-printed-tables
+title: Thompson, Bi and Grace (1999), Table 1, Table 2 and the constants printed in the text, as printed
+status: complete
+source:
+  authors: ["Thompson, M. L.", "Bi, H.", "Grace, J. R."]
+  year: 1999
+  title: "A generalized bubbling/turbulent fluidized-bed reactor model"
+  container: "Chemical Engineering Science 54, 2175-2185"
+  doi: 10.1016/S0009-2509(98)00354-6
+  pages: "Table 1 and the column, f_c and d_b statements p. 2179; U_c, sigma (text and Fig. 2 caption) p. 2180; Table 2 and the accuracy statement p. 2181; g in the Notation p. 2184 (PDF page = journal page - 2174)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Printed tables and constants. The data column of Table 1 is Sun's (1991) ozone conversion as Thompson et al.
+    print it (the Table 1 caption cites Sun and Grace, 1992); neither source was consulted. The GBT, G2PB and ADPFR
+    columns are the paper's model values.
+acquisition:
+  method: table
+  date: 2026-12-17
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 200 and 600 dpi (planner) and at 300 dpi (builder); every cell read on the page
+    image; the garbled OCR text layer was not used for any digit. Table 1 (12 rows, 4 columns), Table 2 (12 rows),
+    the text constants on pp. 2179-2181 and the Fig. 2 caption were re-read by the builder on the 300 dpi images. The
+    ADPFR entry "100" (k_r 8.95, U 0.10) is read as at least 99.5. k_r is printed in 1/s without a volume or mass
+    basis; Table 2 gives D_t = 0.102 m, the Table 1 caption and the text 0.10 m (100 mm).
+  operator: "Claude Opus 5.5 (planner and builder), 2026-12-17"
+  estimated_error: "half a unit of the last printed digit (conversions: 0.5 percentage point)"
+use: >
+  Every printed-number verdict of the page rests on these strings, read with dtype=str so that half a unit of the
+  last digit can be taken.
+columns:
+- {name: table, unit: "-", description: "T1, T2 or TEXT"}
+- {name: k_r_per_s, unit: "1/s", description: "Table 1 rate constant (empty for T2 and TEXT rows)"}
+- {name: U_m_per_s, unit: "m/s", description: "Table 1 superficial gas velocity (empty for T2 and TEXT rows)"}
+- {name: quantity, unit: "-", description: "Table 1 column (data, GBT, G2PB, ADPFR) or the constant's name"}
+- {name: printed, unit: "see units", description: "as printed (string)"}
+- {name: units, unit: "-", description: "unit as printed"}
+- {name: page, unit: "-", description: "journal page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.
