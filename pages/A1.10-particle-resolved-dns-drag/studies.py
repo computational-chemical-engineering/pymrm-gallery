@@ -26,7 +26,7 @@ DEFAULTS = dict(ergun_a=150.0, ergun_b=1.75, phi0_coef_exact=True, hkl_dF=True, 
                 count_rows="top", deviation_sign="sim_minus_F", middle_compare="eq6", wenyu_beta=3.7,
                 sigma_beetstra=SIG_B, tang_as_total=False, rescale="eq21", tenneti_conversion=True,
                 beetstra_re="superficial", stokes_closed_drop_voidage=False, alpha_inf_coef=0.413,
-                wy_beta_sign=-1.0, rz_index_reading="n", stokes_coef=10.0, alpha_term3=3.0, rz_step=0.005)
+                wy_beta_sign=-1.0, rz_index_reading="n", stokes_coef=10.0, alpha_term3=3.0, rz_step=0.005, hill_carman=10.0, hill_kr_ln=135 / 64)
 
 ROOTS_PER_SOLVE: list[int] = []   # every solve of the page records its root count here (V4)
 
@@ -148,6 +148,23 @@ def compute(t2, t3, **defect):
     r2 = np.abs(s2 / Fsim - 1)
     M["r2_middle_max_gap"] = float(r2.max())
     M["r2_middle_outside"] = int(np.sum(r2 > band + 0.0005 / (1 - d2c)))
+    # middle row against Hill, Koch and Ladd (2001a) eq. 10 (Kim and Russel, dilute) and eq. 11 (Carman) for the Stokes term, times 1 - phi
+    hill_half = {}
+    for phi_h in (0.1, 0.3, 0.5):
+        best = []
+        for law in ("eq10", "eq11"):
+            F_h = (1 + 3 / math.sqrt(2) * math.sqrt(phi_h) + D["hill_kr_ln"] * phi_h * math.log(phi_h) + 16.456 * phi_h) if law == "eq10" \
+                else D["hill_carman"] * phi_h / (1 - phi_h) ** 3
+            worst = 0.0
+            for (R_h, p_h), v in t2.items():
+                if abs(p_h - phi_h) < 1e-9:
+                    F_mid = (1 - phi_h) * F_h + cf.alpha7(p_h, R_h, with_df=True) * R_h
+                    d_pred = 1 - F_mid * (1 - v[2]) / float(cf.f17(p_h, R_h))
+                    worst = max(worst, abs(d_pred - v[3]) / 0.0005)
+            best.append(worst)
+        hill_half[phi_h] = min(best)
+    M["r2_middle_hill_half_phi01"], M["r2_middle_hill_half_phi03"], M["r2_middle_hill_half_phi05"] = hill_half[0.1], hill_half[0.3], hill_half[0.5]
+    M["r2_middle_hill_half_max"] = max(hill_half.values())
     # bottom row
     f3 = np.where(phi_c <= 0.2, cf.f_wenyu(phi_c, Re_c, D["wenyu_beta"]), cf.f_ergun(phi_c, Re_c, D["ergun_a"], D["ergun_b"]))
     r3 = np.abs(f3 / (1 - d3) / Fsim - 1)
@@ -200,6 +217,7 @@ def compute(t2, t3, **defect):
         M[f"r3_pairs{k}_agree"] = a; M[f"r3_pairs{k}_disagree"] = dd; M[f"r3_pairs{k}_undecided"] = u
         M[f"r3_pairs{k}_total"] = a + dd + u
     M["r3_z_margin"] = float(zmargin)
+    M["r3_pairs_all_total"] = sum(sum(v) for v in cnt.values()); M["r3_pairs_all_undecided"] = sum(v[2] for v in cnt.values())
     M["r3_spread_holds"] = int(cnt["200"][1] == 6 and cnt["1000"][1] == 8 and cnt["200"][0] + cnt["200"][2] + cnt["200"][1] == 6
                                and cnt["1000"][0] + cnt["1000"][1] + cnt["1000"][2] == 8 and cnt["100"][0] >= 3)
     r1000 = [(v[0], v[2]) for (R, p), v in ratios.items() if R == 1049.4]
@@ -214,6 +232,13 @@ def compute(t2, t3, **defect):
     ft_e, sd_e = TF[(100.0, 0.3)]
     sb2 = (abs(math.log(ratios[(105.0, 0.3)][2])) / K_SIGMA) ** 2 - (sd_e / ft_e) ** 2      # z17 = 3: hypot(sigma_B, DeltaF/F) = |ln r|/3
     M["r3_sd_at_z3"] = math.sqrt(sb2) if sb2 > 0 else float("nan")
+    # smallest z at Re ~ 200 (either rescaling) and the Beetstra fractional uncertainty at which that cell's z reaches 3
+    r200 = [(v[1], v[0], (R, p_)) for (R, p_), v in ratios.items() if R == 210.0] + [(v[3], v[2], (R, p_)) for (R, p_), v in ratios.items() if R == 210.0]
+    z_lo, r_lo, c_lo = min(r200)
+    M["r3_z_min_pairs200"] = float(z_lo)
+    ft_l, sd_l = TF[next(k for k in TF if k[0] == 200.0 and abs(k[1] - c_lo[1]) < 1e-9)]
+    sf2 = (abs(math.log(r_lo)) / K_SIGMA) ** 2 - (sd_l / ft_l) ** 2
+    M["r3_sd_spread_flip"] = math.sqrt(sf2) if sf2 > 0 else float("nan")
     M["r3_z_agree_max"] = max(zcorner[c][j][1] for c in agree_cells for j in (0, 1))
     # Tenneti against Tang at Re = 100 (phi <= 0.5) and against Beetstra's recovered data at Re = 105
     conv = D["tenneti_conversion"]

@@ -6480,6 +6480,40 @@
   notes: >-
     Arrived 2026-12-13 via zotero; Zotero key hill2001moderate, item Y94B3WFW.
 
+- file: Hill2001-first-effects-fluid-inertia-ordered-random-arrays-JFM448-213.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    HILL, KOCH and LADD, The first effects of fluid inertia on flows in ordered and random arrays of spheres, J. Fluid Mech. 448, 213-241 (2001)
+  doi: "10.1017/s0022112001005948"
+  verified_by: >-
+    title page read on a render 2026-12-17; not the companion pp. 243-278
+  native_ppi: null
+  pages: 30
+  text_layer: >-
+    scan, no text layer; OCR text in Zotero readable FH5BFJWW.md; read numbers from a render
+  supports:
+    - {case: A1.10, role: "origin-ref", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-17 via zotero.
+
+- file: Beetstra2007-erratum-drag-force-intermediate-reynolds-AIChEJ53-3020.pdf
+  old_names: []
+  kind: paper
+  identity: >-
+    Erratum to BEETSTRA, van der HOEF and KUIPERS, AIChE J. 53(11) 3020 (2007)
+  doi: "10.1002/aic.11300"
+  verified_by: >-
+    page text read 2026-12-17; the erratum names Beetstra et al. pp. 489-501, doi 10.1002/aic.11065; the block is stamped doi 10.1002/aic.11300; the same page carries an unrelated erratum, doi 10.1002/aic.11330
+  native_ppi: null
+  pages: 1
+  text_layer: >-
+    born-digital; equation glyphs garble in pdftotext, read eqs. (1)-(4) from a render
+  supports:
+    - {case: A1.10, role: "erratum to the origin", status: unclaimed}
+  notes: >-
+    Arrived 2026-12-17 via zotero.
+
 - file: Morud1998-analysis-instability-industrial-ammonia-reactor-AIChEJ44-888.pdf
   old_names: []
   kind: paper
