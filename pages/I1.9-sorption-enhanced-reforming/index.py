@@ -7,7 +7,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.7
+#       jupytext_version: 1.19.6
 # ---
 
 # %% [markdown]
@@ -194,7 +194,7 @@ def page_module(page):
 # cannot pin K at the per-cent level. The page uses the correlations of gallery page
 # `C2.1` (attributed there to the same handbook), loaded from that page's `model.py`:
 # $K_{SMR} = \exp(-26830/T + 30.114)$ bar², converted here to atm², and
-# $K_{WGS} = \exp(4400/T - 4.036)$. Which K the authors used is unknown, so every verdict
+# $K_{WGS} = \exp(4400/T - 4.036)$. The authors' K values are not printed, so every verdict
 # below is also evaluated with each K multiplied independently by $1 \pm e$ (the four
 # corners and the centre). **The band $e$ is an assumption**, set in the next cell: twice
 # the 5 % shift `C2.1` applies to the same constants as its own sensitivity. It is chosen,
@@ -363,6 +363,10 @@ def part_r1(c, M):
     nom, band = band_cells(c, dict(T_item="p251_T_C", P_item="p251_P_psig"))
     consistency(c, M, "r1", nom, band, R1_CELLS)
     M["r1_X"] = nom["X"]
+    dry = [c.pn[R1_CELLS[n]] for n in ("H2", "CH4", "CO2", "CO")]
+    half = sum(np.diff(half_unit_interval(s))[0] / 2 for s in dry)
+    M["r1_printed_dry_sum"] = float(sum(float(s) for s in dry))
+    M["r1_dry_sum_allowance"] = float((100 - M["r1_printed_dry_sum"]) / half)
 
 
 def part_r5(c, M):
@@ -417,6 +421,16 @@ def part_r2(c, M):
     M["r2_h2_holds"] = bool(q[:, 0].min() > levels[0])
     M["r2_h2_holds__margin"] = float(abs(levels[0] - q[:, 0].max()))
     lo, hi = q[:, 2].min(), q[:, 2].max()
+    om_r = 1 - half_unit_interval(c.pn["p251_claim_removed_pct"])[1] / 100
+    qr = np.array([r2_quantities(solve_extents(c.case("p251_T_C", om=om_r, k=k)), c)
+                   for k in c.ksets()])
+    M["r2_9995_H2"] = qr[0, 0]
+    M["r2_9995_COx_ppm"] = qr[0, 1]
+    M["r2_h2_holds_rounded"] = bool(qr[:, 0].min() > levels[0])
+    M["r2_h2_holds_rounded__margin"] = float(abs(qr[:, 0].min() - levels[0]))
+    M["r2_cox_holds_rounded"] = bool(qr[:, 1].max() < levels[1])
+    M["r2_cox_holds_rounded__margin"] = float(abs(qr[:, 1].min() / levels[1] - 1))
+    M["_r2_band_rounded"] = qr
     M["r2_conv_verdict"] = "holds" if lo > levels[2] else ("fails" if hi < levels[2] else "undecided")
     M["r2_conv_verdict__margin"] = float(min(abs(levels[2] - lo), abs(hi - levels[2])))
     M["_r2_band"] = q
@@ -695,13 +709,15 @@ say("At 450 °C and 50 psig with $f = 0$ the re-solve gives χ/4 = <<c:.2f>> % "
     "($X_{CH_4}$ <<x:.2f>> %) against the printed \"28.0%\", and dry H2, CH4, CO2 and CO of "
     "<<h:.2f>>, <<m:.2f>>, <<o2:.2f>> and <<o:.3f>> % against the printed 52.8, 33.8, 12.9 "
     "and 0.34 % (gaps <<gh:+.2f>>, <<gm:+.2f>>, <<go2:+.2f>> and <<go:+.3f>> points). With the "
-    "assumed ±<<b:.0f>> % K band in both constants, <<n:d>> of <<t:d>> printed cells are consistent (smallest overlap <<mg:.3f>> "
-    "points). Only <<nr:d>> of <<t:d>> round to the printed string at the centre K, which is "
+    "assumed ±<<b:.0f>> % K band in both constants, <<n:d>> of <<t:d>> printed cells are consistent, each tested alone (smallest overlap "
+    "<<mg:.3f>> points); the four printed dry fractions sum to <<ps:.2f>> %, <<al:.2f>> of their "
+    "rounding allowance short of 100, so no K reproduces all at once. Only <<nr:d>> of <<t:d>> round to the printed string at the centre K, which is "
     "what an unprinted K allows: the cells move by tenths of a point inside the band.",
     c=M["r1_chi4"], x=M["r1_X"], h=M["r1_H2"], m=M["r1_CH4"], o2=M["r1_CO2"], o=M["r1_CO"],
     gh=M["r1_gap_H2"], gm=M["r1_gap_CH4"], go2=M["r1_gap_CO2"], go=M["r1_gap_CO"],
     n=M["r1_n_consistent"], t=len(R1_CELLS), mg=M["r1_n_consistent__margin"],
-    nr=M["r1_n_round"], b=100 * C0.band)
+    nr=M["r1_n_round"], b=100 * C0.band,
+    ps=M["r1_printed_dry_sum"], al=M["r1_dry_sum_allowance"])
 
 # %% [markdown]
 # ### R2: "> 95%" H2 and "< 100 ppm" carbon oxides at 99.9 % removal (p. 251)
@@ -726,7 +742,11 @@ say("At 99.9 % removal ($1-f$ = 1e-3) the re-solve gives dry H2 <<h:.2f>> % (K b
     "short.\n"
     "- χ/4 above 80 % at 99.9 %: **<<v3>>**; the band straddles 80 % (<<vm:.2f>> points to "
     "its nearer edge). Clause (a), \"> 80%\" at 450 °C, has no removal condition and holds: "
-    "χ/4 reaches 80 % at $1-f$ = <<ov:.3e>>; the \"when\" clause governs (b) only.",
+    "χ/4 reaches 80 % at $1-f$ = <<ov:.3e>>; the \"when\" clause governs (b) only.\n\n"
+    "Read as a rounded number, 99.9 % reaches $1-f$ = 0.0005: there the dry H2 is <<h5:.3f>> %, "
+    "above 95 % across the K band, and the carbon oxides are <<p5:.1f>> ppm, above 100 ppm "
+    "across the band.",
+    h5=M["r2_9995_H2"], p5=M["r2_9995_COx_ppm"],
     h=M["r2_999_H2"], hl=q[:, 0].min(), hh=q[:, 0].max(), p=M["r2_999_COx_ppm"],
     pl=q[:, 1].min(), ph=q[:, 1].max(), c=M["r2_999_chi4"], cl=q[:, 2].min(), ch=q[:, 2].max(),
     oh=M["r2_om_star_H2"], oc=M["r2_om_star_COx_ppm"], ocm=M["r2_om_star_COx_ppm_band_max"],
@@ -870,7 +890,7 @@ BOUNDS = {"v1_route_gap": (None, 1e-10, "tolerance", "route A against route B, n
           "v4_tol_effect": (None, 1e-8, "tolerance", "newton tol and backward_tol 1e-8 against 1e-12", False)}
 MARGINS = {"r1_n_consistent": 0.01, "r1_n_round": 1e-6, "r5_n_consistent": 0.01,
            "r5_n_round": 1e-3, "r5_n_consistent_band5": 0.005, "r4_n_p55": 0.05, "r4_n_p50": 0.05, "r2_cox_holds": 0.1,
-           "r2_h2_holds": 0.1, "r2_conv_verdict": 0.1, "r3_645_in_table1_interval": 0.5,
+           "r2_h2_holds": 0.1, "r2_h2_holds_rounded": 0.1, "r2_cox_holds_rounded": 0.1, "r2_conv_verdict": 0.1, "r3_645_in_table1_interval": 0.5,
            "r3_645_in_other_interval": 0.5}
 EXACT = {"r4_direct_n55_centre", "r4_direct_n55_band_max"}
 
@@ -934,6 +954,7 @@ DEFECTS = [
     printed_row("p251_f0_CO_pct", "0.44", ("r1",)),
     printed_row("p251_claim_COx_ppm", "300", ("r2",)),
     printed_row("p251_claim_H2_pct", "93", ("r2",)),
+    printed_row("p251_claim_H2_pct", "97", ("r2",)),
     printed_row("p251_claim_conv_pct", "75", ("r2",)),
     printed_row("p251_claim_removed_pct", "99.99", ("r2",)),
     ("route B: one O per sorbed CO2", replace(C0, o_sorbed=1.0), ("v13",)),
@@ -985,7 +1006,9 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 say("**Re-solving Eqs. 7 to 10 reproduces the paper's equilibrium numbers when its unprinted "
     "K is allowed an assumed band, but three statements do not follow as worded.**\n\n"
     "1. The printed states are consistent under an assumed ±<<b:.0f>> % band in both K "
-    "(chosen, not measured): <<n1:d>> of 5 cells of the $f = 0$ state of p. 251 and <<n5:d>> "
+    "(chosen, not measured): <<n1:d>> of 5 cells of the $f = 0$ state of p. 251, each tested "
+    "alone (the four printed dry fractions sum to <<ps:.2f>> %, <<al:.2f>> of their rounding "
+    "allowance short of 100, so no K reproduces all at once), and <<n5:d>> "
     "of 4 of Table 1's 645 °C row; at the centre K <<r1:d>> of 5 and <<r5:d>> of 4 round; at "
     "±<<bn:.0f>> % <<n5b:d>> of 4.\n"
     "2. Table 1's \"CH4 Conversion\" is the carbon-based conversion, not the χ/4 the text "
@@ -995,15 +1018,19 @@ say("**Re-solving Eqs. 7 to 10 reproduces the paper's equilibrium numbers when i
     "3. The 450 °C row labelled 55 psig carries the 50 psig numbers (an inference from the "
     "printed cells): <<n50:d>> of 4 cells match the p. 251 (50 psig) values and <<n55:d>> of 4 "
     "match them moved to 55 psig.\n"
-    "4. \"> 95%\" H2 and \"< 100 ppm\" carbon oxides need more removal than the stated 99.9 %: "
+    "4. \"< 100 ppm\" carbon oxides need more removal than the stated 99.9 %, and \"> 95%\" H2 is "
+    "missed only if 99.9 % is read as exact: "
     "the dry carbon oxides are <<p:.0f>> ppm at 99.9 %, not \"< 100 ppm\" (at least <<r:.2f>> "
     "times the bound in the band; 100 ppm needs $1-f$ ≤ <<oc:.2e>>), and the dry H2 is "
-    "<<h:.2f>> %, not \"> 95%\" (95 % needs $1-f$ ≤ <<oh:.2e>>). Both verdicts hold across the "
-    "K band. Clause (a), \"> 80%\" at 450 °C, has no removal condition and holds: χ/4 reaches "
+    "<<h:.2f>> %, not \"> 95%\" (95 % needs $1-f$ ≤ <<oh:.2e>>). Read as a rounded number, "
+    "99.9 % reaches $1-f$ = 0.0005: the dry H2 is <<h5:.3f>> %, above 95 % across the K band, "
+    "and the carbon oxides are <<p5:.1f>> ppm, above 100 ppm across the band. Clause (a), \"> 80%\" at 450 °C, has no removal condition and holds: χ/4 reaches "
     "80 % at $1-f$ = <<ov:.3e>>. At exactly 99.9 % the conversion is <<v3>> within the band.\n\n"
     "Out of scope, not judged: the SERP column's dynamics, kinetics, sorbent capacity at "
     "450 °C and the cycle, none of which the paper prints (Figs. 4 and 5 are at 400 °C).",
     n1=M["r1_n_consistent"], n5=M["r5_n_consistent"], r1=M["r1_n_round"],
+    ps=M["r1_printed_dry_sum"], al=M["r1_dry_sum_allowance"],
+    h5=M["r2_9995_H2"], p5=M["r2_9995_COx_ppm"],
     r5=M["r5_n_round"], b=100 * C0.band, bn=100 * C0.band_narrow, n5b=M["r5_n_consistent_band5"],
     mc=M["r3_645_in_other_interval__margin"], n50=M["r4_n_p50"], n55=M["r4_n_p55"],
     p=M["r2_999_COx_ppm"], r=q[:, 1].min() / C0.num("p251_claim_COx_ppm"),

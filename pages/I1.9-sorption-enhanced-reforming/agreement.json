@@ -3,7 +3,7 @@
   "format": 2,
   "env": {
     "pymrm": "3.4.1",
-    "numpy": "2.5.3",
+    "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
     "threads": "1"
@@ -76,6 +76,16 @@
       "value": 28.263300877627152,
       "rtol": 1e-06
     },
+    "r1_printed_dry_sum": {
+      "kind": "value",
+      "value": 99.83999999999999,
+      "rtol": 1e-06
+    },
+    "r1_dry_sum_allowance": {
+      "kind": "value",
+      "value": 1.0322580645162318,
+      "rtol": 1e-06
+    },
     "r2_999_H2": {
       "kind": "value",
       "value": 94.12914897702407,
@@ -121,6 +131,28 @@
       "kind": "exact",
       "value": false,
       "margin": 0.3332233284721866,
+      "min_margin": 0.1
+    },
+    "r2_9995_H2": {
+      "kind": "value",
+      "value": 95.95428524874679,
+      "rtol": 1e-06
+    },
+    "r2_9995_COx_ppm": {
+      "kind": "value",
+      "value": 132.2875625243053,
+      "rtol": 1e-06
+    },
+    "r2_h2_holds_rounded": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.444405144151375,
+      "min_margin": 0.1
+    },
+    "r2_cox_holds_rounded": {
+      "kind": "exact",
+      "value": false,
+      "margin": 0.31119685724437285,
       "min_margin": 0.1
     },
     "r2_conv_verdict": {
@@ -509,6 +541,14 @@
       "printed alpha 6 -> 6.5",
       "K_WGS replaced by 1/K_WGS"
     ],
+    "r1_printed_dry_sum": [
+      "printed p251_f0_H2_pct 52.8 -> 54.8",
+      "printed p251_f0_CO_pct 0.34 -> 0.44"
+    ],
+    "r1_dry_sum_allowance": [
+      "printed p251_f0_H2_pct 52.8 -> 54.8",
+      "printed p251_f0_CO_pct 0.34 -> 0.44"
+    ],
     "r2_999_H2": [
       "printed p251_P_psig 50 -> 55",
       "pressure passed as the psig number in atm",
@@ -522,7 +562,8 @@
       "pressure passed as the psig number in atm",
       "printed alpha 6 -> 6.5",
       "K_WGS replaced by 1/K_WGS",
-      "printed p251_claim_H2_pct 95 -> 93"
+      "printed p251_claim_H2_pct 95 -> 93",
+      "printed p251_claim_H2_pct 95 -> 97"
     ],
     "r2_999_COx_ppm": [
       "printed p251_P_psig 50 -> 55",
@@ -566,6 +607,31 @@
     ],
     "r2_h2_holds": [
       "printed p251_claim_H2_pct 95 -> 93",
+      "printed p251_claim_removed_pct 99.9 -> 99.99"
+    ],
+    "r2_9995_H2": [
+      "printed p251_P_psig 50 -> 55",
+      "pressure passed as the psig number in atm",
+      "printed alpha 6 -> 6.5",
+      "95 % H2 tested on the wet basis",
+      "K_WGS replaced by 1/K_WGS",
+      "printed p251_claim_removed_pct 99.9 -> 99.99"
+    ],
+    "r2_9995_COx_ppm": [
+      "printed p251_P_psig 50 -> 55",
+      "pressure passed as the psig number in atm",
+      "printed alpha 6 -> 6.5",
+      "K_WGS replaced by 1/K_WGS",
+      "printed p251_claim_removed_pct 99.9 -> 99.99"
+    ],
+    "r2_h2_holds_rounded": [
+      "pressure passed as the psig number in atm",
+      "95 % H2 tested on the wet basis",
+      "K_WGS replaced by 1/K_WGS",
+      "printed p251_claim_H2_pct 95 -> 97"
+    ],
+    "r2_cox_holds_rounded": [
+      "printed p251_claim_COx_ppm 100 -> 300",
       "printed p251_claim_removed_pct 99.9 -> 99.99"
     ],
     "r2_conv_verdict": [
@@ -751,7 +817,7 @@
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 24,
+    "recorded": 24
   }
 }

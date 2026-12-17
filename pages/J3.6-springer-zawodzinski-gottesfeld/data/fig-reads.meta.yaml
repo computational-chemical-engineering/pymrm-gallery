@@ -29,8 +29,8 @@ acquisition:
     These are figure reads, not printed numbers. read_error is the half-width of the
     drawn line plus one pixel of frame calibration, rounded up: 0.05 for Fig. 3 and 0.10
     for Fig. 4. The Fig. 3 read decides only between Eq. 21 and Eq. 20, which differ by a
-    factor of 3; the Fig. 4 curve may not be the Table I case (its caption holds gas flow
-    rates constant at nu_H = 1 at 1 A/cm2), so that read is illustrative only.
+    factor of 3; Fig. 4's caption (nu_H = 1 at 1 A/cm2) contradicts the text (p. 2338: "The J = 0.5 A/cm2
+    curve, corresponding to the values of Table I"); the page follows the text, which Eq. 8 supports.
 
 conditions: >
   Fig. 3 at 30 C (Nafion 117). Fig. 4 at T_cell = T_satA = T_satC = 80 C, J = 0.5 A/cm2; its

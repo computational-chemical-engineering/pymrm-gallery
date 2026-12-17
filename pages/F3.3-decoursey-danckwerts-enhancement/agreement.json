@@ -3,7 +3,7 @@
   "format": 2,
   "env": {
     "pymrm": "3.4.1",
-    "numpy": "2.5.3",
+    "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
     "threads": "1"
@@ -448,6 +448,20 @@
       "kind": "value",
       "value": -0.0011551751463127053,
       "rtol": 1e-06
+    },
+    "r2_at_f31_M_abs": {
+      "kind": "bound",
+      "value": 0.0011551751463127053,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "size of the E_a = 100 Eq. (21) error at F3.1's worst M, in points"
+    },
+    "r2_ea100_errest": {
+      "kind": "bound",
+      "value": 0.006030206044059128,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "Richardson estimate of the E_a = 100 worst error, in points"
     },
     "r2_share_of_f31": {
       "kind": "value",
@@ -1178,6 +1192,14 @@
       "(E_a - 1)^1 under M^2/4 in Eq. (21)"
     ],
     "r2_at_f31_M_pct": [
+      "Danckwerts weight e^-theta (the 1/M dropped)",
+      "(E_a - 1)^1 under M^2/4 in Eq. (21)"
+    ],
+    "r2_at_f31_M_abs": [
+      "Danckwerts weight e^-theta (the 1/M dropped)",
+      "(E_a - 1)^1 under M^2/4 in Eq. (21)"
+    ],
+    "r2_ea100_errest": [
       "Danckwerts weight e^-theta (the 1/M dropped)",
       "(E_a - 1)^1 under M^2/4 in Eq. (21)"
     ],

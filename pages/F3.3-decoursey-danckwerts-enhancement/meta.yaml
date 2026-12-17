@@ -45,7 +45,7 @@ adds: >
 agreement: >
   Over the paper's 12 cases the worst error of Eq. (21) against the exact Danckwerts model
   is 6.2705 <!-- claim: r1_worst_abs_pct --> % in magnitude, so the prediction "within about
-  12 per cent" holds with a margin of 1.9137 <!-- claim: r1_margin -->. Recomputing Table 1
+  12 per cent" holds with a margin of 1.9137 <!-- claim: r1_margin --> (the bound divided by the worst error). Recomputing Table 1
   with the exact Higbie average, 2 <!-- claim: r4_n_round --> of 7 printed corrections round
   from the recomputed value and 7 <!-- claim: r4_n_allow --> of 7 are within the charts'
   stated accuracy plus half a unit.

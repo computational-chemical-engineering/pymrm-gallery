@@ -7,7 +7,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.7
+#       jupytext_version: 1.19.6
 # ---
 
 # %% [markdown]
@@ -132,7 +132,7 @@ def say(text, **v):
 # | (6) | $\{Z\} = \{\varphi\}(e^{\{\varphi\}} = \{I\})^{-1}$, $\{\varphi\} = \frac{RT N_{Total}}{P_{Total}}\{Kc\}^{-1}$ | "=" for "−" (M3), confirmed by Eq. (7) |
 # | (7) | $\{Z\} \cong \{I\} - \frac12\{\varphi\} + \frac1{12}\{\varphi\}^2$ | the series of Eq. (6) |
 # | (3), (8) | $Sh = g(Re)Sc^q$, $Kc = \nu^r g(Re) D^{1-q}/d_h$ | $q$, $r$ not given (M4); $q = r = 1/3$, as both branches of Eq. (9) are standard forms with $Sc^{1/3}$ |
-# | (9) | $g(Re) = 1.62\,(d_{Equivalent}Re/L)^{1/3}$ for $Re \le 2100$; $0.026\,Re^{0.80}$ above | the laminar branch is the Lévêque coefficient averaged over $0..L$ |
+# | (9) | $g(Re) = 1.62\,(d_{Equivalent}Re/L)^{1/3}$ for $Re \le 2100$; $0.026\,Re^{0.80}$ above | the laminar branch is the Lévêque coefficient averaged over $0..L$; the paper defines neither $L$ nor $d_{Equivalent}$, the module length is the page's reading |
 # | (13) | $CPC = 1 - \frac{H_2flux}{\pi^{Membrane}\,\Delta\sqrt{P_{H_2}}\big|^{Bulk}}$ | with Sieverts' law, $CPC = 1 - \frac{\sqrt{x_s} - \sqrt\theta}{\sqrt{x_b} - \sqrt\theta}$ |
 #
 # **M5, the reference state of Eq. (6).** Film theory gives $Z = \varphi(e^\varphi - 1)^{-1}$
@@ -179,7 +179,7 @@ def say(text, **v):
 # **Assumptions (not the paper's).** The Schmidt number of H2:N2 50:50 at 400 °C enters only
 # to turn a Graetz number into a length, $L/d = Re\,Sc/Gz$, and the wall Reynolds number; the
 # page uses the range 0.25 to 0.45, an estimate from typical gas properties, not a value
-# read from any source. The mixture viscosity for the M9 length is likewise an assumed
+# read from any source. The mixture viscosity for the tube-length question is likewise an assumed
 # typical gas value; the length is proportional to it. Every conclusion that rests on them
 # carries its range.
 
@@ -219,7 +219,7 @@ THETA = num(PN, "t5_pperm_bar") / P_FEED_TC       # permeate/feed pressure ratio
 GZ_TC, DA_TC = 500.0, 25.0                        # page's test condition
 BETA = 2.0 * DA_TC / (LEVEQUE_AVG * GZ_TC ** (1.0 / 3.0))   # film beta with Eq. (9)'s average
 SC_RANGE = (0.25, 0.45)                           # assumption, see the text
-MU_ASSUMED = 3.0e-5                               # Pa s, assumed mixture viscosity (M9 only)
+MU_ASSUMED = 3.0e-5                               # Pa s, assumed mixture viscosity (tube-length question only)
 M_MIX = 0.5 * 2.016e-3 + 0.5 * 28.013e-3          # kg/mol, H2:N2 50:50
 TC_LEVELS = ((50, 100), (100, 200), (200, 400))   # (radial cells, axial steps), both refined by 2
 SW_LEVELS = ((25, 50), (50, 100), (100, 200))     # the same for the Gz sweep
@@ -284,7 +284,7 @@ class Cfg:
     film_r5: str = "printed"     # R5: Eq. (1) with Eq. (6) as printed
     g_stefan: bool = True        # zero-flux closed form with (1 - theta)
     f10_pperm: float = 101.0     # kPa, permeate H2 partial pressure of the Fig. 10 consistency check
-    mu: float = MU_ASSUMED       # Pa s, assumed viscosity (M9)
+    mu: float = MU_ASSUMED       # Pa s, assumed viscosity (tube-length question)
     sc: tuple = SC_RANGE         # assumed Schmidt range
     beta_r2: float = BETA        # the fixed film beta of the R2 sweep
     scheme: str = "bdf2"         # axial step
@@ -424,7 +424,7 @@ def part_r5(c, M):
 
 
 def part_r6(c, M):
-    """Fig. 10 (figure reads): membrane permeance implied by Eq. (10); the M9 length."""
+    """Fig. 10 (figure reads): membrane permeance implied by Eq. (10); the tube-length question."""
     rd = c.rd
     p = rd["P_feed_bar"].to_numpy() * 1e5
     n, k = rd["model_flux_mol_m2_s"].to_numpy(), rd["model_CPC"].to_numpy()
@@ -728,7 +728,7 @@ fig.tight_layout(); plt.show()
 # At $x_{H_2} = 1$ there is no film, so CPC = 0 and the membrane permeance is the printed flux
 # over the Sieverts driving force at the caption's pressures. For a bulk-limited membrane the
 # permeance scales as $1/\delta$; the thicknesses are the simulation's set values, the fluxes
-# are rounded results.
+# are printed with an approximately-equal sign.
 
 # %%
 for d in (5, 15, 50, 100):
@@ -767,7 +767,7 @@ say("R5: at TC the exact film gives CPC <<e:.5f>>, Eq. (1) with Eq. (6) as print
 # give one permeance at every feed pressure. The model points are means of inlet and outlet
 # fluxes and the experiments used a sweep gas (p. 623), so the permeate H2 pressure is not
 # known: the page also asks whether any constant permeate H2 pressure equalises the two
-# ends. M9: with a removed H2 fraction $r$, a tube needs $L = r\,Re\,\mu\,x_{in}/(4NM)$,
+# ends. The tube-length question: with a removed H2 fraction $r$, a tube needs $L = r\,Re\,\mu\,x_{in}/(4NM)$,
 # independent of $d$ (an annulus with one permeable wall needs more).
 
 # %%
@@ -775,7 +775,7 @@ say("Implied $\\pi^{Membrane}$: <<a:.3f>> at the first guide and <<b:.3f>> mmol 
     "at the last, a drop of <<d:.2f>> % against a reading error of <<e:.2f>> % (<<r:.2f>> times). "
     "A constant permeate H2 pressure of <<pe:.2f>> kPa (one root between zero and the lowest bulk "
     "H2 pressure) would equalise the two ends, and leaves a spread of <<sp:.2f>> % over the four "
-    "guides. M9: with the model flux read at 20 bar, the printed $Re$ and an assumed "
+    "guides. The tube-length question: with the model flux read at 20 bar, the printed $Re$ and an assumed "
     "viscosity, the printed depletion range needs a tube <<l1:.2f>> to <<l2:.2f>> mm long; the "
     "page does not decide which of $Re$, the flux basis or the depletion means something else.",
     a=M["r6_pi_first"], b=M["r6_pi_last"], d=M["r6_drop_pct"], e=M["r6_read_err_pct"],

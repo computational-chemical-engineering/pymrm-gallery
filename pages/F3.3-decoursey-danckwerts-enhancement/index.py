@@ -7,7 +7,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.7
+#       jupytext_version: 1.19.6
 # ---
 
 # %% [markdown]
@@ -116,9 +116,9 @@ def say(text, **v):
 # constant in time: "the approximation comes chiefly from treating $B_i/B_0$ as though it
 # were constant with time" (p. 1869). The result, Eq. (21), is explicit in $E$, unlike
 # the film-model relation of Van Krevelen and Hoftijzer (`F3.2`) and the Higbie relation
-# of Hikita and Asai, Eq. (23). The paper then compares Eq. (21) with Brian et al.'s
-# Higbie numbers (Tables 1 and 2) and argues from the closeness of the Higbie and
-# Danckwerts models to the 12 per cent prediction above.
+# of Hikita and Asai, Eq. (23). The paper takes its 12 per cent from Hikita and Asai's
+# comparison of Eq. (23) with Brian et al.'s Higbie numbers, on the closeness of the two
+# models, and then compares Eq. (21) with the same numbers (Tables 1 and 2).
 #
 # `F3.1` compares Eq. (21) with the exact **film** model and finds its worst error there
 # at $E_i = 100$. This page compares it with the model it was derived for. Not covered:
@@ -489,6 +489,8 @@ def part_big(c, M):
     M["_r2_ea100_interior"] = all(v[2] for v in res)
     m31 = F31["decoursey_worst_ha"] ** 2
     M["r2_at_f31_M_pct"] = extrap([err21(h, EA_BIG, c)[0](m31) for h in H])["extrapolated"]
+    M["r2_at_f31_M_abs"] = abs(M["r2_at_f31_M_pct"])
+    M["r2_ea100_errest"] = extrap([v[1] for v in res])["error_estimate"]
     M["r2_share_of_f31"] = M["r2_ea100_worst_pct"] / F31["decoursey_worst_error_pct"]
 
 
@@ -703,12 +705,12 @@ plt.show()
 say("At $E_a$ = 6, $D_B/D_A$ = 1, $M$ = 24 the Danckwerts mean of $b(0)$ and "
     "$(E_a - E_D)/(E_a - 1)$ differ by <<g:.1e>> on the finest level, falling at order "
     "<<o:.3f>> to <<x:.1e>> extrapolated. At $E_a$ = 100 the worst error of Eq. (21) against "
-    "the Danckwerts model is <<w:.3f>> % at $M$ = <<m:.4g>>; `F3.1` finds <<f:.3f>> % against the "
+    "the Danckwerts model is <<w:.3f>> % (Richardson estimate <<ee:.4f>> points) at $M$ = <<m:.4g>>; `F3.1` finds <<f:.3f>> % against the "
     "film model at $M = \\mathrm{Ha}^2$ = <<mf:.4g>>, where the Danckwerts error is <<a:.3f>> %. "
     "At `F3.1`'s own worst point Eq. (21) is thus <<a:.2e>> % from the Danckwerts model "
     "though <<f:.3f>> % above the film model: `F3.1`'s figure is the difference between the "
     "film and surface-renewal models. (The ratio of the two worsts, <<s:.3f>>, is at different $M$.)",
-    g=M["r2_idgap_finest"], o=M["r2_idgap_order"], x=M["r2_idgap_ext"], w=M["r2_ea100_worst_pct"],
+    g=M["r2_idgap_finest"], o=M["r2_idgap_order"], x=M["r2_idgap_ext"], w=M["r2_ea100_worst_pct"], ee=M["r2_ea100_errest"],
     m=M["r2_ea100_worst_M"], f=F31["decoursey_worst_error_pct"], mf=F31["decoursey_worst_ha"] ** 2,
     a=M["r2_at_f31_M_pct"], s=M["r2_share_of_f31"])
 
@@ -789,7 +791,7 @@ say("<<a:d>> of 24 printed range ends are within the charts' allowance of the ex
 say("The largest difference, $100\\,(E_H/E_D - 1)$, is <<w:.4f>> % at $M$ = <<m:.5f>> (root of "
     "the analytic derivative; interior: <<i>>): the premise holds (<<h>>). "
     "Against the exact second-order model, Eq. (21) stays within <<r:.3f>> %, so the paper's "
-    "12 per cent, built by adding its Higbie corrections to that premise, was loose by a factor "
+    "12 per cent, taken over from Hikita and Asai's agreement of Eq. (23) with Brian et al.'s Higbie numbers on the strength of that premise, was loose by a factor "
     "of <<f:.3f>>.",
     w=M["r6_pfo_worst_pct"], m=M["r6_pfo_worst_M"], i=M["_r6_interior"], h=M["r6_premise_holds"],
     r=M["r1_worst_abs_pct"], f=M["r1_margin"])
@@ -842,6 +844,8 @@ STRUCTURAL = {"c_e20_residual": "Eq. (21) is the positive root of Eq. (20) squar
               "r6_pfo_worst_M": "two closed forms, sqrt(1 + M) and Eq. (23) with f = 1"}
 BOUNDS = {"c_e20_residual": (None, 1e-14, "identity", STRUCTURAL["c_e20_residual"]),
           "r1_max_errest": (None, 0.01, "chosen", "Richardson error estimate of the 12 worst errors, in points; the margin to 12 % is near 6 points"),
+          "r2_ea100_errest": (None, 0.01, "chosen", "Richardson estimate of the E_a = 100 worst error, in points"),
+          "r2_at_f31_M_abs": (None, 0.01, "chosen", "size of the E_a = 100 Eq. (21) error at F3.1's worst M, in points"),
           "r1_order_min": (1.8, 2.5, "theory", "second order in cells and steps; pre-asymptotic up to about 2.4"),
           "r1_order_max": (1.8, 2.5, "theory", "second order in cells and steps; pre-asymptotic up to about 2.4"),
           "r2_idgap_finest": (None, 2e-5, "theory", "exact identity at r = 1, discretisation O(h^2) on 400 cells"),
