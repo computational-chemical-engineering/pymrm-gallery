@@ -639,7 +639,8 @@ def part_exit(cfg, M):
     comp = 0.0
     for kw in ({"tol": 1e-12}, {"permc": "MMD_AT_PLUS_A"}):
         run = front_run(cc, H_LAD[-2], DT_H, obs, **kw)
-        comp = max(comp, max(abs(ex(run, t) - ex(hv[H_LAD[-2]], t)) for t in TOBS))
+        comp = max(comp, max(float(np.max(np.abs(np.asarray(run[1].obs[t][0]) - np.asarray(hv[H_LAD[-2]][1].obs[t][0]))))
+                             for t in TOBS))
     M["v3_companion"] = comp
     dmin = min(M[f"_exit_finest_diff_t{t:g}"] for t in TOBS)
     M["v3_companion_over_diff"] = comp / dmin if dmin > 0 else float("nan")
@@ -940,8 +941,8 @@ say("**The peak.** The model's exit peak is $y_-(z_r)$ on its front, integrated 
     "orders <<o1:.4f>> to <<o2:.4f>> and extrapolates to <<pe:.8f>>; eq 59 (corrected) gives "
     "<<p59:.8f>>, a distance of <<r:.4f>> error estimates (the error at $\\Delta t = 10^{-3}$ is "
     "<<e3:.2e>>). This checks the closed form and its correction, not a second route to the peak; "
-    "the independent route is the box scheme on the characteristic grid (V2 below), which uses no "
-    "closed form. Across the $h$ ladder the peak differs by at most 1e-12 (here <<hd:.1e>>): "
+    "the box scheme on the characteristic grid (V2 below) uses no closed form, but takes its front "
+    "values from the same eqs 50 to 53. Across the $h$ ladder the peak differs by at most 1e-12 (here <<hd:.1e>>): "
     "the front ODEs see no grid. The long-bed limit eq 34 gives <<p34:.6f>>, <<g:.5f>> higher "
     "(<<e34:.1f>> error estimates of the peak): "
     "<<gf:.2%>> of the excursion <<ex:.6f>> above the initial exit temperature <<yi:.6f>>. "
@@ -959,8 +960,8 @@ say("**The exit history.** Among the <<n:d>> increments between sampled exit val
     "<<d2:.3f>>), the exit values at $t$ = 1.6, 1.9, 1.98 are <<a:.6f>>, <<b:.6f>>, <<c:.6f>> "
     "against <<ac:.6f>>, <<bc:.6f>>, <<cc:.6f>> from the characteristics, at most <<w:.2f>> error "
     "estimates apart (largest estimate <<ee:.1e>>). Separate runs at $N$ = 800 with Newton tolerance "
-    "$10^{-12}$ or a second ordering change the exit samples by less than 1 % of the smallest "
-    "finest-grid difference (here <<cp:.1e>>). The "
+    "$10^{-12}$ or a second ordering change the state at the three output times by less than 1 % of the smallest "
+    "finest-grid difference of the exit samples (here <<cp:.1e>>). The "
     "critical length where the front first exceeds $1 + \\beta$ is $z_{cr}$ = <<zc:.6f>> "
     "(closed form), and <<zm:.6f>> from the model's front history (<<zr:.2f>> error estimates).",
     n=len(inc), nr=n_rise, h1=M["v3_h_order_min"], h2=M["v3_h_order_max"],
@@ -973,7 +974,7 @@ say("**The exit history.** Among the <<n:d>> increments between sampled exit val
 # %% [markdown]
 # ### R4: where the simple expression fails
 #
-# Eq 59 (validated by the model in R3) against eq 34 over $\theta$ in [0.97, 0.999] for
+# Eq 59 (checked against the front ODEs in R3 and V2) against eq 34 over $\theta$ in [0.97, 0.999] for
 # $\gamma = 12$, $\beta = 0.15$ and three bed lengths.
 
 # %%
@@ -1237,11 +1238,11 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # %%
 say("- **Eq 59 is the peak.** The model's exit peak $y_-(z_r)$ on its front, extrapolated in "
     "$\\Delta t$, is <<pe:.8f>> against eq 59's <<p59:.8f>>: <<r:.2f>> of its error estimates "
-    "(<<e:.1e>>), a check of the closed form and its correction; the box scheme is the second "
-    "route. Corrected eq 59 (M2) predicts the finite-bed exit peak at the tested points.\n"
-    "- **Eq 34 is an upper limit, not the finite-bed peak.** At T it is <<g:.5f>> high "
-    "(<<gf:.2%>> of the excursion). For $z_r$ = 2 on the R4 interval it exceeds the peak by more than 0.01 below $\\theta$ = "
-    "<<t1:.5f>> and by more than 0.1 below <<t2:.5f>>; at $\\theta$ = 0.97 it gives <<a:.3f>> against "
+    "(<<e:.1e>>), a check of the closed form and its correction; the box scheme repeats that "
+    "check with a second code. Corrected eq 59 (M2) predicts the finite-bed exit peak at the tested points.\n"
+    "- **Eq 34 is an upper limit, not the finite-bed peak.** At the printed condition it is <<g:.5f>> high "
+    "(<<gf:.2%>> of the excursion). For $\\theta$ in [0.97, 0.999] and a bed of length 2, eq 34 exceeds eq 59 by 0.01 at $\\theta$ = "
+    "<<t1:.5f>> and by 0.1 at <<t2:.5f>>, and by more at lower $\\theta$; at $\\theta$ = 0.97 it gives <<a:.3f>> against "
     "<<b:.3f>> ($z_r$ = 2) and <<c:.3f>> ($z_r$ = 1). The gap closes asymptotically exponentially with length, at "
     "<<k:.4f>> per unit between $z_r$ = 4 and 5 against the limiting rate $f(\\theta + \\beta)$ = <<fr:.4f>>.\n"
     "- **The peak is independent of $v_c$** by construction (spread at most 1e-12, here <<ps:.0e>>). "

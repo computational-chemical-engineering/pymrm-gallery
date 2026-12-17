@@ -294,13 +294,14 @@ def study(par=PAR, hc_basis=2.0, o2_consumed=True, n=N_CELLS, power=2,
             err.append(np.array(x) - g.conversion_pct.to_numpy())
         cur = [c for c, _ in obs[obs.figure == fig].groupby("curve")]
         errA = err[cur.index("A")]
+        cmeans = np.array([e.mean() for e in err])
         err = np.concatenate(err)
-        m[f"bias_se_fig{fig}_pp"] = float(err.std(ddof=1) / np.sqrt(err.size))
+        m[f"bias_se_fig{fig}_pp"] = float(cmeans.std(ddof=1) / np.sqrt(cmeans.size))
         if fig == 20:
             m["rms_20A_pp"] = float(np.sqrt(np.mean(errA ** 2)))
             m["bias_20A_pp"] = float(errA.mean())
         m[f"rms_fig{fig}_pp"] = float(np.sqrt(np.mean(err ** 2)))
-        m[f"bias_fig{fig}_pp"] = float(err.mean())
+        m[f"bias_fig{fig}_pp"] = float(cmeans.mean())
     # discretisation: pymrm against the solve_ivp march, and its observed order
     gaps = []
     for _, ln in lines.iterrows():
@@ -434,7 +435,7 @@ display(Markdown(
 display(Markdown(
     f"The mean misses are {base['bias_fig19_pp']:+.2f} ± {base['bias_se_fig19_pp']:.2f} "
     f"(CO) and {base['bias_fig20_pp']:+.2f} ± {base['bias_se_fig20_pp']:.2f} "
-    "(propylene) percentage points, mean ± standard error. Figure 20 curve A dominates the "
+    "(propylene) percentage points: the mean of the seven curve means ± the standard error over curves. Figure 20 curve A dominates the "
     f"propylene miss (root mean square {base['rms_20A_pp']:.1f}, mean "
     f"{base['bias_20A_pp']:+.1f}), while the model matches the authors' own line for that "
     f"curve to {base['dev_20A_dex']:+.3f} dex in $a$: that miss is the paper's own."))
@@ -505,7 +506,7 @@ claims.bound("order_max", base["order_max"], min=0.9, max=1.1, basis="theory")
 claims.bound("finest_difference_pp", base["finest_difference_pp"], min=1e-9, basis="theory",
              note="at least 1e3 times round-off of a percentage")
 
-ROW_EXP1 = "adsorption-group exponent 1 in the maximum (no root: d ln r/dCO > 0)"
+ROW_EXP1 = "adsorption-group exponent 1 in the maximum (with k_a3 = 0 no root: d ln r/dCO > 0)"
 ROW_RATIO3 = "refinement ratio declared as 3 for a ladder of 2 (refused, nan)"
 ROW_SAME = "ladder without refinement, one grid four times (refused, nan)"
 SAME_GRID = (LADDER[2],) * 4
@@ -560,7 +561,7 @@ fmt = lambda v: f"{v:.4g}" if isinstance(v, float) else str(v)  # noqa: E731
 show(bt[bt.caught].style.hide(axis="index").format({"clean": fmt, "with defect": fmt}), "c2133")
 print(f"{len(ROWS)} rows; claims caught by at least one row: {int(caught.sum())} of "
       f"{len(caught)}; not caught: {sorted(caught[~caught].index) or 'none'}")
-print(f"detected by failure: exponent 1 leaves d ln r/dCO > 0 (factor 1 + ka2 HC = "
+print(f"detected by failure: exponent 1 with k_a3 = 0 leaves d ln r/dCO > 0 (factor 1 + ka2 HC = "
       f"{no_max_factor:.4g}); the ladder refines by {ladder_ratio:g}, so a declared 3 "
       "is refused, and one grid four times has ratio 1 and no order")
 

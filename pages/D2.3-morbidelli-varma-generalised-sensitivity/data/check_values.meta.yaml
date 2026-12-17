@@ -12,8 +12,7 @@ source:
     consumption, the normalised and absolute hot-spot sensitivities with respect to psi, B, T^i,
     eps and n, the forward and adjoint sensitivity equations 16 and 31 to 33, the large-B limits
     eqs 7, 10, 11; the 1982 Adler-Enig construction eqs 6, 11, 12, 17, 18, 35a, 35b, doi
-    10.1002/aic.690280502), with the readings and misprints stated in the build plan's equations
-    file (eq 4 cooling term read as 1/psi; normalisation by T*, not theta*; B0 and psi0 held fixed
+    10.1002/aic.690280502), with the readings and misprints stated before the computation (eq 4 cooling term read as 1/psi; normalisation by T*, not theta*; B0 and psi0 held fixed
     when eps varies). The values are not read from the papers but computed from their equations by
     a second route; the half-unit rows compare those values with printed constants.
   licence: "computed values (no text, figure or page image reproduced)"
@@ -21,7 +20,7 @@ source:
 acquisition:
   method: computed by a second route, not by the page
   resolution: "12 significant digits (rounding up to 5e-12 relative); each row's rtol (1e-11 or looser) is the agreement the page must reach"
-  operator: "Claude Opus 5.5 (assisted): plan agent's script d23_check_values.py (numpy and scipy, no pymrm, no page code; solve_ivp DOP853 at rtol 1e-12 with sensitivity equations, three sensitivity routes cross-checked to 1e-8, two Adler-Enig routes cross-checked to 1e-8), 2026-11-30"
+  operator: "Claude Opus 5.5 (assisted): an independent scipy script, not in the repository (numpy and scipy, no pymrm, no page code; solve_ivp DOP853 at rtol 1e-12 with sensitivity equations, three sensitivity routes cross-checked to 1e-8, two Adler-Enig routes cross-checked to 1e-8), 2026-11-30"
   date: 2026-11-30
   estimated_error: "none beyond floating point for the closed-form rows; rows at rtol 1e-10 to 4.4e-8 carry the route's own error (ODE tolerance, Richardson central difference in psi, root finding)"
 
@@ -29,9 +28,9 @@ conditions: >
   Test condition T: n = 1, T^i = 1, eps = 0.1, B = 20 (B0 = 2); pointwise rows at psi = 0.75
   (psi0 = 0.075). Secondary points: F4 (B = 20, eps = 0.05, the 1988 Figs 3, 4, 7), E0 (eps -> 0
   limit, B = 10), P82 (the 1982 paper's gamma = 20, beta = 20, n = 1), and the Adler-Enig rows at
-  the stated eps and B; all in the papers' dimensionless groups as defined in the equations file.
+  the stated eps and B; all in the papers' dimensionless groups as defined in the papers' equations and the readings listed above.
 
 columns:
-  - {name: name, unit: "-", description: "quantity; dimensionless as defined in the equations file"}
+  - {name: name, unit: "-", description: "quantity; dimensionless as defined in the papers' equations"}
   - {name: value, unit: "-", description: "value computed by the second route"}
   - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -316,7 +316,7 @@ def part_Trow(cfg, M):
 
 
 def part_F4(cfg, M):
-    """R1: Figs. 3, 4 and 7 (B = 20, eps = 0.05), and the identity E16."""
+    """R1: Figs. 3, 4 and 7 (B = 20, eps = 0.05), and the mixed-partial identity."""
     r = crit_row(F4_B, F4_EPS, window=WINDOW, rate=cfg.rate, find_roots=find_roots)
     for i, p in enumerate(PHI):
         M[f"r1_F4_psic_S_{p}"], M[f"r1_F4_psic_a_{p}"] = r["crit"][i], r["crit"][5 + i]
@@ -331,7 +331,7 @@ def part_F4(cfg, M):
         M[f"r1_fig7_Bc_{p}"] = fig7["crit"][i]
     M["F4_Bc_psi0_at_0p616"] = fig7["crit"][0]
     M["_fig7"] = fig7
-    # E16: the maximum over B of S*_psi0 at the unrounded psi_c of the B0 column sits at B = 20
+    # Mixed-partial identity: the maximum over B of S*_psi0 at the unrounded psi_c of the B0 column sits at B = 20
     e16 = crit_row(r["crit"][1], F4_EPS, by="B", window=(5.0, 200.0), cols=[0], rate=cfg.rate,
                    find_roots=find_roots)
     M["r1_e16_Bc_gap"] = abs(e16["crit"][0] / F4_B - 1)
@@ -391,7 +391,7 @@ def compare_tables(cfg, M, rows, cells=None):
         big = [o for o in sel if o[1] >= 20]
         M[f"r2_t{tab}_n_within_Bge20"] = sum(abs(o[7]) <= 1 for o in big)
         M[f"r2_t{tab}_n_within_Bge20__margin"] = min(abs(abs(o[7]) - 1) for o in big)
-        M[f"_t{tab}_n_Bge20"] = len(big)
+        M[f"r2_t{tab}_n_Bge20"] = len(big)
     miss = [o for o in out if abs(o[7]) > 1]
     M["r2_n_miss_Ble10"] = sum(o[1] <= 10 for o in miss)
     M["r2_n_miss_Ble10__margin"] = min(abs(abs(o[7]) - 1) for o in out)
@@ -403,6 +403,7 @@ def compare_tables(cfg, M, rows, cells=None):
         vmax = rows[(tab, B)]["vmax"][k]
         vp = objectives(float(p), "psi", B, eps, rate=cfg.rate)[k]
         M[key + "_deficit"] = 1 - vp / vmax
+    M["r2_n_miss"] = len(miss)
     M["r2_miss_deficit_max"] = max((M[f"r2_miss_t{o[0]}_B{o[1]}_{o[2]}{o[3]}_deficit"] for o in M["_miss"]),
                                    default=float("nan"))
     dfs = sorted((M[f"r2_miss_t{o[0]}_B{o[1]}_{o[2]}{o[3]}_deficit"] for o in M["_miss"]), reverse=True)
@@ -814,7 +815,7 @@ say("Fig. 7 plots the normalised sensitivity curves against $B$ at the rounded $
     "$\\varepsilon$ and $n$ curves shown as magnitudes and a boxed $B_c$ = 20.0. The five "
     "maxima over $B$ lie at $B$ = <<lo:.4f>> to <<hi:.4f>>; <<n7:d>> of 5 round to 20.0 (largest distance "
     "<<h7:.2f>> half-units). At the unrounded $\\psi_c$ of the $B^o$ column the maximum of $S^*_{\\psi^o}$ "
-    "over $B$ is at $B$ = 20 to <<g16:.0e>> (relative): the identity E16 below. The boxed 20.0 is consistent "
+    "over $B$ is at $B$ = 20 to <<g16:.0e>> (relative): the mixed-partial identity below. The boxed 20.0 is consistent "
     "with the unrounded $\\psi_c$ of the model's $B^o$ column; at the legend's 0.616, none of the five "
     "computed maxima rounds to 20.0.",
     lo=min(M[f"r1_fig7_Bc_{p}"] for p in PHI), hi=max(M[f"r1_fig7_Bc_{p}"] for p in PHI),
@@ -835,8 +836,8 @@ say("Table 2 ($\\varepsilon$ = 0): <<w2:d>> of <<n2:d>> numeric sensitivity cell
     "Of the <<nm:d>> cells beyond one half-unit, <<nb:d>> are at $B \\le$ 10; in all but one the objective at "
     "the printed $\\psi_c$ is within <<d15:.1e>> of its maximum; the exception, <<cm>>, is within <<dm:.1e>>. "
     "The one cell at $B \\ge$ 20, <<c20>>, is <<h50:.3f>> half-units from the printed digit.",
-    w2=M["r2_t2_n_within"], n2=M["r2_t2_n_numeric"], w2b=M["r2_t2_n_within_Bge20"], n2b=M["_t2_n_Bge20"],
-    w3=M["r2_t3_n_within"], n3=M["r2_t3_n_numeric"], w3b=M["r2_t3_n_within_Bge20"], n3b=M["_t3_n_Bge20"],
+    w2=M["r2_t2_n_within"], n2=M["r2_t2_n_numeric"], w2b=M["r2_t2_n_within_Bge20"], n2b=M["r2_t2_n_Bge20"],
+    w3=M["r2_t3_n_within"], n3=M["r2_t3_n_numeric"], w3b=M["r2_t3_n_within_Bge20"], n3b=M["r2_t3_n_Bge20"],
     nm=len(M["_miss"]), nb=M["r2_n_miss_Ble10"], dm=M["r2_miss_deficit_max"],
     d15=M["r2_miss_deficit_max15"], h50=M["r2_miss_Bge20_hu"],
     cm=lab(max(M["_miss"], key=lambda o: M[f"r2_miss_t{o[0]}_B{o[1]}_{o[2]}{o[3]}_deficit"])),
@@ -915,7 +916,7 @@ plt.show()
 say("For $n$ = 1 and $\\theta^i$ = 0, the spread of criterion (1) over the five $\\phi$ crosses 1 % at "
     "$B$ = <<a1:.3f>> ($\\varepsilon$ = 0), <<b1:.3f>> (0.05) and <<c1:.3f>> (0.1), and 0.1 % at $B$ = "
     "<<a2:.3f>>, <<b2:.3f>> and <<c2:.3f>>, with one root found per tolerance in each search bracket. At T it is <<sT:.2%>> (<<sT10:.2%>> over "
-    "all ten columns), at F4 <<sF:.3%>>. The paper names no tolerance: it calls the choices "
+    "all ten columns), at F4 <<sF:.3%>>. For this general statement the paper names no tolerance: it calls the choices "
     "\"virtually indistinguishable\" for \"even moderate values of B and ε^-1\" (p. 99), and its \"B > 7 and "
     "ε < 0.1\" (p. 98) marks very sharp maxima, not agreement. The printed criterion (1) values in Table 3 show "
     "a spread at the test condition ($B$ = 20, $\\varepsilon$ = 0.1). The computed spread is <<sT:.4%>>. At T, "
@@ -930,7 +931,7 @@ say("For $n$ = 1 and $\\theta^i$ = 0, the spread of criterion (1) over the five 
     dm=M["r2_miss_deficit_max"])
 say("**Table 4** (maximum over $B$ at fixed $\\psi$, read at $T^i$ = 1): <<w:d>> of <<n:d>> numeric cells within "
     "one half-unit. The search finds a local maximum over $B$ at a $\\psi$ in the search window for each of the <<nt:d>> cells printed \"No solution\" (<<nd:d>> of <<nt:d>> match). Table 4's $\\psi^o$ column and the "
-    "$B^o$ criterion (1) columns of Tables 2 and 3 share the mixed-partial stationarity condition (E16); the selected model peaks agree to <<g:.0e>> at F4. At $B$ = 7 the model gives "
+    "$B^o$ criterion (1) columns of Tables 2 and 3 share the mixed-partial stationarity condition; the selected model peaks agree to <<g:.0e>> at F4. At $B$ = 7 the model gives "
     "<<v:.5f>>, <<h4:.2f>> half-units from Table 4's 3.85 and <<h3:.2f>> from Table 3's 3.84.",
     w=M["r4_t4_n_within"], n=M["r4_t4_n_numeric"], nd=M["r4_t4_n_dagger_match"], nt=M["r4_t4_n_dagger"], g=max(M["r4_e16_gap"], 1e-12),
     v=M["r4_t4_B7_psi0"], h4=M["r4_t4_B7_hu_t4"], h3=M["r4_t4_B7_hu_t3"])
@@ -1023,8 +1024,9 @@ STRUCTURAL = {
     "quartic_thetabar_n2_g20": "root of the printed quartic (eqs. 17, 18)",
     "r4_semenov_limit_eps0": "e^-1", "r4_semenov_limit_eps0p1": "theta_M/h(theta_M) at eps = 0.1",
     "r2_t2_n_numeric": "printed numeric cells", "r2_t3_n_numeric": "printed numeric cells",
+    "r2_t2_n_Bge20": "count of printed numeric cells at B >= 20", "r2_t3_n_Bge20": "count of printed numeric cells at B >= 20",
     "r3_ae_n_numeric": "printed numeric cells", "r4_t4_n_numeric": "printed numeric cells",
-    "r1_e16_Bc_gap": "equal mixed partials of ln T* in ln B and ln psi (E16)",
+    "r1_e16_Bc_gap": "equal mixed partials of ln T* in ln B and ln psi",
     "v2_quartic_n1_gap": "the n = 1 quartic factors to eq. 12",
     "v2_quartic_inf_gap": "the gamma -> inf quartic is theta^2 - 2 theta - (n - 1)",
     "v4_fwd_adj_gap": "forward and adjoint use the same factors: (J^-1 P)^T g = P^T (J^-T g)",
@@ -1037,26 +1039,26 @@ BOUNDS = {
     "v1_fd_floor_B": (None, 1e-6, "tolerance", "integrator floor 1e-12 |theta*|/h at the best step"),
     "v1_fd_floor_psi": (None, 1e-6, "tolerance", "integrator floor 1e-12 |theta*|/h at the best step"),
     "r1_e16_Bc_gap": (None, 1e-7, "identity", STRUCTURAL["r1_e16_Bc_gap"]),
-    "r4_e16_gap": (None, 1e-6, "identity", "Table 4 psi0 column = Tables 2, 3 B0 column (1), E16"),
-    "v2_ae_two_routes_gap": (None, 1e-7, "tolerance", "1982 construction against the direct criterion (plan stop rule)"),
+    "r4_e16_gap": (None, 1e-6, "identity", "Table 4 psi0 column = Tables 2, 3 B0 column (1), the mixed-partial identity"),
+    "v2_ae_two_routes_gap": (None, 1e-7, "tolerance", "1982 construction against the direct criterion, agreement fixed before the run"),
     "v2_eq35b_gap": (None, 1e-6, "theory", "beta -> 0 limit, deviation O(beta) at beta = 1e-9"),
     "v2_quartic_n1_gap": (None, 1e-12, "identity", STRUCTURAL["v2_quartic_n1_gap"]),
     "v2_quartic_inf_gap": (None, 1e-5, "theory", STRUCTURAL["v2_quartic_inf_gap"] + "; O(1/gamma)"),
     "v2_quartic_n2_gap": (None, 1e-4, "tolerance", "flat maximum of theta'' located to its noise"),
     "v4_fwd_adj_gap": (None, 1e-10, "identity", STRUCTURAL["v4_fwd_adj_gap"]),
-    "v4_companion_over_finest": (None, 1e-2, "chosen", "plan: 100-fold margin under the finest difference"),
+    "v4_companion_over_finest": (None, 1e-2, "chosen", "chosen before the run: 100-fold margin under the finest difference"),
     "r5_psic_budget": (None, 1e-9, "tolerance", "ODE rtol 1e-10, difference step 0.05 of psi_c, root xtol 1e-10 psi_c, all at once"),
     "r4_B_root_budget": (None, 1e-6, "tolerance", "B threshold at the page's root tolerance against 1e-9"),
-    "r5_theta_extrap_gap_over_err": (None, 10.0, "chosen", "plan stop rule: within ten error estimates"),
-    "r5_s_psi0_extrap_gap_over_err": (None, 10.0, "chosen", "plan stop rule: within ten error estimates"),
-    "r5_psic_extrap_gap_over_err": (None, 10.0, "chosen", "plan stop rule: within ten error estimates"),
+    "r5_theta_extrap_gap_over_err": (None, 10.0, "chosen", "stop rule fixed before the run: within ten error estimates"),
+    "r5_s_psi0_extrap_gap_over_err": (None, 10.0, "chosen", "stop rule fixed before the run: within ten error estimates"),
+    "r5_psic_extrap_gap_over_err": (None, 10.0, "chosen", "stop rule fixed before the run: within ten error estimates"),
 }
 for k in ("v1_fd_order_B", "v1_fd_order_psi"):
     for e in ("min", "max"):
         BOUNDS[f"{k}_{e}"] = (1.8, 2.2, "theory", "central difference: 2")
 for k in ("theta", "s_psi0", "psic"):
     for e in ("min", "max"):
-        BOUNDS[f"v4_order_{k}_{e}"] = (0.8, 1.2, "theory", "first-order upwind: 1 (plan stop rule)")
+        BOUNDS[f"v4_order_{k}_{e}"] = (0.8, 1.2, "theory", "first-order upwind: 1")
 COUNT_MARGIN = 1e-3
 LOOSE = ("_deficit", "_band", "r4_B_spread", "r4_spread", "r4_ext_spread", "r5_psic_extrap", "v4_")
 SKIP = {"T_zbar_AE", "r5_zeta_end", "E0_psic_S_psi0", "E0_psic_a_psi0", "E0_psic_S_B0"}
@@ -1131,17 +1133,17 @@ def part_comp(cfg, M):
 
 
 BY_FAILURE = {"T_psic_S_eps", "T_psic_a_eps", "T_psic_S_n", "T_psic_a_n"}
-SIGNED_ROW = "signed maximum for eps and n (reading M5)"
+SIGNED_ROW = "signed maximum for eps and n (reading of the maximum as signed)"
 DEFECTS = [
-    ("eq. 4 as printed, cooling (1/psi0)(T - 1) (M1)", replace(C0, rate=Rate(eq4_cool=1 / T_EPS)), ("T",)),
-    ("S* normalised by theta*, not T* (M2)", replace(C0, rate=Rate(norm_theta=True)), ("T",)),
-    ("eps derivative at fixed B, psi (M4)", replace(C0, rate=Rate(eps_fixed_bpsi=True)), ("T",)),
+    ("eq. 4 as printed, cooling (1/psi0)(T - 1)", replace(C0, rate=Rate(eq4_cool=1 / T_EPS)), ("T",)),
+    ("S* normalised by theta*, not T*", replace(C0, rate=Rate(norm_theta=True)), ("T",)),
+    ("eps derivative at fixed B, psi", replace(C0, rate=Rate(eps_fixed_bpsi=True)), ("T",)),
     ("march sensitivity sources F_B, F_psi misprinted", replace(C0, rate=Rate(fb_drop_one=True)), ("T",)),
     (SIGNED_ROW, replace(C0, rate=Rate(signed=True)), ("Trow",)),
     ("h = exp(theta) at eps > 0", replace(C0, rate=Rate(exp_only=True)), ("T", "Trow", "F4", "ae", "ext", "t4b7")),
-    ("theta_bar = 2 (gamma -> inf) in E10 at finite gamma", replace(C0, ae_tb_inf=True), ("ae",)),
+    ("theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma", replace(C0, ae_tb_inf=True), ("ae",)),
     ("e^-1 for e^-2 in eq. 15", replace(C0, ae_e2=1.0), ("ae",)),
-    ("inflexion in the temperature-time plane (E13)", replace(C0, wrt_time=True), ("ae",)),
+    ("inflexion in the temperature-time plane", replace(C0, wrt_time=True), ("ae",)),
     ("Table 4 maximised over psi instead of B", replace(C0, t4_over="psi"), ("e16",)),
     ("tube hot spot as the largest cell value", replace(C0, largest_cell=True), ("tube",)),
     ("grid ladder 1.5 apart, labelled 2", replace(C0, ladder_ratio=1.5), ("tube",)),

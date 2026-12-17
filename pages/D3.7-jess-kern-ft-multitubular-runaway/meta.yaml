@@ -64,8 +64,9 @@ agreement: >
   Table 4: 27 <!-- claim: r5_phi_n_within --> of 29 Thiele moduli within half a unit.
 
 caveats: >
-  The paper defines no runaway criterion; the page uses the cooling temperature at which the
-  axial maximum reaches 450 C and reads Fig. 8 at the same ceiling. The page states its readings
+  The paper states no runaway criterion in its text; Fig. 8 marks T_ignition by a dotted tangent
+  construction on its 1-D curve. The page uses the cooling temperature at which the axial maximum
+  reaches 450 C and reads Fig. 8 at the same ceiling; the tangent construction is reported beside it. The page states its readings
   of the heats of reaction (per mol of H2), the inlet concentration (constant molar density), the
   sign of the cooling term of eq 28 and the wall thickness; each is a break row. The rate expressions are
   applied at bed temperatures above the paper's allowed maximum. The pellet rescaling is a
