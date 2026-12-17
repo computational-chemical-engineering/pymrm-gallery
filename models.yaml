@@ -4769,7 +4769,7 @@ models:
     description: >
       The wrong-way temperature excursion of an adiabatic packed bed after a feed-temperature
       step down, checking the finite-bed exit peak against corrected eq 59, its independence
-      of v_c, and the gap to the long-bed limit eq 34 over the R4 feed-temperature sweep.
+      of v_c, and the gap to the long-bed limit eq 34 over theta in [0.97, 0.999] for a bed of length 2.
     section: D
     status: published
     page: pages/D2.6-mehta-sams-luss-wrong-way/
