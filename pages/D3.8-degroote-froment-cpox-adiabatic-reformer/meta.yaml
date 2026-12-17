@@ -1,0 +1,62 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D3.8
+slug: degroote-froment-cpox-adiabatic-reformer
+title: "Autothermal reformer / catalytic partial oxidation"
+section: D
+status: planned
+tier: T1
+priority: P2
+structures: [S2, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  - authors: ["De Groote, A. M.", "Froment, G. F."]
+    year: 1996
+    title: "Simulation of the catalytic partial oxidation of methane to synthesis gas"
+    container: "Applied Catalysis A: General 138(2), 245-264"
+    doi: 10.1016/0926-860X(95)00299-5
+  - authors: ["Chase, M. W., Jr."]
+    year: 1998
+    title: "NIST-JANAF Thermochemical Tables, 4th edition"
+    container: "J. Phys. Chem. Ref. Data Monograph 9 (via the NIST Chemistry WebBook, SRD 69, and janaf.nist.gov)"
+    doi: 10.18434/T4D303
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 238
+datasets:
+  - degroote-1996-printed-tables.csv
+  - nist-webbook-shomate.csv
+  - nist-janaf-tables.csv
+  - check_values.csv
+
+validation:
+  - the printed tables recomputed from one another, cell by cell in half units
+  - the adiabatic equilibrium by pymrm newton against a nested bracketed route
+  - the finite-volume ladder N = 1600 to 12800 with observed orders per quantity and Richardson peaks against the Radau route
+  - the algebraic enthalpy row in every cell and the marched state in the assembled operator form
+  - selected outputs against independent check values from a second route
+  - each non-structural claim has a break row that moves it
+
+adds: >
+  pymrm solves the adiabatic equilibrium as one monolithic newton (NumJac) and the plug flow as first-order
+  upwind finite volumes with an algebraic enthalpy row per cell, marched with newton and checked in the
+  assembled construct_convflux_upwind and construct_div form; find_roots and observed_orders do the roots and
+  the ladder. Nothing goes beyond scipy: R1-R3 are closed forms, and the combustion-rate sweep runs on scipy's
+  Radau.
+
+agreement: >
+  The printed outlets are SMR and WGS equilibria of one set of constants (the correlation quoted with the
+  Xu-Froment kinetics, with a WGS intercept that differs from it) and carry less enthalpy than the stated
+  808 K feed; the adiabatic equilibrium of feed 1 lies above both printed outlet temperatures. Numbers are in
+  the README with claim markers.
+
+caveats: >
+  The paper prints no constants, so its profiles are not rebuilt or tested. The combustion rate of the
+  plug-flow model is chosen by the page (Table 1's first term, A1 and E1 chosen), the Xu-Froment kinetics are
+  applied far above their fitted range, and coking is left out. The page names no cause of the energy deficit.
+  The industrial column gets no verdict.

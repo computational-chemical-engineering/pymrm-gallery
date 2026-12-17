@@ -4958,6 +4958,40 @@ models:
     page: pages/D3.7-jess-kern-ft-multitubular-runaway/
     related: [D1.1, D2.2, D2.3, D3.5, C2.7, F2.3]
 
+  - id: D3.8
+    slug: degroote-froment-cpox-adiabatic-reformer
+    title: "Autothermal reformer / catalytic partial oxidation"
+    description: >
+      De Groote and Froment simulate an adiabatic fixed bed for the catalytic partial oxidation of methane on nickel,
+      with reforming throttled until the oxygen is used or running in parallel, and print feeds and outlets but no
+      constants. The page tests the printed outlets: each is a reforming and shift equilibrium of one set of constants
+      that differs from NIST-JANAF thermochemistry, and none carries the enthalpy of the stated 808 K feed, so the
+      adiabatic equilibrium lies about 120 K above the printed outlet temperature. The paper's model structure,
+      solved in pymrm with the Xu-Froment kinetics and a chosen combustion rate, shows that the temperature peak and
+      the oxygen left depend on the unprinted combustion constants while every run that burns its oxygen ends at the
+      adiabatic equilibrium.
+    section: D
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S2, S10]
+    phases: [gas-solid]
+    predicts: [outlet composition, adiabatic equilibrium temperature, approach to equilibrium, energy balance, temperature peak]
+    pymrm_api: [newton, NumJac, construct_convflux_upwind, construct_div, find_roots, observed_orders, residual_check]
+    reference:
+      authors: ["De Groote, A. M.", "Froment, G. F."]
+      year: 1996
+      container: "Applied Catalysis A: General 138(2) 245-264"
+      doi: 10.1016/0926-860X(95)00299-5
+    data: {tier: 6, method: table, status: complete}
+    note: >
+      Second sources: Xu and Froment, AIChE J. 35(1) 88-96 (1989), doi 10.1002/aic.690350109, Tables 5-6 through page
+      C2.1 (kinetics of the model only); NIST-JANAF Thermochemical Tables (Chase 1998), doi 10.18434/T4D303, for every
+      enthalpy and equilibrium constant. The comparison is with the authors' simulated outlets; no measured data are
+      judged.
+    page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
+    related: [D3.1, C2.1, I1.9, D3.7, D3.5]
+
   # ---------------------------------------------------------------- section E
   - id: E2.1
     slug: kunii-levenspiel-bubbling-bed
