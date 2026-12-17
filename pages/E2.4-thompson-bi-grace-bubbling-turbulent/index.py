@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "Thompson–Bi–Grace bubbling/turbulent model: the printed conversions need a Péclet number 0.58 times the printed correlation's"
-# description: "Works out what the printed numbers of Thompson, Bi and Grace's generalized bubbling/turbulent fluidized-bed model decide. The single-phase limit has an exact solution: with the printed Péclet correlation it lies above the printed ADPFR column on average by about one point or more at every rounding corner of the printed inputs, and a Péclet number about 0.58 times as large reproduces all twelve entries. One fitted factor and one fitted voidage then let the two-phase model, solved in pymrm and by eigenmodes, reproduce the bubbling column and the held-out blended column. The paper's own fit of the Péclet coefficient, repeated on its printed data, gives about 0.14. With first-order kinetics the blended model already leaves the band of its two end models, slightly; on the runs used in no fit, Table 1 does not rank it above the bubbling model."
+# title: "Thompson–Bi–Grace bubbling/turbulent model: the printed conversions need a Péclet number 0.53 to 0.60 times the printed correlation's"
+# description: "Works out what the printed numbers of Thompson, Bi and Grace's generalized bubbling/turbulent fluidized-bed model decide. The single-phase limit has an exact solution. With the printed Péclet correlation its mean excess over the eleven ADPFR entries below 100 is at least 0.8 percentage point over the tested rounding corners and voidages. A Péclet number 0.53 to 0.60 times as large reproduces all twelve entries within their rounding intervals, each at a compatible voidage, and the joint fit gives 0.58. One fitted factor and one fitted voidage then let the two-phase model, solved in pymrm and by eigenmodes, fit the bubbling column and predict the held-out blended column within the chosen RMS tolerance using the selected transition probability. An unweighted least-squares refit of the Péclet coefficient at a voidage of 0.50, using the printed data at the paper's two fit velocities, gives about 0.14. With first-order kinetics the blended model already leaves the band of its two end models, slightly; on the runs used in no fit, Table 1 does not rank it above the bubbling model."
 # categories: [sec:E, struct:S3, struct:S7, tier:T1, data:tier6]
 # date: 2026-12-17
 # ---
@@ -32,8 +32,8 @@
 # by averaging three parameters, the L-phase gas velocity, its dispersion coefficient and its solids fraction, with
 # the probability $P_T(U)$ that the bed is turbulent (eqs 27-29). One code gives all three models: $P_T = 0$ (G2PB),
 # $P_T = 1$ (ADPFR) and a sigmoid (GBT). Table 1 prints Sun's ozone-decomposition data beside the three models'
-# conversions, as integers; Table 2 prints every constant but the voidage at minimum fluidization; and the ADPFR
-# has an exact solution, against which the paper checked its numerics. This page works out what those printed numbers
+# conversions, as integers. Table 2 lists model parameters and properties, and the voidage at minimum fluidization is
+# unreported. The paper checked its numerical ADPFR results against an analytical solution. This page works out what those printed numbers
 # decide, solves the two-phase model in pymrm and by an exact eigenmode route, and extends it to second-order
 # kinetics.
 
@@ -107,9 +107,9 @@ def say(text, **v):
 # velocity $U_c$, near-homogeneous dispersed plug flow above it. Thompson, Bi and Grace (1999, cited below as
 # [TBG]) bridge the two with "probabilistic averaging" of the model parameters rather than of the predictions. Their
 # test case is Sun's (1991) ozone decomposition on FCC catalyst in a column 0.1 m in diameter and 2 m high, twelve
-# runs at two catalyst activities and six gas velocities, chosen because "The simple first-order kinetics and known
+# runs at two catalyst activities and six gas velocities; [TBG] explain that "The simple first-order kinetics and known
 # rate constants of this system allow us to assess how well the GBT model captures the effects of hydrodynamic
-# behavior". [TBG] fit three parameters: $f_{kq}$ and $\phi_{L0}$ to the runs at $U$ = 0.10 and 0.30 m/s, and the
+# behavior on conversion across regime transitions". [TBG] fit three parameters: $f_{kq}$ and $\phi_{L0}$ to the runs at $U$ = 0.10 and 0.30 m/s, and the
 # Péclet coefficient: "Next, for turbulent conditions, the Peclet number coefficient f_Pe in Eq. (37) was estimated
 # using the ADPFR model and only the data at U = 0.95 and 1.15 m/s." (p. 2181). They conclude that "In contrast, the
 # GBT model gives good predictions of conversion at all U." (p. 2183).
@@ -117,8 +117,9 @@ def say(text, **v):
 # Two printed facts make the paper testable without its program. The ADPFR column of Table 1 comes from the same
 # code with $P_T = 1$, and "Numerical accuracy was confirmed by comparing the prediction of exit ozone conversion by
 # the GBT model with P_T = 1 to the analytical solution of Eqs. (14)-(16): the numerical calculations were within
-# 0.01% of the analytical ADPFR solution for all U and k_r." (p. 2181). That analytical solution needs only Table
-# 2's constants, eq 37 and the voidage at minimum fluidization $\varepsilon_{mf}$, which is printed nowhere.
+# 0.01% of the analytical ADPFR solution for all U and k_r." (p. 2181). The page evaluates that analytical
+# solution with the printed inputs and closures, including eq 37, a chosen reaction-rate basis and an unreported
+# voidage at minimum fluidization $\varepsilon_{mf}$.
 
 # %% [markdown]
 # ## The published model
@@ -147,12 +148,12 @@ def say(text, **v):
 #
 # $$Pe = \frac{UH}{D_z} = f_{Pe}\,Ar^{0.32}(D_t/d_p)^{0.02344}\,Sc^{-0.2317}\,(H/D_t)^{0.2854}. \qquad (37)$$
 #
-# $P_T(U) = P[U > U_c]$ (eq 39) is a gamma distribution of $U_c$ (eq 40; Fig. 2: mean 0.485 m/s, $\sigma$ = 0.2
-# m/s); the GBT runs used "a sigmoidal approximation to the cumulative gamma distribution" (p. 2181), not printed.
+# $P_T(U) = P[U > U_c]$ (eq 39) is the cumulative probability for the gamma-distributed transition velocity $U_c$ (eqs 39-40; Fig. 2: mean 0.485
+# m/s, $\sigma$ = 0.2 m/s); the GBT runs used "a sigmoidal approximation to the cumulative gamma distribution" (p. 2181), not printed.
 # The bed holds $M_s = (1 - f_c)M_{s0} = \rho_S\phi H A_c$, so $\phi H$ = 0.31 m at every $U$; $H$ is "the expanded bed
-# height" (p. 2179). Equation (31) is Bi and Grace (1995), (32) Clift and Grace (1985), (33) Grace (1982), (34)
-# Davidson and Harrison (1962), (35) Sit and Grace (1981), (37) Bi and Grace (1997), the G2PB Grace (1984), all as
-# [TBG] cite them; none of these sources was consulted.
+# height" (p. 2179). As cited by [TBG], equation (31) is from Bi and Grace (1995), (32) from Clift and Grace (1985), (33) from Grace
+# (1982), (34) is modified from Davidson and Harrison (1962), (35) is from Sit and Grace (1981), (37) is from Bi and
+# Grace (1997), and the G2PB is from Grace (1984). None of these sources was consulted.
 #
 # | symbol | code | unit | | symbol | code | unit |
 # |---|---|---|---|---|---|---|
@@ -177,7 +178,7 @@ def say(text, **v):
 #   as printed; readings B ($k_r\rho_S\phi_jC$) and D ($k_r\varepsilon_jC$) are scored below.
 # - **$\varepsilon_{mf}$:** not printed. Window [0.40, 0.60]; reading E1 fits it jointly with a Péclet multiplier
 #   $m$ (Nelder-Mead from (0.6, 0.5), xatol 1e-10, fatol 1e-11, at most 1000 iterations, over the 11 ADPFR entries below 100 and the 12 G2PB entries;
-#   "100" read as at least 99.5); reading E2 is 0.48, read from Figs 3 and 5.
+#   "100" read as at least 99.5); reading E2 is 0.48, which is closer to the two sampled Fig. 5 densities than the joint fit.
 # - **$P_T$:** the gamma CDF with mean 0.485 m/s and standard deviation 0.2 m/s (Fig. 2 caption). Readings: mean 0.49
 #   (text p. 2180), mean at eq 31's $U_c$, and a logistic with the same mean and variance.
 # - **$D_t$ = 0.102 m** (Table 2) everywhere; the captions' 0.10 m is scored.
@@ -204,8 +205,9 @@ print(f"CHOSEN: eps_mf window {S.EPS_WIN}, test eps_mf {S.EPS_TEST}, figure read
 # `thompson-bi-grace-1999-printed-tables.csv` holds Table 1 (p. 2179: data and the GBT, G2PB and ADPFR columns, in
 # per cent), Table 2 (p. 2181) and the constants printed in the text, as strings read from the page images. The data
 # column is Sun's (1991), as [TBG] print it (the Table 1 caption cites Sun and Grace, 1992); neither was consulted.
-# `thompson-bi-grace-1999-figure-reads.csv` holds a few points digitised from Figs 2, 4 and 5, used only to score
-# readings of unprinted quantities; no claim, verdict or threshold rests on them. `check_values.csv` holds
+# `thompson-bi-grace-1999-figure-reads.csv` holds a few points digitised from Figs 2, 4 and 5, for scoring
+# alternative readings of unprinted quantities and for informing reading E2, which enters only the sensitivity margins (C2's miss
+# under E2, C5's all-readings margin); no claim's primary verdict rests on them. `check_values.csv` holds
 # independent check values (next section). Each file has a provenance sidecar. No other page's data are loaded.
 
 # %%
@@ -219,7 +221,7 @@ FR = load_data("thompson-bi-grace-1999-figure-reads.csv", page=PAGE)
 # %% [markdown]
 # ## PyMRM implementation
 #
-# For first-order kinetics every number on this page has an exact route. The ADPFR is the Danckwerts closed form,
+# The first-order model conversions have exact solutions. The ADPFR is the Danckwerts closed form,
 # written without overflow: $X = 1 - 4a\,e^{Pe(1-a)/2}/((1+a)^2 - (1-a)^2e^{-aPe})$, $a = \sqrt{1 + 4Da/Pe}$,
 # $Da = k_r\phi H/U$. The two-phase model is a linear system $y' = Ay$ for $y = (C_L, C_L', C_H, C_H')$, solved by
 # its four eigenmodes, each normalised at the end where it decays, so nothing overflows when $|\lambda|H$ reaches
@@ -236,7 +238,7 @@ FR = load_data("thompson-bi-grace-1999-figure-reads.csv", page=PAGE)
 # The grid (CHOSEN) is uniform; upwind does not resolve the L-phase outlet layer and need not: the upwind diffusion
 # $u_Lh/2$ is part of the first-order error that the ladder measures and Richardson removes, and the cell after the
 # check table prints how far a hundredfold change of $D_{z,L}$ moves the exact $X$. A third route, scipy `solve_bvp` on
-# a mesh refined into the outlet layer, checks both. All three routes take their coefficients from `phases()`; the
+# a mesh refined into the outlet layer, checks the first-order eigenmode solution, which is also the reference for the pymrm ladder. All three routes take their coefficients from `phases()`; the
 # check table (no page code) covers those, so the routes are independent in the solve only.
 #
 # Before any result, the page's functions reproduce every row of an independent check table: values computed by a
@@ -294,8 +296,8 @@ say("Sensitivity of the exact $X$ (G2PB, test condition) to $D_{z,L}$: <<dn:+.2e
 r1 = RES["r1"]
 say("At Table 2's values, $Ar$ = <<ar:.4f>>, $U_{mf}$ = <<umf:.4f>> mm/s and eq 31 gives $U_c$ = <<uc:.4f>> m/s; over "
     "the 32 rounding corners of $d_p$, $\\mu_G$, $\\rho_G$, $\\rho_S$ and $g$ it spans [<<lo:.4f>>, <<hi:.4f>>] m/s. "
-    "**The transition velocity of Fig. 2 (0.485 m/s) and of the text (0.49 m/s) is not eq 31's at the printed "
-    "constants: 0.485 lies <<mg:.4f>> m/s above the largest corner (C4).** [TBG] do not say where 0.485 comes from. "
+    "**The mean transition velocity in Fig. 2 (0.485 m/s) and the value assumed in the text (0.49 m/s) both exceed "
+    "eq 31's result at the printed constants. The Fig. 2 mean lies <<mg:.4f>> m/s above the largest corner (C4).** [TBG] do not say where 0.485 comes from. "
     "The gamma $P_T$ with mean 0.485 m/s and standard deviation 0.2 m/s has shape <<k:.4f>> and scale <<th:.5f>> m/s; "
     "$P_T$(0.485) = <<pm:.4f>>, and at the test condition $P_T$(0.50) = <<pt:.4f>>.",
     ar=r1["Ar"], umf=r1["Umf_mm_s"], uc=r1["Uc_eq31"], lo=r1["Uc_corner_min"], hi=r1["Uc_corner_max"],
@@ -319,23 +321,26 @@ plt.show()
 # %% [markdown]
 # ### R2: the ADPFR column against its exact solution (C1, the headline)
 #
-# The ADPFR column is a closed form of printed quantities plus $\varepsilon_{mf}$, which enters only through
-# $H^{0.2854}$ in eq 37 (the conversion rises with $\varepsilon_{mf}$). C1 takes the printed ADPFR column as exact and
+# Under reading A, the ADPFR prediction is a closed form of printed quantities plus $\varepsilon_{mf}$, which enters
+# only through $H^{0.2854}$ in eq 37 (the conversion rises with $\varepsilon_{mf}$, so the window's minimum is at 0.40, a
+# scanned point). C1 takes the printed ADPFR column as exact and
 # its half unit as the 0.5-point threshold: the mean of $100X$ minus the printed entry over the 11 entries below 100, minimised over
 # the rounding corners of the printed inputs ($f_{Pe}$, $D_m$, $d_p$, $\mu_G$, $\rho_G$, $\rho_S$, $D_t$, $M_{s0}$,
 # $d_b$, $f_c$, $g$, each of the two $k_r$ and $U$; one corner for all rows) and 21 values of $\varepsilon_{mf}$ in
-# [0.40, 0.60]. The scan asserts that each row's $X$, which depends on its own $U$ only, decreases with $U$ at every
-# corner, so one sign of $U$ for all six values gives the exact minimum over independent signs of the six.
+# [0.40, 0.60]. The scan checks that each row's $X$, which depends on its own $U$ only, decreases with $U$ at every
+# scanned corner, and uses one common sign of $U$ for all six values.
 
 # %%
 r2 = RES["r2"]
-say("**With $f_{Pe}$ = 0.247 the exact ADPFR solution lies on average at least <<c1:.3f>> point above the printed ADPFR "
-    "column at the most favourable of the <<nc:d>> rounding corners and any $\\varepsilon_{mf}$ in [0.40, 0.60] (C1, "
-    "threshold 0.5 point, margin <<mg:.3f>>), with $H$ in eq 37 the paper's (pp. 2179, 2184).** At most "
-    "<<n:d>> of 12 entries lie within their half unit at any corner, and the smallest single excess is <<rw:.3f>> "
-    "point. $X$ decreases with $U$ at every corner (largest $dX/dU$ <<dx:.2f>> points per m/s). At the printed values the mean excess is <<a4:.3f>> point at $\\varepsilon_{mf}$ = 0.40 and <<a6:.3f>> at "
+say("**With $f_{Pe}$ = 0.247 as the printed central value, the smallest mean excess of the exact ADPFR solution over the "
+    "eleven printed entries below 100 is at least <<c1:.3f>> point across the <<nc:d>> rounding corners and any "
+    "$\\varepsilon_{mf}$ in [0.40, 0.60] (C1, threshold 0.5 point, margin <<mg:.3f>>), with $H$ in eq 37 the paper's "
+    "(pp. 2179, 2184).** $X$ rises with $\\varepsilon_{mf}$, so the window's minimum is at 0.40, a scanned point. At most "
+    "<<n:d>> of 12 entries lie within their half unit in the scan, and the smallest single excess among the eleven "
+    "entries printed below 100 is <<rw:.3f>> point. $X$ decreases with $U$ at every scanned corner (largest $dX/dU$ "
+    "<<dx:.2f>> points per m/s). At the printed values the mean excess is <<a4:.3f>> point at $\\varepsilon_{mf}$ = 0.40 and <<a6:.3f>> at "
     "0.60, with <<n4:d>> and <<n6:d>> of 12 entries within their half unit.",
-    c1=r2["c1_min_mean_bed"], mg=r2["c1_margin_bed"], n=r2["c1_count_max_bed"], rw=r2["c1_rowwise_min_bed"],
+    c1=np.floor(1000 * r2["c1_min_mean_bed"]) / 1000, mg=r2["c1_margin_bed"], n=r2["c1_count_max_bed"], rw=r2["c1_rowwise_min_bed"],
     nc=r2["c1_n_corners"], dx=r2["c1_dxdu_max"],
     a4=r2["a_mean_excess_eps0.40"], a6=r2["a_mean_excess_eps0.60"], n4=r2["a_count_m1_eps0.40"],
     n6=r2["a_count_m1_eps0.60"])
@@ -398,8 +403,8 @@ plt.show()
 r3 = RES["r3"]
 say("**The least-squares $f_{Pe}$ is <<f5:.4f>> at $\\varepsilon_{mf}$ = 0.50 and lies in [<<lo:.4f>>, <<hi:.4f>>] "
     "over the data corners and $\\varepsilon_{mf}$; the printed 0.247 lies <<mg:.4f>> above the upper edge (C3).** "
-    "The claim rests on the unweighted reading: a single point fitted exactly, at any of its corners, gives "
-    "[<<s0:.4f>>, <<s1:.4f>>], which contains 0.247.",
+    "The claim rests on the unweighted reading. The single-point fits span [<<s0:.4f>>, <<s1:.4f>>] over the tested "
+    "points, rounding corners and voidages, an interval containing 0.247.",
     f5=r3["f_ls_eps0.50"], lo=r3["f_ls_lo"], hi=r3["f_ls_hi"], mg=r3["c3_margin"], s0=r3["f_single_lo"],
     s1=r3["f_single_hi"])
 
@@ -429,10 +434,10 @@ print(pd.DataFrame(_rows).to_string(index=False))
 for col in ("ADPFR", "G2PB"):
     print(f"{col}: " + "; ".join(f"{lab} rms {F[f'{col}_{lab}_rms']:.3f}, {F[f'{col}_{lab}_count']} of 12"
                                   for lab in ("mstar", "m1", "eps048")))
-say("Under reading E2 ($\\varepsilon_{mf}$ = 0.48 from Figs 3 and 5, $m$ refitted to <<m48:.4f>>, rms <<r48:.3f>> "
+say("Under reading E2 ($\\varepsilon_{mf}$ = 0.48, which is closer to the two sampled Fig. 5 densities, $m$ refitted to <<m48:.4f>>, rms <<r48:.3f>> "
     "point over the 23 fitted entries) the held-out GBT rms is <<g48:.3f>> point: **a miss of the 0.5 bound under that "
-    "reading**, recorded, not re-windowed. Neither $\\varepsilon_{mf}$ reading fits both the table and the figures "
-    "(readings, below).", m48=F["m_eps048"], r48=F["rms_eps048"], g48=F["GBT_eps048_gamma485_rms"])
+    "reading**, recorded, not re-windowed. E1 fits the ADPFR and G2PB columns better, while E2 is closer to the two "
+    "digitised density values (readings, below).", m48=F["m_eps048"], r48=F["rms_eps048"], g48=F["GBT_eps048_gamma485_rms"])
 
 # %%
 fig, axs = plt.subplots(1, 2, figsize=(11, 4))
@@ -463,9 +468,9 @@ axs[1].legend(fontsize=7)
 plt.tight_layout()
 plt.show()
 r5 = RES["r5"]
-say("Reported (an identity of eqs 27, 30, 32 and 34 with $\\phi_{L0} > 0$, not a physical claim): in the G2PB the "
-    "dense-phase gas flows down for $U$ above <<u0:.5f>> m/s (a single root), and $q_H \\to 1 - \\kappa$ = <<ql:.4f>> as "
-    "$U \\to \\infty$ at $\\varepsilon_{mf}^*$. $q_H$ at $U$ = 0.10, 0.30, 1.15 m/s: G2PB <<a:.4f>>, <<b:.4f>>, <<c:.4f>>; "
+say("Reported (a property of eqs 27, 30, 32 and 34 with $\\phi_{L0} > 0$, not a physical claim): for the fitted voidage "
+    "they give a G2PB dense-phase gas-flow reversal at <<u0:.5f>> m/s. Formal extrapolation of the signed flow ratio "
+    "gives $q_H \\to 1 - \\kappa$ = <<ql:.4f>> as $U \\to \\infty$. $q_H$ at $U$ = 0.10, 0.30, 1.15 m/s: G2PB <<a:.4f>>, <<b:.4f>>, <<c:.4f>>; "
     "GBT <<d:.4f>>, <<e:.4f>>, <<f:.4f>>. At the test condition the G2PB H-phase velocity is <<uh:.4f>> m/s.",
     u0=r5["qH_zero_U"], ql=r5["qH_limit"], a=r5["qH_G2PB_U0.10"], b=r5["qH_G2PB_U0.30"], c=r5["qH_G2PB_U1.15"],
     d=r5["qH_GBT_U0.10"], e=r5["qH_GBT_U0.30"], f=r5["qH_GBT_U1.15"], uh=RES["ident"]["tc_uH_G2PB"])
@@ -567,23 +572,23 @@ print(f"Fig. 2 sigmoid read {FR[FR.figure == 'Fig2'].value.iloc[0]} and {FR[FR.f
 
 # %% [markdown]
 # Readings B and D miss both columns by tens of points; reading A is CHOSEN. The digitised Fig. 5 densities are
-# what $\varepsilon_{mf}$ = 0.48 (E2) gives, while Table 1 is fitted by $\varepsilon_{mf}^*$ (E1): neither reading
-# fits both, and the claims are stated under E1. Fig. 4's "% of Gas flow" curve in the H phase at $U$ = 0.10 and 0.30 m/s is
+# closer to $\varepsilon_{mf}$ = 0.48 (E2), while Table 1 is fitted better by $\varepsilon_{mf}^*$ (E1). The claims are
+# stated under E1; E2 enters only the sensitivity margins (C2's miss under E2, C5's all-readings margin). Fig. 4's "% of Gas flow" curve in the H phase at $U$ = 0.10 and 0.30 m/s is
 # larger than eqs 27, 30, 32 and 34 give under any reading tried (reported, not repaired).
 
 # %% [markdown]
 # ### R7: second-order kinetics (reported, no claim of agreement)
 #
-# The paper's general rate $R(C)$ (eq 6) with a second-order rate $k_r\phi_jC_j^2$ (CHOSEN $k_2C_{IN} = k_r$) has no
-# closed form. pymrm solves it by `newton` with the exact Jacobian on the pair n = 500, 1000 (Richardson value),
+# The general rate $R(C)$ of eq 6 applied to a quadratic sink $k_r\phi_jC_j^2$ in normalized concentrations (CHOSEN
+# $k_2C_{IN} = k_r$) gives nonlinear equations, solved numerically. pymrm solves them by `newton` with the exact Jacobian on the pair n = 500, 1000 (Richardson value),
 # with `solve_bvp` as the second route.
 
 # %%
 fv = RES["fv"]
 say("At the test condition with $(m^*, \\varepsilon_{mf}^*)$: ADPFR <<a:.5f>>, GBT <<g:.5f>>, G2PB <<b:.5f>>. "
     "With second-order kinetics the GBT leaves the band by at most <<bm:.4f>> point over $U \\in$ [0.40, 0.95] m/s "
-    "($k_r$ = 2.41), by a bounded maximisation refined from a 12-point scan (here at $U$ = <<bu:.3f>> m/s, the location "
-    "of a flat maximum of Richardson values, which moves in its fourth digit between BLAS kernels).",
+    "($k_r$ = 2.41), by a bounded maximisation refined from a 12-point scan, using Richardson values (the location, $U$ = <<bu:.3f>> "
+    "m/s, is printed as a run value, not a claim).",
     a=fv["r7_X_ADPFR"], g=fv["r7_X_GBT"], b=fv["r7_X_G2PB"], bm=fv["r7_band_max"], bu=fv["r7_band_U"])
 
 # %% [markdown]
@@ -594,10 +599,10 @@ say("At the test condition with $(m^*, \\varepsilon_{mf}^*)$: ADPFR <<a:.5f>>, G
 # before the run (first-order upwind); the finest difference is at least 1e3 times the round-off companion. V2: the
 # Richardson value of the finest pair against the eigenmode route within max(3 x the change of the extrapolant over
 # the last two pairs, 1e-8). V3: the discrete global balance $|U(1 - C_{out}) - \sum h(\psi_Lk_r\phi_LC_L +
-# \psi_Hk_r\phi_HC_H)| / (U(1 - C_{out}))$ of every pymrm solve; the exchange cancels in $\psi_L(2) + \psi_H(3)$
+# \psi_Hk_r\phi_HC_H)| / (U(1 - C_{out}))$ for the first-order pymrm ladder; the exchange cancels in $\psi_L(2) + \psi_H(3)$
 # exactly. V4: the 36 Table 1 values (12 rows, 3 models) at n = 2000 against the exact routes within 2e-4. V5: the
-# check table above; the eigenmode route against `solve_bvp`; $P_T = 1$ against the Danckwerts closed form and
-# $\psi_L$ at $P_T$ = 0 against 1 (identities). V6: R7's pymrm values against `solve_bvp` within 1e-5.
+# check table above; the eigenmode route against `solve_bvp`; $P_T = 1$ against the Danckwerts closed form, and
+# $\psi_L$ independent of $P_T$ (identities). V6: R7's pymrm values against `solve_bvp` within 1e-5.
 
 # %%
 for lab in ("G2PB", "GBT", "PT1"):
@@ -626,8 +631,9 @@ say("V1: orders <<o0:.4f>> to <<o1:.4f>> (window [0.95, 1.05]); finest differenc
 # %% [markdown]
 # ### Claims
 #
-# Closed-form, eigenmode and printed-table values carry a relative tolerance of 1e-9; fitted and root-found values
-# 1e-6; pymrm Richardson values 1e-6; locations of maxima 1e-4. Verdicts are bounds on their margins with the
+# Values registered in the closed-form, eigenmode and printed-table group use a relative tolerance of 1e-9, with an
+# absolute tolerance of 1e-12 for the printed-table zeros in that group; fitted and root-found values and the pymrm
+# Richardson values use 1e-6, and the registered maximum locations 1e-4. Verdicts are bounds on their margins with the
 # thresholds fixed before the run (CHOSEN); identities are labelled so. The V3 guard of 1e-8 is the exception: it was set
 # after the run, and the planned 1e-12 is reported as missed.
 
@@ -791,8 +797,7 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # ## What pymrm adds
 #
 # For first-order kinetics, nothing beyond the exact closed forms: the ADPFR is the Danckwerts solution and the
-# two-phase model a 4 x 4 linear system solved by eigenmodes, and every first-order number on this page comes from
-# those. pymrm solves the same two-phase model as one sparse linear system on an `(n, 2)` layout, each phase convected
+# two-phase model a 4 x 4 linear system solved by eigenmodes, and these are the first-order reference solutions. pymrm solves the same two-phase model as one sparse linear system on an `(n, 2)` layout, each phase convected
 # by `construct_convflux_upwind` with its own sign of velocity and dispersed through `construct_grad` and
 # `construct_div`, the Danckwerts inlet as a Robin bc that carries the total flux for either sign, outlet values from
 # `compute_boundary_values`; it reproduces the closed forms at first order with observed orders checked by
@@ -806,8 +811,8 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 #
 # - Another bed: change the printed constants in the data file (or the dictionary `p`), $k_r$ and $U$; keep
 #   $U > U_{mf}$. The model functions take one dictionary, so a rounding-corner or sensitivity study is one call.
-# - Another regime probability: any $P_T(U)$ in [0, 1] can be passed to `phases`; the gas allocation $\psi_L$ does
-#   not depend on it (eq 30).
+# - Another regime probability: any $P_T(U)$ in [0, 1] can be passed to `phases`; the L-phase volume fraction
+#   $\psi_L$ is independent of $P_T$ (eq 30).
 # - Another reaction: replace `rL C`, `rH C` in `TwoPhaseFV.solve2` by the rate and its derivative; `newton` does the
 #   rest. A downward dense-phase gas flow needs no special treatment: the inlet bc carries the total flux.
 # - A model column printed beside data is worth a closed-form check before any data comparison: here it located the

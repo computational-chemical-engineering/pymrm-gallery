@@ -5225,19 +5225,21 @@ models:
 
   - id: E2.4
     slug: thompson-bi-grace-bubbling-turbulent
-    title: "Thompson–Bi–Grace bubbling/turbulent model: the printed conversions need a Péclet number 0.58 times the printed correlation's"
+    title: "Thompson–Bi–Grace bubbling/turbulent model: the printed conversions need a Péclet number 0.53 to 0.60 times the printed correlation's"
     description: >
       Thompson, Bi and Grace merge a two-phase bubbling model, both phases axially dispersed, into a single-phase
       dispersed plug flow by averaging three parameters with the probability of turbulent flow. Their Table 1 prints
       all three models' conversions beside the data, and the single-phase limit has an exact solution. With the
-      printed Péclet coefficient that solution lies above the printed column on average by at least
-      0.8 <!-- claim: c1_min_mean_bed --> point at every rounding corner and any voidage at minimum fluidization, with
-      the paper's H (the expanded bed height) in the Péclet correlation; a Péclet number about
-      0.58 <!-- claim: m_star --> times as large reproduces it, and with one fitted voidage the two-phase model fits
-      the bubbling column and reproduces the held-out blended column. The paper's
-      own fit of the coefficient, repeated on its printed data, gives about 0.14 <!-- claim: f_ls_eps0.50 -->. With
-      first-order kinetics the blended model already leaves the band of its two end models, slightly; on the runs
-      used in no fit, Table 1 does not rank it above the bubbling model.
+      printed Péclet coefficient that solution lies above the eleven printed ADPFR entries below 100 by at least
+      0.8 <!-- claim: c1_min_mean_bed --> point on average over the tested rounding corners and voidages, with the
+      paper's H (the expanded bed height) in the Péclet correlation. A Péclet number 0.53 <!-- claim: w_union_lo --> to
+      0.60 <!-- claim: w_union_hi --> times as large can reproduce all twelve ADPFR entries within their rounding
+      intervals, each at a compatible voidage; the joint fit gives about 0.58 <!-- claim: m_star -->, and with one
+      fitted voidage the two-phase model fits the bubbling column and predicts the held-out blended column within the
+      chosen RMS tolerance using the selected transition probability. An unweighted least-squares refit of the
+      coefficient at a voidage of 0.50, using the printed data at the paper's two fit velocities, gives about
+      0.14 <!-- claim: f_ls_eps0.50 -->. With first-order kinetics the blended model already leaves the band of its two
+      end models, slightly; on the runs used in no fit, Table 1 does not rank it above the bubbling model.
     section: E
     status: planned
     page: pages/E2.4-thompson-bi-grace-bubbling-turbulent/
