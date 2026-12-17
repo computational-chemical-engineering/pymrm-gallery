@@ -5241,7 +5241,7 @@ models:
       0.14 <!-- claim: f_ls_eps0.50 -->. With first-order kinetics the blended model already leaves the band of its two
       end models, slightly; on the runs used in no fit, Table 1 does not rank it above the bubbling model.
     section: E
-    status: planned
+    status: published
     page: pages/E2.4-thompson-bi-grace-bubbling-turbulent/
     tier: T1
     priority: P2

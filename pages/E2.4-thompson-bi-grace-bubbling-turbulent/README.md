@@ -5,7 +5,7 @@ Thompson, Bi and Grace (1999) blend a two-phase bubbling model (G2PB: L and H ph
 - **Structures:** `S3` (each phase a second-order steady problem with Danckwerts conditions), `S7` (two dispersed phases coupled by exchange in one monolithic `(n, 2)` system)
 - **Reference:** M. L. Thompson, H. Bi and J. R. Grace, Chem. Eng. Sci. 54 2175-2185 (1999), doi 10.1016/S0009-2509(98)00354-6 (journal page = PDF page + 2174). Sun (1991), Sun and Grace (1992), Bi and Grace (1995, 1997), Clift and Grace (1985), Grace (1982, 1984), Davidson and Harrison (1962), Sit and Grace (1981) and Jaynes are cited as Thompson et al. cite them; the originals were not consulted.
 - **Data:** Table 1, Table 2 and the constants printed in the text, as strings; a few digitised points of Figs 2, 4 and 5, used to score alternative readings of unprinted quantities and to inform reading E2, which enters only the sensitivity margins (C2's miss under E2, C5's all-readings margin), with no claim's primary verdict resting on them; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

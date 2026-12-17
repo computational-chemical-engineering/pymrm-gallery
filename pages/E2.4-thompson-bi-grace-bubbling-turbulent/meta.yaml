@@ -4,7 +4,7 @@ id: E2.4
 slug: thompson-bi-grace-bubbling-turbulent
 title: "Thompson–Bi–Grace bubbling/turbulent model: the printed conversions need a Péclet number 0.53 to 0.60 times the printed correlation's"
 section: E
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: [S3, S7]
@@ -32,7 +32,7 @@ origin_not_consulted:
     note: "Not consulted; the data and the correlations enter only as Thompson et al. print or cite them."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 55
+runtime_seconds: 116
 datasets:
   - thompson-bi-grace-1999-printed-tables.csv
   - thompson-bi-grace-1999-figure-reads.csv
