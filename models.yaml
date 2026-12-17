@@ -5152,19 +5152,20 @@ models:
     related: [E1.2, E1.1, E2.1, E1.3]
   - id: E2.2
     slug: kato-wen-bubble-assemblage
-    title: "Kato–Wen bubble assemblage: the interchange counts compartments, and whether the first compartment matters hinges on an unprinted step"
+    title: "Kato–Wen bubble assemblage: each full compartment exchanges 11 delta, and whether the first compartment matters hinges on an unprinted step"
     description: >
       Kato and Wen divide a bubbling bed into compartments one bubble diameter high, the bubble growing with
       height, each with a well-mixed bubble phase and a stagnant emulsion exchanging gas at a rate inversely
-      proportional to bubble size. The page shows that every compartment then exchanges the same amount whatever
-      its height, so the bed's interchange is the number of compartments. The text says the assumed first
+      proportional to bubble size. The page shows that each full compartment in the dense bed contributes the same
+      interchange coefficient. The text says the assumed first
       compartment "does not affect greatly" the conversion; with eq 7's initial bubble tied to the first compartment
       (reading A) the conversion varies appreciably over Fig. 3's axis, and the continuum limit keeps the effect. With
       eq 6's porous-plate law above the first compartment (reading E) it varies little, and the paper does not print
-      which of the two its program used. Solved in pymrm as a countercurrent two-phase problem, the emulsion
-      velocity the paper calls its weakness, varied over a chosen plus or minus u_mf, moves the conversion less than
-      the first compartment does under reading A. The paper's table of calculated bubble diameters is not one
-      powder's correlation. No measured data are judged: the paper prints its comparisons only as figures.
+      which of the two its program used. Solved in pymrm as a countercurrent two-phase problem, the conversion
+      change at the chosen emulsion-velocity endpoints plus and minus u_mf is smaller, at the nine Fig. 3 conditions,
+      than reading A's continuum first-compartment spread. At the printed velocities, the paper's table of calculated
+      bubble diameters is inconsistent with a single powder's eq 7 within the tested diameter rounding. No measured
+      data are judged: the paper presents its conversion comparisons as figures.
     section: E
     status: planned
     page: pages/E2.2-kato-wen-bubble-assemblage/
@@ -5186,10 +5187,10 @@ models:
     note: >
       Table 4, the Fig. 3 panel labels, the Fig. 8 table rows of Lewis et al. and Kobayashi et al. and the Appendix
       read from the page images of a scan that lost its decimal points (restored and listed); Fig. 3's nine line
-      levels at the paper's first compartment digitised and reported only, with no claim resting on them.
+      levels at the paper's first compartment digitised and reported only; the differences from them are registered as reported values, without an agreement threshold.
       Cooke et al. (1968), Kobayashi et al., Lewis et al. (1959), Davidson and Harrison and Kunii and Levenspiel are
-      cited as Kato and Wen cite them; the originals were not consulted. pymrm adds nothing beyond an exact quadrature
-      for the paper's own model; it solves the countercurrent emulsion extension.
+      cited as Kato and Wen cite them; the originals were not consulted. The cascade is a closed product and its continuum
+      limit uses numerical quadrature. pymrm solves the countercurrent emulsion extension.
     related: [E2.1, E1.1, E1.2, E1.4, E2.3]
   - id: E2.3
     slug: grace-regime-map

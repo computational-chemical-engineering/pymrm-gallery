@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: E2.2
 slug: kato-wen-bubble-assemblage
-title: "Kato–Wen bubble assemblage: the interchange counts compartments, and whether the first compartment matters hinges on an unprinted step"
+title: "Kato–Wen bubble assemblage: each full compartment exchanges 11 delta, and whether the first compartment matters hinges on an unprinted step"
 section: E
 status: planned
 tier: T1
@@ -40,31 +40,32 @@ datasets:
 
 validation:
   - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
-  - "pymrm cell ladder 100 to 3200: observed orders per quantity, Richardson values against the quadrature and scipy solve_bvp, and a discrete balance on every solve"
+  - "pymrm cell ladder 100 to 3200: observed orders per quantity, Richardson values against the quadrature and scipy solve_bvp, and a discrete balance at each level of the validation ladder"
   - "identities of the printed equations: eq 15 against the recursion, the interchange per compartment, solids conservation and the piston-flow limit"
   - "Table 4 LP windows against the closed-form two-row windows"
   - "each non-structural claim has a break row that moves it"
 
 adds: >
-  For the paper's own model (u_e = 0) pymrm adds nothing a recursion and a quadrature do not give. pymrm solves the
+  For the paper's own model (u_e = 0) the cascade is a closed product and its continuum limit uses numerical quadrature. pymrm solves the
   page's extension with an emulsion gas velocity: a two-phase problem with height-dependent exchange which, for a
   downward emulsion flow, is a countercurrent two-point problem closed by two inlet unknowns (shapes_d) and two
   mixing rows, checked against scipy solve_bvp; checks.find_roots locates the cloud-cap height and
   checks.observed_orders evaluates the cell ladder.
 
 agreement: >
-  No measured data are judged: every model conversion and measurement in the paper is a figure. The text says the
+  No measured data are judged: the paper presents calculated and measured conversions in figures. The text says the
   assumed first compartment "does not affect greatly on overall conversion even for fast reactions" (p. 1360).
   With eq 7's initial bubble tied to the first compartment (reading A, eq 15 as printed on p. 1359) the conversion
   varies by several percentage points over Fig. 3's axis at all nine conditions and the continuum limit keeps the
   effect. With eq 6's porous-plate law above the first compartment (reading E) it varies by 0.0003 <!-- claim: rE_spread_min --> to 0.058 <!-- claim: rE_spread_max -->,
-  below 0.05 at 8 <!-- claim: rE_n_below_005 --> of 9; the paper does not print which one its program used, and the page claims neither. Table 4 is
-  not one powder's eq 7. At the paper's own first compartment, reading A minus the drawn level is -0.033 <!-- claim: fig3_A_minus_level_lewis_25p6 --> to +0.037 <!-- claim: fig3_A_minus_level_lewis_12p8 -->
+  below 0.05 at 8 <!-- claim: rE_n_below_005 --> of 9; the paper does not print which one its program used, and the page claims neither. At the printed velocities, the Table 4
+  diameters are inconsistent with a single powder's eq 7 within the tested diameter rounding. At the paper's own first compartment, reading A minus the drawn level is -0.033 <!-- claim: fig3_A_minus_level_lewis_25p6 --> to +0.037 <!-- claim: fig3_A_minus_level_lewis_12p8 -->
   at eight lines and -0.198 <!-- claim: fig3_A_minus_level_lewis_47p0 --> at Lewis 47.0, where reading C is +0.102 <!-- claim: fig3_C_minus_level_lewis_47p0 -->; reading E minus the
-  drawn level is +0.031 <!-- claim: fig3_E_minus_level_lewis_25p6 --> to +0.084 <!-- claim: fig3_E_minus_level_lewis_12p8 --> at the same eight and -0.156 <!-- claim: fig3_E_minus_level_lewis_47p0 --> at Lewis 47.0. No verdict rests on these levels, and no
-  reading reproduces both the flat lines and their levels.
+  drawn level is +0.031 <!-- claim: fig3_E_minus_level_lewis_25p6 --> to +0.084 <!-- claim: fig3_E_minus_level_lewis_12p8 --> at the same eight and -0.156 <!-- claim: fig3_E_minus_level_lewis_47p0 --> at Lewis 47.0. The differences from the digitised levels are
+  registered as reported values, without an agreement threshold.
 
 caveats: >
-  eps_mf, g, the last-compartment rule, where eq 12 is evaluated in a compartment and any bubble-size cap are not
-  printed: the page's reading A and these values are CHOSEN, and readings B, C, D, E, F and g = 981 are rerun. Whether the first compartment's size also fixes eq 7's D_0 (reading A) or only the first compartment (reading E) is not printed: eq 15 prints Delta h_1 = D_0/(1 - m/2), eq 6 prints no D_0 for porous plates, and the text says only "Eq (15) is used". The
+  The paper supplies no numerical eps_mf or g and leaves the final-compartment rule and the within-compartment height
+  for eq 12 unspecified. Assumption 7 limits bubble growth, and eq 15 and Table 5 leave out the implementation of that
+  limit. The page's reading A and its values are CHOSEN, and readings B, C, D, E, F and g = 981 are rerun. Whether the first compartment's size also fixes eq 7's D_0 (reading A) or only the first compartment (reading E) is not printed: at n = 1, eq 15 gives Delta h_1 = D_0/(1 - m/2) (p. 1359), which reading A uses to set D_0; eq 6 gives D_B = m h for porous plates (p. 1355), and the text directs readers to eq 15 for the n-th compartment. The
   emulsion-velocity closure and its range are page choices. Fig. 3's levels are digitised and reported only.
