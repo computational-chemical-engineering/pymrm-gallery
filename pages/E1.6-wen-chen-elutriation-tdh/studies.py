@@ -32,6 +32,8 @@ class Cfg:
     r_illus: float = 1000.0         # F0/F_inf of the TDH illustration (no printed value exists)
     w0a: float = 500.0              # W0/A (kg/m2), only for a seconds axis
     fines_fraction: float = 0.5     # George and Grace, Appendix 1 (printed 50 %)
+    fines_fraction_low: float = 0.05    # second bed of the batch comparison (CHOSEN)
+    window_misfit: float = 0.011    # misfit of the 45.5 um window of Table 2's second row (CHOSEN)
     # defects
     misread: tuple = ()             # ((key, string), ...) replaces a printed string
     p14: float = -1.5               # eq 14 exponent of Re_p (printed)
@@ -252,6 +254,12 @@ def r2_table2(PR, cfg=C0):
     out["t2_sup_E30_099"] = M.correlation(dp30, 0.99, ssup, ut=0.0, dilute=True)["E"]
     out["K_sup_exact_eps_E30_122"] = M.correlation(dp30, 1.22, ssup, ut=0.0)["E"]
     out["v5_sup_dilute_minus_exact"] = out["t2_sup_E30_122"] - out["K_sup_exact_eps_E30_122"]
+    # the same bound with the printed size and velocity at their upper rounding corners
+    d30s, u122 = T2[("0.99", 0)][0], "1.22"
+    sup_c = M.correlation((M.num(d30s) + M.half_unit(d30s)) * 1e-6, M.num(u122) + M.half_unit(u122), ssup, ut=0.0,
+                          dilute=True)["E"]
+    out["t2_sup_E30_122_corners"] = sup_c
+    out["k7_ratio_corners"] = lo14 / sup_c
     # the paper's mean deviation (p. 124), both readings; exp entries optionally exchanged between the blocks
     ex = dict(exp_)
     for i in cfg.swap_exp_rows:
@@ -269,6 +277,12 @@ def r2_table2(PR, cfg=C0):
         out[f"t2_dev_rms_{u.replace('.', 'p')}"], out[f"t2_dev_literal_{u.replace('.', 'p')}"] = dv[u]
     out["t2_dev_ratio_122_099"] = dv["1.22"][0] / dv["0.99"][0]
     out["t2_dev_ratio_literal"] = dv["1.22"][1] / dv["0.99"][1]
+    # one row carries the order: the 1.22 m/s block without its 89.5 um row (N = 3), against the 0.99 m/s block;
+    # the root mean square of ln(cal/exp) is a symmetric measure of the same blocks
+    s3 = sum(((cal[("1.22", i)] - ex[("1.22", i)]) / ex[("1.22", i)]) ** 2 for i in range(3))
+    out["t2_dev_ratio_drop_895"] = math.sqrt(s3 / 3.0) / dv["0.99"][0]
+    lg = {u: math.sqrt(sum(math.log(cal[(u, i)] / ex[(u, i)]) ** 2 for i in range(4)) / 4.0) for u in ("0.99", "1.22")}
+    out["t2_devlog_ratio_122_099"] = lg["1.22"] / lg["0.99"]
     sw = dict(exp_)
     for i in (2, 3):
         sw[("0.99", i)], sw[("1.22", i)] = exp_[("1.22", i)], exp_[("0.99", i)]
@@ -294,6 +308,20 @@ def r2_table2(PR, cfg=C0):
     sa = state(pr, cfg, "alt")
     out["t2_ratio_455_30_model_0p99_alt"] = M.E_of(dps[1], 0.99, sa) / M.E_of(dps[0], 0.99, sa)
     out["t2_dc_eq_over_repc"] = st["c16"] / st["Dc"]
+    # the sizes whose CHOSEN-closure levels both printed entries of the second row match within cfg.window_misfit
+    d_read = M.num(cfg.row2_um)
+
+    def misfit(d_um):
+        return max(abs(M.E_of(d_um * 1e-6, 0.99, st) / cal[("0.99", 1)] - 1.0),
+                   abs(M.E_of(d_um * 1e-6, 1.22, st) / cal[("1.22", 1)] - 1.0))
+
+    out["t2_misfit_455_pct"] = 100.0 * misfit(d_read)
+    out["t2_window_misfit_pct"] = 100.0 * cfg.window_misfit
+    try:
+        out["t2_window_lo_um"] = M.unique_root(lambda d: misfit(d) - cfg.window_misfit, 30.0, d_read, n_scan=300)
+        out["t2_window_hi_um"] = M.unique_root(lambda d: misfit(d) - cfg.window_misfit, d_read, 90.0, n_scan=300)
+    except ValueError:
+        out["t2_window_lo_um"] = out["t2_window_hi_um"] = math.nan
     return out
 
 
@@ -350,6 +378,20 @@ def r3_shape(PR, cfg=C0):
         for i, dp in enumerate(dps):
             out[f"C_geldart_{u.replace('.', 'p')}_row{i}"] = M.geldart(dp, float(u), st)
     out["C_geldart_ratio_rho_e_singular_fines"] = 1.0 / st["geld_c"]
+    # the alternative gas: every gas-dependent verdict of this study, rerun
+    sa = state(pr, cfg, "alt")
+    ut30a = M.terminal_velocity(dp30, sa)
+    u_repc_a = ut30a + sa["c16"] / sa["Dc"] * sa["mu"] / (sa["rho_g"] * dp30)
+    nfa = lambda U0: M.velocity_exponent(dp30, U0, sa, ut=ut30a)
+    out["C_n_jump_ratio_30um_alt"] = nfa(u_repc_a * (1 - 1e-4)) / nfa(u_repc_a * (1 + 1e-4))
+    out["C_n_min_branch14_30um_alt"] = min(nfa(u) for u in np.linspace(ut30a * 1.5, u_repc_a * (1 - 1e-4), 400))
+    out["C_n_max_branch15_30um_alt"] = max(nfa(u) for u in np.geomspace(u_repc_a * (1 + 1e-4), 10.0, 200))
+    try:
+        dcut_a = M.unique_root(lambda d: M.terminal_velocity(d, sa) - 0.999 * 0.99, 1e-6, 3.4e-3, log=True)
+        out["C_dpmax_um_0p99_alt"] = M.unique_root(lambda d: M.slope_dp(d, 0.99, sa), 1e-6, dcut_a, n_scan=400,
+                                                   log=True) * 1e6
+    except ValueError:
+        out["C_dpmax_um_0p99_alt"] = math.nan
     out["_nfun"], out["_ut30"] = nfun, ut30
     return out
 
@@ -447,6 +489,15 @@ def r5_batch(PR, cfg=C0):
     out["B_alt_tau_fines90"], out["B_alt_theta_fines90_exact"], out["B_alt_theta_fines90_eq2"] = ta, tha, ta
     out["B_alt_ratio_fines90_eq2_over_exact"] = ta / tha
     out["B_alt_ratio_E1_over_E0"], out["B_ratio_E1_over_E0"] = Ea[1] / Ea[0], E[1] / E[0]
+    # the same ratio with the second size as printed (65.5 um) and with a second bed of few fines
+    pr_ = printed(PR, cfg)
+    E6, w6 = batch_setup(PR, replace(cfg, row2_um=pr_["T2"][("0.99", 1)][0]))
+    t6, th6 = M.fines90(E6, w6)
+    out["B_ratio_fines90_eq2_over_exact_655"] = t6 / th6
+    El, wl = batch_setup(PR, replace(cfg, fines_fraction=cfg.fines_fraction_low))
+    tl, thl = M.fines90(El, wl)
+    out["B_ratio_fines90_eq2_over_exact_low_fines"] = tl / thl
+    out["B_fines_fraction_low"] = cfg.fines_fraction_low
     out["k13_margin_alt"] = Ea[1] / Ea[0] - 1.0
     # pymrm ladder (V1-V3)
     levels, comps, nit = [], [], 0

@@ -234,6 +234,66 @@
       "value": 0.032284773381718423,
       "rtol": 1e-09
     },
+    "t2_dev_ratio_drop_895": {
+      "kind": "value",
+      "value": 1.0107078931376436,
+      "rtol": 1e-09
+    },
+    "t2_devlog_ratio_122_099": {
+      "kind": "value",
+      "value": 0.9252278448517601,
+      "rtol": 1e-09
+    },
+    "t2_sup_E30_122_corners": {
+      "kind": "value",
+      "value": 10.586765554224325,
+      "rtol": 1e-09
+    },
+    "k7_ratio_corners": {
+      "kind": "value",
+      "value": 1.3176829059403963,
+      "rtol": 1e-09
+    },
+    "t2_misfit_455_pct": {
+      "kind": "value",
+      "value": 0.9511085058178104,
+      "rtol": 1e-09
+    },
+    "t2_window_misfit_pct": {
+      "kind": "value",
+      "value": 1.0999999999999999,
+      "rtol": 1e-09
+    },
+    "t2_window_lo_um": {
+      "kind": "value",
+      "value": 39.45615257414827,
+      "rtol": 1e-09
+    },
+    "t2_window_hi_um": {
+      "kind": "value",
+      "value": 52.95070271158067,
+      "rtol": 1e-09
+    },
+    "C_dpmax_um_0p99_alt": {
+      "kind": "value",
+      "value": 44.61013291116353,
+      "rtol": 1e-09
+    },
+    "B_ratio_fines90_eq2_over_exact_655": {
+      "kind": "value",
+      "value": 1.4421335053644715,
+      "rtol": 1e-09
+    },
+    "B_ratio_fines90_eq2_over_exact_low_fines": {
+      "kind": "value",
+      "value": 1.0316758865094764,
+      "rtol": 1e-09
+    },
+    "B_fines_fraction_low": {
+      "kind": "value",
+      "value": 0.05,
+      "rtol": 1e-09
+    },
     "C_E_1um": {
       "kind": "value",
       "value": 1.390437338859453,
@@ -574,6 +634,27 @@
       "basis": "chosen",
       "note": "exponent drop at Re_pc; verdict threshold fixed before the run (CHOSEN)"
     },
+    "C_n_jump_ratio_30um_alt": {
+      "kind": "bound",
+      "value": 2.9445107902046206,
+      "min": 2.5,
+      "basis": "chosen",
+      "note": "exponent drop at Re_pc, alternative gas; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "C_n_min_branch14_30um_alt": {
+      "kind": "bound",
+      "value": 1.5241253297329036,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "n on branch 14 stays above 1, alternative gas; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "C_n_max_branch15_30um_alt": {
+      "kind": "bound",
+      "value": 0.5176158072855929,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "n on branch 15 below 1 up to 10 m/s, alternative gas; verdict threshold fixed before the run (CHOSEN)"
+    },
     "C_n_min_branch14_30um": {
       "kind": "bound",
       "value": 1.5274723849407499,
@@ -772,7 +853,8 @@
       "eq 6 coefficient read 3.17e-9"
     ],
     "eq6_coeff_alt": [
-      "eq 6 coefficient read 3.17e-9"
+      "eq 6 coefficient read 3.17e-9",
+      "alternative gas density 1.30 kg/m3"
     ],
     "t2_elast_655_635_lo_0p99": [
       "Table 2 row 2 cal read 6.05 and 9.40"
@@ -900,6 +982,7 @@
       "eq 14 exponent -1.0",
       "particle density 2000 kg/m3",
       "eq 14 exponent -2.0",
+      "alternative gas density 1.30 kg/m3",
       "eq 14 exponent -2.5"
     ],
     "t2_Ecal_1p22_row0": [
@@ -917,6 +1000,81 @@
       "range upper gas density read 1.28",
       "eq 14 exponent -2.0",
       "eq 14 exponent -2.5"
+    ],
+    "t2_dev_ratio_drop_895": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "exp entries of 63.5 and 89.5 um exchanged between the blocks",
+      "Table 2 exp(63.5 um, 0.99 m/s) read 3.6"
+    ],
+    "t2_devlog_ratio_122_099": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "exp entries of 63.5 and 89.5 um exchanged between the blocks",
+      "Table 2 exp(63.5 um, 0.99 m/s) read 3.6",
+      "Table 2 exp(89.5 um, 1.22 m/s) read 6.53"
+    ],
+    "t2_sup_E30_122_corners": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "D_c 0.52 m in the supremum",
+      "range upper gas density read 1.28",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "k7_ratio_corners": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "D_c 0.52 m in the supremum",
+      "range upper gas density read 1.28",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_misfit_455_pct": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_window_misfit_pct": [
+      "window misfit 1.2 % for Table 2's second row"
+    ],
+    "t2_window_lo_um": [
+      "window misfit 1.2 % for Table 2's second row"
+    ],
+    "t2_window_hi_um": [
+      "window misfit 1.2 % for Table 2's second row"
+    ],
+    "C_dpmax_um_0p99_alt": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "alternative gas density 1.30 kg/m3"
+    ],
+    "B_ratio_fines90_eq2_over_exact_655": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5"
+    ],
+    "B_ratio_fines90_eq2_over_exact_low_fines": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "comparison bed with 10 % fines",
+      "eq 14 exponent -2.5"
+    ],
+    "B_fines_fraction_low": [
+      "comparison bed with 10 % fines"
     ],
     "C_E_1um": [
       "eq 14 coefficient read 5.27",
@@ -1200,6 +1358,7 @@
       "particle density 2000 kg/m3",
       "eq 14 exponent -2.0",
       "fines fraction 5 %",
+      "alternative gas density 1.30 kg/m3",
       "eq 14 exponent -2.5"
     ],
     "B_wtot_theta025": [
@@ -1298,6 +1457,17 @@
       "eq 15 written in eq 14's form (5.17 D_c, -1.5)",
       "eq 14 exponent -2.5"
     ],
+    "C_n_jump_ratio_30um_alt": [
+      "eq 14 exponent -2.0",
+      "eq 15 written in eq 14's form (5.17 D_c, -1.5)",
+      "eq 14 exponent -2.5"
+    ],
+    "C_n_min_branch14_30um_alt": [
+      "eq 14 exponent -2.5"
+    ],
+    "C_n_max_branch15_30um_alt": [
+      "eq 15 written in eq 14's form (5.17 D_c, -1.5)"
+    ],
     "C_n_min_branch14_30um": [
       "eq 14 exponent -2.5"
     ],
@@ -1361,7 +1531,7 @@
     ]
   },
   "rows": {
-    "defined": 37,
-    "recorded": 37
+    "defined": 40,
+    "recorded": 40
   }
 }

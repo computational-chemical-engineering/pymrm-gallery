@@ -61,10 +61,12 @@ adds: >
 agreement: >
   No measured data are judged. The printed arithmetic of Table 1, eqs 14-16 and the equivalent diameter holds; two
   calculated entries of Table 2 cannot come from the paper's correlation at any state in its range of applicability,
-  and the paper's own deviation measure ranks the velocity blocks the other way round from the text.
+  and the paper's own deviation measure ranks the velocity blocks the other way round from the text, by that measure
+  only: one row carries the order, and the root mean square of ln(cal/exp) turns it round.
 
 caveats: >
-  The gas state, particle density and terminal-velocity method behind Table 2 are not printed: the Table 2 verdicts
-  are bounds over the range of applicability, and the levels shown use page choices (CHOSEN). The second Table 2
+  The gas state, particle density and terminal-velocity method behind Table 2 are not printed: K4 and K7 are bounds
+  over the paper's whole range of applicability (p. 124) at the printed D_c, for any terminal velocity that does not
+  fall with size; K8 uses printed numbers only, and the levels shown use page choices (CHOSEN). The second Table 2
   size is read as 45.5 um for the levels and the batch. The batch bed composition and the TDH illustration ratio are
   page choices; no TDH of a real bed is computed.

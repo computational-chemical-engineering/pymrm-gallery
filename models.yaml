@@ -5156,11 +5156,13 @@ models:
     description: >
       Wen and Chen let the entrainment flux above a fluidized bed decay exponentially from its value at the bed surface
       to the elutriation rate, correlate the elutriation rate constant per particle size from a wall-friction force
-      balance, and define the transport disengaging height by a one per cent rule. The page checks every printed number
+      balance, and estimate the transport disengaging height from the decay law, with a one per cent excess over the
+      elutriation flux as their example. The page checks every printed number
       that can be checked: the averages of the decay constant, the continuity of the friction correlation and the
       equivalent column diameter hold, but two calculated entries of Table 2 cannot come from the correlation at any
       state in the paper's stated range, and the paper's own deviation measure ranks the two velocity blocks the other
-      way round from the text. The correlation vanishes as the square root of particle size for the finest fines and
+      way round from the text, by that measure: one row carries the order, and the root mean square of ln(cal/exp)
+      turns it round. The correlation vanishes as the square root of particle size for the finest fines and
       peaks at an intermediate size; its sixth power of velocity is closeness to the terminal velocity. The TDH moves
       by the logarithm of ten over the decay constant per decade of the chosen fraction, and Tanaka and Shinohara's
       rule is the shorter whenever it exists, except in a narrow window, an identity of the decay law. A batch

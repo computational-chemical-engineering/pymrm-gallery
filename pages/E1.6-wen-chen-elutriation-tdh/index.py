@@ -29,7 +29,8 @@
 # Wen and Chen (1982) let the flux of solids above a bubbling fluidized bed decay exponentially with height, from a
 # surface flux $F_0$ to the elutriation flux $F_\infty$ (eq 18), correlate the decay constant $a$ (Table 1) and an
 # elutriation rate constant $E$ per particle size from a wall-friction force balance (eqs 10-17), and define the
-# transport disengaging height (TDH) by a 1 % rule. Their measurements exist only as figure symbols, except Table 2,
+# transport disengaging height (TDH) with a 1 % excess over the elutriation flux as their example (p. 121; they use
+# TDH "in the loose sense", p. 120). Their measurements exist only as figure symbols, except Table 2,
 # where the paper sets George and Grace's (1980) values beside its own calculated ones. This page checks the printed
 # numbers that can be checked, bounds Table 2 over the paper's own range of applicability, works out what the
 # correlation and the TDH rules imply, and solves the batch elutriation of a size distribution in pymrm. It never
@@ -110,8 +111,8 @@ def say(text, **v):
 # obtained is too small compared to experimental data." (p. 121). For Table 2 they write: "At the high gas velocity,
 # the comparison is fair; however, it is not satisfactory at the low gas velocity." (pp. 124-125).
 #
-# The question of this page: what do the printed numbers decide? Wen and Chen's data are those of seventeen other
-# investigators, shown in figures; the page reads no figure. George and Grace (1980), Geldart et al. (1979), Tanaka
+# The question of this page: what do the printed numbers decide? Wen and Chen's data are those of the investigators
+# listed in Appendix 1 (pp. 125-127), shown in figures; the page reads no figure. George and Grace (1980), Geldart et al. (1979), Tanaka
 # and Shinohara (1978) and Leva (1951) are cited as Wen and Chen cite them; the originals were not consulted.
 
 # %% [markdown]
@@ -152,11 +153,11 @@ def say(text, **v):
 # Not printed, so chosen by the page (CHOSEN, never credited to the source): $g$ = 9.81 m/s$^2$; $\rho_s$ = 2650
 # kg/m$^3$ (silica sand); the gas pair $\rho_g$ = 1.18 kg/m$^3$, $\mu$ = 1.75e-5 kg/(m s), the limits of the printed
 # range that also reproduce Fig. 2's coefficient (R1), with the alternative air near 300 K ($\rho_g$ = 1.177, $\mu$ =
-# 1.846e-5) for every gas-dependent verdict; $U_{ts}$ of a sphere from Grace's Table 2 (Wen and Chen print no method);
+# 1.846e-5) for every gas-dependent verdict (R2, R3, R5); $U_{ts}$ of a sphere from Grace's Table 2 (Wen and Chen print no method);
 # Table 2's second size read as 45.5 µm (printed 65.5) for the levels and the batch; $\rho_e = \rho_g$ in Geldart's
 # form; the batch bed (four equal fines cuts at the Table 2 sizes, 12.5 % each, and 50 % coarse with $E = 0$, freeboard
 # above the TDH, $U_0$ = 0.99 m/s, $W_0/A$ = 500 kg/m$^2$ only for a seconds axis); $F_0/F_\infty$ = 1000 for the TDH
-# illustration (no printed value exists); every verdict threshold of K1-K15 (in the claims below); the step ladder;
+# illustration (no printed value exists); the 90 % of the fines of the batch criterion; every verdict threshold of K1-K15 (in the claims below); the step ladder;
 # the 1 µm slope point; "elasticity" = $d\ln E/d\ln d_p$.
 
 # %%
@@ -200,7 +201,7 @@ print(WC[WC.table == "T2"][["investigator_or_block", "row", "quantity", "printed
 # $w^{n+1} - w^n + \Delta\theta\,E\,w^{n+1}/\sum w^{n+1} = 0$ for the five cut masses, solved by `pymrm.newton` with a
 # `NumJac((1, 5))` Jacobian (one point, five fields; the last axis is coupled in full because $W$ couples every cut).
 # The elutriated mass is accumulated from the same implicit fluxes, so $\sum w + M_{out} = 1$ holds to the newton
-# residual: that is the round-off companion of every step. The unknowns stay above 1e-3 to the end of the march (and
+# residual: that is the round-off companion of every step. The smallest unknown falls to about 1e-3 at the end of the march (it stays
 # above 1e-2 up to $\theta$ = 0.25), so NumJac's step of 1e-6 is a small secant. The step ladder is $\Delta\theta$ =
 # 0.25/N, N = 50, 100, 200, 400, marched past $\theta_{90}$ (to 1.1 times eq 2's value, an upper bound); $\theta_{90}$ of the fines is the root of a cubic spline
 # through the step values (`find_roots`, exactly one root required), then extrapolated in $\Delta\theta$. The checks are
@@ -287,9 +288,10 @@ say("**Table 1:** <<n:d>> of 6 recomputed means overlap the printed averages at 
 # ### R2: Table 2 against the paper's own correlation
 #
 # Table 2 does not print the gas state, the particle density or the terminal-velocity method behind its E cal. The
-# page therefore makes each verdict a **bound over the paper's whole range of applicability** (p. 124: 0.1 < $U_0$ <
+# page therefore makes K4 and K7 **bounds over the paper's whole range of applicability** (p. 124: 0.1 < $U_0$ <
 # 10 m/s, 860 < $\rho_s$ < 7850 kg/m$^3$, 1.64e-1 < $\rho_g$ < 1.18 kg/m$^3$, 1.75e-5 < $\mu$ < 4.5e-5 kg/(m s), at
-# $D_c$ = 0.374 m), so it holds whatever the unprinted inputs were. The CHOSEN gas is shown beside a bound only as an
+# $D_c$ = 0.374 m), so they hold whatever the unprinted inputs were, for any terminal velocity that does not fall with
+# size; K6 uses Grace's $U_{ts}$ and K8 printed numbers only. The CHOSEN gas is shown beside a bound only as an
 # illustration.
 #
 # - **K4, the 65.5 µm row.** In eqs 10-17, $d\ln E/d\ln d_p \le 1/2$ for any state and any $U_{ts}(d_p)$ that does not
@@ -305,16 +307,20 @@ say("**Table 1:** <<n:d>> of 6 recomputed means overlap the printed averages at 
 #   largest $\rho_g/\mu$ of the range; this holds for any $U_{ts}$ law and any $\rho_s$.
 # - **K8, the text against the table**, by the paper's own deviation measure (p. 124). The printed radical ends before
 #   "/N", so read literally it is $\sqrt{\Sigma}/N$; the RMS reading is $\sqrt{\Sigma/N}$. Both blocks have $N$ = 4, so
-#   their ratio does not depend on the reading.
+#   their ratio does not depend on the reading. The ratio rests on one row (the leave-one-row-out value below) and
+#   depends on the measure (the root mean square of $\ln(cal/exp)$ below).
 
 # %%
 rows = [("K4 slope 65.5/63.5 um, 0.99 m/s (nominal; lower corner)", f"{R2['t2_elast_655_635_0p99']:.4f}; {R2['t2_elast_655_635_lo_0p99']:.4f}", "<= 0.5 for any state"),
         ("K4 slope 65.5/63.5 um, 1.22 m/s (nominal; lower corner)", f"{R2['t2_elast_655_635_1p22']:.4f}; {R2['t2_elast_655_635_lo_1p22']:.4f}", "<= 0.5 for any state"),
         ("model slope between 65.5 and 63.5 um, max over a 9x7x7x2 scan", f"{R2['t2_model_elast_max_scan']:.4f}", "<= 0.5 (V5)"),
         ("K6 printed R(30)/R(89.5), lower corner", f"{R2['t2_R30_over_R895_lo']:.4f}", f"model max {R2['t2_model_R30_over_R895_max_scan']:.5f} + 0.05"),
-        ("K7 printed 14.0, lower corner", "13.95", f"sup {R2['t2_sup_E30_122']:.4f} (ratio {R2['k7_ratio']:.4f})"),
+        ("K7 printed 14.0, lower corner", "13.95", f"dilute bound {R2['t2_sup_E30_122']:.4f} (ratio {R2['k7_ratio']:.4f})"),
         ("K8 deviation 0.99 m/s (RMS; literal)", f"{R2['t2_dev_rms_0p99']:.4f}; {R2['t2_dev_literal_0p99']:.4f}", ""),
-        ("K8 deviation 1.22 m/s (RMS; literal)", f"{R2['t2_dev_rms_1p22']:.4f}; {R2['t2_dev_literal_1p22']:.4f}", f"ratio {R2['t2_dev_ratio_122_099']:.4f}")]
+        ("K8 deviation 1.22 m/s (RMS; literal)", f"{R2['t2_dev_rms_1p22']:.4f}; {R2['t2_dev_literal_1p22']:.4f}", f"ratio {R2['t2_dev_ratio_122_099']:.4f}"),
+        ("K8 ratio without 89.5 um at 1.22 m/s (RMS, N = 3 and 4)", f"{R2['t2_dev_ratio_drop_895']:.4f}", "leave-one-row-out"),
+        ("K8 ratio by the RMS of ln(cal/exp)", f"{R2['t2_devlog_ratio_122_099']:.4f}", "symmetric measure"),
+        ("K7 sup and ratio, size and velocity at upper rounding corners", f"{R2['t2_sup_E30_122_corners']:.4f}", f"ratio {R2['k7_ratio_corners']:.4f}")]
 print(pd.DataFrame(rows, columns=["test", "value", "against"]).to_string(index=False))
 lv = []
 for u in ("0.99", "1.22"):
@@ -330,19 +336,22 @@ say("**K4:** the printed 7.05 and 6.01 at 65.5 and 63.5 µm need a slope of at l
     "<<e2:.3f>> at 1.22 m/s (lower corners), against at most 0.5 for any state in the class and a largest value of "
     "<<em:.4f>> on the page's scan of the range. The smaller of the two is <<k4:.2f>> times 0.5. Read as 45.5 µm, the row "
     "gives E(45.5)/E(30) = <<q1:.4f>> with the CHOSEN closure (<<q2:.4f>> with the alternative gas) against the printed "
-    "<<qp:.4f>>; that is a reading, not a correction (45.5 = (38 + 53)/2 would continue the sieve means 63.5 = (53 + "
+    "<<qp:.4f>>; read as 45.5 µm the CHOSEN closure is within <<f455:.3f>> % of both printed entries, as is every size "
+    "from <<wlo:.2f>> to <<whi:.2f>> µm within <<wl:.1f>> %; that is a reading, not a correction (45.5 = (38 + 53)/2 would continue the sieve means 63.5 = (53 + "
     "74)/2 and 89.5 = (74 + 105)/2; this is an observation, not a statement of the paper). As printed, 65.5 µm gives "
     "<<e655:.3f>> with the CHOSEN closure. **K6:** the printed ratio of the 30 µm velocity ratio to the 89.5 µm one is at "
     "least <<r6:.4f>>, while the model's largest over a 15 × 11 × 11 scan of the range is <<rm:.5f>> (margin <<m6:.4f>> "
     "above that plus 0.05; <<ns:d>> scan states straddle $Re_{pc}$; <<nk:d>> states with $U_{ts}(89.5\\ µm) \\ge U_0$ "
     "carry no flux and are skipped). The hypothesis matters: with a terminal-velocity law below about 0.85 times Grace's, "
     "89.5 µm can straddle $Re_{pc}$ at 1.22 m/s, which the scan with Grace's law excludes. **K7:** the printed 14.0 has a "
-    "lower corner 13.95, which is <<k7:.4f>> times the supremum <<sup:.4f>> (at $Re_p$ = <<rep:.4f>>, branch <<br:d>>; "
-    "with the exact $\\epsilon$ the same state gives <<sx:.4f>>). Reaching 13.95 would take $D_c \\ge$ <<dcn:.4f>> m, "
-    "longer than the bed's long side 0.432 m. The CHOSEN closure gives <<c30:.4f>>. The cause of the 14.0 is unknown; "
+    "lower corner 13.95, which is <<k7:.4f>> times the dilute upper bound <<sup:.4f>> of the correlation (at $Re_p$ = <<rep:.4f>>, "
+    "branch <<br:d>>; with the exact $\\epsilon$ the supremum is <<sx:.4f>>). With the printed size and velocity at "
+    "their upper rounding corners the bound is <<supc:.3f>> and the ratio <<k7c:.4f>>. Reaching 13.95 would take "
+    "$D_c \\ge$ <<dcn:.4f>> m, longer than the bed's long side 0.432 m. The CHOSEN closure gives <<c30:.4f>>. The cause of the 14.0 is unknown; "
     "the page names none. **K8:** the paper's mean deviation is <<d1:.4f>> at 0.99 m/s and <<d2:.4f>> at 1.22 m/s (RMS "
     "reading; literal <<l1:.4f>> and <<l2:.4f>>), so the 1.22 m/s block is <<k8:.4f>> times worse in either reading, "
-    "the reverse of the text. At 63.5 and 89.5 µm the printed measurements fall with velocity (ratios <<x2:.4f>> and "
+    "the reverse of the text by that measure; one row carries the order (<<k8d:.4f>> without 89.5 µm at 1.22 m/s) "
+    "and the root mean square of ln(cal/exp) turns it round (<<k8l:.4f>>). At 63.5 and 89.5 µm the printed measurements fall with velocity (ratios <<x2:.4f>> and "
     "<<x3:.4f>>); exchanging those two exp entries between the blocks would give <<s1:.4f>> and <<s2:.4f>> (ratio "
     "<<s3:.4f>>), a possibility the page names, not a correction. At the Table 2 conditions the CHOSEN voidage runs "
     "from <<ea:.5f>> to <<eb:.5f>>, inside the printed 'ranges from 0.99 to 0.9999' (p. 124). Table 2's 30 µm lies "
@@ -355,7 +364,10 @@ say("**K4:** the printed 7.05 and 6.01 at 65.5 and 63.5 µm need a slope of at l
     sx=R2["K_sup_exact_eps_E30_122"], dcn=R2["t2_dc_needed_for_14"], c30=R2["t2_Ecal_1p22_row0"],
     d1=R2["t2_dev_rms_0p99"], d2=R2["t2_dev_rms_1p22"], l1=R2["t2_dev_literal_0p99"], l2=R2["t2_dev_literal_1p22"],
     k8=R2["t2_dev_ratio_122_099"], x2=R2["t2_exp_R_row2"], x3=R2["t2_exp_R_row3"], s1=R2["t2_dev_rms_0p99_swap"],
-    s2=R2["t2_dev_rms_1p22_swap"], s3=R2["t2_dev_ratio_swap"], ea=R2["t2_eps_min"], eb=R2["t2_eps_max"])
+    s2=R2["t2_dev_rms_1p22_swap"], s3=R2["t2_dev_ratio_swap"], ea=R2["t2_eps_min"], eb=R2["t2_eps_max"],
+    f455=R2["t2_misfit_455_pct"], wlo=R2["t2_window_lo_um"], whi=R2["t2_window_hi_um"], wl=R2["t2_window_misfit_pct"],
+    supc=R2["t2_sup_E30_122_corners"], k7c=R2["k7_ratio_corners"], k8d=R2["t2_dev_ratio_drop_895"],
+    k8l=R2["t2_devlog_ratio_122_099"])
 
 # %%
 st0 = S.state(S.printed(PR, C0), C0)
@@ -381,8 +393,9 @@ plt.show()
 #
 # Below the size where $Re_p$ reaches $Re_{pc}$, branch 14 applies, and as $d_p \to 0$ with $U_{ts} \to 0$ the slope
 # tends to $\frac12$: E vanishes as $d_p^{1/2}$ (an identity of the class, from K4's form with $e \to 1$, $s \to 0$).
-# The paper describes Fig. 12 differently: "the elutriation rate constant will reach a constant value for small
-# particles" (p. 123). Between the two limits E has a maximum in $d_p$, the root of the analytic slope (`slope_dp`).
+# By eqs 14-17 as printed, E vanishes for the finest fines; the text, describing Fig. 12's calculated curves (10 to
+# 1000 µm), says "the elutriation rate constant will reach a constant value for small particles" (p. 123); the page
+# reads no figure. Between the two limits E has a maximum in $d_p$, the root of the analytic slope (`slope_dp`).
 # At fixed $U_{ts}$ the velocity exponent is $n = d\ln E/d\ln U_0 = \frac{U_0}{U_0-U_{ts}}(1 \pm \frac12 e)$ (+ on
 # branch 14, - on 15), so in the dilute limit $n$ = 6 at $U_0 = \frac43 U_{ts}$ and $n$ = 4 at $1.6U_{ts}$. The paper:
 # "could be as high as the 6th power of the gas velocity for lower gas velocities. At higher gas velocities, the power
@@ -396,7 +409,9 @@ say("At 1 µm and 0.99 m/s the slope is <<s:.4f>> (finite-difference second rout
     "range's 0.1 m/s), and 4 at <<n4:.6f>> m/s (<<r4:.5f>> $U_{ts}$). Where $Re_p$ crosses $Re_{pc}$ (at $U_0$ = "
     "<<ur:.5f>> m/s) it drops from <<nb:.5f>> to <<na:.5f>>, a factor <<nj:.4f>>; on branch 14 it stays above "
     "<<nmin:.4f>> and on branch 15 below <<nmax:.4f>> up to 10 m/s (<<n10:.5f>> there). So 'less than one' begins only "
-    "past $Re_{pc}$. Geldart's form (CHOSEN $\\rho_e = \\rho_g$) instead tends to the finite 23.7 $\\rho_g U_0$ = "
+    "past $Re_{pc}$. With the alternative gas the peak at 0.99 m/s is at <<da:.3f>> µm, the exponent drops "
+    "<<nja:.4f>>-fold, and it stays above <<nmina:.4f>> on branch 14 and below <<nmaxa:.4f>> on branch 15. "
+    "Geldart's form (CHOSEN $\\rho_e = \\rho_g$) instead tends to the finite 23.7 $\\rho_g U_0$ = "
     "<<gl:.4f>> kg/(m2 s) at 0.99 m/s for vanishing size and gives <<g0:.4f>>, <<g1:.4f>>, <<g2:.4f>>, <<g3:.4f>> at the "
     "four Table 2 sizes (second read as 45.5 µm). Read with computed loadings $\\rho_i = E_iX_i/U_0$, Geldart's $\\rho_e$ "
     "becomes $\\rho_g/(1 - 23.7\\sum_i X_i e^{-5.4U_{ts}/U_0})$, which has no positive value once that sum reaches "
@@ -408,7 +423,8 @@ say("At 1 µm and 0.99 m/s the slope is <<s:.4f>> (finite-difference second rout
     na=R3["C_n_above_repc_30um"], nj=R3["C_n_jump_ratio_30um"], nmin=R3["C_n_min_branch14_30um"],
     nmax=R3["C_n_max_branch15_30um"], n10=R3["C_n_at_10_m_s_30um"], gl=R3["C_geldart_limit_dp0_0p99"],
     g0=R3["C_geldart_0p99_row0"], g1=R3["C_geldart_0p99_row1"], g2=R3["C_geldart_0p99_row2"],
-    g3=R3["C_geldart_0p99_row3"], gs=R3["C_geldart_ratio_rho_e_singular_fines"])
+    g3=R3["C_geldart_0p99_row3"], gs=R3["C_geldart_ratio_rho_e_singular_fines"], da=R3["C_dpmax_um_0p99_alt"],
+    nja=R3["C_n_jump_ratio_30um_alt"], nmina=R3["C_n_min_branch14_30um_alt"], nmaxa=R3["C_n_max_branch15_30um_alt"])
 if R3["_n_decreasing"] != 399:
     raise RuntimeError("n is not monotone on branch 14: its minimum is not the end value")
 
@@ -483,7 +499,8 @@ plt.show()
 say("The four cuts have E = <<e0:.4f>>, <<e1:.4f>>, <<e2:.4f>>, <<e3:.4f>> kg/(m2 s). The exact balance empties 90 % of "
     "the fines at $\\theta_{90}$ = <<t9:.6f>> m2 s/kg (<<ts:.1f>> s at the CHOSEN $W_0/A$ = 500 kg/m2), eq 2 with $W$ "
     "fixed at <<te:.6f>>: **<<k12:.4f>> times too long** (<<k12a:.4f>> with the alternative gas). The pymrm ladder "
-    "gives $\\theta_{90}$ = <<tr:.6f>> (Richardson), a ratio of <<k12r:.4f>>. The 45.5 µm cut is the first to lose 90 % "
+    "gives $\\theta_{90}$ = <<tr:.6f>> (Richardson), a ratio of <<k12r:.4f>>. With the second size as printed (65.5 µm) the ratio is <<k12p:.4f>>, and with <<ff:.2f>> "
+    "of the bed as fines it is <<k12f:.4f>>. The 45.5 µm cut is the first to lose 90 % "
     "(at <<c1:.5f>>), before 30 µm (<<c0:.5f>>), 63.5 µm (<<c2:.5f>>) and 89.5 µm (<<c3:.5f>>), because E(45.5)/E(30) "
     "- 1 = <<m:.4f>> (<<ma:.4f>> with the alternative gas) is positive. This order rests on the CHOSEN reading 45.5 µm: "
     "as printed, 65.5 µm has E = <<e655:.4f>>, below the 30 µm cut. At $\\theta$ = 0.25 the bed holds <<W:.6f>> of its "
@@ -493,7 +510,9 @@ say("The four cuts have E = <<e0:.4f>>, <<e1:.4f>>, <<e2:.4f>>, <<e3:.4f>> kg/(m
     k12a=R5["B_alt_ratio_fines90_eq2_over_exact"], tr=R5["r5_theta90_rich"], k12r=R5["r5_theta90_ratio_rich"],
     c0=R5["B_theta90_cut0_exact"], c1=R5["B_theta90_cut1_exact"], c2=R5["B_theta90_cut2_exact"],
     c3=R5["B_theta90_cut3_exact"], m=R5["k13_margin"], ma=R5["k13_margin_alt"], e655=R2["t2_E655_literal_0p99"],
-    W=R5["B_wtot_theta025"], fl=R5["B_fines_left_theta025_exact"], fe=R5["B_fines_left_theta025_eq2"])
+    W=R5["B_wtot_theta025"], fl=R5["B_fines_left_theta025_exact"], fe=R5["B_fines_left_theta025_eq2"],
+    k12p=R5["B_ratio_fines90_eq2_over_exact_655"], ff=R5["B_fines_fraction_low"],
+    k12f=R5["B_ratio_fines90_eq2_over_exact_low_fines"])
 if R5["k13_first_cut"] != 1:
     raise RuntimeError("the 45.5 um cut is not the first to empty")
 
@@ -559,7 +578,10 @@ VAL = (["t1_mean_" + s for s in S.SHORT.values()]
           "t2_dev_rms_0p99_swap", "t2_dev_rms_1p22_swap", "t2_dev_ratio_swap", "t2_exp_R_row2", "t2_exp_R_row3",
           "t2_eps_min", "t2_eps_max", "t2_E655_literal_0p99", "t2_ratio_455_30_model_0p99",
           "t2_ratio_455_30_printed_0p99", "t2_ratio_455_30_model_0p99_alt", "t2_Ecal_1p22_row0",
-          "v5_sup_dilute_minus_exact",
+          "v5_sup_dilute_minus_exact", "t2_dev_ratio_drop_895", "t2_devlog_ratio_122_099", "t2_sup_E30_122_corners",
+          "k7_ratio_corners", "t2_misfit_455_pct", "t2_window_misfit_pct", "t2_window_lo_um", "t2_window_hi_um",
+          "C_dpmax_um_0p99_alt", "B_ratio_fines90_eq2_over_exact_655", "B_ratio_fines90_eq2_over_exact_low_fines",
+          "B_fines_fraction_low",
           "C_E_1um", "C_E_10um", "C_U0_n6_30um", "C_U0_over_ut_n6_30um", "C_U0_n4_30um", "C_U0_over_ut_n4_30um",
           "C_U0_at_repc_30um", "C_n_below_repc_30um", "C_n_above_repc_30um", "C_n_at_10_m_s_30um",
           "C_geldart_limit_dp0_0p99", "C_geldart_ratio_rho_e_singular_fines"]
@@ -590,6 +612,9 @@ BOUNDS = [  # name, min, max, basis, note, structural
     ("C_slope_dp_1um", 0.49, 0.51, "theory", "slope at 1 um near the d_p^(1/2) limit (identity of the class)", False),
     ("k10_n6_dev", None, 0.005, "theory", "|U0/U_ts at n = 6 - 4/3| for 30 um (dilute identity)", False),
     ("C_n_jump_ratio_30um", 2.5, None, "chosen", "exponent drop at Re_pc; " + CH, False),
+    ("C_n_jump_ratio_30um_alt", 2.5, None, "chosen", "exponent drop at Re_pc, alternative gas; " + CH, False),
+    ("C_n_min_branch14_30um_alt", 1.0, None, "chosen", "n on branch 14 stays above 1, alternative gas; " + CH, False),
+    ("C_n_max_branch15_30um_alt", None, 1.0, "chosen", "n on branch 15 below 1 up to 10 m/s, alternative gas; " + CH, False),
     ("C_n_min_branch14_30um", 1.0, None, "chosen", "n on branch 14 stays above 1 (monotone, end value); " + CH, False),
     ("C_n_max_branch15_30um", None, 1.0, "chosen", "n on branch 15 below 1 up to 10 m/s (scan of 200 points); " + CH, False),
     ("B_ratio_fines90_eq2_over_exact", 1.3, None, "chosen", "eq 2 with W fixed over the exact theta90 of the fines; " + CH, False),
@@ -658,6 +683,9 @@ ROWS = [  # (label, configuration)
     ("decay constant x (1 + 1e-6) in the eq 18 root route only", replace(C0, a_root_scale=1.0 + 1e-6)),
     ("recommended a read 4.5", replace(C0, misread=(("CONST:a_recommended", "4.5"),))),
     ("fines fraction 5 %", replace(C0, fines_fraction=0.05)),
+    ("window misfit 1.2 % for Table 2's second row", replace(C0, window_misfit=0.012)),
+    ("comparison bed with 10 % fines", replace(C0, fines_fraction_low=0.10)),
+    ("alternative gas density 1.30 kg/m3", replace(C0, rho_g_alt=1.30)),
     ("eq 14 exponent -2.5", replace(C0, p14=-2.5)),
     ("E x 1.01 in the pymrm route only", replace(C0, e_scale_pymrm=1.01)),
     ("E x 1.01 in the Radau route only", replace(C0, e_scale_radau=1.01)),
@@ -707,11 +735,13 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 say("**Wen and Chen's printed arithmetic holds where it can be checked: <<n1:d>> of 6 Table 1 averages, eqs 14-15 "
     "meeting at eq 16 and at Fig. 3's locus, and the 0.374 m equivalent diameter. Table 2, their only printed comparison "
     "of the elutriation correlation with data, is not what the correlation gives: the row printed 65.5 µm needs E to rise "
-    "with $d_p$ at least <<k4:.2f>> times faster than eqs 10-17 allow at any state in the range (it fits as 45.5 µm), the "
-    "30 µm value at 1.22 m/s (14.0) exceeds the correlation's maximum over the paper's whole range of applicability "
-    "(<<sup:.2f>>), and by the paper's own deviation measure the 1.22 m/s block is <<k8:.2f>> times worse than the 0.99 "
-    "m/s block, the reverse of the text. The correlation vanishes as $d_p^{1/2}$ for the finest fines (the text describes "
-    "a constant limit) and peaks near <<dm:.0f>> µm at 0.99 m/s; its '6th power' of velocity sits at $U_0$ = "
+    "with $d_p$ at least <<k4:.2f>> times faster than eqs 10-17 allow at any state in the range (read as 45.5 µm it is within <<f455:.2f>> % of both "
+    "printed entries, as is every size from <<wlo:.1f>> to <<whi:.1f>> µm within <<wl:.1f>> %), the 30 µm value at 1.22 "
+    "m/s (14.0) exceeds an upper bound of the correlation over the paper's whole range of applicability (<<sup:.2f>>), "
+    "and by the paper's own deviation measure the 1.22 m/s block is <<k8:.2f>> times worse than the 0.99 m/s block, the "
+    "reverse of the text by that measure; one row carries the order (<<k8d:.4f>> without 89.5 µm at 1.22 m/s) and the "
+    "root mean square of ln(cal/exp) turns it round (<<k8l:.4f>>). The correlation vanishes as $d_p^{1/2}$ for the "
+    "finest fines (the text, on Fig. 12's calculated curves, describes a constant limit) and peaks near <<dm:.0f>> µm at 0.99 m/s; its '6th power' of velocity sits at $U_0$ = "
     "<<r6:.3f>> $U_{ts}$, and 'less than one' begins only past $Re_{pc}$, where the exponent drops <<nj:.2f>>-fold. The "
     "TDH is a convention: each decade of the chosen fraction adds ln 10/a = <<pd:.2f>> m at the recommended a = 4.0 "
     "m$^{-1}$, and Tanaka and Shinohara's rule is the shorter whenever $F_0 > 101F_\\infty$, an identity of eq 18, not a "
@@ -720,7 +750,9 @@ say("**Wen and Chen's printed arithmetic holds where it can be checked: <<n1:d>>
     "cut.** No measured point is judged: Table 2's exp column enters only the paper's own deviation measure.",
     n1=R1["k1_t1_overlap"], k4=R2["k4_elast_lo_min"] / 0.5, sup=R2["t2_sup_E30_122"], k8=R2["t2_dev_ratio_122_099"],
     dm=R3["C_dpmax_um_0p99"], r6=R3["C_U0_over_ut_n6_30um"], nj=R3["C_n_jump_ratio_30um"], pd=R4["H_per_decade_a4"],
-    k12=R5["B_ratio_fines90_eq2_over_exact"])
+    k12=R5["B_ratio_fines90_eq2_over_exact"], f455=R2["t2_misfit_455_pct"], wlo=R2["t2_window_lo_um"],
+    whi=R2["t2_window_hi_um"], wl=R2["t2_window_misfit_pct"], k8d=R2["t2_dev_ratio_drop_895"],
+    k8l=R2["t2_devlog_ratio_122_099"])
 
 # %% [markdown]
 # **What the page does not claim.** That Table 2's entries are misprints: the 65.5 µm row and the 14.0 are
