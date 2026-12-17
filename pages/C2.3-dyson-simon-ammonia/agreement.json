@@ -561,6 +561,24 @@
     "r3_agree_P300_mid": [
       "45"
     ],
+    "r3_agree_P150_high": [
+      "44"
+    ],
+    "r3_agree_P225_high": [
+      "44"
+    ],
+    "r3_agree_P300_high": [
+      "67"
+    ],
+    "r3_fail_cold_near_eq_total": [
+      "59"
+    ],
+    "r3_fail_hot_low_total": [
+      "4"
+    ],
+    "r3_fail_elsewhere_total": [
+      "6"
+    ],
     "r3_min_margin_over_estimate": [
       "25.9"
     ],

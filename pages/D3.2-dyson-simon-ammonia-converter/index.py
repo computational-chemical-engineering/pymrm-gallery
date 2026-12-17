@@ -137,17 +137,17 @@ def say(text, **v):
 #
 # **Case-file corrections.** The case file speaks of a conversion-temperature plane "at 50 atm": Figure 2 is at 150 atm and Figure 3 at 300 atm. It says the
 # paper has no multi-bed quench design: right for design data, but Figure 2 does draw a four-bed cold-shot trajectory (without conditions). C2.3's note that
-# the map "stays below 1000 °F, about 810 K" for Figure 2's plotted trajectory (its index, quoted, as read from the figure); the hottest vertex of the trajectory,
-# read on this page from the digitised vertices, is printed in "The data" below.
+# Figure 2's plotted trajectory "stays below 1000 °F, about 810 K" stands; the hottest vertex read on this page is printed in "The data" below.
 #
 # **Inputs used by this page (details and reasons below):** the chosen heat capacity, inlet and cold-shot state, bed inlet and limit temperatures, exit rule, one four-bed
 # layout per converter and verdict thresholds, plus the derived heat of reaction, the pressures printed in Table I and C2.3's four readings.
 #
-# **The message, fixed before the run** (the page measures its own numbers and reports them as found):
+# **The message, fixed in the plan, with the planner's check values known** (the page measures its own numbers and reports them as found):
 # **In the two chosen converters at the base heat capacity, Eq 39 is expected to agree within the 1 % tolerance of the paper's own pellet-model band for 17 of 21 distinct beds at 150, 225 and
 # 300 atm (every quench bed), and to fail for the last intercooled bed at 150 and 225 atm, where Eq 39 exceeds 1 over the whole bed and undersizes it by 9.2 and 12.8 %, below even
 # the fine-catalyst volume.** The counts and
-# percentages above are the planner's expectation; the sections R3 and R4 print this page's own.
+# percentages above are the planner's expectation; the sections R3 and R4 print this page's own. The failures depend on the chosen bed inlet temperature (beds 2 to 4 enter at 673.15 K)
+# and on the thresholds, which were fixed with the planner's check values known; R4 prints the counts with a warmer inlet and with page C2.3's thresholds.
 
 # %% [markdown]
 # ## The published model
@@ -193,7 +193,7 @@ def say(text, **v):
 # | beds | four | Figure 2 draws four |
 # | pressures | 150, 225, 300 atm | Table I |
 # | readings | C2.3's four (the compressibility $\delta$ of Eq 34 and the inerts in Eq 37) | the two inputs the paper leaves open; the pellet is solved under all four and the band of $I$ is the verdict's reference |
-# | thresholds | AGREE if $\vert{\rm dist}\vert \le 0.01$, FAIL if $\ge 0.05$, else MARGINAL | 1 % is the size of a bed one would not resize; 5 % is the smallest difference one would act on; fixed before the run |
+# | thresholds | AGREE if $\vert{\rm dist}\vert \le 0.01$, FAIL if $\ge 0.05$, else MARGINAL | 1 % is the size of a bed one would not resize; 5 % is the smallest difference one would act on; fixed in the plan, with the planner's check values known |
 # | quadrature | Gauss-Legendre, 3 panels of 16 points per bed in $\eta$ | checked against 6 panels of 16 |
 #
 # **Verdict metric (D13).** For each bed, $I$ is computed with the pellet under each of the four readings (finite volumes on 400 and 800 cells at every node,
@@ -746,6 +746,33 @@ def cp_claims(cps=CP_VARIANTS, tags=("6p3", "7p7")):
     return out
 
 
+def c23_claims(agree=0.02, fail=0.10):
+    """FAIL count of the 21 beds under page C2.3's thresholds (2 % and 10 %), with the smallest distance of any bed's |dist| to the FAIL threshold."""
+    ver = {lab: verdict(r_, agree=agree, fail=fail) for lab, r_ in RUN.items()}
+    return {"r4_c23rule_fail_total": sum(v["cls"] == 2 for v in ver.values()),
+            "r4_c23rule_fail_total__margin": min(abs(abs(v["dist"]) - fail) for v in ver.values())}
+
+
+TIN_VARIANTS = (703.15, 733.71)                       # K: bed 2 to 4 inlet of the intercooled converter (733.71 K = 861 °F, the coldest reheat of Figure 2's trajectory as read)
+TIN_LABELS = [f"{K}{P}_b{k}" for P in (150, 225) for K, ks in (("Q", (1,)), ("I", (2, 3, 4))) for k in ks]   # the 8 beds of the intercooled converters
+
+
+def tin_claims(tins=TIN_VARIANTS, tags=("703", "734")):
+    """Verdict counts of the intercooled converters at 150 and 225 atm when beds 2 to 4 enter at another temperature (bed 1 and every pressure-independent input unchanged)."""
+    out = {}
+    for tin, tag in zip(tins, tags):
+        run, _ = run_all(design=dict(DV, T_in_later=tin), labels=TIN_LABELS)
+        ver = {lab: verdict(run[lab]) for lab in TIN_LABELS}
+        d_ = [abs(v["dist"]) for v in ver.values()]
+        if tag == "703":
+            out["r4_tin703_fail_total"] = sum(v["cls"] == 2 for v in ver.values())
+            out["r4_tin703_fail_total__margin"] = min(abs(x - FAIL_TOL) for x in d_)
+        else:
+            out["r4_tin734_nonagree_total"] = sum(v["cls"] != 0 for v in ver.values())
+            out["r4_tin734_nonagree_total__margin"] = min(abs(x - AGREE_TOL) for x in d_)
+    return out
+
+
 def base_cp_claims(cp=DV["cp"]):
     """The verdict class of bed 3 of the intercooled converter at 225 atm at one heat capacity (the bed that is the third FAIL at the upper variant)."""
     run, conv = run_all(design=dict(DV, cp=cp), labels=["I225_b3"])
@@ -757,6 +784,10 @@ CPS = cp_claims()
 T_CP = time.time() - t0
 print({k: v for k, v in CPS.items() if not k.endswith("__margin")}, f"(here {T_CP:.0f} s)")
 CPS.update(base_cp_claims())
+t0 = time.time()
+TINS = tin_claims()
+T_TIN = time.time() - t0
+print({k: v for k, v in TINS.items() if not k.endswith("__margin")}, f"(here {T_TIN:.0f} s)")
 
 # %%
 lab = "I150_b4"
@@ -1008,6 +1039,8 @@ M0 = {}
 for d_ in (R1, R2, nose_claims(), R3, R4, V):
     M0.update(d_)
 M0.update({k: v for k, v in CPS.items() if not k.endswith("_labels") and not k.endswith("_last_intercooled_fail")})
+M0.update(TINS)
+M0.update(c23_claims())
 M0["r1_dH_real_TC"] = R1["r1_dH_real_TC"]
 M0["r4_beds_total"] = len(LABELS)
 M0["r4_quench_beds_total"] = sum(l.startswith("Q") for l in VER)
@@ -1015,8 +1048,8 @@ M0["r4_agree_tol"] = AGREE_TOL
 M0["r4_fail_tol"] = FAIL_TOL
 STRUCT = {
     "r4_quench_beds_total": "the quench beds of the design (four per pressure at three pressures, set by the label list); fixed by the design",
-    "r4_agree_tol": "the AGREE threshold of the verdict rule, fixed before the run; the count claims show what moving it does",
-    "r4_fail_tol": "the FAIL threshold of the verdict rule, fixed before the run",
+    "r4_agree_tol": "the AGREE threshold of the verdict rule, fixed in the plan, with the planner's check values known; the count claims show what moving it does",
+    "r4_fail_tol": "the FAIL threshold of the verdict rule, fixed in the plan, with the planner's check values known",
     "r4_beds_total": "seven distinct beds (bed 1 is shared) at each of three pressures; the label set is fixed by the design",
     "r3_beds_total": "four beds in each of two converters at three pressures: set by the design, no argument of the page moves it without moving the design itself",
 }
@@ -1127,6 +1160,10 @@ def part_cp(cps, tags):
     return cp_claims(cps, tags)
 
 
+def part_tin(tins, tags):
+    return tin_claims(tins, tags)
+
+
 def part_v2(**kw):
     return v2_values(**kw)[0]
 
@@ -1156,6 +1193,8 @@ DEFECTS = [
     ("band of the highest reading only", [(part_verdict, dict(readings=["A2bA3b"]))]),
     ("pellet on 10 and 20 cells", [(part_run, dict(ns=(10, 20)))]),
     ("heat capacities 5.0 and 9.0 instead of 6.3 and 7.7", [(part_cp, dict(cps=(5.0, 9.0), tags=("6p3", "7p7")))]),
+    ("variant inlet 673.15 K", [(part_tin, dict(tins=(673.15, 673.15), tags=("703", "734")))]),
+    ("C2.3 verdict thresholds with FAIL at 0.05", [(c23_claims, dict(agree=0.02, fail=0.05))]),
     ("base heat capacity 9.0 instead of 7.0 in the bed 3 verdict", [(lambda **kw: base_cp_claims(9.0), {})]),
     ("reference N2 fraction typed as 0.2183", [(lambda **kw: v5_x1_gap(with_d(x1_ref=0.2183)), {})]),
     ("surface rate read at the last cell centre", [(part_v2, dict(face_read=True))]),
@@ -1213,7 +1252,10 @@ say("**In the two chosen converters at the base heat capacity, Eq 39 agrees with
     "for <<a:d>> of <<n:d>> distinct beds (<<aq:d>> of the <<nq:d>> quench beds and <<ai:d>> of the <<ni:d>> beds exclusive to the intercooled converter), is MARGINAL for <<m:d>> and fails (<<ft:.0%>> or more) for the last intercooled bed at 150 and 225 atm, "
     "where Eq 39 exceeds 1 over the whole bed and undersizes it by <<d1:.1%>> and <<d2:.1%>>, below even the fine-catalyst volume.** (Counts in a chosen family of converters, not a rule: the "
     "split by $T^*$ above is descriptive, and with $c_p$ = <<c2:.1f>> a third bed, <<l3>>, also FAILs: that bed is I225 b3 (<<t3>>), which is MARGINAL at the base $c_p$ = <<cb:.1f>> (<<mb>>).) "
+    "The failures depend on the chosen bed inlet temperature: with beds 2 to 4 of the intercooled converter entering at <<t1:.2f>> K <<f1:d>> beds fail, and at <<t2:.2f>> K, the coldest reheat of the Figure 2 trajectory as read, "
+    "<<n2:d>> of the <<nt:d>> beds of the intercooled converters at 150 and 225 atm are not AGREE. The thresholds (<<at:.0%>> and <<ft:.0%>>) were fixed in the plan, with the planner's check values known; under page C2.3's thresholds (<<ca:.0%>> and <<cf:.0%>>) the count of FAIL beds is <<c23:d>>. "
     "A fixed-design count is all this page can offer; it names no cause for the failures of Eq 39.",
+    t1=TIN_VARIANTS[0], f1=TINS["r4_tin703_fail_total"], t2=TIN_VARIANTS[1], n2=TINS["r4_tin734_nonagree_total"], nt=len(TIN_LABELS), ca=0.02, cf=0.10, c23=M0["r4_c23rule_fail_total"],
     at=AGREE_TOL, ft=FAIL_TOL, a=R4["r4_agree_total"], n=len(VER), aq=R4["r4_agree_quench"], nq=sum(l.startswith("Q") for l in VER), ai=R4["r4_agree_intercooled"], ni=sum(l.startswith("I") for l in VER),
     m=R4["r4_marginal_total"], d1=-R4["r4_dist_I150_b4"], d2=-R4["r4_dist_I225_b4"], c2=CP_VARIANTS[1], l3=", ".join(sorted(set(CPS["r4_cp7p7_fail_labels"]) - set(LAST_I))) or "none",
     t3=CPS["r4_cp7p7_third_fail_is_I225_b3"], cb=CPS["r4_cp_base"], mb=CPS["r4_I225_b3_marginal_base"])
@@ -1233,7 +1275,7 @@ print(f"{N_SOLVES} pellet solves in the base run; {len(PELLETS)} pellet grids as
 # through page C2.3's mapping, solved for 21 distinct beds, four readings and two grids at 48 nodes each; `find_roots` for the equilibrium conversion, the uncapped bed exits, the maximum-rate temperature
 # and the noses (one root per search, or an error), and for counting the roots of Eq 39 = 1 in the two selected last intercooled beds; and `observed_orders` and `residual_check` for the validation. **The bed itself is a
 # Gauss-Legendre quadrature in conversion (numpy), and the maximum-rate locus solves its stationarity condition with `find_roots`. SciPy shooting supplies independent pellet-integral check values for a subset of the beds and all four readings.** What the page adds to the paper is
-# the question and its measurement: Eq 40 with Eq 39 against the paper's own pellet model on the bed volume, with the rule fixed before the run.
+# the question and its measurement: Eq 40 with Eq 39 against the paper's own pellet model on the bed volume, with the rule fixed in the plan, with the planner's check values known.
 
 # %% [markdown]
 # ## Reuse

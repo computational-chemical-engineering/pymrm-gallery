@@ -28,7 +28,7 @@
 #
 # Dyson and Simon (1968) print a rate law for ammonia synthesis on industrial catalyst, a diffusion model for an
 # equivalent sphere of radius 2.85 mm and a seven-constant polynomial (Eq 39, Table I) for the effectiveness factor
-# of the model at 150, 225 and 300 atm, without numerical temperature and conversion limits. This page asks whether an
+# of the model at 150, 225 and 300 atm, without numerical temperature and conversion limits (the two sentences that name its domain are quoted under A4). This page asks whether an
 # independent solve of the printed pellet model reproduces Eq 39 on the tested map and where the polynomial fails:
 # **does an independent solve of the printed pellet model reproduce Eq 39, and where does the polynomial fail?** The
 # rate law and the equilibrium are closed forms; the page solves the pellet directly to compare individual
@@ -130,8 +130,8 @@ def say(text, **v):
 #
 # **The question** is therefore decided by the printed model itself: solve it independently and compare with Eq 39
 # on a fixed map of the conversion-temperature plane, under four readings of the two inputs the paper does not
-# state. **The message the page tests: Eq 39 agrees with the pellet-model band at nearly all sampled middle-conversion
-# points, and most failures occur at low temperatures near equilibrium or at high temperatures and low conversion.** R1 rebuilds the rate law and the
+# state. **The message the page tests: Eq 39 agrees with the pellet-model band at nearly all sampled points with $\eta/\eta_\mathrm{eq}$
+# from 0.2 to 0.4, and most failures occur at low temperatures near equilibrium or at high temperatures and low conversion.** R1 rebuilds the rate law and the
 # equilibrium, R2 the pellet, R3 compares Eq 39 with the solve, and R4 tests the two qualitative statements the
 # paper prints about pressure and void fraction.
 
@@ -185,7 +185,12 @@ def say(text, **v):
 #   **A2b** $\delta$ from the paper's own Eqs 6 to 8 (E17).
 # - **A3** Eq 37's numerator is $1 - X_{ig}$ (inerts included) while its sum runs over the three reacting species only,
 #   and no inert diffusivity is printed. Readings: **A3a** as printed; **A3b** numerator without the inerts.
-# - **A4** the paper gives no numerical temperature and conversion limits for Eq 39; the page's map domain (R3) was fixed before the run.
+# - **A4** the paper gives no numerical temperature and conversion limits for Eq 39; the page's map domain (R3) is a page choice. The paper names the
+#   domain only in two sentences. On p. 605: "In addition, simple expressions permit rapid calculation of effectiveness factors for 6- to 10-mm. particles
+#   for the process conditions found in modern synthesis units." On p. 607: "In Figure 2 a trajectory calculated for a plausible set of industrial conditions
+#   is displayed, so that one may observe the approximate region of the $\eta$, T plane which is of industrial importance." The paper names its domain only by
+#   these sentences and the Figure 2 trajectory, which this page did not digitise. The map is wider than that trajectory, so a FAIL on the map is not shown to
+#   lie where the paper intends Eq 39.
 # - **A5** no rule is printed for pressures between the three rows of Table I; the page uses only 150, 225 and 300 atm.
 # - **A6** the void-fraction sentence on p. 609 contradicts the paper's own Eq 33 (R4).
 # - **A7** Eq 6's superscript decimals print like commas ("0,125", "15,980", "5,941") and are read as decimal points.
@@ -206,7 +211,7 @@ PRESSURES = (150, 225, 300)
 TEMPS = np.arange(650.0, 801.0, 10.0)
 FRACS = np.array([0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95])      # eta / eta_eq (map domain)
 REGIONS = {"low": FRACS <= 0.1, "mid": (FRACS >= 0.2) & (FRACS <= 0.4), "high": FRACS >= 0.5}
-AGREE_TOL, FAIL_TOL = 0.02, 0.10                                                    # fixed before the run
+AGREE_TOL, FAIL_TOL = 0.02, 0.10                                                    # fixed in the plan, which already held a planning run of this map
 print(f"map: {len(PRESSURES)} pressures x {len(TEMPS)} temperatures x {len(FRACS)} conversions = "
       f"{len(PRESSURES) * len(TEMPS) * len(FRACS)} points, {len(READINGS)} readings")
 
@@ -498,12 +503,12 @@ print(f"xi with u_ref = u_s against the default mapping: relative gap {UREF_GAP:
 # %% [markdown]
 # ### R3. Eq 39 against the solve
 #
-# **The map** (fixed before the run, with page-selected temperature and conversion limits): $T$ = 650 to 800 K in steps of
+# **The map** (fixed in the plan, which already held a planning run of this map, with page-selected temperature and conversion limits): $T$ = 650 to 800 K in steps of
 # 10 K (Figure 1's kinetic data span about 645 to 772 K, Figure 2's plotted trajectory stays below 1000 °F, about 810 K, as read from the figure), $\eta/\eta_\mathrm{eq}$ in
 # {0.05, 0.1, 0.2, ..., 0.9, 0.95} of the equilibrium conversion of the reference mixture, $P$ in {150, 225, 300} atm: 528 points
 # times four readings, each solved at 400 and 800 cells and Richardson-extrapolated (second order, ratio 2). **The band** is
 # $B = [\min, \max]$ of the extrapolated $\xi$ over the four readings; dist is the distance of Eq 39 from $B$ (0 inside).
-# **Rule, fixed before the run: AGREE if dist $\le$ 0.02; FAIL if dist $\ge$ 0.10, or Eq 39 > 1, or Eq 39 < 0; otherwise MARGINAL**
+# **Rule, fixed in the plan, which already held a planning run of this map: AGREE if dist $\le$ 0.02; FAIL if dist $\ge$ 0.10, or Eq 39 > 1, or Eq 39 < 0; otherwise MARGINAL**
 # (a point that satisfies both is counted FAIL, and the page prints how many). A point whose margin to the threshold that decides it
 # is below ten grid-error estimates is "undecided" and counted in neither class.
 
@@ -1160,7 +1165,7 @@ for P in PRESSURES:
 AG = {P: CNT[f"r3_agree_P{P}"] for P in PRESSURES}
 FL = {P: CNT[f"r3_fail_P{P}"] for P in PRESSURES}
 UN = {P: sum(CNT[f"r3_undecided_P{P}_{r}"] for r in REGIONS) for P in PRESSURES}
-say("**Eq 39 agrees with the pellet-model band at nearly all sampled middle-conversion points, and most failures occur at low temperatures near equilibrium or at high temperatures and low conversion.** "
+say("**Eq 39 agrees with the pellet-model band at nearly all sampled points with $\\eta/\\eta_\\mathrm{eq}$ from 0.2 to 0.4, and most failures occur at low temperatures near equilibrium or at high temperatures and low conversion.** "
     "Over the 176 points of each pressure the band of the four readings brackets Eq 39 within 0.02 (AGREE) at <<a1:d>>, <<a2:d>> and <<a3:d>> points at 150, 225 and "
     "300 atm, and Eq 39 FAILs (at least 0.10 from the band, or outside [0, 1]) at <<f1:d>>, <<f2:d>> and <<f3:d>>; the others (<<m1:d>>, <<m2:d>>, <<m3:d>>) are MARGINAL. "
     "In the middle band ($\\eta/\\eta_\\mathrm{eq}$ 0.2 to 0.4, 48 points per pressure) Eq 39 AGREEs at <<b1:d>>, <<b2:d>> and <<b3:d>> and FAILs at <<g1:d>>, <<g2:d>> and <<g3:d>>. "
@@ -1191,7 +1196,7 @@ say("**Eq 39 agrees with the pellet-model band at nearly all sampled middle-conv
 # `nu = 2`, `NumJac`, a checked `newton`) on the exact mapping E18, which solves every map point under each of the four readings on two grids; `find_roots` for the equilibrium conversion,
 # $u_\mathrm{eq}$, $T^*$, $T_0$ and the $\eta$ roots (one root found per search, or an error); and `observed_orders` and `residual_check` for the validation.
 # The rate law, the equilibrium, Eq 39 and the near-equilibrium limit E15 are closed forms in numpy and add nothing a calculator lacks. What the page adds to the
-# paper is the comparison itself: Eq 39 against the solve on a fixed map under four readings of two unstated inputs, with a rule fixed before the run.
+# paper is the comparison itself: Eq 39 against the solve on a fixed map under four readings of two unstated inputs, with a rule fixed in the plan, which already held a planning run of this map.
 
 # %% [markdown]
 # ## Reuse
@@ -1228,6 +1233,8 @@ SAYS = {
     "r3_fail_P150_mid": ["0"], "r3_fail_P225_mid": ["0"], "r3_fail_P300_mid": ["0"],
     "r3_agree_tolerance": ["0.02"], "r3_fail_tolerance": ["0.10"],
     "r3_agree_P150_mid": ["48"], "r3_agree_P225_mid": ["46"], "r3_agree_P300_mid": ["45"],
+    "r3_agree_P150_high": ["44"], "r3_agree_P225_high": ["44"], "r3_agree_P300_high": ["67"],
+    "r3_fail_cold_near_eq_total": ["59"], "r3_fail_hot_low_total": ["4"], "r3_fail_elsewhere_total": ["6"],
     "r3_min_margin_over_estimate": ["25.9"], "r3_largest_grid_estimate": ["3.2e-5"],
     "r2_xi_TC": ["0.695120"], "r2_band_low": ["0.658981"], "r2_band_high": ["0.695120"],
     "r3_Tstar_P150": ["717.1"], "r3_Tstar_P225": ["731.0"], "r3_Tstar_P300": ["704.3"],

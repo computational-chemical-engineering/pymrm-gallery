@@ -212,8 +212,9 @@ def converter(kind, eta_feed, P_atm, eta_eq, const, design=None):
     dtad = adiabatic_rise(P_atm, const, d)
     beds, eta_in = [], eta_feed
     for k in range(d["n_beds"]):
-        eta_out, T_out, reason = bed_exit(eta_in, d["T_in"], dtad, eta_eq, d["exit_frac"], d["T_cap"])
-        rec = dict(bed=k + 1, eta_in=eta_in, eta_out=eta_out, T_in=d["T_in"], T_out=T_out, reason=reason,
+        T_b = d["T_in"] if k == 0 else d.get("T_in_later", d["T_in"])      # beds 2 to n may enter at another temperature
+        eta_out, T_out, reason = bed_exit(eta_in, T_b, dtad, eta_eq, d["exit_frac"], d["T_cap"])
+        rec = dict(bed=k + 1, eta_in=eta_in, eta_out=eta_out, T_in=T_b, T_out=T_out, reason=reason,
                    s=float("nan"), dtad=dtad)
         if k < d["n_beds"] - 1:
             if kind == "quench":

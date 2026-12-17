@@ -17,11 +17,11 @@ moment is with the leading and with the next term and which of the two guides tr
 
 **For the empty-start batch case with the paper's diffusion-controlled growth law, the first-moment misses have limits (tau to infinity) of 1 - sqrt(15)/4 = 3.18% <!-- claim: r3_e1_l2_limit_abs --> for the leading term
 and 1.46% <!-- claim: r3_e1_l3_limit_abs --> for the next term, and on the grid both misses stay below them (at 17 <!-- claim: r3_e1_l2_grid_below_limit --> and 17 <!-- claim: r3_e1_l3_grid_below_limit --> of 17 <!-- claim: r3_grid_points --> grid times).
-The stability of the earlier moments estimates the leading-term miss within a factor of 2 at 17 <!-- claim: r4_stab_in_band --> of 17 <!-- claim: r3_grid_points --> grid times, while the formal consistency check (Eq 3.14)
-overstates it at least 5.2 <!-- claim: r4_chk2_ratio_min -->-fold at 17 <!-- claim: r4_chk2_over_count --> of 17 <!-- claim: r3_grid_points --> grid times. Beyond tau = 277.5 <!-- claim: r4_tau_cross --> the formal check rates the better closure as the worse
+The stability of the earlier moments estimates the leading-term miss within a factor of 2 at 17 <!-- claim: r4_stab_in_band --> of 17 <!-- claim: r3_grid_points --> grid times, understating it at long times (smallest ratio 0.556 <!-- claim: r4_stab_ratio_min -->), while the formal consistency check (Eq 3.14)
+overstates it at least 5.2 <!-- claim: r4_chk2_ratio_min -->-fold at 17 <!-- claim: r4_chk2_over_count --> of 17 <!-- claim: r3_grid_points --> grid times. Beyond tau = 277.5 <!-- claim: r4_tau_cross --> the check one level up is the larger although its closure is the better, at 12 <!-- claim: r4_worse_beyond --> of 12 <!-- claim: r4_beyond_points --> grid times
 at 12 <!-- claim: r4_worse_beyond --> of 12 <!-- claim: r4_beyond_points --> grid times.**
 
-- The next term gives the smaller miss at 17 <!-- claim: r3_count_l3_better --> of 17 <!-- claim: r3_grid_points --> grid times (tau = 10^(k/2), k = 0 to 16). On this grid the leading-term miss grows with time and stays below its limit at 17 <!-- claim: r3_e1_l2_grid_below_limit --> of 17 <!-- claim: r3_grid_points --> points.
+- The next term gives the smaller miss at 17 <!-- claim: r3_count_l3_better --> of 17 <!-- claim: r3_grid_points --> grid times (tau = 10^(k/2), k = 0 to 16). On this grid the leading-term miss stays below its limit at 17 <!-- claim: r3_e1_l2_grid_below_limit --> of 17 <!-- claim: r3_grid_points --> points.
 - The check one level up is the larger of the two consistency checks at 12 <!-- claim: r4_worse_beyond --> of 12 <!-- claim: r4_beyond_points --> grid times beyond the crossover.
 - The finite volumes, time exact, have 0 <!-- claim: v2_orders_outside_window --> of 24 <!-- claim: v2_orders_total --> observed orders outside the window fixed before the run; the time ladder has
   2 <!-- claim: v3_orders_outside_window --> of 18 <!-- claim: v3_orders_total --> orders outside it (the page prints which).
