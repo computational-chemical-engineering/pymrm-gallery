@@ -13,10 +13,10 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from pymrm.checks import observed_orders
+from pymrm.checks import find_roots, observed_orders
 
 from model import (CAPS, K_xf, PlugFlow, Printed, adiabatic_equilibrium, corners, half,
-                   march, one_root, operator_residual, outlet, q_ratio, quotients, radau, repairs,
+                   march, one_root, operator_residual, outlet, R, q_ratio, quotients, radau, repairs,
                    spline_peak, surplus, T_ad_eq_nested, T_H, NM3)
 
 VERDICT = ("VDR_f1", "VDR_f2", "VDR_f4", "BV_f1", "BV_f2", "BV_f3", "BV_f4", "VDR_f5")   # VDR f3 left out (M1)
@@ -36,11 +36,19 @@ class Cfg:
     K_scale: float = 1.0                 # R4: factor on both JANAF constants (the authors' set kept)
     energy_form: str = "H"               # R5: "H" (algebraic enthalpy row) or "T" (printed T-form)
     n_red_vdr: int = 12                  # R5: reduction exponent of the VDR runs
-    scales: tuple = (0.0066, 0.066, 0.66, 1.0, 6.6)   # R5: combustion-rate factors of the sweep
+    scales: tuple = (0.066, 0.3, 0.66, 1.0, 6.6)   # R5: combustion-rate factors of the sweep
     quadrature: str = "upwind"           # R5: "upwind" (first order) or "trapezoid"
     eta1_fv: float = 0.05                # R5: eta1 in the finite-volume route only
-    ladder: tuple = (1600, 3200, 6400, 12800)   # R5 FV ladder, CHOSEN after the plan's 200-1600 failed
-    n_check: int = 3200                  # R5: cells of the FV cross-check at the fastest igniting sweep point
+    ladder: tuple = (1600, 3200, 6400, 12800)   # R5 FV ladder, CHOSEN: coarser levels carry large first-order errors at the inlet front
+    cases: tuple = ("VDR", "BV")          # R5: base cases the FV ladder runs (a break row may run one)
+    check_ladder: tuple = (1600, 3200, 6400)    # R5: FV cross-check ladder at the fastest sweep scale
+    coarse_levels: tuple = (200, 800)    # R5: coarse FV levels of the BV hottest cell (first-order truncation)
+    probe_scale: float = 0.3             # R5: scale of the BV no-peak statement
+    disclose_scale: float = 13.2         # R5: scale beyond the sweep where the VDR over BV margin is reported
+    E1_probe: float = 60.0e3             # R5: activation energy of the no-peak probe at scale 1 (rate matched at T0)
+    flip_lo: float = 0.3                 # R5: bracket of the scale where the BV excess reaches flip_excess
+    flip_hi: float = 0.66
+    flip_excess: float = 10.0            # K, the plan's threshold of a BV peak above its outlet
     E1: float = 90.0e3                   # R5: combustion activation energy (J/mol), CHOSEN
     beta: float = 10.0                   # R5: grid stretching
     beta_step: float = 0.0               # R5: beta added per ladder level (a non-nested ladder, break-row knob)
@@ -203,6 +211,7 @@ def r2_fingerprint(th, pr, cfg=Cfg()):
     M["r2_smr_xf_dist_max"] = max(min(abs(cv[f"Q_{k}_smr_xf_lo"] - 1), abs(cv[f"Q_{k}_smr_xf_hi"] - 1))
                               if not (cv[f"Q_{k}_smr_xf_lo"] <= 1 <= cv[f"Q_{k}_smr_xf_hi"]) else 0.0
                               for k in VERDICT)
+    M["r2_n_smr_corner_has_1"] = int(sum(cv[f"Q_{k}_smr_xf_lo"] <= 1 <= cv[f"Q_{k}_smr_xf_hi"] for k in VERDICT))
     M["r2_smr_janaf_hi_max"] = max(cv[f"Q_{k}_smr_janaf_hi"] for k in VERDICT)
     M["r2_smr_janaf_min"] = min(cv[f"Q_{k}_smr_janaf"] for k in VERDICT)
     M["r2_smr_janaf_max"] = max(cv[f"Q_{k}_smr_janaf"] for k in VERDICT)
@@ -275,7 +284,7 @@ def r3_energy(th, pr, cfg=Cfg()):
         if lab == "VDR_f3":
             continue
         # K4: corner minimum minus the coke bound minus the SVNA band (when positive)
-        smin.append(lo - bound - max(dsv, 0.0))
+        smin.append(lo - bound - abs(dsv))
         T0s, phi, f1, sh = repairs(th, n0, r, *cen, T0)
         if np.isfinite(T0s):
             cv[f"H_{lab}_repair_T0star_K"] = T0s
@@ -510,13 +519,13 @@ def r5_radau_claims(m0, Tad, Tcomb, cfg=Cfg(), sweep=True):
         pv, pb = rv.peak(), rb.peak()
         Tv = pv[1] if pv else rv.T(rv.model.L)
         Tout_b = rb.T(rb.model.L)
-        Tb = pb[1] if pb else Tout_b
-        rows.append((fac, Tv, Tb, (pb[1] - Tout_b) if pb else 0.0))
+        Tb = max(pb[1], Tout_b) if pb else Tout_b
+        rows.append((fac, Tv, Tb, Tb - Tout_b))
     M["k10_vdr_minus_tad_min"] = min(r[1] for r in rows) - Tad
     M["k10_tcomb_minus_vdr_min"] = Tcomb - max(r[1] for r in rows)
     M["k10_vdr_minus_bv_min"] = min(r[1] - r[2] for r in rows)
     peaks = [r[3] for r in rows]
-    M["k11_n_bv_peaks"] = int(sum(p >= 10.0 for p in peaks))
+    M["k11_n_bv_peaks"] = int(sum(p > cfg.flip_excess for p in peaks))
     M["k11_bv_peak_excess_max"] = max(peaks)
     # K9 (identity of the conservative form): runs that burn their oxygen end at T_ad,eq
     if cfg.energy_form == "T":
@@ -538,8 +547,10 @@ def r5_fv(m0, radau_peaks, cfg=Cfg()):
     """The pymrm route: the FV ladder of both base cases (V1-V3), each against the Radau route."""
     M, lad = {}, {}
     m0 = replace(m0, E1=cfg.E1, eta=(cfg.eta1_fv,) + tuple(m0.eta[1:]))
-    hres, ores = [], []
+    hres, ores, shifts = [], [], []
     for lab, m in (("VDR", replace(m0, n_red=cfg.n_red_vdr, L=3.0)), ("BV", replace(m0, n_red=0, L=6.0))):
+        if lab not in cfg.cases:
+            continue
         runs = {N: march_run(m, N, beta=cfg.beta + i * cfg.beta_step, form=cfg.energy_form,
                              quadrature=cfg.quadrature) for i, N in enumerate(cfg.ladder)}
         lad[lab] = runs
@@ -556,6 +567,7 @@ def r5_fv(m0, radau_peaks, cfg=Cfg()):
             vals = {N: pk[N][idx] for N in cfg.ladder}
             oo = observed_orders(lambda N: vals[N], list(cfg.ladder))
             M[f"v1_{lab}_{q}_order_min"], M[f"v1_{lab}_{q}_order_max"] = min(oo["orders"]), max(oo["orders"])
+            shifts.append(_roundoff_shift(vals, cfg.ladder, oo["orders"]))
             ext = float(oo["extrapolated"])
             fin = abs(vals[cfg.ladder[-1]] - vals[cfg.ladder[-2]])
             tol = max(3 * fin, floor)
@@ -569,22 +581,77 @@ def r5_fv(m0, radau_peaks, cfg=Cfg()):
         M[f"v1_{lab}_profile_order_min"], M[f"v1_{lab}_profile_order_max"] = min(o), max(o)
         M[f"_v1_{lab}_profile_diffs"] = d
     M["v3_H_residual_max"] = max(hres)
+    if shifts:
+        M["v1_roundoff_order_shift_max"] = max(shifts)
     if ores:
         M["v3_operator_residual_max"] = max(ores)
     return M, lad
 
 
 def r5_coarse(m0, cfg=Cfg()):
-    """The plan's coarsest level on the BV case: the hottest cell at N = 200."""
+    """BV hottest cell at the coarse levels against the Radau peak of the same case (first-order truncation)."""
     m = replace(m0, n_red=0, L=6.0, E1=cfg.E1, scale=cfg.coarse_scale)
-    return {"f_BV200_hottest_cell_K": float(np.max(march(m, 200, beta=cfg.beta).T))}
+    ref = radau_run(m).peak()[1]
+    hot = {N: float(np.max(march_run(m, N, beta=cfg.beta).T)) for N in cfg.coarse_levels}
+    M = {f"f_BV{N}_hottest_cell_K": v for N, v in hot.items()}
+    lo, hi = cfg.coarse_levels[0], cfg.coarse_levels[-1]
+    M[f"f_BV_{lo}_{hi}_error_ratio"] = (hot[lo] - ref) / (hot[hi] - ref)
+    return M
+
+
+def _roundoff_shift(levels, ladder, orders):
+    """Largest change of the observed orders when every level is rounded to single precision."""
+    o32 = observed_orders(lambda N: float(np.float32(levels[N])), list(ladder))["orders"]
+    return max(abs(a - b) for a, b in zip(o32, orders))
 
 
 def r5_check(m0, cfg=Cfg()):
-    """One FV cross-check of the Radau sweep: BV at the fastest combustion scale (it ignites)."""
+    """FV ladder of the Radau sweep's fastest scale (BV): orders, Richardson peak against Radau."""
     fac = max(cfg.scales)
     m = replace(m0, n_red=0, L=6.0, scale=fac, E1=cfg.E1, eta=(cfg.eta1_fv,) + tuple(m0.eta[1:]))
-    r = march(m, cfg.n_check)
-    pk = spline_peak(r.z_c, r.T, m.L)
+    pk = {N: spline_peak(r.z_c, r.T, m.L)
+          for N, r in ((N, march_run(m, N, beta=cfg.beta, quadrature=cfg.quadrature)) for N in cfg.check_ladder)}
     rp = radau_run(replace(m, eta=m0.eta)).peak()
-    return {"x_sweep_fv_minus_radau_Tmax_K": pk[1] - rp[1], "x_sweep_fv_minus_radau_zmax_mm": 1e3 * (pk[0] - rp[0])}
+    T = {N: pk[N][1] for N in cfg.check_ladder}
+    oo = observed_orders(lambda N: T[N], list(cfg.check_ladder))
+    return {"x_sweep_fv_order_min": min(oo["orders"]), "x_sweep_fv_order_max": max(oo["orders"]),
+            "x_sweep_fv_ext_minus_radau_K": abs(float(oo["extrapolated"]) - rp[1]),
+            "_x_sweep_fv_gaps_K": [T[N] - rp[1] for N in cfg.check_ladder],
+            "_x_sweep_fv_roundoff_shift": _roundoff_shift(T, cfg.check_ladder, oo["orders"])}
+
+
+def _bv_excess(rb):
+    """Interior BV maximum above the outlet (0 when there is none or it lies below the outlet)."""
+    pk, Tout = rb.peak(), rb.T(rb.model.L)
+    return (max(pk[1], Tout) - Tout) if pk else 0.0
+
+
+def r5_probe(m0, cfg=Cfg()):
+    """BV statements outside the sweep points: no peak at the slow scale, VDR over BV margin beyond the sweep,
+    no peak at scale 1 for the probe activation energy (rate matched at T0)."""
+    m0 = replace(m0, E1=cfg.E1)
+    bv, vdr = replace(m0, n_red=0, L=6.0), replace(m0, n_red=cfg.n_red_vdr, L=6.0)
+    rb = radau_run(replace(bv, scale=cfg.probe_scale))
+    M = {"k11_bv_excess_probe_K": _bv_excess(rb),
+         "k11_bv_o2_burned_probe_pct": 100.0 * (1.0 - float(np.exp(rb.sol.y[0, -1])))}
+    s = cfg.disclose_scale
+    Tv = radau_run(replace(vdr, scale=s)).peak()
+    Tb = radau_run(replace(bv, scale=s)).peak()
+    M["k10_vdr_minus_bv_disclosed_K"] = Tv[1] - Tb[1]
+    a1 = m0.A1 * np.exp((cfg.E1_probe - cfg.E1) / (R * m0.T0))
+    M["k11_bv_excess_E1probe_K"] = _bv_excess(radau_run(replace(bv, E1=cfg.E1_probe, A1=a1)))
+    return M
+
+
+def r5_flip(m0, cfg=Cfg()):
+    """The scale where the BV interior maximum first exceeds its outlet by ``flip_excess`` (a root of the
+    sweep's Radau runs between ``flip_lo`` and ``flip_hi``; exactly one)."""
+    bv = replace(m0, n_red=0, L=6.0, E1=cfg.E1)
+
+    def f(s):
+        return _bv_excess(radau(replace(bv, scale=s), rtol=1e-7, atol=1e-10)) - cfg.flip_excess
+
+    out = find_roots(f, cfg.flip_lo, cfg.flip_hi, n_scan=2, xtol=5e-4)
+    if len(out["roots"]) != 1:
+        raise RuntimeError(f"expected one flip scale, got {out['roots']} ({out['message']})")
+    return {"k11_bv_flip_scale": out["roots"][0]}

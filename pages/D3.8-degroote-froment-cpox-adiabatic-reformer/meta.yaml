@@ -27,7 +27,7 @@ reference:
     doi: 10.18434/T4D303
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 238
+runtime_seconds: 299
 datasets:
   - degroote-1996-printed-tables.csv
   - nist-webbook-shomate.csv

@@ -4966,7 +4966,7 @@ models:
       with reforming throttled until the oxygen is used or running in parallel, and print feeds and outlets but no
       constants. The page tests the printed outlets: each is a reforming and shift equilibrium of one set of constants
       that differs from NIST-JANAF thermochemistry, and none carries the enthalpy of the stated 808 K feed, so the
-      adiabatic equilibrium lies about 120 K above the printed outlet temperature. The paper's model structure,
+      adiabatic equilibrium of feed 1 lies 84.4 <!-- claim: r4_gap_VDR1 --> to 121.4 <!-- claim: r4_gap_BV1 --> K above feed 1's printed outlets. The paper's model structure,
       solved in pymrm with the Xu-Froment kinetics and a chosen combustion rate, shows that the temperature peak and
       the oxygen left depend on the unprinted combustion constants while every run that burns its oxygen ends at the
       adiabatic equilibrium.
@@ -4977,13 +4977,13 @@ models:
     structures: [S2, S10]
     phases: [gas-solid]
     predicts: [outlet composition, adiabatic equilibrium temperature, approach to equilibrium, energy balance, temperature peak]
-    pymrm_api: [newton, NumJac, construct_convflux_upwind, construct_div, find_roots, observed_orders, residual_check]
+    pymrm_api: [newton, NumJac, construct_convflux_upwind, construct_div, find_roots, observed_orders]
     reference:
       authors: ["De Groote, A. M.", "Froment, G. F."]
       year: 1996
       container: "Applied Catalysis A: General 138(2) 245-264"
       doi: 10.1016/0926-860X(95)00299-5
-    data: {tier: 6, method: table, status: complete}
+    data: {tier: 2, method: table, status: complete}
     note: >
       Second sources: Xu and Froment, AIChE J. 35(1) 88-96 (1989), doi 10.1002/aic.690350109, Tables 5-6 through page
       C2.1 (kinetics of the model only); NIST-JANAF Thermochemical Tables (Chase 1998), doi 10.18434/T4D303, for every

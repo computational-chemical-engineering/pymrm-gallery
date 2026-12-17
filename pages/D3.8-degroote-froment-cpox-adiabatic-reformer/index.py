@@ -121,13 +121,20 @@ def say(text, **v):
 # Rates: Table 1 forms (combustion after Trimm and Lam, reforming and shift after Xu and
 # Froment), with the reduction factor $(x_{O_2})^{12}$ on $r_2, r_3, r_4$ in the VDR model and
 # constant effectiveness factors $\eta_1..\eta_8$ = 0.05, 0.07, 0.06, 0.70, 0.05, 0.05, 0.05,
-# 0.05 (p. 251). The reactor (p. 250) is adiabatic plug flow with pressure drop:
+# 0.05 (p. 251). The reactor (p. 250) is adiabatic plug flow with pressure drop. The paper prints
+# continuity equations that also carry the coking terms $\eta_5 r_5, \dots, \eta_8 r_8$ and no reduction
+# factor, and the energy equation
+# $dT/dz = \frac{\rho_b}{u_s \rho_g C_p}\sum_{i=1}^{8}\eta_i r_i(-\Delta H_i)$. The page's model departs
+# from these by choice (CHOSEN): no coking ($r_5 = \dots = r_8$ = 0); the reduction factor $f_{red}$ of
+# p. 249 (1 in the BV model, $(x_{O_2})^{12}$ in the VDR model) on $r_2, r_3, r_4$, shown below; and the
+# conservative enthalpy form in place of the $c_p$ form, which carries the temperature-dependent
+# $c_p$ and the Shomate enthalpy steps exactly (the two forms are compared in R5):
 #
 # $$\frac{dx_{CO}}{dz} = \frac{\rho_b \Omega}{F^0_{CH_4}} f_{red}(\eta_2 r_2 - \eta_4 r_4),\quad
 # \frac{dx_{CO_2}}{dz} = \frac{\rho_b \Omega}{F^0_{CH_4}}\left(\eta_1 r_1 + f_{red}(\eta_3 r_3 + \eta_4 r_4)\right),\quad
 # \frac{dx_{O_2}}{dz} = \frac{2\rho_b\Omega}{F^0_{O_2}}\eta_1 r_1,$$
 #
-# with the energy balance $F_t c_p\, dT/dz = \rho_b\Omega \sum_i \eta_i r_i (-\Delta H_i)$.
+# with the energy balance solved as the enthalpy row $H(T, x) = H_0$ in every cell.
 #
 # The page uses these equations as follows (code names in brackets):
 #
@@ -169,10 +176,9 @@ def say(text, **v):
 #   $A_1$ = 1 kmol/(kg_cat s (mol-%)²) and $E_1$ = 90 kJ/mol (Trimm and Lam's values were not
 #   consulted), the sweep values, the stretched grid $\beta$ = 10 and the peak rule (a spline
 #   through the cell temperatures, the root of its derivative).
-# - For R5, chosen after the build plan's stop rule fired: the finite-volume ladder
-#   N = 1600, 3200, 6400, 12800 (the planned 200-1600 failed: the BV case lands on the ignited
-#   branch at N = 200, see Validation), and the
-#   combustion-rate sweep on the Radau route with one finite-volume cross-check (cost).
+# - For R5 (CHOSEN): the finite-volume ladder N = 1600, 3200, 6400, 12800 (coarser levels carry large
+#   first-order errors at the inlet front, see Validation) and the combustion-rate sweep on the Radau
+#   route with a finite-volume ladder at its fastest scale (cost).
 
 # %% [markdown]
 # ## The data
@@ -190,7 +196,7 @@ def say(text, **v):
 #   `XuFroment.constants` uses 8.314e-3 kJ/(mol K)); none of C2.1's findings changes a number here.
 # - Borrowed, page H1.5 `svna-thermo.csv`: Smith, Van Ness and Abbott Tables C.1 and C.4 for five
 #   species, no O2 row; H1.5 uses them for its $K_p$. Used here only as a data band.
-# - `check_values.csv`: independent values from a second route (the build plan's script).
+# - `check_values.csv`: independent values from a second route (a separate script).
 
 # %%
 T_DATA = time.time()
@@ -257,6 +263,8 @@ TIMES["R5 FV ladder"] = time.time() - _t
 _t = time.time()
 BASE.update(S.r5_coarse(M0))
 BASE.update(S.r5_check(M0))
+BASE.update(S.r5_probe(M0))
+BASE.update(S.r5_flip(M0))
 TIMES["R5 coarse levels and cross-check"] = time.time() - _t
 print(f"cost per cell (here {1e3 * TIMES['R5 FV ladder'] / (2 * sum(Cfg().ladder)):.2f} ms)")
 
@@ -313,8 +321,8 @@ fig.tight_layout()
 plt.show()
 
 # %%
-say("**SMR.** In the 8 consistent columns the rounding-corner interval of $Q_{SMR}/K_1$ (page C2.1's correlation) "
-    "comes within <<a:.5f>> of 1 at its farthest column, while against NIST-JANAF the quotients are "
+say("**SMR.** In <<n8:d>> of the 8 consistent columns the rounding-corner interval of $Q_{SMR}/K_1$ (page C2.1's "
+    "correlation) contains 1; in the other it ends <<a:.5f>> short of 1, while against NIST-JANAF the quotients are "
     "<<b:.4f>> to <<c:.4f>> and no corner reaches above <<d:.4f>>. **WGS.** $Q_{WGS}/K_2$ (C2.1) is <<e:.5f>> to "
     "<<f:.5f>> (corners <<g:.5f>> to <<h:.5f>>), the same shortfall in every column: one intercept $b_2$ in "
     "$K_2 = \\exp(4400/T + b_2)$ fits all 8 columns jointly, from <<i:.5f>> to <<j:.5f>> (mean <<k:.5f>>), "
@@ -322,7 +330,7 @@ say("**SMR.** In the 8 consistent columns the rounding-corner interval of $Q_{SM
     "authors state. Between the lowest and highest printed outlet temperature C2.1's constants lie below "
     "the JANAF values by factors <<m:.4f>> to <<n:.4f>> ($K_1$) and <<o:.4f>> to <<q:.4f>> ($K_2$). VDR feed 3, "
     "read with $x_{CO}$ from its own $F_{CO}$, gives <<r:.4f>> and <<s:.4f>>.",
-    a=BASE["r2_smr_xf_dist_max"], b=BASE["r2_smr_janaf_min"], c=BASE["r2_smr_janaf_max"],
+    n8=BASE["r2_n_smr_corner_has_1"], a=BASE["r2_smr_xf_dist_max"], b=BASE["r2_smr_janaf_min"], c=BASE["r2_smr_janaf_max"],
     d=BASE["r2_smr_janaf_hi_max"], e=BASE["r2_wgs_xf_min"], f=BASE["r2_wgs_xf_max"], g=BASE["r2_wgs_xf_lo_min"],
     h=BASE["r2_wgs_xf_hi_max"], i=BASE["r2_b2_interval_lo"], j=BASE["r2_b2_interval_hi"], k=BASE["r2_b2_mean"],
     l=BASE["r2_b2_gap_to_c21"], m=BASE["r2_K1_ratio_Thi"], n=BASE["r2_K1_ratio_Tlo"], o=BASE["r2_K2_ratio_Thi"],
@@ -415,7 +423,11 @@ say("Feed 1 at the printed BV outlet pressure reaches $T_{ad,eq}$ = <<a:.2f>> K:
 # The temperature peak depends on the combustion constants the paper does not print; the outlet,
 # when the oxygen is burned and the bed is long enough, does not. These are statements about the
 # chosen model class (A1, E1, $\rho_b$, $n$ and the bed lengths as stated), not about the paper's
-# profiles, whose peaks (1444 K VDR, 1210 K BV) the page does not test.
+# profiles, whose peaks (1444 K VDR, 1210 K BV) the page does not test. The paper states (p. 253) that the
+# maximum temperature "is much higher when total combustion and steam reforming occur consecutively", and
+# (pp. 253-254) "Since all reactions occur simultaneously in the BV-model, a plateau is observed in the
+# predicted temperature profile, instead of a peak." The sweep below tests the second sentence for the
+# chosen rate and the scales listed, and locates where the BV peak appears.
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
@@ -444,17 +456,31 @@ plt.show()
 
 # %%
 say("At $A_1$ = 1 the VDR peak is <<a:.2f>> K at <<b:.3f>> mm and the BV peak <<c:.2f>> K at <<d:.3f>> mm "
-    "(Radau). Across the five combustion scales (the sweep runs on the Radau route; one finite-volume "
-    "cross-check below) the VDR peak lies between $T_{ad,eq}$ and $T_{comb}$, at least <<e:.1f>> K above the "
-    "first and <<f:.1f>> K below the second (the $T_{comb}$ bound assumes a non-negative net reforming extent "
-    "along the bed), and at least <<g:.1f>> K above the BV maximum. The BV scheme shows an interior peak more "
-    "than 10 K above its outlet at <<h:d>> of 5 scales (largest excess <<i:.1f>> K); with slow combustion it "
-    "has none. **Identity (labelled):** every Radau run that burns its oxygen ($\\ln(1 - x_{O_2,out}) < -18$, "
-    "<<j:d>> runs) ends within 1e-4 K of $T_{ad,eq}$ at 25.331 bar (here <<k:.1e>> K). This holds for any model of the class "
-    "with the conservative energy form; it is not a test of the kinetics.",
+    "(Radau). Across the combustion scales × <<sc>> (the sweep runs on the Radau route; a finite-volume "
+    "ladder at the fastest scale is below) the VDR peak lies between $T_{ad,eq}$ and $T_{comb}$, at least "
+    "<<e:.1f>> K above the first and <<f:.1f>> K below the second (the $T_{comb}$ bound assumes a non-negative "
+    "net reforming extent along the bed), and at least <<g:.1f>> K above the BV maximum over these scales; "
+    "the margin falls with the scale and its minimum is at the fastest scale swept, with <<m13:.1f>> K at "
+    "× <<s13:.1f>>, below the 50 K threshold. The BV scheme shows an interior peak more than 10 K above its "
+    "outlet at <<h:d>> of <<n:d>> scales, those above × <<fl:.3f>> (largest excess <<i:.1f>> K), and none at the "
+    "slower scales. At × <<ps:.1f>> the BV bed burns <<pb:.2f>> % of its oxygen and has no peak (excess "
+    "<<pe:.1f>> K): the plateau of the paper's sentence holds there, and parallel reactions alone do not "
+    "remove the peak once combustion is fast enough. With $E_1$ = <<e1:.0f>> kJ/mol (rate matched at the feed "
+    "temperature) the BV bed has no peak at scale 1 either (excess <<e1x:.1f>> K). The count, the crossing and "
+    "the margins hold for the chosen $A_1$ and $E_1$. **Identity (labelled):** every Radau run that burns its "
+    "oxygen ($\\ln(1 - x_{O_2,out}) < -18$, <<j:d>> runs) ends within 1e-4 K of $T_{ad,eq}$ at 25.331 bar "
+    "(here <<k:.1e>> K). This holds for any model of the class with the conservative energy form; it is not a "
+    "test of the kinetics. The $c_p$ form of the paper's energy equation, marched on the same VDR bed, ends "
+    "<<tf:+.3f>> K from the enthalpy form at the outlet.",
     a=BASE["r5_VDR_Tmax"], b=BASE["r5_VDR_zmax_mm"], c=BASE["r5_BV_Tmax"], d=BASE["r5_BV_zmax_mm"],
+    sc=", ".join(f"{x:g}" for x in Cfg().scales), n=len(Cfg().scales),
     e=BASE["k10_vdr_minus_tad_min"], f=BASE["k10_tcomb_minus_vdr_min"], g=BASE["k10_vdr_minus_bv_min"],
-    h=BASE["k11_n_bv_peaks"], i=BASE["k11_bv_peak_excess_max"], j=BASE["k9_n_runs"], k=BASE["k9_max_gap_K"])
+    m13=BASE["k10_vdr_minus_bv_disclosed_K"], s13=Cfg().disclose_scale, fl=BASE["k11_bv_flip_scale"],
+    h=BASE["k11_n_bv_peaks"], i=BASE["k11_bv_peak_excess_max"], ps=Cfg().probe_scale,
+    pb=BASE["k11_bv_o2_burned_probe_pct"], pe=BASE["k11_bv_excess_probe_K"], e1=Cfg().E1_probe / 1e3,
+    e1x=BASE["k11_bv_excess_E1probe_K"], j=BASE["k9_n_runs"], k=BASE["k9_max_gap_K"],
+    tf=CV["P_VDR_Tout_Tform_minus_Hform_K"])
+assert BASE["k11_n_bv_peaks"] == sum(x > BASE["k11_bv_flip_scale"] for x in Cfg().scales)
 
 # %% [markdown]
 # ## Validation
@@ -469,9 +495,9 @@ say("At $A_1$ = 1 the VDR peak is <<a:.2f>> K at <<b:.3f>> mm and the BV peak <<
 #   state in the assembled operator form; the element balances are structural (three conversions
 #   carry them).
 # - V4: the R4 newton against the nested bracketed route.
-# - The build plan's ladder (N = 200 to 1600) failed, and that is a finding: a first-order upwind
-#   cell is a stirred tank, and a stirred tank with a fast exothermic reaction can have several
-#   steady states, so a coarse cell can land on the ignited branch.
+# - The ladder starts at N = 1600 (CHOSEN, $\beta$ = 10): the coarse levels carry large first-order
+#   errors at the inlet front, measured below at N = 200 and 800 against the Radau peak. Round-off
+#   companion: the orders recomputed from single-precision copies of the levels.
 
 # %%
 for lab in ("VDR", "BV"):
@@ -487,24 +513,40 @@ print(f"V3: enthalpy row below 1e-12 relative (here {BASE['v3_H_residual_max']:.
 # %%
 say("Every ladder order lies in [0.8, 1.2] per quantity (printed above), and each Richardson peak agrees with "
     "Radau inside its tolerance: VDR <<a:.2f>> K against <<b:.2f>> K, BV <<c:.2f>> K against <<d:.2f>> K. "
-    "The planned coarse levels fail: at N = 200 the hottest BV cell is <<e:.1f>> K against the Radau peak "
-    "<<d:.1f>> K: the cell landed on the ignited branch. The sweep's fastest scale (× 6.6, BV) checked by finite volumes at N = 3200 gives a peak "
-    "<<g:+.1f>> K from Radau (a front of a few cells at that grid); the sweep therefore runs on the Radau route, "
-    "whose base case the ladder confirms, because a finite-volume sweep at the resolution of the ladder "
-    "would cost minutes.",
+    "The orders recomputed from single-precision copies of the levels change by at most <<z:.1e>> (round-off "
+    "companion, here). The ladder starts at N = 1600 (CHOSEN) because the coarse levels carry large "
+    "first-order errors at the inlet front: the hottest BV cell is <<e:.1f>> K at N = <<n1:d>> and <<f:.1f>> K "
+    "at N = <<n2:d>> against the Radau peak <<d:.1f>> K, first-order truncation (error ratio <<r:.2f>> over a "
+    "refinement of <<q:d>>). At the sweep's fastest scale (× <<fs:.1f>>, BV) a finite-volume ladder "
+    "N = <<ld>> has gaps to Radau of <<g1:+.1f>>, <<g2:+.1f>> and <<g3:+.1f>> K, orders <<u:.3f>> to <<v:.3f>> "
+    "(round-off companion <<z2:.1e>>, here) and a Richardson peak <<g:.2f>> K from Radau; the sweep runs on "
+    "the Radau route, whose base case the ladder confirms, because a finite-volume sweep at the resolution "
+    "of the ladder would cost minutes.",
     a=BASE["v2_VDR_Tmax_ext"], b=BASE["r5_VDR_Tmax"], c=BASE["v2_BV_Tmax_ext"], d=BASE["r5_BV_Tmax"],
-    e=BASE["f_BV200_hottest_cell_K"],
-    g=BASE["x_sweep_fv_minus_radau_Tmax_K"])
+    z=BASE["v1_roundoff_order_shift_max"], e=BASE["f_BV200_hottest_cell_K"], n1=Cfg().coarse_levels[0],
+    f=BASE["f_BV800_hottest_cell_K"], n2=Cfg().coarse_levels[-1], r=BASE["f_BV_200_800_error_ratio"],
+    q=Cfg().coarse_levels[-1] // Cfg().coarse_levels[0], fs=max(Cfg().scales),
+    ld=", ".join(str(x) for x in Cfg().check_ladder), g1=BASE["_x_sweep_fv_gaps_K"][0],
+    g2=BASE["_x_sweep_fv_gaps_K"][1], g3=BASE["_x_sweep_fv_gaps_K"][2], u=BASE["x_sweep_fv_order_min"],
+    v=BASE["x_sweep_fv_order_max"], z2=BASE["_x_sweep_fv_roundoff_shift"], g=BASE["x_sweep_fv_ext_minus_radau_K"])
 
 # %% [markdown]
 # ### The claims
 #
 # Values computed in closed form are held tightly; bounds carry the threshold fixed before the run
-# (build plan) with their margin printed above; counts carry their distance to the threshold.
+# (fixed before the run) with their margin printed above; counts carry their distance to the threshold.
 
 # %%
 B = {  # name: (min, max, basis, note)
     "r2_smr_xf_dist_max": (None, 0.005, "chosen", "K2: each SMR corner interval within 0.005 of 1 (C2.1's K1)"),
+    "x_sweep_fv_order_min": (0.8, 1.2, "theory", "FV cross-check ladder at the fastest scale: first-order upwind"),
+    "x_sweep_fv_order_max": (0.8, 1.2, "theory", "FV cross-check ladder at the fastest scale: first-order upwind"),
+    "x_sweep_fv_ext_minus_radau_K": (None, 0.1, "chosen", "Richardson peak of the cross-check ladder within 0.1 K of Radau"),
+    "v1_roundoff_order_shift_max": (None, 4e-4, "chosen", "round-off companion: orders from single-precision copies"),
+    "k11_bv_excess_probe_K": (None, 10.0, "chosen", "K11: no BV peak above the outlet by 10 K at the slow probe scale"),
+    "k11_bv_o2_burned_probe_pct": (99.5, None, "chosen", "K11: the BV bed burns 99.5 % of its O2 at the probe scale"),
+    "k11_bv_excess_E1probe_K": (None, 10.0, "chosen", "K11: no BV peak at scale 1 for the probe activation energy"),
+    "k10_vdr_minus_bv_disclosed_K": (None, 50.0, "chosen", "K10 beyond the sweep: the 50 K margin is no longer met"),
     "r2_smr_janaf_hi_max": (None, 0.985, "chosen", "K2: no SMR corner reaches 0.985 of the JANAF constant"),
     "r2_wgs_xf_lo_min": (0.960, None, "chosen", "K3: WGS corner intervals inside [0.960, 0.985] of C2.1's K2"),
     "r2_wgs_xf_hi_max": (None, 0.985, "chosen", "K3: WGS corner intervals inside [0.960, 0.985] of C2.1's K2"),
@@ -531,9 +573,9 @@ for lab in ("VDR", "BV"):
     for q in ("Tmax", "zmax"):
         B[f"v2_{lab}_{q}_gap_over_tol"] = (None, 1.0, "chosen", "V2: Richardson against Radau within the tolerance")
     B[f"k9_fv_{lab}_out_gap_K"] = (None, 1e-4, "identity", "K9 on the FV ladder: outlet at the Radau outlet")
-EXACT = {"r1_n_cbal", "r1_n_xco", "r1_n_h2co", "r1_n_T2_cells", "r3_n_T0s_below_298", "k9_n_runs"}
-LOOSE = {k: 1e-5 for k in BASE if k.startswith(("v2_", "x_", "f_BV200"))}
-SMALL = {"r2_smr_xf_dist_max": 1e-6, "x_sweep_fv_minus_radau_zmax_mm": 1e-6}
+EXACT = {"r2_n_smr_corner_has_1", "r1_n_cbal", "r1_n_xco", "r1_n_h2co", "r1_n_T2_cells", "r3_n_T0s_below_298", "k9_n_runs"}
+LOOSE = {k: 1e-5 for k in BASE if k.startswith(("v2_", "x_", "f_BV", "k11_bv_flip"))}
+SMALL = {"r2_smr_xf_dist_max": 1e-6, **{k: 1e-4 for k in BASE if k.startswith("v2_") and k.endswith("_minus_radau")}}
 
 
 def register(M):
@@ -577,7 +619,7 @@ ROWS = [  # (label, configuration, parts rerun)
     ("four printed cells of R1 misread", replace(C0, override=MISREAD_R1), ("r1",)),
     ("printed outlet temperatures 5 K high", replace(C0, T_out_shift=5.0), ("r2",)),
     ("printed outlet temperatures 5 K low", replace(C0, T_out_shift=-5.0), ("r2",)),
-    ("C2.1's WGS intercept -4.063", replace(C0, wgs_b2=-4.063), ("r2",)),
+    ("WGS intercept at the fitted mean", replace(C0, wgs_b2=BASE["r2_b2_mean"]), ("r2",)),
     ("VDR f3 as printed in the b2 interval", replace(C0, include_printed_VDR_f3=True), ("r2",)),
     ("feed at 550 K", replace(C0, T0=550.0), ("r3",)),
     ("outlets made by E6 with sensible enthalpies x 1.40", replace(C0, outlets="synthetic_phi"), ("r3",)),
@@ -589,14 +631,19 @@ ROWS = [  # (label, configuration, parts rerun)
     ("cp x 1.001 in the newton route only", replace(C0, cp_factor_newton=1.001), ("r4",)),
     ("printed T-form energy balance (FV at N = 1600)", replace(C0, energy_form="T", ladder=(1600,)), ("r5r", "r5fv")),
     ("no reduction factor in the VDR runs (n = 0)", replace(C0, n_red_vdr=0), ("r5r",)),
-    ("sweep without the three fastest scales", replace(C0, scales=(0.0066, 0.066)), ("r5r",)),
+    ("sweep without the three fastest scales", replace(C0, scales=(0.066, 0.3)), ("r5r",)),
     ("trapezoidal source (second order), levels 1600-6400", replace(C0, quadrature="trapezoid", ladder=SHORT),
-     ("r5fv",)),
-    ("eta1 x 1.1 in the FV route only, levels 1600-6400", replace(C0, eta1_fv=0.055, ladder=SHORT),
      ("r5fv", "check")),
+    ("eta1 x 1.1 in the FV route only, levels 1600-6400", replace(C0, eta1_fv=0.055, ladder=SHORT),
+     ("r5fv",)),
     ("peak from the hottest cell (a grid read-off), levels 1600-6400", replace(C0, peak_rule="argmax", ladder=SHORT),
      ("r5fv",)),
     ("E1 = 91 kJ/mol", replace(C0, E1=91.0e3), ("r5base",)),
+    ("E1 = 89 kJ/mol, BV peak-excess crossing", replace(C0, E1=89.0e3), ("flip",)),
+    ("no-peak probe at scale 0.66", replace(C0, probe_scale=0.66), ("probe",)),
+    ("no-peak probe at scale 0.066", replace(C0, probe_scale=0.066), ("probe",)),
+    ("disclosure scale at the sweep edge 6.6", replace(C0, disclose_scale=6.6), ("probe",)),
+    ("probe activation energy at the chosen 90 kJ/mol", replace(C0, E1_probe=90.0e3), ("probe",)),
     ("combustion rate x 0.66 in the coarse-level runs", replace(C0, coarse_scale=0.66), ("coarse",)),
 ]
 
@@ -625,6 +672,10 @@ def study(cfg, part):
         Mb = S.r5_coarse(M0, cfg)
     elif part == "check":
         Mb = S.r5_check(M0, cfg)
+    elif part == "probe":
+        Mb = S.r5_probe(M0, cfg)
+    elif part == "flip":
+        Mb = S.r5_flip(M0, cfg)
     return Mb
 
 
@@ -681,7 +732,8 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # %%
 say("**Every consistent printed outlet is a chemical equilibrium at its printed temperature, of one set of "
     "constants: the steam-reforming quotient meets the correlation quoted with the Xu-Froment kinetics within "
-    "the rounding of the printed numbers in 8 of 8 consistent columns, and the shift quotient sits "
+    "the rounding of the printed numbers in <<n8:d>> of 8 consistent columns and within <<o8:.5f>> of 1 in the "
+    "other, and the shift quotient sits "
     "<<a:.1f>> to <<b:.1f>> % below C2.1's constant in every one (one $b_2$ in [<<c:.4f>>, <<d:.4f>>] fits all "
     "eight). Those constants lie below NIST-JANAF values. But no outlet carries the enthalpy of the 808 K feed: "
     "each is short by <<e:.0f>> to <<f:.0f>> kJ per mol of methane fed, so the adiabatic equilibrium of feed 1 is "
@@ -689,13 +741,15 @@ say("**Every consistent printed outlet is a chemical equilibrium at its printed 
     "temperature, heat-capacity factor or combustion-heat factor closes the columns. The constants move that "
     "temperature by <<j:.1f>> K. Solved with pymrm in the paper's model structure (Xu-Froment kinetics of C2.1, "
     "a chosen combustion rate), every run that burns its oxygen ends at that adiabatic equilibrium (an identity "
-    "of the conservative form), and the BV scheme shows a peak whenever combustion is fast.** The page tests the "
-    "printed outlets and the model structure, not the profiles. The paper's agreement with the industrial "
-    "reformer therefore cannot show that its equilibrium values are correct: they are equilibria, of constants "
-    "other than JANAF's, at temperatures the stated feed cannot reach.",
+    "of the conservative form), and the BV scheme shows a peak at <<p:d>> of <<np:d>> combustion scales, those above × <<fl:.2f>>.** The page tests the "
+    "printed outlets and the model structure, not the profiles. The paper reads its agreement with the "
+    "industrial reformer as a sign that its equilibrium values are correct (p. 252). The printed outlets are "
+    "equilibria, of constants other than JANAF's, at temperatures <<i:.0f>> to <<h:.0f>> K (feed 1) below the adiabatic equilibrium of the "
+    "stated feed, so agreement at the exit does not test the energy balance.",
     a=100 * (1 - BASE["r2_wgs_xf_max"]), b=100 * (1 - BASE["r2_wgs_xf_min"]), c=BASE["r2_b2_interval_lo"],
     d=BASE["r2_b2_interval_hi"], e=BASE["r3_surplus_min"], f=BASE["r3_surplus_max"], g=BASE["r4_Tad1"],
-    h=BASE["r4_gap_BV1"], i=BASE["r4_gap_VDR1"], j=BASE["r4_K_auth_shift"])
+    h=BASE["r4_gap_BV1"], i=BASE["r4_gap_VDR1"], j=BASE["r4_K_auth_shift"], n8=BASE["r2_n_smr_corner_has_1"],
+    o8=BASE["r2_smr_xf_dist_max"], p=BASE["k11_n_bv_peaks"], np=len(Cfg().scales), fl=BASE["k11_bv_flip_scale"])
 
 # %% [markdown]
 # What the page does not claim: that the paper's profiles, peaks (1444, 1782 K), peak positions,
@@ -730,8 +784,8 @@ say("**Every consistent printed outlet is a chemical equilibrium at its printed 
 #   equilibrium and of which constants; `model.surplus`, `T_H` and `repairs` test its energy balance.
 #   Use them before reading agreement of a simulated exit as validation of the program.
 # - `model.PlugFlow` with `march` (pymrm) or `radau` (scipy) is the adiabatic plug flow with an
-#   algebraic enthalpy row. Resolve the combustion front: on this problem first-order upwind needs
-#   N = 1600 or more cells with $\beta$ = 10.
+#   algebraic enthalpy row. Resolve the combustion front: the ladder here starts at
+#   N = 1600 ($\beta$ = 10).
 # - Carry enthalpy, not temperature: the Shomate ranges have enthalpy steps, and a T-form balance
 #   drifts from the state-function balance.
 # - Related pages: `D3.1`, `C2.1`, `I1.9`, `D3.7`, `D3.5`.

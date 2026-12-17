@@ -3,12 +3,14 @@ title: "Independent check values for the page's functions (feed 1 of De Groote a
 status: complete
 
 source:
-  authors: ["De Groote, A. M.", "Froment, G. F.", "Chase, M. W., Jr.", "Xu, J."]
+  authors: ["De Groote, A. M.", "Froment, G. F."]
   year: 1996
   title: "Simulation of the catalytic partial oxidation of methane to synthesis gas"
-  container: "Applied Catalysis A: General 138(2), 245-264 (1996); NIST-JANAF Thermochemical Tables, 4th ed. (1998); Xu and Froment, AIChE J. 35(1), 88-96 (1989), through page C2.1"
+  container: "Applied Catalysis A: General 138(2), 245-264"
   doi: "10.1016/0926-860X(95)00299-5"
   access: >
+    Further sources, each cited on its own: Chase (1998), NIST-JANAF Thermochemical Tables, 4th ed., doi
+    10.18434/T4D303; Xu and Froment, AIChE J. 35(1), 88-96 (1989), doi 10.1002/aic.690350109, through page C2.1.
     The equations are those of De Groote and Froment (1996): reactions (1)-(8), the Table 1 rate forms, the
     reduction factor of p. 249, the plug-flow equations of p. 250, the effectiveness factors of p. 251 and the
     printed Tables 2-6, read from 300 dpi page images (journal page = PDF page + 244). Enthalpies and
