@@ -9,6 +9,13 @@
     "threads": "1"
   },
   "metrics": {
+    "m3_slopes_rounding_to_printed_count": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.2915427282726082,
+      "min_margin": 0.2,
+      "note": "common-R_m slopes within half a unit of the last printed digit of p. 47"
+    },
     "sumgap_max_over_allowance": {
       "kind": "value",
       "value": 0.6666666666666667,
@@ -66,6 +73,18 @@
     "p_contois9_pair2_halfunit": {
       "kind": "value",
       "value": 0.03289738577773307,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_contois10_pair2_halfunit": {
+      "kind": "value",
+      "value": 0.06530464550410127,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
+    "p_contois10_pair3_halfunit": {
+      "kind": "value",
+      "value": 0.03918959820269278,
       "rtol": 1e-06,
       "note": "least squares on the printed tables"
     },
@@ -387,6 +406,12 @@
       "rtol": 1e-06,
       "note": "least squares on the printed tables"
     },
+    "p_monod_free_Rm_pair2": {
+      "kind": "value",
+      "value": 0.5609001899033758,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
     "S0_ratio_pair3": {
       "kind": "value",
       "value": 2.0,
@@ -549,6 +574,12 @@
       "rtol": 1e-06,
       "note": "least squares on the printed tables"
     },
+    "p_monod_free_Rm_pair3": {
+      "kind": "value",
+      "value": 0.03405125316316999,
+      "rtol": 1e-06,
+      "note": "least squares on the printed tables"
+    },
     "A_ratio_nls_rel_pair2": {
       "kind": "value",
       "value": 1.6107540806870944,
@@ -664,6 +695,27 @@
       "margin": 0.18173630152740206,
       "min_margin": 0.1,
       "note": "values of p_contois10_list below 0.05"
+    },
+    "monod_free_Rm_rejected_count": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.31897493673660027,
+      "min_margin": 0.1,
+      "note": "values of p_monod_free_Rm_list below 0.05"
+    },
+    "loo_monod_rejected_count_pair2": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.4299673083402372,
+      "min_margin": 0.1,
+      "note": "values of loo_p_monod_list_pair2 below 0.05"
+    },
+    "loo_contois9_rejected_count_pair3": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.07710046715275434,
+      "min_margin": 0.05,
+      "note": "values of loo_p_contois9_list_pair3 below 0.05"
     },
     "routes_below_rho_count": {
       "kind": "exact",
@@ -919,6 +971,24 @@
     ],
     "p_contois9_pair2_halfunit": [
       "0.033"
+    ],
+    "monod_free_Rm_rejected_count": [
+      "1"
+    ],
+    "p_monod_free_Rm_pair2": [
+      "0.56"
+    ],
+    "p_monod_free_Rm_pair3": [
+      "0.034"
+    ],
+    "p_contois10_pair2_halfunit": [
+      "0.065"
+    ],
+    "p_contois10_pair3_halfunit": [
+      "0.039"
+    ],
+    "m3_slopes_rounding_to_printed_count": [
+      "1"
     ],
     "resid_sd_rel_pair2": [
       "7.1 %"
@@ -1253,6 +1323,10 @@
       "Table 2: S0 of 2A read 2 % high",
       "Table 2: 2A row 4 left out of the transcription"
     ],
+    "p_monod_free_Rm_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
     "S0_ratio_pair3": [
       "Table 3: S0 of 3A read 3.95 instead of 3.75"
     ],
@@ -1405,6 +1479,11 @@
       "Table 3: Se of 3B row 2 read 4.74 instead of 4.24",
       "Table 3: S0 of 3A read 3.95 instead of 3.75"
     ],
+    "p_monod_free_Rm_pair3": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
     "A_ratio_nls_rel_pair2": [
       "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
       "Table 2: 2A row 4 left out of the transcription"
@@ -1499,6 +1578,17 @@
       "Table 2: 2A row 4 left out of the transcription",
       "each culture its own intercept in the pair fits"
     ],
+    "monod_free_Rm_rejected_count": [
+      "Table 3: R of 3B row 6 read 10 % high"
+    ],
+    "loo_monod_rejected_count_pair2": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "loo_contois9_rejected_count_pair3": [
+      "Table 3: Se from eq. (2) instead of the chemical analysis",
+      "Table 3: S0 of 3A read 3.95 instead of 3.75"
+    ],
     "routes_below_rho_count": [
       "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
       "Table 3: Se from eq. (2) instead of the chemical analysis"
@@ -1515,6 +1605,18 @@
       "Table 2: S0 of 2B mislabelled 8.47 mM (2A's feed)",
       "Table 2: S0 of 2A read 2 % high",
       "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "p_contois10_pair2_halfunit": [
+      "Table 2: every Se of 2B 20 % low (a 20 % low feed S0 through eq. 2)",
+      "Table 2: 2A row 4 left out of the transcription"
+    ],
+    "p_contois10_pair3_halfunit": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se of 3B row 2 read 4.74 instead of 4.24"
+    ],
+    "m3_slopes_rounding_to_printed_count": [
+      "Table 3: R of 3B row 6 read 10 % high",
+      "Table 3: Se from eq. (2) instead of the chemical analysis"
     ],
     "batch_R0": [
       "p. 49: b = 0.11 instead of 0.1"

@@ -310,14 +310,14 @@
       "max": 1e-07,
       "basis": "identity",
       "structural": true,
-      "note": "equal mixed partials of ln T* in ln B and ln psi (E16)"
+      "note": "equal mixed partials of ln T* in ln B and ln psi"
     },
     "r4_e16_gap": {
       "kind": "bound",
       "value": 2.4405466536592257e-09,
       "max": 1e-06,
       "basis": "identity",
-      "note": "Table 4 psi0 column = Tables 2, 3 B0 column (1), E16"
+      "note": "Table 4 psi0 column = Tables 2, 3 B0 column (1), the mixed-partial identity"
     },
     "P82_alphac_thi0": {
       "kind": "value",
@@ -403,7 +403,7 @@
       "value": 1.1324274851176597e-14,
       "max": 1e-07,
       "basis": "tolerance",
-      "note": "1982 construction against the direct criterion (plan stop rule)"
+      "note": "1982 construction against the direct criterion, agreement fixed before the run"
     },
     "v2_eq35b_gap": {
       "kind": "bound",
@@ -613,7 +613,7 @@
       "min": 0.8,
       "max": 1.2,
       "basis": "theory",
-      "note": "first-order upwind: 1 (plan stop rule)"
+      "note": "first-order upwind: 1"
     },
     "v4_order_theta_max": {
       "kind": "bound",
@@ -621,14 +621,14 @@
       "min": 0.8,
       "max": 1.2,
       "basis": "theory",
-      "note": "first-order upwind: 1 (plan stop rule)"
+      "note": "first-order upwind: 1"
     },
     "r5_theta_extrap_gap_over_err": {
       "kind": "bound",
       "value": 0.0003726837500771185,
       "max": 10.0,
       "basis": "chosen",
-      "note": "plan stop rule: within ten error estimates"
+      "note": "stop rule fixed before the run: within ten error estimates"
     },
     "r5_theta_finest": {
       "kind": "value",
@@ -646,7 +646,7 @@
       "min": 0.8,
       "max": 1.2,
       "basis": "theory",
-      "note": "first-order upwind: 1 (plan stop rule)"
+      "note": "first-order upwind: 1"
     },
     "v4_order_s_psi0_max": {
       "kind": "bound",
@@ -654,14 +654,14 @@
       "min": 0.8,
       "max": 1.2,
       "basis": "theory",
-      "note": "first-order upwind: 1 (plan stop rule)"
+      "note": "first-order upwind: 1"
     },
     "r5_s_psi0_extrap_gap_over_err": {
       "kind": "bound",
       "value": 0.5382287862011836,
       "max": 10.0,
       "basis": "chosen",
-      "note": "plan stop rule: within ten error estimates"
+      "note": "stop rule fixed before the run: within ten error estimates"
     },
     "r5_s_psi0_finest": {
       "kind": "value",
@@ -678,7 +678,7 @@
       "value": 8.155796279594277e-08,
       "max": 0.01,
       "basis": "chosen",
-      "note": "plan: 100-fold margin under the finest difference"
+      "note": "chosen before the run: 100-fold margin under the finest difference"
     },
     "v4_order_psic_min": {
       "kind": "bound",
@@ -686,7 +686,7 @@
       "min": 0.8,
       "max": 1.2,
       "basis": "theory",
-      "note": "first-order upwind: 1 (plan stop rule)"
+      "note": "first-order upwind: 1"
     },
     "v4_order_psic_max": {
       "kind": "bound",
@@ -694,7 +694,7 @@
       "min": 0.8,
       "max": 1.2,
       "basis": "theory",
-      "note": "first-order upwind: 1 (plan stop rule)"
+      "note": "first-order upwind: 1"
     },
     "r5_psic_extrap": {
       "kind": "value",
@@ -706,7 +706,7 @@
       "value": 0.01853272977988152,
       "max": 10.0,
       "basis": "chosen",
-      "note": "plan stop rule: within ten error estimates"
+      "note": "stop rule fixed before the run: within ten error estimates"
     },
     "r5_dTstar_1pct_tube": {
       "kind": "value",
@@ -783,6 +783,12 @@
       "margin": 0.5697514708777875,
       "min_margin": 0.001
     },
+    "r2_t2_n_Bge20": {
+      "kind": "exact",
+      "value": 20,
+      "structural": true,
+      "note": "count of printed numeric cells at B >= 20"
+    },
     "r2_t3_n_numeric": {
       "kind": "exact",
       "value": 67,
@@ -800,6 +806,12 @@
       "value": 39,
       "margin": 0.013613288767921006,
       "min_margin": 0.001
+    },
+    "r2_t3_n_Bge20": {
+      "kind": "exact",
+      "value": 40,
+      "structural": true,
+      "note": "count of printed numeric cells at B >= 20"
     },
     "r2_n_miss_Ble10": {
       "kind": "exact",
@@ -966,6 +978,10 @@
       "kind": "value",
       "value": 0.0010617676744206772,
       "rtol": 0.0001
+    },
+    "r2_n_miss": {
+      "kind": "exact",
+      "value": 16
     },
     "r2_miss_deficit_max": {
       "kind": "value",
@@ -1279,7 +1295,7 @@
       "h = exp(theta) at eps > 0"
     ],
     "T_S_psi0": [
-      "S* normalised by theta*, not T* (M2)",
+      "S* normalised by theta*, not T*",
       "march sensitivity sources F_B, F_psi misprinted",
       "h = exp(theta) at eps > 0"
     ],
@@ -1288,7 +1304,7 @@
       "h = exp(theta) at eps > 0"
     ],
     "T_S_B0": [
-      "S* normalised by theta*, not T* (M2)",
+      "S* normalised by theta*, not T*",
       "march sensitivity sources F_B, F_psi misprinted",
       "h = exp(theta) at eps > 0"
     ],
@@ -1296,17 +1312,17 @@
       "h = exp(theta) at eps > 0"
     ],
     "T_S_Ti": [
-      "S* normalised by theta*, not T* (M2)",
+      "S* normalised by theta*, not T*",
       "h = exp(theta) at eps > 0"
     ],
     "T_s_eps": [
-      "eps derivative at fixed B, psi (M4)",
+      "eps derivative at fixed B, psi",
       "march sensitivity sources F_B, F_psi misprinted",
       "h = exp(theta) at eps > 0"
     ],
     "T_S_eps": [
-      "S* normalised by theta*, not T* (M2)",
-      "eps derivative at fixed B, psi (M4)",
+      "S* normalised by theta*, not T*",
+      "eps derivative at fixed B, psi",
       "march sensitivity sources F_B, F_psi misprinted",
       "h = exp(theta) at eps > 0"
     ],
@@ -1314,18 +1330,18 @@
       "h = exp(theta) at eps > 0"
     ],
     "T_S_n": [
-      "S* normalised by theta*, not T* (M2)",
+      "S* normalised by theta*, not T*",
       "h = exp(theta) at eps > 0"
     ],
     "v1_forward_gap": [
-      "eq. 4 as printed, cooling (1/psi0)(T - 1) (M1)",
-      "eps derivative at fixed B, psi (M4)",
+      "eq. 4 as printed, cooling (1/psi0)(T - 1)",
+      "eps derivative at fixed B, psi",
       "march sensitivity sources F_B, F_psi misprinted",
       "h = exp(theta) at eps > 0"
     ],
     "v1_adjoint_gap": [
-      "eq. 4 as printed, cooling (1/psi0)(T - 1) (M1)",
-      "eps derivative at fixed B, psi (M4)",
+      "eq. 4 as printed, cooling (1/psi0)(T - 1)",
+      "eps derivative at fixed B, psi",
       "march sensitivity sources F_B, F_psi misprinted",
       "h = exp(theta) at eps > 0"
     ],
@@ -1370,19 +1386,19 @@
       "h = exp(theta) at eps > 0"
     ],
     "T_psic_S_eps": [
-      "signed maximum for eps and n (reading M5)",
+      "signed maximum for eps and n (reading of the maximum as signed)",
       "h = exp(theta) at eps > 0"
     ],
     "T_psic_a_eps": [
-      "signed maximum for eps and n (reading M5)",
+      "signed maximum for eps and n (reading of the maximum as signed)",
       "h = exp(theta) at eps > 0"
     ],
     "T_psic_S_n": [
-      "signed maximum for eps and n (reading M5)",
+      "signed maximum for eps and n (reading of the maximum as signed)",
       "h = exp(theta) at eps > 0"
     ],
     "T_psic_a_n": [
-      "signed maximum for eps and n (reading M5)",
+      "signed maximum for eps and n (reading of the maximum as signed)",
       "h = exp(theta) at eps > 0"
     ],
     "r5_dTstar_1pct_ode": [
@@ -1462,26 +1478,26 @@
       "Table 4 maximised over psi instead of B"
     ],
     "P82_alphac_thi0": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "P82_alphac_thip1": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "P82_alphac_thim1": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "P82_thetabar": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma"
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma"
     ],
     "P82_zbar": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "P82_thetax": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "P82_thetastar_a13_thi0": [
@@ -1503,29 +1519,29 @@
       "h = exp(theta) at eps > 0"
     ],
     "T_psic_AE": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "v2_ae_two_routes_gap": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15",
-      "inflexion in the temperature-time plane (E13)"
+      "inflexion in the temperature-time plane"
     ],
     "v2_eq35b_gap": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma"
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma"
     ],
     "AE_n2_eps0p05_B20": [
-      "inflexion in the temperature-time plane (E13)"
+      "inflexion in the temperature-time plane"
     ],
     "v2_quartic_n2_gap": [
-      "inflexion in the temperature-time plane (E13)"
+      "inflexion in the temperature-time plane"
     ],
     "AE_eps0p1_B40": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "AE_eps0p1_B50": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "AE_eps0_B20": [
@@ -1547,7 +1563,7 @@
       "e^-1 for e^-2 in eq. 15"
     ],
     "r4_aelim_res_eps0p1_B100": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r4_aelim_res_eps0p1_B1000": [
@@ -1599,27 +1615,27 @@
       "every printed number one unit up in its last digit"
     ],
     "r3_hu_alphac_thi0": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15",
       "every printed number one unit up in its last digit"
     ],
     "r3_hu_alphac_thip1": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15",
       "every printed number one unit up in its last digit"
     ],
     "r3_hu_alphac_thim1": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15",
       "every printed number one unit up in its last digit"
     ],
     "r3_hu_f1b_alphac": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15",
       "every printed number one unit up in its last digit"
     ],
     "P82_thetax_halfunits_455": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15",
       "every printed number one unit up in its last digit"
     ],
@@ -1633,7 +1649,7 @@
       "every printed number one unit up in its last digit"
     ],
     "r3_ae_n_within": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15",
       "every printed number one unit up in its last digit"
     ],
@@ -1645,12 +1661,12 @@
       "every printed number one unit up in its last digit"
     ],
     "r3_ae_hu_t3_B40": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15",
       "every printed number one unit up in its last digit"
     ],
     "r3_ae_hu_t3_B50": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15",
       "every printed number one unit up in its last digit"
     ],
@@ -1673,45 +1689,45 @@
       "e^-1 for e^-2 in eq. 15"
     ],
     "r3_gap_eps0p1_B20_min": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r3_gap_eps0p1_B20_max": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r3_gap_eps0p1_B30_min": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r3_gap_eps0p1_B30_max": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r3_gap_eps0p1_B40_min": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r3_gap_eps0p1_B40_max": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r3_gap_eps0p1_B50_min": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r3_gap_eps0p1_B50_max": [
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r3_gap_eps0p05_B20_min": [
       "h = exp(theta) at eps > 0",
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r3_gap_eps0p05_B20_max": [
       "h = exp(theta) at eps > 0",
-      "theta_bar = 2 (gamma -> inf) in E10 at finite gamma",
+      "theta_bar = 2 (gamma -> inf) in eq. 10 at finite gamma",
       "e^-1 for e^-2 in eq. 15"
     ],
     "r4_t4_B7_psi0": [
@@ -1883,6 +1899,9 @@
     "r2_miss_t3_B30_B02_deficit": [
       "every printed number one unit up in its last digit"
     ],
+    "r2_n_miss": [
+      "every printed number one unit up in its last digit"
+    ],
     "r2_miss_deficit_max": [
       "every printed number one unit up in its last digit"
     ],
@@ -1996,20 +2015,20 @@
   },
   "rows_nan": {
     "T_psic_S_eps": [
-      "signed maximum for eps and n (reading M5)"
+      "signed maximum for eps and n (reading of the maximum as signed)"
     ],
     "T_psic_a_eps": [
-      "signed maximum for eps and n (reading M5)"
+      "signed maximum for eps and n (reading of the maximum as signed)"
     ],
     "T_psic_S_n": [
-      "signed maximum for eps and n (reading M5)"
+      "signed maximum for eps and n (reading of the maximum as signed)"
     ],
     "T_psic_a_n": [
-      "signed maximum for eps and n (reading M5)"
+      "signed maximum for eps and n (reading of the maximum as signed)"
     ]
   },
   "rows_by_failure": {
-    "signed maximum for eps and n (reading M5)": [
+    "signed maximum for eps and n (reading of the maximum as signed)": [
       "T_psic_S_eps",
       "T_psic_S_n",
       "T_psic_a_eps",

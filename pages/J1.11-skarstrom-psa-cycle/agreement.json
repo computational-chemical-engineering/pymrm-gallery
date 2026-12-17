@@ -200,7 +200,7 @@
     },
     "r3_pe53_shift": {
       "kind": "value",
-      "value": -6.309687129602004e-05,
+      "value": -6.309687137973086e-05,
       "rtol": 0.01
     },
     "r3_pe53_leak": {
@@ -280,6 +280,13 @@
       "max": 1e-07,
       "basis": "chosen",
       "note": "first-order extrapolation against G9 at Pe = infinity; bound fixed before the run"
+    },
+    "v3_roundoff_companion": {
+      "kind": "bound",
+      "value": 86611.97393281334,
+      "min": 10000.0,
+      "basis": "chosen",
+      "note": "finest V3 difference over the route gap: the difference the order rests on is far above the solver gap"
     },
     "v4_gap_equilibrium": {
       "kind": "bound",
@@ -525,6 +532,9 @@
       "feed velocity error 1.0 sqrt(dx)"
     ],
     "v4_gap_equilibrium": [
+      "GMRES stopped at 1e-4"
+    ],
+    "v3_roundoff_companion": [
       "GMRES stopped at 1e-4"
     ],
     "v4_gap_finite_rate": [

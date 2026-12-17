@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `J1.11` · **Structures:** `S4` (the transient bed through a four-step cycle) and `S7` (gas and adsorbed phases coupled by a linear driving force, and two beds coupled through the purge) · **Tier:** T0
 #
-# **Skarstrom's balance is the beta' -> 0 limit of the equilibrium boundary for a trace key component with a linear isotherm (the gas holds a vanishing fraction of the key component); Ruthven's equations put the boundary at gamma_c = (P_H/P_L)^beta' feed volumes (derived by this page; Ruthven plots only curves); a pymrm solution finds this boundary again as the extrapolated root of the one-cycle drift; at cyclic steady state of the equilibrium CO2 case 10 % more purge meets the cleaning criterion and 10 % less (and Skarstrom's equality itself) meets the filling criterion; and at Ruthven's printed finite rates a 1-in-4000 product needs a purge inside his "one to two times".**
+# **Skarstrom's balance is the beta' -> 0 limit of the equilibrium boundary for a trace key component with a linear isotherm (the gas holds a vanishing fraction of the key component); Ruthven's equations put the boundary at gamma_c = (P_H/P_L)^beta' feed volumes (derived by this page; Ruthven plots only curves); a pymrm solution finds this boundary again as the extrapolated root of the one-cycle drift; at cyclic steady state of the equilibrium CO2 case 10 % more purge meets the cleaning criterion and 10 % less (and Skarstrom's equality itself) meets the filling criterion; and at Ruthven's printed finite rates a 1-in-4000 product needs a purge inside his "between one and two times".**
 #
 # The numbers behind each clause are printed below, each as computed by this page, with the check that could have contradicted it.
 
@@ -231,7 +231,7 @@ md(f"""| printed | recomputed | distance in half units |
 | partial pressure {S['fig3_partial_pressure_after_four_steps']} mm Hg after four 4:1 steps from 16 | {fig3:.4f} | {r1['fig3']:.2f} |
 | nitrogen product {S['n2_product_nitrogen_flow']} s.c.f.m. | {n2:.4f} | {r1['n2']:.2f} |
 | nitrogen recovery "approximately 45%" | {100 * n2_rec:.2f} % | {r1['n2_rec']:.2f} |""")
-md(f"""**The worked example and two comparisons.** Its worked example gives D about {S['rule_D']} and total primary effluent about {S['example_total_primary']} s.c.f.m., implying about {float(S['example_total_primary']) - float(S['example_withdrawn']):.1f} s.c.f.m. of purge by difference and an actual-volume purge to primary effluent ratio of about {purge_ratio:.2f} (inside Ruthven's one to two if the primary effluent approximates the feed throughput). Two comparisons with the patent's text are checked below. The oxygen example leaves {o2_gap:.3f} of {S['o2_feed']} s.c.f.m. unaccounted. Using the printed total primary effluent as the on-cycle feed throughput and the chosen standard-state conversion (CHOSEN, a standard temperature equal to room temperature), the drier example gives {nvol:.1f} gross adsorbent volumes per on cycle against the preferred maximum of "about {S['max_bed_volumes_per_on_cycle']}" (column 10). The patent prints no isotherm, so Figs. 2 and 4 to 8 are not rebuilt, and the rule's assumptions are not stated.""")
+md(f"""**The worked example and two comparisons.** Its worked example gives D about {S['rule_D']} and total primary effluent about {S['example_total_primary']} s.c.f.m., implying about {float(S['example_total_primary']) - float(S['example_withdrawn']):.1f} s.c.f.m. of purge by difference and an actual-volume purge to primary effluent ratio of about {purge_ratio:.2f} (inside Ruthven's "between one and two times" if the primary effluent approximates the feed throughput). Two comparisons with the patent's text are checked below. The oxygen example leaves {o2_gap:.3f} of {S['o2_feed']} s.c.f.m. unaccounted. Using the printed total primary effluent as the on-cycle feed throughput and the chosen standard-state conversion (CHOSEN, a standard temperature equal to room temperature), the drier example gives {nvol:.1f} gross adsorbent volumes per on cycle against the preferred maximum of "about {S['max_bed_volumes_per_on_cycle']}" (column 10). The patent prints no isotherm, so Figs. 2 and 4 to 8 are not rebuilt, and the rule's assumptions are not stated.""")
 
 # %% [markdown]
 # ### R2. The boundary in closed form
@@ -621,6 +621,7 @@ claims.value("r4_lmin_over_L", FR["lmin"], rtol=1e-6)
 claims.value("v3_gap_finest", V3["values"][-1] - G9_03, rtol=0.05)
 claims.bound("v3_order", float(V3["orders"][0]), min=0.95, max=1.05, basis="theory", note="first order; window fixed before the run; Pe = infinity, G9's hypothesis")
 claims.bound("v3_extrapolated_gap", abs(V3["rich1"] - G9_03), max=1e-7, basis="chosen", note="first-order extrapolation against G9 at Pe = infinity; bound fixed before the run")
+claims.bound("v3_roundoff_companion", abs(V3["values"][-1] - V3["values"][-2]) / gap_eq, min=1e4, basis="chosen", note="finest V3 difference over the route gap: the difference the order rests on is far above the solver gap")
 claims.bound("v4_gap_equilibrium", gap_eq, max=1e-8, basis="tolerance", note="GMRES 1e-12 against substitution 1e-11")
 claims.bound("v4_gap_finite_rate", gap_ldf, max=1e-8, basis="tolerance", note="GMRES 1e-12 against substitution 1e-11")
 claims.bound("v5_balance_equilibrium", bal_eq, max=1e-11, basis="identity", note="face values; inventory change zero at the cyclic steady state")
@@ -646,6 +647,7 @@ Xt, _ = Bt.css(tol_krylov=1e-4, tol_state=1e-2)
 Btl = Bed(P, 100, nt_of(100), P["alpha"])
 Xtl, _ = Btl.css(tol_krylov=1e-4, tol_state=1e-2)
 B("GMRES stopped at 1e-4", "v4_gap_equilibrium", float(np.max(np.abs(Xt - X_s))))
+B("GMRES stopped at 1e-4", "v3_roundoff_companion", abs(V3["values"][-1] - V3["values"][-2]) / float(np.max(np.abs(Xt - X_s))))
 B("GMRES stopped at 1e-4", "v4_gap_finite_rate", float(np.max(np.abs(Xtl - XL_s))))
 B("product read under a zero-gradient dictionary", "v5_balance_equilibrium",
   balance(P, 200, 1.3, equilibrium=True, outlet_read="zero_gradient"))

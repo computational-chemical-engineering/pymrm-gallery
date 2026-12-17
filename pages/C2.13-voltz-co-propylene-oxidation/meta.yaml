@@ -64,11 +64,12 @@ agreement: >
   With tau times SV = 0.0238 <!-- claim: a_fit --> s L/(min g) inferred from the
   calculated lines, the model misses the CO markers of Figure 19 by 6.3 <!-- claim: rms_fig19_pp -->
   percentage points (root mean square) and the propylene markers of Figure 20 by
-  14.7 <!-- claim: rms_fig20_pp -->. The constants were fitted to these runs, so
+  13.3 <!-- claim: rms_fig20_pp -->. The constants were fitted to these runs, so
   this is reproduction of the fit, not validation. The mean misses are
-  -0.89 <!-- claim: bias_fig19_pp --> +/- 0.85 <!-- claim: bias_se_fig19_pp --> (CO)
-  and +2.66 <!-- claim: bias_fig20_pp --> +/- 2.03 <!-- claim: bias_se_fig20_pp -->
-  (propylene) percentage points, mean +/- standard error. Curve A of Figure 20
+  -1.03 <!-- claim: bias_fig19_pp --> +/- 1.51 <!-- claim: bias_se_fig19_pp --> (CO)
+  and +1.64 <!-- claim: bias_fig20_pp --> +/- 4.23 <!-- claim: bias_se_fig20_pp -->
+  (propylene) percentage points: the mean of the seven curve means +/- the
+  standard error over curves. Curve A of Figure 20
   dominates the propylene miss (root mean square 28.4 <!-- claim: rms_20A_pp -->,
   mean +24.1 <!-- claim: bias_20A_pp -->), while the model matches the
   authors' own line for that curve to -0.028 <!-- claim: dev_20A_dex --> dex in
