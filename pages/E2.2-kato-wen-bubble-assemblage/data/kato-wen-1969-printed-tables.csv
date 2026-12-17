@@ -1,0 +1,81 @@
+table,block,row,quantity,printed,read_as,units,page
+T4,conditions,0,u_mf,5,5,cm/sec,1357
+T4,conditions,0,rho_P,1 4,1.4,g/cc,1357
+T4,conditions,0,distributor,perforated plate,perforated plate,-,1357
+T4,conditions,0,n_0,0 1,0.1,1/cm2,1357
+T4,conditions,0,D_R,30 cm x 1 2 cm,30 x 1.2,cm,1357
+T4,u36,1,u,36,36,cm/sec,1357
+T4,u36,1,u_over_umf,72,7.2,-,1357
+T4,u36,1,h,20,20,cm,1357
+T4,u36,1,DB_obs,15,15,cm,1357
+T4,u36,1,DB_cal,16 2,16.2,cm,1357
+T4,u36,2,u,36,36,cm/sec,1357
+T4,u36,2,u_over_umf,72,7.2,-,1357
+T4,u36,2,h,40,40,cm,1357
+T4,u36,2,DB_obs,24,24,cm,1357
+T4,u36,2,DB_cal,27 4,27.4,cm,1357
+T4,u24,3,u,24,24,cm/sec,1357
+T4,u24,3,u_over_umf,4 8,4.8,-,1357
+T4,u24,3,h,20,20,cm,1357
+T4,u24,3,DB_obs,12 5,12.5,cm,1357
+T4,u24,3,DB_cal,11 5,11.5,cm,1357
+T4,u24,4,u,24,24,cm/sec,1357
+T4,u24,4,u_over_umf,4 8,4.8,-,1357
+T4,u24,4,h,40,40,cm,1357
+T4,u24,4,DB_obs,21 0,21.0,cm,1357
+T4,u24,4,DB_cal,19 3,19.3,cm,1357
+T4,u18,5,u,18,18,cm/sec,1357
+T4,u18,5,u_over_umf,3 6,3.6,-,1357
+T4,u18,5,h,20,20,cm,1357
+T4,u18,5,DB_obs,9 8,9.8,cm,1357
+T4,u18,5,DB_cal,9 1,9.1,cm,1357
+T4,u18,6,u,18,18,cm/sec,1357
+T4,u18,6,u_over_umf,3 6,3.6,-,1357
+T4,u18,6,h,40,40,cm,1357
+T4,u18,6,DB_obs,16 0,16.0,cm,1357
+T4,u18,6,DB_cal,14 8,14.8,cm,1357
+T4,u18,7,u,18,18,cm/sec,1357
+T4,u18,7,u_over_umf,3 6,3.6,-,1357
+T4,u18,7,h,60,60,cm,1357
+T4,u18,7,DB_obs,22,22,cm,1357
+T4,u18,7,DB_cal,20 4,20.4,cm,1357
+T4,u18,8,u,18,18,cm/sec,1357
+T4,u18,8,u_over_umf,3 6,3.6,-,1357
+T4,u18,8,h,80,80,cm,1357
+T4,u18,8,DB_obs,27,27,cm,1357
+T4,u18,8,DB_cal,26 0,26.0,cm,1357
+FIG3,upper,0,D_R,5 2,5.2,cm,1362
+FIG3,upper,0,L_mf,24,24,cm,1362
+FIG3,upper,0,k,8 7,8.7,1/sec,1362
+FIG3,upper,0,u_mf,0 73,0.73,cm/sec,1362
+FIG3,upper,1,u_over_umf,6 15,6.15,-,1362
+FIG3,upper,2,u_over_umf,12 8,12.8,-,1362
+FIG3,upper,3,u_over_umf,19 4,19.4,-,1362
+FIG3,upper,4,u_over_umf,25 6,25.6,-,1362
+FIG3,upper,5,u_over_umf,47 0,47.0,-,1362
+FIG3,lower,0,D_R,8 3,8.3,cm,1362
+FIG3,lower,0,L_mf,34,34,cm,1362
+FIG3,lower,0,k,0 7,0.7,1/sec,1362
+FIG3,lower,0,u_mf,2 1,2.1,cm/sec,1362
+FIG3,lower,1,u_over_umf,4 4,4.4,-,1362
+FIG3,lower,2,u_over_umf,5 9,5.9,-,1362
+FIG3,lower,3,u_over_umf,7 3,7.3,-,1362
+FIG3,lower,4,u_over_umf,8 6,8.6,-,1362
+FIG3,axis,0,dh1_min,1 0,1.0,cm,1362
+FIG3,axis,0,dh1_max,3 0,3.0,cm,1362
+FIG8T,Lewis et al [26],1,d_p,0 0122,0.0122,cm,1365
+FIG8T,Lewis et al [26],1,rho_p,0 93,0.93,g/cc,1365
+FIG8T,Lewis et al [26],1,D_R,5 2,5.2,cm,1365
+FIG8T,Lewis et al [26],1,L_mf,24 ~ 46,24-46,cm,1365
+FIG8T,Lewis et al [26],1,k,1 4 ~ 8 7,1.4-8.7,1/sec,1365
+FIG8T,Kobayashi et al [20],2,d_p,0 0194,0.0194,cm,1365
+FIG8T,Kobayashi et al [20],2,rho_p,1 25,1.25,g/cc,1365
+FIG8T,Kobayashi et al [20],2,D_R,8 3,8.3,cm,1365
+FIG8T,Kobayashi et al [20],2,L_mf,19 ~ 100,19-100,cm,1365
+FIG8T,Kobayashi et al [20],2,k,0 8 ~ 0 2,0.8-0.2,1/sec,1365
+TEXT,eq 14,0,F0_coefficient,11,11,cm/sec (F0 = 11/DB),1359
+TEXT,eqs 6-7,0,DB_coefficient,1 4,1.4,cm2/g,1355
+TEXT,eqs 8-9 17,0,ub_coefficient,0·711,0.711,-,1357
+TEXT,eq 5,0,DT_coefficient,0 71,0.71,-,1355
+TEXT,results,0,dh1_used,1 0,1.0,cm,1360
+TEXT,appendix,0,max_difference_bubble_vs_cloud_height,1 5,1.5,per cent,1368

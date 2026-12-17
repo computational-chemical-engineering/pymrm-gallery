@@ -1,0 +1,66 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: E2.2
+slug: kato-wen-bubble-assemblage
+title: "Kato–Wen bubble assemblage: the interchange counts compartments, so the assumed first bubble moves the conversion"
+section: E
+status: planned
+tier: T1
+priority: P2
+structures: [S7]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Kato, K.", "Wen, C. Y."]
+  year: 1969
+  title: "Bubble assemblage model for fluidized bed catalytic reactors"
+  container: "Chemical Engineering Science 24, 1351-1369"
+  doi: "10.1016/0009-2509(69)85055-4"
+  note: >
+    Read from the page images (journal page = PDF page + 1350): eqs 3, 6-12 and 14-23 (pp. 1355-1360), Table 4
+    (p. 1357), the Fig. 3 panel labels (p. 1362), the Fig. 8 table (p. 1365) and the Appendix (p. 1368). The scan
+    drops baseline decimal points; every restored point is listed in the data file. No PDF and no page image is
+    stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Cooke et al.", "Kobayashi et al.", "Lewis et al.", "Massimilla and Johnstone", "Davidson", "Davidson and Harrison", "Kunii and Levenspiel"]
+    container: "sources Kato and Wen cite"
+    note: "Not consulted; their numbers and models enter only as Kato and Wen print or cite them."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 52
+datasets:
+  - kato-wen-1969-printed-tables.csv
+  - kato-wen-1969-fig3-levels.csv
+  - check_values.csv
+
+validation:
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "pymrm cell ladder 100 to 3200: observed orders per quantity, Richardson values against the quadrature and scipy solve_bvp, and a discrete balance on every solve"
+  - "identities of the printed equations: eq 15 against the recursion, the interchange per compartment, solids conservation and the piston-flow limit"
+  - "Table 4 LP windows against the closed-form two-row windows"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  For the paper's own model (u_e = 0) pymrm adds nothing a recursion and a quadrature do not give. pymrm solves the
+  page's extension with an emulsion gas velocity: a two-phase problem with height-dependent exchange which, for a
+  downward emulsion flow, is a countercurrent two-point problem closed by two inlet unknowns (shapes_d) and two
+  mixing rows, checked against scipy solve_bvp; checks.find_roots locates the cloud-cap height and
+  checks.observed_orders evaluates the cell ladder.
+
+agreement: >
+  No measured data are judged: every model conversion and measurement in the paper is a figure. Under the printed
+  procedure the assumed first compartment moves the conversion by several percentage points at all nine Fig. 3
+  conditions, where the text says it does not matter greatly; the continuum limit keeps the effect, and only a cap
+  of the bubbles at the column diameter (not in the procedure) shrinks it below the threshold, at two conditions.
+  Table 4 is not one powder's eq 7. Reading A lies close to eight of Fig. 3's nine drawn levels at the paper's own
+  first compartment; the Lewis 47.0 line is the exception.
+
+caveats: >
+  eps_mf, g, the last-compartment rule, where eq 12 is evaluated in a compartment and any bubble-size cap are not
+  printed: the page's reading A and these values are CHOSEN, and readings B, C, D, F and g = 981 are rerun. The
+  emulsion-velocity closure and its range are page choices. Fig. 3's levels are digitised and reported only.
