@@ -45,12 +45,13 @@ class Cfg:
     tvd: bool = False              # linear-upwind (second-order) bubble fluxes in the pymrm route
     freeze_first: bool = False     # first cell kept at its 100-cell width on every level (pymrm route)
     lp_half_scale: float = 1.0     # half unit of D_B cal in the LP route only
+    t4_u_half: float = 0.5         # uncertainty of the Table 4 velocities [cm/s] in the slope-window overlap
 
 
 C0 = Cfg()
 _MODEL = ("eps", "g", "c11_scale", "c_db_scale", "eq12_div", "exchange_on", "stage_s", "plug")
 FIELDS = {
-    "r1_table4": ("t4_cal", "t4_obs_shift", "n0", "d0_expo", "g", "lp_half_scale"),
+    "r1_table4": ("t4_cal", "t4_obs_shift", "n0", "d0_expo", "g", "lp_half_scale", "t4_u_half"),
     "r2_identities": _MODEL,
     "r3_first_compartment": _MODEL + ("cloud_exp",),
     "r4_staging": _MODEL,
@@ -117,13 +118,13 @@ def tag(name, r):
     return f"{name}_{s}0".replace(".", "p") if s.endswith(".") else f"{name}_{s}".replace(".", "p")
 
 
-def state(PR, cfg, name, r, dh1=None, cap=None, c=None, eps=None, g=None, c11=None):
+def state(PR, cfg, name, r, dh1=None, cap=None, c=None, eps=None, g=None, c11=None, first_only=False):
     """``model.bed_state`` at a Fig. 3 condition under ``cfg`` (keyword overrides for readings and limits)."""
     k = PR["const"]
     c = PR["cond"][name]["val"] if c is None else c
     return M.bed_state(c, r, dh1=k["dh1"] if dh1 is None else dh1, eps=cfg.eps if eps is None else eps,
                        g=cfg.g if g is None else g, c11=k["c11"] * cfg.c11_scale if c11 is None else c11,
-                       cap=cap, eq12_div=cfg.eq12_div, c_db=k["c_db"] * cfg.c_db_scale, c_ub=k["c_ub"])
+                       cap=cap, eq12_div=cfg.eq12_div, c_db=k["c_db"] * cfg.c_db_scale, c_ub=k["c_ub"], first_only=first_only)
 
 
 def casc(p, cfg, **kw):
@@ -142,7 +143,8 @@ def spread(PR, cfg, name, r, n=GRID_N, **kw):
     """Reading-A cascade (or another reading) over the Delta h_1 grid: spread = max - min, and the values."""
     cap = kw.pop("cap", None)
     st = {k_: kw.pop(k_) for k_ in ("eps", "g", "c") if k_ in kw}
-    xs = casc(state(PR, cfg, name, r, dh1=grid(PR, n), cap=cap, **st), cfg, **kw)["x"]
+    xs = casc(state(PR, cfg, name, r, dh1=grid(PR, n), cap=cap, first_only=kw.get("reading") == "E", **st),
+              cfg, **kw)["x"]
     return float(xs.max() - xs.min()), xs
 
 
@@ -201,6 +203,10 @@ def r1_table4(PR, cfg=C0):
         out[f"t4_S_lo_{u:g}"], out[f"t4_S_hi_{u:g}"] = S
     out["t4_gap_all_ratio_corners"] = max(w[0] for w in aw.values()) - min(w[1] for w in aw.values())
     out["t4_gap_24_18_ratio_corners"] = aw[24.0][0] - aw[18.0][1]
+    rhu = cfg.t4_u_half / c["umf"]                  # u itself uncertain by t4_u_half (0.5 cm/s)
+    awu = {u: (out[f"t4_S_lo_{u:g}"] / (by[u][0]["r"] + rhu), out[f"t4_S_hi_{u:g}"] / (by[u][0]["r"] - rhu))
+           for u in us}
+    out["t4_gap_all_u_half_cm_s"] = max(w[0] for w in awu.values()) - min(w[1] for w in awu.values())
     n0 = c["n0"] if cfg.n0 is None else cfg.n0
     I = {}
     for u in us:
@@ -298,7 +304,7 @@ def r2_identities(PR, cfg=C0):
 # --- R3 the first compartment ------------------------------------------------------------------------------------
 def r3_first_compartment(PR, cfg=C0):
     """Spreads over Delta h_1 at the nine Fig. 3 conditions, readings A-F, g = 981, the 64 corners."""
-    out, xsA, xsC = {}, {}, {}
+    out, xsA, xsC, xsE = {}, {}, {}, {}
     sA, sQ, stg, corner, mins = {}, {}, {}, {}, {}
     diffF, relF = [], []
     for name, r, rhalf in PR["fig3"]:
@@ -325,13 +331,19 @@ def r3_first_compartment(PR, cfg=C0):
             best = min(best, spread(PR, cfg, name, r + sg[5] * rhalf, n=GRID_CORNER_N, c=cc)[0])
         corner[t] = out[f"a_spread41_corner_min_{t}"] = best
         for key, kw in (("B", dict(reading="B")), ("C", dict(cap=cv["DR"])), ("D04", dict(eps=0.4)),
-                        ("D06", dict(eps=0.6)), ("F", dict(reading="F"))):
+                        ("D06", dict(eps=0.6)), ("F", dict(reading="F")), ("E", dict(reading="E"))):
             s_, xr = spread(PR, cfg, name, r, **kw)
             out[f"r{key}_spread_{t}"] = s_
             mins[key] = min(mins.get(key, math.inf), s_)
             if key == "F":
                 out[f"rF_x_dh1_{t}"] = xr[0]
                 diffF.append(abs(xr[0] - xs[0]))
+            if key == "E":
+                xsE[t] = xr
+                out[f"rE_x_dh1_{t}"], out[f"rE_x_dh3_{t}"] = xr[0], xr[-1]
+                for end, d_ in (("1", "dh1_min"), ("3", "dh1_max")):
+                    out[f"rE_n_dh{end}_{t}"] = casc(state(PR, cfg, name, r, dh1=PR["const"][d_], first_only=True),
+                                                    cfg, reading="E")["n"]
             if key == "C":
                 xsC[t] = xr
                 out[f"rC_x_dh1_{t}"] = xr[0]
@@ -357,8 +369,12 @@ def r3_first_compartment(PR, cfg=C0):
     out["a_spread_min_g981"] = min(out[f"g981_spread_{tag(n_, r_)}"] for n_, r_, _ in PR["fig3"])
     out["_rC_values"] = [out[f"rC_spread_{tag(n_, r_)}"] for n_, r_, _ in PR["fig3"]]
     out["rC_n_below"] = sum(1 for v in out["_rC_values"] if v < SPREAD_MIN)
+    out["_rE_values"] = [out[f"rE_spread_{tag(n_, r_)}"] for n_, r_, _ in PR["fig3"]]
+    out["rE_spread_max"] = max(out["_rE_values"])
+    out["rE_n_below_005"] = sum(1 for v in out["_rE_values"] if v < SPREAD_MIN)
+    out["rE_margin"] = min(abs(v - SPREAD_MIN) for v in out["_rE_values"])
     out["rC_margin"] = min(abs(v - SPREAD_MIN) for v in out["_rC_values"])
-    out["_xsA"], out["_xsC"], out["_sQ"] = xsA, xsC, sQ
+    out["_xsA"], out["_xsC"], out["_xsE"], out["_sQ"] = xsA, xsC, xsE, sQ
     return out
 
 

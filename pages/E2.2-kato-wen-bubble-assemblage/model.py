@@ -60,7 +60,8 @@ def cloud_radius_exact(u_f, u_br, nu=2):
 
 
 # codehealth: allow params -- one condition, its u/u_mf and Delta h_1, two CHOSEN values (eps_mf, g) and the printed constants each break row reaches
-def bed_state(c, r, dh1=1.0, eps=EPS_MF, g=G, c11=11.0, cap=None, eq12_div=2.0, c_db=1.4, c_ub=0.711):
+def bed_state(c, r, dh1=1.0, eps=EPS_MF, g=G, c11=11.0, cap=None, eq12_div=2.0, c_db=1.4, c_ub=0.711,
+              first_only=False):
     """Bed state per unit area for one operating condition (eqs 7-12; p. 1359 for D_0).
 
     Parameters
@@ -83,6 +84,9 @@ def bed_state(c, r, dh1=1.0, eps=EPS_MF, g=G, c11=11.0, cap=None, eq12_div=2.0, 
         The 2 in the denominator of eq 12 (defect injection).
     c_db, c_ub : float
         Printed 1.4 (eq 7) and 0.711 (eq 8).
+    first_only : bool
+        Reading E: only the first compartment has height and bubble size ``dh1``; D_0 = 0 (eq 6 above the
+        first compartment and in eq 10's mean bubble size). ``cascade(reading="E")`` reads ``p["dh1"]``.
 
     Returns
     -------
@@ -91,6 +95,8 @@ def bed_state(c, r, dh1=1.0, eps=EPS_MF, g=G, c11=11.0, cap=None, eq12_div=2.0, 
     u = r * c["umf"]
     m = c_db * c["rho"] * c["dp"] * r
     D0 = np.asarray(dh1, dtype=float) * (1.0 - m / 2.0)
+    if first_only:
+        D0 = np.zeros_like(D0)
     Dbar = m * c["Lmf"] / 2.0 + D0
     if cap is not None:
         Dbar = np.minimum(Dbar, cap)
@@ -98,6 +104,8 @@ def bed_state(c, r, dh1=1.0, eps=EPS_MF, g=G, c11=11.0, cap=None, eq12_div=2.0, 
     out = dict(u=u, umf=c["umf"], m=m, D0=D0, Dbar=Dbar, L=L, Lmf=c["Lmf"], k=c["k"], a=c["umf"] / eps,
                d0=(L - c["Lmf"]) / L, Ltop=2.0 * L - c["Lmf"], g=g, c11=c11, cap=cap, eq12_div=eq12_div,
                c_ub=c_ub, q=(2.0 + m) / (2.0 - m))
+    if first_only:
+        out["dh1"] = np.asarray(dh1, dtype=float)
     if np.ndim(D0) == 0:
         out = {k_: (float(v) if isinstance(v, np.ndarray) else v) for k_, v in out.items()}
     return out
@@ -193,8 +201,9 @@ def cascade(p, s=1, reading="A", plug=False, exchange_on="bubble", cloud_exp=1.0
     s : float
         Staging family (page construction): compartment height D_n/s with D_n the midpoint bubble size;
         s = 1 is Kato and Wen's.
-    reading : {"A", "B", "F"}
-        A: delta at the compartment midpoint, last compartment truncated at L_top (CHOSEN). B: delta_0 for
+    reading : {"A", "B", "E", "F"}
+        E: first compartment ``p["dh1"]`` high with bubble size ``p["dh1"]``, later ones D_n = m h/(1 - m/2)
+        (``bed_state(first_only=True)``). A: delta at the compartment midpoint, last compartment truncated at L_top (CHOSEN). B: delta_0 for
         every compartment starting below L_mf, the last compartment whole. F: compartment height = cloud
         diameter (Appendix).
     plug : bool
@@ -221,11 +230,14 @@ def cascade(p, s=1, reading="A", plug=False, exchange_on="bubble", cloud_exp=1.0
     active = np.ones(shape, bool)
     kmax, kmin = -np.inf, np.inf
     rows = []
+    dh1_e = np.broadcast_to(np.asarray(p["dh1"], dtype=float), shape) if reading == "E" else None
     pp = dict(p, D0=D0, d0=np.broadcast_to(p["d0"], shape), L=np.broadcast_to(p["L"], shape))
     m, k, u, a = p["m"], p["k"], p["u"], p["a"]
     err = np.seterr(divide="ignore", invalid="ignore")   # finished entries carry zeros; masked below
     while active.any():
         Dn = (m * h + D0) / (1.0 - m / (2.0 * s))
+        if reading == "E":
+            Dn = np.where(n == 0, dh1_e, Dn)
         if p["cap"] is not None:
             Dn = np.minimum(Dn, p["cap"])
         if reading == "F":

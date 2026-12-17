@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "Kato–Wen bubble assemblage: the interchange counts compartments, so the assumed first bubble moves the conversion"
-# description: "Works out what the printed equations and tables of Kato and Wen's bubble assemblage model decide: every compartment exchanges the same amount of gas, so the assumed first compartment enters the conversion logarithmically; the continuum limit keeps the effect; the emulsion velocity, solved in pymrm as a countercurrent two-phase problem, moves the conversion less; Table 4 is not one powder's correlation. No measured data are judged."
+# title: "Kato–Wen bubble assemblage: the interchange counts compartments, and whether the first compartment matters hinges on an unprinted step"
+# description: "Works out what the printed equations and tables of Kato and Wen's bubble assemblage model decide: every compartment exchanges the same amount of gas, so the interchange is the compartment count. The text says the assumed first compartment \"does not affect greatly\" the conversion; with eq 7's initial bubble tied to the first compartment (reading A) the conversion varies appreciably over Fig. 3's axis. With eq 6's porous-plate law above the first compartment (reading E) it varies little, and the paper does not print which of the two its program used. The continuum limit keeps reading A's effect, the emulsion velocity (solved in pymrm as a countercurrent two-phase problem) moves the conversion less than reading A's first-compartment effect, and Table 4 is not one powder's correlation. No measured data are judged."
 # categories: [sec:E, struct:S7, tier:T1, data:tier6]
 # date: 2026-12-17
 # ---
@@ -189,7 +189,7 @@ print(f"CHOSEN: g = {C0.g} cm/s2, eps_mf = {C0.eps}, test condition {S.TEST}")
 # %% [markdown]
 # ## The data
 #
-# Two files, each with a provenance sidecar. `kato-wen-1969-printed-tables.csv` holds Table 4 (p. 1357), the
+# Three files, each with a provenance sidecar. `kato-wen-1969-printed-tables.csv` holds Table 4 (p. 1357), the
 # Fig. 3 panel labels (p. 1362), the two Fig. 8 table rows (p. 1365) and the printed constants, as strings: the scan
 # drops baseline decimal points ("16 2"), and the column `read_as` restores each one. Table 4's $D_B$ obs are Cooke
 # et al.'s (1968) measurements as Kato and Wen print them (cited, not consulted); $D_B$ cal are Kato and Wen's eq 7
@@ -203,6 +203,7 @@ print(cite_data(load_meta("kato-wen-1969-printed-tables.csv", page=PAGE)))
 print(cite_data(load_meta("kato-wen-1969-fig3-levels.csv", page=PAGE)))
 print(WK[WK.table == "T4"][["block", "row", "quantity", "printed", "read_as"]].to_string(index=False))
 F3 = load_data("kato-wen-1969-fig3-levels.csv", page=PAGE)
+F3["tag"] = [S.tag("lewis" if p_ == "upper" else "koba", r_) for p_, r_ in zip(F3.panel, F3.u_over_umf)]
 print(F3.to_string(index=False))
 
 # %% [markdown]
@@ -264,27 +265,43 @@ print(f"pymrm ladder n = {', '.join(map(str, S.LADDER))} cells; one sparse LU so
 # ## Results
 
 # %%
-_c = [LAB[t] for _, _, t in FIG if BASE[f"rC_spread_{t}"] < S.SPREAD_MIN]
-say("**Every compartment of the bubble assemblage model exchanges the same $11\\delta$ (cm/s) whatever its height, "
-    "because $F_0 = 11/D_B$ falls exactly as the bubble volume per compartment grows; the bed's interchange is the "
-    "compartment count times $11\\delta/u$, and the count is $\\ln(D_B/D_0)/\\ln q$, so the assumed first compartment "
-    "enters the conversion logarithmically. At the paper's own Fig. 3 conditions, varying $\\Delta h_1$ over "
-    "Fig. 3's 1.0 to 3.0 cm moves $x$ by <<a0:.3f>> to <<a1:.3f>> under the printed procedure (eq 15, Table 5), "
-    "against the text's \"does not affect greatly ... even for fast reactions\" (p. 1360). The continuum limit "
-    "keeps it (<<q0:.3f>> to <<q1:.3f>>): it comes from the bubble growth law, not from the staging, which by "
-    "itself lowers $x$ by only <<s0:.3f>> to <<s1:.3f>>. Of the readings tried, a cap of the bubbles at the "
-    "column diameter (assumption 7, not in the procedure) shrinks it most, to <<c0:.3f>> and <<c1:.3f>> at "
+_c2 = sorted((BASE[f"rC_spread_{t}"], LAB[t]) for *_, t in FIG)[:2]
+_lv = dict(zip(F3.tag, F3.x_level))
+_dA = {t: BASE[f"a_x_dh1_{t}"] - _lv[t] for t in TAGS_}
+_dE = {t: BASE[f"rE_x_dh1_{t}"] - _lv[t] for t in TAGS_}
+_dC = {t: R3["_xsC"][t][0] - _lv[t] for t in TAGS_}
+_far = max(_dA, key=lambda t: abs(_dA[t]))
+_eight = [t for t in TAGS_ if t != _far]
+say("**Each compartment of the bubble assemblage model exchanges the same $11\\delta$ (cm/s) whatever its height, "
+    "because $F_0 = 11/D_B$ falls as the compartment grows, so the bed's interchange is its compartment count "
+    "(an identity of the printed equations). How much the assumed first compartment then moves the conversion "
+    "depends on a step the paper does not print. With eq 7's initial bubble tied to the first compartment "
+    "($D_0 = \\Delta h_1 (1 - m/2)$, p. 1359; reading A) the conversion varies by <<a0:.4f>> to <<a1:.4f>> "
+    "(largest minus smallest on a 201-point grid) over Fig. 3's 1.0 to 3.0 cm at all nine Fig. 3 conditions. "
+    "With eq 6's porous-plate law $D_B = m h$ above the first compartment (reading E) it varies by <<e0:.4f>> to "
+    "<<e1:.3f>>, below 0.05 at <<en:d>> of 9.** Fig. 3 draws flat lines, and the text says the first compartment "
+    "\"does not affect greatly on overall conversion even for fast reactions\" (p. 1360). At the paper's 1.0 cm, "
+    "reading A minus the drawn level is <<al:+.3f>> to <<ah:+.3f>> at eight lines and reading E minus the drawn "
+    "level <<el:+.3f>> to <<eh:+.3f>> at the same eight; at <<fl>> they are <<fa:+.3f>> and <<fe:+.3f>>, and "
+    "reading C <<fc:+.3f>> (digitised levels, reported only; no verdict rests on them). The page claims none of "
+    "the readings as Kato and Wen's computation. The continuum limit keeps reading A's effect (<<q0:.3f>> to "
+    "<<q1:.3f>>): it comes from the bubble growth law, not from the staging, which by itself lowers $x$ by only "
+    "<<s0:.3f>> to <<s1:.3f>>. Of the readings tried under the printed procedure, a cap of the bubbles at the "
+    "column diameter (assumption 7, not in the procedure) shrinks the spread most, to <<c0:.3f>> and <<c1:.3f>> at "
     "<<cn>>. The emulsion velocity the paper calls its weakness moves $x$ by at most <<ue:.3f>> over "
-    "$u_e = \\pm u_{mf}$ (CHOSEN range), less than the $\\Delta h_1$ effect at every condition (at most <<ur:.2f>> "
-    "of it; solved as a countercurrent two-phase problem in pymrm). Table 4, the one printed table of the paper's "
-    "correlation, is not one powder's eq 7: the 24 cm/s pair needs an at least <<g:.1f>> % larger "
-    "$1.4\\rho_pd_p$ than the other six rows allow, and the intercepts are <<i0:.2f>> to <<i1:.2f>> cm above eq 7's "
-    "$D_0$ at the printed $n_0$ = 0.1.** No measured point is judged.",
+    "$u_e = \\pm u_{mf}$ (CHOSEN range), less than the $\\Delta h_1$ effect of reading A at every condition (at "
+    "most <<ur:.2f>> of it; solved as a countercurrent two-phase problem in pymrm). Table 4, the one printed "
+    "table of the paper's correlation, is not one powder's eq 7: the 24 cm/s pair needs an at least <<g:.1f>> % "
+    "larger $1.4\\rho_pd_p$ than the other six rows allow, and the intercepts are <<i0:.2f>> to <<i1:.2f>> cm "
+    "above eq 7's $D_0$ at the printed $n_0$ = 0.1. No measured point is judged.",
     a0=min(BASE[f"a_spread_{t}"] for *_, t in FIG), a1=max(BASE[f"a_spread_{t}"] for *_, t in FIG),
+    e0=BASE["rE_spread_min"], e1=BASE["rE_spread_max"], en=BASE["rE_n_below_005"],
+    al=min(_dA[t] for t in _eight), ah=max(_dA[t] for t in _eight),
+    el=min(_dE[t] for t in _eight), eh=max(_dE[t] for t in _eight),
+    fl=LAB[_far], fa=_dA[_far], fe=_dE[_far], fc=_dC[_far],
     q0=min(BASE[f"q_spread21_{t}"] for *_, t in FIG), q1=max(BASE[f"q_spread21_{t}"] for *_, t in FIG),
     s0=BASE["a_staging_effect_min"], s1=BASE["a_staging_effect_max"],
-    c0=sorted(BASE[f"rC_spread_{t}"] for *_, t in FIG)[0], c1=sorted(BASE[f"rC_spread_{t}"] for *_, t in FIG)[1],
-    cn=" and ".join(_c),
+    c0=_c2[0][0], c1=_c2[1][0], cn=f"{_c2[0][1]} and {_c2[1][1]}",
     ue=max(max(abs(BASE[f"u_dx_plus_{t}"]), abs(BASE[f"u_dx_minus_{t}"])) for *_, t in FIG),
     ur=BASE["u_over_qspread_max"], g=100 * BASE["t4_gap_rel"],
     i0=min(BASE[f"t4_I_margin_{u}"] for u in (36, 24, 18)), i1=max(BASE[f"t4_I_margin_{u}"] for u in (36, 24, 18)))
@@ -292,7 +309,7 @@ say("**Every compartment of the bubble assemblage model exchanges the same $11\\
 # %% [markdown]
 # ### R1: Table 4 against eq 7
 #
-# "The validity of Eq (7) is tested using the experimental data of Cooke et al. and is shown in Table 4" (p. 1357).
+# "The validity of Eq (7) is tested using the experimental data of Cooke et al.[3] and is shown in Table 4" (p. 1357).
 # Table 4 prints, for one powder ($u_{mf}$ 5 cm/s, $\rho_p$ 1.4 g/cm$^3$, perforated plate, $n_0$ = 0.1 1/cm$^2$),
 # eq 7's $D_B$ cal at three velocities and two to four heights. Eq 7 makes each velocity group a line
 # $D_B = A\,(u/u_{mf})\,h + D_0(u)$ with one $A = 1.4\rho_pd_p$ for the powder. **Hypothesis (stated): the printed
@@ -327,7 +344,9 @@ plt.show()
 say("The 24 cm/s window lies <<gap:.6f>> (<<gr:.1f>> %) above the upper end of the 36 and 18 cm/s windows, and "
     "the LP finds all eight rows infeasible for one $A$. With $u/u_{mf}$ also at its rounding corners (half unit "
     "0.05), the 24 cm/s window still lies <<gc:.5f>> above the 36 cm/s one; it then overlaps the 18 cm/s window "
-    "(gap <<g18:.6f>>). Without the 24 cm/s pair, the six other rows allow $A$ = <<alo:.7f>> to <<ahi:.7f>>, "
+    "(gap <<g18:.6f>>); with $u$ itself uncertain by 0.5 cm/s ($u/u_{mf}$ by 0.1) the three slope windows all "
+    "overlap (largest lower end minus smallest upper end <<gu:.6f>>), while the intercept gap below does not use "
+    "the slopes. Without the 24 cm/s pair, the six other rows allow $A$ = <<alo:.7f>> to <<ahi:.7f>>, "
     "that is $d_p$ = <<dlo:.5f>> to <<dhi:.5f>> cm at $\\rho_p$ = 1.4 (a window under eq 7, not a value: Cooke et "
     "al.'s particle size is not printed). The intercepts lie <<m24:.3f>> to <<m36:.3f>> cm above eq 7's $D_0$ at "
     "$n_0$ = 0.1 1/cm$^2$; the 36 and 18 cm/s intercepts need $n_0$ = <<n0l:.4f>> to <<n0h:.4f>> 1/cm$^2$ (a "
@@ -336,7 +355,7 @@ say("The 24 cm/s window lies <<gap:.6f>> (<<gr:.1f>> %) above the upper end of t
     "$(31/19)^{0.4}$ = <<e36:.5f>>. The paper's own comparison, (cal - obs)/obs, runs from <<dv0:.1f>> to "
     "<<dv1:.1f>> % (reported, no verdict).",
     gap=R1["t4_gap_24_above_others"], gr=100 * R1["t4_gap_rel"], gc=R1["t4_gap_24_36_ratio_corners"],
-    g18=R1["t4_gap_24_18_ratio_corners"], alo=R1["t4_A_lo_drop24"], ahi=R1["t4_A_hi_drop24"],
+    g18=R1["t4_gap_24_18_ratio_corners"], gu=R1["t4_gap_all_u_half_cm_s"], alo=R1["t4_A_lo_drop24"], ahi=R1["t4_A_hi_drop24"],
     dlo=R1["t4_dp_lo_drop24_cm"], dhi=R1["t4_dp_hi_drop24_cm"], m24=R1["t4_I_margin_min"],
     m36=max(R1[f"t4_I_margin_{u}"] for u in (36, 24, 18)), n0l=R1["t4_n0_window_lo"], n0h=R1["t4_n0_window_hi"],
     r24=R1["t4_I24_over_I18_hi"], e24=R1["t4_I24_over_I18_eq7"], r36=R1["t4_I36_over_I24_lo"],
@@ -383,9 +402,13 @@ print(f"(here: eq 15 gap {R2['v_eq15_gap']:.1e}, K/(11 delta) {R2['k3_K_over_11d
 # difficult to estimate. Therefore, the height of initial compartment, $\Delta h_1$, is assumed." Of Fig. 3 they
 # write: "the initial height of the compartment, $\Delta h_1$, does not affect greatly on overall conversion even
 # for fast reactions. In actual calculation therefore, $\Delta h_1$ = 1.0 cm is used" (p. 1360). Fig. 3 (p. 1362)
-# draws nine horizontal lines over $\Delta h_1$ = 1.0 to 3.0 cm. The page runs the printed procedure (eq 15,
-# Table 5) over that axis at the nine conditions and reports what it gives beside what Fig. 3 draws. Reading A is
-# the headline; B (Table 5 literal), C (bubbles capped at $D_R$, assumption 7), D ($\varepsilon_{mf}$ 0.4, 0.6),
+# draws nine horizontal lines over $\Delta h_1$ = 1.0 to 3.0 cm. The page runs its reading A of the printed
+# procedure (eq 15, Table 5) over that axis at the nine conditions and reports what it gives beside what Fig. 3
+# draws. Eq 15 prints $\Delta h_1 = D_0/(1 - m/2)$ (p. 1359), which ties eq 7's initial bubble $D_0$ to the first
+# compartment (reading A); for porous plates eq 6 prints $D_B = mh$ with no $D_0$ (p. 1355), and the text says
+# only "Eq (15) is used". Which one Kato and Wen computed is not printed, so reading E is run beside A: the first
+# compartment has height and bubble size $\Delta h_1$, every later one $D_n = m h_{n-1}/(1 - m/2)$ (eq 15 with
+# $D_0$ = 0), and $D_0$ = 0 in eq 10's mean bubble size. Reading A is the headline; B (Table 5 literal), C (bubbles capped at $D_R$, assumption 7), D ($\varepsilon_{mf}$ 0.4, 0.6),
 # F (Appendix: compartments one cloud diameter high) and $g$ = 981 are rerun, and so are the 64 rounding corners
 # of the printed inputs ($d_p$, $\rho_p$, $u_{mf}$, $L_{mf}$, $k$, $u/u_{mf}$).
 
@@ -395,10 +418,12 @@ _t3 = pd.DataFrame([dict(condition=LAB[t], x_1=BASE[f"a_x_dh1_{t}"], x_3=BASE[f"
                          n_1=BASE[f"a_n_dh1_{t}"], cont=BASE[f"q_spread21_{t}"], B=BASE[f"rB_spread_{t}"],
                          C=BASE[f"rC_spread_{t}"], D04=BASE[f"rD04_spread_{t}"], D06=BASE[f"rD06_spread_{t}"],
                          F=BASE[f"rF_spread_{t}"], g981=BASE[f"g981_spread_{t}"],
-                         corners=BASE[f"a_spread41_corner_min_{t}"]) for *_, t in FIG])
+                         corners=BASE[f"a_spread41_corner_min_{t}"],
+                         xE_1=BASE[f"rE_x_dh1_{t}"], xE_3=BASE[f"rE_x_dh3_{t}"], spread_E=BASE[f"rE_spread_{t}"],
+                         nE_1=BASE[f"rE_n_dh1_{t}"], nE_3=BASE[f"rE_n_dh3_{t}"]) for *_, t in FIG])
 print(_t3.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
 print("minimum per column: " + ", ".join(f"{c} {_t3[c].min():.4f}" for c in
-                                       ("spread_A", "cont", "B", "C", "D04", "D06", "F", "g981", "corners")))
+                                       ("spread_A", "cont", "B", "C", "D04", "D06", "F", "g981", "corners", "spread_E")))
 
 # %%
 fig, axs = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
@@ -408,17 +433,19 @@ for nm, rr, t in FIG:
     l, = ax.plot(dgrid, R3["_xsA"][t], lw=1.5, label=LAB[t])
     qs = [M.x_continuum(S.state(PR, C0, nm, rr, dh1=d))[0] for d in S.grid(PR, S.GRID_CONT_N)]
     ax.plot(S.grid(PR, S.GRID_CONT_N), qs, "--", color=l.get_color(), lw=1)
+    ax.plot(dgrid, R3["_xsE"][t], ":", color=l.get_color(), lw=1.5)
 for ax, ttl in zip(axs, ("Lewis et al. conditions (Fig. 3 upper)", "Kobayashi et al. conditions (Fig. 3 lower)")):
     ax.set_xlabel(r"$\Delta h_1$ (cm)")
     ax.set_title(ttl, fontsize=10)
     ax.legend(fontsize=7, ncol=2)
 axs[0].set_ylabel("conversion x")
-fig.suptitle("Printed procedure, reading A (solid) and continuum limit (dashed); Fig. 3 draws these flat", fontsize=10)
+fig.suptitle("Reading A (solid), continuum limit (dashed) and reading E (dotted); Fig. 3 draws these flat", fontsize=10)
 plt.tight_layout()
 plt.show()
 
 # %%
-say("Over $\\Delta h_1$ = 1.0 to 3.0 cm the printed procedure moves $x$ by <<a0:.4f>> to <<a1:.4f>>; the "
+say("Over $\\Delta h_1$ = 1.0 to 3.0 cm the page's reading A of the printed procedure moves $x$ by <<a0:.4f>> to "
+    "<<a1:.4f>> (largest minus smallest on a 201-point grid); the "
     "smallest spread lies <<am:.4f>> above the CHOSEN 0.05 (<<amn>>). The minimum over the 64 rounding "
     "corners is <<cm:.4f>>; readings B, D (0.4, 0.6), F and $g$ = 981 give minima of <<b:.4f>>, <<d4:.4f>>, "
     "<<d6:.4f>>, <<f:.4f>> and <<g:.4f>>. Reading C, a cap at $D_R$ that the procedure does not contain, brings "
@@ -426,34 +453,34 @@ say("Over $\\Delta h_1$ = 1.0 to 3.0 cm the printed procedure moves $x$ by <<a0:
     "$h/L_{mf}$ = <<hw0:.2f>> and <<hw1:.2f>>; elsewhere it stays above 0.05 by at least <<crm:.4f>>. The interchange "
     "transfer units $NTU_{ex}$ fall from <<n1:.3f>> to <<n3:.3f>> at the test condition as $\\Delta h_1$ goes from "
     "1.0 to 3.0 cm. The model gives more than ten compartments at $\\Delta h_1$ = 1.0 cm at <<n10:d>> of 9 "
-    "conditions; the text says \"usually greater than ten\" (p. 1362).",
+    "conditions; the text says \"usually greater than ten\" (p. 1362). Reading E, with eq 6's law above the first "
+    "compartment, moves $x$ by <<e0:.4f>> to <<e1:.4f>> and stays below 0.05 at <<en:d>> of 9 conditions (the "
+    "exception, <<ef>>, gives <<ev:.4f>>); its compartment counts at 1.0 and 3.0 cm are in the table "
+    "(<<n1e>> and <<n3e>> at the test condition).",
     a0=BASE["a_spread_min"], a1=max(BASE[f"a_spread_{t}"] for *_, t in FIG), am=BASE["a_spread_min"] - 0.05,
     amn=LAB[min(TAGS_, key=lambda t: BASE[f"a_spread_{t}"])],
     cm=BASE["a_spread41_corner_min"], b=BASE["rB_spread_min"], d4=BASE["rD04_spread_min"],
     d6=BASE["rD06_spread_min"], f=BASE["rF_spread_min"], g=BASE["a_spread_min_g981"], nc=BASE["rC_n_below"],
     cl=" and ".join(f"{LAB[t]} ({BASE[f'rC_spread_{t}']:.4f})" for *_, t in FIG if BASE[f"rC_spread_{t}"] < 0.05),
-    hw0=min(BASE[f"rC_hwall_over_Lmf_{t}"] for *_, t in FIG if BASE[f"rC_spread_{t}"] < 0.05),
-    hw1=max(BASE[f"rC_hwall_over_Lmf_{t}"] for *_, t in FIG if BASE[f"rC_spread_{t}"] < 0.05),
+    hw0=[BASE[f"rC_hwall_over_Lmf_{t}"] for *_, t in FIG if BASE[f"rC_spread_{t}"] < 0.05][0],
+    hw1=[BASE[f"rC_hwall_over_Lmf_{t}"] for *_, t in FIG if BASE[f"rC_spread_{t}"] < 0.05][1],
     crm=min(BASE[f"rC_spread_{t}"] - 0.05 for *_, t in FIG if BASE[f"rC_spread_{t}"] >= 0.05),
-    n1=BASE["a_ntu_dh1_lewis_12p8"], n3=BASE["a_ntu_dh3_lewis_12p8"], n10=BASE["a_n_dh1_count_above_10"])
+    n1=BASE["a_ntu_dh1_lewis_12p8"], n3=BASE["a_ntu_dh3_lewis_12p8"], n10=BASE["a_n_dh1_count_above_10"],
+    e0=BASE["rE_spread_min"], e1=BASE["rE_spread_max"], en=BASE["rE_n_below_005"],
+    ef=LAB[max(TAGS_, key=lambda t: BASE[f"rE_spread_{t}"])], ev=BASE["rE_spread_max"],
+    n1e=BASE["rE_n_dh1_lewis_12p8"], n3e=BASE["rE_n_dh3_lewis_12p8"])
 
 # %% [markdown]
 # **Fig. 3's levels at the paper's own $\Delta h_1$, reported only.** The digitised level of each drawn line at
-# $\Delta h_1$ = 1.0 cm (about 0.003 reading error, sidecar) beside $x(1.0)$ under readings A and C. No claim,
+# $\Delta h_1$ = 1.0 cm (about 0.003 reading error, sidecar) beside $x(1.0)$ under readings A, C and E. No claim,
 # verdict or threshold rests on these levels.
 
 # %%
-F3["tag"] = [S.tag("lewis" if p_ == "upper" else "koba", r_) for p_, r_ in zip(F3.panel, F3.u_over_umf)]
 _f3 = pd.DataFrame([dict(condition=LAB[t], fig3_level=lv, x_A=BASE[f"a_x_dh1_{t}"],
                          A_minus_level=BASE[f"a_x_dh1_{t}"] - lv, x_C=BASE[f"rC_x_dh1_{t}"],
-                         C_minus_level=R3["_xsC"][t][0] - lv) for t, lv in zip(F3.tag, F3.x_level)])
+                         C_minus_level=R3["_xsC"][t][0] - lv, x_E=BASE[f"rE_x_dh1_{t}"],
+                         E_minus_level=BASE[f"rE_x_dh1_{t}"] - lv) for t, lv in zip(F3.tag, F3.x_level)])
 print(_f3.to_string(index=False, float_format=lambda v: f"{v:+.3f}"))
-_dA = {t: BASE[f"a_x_dh1_{t}"] - lv for t, lv in zip(F3.tag, F3.x_level)}
-_far = max(_dA, key=lambda t: abs(_dA[t]))
-say("Reading A lies within <<w:.3f>> of eight of the nine levels at $\\Delta h_1$ = 1.0 cm; <<fl>> is the "
-    "exception (A <<xa:.3f>>, C <<xc:.3f>>, drawn <<lv:.3f>>): neither reading reproduces that line.",
-    w=max(abs(v) for t, v in _dA.items() if t != _far), fl=LAB[_far], xa=BASE[f"a_x_dh1_{_far}"],
-    xc=R3["_xsC"][_far][0], lv=float(F3.x_level[F3.tag == _far].iloc[0]))
 
 # %% [markdown]
 # ### R4: the staging against its continuum limit
@@ -508,7 +535,7 @@ say("At $\\Delta h_1$ = 1.0 cm the staging lowers $x$ below its continuum limit 
 # prints no calculation behind that. The page's closure (CHOSEN, stated): a constant superficial $u_e$ in
 # $\pm u_{mf}$, the bubble phase carrying $u - u_e$, the same fractions and $K'$. For $u_e < 0$ the emulsion gas
 # flows down and recirculates into the bubble inlet (E2.1's loop). Every pymrm number is the Richardson value of the
-# 1600- and 3200-cell solves.
+# 1600- and 3200-cell solves; the figure uses 800 and 1600 cells.
 
 # %%
 fig, axs = plt.subplots(1, 2, figsize=(10, 3.8))
@@ -556,8 +583,8 @@ say("At the nine Fig. 3 conditions (reading F against A, $\\Delta h_1$ = 1.0 cm,
 # **Misprints and ambiguities recorded from the page images** (none changes an input): eq 24's weights
 # $(L - L_{mf})/L_{mf} + L_{mf}/L$ do not sum to one (Fig. 9 only, not used); the Notation says $\bar C$ is
 # "defined in Eq (23)", gives $\rho_p$ in "cm$^2$/sec" and the phase fractions in "1/sec"; Table 4 prints the
-# 36 cm/s $u/u_{mf}$ as "72" (read 7.2 = 36/5); eq 5 prints 0.71 where eqs 8 and 17 print 0.711; Fig. 3 labels
-# the Lewis et al. bed $L_{mf}$ 24 cm where Figs 4 and 7 print 24.2 cm (the page uses Fig. 3's own labels).
+# 36 cm/s $u/u_{mf}$ as "72" (read 7.2 = 36/5); Fig. 3 labels
+# the Lewis et al. bed $L_{mf}$ 24 cm where Figs 4 and 7 print 24.2 cm (possibly rounding; the page uses Fig. 3's own labels).
 
 # %% [markdown]
 # ## Validation
@@ -566,7 +593,8 @@ say("At the nine Fig. 3 conditions (reading F against A, $\\Delta h_1$ = 1.0 cm,
 # the last three observed orders of $x$ (`pymrm.checks.observed_orders`) per quantity, window [0.9, 1.1] fixed
 # before the run (first-order upwind). V2: the Richardson values (last pair) against the quadrature at $u_e = 0$
 # within max(3 x the change of the extrapolant between the last two pairs, 1e-9), and against `solve_bvp` at
-# $u_e = \pm u_{mf}$ within 1e-6. V3: the balance $|u(1 - C_{out}) - k\sum(\phi_cC_b + \phi_eC_e)\Delta h|$ over
+# $u_e = \pm u_{mf}$ within 1e-6; `solve_bvp` shares the coefficient function `coefficients()` with the pymrm route,
+# so that gap tests the discretisation and the loop closure, not the coefficients. V3: the balance $|u(1 - C_{out}) - k\sum(\phi_cC_b + \phi_eC_e)\Delta h|$ over
 # $u(1 - C_{out})$ from the same cell values, at most 1e-12 on every solve. V4: the check table above. V5: the
 # Table 4 LP windows against the closed-form two-row windows.
 
@@ -601,8 +629,8 @@ VAL = (["t4_A_lo_36", "t4_A_hi_36", "t4_A_lo_24", "t4_A_hi_24", "t4_A_lo_18_lp",
        + [f"{q}_{t}" for t in TAGS for q in ("a_x_dh1", "a_x_dh3", "a_spread", "a_ntu_dh1", "a_ntu_dh3",
                                             "q_spread21", "a_staging_effect", "a_spread41_corner_min", "rB_spread",
                                             "rC_spread", "rD04_spread", "rD06_spread", "rF_spread", "g981_spread",
-                                            "rC_hwall_over_Lmf", "rC_x_dh1")]
-       + ["a_staging_effect_min", "a_staging_effect_max", "rF_abs_diff_max", "rF_rel_diff_max", "s_J_leading",
+                                            "rC_hwall_over_Lmf", "rC_x_dh1", "rE_spread", "rE_x_dh1")]
+       + ["a_staging_effect_min", "a_staging_effect_max", "rE_spread_min", "rE_spread_max", "rF_abs_diff_max", "rF_rel_diff_max", "s_J_leading",
           "s_J_richardson", "s_J_rel_gap", "s_order_s32", "s_order_s64", "s_order_s128"])
 for n_ in VAL:
     claims.value(n_, BASE[n_], rtol=1e-9)
@@ -614,6 +642,9 @@ for n_ in VAL5:
 for t, lv in zip(F3.tag, F3.x_level):
     BASE[f"fig3_A_minus_level_{t}"] = BASE[f"a_x_dh1_{t}"] - lv
     BASE[f"fig3_C_minus_level_{t}"] = R3["_xsC"][t][0] - lv
+    BASE[f"fig3_E_minus_level_{t}"] = BASE[f"rE_x_dh1_{t}"] - lv
+    claims.value(f"fig3_E_minus_level_{t}", BASE[f"fig3_E_minus_level_{t}"], rtol=1e-6,
+                 note="reported only: reading E at 1.0 cm minus Fig. 3's digitised level")
     claims.value(f"fig3_A_minus_level_{t}", BASE[f"fig3_A_minus_level_{t}"], rtol=1e-6,
                  note="reported only: reading A at 1.0 cm minus Fig. 3's digitised level")
     claims.value(f"fig3_C_minus_level_{t}", BASE[f"fig3_C_minus_level_{t}"], rtol=1e-6,
@@ -622,6 +653,7 @@ CH = "threshold fixed before the run (CHOSEN)"
 BOUNDS = [  # name, min, max, basis, note, structural
     ("t4_gap_24_above_others", 0.0, None, "chosen", "24 cm/s A-window above the 36 and 18 windows; hypothesis: the printed u/u_mf entered eq 7; " + CH, False),
     ("t4_gap_all_ratio_corners", 0.0, None, "chosen", "same, u/u_mf also at its rounding corners; " + CH, False),
+    ("t4_gap_all_u_half_cm_s", None, 0.0, "chosen", "slope windows with u uncertain by 0.5 cm/s overlap (largest lower end minus smallest upper end below zero); " + CH, False),
     ("t4_I_margin_min", 0.0, None, "chosen", "smallest intercept lower corner minus eq 7's D_0 at n_0 = 0.1; " + CH, False),
     ("t4_ratio_margin_24_18", 0.0, None, "chosen", "(19/13)^0.4 minus the largest I24/I18 (n_0- and g-free); " + CH, False),
     ("t4_ratio_margin_36_24", 0.0, None, "chosen", "smallest I36/I24 minus (31/19)^0.4 (n_0- and g-free); " + CH, False),
@@ -661,6 +693,8 @@ claims.count("a_n_dh1_count_above_10", [BASE[f"a_n_dh1_{t}"] for t in TAGS], 10.
              note="conditions with more than ten compartments at Delta h_1 = 1.0 cm, of 9")
 claims.exact("rC_n_below", BASE["rC_n_below"], margin=BASE["rC_margin"], min_margin=0.005,
              note="reading C conditions with a spread below 0.05, of 9; margin = smallest |spread - 0.05|")
+claims.exact("rE_n_below_005", BASE["rE_n_below_005"], margin=BASE["rE_margin"], min_margin=0.005,
+             note="reading E conditions with a spread below 0.05, of 9; margin = smallest |spread - 0.05|")
 print(f"{len(claims.metrics)} claims registered")
 
 # %% [markdown]
@@ -680,6 +714,7 @@ ROWS = [  # (label, configuration)
     ("eq 7: exponent 0.25 in place of 0.4", replace(C0, d0_expo=0.25)),
     ("eq 7: exponent 0.6 in place of 0.4", replace(C0, d0_expo=0.6)),
     ("Table 4 LP: half unit x 1.02 in the LP route only", replace(C0, lp_half_scale=1.02)),
+    ("Table 4: u uncertain by 0.25 cm/s in place of 0.5", replace(C0, t4_u_half=0.25)),
     ("eq 14: F_0 = 110/D_B (interchange x 10)", replace(C0, c11_scale=10.0)),
     ("eq 7: coefficient 1.4 read 2.8", replace(C0, c_db_scale=2.0)),
     ("eq 12 without the 2", replace(C0, eq12_div=1.0)),
@@ -713,6 +748,7 @@ for row, cfg in ROWS:
         if f"a_x_dh1_{t}" in Mb:
             Mb[f"fig3_A_minus_level_{t}"] = Mb[f"a_x_dh1_{t}"] - lv
             Mb[f"fig3_C_minus_level_{t}"] = Mb["_xsC"][t][0] - lv
+            Mb[f"fig3_E_minus_level_{t}"] = Mb[f"rE_x_dh1_{t}"] - lv
     for name in claims.metrics:
         if name == "a_n_dh1_count_above_10" and "_n_margins" in Mb:
             x_ = Mb["a_n_dh1_count_above_10"]
@@ -739,11 +775,12 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That Fig. 3 or Table 4 contain misprints, or what Kato and Wen's program did:
-# the printed procedure is tested, their program is not printed. That the model is wrong about real beds, or that
+# **What the page does not claim.** That Fig. 3's drawn lines or Table 4's calculated diameters are misprints, or
+# what Kato and Wen's program did: reading A and reading E are two ways to run the printed procedure, and their
+# program is not printed. That any reading reproduces both the flat lines of Fig. 3 and their levels (none does). That the model is wrong about real beds, or that
 # any measured conversion was consulted: Figs 4-9 are figures, and the cited data sets were not consulted. That
 # $\Delta h_1$ is the true distributor bubble size of any bed. That the CHOSEN $\varepsilon_{mf}$, $g$, cloud cap or
-# $u_e$ closure are Kato and Wen's, or that reading C is what they computed. That Cooke et al.'s particles had any
+# $u_e$ closure are Kato and Wen's, or that reading C or E is what they computed. That Cooke et al.'s particles had any
 # particular size, or that $n_0$ had any value other than the printed one (the windows above are windows). That
 # $u_e$ is small in real beds: only that $\pm u_{mf}$ moves $x$ less than $\Delta h_1$ does. Anything about Figs 7
 # and 8 beyond their captions.
