@@ -14,9 +14,10 @@ experimental data or physical reactor parameters; the page works in the papers' 
 - Tables 2 and 3: 63 <!-- claim: r2_t2_n_within --> of 69 <!-- claim: r2_t2_n_numeric --> and
   57 <!-- claim: r2_t3_n_within --> of 67 <!-- claim: r2_t3_n_numeric --> numeric sensitivity cells
   lie within one half-unit of the printed digit; at B of 20 and above, 20 <!-- claim: r2_t2_n_within_Bge20 -->
-  of 20 and 39 <!-- claim: r2_t3_n_within_Bge20 --> of 40. Of the misses,
-  15 <!-- claim: r2_n_miss_Ble10 --> are at B of 10 or less. In 15 of 16 misses the objective at the
-  printed psi_c is within 3.9e-4 <!-- claim: r2_miss_deficit_max15 --> of its maximum. The 16th
+  of 20 <!-- claim: r2_t2_n_Bge20 --> and 39 <!-- claim: r2_t3_n_within_Bge20 --> of
+  40 <!-- claim: r2_t3_n_Bge20 -->. Of the 16 <!-- claim: r2_n_miss --> misses,
+  15 <!-- claim: r2_n_miss_Ble10 --> are at B of 10 or less; at these the objective at the
+  printed psi_c is within 3.9e-4 <!-- claim: r2_miss_deficit_max15 --> of its maximum. The remaining miss
   (Table 3, B = 30, B0(2)) is within 1.1e-3 <!-- claim: r2_miss_deficit_max --> and is the only
   miss at B of 20 or more, 1.022 <!-- claim: r2_miss_Bge20_hu --> half-units from the printed digit.
 - For criterion (1) at n = 1 and inlet temperature T^i = 1, the spread over the five inputs crosses
@@ -24,7 +25,7 @@ experimental data or physical reactor parameters; the page works in the papers' 
   15.202 <!-- claim: r4_B_spread_1pct_eps0p05 --> (`eps = 0.05`) and
   24.158 <!-- claim: r4_B_spread_1pct_eps0p1 --> (`eps = 0.1`), and crosses `0.1 %` at
   13.592 <!-- claim: r4_B_spread_01pct_eps0 -->, 19.962 <!-- claim: r4_B_spread_01pct_eps0p05 --> and
-  33.350 <!-- claim: r4_B_spread_01pct_eps0p1 --> in the respective search brackets. The paper names no tolerance: it calls the choices "virtually indistinguishable" for "even moderate
+  33.350 <!-- claim: r4_B_spread_01pct_eps0p1 --> in the respective search brackets. For this general statement the paper names no tolerance: it calls the choices "virtually indistinguishable" for "even moderate
   values of B and ε^-1" (p. 99), and its "B > 7 and ε < 0.1" (p. 98) marks very sharp maxima, not
   agreement. The printed criterion (1) values in Table 3 show a spread at the test condition (B = 20,
   `eps = 0.1`). The computed spread is 2.7555 % <!-- claim: r4_spread_T -->.
@@ -38,13 +39,13 @@ experimental data or physical reactor parameters; the page works in the papers' 
   to 6.9788 % <!-- claim: r3_gap_eps0p1_B20_max --> at `eps = 0.1`, B = 20, and by
   0.47979 % <!-- claim: r3_gap_eps0p1_B40_min --> to 0.54688 % <!-- claim: r3_gap_eps0p1_B40_max -->
   at B = 40. Adler-Enig column: 8 <!-- claim: r3_ae_n_within --> of 11 <!-- claim: r3_ae_n_numeric -->
-  cells within one half-unit. The printed slope `4.55` of the 1982 tangent isocline is
+  cells within one half-unit; the misses lie at -2.2607 <!-- claim: r3_ae_hu_t2_B20 -->, -1.6925 <!-- claim: r3_ae_hu_t3_B40 --> and -1.0055 <!-- claim: r3_ae_hu_t3_B50 --> half-units. The printed slope `4.55` of the 1982 tangent isocline is
   5.9204 <!-- claim: P82_thetax_halfunits_455 --> half-units from the slope at the recomputed alpha_c,
   which rounds to the printed alpha_c.
 - Table 4, read at T^i = 1 (the caption prints 0), has 28 <!-- claim: r4_t4_n_within --> of
   36 <!-- claim: r4_t4_n_numeric --> numeric cells within one half-unit. The search finds a local
   maximum over B at a psi in the search window for each of the 4 <!-- claim: r4_t4_n_dagger --> cells
-  printed "No solution" (0 <!-- claim: r4_t4_n_dagger_match --> of 4 match).
+  printed "No solution" (0 <!-- claim: r4_t4_n_dagger_match --> of the 4 <!-- claim: r4_t4_n_dagger --> match).
 - At the test condition, criterion (1) psi_c for psi^o moves by 1.6e-10 <!-- claim: r5_psic_budget -->
   relative when the ODE tolerance, the difference step and the root tolerance change together, and
   the extrapolated pymrm tube result agrees within 0.019 <!-- claim: r5_psic_extrap_gap_over_err -->
