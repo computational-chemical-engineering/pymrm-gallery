@@ -35,7 +35,7 @@ datasets:
   - check_values.csv
 
 validation:
-  - the printed tables recomputed from one another, cell by cell in half units
+  - rounding checks on selected printed entries, including carbon balances, CO conversions, H2/CO ratios and the Table 2 model mole fractions
   - the adiabatic equilibrium by pymrm newton against a nested bracketed route
   - the finite-volume ladder N = 1600 to 12800 with observed orders per quantity and Richardson peaks against the Radau route
   - the algebraic enthalpy row in every cell and the marched state in the assembled operator form
@@ -46,17 +46,18 @@ adds: >
   pymrm solves the adiabatic equilibrium as one monolithic newton (NumJac) and the plug flow as first-order
   upwind finite volumes with an algebraic enthalpy row per cell, marched with newton and checked in the
   assembled construct_convflux_upwind and construct_div form; find_roots and observed_orders do the roots and
-  the ladder. Nothing goes beyond scipy: R1-R3 are closed forms, and the combustion-rate sweep runs on scipy's
-  Radau.
+  the ladder. Nothing goes beyond scipy: R1-R3 use printed inputs, with bracketed roots for R3's temperature
+  repairs, and the combustion-rate sweep runs on scipy's Radau.
 
 agreement: >
-  The printed outlets are SMR and WGS equilibria of one set of constants (the correlation quoted with the
-  Xu-Froment kinetics, with a WGS intercept that differs from it) and carry less enthalpy than the stated
-  808 K feed; the adiabatic equilibrium of feed 1 lies above both printed outlet temperatures. Numbers are in
-  the README with claim markers.
+  The consistent printed outlets are close to steam-reforming equilibrium with the correlation quoted with the
+  Xu-Froment kinetics (7 of 8 within rounding), fit one common shift intercept different from that
+  correlation's, and carry less enthalpy than the stated 808 K feed. The calculated adiabatic equilibrium of
+  feed 1 lies above both printed outlet temperatures. Numbers are in the README with claim markers.
 
 caveats: >
-  The paper prints no constants, so its profiles are not rebuilt or tested. The combustion rate of the
-  plug-flow model is chosen by the page (Table 1's first term, A1 and E1 chosen), the Xu-Froment kinetics are
-  applied far above their fitted range, and coking is left out. The page names no cause of the energy deficit.
+  The paper omits numerical rate and equilibrium constants and thermophysical inputs needed to reproduce its
+  profiles from the paper alone, so the plots compare the page's chosen model runs. The plug-flow model uses
+  the numerator of Table 1's first combustion term with chosen A1 and E1, applies the Xu-Froment kinetics far
+  above their fitted range, and omits coking. The page names no cause of the energy deficit.
   The industrial column gets no verdict.

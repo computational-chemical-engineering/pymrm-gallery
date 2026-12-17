@@ -4962,14 +4962,15 @@ models:
     slug: degroote-froment-cpox-adiabatic-reformer
     title: "Autothermal reformer / catalytic partial oxidation"
     description: >
-      De Groote and Froment simulate an adiabatic fixed bed for the catalytic partial oxidation of methane on nickel,
-      with reforming throttled until the oxygen is used or running in parallel, and print feeds and outlets but no
-      constants. The page tests the printed outlets: each is a reforming and shift equilibrium of one set of constants
-      that differs from NIST-JANAF thermochemistry, and none carries the enthalpy of the stated 808 K feed, so the
-      adiabatic equilibrium of feed 1 lies 84.4 <!-- claim: r4_gap_VDR1 --> to 121.4 <!-- claim: r4_gap_BV1 --> K above feed 1's printed outlets. The paper's model structure,
-      solved in pymrm with the Xu-Froment kinetics and a chosen combustion rate, shows that the temperature peak and
-      the oxygen left depend on the unprinted combustion constants while every run that burns its oxygen ends at the
-      adiabatic equilibrium.
+      De Groote and Froment simulate an adiabatic fixed bed for catalytic partial oxidation of methane on nickel,
+      with reforming progressively less throttled as oxygen is consumed or running in parallel. They print feed and
+      outlet results and omit numerical kinetic and equilibrium constants. The page tests the consistent printed
+      outlets: they are close to reforming equilibrium with C2.1's correlation (7 <!-- claim: r2_n_smr_corner_has_1 --> of 8 within rounding), fit a common shift
+      intercept, and carry less enthalpy than the stated 808 K feed. The calculated adiabatic equilibrium of feed 1
+      lies 84.4 <!-- claim: r4_gap_VDR1 --> to 121.4 <!-- claim: r4_gap_BV1 --> K above its printed outlets. In the page's model with Xu-Froment kinetics and a
+      chosen combustion rate, the peak and residual oxygen vary with the combustion rate, and the Radau runs that
+      nearly exhaust oxygen end within the stated tolerance of the adiabatic equilibrium temperature at the model
+      pressure.
     section: D
     status: planned
     tier: T1
@@ -4986,8 +4987,8 @@ models:
     data: {tier: 2, method: table, status: complete}
     note: >
       Second sources: Xu and Froment, AIChE J. 35(1) 88-96 (1989), doi 10.1002/aic.690350109, Tables 5-6 through page
-      C2.1 (kinetics of the model only); NIST-JANAF Thermochemical Tables (Chase 1998), doi 10.18434/T4D303, for every
-      enthalpy and equilibrium constant. The comparison is with the authors' simulated outlets; no measured data are
+      C2.1 (kinetics of the model only); NIST-JANAF Thermochemical Tables (Chase 1998), doi 10.18434/T4D303, for baseline enthalpies
+      and equilibrium constants. The comparisons also use C2.1's equilibrium correlation and an SVNA enthalpy band. The comparison is with the authors' simulated outlets; no measured data are
       judged.
     page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
     related: [D3.1, C2.1, I1.9, D3.7, D3.5]
