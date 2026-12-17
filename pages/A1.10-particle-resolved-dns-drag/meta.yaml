@@ -47,13 +47,21 @@ reference_also:
     doi: null
     note: "Eqs. 33 to 36 at d/D = 0, read from the verbatim 1997 reprint (Trans IChemE 75, S82-S100, page S94), as A1.5."
 
+  - authors: ["Hill, R. J.", "Koch, D. L.", "Ladd, A. J. C."]
+    year: 2001
+    container: "Journal of Fluid Mechanics 448, 213-241"
+    doi: "10.1017/S0022112001005948"
+    note: "Eqs. 10 (Kim and Russel) and 11 (Carman) of p. 222, the Stokes-flow drag of random arrays (Beetstra ref. 9), read from a page render; Table 2's middle row is not eq. 7 on eq. 6 nor on these (Stokes term as (1 - phi) times each)."
+  - authors: ["Beetstra, R.", "van der Hoef, M. A.", "Kuipers, J. A. M."]
+    year: 2007
+    container: "AIChE Journal 53(11) 3020 (erratum)"
+    doi: "10.1002/aic.11300"
+    note: "Read from a render: eqs. (1) to (4) correct the polydisperse force partition only; the page uses the monodisperse results."
+
 origin_not_consulted:
   - authors: ["van der Hoef, M. A.", "Beetstra, R.", "Kuipers, J. A. M."]
     container: "Journal of Fluid Mechanics 528, 233 (2005) (Beetstra ref. 12, 'reference I')"
     note: "Origin of the Stokes law eq. 6. Not on disk; eq. 6 is used as the 2007 paper prints it."
-  - authors: ["Hill, R. J.", "Koch, D. L.", "Ladd, A. J. C."]
-    container: "Journal of Fluid Mechanics 448, 213 (Beetstra ref. 9)"
-    note: "Holds the Stokes fit Table 2's middle row appears to use. Not on disk; the page says only that the row is not eq. 7 on eq. 6."
   - authors: ["Wen, C. Y.", "Yu, Y. H."]
     container: "Chem. Eng. Progr. Symposium Series 62, 100 (1966) (Beetstra ref. 11)"
     note: "Not on disk. Used only as Beetstra describes it on p. 492 (eq. 4, beta = 3.7, Schiller and Naumann)."

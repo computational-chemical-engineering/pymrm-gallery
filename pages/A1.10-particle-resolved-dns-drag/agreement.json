@@ -109,6 +109,26 @@
       "value": 0.04352238407113673,
       "rtol": 0.01
     },
+    "r2_middle_hill_half_phi01": {
+      "kind": "value",
+      "value": 2.56066259680085,
+      "rtol": 0.01
+    },
+    "r2_middle_hill_half_phi03": {
+      "kind": "value",
+      "value": 98.1801957583314,
+      "rtol": 0.01
+    },
+    "r2_middle_hill_half_phi05": {
+      "kind": "value",
+      "value": 1.1642203082374847,
+      "rtol": 0.01
+    },
+    "r2_middle_hill_half_max": {
+      "kind": "value",
+      "value": 98.1801957583314,
+      "rtol": 0.01
+    },
     "r2_bottom_re21_within": {
       "kind": "exact",
       "value": 4
@@ -283,6 +303,28 @@
     "r3_sd_at_z3": {
       "kind": "value",
       "value": 0.02494417403210493,
+      "rtol": 0.01
+    },
+    "r3_z_min_pairs200": {
+      "kind": "value",
+      "value": 3.1569677206292983,
+      "rtol": 0.01
+    },
+    "r3_pairs_all_undecided": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.004500016919878558,
+      "min_margin": 0.001
+    },
+    "r3_pairs_all_total": {
+      "kind": "exact",
+      "value": 20,
+      "structural": true,
+      "note": "matched pairs over the three Reynolds numbers"
+    },
+    "r3_sd_spread_flip": {
+      "kind": "value",
+      "value": 0.026860184979274712,
       "rtol": 0.01
     },
     "r3_z_agree_max": {
@@ -667,6 +709,18 @@
     "r2_middle_outside": [
       "middle row compared with the top row"
     ],
+    "r2_middle_hill_half_phi03": [
+      "Carman coefficient 12 instead of 10 in the Stokes term of Hill et al."
+    ],
+    "r2_middle_hill_half_phi05": [
+      "Carman coefficient 12 instead of 10 in the Stokes term of Hill et al."
+    ],
+    "r2_middle_hill_half_max": [
+      "Carman coefficient 12 instead of 10 in the Stokes term of Hill et al."
+    ],
+    "r2_middle_hill_half_phi01": [
+      "Kim-Russel c ln c coefficient 2.5 instead of 135/64"
+    ],
     "r2_phi02_Re21_beta_minus_assumed": [
       "Wen-Yu beta = 2.7"
     ],
@@ -735,6 +789,12 @@
     "r3_ten_below_holds": [
       "Beetstra's SD read as 25 %",
       "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_z_min_pairs200": [
+      "Beetstra's SD read as 25 %"
+    ],
+    "r3_pairs_all_undecided": [
+      "no rescaling of Tang's value to Beetstra's Re"
     ],
     "r3_eq21_mean_dev": [
       "Tang's F read as the total force (times 1 - phi)"
@@ -819,6 +879,9 @@
     ],
     "r4_apart_holds": [
       "Tang's F divided by (1 - phi)"
+    ],
+    "r3_sd_spread_flip": [
+      "no rescaling of Tang's value to Beetstra's Re"
     ],
     "r3_ten_over_tang_min": [
       "Tenneti's F not converted by 1 - phi"
@@ -915,7 +978,7 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 24,
+    "recorded": 24
   }
 }

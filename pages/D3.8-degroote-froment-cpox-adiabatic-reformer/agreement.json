@@ -1,0 +1,1133 @@
+{
+  "page": "D3.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "r1_VDR_f3_cbal_halfunits": {
+      "kind": "value",
+      "value": 55.56988279980999,
+      "rtol": 1e-07
+    },
+    "r1_VDR_f3_xco_allowances": {
+      "kind": "value",
+      "value": 16.16826131400977,
+      "rtol": 1e-07
+    },
+    "r1_n_cbal": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.009999999999980674,
+      "min_margin": 1e-06
+    },
+    "r1_n_xco": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.003826803455012226,
+      "min_margin": 1e-06
+    },
+    "r1_n_h2co": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.00025898773453110995,
+      "min_margin": 1e-06
+    },
+    "r1_n_T2_cells": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 2.327546941276993e-05,
+      "min_margin": 1e-06
+    },
+    "r1_F_CH4_over_3483": {
+      "kind": "value",
+      "value": 1.0045243204134366,
+      "rtol": 1e-07
+    },
+    "r1_air_O2_pct": {
+      "kind": "value",
+      "value": 20.800102580728417,
+      "rtol": 1e-07
+    },
+    "r1_industrial_HC_corner_hi": {
+      "kind": "value",
+      "value": 6.706896551724138,
+      "rtol": 1e-07
+    },
+    "r2_smr_xf_dist_max": {
+      "kind": "bound",
+      "value": 0.0003503894702883148,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "K2: each SMR corner interval within 0.005 of 1 (C2.1's K1)"
+    },
+    "r2_n_smr_corner_has_1": {
+      "kind": "exact",
+      "value": 7
+    },
+    "r2_smr_janaf_hi_max": {
+      "kind": "bound",
+      "value": 0.9739195907211783,
+      "max": 0.985,
+      "basis": "chosen",
+      "note": "K2: no SMR corner reaches 0.985 of the JANAF constant"
+    },
+    "r2_smr_janaf_min": {
+      "kind": "value",
+      "value": 0.8793186020268792,
+      "rtol": 1e-07
+    },
+    "r2_smr_janaf_max": {
+      "kind": "value",
+      "value": 0.9629914837625589,
+      "rtol": 1e-07
+    },
+    "r2_wgs_xf_lo_min": {
+      "kind": "bound",
+      "value": 0.9684650820734536,
+      "min": 0.96,
+      "basis": "chosen",
+      "note": "K3: WGS corner intervals inside [0.960, 0.985] of C2.1's K2"
+    },
+    "r2_wgs_xf_hi_max": {
+      "kind": "bound",
+      "value": 0.9778003922704313,
+      "max": 0.985,
+      "basis": "chosen",
+      "note": "K3: WGS corner intervals inside [0.960, 0.985] of C2.1's K2"
+    },
+    "r2_wgs_xf_min": {
+      "kind": "value",
+      "value": 0.9715714333516613,
+      "rtol": 1e-07
+    },
+    "r2_wgs_xf_max": {
+      "kind": "value",
+      "value": 0.9749213299440788,
+      "rtol": 1e-07
+    },
+    "r2_b2_interval_width": {
+      "kind": "bound",
+      "value": 0.0017969649612012972,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "K3: one b2 fits all 8 columns jointly (interval not empty)"
+    },
+    "r2_b2_interval_lo": {
+      "kind": "value",
+      "value": -4.064083424215155,
+      "rtol": 1e-07
+    },
+    "r2_b2_interval_hi": {
+      "kind": "value",
+      "value": -4.062286459253953,
+      "rtol": 1e-07
+    },
+    "r2_b2_gap_to_c21": {
+      "kind": "bound",
+      "value": 0.026286459253953787,
+      "min": 0.02,
+      "basis": "chosen",
+      "note": "K3: the common interval 0.02 or more from C2.1's -4.036"
+    },
+    "r2_b2_mean": {
+      "kind": "value",
+      "value": -4.0630569091964865,
+      "rtol": 1e-07
+    },
+    "r2_K1_ratio_Tlo": {
+      "kind": "value",
+      "value": 0.9635400237958078,
+      "rtol": 1e-07
+    },
+    "r2_K2_ratio_Tlo": {
+      "kind": "value",
+      "value": 0.9609036957941888,
+      "rtol": 1e-07
+    },
+    "r2_K1_ratio_Thi": {
+      "kind": "value",
+      "value": 0.8864232411442822,
+      "rtol": 1e-07
+    },
+    "r2_K2_ratio_Thi": {
+      "kind": "value",
+      "value": 0.8833132437057707,
+      "rtol": 1e-07
+    },
+    "r2_VDR_f3_FCO_smr_xf": {
+      "kind": "value",
+      "value": 0.9983347675366159,
+      "rtol": 1e-07
+    },
+    "r2_VDR_f3_FCO_wgs_xf": {
+      "kind": "value",
+      "value": 0.970478060980828,
+      "rtol": 1e-07
+    },
+    "r3_surplus_min": {
+      "kind": "value",
+      "value": 22.33135785185435,
+      "rtol": 1e-07
+    },
+    "r3_surplus_max": {
+      "kind": "value",
+      "value": 44.75472956205487,
+      "rtol": 1e-07
+    },
+    "r3_surplus_pct_comb_min": {
+      "kind": "value",
+      "value": 9.326519862794191,
+      "rtol": 1e-07
+    },
+    "r3_surplus_pct_comb_max": {
+      "kind": "value",
+      "value": 18.65629994244701,
+      "rtol": 1e-07
+    },
+    "r3_surplus_margin_min": {
+      "kind": "bound",
+      "value": 20.796194128082224,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "K4: corner minimum minus coke bound minus SVNA band, kJ/mol CH4"
+    },
+    "r3_svna_band_max": {
+      "kind": "value",
+      "value": 0.7259972754428716,
+      "rtol": 1e-07
+    },
+    "r3_coke_bound_max": {
+      "kind": "value",
+      "value": 3.657518217246117,
+      "rtol": 1e-07
+    },
+    "r3_phi_spread_over_hw": {
+      "kind": "bound",
+      "value": 118.74108644283496,
+      "min": 20.0,
+      "basis": "chosen",
+      "note": "K5: spread of phi over 20 largest corner half-widths"
+    },
+    "r3_f1_spread_over_hw": {
+      "kind": "bound",
+      "value": 119.52222142911661,
+      "min": 20.0,
+      "basis": "chosen",
+      "note": "K5: spread of f1 over 20 largest corner half-widths"
+    },
+    "r3_phi_min": {
+      "kind": "value",
+      "value": 1.2783590833694307,
+      "rtol": 1e-07
+    },
+    "r3_phi_max": {
+      "kind": "value",
+      "value": 1.7789330289056455,
+      "rtol": 1e-07
+    },
+    "r3_f1_min": {
+      "kind": "value",
+      "value": 0.8134370005755299,
+      "rtol": 1e-07
+    },
+    "r3_f1_max": {
+      "kind": "value",
+      "value": 0.9067348013720581,
+      "rtol": 1e-07
+    },
+    "r3_T0s_min": {
+      "kind": "value",
+      "value": 314.5565786662125,
+      "rtol": 1e-07
+    },
+    "r3_T0s_max": {
+      "kind": "value",
+      "value": 638.4524740233738,
+      "rtol": 1e-07
+    },
+    "r3_n_T0s_below_298": {
+      "kind": "exact",
+      "value": 2
+    },
+    "r3_VDR_f1_T_H": {
+      "kind": "value",
+      "value": 1382.151616133888,
+      "rtol": 1e-07
+    },
+    "r3_BV_f1_T_H": {
+      "kind": "value",
+      "value": 1390.6642108409646,
+      "rtol": 1e-07
+    },
+    "r4_Tad1": {
+      "kind": "value",
+      "value": 1331.3538837884578,
+      "rtol": 1e-07
+    },
+    "r4_Tad1_p25331": {
+      "kind": "value",
+      "value": 1331.5516200361753,
+      "rtol": 1e-07
+    },
+    "r4_Tad3": {
+      "kind": "value",
+      "value": 1262.349923887249,
+      "rtol": 1e-07
+    },
+    "r4_gap_BV1": {
+      "kind": "value",
+      "value": 121.35388378845778,
+      "rtol": 1e-07
+    },
+    "r4_gap_VDR1": {
+      "kind": "value",
+      "value": 84.35388378845778,
+      "rtol": 1e-07
+    },
+    "r4_gap_BV3": {
+      "kind": "value",
+      "value": 109.3499238872489,
+      "rtol": 1e-07
+    },
+    "r4_gap_VDR3": {
+      "kind": "value",
+      "value": 103.3499238872489,
+      "rtol": 1e-07
+    },
+    "r4_gap_min_corner": {
+      "kind": "bound",
+      "value": 84.00840895585861,
+      "min": 50.0,
+      "basis": "chosen",
+      "note": "K6: T_ad,eq - printed T_out at every T0 corner, K"
+    },
+    "r4_K_auth_shift": {
+      "kind": "bound",
+      "value": 2.329590448885483,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "K8: the fingerprinted constants move T_ad,eq by at most 5 K"
+    },
+    "r4_K_c21_shift": {
+      "kind": "value",
+      "value": 1.6710751103223629,
+      "rtol": 1e-07
+    },
+    "r4_Tcomb": {
+      "kind": "value",
+      "value": 2216.6906946377667,
+      "rtol": 1e-07
+    },
+    "r4_eq_H2_CO": {
+      "kind": "value",
+      "value": 2.7733909296604993,
+      "rtol": 1e-07
+    },
+    "r4_aC_crack": {
+      "kind": "value",
+      "value": 0.043363893879374026,
+      "rtol": 1e-07
+    },
+    "v4_newton_minus_nested_K": {
+      "kind": "bound",
+      "value": 4.547473508864641e-13,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "K7/V4: two routes of E6 agree to 1e-6 K"
+    },
+    "r5_VDR_Tmax": {
+      "kind": "value",
+      "value": 2067.398317768129,
+      "rtol": 1e-06
+    },
+    "r5_VDR_zmax_mm": {
+      "kind": "value",
+      "value": 9.325350199229634,
+      "rtol": 1e-06
+    },
+    "r5_BV_Tmax": {
+      "kind": "value",
+      "value": 1656.5967288872225,
+      "rtol": 1e-06
+    },
+    "r5_BV_zmax_mm": {
+      "kind": "value",
+      "value": 29.41786132260903,
+      "rtol": 1e-06
+    },
+    "k10_vdr_minus_tad_min": {
+      "kind": "bound",
+      "value": 567.781104820695,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "K10: T_ad,eq < VDR peak at all scales (model class)"
+    },
+    "k10_tcomb_minus_vdr_min": {
+      "kind": "bound",
+      "value": 75.16925546590028,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "K10: VDR peak below T_comb (non-negative net reforming)"
+    },
+    "k10_vdr_minus_bv_min": {
+      "kind": "bound",
+      "value": 78.86027981647385,
+      "min": 50.0,
+      "basis": "chosen",
+      "note": "K10: VDR peak 50 K or more above the BV maximum"
+    },
+    "k11_n_bv_peaks": {
+      "kind": "bound",
+      "value": 3.0,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "K11: BV interior peak 10 K above T_out at one scale or more"
+    },
+    "k11_bv_peak_excess_max": {
+      "kind": "value",
+      "value": 731.1095393192174,
+      "rtol": 1e-06
+    },
+    "k9_n_runs": {
+      "kind": "exact",
+      "value": 8
+    },
+    "k9_max_gap_K": {
+      "kind": "bound",
+      "value": 2.798495643219212e-06,
+      "max": 0.0001,
+      "basis": "identity",
+      "note": "K9: conservative form; runs that burn their O2 end at T_ad,eq"
+    },
+    "k9_fv_VDR_out_gap_K": {
+      "kind": "bound",
+      "value": 8.371898729819804e-10,
+      "max": 0.0001,
+      "basis": "identity",
+      "note": "K9 on the FV ladder: outlet at the Radau outlet"
+    },
+    "v1_VDR_Tmax_order_min": {
+      "kind": "bound",
+      "value": 0.8491339521527048,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v1_VDR_Tmax_order_max": {
+      "kind": "bound",
+      "value": 0.9152964788709914,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v2_VDR_Tmax_ext": {
+      "kind": "value",
+      "value": 2067.3705985231595,
+      "rtol": 1e-05
+    },
+    "v2_VDR_Tmax_minus_radau": {
+      "kind": "value",
+      "value": -0.027719244969375723,
+      "rtol": 1e-05,
+      "atol": 0.0001
+    },
+    "v2_VDR_Tmax_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.029286783376879528,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V2: Richardson against Radau within the tolerance"
+    },
+    "v1_VDR_zmax_order_min": {
+      "kind": "bound",
+      "value": 1.006844793385113,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v1_VDR_zmax_order_max": {
+      "kind": "bound",
+      "value": 1.0166077024956681,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v2_VDR_zmax_ext": {
+      "kind": "value",
+      "value": 9.325139568489483,
+      "rtol": 1e-05
+    },
+    "v2_VDR_zmax_minus_radau": {
+      "kind": "value",
+      "value": -0.00021063074015156835,
+      "rtol": 1e-05,
+      "atol": 0.0001
+    },
+    "v2_VDR_zmax_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.002572018029048699,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V2: Richardson against Radau within the tolerance"
+    },
+    "v1_VDR_profile_order_min": {
+      "kind": "bound",
+      "value": 1.0591839988412874,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v1_VDR_profile_order_max": {
+      "kind": "bound",
+      "value": 1.0794359278881933,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "k9_fv_BV_out_gap_K": {
+      "kind": "bound",
+      "value": 1.1047177395084873e-08,
+      "max": 0.0001,
+      "basis": "identity",
+      "note": "K9 on the FV ladder: outlet at the Radau outlet"
+    },
+    "v1_BV_Tmax_order_min": {
+      "kind": "bound",
+      "value": 1.055141028278747,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v1_BV_Tmax_order_max": {
+      "kind": "bound",
+      "value": 1.1224742869824484,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v2_BV_Tmax_ext": {
+      "kind": "value",
+      "value": 1656.7637947446165,
+      "rtol": 1e-05
+    },
+    "v2_BV_Tmax_minus_radau": {
+      "kind": "value",
+      "value": 0.1670658573939363,
+      "rtol": 1e-05,
+      "atol": 0.0001
+    },
+    "v2_BV_Tmax_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.01620795190934846,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V2: Richardson against Radau within the tolerance"
+    },
+    "v1_BV_zmax_order_min": {
+      "kind": "bound",
+      "value": 1.0208377363952799,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v1_BV_zmax_order_max": {
+      "kind": "bound",
+      "value": 1.04713066578652,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v2_BV_zmax_ext": {
+      "kind": "value",
+      "value": 29.416027435310045,
+      "rtol": 1e-05
+    },
+    "v2_BV_zmax_minus_radau": {
+      "kind": "value",
+      "value": -0.0018338872989839827,
+      "rtol": 1e-05,
+      "atol": 0.0001
+    },
+    "v2_BV_zmax_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.006626482031164402,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V2: Richardson against Radau within the tolerance"
+    },
+    "v1_BV_profile_order_min": {
+      "kind": "bound",
+      "value": 1.0732104993826121,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v1_BV_profile_order_max": {
+      "kind": "bound",
+      "value": 1.1471218609805622,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "V1: first-order upwind, per quantity"
+    },
+    "v3_H_residual_max": {
+      "kind": "bound",
+      "value": 6.596187837228327e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "V3: the algebraic enthalpy row in every cell"
+    },
+    "v1_roundoff_order_shift_max": {
+      "kind": "bound",
+      "value": 0.00020370215842435702,
+      "max": 0.0004,
+      "basis": "chosen",
+      "note": "round-off companion: orders from single-precision copies"
+    },
+    "v3_operator_residual_max": {
+      "kind": "bound",
+      "value": 6.31595891923141e-14,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "V3: the march solves the assembled FV system"
+    },
+    "f_BV200_hottest_cell_K": {
+      "kind": "value",
+      "value": 1921.7316775684315,
+      "rtol": 1e-05
+    },
+    "f_BV800_hottest_cell_K": {
+      "kind": "value",
+      "value": 1723.665269906117,
+      "rtol": 1e-05
+    },
+    "f_BV_200_800_error_ratio": {
+      "kind": "value",
+      "value": 3.9531939215215033,
+      "rtol": 1e-05
+    },
+    "x_sweep_fv_order_min": {
+      "kind": "bound",
+      "value": 1.0248700089811191,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "FV cross-check ladder at the fastest scale: first-order upwind"
+    },
+    "x_sweep_fv_order_max": {
+      "kind": "bound",
+      "value": 1.0248700089811191,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "FV cross-check ladder at the fastest scale: first-order upwind"
+    },
+    "x_sweep_fv_ext_minus_radau_K": {
+      "kind": "bound",
+      "value": 0.037081493335335836,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "Richardson peak of the cross-check ladder within 0.1 K of Radau"
+    },
+    "k11_bv_excess_probe_K": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "K11: no BV peak above the outlet by 10 K at the slow probe scale"
+    },
+    "k11_bv_o2_burned_probe_pct": {
+      "kind": "bound",
+      "value": 99.9812272363113,
+      "min": 99.5,
+      "basis": "chosen",
+      "note": "K11: the BV bed burns 99.5 % of its O2 at the probe scale"
+    },
+    "k10_vdr_minus_bv_disclosed_K": {
+      "kind": "bound",
+      "value": 48.62318637615954,
+      "max": 50.0,
+      "basis": "chosen",
+      "note": "K10 beyond the sweep: the 50 K margin is no longer met"
+    },
+    "k11_bv_excess_E1probe_K": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "K11: no BV peak at scale 1 for the probe activation energy"
+    },
+    "k11_bv_flip_scale": {
+      "kind": "value",
+      "value": 0.6362329371344155,
+      "rtol": 1e-06
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "r1_VDR_f3_cbal_halfunits": [
+      "C-bal without the CO2 fed"
+    ],
+    "r1_VDR_f3_xco_allowances": [
+      "x_CO from F_CO on Table 2's 3483 Nm3/h",
+      "four printed cells of R1 misread"
+    ],
+    "r1_n_cbal": [
+      "C-bal without the CO2 fed"
+    ],
+    "r1_n_xco": [
+      "x_CO from F_CO on Table 2's 3483 Nm3/h",
+      "four printed cells of R1 misread"
+    ],
+    "r1_n_h2co": [
+      "H2/CO allowance without the rounding of F_H2, F_CO",
+      "four printed cells of R1 misread"
+    ],
+    "r1_n_T2_cells": [
+      "Table 2 mole fractions on a dry basis"
+    ],
+    "r1_F_CH4_over_3483": [
+      "four printed cells of R1 misread"
+    ],
+    "r1_air_O2_pct": [
+      "four printed cells of R1 misread"
+    ],
+    "r1_industrial_HC_corner_hi": [
+      "four printed cells of R1 misread"
+    ],
+    "r2_smr_xf_dist_max": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_n_smr_corner_has_1": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_smr_janaf_hi_max": [
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_smr_janaf_min": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_smr_janaf_max": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_wgs_xf_lo_min": [
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_wgs_xf_hi_max": [
+      "printed outlet temperatures 5 K high",
+      "WGS intercept at the fitted mean"
+    ],
+    "r2_wgs_xf_min": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low",
+      "WGS intercept at the fitted mean"
+    ],
+    "r2_wgs_xf_max": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low",
+      "WGS intercept at the fitted mean"
+    ],
+    "r2_b2_interval_width": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low",
+      "VDR f3 as printed in the b2 interval"
+    ],
+    "r2_b2_interval_lo": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_b2_interval_hi": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low",
+      "VDR f3 as printed in the b2 interval"
+    ],
+    "r2_b2_gap_to_c21": [
+      "printed outlet temperatures 5 K high"
+    ],
+    "r2_b2_mean": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_K1_ratio_Tlo": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_K2_ratio_Tlo": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_K1_ratio_Thi": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_K2_ratio_Thi": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_VDR_f3_FCO_smr_xf": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low"
+    ],
+    "r2_VDR_f3_FCO_wgs_xf": [
+      "printed outlet temperatures 5 K high",
+      "printed outlet temperatures 5 K low",
+      "WGS intercept at the fitted mean"
+    ],
+    "r3_surplus_min": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat",
+      "VDR f1, f2 outlet and f2 peak temperatures read 100 K high"
+    ],
+    "r3_surplus_max": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat"
+    ],
+    "r3_surplus_pct_comb_min": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat",
+      "VDR f1, f2 outlet and f2 peak temperatures read 100 K high"
+    ],
+    "r3_surplus_pct_comb_max": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat"
+    ],
+    "r3_surplus_margin_min": [
+      "feed at 550 K",
+      "VDR f1, f2 outlet and f2 peak temperatures read 100 K high"
+    ],
+    "r3_svna_band_max": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat",
+      "VDR f1, f2 outlet and f2 peak temperatures read 100 K high"
+    ],
+    "r3_coke_bound_max": [
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat",
+      "VDR f1, f2 outlet and f2 peak temperatures read 100 K high"
+    ],
+    "r3_phi_spread_over_hw": [
+      "outlets made by E6 with sensible enthalpies x 1.40"
+    ],
+    "r3_f1_spread_over_hw": [
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat"
+    ],
+    "r3_phi_min": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat",
+      "VDR f1, f2 outlet and f2 peak temperatures read 100 K high"
+    ],
+    "r3_phi_max": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat"
+    ],
+    "r3_f1_min": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat"
+    ],
+    "r3_f1_max": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat",
+      "VDR f1, f2 outlet and f2 peak temperatures read 100 K high"
+    ],
+    "r3_T0s_min": [
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat"
+    ],
+    "r3_T0s_max": [
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat",
+      "VDR f1, f2 outlet and f2 peak temperatures read 100 K high"
+    ],
+    "r3_n_T0s_below_298": [
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat",
+      "VDR f1, f2 outlet and f2 peak temperatures read 100 K high"
+    ],
+    "r3_VDR_f1_T_H": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat"
+    ],
+    "r3_BV_f1_T_H": [
+      "feed at 550 K",
+      "outlets made by E6 with sensible enthalpies x 1.40",
+      "outlets made by E6 with the feed short by 0.13 of the combustion heat"
+    ],
+    "r4_Tad1": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_Tad1_p25331": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_Tad3": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_gap_BV1": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_gap_VDR1": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_gap_BV3": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_gap_VDR3": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_gap_min_corner": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)"
+    ],
+    "r4_K_auth_shift": [
+      "JANAF constants halved"
+    ],
+    "r4_K_c21_shift": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_Tcomb": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)"
+    ],
+    "r4_eq_H2_CO": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r4_aC_crack": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "v4_newton_minus_nested_K": [
+      "JANAF constants halved",
+      "cp x 1.001 in the newton route only"
+    ],
+    "r5_VDR_Tmax": [
+      "no reduction factor in the VDR runs (n = 0)",
+      "E1 = 91 kJ/mol"
+    ],
+    "r5_VDR_zmax_mm": [
+      "no reduction factor in the VDR runs (n = 0)",
+      "E1 = 91 kJ/mol"
+    ],
+    "r5_BV_Tmax": [
+      "E1 = 91 kJ/mol"
+    ],
+    "r5_BV_zmax_mm": [
+      "E1 = 91 kJ/mol"
+    ],
+    "k10_vdr_minus_tad_min": [
+      "no reduction factor in the VDR runs (n = 0)"
+    ],
+    "k10_tcomb_minus_vdr_min": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)"
+    ],
+    "k10_vdr_minus_bv_min": [
+      "no reduction factor in the VDR runs (n = 0)"
+    ],
+    "k11_n_bv_peaks": [
+      "sweep without the three fastest scales"
+    ],
+    "k11_bv_peak_excess_max": [
+      "sweep without the three fastest scales"
+    ],
+    "k9_n_runs": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "printed T-form energy balance (FV at N = 1600)",
+      "no reduction factor in the VDR runs (n = 0)",
+      "sweep without the three fastest scales"
+    ],
+    "k9_max_gap_K": [
+      "feed at 650 K (R4 and the T_ad,eq, T_comb of K9, K10)",
+      "printed T-form energy balance (FV at N = 1600)"
+    ],
+    "k9_fv_VDR_out_gap_K": [
+      "printed T-form energy balance (FV at N = 1600)"
+    ],
+    "k9_fv_BV_out_gap_K": [
+      "printed T-form energy balance (FV at N = 1600)"
+    ],
+    "v3_H_residual_max": [
+      "printed T-form energy balance (FV at N = 1600)"
+    ],
+    "v3_operator_residual_max": [
+      "trapezoidal source (second order), levels 1600-6400"
+    ],
+    "v1_VDR_Tmax_order_min": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v1_VDR_Tmax_order_max": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_VDR_Tmax_ext": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "eta1 x 1.1 in the FV route only, levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_VDR_Tmax_minus_radau": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "eta1 x 1.1 in the FV route only, levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_VDR_Tmax_gap_over_tol": [
+      "eta1 x 1.1 in the FV route only, levels 1600-6400"
+    ],
+    "v1_VDR_zmax_order_min": [
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v1_VDR_zmax_order_max": [
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_VDR_zmax_ext": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "eta1 x 1.1 in the FV route only, levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_VDR_zmax_minus_radau": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "eta1 x 1.1 in the FV route only, levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_VDR_zmax_gap_over_tol": [
+      "eta1 x 1.1 in the FV route only, levels 1600-6400"
+    ],
+    "v1_VDR_profile_order_min": [
+      "trapezoidal source (second order), levels 1600-6400"
+    ],
+    "v1_VDR_profile_order_max": [
+      "trapezoidal source (second order), levels 1600-6400"
+    ],
+    "v1_BV_Tmax_order_min": [
+      "trapezoidal source (second order), levels 1600-6400"
+    ],
+    "v1_BV_Tmax_order_max": [
+      "trapezoidal source (second order), levels 1600-6400"
+    ],
+    "v2_BV_Tmax_ext": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "eta1 x 1.1 in the FV route only, levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_BV_Tmax_minus_radau": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "eta1 x 1.1 in the FV route only, levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_BV_Tmax_gap_over_tol": [
+      "eta1 x 1.1 in the FV route only, levels 1600-6400"
+    ],
+    "v1_BV_zmax_order_min": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v1_BV_zmax_order_max": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_BV_zmax_ext": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "eta1 x 1.1 in the FV route only, levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_BV_zmax_minus_radau": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "eta1 x 1.1 in the FV route only, levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "v2_BV_zmax_gap_over_tol": [
+      "eta1 x 1.1 in the FV route only, levels 1600-6400"
+    ],
+    "v1_BV_profile_order_min": [
+      "trapezoidal source (second order), levels 1600-6400"
+    ],
+    "v1_BV_profile_order_max": [
+      "trapezoidal source (second order), levels 1600-6400"
+    ],
+    "v1_roundoff_order_shift_max": [
+      "trapezoidal source (second order), levels 1600-6400",
+      "peak from the hottest cell (a grid read-off), levels 1600-6400"
+    ],
+    "x_sweep_fv_order_min": [
+      "trapezoidal source (second order), levels 1600-6400"
+    ],
+    "x_sweep_fv_order_max": [
+      "trapezoidal source (second order), levels 1600-6400"
+    ],
+    "x_sweep_fv_ext_minus_radau_K": [
+      "trapezoidal source (second order), levels 1600-6400"
+    ],
+    "k11_bv_flip_scale": [
+      "E1 = 89 kJ/mol, BV peak-excess crossing"
+    ],
+    "k11_bv_excess_probe_K": [
+      "no-peak probe at scale 0.66"
+    ],
+    "k11_bv_o2_burned_probe_pct": [
+      "no-peak probe at scale 0.066"
+    ],
+    "k10_vdr_minus_bv_disclosed_K": [
+      "disclosure scale at the sweep edge 6.6"
+    ],
+    "k11_bv_excess_E1probe_K": [
+      "probe activation energy at the chosen 90 kJ/mol"
+    ],
+    "f_BV200_hottest_cell_K": [
+      "combustion rate x 0.66 in the coarse-level runs"
+    ],
+    "f_BV800_hottest_cell_K": [
+      "combustion rate x 0.66 in the coarse-level runs"
+    ],
+    "f_BV_200_800_error_ratio": [
+      "combustion rate x 0.66 in the coarse-level runs"
+    ]
+  },
+  "rows": {
+    "defined": 30,
+    "recorded": 30
+  }
+}
