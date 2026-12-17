@@ -5202,7 +5202,7 @@ models:
       bubble diameters is inconsistent with a single powder's eq 7 within the tested diameter rounding. No measured
       data are judged: the paper presents its conversion comparisons as figures.
     section: E
-    status: planned
+    status: published
     page: pages/E2.2-kato-wen-bubble-assemblage/
     tier: T1
     priority: P2

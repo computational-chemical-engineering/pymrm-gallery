@@ -5,7 +5,7 @@ Kato and Wen (1969) divide a bubbling fluidized bed into compartments one bubble
 - **Structures:** `S7` (bubble and emulsion phases on one `(n, 2)` layout with height-dependent exchange; for a downward emulsion flow a countercurrent two-point problem closed by E2.1's recirculation loop)
 - **Reference:** K. Kato and C. Y. Wen, Chem. Eng. Sci. 24 1351-1369 (1969), doi 10.1016/0009-2509(69)85055-4 (journal page = PDF page + 1350). Cooke et al. (1968), Kobayashi et al. [18]-[21], Lewis et al. (1959), Massimilla and Johnstone, Davidson (1961), Davidson and Harrison (1963) and Kunii and Levenspiel are cited as Kato and Wen cite them; the originals were not consulted. `rise_velocity` and `cloud_radius_exact` are copied from page E1.2's model.py.
 - **Data:** Kato and Wen's Table 4, the Fig. 3 panel labels, two rows of the Fig. 8 table and the printed constants as strings (the scan's lost decimal points restored and listed); Fig. 3's nine line levels at the first compartment of 1.0 cm, digitised and reported only; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
