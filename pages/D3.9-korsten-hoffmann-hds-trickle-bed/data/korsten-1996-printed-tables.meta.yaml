@@ -1,0 +1,36 @@
+dataset_id: korsten-1996-printed-tables
+title: Korsten and Hoffmann (1996), Tables 1 and 2 and the Fig. 4 legend as printed
+status: complete
+source:
+  authors: ["Korsten, H.", "Hoffmann, U."]
+  year: 1996
+  container: "AIChE Journal 42(5) 1350-1360"
+  doi: 10.1002/aic.690420515
+  pages: "Table 1 p. 1352, Table 2 p. 1356, Fig. 4 legend p. 1353 (PDF = page - 1349)"
+provenance_tier:
+  tier: 6
+  note: >
+    Printed tables. Table 2 holds the authors' computed coefficients (correlations of eqs 24-37), not
+    measurements. 'both' = one value printed centred across the pilot and industrial columns.
+acquisition:
+  method: table
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered at 300 dpi with pdftoppm (PDF pages 3, 4 and 7); every cell read on full-resolution crops
+    of each table; the OCR text layer was not used for any digit. Values kept as printed strings so that half
+    a unit of the last digit can be taken.
+  operator: Claude Opus 5.5 (think agent, planner), 2026-12-17; Table 2 re-read on the page image by the builder
+  estimated_error: >
+    half a unit of the last printed digit; '0.4' (industrial G_L) carries a half unit of 0.05; set points
+    (10 MPa, 370 C) are treated as exact by the page (CHOSEN)
+use: >
+  All R1 verdicts and the model's parameters rest on these strings; no figure is digitised. 'Reaction rate
+  nu_2 r' is printed positive although nu_2 = -15 (magnitude meant).
+columns:
+- {name: table, unit: "-", description: "T1, T2 or F4 (Fig. 4 legend)"}
+- {name: quantity, unit: "-", description: "quantity as printed"}
+- {name: column, unit: "-", description: "value (Table 1), pilot, industrial or both"}
+- {name: printed, unit: "see units", description: "as printed (string)"}
+- {name: units, unit: "-", description: "unit as printed"}
+- {name: page, unit: "-", description: "journal page"}
+redistribution_basis: Facts (numbers) from a published table.

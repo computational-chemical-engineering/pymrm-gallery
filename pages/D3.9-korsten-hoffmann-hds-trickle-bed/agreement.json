@@ -1,0 +1,1291 @@
+{
+  "page": "D3.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "k1_GLi_lo": {
+      "kind": "value",
+      "value": 0.39887300539455894,
+      "rtol": 1e-09
+    },
+    "k1_GLi_hi": {
+      "kind": "value",
+      "value": 0.4010709980456279,
+      "rtol": 1e-09
+    },
+    "k2_sp_margin_min": {
+      "kind": "value",
+      "value": 0.0032681185572480675,
+      "rtol": 1e-09
+    },
+    "k3_mu_lo": {
+      "kind": "value",
+      "value": 0.6005451745142738,
+      "rtol": 1e-09
+    },
+    "k3_mu_hi": {
+      "kind": "value",
+      "value": 0.627778275526121,
+      "rtol": 1e-09
+    },
+    "k3_mu_glaso": {
+      "kind": "value",
+      "value": 0.5491626790441612,
+      "rtol": 1e-09
+    },
+    "k3_lo_over_glaso": {
+      "kind": "value",
+      "value": 1.0935651628030256,
+      "rtol": 1e-09
+    },
+    "k3_hi_over_glaso": {
+      "kind": "value",
+      "value": 1.143155388160742,
+      "rtol": 1e-09
+    },
+    "k3_aS_pilot": {
+      "kind": "value",
+      "value": 18.195876288659793,
+      "rtol": 1e-09
+    },
+    "k3_eps": {
+      "kind": "value",
+      "value": 0.4783848797250859,
+      "rtol": 1e-09
+    },
+    "m8_mu_D1": {
+      "kind": "value",
+      "value": 0.597612353717756,
+      "rtol": 1e-09
+    },
+    "m8_D1_hi_below_lo": {
+      "kind": "value",
+      "value": 0.001862757324890385,
+      "rtol": 1e-09
+    },
+    "k4_rhoL": {
+      "kind": "value",
+      "value": 0.7603609226516431,
+      "rtol": 1e-09
+    },
+    "k5_c2star": {
+      "kind": "value",
+      "value": 0.0006106933269015254,
+      "rtol": 1e-09
+    },
+    "k5_c2L_eq38": {
+      "kind": "value",
+      "value": 0.0006094677871148458,
+      "rtol": 1e-09
+    },
+    "k6_nu4_balance": {
+      "kind": "value",
+      "value": 13.100436681222707,
+      "rtol": 1e-09
+    },
+    "r3_eq38_pilot": {
+      "kind": "value",
+      "value": 0.6134020618556701,
+      "rtol": 1e-09
+    },
+    "r3_eq38_industrial": {
+      "kind": "value",
+      "value": 0.0734567901234568,
+      "rtol": 1e-09
+    },
+    "r6_Lb_over_dp": {
+      "kind": "value",
+      "value": 386.6279069767442,
+      "rtol": 1e-09
+    },
+    "r6_GL_ratio": {
+      "kind": "value",
+      "value": 69.93006993006993,
+      "rtol": 1e-09
+    },
+    "r6_fw_0p85": {
+      "kind": "value",
+      "value": 0.11460356133581398,
+      "rtol": 1e-09
+    },
+    "r6_fw_0p90": {
+      "kind": "value",
+      "value": 0.12297711143265268,
+      "rtol": 1e-09
+    },
+    "r6_fw_4p58": {
+      "kind": "value",
+      "value": 0.5777023761591221,
+      "rtol": 1e-09
+    },
+    "r6_fw_industrial": {
+      "kind": "value",
+      "value": 0.9801973356093668,
+      "rtol": 1e-09
+    },
+    "r6_K4_drop_rel370_pct": {
+      "kind": "value",
+      "value": 1.5452016598473728,
+      "rtol": 1e-09
+    },
+    "r6_K4_drop_rel390_pct": {
+      "kind": "value",
+      "value": 1.5694528716709621,
+      "rtol": 1e-09
+    },
+    "r6_k_ratio": {
+      "kind": "value",
+      "value": 1.5051850390191521,
+      "rtol": 1e-09
+    },
+    "r6_k_eq43_370": {
+      "kind": "value",
+      "value": 0.7046275621632787,
+      "rtol": 1e-09
+    },
+    "r6_rbz_GL": {
+      "kind": "value",
+      "value": 0.3642989827509952,
+      "rtol": 1e-09
+    },
+    "r6_rbz_160g": {
+      "kind": "value",
+      "value": 0.3403814990102357,
+      "rtol": 1e-09
+    },
+    "r6_area_cm2": {
+      "kind": "value",
+      "value": 6.6045066045066045,
+      "rtol": 1e-09
+    },
+    "r6_rate_over_inlet": {
+      "kind": "value",
+      "value": 7.287306886778259,
+      "rtol": 1e-09
+    },
+    "r2_inlet_c1S_over_c1L": {
+      "kind": "value",
+      "value": 0.9768392495798683,
+      "rtol": 1e-09
+    },
+    "r2_inlet_inhibition": {
+      "kind": "value",
+      "value": 1.5238163323562075,
+      "rtol": 1e-09
+    },
+    "r2_L1_closed": {
+      "kind": "value",
+      "value": 2.873697389189572,
+      "rtol": 1e-09
+    },
+    "r2_L2_closed": {
+      "kind": "value",
+      "value": 44.63098742699747,
+      "rtol": 1e-09
+    },
+    "r2_S_out": {
+      "kind": "value",
+      "value": 548.4011354768796,
+      "rtol": 1e-06
+    },
+    "r2_p4_out": {
+      "kind": "value",
+      "value": 0.07831831511800962,
+      "rtol": 1e-06
+    },
+    "r2_c4max": {
+      "kind": "value",
+      "value": 1.2060385106099484e-05,
+      "rtol": 1e-06
+    },
+    "r2_c4max_z": {
+      "kind": "value",
+      "value": 2.9644850302310646,
+      "rtol": 1e-06
+    },
+    "r2_c4max_over_eq": {
+      "kind": "value",
+      "value": 44.69053108338586,
+      "rtol": 1e-06
+    },
+    "r2_sat4_mid": {
+      "kind": "value",
+      "value": 2.961571071916947,
+      "rtol": 1e-06
+    },
+    "r2_sat4_out": {
+      "kind": "value",
+      "value": 1.2567111745050406,
+      "rtol": 1e-06
+    },
+    "r2_sat2_mid": {
+      "kind": "value",
+      "value": 0.9874598786290895,
+      "rtol": 1e-06
+    },
+    "k9_share_of_five": {
+      "kind": "value",
+      "value": 0.791020096910837,
+      "rtol": 1e-06
+    },
+    "r3_S_all": {
+      "kind": "value",
+      "value": 45.97018748301585,
+      "rtol": 1e-06
+    },
+    "r3_S_K4zero": {
+      "kind": "value",
+      "value": 4.330042984258461,
+      "rtol": 1e-06
+    },
+    "r4_nu4_balanced_over_base": {
+      "kind": "value",
+      "value": 2.320357984239374,
+      "rtol": 1e-06
+    },
+    "r4_e_nu2": {
+      "kind": "value",
+      "value": 0.03917794246909732,
+      "rtol": 1e-06
+    },
+    "r4_e_nu4": {
+      "kind": "value",
+      "value": 2.2079190702342073,
+      "rtol": 1e-06
+    },
+    "v5_gap10": {
+      "kind": "value",
+      "value": 24.003604952383,
+      "rtol": 1e-06
+    },
+    "v5_gap100": {
+      "kind": "value",
+      "value": 2.25250455103982,
+      "rtol": 1e-06
+    },
+    "kread_S_out": {
+      "kind": "value",
+      "value": 219.93547881137593,
+      "rtol": 1e-06
+    },
+    "kread_sat_max": {
+      "kind": "value",
+      "value": 484.23252120176727,
+      "rtol": 1e-06
+    },
+    "kread_sat_max_z": {
+      "kind": "value",
+      "value": 2.7637885602364554,
+      "rtol": 1e-06
+    },
+    "kread_sat_out": {
+      "kind": "value",
+      "value": 2.579766590739813,
+      "rtol": 1e-06
+    },
+    "kread_gl4_factor": {
+      "kind": "value",
+      "value": 21.26290281154917,
+      "rtol": 1e-06
+    },
+    "r2_S_radau": {
+      "kind": "value",
+      "value": 548.3951502053429,
+      "rtol": 1e-06
+    },
+    "r3_S_gl2": {
+      "kind": "value",
+      "value": 538.1064829572796,
+      "rtol": 1e-06
+    },
+    "r3_S_gl4": {
+      "kind": "value",
+      "value": 77.1735806608117,
+      "rtol": 1e-06
+    },
+    "r3_S_ls1": {
+      "kind": "value",
+      "value": 519.2221192560323,
+      "rtol": 1e-06
+    },
+    "r3_S_ls2": {
+      "kind": "value",
+      "value": 547.3254537492171,
+      "rtol": 1e-06
+    },
+    "r3_S_ls4": {
+      "kind": "value",
+      "value": 469.83291510880844,
+      "rtol": 1e-06
+    },
+    "r3_ratio_gl2": {
+      "kind": "value",
+      "value": 0.9812278789126722,
+      "rtol": 1e-06
+    },
+    "r3_ratio_gl4": {
+      "kind": "value",
+      "value": 0.14072469159587525,
+      "rtol": 1e-06
+    },
+    "r3_ratio_ls1": {
+      "kind": "value",
+      "value": 0.9467925678245108,
+      "rtol": 1e-06
+    },
+    "r3_ratio_ls2": {
+      "kind": "value",
+      "value": 0.9980385129459531,
+      "rtol": 1e-06
+    },
+    "r3_ratio_ls4": {
+      "kind": "value",
+      "value": 0.8567322069824861,
+      "rtol": 1e-06
+    },
+    "r5_S_printed_665": {
+      "kind": "value",
+      "value": 904.8114472640281,
+      "rtol": 1e-06
+    },
+    "r5_S_printed_1135": {
+      "kind": "value",
+      "value": 564.3624367441448,
+      "rtol": 1e-06
+    },
+    "r5_S_printed_2309": {
+      "kind": "value",
+      "value": 352.1126629868696,
+      "rtol": 1e-06
+    },
+    "r5_S_eq_665": {
+      "kind": "value",
+      "value": 220.4110621093272,
+      "rtol": 1e-06
+    },
+    "r5_S_eq_1135": {
+      "kind": "value",
+      "value": 82.0625882466386,
+      "rtol": 1e-06
+    },
+    "r5_S_eq_2309": {
+      "kind": "value",
+      "value": 29.48525851976857,
+      "rtol": 1e-06
+    },
+    "r5_S_K4zero_665": {
+      "kind": "value",
+      "value": 4.4710978300426625,
+      "rtol": 1e-06
+    },
+    "r5_S_K4zero_1135": {
+      "kind": "value",
+      "value": 4.336763778268751,
+      "rtol": 1e-06
+    },
+    "r5_S_K4zero_2309": {
+      "kind": "value",
+      "value": 4.241271982469252,
+      "rtol": 1e-06
+    },
+    "r5_ratio_printed": {
+      "kind": "value",
+      "value": 2.5696646056088266,
+      "rtol": 1e-06
+    },
+    "r5_ratio_eq": {
+      "kind": "value",
+      "value": 7.475296916984846,
+      "rtol": 1e-06
+    },
+    "r5_ratio_K4zero": {
+      "kind": "value",
+      "value": 1.0541879531714462,
+      "rtol": 1e-06
+    },
+    "k1_GLi_gap": {
+      "kind": "bound",
+      "value": -0.0021979926510689585,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "the five G_L,ind corner intervals share a point; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k3_mu_gap": {
+      "kind": "bound",
+      "value": -0.02723310101184717,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "the ten mu corner intervals share a point; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k4_rho_overlap": {
+      "kind": "bound",
+      "value": 0.00011932309477336034,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "eqs 24-26 and G_L/u_L corner intervals overlap; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k5_inside_margin": {
+      "kind": "bound",
+      "value": 1.2519094129608086e-06,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c2* corner interval inside the eq 38 interval; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k6_nu4_over_balance": {
+      "kind": "bound",
+      "value": 0.687,
+      "max": 0.8,
+      "basis": "chosen",
+      "note": "identity of arithmetic (nu4 M_S / M1); verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k7_S_ratio_dev": {
+      "kind": "bound",
+      "value": 5.10702591327572e-15,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "K4 nu4 symmetry of the model class, discrete solution at N = 400"
+    },
+    "k7_p4_ratio_dev": {
+      "kind": "bound",
+      "value": 8.881784197001252e-16,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "H2S scales with nu4 at fixed K4 nu4, discrete solution at N = 400"
+    },
+    "k8_e4_over_e2": {
+      "kind": "bound",
+      "value": 56.35617725396796,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "paper's model class at the printed numbers; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k9_ratio_gl4": {
+      "kind": "bound",
+      "value": 0.14072469159587525,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "exact limit, all other resistances kept; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k9_log_gl4_over_next": {
+      "kind": "bound",
+      "value": 12.68157070915146,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "exact limits; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k10_log_gl2": {
+      "kind": "bound",
+      "value": 0.01895055392289781,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "exact limit; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k10_log_ls2": {
+      "kind": "bound",
+      "value": 0.0019634132890472933,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "exact limit; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k11_sat_mid": {
+      "kind": "bound",
+      "value": 2.961571071916947,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "c4L/c4* at L/2; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k11_sat_out": {
+      "kind": "bound",
+      "value": 1.2567111745050406,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "c4L/c4* at the outlet; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k12_damping": {
+      "kind": "bound",
+      "value": 2.9090554855557644,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "gas/oil ratio effect at H2S equilibrium over printed coefficients; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k12_K4zero_ratio": {
+      "kind": "bound",
+      "value": 1.0541879531714462,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "identity of the model class: without inhibition only H2 dilution acts; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "kread_log_gl4_over_next": {
+      "kind": "bound",
+      "value": 12.960147867504936,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "under the K reading the H2S gas-liquid resistance is the largest; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k13_L1_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.1098290970558008,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V4 rule: max(3 x Richardson change, 1e-7 relative)"
+    },
+    "k13_L2_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.1118391273724124,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V4 rule: max(3 x Richardson change, 1e-7 relative)"
+    },
+    "v2_S_out_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.11071535949200369,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V2 rule: max(3 x Richardson change, 1e-7 relative)"
+    },
+    "v2_c4max_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.11277857528796413,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V2 rule"
+    },
+    "v2_c4max_z_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.11301926633943929,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V2 rule"
+    },
+    "v3_inv_H2S_max": {
+      "kind": "bound",
+      "value": 2.9372634181316576e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "conservative upwind form: exact up to the newton residual"
+    },
+    "v3_inv_H2_max": {
+      "kind": "bound",
+      "value": 2.869887181563853e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "conservative upwind form: exact up to the newton residual"
+    },
+    "v5_gap_ratio": {
+      "kind": "bound",
+      "value": 10.656406861110337,
+      "min": 5.0,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "first order in 1/kLa gives 10"
+    },
+    "v1_order_S_out_min": {
+      "kind": "bound",
+      "value": 0.9955845364485619,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind, applied per quantity"
+    },
+    "v1_order_S_out_max": {
+      "kind": "bound",
+      "value": 0.9978107289465616,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind, applied per quantity"
+    },
+    "v1_order_c4max_z_min": {
+      "kind": "bound",
+      "value": 0.9727870854807042,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind, applied per quantity"
+    },
+    "v1_order_c4max_z_max": {
+      "kind": "bound",
+      "value": 0.986202038316598,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind, applied per quantity"
+    },
+    "v1_order_c4max_min": {
+      "kind": "bound",
+      "value": 0.9939283104994027,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind, applied per quantity"
+    },
+    "v1_order_c4max_max": {
+      "kind": "bound",
+      "value": 0.9968959805743365,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind, applied per quantity"
+    },
+    "v1_order_p4_out_min": {
+      "kind": "bound",
+      "value": 0.9949081987886872,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind, applied per quantity"
+    },
+    "v1_order_p4_out_max": {
+      "kind": "bound",
+      "value": 0.9974665592461586,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind, applied per quantity"
+    },
+    "v1_order_profile_min": {
+      "kind": "bound",
+      "value": 0.9978075139834889,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind, applied per quantity"
+    },
+    "v1_order_profile_max": {
+      "kind": "bound",
+      "value": 0.9989424883675194,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind, applied per quantity"
+    },
+    "v4_L1_order_min": {
+      "kind": "bound",
+      "value": 1.0634396234723265,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind"
+    },
+    "v4_L1_order_max": {
+      "kind": "bound",
+      "value": 1.121264810317761,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind"
+    },
+    "v4_L2_order_min": {
+      "kind": "bound",
+      "value": 1.019950059638184,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind"
+    },
+    "v4_L2_order_max": {
+      "kind": "bound",
+      "value": 1.0386505281516805,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "theory",
+      "note": "first-order upwind"
+    },
+    "k2_sp_count": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.0032681185572480675,
+      "min_margin": 0.0001,
+      "note": "species and area corner intervals that overlap, of 7"
+    },
+    "r3_eq38_n_true": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.38659793814432986,
+      "min_margin": 0.1,
+      "note": "columns of Table 2 where eq 38 (left side > k2S) is true, of 2"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "k1_GLi_lo": [
+      "eq 36 Reynolds exponent 0.4",
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)"
+    ],
+    "k1_GLi_hi": [
+      "eq 36 Reynolds exponent 0.4",
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)"
+    ],
+    "k2_sp_margin_min": [
+      "eq 36 Schmidt exponent 1/2",
+      "Table 2 k2S pilot read 2.28e-3"
+    ],
+    "k3_mu_lo": [
+      "eq 36 Reynolds exponent 0.4",
+      "alpha1 = 7.5 in eq 30",
+      "no pressure term in eqs 24-26",
+      "Table 1 density at 15.6 C read 0.9246",
+      "Table 2 k2S pilot read 2.28e-3",
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)",
+      "Table 2 G_L industrial read 0.5"
+    ],
+    "k3_mu_hi": [
+      "eq 36 Reynolds exponent 0.4",
+      "eq 36 Schmidt exponent 1/2",
+      "alpha1 = 7.5 in eq 30",
+      "no pressure term in eqs 24-26",
+      "Table 1 density at 15.6 C read 0.9246",
+      "Table 2 k2S pilot read 2.28e-3",
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)",
+      "Table 2 G_L industrial read 0.5"
+    ],
+    "k3_mu_glaso": [
+      "Table 1 density at 15.6 C read 0.9246"
+    ],
+    "k3_lo_over_glaso": [
+      "eq 36 Reynolds exponent 0.4",
+      "alpha1 = 7.5 in eq 30",
+      "no pressure term in eqs 24-26",
+      "Table 1 density at 15.6 C read 0.9246",
+      "Table 2 k2S pilot read 2.28e-3",
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)",
+      "Table 2 G_L industrial read 0.5"
+    ],
+    "k3_hi_over_glaso": [
+      "eq 36 Reynolds exponent 0.4",
+      "eq 36 Schmidt exponent 1/2",
+      "alpha1 = 7.5 in eq 30",
+      "no pressure term in eqs 24-26",
+      "Table 1 density at 15.6 C read 0.9246",
+      "Table 2 k2S pilot read 2.28e-3",
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)",
+      "Table 2 G_L industrial read 0.5"
+    ],
+    "k3_aS_pilot": [
+      "Table 2 k2S pilot read 2.28e-3"
+    ],
+    "k3_eps": [
+      "Table 2 k2S pilot read 2.28e-3",
+      "pellet diameter 1.62 mm"
+    ],
+    "m8_mu_D1": [
+      "Table 1 density at 15.6 C read 0.9246",
+      "Table 1 mean average boiling point read 461 C"
+    ],
+    "m8_D1_hi_below_lo": [
+      "eq 36 Reynolds exponent 0.4",
+      "alpha1 = 7.5 in eq 30",
+      "no pressure term in eqs 24-26",
+      "Table 1 density at 15.6 C read 0.9246",
+      "Table 1 mean average boiling point read 461 C",
+      "Table 2 k2S pilot read 2.28e-3",
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)",
+      "Table 2 G_L industrial read 0.5"
+    ],
+    "k4_rhoL": [
+      "no pressure term in eqs 24-26",
+      "Table 1 density at 15.6 C read 0.9246"
+    ],
+    "k5_c2star": [
+      "no pressure term in eqs 24-26",
+      "v_N at 20 C in eq 27",
+      "Table 1 density at 15.6 C read 0.9246"
+    ],
+    "k5_c2L_eq38": [
+      "Table 2 reaction rate read 2.63e-6",
+      "Table 2 left side of eq 38 read 2.48e-3",
+      "pellet diameter 1.62 mm"
+    ],
+    "k6_nu4_balance": [
+      "molar mass 300 in the sulfur balance"
+    ],
+    "r3_eq38_pilot": [
+      "Table 2 k2S pilot read 2.28e-3",
+      "Table 2 left side of eq 38 read 2.48e-3"
+    ],
+    "r3_eq38_industrial": [
+      "Table 2 left side of eq 38 read 2.48e-3"
+    ],
+    "r6_Lb_over_dp": [
+      "pellet diameter 1.62 mm"
+    ],
+    "r6_GL_ratio": [
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)",
+      "Table 2 G_L industrial read 0.5"
+    ],
+    "r6_fw_0p85": [
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)"
+    ],
+    "r6_fw_0p90": [
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)"
+    ],
+    "r6_fw_4p58": [
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)"
+    ],
+    "r6_fw_industrial": [
+      "Table 2 G_L industrial read 0.5"
+    ],
+    "r6_K4_drop_rel370_pct": [
+      "R = 8.0 in the text numbers"
+    ],
+    "r6_K4_drop_rel390_pct": [
+      "R = 8.0 in the text numbers"
+    ],
+    "r6_k_ratio": [
+      "R = 8.0 in the text numbers"
+    ],
+    "r6_k_eq43_370": [
+      "R = 8.0 in the text numbers"
+    ],
+    "r6_rbz_GL": [
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)"
+    ],
+    "r6_rbz_160g": [
+      "catalyst mass 150 g"
+    ],
+    "r6_area_cm2": [
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)",
+      "catalyst mass 150 g"
+    ],
+    "r6_rate_over_inlet": [
+      "Table 1 density at 15.6 C read 0.9246",
+      "Table 2 reaction rate read 2.63e-6",
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)"
+    ],
+    "k1_GLi_gap": [
+      "eq 36 Reynolds exponent 0.4"
+    ],
+    "k3_mu_gap": [
+      "eq 36 Reynolds exponent 0.4",
+      "alpha1 = 7.5 in eq 30",
+      "Table 1 density at 15.6 C read 0.9246",
+      "Table 2 k2S pilot read 2.28e-3",
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)",
+      "Table 2 G_L industrial read 0.5"
+    ],
+    "k4_rho_overlap": [
+      "no pressure term in eqs 24-26",
+      "Table 1 density at 15.6 C read 0.9246",
+      "Table 2 G_L pilot read 0.00582 (R1 and R6 only)"
+    ],
+    "k5_inside_margin": [
+      "no pressure term in eqs 24-26",
+      "v_N at 20 C in eq 27",
+      "Table 2 reaction rate read 2.63e-6",
+      "Table 2 left side of eq 38 read 2.48e-3",
+      "pellet diameter 1.62 mm"
+    ],
+    "k6_nu4_over_balance": [
+      "molar mass 300 in the sulfur balance"
+    ],
+    "k2_sp_count": [
+      "eq 36 Schmidt exponent 1/2",
+      "Table 2 k2S pilot read 2.28e-3"
+    ],
+    "r3_eq38_n_true": [
+      "Table 2 k2S pilot read 2.28e-3"
+    ],
+    "r2_inlet_c1S_over_c1L": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "r2_inlet_inhibition": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "r2_L1_closed": [
+      "k_app 2 % high"
+    ],
+    "r2_L2_closed": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "r2_S_out": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)",
+      "kLa4 x 1.01 in the pymrm route only",
+      "liquid H2 and H2S sources from the upstream cell"
+    ],
+    "r2_p4_out": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)",
+      "kLa4 x 1.01 in the pymrm route only",
+      "liquid H2 and H2S sources from the upstream cell"
+    ],
+    "r2_c4max": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)",
+      "kLa4 x 1.01 in the pymrm route only"
+    ],
+    "r2_c4max_z": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)",
+      "kLa4 x 1.01 in the pymrm route only",
+      "liquid H2 and H2S sources from the upstream cell"
+    ],
+    "r2_c4max_over_eq": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)",
+      "kLa4 x 1.01 in the pymrm route only",
+      "liquid H2 and H2S sources from the upstream cell"
+    ],
+    "r2_sat4_mid": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)",
+      "kLa4 x 1.01 in the pymrm route only",
+      "liquid H2 and H2S sources from the upstream cell"
+    ],
+    "r2_sat4_out": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)",
+      "kLa4 x 1.01 in the pymrm route only",
+      "liquid H2 and H2S sources from the upstream cell"
+    ],
+    "r2_sat2_mid": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "grid stretching +1 per level (grids not nested)",
+      "kLa4 x 1.01 in the pymrm route only"
+    ],
+    "k9_share_of_five": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r3_S_all": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "r3_S_K4zero": [
+      "k_app 2 % high",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r4_nu4_balanced_over_base": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "K4 = 0 in R4"
+    ],
+    "r4_e_nu2": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "K4 = 0 in R4"
+    ],
+    "r4_e_nu4": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "K4 = 0 in R4"
+    ],
+    "v5_gap10": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "H4 x 1.05 in the equilibrium-limit variant of V5 only"
+    ],
+    "v5_gap100": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "H4 x 1.05 in the equilibrium-limit variant of V5 only"
+    ],
+    "kread_S_out": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "kread_sat_max": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "kread_sat_max_z": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "kread_sat_out": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "kread_gl4_factor": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r2_S_radau": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10"
+    ],
+    "r3_S_gl2": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kSa2 x 0.01"
+    ],
+    "r3_S_gl4": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r3_S_ls1": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r3_S_ls2": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05"
+    ],
+    "r3_S_ls4": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r3_ratio_gl2": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r3_ratio_gl4": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r3_ratio_ls1": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r3_ratio_ls2": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r3_ratio_ls4": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "r5_S_printed_665": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 100 in R5's printed-coefficient route only"
+    ],
+    "r5_S_printed_1135": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 100 in R5's printed-coefficient route only"
+    ],
+    "r5_S_printed_2309": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 100 in R5's printed-coefficient route only"
+    ],
+    "r5_S_eq_665": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "r5_S_eq_1135": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "r5_S_eq_2309": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "r5_S_K4zero_665": [
+      "k_app 2 % high",
+      "K4 = 7e4 in R5's K4 = 0 route"
+    ],
+    "r5_S_K4zero_1135": [
+      "k_app 2 % high",
+      "K4 = 7e4 in R5's K4 = 0 route"
+    ],
+    "r5_S_K4zero_2309": [
+      "k_app 2 % high",
+      "K4 = 7e4 in R5's K4 = 0 route"
+    ],
+    "r5_ratio_printed": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 100 in R5's printed-coefficient route only"
+    ],
+    "r5_ratio_eq": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "r5_ratio_K4zero": [
+      "k_app 2 % high",
+      "K4 = 7e4 in R5's K4 = 0 route"
+    ],
+    "k7_S_ratio_dev": [
+      "nu4 = 13.10 with K4 printed"
+    ],
+    "k7_p4_ratio_dev": [
+      "nu4 = 13.10 with K4 printed"
+    ],
+    "k8_e4_over_e2": [
+      "K4 = 0 in R4"
+    ],
+    "k9_ratio_gl4": [
+      "kLa4 x 10"
+    ],
+    "k9_log_gl4_over_next": [
+      "kLa4 x 10",
+      "kLa2 x 0.05"
+    ],
+    "k10_log_gl2": [
+      "kLa2 x 0.05"
+    ],
+    "k10_log_ls2": [
+      "kSa2 x 0.01"
+    ],
+    "k11_sat_mid": [
+      "kLa4 x 10"
+    ],
+    "k11_sat_out": [
+      "kLa4 x 10"
+    ],
+    "k12_damping": [
+      "kLa4 x 100 in R5's printed-coefficient route only"
+    ],
+    "k12_K4zero_ratio": [
+      "K4 = 7e4 in R5's K4 = 0 route"
+    ],
+    "kread_log_gl4_over_next": [
+      "kLa4 x 10"
+    ],
+    "k13_L1_gap_over_tol": [
+      "rho_b zeta x 1.01 in the pymrm route of the limits only"
+    ],
+    "k13_L2_gap_over_tol": [
+      "rho_b zeta x 1.01 in the pymrm route of the limits only"
+    ],
+    "v2_S_out_gap_over_tol": [
+      "kLa4 x 1.01 in the pymrm route only"
+    ],
+    "v2_c4max_gap_over_tol": [
+      "kLa4 x 1.01 in the pymrm route only"
+    ],
+    "v2_c4max_z_gap_over_tol": [
+      "kLa4 x 1.01 in the pymrm route only"
+    ],
+    "v3_inv_H2S_max": [
+      "liquid H2 and H2S sources from the upstream cell"
+    ],
+    "v3_inv_H2_max": [
+      "liquid H2 and H2S sources from the upstream cell"
+    ],
+    "v5_gap_ratio": [
+      "H4 x 1.05 in the equilibrium-limit variant of V5 only"
+    ],
+    "v1_order_S_out_min": [
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v1_order_S_out_max": [
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v1_order_c4max_z_min": [
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v1_order_c4max_z_max": [
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v1_order_c4max_min": [
+      "trapezoidal source (second order), levels 200-800"
+    ],
+    "v1_order_c4max_max": [
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v1_order_p4_out_min": [
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v1_order_p4_out_max": [
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v1_order_profile_min": [
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v1_order_profile_max": [
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v4_L1_order_min": [
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v4_L1_order_max": [
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v4_L2_order_min": [
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)"
+    ],
+    "v4_L2_order_max": [
+      "trapezoidal source (second order), levels 200-800",
+      "grid stretching +1 per level (grids not nested)"
+    ]
+  },
+  "rows": {
+    "defined": 32,
+    "recorded": 32
+  }
+}

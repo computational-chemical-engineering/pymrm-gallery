@@ -1,0 +1,36 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions at one test condition"
+status: complete
+
+source:
+  authors: ["Korsten, H.", "Hoffmann, U."]
+  year: 1996
+  container: "AIChE Journal 42(5) 1350-1360"
+  doi: "10.1002/aic.690420515"
+  access: >
+    The equations are those of Korsten and Hoffmann (1996): the model eqs 7-23 and 39, the correlations
+    eqs 24-37, eq 38 and eq 41, with the printed Tables 1 and 2, the Fig. 4 legend and the kinetics of
+    pp. 1357-1359, and the readings stated in the build plan's equations file (lambda4 with T in C;
+    rho_b zeta = G_L/(WHSV L); v_N = 22.414 L/mol; R = 8.314). The values are not read from the paper but
+    computed from its equations by a second route; the half-unit rows compare those values with printed
+    numbers.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): plan agent's script d39_check_values.py (numpy and scipy, no pymrm, no page code; closed forms with rounding corners, the model by solve_ivp LSODA and Radau with a scalar brentq for the surface rate, the limits L1 and L2 in closed form, an implicit upwind march for the finite-volume planning rows), 2026-12-17"
+  date: 2026-12-17
+  estimated_error: "none beyond floating point for the closed-form rows; rows from the ODE routes carry the route's own error, stated in each row's rtol"
+
+conditions: >
+  Test condition (Table 2 and the Fig. 4 legend): 370 C, 10 MPa, WHSV 0.85 1/h, the Table 2 pilot
+  coefficients, u_L = 7.522e-3 cm/s, u_G = 0.1606 cm/s. Rows A_ are the printed-number audit, M_ the model,
+  D_ the resistance removals, S_ the stoichiometry, G_ the gas/oil sweep, L_ the closed-form limits, B_
+  break-row planning values, F_ the first-order upwind finite-volume ladder N = 200-1600 (beta_map = 4).
+  Units are the paper's cgs units as named in each row.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations file"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
