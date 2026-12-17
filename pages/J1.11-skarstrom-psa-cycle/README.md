@@ -17,7 +17,7 @@ purge target from the finite-rate cyclic steady state.
 - **Data:** printed strings from Ruthven's Table 11.5, the Fig. 11.21 caption, the Fig. 11.22 legend and the patent's
   worked examples; independent check values of a second route; and digitised Fig. 11.20(a) points for the overlay and its
   deviation comparisons. The patent prints no isotherm, so none of its figures is rebuilt.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
@@ -35,8 +35,8 @@ steady state for the equilibrium CO2 case (Pe = infinity), a tenth more purge th
 criterion (relative product concentration below 1e-4 <!-- claim: r4_phi_110_max --> on the tested grids) and a tenth less
 meets the filling criterion (above 1e-2 <!-- claim: r4_phi_090_min -->); at Skarstrom's equality the closed form gives a
 product-to-feed key-component concentration ratio of 0.0054 <!-- claim: r4_G9_100 -->. At Ruthven's printed finite rates a product at the chosen purity (Skarstrom's
-drier numbers) needs 1.265 <!-- claim: r5_target_coupled --> feed volumes with the other bed supplying the purge,
-1.242 <!-- claim: r5_target_clean --> with a clean purge: inside his "one to two times", 0.25 <!-- claim: r5_moved_coupled -->
+drier numbers) needs 1.27 <!-- claim: r5_target_coupled --> feed volumes with the other bed supplying the purge,
+1.24 <!-- claim: r5_target_clean --> with a clean purge: inside his "between one and two times", 0.25 <!-- claim: r5_moved_coupled -->
 above the equilibrium boundary.**
 
 - **What the sources print:** Skarstrom's purge arithmetic (the worked R from D and P1/P0, the Fig. 3 partial-pressure
@@ -56,7 +56,7 @@ above the equilibrium boundary.**
   prescriptions (CHOSEN). The finite-rate results use these choices, and the dispersion check concerns the equilibrium
   patch with the stated pressure-step model. (3) Dispersion leaves the interior drift root unchanged when D is uniform in z
   within each step and endpoint contributions are negligible. At Pe = 53 the root moves by
-  -6.3e-5 <!-- claim: r3_pe53_shift --> (the first-order extrapolation of the shifts on n = 400, 800, 1600). (4) **V3 holds at Pe = infinity, G9's hypothesis (no dispersion):** far from the boundary the closed-form product purity G9
+  -6.3e-5 <!-- claim: r3_pe53_shift --> (the first-order extrapolation of the shifts on n = 400, 800, 1600). (4) **The closed form G9 is checked at Pe = infinity, its hypothesis (no dispersion):** far from the boundary the closed-form product purity G9
   is approached at observed order 1.01 <!-- claim: v3_order --> (inside the window fixed before the run) on the three
   finest grids, and the first-order extrapolation is within 1e-7 <!-- claim: v3_extrapolated_gap --> of G9; near the boundary the
   finite-volume cyclic steady state approaches G9 more slowly, so only the verdicts are claimed there. (5) The
