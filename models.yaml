@@ -5230,10 +5230,11 @@ models:
       Thompson, Bi and Grace merge a two-phase bubbling model, both phases axially dispersed, into a single-phase
       dispersed plug flow by averaging three parameters with the probability of turbulent flow. Their Table 1 prints
       all three models' conversions beside the data, and the single-phase limit has an exact solution. With the
-      printed Péclet coefficient that solution lies above the printed column on average by about one point or more at
-      every rounding corner and any voidage at minimum fluidization, with the expanded bed height in the Péclet
-      correlation; a Péclet number about 0.58 <!-- claim: m_star --> times as large reproduces it, and with one
-      fitted voidage the pymrm two-phase solve then reproduces the bubbling and the blended columns too. The paper's
+      printed Péclet coefficient that solution lies above the printed column on average by at least
+      0.8 <!-- claim: c1_min_mean_bed --> point at every rounding corner and any voidage at minimum fluidization, with
+      the paper's H (the expanded bed height) in the Péclet correlation; a Péclet number about
+      0.58 <!-- claim: m_star --> times as large reproduces it, and with one fitted voidage the two-phase model fits
+      the bubbling column and reproduces the held-out blended column. The paper's
       own fit of the coefficient, repeated on its printed data, gives about 0.14 <!-- claim: f_ls_eps0.50 -->. With
       first-order kinetics the blended model already leaves the band of its two end models, slightly; on the runs
       used in no fit, Table 1 does not rank it above the bubbling model.

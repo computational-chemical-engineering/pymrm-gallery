@@ -11,6 +11,7 @@ import math
 from dataclasses import dataclass, fields, replace
 
 import numpy as np
+from scipy.sparse.linalg import splu
 from scipy.optimize import minimize, minimize_scalar
 from pymrm.checks import find_roots, observed_orders
 
@@ -43,6 +44,7 @@ class Cfg:
     fv_exch_sqrt: float = 0.0     # pymrm route only: K x (1 + a / sqrt(n))
     fv_inlet: str = "danckwerts"  # pymrm route only
     fv_rate2: float = 1.0         # pymrm route only: second-order rate factor
+    fv_single: bool = False       # pymrm route only: the linear solve in single precision
     eig_kh: float = 1.0           # eigen route only: K_H factor
     fv_ladder_offset: int = 0     # pymrm route only: ladder cells n + offset while the study assumes ratio 2
 
@@ -57,8 +59,8 @@ READS = {  # study: configuration fields it reads
     "r5": {"pe_mult", "dp", "adpfr_shift", "pt_form", "pt_mean", "blend", "g2pb_shift", "eig_kh"},
     "r6": {"pe_mult", "dp", "adpfr_shift", "pt_form", "pt_mean", "g2pb_shift", "data_shift", "eig_kh"},
     "rd": {"pe_mult", "dp", "pt_form", "g2pb_shift", "adpfr_shift", "eig_kh"},
-    "fv": {"pe_mult", "dp", "pt_form", "pt_mean", "g2pb_shift", "fv_exch_sqrt", "fv_inlet", "fv_rate2", "eig_kh",
-           "fv_ladder_offset", "adpfr_shift"},
+    "fv": {"pe_mult", "dp", "pt_form", "pt_mean", "g2pb_shift", "fv_exch_sqrt", "fv_inlet", "fv_rate2", "fv_single",
+           "eig_kh", "fv_ladder_offset", "adpfr_shift"},
 }
 
 
@@ -102,7 +104,10 @@ def printed(df):
                          & (t1.quantity == q)].printed.iloc[0]) for u in US]
                for q in ("data", "GBT", "G2PB", "ADPFR")} for kr in KR}
     kr_half = {kr: _num(s)[1] for kr, s in zip(KR, sorted(set(t1.k_r_per_s), key=float))}
-    return dict(p=p, half=half, T1=T1, KR=KR, US=US, kr_half=kr_half, uc_mean=text["mean U_c (Fig. 2 caption)"],
+    uh = {_num(s)[1] for s in t1.U_m_per_s}
+    if len(uh) != 1:
+        raise RuntimeError("U is not printed to one number of decimals in Table 1")
+    return dict(p=p, half=half, T1=T1, KR=KR, US=US, kr_half=kr_half, U_half=uh.pop(), uc_mean=text["mean U_c (Fig. 2 caption)"],
                 uc_text=text["U_c (text, Fig. 2 assumption)"], sigma=text["sigma (text and Fig. 2 caption)"],
                 Dt_text=text["column diameter (text)"] / 1000.0)
 
@@ -205,37 +210,52 @@ def ident(PR, cfg=C0):
 
 # ------------------------------------------------------------------ R2: the ADPFR column (C1)
 def _corner_params(PR, p):
+    """All rounding corners: the 11 shared constants, each k_r on its own sign, and U (one sign for every row)."""
     ck = ["fPe", "Dm", "dp", "mu", "rhog", "rhos", "Dt", "Ms0", "db", "fc", "g"]
-    signs = np.array(list(itertools.product((-1.0, 1.0), repeat=len(ck) + 1)))
+    nk = len(PR["KR"])
+    signs = np.array(list(itertools.product((-1.0, 1.0), repeat=len(ck) + nk + 1)))
     q = dict(p)
     for j, k in enumerate(ck):
         q[k] = p[k] + signs[:, j] * PR["half"][k]
-    return q, signs[:, -1]
+    return q, signs[:, len(ck):len(ck) + nk], signs[:, -1]
 
 
-def c1_scan(PR, p, h_pe="bed", eps_grid=None, T1=None):
-    """Minimum over the 8192 rounding corners (13 printed inputs, one corner for all rows) and eps_mf of the mean
-    excess of the closed form over the 11 printed ADPFR entries below 100; the printed ADPFR column is taken as exact
-    (its own half unit is the 0.5 threshold). Also the row-wise smallest excess and the largest count within 0.5."""
-    q, skr = _corner_params(PR, p)
+def c1_scan(PR, p, h_pe="bed", eps_grid=None, T1=None, u_corners=True):
+    """Minimum over the rounding corners (the 11 shared printed inputs, each k_r and U, all on their half units) and
+    eps_mf of the mean excess of the closed form over the 11 printed ADPFR entries below 100; the printed ADPFR column
+    is taken as exact (its own half unit is the 0.5 threshold). Each row's X depends on its own U only and decreases
+    with U (asserted at every scanned corner and eps_mf), so one sign of U for all six values gives the exact minimum
+    over independent signs of the six. Also the row-wise smallest excess, the largest count within 0.5, the corner
+    count (the length of the scanned array) and the largest dX/dU over rows, corners and eps_mf [per m/s].
+    ``u_corners=False`` keeps U at its printed values (the other 13 inputs still on their corners): the scan that the
+    independent check values were computed for."""
+    q, skr, sU = _corner_params(PR, p)
     T1 = PR["T1"] if T1 is None else T1
     eps_grid = np.linspace(*EPS_WIN, 21) if eps_grid is None else np.atleast_1d(eps_grid)
-    best_n, worst, per_eps = 0, np.inf, []
+    uh = PR["U_half"] if u_corners else 0.0
+    best_n, worst, per_eps, dxdu = 0, np.inf, [], -np.inf
     for e in eps_grid:
-        cnt = np.zeros(len(skr))
-        sexc = np.zeros(len(skr))
+        cnt = np.zeros(len(sU))
+        sexc = np.zeros(len(sU))
         for kr in PR["KR"]:
-            krv = kr + skr * PR["kr_half"][kr]
+            krv = kr + skr[:, PR["KR"].index(kr)] * PR["kr_half"][kr]
             for i, U in enumerate(PR["US"]):
                 pv = T1[kr]["ADPFR"][i]
-                x = 100.0 * M.x_adpfr(q, krv, U, e, h_pe=h_pe)
+                x = 100.0 * M.x_adpfr(q, krv, U + sU * uh, e, h_pe=h_pe)
+                if u_corners:
+                    xo = 100.0 * M.x_adpfr(q, krv, U - sU * uh, e, h_pe=h_pe)   # the other end of the same U interval
+                    xc = 100.0 * M.x_adpfr(q, krv, U, e, h_pe=h_pe)
+                    if not (np.all(sU * (x - xc) < 0) and np.all(sU * (xc - xo) < 0)):
+                        raise RuntimeError("C1 scan: X does not decrease with U at every corner")
+                    dxdu = max(dxdu, float(((x - xo) / (2.0 * uh * sU)).max()))
                 cnt += (x >= 99.5) if pv == 100 else (np.abs(x - pv) <= 0.5)
                 if pv < 100:
                     worst = min(worst, float((x - pv).min()))
                     sexc += x - pv
         best_n = max(best_n, int(cnt.max()))
         per_eps.append(float((sexc / 11.0).min()))
-    return dict(min_mean=min(per_eps), per_eps=np.array(per_eps), rowwise_min=worst, count_max=best_n)
+    return dict(min_mean=min(per_eps), per_eps=np.array(per_eps), rowwise_min=worst, count_max=best_n,
+                n_corners=len(sU), dxdu_max=dxdu)
 
 
 def m_window(PR, p, e, T1):
@@ -254,6 +274,23 @@ def m_window(PR, p, e, T1):
                     return np.nan, np.nan        # this entry cannot be reached for m in [0.05, 5]: no window
                 store.append(r["roots"][0])
     return max(lo), min(hi)
+
+
+def sc10_eps(PR, p, T1):
+    """The eps_mf at which the Schmidt-number factor 10^-0.2317 enters (lower edge) and leaves (upper edge) the window
+    of the Pe multiplier m that reproduces all twelve ADPFR entries. Both window edges fall with eps_mf, so where the
+    factor lies outside the window over the whole eps_mf range the crossing is at or beyond the range end, and that
+    end is returned."""
+    m10 = 10.0 ** -0.2317
+    out = []
+    for idx in (0, 1):
+        def f(e_):
+            return m_window(PR, p, e_, T1)[idx] - m10
+        r = find_roots(f, *EPS_WIN, n_scan=5)
+        if len(r["roots"]) > 1:
+            raise RuntimeError(f"sc10 window edge {idx}: {len(r['roots'])} roots")
+        out.append(r["roots"][0] if r["roots"] else (EPS_WIN[1] if f(EPS_WIN[0]) > 0 else EPS_WIN[0]))
+    return tuple(out)
 
 
 def r2(PR, cfg=C0):
@@ -280,6 +317,8 @@ def r2(PR, cfg=C0):
         out[f"c1_margin_{h}"] = s["min_mean"] - C1_MIN
         out[f"c1_rowwise_min_{h}"] = s["rowwise_min"]
         out[f"c1_count_max_{h}"] = s["count_max"]
+        if h == "bed":
+            out["c1_n_corners"], out["c1_dxdu_max"] = s["n_corners"], s["dxdu_max"]
         out[f"_per_eps_{h}"] = s["per_eps"]
         # where an alternative reading flips the verdict: the eps_mf at which the corner minimum crosses 0.5
         if s["min_mean"] < C1_MIN:
@@ -293,6 +332,7 @@ def r2(PR, cfg=C0):
     out["w_union_lo"] = min(out[f"w_lo_eps{e:.2f}"] for e in (0.40, 0.50, 0.60))
     out["w_union_hi"] = max(out[f"w_hi_eps{e:.2f}"] for e in (0.40, 0.50, 0.60))
     out["m_sc10"] = 10.0 ** -0.2317
+    out["sc10_eps_lo"], out["sc10_eps_hi"] = sc10_eps(PR, p, T1)
     out["m_sc10_in_window"] = min(out["m_sc10"] - out["w_union_lo"], out["w_union_hi"] - out["m_sc10"])
     # break-plan value: mean excess at m = 0.58, eps_mf 0.50
     exc, n = [], 0
@@ -304,6 +344,8 @@ def r2(PR, cfg=C0):
             if pv < 100:
                 exc.append(x - pv)
     out["_k_c1_count"], out["_k_c1_mean"] = n, float(np.mean(exc))
+    s0 = c1_scan(PR, p, "bed", T1=T1, u_corners=False)         # U at its printed values: what the check values cover
+    out["_c1u_min_mean"], out["_c1u_rowwise"], out["_c1u_count"] = s0["min_mean"], s0["rowwise_min"], s0["count_max"]
     return out
 
 
@@ -549,7 +591,8 @@ def _densities(PR, p, es):
 
 # ------------------------------------------------------------------ pymrm: ladder, Table 1 values, second order
 def _fv(ph, n, cfg):
-    return M.TwoPhaseFV(ph, n, inlet=cfg.fv_inlet, exch_sqrt=cfg.fv_exch_sqrt, rate2_scale=cfg.fv_rate2)
+    return M.TwoPhaseFV(ph, n, inlet=cfg.fv_inlet, exch_sqrt=cfg.fv_exch_sqrt, rate2_scale=cfg.fv_rate2,
+                       single=cfg.fv_single)
 
 
 def _x2nd(ph, n, cfg):
@@ -557,6 +600,15 @@ def _x2nd(ph, n, cfg):
     s1 = fv.solve()
     s2 = fv.solve2(s1.C)
     return s2.X, s2.nit, s2.companion()
+
+
+def _refine_change(sol):
+    """Relative change of the balance gap under one step of iterative refinement (double-precision residual, the
+    solve's own LU)."""
+    fv = sol.fv
+    C = sol.C.ravel()
+    C1 = C + splu(fv.lin).solve(-fv.t - fv.lin @ C)
+    return abs(M.FVSolution(fv, C1.reshape(fv.n, 2), 1, 0).companion() / sol.companion() - 1.0)
 
 
 def fv_study(PR, cfg=C0, F=None, figure=False):
@@ -589,12 +641,22 @@ def fv_study(PR, cfg=C0, F=None, figure=False):
         out[f"v2_ratio_{lab}"] = gap / allow
         out[f"v2_gap_{lab}"] = gap
         out[f"_xs_{lab}"] = xs
+        ns_ = np.array(sorted(sols))
+        gaps_ = np.array([sols[n_].companion() for n_ in ns_])
+        out[f"_v3_ns_{lab}"], out[f"_v3_gaps_{lab}"] = ns_, gaps_
+        out[f"_v3_exp_{lab}"] = float(np.log(gaps_[-1] / gaps_[0]) / np.log(ns_[-1] / ns_[0]))
+        out[f"_v3_refine_{lab}"] = _refine_change(sols[ns_[-1]])
         out[f"v1_diff_over_roundoff_{lab}"] = abs(xs[-1] - xs[-2]) / max(sols[max(sols)].companion(), 1e-16)
         v2.append(gap / allow)
         if figure and lab in ("G2PB", "GBT"):
             out[f"_profile_{lab}"] = (sols[1000].fv.x_c, sols[1000].C, M.two_phase_exact(ph)["profile"])
     allo = np.concatenate([out[f"v1_orders_{lab}"] for lab in models])
     out["v1_order_min"], out["v1_order_max"] = float(allo.min()), float(allo.max())
+    gall = np.concatenate([out[f"_v3_gaps_{lab}"] for lab in models])
+    out["v3_n_missed"], out["v3_n_pairs"] = int(np.sum(gall > 1e-12)), len(gall)      # the planned round-off bound
+    ex_ = [out[f"_v3_exp_{lab}"] for lab in models]
+    out["v3_exp_min"], out["v3_exp_max"] = min(ex_), max(ex_)
+    out["v3_refine_change_max"] = max(out[f"_v3_refine_{lab}"] for lab in models)
     out["v2_ratio_max"] = max(v2)
     out["v1_diff_over_roundoff_min"] = min(out[f"v1_diff_over_roundoff_{lab}"] for lab in models)
     # V4: the 36 Table 1 values at n = 2000 against the eigen route at (m*, eps*)
@@ -695,9 +757,9 @@ def check_rows(PR, base, fit_ref):
         cv[f"A_count_m1_eps{e}_plus1"] = R2[f"a_count_m1_eps{e:.2f}"] + 1
         cv[f"A_min_excess_pts_m1_eps{e}"] = R2[f"a_min_excess_eps{e:.2f}"]
         cv[f"A_mean_excess_pts_m1_eps{e}"] = R2[f"a_mean_excess_eps{e:.2f}"]
-    cv["A_count_m1_max_over_corners_and_eps_plus1"] = R2["c1_count_max_bed"] + 1
-    cv["A_min_excess_pts_over_corners_and_eps_rowwise"] = R2["c1_rowwise_min_bed"]
-    cv["A_C1_mean_excess_pts_min_over_corners_and_eps"] = R2["c1_min_mean_bed"]
+    cv["A_count_m1_max_over_corners_and_eps_plus1"] = R2["_c1u_count"] + 1
+    cv["A_min_excess_pts_over_corners_and_eps_rowwise"] = R2["_c1u_rowwise"]
+    cv["A_C1_mean_excess_pts_min_over_corners_and_eps"] = R2["_c1u_min_mean"]
     for e in (0.4, 0.5, 0.6):
         cv[f"W_all12_m_lo_eps{e}"], cv[f"W_all12_m_hi_eps{e}"] = R2[f"w_lo_eps{e:.2f}"], R2[f"w_hi_eps{e:.2f}"]
     cv["W_union_hi_minus_1"] = 1.0 - R2["w_union_hi"]

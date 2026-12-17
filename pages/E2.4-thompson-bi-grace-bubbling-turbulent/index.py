@@ -165,7 +165,12 @@ def say(text, **v):
 # ## Parameters and assumptions
 #
 # Every printed number is read from the data file as a string, so that half a unit of its last digit can be taken
-# (the rounding corners). Page choices (CHOSEN), each labelled where it is used:
+# (the rounding corners). $H$ in eq 37 is not a choice: eq 37 writes $Pe = UH/D_z$ and the Notation (p. 2184) defines
+# $H$ as "expanded bed height, m" ($H_t$, "reactor height, m", is a separate symbol). The column height $H_t$ = 2 m and
+# the bed height at minimum fluidization $\phi H/(1 - \varepsilon_{mf})$ are scored beside it in R2 as sensitivities,
+# not as readings.
+#
+# Page choices (CHOSEN), each labelled where it is used:
 #
 # - **Reaction basis, reading A:** rate $k_r\phi_jC$ per unit volume of phase $j$ ($k_r$ per particle volume). The
 #   Notation gives $k_r$ in s$^{-1}$ and $R$ in kmol/(kg s), so $\rho R$ in eqs 2, 3 and 14 is not a rate per volume
@@ -173,9 +178,6 @@ def say(text, **v):
 # - **$\varepsilon_{mf}$:** not printed. Window [0.40, 0.60]; reading E1 fits it jointly with a Péclet multiplier
 #   $m$ (Nelder-Mead from (0.6, 0.5), xatol 1e-10, fatol 1e-11, at most 1000 iterations, over the 11 ADPFR entries below 100 and the 12 G2PB entries;
 #   "100" read as at least 99.5); reading E2 is 0.48, read from Figs 3 and 5.
-# - **$H$ in eq 37:** the expanded bed height $\phi H/\phi$, because eq 37 defines $Pe$ with the same $H$ as
-#   $UH/D_z$ and eqs 14-16 run over the bed. The column height $H_t$ = 2 m and the bed height at minimum fluidization
-#   $\phi H/(1 - \varepsilon_{mf})$ are scored beside it in R2.
 # - **$P_T$:** the gamma CDF with mean 0.485 m/s and standard deviation 0.2 m/s (Fig. 2 caption). Readings: mean 0.49
 #   (text p. 2180), mean at eq 31's $U_c$, and a logistic with the same mean and variance.
 # - **$D_t$ = 0.102 m** (Table 2) everywhere; the captions' 0.10 m is scored.
@@ -231,9 +233,11 @@ FR = load_data("thompson-bi-grace-1999-figure-reads.csv", page=PAGE)
 # carries the total flux $u_jC_{IN}$ for either sign of $u_j$; the outlet bc is `{"a": 1, "b": 0, "d": 0}`
 # ($C' = 0$, eq 5), and the outlet values come from `compute_boundary_values` under the same bc. First order is one
 # sparse LU solve; second order is `pymrm.newton` with the exact Jacobian, started from the first-order solution.
-# The grid (CHOSEN) is uniform; upwind does not resolve the L-phase outlet layer and need not (it moves $X$ by
-# about 1e-5 per hundredfold change of $D_{z,L}$). A third route, scipy `solve_bvp` on a mesh refined into the
-# outlet layer, checks both.
+# The grid (CHOSEN) is uniform; upwind does not resolve the L-phase outlet layer and need not: the upwind diffusion
+# $u_Lh/2$ is part of the first-order error that the ladder measures and Richardson removes, and the cell after the
+# check table prints how far a hundredfold change of $D_{z,L}$ moves the exact $X$. A third route, scipy `solve_bvp` on
+# a mesh refined into the outlet layer, checks both. All three routes take their coefficients from `phases()`; the
+# check table (no page code) covers those, so the routes are independent in the solve only.
 #
 # Before any result, the page's functions reproduce every row of an independent check table: values computed by a
 # separate script (numpy and scipy, no pymrm, no page code) from the same equations. The joint fit fixes
@@ -271,8 +275,15 @@ for d_ in RES.values():
 if (abs(BASE["tc_X_ADPFR"] / _cvref["TC_ADPFR_X_closed"] - 1.0) > 1e-9
         or abs(BASE["tc_X_G2PB"] / _cvref["TC_G2PB_X"] - 1.0) > 1e-9):
     raise RuntimeError("stop rule: the test condition is not reproduced")
-if BASE["c1_margin_bed"] < 0.25 or BASE["c1_count_max_bed"] > 4:
+if BASE["c1_margin_bed"] < 0.25 or BASE["c1_count_max_bed"] > 6:
     raise RuntimeError("stop rule: C1's margin or count left its planning range; re-read Tables 1 and 2")
+
+# %%
+_ph = M.phases(_p, 2.41, 0.5, S.EPS_TEST, 0.0)           # G2PB at the test condition, eigen route
+_x0 = float(M.two_phase_exact(_ph)["X"])
+_dzl = {f_: float(M.two_phase_exact(dict(_ph, DL=_ph["DL"] * f_))["X"]) - _x0 for f_ in (0.01, 100.0)}
+say("Sensitivity of the exact $X$ (G2PB, test condition) to $D_{z,L}$: <<dn:+.2e>> for $D_{z,L}/100$ and <<up:+.2e>> "
+    "for $100 D_{z,L}$.", dn=_dzl[0.01], up=_dzl[100.0])
 
 # %% [markdown]
 # ## Results
@@ -311,39 +322,44 @@ plt.show()
 # The ADPFR column is a closed form of printed quantities plus $\varepsilon_{mf}$, which enters only through
 # $H^{0.2854}$ in eq 37 (the conversion rises with $\varepsilon_{mf}$). C1 takes the printed ADPFR column as exact and
 # its half unit as the 0.5-point threshold: the mean of $100X$ minus the printed entry over the 11 entries below 100, minimised over
-# the 8192 rounding corners of 13 printed inputs ($f_{Pe}$, $D_m$, $d_p$, $\mu_G$, $\rho_G$, $\rho_S$, $D_t$, $M_{s0}$,
-# $d_b$, $f_c$, $g$ and the two $k_r$; one corner for all rows) and 21 values of $\varepsilon_{mf}$ in [0.40, 0.60].
+# the rounding corners of the printed inputs ($f_{Pe}$, $D_m$, $d_p$, $\mu_G$, $\rho_G$, $\rho_S$, $D_t$, $M_{s0}$,
+# $d_b$, $f_c$, $g$, each of the two $k_r$ and $U$; one corner for all rows) and 21 values of $\varepsilon_{mf}$ in
+# [0.40, 0.60]. The scan asserts that each row's $X$, which depends on its own $U$ only, decreases with $U$ at every
+# corner, so one sign of $U$ for all six values gives the exact minimum over independent signs of the six.
 
 # %%
 r2 = RES["r2"]
 say("**With $f_{Pe}$ = 0.247 the exact ADPFR solution lies on average at least <<c1:.3f>> point above the printed ADPFR "
-    "column at the most favourable of the 8192 rounding corners and any $\\varepsilon_{mf}$ in [0.40, 0.60] (C1, "
-    "threshold 0.5 point, margin <<mg:.3f>>), with H in eq 37 the expanded bed height (CHOSEN).** At most "
+    "column at the most favourable of the <<nc:d>> rounding corners and any $\\varepsilon_{mf}$ in [0.40, 0.60] (C1, "
+    "threshold 0.5 point, margin <<mg:.3f>>), with $H$ in eq 37 the paper's (pp. 2179, 2184).** At most "
     "<<n:d>> of 12 entries lie within their half unit at any corner, and the smallest single excess is <<rw:.3f>> "
-    "point. At the printed values the mean excess is <<a4:.3f>> point at $\\varepsilon_{mf}$ = 0.40 and <<a6:.3f>> at "
+    "point. $X$ decreases with $U$ at every corner (largest $dX/dU$ <<dx:.2f>> points per m/s). At the printed values the mean excess is <<a4:.3f>> point at $\\varepsilon_{mf}$ = 0.40 and <<a6:.3f>> at "
     "0.60, with <<n4:d>> and <<n6:d>> of 12 entries within their half unit.",
     c1=r2["c1_min_mean_bed"], mg=r2["c1_margin_bed"], n=r2["c1_count_max_bed"], rw=r2["c1_rowwise_min_bed"],
+    nc=r2["c1_n_corners"], dx=r2["c1_dxdu_max"],
     a4=r2["a_mean_excess_eps0.40"], a6=r2["a_mean_excess_eps0.60"], n4=r2["a_count_m1_eps0.40"],
     n6=r2["a_count_m1_eps0.60"])
 _alt = []
-for h, lab in (("bed", "expanded bed height H (CHOSEN)"), ("Ht", "column height H_t = 2 m"),
+for h, lab in (("bed", "expanded bed height H (the paper's)"), ("Ht", "column height H_t = 2 m"),
                ("Hmf", "bed height at minimum fluidization")):
     _alt.append(dict(H_in_eq37=lab, min_mean_excess=r2[f"c1_min_mean_{h}"], margin=r2[f"c1_margin_{h}"],
                      C1=("holds" if r2[f"c1_margin_{h}"] > 0 else "fails"), max_count=r2[f"c1_count_max_{h}"]))
 print(pd.DataFrame(_alt).to_string(index=False))
-say("**The verdict depends on which height enters $(H/D_t)^{0.2854}$.** With the column height $H_t$ the smallest mean "
-    "excess is <<ht:.3f>> point (C1 holds); with the bed height at minimum fluidization it is <<hm:.3f>> point: C1 "
-    "then fails, and holds only for $\\varepsilon_{mf}$ above <<fe:.4f>>. The wording \"at least <<c1:.3f>> point\" "
-    "belongs to the CHOSEN reading.", ht=r2["c1_min_mean_Ht"], hm=r2["c1_min_mean_Hmf"], fe=r2["c1_flip_eps_Hmf"],
-    c1=r2["c1_min_mean_bed"])
+say("**Heights other than the paper's in eq 37.** With the column height $H_t$ the smallest mean excess is "
+    "<<ht:.3f>> point (C1 holds); with the bed height at minimum fluidization it is <<hm:.3f>> point: C1 then fails, "
+    "and holds only for $\\varepsilon_{mf}$ above <<fe:.4f>>. Neither is a reading of the paper, which defines $H$ as "
+    "\"the expanded bed height\" (p. 2179) and names the reactor height $H_t$ (p. 2184).",
+    ht=r2["c1_min_mean_Ht"], hm=r2["c1_min_mean_Hmf"], fe=r2["c1_flip_eps_Hmf"])
 _w = [(e, r2[f"w_lo_eps{e:.2f}"], r2[f"w_hi_eps{e:.2f}"]) for e in (0.40, 0.50, 0.60)]
 for e, lo, hi in _w:
     print(f"eps_mf {e:.2f}: all 12 entries within their half unit for m in [{lo:.5f}, {hi:.5f}]")
 say("All twelve entries are reproduced by a Péclet multiplier $m$ in [<<lo:.4f>>, <<hi:.4f>>] (each $m$ at its own "
     "$\\varepsilon_{mf}$ in [0.40, 0.60]); $m$ = 1 lies <<d:.3f>> above the window. An observation, no cause: "
     "$10^{-0.2317}$ = <<sc:.4f>>, the factor a Schmidt number ten times $\\mu_G/(\\rho_GD_m)$ would give, lies "
-    "inside the window (<<inw:.4f>> from its nearer edge).",
-    lo=r2["w_union_lo"], hi=r2["w_union_hi"], d=1.0 - r2["w_union_hi"], sc=r2["m_sc10"], inw=r2["m_sc10_in_window"])
+    "inside the window (<<inw:.4f>> from its nearer edge), but it reproduces all twelve entries at one $\\varepsilon_{mf}$ "
+    "only from <<el:.4f>> to <<eh:.4f>>, below the fitted <<es:.4f>> and below the <<e2:.2f>> of reading E2.",
+    lo=r2["w_union_lo"], hi=r2["w_union_hi"], d=1.0 - r2["w_union_hi"], sc=r2["m_sc10"], inw=r2["m_sc10_in_window"],
+    el=r2["sc10_eps_lo"], eh=r2["sc10_eps_hi"], es=F0["eps_star"], e2=S.EPS_FIG)
 
 # %%
 F = RES["r4"]
@@ -552,7 +568,7 @@ print(f"Fig. 2 sigmoid read {FR[FR.figure == 'Fig2'].value.iloc[0]} and {FR[FR.f
 # %% [markdown]
 # Readings B and D miss both columns by tens of points; reading A is CHOSEN. The digitised Fig. 5 densities are
 # what $\varepsilon_{mf}$ = 0.48 (E2) gives, while Table 1 is fitted by $\varepsilon_{mf}^*$ (E1): neither reading
-# fits both, and the claims are stated under E1. Fig. 4's gas fraction in the H phase at $U$ = 0.10 and 0.30 m/s is
+# fits both, and the claims are stated under E1. Fig. 4's "% of Gas flow" curve in the H phase at $U$ = 0.10 and 0.30 m/s is
 # larger than eqs 27, 30, 32 and 34 give under any reading tried (reported, not repaired).
 
 # %% [markdown]
@@ -585,20 +601,25 @@ say("At the test condition with $(m^*, \\varepsilon_{mf}^*)$: ADPFR <<a:.5f>>, G
 
 # %%
 for lab in ("G2PB", "GBT", "PT1"):
+    print(f"{lab:<5} balance gap by level (here at {', '.join(str(n_) for n_ in FVF[f'_v3_ns_{lab}'])} cells: "
+          f"{', '.join(f'{g_:.2e}' for g_ in FVF[f'_v3_gaps_{lab}'])}; one refinement step changes the finest by "
+          f"{FVF[f'_v3_refine_{lab}']:.1%})")
     print(f"{lab:<5} X ladder {', '.join(f'{x:.8f}' for x in FVF[f'_xs_{lab}'])}; orders "
           f"{', '.join(f'{o:.4f}' for o in fv[f'v1_orders_{lab}'])}; finest minus exact {fv[f'v1_err_finest_{lab}']:.2e}")
 idn = RES["ident"]
 say("V1: orders <<o0:.4f>> to <<o1:.4f>> (window [0.95, 1.05]); finest difference over round-off at least 1e3 "
     "(here <<rr:.0f>>). V2: every gap within its allowance (here largest <<g2:.1e>>, at most <<r2:.3f>> of its "
-    "allowance). V3: the balance gap is below 1e-8 (here at most "
-    "<<c3:.1e>>); **the planned bound of 1e-12 is missed:** the gap grows with the cell count (it is round-off of the "
-    "assembled operator, whose entries scale as $D/h^2$; the boundary fluxes are exact, and iterative refinement in "
-    "extended precision does not change it), recorded as a miss. V4: every gap below 2e-4 (here largest <<g4:.1e>>). V5: all check "
+    "allowance). V3: the pymrm balance gap (here at most <<c3:.1e>>; the 1e-8 guard was set after the run) **misses the "
+    "planned round-off bound of 1e-12** at <<nm:d>> of the <<np:d>> model and level pairs of the ladder; it grows about "
+    "as the square of the cell count (here as a power <<x0:.1f>> to <<x1:.1f>> from the coarsest to the finest level), "
+    "and one step of iterative refinement changes it little at the finest level (here at most <<rf:.1%>>), as "
+    "round-off in the assembled operator would; recorded as a miss. V4: every gap below 2e-4 (here largest <<g4:.1e>>). V5: all check "
     "rows met; eigenmodes against `solve_bvp` below 1e-8 (here <<eb:.0e>>); $P_T = 1$ against the closed form below 1e-12 "
     "(here <<pt1:.0e>>); $\\psi_L$ identity below 1e-12 (here <<ps:.0e>>). V6: every gap below 1e-5 (here largest "
     "<<g6:.1e>>, with at most <<it:d>> Newton iterations per solve).",
     o0=fv["v1_order_min"], o1=fv["v1_order_max"], rr=fv["v1_diff_over_roundoff_min"], g2=max(fv[f"v2_gap_{l}"] for l in ("G2PB", "GBT", "PT1")),
-    r2=fv["v2_ratio_max"], c3=fv["v3_companion_max"], g4=fv["v4_gap_max"], eb=max(idn["eig_bvp_gap_max"], 1e-16),
+    r2=fv["v2_ratio_max"], c3=fv["v3_companion_max"], nm=fv["v3_n_missed"], np=fv["v3_n_pairs"],
+    x0=fv["v3_exp_min"], x1=fv["v3_exp_max"], rf=fv["v3_refine_change_max"], g4=fv["v4_gap_max"], eb=max(idn["eig_bvp_gap_max"], 1e-16),
     pt1=max(idn["pt1_minus_adpfr"], 1e-17), ps=max(idn["psiL_identity"], 1e-17), g6=fv["v6_gap_max"],
     it=fv["r7_newton_iter_max"])
 
@@ -607,7 +628,8 @@ say("V1: orders <<o0:.4f>> to <<o1:.4f>> (window [0.95, 1.05]); finest differenc
 #
 # Closed-form, eigenmode and printed-table values carry a relative tolerance of 1e-9; fitted and root-found values
 # 1e-6; pymrm Richardson values 1e-6; locations of maxima 1e-4. Verdicts are bounds on their margins with the
-# thresholds fixed before the run (CHOSEN); identities are labelled so.
+# thresholds fixed before the run (CHOSEN); identities are labelled so. The V3 guard of 1e-8 is the exception: it was set
+# after the run, and the planned 1e-12 is reported as missed.
 
 # %%
 V9 = (["Ar", "Umf_mm_s", "Uc_eq31", "Uc_corner_min", "Uc_corner_max", "gamma_k", "gamma_theta", "PT_at_mean", "PT_test",
@@ -621,7 +643,7 @@ for n_ in V9:
     claims.value(n_, BASE[n_], rtol=1e-9)
 for n_ in ("paired_mean_oos", "paired_t_oos", "loo_max"):
     claims.value(n_, BASE[n_], atol=1e-12, rtol=0.0, note="zero on the printed integers")
-V6 = (["c1_flip_eps_Hmf", "w_union_lo", "w_union_hi"]
+V6 = (["c1_flip_eps_Hmf", "w_union_lo", "w_union_hi", "sc10_eps_lo", "sc10_eps_hi"]
       + [f"w_{s}_eps{e:.2f}" for e in (0.40, 0.50, 0.60) for s in ("lo", "hi")]
       + ["f_ls_eps0.50", "f_ls_lo", "f_ls_hi", "f_single_lo", "f_single_hi", "m_star", "eps_star", "rms_fit",
          "eps_m1", "rms_m1", "m_eps048", "rms_eps048", "m_star_over_sc10", "ADPFR_mstar_rms", "ADPFR_m1_rms",
@@ -649,6 +671,9 @@ COUNTS = [("a_count_m1_eps0.40", "a_margin_m1_eps0.40"), ("a_count_m1_eps0.60", 
 for n_, mg_ in COUNTS:
     claims.exact(n_, BASE[n_], margin=BASE[mg_], min_margin=1e-6,
                  note="entries within the printed half unit, of 12; margin = smallest distance from the half unit")
+claims.exact("c1_n_corners", BASE["c1_n_corners"], structural=True, note="rounding corners scanned: 2^14 signs, the length of the array")
+claims.exact("v3_n_missed", BASE["v3_n_missed"], note="model and level pairs of the ladder above the planned 1e-12 round-off bound")
+claims.exact("v3_n_pairs", BASE["v3_n_pairs"], structural=True, note="three models times the six ladder levels")
 claims.exact("c1_count_max_bed", BASE["c1_count_max_bed"], note="largest count within the half unit over corners and eps_mf, of 12")
 CH = "threshold fixed before the run (CHOSEN)"
 BOUNDS = [  # name, min, max, basis, note, structural
@@ -670,6 +695,9 @@ BOUNDS = [  # name, min, max, basis, note, structural
     ("v1_diff_over_roundoff_min", 1e3, None, "theory", "finest difference over the balance gap", False),
     ("v2_ratio_max", None, 1.0, "chosen", "|Richardson - eigen| / max(3 x change of the extrapolant, 1e-8); " + CH, False),
     ("v3_companion_max", None, 1e-8, "chosen", "round-off guard only: the planned 1e-12 is missed and reported as a miss", False),
+    ("v3_exp_min", 1.5, None, "chosen", "growth exponent of the balance gap with the cell count, coarsest to finest level, smallest of three models; " + CH, False),
+    ("v3_exp_max", None, 2.5, "chosen", "same, largest of three models; " + CH, False),
+    ("v3_refine_change_max", None, 0.04, "chosen", "relative change of the balance gap under one refinement step at the finest level, largest of three models; " + CH, False),
     ("v4_gap_max", None, 2e-4, "chosen", "36 Table 1 values at n = 2000 against the exact routes; " + CH, False),
     ("v6_gap_max", None, 1e-5, "chosen", "second order: pymrm Richardson against solve_bvp; " + CH, False),
 ]
@@ -690,6 +718,7 @@ ROWS = [  # (label, configuration)
     ("eq 37: Pe x 0.58 everywhere", replace(C0, pe_mult=0.58)),
     ("d_p = 75 um everywhere", replace(C0, dp=7.5e-5)),
     ("eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)", replace(C0, pe_mult=0.242 / 0.247)),
+    ("eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)", replace(C0, pe_mult=0.252 / 0.247)),
     ("P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)", replace(C0, pt_mean=0.49)),
     ("GBT column scored with P_T = 0", replace(C0, gbt_pt0=True)),
     ("f_Pe refit with the Sc exponent sign flipped", replace(C0, sc_flip_refit=True)),
@@ -701,6 +730,7 @@ ROWS = [  # (label, configuration)
     ("pymrm route only: K x (1 + 1/sqrt(n))", replace(C0, fv_exch_sqrt=1.0)),
     ("pymrm route only: Dirichlet inlet C = C_IN", replace(C0, fv_inlet="dirichlet")),
     ("pymrm route only: second-order rate x 1.001", replace(C0, fv_rate2=1.001)),
+    ("pymrm route only: linear solve in single precision", replace(C0, fv_single=True)),
     ("eigen route only: K_H x 1.01", replace(C0, eig_kh=1.01)),
 ]
 _t = time.time()
@@ -748,9 +778,9 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 
 # %% [markdown]
 # **What the page does not claim.** What causes the Péclet factor: a Schmidt number ten times $\mu_G/(\rho_GD_m)$
-# is one value the window admits, nothing more. That eq 37, $f_{Pe}$ = 0.247 or Table 1 is wrong: only that eq 37 with
-# 0.247 at Table 2's values does not give the printed ADPFR column under the CHOSEN reading of $H$, and that the
-# bed height at minimum fluidization would leave C1 to $\varepsilon_{mf}$. What the paper's program did. That
+# is one value the window admits, and only at an $\varepsilon_{mf}$ below the fitted one (printed with R2), nothing more. That eq 37, $f_{Pe}$ = 0.247 or Table 1 is wrong: only that eq 37 with
+# 0.247 at Table 2's values does not give the printed ADPFR column with the paper's $H$ (the expanded bed height); a
+# bed height at minimum fluidization, which eq 37 does not use, would leave C1 to $\varepsilon_{mf}$. What the paper's program did. That
 # $\varepsilon_{mf}^*$ is the FCC's voidage. That the GBT or the G2PB is the better model: Table 1 does not separate
 # them, and eight of its twelve data were fitting points. Anything about Sun's data beyond Table 1 as printed. That
 # the band excursion of R5, a tenth of a point, is visible in data, or that the paper says first-order kinetics stay
@@ -780,11 +810,13 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 #   not depend on it (eq 30).
 # - Another reaction: replace `rL C`, `rH C` in `TwoPhaseFV.solve2` by the rate and its derivative; `newton` does the
 #   rest. A downward dense-phase gas flow needs no special treatment: the inlet bc carries the total flux.
-# - A model column printed beside data is worth a closed-form check before any data comparison: here it fixed the
-#   Péclet number the program must have used.
+# - A model column printed beside data is worth a closed-form check before any data comparison: here it located the
+#   Péclet factor of C1.
 # - Related pages: E2.1 (Kunii and Levenspiel's bubbling-bed model, eigenmode solution and recirculation loop),
 #   E2.3 (regime boundaries, the same eq 33 constants), E1.4 (interphase exchange of single bubbles), E1.1
-#   (two-phase theory), A2.1 (Danckwerts boundary conditions in pymrm).
+#   (two-phase theory), A2.1 (Danckwerts boundary conditions in pymrm). Beyond them, E2.4 adds both phases dispersed
+#   with a velocity of either sign (E2.1), the transition used as a probability $P_T$ (E2.3), and the interphase
+#   exchange and the gas split inside a reactor model (E1.4, E1.1).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

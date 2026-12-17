@@ -44,7 +44,7 @@ def closures(p, U, eps_mf, m=1.0, h_pe="bed", sc_sign=1.0):
     m : float, optional
         Multiplier on the Peclet number of eq 37 (1 = as printed).
     h_pe : {"bed", "Ht", "Hmf"}, optional
-        Which height enters the factor (H/D_t)^0.2854 of eq 37: the expanded bed height H (CHOSEN), the column
+        Which height enters the factor (H/D_t)^0.2854 of eq 37: the expanded bed height H (the paper's), the column
         height H_t (``p["Ht"]``, needed only for this reading), or the bed height at minimum fluidization
         phi H/(1 - eps_mf).
     sc_sign : float, optional
@@ -237,11 +237,13 @@ class TwoPhaseFV:
         Grid-dependent factor (1 + exch_sqrt / sqrt(n)) on K_L and K_H (defect; 0 is the model).
     rate2_scale : float, optional
         Factor on the second-order rate in this route only (defect; 1 is the model).
+    single : bool, optional
+        Solve the first-order system in single precision (defect; False is the model).
     """
 
-    # codehealth: allow params -- phase parameters, grid size and three defect switches for the break table
-    def __init__(self, ph, n, inlet="danckwerts", exch_sqrt=0.0, rate2_scale=1.0):
-        self.ph, self.n, self.rate2_scale = ph, n, rate2_scale
+    # codehealth: allow params -- phase parameters, grid size and four defect switches for the break table
+    def __init__(self, ph, n, inlet="danckwerts", exch_sqrt=0.0, rate2_scale=1.0, single=False):
+        self.ph, self.n, self.rate2_scale, self.single = ph, n, rate2_scale, single
         H = ph["H"]
         self.x_f = np.linspace(0.0, H, n + 1)
         self.x_c = 0.5 * (self.x_f[:-1] + self.x_f[1:])
@@ -277,7 +279,8 @@ class TwoPhaseFV:
 
     def solve(self):
         """First order: one sparse LU solve. Returns a ``FVSolution``."""
-        C = splu(self.lin).solve(-self.t).reshape(self.n, 2)
+        lin = self.lin.astype(np.float32) if self.single else self.lin
+        C = splu(lin).solve(-self.t.astype(lin.dtype)).astype(float).reshape(self.n, 2)
         return FVSolution(self, C, order=1, nit=0)
 
     def solve2(self, C0, tol=1e-10, maxfev=20):

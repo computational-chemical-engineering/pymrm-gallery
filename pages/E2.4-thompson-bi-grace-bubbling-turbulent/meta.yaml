@@ -53,13 +53,13 @@ adds: >
   solve_bvp. checks.find_roots locates the crossings and checks.observed_orders evaluates the cell ladder.
 
 agreement: >
-  With the printed Péclet coefficient and the expanded bed height in eq 37, the exact single-phase solution lies on
-  average at least 0.999 <!-- claim: c1_min_mean_bed --> point above the printed ADPFR column at every rounding corner
-  and voidage at minimum fluidization in [0.40, 0.60]; with the column height in eq 37 the smallest mean excess is
-  1.729 <!-- claim: c1_min_mean_Ht --> point, and with the bed height at minimum fluidization it is
-  0.328 <!-- claim: c1_min_mean_Hmf --> point, so the verdict then depends on the voidage. A Péclet multiplier
+  With the printed Péclet coefficient and the paper's H (the expanded bed height) in eq 37, the exact single-phase
+  solution lies on average at least 0.809 <!-- claim: c1_min_mean_bed --> point above the printed ADPFR column at every
+  rounding corner of the printed inputs, each k_r and U included, and voidage at minimum fluidization in [0.40, 0.60]; with the column height in eq 37 the smallest mean excess is
+  1.541 <!-- claim: c1_min_mean_Ht --> point, and with the bed height at minimum fluidization it is
+  0.135 <!-- claim: c1_min_mean_Hmf --> point, so the verdict then depends on the voidage. A Péclet multiplier
   m* = 0.579 <!-- claim: m_star --> fitted with the voidage to the ADPFR and G2PB columns reproduces the held-out GBT
-  column with rms 0.382 <!-- claim: GBT_mstar_gamma485_rms --> point, against
+  column with rms 0.382 <!-- claim: GBT_mstar_gamma485_rms --> point under the CHOSEN P_T, against
   1.797 <!-- claim: GBT_m1_gamma485_rms --> with the printed Péclet number. On the four runs used in no fit the printed
   GBT and G2PB columns are equally close to the data.
 
@@ -69,4 +69,6 @@ caveats: >
   (0.513 <!-- claim: eps_star -->) does not reproduce Figs 3 and 5, which point to 0.48; under that reading the
   held-out GBT rms is 0.922 <!-- claim: GBT_eps048_gamma485_rms --> point, a miss of the 0.5 bound. The page does not
   name the cause of the Péclet factor and does not say what the paper's program did. The planned discrete-balance
-  bound of 1e-12 is missed at every level of the pymrm ladder (round-off of the assembled operator).
+  bound of 1e-12 is missed on the finer levels of the pymrm ladder: the gap grows about as the square of the cell count
+  and one step of iterative refinement leaves it nearly unchanged, as round-off of the assembled operator would; its
+  guard was set after the run.

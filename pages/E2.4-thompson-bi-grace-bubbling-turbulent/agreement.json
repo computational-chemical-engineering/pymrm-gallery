@@ -121,22 +121,22 @@
     },
     "c1_min_mean_bed": {
       "kind": "value",
-      "value": 0.999285966631457,
+      "value": 0.809977052972425,
       "rtol": 1e-09
     },
     "c1_min_mean_Ht": {
       "kind": "value",
-      "value": 1.7289782738902721,
+      "value": 1.5406920334802725,
       "rtol": 1e-09
     },
     "c1_min_mean_Hmf": {
       "kind": "value",
-      "value": 0.3282510639511539,
+      "value": 0.13484465678745555,
       "rtol": 1e-09
     },
     "c1_rowwise_min_bed": {
       "kind": "value",
-      "value": 0.3104475931027082,
+      "value": 0.12122543021698107,
       "rtol": 1e-09
     },
     "mae_GBT_oos": {
@@ -237,7 +237,7 @@
     },
     "c1_flip_eps_Hmf": {
       "kind": "value",
-      "value": 0.4962019965208045,
+      "value": 0.5847410217406009,
       "rtol": 1e-06
     },
     "w_union_lo": {
@@ -248,6 +248,16 @@
     "w_union_hi": {
       "kind": "value",
       "value": 0.5989687776397379,
+      "rtol": 1e-06
+    },
+    "sc10_eps_lo": {
+      "kind": "value",
+      "value": 0.43505825363616213,
+      "rtol": 1e-06
+    },
+    "sc10_eps_hi": {
+      "kind": "value",
+      "value": 0.44249147243836245,
       "rtol": 1e-06
     },
     "w_lo_eps0.40": {
@@ -711,9 +721,26 @@
       "min_margin": 1e-06,
       "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
     },
+    "c1_n_corners": {
+      "kind": "exact",
+      "value": 16384,
+      "structural": true,
+      "note": "rounding corners scanned: 2^14 signs, the length of the array"
+    },
+    "v3_n_missed": {
+      "kind": "exact",
+      "value": 17,
+      "note": "model and level pairs of the ladder above the planned 1e-12 round-off bound"
+    },
+    "v3_n_pairs": {
+      "kind": "exact",
+      "value": 18,
+      "structural": true,
+      "note": "three models times the six ladder levels"
+    },
     "c1_count_max_bed": {
       "kind": "exact",
-      "value": 3,
+      "value": 5,
       "note": "largest count within the half unit over corners and eps_mf, of 12"
     },
     "c4_margin": {
@@ -725,7 +752,7 @@
     },
     "c1_margin_bed": {
       "kind": "bound",
-      "value": 0.49928596663145697,
+      "value": 0.30997705297242495,
       "min": 0.0,
       "basis": "chosen",
       "note": "C1 corner minimum of the mean excess minus 0.5 point, H the bed height; threshold fixed before the run (CHOSEN)"
@@ -844,6 +871,27 @@
       "basis": "chosen",
       "note": "round-off guard only: the planned 1e-12 is missed and reported as a miss"
     },
+    "v3_exp_min": {
+      "kind": "bound",
+      "value": 1.6816039889830536,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "growth exponent of the balance gap with the cell count, coarsest to finest level, smallest of three models; threshold fixed before the run (CHOSEN)"
+    },
+    "v3_exp_max": {
+      "kind": "bound",
+      "value": 2.0441006827295247,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "same, largest of three models; threshold fixed before the run (CHOSEN)"
+    },
+    "v3_refine_change_max": {
+      "kind": "bound",
+      "value": 0.03345671155510965,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "relative change of the balance gap under one refinement step at the finest level, largest of three models; threshold fixed before the run (CHOSEN)"
+    },
     "v4_gap_max": {
       "kind": "bound",
       "value": 0.0001259570071645566,
@@ -910,6 +958,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
       "eigen route only: K_H x 1.01"
     ],
@@ -917,12 +966,14 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "eigen route only: K_H x 1.01"
     ],
     "tc_X_ADPFR": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
-      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)"
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
     ],
     "stiff_lamH": [
       "d_p = 75 um everywhere"
@@ -934,36 +985,42 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed ADPFR column misaligned by one row"
     ],
     "a_mean_excess_eps0.60": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed ADPFR column misaligned by one row"
     ],
     "c1_min_mean_bed": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed ADPFR column misaligned by one row"
     ],
     "c1_min_mean_Ht": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed ADPFR column misaligned by one row"
     ],
     "c1_min_mean_Hmf": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed ADPFR column misaligned by one row"
     ],
     "c1_rowwise_min_bed": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed ADPFR column misaligned by one row"
     ],
     "mae_GBT_oos": [
@@ -1035,52 +1092,75 @@
       "printed data column +3 points"
     ],
     "c1_flip_eps_Hmf": [
-      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)"
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
     ],
     "w_union_lo": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
-      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)"
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
     ],
     "w_union_hi": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
-      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)"
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "sc10_eps_lo": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "sc10_eps_hi": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
     ],
     "w_lo_eps0.40": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
-      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)"
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
     ],
     "w_hi_eps0.40": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
-      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)"
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
     ],
     "w_lo_eps0.50": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
-      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)"
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
     ],
     "w_hi_eps0.50": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
-      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)"
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
     ],
     "w_lo_eps0.60": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
-      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)"
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
     ],
     "w_hi_eps0.60": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
-      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)"
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
     ],
     "f_ls_eps0.50": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "f_Pe refit with the Sc exponent sign flipped",
       "printed data column +3 points"
     ],
@@ -1088,6 +1168,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "f_Pe refit with the Sc exponent sign flipped",
       "printed data column +3 points"
     ],
@@ -1095,6 +1176,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "f_Pe refit with the Sc exponent sign flipped",
       "printed data column +3 points"
     ],
@@ -1102,6 +1184,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "f_Pe refit with the Sc exponent sign flipped",
       "printed data column +3 points"
     ],
@@ -1109,6 +1192,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "f_Pe refit with the Sc exponent sign flipped",
       "printed data column +3 points"
     ],
@@ -1116,6 +1200,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1136,6 +1221,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1144,6 +1230,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1152,6 +1239,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1166,6 +1254,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1180,6 +1269,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1194,6 +1284,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1208,6 +1299,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
       "GBT column scored with P_T = 0",
       "printed G2PB column misaligned by one row",
@@ -1270,6 +1362,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
       "GBT by averaging predictions, not parameters",
       "printed G2PB column misaligned by one row",
@@ -1303,6 +1396,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
       "GBT by averaging predictions, not parameters",
       "printed G2PB column misaligned by one row",
@@ -1423,6 +1517,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1431,6 +1526,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1439,6 +1535,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1447,6 +1544,7 @@
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "printed ADPFR column misaligned by one row",
       "eigen route only: K_H x 1.01"
@@ -1562,6 +1660,7 @@
     "G2PB_m1_count": [
       "eq 37: Pe x 0.58 everywhere",
       "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed G2PB column misaligned by one row",
       "eigen route only: K_H x 1.01"
     ],
@@ -1607,9 +1706,19 @@
     "dt010_count": [
       "eq 37: Pe x 0.58 everywhere"
     ],
+    "c1_n_corners": [],
+    "v3_n_missed": [
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed",
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: linear solve in single precision"
+    ],
+    "v3_n_pairs": [],
     "c1_count_max_bed": [
       "eq 37: Pe x 0.58 everywhere",
       "d_p = 75 um everywhere",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
       "printed ADPFR column misaligned by one row"
     ],
     "c4_margin": [
@@ -1656,24 +1765,43 @@
     "pt1_minus_adpfr": [],
     "psiL_identity": [],
     "v1_order_min": [
-      "pymrm route only: K x (1 + 1/sqrt(n))"
+      "pymrm route only: K x (1 + 1/sqrt(n))",
+      "pymrm route only: linear solve in single precision"
     ],
     "v1_order_max": [
-      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed",
+      "pymrm route only: linear solve in single precision"
     ],
     "v1_diff_over_roundoff_min": [
-      "pymrm route only: Dirichlet inlet C = C_IN"
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: linear solve in single precision"
     ],
     "v2_ratio_max": [
       "pymrm route only: Dirichlet inlet C = C_IN",
       "eigen route only: K_H x 1.01"
     ],
     "v3_companion_max": [
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: linear solve in single precision"
+    ],
+    "v3_exp_min": [
+      "pymrm route only: K x (1 + 1/sqrt(n))",
       "pymrm route only: Dirichlet inlet C = C_IN"
+    ],
+    "v3_exp_max": [
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "pymrm route only: K x (1 + 1/sqrt(n))"
+    ],
+    "v3_refine_change_max": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "pymrm route only: K x (1 + 1/sqrt(n))",
+      "pymrm route only: linear solve in single precision"
     ],
     "v4_gap_max": [
       "pymrm route only: K x (1 + 1/sqrt(n))",
       "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: linear solve in single precision",
       "eigen route only: K_H x 1.01"
     ],
     "v6_gap_max": [
@@ -1683,7 +1811,7 @@
     ]
   },
   "rows": {
-    "defined": 16,
-    "recorded": 16
+    "defined": 18,
+    "recorded": 18
   }
 }
