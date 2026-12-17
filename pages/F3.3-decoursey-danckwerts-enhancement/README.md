@@ -18,16 +18,16 @@ the exact Danckwerts model and tests that prediction on the paper's own grid.
   of Eq. (21) against the exact Danckwerts model is 6.2705 <!-- claim: r1_worst_abs_pct --> %
   in magnitude (at E_a = 11, D_B/D_A = `0.02`, M = 46.78 <!-- claim: r1_worst_M -->), so
   12 <!-- claim: r1_n_within --> of 12 cases are within the paper's "about 12 per cent", a margin of
-  1.9137 <!-- claim: r1_margin -->. For D_B/D_A of 1 and above the worst error is
-  3.2053 <!-- claim: r1_max_r_ge1_pct --> %. Every worst point is root-found inside the
+  1.9137 <!-- claim: r1_margin --> (the bound divided by the worst error). For D_B/D_A of 1 and above the worst error is
+  3.2053 <!-- claim: r1_max_r_ge1_pct --> %. Every worst point of the 12 cases is root-found inside the
   window and Richardson-extrapolated (largest error estimate
   0.0039 <!-- claim: r1_max_errest --> points).
 - **F3.1's film figure is the model difference.** At F3.1's worst point Eq. (21) is
   8.7301 <!-- claim: f31_decoursey_worst_error_pct_loaded --> % above the film model (loaded
-  from F3.1) and -0.0011552 <!-- claim: r2_at_f31_M_pct --> % from the Danckwerts model.
+  from F3.1) and -0.0012 <!-- claim: r2_at_f31_M_pct --> % from the Danckwerts model (size 0.0012 <!-- claim: r2_at_f31_M_abs --> %, within 0.01 %).
   Against its own model the worst at E_a = 100, D_B/D_A = 1 is
-  2.8551 <!-- claim: r2_ea100_worst_pct --> % at M =
-  47244 <!-- claim: r2_ea100_worst_M -->, 0.32704 <!-- claim: r2_share_of_f31 --> of F3.1's
+  2.855 <!-- claim: r2_ea100_worst_pct --> % (Richardson estimate 0.0060 <!-- claim: r2_ea100_errest --> points) at M =
+  4.72e4 <!-- claim: r2_ea100_worst_M -->, 0.327 <!-- claim: r2_share_of_f31 --> of F3.1's
   worst, at a different M.
 - **Compensation.** At equal diffusivities the bridging relation (15) is exact for the
   Danckwerts model (extrapolated gap at most 1e-6 <!-- claim: r2_idgap_ext -->), so the error is
@@ -45,8 +45,7 @@ the exact Danckwerts model and tests that prediction on the paper's own grid.
   12.907 <!-- claim: r5_max_002_pct --> % (D_B/D_A = `0.02`), under the paper's "no more than 6"
   and "no more than 14".
 - **The premise** that the two models "agree within 3 per cent" (p. 1870) holds: the Higbie
-  pseudo-first-order form is below the Danckwerts one by -2.5494 <!-- claim: r6_pfo_worst_pct --> %
-  at worst (M =
+  pseudo-first-order form differs from the Danckwerts one by -2.5494 <!-- claim: r6_pfo_worst_pct --> % at worst (M =
   1.2659 <!-- claim: r6_pfo_worst_M -->).
 - **Misprint:** Eq. (23) prints erfc where erf is meant: the paper calls it the Higbie
   pseudo-first-order expression with M replaced (p. 1869), and with erfc that form tends to
