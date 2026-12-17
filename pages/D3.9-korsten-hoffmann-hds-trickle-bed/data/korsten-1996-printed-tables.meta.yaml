@@ -7,6 +7,8 @@ source:
   container: "AIChE Journal 42(5) 1350-1360"
   doi: 10.1002/aic.690420515
   pages: "Table 1 p. 1352, Table 2 p. 1356, Fig. 4 legend p. 1353 (PDF = page - 1349)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; figure not reproduced)
 provenance_tier:
   tier: 6
   note: >
@@ -14,6 +16,7 @@ provenance_tier:
     measurements. 'both' = one value printed centred across the pilot and industrial columns.
 acquisition:
   method: table
+  date: 2026-12-17
   tool: transcribed from page images
   procedure: >
     Pages rendered at 300 dpi with pdftoppm (PDF pages 3, 4 and 7); every cell read on full-resolution crops

@@ -17,6 +17,7 @@ LADDER = (200, 400, 800, 1600)    # the base ladder (CHOSEN, beta_map = 4)
 SHORT = (400, 800, 1600)          # every variant of R3-R5 (the base ladder's last three levels)
 SHORT_BREAK = (200, 400, 800)     # the short ladder of the order break row
 REMOVALS = ("gl2", "gl4", "ls1", "ls2", "ls4")
+L_FIG4 = 68.2                     # cm, where Fig. 4a's curves end on its axis (a hand read by eye; 66.5 is the printed section)
 PHI = (665.0, 1135.0, 2309.0)     # Nl/kg, the legends of Figs 6 and 8 (Fig. 6: 2309, Fig. 8: 2305)
 
 
@@ -48,6 +49,8 @@ class Cfg:
     kLa4_scale_r5_printed: float = 1.0  # R5, the printed-coefficient route only
     K4_r5_zero_route: float = 0.0       # R5, the value of K4 in its "K4 = 0" route
     H4_scale_eq: float = 1.0            # V5, the equilibrium-limit variant only
+    H4_scale_fv_var: float = 1.0        # the pymrm route of the R3 and R5 variants only (H4 in the finite volumes)
+    variant_radau: bool = False         # the Radau value and the V2 gap of the R3 and R5 variants (0.8 s each)
     quadrature: str = "implicit"
     beta_step: float = 0.0              # grid stretching changed per level (grids not nested)
     ladder: tuple = LADDER
@@ -100,6 +103,30 @@ def ladder(q, ns=SHORT, quadrature="implicit", extrema=False, beta_step=0.0):
 def s_rich(q, ns=SHORT, quadrature="implicit"):
     """Richardson-extrapolated outlet sulfur (ppm) on the ladder ``ns``."""
     return richardson([s["S_out"] for s in ladder(q, ns, quadrature)[0]])[0]
+
+
+def s_rich_change(q, ns=SHORT, h4_scale=1.0):
+    """Richardson outlet sulfur on ``ns`` and its change from the extrapolant of the pair before.
+
+    ``h4_scale`` multiplies H4 in the finite-volume route only (a defect for the two-route gap).
+    """
+    v = [s["S_out"] for s in ladder(dict(q, H4=q["H4"] * h4_scale), ns)[0]]
+    return richardson(v)
+
+
+def s_radau(q):
+    """Outlet sulfur (ppm) by the Radau route."""
+    return M.s_ppm(q, M.ivp(q, method="Radau")[0][-1][2])
+
+
+def gap_over_tol(r, ch, ref):
+    """V2 rule: the two-route gap over max(3 x Richardson change, 1e-7 relative)."""
+    return abs(r - ref) / max(3 * ch, 1e-7 * abs(ref))
+
+
+def kread_params(pr, cfg, q):
+    """``q`` with H4 of eq 29 read with T in K (the reading the page does not choose)."""
+    return dict(q, H4=M.henry(M.lambda_h2s(unit="K"), M.rho_standing_katz(float(printed(pr, cfg)["d156"]))))
 
 
 def profile_orders(fvs, c10):
@@ -195,6 +222,9 @@ def r2_base(pr, cfg=Cfg()):
     for k in ("c4max_over_eq", "sat4_mid", "sat4_out", "sat2_mid"):
         m[f"r2_{k}"] = richardson([s[k] for s in sums])[0]
     m["r2_S_radau"] = ref["S_out"]
+    m["r2_c4L_out_mol_m3"] = 1e6 * yo[4]            # mol/m3
+    if ev:                       # c4L is flat at its top: its value 5 cm from the inlet against the maximum
+        m["r2_c4L5_over_max"] = M.ivp(q, zs=[5.0], method="Radau")[0][0][4] / ev[0][1][4]
     r0, c1s, c2s, c4s = M.surface(q, q["c10"], q["p20"] / q["H2"], 0.0)
     m["r2_inlet_c1S_over_c1L"] = c1s / q["c10"]
     m["r2_inlet_inhibition"] = (1 + q["K4"] * c4s) ** 2
@@ -211,22 +241,33 @@ def r3_resistances(pr, cfg=Cfg(), base=None):
     q = params(pr, cfg)
     s0 = s_rich(q) if base is None else base
     m = {"_S_short": s0}
-    logs = {}
+    logs, gaps = {}, []
     for t in REMOVALS:
-        s = s_rich(dict(q, inf=(t,)))
+        qt = dict(q, inf=(t,))
+        s, ch = s_rich_change(qt, h4_scale=cfg.H4_scale_fv_var)
+        if cfg.variant_radau:
+            sr = s_radau(qt)
+            gaps.append(gap_over_tol(s, ch, sr))
+            if t == "gl4":
+                m["r3_S_gl4_radau"] = sr
         m[f"r3_S_{t}"] = s
         m[f"r3_ratio_{t}"] = s / s0
         logs[t] = math.log(s / s0)
-    s_all = s_rich(dict(q, inf=REMOVALS))
+    qa = dict(q, inf=REMOVALS)
+    s_all, ch_all = s_rich_change(qa, h4_scale=cfg.H4_scale_fv_var)
+    if cfg.variant_radau:
+        gaps.append(gap_over_tol(s_all, ch_all, s_radau(qa)))
+        m["v2_r3_variants_gap_over_tol"] = max(gaps)
     m["r3_S_all"] = s_all
     m["r3_S_K4zero"] = s_rich(dict(q, K4=0.0))
     nxt = max(abs(v) for k, v in logs.items() if k != "gl4")
     m["k9_ratio_gl4"] = m["r3_ratio_gl4"]
     m["k9_log_gl4_over_next"] = abs(logs["gl4"]) / nxt
     m["k9_share_of_five"] = logs["gl4"] / math.log(s_all / s0)
+    m["k9_share_of_inhibition"] = logs["gl4"] / math.log(m["r3_S_K4zero"] / s0)
     m["k10_log_gl2"], m["k10_log_ls2"] = abs(logs["gl2"]), abs(logs["ls2"])
     # lambda4 with T in K (the reading the page does not choose), by the second route
-    qk = dict(q, H4=M.henry(M.lambda_h2s(unit="K"), M.rho_standing_katz(float(printed(pr, cfg)["d156"]))))
+    qk = kread_params(pr, cfg, q)
     sk = M.s_ivp(qk)
     (yk,), evk = M.ivp(qk, method="LSODA", events=True)
     m["kread_S_out"] = sk
@@ -235,6 +276,7 @@ def r3_resistances(pr, cfg=Cfg(), base=None):
     m["kread_sat_max"] = evk[0][1][4] / (evk[0][1][1] / qk["H4"])
     m["kread_sat_max_z"] = evk[0][0]
     m["kread_sat_out"] = yk[4] / (yk[1] / qk["H4"])
+    m["kread_c4L_out_mol_m3"] = 1e6 * yk[4]       # mol/m3
     lk = {t: math.log(M.s_ivp(dict(qk, inf=(t,))) / sk) for t in REMOVALS}
     m["kread_gl4_factor"] = math.exp(-lk["gl4"])
     m["kread_log_gl4_over_next"] = abs(lk["gl4"]) / max(abs(v) for k, v in lk.items() if k != "gl4")
@@ -274,16 +316,49 @@ def r5_gas_oil(pr, cfg=Cfg()):
     equilibrium and with K4 = 0 (u_G of pure H2 as an ideal gas, CHOSEN)."""
     q = params(pr, cfg)
     gl = float(printed(pr, cfg)["GL_p"])
-    m, S = {}, {}
+    m, S, gaps, radau = {}, {}, [], {}
     routes = (("printed", dict(kLa4=q["kLa4"] * cfg.kLa4_scale_r5_printed)), ("eq", dict(inf=("gl4",))),
               ("K4zero", dict(K4=cfg.K4_r5_zero_route)))
     for lab, over in routes:
         for phi in PHI:
-            S[(lab, phi)] = s_rich(dict(q, uG=M.u_gas_ideal(phi, gl), **over))
+            qp = dict(q, uG=M.u_gas_ideal(phi, gl), **over)
+            if lab == "eq":      # the equilibrium-limit variant: its second-route value and the V2 gap
+                S[(lab, phi)], ch = s_rich_change(qp, h4_scale=cfg.H4_scale_fv_var)
+                if cfg.variant_radau:
+                    radau[phi] = s_radau(qp)
+                    gaps.append(gap_over_tol(S[(lab, phi)], ch, radau[phi]))
+            else:
+                S[(lab, phi)] = s_rich(qp)
             m[f"r5_S_{lab}_{phi:.0f}"] = S[(lab, phi)]
         m[f"r5_ratio_{lab}"] = S[(lab, PHI[0])] / S[(lab, PHI[2])]
     m["k12_damping"] = m["r5_ratio_eq"] / m["r5_ratio_printed"]
     m["k12_K4zero_ratio"] = m["r5_ratio_K4zero"]
+    if cfg.variant_radau:
+        m["r5_ratio_eq_radau"] = radau[PHI[0]] / radau[PHI[2]]
+        m["v2_r5_eq_gap_over_tol"] = max(gaps)
+    # the same two ratios under the K reading of eq 29 (second route, LSODA)
+    qk = kread_params(pr, cfg, q)
+    kr = {}
+    for lab, over in (("printed", {}), ("eq", dict(inf=("gl4",)))):
+        kr[lab] = [M.s_ivp(dict(qk, uG=M.u_gas_ideal(phi, gl), **over)) for phi in (PHI[0], PHI[2])]
+        m[f"kread_r5_ratio_{lab}"] = kr[lab][0] / kr[lab][1]
+    m["kread_damping"] = m["kread_r5_ratio_eq"] / m["kread_r5_ratio_printed"]
+    return m
+
+
+# ---------------------------------------------------------------- R7: the other readings of the bed
+def r7_bed(pr, cfg=Cfg()):
+    """Outlet sulfur and the factor by which removing the H2S gas-liquid resistance lowers it, under the
+    catalyst loading of 160 g over the tube and under the bed length read from Fig. 4a (second route)."""
+    q = params(pr, cfg)
+    gl_p = float(printed(pr, cfg)["GL_p"])
+    m = {}
+    for lab, qq in (("rbz160", dict(q, rbz=cfg.cat_g / (math.pi * M.TUBE_R ** 2 * M.L_BED))),
+                    ("L682", dict(q, L=L_FIG4)),
+                    ("L682rb", dict(q, L=L_FIG4, rbz=gl_p / (M.WHSV * L_FIG4)))):
+        s0 = M.s_ivp(qq)
+        m[f"chosen_{lab}_S_out"] = s0
+        m[f"chosen_{lab}_gl4_factor"] = s0 / M.s_ivp(dict(qq, inf=("gl4",)))
     return m
 
 
@@ -322,12 +397,11 @@ def check_rows(pr):
     cv = {k: v for k, v in M.audit(pr).items() if not k.startswith("_")}
     cv["B_rhoL_no_pressure_term_gcc"] = M.audit(pr, pressure_term=False)["A_rhoL_eq24_26_gcc"]
     cv["B_c2star_vN20C_mol_per_cm3"] = M.audit(pr, vN_ref_C=20.0)["A_c2star_10MPa_mol_per_cm3"]
-    # The table's row combines the lower ends under the exponent 0.4 with the upper ends of the
-    # printed exponent; the page's own break row (K1) recomputes both ends under 0.4.
-    a04, a0 = M.audit(pr, ls_re_exponent=0.4), cv
+    # Both ends of every interval under the liquid-solid exponent 0.4 (the page's own break row K1).
+    a04 = M.audit(pr, ls_re_exponent=0.4)
     lo04 = [a04[f"A_GLi_from_{k}_lo"] for k in ("kLa2", "kLa4", "kSa1", "kSa2", "kSa4")]
-    hi0 = [a0[f"A_GLi_from_{k}_hi"] for k in ("kLa2", "kLa4", "kSa1", "kSa2", "kSa4")]
-    cv["B_GLi_common_gap_ls_exponent_0p4"] = max(lo04) - min(hi0)
+    hi04 = [a04[f"A_GLi_from_{k}_hi"] for k in ("kLa2", "kLa4", "kSa1", "kSa2", "kSa4")]
+    cv["B_GLi_common_gap_ls_exponent_0p4"] = max(lo04) - min(hi04)
     cv["B_sp_count_overlap_sc_half"] = M.audit(pr, ls_sc_exponent=0.5)["A_sp_count_overlap"]
     cv["B_mu_common_gap_alpha1_7p5"] = M.audit(pr, alpha1=7.5)["A_mu_common_noD1_gap_negative_means_overlap"]
     cv["B_nu4_fitted_over_balance_M300"] = M.audit(pr, M1=300.0)["A_nu4_fitted_over_balance"]

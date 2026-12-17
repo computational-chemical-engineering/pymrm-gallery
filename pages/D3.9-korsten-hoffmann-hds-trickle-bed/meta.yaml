@@ -3,7 +3,7 @@
 id: D3.9
 covers: [D3.9, G1.9]
 slug: korsten-hoffmann-hds-trickle-bed
-title: "Hydrotreater trickle bed (Korsten & Hoffmann): the printed coefficients make H2S transfer to the gas the controlling resistance"
+title: "Hydrotreater trickle bed (Korsten & Hoffmann): the printed coefficients make H2S transfer to the gas the dominant film resistance"
 section: D
 status: planned
 tier: T1
@@ -23,7 +23,7 @@ reference:
     doi: 10.1002/aic.690420515
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 58
+runtime_seconds: 95
 datasets:
   - korsten-1996-printed-tables.csv
   - check_values.csv
@@ -47,10 +47,10 @@ adds: >
 
 agreement: >
   No measured data are judged: the paper prints them only in figures. Table 2 follows the printed
-  correlations to rounding with one viscosity and one packing area; the model at the standard run is
-  controlled by the H2S gas-liquid resistance under the page's reading of eq 29 (T in C).
+  correlations to rounding with one viscosity and one packing area; in the model at the standard run,
+  H2S transfer from the oil to the gas is by far the largest of the five film resistances under the page's reading of eq 29 (T in C).
 
 caveats: >
   The unit of T in eq 29 is not printed; the page reads C (CHOSEN) and discloses the K reading. The
   catalyst mass per bed volume, the normal molar volume, the density at 20 C and the gas velocity of the
-  gas/oil sweep are page choices. Only the standard run and its gas/oil sweep are computed.
+  gas/oil sweep are page choices. Only the standard run and its gas/oil sweep are computed. The gas/oil damping verdict does not hold under the K reading.

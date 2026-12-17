@@ -299,6 +299,81 @@
       "value": 548.3951502053429,
       "rtol": 1e-06
     },
+    "r2_c4L_out_mol_m3": {
+      "kind": "value",
+      "value": 4.215328213786416,
+      "rtol": 1e-06
+    },
+    "r2_c4L5_over_max": {
+      "kind": "value",
+      "value": 0.982558708865357,
+      "rtol": 1e-06
+    },
+    "kread_c4L_out_mol_m3": {
+      "kind": "value",
+      "value": 0.8796369359424105,
+      "rtol": 1e-06
+    },
+    "k9_share_of_inhibition": {
+      "kind": "value",
+      "value": 0.405035293658118,
+      "rtol": 1e-06
+    },
+    "r3_S_gl4_radau": {
+      "kind": "value",
+      "value": 77.18503210236649,
+      "rtol": 1e-06
+    },
+    "r5_ratio_eq_radau": {
+      "kind": "value",
+      "value": 7.472655662227004,
+      "rtol": 1e-06
+    },
+    "kread_r5_ratio_printed": {
+      "kind": "value",
+      "value": 1.2103570268584232,
+      "rtol": 1e-06
+    },
+    "kread_r5_ratio_eq": {
+      "kind": "value",
+      "value": 1.512218738837286,
+      "rtol": 1e-06
+    },
+    "kread_damping": {
+      "kind": "value",
+      "value": 1.2493989007213588,
+      "rtol": 1e-06
+    },
+    "chosen_rbz160_S_out": {
+      "kind": "value",
+      "value": 686.1671392546946,
+      "rtol": 1e-06
+    },
+    "chosen_rbz160_gl4_factor": {
+      "kind": "value",
+      "value": 6.3529806548123515,
+      "rtol": 1e-06
+    },
+    "chosen_L682_S_out": {
+      "kind": "value",
+      "value": 481.2397233967751,
+      "rtol": 1e-06
+    },
+    "chosen_L682_gl4_factor": {
+      "kind": "value",
+      "value": 7.188979593768342,
+      "rtol": 1e-06
+    },
+    "chosen_L682rb_S_out": {
+      "kind": "value",
+      "value": 526.1394106045295,
+      "rtol": 1e-06
+    },
+    "chosen_L682rb_gl4_factor": {
+      "kind": "value",
+      "value": 6.895099958155689,
+      "rtol": 1e-06
+    },
     "r3_S_gl2": {
       "kind": "value",
       "value": 538.1064829572796,
@@ -519,7 +594,7 @@
       "value": 1.0541879531714462,
       "max": 1.1,
       "basis": "chosen",
-      "note": "identity of the model class: without inhibition only H2 dilution acts; verdict threshold fixed before the run (CHOSEN)"
+      "note": "without inhibition only hydrogen consumption responds to the gas rate; verdict threshold fixed before the run (CHOSEN)"
     },
     "kread_log_gl4_over_next": {
       "kind": "bound",
@@ -562,6 +637,20 @@
       "max": 1.0,
       "basis": "chosen",
       "note": "V2 rule"
+    },
+    "v2_r3_variants_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.11227127445323412,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V2 rule, largest over the six resistance-removal variants of R3"
+    },
+    "v2_r5_eq_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.11266012824794504,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V2 rule, largest over the three gas/oil ratios of the equilibrium-limit variant"
     },
     "v3_inv_H2S_max": {
       "kind": "bound",
@@ -976,11 +1065,13 @@
       "k_app 2 % high",
       "kLa4 x 10",
       "kLa2 x 0.05",
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_S_all": [
       "K4 5 % high",
-      "k_app 2 % high"
+      "k_app 2 % high",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_S_K4zero": [
       "k_app 2 % high",
@@ -1052,72 +1143,148 @@
       "k_app 2 % high",
       "kLa4 x 10"
     ],
+    "r2_c4L_out_mol_m3": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10"
+    ],
+    "r2_c4L5_over_max": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "kread_c4L_out_mol_m3": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01"
+    ],
+    "k9_share_of_inhibition": [
+      "K4 5 % high",
+      "k_app 2 % high",
+      "kLa4 x 10",
+      "kLa2 x 0.05",
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
+    ],
+    "r3_S_gl4_radau": [
+      "K4 5 % high"
+    ],
+    "r5_ratio_eq_radau": [
+      "K4 5 % high"
+    ],
+    "kread_r5_ratio_printed": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "kread_r5_ratio_eq": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "kread_damping": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "chosen_rbz160_S_out": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "chosen_rbz160_gl4_factor": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "chosen_L682_S_out": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "chosen_L682_gl4_factor": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "chosen_L682rb_S_out": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
+    "chosen_L682rb_gl4_factor": [
+      "K4 5 % high",
+      "k_app 2 % high"
+    ],
     "r3_S_gl2": [
       "K4 5 % high",
       "k_app 2 % high",
       "kLa4 x 10",
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_S_gl4": [
       "K4 5 % high",
       "k_app 2 % high",
       "kLa2 x 0.05",
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_S_ls1": [
       "K4 5 % high",
       "k_app 2 % high",
       "kLa4 x 10",
       "kLa2 x 0.05",
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_S_ls2": [
       "K4 5 % high",
       "k_app 2 % high",
       "kLa4 x 10",
-      "kLa2 x 0.05"
+      "kLa2 x 0.05",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_S_ls4": [
       "K4 5 % high",
       "k_app 2 % high",
       "kLa4 x 10",
       "kLa2 x 0.05",
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_ratio_gl2": [
       "K4 5 % high",
       "k_app 2 % high",
       "kLa4 x 10",
       "kLa2 x 0.05",
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_ratio_gl4": [
       "K4 5 % high",
       "k_app 2 % high",
       "kLa4 x 10",
       "kLa2 x 0.05",
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_ratio_ls1": [
       "K4 5 % high",
       "k_app 2 % high",
       "kLa4 x 10",
       "kLa2 x 0.05",
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_ratio_ls2": [
       "K4 5 % high",
       "k_app 2 % high",
       "kLa4 x 10",
       "kLa2 x 0.05",
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r3_ratio_ls4": [
       "K4 5 % high",
       "k_app 2 % high",
       "kLa4 x 10",
       "kLa2 x 0.05",
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r5_S_printed_665": [
       "K4 5 % high",
@@ -1136,15 +1303,18 @@
     ],
     "r5_S_eq_665": [
       "K4 5 % high",
-      "k_app 2 % high"
+      "k_app 2 % high",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r5_S_eq_1135": [
       "K4 5 % high",
-      "k_app 2 % high"
+      "k_app 2 % high",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r5_S_eq_2309": [
       "K4 5 % high",
-      "k_app 2 % high"
+      "k_app 2 % high",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r5_S_K4zero_665": [
       "k_app 2 % high",
@@ -1165,7 +1335,8 @@
     ],
     "r5_ratio_eq": [
       "K4 5 % high",
-      "k_app 2 % high"
+      "k_app 2 % high",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "r5_ratio_K4zero": [
       "k_app 2 % high",
@@ -1188,10 +1359,12 @@
       "kLa2 x 0.05"
     ],
     "k10_log_gl2": [
-      "kLa2 x 0.05"
+      "kLa2 x 0.05",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "k10_log_ls2": [
-      "kSa2 x 0.01"
+      "kSa2 x 0.01",
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "k11_sat_mid": [
       "kLa4 x 10"
@@ -1222,6 +1395,12 @@
     ],
     "v2_c4max_z_gap_over_tol": [
       "kLa4 x 1.01 in the pymrm route only"
+    ],
+    "v2_r3_variants_gap_over_tol": [
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
+    ],
+    "v2_r5_eq_gap_over_tol": [
+      "H4 x 1.05 in the pymrm route of the R3 and R5 variants only"
     ],
     "v3_inv_H2S_max": [
       "liquid H2 and H2S sources from the upstream cell"
@@ -1285,7 +1464,7 @@
     ]
   },
   "rows": {
-    "defined": 32,
-    "recorded": 32
+    "defined": 33,
+    "recorded": 33
   }
 }
