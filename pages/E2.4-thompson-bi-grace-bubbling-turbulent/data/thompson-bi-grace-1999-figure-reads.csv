@@ -1,0 +1,16 @@
+figure,quantity,U_m_per_s,value,units,pixel_note
+Fig5,H-phase density,0.008,822,kg/m3,"thick solid line centre, col 456"
+Fig5,L-phase density,0.008,70,kg/m3,circle centre between edges 64 and 75
+Fig5,bed average density (phases merged),1.18,287,kg/m3,"merged lines, col 1276"
+Fig2,sigmoid P_T,0.01,0.014,-,"dashed line, col 454"
+Fig2,sigmoid P_T,0.05,0.022,-,"dashed line, col 482"
+Fig2,P_T (solid),0.30,0.17,-,"solid and dashed merged, col 653"
+Fig2,P_T (solid),0.80,0.93,-,col 996
+Fig2,p(Uc|Ar) peak height (plotted),0.40,0.86,-,"circles, col 722"
+Fig4,% of bed volume in H,0.10,86,%,"thick solid, col 500"
+Fig4,% of bed volume in H,0.30,66,%,col 642
+Fig4,% of gas flow in H,0.10,5,%,"thin solid, col 500"
+Fig4,% of gas flow in H,0.30,12,%,col 642
+Fig4,% of gas flow in H,0.50,28,%,col 784
+Fig4,% of gas flow in H,0.70,38,%,col 926
+Fig4,all four curves merged,1.19,29.5,%,col 1274

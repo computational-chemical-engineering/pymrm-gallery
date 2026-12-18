@@ -4,13 +4,41 @@ title: Thompson–Bi–Grace generic model
 catalog_reference: Chem. Eng. Sci. 54 (1999)
 priority: P2
 tier: T1
-structures: S7
 status: unclaimed
-reference: {}
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Thompson1999-generalized-bubbling-turbulent-FB-model-CES54-2175.pdf
   open_access: null
   checked: '2026-07-31'
 blocker: null
-notes: null
 updated: '2026-11-19'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-17 FROM THE PAGE IMAGES (200 DPI, ALL 11 PAGES; 600 DPI FOR EQS 31-38,
+  TABLE 1 AND TABLE 2; THE GARBLED OCR LAYER WAS NOT USED). THE PAGE IS CARRIED BY THOMPSON, BI AND GRACE, CHEM. ENG.
+  SCI. 54 (1999) 2175-2185 [JOURNAL PAGE = PDF PAGE + 2174]: EQS 1-16 AND 26-39 (PP. 2177-2180), TABLE 1 (P. 2179: 12
+  RUNS, DATA AND THE GBT, G2PB AND ADPFR MODEL CONVERSIONS AS PRINTED INTEGERS), TABLE 2 (P. 2181: EVERY CONSTANT BUT
+  EPS_MF), THE FIT AND ACCURACY STATEMENTS (P. 2181). CITED, NOT CONSULTED: SUN (1991) AND SUN AND GRACE (1992) FOR THE
+  DATA (PRINTED IN TABLE 1); BI AND GRACE (1995) EQ 31, CLIFT AND GRACE (1985) EQ 32, GRACE (1982) EQ 33, DAVIDSON AND
+  HARRISON (1962) EQ 34, SIT AND GRACE (1981) EQ 35, BI AND GRACE (1997, INTERNAL REPORT) EQ 37, GRACE (1984) FOR THE
+  G2PB: ALL PRINTED AS EQUATIONS. NOT PRINTED ANYWHERE: EPS_MF, THE SIGMOID FOR P_T, THE F_PE FIT OBJECTIVE, THE K_R
+  BASIS. FIGS 3-6 ARE SIMULATIONS (READING SCORES ONLY). NOTHING WAITS FOR A PAPER. STRUCTURES S3, S7.'
+structures: [S3, S7]
+reference:
+  authors:
+  - Thompson, M. L.
+  - Bi, H.
+  - Grace, J. R.
+  year: 1999
+  title: 'A generalized bubbling/turbulent fluidized-bed reactor model'
+  container: Chemical Engineering Science 54 2175-2185
+  doi: 10.1016/S0009-2509(98)00354-6
+paper_identified_by: 'Title page read on the page image 2026-12-17: running head "Chemical Engineering Science 54 (1999)
+  2175-2185", Pergamon, title, authors "Michael L. Thompson, Hsiaotao Bi, John R. Grace" (Mitsubishi Chemical
+  Corporation, Kurashiki; Fluidization Research Centre, University of British Columbia), footer PII
+  S0009-2509(98)00354-6. The byline prints no middle initial for Bi (his own citations print "Bi, H.T."); the
+  reference follows the byline. The DOI is not printed (crossref from the PII, as the inventory). The case file had
+  an empty reference; completed.'
+notes: 'Not stated (ledger X1-X12): eps_mf, the sigmoid, the f_Pe fit objective, the model used for the f_kq and phi_L0
+  fit, the k_r basis, the sign of the H-phase gas flow, where U_c = 0.49/0.485 comes from, the gPROMS grid. Misprints
+  and inconsistencies (M1-M10): eq 13 m_{G,H} for m_{S,H}; Fig. 6 "G2BP"; Jaynes 1987 against 1983; U_c 0.49 (text)
+  against 0.485 (Fig. 2) against 0.457 from eq 31; D_t 0.102 against 0.10; k_r units against R units; data credited
+  to Sun (1991) and to Sun and Grace (1992); eq 37 with f_Pe = 0.247 does not give the printed ADPFR column; Fig. 4
+  gas split at low U. Title narrowed to what the page tests.'

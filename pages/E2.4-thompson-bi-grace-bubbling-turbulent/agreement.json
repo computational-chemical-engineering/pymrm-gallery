@@ -1,0 +1,1817 @@
+{
+  "page": "E2.4",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "Ar": {
+      "kind": "value",
+      "value": 10.036242144000003,
+      "rtol": 1e-09
+    },
+    "Umf_mm_s": {
+      "kind": "value",
+      "value": 2.0905945500724084,
+      "rtol": 1e-09
+    },
+    "Uc_eq31": {
+      "kind": "value",
+      "value": 0.4573988571530739,
+      "rtol": 1e-09
+    },
+    "Uc_corner_min": {
+      "kind": "value",
+      "value": 0.45383033784512056,
+      "rtol": 1e-09
+    },
+    "Uc_corner_max": {
+      "kind": "value",
+      "value": 0.4609644597009794,
+      "rtol": 1e-09
+    },
+    "gamma_k": {
+      "kind": "value",
+      "value": 5.880624999999999,
+      "rtol": 1e-09
+    },
+    "gamma_theta": {
+      "kind": "value",
+      "value": 0.08247422680412372,
+      "rtol": 1e-09
+    },
+    "PT_at_mean": {
+      "kind": "value",
+      "value": 0.5548691674428015,
+      "rtol": 1e-09
+    },
+    "PT_test": {
+      "kind": "value",
+      "value": 0.5838956354972874,
+      "rtol": 1e-09
+    },
+    "tc_eps": {
+      "kind": "value",
+      "value": 0.7207482120337119,
+      "rtol": 1e-09
+    },
+    "tc_H": {
+      "kind": "value",
+      "value": 1.10947294704052,
+      "rtol": 1e-09
+    },
+    "tc_Pe": {
+      "kind": "value",
+      "value": 1.522049896027594,
+      "rtol": 1e-09
+    },
+    "tc_Dz": {
+      "kind": "value",
+      "value": 0.3644666807363343,
+      "rtol": 1e-09
+    },
+    "tc_Ub": {
+      "kind": "value",
+      "value": 1.1251431626938122,
+      "rtol": 1e-09
+    },
+    "tc_kq": {
+      "kind": "value",
+      "value": 0.04156305186983641,
+      "rtol": 1e-09
+    },
+    "tc_X_GBT": {
+      "kind": "value",
+      "value": 0.6540954818674987,
+      "rtol": 1e-09
+    },
+    "tc_X_G2PB": {
+      "kind": "value",
+      "value": 0.6167872102961478,
+      "rtol": 1e-09
+    },
+    "tc_X_ADPFR": {
+      "kind": "value",
+      "value": 0.6596220016204919,
+      "rtol": 1e-09
+    },
+    "stiff_lamH": {
+      "kind": "value",
+      "value": 28373.864651478132,
+      "rtol": 1e-09
+    },
+    "tc_uH_G2PB": {
+      "kind": "value",
+      "value": -0.06614655663098029,
+      "rtol": 1e-09
+    },
+    "a_mean_excess_eps0.40": {
+      "kind": "value",
+      "value": 1.7487688701738238,
+      "rtol": 1e-09
+    },
+    "a_mean_excess_eps0.60": {
+      "kind": "value",
+      "value": 2.171605620315581,
+      "rtol": 1e-09
+    },
+    "c1_min_mean_bed": {
+      "kind": "value",
+      "value": 0.809977052972425,
+      "rtol": 1e-09
+    },
+    "c1_min_mean_Ht": {
+      "kind": "value",
+      "value": 1.5406920334802725,
+      "rtol": 1e-09
+    },
+    "c1_min_mean_Hmf": {
+      "kind": "value",
+      "value": 0.13484465678745555,
+      "rtol": 1e-09
+    },
+    "c1_rowwise_min_bed": {
+      "kind": "value",
+      "value": 0.12122543021698107,
+      "rtol": 1e-09
+    },
+    "mae_GBT_oos": {
+      "kind": "value",
+      "value": 1.0,
+      "rtol": 1e-09
+    },
+    "mae_GBT_all": {
+      "kind": "value",
+      "value": 0.9166666666666666,
+      "rtol": 1e-09
+    },
+    "mae_G2PB_oos": {
+      "kind": "value",
+      "value": 1.0,
+      "rtol": 1e-09
+    },
+    "mae_G2PB_all": {
+      "kind": "value",
+      "value": 1.0833333333333333,
+      "rtol": 1e-09
+    },
+    "mae_ADPFR_oos": {
+      "kind": "value",
+      "value": 1.5,
+      "rtol": 1e-09
+    },
+    "mae_ADPFR_all": {
+      "kind": "value",
+      "value": 2.5833333333333335,
+      "rtol": 1e-09
+    },
+    "dmae_lo_oos": {
+      "kind": "value",
+      "value": -1.75,
+      "rtol": 1e-09
+    },
+    "dmae_hi_oos": {
+      "kind": "value",
+      "value": 1.75,
+      "rtol": 1e-09
+    },
+    "dmae_lo_all": {
+      "kind": "value",
+      "value": -1.5833333333333333,
+      "rtol": 1e-09
+    },
+    "dmae_hi_all": {
+      "kind": "value",
+      "value": 1.1666666666666667,
+      "rtol": 1e-09
+    },
+    "paired_se_oos": {
+      "kind": "value",
+      "value": 0.7071067811865476,
+      "rtol": 1e-09
+    },
+    "paired_mean_all": {
+      "kind": "value",
+      "value": -0.16666666666666666,
+      "rtol": 1e-09
+    },
+    "paired_se_all": {
+      "kind": "value",
+      "value": 0.27061471362866296,
+      "rtol": 1e-09
+    },
+    "paired_t_all": {
+      "kind": "value",
+      "value": -0.6158817620514395,
+      "rtol": 1e-09
+    },
+    "loo_min": {
+      "kind": "value",
+      "value": -0.2727272727272727,
+      "rtol": 1e-09
+    },
+    "paired_mean_oos": {
+      "kind": "value",
+      "value": 0.0,
+      "rtol": 0.0,
+      "atol": 1e-12,
+      "note": "zero on the printed integers"
+    },
+    "paired_t_oos": {
+      "kind": "value",
+      "value": 0.0,
+      "rtol": 0.0,
+      "atol": 1e-12,
+      "note": "zero on the printed integers"
+    },
+    "loo_max": {
+      "kind": "value",
+      "value": 0.0,
+      "rtol": 0.0,
+      "atol": 1e-12,
+      "note": "zero on the printed integers"
+    },
+    "c1_flip_eps_Hmf": {
+      "kind": "value",
+      "value": 0.5847410217406009,
+      "rtol": 1e-06
+    },
+    "w_union_lo": {
+      "kind": "value",
+      "value": 0.5315034338013916,
+      "rtol": 1e-06
+    },
+    "w_union_hi": {
+      "kind": "value",
+      "value": 0.5989687776397379,
+      "rtol": 1e-06
+    },
+    "sc10_eps_lo": {
+      "kind": "value",
+      "value": 0.43505825363616213,
+      "rtol": 1e-06
+    },
+    "sc10_eps_hi": {
+      "kind": "value",
+      "value": 0.44249147243836245,
+      "rtol": 1e-06
+    },
+    "w_lo_eps0.40": {
+      "kind": "value",
+      "value": 0.596708906215768,
+      "rtol": 1e-06
+    },
+    "w_hi_eps0.40": {
+      "kind": "value",
+      "value": 0.5989687776397379,
+      "rtol": 1e-06
+    },
+    "w_lo_eps0.50": {
+      "kind": "value",
+      "value": 0.5664534058321695,
+      "rtol": 1e-06
+    },
+    "w_hi_eps0.50": {
+      "kind": "value",
+      "value": 0.5685986928414889,
+      "rtol": 1e-06
+    },
+    "w_lo_eps0.60": {
+      "kind": "value",
+      "value": 0.5315034338013916,
+      "rtol": 1e-06
+    },
+    "w_hi_eps0.60": {
+      "kind": "value",
+      "value": 0.53351635737187,
+      "rtol": 1e-06
+    },
+    "f_ls_eps0.50": {
+      "kind": "value",
+      "value": 0.13959518070801216,
+      "rtol": 1e-06
+    },
+    "f_ls_lo": {
+      "kind": "value",
+      "value": 0.11290132905665573,
+      "rtol": 1e-06
+    },
+    "f_ls_hi": {
+      "kind": "value",
+      "value": 0.16923762348236412,
+      "rtol": 1e-06
+    },
+    "f_single_lo": {
+      "kind": "value",
+      "value": 0.07313580478150883,
+      "rtol": 1e-06
+    },
+    "f_single_hi": {
+      "kind": "value",
+      "value": 0.2715150729076281,
+      "rtol": 1e-06
+    },
+    "m_star": {
+      "kind": "value",
+      "value": 0.5789372215504305,
+      "rtol": 1e-06
+    },
+    "eps_star": {
+      "kind": "value",
+      "value": 0.512558573658832,
+      "rtol": 1e-06
+    },
+    "rms_fit": {
+      "kind": "value",
+      "value": 0.3126380623211607,
+      "rtol": 1e-06
+    },
+    "eps_m1": {
+      "kind": "value",
+      "value": 0.49636109807178136,
+      "rtol": 1e-06
+    },
+    "rms_m1": {
+      "kind": "value",
+      "value": 1.4057584496710265,
+      "rtol": 1e-06
+    },
+    "m_eps048": {
+      "kind": "value",
+      "value": 0.6354079365607627,
+      "rtol": 1e-06
+    },
+    "rms_eps048": {
+      "kind": "value",
+      "value": 0.8585315346069841,
+      "rtol": 1e-06
+    },
+    "m_star_over_sc10": {
+      "kind": "value",
+      "value": 0.9870325445527703,
+      "rtol": 1e-06
+    },
+    "ADPFR_mstar_rms": {
+      "kind": "value",
+      "value": 0.29721158422354504,
+      "rtol": 1e-06
+    },
+    "ADPFR_m1_rms": {
+      "kind": "value",
+      "value": 1.9054525309174333,
+      "rtol": 1e-06
+    },
+    "G2PB_mstar_rms": {
+      "kind": "value",
+      "value": 0.31465088123113466,
+      "rtol": 1e-06
+    },
+    "G2PB_m1_rms": {
+      "kind": "value",
+      "value": 0.39608655008916027,
+      "rtol": 1e-06
+    },
+    "G2PB_eps048_rms": {
+      "kind": "value",
+      "value": 1.1190911866211612,
+      "rtol": 1e-06
+    },
+    "GBT_m1_gamma485_rms": {
+      "kind": "value",
+      "value": 1.7974921409131108,
+      "rtol": 1e-06
+    },
+    "GBT_eps048_gamma485_rms": {
+      "kind": "value",
+      "value": 0.9222841687545732,
+      "rtol": 1e-06
+    },
+    "GBT_mstar_gamma485_rms": {
+      "kind": "value",
+      "value": 0.3824679988900217,
+      "rtol": 1e-06
+    },
+    "GBT_mstar_gamma49_rms": {
+      "kind": "value",
+      "value": 0.3717623128649926,
+      "rtol": 1e-06
+    },
+    "GBT_mstar_gammaUc31_rms": {
+      "kind": "value",
+      "value": 0.48890923666132063,
+      "rtol": 1e-06
+    },
+    "GBT_mstar_logistic485_rms": {
+      "kind": "value",
+      "value": 0.3454064206819597,
+      "rtol": 1e-06
+    },
+    "band_2.41_mstar_gamma485": {
+      "kind": "value",
+      "value": 0.09971031052424806,
+      "rtol": 1e-06
+    },
+    "band_2.41_mstar_logistic485": {
+      "kind": "value",
+      "value": 0.09805061075239818,
+      "rtol": 1e-06
+    },
+    "band_2.41_m1_gamma485": {
+      "kind": "value",
+      "value": 0.13862864114699835,
+      "rtol": 1e-06
+    },
+    "band_2.41_eps048_gamma485": {
+      "kind": "value",
+      "value": 0.09302171065898035,
+      "rtol": 1e-06
+    },
+    "band_8.95_mstar_gamma485": {
+      "kind": "value",
+      "value": 0.16043915680773457,
+      "rtol": 1e-06
+    },
+    "band_8.95_mstar_logistic485": {
+      "kind": "value",
+      "value": 0.15409862378347183,
+      "rtol": 1e-06
+    },
+    "band_8.95_m1_gamma485": {
+      "kind": "value",
+      "value": 0.18352838764890134,
+      "rtol": 1e-06
+    },
+    "band_8.95_eps048_gamma485": {
+      "kind": "value",
+      "value": 0.15047655794512282,
+      "rtol": 1e-06
+    },
+    "pmp_2.41": {
+      "kind": "value",
+      "value": 0.5759040534405679,
+      "rtol": 1e-06
+    },
+    "pmp_8.95": {
+      "kind": "value",
+      "value": 1.183516373720539,
+      "rtol": 1e-06
+    },
+    "pt_spread_table1": {
+      "kind": "value",
+      "value": 0.8514278731629048,
+      "rtol": 1e-06
+    },
+    "qH_limit": {
+      "kind": "value",
+      "value": -0.07855000212616314,
+      "rtol": 1e-06
+    },
+    "qH_zero_U": {
+      "kind": "value",
+      "value": 0.054194950437198804,
+      "rtol": 1e-06
+    },
+    "qH_G2PB_U0.10": {
+      "kind": "value",
+      "value": -0.03689520586935058,
+      "rtol": 1e-06
+    },
+    "qH_G2PB_U0.30": {
+      "kind": "value",
+      "value": -0.06596689033410041,
+      "rtol": 1e-06
+    },
+    "qH_G2PB_U1.15": {
+      "kind": "value",
+      "value": -0.07589588104533274,
+      "rtol": 1e-06
+    },
+    "qH_GBT_U0.10": {
+      "kind": "value",
+      "value": -0.03516948997365121,
+      "rtol": 1e-06
+    },
+    "qH_GBT_U0.30": {
+      "kind": "value",
+      "value": 0.05974848346710715,
+      "rtol": 1e-06
+    },
+    "qH_GBT_U1.15": {
+      "kind": "value",
+      "value": 0.3016536704044276,
+      "rtol": 1e-06
+    },
+    "mae_recomputed_GBT_oos": {
+      "kind": "value",
+      "value": 1.2969767559570666,
+      "rtol": 1e-06
+    },
+    "mae_recomputed_G2PB_oos": {
+      "kind": "value",
+      "value": 0.8602680803482432,
+      "rtol": 1e-06
+    },
+    "mae_recomputed_ADPFR_oos": {
+      "kind": "value",
+      "value": 1.533487519636397,
+      "rtol": 1e-06
+    },
+    "rateB_ADPFR_rms": {
+      "kind": "value",
+      "value": 31.259665172017865,
+      "rtol": 1e-06
+    },
+    "rateB_G2PB_rms": {
+      "kind": "value",
+      "value": 32.35480386794723,
+      "rtol": 1e-06
+    },
+    "rateD_ADPFR_rms": {
+      "kind": "value",
+      "value": 23.282552916103118,
+      "rtol": 1e-06
+    },
+    "rateD_G2PB_rms": {
+      "kind": "value",
+      "value": 28.12831208916015,
+      "rtol": 1e-06
+    },
+    "da_fit": {
+      "kind": "value",
+      "value": 0.9191202452432418,
+      "rtol": 1e-06
+    },
+    "da_rms": {
+      "kind": "value",
+      "value": 0.8180180101602544,
+      "rtol": 1e-06
+    },
+    "rhoH_epsstar": {
+      "kind": "value",
+      "value": 770.0640433153812,
+      "rtol": 1e-06
+    },
+    "rhoH_eps048": {
+      "kind": "value",
+      "value": 821.5003503697459,
+      "rtol": 1e-06
+    },
+    "rho_bed_epsstar": {
+      "kind": "value",
+      "value": 268.33901576027455,
+      "rtol": 1e-06
+    },
+    "rho_bed_eps048": {
+      "kind": "value",
+      "value": 286.26267825188717,
+      "rtol": 1e-06
+    },
+    "r7_X_ADPFR": {
+      "kind": "value",
+      "value": 0.4837231619301271,
+      "rtol": 1e-06
+    },
+    "r7_X_GBT": {
+      "kind": "value",
+      "value": 0.4803480559051989,
+      "rtol": 1e-06
+    },
+    "r7_X_G2PB": {
+      "kind": "value",
+      "value": 0.46398494962008163,
+      "rtol": 1e-06
+    },
+    "r7_band_max": {
+      "kind": "value",
+      "value": 0.09297204567784156,
+      "rtol": 1e-06
+    },
+    "band_U_2.41_mstar_gamma485": {
+      "kind": "value",
+      "value": 0.7086604356143644,
+      "rtol": 0.0001,
+      "note": "location of a maximum"
+    },
+    "band_U_8.95_mstar_gamma485": {
+      "kind": "value",
+      "value": 0.7294638651123133,
+      "rtol": 0.0001,
+      "note": "location of a maximum"
+    },
+    "pmp_U_2.41": {
+      "kind": "value",
+      "value": 0.4678926190060894,
+      "rtol": 0.0001,
+      "note": "location of a maximum"
+    },
+    "pmp_U_8.95": {
+      "kind": "value",
+      "value": 0.36429058120161967,
+      "rtol": 0.0001,
+      "note": "location of a maximum"
+    },
+    "m_sc10": {
+      "kind": "bound",
+      "value": 0.5865431942902652,
+      "min": 0.5865,
+      "max": 0.5866,
+      "basis": "identity",
+      "structural": true,
+      "note": "10^-0.2317, arithmetic of eq 37's printed exponent"
+    },
+    "a_count_m1_eps0.40": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.33344712140662125,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "a_count_m1_eps0.60": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.3685342305260235,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "ADPFR_mstar_count": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.005189822876687344,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "ADPFR_m1_count": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.3493758323295708,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "G2PB_mstar_count": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.003300032137737219,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "G2PB_m1_count": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.007741113090204976,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "GBT_mstar_gamma485_count": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.019533209159433795,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "GBT_mstar_gamma49_count": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.024874255385796573,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "GBT_mstar_gammaUc31_count": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.019542607569931647,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "GBT_mstar_logistic485_count": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.012454071872369354,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "GBT_m1_gamma485_count": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.04481137488434683,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "GBT_eps048_gamma485_count": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.0039213957109041075,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "da_count": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.09579323780036475,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "dt010_count": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.3756119817286674,
+      "min_margin": 1e-06,
+      "note": "entries within the printed half unit, of 12; margin = smallest distance from the half unit"
+    },
+    "c1_n_corners": {
+      "kind": "exact",
+      "value": 16384,
+      "structural": true,
+      "note": "rounding corners scanned: 2^14 signs, the length of the array"
+    },
+    "v3_n_missed": {
+      "kind": "exact",
+      "value": 17,
+      "note": "model and level pairs of the ladder above the planned 1e-12 round-off bound"
+    },
+    "v3_n_pairs": {
+      "kind": "exact",
+      "value": 18,
+      "structural": true,
+      "note": "three models times the six ladder levels"
+    },
+    "c1_count_max_bed": {
+      "kind": "exact",
+      "value": 5,
+      "note": "largest count within the half unit over corners and eps_mf, of 12"
+    },
+    "c4_margin": {
+      "kind": "bound",
+      "value": 0.024035540299020608,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "0.485 minus the largest eq 31 corner [m/s]; threshold fixed before the run (CHOSEN)"
+    },
+    "c1_margin_bed": {
+      "kind": "bound",
+      "value": 0.30997705297242495,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "C1 corner minimum of the mean excess minus 0.5 point, H the bed height; threshold fixed before the run (CHOSEN)"
+    },
+    "m_sc10_in_window": {
+      "kind": "bound",
+      "value": 0.012425583349472635,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "10^-0.2317 inside the all-12 window of m (observation)"
+    },
+    "c3_margin": {
+      "kind": "bound",
+      "value": 0.07776237651763587,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "0.247 minus the upper edge of the LS window; threshold fixed before the run (CHOSEN)"
+    },
+    "c2_held_margin": {
+      "kind": "bound",
+      "value": 0.1175320011099783,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "0.5 minus the held-out GBT rms at (m*, eps*); threshold fixed before the run (CHOSEN)"
+    },
+    "c2_printed_margin": {
+      "kind": "bound",
+      "value": 0.7974921409131108,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "GBT rms at m = 1 minus 1.0; threshold fixed before the run (CHOSEN)"
+    },
+    "c5_margin": {
+      "kind": "bound",
+      "value": 0.08971031052424806,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smaller band excursion at (m*, eps*) minus 0.01 point; threshold fixed before the run (CHOSEN)"
+    },
+    "c5_margin_all_readings": {
+      "kind": "bound",
+      "value": 0.08302171065898035,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "same over the four readings; threshold fixed before the run (CHOSEN)"
+    },
+    "c6_t_margin": {
+      "kind": "bound",
+      "value": 2.0,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "2 minus |t| of the paired difference, four runs; threshold fixed before the run (CHOSEN)"
+    },
+    "c6_corner_contains_0": {
+      "kind": "bound",
+      "value": 1.75,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "distance of 0 inside the corner interval of dMAE; threshold fixed before the run (CHOSEN)"
+    },
+    "eig_bvp_gap_max": {
+      "kind": "bound",
+      "value": 2.799982468104645e-13,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "eigenmodes against solve_bvp (tol 1e-8), GBT and G2PB"
+    },
+    "pt1_minus_adpfr": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "two-phase model at P_T = 1 against the Danckwerts closed form"
+    },
+    "psiL_identity": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "psi_L at P_T = 0 against P_T = 1 (eq 30)"
+    },
+    "v1_order_min": {
+      "kind": "bound",
+      "value": 0.9970546514443112,
+      "min": 0.95,
+      "basis": "theory",
+      "note": "first-order upwind, four orders per model, three models"
+    },
+    "v1_order_max": {
+      "kind": "bound",
+      "value": 1.0025546999810675,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind, four orders per model, three models"
+    },
+    "v1_diff_over_roundoff_min": {
+      "kind": "bound",
+      "value": 10335.599087152386,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "finest difference over the balance gap"
+    },
+    "v2_ratio_max": {
+      "kind": "bound",
+      "value": 0.1284697809947642,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "|Richardson - eigen| / max(3 x change of the extrapolant, 1e-8); threshold fixed before the run (CHOSEN)"
+    },
+    "v3_companion_max": {
+      "kind": "bound",
+      "value": 1.586401922075855e-09,
+      "max": 1e-08,
+      "basis": "chosen",
+      "note": "round-off guard only: the planned 1e-12 is missed and reported as a miss"
+    },
+    "v3_exp_min": {
+      "kind": "bound",
+      "value": 1.6816039889830536,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "growth exponent of the balance gap with the cell count, coarsest to finest level, smallest of three models; threshold fixed before the run (CHOSEN)"
+    },
+    "v3_exp_max": {
+      "kind": "bound",
+      "value": 2.0441006827295247,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "same, largest of three models; threshold fixed before the run (CHOSEN)"
+    },
+    "v3_refine_change_max": {
+      "kind": "bound",
+      "value": 0.03345671155510965,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "relative change of the balance gap under one refinement step at the finest level, largest of three models; threshold fixed before the run (CHOSEN)"
+    },
+    "v4_gap_max": {
+      "kind": "bound",
+      "value": 0.0001259570071645566,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "36 Table 1 values at n = 2000 against the exact routes; threshold fixed before the run (CHOSEN)"
+    },
+    "v6_gap_max": {
+      "kind": "bound",
+      "value": 1.3376237595341678e-07,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "second order: pymrm Richardson against solve_bvp; threshold fixed before the run (CHOSEN)"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "Ar": [
+      "d_p = 75 um everywhere"
+    ],
+    "Umf_mm_s": [
+      "d_p = 75 um everywhere"
+    ],
+    "Uc_eq31": [
+      "d_p = 75 um everywhere"
+    ],
+    "Uc_corner_min": [
+      "d_p = 75 um everywhere"
+    ],
+    "Uc_corner_max": [
+      "d_p = 75 um everywhere"
+    ],
+    "gamma_k": [
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)"
+    ],
+    "gamma_theta": [
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)"
+    ],
+    "PT_at_mean": [
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)"
+    ],
+    "PT_test": [
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)"
+    ],
+    "tc_eps": [
+      "d_p = 75 um everywhere"
+    ],
+    "tc_H": [
+      "d_p = 75 um everywhere"
+    ],
+    "tc_Pe": [
+      "d_p = 75 um everywhere"
+    ],
+    "tc_Dz": [
+      "d_p = 75 um everywhere"
+    ],
+    "tc_Ub": [
+      "d_p = 75 um everywhere"
+    ],
+    "tc_kq": [
+      "d_p = 75 um everywhere"
+    ],
+    "tc_X_GBT": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "eigen route only: K_H x 1.01"
+    ],
+    "tc_X_G2PB": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "eigen route only: K_H x 1.01"
+    ],
+    "tc_X_ADPFR": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "stiff_lamH": [
+      "d_p = 75 um everywhere"
+    ],
+    "tc_uH_G2PB": [
+      "d_p = 75 um everywhere"
+    ],
+    "a_mean_excess_eps0.40": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "a_mean_excess_eps0.60": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "c1_min_mean_bed": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "c1_min_mean_Ht": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "c1_min_mean_Hmf": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "c1_rowwise_min_bed": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "mae_GBT_oos": [
+      "printed data column +3 points"
+    ],
+    "mae_GBT_all": [
+      "printed data column +3 points"
+    ],
+    "mae_G2PB_oos": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "mae_G2PB_all": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "mae_ADPFR_oos": [
+      "printed ADPFR column misaligned by one row"
+    ],
+    "mae_ADPFR_all": [
+      "printed ADPFR column misaligned by one row"
+    ],
+    "dmae_lo_oos": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "dmae_hi_oos": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "dmae_lo_all": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "dmae_hi_all": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "paired_se_oos": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "paired_mean_all": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "paired_se_all": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "paired_t_all": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "loo_min": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "paired_mean_oos": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "paired_t_oos": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "loo_max": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "c1_flip_eps_Hmf": [
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "w_union_lo": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "w_union_hi": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "sc10_eps_lo": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "sc10_eps_hi": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "w_lo_eps0.40": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "w_hi_eps0.40": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "w_lo_eps0.50": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "w_hi_eps0.50": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "w_lo_eps0.60": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "w_hi_eps0.60": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)"
+    ],
+    "f_ls_eps0.50": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "f_Pe refit with the Sc exponent sign flipped",
+      "printed data column +3 points"
+    ],
+    "f_ls_lo": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "f_Pe refit with the Sc exponent sign flipped",
+      "printed data column +3 points"
+    ],
+    "f_ls_hi": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "f_Pe refit with the Sc exponent sign flipped",
+      "printed data column +3 points"
+    ],
+    "f_single_lo": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "f_Pe refit with the Sc exponent sign flipped",
+      "printed data column +3 points"
+    ],
+    "f_single_hi": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "f_Pe refit with the Sc exponent sign flipped",
+      "printed data column +3 points"
+    ],
+    "m_star": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "eps_star": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "rms_fit": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "eps_m1": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "rms_m1": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "m_eps048": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "rms_eps048": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "m_star_over_sc10": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "ADPFR_mstar_rms": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "ADPFR_m1_rms": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "G2PB_mstar_rms": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "G2PB_m1_rms": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "G2PB_eps048_rms": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "GBT_m1_gamma485_rms": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "GBT_eps048_gamma485_rms": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "GBT_mstar_gamma485_rms": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "GBT_mstar_gamma49_rms": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "GBT_mstar_gammaUc31_rms": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "GBT_mstar_logistic485_rms": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "band_2.41_mstar_gamma485": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "band_2.41_mstar_logistic485": [
+      "d_p = 75 um everywhere",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "band_2.41_m1_gamma485": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "band_2.41_eps048_gamma485": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "band_8.95_mstar_gamma485": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "band_8.95_mstar_logistic485": [
+      "d_p = 75 um everywhere",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "band_8.95_m1_gamma485": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "band_8.95_eps048_gamma485": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "pmp_2.41": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "pmp_8.95": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "pt_spread_table1": [
+      "d_p = 75 um everywhere",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "qH_limit": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "qH_zero_U": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "qH_G2PB_U0.10": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "qH_G2PB_U0.30": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "qH_G2PB_U1.15": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "qH_GBT_U0.10": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "qH_GBT_U0.30": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "qH_GBT_U1.15": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "mae_recomputed_GBT_oos": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "mae_recomputed_G2PB_oos": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "mae_recomputed_ADPFR_oos": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "rateB_ADPFR_rms": [
+      "printed ADPFR column misaligned by one row"
+    ],
+    "rateB_G2PB_rms": [
+      "printed G2PB column misaligned by one row"
+    ],
+    "rateD_ADPFR_rms": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "rateD_G2PB_rms": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "da_fit": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "da_rms": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "rhoH_epsstar": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "rhoH_eps048": [
+      "d_p = 75 um everywhere"
+    ],
+    "rho_bed_epsstar": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "rho_bed_eps048": [
+      "d_p = 75 um everywhere"
+    ],
+    "r7_X_ADPFR": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: second-order rate x 1.001",
+      "eigen route only: K_H x 1.01"
+    ],
+    "r7_X_GBT": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "pymrm route only: K x (1 + 1/sqrt(n))",
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: second-order rate x 1.001",
+      "eigen route only: K_H x 1.01"
+    ],
+    "r7_X_G2PB": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "pymrm route only: K x (1 + 1/sqrt(n))",
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: second-order rate x 1.001",
+      "eigen route only: K_H x 1.01"
+    ],
+    "r7_band_max": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "pymrm route only: K x (1 + 1/sqrt(n))",
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: second-order rate x 1.001",
+      "eigen route only: K_H x 1.01"
+    ],
+    "band_U_2.41_mstar_gamma485": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "band_U_8.95_mstar_gamma485": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "pmp_U_2.41": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "pmp_U_8.95": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT by averaging predictions, not parameters",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "m_sc10": [],
+    "a_count_m1_eps0.40": [
+      "eq 37: Pe x 0.58 everywhere"
+    ],
+    "a_count_m1_eps0.60": [
+      "eq 37: Pe x 0.58 everywhere"
+    ],
+    "ADPFR_mstar_count": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "ADPFR_m1_count": [
+      "eq 37: Pe x 0.58 everywhere"
+    ],
+    "G2PB_mstar_count": [
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "G2PB_m1_count": [
+      "eq 37: Pe x 0.58 everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed G2PB column misaligned by one row",
+      "eigen route only: K_H x 1.01"
+    ],
+    "GBT_mstar_gamma485_count": [
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "GBT_mstar_gamma49_count": [
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "GBT_mstar_gammaUc31_count": [
+      "d_p = 75 um everywhere",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "GBT_mstar_logistic485_count": [
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "GBT_m1_gamma485_count": [
+      "eq 37: Pe x 0.58 everywhere",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row"
+    ],
+    "GBT_eps048_gamma485_count": [
+      "d_p = 75 um everywhere",
+      "P_T mean 0.49 m/s (text) in place of 0.485 (Fig. 2)",
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "da_count": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "dt010_count": [
+      "eq 37: Pe x 0.58 everywhere"
+    ],
+    "c1_n_corners": [],
+    "v3_n_missed": [
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed",
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: linear solve in single precision"
+    ],
+    "v3_n_pairs": [],
+    "c1_count_max_bed": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "eq 37: Pe x 1.02 everywhere (f_Pe read 0.252)",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "c4_margin": [
+      "d_p = 75 um everywhere"
+    ],
+    "c1_margin_bed": [
+      "eq 37: Pe x 0.58 everywhere",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "m_sc10_in_window": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere"
+    ],
+    "c3_margin": [
+      "eq 37: Pe x 0.58 everywhere",
+      "f_Pe refit with the Sc exponent sign flipped",
+      "printed data column +3 points"
+    ],
+    "c2_held_margin": [
+      "GBT column scored with P_T = 0",
+      "printed G2PB column misaligned by one row",
+      "printed ADPFR column misaligned by one row"
+    ],
+    "c2_printed_margin": [
+      "eq 37: Pe x 0.58 everywhere"
+    ],
+    "c5_margin": [
+      "GBT by averaging predictions, not parameters"
+    ],
+    "c5_margin_all_readings": [
+      "GBT by averaging predictions, not parameters"
+    ],
+    "c6_t_margin": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "c6_corner_contains_0": [
+      "printed G2PB column misaligned by one row",
+      "printed data column +3 points"
+    ],
+    "eig_bvp_gap_max": [
+      "eigen route only: K_H x 1.01"
+    ],
+    "pt1_minus_adpfr": [],
+    "psiL_identity": [],
+    "v1_order_min": [
+      "pymrm route only: K x (1 + 1/sqrt(n))",
+      "pymrm route only: linear solve in single precision"
+    ],
+    "v1_order_max": [
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed",
+      "pymrm route only: linear solve in single precision"
+    ],
+    "v1_diff_over_roundoff_min": [
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: linear solve in single precision"
+    ],
+    "v2_ratio_max": [
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "eigen route only: K_H x 1.01"
+    ],
+    "v3_companion_max": [
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: linear solve in single precision"
+    ],
+    "v3_exp_min": [
+      "pymrm route only: K x (1 + 1/sqrt(n))",
+      "pymrm route only: Dirichlet inlet C = C_IN"
+    ],
+    "v3_exp_max": [
+      "eq 37: Pe x 0.98 everywhere (f_Pe read 0.242)",
+      "pymrm route only: K x (1 + 1/sqrt(n))"
+    ],
+    "v3_refine_change_max": [
+      "eq 37: Pe x 0.58 everywhere",
+      "d_p = 75 um everywhere",
+      "pymrm route only: K x (1 + 1/sqrt(n))",
+      "pymrm route only: linear solve in single precision"
+    ],
+    "v4_gap_max": [
+      "pymrm route only: K x (1 + 1/sqrt(n))",
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: linear solve in single precision",
+      "eigen route only: K_H x 1.01"
+    ],
+    "v6_gap_max": [
+      "pymrm route only: K x (1 + 1/sqrt(n))",
+      "pymrm route only: Dirichlet inlet C = C_IN",
+      "pymrm route only: second-order rate x 1.001"
+    ]
+  },
+  "rows": {
+    "defined": 18,
+    "recorded": 18
+  }
+}
