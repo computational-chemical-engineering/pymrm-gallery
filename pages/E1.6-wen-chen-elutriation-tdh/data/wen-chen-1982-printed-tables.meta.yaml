@@ -1,0 +1,44 @@
+dataset_id: wen-chen-1982-printed-tables
+title: Wen and Chen (1982), Tables 1 and 2, the range of applicability and the printed constants, as printed
+status: complete
+source:
+  authors: ["Wen, C. Y.", "Chen, L. H."]
+  year: 1982
+  title: "Fluidized bed freeboard phenomena: entrainment and elutriation"
+  container: "AIChE Journal 28(1) 117-128"
+  doi: 10.1002/aic.690280117
+  pages: "eq 6 and Fig. 2 label p. 119; eqs 12, 14-16 and Fig. 3 labels p. 120; Fig. 5 legend p. 121; Table 1 p. 122; Table 2 and the range of applicability p. 124; Appendix 1 (George and Grace row) and Appendix 2 (Geldart et al.) p. 127 (PDF page = journal page - 116)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Printed tables and constants. Table 2's E exp are George and Grace's (1980) measurements as Wen and Chen print
+    them (cited, not consulted); E cal are Wen and Chen's computed values, whose gas state, particle density and
+    terminal-velocity method are not printed. Table 1's a are decay constants fitted by the authors to figure data.
+acquisition:
+  method: table
+  date: 2026-12-17
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered at 300 dpi with pdftoppm; every cell read on the page image; the OCR text layer was not used for
+    any digit. Kept as printed strings so that half a unit of the last digit can be taken. Table 1 leaves a cell
+    blank when it repeats the row above; blanks are omitted. Read by the planner and re-read on the page images by
+    the builder (Table 1, Table 2, the range, eqs 6, 12, 14-16, the Fig. 2 and Fig. 3 labels, Appendices 1 and 2).
+  operator: "Claude Opus 5.5 (planner and builder), 2026-12-17"
+  estimated_error: "half a unit of the last printed digit"
+use: >
+  Every printed-number verdict of the page rests on these strings; nothing is digitised. The second size of each
+  Table 2 block is printed 65.5 um and kept so; the page tests the reading 45.5 um without changing the file.
+  Table 1's header 'a (L/m)' means 1/m.
+columns:
+- {name: table, unit: "-", description: "T1, T2, RANGE or CONST"}
+- {name: investigator_or_block, unit: "-", description: "Table 1 investigator, Table 2 velocity block or label"}
+- {name: row, unit: "-", description: "row within the investigator or block (avg = the printed average; lo/hi for the range)"}
+- {name: quantity, unit: "-", description: "quantity"}
+- {name: printed, unit: "see units", description: "as printed (string)"}
+- {name: units, unit: "-", description: "unit as printed or implied"}
+- {name: page, unit: "-", description: "journal page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.

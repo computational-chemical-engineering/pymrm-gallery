@@ -5229,6 +5229,60 @@ models:
     pymrm_api: [construct_grad, construct_div, compute_boundary_values, checks.find_roots, checks.observed_orders]
     data: {tier: 2, method: table, status: complete}
     related: [E1.2, E1.1, E2.1, E1.3]
+  - id: E1.6
+    slug: wen-chen-elutriation-tdh
+    title: "Elutriation and TDH (Wen & Chen): the TDH is a convention, the correlation vanishes for the finest fines, and Table 2 is not what it gives"
+    description: >
+      Wen and Chen let the entrainment flux above a fluidized bed decay exponentially from its value at the bed surface
+      to the elutriation rate, correlate the elutriation rate constant per particle size from a wall-friction force
+      balance, and estimate the transport disengaging height from the decay law, with a one per cent excess over the
+      elutriation flux as their example. The page checks selected printed numbers. The audited Table 1 averages, eqs
+      14-16 and equivalent diameter agree within rounding. The 65.5 um row requires slopes above the branchwise cap and
+      the scanned maximum, and the 30 um value exceeds the bound at the printed column diameter using the paper's
+      gas-property and particle-density limits. The paper's deviation measure ranks the velocity blocks in the reverse
+      order from the text. Omitting the 89.5 um row at 1.22 m/s nearly closes the gap, and the root mean square of
+      ln(cal/exp) reverses the order. The correlation vanishes as the square root of particle size for the finest fines
+      and peaks at an intermediate size; in the 30 um example, the velocity exponent reaches six close to the terminal
+      velocity, below the stated velocity range. The TDH moves
+      by the logarithm of ten over the decay constant per decade of the chosen fraction, and Tanaka and Shinohara's
+      rule is the shorter whenever it exists, except in a narrow window, an identity of the decay law. The page compares
+      fixed- and varying-weight batch elutriation for a chosen bed with half fines, checking pymrm against the exact
+      solution. The fixed-weight equation is the dilute limit of the page's batch balance. No measured data are judged:
+      the paper prints them only in figures and one table.
+    section: E
+    status: published
+    page: pages/E1.6-wen-chen-elutriation-tdh/
+    tier: T1
+    priority: P2
+    structures: [S1]
+    phases: [gas-solid]
+    predicts:
+      - elutriation rate constant per particle size from the wall-friction correlation, and its limits in size and velocity
+      - entrainment flux against height above the bed and the TDH under the Wen-Chen and Tanaka-Shinohara rules
+      - consistency of the printed Table 1, Table 2 and correlation constants with their own equations
+      - batch elutriation of a size distribution with a varying bed weight, against the fixed-weight eq 2
+    pymrm_api: [newton, NumJac, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Wen, C. Y.", "Chen, L. H."]
+      year: 1982
+      title: "Fluidized bed freeboard phenomena: entrainment and elutriation"
+      container: "AIChE Journal 28(1) 117-128"
+      doi: 10.1002/aic.690280117
+    also:
+      authors: ["Grace, J. R."]
+      year: 1986
+      container: "Canadian Journal of Chemical Engineering 64(3) 353-363"
+      doi: 10.1002/cjce.5450640301
+      note: >
+        Table 2 (terminal velocity of spheres, adapted from Clift et al.) only, for the terminal velocity that Wen
+        and Chen use but do not print a method for; the same table is audited on E2.3.
+    data: {tier: 6, method: table, status: complete}
+    note: >
+      Table 1, Table 2, the range of applicability, the George and Grace row of Appendix 1 and Geldart et al.'s
+      correlation of Appendix 2 read from the page images; nothing digitised. George and Grace, Geldart et al.,
+      Tanaka and Shinohara and Leva are cited as Wen and Chen cite them; the originals were not consulted. pymrm
+      adds no capability beyond the exact solution of the batch balance.
+    related: [E2.3, A1.7, E2.1, E1.2, E1.1, E1.4]
   - id: E2.3
     slug: grace-regime-map
     title: "Grace's regime map: Geldart's boundaries for any gas, and where his two B/D criteria part"
