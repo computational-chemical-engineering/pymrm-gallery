@@ -1,0 +1,45 @@
+dataset_id: kato-wen-1969-fig3-levels
+title: Kato and Wen (1969), Fig. 3, level of each of the nine drawn lines at Delta h_1 = 1.0 cm (digitised, reported only)
+status: complete
+source:
+  authors: ["Kato, K.", "Wen, C. Y."]
+  year: 1969
+  title: "Bubble assemblage model for fluidized bed catalytic reactors"
+  container: "Chemical Engineering Science 24, 1351-1369"
+  doi: 10.1016/0009-2509(69)85055-4
+  pages: "Fig. 3, p. 1362 (PDF page 12)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; figure not reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Model conversions drawn by Kato and Wen (no measurement). The page reports these levels beside its own
+    reading A and reading C values; no claim, verdict or threshold rests on them.
+acquisition:
+  method: digitised
+  date: 2026-12-17
+  tool: "pdftoppm -r 300 -gray, then numpy on the bitmap (threshold 128)"
+  figure: Fig. 3 (upper panel u_mf 0.73 cm/s, lower panel u_mf 2.1 cm/s)
+  procedure: >
+    The nine lines are drawn horizontal and start at the left axis (Delta h_1 = 1.0 cm). Each line's level is the
+    centre of the dark rows over the columns 290 to 310 px of the 300 dpi bitmap, just right of the axis (line
+    width 5 to 7 px; the scan is tilted by about 3 px over the panel width, so the level is taken at the left end).
+    The y axis is calibrated by a least-squares line through the printed 0.2 ticks found in the same column band:
+    upper panel ticks at 244.0 (1.0), 483.0 (0.6), 604.0 (0.4), 722.0 (0.2) and 842.5 px (0, the x axis; the 0.8
+    tick is hidden under the 25.6 line), slope -0.00167127 per px, largest tick residual 0.0016; lower panel ticks
+    at 961.0 (1.0), 1077.5 (0.8), 1197.5 (0.6), 1318.5 (0.4), 1438.0 (0.2) and 1557.0 px (0), slope -0.00167360
+    per px, largest tick residual 0.0025. Lines matched to the printed labels in order from the top (6.15, 12.8,
+    19.4, 25.6, 47.0; 4.4, 5.9, 7.3, 8.6).
+  operator: "Claude Opus 5.5 (builder), 2026-12-17"
+  estimated_error: "about 0.003 in x (one pixel of line centre plus the tick-calibration residual)"
+use: >
+  Reported only, beside the page's reading A and reading C conversions at Delta h_1 = 1.0 cm. No claim rests on it.
+columns:
+- {name: panel, unit: "-", description: "upper (Lewis et al. conditions) or lower (Kobayashi et al. conditions)"}
+- {name: u_over_umf, unit: "-", description: "the line's printed label u/u_mf"}
+- {name: dh1_cm, unit: cm, description: "Delta h_1 at which the level is read (the left axis)"}
+- {name: x_level, unit: "-", description: "digitised conversion level"}
+- {name: y_pixel, unit: px, description: "line centre in the 300 dpi bitmap of the page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). The figure image is not reproduced.

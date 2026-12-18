@@ -1,0 +1,3930 @@
+{
+  "page": "E2.2",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "t4_A_lo_36": {
+      "kind": "value",
+      "value": 0.07708333333333332,
+      "rtol": 1e-09
+    },
+    "t4_A_hi_36": {
+      "kind": "value",
+      "value": 0.07847222222222221,
+      "rtol": 1e-09
+    },
+    "t4_A_lo_24": {
+      "kind": "value",
+      "value": 0.08020833333333335,
+      "rtol": 1e-09
+    },
+    "t4_A_hi_24": {
+      "kind": "value",
+      "value": 0.08229166666666668,
+      "rtol": 1e-09
+    },
+    "t4_A_lo_18_lp": {
+      "kind": "value",
+      "value": 0.07777777777777777,
+      "rtol": 1e-09
+    },
+    "t4_A_hi_18_lp": {
+      "kind": "value",
+      "value": 0.07847222222222222,
+      "rtol": 1e-09
+    },
+    "t4_gap_rel": {
+      "kind": "value",
+      "value": 0.022123893805310015,
+      "rtol": 1e-09
+    },
+    "t4_gap_24_36_ratio_corners": {
+      "kind": "value",
+      "value": 0.0003604642779900802,
+      "rtol": 1e-09
+    },
+    "t4_gap_24_18_ratio_corners": {
+      "kind": "value",
+      "value": -0.00019602148976333167,
+      "rtol": 1e-09
+    },
+    "t4_A_lo_drop24": {
+      "kind": "value",
+      "value": 0.07777777777777777,
+      "rtol": 1e-09
+    },
+    "t4_A_hi_drop24": {
+      "kind": "value",
+      "value": 0.07847222222222222,
+      "rtol": 1e-09
+    },
+    "t4_dp_lo_drop24_cm": {
+      "kind": "value",
+      "value": 0.03968253968253969,
+      "rtol": 1e-09
+    },
+    "t4_dp_hi_drop24_cm": {
+      "kind": "value",
+      "value": 0.040036848072562366,
+      "rtol": 1e-09
+    },
+    "t4_n0_window_lo": {
+      "kind": "value",
+      "value": 0.033401103062868746,
+      "rtol": 1e-09
+    },
+    "t4_n0_window_hi": {
+      "kind": "value",
+      "value": 0.035874342858605225,
+      "rtol": 1e-09
+    },
+    "t4_I24_over_I18_hi": {
+      "kind": "value",
+      "value": 1.115942028985508,
+      "rtol": 1e-09
+    },
+    "t4_I24_over_I18_eq7": {
+      "kind": "value",
+      "value": 1.1639225958435817,
+      "rtol": 1e-09
+    },
+    "t4_I36_over_I24_lo": {
+      "kind": "value",
+      "value": 1.2597402597402587,
+      "rtol": 1e-09
+    },
+    "t4_I36_over_I24_eq7": {
+      "kind": "value",
+      "value": 1.216307086774629,
+      "rtol": 1e-09
+    },
+    "t4_I_lo_36": {
+      "kind": "value",
+      "value": 4.849999999999998,
+      "rtol": 1e-09
+    },
+    "t4_I_hi_36": {
+      "kind": "value",
+      "value": 5.150000000000002,
+      "rtol": 1e-09
+    },
+    "t4_D0_eq7_n0p1_36": {
+      "kind": "value",
+      "value": 3.241156588973136,
+      "rtol": 1e-09
+    },
+    "t4_I_margin_36": {
+      "kind": "value",
+      "value": 1.6088434110268617,
+      "rtol": 1e-09
+    },
+    "t4_I_lo_24": {
+      "kind": "value",
+      "value": 3.549999999999997,
+      "rtol": 1e-09
+    },
+    "t4_I_hi_24": {
+      "kind": "value",
+      "value": 3.8500000000000014,
+      "rtol": 1e-09
+    },
+    "t4_D0_eq7_n0p1_24": {
+      "kind": "value",
+      "value": 2.6647518741076723,
+      "rtol": 1e-09
+    },
+    "t4_I_margin_24": {
+      "kind": "value",
+      "value": 0.8852481258923248,
+      "rtol": 1e-09
+    },
+    "t4_I_lo_18": {
+      "kind": "value",
+      "value": 3.4499999999999993,
+      "rtol": 1e-09
+    },
+    "t4_I_hi_18": {
+      "kind": "value",
+      "value": 3.5500000000000016,
+      "rtol": 1e-09
+    },
+    "t4_D0_eq7_n0p1_18": {
+      "kind": "value",
+      "value": 2.289457979098969,
+      "rtol": 1e-09
+    },
+    "t4_I_margin_18": {
+      "kind": "value",
+      "value": 1.1605420209010302,
+      "rtol": 1e-09
+    },
+    "t4_dev_row1": {
+      "kind": "value",
+      "value": 0.07999999999999995,
+      "rtol": 1e-09
+    },
+    "t4_dev_row2": {
+      "kind": "value",
+      "value": 0.1416666666666666,
+      "rtol": 1e-09
+    },
+    "t4_dev_row3": {
+      "kind": "value",
+      "value": -0.08,
+      "rtol": 1e-09
+    },
+    "t4_dev_row4": {
+      "kind": "value",
+      "value": -0.08095238095238091,
+      "rtol": 1e-09
+    },
+    "t4_dev_row5": {
+      "kind": "value",
+      "value": -0.07142857142857154,
+      "rtol": 1e-09
+    },
+    "t4_dev_row6": {
+      "kind": "value",
+      "value": -0.07499999999999996,
+      "rtol": 1e-09
+    },
+    "t4_dev_row7": {
+      "kind": "value",
+      "value": -0.0727272727272728,
+      "rtol": 1e-09
+    },
+    "t4_dev_row8": {
+      "kind": "value",
+      "value": -0.037037037037037035,
+      "rtol": 1e-09
+    },
+    "tc_m": {
+      "kind": "value",
+      "value": 0.20332032,
+      "rtol": 1e-09
+    },
+    "tc_D0": {
+      "kind": "value",
+      "value": 0.89833984,
+      "rtol": 1e-09
+    },
+    "tc_L": {
+      "kind": "value",
+      "value": 29.083681759976095,
+      "rtol": 1e-09
+    },
+    "tc_delta0": {
+      "kind": "value",
+      "value": 0.17479498647836508,
+      "rtol": 1e-09
+    },
+    "tc_Ltop": {
+      "kind": "value",
+      "value": 34.16736351995219,
+      "rtol": 1e-09
+    },
+    "tc_K1_cm_s": {
+      "kind": "value",
+      "value": 1.922744851262016,
+      "rtol": 1e-09
+    },
+    "tc_n_dense_continuous": {
+      "kind": "value",
+      "value": 9.122745321254909,
+      "rtol": 1e-09
+    },
+    "tc_ntu_ex": {
+      "kind": "value",
+      "value": 2.862548982157817,
+      "rtol": 1e-09
+    },
+    "tc_ntu_ex_continuum": {
+      "kind": "value",
+      "value": 2.88673342103114,
+      "rtol": 1e-09
+    },
+    "tc_m_over_lnq": {
+      "kind": "value",
+      "value": 0.9965455248495938,
+      "rtol": 1e-09
+    },
+    "tc_x_cascade": {
+      "kind": "value",
+      "value": 0.9366763299514465,
+      "rtol": 1e-09
+    },
+    "tc_x_continuum": {
+      "kind": "value",
+      "value": 0.9552240773239163,
+      "rtol": 1e-09
+    },
+    "a_x_dh1_lewis_6p15": {
+      "kind": "value",
+      "value": 0.9865034091121591,
+      "rtol": 1e-09
+    },
+    "a_x_dh3_lewis_6p15": {
+      "kind": "value",
+      "value": 0.876972773169128,
+      "rtol": 1e-09
+    },
+    "a_spread_lewis_6p15": {
+      "kind": "value",
+      "value": 0.12986061195561505,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh1_lewis_6p15": {
+      "kind": "value",
+      "value": 5.238014140059477,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh3_lewis_6p15": {
+      "kind": "value",
+      "value": 2.1300405396024416,
+      "rtol": 1e-09
+    },
+    "q_spread21_lewis_6p15": {
+      "kind": "value",
+      "value": 0.08986214776337809,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_lewis_6p15": {
+      "kind": "value",
+      "value": 0.007906976543570976,
+      "rtol": 1e-09
+    },
+    "a_spread41_corner_min_lewis_6p15": {
+      "kind": "value",
+      "value": 0.11931938883105864,
+      "rtol": 1e-09
+    },
+    "rB_spread_lewis_6p15": {
+      "kind": "value",
+      "value": 0.1980903847156137,
+      "rtol": 1e-09
+    },
+    "rC_spread_lewis_6p15": {
+      "kind": "value",
+      "value": 0.12903529769704492,
+      "rtol": 1e-09
+    },
+    "rD04_spread_lewis_6p15": {
+      "kind": "value",
+      "value": 0.11701883454818796,
+      "rtol": 1e-09
+    },
+    "rD06_spread_lewis_6p15": {
+      "kind": "value",
+      "value": 0.1392963795587031,
+      "rtol": 1e-09
+    },
+    "rF_spread_lewis_6p15": {
+      "kind": "value",
+      "value": 0.12043899329746977,
+      "rtol": 1e-09
+    },
+    "g981_spread_lewis_6p15": {
+      "kind": "value",
+      "value": 0.13002504343308607,
+      "rtol": 1e-09
+    },
+    "rC_hwall_over_Lmf_lewis_6p15": {
+      "kind": "value",
+      "value": 1.8122314694194008,
+      "rtol": 1e-09
+    },
+    "rC_x_dh1_lewis_6p15": {
+      "kind": "value",
+      "value": 0.9865034091121591,
+      "rtol": 1e-09
+    },
+    "rE_spread_lewis_6p15": {
+      "kind": "value",
+      "value": 0.000322151671497406,
+      "rtol": 1e-09
+    },
+    "rE_x_dh1_lewis_6p15": {
+      "kind": "value",
+      "value": 0.9999263369198327,
+      "rtol": 1e-09
+    },
+    "a_x_dh1_lewis_12p8": {
+      "kind": "value",
+      "value": 0.9366763299514465,
+      "rtol": 1e-09
+    },
+    "a_x_dh3_lewis_12p8": {
+      "kind": "value",
+      "value": 0.7991188298193852,
+      "rtol": 1e-09
+    },
+    "a_spread_lewis_12p8": {
+      "kind": "value",
+      "value": 0.13822788082028592,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh1_lewis_12p8": {
+      "kind": "value",
+      "value": 2.862548982157817,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh3_lewis_12p8": {
+      "kind": "value",
+      "value": 1.5220786316160393,
+      "rtol": 1e-09
+    },
+    "q_spread21_lewis_12p8": {
+      "kind": "value",
+      "value": 0.1202939390622434,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_lewis_12p8": {
+      "kind": "value",
+      "value": 0.01854774737246989,
+      "rtol": 1e-09
+    },
+    "a_spread41_corner_min_lewis_12p8": {
+      "kind": "value",
+      "value": 0.13440503010081162,
+      "rtol": 1e-09
+    },
+    "rB_spread_lewis_12p8": {
+      "kind": "value",
+      "value": 0.21621521113281017,
+      "rtol": 1e-09
+    },
+    "rC_spread_lewis_12p8": {
+      "kind": "value",
+      "value": 0.11007425980895424,
+      "rtol": 1e-09
+    },
+    "rD04_spread_lewis_12p8": {
+      "kind": "value",
+      "value": 0.1282850556649403,
+      "rtol": 1e-09
+    },
+    "rD06_spread_lewis_12p8": {
+      "kind": "value",
+      "value": 0.1452176076872732,
+      "rtol": 1e-09
+    },
+    "rF_spread_lewis_12p8": {
+      "kind": "value",
+      "value": 0.1295897261437725,
+      "rtol": 1e-09
+    },
+    "g981_spread_lewis_12p8": {
+      "kind": "value",
+      "value": 0.13829319371255366,
+      "rtol": 1e-09
+    },
+    "rC_hwall_over_Lmf_lewis_12p8": {
+      "kind": "value",
+      "value": 0.881544156530936,
+      "rtol": 1e-09
+    },
+    "rC_x_dh1_lewis_12p8": {
+      "kind": "value",
+      "value": 0.9425659534364994,
+      "rtol": 1e-09
+    },
+    "rE_spread_lewis_12p8": {
+      "kind": "value",
+      "value": 0.015212707756230515,
+      "rtol": 1e-09
+    },
+    "rE_x_dh1_lewis_12p8": {
+      "kind": "value",
+      "value": 0.9841667091242156,
+      "rtol": 1e-09
+    },
+    "a_x_dh1_lewis_19p4": {
+      "kind": "value",
+      "value": 0.8525551715040174,
+      "rtol": 1e-09
+    },
+    "a_x_dh3_lewis_19p4": {
+      "kind": "value",
+      "value": 0.7125924951208688,
+      "rtol": 1e-09
+    },
+    "a_spread_lewis_19p4": {
+      "kind": "value",
+      "value": 0.13996267638314863,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh1_lewis_19p4": {
+      "kind": "value",
+      "value": 1.8281532467143822,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh3_lewis_19p4": {
+      "kind": "value",
+      "value": 1.0594960975606487,
+      "rtol": 1e-09
+    },
+    "q_spread21_lewis_19p4": {
+      "kind": "value",
+      "value": 0.1267315193461539,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_lewis_19p4": {
+      "kind": "value",
+      "value": 0.02810624266535311,
+      "rtol": 1e-09
+    },
+    "a_spread41_corner_min_lewis_19p4": {
+      "kind": "value",
+      "value": 0.13921319027742063,
+      "rtol": 1e-09
+    },
+    "rB_spread_lewis_19p4": {
+      "kind": "value",
+      "value": 0.24963090254924314,
+      "rtol": 1e-09
+    },
+    "rC_spread_lewis_19p4": {
+      "kind": "value",
+      "value": 0.057363064043617684,
+      "rtol": 1e-09
+    },
+    "rD04_spread_lewis_19p4": {
+      "kind": "value",
+      "value": 0.13199413066175714,
+      "rtol": 1e-09
+    },
+    "rD06_spread_lewis_19p4": {
+      "kind": "value",
+      "value": 0.145447516953922,
+      "rtol": 1e-09
+    },
+    "rF_spread_lewis_19p4": {
+      "kind": "value",
+      "value": 0.1374466243813517,
+      "rtol": 1e-09
+    },
+    "g981_spread_lewis_19p4": {
+      "kind": "value",
+      "value": 0.14003062978072012,
+      "rtol": 1e-09
+    },
+    "rC_hwall_over_Lmf_lewis_19p4": {
+      "kind": "value",
+      "value": 0.5887250104946383,
+      "rtol": 1e-09
+    },
+    "rC_x_dh1_lewis_19p4": {
+      "kind": "value",
+      "value": 0.8936887267338725,
+      "rtol": 1e-09
+    },
+    "rE_spread_lewis_19p4": {
+      "kind": "value",
+      "value": 0.03999194248653726,
+      "rtol": 1e-09
+    },
+    "rE_x_dh1_lewis_19p4": {
+      "kind": "value",
+      "value": 0.921917261075684,
+      "rtol": 1e-09
+    },
+    "a_x_dh1_lewis_25p6": {
+      "kind": "value",
+      "value": 0.768303603306678,
+      "rtol": 1e-09
+    },
+    "a_x_dh3_lewis_25p6": {
+      "kind": "value",
+      "value": 0.6512131484421841,
+      "rtol": 1e-09
+    },
+    "a_spread_lewis_25p6": {
+      "kind": "value",
+      "value": 0.11709045486449388,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh1_lewis_25p6": {
+      "kind": "value",
+      "value": 1.3244938943483366,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh3_lewis_25p6": {
+      "kind": "value",
+      "value": 0.8686615922431329,
+      "rtol": 1e-09
+    },
+    "q_spread21_lewis_25p6": {
+      "kind": "value",
+      "value": 0.11776715430582352,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_lewis_25p6": {
+      "kind": "value",
+      "value": 0.0312587808920759,
+      "rtol": 1e-09
+    },
+    "a_spread41_corner_min_lewis_25p6": {
+      "kind": "value",
+      "value": 0.11380298196565819,
+      "rtol": 1e-09
+    },
+    "rB_spread_lewis_25p6": {
+      "kind": "value",
+      "value": 0.20339949141666258,
+      "rtol": 1e-09
+    },
+    "rC_spread_lewis_25p6": {
+      "kind": "value",
+      "value": 0.03383622179335155,
+      "rtol": 1e-09
+    },
+    "rD04_spread_lewis_25p6": {
+      "kind": "value",
+      "value": 0.11312127627841728,
+      "rtol": 1e-09
+    },
+    "rD06_spread_lewis_25p6": {
+      "kind": "value",
+      "value": 0.11968997858917851,
+      "rtol": 1e-09
+    },
+    "rF_spread_lewis_25p6": {
+      "kind": "value",
+      "value": 0.11974259596835923,
+      "rtol": 1e-09
+    },
+    "g981_spread_lewis_25p6": {
+      "kind": "value",
+      "value": 0.1171198217689734,
+      "rtol": 1e-09
+    },
+    "rC_hwall_over_Lmf_lewis_25p6": {
+      "kind": "value",
+      "value": 0.45118874493213473,
+      "rtol": 1e-09
+    },
+    "rC_x_dh1_lewis_25p6": {
+      "kind": "value",
+      "value": 0.8642161309801774,
+      "rtol": 1e-09
+    },
+    "rE_spread_lewis_25p6": {
+      "kind": "value",
+      "value": 0.04324639205813141,
+      "rtol": 1e-09
+    },
+    "rE_x_dh1_lewis_25p6": {
+      "kind": "value",
+      "value": 0.8322274453043687,
+      "rtol": 1e-09
+    },
+    "a_x_dh1_lewis_47p0": {
+      "kind": "value",
+      "value": 0.5248074960449585,
+      "rtol": 1e-09
+    },
+    "a_x_dh3_lewis_47p0": {
+      "kind": "value",
+      "value": 0.4583603262895925,
+      "rtol": 1e-09
+    },
+    "a_spread_lewis_47p0": {
+      "kind": "value",
+      "value": 0.06974809207072358,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh1_lewis_47p0": {
+      "kind": "value",
+      "value": 0.614744141176448,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh3_lewis_47p0": {
+      "kind": "value",
+      "value": 0.4491355955429635,
+      "rtol": 1e-09
+    },
+    "q_spread21_lewis_47p0": {
+      "kind": "value",
+      "value": 0.06946040267052772,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_lewis_47p0": {
+      "kind": "value",
+      "value": 0.03618049580416005,
+      "rtol": 1e-09
+    },
+    "a_spread41_corner_min_lewis_47p0": {
+      "kind": "value",
+      "value": 0.06470096376720913,
+      "rtol": 1e-09
+    },
+    "rB_spread_lewis_47p0": {
+      "kind": "value",
+      "value": 0.18936322336202666,
+      "rtol": 1e-09
+    },
+    "rC_spread_lewis_47p0": {
+      "kind": "value",
+      "value": 0.013453758890104695,
+      "rtol": 1e-09
+    },
+    "rD04_spread_lewis_47p0": {
+      "kind": "value",
+      "value": 0.06900384929147635,
+      "rtol": 1e-09
+    },
+    "rD06_spread_lewis_47p0": {
+      "kind": "value",
+      "value": 0.07016032082869261,
+      "rtol": 1e-09
+    },
+    "rF_spread_lewis_47p0": {
+      "kind": "value",
+      "value": 0.07680795965578269,
+      "rtol": 1e-09
+    },
+    "g981_spread_lewis_47p0": {
+      "kind": "value",
+      "value": 0.06975069870400002,
+      "rtol": 1e-09
+    },
+    "rC_hwall_over_Lmf_lewis_47p0": {
+      "kind": "value",
+      "value": 0.25523968518289325,
+      "rtol": 1e-09
+    },
+    "rC_x_dh1_lewis_47p0": {
+      "kind": "value",
+      "value": 0.8247326479247659,
+      "rtol": 1e-09
+    },
+    "rE_spread_lewis_47p0": {
+      "kind": "value",
+      "value": 0.05844732720235368,
+      "rtol": 1e-09
+    },
+    "rE_x_dh1_lewis_47p0": {
+      "kind": "value",
+      "value": 0.5664988530717995,
+      "rtol": 1e-09
+    },
+    "a_x_dh1_koba_4p4": {
+      "kind": "value",
+      "value": 0.7322294328249818,
+      "rtol": 1e-09
+    },
+    "a_x_dh3_koba_4p4": {
+      "kind": "value",
+      "value": 0.6104756577016861,
+      "rtol": 1e-09
+    },
+    "a_spread_koba_4p4": {
+      "kind": "value",
+      "value": 0.12472904180887034,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh1_koba_4p4": {
+      "kind": "value",
+      "value": 3.255149548862322,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh3_koba_4p4": {
+      "kind": "value",
+      "value": 1.7393684528686175,
+      "rtol": 1e-09
+    },
+    "q_spread21_koba_4p4": {
+      "kind": "value",
+      "value": 0.13363969556511457,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_koba_4p4": {
+      "kind": "value",
+      "value": 0.019673619680749543,
+      "rtol": 1e-09
+    },
+    "a_spread41_corner_min_koba_4p4": {
+      "kind": "value",
+      "value": 0.11866234155318578,
+      "rtol": 1e-09
+    },
+    "rB_spread_koba_4p4": {
+      "kind": "value",
+      "value": 0.16089159119221663,
+      "rtol": 1e-09
+    },
+    "rC_spread_koba_4p4": {
+      "kind": "value",
+      "value": 0.12511022745415623,
+      "rtol": 1e-09
+    },
+    "rD04_spread_koba_4p4": {
+      "kind": "value",
+      "value": 0.12302968957754434,
+      "rtol": 1e-09
+    },
+    "rD06_spread_koba_4p4": {
+      "kind": "value",
+      "value": 0.12581529678644232,
+      "rtol": 1e-09
+    },
+    "rF_spread_koba_4p4": {
+      "kind": "value",
+      "value": 0.1485572700494684,
+      "rtol": 1e-09
+    },
+    "g981_spread_koba_4p4": {
+      "kind": "value",
+      "value": 0.12475068622039343,
+      "rtol": 1e-09
+    },
+    "rC_hwall_over_Lmf_koba_4p4": {
+      "kind": "value",
+      "value": 1.4520193269435235,
+      "rtol": 1e-09
+    },
+    "rC_x_dh1_koba_4p4": {
+      "kind": "value",
+      "value": 0.7322294328249818,
+      "rtol": 1e-09
+    },
+    "rE_spread_koba_4p4": {
+      "kind": "value",
+      "value": 0.015635003872957798,
+      "rtol": 1e-09
+    },
+    "rE_x_dh1_koba_4p4": {
+      "kind": "value",
+      "value": 0.8027065106140869,
+      "rtol": 1e-09
+    },
+    "a_x_dh1_koba_5p9": {
+      "kind": "value",
+      "value": 0.6422064206991526,
+      "rtol": 1e-09
+    },
+    "a_x_dh3_koba_5p9": {
+      "kind": "value",
+      "value": 0.54409755396867,
+      "rtol": 1e-09
+    },
+    "a_spread_koba_5p9": {
+      "kind": "value",
+      "value": 0.10219550994980142,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh1_koba_5p9": {
+      "kind": "value",
+      "value": 2.533941320609421,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh3_koba_5p9": {
+      "kind": "value",
+      "value": 1.4396481534444308,
+      "rtol": 1e-09
+    },
+    "q_spread21_koba_5p9": {
+      "kind": "value",
+      "value": 0.10431309282337353,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_koba_5p9": {
+      "kind": "value",
+      "value": 0.016669082279075265,
+      "rtol": 1e-09
+    },
+    "a_spread41_corner_min_koba_5p9": {
+      "kind": "value",
+      "value": 0.09204580169796184,
+      "rtol": 1e-09
+    },
+    "rB_spread_koba_5p9": {
+      "kind": "value",
+      "value": 0.14533017570847334,
+      "rtol": 1e-09
+    },
+    "rC_spread_koba_5p9": {
+      "kind": "value",
+      "value": 0.097246673774535,
+      "rtol": 1e-09
+    },
+    "rD04_spread_koba_5p9": {
+      "kind": "value",
+      "value": 0.10201236741429343,
+      "rtol": 1e-09
+    },
+    "rD06_spread_koba_5p9": {
+      "kind": "value",
+      "value": 0.10241781919595638,
+      "rtol": 1e-09
+    },
+    "rF_spread_koba_5p9": {
+      "kind": "value",
+      "value": 0.09680862030406068,
+      "rtol": 1e-09
+    },
+    "g981_spread_koba_5p9": {
+      "kind": "value",
+      "value": 0.10223455677536641,
+      "rtol": 1e-09
+    },
+    "rC_hwall_over_Lmf_koba_5p9": {
+      "kind": "value",
+      "value": 1.0866006545899856,
+      "rtol": 1e-09
+    },
+    "rC_x_dh1_koba_5p9": {
+      "kind": "value",
+      "value": 0.64297883969416,
+      "rtol": 1e-09
+    },
+    "rE_spread_koba_5p9": {
+      "kind": "value",
+      "value": 0.015106314515260011,
+      "rtol": 1e-09
+    },
+    "rE_x_dh1_koba_5p9": {
+      "kind": "value",
+      "value": 0.6961580873016432,
+      "rtol": 1e-09
+    },
+    "a_x_dh1_koba_7p3": {
+      "kind": "value",
+      "value": 0.5695959191315536,
+      "rtol": 1e-09
+    },
+    "a_x_dh3_koba_7p3": {
+      "kind": "value",
+      "value": 0.4915032704268413,
+      "rtol": 1e-09
+    },
+    "a_spread_koba_7p3": {
+      "kind": "value",
+      "value": 0.07940104649356228,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh1_koba_7p3": {
+      "kind": "value",
+      "value": 2.046204975167597,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh3_koba_7p3": {
+      "kind": "value",
+      "value": 1.2518892072492824,
+      "rtol": 1e-09
+    },
+    "q_spread21_koba_7p3": {
+      "kind": "value",
+      "value": 0.08356304138188553,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_koba_7p3": {
+      "kind": "value",
+      "value": 0.014525854185060472,
+      "rtol": 1e-09
+    },
+    "a_spread41_corner_min_koba_7p3": {
+      "kind": "value",
+      "value": 0.07239595552528161,
+      "rtol": 1e-09
+    },
+    "rB_spread_koba_7p3": {
+      "kind": "value",
+      "value": 0.11131507808983848,
+      "rtol": 1e-09
+    },
+    "rC_spread_koba_7p3": {
+      "kind": "value",
+      "value": 0.06959985699822213,
+      "rtol": 1e-09
+    },
+    "rD04_spread_koba_7p3": {
+      "kind": "value",
+      "value": 0.0788708106998075,
+      "rtol": 1e-09
+    },
+    "rD06_spread_koba_7p3": {
+      "kind": "value",
+      "value": 0.0797155978981135,
+      "rtol": 1e-09
+    },
+    "rF_spread_koba_7p3": {
+      "kind": "value",
+      "value": 0.0835858815072465,
+      "rtol": 1e-09
+    },
+    "g981_spread_koba_7p3": {
+      "kind": "value",
+      "value": 0.07942374620681886,
+      "rtol": 1e-09
+    },
+    "rC_hwall_over_Lmf_koba_7p3": {
+      "kind": "value",
+      "value": 0.8810317941609634,
+      "rtol": 1e-09
+    },
+    "rC_x_dh1_koba_7p3": {
+      "kind": "value",
+      "value": 0.5736640012177485,
+      "rtol": 1e-09
+    },
+    "rE_spread_koba_7p3": {
+      "kind": "value",
+      "value": 0.014693542194827103,
+      "rtol": 1e-09
+    },
+    "rE_x_dh1_koba_7p3": {
+      "kind": "value",
+      "value": 0.6174727829085643,
+      "rtol": 1e-09
+    },
+    "a_x_dh1_koba_8p6": {
+      "kind": "value",
+      "value": 0.5124042901779313,
+      "rtol": 1e-09
+    },
+    "a_x_dh3_koba_8p6": {
+      "kind": "value",
+      "value": 0.4448546911352124,
+      "rtol": 1e-09
+    },
+    "a_spread_koba_8p6": {
+      "kind": "value",
+      "value": 0.06877087835334139,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh1_koba_8p6": {
+      "kind": "value",
+      "value": 1.7154207874290834,
+      "rtol": 1e-09
+    },
+    "a_ntu_dh3_koba_8p6": {
+      "kind": "value",
+      "value": 1.0664156702257692,
+      "rtol": 1e-09
+    },
+    "q_spread21_koba_8p6": {
+      "kind": "value",
+      "value": 0.06859766795333538,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_koba_8p6": {
+      "kind": "value",
+      "value": 0.012747807818710766,
+      "rtol": 1e-09
+    },
+    "a_spread41_corner_min_koba_8p6": {
+      "kind": "value",
+      "value": 0.06128025501204598,
+      "rtol": 1e-09
+    },
+    "rB_spread_koba_8p6": {
+      "kind": "value",
+      "value": 0.11084961617102845,
+      "rtol": 1e-09
+    },
+    "rC_spread_koba_8p6": {
+      "kind": "value",
+      "value": 0.05709262709260654,
+      "rtol": 1e-09
+    },
+    "rD04_spread_koba_8p6": {
+      "kind": "value",
+      "value": 0.06902817493205649,
+      "rtol": 1e-09
+    },
+    "rD06_spread_koba_8p6": {
+      "kind": "value",
+      "value": 0.06863612738572128,
+      "rtol": 1e-09
+    },
+    "rF_spread_koba_8p6": {
+      "kind": "value",
+      "value": 0.062126584151659114,
+      "rtol": 1e-09
+    },
+    "g981_spread_koba_8p6": {
+      "kind": "value",
+      "value": 0.06880347061607295,
+      "rtol": 1e-09
+    },
+    "rC_hwall_over_Lmf_koba_8p6": {
+      "kind": "value",
+      "value": 0.7500755516783554,
+      "rtol": 1e-09
+    },
+    "rC_x_dh1_koba_8p6": {
+      "kind": "value",
+      "value": 0.5277939055003218,
+      "rtol": 1e-09
+    },
+    "rE_spread_koba_8p6": {
+      "kind": "value",
+      "value": 0.013182311633835209,
+      "rtol": 1e-09
+    },
+    "rE_x_dh1_koba_8p6": {
+      "kind": "value",
+      "value": 0.5509795614614351,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_min": {
+      "kind": "value",
+      "value": 0.007906976543570976,
+      "rtol": 1e-09
+    },
+    "a_staging_effect_max": {
+      "kind": "value",
+      "value": 0.03618049580416005,
+      "rtol": 1e-09
+    },
+    "rE_spread_min": {
+      "kind": "value",
+      "value": 0.000322151671497406,
+      "rtol": 1e-09
+    },
+    "rE_spread_max": {
+      "kind": "value",
+      "value": 0.05844732720235368,
+      "rtol": 1e-09
+    },
+    "rF_abs_diff_max": {
+      "kind": "value",
+      "value": 0.007103502256188499,
+      "rtol": 1e-09
+    },
+    "rF_rel_diff_max": {
+      "kind": "value",
+      "value": 0.012839039733600666,
+      "rtol": 1e-09
+    },
+    "s_J_leading": {
+      "kind": "value",
+      "value": 0.5998389191243862,
+      "rtol": 1e-09
+    },
+    "s_J_richardson": {
+      "kind": "value",
+      "value": 0.6003241999270585,
+      "rtol": 1e-09
+    },
+    "s_J_rel_gap": {
+      "kind": "value",
+      "value": 0.000809018533476813,
+      "rtol": 1e-09
+    },
+    "s_order_s32": {
+      "kind": "value",
+      "value": 0.9829802843792768,
+      "rtol": 1e-09
+    },
+    "s_order_s64": {
+      "kind": "value",
+      "value": 0.9920036798355584,
+      "rtol": 1e-09
+    },
+    "s_order_s128": {
+      "kind": "value",
+      "value": 0.9956017994983299,
+      "rtol": 1e-09
+    },
+    "u_dx_plus_lewis_6p15": {
+      "kind": "value",
+      "value": 0.0035235788319335493,
+      "rtol": 1e-06
+    },
+    "u_dx_minus_lewis_6p15": {
+      "kind": "value",
+      "value": -0.004745352599133668,
+      "rtol": 1e-06
+    },
+    "u_over_qspread_lewis_6p15": {
+      "kind": "value",
+      "value": 0.0528070240612206,
+      "rtol": 1e-06
+    },
+    "u_dx_plus_lewis_12p8": {
+      "kind": "value",
+      "value": 0.01073295881035441,
+      "rtol": 1e-06
+    },
+    "u_dx_minus_lewis_12p8": {
+      "kind": "value",
+      "value": -0.009107887225680011,
+      "rtol": 1e-06
+    },
+    "u_over_qspread_lewis_12p8": {
+      "kind": "value",
+      "value": 0.08922277293456057,
+      "rtol": 1e-06
+    },
+    "u_dx_plus_lewis_19p4": {
+      "kind": "value",
+      "value": 0.014086918194674225,
+      "rtol": 1e-06
+    },
+    "u_dx_minus_lewis_19p4": {
+      "kind": "value",
+      "value": -0.010221904073725696,
+      "rtol": 1e-06
+    },
+    "u_over_qspread_lewis_19p4": {
+      "kind": "value",
+      "value": 0.11115560096930015,
+      "rtol": 1e-06
+    },
+    "u_dx_plus_lewis_25p6": {
+      "kind": "value",
+      "value": 0.01426361424957523,
+      "rtol": 1e-06
+    },
+    "u_dx_minus_lewis_25p6": {
+      "kind": "value",
+      "value": -0.00931026283585712,
+      "rtol": 1e-06
+    },
+    "u_over_qspread_lewis_25p6": {
+      "kind": "value",
+      "value": 0.12111708339775942,
+      "rtol": 1e-06
+    },
+    "u_dx_plus_lewis_47p0": {
+      "kind": "value",
+      "value": 0.009990502875077856,
+      "rtol": 1e-06
+    },
+    "u_dx_minus_lewis_47p0": {
+      "kind": "value",
+      "value": -0.004509909976489035,
+      "rtol": 1e-06
+    },
+    "u_over_qspread_lewis_47p0": {
+      "kind": "value",
+      "value": 0.14383018944571796,
+      "rtol": 1e-06
+    },
+    "u_dx_plus_koba_4p4": {
+      "kind": "value",
+      "value": 0.05872263595481719,
+      "rtol": 1e-06
+    },
+    "u_dx_minus_koba_4p4": {
+      "kind": "value",
+      "value": -0.04195101743629048,
+      "rtol": 1e-06
+    },
+    "u_over_qspread_koba_4p4": {
+      "kind": "value",
+      "value": 0.4394101296512247,
+      "rtol": 1e-06
+    },
+    "u_dx_plus_koba_5p9": {
+      "kind": "value",
+      "value": 0.04676863981447654,
+      "rtol": 1e-06
+    },
+    "u_dx_minus_koba_5p9": {
+      "kind": "value",
+      "value": -0.031841733370249425,
+      "rtol": 1e-06
+    },
+    "u_over_qspread_koba_5p9": {
+      "kind": "value",
+      "value": 0.44834870243629715,
+      "rtol": 1e-06
+    },
+    "u_dx_plus_koba_7p3": {
+      "kind": "value",
+      "value": 0.038248216839997795,
+      "rtol": 1e-06
+    },
+    "u_dx_minus_koba_7p3": {
+      "kind": "value",
+      "value": -0.024777604281730814,
+      "rtol": 1e-06
+    },
+    "u_over_qspread_koba_7p3": {
+      "kind": "value",
+      "value": 0.4577169069900452,
+      "rtol": 1e-06
+    },
+    "u_dx_plus_koba_8p6": {
+      "kind": "value",
+      "value": 0.03222192996579376,
+      "rtol": 1e-06
+    },
+    "u_dx_minus_koba_8p6": {
+      "kind": "value",
+      "value": -0.019759640402413958,
+      "rtol": 1e-06
+    },
+    "u_over_qspread_koba_8p6": {
+      "kind": "value",
+      "value": 0.4697234020799836,
+      "rtol": 1e-06
+    },
+    "u_slope_dx_dUe_rich": {
+      "kind": "value",
+      "value": 0.010203784515074865,
+      "rtol": 1e-06
+    },
+    "fig3_E_minus_level_lewis_6p15": {
+      "kind": "value",
+      "value": 0.036626336919832636,
+      "rtol": 1e-06,
+      "note": "reported only: reading E at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_A_minus_level_lewis_6p15": {
+      "kind": "value",
+      "value": 0.023203409112159012,
+      "rtol": 1e-06,
+      "note": "reported only: reading A at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_C_minus_level_lewis_6p15": {
+      "kind": "value",
+      "value": 0.023203409112159012,
+      "rtol": 1e-06,
+      "note": "reported only: reading C at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_E_minus_level_lewis_12p8": {
+      "kind": "value",
+      "value": 0.08436670912421551,
+      "rtol": 1e-06,
+      "note": "reported only: reading E at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_A_minus_level_lewis_12p8": {
+      "kind": "value",
+      "value": 0.03687632995144641,
+      "rtol": 1e-06,
+      "note": "reported only: reading A at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_C_minus_level_lewis_12p8": {
+      "kind": "value",
+      "value": 0.04276595343649936,
+      "rtol": 1e-06,
+      "note": "reported only: reading C at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_E_minus_level_lewis_19p4": {
+      "kind": "value",
+      "value": 0.07231726107568393,
+      "rtol": 1e-06,
+      "note": "reported only: reading E at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_A_minus_level_lewis_19p4": {
+      "kind": "value",
+      "value": 0.002955171504017362,
+      "rtol": 1e-06,
+      "note": "reported only: reading A at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_C_minus_level_lewis_19p4": {
+      "kind": "value",
+      "value": 0.04408872673387243,
+      "rtol": 1e-06,
+      "note": "reported only: reading C at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_E_minus_level_lewis_25p6": {
+      "kind": "value",
+      "value": 0.031027445304368628,
+      "rtol": 1e-06,
+      "note": "reported only: reading E at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_A_minus_level_lewis_25p6": {
+      "kind": "value",
+      "value": -0.032896396693322005,
+      "rtol": 1e-06,
+      "note": "reported only: reading A at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_C_minus_level_lewis_25p6": {
+      "kind": "value",
+      "value": 0.06301613098017733,
+      "rtol": 1e-06,
+      "note": "reported only: reading C at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_E_minus_level_lewis_47p0": {
+      "kind": "value",
+      "value": -0.15610114692820054,
+      "rtol": 1e-06,
+      "note": "reported only: reading E at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_A_minus_level_lewis_47p0": {
+      "kind": "value",
+      "value": -0.19779250395504155,
+      "rtol": 1e-06,
+      "note": "reported only: reading A at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_C_minus_level_lewis_47p0": {
+      "kind": "value",
+      "value": 0.10213264792476584,
+      "rtol": 1e-06,
+      "note": "reported only: reading C at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_E_minus_level_koba_4p4": {
+      "kind": "value",
+      "value": 0.0429065106140869,
+      "rtol": 1e-06,
+      "note": "reported only: reading E at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_A_minus_level_koba_4p4": {
+      "kind": "value",
+      "value": -0.027570567175018268,
+      "rtol": 1e-06,
+      "note": "reported only: reading A at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_C_minus_level_koba_4p4": {
+      "kind": "value",
+      "value": -0.027570567175018268,
+      "rtol": 1e-06,
+      "note": "reported only: reading C at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_E_minus_level_koba_5p9": {
+      "kind": "value",
+      "value": 0.05185808730164321,
+      "rtol": 1e-06,
+      "note": "reported only: reading E at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_A_minus_level_koba_5p9": {
+      "kind": "value",
+      "value": -0.0020935793008474146,
+      "rtol": 1e-06,
+      "note": "reported only: reading A at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_C_minus_level_koba_5p9": {
+      "kind": "value",
+      "value": -0.0013211603058399524,
+      "rtol": 1e-06,
+      "note": "reported only: reading C at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_E_minus_level_koba_7p3": {
+      "kind": "value",
+      "value": 0.056772782908564356,
+      "rtol": 1e-06,
+      "note": "reported only: reading E at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_A_minus_level_koba_7p3": {
+      "kind": "value",
+      "value": 0.008895919131553631,
+      "rtol": 1e-06,
+      "note": "reported only: reading A at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_C_minus_level_koba_7p3": {
+      "kind": "value",
+      "value": 0.012964001217748544,
+      "rtol": 1e-06,
+      "note": "reported only: reading C at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_E_minus_level_koba_8p6": {
+      "kind": "value",
+      "value": 0.05137956146143513,
+      "rtol": 1e-06,
+      "note": "reported only: reading E at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_A_minus_level_koba_8p6": {
+      "kind": "value",
+      "value": 0.012804290177931332,
+      "rtol": 1e-06,
+      "note": "reported only: reading A at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "fig3_C_minus_level_koba_8p6": {
+      "kind": "value",
+      "value": 0.028193905500321803,
+      "rtol": 1e-06,
+      "note": "reported only: reading C at 1.0 cm minus Fig. 3's digitised level"
+    },
+    "t4_gap_24_above_others": {
+      "kind": "bound",
+      "value": 0.0017361111111111327,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "24 cm/s A-window above the 36 and 18 windows; hypothesis: the printed u/u_mf entered eq 7; threshold fixed before the run (CHOSEN)"
+    },
+    "t4_gap_all_ratio_corners": {
+      "kind": "bound",
+      "value": 0.00036046427799003855,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "same, u/u_mf also at its rounding corners; threshold fixed before the run (CHOSEN)"
+    },
+    "t4_gap_all_u_half_cm_s": {
+      "kind": "bound",
+      "value": -0.0010060362173038295,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "slope windows with u uncertain by 0.5 cm/s overlap (largest lower end minus smallest upper end below zero); threshold fixed before the run (CHOSEN)"
+    },
+    "t4_I_margin_min": {
+      "kind": "bound",
+      "value": 0.8852481258923248,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smallest intercept lower corner minus eq 7's D_0 at n_0 = 0.1; threshold fixed before the run (CHOSEN)"
+    },
+    "t4_ratio_margin_24_18": {
+      "kind": "bound",
+      "value": 0.047980566858073725,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "(19/13)^0.4 minus the largest I24/I18 (n_0- and g-free); threshold fixed before the run (CHOSEN)"
+    },
+    "t4_ratio_margin_36_24": {
+      "kind": "bound",
+      "value": 0.04343317296562965,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smallest I36/I24 minus (31/19)^0.4 (n_0- and g-free); threshold fixed before the run (CHOSEN)"
+    },
+    "v5_lp_closed_gap": {
+      "kind": "bound",
+      "value": 2.7755575615628914e-17,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "LP (HiGHS) against the closed-form two-row windows"
+    },
+    "v_eq15_gap": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "recursion against eq 15 and h_n = D0 (q^n - 1)/m (identity of the printed equations at s = 1)"
+    },
+    "k3_K_over_11delta_dev": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "K_n/(11 delta_n) - 1 over untruncated compartments, nine conditions (identity of eqs 14, 21)"
+    },
+    "v_solids_rel": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "int (1 - delta) dh = L_mf (identity of eqs 11-12)"
+    },
+    "v_piston_rel": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "ln(1 - x) at K' = inf against -k L_mf/u (identity; quad epsrel 1e-13)"
+    },
+    "v_ntu_dense_gap": {
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "structural": true,
+      "note": "dense-bed NTU closed form against quad of the same integrand (an antiderivative)"
+    },
+    "a_spread_min": {
+      "kind": "bound",
+      "value": 0.06877087835334139,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "reading A, printed inputs, 201-point grid; threshold fixed before the run (CHOSEN)"
+    },
+    "a_spread41_corner_min": {
+      "kind": "bound",
+      "value": 0.06128025501204598,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "64 rounding corners, 41-point grid; threshold fixed before the run (CHOSEN)"
+    },
+    "rB_spread_min": {
+      "kind": "bound",
+      "value": 0.11084961617102845,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "reading B; threshold fixed before the run (CHOSEN)"
+    },
+    "rD04_spread_min": {
+      "kind": "bound",
+      "value": 0.06900384929147635,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "reading D, eps_mf 0.4; threshold fixed before the run (CHOSEN)"
+    },
+    "rD06_spread_min": {
+      "kind": "bound",
+      "value": 0.06863612738572128,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "reading D, eps_mf 0.6; threshold fixed before the run (CHOSEN)"
+    },
+    "rF_spread_min": {
+      "kind": "bound",
+      "value": 0.062126584151659114,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "reading F (Appendix); threshold fixed before the run (CHOSEN)"
+    },
+    "a_spread_min_g981": {
+      "kind": "bound",
+      "value": 0.06880347061607295,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "g = 981; threshold fixed before the run (CHOSEN)"
+    },
+    "q_spread21_min": {
+      "kind": "bound",
+      "value": 0.06859766795333538,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "continuum limit, 21-point grid; threshold fixed before the run (CHOSEN)"
+    },
+    "a_staging_over_spread_max": {
+      "kind": "bound",
+      "value": 0.5187309749989081,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "(x_cont - x_casc)(1.0 cm)/spread_A; threshold fixed before the run (CHOSEN)"
+    },
+    "s_order_min": {
+      "kind": "bound",
+      "value": 0.9829802843792768,
+      "min": 0.95,
+      "basis": "theory",
+      "note": "staging family, orders at s = 32, 64, 128 (first order in 1/s)"
+    },
+    "s_order_max": {
+      "kind": "bound",
+      "value": 0.9956017994983299,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "staging family, orders at s = 32, 64, 128"
+    },
+    "s_J_abs_rel_gap": {
+      "kind": "bound",
+      "value": 0.000809018533476813,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "Richardson of s (ln C_s - ln C_inf) against J; threshold fixed before the run (CHOSEN)"
+    },
+    "v1_order_min": {
+      "kind": "bound",
+      "value": 0.9738364660101275,
+      "min": 0.9,
+      "basis": "theory",
+      "note": "first-order upwind, last three orders of 6 quantities, per quantity"
+    },
+    "v1_order_max": {
+      "kind": "bound",
+      "value": 0.9970375346908247,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "first-order upwind, last three orders of 6 quantities"
+    },
+    "v2_quad_ratio_max": {
+      "kind": "bound",
+      "value": 0.11117126634055206,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "|Richardson - quad| / max(3 x change of the extrapolant, 1e-9); threshold fixed before the run (CHOSEN)"
+    },
+    "v2_bvp_gap_max": {
+      "kind": "bound",
+      "value": 2.4881873261772824e-07,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "Richardson against solve_bvp (tol 1e-9) at u_e = +-u_mf"
+    },
+    "v3_companion_max": {
+      "kind": "bound",
+      "value": 5.958260375660021e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "discrete balance of the pymrm solve, every level and case"
+    },
+    "u_over_qspread_max": {
+      "kind": "bound",
+      "value": 0.4697234020799836,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "max |dx(+-u_mf)| over the continuum Delta h_1 spread; u_e range CHOSEN; threshold fixed before the run (CHOSEN)"
+    },
+    "t4_all8_feasible_flag": {
+      "kind": "exact",
+      "value": 1,
+      "note": "1 = the eight Table 4 rows are infeasible for one A (LP)"
+    },
+    "tc_n_total": {
+      "kind": "exact",
+      "value": 11,
+      "note": "compartments at the test condition"
+    },
+    "tc_n_dense": {
+      "kind": "exact",
+      "value": 9,
+      "note": "compartments at the test condition"
+    },
+    "a_n_dh1_lewis_6p15": {
+      "kind": "exact",
+      "value": 15,
+      "note": "compartments at Delta h_1 = 1.0 cm"
+    },
+    "a_n_dh1_lewis_12p8": {
+      "kind": "exact",
+      "value": 11,
+      "note": "compartments at Delta h_1 = 1.0 cm"
+    },
+    "a_n_dh1_lewis_19p4": {
+      "kind": "exact",
+      "value": 9,
+      "note": "compartments at Delta h_1 = 1.0 cm"
+    },
+    "a_n_dh1_lewis_25p6": {
+      "kind": "exact",
+      "value": 8,
+      "note": "compartments at Delta h_1 = 1.0 cm"
+    },
+    "a_n_dh1_lewis_47p0": {
+      "kind": "exact",
+      "value": 6,
+      "note": "compartments at Delta h_1 = 1.0 cm"
+    },
+    "a_n_dh1_koba_4p4": {
+      "kind": "exact",
+      "value": 15,
+      "note": "compartments at Delta h_1 = 1.0 cm"
+    },
+    "a_n_dh1_koba_5p9": {
+      "kind": "exact",
+      "value": 13,
+      "note": "compartments at Delta h_1 = 1.0 cm"
+    },
+    "a_n_dh1_koba_7p3": {
+      "kind": "exact",
+      "value": 12,
+      "note": "compartments at Delta h_1 = 1.0 cm"
+    },
+    "a_n_dh1_koba_8p6": {
+      "kind": "exact",
+      "value": 11,
+      "note": "compartments at Delta h_1 = 1.0 cm"
+    },
+    "a_n_dh1_count_above_10": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.5,
+      "min_margin": 0.4,
+      "note": "conditions with more than ten compartments at Delta h_1 = 1.0 cm, of 9"
+    },
+    "rC_n_below": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.007092627092606538,
+      "min_margin": 0.005,
+      "note": "reading C conditions with a spread below 0.05, of 9; margin = smallest |spread - 0.05|"
+    },
+    "rE_n_below_005": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.006753607941868592,
+      "min_margin": 0.005,
+      "note": "reading E conditions with a spread below 0.05, of 9; margin = smallest |spread - 0.05|"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "t4_A_lo_36": [
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3"
+    ],
+    "t4_A_hi_36": [
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3"
+    ],
+    "t4_A_lo_24": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1"
+    ],
+    "t4_A_hi_24": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1"
+    ],
+    "t4_A_lo_18_lp": [
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_A_hi_18_lp": [
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_gap_rel": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_gap_24_36_ratio_corners": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3"
+    ],
+    "t4_gap_24_18_ratio_corners": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_A_lo_drop24": [
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_A_hi_drop24": [
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3",
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_dp_lo_drop24_cm": [
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_dp_hi_drop24_cm": [
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3",
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_n0_window_lo": [
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "eq 7: exponent 0.25 in place of 0.4",
+      "eq 7: exponent 0.6 in place of 0.4",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_n0_window_hi": [
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3",
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "eq 7: exponent 0.25 in place of 0.4",
+      "eq 7: exponent 0.6 in place of 0.4",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_I24_over_I18_hi": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_I24_over_I18_eq7": [
+      "eq 7: exponent 0.25 in place of 0.4",
+      "eq 7: exponent 0.6 in place of 0.4"
+    ],
+    "t4_I36_over_I24_lo": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_I36_over_I24_eq7": [
+      "eq 7: exponent 0.25 in place of 0.4",
+      "eq 7: exponent 0.6 in place of 0.4"
+    ],
+    "t4_I_lo_36": [
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_I_hi_36": [
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_D0_eq7_n0p1_36": [
+      "eq 7: n_0 = 0.035 1/cm2",
+      "eq 7: exponent 0.25 in place of 0.4",
+      "eq 7: exponent 0.6 in place of 0.4"
+    ],
+    "t4_I_margin_36": [
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3",
+      "eq 7: n_0 = 0.035 1/cm2",
+      "eq 7: exponent 0.25 in place of 0.4",
+      "eq 7: exponent 0.6 in place of 0.4",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_I_lo_24": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_I_hi_24": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_D0_eq7_n0p1_24": [
+      "eq 7: n_0 = 0.035 1/cm2",
+      "eq 7: exponent 0.25 in place of 0.4",
+      "eq 7: exponent 0.6 in place of 0.4"
+    ],
+    "t4_I_margin_24": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "eq 7: n_0 = 0.035 1/cm2",
+      "eq 7: exponent 0.25 in place of 0.4",
+      "eq 7: exponent 0.6 in place of 0.4",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_I_lo_18": [
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_I_hi_18": [
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_D0_eq7_n0p1_18": [
+      "eq 7: n_0 = 0.035 1/cm2",
+      "eq 7: exponent 0.25 in place of 0.4",
+      "eq 7: exponent 0.6 in place of 0.4"
+    ],
+    "t4_I_margin_18": [
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "eq 7: n_0 = 0.035 1/cm2",
+      "eq 7: exponent 0.25 in place of 0.4",
+      "eq 7: exponent 0.6 in place of 0.4",
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "t4_dev_row1": [
+      "Table 4: D_B cal at 36 cm/s, 20 cm read 16.3",
+      "Table 4: every D_B obs 1 cm larger"
+    ],
+    "t4_dev_row2": [
+      "Table 4: every D_B obs 1 cm larger"
+    ],
+    "t4_dev_row3": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "Table 4: every D_B obs 1 cm larger"
+    ],
+    "t4_dev_row4": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "Table 4: every D_B obs 1 cm larger"
+    ],
+    "t4_dev_row5": [
+      "Table 4: D_B cal at 18 cm/s, 20 cm read 9.2",
+      "Table 4: every D_B obs 1 cm larger"
+    ],
+    "t4_dev_row6": [
+      "Table 4: every D_B obs 1 cm larger"
+    ],
+    "t4_dev_row7": [
+      "Table 4: every D_B obs 1 cm larger"
+    ],
+    "t4_dev_row8": [
+      "Table 4: every D_B obs 1 cm larger"
+    ],
+    "tc_m": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "tc_D0": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "tc_L": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "tc_delta0": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "tc_Ltop": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "tc_K1_cm_s": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "tc_n_dense_continuous": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "tc_ntu_ex": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "tc_ntu_ex_continuum": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "tc_m_over_lnq": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "tc_x_cascade": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "tc_x_continuum": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "a_x_dh1_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh3_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_ntu_dh1_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_ntu_dh3_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "q_spread21_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "a_staging_effect_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread41_corner_min_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rB_spread_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_spread_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD04_spread_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD06_spread_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rF_spread_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "g981_spread_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_hwall_over_Lmf_lewis_6p15": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rC_x_dh1_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_x_dh1_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh1_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh3_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_ntu_dh1_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_ntu_dh3_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "q_spread21_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "a_staging_effect_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread41_corner_min_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rB_spread_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_spread_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD04_spread_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD06_spread_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rF_spread_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "g981_spread_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_hwall_over_Lmf_lewis_12p8": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rC_x_dh1_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_x_dh1_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh1_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh3_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_ntu_dh1_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_ntu_dh3_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "q_spread21_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "a_staging_effect_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread41_corner_min_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rB_spread_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_spread_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD04_spread_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD06_spread_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rF_spread_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "g981_spread_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_hwall_over_Lmf_lewis_19p4": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rC_x_dh1_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_x_dh1_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh1_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh3_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_ntu_dh1_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_ntu_dh3_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "q_spread21_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "a_staging_effect_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread41_corner_min_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rB_spread_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_spread_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD04_spread_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD06_spread_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rF_spread_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "g981_spread_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_hwall_over_Lmf_lewis_25p6": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rC_x_dh1_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_x_dh1_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh1_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh3_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_ntu_dh1_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_ntu_dh3_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "q_spread21_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "a_staging_effect_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread41_corner_min_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rB_spread_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_spread_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD04_spread_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD06_spread_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rF_spread_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "g981_spread_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_hwall_over_Lmf_lewis_47p0": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rC_x_dh1_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_x_dh1_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh1_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh3_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_ntu_dh1_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_ntu_dh3_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "q_spread21_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "a_staging_effect_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread41_corner_min_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rB_spread_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_spread_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD04_spread_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD06_spread_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rF_spread_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "g981_spread_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_hwall_over_Lmf_koba_4p4": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rC_x_dh1_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_x_dh1_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh1_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh3_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_ntu_dh1_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_ntu_dh3_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "q_spread21_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "a_staging_effect_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread41_corner_min_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rB_spread_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_spread_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD04_spread_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD06_spread_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rF_spread_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "g981_spread_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_hwall_over_Lmf_koba_5p9": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rC_x_dh1_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_x_dh1_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh1_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh3_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_ntu_dh1_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_ntu_dh3_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "q_spread21_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "a_staging_effect_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread41_corner_min_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rB_spread_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_spread_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD04_spread_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD06_spread_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rF_spread_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "g981_spread_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_hwall_over_Lmf_koba_7p3": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rC_x_dh1_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_x_dh1_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh1_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_x_dh3_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_ntu_dh1_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_ntu_dh3_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "q_spread21_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "a_staging_effect_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_spread41_corner_min_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rB_spread_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_spread_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD04_spread_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rD06_spread_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rF_spread_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "g981_spread_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rC_hwall_over_Lmf_koba_8p6": [
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rC_x_dh1_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_x_dh1_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_staging_effect_min": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "a_staging_effect_max": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_min": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_spread_max": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rF_abs_diff_max": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "rF_rel_diff_max": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)",
+      "Appendix: cloud ratio to the first power"
+    ],
+    "s_J_leading": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2"
+    ],
+    "s_J_richardson": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "s_J_rel_gap": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "s_order_s32": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "s_order_s64": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "s_order_s128": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "u_dx_plus_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_minus_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_over_qspread_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_plus_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_minus_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_over_qspread_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_plus_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_minus_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_over_qspread_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_plus_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_minus_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_over_qspread_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_plus_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_minus_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_over_qspread_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_plus_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_minus_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_over_qspread_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_plus_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_minus_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_over_qspread_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_plus_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_minus_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_over_qspread_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_plus_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_dx_minus_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_over_qspread_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "u_e range +-3 u_mf",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "u_slope_dx_dUe_rich": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "fig3_E_minus_level_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_A_minus_level_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_C_minus_level_lewis_6p15": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_E_minus_level_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_A_minus_level_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_C_minus_level_lewis_12p8": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_E_minus_level_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_A_minus_level_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_C_minus_level_lewis_19p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_E_minus_level_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_A_minus_level_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_C_minus_level_lewis_25p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_E_minus_level_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_A_minus_level_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_C_minus_level_lewis_47p0": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_E_minus_level_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_A_minus_level_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_C_minus_level_koba_4p4": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_E_minus_level_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_A_minus_level_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_C_minus_level_koba_5p9": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_E_minus_level_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_A_minus_level_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_C_minus_level_koba_7p3": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_E_minus_level_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_A_minus_level_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "fig3_C_minus_level_koba_8p6": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "t4_gap_24_above_others": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1"
+    ],
+    "t4_gap_all_ratio_corners": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1"
+    ],
+    "t4_gap_all_u_half_cm_s": [
+      "Table 4: u uncertain by 0.25 cm/s in place of 0.5"
+    ],
+    "t4_I_margin_min": [
+      "eq 7: n_0 = 0.035 1/cm2",
+      "eq 7: exponent 0.6 in place of 0.4"
+    ],
+    "t4_ratio_margin_24_18": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "eq 7: exponent 0.25 in place of 0.4"
+    ],
+    "t4_ratio_margin_36_24": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1",
+      "eq 7: exponent 0.6 in place of 0.4"
+    ],
+    "v5_lp_closed_gap": [
+      "Table 4 LP: half unit x 1.02 in the LP route only"
+    ],
+    "v_eq15_gap": [
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "k3_K_over_11delta_dev": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "v_solids_rel": [
+      "eq 12 without the 2"
+    ],
+    "v_piston_rel": [
+      "eq 12 without the 2"
+    ],
+    "v_ntu_dense_gap": [],
+    "a_spread_min": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "a_spread41_corner_min": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rB_spread_min": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)"
+    ],
+    "rD04_spread_min": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rD06_spread_min": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "rF_spread_min": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "a_spread_min_g981": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "q_spread21_min": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8"
+    ],
+    "a_staging_over_spread_max": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "s_order_min": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble"
+    ],
+    "s_order_max": [
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "s_J_abs_rel_gap": [
+      "F_on on the bubble phase (bubble plus cloud), not on the bubble",
+      "compartments twice the bubble diameter (s = 0.5)",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "v1_order_min": [
+      "eq 12 without the 2",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "v1_order_max": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "linear-upwind (second-order) bubble fluxes in the pymrm route"
+    ],
+    "v2_quad_ratio_max": [
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "v2_bvp_gap_max": [
+      "K' x 1.01 in the pymrm route only",
+      "K' x 1.01 in the pymrm emulsion rows only",
+      "pymrm ladder: [0, L_mf] kept at its 100-cell faces"
+    ],
+    "v3_companion_max": [
+      "K' x 1.01 in the pymrm emulsion rows only"
+    ],
+    "u_over_qspread_max": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "u_e range +-3 u_mf"
+    ],
+    "t4_all8_feasible_flag": [
+      "Table 4: D_B cal at 24 cm/s read 11.6 and 19.1"
+    ],
+    "tc_n_total": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "tc_n_dense": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_n_dh1_lewis_6p15": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_n_dh1_lewis_12p8": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_n_dh1_lewis_19p4": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_n_dh1_lewis_25p6": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_n_dh1_lewis_47p0": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_n_dh1_koba_4p4": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_n_dh1_koba_5p9": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_n_dh1_koba_7p3": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_n_dh1_koba_8p6": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "a_n_dh1_count_above_10": [
+      "eq 7: coefficient 1.4 read 2.8",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ],
+    "rC_n_below": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "plug-flow compartments, exp(-R_n)"
+    ],
+    "rE_n_below_005": [
+      "eq 14: F_0 = 110/D_B (interchange x 10)",
+      "eq 7: coefficient 1.4 read 2.8",
+      "eq 12 without the 2",
+      "compartments twice the bubble diameter (s = 0.5)"
+    ]
+  },
+  "rows": {
+    "defined": 22,
+    "recorded": 22
+  }
+}

@@ -1,0 +1,46 @@
+dataset_id: kato-wen-1969-printed-tables
+title: Kato and Wen (1969), Table 4, the Fig. 3 panel labels, two rows of the Fig. 8 table and the printed constants, as printed
+status: complete
+source:
+  authors: ["Kato, K.", "Wen, C. Y."]
+  year: 1969
+  title: "Bubble assemblage model for fluidized bed catalytic reactors"
+  container: "Chemical Engineering Science 24, 1351-1369"
+  doi: 10.1016/0009-2509(69)85055-4
+  pages: "eqs 5-7 p. 1355 and 1357; Table 4 and eq 8 p. 1357; eq 14 p. 1359; Delta h_1 = 1.0 cm p. 1360; Fig. 3 labels p. 1362; Fig. 8 table p. 1365; Appendix p. 1368 (PDF page = journal page - 1350)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Printed tables, labels and constants. Table 4's D_B obs are Cooke et al.'s (1968) measurements as Kato and Wen
+    print them (cited, not consulted); D_B cal are Kato and Wen's eq 7 values, whose particle diameter is not
+    printed. Fig. 3's lower panel (D_R 8.3 cm) is matched to Kobayashi et al. [20] by D_R in the Fig. 8 table; [20]
+    and [21] print the same d_p and rho_p.
+acquisition:
+  method: table
+  date: 2026-12-17
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 150 and 600 dpi (planner) and at 110 and 300 dpi (builder); every cell read on
+    the page image; the OCR text layer was not used for any digit. The scan drops baseline decimal points ('16 2',
+    '1 4 g/cc'); column 'printed' keeps the string as on the scan and 'read_as' restores the point. The 36 cm/s rows
+    print u/u_mf as '72', read 7.2 (= 36/5). Read by the planner and re-read on the page images by the builder
+    (Table 4, eqs 7-10, 14-21, the Fig. 3 labels).
+  operator: "Claude Opus 5.5 (planner and builder), 2026-12-17"
+  estimated_error: "half a unit of the last printed digit"
+use: >
+  Every printed-number verdict of the page rests on these strings, read with dtype=str so that half a unit of the
+  last digit can be taken.
+columns:
+- {name: table, unit: "-", description: "T4, FIG3, FIG8T or TEXT"}
+- {name: block, unit: "-", description: "Table 4 velocity group, Fig. 3 panel, Fig. 8 table investigator or text location"}
+- {name: row, unit: "-", description: "row within the block (0 = conditions)"}
+- {name: quantity, unit: "-", description: "quantity"}
+- {name: printed, unit: "see units", description: "as on the scan (string; baseline decimal points lost)"}
+- {name: read_as, unit: "see units", description: "the printed value with its decimal point restored (string)"}
+- {name: units, unit: "-", description: "unit as printed or implied"}
+- {name: page, unit: "-", description: "journal page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.
