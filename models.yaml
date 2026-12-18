@@ -5405,7 +5405,7 @@ models:
       (1982, 1984), Davidson and Harrison (1962) and Sit and Grace (1981) are cited as the paper cites them, not
       consulted. pymrm adds nothing beyond exact closed forms for the first-order numbers; it solves the second-order
       extension.
-    related: [E2.1, E2.3, E1.4, E1.1, A2.1]
+    related: [E2.1, E2.2, E2.3, E1.4, E1.1, E1.6, A2.1]
 
   - id: E2.7
     slug: cfb-core-annulus
