@@ -1,0 +1,1537 @@
+{
+  "page": "E1.6",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "t1_mean_bachovchin": {
+      "kind": "value",
+      "value": 3.966666666666667,
+      "rtol": 1e-09
+    },
+    "t1_mean_jolley": {
+      "kind": "value",
+      "value": 3.5,
+      "rtol": 1e-09
+    },
+    "t1_mean_large": {
+      "kind": "value",
+      "value": 6.45,
+      "rtol": 1e-09
+    },
+    "t1_mean_nazemi": {
+      "kind": "value",
+      "value": 3.6,
+      "rtol": 1e-09
+    },
+    "t1_mean_tweddle": {
+      "kind": "value",
+      "value": 6.1,
+      "rtol": 1e-09
+    },
+    "t1_mean_zenz": {
+      "kind": "value",
+      "value": 4.225,
+      "rtol": 1e-09
+    },
+    "t1_median_runs": {
+      "kind": "value",
+      "value": 4.0,
+      "rtol": 1e-09
+    },
+    "t1_mean_runs": {
+      "kind": "value",
+      "value": 4.324,
+      "rtol": 1e-09
+    },
+    "t1_mean_of_averages": {
+      "kind": "value",
+      "value": 4.633333333333334,
+      "rtol": 1e-09
+    },
+    "t1_a_ratio_averages": {
+      "kind": "value",
+      "value": 1.8285714285714287,
+      "rtol": 1e-09
+    },
+    "t1_a_ratio_runs": {
+      "kind": "value",
+      "value": 2.9999999999999996,
+      "rtol": 1e-09
+    },
+    "repc_coeff_from_14_15": {
+      "kind": "value",
+      "value": 2.379110251450677,
+      "rtol": 1e-09
+    },
+    "locus_coeff_14": {
+      "kind": "value",
+      "value": 29.284947999999996,
+      "rtol": 1e-09
+    },
+    "z14_over_z15_at_repc": {
+      "kind": "value",
+      "value": 1.0003739837398373,
+      "rtol": 1e-09
+    },
+    "dc_eq_area": {
+      "kind": "value",
+      "value": 0.3737780474622606,
+      "rtol": 1e-09
+    },
+    "dc_eq_hydraulic": {
+      "kind": "value",
+      "value": 0.3199067055393586,
+      "rtol": 1e-09
+    },
+    "dc_eq_area_0632": {
+      "kind": "value",
+      "value": 0.4520957836977096,
+      "rtol": 1e-09
+    },
+    "eq6_coeff_box": {
+      "kind": "value",
+      "value": 13395.68057331841,
+      "rtol": 1e-09
+    },
+    "eq6_coeff_ambient_1p2_1p8": {
+      "kind": "value",
+      "value": 13241.15829777239,
+      "rtol": 1e-09
+    },
+    "eq6_coeff_alt": {
+      "kind": "value",
+      "value": 11617.461914175254,
+      "rtol": 1e-09
+    },
+    "t2_elast_655_635_lo_0p99": {
+      "kind": "value",
+      "value": 4.854326280378501,
+      "rtol": 1e-09
+    },
+    "t2_elast_655_635_lo_1p22": {
+      "kind": "value",
+      "value": 2.4065906091704927,
+      "rtol": 1e-09
+    },
+    "t2_R30_over_R895_lo": {
+      "kind": "value",
+      "value": 1.127095229777173,
+      "rtol": 1e-09
+    },
+    "t2_model_R30_over_R895_max_scan": {
+      "kind": "value",
+      "value": 0.9785394705700625,
+      "rtol": 1e-09
+    },
+    "t2_sup_E30_122": {
+      "kind": "value",
+      "value": 10.435412389429118,
+      "rtol": 1e-09
+    },
+    "t2_sup_rep": {
+      "kind": "value",
+      "value": 2.467885714285714,
+      "rtol": 1e-09
+    },
+    "K_sup_exact_eps_E30_122": {
+      "kind": "value",
+      "value": 10.4031276160474,
+      "rtol": 1e-09
+    },
+    "t2_dc_needed_for_14": {
+      "kind": "value",
+      "value": 0.4999610753557789,
+      "rtol": 1e-09
+    },
+    "t2_dev_rms_0p99": {
+      "kind": "value",
+      "value": 0.38927673889129205,
+      "rtol": 1e-09
+    },
+    "t2_dev_rms_1p22": {
+      "kind": "value",
+      "value": 0.6635672051950444,
+      "rtol": 1e-09
+    },
+    "t2_dev_literal_0p99": {
+      "kind": "value",
+      "value": 0.19463836944564603,
+      "rtol": 1e-09
+    },
+    "t2_dev_literal_1p22": {
+      "kind": "value",
+      "value": 0.3317836025975222,
+      "rtol": 1e-09
+    },
+    "t2_dev_rms_0p99_swap": {
+      "kind": "value",
+      "value": 0.2002762481942578,
+      "rtol": 1e-09
+    },
+    "t2_dev_rms_1p22_swap": {
+      "kind": "value",
+      "value": 0.1952180732165962,
+      "rtol": 1e-09
+    },
+    "t2_dev_ratio_swap": {
+      "kind": "value",
+      "value": 0.9747440097202369,
+      "rtol": 1e-09
+    },
+    "t2_exp_R_row2": {
+      "kind": "value",
+      "value": 0.41911764705882354,
+      "rtol": 1e-09
+    },
+    "t2_exp_R_row3": {
+      "kind": "value",
+      "value": 0.5108538350217077,
+      "rtol": 1e-09
+    },
+    "t2_eps_min": {
+      "kind": "value",
+      "value": 0.9957662434903493,
+      "rtol": 1e-09
+    },
+    "t2_eps_max": {
+      "kind": "value",
+      "value": 0.9972239070710843,
+      "rtol": 1e-09
+    },
+    "t2_E655_literal_0p99": {
+      "kind": "value",
+      "value": 6.4065993163820085,
+      "rtol": 1e-09
+    },
+    "t2_ratio_455_30_model_0p99": {
+      "kind": "value",
+      "value": 1.0551463827859282,
+      "rtol": 1e-09
+    },
+    "t2_ratio_455_30_printed_0p99": {
+      "kind": "value",
+      "value": 1.0491071428571428,
+      "rtol": 1e-09
+    },
+    "t2_ratio_455_30_model_0p99_alt": {
+      "kind": "value",
+      "value": 1.063377815897876,
+      "rtol": 1e-09
+    },
+    "t2_Ecal_1p22_row0": {
+      "kind": "value",
+      "value": 9.42740050266115,
+      "rtol": 1e-09
+    },
+    "v5_sup_dilute_minus_exact": {
+      "kind": "value",
+      "value": 0.032284773381718423,
+      "rtol": 1e-09
+    },
+    "t2_dev_ratio_drop_895": {
+      "kind": "value",
+      "value": 1.0107078931376436,
+      "rtol": 1e-09
+    },
+    "t2_devlog_ratio_122_099": {
+      "kind": "value",
+      "value": 0.9252278448517601,
+      "rtol": 1e-09
+    },
+    "t2_sup_E30_122_corners": {
+      "kind": "value",
+      "value": 10.586765554224325,
+      "rtol": 1e-09
+    },
+    "k7_ratio_corners": {
+      "kind": "value",
+      "value": 1.3176829059403963,
+      "rtol": 1e-09
+    },
+    "t2_misfit_455_pct": {
+      "kind": "value",
+      "value": 0.9511085058178104,
+      "rtol": 1e-09
+    },
+    "t2_window_misfit_pct": {
+      "kind": "value",
+      "value": 1.0999999999999999,
+      "rtol": 1e-09
+    },
+    "t2_window_lo_um": {
+      "kind": "value",
+      "value": 39.45615257414827,
+      "rtol": 1e-09
+    },
+    "t2_window_hi_um": {
+      "kind": "value",
+      "value": 52.95070271158067,
+      "rtol": 1e-09
+    },
+    "C_dpmax_um_0p99_alt": {
+      "kind": "value",
+      "value": 44.61013291116353,
+      "rtol": 1e-09
+    },
+    "B_ratio_fines90_eq2_over_exact_655": {
+      "kind": "value",
+      "value": 1.4421335053644715,
+      "rtol": 1e-09
+    },
+    "B_ratio_fines90_eq2_over_exact_low_fines": {
+      "kind": "value",
+      "value": 1.0316758865094764,
+      "rtol": 1e-09
+    },
+    "B_fines_fraction_low": {
+      "kind": "value",
+      "value": 0.05,
+      "rtol": 1e-09
+    },
+    "C_E_1um": {
+      "kind": "value",
+      "value": 1.390437338859453,
+      "rtol": 1e-09
+    },
+    "C_E_10um": {
+      "kind": "value",
+      "value": 4.328646271905165,
+      "rtol": 1e-09
+    },
+    "C_U0_n6_30um": {
+      "kind": "value",
+      "value": 0.09749301064568197,
+      "rtol": 1e-09
+    },
+    "C_U0_over_ut_n6_30um": {
+      "kind": "value",
+      "value": 1.3331411316241455,
+      "rtol": 1e-09
+    },
+    "C_U0_n4_30um": {
+      "kind": "value",
+      "value": 0.11696778812713575,
+      "rtol": 1e-09
+    },
+    "C_U0_over_ut_n4_30um": {
+      "kind": "value",
+      "value": 1.59944357441268,
+      "rtol": 1e-09
+    },
+    "C_U0_at_repc_30um": {
+      "kind": "value",
+      "value": 3.218995733811751,
+      "rtol": 1e-09
+    },
+    "C_n_below_repc_30um": {
+      "kind": "value",
+      "value": 1.5274723849407499,
+      "rtol": 1e-09
+    },
+    "C_n_above_repc_30um": {
+      "kind": "value",
+      "value": 0.5190202114796927,
+      "rtol": 1e-09
+    },
+    "C_n_at_10_m_s_30um": {
+      "kind": "value",
+      "value": 0.5078211630364885,
+      "rtol": 1e-09
+    },
+    "C_geldart_limit_dp0_0p99": {
+      "kind": "value",
+      "value": 27.686339999999998,
+      "rtol": 1e-09
+    },
+    "C_geldart_ratio_rho_e_singular_fines": {
+      "kind": "value",
+      "value": 0.04219409282700422,
+      "rtol": 1e-09
+    },
+    "C_dpmax_um_0p99": {
+      "kind": "value",
+      "value": 43.504097306407274,
+      "rtol": 1e-09
+    },
+    "C_dpmax_um_1p22": {
+      "kind": "value",
+      "value": 49.4135609621066,
+      "rtol": 1e-09
+    },
+    "C_Emax_0p99": {
+      "kind": "value",
+      "value": 7.124340517007791,
+      "rtol": 1e-09
+    },
+    "C_Emax_1p22": {
+      "kind": "value",
+      "value": 10.298925864683843,
+      "rtol": 1e-09
+    },
+    "C_ut_over_U0_at_dpmax_0p99": {
+      "kind": "value",
+      "value": 0.15070813801553248,
+      "rtol": 1e-09
+    },
+    "C_ut_over_U0_at_dpmax_1p22": {
+      "kind": "value",
+      "value": 0.15459395418014837,
+      "rtol": 1e-09
+    },
+    "C_geldart_0p99_row0": {
+      "kind": "value",
+      "value": 18.579273033769354,
+      "rtol": 1e-09
+    },
+    "C_geldart_0p99_row1": {
+      "kind": "value",
+      "value": 11.431501369191778,
+      "rtol": 1e-09
+    },
+    "C_geldart_0p99_row2": {
+      "kind": "value",
+      "value": 5.659140716786331,
+      "rtol": 1e-09
+    },
+    "C_geldart_0p99_row3": {
+      "kind": "value",
+      "value": 1.8185948597230872,
+      "rtol": 1e-09
+    },
+    "H_per_decade_a4": {
+      "kind": "value",
+      "value": 0.5756462732485115,
+      "rtol": 1e-09
+    },
+    "H_tdh_ts_r1e3_a4": {
+      "kind": "value",
+      "value": 1.1773825503280835,
+      "rtol": 1e-09
+    },
+    "H_tdh_diff_r1e3_a4": {
+      "kind": "value",
+      "value": 1.7005986908310777,
+      "rtol": 1e-09
+    },
+    "H_tdh_ts_r100p5_a4": {
+      "kind": "value",
+      "value": 2.4746187526781402,
+      "rtol": 1e-09
+    },
+    "H_tdh_wc_r100p5_a4": {
+      "kind": "value",
+      "value": 2.3013319575381597,
+      "rtol": 1e-09
+    },
+    "H_tdh_wc_f1e-1_r1e3_a4": {
+      "kind": "value",
+      "value": 2.30233496791065,
+      "rtol": 1e-09
+    },
+    "H_tdh_wc_f1e-3_r1e3_a4": {
+      "kind": "value",
+      "value": 3.4536275144076725,
+      "rtol": 1e-09
+    },
+    "H_tdh_wc_r1e3_a2p2": {
+      "kind": "value",
+      "value": 5.232693165743929,
+      "rtol": 1e-09
+    },
+    "H_tdh_wc_r1e3_a3p5": {
+      "kind": "value",
+      "value": 3.2891214184676127,
+      "rtol": 1e-09
+    },
+    "H_tdh_wc_r1e3_a4p0": {
+      "kind": "value",
+      "value": 2.877981241159161,
+      "rtol": 1e-09
+    },
+    "H_tdh_wc_r1e3_a6p4": {
+      "kind": "value",
+      "value": 1.7987382757244756,
+      "rtol": 1e-09
+    },
+    "H_tdh_wc_r1e3_a6p6": {
+      "kind": "value",
+      "value": 1.7442310552479765,
+      "rtol": 1e-09
+    },
+    "B_E_cut0": {
+      "kind": "value",
+      "value": 6.7450860522962035,
+      "rtol": 1e-09
+    },
+    "B_E_cut1": {
+      "kind": "value",
+      "value": 7.117053149660156,
+      "rtol": 1e-09
+    },
+    "B_E_cut2": {
+      "kind": "value",
+      "value": 6.517434358057502,
+      "rtol": 1e-09
+    },
+    "B_E_cut3": {
+      "kind": "value",
+      "value": 4.553447582712265,
+      "rtol": 1e-09
+    },
+    "B_theta90_cut0_exact": {
+      "kind": "value",
+      "value": 0.2421387227896663,
+      "rtol": 1e-09
+    },
+    "B_theta90_cut1_exact": {
+      "kind": "value",
+      "value": 0.23202496071769854,
+      "rtol": 1e-09
+    },
+    "B_theta90_cut2_exact": {
+      "kind": "value",
+      "value": 0.2488313604137578,
+      "rtol": 1e-09
+    },
+    "B_theta90_cut3_exact": {
+      "kind": "value",
+      "value": 0.33101846706446586,
+      "rtol": 1e-09
+    },
+    "B_theta_fines90_exact": {
+      "kind": "value",
+      "value": 0.26487772518400077,
+      "rtol": 1e-09
+    },
+    "B_theta_fines90_eq2": {
+      "kind": "value",
+      "value": 0.3822373139263928,
+      "rtol": 1e-09
+    },
+    "B_t_fines90_s_W0A500": {
+      "kind": "value",
+      "value": 132.4388625920004,
+      "rtol": 1e-09
+    },
+    "B_alt_ratio_fines90_eq2_over_exact": {
+      "kind": "value",
+      "value": 1.44200622962936,
+      "rtol": 1e-09
+    },
+    "B_wtot_theta025": {
+      "kind": "value",
+      "value": 0.5584484106443149,
+      "rtol": 1e-09
+    },
+    "B_fines_left_theta025_exact": {
+      "kind": "value",
+      "value": 0.11689682128862995,
+      "rtol": 1e-09
+    },
+    "B_fines_left_theta025_eq2": {
+      "kind": "value",
+      "value": 0.2175924628659254,
+      "rtol": 1e-09
+    },
+    "r5_theta90_rich": {
+      "kind": "value",
+      "value": 0.26487812804833366,
+      "rtol": 1e-06
+    },
+    "r5_theta90_ratio_rich": {
+      "kind": "value",
+      "value": 1.4430686170382632,
+      "rtol": 1e-06
+    },
+    "repc_margin": {
+      "kind": "bound",
+      "value": 0.009999999999999787,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "12.3/5.17 and 2.38 corner intervals overlap; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "locus_margin": {
+      "kind": "bound",
+      "value": 0.10000000000000142,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "5.17 x 2.38^2 and Fig. 3's 2.93 x 10 corner intervals overlap; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "dc_eq_area_margin": {
+      "kind": "bound",
+      "value": 0.0008622152921289317,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "area-equivalent diameter corner interval overlaps 0.374; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k5_margin": {
+      "kind": "bound",
+      "value": 45.6805733184101,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "eq 6 coefficient at the CHOSEN gas inside Fig. 2's [13350, 13450] (a fingerprint, inputs exact)"
+    },
+    "k4_elast_lo_min": {
+      "kind": "bound",
+      "value": 2.4065906091704927,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "printed slope (lower corners) at least 4 x the sup 0.5; holds for every state in the range of applicability and any U_ts law"
+    },
+    "t2_model_elast_max_scan": {
+      "kind": "bound",
+      "value": 0.38882301432387295,
+      "max": 0.5,
+      "basis": "theory",
+      "note": "branchwise cap: d ln E/d ln d_p <= 1/2 within a branch (V5)"
+    },
+    "k6_margin": {
+      "kind": "bound",
+      "value": 0.09855575920711046,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "printed R(30)/R(89.5) lower corner >= model max + 0.05; hypothesis: one gas state, Grace's U_ts"
+    },
+    "k7_ratio": {
+      "kind": "bound",
+      "value": 1.3367943191330987,
+      "min": 1.2,
+      "basis": "chosen",
+      "note": "printed 14.0 lower corner over the supremum; holds for every state in the range of applicability and any U_ts law"
+    },
+    "t2_dev_ratio_122_099": {
+      "kind": "bound",
+      "value": 1.704615608641208,
+      "min": 1.2,
+      "basis": "chosen",
+      "note": "paper's deviation measure, 1.22 over 0.99 block (same in both readings); verdict threshold fixed before the run (CHOSEN)"
+    },
+    "C_slope_dp_1um": {
+      "kind": "bound",
+      "value": 0.4989953203317166,
+      "min": 0.49,
+      "max": 0.51,
+      "basis": "theory",
+      "note": "slope at 1 um near the d_p^(1/2) limit (identity of the class)"
+    },
+    "k10_n6_dev": {
+      "kind": "bound",
+      "value": 0.00019220170918776702,
+      "max": 0.005,
+      "basis": "theory",
+      "note": "|U0/U_ts at n = 6 - 4/3| for 30 um (dilute identity)"
+    },
+    "C_n_jump_ratio_30um": {
+      "kind": "bound",
+      "value": 2.9429921054250006,
+      "min": 2.5,
+      "basis": "chosen",
+      "note": "exponent drop at Re_pc; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "C_n_jump_ratio_30um_alt": {
+      "kind": "bound",
+      "value": 2.9445107902046206,
+      "min": 2.5,
+      "basis": "chosen",
+      "note": "exponent drop at Re_pc, alternative gas; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "C_n_min_branch14_30um_alt": {
+      "kind": "bound",
+      "value": 1.5241253297329036,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "n on branch 14 stays above 1, alternative gas; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "C_n_max_branch15_30um_alt": {
+      "kind": "bound",
+      "value": 0.5176158072855929,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "n on branch 15 below 1 up to 10 m/s, alternative gas; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "C_n_min_branch14_30um": {
+      "kind": "bound",
+      "value": 1.5274723849407499,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "n on branch 14 stays above 1 (monotone, end value); verdict threshold fixed before the run (CHOSEN)"
+    },
+    "C_n_max_branch15_30um": {
+      "kind": "bound",
+      "value": 0.5190202114796927,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "n on branch 15 below 1 up to 10 m/s (scan of 200 points); verdict threshold fixed before the run (CHOSEN)"
+    },
+    "B_ratio_fines90_eq2_over_exact": {
+      "kind": "bound",
+      "value": 1.4430708118656135,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "eq 2 with W fixed over the exact theta90 of the fines; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k13_margin": {
+      "kind": "bound",
+      "value": 0.055146382785928205,
+      "min": 0.02,
+      "basis": "chosen",
+      "note": "E(45.5)/E(30) - 1, CHOSEN closure; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "k13_margin_alt": {
+      "kind": "bound",
+      "value": 0.06337781589787594,
+      "min": 0.02,
+      "basis": "chosen",
+      "note": "E(45.5)/E(30) - 1, alternative gas; verdict threshold fixed before the run (CHOSEN)"
+    },
+    "v1_order_min": {
+      "kind": "bound",
+      "value": 0.9899020231362373,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "backward Euler, per quantity, smallest of 7 quantities x 2 triples"
+    },
+    "v1_order_max": {
+      "kind": "bound",
+      "value": 0.9983767728587132,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "backward Euler, per quantity, largest"
+    },
+    "v2_gap_over_tol": {
+      "kind": "bound",
+      "value": 0.11199547231510834,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "V2 rule: max(3 x Richardson change, 1e-9 relative)"
+    },
+    "v3_companion": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "sum(w) + M_out = 1 with M_out from the implicit fluxes, to the newton residual"
+    },
+    "v4_radau_gap": {
+      "kind": "bound",
+      "value": 6.439293542825908e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "Radau rtol 1e-12 against the tau solution"
+    },
+    "v4_root_gap": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "find_roots xtol 1e-15 on eq 18 against the closed forms"
+    },
+    "v_slope_fd_gap": {
+      "kind": "bound",
+      "value": 2.946454191743442e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "central difference, step 1e-5: truncation and round-off near 1e-10"
+    },
+    "v4_diff_closed_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "TDH_WC - TDH_TS = ln((f r - 1)/f_wc)/a, an identity of eq 18"
+    },
+    "k1_t1_overlap": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.04999999999999982,
+      "min_margin": 0.01,
+      "note": "Table 1 investigators whose recomputed mean overlaps the printed average, of 6"
+    },
+    "k3_n_overlap": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.0008622152921289317,
+      "min_margin": 0.0001,
+      "note": "readings of the equivalent diameter (area, hydraulic, area of 0.632) overlapping 0.374, of 3"
+    },
+    "k11_n_ts_shorter": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.10136627702704315,
+      "min_margin": 0.05,
+      "note": "r in {100.5, 101.5, 150, 1e3, 1e4, 1e6} where TDH_TS < TDH_WC, of 6 (identity of eq 18)"
+    },
+    "k11_n_no_ts": {
+      "kind": "exact",
+      "value": 2,
+      "note": "r in {50, 100} with no TDH_TS, of 2 (identity of eq 18)"
+    },
+    "k13_first_cut": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.055146382785928205,
+      "min_margin": 0.02,
+      "note": "index of the first cut to lose 90 % (1 = 45.5 um, CHOSEN reading)"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "t1_mean_bachovchin": [
+      "Table 1 averages divided by n - 1",
+      "Table 1 Bachovchin et al. run 3 read 3.0"
+    ],
+    "t1_mean_jolley": [
+      "Table 1 averages divided by n - 1"
+    ],
+    "t1_mean_large": [
+      "Table 1 averages divided by n - 1",
+      "Table 1 Large et al. run 3 read 7.6"
+    ],
+    "t1_mean_nazemi": [
+      "Table 1 averages divided by n - 1"
+    ],
+    "t1_mean_tweddle": [
+      "Table 1 Tweddle et al. run read 6.3"
+    ],
+    "t1_mean_zenz": [
+      "Table 1 averages divided by n - 1"
+    ],
+    "t1_median_runs": [
+      "Table 1 Bachovchin et al. run 3 read 3.0"
+    ],
+    "t1_mean_runs": [
+      "Table 1 Tweddle et al. run read 6.3",
+      "Table 1 Large et al. run 3 read 7.6",
+      "Table 1 Bachovchin et al. run 3 read 3.0"
+    ],
+    "t1_mean_of_averages": [
+      "Table 1 Large et al. average read 6.9"
+    ],
+    "t1_a_ratio_averages": [
+      "Table 1 Large et al. average read 6.9"
+    ],
+    "t1_a_ratio_runs": [
+      "Table 1 Large et al. run 3 read 7.6"
+    ],
+    "repc_coeff_from_14_15": [
+      "eq 15 coefficient read 13.3",
+      "eq 14 coefficient read 5.27"
+    ],
+    "locus_coeff_14": [
+      "eq 14 coefficient read 5.27",
+      "eq 16 coefficient read 2.48"
+    ],
+    "z14_over_z15_at_repc": [
+      "eq 15 coefficient read 13.3",
+      "eq 14 coefficient read 5.27",
+      "eq 16 coefficient read 2.48"
+    ],
+    "dc_eq_area": [
+      "equivalent diameter read as hydraulic",
+      "Table 2 title short side read 0.264 m"
+    ],
+    "dc_eq_hydraulic": [
+      "Table 2 title short side read 0.264 m"
+    ],
+    "dc_eq_area_0632": [
+      "Table 2 title short side read 0.264 m"
+    ],
+    "eq6_coeff_box": [
+      "gas density 1.20 kg/m3",
+      "eq 6 coefficient read 3.17e-9"
+    ],
+    "eq6_coeff_ambient_1p2_1p8": [
+      "eq 6 coefficient read 3.17e-9"
+    ],
+    "eq6_coeff_alt": [
+      "eq 6 coefficient read 3.17e-9",
+      "alternative gas density 1.30 kg/m3"
+    ],
+    "t2_elast_655_635_lo_0p99": [
+      "Table 2 row 2 cal read 6.05 and 9.40"
+    ],
+    "t2_elast_655_635_lo_1p22": [
+      "Table 2 row 2 cal read 6.05 and 9.40"
+    ],
+    "t2_R30_over_R895_lo": [
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40"
+    ],
+    "t2_model_R30_over_R895_max_scan": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "range upper gas density read 1.28",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_sup_E30_122": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "D_c 0.52 m in the supremum",
+      "range upper gas density read 1.28",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_sup_rep": [
+      "range upper gas density read 1.28"
+    ],
+    "K_sup_exact_eps_E30_122": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "D_c 0.52 m in the supremum",
+      "range upper gas density read 1.28",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_dc_needed_for_14": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "range upper gas density read 1.28",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_dev_rms_0p99": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "exp entries of 63.5 and 89.5 um exchanged between the blocks",
+      "Table 2 exp(63.5 um, 0.99 m/s) read 3.6"
+    ],
+    "t2_dev_rms_1p22": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "exp entries of 63.5 and 89.5 um exchanged between the blocks",
+      "Table 2 exp(89.5 um, 1.22 m/s) read 6.53"
+    ],
+    "t2_dev_literal_0p99": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "exp entries of 63.5 and 89.5 um exchanged between the blocks",
+      "Table 2 exp(63.5 um, 0.99 m/s) read 3.6"
+    ],
+    "t2_dev_literal_1p22": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "exp entries of 63.5 and 89.5 um exchanged between the blocks",
+      "Table 2 exp(89.5 um, 1.22 m/s) read 6.53"
+    ],
+    "t2_dev_rms_0p99_swap": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "Table 2 exp(89.5 um, 1.22 m/s) read 6.53"
+    ],
+    "t2_dev_rms_1p22_swap": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "Table 2 exp(63.5 um, 0.99 m/s) read 3.6"
+    ],
+    "t2_dev_ratio_swap": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "Table 2 exp(63.5 um, 0.99 m/s) read 3.6",
+      "Table 2 exp(89.5 um, 1.22 m/s) read 6.53"
+    ],
+    "t2_exp_R_row2": [
+      "Table 2 exp(63.5 um, 0.99 m/s) read 3.6"
+    ],
+    "t2_exp_R_row3": [
+      "Table 2 exp(89.5 um, 1.22 m/s) read 6.53"
+    ],
+    "t2_eps_min": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_eps_max": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_E655_literal_0p99": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_ratio_455_30_model_0p99": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_ratio_455_30_printed_0p99": [
+      "Table 2 row 2 cal read 6.05 and 9.40"
+    ],
+    "t2_ratio_455_30_model_0p99_alt": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "alternative gas density 1.30 kg/m3",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_Ecal_1p22_row0": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "v5_sup_dilute_minus_exact": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "D_c 0.52 m in the supremum",
+      "range upper gas density read 1.28",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_dev_ratio_drop_895": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "exp entries of 63.5 and 89.5 um exchanged between the blocks",
+      "Table 2 exp(63.5 um, 0.99 m/s) read 3.6"
+    ],
+    "t2_devlog_ratio_122_099": [
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "exp entries of 63.5 and 89.5 um exchanged between the blocks",
+      "Table 2 exp(63.5 um, 0.99 m/s) read 3.6",
+      "Table 2 exp(89.5 um, 1.22 m/s) read 6.53"
+    ],
+    "t2_sup_E30_122_corners": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "D_c 0.52 m in the supremum",
+      "range upper gas density read 1.28",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "k7_ratio_corners": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "D_c 0.52 m in the supremum",
+      "range upper gas density read 1.28",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_misfit_455_pct": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "Table 2 row 2 cal read 6.05 and 9.40",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "t2_window_misfit_pct": [
+      "window misfit 1.2 % for Table 2's second row"
+    ],
+    "t2_window_lo_um": [
+      "window misfit 1.2 % for Table 2's second row"
+    ],
+    "t2_window_hi_um": [
+      "window misfit 1.2 % for Table 2's second row"
+    ],
+    "C_dpmax_um_0p99_alt": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "alternative gas density 1.30 kg/m3"
+    ],
+    "B_ratio_fines90_eq2_over_exact_655": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5"
+    ],
+    "B_ratio_fines90_eq2_over_exact_low_fines": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "comparison bed with 10 % fines",
+      "eq 14 exponent -2.5"
+    ],
+    "B_fines_fraction_low": [
+      "comparison bed with 10 % fines"
+    ],
+    "C_E_1um": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "C_E_10um": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "C_U0_n6_30um": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "C_U0_over_ut_n6_30um": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "C_U0_n4_30um": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "C_U0_over_ut_n4_30um": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "C_U0_at_repc_30um": [
+      "eq 16 coefficient read 2.48",
+      "gas density 1.20 kg/m3",
+      "particle density 2000 kg/m3"
+    ],
+    "C_n_below_repc_30um": [
+      "eq 14 coefficient read 5.27",
+      "eq 16 coefficient read 2.48",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "C_n_above_repc_30um": [
+      "eq 15 coefficient read 13.3",
+      "eq 16 coefficient read 2.48",
+      "gas density 1.20 kg/m3",
+      "particle density 2000 kg/m3",
+      "eq 15 written in eq 14's form (5.17 D_c, -1.5)"
+    ],
+    "C_n_at_10_m_s_30um": [
+      "eq 15 coefficient read 13.3",
+      "gas density 1.20 kg/m3",
+      "particle density 2000 kg/m3",
+      "eq 15 written in eq 14's form (5.17 D_c, -1.5)"
+    ],
+    "C_geldart_limit_dp0_0p99": [
+      "gas density 1.20 kg/m3",
+      "Geldart coefficient read 27.3"
+    ],
+    "C_geldart_ratio_rho_e_singular_fines": [
+      "Geldart coefficient read 27.3"
+    ],
+    "C_dpmax_um_0p99": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3"
+    ],
+    "C_dpmax_um_1p22": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3"
+    ],
+    "C_Emax_0p99": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3"
+    ],
+    "C_Emax_1p22": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3"
+    ],
+    "C_ut_over_U0_at_dpmax_0p99": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3"
+    ],
+    "C_ut_over_U0_at_dpmax_1p22": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3"
+    ],
+    "C_geldart_0p99_row0": [
+      "gas density 1.20 kg/m3",
+      "particle density 2000 kg/m3",
+      "Geldart coefficient read 27.3"
+    ],
+    "C_geldart_0p99_row1": [
+      "gas density 1.20 kg/m3",
+      "particle density 2000 kg/m3",
+      "Geldart coefficient read 27.3"
+    ],
+    "C_geldart_0p99_row2": [
+      "gas density 1.20 kg/m3",
+      "particle density 2000 kg/m3",
+      "Geldart coefficient read 27.3"
+    ],
+    "C_geldart_0p99_row3": [
+      "gas density 1.20 kg/m3",
+      "particle density 2000 kg/m3",
+      "Geldart coefficient read 27.3"
+    ],
+    "H_per_decade_a4": [
+      "recommended a read 4.5"
+    ],
+    "H_tdh_ts_r1e3_a4": [
+      "Tanaka-Shinohara fraction 0.02",
+      "recommended a read 4.5"
+    ],
+    "H_tdh_diff_r1e3_a4": [
+      "Wen-Chen fraction f = 1",
+      "Tanaka-Shinohara fraction 0.02",
+      "recommended a read 4.5"
+    ],
+    "H_tdh_ts_r100p5_a4": [
+      "Tanaka-Shinohara fraction 0.02",
+      "recommended a read 4.5"
+    ],
+    "H_tdh_wc_r100p5_a4": [
+      "Wen-Chen fraction f = 1",
+      "recommended a read 4.5"
+    ],
+    "H_tdh_wc_f1e-1_r1e3_a4": [
+      "recommended a read 4.5"
+    ],
+    "H_tdh_wc_f1e-3_r1e3_a4": [
+      "recommended a read 4.5"
+    ],
+    "H_tdh_wc_r1e3_a2p2": [
+      "Wen-Chen fraction f = 1"
+    ],
+    "H_tdh_wc_r1e3_a3p5": [
+      "Wen-Chen fraction f = 1"
+    ],
+    "H_tdh_wc_r1e3_a4p0": [
+      "Wen-Chen fraction f = 1",
+      "recommended a read 4.5"
+    ],
+    "H_tdh_wc_r1e3_a6p4": [
+      "Table 1 Large et al. average read 6.9",
+      "Wen-Chen fraction f = 1"
+    ],
+    "H_tdh_wc_r1e3_a6p6": [
+      "Table 1 Large et al. run 3 read 7.6",
+      "Wen-Chen fraction f = 1"
+    ],
+    "B_E_cut0": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "B_E_cut1": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "B_E_cut2": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "B_E_cut3": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "B_theta90_cut0_exact": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5"
+    ],
+    "B_theta90_cut1_exact": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5"
+    ],
+    "B_theta90_cut2_exact": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5"
+    ],
+    "B_theta90_cut3_exact": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5"
+    ],
+    "B_theta_fines90_exact": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5"
+    ],
+    "B_theta_fines90_eq2": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "B_t_fines90_s_W0A500": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5"
+    ],
+    "B_alt_ratio_fines90_eq2_over_exact": [
+      "eq 14 coefficient read 5.27",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "alternative gas density 1.30 kg/m3",
+      "eq 14 exponent -2.5"
+    ],
+    "B_wtot_theta025": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5"
+    ],
+    "B_fines_left_theta025_exact": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5"
+    ],
+    "B_fines_left_theta025_eq2": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "r5_theta90_rich": [
+      "eq 14 coefficient read 5.27",
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5",
+      "E x 1.01 in the pymrm route only"
+    ],
+    "r5_theta90_ratio_rich": [
+      "gas density 1.20 kg/m3",
+      "eq 14 exponent -1.0",
+      "particle density 2000 kg/m3",
+      "eq 14 exponent -2.0",
+      "fines fraction 5 %",
+      "eq 14 exponent -2.5",
+      "E x 1.01 in the pymrm route only"
+    ],
+    "repc_margin": [
+      "eq 15 coefficient read 13.3",
+      "eq 14 coefficient read 5.27",
+      "eq 16 coefficient read 2.48"
+    ],
+    "locus_margin": [
+      "eq 14 coefficient read 5.27",
+      "eq 16 coefficient read 2.48"
+    ],
+    "dc_eq_area_margin": [
+      "equivalent diameter read as hydraulic",
+      "Table 2 title short side read 0.264 m"
+    ],
+    "k5_margin": [
+      "gas density 1.20 kg/m3",
+      "eq 6 coefficient read 3.17e-9",
+      "Fig. 2 coefficient read 1.43e4"
+    ],
+    "k4_elast_lo_min": [
+      "Table 2 row 2 cal read 6.05 and 9.40"
+    ],
+    "t2_model_elast_max_scan": [
+      "eq 14 exponent -1.0"
+    ],
+    "k6_margin": [
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40"
+    ],
+    "k7_ratio": [
+      "eq 14 exponent -1.0",
+      "Table 2 cal(30 um, 1.22 m/s) read 9.40",
+      "D_c 0.52 m in the supremum"
+    ],
+    "t2_dev_ratio_122_099": [
+      "exp entries of 63.5 and 89.5 um exchanged between the blocks",
+      "Table 2 exp(89.5 um, 1.22 m/s) read 6.53"
+    ],
+    "C_slope_dp_1um": [
+      "eq 14 exponent -1.0",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "k10_n6_dev": [
+      "eq 14 exponent -1.0",
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "C_n_jump_ratio_30um": [
+      "eq 14 exponent -2.0",
+      "eq 15 written in eq 14's form (5.17 D_c, -1.5)",
+      "eq 14 exponent -2.5"
+    ],
+    "C_n_jump_ratio_30um_alt": [
+      "eq 14 exponent -2.0",
+      "eq 15 written in eq 14's form (5.17 D_c, -1.5)",
+      "eq 14 exponent -2.5"
+    ],
+    "C_n_min_branch14_30um_alt": [
+      "eq 14 exponent -2.5"
+    ],
+    "C_n_max_branch15_30um_alt": [
+      "eq 15 written in eq 14's form (5.17 D_c, -1.5)"
+    ],
+    "C_n_min_branch14_30um": [
+      "eq 14 exponent -2.5"
+    ],
+    "C_n_max_branch15_30um": [
+      "eq 15 written in eq 14's form (5.17 D_c, -1.5)"
+    ],
+    "B_ratio_fines90_eq2_over_exact": [
+      "fines fraction 5 %"
+    ],
+    "k13_margin": [
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "k13_margin_alt": [
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ],
+    "v1_order_min": [
+      "Crank-Nicolson in the pymrm route"
+    ],
+    "v1_order_max": [
+      "Crank-Nicolson in the pymrm route"
+    ],
+    "v2_gap_over_tol": [
+      "E x 1.01 in the pymrm route only"
+    ],
+    "v3_companion": [
+      "elutriated mass from the old state (explicit outflow)"
+    ],
+    "v4_radau_gap": [
+      "E x 1.01 in the Radau route only"
+    ],
+    "v4_root_gap": [
+      "decay constant x (1 + 1e-6) in the eq 18 root route only"
+    ],
+    "v_slope_fd_gap": [
+      "finite-difference step 0.1 in the slope's second route"
+    ],
+    "v4_diff_closed_gap": [],
+    "k1_t1_overlap": [
+      "Table 1 averages divided by n - 1",
+      "Table 1 Tweddle et al. run read 6.3",
+      "Table 1 Large et al. run 3 read 7.6",
+      "Table 1 Bachovchin et al. run 3 read 3.0",
+      "Table 1 Large et al. average read 6.9"
+    ],
+    "k3_n_overlap": [
+      "equivalent diameter read as hydraulic",
+      "Table 2 title short side read 0.264 m"
+    ],
+    "k11_n_ts_shorter": [
+      "Wen-Chen fraction f = 1",
+      "Tanaka-Shinohara fraction 0.02"
+    ],
+    "k11_n_no_ts": [
+      "Tanaka-Shinohara fraction 0.02"
+    ],
+    "k13_first_cut": [
+      "eq 14 exponent -2.0",
+      "eq 14 exponent -2.5"
+    ]
+  },
+  "rows": {
+    "defined": 40,
+    "recorded": 40
+  }
+}
