@@ -1,0 +1,58 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D3.9
+covers: [D3.9, G1.9]
+slug: korsten-hoffmann-hds-trickle-bed
+title: "Hydrotreater trickle bed (Korsten & Hoffmann): the printed coefficients make H2S transfer to the gas the dominant film resistance"
+section: D
+status: published
+tier: T1
+priority: P2
+structures: [S7, S2, S10]
+phases: [gas-liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  - authors: ["Korsten, H.", "Hoffmann, U."]
+    year: 1996
+    title: "Three-phase reactor model for hydrotreating in pilot trickle-bed reactors"
+    container: "AIChE Journal 42(5), 1350-1360"
+    doi: 10.1002/aic.690420515
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 85
+datasets:
+  - korsten-1996-printed-tables.csv
+  - check_values.csv
+
+validation:
+  - Table 2 inverted for the industrial liquid mass velocity, the species ratios, the liquid viscosity, the packing area, the density and the dissolved hydrogen, each with rounding corners
+  - the pymrm finite-volume ladder N = 200 to 1600 with observed orders and Richardson values, comparison against the scipy Radau route, and an LSODA-Radau outlet comparison
+  - the two linear invariants (H2 and H2S) in every cell of every level
+  - two limits against closed forms (no inhibition and no liquid-solid resistance; H2S at gas-liquid equilibrium)
+  - the equilibrium-limit variant against the model with the H2S gas-liquid coefficient times 10 and 100
+  - selected outputs against independent check values from a second route
+  - each non-structural claim has a break row that moves it
+
+adds: >
+  pymrm solves the five transported balances (construct_convflux_upwind, construct_div) with three
+  algebraic surface rows per cell as one monolithic newton system with a NumJac Jacobian, and the
+  gas-liquid-equilibrium limits as DAE variants of the same code; compute_boundary_values gives the
+  outlet and pymrm.checks.find_roots the H2S maximum and one closed-form limit. The co-current model
+  is an initial-value problem that scipy's solve_ivp solves (the page's second route); pymrm adds no
+  capability beyond scipy for this case.
+
+agreement: >
+  The reactor conversion and H2S concentration measurements used for model comparison appear in figures. The page
+  tests the printed inputs and model outputs. The transfer-coefficient checks in Table 2 are consistent with a shared
+  viscosity and packing area when the printed diffusivities are used. In the model at the standard run, H2S
+  transfer from the oil to the gas is by far the largest of the five film resistances under the page's reading of
+  eq 29 (T in C).
+
+caveats: >
+  The unit of T in eq 29 is not printed; the page reads C (CHOSEN) and discloses the K reading. The
+  catalyst mass per bed volume, the normal molar volume, the density at 20 C and the gas velocity of the
+  gas/oil sweep are page choices. The reactor calculations cover the standard run, its gas/oil sweep, and sensitivity and limit cases. The gas/oil damping verdict does not hold under the K reading.

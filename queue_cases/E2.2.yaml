@@ -4,15 +4,40 @@ title: Kato–Wen bubble assemblage
 catalog_reference: Chem. Eng. Sci. 24 (1969)
 priority: P2
 tier: T1
-structures: S7
+structures: [S7]
 status: unclaimed
+source_decision: 'DECIDED BY THE PLANNER 2026-12-17 FROM THE PAGE IMAGES (150 DPI; 600 DPI FOR TABLE 4, EQS 7-24,
+  FIG. 3, THE FIG. 8 TABLE AND THE APPENDIX; THE GARBLED OCR LAYER WAS NOT USED; THE SCAN DROPS BASELINE DECIMAL POINTS,
+  EVERY RESTORED POINT IS LISTED). THE PAGE IS CARRIED BY KATO AND WEN, CHEM. ENG. SCI. 24 (1969) 1351-1369 [JOURNAL
+  PAGE = PDF PAGE + 1350]: EQS 3, 6-12 AND 14-23 (PP. 1355-1360), TABLE 4 (P. 1357, EQ 7 AGAINST COOKE ET AL.''S BUBBLE
+  DIAMETERS), TABLE 5 (P. 1361), THE FIG. 3 PANEL LABELS (P. 1362), THE FIG. 8 TABLE (P. 1365) AND THE APPENDIX (P.
+  1368). EVERY MODEL CONVERSION AND EVERY REACTOR MEASUREMENT IS FIGURE-ONLY (FIGS 3-9): NO VERDICT ON FIGURES. CITED,
+  NOT PRINTED AS NUMBERS: THE DATA OF LEWIS ET AL., KOBAYASHI ET AL., MASSIMILLA AND JOHNSTONE AND THE OTHERS OF FIG.
+  8; COOKE ET AL. (TABLE 4 PRINTS THEIR DIAMETERS, NOT THEIR PARTICLE SIZE); KOBAYASHI ET AL. [18], [19] FOR EQS 6 AND
+  14 (BOTH PRINTED); DAVIDSON (EQ 3, PRINTED). NOT PRINTED ANYWHERE: EPS_MF, G, THE LAST-COMPARTMENT RULE, ANY
+  BUBBLE-SIZE CAP IN THE PROCEDURE, THE U_E MODEL BEHIND "RATHER INSENSITIVE". NOTHING WAITS FOR A PAPER. STRUCTURES S7.'
 reference:
+  authors:
+  - Kato, K.
+  - Wen, C. Y.
+  year: 1969
+  title: 'Bubble assemblage model for fluidized bed catalytic reactors'
+  container: Chemical Engineering Science 24 1351-1369
   doi: 10.1016/0009-2509(69)85055-4
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Kato1969-bubble-assemblage-model-fluidized-bed-CES24-1351.pdf
   open_access: null
   checked: '2026-07-31'
+paper_identified_by: 'Title page read on the page image 2026-12-17: running head "Chemical Engineering Science, 1969,
+  Vol 24, pp 1351-1369 Pergamon Press", title, both authors (Department of Chemical Engineering, West Virginia
+  University, Morgantown), first received 20 September 1968, revised 30 December 1968; the DOI is not printed on the
+  scan (crossref, as the inventory). The case file had the doi only; completed.'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Not stated (ledger X1-X18): eps_mf, g, Cooke et al.''s particle size, how the last compartment ends, where eq
+  12 is evaluated in a compartment, any cap of the bubble size at D_R or D_T in the procedure (assumption 7 states one),
+  u_mf beyond Fig. 3, any model conversion as a number, the u_e model behind p. 1364, what "1.5 per cent" is relative
+  to. Misprints and ambiguities: eq 24 weights do not sum to 1; Notation C bar "defined in Eq (23)", rho_p "cm2/sec",
+  fractions in "1/sec"; Table 4 u/u_mf "72"; Table 4 D_B cal not one particle size''s eq 7 and not the printed n_0;
+  eq 5''s 0.71 against 0.711; Lewis L_mf 24 (Fig. 3) against 24.2 (Figs 4, 7). Title narrowed to what the page tests.'
+updated: '2026-12-17'
 doi_source: crossref-auto

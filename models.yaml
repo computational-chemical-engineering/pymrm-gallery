@@ -4993,6 +4993,50 @@ models:
     page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
     related: [D3.1, C2.1, I1.9, D3.7, D3.5]
 
+  - id: D3.9
+    slug: korsten-hoffmann-hds-trickle-bed
+    title: "Hydrotreater trickle bed (Korsten & Hoffmann): the printed coefficients make H2S transfer to the gas the dominant film resistance"
+    description: >
+      Korsten and Hoffmann model vacuum gas oil hydrodesulfurization in a pilot trickle bed with gas, liquid and
+      catalyst-surface balances, Henry's law, film mass transfer and Langmuir-Hinshelwood kinetics inhibited by H2S,
+      and print the computed mass-transfer coefficients of their standard run. The page audits that table. With the
+      printed diffusivities, the transfer-coefficient checks give overlapping ranges for the inferred industrial mass
+      velocity, packing area and viscosity. The hydrogen concentration implied by Satterfield's criterion is consistent
+      with the solubility calculated from eq 28. In the standard-run model with T read in C in eq 29, H2S leaving the
+      oil is by far the largest of the five film resistances in its effect on outlet sulfur: the liquid holds many
+      times the equilibrium H2S near its peak, and removing that one gas-liquid resistance lowers the outlet sulfur
+      about sevenfold. Removing either hydrogen film changes it by a few percent at most; Satterfield's criterion
+      tests the liquid-solid hydrogen film. The same resistance damps the gas/oil effect; the sulfur predictions
+      depend on the H2S stoichiometry only through K4 times nu4. The reactor conversion and H2S concentration
+      measurements used for model comparison appear in figures. The page tests the printed inputs and model outputs.
+    section: D
+    status: published
+    page: pages/D3.9-korsten-hoffmann-hds-trickle-bed/
+    tier: T1
+    priority: P2
+    structures: [S7, S2, S10]
+    phases: [gas-liquid-solid]
+    predicts:
+      - outlet sulfur and H2S partial pressure of a three-phase trickle bed from the printed coefficients and kinetics
+      - supersaturation of the liquid in H2S against gas-liquid equilibrium along the bed
+      - the effect on outlet sulfur of removing each gas-liquid and liquid-solid resistance
+      - the gas/oil ratio effect with and without the H2S gas-liquid resistance
+      - liquid viscosity, packing area and dissolved hydrogen implied by the printed mass-transfer table
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.find_roots, compute_boundary_values]
+    reference:
+      authors: ["Korsten, H.", "Hoffmann, U."]
+      year: 1996
+      container: "AIChE Journal 42(5) 1350-1360"
+      doi: 10.1002/aic.690420515
+    data: {tier: 6, method: table, status: complete}
+    note: >
+      One page serves D3.9 and G1.9. Table 1, Table 2, the Fig. 4 legend and the printed constants read from the page
+      images; nothing digitised. The correlations are the paper's printed forms of Goto and Smith, van Krevelen and
+      Krekels, Standing and Katz, Glaso, Tyn and Calus and Riazi and Daubert (as the paper cites them; the originals
+      were not consulted). scipy's solve_ivp is the second route; pymrm adds no capability beyond it for this
+      co-current initial-value problem.
+    related: [G1.9, C2.9, G1.8, G1.5, G1.7, G1.1]
+
   # ---------------------------------------------------------------- section E
   - id: E2.1
     slug: kunii-levenspiel-bubbling-bed
@@ -5185,6 +5229,102 @@ models:
     pymrm_api: [construct_grad, construct_div, compute_boundary_values, checks.find_roots, checks.observed_orders]
     data: {tier: 2, method: table, status: complete}
     related: [E1.2, E1.1, E2.1, E1.3]
+  - id: E1.6
+    slug: wen-chen-elutriation-tdh
+    title: "Elutriation and TDH (Wen & Chen): the TDH is a convention, the correlation vanishes for the finest fines, and Table 2 is not what it gives"
+    description: >
+      Wen and Chen let the entrainment flux above a fluidized bed decay exponentially from its value at the bed surface
+      to the elutriation rate, correlate the elutriation rate constant per particle size from a wall-friction force
+      balance, and estimate the transport disengaging height from the decay law, with a one per cent excess over the
+      elutriation flux as their example. The page checks selected printed numbers. The audited Table 1 averages, eqs
+      14-16 and equivalent diameter agree within rounding. The 65.5 um row requires slopes above the branchwise cap and
+      the scanned maximum, and the 30 um value exceeds the bound at the printed column diameter using the paper's
+      gas-property and particle-density limits. The paper's deviation measure ranks the velocity blocks in the reverse
+      order from the text. Omitting the 89.5 um row at 1.22 m/s nearly closes the gap, and the root mean square of
+      ln(cal/exp) reverses the order. The correlation vanishes as the square root of particle size for the finest fines
+      and peaks at an intermediate size; in the 30 um example, the velocity exponent reaches six close to the terminal
+      velocity, below the stated velocity range. The TDH moves
+      by the logarithm of ten over the decay constant per decade of the chosen fraction, and Tanaka and Shinohara's
+      rule is the shorter whenever it exists, except in a narrow window, an identity of the decay law. The page compares
+      fixed- and varying-weight batch elutriation for a chosen bed with half fines, checking pymrm against the exact
+      solution. The fixed-weight equation is the dilute limit of the page's batch balance. No measured data are judged:
+      the paper prints them only in figures and one table.
+    section: E
+    status: published
+    page: pages/E1.6-wen-chen-elutriation-tdh/
+    tier: T1
+    priority: P2
+    structures: [S1]
+    phases: [gas-solid]
+    predicts:
+      - elutriation rate constant per particle size from the wall-friction correlation, and its limits in size and velocity
+      - entrainment flux against height above the bed and the TDH under the Wen-Chen and Tanaka-Shinohara rules
+      - consistency of the printed Table 1, Table 2 and correlation constants with their own equations
+      - batch elutriation of a size distribution with a varying bed weight, against the fixed-weight eq 2
+    pymrm_api: [newton, NumJac, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Wen, C. Y.", "Chen, L. H."]
+      year: 1982
+      title: "Fluidized bed freeboard phenomena: entrainment and elutriation"
+      container: "AIChE Journal 28(1) 117-128"
+      doi: 10.1002/aic.690280117
+    also:
+      authors: ["Grace, J. R."]
+      year: 1986
+      container: "Canadian Journal of Chemical Engineering 64(3) 353-363"
+      doi: 10.1002/cjce.5450640301
+      note: >
+        Table 2 (terminal velocity of spheres, adapted from Clift et al.) only, for the terminal velocity that Wen
+        and Chen use but do not print a method for; the same table is audited on E2.3.
+    data: {tier: 6, method: table, status: complete}
+    note: >
+      Table 1, Table 2, the range of applicability, the George and Grace row of Appendix 1 and Geldart et al.'s
+      correlation of Appendix 2 read from the page images; nothing digitised. George and Grace, Geldart et al.,
+      Tanaka and Shinohara and Leva are cited as Wen and Chen cite them; the originals were not consulted. pymrm
+      adds no capability beyond the exact solution of the batch balance.
+    related: [E2.3, A1.7, E2.1, E1.2, E1.1, E1.4]
+  - id: E2.2
+    slug: kato-wen-bubble-assemblage
+    title: "Kato–Wen bubble assemblage: each full compartment exchanges 11 delta, and whether the first compartment matters hinges on an unprinted step"
+    description: >
+      Kato and Wen divide a bubbling bed into compartments one bubble diameter high, the bubble growing with
+      height, each with a well-mixed bubble phase and a stagnant emulsion exchanging gas at a rate inversely
+      proportional to bubble size. The page shows that each full compartment in the dense bed contributes the same
+      interchange coefficient. The text says the assumed first
+      compartment "does not affect greatly" the conversion; with eq 7's initial bubble tied to the first compartment
+      (reading A) the conversion varies appreciably over Fig. 3's axis, and the continuum limit keeps the effect. With
+      eq 6's porous-plate law above the first compartment (reading E) it varies little, and the paper does not print
+      which of the two its program used. Solved in pymrm as a countercurrent two-phase problem, the conversion
+      change at the chosen emulsion-velocity endpoints plus and minus u_mf is smaller, at the nine Fig. 3 conditions,
+      than reading A's continuum first-compartment spread. At the printed velocities, the paper's table of calculated
+      bubble diameters is inconsistent with a single powder's eq 7 within the tested diameter rounding. No measured
+      data are judged: the paper presents its conversion comparisons as figures.
+    section: E
+    status: published
+    page: pages/E2.2-kato-wen-bubble-assemblage/
+    tier: T1
+    priority: P2
+    structures: [S7]
+    phases: [gas-solid]
+    predicts:
+      - conversion of a first-order reaction in a bubbling bed from the compartment cascade and from its continuum limit
+      - dependence of the conversion on the assumed first compartment, the staging and the emulsion gas velocity
+      - consistency of the printed bubble-diameter table with the paper's own bubble-size correlation
+    pymrm_api: [construct_convflux_upwind, construct_div, compute_boundary_values, ConvFluxTVD, newton, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Kato, K.", "Wen, C. Y."]
+      year: 1969
+      container: "Chemical Engineering Science 24, 1351-1369"
+      doi: 10.1016/0009-2509(69)85055-4
+    data: {tier: 6, method: table, status: complete}
+    note: >
+      Table 4, the Fig. 3 panel labels, the Fig. 8 table rows of Lewis et al. and Kobayashi et al. and the Appendix
+      read from the page images of a scan that lost its decimal points (restored and listed); Fig. 3's nine line
+      levels at the paper's first compartment digitised and reported only; the differences from them are registered as reported values, without an agreement threshold.
+      Cooke et al. (1968), Kobayashi et al., Lewis et al. (1959), Davidson and Harrison and Kunii and Levenspiel are
+      cited as Kato and Wen cite them; the originals were not consulted. The cascade is a closed product and its continuum
+      limit uses numerical quadrature. pymrm solves the countercurrent emulsion extension.
+    related: [E2.1, E1.1, E1.2, E1.4, E2.3]
   - id: E2.3
     slug: grace-regime-map
     title: "Grace's regime map: Geldart's boundaries for any gas, and where his two B/D criteria part"
@@ -5976,6 +6116,29 @@ models:
       doi: 10.1002/aic.690290102
     data: {tier: 6, method: digitised, status: complete}
     related: [G1.7, G1.6, G1.3, B1.1, B1.4]
+
+  - id: G1.9
+    slug: korsten-hoffmann-hds-trickle-bed
+    title: "Korsten-Hoffmann hydrotreater"
+    section: G
+    status: published
+    covered_by: D3.9          # one page for both catalogue entries (same paper)
+    page: pages/D3.9-korsten-hoffmann-hds-trickle-bed/
+    tier: T1
+    priority: P2
+    structures: [S7, S2, S10]
+    phases: [gas-liquid-solid]
+    reference:
+      authors: ["Korsten, H.", "Hoffmann, U."]
+      year: 1996
+      container: "AIChE Journal 42(5) 1350-1360"
+      doi: 10.1002/aic.690420515
+    note: >
+      Covered by D3.9, which builds the paper's three-phase model at its standard pilot run and audits Table 2. The
+      paper is a pilot-plant study: its only industrial numbers are the industrial column of Table 2 and the
+      Satterfield criterion (eq 38), both audited on the D3.9 page; no industrial reactor is simulated there or in the
+      paper.
+    related: [D3.9, G1.8, G1.5, G1.7, G1.1, C2.9]
 
   # ---------------------------------------------------------------- section H
   - id: H1.12

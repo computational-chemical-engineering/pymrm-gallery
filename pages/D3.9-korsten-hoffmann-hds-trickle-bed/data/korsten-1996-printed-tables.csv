@@ -1,0 +1,44 @@
+table,quantity,column,printed,units,page
+T1,Density at 15.6 C,value,0.9146,g/cm3,1352
+T1,Density at 50 C,value,0.8945,g/cm3,1352
+T1,Molecular weight (VPO),value,420,g/mol,1352
+T1,Refractive index at 20 C,value,1.5128,-,1352
+T1,Simulated distillation IBP,value,245,C,1352
+T1,Simulated distillation 10 vol. %,value,353,C,1352
+T1,Simulated distillation 30 vol. %,value,465,C,1352
+T1,Simulated distillation 50 vol. %,value,524,C,1352
+T1,Simulated distillation 70 vol. %,value,551,C,1352
+T1,Simulated distillation 90 vol. %,value,583,C,1352
+T1,Simulated distillation FBP,value,617,C,1352
+T1,Mean average boiling point,value,451,C,1352
+T1,Ultimate analysis C,value,85.94,wt. %,1352
+T1,Ultimate analysis H,value,12.18,wt. %,1352
+T1,Ultimate analysis S,value,2.00,wt. %,1352
+T1,Aromatic C-atoms 1H-NMR + ultimate analysis,value,22.4,%,1352
+T1,Aromatic C-atoms n-d-M correlation,value,23.3,%,1352
+T2,Pres. p,both,10,MPa,1356
+T2,Temp. T,both,370,C,1356
+T2,WHSV,both,0.85,1/h,1356
+T2,Mass flow G_L,pilot,0.00572,g/(cm2 s),1356
+T2,Mass flow G_L,industrial,0.4,g/(cm2 s),1356
+T2,Diffusivity org. sulfur comp. D_1^L,both,3.25e-5,cm2/s,1356
+T2,Diffusivity hydrogen D_2^L,both,1.33e-4,cm2/s,1356
+T2,Diffusivity hydrogen sulfide D_4^L,both,1.10e-4,cm2/s,1356
+T2,Gas-liquid mass transfer hydrogen k_2^L a_L,pilot,7.05e-3,1/s,1356
+T2,Gas-liquid mass transfer hydrogen k_2^L a_L,industrial,3.86e-2,1/s,1356
+T2,Gas-liquid mass transfer hydrogen sulfide k_4^L a_L,pilot,6.42e-3,1/s,1356
+T2,Gas-liquid mass transfer hydrogen sulfide k_4^L a_L,industrial,3.51e-2,1/s,1356
+T2,Liquid-solid mass transfer org. sulfur comp. k_1^S a_S,pilot,2.76e-2,1/s,1356
+T2,Liquid-solid mass transfer org. sulfur comp. k_1^S a_S,industrial,0.231,1/s,1356
+T2,Liquid-solid mass transfer hydrogen k_2^S a_S,pilot,7.06e-2,1/s,1356
+T2,Liquid-solid mass transfer hydrogen k_2^S a_S,industrial,0.590,1/s,1356
+T2,Liquid-solid mass transfer hydrogen sulfide k_4^S a_S,pilot,6.22e-2,1/s,1356
+T2,Liquid-solid mass transfer hydrogen sulfide k_4^S a_S,industrial,0.520,1/s,1356
+T2,Reaction rate nu_2 r,both,2.53e-6,mol/(cm3 s),1356
+T2,H2 mass transfer k_2^S,pilot,3.88e-3,cm/s,1356
+T2,H2 mass transfer k_2^S,industrial,3.24e-2,cm/s,1356
+T2,Left side of Eq. 38,both,2.38e-3,cm/s,1356
+F4,Fig. 4 legend T_R,both,370,C,1353
+F4,Fig. 4 legend p,both,10,MPa,1353
+F4,Fig. 4 legend u_L,both,7.522e-3,cm/s,1353
+F4,Fig. 4 legend u_G,both,0.1606,cm/s,1353
