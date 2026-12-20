@@ -5409,13 +5409,14 @@ models:
 
   - id: E2.7
     slug: pugsley-berruti-core-annulus-riser
-    title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity needs the core flux averaged over the core area"
+    title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity follows from the core-area flux average"
     description: >
       Pugsley and Berruti predict a circulating fluidized bed riser from its inputs alone: a fully developed core-annulus
-      zone above an acceleration zone whose length follows from continuity. At the one case whose annulus velocity the text
-      prints, the annulus particle velocity of "0.33 m/s" is reproduced only when the core flux entering the annulus
-      balance is averaged over the core area, as the text describes; on the mass-consistent riser-area basis the
-      annulus moves at most 0.075 <!-- claim: c1a_max --> m/s under every reading tested. The acceleration length
+      zone above an acceleration zone whose length is found by a search using an end-velocity tolerance. At the one case
+      whose annulus velocity the text prints, the tested readings reproduce the annulus particle velocity of "0.33 m/s"
+      only when the core flux entering the annulus balance is averaged over the core area, as the text describes. On the
+      mass-consistent riser-area basis the annulus moves at most 0.075 <!-- claim: c1a_max --> m/s over the rounding
+      corners under every reading tested. The acceleration length
       solved as a free-length problem is set by the unprinted tolerance of the search, and the two readings give
       different lengths. The 1989 model at the same condition puts a thinner annulus carrying more downflow, and the
       gas-tracer correlation the paper quotes places the core boundary well inside the printed radii.
@@ -5445,7 +5446,7 @@ models:
       Equations and the printed outputs read from the page images. Senior and Brereton (1992, Chem. Eng. Sci. 47,
       281-296, doi 10.1016/0009-2509(92)80020-D) is cited for the streamer picture and one exit identity; its model
       cannot be run from the printed material. Patience et al., Rhodes et al., Patience and Chaouki, Werther, Breault
-      and Mathur, King and the data sources are cited as the papers cite them, not consulted. pymrm solves the acceleration zone; the rest is closed form.
+      and Mathur, King and the data sources are cited as the papers cite them, not consulted. pymrm solves the acceleration zone. The main developed-zone, corner, eq 11 and 1989 model results use closed forms; one validation checks the developed-zone closed form by quadrature and a fixed point.
     related: [E2.4, E2.1, E2.3, E1.6, A1.8, A1.5]
 
   # ---------------------------------------------------------------- section F

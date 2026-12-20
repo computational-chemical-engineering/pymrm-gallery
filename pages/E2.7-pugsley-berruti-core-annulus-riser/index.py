@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity needs the core flux averaged over the core area"
-# description: "Works out what the printed numbers of Pugsley and Berruti's predictive riser model decide. At the one case whose annulus velocity the text prints, the annulus particle velocity of 0.33 m/s is reproduced only when the core solids flux in the annulus balance is the core-area average the text describes; on the mass-consistent riser-area basis the annulus moves at most 0.075 m/s under every reading tested. The acceleration length, solved in pymrm as a free-length problem, is set by the unprinted tolerance of the paper's search. The 1989 model of Berruti and Kalogerakis at the same condition puts a much thinner annulus carrying more downflow, and eq 11 places the core boundary well inside the printed core radii."
+# title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity follows from the core-area flux average"
+# description: "Works out what the printed numbers of Pugsley and Berruti's predictive riser model decide. At the one case whose annulus velocity the text prints, the annulus particle velocity of 0.33 m/s is reproduced, among the readings tested, only with the core-area average of the core solids flux that the text describes; on the mass-consistent riser-area basis the annulus moves at most 0.075 m/s over the rounding corners under every reading tested. The acceleration length, solved in pymrm as a free-length problem, is set by the unprinted tolerance of the paper's search. The 1989 model of Berruti and Kalogerakis at the same condition puts a much thinner annulus carrying more downflow, and eq 11 places the core boundary well inside the printed core radii."
 # categories: [sec:E, struct:S2, struct:S7, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-20
 # ---
@@ -28,8 +28,8 @@
 #
 # Pugsley and Berruti (1996) predict the flow in a circulating fluidized bed (CFB) riser from its inputs alone: a fully
 # developed zone with a dilute core moving up and a dense annulus moving down, above an acceleration zone at the base
-# whose length follows from continuity. Almost every output of the paper is a curve; the text states a few numbers:
-# the Fig. 5 core radius (p. 64) and, for one case (Fig. 7), the core fraction and the annulus velocity. This page works out what those numbers decide, runs the 1989 core-annulus model of Berruti
+# whose length is found by a search using an end-velocity tolerance. Most model outputs are shown in figures. The text also gives a few numbers, including
+# the Fig. 5 core radius (p. 64) and the Fig. 7 core fraction and annulus velocity (p. 65). This page works out what those numbers decide, runs the 1989 core-annulus model of Berruti
 # and Kalogerakis at the same condition, compares the paper's eq 11 with its printed core radii, and solves the
 # acceleration zone in pymrm as a free-length problem.
 
@@ -183,9 +183,9 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Every input is printed (the Fig. 7 caption, the p. 65 text, $m$ = 5.0 and $\varepsilon_b$ = 0.85 on p. 67); each
-# cornered input is taken at its printed value plus or minus half a unit of its last digit. Every caption prints
-# $d_p$ in mm where micrometres are meant (p. 66 gives the model range 50 to 350 µm). Page choices (CHOSEN),
+# The six cornered inputs are printed in the Fig. 7 caption, panel and p. 65 text. The paper also gives $m$ = 5.0 and
+# $\varepsilon_b$ = 0.85 on p. 67. Each cornered input is taken at its printed value plus or minus half a unit of its last digit.
+# The case captions that give $d_p$ print it in mm where micrometres are meant (p. 66 gives the model range 50 to 350 µm). Page choices (CHOSEN),
 # each labelled where it is used:
 #
 # - $g$ = 9.81 m/s² and $\rho_g$ = 1.2 kg/m³ (the paper prints neither; $\rho_g$ enters only $g'$, and $d_p$,
@@ -213,9 +213,9 @@ print(f"CHOSEN: g {M.G} m/s2, rho_g {M.RHO_G} kg/m3, eps_b {M.EPS_B}, m {M.M_EXP
 # text of pp. 64-65) are read as strings, so that half a unit of each printed digit can be taken; B89's Table 1 is
 # shown to say why that model is run at the P96 condition and not at its own cases (it needs $\varepsilon_{mf}$,
 # $U_t$ and a measured voidage profile, none printed); S92's Table 1 supplies $R_f$. A few points of the drawn Fig. 7
-# model curve were digitised to score the readings of eq 6; no result rests on them. The data columns of the
-# figures belong to the cited sources (Hartge et al., Rhodes et al., Bodelein et al., Yang et al., Bader et al.),
-# which were not consulted.
+# model curve were digitised to score the readings of eq 6; no result rests on them. The data behind the
+# figures belong to the sources the captions cite (column `data_source_as_cited`: Pugsley, Bader et al., Hartge et al.,
+# Rhodes et al., Bodelein et al., Yang et al.), which were not consulted.
 
 # %%
 for f_ in ("pugsley-berruti-1996-printed-cases.csv", "berruti-kalogerakis-1989-table1.csv",
@@ -283,14 +283,14 @@ assert RES["acc"].get("_v6_raised", 0) == 0, "a V6 variation found no length in 
 # %%
 B_ = BASE
 W7 = S.win_vpa(PR)                     # the printed 0.33 m/s with its half unit
-say("**The printed annulus velocity, 0.33 m/s, is reproduced only with $G_c$ the core-area average that the text "
+say("**Among the readings tested, the printed annulus velocity, 0.33 m/s, is reproduced only with $G_c$ the core-area average that the text "
     "describes.** At the Fig. 7 condition the literal basis gives $V_{p,a}$ = <<vl:.4f>> m/s and, over the "
     "<<nc:d>> rounding corners, [<<lo:.4f>>, <<hi:.4f>>] m/s, which contains the printed rounding interval "
     "[<<w0:.3f>>, <<w1:.3f>>] with margins <<ml:.4f>> and <<mh:.4f>> m/s. The consistent basis gives <<vc:.4f>> m/s, and at "
     "most <<cm:.4f>> m/s over the corners under all eight combinations of eq 1a or 1b with the four readings of "
     "eq 6, <<c1m:.4f>> m/s short of <<w0:.3f>>. The literal annulus downflow $G_a$ = <<gal:.3f>> kg/(m² s) is "
-    "<<rat:.2f>> times $G_s$ minus the core integral of eq 8 (<<gac:.4f>> kg/(m² s)), the downflow that the paper's "
-    "own flux profile carries in the annulus.",
+    "<<rat:.2f>> times the downflow implied by eq 8 (<<gac:.4f>> kg/(m² s)), obtained by subtracting $G_s$ "
+    "from the core integral per unit riser area.",
     w0=W7[0], w1=W7[1], vl=B_["tc_Vpa_literal"], nc=B_["n_corners"], lo=B_["c1b_min"], hi=B_["c1b_max"], ml=B_["c1b_margin_lo"],
     mh=B_["c1b_margin_hi"], vc=B_["tc_Vpa_consistent"], cm=B_["c1a_max"], c1m=B_["c1a_margin"],
     gal=B_["tc_Ga_literal"], rat=B_["tc_downflow_ratio"], gac=B_["tc_Ga_consistent"])
@@ -312,8 +312,8 @@ _v0d = float(F7.loc[F7["quantity"].str.contains("maximum"), "value"].iloc[0])
 say("The drawn Fig. 7 model curve (digitised, centreline about <<v0d:.2f>> m/s, read error about <<ferr>> m/s; no "
     "claim rests on it) does not agree with the text under any reading in the table: eq 6 as printed puts the "
     "centreline at <<v0:.3f>> m/s; only $U_{g,c} = U_o\\phi_s$ comes near the drawing, and under it the literal "
-    "annulus velocity is at least <<mm:.3f>> m/s. The page uses eq 6 as printed (CHOSEN) and nothing from the "
-    "drawing. At $V_t$ = 0.3 and 0.9 m/s (not a corner) the literal value is <<a:.4f>> and <<b:.4f>> m/s.",
+    "annulus velocity is at least <<mm:.3f>> m/s. The page uses eq 6 as printed (CHOSEN) and uses the "
+    "drawing only to compare the centreline velocities. At $V_t$ = 0.3 and 0.9 m/s (not a corner) the literal value is <<a:.4f>> and <<b:.4f>> m/s.",
     v0d=_v0d, ferr=_ferr, v0=B_["rd_V0_div"], mm=B_["rd_lit_1b_mul_min"], a=B_["vt0.3_literal"], b=B_["vt0.9_literal"])
 
 # %%
@@ -343,8 +343,8 @@ plt.show()
 # %%
 say("**B89 puts a much thinner annulus carrying more downflow.** Its core voidage <<ea:.6f>> (eq 7 as printed) or "
     "<<eb:.6f>> (with the $1/\\varepsilon_c$ of eq 4) does not depend on $\\varepsilon_{mf}$; "
-    "at the printed inputs, with eq 7 as printed and the full annulus holdup, its core radius is $r_c/R$ = <<xl:.4f>> to "
-    "<<xh:.4f>> and its downflow $W$ = <<wl:.3f>> to <<wh:.3f>> kg/(m² s); over all cases $r_c/R$ = <<xa:.4f>> to <<xb:.4f>>. "
+    "at the central printed P96 inputs, with eq 7 as printed and full annulus holdup, varying $\\varepsilon_{mf}$ over the chosen window gives $r_c/R$ = <<xl:.4f>> to "
+    "<<xh:.4f>> and downflow $W$ = <<wl:.3f>> to <<wh:.3f>> kg/(m² s). Over all cases $r_c/R$ = <<xa:.4f>> to <<xb:.4f>>. "
     "Over the <<n:d>> cases the P96 annulus area is at least <<ar:.3f>> times B89's (threshold 3, margin "
     "<<arm:.3f>>), and B89's downflow is at least <<wgl:.3f>> times P96's literal $G_a$ (threshold 1.5, margin "
     "<<wglm:.3f>>) and <<wgc:.2f>> times the consistent one (threshold 10, margin <<wgcm:.2f>>). The core voidages "
@@ -383,13 +383,13 @@ display(_t4)
 say("**The length is set by the unprinted tolerance, not by continuity alone.** From tol2 = 1e-2 to 1e-3 m/s the "
     "Richardson length grows by a factor <<rl:.3f>> (literal) and <<rc:.3f>> (consistent) (threshold 1.25, margin "
     "<<m:.3f>>). The exact crossing $V(1) = V_{p,c}$ (route A) lies at <<xl:.4f>> m (literal) and <<xc:.4f>> m "
-    "(consistent). With $G'_c$ constant the equation is autonomous in $V$ and $V_{p,c}$ is its fixed point, which a "
-    "solution that starts below it cannot cross. Eq 31 makes $G'_c$ vary along the zone, so the crossing exists: as $L$ grows, $V(1)$ passes $V_{p,c}$, "
-    "overshoots by at most <<ol:.2e>> m/s (at $L$ = <<lol:.3f>> m) and <<oc:.2e>> m/s (at <<loc:.3f>> m), and "
-    "returns towards it; near the crossing $V(1)$ changes by <<sl:.2e>> and <<sc:.2e>> m/s per metre of $L$. The "
+    "(consistent). With $G'_c$ held at its developed value, the equation is autonomous in $V$ and $V_{p,c}$ is a fixed point that a "
+    "solution starting below it cannot cross. Eq 31 makes $G'_c$ vary along the zone. For the Fig. 7 case, as $L$ grows over the range searched, $V(1)$ passes $V_{p,c}$, "
+    "reaches estimated peak overshoots of <<ol:.2e>> m/s (at $L$ = <<lol:.3f>> m) and <<oc:.2e>> m/s (at <<loc:.3f>> m), and "
+    "returns towards $V_{p,c}$. Near the crossing $V(1)$ changes by <<sl:.2e>> and <<sc:.2e>> m/s per metre of $L$. The "
     "search \"determines the length of the acceleration region without relying on empirical correlations\" (p. 62); "
     "which length it returns depends on tol2, which the paper does not print, and on the length increment, which it "
-    "does not print either; the lengths here are the limit of a vanishing increment.",
+    "does not print either. The solvers here impose the tol2 threshold directly as an equality.",
     rl=A["c4_ratio_literal"], rc=A["c4_ratio_consistent"], m=A["c4_margin"], xl=A["root_literal"],
     xc=A["root_consistent"], ol=A["over_literal"], lol=A["Lover_literal"], oc=A["over_consistent"],
     loc=A["Lover_consistent"], sl=A["slope_literal"], sc=A["slope_consistent"])
@@ -421,8 +421,8 @@ say("At tol2 = 1e-3 m/s the consistent basis gives a length <<d:.4f>> m longer t
     "values; threshold 0.10 m, margin <<m:.4f>> m); the inlet velocities differ too, $V(0)$ = <<v0l:.4f>> and "
     "<<v0c:.4f>> m/s. The base voidage, held at 0.85 in the paper, moves the length (route A, tol2 = 1e-3) to "
     "<<e8l:.4f>> / <<e9l:.4f>> m (literal) and <<e8c:.4f>> / <<e9c:.4f>> m (consistent) at $\\varepsilon_b$ = 0.80 / "
-    "0.90. The paper says the predicted pressure drop profile is \"relatively insensitive\" to $\\varepsilon_b$ "
-    "(p. 67); the page does not test that statement.",
+    "0.90. The paper says the predicted axial pressure-drop profile under fast fluidization conditions is \"relatively insensitive\" to $\\varepsilon_b$ "
+    "(p. 67). The page checks how $\\varepsilon_b$ affects the predicted length.",
     d=A["c5_diff"], m=A["c5_margin"], v0l=A["V00_literal"], v0c=A["V00_consistent"], e8l=A["epsb0.80_literal"],
     e9l=A["epsb0.90_literal"], e8c=A["epsb0.80_consistent"], e9c=A["epsb0.90_consistent"])
 
@@ -451,8 +451,8 @@ say("S92 eqs 5 and 6 at the exit give the dilute upflow $1/(1 - R_f)$ and the st
 #   section returns $G_s$ for any $a$.
 # - **V5, transcription.** $100x^2$ over the rounding interval of 0.956 against the printed 91.4 %.
 # - **V6, cancellation.** $L$ at $d_p$ = 300 µm alone and at $\mu_g$ = 4.1e-5 Pa s alone against 120 µm, 1.8e-5 Pa s
-#   (the larger gap), and
-#   $2\,L(2g)$ against $L(g)$: identities of eqs 27, 29, 30, relative bound 1e-9.
+#   (the larger gap; a variation that leaves no crossing is skipped and counted), and
+#   $2\,L(2g)$ against $L(g)$ at fixed developed state: identities of eqs 27, 29, 30, relative bound 1e-9.
 
 # %%
 _pc7, _ph7 = S.cell(PR, "fig7", "core_percent_printed")
@@ -478,7 +478,7 @@ say("V1: orders <<o1:.4f>> to <<o2:.4f>> (literal) and <<o3:.4f>> to <<o4:.4f>> 
 # %% [markdown]
 # ### Claims
 #
-# Every number above is registered below. Values are held to the baseline; verdicts are margins to thresholds
+# The registered claims are listed below. Values are held to the baseline; verdicts are margins to thresholds
 # fixed in the plan before the run (CHOSEN); identities are labelled so.
 
 
@@ -554,8 +554,9 @@ print(f"{len(claims.metrics)} claims registered")
 # %% [markdown]
 # ### The break table
 #
-# The first row reruns the clean configuration. Each other row injects one defect through a configuration field,
-# everywhere that field enters, and reruns the studies that read it. A row that applies a defect to one route only
+# The first row reruns the clean configuration. Each other row changes one configuration field and
+# reruns the studies selected for that field. The control and the two drag-calibration or drag-law defect rows also rerun
+# the acceleration overshoot, slope and identity checks. A row that applies a defect to one route only
 # says so in its label.
 
 # %%
@@ -648,11 +649,11 @@ print("verdict rows: " + "; ".join(f"{k} {'caught' if any(r_ == v[0] and m_ == v
 print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That the paper's program used the literal basis: only that its printed 0.33 m/s
-# needs it. That the paper is wrong, or any value of $f_w$: the core radius is taken as printed and $f_w$ is not
+# **What the page does not claim.** That the paper's program used the literal basis (the tested readings reproduce the printed 0.33 m/s
+# only on that basis). That the paper is wrong, or any value of $f_w$: the core radius is taken as printed and $f_w$ is not
 # back-computed. Any agreement with experiment: no measured data are on the page. Anything from the drawn Fig. 7
-# curve. That the 8.4 m pressure drop separates or hides the two readings. The paper's statement that the pressure
-# drop is relatively insensitive to $\varepsilon_b$, as tested. B89 against its own Table 1 cases, which cannot be
+# curve. That the 8.4 m pressure drop separates or hides the two readings. The paper's statement that the predicted axial pressure-drop
+# profile under fast fluidization conditions is relatively insensitive to $\varepsilon_b$. B89 against its own Table 1 cases, which cannot be
 # run from that paper. Any prediction of the S92 model.
 
 # %% [markdown]
@@ -661,8 +662,7 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # The acceleration zone, and only that: pymrm solves it as one bordered Newton system in the cell values and the free
 # length, with `construct_convflux_upwind` and `construct_div` on a grid clustered at the inlet, the length as one
 # extra unknown fixed by the outlet face flux, and `checks.observed_orders` for the ladder; `checks.find_roots`
-# locates every length of route A. scipy shooting (route A) gives the same lengths, and everything else on the page
-# is closed form: the developed zone, the corners, eq 11 and the 1989 model need no pymrm. The exact crossing
+# locates every length of route A. The clustered-grid Richardson lengths agree with scipy shooting (route A) within the prescribed bound. The main developed-zone, corner, eq 11 and 1989 model results use closed forms and need no pymrm; V4 checks the developed-zone closed form by quadrature and a fixed point. The exact crossing
 # (tol2 = 0) is reported from route A only. It is the first riser page in section E: the model is limited to the fast
 # fluidization and pneumatic transport regimes (p. 58), while E2.1 to E2.4 treat bubbling and turbulent beds.
 

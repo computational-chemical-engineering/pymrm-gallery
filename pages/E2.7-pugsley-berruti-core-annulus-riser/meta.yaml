@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: E2.7
 slug: pugsley-berruti-core-annulus-riser
-title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity needs the core flux averaged over the core area"
+title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity follows from the core-area flux average"
 section: E
 status: planned
 tier: T1
@@ -57,16 +57,17 @@ datasets:
 
 validation:
   - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
-  - "pymrm cell ladder 250 to 8000: observed orders in a window fixed before the run, Richardson values against scipy DOP853 shooting, and the telescoping round-off companion of every finest solve"
+  - "pymrm cell ladder 250 to 8000: observed orders in a window fixed before the run, Richardson values against scipy DOP853 shooting, and the V3 telescoping round-off checks on the baseline finest grid for both bases"
   - "closed forms of the developed zone against quadrature of the radial profiles and a fixed point"
-  - "identities: eq 8 over the section returns G_s; d_p and mu_g cancel and L g' is invariant under eqs 27, 29, 30"
+  - "identities: eq 8 over the section returns G_s; with the developed state fixed, d_p and mu_g cancel and L g' is invariant under eqs 27, 29, 30"
   - "each non-structural claim has a break row that moves it"
 
 adds: >
   pymrm solves the acceleration zone only: upwind finite volumes on a grid clustered at the inlet, the free length as
   one extra Newton unknown fixed by the outlet face flux (a bordered row), and checks.observed_orders for the cell
-  ladder; checks.find_roots locates the lengths of the shooting route, which gives the same lengths. Everything else
-  on the page is closed form.
+  ladder; checks.find_roots locates the lengths of the shooting route. The clustered-grid Richardson lengths agree with it within the
+  prescribed bound. The main developed-zone, corner, eq 11 and 1989 model results use closed forms; V4 checks the
+  developed-zone closed form by quadrature and a fixed point.
 
 agreement: >
   At the Fig. 7 condition the literal core-area basis of G_c gives an annulus particle velocity of
@@ -80,6 +81,6 @@ caveats: >
   The paper does not print the friction factor correlation that fixes its core radius (it names three by citation), the search tolerance that fixes its
   acceleration length, or the gas properties; the page takes the printed core radius, reports the length at three
   tolerances, and labels its choices CHOSEN. The page does not say what the paper's program did and back-computes
-  no friction factor. No measured data are compared. The drawn Fig. 7 curve is not reproduced together with the
-  printed annulus velocity by any reading tested, and nothing rests on the drawing. The grid clustering of the pymrm
+  no friction factor. No measured data are compared. In the R1 table, no reading matches both the digitised Fig. 7
+  centreline and the printed annulus velocity, and nothing rests on the drawing. The grid clustering of the pymrm
   route was chosen after the uniform grid missed the planned two-route bound.
