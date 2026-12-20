@@ -5421,7 +5421,8 @@ models:
       different lengths. The 1989 model at the same condition puts a thinner annulus carrying more downflow, and the
       gas-tracer correlation the paper quotes places the core boundary well inside the printed radii.
     section: E
-    status: planned
+    status: published
+    page: pages/E2.7-pugsley-berruti-core-annulus-riser/
     tier: T1
     priority: P2
     structures: [S2, S7, S10]

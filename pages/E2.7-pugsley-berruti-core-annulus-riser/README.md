@@ -5,7 +5,7 @@ Pugsley and Berruti (1996) predict a circulating fluidized bed riser from its in
 - **Structures:** `S2` (the acceleration zone, an ODE in height), `S7` (core and annulus coupled by flux and holdup balances), `S10` (the free length fixed by an end condition, one bordered Newton system)
 - **Reference:** T. S. Pugsley and F. Berruti, Powder Technol. 89 57-69 (1996), doi 10.1016/S0032-5910(96)03154-3 (journal page = PDF page + 56). Second model: F. Berruti and N. Kalogerakis, Can. J. Chem. Eng. 67 1010-1014 (1989), doi 10.1002/cjce.5450670621. Exit identity: R. C. Senior and C. Brereton, Chem. Eng. Sci. 47 281-296 (1992), doi 10.1016/0009-2509(92)80020-D. Patience et al., Rhodes et al., Patience and Chaouki, Werther, Breault and Mathur, King, Hartge et al., Yang et al., Stemerding, Reddy and Pei, Yang and the other data sources are cited as the papers cite them; the originals were not consulted.
 - **Data:** the conditions printed in the P96 captions and the outputs stated in its text, B89's Table 1 and S92's Table 1, read as strings; a few digitised points of the drawn Fig. 7 model curve, on which no result rests; independent check values. Each file has a provenance sidecar. No measured data.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -4,7 +4,7 @@ id: E2.7
 slug: pugsley-berruti-core-annulus-riser
 title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity follows from the core-area flux average"
 section: E
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: [S2, S7, S10]
@@ -47,7 +47,7 @@ origin_not_consulted:
     note: "Not consulted; correlations and data enter only as the papers print or cite them."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 87
+runtime_seconds: 89
 datasets:
   - pugsley-berruti-1996-printed-cases.csv
   - berruti-kalogerakis-1989-table1.csv
