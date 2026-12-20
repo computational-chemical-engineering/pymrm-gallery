@@ -1,0 +1,774 @@
+{
+  "page": "F2.4",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "dax_7m": {
+      "kind": "bound",
+      "value": 10.255105768273063,
+      "min": 9.5,
+      "max": 10.5,
+      "basis": "chosen",
+      "note": "C1: half a unit of the printed 10 (p. 95)"
+    },
+    "DF": {
+      "kind": "bound",
+      "value": 0.4292851200376206,
+      "min": 0.425,
+      "max": 0.435,
+      "basis": "chosen",
+      "note": "C2: half a unit of the printed 0.43 (p. 91)"
+    },
+    "sk_dax_10m": {
+      "kind": "bound",
+      "value": 3.998770755705005,
+      "min": 3.5,
+      "max": 4.5,
+      "basis": "chosen",
+      "note": "C3: half a unit of SK's printed 4 (p. 67)"
+    },
+    "rms_gap": {
+      "kind": "bound",
+      "value": 0.0632622073961703,
+      "min": 0.03,
+      "basis": "chosen",
+      "note": "C4: reading B scores better on Fig. 18 by at least 0.03 rms"
+    },
+    "psi_max_AB": {
+      "kind": "bound",
+      "value": 0.2776096471723366,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "C5: psi below 0.5 for A and B"
+    },
+    "deficit_min_AB": {
+      "kind": "bound",
+      "value": 0.02636210024482466,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "C6: well-mixed deficit of at least one point for A and B"
+    },
+    "wratio_max_AB": {
+      "kind": "bound",
+      "value": 0.6499605920247992,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "C7: dissolved CO top/bottom at most 0.75 for A and B"
+    },
+    "dax_half_ratio_min": {
+      "kind": "bound",
+      "value": 2.3301169551806344,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "C8: psi = 0.5 needs more than twice eq. 16, A and B"
+    },
+    "psi_U_max": {
+      "kind": "bound",
+      "value": 0.39554237516614515,
+      "max": 0.45,
+      "basis": "chosen",
+      "note": "C9: U 0.20-0.40, A and B"
+    },
+    "var_psi_max": {
+      "kind": "bound",
+      "value": 0.30976245265329755,
+      "max": 0.45,
+      "basis": "chosen",
+      "note": "C10: the five CHOSEN alternatives (B)"
+    },
+    "psi_SK_max_AB": {
+      "kind": "bound",
+      "value": 0.08521431916615162,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "C11: SK recipe at the reactor, A and B"
+    },
+    "pilot_shift": {
+      "kind": "bound",
+      "value": 0.021249263261189033,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "C12: 0.38 m pilot minus 7 m, B"
+    },
+    "zero_dev": {
+      "kind": "bound",
+      "value": 1.2206607849418026e-15,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "C13: zero-order identity, 3 D_ax x 7 grids"
+    },
+    "lin_gap": {
+      "kind": "bound",
+      "value": 5.229099708792262e-09,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "C14: pymrm Richardson against the eigenmode form"
+    },
+    "bvp_gap_max": {
+      "kind": "bound",
+      "value": 5.247957624021637e-10,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "C15: pymrm Richardson against solve_bvp tol 1e-9"
+    },
+    "orders_min": {
+      "kind": "bound",
+      "value": 0.9956532610466394,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "C16: first-order upwind, four finest triples"
+    },
+    "orders_max": {
+      "kind": "bound",
+      "value": 1.000314995740071,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "C16: first-order upwind, four finest triples"
+    },
+    "order_companion": {
+      "kind": "bound",
+      "value": 14344519132.608133,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "finest grid difference over the round-off (largest balance)"
+    },
+    "balance_max": {
+      "kind": "bound",
+      "value": 1.0937225982031256e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "C17: syngas balance of every ladder solve"
+    },
+    "wm_route_gap": {
+      "kind": "bound",
+      "value": 0.00016254813755667286,
+      "max": 0.0005,
+      "basis": "theory",
+      "note": "C18: D_ax 1e4 against the well-mixed route, first order in 1/D_ax"
+    },
+    "plug_gap_max": {
+      "kind": "bound",
+      "value": 1.1326939608480302e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "V4: E = 0 against the plug IVP (stop rule)"
+    },
+    "dax_10m": {
+      "kind": "value",
+      "value": 16.526772079534553,
+      "rtol": 1e-06
+    },
+    "recipe_ratio_10m": {
+      "kind": "value",
+      "value": 4.132963125219413,
+      "rtol": 1e-06
+    },
+    "sk_dax_A": {
+      "kind": "value",
+      "value": 1.227144733041616,
+      "rtol": 1e-06
+    },
+    "sk_dax_B": {
+      "kind": "value",
+      "value": 2.858577378442735,
+      "rtol": 1e-06
+    },
+    "Efac_CO_A": {
+      "kind": "value",
+      "value": 0.21443077227108645,
+      "rtol": 1e-06
+    },
+    "Efac_CO_B": {
+      "kind": "value",
+      "value": 0.3084889234727418,
+      "rtol": 1e-06
+    },
+    "Pe_CO_A": {
+      "kind": "value",
+      "value": 4.157351118176203,
+      "rtol": 1e-06
+    },
+    "Pe_CO_B": {
+      "kind": "value",
+      "value": 2.8897764005175315,
+      "rtol": 1e-06
+    },
+    "rms_A": {
+      "kind": "value",
+      "value": 0.11285954329946092,
+      "rtol": 1e-06
+    },
+    "rms_B": {
+      "kind": "value",
+      "value": 0.04959733590329061,
+      "rtol": 1e-06
+    },
+    "maxabs_A": {
+      "kind": "value",
+      "value": 0.23250001582104796,
+      "rtol": 1e-06
+    },
+    "maxabs_B": {
+      "kind": "value",
+      "value": 0.09999672980981733,
+      "rtol": 1e-06
+    },
+    "wm_es030_U012_A": {
+      "kind": "value",
+      "value": 0.91422679635036,
+      "rtol": 1e-06
+    },
+    "wm_es030_U012_B": {
+      "kind": "value",
+      "value": 0.9247643505469676,
+      "rtol": 1e-06
+    },
+    "wm_es030_U040_A": {
+      "kind": "value",
+      "value": 0.4392185415852847,
+      "rtol": 1e-06
+    },
+    "wm_es030_U040_B": {
+      "kind": "value",
+      "value": 0.6119397712722524,
+      "rtol": 1e-06
+    },
+    "X_wm_A": {
+      "kind": "value",
+      "value": 0.5161759472525085,
+      "rtol": 1e-06
+    },
+    "X_wm_B": {
+      "kind": "value",
+      "value": 0.6775733977620964,
+      "rtol": 1e-06
+    },
+    "X_plug_A": {
+      "kind": "value",
+      "value": 0.5465582310457706,
+      "rtol": 1e-06
+    },
+    "X_plug_B": {
+      "kind": "value",
+      "value": 0.755239777400323,
+      "rtol": 1e-06
+    },
+    "X_D_A": {
+      "kind": "value",
+      "value": 0.5425380474973331,
+      "rtol": 1e-06
+    },
+    "X_D_B": {
+      "kind": "value",
+      "value": 0.7336788411518022,
+      "rtol": 1e-06
+    },
+    "dax_A": {
+      "kind": "value",
+      "value": 10.255105768273063,
+      "rtol": 1e-06
+    },
+    "dax_B": {
+      "kind": "value",
+      "value": 10.255105768273063,
+      "rtol": 1e-06
+    },
+    "psi_A": {
+      "kind": "value",
+      "value": 0.13231999199905528,
+      "rtol": 1e-06
+    },
+    "psi_B": {
+      "kind": "value",
+      "value": 0.2776096471723366,
+      "rtol": 1e-06
+    },
+    "deficit_A": {
+      "kind": "value",
+      "value": 0.02636210024482466,
+      "rtol": 1e-06
+    },
+    "deficit_B": {
+      "kind": "value",
+      "value": 0.0561054433897058,
+      "rtol": 1e-06
+    },
+    "wratio_A": {
+      "kind": "value",
+      "value": 0.6499605920247992,
+      "rtol": 1e-06
+    },
+    "wratio_B": {
+      "kind": "value",
+      "value": 0.490812128349075,
+      "rtol": 1e-06
+    },
+    "dax_half_A": {
+      "kind": "value",
+      "value": 44.1980779019574,
+      "rtol": 1e-06
+    },
+    "dax_half_B": {
+      "kind": "value",
+      "value": 23.89559582782379,
+      "rtol": 1e-06
+    },
+    "dax_half_ratio_A": {
+      "kind": "value",
+      "value": 4.309860756258222,
+      "rtol": 1e-06
+    },
+    "dax_half_ratio_B": {
+      "kind": "value",
+      "value": 2.3301169551806344,
+      "rtol": 1e-06
+    },
+    "psi_SK_A": {
+      "kind": "value",
+      "value": 0.012458965421946138,
+      "rtol": 1e-06
+    },
+    "psi_SK_B": {
+      "kind": "value",
+      "value": 0.08521431916615162,
+      "rtol": 1e-06
+    },
+    "pilot_dax": {
+      "kind": "value",
+      "value": 0.12970851248775855,
+      "rtol": 1e-06
+    },
+    "pilot_X": {
+      "kind": "value",
+      "value": 0.7549281044129912,
+      "rtol": 1e-06
+    },
+    "phi_stoich": {
+      "kind": "value",
+      "value": -0.6333333333333333,
+      "rtol": 1e-06
+    },
+    "lin_rich_ks": {
+      "kind": "value",
+      "value": 0.4974582177660646,
+      "rtol": 1e-06
+    },
+    "lin_exact_ks": {
+      "kind": "value",
+      "value": 0.4974582229951643,
+      "rtol": 1e-06
+    },
+    "pitch_N6000": {
+      "kind": "value",
+      "value": 0.08008798287557978,
+      "rtol": 1e-06
+    },
+    "tube_frac_N6000": {
+      "kind": "value",
+      "value": 0.3061224489795919,
+      "rtol": 1e-06
+    },
+    "asf_c10_c5": {
+      "kind": "value",
+      "value": 0.8013792857142861,
+      "rtol": 1e-06
+    },
+    "n_points": {
+      "kind": "exact",
+      "value": 20,
+      "structural": true,
+      "note": "the scoring set: 20 of the 27 reads"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "dax_7m": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "DF": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11"
+    ],
+    "sk_dax_10m": [
+      "SK recipe with DF of eq. 11 in V_b",
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "rms_gap": [
+      "Fig. 18 score: both readings computed as A",
+      "b x 10 in eq. 19 (zero-order regime)"
+    ],
+    "psi_max_AB": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "deficit_min_AB": [
+      "b x 10 in eq. 19 (zero-order regime)"
+    ],
+    "wratio_max_AB": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)"
+    ],
+    "dax_half_ratio_min": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "psi_U_max": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "var_psi_max": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "psi_SK_max_AB": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "pilot_shift": [
+      "b x 10 in eq. 19 (zero-order regime)",
+      "pilot column with the 7 m D_ax",
+      "pymrm route only: H2 consumed 1.9 per CO"
+    ],
+    "zero_dev": [
+      "pymrm route only: H2 consumed 1.9 per CO"
+    ],
+    "lin_gap": [
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "bvp_gap_max": [
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "orders_min": [
+      "pymrm route only: central face values"
+    ],
+    "orders_max": [
+      "pymrm route only: central face values"
+    ],
+    "order_companion": [
+      "pymrm route only: H2 consumed 1.9 per CO"
+    ],
+    "balance_max": [
+      "pymrm route only: H2 consumed 1.9 per CO"
+    ],
+    "wm_route_gap": [
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "plug_gap_max": [
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "plug-flow route only: contraction dropped"
+    ],
+    "dax_10m": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "recipe_ratio_10m": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "SK recipe with DF of eq. 11 in V_b"
+    ],
+    "sk_dax_A": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "sk_dax_B": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "Efac_CO_A": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11"
+    ],
+    "Efac_CO_B": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11"
+    ],
+    "Pe_CO_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "Pe_CO_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "rms_A": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "rms_B": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "Fig. 18 score: both readings computed as A",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "maxabs_A": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "maxabs_B": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "Fig. 18 score: both readings computed as A",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "wm_es030_U012_A": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "wm_es030_U012_B": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "Fig. 18 score: both readings computed as A",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "wm_es030_U040_A": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "wm_es030_U040_B": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "Fig. 18 score: both readings computed as A",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "X_wm_A": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "X_wm_B": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "X_plug_A": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "plug-flow route only: contraction dropped"
+    ],
+    "X_plug_B": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "plug-flow route only: contraction dropped"
+    ],
+    "X_D_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "X_D_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "dax_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "dax_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "eqs 16 and SK with D_T squared (dimensional slip)"
+    ],
+    "psi_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "pymrm route only: central face values",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "psi_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "pymrm route only: central face values",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "deficit_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "deficit_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "wratio_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "wratio_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "dax_half_A": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "dax_half_B": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "dax_half_ratio_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "dax_half_ratio_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "psi_SK_A": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "pymrm route only: central face values",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "psi_SK_B": [
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "SK recipe with DF of eq. 11 in V_b",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "pymrm route only: central face values",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "pilot_dax": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "pilot column with the 7 m D_ax"
+    ],
+    "pilot_X": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pilot column with the 7 m D_ax",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "phi_stoich": [
+      "water counted as liquid in the stoichiometric phi"
+    ],
+    "lin_rich_ks": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "lin_exact_ks": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route"
+    ],
+    "pitch_N6000": [
+      "2700 tubes for the printed 6000"
+    ],
+    "tube_frac_N6000": [
+      "2700 tubes for the printed 6000"
+    ],
+    "asf_c10_c5": [
+      "chain growth 0.8 for the printed 0.9"
+    ],
+    "n_points": []
+  },
+  "rows": {
+    "defined": 16,
+    "recorded": 16
+  }
+}

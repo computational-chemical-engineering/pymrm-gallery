@@ -1,0 +1,71 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: F2.4
+slug: krishna-sie-slurry-ft-dense-phase-mixing
+title: "Krishna and Sie (2000): the dense phase of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
+section: F
+status: planned
+tier: T1
+priority: P2
+structures: [S7]
+phases: [gas-liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Krishna, R.", "Sie, S. T."]
+  year: 2000
+  title: "Design and scale-up of the Fischer-Tropsch bubble column slurry reactor"
+  container: "Fuel Processing Technology 64, 73-105"
+  doi: "10.1016/S0378-3820(99)00128-9"
+  note: >
+    Read from the page images (journal page = PDF page + 72): eqs 1-7 (pp. 88-89), eq. 9 (p. 90), eqs 10-12 and the
+    gas density (p. 91), eq. 14 and eq. 15 (p. 93), eq. 16 and the well-mixed statement (p. 95), Table 1 and eq. 17
+    (p. 97), eqs 18-19 (p. 98), the contraction, the inerts and Fig. 18 (p. 99), and the tube and product statements
+    (p. 101). No PDF and no page image is stored in the repository.
+
+second_source:
+  authors: ["Sie, S. T.", "Krishna, R."]
+  year: 1999
+  title: "Fundamentals and selection of advanced Fischer-Tropsch reactors"
+  container: "Applied Catalysis A: General 186, 55-70"
+  doi: "10.1016/S0926-860X(99)00164-7"
+  note: "Only the recipe D_ax = 0.25 V_b D_T, its printed 4 m2/s and the staging statement (p. 67; journal page = PDF page + 54)."
+
+origin_not_consulted:
+  - authors: ["Maretto and Krishna", "Krishna et al.", "Collins", "Letzel et al.", "Riquarts", "Yates and Satterfield"]
+    container: "sources Krishna and Sie cite"
+    note: "Not consulted; the reactor results of Figs 18-20 and the correlations enter only as Krishna and Sie print or cite them."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 134
+datasets:
+  - krishna-sie-2000-printed-numbers.csv
+  - krishna-sie-2000-fig18-reads.csv
+  - check_values.csv
+
+validation:
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "zero-order identity at three dispersion coefficients and every grid; linear surrogate against its eigenmode solution"
+  - "pymrm against scipy solve_bvp at the test condition, both readings; limits against the well-mixed and plug-flow routes"
+  - "observed orders on the ladder 50 to 3200 cells and the syngas balance of every solve"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  The printed-number algebra, the reading scores and the well-mixed and plug-flow limits are numpy and scipy; pymrm
+  adds nothing there. pymrm solves the dispersed two-phase reactor with a contracting large-bubble gas as one Newton
+  system, with the cell ladder and the root of the mixing measure.
+
+agreement: >
+  Eqs 15-16 give 10.26 <!-- claim: dax_7m --> m2/s for the printed "10 m2/s". With the large bubbles in plug flow
+  and the dense phase dispersed at that value (a model CHOSEN by the page), the conversion at the test condition is
+  0.7337 <!-- claim: X_D_B --> against the plug-flow 0.7552 <!-- claim: X_plug_B --> and the well-mixed
+  0.6776 <!-- claim: X_wm_B --> (reading B; psi 0.278 <!-- claim: psi_B -->, and 0.132 <!-- claim: psi_A --> under
+  reading A).
+
+caveats: >
+  The dispersion model, its boundary conditions, small bubbles at equilibrium and the mixing measure are CHOSEN by
+  the page; the paper writes no dispersion model, and its own reactor results (Figs 18-20) are neither recomputed
+  nor judged. Which rise-velocity reading the paper's model used is not stated; both are shown.
