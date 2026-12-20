@@ -1,0 +1,13 @@
+quantity,units,Studsvik,UBC
+A (riser cross-section),m2,0.425,0.0232
+secondary air height,m,1.000,0.914
+exit height,m,6.050,7.315
+G_s,kg/(m2 s),43.5,43.7
+U,m/s,6.2,7.3
+T,C,845,845
+rho_p,kg/m3,2700,2650
+d_p,mm,0.205,0.191
+Psi,-,310,310
+R_f,-,0.10,0.86
+v_a,m/s,-1.1,-1.1
+d_s,mm,8,8

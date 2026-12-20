@@ -1,0 +1,37 @@
+dataset_id: pugsley-berruti-1996-fig7-reads
+title: "Pugsley and Berruti (1996), Fig. 7: a few points of the drawn model curve"
+status: complete
+source:
+  authors: ["Pugsley, T. S.", "Berruti, F."]
+  year: 1996
+  title: "A predictive hydrodynamic model for circulating fluidized bed risers"
+  container: "Powder Technology 89(1), 57-69"
+  doi: 10.1016/S0032-5910(96)03154-3
+  pages: "Fig. 7, p. 65 (PDF page 9)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (points re-measured; the figure image is not reproduced)
+provenance_tier:
+  tier: 4
+  note: "Digitised points of the paper's drawn model curve, not data. No result, verdict or threshold of the page rests on them."
+acquisition:
+  method: digitised
+  date: 2026-12-20
+  tool: "pdftoppm -r 600 render and pixel runs"
+  procedure: >
+    600 dpi render of PDF page 9, cropped to the figure; y axis calibrated on the tick marks (5 m/s at row 142.5, 0 at
+    985.5); x from the frame (r/R = -1 at column 430.5, +1 at 1923); each value the mean row of a 2-7 px dark run in
+    one column, data markers excluded by run length.
+  operator: "Claude Opus 5.5 (planner), 2026-12-20"
+  estimated_error: "about 2 px, 0.012 m/s; curve line width 3 px"
+use: >
+  Shown beside the centreline velocity eq 7 gives under each reading of U_g,c, to report that the drawn curve and the
+  printed annulus velocity are not reproduced together by any reading tested.
+columns:
+- {name: quantity, unit: "-", description: "what was read"}
+- {name: r_over_R, unit: "-", description: "radial position"}
+- {name: value, unit: m/s, description: "particle velocity read off the drawn model curve"}
+- {name: units, unit: "-", description: unit}
+- {name: pixel_note, unit: "-", description: "where on the render"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.
