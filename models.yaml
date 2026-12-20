@@ -5438,7 +5438,8 @@ models:
       are positive, consistent with the rise the paper reports and attributes to a failure of the model at large nu. With its closures, pymrm solves a sheared granular layer between walls held below
       the homogeneous granular temperature, a case the paper does not pose, under that chosen wall condition, at a solids fraction in the range where the paper attributes the rise of tan phi_D with nu to "a failure of the present model at large ν" (p. 254).
     section: E
-    status: planned
+    status: published
+    page: pages/E2.9-lun-kinetic-theory-granular-shear/
     page: pages/E2.9-lun-kinetic-theory-granular-shear/
     tier: T1
     priority: P3

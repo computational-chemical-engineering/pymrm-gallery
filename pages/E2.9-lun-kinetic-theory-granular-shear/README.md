@@ -5,7 +5,7 @@ Lun, Savage, Jeffrey and Chepurniy (1984) write the collisional stresses and the
 - **Structures:** `S3` (a steady 1-D energy balance across the gap with state-dependent conductivities), `S10` (the isobar p_yy = P as an algebraic row per cell in one Newton system)
 - **Reference:** C. K. K. Lun, S. B. Savage, D. J. Jeffrey and N. Chepurniy, J. Fluid Mech. 140 223-256 (1984), doi 10.1017/S0022112084000586 (journal page = PDF page + 222). Savage and Jeffrey (1981), Jenkins and Savage (1983), Ogawa et al. (1980), Shen (1981), Carnahan and Starling (1969), Chapman and Cowling (1970), Campbell and Brennen (1982) and Savage and Sayed (1980) are cited as Lun et al. cite them; the originals were not consulted. Gidaspow (1994) is not used.
 - **Data:** the fit constants and the numbers stated in the text, as strings; independent check values. Each file has a provenance sidecar. No figure is digitised.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
