@@ -45,10 +45,11 @@ validation:
 
 adds: >
   Nothing to the section 3 and 4 results, which are quadrature, root finding and algebra in numpy and scipy
-  (checks.find_roots brackets every root and extremum). pymrm solves the CHOSEN wall-bounded layer as one Newton system
+  (checks.find_roots brackets every root). pymrm solves the CHOSEN wall-bounded layer as one Newton system
   on an (n, 2) layout with the isobar as an algebraic row per cell (construct_grad, construct_div,
   interp_cntr_to_stagg, NumJac, newton), with checks.observed_orders on the cell ladder and the discrete energy balance
-  as the round-off companion.
+  as the round-off companion. R6 shows what the closures do in the dense range the paper itself doubts, not what a
+  granular layer does.
 
 agreement: >
   The curve fits (3.15) and (3.16) miss the collision integrals they mimic by up to
@@ -56,7 +57,7 @@ agreement: >
   figures; R at e = 0 is 2.782 <!-- claim: R_e0_fit --> from the fits and 2.959 <!-- claim: R_e0_exact --> from the
   integrals, against the printed bound. The printed d3, d4, small-R coefficient, Ogawa et al. coefficients and Jenkins
   and Savage bound are each reproduced within half a unit of their last digit, and the section 4 closures reproduce
-  the stated rise of tan phi_D with nu.
+  the rise of tan phi_D with nu that the paper states and attributes to a failure of the model at large nu.
 
 caveats: >
   The paper's eqs 3.10-3.11, 3.13-3.14 and 3.17 carry misprints; the page's readings are forced by the paper's own

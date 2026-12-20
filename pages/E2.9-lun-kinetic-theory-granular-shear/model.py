@@ -107,12 +107,16 @@ READINGS = {  # reading: (d taken as d^2 printed, rho squared, d1 and d2 exchang
     "RC": (False, True, True), "RD": (False, False, True)}
 
 
-def fit_normal(R, C, reading="RA"):
-    """Eqs 3.13-3.14, (p_yy*, p_zz*) under a reading of the printed d_n and rho_n (``READINGS``)."""
+def _reading_d(C, reading):
+    """(d_1, d_2, rho squared) of a reading in ``READINGS``."""
     dsq, square, exch = READINGS[reading]
     d1, d2 = d12(C, exch)
-    if dsq:
-        d1, d2 = d1**2, d2**2
+    return (d1**2, d2**2, square) if dsq else (d1, d2, square)
+
+
+def fit_normal(R, C, reading="RA"):
+    """Eqs 3.13-3.14, (p_yy*, p_zz*) under a reading of the printed d_n and rho_n (``READINGS``)."""
+    d1, d2, square = _reading_d(C, reading)
     r1, r2 = rho_n(R, d1), rho_n(R, d2)
     if square:
         r1, r2 = r1**2, r2**2
@@ -202,10 +206,7 @@ def fit_series(kind, C, N=3):
 
 def normal_fit_coefficient(C, reading, which, power):
     """Coefficient of R^power (2 or 4) of eq 3.13 (``yy``) or 3.14 (``zz``) under a reading."""
-    dsq, square, exch = READINGS[reading]
-    d1, d2 = d12(C, exch)
-    if dsq:
-        d1, d2 = d1**2, d2**2
+    d1, d2, square = _reading_d(C, reading)
     a, d = (6 * (4 - PI) / (35 * PI), d1) if which == "yy" else (2 * (4 - PI) / (35 * PI), d2)
     # rho = R^2/d - R^4/d^2 + ...; rho^2 = R^4/d^2 + ...
     if square:

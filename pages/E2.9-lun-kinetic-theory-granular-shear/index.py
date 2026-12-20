@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Lun et al. kinetic theory of granular shear flow: the printed curve fits miss the collision integrals by up to 7 %"
-# description: "Works out what the printed fits, numbers and closures of Lun, Savage, Jeffrey and Chepurniy (1984) withstand. The curve fits for the shear stress and the dissipation reproduce the exact small-R series and large-R limits of the collision integrals they mimic, but miss the integrals in between by up to 6.7 % and 1.7 %, not the three significant figures the paper states; R at zero restitution is 2.78 from the fits and 2.96 from the integrals, neither the printed 2.73. The section 4 closures are internally consistent and reproduce the stated trends. pymrm solves a sheared granular layer between walls held at a chosen temperature, a case the paper leaves open."
+# description: "Works out what the printed fits, numbers and closures of Lun, Savage, Jeffrey and Chepurniy (1984) withstand. The curve fits for the shear stress and the dissipation reproduce the exact small-R series through R^3 and large-R limits of the collision integrals they mimic, but miss the integrals in between by up to 6.7 % and 1.7 %, not the three significant figures the paper states; R at zero restitution is 2.78 from the fits and 2.96 from the integrals, neither the printed 2.73. The section 4 closures (eqs 4.14-4.28) are internally consistent and reproduce the rise of tan phi_D for nu > 0.3 that the paper states and calls a failure of the model at large nu. pymrm solves a sheared granular layer between walls held at a chosen temperature, a case the paper does not pose."
 # categories: [sec:E, struct:S3, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-20
 # ---
@@ -28,12 +28,12 @@
 #
 # Lun, Savage, Jeffrey and Chepurniy (1984) give two kinetic theories for a granular material of smooth inelastic
 # spheres. Section 3 writes the collisional stresses and the dissipation of fluctuation energy in simple shear as
-# integrals over the collision sphere (eqs 3.10-3.11), replaces them by curve fits (eqs 3.12-3.16), and draws from the
-# fits the relation between the restitution coefficient $e$ and the ratio $R$ of mean shear to fluctuation velocity
+# integrals over the collision sphere (eqs 3.10-3.11), replaces them by curve fits (eqs 3.12-3.16), and relates the
+# restitution coefficient $e$ to the ratio $R$ of mean shear to fluctuation velocity through the energy balance
 # (eq 3.17). Section 3.3 compares them with other theories. Section 4 derives the closures for nearly elastic
-# particles that later became the particle-phase stress of granular flow models (eqs 4.14-4.28). This page computes
+# particles (eqs 4.14-4.28). This page computes
 # the integrals and asks what the printed fits, numbers and closures withstand; with the closures, pymrm then solves a
-# sheared layer between walls held at a chosen temperature, a problem the paper names as open.
+# sheared layer between walls held at a chosen temperature, a problem the paper does not pose; it names the wall boundary conditions as needing further investigation (p. 255).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -112,8 +112,8 @@ def say(text, **v):
 # of an assumed pair distribution; the paper states that its curve fits "predict the numerical results to within 3
 # significant figures for all values of R" (p. 229), and that "it is only for R > 2.73 that physically possible values
 # of e are obtained" (p. 230). Section 4 derives, for slightly inelastic particles in a general flow, the stress
-# tensor, the flux of fluctuation energy and the dissipation rate, and tests them in unbounded simple shear, under
-# walls about which the paper writes "we have tacitly assumed that the conditions of no-slip and zero flux of
+# tensor, the flux of fluctuation energy and the dissipation rate, and evaluates them in simple shear. Of its comparison
+# with the shear-cell data in section 3.3.4 the paper writes "we have tacitly assumed that the conditions of no-slip and zero flux of
 # fluctuation energy were achieved at the shearing walls of the test apparatus" and "The validity of the second
 # assumption is hard to establish at the present time" (p. 242).
 #
@@ -187,7 +187,7 @@ def say(text, **v):
 # - "3 significant figures" read as a relative deviation of at most 5e-3, the loosest reading (leading digit 1);
 # - the comparison condition of section 3.3, $\nu$ = 0.5 with $\nu^*$ = 0.64 and 0.74, as the paper takes it;
 #   $\nu$ = 0.3 and 0.5 for the Chapman-Enskog ratio beside the paper's 0.2, and 0.6 for $g_0/\chi_0$;
-# - section 4 at the paper's $e$ = 0.9 and $\nu$ = 0.5; the minima for $e$ = 0.95, 0.9, 0.8 and 0.6 (Figs 13-17);
+# - section 4 at $e$ = 0.9 (one of the four $e$ of Fig. 17) and $\nu$ = 0.5 (the $\nu$ of the section 3.3 comparison); the minima for $e$ = 0.95, 0.9, 0.8 and 0.6 (Figs 13-17);
 # - all of R6: steady plane Couette flow between walls $\sigma H$ apart, no gravity, no interstitial gas, the shear
 #   stress fixed at $\tau/P = \tan\phi_D(\nu = 0.5, e = 0.9)$ so that the homogeneous state is $\nu_h$ = 0.5,
 #   $H = 10$, walls held at $T_w = 0.9\,T_h$ (and 0.99 for the linearisation check), the wall $\nu$ from $p_{yy} = P$.
@@ -207,7 +207,7 @@ print(f"CHOSEN: scan R in [{S.R_SCAN[0]:g}, {S.R_SCAN[-1]:g}], {S.R_SCAN.size} p
 # The page has no table data: the paper prints none. The fit constants of eqs 3.13-3.16 and the numbers stated in the
 # text (2.73, 1.303, 0.648, 0.398, 1.83, the comparison conditions) are read from the page images into one file with a
 # provenance sidecar, and every verdict on a printed number takes half a unit of its last printed digit from the
-# string. An independent check table (a second script with numpy and scipy, no pymrm, no page code) holds the values
+# string. A check table computed before the page was written (a separate script with numpy and scipy, no pymrm, no page code; its quadrature has the layout of the page's first route) holds the values
 # the page's functions must reproduce before the first result.
 
 # %%
@@ -218,10 +218,11 @@ print(load_data("lun-1984-printed-numbers.csv", page=PAGE, dtype=str).to_string(
 # %% [markdown]
 # ## PyMRM implementation
 #
-# **R1-R5 use no pymrm.** The integrals of eqs 3.10-3.11 are quadratures: Gauss-Legendre in $k_y$ (300 nodes) times
+# **R1-R5 call no pymrm operator.** The integrals of eqs 3.10-3.11 are quadratures: Gauss-Legendre in $k_y$ (300 nodes) times
 # the trapezoid rule in the azimuth (600 nodes; 600 by 1600 for $R \ge 20$), the $\zeta$ integral in closed form. A
-# second route (polar axis along $z$, $\zeta$ by Gauss-Legendre) checks them (V1). Roots and extrema are found by
-# `pymrm.checks.find_roots` on the physical range, raising unless it finds exactly one.
+# second route (polar axis along $z$, $\zeta$ by Gauss-Legendre) checks them (V1). Roots, and extrema as roots of a derivative, are found by
+# `pymrm.checks.find_roots` on the physical range, raising unless it finds exactly one; the largest fit deviations by a bounded
+# maximisation (scipy `minimize_scalar`).
 #
 # **R6, the CHOSEN Couette layer, is one pymrm Newton system.** Units: $\sigma$ for length, the uniform normal stress
 # $P = p_{yy}$ for stress, $P/\rho_p$ for $T$. With $\tau$ the uniform shear stress and $\mu_s = F\tfrac{5}{96}(\pi T)^{1/2}$,
@@ -288,7 +289,7 @@ plt.show()
 
 # %%
 B = BASE
-say("**The curve fits (3.15)-(3.16) for the shear stress and the dissipation reproduce the exact small-R series "
+say("**The curve fits (3.15)-(3.16) for the shear stress and the dissipation reproduce the exact small-R series through R^3 "
     "and the large-R limits of the integrals they mimic, but miss the integrals in between by up to <<g:.1%>> "
     "(dissipation, R = <<gR:.2f>>) and <<p:.1%>> (shear stress, R = <<pR:.2f>>), not 3 significant figures; R at "
     "e = 0 is <<rf:.2f>> from the fits and <<re:.2f>> from the integrals, neither the printed <<p273>>.** Unrounded, the "
@@ -390,7 +391,8 @@ say("Eq 4.17 is the sum of eqs 4.14 and 4.15 term by term, eq 4.21 the sum of eq
     "$\\nu$ = 0.5: F = <<F:.4f>>, R = <<R:.5f>>, $\\tan\\phi_D$ = <<t:.5f>>. $\\tan\\phi_D$ has its minimum at $\\nu$ = "
     "<<a95:.4f>>, <<a9:.4f>>, <<a8:.4f>>, <<a6:.4f>> for e = 0.95, 0.9, 0.8, 0.6 (roots of the derivative) and rises "
     "for $\\nu$ > 0.3 at all four, smallest slope <<sl:.4f>> (C11), as the paper states: \"they show an increase in tan "
-    "φd with increasing ν for ν > 0.3\" (p. 254). The instability of section 4.2.2, \"unstable for small values of ν "
+    "φd with increasing ν for ν > 0.3\" (p. 254); the paper sets this rise against the decrease in the shear-cell data and "
+    "the simulations it cites and calls it \"no doubt a failure of the present model at large ν\" (p. 254). The instability of section 4.2.2, \"unstable for small values of ν "
     "where ∂pyy/∂ν < 0\" (p. 251), sets in at $\\nu_c$ = <<nc:.6f>> at e = 0.9 (root of the derivative at fixed shear "
     "rate; the paper prints no value) (C12). Eq 4.41 with $a_1T^{3/2}/\\sigma$ (the printed bracket is not "
     "dimensionless) gives peak heights <<p5:.4f>> and <<p3:.4f>> at e = 0.8 for $\\nu$ = 0.5 and 0.3, and eq 4.42 with "
@@ -430,6 +432,8 @@ say("With adiabatic walls Newton returns the homogeneous state from a 2 % pertur
     "response is $\\cos((y - H/2)/\\ell)$ with $\\ell = (k_{eff}/S')^{1/2}$ = <<ell:.4f>>, because the source grows with "
     "T along the isobar, $S'$ = <<sp:.5f>> > 0; $S' = (2\\tau/\\mu_s)(d\\tan\\phi_D/d\\nu)|d\\nu/dT|$ to below 1e-12 (here <<c15:.1e>>) "
     "(C15, an identity of the closures), so $S' > 0$ exactly where $\\tan\\phi_D$ rises with $\\nu$, as at $\\nu_h$ = 0.5. "
+    "The amplification therefore rests on the rise of $\\tan\\phi_D$ that the paper calls \"no doubt a failure of the present "
+    "model at large ν\" (p. 254); R6 shows what the closures do in the dense range the paper itself doubts, not what a granular layer does. "
     "The linear problem has no unique solution near the homogeneous state at $H = \\pi\\ell$ = <<pe:.3f>>; the page "
     "stays at H = 10. At n = 1600: mean $\\nu$ = <<nb:.6f>>, $U/U_h$ = <<uu:.4f>>, $\\tan\\phi_D$(mean $\\nu$) - $\\tau$ = "
     "<<tm:.3e>>, energy flux into the layer at each wall <<q0:.5f>> (in units of $P(P/\\rho_p)^{1/2}$).",
@@ -454,7 +458,7 @@ print("observed orders (consecutive triples):")
 for j_, k_ in enumerate(("mean nu", "U", "T(H/2)")):
     print(f"  {k_:8s} " + " ".join(f"{x_:.4f}" for x_ in _ord[:, j_]))
 say("**V5** Observed orders on the four finest triples (window [1.95, 2.05], fixed before the run, per quantity): mean "
-    "$\\nu$ <<o1:.4f>> to <<o2:.4f>>, U <<o3:.4f>> to <<o4:.4f>>, T(H/2) <<o5:.4f>> to <<o6:.4f>> (C16). Richardson "
+    "$\\nu$ <<o1:.4f>> to <<o2:.4f>>, U <<o3:.4f>> to <<o4:.4f>>, T(H/2) <<o5:.4f>> to <<o6:.4f>> (C16). The first triple of T(H/2) is not used: n = 25 is odd, so T(H/2) is a cell value there and the mean of two cells on the even grids. Richardson "
     "values from n = 800 and 1600 against `solve_bvp`: each below 1e-9 (here <<g1:.1e>>, <<g2:.1e>>, <<g3:.1e>>) (C17). The "
     "discrete energy balance $|\\sum h S_i - (q_N - q_0)|/\\max|q|$ stays below 1e-10 on every level (C18) (here <<cm:.1e>> at most), "
     "and the finest difference is more than 1e3 times the change of the quantities when Newton restarts from the "
@@ -628,7 +632,7 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # integrals. That the paper is wrong beyond the misprints listed in the README, each with the evidence computed here.
 # Any agreement with the Savage and Sayed data: the paper did not measure e for them ("the values of e were not
 # measured", p. 239), and the page does not use them. That section 4 reduces to Chapman and Cowling: that is the
-# paper's statement, not tested here. Anything about two-fluid codes or later kinetic theories. For R6: that real walls
+# paper's statement, not tested here. Anything about two-fluid codes or later kinetic theories. For R6: that the closures hold at $\nu$ = 0.5, where the paper itself doubts them, that real walls
 # hold the granular temperature at 0.9 of the homogeneous one, that the layer behaves so at any gap other than
 # H = 10, that the oscillatory response or the length $\pi\ell$ is new, or that the paper solves this problem.
 
@@ -636,12 +640,13 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # ## What pymrm adds
 #
 # Nothing to R1-R5: they are quadrature, root finding and algebra in numpy and scipy (`pymrm.checks.find_roots`
-# brackets every root and extremum). pymrm solves R6, a wall-bounded layer the paper leaves open, as one Newton system
+# brackets every root). pymrm solves R6, a wall-bounded layer the paper does not pose, as one Newton system
 # on an `(n, 2)` layout with the isobar as an algebraic row in every cell: `construct_grad` and `construct_div` built
 # once per grid, face conductivities by `interp_cntr_to_stagg`, the Jacobian by `NumJac((n, 2), axes_diagonals=[0])`,
 # `newton` converging in a few steps from the wall state. `checks.observed_orders` gives the orders of the cell
 # ladder, and the discrete energy balance is the round-off companion. scipy `solve_bvp` solves the same problem as a
-# second route.
+# second route. R6 shows what the closures do in the dense range the paper itself doubts ($\nu$ = 0.5), not what a
+# granular layer does.
 
 # %% [markdown]
 # ## Reuse

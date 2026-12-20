@@ -5430,13 +5430,14 @@ models:
     description: >
       Lun, Savage, Jeffrey and Chepurniy evaluate the collisional stresses and the dissipation of inelastic spheres in
       simple shear as integrals over the collision sphere and replace them by curve fits said to hold to three
-      significant figures. The fits reproduce the exact small-R series and large-R limits, but miss the integrals in
+      significant figures. The fits reproduce the exact small-R series through R^3 and large-R limits, but miss the integrals in
       between by up to 6.7 % <!-- claim: maxrel_gam --> for the dissipation and 1.7 % <!-- claim: maxrel_pxy --> for the
       shear stress, and the ratio R of mean shear to fluctuation velocity at which the restitution coefficient reaches
       zero is 2.78 <!-- claim: R_e0_fit --> from the fits and 2.96 <!-- claim: R_e0_exact --> from the integrals,
-      neither the printed value. The paper's second theory, for nearly elastic particles, is internally consistent and
-      reproduces its stated trends. With its closures, pymrm solves a sheared granular layer between walls held below
-      the homogeneous granular temperature, a case the paper leaves open, under that chosen wall condition.
+      neither the printed value. The section 4 closures (eqs 4.14-4.28) are internally consistent and reproduce the rise of tan phi_D for nu > 0.3
+      that the paper states and calls a failure of the model at large nu. With its closures, pymrm solves a sheared granular layer between walls held below
+      the homogeneous granular temperature, a case the paper does not pose, under that chosen wall condition, at a solids fraction where the paper doubts its
+      closures.
     section: E
     status: planned
     page: pages/E2.9-lun-kinetic-theory-granular-shear/
@@ -5458,8 +5459,7 @@ models:
     note: >
       Equations and every number stated in the text read from the page images; no figure is digitised. Savage and
       Jeffrey, Jenkins and Savage, Ogawa et al., Shen, Carnahan and Starling, Chapman and Cowling and the Savage and
-      Sayed shear-cell data are cited as the paper cites them, not consulted. Gidaspow (1994), named earlier for this
-      entry, is not used. pymrm solves only the wall-bounded layer; the rest is quadrature and algebra.
+      Sayed shear-cell data are cited as the paper cites them, not consulted. pymrm solves only the wall-bounded layer; the rest is quadrature and algebra.
     related: [E2.1, E2.2, E2.3, E2.4, E2.7, J3.6, B1.1]
 
   # ---------------------------------------------------------------- section F
