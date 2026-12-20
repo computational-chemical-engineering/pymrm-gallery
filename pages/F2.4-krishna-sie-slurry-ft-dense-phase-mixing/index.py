@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "Krishna and Sie (2000): at 0.35 m/s the dense phase of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
-# description: "Krishna and Sie justify the well-mixed slurry of their Fischer-Tropsch bubble column model by a liquid dispersion coefficient of 10 m2/s. Their correlations reproduce that number. With the large bubbles in plug flow and the dense phase dispersed at that value, a two-phase model chosen by this page and solved in pymrm gives a syngas conversion closer to the plug-flow limit than to the well-mixed one at 0.35 m/s, under both readings of the rise velocity at pressure. At low velocity and solids fraction, within the range of the paper's Fig. 18, the dispersed dense phase is nearer well mixed."
+# title: "Krishna and Sie (2000): at the printed 10 m2/s and 0.35 m/s, the syngas conversion of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
+# description: "Krishna and Sie justify the well-mixed slurry of their Fischer-Tropsch bubble column model by a liquid dispersion coefficient of 10 m2/s. Their correlations reproduce that number. With the large bubbles in plug flow and the dense phase dispersed at that value, a two-phase model chosen by this page and solved in pymrm gives a syngas conversion closer to the plug-flow limit than to the well-mixed one at 0.35 m/s, under both readings of the rise velocity at pressure. At low velocity on the lowest solids-fraction curve of Fig. 18, the model finds dispersed conversions nearer the well-mixed limit."
 # categories: [sec:F, struct:S7, tier:T1, data:tier6]
 # date: 2026-12-20
 # ---
@@ -28,8 +28,8 @@
 #
 # Krishna and Sie (2000) design a commercial Fischer-Tropsch slurry bubble column (7 m diameter, 30 m dispersion
 # height) from cold-flow correlations, and model it with large bubbles in plug flow over a well-mixed dense phase
-# (their Fig. 17, a model of Maretto and Krishna). They justify the well-mixed dense phase by one number: their
-# eqs 15-16 give a liquid axial dispersion coefficient of 10 m²/s for the 7 m column at 0.35 m/s. This page recomputes the
+# (their Fig. 17, a model of Maretto and Krishna). They cite the liquid axial dispersion coefficient of 10 m²/s
+# from eqs 15-16 for the 7 m column at 0.35 m/s as evidence for a well-mixed dense phase. This page recomputes the
 # printed numbers, then inserts that dispersion coefficient into a two-phase dispersion model built from the paper's
 # own correlations and asks whether it gives the well-mixed conversion.
 
@@ -126,11 +126,11 @@ def say(text, **v):
 #
 # | eq. | relation | symbol in the code |
 # |---|---|---|
-# | (9), (1) | $\varepsilon_{df} = \varepsilon_{df,0}(\rho_G/\rho_{G,ref})^{0.48}(1 - 0.7\varepsilon_s/\varepsilon_{df,0})$; $V_{small} = V_{small,0}(1 + 0.8\varepsilon_s/V_{small,0})$; $U_{df} = V_{small}\varepsilon_{df}$ | `edf`, `vs`, `udf` |
+# | (9), (1) | $\varepsilon_{df} = \varepsilon_{df,0}(\rho_G/\rho_{G,ref})^{0.48}(1 - 0.7\varepsilon_s/\varepsilon_{df,0})$; $V_{small} = V_{small,0}(1 + 0.8\varepsilon_s/V_{small,0})$, giving $U_{df} = V_{small}\varepsilon_{df}$ | `edf`, `vs`, `udf` |
 # | (6), (5), (4) | $d_b = \gamma(U - U_{df})^\delta$; $AF = \alpha + \beta(U - U_{df})$; $SF$ from $d_b/D_T$ | `db`, `af`, `sf` |
 # | (3) or (10), (11) | $V_b = 0.71\sqrt{g d_b}\,SF\,AF\,(DF)$, $DF = \sqrt{1.29/\rho_G}$ | `vb`, `df` |
 # | (2), (12) | $\varepsilon_b = (U - U_{df})/V_b$; $\varepsilon = \varepsilon_b + \varepsilon_{df}(1 - \varepsilon_b)$ | `eb`, `e` |
-# | (14) | $k_La/\varepsilon_b = 0.5\sqrt{D_L/D_{L,ref}}$; $K_i = (k_La)_i/m_i$ | `K` |
+# | (14) | $k_La/\varepsilon_b = 0.5\sqrt{D_L/D_{L,ref}}$, with $K_i = (k_La)_i/m_i$ defined for the dispersion model | `K` |
 # | (15), (16) | $V_L(0) = 0.2(gD_T)^{1/2}(U^3/g\nu_L)^{1/8}$; $D_{ax,L} = 0.31\,V_L(0)\,D_T$ | `dax_eq16` |
 # | (17)-(19) | $-R_{CO} = a\,p_H p_{CO}/(1 + b\,p_{CO})^2$, $a$ and $b$ Arrhenius forms about 493.15 K | `rate` |
 # | p. 99 | gas contraction $U(1 + \phi\chi)$, $\phi$ printed for 100 % conversion | `contraction` |
@@ -164,8 +164,8 @@ def say(text, **v):
 #
 # - **Readings of the rise velocity at pressure.** KS write that eqs 10-11 "can be introduced into the Eqs.
 #   (1)–(7)" (p. 91): reading A uses eq. 10 with $DF$ of eq. 11; reading B uses eq. 3 ($DF = 1$). Which one [44]
-#   used is not stated. Reading B is the baseline (CHOSEN: it scores better against the Fig. 18 curves, R2), and A
-#   is shown beside it in every result. Every verdict is computed under both readings; the verdicts that hold for
+#   used is not stated. Reading B is the baseline (CHOSEN: it scores better against the Fig. 18 curves, R2), and the headline
+#   and dispersion comparisons report both readings. Every verdict is computed under both readings; the verdicts that hold for
 #   both, and those that hold for reading B only, are listed with the verdict margins (Claims).
 # - **CHOSEN:** the dispersion model and its boundary conditions above; small bubbles at equilibrium with the liquid;
 #   no liquid throughflow; external liquid only in $E_i$ (the pore liquid is an alternative of C10); the contraction
@@ -183,8 +183,8 @@ display(PRINTED)
 # %% [markdown]
 # ## The data
 #
-# - `data/krishna-sie-2000-printed-numbers.csv`: Table 1, the constants of eqs 1-19, the text values (7 kg/m³, 0.43,
-#   10 m²/s, phi, 5 % inerts) and SK's recipe and "4 m2/s", as strings, each with its page.
+# - `data/krishna-sie-2000-printed-numbers.csv`: contains the Table 1 values and equation constants used by the page, the text values (7 kg/m³, 0.43,
+#   10 m²/s, phi, 5 % inerts), and SK's recipe and "4 m2/s", as strings, each with its page.
 # - `data/krishna-sie-2000-fig18-reads.csv`: points of Fig. 18 (simulation results of [44]) digitised at 300 dpi,
 #   about 0.002 in $\chi$ (sidecar). They only score the two readings of the rise velocity (R2); no headline result
 #   rests on them.
@@ -212,7 +212,7 @@ for f_ in ("krishna-sie-2000-printed-numbers.csv", "krishna-sie-2000-fig18-reads
 # - `newton` from the well-mixed state (continuation in $D_{ax}$ for the root), outlet and inlet values from
 #   `compute_boundary_values` under each field's bc.
 #
-# Reported values are Richardson extrapolations of the first-order solutions at n = 1600 and 3200 (CHOSEN in the plan,
+# The main dispersed conversion and profile metrics use Richardson extrapolations of the first-order solutions at n = 1600 and 3200 (CHOSEN in the plan,
 # with the orders of V5 as its check). The well-mixed and plug-flow limits are scipy routes (solve_ivp and root).
 
 # %%
@@ -258,8 +258,8 @@ for rd_, nm_ in (("B", "m_B_psi_DaxKS"), ("A", "m_A_psi_DaxKS")):    # stop rule
 # %%
 say("Eqs 15-16 at $D_T$ = 7 m and $U$ = 0.35 m/s give $D_{ax,L}$ = <<d:.4f>> m²/s (printed \"10\", p. 95). "
     "$DF = \\sqrt{1.29/7}$ = <<df:.5f>> (printed 0.43, p. 91). SK's recipe at 10 m, 0.3 m/s with eqs 3-7 at "
-    "1.29 kg/m³ and $\\varepsilon_s$ = 0.36 (the conditions of SK's Fig. 15, from which SK take $V_b$ without printing "
-    "its value or the correlation behind its curves) gives "
+    "1.29 kg/m³ and $\\varepsilon_s$ = 0.36 (with the $\\varepsilon_s$ of SK's Fig. 15; SK give neither the $V_b$ used for the estimate nor "
+    "the correlation behind Fig. 15) gives "
     "<<sk:.4f>> m²/s (printed \"4 m2/s\", p. 67). At that column and velocity eq. 16 gives <<d10:.2f>> m²/s: the two "
     "recipes of the same authors differ <<rr:.2f>>-fold. At the reactor the SK recipe gives <<skb:.2f>> m²/s (B) and "
     "<<ska:.2f>> m²/s (A).",
@@ -293,7 +293,7 @@ say("Well-mixed conversion against the <<n:d>> scoring points of Fig. 18: rms <<
 # %%
 say("**At $U$ = 0.35 m/s and $\\varepsilon_s$ = 0.30, with the large bubbles in plug flow and the dense phase "
     "dispersed at the eq. 16 value (<<d:.2f>> m²/s), the syngas conversion is <<xd:.4f>>, closer to the plug-flow "
-    "<<xp:.4f>> than to the well-mixed <<xw:.4f>> ($\\psi$ = <<psib:.4f>>; reading B). Under reading A: "
+    "<<xp:.4f>> than to the well-mixed <<xw:.4f>> ($\\psi$, the fraction of the way from the plug-flow limit to the well-mixed limit of the CHOSEN model, = <<psib:.4f>>; reading B). Under reading A: "
     "<<xda:.4f>>, <<xpa:.4f>> and <<xwa:.4f>> ($\\psi$ = <<psia:.4f>>). The dissolved CO at the top is "
     "<<wb:.3f>> (B) and <<wa:.3f>> (A) of its value at the bottom.** These rest on the CHOSEN dispersion model, its "
     "boundary conditions, small bubbles at equilibrium and the measure $\\psi$ with its 0.5 rule; they say nothing "
@@ -337,7 +337,7 @@ plt.show()
 TIMES["figure"] = time.time() - _t
 
 # %% [markdown]
-# ### R4: how much dispersion the well-mixed conversion needs, the velocity sweep, the alternatives and the range of Fig. 18 (pymrm)
+# ### R4: dispersion at the conversion midpoint, the velocity sweep, the alternatives and the range of Fig. 18 (pymrm)
 
 # %%
 say("$\\psi$ = 0.5 is reached at $D_{ax}$ = <<rb:.2f>> m²/s (B) and <<ra:.2f>> m²/s (A), <<qb:.2f>> and <<qa:.2f>> "
@@ -350,7 +350,7 @@ for rd in ("B", "A"):
         _rows.append((rd, U, BASE[f"psi_{tag}"] if U != 0.35 else BASE[f"psi_{rd}"]))
 display(pd.DataFrame(_rows, columns=["reading", "U [m/s]", "psi at eq. 16"]).pivot(index="U [m/s]",
                                                                                     columns="reading"))
-say("Over $U$ from 0.20 to 0.40 m/s and both readings the largest $\\psi$ is <<m:.4f>>.", m=BASE["psi_U_max"])
+say("Over the five sampled velocities from 0.20 to 0.40 m/s and both readings the largest $\\psi$ is <<m:.4f>>.", m=BASE["psi_U_max"])
 display(pd.DataFrame({k: [BASE[f"var_psi_{k}"], BASE[f"var_psi_{k}_A"]] for k in S.VARIANTS},
                      index=["psi (B)", "psi (A)"]))
 say("Under the alternatives (CHOSEN: $\\phi$ stoichiometric <<ps:.3f>> or 0, pore liquid in the dissolved "
@@ -360,10 +360,11 @@ say("Under the alternatives (CHOSEN: $\\phi$ stoichiometric <<ps:.3f>> or 0, por
     sa=BASE["psi_SK_A"])
 
 # %% [markdown]
-# **The range of Fig. 18.** The headline holds at one point. Fig. 18 spans $U$ from 0.12 to 0.40 m/s (the
-# $\varepsilon_s$ = 0.20 curve from 0.16 m/s) and four solids fractions; KS's design case is $U$ = 0.3 m/s at 35 vol.%
-# solids (p. 101). Per curve and reading: a 7-point scan of $\psi(U)$, every crossing of $\psi$ = 0.5 by `find_roots`,
-# and the largest $\psi$ by a bounded maximisation around the largest scan value. The map uses Richardson on
+# **The range of Fig. 18.** The headline refers to one test point. Fig. 18 spans $U$ from 0.12 to 0.40 m/s (the span the text of p. 99 gives; the
+# $\varepsilon_s$ = 0.20 curve from 0.16 m/s, read from the figure and digitised in the reads CSV) and four solids
+# fractions (p. 99); KS's design case is $U$ = 0.3 m/s at 35 vol.%
+# solids (p. 101). Per curve and reading, a 7-point scan of $\psi(U)$ is followed by a `find_roots` search for crossings of $\psi$ = 0.5
+# and a bounded maximisation around the largest scan value. The map uses Richardson on
 # n = 800 and 1600; its value at the headline point is compared below with the page's pair.
 
 # %%
@@ -381,11 +382,12 @@ for rd in ("B", "A"):     # one crossing, psi above 0.5 below it: the flip regio
 say("At $U$ = 0.35 m/s the largest $\\psi$ over the four solids fractions is <<mb:.4f>> (B) and <<ma:.4f>> (A), at "
     "$\\varepsilon_s$ = 0.20. At the design case, $U$ = 0.30 m/s and $\\varepsilon_s$ = 0.35, $\\psi$ is <<db:.4f>> (B) "
     "and <<da:.4f>> (A). At low velocity and low solids the verdict flips: on the $\\varepsilon_s$ = 0.20 curve "
-    "$\\psi$ = 0.5 at $U$ = <<ub:.4f>> m/s (B) and <<ua:.4f>> m/s (A), and below that velocity the dispersed dense "
-    "phase is nearer well mixed, up to $\\psi$ = <<xb:.4f>> (B) and <<xa:.4f>> (A) at the curve's first velocity, "
-    "0.16 m/s. Curves of Fig. 18 on which $\\psi$ exceeds 0.5 somewhere: $\\varepsilon_s$ = <<fb>> (B) and <<fa>> (A). "
+    "the root search found $\\psi$ = 0.5 at $U$ = <<ub:.4f>> m/s (B) and <<ua:.4f>> m/s (A). The dispersed conversion "
+    "is nearer the well-mixed limit at the curve's first velocity, 0.16 m/s, where $\\psi$ = <<xb:.4f>> (B) and "
+    "<<xa:.4f>> (A). The scan and refinement found $\\psi$ above 0.5 on the $\\varepsilon_s$ = <<fb>> (B) and <<fa>> (A) "
+    "curves of Fig. 18. "
     "The nearest of the others is $\\varepsilon_s$ = <<nbe>> (B), largest $\\psi$ <<nbv:.5f>>, <<nbg:.1e>> short of 0.5, "
-    "and $\\varepsilon_s$ = <<nae>> (A), <<nav:.4f>>. The map's Richardson pair moves $\\psi$ at the headline point "
+    "so the count of one curve sits at the edge of the CHOSEN 0.5 rule, and $\\varepsilon_s$ = <<nae>> (A), <<nav:.4f>>. The map's Richardson pair moves $\\psi$ at the headline point "
     "by <<dm:.1e>> (B) against the page's pair.",
     mb=BASE["psi_U035_max_B"], ma=BASE["psi_U035_max_A"], db=BASE["psi_design_B"], da=BASE["psi_design_A"],
     ub=BASE["U_half_es020_B"], ua=BASE["U_half_es020_A"], xb=BASE["psi_Umax_es020_B"],
@@ -423,10 +425,10 @@ print(f"d_b/D_T at 0.38 m: {SOLV.case(replace(S.C0, D_T=S.PILOT_DT)).h['db'] / S
 #   routes share the closures and the kinetics functions of `Case` (and solve_bvp starts from the pymrm profile at
 #   n = 400); the discretisation, the boundary treatment and the solver are separate. The check table's dispersed
 #   rows are met through this route (see the check-value lines of the implementation).
-# - **V4 limits.** pymrm at $D_{ax}$ = 1e4 against the well-mixed route (first order in $1/D_{ax}$); pymrm at
+# - **V4 limits.** pymrm at $D_{ax}$ = 1e4 against the well-mixed route; pymrm at
 #   $E = 0$ against the plug-flow IVP.
 # - **V5 orders and balance.** Observed orders on the ladder n = 50 to 3200 (first-order upwind), and the syngas
-#   balance of every solve (an identity of the conservative scheme).
+#   balance of every solve on that ladder (an identity of the conservative scheme).
 
 # %%
 say("Zero order: relative deviation at most 1e-10 (here <<z:.1e>>) over three $D_{ax}$ and seven grids. Linear "
@@ -592,9 +594,9 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # ## Reuse
 #
 # - Change `Config` (reading, $U$, $\varepsilon_s$, $D_T$, $\phi$, $k_La$ factor, dissolved inventory) or the printed
-#   numbers CSV; `DispersedFV(case, n, dax)` solves any dispersion coefficient, `dax=0` the plug-flow dense phase.
-# - The large-bubble flux with the contraction only in the transfer term, and the per-species Danckwerts dense phase,
-#   carry over to any two-class bubble column with a reaction in the slurry.
+#   numbers CSV; `DispersedFV(case, n, dax)` accepts a specified nonnegative dispersion coefficient; `dax=0` gives the plug-flow dense phase.
+# - The large-bubble flux formulation and per-species Danckwerts conditions are reusable in two-class bubble-column
+#   models with plug-flow large bubbles and a dispersed, reacting slurry under the same boundary assumptions.
 # - Related: `F2.3` (the well-mixed slurry reactor with Maretto-Krishna closures), `F2.1` (Deckwer's
 #   liquid-dispersion model), `F2.2` (two-class holdup), `F1.4`, `C2.7` (FT kinetics), `D3.7` (the fixed-bed
 #   alternative).
