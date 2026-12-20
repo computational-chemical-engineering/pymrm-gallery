@@ -16,8 +16,8 @@
 
 # %% [markdown]
 # ---
-# title: "Krishna and Sie (2000): the dense phase of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
-# description: "Krishna and Sie justify the well-mixed slurry of their Fischer-Tropsch bubble column model by a liquid dispersion coefficient of 10 m2/s. Their correlations reproduce that number. With the large bubbles in plug flow and the dense phase dispersed at that value, a two-phase model chosen by this page and solved in pymrm gives a syngas conversion closer to the plug-flow limit than to the well-mixed one, under both readings of the rise velocity at pressure."
+# title: "Krishna and Sie (2000): at 0.35 m/s the dense phase of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
+# description: "Krishna and Sie justify the well-mixed slurry of their Fischer-Tropsch bubble column model by a liquid dispersion coefficient of 10 m2/s. Their correlations reproduce that number. With the large bubbles in plug flow and the dense phase dispersed at that value, a two-phase model chosen by this page and solved in pymrm gives a syngas conversion closer to the plug-flow limit than to the well-mixed one at 0.35 m/s, under both readings of the rise velocity at pressure. At low velocity and solids fraction, within the range of the paper's Fig. 18, the dispersed dense phase is nearer well mixed."
 # categories: [sec:F, struct:S7, tier:T1, data:tier6]
 # date: 2026-12-20
 # ---
@@ -29,7 +29,7 @@
 # Krishna and Sie (2000) design a commercial Fischer-Tropsch slurry bubble column (7 m diameter, 30 m dispersion
 # height) from cold-flow correlations, and model it with large bubbles in plug flow over a well-mixed dense phase
 # (their Fig. 17, a model of Maretto and Krishna). They justify the well-mixed dense phase by one number: their
-# eqs 15-16 give a liquid axial dispersion coefficient of 10 m²/s at the design condition. This page recomputes the
+# eqs 15-16 give a liquid axial dispersion coefficient of 10 m²/s for the 7 m column at 0.35 m/s. This page recomputes the
 # printed numbers, then inserts that dispersion coefficient into a two-phase dispersion model built from the paper's
 # own correlations and asks whether it gives the well-mixed conversion.
 
@@ -102,7 +102,7 @@ def say(text, **v):
 # through the column, and small bubbles entrained in the slurry, which share its backmixing (KS p. 83). Krishna and
 # Sie (KS) build their commercial design on this picture. Section 4.5 estimates the liquid dispersion from the
 # centre-line liquid velocity (eq. 15, Riquarts as cited) and a fit to measured coefficients (eq. 16), and concludes,
-# for the 7 m reactor at the design velocity:
+# for the 7 m reactor at $U$ = 0.35 m/s:
 #
 # > "Eqs. (15) and (16) yield an estimate of D<sub>ax,L</sub> = 10 m²/s, suggesting that the “dense” phase can be
 # > considered to be well-mixed." (KS p. 95)
@@ -148,11 +148,11 @@ def say(text, **v):
 #
 # with $F_i(0) = (U - U_{df})c_{in,i}$, the Danckwerts inlet $U_{df}w_i - E_i\,dw_i/dz = U_{df}c_{in,i}$ and
 # $dw_i/dz = 0$ at $z = H$; $\nu = (1, 2)$ for (CO, H₂). The syngas conversion is
-# $\chi = 1 - [\sum_i F_i(H) + U_{df}\sum_i w_i(H)]/(U\sum_i c_{in,i})$. $D_{ax}$ is constant along $z$, evaluated at
-# the inlet $U$ (CHOSEN). The dense phase carries dissolved syngas at $c_G/m_i$ per unit liquid volume, so its
+# $\chi = 1 - [\sum_i F_i(H) + U_{df}\sum_i w_i(H)]/(U\sum_i c_{in,i})$. $D_{ax}$, the holdups and $k_La$ are evaluated at
+# the inlet $U$ and held constant along $z$ (CHOSEN). The dense phase carries dissolved syngas at $c_G/m_i$ per unit liquid volume, so its
 # dispersion acts on the gas balance only through $E_i$, a fraction of $D_{ax}$.
 #
-# **Limits.** $E \to \infty$: the well-mixed dense phase of Fig. 17. $E = 0$: a plug-flow dense phase.
+# **Limits.** $E \to \infty$: a well-mixed dense phase as in Fig. 17, small bubbles at equilibrium (CHOSEN). $E = 0$: a plug-flow dense phase.
 # **Mixing measure (CHOSEN, fixed before the run):** $\psi = (\chi_{plug} - \chi_D)/(\chi_{plug} - \chi_{wm})$; $\psi = 1$
 # is the well-mixed conversion and $\psi = 0$ the plug-flow one; "closer to plug flow than to well mixed" means
 # $\psi < 0.5$.
@@ -165,7 +165,8 @@ def say(text, **v):
 # - **Readings of the rise velocity at pressure.** KS write that eqs 10-11 "can be introduced into the Eqs.
 #   (1)–(7)" (p. 91): reading A uses eq. 10 with $DF$ of eq. 11; reading B uses eq. 3 ($DF = 1$). Which one [44]
 #   used is not stated. Reading B is the baseline (CHOSEN: it scores better against the Fig. 18 curves, R2), and A
-#   is shown beside it everywhere. No headline verdict depends on the choice.
+#   is shown beside it in every result. Every verdict is computed under both readings; the verdicts that hold for
+#   both, and those that hold for reading B only, are listed with the verdict margins (Claims).
 # - **CHOSEN:** the dispersion model and its boundary conditions above; small bubbles at equilibrium with the liquid;
 #   no liquid throughflow; external liquid only in $E_i$ (the pore liquid is an alternative of C10); the contraction
 #   on the large bubbles with $\chi_b$ their molar syngas conversion; $R$ = 8.314 J/(mol K), $g$ = 9.81 m/s², feed
@@ -226,10 +227,24 @@ with contextlib.redirect_stdout(io.StringIO()):     # its summary line prints a 
 TIMES["check values"] = time.time() - _t
 print(f"{len(_dev)} of {len(load_data('check_values.csv', page=PAGE))} check values met, each within its own rtol "
       f"(here worst relative deviation {max(abs(v) for v in _dev.values()):.1e})")
-print(f"pymrm Richardson against the page's solve_bvp route at the {CVINFO['fv_vs_bvp_n']} dispersed check points: "
-      f"largest gap {CVINFO['fv_vs_bvp_max']:.1e}")
+assert CVINFO["fv_vs_bvp_max"] <= 1e-7, "pymrm Richardson and solve_bvp differ by more than 1e-7 (C15)"
+print(f"The {CVINFO['fv_vs_bvp_n']} dispersed points of the check table are compared through the page's solve_bvp "
+      f"route; the pymrm Richardson conversions lie within 1e-7 of that route (here {CVINFO['fv_vs_bvp_max']:.1e}).")
+_cvt = load_data("check_values.csv", page=PAGE).set_index("name")
+CV_FV, _ = S.check_rows(P, BASE, SOLV, route="fv")       # the same rows with pymrm in place of solve_bvp
+_disp = [k for k in CV if CV[k] != CV_FV[k]]
+_miss = {k: abs(CV_FV[k] / _cvt.loc[k, "value"] - 1) / _cvt.loc[k, "rtol"] for k in _disp
+         if abs(CV_FV[k] / _cvt.loc[k, "value"] - 1) > _cvt.loc[k, "rtol"]}
+print(f"Through pymrm (Richardson {S.N_FINE}) in place of solve_bvp, {len(_disp) - len(_miss)} of the {len(_disp)} "
+      f"dispersed rows meet their own rtol; the others miss it by (here "
+      + "; ".join(f"{k} {CV_FV[k] / _cvt.loc[k, 'value'] - 1:.2e} against rtol {_cvt.loc[k, 'rtol']:.0e}, "
+                  f"{v:.1f} times" for k, v in _miss.items()) + ").")
 print(f"Newton: {len(SOLV.its)} solves, iterations {min(SOLV.its)} to {max(SOLV.its)}, restarts {SOLV.restarts}")
 assert SOLV.restarts == 0, "a baseline solve needed a restart"
+_retry = {k[len("wm_retries_"):]: v for k, v in BASE.items() if k.startswith("wm_retries_")}
+print("well-mixed root, starts rejected for a non-physical root (0 < x < 1 required), per study: "
+      + ", ".join(f"{k} {v}" for k, v in _retry.items()))
+assert all(v == 0 for k, v in _retry.items() if k != "range"), "a baseline well-mixed root needed a second start"
 _cv = load_data("check_values.csv", page=PAGE).set_index("name")["value"]
 for rd_, nm_ in (("B", "m_B_psi_DaxKS"), ("A", "m_A_psi_DaxKS")):    # stop rule of the plan
     if abs(BASE[f"psi_{rd_}"] - _cv[nm_]) > 1e-4:
@@ -243,7 +258,8 @@ for rd_, nm_ in (("B", "m_B_psi_DaxKS"), ("A", "m_A_psi_DaxKS")):    # stop rule
 # %%
 say("Eqs 15-16 at $D_T$ = 7 m and $U$ = 0.35 m/s give $D_{ax,L}$ = <<d:.4f>> m²/s (printed \"10\", p. 95). "
     "$DF = \\sqrt{1.29/7}$ = <<df:.5f>> (printed 0.43, p. 91). SK's recipe at 10 m, 0.3 m/s with eqs 3-7 at "
-    "1.29 kg/m³ and $\\varepsilon_s$ = 0.36 (the conditions of SK's Fig. 15; SK do not say how they computed it) gives "
+    "1.29 kg/m³ and $\\varepsilon_s$ = 0.36 (the conditions of SK's Fig. 15, from which SK take $V_b$ without printing "
+    "its value or the correlation behind its curves) gives "
     "<<sk:.4f>> m²/s (printed \"4 m2/s\", p. 67). At that column and velocity eq. 16 gives <<d10:.2f>> m²/s: the two "
     "recipes of the same authors differ <<rr:.2f>>-fold. At the reactor the SK recipe gives <<skb:.2f>> m²/s (B) and "
     "<<ska:.2f>> m²/s (A).",
@@ -285,9 +301,16 @@ say("**At $U$ = 0.35 m/s and $\\varepsilon_s$ = 0.30, with the large bubbles in 
     d=BASE["dax_B"], xd=BASE["X_D_B"], xp=BASE["X_plug_B"], xw=BASE["X_wm_B"], psib=BASE["psi_B"],
     xda=BASE["X_D_A"], xpa=BASE["X_plug_A"], xwa=BASE["X_wm_A"], psia=BASE["psi_A"], wb=BASE["wratio_B"],
     wa=BASE["wratio_A"])
-say("The well-mixed conversion lies <<db:.4f>> (B) and <<da:.4f>> (A) below the dispersed one. The cause is "
-    "the computed one only: the dense phase carries the syngas at its solubility, $E = D_{ax}(\\varepsilon_L/m + "
-    "\\varepsilon_{sb})$.", db=BASE["deficit_B"], da=BASE["deficit_A"])
+_ec = {rd: SOLV.case(replace(S.C0, reading=rd)).E() for rd in ("B", "A")}
+_side = {rd: "above" if BASE[f"psi_noM_{rd}"] > 0.5 else "below" for rd in ("B", "A")}
+say("The well-mixed conversion lies <<db:.4f>> (B) and <<da:.4f>> (A) below the dispersed one. The page computes "
+    "two contributions. First, the dense phase carries the syngas at its solubility, $E = D_{ax}(\\varepsilon_L/m + "
+    "\\varepsilon_{sb})$, <<eb:.3f>> $D_{ax}$ (B) and <<ea:.3f>> $D_{ax}$ (A) for CO: without the $1/m_i$, $\\psi$ "
+    "is <<nb:.4f>> (B, <<sb>> 0.5) and <<na:.4f>> (A, <<sa>> 0.5). Second, $E_{CO}$ is <<rb:.3f>> (B) and <<ra:.3f>> "
+    "(A) times $E_{H_2}$: with both at their mean, $\\psi$ is <<qb:.4f>> (B) and <<qa:.4f>> (A). No other cause is "
+    "computed.", db=BASE["deficit_B"], da=BASE["deficit_A"], eb=BASE["Efac_CO_B"], ea=BASE["Efac_CO_A"],
+    nb=BASE["psi_noM_B"], na=BASE["psi_noM_A"], sb=_side["B"], sa=_side["A"], rb=_ec["B"][0] / _ec["B"][1],
+    ra=_ec["A"][0] / _ec["A"][1], qb=BASE["var_psi_equalE"], qa=BASE["var_psi_equalE_A"])
 
 # %%
 _t = time.time()
@@ -314,7 +337,7 @@ plt.show()
 TIMES["figure"] = time.time() - _t
 
 # %% [markdown]
-# ### R4: how much dispersion the well-mixed conversion needs, the velocity sweep and the CHOSEN alternatives (pymrm)
+# ### R4: how much dispersion the well-mixed conversion needs, the velocity sweep, the alternatives and the range of Fig. 18 (pymrm)
 
 # %%
 say("$\\psi$ = 0.5 is reached at $D_{ax}$ = <<rb:.2f>> m²/s (B) and <<ra:.2f>> m²/s (A), <<qb:.2f>> and <<qa:.2f>> "
@@ -328,11 +351,49 @@ for rd in ("B", "A"):
 display(pd.DataFrame(_rows, columns=["reading", "U [m/s]", "psi at eq. 16"]).pivot(index="U [m/s]",
                                                                                     columns="reading"))
 say("Over $U$ from 0.20 to 0.40 m/s and both readings the largest $\\psi$ is <<m:.4f>>.", m=BASE["psi_U_max"])
-display(pd.DataFrame({k: [BASE[f"var_psi_{k}"]] for k in S.VARIANTS}, index=["psi (B)"]))
-say("Under the CHOSEN alternatives ($\\phi$ stoichiometric <<ps:.3f>> or 0, pore liquid in the dissolved "
-    "inventory, $k_La$ halved or doubled) the largest $\\psi$ is <<m:.4f>>. With SK's recipe at the reactor "
-    "$\\psi$ is <<sb:.4f>> (B) and <<sa:.4f>> (A).",
-    ps=BASE["phi_stoich"], m=BASE["var_psi_max"], sb=BASE["psi_SK_B"], sa=BASE["psi_SK_A"])
+display(pd.DataFrame({k: [BASE[f"var_psi_{k}"], BASE[f"var_psi_{k}_A"]] for k in S.VARIANTS},
+                     index=["psi (B)", "psi (A)"]))
+say("Under the alternatives (CHOSEN: $\\phi$ stoichiometric <<ps:.3f>> or 0, pore liquid in the dissolved "
+    "inventory, $k_La$ halved or doubled; and $E_{CO} = E_{H_2}$ at their mean) the largest $\\psi$ is <<m:.4f>> (B) "
+    "and <<ma:.4f>> (A). With SK's recipe at the reactor $\\psi$ is <<sb:.4f>> (B) and <<sa:.4f>> (A).",
+    ps=BASE["phi_stoich"], m=BASE["var_psi_max"], ma=BASE["var_psi_max_A"], sb=BASE["psi_SK_B"],
+    sa=BASE["psi_SK_A"])
+
+# %% [markdown]
+# **The range of Fig. 18.** The headline holds at one point. Fig. 18 spans $U$ from 0.12 to 0.40 m/s (the
+# $\varepsilon_s$ = 0.20 curve from 0.16 m/s) and four solids fractions; KS's design case is $U$ = 0.3 m/s at 35 vol.%
+# solids (p. 101). Per curve and reading: a 7-point scan of $\psi(U)$, every crossing of $\psi$ = 0.5 by `find_roots`,
+# and the largest $\psi$ by a bounded maximisation around the largest scan value. The map uses Richardson on
+# n = 800 and 1600; its value at the headline point is compared below with the page's pair.
+
+# %%
+_es = {f"{es:.2f}": f"es{int(round(es * 100)):03d}" for es in S.FIG18_CURVES}
+display(pd.DataFrame([(es, rd, BASE[f"psi_U035_{t}_{rd}"], BASE[f"psi_Umax_{t}_{rd}"], BASE[f"U_psimax_{t}_{rd}"],
+                       BASE[f"U_half_{t}_{rd}"]) for es, t in _es.items() for rd in ("B", "A")],
+                     columns=["eps_s", "reading", "psi at U 0.35", "largest psi", "U of largest psi",
+                              "U at psi = 0.5"]).set_index(["eps_s", "reading"]))
+_flip = {rd: [es for es, t in _es.items() if BASE[f"psi_Umax_{t}_{rd}"] > 0.5] for rd in ("B", "A")}
+_near = {rd: max((BASE[f"psi_Umax_{t}_{rd}"], es) for es, t in _es.items() if es not in _flip[rd])
+         for rd in ("B", "A")}
+for rd in ("B", "A"):     # one crossing, psi above 0.5 below it: the flip region is U below the root
+    assert BASE[f"n_half_es020_{rd}"] == 1 and BASE[f"psi_Umax_es020_{rd}"] > 0.5
+    assert len(_flip[rd]) == BASE[f"n_curves_flip_{rd}"]
+say("At $U$ = 0.35 m/s the largest $\\psi$ over the four solids fractions is <<mb:.4f>> (B) and <<ma:.4f>> (A), at "
+    "$\\varepsilon_s$ = 0.20. At the design case, $U$ = 0.30 m/s and $\\varepsilon_s$ = 0.35, $\\psi$ is <<db:.4f>> (B) "
+    "and <<da:.4f>> (A). At low velocity and low solids the verdict flips: on the $\\varepsilon_s$ = 0.20 curve "
+    "$\\psi$ = 0.5 at $U$ = <<ub:.4f>> m/s (B) and <<ua:.4f>> m/s (A), and below that velocity the dispersed dense "
+    "phase is nearer well mixed, up to $\\psi$ = <<xb:.4f>> (B) and <<xa:.4f>> (A) at the curve's first velocity, "
+    "0.16 m/s. Curves of Fig. 18 on which $\\psi$ exceeds 0.5 somewhere: $\\varepsilon_s$ = <<fb>> (B) and <<fa>> (A). "
+    "The nearest of the others is $\\varepsilon_s$ = <<nbe>> (B), largest $\\psi$ <<nbv:.5f>>, <<nbg:.1e>> short of 0.5, "
+    "and $\\varepsilon_s$ = <<nae>> (A), <<nav:.4f>>. The map's Richardson pair moves $\\psi$ at the headline point "
+    "by <<dm:.1e>> (B) against the page's pair.",
+    mb=BASE["psi_U035_max_B"], ma=BASE["psi_U035_max_A"], db=BASE["psi_design_B"], da=BASE["psi_design_A"],
+    ub=BASE["U_half_es020_B"], ua=BASE["U_half_es020_A"], xb=BASE["psi_Umax_es020_B"],
+    xa=BASE["psi_Umax_es020_A"], fb=", ".join(_flip["B"]), fa=", ".join(_flip["A"]), nbe=_near["B"][1],
+    nbv=_near["B"][0], nbg=0.5 - _near["B"][0], nae=_near["A"][1], nav=_near["A"][0],
+    dm=abs(BASE["psi_U035_es030_B"] - BASE["psi_B"]))
+assert all(BASE[f"psi_U035_max_{rd}"] == BASE[f"psi_U035_es020_{rd}"] for rd in ("B", "A"))
+assert BASE["U_psimax_es020_B"] == S.FIG18_CURVES[0.20][0] == BASE["U_psimax_es020_A"]
 
 # %% [markdown]
 # ### R5: a 0.38 m pilot column (CHOSEN hypothetical, pymrm)
@@ -343,9 +404,13 @@ say("Under the CHOSEN alternatives ($\\phi$ stoichiometric <<ps:.3f>> or 0, pore
 
 # %%
 say("At 0.38 m eq. 16 gives <<d:.4f>> m²/s and the conversion is <<x:.4f>>, <<s:.4f>> above the 7 m column "
-    "(reading B).", d=BASE["pilot_dax"], x=BASE["pilot_X"], s=BASE["pilot_shift"])
+    "(reading B). Under reading A it is <<xa:.4f>>, <<sa:.4f>> above, short of the 0.01 of C12: the whole gap "
+    "between the plug-flow and the dispersed conversion of the 7 m column is <<ga:.4f>> there (<<gb:.4f>> under B). "
+    "C12 holds for reading B only.", d=BASE["pilot_dax"], x=BASE["pilot_X"], s=BASE["pilot_shift"],
+    xa=BASE["pilot_X_A"], sa=BASE["pilot_shift_A"], ga=BASE["pilot_gap_A"], gb=BASE["pilot_gap"])
+assert BASE["pilot_shift_A"] < 0.01 <= BASE["pilot_shift"]
 print(f"d_b/D_T at 0.38 m: {SOLV.case(replace(S.C0, D_T=S.PILOT_DT)).h['db'] / S.PILOT_DT:.4f}; "
-      f"eps_b difference to 7 m: {BASE['pilot_eb_diff']:.1e}")
+      f"eps_b difference to 7 m: {max(BASE['pilot_eb_diff'], BASE['pilot_eb_diff_A']):.1e} (A and B)")
 
 # %% [markdown]
 # ## Validation
@@ -354,18 +419,22 @@ print(f"d_b/D_T at 0.38 m: {SOLV.case(replace(S.C0, D_T=S.PILOT_DT)).h['db'] / S
 #   every $D_{ax}$ and every $n$; it holds for any conservative model of the class and tests the assembly.
 # - **V2 linear surrogate.** $\phi = 0$, $R = k\,p_{CO}$: the CO equations are linear and decouple; pymrm against the
 #   eigenmode solution.
-# - **V3 nonlinear.** pymrm against scipy `solve_bvp` (tol 1e-9) at the test condition, both readings.
+# - **V3 nonlinear.** pymrm against scipy `solve_bvp` (tol 1e-9) at the test condition, both readings. The two
+#   routes share the closures and the kinetics functions of `Case` (and solve_bvp starts from the pymrm profile at
+#   n = 400); the discretisation, the boundary treatment and the solver are separate. The check table's dispersed
+#   rows are met through this route (see the check-value lines of the implementation).
 # - **V4 limits.** pymrm at $D_{ax}$ = 1e4 against the well-mixed route (first order in $1/D_{ax}$); pymrm at
 #   $E = 0$ against the plug-flow IVP.
 # - **V5 orders and balance.** Observed orders on the ladder n = 50 to 3200 (first-order upwind), and the syngas
 #   balance of every solve (an identity of the conservative scheme).
 
 # %%
-say("Zero order: largest relative deviation <<z:.1e>> over three $D_{ax}$ and seven grids. Linear surrogate: "
-    "pymrm Richardson <<lr:.9f>> against the eigenmode <<le:.9f>> (gap <<lg:.1e>>). solve_bvp: gap <<bg:.1e>> "
-    "(largest over A and B). Well-mixed limit: gap <<wg:.1e>> at $D_{ax}$ = 1e4 (B). Plug limit: gap <<pg:.1e>>. "
-    "Observed orders: <<o1:.4f>> to <<o2:.4f>> over the four finest triples of three quantities; largest balance "
-    "<<bal:.1e>>, the finest grid difference <<fd:.1e>>.",
+say("Zero order: relative deviation at most 1e-10 (here <<z:.1e>>) over three $D_{ax}$ and seven grids. Linear "
+    "surrogate: pymrm Richardson <<lr:.7f>> against the eigenmode <<le:.7f>> (gap at most 1e-7, here <<lg:.1e>>). "
+    "solve_bvp: gap at most 1e-7 (here <<bg:.1e>>, largest over A and B). Well-mixed limit: gap <<wg:.1e>> at "
+    "$D_{ax}$ = 1e4 (B). Plug limit: gap at most 1e-6 (here <<pg:.1e>>). Observed orders: <<o1:.4f>> to <<o2:.4f>> "
+    "over the four finest triples of three quantities; balance at most 1e-12 (here <<bal:.1e>>), the finest grid "
+    "difference <<fd:.1e>>.",
     z=BASE["zero_dev"], lr=BASE["lin_rich_ks"], le=BASE["lin_exact_ks"], lg=BASE["lin_gap"],
     bg=BASE["bvp_gap_max"], wg=BASE["wm_route_gap"], pg=BASE["plug_gap_max"], o1=BASE["orders_min"],
     o2=BASE["orders_max"], bal=BASE["balance_max"], fd=BASE["finest_diff_min"])
@@ -387,9 +456,11 @@ bnd("deficit_min_AB", 0.01, note="C6: well-mixed deficit of at least one point f
 bnd("wratio_max_AB", hi=0.75, note="C7: dissolved CO top/bottom at most 0.75 for A and B")
 bnd("dax_half_ratio_min", 2.0, note="C8: psi = 0.5 needs more than twice eq. 16, A and B")
 bnd("psi_U_max", hi=0.45, note="C9: U 0.20-0.40, A and B")
-bnd("var_psi_max", hi=0.45, note="C10: the five CHOSEN alternatives (B)")
+bnd("var_psi_max", hi=0.45, note="C10: the six alternatives (B)")
+bnd("var_psi_max_A", hi=0.45, note="C10: the six alternatives (A)")
 bnd("psi_SK_max_AB", hi=0.1, note="C11: SK recipe at the reactor, A and B")
-bnd("pilot_shift", 0.01, note="C12: 0.38 m pilot minus 7 m, B")
+bnd("pilot_shift", 0.01, note="C12: 0.38 m pilot minus 7 m, B (fails under A: pilot_shift_A)")
+bnd("psi_U035_max_AB", hi=0.45, note="C19: psi at U 0.35 on every Fig. 18 solids fraction, A and B")
 bnd("zero_dev", hi=1e-10, basis="identity", note="C13: zero-order identity, 3 D_ax x 7 grids")
 bnd("lin_gap", hi=1e-7, basis="tolerance", note="C14: pymrm Richardson against the eigenmode form")
 bnd("bvp_gap_max", hi=1e-7, basis="tolerance", note="C15: pymrm Richardson against solve_bvp tol 1e-9")
@@ -404,8 +475,14 @@ for n_ in ("dax_10m", "recipe_ratio_10m", "sk_dax_A", "sk_dax_B", "Efac_CO_A", "
            "wm_es030_U040_B", "X_wm_A", "X_wm_B", "X_plug_A", "X_plug_B", "X_D_A", "X_D_B", "dax_A", "dax_B",
            "psi_A", "psi_B", "deficit_A", "deficit_B", "wratio_A", "wratio_B", "dax_half_A", "dax_half_B",
            "dax_half_ratio_A", "dax_half_ratio_B", "psi_SK_A", "psi_SK_B", "pilot_dax", "pilot_X", "phi_stoich",
-           "lin_rich_ks", "lin_exact_ks", "pitch_N6000", "tube_frac_N6000", "asf_c10_c5"):
+           "lin_rich_ks", "lin_exact_ks", "pitch_N6000", "tube_frac_N6000", "asf_c10_c5",
+           "psi_noM_A", "psi_noM_B", "var_psi_equalE", "var_psi_equalE_A", "pilot_X_A", "pilot_shift_A",
+           "psi_design_A", "psi_design_B", "psi_U035_max_A", "psi_U035_max_B", "U_half_es020_A", "U_half_es020_B",
+           "psi_Umax_es020_A", "psi_Umax_es020_B", "psi_Umax_es025_B", "psi_Umax_es025_A"):
     claims.value(n_, BASE[n_], rtol=1e-6)
+for rd_ in ("A", "B"):
+    claims.exact(f"n_curves_flip_{rd_}", BASE[f"n_curves_flip_{rd_}"],
+                 note=f"Fig. 18 curves with psi above 0.5 somewhere in their U range ({rd_})")
 claims.exact("n_points", BASE["n_points"], structural=True, note="the scoring set: 20 of the 27 reads")
 _marg = [("C1", min(BASE["dax_7m"] - 9.5, 10.5 - BASE["dax_7m"])), ("C2", min(BASE["DF"] - 0.425, 0.435 - BASE["DF"])),
          ("C3", min(BASE["sk_dax_10m"] - 3.5, 4.5 - BASE["sk_dax_10m"])), ("C4", BASE["rms_gap"] - 0.03),
@@ -414,18 +491,40 @@ _marg = [("C1", min(BASE["dax_7m"] - 9.5, 10.5 - BASE["dax_7m"])), ("C2", min(BA
          ("C9", 0.45 - BASE["psi_U_max"]), ("C10", 0.45 - BASE["var_psi_max"]),
          ("C11", 0.1 - BASE["psi_SK_max_AB"]), ("C11 (A only)", 0.1 - BASE["psi_SK_A"]),
          ("C12", BASE["pilot_shift"] - 0.01)]
+_marg.append(("C19", 0.45 - BASE["psi_U035_max_AB"]))
 print("verdict margins: " + "; ".join(f"{k} {v:.4g}" for k, v in _marg))
 assert all(v > 0 for _, v in _marg)
+_psiU = {rd: max([BASE[f"psi_{rd}"]] + [BASE[f"psi_{rd}_U{int(round(U * 100)):03d}"] for U in S.U_SWEEP])
+         for rd in ("A", "B")}
+_sfx = {"A": "_A", "B": ""}
+VERDICTS = {   # verdict: (the value per reading, the test)
+    "C5": ({rd: BASE[f"psi_{rd}"] for rd in "AB"}, lambda v: v < 0.5),
+    "C6": ({rd: BASE[f"deficit_{rd}"] for rd in "AB"}, lambda v: v >= 0.01),
+    "C7": ({rd: BASE[f"wratio_{rd}"] for rd in "AB"}, lambda v: v <= 0.75),
+    "C8": ({rd: BASE[f"dax_half_ratio_{rd}"] for rd in "AB"}, lambda v: v >= 2.0),
+    "C9": (_psiU, lambda v: v <= 0.45),
+    "C10": ({rd: BASE[f"var_psi_max{_sfx[rd]}"] for rd in "AB"}, lambda v: v <= 0.45),
+    "C11": ({rd: BASE[f"psi_SK_{rd}"] for rd in "AB"}, lambda v: v <= 0.1),
+    "C12": ({rd: BASE[f"pilot_shift{_sfx[rd]}"] for rd in "AB"}, lambda v: v >= 0.01),
+    "C19": ({rd: BASE[f"psi_U035_max_{rd}"] for rd in "AB"}, lambda v: v <= 0.45)}
+_both = [k for k, (v, t) in VERDICTS.items() if t(v["A"]) and t(v["B"])]
+_bonly = [k for k, (v, t) in VERDICTS.items() if t(v["B"]) and not t(v["A"])]
+assert len(_both) + len(_bonly) == len(VERDICTS), "a verdict fails under reading B"
+print(f"Hold under both readings: {', '.join(_both)}. Hold under reading B only: "
+      + ", ".join(f"{k} (A: {VERDICTS[k][0]['A']:.4f})" for k in _bonly) + ".")
 
 # %% [markdown]
 # ### The break table
 #
 # Each row injects one defect through a configuration field, everywhere that field enters, and reruns the studies
-# that read it. A row that applies a defect to one route only says so in its label.
+# that read it. A row that applies a defect to one route only says so in its label. Of R4's map of Fig. 18, the
+# points at 0.35 m/s and at the design case are rerun by the three rows that change the dispersion (eq. 15, the
+# $D_T$ exponent, $E_i$ without $1/m_i$), and the scan of the curves only by the eq. 15 row; the other rows keep
+# their baseline values, so they test nothing of the map.
 
 # %%
 ROWS = [  # (label, configuration, studies that read the field)
-    ("eq. 15 with nu_L = mu_L/rho_L of Table 1", replace(S.C0, nu_table=True), "dispersion"),
+    ("eq. 15 with nu_L = mu_L/rho_L of Table 1", replace(S.C0, nu_table=True), "dispersion_map"),
     ("syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11", replace(S.C0, rho_ideal=True), "all"),
     ("SK recipe with DF of eq. 11 in V_b", replace(S.C0, sk_df=True), "sk_recipe"),
     ("Fig. 18 score: both readings computed as A", replace(S.C0, score_as="A"), "score"),
@@ -474,8 +573,8 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # **What the page does not claim.** That Figs 18-20 or the conversions of [44] are wrong by the deficit, or which
 # hydrodynamics [44] used (reading B only scores better). Anything about the catalyst distribution, solids gradients
 # or temperature. That the dispersion model is the paper's: it is CHOSEN from the paper's statements. That SK computed
-# their 4 m2/s with eqs 3-7. Generality beyond Table 1, $U$ from 0.20 to 0.40 m/s, $\varepsilon_s$ = 0.30 and the one
-# pilot point. The effective Péclet number as a criterion: it is shown for orientation only.
+# their 4 m2/s with eqs 3-7. Generality beyond Table 1, the velocities and solids fractions of R4 (the range of
+# Fig. 18 and the design case) and the one pilot point. The effective Péclet number as a criterion: it is shown for orientation only.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -485,7 +584,9 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # molar flux with a constant upwind operator, and a dense phase per species with a Danckwerts inlet, in one Newton
 # system on an `(n, 2, 2)` layout with a `NumJac` block per cell, plus the cell ladder (`checks.observed_orders`) and
 # the $\psi = 0.5$ root (`checks.find_roots`). The paper computes no reactor at finite dispersion; the page's
-# finite-dispersion results rest on the CHOSEN model.
+# finite-dispersion results rest on the CHOSEN model. `F2.3` models [44] with a well-mixed dense phase; this page tests
+# that assumption at the source's $D_{ax}$ and adds the pilot shift. `F2.1`: Deckwer's liquid dispersion without FT
+# kinetics.
 
 # %% [markdown]
 # ## Reuse

@@ -17,11 +17,14 @@ C0 = M.Config()
 N_FINE = (1600, 3200)                          # Richardson pair (first order)
 LADDER = (50, 100, 200, 400, 800, 1600, 3200)
 U_SWEEP = (0.20, 0.25, 0.30, 0.40)
-VARIANTS = {   # CHOSEN alternatives of C10 (reading B)
+VARIANTS = {   # alternatives of C10 (both readings)
     "phi_stoich": dict(phi="stoich"), "phi_zero": dict(phi=0.0), "pore_liquid": dict(pore=True),
-    "kla_half": dict(kla_fac=0.5), "kla_double": dict(kla_fac=2.0)}
+    "kla_half": dict(kla_fac=0.5), "kla_double": dict(kla_fac=2.0), "equalE": dict(e_equal=True)}
 FIG18_U = (0.12, 0.20, 0.30, 0.35, 0.398)      # scoring set: the first column of each curve, then these
 PILOT_DT = 0.38
+DESIGN = dict(U=0.30, eps_s=0.35)              # KS p. 101: the design case, 0.3 m/s and 35 vol.% solids
+FIG18_CURVES = {0.20: (0.16, 0.40), 0.25: (0.12, 0.40), 0.30: (0.12, 0.40), 0.35: (0.12, 0.40)}  # eps_s: U range
+N_MAP = (800, 1600)                            # Richardson pair of the Fig. 18 map (runtime; V-checked at one point)
 
 
 def printed(df):
@@ -42,6 +45,7 @@ class Solver:
         self.p = p
         self.cases, self.wm, self.fv = {}, {}, {}
         self.its, self.restarts = [], 0
+        self.wm_retries = 0            # well-mixed starts rejected (non-physical root), summed over cases
         self.max_balance = 0.0
 
     def case(self, cfg):
@@ -52,6 +56,7 @@ class Solver:
     def well_mixed(self, cfg):
         if cfg not in self.wm:
             self.wm[cfg] = M.well_mixed(self.case(cfg))
+            self.wm_retries += self.wm[cfg]["retries"]
         return self.wm[cfg]
 
     def plug(self, cfg):
@@ -101,10 +106,14 @@ class Solver:
             self.fv[key] = M.bvp(c, zz, np.vstack([yy.T, xx.T, gg.T]), dax=dax)
         return self.fv[key]
 
-    def rich(self, cfg, dax, field="chi"):
-        """Richardson (first order) of a result from the pair N_FINE."""
-        a, b = (self.fv_solve(cfg, n, dax)[field] for n in N_FINE)
+    def rich(self, cfg, dax, field="chi", pair=N_FINE):
+        """Richardson (first order) of a result from a pair of grids (default N_FINE)."""
+        a, b = (self.fv_solve(cfg, n, dax)[field] for n in pair)
         return 2.0 * b - a
+
+    def psi(self, cfg, pair=N_FINE):
+        """psi at the configuration's own eq. 16 value."""
+        return psi_of(self.plug(cfg), self.rich(cfg, self.case(cfg).dax, pair=pair), self.well_mixed(cfg)["chi"])
 
 
 def psi_of(xp, xd, xw):
@@ -202,6 +211,8 @@ def r3(p, cfg, S):
         xd = S.rich(cf, c.dax)
         out[f"X_wm_{rd}"], out[f"X_plug_{rd}"], out[f"X_D_{rd}"] = xw["chi"], xp, xd
         out[f"psi_{rd}"] = psi_of(xp, xd, xw["chi"])
+        cfn = replace(cf, e_no_m="all")             # E_i without 1/m_i, every route (the solubility cause removed)
+        out[f"psi_noM_{rd}"] = psi_of(xp, S.rich(cfn, S.case(cfn).dax), xw["chi"])
         out[f"deficit_{rd}"] = xd - xw["chi"]
         out[f"wratio_{rd}"] = S.rich(cf, c.dax, "xco_ratio")
         lo = [S.fv_solve(cf, n, c.dax)["fv"].faces()[0][2] for n in N_FINE]
@@ -270,32 +281,82 @@ def r4_sweep(p, cfg, S):
 
 
 def r4_variants(p, cfg, S):
-    """The CHOSEN alternatives of C10 at the test condition, reading B."""
+    """The alternatives of C10 at the test condition, both readings (reading A with the suffix _A)."""
     out = {}
-    for name, kw in VARIANTS.items():
-        kw = dict(kw)
-        if kw.get("phi") == "stoich":
-            kw["phi"] = phi_stoich(p, cfg.phi_water_liquid)
-        cf = replace(cfg, reading="B", **kw)
-        c = S.case(cf)
-        xw = S.well_mixed(cf)["chi"]
-        xp = S.plug(cf)
-        xd = S.rich(cf, c.dax)
-        out[f"var_X_{name}"], out[f"var_psi_{name}"] = xd, psi_of(xp, xd, xw)
-    out["var_psi_max"] = max(v for k, v in out.items() if k.startswith("var_psi_"))
+    for rd, suf in (("B", ""), ("A", "_A")):
+        for name, kw in VARIANTS.items():
+            kw = dict(kw)
+            if kw.get("phi") == "stoich":
+                kw["phi"] = phi_stoich(p, cfg.phi_water_liquid)
+            cf = replace(cfg, reading=rd, **kw)
+            c = S.case(cf)
+            xw = S.well_mixed(cf)["chi"]
+            xp = S.plug(cf)
+            xd = S.rich(cf, c.dax)
+            out[f"var_X_{name}{suf}"], out[f"var_psi_{name}{suf}"] = xd, psi_of(xp, xd, xw)
+        out[f"var_psi_max{suf}"] = max(out[f"var_psi_{name}{suf}"] for name in VARIANTS)
+    return out
+
+
+def r4_points(p, cfg, S):
+    """psi at the design case and at U = 0.35 m/s on every solids fraction of Fig. 18, both readings (N_MAP)."""
+    out = {}
+    for rd in ("B", "A"):
+        out[f"psi_design_{rd}"] = S.psi(replace(cfg, reading=rd, **DESIGN), pair=N_MAP)
+        for es in FIG18_CURVES:
+            out[f"psi_U035_es{int(round(es * 100)):03d}_{rd}"] = S.psi(replace(cfg, reading=rd, U=0.35, eps_s=es),
+                                                                       pair=N_MAP)
+        out[f"psi_U035_max_{rd}"] = max(out[f"psi_U035_es{int(round(es * 100)):03d}_{rd}"] for es in FIG18_CURVES)
+    out["psi_U035_max_AB"] = max(out["psi_U035_max_A"], out["psi_U035_max_B"])
+    return out
+
+
+def r4_range(p, cfg, S):
+    """psi over the velocities of each Fig. 18 curve, both readings (N_MAP).
+
+    Per curve: a 7-point scan of psi(U) over the curve's U range, every crossing of psi = 0.5 by find_roots, and
+    the largest psi from a bounded maximisation around the largest scan value.
+    """
+    from scipy.optimize import minimize_scalar
+    out = {}
+    for rd in ("B", "A"):
+        for es, (lo, hi) in FIG18_CURVES.items():
+            tag = f"es{int(round(es * 100)):03d}_{rd}"
+            f = lambda U: S.psi(replace(cfg, reading=rd, U=U, eps_s=es), pair=N_MAP)    # noqa: E731
+            us = np.linspace(lo, hi, 7)
+            vals = np.array([f(u) for u in us])
+            res = find_roots(lambda U: f(U) - 0.5, lo, hi, n_scan=7, xtol=1e-6)
+            if res["failed"] or (len(res["roots"]) > 1 and cfg == C0):
+                raise RuntimeError(f"psi = 0.5 on eps_s {es} ({rd}): {res['message']}")
+            out[f"n_half_{tag}"] = len(res["roots"])
+            out[f"U_half_{tag}"] = res["roots"][0] if len(res["roots"]) == 1 else np.nan   # nan: none, or several
+            i = int(np.argmax(vals))
+            if 0 < i < len(us) - 1:
+                m = minimize_scalar(lambda U: -f(U), bounds=(us[i - 1], us[i + 1]), method="bounded",
+                                    options={"xatol": 1e-5})
+                out[f"psi_Umax_{tag}"], out[f"U_psimax_{tag}"] = max(-m.fun, vals[i]), m.x
+            else:                                   # at the end of the curve's range: at or beyond it
+                out[f"psi_Umax_{tag}"], out[f"U_psimax_{tag}"] = vals[i], us[i]
+        out[f"n_curves_flip_{rd}"] = sum(out[f"psi_Umax_es{int(round(es * 100)):03d}_{rd}"] > 0.5
+                                         for es in FIG18_CURVES)
     return out
 
 
 # ------------------------------------------------------------------ R5: pilot column (CHOSEN hypothetical)
 def r5(p, cfg, S):
-    """The same H, U and eps_s at D_T = 0.38 m with eq. 16 at that diameter, reading B."""
-    cf = replace(cfg, reading="B", D_T=PILOT_DT)
-    c = S.case(cf)
-    c7 = S.case(replace(cfg, reading="B"))
-    xd = S.rich(cf, c.dax)
-    x7 = S.rich(replace(cfg, reading="B"), c7.dax)
-    return dict(pilot_sf=c.h["sf"], pilot_sf7=c7.h["sf"], pilot_dax=c.dax, pilot_X=xd, pilot_shift=xd - x7,
-                pilot_eb_diff=abs(c.h["eb"] - c7.h["eb"]))
+    """The same H, U and eps_s at D_T = 0.38 m with eq. 16 at that diameter, both readings (A with suffix _A)."""
+    out = {}
+    for rd, suf in (("B", ""), ("A", "_A")):
+        cf = replace(cfg, reading=rd, D_T=PILOT_DT)
+        c = S.case(cf)
+        c7 = S.case(replace(cfg, reading=rd))
+        xd = S.rich(cf, c.dax)
+        x7 = S.rich(replace(cfg, reading=rd), c7.dax)
+        out.update({f"pilot_sf{suf}": c.h["sf"], f"pilot_sf7{suf}": c7.h["sf"], f"pilot_dax{suf}": c.dax,
+                    f"pilot_X{suf}": xd, f"pilot_shift{suf}": xd - x7,
+                    f"pilot_eb_diff{suf}": abs(c.h["eb"] - c7.h["eb"]),
+                    f"pilot_gap{suf}": S.plug(cf) - x7})    # the whole plug-to-dispersed gap of the 7 m column
+    return out
 
 
 # ------------------------------------------------------------------ validations
@@ -375,17 +436,24 @@ def v_wm(p, cfg, S):
 
 
 # ------------------------------------------------------------------ check table rows
-def check_rows(p, R, S):
+def check_rows(p, R, S, route="bvp"):
     """The page's value for every row of data/check_values.csv.
 
-    Rows of the dispersed model come from the page's solve_bvp route (the route the check script used);
-    the pymrm values are compared with that route in C15 and over every point here (``fv_vs_bvp``).
+    Rows of the dispersed model come from the page's solve_bvp route (``route="bvp"``, the route the check script
+    used) or from the pymrm Richardson values (``route="fv"``); the pymrm values are compared with the solve_bvp
+    route in C15 and over every dispersed point here (``fv_vs_bvp``).
     """
     v, gaps = {}, []
 
+    def solve(cfg, dax):
+        if route == "bvp":
+            return S.bvp(cfg, dax)
+        lo = [S.fv_solve(cfg, n, dax)["fv"].faces()[0][2] for n in N_FINE]
+        return dict(chi=S.rich(cfg, dax), xco_ratio=S.rich(cfg, dax, "xco_ratio"), xco_0=2 * lo[1] - lo[0])
+
     def disp(cfg, dax):
-        b = S.bvp(cfg, dax)
-        gaps.append(abs(S.rich(cfg, dax) - b["chi"]))
+        b = solve(cfg, dax)
+        gaps.append(abs(S.rich(cfg, dax) - S.bvp(cfg, dax)["chi"]))
         return b
 
     def psi_b(cfg, xd):
@@ -422,10 +490,10 @@ def check_rows(p, R, S):
         v[f"m_{rd}_X_DaxSK"], v[f"m_{rd}_psi_DaxSK"] = bs["chi"], psi_b(cf, bs["chi"])
         v[f"m_{rd}_X_Dax1e4"] = disp(cf, 1e4)["chi"]
         v[f"m_{rd}_wCO_wellmixed_over_feed"] = R[f"wwm_{rd}"]
-        f = lambda lg: psi_b(cf, S.bvp(cf, 10.0 ** lg)["chi"]) - 0.5    # noqa: E731
+        f = lambda lg: psi_b(cf, solve(cf, 10.0 ** lg)["chi"]) - 0.5    # noqa: E731
         rr = find_roots(f, 0.0, 3.0, n_scan=7, xtol=1e-9)["roots"]
         if len(rr) != 1:
-            raise RuntimeError("solve_bvp route: psi = 0.5 root not unique")
+            raise RuntimeError(f"{route} route: psi = 0.5 root not unique")
         v[f"m_{rd}_Dax_at_psi_half"] = 10.0 ** rr[0]
         for U in U_SWEEP:
             tag, t2 = f"{rd}_U{int(round(U * 100)):03d}", f"m_{rd}_U{int(round(U * 100)):03d}"
@@ -434,6 +502,8 @@ def check_rows(p, R, S):
             v[f"{t2}_X_wellmixed"], v[f"{t2}_X_DaxKS"] = R[f"Xwm_{tag}"], bu["chi"]
             v[f"{t2}_X_plug"], v[f"{t2}_psi_DaxKS"] = R[f"Xp_{tag}"], psi_b(cu, bu["chi"])
     for name, kw in VARIANTS.items():
+        if name == "equalE":                    # a diagnostic of the page; the check table has no row for it
+            continue
         kw = dict(kw)
         if kw.get("phi") == "stoich":
             kw["phi"] = phi_stoich(p)
@@ -443,7 +513,7 @@ def check_rows(p, R, S):
     cp, c7 = replace(C0, D_T=PILOT_DT), C0
     xp_ = disp(cp, S.case(cp).dax)["chi"]
     v["m_pilot038_B_sf"], v["m_pilot038_B_X_DaxKS"] = R["pilot_sf"], xp_
-    v["m_pilot038_B_X_minus_7m"] = xp_ - S.bvp(c7, S.case(c7).dax)["chi"]
+    v["m_pilot038_B_X_minus_7m"] = xp_ - solve(c7, S.case(c7).dax)["chi"]
     v["id_zero_order_X_exact"] = R["zero_closed"]
     cz = replace(C0, rate="zero")
     for tag, dax in (("1e+04", 1e4), ("10.26", S.case(cz).dax), ("1", 1.0)):
@@ -465,11 +535,14 @@ def run_all(p, cfg, fig18, S=None, only=None):
                "variants": lambda: r4_variants(p, cfg, S), "r5": lambda: r5(p, cfg, S),
                "ident": lambda: v_identities(p, cfg, S), "linear": lambda: v_linear(p, cfg, S),
                "bvp": lambda: v_bvp(p, cfg, S), "orders": lambda: v_orders(p, cfg, S),
-               "wm": lambda: v_wm(p, cfg, S)}
+               "wm": lambda: v_wm(p, cfg, S), "points": lambda: r4_points(p, cfg, S),
+               "range": lambda: r4_range(p, cfg, S)}
     out = {}
     for k, f in studies.items():
         if only is None or k in only:
+            n0 = S.wm_retries
             out.update(f())
+            out[f"wm_retries_{k}"] = S.wm_retries - n0     # well-mixed starts rejected in this study
     return out, S
 
 
@@ -493,7 +566,8 @@ STUDY_SETS = {
     "score": ("r2",),
     "pymrm": ("r3", "root", "sweep", "variants", "r5", "ident", "linear", "bvp", "orders", "wm"),
 }
-STUDY_SETS["dispersion"] = ("r1",) + STUDY_SETS["pymrm"]
+STUDY_SETS["dispersion"] = ("r1",) + STUDY_SETS["pymrm"] + ("points",)     # the map's points at 0.35 m/s and design
+STUDY_SETS["dispersion_map"] = STUDY_SETS["dispersion"] + ("range",)       # the scan of the Fig. 18 curves
 STUDY_SETS["all"] = ("r1", "r2") + STUDY_SETS["pymrm"]
 STUDY_SETS["well_mixed"] = ("r2", "r3", "root", "sweep", "variants", "wm")
 STUDY_SETS["plug"] = ("r3", "root", "sweep", "variants")

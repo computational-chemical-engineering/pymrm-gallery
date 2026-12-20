@@ -77,10 +77,17 @@
     },
     "var_psi_max": {
       "kind": "bound",
-      "value": 0.30976245265329755,
+      "value": 0.3708828591635341,
       "max": 0.45,
       "basis": "chosen",
-      "note": "C10: the five CHOSEN alternatives (B)"
+      "note": "C10: the six alternatives (B)"
+    },
+    "var_psi_max_A": {
+      "kind": "bound",
+      "value": 0.24622055096698722,
+      "max": 0.45,
+      "basis": "chosen",
+      "note": "C10: the six alternatives (A)"
     },
     "psi_SK_max_AB": {
       "kind": "bound",
@@ -94,7 +101,14 @@
       "value": 0.021249263261189033,
       "min": 0.01,
       "basis": "chosen",
-      "note": "C12: 0.38 m pilot minus 7 m, B"
+      "note": "C12: 0.38 m pilot minus 7 m, B (fails under A: pilot_shift_A)"
+    },
+    "psi_U035_max_AB": {
+      "kind": "bound",
+      "value": 0.31715861541791435,
+      "max": 0.45,
+      "basis": "chosen",
+      "note": "C19: psi at U 0.35 on every Fig. 18 solids fraction, A and B"
     },
     "zero_dev": {
       "kind": "bound",
@@ -381,6 +395,96 @@
       "value": 0.8013792857142861,
       "rtol": 1e-06
     },
+    "psi_noM_A": {
+      "kind": "value",
+      "value": 0.41930219145536873,
+      "rtol": 1e-06
+    },
+    "psi_noM_B": {
+      "kind": "value",
+      "value": 0.5548586836344163,
+      "rtol": 1e-06
+    },
+    "var_psi_equalE": {
+      "kind": "value",
+      "value": 0.3708828591635341,
+      "rtol": 1e-06
+    },
+    "var_psi_equalE_A": {
+      "kind": "value",
+      "value": 0.24622055096698722,
+      "rtol": 1e-06
+    },
+    "pilot_X_A": {
+      "kind": "value",
+      "value": 0.5465243867909708,
+      "rtol": 1e-06
+    },
+    "pilot_shift_A": {
+      "kind": "value",
+      "value": 0.003986339293637675,
+      "rtol": 1e-06
+    },
+    "psi_design_A": {
+      "kind": "value",
+      "value": 0.16861535933402108,
+      "rtol": 1e-06
+    },
+    "psi_design_B": {
+      "kind": "value",
+      "value": 0.28635409336783035,
+      "rtol": 1e-06
+    },
+    "psi_U035_max_A": {
+      "kind": "value",
+      "value": 0.20713280210850557,
+      "rtol": 1e-06
+    },
+    "psi_U035_max_B": {
+      "kind": "value",
+      "value": 0.31715861541791435,
+      "rtol": 1e-06
+    },
+    "U_half_es020_A": {
+      "kind": "value",
+      "value": 0.178140234355372,
+      "rtol": 1e-06
+    },
+    "U_half_es020_B": {
+      "kind": "value",
+      "value": 0.2118869344407173,
+      "rtol": 1e-06
+    },
+    "psi_Umax_es020_A": {
+      "kind": "value",
+      "value": 0.5502089264496574,
+      "rtol": 1e-06
+    },
+    "psi_Umax_es020_B": {
+      "kind": "value",
+      "value": 0.5898705126496542,
+      "rtol": 1e-06
+    },
+    "psi_Umax_es025_B": {
+      "kind": "value",
+      "value": 0.4999748951559728,
+      "rtol": 1e-06
+    },
+    "psi_Umax_es025_A": {
+      "kind": "value",
+      "value": 0.49415645236510103,
+      "rtol": 1e-06
+    },
+    "n_curves_flip_A": {
+      "kind": "exact",
+      "value": 1,
+      "note": "Fig. 18 curves with psi above 0.5 somewhere in their U range (A)"
+    },
+    "n_curves_flip_B": {
+      "kind": "exact",
+      "value": 1,
+      "note": "Fig. 18 curves with psi above 0.5 somewhere in their U range (B)"
+    },
     "n_points": {
       "kind": "exact",
       "value": 20,
@@ -432,6 +536,12 @@
     "var_psi_max": [
       "eqs 16 and SK with D_T squared (dimensional slip)",
       "E_i without 1/m_i, every route",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped"
+    ],
+    "var_psi_max_A": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route",
       "pymrm route only: E_i without 1/m_i"
     ],
     "psi_SK_max_AB": [
@@ -445,6 +555,10 @@
       "b x 10 in eq. 19 (zero-order regime)",
       "pilot column with the 7 m D_ax",
       "pymrm route only: H2 consumed 1.9 per CO"
+    ],
+    "psi_U035_max_AB": [
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route"
     ],
     "zero_dev": [
       "pymrm route only: H2 consumed 1.9 per CO"
@@ -764,6 +878,112 @@
     ],
     "asf_c10_c5": [
       "chain growth 0.8 for the printed 0.9"
+    ],
+    "psi_noM_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "psi_noM_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "var_psi_equalE": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "var_psi_equalE_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "pymrm route only: central face values",
+      "well-mixed route only: small-bubble outflow dropped",
+      "plug-flow route only: contraction dropped"
+    ],
+    "pilot_X_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pilot column with the 7 m D_ax",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i"
+    ],
+    "pilot_shift_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "syngas density 7.51 kg/m3 (ideal gas) in eqs 9 and 11",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "b x 10 in eq. 19 (zero-order regime)",
+      "E_i without 1/m_i, every route",
+      "pilot column with the 7 m D_ax",
+      "pymrm route only: H2 consumed 1.9 per CO",
+      "pymrm route only: E_i without 1/m_i",
+      "pymrm route only: central face values"
+    ],
+    "psi_design_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route"
+    ],
+    "psi_design_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route"
+    ],
+    "psi_U035_max_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route"
+    ],
+    "psi_U035_max_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1",
+      "eqs 16 and SK with D_T squared (dimensional slip)",
+      "E_i without 1/m_i, every route"
+    ],
+    "U_half_es020_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1"
+    ],
+    "U_half_es020_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1"
+    ],
+    "psi_Umax_es020_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1"
+    ],
+    "psi_Umax_es020_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1"
+    ],
+    "psi_Umax_es025_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1"
+    ],
+    "psi_Umax_es025_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1"
+    ],
+    "n_curves_flip_A": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1"
+    ],
+    "n_curves_flip_B": [
+      "eq. 15 with nu_L = mu_L/rho_L of Table 1"
     ],
     "n_points": []
   },

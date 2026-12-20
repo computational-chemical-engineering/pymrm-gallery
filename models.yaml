@@ -5707,16 +5707,18 @@ models:
     related: [F1.4, F2.2, C2.7, F3.1]
   - id: F2.4
     slug: krishna-sie-slurry-ft-dense-phase-mixing
-    title: "Krishna and Sie (2000): the dense phase of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
+    title: "Krishna and Sie (2000): at 0.35 m/s the dense phase of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
     description: >
       Krishna and Sie justify the well-mixed slurry of their Fischer-Tropsch bubble column model by a liquid
       dispersion coefficient printed as "10 m2/s" for the 7 m reactor. Their correlations reproduce that number, but
       with the large bubbles in plug flow and the dense phase dispersed at that value, in a two-phase model chosen by
-      the page, the syngas conversion at the paper's design velocity lies closer to the plug-flow limit than to the
-      well-mixed one, and the dissolved CO at the top is about half its value at the bottom: the dense phase carries
-      the syngas only at its solubility, so its dispersion acts on the gas balance at only a fifth to a third of its
-      value. The well-mixed conversion is approached only at more than twice the printed dispersion coefficient,
-      under both readings of the large-bubble rise velocity at pressure. pymrm solves the two-phase dispersed
+      the page, the syngas conversion at the velocity of that estimate lies closer to the plug-flow limit than to the
+      well-mixed one, and the dissolved CO at the top is about half (two thirds, A) its value at the bottom. One cause
+      is computed: the dense phase carries the syngas only at its solubility, so its dispersion acts on the gas
+      balance at a fifth to a third of its value; this decides the verdict under one of the two readings of the
+      large-bubble rise velocity at pressure. The well-mixed conversion gets halfway only at more than twice the
+      printed dispersion coefficient, under both readings. At low velocity and solids fraction, within the range of
+      the paper's Fig. 18, the dispersed dense phase is nearer well mixed. pymrm solves the two-phase dispersed
       reactor; the hydrodynamic and dispersion correlations are evaluated in numpy.
     section: F
     status: planned

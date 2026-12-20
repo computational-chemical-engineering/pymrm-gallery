@@ -47,3 +47,11 @@ def test_stored_claim():
     """The stored psi (reading B) against the check table's value."""
     ref, _ = _check("m_B_psi_DaxKS")
     assert abs(load_claims(PAGE)["psi_B"] - ref) < 1e-6
+
+
+def test_well_mixed_physical_root():
+    """At reading B, U 0.16 m/s and eps_s 0.30 the first start converges to x < 0: the guard takes the physical root."""
+    from dataclasses import replace
+    r = M.well_mixed(M.Case(_p(), replace(S.C0, U=0.16)))
+    assert r["retries"] >= 1 and all(0.0 < v < 1.0 for v in r["x"])
+    assert abs(r["chi"] - 0.89892) < 1e-4

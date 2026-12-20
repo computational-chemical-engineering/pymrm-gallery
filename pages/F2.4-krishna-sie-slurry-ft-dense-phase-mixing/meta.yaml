@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: F2.4
 slug: krishna-sie-slurry-ft-dense-phase-mixing
-title: "Krishna and Sie (2000): the dense phase of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
+title: "Krishna and Sie (2000): at 0.35 m/s the dense phase of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
 section: F
 status: planned
 tier: T1
@@ -47,7 +47,7 @@ datasets:
   - check_values.csv
 
 validation:
-  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result; the dispersed rows through the page's solve_bvp route, which the pymrm conversions match within the C15 tolerance"
   - "zero-order identity at three dispersion coefficients and every grid; linear surrogate against its eigenmode solution"
   - "pymrm against scipy solve_bvp at the test condition, both readings; limits against the well-mixed and plug-flow routes"
   - "observed orders on the ladder 50 to 3200 cells and the syngas balance of every solve"

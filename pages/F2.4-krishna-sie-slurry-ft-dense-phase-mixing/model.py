@@ -54,6 +54,8 @@ class Config:
         DF of eq. 11 applied in the SK recipe's V_b (break row of C3).
     e_no_m : {"none", "all", "pymrm"}
         Drop the 1/m_i of the dissolved inventory in E_i: nowhere, everywhere, or in the pymrm route only.
+    e_equal : bool
+        E_CO = E_H2 at their mean (an alternative of C10 that removes the species ratio of E).
     b_fac : float
         Factor on b of eq. 19.
     central : bool
@@ -89,6 +91,7 @@ class Config:
     rho_ideal: bool = False
     sk_df: bool = False
     e_no_m: str = "none"
+    e_equal: bool = False
     b_fac: float = 1.0
     central: bool = False
     drop_udf_wm: bool = False
@@ -167,6 +170,18 @@ def feed(p):
     return np.array([syn / (1 + p["H2_CO"]), syn * p["H2_CO"] / (1 + p["H2_CO"])])
 
 
+def dense_dax(p, cfg, h, rho_g):
+    """Liquid axial dispersion coefficient of the configuration's recipe [m2/s].
+
+    Eq. 16 (KS) at the configuration's diameter, or SK's 0.25 V_b D_T with V_b of the hydrodynamics ``h``.
+    """
+    if cfg.dax == "sk":
+        vb_sk = h["vb"] if cfg.reading == "A" or not cfg.sk_df else h["vb"] * density_factor(p, rho_g)
+        return dax_sk(p, vb_sk, cfg.D_T, cfg.dax_dt_pow)
+    d_t = 7.0 if cfg.pilot_dax_7m else cfg.D_T
+    return dax_eq16(p, cfg.U, d_t, nu=p["mu_L"] / p["rho_L"] if cfg.nu_table else None, dt_pow=cfg.dax_dt_pow)
+
+
 class Case:
     """All derived quantities of one :class:`Config`, plus the rate in scaled form."""
 
@@ -190,23 +205,15 @@ class Case:
         self.a, self.b = kinetic_constants(p, cfg.b_fac)
         self.pfac = R_GAS * p["T"] * 1e-5                         # bar per mol/m3
         self.nu = NU
-        if dax is None:
-            if cfg.dax == "sk":
-                vb_sk = (h["vb"] if cfg.reading == "A" or not cfg.sk_df
-                         else h["vb"] * density_factor(p, self.rho_g))
-                dax = dax_sk(p, vb_sk, cfg.D_T, cfg.dax_dt_pow)
-            else:
-                d_t = 7.0 if cfg.pilot_dax_7m else cfg.D_T
-                dax = dax_eq16(p, cfg.U, d_t, nu=p["mu_L"] / p["rho_L"] if cfg.nu_table else None,
-                               dt_pow=cfg.dax_dt_pow)
-        self.dax = dax
+        self.dax = dense_dax(p, cfg, h, self.rho_g) if dax is None else dax
         self.r0 = self._rate_ys(self.c_in)
         self.klin = self.r0 / (self.c_in[0] * self.pfac)
 
     def E(self, dax=None, no_m=False):
         """Effective dispersion of the dense phase per species, D_ax (eps_L/m_i + eps_sb) [m2/s]."""
         dax = self.dax if dax is None else dax
-        return dax * (self.eL / (np.ones(2) if no_m else self.m) + self.esb)
+        e = dax * (self.eL / (np.ones(2) if no_m else self.m) + self.esb)
+        return np.full(2, e.mean()) if self.cfg.e_equal else e
 
     def _rate_ys(self, w):
         pco, ph2 = w[..., 0] * self.pfac, w[..., 1] * self.pfac
@@ -235,13 +242,22 @@ class Case:
             self.U * self.c_in.sum())
 
 
+WM_STARTS = (0.5, 0.2, 0.05, 0.9)     # starts of the well-mixed root, in order
+
+
 def well_mixed(case):
     """Well-mixed dense phase (E -> infinity): bubble IVP at fixed x and the global dense-phase balance.
 
     Returns
     -------
     dict
-        chi, x (dense phase, scaled), y_of_z (callable bubble profile), xH (= x).
+        chi, x (dense phase, scaled), y_of_z (callable bubble profile), retries (starts of
+        ``WM_STARTS`` rejected before the physical root).
+
+    Raises
+    ------
+    RuntimeError
+        When no start gives a root with residual at most 1e-12 and 0 < x < 1 for every unknown.
     """
     c = case
 
@@ -259,13 +275,16 @@ def well_mixed(case):
         outflow = 0.0 if c.cfg.drop_udf_wm else c.udf * x
         return c.udf - outflow + c.ub0 * (1 - yH) - c.sink(x) * c.H
 
-    sol = root(res, np.array([0.5, 0.5]), method="hybr", options={"xtol": 1e-13})
-    if np.max(np.abs(res(sol.x))) > 1e-12:
-        raise RuntimeError(f"well-mixed root failed: {sol.message}")
+    for retries, x0 in enumerate(WM_STARTS):     # the first start whose root is physical, 0 < x < 1
+        sol = root(res, np.full(2, x0), method="hybr", options={"xtol": 1e-13})
+        if np.max(np.abs(res(sol.x))) <= 1e-12 and np.all((sol.x > 0.0) & (sol.x < 1.0)):
+            break
+    else:
+        raise RuntimeError("well-mixed root: no root with 0 < x < 1 from any start")
     x = sol.x
     s = bubbles(x)
     xH = np.zeros(2) if c.cfg.drop_udf_wm else x
-    return dict(chi=c.chi(s.y[:, -1], xH), x=x, y_of_z=s.sol)
+    return dict(chi=c.chi(s.y[:, -1], xH), x=x, y_of_z=s.sol, retries=retries)
 
 
 def plug_ivp(case):
@@ -431,6 +450,7 @@ class DispersedFV:
         x = np.tile(wm["x"], (self.n, 1))
         return np.stack([y, x], axis=1).ravel()
 
+    # codehealth: allow state_writes -- the solved state and its iteration count are the object's result
     def solve(self, u0):
         """Newton from ``u0``; raises unless it converges."""
         sol = newton(self.residual, u0, tol=1e-9, maxfev=60, stagnation=True)
