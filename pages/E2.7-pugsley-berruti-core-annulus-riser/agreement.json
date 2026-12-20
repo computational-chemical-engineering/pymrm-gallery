@@ -1,0 +1,1538 @@
+{
+  "page": "E2.7",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "tc_Vpa_literal": {
+      "kind": "value",
+      "value": 0.32859577291706715,
+      "rtol": 1e-09
+    },
+    "tc_Vpa_consistent": {
+      "kind": "value",
+      "value": 0.04837808457476568,
+      "rtol": 1e-09
+    },
+    "tc_Vpa_1a_literal": {
+      "kind": "value",
+      "value": 0.15813968519247948,
+      "rtol": 1e-09
+    },
+    "tc_Vpa_1a_consistent": {
+      "kind": "value",
+      "value": 0.023282390387899077,
+      "rtol": 1e-09
+    },
+    "tc_Vpc_literal": {
+      "kind": "value",
+      "value": 2.579412322051329,
+      "rtol": 1e-09
+    },
+    "tc_Vpc_consistent": {
+      "kind": "value",
+      "value": 2.3574177799663034,
+      "rtol": 1e-09
+    },
+    "tc_Ga_literal": {
+      "kind": "value",
+      "value": 3.3675346526288195,
+      "rtol": 1e-09
+    },
+    "tc_Ga_consistent": {
+      "kind": "value",
+      "value": 0.495791150284969,
+      "rtol": 1e-09
+    },
+    "tc_Gc_literal": {
+      "kind": "value",
+      "value": 33.36753465262882,
+      "rtol": 1e-09
+    },
+    "tc_eps": {
+      "kind": "value",
+      "value": 0.9910829389315544,
+      "rtol": 1e-09
+    },
+    "tc_Ugc": {
+      "kind": "value",
+      "value": 4.048423521997164,
+      "rtol": 1e-09
+    },
+    "tc_V0": {
+      "kind": "value",
+      "value": 5.545875370082567,
+      "rtol": 1e-09
+    },
+    "tc_epsc": {
+      "kind": "value",
+      "value": 0.9945560488755322,
+      "rtol": 1e-09
+    },
+    "tc_epsa": {
+      "kind": "value",
+      "value": 0.9542010811308564,
+      "rtol": 1e-09
+    },
+    "tc_downflow_ratio": {
+      "kind": "value",
+      "value": 6.792244376877724,
+      "rtol": 1e-09
+    },
+    "core_pct": {
+      "kind": "value",
+      "value": 91.39359999999999,
+      "rtol": 1e-09
+    },
+    "c1b_min": {
+      "kind": "value",
+      "value": 0.3049769205822579,
+      "rtol": 1e-09
+    },
+    "c1b_max": {
+      "kind": "value",
+      "value": 0.35392918541059903,
+      "rtol": 1e-09
+    },
+    "c1a_max": {
+      "kind": "value",
+      "value": 0.07460159229252765,
+      "rtol": 1e-09
+    },
+    "rd_lit_1b_div_min": {
+      "kind": "value",
+      "value": 0.3049769205822579,
+      "rtol": 1e-09
+    },
+    "rd_lit_1b_div_max": {
+      "kind": "value",
+      "value": 0.35392918541059903,
+      "rtol": 1e-09
+    },
+    "rd_lit_1b_mul_min": {
+      "kind": "value",
+      "value": 0.4132629665300246,
+      "rtol": 1e-09
+    },
+    "rd_lit_1b_mul_max": {
+      "kind": "value",
+      "value": 0.5012806945031756,
+      "rtol": 1e-09
+    },
+    "rd_lit_1b_none_min": {
+      "kind": "value",
+      "value": 0.3481393970580898,
+      "rtol": 1e-09
+    },
+    "rd_lit_1b_none_max": {
+      "kind": "value",
+      "value": 0.4110273551840163,
+      "rtol": 1e-09
+    },
+    "rd_lit_1b_x_min": {
+      "kind": "value",
+      "value": 0.3245605550851999,
+      "rtol": 1e-09
+    },
+    "rd_lit_1b_x_max": {
+      "kind": "value",
+      "value": 0.3795764280471367,
+      "rtol": 1e-09
+    },
+    "rd_cons_1b_div_max": {
+      "kind": "value",
+      "value": 0.05267244695428954,
+      "rtol": 1e-09
+    },
+    "rd_cons_1b_mul_max": {
+      "kind": "value",
+      "value": 0.07460159229252765,
+      "rtol": 1e-09
+    },
+    "rd_cons_1b_none_max": {
+      "kind": "value",
+      "value": 0.0611699104089868,
+      "rtol": 1e-09
+    },
+    "rd_cons_1b_x_max": {
+      "kind": "value",
+      "value": 0.05648932073295127,
+      "rtol": 1e-09
+    },
+    "rd_lit_1a_div_min": {
+      "kind": "value",
+      "value": 0.1506056505282268,
+      "rtol": 1e-09
+    },
+    "rd_lit_1a_div_max": {
+      "kind": "value",
+      "value": 0.16598146310233447,
+      "rtol": 1e-09
+    },
+    "rd_V0_div": {
+      "kind": "value",
+      "value": 5.545875370082567,
+      "rtol": 1e-09
+    },
+    "rd_V0_div_min": {
+      "kind": "value",
+      "value": 5.45202230041491,
+      "rtol": 1e-09
+    },
+    "rd_V0_div_max": {
+      "kind": "value",
+      "value": 5.63991190939441,
+      "rtol": 1e-09
+    },
+    "rd_V0_mul_min": {
+      "kind": "value",
+      "value": 4.46705260853131,
+      "rtol": 1e-09
+    },
+    "rd_V0_mul_max": {
+      "kind": "value",
+      "value": 4.625603117821854,
+      "rtol": 1e-09
+    },
+    "rd_V0_none_min": {
+      "kind": "value",
+      "value": 4.943027320329832,
+      "rtol": 1e-09
+    },
+    "rd_V0_none_max": {
+      "kind": "value",
+      "value": 5.104088582392743,
+      "rtol": 1e-09
+    },
+    "rd_V0_x_min": {
+      "kind": "value",
+      "value": 5.191858676654489,
+      "rtol": 1e-09
+    },
+    "rd_V0_x_max": {
+      "kind": "value",
+      "value": 5.365895639829603,
+      "rtol": 1e-09
+    },
+    "vt0.3_literal": {
+      "kind": "value",
+      "value": 0.3262851808312138,
+      "rtol": 1e-09
+    },
+    "vt0.3_consistent": {
+      "kind": "value",
+      "value": 0.04803790363343807,
+      "rtol": 1e-09
+    },
+    "vt0.9_literal": {
+      "kind": "value",
+      "value": 0.3405720163300639,
+      "rtol": 1e-09
+    },
+    "vt0.9_consistent": {
+      "kind": "value",
+      "value": 0.05014130785538946,
+      "rtol": 1e-09
+    },
+    "b89_A_epsc": {
+      "kind": "value",
+      "value": 0.9955318876387051,
+      "rtol": 1e-09
+    },
+    "b89_B_epsc": {
+      "kind": "value",
+      "value": 0.9955517628620472,
+      "rtol": 1e-09
+    },
+    "b89_A_x_lo": {
+      "kind": "value",
+      "value": 0.9955008146739255,
+      "rtol": 1e-09
+    },
+    "b89_A_x_hi": {
+      "kind": "value",
+      "value": 0.9962577243960893,
+      "rtol": 1e-09
+    },
+    "b89_A_W_lo": {
+      "kind": "value",
+      "value": 6.526269493271483,
+      "rtol": 1e-09
+    },
+    "b89_A_W_hi": {
+      "kind": "value",
+      "value": 6.536077172024821,
+      "rtol": 1e-09
+    },
+    "c2_WGa_min_literal": {
+      "kind": "value",
+      "value": 1.8120124713489343,
+      "rtol": 1e-09
+    },
+    "c2_WGa_min_consistent": {
+      "kind": "value",
+      "value": 12.175703522848137,
+      "rtol": 1e-09
+    },
+    "c2_area_min": {
+      "kind": "value",
+      "value": 4.380193729646335,
+      "rtol": 1e-09
+    },
+    "c2_depsc_max_literal": {
+      "kind": "value",
+      "value": 0.0010464072209638298,
+      "rtol": 1e-09
+    },
+    "c2_x_min": {
+      "kind": "value",
+      "value": 0.9902372777542237,
+      "rtol": 1e-09
+    },
+    "c2_x_max": {
+      "kind": "value",
+      "value": 0.9964927233056473,
+      "rtol": 1e-09
+    },
+    "x11_fig5": {
+      "kind": "value",
+      "value": 0.714999415392511,
+      "rtol": 1e-09
+    },
+    "x11_fig5_cmax": {
+      "kind": "value",
+      "value": 0.7156794125887999,
+      "rtol": 1e-09
+    },
+    "x11_fig6": {
+      "kind": "value",
+      "value": 0.8004383663730258,
+      "rtol": 1e-09
+    },
+    "x11_fig6_cmax": {
+      "kind": "value",
+      "value": 0.8028971430816357,
+      "rtol": 1e-09
+    },
+    "x11_fig7": {
+      "kind": "value",
+      "value": 0.7372340028697884,
+      "rtol": 1e-09
+    },
+    "x11_fig7_cmax": {
+      "kind": "value",
+      "value": 0.7379089391350049,
+      "rtol": 1e-09
+    },
+    "x11_fig9": {
+      "kind": "value",
+      "value": 0.7159952760525515,
+      "rtol": 1e-09
+    },
+    "x11_fig9_cmax": {
+      "kind": "value",
+      "value": 0.7181817790449605,
+      "rtol": 1e-09
+    },
+    "gap_fig5": {
+      "kind": "value",
+      "value": 0.23182058741120015,
+      "rtol": 1e-09
+    },
+    "gap_fig6": {
+      "kind": "value",
+      "value": 0.13660285691836427,
+      "rtol": 1e-09
+    },
+    "gap_fig7": {
+      "kind": "value",
+      "value": 0.21759106086499513,
+      "rtol": 1e-09
+    },
+    "gap_fig9": {
+      "kind": "value",
+      "value": 0.2183182209550396,
+      "rtol": 1e-09
+    },
+    "c3_gap_min": {
+      "kind": "value",
+      "value": 0.13660285691836427,
+      "rtol": 1e-09
+    },
+    "s92_dilute_UBC": {
+      "kind": "value",
+      "value": 7.142857142857142,
+      "rtol": 1e-09
+    },
+    "s92_streamer_UBC": {
+      "kind": "value",
+      "value": 6.142857142857142,
+      "rtol": 1e-09
+    },
+    "s92_dilute_Studsvik": {
+      "kind": "value",
+      "value": 1.1111111111111112,
+      "rtol": 1e-09
+    },
+    "s92_streamer_Studsvik": {
+      "kind": "value",
+      "value": 0.11111111111111112,
+      "rtol": 1e-09
+    },
+    "V00_literal": {
+      "kind": "value",
+      "value": 0.1151101866251153,
+      "rtol": 1e-09
+    },
+    "V00_consistent": {
+      "kind": "value",
+      "value": 0.08872250178778333,
+      "rtol": 1e-09
+    },
+    "LR_literal_0.01": {
+      "kind": "value",
+      "value": 1.194041040739803,
+      "rtol": 1e-06,
+      "note": "pymrm Richardson length [m]"
+    },
+    "LA_literal_0.01": {
+      "kind": "value",
+      "value": 1.19404129500397,
+      "rtol": 1e-07,
+      "note": "route A length [m]"
+    },
+    "Lfin_literal_0.01": {
+      "kind": "value",
+      "value": 1.194810868808718,
+      "rtol": 1e-06,
+      "note": "pymrm n = 8000 [m]"
+    },
+    "LR_literal_0.001": {
+      "kind": "value",
+      "value": 1.69520351479799,
+      "rtol": 1e-06,
+      "note": "pymrm Richardson length [m]"
+    },
+    "LA_literal_0.001": {
+      "kind": "value",
+      "value": 1.6952039076735206,
+      "rtol": 1e-07,
+      "note": "route A length [m]"
+    },
+    "Lfin_literal_0.001": {
+      "kind": "value",
+      "value": 1.6966093204793165,
+      "rtol": 1e-06,
+      "note": "pymrm n = 8000 [m]"
+    },
+    "LR_literal_0.0001": {
+      "kind": "value",
+      "value": 1.9126106746487044,
+      "rtol": 1e-06,
+      "note": "pymrm Richardson length [m]"
+    },
+    "LA_literal_0.0001": {
+      "kind": "value",
+      "value": 1.9126108742652255,
+      "rtol": 1e-07,
+      "note": "route A length [m]"
+    },
+    "Lfin_literal_0.0001": {
+      "kind": "value",
+      "value": 1.9142949927407844,
+      "rtol": 1e-06,
+      "note": "pymrm n = 8000 [m]"
+    },
+    "c4_ratio_literal": {
+      "kind": "value",
+      "value": 1.4197196385709465,
+      "rtol": 1e-06
+    },
+    "root_literal": {
+      "kind": "value",
+      "value": 1.9538753862433844,
+      "rtol": 1e-06
+    },
+    "epsb0.80_literal": {
+      "kind": "value",
+      "value": 1.6357554730133794,
+      "rtol": 1e-06
+    },
+    "epsb0.90_literal": {
+      "kind": "value",
+      "value": 1.7659091704319438,
+      "rtol": 1e-06
+    },
+    "over_literal": {
+      "kind": "value",
+      "value": 0.00047305797139918226,
+      "rtol": 0.0001,
+      "note": "bounded maximum of V(1) - V_pc [m/s]"
+    },
+    "Lover_literal": {
+      "kind": "value",
+      "value": 2.6688997288909007,
+      "rtol": 0.001,
+      "note": "location of a maximum [m]"
+    },
+    "slope_literal": {
+      "kind": "value",
+      "value": 0.0022283345657569953,
+      "rtol": 0.001,
+      "note": "central difference, h = 1e-4 m"
+    },
+    "uni_gap_literal": {
+      "kind": "value",
+      "value": 2.3893765809912537e-05,
+      "rtol": 0.001,
+      "note": "uniform grid, Richardson minus route A [m]"
+    },
+    "uni_omin_literal": {
+      "kind": "value",
+      "value": 0.9651303894752428,
+      "rtol": 1e-06
+    },
+    "uni_omax_literal": {
+      "kind": "value",
+      "value": 0.9734600681446048,
+      "rtol": 1e-06
+    },
+    "v2_gap_literal": {
+      "kind": "bound",
+      "value": 3.928755305526721e-07,
+      "max": 2e-05,
+      "basis": "tolerance",
+      "note": "pymrm Richardson (p = 1, 4000/8000) against route A [m], window fixed before the run"
+    },
+    "v3_literal": {
+      "kind": "bound",
+      "value": 3.4446717931967903e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "telescoping sum of the conservative scheme over max |V|, finest grid"
+    },
+    "v6_literal": {
+      "kind": "bound",
+      "value": 3.7969627442180354e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "L(1e-3) at d_p 300 um alone and mu_g 4.1e-5 alone (larger gap) against 120 um, 1.8e-5 (eqs 27, 29, 30)"
+    },
+    "lg_literal": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "2 L(2 g) against L(g): L g' invariant under eqs 27, 29, 30"
+    },
+    "LR_consistent_0.01": {
+      "kind": "value",
+      "value": 1.2595463320316387,
+      "rtol": 1e-06,
+      "note": "pymrm Richardson length [m]"
+    },
+    "LA_consistent_0.01": {
+      "kind": "value",
+      "value": 1.2595465833621398,
+      "rtol": 1e-07,
+      "note": "route A length [m]"
+    },
+    "Lfin_consistent_0.01": {
+      "kind": "value",
+      "value": 1.2603675981924487,
+      "rtol": 1e-06,
+      "note": "pymrm n = 8000 [m]"
+    },
+    "LR_consistent_0.001": {
+      "kind": "value",
+      "value": 1.9002420499549895,
+      "rtol": 1e-06,
+      "note": "pymrm Richardson length [m]"
+    },
+    "LA_consistent_0.001": {
+      "kind": "value",
+      "value": 1.9002427240663964,
+      "rtol": 1e-07,
+      "note": "route A length [m]"
+    },
+    "Lfin_consistent_0.001": {
+      "kind": "value",
+      "value": 1.9019674978875398,
+      "rtol": 1e-06,
+      "note": "pymrm n = 8000 [m]"
+    },
+    "LR_consistent_0.0001": {
+      "kind": "value",
+      "value": 2.405089314082789,
+      "rtol": 1e-06,
+      "note": "pymrm Richardson length [m]"
+    },
+    "LA_consistent_0.0001": {
+      "kind": "value",
+      "value": 2.4050901108763494,
+      "rtol": 1e-07,
+      "note": "route A length [m]"
+    },
+    "Lfin_consistent_0.0001": {
+      "kind": "value",
+      "value": 2.407698993849918,
+      "rtol": 1e-06,
+      "note": "pymrm n = 8000 [m]"
+    },
+    "c4_ratio_consistent": {
+      "kind": "value",
+      "value": 1.5086718143110411,
+      "rtol": 1e-06
+    },
+    "root_consistent": {
+      "kind": "value",
+      "value": 2.6352849560117044,
+      "rtol": 1e-06
+    },
+    "epsb0.80_consistent": {
+      "kind": "value",
+      "value": 1.884896660387203,
+      "rtol": 1e-06
+    },
+    "epsb0.90_consistent": {
+      "kind": "value",
+      "value": 1.9160836810909208,
+      "rtol": 1e-06
+    },
+    "over_consistent": {
+      "kind": "value",
+      "value": 6.346673141788273e-05,
+      "rtol": 0.0001,
+      "note": "bounded maximum of V(1) - V_pc [m/s]"
+    },
+    "Lover_consistent": {
+      "kind": "value",
+      "value": 3.430764546437857,
+      "rtol": 0.001,
+      "note": "location of a maximum [m]"
+    },
+    "slope_consistent": {
+      "kind": "value",
+      "value": 0.0002755730910131149,
+      "rtol": 0.001,
+      "note": "central difference, h = 1e-4 m"
+    },
+    "uni_gap_consistent": {
+      "kind": "value",
+      "value": 3.0923462948306835e-05,
+      "rtol": 0.001,
+      "note": "uniform grid, Richardson minus route A [m]"
+    },
+    "uni_omin_consistent": {
+      "kind": "value",
+      "value": 0.9662608215164299,
+      "rtol": 1e-06
+    },
+    "uni_omax_consistent": {
+      "kind": "value",
+      "value": 0.9722213980273651,
+      "rtol": 1e-06
+    },
+    "v2_gap_consistent": {
+      "kind": "bound",
+      "value": 6.741114069175325e-07,
+      "max": 2e-05,
+      "basis": "tolerance",
+      "note": "pymrm Richardson (p = 1, 4000/8000) against route A [m], window fixed before the run"
+    },
+    "v3_consistent": {
+      "kind": "bound",
+      "value": 4.523026912720847e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "telescoping sum of the conservative scheme over max |V|, finest grid"
+    },
+    "v6_consistent": {
+      "kind": "bound",
+      "value": 1.297850715786808e-13,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "L(1e-3) at d_p 300 um alone and mu_g 4.1e-5 alone (larger gap) against 120 um, 1.8e-5 (eqs 27, 29, 30)"
+    },
+    "lg_consistent": {
+      "kind": "bound",
+      "value": 1.3522516439934407e-13,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "2 L(2 g) against L(g): L g' invariant under eqs 27, 29, 30"
+    },
+    "c5_diff": {
+      "kind": "value",
+      "value": 0.20503853515699944,
+      "rtol": 1e-05,
+      "note": "Richardson lengths, consistent minus literal [m]"
+    },
+    "n_corners": {
+      "kind": "exact",
+      "value": 64,
+      "structural": true,
+      "note": "2^6 rounding corners of six printed inputs"
+    },
+    "c2_n_cases": {
+      "kind": "exact",
+      "value": 5632,
+      "structural": true,
+      "note": "64 corners x 11 eps_mf x 2 x 2 x 2"
+    },
+    "c1a_margin": {
+      "kind": "bound",
+      "value": 0.25039840770747235,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "0.325 minus the largest consistent V_pa over corners and readings; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c1b_margin_lo": {
+      "kind": "bound",
+      "value": 0.020023079417742118,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "0.325 minus the smallest literal V_pa over the corners; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c1b_margin_hi": {
+      "kind": "bound",
+      "value": 0.018929185410599014,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "largest literal V_pa over the corners minus 0.335; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c1_interior_excess": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-14,
+      "basis": "identity",
+      "structural": true,
+      "note": "extremes over a 3^6 interior grid lie at the corners"
+    },
+    "c2_area_margin": {
+      "kind": "bound",
+      "value": 1.3801937296463347,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smallest P96/B89 annulus area ratio minus 3; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c2_WGa_margin_literal": {
+      "kind": "bound",
+      "value": 0.3120124713489343,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smallest W/G_a (literal) minus 1.5; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c2_WGa_margin_consistent": {
+      "kind": "bound",
+      "value": 2.1757035228481367,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smallest W/G_a (consistent) minus 10; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c3_margin": {
+      "kind": "bound",
+      "value": 0.03660285691836426,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smallest gap minus 0.10; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c4_margin": {
+      "kind": "bound",
+      "value": 0.16971963857094652,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smaller of the two L(1e-3)/L(1e-2) ratios minus 1.25; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c5_margin": {
+      "kind": "bound",
+      "value": 0.10503853515699943,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "L(1e-3) consistent minus literal, minus 0.10 m; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "v1_min": {
+      "kind": "bound",
+      "value": 1.0006354694674156,
+      "min": 0.95,
+      "basis": "theory",
+      "note": "first-order upwind, four orders per basis, two bases"
+    },
+    "v1_max": {
+      "kind": "bound",
+      "value": 1.0089851736383615,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind, four orders per basis, two bases"
+    },
+    "v4_max_rel": {
+      "kind": "bound",
+      "value": 2.4424906541753444e-15,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "closed forms against quadrature and a fixed point"
+    },
+    "eq8_full_rel": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "eq 8 over the whole section returns G_s for any a"
+    },
+    "v5_margin_lo": {
+      "kind": "bound",
+      "value": 0.05197499999999877,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "91.35 minus 100 x^2 at x = 0.9555; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "v5_margin_hi": {
+      "kind": "bound",
+      "value": 0.03922499999998763,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "100 x^2 at x = 0.9565 minus 91.45; threshold fixed in the plan before the run (CHOSEN)"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "tc_Vpa_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "tc_Vpa_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "tc_Vpa_1a_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "tc_Vpa_1a_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "tc_Vpc_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "tc_Vpc_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "tc_Ga_literal": [
+      "G_c bases exchanged everywhere"
+    ],
+    "tc_Ga_consistent": [
+      "G_c bases exchanged everywhere"
+    ],
+    "tc_Gc_literal": [
+      "G_c bases exchanged everywhere"
+    ],
+    "tc_eps": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "tc_Ugc": [
+      "eq 6 read U_g,c = U_o everywhere"
+    ],
+    "tc_V0": [
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "tc_epsc": [
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "tc_epsa": [
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "tc_downflow_ratio": [
+      "G_c bases exchanged everywhere"
+    ],
+    "core_pct": [
+      "core area read as 100 x",
+      "core-area check only: r_c/R read 0.955"
+    ],
+    "c1b_min": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "c1b_max": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "c1a_max": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_lit_1b_div_min": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_lit_1b_div_max": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_lit_1b_mul_min": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_lit_1b_mul_max": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_lit_1b_none_min": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_lit_1b_none_max": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_lit_1b_x_min": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_lit_1b_x_max": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_cons_1b_div_max": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_cons_1b_mul_max": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_cons_1b_none_max": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_cons_1b_x_max": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_lit_1a_div_min": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_lit_1a_div_max": [
+      "G_c bases exchanged everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_V0_div": [
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_V0_div_min": [
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_V0_div_max": [
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_V0_mul_min": [
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_V0_mul_max": [
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_V0_none_min": [
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_V0_none_max": [
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_V0_x_min": [
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "rd_V0_x_max": [
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "vt0.3_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere"
+    ],
+    "vt0.3_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere"
+    ],
+    "vt0.9_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere"
+    ],
+    "vt0.9_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere"
+    ],
+    "b89_A_epsc": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "b89_B_epsc": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "b89_A_x_lo": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "b89_A_x_hi": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "b89_A_W_lo": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "b89_A_W_hi": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "c2_WGa_min_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "c2_WGa_min_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "c2_area_min": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "c2_depsc_max_literal": [
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "c2_x_min": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "c2_x_max": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "x11_fig5": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "x11_fig5_cmax": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "x11_fig6": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "x11_fig6_cmax": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "x11_fig7": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "x11_fig7_cmax": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "x11_fig9": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "x11_fig9_cmax": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "gap_fig5": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "gap_fig6": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "gap_fig7": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "gap_fig9": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "c3_gap_min": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "s92_dilute_UBC": [
+      "S92 Table 1: R_f columns exchanged"
+    ],
+    "s92_streamer_UBC": [
+      "S92 Table 1: R_f columns exchanged"
+    ],
+    "s92_dilute_Studsvik": [
+      "S92 Table 1: R_f columns exchanged"
+    ],
+    "s92_streamer_Studsvik": [
+      "S92 Table 1: R_f columns exchanged"
+    ],
+    "V00_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)"
+    ],
+    "V00_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "consistent zone given the literal V_pa, eps_a, V_pc"
+    ],
+    "LR_literal_0.01": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "LA_literal_0.01": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "Lfin_literal_0.01": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "LR_literal_0.001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "LA_literal_0.001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "Lfin_literal_0.001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "LR_literal_0.0001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "LA_literal_0.0001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "Lfin_literal_0.0001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "c4_ratio_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "root_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "epsb0.80_literal": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "epsb0.90_literal": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "over_literal": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "Lover_literal": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "slope_literal": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "uni_gap_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "uni_omin_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "uni_omax_literal": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "v2_gap_literal": [
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))"
+    ],
+    "v3_literal": [
+      "telescoping sum only: V(0) at eps_b = 0.80"
+    ],
+    "v6_literal": [
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "lg_literal": [
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "LR_consistent_0.01": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "LA_consistent_0.01": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc"
+    ],
+    "Lfin_consistent_0.01": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "LR_consistent_0.001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "LA_consistent_0.001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc"
+    ],
+    "Lfin_consistent_0.001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "LR_consistent_0.0001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "LA_consistent_0.0001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc"
+    ],
+    "Lfin_consistent_0.0001": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "c4_ratio_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "root_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc"
+    ],
+    "epsb0.80_consistent": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "epsb0.90_consistent": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "over_consistent": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "Lover_consistent": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "slope_consistent": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "uni_gap_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "uni_omin_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "uni_omax_consistent": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "v2_gap_consistent": [
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "v3_consistent": [
+      "telescoping sum only: V(0) at eps_b = 0.80"
+    ],
+    "v6_consistent": [
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "lg_consistent": [
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "c5_diff": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere",
+      "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc",
+      "pymrm route only: rho_g = 0 in the buoyancy",
+      "pymrm route only: source x (1 + 1/sqrt(n))",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "n_corners": [],
+    "c2_n_cases": [],
+    "c1a_margin": [
+      "G_c bases exchanged everywhere"
+    ],
+    "c1b_margin_lo": [
+      "eq 6 read U_g,c = U_o everywhere"
+    ],
+    "c1b_margin_hi": [
+      "G_c bases exchanged everywhere",
+      "eq 1a in place of eq 1b everywhere"
+    ],
+    "c1_interior_excess": [],
+    "c2_area_margin": [
+      "eq 1a in place of eq 1b everywhere",
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "c2_WGa_margin_literal": [
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "c2_WGa_margin_consistent": [
+      "G_c bases exchanged everywhere",
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "c3_margin": [
+      "eq 11 exponent 0.83 Fr for 0.083 Fr"
+    ],
+    "c4_margin": [
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere"
+    ],
+    "c5_margin": [
+      "G_c bases exchanged everywhere",
+      "eq 30: K calibrated at V_t everywhere",
+      "eq 28 drag in place of eqs 29-30 everywhere",
+      "consistent zone given the literal V_pa, eps_a, V_pc"
+    ],
+    "v1_min": [
+      "eq 30: K calibrated at V_t everywhere",
+      "pymrm route only: source x (1 + 1/sqrt(n))"
+    ],
+    "v1_max": [
+      "eq 30: K calibrated at V_t everywhere",
+      "pymrm route only: ladder n - 50 cells, ratio 2 assumed"
+    ],
+    "v4_max_rel": [
+      "quadrature route only: m = 4"
+    ],
+    "eq8_full_rel": [],
+    "v5_margin_lo": [
+      "core area read as 100 x"
+    ],
+    "v5_margin_hi": [
+      "core-area check only: r_c/R read 0.955"
+    ]
+  },
+  "rows": {
+    "defined": 18,
+    "recorded": 18
+  }
+}

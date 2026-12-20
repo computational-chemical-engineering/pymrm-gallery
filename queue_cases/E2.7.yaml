@@ -1,13 +1,22 @@
 id: E2.7
 section: E
 title: CFB core–annulus
-catalog_reference: Berruti & Kalogerakis (1989); Pugsley & Berruti (1996); Senior
-  & Brereton (1992)
+catalog_reference: Berruti & Kalogerakis (1989); Pugsley & Berruti (1996); Senior & Brereton (1992)
 priority: P2
 tier: T1
-structures: S7
+structures:
+- S2
+- S7
+- S10
 status: unclaimed
-reference: {}
+reference:
+  authors:
+  - Pugsley, T. S.
+  - Berruti, F.
+  year: 1996
+  title: A predictive hydrodynamic model for circulating fluidized bed risers
+  container: Powder Technology 89(1) 57-69
+  doi: 10.1016/S0032-5910(96)03154-3
 paper:
   on_disk:
   - /home/eajfpeters/papers/pymrm-gallery/Berruti1989-internal-flow-structure-CFB-CJChE67-1010.pdf
@@ -16,5 +25,44 @@ paper:
   open_access: null
   checked: '2026-07-31'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Not stated (P96 ledger X1-X8): the f_w correlation, gas properties, g, tol1/tol2/length increment, V_t of any case
+  but Fig. 7, RK4 step, tabulated outputs, eq 12 exponents. Misprints (M1-M5): eq 12 exponents; Ar not dimensionless; d_p
+  in mm for um in every caption; Fig. 5 7.5 mm from the rounded r_c; eq 30 U_c undefined. Reading: G_c "in the same way" as
+  eq 22 (core-area average) used in eqs 24-26 reproduces 0.33 m/s; the mass-consistent basis gives 0.048. The drawn Fig. 7
+  curve peaks near 4.57 m/s, matching neither. B89: eq 7 drops 1/eps_c (M1), eq 9 area basis (M2), "Hartage" (M3). S92: v_T,
+  gas properties at 845 C, f_i0, eq 29 constants not printed. NETL/PSRI data not used.'
+updated: '2026-12-20'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-20 FROM THE PAGE IMAGES (150 DPI ALL PAGES; 300 DPI FOR P96 EQS 1-44, B89
+  EQS 1-11 AND TABLE 1, S92 PP. 286-291; 600 DPI FOR P96 FIG. 7). ORIGIN: PUGSLEY AND BERRUTI, POWDER TECHNOL. 89 (1996) 57-69
+  [PAGE = PDF + 56]: EQS 1-35 (PP. 58-62), THE FIG. 7 CASE AND ITS PRINTED OUTPUTS (P. 65: CORE 91.4 %, ANNULUS PARTICLE VELOCITY
+  0.33 M/S, TERMINAL VELOCITY 0.56 M/S), THE CORE RADII OF FIGS 5, 6, 7, 9 (PP. 64-66), M = 5.0 AND EPS_B = 0.85 (P. 67).
+  SECOND MODEL: BERRUTI AND KALOGERAKIS, CAN. J. CHEM. ENG. 67 (1989) 1010-1014 [PAGE = PDF + 1009], EQS 1-8 (P. 1011), RUN
+  AT THE P96 FIG. 7 CONDITION WITH EPS_AVG FROM P96 EQ 3; ITS OWN TABLE 1 CASES CANNOT BE RUN (EPS_MF, U_T, EPS_AVG(H) NOT
+  PRINTED). THIRD MODEL: SENIOR AND BRERETON, CHEM. ENG. SCI. 47 (1992) 281-296 [PAGE = PDF + 280], CITED FOR THE STREAMER
+  PICTURE AND THE EXIT IDENTITY OF EQS 5-6 WITH TABLE 1 R_F ONLY; NOT RUNNABLE. CITED, NOT CONSULTED: PATIENCE ET AL. (1992)
+  EQ 1A, RHODES ET AL. EQ 8, PATIENCE AND CHAOUKI EQ 11, WERTHER (1994) EQ 12, BREAULT AND MATHUR (1989) F_W, KING EQ 44,
+  OUYANG AND POTTER EPS_B RANGE, HARTGE ET AL. (1988) AND THE OTHER DATA SOURCES. NOT PRINTED: F_W (DECIDES THE MODEL CORE
+  RADIUS; THE PAGE TAKES THE PRINTED R_C/R), TOL1, TOL2, GAS PROPERTIES, G. NOTHING WAITS FOR A PAPER. STRUCTURES S2, S7,
+  S10.'
+reference_secondary:
+  authors:
+  - Berruti, F.
+  - Kalogerakis, N.
+  year: 1989
+  title: Modelling the internal flow structure of circulating fluidized beds
+  container: Canadian Journal of Chemical Engineering 67(6) 1010-1014
+  doi: 10.1002/cjce.5450670621
+reference_tertiary:
+  authors:
+  - Senior, R. C.
+  - Brereton, C.
+  year: 1992
+  title: Modelling of circulating fluidised-bed solids flow and distribution
+  container: Chemical Engineering Science 47(2) 281-296
+  doi: 10.1016/0009-2509(92)80020-D
+paper_identified_by: 'Title pages read on the page images 2026-12-20. P96: Powder Technology 89 (1996) 57-69, Elsevier, "Todd
+  S. Pugsley, Franco Berruti", Univ. of Calgary, received 7 July 1995, accepted 29 February 1996, PII S0032-5910(96)03154-3.
+  B89: Notes section, Can. J. Chem. Eng. 67, December 1989, pp. 1010-1014, "FRANCO BERRUTI and NICOLAS KALOGERAKIS", Univ.
+  of Calgary; issue 6 from the Wiley stamp. S92: Chem. Eng. Sci. Vol. 47, No. 2, pp. 281-296, 1992 (header (c) 1991 Pergamon),
+  "RICHARD C. SENIOR and CLIVE BRERETON", UBC, received 25 January 1991, accepted 3 June 1991. DOIs not printed (from the
+  inventory). The case file had an empty reference and catalogue structures [S7].'

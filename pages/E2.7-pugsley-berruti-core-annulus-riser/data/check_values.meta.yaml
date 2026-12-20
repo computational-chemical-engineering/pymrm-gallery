@@ -1,0 +1,35 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (developed zone at the test condition, quadrature cross-checks, rounding corners, readings, eq 11, the 1989 model, the acceleration zone by shooting, Senior and Brereton identities, misprint evidence, break-row planning values)"
+status: complete
+
+source:
+  authors: ["Pugsley, T. S.", "Berruti, F."]
+  year: 1996
+  container: "Powder Technology 89(1), 57-69"
+  doi: "10.1016/S0032-5910(96)03154-3"
+  access: >
+    The equations are those of Pugsley and Berruti (1996), eqs 1a, 1b, 3-11, 22-35 (pp. 58-62), at the Fig. 7
+    condition (p. 65), with Berruti and Kalogerakis (1989, Can. J. Chem. Eng. 67, 1010-1014, doi
+    10.1002/cjce.5450670621) eqs 1-8 (p. 1011) and Senior and Brereton (1992, Chem. Eng. Sci. 47, 281-296, doi
+    10.1016/0009-2509(92)80020-D) eqs 5-6 and Table 1 (pp. 286, 291), and the page's stated readings (CHOSEN: g 9.81
+    m/s2, rho_g 1.2 kg/m3, eps_b 0.85, eps_mf in [0.40, 0.50], eps_avg of the 1989 model from eq 3, eq 6 as printed).
+    The values are computed from these equations by a second route, not read from the papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script e27_check_values.py (numpy and scipy: quad, solve_ivp (DOP853), brentq, minimize_scalar (bounded); no pymrm, no page code; closed forms with rounding corners), 2026-12-20"
+  date: 2026-12-20
+  estimated_error: "none beyond floating point for the closed-form rows; rows from quadrature, shooting, root finds and the bounded maximum carry their own error, stated in each row's rtol"
+
+conditions: >
+  Rows TC_ are the developed zone at the Fig. 7 condition, X_ quadrature cross-checks, K rounding corners (64 per
+  reading), R the readings at nominal values, W eq 11 at the four printed core radii (the Fig. 9 diameter taken with
+  a half unit of 0.005 m), B the 1989 model, A the acceleration zone by DOP853 shooting, S the Senior and Brereton
+  identities, M misprint evidence, Z break-row planning values.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations (SI)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

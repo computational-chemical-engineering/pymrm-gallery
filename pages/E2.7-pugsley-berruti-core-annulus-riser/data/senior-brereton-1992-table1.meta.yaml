@@ -1,0 +1,36 @@
+dataset_id: senior-brereton-1992-table1
+title: "Senior and Brereton (1992), Table 1: conditions and model parameters of the Studsvik and UBC units, as printed"
+status: complete
+source:
+  authors: ["Senior, R. C.", "Brereton, C."]
+  year: 1992
+  title: "Modelling of circulating fluidised-bed solids flow and distribution"
+  container: "Chemical Engineering Science 47(2), 281-296"
+  doi: 10.1016/0009-2509(92)80020-D
+  pages: "Table 1, p. 291 (PDF page = journal page - 280)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 6
+  note: "Model parameters and conditions as printed; no measured data."
+acquisition:
+  method: table
+  date: 2026-12-20
+  tool: transcribed from page images
+  procedure: >
+    Read from a 300 dpi crop of p. 291 (planner) and re-read on a 130 dpi render (builder); the scan's garbled text
+    layer was not used. d_s is the row "Minimum streamer thickness at 100% coverage".
+  operator: "Claude Opus 5.5 (planner and builder), 2026-12-20"
+  estimated_error: "half a unit of the last printed digit"
+use: >
+  Only R_f enters the page, through the exit identity of eqs 5 and 6. The model itself cannot be run from the paper:
+  the terminal velocity, the gas properties at 845 C, the smooth-pipe friction factor and the constants of eq 29 are
+  not printed.
+columns:
+- {name: quantity, unit: "-", description: "row of Table 1"}
+- {name: units, unit: "-", description: "unit as printed"}
+- {name: Studsvik, unit: "see units", description: "Studsvik column"}
+- {name: UBC, unit: "see units", description: "UBC column"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.
