@@ -1,0 +1,40 @@
+dataset_id: berruti-kalogerakis-1989-table1
+title: "Berruti and Kalogerakis (1989), Table 1: the four CFBs simulated, as printed"
+status: complete
+source:
+  authors: ["Berruti, F.", "Kalogerakis, N."]
+  year: 1989
+  title: "Modelling the internal flow structure of circulating fluidized beds"
+  container: "Canadian Journal of Chemical Engineering 67(6), 1010-1014"
+  doi: 10.1002/cjce.5450670621
+  pages: "Table 1, p. 1012 (PDF page = journal page - 1009)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Conditions of the data sets the 1989 paper simulates (Hartge et al., printed "Hartage"; Horio et al.; Bader et
+    al.; Brereton), as the paper prints them; none of those sources was consulted.
+acquisition:
+  method: table
+  date: 2026-12-20
+  tool: transcribed from page images
+  procedure: >
+    Read from a 300 dpi crop of p. 1012 (planner). eps_mf, U_t and the average voidage profiles the model needs are
+    printed nowhere in the paper, so no row of this table can be run from the paper alone. The Hartge row differs
+    from P96 Fig. 7 (d_p, rho_s, U_o, G) although both cite Hartge, Rensner and Werther (1988).
+  operator: "Claude Opus 5.5 (planner), 2026-12-20"
+  estimated_error: "half a unit of the last printed digit"
+use: >
+  Shown on the page to say why the 1989 model is run at the 1996 test condition and not at its own cases; no claim
+  rests on these values.
+columns:
+- {name: quantity, unit: "-", description: "row of Table 1"}
+- {name: units, unit: "-", description: "unit as printed"}
+- {name: "Hartge et al. 1988 (printed Hartage)", unit: "see units", description: "column of Table 1"}
+- {name: Horio et al. 1988, unit: "see units", description: "column of Table 1"}
+- {name: Bader et al. 1988, unit: "see units", description: "column of Table 1"}
+- {name: Brereton 1987, unit: "see units", description: "column of Table 1"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.

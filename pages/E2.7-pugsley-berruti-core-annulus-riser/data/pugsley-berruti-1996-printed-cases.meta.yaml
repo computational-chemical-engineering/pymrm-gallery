@@ -1,0 +1,49 @@
+dataset_id: pugsley-berruti-1996-printed-cases
+title: "Pugsley and Berruti (1996), the operating conditions printed in the figure captions and the model outputs the text states as numbers"
+status: complete
+source:
+  authors: ["Pugsley, T. S.", "Berruti, F."]
+  year: 1996
+  title: "A predictive hydrodynamic model for circulating fluidized bed risers"
+  container: "Powder Technology 89(1), 57-69"
+  doi: 10.1016/S0032-5910(96)03154-3
+  pages: "captions and panel labels of Figs 2 and 4-10 (pp. 63-66); the Fig. 5 and Fig. 7 text statements (pp. 64-65) (PDF page = journal page - 56)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Conditions as the paper prints them and the paper's own model outputs stated as numbers. The data columns of the
+    figures belong to the cited data sources (Pugsley, Bader et al., Rhodes et al., Bodelein et al., Hartge et al.,
+    Yang et al.), which were not consulted; this file holds none of their points.
+acquisition:
+  method: table
+  date: 2026-12-20
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 150 dpi (all pages) and 300/600 dpi crops of pp. 58-65 (planner), re-read on 130
+    dpi renders of pp. 58-67 (builder); the text layer was used only to find passages. Every caption prints the
+    particle diameter in mm where micrometres are meant (the model range stated on p. 66 is 50 to 350 um); the
+    column holds micrometres. Values separated by ';' are several runs in one figure. The Fig. 9 diameter is printed
+    "0.4" (one decimal), the Fig. 7 diameter "0.40". Fig. 6 and Fig. 9 r_c/R are panel labels.
+  operator: "Claude Opus 5.5 (planner and builder), 2026-12-20"
+  estimated_error: "half a unit of the last printed digit"
+use: >
+  Read with dtype=str, so that the half unit of each printed entry can be taken. The Fig. 7 row is the test condition;
+  the r_c/R column of Figs 5, 6, 7 and 9 is compared with eq 11 (claim C3).
+columns:
+- {name: case, unit: "-", description: "row label"}
+- {name: figure, unit: "-", description: "figure of the paper"}
+- {name: page, unit: "-", description: "journal page"}
+- {name: data_source_as_cited, unit: "-", description: "data source as the paper cites it (not consulted)"}
+- {name: D_t_m, unit: m, description: riser diameter as printed}
+- {name: H_t_m, unit: m, description: riser height as printed}
+- {name: d_p_um, unit: um, description: "particle diameter (printed in mm, read as um)"}
+- {name: rho_s_kg_m3, unit: kg/m3, description: particle density}
+- {name: G_s_kg_m2s, unit: kg/(m2 s), description: net solids flux}
+- {name: U_o_m_s, unit: m/s, description: superficial gas velocity}
+- {name: rc_over_R_printed, unit: "-", description: "core radius over riser radius, as printed"}
+- {name: printed_output, unit: "-", description: "model outputs stated in the text"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.

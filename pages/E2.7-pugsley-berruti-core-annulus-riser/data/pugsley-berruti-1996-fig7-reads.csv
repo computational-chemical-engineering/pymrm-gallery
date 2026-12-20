@@ -1,0 +1,5 @@
+quantity,r_over_R,value,units,pixel_note
+model curve maximum (centreline),0.00,4.57,m/s,"600 dpi render of p. 65; rows 212.5-214.5 at columns 1156-1204; axis 5 m/s at row 142.5, 0 at row 985.5 (168.6 px per m/s)"
+model curve,0.165,4.44,m/s,column 1300
+model curve,-0.156,4.46,m/s,column 1060
+model curve at the wall,1.00,-0.49,m/s,"curve end at the right axis; within 0.03 of the plotted data point at the wall"

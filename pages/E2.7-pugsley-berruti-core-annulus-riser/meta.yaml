@@ -1,0 +1,85 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: E2.7
+slug: pugsley-berruti-core-annulus-riser
+title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity needs the core flux averaged over the core area"
+section: E
+status: planned
+tier: T1
+priority: P2
+structures: [S2, S7, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Pugsley, T. S.", "Berruti, F."]
+  year: 1996
+  title: "A predictive hydrodynamic model for circulating fluidized bed risers"
+  container: "Powder Technology 89(1), 57-69"
+  doi: "10.1016/S0032-5910(96)03154-3"
+  note: >
+    Read from the page images (journal page = PDF page + 56): eqs 1a-35 (pp. 58-62), Fig. 1 (p. 62), the captions
+    and core radii of Figs 2 and 4-10 (pp. 63-66), the Fig. 7 text (p. 65), m and the base voidage (p. 67). No PDF
+    and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Berruti, F.", "Kalogerakis, N."]
+  year: 1989
+  title: "Modelling the internal flow structure of circulating fluidized beds"
+  container: "Canadian Journal of Chemical Engineering 67(6), 1010-1014"
+  doi: "10.1002/cjce.5450670621"
+  note: "Eqs 1-8 (p. 1011) and Table 1 (p. 1012), read from the page images (page = PDF page + 1009)."
+
+reference_tertiary:
+  authors: ["Senior, R. C.", "Brereton, C."]
+  year: 1992
+  title: "Modelling of circulating fluidised-bed solids flow and distribution"
+  container: "Chemical Engineering Science 47(2), 281-296"
+  doi: "10.1016/0009-2509(92)80020-D"
+  note: "Eqs 5 and 6 (p. 286) and Table 1 (p. 291), read from the page images of the scan (page = PDF page + 280)."
+
+origin_not_consulted:
+  - authors: ["Patience et al.", "Rhodes et al.", "Patience and Chaouki", "Werther", "Breault and Mathur", "King", "Hartge et al.", "Yang et al.", "Bodelein et al.", "Bader et al."]
+    container: "sources Pugsley and Berruti cite"
+    note: "Not consulted; correlations and data enter only as the papers print or cite them."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 87
+datasets:
+  - pugsley-berruti-1996-printed-cases.csv
+  - berruti-kalogerakis-1989-table1.csv
+  - senior-brereton-1992-table1.csv
+  - pugsley-berruti-1996-fig7-reads.csv
+  - check_values.csv
+
+validation:
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "pymrm cell ladder 250 to 8000: observed orders in a window fixed before the run, Richardson values against scipy DOP853 shooting, and the telescoping round-off companion of every finest solve"
+  - "closed forms of the developed zone against quadrature of the radial profiles and a fixed point"
+  - "identities: eq 8 over the section returns G_s; d_p and mu_g cancel and L g' is invariant under eqs 27, 29, 30"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  pymrm solves the acceleration zone only: upwind finite volumes on a grid clustered at the inlet, the free length as
+  one extra Newton unknown fixed by the outlet face flux (a bordered row), and checks.observed_orders for the cell
+  ladder; checks.find_roots locates the lengths of the shooting route, which gives the same lengths. Everything else
+  on the page is closed form.
+
+agreement: >
+  At the Fig. 7 condition the literal core-area basis of G_c gives an annulus particle velocity of
+  0.3286 <!-- claim: tc_Vpa_literal --> m/s, and over the rounding corners an interval that contains the printed
+  value's rounding interval; the riser-area basis gives at most 0.075 <!-- claim: c1a_max --> m/s under every
+  reading tested. The pymrm Richardson lengths agree with the shooting route within the bound fixed before the run
+  on the clustered grid; on the uniform grid they miss it by 0.0000239 <!-- claim: uni_gap_literal --> and
+  0.0000309 <!-- claim: uni_gap_consistent --> m.
+
+caveats: >
+  The paper does not print the friction factor that fixes its core radius, the search tolerance that fixes its
+  acceleration length, or the gas properties; the page takes the printed core radius, reports the length at three
+  tolerances, and labels its choices CHOSEN. The page does not say what the paper's program did and back-computes
+  no friction factor. No measured data are compared. The drawn Fig. 7 curve is not reproduced together with the
+  printed annulus velocity by any reading tested, and nothing rests on the drawing. The grid clustering of the pymrm
+  route was chosen after the uniform grid missed the planned two-route bound.
