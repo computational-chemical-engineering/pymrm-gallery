@@ -5,7 +5,7 @@ Krishna and Sie (2000) design a commercial Fischer-Tropsch slurry bubble column 
 - **Structures:** `S7` (plug-flow large bubbles and an axially dispersed dense phase, two species each, in one monolithic Newton system)
 - **Reference:** R. Krishna and S. T. Sie, Fuel Process. Technol. 64 73-105 (2000), doi 10.1016/S0378-3820(99)00128-9 (journal page = PDF page + 72). Second source: S. T. Sie and R. Krishna, Appl. Catal. A 186 55-70 (1999), doi 10.1016/S0926-860X(99)00164-7, for the recipe D_ax = 0.25 V_b D_T and its "4 m2/s" (p. 67). Maretto and Krishna (1999), whose reactor results Figs 18-20 show, and the sources of the correlations are cited as the paper cites them; the originals were not consulted.
 - **Data:** Table 1, the equation constants and the stated numbers, as strings; points of Fig. 18 digitised only to score the two readings; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

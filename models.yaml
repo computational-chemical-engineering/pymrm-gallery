@@ -5748,7 +5748,7 @@ models:
       conversions nearer the well-mixed limit. pymrm solves the two-phase dispersed
       reactor; the hydrodynamic and dispersion correlations are evaluated in numpy.
     section: F
-    status: planned
+    status: published
     page: pages/F2.4-krishna-sie-slurry-ft-dense-phase-mixing/
     tier: T1
     priority: P2
