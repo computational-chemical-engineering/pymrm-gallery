@@ -5424,6 +5424,44 @@ models:
         0.305 m x 16 m CFB riser at mfix.netl.doe.gov/challenge.
     related: [E2.8, E2.9]
 
+  - id: E2.9
+    slug: lun-kinetic-theory-granular-shear
+    title: "Lun et al. kinetic theory of granular shear flow: the printed curve fits miss the collision integrals by up to 7 %"
+    description: >
+      Lun, Savage, Jeffrey and Chepurniy evaluate the collisional stresses and the dissipation of inelastic spheres in
+      simple shear as integrals over the collision sphere and replace them by curve fits said to hold to three
+      significant figures. The fits reproduce the exact small-R series and large-R limits, but miss the integrals in
+      between by up to 6.7 % <!-- claim: maxrel_gam --> for the dissipation and 1.7 % <!-- claim: maxrel_pxy --> for the
+      shear stress, and the ratio R of mean shear to fluctuation velocity at which the restitution coefficient reaches
+      zero is 2.78 <!-- claim: R_e0_fit --> from the fits and 2.96 <!-- claim: R_e0_exact --> from the integrals,
+      neither the printed value. The paper's second theory, for nearly elastic particles, is internally consistent and
+      reproduces its stated trends. With its closures, pymrm solves a sheared granular layer between walls held below
+      the homogeneous granular temperature, a case the paper leaves open, under that chosen wall condition.
+    section: E
+    status: planned
+    page: pages/E2.9-lun-kinetic-theory-granular-shear/
+    tier: T1
+    priority: P3
+    structures: [S3, S10]
+    phases: [gas-solid]
+    predicts:
+      - collisional stresses and dissipation of inelastic spheres in simple shear, from the integrals and the curve fits
+      - the relation between the shear rate ratio R and the restitution coefficient, and the dynamic friction angle
+      - temperature and solids-fraction profiles of a sheared granular layer between walls held at a chosen temperature
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, find_roots, observed_orders]
+    reference:
+      authors: ["Lun, C. K. K.", "Savage, S. B.", "Jeffrey, D. J.", "Chepurniy, N."]
+      year: 1984
+      container: "Journal of Fluid Mechanics 140, 223-256"
+      doi: 10.1017/S0022112084000586
+    data: {tier: 6, method: stated, status: complete}
+    note: >
+      Equations and every number stated in the text read from the page images; no figure is digitised. Savage and
+      Jeffrey, Jenkins and Savage, Ogawa et al., Shen, Carnahan and Starling, Chapman and Cowling and the Savage and
+      Sayed shear-cell data are cited as the paper cites them, not consulted. Gidaspow (1994), named earlier for this
+      entry, is not used. pymrm solves only the wall-bounded layer; the rest is quadrature and algebra.
+    related: [E2.1, E2.2, E2.3, E2.4, E2.7, J3.6, B1.1]
+
   # ---------------------------------------------------------------- section F
   - id: F1.1
     slug: akita-yoshida-bubble-column
