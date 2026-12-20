@@ -304,22 +304,28 @@ class AccelZone:
         return V
 
     def fv_solve(self, n, tol2, guess=None, src_factor=1.0, L_guess=1.0, beta=0.0):
-        """Solve the bordered FV system on n cells; guess = (V on n cells, L) or None (march at L_guess)."""
+        """Solve the bordered FV system on n cells; guess = (V on n cells, L) or None (march at L_guess).
+
+        The result carries ``restarts``: the number of Newton starts beyond the first (the first is the guess, or the
+        march at L_guess when there is none; a restart is the march at L_guess, then the continuation start).
+        """
         ops = self.fv_operators(n, beta)
         fun = lambda y: self.fv_residual(y, ops, tol2, src_factor)                    # noqa: E731
-        res = None
+        res, restarts = None, 0
         if guess is not None:
             try:
                 res = newton(fun, np.append(guess[0], guess[1]), tol=1e-11, maxfev=60, stagnation=True)
             except RuntimeError:
                 res = None
         if res is None or not res.success:
+            restarts += guess is not None
             try:
                 res = newton(fun, np.append(self.fv_march(ops, L_guess, src_factor), L_guess), tol=1e-11,
                              maxfev=60, stagnation=True)
             except RuntimeError:
                 res = None
             if res is None or not res.success:
+                restarts += 1
                 # continuation: the length at which the marched outlet meets the end condition on this grid
                 f = lambda L: self.fv_march(ops, L, src_factor)[-1] - (self.Vpc - tol2)   # noqa: E731
                 lo = 1e-3
@@ -338,4 +344,4 @@ class AccelZone:
         V, L = res.x[:n], res.x[n]
         S = self.rhs(ops["xc"], V, L)[0] * src_factor
         V_out = (ops["out"] @ V)[0] + ops["out_bc"]
-        return dict(V=V, L=L, xc=ops["xc"], dx=ops["dx"], S=S, V_out=V_out, nit=res.nit if hasattr(res, "nit") else None)
+        return dict(V=V, L=L, xc=ops["xc"], dx=ops["dx"], S=S, V_out=V_out, nit=res.nit if hasattr(res, "nit") else None, restarts=restarts)

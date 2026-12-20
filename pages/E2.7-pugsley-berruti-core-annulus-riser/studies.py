@@ -15,7 +15,6 @@ READINGS = [(eq, b, u) for eq in ("1b", "1a") for b in ("literal", "consistent")
 TOLS = (1e-2, 1e-3, 1e-4)
 LADDER = (250, 500, 1000, 2000, 4000, 8000)
 BETA = 4.0                       # CHOSEN grid clustering at the inlet (see model.AccelZone.fv_operators)
-WIN_VPA = (0.325, 0.335)         # printed 0.33 m/s with its half unit (P96 p. 65)
 EPS_MF = np.linspace(0.40, 0.50, 11)   # CHOSEN window for the 1989 annulus voidage; eps_mf is printed nowhere
 
 
@@ -45,6 +44,24 @@ class Config:
 C0 = Config()
 
 
+def half_unit(s):
+    """Half a unit of the last digit of the printed string s."""
+    s = str(s).strip()
+    return 0.5 * 10.0 ** (-(len(s.split(".")[1]) if "." in s else 0))
+
+
+def cell(PR, case, col):
+    """Centre and half unit of one printed entry, read from its string."""
+    s = str(PR.set_index("case").loc[case, col]).strip()
+    return float(s), half_unit(s)
+
+
+def win_vpa(PR):
+    """The printed annulus particle velocity with its half unit, as the interval (lo, hi)."""
+    c, h = cell(PR, "fig7", "V_pa_printed_m_s")
+    return c - h, c + h
+
+
 def printed(PR, case):
     """Centres and half units of a printed case, from the strings of the printed-cases table."""
     row = PR.set_index("case").loc[case]
@@ -52,15 +69,15 @@ def printed(PR, case):
     c, h = {}, {}
     for k, col in cols.items():
         s = str(row[col]).strip()
-        c[k] = float(s)
-        h[k] = 0.5 * 10.0 ** (-(len(s.split(".")[1]) if "." in s else 0))
+        c[k], h[k] = float(s), half_unit(s)
     return c, h
 
 
 def fig7(PR, cfg):
     """The test condition (Fig. 7 caption and p. 65 text): centres and half units of the six cornered inputs."""
     c, h = printed(PR, "fig7")
-    c["Vt"], h["Vt"] = 0.56 + cfg.Vt_shift, 0.005          # "terminal velocity (0.56 m/s)", p. 65
+    c["Vt"], h["Vt"] = cell(PR, "fig7", "V_t_m_s")          # "terminal velocity", p. 65
+    c["Vt"] += cfg.Vt_shift
     return {k: c[k] for k in ("U", "Gs", "rhos", "Dt", "Vt", "x")}, {k: h[k] for k in ("U", "Gs", "rhos", "Dt", "Vt", "x")}
 
 
@@ -95,9 +112,10 @@ def r1(PR, cfg=C0):
         rng[(eq, b, u)] = (min(v), max(v))
     lo, hi = rng[(cfg.eq, "literal", cfg.ugc)]
     o["c1b_min"], o["c1b_max"] = lo, hi
-    o["c1b_margin_lo"], o["c1b_margin_hi"] = WIN_VPA[0] - lo, hi - WIN_VPA[1]
+    W = win_vpa(PR)
+    o["c1b_margin_lo"], o["c1b_margin_hi"] = W[0] - lo, hi - W[1]
     o["c1a_max"] = max(r[1] for k, r in rng.items() if k[1] == "consistent")
-    o["c1a_margin"] = WIN_VPA[0] - o["c1a_max"]
+    o["c1a_margin"] = W[0] - o["c1a_max"]
     for u in ("div", "mul", "none", "x"):
         o[f"rd_lit_1b_{u}_min"], o[f"rd_lit_1b_{u}_max"] = rng[("1b", "literal", u)]
         o[f"rd_lit_1a_{u}_min"], o[f"rd_lit_1a_{u}_max"] = rng[("1a", "literal", u)]
@@ -123,7 +141,8 @@ def r1(PR, cfg=C0):
     a_lo = 100 * (xa - H["x"]) ** cfg.area_power
     a_hi = 100 * (xa + H["x"]) ** cfg.area_power
     o["core_pct"] = 100 * xa ** cfg.area_power
-    o["v5_margin_lo"], o["v5_margin_hi"] = (91.4 - 0.05) - a_lo, a_hi - (91.4 + 0.05)
+    pc, ph = cell(PR, "fig7", "core_percent_printed")
+    o["v5_margin_lo"], o["v5_margin_hi"] = (pc - ph) - a_lo, a_hi - (pc + ph)
     return o
 
 
@@ -148,7 +167,7 @@ def r2(PR, cfg=C0):
         o[f"b89_{rd}_epsc"] = bs[0]["epsc"]
         o[f"b89_{rd}_x_lo"], o[f"b89_{rd}_x_hi"] = bs[1]["x"], bs[0]["x"]
         o[f"b89_{rd}_W_lo"], o[f"b89_{rd}_W_hi"] = bs[0]["W"], bs[1]["W"]
-    res, n = {}, 0
+    res, n, xs = {}, 0, []
     for c in M.corners(P, H):
         for b in ("literal", "consistent"):
             d = M.developed(**c, eq=cfg.eq, basis=basis_of(cfg, b), ugc=cfg.ugc)
@@ -160,10 +179,12 @@ def r2(PR, cfg=C0):
                         else:
                             bb = M.b89(c["Gs"], c["U"], c["rhos"], c["Vt"], d["eps"], e, rd, frac)
                         r_, ar = bb["W"] / d["Ga"], (1 - d["phi"]) / bb["ann"]
+                        xs.append(bb["x"])
                         old = res.get(b, (np.inf, np.inf, 0.0))
                         res[b] = (min(old[0], r_), min(old[1], ar), max(old[2], abs(bb["epsc"] - d["epsc"])))
                         n += 1
     o["c2_n_cases"] = n
+    o["c2_x_min"], o["c2_x_max"] = min(xs), max(xs)
     for b in ("literal", "consistent"):
         o[f"c2_WGa_min_{b}"], o[f"c2_area_min_{b}"], o[f"c2_depsc_max_{b}"] = res[b]
     o["c2_area_min"] = min(res[b][1] for b in res)
@@ -225,10 +246,11 @@ def fv_ladder(Z, tol2, cfg):
         r = Z.fv_solve(n, tol2, guess=guess, beta=cfg.beta,
                        src_factor=1.0 + cfg.fv_src_sqrt / math.sqrt(n))
         state["prev"] = r
+        state["restarts"] = state.get("restarts", 0) + r["restarts"]
         return r["L"]
 
     oo = observed_orders(solve, LADDER)
-    return oo, state["prev"]
+    return oo, state["prev"], state["restarts"]
 
 
 def acc(PR, cfg=C0, extra=False):
@@ -239,7 +261,8 @@ def acc(PR, cfg=C0, extra=False):
         ZA, ZB = zone(d, cfg, "A"), zone(d, cfg, "B")
         o[f"V00_{b}"] = ZA.V00
         for tol in TOLS:
-            oo, fin = fv_ladder(ZB, tol, cfg)
+            oo, fin, nr = fv_ladder(ZB, tol, cfg)
+            o["_restarts"] = o.get("_restarts", 0) + nr
             Ls = np.asarray(oo["values"])
             LR = 2 * Ls[-1] - Ls[-2]                                  # Richardson, p = 1, n 4000/8000
             LA = ZA.length(tol, guess=LR)
@@ -269,8 +292,14 @@ def acc(PR, cfg=C0, extra=False):
                                / o[f"LA_{b}_0.001"] - 1)           # identity: L g' invariant under eqs 27, 29, 30
             if cfg == C0:                                           # the check table's form of the same identity
                 o[f"_g10_{b}"] = 10 * zone(d, cfg, "A", g=10 * M.G).length(1e-3, guess=o[f"LA_{b}_0.001"] / 10)
-            L2 = zone(d, cfg, "A", d_p=240e-6, mu_g=3.6e-5).length(1e-3, guess=o[f"LA_{b}_0.001"])
-            o[f"v6_{b}"] = abs(L2 / o[f"LA_{b}_0.001"] - 1)
+            gaps = []
+            for kw_ in ({"d_p": 300e-6}, {"mu_g": 4.1e-5}):       # each alone; a defect can leave one with no length
+                try:
+                    gaps.append(abs(zone(d, cfg, "A", **kw_).length(1e-3, guess=o[f"LA_{b}_0.001"])
+                                    / o[f"LA_{b}_0.001"] - 1))
+                except RuntimeError:
+                    o["_v6_raised"] = o.get("_v6_raised", 0) + 1
+            o[f"v6_{b}"] = max(gaps) if gaps else float("nan")
             o[f"_ZA_{b}"] = ZA
     o["c4_margin"] = min(o["c4_ratio_literal"], o["c4_ratio_consistent"]) - 1.25
     o["c5_diff"] = o["LR_consistent_0.001"] - o["LR_literal_0.001"]
@@ -284,7 +313,8 @@ def uniform_grid(PR, cfg=C0):
     """The same ladder on the uniform grid of the plan, for the record (V1 and V2 measured there too)."""
     o = {}
     for b, d in acc_states(PR, cfg).items():
-        oo, _ = fv_ladder(zone(d, cfg, "B"), 1e-3, Config(**{**cfg.__dict__, "beta": 0.0}))
+        oo, _, nr = fv_ladder(zone(d, cfg, "B"), 1e-3, Config(**{**cfg.__dict__, "beta": 0.0}))
+        o["_restarts"] = o.get("_restarts", 0) + nr
         Ls = np.asarray(oo["values"])
         o[f"uni_gap_{b}"] = abs(2 * Ls[-1] - Ls[-2] - zone(d, cfg, "A").length(1e-3, guess=Ls[-1]))
         o[f"uni_omin_{b}"], o[f"uni_omax_{b}"] = float(np.min(oo["orders"])), float(np.max(oo["orders"]))
@@ -328,8 +358,8 @@ def check_rows(PR, R):
     rng = R["r1"]["_rng"]
     lo, hi = rng[("1b", "literal", "div")]
     cv.update(K_n_corners=R["r1"]["n_corners"], K_Vpa_literal_1b_div_min=lo, K_Vpa_literal_1b_div_max=hi,
-              K_Vpa_printed_lo=WIN_VPA[0], K_Vpa_printed_hi=WIN_VPA[1], K_C1b_contains_margin_lo=WIN_VPA[0] - lo,
-              K_C1b_contains_margin_hi=hi - WIN_VPA[1], K_Vpa_consistent_max_all_readings=R["r1"]["c1a_max"],
+              K_Vpa_printed_lo=win_vpa(PR)[0], K_Vpa_printed_hi=win_vpa(PR)[1],
+              K_C1b_contains_margin_lo=win_vpa(PR)[0] - lo, K_C1b_contains_margin_hi=hi - win_vpa(PR)[1], K_Vpa_consistent_max_all_readings=R["r1"]["c1a_max"],
               K_C1a_margin=R["r1"]["c1a_margin"], K_Vpa_literal_1a_div_max=rng[("1a", "literal", "div")][1],
               K_Vpa_literal_1a_div_min=rng[("1a", "literal", "div")][0])
     for u in ("mul", "none", "x"):

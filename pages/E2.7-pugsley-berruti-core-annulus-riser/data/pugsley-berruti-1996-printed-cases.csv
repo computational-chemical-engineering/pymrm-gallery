@@ -1,8 +1,8 @@
-case,figure,page,data_source_as_cited,D_t_m,H_t_m,d_p_um,rho_s_kg_m3,G_s_kg_m2s,U_o_m_s,rc_over_R_printed,printed_output
-fig2,Fig. 2,63,Pugsley [6],0.05,5.0,208,2580,51.3;240;400;700,8.5,,axial pressure drop profiles (figure only)
-fig4,Fig. 4,64,Bader et al. [22],0.305,12.2,76,1714,147,9.1,,"real 40 and apparent 90 kg/m3 suspension density at about 1 m (text)"
-fig5,Fig. 5,64,Rhodes et al. [12],0.305,6.6,75,2456,60,4.0,0.948,"r_c 0.145 m; phi_s 0.90; annulus 7.5 mm (text)"
-fig6,Fig. 6,64,Bodelein et al. [36],0.144,10,180,2650,43.3,5.4,0.940,radial solids flux profile (figure only)
-fig7,Fig. 7,65,Hartge et al. [29],0.40,8.4,120,2600,30,3.7,0.956,"core 91.4 % of the cross-section; annulus particle velocity 0.33 m/s; terminal velocity 0.56 m/s (text)"
-fig8,Fig. 8,65,Yang et al. [10],0.14,11,54,1545,21.9;44.2;91.7,4.33,,radial solids velocity profiles (figure only)
-fig9,Fig. 9 and 10,66,Hartge et al. [37],0.4,7.8,56,2500,75,5.0,0.937,radial voidage profile (figure only)
+case,figure,page,data_source_as_cited,D_t_m,H_t_m,d_p_um,rho_s_kg_m3,G_s_kg_m2s,U_o_m_s,rc_over_R_printed,printed_output,V_t_m_s,V_pa_printed_m_s,core_percent_printed
+fig2,Fig. 2,63,Pugsley [6],0.05,5.0,208,2580,51.3;240;400;700,8.5,,axial pressure drop profiles (figure only),,,
+fig4,Fig. 4,64,Bader et al. [22],0.305,12.2,76,1714,147,9.1,,"real 40 and apparent 90 kg/m3 suspension density at about 1 m (text)",,,
+fig5,Fig. 5,64,Rhodes et al. [12],0.305,6.6,75,2456,60,4.0,0.948,"r_c 0.145 m; phi_s 0.90; annulus 7.5 mm (text)",,,
+fig6,Fig. 6,64,Bodelein et al. [36],0.144,10,180,2650,43.3,5.4,0.940,radial solids flux profile (figure only),,,
+fig7,Fig. 7,65,Hartge et al. [29],0.40,8.4,120,2600,30,3.7,0.956,"core 91.4 % of the cross-section; annulus particle velocity 0.33 m/s; terminal velocity 0.56 m/s (text)",0.56,0.33,91.4
+fig8,Fig. 8,65,Yang et al. [10],0.14,11,54,1545,21.9;44.2;91.7,4.33,,radial solids velocity profiles (figure only),,,
+fig9,Fig. 9 and 10,66,Hartge et al. [37],0.4,7.8,56,2500,75,5.0,0.937,radial voidage profile (figure only),,,

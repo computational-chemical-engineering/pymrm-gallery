@@ -25,7 +25,7 @@ acquisition:
     dpi renders of pp. 58-67 (builder); the text layer was used only to find passages. Every caption prints the
     particle diameter in mm where micrometres are meant (the model range stated on p. 66 is 50 to 350 um); the
     column holds micrometres. Values separated by ';' are several runs in one figure. The Fig. 9 diameter is printed
-    "0.4" (one decimal), the Fig. 7 diameter "0.40". Fig. 6 and Fig. 9 r_c/R are panel labels.
+    "0.4" (one decimal), the Fig. 7 diameter "0.40". Fig. 6 and Fig. 9 r_c/R are panel labels. The Fig. 10 caption prints the diameter of the Fig. 9 riser as "0.40"; the row keeps the string of the Fig. 9 caption, "0.4", which gives the wider rounding window.
   operator: "Claude Opus 5.5 (planner and builder), 2026-12-20"
   estimated_error: "half a unit of the last printed digit"
 use: >
@@ -44,6 +44,9 @@ columns:
 - {name: U_o_m_s, unit: m/s, description: superficial gas velocity}
 - {name: rc_over_R_printed, unit: "-", description: "core radius over riser radius, as printed"}
 - {name: printed_output, unit: "-", description: "model outputs stated in the text"}
+- {name: V_t_m_s, unit: m/s, description: "terminal velocity as printed in the text (Fig. 7 row only)"}
+- {name: V_pa_printed_m_s, unit: m/s, description: "annulus particle velocity as printed in the text (Fig. 7 row only)"}
+- {name: core_percent_printed, unit: "%", description: "core share of the cross-section as printed in the text (Fig. 7 row only)"}
 redistribution_basis: >
   Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
   covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.

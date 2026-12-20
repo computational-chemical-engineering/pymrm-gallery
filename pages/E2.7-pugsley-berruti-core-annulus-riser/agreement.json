@@ -289,6 +289,16 @@
       "value": 0.0010464072209638298,
       "rtol": 1e-09
     },
+    "c2_x_min": {
+      "kind": "value",
+      "value": 0.9902372777542237,
+      "rtol": 1e-09
+    },
+    "c2_x_max": {
+      "kind": "value",
+      "value": 0.9964927233056473,
+      "rtol": 1e-09
+    },
     "x11_fig5": {
       "kind": "value",
       "value": 0.714999415392511,
@@ -508,10 +518,10 @@
     },
     "v6_literal": {
       "kind": "bound",
-      "value": 0.0,
+      "value": 3.7969627442180354e-14,
       "max": 1e-09,
       "basis": "identity",
-      "note": "L(1e-3) at d_p 240 um, mu_g 3.6e-5 against 120 um, 1.8e-5 (eqs 27, 29, 30)"
+      "note": "L(1e-3) at d_p 300 um alone and mu_g 4.1e-5 alone (larger gap) against 120 um, 1.8e-5 (eqs 27, 29, 30)"
     },
     "lg_literal": {
       "kind": "bound",
@@ -644,10 +654,10 @@
     },
     "v6_consistent": {
       "kind": "bound",
-      "value": 1.340039190722564e-13,
+      "value": 1.297850715786808e-13,
       "max": 1e-09,
       "basis": "identity",
-      "note": "L(1e-3) at d_p 240 um, mu_g 3.6e-5 against 120 um, 1.8e-5 (eqs 27, 29, 30)"
+      "note": "L(1e-3) at d_p 300 um alone and mu_g 4.1e-5 alone (larger gap) against 120 um, 1.8e-5 (eqs 27, 29, 30)"
     },
     "lg_consistent": {
       "kind": "bound",
@@ -1022,6 +1032,16 @@
     "c2_depsc_max_literal": [
       "eq 1a in place of eq 1b everywhere",
       "eq 6 read U_g,c = U_o everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "c2_x_min": [
+      "eq 1a in place of eq 1b everywhere",
+      "V_t = 0.57 m/s (printed 0.56 plus one unit)",
+      "B89 annulus at P96's eps_a and V_pa"
+    ],
+    "c2_x_max": [
+      "eq 1a in place of eq 1b everywhere",
       "V_t = 0.57 m/s (printed 0.56 plus one unit)",
       "B89 annulus at P96's eps_a and V_pa"
     ],

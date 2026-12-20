@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity needs the core flux averaged over the core area"
-# description: "Works out what the printed numbers of Pugsley and Berruti's predictive riser model decide. At the one case whose outputs the text prints, the annulus particle velocity of 0.33 m/s is reproduced only when the core solids flux in the annulus balance is the core-area average the text describes; on the mass-consistent riser-area basis the annulus moves at most about 0.07 m/s under every reading tested. The acceleration length, solved in pymrm as a free-length problem, is set by the unprinted tolerance of the paper's search. The 1989 model of Berruti and Kalogerakis at the same condition puts a much thinner annulus carrying more downflow, and eq 11 places the core boundary well inside the printed core radii."
+# description: "Works out what the printed numbers of Pugsley and Berruti's predictive riser model decide. At the one case whose annulus velocity the text prints, the annulus particle velocity of 0.33 m/s is reproduced only when the core solids flux in the annulus balance is the core-area average the text describes; on the mass-consistent riser-area basis the annulus moves at most 0.075 m/s under every reading tested. The acceleration length, solved in pymrm as a free-length problem, is set by the unprinted tolerance of the paper's search. The 1989 model of Berruti and Kalogerakis at the same condition puts a much thinner annulus carrying more downflow, and eq 11 places the core boundary well inside the printed core radii."
 # categories: [sec:E, struct:S2, struct:S7, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-20
 # ---
@@ -28,8 +28,8 @@
 #
 # Pugsley and Berruti (1996) predict the flow in a circulating fluidized bed (CFB) riser from its inputs alone: a fully
 # developed zone with a dilute core moving up and a dense annulus moving down, above an acceleration zone at the base
-# whose length follows from continuity. Almost every output of the paper is a curve; the text states a few numbers
-# for one case (Fig. 7). This page works out what those numbers decide, runs the 1989 core-annulus model of Berruti
+# whose length follows from continuity. Almost every output of the paper is a curve; the text states a few numbers:
+# the Fig. 5 core radius (p. 64) and, for one case (Fig. 7), the core fraction and the annulus velocity. This page works out what those numbers decide, runs the 1989 core-annulus model of Berruti
 # and Kalogerakis at the same condition, compares the paper's eq 11 with its printed core radii, and solves the
 # acceleration zone in pymrm as a free-length problem.
 
@@ -103,9 +103,10 @@ def say(text, **v):
 # flux $G_s$, the riser and the particles, it returns the average voidage, the radial profiles of particle velocity,
 # flux and voidage, the core radius, and the axial structure. In the paper's words, the riser is "axially composed of
 # two regions: an acceleration zone at the riser base, where solids re-injected from the standpipe are accelerated
-# to a constant upward velocity, and a fully-developed region" (p. 58). The core radius follows from an analogy with
-# counter-current air-water annular flow (eqs 13-21), which needs a solids-wall friction factor $f_w$ whose
-# correlation the paper does not print. The paper validates the model on figures. For one case, Hartge et al.'s 0.40 m
+# to a constant upward velocity, and a fully-developed flow region" (p. 58). The core radius follows from an analogy with
+# counter-current air-water annular flow (eqs 13-21), which needs a solids-wall friction factor $f_w$. The
+# paper prints no correlation for it: it names three by citation (Stemerding, Reddy and Pei, Yang; p. 67), says which suits
+# which scale of unit, and does not say which one each figure used. The paper validates the model on figures. For one case, Hartge et al.'s 0.40 m
 # riser at $U_o$ = 3.7 m/s and $G_s$ = 30 kg/(m² s) (Fig. 7), it states numbers: the core radius
 # ($r_c/R$ = 0.956 on the panel), "the core occupies 91.4% of the riser cross-section", and "The average particle
 # velocity in the annulus, as calculated by the hydrodynamic model, is 0.33 m/s, which is lower than the terminal
@@ -194,7 +195,7 @@ def say(text, **v):
 # - tol2 = 1e-3 m/s for the headline length, with 1e-2 and 1e-4 beside it (the paper prints no value).
 # - B89: $\varepsilon_{avg}$ from P96 eq 3 (B89 needs a measured one, none printed), $U_t = V_t$, and
 #   $\varepsilon_{mf}$ in [0.40, 0.50] (printed nowhere).
-# - The pymrm grid clusters cells at the inlet (below); the thresholds of every claim were fixed in the plan
+# - The pymrm grid clusters cells at the inlet (below); the verdict thresholds and validation bounds were fixed in the plan
 #   before the run, the grid after it (see V1, V2).
 
 # %%
@@ -236,15 +237,17 @@ display(load_data("berruti-kalogerakis-1989-table1.csv", page=PAGE, dtype=str))
 # the $n$ cell values and the length $L$; the residual is the divergence minus the source in each cell plus one
 # border row, outlet face flux $= V_{p,c} - \mathrm{tol2}$ (the upwind outlet face flux, read from the operator's
 # last row). `newton` solves the $(n+1)$ system with the exact Jacobian (bidiagonal block, a source column in $L$,
-# one border row). $V$ and $L$ are both of order one (0.1 to 2.6 m/s, 1 to 2.6 m). The first grid starts from the
+# one border row). $V$ and $L$ are both of order one in SI units, so neither is rescaled. The first grid starts from the
 # same scheme marched cell by cell at $L$ = 1 m (CHOSEN); each finer grid starts from the coarser solution, each
-# cell value repeated on its two halves. The grid (CHOSEN) clusters cells at the inlet, faces at
-# $\xi = (e^{4s} - 1)/(e^4 - 1)$ for uniform $s$, nested under halving; the velocity rises from about 0.1 to 2 m/s
-# within the first 2 % of the zone. On the uniform grid of the plan the measured orders and the Richardson gap are
+# cell value repeated on its two halves. When Newton does not converge from that start, the solve restarts from the
+# marched profile and, failing that, from the length at which the marched outlet meets the end condition; the number
+# of restarts is printed (none in the baseline). The grid (CHOSEN) clusters cells at the inlet, faces at
+# $\xi = (e^{4s} - 1)/(e^4 - 1)$ for uniform $s$, nested under halving, because the velocity rises fastest at the inlet (right panel of the R4 figure). On the uniform grid of the plan the measured orders and the Richardson gap are
 # printed with V1 and V2.
 #
 # A second route (route A) integrates the same ODE by scipy DOP853 (rtol 1e-12, atol 1e-14) and finds $L$ with
-# `checks.find_roots` on a bracket; it shares the source function with the pymrm route and nothing else.
+# `checks.find_roots` on a bracket; it shares the source function, the inlet value $V(0)$ and the end condition $V_{p,c} - \mathrm{tol2}$
+# (`model.AccelZone`) with the pymrm route; the check table (scipy, not the page's code) pins its lengths.
 
 # %%
 _t = time.time()
@@ -267,6 +270,10 @@ BASE = {}
 for d_ in RES.values():
     BASE.update({k_: v for k_, v in d_.items() if not k_.startswith("_")})
 A = RES["acc"]
+_nr0 = RES["acc"]["_restarts"] + RES["uni"]["_restarts"]
+print(f"Newton restarts from a marched start in the baseline: {_nr0} (here {_nr0})")
+assert _nr0 == 0, f"{_nr0} Newton restarts in the baseline"
+assert RES["acc"].get("_v6_raised", 0) == 0, "a V6 variation found no length in the baseline"
 
 # %% [markdown]
 # ## Results
@@ -275,37 +282,39 @@ A = RES["acc"]
 
 # %%
 B_ = BASE
+W7 = S.win_vpa(PR)                     # the printed 0.33 m/s with its half unit
 say("**The printed annulus velocity, 0.33 m/s, is reproduced only with $G_c$ the core-area average that the text "
     "describes.** At the Fig. 7 condition the literal basis gives $V_{p,a}$ = <<vl:.4f>> m/s and, over the "
     "<<nc:d>> rounding corners, [<<lo:.4f>>, <<hi:.4f>>] m/s, which contains the printed rounding interval "
-    "[0.325, 0.335] with margins <<ml:.4f>> and <<mh:.4f>> m/s. The consistent basis gives <<vc:.4f>> m/s, and at "
+    "[<<w0:.3f>>, <<w1:.3f>>] with margins <<ml:.4f>> and <<mh:.4f>> m/s. The consistent basis gives <<vc:.4f>> m/s, and at "
     "most <<cm:.4f>> m/s over the corners under all eight combinations of eq 1a or 1b with the four readings of "
-    "eq 6, <<c1m:.4f>> m/s short of 0.325. The literal annulus downflow $G_a$ = <<gal:.3f>> kg/(m² s) is "
+    "eq 6, <<c1m:.4f>> m/s short of <<w0:.3f>>. The literal annulus downflow $G_a$ = <<gal:.3f>> kg/(m² s) is "
     "<<rat:.2f>> times $G_s$ minus the core integral of eq 8 (<<gac:.4f>> kg/(m² s)), the downflow that the paper's "
     "own flux profile carries in the annulus.",
-    vl=B_["tc_Vpa_literal"], nc=B_["n_corners"], lo=B_["c1b_min"], hi=B_["c1b_max"], ml=B_["c1b_margin_lo"],
+    w0=W7[0], w1=W7[1], vl=B_["tc_Vpa_literal"], nc=B_["n_corners"], lo=B_["c1b_min"], hi=B_["c1b_max"], ml=B_["c1b_margin_lo"],
     mh=B_["c1b_margin_hi"], vc=B_["tc_Vpa_consistent"], cm=B_["c1a_max"], c1m=B_["c1a_margin"],
     gal=B_["tc_Ga_literal"], rat=B_["tc_downflow_ratio"], gac=B_["tc_Ga_consistent"])
 _rows = [("eq 1b, U_gc = U_o/phi (as printed)", "div"), ("eq 1b, U_gc = U_o/x", "x"), ("eq 1b, U_gc = U_o", "none"),
          ("eq 1b, U_gc = U_o phi", "mul")]
 _tab = pd.DataFrame(
     [(lab, f"[{B_[f'rd_lit_1b_{u}_min']:.4f}, {B_[f'rd_lit_1b_{u}_max']:.4f}]",
-      "contains" if B_[f"rd_lit_1b_{u}_min"] <= 0.325 and B_[f"rd_lit_1b_{u}_max"] >= 0.335 else "misses",
+      "contains" if B_[f"rd_lit_1b_{u}_min"] <= W7[0] and B_[f"rd_lit_1b_{u}_max"] >= W7[1] else "misses",
       f"{B_[f'rd_cons_1b_{u}_max']:.4f}", f"[{B_[f'rd_V0_{u}_min']:.3f}, {B_[f'rd_V0_{u}_max']:.3f}]")
      for lab, u in _rows]
     + [("eq 1a, U_gc = U_o/phi", f"[{B_['rd_lit_1a_div_min']:.4f}, {B_['rd_lit_1a_div_max']:.4f}]",
-        "contains" if B_["rd_lit_1a_div_min"] <= 0.325 and B_["rd_lit_1a_div_max"] >= 0.335 else "misses", "", "")],
-    columns=["reading", "literal V_pa over corners (m/s)", "against [0.325, 0.335]", "consistent V_pa max (m/s)",
+        "contains" if B_["rd_lit_1a_div_min"] <= W7[0] and B_["rd_lit_1a_div_max"] >= W7[1] else "misses", "", "")],
+    columns=["reading", "literal V_pa over corners (m/s)", f"against [{W7[0]:.3f}, {W7[1]:.3f}]", "consistent V_pa max (m/s)",
              "centreline V_p,r=0 over corners (m/s)"])
 display(_tab)
 F7 = load_data("pugsley-berruti-1996-fig7-reads.csv", page=PAGE)
+_ferr = re.search(r"([\d.]+) m/s", load_meta("pugsley-berruti-1996-fig7-reads.csv", page=PAGE)["acquisition"]["estimated_error"]).group(1)
 _v0d = float(F7.loc[F7["quantity"].str.contains("maximum"), "value"].iloc[0])
-say("The drawn Fig. 7 model curve (digitised, centreline about <<v0d:.2f>> m/s, read error about 0.012 m/s; no "
+say("The drawn Fig. 7 model curve (digitised, centreline about <<v0d:.2f>> m/s, read error about <<ferr>> m/s; no "
     "claim rests on it) does not agree with the text under any reading in the table: eq 6 as printed puts the "
     "centreline at <<v0:.3f>> m/s; only $U_{g,c} = U_o\\phi_s$ comes near the drawing, and under it the literal "
     "annulus velocity is at least <<mm:.3f>> m/s. The page uses eq 6 as printed (CHOSEN) and nothing from the "
     "drawing. At $V_t$ = 0.3 and 0.9 m/s (not a corner) the literal value is <<a:.4f>> and <<b:.4f>> m/s.",
-    v0d=_v0d, v0=B_["rd_V0_div"], mm=B_["rd_lit_1b_mul_min"], a=B_["vt0.3_literal"], b=B_["vt0.9_literal"])
+    v0d=_v0d, ferr=_ferr, v0=B_["rd_V0_div"], mm=B_["rd_lit_1b_mul_min"], a=B_["vt0.3_literal"], b=B_["vt0.9_literal"])
 
 # %%
 fig, ax = plt.subplots(figsize=(7.2, 3.4))
@@ -315,7 +324,7 @@ for i, (eq, u) in enumerate([("1b", u) for u in ("div", "x", "none", "mul")] + [
         lo, hi = RES["r1"]["_rng"][(eq, b, u)]
         ax.plot([i + (0.1 if b == "consistent" else -0.1)] * 2, [lo, hi], color=col, lw=5,
                 label=b if i == 0 else None)
-ax.axhspan(0.325, 0.335, color="k", alpha=0.2, label="printed 0.33 (half unit)")
+ax.axhspan(*W7, color="k", alpha=0.2, label="printed value (half unit)")
 ax.set_xticks(range(8), _labs)
 ax.set_ylabel("$V_{p,a}$ over the corners (m/s)")
 ax.set_xlabel("slip correlation and reading of eq 6 (div = as printed)")
@@ -333,14 +342,15 @@ plt.show()
 
 # %%
 say("**B89 puts a much thinner annulus carrying more downflow.** Its core voidage <<ea:.6f>> (eq 7 as printed) or "
-    "<<eb:.6f>> (with the $1/\\varepsilon_c$ of eq 4) does not depend on $\\varepsilon_{mf}$; its core radius is "
-    "$r_c/R$ = <<xl:.4f>> to <<xh:.4f>> and its downflow $W$ = <<wl:.3f>> to <<wh:.3f>> kg/(m² s) (eq 7 as printed). "
+    "<<eb:.6f>> (with the $1/\\varepsilon_c$ of eq 4) does not depend on $\\varepsilon_{mf}$; "
+    "at the printed inputs, with eq 7 as printed and the full annulus holdup, its core radius is $r_c/R$ = <<xl:.4f>> to "
+    "<<xh:.4f>> and its downflow $W$ = <<wl:.3f>> to <<wh:.3f>> kg/(m² s); over all cases $r_c/R$ = <<xa:.4f>> to <<xb:.4f>>. "
     "Over the <<n:d>> cases the P96 annulus area is at least <<ar:.3f>> times B89's (threshold 3, margin "
     "<<arm:.3f>>), and B89's downflow is at least <<wgl:.3f>> times P96's literal $G_a$ (threshold 1.5, margin "
     "<<wglm:.3f>>) and <<wgc:.2f>> times the consistent one (threshold 10, margin <<wgcm:.2f>>). The core voidages "
     "of the two models differ by at most <<de:.2e>>.",
     ea=B_["b89_A_epsc"], eb=B_["b89_B_epsc"], xl=B_["b89_A_x_lo"], xh=B_["b89_A_x_hi"], wl=B_["b89_A_W_lo"],
-    wh=B_["b89_A_W_hi"], n=B_["c2_n_cases"], ar=B_["c2_area_min"], arm=B_["c2_area_margin"],
+    wh=B_["b89_A_W_hi"], xa=B_["c2_x_min"], xb=B_["c2_x_max"], n=B_["c2_n_cases"], ar=B_["c2_area_min"], arm=B_["c2_area_margin"],
     wgl=B_["c2_WGa_min_literal"], wglm=B_["c2_WGa_margin_literal"], wgc=B_["c2_WGa_min_consistent"],
     wgcm=B_["c2_WGa_margin_consistent"], de=B_["c2_depsc_max_literal"])
 
@@ -373,11 +383,13 @@ display(_t4)
 say("**The length is set by the unprinted tolerance, not by continuity alone.** From tol2 = 1e-2 to 1e-3 m/s the "
     "Richardson length grows by a factor <<rl:.3f>> (literal) and <<rc:.3f>> (consistent) (threshold 1.25, margin "
     "<<m:.3f>>). The exact crossing $V(1) = V_{p,c}$ (route A) lies at <<xl:.4f>> m (literal) and <<xc:.4f>> m "
-    "(consistent). It exists because eq 31 makes $G'_c$ vary along the zone: as $L$ grows, $V(1)$ passes $V_{p,c}$, "
+    "(consistent). With $G'_c$ constant the equation is autonomous in $V$ and $V_{p,c}$ is its fixed point, which a "
+    "solution that starts below it cannot cross. Eq 31 makes $G'_c$ vary along the zone, so the crossing exists: as $L$ grows, $V(1)$ passes $V_{p,c}$, "
     "overshoots by at most <<ol:.2e>> m/s (at $L$ = <<lol:.3f>> m) and <<oc:.2e>> m/s (at <<loc:.3f>> m), and "
     "returns towards it; near the crossing $V(1)$ changes by <<sl:.2e>> and <<sc:.2e>> m/s per metre of $L$. The "
     "search \"determines the length of the acceleration region without relying on empirical correlations\" (p. 62); "
-    "which length it returns depends on tol2, which the paper does not print.",
+    "which length it returns depends on tol2, which the paper does not print, and on the length increment, which it "
+    "does not print either; the lengths here are the limit of a vanishing increment.",
     rl=A["c4_ratio_literal"], rc=A["c4_ratio_consistent"], m=A["c4_margin"], xl=A["root_literal"],
     xc=A["root_consistent"], ol=A["over_literal"], lol=A["Lover_literal"], oc=A["over_consistent"],
     loc=A["Lover_consistent"], sl=A["slope_literal"], sc=A["slope_consistent"])
@@ -420,9 +432,10 @@ say("At tol2 = 1e-3 m/s the consistent basis gives a length <<d:.4f>> m longer t
 # %%
 say("S92 eqs 5 and 6 at the exit give the dilute upflow $1/(1 - R_f)$ and the streamer downflow $R_f/(1 - R_f)$ "
     "times $G_sA_t$, an identity of the two equations at the printed $R_f$ (Table 1, p. 291): <<du:.2f>> and "
-    "<<su:.2f>> for the UBC unit ($R_f$ 0.86), <<ds:.2f>> and <<ss:.3f>> for Studsvik ($R_f$ 0.10). The rest of "
+    "<<su:.2f>> for the UBC unit ($R_f$ <<rfu:.2f>>), <<ds:.2f>> and <<ss:.3f>> for Studsvik ($R_f$ <<rfs:.2f>>). The rest of "
     "the S92 model cannot be run from the paper: the terminal velocity, the gas properties at 845 °C, the "
     "smooth-pipe friction factor and the constants of eq 29 are not printed.",
+    rfu=float(SB.set_index("quantity").loc["R_f", "UBC"]), rfs=float(SB.set_index("quantity").loc["R_f", "Studsvik"]),
     du=B_["s92_dilute_UBC"], su=B_["s92_streamer_UBC"], ds=B_["s92_dilute_Studsvik"], ss=B_["s92_streamer_Studsvik"])
 
 # %% [markdown]
@@ -437,22 +450,29 @@ say("S92 eqs 5 and 6 at the exit give the dilute upflow $1/(1 - R_f)$ and the st
 #   of the profiles and a fixed point, and $J$ by quadrature, relative bound 1e-10. Identity: eq 8 over the whole
 #   section returns $G_s$ for any $a$.
 # - **V5, transcription.** $100x^2$ over the rounding interval of 0.956 against the printed 91.4 %.
-# - **V6, cancellation.** $L$ at $d_p$ = 240 µm, $\mu_g$ = 3.6e-5 Pa s against 120 µm, 1.8e-5 Pa s, and
+# - **V6, cancellation.** $L$ at $d_p$ = 300 µm alone and at $\mu_g$ = 4.1e-5 Pa s alone against 120 µm, 1.8e-5 Pa s
+#   (the larger gap), and
 #   $2\,L(2g)$ against $L(g)$: identities of eqs 27, 29, 30, relative bound 1e-9.
 
 # %%
+_pc7, _ph7 = S.cell(PR, "fig7", "core_percent_printed")
+_uni_o = [B_[f"uni_o{e}_{b}"] for b in ("literal", "consistent") for e in ("min", "max")]
+V1_OK = min(_uni_o) >= 0.95 and max(_uni_o) <= 1.05
+V2_OK = max(B_["uni_gap_literal"], B_["uni_gap_consistent"]) <= 2e-5
+_uni_w = lambda ok: "holds" if ok else "is missed"    # noqa: E731
 say("V1: orders <<o1:.4f>> to <<o2:.4f>> (literal) and <<o3:.4f>> to <<o4:.4f>> (consistent). V2: "
     "|Richardson - route A| = <<g1:.1e>> and <<g2:.1e>> m (bound 2e-5). On the uniform grid of the plan the same "
     "ladder gives orders <<u1:.3f>> to <<u2:.3f>> and <<u3:.3f>> to <<u4:.3f>>, and Richardson gaps <<ug1:.2e>> and "
-    "<<ug2:.2e>> m: V1 holds there, V2 is missed. V3: below 1e-12 of max |V| (here <<t1:.1e>>, <<t2:.1e>>). V4: "
+    "<<ug2:.2e>> m: V1 <<w1>> there, V2 <<w2>> (bound 2e-5 m, exceeded by <<um1:.2e>> and <<um2:.2e>> m). V3: below 1e-12 of max |V| (here <<t1:.1e>>, <<t2:.1e>>). V4: "
     "largest relative gap below 1e-10 (here <<v4:.1e>>); eq 8 over the section returns $G_s$ to <<e8:.1e>>. V5: "
-    "100 x² over [0.9555, 0.9565] contains [91.35, 91.45] with margins <<m5a:.4f>> and <<m5b:.4f>>. V6: relative "
-    "changes <<v6a:.1e>>, <<v6b:.1e>> ($d_p$, $\\mu_g$) and <<g10a:.1e>>, <<g10b:.1e>> ($L g'$), each below 1e-9.",
+    "100 x² over [<<x0:.4f>>, <<x1:.4f>>] contains [<<p0:.2f>>, <<p1:.2f>>] with margins <<m5a:.4f>> and <<m5b:.4f>>. V6: relative "
+    "change <<v6a:.1e>> (literal) and <<v6b:.1e>> (consistent), the larger of $d_p$ alone and $\\mu_g$ alone, and <<g10a:.1e>>, <<g10b:.1e>> ($L g'$), each below 1e-9.",
     o1=A["v1_min_literal"], o2=A["v1_max_literal"], o3=A["v1_min_consistent"], o4=A["v1_max_consistent"],
     g1=A["v2_gap_literal"], g2=A["v2_gap_consistent"], u1=B_["uni_omin_literal"], u2=B_["uni_omax_literal"],
     u3=B_["uni_omin_consistent"], u4=B_["uni_omax_consistent"], ug1=B_["uni_gap_literal"],
-    ug2=B_["uni_gap_consistent"], t1=A["v3_literal"], t2=A["v3_consistent"], v4=B_["v4_max_rel"],
-    e8=B_["eq8_full_rel"], m5a=B_["v5_margin_lo"], m5b=B_["v5_margin_hi"], v6a=A["v6_literal"],
+    ug2=B_["uni_gap_consistent"], w1=_uni_w(V1_OK), w2=_uni_w(V2_OK), um1=B_["uni_gap_literal"] - 2e-5,
+    um2=B_["uni_gap_consistent"] - 2e-5, t1=A["v3_literal"], t2=A["v3_consistent"], v4=B_["v4_max_rel"],
+    x0=P7["x"] - H7["x"], x1=P7["x"] + H7["x"], p0=_pc7 - _ph7, p1=_pc7 + _ph7, e8=B_["eq8_full_rel"], m5a=B_["v5_margin_lo"], m5b=B_["v5_margin_hi"], v6a=A["v6_literal"],
     v6b=A["v6_consistent"], g10a=A["lg_literal"], g10b=A["lg_consistent"])
 
 # %% [markdown]
@@ -474,7 +494,7 @@ def register(B, A):
              + [f"rd_V0_{u}_{e}" for u in ("div", "mul", "none", "x") for e in ("min", "max")]
              + [f"vt{v}_{b}" for v in (0.3, 0.9) for b in ("literal", "consistent")]
              + ["b89_A_epsc", "b89_B_epsc", "b89_A_x_lo", "b89_A_x_hi", "b89_A_W_lo", "b89_A_W_hi",
-                "c2_WGa_min_literal", "c2_WGa_min_consistent", "c2_area_min", "c2_depsc_max_literal"]
+                "c2_WGa_min_literal", "c2_WGa_min_consistent", "c2_area_min", "c2_depsc_max_literal", "c2_x_min", "c2_x_max"]
              + [f"x11_{c}{s}" for c in S.CASES3 for s in ("", "_cmax")] + [f"gap_{c}" for c in S.CASES3]
              + ["c3_gap_min", "s92_dilute_UBC", "s92_streamer_UBC", "s92_dilute_Studsvik", "s92_streamer_Studsvik",
                 "V00_literal", "V00_consistent"])
@@ -498,7 +518,7 @@ def register(B, A):
         claims.bound(f"v3_{b}", A[f"v3_{b}"], max=1e-12, basis="identity",
                      note="telescoping sum of the conservative scheme over max |V|, finest grid")
         claims.bound(f"v6_{b}", A[f"v6_{b}"], max=1e-9, basis="identity",
-                     note="L(1e-3) at d_p 240 um, mu_g 3.6e-5 against 120 um, 1.8e-5 (eqs 27, 29, 30)")
+                     note="L(1e-3) at d_p 300 um alone and mu_g 4.1e-5 alone (larger gap) against 120 um, 1.8e-5 (eqs 27, 29, 30)")
         claims.bound(f"lg_{b}", A[f"lg_{b}"], max=1e-9, basis="identity",
                      note="2 L(2 g) against L(g): L g' invariant under eqs 27, 29, 30")
     claims.value("c5_diff", A["c5_diff"], rtol=1e-5, note="Richardson lengths, consistent minus literal [m]")
@@ -575,7 +595,7 @@ ROWS = [  # (label, configuration)
 ]
 _t = time.time()
 claims.define_rows([r_ for r_, _ in ROWS])
-BREAK, CRASH, T_ROW = [], set(), {}
+BREAK, CRASH, T_ROW, NRES = [], set(), {}, {}
 for row, cfg in ROWS:
     _tr = time.time()
     ctl = row.startswith("control")
@@ -593,11 +613,12 @@ for row, cfg in ROWS:
         except (ValueError, RuntimeError, ZeroDivisionError) as e:
             print(f"{row} [{sn}]: {type(e).__name__}: {str(e)[:90]}")
             CRASH.add(row)
-            res[sn] = {}
+            res[sn] = {k_: np.nan for k_ in RES[sn] if not k_.startswith("_")}   # recorded as nan, rule 11
+    NRES[row] = sum(res[sn].get("_restarts", 0) for sn in ("acc", "uni"))
     Mb = metrics(res)
     for name in claims.metrics:
         x_ = Mb.get(name, None)
-        if x_ is None or (isinstance(x_, (float, np.floating)) and not np.isfinite(x_)):
+        if x_ is None or (isinstance(x_, (float, np.floating)) and not np.isfinite(x_) and row not in CRASH):
             continue
         BREAK.append((row, name, claims.breaks(row, name, x_)))
     T_ROW[row] = time.time() - _tr
@@ -609,9 +630,9 @@ for r_, m_, c_ in BREAK:
     by_row.setdefault(r_, []).append(c_)
 _bad = [(r_, m_) for r_, m_, c_ in BREAK if r_.startswith("control") and c_]
 assert not _bad, f"a control row failed a claim: {_bad}"
-print(f"{'injected defect':<56} {'claims failed':>13}")
+print(f"{'injected defect':<56} {'claims failed':>13}   Newton restarts")
 for r_, _ in ROWS:
-    print(f"{r_[:56]:<56} {sum(by_row.get(r_, [])):13d}   (here {T_ROW[r_]:.1f} s)")
+    print(f"{r_[:56]:<56} {sum(by_row.get(r_, [])):13d}   {NRES[r_]:3d} (here {T_ROW[r_]:.1f} s)")
 _caught = {m_ for r_, m_, c_ in BREAK if c_}
 _open = sorted(k_ for k_ in claims.metrics if k_ not in _caught and not claims.metrics[k_].get("structural"))
 print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are failed by at least one row; "
@@ -642,7 +663,8 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 # extra unknown fixed by the outlet face flux, and `checks.observed_orders` for the ladder; `checks.find_roots`
 # locates every length of route A. scipy shooting (route A) gives the same lengths, and everything else on the page
 # is closed form: the developed zone, the corners, eq 11 and the 1989 model need no pymrm. The exact crossing
-# (tol2 = 0) is reported from route A only.
+# (tol2 = 0) is reported from route A only. It is the first riser page in section E: the model is limited to the fast
+# fluidization and pneumatic transport regimes (p. 58), while E2.1 to E2.4 treat bubbling and turbulent beds.
 
 # %% [markdown]
 # ## Reuse
@@ -655,7 +677,7 @@ print(f"\nrun time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.
 #   length is fixed by an end condition (a bordered row in `newton`), with a stretched grid where the solution is
 #   steep. Use tol2 > 0 or report the overshoot: the exact crossing is ill-conditioned.
 # - Related pages: E2.4 (Thompson, Bi and Grace: bubbling to turbulent, the same rounding-corner method), E2.1
-#   (Kunii and Levenspiel bubbling bed), E2.3 (regime boundaries; locates fast fluidization), E1.6, A1.8, A1.5.
+#   (Kunii and Levenspiel bubbling bed), E2.3 (Grace's regime map), E1.6, A1.8, A1.5.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

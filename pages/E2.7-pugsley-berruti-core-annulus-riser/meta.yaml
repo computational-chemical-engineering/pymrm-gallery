@@ -42,7 +42,7 @@ reference_tertiary:
   note: "Eqs 5 and 6 (p. 286) and Table 1 (p. 291), read from the page images of the scan (page = PDF page + 280)."
 
 origin_not_consulted:
-  - authors: ["Patience et al.", "Rhodes et al.", "Patience and Chaouki", "Werther", "Breault and Mathur", "King", "Hartge et al.", "Yang et al.", "Bodelein et al.", "Bader et al."]
+  - authors: ["Patience et al.", "Rhodes et al.", "Patience and Chaouki", "Werther", "Breault and Mathur", "King", "Hartge et al.", "Yang et al.", "Stemerding", "Reddy and Pei", "Yang", "Bodelein et al.", "Bader et al."]
     container: "sources Pugsley and Berruti cite"
     note: "Not consulted; correlations and data enter only as the papers print or cite them."
 
@@ -77,7 +77,7 @@ agreement: >
   0.0000309 <!-- claim: uni_gap_consistent --> m.
 
 caveats: >
-  The paper does not print the friction factor that fixes its core radius, the search tolerance that fixes its
+  The paper does not print the friction factor correlation that fixes its core radius (it names three by citation), the search tolerance that fixes its
   acceleration length, or the gas properties; the page takes the printed core radius, reports the length at three
   tolerances, and labels its choices CHOSEN. The page does not say what the paper's program did and back-computes
   no friction factor. No measured data are compared. The drawn Fig. 7 curve is not reproduced together with the

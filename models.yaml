@@ -5412,8 +5412,8 @@ models:
     title: "Pugsley–Berruti core–annulus riser model: the printed annulus velocity needs the core flux averaged over the core area"
     description: >
       Pugsley and Berruti predict a circulating fluidized bed riser from its inputs alone: a fully developed core-annulus
-      zone above an acceleration zone whose length follows from continuity. At the one case whose outputs the text
-      prints, the annulus particle velocity of 0.33 m/s is reproduced only when the core flux entering the annulus
+      zone above an acceleration zone whose length follows from continuity. At the one case whose annulus velocity the text
+      prints, the annulus particle velocity of "0.33 m/s" is reproduced only when the core flux entering the annulus
       balance is averaged over the core area, as the text describes; on the mass-consistent riser-area basis the
       annulus moves at most 0.075 <!-- claim: c1a_max --> m/s under every reading tested. The acceleration length
       solved as a free-length problem is set by the unprinted tolerance of the search, and the two readings give
@@ -5429,7 +5429,7 @@ models:
       - average core and annulus voidage, particle velocity and solids flux in the fully developed zone of a CFB riser
       - the length of the solids acceleration zone and its dependence on the search tolerance
       - the 1989 core-annulus model at the same condition
-    pymrm_api: [construct_convflux_upwind, construct_div, newton, observed_orders]
+    pymrm_api: [construct_convflux_upwind, construct_div, newton, observed_orders, find_roots]
     reference:
       authors: ["Pugsley, T. S.", "Berruti, F."]
       year: 1996
@@ -5445,8 +5445,7 @@ models:
       Equations and the printed outputs read from the page images. Senior and Brereton (1992, Chem. Eng. Sci. 47,
       281-296, doi 10.1016/0009-2509(92)80020-D) is cited for the streamer picture and one exit identity; its model
       cannot be run from the printed material. Patience et al., Rhodes et al., Patience and Chaouki, Werther, Breault
-      and Mathur, King and the data sources are cited as the papers cite them, not consulted. The NETL/PSRI challenge
-      data are not used. pymrm solves the acceleration zone; the rest is closed form.
+      and Mathur, King and the data sources are cited as the papers cite them, not consulted. pymrm solves the acceleration zone; the rest is closed form.
     related: [E2.4, E2.1, E2.3, E1.6, A1.8, A1.5]
 
   # ---------------------------------------------------------------- section F
