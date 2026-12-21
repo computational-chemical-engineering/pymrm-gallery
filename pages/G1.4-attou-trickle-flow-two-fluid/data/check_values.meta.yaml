@@ -1,0 +1,36 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (properties and Eq. 10, the closure at the test condition, reading a's closed form, reading c at Re 44 and the folds, f_GL removed, the relaxation eigenvalue, the axial profile, Fig. 9 points)"
+status: complete
+
+source:
+  authors: ["Attou, A.", "Boyer, C.", "Ferschneider, G."]
+  year: 1999
+  container: "Chemical Engineering Science 54(6), 785-802"
+  doi: "10.1016/S0009-2509(98)00285-1"
+  access: >
+    The equations are those of Attou, Boyer and Ferschneider (1999), Eqs 10, 11c-d, 12a-c, 13a-b and 14 (pp.
+    791-793), with the fluid properties of Wammes and Westerterp (1991, Chem. Eng. Technol. 14, 406-413, doi
+    10.1002/ceat.270140608) Table 2 (p. 408), and the page's stated choices (CHOSEN: ideal gas at 293.15 K, R
+    8.314462618 J/(mol K), M_N2 0.0280134 and M_He 0.0040026 kg/mol, g 9.81 m/s2, gas viscosity linear in pressure,
+    H 2.5 m, shape factors 1). The values are computed from these equations by a second route, not read from the
+    papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script g14_check_values.py (numpy and scipy: brentq, fsolve, solve_ivp (DOP853 and Radau); no pymrm, no page code; closed forms where they exist), 2026-12-21"
+  date: 2026-12-21
+  estimated_error: "none beyond floating point for the closed-form rows; rows from root finds and integration carry their own error, stated in each row's rtol"
+
+conditions: >
+  Rows A_ are properties and the Eq. 10 coefficients, B_ the closure at the test condition T0 (water, N2, 6 MPa,
+  j_G 0.11 m/s, j_L 0.005 m/s, eps 0.39, d_p 3 mm), C_ reading a's closed form at j_G = 0, D_ reading c at Re_L 44,
+  the pressure splits and the folds of readings c and d, E_ T0 with f_GL removed, F_ the relaxation eigenvalue of the
+  inertia terms at T0, G_ the axial profile over 2.5 m at two conditions, H_ two Fig. 9 points and the j_G = 0
+  closed form at the Fig. 9 liquid load.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations (SI)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

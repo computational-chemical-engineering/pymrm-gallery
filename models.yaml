@@ -6169,6 +6169,37 @@ models:
     data: {tier: 4, method: digitised, status: partial}
     related: [G1.1, G1.7, A1.1, G1.8]
 
+  - id: G1.4
+    slug: attou-trickle-flow-two-fluid
+    title: "Attou, Boyer and Ferschneider: two-fluid trickle-flow pressure gradient and saturation"
+    description: >
+      Interphase force closures in separated-phase momentum balances give gas
+      fraction and pressure gradient with no adjustable constant. The page
+      reproduces the tested model curves on the stated windows with borrowed
+      properties, infers the unprinted static saturation, finds that reading c
+      fits the 6 MPa water curve above the split with chosen N2 inputs,
+      locates that branch's fold, re-solves without the gas-liquid drag,
+      and integrates the axial gas expansion as one monolithic system.
+    section: G
+    status: published
+    tier: T1
+    priority: P2
+    structures: [S3, S10]
+    phases: [gas-liquid-solid]
+    predicts:
+      - pressure gradient and liquid saturation in high-pressure cocurrent trickle flow from bed and fluid properties
+      - the change of pressure gradient and saturation when the gas-liquid drag is removed
+      - axial pressure profile with gas expansion
+    pymrm_api: [newton, NumJac, construct_convflux_upwind, construct_div, find_roots, observed_orders]
+    reference:
+      authors: ["Attou, A.", "Boyer, C.", "Ferschneider, G."]
+      year: 1999
+      container: "Chemical Engineering Science 54(6) 785-802"
+      doi: 10.1016/S0009-2509(98)00285-1
+    data: {tier: 4, method: digitised, status: partial}
+    page: pages/G1.4-attou-trickle-flow-two-fluid/
+    related: [G1.3, G1.1, G1.7, G1.5, G1.8]
+
   - id: G1.5
     slug: al-dahhan-dudukovic-high-pressure-wetting
     title: "Al-Dahhan–Duduković high-pressure catalyst wetting efficiency in trickle beds"
@@ -6691,6 +6722,31 @@ models:
       method: table
       status: complete
     related: [A4.7, A4.2, A4.3, A4.9, J1.5, J1.4]
+
+  - id: H1.10
+    slug: bouwmeester-oxygen-membrane-characteristic-thickness
+    title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
+    description: >
+      The characteristic thickness of a mixed-conducting oxide membrane is the small-gradient limit of the
+      thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it
+      is compared with, moving the exchange-rate evaluation pressure for both faces from feed to permeate
+      increases that thickness by a factor of 316 <!-- claim: spread_D_over_C --> (an identity of the model class),
+      and none of the four readings shown gives the measured values.
+    section: H
+    status: published
+    page: pages/H1.10-bouwmeester-oxygen-membrane-characteristic-thickness/
+    tier: T1
+    priority: P2
+    structures: [S3]
+    phases: [solid, gas]
+    pymrm_api: [construct_grad, construct_div, newton]
+    reference:
+      authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+      year: 1994
+      container: "Solid State Ionics 72 185-194"
+      doi: 10.1016/0167-2738(94)90145-7
+    data: {tier: 2, method: table}
+    related: [H1.1, H1.7, B1.1, J3.4]
 
   - id: I1.2
     slug: catalytic-converter-lightoff
