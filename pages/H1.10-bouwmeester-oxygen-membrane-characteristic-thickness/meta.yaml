@@ -1,0 +1,86 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: H1.10
+slug: bouwmeester-oxygen-membrane-characteristic-thickness
+title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
+section: H
+status: published
+tier: T1
+priority: P2
+structures: [S3]
+phases: [solid, gas]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+  year: 1994
+  title: "Importance of the surface exchange kinetics as rate limiting step in oxygen permeation through mixed-conducting oxides"
+  container: "Solid State Ionics 72, 185-194"
+  doi: "10.1016/0167-2738(94)90145-7"
+  note: >
+    Read from the page images (journal page = PDF page + 184): Eq. (3) and the validity of the surface law (p. 187),
+    Eqs (4)-(8) and the small-gradient statements (p. 188), Eqs (9)-(10), Table 1, the half-flux thicknesses and
+    Dou et al.'s value (p. 189), Table 2 and the 900 C range (p. 190), Eqs (12)-(13) (p. 191), Figs. 3-4 and Table
+    3 (p. 192), the conclusions (p. 193). The DOI is taken from the PII in the PDF's metadata and is not printed on the pages. No PDF
+    and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Dou et al.", "Bouwmeester et al. (1992)", "Ishigaki et al.", "Mizusaki et al.", "Wagner", "Tuller"]
+    container: "sources the paper cites ([10], [11], [12], [28], [32])"
+    note: "Not consulted; their values enter only as the paper prints or cites them."
+  - authors: ["Carter, S.", "Seluk, A.", "Chater, R. J.", "Kaida, J.", "Kilner, J. A.", "Steele, B. C. H."]
+    container: "Solid State Ionics 53-56 (1992) 597, the paper's [20], a source of Table 2 as the paper prints it"
+    note: "Cited by the paper, not consulted."
+  - authors: ["Ftikos, Ch.", "Carter, S.", "Steele, B. C. H."]
+    container: "J. Eur. Ceram. Soc. 12 (1993) 79, the paper's [21], a source of Table 2 as the paper prints it"
+    note: "Cited by the paper, not consulted."
+  - authors: ["Ishigaki, T.", "Yamauchi, S.", "Kishio, K.", "Mizusaki, J.", "Fueki, K."]
+    container: "J. Solid State Chem. 73 (1988) 179, the paper's [29], a source of Table 2 as the paper prints it"
+    note: "Cited by the paper, not consulted."
+  - authors: ["Ishigaki, T.", "Yamauchi, S.", "Mizusaki, J.", "Fueki, K.", "Naito, H.", "Adachi, T."]
+    container: "J. Solid State Chem. 55 (1984) 50, the paper's [38], a source of Table 2 as the paper prints it"
+    note: "Cited by the paper, not consulted."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 4
+datasets:
+  - bouwmeester-1994-table1.csv
+  - bouwmeester-1994-table2.csv
+  - bouwmeester-1994-table3.csv
+  - bouwmeester-1994-text-values.csv
+  - bouwmeester-1994-fig3-points.csv
+  - bouwmeester-1994-fig4-points.csv
+  - check_values.csv
+
+validation:
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "pymrm against the Kirchhoff closed form on the 20-to-1280-cell ladder, with second-order flux and profile checks from 40 cells, the Richardson gap, face-flux identity and an a = 0 round-off companion"
+  - "solve_bvp as a second general route at the test point"
+  - "reading-A checks of the paper's thin and thick limits, the small-gradient limit L_1/2 -> L_c, and the initial slope (m - a)/2"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  The table checks use Eqs (6) and (8) and the Eq. (13) figure-slope comparison. The finite-gradient readings and
+  verdicts use Kirchhoff integration and a scalar flux equation; pymrm is not needed for any verdict. pymrm solves
+  the nonlinear finite-gradient problem in one Newton system with two wall values determined by surface flux
+  balances, matches the closed form at second order, gives the profile and carries to a conductivity with no
+  closed-form integral. The pymrm route is run under reading A
+  only (a pressure-dependent conductivity, exchange rate at the gas pressure); a solve with the exchange rate at
+  the solid surface value (reading B) is not shown.
+
+agreement: >
+  Eq. (6) meets the printed Table 1 within rounding corners in 8 <!-- claim: t1_n_within --> of 8 rows and Eq. (8)
+  the printed Table 2 in 27 <!-- claim: t2_n_within --> of 28. At the experiment's pressure ratio the half-flux
+  thickness of Eq. (3) is 41.98 <!-- claim: Lhalf_over_Lc_A --> L_c under reading A (CHOSEN baseline), 1.915
+  <!-- claim: Lhalf_over_Lc_B --> (B), 0.460 <!-- claim: Lhalf_over_Lc_C --> (C) and 145.4
+  <!-- claim: Lhalf_over_Lc_D --> (D), against a measured window of 3.792 <!-- claim: win_lo --> to 4.102
+  <!-- claim: win_hi --> L_c.
+
+caveats: >
+  Where the exchange rate is evaluated at a finite gradient is not stated in the paper; four readings are shown and
+  none is called right. The paper derives L_c for small gradients and restricts its surface law to near
+  equilibrium; the page does not say the paper or its experiment is wrong. How the measured thicknesses were
+  estimated and their uncertainty are not printed. Figs. 3-4 are digitised and serve one check only.

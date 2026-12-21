@@ -1,0 +1,37 @@
+dataset_id: bouwmeester-1994-table1
+title: Bouwmeester, Kruidhof and Burggraaf (1994), Table 1, ionic transference number, electronic conductivity, surface exchange rate and characteristic thickness of CSZ, BE25 and BT40, as printed
+status: complete
+source:
+  authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+  year: 1994
+  title: "Importance of the surface exchange kinetics as rate limiting step in oxygen permeation through mixed-conducting oxides"
+  container: "Solid State Ionics 72, 185-194"
+  doi: 10.1016/0167-2738(94)90145-7
+  pages: "Table 1, p. 189 (journal page = PDF page + 184); Lc footnote a) 'Calculated from eq. (6)'; the BT40 800 C j0 carries footnote b) 'Extrapolated value'"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "Printed table; the sigma_el, t_ion and j0 entries come from the works cited in its Refs. column ([11] Dou et al., [12], [25]; cited, not consulted)."
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 300 ppi and every value read on the image; the text layer was not used for
+    any digit. Values are kept as printed and read with dtype=str where rounding matters.
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 and 600 ppi"
+  estimated_error: "half a unit of the last printed digit"
+use: "R1 and C1-C2: every row recomputed by Eq. (6) over the rounding corners of its inputs; the BE25 1e5 Pa rows anchor the finite-gradient model."
+columns:
+- {name: material, unit: "-", description: "CSZ, BE25 or BT40"}
+- {name: T_C, unit: "degC", description: "temperature"}
+- {name: P_Pa, unit: "Pa", description: "oxygen partial pressure of the row"}
+- {name: t_ion, unit: "-", description: "ionic transference number"}
+- {name: sigma_el_S_cm, unit: "S/cm", description: "electronic conductivity"}
+- {name: j0_mol_cm2_s, unit: "mol O2 cm-2 s-1", description: "surface oxygen exchange rate"}
+- {name: Lc_cm, unit: "cm", description: "characteristic thickness, printed"}
+- {name: ref, unit: "-", description: "reference column as printed"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

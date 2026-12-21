@@ -1,0 +1,15 @@
+quantity,printed,unit,where
+water_density,1000,kg/m3,Table 2 (p. 408)
+water_viscosity_x1e3,1.0,N s/m2,Table 2 (p. 408)
+eg40_density,1050,kg/m3,Table 2 (p. 408)
+eg40_viscosity_x1e3,2.9,N s/m2,Table 2 (p. 408)
+ethanol_density,790,kg/m3,Table 2 (p. 408)
+ethanol_viscosity_x1e3,1.2,N s/m2,Table 2 (p. 408)
+n2_density_per_bar,1.15,kg/m3 per bar,Table 2 (p. 408): 1.15 x P_r
+he_density_per_bar,0.16,kg/m3 per bar,Table 2 (p. 408): 0.16 x P_r
+n2_viscosity_1bar_x1e3,0.017,N s/m2,Table 2 (p. 408)
+n2_viscosity_100bar_x1e3,0.019,N s/m2,Table 2 (p. 408)
+he_viscosity_1bar_x1e3,0.019,N s/m2,Table 2 (p. 408)
+he_viscosity_100bar_x1e3,0.020,N s/m2,Table 2 (p. 408)
+table_temperature,293,K,Table 2 caption (p. 408)
+eps_beta_r,0.06,-,text p. 411 (residual hold-up of the well-wetted systems)

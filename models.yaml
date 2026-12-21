@@ -6169,6 +6169,37 @@ models:
     data: {tier: 4, method: digitised, status: partial}
     related: [G1.1, G1.7, A1.1, G1.8]
 
+  - id: G1.4
+    slug: attou-trickle-flow-two-fluid
+    title: "Attou, Boyer and Ferschneider: two-fluid trickle-flow pressure gradient and saturation"
+    description: >
+      Interphase force closures in separated-phase momentum balances give gas
+      fraction and pressure gradient with no adjustable constant. The page
+      reproduces the tested model curves on the stated windows with borrowed
+      properties, infers the unprinted static saturation, finds that reading c
+      fits the 6 MPa water curve above the split with chosen N2 inputs,
+      locates that branch's fold, re-solves without the gas-liquid drag,
+      and integrates the axial gas expansion as one monolithic system.
+    section: G
+    status: published
+    tier: T1
+    priority: P2
+    structures: [S3, S10]
+    phases: [gas-liquid-solid]
+    predicts:
+      - pressure gradient and liquid saturation in high-pressure cocurrent trickle flow from bed and fluid properties
+      - the change of pressure gradient and saturation when the gas-liquid drag is removed
+      - axial pressure profile with gas expansion
+    pymrm_api: [newton, NumJac, construct_convflux_upwind, construct_div, find_roots, observed_orders]
+    reference:
+      authors: ["Attou, A.", "Boyer, C.", "Ferschneider, G."]
+      year: 1999
+      container: "Chemical Engineering Science 54(6) 785-802"
+      doi: 10.1016/S0009-2509(98)00285-1
+    data: {tier: 4, method: digitised, status: partial}
+    page: pages/G1.4-attou-trickle-flow-two-fluid/
+    related: [G1.3, G1.1, G1.7, G1.5, G1.8]
+
   - id: G1.5
     slug: al-dahhan-dudukovic-high-pressure-wetting
     title: "Al-Dahhan–Duduković high-pressure catalyst wetting efficiency in trickle beds"
@@ -6692,6 +6723,31 @@ models:
       status: complete
     related: [A4.7, A4.2, A4.3, A4.9, J1.5, J1.4]
 
+  - id: H1.10
+    slug: bouwmeester-oxygen-membrane-characteristic-thickness
+    title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
+    description: >
+      The characteristic thickness of a mixed-conducting oxide membrane is the small-gradient limit of the
+      thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it
+      is compared with, moving the exchange-rate evaluation pressure for both faces from feed to permeate
+      increases that thickness by a factor of 316 <!-- claim: spread_D_over_C --> (an identity of the model class),
+      and none of the four readings shown gives the measured values.
+    section: H
+    status: published
+    page: pages/H1.10-bouwmeester-oxygen-membrane-characteristic-thickness/
+    tier: T1
+    priority: P2
+    structures: [S3]
+    phases: [solid, gas]
+    pymrm_api: [construct_grad, construct_div, newton]
+    reference:
+      authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+      year: 1994
+      container: "Solid State Ionics 72 185-194"
+      doi: 10.1016/0167-2738(94)90145-7
+    data: {tier: 2, method: table}
+    related: [H1.1, H1.7, B1.1, J3.4]
+
   - id: I1.2
     slug: catalytic-converter-lightoff
     title: "Monolith catalytic converter light-off"
@@ -6764,6 +6820,38 @@ models:
     data: {tier: 6, method: table, status: complete}
     related: [I1.2, A3.15, C2.1, D2.2]
 
+  - id: I1.4
+    slug: groppi-tronconi-honeycomb-conductivity
+    title: "Groppi-Tronconi honeycomb: the radial conductivity bound and the one-channel grid"
+    description: >
+      Groppi and Tronconi's resistance-network conductivity of a square-channel honeycomb (Eq. 12) is the
+      isothermal-planes upper bound of the unit cell. A pymrm conduction solve of the cell puts it
+      2.86 % <!-- claim: bias_0p7_5p4 --> high at the paper's Fig. 4 conditions. The largest excess found over the
+      paper's open frontal area range at k_s* = 1000 is 16.93 % <!-- claim: c5_bias_max_1000 -->. The text's "0.35 to 0.035"
+      is inconsistent with Eq. 12 at the stated open frontal areas for any positive conductivity ratio. The digitised
+      eps = 0.9 reads of Fig. 2 agree with Eq. 12 to within the full drawn line width. In the two-phase (z, r)
+      continuum model, solved with pymrm and checked against Bessel modes, the bias moves the heat taken up by the gas by
+      1.37 % <!-- claim: eq12_effect_on_Q_min_5p4 --> to 4.19 % <!-- claim: eq12_effect_on_Q_sup_50 --> across
+      k_s* = 5.4, 50 and 1000 in the Nu search using Table 1's bounds. The largest gaps Q/Q20 - 1 found for a radial
+      grid of one cell per channel ring are 10.62 % <!-- claim: ring_gap_quadratic_sup_5p4 --> at
+      k_s* = 5.4 and 0.058 % <!-- claim: ring_gap_quadratic_sup_1000 --> at 1000.
+    section: I
+    status: published
+    page: pages/I1.4-groppi-tronconi-honeycomb-conductivity/
+    tier: T1
+    priority: P2
+    structures: [S6, S7]
+    phases: [gas-solid]
+    predicts: [effective radial conductivity of a square-channel honeycomb, heat uptake of the gas in a nonadiabatic monolith, radial temperature profiles at the wall, error of a one-cell-per-channel radial grid]
+    pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, ConvFluxTVD, newton]
+    reference:
+      authors: ["Groppi, G.", "Tronconi, E."]
+      year: 1996
+      container: "AIChE Journal 42(8) 2382-2387"
+      doi: 10.1002/aic.690420829
+    data: {tier: 2, method: table}
+    related: [I1.3, I1.2, A3.12, A3.15]
+
   - id: I1.7
     slug: reverse-flow-reactor
     title: "Reverse-flow reactor: how long may the half-cycle be?"
@@ -6803,6 +6891,49 @@ models:
       Neither is on disk or was consulted; the relaxed model, eq. 22 and eqs. 31 and 36 are used as the review prints
       them, corrected where marked on the page.
     related: [D2.6, I1.2, I1.9, J1.11]
+  - id: I1.8
+    slug: chemical-looping-combustion-inventory
+    title: "Chemical-looping combustion: how much oxygen carrier do the fuel and air reactors need?"
+    description: >
+      Adanez and co-workers' 2012 review sizes a chemical-looping combustor with a characteristic reactivity that
+      lets every particle enter each reactor at the mean conversion. This page checks the review's circulation
+      numbers against its own enthalpy table, compares its reactivity table with the residence-time integral at
+      tested points, and solves the coupled reactors with pymrm for the constant-rate law and a transfer operator
+      for the shrinking-core law. Under perfect mixing of solids, the same kinetic law in both reactors and
+      equal reduction and oxidation times, the symmetric loop needs an estimated
+      13.6 <!-- claim: h_cr_min_pct --> % to 19.6 <!-- claim: h_cr_max_pct --> % more oxygen
+      carrier than the mean-inlet estimate for a constant-rate carrier, and 18.4 <!-- claim: h_scm_min_pct --> %
+      to 24.4 <!-- claim: h_scm_max_pct --> % for a shrinking-core carrier under the review's per-visit rule,
+      over the review's range of the conversion change. The review calls its inventory a minimum for another
+      reason, the missing bubble-emulsion gas transfer resistance (p. 264); the loop gives a second reason,
+      inside perfectly stirred reactors.
+    section: I
+    status: published
+    page: pages/I1.8-chemical-looping-combustion-inventory/
+    tier: T1
+    priority: P2
+    structures: [S7, S11]
+    phases: [gas-solid]
+    predicts:
+      - solids circulation rate, fuel and oxygen flows per MWth and the minimum oxygen transport capacity per fuel
+      - the characteristic reactivity of a perfectly mixed reactor for three kinetic laws, against its residence-time
+        integral
+      - the normalized solids inventory of the fuel and air reactors and the conversion at which it is smallest
+      - the conversion distribution of the oxygen carrier circulating between two perfectly mixed reactors and the
+        inventory it needs, against the mean-inlet estimate
+    pymrm_api: [construct_convflux_upwind, construct_div]
+    reference:
+      authors: ["Adanez, J.", "Abad, A.", "Garcia-Labiano, F.", "Gayan, P.", "de Diego, L. F."]
+      year: 2012
+      container: "Progress in Energy and Combustion Science 38, 215-282"
+      doi: 10.1016/j.pecs.2011.09.001
+    data: {tier: 2, method: table}
+    origin_not_consulted: >
+      Abad, Adanez, Garcia-Labiano, de Diego, Gayan and Celaya, Chem. Eng. Sci. 62, 533-549 (2007) (ref. 124 of the
+      review), which the review cites for the characteristic reactivity, Eq. 4 and the Fig. 24 data. Not on disk
+      and not consulted; Eq. 4 and Table 12 are taken from the review, and the page derives the inventory formula
+      and checks the printed split rule.
+    related: [B3.1, B3.2, J2.1, A2.8, I1.9]
 
   # ---------------------------------------------------------------- section J
   - id: J1.1

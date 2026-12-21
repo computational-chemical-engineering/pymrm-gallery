@@ -2647,9 +2647,9 @@
   old_names: ["G1_7.pdf"]
   kind: paper
   identity: >-
-    Wammes, W. J. A. & Westerterp, K. R., "The Influence of the Reactor Pressure on Hydrodynamics in
-    a Cocurrent Gas-Liquid Trickle-Bed Reactor", Chemical Engineering & Technology 14(6) 406-413
-    (1991)
+    Wammes, W. J. A. & Westerterp, K. R., "Hydrodynamics in a Pressurized Cocurrent Gas-liquid
+    Trickle-bed Reactor", Chemical Engineering & Technology 14(6) 406-413 (1991) (title corrected
+    2026-12-21 from the title page; the old title was that of Wammes & Westerterp, CES 45 (1990))
   doi: "10.1002/ceat.270140608"
   verified_by: >-
     title page read on a native-resolution render, recorded in docs/papers-on-disk.yaml (2026-07/08
@@ -2661,6 +2661,7 @@
     sub/superscripts are unreliable and every number must come off a crop.
   supports:
     - {case: G1.7, role: "origin", status: published}
+    - {case: G1.4, role: "secondary (property table, residual hold-up)", status: published}
   notes: >-
     G1.7's catalogue citation "Chem. Eng. Sci. (1991)" points at the Wammes, Mechielsen & Westerterp
     CES 46 (1991) 409-417 ATMOSPHERIC companion. This is the group's Chem. Eng. Technol. synthesis
@@ -3027,7 +3028,7 @@
     not assessed beyond the identity check; verify numerics against the page image
   supports:
     - {case: I1.1, role: "origin", status: needs-paper}
-    - {case: I1.4, role: "origin", status: unclaimed}
+    - {case: I1.4, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-10-31 drop; Zotero key groppi1996continuous, item 8Y435IF2.
 
@@ -3676,7 +3677,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: G1.4, role: "origin", status: unclaimed}
+    - {case: G1.4, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key attou1999modelling, item 4NEQNM4A.
 
@@ -3748,7 +3749,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: I1.8, role: "origin", status: unclaimed}
+    - {case: I1.8, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key adanez2012progress, item PLSL75QA.
 
@@ -4574,7 +4575,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: H1.10, role: "origin", status: unclaimed}
+    - {case: H1.10, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key bouwmeester1994importance, item 36RI7W7P.
 
