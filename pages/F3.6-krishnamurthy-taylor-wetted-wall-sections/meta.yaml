@@ -1,0 +1,82 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: F3.6
+slug: krishnamurthy-taylor-wetted-wall-sections
+title: "Rate-based sections of a ternary wetted-wall column (Krishnamurthy and Taylor 1985)"
+section: F
+status: planned
+tier: T1
+priority: P2
+structures: [S7, S9]
+phases: [gas-liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Krishnamurthy, R.", "Taylor, R."]
+  year: 1985
+  title: "A Nonequilibrium Stage Model of Multicomponent Separation Processes. Part I: Model Description and Method of Solution"
+  container: "AIChE Journal 31(3) 449-456"
+  doi: 10.1002/aic.690310312
+  note: >
+    The origin of the model: Eqs 4-31, the total-reflux relation Eq. 31 and the averaging of p. 452, read from the
+    page images (journal page = PDF page + 448). It prints no numbers to run.
+
+reference_secondary:
+  authors: ["Krishnamurthy, R.", "Taylor, R."]
+  year: 1985
+  title: "A Nonequilibrium Stage Model of Multicomponent Separation Processes. Part II: Comparison with Experiment"
+  container: "AIChE Journal 31(3) 456-465"
+  doi: 10.1002/aic.690310313
+  note: >
+    Flux Eqs 6-9, the linearized theory and the Gilliland-Sherwood correlation (pp. 458-459), Tables 1 and 2
+    (pp. 457, 459), Fig. 3 (p. 460, digitised), the ten sections (pp. 458, 461) and the averaging rules (p. 463),
+    read from the page images (journal page = PDF page + 455).
+
+reference_read_from:
+  authors: ["Taylor, R.", "Krishna, R."]
+  year: 1993
+  container: "Multicomponent Mass Transfer, Wiley, ISBN 0-471-57417-1"
+  doi: null
+  note: >
+    Example 8.8.1 (pp. 216-218, with the interface remark of p. 219) prints every input and output of the one
+    Dribika-Sandall section the page uses; read from page images. Eq. 4.2.7 (p. 80) and the equations the example
+    cites. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Dribika, M. M.", "Sandall, O. C.", "Krishna, R.", "Standart, G. L.", "Toor, H. L.", "Stewart, W. E.", "Prober, R.", "Sherwood, T. K.", "Johnstone, H. F.", "Pigford, R. L.", "Vogelpohl, A.", "Free, K. W.", "Hutchison, H. P.", "Nord, M."]
+    container: "sources Krishnamurthy and Taylor and the book cite"
+    note: "Not consulted; their models and data enter only as the papers and the book print or cite them."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 9
+datasets:
+  - printed-numbers.csv
+  - krishnamurthy-taylor-1985-fig3-r1.csv
+  - check_values.csv
+
+validation:
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "film fluxes by the Krishna-Standart solution, the linearized theory, the book's eigenvalue route, solve_bvp and the pymrm finite-volume film with a grid study and a round-off companion"
+  - "the pymrm section system against a sequential scipy march, the reading-A Richardson limit against solve_ivp, and the telescoped section balance in flux form"
+  - "identities: the singular rate-factor matrix at zero total flux, equal coefficients and efficiencies under equal diffusivity"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  pymrm solves the Maxwell-Stefan film by finite volumes (construct_grad, construct_div, NumJac, newton), which adds
+  nothing beyond the closed form for this nearly linear film and serves as an independent check of it, and puts
+  all sections of the column into one NumJac/newton system, which a sequential scipy march matches at total reflux.
+
+agreement: >
+  Example 8.8.1 is reproduced: 20 <!-- claim: c1_n_within_corners --> of its printed outputs lie within the
+  rounding corners of its inputs with the book's diameter, 17 <!-- claim: c1_n_within_corners_d0220 --> with
+  Part II's. The four flux routes agree within the page's reading of four significant figures. No measured data are
+  compared: the page checks its constructed column only against digitised points of Part II's predicted R1 curve.
+
+caveats: >
+  Krishnamurthy and Taylor's comparison with experiment cannot be rerun: the measured profiles, operating data,
+  diffusivities, UNIQUAC parameters and enthalpies are not printed. The column segment, the constant volatilities and
+  coefficients, zero total flux, the run identification and the thresholds are the page's choices (CHOSEN). Results
+  hold for benzene-toluene-ethylbenzene at the printed properties only.

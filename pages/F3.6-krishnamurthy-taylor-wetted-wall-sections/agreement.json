@@ -1,0 +1,586 @@
+{
+  "page": "F3.6",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_n_within_corners": {
+      "kind": "exact",
+      "value": 20,
+      "margin": 0.9372258180980363,
+      "min_margin": 0.01,
+      "note": "printed outputs inside their corner range, d = 0.0221 m (TK)"
+    },
+    "c1_n_round": {
+      "kind": "exact",
+      "value": 18,
+      "margin": 0.05161852281363551,
+      "min_margin": 0.01,
+      "note": "recomputed outputs that round to the printed value"
+    },
+    "c1_n_within_corners_d0220": {
+      "kind": "exact",
+      "value": 17,
+      "margin": 0.9372258180980363,
+      "min_margin": 0.01,
+      "note": "the same at d = 0.0220 m (Part II Table 1)"
+    },
+    "c2_relgap_routes": {
+      "kind": "bound",
+      "value": 5.63272375057272e-06,
+      "max": 5e-05,
+      "basis": "chosen",
+      "note": "KS, linearized and TSP fluxes, largest pairwise gap over |N_KS|; 5e-5 reads 'four significant figures'"
+    },
+    "c2_bvp_gap": {
+      "kind": "bound",
+      "value": 4.0332495930536694e-15,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "solve_bvp tol 1e-11 on the raw film"
+    },
+    "c2_N1_KS": {
+      "kind": "value",
+      "value": -0.05208794699477598,
+      "rtol": 1e-06,
+      "unit": "mol/(m2 s)"
+    },
+    "c2_N2_KS": {
+      "kind": "value",
+      "value": 0.03956972067008464,
+      "rtol": 1e-06,
+      "unit": "mol/(m2 s)"
+    },
+    "c2_N3_KS": {
+      "kind": "value",
+      "value": 0.012518226324691337,
+      "rtol": 1e-06,
+      "unit": "mol/(m2 s)"
+    },
+    "c4_phi_det": {
+      "kind": "bound",
+      "value": 6.00749850673842e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "structural": true,
+      "note": "det[Phi]/||Phi||^2 at N_t = 0: [Phi] is singular for any N with N_t = 0"
+    },
+    "c4_phi_null": {
+      "kind": "bound",
+      "value": 6.325886600543996e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "structural": true,
+      "note": "|[Phi] N|/(|[Phi]| |N|) at N_t = 0: N spans the null space of [Phi]"
+    },
+    "c4_xi_routes": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-14,
+      "basis": "identity",
+      "note": "eigen route with f(0) = 1 against the Bernoulli series; both exact for f([Phi])"
+    },
+    "c3_order_min": {
+      "kind": "bound",
+      "value": 1.9963957100392664,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "FV film, N1 and N2, triples from 8 cells"
+    },
+    "c3_order_max": {
+      "kind": "bound",
+      "value": 2.0378777242909316,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "FV film, N1 and N2, triples from 8 cells"
+    },
+    "c3_rich_gap": {
+      "kind": "bound",
+      "value": 3.894716237466174e-13,
+      "max": 1e-09,
+      "basis": "chosen",
+      "note": "Richardson(32, 64) against KS, relative; rule of the plan"
+    },
+    "c3_companion": {
+      "kind": "bound",
+      "value": 18.387759503027986,
+      "min": 10.0,
+      "basis": "theory",
+      "note": "128-cell error over 640-cell error against KS (25 for pure truncation, about 1 at the round-off floor)"
+    },
+    "c3_err8": {
+      "kind": "value",
+      "value": 3.1666059635396517e-09,
+      "rtol": 0.001,
+      "note": "FV film relative error on 8 cells"
+    },
+    "c5_keff_spread": {
+      "kind": "bound",
+      "value": 0.05072123327635869,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "max/min - 1 of the KS component coefficients; 1 % CHOSEN"
+    },
+    "c5_E_spread": {
+      "kind": "bound",
+      "value": 0.049188348628241174,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "first-section point efficiencies, reading B, ten sections per metre"
+    },
+    "c5_eqD_spread": {
+      "kind": "bound",
+      "value": 3.774758283725532e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "equal diffusivity: equal coefficients and equal efficiencies"
+    },
+    "c5_N1_eqD_ratio": {
+      "kind": "value",
+      "value": 0.961563310345096,
+      "rtol": 1e-06,
+      "note": "N1 equal-D over N1 KS at the point"
+    },
+    "c6_gap_n6": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "pymrm system against scipy march, top, reading B, 6 sections"
+    },
+    "c6_gap_n96": {
+      "kind": "bound",
+      "value": 8.326672684688674e-17,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "the same at 96 sections"
+    },
+    "c6_balance": {
+      "kind": "bound",
+      "value": 1.0971840307192537e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "V (y_top - y_0) + sum of section transfer, flux form, 12 sections reading A"
+    },
+    "c7_A_order_min": {
+      "kind": "bound",
+      "value": 2.0000155056312297,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "reading A, y1 and y3"
+    },
+    "c7_A_order_max": {
+      "kind": "bound",
+      "value": 2.0004060806381108,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "reading A, y1 and y3"
+    },
+    "c7_B_order_min": {
+      "kind": "bound",
+      "value": 0.9844857146313528,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "reading B, y1 and y3"
+    },
+    "c7_B_order_max": {
+      "kind": "bound",
+      "value": 0.9952108460857158,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "reading B, y1 and y3"
+    },
+    "c7_L_order_min": {
+      "kind": "bound",
+      "value": 0.9770754586018557,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "reading L, y1 and y3"
+    },
+    "c7_L_order_max": {
+      "kind": "bound",
+      "value": 0.9901772650073402,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "reading L, y1 and y3"
+    },
+    "c7_roundoff_ratio": {
+      "kind": "bound",
+      "value": 53678938.07228796,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "smallest finest-pair difference over the march-pymrm gap (floor 1e-15)"
+    },
+    "c8_richA_vs_ode": {
+      "kind": "bound",
+      "value": 5.1736392947532295e-14,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "Richardson(48, 96) of reading A against solve_ivp DOP853 rtol 1e-13"
+    },
+    "c9_change_A": {
+      "kind": "bound",
+      "value": 3.4362276974952977e-06,
+      "max": 0.000549,
+      "basis": "chosen",
+      "note": "10 against 20 sections per metre, top, 0.1 x Part II Table 2 BTE top average"
+    },
+    "c9_change_B": {
+      "kind": "bound",
+      "value": 0.00032860304635118354,
+      "max": 0.000549,
+      "basis": "chosen",
+      "note": "the same, reading B"
+    },
+    "c9_change_L": {
+      "kind": "value",
+      "value": 0.0009645333161947267,
+      "rtol": 1e-06,
+      "note": "reported"
+    },
+    "c9_change_B_d0220": {
+      "kind": "value",
+      "value": 0.0003316720052702893,
+      "rtol": 1e-06,
+      "note": "reading d = 0.0220 m"
+    },
+    "c7_A_minus_B": {
+      "kind": "value",
+      "value": 0.000667605504906521,
+      "rtol": 1e-06,
+      "note": "benzene at the top, 6 sections"
+    },
+    "c10_ks_vs_lin": {
+      "kind": "bound",
+      "value": 8.562954377325305e-08,
+      "max": 5e-05,
+      "basis": "chosen",
+      "note": "continuum top, relative; four figures"
+    },
+    "c10_noxi_vs_lin": {
+      "kind": "value",
+      "value": 4.777138646656518e-05,
+      "rtol": 0.0001,
+      "note": "KS with Xi dropped against linearized, reported"
+    },
+    "c11_eqD": {
+      "kind": "bound",
+      "value": 0.0017364621116329193,
+      "max": 0.002745,
+      "basis": "chosen",
+      "note": "largest |y_eqD - y_KS| over z and components; 0.5 x Part II Table 2 BTE top average"
+    },
+    "c11_ratio_to_top_avg": {
+      "kind": "value",
+      "value": 0.3162954665998031,
+      "rtol": 1e-06
+    },
+    "c11_eqD_geometric": {
+      "kind": "bound",
+      "value": 0.0018136340023582331,
+      "max": 0.002745,
+      "basis": "chosen",
+      "note": "C11 at reading geometric"
+    },
+    "c11_eqD_harmonic": {
+      "kind": "bound",
+      "value": 0.001891797782034299,
+      "max": 0.002745,
+      "basis": "chosen",
+      "note": "C11 at reading harmonic"
+    },
+    "c11_eqD_d0220": {
+      "kind": "bound",
+      "value": 0.0017440479305076417,
+      "max": 0.002745,
+      "basis": "chosen",
+      "note": "C11 at reading d0220"
+    },
+    "c11_eqD_R4": {
+      "kind": "bound",
+      "value": 0.002154004690516298,
+      "max": 0.002745,
+      "basis": "chosen",
+      "note": "C11 at reading R4"
+    },
+    "c11_eqD_R9": {
+      "kind": "bound",
+      "value": 0.0024827042226795715,
+      "max": 0.002745,
+      "basis": "chosen",
+      "note": "C11 at reading R9"
+    },
+    "c11_flip_dbar": {
+      "kind": "value",
+      "value": 1.956827066955478e-06,
+      "rtol": 1e-06,
+      "unit": "m2/s"
+    },
+    "c12_dist_R1": {
+      "kind": "value",
+      "value": 0.0015000000000000568,
+      "rtol": 1e-06,
+      "note": "|printed y10 - Fig. 3 read at 30 cm|"
+    },
+    "c12_dist_R4": {
+      "kind": "value",
+      "value": 0.12249999999999994,
+      "rtol": 1e-06,
+      "note": "|printed y10 - Fig. 3 read at 30 cm|"
+    },
+    "c12_dist_R9": {
+      "kind": "value",
+      "value": 0.24309999999999998,
+      "rtol": 1e-06,
+      "note": "|printed y10 - Fig. 3 read at 30 cm|"
+    },
+    "c12_pred_B": {
+      "kind": "bound",
+      "value": 0.0020091217476720935,
+      "max": 0.003959797974644666,
+      "basis": "chosen",
+      "note": "reading B, 10 per metre, against KT's predicted R1 increments 30-90 cm; read error of a difference"
+    },
+    "c12_n_within_pred": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.0019506762269725728,
+      "min_margin": 0.0001,
+      "note": "increments within the read error"
+    },
+    "c12_pred_A": {
+      "kind": "bound",
+      "value": 0.0013415162427655725,
+      "max": 0.003959797974644666,
+      "basis": "chosen",
+      "note": "reading A, the same rule"
+    },
+    "c12_pred_L": {
+      "kind": "bound",
+      "value": 0.0033165579654116373,
+      "max": 0.003959797974644666,
+      "basis": "chosen",
+      "note": "reading L, the same rule"
+    },
+    "c12_pred_B_d0220": {
+      "kind": "bound",
+      "value": 0.0017799339349382493,
+      "max": 0.003959797974644666,
+      "basis": "chosen",
+      "note": "reading B at d = 0.0220 m"
+    },
+    "c12_meas_benzene": {
+      "kind": "value",
+      "value": -0.006609121747672142,
+      "rtol": 1e-06,
+      "note": "model minus measured increment, reported"
+    },
+    "c12_meas_toluene": {
+      "kind": "value",
+      "value": 0.006427608580766103,
+      "rtol": 1e-06,
+      "note": "model minus measured increment, reported"
+    },
+    "c12_kt_pred_minus_meas_benzene": {
+      "kind": "value",
+      "value": -0.0046000000000000485,
+      "rtol": 1e-06,
+      "note": "digitised, reported"
+    },
+    "c12_kt_pred_minus_meas_toluene": {
+      "kind": "value",
+      "value": 0.0050000000000000044,
+      "rtol": 1e-06,
+      "note": "digitised, reported"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_n_within_corners": [
+      "Example 8.8.1 at d = 0.0220 m (Part II Table 1)",
+      "Example 8.8.1 scored at the nominal inputs only (no rounding corners)"
+    ],
+    "c1_n_round": [
+      "Example 8.8.1 at d = 0.0220 m (Part II Table 1)"
+    ],
+    "c1_n_within_corners_d0220": [
+      "Example 8.8.1 scored at the nominal inputs only (no rounding corners)"
+    ],
+    "c2_relgap_routes": [
+      "KS route only: [Xi] dropped",
+      "KS route only: [B] at the interface composition"
+    ],
+    "c2_bvp_gap": [
+      "KS route only: [Xi] dropped",
+      "KS route only: [B] at the interface composition"
+    ],
+    "c2_N1_KS": [
+      "Gilliland-Sherwood Re exponent 0.83 read as 0.80"
+    ],
+    "c2_N2_KS": [
+      "Gilliland-Sherwood Re exponent 0.83 read as 0.80"
+    ],
+    "c2_N3_KS": [
+      "Gilliland-Sherwood Re exponent 0.83 read as 0.80"
+    ],
+    "c4_xi_routes": [
+      "[Xi] series truncated after -[Phi]/2"
+    ],
+    "c3_order_min": [
+      "FV film only: face composition from the bulk-side cell"
+    ],
+    "c3_order_max": [
+      "FV film only: face composition from the bulk-side cell"
+    ],
+    "c3_rich_gap": [
+      "FV film only: face composition from the bulk-side cell",
+      "FV film only: kappa13 and kappa23 exchanged"
+    ],
+    "c3_companion": [
+      "FV film only: face composition from the bulk-side cell"
+    ],
+    "c3_err8": [
+      "FV film only: face composition from the bulk-side cell"
+    ],
+    "c5_keff_spread": [
+      "equal diffusivity used as the KS coefficients"
+    ],
+    "c5_E_spread": [
+      "equal diffusivity used as the KS coefficients"
+    ],
+    "c5_N1_eqD_ratio": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c6_gap_n6": [
+      "pymrm sections only: interfacial area per metre, not per section"
+    ],
+    "c6_gap_n96": [
+      "pymrm sections only: interfacial area per metre, not per section"
+    ],
+    "c7_roundoff_ratio": [
+      "pymrm sections only: interfacial area per metre, not per section"
+    ],
+    "c9_change_A": [
+      "pymrm sections only: interfacial area per metre, not per section"
+    ],
+    "c9_change_B": [
+      "pymrm sections only: interfacial area per metre, not per section"
+    ],
+    "c9_change_L": [
+      "pymrm sections only: interfacial area per metre, not per section"
+    ],
+    "c9_change_B_d0220": [
+      "pymrm sections only: interfacial area per metre, not per section"
+    ],
+    "c7_A_order_min": [
+      "reading A with the liquid at the entering vapour (= B)"
+    ],
+    "c7_A_order_max": [
+      "reading A with the liquid at the entering vapour (= B)"
+    ],
+    "c7_A_minus_B": [
+      "reading A with the liquid at the entering vapour (= B)"
+    ],
+    "c7_B_order_min": [
+      "readings B and L with both phases at the section mean (= A)"
+    ],
+    "c7_B_order_max": [
+      "readings B and L with both phases at the section mean (= A)"
+    ],
+    "c7_L_order_min": [
+      "readings B and L with both phases at the section mean (= A)"
+    ],
+    "c7_L_order_max": [
+      "readings B and L with both phases at the section mean (= A)"
+    ],
+    "c8_richA_vs_ode": [
+      "sections only: perimeter d instead of pi d"
+    ],
+    "c10_ks_vs_lin": [
+      "KS route only: kappa13 and kappa23 exchanged",
+      "KS route only: [B] at the interface composition"
+    ],
+    "c10_noxi_vs_lin": [
+      "KS route only: kappa13 and kappa23 exchanged"
+    ],
+    "c11_flip_dbar": [
+      "KS route only: kappa13 and kappa23 exchanged"
+    ],
+    "c11_eqD": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_ratio_to_top_avg": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_geometric": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_harmonic": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_d0220": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_R4": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_R9": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c12_pred_B": [
+      "sections only: perimeter d instead of pi d"
+    ],
+    "c12_n_within_pred": [
+      "sections only: perimeter d instead of pi d"
+    ],
+    "c12_meas_benzene": [
+      "sections only: perimeter d instead of pi d"
+    ],
+    "c12_meas_toluene": [
+      "sections only: perimeter d instead of pi d"
+    ],
+    "c12_pred_A": [
+      "sections only: perimeter d instead of pi d"
+    ],
+    "c12_pred_L": [
+      "sections only: perimeter d instead of pi d"
+    ],
+    "c12_pred_B_d0220": [
+      "sections only: perimeter d instead of pi d"
+    ],
+    "c12_dist_R1": [
+      "Fig. 3: toluene read where benzene is meant"
+    ],
+    "c12_dist_R4": [
+      "Fig. 3: toluene read where benzene is meant"
+    ],
+    "c12_dist_R9": [
+      "Fig. 3: toluene read where benzene is meant"
+    ],
+    "c12_kt_pred_minus_meas_benzene": [
+      "Fig. 3: toluene read where benzene is meant"
+    ],
+    "c12_kt_pred_minus_meas_toluene": [
+      "Fig. 3: toluene read where benzene is meant"
+    ]
+  },
+  "rows": {
+    "defined": 16,
+    "recorded": 16
+  }
+}
