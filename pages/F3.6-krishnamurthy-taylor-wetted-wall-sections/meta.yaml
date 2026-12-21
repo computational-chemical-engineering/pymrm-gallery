@@ -41,8 +41,8 @@ reference_read_from:
   container: "Multicomponent Mass Transfer, Wiley, ISBN 0-471-57417-1"
   doi: null
   note: >
-    Example 8.8.1 (pp. 216-218, with the interface remark of p. 219) prints every input and output of the one
-    Dribika-Sandall section the page uses; read from page images. Eq. 4.2.7 (p. 80), Example 8.3.1 (p. 171, the singular
+    Example 8.8.1 (pp. 216-218, with the interface remark of p. 219) prints the film inputs and outputs at the
+    Dribika-Sandall sample point used here; read from page images. Eq. 4.2.7 (p. 80), Example 8.3.1 (p. 171, the singular
     rate-factor matrix at zero total flux) and the equations the example cites. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
@@ -60,20 +60,22 @@ datasets:
 validation:
   - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
   - "film fluxes by the Krishna-Standart solution, the linearized theory, the book's eigenvalue route, solve_bvp and the pymrm finite-volume film with a grid study and a round-off companion"
-  - "the pymrm section system against a sequential scipy march, the reading-A Richardson limit against solve_ivp, and the telescoped section balance in flux form"
+  - "the reading-B pymrm section system against a sequential scipy march, the reading-A Richardson extrapolation against solve_ivp, and the telescoped section balance in flux form"
   - "identities: the singular rate-factor matrix at zero total flux, equal coefficients and efficiencies under equal diffusivity"
   - "each non-structural claim has a break row that moves it"
 
 adds: >
   pymrm solves the Maxwell-Stefan film by finite volumes (construct_grad, construct_div, NumJac, newton), which adds
   nothing beyond the closed form for this nearly linear film and serves as an independent check of it, and puts
-  all sections of the column into one NumJac/newton system, which a sequential scipy march matches at total reflux.
+  all column sections into one NumJac/newton system. For reading B, a sequential scipy march matches the top composition
+  at the two section counts tested.
 
 agreement: >
   Example 8.8.1 is reproduced: 20 <!-- claim: c1_n_within_corners --> of its printed outputs lie within the
   rounding corners of its inputs with the book's diameter, 17 <!-- claim: c1_n_within_corners_d0220 --> with
-  Part II's. The four flux routes agree within the page's reading of four significant figures. No measured data are
-  compared: the page checks its constructed column only against digitised points of Part II's predicted R1 curve.
+  Part II's. The four flux routes agree within the page's reading of four significant figures. The page compares its
+  constructed column with digitised predicted and measured R1 increments from Part II's Fig. 3; no agreement with the
+  measurements is claimed.
 
 caveats: >
   Krishnamurthy and Taylor's comparison with experiment cannot be rerun: the measured profiles, operating data,

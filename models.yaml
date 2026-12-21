@@ -5950,9 +5950,9 @@ models:
     title: "Rate-based sections of a ternary wetted-wall column (Krishnamurthy and Taylor 1985)"
     description: >
       The nonequilibrium stage model without stage efficiencies: Maxwell-Stefan film fluxes by the
-      Krishna-Standart matrix solution, the linearized theory and a finite-volume film, on the one
-      benzene-toluene-ethylbenzene wetted-wall section whose inputs are printed, then a column of
-      rate-based sections built on it, with the section rules read as quadratures of known order.
+      Krishna-Standart matrix solution, the linearized theory and a finite-volume film, at the printed
+      benzene-toluene-ethylbenzene wetted-wall sample point. It then uses those inputs to build a column of
+      rate-based sections and measures the convergence orders of the section rules.
     section: F
     status: planned
     tier: T1
@@ -5975,7 +5975,7 @@ models:
       container: "Multicomponent Mass Transfer, Wiley, ISBN 0-471-57417-1"
       doi: null
       note: >
-        Example 8.8.1 (pp. 216-219) prints the Dribika-Sandall section the page uses; read from page images.
+        Example 8.8.1 (pp. 216-219) prints the film calculation at the Dribika-Sandall sample point the page uses; read from page images.
     predicts: [multicomponent film fluxes, component mass transfer coefficients, section point efficiencies, column composition profile]
     pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.find_roots]
     data: {tier: 6, method: table, status: complete, note: "printed Example 8.8.1 numbers and Part II table entries; Part II Fig. 3 run R1 points digitised and labelled (tier 4)"}
