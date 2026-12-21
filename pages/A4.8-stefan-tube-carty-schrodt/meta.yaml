@@ -37,6 +37,7 @@ reference_read_from:
     quoted printed values were read from page images.
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 21
 datasets:
   - taylor-krishna-1993-printed.csv

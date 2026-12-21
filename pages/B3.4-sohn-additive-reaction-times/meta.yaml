@@ -26,6 +26,7 @@ reference:
     digitised for an overlay only. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 250
 datasets:
   - sohn-1978-figs1-2.csv

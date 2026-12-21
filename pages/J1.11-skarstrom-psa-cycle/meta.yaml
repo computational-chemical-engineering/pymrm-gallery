@@ -50,6 +50,7 @@ origin_not_consulted:
     note: "Not on disk; Table 11.4 is Ruthven's summary of their model."
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py, studies.py]
 runtime_seconds: 300
 datasets:
   - ruthven-1984-table-11-5.csv

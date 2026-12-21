@@ -34,6 +34,7 @@ origin_not_consulted:
     note: "Not on disk, not read; eqs. 31 and 36 and m = 2 are used as the review prints them."
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py, studies.py]
 runtime_seconds: 650
 datasets:
   - matros-1996-fig6-caption.csv

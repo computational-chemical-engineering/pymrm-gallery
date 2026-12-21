@@ -36,6 +36,7 @@ reference_read_from:
     effectiveness-factor polynomial (Eq 39, Table I) and Eq 40. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 101
 datasets:
   - dyson-simon-1968-printed.csv

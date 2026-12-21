@@ -40,6 +40,7 @@ origin_not_consulted:
     note: "Not consulted; their numbers and rules enter only as Wen and Chen print or quote them."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 50
 datasets:
   - wen-chen-1982-printed-tables.csv

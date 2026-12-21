@@ -163,3 +163,42 @@ def test_templates_agree_with_each_other():
 def test_pin_for():
     assert page_layout.pin_for("3.1.0") == ">=3.1.0,<4"
     assert page_layout.pin_for("2.3") == ">=2.3,<3"
+
+
+# -- meta.yaml `modules` ------------------------------------------------------------
+
+def modules_page(tmp_path, files):
+    page = tmp_path / PAGE
+    page.mkdir()
+    for name, text in files.items():
+        (page / name).write_text(text, encoding="utf-8")
+    return page
+
+
+def test_modules_missing_list_is_reported(tmp_path):
+    page = modules_page(tmp_path, {"index.py": "import studies\nfrom model import M\n",
+                                   "studies.py": "x = 1\n", "model.py": ""})
+    assert cm.needed_modules(page) == ["studies.py"]
+    (msg,) = cm.check_modules(page, {})
+    assert "modules: ['studies.py']" in msg
+    assert cm.check_modules(page, {"modules": ["studies.py"]}) == []
+
+
+def test_modules_superfluous_list_is_reported(tmp_path):
+    page = modules_page(tmp_path, {"index.py": "from model import M\nimport numpy\n",
+                                   "model.py": ""})
+    assert cm.needed_modules(page) == []
+    assert cm.check_modules(page, {}) == []
+    (msg,) = cm.check_modules(page, {"modules": ["studies.py"]})
+    assert "no `modules` field" in msg
+
+
+def test_modules_follow_imports_transitively(tmp_path):
+    page = modules_page(tmp_path, {
+        "index.py": "from studies import run\n",
+        "studies.py": "import closed_form\nfrom model import M\n",
+        "closed_form.py": "import os\n",
+        "unused.py": "x = 1\n", "model.py": ""})
+    assert cm.needed_modules(page) == ["closed_form.py", "studies.py"]
+    assert cm.check_modules(page, {"modules": ["studies.py"]})
+    assert cm.check_modules(page, {"modules": ["closed_form.py", "studies.py"]}) == []

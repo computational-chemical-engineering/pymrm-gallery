@@ -36,6 +36,7 @@ reference_kinetics:
     The rate law of model A3B2C3 (eqs 43-51) and the equilibrium constants, used through page C2.4 (imported, not retyped).
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 200
 datasets:
   - vandenbussche-1996-table1.csv

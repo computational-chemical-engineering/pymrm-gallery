@@ -250,6 +250,7 @@ Constraints:
   under the three BLAS kernels.
 - Load data with `gallery_utils.load_data(name, page=...)`, never a bare
   relative path — it must work on a fresh Colab VM with no checkout.
+- List every page module other than `model.py` that `index.py` imports (directly or through another page module) under `meta.yaml` `modules:`; the bootstrap fetches them on Colab and `check_metadata.py` checks the list.
 - **No Quarto-specific Markdown inside `index.ipynb`.** No `::: {.callout-*}`,
   no shortcodes. The notebook must render correctly in Jupyter, GitHub preview,
   and VS Code. Quarto syntax belongs in `.qmd` pages and YAML front matter only.

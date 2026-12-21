@@ -32,6 +32,7 @@ origin_not_consulted:
     note: "Not consulted; their numbers and models enter only as Kato and Wen print or cite them."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 53
 datasets:
   - kato-wen-1969-printed-tables.csv

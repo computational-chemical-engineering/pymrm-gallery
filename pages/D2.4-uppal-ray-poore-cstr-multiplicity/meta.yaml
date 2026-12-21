@@ -26,6 +26,7 @@ reference:
     the direction of the periodic branch, Table 1 and the figure captions. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 166
 datasets:
   - uppal-1974-table1.csv

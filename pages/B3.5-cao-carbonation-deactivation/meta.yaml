@@ -37,6 +37,7 @@ reference_read_from:
     the document it came from. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 13
 datasets:
   - criado-2018-fig2-table.csv

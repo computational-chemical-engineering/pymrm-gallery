@@ -40,6 +40,7 @@ origin_not_consulted:
     note: "Not on disk, not read. Origin of the glucose constants; the page takes its glucose kinetic parameters from Table 2 of the 2007 paper as printed."
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py, studies.py]
 runtime_seconds: 160
 datasets:
   - girisuta-2007-tables-2-4.csv

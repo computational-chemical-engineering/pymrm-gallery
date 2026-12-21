@@ -112,6 +112,11 @@ test enforces it), because it runs before numpy or pymrm may exist. `setup`:
    `/tmp` (it goes first on `sys.path`). The cell downloads `gallery_bootstrap.py` to
    `.../pymrm-gallery/<ref>/` the same way. A `model` module already in
    `sys.modules` from another page is dropped.
+   Beyond `model.py`, the bootstrap fetches `pages/<PAGE>/meta.yaml` and every file
+   listed under its `modules:` (a flow list such as `modules: [closed_form.py,
+   studies.py]`, bare file names only), so a page whose `index.py` imports another
+   page module also runs on a fresh Colab VM. `check_metadata.py` requires the list to
+   match the page modules `index.py` imports, directly or through another page module.
 4. **Offline mode.** With `GALLERY_OFFLINE=1` (set by `run_pages.py` and the model
    tests), nothing is fetched: `_resolve`, `load_claims` and `setup` raise when a file
    is missing locally. Otherwise a file deleted in a PR would pass CI by loading

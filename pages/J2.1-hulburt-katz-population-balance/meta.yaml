@@ -35,6 +35,7 @@ reference_read_from:
     parameter value, so the page compares nothing with a printed number and digitises nothing. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 154
 datasets:
   - check_values.csv

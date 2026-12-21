@@ -34,6 +34,7 @@ reference_read_from:
     The text gives no table, no worked example, no numerical fits for individual substances and no numerical values for the three rates. The page cites Figures 2 to 10 and uses no experimental values from them. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 180
 datasets:
   - check_values.csv

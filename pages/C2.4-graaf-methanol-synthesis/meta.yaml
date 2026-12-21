@@ -28,6 +28,7 @@ reference:
     no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 25
 datasets:
   - graaf-1988-printed.csv

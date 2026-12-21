@@ -20,9 +20,11 @@ Exit code 0 on success, 1 on any error. Warnings do not fail the build.
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
 import sys
+import warnings as pywarnings
 from pathlib import Path
 
 import yaml
@@ -121,6 +123,45 @@ def check_migrated(page: Path, meta: dict, gallery_ref: str = "main",
     if (page / "index.py").is_file():
         out.extend(check_paired(page))
     return out
+
+
+def imported_names(path: Path) -> set[str]:
+    """Top-level names a Python file imports (absolute imports only)."""
+    names: set[str] = set()
+    with pywarnings.catch_warnings():
+        pywarnings.simplefilter("ignore")        # a page's own escape-sequence warnings
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            names |= {a.name.split(".")[0] for a in node.names}
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            names.add(node.module.split(".")[0])
+    return names
+
+
+def needed_modules(page: Path) -> list[str]:
+    """Sorted page module files (not model.py) that index.py needs, transitively."""
+    found: set[str] = set()
+    todo = ["index.py"]
+    while todo:
+        for name in imported_names(page / todo.pop()):
+            fname = f"{name}.py"
+            if fname != "model.py" and fname not in found and (page / fname).is_file():
+                found.add(fname)
+                todo.append(fname)
+    return sorted(found)
+
+
+def check_modules(page: Path, meta: dict) -> list[str]:
+    """Error when meta.yaml `modules` is not the page modules index.py imports."""
+    need = needed_modules(page)
+    have = meta.get("modules")
+    if have == (need or None):
+        return []
+    want = f"modules: {need}" if need else "no `modules` field"
+    return [f"{page.name}: meta.yaml modules is {have!r} but index.py imports "
+            f"(directly or through another page module) {need or 'no page module besides model.py'}; "
+            f"expected {want}, sorted. The Colab bootstrap fetches exactly that list."]
 
 
 def check_paired(page: Path) -> list[str]:
@@ -242,6 +283,9 @@ def main() -> int:
         # ---- migrated pages: bootstrap and pairing ----------------------------
         if is_migrated(page):
             errors.extend(f"pages/{e}" for e in check_migrated(page, meta, args.gallery_ref))
+
+        if (page / "index.py").is_file():
+            errors.extend(check_modules(page, meta))
 
         # ---- datasets -------------------------------------------------------
         for csv in sorted((page / "data").glob("*.csv")) if (page / "data").is_dir() else []:

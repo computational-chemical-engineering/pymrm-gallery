@@ -208,6 +208,45 @@ def _fetch(url: str, dest: Path, required: bool) -> bool:
     return True
 
 
+_MODULE_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*\.py$")
+
+
+def page_modules(meta_text: str) -> list[str]:
+    """The file names listed under ``modules:`` in a page's ``meta.yaml`` text.
+
+    Reads ``modules: [a.py, b.py]`` or a block list of ``  - a.py`` lines (no PyYAML
+    needed). Returns ``[]`` when the field is absent.
+
+    Raises
+    ------
+    ValueError
+        When a name is not a bare ``<identifier>.py`` file name (a path is never
+        fetched).
+    """
+    names: list[str] = []
+    lines = meta_text.splitlines()
+    for i, line in enumerate(lines):
+        if not line.startswith("modules:"):
+            continue
+        rest = line[len("modules:"):].split("#")[0].strip()
+        if rest.startswith("["):
+            names = [n.strip().strip("'\"") for n in rest.strip("[]").split(",") if n.strip()]
+        else:
+            for item in lines[i + 1:]:
+                m = re.match(r"^\s+-\s*(.*?)\s*(#.*)?$", item)
+                if m is None:
+                    if item.strip() and not item.lstrip().startswith("#"):
+                        break
+                    continue
+                names.append(m.group(1).strip("'\""))
+        break
+    for name in names:
+        if not _MODULE_NAME.match(name):
+            raise ValueError(f"meta.yaml modules: {name!r} is not a bare file name "
+                             f"like 'studies.py'")
+    return names
+
+
 def _drop_foreign(name: str, folder: Path) -> None:
     """Forget module ``name`` when it was loaded from somewhere other than ``folder``."""
     mod = sys.modules.get(name)
@@ -224,6 +263,18 @@ def _front_of_path(*folders: Path) -> None:
         while s in sys.path:
             sys.path.remove(s)
         sys.path.insert(0, s)
+
+
+def _fetch_page_modules(base: str, page: str, dest: Path) -> list[str]:
+    """Fetch the page modules listed under ``modules:`` in ``meta.yaml``; their names."""
+    meta = dest / "meta.yaml"
+    if not _fetch(f"{base}/pages/{page}/meta.yaml", meta, required=False):
+        meta.unlink(missing_ok=True)
+        return []
+    names = page_modules(meta.read_text(encoding="utf-8"))
+    for name in names:
+        _fetch(f"{base}/pages/{page}/{name}", dest / name, required=True)
+    return names
 
 
 def setup(page: str, pymrm_spec: str, ref: str) -> Path:
@@ -275,7 +326,10 @@ def setup(page: str, pymrm_spec: str, ref: str) -> Path:
     _fetch(f"{base}/shared/gallery_utils.py", dest / "gallery_utils.py", required=True)
     if not _fetch(f"{base}/pages/{page}/model.py", dest / "model.py", required=False):
         (dest / "model.py").unlink(missing_ok=True)
+    extra = _fetch_page_modules(base, page, dest)
     _front_of_path(dest)
     _drop_foreign("model", dest)
     _drop_foreign("gallery_utils", dest)
+    for name in extra:
+        _drop_foreign(name[:-3], dest)
     return dest
