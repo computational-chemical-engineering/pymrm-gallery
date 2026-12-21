@@ -24,8 +24,8 @@ reference:
     A review. Read from the page images (journal page = PDF page + 214): reaction (3) (p. 220), Eqs. 4-9, the
     text flows and thresholds and Fig. 4 (p. 223), Table 2 (p. 224), Table 11 (p. 261), Eqs. 66-67, Table 12 and
     Fig. 21 (p. 262), the inventory rules of Section 6.5.3 and Figs. 23-24 (pp. 264-265), the Nomenclature
-    (p. 268). The review prints no tau_red, tau_ox or k0 of any carrier and no inventory equation ("Eq. (70)",
-    p. 264, does not exist). No PDF and no page image is stored in the repository.
+    (p. 268). The review prints no tau_red, tau_ox or k0 of any carrier, and the Eq. (70) it cites for the average
+    reaction rate of particles (p. 264) is not printed. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
   - authors: ["Abad, A.", "Adanez, J.", "Garcia-Labiano, F.", "de Diego, L. F.", "Gayan, P.", "Celaya, J."]
@@ -67,13 +67,16 @@ agreement: >
   perfectly mixed reactors needs 13.6 <!-- claim: h_cr_min_pct --> % to 19.6 <!-- claim: h_cr_max_pct --> % more
   oxygen carrier than the review's mean-inlet closure for a constant-rate carrier over the review's "about 0.2–0.6" (p. 264) in Delta X_s
   (largest at Delta X_s = 0.3125 <!-- claim: c14_argmax_dX -->), and 18.4 <!-- claim: h_scm_min_pct --> % to
-  24.4 <!-- claim: h_scm_max_pct --> % for a shrinking-core carrier. The review's closure is a lower bound, as its
-  word "minimum" (p. 264) says. Table 12 equals Eq. 66 under the review's per-visit rule, and the 63
-  <!-- claim: c6_n_reads --> DIGITISED reads of Fig. 21 lie within the 0.010 window of its second row.
+  24.4 <!-- claim: h_scm_max_pct --> % for a shrinking-core carrier under the review's per-visit rule. The
+  review calls its inventory "the minimum that could be necessary in a perfectly stirred reactor because this
+  method does not consider the bubble-emulsion gas transfer resistance in the bed" (p. 264); the loop gives a
+  second reason, inside perfectly stirred reactors. Table 12 equals Eq. 66 under the review's per-visit rule, and the 63
+  <!-- claim: c6_n_reads --> DIGITISED reads of Fig. 21 lie within the 0.010 <!-- claim: c6_maxdev --> window of its second row.
 
 caveats: >
   The loop numbers hold under perfect mixing of solids, the same kinetic law in both reactors and
   tau_ox = tau_red; the review prints no tau of any carrier, so no absolute inventory is computed and Figs. 23
   and 24 are not reproduced. The per-visit rule is the review's rule, not physics: under it a partly converted
-  shrinking-core particle restarts the fresh curve. The rho of Fig. 24 (0.751 <!-- claim: c9_rho -->) is a
+  shrinking-core particle restarts the fresh curve. The rho of Fig. 24 (0.751 <!-- claim: c9_rho -->, 0.69
+  <!-- claim: c9_rho_lo --> to 0.81 <!-- claim: c9_rho_hi --> for the line shifted by its dash thickness) is a
   reading of a figure, not the kinetics of the carrier Ni40Al-FG.

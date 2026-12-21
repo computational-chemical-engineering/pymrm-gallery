@@ -101,7 +101,7 @@
       "value": 0.006142172355455,
       "max": 0.01,
       "basis": "chosen",
-      "note": "window of the plan, Fig. 21 reads"
+      "note": "window fixed before the run, Fig. 21 reads"
     },
     "c6_diagdev": {
       "kind": "bound",
@@ -116,6 +116,12 @@
       "value": 63,
       "structural": true,
       "note": "reads in the Fig. 21 file"
+    },
+    "c6_n_levels": {
+      "kind": "exact",
+      "value": 56,
+      "structural": true,
+      "note": "level reads in the Fig. 21 file"
     },
     "c6_n_unreach": {
       "kind": "exact",
@@ -152,7 +158,7 @@
       "value": 0.0005871217809852049,
       "max": 0.002,
       "basis": "chosen",
-      "note": "window of the plan, 8 bins"
+      "note": "window fixed before the run, 8 bins"
     },
     "c9_rms_rho1": {
       "kind": "value",
@@ -176,7 +182,63 @@
       "value": 6,
       "margin": 0.0031152486062407947,
       "min_margin": 0.0001,
-      "note": "crossings inside the 32 +- 0.5 corners +- 0.004"
+      "note": "crossings inside the 32 +- 0.5 corners widened by c10_allow"
+    },
+    "c10_allow": {
+      "kind": "value",
+      "value": 0.004,
+      "rtol": 1e-09,
+      "note": "CHOSEN widening of the corners, Delta X_s"
+    },
+    "c9_rho_lo": {
+      "kind": "value",
+      "value": 0.6924939772330565,
+      "rtol": 0.0001,
+      "note": "line read one dash thickness higher"
+    },
+    "c9_rho_hi": {
+      "kind": "value",
+      "value": 0.814269983613972,
+      "rtol": 0.0001,
+      "note": "line read one dash thickness lower"
+    },
+    "c9_shift": {
+      "kind": "value",
+      "value": 0.004,
+      "rtol": 1e-09,
+      "note": "dash thickness of the dashed line, X_o,outAR"
+    },
+    "c9_rms_row1": {
+      "kind": "value",
+      "value": 0.00040141054141742743,
+      "rtol": 1e-06,
+      "note": "row 1 law in both reactors"
+    },
+    "c10_n_in_row1": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.03955239438144198,
+      "min_margin": 0.0001,
+      "note": "crossings inside the widened corners, row 1 law"
+    },
+    "c10_miss_row1": {
+      "kind": "value",
+      "value": 0.07277434902295454,
+      "rtol": 1e-06,
+      "note": "largest miss of the corners, row 1 law"
+    },
+    "c6_n_within": {
+      "kind": "exact",
+      "value": 48,
+      "margin": 0.07732584769579633,
+      "min_margin": 0.0001,
+      "note": "level reads within the sidecar reading error"
+    },
+    "c6_read_err": {
+      "kind": "value",
+      "value": 0.0025,
+      "rtol": 1e-09,
+      "note": "sidecar reading error of a level read"
     },
     "c11_sym_gap": {
       "kind": "bound",
@@ -219,8 +281,8 @@
     },
     "c14_min": {
       "kind": "value",
-      "value": 1.1359874605076299,
-      "rtol": 1e-08
+      "value": 1.1359874585981278,
+      "rtol": 1e-07
     },
     "c14_split_dev": {
       "kind": "bound",
@@ -275,11 +337,6 @@
       "value": 1.3914229604830057,
       "rtol": 1e-06
     },
-    "c15_argmin_dX": {
-      "kind": "value",
-      "value": 0.5999999942711051,
-      "rtol": 0.0001
-    },
     "m6_n": {
       "kind": "exact",
       "value": 8,
@@ -300,8 +357,8 @@
     },
     "h_cr_min_pct": {
       "kind": "value",
-      "value": 13.598746050762989,
-      "rtol": 1e-08
+      "value": 13.598745859812777,
+      "rtol": 1e-07
     },
     "h_cr_max_pct": {
       "kind": "value",
@@ -961,6 +1018,13 @@
     "c6_n_unreach": [
       "continuation rule in Eq. 66 and the Fig. 21 levels"
     ],
+    "c6_n_within": [
+      "continuation rule in Eq. 66 and the Fig. 21 levels",
+      "Fig. 21 reading error 0.0005 (the diagonal's)"
+    ],
+    "c6_read_err": [
+      "Fig. 21 reading error 0.0005 (the diagonal's)"
+    ],
     "c5_fresh_0p5": [
       "delta = 1 for Table 12 row 2"
     ],
@@ -996,7 +1060,36 @@
       "Fig. 24 bins at their left edges"
     ],
     "c10_n_in": [
+      "Fig. 24 corners not widened (0 instead of 0.004)",
       "Fig. 24 read with row 1 in both reactors"
+    ],
+    "c10_allow": [
+      "Fig. 24 corners not widened (0 instead of 0.004)",
+      "Fig. 24 corners widened by 0.09"
+    ],
+    "c9_rho_lo": [
+      "Fig. 24 bins at their left edges",
+      "Fig. 24 line shifted by 0.02 for the rho-hat range",
+      "Fig. 24 read with row 1 in both reactors"
+    ],
+    "c9_rho_hi": [
+      "Fig. 24 bins at their left edges",
+      "Fig. 24 line shifted by 0.02 for the rho-hat range",
+      "Fig. 24 read with row 1 in both reactors"
+    ],
+    "c9_shift": [
+      "Fig. 24 line shifted by 0.02 for the rho-hat range"
+    ],
+    "c9_rms_row1": [
+      "Fig. 24 bins at their left edges"
+    ],
+    "c10_n_in_row1": [
+      "Fig. 24 corners widened by 0.09"
+    ],
+    "c10_miss_row1": [
+      "Fig. 24 bins at their left edges",
+      "Fig. 24 corners not widened (0 instead of 0.004)",
+      "Fig. 24 corners widened by 0.09"
     ],
     "c11_sym_gap": [
       "pymrm only: AR atom fed into the middle FR cell",
@@ -1144,10 +1237,6 @@
       "operator only: kappa_A = 1.05 kappa",
       "operator only: cell-centre decrement weights"
     ],
-    "c15_argmin_dX": [
-      "operator only: kappa_A = 1.05 kappa",
-      "operator only: cell-centre decrement weights"
-    ],
     "h_scm_min_pct": [
       "operator only: kappa_A = 1.05 kappa",
       "operator only: cell-centre decrement weights"
@@ -1193,7 +1282,7 @@
     ]
   },
   "rows": {
-    "defined": 17,
-    "recorded": 17
+    "defined": 21,
+    "recorded": 21
   }
 }

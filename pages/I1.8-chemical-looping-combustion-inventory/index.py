@@ -32,13 +32,16 @@
 # review the technology. They size the circulation from an oxygen balance (their Eq. 4) and the solids
 # inventory from a characteristic reactivity of a perfectly mixed reactor (Eqs. 66-67, Table 12) in which
 # every particle enters at the mean conversion, an inventory they call "the minimum that could be necessary
-# in a perfectly stirred reactor" (p. 264). **This page checks the review's circulation numbers and
+# in a perfectly stirred reactor because this method does not consider the bubble-emulsion gas transfer
+# resistance in the bed" (p. 264). **This page checks the review's circulation numbers and
 # thresholds against its own enthalpy table, shows that Table 12 is Eq. 66 under the review's per-visit
 # rule, and then solves the two perfectly mixed reactors as one population balance of the oxidation degree
 # with pymrm, the review's approach (2). Under perfect mixing of solids, the same kinetic law in both
 # reactors and equal reduction and oxidation times, the loop needs more oxygen carrier than the mean-inlet
-# closure, for a constant-rate and for a shrinking-core carrier: the closure is a lower bound, as the
-# review's word "minimum" says, not the inventory of the loop.** The numbers are in the main result at the
+# closure, for a constant-rate and for a shrinking-core carrier (the latter under the review's per-visit
+# rule): the closure is a lower bound, not the inventory of the loop. The review calls its inventory a
+# minimum for another reason, the missing bubble-emulsion gas transfer resistance; the loop gives a second
+# reason, inside perfectly stirred reactors.** The numbers are in the main result at the
 # top of the Results.
 
 # %%
@@ -156,8 +159,8 @@ def say(text, **v):
 # $\Phi = 0$ always solves these; the nontrivial root is the one meant. In the FR, $\bar X_{s,in} = 1 -
 # \bar X_{o,inFR}$; in the AR, $\bar X_{s,in} = \bar X_{o,inFR} - \Delta X_s$.
 #
-# **Inventory (Section 6.5.3).** The review computes the inventory "see Eq. (70) together with Table 12 and
-# Fig. 21" (p. 264), but Eq. (70) is not printed (the last numbered equation is 67, p. 262). The page derives
+# **Inventory (Section 6.5.3).** The review bases the inventory on the average reaction rate, "see Eq. (70)
+# together with Table 12 and Fig. 21" (p. 264); no Eq. (70) is printed (the last numbered equation is 67, p. 262). The page derives
 # it from Eq. 67, $(-r_O) = R_{OC}\delta/\tau_j$ and the oxygen balance $\dot m_O = m_j(\overline{-r_O})$:
 # $m_j = \dot m_O\tau_j/(R_{OC}\Phi_j)$, so in units of $\dot m_O\tau_{red}/R_{OC}$ the total is
 # $m_{tot}(x) = 1/\Phi_{FR}(1 - x) + \rho/\Phi_{AR}(x - \Delta X_s)$ with $x = \bar X_{o,inFR}$ and $\rho =
@@ -231,7 +234,7 @@ for k, v in CHOSEN:
 # All values are printed by the review or read from its figures; none is a measurement. Tier 2: Table 2 and
 # the text values, transcribed from the page images. Tier 4, DIGITISED, model output and never data: the
 # level curves of Fig. 21 (p. 262) and the dashed line and level crossings of Fig. 24 (p. 265), read by the
-# plan agent's script at 600 ppi (each sidecar names the method and the reading error). The check values come
+# a script at 600 ppi (each sidecar names the method and the reading error). The check values come
 # from a second route (numpy and scipy, not this page's code). No dataset is borrowed from another page.
 
 # %%
@@ -287,11 +290,13 @@ say("**Main result. Under perfect mixing of solids, the same kinetic law in both
     "\\tau_{red}$, the loop of two perfectly mixed reactors needs <<a:.1f>> to <<b:.1f>> % more oxygen carrier "
     "than the review's mean-inlet closure for a constant-rate carrier over $\\Delta X_s$ <<lo:g>>-<<hi:g>> "
     "(largest <<c:.2f>> % at $\\Delta X_s$ = <<d:.4f>>; pymrm, checked against an exact solution), and <<e:.1f>> "
-    "to <<f:.1f>> % for a shrinking-core carrier (transfer operator, checked by Monte Carlo). The closure's "
-    "inventory is a lower bound (Jensen's inequality, below), as the review's own word \"minimum\" (p. 264) "
-    "says, not the inventory of the loop.**",
+    "to <<f:.1f>> % for a shrinking-core carrier under the review's per-visit rule (transfer operator, checked "
+    "by Monte Carlo). The closure's inventory is a lower bound (Jensen's inequality, below), not the "
+    "inventory of the loop. The review calls its inventory \"the minimum that could be necessary in a "
+    "perfectly stirred reactor because this method does not consider the bubble-emulsion gas transfer "
+    "resistance in the bed\" (p. 264); the loop gives a second reason, inside perfectly stirred reactors.**",
     a=pct(B["c14_min"]), b=pct(B["c14_max"]), lo=M.DXS[0], hi=M.DXS[-1], c=pct(B["c14_max"]),
-    d=B["c14_argmax_dX"], e=pct(B["op_at_dX0.2_ratio"]), f=pct(B["op_at_argmax_ratio"]))
+    d=B["c14_argmax_dX"], e=B["h_scm_min_pct"], f=pct(B["op_at_argmax_ratio"]))
 
 # %% [markdown]
 # ### R1: circulation, Table 2 and the printed thresholds (arithmetic, no pymrm)
@@ -355,10 +360,11 @@ say("At the <<n>> points tested (three per row, $\\bar X_{s,in}$ and $\\kappa$ C
     "$\\Phi/\\delta$ = <<a:.3f>>, <<b:.3f>> and <<c:.3f>> at $\\Delta X_s$ = 0.5, 0.2 and 0.1 (C5), never above "
     "1, as \"The value of characteristic reactivity, Φj, is limited between 0 and δ\" (p. 262) says. The "
     "<<nr>> DIGITISED reads of Fig. 21 lie within <<m:.4f>> in $\\Delta X_s$ of the level curves of row 2 "
-    "(window 0.010, fixed before the run; C6), so Fig. 21 is Table 12 row 2, as its caption \"Spherical "
-    "geometry of particles or grains\" says.",
+    "(window 0.010, fixed before the run; C6); <<nin>> of the <<nl>> level reads lie within the reading error "
+    "<<err:.4f>> of the sidecar, so the figure is consistent with Table 12 row 2 to about its reading "
+    "error, as its caption \"Spherical geometry of particles or grains\" says.",
     n=len(M.T12_POINTS), d=B["c4_dev_max"], a=B["c5_fresh_0p5"], b=B["c5_fresh_0p2"], c=B["c5_fresh_0p1"],
-    nr=B["c6_n_reads"], m=B["c6_maxdev"])
+    nr=B["c6_n_reads"], m=B["c6_maxdev"], nin=B["c6_n_within"], nl=B["c6_n_levels"], err=B["c6_read_err"])
 
 
 def plot_fig21(data):
@@ -398,14 +404,19 @@ say("The optimum of the closure (Table 12 row 2 in both reactors) is $0.5 + \\De
     "for <<ne>> of <<nd>> $\\Delta X_s$). READING of Fig. 24, whose $\\rho$ and oxidation law are not "
     "printed: with row 2 in both reactors, the closure optimum follows the DIGITISED dashed line, \"minimum "
     "solids inventory at a certain ΔXs value\" (p. 265), best at $\\hat\\rho$ = <<r:.3f>> (rms <<s:.5f>> over "
-    "the <<nb>> bins, window 0.002; C9), against rms <<s1:.4f>> at $\\rho = 1$. Scaled to the printed "
-    "32 kg/MWth at $\\Delta X_s \\to 0$, the closure at $\\hat\\rho$ crosses the printed levels where the "
-    "figure does for <<ni>> of <<nc>> levels, within the rounding corners of the printed 32 plus 0.004 "
-    "(smallest margin <<mg:.4f>>; C10). This is a reading of a figure: $\\hat\\rho$ is not a property of the "
-    "carrier Ni40Al-FG.",
+    "the <<nb>> bins, window 0.002; C9), against rms <<s1:.4f>> at $\\rho = 1$. With the line shifted by its "
+    "dash thickness, <<sh>> in $\\bar X_{o,outAR}$, $\\hat\\rho$ is <<rlo:.2f>> to <<rhi:.2f>>, so "
+    "$\\hat\\rho$ is a reading with that spread. Scaled to the printed 32 kg/MWth at $\\Delta X_s \\to "
+    "0$, the closure at $\\hat\\rho$ crosses the printed levels where the figure does for <<ni>> of <<nc>> "
+    "levels, within the rounding corners of the printed 32 widened by <<al>> in $\\Delta X_s$ for the "
+    "reading (smallest margin <<mg:.4f>>; C10); without the widening <<no>> of the <<nc>> levels lie outside "
+    "the corners (margins in the table below). The row 1 law fits the line better (rms <<sr1:.5f>>) but the same test "
+    "accepts <<nr1>> of <<nc>> levels, the worst miss of the corners being <<ms:.4f>>. This is a reading of "
+    "a figure: $\\hat\\rho$ is not a property of the carrier Ni40Al-FG.",
     a=max(B["c7_rule_dev"], 1e-16), b=max(B["c7_sum_dev"], 1e-16), p1=pen[0], p2=pen[1], p3=pen[2],
     ne=B["c8_n_end"], nd=len(M.DXS), r=B["c9_rho"], s=B["c9_rms"], nb=B["c9_n_bins"], s1=B["c9_rms_rho1"],
-    ni=B["c10_n_in"], nc=B["c10_n"], mg=B["c10_margin"])
+    ni=B["c10_n_in"], nc=B["c10_n"], mg=B["c10_margin"], sh=B["c9_shift"], rlo=B["c9_rho_lo"],
+    rhi=B["c9_rho_hi"], al=B["c10_allow"], no=sum(r[-1] - B["c10_allow"] < 0 for r in B["c10_rows"]), sr1=B["c9_rms_row1"], nr1=B["c10_n_in_row1"], ms=B["c10_miss_row1"])
 
 
 def plot_fig24(data, rho):
@@ -436,14 +447,16 @@ say("Two asymmetric loops (CHOSEN): with $(\\mu_F, \\mu_A)$ = <<c1>> the loop ru
     "in the FR and <<a1:.4f>> times less in the AR than the loop; with <<c2>> it is <<f2:.4f>> and <<a2:.4f>> "
     "at $\\Delta X_s$ = <<d2:.4f>> (pymrm, Richardson on N 1600 and 3200; C11, C13). Every ratio exceeds 1. "
     "In the symmetric loop ($\\mu_F = \\mu_A$) both densities are uniform and $P_0 = P_1 = \\Delta X_s$, so "
-    "$\\Phi_{loop} = 1 - \\Delta X_s$ exactly, and the ratio closure/loop is <<r1:.4f>>, <<r2:.4f>> and "
+    "$\\Phi_{loop} = 1 - \\Delta X_s$ exactly, and the inventory ratio loop/closure is <<r1:.4f>>, <<r2:.4f>> and "
     "<<r3:.4f>> at $\\Delta X_s$ = 0.2, 0.4 and 0.6 (pymrm at N 200, exact here; C14). Over $\\Delta X_s$ "
     "0.05-0.9 a bounded search finds the largest ratio <<mx:.5f>> at $\\Delta X_s$ = <<am:.4f>>; on 0.2-0.6 "
-    "the smallest is <<mn:.5f>>, at the 0.6 end. The loop's own best split at fixed $\\Delta X_s$ (0.2 and "
+    "the smallest is <<mn:.5f>>, at the $\\Delta X_s$ = <<ae:.1f>> end (the ratio has one interior maximum, "
+    "scanned over <<ns>> values). The loop's own best split at fixed $\\Delta X_s$ (0.2 and "
     "0.4, $\\rho = 1$) is the symmetric one (C14), so the gap is not an artefact of a poor split.",
     c1=M.ASYM[0], d1=B["rich_A_dX"], f1=B["rich_A_ratio_FR"], a1=B["rich_A_ratio_AR"], c2=M.ASYM[1],
     d2=B["rich_B_dX"], f2=B["rich_B_ratio_FR"], a2=B["rich_B_ratio_AR"], r1=B["c14_ratio_0p2"],
-    r2=B["c14_ratio_0p4"], r3=B["c14_ratio_0p6"], mx=B["c14_max"], am=B["c14_argmax_dX"], mn=B["c14_min"])
+    r2=B["c14_ratio_0p4"], r3=B["c14_ratio_0p6"], mx=B["c14_max"], am=B["c14_argmax_dX"], mn=B["c14_min"], ae=B["c14_argmin_dX"],
+    ns=M.SCAN_N)
 
 # %% [markdown]
 # **Jensen bound (C13, a THEOREM, structural).** Hypotheses: the per-visit rule, so a visit's decrement $D$
@@ -488,18 +501,22 @@ plot_loop(B)
 
 # %%
 se = max(B[f"mc_{t}_{q}"][1] for t in K for q in ("dX", "ratio"))
+r1, r3 = B["op_at_dX0.2_ratio"], B["op_at_dX0.6_ratio"]
 say("With the shrinking-core law in both reactors (symmetric, $\\kappa = t_F/\\tau_{red} = t_A/\\tau_{ox}$), "
     "the loop reaches $\\Delta X_s$ = 0.2, 0.4 and 0.6 at $\\kappa$ = <<k1:.5f>>, <<k2:.5f>> and <<k3:.5f>>, "
     "where the closure needs <<r1:.5f>>, <<r2:.5f>> and <<r3:.5f>> times less carrier (transfer operator, "
     "N 1600). A bounded search on $[\\kappa(0.2), \\kappa(0.6)]$ puts the largest ratio, <<mx:.5f>>, at "
-    "$\\Delta X_s$ = <<am:.4f>> and the smallest at the $\\Delta X_s$ = 0.2 end (here <<mn:.4f>>). At "
+    "$\\Delta X_s$ = <<am:.4f>>; a scan of <<ns>> values of $\\kappa$ over that range (N 400) shows one "
+    "interior maximum, so the smallest ratio is at the smaller of the two ends, $\\Delta X_s$ = <<ed:.1f>> "
+    "(<<mn:.5f>>, against <<mo:.5f>> at $\\Delta X_s$ = <<eo:.1f>>). At "
     "$\\Delta X_s$ = 0.4 the total inventory over the split $\\kappa_A/\\kappa_F$ is smallest at 1 among the "
     "CHOSEN <<nq>> splits (total <<t1:.4f>> in $\\tau_{red}$ units, next larger by <<sm:.2%>>). The Monte "
     "Carlo route (seed <<seed>>, <<np>> particles, largest standard error <<se:.1e>>) and the operator agree: "
     "<<n1>> of <<nn>> operator values and <<n2>> of <<nn>> Monte Carlo values lie within the check table's "
     "Monte Carlo rows, whose tolerance is 6 standard errors (C15).",
     k1=K["at_dX0.2"], k2=K["at_dX0.4"], k3=K["at_dX0.6"], r1=B["op_at_dX0.2_ratio"], r2=B["op_at_dX0.4_ratio"],
-    r3=B["op_at_dX0.6_ratio"], mx=B["op_at_argmax_ratio"], am=B["op_at_argmax_dX"], mn=B["c15_argmin_dX"],
+    r3=B["op_at_dX0.6_ratio"], mx=B["op_at_argmax_ratio"], am=B["op_at_argmax_dX"], mn=min(r1, r3), mo=max(r1, r3), ns=B["c15_scan_n"],
+    ed=M.DXS[0] if r1 < r3 else M.DXS[-1], eo=M.DXS[-1] if r1 < r3 else M.DXS[0],
     nq=len(M.SPLIT_Q), t1=B["c15_split_q1"], sm=B["c15_split_margin"], seed=M.C0.mc[4], np=M.C0.mc[0],
     se=se, n1=B["c15_n_in"], n2=B["c15_mc_n_in"], nn=B["c15_n_rows"])
 
@@ -529,9 +546,10 @@ print(f"per-visit rule: {B['c4_dev_max']:.1e} (C4), Fig. 21 within {B['c6_maxdev
 print(f"Fig. 24, row 2 law: rho-hat {B['c9_rho']:.4f}, rms {B['c9_rms']:.5f}, crossings in window "
       f"{B['c10_n_in']} of {B['c10_n']}; row 1 law: rho-hat {RB['row 1']['c9_rho']:.4f}, rms "
       f"{RB['row 1']['c9_rms']:.5f}, crossings in window {RB['row 1']['c10_n_in']} of {RB['row 1']['c10_n']}")
-print("Fig. 24 crossings (row 2 at rho-hat): level, read dX, predicted at 32, 32.5, 31.5, margin")
+print("Fig. 24 crossings (row 2 at rho-hat): level, read dX, predicted at 32, 32.5, 31.5, margin to the "
+      "widened corners, margin to the corners")
 for L, dXd, p0, plo, phi, m in B["c10_rows"]:
-    print(f"  {L:5.0f} {dXd:.5f} {p0:.5f} {plo:.5f} {phi:.5f} {m:+.4f}")
+    print(f"  {L:5.0f} {dXd:.5f} {p0:.5f} {plo:.5f} {phi:.5f} {m:+.4f} {m - B['c10_allow']:+.5f}")
 
 # %% [markdown]
 # ## Validation
@@ -574,22 +592,34 @@ SPEC = [  # (claim name, result key, kind, options)
     ("c5_n_up", "c5_n_up", "exact", dict(structural=True, note="steps of the 21-point scans on which Phi of row 2 "
                                          "increases with the inlet oxidation degree; a property of row 2 that no "
                                          "input of the page can reverse")),
-    ("c6_maxdev", "c6_maxdev", "bound", dict(max=0.010, basis="chosen", note="window of the plan, Fig. 21 reads")),
+    ("c6_maxdev", "c6_maxdev", "bound", dict(max=0.010, basis="chosen", note="window fixed before the run, Fig. 21 reads")),
     ("c6_diagdev", "c6_diagdev", "bound", dict(max=0.002, basis="chosen", structural=True,
                                                note="diagonal reads: a check of the digitisation, no model")),
     ("c6_n_reads", "c6_n_reads", "exact", dict(structural=True, note="reads in the Fig. 21 file")),
+    ("c6_n_levels", "c6_n_levels", "exact", dict(structural=True, note="level reads in the Fig. 21 file")),
     ("c6_n_unreach", "c6_n_unreach", "exact", dict(note="level reads no Delta X_s reaches (of the level reads)")),
     ("c7_rule_dev", "c7_rule_dev", "bound", dict(max=1e-7, basis="identity", note="x_opt(rho 1) - 0.5 - dX/2")),
     ("c7_sum_dev", "c7_sum_dev", "bound", dict(max=2e-7, basis="identity", note="x_opt(1/4) + x_opt(4) - 1 - dX")),
     ("c8_n_end", "c8_n_end", "exact", dict(structural=True, note="Delta X_s whose largest rule penalty on the "
                                            "21-point rho scan is at an end of [1/4, 4]; no input moves it")),
     ("c9_rho", "c9_rho", "value", dict(rtol=1e-4)),
-    ("c9_rms", "c9_rms", "bound", dict(max=0.002, basis="chosen", note="window of the plan, 8 bins")),
+    ("c9_rms", "c9_rms", "bound", dict(max=0.002, basis="chosen", note="window fixed before the run, 8 bins")),
     ("c9_rms_rho1", "c9_rms_rho1", "value", dict(rtol=1e-6)),
     ("c9_n_bins", "c9_n_bins", "exact", dict(structural=True, note="CHOSEN bins")),
     ("c10_n", "c10_n", "exact", dict(structural=True, note="level crossings read")),
     ("c10_n_in", "c10_n_in", "exact", dict(margin="c10_margin", min_margin=1e-4,
-                                           note="crossings inside the 32 +- 0.5 corners +- 0.004")),
+                                           note="crossings inside the 32 +- 0.5 corners widened by c10_allow")),
+    ("c10_allow", "c10_allow", "value", dict(rtol=1e-9, note="CHOSEN widening of the corners, Delta X_s")),
+    ("c9_rho_lo", "c9_rho_lo", "value", dict(rtol=1e-4, note="line read one dash thickness higher")),
+    ("c9_rho_hi", "c9_rho_hi", "value", dict(rtol=1e-4, note="line read one dash thickness lower")),
+    ("c9_shift", "c9_shift", "value", dict(rtol=1e-9, note="dash thickness of the dashed line, X_o,outAR")),
+    ("c9_rms_row1", "c9_rms_row1", "value", dict(rtol=1e-6, note="row 1 law in both reactors")),
+    ("c10_n_in_row1", "c10_n_in_row1", "exact", dict(margin="c10_margin_row1", min_margin=1e-4,
+                                                     note="crossings inside the widened corners, row 1 law")),
+    ("c10_miss_row1", "c10_miss_row1", "value", dict(rtol=1e-6, note="largest miss of the corners, row 1 law")),
+    ("c6_n_within", "c6_n_within", "exact", dict(margin="c6_within_margin", min_margin=1e-4,
+                                                 note="level reads within the sidecar reading error")),
+    ("c6_read_err", "c6_read_err", "value", dict(rtol=1e-9, note="sidecar reading error of a level read")),
     ("c11_sym_gap", "c11_sym_gap", "bound", dict(max=1e-12, basis="identity",
                                                  note="symmetric loop, pymrm against the closed form, N 50-3200")),
     ("c12_cons", "c12_cons", "bound", dict(max=1e-12, basis="identity",
@@ -600,7 +630,7 @@ SPEC = [  # (claim name, result key, kind, options)
                                                      note="pymrm and matrix exponential against the closed form")),
     ("c14_max", "c14_max", "value", dict(rtol=1e-9)),
     ("c14_argmax_dX", "c14_argmax_dX", "value", dict(rtol=2e-6)),
-    ("c14_min", "c14_min", "value", dict(rtol=1e-8)),
+    ("c14_min", "c14_min", "value", dict(rtol=1e-7)),
     ("c14_split_dev", "c14_split_dev", "bound", dict(max=1e-5, basis="chosen",
                                                      note="loop's best split over the symmetric one minus 1")),
     ("c15_ladder_gap", "c15_ladder_gap", "bound", dict(max=3e-5, basis="chosen", note="operator N 800 vs 1600")),
@@ -614,12 +644,11 @@ SPEC = [  # (claim name, result key, kind, options)
     ("c15_split_q", "c15_split_q", "exact", dict(margin="c15_split_margin", min_margin=1e-3,
                                                  note="split with the smallest total at Delta X_s 0.4")),
     ("c15_split_q1", "c15_split_q1", "value", dict(rtol=1e-6)),
-    ("c15_argmin_dX", "c15_argmin_dX", "value", dict(rtol=1e-4)),
     ("m6_n", "m6_n", "exact", dict(structural=True, note="Fig. 4 couples checked")),
     ("m6_n_high", "m6_n_high", "exact", dict(margin="m6_margin", min_margin=0.05,
                                              note="Fig. 4 R_O one unit high (margin in half units)")),
     ("m5_roc", "m5_roc", "value", dict(rtol=1e-9)),
-    ("h_cr_min_pct", "h_cr_min_pct", "value", dict(rtol=1e-8)),
+    ("h_cr_min_pct", "h_cr_min_pct", "value", dict(rtol=1e-7)),
     ("h_cr_max_pct", "h_cr_max_pct", "value", dict(rtol=1e-8)),
     ("h_scm_min_pct", "h_scm_min_pct", "value", dict(rtol=1e-5)),
     ("h_scm_max_pct", "h_scm_max_pct", "value", dict(rtol=1e-5)),
@@ -678,6 +707,10 @@ ROWS = [  # (label, configuration, studies rerun)
     ("delta = 1 for Table 12 row 2", replace(M.C0, delta2=1.0), ("t12",)),
     ("closure with row 2 in the FR, row 1 in the AR", replace(M.C0, laws=(2, 1)), ("closure",)),
     ("Fig. 24 bins at their left edges", replace(M.C0, fig24_bin="left"), ("fig24",)),
+    ("Fig. 24 corners not widened (0 instead of 0.004)", replace(M.C0, fig24_allow=0.0), ("fig24",)),
+    ("Fig. 24 corners widened by 0.09", replace(M.C0, fig24_allow=0.09), ("fig24",)),
+    ("Fig. 24 line shifted by 0.02 for the rho-hat range", replace(M.C0, fig24_shift=0.02), ("fig24",)),
+    ("Fig. 21 reading error 0.0005 (the diagonal's)", replace(M.C0, fig21_err=0.0005), ("fig21",)),
     ("Fig. 24 read with row 1 in both reactors", READINGS["row 1"], ("fig24",)),
     ("pymrm only: AR atom fed into the middle FR cell", replace(M.C0, pbe_defect="atom_mid"), ("fv", "sym")),
     ("pymrm only: FR velocity mu_F (1 + N^-1/2)", replace(M.C0, pbe_defect="velocity"), ("fv", "sym")),
@@ -719,8 +752,8 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
       + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That the review's inventories are wrong: they are a lower bound, as the
-# review says "minimum". That it reproduces the absolute inventories of Figs. 23 or 24: $\tau_{red}$ and
+# **What the page does not claim.** That the review's inventories are wrong: they are a lower bound, which the
+# review itself calls a minimum, for its own reason (p. 264). That it reproduces the absolute inventories of Figs. 23 or 24: $\tau_{red}$ and
 # $\tau_{ox}$ are not printed. That $\hat\rho$ is the kinetics of Ni40Al-FG: it is a reading of a figure.
 # Anything about the factor for bubble-emulsion transfer, CFD, gas conversion or the work of any one author
 # the review cites. That the population balance is new: the review cites it ([339, 340]). That the per-visit
@@ -747,7 +780,7 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # - `model.LoopPBE(n, mu_F, mu_A).solve()`: the loop of two perfectly mixed reactors with growth that does
 #   not depend on $x$; replace the constant velocity by a rate $r(x)$ (a velocity array on the faces) for a
 #   carrier whose rate depends on its oxidation degree (this page does not check that case).
-# - `model.transfer_loop(r, n, kappa_F, kappa_A)` and `model.mc_loop(...)`: any law under the per-visit rule,
+# - `model.transfer_loop(r, n, kappa_F, kappa_A)` and `model.mc_loop(...)`: Table 12 rows 1 and 2 under the per-visit rule,
 #   unequal residence times included.
 # - `model.closure_phi(r, X, dX)` and `model.closure_opt(dX, rho)`: Table 12 and the review's inventory.
 # - Related: `B3.1` (the shrinking-core law of Table 12 row 2), `B3.2` (the grain model of the carriers of

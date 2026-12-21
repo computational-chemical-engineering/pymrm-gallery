@@ -421,7 +421,7 @@ class LoopPBE:
         dict
             P0, P1, xinF (mean oxidation degree at the FR inlet = AR content), xinA, dX = xinF - xinA,
             dX_F = mu_F (1 - P0), norm_A (AR normalisation minus 1, not imposed), residual (max abs of
-            A z - b), and the inventory ratios closure/loop per reactor (Table 12 row 1).
+            A z - b), and the inventory ratios loop/closure (Phi_closure over Phi_loop) per reactor (Table 12 row 1).
         """
         n, h = self.n, self.h
         z = spsolve(self.A, self.b)
@@ -438,7 +438,7 @@ class LoopPBE:
 
 # codehealth: allow params -- the loop's two residence times, its two mean inlets, its dX and the closure law
 def inventory_ratios(mu_F, mu_A, xinF, xinA, dX, law=1):
-    """Closure over loop inventory per reactor: Phi_closure at the mean inlet over Phi_loop = dX/mu."""
+    """Loop over closure inventory per reactor, Phi_closure at the mean inlet over Phi_loop = dX/mu."""
     return dict(ratio_FR=closure_phi(law, 1.0 - xinF, dX) / (dX / mu_F),
                 ratio_AR=closure_phi(law, xinA, dX) / (dX / mu_A))
 
@@ -477,7 +477,7 @@ def loop_sym_closed(mu):
 
 
 def ratio_sym_closed(dX):
-    """Inventory ratio closure/loop of the symmetric constant-rate loop: Phi_cl/(1 - dX)."""
+    """Inventory ratio loop/closure of the symmetric constant-rate loop: Phi_cl/(1 - dX)."""
     return closure_phi(1, 1.0 - (0.5 + dX / 2), dX) / (1.0 - dX)
 
 
@@ -506,7 +506,7 @@ def loop_min_total(dX, rho=1.0, n_scan=9):
 
 
 # --------------------------------------------------------------------------------------------------------
-# The loop under the per-visit rule, any law: transfer operator and Monte Carlo
+# The loop under the per-visit rule, Table 12 rows 1 and 2: transfer operator and Monte Carlo
 
 def decrement_cdf(r, s, kappa):
     """P(D <= s) for the decrement D = F(T/tau) of one visit, T exponential with mean kappa tau, s < 1."""
@@ -577,6 +577,8 @@ def transfer_loop(r, n, kappa_F, kappa_A, weights="exact", closure_law=2):
     dict
         dX, xinF, xinA, Phi (FR, = dX/kappa_F), ratio (closure Phi over loop Phi in the FR), mass_gap.
     """
+    if r not in (1, 2):
+        raise ValueError(f"Table 12 row {r}: only rows 1 and 2 are implemented")
     F = visit_matrix(r, n, kappa_F, weights)
     R = np.eye(n + 2)[::-1]
     A = R @ visit_matrix(r, n, kappa_A, weights) @ R  # AR: reflection x -> 1 - x
@@ -602,6 +604,8 @@ def mc_loop(r, kappa, chains, steps, burn, batches, seed, kappa_A_factor=1.0):
     Per-particle time averages after ``burn`` visits; batch means over ``batches`` groups of particles give
     the value and its standard error. Returns ``{name: (mean, standard error)}`` for dX, xinF, Phi, ratio.
     """
+    if r not in (1, 2):
+        raise ValueError(f"Table 12 row {r}: only rows 1 and 2 are implemented")
     rng = np.random.default_rng(seed)
 
     def F(th):
@@ -661,6 +665,9 @@ class Config:
     laws: tuple = (2, 2)  # Table 12 rows of the closure in (FR, AR), C7 and C8
     fig24_bin: str = "mean"  # abscissa of a Fig. 24 bin: mean of its reads or its left edge
     fig24_law: int = 2  # Table 12 row of the Fig. 24 reading in both reactors
+    fig24_allow: float = 0.004  # CHOSEN widening of the rounding corners of 32 kg/MWth, in Delta X_s (dash thickness)
+    fig24_shift: float = 0.004  # shift of the dashed line in X_o,outAR for the rho-hat range (its dash thickness)
+    fig21_err: float = 0.0025  # reading error of a Fig. 21 level read in Delta X_s (sidecar, line width)
     pbe_defect: str = None  # LoopPBE defect (pymrm route only)
     split_rho: float = 1.0  # rho weighting the AR in the split searches
     op_kA_factor: float = 1.0  # kappa_A = factor kappa in the transfer operator only
@@ -800,6 +807,10 @@ def study_fig21(cfg, data, B, CV):
     dev = np.array(dev)
     ok = np.isfinite(dev)
     diag = F[:, 1] == 0.0
+    lev = ok & ~diag
+    gap = np.abs(np.abs(dev[lev]) - cfg.fig21_err) / cfg.fig21_err
+    B.update(c6_n_within=int(np.sum(np.abs(dev[lev]) <= cfg.fig21_err)), c6_within_margin=float(gap.min()),
+             c6_read_err=cfg.fig21_err)
     B.update(c6_maxdev=float(np.max(np.abs(dev[ok]))), c6_diagdev=float(np.max(np.abs(dev[diag]))),
              c6_n_reads=len(F), c6_n_unreach=unreach, c6_n_levels=int(np.sum(~diag)))
     iw = int(np.nanargmax(np.abs(dev)))
@@ -882,25 +893,40 @@ def fig24_crossing(level, scale, rho, law):
     return res["roots"][0]
 
 
+def _fig24_crossings(cfg, data, rho, law):
+    """Level crossings of the closure at rho against the DIGITISED ones: rows (level, read, prediction,
+    prediction at the two rounding corners of the printed 32, margin to the widened corners), count inside."""
+    s32, half = data["printed"]["fig24_scale"]
+    rows = []
+    for L, dXd in zip(data["fig24_cross"][:, 0], data["fig24_cross"][:, 3]):
+        p0, plo, phi = (fig24_crossing(L, s, rho, law) for s in (s32, s32 + half, s32 - half))
+        m = min(dXd - (plo - cfg.fig24_allow), (phi + cfg.fig24_allow) - dXd)
+        rows.append((L, dXd, p0, plo, phi, m))
+    return rows, sum(r[-1] >= 0 for r in rows)
+
+
 def study_fig24(cfg, data, B, CV):
     """READING of Fig. 24: rho from the dashed line (C9) and the level crossings (C10)."""
-    pr = data["printed"]
-    bins = fig24_bins(data["fig24_line"], cfg.fig24_bin)
+    line = data["fig24_line"]
+    bins = fig24_bins(line, cfg.fig24_bin)
     rho, rms, rms1 = fig24_fit(bins, cfg.fig24_law)
     B.update(c9_rho=rho, c9_rms=rms, c9_rms_rho1=rms1, c9_n_bins=len(bins))
-    s32, half = pr["fig24_scale"]
-    n_in, margins, rows = 0, [], []
-    for L, dXd in zip(data["fig24_cross"][:, 0], data["fig24_cross"][:, 3]):
-        p0, plo, phi = (fig24_crossing(L, s, rho, cfg.fig24_law) for s in (s32, s32 + half, s32 - half))
-        m = min(dXd - (plo - 0.004), (phi + 0.004) - dXd)  # window: rounding corners of 32 +- 0.004
-        n_in += m >= 0
-        margins.append(m)
-        rows.append((L, dXd, p0, plo, phi, m))
+    # the line read one dash thickness lower and higher in X_o,outAR
+    rhos = [fig24_fit(bins + np.array([0.0, sgn * cfg.fig24_shift]), cfg.fig24_law)[0] for sgn in (-1.0, 1.0)]
+    B.update(c9_rho_lo=min(rhos), c9_rho_hi=max(rhos), c9_shift=cfg.fig24_shift)
+    rows, n_in = _fig24_crossings(cfg, data, rho, cfg.fig24_law)
+    margins = [r[-1] for r in rows]
+    for L, dXd, p0, plo, phi, m in rows:
         CV.update({f"fig24_level{int(L)}_pred_dXs": p0, f"fig24_level{int(L)}_pred_dXs_corner32p5": plo,
                    f"fig24_level{int(L)}_pred_dXs_corner31p5": phi,
                    f"fig24_level{int(L)}_dev_digitised_minus_pred": dXd - p0})
-    B.update(c10_n_in=n_in, c10_margin=min(margins), c10_rows=rows, c10_n=len(rows))
-    CV.update(fig24_n_dash_points_len=len(data["fig24_line"]), fig24_n_bins_len=len(bins),
+    B.update(c10_n_in=n_in, c10_margin=min(margins), c10_rows=rows, c10_n=len(rows), c10_allow=cfg.fig24_allow)
+    # the row 1 law in both reactors fits the line better and misses the crossings
+    rho_r1, rms_r1, _ = fig24_fit(bins, 1)
+    rows_r1, n_r1 = _fig24_crossings(cfg, data, rho_r1, 1)
+    B.update(c9_rms_row1=rms_r1, c10_n_in_row1=n_r1, c10_miss_row1=-min(r[-1] for r in rows_r1),
+             c10_margin_row1=min(abs(r[-1]) for r in rows_r1))
+    CV.update(fig24_n_dash_points_len=len(line), fig24_n_bins_len=len(bins),
               fig24_rho_hat_reading=rho, fig24_rho_hat_rms_dev=rms, fig24_rho1_rms_dev=rms1)
 
 
@@ -977,10 +1003,16 @@ def study_sym(cfg, data, B, CV):
     # pymrm route: the same search over mu (Delta X_s 0.05 to 0.9), and the smallest ratio on 0.2-0.6
     def neg(mu):
         return -pbe(cfg, 200, mu, mu)["ratio_FR"]
-    for name, f, lo, hi in (("max", neg, 0.05 / 0.95, 9.0), ("min", lambda m: -neg(m), 0.25, 1.5)):
-        res = minimize_scalar(f, bounds=(lo, hi), method="bounded", options={"xatol": 1e-12})
-        s = pbe(cfg, 200, res.x, res.x)
-        B[f"c14_{name}"], B[f"c14_arg{name}_dX"] = s["ratio_FR"], s["dX"]
+    res = minimize_scalar(neg, bounds=(0.05 / 0.95, 9.0), method="bounded", options={"xatol": 1e-12})
+    s = pbe(cfg, 200, res.x, res.x)
+    B["c14_max"], B["c14_argmax_dX"] = s["ratio_FR"], s["dX"]
+    # the smallest ratio on Delta X_s 0.2 to 0.6: the ratio has one interior maximum there (scan), so the
+    # smaller of the two ends is the minimum
+    dxs = np.linspace(DXS[0], DXS[-1], SCAN_N)
+    _one_interior_max([ratio_sym_closed(d) for d in dxs], "constant-rate ratio")
+    ends = [pbe(cfg, 200, d / (1.0 - d), d / (1.0 - d)) for d in (DXS[0], DXS[-1])]
+    B["c14_min"] = min(e["ratio_FR"] for e in ends)
+    B["c14_argmin_dX"] = min(ends, key=lambda e: e["ratio_FR"])["dX"]
     B["h_cr_min_pct"], B["h_cr_max_pct"] = 100 * (B["c14_min"] - 1), 100 * (B["c14_max"] - 1)
 
 
@@ -998,6 +1030,16 @@ def study_split(cfg, data, B, CV):
 
 
 # ----------------------------------------------------------------------------------------------- R5
+SCAN_N = 25  # points of the scan that shows one interior maximum
+
+
+def _one_interior_max(vals, what):
+    """Raise unless successive differences of vals change sign exactly once, from rising to falling."""
+    d = np.diff(np.asarray(vals, dtype=float))
+    flips = int(np.sum(np.sign(d[1:]) != np.sign(d[:-1])))
+    rises_first = d[0] > 0 and d[-1] < 0
+    if flips != 1 or not rises_first:
+        raise ValueError(f"{what}: not one interior maximum on the scan ({flips} sign changes)")
 def op(cfg, n, kappa, r=2):
     """Transfer-operator loop with kappa_F = kappa, cached within one run."""
     key = ("op", cfg.op_kA_factor, cfg.op_weights, r, n, kappa)
@@ -1054,11 +1096,12 @@ def study_operator(cfg, data, B, CV):
     n0, nf = cfg.op_levels[0], cfg.op_levels[-1]
     kap = _operator_kappas(cfg, n0)
     B["kappas"] = kap
-    res = minimize_scalar(lambda k: op(cfg, n0, k)["ratio"], bounds=(kap["at_dX0.2"], kap["at_dX0.6"]),
-                          method="bounded", options={"xatol": 1e-9})
-    B["c15_argmin_dX"] = op(cfg, n0, float(res.x))["dX"]  # smallest ratio on [kappa(0.2), kappa(0.6)]
+    ks = np.linspace(kap["at_dX0.2"], kap["at_dX0.6"], SCAN_N)
+    _one_interior_max([op(cfg, n0, float(k))["ratio"] for k in ks], "shrinking-core ratio")
+    B["c15_scan_n"] = SCAN_N
     B["c15_ladder_gap"] = max(_operator_values(cfg, tag, k, nf, B, CV) for tag, k in kap.items())
-    B["h_scm_min_pct"] = 100 * (B["op_at_dX0.2_ratio"] - 1)  # the smallest ratio is at the 0.2 end
+    # the ratio has one interior maximum, so the smallest ratio is the smaller of the two ends
+    B["h_scm_min_pct"] = 100 * (min(B["op_at_dX0.2_ratio"], B["op_at_dX0.6_ratio"]) - 1)
     B["h_scm_max_pct"] = 100 * (B["op_at_argmax_ratio"] - 1)
     cvt = data["check"]
     marg = []

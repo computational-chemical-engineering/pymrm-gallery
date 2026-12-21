@@ -6787,9 +6787,10 @@ models:
       perfect mixing of solids, the same kinetic law in both reactors and equal reduction and oxidation times,
       the loop needs 13.6 <!-- claim: h_cr_min_pct --> % to 19.6 <!-- claim: h_cr_max_pct --> % more oxygen
       carrier than the mean-inlet estimate for a constant-rate carrier, and 18.4 <!-- claim: h_scm_min_pct --> %
-      to 24.4 <!-- claim: h_scm_max_pct --> % for a shrinking-core carrier, over the review's range of the
-      conversion change. The review's minimum is a lower bound rather than the inventory of a perfectly stirred
-      loop.
+      to 24.4 <!-- claim: h_scm_max_pct --> % for a shrinking-core carrier under the review's per-visit rule,
+      over the review's range of the conversion change. The review calls its inventory a minimum for another
+      reason, the missing bubble-emulsion gas transfer resistance (p. 264); the loop gives a second reason,
+      inside perfectly stirred reactors.
     section: I
     status: planned
     tier: T1
