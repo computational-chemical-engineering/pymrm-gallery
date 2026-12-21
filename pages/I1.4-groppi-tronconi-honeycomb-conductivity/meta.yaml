@@ -24,7 +24,7 @@ reference:
     Read from the page images (journal page = PDF page + 2381): the assumptions and Eqs. 1-7 with k_as (p. 2383),
     Eqs. 8-12, the limits and the Fig. 2 text (p. 2384), Table 1, the numerical method, the comparison index and
     Fig. 3 (p. 2385), Fig. 4, the reading of the deviations and the conclusions (p. 2386), the reference list
-    (p. 2387). The authors report no measurements of their own. No PDF and no page image is stored in the
+    (p. 2387). The authors report no measurements of their own (pp. 2382-2387 show model output only). No PDF and no page image is stored in the
     repository.
 
 origin_not_consulted:
@@ -33,7 +33,7 @@ origin_not_consulted:
     note: "Each is cited by the paper, not consulted. The discrete model (Tronconi et al.) is not rebuilt; no number of the page needs these works."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 130
+runtime_seconds: 150
 datasets:
   - groppi-tronconi-1996-table1.csv
   - groppi-tronconi-1996-fig2-eps09-curve.csv
@@ -53,19 +53,18 @@ adds: >
   Two solves the paper does not make: the conduction problem of the unit cell with its conductivity jump on a
   graded 2-D grid with harmonic face conductivities (construct_grad, construct_div, construct_coefficient_matrix),
   which turns Eq. 12 into a bound with a measured bias; and the two-phase continuum model on (z, r) as one
-  monolithic Newton system (ConvFluxTVD, newton on the exact Jacobian). The Bessel-mode route exists only because
-  the model is linear with constant coefficients; with the paper's temperature-dependent air properties only the
-  pymrm route would remain, which this page does not do.
+  monolithic Newton system (ConvFluxTVD, newton on the exact Jacobian). The Bessel-mode route used here relies on a linear
+  constant-coefficient model, so its derivation does not cover the paper's temperature-dependent air properties.
 
 agreement: >
-  Eq. 12 is 2.86 % <!-- claim: bias_0p7_5p4 --> above the exact cell at the Fig. 4 point and up to
-  16.93 % <!-- claim: c5_bias_max_1000 --> over Table 1's open frontal area at k_s* = 1000. In the continuum model
-  the bias moves Q by 1.37 % <!-- claim: eq12_effect_on_Q_min_5p4 --> to 1.40 % <!-- claim: eq12_effect_on_Q_sup_5p4 -->
-  at k_s* = 5.4, where the 20-ring surrogate loses 1.94 % <!-- claim: ring_gap_quadratic_min_5p4 --> to
-  10.62 % <!-- claim: ring_gap_quadratic_sup_5p4 --> over Nu 0.3 to 30.
+  Eq. 12 is 2.86 % <!-- claim: bias_0p7_5p4 --> above the exact cell at the Fig. 4 point. The largest excess
+  found over Table 1's open frontal area range at k_s* = 1000 is 16.93 % <!-- claim: c5_bias_max_1000 -->. In the
+  continuum model the bias moves Q by 1.37 % <!-- claim: eq12_effect_on_Q_min_5p4 --> to 1.40 % <!-- claim: eq12_effect_on_Q_sup_5p4 -->
+  at k_s* = 5.4, where the 20-ring gap Q/Q20 - 1 ranges from 1.94 % <!-- claim: ring_gap_quadratic_min_5p4 --> to
+  10.62 % <!-- claim: ring_gap_quadratic_sup_5p4 --> in the Nu 0.3 to 30 search.
 
 caveats: >
   The paper's Figs. 2-4 are model output and are shown as DIGITISED scales only. Nu = 3 and z* = 1 are chosen by
-  the page, not printed by the paper; verdicts that depend on Nu are stated over Table 1's range, from a 7-point scan with the extremes refined by a bounded search.
-  The 20-ring surrogate is the page's construction, not the paper's discrete model, and its gap depends on Nu where
-  the paper reports that the continuous-discrete deviations do not. Constant properties throughout.
+  the page, not printed by the paper. The Nu scan uses seven points between the bounds for Nu_inf in Table 1, with bounded refinements of the sampled maxima in the ring comparison.
+  The 20-ring surrogate is the page's construction, not the paper's discrete model, and its gap varies with Nu. The
+  paper reports no significant effect of Nu on its continuous-discrete deviations over a wide range of values. Constant properties throughout.
