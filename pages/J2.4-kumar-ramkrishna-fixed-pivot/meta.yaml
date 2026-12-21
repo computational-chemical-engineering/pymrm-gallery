@@ -42,7 +42,7 @@ origin_not_consulted:
     note: "Not on disk; cited by the paper for the binary breakage solution (caption of Fig. 3). The page derives its own closed form."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 614
+runtime_seconds: 176
 datasets:
   - kumar-1996-printed-states.csv
   - kumar-1996-fig8-late.csv
