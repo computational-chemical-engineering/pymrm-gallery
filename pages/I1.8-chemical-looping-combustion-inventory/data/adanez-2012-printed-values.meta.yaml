@@ -1,0 +1,37 @@
+dataset_id: adanez-2012-printed-values
+title: "Adanez et al. (2012), values printed in the text, the Nomenclature, Fig. 4 bar labels, Table 11 and Table 12, as printed"
+status: complete
+source:
+  authors: ["Adanez, J.", "Abad, A.", "Garcia-Labiano, F.", "Gayan, P.", "de Diego, L. F."]
+  year: 2012
+  title: "Progress in Chemical-Looping Combustion and Reforming technologies"
+  container: "Progress in Energy and Combustion Science 38, 215-282"
+  doi: 10.1016/j.pecs.2011.09.001
+  pages: "pp. 223, 261, 262, 264, 265 and 268 as given per row (journal page = PDF page + 214)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "Printed numbers of the review (text, bar labels, table cells); none is a measurement."
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 300 ppi; every value read on the image, the text layer used only to locate a
+    passage. printed is the value as printed, value the number used; the half unit of the last printed digit is
+    derived from printed. The approximately-equal sign of the 0.4 % threshold and the greater-than signs of the
+    Mn3O4 and Fe2O3 contents are recorded in the where column.
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 ppi"
+  estimated_error: "half a unit of the last printed digit"
+use: "Flows and thresholds tested in C2 and C3, M_O and the riser limit of Eq. 4, Fig. 4 R_O of the oxide contents (C3) and of the R_O check (M6), Table 11's 14 wt% CuO row (M5), the 32 kg/MWth scale of Fig. 24 (C10)."
+columns:
+- {name: name, unit: "-", description: "quantity"}
+- {name: printed, unit: "-", description: "value as printed"}
+- {name: value, unit: "as unit", description: "value used"}
+- {name: unit, unit: "-", description: "unit as printed or implied"}
+- {name: page, unit: "-", description: "journal page"}
+- {name: where, unit: "-", description: "location on the page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

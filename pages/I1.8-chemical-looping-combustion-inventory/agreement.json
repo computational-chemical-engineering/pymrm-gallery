@@ -1,0 +1,1288 @@
+{
+  "page": "I1.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "t2_n_rows": {
+      "kind": "exact",
+      "value": 19,
+      "structural": true,
+      "note": "rows of Table 2 in the file"
+    },
+    "c2_n_flows": {
+      "kind": "exact",
+      "value": 6,
+      "structural": true,
+      "note": "printed flows on p. 223"
+    },
+    "c2_n_ok": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.01988549412041607,
+      "min_margin": 0.001,
+      "note": "printed flows consistent with Table 2 (margin in half units)"
+    },
+    "c2_chain": {
+      "kind": "value",
+      "value": 56.48,
+      "rtol": 1e-12
+    },
+    "c2_chain_margin": {
+      "kind": "bound",
+      "value": 0.020000000000003126,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "3.53 x M_O inside the half unit of 56"
+    },
+    "c2_mO_CO_lo": {
+      "kind": "value",
+      "value": 56.54209735842389,
+      "rtol": 1e-09
+    },
+    "c2_mO_CO_hi": {
+      "kind": "value",
+      "value": 56.552089776442514,
+      "rtol": 1e-09
+    },
+    "c3_n_fuels": {
+      "kind": "exact",
+      "value": 3,
+      "structural": true,
+      "note": "fuels"
+    },
+    "c3_n_round": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.003356890459363951,
+      "min_margin": 0.0001,
+      "note": "fuels whose R_OC,min rounds to 0.4 % (margin in %)"
+    },
+    "c3_n_pairs": {
+      "kind": "exact",
+      "value": 6,
+      "structural": true,
+      "note": "fuel x (NiO, CuO)"
+    },
+    "c3_n_wt": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.03064319193351439,
+      "min_margin": 0.001,
+      "note": "pairs whose smallest content is at most 2 wt% (margin in wt%)"
+    },
+    "c4_dev_max": {
+      "kind": "bound",
+      "value": 8.881784197001252e-16,
+      "max": 1e-10,
+      "basis": "theory",
+      "note": "Table 12 root over Eq. 66 quadrature minus 1, 9 points"
+    },
+    "c5_max_over_delta": {
+      "kind": "bound",
+      "value": 0.9309528673294226,
+      "max": 1.0,
+      "basis": "theory",
+      "note": "Phi/delta of row 2 on the 21-point scans"
+    },
+    "c5_n_up": {
+      "kind": "exact",
+      "value": 60,
+      "structural": true,
+      "note": "steps of the 21-point scans on which Phi of row 2 increases with the inlet oxidation degree; a property of row 2 that no input of the page can reverse"
+    },
+    "c6_maxdev": {
+      "kind": "bound",
+      "value": 0.006142172355455,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "window fixed before the run, Fig. 21 reads"
+    },
+    "c6_diagdev": {
+      "kind": "bound",
+      "value": 0.00043000000000004146,
+      "max": 0.002,
+      "basis": "chosen",
+      "structural": true,
+      "note": "diagonal reads: a check of the digitisation, no model"
+    },
+    "c6_n_reads": {
+      "kind": "exact",
+      "value": 63,
+      "structural": true,
+      "note": "reads in the Fig. 21 file"
+    },
+    "c6_n_levels": {
+      "kind": "exact",
+      "value": 56,
+      "structural": true,
+      "note": "level reads in the Fig. 21 file"
+    },
+    "c6_n_unreach": {
+      "kind": "exact",
+      "value": 0,
+      "note": "level reads no Delta X_s reaches (of the level reads)"
+    },
+    "c7_rule_dev": {
+      "kind": "bound",
+      "value": 2.8567148646629903e-12,
+      "max": 1e-07,
+      "basis": "identity",
+      "note": "x_opt(rho 1) - 0.5 - dX/2"
+    },
+    "c7_sum_dev": {
+      "kind": "bound",
+      "value": 3.787636870811184e-12,
+      "max": 2e-07,
+      "basis": "identity",
+      "note": "x_opt(1/4) + x_opt(4) - 1 - dX"
+    },
+    "c8_n_end": {
+      "kind": "exact",
+      "value": 3,
+      "structural": true,
+      "note": "Delta X_s whose largest rule penalty on the 21-point rho scan is at an end of [1/4, 4]; no input moves it"
+    },
+    "c9_rho": {
+      "kind": "value",
+      "value": 0.7509708432700806,
+      "rtol": 0.0001
+    },
+    "c9_rms": {
+      "kind": "bound",
+      "value": 0.0005871217809852049,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "window fixed before the run, 8 bins"
+    },
+    "c9_rms_rho1": {
+      "kind": "value",
+      "value": 0.012937892184917643,
+      "rtol": 1e-06
+    },
+    "c9_n_bins": {
+      "kind": "exact",
+      "value": 8,
+      "structural": true,
+      "note": "CHOSEN bins"
+    },
+    "c10_n": {
+      "kind": "exact",
+      "value": 6,
+      "structural": true,
+      "note": "level crossings read"
+    },
+    "c10_n_in": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.0031152486062407947,
+      "min_margin": 0.0001,
+      "note": "crossings inside the 32 +- 0.5 corners widened by c10_allow"
+    },
+    "c10_allow": {
+      "kind": "value",
+      "value": 0.004,
+      "rtol": 1e-09,
+      "note": "CHOSEN widening of the corners, Delta X_s"
+    },
+    "c9_rho_lo": {
+      "kind": "value",
+      "value": 0.6924939772330565,
+      "rtol": 0.0001,
+      "note": "line read one dash thickness higher"
+    },
+    "c9_rho_hi": {
+      "kind": "value",
+      "value": 0.814269983613972,
+      "rtol": 0.0001,
+      "note": "line read one dash thickness lower"
+    },
+    "c9_shift": {
+      "kind": "value",
+      "value": 0.004,
+      "rtol": 1e-09,
+      "note": "dash thickness of the dashed line, X_o,outAR"
+    },
+    "c9_rms_row1": {
+      "kind": "value",
+      "value": 0.00040141054141742743,
+      "rtol": 1e-06,
+      "note": "row 1 law in both reactors"
+    },
+    "c10_n_in_row1": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.03955239438144198,
+      "min_margin": 0.0001,
+      "note": "crossings inside the widened corners, row 1 law"
+    },
+    "c10_miss_row1": {
+      "kind": "value",
+      "value": 0.07277434902295454,
+      "rtol": 1e-06,
+      "note": "largest miss of the corners, row 1 law"
+    },
+    "c6_n_within": {
+      "kind": "exact",
+      "value": 48,
+      "margin": 0.07732584769579633,
+      "min_margin": 0.0001,
+      "note": "level reads within the sidecar reading error"
+    },
+    "c6_read_err": {
+      "kind": "value",
+      "value": 0.0025,
+      "rtol": 1e-09,
+      "note": "sidecar reading error of a level read"
+    },
+    "c11_sym_gap": {
+      "kind": "bound",
+      "value": 7.238654120556021e-14,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "symmetric loop, pymrm against the closed form, N 50-3200"
+    },
+    "c12_cons": {
+      "kind": "bound",
+      "value": 7.227551890309769e-14,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "AR normalisation, not imposed, every pymrm solve"
+    },
+    "c13_jensen_margin": {
+      "kind": "bound",
+      "value": 0.014763714304255826,
+      "min": 0.0,
+      "basis": "theory",
+      "structural": true,
+      "note": "Jensen: smallest ratio minus 1, exact route"
+    },
+    "c14_route_gap": {
+      "kind": "bound",
+      "value": 3.774758283725532e-15,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "pymrm and matrix exponential against the closed form"
+    },
+    "c14_max": {
+      "kind": "value",
+      "value": 1.1957307174225476,
+      "rtol": 1e-09
+    },
+    "c14_argmax_dX": {
+      "kind": "value",
+      "value": 0.31250515707122234,
+      "rtol": 2e-06
+    },
+    "c14_min": {
+      "kind": "value",
+      "value": 1.1359874585981278,
+      "rtol": 1e-07
+    },
+    "c14_split_dev": {
+      "kind": "bound",
+      "value": 9.482441942765263e-09,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "loop's best split over the symmetric one minus 1"
+    },
+    "c15_ladder_gap": {
+      "kind": "bound",
+      "value": 1.6028954625157965e-05,
+      "max": 3e-05,
+      "basis": "chosen",
+      "note": "operator N 800 vs 1600"
+    },
+    "c15_n_rows": {
+      "kind": "exact",
+      "value": 36,
+      "structural": true,
+      "note": "Monte Carlo rows of the check table"
+    },
+    "c15_n_in": {
+      "kind": "exact",
+      "value": 36,
+      "margin": 0.6868008094745482,
+      "min_margin": 0.05,
+      "note": "operator values inside the MC rows' rtol (margin / rtol)"
+    },
+    "c15_mc_n_in": {
+      "kind": "exact",
+      "value": 36,
+      "margin": 0.6290137275176261,
+      "min_margin": 0.05,
+      "note": "page's MC values inside the MC rows' rtol"
+    },
+    "c15_companion": {
+      "kind": "bound",
+      "value": 1.3322676295501878e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "operator on the symmetric constant-rate loop"
+    },
+    "c15_split_q": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.010504574872166366,
+      "min_margin": 0.001,
+      "note": "split with the smallest total at Delta X_s 0.4"
+    },
+    "c15_split_q1": {
+      "kind": "value",
+      "value": 1.3914229604830057,
+      "rtol": 1e-06
+    },
+    "m6_n": {
+      "kind": "exact",
+      "value": 8,
+      "structural": true,
+      "note": "Fig. 4 couples checked"
+    },
+    "m6_n_high": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.11518096305985637,
+      "min_margin": 0.05,
+      "note": "Fig. 4 R_O one unit high (margin in half units)"
+    },
+    "m5_roc": {
+      "kind": "value",
+      "value": 2.8000000000000003,
+      "rtol": 1e-09
+    },
+    "h_cr_min_pct": {
+      "kind": "value",
+      "value": 13.598745859812777,
+      "rtol": 1e-07
+    },
+    "h_cr_max_pct": {
+      "kind": "value",
+      "value": 19.573071742254754,
+      "rtol": 1e-08
+    },
+    "h_scm_min_pct": {
+      "kind": "value",
+      "value": 18.4216637927102,
+      "rtol": 1e-05
+    },
+    "h_scm_max_pct": {
+      "kind": "value",
+      "value": 24.3712890330267,
+      "rtol": 1e-05
+    },
+    "c1_width_CH4": {
+      "kind": "bound",
+      "value": 0.09999999999990905,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "Hess window over the 19 rows not empty"
+    },
+    "c1_lo_CH4": {
+      "kind": "value",
+      "value": 802.25,
+      "rtol": 1e-09
+    },
+    "c1_hi_CH4": {
+      "kind": "value",
+      "value": 802.3499999999999,
+      "rtol": 1e-09
+    },
+    "n_CH4": {
+      "kind": "value",
+      "value": 1.246416552411816,
+      "rtol": 1e-09
+    },
+    "mO_CH4": {
+      "kind": "value",
+      "value": 79.77065935435623,
+      "rtol": 1e-09
+    },
+    "roc_CH4": {
+      "kind": "value",
+      "value": 0.4985666209647265,
+      "rtol": 1e-09
+    },
+    "wt_NiO_CH4": {
+      "kind": "value",
+      "value": 2.374126766498698,
+      "rtol": 1e-09
+    },
+    "wt_CuO_CH4": {
+      "kind": "value",
+      "value": 2.492833104823632,
+      "rtol": 1e-09
+    },
+    "c1_width_H2": {
+      "kind": "bound",
+      "value": 0.09999999999993747,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "Hess window over the 19 rows not empty"
+    },
+    "c1_lo_H2": {
+      "kind": "value",
+      "value": 241.77500000000003,
+      "rtol": 1e-09
+    },
+    "c1_hi_H2": {
+      "kind": "value",
+      "value": 241.87499999999997,
+      "rtol": 1e-09
+    },
+    "n_H2": {
+      "kind": "value",
+      "value": 4.1356492969396195,
+      "rtol": 1e-09
+    },
+    "mO_H2": {
+      "kind": "value",
+      "value": 66.17038875103391,
+      "rtol": 1e-09
+    },
+    "roc_H2": {
+      "kind": "value",
+      "value": 0.41356492969396197,
+      "rtol": 1e-09
+    },
+    "wt_NiO_H2": {
+      "kind": "value",
+      "value": 1.9693568080664856,
+      "rtol": 1e-09
+    },
+    "wt_CuO_H2": {
+      "kind": "value",
+      "value": 2.0678246484698097,
+      "rtol": 1e-09
+    },
+    "c1_width_CO": {
+      "kind": "bound",
+      "value": 0.05000000000001137,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "Hess window over the 19 rows not empty"
+    },
+    "c1_lo_CO": {
+      "kind": "value",
+      "value": 282.925,
+      "rtol": 1e-09
+    },
+    "c1_hi_CO": {
+      "kind": "value",
+      "value": 282.975,
+      "rtol": 1e-09
+    },
+    "n_CO": {
+      "kind": "value",
+      "value": 3.5335689045936394,
+      "rtol": 1e-09
+    },
+    "mO_CO": {
+      "kind": "value",
+      "value": 56.53710247349823,
+      "rtol": 1e-09
+    },
+    "roc_CO": {
+      "kind": "value",
+      "value": 0.35335689045936397,
+      "rtol": 1e-09
+    },
+    "wt_NiO_CO": {
+      "kind": "value",
+      "value": 1.6826518593303046,
+      "rtol": 1e-09
+    },
+    "wt_CuO_CO": {
+      "kind": "value",
+      "value": 1.7667844522968197,
+      "rtol": 1e-09
+    },
+    "wt_Mn3O4_CH4": {
+      "kind": "value",
+      "value": 7.122380299496092,
+      "rtol": 1e-09
+    },
+    "wt_Fe2O3_CH4": {
+      "kind": "value",
+      "value": 14.663724146021366,
+      "rtol": 1e-09
+    },
+    "wt04_NiO": {
+      "kind": "value",
+      "value": 1.9047619047619049,
+      "rtol": 1e-09
+    },
+    "wt04_CuO": {
+      "kind": "value",
+      "value": 2.0,
+      "rtol": 1e-09
+    },
+    "wt04_Mn3O4": {
+      "kind": "value",
+      "value": 5.714285714285714,
+      "rtol": 1e-09
+    },
+    "wt04_Fe2O3": {
+      "kind": "value",
+      "value": 11.76470588235294,
+      "rtol": 1e-09
+    },
+    "ro_R_O_NiO": {
+      "kind": "value",
+      "value": 0.2141996465484925,
+      "rtol": 1e-09
+    },
+    "ro_R_O_CuO": {
+      "kind": "value",
+      "value": 0.20113143503677164,
+      "rtol": 1e-09
+    },
+    "ro_R_O_Mn3O4": {
+      "kind": "value",
+      "value": 0.06992264324111708,
+      "rtol": 1e-09
+    },
+    "ro_R_O_Fe2O3": {
+      "kind": "value",
+      "value": 0.033396582063662035,
+      "rtol": 1e-09
+    },
+    "ro_R_O_Co3O4": {
+      "kind": "value",
+      "value": 0.06644240951847007,
+      "rtol": 1e-09
+    },
+    "ro_R_O_CuAl2O4": {
+      "kind": "value",
+      "value": 0.08814584641830023,
+      "rtol": 1e-09
+    },
+    "ro_R_O_CuAlO2": {
+      "kind": "value",
+      "value": 0.06528818373243231,
+      "rtol": 1e-09
+    },
+    "ro_R_O_Fe2O3Al2O3": {
+      "kind": "value",
+      "value": 0.044000561042218424,
+      "rtol": 1e-09
+    },
+    "c5_fresh_0p5": {
+      "kind": "value",
+      "value": 0.5899895579933436,
+      "rtol": 1e-09
+    },
+    "c5_fresh_0p2": {
+      "kind": "value",
+      "value": 0.856434547215471,
+      "rtol": 1e-09
+    },
+    "c5_fresh_0p1": {
+      "kind": "value",
+      "value": 0.9309528673294226,
+      "rtol": 1e-09
+    },
+    "c8_pen_0p2": {
+      "kind": "value",
+      "value": 0.49851485844414345,
+      "rtol": 1e-05
+    },
+    "c8_pen_0p4": {
+      "kind": "value",
+      "value": 2.931692163295496,
+      "rtol": 1e-05
+    },
+    "c8_pen_0p6": {
+      "kind": "value",
+      "value": 5.755110642962968,
+      "rtol": 1e-05
+    },
+    "c11_order_A_dX": {
+      "kind": "bound",
+      "value": 0.9961507016983786,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind, N 800/1600/3200"
+    },
+    "c11_rich_A_dX": {
+      "kind": "bound",
+      "value": 6.798011102926438e-07,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200) against the exact loop, relative"
+    },
+    "c11_order_A_xinF": {
+      "kind": "bound",
+      "value": 0.9977355254223856,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind, N 800/1600/3200"
+    },
+    "c11_rich_A_xinF": {
+      "kind": "bound",
+      "value": 8.22019321500278e-07,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200) against the exact loop, relative"
+    },
+    "c11_order_A_P0": {
+      "kind": "bound",
+      "value": 0.9965773490006248,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind, N 800/1600/3200"
+    },
+    "c11_rich_A_P0": {
+      "kind": "bound",
+      "value": 8.522290976253899e-07,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200) against the exact loop, relative"
+    },
+    "c11_order_A_ratio_FR": {
+      "kind": "bound",
+      "value": 0.9912977837701559,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind, N 800/1600/3200"
+    },
+    "c11_rich_A_ratio_FR": {
+      "kind": "bound",
+      "value": 8.194019682772335e-07,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200) against the exact loop, relative"
+    },
+    "rich_A_dX": {
+      "kind": "value",
+      "value": 0.19390428589301967,
+      "rtol": 1e-06
+    },
+    "rich_A_ratio_FR": {
+      "kind": "value",
+      "value": 1.600601874844091,
+      "rtol": 1e-06
+    },
+    "rich_A_ratio_AR": {
+      "kind": "value",
+      "value": 1.020499739713842,
+      "rtol": 1e-06
+    },
+    "c11_order_B_dX": {
+      "kind": "bound",
+      "value": 0.9968098764580758,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind, N 800/1600/3200"
+    },
+    "c11_rich_B_dX": {
+      "kind": "bound",
+      "value": 6.579280162899437e-07,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200) against the exact loop, relative"
+    },
+    "c11_order_B_xinF": {
+      "kind": "bound",
+      "value": 0.9990690725602579,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind, N 800/1600/3200"
+    },
+    "c11_rich_B_xinF": {
+      "kind": "bound",
+      "value": 6.613102376817892e-08,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200) against the exact loop, relative"
+    },
+    "c11_order_B_P0": {
+      "kind": "bound",
+      "value": 1.001128138455273,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind, N 800/1600/3200"
+    },
+    "c11_rich_B_P0": {
+      "kind": "bound",
+      "value": 1.5846924625861902e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200) against the exact loop, relative"
+    },
+    "c11_order_B_ratio_FR": {
+      "kind": "bound",
+      "value": 0.9951947972307761,
+      "min": 0.95,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind, N 800/1600/3200"
+    },
+    "c11_rich_B_ratio_FR": {
+      "kind": "bound",
+      "value": 1.0544987003591189e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200) against the exact loop, relative"
+    },
+    "rich_B_dX": {
+      "kind": "value",
+      "value": 0.19518635378409155,
+      "rtol": 1e-06
+    },
+    "rich_B_ratio_FR": {
+      "kind": "value",
+      "value": 1.014762644237238,
+      "rtol": 1e-06
+    },
+    "rich_B_ratio_AR": {
+      "kind": "value",
+      "value": 1.6606934554118857,
+      "rtol": 1e-06
+    },
+    "c14_ratio_0p2": {
+      "kind": "value",
+      "value": 1.1755997383841985,
+      "rtol": 1e-09
+    },
+    "c14_ratio_0p4": {
+      "kind": "value",
+      "value": 1.187830142858247,
+      "rtol": 1e-09
+    },
+    "c14_ratio_0p6": {
+      "kind": "value",
+      "value": 1.1359874585981278,
+      "rtol": 1e-09
+    },
+    "op_at_dX0.2_ratio": {
+      "kind": "value",
+      "value": 1.184216637927102,
+      "rtol": 1e-06
+    },
+    "op_at_dX0.2_dX": {
+      "kind": "value",
+      "value": 0.20000019017849646,
+      "rtol": 1e-06
+    },
+    "op_at_dX0.4_ratio": {
+      "kind": "value",
+      "value": 1.2435639542152004,
+      "rtol": 1e-06
+    },
+    "op_at_dX0.4_dX": {
+      "kind": "value",
+      "value": 0.4000020911581674,
+      "rtol": 1e-06
+    },
+    "op_at_dX0.6_ratio": {
+      "kind": "value",
+      "value": 1.2123665133701989,
+      "rtol": 1e-06
+    },
+    "op_at_dX0.6_dX": {
+      "kind": "value",
+      "value": 0.6000121906479783,
+      "rtol": 1e-06
+    },
+    "op_at_argmax_ratio": {
+      "kind": "value",
+      "value": 1.243712890330267,
+      "rtol": 1e-06
+    },
+    "op_at_argmax_dX": {
+      "kind": "value",
+      "value": 0.4118600215431738,
+      "rtol": 1e-06
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c2_n_ok": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4"
+    ],
+    "c2_chain": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "c2_chain_margin": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "c2_mO_CO_lo": [
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4"
+    ],
+    "c2_mO_CO_hi": [
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4"
+    ],
+    "c3_n_round": [
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4"
+    ],
+    "c3_n_wt": [
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4",
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "m6_n_high": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "m5_roc": [
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "c1_width_CH4": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "c1_lo_CH4": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "c1_hi_CH4": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "n_CH4": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "mO_CH4": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4"
+    ],
+    "roc_CH4": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4"
+    ],
+    "wt_NiO_CH4": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4",
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "wt_CuO_CH4": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4",
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "c1_width_H2": [
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "c1_lo_H2": [
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "c1_hi_H2": [
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "n_H2": [
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "mO_H2": [
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4"
+    ],
+    "roc_H2": [
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4"
+    ],
+    "wt_NiO_H2": [
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4",
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "wt_CuO_H2": [
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4",
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "c1_width_CO": [
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "c1_lo_CO": [
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "c1_hi_CO": [
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "n_CO": [
+      "d doubled for every fuel (O2 column read per mol O)"
+    ],
+    "mO_CO": [
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4"
+    ],
+    "roc_CO": [
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4"
+    ],
+    "wt_NiO_CO": [
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4",
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "wt_CuO_CO": [
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4",
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "wt_Mn3O4_CH4": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4",
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "wt_Fe2O3_CH4": [
+      "d(CH4) = 1.5 in reaction (3)",
+      "d doubled for every fuel (O2 column read per mol O)",
+      "M_O = 32 g/mol (O2 for O)",
+      "2 d M_O read as d M_O in Eq. 4",
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "wt04_NiO": [
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "wt04_CuO": [
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "wt04_Mn3O4": [
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "wt04_Fe2O3": [
+      "Fig. 4 R_O one unit high in the last digit"
+    ],
+    "ro_R_O_NiO": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_CuO": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_Mn3O4": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_Fe2O3": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_Co3O4": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_CuAl2O4": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_CuAlO2": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "ro_R_O_Fe2O3Al2O3": [
+      "M_O = 32 g/mol (O2 for O)"
+    ],
+    "c4_dev_max": [
+      "continuation rule in Eq. 66 and the Fig. 21 levels"
+    ],
+    "c5_max_over_delta": [
+      "delta = 1 for Table 12 row 2"
+    ],
+    "c6_maxdev": [
+      "continuation rule in Eq. 66 and the Fig. 21 levels"
+    ],
+    "c6_n_unreach": [
+      "continuation rule in Eq. 66 and the Fig. 21 levels"
+    ],
+    "c6_n_within": [
+      "continuation rule in Eq. 66 and the Fig. 21 levels",
+      "Fig. 21 reading error 0.0005 (the diagonal's)"
+    ],
+    "c6_read_err": [
+      "Fig. 21 reading error 0.0005 (the diagonal's)"
+    ],
+    "c5_fresh_0p5": [
+      "delta = 1 for Table 12 row 2"
+    ],
+    "c5_fresh_0p2": [
+      "delta = 1 for Table 12 row 2"
+    ],
+    "c5_fresh_0p1": [
+      "delta = 1 for Table 12 row 2"
+    ],
+    "c7_rule_dev": [
+      "closure with row 2 in the FR, row 1 in the AR"
+    ],
+    "c7_sum_dev": [
+      "closure with row 2 in the FR, row 1 in the AR"
+    ],
+    "c8_pen_0p2": [
+      "closure with row 2 in the FR, row 1 in the AR"
+    ],
+    "c8_pen_0p4": [
+      "closure with row 2 in the FR, row 1 in the AR"
+    ],
+    "c8_pen_0p6": [
+      "closure with row 2 in the FR, row 1 in the AR"
+    ],
+    "c9_rho": [
+      "Fig. 24 bins at their left edges",
+      "Fig. 24 read with row 1 in both reactors"
+    ],
+    "c9_rms": [
+      "Fig. 24 bins at their left edges"
+    ],
+    "c9_rms_rho1": [
+      "Fig. 24 bins at their left edges"
+    ],
+    "c10_n_in": [
+      "Fig. 24 corners not widened (0 instead of 0.004)",
+      "Fig. 24 read with row 1 in both reactors"
+    ],
+    "c10_allow": [
+      "Fig. 24 corners not widened (0 instead of 0.004)",
+      "Fig. 24 corners widened by 0.09"
+    ],
+    "c9_rho_lo": [
+      "Fig. 24 bins at their left edges",
+      "Fig. 24 line shifted by 0.02 for the rho-hat range",
+      "Fig. 24 read with row 1 in both reactors"
+    ],
+    "c9_rho_hi": [
+      "Fig. 24 bins at their left edges",
+      "Fig. 24 line shifted by 0.02 for the rho-hat range",
+      "Fig. 24 read with row 1 in both reactors"
+    ],
+    "c9_shift": [
+      "Fig. 24 line shifted by 0.02 for the rho-hat range"
+    ],
+    "c9_rms_row1": [
+      "Fig. 24 bins at their left edges"
+    ],
+    "c10_n_in_row1": [
+      "Fig. 24 corners widened by 0.09"
+    ],
+    "c10_miss_row1": [
+      "Fig. 24 bins at their left edges",
+      "Fig. 24 corners not widened (0 instead of 0.004)",
+      "Fig. 24 corners widened by 0.09"
+    ],
+    "c11_sym_gap": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c12_cons": [
+      "pymrm only: P0 from an extrapolated face value"
+    ],
+    "c14_route_gap": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c14_max": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c14_argmax_dX": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c14_min": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "h_cr_min_pct": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "h_cr_max_pct": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_order_A_dX": [
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_rich_A_dX": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_order_A_xinF": [
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_rich_A_xinF": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_order_A_P0": [
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_rich_A_P0": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_order_A_ratio_FR": [
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_rich_A_ratio_FR": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "rich_A_dX": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)",
+      "pymrm only: P0 from an extrapolated face value"
+    ],
+    "rich_A_ratio_FR": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)",
+      "pymrm only: P0 from an extrapolated face value"
+    ],
+    "rich_A_ratio_AR": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)",
+      "pymrm only: P0 from an extrapolated face value"
+    ],
+    "c11_order_B_dX": [
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_rich_B_dX": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_order_B_xinF": [
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_rich_B_xinF": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_order_B_P0": [
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_rich_B_P0": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_order_B_ratio_FR": [
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c11_rich_B_ratio_FR": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "rich_B_dX": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "rich_B_ratio_FR": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "rich_B_ratio_AR": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c14_ratio_0p2": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c14_ratio_0p4": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c14_ratio_0p6": [
+      "pymrm only: AR atom fed into the middle FR cell",
+      "pymrm only: FR velocity mu_F (1 + N^-1/2)"
+    ],
+    "c14_split_dev": [
+      "rho = 2 in both split searches"
+    ],
+    "c15_split_q": [
+      "rho = 2 in both split searches"
+    ],
+    "c15_split_q1": [
+      "rho = 2 in both split searches"
+    ],
+    "c15_ladder_gap": [
+      "operator only: cell-centre decrement weights"
+    ],
+    "c15_n_in": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "c15_companion": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "h_scm_min_pct": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "h_scm_max_pct": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "op_at_dX0.2_ratio": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "op_at_dX0.2_dX": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "op_at_dX0.4_ratio": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "op_at_dX0.4_dX": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "op_at_dX0.6_ratio": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "op_at_dX0.6_dX": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "op_at_argmax_ratio": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "op_at_argmax_dX": [
+      "operator only: kappa_A = 1.05 kappa",
+      "operator only: cell-centre decrement weights"
+    ],
+    "c15_mc_n_in": [
+      "Monte Carlo only: kappa_A = 1.05 kappa"
+    ]
+  },
+  "rows": {
+    "defined": 21,
+    "recorded": 21
+  }
+}

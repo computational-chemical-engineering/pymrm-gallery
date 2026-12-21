@@ -1,0 +1,43 @@
+dataset_id: storti-1993-table3
+title: "Storti et al. (1993), Table 3, flow rate ratios and experimental and calculated purities of six SMB runs, as printed"
+status: complete
+source:
+  authors: ["Storti, G.", "Mazzotti, M.", "Morbidelli, M.", "Carra, S."]
+  year: 1993
+  title: "Robust Design of Binary Countercurrent Adsorption Separation Processes"
+  container: "AIChE Journal 39(3), 471-492"
+  doi: 10.1002/aic.690390310
+  pages: "Table 3, p. 485 (journal page = PDF page + 470)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: >
+    Printed table. The m_j come from Eq. 82 with the switch time and mass flow rates of the runs, which are not
+    printed. The experimental purities are from Storti et al. (1992), cited by the paper and not consulted. The
+    calculated purities are, in the paper's words, the values predicted by the equilibrium theory model in Eqs. 1
+    to 3 (p. 485); how they were computed is not printed.
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Page rendered with pdftoppm at 300 ppi and every entry read on the image. Entries printed with ">" are kept as
+    text (">99.7" is a lower bound). Every column is kept as printed text so that the half unit of the last
+    digit is known.
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 ppi"
+  estimated_error: "half a unit of the last printed digit: 0.0005 in m_j, 0.05 in a purity"
+use: "Run placement in the (m2, m3) plane (C4), the purities outside the region (C5, C7) and the joint reading (C9)."
+columns:
+- {name: run, unit: "-", description: "run label"}
+- {name: m1, unit: "-", description: "flow rate ratio, section 1"}
+- {name: m2, unit: "-", description: "flow rate ratio, section 2"}
+- {name: m3, unit: "-", description: "flow rate ratio, section 3"}
+- {name: m4, unit: "-", description: "flow rate ratio, section 4"}
+- {name: PE_exp, unit: "%", description: "extract purity, experimental (text; '>' marks a lower bound)"}
+- {name: PR_exp, unit: "%", description: "raffinate purity, experimental (text; '>' marks a lower bound)"}
+- {name: PE_calc, unit: "%", description: "extract purity, calculated by the paper"}
+- {name: PR_calc, unit: "%", description: "raffinate purity, calculated by the paper"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

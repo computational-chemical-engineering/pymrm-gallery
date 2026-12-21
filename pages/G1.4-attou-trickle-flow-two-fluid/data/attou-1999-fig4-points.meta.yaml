@@ -1,0 +1,63 @@
+dataset_id: attou-1999-fig4-points
+title: Markers (data of the cited sources), Delta p/(Delta z rho_L g) against j_L (water, glass spheres d_p 3 mm,
+  eps 0.39, 6 MPa; j_G 0.11 m/s N2, 0.09 and 0.36 m/s He), digitised from Attou, Boyer and Ferschneider (1999) Figure
+  4
+status: partial
+source:
+  authors:
+  - Attou, A.
+  - Boyer, C.
+  - Ferschneider, G.
+  year: 1999
+  container: Chemical Engineering Science 54(6), 785-802
+  doi: 10.1016/S0009-2509(98)00285-1
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/); journal page = PDF page + 784. No
+    PDF and no page image is stored in this repository.
+  licence: all rights reserved (numeric facts extracted; no text block, figure or page image reproduced)
+acquisition:
+  method: digitised
+  figure: Figure 4, p. 794 (PDF page 10)
+  tool: digitise_attou.py (kept with the plan notes, outside the repository; it reads the PDF, which is not redistributed)
+  procedure: 'Embedded 600 ppi CCITT bitmaps extracted with pdfimages (PDF pages 9-11); digitise_attou.py (outside
+    the repository) reproduces every row from them. Axes calibrated piecewise linear between the printed tick marks
+    (located by scanning beside the axis lines; Fig. 3 abscissa log10). Model curves: column-wise tracking of the
+    thin solid lines (run centre, runs of at most 12 px), every 5th column kept. Markers: hole-filled ink blobs
+    after a 9x9 opening; centroid; series from the ink fill fraction (open symbol about 0.6-0.7, filled circle 0.8-0.94,
+    filled square 1.0) and blob size.'
+  resolution: embedded 600 ppi bitmaps, every 5th pixel column kept for the curves
+  operator: Claude Opus 5.5 (assisted), planner agent
+  date: '2026-12-21'
+  estimated_error: +-2 px = +-0.0155 in Delta p/(Delta z rho_L g) (0.2-1.6 % of the values), +-1.7e-5 m/s in j_L.
+    The third He 0.36 marker (0.009, 7.0) is found; all 10 markers of the figure are present. Drawing accuracy of
+    the original unknown.
+conditions: Delta p/(Delta z rho_L g) against j_L (water, glass spheres d_p 3 mm, eps 0.39, 6 MPa; j_G 0.11 m/s
+  N2, 0.09 and 0.36 m/s He).
+use: (R1) scores the readings of the plotted pressure gradient (total against frictional) and of the gas density
+  (ideal against Table 2); (R5) model against the measured markers, labelled as digitised. No headline rests on
+  a single point.
+columns:
+- name: series
+  unit: '-'
+  description: marker series from the fill fraction and size (merged or unassigned where the symbols cannot be told
+    apart)
+- name: jL_m_s
+  unit: m/s
+  description: superficial liquid velocity
+- name: value
+  unit: '-'
+  description: Delta p/(Delta z rho_L g) as plotted
+- name: ink_fill
+  unit: '-'
+  description: ink fraction of the hole-filled blob (open symbol about 0.6-0.7, filled 0.8-1.0)
+- name: w_px
+  unit: px
+  description: blob width at 600 ppi
+- name: h_px
+  unit: px
+  description: blob height at 600 ppi
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered
+  by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or page image is reproduced;
+  points are re-plotted from the extracted coordinates.
+note: The markers are the data of the sources A99 cites (Wammes et al. 1991a for Fig. 3, 1991b for Figs 4 and 5,
+  Larachi et al. 1991a, b for Fig. 9), read from A99's figure; those papers were not consulted.

@@ -1,0 +1,36 @@
+dataset_id: adanez-2012-table2
+title: "Adanez et al. (2012), Table 2, standard heat of reaction of the reduction (CH4, H2, CO, C) and the oxidation (O2) of 19 oxygen carriers, as printed"
+status: complete
+source:
+  authors: ["Adanez, J.", "Abad, A.", "Garcia-Labiano, F.", "Gayan, P.", "de Diego, L. F."]
+  year: 2012
+  title: "Progress in Chemical-Looping Combustion and Reforming technologies"
+  container: "Progress in Energy and Combustion Science 38, 215-282"
+  doi: 10.1016/j.pecs.2011.09.001
+  pages: "Table 2, p. 224 (journal page = PDF page + 214)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "Printed table (thermochemical data compiled by the review); one decimal per entry. No measurement of the review's own."
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Page rendered with pdftoppm at 300 ppi and every entry read on the image (the text layer was not used for any
+    digit). Minus signs written as ASCII hyphens; the middle dot of the alumina couples kept. Values are kept as
+    printed text so that the half unit of the last digit is known (0.05 kJ/mol for every entry).
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 ppi"
+  estimated_error: "half a unit of the last printed digit (0.05 kJ/mol)"
+use: "The Hess windows of reaction (3) per fuel (C1), the fuel and oxygen flows of Eq. 4 and their rounding corners (C2), R_OC,min (C3)."
+columns:
+- {name: couple, unit: "-", description: "redox system as printed"}
+- {name: CH4, unit: kJ/mol, description: "reduction with CH4, per mol CH4"}
+- {name: H2, unit: kJ/mol, description: "reduction with H2, per mol H2"}
+- {name: CO, unit: kJ/mol, description: "reduction with CO, per mol CO"}
+- {name: C, unit: kJ/mol, description: "reduction with C, per mol C (not used)"}
+- {name: O2, unit: kJ/mol, description: "oxidation, per mol O2"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

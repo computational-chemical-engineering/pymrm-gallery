@@ -1,0 +1,34 @@
+dataset_id: bouwmeester-1994-text-values
+title: Bouwmeester, Kruidhof and Burggraaf (1994), numbers stated in the text that the page compares with
+status: complete
+source:
+  authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+  year: 1994
+  title: "Importance of the surface exchange kinetics as rate limiting step in oxygen permeation through mixed-conducting oxides"
+  container: "Solid State Ionics 72, 185-194"
+  doi: 10.1016/0167-2738(94)90145-7
+  pages: "pp. 189, 190 and 192, as in the page column (journal page = PDF page + 184)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "Stated values. How the half-flux thicknesses 0.16 and 0.09 cm were estimated, and their uncertainty, is not stated."
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 300 ppi and every value read on the image; the text layer was not used for
+    any digit. Values are kept as printed and read with dtype=str where rounding matters.
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 and 600 ppi"
+  estimated_error: "half a unit of the last printed digit"
+use: "R5 and C9-C11 (the half-flux thicknesses and the permeate pressure), R1 (Dou's 0.027 cm), R2 (the 900 C range); the activation energy range only in the README."
+columns:
+- {name: name, unit: "-", description: "the page's name of the number"}
+- {name: value, unit: "as unit", description: "value as printed"}
+- {name: unit, unit: "-", description: "unit as printed"}
+- {name: page, unit: "-", description: "journal page"}
+- {name: what, unit: "-", description: "what the number is"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.
