@@ -31,6 +31,18 @@ origin_not_consulted:
   - authors: ["Dou et al.", "Bouwmeester et al. (1992)", "Ishigaki et al.", "Mizusaki et al.", "Wagner", "Tuller"]
     container: "sources the paper cites ([10], [11], [12], [28], [32])"
     note: "Not consulted; their values enter only as the paper prints or cites them."
+  - authors: ["Carter, S.", "Seluk, A.", "Chater, R. J.", "Kaida, J.", "Kilner, J. A.", "Steele, B. C. H."]
+    container: "Solid State Ionics 53-56 (1992) 597, the paper's [20], a source of Table 2 as the paper prints it"
+    note: "Cited by the paper, not consulted."
+  - authors: ["Ftikos, Ch.", "Carter, S.", "Steele, B. C. H."]
+    container: "J. Eur. Ceram. Soc. 12 (1993) 79, the paper's [21], a source of Table 2 as the paper prints it"
+    note: "Cited by the paper, not consulted."
+  - authors: ["Ishigaki, T.", "Yamauchi, S.", "Kishio, K.", "Mizusaki, J.", "Fueki, K."]
+    container: "J. Solid State Chem. 73 (1988) 179, the paper's [29], a source of Table 2 as the paper prints it"
+    note: "Cited by the paper, not consulted."
+  - authors: ["Ishigaki, T.", "Yamauchi, S.", "Mizusaki, J.", "Fueki, K.", "Naito, H.", "Adachi, T."]
+    container: "J. Solid State Chem. 55 (1984) 50, the paper's [38], a source of Table 2 as the paper prints it"
+    note: "Cited by the paper, not consulted."
 
 pymrm_min_version: "3.4.0"
 runtime_seconds: 5
@@ -54,7 +66,9 @@ adds: >
   The table recomputations, the readings and every verdict rest on the Kirchhoff closed form (one scalar root for
   this power-law conductivity); pymrm is not needed for any verdict. pymrm solves the nonlinear finite-gradient
   problem with two nonlinear surface rows as wall unknowns in one Newton system, matches the closed form at second
-  order, gives the profile and carries to a conductivity or exchange rate with no closed form.
+  order, gives the profile and carries to a conductivity with no closed form. The pymrm route is run under reading A
+  only (a pressure-dependent conductivity, exchange rate at the gas pressure); a solve with the exchange rate at
+  the solid surface value (reading B) is not shown.
 
 agreement: >
   Eq. (6) meets the printed Table 1 within rounding corners in 8 <!-- claim: t1_n_within --> of 8 rows and Eq. (8)

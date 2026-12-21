@@ -8,6 +8,7 @@ values and every defect a break row injects (each through one field, everywhere 
 from dataclasses import dataclass, replace
 
 import numpy as np
+from scipy.optimize import brentq
 
 from pymrm.checks import find_roots, observed_orders
 
@@ -236,6 +237,31 @@ def model_rows(P, cfg):
     out["readings_ordered"] = bool(np.all(scan["C"] < scan["B"]) and np.all(scan["B"] < scan["A"])
                                    and np.all(scan["A"] < scan["D"]))
     out["scan"] = scan
+    # factors against each temperature's own corner interval (the union of the two intervals)
+    lo_T = min(out[f"meas_ratio_{T}_lo"] for T in (650, 800))
+    hi_T = max(out[f"meas_ratio_{T}_hi"] for T in (650, 800))
+    out["own_lo"], out["own_hi"] = lo_T, hi_T
+    out["factor_B_below_own"] = lo_T / float(np.max(scan["B"]))
+    out["factor_A_above_own"] = float(np.min(scan["A"])) / hi_T
+    # one j0 at one pressure P* at both faces: L_1/2 / L_c = (reading C) * (P'/P*)^m, from C (P* = P') to D (P* = P'')
+    def pstar_ratio(Ps):
+        cs = replace(case(P, cfg, 650, "C"), j_r=case(P, cfg, 650, "C").j0(np.log(Ps / M.P_REF)))
+        return M.l_half(cs) / out["Lc_650"]
+
+    Pgrid = np.geomspace(cfg.P2, M.P_REF, 25)
+    rat = np.array([pstar_ratio(p) for p in Pgrid])
+    assert np.all(np.diff(rat) < 0.0), "L_1/2 not monotone in P*"
+    for nm, tgt in (("pstar_lo_Pa", out["win_hi"]), ("pstar_hi_Pa", out["win_lo"])):
+        if (rat[-1] - tgt) * (rat[0] - tgt) < 0.0:
+            out[nm] = brentq(lambda p, t=tgt: pstar_ratio(p) - t, cfg.P2, M.P_REF, xtol=1e-9, rtol=1e-14)
+        else:
+            out[nm] = np.nan
+    # reading B: end of the kept branch (smallest thickness with a solution) and the flux there
+    cB = case(P, cfg, 650, "B")
+    Jm = M.j_max_feed(cB)
+    out["B_Lmin_650_cm"] = M.l_min_B(cB)
+    out["B_Lmin_over_Lc"] = out["B_Lmin_650_cm"] / out["Lc_650"]
+    out["B_J_over_JW_at_Lmin"] = Jm / M.j_wagner(cB, out["B_Lmin_650_cm"])
     # bracket of p. 189: [L_c(1e5 Pa), L_c(1e1 Pa)] by Eq. (6) with the power laws (1e1/1e5)^(a - m)
     lab = []
     for T in (650, 800):

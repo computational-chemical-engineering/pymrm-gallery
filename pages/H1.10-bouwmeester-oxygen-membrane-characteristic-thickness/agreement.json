@@ -146,6 +146,18 @@
       "basis": "theory",
       "note": "thick limit: J = J_W, Wagner"
     },
+    "B_Lmin_over_Lc": {
+      "kind": "value",
+      "value": 0.8981643833498636,
+      "rtol": 0.05,
+      "note": "reading B, 650 C: smallest thickness on the kept branch s1 in [s_g1 - 1/m, s_g1], over L_c"
+    },
+    "B_J_over_JW_at_Lmin": {
+      "kind": "value",
+      "value": 0.29370329904608083,
+      "rtol": 0.05,
+      "note": "reading B, 650 C: flux at the end of the kept branch over the Wagner flux there"
+    },
     "small_limit": {
       "kind": "bound",
       "value": 1.3284562339066497e-08,
@@ -274,6 +286,34 @@
       "min": 5.0,
       "basis": "chosen",
       "note": "reading A, the nearest above, at least a factor 5 above the window over P'' 5-20 Pa"
+    },
+    "factor_B_below_own": {
+      "kind": "bound",
+      "value": 1.8758237213773432,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "as factor_B_below, against the union of the two temperatures' own corner intervals"
+    },
+    "factor_A_above_own": {
+      "kind": "bound",
+      "value": 6.230766864184495,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "as factor_A_above, against the union of the two temperatures' own corner intervals"
+    },
+    "pstar_lo": {
+      "kind": "value",
+      "value": 3016.0316118694295,
+      "rtol": 0.05,
+      "unit": "Pa",
+      "note": "650 C: pressure P* of one j0 at both faces for which L_1/2 reaches the upper end of the window"
+    },
+    "pstar_hi": {
+      "kind": "value",
+      "value": 3420.0005322297475,
+      "rtol": 0.05,
+      "unit": "Pa",
+      "note": "650 C: pressure P* of one j0 at both faces for which L_1/2 reaches the lower end of the window"
     },
     "bracket": {
       "kind": "exact",
@@ -621,6 +661,41 @@
       "BE25 sigma_el exponent 1/2 for 1/4",
       "permeate at 5e4 Pa for 10 Pa",
       "reading A with m = a"
+    ],
+    "factor_B_below_own": [
+      "reading B with m = 1",
+      "measured thickness against L_c of the other temperature"
+    ],
+    "factor_A_above_own": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "reading A with m = a",
+      "measured thickness against L_c of the other temperature"
+    ],
+    "pstar_lo": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "measured thickness against L_c of the other temperature"
+    ],
+    "pstar_hi": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "measured thickness against L_c of the other temperature"
+    ],
+    "B_Lmin_over_Lc": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading B with m = 1"
+    ],
+    "B_J_over_JW_at_Lmin": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading B with m = 1"
     ],
     "bound_650": [
       "temperature in degC in RT",

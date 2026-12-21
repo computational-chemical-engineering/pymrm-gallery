@@ -169,6 +169,18 @@ def j_max_feed(case):
     return case.j0(case.sg1 - 1.0 / case.m) / case.m
 
 
+def l_min_B(case):
+    """Smallest thickness on reading B's kept branch s1 in [sg1 - 1/m, sg1] (cm).
+
+    The kept branch ends at the flux ``j_max_feed``, where the feed law peaks; its thickness is
+    ``K (Phi(s1) - Phi(s2)) / J_max`` with ``s1 = sg1 - 1/m`` and ``s2`` the permeate surface value at that flux.
+    """
+    Jm = j_max_feed(case)
+    s1 = case.sg1 - 1.0 / case.m
+    s2 = brentq(lambda s: case.j0(s) * (s - case.sg2) - Jm, case.sg2, case.sg1 + 1.0, xtol=1e-15, rtol=1e-15)
+    return case.K * (case.phi(s1) - case.phi(s2)) / Jm
+
+
 def surface_states(case, J):
     """Solid surface values (s1, s2) at flux J from the two surface laws of Eq. (3)."""
     if case.reading != "B":
@@ -221,7 +233,9 @@ def kirchhoff(case, L):
 
     hi = _j_upper(case)
     if f(hi) > 0.0:
-        raise ValueError("no flux at this thickness on the physical branch")
+        raise ValueError(f"no flux at this thickness on the branch connected to equilibrium "
+                         f"(reading B: L must exceed l_min_B = {l_min_B(case):.4g} cm)" if case.reading == "B"
+                         else "no flux at this thickness on the physical branch")
     J = brentq(f, 0.0, hi, xtol=1e-300, rtol=1e-15, maxiter=500)
     s1, s2 = surface_states(case, J)
     return {"J": J, "s1": s1, "s2": s2}
