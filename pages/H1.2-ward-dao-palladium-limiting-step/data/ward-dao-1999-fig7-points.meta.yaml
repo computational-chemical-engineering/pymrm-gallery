@@ -1,0 +1,42 @@
+dataset_id: ward-dao-1999-fig7-points
+title: "Ward and Dao (1999), Fig. 7, model flux against upstream pressure, DIGITISED"
+status: complete
+source:
+  authors: ["Ward, T. L.", "Dao, T."]
+  year: 1999
+  title: "Model of hydrogen permeation behavior in palladium membranes"
+  container: "Journal of Membrane Science 153, 211-231"
+  doi: 10.1016/S0376-7388(98)00256-7
+  pages: "p. 222"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+  figure: >-
+    Fig. 7, p. 222 (PDF page 12): H flux against P1 at 673 K, 10 um, P2 = 0; triangles no external mass transfer resistance (series none), squares h = 5 cm/s on the high-pressure side (h1), circles h = 5 cm/s on the low-pressure side (h2); linear axes, x 0 to 3 atm, y 0 to 1.5e-4 mol H cm-2 s-1.
+provenance_tier:
+  tier: 4
+  note: "DIGITISED points of the paper's own model calculations (model output, not measurements). The authors report no measurements of their own."
+acquisition:
+  method: digitised
+  date: 2026-12-21
+  tool: "pdftoppm -r 300 render and the planner's scripts d7.py with dg.py, cal2.py, tm.py, seek.py and blobs.py (kept in the build notes, gallery-sweep-notes/h12_data/digitise/, not in the repository)"
+  resolution: "300 ppi render; symbols about 18 px wide"
+  procedure: >
+    Page rendered at 300 ppi with pdftoppm (vector figures, rasterised). Axes calibrated by an affine map fitted to
+    the major ticks on all four frame sides (pixel = a + b value + s other pixel, which corrects page skew and
+    shear; tick residuals at most 1 px), log axes in log10. Each symbol is located by normalised cross-correlation
+    (ncc) with a template cut from the figure's own legend, searched in a window of 7 px around a guess; the read is
+    the template's bounding-box centre (the legend symbol is cut the same way, so the offset cancels). Rule fixed
+    before any comparison: points with ncc below 0.4 are overlapped by curves or other symbols and are excluded from
+    every comparison on the page. Abscissae of the comparison are the nominal plotted temperatures (or pressures);
+    the digitised abscissa is kept as a column. Linear axes calibrated from the frame corners only; the abscissae
+    are the nominal plotted pressures and no ncc is recorded (no symbol was overlapped).
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
+  estimated_error: "+-2 px = +-4.5e-7 mol H cm-2 s-1 in J (0.003 of the frame height), plus the unknown drawing accuracy of the original"
+use: "C8: the rebuilt model against the plotted points, as a fraction of the frame height 1.5e-4. The printed exponents 0.493, 0.615 and 0.652 are in the text-values file."
+columns:
+- {name: series, unit: "-", description: "none, h1 (film on the high-pressure side) or h2 (film on the low-pressure side)"}
+- {name: P1_nominal_atm, unit: "atm", description: "plotted upstream pressure, read on the image"}
+- {name: J_digitised_molH_cm2_s, unit: "mol H cm-2 s-1", description: "flux read"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

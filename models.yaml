@@ -6287,6 +6287,32 @@ models:
       a follow-up on queue_cases/H1.1.yaml.
     related: [H1.4, H1.3, H1.5, H1.7]
 
+  - id: H1.2
+    slug: ward-dao-palladium-limiting-step
+    title: "Which step limits hydrogen permeation through palladium (Ward and Dao 1999)"
+    description: >
+      Seven permeation steps in series, every rate constant from print. The
+      model reproduces its own plotted points only with nu0 taken at each
+      surface's coverage (of the three readings tested); desorption takes over
+      from diffusion at 528.4 <!-- claim: tstar_1um --> K for a one-micrometre
+      membrane, and a surface limit moves the pressure exponent below or above
+      one half.
+    section: H
+    status: planned
+    page: pages/H1.2-ward-dao-palladium-limiting-step/
+    tier: T1
+    priority: P2
+    structures: [S3]
+    phases: [gas-solid]
+    pymrm_api: [construct_grad, construct_div, newton]
+    reference:
+      authors: ["Ward, T. L.", "Dao, T."]
+      year: 1999
+      container: "Journal of Membrane Science 153 211-231"
+      doi: 10.1016/S0376-7388(98)00256-7
+    data: {tier: 4, method: digitised}
+    related: [H1.1, H1.3, H1.6, H1.7]
+
   - id: H1.4
     slug: itoh-membrane-dehydrogenation
     title: "Itoh Pd membrane reactor: shifting a dehydrogenation equilibrium"
