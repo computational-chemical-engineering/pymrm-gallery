@@ -1,0 +1,32 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (derived constants, the Fig. 11 closed forms, T* and its rounding corners, coverages at gas equilibrium, the coupled model at the test condition, the Fig. 7 fits, the text statements, the exponent map and the Langmuir comparison)"
+status: complete
+source:
+  authors: ["Ward, T. L.", "Dao, T."]
+  year: 1999
+  title: "Model of hydrogen permeation behavior in palladium membranes"
+  container: "Journal of Membrane Science 153, 211-231"
+  doi: 10.1016/S0376-7388(98)00256-7
+  access: >
+    The equations are those of Ward and Dao (1999): Eqs (1)-(31) and (35) with Table 1 and the text values, the
+    page's CHOSEN constants (R = 8.314462618/4.184 cal/(mol K), M = 2.01588 g/mol, Ks = 351.6 exp(-1007/T), the
+    constant 10.154 of Eq. (31), Ns = 2.8e-9, w/kT read as w/RT) and reading L of Eq. (31) (each face at its own
+    coverage). Test condition: 573 K, 1 um, P1 = 1 atm, P2 = 0, Ed = 10 kcal/mol, no films. The values are computed
+    from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script h12_check_values.py (numpy and scipy: brentq, polyfit; no pymrm, no page code), 2026-12-21"
+  date: 2026-12-21
+  estimated_error: "none beyond floating point for the algebraic rows; the coupled-model rows carry the route's own error (a downstream-first formulation agrees to 8.7e-16 at the test condition), stated in each row's rtol"
+conditions: >
+  Gamma_ and the Eq.-named rows are derived constants; F11_ the Fig. 11 closed forms at 373 and 973 K; Tstar_ the
+  closed-form diffusion-desorption crossing; theta1_eq_ the upstream coverage at gas equilibrium; test_ the coupled
+  model at the test condition; F7_ the Fig. 7 fluxes and the three fit rules (local derivative at 1 atm, least
+  squares on J at the plotted pressures, log-log line); X1_, theta1_ and n_local_ the text statements and the
+  exponent map; Langmuir_ the largest relative flux change over 373 to 973 K by 100 K.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations (mol, cm, s, atm, K)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
