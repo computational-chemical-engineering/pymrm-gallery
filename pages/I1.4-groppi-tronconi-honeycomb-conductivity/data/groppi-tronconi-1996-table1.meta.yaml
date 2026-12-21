@@ -1,0 +1,35 @@
+dataset_id: groppi-tronconi-1996-table1
+title: "Groppi and Tronconi (1996), Table 1, explored ranges of geometrical, physical and operating parameters, as printed"
+status: complete
+source:
+  authors: ["Groppi, G.", "Tronconi, E."]
+  year: 1996
+  title: "Continuous vs. discrete models of nonadiabatic monolith catalysts"
+  container: "AIChE Journal 42(8), 2382-2387"
+  doi: 10.1002/aic.690420829
+  pages: "Table 1, p. 2385 (journal page = PDF page + 2381)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "Printed table of the ranges the authors explored; one digit per entry. No measurements."
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Page rendered with pdftoppm at 300 ppi and every entry read on the image; the text layer was not used for any
+    digit. printed is the cell as printed (the middle dot of the pitch entry kept), low and high split the range.
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 ppi"
+  estimated_error: "half a unit of the last printed digit"
+use: "The eps range of the sup of the conductivity bias (C5) and the Nu range of the scan (C10, C11)."
+columns:
+- {name: parameter, unit: "-", description: "row label as printed"}
+- {name: symbol, unit: "-", description: "symbol as printed (eps for the Greek epsilon)"}
+- {name: printed, unit: "-", description: "range cell as printed"}
+- {name: low, unit: "as unit", description: "lower end of the printed range"}
+- {name: high, unit: "as unit", description: "upper end of the printed range"}
+- {name: unit, unit: "-", description: "unit as printed"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

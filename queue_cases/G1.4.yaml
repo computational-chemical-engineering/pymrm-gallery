@@ -1,16 +1,46 @@
 id: G1.4
 section: G
-title: Attou–Boyer–Ferschneider
+title: Attou, Boyer and Ferschneider two-fluid trickle-flow model
 catalog_reference: Chem. Eng. Sci. 54 (1999)
 priority: P2
 tier: T1
-structures: S3
+structures:
+- S3
+- S10
 status: unclaimed
-reference: {}
+reference:
+  authors:
+  - Attou, A.
+  - Boyer, C.
+  - Ferschneider, G.
+  year: 1999
+  title: Modelling of the hydrodynamics of the cocurrent gas-liquid trickle flow through a trickle-bed reactor
+  container: Chemical Engineering Science 54(6) 785-802
+  doi: 10.1016/S0009-2509(98)00285-1
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Attou1999-trickle-flow-hydrodynamics-model-CES54-785.pdf
   open_access: null
   checked: '2026-07-31'
 blocker: null
-notes: null
+notes: 'Not printed in A99: fluid properties, temperature, beta_stat, Gamma_G, Gamma_L, bed height, inlet alpha,
+  gas of Fig. 3. Text p. 793 says no gas shear at j_G = 0; Fig. 3 was computed with it (j_r^2 as printed). Misprints:
+  p. 797 "Fig. 3" is Fig. 4; Table 3 header years displaced. docs/papers-inventory.yaml gives Wammes1991 the title
+  of Wammes and Westerterp (1990): wrong. Catalogue title "Momentum-based two-fluid pressure drop" kept in substance.'
 updated: '2026-11-19'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-21 FROM THE PAGE IMAGES (200/300 DPI, FIGURES FROM THE 600 PPI
+  BITMAPS). ORIGIN: ATTOU, BOYER, FERSCHNEIDER, CHEM. ENG. SCI. 54 (1999) 785-802 [PAGE = PDF + 784]: MODEL EQS
+  7-14 (PP. 790-793), CONSTANTS 180 AND 1.8 (P. 791), FIGS 3-5 (WAMMES 1991A, B DATA, PP. 793-794), FIG. 9 (LARACHI,
+  P. 795), TABLES 3-6. PROPERTIES BORROWED (CHOSEN): WAMMES AND WESTERTERP, CHEM. ENG. TECHNOL. 14 (1991) 406-413
+  [PAGE = PDF + 405], TABLE 2 (293 K) AND EPS*BETA_R = 0.06 (P. 411). CITED, NOT CONSULTED: WAMMES ET AL. 1991A,
+  1991B, WAMMES AND WESTERTERP 1990, LARACHI ET AL. 1991A, B, LARACHI 1991 THESIS, AL-DAHHAN AND DUDUKOVIC 1994,
+  HOLUB ET AL. 1992, 1993, ELLMAN ET AL. 1988, 1991, MCDONALD ET AL. 1979. THE PAGE TESTS A99 MODEL CURVES, NOT
+  THE DATA SETS. STRUCTURES S3, S10.'
+reference_secondary:
+  authors:
+  - Wammes, W. J. A.
+  - Westerterp, K. R.
+  year: 1991
+  title: Hydrodynamics in a Pressurized Cocurrent Gas-liquid Trickle-bed Reactor
+  container: Chemical Engineering & Technology 14 406-413
+  doi: 10.1002/ceat.270140608
+  note: Property table (Table 2, 293 K) and residual hold-up only; carries none of A99's figure data.

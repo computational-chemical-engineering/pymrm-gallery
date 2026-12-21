@@ -1,0 +1,60 @@
+dataset_id: attou-1999-fig9-points
+title: Markers (data of the cited sources), beta_tot against G_G (ethanol-N2, nonporous glass beads d_p 2 mm, eps
+  0.38, G_L 13.2 kg/m2 s; 0.3, 1.1, 2.1, 5.1 MPa), digitised from Attou, Boyer and Ferschneider (1999) Figure 9
+status: partial
+source:
+  authors:
+  - Attou, A.
+  - Boyer, C.
+  - Ferschneider, G.
+  year: 1999
+  container: Chemical Engineering Science 54(6), 785-802
+  doi: 10.1016/S0009-2509(98)00285-1
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/); journal page = PDF page + 784. No
+    PDF and no page image is stored in this repository.
+  licence: all rights reserved (numeric facts extracted; no text block, figure or page image reproduced)
+acquisition:
+  method: digitised
+  figure: Figure 9, p. 795 (PDF page 11)
+  tool: digitise_attou.py (kept with the plan notes, outside the repository; it reads the PDF, which is not redistributed)
+  procedure: 'Embedded 600 ppi CCITT bitmaps extracted with pdfimages (PDF pages 9-11); digitise_attou.py (outside
+    the repository) reproduces every row from them. Axes calibrated piecewise linear between the printed tick marks
+    (located by scanning beside the axis lines; Fig. 3 abscissa log10). Model curves: tracking seeded on each of
+    the four lines at G_G 0.6. Markers: hole-filled ink blobs after a 9x9 opening; centroid; series from the ink
+    fill fraction (open symbol about 0.6-0.7, filled circle 0.8-0.94, filled square 1.0) and blob size.'
+  resolution: embedded 600 ppi bitmaps, every 5th pixel column kept for the curves
+  operator: Claude Opus 5.5 (assisted), planner agent
+  date: '2026-12-21'
+  estimated_error: +-2 px = +-0.0012 in beta_tot, +-0.0024 kg/m2 s in G_G. Only the filled squares (5.1 MPa) are
+    assigned to a series; open circles, diamonds and triangles are not separated reliably by fill (series unassigned_...);
+    markers are not used. Drawing accuracy of the original unknown.
+conditions: beta_tot against G_G (ethanol-N2, nonporous glass beads d_p 2 mm, eps 0.38, G_L 13.2 kg/m2 s; 0.3, 1.1,
+  2.1, 5.1 MPa).
+use: (R3) the model with Wammes (1991c) ethanol properties (CHOSEN, borrowed) against the four curves; window G_G
+  >= 0.10 fixed in the plan.
+columns:
+- name: series
+  unit: '-'
+  description: marker series from the fill fraction and size (merged or unassigned where the symbols cannot be told
+    apart)
+- name: GG_kg_m2_s
+  unit: kg/(m2 s)
+  description: superficial gas mass velocity
+- name: value
+  unit: '-'
+  description: total liquid saturation beta_tot
+- name: ink_fill
+  unit: '-'
+  description: ink fraction of the hole-filled blob (open symbol about 0.6-0.7, filled 0.8-1.0)
+- name: w_px
+  unit: px
+  description: blob width at 600 ppi
+- name: h_px
+  unit: px
+  description: blob height at 600 ppi
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered
+  by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or page image is reproduced;
+  points are re-plotted from the extracted coordinates.
+note: The markers are the data of the sources A99 cites (Wammes et al. 1991a for Fig. 3, 1991b for Figs 4 and 5,
+  Larachi et al. 1991a, b for Fig. 9), read from A99's figure; those papers were not consulted.

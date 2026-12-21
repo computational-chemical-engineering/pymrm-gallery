@@ -1,0 +1,33 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (Eq. 12 and its bounds, the unit-cell conductivity, the continuum model at the Fig. 4 groups, the ring surrogate, the crossovers and the collocation errors)"
+status: complete
+source:
+  authors: ["Groppi, G.", "Tronconi, E."]
+  year: 1996
+  title: "Continuous vs. discrete models of nonadiabatic monolith catalysts"
+  container: "AIChE Journal 42(8), 2382-2387"
+  doi: 10.1002/aic.690420829
+  access: >
+    The equations are those of Groppi and Tronconi (1996): Eqs. 1-7 with k_as = (1 - eps) k_s (p. 2383) and
+    Eqs. 8-12 (p. 2384), the Fig. 3 and Fig. 4 groups (pp. 2385-2386), with the page's CHOSEN values (Nu = 3 and
+    the 7-point Nu scan 0.3 to 30, constant properties, Q the cup-mixing outlet rise, the 20-ring surrogate with
+    its two wall closures, Jacobi(1,0) collocation in x = r^2). Test condition: eps 0.7, k_s* 5.4, Pe' 202,
+    L* 40, D* 40, T*_ext 1.76, Nu 3. The values are computed from these equations by a second route, not read
+    from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script i14_check_values.py (numpy and scipy: a bilinear finite-element unit cell with Richardson extrapolation, Bessel modes, eigen-decomposition of the semi-discrete ring operator, brentq and a bounded optimiser; no pymrm, no page code), 2026-12-21"
+  date: 2026-12-21
+  estimated_error: "none beyond floating point for the closed-form rows; the cell, modal, ring and root rows carry the route's own error, stated in each row's rtol. The rtol of the fcell_ rows is floored at 2e-7, the plan's C3 window for the page's finite-volume Richardson(8,16) against this finite-element route (the bias_ rows follow by propagation), and the collocation_ rows at a 1e-6 round-off floor, the spread measured across BLAS kernels (coordinator, 2026-12-21)"
+conditions: >
+  f12_ rows Eq. 12; f_low_ the adiabatic-lines bound; keller_ and duality_ the two-dimensional duality products;
+  ks_where_ and eps_where_ the windows of the one-digit repairs; printed_ the text values over Eq. 12; fcell_
+  and bias_ the exact unit cell; Q_, W_, T_ and layer_ the continuum model by Bessel modes; ring_gap_ the
+  20-ring surrogate against the converged model; eq12_effect_ Q with Eq. 12 over Q with the cell value, minus 1;
+  ks_crossover_ the k_s* where the two are equal; collocation_ the relative error of Q by Jacobi collocation.
+columns:
+  - {name: name, unit: "-", description: "quantity; dimensionless as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
