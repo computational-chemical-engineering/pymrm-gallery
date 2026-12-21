@@ -6782,10 +6782,11 @@ models:
     description: >
       Adanez and co-workers' 2012 review sizes a chemical-looping combustor with a characteristic reactivity that
       lets every particle enter each reactor at the mean conversion. This page checks the review's circulation
-      numbers against its own enthalpy table, shows that its reactivity table is the residence-time integral it
-      cites, and then solves the two perfectly mixed reactors as one population balance with pymrm: under
-      perfect mixing of solids, the same kinetic law in both reactors and equal reduction and oxidation times,
-      the loop needs 13.6 <!-- claim: h_cr_min_pct --> % to 19.6 <!-- claim: h_cr_max_pct --> % more oxygen
+      numbers against its own enthalpy table, compares its reactivity table with the residence-time integral at
+      tested points, and solves the coupled reactors with pymrm for the constant-rate law and a transfer operator
+      for the shrinking-core law. Under perfect mixing of solids, the same kinetic law in both reactors and
+      equal reduction and oxidation times, the symmetric loop needs an estimated
+      13.6 <!-- claim: h_cr_min_pct --> % to 19.6 <!-- claim: h_cr_max_pct --> % more oxygen
       carrier than the mean-inlet estimate for a constant-rate carrier, and 18.4 <!-- claim: h_scm_min_pct --> %
       to 24.4 <!-- claim: h_scm_max_pct --> % for a shrinking-core carrier under the review's per-visit rule,
       over the review's range of the conversion change. The review calls its inventory a minimum for another
@@ -6801,7 +6802,7 @@ models:
       - solids circulation rate, fuel and oxygen flows per MWth and the minimum oxygen transport capacity per fuel
       - the characteristic reactivity of a perfectly mixed reactor for three kinetic laws, against its residence-time
         integral
-      - the solids inventory of the fuel and air reactors and the conversion at which it is smallest
+      - the normalized solids inventory of the fuel and air reactors and the conversion at which it is smallest
       - the conversion distribution of the oxygen carrier circulating between two perfectly mixed reactors and the
         inventory it needs, against the mean-inlet estimate
     pymrm_api: [construct_convflux_upwind, construct_div]
@@ -6813,8 +6814,9 @@ models:
     data: {tier: 2, method: table}
     origin_not_consulted: >
       Abad, Adanez, Garcia-Labiano, de Diego, Gayan and Celaya, Chem. Eng. Sci. 62, 533-549 (2007) (ref. 124 of the
-      review), the origin of the characteristic reactivity and of the Fig. 24 inventories. Not on disk and not
-      consulted; Eq. 4, Table 12 and the inventory rules are used as the review prints them.
+      review), which the review cites for the characteristic reactivity, Eq. 4 and the Fig. 24 data. Not on disk
+      and not consulted; Eq. 4 and Table 12 are taken from the review, and the page derives the inventory formula
+      and checks the printed split rule.
     related: [B3.1, B3.2, J2.1, A2.8, I1.9]
 
   # ---------------------------------------------------------------- section J

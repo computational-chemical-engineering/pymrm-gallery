@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Chemical-looping combustion: how much oxygen carrier do the fuel and air reactors need?"
-# description: "Adanez and co-workers size a chemical-looping unit with a characteristic reactivity in which every particle enters each reactor at the mean conversion. The page checks the review's circulation numbers and reactivity table and solves the fuel and air reactors as one coupled population balance with pymrm: under perfect mixing, the same kinetic law in both reactors and equal reduction and oxidation times, the loop needs more oxygen carrier than the mean-inlet estimate, which the review calls a minimum."
+# description: "Adanez and co-workers size a chemical-looping unit with a characteristic reactivity in which every particle enters each reactor at the mean conversion. The page checks the review's circulation numbers and reactivity table and solves the coupled fuel and air reactors. Under perfect mixing, the same kinetic law in both reactors and equal reduction and oxidation times, the symmetric cases studied need more carrier than the mean-inlet estimate, which the review calls a minimum."
 # categories: [sec:I, struct:S7, struct:S11, tier:T1, data:tier2]
 # date: 2026-12-21
 # ---
@@ -28,18 +28,20 @@
 #
 # In chemical-looping combustion an oxygen carrier, a metal oxide on a support, circulates between a fuel
 # reactor (FR), where it burns the fuel and is reduced, and an air reactor (AR), where it is oxidised again;
-# the CO$_2$ never meets the nitrogen of the air. Adanez, Abad, Garcia-Labiano, Gayan and de Diego (2012)
+# the ideal scheme keeps the fuel-side CO$_2$ separate from the air-side nitrogen. Adanez, Abad, Garcia-Labiano, Gayan and de Diego (2012)
 # review the technology. They size the circulation from an oxygen balance (their Eq. 4) and the solids
 # inventory from a characteristic reactivity of a perfectly mixed reactor (Eqs. 66-67, Table 12) in which
 # every particle enters at the mean conversion, an inventory they call "the minimum that could be necessary
 # in a perfectly stirred reactor because this method does not consider the bubble-emulsion gas transfer
 # resistance in the bed" (p. 264). **This page checks the review's circulation numbers and
-# thresholds against its own enthalpy table, shows that Table 12 is Eq. 66 under the review's per-visit
-# rule, and then solves the two perfectly mixed reactors as one population balance of the oxidation degree
-# with pymrm, the review's approach (2). Under perfect mixing of solids, the same kinetic law in both
-# reactors and equal reduction and oxidation times, the loop needs more oxygen carrier than the mean-inlet
-# closure, for a constant-rate and for a shrinking-core carrier (the latter under the review's per-visit
-# rule): the closure is a lower bound, not the inventory of the loop. The review calls its inventory a
+# thresholds against its own enthalpy table, checks Table 12 against Eq. 66 at selected points under the
+# review's per-visit rule, and then solves the two perfectly mixed reactors as one population balance of the
+# oxidation degree with pymrm for the constant-rate law and a transfer operator for the shrinking-core law,
+# the review's approach (2). Under perfect mixing of solids, the same kinetic law in both
+# reactors and equal reduction and oxidation times, the symmetric loops studied need more oxygen carrier than
+# the mean-inlet closure, for a constant-rate and for a shrinking-core carrier (the latter under the review's
+# per-visit rule). Under the stated Jensen hypotheses the closure is a lower bound on the loop inventory.
+# The review calls its inventory a
 # minimum for another reason, the missing bubble-emulsion gas transfer resistance; the loop gives a second
 # reason, inside perfectly stirred reactors.** The numbers are in the main result at the
 # top of the Results.
@@ -108,8 +110,8 @@ def say(text, **v):
 # the oxygen the fuel needs, and each bed must hold enough carrier that, at its reaction rate, it takes up or
 # gives off that oxygen. The review sizes the first with an oxygen balance per MWth of fuel (Section 2.1.3,
 # pp. 220-224) and the second with a characteristic reactivity of each bed (Section 6.4, p. 262), which
-# turns the solids inventory into a function of two variables only: the change of the oxidation degree
-# across a reactor, $\Delta X_s$, and the mean conversion at its inlet (Section 6.5.3, pp. 264-265, and its
+# gives the dependence on the change of the oxidation degree across a reactor, $\Delta X_s$, and the mean
+# conversion at its inlet for fixed carrier and operating parameters (Section 6.5.3, pp. 264-265, and
 # Figs. 23-24).
 #
 # Inside one perfectly mixed bed the particles do not share one conversion. The review names three ways to
@@ -156,7 +158,7 @@ def say(text, **v):
 # | $1-(1-X_s)^{1/3}$ | $\Phi = 3\left[1 - X^{2/3}e^{-a}\right] - \frac{6\Delta}{\Phi}\left[1 - X^{1/3}e^{-a}\right] + \frac{6\Delta^2}{\Phi^2}\left[1 - e^{-a}\right]$, $a = \frac{1-X^{1/3}}{\Delta}\Phi$ | printed |
 # | $-\ln(1-X_s)$ | $\Phi = \frac{\Phi}{\Phi+\Delta}\left[1 - \exp\!\left(\frac{\Delta+\Phi}{\Delta}\ln X\right)\right]$ | printed |
 #
-# $\Phi = 0$ always solves these; the nontrivial root is the one meant. In the FR, $\bar X_{s,in} = 1 -
+# Use the positive root for $0<\Delta X_s<1-X$; the printed row 2 expression is singular at $\Phi=0$. In the FR, $\bar X_{s,in} = 1 -
 # \bar X_{o,inFR}$; in the AR, $\bar X_{s,in} = \bar X_{o,inFR} - \Delta X_s$.
 #
 # **Inventory (Section 6.5.3).** The review bases the inventory on the average reaction rate, "see Eq. (70)
@@ -164,8 +166,8 @@ def say(text, **v):
 # it from Eq. 67, $(-r_O) = R_{OC}\delta/\tau_j$ and the oxygen balance $\dot m_O = m_j(\overline{-r_O})$:
 # $m_j = \dot m_O\tau_j/(R_{OC}\Phi_j)$, so in units of $\dot m_O\tau_{red}/R_{OC}$ the total is
 # $m_{tot}(x) = 1/\Phi_{FR}(1 - x) + \rho/\Phi_{AR}(x - \Delta X_s)$ with $x = \bar X_{o,inFR}$ and $\rho =
-# \tau_{ox}/\tau_{red}$. Since $\Phi_j = \Delta X_s\,\tau_j/t_j$, the ratio of two inventories at the same
-# $\Delta X_s$ is the inverse ratio of their $\Phi$.
+# \tau_{ox}/\tau_{red}$. Since $\Phi_j = \Delta X_s\,\tau_j/t_j$, the ratio of two inventories for the same reactor at fixed
+# $\Delta X_s$, oxygen flow, carrier capacity and full-conversion time is the inverse ratio of their $\Phi_j$.
 #
 # **The loop (the page's model of approach (2)).** With $x$ the oxidation degree, the per-visit rule moves a
 # particle by a decrement $D = F(T/\tau)$ per visit, $T$ exponential with mean $t_j$, $F$ the fresh law:
@@ -196,8 +198,8 @@ def say(text, **v):
 # Printed (read from the page images): Table 2 (p. 224), the text values of p. 223 (flows, riser limit,
 # thresholds), $M_O$ (Nomenclature, p. 268), the $R_O$ of Fig. 4 that the text's oxide contents use and those
 # that R1 checks against their formulas (p. 223), $\delta$ of Table 12 (p. 262) and Table 11's row for CuO on
-# Al$_2$O$_3$ of ref. [200] (p. 261). Not printed: $\tau_{red}$, $\tau_{ox}$, $k_0$ or grain sizes of any carrier, and the oxidation law
-# of the Fig. 24 carrier; the page therefore reports no absolute inventory.
+# Al$_2$O$_3$ of ref. [200] (p. 261). The review gives no $\tau_{red}$, $\tau_{ox}$, $k_0$ or grain sizes for the carriers in Figs. 23-25
+# and gives no oxidation law for the Fig. 24 carrier. The page computes normalized inventories.
 #
 # Assumptions, with their origin:
 #
@@ -205,14 +207,15 @@ def say(text, **v):
 #   (Table 12, p. 262);
 # - the per-visit rule: the review's (p. 262), a rule, not physics (see above);
 # - the same kinetic law in both reactors and $\rho = \tau_{ox}/\tau_{red} = 1$ for the loop (R4, R5):
-#   CHOSEN; Table 12 gives one law per reactor and the review prints no $\rho$;
-# - $\Delta H_c$ from the NiO/Ni row of Table 2: CHOSEN (every row gives it within its rounding, C1);
+#   CHOSEN. Table 12 gives the reactivity for each of three alternative laws, and the review gives no $\rho$
+#   for the Fig. 24 carrier;
+# - $\Delta H_c$ from the NiO/Ni row of Table 2: CHOSEN (the rounding windows of all rows overlap for each tested fuel, C1);
 # - the asymmetric test loops, the Fig. 24 bins, the scan grids, the Monte Carlo settings and the closure
 #   optimiser's step: CHOSEN, listed in the next cell.
 
 # %%
 CHOSEN = [
-    ("Delta H_c of reaction (3)", "Table 2 row NiO/Ni (C1 shows every row agrees within its rounding)"),
+    ("Delta H_c of reaction (3)", "Table 2 row NiO/Ni (C1 shows that the row rounding windows have a common overlap for each tested fuel)"),
     ("headline Delta X_s", f"{M.DXS}, inside the review's 'about 0.2-0.6' (p. 264)"),
     ("asymmetric constant-rate loops (mu_F, mu_A)", f"{M.ASYM}"),
     ("pymrm ladders", f"asymmetric N {M.C0.fv_levels}, symmetric N {M.C0.sym_levels}, headline N 200"),
@@ -266,8 +269,8 @@ DATA = M.prepare_data(load_data(FILES[0], page=PAGE, dtype=str), load_data(FILES
 # and no numerical Jacobian. The exact solution of the same equations (a block matrix exponential) is the
 # second route.
 #
-# The shrinking-core loop is not a population balance in $x$ under the per-visit rule: the decrement of a
-# visit depends on the time spent in that visit, not on $x$. It runs outside pymrm, as a transfer operator on
+# Under the per-visit rule the shrinking-core loop uses a transfer operator in $x$, because the rate depends
+# on the time spent in the visit and not on $x$. It runs outside pymrm, as a transfer operator on
 # $x$ (exact cell weights of the decrement distribution, `model.transfer_loop`) and as a Monte Carlo of
 # single particles (`model.mc_loop`). The cell below runs every study once and asserts the page's functions
 # against the independent check table before any claim is registered.
@@ -287,12 +290,12 @@ print(f"{len(CHECK)} check values reproduced, largest relative deviation (here "
 pct = lambda r: 100 * (r - 1)
 K = B["kappas"]
 say("**Main result. Under perfect mixing of solids, the same kinetic law in both reactors and $\\tau_{ox} = "
-    "\\tau_{red}$, the loop of two perfectly mixed reactors needs <<a:.1f>> to <<b:.1f>> % more oxygen carrier "
+    "\\tau_{red}$, the symmetric loop needs an estimated <<a:.1f>> to <<b:.1f>> % more oxygen carrier "
     "than the review's mean-inlet closure for a constant-rate carrier over $\\Delta X_s$ <<lo:g>>-<<hi:g>> "
-    "(largest <<c:.2f>> % at $\\Delta X_s$ = <<d:.4f>>; pymrm, checked against an exact solution), and <<e:.1f>> "
-    "to <<f:.1f>> % for a shrinking-core carrier under the review's per-visit rule (transfer operator, checked "
-    "by Monte Carlo). The closure's inventory is a lower bound (Jensen's inequality, below), not the "
-    "inventory of the loop. The review calls its inventory \"the minimum that could be necessary in a "
+    "(search peak <<c:.2f>> % at $\\Delta X_s$ = <<d:.4f>>, pymrm checked against an exact solution), and "
+    "<<e:.1f>> to <<f:.1f>> % for a shrinking-core carrier under the review's per-visit rule (transfer "
+    "operator checked against Monte Carlo reference values). Under the stated Jensen hypotheses the "
+    "closure's inventory is a lower bound on the loop inventory (Jensen's inequality, below). The review calls its inventory \"the minimum that could be necessary in a "
     "perfectly stirred reactor because this method does not consider the bubble-emulsion gas transfer "
     "resistance in the bed\" (p. 264); the loop gives a second reason, inside perfectly stirred reactors.**",
     a=pct(B["c14_min"]), b=pct(B["c14_max"]), lo=M.DXS[0], hi=M.DXS[-1], c=pct(B["c14_max"]),
@@ -302,15 +305,15 @@ say("**Main result. Under perfect mixing of solids, the same kinetic law in both
 # ### R1: circulation, Table 2 and the printed thresholds (arithmetic, no pymrm)
 
 # %%
-say("Table 2 is Hess-consistent: for each fuel the windows of $|\\Delta H_c|$ that the rounding of all "
-    "<<nr>> rows allows have a common part, <<a1:.3f>>-<<a2:.3f>> kJ/mol for CH$_4$, <<b1:.3f>>-<<b2:.3f>> for "
+say("For the three gaseous fuels in Table 2, the rounding windows for $|\\Delta H_c|$ from all "
+    "<<nr>> rows share a common part of <<a1:.3f>>-<<a2:.3f>> kJ/mol for CH$_4$, <<b1:.3f>>-<<b2:.3f>> for "
     "H$_2$ and <<c1:.3f>>-<<c2:.3f>> for CO (C1). For 1 MWth the fuel flows are <<n1:.4f>> mol/s CH$_4$, "
     "<<n2:.4f>> CO and <<n3:.4f>> H$_2$, and the oxygen flows <<m1:.2f>>, <<m2:.2f>> and <<m3:.2f>> g/s. The "
     "review prints \"1.25 mol CH4 s−1, 3.53 mol CO s−1, or 4.14 mol H2 s−1\" and \"80, 56, or 66 g/s of "
     "oxygen\" (p. 223): <<ok>> of <<nf>> printed flows are consistent with Table 2 within half a unit of their "
     "last digit (C2). The exception is the CO oxygen flow: Table 2 allows <<lo56:.3f>>-<<hi56:.3f>> g/s, while "
     "the printed 3.53 mol/s times the Nomenclature's $M_O$ gives <<ch:.2f>> g/s, which rounds to the printed "
-    "value: a rounding chain from the rounded molar flow.",
+    "value and provides a possible rounding explanation.",
     nr=len(DATA["table2"]), a1=B["c1_lo_CH4"], a2=B["c1_hi_CH4"], b1=B["c1_lo_H2"], b2=B["c1_hi_H2"],
     c1=B["c1_lo_CO"], c2=B["c1_hi_CO"], n1=B["n_CH4"], n2=B["n_CO"], n3=B["n_H2"], m1=B["mO_CH4"],
     m2=B["mO_CO"], m3=B["mO_H2"], ok=B["c2_n_ok"], nf=B["c2_n_flows"], lo56=CV["oxygen_flow_CO_corner_lo"],
@@ -322,14 +325,15 @@ say("At the riser limit the review uses, \"16 kg/s MWth\" (p. 223), and $\\Delta
     "smallest NiO and CuO contents are <<w1:.2f>> and <<w2:.2f>> wt% for CO, <<w3:.2f>> and <<w4:.2f>> for "
     "H$_2$, <<w5:.2f>> and <<w6:.2f>> for CH$_4$, so \"an amount of 2 wt% of NiO or CuO in the materials can be "
     "enough\" (p. 223) holds in <<nw>> of <<npair>> fuel-oxide pairs: for CO, for H$_2$ with NiO only, for "
-    "CH$_4$ with neither. The review's oxide contents follow from its rounded threshold and Fig. 4's $R_O$: "
-    "<<v1:.2f>> (NiO), <<v2:.2f>> (CuO), <<v3:.2f>> (Mn$_3$O$_4$) and <<v4:.2f>> wt% (Fe$_2$O$_3$); for CH$_4$ "
-    "they would be <<w5:.2f>>, <<w6:.2f>>, <<w7:.2f>> and <<w8:.2f>> wt%.",
+    "CH$_4$ with neither. The rounded threshold and Fig. 4's $R_O$ give <<v1:.2f>> (NiO), "
+    "<<v2:.2f>> (CuO), <<v3:.2f>> (Mn$_3$O$_4$) and <<v4:.2f>> wt% (Fe$_2$O$_3$). The review rounds its guidance "
+    "to \"2 wt% of NiO or CuO\", \"Mn$_3$O$_4$ (> 6 wt%)\" and \"Fe$_2$O$_3$ (> 12 wt%)\" (p. 223). For CH$_4$ "
+    "the calculated minima are <<w5:.2f>>, <<w6:.2f>>, <<w7:.2f>> and <<w8:.2f>> wt%.",
     r1=B["roc_CH4"], r2=B["roc_H2"], r3=B["roc_CO"], nr=B["c3_n_round"], nfu=len(M.FUELS),
     w1=B["wt_NiO_CO"], w2=B["wt_CuO_CO"], w3=B["wt_NiO_H2"], w4=B["wt_CuO_H2"], w5=B["wt_NiO_CH4"],
     w6=B["wt_CuO_CH4"], w7=B["wt_Mn3O4_CH4"], w8=B["wt_Fe2O3_CH4"], nw=B["c3_n_wt"], npair=B["c3_n_pairs"],
     v1=B["wt04_NiO"], v2=B["wt04_CuO"], v3=B["wt04_Mn3O4"], v4=B["wt04_Fe2O3"])
-say("Two more printed values do not follow from the review's own definitions. Fig. 4's $R_O$ against the "
+say("Two more discrepancies concern the reporting of oxygen transport capacity. Fig. 4's $R_O$ against the "
     "formulas (Eq. 7, standard atomic weights): <<nh>> of the <<nro>> couples checked are printed one unit high "
     "in the last digit (Co$_3$O$_4$/CoO <<a:.5f>>, CuAl$_2$O$_4$/Cu·Al$_2$O$_3$ <<b:.5f>>, "
     "CuAlO$_2$/Cu·Al$_2$O$_3$ <<c:.5f>>, Fe$_2$O$_3$/Fe$_3$O$_4$ <<d:.5f>>, and <<e:.5f>> for the printed "
@@ -349,20 +353,19 @@ say("Two more printed values do not follow from the review's own definitions. Fi
 # divides by $M_O$ twice, which no reading supports.
 
 # %% [markdown]
-# ### R2: Table 12 is Eq. 66 under the per-visit rule, and Fig. 21 is its second row
+# ### R2: Table 12 versus Eq. 66 under the per-visit rule, and Fig. 21 versus row 2
 
 # %%
-say("At the <<n>> points tested (three per row, $\\bar X_{s,in}$ and $\\kappa$ CHOSEN) the nontrivial root of "
-    "each printed row of Table 12 agrees with the quadrature of Eq. 66 under the per-visit rule within 1e-10 "
-    "(here <<d:.1e>>; C4): Table 12 is Eq. 66 with an exponential residence-time distribution and the "
-    "review's rule. The quote \"When ΔXs is decreased from 1 to ∼0.5, the value of Φj approaches its maximum "
+say("At the <<n>> points tested (three per row, $\\bar X_{s,in}$ and $\\kappa$ CHOSEN) the positive root of "
+    "each printed row of Table 12 agrees with the quadrature of Eq. 66 with an exponential residence-time "
+    "distribution and the review's per-visit rule within 1e-10 (here <<d:.1e>>, C4). The quote \"When ΔXs is decreased from 1 to ∼0.5, the value of Φj approaches its maximum "
     "value, i.e. δ\" (p. 262) is qualitative; at a fresh inlet ($\\bar X_{o,inFR} = 1$) row 2 gives "
-    "$\\Phi/\\delta$ = <<a:.3f>>, <<b:.3f>> and <<c:.3f>> at $\\Delta X_s$ = 0.5, 0.2 and 0.1 (C5), never above "
-    "1, as \"The value of characteristic reactivity, Φj, is limited between 0 and δ\" (p. 262) says. The "
-    "<<nr>> DIGITISED reads of Fig. 21 lie within <<m:.4f>> in $\\Delta X_s$ of the level curves of row 2 "
-    "(window 0.010, fixed before the run; C6); <<nin>> of the <<nl>> level reads lie within the reading error "
-    "<<err:.4f>> of the sidecar, so the figure is consistent with Table 12 row 2 to about its reading "
-    "error, as its caption \"Spherical geometry of particles or grains\" says.",
+    "$\\Phi/\\delta$ = <<a:.3f>>, <<b:.3f>> and <<c:.3f>> at $\\Delta X_s$ = 0.5, 0.2 and 0.1 (C5), all below 1 "
+    "and consistent with \"The value of characteristic reactivity, Φj, is limited between 0 and δ\" (p. 262). "
+    "The <<nr>> DIGITISED reads of Fig. 21 lie within <<m:.4f>> in $\\Delta X_s$ of their row 2 level curves "
+    "or the diagonal (window 0.010, fixed before the run, C6). Of the <<nl>> level reads, <<nin>> lie within "
+    "the sidecar's reading error of <<err:.4f>>. The caption says \"Spherical geometry of particles or "
+    "grains\".",
     n=len(M.T12_POINTS), d=B["c4_dev_max"], a=B["c5_fresh_0p5"], b=B["c5_fresh_0p2"], c=B["c5_fresh_0p1"],
     nr=B["c6_n_reads"], m=B["c6_maxdev"], nin=B["c6_n_within"], nl=B["c6_n_levels"], err=B["c6_read_err"])
 
@@ -389,10 +392,11 @@ plot_fig21(DATA)
 #
 # **Identity.** For the same law in both reactors, substituting $x' = 1 + \Delta X_s - x$ swaps the two
 # inlets ($1 - x' = x - \Delta X_s$ and $x' - \Delta X_s = 1 - x$), so $m_{tot}(1 + \Delta X_s - x;\rho) =
-# \rho\, m_{tot}(x; 1/\rho)$. At $\rho = 1$ the total is symmetric about $x = 0.5 + \Delta X_s/2$, which is
-# therefore its optimum for any law, and $x_{opt}(\rho) + x_{opt}(1/\rho) = 1 + \Delta X_s$. The review's
-# "For any value of ΔXs the minimum solids inventory is found at values around X̄o,outAR = 0.5+ΔXs/2"
-# (p. 265) is this identity (C7), exact at $\rho = 1$, an approximation otherwise (C8).
+# \rho\, m_{tot}(x; 1/\rho)$. At $\rho = 1$ the total is symmetric about $x = 0.5 + \Delta X_s/2$, where the row 2 search finds
+# the minimum at the three tested $\Delta X_s$. A minimizer at $\rho$ reflects to a minimizer at $1/\rho$, so
+# $x_{opt}(\rho) + x_{opt}(1/\rho) = 1 + \Delta X_s$. The review's "For any value of ΔXs the minimum solids
+# inventory is found at values around X̄o,outAR = 0.5+ΔXs/2" (p. 265) agrees with the row 2 optima tested at
+# $\rho = 1$ (C7). C8 measures the penalty for using the rule at unequal reduction and oxidation times.
 
 # %%
 pen = [B[f"c8_pen_{d}_rho4.0".replace("0.", "0p")] for d in ("0.2", "0.4", "0.6")]
@@ -400,8 +404,8 @@ say("The optimum of the closure (Table 12 row 2 in both reactors) is $0.5 + \\De
     "$\\rho = 1$ and $x_{opt}(\\rho) + x_{opt}(1/\\rho) = 1 + \\Delta X_s$ within 2e-7 (here <<a:.0e>> and "
     "<<b:.0e>>; C7, an IDENTITY, not a test). Away from $\\rho = 1$ the rule costs <<p1:.3f>>, <<p2:.3f>> and "
     "<<p3:.3f>> % more inventory than the optimum at $\\rho$ = 4 and at 1/4 for $\\Delta X_s$ = 0.2, 0.4 and "
-    "0.6 (C8; the identity makes the two equal), the largest cost on the CHOSEN range [1/4, 4] (at an end "
-    "for <<ne>> of <<nd>> $\\Delta X_s$). READING of Fig. 24, whose $\\rho$ and oxidation law are not "
+    "0.6 (C8; the identity makes the two equal). The largest sampled cost over [1/4, 4] is at an endpoint "
+    "for <<ne>> of <<nd>> $\\Delta X_s$. READING of Fig. 24, whose $\\rho$ and oxidation law are not "
     "printed: with row 2 in both reactors, the closure optimum follows the DIGITISED dashed line, \"minimum "
     "solids inventory at a certain ΔXs value\" (p. 265), best at $\\hat\\rho$ = <<r:.3f>> (rms <<s:.5f>> over "
     "the <<nb>> bins, window 0.002; C9), against rms <<s1:.4f>> at $\\rho = 1$. With the line shifted by its "
@@ -412,7 +416,7 @@ say("The optimum of the closure (Table 12 row 2 in both reactors) is $0.5 + \\De
     "reading (smallest margin <<mg:.4f>>; C10); without the widening <<no>> of the <<nc>> levels lie outside "
     "the corners (margins in the table below). The row 1 law fits the line better (rms <<sr1:.5f>>) but the same test "
     "accepts <<nr1>> of <<nc>> levels, the worst miss of the corners being <<ms:.4f>>. This is a reading of "
-    "a figure: $\\hat\\rho$ is not a property of the carrier Ni40Al-FG.",
+    "a figure: $\\hat\\rho$ is a fit to the Ni40Al-FG figure under the chosen kinetic laws.",
     a=max(B["c7_rule_dev"], 1e-16), b=max(B["c7_sum_dev"], 1e-16), p1=pen[0], p2=pen[1], p3=pen[2],
     ne=B["c8_n_end"], nd=len(M.DXS), r=B["c9_rho"], s=B["c9_rms"], nb=B["c9_n_bins"], s1=B["c9_rms_rho1"],
     ni=B["c10_n_in"], nc=B["c10_n"], mg=B["c10_margin"], sh=B["c9_shift"], rlo=B["c9_rho_lo"],
@@ -443,16 +447,17 @@ plot_fig24(DATA, B["c9_rho"])
 # %%
 A, Bc = B["exact_A"], B["exact_B"]
 say("Two asymmetric loops (CHOSEN): with $(\\mu_F, \\mu_A)$ = <<c1>> the loop runs at $\\Delta X_s$ = "
-    "<<d1:.4f>>, and the closure at the same $\\Delta X_s$ and mean inlets needs <<f1:.4f>> times less carrier "
-    "in the FR and <<a1:.4f>> times less in the AR than the loop; with <<c2>> it is <<f2:.4f>> and <<a2:.4f>> "
+    "<<d1:.4f>>, and the loop needs <<f1:.4f>> times as much carrier "
+    "in the FR and <<a1:.4f>> times as much in the AR as the closure at the same $\\Delta X_s$ and mean "
+    "inlets; with <<c2>> those ratios are <<f2:.4f>> and <<a2:.4f>> "
     "at $\\Delta X_s$ = <<d2:.4f>> (pymrm, Richardson on N 1600 and 3200; C11, C13). Every ratio exceeds 1. "
     "In the symmetric loop ($\\mu_F = \\mu_A$) both densities are uniform and $P_0 = P_1 = \\Delta X_s$, so "
     "$\\Phi_{loop} = 1 - \\Delta X_s$ exactly, and the inventory ratio loop/closure is <<r1:.4f>>, <<r2:.4f>> and "
     "<<r3:.4f>> at $\\Delta X_s$ = 0.2, 0.4 and 0.6 (pymrm at N 200, exact here; C14). Over $\\Delta X_s$ "
-    "0.05-0.9 a bounded search finds the largest ratio <<mx:.5f>> at $\\Delta X_s$ = <<am:.4f>>; on 0.2-0.6 "
-    "the smallest is <<mn:.5f>>, at the $\\Delta X_s$ = <<ae:.1f>> end (the ratio has one interior maximum, "
-    "scanned over <<ns>> values). The loop's own best split at fixed $\\Delta X_s$ (0.2 and "
-    "0.4, $\\rho = 1$) is the symmetric one (C14), so the gap is not an artefact of a poor split.",
+    "0.05-0.9 a bounded search finds a peak ratio of <<mx:.5f>> at $\\Delta X_s$ = <<am:.4f>>. On 0.2-0.6 "
+    "the scan of <<ns>> values has one interior peak and the smaller endpoint ratio is <<mn:.5f>> at "
+    "$\\Delta X_s$ = <<ae:.1f>>. At fixed $\\Delta X_s$ (0.2 and 0.4, $\\rho = 1$), the split search "
+    "returns the symmetric split to numerical precision (C14), with the inventory gap present in both cases.",
     c1=M.ASYM[0], d1=B["rich_A_dX"], f1=B["rich_A_ratio_FR"], a1=B["rich_A_ratio_AR"], c2=M.ASYM[1],
     d2=B["rich_B_dX"], f2=B["rich_B_ratio_FR"], a2=B["rich_B_ratio_AR"], r1=B["c14_ratio_0p2"],
     r2=B["c14_ratio_0p4"], r3=B["c14_ratio_0p6"], mx=B["c14_max"], am=B["c14_argmax_dX"], mn=B["c14_min"], ae=B["c14_argmin_dX"],
@@ -461,10 +466,11 @@ say("Two asymmetric loops (CHOSEN): with $(\\mu_F, \\mu_A)$ = <<c1>> the loop ru
 # %% [markdown]
 # **Jensen bound (C13, a THEOREM, structural).** Hypotheses: the per-visit rule, so a visit's decrement $D$
 # does not depend on the inlet state; the same residence-time distribution in the closure and the loop; the
-# same $\Delta X_s$. Per visit $E[x_{in} - x_{out} \mid x_{in}] = G(x_{in})$ with $G(x) = \int_0^x P(D > s)
-# \,\mathrm{d}s$, concave and increasing in $x$, and increasing with the mean residence time. In the loop
-# $\Delta X_s = E\,G(x_{in}) \le G(\bar x_{in})$, so the closure reaches the same $\Delta X_s$ with a shorter
-# residence time, in each reactor and for every law: closure inventory $\le$ loop inventory. Equality needs an
+# same $\Delta X_s$. Write $y = x$ in the FR and $y = 1 - x$ in the AR. Per visit $E[y_{in} - y_{out} \mid y_{in}] =
+# G(y_{in})$ with $G(y) = \int_0^y P(D > s)\,\mathrm{d}s$, concave and increasing in $y$, and increasing with
+# the mean residence time. In the loop $\Delta X_s = E\,G(y_{in}) \le G(\bar y_{in})$, so at the
+# corresponding mean inlet the closure reaches the same $\Delta X_s$ with no longer a residence time in
+# either reactor under these hypotheses. Thus closure inventory $\le$ loop inventory. Equality needs an
 # inlet distribution concentrated where $G$ is linear. Under perfect mixing and the review's rule the loop's
 # ratio is therefore at least 1; the size of the excess is what R4 and R5 compute.
 
@@ -504,16 +510,17 @@ se = max(B[f"mc_{t}_{q}"][1] for t in K for q in ("dX", "ratio"))
 r1, r3 = B["op_at_dX0.2_ratio"], B["op_at_dX0.6_ratio"]
 say("With the shrinking-core law in both reactors (symmetric, $\\kappa = t_F/\\tau_{red} = t_A/\\tau_{ox}$), "
     "the loop reaches $\\Delta X_s$ = 0.2, 0.4 and 0.6 at $\\kappa$ = <<k1:.5f>>, <<k2:.5f>> and <<k3:.5f>>, "
-    "where the closure needs <<r1:.5f>>, <<r2:.5f>> and <<r3:.5f>> times less carrier (transfer operator, "
-    "N 1600). A bounded search on $[\\kappa(0.2), \\kappa(0.6)]$ puts the largest ratio, <<mx:.5f>>, at "
-    "$\\Delta X_s$ = <<am:.4f>>; a scan of <<ns>> values of $\\kappa$ over that range (N 400) shows one "
-    "interior maximum, so the smallest ratio is at the smaller of the two ends, $\\Delta X_s$ = <<ed:.1f>> "
-    "(<<mn:.5f>>, against <<mo:.5f>> at $\\Delta X_s$ = <<eo:.1f>>). At "
+    "where it needs <<r1:.5f>>, <<r2:.5f>> and <<r3:.5f>> times as much carrier as the closure (transfer "
+    "operator, N 1600). A bounded search on $[\\kappa(0.2), \\kappa(0.6)]$ estimates a peak ratio of "
+    "<<mx:.5f>> at $\\Delta X_s$ = <<am:.4f>>. A scan of <<ns>> values of $\\kappa$ over that range (N 400) "
+    "has one interior peak. The smaller endpoint ratio is <<mn:.5f>> at $\\Delta X_s$ = <<ed:.1f>>, against "
+    "<<mo:.5f>> at $\\Delta X_s$ = <<eo:.1f>>. At "
     "$\\Delta X_s$ = 0.4 the total inventory over the split $\\kappa_A/\\kappa_F$ is smallest at 1 among the "
-    "CHOSEN <<nq>> splits (total <<t1:.4f>> in $\\tau_{red}$ units, next larger by <<sm:.2%>>). The Monte "
-    "Carlo route (seed <<seed>>, <<np>> particles, largest standard error <<se:.1e>>) and the operator agree: "
-    "<<n1>> of <<nn>> operator values and <<n2>> of <<nn>> Monte Carlo values lie within the check table's "
-    "Monte Carlo rows, whose tolerance is 6 standard errors (C15).",
+    "CHOSEN <<nq>> splits (total <<t1:.4f>> in units of $\\dot m_O\\tau_{red}/R_{OC}$, next larger by "
+    "<<sm:.2%>>). The Monte Carlo route (seed <<seed>>, <<np>> particles, largest standard error for "
+    "$\\Delta X_s$ and the ratio <<se:.1e>>) and the operator both agree with the independent reference "
+    "windows. The check table's Monte Carlo rows accept <<n1>> of <<nn>> operator values and <<n2>> of <<nn>> "
+    "Monte Carlo values, at a tolerance of 6 reference standard errors (C15).",
     k1=K["at_dX0.2"], k2=K["at_dX0.4"], k3=K["at_dX0.6"], r1=B["op_at_dX0.2_ratio"], r2=B["op_at_dX0.4_ratio"],
     r3=B["op_at_dX0.6_ratio"], mx=B["op_at_argmax_ratio"], am=B["op_at_argmax_dX"], mn=min(r1, r3), mo=max(r1, r3), ns=B["c15_scan_n"],
     ed=M.DXS[0] if r1 < r3 else M.DXS[-1], eo=M.DXS[-1] if r1 < r3 else M.DXS[0],
@@ -523,14 +530,15 @@ say("With the shrinking-core law in both reactors (symmetric, $\\kappa = t_F/\\t
 # %% [markdown]
 # ### Readings of the ambiguous steps, side by side
 #
-# Each reading is scored by the page; the break table in the Validation prints the score of the rejected one.
+# The table lists the evidence for each reading. The validation break table includes the continuation rule
+# and Fig. 24 row 1 comparisons.
 #
 # | step | readings | score | verdict |
 # |---|---|---|---|
 # | how a partly converted particle reacts (Eq. 66) | per-visit rule (p. 262) against continuation on its own curve | C4, C6 under each rule (break table, row "continuation") | per-visit, decided by the source's own Table 12 and Fig. 21 |
 # | "≈ 0.4 %" (p. 223) | CH$_4$, H$_2$ or CO threshold | C3 | H$_2$ or CO; not an error, no fuel is named |
 # | Eq. 8 | $\dot m_O$ molar (the text) or mass (Nomenclature) | dimension | molar, or $M_O$ dropped |
-# | "56" g/s (p. 223) | Table 2 or the rounded 3.53 mol/s | C2 | rounding chain |
+# | "56" g/s (p. 223) | Table 2 or the rounded 3.53 mol/s | C2 | compatible with a rounding chain |
 # | Fig. 24 law and $\rho$ | row 2 or row 1, $\hat\rho$ fitted, or $\rho = 1$ | C9, C10 (break table, rows "Fig. 24 ...") | row 2 at $\hat\rho$; a reading of a figure |
 
 # %%
@@ -561,8 +569,8 @@ for L, dXd, p0, plo, phi, m in B["c10_rows"]:
 #   loop where upwind is exact (C11, C14 route gap).
 # - The pymrm loop against the exact solution: observed orders of the first-order scheme on three grids and
 #   Richardson extrapolation against the exact values (C11), windows fixed before the run (see the claims).
-# - The transfer operator against Monte Carlo (C15) and against the closed form of the symmetric constant-rate
-#   loop, where it is exact.
+# - The transfer operator against independent Monte Carlo reference windows (C15), and its $\Delta X_s$ against
+#   the closed form at $\kappa=0.25$ in the symmetric constant-rate loop, with agreement to roundoff.
 # - The Jensen bound (C13) is a THEOREM under the hypotheses stated with it; no defect inside them can move it,
 #   so it is structural. C11's rows move the ratios themselves.
 # - The break table below: a named defect injected through the configuration moves each non-structural
@@ -752,9 +760,10 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
       + ")")
 
 # %% [markdown]
-# **What the page does not claim.** That the review's inventories are wrong: they are a lower bound, which the
-# review itself calls a minimum, for its own reason (p. 264). That it reproduces the absolute inventories of Figs. 23 or 24: $\tau_{red}$ and
-# $\tau_{ox}$ are not printed. That $\hat\rho$ is the kinetics of Ni40Al-FG: it is a reading of a figure.
+# **What the page does not claim.** That the review's inventories are wrong: under the stated Jensen hypotheses
+# the mean-inlet closure gives a lower bound on the loop inventory, and the review calls its estimate a minimum
+# because it omits bubble-emulsion gas transfer resistance (p. 264). That it reproduces the absolute
+# inventories of Figs. 23 or 24: the review gives no $\tau_{red}$ or $\tau_{ox}$ for those carriers. That $\hat\rho$ is the kinetics of Ni40Al-FG: it is a reading of a figure.
 # Anything about the factor for bubble-emulsion transfer, CFD, gas conversion or the work of any one author
 # the review cites. That the population balance is new: the review cites it ([339, 340]). That the per-visit
 # rule is physics: it is the review's rule. That "Eq. (70)" was surely Eq. 67. That the loop numbers hold
@@ -769,7 +778,7 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # and the outflow faces as `{"outflow": True}`, so the whole loop is one sparse linear solve whose atoms come
 # from the operator's own face fluxes. For the constant-rate law an exact solution also exists (linear, with
 # constant coefficients), which the page uses as the check; with any rate that depends on $x$ only, the pymrm
-# route would remain. The shrinking-core loop is not a population balance in $x$ under the per-visit rule, so
+# route would remain. Under the per-visit rule the shrinking-core loop uses a transfer operator in $x$, so
 # R5 runs outside pymrm (transfer operator and Monte Carlo). The population balance itself is not new: the
 # review cites it as approach (2) ([339, 340]). The circulation arithmetic (R1) and the Table 12 checks (R2,
 # R3) use no pymrm.
