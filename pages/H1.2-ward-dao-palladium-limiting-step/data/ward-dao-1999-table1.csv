@@ -1,0 +1,11 @@
+parameter,value,low,high,unit
+Ed,10-12,10,12,kcal/mol H
+EA,13.3-15.3,13.3,15.3,kcal/mol H
+EB,5.3,5.3,5.3,kcal/mol H
+Ediff,5.3,5.3,5.3,kcal/mol H
+k0,4.8e21,4.8e21,4.8e21,cm2/mol H s
+beta0,6.8e13,6.8e13,6.8e13,cm3/mol H s
+D0,2.9e-3,2.9e-3,2.9e-3,cm2/s
+nu0,Eq. (31),,,-
+Nb,0.113,0.113,0.113,mol Pd/cm3
+Ns,2.8e-9,2.8e-9,2.8e-9,mol Pd/cm2

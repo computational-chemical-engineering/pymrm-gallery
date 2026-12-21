@@ -4387,7 +4387,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: H1.2, role: "origin", status: unclaimed}
+    - {case: H1.2, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key ward1999model, item G36L9K4Z.
 
