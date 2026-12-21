@@ -1,0 +1,52 @@
+dataset_id: attou-1999-fig3-curves
+title: Model curves, beta_dyn against Re_L at j_G = 0 (ethanol 0.1 MPa, water 6 and 0.3 MPa, 40 % ethylene glycol
+  0.3 MPa; glass spheres d_p 3 mm, eps 0.39; gas not named), digitised from Attou, Boyer and Ferschneider (1999)
+  Figure 3
+status: partial
+source:
+  authors:
+  - Attou, A.
+  - Boyer, C.
+  - Ferschneider, G.
+  year: 1999
+  container: Chemical Engineering Science 54(6), 785-802
+  doi: 10.1016/S0009-2509(98)00285-1
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/); journal page = PDF page + 784. No
+    PDF and no page image is stored in this repository.
+  licence: all rights reserved (numeric facts extracted; no text block, figure or page image reproduced)
+acquisition:
+  method: digitised
+  figure: Figure 3, p. 793 (PDF page 9)
+  tool: digitise_attou.py (kept with the plan notes, outside the repository; it reads the PDF, which is not redistributed)
+  procedure: 'Embedded 600 ppi CCITT bitmaps extracted with pdfimages (PDF pages 9-11); digitise_attou.py (outside
+    the repository) reproduces every row from them. Axes calibrated piecewise linear between the printed tick marks
+    (located by scanning beside the axis lines; Fig. 3 abscissa log10). Model curves: column runs assigned to the
+    three curve families (ethylene glycol, ethanol, the water pair) by iterated band assignment from hand anchors;
+    curve ends near the markers are truncated by the assignment. Above Re 41 the water pair separates: the continuous
+    6 MPa line and the separate dots of the 0.3 MPa line are kept as water_6MPa_split and water_0.3MPa_split. Markers:
+    hole-filled ink blobs after a 9x9 opening; centroid; series from the ink fill fraction (open symbol about 0.6-0.7,
+    filled circle 0.8-0.94, filled square 1.0) and blob size.'
+  resolution: embedded 600 ppi bitmaps, every 5th pixel column kept for the curves
+  operator: Claude Opus 5.5 (assisted), planner agent
+  date: '2026-12-21'
+  estimated_error: +-2 px = +-0.0017 in beta_dyn, +-0.8 % in Re. Five markers sit in clusters of touching symbols
+    (series merged_cluster) and are not split; markers are not used for any result. Drawing accuracy of the original
+    unknown.
+conditions: beta_dyn against Re_L at j_G = 0 (ethanol 0.1 MPa, water 6 and 0.3 MPa, 40 % ethylene glycol 0.3 MPa;
+  glass spheres d_p 3 mm, eps 0.39; gas not named).
+use: '(R4) scores the j_G = 0 readings: the implied static saturation below Re 20 and the high-Re pressure split
+  of the water pair.'
+columns:
+- name: curve
+  unit: '-'
+  description: model curve (pressure, gas, j_G as in the legend)
+- name: Re_L
+  unit: '-'
+  description: liquid Reynolds number rho_L j_L d_p / mu_L (log axis)
+- name: beta_dyn
+  unit: '-'
+  description: dynamic liquid saturation
+redistribution_basis: Numerical values are facts and are not protected by copyright (Feist Publications v. Rural
+  Telephone, 1991). Extraction for scientific research by a research organisation with lawful access is covered
+  by Art. 15n Auteurswet (implementing DSM Directive (EU) 2019/790 Art. 3). No figure or page image is reproduced;
+  points are re-plotted from the extracted coordinates.

@@ -1,0 +1,81 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: G1.4
+slug: attou-trickle-flow-two-fluid
+title: "Attou, Boyer and Ferschneider: two-fluid trickle-flow pressure gradient and saturation"
+section: G
+status: planned
+tier: T1
+priority: P2
+structures: [S3, S10]
+phases: [gas-liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Attou, A.", "Boyer, C.", "Ferschneider, G."]
+  year: 1999
+  title: "Modelling of the hydrodynamics of the cocurrent gas-liquid trickle flow through a trickle-bed reactor"
+  container: "Chemical Engineering Science 54(6), 785-802"
+  doi: "10.1016/S0009-2509(98)00285-1"
+  note: >
+    Read from the page images (journal page = PDF page + 784): Eqs 7-14 (pp. 790-793), the constants 180 and 1.8
+    (p. 791), Figs 3-5 (pp. 793-794) and 9 (p. 795), the text of pp. 793-794 and 797, Table 3 (p. 798). No PDF and
+    no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Wammes, W. J. A.", "Westerterp, K. R."]
+  year: 1991
+  title: "Hydrodynamics in a Pressurized Cocurrent Gas-liquid Trickle-bed Reactor"
+  container: "Chemical Engineering & Technology 14(6), 406-413"
+  doi: "10.1002/ceat.270140608"
+  note: >
+    Table 2 (p. 408, fluid properties at 293 K) and the residual hold-up (p. 411) only, read from the page images
+    (page = PDF page + 405). A99 cite it as Wammes et al. (1991c); it carries none of A99's figure data.
+
+origin_not_consulted:
+  - authors: ["Wammes et al. (1991a, 1991b)", "Wammes and Westerterp (1990)", "Larachi et al. (1991a, b)", "Larachi (1991)", "Al-Dahhan and Dudukovic (1994)", "Holub et al. (1992, 1993)", "Ellman et al. (1988, 1991)", "McDonald et al. (1979)"]
+    container: "sources Attou et al. cite"
+    note: "Not consulted; their data enter only as A99's figures draw them, and only Figs 3, 4, 5 and 9 are digitised."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 60
+datasets:
+  - attou-1999-fig3-curves.csv
+  - attou-1999-fig3-points.csv
+  - attou-1999-fig4-curves.csv
+  - attou-1999-fig4-points.csv
+  - attou-1999-fig5-curves.csv
+  - attou-1999-fig5-points.csv
+  - attou-1999-fig9-curves.csv
+  - attou-1999-fig9-points.csv
+  - wammes-westerterp-1991-table2.csv
+  - check_values.csv
+
+validation:
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first claim"
+  - "newton over each figure's sweep against brentq in the same bracket"
+  - "identities: f_GL cancels from the summed balances at every Fig. 4 point; reading a against its closed form; Eq. 12c tends to Eq. 10 as alpha -> 1"
+  - "axial ladder 25 to 800 cells: observed orders in a window fixed before the run, Richardson values against solve_ivp (DOP853, checked against Radau), and the telescoping round-off companion"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  At a cross-section the closure is one algebraic equation that any root finder solves (brentq is the second route).
+  pymrm adds the vectorised newton with NumJac over each figure's sweep, the axial profile with gas expansion as one
+  monolithic (n, 2) Newton system (constant upwind operator assembled once, inlet value through the operator's
+  boundary, algebraic alpha rows, outlet read on the face), checked by checks.observed_orders and against solve_ivp,
+  and checks.find_roots for the folds of the stagnant-gas branch.
+
+agreement: >
+  With Wammes and Westerterp's 293 K properties (CHOSEN), an ideal gas at 293.15 K and the static saturation the page
+  infers from Fig. 5, the printed model gives A99's Fig. 4 model curves to 0.55 % <!-- claim: c1_rms --> rms and Fig. 9's to at most 0.0106 <!-- claim: c9_maxdev --> in total saturation on the window. Fig. 3's
+  6 MPa split follows reading c (rms 0.0015 <!-- claim: c5_rms_c_6 -->) and not the text's reading a
+  (0.0303 <!-- claim: c5_rms_a_6 -->). The page tests model curves, not data.
+
+caveats: >
+  A99 print no fluid property, temperature, static saturation, shape factor, bed height or Fig. 3 gas; the page
+  borrows or chooses each and labels it CHOSEN. The static saturation is inferred from Fig. 5, not A99's value. No
+  data set of Wammes, Larachi or Al-Dahhan and no table of A99 is reproduced; the Fig. 4 markers are a scale only.
+  The Richardson bound of the axial check (1e-8, fixed before the run) is missed by the 0.3 MPa bed-mean.
