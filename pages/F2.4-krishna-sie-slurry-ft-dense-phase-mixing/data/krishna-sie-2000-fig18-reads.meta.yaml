@@ -1,0 +1,43 @@
+dataset_id: krishna-sie-2000-fig18-reads
+title: Krishna and Sie (2000), Fig. 18, syngas conversion against inlet gas velocity for four solids fractions, digitised to score two readings of the rise velocity
+status: complete
+source:
+  authors: ["Krishna, R.", "Sie, S. T."]
+  year: 2000
+  title: "Design and scale-up of the Fischer-Tropsch bubble column slurry reactor"
+  container: "Fuel Processing Technology 64, 73-105"
+  doi: 10.1016/S0378-3820(99)00128-9
+  pages: "Fig. 18, p. 99 (PDF page 27): D_T = 7 m, H = 30 m, P = 3 MPa, T = 513 K; simulation results of [44] (Maretto and Krishna, cited, not consulted)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (points extracted; no figure image reproduced)
+provenance_tier:
+  tier: 7
+  note: >
+    Digitised points of model output (Fig. 18 shows simulation results, not data). Used only to score the two
+    readings of the large-bubble rise velocity at pressure in the well-mixed model, and to document the text/figure
+    disagreement at eps_s = 0.30; no headline result rests on them.
+acquisition:
+  method: digitised
+  date: 2026-12-20
+  tool: pixel runs on a pdftoppm render
+  procedure: >
+    Rendered at 300 dpi with pdftoppm; crop of the figure; pixels with grey value below 128 counted as ink. Axis
+    calibration from the tick marks: chi = 1.0 at row 68.5, 60.625 px per 0.1 (ticks 0.2 to 1.0 at rows 553.5 to
+    68.5); U = 0.10 at column 174.5, 120.17 px per 0.05 (ticks 0.10 to 0.40 at columns 174.5 to 895.5). Each value
+    is the centre of an ink run 3-5 px tall in the column of the stated U. Curves assigned top to bottom (eps_s 0.35,
+    0.30, 0.25, 0.20; the 0.20 curve starts at U = 0.16); at U = 0.398 the curve labels cross the column, so each
+    curve is followed by linear extrapolation from U = 0.30 and 0.35. U = 0.398 rather than 0.40 because the curves
+    end at the 0.40 tick. The page scores 20 of the 27 reads: U 0.12 (0.16 for eps_s 0.20), 0.20, 0.30, 0.35 and
+    0.398 on each curve.
+  operator: "Claude Opus 5.5 (planner), 2026-12-20"
+  estimated_error: "a line is 4 px tall, 0.0066 in chi; the run centre is good to about 1 px, 0.002 in chi, plus the unknown drawing accuracy of the original"
+use: >
+  Scores readings A and B of the rise velocity (R2, C4) and gives the eps_s = 0.30 curve values beside the text's
+  96 % and 63 % (p. 99).
+columns:
+- {name: eps_s, unit: "-", description: "solids fraction of the curve"}
+- {name: U_m_per_s, unit: "m/s", description: "inlet superficial gas velocity of the read"}
+- {name: chi_read, unit: "-", description: "syngas conversion read"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure image is reproduced.
