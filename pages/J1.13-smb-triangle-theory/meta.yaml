@@ -30,16 +30,16 @@ reference:
 origin_not_consulted:
   - authors: ["Storti, G.", "Masi, M.", "Carra, S.", "Morbidelli, M."]
     container: "Optimal Design of Multicomponent Adsorption Separation Processes Involving Nonlinear Equilibria, Chemical Engineering Science 44, 1329 (1989)"
-    note: "Not on disk; cited by the paper for the equilibrium solution of the countercurrent unit. The page derives its own closed forms and never presents them as this work's."
+    note: "Not on disk; cited by the paper for the single-section solution and the implicit boundaries of the region, and corrected there at one boundary condition (pp. 473-474). The page derives its own closed forms and never presents them as this work's."
   - authors: ["Storti, G.", "Mazzotti, M.", "Furlan, L. T.", "Morbidelli, M.", "Carra, S."]
     container: "Performance of a Six Port Simulated Moving Bed Adsorption Pilot Plant for Vapor-Phase Separations, Separation Science and Technology 27, 1889 (1992)"
-    note: "Not on disk; the SMB experiments. Table 3 is used as the 1993 paper prints it."
+    note: "Not on disk; the paper takes the six SMB pilot-plant runs of Table 3 from it (pp. 484-485). Table 3 is used as the 1993 paper prints it."
   - authors: ["Rhee, H.-K.", "Aris, R.", "Amundson, N. R."]
     container: "Philosophical Transactions of the Royal Society A 269, 187 (1971)"
-    note: "Not on disk; cited by the paper for the boundaries of the constant states. Not needed by the page."
+    note: "Not on disk; cited by the paper for the analytic single-section solution and the boundary discontinuity (pp. 473, 475). Not needed by the page."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 95
+runtime_seconds: 148
 datasets:
   - storti-1993-table2.csv
   - storti-1993-table3.csv
@@ -50,11 +50,11 @@ datasets:
 
 validation:
   - "every row of the independent check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
-  - "the explicit region (Eqs. 65-78) against the implicit one (Eqs. 60-64) on a full grid for three systems, and the conditions that vanish at each vertex"
-  - "W the maximum of m3 - m2: grid maximum below W, and a bounded search along the implicit boundary"
+  - "the explicit region (Eqs. 65-78) against the implicit one (Eqs. 60-64) on a full grid for three systems, and the conditions that vanish at W and the applicable tangent vertices"
+  - "the paper's optimum W for m3 - m2 against the grid maximum, which stays below W, and a bounded search along the implicit boundary"
   - "the staged true moving bed against the page's closed forms: a stage ladder with the order of the error, self-convergence orders, Richardson extrapolation and a round-off companion, windows fixed before the run; run B N-independent"
   - "a third route (equilibrium-dispersive, solve_bvp) for runs G, C and B"
-  - "overall A and B balance of every staged solve; check_jacobian on the analytic Jacobian"
+  - "overall A and B balance of every staged ladder solve; check_jacobian on the analytic Jacobian"
   - "each non-structural claim has a break row that moves it"
 
 adds: >
@@ -66,21 +66,23 @@ adds: >
   pymrm; the staged model is a CHOSEN cascade of equilibrium stages, not the paper's model.
 
 agreement: >
-  The explicit region equals the implicit one for the three printed systems (0 <!-- claim: c2_mismatch -->
-  grid cells differ) and W maximises m3 - m2. The pymrm staged true moving bed reaches the page's closed-form
+  The explicit region agrees with the implicit one on the grid for the three printed systems (0 <!-- claim: c2_mismatch -->
+  grid cells differ), and the boundary search approaches the paper's optimum W for m3 - m2. The pymrm staged true moving bed reaches the page's closed-form
   purities outside the region (the page's derivation, not printed by the paper) with Richardson gaps of
   0.000041 <!-- claim: c5_G_rich_gap --> (G), 0.000031 <!-- claim: c5_C_rich_gap --> (C) and 0.000083
-  <!-- claim: c5_J_rich_gap --> (J) points. Table 3's calculated purities lie within the closed forms' rounding
-  windows for 5 <!-- claim: c7_n_ok --> of 5 <!-- claim: c7_n --> values taken one at a time, though not at the
-  nominal inputs; with one feed composition for all runs no input set meets all five (smallest largest excess
-  0.0464 <!-- claim: c9_w1 --> points). Run J is inside at 16 <!-- claim: c4_n_in_J --> of 32
-  <!-- claim: c4_n_corners --> rounding corners, outside at the printed inputs (e62 = -0.0022
-  <!-- claim: c4_J_e62 -->): undecided by the printed digits, and of the five rounded inputs only y_A^F flips it,
-  below 0.4881 <!-- claim: c4_J_yA_flip -->.
+  <!-- claim: c5_J_rich_gap --> (J) points. For 5 <!-- claim: c7_n_ok --> of 5 <!-- claim: c7_n --> calculated
+  purities that are not complete, the closed-form range over the rounding corners overlaps the printed value's
+  rounding interval, while the nominal prediction falls outside it. With one feed composition for all runs, the
+  search found no input set that meets all five (smallest largest excess found 0.0464 <!-- claim: c9_w1 -->
+  points). Run J is inside at 16 <!-- claim: c4_n_in_J --> of 32 <!-- claim: c4_n_corners --> rounding corners
+  and outside at the printed inputs (e62 = -0.0022 <!-- claim: c4_J_e62 -->), so the printed digits leave it
+  undecided. Of the five inputs varied individually to their rounding endpoints, only y_A^F flips J, with a
+  threshold near 0.4881 <!-- claim: c4_J_yA_flip --> at the other rounded inputs' printed values.
 
 caveats: >
   The closed-form purities outside the region are the page's derivation, not printed by the paper, and hold zone
   by zone with sections 1 and 4 regenerating. Table 3's calculated purities are compared with those closed forms
   under the rounding of the printed inputs; how the paper computed them is not printed. The page solves the
   true moving bed, never the port switching of an SMB. The K values were fitted by the authors and carry no
-  printed uncertainty; the rounding of the feed composition dominates every window.
+  printed uncertainty. Feed composition is the only input that changes J's classification when varied on its own at
+  the tested rounding endpoints.

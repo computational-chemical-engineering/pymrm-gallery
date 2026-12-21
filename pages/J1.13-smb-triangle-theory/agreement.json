@@ -162,7 +162,7 @@
       "value": 4.9404924595819466e-15,
       "max": 1e-12,
       "basis": "identity",
-      "note": "overall A, B balance of every staged solve"
+      "note": "overall A, B balance of every staged ladder solve"
     },
     "c7_n_ok": {
       "kind": "exact",
