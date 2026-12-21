@@ -6776,6 +6776,45 @@ models:
       Neither is on disk or was consulted; the relaxed model, eq. 22 and eqs. 31 and 36 are used as the review prints
       them, corrected where marked on the page.
     related: [D2.6, I1.2, I1.9, J1.11]
+  - id: I1.8
+    slug: chemical-looping-combustion-inventory
+    title: "Chemical-looping combustion: how much oxygen carrier do the fuel and air reactors need?"
+    description: >
+      Adanez and co-workers' 2012 review sizes a chemical-looping combustor with a characteristic reactivity that
+      lets every particle enter each reactor at the mean conversion. This page checks the review's circulation
+      numbers against its own enthalpy table, shows that its reactivity table is the residence-time integral it
+      cites, and then solves the two perfectly mixed reactors as one population balance with pymrm: under
+      perfect mixing of solids, the same kinetic law in both reactors and equal reduction and oxidation times,
+      the loop needs 13.6 <!-- claim: h_cr_min_pct --> % to 19.6 <!-- claim: h_cr_max_pct --> % more oxygen
+      carrier than the mean-inlet estimate for a constant-rate carrier, and 18.4 <!-- claim: h_scm_min_pct --> %
+      to 24.4 <!-- claim: h_scm_max_pct --> % for a shrinking-core carrier, over the review's range of the
+      conversion change. The review's minimum is a lower bound rather than the inventory of a perfectly stirred
+      loop.
+    section: I
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S7, S11]
+    phases: [gas-solid]
+    predicts:
+      - solids circulation rate, fuel and oxygen flows per MWth and the minimum oxygen transport capacity per fuel
+      - the characteristic reactivity of a perfectly mixed reactor for three kinetic laws, against its residence-time
+        integral
+      - the solids inventory of the fuel and air reactors and the conversion at which it is smallest
+      - the conversion distribution of the oxygen carrier circulating between two perfectly mixed reactors and the
+        inventory it needs, against the mean-inlet estimate
+    pymrm_api: [construct_convflux_upwind, construct_div]
+    reference:
+      authors: ["Adanez, J.", "Abad, A.", "Garcia-Labiano, F.", "Gayan, P.", "de Diego, L. F."]
+      year: 2012
+      container: "Progress in Energy and Combustion Science 38, 215-282"
+      doi: 10.1016/j.pecs.2011.09.001
+    data: {tier: 2, method: table}
+    origin_not_consulted: >
+      Abad, Adanez, Garcia-Labiano, de Diego, Gayan and Celaya, Chem. Eng. Sci. 62, 533-549 (2007) (ref. 124 of the
+      review), the origin of the characteristic reactivity and of the Fig. 24 inventories. Not on disk and not
+      consulted; Eq. 4, Table 12 and the inventory rules are used as the review prints them.
+    related: [B3.1, B3.2, J2.1, A2.8, I1.9]
 
   # ---------------------------------------------------------------- section J
   - id: J1.1

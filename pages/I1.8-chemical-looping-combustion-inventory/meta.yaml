@@ -1,0 +1,79 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I1.8
+slug: chemical-looping-combustion-inventory
+title: "Chemical-looping combustion: how much oxygen carrier do the fuel and air reactors need?"
+section: I
+status: planned
+tier: T1
+priority: P2
+structures: [S7, S11]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Adanez, J.", "Abad, A.", "Garcia-Labiano, F.", "Gayan, P.", "de Diego, L. F."]
+  year: 2012
+  title: "Progress in Chemical-Looping Combustion and Reforming technologies"
+  container: "Progress in Energy and Combustion Science 38, 215-282"
+  doi: "10.1016/j.pecs.2011.09.001"
+  note: >
+    A review. Read from the page images (journal page = PDF page + 214): reaction (3) (p. 220), Eqs. 4-9, the
+    text flows and thresholds and Fig. 4 (p. 223), Table 2 (p. 224), Table 11 (p. 261), Eqs. 66-67, Table 12 and
+    Fig. 21 (p. 262), the inventory rules of Section 6.5.3 and Figs. 23-24 (pp. 264-265), the Nomenclature
+    (p. 268). The review prints no tau_red, tau_ox or k0 of any carrier and no inventory equation ("Eq. (70)",
+    p. 264, does not exist). No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Abad, A.", "Adanez, J.", "Garcia-Labiano, F.", "de Diego, L. F.", "Gayan, P.", "Celaya, J."]
+    container: "Chemical Engineering Science 62, 533-549 (2007), ref. [124] of the review"
+    note: "The origin of the characteristic reactivity, of Eq. 4 and of the Fig. 24 inventories. Not on disk and not consulted; the page uses them as the review prints them."
+  - authors: ["works as printed on the review's reference list: [102], [200], [336], [339], [340], [376]"]
+    container: "Progress in Energy and Combustion Science 38 (2012), reference list"
+    note: "Cited by the review (the interconnected-bed design, the macroscopic model of Fig. 25, the solids split, the population balance of approach (2), the data of Fig. 23a); none is consulted and no number of the page needs them."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 62
+datasets:
+  - adanez-2012-table2.csv
+  - adanez-2012-printed-values.csv
+  - adanez-2012-fig21-contours.csv
+  - adanez-2012-fig24-minimum-line.csv
+  - adanez-2012-fig24-level-crossings.csv
+  - check_values.csv
+
+validation:
+  - "every row of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "identities, labelled so: the optimum 0.5 + Delta X_s/2 of the closure at rho = 1 and its mirror at 1/rho (symmetry), the AR normalisation of the pymrm loop that the solve does not impose, the symmetric loop where upwind is exact"
+  - "the pymrm loop against the exact solution (block matrix exponential): first-order observed orders on three grids and Richardson extrapolation against the exact values, windows fixed before the run"
+  - "the transfer operator of the shrinking-core loop against Monte Carlo and against the closed form of the symmetric constant-rate loop"
+  - "the Jensen bound, a theorem under its stated hypotheses (structural)"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  The coupled population balance of the fuel and air reactors: upwind convection in the oxidation degree
+  (construct_convflux_upwind, construct_div), the boundary atoms as external unknowns through shapes_d and the
+  outflow faces as outflow boundaries, one sparse linear solve. For the constant-rate law an exact solution also
+  exists, which the page uses as the check; with any rate that depends on the oxidation degree only the pymrm
+  route would remain. The shrinking-core loop is not a population balance in the oxidation degree under the
+  review's per-visit rule and runs outside pymrm. The population balance is not new: the review cites it as its
+  approach (2).
+
+agreement: >
+  Under perfect mixing of solids, the same kinetic law in both reactors and tau_ox = tau_red, the loop of two
+  perfectly mixed reactors needs 13.6 <!-- claim: h_cr_min_pct --> % to 19.6 <!-- claim: h_cr_max_pct --> % more
+  oxygen carrier than the review's mean-inlet closure for a constant-rate carrier over the review's "about 0.2–0.6" (p. 264) in Delta X_s
+  (largest at Delta X_s = 0.3125 <!-- claim: c14_argmax_dX -->), and 18.4 <!-- claim: h_scm_min_pct --> % to
+  24.4 <!-- claim: h_scm_max_pct --> % for a shrinking-core carrier. The review's closure is a lower bound, as its
+  word "minimum" (p. 264) says. Table 12 equals Eq. 66 under the review's per-visit rule, and the 63
+  <!-- claim: c6_n_reads --> DIGITISED reads of Fig. 21 lie within the 0.010 window of its second row.
+
+caveats: >
+  The loop numbers hold under perfect mixing of solids, the same kinetic law in both reactors and
+  tau_ox = tau_red; the review prints no tau of any carrier, so no absolute inventory is computed and Figs. 23
+  and 24 are not reproduced. The per-visit rule is the review's rule, not physics: under it a partly converted
+  shrinking-core particle restarts the fresh curve. The rho of Fig. 24 (0.751 <!-- claim: c9_rho -->) is a
+  reading of a figure, not the kinetics of the carrier Ni40Al-FG.
