@@ -9,7 +9,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 import model as M  # noqa: E402
-from gallery_utils import load_data  # noqa: E402
+from gallery_utils import load_claims, load_data  # noqa: E402
 
 CV = load_data("check_values.csv", page=HERE.name).set_index("name")
 N2 = M.Gas("N2", 0.0280134, 0.017e-3, 0.019e-3)
@@ -36,6 +36,8 @@ def test_fold_reading_c():
     mk = lambda Re: M.Cond.make(0.0, Re * WATER.mu / (WATER.rho * BED.d_p), 6e6, N2, WATER, BED)   # noqa: E731
     fo = M.fold(mk, M.READINGS["c"])
     assert _ok(fo["Re"], "D_fold_readingC_water_N2_6MPa_Re")
+    stored = load_claims(HERE.name)["c8_Re_water_6"]          # the page's claim, registered with rtol 1e-8
+    assert abs(fo["Re"] / stored - 1) <= 1e-8
 
 
 def test_axial_routes():

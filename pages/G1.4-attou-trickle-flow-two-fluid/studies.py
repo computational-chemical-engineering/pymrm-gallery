@@ -61,6 +61,9 @@ class Config:
         ``brentq`` route of the sweeps only: ``j_L`` relatively higher by this amount.
     radau_H : float
         Radau reference only: bed height times this factor.
+    id_ergun_scale : float
+        Identity checks only: Eq. 10's ``A`` and ``B`` (the closed form of reading a and the limit of Eq. 12c)
+        times ``1 + id_ergun_scale``.
     """
     fgl: bool = True
     eps_wammes: float = 0.39
@@ -80,6 +83,7 @@ class Config:
     tele_offset: float = 0.0
     brentq_shift: float = 0.0
     radau_H: float = 1.0
+    id_ergun_scale: float = 0.0
 
 
 C0 = Config()
@@ -293,14 +297,18 @@ def fig3(data, tab, cfg, beta_stat):
     cur = data["fig3-curves"]
     out, arr = {}, {}
 
-    def bt(name, r, gas=N2, mask=None):
-        """beta_tot of reading r at every point of a curve (nan where there is no trickle root)."""
+    def bt(name, r, gas=N2, mask=None, only=None):
+        """beta_tot of reading r at every point of a curve (nan where there is no trickle root).
+
+        ``only``: score against the model at this pressure alone (a curve that holds two pressures).
+        """
         grp = cur[cur["curve"] == name]
         Re = grp["Re_L"].to_numpy()
         y = grp["beta_dyn"].to_numpy()
         if mask is not None:
             Re, y = Re[mask(Re)], y[mask(Re)]
         lq, ps = FIG3[name]
+        ps = ps if only is None else [only]
         l_ = liq[lq]
         res = []
         for p in ps:
@@ -317,7 +325,13 @@ def fig3(data, tab, cfg, beta_stat):
             if r == "c":
                 out[f"c6_dev_{name}"] = abs(out[f"c6_bstat_c_{name}"] - beta_stat)
                 arr[f"_{name}"] = (Re, y, b)
-    out["c6_dev_max"] = max(out[f"c6_dev_{n}"] for n in RE_LOW)
+    # the undivided water track against each single model; C6 is judged on the worst of all
+    for p, tag in ((P03, "03"), (P6, "6")):
+        Re, y, b = bt("water_pair", "c", only=p,
+                      mask=lambda R: (R >= RE_MIN) & (R <= RE_LOW["water_pair"]))
+        out[f"c6_bstat_c_water_pair_{tag}"] = float(np.mean(b - y))
+        out[f"c6_dev_water_pair_{tag}"] = abs(out[f"c6_bstat_c_water_pair_{tag}"] - beta_stat)
+    out["c6_dev_max"] = max(out[f"c6_dev_{n}"] for n in (*RE_LOW, "water_pair_03", "water_pair_6"))
     for name, tag in (("water_6MPa_split", "6"), ("water_0.3MPa_split", "03")):
         for r in ("a", "b", "c", "d"):
             Re, y, b = bt(name, r)
@@ -332,6 +346,10 @@ def fig3(data, tab, cfg, beta_stat):
     ok = np.isfinite(b)
     out["c5_rms_c_03He"] = float(np.sqrt(np.mean((y[ok] - (b[ok] - beta_stat)) ** 2)))
     out["c5_nosol_c_03He"] = int((~ok).sum())
+    Re, y, b = bt("water_6MPa_split", "c", gas=gases["He"])
+    ok = np.isfinite(b)
+    out["c5_rms_c_6He"] = float(np.sqrt(np.mean((y[ok] - (b[ok] - beta_stat)) ** 2)))
+    out["c5_nosol_c_6He"] = int((~ok).sum())
 
     # folds of the trickle branch (reading c, N2; reading d at 6 MPa)
     def fold_of(lq, p, r):
@@ -434,6 +452,11 @@ def axial(tab, cfg, reading=True):
             out[f"c12_o_{qty}_{tag}"] = np.asarray(oo["orders"], float)
             rich = 2 * q[400][qty] - q[200][qty]
             out[f"c12_gap_{qty}_{tag}"] = abs(rich - iv[qty]) / abs(iv[qty])
+            for (n1, n2), lab in (((100, 200), "c12_gap100"), ((400, 800), "c12_gap800")):   # the other pairs
+                out[f"{lab}_{qty}_{tag}"] = abs(2 * q[n2][qty] - q[n1][qty] - iv[qty]) / abs(iv[qty])
+            g3 = np.array([out[f"c12_gap100_{qty}_{tag}"], out[f"c12_gap_{qty}_{tag}"], out[f"c12_gap800_{qty}_{tag}"]])
+            with np.errstate(divide="ignore", invalid="ignore"):   # a row that removes the gap gives nan here
+                out[f"_c12_ratio_{qty}_{tag}"] = g3[:-1] / g3[1:]
             out[f"ax_fv800_{qty}_{tag}"] = q[800][qty]
             out[f"_d800_{qty}_{tag}"] = abs(q[400][qty] - q[800][qty]) / abs(q[800][qty])
         tele = abs(q[800]["tele"] - cfg.tele_offset) if cfg.tele_offset else q[800]["tele"]
@@ -442,6 +465,8 @@ def axial(tab, cfg, reading=True):
         arr[f"_prof_{tag}"] = (q[200]["ops"]["x_c"], q[200]["alpha"])
     o = np.concatenate([np.ravel(out[k]) for k in list(out) if k.startswith("c12_o_")])
     out["c12_omin"], out["c12_omax"] = float(o.min()), float(o.max())
+    r = np.concatenate([out[k] for k in out if k.startswith("_c12_ratio_")])
+    out["c12_gapratio_min"], out["c12_gapratio_max"] = float(r.min()), float(r.max())   # per doubling of n
     for k in [k for k in out if k.startswith("c12_o_")]:
         out[f"_{k}"] = out.pop(k)
     out["_nit"] = nit
@@ -531,7 +556,7 @@ def check_rows(tab, res):
 
 
 # ---- identities (no break row can move them) --------------------------------------------------------------
-def identities(tab):
+def identities(tab, cfg=C0):
     """Reading a against its closed form; Eq. 12c at alpha -> 1 against Eq. 10.
 
     Reading a (no gas force, gas weight dropped) at j_G = 0 reduces the liquid balance to
@@ -542,7 +567,7 @@ def identities(tab):
     gases, liq, v = fluids(tab)
     bed = M.Bed(0.39, 3e-3)
     W = liq["water"]
-    A, B = M.ergun_coefficients(bed)
+    A, B = (x * (1 + cfg.id_ergun_scale) for x in M.ergun_coefficients(bed))
     Re = np.array([0.13, 1.0, 10.0, 40.0, 80.0])
     jL = Re * W.mu / (W.rho * bed.d_p)
     closed = ((A * W.mu * jL + B * W.rho * jL ** 2) / (W.rho * M.G)) ** 0.25

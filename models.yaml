@@ -6060,8 +6060,8 @@ models:
       fraction and pressure gradient with no adjustable constant. The page
       reproduces the model curves of the high-pressure figures with stated
       borrowed properties, infers the unprinted static saturation, shows
-      which reading of the stagnant-gas case the published curves follow,
-      locates that branch's fold, measures what the gas-liquid drag carries,
+      which reading of the stagnant-gas case the 6 MPa water curve follows,
+      locates that branch's fold, re-solves without the gas-liquid drag,
       and integrates the axial gas expansion as one monolithic system.
     section: G
     status: planned
@@ -6071,7 +6071,7 @@ models:
     phases: [gas-liquid-solid]
     predicts:
       - pressure gradient and liquid saturation in high-pressure cocurrent trickle flow from bed and fluid properties
-      - the share of the gas-liquid interfacial drag in the pressure gradient
+      - the change of pressure gradient and saturation when the gas-liquid drag is removed
       - axial pressure profile with gas expansion
     pymrm_api: [newton, NumJac, construct_convflux_upwind, construct_div, find_roots, observed_orders]
     reference:

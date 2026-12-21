@@ -71,11 +71,11 @@ adds: >
 agreement: >
   With Wammes and Westerterp's 293 K properties (CHOSEN), an ideal gas at 293.15 K and the static saturation the page
   infers from Fig. 5, the printed model gives A99's Fig. 4 model curves to 0.55 % <!-- claim: c1_rms --> rms and Fig. 9's to at most 0.0106 <!-- claim: c9_maxdev --> in total saturation on the window. Fig. 3's
-  6 MPa split follows reading c (rms 0.0015 <!-- claim: c5_rms_c_6 -->) and not the text's reading a
+  6 MPa water curve above the split follows reading c with N2 (CHOSEN; rms 0.0015 <!-- claim: c5_rms_c_6 -->) and not the text's reading a
   (0.0303 <!-- claim: c5_rms_a_6 -->). The page tests model curves, not data.
 
 caveats: >
   A99 print no fluid property, temperature, static saturation, shape factor, bed height or Fig. 3 gas; the page
   borrows or chooses each and labels it CHOSEN. The static saturation is inferred from Fig. 5, not A99's value. No
   data set of Wammes, Larachi or Al-Dahhan and no table of A99 is reproduced; the Fig. 4 markers are a scale only.
-  The Richardson bound of the axial check (1e-8, fixed before the run) is missed by the 0.3 MPa bed-mean.
+  The Richardson bound of the axial check (1e-8, fixed before the run) is missed by the 0.3 MPa bed-mean (gap 3.98e-8 <!-- claim: c12_gap_bedmean_LP -->).

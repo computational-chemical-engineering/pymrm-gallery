@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Attou, Boyer and Ferschneider: two-fluid trickle-flow pressure gradient and saturation"
-# description: "Rebuilds the two-fluid trickle-flow model of Attou, Boyer and Ferschneider (1999), printed complete with no adjustable constant, and tests its published model curves with borrowed properties. One inferred static saturation fits the saturation curves, the stagnant-gas curves follow the printed equation with the gas-liquid drag active, the drag carries a sizeable share of the high-pressure gradient, and the axial gas expansion is solved as one monolithic pymrm system."
+# description: "Rebuilds the two-fluid trickle-flow model of Attou, Boyer and Ferschneider (1999), printed complete with no adjustable constant, and tests its published model curves with borrowed properties. One inferred static saturation fits the saturation curves, the 6 MPa stagnant-gas water curve follows the printed equation with the gas-liquid drag active (N2, CHOSEN), removing the drag and re-solving lowers the high-pressure gradient through the saturation it sets, and the axial gas expansion is solved as one monolithic pymrm system."
 # categories: [sec:G, struct:S3, struct:S10, tier:T1, data:tier4]
 # date: 2026-12-21
 # ---
@@ -36,10 +36,10 @@
 #
 # **The message.** With those borrowed inputs the printed model reproduces A99's high-pressure model curves; one
 # inferred static saturation fits all three saturation curves and every stagnant-gas liquid, and it is not Wammes
-# and Westerterp's residual hold-up. The gas-liquid drag, the term slit models set to zero, carries a sizeable share
-# of the 6 MPa pressure gradient. A99's stagnant-gas curves (Fig. 3) follow Eq. 12a's $j_r^2$ taken as printed, with
-# the gas-liquid drag active at $j_G = 0$, and the steepening of the water curves is the approach to that branch's
-# fold. The axial gas expansion that A99 integrated but never shows is small at 6 MPa and a few per cent at
+# and Westerterp's residual hold-up. Removing the gas-liquid drag, the term slit models set to zero, and re-solving
+# lowers the 6 MPa gradient by the range R5 prints; $f_{GL}$ acts through the saturation it sets. Fig. 3's 6 MPa water
+# curve above the split follows reading c (N2, CHOSEN): Eq. 12a's $j_r^2$ taken as printed, with the gas-liquid drag
+# active at $j_G = 0$, and the curve steepens as that branch does on the approach to its fold. The axial gas expansion that A99 integrated but never shows is small at 6 MPa and a few per cent at
 # 0.3 MPa. The numbers are computed below; the page reproduces no data set.
 
 # %%
@@ -105,6 +105,11 @@ def say(text, **v):
     display(Markdown(fill(text, **v)))
 
 
+def up(x, d=4):
+    """``x`` rounded up to ``d`` decimals, so that a printed bound holds for the unrounded value."""
+    return float(np.ceil(x * 10 ** d) / 10 ** d)
+
+
 # %% [markdown]
 # ## Background
 #
@@ -119,7 +124,7 @@ def say(text, **v):
 # A99 compare the model with high-pressure data of Wammes et al., Larachi et al. and Al-Dahhan and Dudukovic, as A99
 # cite them; those papers are not on disk, and the page does not judge the model against their data. What the page
 # can test is whether A99's printed model, with stated inputs, gives A99's own model curves; which reading of an
-# ambiguous step the curves follow; and what the separate terms carry. It also integrates the axial profile with
+# ambiguous step the curves follow; and how the gradient changes when a term is removed. It also integrates the axial profile with
 # gas expansion, which A99 computed (by RK4, p. 793) but never show.
 #
 # The page shares its data systems with G1.7 (Wammes and Westerterp's correlations) and its two-fluid structure
@@ -201,7 +206,9 @@ GASES, LIQ, V91 = S.fluids(W91)
 print("W91c Table 2 (293 K), as printed:")
 for q, s_, u in zip(W91["quantity"], W91["printed"], W91["unit"]):
     print(f"  {q:<28} {s_:>6} {u}")
-DIGI_ERR = {"fig3": 0.0017, "fig4": 0.0155, "fig5": 0.0010, "fig9": 0.0012}   # +-2 px, from the data sidecars
+DIGI_ERR = {k: float(re.search(r"\+-2 px = \+-([0-9.]+) in",   # +-2 px, read from the data sidecars
+                                 load_meta(f"attou-1999-{k}-curves.csv", page=PAGE)["acquisition"]["estimated_error"])[1])
+            for k in ("fig3", "fig4", "fig5", "fig9")}
 print("digitisation error (+-2 px, sidecars): " + ", ".join(f"{k} {v}" for k, v in DIGI_ERR.items()))
 print(f"CHOSEN: T {M.T_REF} K, R {M.R_GAS} J/(mol K), g {M.G} m/s2, M_N2 {GASES['N2'].molar_mass} kg/mol, "
       f"M_He {GASES['He'].molar_mass} kg/mol, H {S.H_BED} m, Fig. 9 window G_G >= {S.GG_MIN} kg/m2 s")
@@ -212,8 +219,8 @@ print(f"CHOSEN: T {M.T_REF} K, R {M.R_GAS} J/(mol K), g {M.G} m/s2, M_N2 {GASES[
 # Every curve and marker on this page is **DIGITISED** from A99's figures (sidecars in `data/`: 600 ppi embedded
 # bitmaps, reading error about 2 px). The model curves are what the page tests. The markers are the data of the
 # sources A99 cites, Wammes et al. (1991a) for Fig. 3, Wammes et al. (1991b) for Figs 4 and 5 and Larachi et al.
-# (1991a, b) for Fig. 9; none of those papers was consulted, and no marker is used for a verdict. Fig. 4's markers
-# appear once, labelled, as a scale for A99's statement about the data of Wammes et al. (1990, 1991a-c): "the
+# (1991a, b) for Fig. 9; none of those papers was consulted, and no marker is used for a verdict. Fig. 4's and
+# Fig. 5's markers (DIGITISED) appear once each, labelled, as a scale for A99's statement about the data of Wammes et al. (1990, 1991a-c): "the
 # relative errors are less than 40 and 15%, respectively, for the pressure gradient and liquid saturation" (p. 794).
 # A99's Tables 3-6 summarise data that are not tabulated anywhere on disk and are not reproduced.
 #
@@ -279,6 +286,7 @@ _t = time.time()
 STUDIES = {"fig4": lambda c: S.fig4(DATA, W91, c), "fig5": lambda c: S.fig5(DATA, W91, c),
            "fig9": lambda c: S.fig9(DATA, W91, c), "fgl": lambda c: S.fgl_share(W91, c),
            "inertia": lambda c: S.inertia(W91, c), "axial": lambda c: S.axial(W91, c),
+           "ident": lambda c: S.identities(W91, c),
            "inlet": lambda c: S.inlet_reading(DATA, W91, c)}
 RES = {}
 
@@ -290,30 +298,34 @@ def run(sn, cfg, res):
     return STUDIES[sn](cfg)
 
 
-ORDER = ["fig4", "fig5", "fig9", "fig3", "fgl", "inertia", "axial", "inlet"]
+ORDER = ["fig4", "fig5", "fig9", "fig3", "fgl", "inertia", "axial", "inlet", "ident"]
 for sn in ORDER:
     _t1 = time.time()
     RES[sn] = run(sn, C0, RES)
     TIMES[sn] = time.time() - _t1
-ID = S.identities(W91)
+ID = RES["ident"]
 CV = S.check_rows(W91, RES)
 with contextlib.redirect_stdout(io.StringIO()):     # its summary line prints a round-off digit
     _dev = assert_check_values(CV, page=PAGE)
 print(f"{len(_dev)} check values met, each within its own rtol "
       f"(here worst relative deviation {max(abs(v) for v in _dev.values()):.1e})")
-R4, R5, R9, R3, RF, RI, RA, RL = (RES[k] for k in ORDER)
+R4, R5, R9, R3, RF, RI, RA, RL = (RES[k] for k in ORDER[:8])
 print(f"Newton iterations: Fig. 4 sweep {R4['_nit']}; axial solves (two conditions x {len(S.LADDER)} grids) "
       f"{min(RA['_nit'])} to {max(RA['_nit'])}; no restart logic, every solve checked for success")
 
 # %%
 say("**Headline (computed in R1-R6).** Fig. 4: <<c1:.2%>> rms over A99's three model curves. Fig. 5: one static "
-    "saturation, <<bs:.4f>>, fits the three curves; W91c's residual hold-up gives <<br:.4f>>. Fig. 9: at most <<c9:.4f>> "
+    "saturation, <<bs:.4f>>, fits the three curves; W91c's residual hold-up gives <<br:.4f>>. Fig. 9: largest deviation <<c9:.4f>> "
     "in $\\beta_{tot}$ on the window. Fig. 3, 6 MPa split: rms <<c5c:.4f>> under reading c (Eq. 12a as printed, "
     "$f_{GL}$ active at $j_G = 0$) against <<c5a:.4f>> under reading a (the text); folds of reading c at $Re_L$ "
     "<<f1:.3f>>, <<f2:.3f>>, <<f3:.3f>> and <<f4:.3f>>. $f_{GL}$ removed lowers the 6 MPa gradient by <<g1:.0%>> to "
-    "<<g2:.0%>>. Axial gas expansion over 2.5 m: bed-mean gradient <<a1:+.3%>> (6 MPa) and <<a2:+.2%>> (0.3 MPa) "
-    "against the inlet. These test A99's model curves with borrowed, CHOSEN properties (W91c Table 2, ideal gas at "
-    "293.15 K, the inferred static saturation, N2 for Fig. 3); no data set is reproduced.",
+    "<<g2:.0%>>. Axial gas expansion over <<H:g>> m: bed-mean gradient <<a1:+.3%>> (6 MPa) and <<a2:+.2%>> (0.3 MPa) "
+    "against the inlet. These test A99's model curves, not the data of Wammes et al., Larachi et al. or Al-Dahhan and "
+    "Dudukovic and not A99's Tables 3-6. CHOSEN by the page: W91c Table 2 properties, the ideal gas at <<T:g>> K, a gas "
+    "viscosity linear in pressure, the static saturation inferred from Fig. 5, N2 for Fig. 3, the mean of the two "
+    "water models for the undivided water track of Fig. 3, the inlet-point reading, the inertia terms dropped "
+    "($\\Gamma$ = 1 in their estimate), $H$ = <<H:g>> m, the Fig. 9 window and every threshold.",
+    T=M.T_REF, H=S.H_BED,
     c1=R4["c1_rms"], bs=R5["beta_stat"], br=R5["beta_r_w91c"], c9=R9["c9_maxdev"], c5c=R3["c5_rms_c_6"],
     c5a=R3["c5_rms_a_6"], f1=R3["c8_Re_water_03"], f2=R3["c8_Re_water_6"], f3=R3["c8_Re_eg40_03"],
     f4=R3["c8_Re_ethanol_01"], g1=RF["c10_min"], g2=RF["c10_max"], a1=RA["c13_T0"], a2=RA["c13_LP"])
@@ -371,19 +383,19 @@ plt.show()
 BETA_STAT = R5["beta_stat"]
 say("Each point of A99's Fig. 5 curves (reading error about ±<<e:.4f>>) implies $\\beta_{stat} = \\beta_{tot}$ "
     "(model) $- \\beta_{dyn}$ (curve). The three curves give means <<a:.4f>> (N2, 0.11), <<b:.4f>> (He, 0.09) and "
-    "<<c:.4f>> (He, 0.36), standard deviations at most <<sd:.4f>> and a spread of means of <<sp:.4f>> (C3: both at "
+    "<<c:.4f>> (He, 0.36), a largest standard deviation of <<sd:.4f>> and a spread of means of <<sp:.4f>> (C3: both at "
     "most 0.002, margins <<m1:.4f>> and <<m2:.4f>>). One value fits all three; pooled over the <<n>> points it is "
     "**$\\beta_{stat}$ = <<bs:.4f>>**, which the page passes on to Fig. 3. It is an inference from A99's curves, not "
     "the value A99 used. W91c's residual hold-up, $\\varepsilon\\beta_r$ = 0.06 (p. 411), gives <<br:.4f>> at "
     "$\\varepsilon$ = 0.39; the pooled value lies <<m4:.4f>> below the C4 limit <<lim:.4f>> (W91c's value minus "
-    "0.03): the curves are not reproduced with W91c's residual hold-up. Against the ten Fig. 5 markers (DIGITISED, "
-    "Wammes et al. 1991b data as drawn) the model with this $\\beta_{stat}$ deviates by <<ma:.1%>> on average and at "
-    "most <<mx:.1%>>; with $\\beta_{stat}$ itself inferred and a reading error of about ±<<e1:.0%>> at $\\beta$ = 0.1, "
+    "0.03): the curves are not reproduced with W91c's residual hold-up. Against the <<nm>> Fig. 5 markers (DIGITISED, "
+    "Wammes et al. 1991b data as drawn) the model with this $\\beta_{stat}$ deviates by <<ma:.1%>> on average and "
+    "<<mx:.1%>> at the largest; with $\\beta_{stat}$ itself inferred and a reading error of about ±<<e1:.0%>> at $\\beta$ = 0.1, "
     "this is reported and not judged against A99's 15 %.",
     a=R5["c3_mean_N2_jG0.11"], b=R5["c3_mean_He_jG0.09"], c=R5["c3_mean_He_jG0.36"], sd=R5["c3_sd_max"],
     sp=R5["c3_spread"], m1=0.002 - R5["c3_sd_max"], m2=0.002 - R5["c3_spread"], n=R5["fig5_n"], bs=BETA_STAT,
     br=R5["beta_r_w91c"], m4=R5["c4_margin"], lim=R5["beta_r_w91c"] - 0.03, ma=R5["fig5m_mean_abs"],
-    mx=R5["fig5m_max_abs"], e=DIGI_ERR["fig5"], e1=DIGI_ERR["fig5"] / 0.1)
+    mx=R5["fig5m_max_abs"], e=DIGI_ERR["fig5"], e1=DIGI_ERR["fig5"] / 0.1, nm=len(DATA["fig5-points"]))
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 4))
@@ -408,7 +420,7 @@ plt.show()
 # %%
 _p9 = ("P0.3MPa", "P1.1MPa", "P2.1MPa", "P5.1MPa")
 say("With W91c's ethanol (CHOSEN; Larachi's temperature is not stated) on A99's printed bed and liquid load, the "
-    "model's $\\beta_{tot}$ deviates from A99's curves (reading error about ±<<e:.4f>>) by at most "
+    "model's $\\beta_{tot}$ deviates from A99's curves (reading error about ±<<e:.4f>>) with largest deviations of "
     + ", ".join(f"<<d{i}:.4f>> ({p[1:-3]} MPa)" for i, p in enumerate(_p9))
     + " on the window $G_G \\geq$ 0.10 kg/m² s (C9: at most 0.02 per pressure, margin <<mg:.4f>>), <<rms:.4f>> rms "
     "over all four. Below the window, A99's 2.1 MPa line stays between <<y1:.3f>> and <<y2:.3f>> over its <<nlo>> "
@@ -439,39 +451,48 @@ plt.show()
 # %%
 _lq = ("eg40_0.3MPa", "ethanol_0.1MPa", "water_pair")
 _c3 = DATA["fig3-curves"]
-say("The water curves of both pressures coincide on the drawing up to $Re_L$ = <<r1:.2f>> and are scored there "
-    "against the mean of the two model curves (CHOSEN); from <<r2:.2f>> they separate. The low-$Re_L$ windows are "
-    "<<lo>> to <<h1:g>> for the glycol and to <<h2:g>> for the others (fixed in the plan).",
+say("At low $Re_L$ A99 draw two water lines, the 6 MPa line above the 0.3 MPa line. The digitised track runs "
+    "between them and does not separate them up to $Re_L$ = <<r1:.2f>>; from <<r2:.2f>> the two lines are digitised "
+    "separately. The page scores the undivided track against the mean of the two model curves (CHOSEN). Under "
+    "reading c it implies $\\beta_{stat}$ = <<bm:.4f>> against that mean, <<b03:.4f>> against the 0.3 MPa model "
+    "alone and <<b6:.4f>> against the 6 MPa model alone; C6 below is judged on the worst of these. The low-$Re_L$ "
+    "windows are <<lo>> to <<h1:g>> for the glycol and to <<h2:g>> for the others (fixed in the plan).",
     r1=_c3.loc[_c3["curve"] == "water_pair", "Re_L"].max(), r2=_c3.loc[_c3["curve"] == "water_6MPa_split", "Re_L"].min(),
+    bm=R3["c6_bstat_c_water_pair"], b03=R3["c6_bstat_c_water_pair_03"], b6=R3["c6_bstat_c_water_pair_6"],
     lo=S.RE_MIN, h1=S.RE_LOW["eg40_0.3MPa"], h2=S.RE_LOW["water_pair"])
 say("**Low $Re_L$, implied $\\beta_{stat}$** (curve reading error about ±<<e:.4f>>): under reading c, "
     + ", ".join(f"<<c{i}:.4f>> ({n})" for i, n in enumerate(_lq))
-    + ", each within <<dev:.4f>> of the Fig. 5 value <<bs:.4f>> (C6: at most 0.005, margin <<mg:.4f>>). Under "
+    + ", each within <<dev:.4f>> of the Fig. 5 value <<bs:.4f>>, the water track under either single model "
+    "included (C6: at most 0.005, margin <<mg:.4f>>). Under "
     "reading a: " + ", ".join(f"<<a{i}:.4f>>" for i in range(3)) + "; under b: "
     + ", ".join(f"<<b{i}:.4f>>" for i in range(3)) + ".",
     **{f"c{i}": R3[f"c6_bstat_c_{n}"] for i, n in enumerate(_lq)},
     **{f"a{i}": R3[f"c6_bstat_a_{n}"] for i, n in enumerate(_lq)},
     **{f"b{i}": R3[f"c6_bstat_b_{n}"] for i, n in enumerate(_lq)},
-    dev=R3["c6_dev_max"], bs=BETA_STAT, mg=0.005 - R3["c6_dev_max"], e=DIGI_ERR["fig3"])
+    dev=up(R3["c6_dev_max"]), bs=BETA_STAT, mg=0.005 - R3["c6_dev_max"], e=DIGI_ERR["fig3"])
 say("**The high-$Re_L$ split** (curve minus model $\\beta_{dyn}$, with the Fig. 5 $\\beta_{stat}$). Water at 6 MPa, "
     "<<n6>> points: rms <<a6:.4f>> (a), <<b6:.4f>> (b), <<c6:.4f>> (c); under d, <<d6n>> of <<n6>> points have no "
     "trickle root. Water at 0.3 MPa, <<n3>> points, N2: <<a3:.4f>> (a), <<b3:.4f>> (b), <<c3:.4f>> (c), <<d3:.4f>> (d); "
     "with He under c: <<he:.4f>> (<<hen>> of <<n3>> points beyond the He fold). C5 (6 MPa: reading c at most 0.005, "
-    "reading a at least 0.02) holds with margins <<m1:.4f>> and <<m2:.4f>>. **Fig. 3's curves follow reading c "
-    "(Eq. 12a's $j_r$ squared taken as printed, $f_{GL}$ active at $j_G = 0$).** At 0.3 MPa the score depends on the "
+    "reading a at least 0.02) holds with margins <<m1:.4f>> and <<m2:.4f>>. With He at 6 MPa reading c scores "
+    "<<he6:.4f>> and <<he6n>> of <<n6>> points lie beyond its fold: the 6 MPa verdict holds for N2 (CHOSEN) only. "
+    "**Fig. 3's 6 MPa water curve above the split follows reading c (N2, CHOSEN; Eq. 12a's $j_r$ squared taken as "
+    "printed, $f_{GL}$ active at $j_G = 0$).** At 0.3 MPa the score depends on the "
     "gas (N2 or He), which the sources on disk do not name: the page prints both and decides nothing there.",
     n6=R3["c5_n_6"], a6=R3["c5_rms_a_6"], b6=R3["c5_rms_b_6"], c6=R3["c5_rms_c_6"], d6n=R3["c5_nosol_d_6"],
     n3=R3["c5_n_03"], a3=R3["c5_rms_a_03"], b3=R3["c5_rms_b_03"], c3=R3["c5_rms_c_03"], d3=R3["c5_rms_d_03"],
-    he=R3["c5_rms_c_03He"], hen=R3["c5_nosol_c_03He"], m1=0.005 - R3["c5_rms_c_6"], m2=R3["c5_rms_a_6"] - 0.02)
+    he=R3["c5_rms_c_03He"], hen=R3["c5_nosol_c_03He"], he6=R3["c5_rms_c_6He"], he6n=R3["c5_nosol_c_6He"], m1=0.005 - R3["c5_rms_c_6"], m2=R3["c5_rms_a_6"] - 0.02)
 say("**Folds of reading c** (the trickle branch ends; `find_roots` on the minimum of $F$): water with N2 at "
     "$Re_f$ = <<w3:.4f>> (0.3 MPa, $\\beta_{tot}$ <<bw3:.4f>>) and <<w6:.4f>> (6 MPa, <<bw6:.4f>>), 40 % glycol "
     "<<eg:.4f>>, ethanol <<et:.4f>>. A99's 6 MPa water curve ends at $Re_L$ = <<l6:.2f>>, <<g6:.2f>> below its fold, "
-    "and the 0.3 MPa curve at <<l3:.2f>>, <<g3:.2f>> below; the steepening of both curves near their ends is the "
-    "approach to the fold. Under reading d the 6 MPa branch folds at <<d6:.4f>>, <<m7:.2f>> below the C7 limit (the "
+    "and the 0.3 MPa curve at <<l3:.2f>>, <<g3:.2f>> below. The 6 MPa curve steepens as reading c does on the "
+    "approach to its fold (split rms <<c6:.4f>>, reading error ±<<e:.4f>>); the 0.3 MPa curve steepens more than "
+    "reading c with N2 (rms <<c3:.4f>>). Under reading d the 6 MPa branch folds at <<d6:.4f>>, <<m7:.2f>> below the C7 limit (the "
     "curve end minus 3): reading d cannot draw the 6 MPa curve.",
     w3=R3["c8_Re_water_03"], bw3=R3["c8_bt_water_03"], w6=R3["c8_Re_water_6"], bw6=R3["c8_bt_water_6"],
     eg=R3["c8_Re_eg40_03"], et=R3["c8_Re_ethanol_01"], l6=R3["c5_last_Re_6"], g6=R3["c8_end_gap_6"],
-    l3=R3["c5_last_Re_03"], g3=R3["c8_end_gap_03"], d6=R3["c8_Re_d_water_6"], m7=R3["c7_margin"])
+    l3=R3["c5_last_Re_03"], g3=R3["c8_end_gap_03"], d6=R3["c8_Re_d_water_6"], m7=R3["c7_margin"],
+    c6=R3["c5_rms_c_6"], c3=R3["c5_rms_c_03"], e=DIGI_ERR["fig3"])
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 4))
@@ -501,26 +522,27 @@ fig.tight_layout()
 plt.show()
 
 # %% [markdown]
-# ### R5: what the gas-liquid drag carries, the inertia terms, the markers (C10, C11, C14)
+# ### R5: the gradient without the gas-liquid drag, the inertia terms, the markers (C10, C11, C14)
 
 # %%
 say("**$f_{GL}$.** The same closure with $f_{GL}$ removed (not any published model) lowers the 6 MPa gradient by "
     "<<n1:.1%>> to <<x1:.1%>> on the N2 curve ($j_G$ 0.11), <<n2:.1%>> to <<x2:.1%>> (He, 0.09) and <<n3:.1%>> to "
     "<<x3:.1%>> (He, 0.36), over $j_L$ = 0.0005 to 0.013 m/s on every curve, the smallest drop at an end of that range "
     "on each. C10 (at least 10 % on each curve) holds with margin <<mg:.1%>>. At the test condition (N2, $j_G$ 0.11, "
-    "$j_L$ 0.005 m/s) $f_{GL}$ = <<fgl:.0f>> Pa/m beside $f_i$ = <<fi:.0f>> and $f_{LS}$ = <<fls:.0f>> Pa/m.",
+    "$j_L$ 0.005 m/s) $f_{GL}$ = <<fgl:.0f>> Pa/m beside $f_i$ = <<fi:.0f>> and $f_{LS}$ = <<fls:.0f>> Pa/m. "
+    "$f_{GL}$ cancels from the summed balances (V3): it acts on the gradient through the saturation it sets.",
     n1=RF["c10_min_N2_0.11"], x1=RF["c10_max_N2_0.11"], n2=RF["c10_min_He_0.09"], x2=RF["c10_max_He_0.09"],
     n3=RF["c10_min_He_0.36"], x3=RF["c10_max_He_0.36"], mg=RF["c10_min"] - 0.10, fgl=CV["B_T0_fGL_Pa_m"],
     fi=CV["B_T0_fi_Pa_m"], fls=CV["B_T0_fLS_Pa_m"])
 assert all(RF[f"_c10_argmin_end_{g}_{j:g}"] for g, j in S.FIG4_CURVES)
 say("**Inertia.** Linearised at the root with $\\Gamma_G = \\Gamma_L$ = 1 (CHOSEN; A99 print none), the inertia "
     "terms of Eq. 14 relax over <<lmin:.2f>> to <<lmax:.2f>> µm at $j_L$ = 0.0005, 0.005 and 0.013 m/s on the three "
-    "Fig. 4 curves, at most <<r:.4f>> $d_p$ (C11: at most 0.01 $d_p$, margin <<mg:.4f>>). The page drops them.",
+    "Fig. 4 curves, the largest <<r:.4f>> $d_p$ (C11: at most 0.01 $d_p$, margin <<mg:.4f>>). The page drops them.",
     lmin=RI["c11_Lmin"] * 1e6, lmax=RI["c11_Lmax"] * 1e6, r=RI["c11_ratio"], mg=0.01 - RI["c11_ratio"])
 _c14 = int(np.sum(np.abs(R4["_c14_rel"]) < 0.40))
 say("**Markers (DIGITISED; Wammes et al. 1991b data as A99 draw them, a scale only).** Against the <<n>> Fig. 4 "
     "markers the model's total gradient deviates by less than 40 % at <<k>> of <<n>> (smallest margin <<mg:.3f>>), "
-    "by <<ma:.1%>> on average in size, at most <<mx:.1%>>, with a bias of <<b:+.1%>> (standard error <<se:.1%>>). "
+    "by <<ma:.1%>> on average in size, <<mx:.1%>> at the largest, with a bias of <<b:+.1%>> (standard error <<se:.1%>>). "
     "A99's \"less than 40 and 15%\" (p. 794) covers all of Wammes et al. (1990, 1991a-c), data the page does not "
     "have; this is not a test of the model against experiment.",
     n=R4["c14_n"], k=_c14, mg=float(np.min(np.abs(0.40 - np.abs(R4["_c14_rel"])))), ma=R4["c14_mean_abs"],
@@ -532,7 +554,7 @@ for (g, j), col in zip(S.FIG4_CURVES, ("C0", "C1", "C2")):
     jl_, d_ = RF[f"_c10_{g}_{j:g}"]
     ax.plot(jl_, 100 * d_, color=col, label=f"{g}, $j_G$ {j:g} m/s")
 ax.axhline(10, color="k", ls=":", lw=0.8)
-ax.set(xlabel="$j_L$ (m/s)", ylabel="drop of the gradient with $f_{GL}$ removed (%)", title="what $f_{GL}$ carries, 6 MPa")
+ax.set(xlabel="$j_L$ (m/s)", ylabel="drop of the gradient with $f_{GL}$ removed (%)", title="$f_{GL}$ removed and re-solved, 6 MPa")
 ax.legend(fontsize=7)
 plt.show()
 
@@ -578,17 +600,21 @@ _gaps = {f"{q} {t}": RA[f"c12_gap_{q}_{t}"] for t in ("T0", "LP") for q in ("P_o
 _met = sum(v <= 1e-8 for v in _gaps.values())
 say("V2: newton against brentq, largest $|\\Delta\\alpha|$ below 1e-10 on Figs 4, 5 and 9 (here <<g:.1e>>). V3: "
     "mixture identity below 1e-12 relative (here <<mi:.1e>>); reading a against its closed form below 1e-12 (here "
-    "<<ra:.1e>>); Eq. 12c at $\\alpha = 1 - \\delta$ differs from Eq. 10 by at most <<eq:.3f>> $\\delta$ "
+    "<<ra:.1e>>); Eq. 12c at $\\alpha = 1 - \\delta$ differs from Eq. 10 by <<eq:.3f>> $\\delta$ at the larger "
     "($\\delta$ = 1e-8, 1e-9). V4: orders <<omin:.4f>> to <<omax:.4f>> (window [0.95, 1.05]). Richardson against "
     "solve_ivp: " + "; ".join(f"{k} <<g{i}:.2e>>" for i, k in enumerate(_gaps))
     + ". **<<met>> of <<nq>> meet the bound 1e-8 fixed before the run; the 0.3 MPa bed-mean misses it** (by a factor "
-    "<<fac:.1f>>). The bed-mean is proportional to $1 - p_{out}/p_{in}$, so its relative gap equals that of "
+    "<<fac:.1f>>). For the 0.3 MPa bed-mean the gap is <<h1:.2e>> on (100, 200), <<h2:.2e>> on (200, 400) and "
+    "<<h3:.2e>> on (400, 800); over all four quantities it falls by a factor <<q1:.3f>> to <<q2:.3f>> per doubling. "
+    "The residue that a two-grid extrapolation of a first-order ladder leaves is second order, so 1e-8 is out of reach "
+    "at (200, 400), and C12 is missed. The bed-mean is proportional to $1 - p_{out}/p_{in}$, so its relative gap equals that of "
     "$p_{out}$ times $p_{out}/(p_{in} - p_{out})$ (here <<x1:.2e>> against <<x2:.2e>>). DOP853 against Radau below 1e-9 (here <<rd:.1e>>). Telescoping gap below 1e-12 (here "
-    "<<t1:.1e>>, <<t2:.1e>>); the 400-to-800 change is at least <<rr:.1e>> times it.",
+    "<<t1:.1e>>, <<t2:.1e>>); the smaller ratio of the 400-to-800 change to it is <<rr:.1e>>.",
     g=max(R4["fig4_sweep_gap"], R5["fig5_sweep_gap"], R9["fig9_sweep_gap"]), mi=R4["mixture_identity"],
     ra=ID["id_reading_a_closed_form"], eq=ID["id_eq10_limit_rate"], omin=RA["c12_omin"], omax=RA["c12_omax"],
     **{f"g{i}": v for i, v in enumerate(_gaps.values())}, met=_met, nq=len(_gaps),
-    fac=RA["c12_gap_bedmean_LP"] / 1e-8, x1=RA["c12_gap_bedmean_LP"],
+    fac=RA["c12_gap_bedmean_LP"] / 1e-8, h1=RA["c12_gap100_bedmean_LP"], h2=RA["c12_gap_bedmean_LP"],
+    h3=RA["c12_gap800_bedmean_LP"], q1=RA["c12_gapratio_min"], q2=RA["c12_gapratio_max"], x1=RA["c12_gap_bedmean_LP"],
     x2=RA["c12_gap_P_out_LP"] * RA["ax_Pout_LP"] / (1 - RA["ax_Pout_LP"]), rd=max(RA["c12_radau_T0"], RA["c12_radau_LP"]),
     t1=RA["c12_tele_T0"], t2=RA["c12_tele_LP"], rr=min(RA["c12_roundoff_ratio_T0"], RA["c12_roundoff_ratio_LP"]))
 
@@ -635,7 +661,7 @@ VALUES = [k for k in BASE if k.startswith(("c1_mean_", "c3_mean_", "c3_sd_", "c6
 VALUES += ["c1_rms", "c1_absmean_max", "c2_rms", "c14_mean_abs", "c14_bias", "c14_se", "c14_max_abs", "c3_sd_max",
            "c3_spread", "beta_stat", "beta_r_w91c", "fig5m_mean_abs", "fig5m_max_abs", "c9_maxdev", "c9_rms",
            "c9_low21_maxdev", "c9_jG0_beta4", "rd_inlet_rms", "rd_bedmean_rms", "c6_dev_max", "c5_rms_a_6", "c5_rms_b_6", "c5_rms_c_6", "c5_rms_a_03",
-           "c5_rms_b_03", "c5_rms_c_03", "c5_rms_d_03", "c5_rms_c_03He", "c8_end_gap_6", "c8_end_gap_03",
+           "c5_rms_b_03", "c5_rms_c_03", "c5_rms_d_03", "c5_rms_c_03He", "c5_rms_c_6He", "c8_end_gap_6", "c8_end_gap_03",
            "c10_min", "c10_max", "c11_Lmin", "c11_Lmax", "c11_ratio", "c13_T0", "c13_LP", "c12_omin", "c12_omax"]
 VALUES = list(dict.fromkeys(VALUES))
 CH = "threshold fixed in the plan before the run (CHOSEN)"
@@ -651,6 +677,9 @@ def register(B):
         for q_ in ("P_out", "bedmean"):
             claims.value(f"c12_gap_{q_}_{t_}", B[f"c12_gap_{q_}_{t_}"], rtol=1e-3,
                          note="|Richardson(200, 400) - solve_ivp| / solve_ivp")
+            for n_ in ("100", "800"):
+                claims.value(f"c12_gap{n_}_{q_}_{t_}", B[f"c12_gap{n_}_{q_}_{t_}"], rtol=1e-2,
+                             note=f"|Richardson on the pair ending at {n_} cells - solve_ivp| / solve_ivp")
         claims.bound(f"c12_radau_{t_}", B[f"c12_radau_{t_}"], max=1e-9, basis="tolerance",
                      note="DOP853 against Radau, rtol 1e-12")
         claims.bound(f"c12_tele_{t_}", B[f"c12_tele_{t_}"], max=1e-12, basis="identity",
@@ -660,6 +689,8 @@ def register(B):
     claims.count("c12_gaps_met", [np.log10(1e-8 / RA[f"c12_gap_{q_}_{t_}"]) for t_ in ("T0", "LP")
                                   for q_ in ("P_out", "bedmean")], 0.0, min_margin=0.05,
                  note="Richardson gaps at most 1e-8 (log10 of bound over gap); " + CH)
+    for n_ in ("c12_gapratio_min", "c12_gapratio_max"):
+        claims.value(n_, B[n_], rtol=1e-3, note="ratio of Richardson gaps per doubling of n, four quantities")
     claims.bound("c12_omin_window", B["c12_omin"], min=0.95, basis="theory", note="first-order upwind; " + CH)
     claims.bound("c12_omax_window", B["c12_omax"], max=1.05, basis="theory", note="first-order upwind; " + CH)
     for k_, (x_, t_, s_) in TH.items():
@@ -672,17 +703,21 @@ def register(B):
                  note="Fig. 4 markers (DIGITISED) within 40 % of the model")
     claims.exact("c5_nosol_d_6", B["c5_nosol_d_6"], note="6 MPa split points without a trickle root under reading d")
     claims.exact("c5_nosol_c_03He", B["c5_nosol_c_03He"], note="0.3 MPa split points beyond the He fold, reading c")
+    claims.exact("c5_nosol_c_6He", B["c5_nosol_c_6He"], note="6 MPa split points beyond the He fold, reading c")
     for n_, mx_, b_, note_ in (("fig4_sweep_gap", 1e-10, "tolerance", "newton against brentq, Fig. 4 sweep"),
                                ("fig5_sweep_gap", 1e-10, "tolerance", "newton against brentq, Fig. 5 sweep"),
                                ("fig9_sweep_gap", 1e-10, "tolerance", "newton against brentq, Fig. 9 sweep"),
                                ("mixture_identity", 1e-12, "identity", "f_GL cancels from the summed balances")):
         claims.bound(n_, B[n_], max=mx_, basis=b_, note=note_)
-    claims.bound("id_reading_a_closed_form", ID["id_reading_a_closed_form"], max=1e-12, basis="identity",
-                 structural=True, note="general residual with rho_G = 0, f_GL off against the closed form")
-    claims.bound("id_eq10_limit_rate", ID["id_eq10_limit_rate"], max=10.0, basis="theory", structural=True,
+    claims.bound("id_reading_a_closed_form", B["id_reading_a_closed_form"], max=1e-12, basis="identity",
+                 note="general residual with rho_G = 0, f_GL off against the closed form")
+    claims.bound("id_eq10_limit_rate", B["id_eq10_limit_rate"], max=10.0, basis="theory",
                  note="Eq. 12c at alpha = 1 - delta against Eq. 10, gap / delta")
     for n_ in ("c9_low21_ymin", "c9_low21_ymax"):
         claims.exact(n_, B[n_], structural=True, note="digitised A99 2.1 MPa curve below the window; no model")
+    for n_, x_ in (("c1_readerr_min", _e4.min()), ("c1_readerr_max", _e4.max())):
+        claims.bound(n_, float(x_), min=0.0, basis="chosen", structural=True,
+                     note="+-2 px reading error of the DIGITISED Fig. 4 curves over the curve value; data only")
     for n_ in ("fig4_n", "fig5_n", "c5_n_6", "c5_n_03", "c9_low21_n", "c14_n", "rd_inlet_n"):
         claims.exact(n_, B[n_], structural=True, note="number of digitised points used")
 
@@ -702,7 +737,8 @@ ALL = {"fgl", "eps_wammes", "mug_liquid", "T", "rho_fgl_1bar"}
 READS = {"fig4": ALL | {"fric_hydro_drop", "brentq_shift"}, "fig5": ALL | {"brentq_shift"},
          "fig9": {"fgl", "mug_liquid", "T", "rho_fgl_1bar", "brentq_shift", "eps_fig9"},
          "fig3": ALL | {"reading_a_fgl", "eg_mu_water", "d_square"}, "fgl": ALL, "inertia": ALL | {"gamma"},
-         "axial": ALL | {"fv_frozen", "fv_src_c", "fv_src_pow", "frozen_rho", "tele_offset", "radau_H"}, "inlet": ALL}
+         "axial": ALL | {"fv_frozen", "fv_src_c", "fv_src_pow", "frozen_rho", "tele_offset", "radau_H"}, "inlet": ALL,
+         "ident": {"id_ergun_scale"}}
 ROWS = [  # (label, configuration)
     ("control: clean rerun", C0),
     ("f_GL removed everywhere (the same closure without gas-liquid drag)", replace(C0, fgl=False)),
@@ -723,6 +759,7 @@ ROWS = [  # (label, configuration)
     ("telescoping sum only: inlet value 1 + 1e-7", replace(C0, tele_offset=1e-7)),
     ("brentq route only: j_L 1 % high", replace(C0, brentq_shift=0.01)),
     ("Radau reference only: bed 1e-6 longer", replace(C0, radau_H=1.0 + 1e-6)),
+    ("identity routes only: Eq. 10's A and B x (1 + 1e-6)", replace(C0, id_ergun_scale=1e-6)),
 ]
 _t = time.time()
 claims.define_rows([r_ for r_, _ in ROWS])
@@ -767,9 +804,11 @@ print(f"{'injected defect':<70} {'claims failed':>13}")
 for r_, _ in ROWS:
     print(f"{r_[:70]:<70} {sum(by_row.get(r_, [])):13d}   (here {T_ROW[r_]:.1f} s)")
 _caught = {m_ for r_, m_, c_ in BREAK if c_}
+_finite = {m_ for r_, m_, c_ in BREAK if c_ and np.all(np.isfinite(ROWVAL[r_].get(m_, np.nan)))}
 _open = sorted(k_ for k_ in claims.metrics if k_ not in _caught and not claims.metrics[k_].get("structural"))
 print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are failed by at least one row; "
       f"open: {', '.join(_open) or 'none'}; rows with a study that raised: {', '.join(sorted(CRASH)) or 'none'}")
+print(f"claims failed only through nan: {len(_caught - _finite)} of {len(claims.metrics)}")
 _verdicts = {"C1 (f_GL removed)": ("f_GL removed everywhere (the same closure without gas-liquid drag)", "c1_rms_margin"),
              "C1 (porosity 0.40)": ("Wammes bed porosity 0.40 for the printed 0.39", "c1_rms_margin"),
              "C2": ("frictional reading computed without its hydrostatic term", "c2_margin"),

@@ -164,6 +164,16 @@
       "value": 0.10895286038536668,
       "rtol": 1e-06
     },
+    "c6_bstat_c_water_pair_03": {
+      "kind": "value",
+      "value": 0.10630831187139393,
+      "rtol": 1e-06
+    },
+    "c6_bstat_c_water_pair_6": {
+      "kind": "value",
+      "value": 0.11159740889933945,
+      "rtol": 1e-06
+    },
     "c8_bt_water_03": {
       "kind": "value",
       "value": 0.8374385767851014,
@@ -361,7 +371,7 @@
     },
     "c6_dev_max": {
       "kind": "value",
-      "value": 9.369326795700961e-05,
+      "value": 0.0027382417819297733,
       "rtol": 1e-06
     },
     "c5_rms_a_6": {
@@ -402,6 +412,11 @@
     "c5_rms_c_03He": {
       "kind": "value",
       "value": 0.0050547272705781165,
+      "rtol": 1e-06
+    },
+    "c5_rms_c_6He": {
+      "kind": "value",
+      "value": 0.021166567501417856,
       "rtol": 1e-06
     },
     "c8_end_gap_6": {
@@ -495,11 +510,35 @@
       "rtol": 0.001,
       "note": "|Richardson(200, 400) - solve_ivp| / solve_ivp"
     },
+    "c12_gap100_P_out_T0": {
+      "kind": "value",
+      "value": 4.8858279189396483e-11,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 100 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_gap800_P_out_T0": {
+      "kind": "value",
+      "value": 3.0517416579713088e-12,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 800 cells - solve_ivp| / solve_ivp"
+    },
     "c12_gap_bedmean_T0": {
       "kind": "value",
       "value": 8.384679473898037e-10,
       "rtol": 0.001,
       "note": "|Richardson(200, 400) - solve_ivp| / solve_ivp"
+    },
+    "c12_gap100_bedmean_T0": {
+      "kind": "value",
+      "value": 3.3541960889117012e-09,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 100 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_gap800_bedmean_T0": {
+      "kind": "value",
+      "value": 2.0950686414335129e-10,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 800 cells - solve_ivp| / solve_ivp"
     },
     "c12_radau_T0": {
       "kind": "bound",
@@ -528,11 +567,35 @@
       "rtol": 0.001,
       "note": "|Richardson(200, 400) - solve_ivp| / solve_ivp"
     },
+    "c12_gap100_P_out_LP": {
+      "kind": "value",
+      "value": 1.991961837880104e-08,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 100 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_gap800_P_out_LP": {
+      "kind": "value",
+      "value": 1.2436132589644175e-09,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 800 cells - solve_ivp| / solve_ivp"
+    },
     "c12_gap_bedmean_LP": {
       "kind": "value",
       "value": 3.9813202220742125e-08,
       "rtol": 0.001,
       "note": "|Richardson(200, 400) - solve_ivp| / solve_ivp"
+    },
+    "c12_gap100_bedmean_LP": {
+      "kind": "value",
+      "value": 1.5936985786869787e-07,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 100 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_gap800_bedmean_LP": {
+      "kind": "value",
+      "value": 9.949712257292925e-09,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 800 cells - solve_ivp| / solve_ivp"
     },
     "c12_radau_LP": {
       "kind": "bound",
@@ -561,6 +624,18 @@
       "margin": 0.30309806384447874,
       "min_margin": 0.05,
       "note": "Richardson gaps at most 1e-8 (log10 of bound over gap); threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c12_gapratio_min": {
+      "kind": "value",
+      "value": 4.000386776087859,
+      "rtol": 0.001,
+      "note": "ratio of Richardson gaps per doubling of n, four quantities"
+    },
+    "c12_gapratio_max": {
+      "kind": "value",
+      "value": 4.002939974670061,
+      "rtol": 0.001,
+      "note": "ratio of Richardson gaps per doubling of n, four quantities"
     },
     "c12_omin_window": {
       "kind": "bound",
@@ -627,7 +702,7 @@
     },
     "c6_margin": {
       "kind": "bound",
-      "value": 0.0049063067320429905,
+      "value": 0.002261758218070227,
       "min": 0.0,
       "basis": "chosen",
       "note": "c6_dev_max at most 0.005; threshold fixed in the plan before the run (CHOSEN)"
@@ -698,6 +773,11 @@
       "value": 3,
       "note": "0.3 MPa split points beyond the He fold, reading c"
     },
+    "c5_nosol_c_6He": {
+      "kind": "exact",
+      "value": 6,
+      "note": "6 MPa split points beyond the He fold, reading c"
+    },
     "fig4_sweep_gap": {
       "kind": "bound",
       "value": 2.220446049250313e-16,
@@ -731,7 +811,6 @@
       "value": 1.1102230246251565e-16,
       "max": 1e-12,
       "basis": "identity",
-      "structural": true,
       "note": "general residual with rho_G = 0, f_GL off against the closed form"
     },
     "id_eq10_limit_rate": {
@@ -739,7 +818,6 @@
       "value": 3.852459107278605,
       "max": 10.0,
       "basis": "theory",
-      "structural": true,
       "note": "Eq. 12c at alpha = 1 - delta against Eq. 10, gap / delta"
     },
     "c9_low21_ymin": {
@@ -753,6 +831,22 @@
       "value": 0.83941,
       "structural": true,
       "note": "digitised A99 2.1 MPa curve below the window; no model"
+    },
+    "c1_readerr_min": {
+      "kind": "bound",
+      "value": 0.002265720813496095,
+      "min": 0.0,
+      "basis": "chosen",
+      "structural": true,
+      "note": "+-2 px reading error of the DIGITISED Fig. 4 curves over the curve value; data only"
+    },
+    "c1_readerr_max": {
+      "kind": "bound",
+      "value": 0.017462821090581344,
+      "min": 0.0,
+      "basis": "chosen",
+      "structural": true,
+      "note": "+-2 px reading error of the DIGITISED Fig. 4 curves over the curve value; data only"
     },
     "fig4_n": {
       "kind": "exact",
@@ -983,6 +1077,17 @@
       "Wammes bed porosity 0.40 for the printed 0.39"
     ],
     "c6_bstat_c_water_pair": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c6_bstat_c_water_pair_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c6_bstat_c_water_pair_6": [
       "f_GL removed everywhere (the same closure without gas-liquid drag)",
       "Wammes bed porosity 0.40 for the printed 0.39",
       "gas density at 1 bar inside f_GL"
@@ -1315,6 +1420,12 @@
       "gas density at 1 bar inside f_GL",
       "temperature 20 K (degC read as K) everywhere"
     ],
+    "c5_rms_c_6He": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
     "c8_end_gap_6": [
       "Wammes bed porosity 0.40 for the printed 0.39",
       "gas viscosity set to the liquid viscosity everywhere",
@@ -1436,7 +1547,47 @@
       "temperature 20 K (degC read as K) everywhere",
       "gas density frozen at the inlet in both axial routes"
     ],
+    "c12_gap100_P_out_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap800_P_out_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
     "c12_gap_bedmean_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap100_bedmean_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap800_bedmean_T0": [
       "f_GL removed everywhere (the same closure without gas-liquid drag)",
       "Wammes bed porosity 0.40 for the printed 0.39",
       "gas density at 1 bar inside f_GL",
@@ -1467,7 +1618,47 @@
       "temperature 20 K (degC read as K) everywhere",
       "gas density frozen at the inlet in both axial routes"
     ],
+    "c12_gap100_P_out_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap800_P_out_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
     "c12_gap_bedmean_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap100_bedmean_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap800_bedmean_LP": [
       "f_GL removed everywhere (the same closure without gas-liquid drag)",
       "Wammes bed porosity 0.40 for the printed 0.39",
       "gas density at 1 bar inside f_GL",
@@ -1494,6 +1685,19 @@
       "pymrm axial route only: source x (1 + 10/n^2)",
       "temperature 20 K (degC read as K) everywhere",
       "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gapratio_min": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gapratio_max": [
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "temperature 20 K (degC read as K) everywhere"
     ],
     "c12_omin_window": [
       "pymrm axial route only: gas density frozen at the inlet",
@@ -1594,6 +1798,13 @@
       "gas viscosity set to the liquid viscosity everywhere",
       "temperature 20 K (degC read as K) everywhere"
     ],
+    "c5_nosol_c_6He": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
     "fig4_sweep_gap": [
       "brentq route only: j_L 1 % high"
     ],
@@ -1606,6 +1817,12 @@
     "mixture_identity": [
       "frictional reading computed without its hydrostatic term"
     ],
+    "id_reading_a_closed_form": [
+      "identity routes only: Eq. 10's A and B x (1 + 1e-6)"
+    ],
+    "id_eq10_limit_rate": [
+      "identity routes only: Eq. 10's A and B x (1 + 1e-6)"
+    ],
     "c9_low21_ymin": [],
     "c9_low21_ymax": [],
     "fig4_n": [],
@@ -1617,8 +1834,8 @@
     "rd_inlet_n": []
   },
   "rows": {
-    "defined": 19,
-    "recorded": 19
+    "defined": 20,
+    "recorded": 20
   },
   "rows_nan": {
     "c8_bt_water_03": [
@@ -1678,6 +1895,13 @@
       "gas viscosity set to the liquid viscosity everywhere",
       "temperature 20 K (degC read as K) everywhere"
     ],
+    "c6_bstat_c_water_pair_03": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c6_bstat_c_water_pair_6": [
+      "gas viscosity set to the liquid viscosity everywhere",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
     "ax_inlet_T0": [
       "gas viscosity set to the liquid viscosity everywhere"
     ],
@@ -1714,6 +1938,9 @@
     "c5_rms_c_03He": [
       "gas viscosity set to the liquid viscosity everywhere"
     ],
+    "c5_rms_c_6He": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
     "c13_T0": [
       "gas viscosity set to the liquid viscosity everywhere"
     ],
@@ -1729,7 +1956,19 @@
     "c12_gap_P_out_T0": [
       "gas viscosity set to the liquid viscosity everywhere"
     ],
+    "c12_gap100_P_out_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap800_P_out_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
     "c12_gap_bedmean_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap100_bedmean_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap800_bedmean_T0": [
       "gas viscosity set to the liquid viscosity everywhere"
     ],
     "c12_radau_T0": [
@@ -1744,7 +1983,19 @@
     "c12_gap_P_out_LP": [
       "gas viscosity set to the liquid viscosity everywhere"
     ],
+    "c12_gap100_P_out_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap800_P_out_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
     "c12_gap_bedmean_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap100_bedmean_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap800_bedmean_LP": [
       "gas viscosity set to the liquid viscosity everywhere"
     ],
     "c12_radau_LP": [
@@ -1757,6 +2008,13 @@
       "gas viscosity set to the liquid viscosity everywhere"
     ],
     "c12_gaps_met": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gapratio_min": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gapratio_max": [
+      "gas density frozen at the inlet in both axial routes",
       "gas viscosity set to the liquid viscosity everywhere"
     ],
     "c12_omin_window": [
