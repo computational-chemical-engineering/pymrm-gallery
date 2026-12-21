@@ -233,27 +233,27 @@
     },
     "k10_sum_order_N0.37": {
       "kind": "bound",
-      "value": 2.0061243599026204,
+      "value": 2.000670823618754,
       "min": 1.9,
       "max": 2.1,
       "basis": "theory",
-      "note": "q 16 -> 32, exact reference"
+      "note": "q 8 -> 16, exact reference"
     },
     "k10_sum_order_N0.039": {
       "kind": "bound",
-      "value": 1.7605230747994896,
+      "value": 1.768510126447306,
       "min": 1.7,
       "max": 1.82,
       "basis": "chosen",
-      "note": "q 16 -> 32, exact reference; band fixed before the run"
+      "note": "q 8 -> 16, exact reference; band fixed before the run"
     },
     "k10_sum_order_tau4.5": {
       "kind": "bound",
-      "value": 1.6868109557248203,
+      "value": 1.7227401195481322,
       "min": 1.62,
       "max": 1.75,
       "basis": "chosen",
-      "note": "q 16 -> 32, exact reference; band fixed before the run"
+      "note": "q 8 -> 16, exact reference; band fixed before the run"
     },
     "k10_sum_self_N0.37": {
       "kind": "value",
@@ -938,36 +938,6 @@
       "kind": "value",
       "value": 1.7227401195481322,
       "rtol": 1e-06
-    },
-    "k10_sum_err32_N0.37": {
-      "kind": "value",
-      "value": 0.0007206008311422263,
-      "rtol": 1e-06
-    },
-    "k10_sum_err32_N0.039": {
-      "kind": "value",
-      "value": 0.005644845532837284,
-      "rtol": 1e-06
-    },
-    "k10_sum_err32_tau4.5": {
-      "kind": "value",
-      "value": 0.00966977784380152,
-      "rtol": 1e-06
-    },
-    "k10_sum_self32_N0.37": {
-      "kind": "value",
-      "value": 1.9988586727252178,
-      "rtol": 0.0001
-    },
-    "k10_sum_self32_N0.039": {
-      "kind": "value",
-      "value": 1.7718414050407059,
-      "rtol": 0.0001
-    },
-    "k10_sum_self32_tau4.5": {
-      "kind": "value",
-      "value": 1.7386406298356187,
-      "rtol": 0.0001
     },
     "ic_m2_ratio_01": {
       "kind": "value",
@@ -2192,24 +2162,6 @@
     "k10_sum_order8_16_tau4.5": [
       "whole aggregate to the lower pivot (ladders)",
       "atol 1e6 times larger in the sum ladder"
-    ],
-    "k10_sum_err32_N0.37": [
-      "whole aggregate to the lower pivot (ladders)"
-    ],
-    "k10_sum_err32_N0.039": [
-      "whole aggregate to the lower pivot (ladders)"
-    ],
-    "k10_sum_err32_tau4.5": [
-      "whole aggregate to the lower pivot (ladders)"
-    ],
-    "k10_sum_self32_N0.37": [
-      "whole aggregate to the lower pivot (ladders)"
-    ],
-    "k10_sum_self32_N0.039": [
-      "whole aggregate to the lower pivot (ladders)"
-    ],
-    "k10_sum_self32_tau4.5": [
-      "whole aggregate to the lower pivot (ladders)"
     ],
     "k11_flip_s": [
       "K11 band 4 % in place of 5 %"

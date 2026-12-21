@@ -474,7 +474,6 @@ class Config:
     xm_scan: tuple = (23, 24, 25, 26, 27, 30, 36)
     lower_only: bool = False      # defect in the ladders: whole aggregate to the lower pivot
     ladder_q: tuple = (1, 2, 4, 8, 16)   # nested sum-kernel ladder s = 2^(1/q) of the claims
-    check_q32: bool = True        # also solve q = 32: the K10 orders (q = 16 to 32) and the independent check table
     s_fine: tuple = (1.5, 1.25, 1.1, 1.05)
     k11_band: float = 0.05        # CHOSEN band of K11
     s_prod: float = 2.0           # grid of the product study (defect: 1.15)
@@ -927,7 +926,7 @@ def study_sum_jac(cfg, B, CV):
 
 
 def study_sum_ladder(cfg, B, CV):
-    """C3 ladder, K10 (sum): nested grids s = 2^(1/q), q = 1..32, at the three states."""
+    """C3 ladder, K10 (sum): nested grids s = 2^(1/q), q = 1..16, at the three states."""
     ss = states_sum(cfg)
     from pymrm import checks
     times = tuple(t / 2.0 for _, t in ss)
@@ -949,17 +948,6 @@ def study_sum_ladder(cfg, B, CV):
                                 atol_scale=0.01, lower_only=cfg.lower_only)
             for c, (lab, tau) in enumerate(ss):
                 tol[lab] = abs(a2.moment(s2.y[:, c], 2) / sum_moments(tau)[2] - M2[lab][-1])
-    if cfg.check_q32:   # the q = 32 level: the K10 verdicts (q = 16 to 32) and the check-table rows
-        x = grid_for(1e-3, 1e8, q=32, top="ceil")
-        agg, sol = _agg_solve(x, "sum", "01", project_eq44(x, "01"), times, cfg, rtol=cfg.rtol_ladder,
-                              lower_only=cfg.lower_only)
-        e32 = {lab: agg.moment(sol.y[:, c], 2) / sum_moments(tau)[2] - 1.0
-               for c, (lab, tau) in enumerate(ss)}
-        for lab, _ in ss:
-            CV[f"C3_sum_q32_p01_M2err_{lab}"] = e32[lab]
-            CV[f"C3_sum_order_{lab}_q16_32"] = np.log2(errs[lab][-1] / e32[lab])
-            e = errs[lab][-2:] + [e32[lab]]
-            CV[f"C3_sum_selfconv_{lab}_q8_16_32"] = np.log2((e[0] - e[1]) / (e[1] - e[2]))
     for lab, _ in ss:
         es = errs[lab]
         for j in range(len(qs) - 1):
@@ -971,10 +959,7 @@ def study_sum_ladder(cfg, B, CV):
         B[f"k10_sum_order4_8_{lab}"] = CV[f"C3_sum_order_{lab}_q{a}_{b}"]
         B[f"k10_sum_order8_16_{lab}"] = CV[f"C3_sum_order_{lab}_q{b}_{c}"]
         B[f"k10_sum_self_{lab}"] = CV[f"C3_sum_selfconv_{lab}_q{a}_{b}_{c}"]
-        if cfg.check_q32:
-            B[f"k10_sum_order_{lab}"] = CV[f"C3_sum_order_{lab}_q16_32"]   # the K10 verdict
-            B[f"k10_sum_self32_{lab}"] = CV[f"C3_sum_selfconv_{lab}_q8_16_32"]
-            B[f"k10_sum_err32_{lab}"] = e32[lab]
+        B[f"k10_sum_order_{lab}"] = B[f"k10_sum_order8_16_{lab}"]   # the K10 verdict
         B[f"k10_sum_err_finest_{lab}"] = es[-1]
         B[f"k10_sum_errs_{lab}"] = np.array(es)
         B[f"k10_companion_{lab}"] = abs(es[-1]) / max(tol[lab], 1e-300)

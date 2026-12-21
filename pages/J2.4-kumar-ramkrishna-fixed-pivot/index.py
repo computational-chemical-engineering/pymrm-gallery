@@ -554,33 +554,31 @@ say("**The end time.** The (0,1) over-prediction at the end of Fig. 9 is <<e:.2f
 #
 # The order is measured two ways: against the exact (closed-form) reference, $p = \log_2(e_q/e_{2q})$, and as
 # a self-convergence order from three levels (`checks.observed_orders`), which needs no reference. The bands
-# of K10 apply to the first, between $q = 16$ and $q = 32$ (CHOSEN, fixed before the run). The orders between
-# $q = 4$ and 8 and between $q = 8$ and 16 and the self-convergence orders from $(4, 8, 16)$ and
-# $(8, 16, 32)$ are reported without a verdict. The error table lists $q = 1$ to 16 and the $q = 32$ level;
-# the companion bound below refers to the ladder $q = 1$ to 16.
+# of K10 apply to the first, between $q = 8$ and $q = 16$ (CHOSEN; the plan's stop rule for a run over three
+# minutes: the bands apply to the order between $q = 8$ and 16). The orders between $q = 4$ and 8 and the
+# self-convergence orders from $(4, 8, 16)$ are reported without a verdict. The error table lists $q = 1$ to 16;
+# the companion bound below refers to the same ladder.
 
 # %%
 print(f"{'q':>3s} " + " ".join(f"{lab:>12s}" for lab, _ in M.STATES_SUM) + f" {'const N0.074':>13s}")
 for n, q in enumerate(C0.ladder_q):
     c = f"{B['k10_const_errs'][n]:13.4g}" if n < 4 else ""
     print(f"{q:3d} " + " ".join(f"{B[f'k10_sum_errs_{lab}'][n]:12.4g}" for lab, _ in M.STATES_SUM) + " " + c)
-print(f"{32:3d} " + " ".join(f"{B[f'k10_sum_err32_{lab}']:12.4g}" for lab, _ in M.STATES_SUM))
 _L = [lab for lab, _ in M.STATES_SUM]
-say("Order against the exact reference, $q = 16 \\to 32$: <<a:.3f>> ($N/N_0 = 0.37$, band [1.9, 2.1]), "
+say("Order against the exact reference, $q = 8 \\to 16$: <<a:.3f>> ($N/N_0 = 0.37$, band [1.9, 2.1]), "
     "<<b:.3f>> (0.039, band [1.70, 1.82]), <<c:.3f>> ($\\tau = 4.5$, band [1.62, 1.75]); constant kernel "
     "$q = 4 \\to 8$: <<d:.3f>> (band [1.9, 2.1]). Reported without a verdict, orders against the exact reference "
     "at the three sum-kernel states: $q = 4 \\to 8$ <<o48a:.3f>>, <<o48b:.3f>>, <<o48c:.3f>>; $q = 8 \\to 16$ "
     "<<o816a:.3f>>, <<o816b:.3f>>, <<o816c:.3f>>. Self-convergence orders from $q = 4, 8, 16$: <<e:.3f>>, "
-    "<<f:.3f>>, <<g:.3f>>; from $q = 8, 16, 32$: <<e2:.3f>>, <<f2:.3f>>, <<g2:.3f>>. At $\\tau = 4.5$ the order "
-    "is still falling over $q = 4 \\to 8 \\to 16 \\to 32$ (<<o48c:.3f>>, <<o816c:.3f>>, <<c:.3f>>), so the "
+    "<<f:.3f>>, <<g:.3f>>. At $\\tau = 4.5$ the order "
+    "is still falling over $q = 4 \\to 8 \\to 16$ (<<o48c:.3f>>, <<o816c:.3f>>), so the "
     "second-order range has not been reached there. The numbers-and-mass error converges at second order early "
     "on and more slowly late for the sum kernel; the page measures that the order falls with time and says "
     "nothing about why. The errors at $q = 16$ exceed the integration error estimate at $q = 8$ (rtol "
     "$10^{-12}$, atol/100) at least <<h:.1e>>-fold.",
     a=B["k10_sum_order_N0.37"], b=B["k10_sum_order_N0.039"], c=B["k10_sum_order_tau4.5"],
     d=B["k10_const_order"], e=B["k10_sum_self_N0.37"], f=B["k10_sum_self_N0.039"],
-    g=B["k10_sum_self_tau4.5"], e2=B["k10_sum_self32_N0.37"], f2=B["k10_sum_self32_N0.039"],
-    g2=B["k10_sum_self32_tau4.5"], h=B["k10_companion_min"],
+    g=B["k10_sum_self_tau4.5"], h=B["k10_companion_min"],
     **{f"o48{k}": B[f"k10_sum_order4_8_{l}"] for k, l in zip("abc", _L)},
     **{f"o816{k}": B[f"k10_sum_order8_16_{l}"] for k, l in zip("abc", _L)})
 
@@ -738,11 +736,11 @@ SPEC = [  # (name, kind, options)
     ("k9_p02_M2r_36", "value", V6),
     ("fig9_mono_p01_44", "value", V6), ("fig9_mono_p01_26", "value", V6), ("fig9_mono_p02_44", "value", V6),
     ("k10_const_order", "bound", dict(min=1.9, max=2.1, basis="theory", note="q 4 -> 8, exact reference")),
-    ("k10_sum_order_N0.37", "bound", dict(min=1.9, max=2.1, basis="theory", note="q 16 -> 32, exact reference")),
+    ("k10_sum_order_N0.37", "bound", dict(min=1.9, max=2.1, basis="theory", note="q 8 -> 16, exact reference")),
     ("k10_sum_order_N0.039", "bound", dict(min=1.70, max=1.82, basis="chosen",
-                                            note="q 16 -> 32, exact reference; band fixed before the run")),
+                                            note="q 8 -> 16, exact reference; band fixed before the run")),
     ("k10_sum_order_tau4.5", "bound", dict(min=1.62, max=1.75, basis="chosen",
-                                            note="q 16 -> 32, exact reference; band fixed before the run")),
+                                            note="q 8 -> 16, exact reference; band fixed before the run")),
     ("k10_sum_self_N0.37", "value", dict(rtol=1e-4)), ("k10_sum_self_N0.039", "value", dict(rtol=1e-4)),
     ("k10_sum_self_tau4.5", "value", dict(rtol=1e-4)),
     ("k10_companion_min", "bound", dict(min=1e3, basis="tolerance",
@@ -783,8 +781,7 @@ SPEC += [(f"k9_M2r_{e}", "value", V6) for e in C0.xm_scan[1:]] + [("k9_M2r_top",
 SPEC += [(f"k9_leak_{e}", "value", V6) for e in C0.xm_scan[1:]]
 SPEC += [(f"k10_sum_errs_{lab}_{i}", "value", V6) for lab, _ in M.STATES_SUM for i in range(len(C0.ladder_q))]
 SPEC += [(f"k10_const_errs_{i}", "value", V6) for i in range(4)]
-SPEC += [(f"k10_sum_{n}_{lab}", "value", V6) for n in ("order4_8", "order8_16", "err32") for lab, _ in M.STATES_SUM]
-SPEC += [(f"k10_sum_self32_{lab}", "value", dict(rtol=1e-4)) for lab, _ in M.STATES_SUM]
+SPEC += [(f"k10_sum_{n}_{lab}", "value", V6) for n in ("order4_8", "order8_16") for lab, _ in M.STATES_SUM]
 SPEC += [(f"ic_{n}", "value", V6) for n in ("m2_ratio_01", "m0_ratio_12", "m1_ratio_02")]
 SPEC += [("k8_ratio_vs_proj", "value", V6), ("k8_corner_ratio_hiN", "value", V6), ("k8_corner_ratio_loN", "value", V6),
          ("k8_corner_ratio_min", "bound", dict(min=10.0, basis="chosen", note="the K8 threshold at the half-unit corners")),
@@ -849,7 +846,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("largest sum-kernel pivot 2^30", replace(C0, xm_sum=30), ("sum_xm", "fig9")),
     ("whole aggregate to the lower pivot (ladders)", replace(C0, lower_only=True),
      ("const_ladder", "sum_ladder")),
-    ("atol 1e6 times larger in the sum ladder", replace(C0, atol_ladder=1e6, check_q32=False), ("sum_ladder",)),
+    ("atol 1e6 times larger in the sum ladder", replace(C0, atol_ladder=1e6), ("sum_ladder",)),
     ("s = 1.1 in place of 1.05", replace(C0, s_fine=(1.5, 1.25, 1.1, 1.1)), ("sum_fine",)),
     ("K11 band 4 % in place of 5 %", replace(C0, k11_band=0.04), ("sum_flip",)),
     ("K11 band 15 % (no flip between s = 1.05 and 1.1)", replace(C0, k11_band=0.15), ("sum_flip",)),

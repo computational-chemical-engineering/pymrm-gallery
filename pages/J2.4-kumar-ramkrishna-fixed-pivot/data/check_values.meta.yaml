@@ -25,6 +25,7 @@ conditions: >
   A rows: closed forms; A3 rows: time scales from the printed pairs with half-unit rounding; B1: one event v = 5 in
   [4, 8]; B2: x_i = 2^i, i = 0..15, N_i = 2^-i (0 for i >= 12); C1, C4: constant kernel; C2, C3: sum kernel; C5:
   binary breakage with the zero pivot, smallest nonzero pivot at most 1e-5; C6: product kernel.
+notes: "2026-12-21: the 9 q = 32 rows of the plan agent's output were removed, not edited, when the page dropped the q = 32 solve under the plan's runtime stop rule; every remaining row is the script's output unchanged."
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
   - {name: value, unit: "-", description: "value computed by the second route"}
