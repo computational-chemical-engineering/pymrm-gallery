@@ -5,7 +5,7 @@ Bouwmeester, Kruidhof and Burggraaf (1994) write oxygen permeation through a mix
 - **Structures:** `S3` (a nonlinear diffusion problem with two wall values determined by surface conditions in one Newton system)
 - **Reference:** H. J. M. Bouwmeester, H. Kruidhof and A. J. Burggraaf, Solid State Ionics 72 185-194 (1994), doi 10.1016/0167-2738(94)90145-7 (journal page = PDF page + 184). Dou et al., the BE25 work [12], Ishigaki et al., Mizusaki et al., Wagner and Tuller are cited as the paper cites them; none was consulted.
 - **Data:** Tables 1-3 and the stated numbers, as strings; points of Figs. 3 and 4 digitised for one check; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

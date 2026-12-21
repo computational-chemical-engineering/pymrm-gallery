@@ -6600,7 +6600,7 @@ models:
       increases that thickness by a factor of 316 <!-- claim: spread_D_over_C --> (an identity of the model class),
       and none of the four readings shown gives the measured values.
     section: H
-    status: planned
+    status: published
     page: pages/H1.10-bouwmeester-oxygen-membrane-characteristic-thickness/
     tier: T1
     priority: P2
