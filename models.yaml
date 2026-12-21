@@ -7375,6 +7375,30 @@ models:
       the batch model and the three rates are the page's own choices.
     related: [J2.1, J2.2, J2.6, J2.7]
 
+  - id: J2.4
+    slug: kumar-ramkrishna-fixed-pivot
+    title: "Kumar and Ramkrishna (1996): the fixed pivot and the two moments it keeps"
+    description: >
+      The fixed pivot technique for aggregation and breakage population balances, rebuilt from the
+      paper alone: which two moments each preserved pair keeps exactly, the sign and order of the error
+      it moves into the third, its reduction to Hounslow's equations, and the paper's own claims for the
+      constant, sum and product kernels and binary breakage at its printed degrees of aggregation.
+    section: J
+    status: planned
+    page: pages/J2.4-kumar-ramkrishna-fixed-pivot/
+    tier: T1
+    priority: P2
+    structures: [S11]
+    phases: [gas-solid, liquid-solid]
+    reference:
+      authors: ["Kumar, S.", "Ramkrishna, D."]
+      year: 1996
+      container: "Chemical Engineering Science 51(8), 1311-1332"
+      doi: 10.1016/0009-2509(96)88489-2
+    pymrm_api: [checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: digitised, status: complete}
+    related: [J2.1, J2.6, J2.7]
+
   - id: J2.6
     slug: smoluchowski-coagulation-kinetics
     title: "Smoluchowski (1917): coagulation kinetics and Zsigmondy's counts"

@@ -1,0 +1,39 @@
+dataset_id: kumar-1996-fig8-late
+title: "Kumar and Ramkrishna (1996), Fig. 8, the last three symbol columns of M2(t), constant kernel, s = 2, DIGITISED"
+status: complete
+source:
+  authors: ["Kumar, S.", "Ramkrishna, D."]
+  year: 1996
+  title: "On the solution of population balance equations by discretization - I. A fixed pivot technique"
+  container: "Chemical Engineering Science 51(8), 1311-1332"
+  doi: 10.1016/0009-2509(96)88489-2
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+  figure: "Fig. 8, p. 1325 (PDF page 15): M2(t) for the constant kernel, s = 2; analytical line, numbers and mass (diamond), mass and v^2 (+, on the line), numbers and v^2 (square)"
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads (model output drawn by the paper), not data."
+acquisition:
+  method: digitised
+  figure: "Fig. 8, p. 1325 (PDF page 15)"
+  date: 2026-12-21
+  tool: "pdftoppm -r 300 grey render and the planner's script digitise_kumar.py (kept in the build notes, gallery-sweep-notes/j24_data/, not in the repository)"
+  resolution: "300 ppi; frame top y = 245 (M2 = 1000), bottom y = 1394 (M2 = 0.1), 287.25 px per decade; time ticks 1e2 at x = 885.5 and 1e5 at x = 1614 (242.83 px per decade)"
+  procedure: >-
+    Symbol centres from dark-pixel components; the analytic value is read on the line at the symbol column. The
+    ratios symbol/line at one column need no time calibration.
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
+  estimated_error: "about 1 px (0.8 % in M2) for symbol centres; about 2 px for the line value at a column"
+use: >-
+  DIGITISED READING only: the ratios diamond/line and square/line at the three columns are compared with the page's
+  ratios at the same M2/M2(0) of the line, under two readings of the unprinted initial condition (K7).
+columns:
+- {name: series, unit: "-", description: "analytic_line, diamond (numbers and mass) or square (numbers and v^2)"}
+- {name: preserved_pair, unit: "-", description: "preserved pair of the series"}
+- {name: x_px, unit: px, description: "symbol centre or line read, column"}
+- {name: y_px, unit: px, description: "symbol centre or line read, row"}
+- {name: t, unit: "-", description: "time read (the paper's time unit is not printed)"}
+- {name: M2, unit: "-", description: "second moment read (the paper's normalisation is not printed)"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

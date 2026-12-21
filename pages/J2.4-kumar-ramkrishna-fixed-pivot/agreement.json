@@ -1,0 +1,1584 @@
+{
+  "page": "J2.4",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "a1_moment_gap": {
+      "kind": "bound",
+      "value": 8.032685627767933e-12,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "quad epsrel 1e-12, five moments, two T"
+    },
+    "a1_pde_residual": {
+      "kind": "bound",
+      "value": 1.0870823025555402e-10,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "central difference in T, h = 1e-4"
+    },
+    "a2_pde_residual": {
+      "kind": "bound",
+      "value": 5.2773467953080253e-08,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "central difference in t, h = 1e-5"
+    },
+    "a2_quadrature_gap": {
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "quad epsrel 1e-12"
+    },
+    "a2_N_t10": {
+      "kind": "value",
+      "value": 5.604993210062617,
+      "rtol": 1e-06
+    },
+    "a2_N_t3e4": {
+      "kind": "value",
+      "value": 306.99801238394656,
+      "rtol": 1e-06
+    },
+    "k1_n_overlap": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.0079038996735218,
+      "min_margin": 0.001
+    },
+    "k2_identity": {
+      "kind": "bound",
+      "value": 1.3205748405536365e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "note": "Eq. 21 makes the two rates Eq. 12"
+    },
+    "k3_formula_gap": {
+      "kind": "bound",
+      "value": 3.2550247957585036e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "note": "page derivation against the weights"
+    },
+    "k3_n_sign": {
+      "kind": "exact",
+      "value": 3600
+    },
+    "k3_e01": {
+      "kind": "value",
+      "value": 3.0,
+      "rtol": 1e-06
+    },
+    "k3_e02": {
+      "kind": "value",
+      "value": -0.25,
+      "rtol": 1e-06
+    },
+    "k3_e12": {
+      "kind": "value",
+      "value": 0.09375,
+      "rtol": 1e-06
+    },
+    "k4_eq15i_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-13,
+      "basis": "identity",
+      "note": "Eq. 15 with j = i against Eq. 42, s = 2"
+    },
+    "k4_printed_gap_min": {
+      "kind": "bound",
+      "value": 0.15179100833594922,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "Eq. 15 as printed departs"
+    },
+    "k4_printed_dM1_min": {
+      "kind": "value",
+      "value": 20.0009765625,
+      "rtol": 1e-06
+    },
+    "k5_eq14_dM1": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-13,
+      "basis": "identity",
+      "note": "Eq. 14 keeps mass"
+    },
+    "k5_dM0_gap_min": {
+      "kind": "value",
+      "value": 0.0017293294270832593,
+      "rtol": 1e-06
+    },
+    "k6_exact_dev": {
+      "kind": "bound",
+      "value": 3.527256398072609e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "moments exact in time per pair: IC tail 4.8e-7 of N0 and Radau rtol"
+    },
+    "k6_p12_M2_dev": {
+      "kind": "bound",
+      "value": 3.1002689304671094e-10,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "closure R7; floor IC tail and rtol"
+    },
+    "k7_eq44_diamond_dev": {
+      "kind": "bound",
+      "value": 0.00610877801892773,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "2 % about two pixels"
+    },
+    "k7_mono_diamond_dev": {
+      "kind": "bound",
+      "value": 0.006094615001101089,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "2 % about two pixels"
+    },
+    "k8_ratio_0039": {
+      "kind": "bound",
+      "value": 14.699741843076813,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "more than an order of magnitude"
+    },
+    "k8_factor_end": {
+      "kind": "bound",
+      "value": 8.129367769487875,
+      "min": 5.0,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "nearly an order of magnitude"
+    },
+    "k8_p12_dev": {
+      "kind": "bound",
+      "value": 1.3796224163087345e-09,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "closure R7; floor IC tail and rtol"
+    },
+    "k8_n_roots": {
+      "kind": "exact",
+      "value": 1
+    },
+    "k8_tau_cross": {
+      "kind": "value",
+      "value": 2.817456030816206,
+      "rtol": 1e-06
+    },
+    "k8_N_cross": {
+      "kind": "value",
+      "value": 0.05975777143227509,
+      "rtol": 1e-06
+    },
+    "k9_change": {
+      "kind": "bound",
+      "value": 0.0020502643914084295,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "2^36 to the production 2^44"
+    },
+    "k9_M2r_23": {
+      "kind": "value",
+      "value": 16.18737059032323,
+      "rtol": 1e-06
+    },
+    "k9_leak_23": {
+      "kind": "value",
+      "value": 0.021911902973635766,
+      "rtol": 1e-06
+    },
+    "k9_p02_M2r_26": {
+      "kind": "value",
+      "value": 0.12298886664452523,
+      "rtol": 1e-06
+    },
+    "k9_p02_M2r_36": {
+      "kind": "value",
+      "value": 0.1230107957678487,
+      "rtol": 1e-06
+    },
+    "fig9_mono_p01_44": {
+      "kind": "value",
+      "value": 37.429585097234806,
+      "rtol": 1e-06
+    },
+    "fig9_mono_p01_26": {
+      "kind": "value",
+      "value": 31.818792517597032,
+      "rtol": 1e-06
+    },
+    "fig9_mono_p02_44": {
+      "kind": "value",
+      "value": 0.18223666825581022,
+      "rtol": 1e-06
+    },
+    "k10_const_order": {
+      "kind": "bound",
+      "value": 2.0212442124218257,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "q 4 -> 8, exact reference"
+    },
+    "k10_sum_order_N0.37": {
+      "kind": "bound",
+      "value": 2.000670823618754,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "q 8 -> 16, exact reference"
+    },
+    "k10_sum_order_N0.039": {
+      "kind": "bound",
+      "value": 1.768510126447306,
+      "min": 1.7,
+      "max": 1.82,
+      "basis": "chosen",
+      "note": "q 8 -> 16, exact reference; band fixed before the run"
+    },
+    "k10_sum_order_tau4.5": {
+      "kind": "bound",
+      "value": 1.7227401195481322,
+      "min": 1.62,
+      "max": 1.75,
+      "basis": "chosen",
+      "note": "q 8 -> 16, exact reference; band fixed before the run"
+    },
+    "k10_sum_self_N0.37": {
+      "kind": "value",
+      "value": 2.027894605473852,
+      "rtol": 0.0001
+    },
+    "k10_sum_self_N0.039": {
+      "kind": "value",
+      "value": 1.9117833634906907,
+      "rtol": 0.0001
+    },
+    "k10_sum_self_tau4.5": {
+      "kind": "value",
+      "value": 1.9416458756083739,
+      "rtol": 0.0001
+    },
+    "k10_companion_min": {
+      "kind": "bound",
+      "value": 21675885.585795738,
+      "min": 1000.0,
+      "basis": "tolerance",
+      "note": "finest error over the integration error estimate at q = 8"
+    },
+    "k11_err_last": {
+      "kind": "bound",
+      "value": 0.03827296502023625,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "s = 1.05, 5 % band"
+    },
+    "k11_flip_s": {
+      "kind": "value",
+      "value": 1.0586487238624387,
+      "rtol": 0.0001
+    },
+    "k11_n_roots": {
+      "kind": "exact",
+      "value": 1
+    },
+    "k12_M2_dev": {
+      "kind": "bound",
+      "value": 2.4091839634365897e-13,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "closure R7, pairs with v^2"
+    },
+    "k12_p01_M2r": {
+      "kind": "value",
+      "value": 1.1992863817445925,
+      "rtol": 1e-06
+    },
+    "k12_M2r_08_xM1e6": {
+      "kind": "value",
+      "value": 2.7208853043122794,
+      "rtol": 1e-06
+    },
+    "k12_loss_min": {
+      "kind": "bound",
+      "value": 0.003922455687800586,
+      "min": 0.001,
+      "basis": "chosen",
+      "note": "mass lost before t = 1/6"
+    },
+    "k12_loss_change": {
+      "kind": "bound",
+      "value": 0.0011642696697387045,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "x_M 1e6 against 1e10"
+    },
+    "k12_loss_1e6": {
+      "kind": "value",
+      "value": 0.003927027807168693,
+      "rtol": 1e-06
+    },
+    "k12_loss_1e10": {
+      "kind": "value",
+      "value": 0.003922455687800586,
+      "rtol": 1e-06
+    },
+    "k13_number_identity": {
+      "kind": "bound",
+      "value": 3.9603395208971717e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "note": "zero pivot, Eq. 33"
+    },
+    "k13_mass_identity": {
+      "kind": "bound",
+      "value": 1.5170554613733162e-16,
+      "max": 1e-13,
+      "basis": "identity",
+      "note": "zero pivot, Eq. 33"
+    },
+    "k13_s3_ratio_max": {
+      "kind": "bound",
+      "value": 1.0564046387009556,
+      "max": 1.06,
+      "basis": "chosen",
+      "note": "within 6 %"
+    },
+    "k13_order": {
+      "kind": "bound",
+      "value": 2.000404375717619,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "q 4 -> 8 at t = 3e4"
+    },
+    "ic_number_lost": {
+      "kind": "value",
+      "value": 4.7652683100215754e-07,
+      "rtol": 1e-06
+    },
+    "ic_mass_lost": {
+      "kind": "value",
+      "value": 1.5510678666173538e-10,
+      "rtol": 1e-06
+    },
+    "int_err_test": {
+      "kind": "bound",
+      "value": 9.856894189752552e-10,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "rtol 1e-10 against 1e-12, atol/100"
+    },
+    "test_value": {
+      "kind": "value",
+      "value": 14.699741843076813,
+      "rtol": 1e-06
+    },
+    "jac_rel_err": {
+      "kind": "bound",
+      "value": 2.181398630685437e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "central differences, eps^(1/3)"
+    },
+    "k1_const_lo": {
+      "kind": "value",
+      "value": 2.4845637583892617,
+      "rtol": 1e-09
+    },
+    "k1_const_hi": {
+      "kind": "value",
+      "value": 2.52108843537415,
+      "rtol": 1e-09
+    },
+    "k4_gap_const": {
+      "kind": "value",
+      "value": 0.25006105006105006,
+      "rtol": 1e-06
+    },
+    "k4_dM1_const": {
+      "kind": "value",
+      "value": -20.0009765625,
+      "rtol": 1e-06
+    },
+    "k5_dM0_gap_const": {
+      "kind": "value",
+      "value": 0.23622688260050895,
+      "rtol": 1e-06
+    },
+    "k1_sum_lo": {
+      "kind": "value",
+      "value": 0.04971468626269324,
+      "rtol": 1e-09
+    },
+    "k1_sum_hi": {
+      "kind": "value",
+      "value": 0.05010918519520613,
+      "rtol": 1e-09
+    },
+    "k4_gap_sum": {
+      "kind": "value",
+      "value": 0.15179100833594922,
+      "rtol": 1e-06
+    },
+    "k4_dM1_sum": {
+      "kind": "value",
+      "value": -8232.0,
+      "rtol": 1e-06
+    },
+    "k5_dM0_gap_sum": {
+      "kind": "value",
+      "value": 0.019343538948031203,
+      "rtol": 1e-06
+    },
+    "k1_prod_lo": {
+      "kind": "value",
+      "value": 0.0024833333333333335,
+      "rtol": 1e-09
+    },
+    "k1_prod_hi": {
+      "kind": "value",
+      "value": 0.002516666666666663,
+      "rtol": 1e-09
+    },
+    "k4_gap_prod": {
+      "kind": "value",
+      "value": 0.9166666666666666,
+      "rtol": 1e-06
+    },
+    "k4_dM1_prod": {
+      "kind": "value",
+      "value": -40962.0,
+      "rtol": 1e-06
+    },
+    "k5_dM0_gap_prod": {
+      "kind": "value",
+      "value": 0.0017293294270832593,
+      "rtol": 1e-06
+    },
+    "k6_p01_M2_N0.074": {
+      "kind": "value",
+      "value": 1.2470480350486677,
+      "rtol": 1e-06
+    },
+    "k6_p01_M2_N8e-4": {
+      "kind": "value",
+      "value": 1.261095761300036,
+      "rtol": 1e-06
+    },
+    "k6_p12_M0_N0.074": {
+      "kind": "value",
+      "value": 1.080127127640796,
+      "rtol": 1e-06
+    },
+    "k6_p12_M0_N8e-4": {
+      "kind": "value",
+      "value": 1.0772019370630541,
+      "rtol": 1e-06
+    },
+    "k6_p02_M1_N0.074": {
+      "kind": "value",
+      "value": 0.7971745574787432,
+      "rtol": 1e-06
+    },
+    "k6_p02_M1_N8e-4": {
+      "kind": "value",
+      "value": 0.5838558916262228,
+      "rtol": 1e-06
+    },
+    "k6_p02_M2_N0.074": {
+      "kind": "value",
+      "value": 0.7303090808897724,
+      "rtol": 1e-06
+    },
+    "k6_p02_M2_N8e-4": {
+      "kind": "value",
+      "value": 0.39490785298066006,
+      "rtol": 1e-06
+    },
+    "k7_eq44_square_dev_lo": {
+      "kind": "value",
+      "value": -0.0576178476048006,
+      "rtol": 1e-06
+    },
+    "k7_eq44_square_dev_hi": {
+      "kind": "value",
+      "value": -0.04307669435407935,
+      "rtol": 1e-06
+    },
+    "k7_mono_square_dev_lo": {
+      "kind": "value",
+      "value": 0.09166861555574157,
+      "rtol": 1e-06
+    },
+    "k7_mono_square_dev_hi": {
+      "kind": "value",
+      "value": 0.10432330017242064,
+      "rtol": 1e-06
+    },
+    "c2_p01_M2r_N0.37": {
+      "kind": "value",
+      "value": 2.0941406727138157,
+      "rtol": 1e-06
+    },
+    "c2_p01_M2r_tau4.5": {
+      "kind": "value",
+      "value": 46.5309491098253,
+      "rtol": 1e-06
+    },
+    "c2_p02_M2r_N0.37": {
+      "kind": "value",
+      "value": 0.84299673590438,
+      "rtol": 1e-06
+    },
+    "c2_p02_M2r_N0.039": {
+      "kind": "value",
+      "value": 0.2991032651960081,
+      "rtol": 1e-06
+    },
+    "c2_p02_M2r_tau4.5": {
+      "kind": "value",
+      "value": 0.12301079596291864,
+      "rtol": 1e-06
+    },
+    "c2_p12_M0r_N0.37": {
+      "kind": "value",
+      "value": 1.1593433845845207,
+      "rtol": 1e-06
+    },
+    "c2_p12_M0r_N0.039": {
+      "kind": "value",
+      "value": 1.261918703016679,
+      "rtol": 1e-06
+    },
+    "c2_p12_M0r_tau4.5": {
+      "kind": "value",
+      "value": 1.2837804214189268,
+      "rtol": 1e-06
+    },
+    "c2_p02_M0r_N0.37": {
+      "kind": "value",
+      "value": 1.0891478701084416,
+      "rtol": 1e-06
+    },
+    "c2_p02_M0r_N0.039": {
+      "kind": "value",
+      "value": 1.8284757965343108,
+      "rtol": 1e-06
+    },
+    "c2_p02_M0r_tau4.5": {
+      "kind": "value",
+      "value": 2.851203258587782,
+      "rtol": 1e-06
+    },
+    "c2_p02_M1_N0.37": {
+      "kind": "value",
+      "value": 0.8658951804372267,
+      "rtol": 1e-06
+    },
+    "c2_p02_M1_N0.039": {
+      "kind": "value",
+      "value": 0.6848191458000068,
+      "rtol": 1e-06
+    },
+    "c2_p02_M1_tau4.5": {
+      "kind": "value",
+      "value": 0.6103144093519581,
+      "rtol": 1e-06
+    },
+    "c2_exact_dev": {
+      "kind": "bound",
+      "value": 4.763740359958746e-07,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "sum kernel: (0,1) M0, M1 and (1,2) M1, M2 exact in time; IC tail, rtol"
+    },
+    "b2_ratio_const": {
+      "kind": "value",
+      "value": 1.388885498046875,
+      "rtol": 1e-06
+    },
+    "b2_ratio_sum": {
+      "kind": "value",
+      "value": 1.4029066595839057,
+      "rtol": 1e-06
+    },
+    "b2_ratio_prod": {
+      "kind": "value",
+      "value": 1.2220867939549258,
+      "rtol": 1e-06
+    },
+    "k7_eq44_p01_0": {
+      "kind": "value",
+      "value": 1.2562552684979622,
+      "rtol": 1e-06
+    },
+    "k7_eq44_p01_1": {
+      "kind": "value",
+      "value": 1.258683684115685,
+      "rtol": 1e-06
+    },
+    "k7_eq44_p01_2": {
+      "kind": "value",
+      "value": 1.2602021728030863,
+      "rtol": 1e-06
+    },
+    "k7_eq44_p02_0": {
+      "kind": "value",
+      "value": 0.6337725976390256,
+      "rtol": 1e-06
+    },
+    "k7_eq44_p02_1": {
+      "kind": "value",
+      "value": 0.5786998616954889,
+      "rtol": 1e-06
+    },
+    "k7_eq44_p02_2": {
+      "kind": "value",
+      "value": 0.5120473258936146,
+      "rtol": 1e-06
+    },
+    "k7_mono_p01_0": {
+      "kind": "value",
+      "value": 1.250844101226498,
+      "rtol": 1e-06
+    },
+    "k7_mono_p01_1": {
+      "kind": "value",
+      "value": 1.255915510433683,
+      "rtol": 1e-06
+    },
+    "k7_mono_p01_2": {
+      "kind": "value",
+      "value": 1.2590746133978334,
+      "rtol": 1e-06
+    },
+    "k7_mono_p02_0": {
+      "kind": "value",
+      "value": 0.7313959671106064,
+      "rtol": 1e-06
+    },
+    "k7_mono_p02_1": {
+      "kind": "value",
+      "value": 0.6694004735752636,
+      "rtol": 1e-06
+    },
+    "k7_mono_p02_2": {
+      "kind": "value",
+      "value": 0.5931627566763216,
+      "rtol": 1e-06
+    },
+    "k9_M2r_24": {
+      "kind": "value",
+      "value": 21.747112972498268,
+      "rtol": 1e-06
+    },
+    "k9_M2r_25": {
+      "kind": "value",
+      "value": 27.269910524138986,
+      "rtol": 1e-06
+    },
+    "k9_M2r_26": {
+      "kind": "value",
+      "value": 32.253726505265,
+      "rtol": 1e-06
+    },
+    "k9_M2r_27": {
+      "kind": "value",
+      "value": 36.4013503236331,
+      "rtol": 1e-06
+    },
+    "k9_M2r_30": {
+      "kind": "value",
+      "value": 43.660296510488536,
+      "rtol": 1e-06
+    },
+    "k9_M2r_36": {
+      "kind": "value",
+      "value": 46.43574355831912,
+      "rtol": 1e-06
+    },
+    "k9_M2r_top": {
+      "kind": "value",
+      "value": 46.530949109825315,
+      "rtol": 1e-06
+    },
+    "k9_leak_24": {
+      "kind": "value",
+      "value": 0.01044980913030058,
+      "rtol": 1e-06
+    },
+    "k9_leak_25": {
+      "kind": "value",
+      "value": 0.004582099925287797,
+      "rtol": 1e-06
+    },
+    "k9_leak_26": {
+      "kind": "value",
+      "value": 0.0018683907645282716,
+      "rtol": 1e-06
+    },
+    "k9_leak_27": {
+      "kind": "value",
+      "value": 0.000716074772005415,
+      "rtol": 1e-06
+    },
+    "k9_leak_30": {
+      "kind": "value",
+      "value": 2.99703133376239e-05,
+      "rtol": 1e-06
+    },
+    "k9_leak_36": {
+      "kind": "value",
+      "value": 1.911351954486662e-08,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_N0.37_0": {
+      "kind": "value",
+      "value": 1.0941406727138157,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_N0.37_1": {
+      "kind": "value",
+      "value": 0.20369258033424775,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_N0.37_2": {
+      "kind": "value",
+      "value": 0.04702014955183875,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_N0.37_3": {
+      "kind": "value",
+      "value": 0.011584046586654129,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_N0.37_4": {
+      "kind": "value",
+      "value": 0.0028946653736350303,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_N0.039_0": {
+      "kind": "value",
+      "value": 13.699741843076813,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_N0.039_1": {
+      "kind": "value",
+      "value": 1.1299041426484644,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_N0.039_2": {
+      "kind": "value",
+      "value": 0.23838556467078442,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_N0.039_3": {
+      "kind": "value",
+      "value": 0.06516237600521912,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_N0.039_4": {
+      "kind": "value",
+      "value": 0.01912591916167461,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_tau4.5_0": {
+      "kind": "value",
+      "value": 45.5309491098253,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_tau4.5_1": {
+      "kind": "value",
+      "value": 2.0264314969168886,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_tau4.5_2": {
+      "kind": "value",
+      "value": 0.3778822299824951,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_tau4.5_3": {
+      "kind": "value",
+      "value": 0.10275279451657982,
+      "rtol": 1e-06
+    },
+    "k10_sum_errs_tau4.5_4": {
+      "kind": "value",
+      "value": 0.03113129531799319,
+      "rtol": 1e-06
+    },
+    "k10_const_errs_0": {
+      "kind": "value",
+      "value": 0.2470480350486659,
+      "rtol": 1e-06
+    },
+    "k10_const_errs_1": {
+      "kind": "value",
+      "value": 0.058568672574586644,
+      "rtol": 1e-06
+    },
+    "k10_const_errs_2": {
+      "kind": "value",
+      "value": 0.01389185653414815,
+      "rtol": 1e-06
+    },
+    "k10_const_errs_3": {
+      "kind": "value",
+      "value": 0.0034221981568769433,
+      "rtol": 1e-06
+    },
+    "k12_p01_M0r": {
+      "kind": "value",
+      "value": 0.9999994848610103,
+      "rtol": 1e-06
+    },
+    "k12_p01_M3r": {
+      "kind": "value",
+      "value": 2.41259986562504,
+      "rtol": 1e-06
+    },
+    "k11_err_0": {
+      "kind": "value",
+      "value": 3.4187889545987824,
+      "rtol": 1e-06
+    },
+    "k11_err_1": {
+      "kind": "value",
+      "value": 0.6585646718993929,
+      "rtol": 1e-06
+    },
+    "k11_err_2": {
+      "kind": "value",
+      "value": 0.1227204294114359,
+      "rtol": 1e-06
+    },
+    "k12_p12_M0r": {
+      "kind": "value",
+      "value": 1.094939083412931,
+      "rtol": 1e-06
+    },
+    "k12_p12_M3r": {
+      "kind": "value",
+      "value": 1.2291543458012466,
+      "rtol": 1e-06
+    },
+    "k12_p02_M0r": {
+      "kind": "value",
+      "value": 1.006749533741546,
+      "rtol": 1e-06
+    },
+    "k12_p02_M3r": {
+      "kind": "value",
+      "value": 1.3684998190347468,
+      "rtol": 1e-06
+    },
+    "k13_s1.5_Nr_t10": {
+      "kind": "value",
+      "value": 1.0068641662925928,
+      "rtol": 1e-08
+    },
+    "k13_s1.5_Nr_t30000": {
+      "kind": "value",
+      "value": 1.0068637693071438,
+      "rtol": 1e-08
+    },
+    "k13_s2_Nr_t10": {
+      "kind": "value",
+      "value": 1.0198999199523957,
+      "rtol": 1e-08
+    },
+    "k13_s2_Nr_t30000": {
+      "kind": "value",
+      "value": 1.0200111762276864,
+      "rtol": 1e-08
+    },
+    "k13_s3_Nr_t10": {
+      "kind": "value",
+      "value": 1.049291517804903,
+      "rtol": 1e-08
+    },
+    "k13_s3_Nr_t30000": {
+      "kind": "value",
+      "value": 1.0564046387009556,
+      "rtol": 1e-08
+    },
+    "k13_q2_Nr_t10": {
+      "kind": "value",
+      "value": 1.0050119748841873,
+      "rtol": 1e-08
+    },
+    "k13_q2_Nr_t30000": {
+      "kind": "value",
+      "value": 1.0050121583690992,
+      "rtol": 1e-08
+    },
+    "k13_q4_Nr_t10": {
+      "kind": "value",
+      "value": 1.0012514887768476,
+      "rtol": 1e-08
+    },
+    "k13_q4_Nr_t30000": {
+      "kind": "value",
+      "value": 1.0012516498041688,
+      "rtol": 1e-08
+    },
+    "k13_q8_Nr_t10": {
+      "kind": "value",
+      "value": 1.0003127747171592,
+      "rtol": 1e-08
+    },
+    "k13_q8_Nr_t30000": {
+      "kind": "value",
+      "value": 1.000312824756511,
+      "rtol": 1e-08
+    },
+    "fig9_read_diamond": {
+      "kind": "exact",
+      "value": 29.356,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "fig9_read_square": {
+      "kind": "exact",
+      "value": 0.148,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "fig9_read_tau": {
+      "kind": "exact",
+      "value": 4.481,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "k3_n_events": {
+      "kind": "exact",
+      "value": 3600,
+      "structural": true,
+      "note": "number of sampled events"
+    },
+    "k9_read_bracket_lo": {
+      "kind": "exact",
+      "value": 25,
+      "structural": true,
+      "note": "scan entry below the Fig. 9 diamond reading; a reading, not the paper's grid"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "k1_n_overlap": [
+      "Fig. 6 N/N0 = 0.039 read as 0.037"
+    ],
+    "k1_const_lo": [
+      "Fig. 5 N/N0 = 0.074 read as 0.075"
+    ],
+    "k1_const_hi": [
+      "Fig. 5 N/N0 = 0.074 read as 0.075"
+    ],
+    "k1_sum_lo": [
+      "Fig. 6 N/N0 = 0.039 read as 0.037"
+    ],
+    "k1_sum_hi": [
+      "Fig. 6 N/N0 = 0.039 read as 0.037"
+    ],
+    "k1_prod_lo": [
+      "Fig. 7 N/N0 = 0.925 read as 0.926"
+    ],
+    "k1_prod_hi": [
+      "Fig. 7 N/N0 = 0.925 read as 0.926"
+    ],
+    "a1_moment_gap": [
+      "closed form with (1 + T)^3 for (1 + T)^2"
+    ],
+    "a1_pde_residual": [
+      "closed form with (1 + T)^3 for (1 + T)^2"
+    ],
+    "a2_pde_residual": [
+      "breakage density l t for 2 l t"
+    ],
+    "a2_quadrature_gap": [
+      "breakage number quadrature stopped at v = l/2"
+    ],
+    "a2_N_t10": [
+      "breakage density l t for 2 l t"
+    ],
+    "a2_N_t3e4": [
+      "breakage density l t for 2 l t"
+    ],
+    "k3_formula_gap": [
+      "a and b exchanged in Eq. 21"
+    ],
+    "k3_n_sign": [
+      "a and b exchanged in Eq. 21"
+    ],
+    "k3_e01": [
+      "a and b exchanged in Eq. 21",
+      "event read at v = 6 for 5"
+    ],
+    "k3_e02": [
+      "a and b exchanged in Eq. 21",
+      "event read at v = 6 for 5"
+    ],
+    "k3_e12": [
+      "event read at v = 6 for 5"
+    ],
+    "k2_identity": [
+      "Eq. 39 weights in every pair's identity run",
+      "(1 - delta_jk/2) dropped in Eq. 42 (rate study)"
+    ],
+    "k4_eq15i_gap": [
+      "Eq. 15 read with j = 1 in the j = i route",
+      "(1 - delta_jk/2) dropped in Eq. 42 (rate study)"
+    ],
+    "k4_printed_gap_min": [
+      "Eq. 15 as printed read with j = i"
+    ],
+    "k4_printed_dM1_min": [
+      "Eq. 15 as printed read with j = i"
+    ],
+    "k5_eq14_dM1": [
+      "Eq. 14 with 1/2 for its 3/8"
+    ],
+    "k5_dM0_gap_min": [
+      "Eq. 14 with 1/2 for its 3/8"
+    ],
+    "k4_gap_const": [
+      "Eq. 15 as printed read with j = i",
+      "(1 - delta_jk/2) dropped in Eq. 42 (rate study)"
+    ],
+    "k4_dM1_const": [
+      "Eq. 15 as printed read with j = i"
+    ],
+    "k5_dM0_gap_const": [
+      "Eq. 14 with 1/2 for its 3/8"
+    ],
+    "k4_gap_sum": [
+      "Eq. 15 as printed read with j = i",
+      "(1 - delta_jk/2) dropped in Eq. 42 (rate study)"
+    ],
+    "k4_dM1_sum": [
+      "Eq. 15 as printed read with j = i"
+    ],
+    "k5_dM0_gap_sum": [
+      "Eq. 14 with 1/2 for its 3/8"
+    ],
+    "k4_gap_prod": [
+      "Eq. 15 as printed read with j = i",
+      "(1 - delta_jk/2) dropped in Eq. 42 (rate study)"
+    ],
+    "k4_dM1_prod": [
+      "Eq. 15 as printed read with j = i"
+    ],
+    "k5_dM0_gap_prod": [
+      "Eq. 14 with 1/2 for its 3/8"
+    ],
+    "b2_ratio_const": [
+      "(1 - delta_jk/2) dropped in Eq. 42 (rate study)"
+    ],
+    "b2_ratio_sum": [
+      "(1 - delta_jk/2) dropped in Eq. 42 (rate study)"
+    ],
+    "b2_ratio_prod": [
+      "(1 - delta_jk/2) dropped in Eq. 42 (rate study)"
+    ],
+    "k6_exact_dev": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p12_M2_dev": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k7_eq44_diamond_dev": [
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_mono_diamond_dev": [
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k8_ratio_0039": [
+      "sum kernel on s = 1.5"
+    ],
+    "k8_factor_end": [
+      "sum kernel on s = 1.5"
+    ],
+    "k8_p12_dev": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k8_n_roots": [
+      "sum kernel on s = 1.5"
+    ],
+    "k8_tau_cross": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k8_N_cross": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_change": [
+      "largest sum-kernel pivot 2^30"
+    ],
+    "k9_M2r_23": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_leak_23": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_p02_M2r_26": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_p02_M2r_36": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "fig9_mono_p01_44": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "fig9_mono_p01_26": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "fig9_mono_p02_44": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k11_err_last": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "s = 1.1 in place of 1.05"
+    ],
+    "k12_M2_dev": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k12_p01_M2r": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "product kernel on s = 1.15"
+    ],
+    "k12_M2r_08_xM1e6": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "product kernel on s = 1.15"
+    ],
+    "k12_loss_min": [
+      "product kernel on s = 1.15"
+    ],
+    "k12_loss_change": [
+      "largest product pivots 1e4 and 1e10"
+    ],
+    "k12_loss_1e6": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "largest product pivots 1e4 and 1e10",
+      "product kernel on s = 1.15"
+    ],
+    "k12_loss_1e10": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "product kernel on s = 1.15"
+    ],
+    "k6_p01_M2_N0.074": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p01_M2_N8e-4": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p12_M0_N0.074": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p12_M0_N8e-4": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p02_M1_N0.074": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p02_M1_N8e-4": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p02_M2_N0.074": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p02_M2_N8e-4": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k7_eq44_square_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_eq44_square_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_mono_square_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_mono_square_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "c2_p01_M2r_N0.37": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p01_M2r_tau4.5": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M2r_N0.37": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M2r_N0.039": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M2r_tau4.5": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p12_M0r_N0.37": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p12_M0r_N0.039": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p12_M0r_tau4.5": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M0r_N0.37": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M0r_N0.039": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M0r_tau4.5": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M1_N0.37": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M1_N0.039": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M1_tau4.5": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_exact_dev": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k7_eq44_p01_0": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_eq44_p01_1": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_eq44_p01_2": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_eq44_p02_0": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_eq44_p02_1": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_eq44_p02_2": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_mono_p01_0": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_mono_p01_1": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_mono_p01_2": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_mono_p02_0": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_mono_p02_1": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_mono_p02_2": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k9_M2r_24": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_M2r_25": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_M2r_26": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_M2r_27": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_M2r_30": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_M2r_36": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_M2r_top": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "largest sum-kernel pivot 2^30"
+    ],
+    "k9_leak_24": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_leak_25": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_leak_26": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_leak_27": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_leak_30": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_leak_36": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k12_p01_M0r": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k12_p01_M3r": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "product kernel on s = 1.15"
+    ],
+    "k11_err_0": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k11_err_1": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k11_err_2": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k12_p12_M0r": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "product kernel on s = 1.15"
+    ],
+    "k12_p12_M3r": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "product kernel on s = 1.15"
+    ],
+    "k12_p02_M0r": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "product kernel on s = 1.15"
+    ],
+    "k12_p02_M3r": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "product kernel on s = 1.15"
+    ],
+    "k10_const_order": [
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_sum_order_N0.37": [
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_sum_order_N0.039": [
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_sum_order_tau4.5": [
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_sum_self_N0.37": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_self_N0.039": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_self_tau4.5": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_companion_min": [
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_N0.37_0": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_N0.37_1": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_N0.37_2": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_N0.37_3": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_N0.37_4": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_N0.039_0": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_N0.039_1": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_N0.039_2": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_N0.039_3": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_N0.039_4": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_tau4.5_0": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_tau4.5_1": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_tau4.5_2": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_tau4.5_3": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_errs_tau4.5_4": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_const_errs_0": [
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_const_errs_1": [
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_const_errs_2": [
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_const_errs_3": [
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k11_flip_s": [
+      "K11 band 4 % in place of 5 %"
+    ],
+    "k11_n_roots": [
+      "K11 band 15 % (no flip between s = 1.05 and 1.1)"
+    ],
+    "k13_number_identity": [
+      "breakage without the zero pivot"
+    ],
+    "k13_mass_identity": [
+      "breakage without the zero pivot"
+    ],
+    "k13_s3_ratio_max": [
+      "breakage coarse grid s = 3.5 for 3"
+    ],
+    "k13_order": [
+      "breakage without the zero pivot"
+    ],
+    "k13_s1.5_Nr_t10": [
+      "breakage without the zero pivot"
+    ],
+    "k13_s1.5_Nr_t30000": [
+      "breakage without the zero pivot"
+    ],
+    "k13_s2_Nr_t10": [
+      "breakage without the zero pivot"
+    ],
+    "k13_s2_Nr_t30000": [
+      "breakage without the zero pivot"
+    ],
+    "k13_s3_Nr_t10": [
+      "breakage coarse grid s = 3.5 for 3",
+      "breakage without the zero pivot"
+    ],
+    "k13_s3_Nr_t30000": [
+      "breakage coarse grid s = 3.5 for 3",
+      "breakage without the zero pivot"
+    ],
+    "k13_q2_Nr_t10": [
+      "breakage without the zero pivot"
+    ],
+    "k13_q2_Nr_t30000": [
+      "breakage without the zero pivot"
+    ],
+    "k13_q4_Nr_t10": [
+      "breakage without the zero pivot"
+    ],
+    "k13_q4_Nr_t30000": [
+      "breakage without the zero pivot"
+    ],
+    "k13_q8_Nr_t10": [
+      "breakage without the zero pivot"
+    ],
+    "k13_q8_Nr_t30000": [
+      "breakage without the zero pivot"
+    ],
+    "ic_number_lost": [
+      "smallest pivot 2^-9"
+    ],
+    "ic_mass_lost": [
+      "smallest pivot 2^-9"
+    ],
+    "int_err_test": [
+      "Radau rtol 1e-4 in the test solve"
+    ],
+    "test_value": [
+      "test grid anchored at 2^0.5 v0 instead of v0"
+    ],
+    "jac_rel_err": [
+      "Jacobian without the -N_i Q_ik term"
+    ]
+  },
+  "rows": {
+    "defined": 30,
+    "recorded": 30
+  },
+  "rows_nan": {
+    "k8_tau_cross": [
+      "sum kernel on s = 1.5"
+    ],
+    "k8_N_cross": [
+      "sum kernel on s = 1.5"
+    ],
+    "k11_flip_s": [
+      "K11 band 15 % (no flip between s = 1.05 and 1.1)"
+    ]
+  }
+}
