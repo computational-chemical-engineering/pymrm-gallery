@@ -27,7 +27,7 @@ conditions: >
   implicit (Eqs. 60-64) and explicit (Eqs. 65-69) regions on a 1201 x 1201 grid over [0, max(W_m3, A) + 0.1];
   maxgap_ rows: m3 - m2 over the grid, a 801 x 801 grid of step 5e-5 around W, and at W; run*_ rows: the
   conditions and zone margins at the Table 3 runs and the closed-form purities; corners_ rows: the 32 rounding
-  corners; joint_ rows: the joint min-max over shared inputs; cutF_ rows: the cut m3 - m2 = 0.369; fig10_ rows:
+  corners; joint_ rows: the joint min-max over shared inputs (the independent rows with y_A + y_B at most 1 and the feed's desorbent in the balance, by differential evolution); cutF_ rows: the cut m3 - m2 = 0.369; fig10_ rows:
   Eq. 34; fig11_ and fig13_ rows: the digitised readings.
 columns:
   - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}

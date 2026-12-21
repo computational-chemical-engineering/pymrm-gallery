@@ -206,13 +206,11 @@ def et_zone(m2, m3, P, b2_sign=1.0):
     return None
 
 
-def et_purities(m2, m3, P, m1, m4, m4_low, swap_K=False, sum_one=False, theta_swap=False):
+def et_purities(m2, m3, P, m1, m4, m4_low, swap_K=False, theta_swap=False):
     """Equilibrium-theory purities (%) outside and inside the region: the PAGE's closed forms, not the paper's.
 
     Valid only with sections 1 and 4 regenerating and in the zones of ``et_zone``; raises ValueError elsewhere.
     ``theta_swap`` computes theta^F of the feed zone from the exchanged feed (a break-table defect).
-    ``sum_one`` writes a (y_A + y_B) as a in the zone denominators (the plan's convention for the independent
-    rounding reading of C9; identical when y_A + y_B = 1).
 
     Returns
     -------
@@ -224,7 +222,7 @@ def et_purities(m2, m3, P, m1, m4, m4_low, swap_K=False, sum_one=False, theta_sw
     zone = et_zone(m2, m3, P)
     KA, KB, KD, yA, yB = P
     a = m3 - m2
-    s = 1.0 if sum_one else yA + yB
+    s = yA + yB
     if zone == "inside":
         return 100.0, 100.0, zone
     if zone == "RB":
@@ -312,7 +310,7 @@ class StagedTMB:
 
     def _dth(self, J):
         # block diagonal of the N pointwise 2 x 2 blocks d theta / d y of one section
-        return bsr_array((J, self._bidx, self._bptr), shape=(2 * self.N, 2 * self.N)).tocsc()
+        return bsr_array((J, self._bidx, self._bptr), shape=(2 * self.N, 2 * self.N))
 
     def fun(self, z, m, yF):
         """Residual and Jacobian at the flat state z for flow rate ratios m = (m1, ..., m4)."""
@@ -377,6 +375,8 @@ class StagedTMB:
         ``bounds`` = (0, 1) is used on the cut (CHOSEN): there a full step across the edge of the region can
         leave the basin of the root (measured at N = 200, m2 = 0.768). The ladders run without bounds.
         """
+        if min(m) <= 0:
+            raise ValueError("the fluid operator is upwind for m_j > 0 only (unit velocity scaled by m_j)")
         yF = np.asarray(yF, float)
         if bounds is not None:  # a warm start from another N or m2 may sit a round-off outside the bounds
             z0 = np.clip(z0, *bounds)
@@ -469,6 +469,7 @@ class Config:
     jac_defect: bool = False  # dtheta/dy without the S-derivative term, in the checked Jacobian only
     feed_theta_swap: bool = False  # theta^F from the exchanged feed in the feed-zone closed forms (C7, run B)
     half_scale: float = 1.0  # multiplies the half units of the rounding corners (C4)
+    KA: float = 1.95  # K_A of the Table 2 system (a break row misreads one digit)
     yA_feed: float = 0.49  # y_A^F of the Table 2 system (y_B^F = 1 - y_A^F, CHOSEN reading)
     ladder: tuple = (100, 200, 400, 800, 1600, 3200)  # staged ladder for G, C, J, B (CHOSEN)
     ladder_short: tuple = (100, 200, 400, 800)  # F, H
@@ -478,6 +479,7 @@ class Config:
     target: float = 99.0  # purity target of the edges, % (CHOSEN)
     ed_deltas: tuple = (0.001, 0.0005)  # dispersion of the equilibrium-dispersive route (CHOSEN)
     joint_starts: int = 60  # SLSQP starts of the joint min-max (CHOSEN), seed 1
+    joint_scale: float = 1.0  # multiplies the half units of the joint min-max boxes (C9 sensitivity rows)
     cache: dict = field(default_factory=dict, compare=False, hash=False)
 
 
@@ -486,7 +488,7 @@ C0 = Config()
 
 def system14(cfg):
     """The Table 2 system with the configuration's feed (y_B^F = 1 - y_A^F)."""
-    return (1.95, 1.0, 1.50, cfg.yA_feed, 1.0 - cfg.yA_feed)
+    return (cfg.KA, 1.0, 1.50, cfg.yA_feed, 1.0 - cfg.yA_feed)
 
 
 def m4_low(table2):
@@ -666,6 +668,24 @@ def study_runs(cfg, data, B, CV):
         B["c4"][r] = dict(n_in=n_in, margin=marg, label="inside" if n_in == 32 else "outside" if n_in == 0
                           else "undecided")
     B["c4_n_corners"] = len(corners)
+    # run J: the value of e62 at the printed inputs, which of the five rounded inputs flips it on its own, and the
+    # y_A^F below which J is inside (a root; nan when the range holds none, which the row then records)
+    m1, m2, m3, m4 = runs["J"]
+    B["c4_J_e62"] = float(conds(m2, m3, P, cfg.b2_sign)["e62"])
+    flips = []
+    for k, nm in enumerate(("K_A", "K_D", "y_A^F", "m2", "m3")):
+        for sg in (-1, 1):
+            s = [0] * 5
+            s[k] = sg
+            Pc = _corner_P(s, P, cfg.half_scale)
+            a2, a3 = m2 + s[3] * HALF[3] * cfg.half_scale, m3 + s[4] * HALF[4] * cfg.half_scale
+            if implicit_inside(a2, a3, Pc, cfg.b2_sign):
+                flips.append(nm)
+                break
+    B["c4_J_flip_names"], B["c4_J_n_flip_inputs"] = flips, len(flips)
+    flip = find_roots(lambda y: float(conds(m2, m3, (P[0], P[1], P[2], y, 1 - y), cfg.b2_sign)["e62"]),
+                      0.40, 0.60, xtol=1e-15)
+    B["c4_J_yA_flip"] = flip["roots"][0] if len(flip["roots"]) == 1 else float("nan")
     a = lambda r: runs[r][2] - runs[r][1]
     CV["runG_zone_margin_a_yB_minus_gstar"] = a("G") * P[4] - gstar(runs["G"][2], P)
     CV["runC_zone_margin_a_yA_minus_hstar"] = a("C") * P[3] - hstar(runs["C"][1], P)
@@ -722,47 +742,70 @@ def _one_root(res, what):
     return res["roots"][0]
 
 
-def joint_minmax(P0, runs, printed, indep, starts, seed=1, sum_one=True):
+def joint_minmax(P0, runs, printed, reading, starts, seed=1, scale=1.0):
     """C9: the smallest largest excess (pp) of the five closed-form purities beyond the printed +-0.05 when the
-    shared inputs (K_A, K_D, y_A^F and, independent reading, y_B^F) and each run's m2, m3 move within half units.
+    shared inputs and each run's m2, m3 move within ``scale`` half units.
 
-    The printed calculated purities of Table 3 are the targets taken as exact to +-0.05; K_B = 1 exact. SLSQP on
-    min t subject to excess_i <= t from ``starts`` random starts (seed fixed, CHOSEN).
+    ``reading`` names the feed rounding: ``"one"`` (CHOSEN) shares K_A, K_D and y_A^F with y_B^F = 1 - y_A^F;
+    ``"indep"`` rounds y_A^F and y_B^F independently under y_A^F + y_B^F <= 1 (the feed carries desorbent
+    y_D = 1 - y_A^F - y_B^F, counted in the purity as a balance); ``"perrun"`` shares K_A, K_D and gives every run
+    its own y_A^F with y_B^F = 1 - y_A^F. The printed calculated purities of Table 3 are the targets taken as
+    exact to +-0.05; K_B = 1 exact. SLSQP on min t subject to excess_i <= t from ``starts`` random starts (seed
+    fixed, CHOSEN).
+
+    Returns
+    -------
+    tuple
+        (excess, {run: (K_A, K_B, K_D, y_A^F, y_B^F) at the optimum}).
     """
     names = ["G", "C", "J", "B"]
-    nsh = 4 if indep else 3
+    nsh = {"one": 3, "indep": 4, "perrun": 2}[reading]
+    npr = 3 if reading == "perrun" else 2
     tg = [("G", 0), ("C", 1), ("J", 1), ("B", 0), ("B", 1)]
+    hy, hm = 5e-3 * scale, 5e-4 * scale
 
     def unpack(z):
-        KA, KD, yA = P0[0] + 5e-3 * z[0], P0[2] + 5e-3 * z[1], P0[3] + 5e-3 * z[2]
-        yB = P0[4] + 5e-3 * z[3] if indep else 1 - yA
-        ms = {n: (runs[n][1] + 5e-4 * z[nsh + 2 * i], runs[n][2] + 5e-4 * z[nsh + 2 * i + 1])
-              for i, n in enumerate(names)}
-        return (KA, 1.0, KD, yA, yB), ms
+        KA, KD = P0[0] + hy * z[0], P0[2] + hy * z[1]
+        out = {}
+        for i, n in enumerate(names):
+            if reading == "perrun":
+                yA = P0[3] + hy * z[nsh + npr * i + 2]
+                yB = 1 - yA
+            else:
+                yA = P0[3] + hy * z[2]
+                yB = P0[4] + hy * z[3] if reading == "indep" else 1 - yA
+            m2, m3 = runs[n][1] + hm * z[nsh + npr * i], runs[n][2] + hm * z[nsh + npr * i + 1]
+            out[n] = ((KA, 1.0, KD, yA, yB), m2, m3)
+        return out
 
     zone_of = {"G": "RB", "C": "QA", "J": "QA", "B": "feed"}
 
     def value(P, n, idx, m2, m3):
-        a = m3 - m2
-        s = 1.0 if sum_one else P[3] + P[4]
+        a, s = m3 - m2, P[3] + P[4]
         if zone_of[n] == "RB":
             return 100 * a * P[3] / (a * s - gstar(m3, P))
         if zone_of[n] == "QA":
             return 100 * a * P[4] / (a * s - hstar(m2, P))
         KA, KB, KD, yA, yB = P
-        S = KA * yA + KB * yB
+        S = KA * yA + KB * yB + KD * (1 - yA - yB)  # the desorbent of the feed counts in theta^F
         tA, tB = KA * yA / S, KB * yB / S
-        return (100 * (tA - m2 * yA) / (tA + tB - m2 * (yA + yB)) if idx == 0
-                else 100 * (m3 * yB - tB) / (m3 * (yA + yB) - tA - tB))
+        return (100 * (tA - m2 * yA) / (tA + tB - m2 * s) if idx == 0 else 100 * (m3 * yB - tB) / (m3 * s - tA - tB))
+
+    def dev(z):
+        pk = unpack(z)
+        return np.array([value(pk[n][0], n, i, pk[n][1], pk[n][2]) - printed[(n, i)] for n, i in tg])
 
     def ex(z):
-        P, ms = unpack(z)
-        return np.array([abs(value(P, n, i, *ms[n]) - printed[(n, i)]) - 0.05 for n, i in tg])
+        return np.abs(dev(z)) - 0.05
 
-    nv = nsh + 8
+    nv = nsh + npr * 4
     rng = np.random.default_rng(seed)
     best = None
-    cons = [{"type": "ineq", "fun": (lambda zz, i=i: zz[-1] - ex(zz[:-1])[i])} for i in range(len(tg))]
+    # |dev_i| - 0.05 <= t as two smooth inequalities (the optimum of "perrun" sits where every dev_i is zero)
+    cons = [{"type": "ineq", "fun": (lambda zz, i=i, sg=sg: zz[-1] + 0.05 - sg * dev(zz[:-1])[i])}
+            for i in range(len(tg)) for sg in (1.0, -1.0)]
+    if reading == "indep":  # a physical feed: y_A^F + y_B^F <= 1
+        cons.append({"type": "ineq", "fun": lambda zz: 1 - (P0[3] + hy * zz[2]) - (P0[4] + hy * zz[3])})
     for _ in range(starts):
         z0 = np.concatenate([rng.uniform(-1, 1, nv), [1.0]])
         res = minimize(lambda zz: zz[-1], z0, method="SLSQP", bounds=[(-1, 1)] * nv + [(-1, 5)],
@@ -772,26 +815,27 @@ def joint_minmax(P0, runs, printed, indep, starts, seed=1, sum_one=True):
             if best is None or w < best[0]:
                 best = (w, res.x[:-1])
     w, z = best
-    P, ms = unpack(z)
+    pk = unpack(z)
     for n in names:  # the zone forms are valid at the optimum
-        if et_zone(*ms[n], P) != zone_of[n]:
+        if et_zone(pk[n][1], pk[n][2], pk[n][0]) != zone_of[n]:
             raise ValueError(f"joint optimum leaves the zone of run {n}")
-    return w, P
+    return w, {n: pk[n][0] for n in names}
 
 
 def study_joint(cfg, data, B, CV):
-    """C9: the joint min-max over shared inputs, two readings of the feed rounding (structural, no verdict)."""
+    """C9: the joint min-max over shared inputs, three readings of the feed rounding (no verdict on the paper)."""
     runs = _runs(data)
     t3 = data["table3"].set_index("run")
     printed = {(r, i): float(t3.loc[r, ("PE_calc", "PR_calc")[i]]) for r, i in
                (("G", 0), ("C", 1), ("J", 1), ("B", 0), ("B", 1))}
     P = SYSTEMS["fig14"]
-    w1, P1 = joint_minmax(P, runs, printed, False, cfg.joint_starts)
-    w2, P2 = joint_minmax(P, runs, printed, True, cfg.joint_starts)
-    w3, P3 = joint_minmax(P, runs, printed, True, cfg.joint_starts, sum_one=False)
-    CV["joint_minmax_excess_pp_yB_is_1_minus_yA"], CV["joint_argmin_yA_yB_is_1_minus_yA"] = w1, P1[3]
-    CV["joint_minmax_excess_pp_yA_yB_independent"], CV["joint_argmin_sum_yA_yB_independent"] = w2, P2[3] + P2[4]
-    B["c9"] = dict(w1=w1, yA1=P1[3], w2=w2, sum2=P2[3] + P2[4], w3=w3, sum3=P3[3] + P3[4])
+    w1, P1 = joint_minmax(P, runs, printed, "one", cfg.joint_starts, scale=cfg.joint_scale)
+    w2, P2 = joint_minmax(P, runs, printed, "indep", cfg.joint_starts, scale=cfg.joint_scale)
+    w3, P3 = joint_minmax(P, runs, printed, "perrun", cfg.joint_starts, scale=cfg.joint_scale)
+    CV["joint_minmax_excess_pp_yB_is_1_minus_yA"], CV["joint_argmin_yA_yB_is_1_minus_yA"] = w1, P1["G"][3]
+    CV["joint_minmax_excess_pp_yA_yB_independent"] = w2
+    CV["joint_argmin_sum_yA_yB_independent"] = P2["G"][3] + P2["G"][4]
+    B["c9"] = dict(w1=w1, yA1=P1["G"][3], w2=w2, sum2=P2["G"][3] + P2["G"][4], wpr=w3)
 
 
 def _ladder(cfg, P, m, Ns, key):
@@ -833,10 +877,10 @@ def study_ladder(cfg, data, B, CV):
     B["c6_balance"] = bal
     B["newton_nit_max"], B["newton_nit_total"], B["newton_solves"] = max(nits), sum(nits), len(nits)
     B["newton_status_max"] = max(stat)
-    for r, q in (("G", "PE"), ("C", "PR"), ("J", "PR")):
+    for r, key in (("G", "PE"), ("C", "PR"), ("J", "PR")):
         m1, m2, m3, m4 = runs[r]
-        cf = et_purities(m2, m3, P, m1, m4, ml, cfg.swap_K)[0 if q == "PE" else 1]
-        vals = np.array([d[q] for d in B["ladder"][r]])
+        cf = et_purities(m2, m3, P, m1, m4, ml, cfg.swap_K)[0 if key == "PE" else 1]
+        vals = np.array([d[key] for d in B["ladder"][r]])
         err = vals - cf
         q = cfg.order_ratio or cfg.ladder[1] / cfg.ladder[0]
         lg = math.log(q)
@@ -849,7 +893,7 @@ def study_ladder(cfg, data, B, CV):
                             order_self=order_self, rich=rich, rich_gap=rich - cf,
                             orders_cf_all=[math.log(abs(err[i] / err[i + 1])) / lg for i in range(len(err) - 1)])
     m1, m2, m3, m4 = runs["B"]
-    pe, pr, _ = et_purities(m2, m3, P, m1, m4, ml, cfg.swap_K)
+    pe, pr, _ = et_purities(m2, m3, P, m1, m4, ml, cfg.swap_K, theta_swap=cfg.feed_theta_swap)
     B["c5_B_dev"] = max(max(abs(d["PE"] - pe), abs(d["PR"] - pr)) for d in B["ladder"]["B"])
     B["c5_B_cf"] = (pe, pr)
     if "F" in B["ladder"] and "H" in B["ladder"]:
@@ -951,7 +995,7 @@ def study_ed(cfg, data, B, CV):
             cfg.cache[ck] = vals
         vals = cfg.cache[ck]
         m1, m2, m3, m4 = runs[r]
-        cf = et_purities(m2, m3, P, m1, m4, ml, cfg.swap_K)
+        cf = et_purities(m2, m3, P, m1, m4, ml, cfg.swap_K, theta_swap=cfg.feed_theta_swap)
         q1, q2 = vals[0][idx], vals[1][idx]
         ratio = cfg.ed_deltas[0] / cfg.ed_deltas[1]
         rich = q2 + (q2 - q1) / (ratio ** 2 - 1)  # order 2 in delta (CHOSEN)

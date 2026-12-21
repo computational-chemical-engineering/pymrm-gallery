@@ -106,8 +106,8 @@ corners_runH_inside_count_plus_half_of_32,32.5,1e-11
 corners_runJ_inside_count_plus_half_of_32,16.5,1e-11
 joint_minmax_excess_pp_yB_is_1_minus_yA,0.0464031780393,1e-05
 joint_argmin_yA_yB_is_1_minus_yA,0.489132605388,0.0001
-joint_minmax_excess_pp_yA_yB_independent,-0.00883234384067,0.0001
-joint_argmin_sum_yA_yB_independent,0.99910172797,0.0001
+joint_minmax_excess_pp_yA_yB_independent,0.046403,0.0001
+joint_argmin_sum_yA_yB_independent,1.0,0.0001
 cutF_ET_boundary_left_m2,0.769395444171,1e-11
 cutF_ET_boundary_right_m2,0.823146398618,1e-11
 cutF_ET_99pct_left_m2,0.7667971731,1e-11

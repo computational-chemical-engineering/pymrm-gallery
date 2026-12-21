@@ -7274,8 +7274,8 @@ models:
       that the boundaries are exact consequences of the implicit conditions, derives the equilibrium purities outside
       the region (the paper does not print them), and reaches them with a pymrm staged true moving bed whose two
       streams run in opposite directions. The paper's calculated purities agree with the page's closed forms within
-      the rounding of its inputs, and the printed digits cannot place one of its six runs on either side of the
-      boundary.
+      the rounding of its inputs value by value, though not jointly with one feed composition for all runs, and the
+      printed digits cannot place one of its six runs on either side of the boundary.
     section: J
     status: planned
     tier: T1
@@ -7288,7 +7288,8 @@ models:
       - the optimal point W and the placement of six SMB runs under the rounding of the printed inputs
       - equilibrium extract and raffinate purities outside the region, in closed form (the page's derivation) and
         from a staged true moving bed converging at second order
-      - how many stages per section bring the purity edges of a chosen target onto the triangle's
+      - how far the purity edges of a chosen target at three stage counts per section lie from the
+        equilibrium-theory edges of the same target
     pymrm_api: [construct_convflux_upwind, construct_div, newton, check_jacobian, observed_orders, find_roots]
     reference:
       authors: ["Storti, G.", "Mazzotti, M.", "Morbidelli, M.", "Carra, S."]

@@ -126,6 +126,23 @@
       "structural": true,
       "note": "2^5 corners"
     },
+    "c4_J_e62": {
+      "kind": "value",
+      "value": -0.002219067900000482,
+      "rtol": 1e-06,
+      "note": "run J, e62 at the printed inputs"
+    },
+    "c4_J_yA_flip": {
+      "kind": "value",
+      "value": 0.4880762209148976,
+      "rtol": 1e-06,
+      "note": "run J is inside for y_A^F below this root, other inputs printed"
+    },
+    "c4_J_n_flip_inputs": {
+      "kind": "exact",
+      "value": 1,
+      "note": "rounded inputs that flip run J on their own"
+    },
     "c5_B_dev": {
       "kind": "bound",
       "value": 8.526512829121202e-14,
@@ -206,7 +223,6 @@
       "value": 2.842170943040401e-14,
       "max": 1e-09,
       "basis": "identity",
-      "structural": true,
       "note": "feed zone: sections 2 and 3 at the feed state for every delta"
     },
     "jac_err": {
@@ -221,8 +237,7 @@
       "value": 0.046403178039281553,
       "min": 0.0,
       "basis": "chosen",
-      "structural": true,
-      "note": "reading y_B = 1 - y_A: excess beyond +-0.05 is positive; a reading, no verdict"
+      "note": "one feed composition for all runs, y_B = 1 - y_A: excess beyond +-0.05 is positive; a reading, no verdict"
     },
     "c9_yA1": {
       "kind": "bound",
@@ -235,28 +250,26 @@
     },
     "c9_w2": {
       "kind": "bound",
-      "value": -0.008832343840668958,
-      "max": 0.0,
+      "value": 0.046403178039295764,
+      "min": 0.0,
       "basis": "chosen",
-      "structural": true,
-      "note": "independent rounding, plan convention: fits; a reading, no verdict"
+      "note": "independent rounding with y_A + y_B <= 1 and the feed's desorbent in the balance; a reading, no verdict"
     },
     "c9_sum2": {
       "kind": "bound",
-      "value": 0.9991017279695813,
+      "value": 1.0,
       "min": 0.99,
-      "max": 1.01,
+      "max": 1.000000001,
       "basis": "chosen",
       "structural": true,
-      "note": "inside the rounding"
+      "note": "constrained to at most 1 (a physical feed)"
     },
-    "c9_w3": {
+    "c9_wpr": {
       "kind": "bound",
-      "value": 0.0394427228471244,
-      "min": 0.0,
+      "value": -0.04999999999998579,
+      "max": 0.0,
       "basis": "chosen",
-      "structural": true,
-      "note": "independent rounding, consistent denominator: positive; a reading, no verdict"
+      "note": "a feed composition per run: every printed value is met; a reading, no verdict"
     },
     "fig13_ratio_min": {
       "kind": "exact",
@@ -486,6 +499,17 @@
       "sign of the y_A^F term in b2 flipped (Eq. 41)",
       "rounding corners at 50 half units"
     ],
+    "c4_J_e62": [
+      "sign of the y_A^F term in b2 flipped (Eq. 41)",
+      "K_A of the Table 2 system read as 1.96"
+    ],
+    "c4_J_yA_flip": [
+      "K_A of the Table 2 system read as 1.96"
+    ],
+    "c4_J_n_flip_inputs": [
+      "sign of the y_A^F term in b2 flipped (Eq. 41)",
+      "rounding corners at 50 half units"
+    ],
     "c7_n_ok": [
       "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*",
       "closed forms only: theta^F of the feed zone from the exchanged feed"
@@ -494,20 +518,25 @@
       "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
     ],
     "c7_diff_C_PR": [
-      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*",
+      "K_A of the Table 2 system read as 1.96"
     ],
     "c7_diff_J_PR": [
-      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*",
+      "K_A of the Table 2 system read as 1.96"
     ],
     "c7_diff_B_PE": [
-      "closed forms only: theta^F of the feed zone from the exchanged feed"
+      "closed forms only: theta^F of the feed zone from the exchanged feed",
+      "K_A of the Table 2 system read as 1.96"
     ],
     "c7_diff_B_PR": [
-      "closed forms only: theta^F of the feed zone from the exchanged feed"
+      "closed forms only: theta^F of the feed zone from the exchanged feed",
+      "K_A of the Table 2 system read as 1.96"
     ],
     "c5_B_dev": [
       "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
-      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B"
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
+      "closed forms only: theta^F of the feed zone from the exchanged feed"
     ],
     "c5_roundoff_ratio": [
       "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B"
@@ -515,6 +544,25 @@
     "c6_balance": [
       "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
       "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B"
+    ],
+    "c8_dL_800": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "cut ladder reversed (N = 800, 200, 50)"
+    ],
+    "c8_dR_800": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "cut ladder reversed (N = 800, 200, 50)"
+    ],
+    "c8_decreasing": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "cut ladder reversed (N = 800, 200, 50)"
+    ],
+    "c8_dev_200": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "cut ladder at N = 25, 100, 800 (middle level halved)"
+    ],
+    "cut_ET_width": [
+      "purity target 98 % instead of 99 % (ET edges)"
     ],
     "c5_G_cf": [
       "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
@@ -592,27 +640,29 @@
     "ed_C_gap": [
       "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
     ],
-    "c8_dL_800": [
-      "cut ladder reversed (N = 800, 200, 50)"
+    "ed_B_gap": [
+      "closed forms only: theta^F of the feed zone from the exchanged feed"
     ],
-    "c8_dR_800": [
-      "cut ladder reversed (N = 800, 200, 50)"
+    "c9_w1": [
+      "joint boxes at 1.5 half units (a sensitivity row)"
     ],
-    "c8_decreasing": [
-      "cut ladder reversed (N = 800, 200, 50)"
+    "c9_w2": [
+      "joint boxes at 1.5 half units (a sensitivity row)"
     ],
-    "c8_dev_200": [
-      "cut ladder at N = 25, 100, 800 (middle level halved)"
-    ],
-    "cut_ET_width": [
-      "purity target 98 % instead of 99 % (ET edges)"
+    "c9_wpr": [
+      "joint boxes at 0.2 half units (a sensitivity row)"
     ],
     "jac_err": [
       "Jacobian without the derivative of the isotherm denominator"
     ]
   },
   "rows": {
-    "defined": 14,
-    "recorded": 14
+    "defined": 17,
+    "recorded": 17
+  },
+  "rows_nan": {
+    "c4_J_yA_flip": [
+      "sign of the y_A^F term in b2 flipped (Eq. 41)"
+    ]
   }
 }

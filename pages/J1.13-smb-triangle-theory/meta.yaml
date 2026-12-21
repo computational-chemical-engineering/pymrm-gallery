@@ -61,8 +61,8 @@ adds: >
   The staged true moving bed: fluid and solid as two construct_convflux_upwind operators in opposite directions,
   construct_div, the 16 inlet values as external unknowns through shapes_d with their node rows, one monolithic
   sparse Newton system with the analytic Jacobian (check_jacobian). It reaches the purities outside the region by
-  a route independent of the closed forms and finds, by find_roots on the staged purity, how many stages per
-  section bring the 99 % purity edges onto the triangle's. The triangle itself is equilibrium theory and needs no
+  a route independent of the closed forms and finds, by find_roots on the staged purity, where the staged 99 %
+  purity edges lie and how far, at three stage counts per section, from the equilibrium-theory 99 % edges. The triangle itself is equilibrium theory and needs no
   pymrm; the staged model is a CHOSEN cascade of equilibrium stages, not the paper's model.
 
 agreement: >
@@ -71,8 +71,12 @@ agreement: >
   purities outside the region (the page's derivation, not printed by the paper) with Richardson gaps of
   0.000041 <!-- claim: c5_G_rich_gap --> (G), 0.000031 <!-- claim: c5_C_rich_gap --> (C) and 0.000083
   <!-- claim: c5_J_rich_gap --> (J) points. Table 3's calculated purities lie within the closed forms' rounding
-  windows for 5 <!-- claim: c7_n_ok --> of 5 <!-- claim: c7_n --> values, not to their last digit. Run J is
-  inside at 16 <!-- claim: c4_n_in_J --> of 32 <!-- claim: c4_n_corners --> rounding corners: undecided.
+  windows for 5 <!-- claim: c7_n_ok --> of 5 <!-- claim: c7_n --> values taken one at a time, though not at the
+  nominal inputs; with one feed composition for all runs no input set meets all five (smallest largest excess
+  0.0464 <!-- claim: c9_w1 --> points). Run J is inside at 16 <!-- claim: c4_n_in_J --> of 32
+  <!-- claim: c4_n_corners --> rounding corners, outside at the printed inputs (e62 = -0.0022
+  <!-- claim: c4_J_e62 -->): undecided by the printed digits, and of the five rounded inputs only y_A^F flips it,
+  below 0.4881 <!-- claim: c4_J_yA_flip -->.
 
 caveats: >
   The closed-form purities outside the region are the page's derivation, not printed by the paper, and hold zone
