@@ -1,0 +1,53 @@
+dataset_id: krishnamurthy-taylor-1985-printed-numbers
+title: "Printed numbers: Taylor and Krishna (1993) Example 8.8.1 inputs and outputs; Krishnamurthy and Taylor (1985, Part II) Table 1 diameter, Table 2 averages and Gilliland-Sherwood constants"
+status: complete
+source:
+  authors: ["Taylor, R.", "Krishna, R."]
+  year: 1993
+  container: "Multicomponent Mass Transfer, Wiley, ISBN 0-471-57417-1"
+  doi: null
+  pages: "Example 8.8.1, pp. 216-218 (PDF page = book page + 32)"
+  access: library copy (lawful access)
+  licence: all rights reserved (facts extracted; no text, figure or page image reproduced)
+source_secondary:
+  authors: ["Krishnamurthy, R.", "Taylor, R."]
+  year: 1985
+  title: "A Nonequilibrium Stage Model of Multicomponent Separation Processes. Part II: Comparison with Experiment"
+  container: "AIChE Journal 31(3), 456-465"
+  doi: 10.1002/aic.690310313
+  pages: "Table 1 (p. 457), the text on ten sections (p. 458), the Gilliland-Sherwood correlation and Table 2 (p. 459) (PDF page = journal page - 455)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted)
+provenance_tier:
+  tier: 6
+  note: >
+    Inputs and outputs of one worked example as printed, and printed constants and table entries. Example 8.8.1
+    reprints one section of Dribika and Sandall's (1979) wetted-wall experiment (the book spells the name
+    'Dribicka'); that source was not consulted. Table 2 averages are model-experiment discrepancies of the
+    paper's simulations, used only as a scale for the page's thresholds.
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Planner read the pages at 300 ppi; the builder re-read TK pp. 216-218 at 150 and 220 dpi and Part II pp. 457
+    and 459 at 300 ppi before committing each value. Values are stored as printed (column value) with a scale
+    to SI (column scale); read with dtype=str so the half unit of the last printed digit can be taken. The Re
+    output is printed '21,752'. The [D] off-diagonals and [k] off-diagonals are negative as printed.
+  operator: "Claude Opus 5.5 (planner and builder), 2026-12-21"
+  estimated_error: "half a unit of the last printed digit"
+use: >
+  The 14 inputs and 3 correlation constants form the page's parameter dictionary; the 20 outputs are scored
+  against the recomputed example within their rounding corners (claim c1); the Table 1 diameter is the d = 0.0220
+  m reading; the Table 2 BTE top average 0.00549 sets the thresholds of claims c9 and c11.
+columns:
+- {name: name, unit: "-", description: "row key; out_ marks a printed output of Example 8.8.1"}
+- {name: value, unit: "-", description: "the number as printed"}
+- {name: scale, unit: "-", description: "factor to SI (the printed power of ten)"}
+- {name: unit, unit: "-", description: "SI unit of value times scale"}
+- {name: equation_or_table, unit: "-", description: "where in the source"}
+- {name: source, unit: "-", description: "TK1993 (book) or KT1985-II (Part II)"}
+- {name: page, unit: "-", description: "printed page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.
