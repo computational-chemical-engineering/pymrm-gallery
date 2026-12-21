@@ -474,7 +474,7 @@ class Config:
     xm_scan: tuple = (23, 24, 25, 26, 27, 30, 36)
     lower_only: bool = False      # defect in the ladders: whole aggregate to the lower pivot
     ladder_q: tuple = (1, 2, 4, 8, 16)   # nested sum-kernel ladder s = 2^(1/q) of the claims
-    check_q32: bool = True        # also solve q = 32, for the independent check table only
+    check_q32: bool = True        # also solve q = 32: the K10 orders (q = 16 to 32) and the independent check table
     s_fine: tuple = (1.5, 1.25, 1.1, 1.05)
     k11_band: float = 0.05        # CHOSEN band of K11
     s_prod: float = 2.0           # grid of the product study (defect: 1.15)
@@ -491,12 +491,30 @@ class Config:
     brk_factor: float = 2.0       # 2 l t in the breakage closed form (defect: 1)
     brk_quad_hi: float = 1.0      # upper limit of the number quadrature of that density (defect: 0.5)
     k8_level: float = 10.0        # ratio level of the crossing (the paper's "order of magnitude")
+    fig9_c: float = 0.05          # time scale of the Fig. 9 columns, tau = c t (CHOSEN: tau = 4.5 at t = 90)
+    fig9_t_end: float = 90.0      # end time read from the last column of Fig. 9 (a reading)
 
 
-STATES_SUM = (("N0.37", -np.log(0.37)), ("N0.039", -np.log(0.039)), ("tau4.5", 4.5))
-STATES_CONST = (("N0.074", 1.0 / 0.074 - 1.0), ("N8e-4", 1.0 / 8e-4 - 1.0))
+_SUM_LABELS = ("N0.37", "N0.039", "tau4.5")
+_CONST_LABELS = ("N0.074", "N8e-4")
+
+
+def states_sum(cfg):
+    """Sum-kernel states (label, tau = -ln N/N0) from the printed pairs, and the Fig. 9 end tau = c t = 4.5."""
+    (_, r1), (_, r2) = dict(cfg.printed)["sum"]
+    return tuple(zip(_SUM_LABELS, (-np.log(float(r1)), -np.log(float(r2)), cfg.fig9_c * cfg.fig9_t_end)))
+
+
+def states_const(cfg):
+    """Constant-kernel states (label, T = 1/(N/N0) - 1) from the printed pairs."""
+    return tuple((lab, 1.0 / float(r) - 1.0) for lab, (_, r) in zip(_CONST_LABELS, dict(cfg.printed)["constant"]))
+
+
+STATES_SUM = states_sum(Config())
+STATES_CONST = states_const(Config())
 G_FIG8 = (51.6, 101.2, 248.9)
 _CACHE = {}
+_BRK_CACHE = {}
 
 
 # codehealth: allow params -- the solve arguments are also the cache key
@@ -515,6 +533,16 @@ def _agg_solve(x, kname, pair, N0, times, cfg, rtol=None, dense=False, lower_onl
 def clear_cache():
     """Start a new page run: forget every cached solve."""
     _CACHE.clear()
+    _BRK_CACHE.clear()
+
+
+def _brk_solve(x):
+    """Breakage system and its solution at t = 10 and 3e4 (cached within a run by the pivots)."""
+    key = x.tobytes()
+    if key not in _BRK_CACHE:
+        brk = FixedPivotBreakage(x)
+        _BRK_CACHE[key] = (brk, brk.solve(3e4, t_eval=[10.0, 3e4]))
+    return _BRK_CACHE[key]
 
 
 def study_closed(cfg, B, CV):
@@ -698,15 +726,16 @@ def study_rates(cfg, B, CV):
     B["k5_dM0_gap_min"] = min(g14)
 
 
-def study_const(cfg, B, CV, data=None):
-    """C1, C4 (s = 1.5, 1.25), K6, K7: constant kernel, Eq. 44 start, at the Fig. 5 states."""
-    T = [Tv for _, Tv in STATES_CONST]
+def study_const(cfg, B, CV):
+    """C1, C4 (s = 1.5, 1.25), K6: constant kernel, Eq. 44 start, at the Fig. 5 states."""
+    sc = states_const(cfg)
+    T = [Tv for _, Tv in sc]
     times = [2 * Tv for Tv in T]
     for s in (2.0, 1.5, 1.25):
         x = grid_for(1e-3, 1e7, s=s, top="ceil")
         for pair in (("01", "12", "02") if s == 2.0 else ("01",)):
             agg, sol = _agg_solve(x, "constant", pair, project_eq44(x, pair), times, cfg)
-            for c, (lab, Tv) in enumerate(STATES_CONST):
+            for c, (lab, Tv) in enumerate(sc):
                 ex = const_moments(Tv)
                 n = sol.y[:, c]
                 r = {k: agg.moment(n, k) / ex[k] for k in range(5)}
@@ -721,12 +750,20 @@ def study_const(cfg, B, CV, data=None):
                     CV[f"C4_const_{sl}_p01_M3r_{lab}"] = r[3]
                     CV[f"C4_const_{sl}_p01_M4r_{lab}"] = r[4]
                     B[f"c4_{sl}_M3r_{lab}"], B[f"c4_{sl}_M4r_{lab}"] = r[3], r[4]
-    B["k6_p12_M2_dev"] = max(abs(B[f"k6_p12_M2_{lab}"] - 1) for lab, _ in STATES_CONST)
+    B["k6_p12_M2_dev"] = max(abs(B[f"k6_p12_M2_{lab}"] - 1) for lab, _ in sc)
     # moments exact in time: (0,1) M0 and M1, (1,2) M1 and M2, (0,2) M0 (constant kernel closure)
     B["k6_exact_dev"] = max(abs(B[f"k6_p{p}_M{k}_{lab}"] - 1) for p, ks in (("01", (0, 1)), ("12", (1, 2)),
                                                                               ("02", (0,)))
-                            for k in ks for lab, _ in STATES_CONST)
-    # Fig. 8: ratios at the digitised analytic M2/M2(0) of the last three symbol columns
+                            for k in ks for lab, _ in sc)
+
+
+def study_fig8(cfg, B, CV, data=None):
+    """K7: the last Fig. 8 columns under three readings of the initial condition.
+
+    ``eq44``: each pair's own projection of Eq. 44 (CHOSEN), M2 against the exact M2; ``mono``:
+    a monodisperse start; ``h``: one array for every pair (the (0,1) projection), M2 against that
+    array's own M2(0). The columns are matched on the analytic M2/M2(0) of the line.
+    """
     G = np.array(G_FIG8)
     x = grid_for(1e-3, 1e7, s=cfg.s_fig8, top="ceil")
     for pair in ("01", "02"):
@@ -739,10 +776,18 @@ def study_const(cfg, B, CV, data=None):
     for ic in ("eq44", "mono"):
         for pair in ("01", "02"):
             B[f"k7_{ic}_p{pair}"] = np.array([CV[f"C1_const_s2_p{pair}_M2r_{ic}_G{g:g}"] for g in G])
+    N01 = project_eq44(x, "01")
+    m20 = float(x ** 2 @ N01)
+    for pair in ("01", "02"):   # M2 = M2(0) + M1^2 t with M1 = 2, so the line reaches G at t = (G - 1) M2(0) / 4
+        agg, sol = _agg_solve(x, "constant", pair, N01, tuple((G - 1.0) * m20 / 4.0), cfg)
+        B[f"k7_h_p{pair}"] = np.array([agg.moment(sol.y[:, k], 2) / (m20 * g) for k, g in enumerate(G)])
     if data is not None:
         d, sq = data["fig8_diamond"], data["fig8_square"]
-        for ic in ("eq44", "mono"):
-            B[f"k7_{ic}_diamond_dev"] = float(np.max(np.abs(B[f"k7_{ic}_p01"] / d - 1)))
+        for ic in ("eq44", "mono", "h"):
+            dev = B[f"k7_{ic}_p01"] / d - 1
+            B[f"k7_{ic}_diamond_dev_lo"], B[f"k7_{ic}_diamond_dev_hi"] = float(dev.min()), float(dev.max())
+            if ic != "h":
+                B[f"k7_{ic}_diamond_dev"] = float(np.max(np.abs(dev)))
             dev = B[f"k7_{ic}_p02"] / sq - 1
             B[f"k7_{ic}_square_dev_lo"], B[f"k7_{ic}_square_dev_hi"] = float(dev.min()), float(dev.max())
             B[f"k7_{ic}_square_absdev_min"] = float(np.min(np.abs(dev)))
@@ -750,7 +795,8 @@ def study_const(cfg, B, CV, data=None):
 
 def study_const_ladder(cfg, B, CV):
     """C4 ladder, K10 (constant): nested grids s = 2^(1/q), q = 1..8, at N/N0 = 0.074."""
-    lab, Tv = STATES_CONST[0]
+    sc = states_const(cfg)
+    lab, Tv = sc[0]
     ex = const_moments(Tv)
     e2, e3 = [], []
     for q in (1, 2, 4, 8):
@@ -772,15 +818,16 @@ def study_const_ladder(cfg, B, CV):
 
 def study_sum(cfg, B, CV):
     """C2, K8, K9, the Fig. 9 comparison, IC truncation, integration error and the Jacobian."""
+    ss = states_sum(cfg)
     from pymrm import checks
-    taus = [t for _, t in STATES_SUM]
+    taus = [t for _, t in ss]
     times = tuple(t / 2.0 for t in taus)
     s = cfg.s_sum
     x = grid_for(1e-3, 2.0 ** cfg.xm_sum, s=s, top="ceil")
     res = {}
     for pair in ("01", "12", "02"):
         agg, sol = _agg_solve(x, "sum", pair, project_eq44(x, pair), times, cfg, dense=(pair == "01"))
-        for c, (lab, tau) in enumerate(STATES_SUM):
+        for c, (lab, tau) in enumerate(ss):
             ex = sum_moments(tau)
             n = sol.y[:, c]
             CV[f"C2_sum_s2_p{pair}_M2r_{lab}"] = agg.moment(n, 2) / ex[2]
@@ -788,7 +835,7 @@ def study_sum(cfg, B, CV):
             CV[f"C2_sum_s2_p{pair}_M0r_{lab}"] = agg.moment(n, 0) / ex[0]
         res[pair] = (agg, sol)
     for k in ("01", "12", "02"):
-        for lab, _ in STATES_SUM:
+        for lab, _ in ss:
             for m in ("M2r", "M1", "M0r"):
                 B[f"c2_p{k}_{m}_{lab}"] = CV[f"C2_sum_s2_p{k}_{m}_{lab}"]
     agg, sol = res["01"]
@@ -802,26 +849,38 @@ def study_sum(cfg, B, CV):
     B["k8_N_cross"] = CV["C2_sum_s2_p01_NoverN0_at_ratio10"]
     B["k8_ratio_0039"] = CV["C2_sum_s2_p01_M2r_N0.039"]
     B["k8_factor_end"] = 1.0 / CV["C2_sum_s2_p02_M2r_tau4.5"]
-    B["k8_p12_dev"] = max(abs(CV[f"C2_sum_s2_p12_M2r_{lab}"] - 1) for lab, _ in STATES_SUM)
+    B["k8_p12_dev"] = max(abs(CV[f"C2_sum_s2_p12_M2r_{lab}"] - 1) for lab, _ in ss)
+    # the t = 0 excess of the CHOSEN projection (Eq. 44: M0 = 1, M1 = 2, M2 = 6): the moment the pair does not keep
+    B["ic_m2_ratio_01"] = res["01"][0].moment(project_eq44(x, "01"), 2) / 6.0
+    B["ic_m0_ratio_12"] = res["12"][0].moment(project_eq44(x, "12"), 0)
+    B["ic_m1_ratio_02"] = res["02"][0].moment(project_eq44(x, "02"), 1) / 2.0
+    B["k8_ratio_vs_proj"] = B["k8_ratio_0039"] / B["ic_m2_ratio_01"]   # against the projected M2(0)
 
 
 def study_sum_xm(cfg, B, CV):
     """C2 largest-pivot scan, K9: the (0,1) value at the Fig. 9 end against x_M = 2^e."""
     s = cfg.s_sum
-    scan = []
+    tau_end = states_sum(cfg)[2][1]
+    scan, hscan = [], []
     for e in tuple(cfg.xm_scan) + (cfg.xm_sum,):
         xe = grid_for(1e-3, 2.0 ** e, s=s, top="ceil")
-        a_, s_ = _agg_solve(xe, "sum", "01", project_eq44(xe, "01"), (2.25,), cfg)
+        a_, s_ = _agg_solve(xe, "sum", "01", project_eq44(xe, "01"), (tau_end / 2.0,), cfg)
         n = s_.y[:, -1]
-        scan.append((e, a_.moment(n, 2) / sum_moments(4.5)[2], a_.moment(n, 1) / 2.0))
+        scan.append((e, a_.moment(n, 2) / sum_moments(tau_end)[2], a_.moment(n, 1) / 2.0))
+        # reading H: M2 against the projected array's own M2(0) (the line is exp(2 tau) M2(0))
+        hscan.append((e, a_.moment(n, 2) / (float(xe ** 2 @ project_eq44(xe, "01")) * np.exp(2.0 * tau_end))))
         if e in cfg.xm_scan:
             CV[f"C2_sum_s2_p01_M2r_tau4.5_xM2^{e}"] = scan[-1][1]
             CV[f"C2_sum_s2_p01_M1_tau4.5_xM2^{e}"] = scan[-1][2]
         if e in (26, 36):
-            a_, s_ = _agg_solve(xe, "sum", "02", project_eq44(xe, "02"), (2.25,), cfg)
-            CV[f"C2_sum_s2_p02_M2r_tau4.5_xM2^{e}"] = a_.moment(s_.y[:, -1], 2) / sum_moments(4.5)[2]
+            a_, s_ = _agg_solve(xe, "sum", "02", project_eq44(xe, "02"), (tau_end / 2.0,), cfg)
+            CV[f"C2_sum_s2_p02_M2r_tau4.5_xM2^{e}"] = a_.moment(s_.y[:, -1], 2) / sum_moments(tau_end)[2]
             B[f"k9_p02_M2r_{e}"] = CV[f"C2_sum_s2_p02_M2r_tau4.5_xM2^{e}"]
     B["k9_scan"] = scan
+    B["k9_H_scan"] = hscan
+    for e, h in hscan:
+        B[f"k9_H_{e}"] = h
+    B["k9_H_top"] = hscan[-1][1]
     for e, m2, m1 in scan:
         B[f"k9_M2r_{e}"], B[f"k9_leak_{e}"] = m2, 1.0 - m1
     B["k9_M2r_top"], B["k9_leak_top"] = scan[-1][1], 1.0 - scan[-1][2]
@@ -838,12 +897,16 @@ def study_sum_mono(cfg, B, CV):
             B[f"fig9_mono_p{pair}_{e}"] = a_.moment(s_.y[:, -1], 2) / np.exp(9.0)
 
 
+def study_ic(cfg, B, CV):
+    """IC truncation: number and mass of Eq. 44 below the smallest pivot, which the projection drops."""
+    B["ic_number_lost"], B["ic_mass_lost"] = ic_truncation(2.0 ** cfg.x1_exp)
+
+
 def study_sum_tol(cfg, B, CV):
-    """IC truncation (part of Eq. 44 below x_1, dropped) and the integration error of the test value."""
-    taus = [t for _, t in STATES_SUM]
+    """The integration error of the test value (rtol 1e-10 against 1e-12 with atol/100)."""
+    ss = states_sum(cfg)
+    taus = [t for _, t in ss]
     times = tuple(t / 2.0 for t in taus)
-    nb, mb = ic_truncation(2.0 ** cfg.x1_exp)
-    B["ic_number_lost"], B["ic_mass_lost"] = nb, mb
     xt = cfg.anchor * pivots(1, cfg.x1_exp, 44)
     a1, s1 = _agg_solve(xt, "sum", "01", project_eq44(xt, "01"), times, cfg, dense=True)
     a2, s2 = _agg_solve(xt, "sum", "01", project_eq44(xt, "01"), times, cfg, rtol=1e-12, atol_scale=0.01)
@@ -865,17 +928,18 @@ def study_sum_jac(cfg, B, CV):
 
 def study_sum_ladder(cfg, B, CV):
     """C3 ladder, K10 (sum): nested grids s = 2^(1/q), q = 1..32, at the three states."""
+    ss = states_sum(cfg)
     from pymrm import checks
-    times = tuple(t / 2.0 for _, t in STATES_SUM)
+    times = tuple(t / 2.0 for _, t in ss)
     qs = tuple(cfg.ladder_q)
-    errs = {lab: [] for lab, _ in STATES_SUM}
-    M2 = {lab: [] for lab, _ in STATES_SUM}
+    errs = {lab: [] for lab, _ in ss}
+    M2 = {lab: [] for lab, _ in ss}
     tol = {}
     for q in qs:
         x = grid_for(1e-3, 1e13 if q <= 4 else 1e8, q=q, top="ceil")
         agg, sol = _agg_solve(x, "sum", "01", project_eq44(x, "01"), times, cfg, rtol=cfg.rtol_ladder,
                               lower_only=cfg.lower_only, atol_scale=cfg.atol_ladder)
-        for c, (lab, tau) in enumerate(STATES_SUM):
+        for c, (lab, tau) in enumerate(ss):
             r = agg.moment(sol.y[:, c], 2) / sum_moments(tau)[2]
             M2[lab].append(r)
             errs[lab].append(r - 1.0)
@@ -883,20 +947,20 @@ def study_sum_ladder(cfg, B, CV):
         if q == 8:   # integration error at this level: rtol 1e-12, atol / 100
             a2, s2 = _agg_solve(x, "sum", "01", project_eq44(x, "01"), times, cfg, rtol=1e-12,
                                 atol_scale=0.01, lower_only=cfg.lower_only)
-            for c, (lab, tau) in enumerate(STATES_SUM):
+            for c, (lab, tau) in enumerate(ss):
                 tol[lab] = abs(a2.moment(s2.y[:, c], 2) / sum_moments(tau)[2] - M2[lab][-1])
-    if cfg.check_q32:   # the q = 32 level: check-table rows only, no claim rests on it
+    if cfg.check_q32:   # the q = 32 level: the K10 verdicts (q = 16 to 32) and the check-table rows
         x = grid_for(1e-3, 1e8, q=32, top="ceil")
         agg, sol = _agg_solve(x, "sum", "01", project_eq44(x, "01"), times, cfg, rtol=cfg.rtol_ladder,
                               lower_only=cfg.lower_only)
         e32 = {lab: agg.moment(sol.y[:, c], 2) / sum_moments(tau)[2] - 1.0
-               for c, (lab, tau) in enumerate(STATES_SUM)}
-        for lab, _ in STATES_SUM:
+               for c, (lab, tau) in enumerate(ss)}
+        for lab, _ in ss:
             CV[f"C3_sum_q32_p01_M2err_{lab}"] = e32[lab]
             CV[f"C3_sum_order_{lab}_q16_32"] = np.log2(errs[lab][-1] / e32[lab])
             e = errs[lab][-2:] + [e32[lab]]
             CV[f"C3_sum_selfconv_{lab}_q8_16_32"] = np.log2((e[0] - e[1]) / (e[1] - e[2]))
-    for lab, _ in STATES_SUM:
+    for lab, _ in ss:
         es = errs[lab]
         for j in range(len(qs) - 1):
             CV[f"C3_sum_order_{lab}_q{qs[j]}_{qs[j + 1]}"] = np.log2(es[j] / es[j + 1])
@@ -904,12 +968,17 @@ def study_sum_ladder(cfg, B, CV):
         for j in range(len(qs) - 2):
             CV[f"C3_sum_selfconv_{lab}_q{qs[j]}_{qs[j + 1]}_{qs[j + 2]}"] = oo["orders"][j]
         a, b, c = qs[-3:]
-        B[f"k10_sum_order_{lab}"] = CV[f"C3_sum_order_{lab}_q{b}_{c}"]
+        B[f"k10_sum_order4_8_{lab}"] = CV[f"C3_sum_order_{lab}_q{a}_{b}"]
+        B[f"k10_sum_order8_16_{lab}"] = CV[f"C3_sum_order_{lab}_q{b}_{c}"]
         B[f"k10_sum_self_{lab}"] = CV[f"C3_sum_selfconv_{lab}_q{a}_{b}_{c}"]
+        if cfg.check_q32:
+            B[f"k10_sum_order_{lab}"] = CV[f"C3_sum_order_{lab}_q16_32"]   # the K10 verdict
+            B[f"k10_sum_self32_{lab}"] = CV[f"C3_sum_selfconv_{lab}_q8_16_32"]
+            B[f"k10_sum_err32_{lab}"] = e32[lab]
         B[f"k10_sum_err_finest_{lab}"] = es[-1]
         B[f"k10_sum_errs_{lab}"] = np.array(es)
         B[f"k10_companion_{lab}"] = abs(es[-1]) / max(tol[lab], 1e-300)
-    B["k10_companion_min"] = min(B[f"k10_companion_{lab}"] for lab, _ in STATES_SUM)
+    B["k10_companion_min"] = min(B[f"k10_companion_{lab}"] for lab, _ in ss)
 
 
 def _err_fine(s, cfg):
@@ -969,8 +1038,7 @@ def study_brk(cfg, B, CV):
     for s, tag in ((1.5, "s1.5"), (2.0, "s2"), (cfg.brk_coarse, "s3"), (2.0 ** 0.5, "q2"), (2.0 ** 0.25, "q4"),
                    (2.0 ** 0.125, "q8")):
         x = breakage_grid(s=s, x_lo=1e-5, zero=cfg.zero_pivot)
-        brk = FixedPivotBreakage(x)
-        sol = brk.solve(3e4, t_eval=[10.0, 3e4])
+        brk, sol = _brk_solve(x)
         G = x ** 2
         for c, t in enumerate((10.0, 3e4)):
             N = sol.y[:, c]
@@ -989,11 +1057,91 @@ def study_brk(cfg, B, CV):
     B["k13_order"] = CV["C5_brk_order_q4_8"]
 
 
+def study_corners(cfg, B, CV):
+    """K8 and K12 at the half-unit corners of the printed states N/N0 = 0.039 (sum) and 0.75 (product)."""
+    (_, _), (_, r) = dict(cfg.printed)["sum"]
+    corner = (float(r) + _half_unit(r), float(r) - _half_unit(r))     # N/N0 high, low
+    taus = [-np.log(c) for c in corner]
+    B["k8_corner_N_hi"], B["k8_corner_N_lo"] = corner
+    x = grid_for(1e-3, 2.0 ** cfg.xm_sum, s=cfg.s_sum, top="ceil")
+    agg, sol = _agg_solve(x, "sum", "01", project_eq44(x, "01"), tuple(t / 2.0 for t in taus), cfg)
+    for c, (tag, tau) in enumerate(zip(("hiN", "loN"), taus)):
+        B[f"k8_corner_ratio_{tag}"] = agg.moment(sol.y[:, c], 2) / sum_moments(tau)[2]
+    B["k8_corner_ratio_min"] = min(B["k8_corner_ratio_hiN"], B["k8_corner_ratio_loN"])
+    (_, _), (_, r) = dict(cfg.printed)["product"]
+    corner = (float(r) + _half_unit(r), float(r) - _half_unit(r))
+    times = tuple((1.0 - c) / 2.0 for c in corner)
+    B["k12_corner_N_hi"], B["k12_corner_N_lo"] = corner
+    loss = {}
+    for xm in cfg.xm_prod:
+        xx = grid_for(1e-3, xm, s=cfg.s_prod, top="ceil")
+        agg, sol = _agg_solve(xx, "product", "01", project_eq44(xx, "01"), times, cfg)
+        loss[xm] = [1.0 - agg.moment(sol.y[:, c], 1) / 2.0 for c in range(2)]
+    lo_x, hi_x = cfg.xm_prod[0], cfg.xm_prod[-1]
+    for c, tag in enumerate(("hiN", "loN")):
+        B[f"k12_corner_loss_{tag}"] = loss[lo_x][c]
+    B["k12_corner_loss_min"] = min(min(v) for v in loss.values())
+    B["k12_corner_change_max"] = max(abs(loss[hi_x][c] / loss[lo_x][c] - 1.0) for c in range(2))
+
+
+def _fig9_reads(t, m2, plus, c):
+    """Read ratios of Fig. 9: each column against exp(2 c t), the last against the + marker."""
+    r = np.asarray(m2, dtype=float) / np.exp(2.0 * c * np.asarray(t, dtype=float))
+    r[-1] = m2[-1] / plus
+    return r
+
+
+def study_fig9(cfg, B, CV, data=None):
+    """K7, K9: Fig. 9 under three readings of the initial condition, and the end value at the other end time.
+
+    Readings (see ``study_fig8``): ``eq44`` CHOSEN, ``mono``, ``h``. The columns of the digitised
+    diamonds (numbers and mass, pair (0,1)) and squares (numbers and v^2, pair (0,2)) sit at
+    tau = c t; the last column is read against the + marker. Deviations are page / read - 1.
+    """
+    (t1, r1) = dict(cfg.printed)["sum"][0]
+    tau_alt = cfg.fig9_t_end * (-np.log(float(r1))) / t1    # the end time on the time scale of the first printed state
+    x = grid_for(1e-3, 2.0 ** cfg.xm_sum, s=cfg.s_sum, top="ceil")
+    agg, sol = _agg_solve(x, "sum", "01", project_eq44(x, "01"), (tau_alt / 2.0,), cfg)
+    B["k9_tau_alt"] = tau_alt
+    B["k9_M2r_tau_alt"] = agg.moment(sol.y[:, -1], 2) / sum_moments(tau_alt)[2]
+    if data is None:
+        return
+    c = cfg.fig9_c
+    td, ts = np.asarray(data["fig9_t_diamond"]), np.asarray(data["fig9_t_square"])
+    rd = _fig9_reads(td, data["fig9_m2_diamond"], data["fig9_plus"], c)
+    rs = _fig9_reads(ts, data["fig9_m2_square"], data["fig9_plus"], c)
+
+    def record(tag, ser, page, read):
+        dev = page / read - 1.0
+        B[f"fig9_{tag}_{ser}_dev_lo"], B[f"fig9_{tag}_{ser}_dev_hi"] = float(dev[:-1].min()), float(dev[:-1].max())
+        B[f"fig9_{tag}_{ser}_dev_last"] = float(dev[-1])
+
+    for e, sfx in ((cfg.xm_sum, "xM"), (26, "x26")):
+        xe = grid_for(1e-3, 2.0 ** e, s=cfg.s_sum, top="ceil")
+        N01 = project_eq44(xe, "01")
+        m20 = float(xe ** 2 @ N01)
+        for ser, t, rd_, pair in (("diamond", td, rd, "01"), ("square", ts, rs, "02")):
+            if ser == "square" and sfx == "x26":
+                continue
+            tau = c * t
+            ex = np.array([sum_moments(v)[2] for v in tau])
+            agg, sol = _agg_solve(xe, "sum", pair, project_eq44(xe, pair), tuple(tau / 2.0), cfg)
+            m2 = np.array([agg.moment(sol.y[:, k], 2) for k in range(tau.size)])
+            record("eq44" + sfx, ser, m2 / ex, rd_)
+            agg, sol = _agg_solve(xe, "sum", pair, monodisperse(xe), tuple(tau), cfg)
+            m2 = np.array([agg.moment(sol.y[:, k], 2) for k in range(tau.size)])
+            record("mono" + sfx, ser, m2 / np.exp(2.0 * tau), rd_)
+            agg, sol = _agg_solve(xe, "sum", pair, N01, tuple(tau / 2.0), cfg)
+            m2 = np.array([agg.moment(sol.y[:, k], 2) for k in range(tau.size)])
+            record("h" + sfx, ser, m2 / (m20 * np.exp(2.0 * tau)), rd_)
+
+
 STUDIES = {"closed": study_closed, "scales": study_scales, "events": study_events,
            "rates": study_rates, "const": study_const, "const_ladder": study_const_ladder,
            "sum": study_sum, "sum_xm": study_sum_xm, "sum_mono": study_sum_mono,
            "sum_tol": study_sum_tol, "sum_jac": study_sum_jac, "sum_flip": study_sum_flip, "sum_ladder": study_sum_ladder, "sum_fine": study_sum_fine,
-           "prod": study_prod, "brk": study_brk}
+           "prod": study_prod, "brk": study_brk, "ic": study_ic, "fig8": study_fig8, "fig9": study_fig9,
+           "corners": study_corners}
 
 
 def run(cfg=Config(), only=tuple(STUDIES), data=None, times=None):
@@ -1023,8 +1171,8 @@ def run(cfg=Config(), only=tuple(STUDIES), data=None, times=None):
     B, CV = {}, {}
     for name in only:
         t0 = _time.time()
-        if name == "const":
-            study_const(cfg, B, CV, data)
+        if name in ("fig8", "fig9"):
+            STUDIES[name](cfg, B, CV, data)
         else:
             STUDIES[name](cfg, B, CV)
         if times is not None:

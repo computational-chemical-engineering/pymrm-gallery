@@ -233,27 +233,27 @@
     },
     "k10_sum_order_N0.37": {
       "kind": "bound",
-      "value": 2.000670823618754,
+      "value": 2.0061243599026204,
       "min": 1.9,
       "max": 2.1,
       "basis": "theory",
-      "note": "q 8 -> 16, exact reference"
+      "note": "q 16 -> 32, exact reference"
     },
     "k10_sum_order_N0.039": {
       "kind": "bound",
-      "value": 1.768510126447306,
+      "value": 1.7605230747994896,
       "min": 1.7,
       "max": 1.82,
       "basis": "chosen",
-      "note": "q 8 -> 16, exact reference; band fixed before the run"
+      "note": "q 16 -> 32, exact reference; band fixed before the run"
     },
     "k10_sum_order_tau4.5": {
       "kind": "bound",
-      "value": 1.7227401195481322,
+      "value": 1.6868109557248203,
       "min": 1.62,
       "max": 1.75,
       "basis": "chosen",
-      "note": "q 8 -> 16, exact reference; band fixed before the run"
+      "note": "q 16 -> 32, exact reference; band fixed before the run"
     },
     "k10_sum_self_N0.37": {
       "kind": "value",
@@ -517,6 +517,16 @@
       "value": -0.04307669435407935,
       "rtol": 1e-06
     },
+    "k7_eq44_diamond_dev_lo": {
+      "kind": "value",
+      "value": -0.005204526873787807,
+      "rtol": 1e-06
+    },
+    "k7_eq44_diamond_dev_hi": {
+      "kind": "value",
+      "value": 0.00610877801892773,
+      "rtol": 1e-06
+    },
     "k7_mono_square_dev_lo": {
       "kind": "value",
       "value": 0.09166861555574157,
@@ -525,6 +535,36 @@
     "k7_mono_square_dev_hi": {
       "kind": "value",
       "value": 0.10432330017242064,
+      "rtol": 1e-06
+    },
+    "k7_mono_diamond_dev_lo": {
+      "kind": "value",
+      "value": -0.006094615001101089,
+      "rtol": 1e-06
+    },
+    "k7_mono_diamond_dev_hi": {
+      "kind": "value",
+      "value": 0.0017750864295915658,
+      "rtol": 1e-06
+    },
+    "k7_h_square_dev_lo": {
+      "kind": "value",
+      "value": 0.007648714669153289,
+      "rtol": 1e-06
+    },
+    "k7_h_square_dev_hi": {
+      "kind": "value",
+      "value": 0.022333559898200184,
+      "rtol": 1e-06
+    },
+    "k7_h_diamond_dev_lo": {
+      "kind": "value",
+      "value": -0.005445218896255932,
+      "rtol": 1e-06
+    },
+    "k7_h_diamond_dev_hi": {
+      "kind": "value",
+      "value": 0.004923450502167803,
       "rtol": 1e-06
     },
     "c2_p01_M2r_N0.37": {
@@ -677,6 +717,36 @@
     "k7_mono_p02_2": {
       "kind": "value",
       "value": 0.5931627566763216,
+      "rtol": 1e-06
+    },
+    "k7_h_p01_0": {
+      "kind": "value",
+      "value": 1.2547752357516448,
+      "rtol": 1e-06
+    },
+    "k7_h_p01_1": {
+      "kind": "value",
+      "value": 1.2579317609282152,
+      "rtol": 1e-06
+    },
+    "k7_h_p01_2": {
+      "kind": "value",
+      "value": 1.259897265294071,
+      "rtol": 1e-06
+    },
+    "k7_h_p02_0": {
+      "kind": "value",
+      "value": 0.6770939657205712,
+      "rtol": 1e-06
+    },
+    "k7_h_p02_1": {
+      "kind": "value",
+      "value": 0.6185807761561372,
+      "rtol": 1e-06
+    },
+    "k7_h_p02_2": {
+      "kind": "value",
+      "value": 0.5475101883827932,
       "rtol": 1e-06
     },
     "k9_M2r_24": {
@@ -839,6 +909,294 @@
       "value": 0.0034221981568769433,
       "rtol": 1e-06
     },
+    "k10_sum_order4_8_N0.37": {
+      "kind": "value",
+      "value": 2.0211398181010747,
+      "rtol": 1e-06
+    },
+    "k10_sum_order4_8_N0.039": {
+      "kind": "value",
+      "value": 1.8711857620123837,
+      "rtol": 1e-06
+    },
+    "k10_sum_order4_8_tau4.5": {
+      "kind": "value",
+      "value": 1.8787590463563286,
+      "rtol": 1e-06
+    },
+    "k10_sum_order8_16_N0.37": {
+      "kind": "value",
+      "value": 2.000670823618754,
+      "rtol": 1e-06
+    },
+    "k10_sum_order8_16_N0.039": {
+      "kind": "value",
+      "value": 1.768510126447306,
+      "rtol": 1e-06
+    },
+    "k10_sum_order8_16_tau4.5": {
+      "kind": "value",
+      "value": 1.7227401195481322,
+      "rtol": 1e-06
+    },
+    "k10_sum_err32_N0.37": {
+      "kind": "value",
+      "value": 0.0007206008311422263,
+      "rtol": 1e-06
+    },
+    "k10_sum_err32_N0.039": {
+      "kind": "value",
+      "value": 0.005644845532837284,
+      "rtol": 1e-06
+    },
+    "k10_sum_err32_tau4.5": {
+      "kind": "value",
+      "value": 0.00966977784380152,
+      "rtol": 1e-06
+    },
+    "k10_sum_self32_N0.37": {
+      "kind": "value",
+      "value": 1.9988586727252178,
+      "rtol": 0.0001
+    },
+    "k10_sum_self32_N0.039": {
+      "kind": "value",
+      "value": 1.7718414050407059,
+      "rtol": 0.0001
+    },
+    "k10_sum_self32_tau4.5": {
+      "kind": "value",
+      "value": 1.7386406298356187,
+      "rtol": 0.0001
+    },
+    "ic_m2_ratio_01": {
+      "kind": "value",
+      "value": 1.0820529116943485,
+      "rtol": 1e-06
+    },
+    "ic_m0_ratio_12": {
+      "kind": "value",
+      "value": 1.0820185382624072,
+      "rtol": 1e-06
+    },
+    "ic_m1_ratio_02": {
+      "kind": "value",
+      "value": 0.9617949393870739,
+      "rtol": 1e-06
+    },
+    "k8_ratio_vs_proj": {
+      "kind": "value",
+      "value": 13.585049015818464,
+      "rtol": 1e-06
+    },
+    "k8_corner_ratio_hiN": {
+      "kind": "value",
+      "value": 14.530822761202597,
+      "rtol": 1e-06
+    },
+    "k8_corner_ratio_loN": {
+      "kind": "value",
+      "value": 14.872891643105659,
+      "rtol": 1e-06
+    },
+    "k8_corner_ratio_min": {
+      "kind": "bound",
+      "value": 14.530822761202597,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "the K8 threshold at the half-unit corners"
+    },
+    "k12_corner_loss_hiN": {
+      "kind": "value",
+      "value": 0.0017155215374586863,
+      "rtol": 1e-06
+    },
+    "k12_corner_loss_loN": {
+      "kind": "value",
+      "value": 0.006964796764212466,
+      "rtol": 1e-06
+    },
+    "k12_corner_loss_min": {
+      "kind": "bound",
+      "value": 0.001689195332041482,
+      "min": 0.001,
+      "basis": "chosen",
+      "note": "the K12 threshold at the corners, both x_M"
+    },
+    "k12_corner_change_max": {
+      "kind": "value",
+      "value": 0.015345890356003866,
+      "rtol": 1e-06
+    },
+    "k9_M2r_tau_alt": {
+      "kind": "value",
+      "value": 45.43008979159946,
+      "rtol": 1e-06
+    },
+    "k9_tau_alt": {
+      "kind": "value",
+      "value": 4.474135230047401,
+      "rtol": 1e-06
+    },
+    "k9_H_25": {
+      "kind": "value",
+      "value": 25.202012054510345,
+      "rtol": 1e-06
+    },
+    "k9_H_26": {
+      "kind": "value",
+      "value": 29.80790140360145,
+      "rtol": 1e-06
+    },
+    "k9_H_27": {
+      "kind": "value",
+      "value": 33.641007690311106,
+      "rtol": 1e-06
+    },
+    "k9_H_top": {
+      "kind": "value",
+      "value": 43.00247114252865,
+      "rtol": 1e-06
+    },
+    "k9_H_bracket_lo": {
+      "kind": "exact",
+      "value": 25
+    },
+    "fig9_eq44xM_diamond_dev_lo": {
+      "kind": "value",
+      "value": 0.09210321560570067,
+      "rtol": 1e-06
+    },
+    "fig9_eq44xM_diamond_dev_hi": {
+      "kind": "value",
+      "value": 0.2785642681849929,
+      "rtol": 1e-06
+    },
+    "fig9_eq44xM_diamond_dev_last": {
+      "kind": "value",
+      "value": 0.5850487579593162,
+      "rtol": 1e-06
+    },
+    "fig9_eq44x26_diamond_dev_lo": {
+      "kind": "value",
+      "value": 0.09208455271589555,
+      "rtol": 1e-06
+    },
+    "fig9_eq44x26_diamond_dev_hi": {
+      "kind": "value",
+      "value": 0.1303920963534888,
+      "rtol": 1e-06
+    },
+    "fig9_eq44x26_diamond_dev_last": {
+      "kind": "value",
+      "value": 0.0987037684545029,
+      "rtol": 1e-06
+    },
+    "fig9_eq44xM_square_dev_lo": {
+      "kind": "value",
+      "value": -0.12689343476776183,
+      "rtol": 1e-06
+    },
+    "fig9_eq44xM_square_dev_hi": {
+      "kind": "value",
+      "value": -0.04417284895646045,
+      "rtol": 1e-06
+    },
+    "fig9_eq44xM_square_dev_last": {
+      "kind": "value",
+      "value": -0.169884735915807,
+      "rtol": 1e-06
+    },
+    "fig9_monoxM_diamond_dev_lo": {
+      "kind": "value",
+      "value": -0.1147964489132931,
+      "rtol": 1e-06
+    },
+    "fig9_monoxM_diamond_dev_hi": {
+      "kind": "value",
+      "value": 0.02925382245420849,
+      "rtol": 1e-06
+    },
+    "fig9_monoxM_diamond_dev_last": {
+      "kind": "value",
+      "value": 0.27501627420656094,
+      "rtol": 1e-06
+    },
+    "fig9_monox26_diamond_dev_lo": {
+      "kind": "value",
+      "value": -0.11479764189159192,
+      "rtol": 1e-06
+    },
+    "fig9_monox26_diamond_dev_hi": {
+      "kind": "value",
+      "value": -0.018840096244062576,
+      "rtol": 1e-06
+    },
+    "fig9_monox26_diamond_dev_last": {
+      "kind": "value",
+      "value": 0.08388800410548325,
+      "rtol": 1e-06
+    },
+    "fig9_monoxM_square_dev_lo": {
+      "kind": "value",
+      "value": 0.11339738351774109,
+      "rtol": 1e-06
+    },
+    "fig9_monoxM_square_dev_hi": {
+      "kind": "value",
+      "value": 0.2547274333482996,
+      "rtol": 1e-06
+    },
+    "fig9_monoxM_square_dev_last": {
+      "kind": "value",
+      "value": 0.22978994494595129,
+      "rtol": 1e-06
+    },
+    "fig9_hxM_diamond_dev_lo": {
+      "kind": "value",
+      "value": 0.009288181569249376,
+      "rtol": 1e-06
+    },
+    "fig9_hxM_diamond_dev_hi": {
+      "kind": "value",
+      "value": 0.1816097478846337,
+      "rtol": 1e-06
+    },
+    "fig9_hxM_diamond_dev_last": {
+      "kind": "value",
+      "value": 0.4648532810445878,
+      "rtol": 1e-06
+    },
+    "fig9_hx26_diamond_dev_lo": {
+      "kind": "value",
+      "value": 0.009270933900856093,
+      "rtol": 1e-06
+    },
+    "fig9_hx26_diamond_dev_hi": {
+      "kind": "value",
+      "value": 0.04467358678740396,
+      "rtol": 1e-06
+    },
+    "fig9_hx26_diamond_dev_last": {
+      "kind": "value",
+      "value": 0.015388209375160278,
+      "rtol": 1e-06
+    },
+    "fig9_hxM_square_dev_lo": {
+      "kind": "value",
+      "value": 0.022757281444260702,
+      "rtol": 1e-06
+    },
+    "fig9_hxM_square_dev_hi": {
+      "kind": "value",
+      "value": 0.06770048427562281,
+      "rtol": 1e-06
+    },
+    "fig9_hxM_square_dev_last": {
+      "kind": "value",
+      "value": 0.030646567803209956,
+      "rtol": 1e-06
+    },
     "k12_p01_M0r": {
       "kind": "value",
       "value": 0.9999994848610103,
@@ -967,18 +1325,21 @@
       "value": 3600,
       "structural": true,
       "note": "number of sampled events"
-    },
-    "k9_read_bracket_lo": {
-      "kind": "exact",
-      "value": 25,
-      "structural": true,
-      "note": "scan entry below the Fig. 9 diamond reading; a reading, not the paper's grid"
     }
   },
   "quoted": {},
   "breaks": {
     "k1_n_overlap": [
       "Fig. 6 N/N0 = 0.039 read as 0.037"
+    ],
+    "k6_exact_dev": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p12_M2_dev": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k10_const_order": [
+      "whole aggregate to the lower pivot (ladders)"
     ],
     "k1_const_lo": [
       "Fig. 5 N/N0 = 0.074 read as 0.075"
@@ -997,6 +1358,284 @@
     ],
     "k1_prod_hi": [
       "Fig. 7 N/N0 = 0.925 read as 0.926"
+    ],
+    "k6_p01_M2_N0.074": [
+      "Fig. 5 N/N0 = 0.074 read as 0.075",
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p01_M2_N8e-4": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p12_M0_N0.074": [
+      "Fig. 5 N/N0 = 0.074 read as 0.075",
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p12_M0_N8e-4": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p02_M1_N0.074": [
+      "Fig. 5 N/N0 = 0.074 read as 0.075",
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p02_M1_N8e-4": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p02_M2_N0.074": [
+      "Fig. 5 N/N0 = 0.074 read as 0.075",
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k6_p02_M2_N8e-4": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k10_const_errs_0": [
+      "Fig. 5 N/N0 = 0.074 read as 0.075",
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_const_errs_1": [
+      "Fig. 5 N/N0 = 0.074 read as 0.075",
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_const_errs_2": [
+      "Fig. 5 N/N0 = 0.074 read as 0.075",
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_const_errs_3": [
+      "Fig. 5 N/N0 = 0.074 read as 0.075",
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k8_ratio_0039": [
+      "sum kernel on s = 1.5"
+    ],
+    "k8_factor_end": [
+      "sum kernel on s = 1.5"
+    ],
+    "k8_p12_dev": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k8_n_roots": [
+      "sum kernel on s = 1.5"
+    ],
+    "k8_tau_cross": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k8_N_cross": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_change": [
+      "largest sum-kernel pivot 2^30"
+    ],
+    "k9_M2r_23": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_leak_23": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_p02_M2r_26": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_p02_M2r_36": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "c2_p01_M2r_N0.37": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p01_M2r_tau4.5": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M2r_N0.37": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M2r_N0.039": [
+      "Fig. 6 N/N0 = 0.039 read as 0.037",
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M2r_tau4.5": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p12_M0r_N0.37": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p12_M0r_N0.039": [
+      "Fig. 6 N/N0 = 0.039 read as 0.037",
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p12_M0r_tau4.5": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M0r_N0.37": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M0r_N0.039": [
+      "Fig. 6 N/N0 = 0.039 read as 0.037",
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M0r_tau4.5": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M1_N0.37": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M1_N0.039": [
+      "Fig. 6 N/N0 = 0.039 read as 0.037",
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_p02_M1_tau4.5": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "c2_exact_dev": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    ],
+    "k9_M2r_24": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_M2r_25": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_M2r_26": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_M2r_27": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_M2r_30": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_M2r_36": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_M2r_top": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_leak_24": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_leak_25": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_leak_26": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_leak_27": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_leak_30": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_leak_36": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "ic_m2_ratio_01": [
+      "sum kernel on s = 1.5"
+    ],
+    "ic_m0_ratio_12": [
+      "sum kernel on s = 1.5"
+    ],
+    "ic_m1_ratio_02": [
+      "sum kernel on s = 1.5"
+    ],
+    "k8_ratio_vs_proj": [
+      "Fig. 6 N/N0 = 0.039 read as 0.037",
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5"
+    ],
+    "k8_corner_ratio_hiN": [
+      "Fig. 6 N/N0 = 0.039 read as 0.037",
+      "sum kernel on s = 1.5"
+    ],
+    "k8_corner_ratio_loN": [
+      "Fig. 6 N/N0 = 0.039 read as 0.037",
+      "sum kernel on s = 1.5"
+    ],
+    "k8_corner_ratio_min": [
+      "sum kernel on s = 1.5"
+    ],
+    "k12_corner_loss_hiN": [
+      "largest product pivots 1e4 and 1e10",
+      "product kernel on s = 1.15"
+    ],
+    "k12_corner_loss_loN": [
+      "largest product pivots 1e4 and 1e10",
+      "product kernel on s = 1.15"
+    ],
+    "k12_corner_loss_min": [
+      "product kernel on s = 1.15"
+    ],
+    "k12_corner_change_max": [
+      "largest product pivots 1e4 and 1e10",
+      "product kernel on s = 1.15"
+    ],
+    "k9_H_25": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_H_26": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_H_27": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_H_top": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_H_bracket_lo": [
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
     ],
     "a1_moment_gap": [
       "closed form with (1 + T)^3 for (1 + T)^2"
@@ -1092,50 +1731,11 @@
     "b2_ratio_prod": [
       "(1 - delta_jk/2) dropped in Eq. 42 (rate study)"
     ],
-    "k6_exact_dev": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k6_p12_M2_dev": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
     "k7_eq44_diamond_dev": [
       "Fig. 8 compared on s = 1.5"
     ],
     "k7_mono_diamond_dev": [
       "Fig. 8 compared on s = 1.5"
-    ],
-    "k8_ratio_0039": [
-      "sum kernel on s = 1.5"
-    ],
-    "k8_factor_end": [
-      "sum kernel on s = 1.5"
-    ],
-    "k8_p12_dev": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k8_n_roots": [
-      "sum kernel on s = 1.5"
-    ],
-    "k8_tau_cross": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k8_N_cross": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k9_change": [
-      "largest sum-kernel pivot 2^30"
-    ],
-    "k9_M2r_23": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k9_leak_23": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k9_p02_M2r_26": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k9_p02_M2r_36": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
     ],
     "fig9_mono_p01_44": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
@@ -1176,35 +1776,19 @@
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
       "product kernel on s = 1.15"
     ],
-    "k6_p01_M2_N0.074": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k6_p01_M2_N8e-4": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k6_p12_M0_N0.074": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k6_p12_M0_N8e-4": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k6_p02_M1_N0.074": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k6_p02_M1_N8e-4": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k6_p02_M2_N0.074": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k6_p02_M2_N8e-4": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
     "k7_eq44_square_dev_lo": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
       "Fig. 8 compared on s = 1.5"
     ],
     "k7_eq44_square_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_eq44_diamond_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
+    ],
+    "k7_eq44_diamond_dev_hi": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
       "Fig. 8 compared on s = 1.5"
     ],
@@ -1216,64 +1800,29 @@
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
       "Fig. 8 compared on s = 1.5"
     ],
-    "c2_p01_M2r_N0.37": [
+    "k7_mono_diamond_dev_lo": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
+      "Fig. 8 compared on s = 1.5"
     ],
-    "c2_p01_M2r_tau4.5": [
+    "k7_mono_diamond_dev_hi": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
+      "Fig. 8 compared on s = 1.5"
     ],
-    "c2_p02_M2r_N0.37": [
+    "k7_h_square_dev_lo": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
+      "Fig. 8 compared on s = 1.5"
     ],
-    "c2_p02_M2r_N0.039": [
+    "k7_h_square_dev_hi": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
+      "Fig. 8 compared on s = 1.5"
     ],
-    "c2_p02_M2r_tau4.5": [
+    "k7_h_diamond_dev_lo": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
+      "Fig. 8 compared on s = 1.5"
     ],
-    "c2_p12_M0r_N0.37": [
+    "k7_h_diamond_dev_hi": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
-    ],
-    "c2_p12_M0r_N0.039": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
-    ],
-    "c2_p12_M0r_tau4.5": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
-    ],
-    "c2_p02_M0r_N0.37": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
-    ],
-    "c2_p02_M0r_N0.039": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
-    ],
-    "c2_p02_M0r_tau4.5": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
-    ],
-    "c2_p02_M1_N0.37": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
-    ],
-    "c2_p02_M1_N0.039": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
-    ],
-    "c2_p02_M1_tau4.5": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "sum kernel on s = 1.5"
-    ],
-    "c2_exact_dev": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+      "Fig. 8 compared on s = 1.5"
     ],
     "k7_eq44_p01_0": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
@@ -1323,45 +1872,186 @@
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
       "Fig. 8 compared on s = 1.5"
     ],
-    "k9_M2r_24": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k9_M2r_25": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k9_M2r_26": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k9_M2r_27": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k9_M2r_30": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k9_M2r_36": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
-    ],
-    "k9_M2r_top": [
+    "k7_h_p01_0": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
-      "largest sum-kernel pivot 2^30"
+      "Fig. 8 compared on s = 1.5"
     ],
-    "k9_leak_24": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    "k7_h_p01_1": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
     ],
-    "k9_leak_25": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    "k7_h_p01_2": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
     ],
-    "k9_leak_26": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    "k7_h_p02_0": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
     ],
-    "k9_leak_27": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    "k7_h_p02_1": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
     ],
-    "k9_leak_30": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    "k7_h_p02_2": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "Fig. 8 compared on s = 1.5"
     ],
-    "k9_leak_36": [
-      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
+    "k9_M2r_tau_alt": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "k9_tau_alt": [
+      "sensitivity: Fig. 9 end time read as t = 80 for 90"
+    ],
+    "fig9_eq44xM_diamond_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_eq44xM_diamond_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_eq44xM_diamond_dev_last": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_eq44x26_diamond_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_eq44x26_diamond_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_eq44x26_diamond_dev_last": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_eq44xM_square_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_eq44xM_square_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_eq44xM_square_dev_last": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_monoxM_diamond_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_monoxM_diamond_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_monoxM_diamond_dev_last": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_monox26_diamond_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_monox26_diamond_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_monox26_diamond_dev_last": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_monoxM_square_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_monoxM_square_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_monoxM_square_dev_last": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_hxM_diamond_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_hxM_diamond_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_hxM_diamond_dev_last": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_hx26_diamond_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_hx26_diamond_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_hx26_diamond_dev_last": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_hxM_square_dev_lo": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_hxM_square_dev_hi": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
+    ],
+    "fig9_hxM_square_dev_last": [
+      "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
+      "sum kernel on s = 1.5",
+      "largest sum-kernel pivot 2^30",
+      "sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05"
     ],
     "k12_p01_M0r": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)"
@@ -1394,9 +2084,6 @@
     "k12_p02_M3r": [
       "kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)",
       "product kernel on s = 1.15"
-    ],
-    "k10_const_order": [
-      "whole aggregate to the lower pivot (ladders)"
     ],
     "k10_sum_order_N0.37": [
       "whole aggregate to the lower pivot (ladders)"
@@ -1482,16 +2169,46 @@
       "whole aggregate to the lower pivot (ladders)",
       "atol 1e6 times larger in the sum ladder"
     ],
-    "k10_const_errs_0": [
+    "k10_sum_order4_8_N0.37": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_order4_8_N0.039": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_order4_8_tau4.5": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_order8_16_N0.37": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_order8_16_N0.039": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_order8_16_tau4.5": [
+      "whole aggregate to the lower pivot (ladders)",
+      "atol 1e6 times larger in the sum ladder"
+    ],
+    "k10_sum_err32_N0.37": [
       "whole aggregate to the lower pivot (ladders)"
     ],
-    "k10_const_errs_1": [
+    "k10_sum_err32_N0.039": [
       "whole aggregate to the lower pivot (ladders)"
     ],
-    "k10_const_errs_2": [
+    "k10_sum_err32_tau4.5": [
       "whole aggregate to the lower pivot (ladders)"
     ],
-    "k10_const_errs_3": [
+    "k10_sum_self32_N0.37": [
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_sum_self32_N0.039": [
+      "whole aggregate to the lower pivot (ladders)"
+    ],
+    "k10_sum_self32_tau4.5": [
       "whole aggregate to the lower pivot (ladders)"
     ],
     "k11_flip_s": [
@@ -1550,12 +2267,6 @@
     "k13_q8_Nr_t30000": [
       "breakage without the zero pivot"
     ],
-    "ic_number_lost": [
-      "smallest pivot 2^-9"
-    ],
-    "ic_mass_lost": [
-      "smallest pivot 2^-9"
-    ],
     "int_err_test": [
       "Radau rtol 1e-4 in the test solve"
     ],
@@ -1564,11 +2275,17 @@
     ],
     "jac_rel_err": [
       "Jacobian without the -N_i Q_ik term"
+    ],
+    "ic_number_lost": [
+      "smallest pivot 2^-9"
+    ],
+    "ic_mass_lost": [
+      "smallest pivot 2^-9"
     ]
   },
   "rows": {
-    "defined": 30,
-    "recorded": 30
+    "defined": 32,
+    "recorded": 32
   },
   "rows_nan": {
     "k8_tau_cross": [

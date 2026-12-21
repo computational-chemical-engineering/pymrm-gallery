@@ -243,6 +243,11 @@ plus = float(_last[_last.series == "plus_marker"].M2.iloc[0])
 F9R = {"diamond": float(_last[_last.series == "diamond"].M2.iloc[0]) / plus,
        "square": float(_last[_last.series == "square"].M2.iloc[0]) / plus,
        "tau_plus": 0.5 * np.log(plus)}
+_d9 = F9[F9.series == "diamond"].sort_values("t")
+_s9 = F9[F9.series == "square"].sort_values("t")
+DATA.update(fig9_t_diamond=np.round(_d9.t.values / 5) * 5, fig9_m2_diamond=_d9.M2.values,   # CHOSEN: nominal t, the
+            fig9_t_square=np.round(_s9.t.values / 5) * 5, fig9_m2_square=_s9.M2.values,    # nearest multiple of 5
+            fig9_plus=plus)
 print("Fig. 8 read ratios, diamond/line:", np.round(R8["diamond"], 3), " square/line:", np.round(R8["square"], 3))
 print(f"Fig. 9 last column, read: diamond/+ {F9R['diamond']:.3g}, square/+ {F9R['square']:.3g}, "
       f"+ marker M2/M2(0) {plus:.4g}, tau = ln(M2/M2(0))/2 = {F9R['tau_plus']:.3g}")
@@ -372,20 +377,35 @@ say("Numbers and mass over-predict $M_2$ by the factors <<a:.4f>> and <<b:.4f>>;
 # %% [markdown]
 # **Fig. 8.** The figure's initial condition and time scale are not printed. The page compares, at the
 # three last symbol columns, the ratio symbol/line read from the figure with its own ratio at the same
-# $M_2/M_2(0)$ of the line, under two readings: the Eq. 44 start and a monodisperse start.
+# $M_2/M_2(0)$ of the line, under three readings of the initial condition, none of them called the paper's:
+# Eq. 44 with each pair's own projection and $M_2$ against the exact $M_2$ (CHOSEN, as in R5); a
+# monodisperse start; and H, one initial array for every pair (the (0,1) projection of Eq. 44) with each
+# pair's $M_2$ against that array's own $M_2(0)$, which the line then reaches at $t = (G-1)M_2(0)/M_1^2$.
 
 # %%
-print(f"{'column M2/M2(0)':>16s} {'read diamond':>13s} {'Eq.44 (0,1)':>12s} {'mono (0,1)':>11s} "
-      f"{'read square':>12s} {'Eq.44 (0,2)':>12s} {'mono (0,2)':>11s}")
+print(f"{'column M2/M2(0)':>16s} {'read diamond':>13s} {'Eq.44 (0,1)':>12s} {'mono (0,1)':>11s} {'H (0,1)':>9s} "
+      f"{'read square':>12s} {'Eq.44 (0,2)':>12s} {'mono (0,2)':>11s} {'H (0,2)':>9s}")
 for n, g in enumerate(M.G_FIG8):
     print(f"{g:16g} {R8['diamond'][n]:13.4f} {B['k7_eq44_p01'][n]:12.4f} {B['k7_mono_p01'][n]:11.4f} "
-          f"{R8['square'][n]:12.4f} {B['k7_eq44_p02'][n]:12.4f} {B['k7_mono_p02'][n]:11.4f}")
-say("The diamonds (numbers and mass) are reproduced under both readings: largest deviation <<a:.2%>> "
-    "(Eq. 44) and <<b:.2%>> (monodisperse) against the CHOSEN 2 % (about two pixels). The squares (numbers "
-    "and $v^2$) are not reproduced under either reading: the page lies <<c:.1%>> to <<d:.1%>> from them "
-    "under Eq. 44 and <<e:+.1%>> to <<f:+.1%>> under the monodisperse start. The page names no cause.",
-    a=B["k7_eq44_diamond_dev"], b=B["k7_mono_diamond_dev"], c=B["k7_eq44_square_dev_lo"],
-    d=B["k7_eq44_square_dev_hi"], e=B["k7_mono_square_dev_lo"], f=B["k7_mono_square_dev_hi"])
+          f"{B['k7_h_p01'][n]:9.4f} {R8['square'][n]:12.4f} {B['k7_eq44_p02'][n]:12.4f} "
+          f"{B['k7_mono_p02'][n]:11.4f} {B['k7_h_p02'][n]:9.4f}")
+say("Signed deviation of the page from the reads, page / read - 1, over the three columns (CHOSEN 2 % for the "
+    "diamonds, about two pixels).\n\n"
+    "| reading | diamonds (numbers and mass) | squares (numbers and $v^2$) |\n|---|---|---|\n"
+    "| Eq. 44, own projection (CHOSEN) | <<a0:+.2%>> to <<a1:+.2%>> | <<b0:+.2%>> to <<b1:+.2%>> |\n"
+    "| monodisperse | <<c0:+.2%>> to <<c1:+.2%>> | <<d0:+.2%>> to <<d1:+.2%>> |\n"
+    "| H, one (0,1) array | <<e0:+.2%>> to <<e1:+.2%>> | <<f0:+.2%>> to <<f1:+.2%>> |\n\n"
+    "The largest absolute diamond deviation is <<g1:.2%>> (Eq. 44), <<g2:.2%>> (monodisperse) and <<g3:.2%>> "
+    "(H), against the CHOSEN 2 %. The smallest absolute deviation of the squares is <<s1:.2%>> (Eq. 44), "
+    "<<s2:.2%>> (monodisperse) and <<s3:.2%>> (H). The page names no cause and calls no reading the "
+    "paper's.",
+    a0=B["k7_eq44_diamond_dev_lo"], a1=B["k7_eq44_diamond_dev_hi"], b0=B["k7_eq44_square_dev_lo"],
+    b1=B["k7_eq44_square_dev_hi"], c0=B["k7_mono_diamond_dev_lo"], c1=B["k7_mono_diamond_dev_hi"],
+    d0=B["k7_mono_square_dev_lo"], d1=B["k7_mono_square_dev_hi"], e0=B["k7_h_diamond_dev_lo"],
+    e1=B["k7_h_diamond_dev_hi"], f0=B["k7_h_square_dev_lo"], f1=B["k7_h_square_dev_hi"],
+    g1=B["k7_eq44_diamond_dev"], g2=B["k7_mono_diamond_dev"],
+    g3=max(abs(B["k7_h_diamond_dev_lo"]), abs(B["k7_h_diamond_dev_hi"])),
+    s1=B["k7_eq44_square_absdev_min"], s2=B["k7_mono_square_absdev_min"], s3=B["k7_h_square_absdev_min"])
 
 # %% [markdown]
 # ### R5. Sum kernel on the coarse grid, at the Fig. 6 states and the end of Fig. 9
@@ -393,8 +413,9 @@ say("The diamonds (numbers and mass) are reproduced under both readings: largest
 # The paper on Fig. 9: "the preservation of numbers and mass results in more than an order of magnitude
 # overprediction for the second moment", "the preservation of numbers and property $v^2$ results in nearly
 # an order of magnitude underprediction", and the results for mass and $v^2$ "with the same coarse grid,
-# $s = 2$, are once again extremely accurate" (p. 1325). The text on Fig. 6 states the over-prediction
-# "at $N(t)/N(0) = 0.039$ itself" (p. 1323). The end of Fig. 9 is read as $t = 90$, $\tau = 4.5$ (R0 and The
+# $s = 2$, are once again extremely accurate" (p. 1325). The paper gives no state for these statements; its
+# phrase "at $N(t)/N(0) = 0.039$ itself" (p. 1323) is about the number density at large sizes in Fig. 6. The end
+# of Fig. 9 is read as $t = 90$, $\tau = 4.5$ (R0 and The
 # data).
 
 # %%
@@ -403,7 +424,8 @@ for pair in ("01", "12", "02"):
     for lab, _ in M.STATES_SUM:
         print(f"({pair[0]},{pair[1]}) {lab:7s} {B[f'c2_p{pair}_M0r_{lab}']:10.6g} "
               f"{B[f'c2_p{pair}_M1_{lab}']:10.6g} {B[f'c2_p{pair}_M2r_{lab}']:10.6g}")
-say("At $N/N_0 = 0.039$ numbers and mass over-predict $M_2$ <<r:.2f>>-fold (CHOSEN threshold 10 for "
+say("At $N/N_0 = 0.039$ (CHOSEN as the state for the statement, which names none) numbers and mass "
+    "over-predict $M_2$ <<r:.2f>>-fold (CHOSEN threshold 10 for "
     "\"more than an order of magnitude\": margin <<rm:.2f>>); the ratio first reaches 10 at "
     "$\\tau$ = <<tc:.4f>> ($N/N_0$ = <<nc:.4f>>, a root on the dense output). At the end of Fig. 9 numbers "
     "and mass give <<e:.2f>>-fold, and numbers and $v^2$ under-predict by a factor <<f:.3f>>, inside the "
@@ -413,6 +435,25 @@ say("At $N/N_0 = 0.039$ numbers and mass over-predict $M_2$ <<r:.2f>>-fold (CHOS
     r=B["k8_ratio_0039"], rm=B["k8_ratio_0039"] - 10, tc=B["k8_tau_cross"], nc=B["k8_N_cross"],
     e=B["c2_p01_M2r_tau4.5"], f=B["k8_factor_end"], f5=B["k8_factor_end"] - 5, f10=10 - B["k8_factor_end"],
     p=B["k8_p12_dev"])
+
+# %%
+say("**The initial excess and the state's rounding.** The CHOSEN projection of Eq. 44 (for each pair its own "
+    "weights) is itself not exact in the moment the pair does not keep: at $t = 0$ it carries $M_2$ at "
+    "<<a:.4f>> of Eq. 44 for the (0,1) pair, $M_0$ at <<b:.4f>> for (1,2) and the mass at <<c:.4f>> for (0,2). "
+    "The (0,1) ratio of <<r:.2f>> at $N/N_0 = 0.039$ is against the exact $M_2$; against the projected "
+    "$M_2(0)$ it is <<rp:.2f>>, so <<r:.2f>> = <<a:.4f>> x <<rp:.2f>>. $N/N_0 = 0.039$ is printed to two "
+    "significant digits: at its half-unit corners $N/N_0 = <<n1:.4f>>$ and <<n2:.4f>> the (0,1) ratio is <<h1:.2f>> and "
+    "<<h2:.2f>> (margin above the CHOSEN 10: <<hm:.2f>>). The product kernel at the corners <<m1:.3f>> and <<m2:.3f>> of the "
+    "printed 0.75 loses <<l1:.3%>> and <<l2:.3%>> of the mass (largest pivot $10^6$; smallest over both "
+    "pivots $10^6$ and $10^{10}$ <<lm:.3%>> against the CHOSEN threshold 0.1 %, which is met). The two pivots "
+    "differ by at most <<lc:.2%>> at the corners against the CHOSEN 1 % that holds at the printed 0.75 "
+    "(<<lp:.2%>>): that condition is a miss at the corners, recorded as one.",
+    a=B["ic_m2_ratio_01"], b=B["ic_m0_ratio_12"], c=B["ic_m1_ratio_02"], r=B["k8_ratio_0039"],
+    rp=B["k8_ratio_vs_proj"], h1=B["k8_corner_ratio_hiN"], h2=B["k8_corner_ratio_loN"],
+    hm=B["k8_corner_ratio_min"] - 10, n1=B["k8_corner_N_hi"], n2=B["k8_corner_N_lo"],
+    m1=B["k12_corner_N_hi"], m2=B["k12_corner_N_lo"], l1=B["k12_corner_loss_hiN"], l2=B["k12_corner_loss_loN"],
+    lm=B["k12_corner_loss_min"], lc=B["k12_corner_change_max"],
+    lp=B["k12_loss_change"])
 
 # %%
 tt = tuple(np.linspace(0.0, 2.25, 91)[1:])
@@ -446,18 +487,56 @@ plt.show()
 print(f"{'x_M':>6s} {'M2/M2,ex (0,1)':>15s} {'mass lost':>10s}")
 for e, m2, m1 in B["k9_scan"]:
     print(f"{'2^' + str(e):>6s} {m2:15.5g} {1 - m1:10.3g}")
-_nb = sum(1 for e, m2, _ in B["k9_scan"][:-1] if m2 < F9R["diamond"])
 say("From $2^{36}$ to $2^{44}$ the value changes by <<c:.2%>> (CHOSEN convergence threshold 0.5 %); at "
     "$2^{23}$ it is <<a:.4g>> with <<l:.1%>> of the mass gone. Numbers and $v^2$ at the same state are "
     "insensitive to the largest pivot (<<q26:.4f>> at $2^{26}$, <<q36:.4f>> at $2^{36}$). The paper does not "
-    "print its largest pivot. Read against the digitised diamond/+ ratio <<rd:.3g>> of Fig. 9's last column, "
-    "the page's scan places it between $2^{<<lo:d>>}$ and $2^{<<hi:d>>}$ under the Eq. 44 start: a reading, "
-    "not the paper's grid. Under a monodisperse start the page gives <<m44:.3g>> ($2^{44}$) and <<m26:.3g>> "
-    "($2^{26}$) for numbers and mass and <<q:.3g>> for numbers and $v^2$, against the read square/+ ratio "
-    "<<rs:.3g>> (Eq. 44 start: <<qe:.4f>>). Neither reading of the initial condition reproduces the square.",
-    c=B["k9_change"], a=B["k9_M2r_23"], l=B["k9_leak_23"], q26=B["k9_p02_M2r_26"], q36=B["k9_p02_M2r_36"],
-    rd=F9R["diamond"], lo=B["k9_scan"][_nb - 1][0], hi=B["k9_scan"][_nb][0], m44=B["fig9_mono_p01_44"],
-    m26=B["fig9_mono_p01_26"], q=B["fig9_mono_p02_44"], rs=F9R["square"], qe=B["c2_p02_M2r_tau4.5"])
+    "print its largest pivot.",
+    c=B["k9_change"], a=B["k9_M2r_23"], l=B["k9_leak_23"], q26=B["k9_p02_M2r_26"], q36=B["k9_p02_M2r_36"])
+
+# %% [markdown]
+# **Fig. 9 under three readings of the initial condition, and the end time.** The last symbol column is read
+# as $t = 90$ (CHOSEN: $\tau = 4.5$ at the time scale 0.05 of Fig. 6; the symbols and the + marker give
+# $\tau = 4.48$, so the end time is itself a reading). The other columns, $t = 10$ to 80 (the digitised $t$
+# rounded to the nearest 5, CHOSEN), are read against the line $e^{2\tau}$ at $\tau = 0.05\,t$; the last
+# column is read against the + marker. The three readings are those of Fig. 8: Eq. 44 with each pair's own
+# projection (CHOSEN), a monodisperse start, and H (the (0,1) projection for every pair, $M_2$ against its own
+# $M_2(0)$). None is called the paper's.
+
+# %%
+def devs(tag, ser):
+    """Signed deviations page / read - 1 of the columns before the last, and of the last (Fig. 9)."""
+    k = f"fig9_{tag}_{ser}_dev_"
+    return f"{B[k + 'lo']:+.1%} to {B[k + 'hi']:+.1%}", f"{B[k + 'last']:+.1%}"
+
+
+_tab = ["| reading | diamonds t = 10 to 80, $x_M = 2^{44}$ | last | diamonds t = 10 to 80, $x_M = 2^{26}$ | last "
+        "| squares t = 30 to 80, $x_M = 2^{44}$ | last |", "|---|---|---|---|---|---|---|"]
+for _lab, _tag in (("Eq. 44, own projection (CHOSEN)", "eq44"), ("monodisperse", "mono"), ("H, one (0,1) array", "h")):
+    _tab.append(f"| {_lab} | " + " | ".join(devs(_tag + "xM", "diamond") + devs(_tag + "x26", "diamond")
+                                             + devs(_tag + "xM", "square")) + " |")
+display(Markdown("Signed deviation of the page from the reads, page / read - 1 (the last column against "
+                 f"the + marker: read diamond {F9R['diamond']:.3g}, read square {F9R['square']:.3g}).\n\n"
+                 + "\n".join(_tab)))
+_nb = sum(1 for e, h in B["k9_H_scan"][:-1] if h < F9R["diamond"])
+say("Under the CHOSEN reading the (0,1) diamonds lie <<a0:+.1%>> to <<a1:+.1%>> from the reads at $t = 10$ to 80 "
+    "($x_M = 2^{26}$) and <<b0:+.1%>> to <<b1:+.1%>> ($2^{44}$), so the page states no bracket of the largest pivot "
+    "for that reading. Under H the diamonds at $t = 10$ to 80 lie <<h0:+.1%>> to <<h1:+.1%>> from the reads "
+    "($x_M = 2^{26}$), and the last column is <<g25:.2f>> ($2^{25}$), <<g26:.2f>> ($2^{26}$) and <<g27:.2f>> "
+    "($2^{27}$) against the read <<rd:.3g>>: under H the read lies between $2^{<<lo:d>>}$ and $2^{<<hi:d>>}$, a "
+    "reading of the page's scan and not the paper's grid. Under the monodisperse start the last column is "
+    "<<m44:.3g>> ($2^{44}$) and <<m26:.3g>> ($2^{26}$) for numbers and mass and <<q:.3g>> for numbers and $v^2$, "
+    "against the read square <<rs:.3g>> (Eq. 44 start: <<qe:.4f>>).",
+    a0=B["fig9_eq44x26_diamond_dev_lo"], a1=B["fig9_eq44x26_diamond_dev_hi"], b0=B["fig9_eq44xM_diamond_dev_lo"],
+    b1=B["fig9_eq44xM_diamond_dev_hi"], h0=B["fig9_hx26_diamond_dev_lo"], h1=B["fig9_hx26_diamond_dev_hi"],
+    g25=B["k9_H_25"], g26=B["k9_H_26"], g27=B["k9_H_27"], rd=F9R["diamond"], lo=B["k9_H_scan"][_nb - 1][0],
+    hi=B["k9_H_scan"][_nb][0], m44=B["fig9_mono_p01_44"], m26=B["fig9_mono_p01_26"], q=B["fig9_mono_p02_44"],
+    rs=F9R["square"], qe=B["c2_p02_M2r_tau4.5"])
+say("**The end time.** The (0,1) over-prediction at the end of Fig. 9 is <<e:.2f>>-fold at $\\tau = 4.5$ (CHOSEN, "
+    "$t = 90$ at 0.05). On the time scale of the first printed Fig. 6 state the same end time $t = <<t:g>>$ is "
+    "$\\tau$ = <<ta:.3f>>, where it is <<ea:.2f>>-fold (<<d:+.1%>>): the end time is a reading, and the printed "
+    "digits printed for the CHOSEN value are not more certain than that spread.",
+    e=B["k9_M2r_top"], t=C0.fig9_t_end, ta=B["k9_tau_alt"], ea=B["k9_M2r_tau_alt"],
+    d=B["k9_M2r_tau_alt"] / B["k9_M2r_top"] - 1)
 
 # %% [markdown]
 # ### R7. The closure that makes (1,2) exact
@@ -475,26 +554,35 @@ say("From $2^{36}$ to $2^{44}$ the value changes by <<c:.2%>> (CHOSEN convergenc
 #
 # The order is measured two ways: against the exact (closed-form) reference, $p = \log_2(e_q/e_{2q})$, and as
 # a self-convergence order from three levels (`checks.observed_orders`), which needs no reference. The bands
-# of K10 apply to the first and were fixed before the run; the second is reported without a verdict. The
-# claims use the ladder $q = 1$ to 16: with $q = 32$ in the break table the page ran over three minutes, so the
-# bands fixed for $q = 16 \to 32$ are applied to $q = 8 \to 16$ (CHOSEN, fixed before this run). The $q = 32$
-# level is still solved once, for the independent check table asserted above, and no claim rests on it.
+# of K10 apply to the first, between $q = 16$ and $q = 32$ (CHOSEN, fixed before the run). The orders between
+# $q = 4$ and 8 and between $q = 8$ and 16 and the self-convergence orders from $(4, 8, 16)$ and
+# $(8, 16, 32)$ are reported without a verdict. The error table lists $q = 1$ to 16 and the $q = 32$ level;
+# the companion bound below refers to the ladder $q = 1$ to 16.
 
 # %%
 print(f"{'q':>3s} " + " ".join(f"{lab:>12s}" for lab, _ in M.STATES_SUM) + f" {'const N0.074':>13s}")
 for n, q in enumerate(C0.ladder_q):
     c = f"{B['k10_const_errs'][n]:13.4g}" if n < 4 else ""
     print(f"{q:3d} " + " ".join(f"{B[f'k10_sum_errs_{lab}'][n]:12.4g}" for lab, _ in M.STATES_SUM) + " " + c)
-say("Order against the exact reference, $q = 8 \\to 16$: <<a:.3f>> ($N/N_0 = 0.37$, band [1.9, 2.1]), "
+print(f"{32:3d} " + " ".join(f"{B[f'k10_sum_err32_{lab}']:12.4g}" for lab, _ in M.STATES_SUM))
+_L = [lab for lab, _ in M.STATES_SUM]
+say("Order against the exact reference, $q = 16 \\to 32$: <<a:.3f>> ($N/N_0 = 0.37$, band [1.9, 2.1]), "
     "<<b:.3f>> (0.039, band [1.70, 1.82]), <<c:.3f>> ($\\tau = 4.5$, band [1.62, 1.75]); constant kernel "
-    "$q = 4 \\to 8$: <<d:.3f>> (band [1.9, 2.1]). Self-convergence orders from $q = 4, 8, 16$: <<e:.3f>>, "
-    "<<f:.3f>>, <<g:.3f>>. The numbers-and-mass error converges at second order early on and more slowly "
-    "late for the sum kernel; the page measures that the order falls with time and says nothing about why. "
-    "The finest errors exceed the integration error estimate at $q = 8$ (rtol $10^{-12}$, atol/100) at "
-    "least <<h:.1e>>-fold.",
+    "$q = 4 \\to 8$: <<d:.3f>> (band [1.9, 2.1]). Reported without a verdict, orders against the exact reference "
+    "at the three sum-kernel states: $q = 4 \\to 8$ <<o48a:.3f>>, <<o48b:.3f>>, <<o48c:.3f>>; $q = 8 \\to 16$ "
+    "<<o816a:.3f>>, <<o816b:.3f>>, <<o816c:.3f>>. Self-convergence orders from $q = 4, 8, 16$: <<e:.3f>>, "
+    "<<f:.3f>>, <<g:.3f>>; from $q = 8, 16, 32$: <<e2:.3f>>, <<f2:.3f>>, <<g2:.3f>>. At $\\tau = 4.5$ the order "
+    "is still falling over $q = 4 \\to 8 \\to 16 \\to 32$ (<<o48c:.3f>>, <<o816c:.3f>>, <<c:.3f>>), so the "
+    "second-order range has not been reached there. The numbers-and-mass error converges at second order early "
+    "on and more slowly late for the sum kernel; the page measures that the order falls with time and says "
+    "nothing about why. The errors at $q = 16$ exceed the integration error estimate at $q = 8$ (rtol "
+    "$10^{-12}$, atol/100) at least <<h:.1e>>-fold.",
     a=B["k10_sum_order_N0.37"], b=B["k10_sum_order_N0.039"], c=B["k10_sum_order_tau4.5"],
     d=B["k10_const_order"], e=B["k10_sum_self_N0.37"], f=B["k10_sum_self_N0.039"],
-    g=B["k10_sum_self_tau4.5"], h=B["k10_companion_min"])
+    g=B["k10_sum_self_tau4.5"], e2=B["k10_sum_self32_N0.37"], f2=B["k10_sum_self32_N0.039"],
+    g2=B["k10_sum_self32_tau4.5"], h=B["k10_companion_min"],
+    **{f"o48{k}": B[f"k10_sum_order4_8_{l}"] for k, l in zip("abc", _L)},
+    **{f"o816{k}": B[f"k10_sum_order8_16_{l}"] for k, l in zip("abc", _L)})
 
 # %%
 fig, ax = plt.subplots(figsize=(6.4, 4))
@@ -535,7 +623,7 @@ for pair in ("01", "12", "02"):
     print(f"({pair[0]},{pair[1]}) at N/N0 = 0.925: M0 {B[f'k12_p{pair}_M0r']:.6g}, M2 {B[f'k12_p{pair}_M2r']:.10g}, "
           f"M3 {B[f'k12_p{pair}_M3r']:.6g}")
 say("Pairs with $v^2$ give $M_2$ to below 1e-8 (here <<d:.1e>>; closure, R7). Numbers and mass over-predict $M_2$ by "
-    "<<a:.4f>> at 0.925 and <<b:.4f>> at 0.8; at 0.75 they have lost <<l6:.3%>> (largest pivot $10^6$) and "
+    "<<a:.4f>> at 0.925 and <<b:.4f>> at 0.8 (CHOSEN: Fig. 7 prints 0.925 and 0.75, not 0.8); at 0.75 they have lost <<l6:.3%>> (largest pivot $10^6$) and "
     "<<l10:.3%>> ($10^{10}$) of the mass past the largest pivot, the two differing by <<c:.2%>>. A mass "
     "loss that does not depend on the largest pivot means mass flows to unbounded size before $t = 1/6$: "
     "the discrete system gels early.",
@@ -601,7 +689,7 @@ def derive(R):
     """Scalar claim inputs from a study result (missing studies leave their names out)."""
     D = {k: float(v) for k, v in R.items() if np.ndim(v) == 0 and not isinstance(v, str)}
     for k, v in R.items():   # printed arrays, element by element
-        if k.startswith(("k7_eq44_p", "k7_mono_p", "k10_sum_errs_", "k10_const_errs", "k11_err")) and np.ndim(v) == 1:
+        if k.startswith(("k7_eq44_p", "k7_mono_p", "k7_h_p", "k10_sum_errs_", "k10_const_errs", "k11_err")) and np.ndim(v) == 1:
             D.update({f"{k}_{i}": float(e) for i, e in enumerate(v)})
     for k in ("const", "sum", "prod"):
         if f"b2_fp_dM2_{k}" in R:
@@ -611,6 +699,8 @@ def derive(R):
         D["c2_exact_dev"] = max(abs(R[f"c2_p{p}_M{m}_{lab}"] - 1) for p, m in (("01", "0r"), ("01", "1"),
                                                                                  ("12", "1"), ("12", "2r"))
                                 for lab, _ in M.STATES_SUM)
+    if "k9_H_scan" in R:   # the largest pivot below the one whose H value passes the read diamond (a reading)
+        D["k9_H_bracket_lo"] = [e for e, h in R["k9_H_scan"][:-1] if h < F9R["diamond"]][-1]
     if "k1_widths" in R:
         D["k1_n_overlap"] = int(np.sum(R["k1_widths"] > 0))
         D["k1_n_overlap_margin"] = float(np.min(np.abs(R["k1_widths"])))
@@ -648,11 +738,11 @@ SPEC = [  # (name, kind, options)
     ("k9_p02_M2r_36", "value", V6),
     ("fig9_mono_p01_44", "value", V6), ("fig9_mono_p01_26", "value", V6), ("fig9_mono_p02_44", "value", V6),
     ("k10_const_order", "bound", dict(min=1.9, max=2.1, basis="theory", note="q 4 -> 8, exact reference")),
-    ("k10_sum_order_N0.37", "bound", dict(min=1.9, max=2.1, basis="theory", note="q 8 -> 16, exact reference")),
+    ("k10_sum_order_N0.37", "bound", dict(min=1.9, max=2.1, basis="theory", note="q 16 -> 32, exact reference")),
     ("k10_sum_order_N0.039", "bound", dict(min=1.70, max=1.82, basis="chosen",
-                                            note="q 8 -> 16, exact reference; band fixed before the run")),
+                                            note="q 16 -> 32, exact reference; band fixed before the run")),
     ("k10_sum_order_tau4.5", "bound", dict(min=1.62, max=1.75, basis="chosen",
-                                            note="q 8 -> 16, exact reference; band fixed before the run")),
+                                            note="q 16 -> 32, exact reference; band fixed before the run")),
     ("k10_sum_self_N0.37", "value", dict(rtol=1e-4)), ("k10_sum_self_N0.039", "value", dict(rtol=1e-4)),
     ("k10_sum_self_tau4.5", "value", dict(rtol=1e-4)),
     ("k10_companion_min", "bound", dict(min=1e3, basis="tolerance",
@@ -678,8 +768,9 @@ for k in ("const", "sum", "prod"):
              (f"k4_gap_{k}", "value", V6), (f"k4_dM1_{k}", "value", V6), (f"k5_dM0_gap_{k}", "value", V6)]
 for pair, ks in (("01", (2,)), ("12", (0,)), ("02", (1, 2))):   # the pair's moments that are not exact
     SPEC += [(f"k6_p{pair}_M{k}_{lab}", "value", V6) for k in ks for lab, _ in M.STATES_CONST]
-for ic in ("eq44", "mono"):
-    SPEC += [(f"k7_{ic}_square_dev_lo", "value", V6), (f"k7_{ic}_square_dev_hi", "value", V6)]
+for ic in ("eq44", "mono", "h"):
+    SPEC += [(f"k7_{ic}_square_dev_lo", "value", V6), (f"k7_{ic}_square_dev_hi", "value", V6),
+             (f"k7_{ic}_diamond_dev_lo", "value", V6), (f"k7_{ic}_diamond_dev_hi", "value", V6)]
 SPEC += [(f"c2_p{p}_M2r_{lab}", "value", V6) for p in ("01", "02") for lab, _ in M.STATES_SUM
          if not (p == "01" and lab == "N0.039")]
 SPEC += [(f"c2_p{p}_{m}_{lab}", "value", V6) for p, m in (("12", "M0r"), ("02", "M0r"), ("02", "M1"))
@@ -687,11 +778,23 @@ SPEC += [(f"c2_p{p}_{m}_{lab}", "value", V6) for p, m in (("12", "M0r"), ("02", 
 SPEC += [("c2_exact_dev", "bound", dict(max=1e-6, basis="tolerance",
                                         note="sum kernel: (0,1) M0, M1 and (1,2) M1, M2 exact in time; IC tail, rtol"))]
 SPEC += [(f"b2_ratio_{k}", "value", V6) for k in ("const", "sum", "prod")]
-SPEC += [(f"k7_{ic}_p{p}_{i}", "value", V6) for ic in ("eq44", "mono") for p in ("01", "02") for i in range(3)]
+SPEC += [(f"k7_{ic}_p{p}_{i}", "value", V6) for ic in ("eq44", "mono", "h") for p in ("01", "02") for i in range(3)]
 SPEC += [(f"k9_M2r_{e}", "value", V6) for e in C0.xm_scan[1:]] + [("k9_M2r_top", "value", V6)]
 SPEC += [(f"k9_leak_{e}", "value", V6) for e in C0.xm_scan[1:]]
 SPEC += [(f"k10_sum_errs_{lab}_{i}", "value", V6) for lab, _ in M.STATES_SUM for i in range(len(C0.ladder_q))]
 SPEC += [(f"k10_const_errs_{i}", "value", V6) for i in range(4)]
+SPEC += [(f"k10_sum_{n}_{lab}", "value", V6) for n in ("order4_8", "order8_16", "err32") for lab, _ in M.STATES_SUM]
+SPEC += [(f"k10_sum_self32_{lab}", "value", dict(rtol=1e-4)) for lab, _ in M.STATES_SUM]
+SPEC += [(f"ic_{n}", "value", V6) for n in ("m2_ratio_01", "m0_ratio_12", "m1_ratio_02")]
+SPEC += [("k8_ratio_vs_proj", "value", V6), ("k8_corner_ratio_hiN", "value", V6), ("k8_corner_ratio_loN", "value", V6),
+         ("k8_corner_ratio_min", "bound", dict(min=10.0, basis="chosen", note="the K8 threshold at the half-unit corners")),
+         ("k12_corner_loss_hiN", "value", V6), ("k12_corner_loss_loN", "value", V6),
+         ("k12_corner_loss_min", "bound", dict(min=1e-3, basis="chosen", note="the K12 threshold at the corners, both x_M")),
+         ("k12_corner_change_max", "value", V6),
+         ("k9_M2r_tau_alt", "value", V6), ("k9_tau_alt", "value", V6)]
+SPEC += [(f"k9_H_{e}", "value", V6) for e in (25, 26, 27, "top")] + [("k9_H_bracket_lo", "exactn", {})]
+SPEC += [(f"fig9_{ic}{x}_{ser}_dev_{w}", "value", V6) for ic in ("eq44", "mono", "h") for x, ser in
+         (("xM", "diamond"), ("x26", "diamond"), ("xM", "square")) for w in ("lo", "hi", "last")]
 SPEC += [(f"k12_p01_M{k}r", "value", V6) for k in (0, 3)]
 SPEC += [(f"k11_err_{i}", "value", V6) for i in range(3)]
 SPEC += [(f"k12_p{p}_M{k}r", "value", V6) for p in ("12", "02") for k in (0, 3)]
@@ -719,16 +822,15 @@ for spec in SPEC:
 for name, v in READS:   # arithmetic on digitised reads, at the precision of the read
     claims.exact(name, round(float(v), 3), structural=True, note="figure reading")
 claims.exact("k3_n_events", int(B["k3_n_events"]), structural=True, note="number of sampled events")
-claims.exact("k9_read_bracket_lo", int(B["k9_scan"][_nb - 1][0]), structural=True,
-             note="scan entry below the Fig. 9 diamond reading; a reading, not the paper's grid")
 
 # %%
 ROWS = [  # (label, configuration, studies rerun)
     ("Fig. 5 N/N0 = 0.074 read as 0.075",
-     replace(C0, printed=(("constant", ((10.0, "0.075"), (1e3, "8e-4"))),) + C0.printed[1:]), ("scales",)),
+     replace(C0, printed=(("constant", ((10.0, "0.075"), (1e3, "8e-4"))),) + C0.printed[1:]),
+     ("scales", "const", "const_ladder")),
     ("Fig. 6 N/N0 = 0.039 read as 0.037",
      replace(C0, printed=(C0.printed[0], ("sum", ((20.0, "0.37"), (65.0, "0.037"))), C0.printed[2])),
-     ("scales",)),
+     ("scales", "sum", "sum_xm", "corners")),
     ("Fig. 7 N/N0 = 0.925 read as 0.926",
      replace(C0, printed=C0.printed[:2] + (("product", ((15.0, "0.926"), (50.0, "0.75"))),)), ("scales",)),
     ("closed form with (1 + T)^3 for (1 + T)^2", replace(C0, cf_pow=3.0), ("closed",)),
@@ -741,25 +843,28 @@ ROWS = [  # (label, configuration, studies rerun)
     ("Eq. 14 with 1/2 for its 3/8", replace(C0, c38=0.5), ("rates",)),
     ("(1 - delta_jk/2) dropped in Eq. 42 (rate study)", replace(C0, half=False), ("rates",)),
     ("kernel 1 % high in Eq. 42 only (closed forms keep Q0 = 1)", replace(C0, q0=1.01),
-     ("const", "sum", "sum_xm", "sum_mono", "sum_fine", "prod")),
-    ("Fig. 8 compared on s = 1.5", replace(C0, s_fig8=1.5), ("const",)),
-    ("sum kernel on s = 1.5", replace(C0, s_sum=1.5), ("sum",)),
-    ("largest sum-kernel pivot 2^30", replace(C0, xm_sum=30), ("sum_xm",)),
-    ("whole aggregate to the lower pivot (ladders)", replace(C0, lower_only=True, check_q32=False),
+     ("const", "fig8", "sum", "sum_xm", "sum_mono", "sum_fine", "prod", "fig9")),
+    ("Fig. 8 compared on s = 1.5", replace(C0, s_fig8=1.5), ("fig8",)),
+    ("sum kernel on s = 1.5", replace(C0, s_sum=1.5), ("sum", "corners", "fig9")),
+    ("largest sum-kernel pivot 2^30", replace(C0, xm_sum=30), ("sum_xm", "fig9")),
+    ("whole aggregate to the lower pivot (ladders)", replace(C0, lower_only=True),
      ("const_ladder", "sum_ladder")),
     ("atol 1e6 times larger in the sum ladder", replace(C0, atol_ladder=1e6, check_q32=False), ("sum_ladder",)),
     ("s = 1.1 in place of 1.05", replace(C0, s_fine=(1.5, 1.25, 1.1, 1.1)), ("sum_fine",)),
     ("K11 band 4 % in place of 5 %", replace(C0, k11_band=0.04), ("sum_flip",)),
     ("K11 band 15 % (no flip between s = 1.05 and 1.1)", replace(C0, k11_band=0.15), ("sum_flip",)),
-    ("largest product pivots 1e4 and 1e10", replace(C0, xm_prod=(1e4, 1e10)), ("prod",)),
+    ("largest product pivots 1e4 and 1e10", replace(C0, xm_prod=(1e4, 1e10)), ("prod", "corners")),
     ("breakage coarse grid s = 3.5 for 3", replace(C0, brk_coarse=3.5), ("brk",)),
     ("event read at v = 6 for 5", replace(C0, event_v=6.0), ("events",)),
-    ("product kernel on s = 1.15", replace(C0, s_prod=1.15), ("prod",)),
+    ("product kernel on s = 1.15", replace(C0, s_prod=1.15), ("prod", "corners")),
     ("breakage without the zero pivot", replace(C0, zero_pivot=False), ("brk",)),
     ("Radau rtol 1e-4 in the test solve", replace(C0, rtol=1e-4), ("sum_tol",)),
     ("Jacobian without the -N_i Q_ik term", replace(C0, jac_defect=True), ("sum_jac",)),
-    ("smallest pivot 2^-9", replace(C0, x1_exp=-9), ("sum_tol",)),
+    ("smallest pivot 2^-9", replace(C0, x1_exp=-9), ("sum_tol", "ic")),
     ("test grid anchored at 2^0.5 v0 instead of v0", replace(C0, anchor=2.0 ** 0.5), ("sum_tol",)),
+    ("sensitivity: Fig. 9 time scale 0.0498 from the + marker for 0.05", replace(C0, fig9_c=F9R["tau_plus"] / 90.0),
+     ("fig9", "sum_xm")),
+    ("sensitivity: Fig. 9 end time read as t = 80 for 90", replace(C0, fig9_t_end=80.0), ("fig9", "sum_xm")),
 ]
 claims.define_rows([r_ for r_, _, _ in ROWS])
 _t = time.time()
@@ -784,15 +889,15 @@ _caught = {m_ for r_, m_, x_, c_ in BREAK if c_}
 _open = sorted(k_ for k_ in claims.metrics if k_ not in _caught and not claims.metrics[k_].get("structural"))
 print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are failed by at least one row; "
       f"open: {', '.join(_open) or 'none'}")
-print("structural (no row can move them): the Fig. 9 reads and the bracket of the largest pivot they give")
+print("structural (no row can move them): the Fig. 9 reads and the count of sampled events")
 print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items())
       + ")")
 
 # %% [markdown]
 # **What the page does not claim.** That the (1,2) results are a measured accuracy: they are the closure
 # identity of R7. Anything about the cell average technique or the moving pivot (Part II), which are not
-# consulted. Any comparison of cost or speed with the paper. The paper's grid or largest pivot: the bracket in
-# R6 is a reading. Why the sum-kernel order falls with time. Agreement with Figs. 3(b), 4 to 7 or 10 to 12, or
+# consulted. Any comparison of cost or speed with the paper. The paper's grid or largest pivot: the bracket under H in
+# R6 is a reading, and no bracket is stated under the CHOSEN reading. Why the sum-kernel order falls with time. Agreement with Figs. 3(b), 4 to 7 or 10 to 12, or
 # with the squares of Figs. 8 and 9. What Hounslow et al. (1988) printed: only the reprint in this paper was
 # read.
 

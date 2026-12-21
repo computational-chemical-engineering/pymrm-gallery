@@ -7381,7 +7381,8 @@ models:
     description: >
       The fixed pivot technique for aggregation and breakage population balances, rebuilt from the
       paper alone: which two moments each preserved pair keeps exactly, the sign and order of the error
-      it moves into the third, its reduction to Hounslow's equations, and the paper's own claims for the
+      it moves into the third, its reduction to the paper's reprint of Hounslow et al. (Eq. 15) once its last
+      summation limit is corrected, and the paper's own claims for the
       constant, sum and product kernels and binary breakage at its printed degrees of aggregation.
     section: J
     status: planned
