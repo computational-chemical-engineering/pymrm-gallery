@@ -1,0 +1,77 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: H1.2
+slug: ward-dao-palladium-limiting-step
+title: "Which step limits hydrogen permeation through palladium (Ward and Dao 1999)"
+section: H
+status: published
+tier: T1
+priority: P2
+structures: [S3]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Ward, T. L.", "Dao, T."]
+  year: 1999
+  title: "Model of hydrogen permeation behavior in palladium membranes"
+  container: "Journal of Membrane Science 153, 211-231"
+  doi: "10.1016/S0376-7388(98)00256-7"
+  note: >
+    Read from the page images (journal page = PDF page + 210): the rate laws, Eqs (1)-(31) (pp. 213-217), Table 1
+    and the solution procedure (p. 218), the exponent statements (p. 220), Figs. 6-7 (p. 222), the Eq. (35) example
+    (p. 223), the coverage and H/Pd statements (p. 224), Figs. 9-11 (pp. 225-227) and the regime statements (p. 227).
+    The DOI is taken from the PII printed on p. 211. The authors report no measurements of their own. No PDF and no
+    page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Holleck, G. L.", "Behm, R. J., Christmann, K. and Ertl, G.", "King, D. A. and Wells, M. G.", "Byrd, R. B., Stewart, W. E. and Lightfoot, E. N."]
+    container: "works as printed on the paper's reference list: Holleck [23], Behm et al. [17], King and Wells [18], Byrd et al. [16]"
+    note: "Each is cited by the paper, not consulted. No number of the page needs them."
+  - authors: ["the permeation data sources of the paper's Fig. 4"]
+    container: "literature data plotted by the paper"
+    note: "Not consulted and not used; the page claims nothing about them."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 23
+datasets:
+  - ward-dao-1999-table1.csv
+  - ward-dao-1999-text-values.csv
+  - ward-dao-1999-fig5a-points.csv
+  - ward-dao-1999-fig5b-points.csv
+  - ward-dao-1999-fig7-points.csv
+  - ward-dao-1999-fig9b-points.csv
+  - ward-dao-1999-fig10b-points.csv
+  - ward-dao-1999-fig11-points.csv
+  - check_values.csv
+
+validation:
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "pymrm monolithic route against the paper's sequential chain at five points on grids of 2 to 256 cells: an identity for the linear bulk, shown with its round-off scale"
+  - "closed-form limit fluxes against the DIGITISED Fig. 11 curves; the diffusion-desorption crossing against the printed 525 K over the rounding corners of its inputs"
+  - "three readings of Eq. (31) scored against the DIGITISED model points of Figs. 5a, 5b, 7, 9b and 10b with thresholds fixed before the run"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  One monolithic Newton system for both nonlinear surface closures, their coverages and the bulk (construct_grad
+  with shapes_d wall unknowns, construct_div, newton), started from local closures with no outer flux search. D is
+  constant, so the bulk is linear, the grid adds nothing and the agreement with the sequential chain is an identity.
+  The comparisons with the paper's coupled-model points and limit curves use the sequential chain and closed
+  forms. The pymrm system carries to a concentration-dependent D or a non-planar geometry, which the page does not do.
+
+agreement: >
+  Of three readings of Eq. (31) tested, only reading L (each face at its own coverage) meets all five figure
+  thresholds with Table 1's Ns, nominal temperatures and the ncc cutoff (Fig. 10b margin to its threshold
+  0.00094 <!-- claim: fig10b_margin --> in coverage). The diffusion and desorption limits cross at 528.43 <!-- claim: tstar_1um --> K for 1 um,
+  3.43 <!-- claim: tstar_minus_525 --> K above the printed "about 525 K", which lies inside the rounding-corner window
+  524.58 <!-- claim: tstar_corner_min --> to 532.33 <!-- claim: tstar_corner_max --> K at the chosen R and leaves it
+  below R = 1.98541 <!-- claim: R_flip_Tstar_window -->.
+
+caveats: >
+  The plotted points are the paper's digitised model output. They test agreement with the selected figures under
+  the stated scoring rules, not whether the model describes palladium. The fit method of the Fig. 7 exponents is not printed; the page
+  claims only their ordering. The very-low-pressure exponent is an extension of a remark on p. 227, not a result of
+  the paper.

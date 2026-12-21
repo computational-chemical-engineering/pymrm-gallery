@@ -1,0 +1,35 @@
+dataset_id: ward-dao-1999-table1
+title: "Ward and Dao (1999), Table 1, rate parameters used in the model calculations, as printed"
+status: complete
+source:
+  authors: ["Ward, T. L.", "Dao, T."]
+  year: 1999
+  title: "Model of hydrogen permeation behavior in palladium membranes"
+  container: "Journal of Membrane Science 153, 211-231"
+  doi: 10.1016/S0376-7388(98)00256-7
+  pages: "Table 1, p. 218 (journal page = PDF page + 210)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "Printed table of model parameters; the authors estimated them from the literature they cite (Holleck [23], Behm et al. [17] and others; cited, not consulted)."
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Page rendered with pdftoppm at 300 ppi and every value read on the image; the text layer was not used for any
+    digit. value is the cell as printed; low and high split a printed range. Read with dtype=str where rounding
+    matters.
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 ppi"
+  estimated_error: "half a unit of the last printed digit"
+use: "Every rate constant of the model; C1, C3 (rounding corners of T*) and the Ns choice."
+columns:
+- {name: parameter, unit: "-", description: "symbol as printed"}
+- {name: value, unit: "-", description: "cell as printed"}
+- {name: low, unit: "as unit", description: "lower end of a printed range (or the value)"}
+- {name: high, unit: "as unit", description: "upper end of a printed range (or the value)"}
+- {name: unit, unit: "-", description: "unit as printed"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.
