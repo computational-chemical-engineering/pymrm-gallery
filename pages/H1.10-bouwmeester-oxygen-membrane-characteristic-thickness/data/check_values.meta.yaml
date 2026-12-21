@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (Tables 1-2 by Eqs 6 and 8, the row pairs, Lc, the Kirchhoff flux at the test condition, the limits, the half-flux thicknesses of the four readings, the measured window, the surface bound, the small-gradient slope, the figure slopes and the break-row values)"
+status: complete
+source:
+  authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+  year: 1994
+  title: "Importance of the surface exchange kinetics as rate limiting step in oxygen permeation through mixed-conducting oxides"
+  container: "Solid State Ionics 72, 185-194"
+  doi: 10.1016/0167-2738(94)90145-7
+  access: >
+    The equations are those of Bouwmeester, Kruidhof and Burggraaf (1994): Eqs (3), (6), (8), (9) and (13), Tables
+    1-3 and the half-flux thicknesses of p. 189, with the page's CHOSEN anchors (1e5 Pa cells), R, F, T + 273.15
+    and the four readings of where j0 is evaluated (test condition BE25, 650 C, P' = 1e5 Pa, P'' = 10 Pa, reading
+    A, L = 0.16 cm). The values are computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script h110_check_values.py (numpy and scipy: brentq, solve_bvp, lstsq; no pymrm, no page code), 2026-12-21"
+  date: 2026-12-21
+  estimated_error: "none beyond floating point for the algebraic rows; rows from brentq and solve_bvp carry their own error, stated in each row's rtol"
+conditions: >
+  Rows t1_ and t2_ are Tables 1 and 2 by Eqs (6) and (8), test_ the finite-gradient model at the test condition
+  (test_J_A_solve_bvp by solve_bvp), curve_ and limit_ the Kirchhoff J(L), Lhalf_ the half-flux thicknesses,
+  meas_ and win_ the measured window, bound_ the surface-only bound, small_ the small-gradient slope, fig the
+  digitised figures, break_ and *_break_ the defect values of the break table.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations (mol, cm, s, Pa)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

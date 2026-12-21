@@ -6692,6 +6692,31 @@ models:
       status: complete
     related: [A4.7, A4.2, A4.3, A4.9, J1.5, J1.4]
 
+  - id: H1.10
+    slug: bouwmeester-oxygen-membrane-characteristic-thickness
+    title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
+    description: >
+      The characteristic thickness of a mixed-conducting oxide membrane is the small-gradient limit of the
+      thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it
+      is compared with, moving the exchange-rate evaluation pressure for both faces from feed to permeate
+      increases that thickness by a factor of 316 <!-- claim: spread_D_over_C --> (an identity of the model class),
+      and none of the four readings shown gives the measured values.
+    section: H
+    status: published
+    page: pages/H1.10-bouwmeester-oxygen-membrane-characteristic-thickness/
+    tier: T1
+    priority: P2
+    structures: [S3]
+    phases: [solid, gas]
+    pymrm_api: [construct_grad, construct_div, newton]
+    reference:
+      authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+      year: 1994
+      container: "Solid State Ionics 72 185-194"
+      doi: 10.1016/0167-2738(94)90145-7
+    data: {tier: 2, method: table}
+    related: [H1.1, H1.7, B1.1, J3.4]
+
   - id: I1.2
     slug: catalytic-converter-lightoff
     title: "Monolith catalytic converter light-off"
