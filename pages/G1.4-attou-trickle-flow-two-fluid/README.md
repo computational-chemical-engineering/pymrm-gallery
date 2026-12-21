@@ -13,7 +13,7 @@ one monolithic pymrm system against solve_ivp.
 - **Structures:** `S3` (steady 1-D grid problem with operators), `S10` (the closure enters as algebraic rows of one monolithic Newton system)
 - **Reference:** A. Attou, C. Boyer and G. Ferschneider, Chem. Eng. Sci. 54 785-802 (1999), doi:10.1016/S0009-2509(98)00285-1 (journal page = PDF page + 784). Properties: W. J. A. Wammes and K. R. Westerterp, Chem. Eng. Technol. 14 406-413 (1991), doi:10.1002/ceat.270140608, Table 2 and the residual hold-up only (A99's "Wammes et al. 1991c"; A99 attribute the data of their figures to other papers). Wammes et al. (1991a, b), Wammes and Westerterp (1990), Larachi et al., Al-Dahhan and Dudukovic, Holub et al., Ellman et al. and McDonald et al. are cited as A99 cite them; they were not consulted.
 - **Data:** A99's model curves and markers of Figs 3, 4, 5 and 9, digitised from the 600 ppi figure bitmaps (the markers are the cited authors' data as A99 draw them, and C14 checks the Fig. 4 markers); W91c's Table 2 as printed; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

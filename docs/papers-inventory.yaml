@@ -2661,7 +2661,7 @@
     sub/superscripts are unreliable and every number must come off a crop.
   supports:
     - {case: G1.7, role: "origin", status: published}
-    - {case: G1.4, role: "secondary (property table, residual hold-up)", status: unclaimed}
+    - {case: G1.4, role: "secondary (property table, residual hold-up)", status: published}
   notes: >-
     G1.7's catalogue citation "Chem. Eng. Sci. (1991)" points at the Wammes, Mechielsen & Westerterp
     CES 46 (1991) 409-417 ATMOSPHERIC companion. This is the group's Chem. Eng. Technol. synthesis
@@ -3677,7 +3677,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: G1.4, role: "origin", status: unclaimed}
+    - {case: G1.4, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key attou1999modelling, item 4NEQNM4A.
 
