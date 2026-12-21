@@ -1,0 +1,57 @@
+name,value,where,source,page
+T,513,Table 1 (K),KS,97
+P,3,Table 1 (MPa),KS,97
+P_text,30,text (MPa),KS,91
+D_T,7,Table 1 (m),KS,97
+H,30,Table 1 (m),KS,97
+d_t,50,Table 1 (mm),KS,97
+rho_L,640,Table 1 (kg/m3),KS,97
+mu_L,0.00029,Table 1 (Pa s),KS,97
+D_H2_L,45.5e-9,Table 1 (m2/s),KS,97
+D_CO_L,17.2e-9,Table 1 (m2/s),KS,97
+m_H2,2.96,Table 1,KS,97
+m_CO,2.48,Table 1,KS,97
+rho_p,647,Table 1 (kg/m3),KS,97
+V_o,0.00105,Table 1 (m3/kg),KS,97
+rho_SK,2030,Table 1 (kg/m3),KS,97
+eps_df0,0.27,eq. 1,KS,88
+V_small0,0.095,eq. 1 (m/s),KS,88
+c_edf,0.7,eq. 1,KS,88
+c_vs,0.8,eq. 1,KS,88
+c_vb,0.71,eq. 3,KS,89
+sf_lo,0.125,eq. 4,KS,89
+sf_hi,0.6,eq. 4,KS,89
+sf_c2,1.13,eq. 4,KS,89
+sf_c3,0.496,eq. 4,KS,89
+alpha,2.25,eq. 7,KS,89
+beta,4.09,eq. 7,KS,89
+gamma,0.069,eq. 7,KS,89
+delta,0.376,eq. 7,KS,89
+rho_G_ref,1.29,eq. 9 and eq. 11 (kg/m3),KS,90
+n_edf,0.48,eq. 9,KS,90
+rho_G,7,text (kg/m3),KS,91
+DF_text,0.43,text,KS,91
+kla_c,0.5,eq. 14 (1/s),KS,93
+D_L_ref,2e-9,eq. 14 (m2/s),KS,93
+VL_c,0.2,eq. 15,KS,93
+nu_L,1e-6,eq. 15 (m2/s),KS,93
+Dax_c,0.31,eq. 16,KS,95
+U_test,0.35,text (m/s),KS,95
+Dax_text,10,text (m2/s),KS,95
+a0,8.8533e-3,eq. 18 (mol/(s kg bar2)),KS,98
+Ea,4494.41,eq. 18 (K),KS,98
+T_ref,493.15,eqs 18 and 19 (K),KS,98
+b0,2.226,eq. 19 (1/bar),KS,98
+Eb,8236,eq. 19 (K),KS,98
+H2_CO,2,text,KS,97
+inerts,5,text (%),KS,99
+phi,-0.48,text,KS,99
+alpha_ASF,0.9,text,KS,99
+C10_frac_text,80,text (%),KS,101
+N_tubes_text,6000,text,KS,101
+pitch_text,0.15,text (m),KS,101
+SK_c,0.25,text and Fig. 16,SK,67
+SK_DT,10,text (m),SK,67
+SK_U,0.3,Fig. 16 (m/s),SK,67
+SK_Dax_text,4,text (m2/s),SK,67
+SK_eps_s,0.36,Fig. 15,SK,67
