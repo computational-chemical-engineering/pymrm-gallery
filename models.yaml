@@ -6793,7 +6793,8 @@ models:
       reason, the missing bubble-emulsion gas transfer resistance (p. 264); the loop gives a second reason,
       inside perfectly stirred reactors.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.8-chemical-looping-combustion-inventory/
     tier: T1
     priority: P2
     structures: [S7, S11]

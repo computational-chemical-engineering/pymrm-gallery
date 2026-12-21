@@ -5,7 +5,7 @@ Adanez, Abad, Garcia-Labiano, Gayan and de Diego (2012) review chemical-looping 
 - **Structures:** `S7` (the population balance in the oxidation degree, upwind convection with boundary atoms), `S11` (two perfectly mixed reactors coupled by the circulating solids)
 - **Reference:** J. Adanez, A. Abad, F. Garcia-Labiano, P. Gayan and L. F. de Diego, Prog. Energy Combust. Sci. 38, 215-282 (2012), doi `10.1016/j.pecs.2011.09.001` (journal page = PDF page + 214). Abad et al. (2007), the review's ref. [124], which the review cites for the characteristic reactivity, Eq. 4 and the Fig. 24 data, is cited by the review, not consulted; so are [102], [200], [336], [339], [340] and [376].
 - **Data:** Table 2 and the printed text values (tier 2); the level curves of Fig. 21 and the dashed line and level crossings of Fig. 24, DIGITISED (tier 4, scales and a reading only); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
