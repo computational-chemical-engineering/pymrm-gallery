@@ -5,7 +5,7 @@ Storti, Mazzotti, Morbidelli and Carra (1993) reduce complete separation in a fo
 - **Structures:** `S5` (convection-dominated: fluid and solid carried in opposite directions by upwind fluxes), `S7` (multi-domain coupling: four sections and 16 node balances in one Newton system)
 - **Reference:** G. Storti, M. Mazzotti, M. Morbidelli and S. Carra, AIChE J. 39, 471-492 (1993), doi `10.1002/aic.690390310` (journal page = PDF page + 470). Storti et al. (1989, Chem. Eng. Sci. 44, 1329), which the paper cites for the single-section solution and the implicit boundaries of the region and corrects at one boundary condition (pp. 473-474), Storti et al. (1992, Sep. Sci. Technol. 27, 1889), the six SMB pilot-plant runs of Table 3 (pp. 484-485), and Rhee, Aris and Amundson (1971), cited for the analytic single-section solution and the boundary discontinuity (pp. 473, 475), are cited by the paper, not consulted.
 - **Data:** Tables 2 and 3 as printed (tier 2); the run dots of Fig. 14 and the optimal points of Figs. 11 and 13, DIGITISED (tier 4, readings only); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

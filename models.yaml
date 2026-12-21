@@ -7305,7 +7305,8 @@ models:
       with one feed composition for all runs found no joint match, and the printed digits leave one of the six runs
       undecided.
     section: J
-    status: planned
+    status: published
+    page: pages/J1.13-smb-triangle-theory/
     tier: T1
     priority: P2
     structures: [S5, S7]

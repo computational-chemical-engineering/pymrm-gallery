@@ -3804,7 +3804,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: J1.13, role: "origin", status: unclaimed}
+    - {case: J1.13, role: "origin", status: published}
     - {case: I1.10, role: "origin", status: needs-paper}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key storti1993robust, item 6J98LUSB.
