@@ -112,7 +112,7 @@
       "kind": "bound",
       "value": 18.387759503027986,
       "min": 10.0,
-      "basis": "theory",
+      "basis": "chosen",
       "note": "128-cell error over 640-cell error against KS (25 for pure truncation, about 1 at the round-off floor)"
     },
     "c3_err8": {
@@ -168,7 +168,6 @@
       "value": 1.0971840307192537e-15,
       "max": 1e-12,
       "basis": "identity",
-      "structural": true,
       "note": "V (y_top - y_0) + sum of section transfer, flux form, 12 sections reading A"
     },
     "c7_A_order_min": {
@@ -265,6 +264,18 @@
       "rtol": 1e-06,
       "note": "benzene at the top, 6 sections"
     },
+    "c9_err_B": {
+      "kind": "value",
+      "value": 0.0006630240781141383,
+      "rtol": 1e-06,
+      "note": "reading B, ten sections per metre, top against the continuous column"
+    },
+    "c7_B_minus_L": {
+      "kind": "value",
+      "value": 0.0013074362177395438,
+      "rtol": 1e-06,
+      "note": "benzene at the top, 6 sections"
+    },
     "c10_ks_vs_lin": {
       "kind": "bound",
       "value": 8.562954377325305e-08,
@@ -324,6 +335,42 @@
       "max": 0.002745,
       "basis": "chosen",
       "note": "C11 at reading R9"
+    },
+    "c11_eqD_R1_from015": {
+      "kind": "value",
+      "value": 0.002173429471180932,
+      "rtol": 1e-06,
+      "note": "C11 with both models started at z = 0.15 m; reported, not bound"
+    },
+    "c11_eqD_R4_from015": {
+      "kind": "value",
+      "value": 0.002697040457921518,
+      "rtol": 1e-06,
+      "note": "C11 with both models started at z = 0.15 m; reported, not bound"
+    },
+    "c11_eqD_R9_from015": {
+      "kind": "value",
+      "value": 0.003120221178823407,
+      "rtol": 1e-06,
+      "note": "C11 with both models started at z = 0.15 m; reported, not bound"
+    },
+    "c11_eqD_R1_from0": {
+      "kind": "value",
+      "value": 0.00261160165877683,
+      "rtol": 1e-06,
+      "note": "C11 with both models started at z = 0.0 m; reported, not bound"
+    },
+    "c11_eqD_R4_from0": {
+      "kind": "value",
+      "value": 0.0032421562316501396,
+      "rtol": 1e-06,
+      "note": "C11 with both models started at z = 0.0 m; reported, not bound"
+    },
+    "c11_eqD_R9_from0": {
+      "kind": "value",
+      "value": 0.0037657072011778314,
+      "rtol": 1e-06,
+      "note": "C11 with both models started at z = 0.0 m; reported, not bound"
     },
     "c11_flip_dbar": {
       "kind": "value",
@@ -407,6 +454,13 @@
       "value": 0.0050000000000000044,
       "rtol": 1e-06,
       "note": "digitised, reported"
+    },
+    "c12_n_outside_meas": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.0006402020253553822,
+      "min_margin": 0.0001,
+      "note": "model and KT predicted increments farther than the read error from the measured ones"
     }
   },
   "quoted": {},
@@ -469,6 +523,9 @@
     "c6_gap_n6": [
       "pymrm sections only: interfacial area per metre, not per section"
     ],
+    "c6_balance": [
+      "pymrm sections only: interfacial area per metre, not per section"
+    ],
     "c6_gap_n96": [
       "pymrm sections only: interfacial area per metre, not per section"
     ],
@@ -482,6 +539,12 @@
       "pymrm sections only: interfacial area per metre, not per section"
     ],
     "c9_change_L": [
+      "pymrm sections only: interfacial area per metre, not per section"
+    ],
+    "c7_B_minus_L": [
+      "pymrm sections only: interfacial area per metre, not per section"
+    ],
+    "c9_err_B": [
       "pymrm sections only: interfacial area per metre, not per section"
     ],
     "c9_change_B_d0220": [
@@ -542,6 +605,24 @@
     "c11_eqD_R9": [
       "single diffusivity = D23 for all pairs"
     ],
+    "c11_eqD_R1_from015": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_R4_from015": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_R9_from015": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_R1_from0": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_R4_from0": [
+      "single diffusivity = D23 for all pairs"
+    ],
+    "c11_eqD_R9_from0": [
+      "single diffusivity = D23 for all pairs"
+    ],
     "c12_pred_B": [
       "sections only: perimeter d instead of pi d"
     ],
@@ -549,10 +630,12 @@
       "sections only: perimeter d instead of pi d"
     ],
     "c12_meas_benzene": [
-      "sections only: perimeter d instead of pi d"
+      "sections only: perimeter d instead of pi d",
+      "Fig. 3: the predicted series read where the measured is meant"
     ],
     "c12_meas_toluene": [
-      "sections only: perimeter d instead of pi d"
+      "sections only: perimeter d instead of pi d",
+      "Fig. 3: the predicted series read where the measured is meant"
     ],
     "c12_pred_A": [
       "sections only: perimeter d instead of pi d"
@@ -573,14 +656,18 @@
       "Fig. 3: toluene read where benzene is meant"
     ],
     "c12_kt_pred_minus_meas_benzene": [
-      "Fig. 3: toluene read where benzene is meant"
+      "Fig. 3: toluene read where benzene is meant",
+      "Fig. 3: the predicted series read where the measured is meant"
     ],
     "c12_kt_pred_minus_meas_toluene": [
       "Fig. 3: toluene read where benzene is meant"
+    ],
+    "c12_n_outside_meas": [
+      "Fig. 3: the predicted series read where the measured is meant"
     ]
   },
   "rows": {
-    "defined": 16,
-    "recorded": 16
+    "defined": 17,
+    "recorded": 17
   }
 }

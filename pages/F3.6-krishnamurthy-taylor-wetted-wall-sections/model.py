@@ -353,18 +353,22 @@ class Column:
     alpha : ndarray, shape (..., 3), optional
         Relative volatilities; from the printed point when omitted.
     ystart : ndarray, shape (..., 3), optional
-        Vapour at ``z = Z0``; the printed bulk composition when omitted.
+        Vapour at ``z = z0``; the printed bulk composition when omitted.
     flux : {"ks", "lin"}
         Film route.
     ks_kw : dict, optional
         Defect switches passed to :func:`flux_ks` (``xi_on``, ``b_at``).
     perim_factor : float
         Multiplies the interfacial perimeter ``pi d`` (``1/pi`` is an injected defect).
+    z0 : float
+        Height of the segment bottom [m]; the segment runs from ``z0`` to ``ZT``.
     """
 
-    # codehealth: allow params -- the physical inputs of one segment and the defect switches of the break table
-    def __init__(self, p, K=None, alpha=None, ystart=None, flux="ks", ks_kw=None, perim_factor=1.0):
+    # codehealth: allow params -- the physical inputs of one segment, its start height and the defect switches of the break table
+    def __init__(self, p, K=None, alpha=None, ystart=None, flux="ks", ks_kw=None, perim_factor=1.0,
+                 z0=Z0):
         self.p = p
+        self.z0 = float(z0)
         self.K = kappa_matrix(p) if K is None else K
         self.alpha = alpha_from_point(y_bulk(p), y_interface(p)) if alpha is None else np.asarray(alpha)
         self.y0 = y_bulk(p) if ystart is None else np.asarray(ystart, float)
@@ -380,15 +384,18 @@ class Column:
             return flux_lin(ybar, yi, self.K)
         return flux_ks(ybar, yi, self.K, **self.ks_kw)[0]
 
-    def ode(self):
-        """Continuous limit ``V dy/dz = -pi d N(y, y_eq(y))`` by DOP853, rtol 1e-13."""
+    def ode(self, z_end=ZT):
+        """Continuous limit ``V dy/dz = -pi d N(y, y_eq(y))`` by DOP853, rtol 1e-13.
+
+        Integrated from ``z0`` to ``z_end``; a ``z_end`` below ``z0`` marches the column down.
+        """
         shape = self.y0.shape
 
         def rhs(z, y):
             yy = y.reshape(shape)
             return (-self.perim * self.film(yy, yy) / self.V).ravel()
 
-        sol = solve_ivp(rhs, (Z0, ZT), self.y0.ravel(), method="DOP853", rtol=1e-13, atol=1e-15,
+        sol = solve_ivp(rhs, (self.z0, z_end), self.y0.ravel(), method="DOP853", rtol=1e-13, atol=1e-15,
                         dense_output=True)
         if sol.status != 0:
             raise RuntimeError(f"solve_ivp failed: {sol.message}")
@@ -419,11 +426,11 @@ class Column:
         Returns
         -------
         y : ndarray, shape (n + 1, 3)
-            Vapour at ``Z0`` and leaving every section.
+            Vapour at ``z0`` and leaving every section.
         nit : int
             Newton iterations.
         """
-        h = (ZT - Z0) / n
+        h = (ZT - self.z0) / n
         a = self.section_area(h, area_per_metre)
         shape = (n, 2, 3)
 
@@ -452,7 +459,7 @@ class Column:
 
     def sections_march(self, n, rule, area_per_metre=False):
         """The same sections one at a time, bottom up, each by ``scipy.optimize.root`` (hybr)."""
-        h = (ZT - Z0) / n
+        h = (ZT - self.z0) / n
         a = self.section_area(h, area_per_metre)
         y = [self.y0.copy()]
         for _ in range(n):
@@ -471,7 +478,7 @@ class Column:
 
     def balance_residual(self, y, rule, n):
         """``V (y_top - y_0) + sum_j a N_j`` over ``V max|y_top - y_0|``: the telescoped balance."""
-        a = self.section_area((ZT - Z0) / n)
+        a = self.section_area((ZT - self.z0) / n)
         ybar, xbar = self._section_means(y[:-1], y[1:], rule)
         total = self.V * (y[-1] - y[0]) + a * self.film(ybar, xbar).sum(axis=0)
         return float(np.max(np.abs(total)) / (self.V * np.max(np.abs(y[-1] - y[0]))))

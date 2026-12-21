@@ -195,12 +195,26 @@ def efficiencies(y_in, y_out, alpha):
     return (y_out - y_in) / (M.y_eq(y_in, alpha) - y_in)
 
 
-def eqd_gap(p, mean="arithmetic", ystart=None, d=None, zz=None):
-    """C11: largest |y_eqD - y_KS| over components and heights, and whether it grows to the top."""
+def start_at(p, ystart, z0):
+    """Vapour at ``z0`` of the Maxwell-Stefan column through ``ystart`` at ``M.Z0`` (marched down)."""
+    y = M.y_bulk(p) if ystart is None else np.asarray(ystart, float)
+    if z0 is None or z0 == M.Z0:
+        return y
+    return column(p, ystart=y).ode(z_end=z0)(z0)
+
+
+def eqd_gap(p, mean="arithmetic", ystart=None, d=None, zz=None, z0=None):
+    """C11: largest |y_eqD - y_KS| over components and heights, and whether it grows to the top.
+
+    With ``z0`` both models start together at that height, from the Maxwell-Stefan column
+    through ``ystart`` at ``M.Z0`` marched down to it (:func:`start_at`).
+    """
     pp = dict(p, d=p["d"] if d is None else d)
-    zz = np.linspace(M.Z0, M.ZT, 601) if zz is None else zz
-    ks = column(pp, ystart=ystart).ode()(zz)
-    eq = column(pp, K=k_equal(pp, mean), ystart=ystart).ode()(zz)
+    zb = M.Z0 if z0 is None else z0
+    ys = start_at(pp, ystart, z0)
+    zz = np.linspace(zb, M.ZT, 601) if zz is None else zz
+    ks = column(pp, ystart=ys, z0=zb).ode()(zz)
+    eq = column(pp, K=k_equal(pp, mean), ystart=ys, z0=zb).ode()(zz)
     g = np.max(np.abs(eq - ks), axis=0)
     return {"maxabs": float(g.max()), "top": float(g[-1]), "monotone": bool(np.all(np.diff(g) > 0)),
             "y1_top": float(eq[0, -1] - ks[0, -1])}

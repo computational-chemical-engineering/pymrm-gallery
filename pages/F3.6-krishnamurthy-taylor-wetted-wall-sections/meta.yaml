@@ -42,13 +42,13 @@ reference_read_from:
   doi: null
   note: >
     Example 8.8.1 (pp. 216-218, with the interface remark of p. 219) prints every input and output of the one
-    Dribika-Sandall section the page uses; read from page images. Eq. 4.2.7 (p. 80) and the equations the example
-    cites. No PDF and no page image is stored in the repository.
+    Dribika-Sandall section the page uses; read from page images. Eq. 4.2.7 (p. 80), Example 8.3.1 (p. 171, the singular
+    rate-factor matrix at zero total flux) and the equations the example cites. No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
   - authors: ["Dribika, M. M.", "Sandall, O. C.", "Krishna, R.", "Standart, G. L.", "Toor, H. L.", "Stewart, W. E.", "Prober, R.", "Sherwood, T. K.", "Johnstone, H. F.", "Pigford, R. L.", "Vogelpohl, A.", "Free, K. W.", "Hutchison, H. P.", "Nord, M."]
     container: "sources Krishnamurthy and Taylor and the book cite"
-    note: "Not consulted; their models and data enter only as the papers and the book print or cite them."
+    note: "Not consulted; their models and data enter only as the papers and the book print or cite them. Also Taylor (1981a), as cited on TK p. 171."
 
 pymrm_min_version: "3.4.0"
 runtime_seconds: 9

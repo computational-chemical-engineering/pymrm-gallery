@@ -41,7 +41,7 @@ columns:
 - {name: series, unit: "-", description: "measured (circles, solid line) or predicted (plus signs, dashed line)"}
 - {name: height_cm, unit: cm, description: "height from the reboiler end, unit read as cm"}
 - {name: centre_row, unit: px, description: "pixel row read on the 300 ppi render"}
-- {name: mole_fraction, unit: "-", description: "vapour mole fraction"}
+- {name: mole_fraction, unit: "-", description: "mole fraction as plotted in Fig. 3 (Part II p. 458: liquid-phase samples; the phase of the predicted curve is not stated)"}
 - {name: coincident, unit: "-", description: "1 when one blob was read for both series"}
 - {name: u_read, unit: "-", description: "read error of one value, mole fraction"}
 redistribution_basis: >
