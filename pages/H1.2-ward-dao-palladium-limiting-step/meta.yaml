@@ -28,15 +28,15 @@ reference:
     page image is stored in the repository.
 
 origin_not_consulted:
-  - authors: ["Holleck, G. L.", "Behm, R. J. et al.", "King and Wells", "Bird, Stewart and Lightfoot"]
-    container: "sources the paper cites ([23], [17], [16] and others) for its rate constants and h = 5 cm/s"
-    note: "Cited as the paper cites them; not consulted. No number of the page needs them."
+  - authors: ["Holleck, G. L.", "Behm, R. J., Christmann, K. and Ertl, G.", "King, D. A. and Wells, M. G.", "Byrd, R. B., Stewart, W. E. and Lightfoot, E. N."]
+    container: "works as printed on the paper's reference list: Holleck [23], Behm et al. [17], King and Wells [18], Byrd et al. [16]"
+    note: "Each is cited by the paper, not consulted. No number of the page needs them."
   - authors: ["the permeation data sources of the paper's Fig. 4"]
     container: "literature data plotted by the paper"
     note: "Not consulted and not used; the page claims nothing about them."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 15
+runtime_seconds: 23
 datasets:
   - ward-dao-1999-table1.csv
   - ward-dao-1999-text-values.csv
@@ -59,19 +59,19 @@ adds: >
   One monolithic Newton system for both nonlinear surface closures, their coverages and the bulk (construct_grad
   with shapes_d wall unknowns, construct_div, newton), started from local closures with no outer flux search. D is
   constant, so the bulk is linear, the grid adds nothing and the agreement with the sequential chain is an identity.
-  Every verdict is decided by the sequential chain and the closed forms; the pymrm system carries to a
-  concentration-dependent D or a non-planar geometry, which the page does not do.
+  The comparisons with the paper's coupled-model points and limit curves use the sequential chain and closed
+  forms. The pymrm system carries to a concentration-dependent D or a non-planar geometry, which the page does not do.
 
 agreement: >
-  Of three readings of Eq. (31) tested, only reading L (each face at its own coverage) brings the rebuilt model to
-  the paper's plotted model points within the digitisation error (Fig. 10b margin 0.00094 <!-- claim: fig10b_margin -->,
-  inside its reading error). The diffusion and desorption limits cross at 528.43 <!-- claim: tstar_1um --> K for 1 um,
+  Of three readings of Eq. (31) tested, only reading L (each face at its own coverage) meets all five figure
+  thresholds with Table 1's Ns, nominal temperatures and the ncc cutoff (Fig. 10b margin to its threshold
+  0.00094 <!-- claim: fig10b_margin --> in coverage). The diffusion and desorption limits cross at 528.43 <!-- claim: tstar_1um --> K for 1 um,
   3.43 <!-- claim: tstar_minus_525 --> K above the printed "about 525 K", which lies inside the rounding-corner window
   524.58 <!-- claim: tstar_corner_min --> to 532.33 <!-- claim: tstar_corner_max --> K at the chosen R and leaves it
   below R = 1.98541 <!-- claim: R_flip_Tstar_window -->.
 
 caveats: >
-  The plotted points are the paper's model output, digitised; they test whether the rebuilt model is the paper's
-  model, not whether the model describes palladium. The fit method of the Fig. 7 exponents is not printed; the page
+  The plotted points are the paper's digitised model output. They test agreement with the selected figures under
+  the stated scoring rules, not whether the model describes palladium. The fit method of the Fig. 7 exponents is not printed; the page
   claims only their ordering. The very-low-pressure exponent is an extension of a remark on p. 227, not a result of
   the paper.

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Which step limits hydrogen permeation through palladium (Ward and Dao 1999)"
-# description: "Seven permeation steps in series, every rate constant from print. Of three readings of Eq. (31) tested, only nu0 taken at each surface's own coverage brings the rebuilt model to the paper's plotted model points within the digitisation error; desorption takes over from diffusion where two closed-form limits cross, and a surface limit moves the pressure exponent below or above 0.5."
+# description: "Seven permeation steps in series, with rate laws and parameters from the printed model. Of three readings of Eq. (31) tested, only nu0 taken at each surface's own coverage meets all five figure thresholds with Table 1's Ns, nominal temperatures and the ncc cutoff. The closed-form diffusion and desorption limits cross, and the apparent pressure exponent can fall below or rise above 0.5."
 # categories: [sec:H, struct:S3, tier:T1, data:tier4]
 # date: 2026-12-21
 # ---
@@ -97,12 +97,12 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
-# A palladium membrane passes only hydrogen, and the textbook flux is Sieverts' law: diffusion through the metal
-# with the dissolved hydrogen at equilibrium with the gas at both faces, so $J \propto P_1^{0.5} - P_2^{0.5}$.
+# For hydrogen permeation through palladium, diffusion through the metal with the dissolved hydrogen in equilibrium
+# with the gas at both faces gives the textbook Sieverts flux $J \propto P_1^{0.5} - P_2^{0.5}$.
 # In thin membranes, at low temperatures or behind a gas-phase resistance another step can limit and the flux departs
 # from that law. Ward and Dao built the whole series of steps to see which one takes over where.
-# Every comparison on this page is the rebuilt model against the paper's own plotted model (digitised, labelled
-# DIGITISED) or against its text statements. The page says nothing about real palladium and nothing about the
+# The comparisons with Ward and Dao use the paper's own plotted model (digitised, labelled DIGITISED) and its text
+# statements. The page says nothing about real palladium and nothing about the
 # literature data of the paper's Fig. 4.
 #
 # Sibling pages: `H1.1` lumps the surface into one exchange step in series with the wall, which moves the exponent
@@ -127,16 +127,16 @@ def say(text, **v):
 #
 # $$\frac{\beta_0}{\nu_0} = \frac{10.154}{T^{0.25}}\left(\frac{G(\theta)\,\theta}{F(\theta)(1-\theta)^2}\right)^{0.5},$$
 #
-# which forces the model onto Sieverts' law with $K_s = 351.6\,e^{-1007/T}$ atm$^{0.5}$ (Eq. 30) in the
-# diffusion limit. The paper solves the chain sequentially: "the equations were set up such that the difference
+# which is derived by matching the dilute-bulk equilibrium relation to Sieverts' law with
+# $K_s = 351.6\,e^{-1007/T}$ atm$^{0.5}$ (Eq. 30). The paper solves the chain sequentially: "the equations were set up such that the difference
 # between the forward and reverse rate equaled the trial value of the steady-state H flux" (p. 218), then searches
 # the flux that meets the downstream pressure.
 #
-# **The ambiguous step.** Eq. (31) holds a coverage, and the paper says only that "the value of $\nu_0$ was
+# **The ambiguous step.** Eq. (31) depends on coverage, and the paper says that "the value of $\nu_0$ was
 # determined using Eq. (31) as a function of $\theta$ for the particular surface" (p. 217). Three readings are
-# tested: **L**, the bracket at each face's own coverage (the reading the quoted sentence states; U and Z are tested beside it
-# because Fig. 11's surface-to-bulk curve follows U); **U**, the bracket set to 1; **Z**, the bracket at
-# $\theta \to 0$, which equals $e^{w/2RT}$.
+# tested: **L**, the bracket at each face's own coverage, as the paper states (U and Z are tested beside it
+# because U fits the retained points of Fig. 11's surface-to-bulk curve); **U**, the bracket set to 1; **Z**, the
+# bracket at $\theta \to 0$, whose square root equals $e^{w/(2RT)}$.
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -184,10 +184,10 @@ def tv(name):
 # %% [markdown]
 # ## The data
 #
-# The paper has no data of its own. Its plotted model points (Figs. 5a, 5b, 7, 9b, 10b) and the Fig. 11 limit
+# The paper reports no measurements of its own. Its plotted model points (Figs. 5a, 5b, 7, 9b, 10b) and the Fig. 11 limit
 # curves are DIGITISED from 300 ppi renders by template matching; each file's sidecar gives the method, the
-# reading error and the exclusion rule. They are model output, not measurements: they test whether the rebuilt
-# model is the paper's model. Table 1 and the text values are read from the page images. The check values are
+# reading error and the exclusion rule. They are model output, not measurements, and they test whether the rebuilt
+# model reproduces the selected plotted points and curves. Table 1 and the text values are read from the page images. The check values are
 # computed by a separate script (numpy and scipy, not this page's code) from the same equations. Fig. 6 (p. 222),
 # the calculated permeability for the same three thicknesses, is model output too and is not scored here.
 
@@ -200,7 +200,7 @@ for f_ in ("ward-dao-1999-table1.csv", "ward-dao-1999-text-values.csv", "ward-da
 # %% [markdown]
 # ## PyMRM implementation
 #
-# Two routes solve the same steady model.
+# Two routes solve the same steady model with the gas films omitted.
 #
 # - **Route A** (`model.solve_chain`) is the paper's sequential calculation: for a trial flux, the upstream film,
 #   $\theta_1$, $X_1$, $X_2$, $\theta_2$ and the downstream gas follow in turn, and `brentq` finds the flux that
@@ -217,8 +217,8 @@ for f_ in ("ward-dao-1999-table1.csv", "ward-dao-1999-text-values.csv", "ward-da
 #   trial flux, a linear profile), with no outer flux search; a damped restart would be counted.
 #
 # Because $D$ does not depend on $X$ (Eq. 17), the bulk profile is linear and a cell-centred finite-volume grid
-# represents it exactly: route B equals route A on every grid, to round-off. That agreement is an IDENTITY of this
-# model, not a test of accuracy.
+# represents it exactly. On the tested grids, the numerical gap between routes B and A is on the reported round-off
+# scale. That agreement is an IDENTITY of this model, not a test of accuracy.
 #
 # The independent check table is asserted row by row before any claim.
 
@@ -286,10 +286,11 @@ say("**$N_s$.** At 973 K and 1 atm the upstream coverage at gas equilibrium is <
 # %% [markdown]
 # ### R2: which step limits, from closed-form limit fluxes (Fig. 11)
 #
-# Fig. 11 plots the flux of each forward step "under the hypothetical state where it is rate limiting" (p. 227).
-# Each has a closed form (`model.limits`): bulk-to-surface $N_sN_b\beta_d$, adsorption $2\Gamma$, surface-to-bulk
-# $N_sN_b\nu_d$ ($\theta_1 = 1$, $X_1 = 0$), diffusion $J_S$ (Sieverts at both faces, 1 um) and desorption
-# $2k_dN_s^2$ ($\theta_2 = 1$; the pair function is 1 there). The paper reads "a switch from diffusion-limited to
+# Fig. 11 plots five forward-process fluxes "under the hypothetical state where it is rate limiting" (p. 227).
+# The five closed forms in `model.limits` are $N_sN_b\beta_d$ for bulk-to-surface exchange, $2\Gamma$ for adsorption
+# at 1 atm and perfect sticking, $N_sN_b\nu_d$ for surface-to-bulk exchange at $\theta_1 = 1$ and $X_1 = 0$, $J_S$
+# for diffusion with Sieverts equilibrium at both faces (1 um) and $2k_dN_s^2$ for desorption at $\theta_2 = 1$,
+# where the pair function is 1. The paper reads "a switch from diffusion-limited to
 # desorption-limited permeation at about 525 K for a 1 µm membrane" (p. 227) off these curves. The crossing of the
 # desorption and diffusion limits is a closed form in $T$ (`model.t_star`).
 
@@ -351,9 +352,9 @@ say("Raising $E_d$ from 10 to 12 kcal/mol moves the crossing up by <<a:.1f>>, <<
 # %%
 say("The relative gap on the 2-to-64-cell ladder stays below 1e-9 (here <<g:.1e>>; an IDENTITY: the linear bulk is "
     "exact on any grid), at 256 cells below 1e-8 (here <<g2:.1e>>), and it never exceeds 10 times (here <<r:.2f>>) "
-    "the round-off scale $n^2\\epsilon X_1/(X_1 - X_2)$ printed beside each row. It is round-off, not the solver "
-    "tolerance: at 373 K and 1 um the gap on 64 and 256 cells changes by under 1e-6 (here <<tc:.1e>>) when the Newton "
-    "tolerance goes from 1e-12 to 1e-13. Newton took <<i0:d>> to <<i1:d>> iterations on every grid, 256 cells "
+    "the round-off scale $n^2\\epsilon X_1/(X_1 - X_2)$ printed beside each row. At 373 K and 1 um "
+    "the gap on 64 and 256 cells changes by under 1e-6 (here <<tc:.1e>>) when the Newton tolerance goes from 1e-12 to "
+    "1e-13, consistent with the reported round-off scale. Newton took <<i0:d>> to <<i1:d>> iterations on every grid, 256 cells "
     "included, from the local closures and needed no restart. At the test condition (573 K, 1 um, $P_1$ = 1 atm, "
     "$P_2$ = 0) $J$ = <<j:.6e>> mol H cm$^{-2}$ s$^{-1}$, <<jr:.4f>> of the Sieverts flux, with $\\theta_1$ = "
     "<<t1:.5f>>, $\\theta_2$ = <<t2:.4f>> and local exponent <<n:.4f>>.",
@@ -364,7 +365,7 @@ say("The relative gap on the 2-to-64-cell ladder stays below 1e-9 (here <<g:.1e>
 # %% [markdown]
 # ### R4: the rebuilt model against the paper's plotted model and its text
 #
-# Each reading of Eq. (31) is scored on every digitised figure it can be scored on (nominal temperatures, points
+# Each reading of Eq. (31) is scored on the five coupled-model figures (nominal temperatures, points
 # with ncc of 0.4 or more): the largest absolute difference in $\log_{10} J$ (Figs. 5a, 5b), in $J$ as a fraction of
 # the frame height 1.5e-4 (Fig. 7) and in coverage (Figs. 9b, 10b). The thresholds were fixed before the run.
 
@@ -395,12 +396,11 @@ plt.tight_layout()
 plt.show()
 
 _pass = B["readings_passing"]
-say("**Of the three readings tested, only reading <<p>> brings the rebuilt model to the paper's plotted model points "
-    "within the digitisation error** on every figure that separates them, and it is CHOSEN for the coupled model. "
+say("**Of the three readings tested, only reading <<p>> meets all five figure thresholds** with Table 1's $N_s$, "
+    "nominal temperatures and the ncc cutoff, and it is CHOSEN for the coupled model. "
     "Its margins to the thresholds are <<m5a:.4f>> (Fig. 5a), <<m5b:.4f>> (Fig. 5b), <<m7:.4f>> (Fig. 7) and "
-    "<<m10:.4f>> (Fig. 10b); each margin is smaller than the reading error of its figure, so every threshold is met at "
-    "the edge of what the digitisation can tell. The Fig. 10b score is a symbol on the top frame line read at "
-    "$\\theta_2$ = <<rmax:.4f>>: <<nab:d>> kept reads lie past full coverage, where no model value can follow, and "
+    "<<m10:.4f>> (Fig. 10b). In Fig. 10b a symbol on the top frame line reads "
+    "$\\theta_2$ = <<rmax:.4f>>. Of the retained reads, <<nab:d>> lie past full coverage, where no model value can follow, and "
     "without them the score is <<sle:.4f>>. Without the ncc rule it is <<sall:.4f>> and at the digitised instead of "
     "the nominal temperatures <<sdig:.4f>>, both past the threshold. The nominal temperatures are inferred from the "
     "symbol positions (the paper prints none), so the Fig. 10b verdict rests on both rules. The pass of every "
@@ -408,11 +408,10 @@ say("**Of the three readings tested, only reading <<p>> brings the rebuilt model
     "those inferred temperatures, while the separation of L from U and Z holds under both: with the formula $N_s$ "
     "readings U and Z still miss by <<fn:.1f>> times their thresholds, and at the digitised temperatures by "
     "<<ft:.1f>> times, or more. Readings U and Z miss Figs. 5a, 5b, 7 and 10b by <<fac:.1f>> times "
-    "their thresholds or more. Fig. 9b does not separate the readings: the upstream coverage is set by adsorption and desorption "
-    "alone (scores <<a:.4f>>, <<b:.4f>>, <<c:.4f>> for L, U, Z). The paper's \"ratio ranged from about "
+    "their thresholds or more. Fig. 9b does not separate the readings by the chosen threshold (scores <<a:.4f>>, <<b:.4f>>, <<c:.4f>> for L, U, Z). The paper's \"ratio ranged from about "
     + tv("ratio_lo") + " to " + tv("ratio_hi") + "\" (p. 217) is <<rl:.3f>> to <<rh:.3f>> under L over every solve "
     "of these figures (within the CHOSEN 10 % band at both ends), <<ul:.3f>> to <<uh:.3f>> under U and <<zl:.3f>> "
-    "to <<zh:.3f>> under Z. Fig. 11's surface-to-bulk curve alone is drawn under U (R2); the page states both.",
+    "to <<zh:.3f>> under Z. Of the three readings tested, U matches the retained points of Fig. 11's surface-to-bulk curve within the digitisation error (R2).",
     p=_pass, fac=B["rejected_min_factor"], m5a=B["fig5a_margin"], m5b=B["fig5b_margin"], m7=B["fig7_margin"], m10=B["fig10b_margin"],
     rmax=B["fig10b_read_max"], nab=B["fig10b_n_above_one"], sle=B["fig10b_score_le_one"],
     sall=B["fig10b_score_all_points"], sdig=B["fig10b_score_Tdig"], fn=B["rejected_min_factor_Ns_formula"],
@@ -433,8 +432,8 @@ say("Text statements of p. 224 on the model (373 to 973 K by 25 K): at $P_1$ = 1
 # The paper states: "At temperatures where the permeation is desorption limited the pressure exponent approaches
 # zero, while values between 0 and 0.5 are obtained at intermediate temperatures" and "external mass transfer leads
 # to exponents larger than 0.5, and the effects are especially strong on the low partial pressure side" (p. 220).
-# Fig. 7 (p. 222; 673 K, 10 um, $P_2$ = 0) prints three power-law fits; the paper does not state how they were
-# fitted, so three fit rules are shown: the local derivative at 1 atm, least squares on $J$ at the plotted
+# Fig. 7 (p. 222; 673 K, 10 um, $P_2$ = 0) prints three power-law fits whose fitting procedure is unspecified; the paper does not state how they were
+# fitted. The page compares the local derivative at 1 atm, least squares on $J$ at the plotted
 # pressures, and a straight line in log-log at the same pressures.
 
 # %%
@@ -445,8 +444,8 @@ for s_, key in (("none", "n_none"), ("h1", "n_h1"), ("h2", "n_h2")):
 print("(in brackets: computed minus printed)")
 
 # %%
-say("No fit rule reproduces all three printed exponents, so the page claims the ordering only: under every rule "
-    "the exponent with no film is below 0.5, the high-side film above 0.5 and the low-side film higher still "
+say("None of the three methods shown reproduces all three printed exponents. Under each method the exponent with "
+    "no film is below 0.5, the high-side film is above 0.5 and the low-side film is higher still "
     "(closest margin <<m:.4f>>). At 1 atm the three fluxes are <<j0:.4e>>, <<j1:.4e>> and <<j2:.4e>> mol H "
     "cm$^{-2}$ s$^{-1}$ (readings U and Z would give <<ju:.3e>> and <<jz:.3e>> without films).",
     m=B["c11_order_margin"], j0=B["F7_J_1atm_none"], j1=B["F7_J_1atm_h1"], j2=B["F7_J_1atm_h2"],
@@ -455,15 +454,14 @@ say("**Desorption control at high coverage drives the exponent toward 0**: at 1 
     "473 K (desorption limited), <<b:.4f>> at $T^*$ = <<ts:.1f>> K and <<c:.4f>> at 973 K. **A gas film pushes it "
     "above 0.5** (Fig. 7, above). **EXTENSION of the paper's p. 227 remark** that adsorption \"could become rate "
     "limiting under conditions of very low upstream partial pressure\": at 673 K and 1 um the local exponent is "
-    "<<e6:.4f>> at $P_1$ = 1e-6 atm and <<e8:.4f>> at 1e-8 atm, moving toward 1 as the surface steps take over: at "
-    "low coverage adsorption and pair desorption both make $J$ proportional to $P_1$. At 1e-8 atm $J$ is <<jo:.2f>> of "
-    "the bare-surface adsorption rate $2 \\Gamma P_1$, $\\theta_1$ is <<t1:.2f>> of its gas-equilibrium value and "
-    "$\\theta_2$ is <<t2:.2f>> of $\\theta_1$. The paper computes no such case; this is the rebuilt model's result, not "
-    "the paper's.",
+    "<<e6:.4f>> at $P_1$ = 1e-6 atm and <<e8:.4f>> at 1e-8 atm, closer to 1 at the lower pressure. At 1e-8 atm "
+    "$J$ is <<jo:.2f>> of the bare-surface adsorption rate $2 \\Gamma$ evaluated at $P_1$ with unit sticking, $\\theta_1$ is <<t1:.2f>> of its gas-equilibrium value and "
+    "$\\theta_2$ is <<t2:.2f>> of $\\theta_1$. The paper's figures show no case at these pressures (Fig. 7 plots $P_1$ from 0 to 3 atm, its other figures use 1 or 10 atm); this is the rebuilt model's result, "
+    "not the paper's.",
     a=B["n_local_1um_473K"], b=B["n_local_1um_Tstar"], ts=B["Tstar_1um_Ed10"], c=B["n_local_1um_973K"],
     e6=B["n_local_1um_673K_P1_1e-06"], e8=B["n_local_1um_673K_P1_1e-08"], jo=B["lowP_J_over_ads"],
     t1=B["lowP_theta1_over_eq"], t2=B["lowP_theta2_over_theta1"])
-say("**Langmuir against quasi-chemical sticking.** The paper writes that values \"except surface coverage were "
+say("**Langmuir against quasi-chemical surface kinetics.** The paper writes that values \"except surface coverage were "
     "typically identical for at least the first three significant figures\" (p. 226). Over 373 to 973 K by 100 K at "
     "1 atm the largest relative flux change is <<a:.2e>> (1 um), <<b:.2e>> (10 um) and <<c:.2e>> (100 um). This "
     "is reported for the page's scan only; \"typically\" is not given a verdict.",
@@ -473,11 +471,11 @@ say("**Langmuir against quasi-chemical sticking.** The paper writes that values 
 # ## Validation
 #
 # - The independent check table (numpy and scipy, not this page's code) agrees row by row before any claim.
-# - Route B (pymrm) against route A (the paper's chain) at five points on six grids: an IDENTITY for this linear
+# - Route B (pymrm) against route A (the paper's chain) at five points on seven grids: an IDENTITY for this linear
 #   bulk, shown with its round-off scale, not a test of accuracy.
 # - The closed-form limits against Fig. 11 and the T* window against the printed rounding.
-# - The break table below: each claim is moved by a named defect injected through the configuration, and every
-#   study the defect enters is rerun. A row that applies a defect to one route only says so in its label.
+# - The break table below: a named defect injected through the configuration moves each non-structural claim, and
+#   each row reruns its selected studies. A row that applies a defect to one route only says so in its label.
 
 # %%
 SPEC = [  # (claim name, result key, kind, options)
@@ -679,8 +677,8 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # **What the page does not claim.** That the paper is wrong beyond the misprints listed in the README. Anything
 # about real palladium or about the literature data of the paper's Fig. 4. Which fit produced the Fig. 7
 # exponents. That pymrm improves on the paper's accuracy. That the very-low-pressure exponent is the paper's
-# result: it extends a remark of p. 227. That reading L is the only possible reading: it is the only one of the
-# three tested that reproduces the plotted model.
+# result: it extends a remark of p. 227. That reading L is the only possible reading: it alone meets
+# all five R4 thresholds with Table 1's $N_s$, nominal temperatures and the ncc cutoff.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -688,7 +686,7 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # One monolithic Newton system for both nonlinear surface closures, their coverages and the bulk, started from
 # local closures with no outer flux search (`construct_grad` with `shapes_d` wall unknowns, `construct_div` with
 # `nu = 0`, `newton`). Because $D$ is constant here the bulk is linear, the finite-volume grid is exact and the grid
-# adds nothing: route B equals route A to round-off, an identity. Every verdict on this page is decided by route A
+# adds nothing: route B equals route A to round-off, an identity. The comparisons with the paper's coupled-model points and limit curves are decided by route A
 # (the paper's sequential chain) and the closed forms. What the pymrm formulation carries, and this page does not
 # use, is the same system with a concentration-dependent $D$ or a non-planar geometry, where the bulk is no longer
 # linear.
@@ -696,8 +694,8 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # %% [markdown]
 # ## Reuse
 #
-# - `model.Params` holds every printed constant; `model.Case(T, params, reading)` one temperature; change them for
-#   another metal or another estimate of the rate constants.
+# - `model.Params` holds the configurable rate-law parameters; `model.Case(T, params, reading)` sets one temperature.
+#   Change the parameters for another metal or another estimate of the rate constants.
 # - `solve_chain(case, L, P1, P2, h1, h2)` is the paper's sequential solution with films; `limits(case)` the Fig. 11
 #   closed forms and `t_star(L, params)` the diffusion-desorption crossing.
 # - `MembraneFV(case, L, n)` is the monolithic pymrm system; for a concentration-dependent diffusivity replace the
