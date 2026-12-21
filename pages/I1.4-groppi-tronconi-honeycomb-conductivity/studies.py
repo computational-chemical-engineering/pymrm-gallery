@@ -28,9 +28,11 @@ CELL_LADDER = (2, 4, 8, 16)
 CONT_LEVELS = (1, 2, 4, 8)
 RING_NZ = (400, 800, 1600)
 FIG3_KS = (50.0, 100.0, 200.0, 500.0, 965.0)
+FIG2_READ_ERROR = 0.011                            # the sidecar's estimated reading error of Fig. 2, relative
+FIG2_LINE_WIDTH = 6 / 430.5 * np.log(10.0)         # the drawn line, about 6 px at 430.5 px per decade (sidecar), relative
 LAYER = 0.01                                       # 1 % of T*_ext - 1 (CHOSEN level for Q24)
 STUDIES = ("eq12", "cell", "cell_ladder", "sup", "continuum", "ring", "scan", "crossover", "layer", "collocation",
-           "figures")
+           "truncation")
 
 
 @dataclass(frozen=True)
@@ -57,6 +59,7 @@ class Config:
     laplacian: str = "cylinder"     # collocation Laplacian in x = r^2
     cross_nus: tuple = NU_SCAN      # Nu values of the crossover study
     sup_ks: tuple = (5.4, 1000.0)   # k_s* of the sup over eps
+    n_modes: int = 4000             # Bessel modes of every modal route
     spline: str = "cubic"           # interpolant of log(f12 / f_cell) between the 13 nodes ("linear": a defect)
 
 
@@ -138,6 +141,11 @@ def eq12_study(cfg, data):
     out["fig2_n_outside_frame"] = int(np.sum(~inside))
     out["fig2_n_above_0.0355"] = int(np.sum(fr > 0.0355))
     out["fig2_min_read"] = float(fr.min())
+    out["fig2_n_within_read_error"] = int(np.sum(np.abs(fr / f12(cfg, 0.9, d["ks_star"].to_numpy()) - 1.0)
+                                                 <= FIG2_READ_ERROR))
+    out["fig2_n_within_line_width"] = int(np.sum(np.abs(fr / f12(cfg, 0.9, d["ks_star"].to_numpy()) - 1.0)
+                                                 <= FIG2_LINE_WIDTH))
+    out["fig2_line_width"] = float(FIG2_LINE_WIDTH)
     out["fig2_over_eq12_min"] = float(np.min(fr / f12(cfg, 0.9, d["ks_star"].to_numpy())) - 1.0)
     out["fig2_over_eq12_max"] = float(np.max(fr / f12(cfg, 0.9, d["ks_star"].to_numpy())) - 1.0)
     return out
@@ -160,6 +168,8 @@ def cell_study(cfg, data):
         prod = cell_rich(cfg, 0.7, 5.4) * cell_rich(cfg, 0.7, 5.4, swap=not cfg.cell_swap) * 5.4
     else:
         prod = f12(cfg, 0.7, 5.4) * M.f_up(0.7, 1.0 / 5.4, 1.0) * 5.4
+    out["bias_f_up_over_cell_swapped_fig4_point"] = \
+        M.f_up(0.7, 1.0 / 5.4, 1.0) / cell_rich(cfg, 0.7, 5.4, swap=not cfg.cell_swap) - 1.0
     out["keller_cell_product_times_ks_fig4_point"] = prod
     out["c4_dev"] = abs(prod - 1.0)
     return out
@@ -216,7 +226,7 @@ def continuum_study(cfg, data):
     lim = M.linear_upwind if cfg.limiter == "linear" else M.first_order_upwind
     orders, gaps, wmax, worders, cons, nonmono, nits = [], [], [], [], [], 0, []
     for ks in cfg.cont_ks:
-        qe = M.modal_q(0.7, ks, NU_CHOSEN)
+        qe = M.modal_q(0.7, ks, NU_CHOSEN, n_modes=cfg.n_modes)
         err, werr = [], []
         for m in cfg.cont_levels:
             c = M.Continuum(0.7, ks, NU_CHOSEN, 50 * m, 40 * m, limiter=lim, kz_factor=cfg.pymrm_kz_factor,
@@ -228,7 +238,7 @@ def continuum_study(cfg, data):
             nits.append(r["nit"])
             _, _, w1, _ = compute_boundary_values(r["W"], c.zf, c.zc,
                                                   ({"a": 1, "b": 0, "d": 0.0}, {"a": 1, "b": 0, "d": 0.0}), axis=0)
-            wm, _ = M.modal_profiles(0.7, ks, NU_CHOSEN, c.rc)
+            wm, _ = M.modal_profiles(0.7, ks, NU_CHOSEN, c.rc, n_modes=cfg.n_modes)
             werr.append(float(np.max(np.abs(np.ravel(w1) - wm))))
             out[f"cont_Q_ks{ks}_m{m}"] = r["Q"]
         out[f"cont_err_ks{ks}"] = tuple(err)
@@ -274,18 +284,51 @@ def ring_study(cfg, data):
 # ---------------------------------------------------------------------------------------------- R4: effect vs gap
 def effect_and_gaps(cfg, ks, nu, fcell):
     f = f12(cfg, 0.7, ks)
-    q12 = M.modal_q(0.7, ks, nu, f=f, kz_factor=cfg.kz_factor)
-    qc = M.modal_q(0.7, ks, nu, f=fcell, kz_factor=cfg.kz_factor)
+    q12 = M.modal_q(0.7, ks, nu, f=f, kz_factor=cfg.kz_factor, n_modes=cfg.n_modes)
+    qc = M.modal_q(0.7, ks, nu, f=fcell, kz_factor=cfg.kz_factor, n_modes=cfg.n_modes)
     qq = M.ring_q(0.7, ks, nu, cfg.n_rings, "pymrm", f=f, nu_r=cfg.ring_nu_r, kz_factor=cfg.kz_factor)
     q2 = M.ring_q(0.7, ks, nu, cfg.n_rings, "two_point", f=f, nu_r=cfg.ring_nu_r, kz_factor=cfg.kz_factor)
     return q12, q12 / qc - 1.0, q12 / qq - 1.0, q12 / q2 - 1.0
 
 
+SCAN_SERIES = ("eq12_effect_on_Q", "ring_gap_quadratic", "ring_gap_two_point")
+
+
+def searched_extreme(fun, grid, vals, sign, xatol=1e-5):
+    """Extreme of ``fun(ln x)`` over ``[grid[0], grid[-1]]`` (``sign`` +1 maximum, -1 minimum): the scan extreme
+    ``vals`` refined by a bounded search between its two neighbours; an extreme at an end of the scan is the end
+    value. Returns ``(value, ln x)``."""
+    v = sign * np.asarray(vals)
+    k = int(np.argmax(v))
+    if k in (0, len(v) - 1):
+        return float(vals[k]), float(grid[k])
+    res = minimize_scalar(lambda ln: -sign * fun(ln), bounds=(grid[k - 1], grid[k + 1]), method="bounded",
+                          options={"xatol": xatol})
+    if -res.fun < v[k]:      # the scan point is the better of the two
+        return float(vals[k]), float(grid[k])
+    return float(-sign * res.fun), float(res.x)
+
+
 def scan_study(cfg, data):
     out = {}
+    n_inf_interior = 0
     for ks in (5.4, 50.0, 1000.0):
         fc = cell_rich(cfg, 0.7, ks)
         rows = np.array([effect_and_gaps(cfg, ks, nu, fc)[1:] for nu in NU_SCAN])
+        lnu = np.log(NU_SCAN)
+        sup, inf = {}, {}
+        for j, name in enumerate(SCAN_SERIES):
+            fj = lambda ln, j=j: effect_and_gaps(cfg, ks, float(np.exp(ln)), fc)[1 + j]
+            sup[name], nsup = searched_extreme(fj, lnu, rows[:, j], +1)
+            inf[name], ninf = searched_extreme(fj, lnu, rows[:, j], -1)
+            out[f"{name}_sup_over_Nu_ks{ks}"] = sup[name]
+            out[f"Nu_at_{name}_sup_ks{ks}"] = float(np.exp(nsup))
+            n_inf_interior += int(inf[name] < rows[:, j].min())
+        out[f"nu_spread_quadratic_sup_ks{ks}"] = sup["ring_gap_quadratic"] / inf["ring_gap_quadratic"]
+        out[f"nu_spread_two_point_sup_ks{ks}"] = sup["ring_gap_two_point"] / inf["ring_gap_two_point"]
+        out[f"effect_inf_ks{ks}"], out[f"effect_sup_ks{ks}"] = inf["eq12_effect_on_Q"], sup["eq12_effect_on_Q"]
+        out[f"gap_q_inf_ks{ks}"], out[f"gap_q_sup_ks{ks}"] = inf["ring_gap_quadratic"], sup["ring_gap_quadratic"]
+        out[f"gap_2_inf_ks{ks}"], out[f"gap_2_sup_ks{ks}"] = inf["ring_gap_two_point"], sup["ring_gap_two_point"]
         for j, name in enumerate(("eq12_effect_on_Q", "ring_gap_quadratic", "ring_gap_two_point")):
             out[f"{name}_min_over_Nu_ks{ks}"] = float(rows[:, j].min())
             out[f"{name}_max_over_Nu_ks{ks}"] = float(rows[:, j].max())
@@ -307,6 +350,13 @@ def scan_study(cfg, data):
     out["c10_margin_ks1000_quadratic"] = e_lo / out["ring_gap_quadratic_max_over_Nu_ks1000.0"] - 1.0
     out["c10_margin_ks1000_two_point"] = e_lo / out["ring_gap_two_point_max_over_Nu_ks1000.0"] - 1.0
     out["c10_margin_min"] = min(out[k] for k in out if k.startswith("c10_margin_ks"))
+    # the same margins from the searched extremes (a ratio of the smallest of one over the largest of the other, minus 1)
+    out["c10_margin_searched_ks5.4_quadratic"] = out["gap_q_inf_ks5.4"] / out["effect_sup_ks5.4"] - 1.0
+    out["c10_margin_searched_ks5.4_two_point"] = out["gap_2_inf_ks5.4"] / out["effect_sup_ks5.4"] - 1.0
+    out["c10_margin_searched_ks1000_quadratic"] = out["effect_inf_ks1000.0"] / out["gap_q_sup_ks1000.0"] - 1.0
+    out["c10_margin_searched_ks1000_two_point"] = out["effect_inf_ks1000.0"] / out["gap_2_sup_ks1000.0"] - 1.0
+    out["c10_margin_searched_min"] = min(out[k] for k in out if k.startswith("c10_margin_searched_ks"))
+    out["n_scan_min_interior"] = n_inf_interior
     # pointwise flip in Nu over the whole interval [0.3, 30], both closures, k_s* 5.4 and 1000
     n_flip = 0
     for ks in (5.4, 1000.0):
@@ -345,11 +395,13 @@ def crossover_study(cfg, data):
     nodes = np.array(KS_NODES)
     fcell = fcell_spline(cfg)
     chk = []
-    for k in (0, 3, 5):  # midpoints of the node intervals holding the crossovers at Nu 0.3 and 3 (CHOSEN)
+    for k in range(len(nodes) - 1):  # the midpoint of every node interval
         km = float(np.sqrt(nodes[k] * nodes[k + 1]))
         chk.append(abs(fcell(km) / cell_rich(cfg, 0.7, km) - 1.0))
     out["c11_spline_check_first"] = chk[0]
     out["c11_spline_check"] = max(chk[1:])
+    out["c11_spline_checks"] = tuple(chk)
+    out["c11_intervals"] = {}       # (closure, Nu) -> index of the node interval holding the crossover
     for j, closure in ((2, "quadratic"), (3, "two_point")):
         xs = []
         for nu in cfg.cross_nus:
@@ -359,6 +411,7 @@ def crossover_study(cfg, data):
             xs.append(float(np.exp(r)))
             if not np.isfinite(r):
                 continue
+            out["c11_intervals"][(closure, nu)] = int(np.searchsorted(nodes, xs[-1]) - 1)
             if abs(nu - NU_CHOSEN) < 1e-12:
                 out[f"ks_crossover_eq12_effect_equals_ring_gap_{closure}_Nu3"] = xs[-1]
                 out[f"effect_at_crossover_{closure}_Nu3"] = effect_and_gaps(cfg, xs[-1], nu, fcell(xs[-1]))[1]
@@ -369,19 +422,53 @@ def crossover_study(cfg, data):
             if np.all(np.isfinite(xs)):
                 out[f"Nu_at_ks_crossover_{closure}_min_over_Nu_scan"] = cfg.cross_nus[int(np.argmin(xs))]
                 out[f"Nu_at_ks_crossover_{closure}_max_over_Nu_scan"] = cfg.cross_nus[int(np.argmax(xs))]
+                # the extremes over the whole Nu interval: the scan extreme refined by a bounded search in ln Nu
+                lnu = np.log(cfg.cross_nus)
+
+                def x_of(ln, j=j):
+                    lk = one_root(cfg, find_roots(
+                        lambda q: (lambda v: v[1] - v[j])(effect_and_gaps(cfg, float(np.exp(q)), float(np.exp(ln)),
+                                                                           fcell(float(np.exp(q))))),
+                        np.log(M.KS_F4), np.log(1000.0), n_scan=8, xtol=1e-10)["roots"])
+                    return float(np.exp(lk))
+
+                sup, nsup = searched_extreme(x_of, lnu, xs, +1, xatol=1e-3)
+                out[f"ks_crossover_{closure}_sup_over_Nu"] = sup
+                out[f"Nu_at_ks_crossover_{closure}_sup"] = float(np.exp(nsup))
+                inf, _ = searched_extreme(x_of, lnu, xs, -1, xatol=1e-3)
+                out[f"ks_crossover_{closure}_inf_over_Nu"] = inf
+        if closure == "quadratic" and len(xs) > 1 and np.isfinite(np.min(xs)):
+            out.update(_crossover_with_cell(cfg, cfg.cross_nus[int(np.argmin(xs))], float(np.min(xs)), fcell))
     return out
+
+
+def _crossover_with_cell(cfg, nu, x0, fcell):
+    """The crossover at ``nu`` with the cell solved at the root (secant steps from the spline root ``x0``)."""
+    def h(ks):
+        v = effect_and_gaps(cfg, ks, nu, cell_rich(cfg, 0.7, ks))
+        return v[1] - v[2]
+    a, b = x0, 1.001 * x0
+    ha, hb = h(a), h(b)
+    for _ in range(3):
+        a, b, ha = b, b - hb * (b - a) / (hb - ha), hb
+        hb = h(b)
+    # the shift is a difference of two roots: its fifth digit moves with the BLAS kernel, so it is kept to three
+    return {"ks_crossover_quadratic_min_cell": b, "ks_crossover_quadratic_min_cell_shift": float(f"{b / x0 - 1.0:.3g}"),
+            "Nu_at_ks_crossover_quadratic_min_cell": nu}
 
 
 # ---------------------------------------------------------------------------------------------- R3: outlet layer
 def layer_study(cfg, data):
     out = {}
-    W, T = M.modal_profiles(0.7, 5.4, NU_CHOSEN, np.array([0.8, 0.9, 0.95, 0.98, 1.0]), kr_factor=cfg.kr_factor)
+    W, T = M.modal_profiles(0.7, 5.4, NU_CHOSEN, np.array([0.8, 0.9, 0.95, 0.98, 1.0]), kr_factor=cfg.kr_factor,
+                            n_modes=cfg.n_modes)
     for i, r in enumerate((0.8, 0.9, 0.95, 0.98)):
         out[f"W_outlet_r{r}_fig4_Nu3"] = float(W[i])
         out[f"T_outlet_r{r}_fig4_Nu3"] = float(T[i])
     out["T_gas_outlet_at_wall_fig4_Nu3"] = float(T[-1])
     for k, name in ((0, "W"), (1, "T")):
-        g = lambda r: (M.modal_profiles(0.7, 5.4, NU_CHOSEN, np.array([r]), kr_factor=cfg.kr_factor)[k][0] - 1.0) \
+        g = lambda r: (M.modal_profiles(0.7, 5.4, NU_CHOSEN, np.array([r]), kr_factor=cfg.kr_factor,
+                                 n_modes=cfg.n_modes)[k][0] - 1.0) \
             / (M.TEXT - 1.0) - LAYER
         rr = one_root(cfg, find_roots(g, 0.3, 0.995, n_scan=48, xtol=1e-12)["roots"])
         out[f"layer_1pct_{name}_outlet_in_pitches_fig4_Nu3"] = (1.0 - rr) * M.DSTAR / 2.0
@@ -389,7 +476,7 @@ def layer_study(cfg, data):
     d = data["fig4"]
     dev = {}
     for nu in (0.3, 1.0, 3.0, 10.0, 30.0):
-        wm, _ = M.modal_profiles(0.7, 5.4, nu, d["r_star"].to_numpy())
+        wm, _ = M.modal_profiles(0.7, 5.4, nu, d["r_star"].to_numpy(), n_modes=cfg.n_modes)
         dd = d["W_star"].to_numpy() - wm
         dev[nu] = (float(np.mean(dd)), float(np.max(np.abs(dd))))
     out["fig4_dev"] = dev
@@ -399,17 +486,34 @@ def layer_study(cfg, data):
 # ---------------------------------------------------------------------------------------------- R5: collocation
 def collocation_study(cfg, data):
     out = {}
-    q = M.modal_q(0.7, 5.4, NU_CHOSEN)
+    q = M.modal_q(0.7, 5.4, NU_CHOSEN, n_modes=cfg.n_modes)
     for n in (3, 6, 9):
         out[f"collocation_rel_err_Q_N{n}_jacobi10_fig4_Nu3"] = \
             M.collocation_q(n, 0.7, 5.4, NU_CHOSEN, laplacian=cfg.laplacian) / q - 1.0
     out["collocation_rel_err_Q_N9_jacobi00_fig4_Nu3"] = \
         M.collocation_q(9, 0.7, 5.4, NU_CHOSEN, alpha=0.0, laplacian=cfg.laplacian) / q - 1.0
     for n in (6, 9):
-        e = [abs(M.collocation_q(n, 0.7, 5.4, nu, laplacian=cfg.laplacian) / M.modal_q(0.7, 5.4, nu) - 1.0)
+        e = [abs(M.collocation_q(n, 0.7, 5.4, nu, laplacian=cfg.laplacian) / M.modal_q(0.7, 5.4, nu, n_modes=cfg.n_modes) - 1.0)
              for nu in NU_SCAN]
         out[f"collocation_max_abs_rel_err_Q_N{n}_over_Nu_fig4"] = max(e)
         out[f"collocation_Nu_at_max_err_N{n}_fig4"] = NU_SCAN[int(np.argmax(e))]
+    return out
+
+
+def truncation_study(cfg, data):
+    """The Bessel-mode truncation: Q and the outlet profiles with ``cfg.n_modes`` against four times as many modes."""
+    out = {}
+    n = cfg.n_modes
+    out["modal_truncation_Q"] = max(
+        abs(M.modal_q(0.7, ks, nu, n_modes=n) / M.modal_q(0.7, ks, nu, n_modes=4 * n) - 1.0)
+        for ks in (5.4, 50.0, 1000.0) for nu in (0.3, 3.0, 30.0))
+    rr = np.linspace(0.7, 1.0, 61)
+    dev = []
+    for ks in (5.4, 1000.0):
+        w1, t1 = M.modal_profiles(0.7, ks, NU_CHOSEN, rr, n_modes=n)
+        w4, t4 = M.modal_profiles(0.7, ks, NU_CHOSEN, rr, n_modes=4 * n)
+        dev += [float(np.max(np.abs(w1 - w4))), float(np.max(np.abs(t1 - t4)))]
+    out["modal_truncation_profiles"] = max(dev)
     return out
 
 
@@ -437,6 +541,8 @@ def run(cfg, data, rows, only=STUDIES):
             out.update(layer_study(cfg, data))
         elif s == "collocation":
             out.update(collocation_study(cfg, data))
+        elif s == "truncation":
+            out.update(truncation_study(cfg, data))
     return out
 
 

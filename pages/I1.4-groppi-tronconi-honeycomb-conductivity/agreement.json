@@ -98,6 +98,11 @@
       "basis": "identity",
       "note": "duality product of the cell"
     },
+    "bias_swapped_5p4": {
+      "kind": "value",
+      "value": 0.017950541053851632,
+      "rtol": 1e-05
+    },
     "c4_eq12_product_5p4": {
       "kind": "value",
       "value": 1.0470534321229739,
@@ -199,6 +204,16 @@
       "structural": true,
       "note": "smallest read of the file"
     },
+    "fig2_n_within_read_error": {
+      "kind": "exact",
+      "value": 0,
+      "structural": true,
+      "note": "DIGITISED reads within the sidecar's reading error of Eq. 12: no defect of Eq. 12 moves a read of 1.5 to 2.9 % above it into 1.1 %"
+    },
+    "fig2_n_within_line_width": {
+      "kind": "exact",
+      "value": 88
+    },
     "fig2_over_eq12_min": {
       "kind": "value",
       "value": 0.014870412399123456,
@@ -292,6 +307,13 @@
       "kind": "exact",
       "value": 0
     },
+    "c10_margin_searched_min": {
+      "kind": "bound",
+      "value": 0.3830480567124064,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "both orderings, both closures, from the searched extremes over Nu"
+    },
     "nu_spread_q_5p4": {
       "kind": "value",
       "value": 5.349853757215915,
@@ -302,12 +324,36 @@
       "value": 4.083737639583082,
       "rtol": 1e-05
     },
+    "nu_spread_q_sup_5p4": {
+      "kind": "value",
+      "value": 5.487864569413921,
+      "rtol": 1e-05
+    },
+    "nu_spread_2_sup_5p4": {
+      "kind": "value",
+      "value": 4.083863795373309,
+      "rtol": 1e-05
+    },
+    "modal_truncation_Q": {
+      "kind": "bound",
+      "value": 1.927861870143488e-09,
+      "max": 5e-09,
+      "basis": "chosen",
+      "note": "Q with 4000 against 16000 Bessel modes, 9 (k_s*, Nu) points"
+    },
+    "modal_truncation_profiles": {
+      "kind": "bound",
+      "value": 2.628382045344324e-08,
+      "max": 1e-07,
+      "basis": "chosen",
+      "note": "outlet W and T with 4000 against 16000 Bessel modes"
+    },
     "c11_spline_check": {
       "kind": "bound",
-      "value": 1.6082504452619162e-06,
+      "value": 5.269203469771e-06,
       "max": 1e-05,
       "basis": "chosen",
-      "note": "spline midpoints of the Nu 3 crossover intervals"
+      "note": "spline midpoints of intervals 1 to 11"
     },
     "c11_spline_check_first": {
       "kind": "value",
@@ -343,6 +389,26 @@
       "kind": "value",
       "value": 54.36977496576199,
       "rtol": 0.0001
+    },
+    "x_q_sup": {
+      "kind": "value",
+      "value": 19.379455962563966,
+      "rtol": 0.0001
+    },
+    "x_2_sup": {
+      "kind": "value",
+      "value": 54.49337975880048,
+      "rtol": 0.0001
+    },
+    "x_q_min_cell": {
+      "kind": "value",
+      "value": 6.610882087793159,
+      "rtol": 0.0001
+    },
+    "x_q_min_cell_shift": {
+      "kind": "value",
+      "value": 0.000212,
+      "rtol": 0.05
     },
     "layer_W": {
       "kind": "value",
@@ -464,6 +530,11 @@
       "value": 0.01399217207209591,
       "rtol": 1e-05
     },
+    "eq12_effect_on_Q_sup_5p4": {
+      "kind": "value",
+      "value": 0.01399217207209591,
+      "rtol": 1e-05
+    },
     "ring_gap_quadratic_min_5p4": {
       "kind": "value",
       "value": 0.01935184639349785,
@@ -472,6 +543,11 @@
     "ring_gap_quadratic_max_5p4": {
       "kind": "value",
       "value": 0.10352954813731974,
+      "rtol": 1e-05
+    },
+    "ring_gap_quadratic_sup_5p4": {
+      "kind": "value",
+      "value": 0.10620031217561743,
       "rtol": 1e-05
     },
     "ring_gap_two_point_min_5p4": {
@@ -484,12 +560,22 @@
       "value": 0.2637561009743259,
       "rtol": 1e-05
     },
+    "ring_gap_two_point_sup_5p4": {
+      "kind": "value",
+      "value": 0.26376424899025697,
+      "rtol": 1e-05
+    },
     "eq12_effect_on_Q_min_50": {
       "kind": "value",
       "value": 0.039306499016413365,
       "rtol": 1e-05
     },
     "eq12_effect_on_Q_max_50": {
+      "kind": "value",
+      "value": 0.04187269609767541,
+      "rtol": 1e-05
+    },
+    "eq12_effect_on_Q_sup_50": {
       "kind": "value",
       "value": 0.04187269609767541,
       "rtol": 1e-05
@@ -504,6 +590,11 @@
       "value": 0.010895793687903499,
       "rtol": 1e-05
     },
+    "ring_gap_quadratic_sup_50": {
+      "kind": "value",
+      "value": 0.011017999761508301,
+      "rtol": 1e-05
+    },
     "ring_gap_two_point_min_50": {
       "kind": "value",
       "value": 0.01191356762700524,
@@ -514,12 +605,22 @@
       "value": 0.045593597911097294,
       "rtol": 1e-05
     },
+    "ring_gap_two_point_sup_50": {
+      "kind": "value",
+      "value": 0.04576750748697478,
+      "rtol": 1e-05
+    },
     "eq12_effect_on_Q_min_1000": {
       "kind": "value",
       "value": 0.019568792997189055,
       "rtol": 1e-05
     },
     "eq12_effect_on_Q_max_1000": {
+      "kind": "value",
+      "value": 0.04111052606647192,
+      "rtol": 1e-05
+    },
+    "eq12_effect_on_Q_sup_1000": {
       "kind": "value",
       "value": 0.04111052606647192,
       "rtol": 1e-05
@@ -534,6 +635,11 @@
       "value": 0.0005786946421140193,
       "rtol": 1e-05
     },
+    "ring_gap_quadratic_sup_1000": {
+      "kind": "value",
+      "value": 0.00058239944051941,
+      "rtol": 1e-05
+    },
     "ring_gap_two_point_min_1000": {
       "kind": "value",
       "value": 0.0006597381701169969,
@@ -542,6 +648,11 @@
     "ring_gap_two_point_max_1000": {
       "kind": "value",
       "value": 0.002248109335511117,
+      "rtol": 1e-05
+    },
+    "ring_gap_two_point_sup_1000": {
+      "kind": "value",
+      "value": 0.0022543724974046775,
       "rtol": 1e-05
     },
     "c5_n_increasing": {
@@ -570,6 +681,10 @@
     ],
     "c4_dev": [
       "Eq. 12 in the duality product"
+    ],
+    "bias_swapped_5p4": [
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
     ],
     "c4_eq12_product_5p4": [
       "Eq. 11 with R2 for R2/2",
@@ -618,6 +733,10 @@
     "win_037": [
       "Eq. 11 with R2 for R2/2"
     ],
+    "fig2_n_within_line_width": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
     "fig2_over_eq12_min": [
       "Eq. 11 with R2 for R2/2",
       "Eq. 11 without the gas resistance R3"
@@ -633,12 +752,26 @@
     "c10_n_nu_flips": [
       "40 rings (D*, not D*/2)"
     ],
+    "c10_margin_searched_min": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)"
+    ],
     "nu_spread_q_5p4": [
       "Eq. 11 with R2 for R2/2",
       "40 rings (D*, not D*/2)",
       "k_as = k_s in every modal and ring route"
     ],
     "nu_spread_2_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "nu_spread_q_sup_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "nu_spread_2_sup_5p4": [
       "Eq. 11 with R2 for R2/2",
       "40 rings (D*, not D*/2)",
       "k_as = k_s in every modal and ring route"
@@ -714,12 +847,20 @@
     "eq12_effect_on_Q_max_5p4": [
       "Eq. 11 with R2 for R2/2"
     ],
+    "eq12_effect_on_Q_sup_5p4": [
+      "Eq. 11 with R2 for R2/2"
+    ],
     "ring_gap_quadratic_min_5p4": [
       "Eq. 11 with R2 for R2/2",
       "40 rings (D*, not D*/2)",
       "k_as = k_s in every modal and ring route"
     ],
     "ring_gap_quadratic_max_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_quadratic_sup_5p4": [
       "Eq. 11 with R2 for R2/2",
       "40 rings (D*, not D*/2)",
       "k_as = k_s in every modal and ring route"
@@ -734,10 +875,19 @@
       "40 rings (D*, not D*/2)",
       "k_as = k_s in every modal and ring route"
     ],
+    "ring_gap_two_point_sup_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
     "eq12_effect_on_Q_min_50": [
       "Eq. 11 with R2 for R2/2"
     ],
     "eq12_effect_on_Q_max_50": [
+      "Eq. 11 with R2 for R2/2",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "eq12_effect_on_Q_sup_50": [
       "Eq. 11 with R2 for R2/2",
       "k_as = k_s in every modal and ring route"
     ],
@@ -747,6 +897,11 @@
       "k_as = k_s in every modal and ring route"
     ],
     "ring_gap_quadratic_max_50": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_quadratic_sup_50": [
       "Eq. 11 with R2 for R2/2",
       "40 rings (D*, not D*/2)",
       "k_as = k_s in every modal and ring route"
@@ -761,11 +916,20 @@
       "40 rings (D*, not D*/2)",
       "k_as = k_s in every modal and ring route"
     ],
+    "ring_gap_two_point_sup_50": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
     "eq12_effect_on_Q_min_1000": [
       "Eq. 11 with R2 for R2/2",
       "k_as = k_s in every modal and ring route"
     ],
     "eq12_effect_on_Q_max_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "eq12_effect_on_Q_sup_1000": [
       "Eq. 11 with R2 for R2/2",
       "k_as = k_s in every modal and ring route"
     ],
@@ -779,12 +943,22 @@
       "40 rings (D*, not D*/2)",
       "k_as = k_s in every modal and ring route"
     ],
+    "ring_gap_quadratic_sup_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
     "ring_gap_two_point_min_1000": [
       "Eq. 11 with R2 for R2/2",
       "40 rings (D*, not D*/2)",
       "k_as = k_s in every modal and ring route"
     ],
     "ring_gap_two_point_max_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_two_point_sup_1000": [
       "Eq. 11 with R2 for R2/2",
       "40 rings (D*, not D*/2)",
       "k_as = k_s in every modal and ring route"
@@ -869,33 +1043,56 @@
     "x_2_max": [
       "10 rings (D*/4, not D*/2)"
     ],
+    "x_q_sup": [
+      "10 rings (D*/4, not D*/2)"
+    ],
+    "x_2_sup": [
+      "10 rings (D*/4, not D*/2)"
+    ],
+    "x_q_min_cell": [
+      "10 rings (D*/4, not D*/2)"
+    ],
+    "x_q_min_cell_shift": [
+      "10 rings (D*/4, not D*/2)"
+    ],
     "layer_W": [
-      "Eq. 2 without its factor 4 (kr = k_rs*/D*^2)"
+      "Eq. 2 without its factor 4 (kr = k_rs*/D*^2)",
+      "250 Bessel modes (not 4000)"
     ],
     "layer_T": [
-      "Eq. 2 without its factor 4 (kr = k_rs*/D*^2)"
+      "Eq. 2 without its factor 4 (kr = k_rs*/D*^2)",
+      "250 Bessel modes (not 4000)"
     ],
     "coll_n3": [
       "slab Laplacian in the collocation (4 x u'' + 2 u')"
     ],
     "coll_n6": [
-      "slab Laplacian in the collocation (4 x u'' + 2 u')"
+      "slab Laplacian in the collocation (4 x u'' + 2 u')",
+      "250 Bessel modes (not 4000)"
     ],
     "coll_n9": [
-      "slab Laplacian in the collocation (4 x u'' + 2 u')"
+      "slab Laplacian in the collocation (4 x u'' + 2 u')",
+      "250 Bessel modes (not 4000)"
     ],
     "coll_n9_00": [
-      "slab Laplacian in the collocation (4 x u'' + 2 u')"
+      "slab Laplacian in the collocation (4 x u'' + 2 u')",
+      "250 Bessel modes (not 4000)"
     ],
     "coll_max6": [
       "slab Laplacian in the collocation (4 x u'' + 2 u')"
     ],
     "coll_max9": [
       "slab Laplacian in the collocation (4 x u'' + 2 u')"
+    ],
+    "modal_truncation_Q": [
+      "250 Bessel modes (not 4000)"
+    ],
+    "modal_truncation_profiles": [
+      "250 Bessel modes (not 4000)"
     ]
   },
   "rows": {
-    "defined": 17,
-    "recorded": 17
+    "defined": 18,
+    "recorded": 18
   }
 }

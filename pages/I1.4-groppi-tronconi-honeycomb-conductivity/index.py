@@ -188,7 +188,7 @@ print("Nu scan (CHOSEN, Table 1 range):", ", ".join(f"{v:.3g}" for v in S.NU_SCA
 #   the Nu range of the scans.
 # - **Figs. 2, 3 and 4, DIGITISED** (tier 4) from page images: the $\epsilon = 0.9$ curve of Fig. 2, the Fig. 3
 #   curve and the solid line $W^*$ of Fig. 4. They are model output, shown as scales only, with the reading
-#   uncertainty of each sidecar: Fig. 2 about 1 % in $f$ (line width), Fig. 3 about 0.2 points right of
+#   uncertainty of each sidecar: Fig. 2 about 1.1 % in $f$ (2 px; the drawn line is about 6 px wide), Fig. 3 about 0.2 points right of
 #   $k_s^* = 100$ and biased on its steep branch, Fig. 4 about 0.003 in $W^*$. The only verdict that uses a
 #   digitised read is a supporting count beside a closed-form verdict (C6), labelled so.
 # - **Check values**, computed from the printed equations by an independent script (numpy and scipy, no pymrm and
@@ -267,15 +267,19 @@ say("At $\\epsilon \\to 0$ and $\\epsilon \\to 1$ Eq. 12 gives $k_s$ and $k_g$ (
 say("**The printed \"varying from 0.35 to 0.035 times the solid conductivity for ε growing from 0.5 to 0.9\" "
     "(p. 2384) is not Eq. 12.** Eq. 12 decreases in $k_s^*$ toward its infimum <<i5:.4f>> ($\\epsilon$ = 0.5) and "
     "<<i9:.5f>> (0.9). Even the upper rounding corners of the printed values stay below it: 0.355/<<i5:.4f>> = "
-    "<<c5:.3f>> and 0.0355/<<i9:.5f>> = <<c9:.3f>>, so no $k_s^* \\ge 1$ gives either. Fig. 2 agrees with Eq. 12, not "
+    "<<c5:.3f>> and 0.0355/<<i9:.5f>> = <<c9:.3f>>, so no $k_s^* \\ge 1$ gives either. Fig. 2 sides with Eq. 12, not "
     "with the text: of the <<n:d>> DIGITISED reads of its $\\epsilon = 0.9$ curve ($k_s^*$ 102 to 969; <<no:d>> outside "
-    "the frame) <<na:d>> lie above 0.0355, the lowest at <<mn:.4f>>, and they sit <<lo:.1f>> to <<hi:.1f>> % above "
-    "Eq. 12, about the line width. 0.035 is the infimum of Eq. 12 at $\\epsilon$ = <<e35:.4f>>. One-digit repairs are "
+    "the frame) <<na:d>> lie above 0.0355, the lowest at <<mn:.4f>>. They sit <<lo:.1f>> to <<hi:.1f>> % above "
+    "Eq. 12: <<nin:d>> of them inside the sidecar's reading error of <<re:.1f>> %, <<nl:d>> inside the width of the "
+    "drawn line (about 6 px, <<lw:.1f>> %). The figure follows Eq. 12 to its line width, not to the reading error, "
+    "unlike the text's 0.035. 0.035 is the infimum of Eq. 12 at $\\epsilon$ = <<e35:.4f>>. One-digit repairs are "
     "windows, not values: 0.055 holds at $\\epsilon = 0.9$ for $k_s^*$ from <<w1:.1f>> to <<w2:.1f>>, and 0.37 at "
     "$\\epsilon = 0.5$ for $k_s^* \\ge$ <<w3:.1f>>; both hold at the right end of Fig. 2.",
     i5=B["f12_eps0.5_ksinf"], i9=B["f12_eps0.9_ksinf"], c5=B["printed_0.35_upper_corner_over_f12_eps0.5_ksinf"],
     c9=B["printed_0.035_upper_corner_over_f12_eps0.9_ksinf"], n=B["fig2_n"], no=B["fig2_n_outside_frame"],
     na=B["fig2_n_above_0.0355"], mn=B["fig2_min_read"], lo=100 * B["fig2_over_eq12_min"],
+    nin=B["fig2_n_within_read_error"], nl=B["fig2_n_within_line_width"], re=100 * S.FIG2_READ_ERROR,
+    lw=100 * B["fig2_line_width"],
     hi=100 * B["fig2_over_eq12_max"], e35=B["eps_where_f12_inf_equals_0.035"],
     w1=B["ks_where_f12_eps0.9_equals_0.055_hi"], w2=B["ks_where_f12_eps0.9_equals_0.055_lo"],
     w3=B["ks_where_f12_eps0.5_equals_0.37_hi"])
@@ -322,10 +326,13 @@ say("All <<n:d>> points satisfy $f_{low} < f_{cell} <$ Eq. 12 (smallest margins 
     "construction from the same geometry: <<idd:.1e>>, an IDENTITY. The duality product of the cell, "
     "$f(1, 1/k_s^*)\\,f(1/k_s^*, 1)\\,k_s^*$, is 1 within <<c4:.1e>> at the Fig. 4 point (an IDENTITY of the 2-D cell, "
     "met by the pymrm solve); with Eq. 12 in its place the product is <<p54:.4f>> ($k_s^*$ 5.4) and <<p1000:.4f>> "
-    "(1000), so Eq. 12 is not the cell value whatever solver one trusts.",
+    "(1000). At 5.4 it is the product of two factors, Eq. 12 over the cell (<<g1:.4f>>) and the upper bound of the cell "
+    "with its materials swapped over that cell (<<g2:.4f>>); both factors exceed 1, so Eq. 12 cannot be the cell value "
+    "for both, whatever solver one trusts.",
     n=len(S.POINTS), ml=100 * B["c2_low_margin"], mu=100 * B["c2_up_margin"], ue=B["c2_up_margin_at"][0],
     uk=B["c2_up_margin_at"][1], idd=B["c2_identity_dev"], c4=B["c4_dev"],
-    p54=B["duality_product_of_eq12_times_ks_ks5.4"], p1000=B["duality_product_of_eq12_times_ks_ks1000.0"])
+    p54=B["duality_product_of_eq12_times_ks_ks5.4"], p1000=B["duality_product_of_eq12_times_ks_ks1000.0"],
+    g1=1 + B["bias_f12_over_fcell_minus1_eps0.7_ks5.4"], g2=1 + B["bias_f_up_over_cell_swapped_fig4_point"])
 say("**Eq. 12 is <<b1:.2f>> % above the exact cell at the Fig. 4 point ($\\epsilon$ 0.7, $k_s^*$ 5.4), <<b2:.2f>> % at "
     "$k_s^*$ 50 and <<b3:.2f>> % at 1000.** The bias grows with $k_s^*$ on all <<ninc:d>> intervals of the 13 nodes "
     "from 5.4 to 1000. Over Table 1's $\\epsilon$ range it peaks at <<s1:.2f>> % ($\\epsilon$ = <<e1:.3f>>, $k_s^*$ "
@@ -341,7 +348,8 @@ for e, k in S.C3_POINTS:
           f"(here {o[0]:.3f}, {o[1]:.3f}; {S.cell_rich(S.C0, e, k) / CVROWS[f'fcell_eps{e}_ks{k}'] - 1:+.1e})")
 print(f"  flux in against flux out: below 1e-9 on m = 2 to 8 and 1e-8 at m = 16 "
       f"(here {B['c3_balance_m8']:.1e}, {B['c3_balance_m16']:.1e})")
-print(f"  the window 1e-10 fixed before the run is MISSED at m = 16; the imbalance stays below the round-off scale "
+print(f"  the window 1e-10 fixed before the run is MISSED (here {B['c3_balance_m8']:.1e} on m = 2 to 8, "
+      f"{B['c3_balance_m16']:.1e} at m = 16); the imbalance is round-off: it stays below the round-off scale "
       f"eps sum|A||T| of each solve (here largest ratio {B['c3_balance_over_roundoff']:.2f})")
 print(f"  arithmetic face mean instead of harmonic, shift of the extrapolated value: {B['arith_mean_shift']:.1e}")
 
@@ -360,7 +368,7 @@ for ks in S.C0.cont_ks:
         print(f" {ks:6g} {m:3d}   {B[f'cont_Q_ks{ks}_m{m}']:.10f}   {er:+.3e}")
 say("Error orders of Q over the pairs of $m$ = 1, 2, 4, 8: <<o1:.3f>> to <<o2:.3f>>; Richardson of $m$ = 4, 8 against "
     "the modes: largest <<rg:.1e>>; outlet $W$ (face value) on the finest grid, largest error <<wm:.1e>>, orders "
-    "<<w1:.3f>> to <<w2:.3f>>; conservation of Q, largest <<cs:.1e>> (an IDENTITY); non-monotone gas cells "
+    "<<w1:.3f>> to <<w2:.3f>>; conservation of Q below 1e-10 (here <<cs:.1e>>), an IDENTITY of the scheme; non-monotone gas cells "
     "(linear upwind is unbounded): <<nm:d>>.", o1=B["c8_order_min"], o2=B["c8_order_max"], rg=B["c8_rich_gap_max"],
     wm=B["c8_wmax"], w1=B["c8_worder_min"], w2=B["c8_worder_max"], cs=B["c9_cons_max"], nm=B["c8_nonmono"])
 say("The paper reads Fig. 4 as \"low heat-transfer rates result in steep radial temperature gradients confined in a "
@@ -371,6 +379,9 @@ say("The paper reads Fig. 4 as \"low heat-transfer rates result in steep radial 
 print("DIGITISED Fig. 4 W* minus the modal outlet W at constant properties (scale only, not claimed):")
 for nu, (mean, mx) in B["fig4_dev"].items():
     print(f"  Nu {nu:5g}: mean {mean:+.3f}, largest |deviation| {mx:.3f}")
+print(f"Bessel-mode truncation, {S.C0.n_modes} against {4 * S.C0.n_modes} modes (k_s* 5.4, 50, 1000 and Nu 0.3, 3, 30): "
+      f"Q changes by less than 5e-9 (here {B['modal_truncation_Q']:.1e}); the outlet profiles W and T "
+      f"(r* 0.7 to 1, z* 1) at k_s* 5.4 and 1000, Nu 3, by less than 1e-7 (here {B['modal_truncation_profiles']:.1e})")
 
 # %%
 rr = np.linspace(0.7, 1.0, 301)
@@ -400,32 +411,56 @@ for ks in (5.4, 50.0, 1000.0):
     print(f" {ks:6g}   {g('eq12_effect_on_Q')[0]:6.3f} .. {g('eq12_effect_on_Q')[1]:6.3f} %"
           f"       {g('ring_gap_quadratic')[0]:7.3f} .. {g('ring_gap_quadratic')[1]:7.3f} %"
           f"        {g('ring_gap_two_point')[0]:7.3f} .. {g('ring_gap_two_point')[1]:7.3f} %")
+print("extremes over Nu 0.3 to 30: the scan extreme refined by a bounded search in ln Nu between its neighbours "
+      f"(minima at an end of the range in {9 - B['n_scan_min_interior']} of 9 series); maxima, with their Nu:")
+for ks in (5.4, 50.0, 1000.0):
+    print(f" {ks:6g}   " + "; ".join(
+        f"{lab} {100 * B[f'{n}_sup_over_Nu_ks{ks}']:.3f} % (Nu {B[f'Nu_at_{n}_sup_ks{ks}']:.2f}, scan "
+        f"{100 * B[f'{n}_max_over_Nu_ks{ks}']:.3f} %)" for lab, n in (
+            ("effect", "eq12_effect_on_Q"), ("ring gap, pymrm", "ring_gap_quadratic"),
+            ("ring gap, two-point", "ring_gap_two_point"))))
 say("pymrm ring solve against the semi-discrete route: largest gap <<rg:.1e>>. "
-    "**At $k_s^*$ 5.4 the ring gap exceeds the Eq. 12 effect for every Nu of the scan and both closures (smallest "
-    "gap over largest effect, minus 1: <<m1:.3f>> and <<m2:.3f>>); at $k_s^*$ 1000 the effect exceeds the ring gap "
-    "(<<m3:.1f>> and <<m4:.1f>>).** Between the scan points no ordering flips: root search of gap minus effect over "
+    "**At $k_s^*$ 5.4 the ring gap exceeds the Eq. 12 effect for every Nu of Table 1's range and both closures "
+    "(smallest gap over largest effect, minus 1, from the searched extremes: <<m1:.3f>> and <<m2:.3f>>); at "
+    "$k_s^*$ 1000 the effect exceeds the ring gap (<<m3:.1f>> and <<m4:.1f>>).** Between the scan points no ordering "
+    "flips: root search of gap minus effect over "
     "Nu in [0.3, 30] at both $k_s^*$ and both closures finds <<nf:d>> crossings, so no CHOSEN Nu in Table 1's range "
     "reverses the verdict. Grid error dominates at the low end, the conductivity bias at the high end, read from "
-    "the two errors printed side by side above.", rg=B["c10_route_gap_max"], m1=B["c10_margin_ks5.4_quadratic"], m2=B["c10_margin_ks5.4_two_point"],
-    m3=B["c10_margin_ks1000_quadratic"], m4=B["c10_margin_ks1000_two_point"], nf=B["c10_n_nu_flips"])
+    "the two errors printed side by side above.", rg=B["c10_route_gap_max"], m1=B["c10_margin_searched_ks5.4_quadratic"],
+    m2=B["c10_margin_searched_ks5.4_two_point"], m3=B["c10_margin_searched_ks1000_quadratic"],
+    m4=B["c10_margin_searched_ks1000_two_point"], nf=B["c10_n_nu_flips"])
 print("orders in z of the pymrm ring solves (n_z 400, 800, 1600; k_s* 5.4 and 1000):",
       ", ".join(f"{o:.3f}" for o in B["c10_z_orders"]))
 say("The paper finds that \"D\\*, T\\*ext, and Nu do not affect significantly the deviations between continuous and "
     "discrete models\" (p. 2385). The surrogate's gap at $k_s^*$ 5.4 changes by a factor <<s1:.2f>> (pymrm closure) "
-    "and <<s2:.2f>> (two-point) over the Nu scan, so the surrogate is not that discrete model; it measures the grid "
-    "mechanism alone.", s1=B["nu_spread_quadratic_ks5.4"], s2=B["nu_spread_two_point_ks5.4"])
+    "and <<s2:.2f>> (two-point) over Nu 0.3 to 30 (the 7-point scan gives <<t1:.2f>> and <<t2:.2f>>), so the "
+    "surrogate is not that discrete model; it measures the grid mechanism alone.",
+    s1=B["nu_spread_quadratic_sup_ks5.4"], s2=B["nu_spread_two_point_sup_ks5.4"],
+    t1=B["nu_spread_quadratic_ks5.4"], t2=B["nu_spread_two_point_ks5.4"])
+_iv = B["c11_intervals"]
+_held0 = " and ".join(f"the {({'quadratic': 'pymrm-closure', 'two_point': 'two-point'})[cl]} crossover at Nu {nu:g}"
+                      for (cl, nu), k_ in _iv.items() if k_ == 0)
+_ivs = sorted(set(_iv.values()))
+_xs, _xc = B["ks_crossover_quadratic_min_over_Nu_scan"], B["ks_crossover_quadratic_min_cell"]
 say("**The effect equals the ring gap at $k_s^*$ = <<x1:.2f>> (pymrm closure) and <<x2:.2f>> (two-point) for Nu 3; "
-    "over the Nu scan the crossover runs from <<a1:.2f>> to <<a2:.2f>> and from <<b1:.2f>> to <<b2:.2f>>.** The "
-    "cell value between the 13 nodes comes from a cubic spline of $\\log(f_{12}/f_{cell})$ in $\\log k_s^*$, checked "
-    "against new cell solves at interval midpoints: <<sc:.1e>> at the intervals holding the two Nu 3 crossovers, "
-    "inside the 1e-5 window fixed before the run, and <<sf:.2e>> in the first interval, which holds the Nu 0.3 "
-    "crossovers: that window is MISSED there, so the lowest crossovers carry a spline error of that order in "
-    "$f_{cell}$.",
+    "over Nu 0.3 to 30 the crossover runs from <<a1:.2f>> to <<a2:.2f>> and from <<b1:.2f>> to <<b2:.2f>> (lowest "
+    "at Nu 0.3, the end of Table 1's range; highest by bounded search, at Nu <<na:.2f>> and <<nb:.2f>>; the "
+    "7-point scan gives <<a3:.2f>> and <<b3:.2f>>).** The cell value between the 13 nodes comes from a cubic spline "
+    "of $\\log(f_{12}/f_{cell})$ in $\\log k_s^*$, checked against a new cell solve at the midpoint of every one of "
+    "its <<ni:d>> intervals: at most <<sc:.1e>> from the second interval up, inside the 1e-5 window fixed before the "
+    "run, and <<sf:.2e>> in the first interval, which holds <<held>>: that window is MISSED there. The crossovers "
+    "of the scan lie in the intervals <<ivs>> (counted from 0, each root's interval by `np.searchsorted` on the "
+    "nodes). With the cell solved at the lowest pymrm-closure root instead of read from the spline, the crossover "
+    "is <<xc:.4f>> instead of <<xs:.4f>> (relative <<dx:+.1e>>), <<same>> to two decimals.",
     x1=B["ks_crossover_eq12_effect_equals_ring_gap_quadratic_Nu3"],
     x2=B["ks_crossover_eq12_effect_equals_ring_gap_two_point_Nu3"],
-    a1=B["ks_crossover_quadratic_min_over_Nu_scan"], a2=B["ks_crossover_quadratic_max_over_Nu_scan"],
-    b1=B["ks_crossover_two_point_min_over_Nu_scan"], b2=B["ks_crossover_two_point_max_over_Nu_scan"],
-    sc=B["c11_spline_check"], sf=B["c11_spline_check_first"])
+    a1=B["ks_crossover_quadratic_inf_over_Nu"], a2=B["ks_crossover_quadratic_sup_over_Nu"],
+    b1=B["ks_crossover_two_point_inf_over_Nu"], b2=B["ks_crossover_two_point_sup_over_Nu"],
+    na=B["Nu_at_ks_crossover_quadratic_sup"], nb=B["Nu_at_ks_crossover_two_point_sup"],
+    a3=B["ks_crossover_quadratic_max_over_Nu_scan"], b3=B["ks_crossover_two_point_max_over_Nu_scan"],
+    ni=len(B["c11_spline_checks"]), sc=B["c11_spline_check"], sf=B["c11_spline_check_first"], held=_held0,
+    ivs=", ".join(str(k_) for k_ in _ivs), xc=_xc, xs=_xs, dx=B["ks_crossover_quadratic_min_cell_shift"],
+    same="the same" if f"{_xc:.2f}" == f"{_xs:.2f}" else "different")
 print("Fig. 3 (DIGITISED, scale only) over the surrogate's gap at Nu 3, printed, not claimed:")
 for ks, gd, r1, r2 in B["fig3_ratios"]:
     print(f"  k_s* {ks:5g}: Fig. 3 reads {100 * gd:5.2f} %; ratio to the pymrm-closure gap {r1:5.2f}, "
@@ -493,6 +528,7 @@ SPEC = [  # (claim name, result key, kind, options)
           note="flux in = flux out (an identity of the scheme) to within its round-off scale eps sum|A||T|")),
     ("arith_mean_shift", "arith_mean_shift", "bound", dict(max=2e-7, basis="chosen", note="arithmetic face mean, Fig. 4 point")),
     ("c4_dev", "c4_dev", "bound", dict(max=1e-7, basis="identity", note="duality product of the cell")),
+    ("bias_swapped_5p4", "bias_f_up_over_cell_swapped_fig4_point", "value", dict(rtol=1e-5)),
     ("c4_eq12_product_5p4", "duality_product_of_eq12_times_ks_ks5.4", "value", dict(rtol=1e-9)),
     ("c4_eq12_product_1000", "duality_product_of_eq12_times_ks_ks1000.0", "value", dict(rtol=1e-9)),
     ("c5_bias_max_1000", "bias_max_over_table1_eps_ks1000.0", "value", dict(rtol=1e-5)),
@@ -512,6 +548,10 @@ SPEC = [  # (claim name, result key, kind, options)
     ("fig2_n_outside_frame", "fig2_n_outside_frame", "exact", dict(structural=True, note="reads outside the frame")),
     ("fig2_n_above", "fig2_n_above_0.0355", "exact", dict(structural=True, note="DIGITISED reads above 0.0355")),
     ("fig2_min_read", "fig2_min_read", "exact", dict(structural=True, note="smallest read of the file")),
+    ("fig2_n_within_read_error", "fig2_n_within_read_error", "exact",
+     dict(structural=True, note="DIGITISED reads within the sidecar's reading error of Eq. 12: no defect of Eq. 12 "
+                                "moves a read of 1.5 to 2.9 % above it into 1.1 %")),
+    ("fig2_n_within_line_width", "fig2_n_within_line_width", "exact", {}),
     ("fig2_over_eq12_min", "fig2_over_eq12_min", "value", dict(rtol=1e-6)),
     ("fig2_over_eq12_max", "fig2_over_eq12_max", "value", dict(rtol=1e-6)),
     ("c8_order_min", "c8_order_min", "bound", dict(min=1.8, max=2.2, basis="theory", note="Q error orders")),
@@ -526,10 +566,18 @@ SPEC = [  # (claim name, result key, kind, options)
     ("c10_route_gap_max", "c10_route_gap_max", "bound", dict(max=1e-8, basis="chosen", note="pymrm ring vs semi-discrete")),
     ("c10_margin_min", "c10_margin_min", "bound", dict(min=0.0, basis="chosen", note="both orderings, both closures")),
     ("c10_n_nu_flips", "c10_n_nu_flips", "exact", {}),
+    ("c10_margin_searched_min", "c10_margin_searched_min", "bound",
+     dict(min=0.0, basis="chosen", note="both orderings, both closures, from the searched extremes over Nu")),
     ("nu_spread_q_5p4", "nu_spread_quadratic_ks5.4", "value", dict(rtol=1e-5)),
     ("nu_spread_2_5p4", "nu_spread_two_point_ks5.4", "value", dict(rtol=1e-5)),
+    ("nu_spread_q_sup_5p4", "nu_spread_quadratic_sup_ks5.4", "value", dict(rtol=1e-5)),
+    ("nu_spread_2_sup_5p4", "nu_spread_two_point_sup_ks5.4", "value", dict(rtol=1e-5)),
+    ("modal_truncation_Q", "modal_truncation_Q", "bound",
+     dict(max=5e-9, basis="chosen", note="Q with 4000 against 16000 Bessel modes, 9 (k_s*, Nu) points")),
+    ("modal_truncation_profiles", "modal_truncation_profiles", "bound",
+     dict(max=1e-7, basis="chosen", note="outlet W and T with 4000 against 16000 Bessel modes")),
     ("c11_spline_check", "c11_spline_check", "bound", dict(max=1e-5, basis="chosen",
-                                                           note="spline midpoints of the Nu 3 crossover intervals")),
+                                                           note="spline midpoints of intervals 1 to 11")),
     ("c11_spline_check_first", "c11_spline_check_first", "value", dict(rtol=0.05)),
     ("x_q_nu3", "ks_crossover_eq12_effect_equals_ring_gap_quadratic_Nu3", "value", dict(rtol=1e-4)),
     ("x_2_nu3", "ks_crossover_eq12_effect_equals_ring_gap_two_point_Nu3", "value", dict(rtol=1e-4)),
@@ -537,6 +585,10 @@ SPEC = [  # (claim name, result key, kind, options)
     ("x_q_max", "ks_crossover_quadratic_max_over_Nu_scan", "value", dict(rtol=1e-4)),
     ("x_2_min", "ks_crossover_two_point_min_over_Nu_scan", "value", dict(rtol=1e-4)),
     ("x_2_max", "ks_crossover_two_point_max_over_Nu_scan", "value", dict(rtol=1e-4)),
+    ("x_q_sup", "ks_crossover_quadratic_sup_over_Nu", "value", dict(rtol=1e-4)),
+    ("x_2_sup", "ks_crossover_two_point_sup_over_Nu", "value", dict(rtol=1e-4)),
+    ("x_q_min_cell", "ks_crossover_quadratic_min_cell", "value", dict(rtol=1e-4)),
+    ("x_q_min_cell_shift", "ks_crossover_quadratic_min_cell_shift", "value", dict(rtol=0.05)),
     ("layer_W", "layer_1pct_W_outlet_in_pitches_fig4_Nu3", "value", dict(rtol=1e-6)),
     ("layer_T", "layer_1pct_T_outlet_in_pitches_fig4_Nu3", "value", dict(rtol=1e-6)),
     ("coll_n3", "collocation_rel_err_Q_N3_jacobi10_fig4_Nu3", "value", dict(rtol=1e-4)),
@@ -554,7 +606,7 @@ for e, k in S.POINTS:
 for ks in (5.4, 50.0, 1000.0):
     tag = f"{ks:g}".replace(".", "p")
     for n in ("eq12_effect_on_Q", "ring_gap_quadratic", "ring_gap_two_point"):
-        for mm in ("min", "max"):
+        for mm in ("min", "max", "sup"):
             SPEC.append((f"{n}_{mm}_{tag}", f"{n}_{mm}_over_Nu_ks{ks}", "value", dict(rtol=1e-5)))
 
 
@@ -593,6 +645,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("10 rings (D*/4, not D*/2)", replace(S.C0, n_rings=10), ("crossover",)),
     ("Eq. 2 without its factor 4 (kr = k_rs*/D*^2)", replace(S.C0, kr_factor=1.0), ("layer",)),
     ("slab Laplacian in the collocation (4 x u'' + 2 u')", replace(S.C0, laplacian="slab"), ("collocation",)),
+    ("250 Bessel modes (not 4000)", replace(S.C0, n_modes=250), ("truncation", "layer", "collocation")),
 ]
 claims.define_rows([r_ for r_, _, _ in ROWS])
 _t = time.time()
@@ -627,7 +680,7 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # %% [markdown]
 # **What the page does not claim.** That it reproduces Fig. 3, the paper's discrete model or that model's error:
 # the 20-ring surrogate is this page's construction. That Nu = 3 or z\* = 1 are the paper's values. That the paper
-# calls Eq. 12 exact: it says "derived" and "physically consistent", and Eq. 12 is that, a bound with the right
+# calls Eq. 12 exact: it says Eq. 12 "is derived" (p. 2384) and calls it "physically consistent" (p. 2386), and Eq. 12 is that, a bound with the right
 # limits. That 0.055 or 0.37 are what the authors meant. Anything about Eq. 13 or about temperature-dependent
 # properties. That the high-$k_s^*$ tail of Fig. 3 measures the bias of Eq. 12.
 

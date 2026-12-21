@@ -60,12 +60,12 @@ adds: >
 agreement: >
   Eq. 12 is 2.86 % <!-- claim: bias_0p7_5p4 --> above the exact cell at the Fig. 4 point and up to
   16.93 % <!-- claim: c5_bias_max_1000 --> over Table 1's open frontal area at k_s* = 1000. In the continuum model
-  the bias moves Q by 1.37 % <!-- claim: eq12_effect_on_Q_min_5p4 --> to 1.40 % <!-- claim: eq12_effect_on_Q_max_5p4 -->
+  the bias moves Q by 1.37 % <!-- claim: eq12_effect_on_Q_min_5p4 --> to 1.40 % <!-- claim: eq12_effect_on_Q_sup_5p4 -->
   at k_s* = 5.4, where the 20-ring surrogate loses 1.94 % <!-- claim: ring_gap_quadratic_min_5p4 --> to
-  10.35 % <!-- claim: ring_gap_quadratic_max_5p4 --> over the Nu scan.
+  10.62 % <!-- claim: ring_gap_quadratic_sup_5p4 --> over Nu 0.3 to 30.
 
 caveats: >
   The paper's Figs. 2-4 are model output and are shown as DIGITISED scales only. Nu = 3 and z* = 1 are chosen by
-  the page, not printed by the paper; verdicts that depend on Nu are stated over a 7-point scan of Table 1's range.
+  the page, not printed by the paper; verdicts that depend on Nu are stated over Table 1's range, from a 7-point scan with the extremes refined by a bounded search.
   The 20-ring surrogate is the page's construction, not the paper's discrete model, and its gap depends on Nu where
   the paper reports that the continuous-discrete deviations do not. Constant properties throughout.
