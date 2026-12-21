@@ -5987,6 +5987,43 @@ models:
     page: pages/F3.3-decoursey-danckwerts-enhancement/
     related: [F3.1, F3.2, F3.4, F3.5]
 
+  - id: F3.6
+    slug: krishnamurthy-taylor-wetted-wall-sections
+    title: "Rate-based sections of a ternary wetted-wall column (Krishnamurthy and Taylor 1985)"
+    description: >
+      The nonequilibrium stage model without stage efficiencies: Maxwell-Stefan film fluxes by the
+      Krishna-Standart matrix solution, the linearized theory and a finite-volume film, at the printed
+      benzene-toluene-ethylbenzene wetted-wall sample point. It then uses those inputs to build a column of
+      rate-based sections and measures the convergence orders of the section rules.
+    section: F
+    status: published
+    tier: T1
+    priority: P2
+    structures: [S7, S9]
+    phases: [gas-liquid]
+    reference:
+      authors: ["Krishnamurthy, R.", "Taylor, R."]
+      year: 1985
+      container: "AIChE Journal 31(3) 449-456"
+      doi: 10.1002/aic.690310312
+    reference_secondary:
+      authors: ["Krishnamurthy, R.", "Taylor, R."]
+      year: 1985
+      container: "AIChE Journal 31(3) 456-465"
+      doi: 10.1002/aic.690310313
+    reference_read_from:
+      authors: ["Taylor, R.", "Krishna, R."]
+      year: 1993
+      container: "Multicomponent Mass Transfer, Wiley, ISBN 0-471-57417-1"
+      doi: null
+      note: >
+        Example 8.8.1 (pp. 216-219) prints the film calculation at the Dribika-Sandall sample point the page uses; read from page images.
+    predicts: [multicomponent film fluxes, component mass transfer coefficients, section point efficiencies, column composition profile]
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.find_roots]
+    data: {tier: 6, method: table, status: complete, note: "printed Example 8.8.1 numbers and Part II table entries; Part II Fig. 3 run R1 points digitised and labelled (tier 4)"}
+    page: pages/F3.6-krishnamurthy-taylor-wetted-wall-sections/
+    related: [A4.8, A4.9, A4.2, F3.5]
+
   # ---------------------------------------------------------------- section G
   - id: G1.1
     slug: larkins-two-phase-packed-bed

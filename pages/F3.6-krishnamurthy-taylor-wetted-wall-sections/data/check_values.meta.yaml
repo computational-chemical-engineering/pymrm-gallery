@@ -1,0 +1,36 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (Example 8.8.1 and its rounding corners, the film fluxes by KS, linearized, TSP and solve_bvp, the constructed column by solve_ivp and a sequential section march, readings, Fig. 3 increments, break-row planning values)"
+status: complete
+
+source:
+  authors: ["Krishnamurthy, R.", "Taylor, R."]
+  year: 1985
+  container: "AIChE Journal 31(3), 449-456 (Part I) and 456-465 (Part II)"
+  doi: "10.1002/aic.690310312"
+  access: >
+    The equations are those of Krishnamurthy and Taylor (1985) Part I (Eqs 4, 31, the averaging of p. 452) and Part
+    II (Eqs 6-9, the Gilliland-Sherwood correlation and linearized theory of p. 459, the averaging of p. 463, doi
+    10.1002/aic.690310313), with Taylor and Krishna (1993) Example 8.8.1 (pp. 216-218) and its Eqs 4.2.7, 8.8.10
+    and the [k] expansion, at the printed point, and the page's stated readings (CHOSEN: N_t = 0, constant
+    volatilities from the printed bubble point, constant coefficients, the 0.30-0.90 m segment, x = y at total
+    reflux, the arithmetic mean diffusivity). The values are computed from these equations by a second route,
+    not read from the papers.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script f36_check_values.py (numpy and scipy: solve_bvp, solve_ivp (DOP853), a finite-difference Newton per section, numpy eig; no pymrm, no page code), 2026-12-21"
+  date: 2026-12-21
+  estimated_error: "none beyond floating point for the closed-form rows; rows from solve_bvp, solve_ivp and the section Newton carry their own error, stated in each row's rtol"
+
+conditions: >
+  Rows ex_ are Example 8.8.1 and its 2^14 rounding corners, pt_ the film at the printed point, col_ the
+  constructed column (continuum and sections, readings A, B, L), sec1_ the first-section efficiencies, fig3_ the
+  digitised Fig. 3 increments and run distances, scan_ the equal-diffusivity gap from the R4 and R9 starts;
+  names containing break are break-row planning values.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations (SI)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

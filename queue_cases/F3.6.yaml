@@ -1,20 +1,48 @@
 id: F3.6
 section: F
-title: Rate-based (nonequilibrium stage) column
+title: Rate-based sections of a ternary wetted-wall column (Krishnamurthy and Taylor 1985)
 catalog_reference: Krishnamurthy & Taylor, AIChE J 31 (1985)
+source_decision: 'DECIDED BY THE PLANNER 2026-12-21 FROM THE PAGE IMAGES (300 PPI). ORIGIN: PART I, AIChE J 31 (1985)
+  449-456 [PAGE = PDF + 448]: THE MODEL (EQS 4-31, TOTAL REFLUX EQ. 31, 3C+2 ROWS, AVERAGING P. 452); NO NUMBERS. SECOND:
+  PART II, 456-465 [PAGE = PDF + 455]: FLUX EQS 6-11, GILLILAND-SHERWOOD (P. 459), TABLE 1-2, FIG. 3 (BTE RUNS R1, R4,
+  R9), TEN SECTIONS, AVERAGING (P. 463), INTERACTION EFFECTS (PP. 463-464); PROFILES ONLY AS FIGURES. READ FROM: TAYLOR
+  AND KRISHNA (1993) EXAMPLE 8.8.1 (PP. 216-219), THE ONE FULLY PRINTED DRIBIKA-SANDALL SECTION, AND EQS 4.2.7, 8.3.1-8.3.27,
+  8.4.32, 8.8.10. CITED, NOT CONSULTED: DRIBIKA AND SANDALL (1979), DRIBIKA (1977), JOHNSTONE AND PIGFORD (1942), VOGELPOHL
+  (1979), FREE AND HUTCHISON (1960), NORD (1946), KRISHNA AND STANDART (1976, 1979), TOOR (1964), STEWART AND PROBER
+  (1964), SHERWOOD ET AL. (1975). THE CASE FILE DOI 10.1002/aic.690310313 IS PART II; THE ORIGIN IS PART I. STRUCTURES
+  S7, S9.'
+structures: [S7, S9]
+status: planned
+reference:
+  authors: ['Krishnamurthy, R.', 'Taylor, R.']
+  year: 1985
+  title: 'A Nonequilibrium Stage Model of Multicomponent Separation Processes. Part I: Model Description and Method of
+    Solution'
+  container: AIChE Journal 31(3) 449-456
+  doi: 10.1002/aic.690310312
+reference_secondary:
+  authors: ['Krishnamurthy, R.', 'Taylor, R.']
+  year: 1985
+  title: 'A Nonequilibrium Stage Model of Multicomponent Separation Processes. Part II: Comparison with Experiment'
+  container: AIChE Journal 31(3) 456-465
+  doi: 10.1002/aic.690310313
+reference_read_from:
+  authors: ['Taylor, R.', 'Krishna, R.']
+  year: 1993
+  container: Multicomponent Mass Transfer, Wiley, ISBN 0-471-57417-1
+  doi: null
+  note: Example 8.8.1 (pp. 216-219) reprints one Dribika and Sandall (1979) section; Eqs 4.2.7, 8.3.x, 8.4.32, 8.8.10.
 priority: P2
 tier: T1
-structures: S7+S9
-status: unclaimed
-reference:
-  doi: 10.1002/aic.690310313
 paper:
-  on_disk:
-  - /home/eajfpeters/papers/pymrm-gallery/Krishnamurthy1985-nonequilibrium-stage-model-I-AIChEJ31-449.pdf
-  - /home/eajfpeters/papers/pymrm-gallery/Krishnamurthy1985-nonequilibrium-stage-model-II-AIChEJ31-456.pdf
+  on_disk: [/home/eajfpeters/papers/pymrm-gallery/Krishnamurthy1985-nonequilibrium-stage-model-I-AIChEJ31-449.pdf, /home/eajfpeters/papers/pymrm-gallery/Krishnamurthy1985-nonequilibrium-stage-model-II-AIChEJ31-456.pdf]
   open_access: null
   checked: '2026-07-31'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Not printed (ledgers): measured profiles as numbers, per-run operating data, diffusivities, UNIQUAC parameters,
+  enthalpies, Re and Sc definitions, Fig. 3 height unit, which run Example 8.8.1 is. Conflicts: d = 2.21 cm (book; its
+  Re and N require it) against 0.0220 m (Part II Table 1); wetted-wall averaging, both phases arithmetic (Part I p. 452)
+  against liquid at its leaving composition (Part II p. 463). Book misspells Dribika. Title narrowed to what the page
+  tests.'
+updated: '2026-12-21'
 doi_source: crossref-auto
