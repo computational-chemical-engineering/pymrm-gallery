@@ -6299,7 +6299,7 @@ models:
       one-micrometre membrane, and the apparent pressure exponent can fall
       below or rise above one half.
     section: H
-    status: planned
+    status: published
     page: pages/H1.2-ward-dao-palladium-limiting-step/
     tier: T1
     priority: P2

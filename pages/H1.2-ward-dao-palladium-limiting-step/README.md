@@ -5,7 +5,7 @@ Ward and Dao (1999) write hydrogen permeation through a palladium membrane as se
 - **Structures:** `S3` (diffusion through a solid with nonlinear surface steps at both faces, in one Newton system with the subsurface values as wall unknowns)
 - **Reference:** T. L. Ward and T. Dao, J. Membr. Sci. 153 211-231 (1999), doi 10.1016/S0376-7388(98)00256-7 (journal page = PDF page + 210). Holleck (ref. 23 of the paper), Behm, Christmann and Ertl (ref. 17), King and Wells (ref. 18), Byrd, Stewart and Lightfoot (ref. 16, as the paper prints the name) and the permeation data sources of the paper's Fig. 4 are each cited by the paper, not consulted.
 - **Data:** Table 1 and the stated numbers as printed; the model points of Figs. 5a, 5b, 7, 9b, 10b and the curves of Fig. 11, DIGITISED; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
