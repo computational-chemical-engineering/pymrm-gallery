@@ -24,7 +24,7 @@ reference:
     Read from the page images (journal page = PDF page + 184): Eq. (3) and the validity of the surface law (p. 187),
     Eqs (4)-(8) and the small-gradient statements (p. 188), Eqs (9)-(10), Table 1, the half-flux thicknesses and
     Dou et al.'s value (p. 189), Table 2 and the 900 C range (p. 190), Eqs (12)-(13) (p. 191), Figs. 3-4 and Table
-    3 (p. 192), the conclusions (p. 193). The DOI is that of the PII in the PDF metadata; it is not printed. No PDF
+    3 (p. 192), the conclusions (p. 193). The DOI is taken from the PII in the PDF's metadata and is not printed on the pages. No PDF
     and no page image is stored in the repository.
 
 origin_not_consulted:
@@ -45,7 +45,7 @@ origin_not_consulted:
     note: "Cited by the paper, not consulted."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 5
+runtime_seconds: 4
 datasets:
   - bouwmeester-1994-table1.csv
   - bouwmeester-1994-table2.csv
@@ -57,16 +57,17 @@ datasets:
 
 validation:
   - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
-  - "pymrm against the Kirchhoff closed form on the ladder 20 to 1280 cells: second-order flux and profile, Richardson gap, face-flux identity and an a = 0 round-off companion"
+  - "pymrm against the Kirchhoff closed form on the 20-to-1280-cell ladder, with second-order flux and profile checks from 40 cells, the Richardson gap, face-flux identity and an a = 0 round-off companion"
   - "solve_bvp as a second general route at the test point"
-  - "thin and thick limits of the paper; the small-gradient limit L_1/2 -> L_c and its slope (m - a)/2"
+  - "reading-A checks of the paper's thin and thick limits, the small-gradient limit L_1/2 -> L_c, and the initial slope (m - a)/2"
   - "each non-structural claim has a break row that moves it"
 
 adds: >
-  The table recomputations, the readings and every verdict rest on the Kirchhoff closed form (one scalar root for
-  this power-law conductivity); pymrm is not needed for any verdict. pymrm solves the nonlinear finite-gradient
-  problem with two nonlinear surface rows as wall unknowns in one Newton system, matches the closed form at second
-  order, gives the profile and carries to a conductivity with no closed form. The pymrm route is run under reading A
+  The table checks use Eqs (6) and (8) and the Eq. (13) figure-slope comparison. The finite-gradient readings and
+  verdicts use Kirchhoff integration and a scalar flux equation; pymrm is not needed for any verdict. pymrm solves
+  the nonlinear finite-gradient problem in one Newton system with two wall values determined by surface flux
+  balances, matches the closed form at second order, gives the profile and carries to a conductivity with no
+  closed-form integral. The pymrm route is run under reading A
   only (a pressure-dependent conductivity, exchange rate at the gas pressure); a solve with the exchange rate at
   the solid surface value (reading B) is not shown.
 

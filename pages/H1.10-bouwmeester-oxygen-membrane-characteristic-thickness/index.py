@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
-# description: "The characteristic thickness of a mixed-conducting oxide membrane is the small-gradient limit of the thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it is compared with, where the exchange rate is evaluated moves that thickness by the factor (P'/P'')^m, and none of the four readings shown gives the measured values."
+# description: "The characteristic thickness of a mixed-conducting oxide membrane is the small-gradient limit of the thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it is compared with, moving the exchange-rate evaluation pressure for both faces from feed to permeate increases that thickness by a factor of (P'/P'')^m, and none of the four readings shown gives the measured values."
 # categories: [sec:H, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-21
 # ---
@@ -28,9 +28,8 @@
 #
 # Oxygen crosses a dense mixed-conducting oxide by Wagner diffusion in the bulk and by an exchange reaction at
 # each face. Bouwmeester, Kruidhof and Burggraaf (1994) write the two in series (their Eq. 3) and define a
-# characteristic thickness $L_c$ below which the surfaces control the flux (Eqs 6 and 8), derived for small
-# oxygen-pressure gradients. They tabulate $L_c$ for three oxide conductors (Table 1) and seven perovskites
-# (Table 2), and compare it for erbia-stabilised bismuth oxide (BE25) with half-flux thicknesses measured at a
+# characteristic thickness $L_c$ below which surface exchange predominantly controls the flux (Eqs 6 and 8), derived for small
+# oxygen-pressure gradients. They tabulate $L_c$ for three oxide conductors (Table 1) and the perovskite-type oxides of Table 2 (each material at one or more temperatures), and compare it for erbia-stabilised bismuth oxide (BE25) with half-flux thicknesses estimated from experiments at a
 # pressure ratio of about $10^4$. This page recomputes the tables, shows that $L_c$ is the small-gradient limit of
 # the half-flux thickness of Eq. (3), solves Eq. (3) at the experiment's finite gradient with pymrm, and asks what
 # that comparison can decide.
@@ -98,12 +97,12 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
-# In a mixed ionic-electronic conductor, oxide ions and electronic carriers move in opposite directions under an
+# In a mixed ionic-electronic conductor, oxide ions and electronic carriers carry opposing currents under an
 # oxygen chemical-potential gradient, so a dense membrane passes oxygen with no external circuit. Wagner's theory
 # gives the bulk flux. Bouwmeester et al. (the paper below) add an interfacial zone at each face, where oxygen is
 # exchanged between gas and solid, and call the thickness at which bulk and surfaces share the driving force
-# equally the characteristic thickness. A membrane much thinner than $L_c$ is surface controlled: making it thinner
-# no longer raises the flux.
+# equally the characteristic thickness. In the thin, surface-controlled limit, the flux approaches the
+# surface-only flux as the membrane gets thinner.
 #
 # The paper derives $L_c$ for small gradients and says so. Its surface law is the Onsager form:
 #
@@ -113,7 +112,7 @@ def say(text, **v):
 # > "It should be reemphasized that the use of eqs. (6) and (8) to calculate L<sub>c</sub> is valid only for
 # > small P<sub>O2</sub> gradients across the ceramic membrane," (p. 188)
 #
-# For BE25 it then compares $L_c$ with a thickness measured at a large gradient:
+# For BE25 it then compares $L_c$ with half-flux thicknesses estimated from experiments at a large gradient:
 #
 # > "The experimental thickness at which the oxygen flux is half of that expected if diffusion would act
 # > exclusively, imposing opposite sides of disc specimens to pure oxygen and helium (P<sub>O2</sub> ≈ 10 Pa) at
@@ -140,20 +139,19 @@ def say(text, **v):
 # | (4) | 188 | $j^0_{ex} = \tfrac12 k c_i$ | Table 2 break row |
 # | (5) | 188 | $\Delta\mu^{bulk} = \Delta\mu' + \Delta\mu''$ defines $L_c$ | |
 # | (6) | 188 | $L_c = \dfrac{RT}{8F^2}\,\dfrac{t_{el}t_{ion}\sigma_{total}}{j^0_{ex}}$ | `lc_eq6` |
-# | (8) | 188 | $L_c = D_i/k = D^*/k = 1/h$ | `studies.table2` |
+# | (8) | 188 | $L_c = D_i/k = D^*/k = 1/h$ when correlation effects can be neglected | `studies.table2` |
 # | (9) | 189 | BE25: $\sigma_{el} \propto P_{O_2}^{1/4}$, $j^0_{ex} \propto P_{O_2}^{5/8}$ | `Case.a`, `Case.m` |
 # | (10) | 189 | CSZ: $\sigma_{el} \propto P_{O_2}^{1/4}$, $j^0_{ex} \propto P_{O_2}^{1/2}$ | row pairs |
 # | (13) | 191 | $j_{O_2} = (\beta/L)\,[P'^n_{O_2} - P''^n_{O_2}]$ | `studies.figures` |
 #
-# Eq. (6) is Eq. (3) with Eq. (5) and the averaging dropped "since only small P<sub>O2</sub> gradients are
-# assumed" (p. 188). Eq. (8) follows from Eqs (4), (6) and (7) with $t_{el} = 1$; the $\tfrac12$ of Eq. (4), the 8
-# of Eq. (6) and $z_i^2 = 4$ cancel exactly. The exponents of Eq. (9) are "From the rate equations used in modelling
-# the experimental data" (p. 189) of the works the paper cites ([11], [12]), not measured in this paper.
+# Eq. (6) follows from Eq. (3) with Eq. (5), taking the face exchange rates as equal and dropping the bulk averaging
+# "since only small P<sub>O2</sub> gradients are assumed" (p. 188). Eq. (8) follows from Eqs (4), (6) and (7) with $t_{el} = 1$; the $\tfrac12$ of Eq. (4), the 8
+# of Eq. (6) and $z_i^2 = 4$ cancel exactly. The paper gives the exponents of Eq. (9) "From the rate equations used in modelling
+# the experimental data" (p. 189) and cites [12] for comparison with a direct isotope-exchange measurement of the surface exchange rate; they are not measured in this paper.
 #
 # **The finite-gradient model (the page's; Eq. 3 with Eq. 9).** With $s = \ln(P/P_{ref})$, $P_{ref}$ = 1e5 Pa,
 # $\mu = RT\ln P$ and $t_{el}t_{ion}\sigma_{total} = t_{ion}\sigma_{el}$ (exact), the bulk flux is
-# $J = -K\sigma(s)\,ds/dx$ with $K = RT/(16F^2)$ and $\sigma(s) = \sigma_r e^{as}$, constant across a plane
-# membrane. The surface laws are $J = j^{0\prime}(s_{g1} - s_1)$ at $x = 0$ and $J = j^{0\prime\prime}(s_2 - s_{g2})$
+# $J = -K\sigma(s)\,ds/dx$ with constant $K = RT/(16F^2)$ and $\sigma(s) = \sigma_r e^{as}$ for the plane membrane. The surface laws are $J = j^{0\prime}(s_{g1} - s_1)$ at $x = 0$ and $J = j^{0\prime\prime}(s_2 - s_{g2})$
 # at $x = L$, with $s_1, s_2$ the solid's surface values and $s_{g1}, s_{g2}$ the gases. With the Kirchhoff
 # potential $\Phi(s) = (\sigma_r/a)e^{as}$ the bulk gives exactly $JL/K = \Phi(s_1) - \Phi(s_2)$, so $J$ is one
 # scalar root. The Wagner flux without surfaces is $J_W = K(\Phi(s_{g1}) - \Phi(s_{g2}))/L$, and the half-flux
@@ -162,12 +160,11 @@ def say(text, **v):
 # **Where $j^0_{ex}$ sits at a finite gradient (four readings).** The paper derives Eq. (6) where "j<sup>0</sup>′<sub>ex</sub>
 # ≈ j<sup>0</sup>″<sub>ex</sub>" (p. 188) and does not say what to use when the faces differ:
 #
-# - **A** (CHOSEN baseline, the literal Eq. 3 with Eq. 9): each face at its own gas, $j^{0\prime} = j^0(P')$,
+# - **A** (CHOSEN gas-pressure reading of Eqs 3 and 9): each face at its own gas, $j^{0\prime} = j^0(P')$,
 #   $j^{0\prime\prime} = j^0(P'')$;
 # - **B**: each face at its solid surface value, $J = j^0(s_1)(s_{g1} - s_1)$. This feed law is not monotone in
 #   $s_1$: it peaks at $s_1 = s_{g1} - 1/m$. The page keeps the branch connected to equilibrium,
-#   $s_{g1} - 1/m \le s_1 \le s_{g1}$ (CHOSEN); it ends at a smallest thickness, printed in R3, and the other
-#   branch solves every thinner $L$;
+#   $s_{g1} - 1/m \le s_1 \le s_{g1}$ (CHOSEN), down to the smallest thickness on that branch, printed in R3;
 # - **C**: both faces at $j^0(P')$; **D**: both faces at $j^0(P'')$.
 
 # %% [markdown]
@@ -386,8 +383,8 @@ claims.bound("small_slope", B["small_slope_richardson"], min=0.1874, max=0.1876,
 claims.value("small_Delta10", B["small_Delta10"])
 claims.value("small_P2_over_P1", B["small_P2_over_P1_at_10pct"])
 say("As $\\Delta = \\ln(P'/P'') \\to 0$, $L_{1/2}/L_c \\to 1$ (here <<g:.1e>> from 1 at $\\Delta$ = 1e-7): Eq. (6) is"
-    " the half-flux thickness of Eq. (3) in the small-gradient limit, for every reading, since all four coincide"
-    " there. This is an identity of the model class, not a test of the paper's data. To first order"
+    " the common limit of the half-flux thickness of Eq. (3): as $\\Delta \\to 0$ the four readings have the same face"
+    " exchange rates. This is an identity of the model class, not a test of the paper's data. Under reading A, to first order"
     " $L_{1/2}/L_c = 1 + (m - a)\\Delta/2$: the permeate $j^{0\\prime\\prime} = j_r e^{-m\\Delta}$ raises the surface"
     " resistance of the two faces by the fraction $m\\Delta/2$, and the fall of $\\sigma$ lowers the mean bulk"
     " conductance by $a\\Delta/2$. The secants $(L_{1/2}/L_c - 1)/\\Delta$ at $\\Delta$ = 0.04, 0.02, 0.01 are"
@@ -460,9 +457,9 @@ say("**None of the four readings gives the measured thicknesses.** Over the whol
     " L<sub>c</sub> values given in table 1\", hold for the measurement and for reading B at both temperatures;"
     " A and D lie above the 1e1 Pa $L_c$ (reading A at 650 °C is <<ap:.3f>> times the printed <<p1>> cm) and C below the"
     " 1e5 Pa value. The page does not say which reading is right: the paper does not state it."
-    " Nothing else printed separates the readings: Tables 1 and 2 are small-gradient quantities on which all four"
-    " agree, the thick-membrane order of 1/4 (pp. 188 to 189) is the Wagner limit under every reading, and Figs. 3"
-    " and 4 are fitted with Eq. (13), which has no surface term.",
+    " Tables 1 and 2 use the small-gradient expressions common to the four readings. The reported thick-membrane"
+    " order of 1/4 (pp. 188 to 189) is the conductivity exponent in the Wagner limit, and the paper fits Figs. 3"
+    " and 4 with the bulk expression in Eq. (13), which has no surface term.",
     l6=P["meas"][650], l8=P["meas"][800], p1=P["anchors"][650]["Lc_1e1"],
     fb=B["factor_B_below_worst"], fa=B["factor_A_above_worst"], la=B["Lhalf_A_650"], lb=B["Lhalf_A_800"],
     ac=B["Lhalf_over_Lc_A_cells_650"], ap=B["LhalfA_650_over_Lc_1e1_printed"])
@@ -496,10 +493,10 @@ say("Even with no bulk resistance at all, the two faces of reading A in series p
     " <<b8:.3f>> (800 °C) of the half flux $J_W/2$ at the measured thicknesses (<<c6:.3f>> and <<c8:.3f>> with the"
     " printed 1e1 Pa $j^0_{ex}$ cells). Over the rounding corners of $\\sigma_{el}$, $j^0_{ex}$ and the thicknesses"
     " and $P''$ from 5 to 20 Pa the largest is <<w:.4f>> (<<wt:.4f>> with the half units of $T$ added), below the"
-    " CHOSEN threshold of a half. The ratio reaches 1 at 650 °C only at $P''$ = <<pr:.1f>> Pa (the only root"
-    " between 10 Pa and $P'$). Under reading A the model therefore cannot reach half the Wagner flux at the measured thickness for"
-    " any bulk; this is a statement about reading A of Eq. (3) at a gradient for which the paper does not state its"
-    " surface law (\"valid only at conditions near to equilibrium\", p. 187), not about BE25.", b6=B["bound_ratio_650"], b8=B["bound_ratio_800"],
+    " CHOSEN threshold of a half. At 650 °C the ratio reaches 1 at $P''$ = <<pr:.1f>> Pa, a root"
+    " between 10 Pa and $P'$. Under reading A the surface-only ceiling is below half the computed BE25 Wagner flux at the reported"
+    " thicknesses and tested pressures. The bound uses the page's finite-gradient extension of Eq. (3), whose surface law the paper"
+    " limits to near equilibrium (\"valid only at conditions near to equilibrium\", p. 187); it is not a statement about BE25 itself.", b6=B["bound_ratio_650"], b8=B["bound_ratio_800"],
     c6=B["bound_ratio_650_cell"], c8=B["bound_ratio_800_cell"], w=B["bound_ratio_worst_corners_P2_5_20"],
     wt=B["bound_ratio_worst_with_T_corners"], pr=B["bound_P2_root_650_Pa"])
 
@@ -540,8 +537,8 @@ _r3, _r4 = (T3[T3.figure == f_].iloc[0] for f_ in ("Fig. 3", "Fig. 4"))
 say("The least-squares slope through the origin of the <<n3>> digitised points of Fig. 3 (read to about ±2 px,"
     " sidecar) differs from Table 3's $\\beta/L$ (<<L3>> cm, <<T3>> °C) by <<g3:.3f>> of the printed ± (divided by"
     " $L$), and for the <<n4>> points of Fig. 4 (<<L4>> cm, <<T4>> °C) by <<g4:.3f>>, both within the printed ±."
-    " Table 3's $\\beta$ is thus per"
-    " $L$ as Eq. (13) is printed. Nothing about perovskite permeation beyond this is claimed.",
+    " The two digitised slopes thus agree with $\\beta/L$ to within the printed ± divided by $L$, using Table 3's $\\beta$"
+    " as in Eq. (13). Nothing about perovskite permeation beyond this is claimed.",
     n3=B["fig3_n_points"], g3=B["fig3_gap_over_printed_pm"], n4=B["fig4_n_points"], L3=_r3.L_cm, T3=_r3.T_C,
     L4=_r4.L_cm, T4=_r4.T_C,
     g4=B["fig4_gap_over_printed_pm"])
@@ -577,9 +574,9 @@ for n_ in S.LADDER:
     print(f"{n_:6d} {B['fv_J'][n_]:22.9e} {e_:18.3e} {B['fv_nits'][n_]:10d}")
 print(f"closed form J = {B['fv_exact_J']:.9e}")
 say("Observed orders of $J$ on the four triples from (40, 80, 160): <<o>>; orders of the largest profile error"
-    " against the closed form, pairs from $n$ = 40: <<p>> (theory: 2). Richardson (320, 640) lies within 1e-9 of the"
-    " closed form (here <<r:.1e>>; with (640, 1280) <<r2:.1e>>). Every face carries the same flux within 1e-10"
-    " (here <<s:.0e>>), the residual of the solve. The round-off companion with $a$ = 0 ($\\sigma$ constant, exact"
+    " against the closed form, pairs from $n$ = 40: <<p>> (theory: 2). The relative gap between the Richardson extrapolation of $J$ from (320, 640)"
+    " and the closed form is within 1e-9 (here <<r:.1e>>; with (640, 1280) <<r2:.1e>>). On the tested grids, the relative spread of"
+    " face fluxes is within 1e-10 (here <<s:.0e>>). The round-off companion with $a$ = 0 ($\\sigma$ constant, exact"
     " profile linear) agrees within 1e-12 (here <<z:.0e>>), and the finest difference of $J$ is more than 1e3 times"
     " that round-off level (here <<q:.0e>>), so the orders are not fitted to noise. `solve_bvp` at the test point agrees with the closed"
     " form within 1e-7 (here <<b:.0e>>).",
@@ -688,13 +685,12 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # ## What pymrm adds
 #
 # R1, R2 and R6 are table algebra and a least-squares slope; pymrm adds nothing there. For this power-law $\sigma$
-# the Kirchhoff closed form needs only one scalar root, and it decides every verdict of R3 and R5; pymrm is not
-# needed for any of them. pymrm solves the nonlinear finite-gradient problem itself: a pressure-dependent
-# conductivity with two nonlinear surface rows as wall unknowns in one Newton system (`construct_grad` with
+# Kirchhoff integration reduces the bulk problem to one scalar flux equation (with implicit surface values under reading B),
+# and it gives the R3 and R5 verdicts; pymrm is not needed for any of them. pymrm solves the nonlinear finite-gradient problem itself: a pressure-dependent
+# conductivity with two wall values constrained by surface flux balances in one Newton system (`construct_grad` with
 # `shapes_d`, `construct_div`, `newton` with the exact Jacobian), matching the closed form at second order, and it
-# gives the profile in the solid. The same model carries to a $\sigma(P)$ that has no closed form,
-# which is where it would be needed; the page runs it under reading A (a pressure-dependent $\sigma(P)$ and $j^0$ at
-# the gas pressure). A reading-B solve, with $j^0$ at the solid surface value, is not shown. `H1.1` (Sieverts' law, surface steps in closed form, Dirichlet walls) and
+# gives the profile in the solid. The finite-volume formulation also applies when $\sigma(P)$ has no closed-form integral;
+# the page tests it under reading A with the power-law conductivity and $j^0$ evaluated at each gas pressure. A reading-B solve, with $j^0$ at the solid surface value, is not shown. `H1.1` (Sieverts' law, surface steps in closed form, Dirichlet walls) and
 # `H1.7` (linear solution-diffusion) have no surface exchange at both faces; this page adds it, with a
 # pressure-dependent conductivity and the small-gradient limit of a design rule.
 
@@ -702,11 +698,10 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # ## Reuse
 #
 # - `model.Case` holds one membrane (temperature, $\sigma_r$, $j_r$, exponents, pressures, reading); change it for
-#   another oxide or another anchor. `kirchhoff`, `l_half` and `j_top` give the flux, the half-flux thickness and
-#   the surface-only flux for any power-law $\sigma$ and $j^0$.
-# - `MembraneFV(case, L, n)` is the general route as this page checks it, under reading A: replace `Case.sigma`
-#   (and its derivative in `residual`) with any positive function of $s$; the wall unknowns and surface rows stay as
-#   they are. Under reading B the wall entries of the Jacobian assume the power law of `Case.j0`, and the page does
+#   another oxide or another anchor. `kirchhoff` and `l_half` give the flux and half-flux thickness for the power-law
+#   cases used here, on the retained branch under reading B. `j_top` gives the surface-only flux for fixed face exchange rates.
+# - `MembraneFV(case, L, n)` is the general route as this page checks it, under reading A: use a positive
+#   differentiable conductivity in `Case.sigma` and its matching derivative in `residual`; the wall unknowns and surface rows have the same form. Under reading B the wall entries of the Jacobian assume the power law of `Case.j0`, and the page does
 #   not check that route.
 # - `lc_eq6` and the corner helpers (`corner_range`, `overlap_half_units`) recompute any printed table of Eq. (6) or
 #   Eq. (8) against its rounding.

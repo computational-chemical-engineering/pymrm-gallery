@@ -6596,9 +6596,9 @@ models:
     description: >
       The characteristic thickness of a mixed-conducting oxide membrane is the small-gradient limit of the
       thickness at which surface exchange halves the Wagner flux. At the pressure ratio of the experiment it
-      is compared with, where the exchange rate is evaluated moves that thickness by a factor of
-      316 <!-- claim: spread_D_over_C --> (an identity of the model class), and none of the four readings shown gives
-      the measured values.
+      is compared with, moving the exchange-rate evaluation pressure for both faces from feed to permeate
+      increases that thickness by a factor of 316 <!-- claim: spread_D_over_C --> (an identity of the model class),
+      and none of the four readings shown gives the measured values.
     section: H
     status: planned
     page: pages/H1.10-bouwmeester-oxygen-membrane-characteristic-thickness/
