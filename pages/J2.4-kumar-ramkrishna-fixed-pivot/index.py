@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Kumar and Ramkrishna (1996): the fixed pivot and the two moments it keeps"
-# description: "The fixed pivot technique for aggregation and breakage rebuilt from the paper: two moments kept exactly by construction, the third moment carrying the error with a sign fixed by the pair, and the paper's own claims at its printed states."
+# description: "The fixed pivot technique for aggregation and breakage rebuilt from the paper: two of M0, M1 and M2 kept by an in-range split, the remaining moment receiving a per-event error with a sign fixed by the pair, and comparisons with the paper at printed states and under chosen readings."
 # categories: [sec:J, struct:S11, tier:T1, data:tier6]
 # date: 2026-12-21
 # ---
@@ -33,13 +33,15 @@
 # from Figs. 8 and 9 that the choice of the two preserved properties decides the quality of the result.
 # This page rebuilds the technique from the paper alone and measures what the choice buys.
 #
-# **Keeping two moments is an identity, not an accuracy. The third moment absorbs the error, per event and
-# with a sign fixed by the chosen pair. With mass and $v^2$ kept, $M_2$ is exact for the constant, sum and
-# product kernels by closure of their moment equations, which is what the paper's "extremely accurate"
-# results in Figs. 8 and 9 show. With numbers and mass kept on the paper's coarse grid, $M_2$ is
-# over-predicted and the product kernel loses mass before the exact gel point. Eq. 42 at a grid ratio of 2
-# is the paper's Eq. 15 (Hounslow et al.) once the last summation limit of Eq. 15 is corrected. The
-# numbers-and-mass error converges at second order early on and more slowly late, for the sum kernel.**
+# **Keeping two moments is an identity, not an accuracy. Of $M_0$, $M_1$ and $M_2$, the moment outside the
+# pair carries the in-range split error per event, with a sign fixed by the chosen pair. With mass and $v^2$
+# kept, closure gives exact $M_2$ for the constant, sum and pre-gel product kernels when the starting moments
+# match and all births are represented. The paper calls its constant- and sum-kernel results "extremely
+# accurate" in Figs. 8 and 9. With numbers and mass kept on the paper's coarse grid, $M_2$ is
+# over-predicted and the product kernel loses mass before the exact gel point. With numbers and mass kept, Eq. 42 at a grid ratio of 2
+# is the paper's Eq. 15 (Hounslow et al.) once the last summation limit of Eq. 15 is corrected. For the sum
+# kernel with numbers and mass, the measured $M_2$ error order from $q = 8$ to 16 is near two at the first sampled
+# state and lower at the later sampled states.**
 # The numbers behind each sentence are computed below and listed in the Results summary.
 #
 # The class covered: pure aggregation and pure breakage on a geometric grid of pivots, with no growth
@@ -112,15 +114,16 @@ def say(text, **v):
 # Ramkrishna (1996) answer with the fixed pivot technique: the particle is split between the two
 # neighbouring pivots in the proportions that keep two chosen properties of the distribution exact. For
 # numbers and mass on a grid of ratio 2 the result is the equation set of Hounslow et al. (1988), which
-# the paper reprints as its Eq. 15; the paper's point is that any two properties can be chosen, and that
-# the choice matters (pp. 1319, 1325).
+# the paper reprints as its Eq. 15; the paper lets the reader choose two properties for the split via
+# Eq. 21 and shows that the choice matters (pp. 1317, 1319, 1325).
 #
 # The question here is what the exact preservation of two moments buys and what it gives up, measured
 # against the paper's own claims at the states it prints. The page derives where the error goes per
 # event, checks the reduction to Eq. 15 and the reprint of Batterham et al. (Eq. 14), and solves the
-# paper's test problems (constant, sum and product kernels from its Eq. 44 start, binary breakage) with
-# all three preserved pairs. Closed forms for every reference are derived on the page; the analytical
-# papers the paper cites (Scott 1968, Ziff and McGrady 1985, Ziff 1991) were not consulted.
+# paper's constant, sum and product aggregation problems from its Eq. 44 start with all three pairs at
+# selected states, and binary breakage with numbers and mass. The analytical references use the page's own
+# closed forms. The analytical papers the paper cites (Scott 1968, Ziff and McGrady 1985, Ziff 1991) were
+# outside this reproduction.
 #
 # Related pages: `J2.6` (Smoluchowski coagulation in closed form), `J2.7` (the numbers-and-mass fixed
 # pivot on a steady drop-size balance), `J2.1` (Hulburt and Katz, moments of a population balance).
@@ -147,7 +150,7 @@ def say(text, **v):
 #
 # **Breakage** with numbers and mass kept (Eqs. 29 and 32, p. 1318):
 # $dN_i/dt = \sum_{k\ge i} n_{ik}\Gamma_k N_k - \Gamma_i N_i$, with $n_{ik}$ the hat-function integrals of
-# $\beta(v, x_k)$; the paper notes that with a pivot at $x_1 = 0$ numbers and mass are kept exactly (Eq. 33).
+# $\beta(v, x_k)$, and the paper notes that a pivot at $x_1 = 0$ gives the exact daughter count and daughter mass per breakage event (Eq. 33).
 #
 # **Moments of the discrete density** (Eq. 12, p. 1313):
 # $dM_\mu/dt = -\tfrac12\sum_i\sum_j\left[x_i^\mu + x_j^\mu - (x_i+x_j)^\mu\right]Q_{ij}N_iN_j$; a scheme is
@@ -172,19 +175,21 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# The paper prints no kernel prefactor, no $N_0$ and no $v_0$ for its figures, and no largest pivot, time
-# integrator or tolerance. It prints, for each figure, the times and the degrees of aggregation
-# $N(t)/N(0)$. The page therefore works in dimensionless form and fixes every state by its printed
-# $N(t)/N(0)$ through the closed form of $M_0$:
+# For the aggregation comparisons in Figs. 5-9 the paper omits the kernel prefactor, $N_0$, $v_0$ and the
+# largest pivot. It also omits its time integrator and tolerance. Figs. 5-7 print times and the
+# corresponding degrees of aggregation $N(t)/N(0)$. The page works in dimensionless form and places the
+# printed states of Figs. 5-7 by their $N(t)/N(0)$ through the closed form of $M_0$:
 #
 # - CHOSEN: $v_0 = N_0 = Q_0 = 1$. Constant kernel $Q = 1$, $M_0 = 1/(1+T)$ with $T = Q_0N_0t/2$; sum kernel
 #   $Q = v + v'$, $M_0 = e^{-\tau}$ with $\tau = Q_0M_1t$; product kernel $Q = vv'$, $M_0 = 1 - 2t$ (gel point
 #   $t = 1/6$). Binary breakage $\beta = 2/v'$, $\Gamma = v^2$ from one particle of volume $l = 1$.
 # - CHOSEN: geometric pivots $x = s^k$ anchored at $v_0$, the smallest at or below $10^{-3}v_0$ (the paper's
 #   smallest particle is "2000 times smaller than the initial average particle size", p. 1320, and the
-#   initial mean volume is $2v_0$). Largest pivot: $2^{44}$ for the sum kernel at $s = 2$ (the scan of
-#   Result R6 shows why), $10^8$ on the fine sum-kernel grids, $10^7$ for the constant kernel ($10^5$ on its
-#   ladder), $10^8$ for the product kernel. Breakage: a zero pivot (Eq. 33) and pivots down to $10^{-5}$.
+#   initial mean volume is $2v_0$). The largest pivot is $2^{44}$ for the main sum-kernel grid at $s = 2$ (the scan of
+#   Result R6 shows why). Other aggregation cutoffs are rounded up to a pivot from their targets. The targets
+#   are $10^8$ for the finer sum-kernel grids and the main product-kernel grid, $10^{13}$ for the coarser
+#   sum-kernel ladder levels, $10^7$ for the main constant-kernel grids and $10^5$ for the constant-kernel
+#   ladder. Breakage: a zero pivot (Eq. 33) and pivots down to $10^{-5}$.
 # - CHOSEN edge rule: an aggregate beyond the largest pivot has a loss term and no birth term, which is Eq. 42
 #   as printed (the paper gives no rule); the mass that leaves is printed wherever it matters.
 # - CHOSEN initial condition: Eq. 44 put onto the pivots with the pair's own weights; the part below the
@@ -208,7 +213,7 @@ print(f"Radau rtol {C0.rtol:g}; largest sum-kernel pivot 2^{C0.xm_sum}; fine gri
 # sidecar: the printed $(t, N(t)/N(0))$ states of Figs. 3(b), 5, 6 and 7 (transcribed as printed, tier 2);
 # the last three symbol columns of Fig. 8 and the symbol columns of Fig. 9, DIGITISED (tier 4, readings of
 # model output, never data); and the independent check values of a second route. No experimental data
-# enter the page. The Fig. 9 + marker (mass and $v^2$, on the analytic line) at the last column was converted
+# enter the page. The Fig. 9 + marker (the legend of Fig. 9, p. 1326, assigns it to preservation of mass and $v^2$) at the last column was converted
 # from the pixel position the digitiser recorded, with the same calibration.
 
 # %%
@@ -284,7 +289,7 @@ print(f"{len(CHECK)} check values reproduced, each within its rtol (here study t
 #
 # ### R0. One time scale per kernel fits the printed states
 #
-# Each figure prints two $(t, N(t)/N(0))$ pairs. With half a unit of the last printed digit on each
+# Each of Figs. 5-7 prints two $(t, N(t)/N(0))$ pairs. With half a unit of the last printed digit on each
 # $N(t)/N(0)$ (and the times as printed), each pair gives an interval for the kernel's time scale $c$; the
 # two intervals of a kernel must overlap if one time scale is to fit both.
 
@@ -294,19 +299,19 @@ for k, (lo, hi, w) in K1.items():
     print(f"{k:6s} overlap [{lo:.5g}, {hi:.5g}]  relative width {w:.3g}")
 say("The two printed pairs of each kernel admit one time scale: the overlaps are non-empty for "
     "<<n:d>> of 3 kernels (smallest relative width <<w:.2g>>). The round values 2.5 (constant, $Q_0N_0$), "
-    "0.05 (sum, $Q_0M_1$) and 0.0025 (product, $Q_0N_0v_0^2$) lie inside. The page needs none of them: it "
-    "places every state by its printed $N(t)/N(0)$.", n=int(np.sum(B["k1_widths"] > 0)), w=B["k1_widths"].min())
+    "0.05 (sum, $Q_0M_1$) and 0.0025 (product, $Q_0N_0v_0^2$) lie inside. The page places the printed "
+    "aggregation states by their $N(t)/N(0)$ and uses the round sum-kernel scale for the chosen Fig. 9 end.", n=int(np.sum(B["k1_widths"] > 0)), w=B["k1_widths"].min())
 
 # %% [markdown]
-# ### R1, R2. Two moments are kept by construction; the third carries the error with a fixed sign
+# ### R1, R2. An in-range split keeps two of $M_0$, $M_1$ and $M_2$ by construction, with a fixed error sign for the remaining moment
 #
-# Eq. 21 makes $a\,x_i^\mu + b\,x_{i+1}^\mu = v^\mu$ for the two preserved exponents, so the discrete rates of
-# those two moments equal Eq. 12 for any kernel and any grid: an identity. For the third property the page
-# derives the excess per event ($v \in [x_i, x_{i+1}]$):
+# Eq. 21 makes $a\,x_i^\mu + b\,x_{i+1}^\mu = v^\mu$ for the two preserved exponents, so by Eq. 21 the
+# discrete rates of the two preserved moments agree event by event with Eq. 12 whenever the aggregate lands
+# within the pivot range. For the remaining moment the page derives the excess per event ($v \in [x_i, x_{i+1}]$):
 #
-# - (0,1): $a x_i^2 + b x_{i+1}^2 - v^2 = (v - x_i)(x_{i+1} - v) \ge 0$: $v^2$ is always over-assigned;
-# - (0,2): $a x_i + b x_{i+1} - v = -(v - x_i)(x_{i+1} - v)/(x_i + x_{i+1}) \le 0$: mass is always lost;
-# - (1,2): $a + b - 1 = (v - x_i)(x_{i+1} - v)/(x_i x_{i+1}) \ge 0$: numbers are always over-assigned.
+# - (0,1): $a x_i^2 + b x_{i+1}^2 - v^2 = (v - x_i)(x_{i+1} - v) \ge 0$: the $v^2$ excess is nonnegative;
+# - (0,2): $a x_i + b x_{i+1} - v = -(v - x_i)(x_{i+1} - v)/(x_i + x_{i+1}) \le 0$: the mass excess is nonpositive;
+# - (1,2): $a + b - 1 = (v - x_i)(x_{i+1} - v)/(x_i x_{i+1}) \ge 0$: the number excess is nonnegative.
 #
 # Each is of order $(\ln s)^2$ relative to $v^2$, $v$ and 1. These are the page's derivations, checked below
 # against the weights themselves.
@@ -322,7 +327,7 @@ say("Identity check of Eq. 21 against Eq. 12 (three kernels, three pairs, two gr
     e1=B["k3_e01"], e2=B["k3_e02"], e3=B["k3_e12"])
 
 # %% [markdown]
-# ### R3. Eq. 42 on a grid of ratio 2 is Eq. 15 once its last sum is corrected
+# ### R3. For numbers and mass, Eq. 42 on a grid of ratio 2 is Eq. 15 once its last sum is corrected
 #
 # The paper says that for $x_{i+1} = 2x_i$ and numbers and mass "the set of equations (42) reduces exactly
 # to that given by Hounslow et al. (1988)" (p. 1319), and of Eq. 15 that it "is now internally consistent
@@ -341,14 +346,14 @@ for k, lab in (("const", "constant"), ("sum", "sum"), ("prod", "product")):
 print(f"{'kernel':9s} {'Eq.15 printed: max gap':>22s} {'dM1/dt':>12s} {'Eq.14 dM0 gap':>14s} {'Eq.42 dM2 / Eq.12':>18s}")
 for r in rows:
     print(f"{r[0]:9s} {r[1]:22.4g} {r[2]:12.6g} {r[3]:14.3g} {r[4]:18.4g}")
-say("With the last sum of Eq. 15 starting at $j = i$, Eq. 15 equals Eq. 42 at $s = 2$ for all three "
+say("With numbers and mass kept and the last sum of Eq. 15 starting at $j = i$, Eq. 15 equals Eq. 42 at $s = 2$ for all three "
     "kernels (largest gap below 1e-13 of the largest rate, here <<gi:.1e>>). As printed ($j = 1$) it departs by at least "
-    "<<gp:.3f>> of the largest rate and loses mass at every kernel (the smallest $|dM_1/dt|$ is <<d1:.4g>>, "
-    "where the moment is conserved), against the paper's own statement that the set is consistent for mass "
+    "<<gp:.3f>> of the largest rate and loses mass for all three tested kernels (the smallest $|dM_1/dt|$ is "
+    "<<d1:.4g>>), against the paper's own statement that the set is consistent for mass "
     "and numbers. The page reads this as a misprint of the summation limit. Eq. 14 conserves mass (worst "
     "relative rate below 1e-13, here <<m14:.1e>>) and misses Eq. 12 for numbers by <<g14:.3g>> to <<g14b:.3g>>, as the paper "
-    "says. The last column is the per-event excess of R2 at work: the (0,1) rate of $M_2$ exceeds Eq. 12 for "
-    "every kernel.",
+    "says. The last column shows the per-event excess of R2 at work. The (0,1) rate of $M_2$ exceeds Eq. 12 for "
+    "all three kernels on this test state.",
     gi=B["k4_eq15i_gap"], gp=B["k4_printed_gap_min"], d1=B["k4_printed_dM1_min"], m14=B["k5_eq14_dM1"],
     g14=B["k5_dM0_gap_min"], g14b=max(B[f"k5_dM0_gap_{k}"] for k in ("const", "sum", "prod")))
 
@@ -368,8 +373,8 @@ for pair in ("01", "12", "02"):
 say("Numbers and mass over-predict $M_2$ by the factors <<a:.4f>> and <<b:.4f>>; numbers and $v^2$ keep "
     "<<c:.3f>> and <<d:.3f>> of the mass and <<e:.3f>> and <<f:.3f>> of $M_2$; mass and $v^2$ give $M_2$ to "
     "below 1e-8 (here <<g:.1e>>), which is the closure identity of R7 (its $M_0$ is <<h:.4f>> and <<i:.4f>> of the exact). The "
-    "moments kept exactly in time by the pair (see R7) deviate by less than 1e-6 (here <<x:.1e>>), the "
-    "dropped tail of the initial condition and the integration tolerance.",
+    "moments identified in R7 for their exact evolution in the absence of cutoff losses and with matching "
+    "initial moments deviate by less than 1e-6 (here <<x:.1e>>).",
     a=B["k6_p01_M2_N0.074"], b=B["k6_p01_M2_N8e-4"], c=B["k6_p02_M1_N0.074"], d=B["k6_p02_M1_N8e-4"],
     e=B["k6_p02_M2_N0.074"], f=B["k6_p02_M2_N8e-4"], g=B["k6_p12_M2_dev"], h=B["k6_p12_M0_N0.074"],
     i=B["k6_p12_M0_N8e-4"], x=B["k6_exact_dev"])
@@ -426,8 +431,9 @@ for pair in ("01", "12", "02"):
               f"{B[f'c2_p{pair}_M1_{lab}']:10.6g} {B[f'c2_p{pair}_M2r_{lab}']:10.6g}")
 say("At $N/N_0 = 0.039$ (CHOSEN as the state for the statement, which names none) numbers and mass "
     "over-predict $M_2$ <<r:.2f>>-fold (CHOSEN threshold 10 for "
-    "\"more than an order of magnitude\": margin <<rm:.2f>>); the ratio first reaches 10 at "
-    "$\\tau$ = <<tc:.4f>> ($N/N_0$ = <<nc:.4f>>, a root on the dense output). At the end of Fig. 9 numbers "
+    "\"more than an order of magnitude\", margin <<rm:.2f>>). The dense-output search from the first Fig. 6 "
+    "state to the chosen end finds a ratio-10 crossing at "
+    "$\\tau$ = <<tc:.4f>> ($N/N_0$ = <<nc:.4f>>). At the end of Fig. 9 numbers "
     "and mass give <<e:.2f>>-fold, and numbers and $v^2$ under-predict by a factor <<f:.3f>>, inside the "
     "CHOSEN band $[5, 10)$ for \"nearly an order of magnitude\" (margins <<f5:.2f>> and <<f10:.2f>>). Mass "
     "and $v^2$ give $M_2$ to below 1e-8 (here <<p:.1e>>) at all three states: the closure identity of R7, not a measured "
@@ -440,14 +446,15 @@ say("At $N/N_0 = 0.039$ (CHOSEN as the state for the statement, which names none
 say("**The initial excess and the state's rounding.** The CHOSEN projection of Eq. 44 (for each pair its own "
     "weights) is itself not exact in the moment the pair does not keep: at $t = 0$ it carries $M_2$ at "
     "<<a:.4f>> of Eq. 44 for the (0,1) pair, $M_0$ at <<b:.4f>> for (1,2) and the mass at <<c:.4f>> for (0,2). "
-    "The (0,1) ratio of <<r:.2f>> at $N/N_0 = 0.039$ is against the exact $M_2$; against the projected "
-    "$M_2(0)$ it is <<rp:.2f>>, so <<r:.2f>> = <<a:.4f>> x <<rp:.2f>>. $N/N_0 = 0.039$ is printed to two "
+    "The (0,1) ratio of <<r:.2f>> at $N/N_0 = 0.039$ is against the exact $M_2$. Against the exact growth "
+    "curve normalised to the projected $M_2(0)$ it is <<rp:.2f>>, so <<r:.2f>> is approximately <<a:.4f>> "
+    "times <<rp:.2f>>. $N/N_0 = 0.039$ is printed to two "
     "significant digits: at its half-unit corners $N/N_0 = <<n1:.4f>>$ and <<n2:.4f>> the (0,1) ratio is <<h1:.2f>> and "
     "<<h2:.2f>> (margin above the CHOSEN 10: <<hm:.2f>>). The product kernel at the corners <<m1:.3f>> and <<m2:.3f>> of the "
-    "printed 0.75 loses <<l1:.3%>> and <<l2:.3%>> of the mass (largest pivot $10^6$; smallest over both "
-    "pivots $10^6$ and $10^{10}$ <<lm:.3%>> against the CHOSEN threshold 0.1 %, which is met). The two pivots "
-    "differ by at most <<lc:.2%>> at the corners against the CHOSEN 1 % that holds at the printed 0.75 "
-    "(<<lp:.2%>>): that condition is a miss at the corners, recorded as one.",
+    "printed 0.75 loses <<l1:.3%>> and <<l2:.3%>> of the mass (cutoff target $10^6$; smallest over both "
+    "targets $10^6$ and $10^{10}$ <<lm:.3%>> against the CHOSEN threshold 0.1 %, which is met). The mass "
+    "losses at the two pivots differ by up to <<lc:.2%>> at the corners, which exceeds the CHOSEN 1 % bound "
+    "met at the printed 0.75 (<<lp:.2%>>).",
     a=B["ic_m2_ratio_01"], b=B["ic_m0_ratio_12"], c=B["ic_m1_ratio_02"], r=B["k8_ratio_0039"],
     rp=B["k8_ratio_vs_proj"], h1=B["k8_corner_ratio_hiN"], h2=B["k8_corner_ratio_loN"],
     hm=B["k8_corner_ratio_min"] - 10, n1=B["k8_corner_N_hi"], n2=B["k8_corner_N_lo"],
@@ -475,8 +482,8 @@ ax.legend(fontsize=8)
 plt.show()
 
 # %% [markdown]
-# The digitised Fig. 9 symbols are drawn for orientation only (their time and normalisation are readings);
-# no claim rests on them.
+# The digitised Fig. 9 symbols give orientation in this plot (their time and normalisation are readings).
+# R6 uses their read values for the symbol comparisons.
 #
 # ### R6. The end of Fig. 9 depends on the largest pivot
 #
@@ -488,8 +495,8 @@ print(f"{'x_M':>6s} {'M2/M2,ex (0,1)':>15s} {'mass lost':>10s}")
 for e, m2, m1 in B["k9_scan"]:
     print(f"{'2^' + str(e):>6s} {m2:15.5g} {1 - m1:10.3g}")
 say("From $2^{36}$ to $2^{44}$ the value changes by <<c:.2%>> (CHOSEN convergence threshold 0.5 %); at "
-    "$2^{23}$ it is <<a:.4g>> with <<l:.1%>> of the mass gone. Numbers and $v^2$ at the same state are "
-    "insensitive to the largest pivot (<<q26:.4f>> at $2^{26}$, <<q36:.4f>> at $2^{36}$). The paper does not "
+    "$2^{23}$ it is <<a:.4g>> with <<l:.1%>> of the mass gone. At the same state, the $M_2$ ratio for numbers and $v^2$ is nearly unchanged between the two tested "
+    "cutoffs (<<q26:.4f>> at $2^{26}$, <<q36:.4f>> at $2^{36}$). The paper does not "
     "print its largest pivot.",
     c=B["k9_change"], a=B["k9_M2r_23"], l=B["k9_leak_23"], q26=B["k9_p02_M2r_26"], q36=B["k9_p02_M2r_36"])
 
@@ -542,11 +549,11 @@ say("**The end time.** The (0,1) over-prediction at the end of Fig. 9 is <<e:.2f
 # ### R7. The closure that makes (1,2) exact
 #
 # For $Q = 1$, $v + v'$ and $vv'$ the exact rate of $M_2$ is $Q_0M_1^2$, $2Q_0M_1M_2$ and $Q_0M_2^2$: it closes in
-# $M_1$ and $M_2$. A scheme that keeps the rates of $M_1$ and $M_2$ exact per event (Eq. 12 for $\mu = 1, 2$)
-# therefore reproduces $M_2(t)$ exactly for all three kernels, and for the product kernel any pair containing
-# $v^2$ does. This holds for any grid ratio. The (1,2) values the paper calls "extremely accurate" in Figs. 8
-# and 9 are this identity; the page reports them as such, with the round-off and tolerance floor printed in
-# R4, R5 and R9.
+# $M_1$ and $M_2$. When all aggregation births are represented and the starting moments match, a pair that keeps the
+# rates of $M_1$ and $M_2$ exact per event (Eq. 12 for $\mu = 1, 2$) reproduces $M_2(t)$ for all three kernels
+# while their moments are finite, and for the product kernel it suffices to keep the $M_2$ rate and match its
+# starting value. Closure accounts for the page's (1,2) agreement, with the numerical deviations reported in
+# R4 and R5. The paper calls its (1,2) values in Figs. 8 and 9 "extremely accurate".
 #
 # ### R8. Refinement on nested grids
 #
@@ -567,15 +574,15 @@ for n, q in enumerate(C0.ladder_q):
 _L = [lab for lab, _ in M.STATES_SUM]
 say("Order against the exact reference, $q = 8 \\to 16$: <<a:.3f>> ($N/N_0 = 0.37$, band [1.9, 2.1]), "
     "<<b:.3f>> (0.039, band [1.70, 1.82]), <<c:.3f>> ($\\tau = 4.5$, band [1.62, 1.75]); constant kernel "
-    "$q = 4 \\to 8$: <<d:.3f>> (band [1.9, 2.1]). Reported without a verdict, orders against the exact reference "
-    "at the three sum-kernel states: $q = 4 \\to 8$ <<o48a:.3f>>, <<o48b:.3f>>, <<o48c:.3f>>; $q = 8 \\to 16$ "
-    "<<o816a:.3f>>, <<o816b:.3f>>, <<o816c:.3f>>. Self-convergence orders from $q = 4, 8, 16$: <<e:.3f>>, "
-    "<<f:.3f>>, <<g:.3f>>. At $\\tau = 4.5$ the order "
-    "is still falling over $q = 4 \\to 8 \\to 16$ (<<o48c:.3f>>, <<o816c:.3f>>), so the "
-    "second-order range has not been reached there. The numbers-and-mass error converges at second order early "
-    "on and more slowly late for the sum kernel; the page measures that the order falls with time and says "
-    "nothing about why. The errors at $q = 16$ exceed the integration error estimate at $q = 8$ (rtol "
-    "$10^{-12}$, atol/100) at least <<h:.1e>>-fold.",
+    "$q = 4 \\to 8$: <<d:.3f>> (band [1.9, 2.1]). Orders against the exact reference "
+    "at the three sum-kernel states are $q = 4 \\to 8$ <<o48a:.3f>>, <<o48b:.3f>>, <<o48c:.3f>> and $q = 8 \\to 16$ "
+    "<<o816a:.3f>>, <<o816b:.3f>>, <<o816c:.3f>>. The $q = 4 \\to 8$ orders and the self-convergence orders "
+    "from $(4, 8, 16)$ are reported without a verdict; the latter are <<e:.3f>>, <<f:.3f>>, <<g:.3f>>. At "
+    "$\\tau = 4.5$ the order against the exact reference falls over $q = 4 \\to 8 \\to 16$ (<<o48c:.3f>>, "
+    "<<o816c:.3f>>). For the sum kernel with numbers and mass, the measured $q = 8 \\to 16$ order against the "
+    "exact reference is near two at the first sampled state and lower at the later sampled states; the page does not say "
+    "why. The errors at $q = 16$ exceed the change in the $q = 8$ error on tightening the integration "
+    "tolerances (rtol $10^{-12}$, atol/100) at least <<h:.1e>>-fold.",
     a=B["k10_sum_order_N0.37"], b=B["k10_sum_order_N0.039"], c=B["k10_sum_order_tau4.5"],
     d=B["k10_const_order"], e=B["k10_sum_self_N0.37"], f=B["k10_sum_self_N0.039"],
     g=B["k10_sum_self_tau4.5"], h=B["k10_companion_min"],
@@ -605,9 +612,9 @@ plt.show()
 for s_, e_ in zip(C0.s_fine, B["k11_err"]):
     print(f"s = {s_:<5g} M2 error {e_:8.4g}")
 say("At $s = 1.05$ the numbers-and-mass error of $M_2$ at the end of Fig. 9 is <<e:.2%>>, inside the CHOSEN "
-    "5 % (margin <<m:.2%>>); the verdict flips at $s$ = <<f:.4f>> (a root of the error against $s$ with "
-    "`find_roots`, <<nr:d>> root on [1.05, 1.1]). The paper's fine grid therefore meets a 5 % reading of "
-    "\"such accurate results\"; the verdict holds up to the flip value.",
+    "5 % (margin <<m:.2%>>); a bracketed search with `find_roots` on [1.05, 1.1] returns <<nr:d>> "
+    "crossing at $s$ = <<f:.4f>>. In this run, the paper's suggested ratio $s = 1.05$ meets the CHOSEN 5 % "
+    "band at the chosen Fig. 9 end.",
     e=B["k11_err_last"], m=0.05 - B["k11_err_last"], f=B["k11_flip_s"], nr=B["k11_n_roots"])
 
 # %% [markdown]
@@ -620,11 +627,12 @@ say("At $s = 1.05$ the numbers-and-mass error of $M_2$ at the end of Fig. 9 is <
 for pair in ("01", "12", "02"):
     print(f"({pair[0]},{pair[1]}) at N/N0 = 0.925: M0 {B[f'k12_p{pair}_M0r']:.6g}, M2 {B[f'k12_p{pair}_M2r']:.10g}, "
           f"M3 {B[f'k12_p{pair}_M3r']:.6g}")
-say("Pairs with $v^2$ give $M_2$ to below 1e-8 (here <<d:.1e>>; closure, R7). Numbers and mass over-predict $M_2$ by "
-    "<<a:.4f>> at 0.925 and <<b:.4f>> at 0.8 (CHOSEN: Fig. 7 prints 0.925 and 0.75, not 0.8); at 0.75 they have lost <<l6:.3%>> (largest pivot $10^6$) and "
-    "<<l10:.3%>> ($10^{10}$) of the mass past the largest pivot, the two differing by <<c:.2%>>. A mass "
-    "loss that does not depend on the largest pivot means mass flows to unbounded size before $t = 1/6$: "
-    "the discrete system gels early.",
+say("At $N/N_0 = 0.925$, pairs with $v^2$ give $M_2$ to below 1e-8 (here <<d:.1e>>, see the closure in R7). "
+    "Numbers and mass over-predict $M_2$ by "
+    "<<a:.4f>> at 0.925 and <<b:.4f>> at 0.8 (CHOSEN, between the printed Fig. 7 states 0.925 and 0.75). At "
+    "0.75 the mass losses past the largest pivot are <<l6:.3%>> and <<l10:.3%>> for cutoff targets $10^6$ and "
+    "$10^{10}$, respectively, a relative difference of <<c:.2%>>. The similar losses at the two tested "
+    "cutoffs occur before the exact gel time $t = 1/6$.",
     d=B["k12_M2_dev"], a=B["k12_p01_M2r"], b=B["k12_M2r_08_xM1e6"], l6=B["k12_loss_1e6"],
     l10=B["k12_loss_1e10"], c=B["k12_loss_change"])
 
@@ -633,15 +641,15 @@ say("Pairs with $v^2$ give $M_2$ to below 1e-8 (here <<d:.1e>>; closure, R7). Nu
 #
 # The case of Fig. 3: $\beta = 2/v'$, $\Gamma = v^2$.
 #
-# With the zero pivot, numbers and mass are kept exactly (Eq. 33). The closed form (the page's derivation)
+# With the zero pivot, each breakage event has the correct daughter count and conserves mass (Eq. 33). The closed form (the page's derivation)
 # gives $N(t)/N_0 = e^{-l^2t} + l\sqrt{\pi t}\,\mathrm{erf}(l\sqrt t)$; Fig. 3(b) prints "~6" at $t = 10$ and
 # "300" at $t = 3\times10^4$.
 
 # %%
 for tag in ("s1.5", "s2", "s3", "q2", "q4", "q8"):
     print(f"{tag:5s} N/N_exact at t = 10: {B[f'k13_{tag}_Nr_t10']:.6f}   at t = 3e4: {B[f'k13_{tag}_Nr_t30000']:.6f}")
-say("Closed form: $N/N_0$ = <<a:.4f>> at $t = 10$ and <<b:.2f>> at $3\\times10^4$. Numbers and mass are kept "
-    "to below 1e-13 (relative rates, here <<i:.1e>>). At $s = 3$ the number is high by at most <<s3:.2%>> (CHOSEN 6 %, margin "
+say("Closed form: $N/N_0$ = <<a:.4f>> at $t = 10$ and <<b:.2f>> at $3\\times10^4$. The relative residuals of the "
+    "number-rate and mass-rate identities are below 1e-13 (here <<i:.1e>>). At $s = 3$ the number is high by at most <<s3:.2%>> (CHOSEN 6 %, margin "
     "<<m:.2%>>); the order against the exact value, $q = 4 \\to 8$ at $t = 3\\times10^4$, is <<o:.3f>> (band "
     "[1.9, 2.1]).",
     a=B["a2_N_t10"], b=B["a2_N_t3e4"], i=max(B["k13_number_identity"], B["k13_mass_identity"]),
@@ -650,25 +658,25 @@ say("Closed form: $N/N_0$ = <<a:.4f>> at $t = 10$ and <<b:.2f>> at $3\\times10^4
 # %% [markdown]
 # **Not compared.** Figs. 3(b) and 5 to 7 are drawn by the page from its own solutions only in the sense of
 # the moments above; no density from these figures was digitised and no agreement with them is claimed. Fig. 4
-# (33 fragments; daughter distribution and initial size not printed), Fig. 10 ($k_f$, $k_b$ and the grid not
-# printed) and Figs. 11 and 12 (the nonregular grid of Fig. 12(b) not printed) are not reproduced.
+# (33 fragments, with daughter distribution and initial size unspecified), Fig. 10 (with $k_f$, $k_b$ and the
+# geometric grid ratio unspecified) and Figs. 11 and 12 (with Fig. 12(b)'s nonregular grid unspecified) are
+# outside the reproduction.
 
 # %% [markdown]
 # ## Validation
 #
-# - **Second route.** Every one of the check values (closed forms, rates, every dynamic value above) comes
-#   from a separate script with its own weights (a 2 x 2 solve of Eq. 21), Gauss-Legendre projection of
-#   Eq. 44 and, for breakage, a matrix exponential; the page's functions reproduce all of them (the assertion
-#   before the Results).
+# - **Second route.** The check table comes from a separate script with its own weights (a 2 x 2
+#   solve of Eq. 21), Gauss-Legendre projection of Eq. 44 and, for breakage, a matrix exponential. The
+#   page's functions reproduce all its rows (the assertion before the Results).
 # - **Closed forms.** Substitution into Eq. 1 by quadrature and moment quadrature (constant kernel); the
 #   breakage density substituted into Eq. 1 and integrated for number and mass.
 # - **Identities** (two moments per pair, the per-event excess, Eq. 15 with $j = i$, mass in Eq. 14, breakage
 #   numbers and mass) with their round-off floor.
 # - **Integration.** The test value is solved again with rtol $10^{-12}$ and atol/100; the Jacobian is checked
 #   with `checks.check_jacobian`; the dropped tail of the initial condition is printed.
-# - **Refinement.** Nested ladders with both order definitions and the round-off companion (R8).
+# - **Refinement.** Nested ladders with both order definitions and a tighter-tolerance integration check (R8).
 #
-# Every number the page states is registered below; each non-structural claim has a break-table row that
+# The Results summary lists the registered claims. Each non-structural claim has a break-table row that
 # fails it.
 
 # %%
@@ -676,7 +684,7 @@ nb_, mb_ = B["ic_number_lost"], B["ic_mass_lost"]
 say("Closed forms: constant-kernel density residual in Eq. 1 below 1e-8 of its largest term (central "
     "difference in time; here <<r:.1e>>), moments by quadrature below 1e-9 (here <<g:.1e>>); breakage "
     "density residual below 1e-7 (here <<br:.1e>>), its number and mass by quadrature below 1e-10 (here "
-    "<<bg:.1e>>). Integration error of the test value <<t:.10g>>: below 1e-8 relative (here <<e:.1e>>). "
+    "<<bg:.1e>>). Tightening the integration tolerances changes the test value <<t:.10g>> by less than 1e-8 relative (here <<e:.1e>>). "
     "Jacobian against central differences: below 1e-6 (here <<j:.1e>>). Dropped below the smallest pivot "
     "$2^{-10}$: <<nb:.2e>> of the number and <<mb:.3g>> of the mass of Eq. 44.",
     r=B["a1_pde_residual"], g=B["a1_moment_gap"], br=B["a2_pde_residual"], bg=B["a2_quadrature_gap"],
@@ -894,26 +902,25 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # **What the page does not claim.** That the (1,2) results are a measured accuracy: they are the closure
 # identity of R7. Anything about the cell average technique or the moving pivot (Part II), which are not
 # consulted. Any comparison of cost or speed with the paper. The paper's grid or largest pivot: the bracket under H in
-# R6 is a reading, and no bracket is stated under the CHOSEN reading. Why the sum-kernel order falls with time. Agreement with Figs. 3(b), 4 to 7 or 10 to 12, or
+# R6 is a reading, and no bracket is stated under the CHOSEN reading. The reason the sum-kernel order against the exact reference decreases across the three sampled states on the $q = 8 \to 16$ comparison. Agreement with Figs. 3(b), 4 to 7 or 10 to 12, or
 # with the squares of Figs. 8 and 9. What Hounslow et al. (1988) printed: only the reprint in this paper was
 # read.
 
 # %% [markdown]
 # ## What pymrm adds
 #
-# Little, and the page says so. The fixed pivot discretisation, its Jacobian and the breakage matrix are
-# numpy; time integration is scipy's Radau. pymrm contributes three checks that carry claims: `check_jacobian`
+# Little, and the page says so. The page implements the population-balance operators with NumPy and SciPy: the fixed pivot
+# discretisation, its Jacobian and the breakage matrix are NumPy; time integration is SciPy's Radau. pymrm contributes three checks that carry claims: `check_jacobian`
 # compares the analytic Jacobian of Eq. 42 against central differences, `observed_orders` gives the
 # self-convergence orders of the nested ladders without a reference, and `find_roots` locates the ratio-10
-# crossing on the dense output and the grid ratio at which the K11 verdict flips, each refusing to return a
-# root it has not bracketed. pymrm has no population-balance operator, and the page does not build one.
+# crossing on the dense output and a crossing of the 5 % band on a bracketed search over the grid ratio, each refusing to return a
+# root it has not bracketed.
 
 # %% [markdown]
 # ## Reuse
 #
-# - Another kernel: add it to `model.kernel`; Eq. 42 takes any $Q(x_j, x_k)$. Check its exact moment equations
-#   before relying on the (1,2) pair: $M_2$ is exact by closure only when $dM_2/dt$ closes in $M_1$ and $M_2$
-#   (constant, sum, product kernels).
+# - Another kernel: add it to `model.kernel`; Eq. 42 takes any $Q(x_j, x_k)$. Before relying on the (1,2) pair,
+#   check whether $dM_2/dt$ closes in $M_1$ and $M_2$, as it does for the constant, sum and product kernels.
 # - Another preserved pair: add its closed-form weights to `model.weights` (or solve Eq. 21) and to
 #   `project_eq44`; the identity and excess checks (R1, R2) apply unchanged.
 # - Another grid: `FixedPivotAggregation` takes any increasing pivots; R2's excess is then of order

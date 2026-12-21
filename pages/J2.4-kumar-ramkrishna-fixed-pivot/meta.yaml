@@ -36,13 +36,13 @@ origin_not_consulted:
     note: "Not on disk; only the paper's reprint (Eq. 14, p. 1314) is used."
   - authors: ["Scott, W. T."]
     container: "Journal of the Atmospheric Sciences 25, 54 (1968)"
-    note: "Not on disk; cited by the paper for the analytical solutions of Figs. 5-9. The page derives its own closed forms."
+    note: "Not on disk; cited by the paper for the analytical solutions of the aggregation kernels (Section 4.2.1) and in the captions of Figs. 5-7 and 12. The page derives its own closed forms."
   - authors: ["Ziff, R. M.", "McGrady, E. D."]
     container: "Journal of Physics A 18, 3027 (1985)"
-    note: "Not on disk; cited by the paper for the breakage solution. The page derives its own closed form."
+    note: "Not on disk; cited by the paper for the binary breakage solution (caption of Fig. 3). The page derives its own closed form."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 182
+runtime_seconds: 614
 datasets:
   - kumar-1996-printed-states.csv
   - kumar-1996-fig8-late.csv
@@ -51,34 +51,29 @@ datasets:
 
 validation:
   - "every row of the independent check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
-  - "identities: the two preserved moments per pair against Eq. 12, the per-event excess of the third property, Eq. 15 with j = i against Eq. 42, mass in Eq. 14, breakage numbers and mass with the zero pivot"
-  - "closed forms substituted into Eq. 1 and integrated for their moments"
-  - "integration error of the test value (rtol 1e-12, atol / 100), check_jacobian on the analytic Jacobian, the dropped tail of the initial condition"
-  - "nested ladders s = 2^(1/q): order against the exact reference and self-convergence order, round-off companion"
+  - "identities: the two preserved moments per pair against Eq. 12, the per-event excess of the remaining moment, Eq. 15 with j = i against Eq. 42, mass in Eq. 14, breakage numbers and mass with the zero pivot"
+  - "constant-kernel and breakage densities substituted into Eq. 1 and integrated for their moments"
+  - "change of the test value on tightening the integration tolerances (rtol 1e-12, atol / 100), check_jacobian on the analytic Jacobian"
+  - "nested ladders s = 2^(1/q): order against the exact reference and self-convergence order and a tighter-tolerance integration check"
   - "each non-structural claim has a break row that moves it"
 
 adds: >
   Little: the fixed pivot discretisation and its Jacobian are numpy and the time integration is scipy Radau.
   pymrm supplies check_jacobian (the analytic Jacobian of Eq. 42), observed_orders (self-convergence orders of the
-  nested ladders) and find_roots (the ratio-10 crossing on the dense output and the grid ratio where the 5 % verdict
-  flips). pymrm has no population-balance operator, and the page builds none.
+  nested ladders) and find_roots (the ratio-10 crossing on the dense output and the crossing of the 5 % band on a bracketed
+  search over the grid ratio). The page implements the population-balance operators with NumPy and SciPy.
 
 agreement: >
-  Every check value of the second route is reproduced. Eq. 15 with its last sum from j = i equals Eq. 42 at s = 2;
-  as printed its smallest departure over the three kernels is 0.152 <!-- claim: k4_printed_gap_min --> of the
+  Every check value of the second route is reproduced. Eq. 15 with its last sum from j = i equals Eq. 42 at s = 2
+  for numbers and mass; as printed its smallest departure over the three kernels is 0.152 <!-- claim: k4_printed_gap_min --> of the
   largest rate, and it loses mass.
   With numbers and mass at s = 2 the page over-predicts M2 14.70 <!-- claim: k8_ratio_0039 -->-fold for the sum
   kernel at N/N0 = 0.039 and under-predicts it by a factor 8.13 <!-- claim: k8_factor_end --> with numbers and v^2 at
   the end of Fig. 9, where numbers and mass over-predict it 46.53 <!-- claim: k9_M2r_top -->-fold, matching the
-  paper's "more than an order of magnitude" and "nearly an order of magnitude" under CHOSEN bands. The Fig. 8 diamonds are reproduced within 0.61 % <!-- claim: k7_eq44_diamond_dev --> (a
-  digitised reading); the squares are not under the CHOSEN reading (-5.8 % <!-- claim: k7_eq44_square_dev_lo --> to
-  -4.3 % <!-- claim: k7_eq44_square_dev_hi -->) and lie at +0.8 % <!-- claim: k7_h_square_dev_lo --> to +2.2 %
-  <!-- claim: k7_h_square_dev_hi --> under reading H. Mass and v^2 give M2 exactly by closure, an identity, not a measured
-  accuracy.
+  paper's "more than an order of magnitude" and "nearly an order of magnitude" under CHOSEN bands. Under the CHOSEN reading, the last three Fig. 8 diamonds agree with the digitised reads within 0.61 % <!-- claim: k7_eq44_diamond_dev -->, and the corresponding square deviations span -5.8 % <!-- claim: k7_eq44_square_dev_lo --> to -4.3 % <!-- claim: k7_eq44_square_dev_hi -->. Under reading H the square deviations span +0.8 % <!-- claim: k7_h_square_dev_lo --> to +2.2 % <!-- claim: k7_h_square_dev_hi -->. Mass and v^2 give exact M2 by closure for the tested kernels while their moments are finite, provided the starting moments match and all births are represented; that is an identity, not a measured accuracy.
 
 caveats: >
-  The paper prints no kernel prefactor, N0, v0, largest pivot, integrator or tolerance; every state is placed by
-  its printed N(t)/N(0), and the largest pivot, edge rule and initial projection are CHOSEN. The Fig. 8 and Fig. 9
+  For Figs. 5-9 the paper omits the kernel prefactor, N0, v0, largest pivot, integrator and tolerance. The printed states of Figs. 5-7 are placed by their printed N(t)/N(0), and the largest pivot, edge rule and initial projection are CHOSEN. The Fig. 8 and Fig. 9
   values are digitised readings; their initial condition is not printed, and three readings of it (Eq. 44 with each
   pair's own projection, a monodisperse start, one (0,1) array for every pair) are compared without calling any of
   them the paper's. The closed forms are the page's

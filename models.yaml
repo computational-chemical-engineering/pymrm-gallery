@@ -7380,10 +7380,10 @@ models:
     title: "Kumar and Ramkrishna (1996): the fixed pivot and the two moments it keeps"
     description: >
       The fixed pivot technique for aggregation and breakage population balances, rebuilt from the
-      paper alone: which two moments each preserved pair keeps exactly, the sign and order of the error
-      it moves into the third, its reduction to the paper's reprint of Hounslow et al. (Eq. 15) once its last
-      summation limit is corrected, and the paper's own claims for the
-      constant, sum and product kernels and binary breakage at its printed degrees of aggregation.
+      paper alone: which two of M0, M1 and M2 each pair keeps, the sign and order of the per-event error in
+      the remaining moment, the numbers-and-mass reduction to the paper's reprint of Hounslow et al. (Eq. 15)
+      once its last summation limit is corrected, and comparisons with the paper for the constant, sum and
+      product kernels and binary breakage.
     section: J
     status: planned
     page: pages/J2.4-kumar-ramkrishna-fixed-pivot/
