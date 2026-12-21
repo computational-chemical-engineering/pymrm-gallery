@@ -5954,7 +5954,7 @@ models:
       benzene-toluene-ethylbenzene wetted-wall sample point. It then uses those inputs to build a column of
       rate-based sections and measures the convergence orders of the section rules.
     section: F
-    status: planned
+    status: published
     tier: T1
     priority: P2
     structures: [S7, S9]

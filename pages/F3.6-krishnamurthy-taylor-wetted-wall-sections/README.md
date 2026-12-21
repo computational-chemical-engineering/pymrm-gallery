@@ -5,7 +5,7 @@ Krishnamurthy and Taylor's nonequilibrium stage model replaces the stage efficie
 - **Structures:** `S7` (vapour and film coupled per section, all sections in one Newton system), `S9` (multicomponent Maxwell-Stefan diffusion)
 - **Reference:** R. Krishnamurthy and R. Taylor, AIChE J. 31 449-456 (1985), doi:10.1002/aic.690310312 (Part I, the model; journal page = PDF page + 448) and AIChE J. 31 456-465 (1985), doi:10.1002/aic.690310313 (Part II, comparison with experiment; journal page = PDF page + 455). Read from: R. Taylor and R. Krishna, Multicomponent Mass Transfer, Wiley (1993), Example 8.8.1, pp. 216-219. Dribika and Sandall (1979), Krishna and Standart, Toor, Stewart and Prober and the other works the papers cite are cited as the papers cite them; the originals were not consulted.
 - **Data:** the printed inputs and outputs of Example 8.8.1, Part II's Table 1 diameter, Table 2 averages and correlation constants, read as strings; DIGITISED points of Part II Fig. 3 (run R1, and R4 and R9 at 30 cm), labelled as such; independent check values. Each file has a provenance sidecar. The claims using measured data compare increments digitised from Fig. 3; no agreement with the measurements is claimed.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
