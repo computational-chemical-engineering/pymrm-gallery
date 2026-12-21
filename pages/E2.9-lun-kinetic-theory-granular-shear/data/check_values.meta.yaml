@@ -1,0 +1,35 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (collision integrals and curve fits, d3 and d4 roots, fit deviations, R at given e, section 3.3 comparisons, section 4 closures, the CHOSEN Couette problem by solve_bvp and its linearisation)"
+status: complete
+
+source:
+  authors: ["Lun, C. K. K.", "Savage, S. B.", "Jeffrey, D. J.", "Chepurniy, N."]
+  year: 1984
+  container: "Journal of Fluid Mechanics 140, 223-256"
+  doi: 10.1017/S0022112084000586
+  access: >
+    The equations are those of Lun, Savage, Jeffrey and Chepurniy (1984): eqs 3.3 and 3.8-3.17 (pp. 228-230), the
+    section 3.3 restatements of other theories (eqs 3.24-3.27, 3.41, 3.50, 3.56-3.60; pp. 232-242) and the section 4
+    closures (eqs 4.9-4.28, 4.41; pp. 247-254), with the page's stated readings (CHOSEN: the full unit sphere and
+    3^(1/2) in eqs 3.10-3.11, |p_xy*| in eq 3.17, 1/sigma in eq 4.41, the scan R in [0.01, 100], and the plane Couette
+    problem with e = 0.9, nu_h = 0.5, H = 10 sigma, wall temperature 0.9 and 0.99 of the homogeneous one). The values
+    are computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script e29_check_values.py (numpy and scipy: erfc, leggauss, brentq, minimize_scalar (bounded), solve_bvp, quad; no pymrm, no page code), 2026-12-20"
+  date: 2026-12-20
+  estimated_error: "none beyond floating point for the closed-form and fit rows; quadrature rows about 3e-14 relative; rows from optimisers, root finds and solve_bvp carry their own error, stated in each row's rtol"
+
+conditions: >
+  Rows S3_ are section 3 (exact integrals by quadrature over the unit sphere, fits, series coefficients, roots, the
+  largest relative deviation of each fit on R in [0.01, 100] and where it lies, R at e = 0, 0.9 and -0.5), CMP_ the
+  section 3.3 comparisons at nu = 0.5, S4_ the section 4 closures in simple shear and the Fig. 18 peak heights, BVP_
+  the CHOSEN plane Couette problem (solve_bvp, tol 1e-10) and its linearised closed form.
+
+columns:
+  - {name: name, unit: "-", description: "quantity; every row is dimensionless"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

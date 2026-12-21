@@ -1,21 +1,45 @@
 id: E2.9
 section: E
-title: Two-fluid / KTGF (reference only)
-catalog_reference: Lun et al. (1984); Gidaspow (1994)
+title: Lun-Savage-Jeffrey-Chepurniy kinetic theory of granular shear flow
+catalog_reference: J. Fluid Mech. 140 (1984)
+source_decision: 'DECIDED BY THE PLANNER 2026-12-20 FROM THE PAGE IMAGES (150 DPI ALL 34 PAGES; 300 DPI FOR EQS
+  3.10-3.17 PP. 229-230 AND P. 235; FIGS 1 AND 18 DIGITISED AT 300 DPI). ORIGIN: LUN, SAVAGE, JEFFREY AND CHEPURNIY,
+  J. FLUID MECH. 140 (1984) 223-256 [PAGE = PDF + 222], ALONE: SECTION 3 (AD HOC PAIR FUNCTION, COLLISION INTEGRALS
+  3.10-3.11, CURVE FITS 3.12-3.16 WITH D3 = 20.6474, D4 = 0.888348, E(R) 3.17, "R > 2.73", "3 SIGNIFICANT FIGURES"),
+  SECTION 3.3 (OGAWA ET AL., SHEN, JENKINS AND SAVAGE, CHAPMAN-ENSKOG AS RESTATED, WITH 1.303, 0.648, 0.398, 1.83),
+  SECTION 4 (CLOSURES 4.5-4.28, INSTABILITY 4.29-4.37, COLLISION FREQUENCY 4.38-4.42). GIDASPOW (1994) DROPPED: A
+  TWO-FLUID MODEL IS NOT NEEDED BY A 1-D PAGE, AND EVERY EQUATION USED IS PRINTED IN LUN ET AL. CITED, NOT CONSULTED:
+  SAVAGE AND JEFFREY (1981), JENKINS AND SAVAGE (1983), OGAWA ET AL. (1980), SHEN (1981), CARNAHAN AND STARLING
+  (1969), CHAPMAN AND COWLING (1970; ON DISK, NOT USED), DAVIS (1973), CAMPBELL AND BRENNEN (1982). DATA: SAVAGE AND
+  SAYED (1980, EUROMECH 133 PRESENTATION) ONLY AS FIGURE POINTS, E NOT MEASURED; NOT USED. NOTHING WAITS FOR A PAPER.
+  STRUCTURES S3, S10.'
+structures: [S3, S10]
+status: planned
+reference:
+  authors:
+  - Lun, C. K. K.
+  - Savage, S. B.
+  - Jeffrey, D. J.
+  - Chepurniy, N.
+  year: 1984
+  title: 'Kinetic theories for granular flow: inelastic particles in Couette flow and slightly inelastic particles in
+    a general flowfield'
+  container: Journal of Fluid Mechanics 140 223-256
+  doi: 10.1017/S0022112084000586
+paper_identified_by: 'Title page read on the page image 2026-12-20: "J. Fluid Mech. (1984), vol. 140, pp. 223-256",
+  "C. K. K. LUN, S. B. SAVAGE, D. J. JEFFREY AND N. CHEPURNIY", Faculty of Engineering, McGill University, Montreal,
+  received 22 June 1983. DOI printed in the margin stamp of every page. The case file had an empty reference, no
+  structures and status needs-paper for Gidaspow (1994).'
+blocker: null
+notes: 'Not stated (ledger X1-X8): wall conditions beyond the tacit no-slip and zero fluctuation flux (p. 242), the
+  shear-cell gap, any tabulated value, the quadrature behind the fits, Savage and Sayed numbers, the instability onset.
+  Misprints (M1-M10): (3.13)-(3.14) not O(R^4) as printed; (3.11) 3^(1/3) for 3^(1/2); theta limits of (3.10)-(3.11);
+  "R > 2.73" an upper bound; (3.17) sign; (4.33) sign; (3.55) skipped; (4.39)/(4.41) not dimensionless; Figs 15/16
+  captions; Shen (3.41) lacks the 5/4 of (3.38)-(3.39). Gidaspow (1994) dropped (see source_decision).'
 priority: P3
 tier: T1
-structures: ''
-status: needs-paper
-reference: {}
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Lun1984-kinetic-theories-granular-flow-JFM140-223.pdf
   open_access: null
   checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Gidaspow (1994), Multiphase flow and fluidization, is not on disk (Zotero ETYE7UDW has a remote
-    link only, checked 2026-11-19). Lun et al. (1984) arrived.
-  artifacts: []
-notes: 'Partially sourced: Lun 1984 on disk; Gidaspow 1994 still needed.'
-updated: '2026-11-19'
+updated: '2026-12-20'
