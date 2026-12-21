@@ -5450,6 +5450,44 @@ models:
       and Mathur, King and the data sources are cited as the papers cite them, not consulted. pymrm solves the acceleration zone. The main developed-zone, corner, eq 11 and 1989 model results use closed forms; one validation checks the developed-zone closed form by quadrature and a fixed point.
     related: [E2.4, E2.1, E2.3, E1.6, A1.8, A1.5]
 
+  - id: E2.9
+    slug: lun-kinetic-theory-granular-shear
+    title: "Lun et al. kinetic theory of granular shear flow: the printed curve fits miss the collision integrals by up to 7 %"
+    description: >
+      Lun, Savage, Jeffrey and Chepurniy evaluate the collisional stresses and the dissipation of inelastic spheres in
+      simple shear as integrals over the collision sphere and replace them by curve fits said to hold to three
+      significant figures. The fits reproduce the exact small-R series through R^3 and match the large-R limits to the precision of the printed fit
+      constants, but for R from 0.01 to 100 they miss the integrals by up to 6.7 % <!-- claim: maxrel_gam --> for the dissipation and 1.7 % <!-- claim: maxrel_pxy --> for the
+      shear stress, beyond three significant figures, read as a relative deviation of at most half a percent (CHOSEN). The restitution coefficient reaches
+      zero at R = 2.78 <!-- claim: R_e0_fit --> from the fits and R = 2.96 <!-- claim: R_e0_exact --> from the integrals,
+      neither the printed value. The checked identities among the section 4 closures (eqs 4.14-4.28) agree to round-off. At the four tested restitution values, the sampled slopes of tan phi_D above nu = 0.3
+      are positive, consistent with the rise the paper reports and attributes to a failure of the model at large nu. With its closures, pymrm solves a sheared granular layer between walls held below
+      the homogeneous granular temperature, a case the paper does not pose, under that chosen wall condition, at a solids fraction in the range where the paper attributes the rise of tan phi_D with nu to "a failure of the present model at large ν" (p. 254).
+    section: E
+    status: published
+    page: pages/E2.9-lun-kinetic-theory-granular-shear/
+    page: pages/E2.9-lun-kinetic-theory-granular-shear/
+    tier: T1
+    priority: P3
+    structures: [S3, S10]
+    phases: [gas-solid]
+    predicts:
+      - collisional stresses and dissipation of inelastic spheres in simple shear, from the integrals and the curve fits
+      - the relation between the shear rate ratio R and the restitution coefficient, and the dynamic friction angle
+      - temperature and solids-fraction profiles of a sheared granular layer between walls held at a chosen temperature
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, find_roots, observed_orders]
+    reference:
+      authors: ["Lun, C. K. K.", "Savage, S. B.", "Jeffrey, D. J.", "Chepurniy, N."]
+      year: 1984
+      container: "Journal of Fluid Mechanics 140, 223-256"
+      doi: 10.1017/S0022112084000586
+    data: {tier: 6, method: stated, status: complete}
+    note: >
+      Equations and selected numbers stated in the text were read from the page images. No figure is digitised. Savage and
+      Jeffrey, Jenkins and Savage, Ogawa et al., Shen, Carnahan and Starling, Chapman and Cowling and the Savage and
+      Sayed shear-cell data are cited as the paper cites them, not consulted. pymrm solves only the wall-bounded layer; the rest is quadrature and algebra.
+    related: [E2.1, E2.2, E2.3, E2.4, E2.7, J3.6, B1.1]
+
   # ---------------------------------------------------------------- section F
   - id: F1.1
     slug: akita-yoshida-bubble-column
@@ -5986,6 +6024,43 @@ models:
     data: {tier: 6, method: table, status: complete}
     page: pages/F3.3-decoursey-danckwerts-enhancement/
     related: [F3.1, F3.2, F3.4, F3.5]
+
+  - id: F3.6
+    slug: krishnamurthy-taylor-wetted-wall-sections
+    title: "Rate-based sections of a ternary wetted-wall column (Krishnamurthy and Taylor 1985)"
+    description: >
+      The nonequilibrium stage model without stage efficiencies: Maxwell-Stefan film fluxes by the
+      Krishna-Standart matrix solution, the linearized theory and a finite-volume film, at the printed
+      benzene-toluene-ethylbenzene wetted-wall sample point. It then uses those inputs to build a column of
+      rate-based sections and measures the convergence orders of the section rules.
+    section: F
+    status: published
+    tier: T1
+    priority: P2
+    structures: [S7, S9]
+    phases: [gas-liquid]
+    reference:
+      authors: ["Krishnamurthy, R.", "Taylor, R."]
+      year: 1985
+      container: "AIChE Journal 31(3) 449-456"
+      doi: 10.1002/aic.690310312
+    reference_secondary:
+      authors: ["Krishnamurthy, R.", "Taylor, R."]
+      year: 1985
+      container: "AIChE Journal 31(3) 456-465"
+      doi: 10.1002/aic.690310313
+    reference_read_from:
+      authors: ["Taylor, R.", "Krishna, R."]
+      year: 1993
+      container: "Multicomponent Mass Transfer, Wiley, ISBN 0-471-57417-1"
+      doi: null
+      note: >
+        Example 8.8.1 (pp. 216-219) prints the film calculation at the Dribika-Sandall sample point the page uses; read from page images.
+    predicts: [multicomponent film fluxes, component mass transfer coefficients, section point efficiencies, column composition profile]
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.find_roots]
+    data: {tier: 6, method: table, status: complete, note: "printed Example 8.8.1 numbers and Part II table entries; Part II Fig. 3 run R1 points digitised and labelled (tier 4)"}
+    page: pages/F3.6-krishnamurthy-taylor-wetted-wall-sections/
+    related: [A4.8, A4.9, A4.2, F3.5]
 
   # ---------------------------------------------------------------- section G
   - id: G1.1

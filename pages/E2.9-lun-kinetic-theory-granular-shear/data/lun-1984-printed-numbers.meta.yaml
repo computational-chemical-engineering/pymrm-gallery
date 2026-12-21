@@ -1,0 +1,38 @@
+dataset_id: lun-1984-printed-numbers
+title: Lun, Savage, Jeffrey and Chepurniy (1984), the constants and numbers printed in sections 3 and 4, as printed
+status: complete
+source:
+  authors: ["Lun, C. K. K.", "Savage, S. B.", "Jeffrey, D. J.", "Chepurniy, N."]
+  year: 1984
+  title: "Kinetic theories for granular flow: inelastic particles in Couette flow and slightly inelastic particles in a general flowfield"
+  container: "Journal of Fluid Mechanics 140, 223-256"
+  doi: 10.1017/S0022112084000586
+  pages: "eqs 3.13-3.16 and the R > 2.73 sentence p. 230; 1.303, 0.648, 0.398, 0.5, 0.64, 0.74 and eq 3.27 p. 233; eq 3.41 p. 237; eq 3.50 and R = 1.83 p. 238; e = 0.9 p. 240; eqs 3.56, 3.58 p. 242; nu = 0.2 p. 244; nu > 0.3 and e = 0.8 p. 254 (PDF page = journal page - 222)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Numbers and fit constants stated in the text and the equations. The paper prints no table; every curve is a
+    figure. No figure is digitised for this page.
+acquisition:
+  method: stated
+  date: 2026-12-20
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 150 and 300 dpi (planner) and at 300 dpi and 110 dpi (builder); every entry read
+    on the page image; the text layer was used only to locate passages. Fractions are kept as printed (2574/7,
+    285/8008, ...). Section numbers in the column where are the paper's.
+  operator: "Claude Opus 5.5 (planner and builder), 2026-12-20"
+  estimated_error: "half a unit of the last printed digit for decimal entries; fractions exact as printed"
+use: >
+  Every printed-number verdict of the page rests on these strings, read with dtype=str so that half a unit of the
+  last digit can be taken. The fit constants enter the page's functions only from this file.
+columns:
+- {name: name, unit: "-", description: "the page's key for the entry"}
+- {name: printed, unit: "-", description: "as printed (string; a fraction p/q where the paper prints one)"}
+- {name: where, unit: "-", description: "equation or section where it is printed"}
+- {name: page, unit: "-", description: "journal page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.

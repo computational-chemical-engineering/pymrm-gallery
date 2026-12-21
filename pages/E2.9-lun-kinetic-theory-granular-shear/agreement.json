@@ -1,0 +1,1015 @@
+{
+  "page": "E2.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "d3_root": {
+      "kind": "value",
+      "value": 20.647396160978357,
+      "rtol": 1e-09
+    },
+    "d4_root_small": {
+      "kind": "value",
+      "value": 0.8883477153513006,
+      "rtol": 1e-09
+    },
+    "d4_root_large": {
+      "kind": "value",
+      "value": 17.552250060130003,
+      "rtol": 1e-09
+    },
+    "c8_c2": {
+      "kind": "value",
+      "value": -0.00172598255669188,
+      "rtol": 1e-09
+    },
+    "e_printed_273": {
+      "kind": "value",
+      "value": 1.9811403998722126,
+      "rtol": 1e-09
+    },
+    "gam_small_R": {
+      "kind": "value",
+      "value": 1.3029400317411195,
+      "rtol": 1e-09
+    },
+    "ogawa_coef_064": {
+      "kind": "value",
+      "value": 0.6477494298021604,
+      "rtol": 1e-09
+    },
+    "ogawa_coef_074": {
+      "kind": "value",
+      "value": 0.397951477104218,
+      "rtol": 1e-09
+    },
+    "ogawa_ratio_064": {
+      "kind": "value",
+      "value": 0.49714446868024503,
+      "rtol": 1e-09
+    },
+    "ogawa_ratio_074": {
+      "kind": "value",
+      "value": 0.3054257812406264,
+      "rtol": 1e-09
+    },
+    "ogawa_R0_064": {
+      "kind": "value",
+      "value": 4.511998684004883,
+      "rtol": 1e-09
+    },
+    "ogawa_R0_074": {
+      "kind": "value",
+      "value": 4.29884430049616,
+      "rtol": 1e-09
+    },
+    "shen_R0_064": {
+      "kind": "value",
+      "value": 2.0843168586528793,
+      "rtol": 1e-09
+    },
+    "shen_R0_074": {
+      "kind": "value",
+      "value": 2.0344879267691725,
+      "rtol": 1e-09
+    },
+    "shen_R0_064_derived": {
+      "kind": "value",
+      "value": 2.3303370912983294,
+      "rtol": 1e-09
+    },
+    "shen_R0_074_derived": {
+      "kind": "value",
+      "value": 2.2746266518292417,
+      "rtol": 1e-09
+    },
+    "js_R0": {
+      "kind": "value",
+      "value": 1.8257418583505538,
+      "rtol": 1e-09
+    },
+    "ce_ratio_nu0.2": {
+      "kind": "value",
+      "value": 1.158871085907148,
+      "rtol": 1e-09
+    },
+    "ce_ratio_nu0.3": {
+      "kind": "value",
+      "value": 0.9927009115223362,
+      "rtol": 1e-09
+    },
+    "ce_ratio_nu0.5": {
+      "kind": "value",
+      "value": 0.8805686404030298,
+      "rtol": 1e-09
+    },
+    "g0_over_chi0_nu0.6": {
+      "kind": "value",
+      "value": 2.6339275393590045,
+      "rtol": 1e-09
+    },
+    "F_05": {
+      "kind": "value",
+      "value": 18.46408462185898,
+      "rtol": 1e-09
+    },
+    "R_05": {
+      "kind": "value",
+      "value": 0.6142769407862998,
+      "rtol": 1e-09
+    },
+    "tanphi_05": {
+      "kind": "value",
+      "value": 0.2925059065044241,
+      "rtol": 1e-09
+    },
+    "peak18_05": {
+      "kind": "value",
+      "value": 1.7762403169821703,
+      "rtol": 1e-09
+    },
+    "peak18_03": {
+      "kind": "value",
+      "value": 1.7233627109112133,
+      "rtol": 1e-09
+    },
+    "peak18_js": {
+      "kind": "value",
+      "value": 2.025599349059183,
+      "rtol": 1e-09
+    },
+    "Sp": {
+      "kind": "value",
+      "value": 0.04345824849539226,
+      "rtol": 1e-09
+    },
+    "ell": {
+      "kind": "value",
+      "value": 7.316327630226299,
+      "rtol": 1e-09
+    },
+    "pi_ell": {
+      "kind": "value",
+      "value": 22.98492113437496,
+      "rtol": 1e-09
+    },
+    "maxrel_gam": {
+      "kind": "value",
+      "value": 0.06669909440968946,
+      "rtol": 1e-06
+    },
+    "maxrel_pxy": {
+      "kind": "value",
+      "value": 0.01719637346925129,
+      "rtol": 1e-06
+    },
+    "maxrel_gam_d4large": {
+      "kind": "value",
+      "value": 0.013343787390715178,
+      "rtol": 1e-06
+    },
+    "maxrel_pyy_RA": {
+      "kind": "value",
+      "value": 0.011055024107628486,
+      "rtol": 1e-06
+    },
+    "maxrel_pzz_RA": {
+      "kind": "value",
+      "value": 0.032238927083417024,
+      "rtol": 1e-06
+    },
+    "maxrel_pyy_RA2": {
+      "kind": "value",
+      "value": 0.08858433435228896,
+      "rtol": 1e-06
+    },
+    "maxrel_pzz_RA2": {
+      "kind": "value",
+      "value": 0.04763150740170374,
+      "rtol": 1e-06
+    },
+    "maxrel_pyy_RB": {
+      "kind": "value",
+      "value": 0.02446705488874712,
+      "rtol": 1e-06
+    },
+    "maxrel_pzz_RB": {
+      "kind": "value",
+      "value": 0.012216724321332806,
+      "rtol": 1e-06
+    },
+    "maxrel_pyy_RC": {
+      "kind": "value",
+      "value": 0.009432092896886068,
+      "rtol": 1e-06
+    },
+    "maxrel_pzz_RC": {
+      "kind": "value",
+      "value": 0.001813878959993076,
+      "rtol": 1e-06
+    },
+    "maxrel_pyy_RD": {
+      "kind": "value",
+      "value": 0.021125820876447543,
+      "rtol": 1e-06
+    },
+    "maxrel_pzz_RD": {
+      "kind": "value",
+      "value": 0.02269785332076879,
+      "rtol": 1e-06
+    },
+    "R_e0_exact": {
+      "kind": "value",
+      "value": 2.9588353456048937,
+      "rtol": 1e-06
+    },
+    "R_e0_fit": {
+      "kind": "value",
+      "value": 2.7822935752711246,
+      "rtol": 1e-06
+    },
+    "R_e09_exact": {
+      "kind": "value",
+      "value": 0.5991393754864329,
+      "rtol": 1e-06
+    },
+    "R_e09_fit": {
+      "kind": "value",
+      "value": 0.5991065720284735,
+      "rtol": 1e-06
+    },
+    "R_em05_exact": {
+      "kind": "value",
+      "value": 5.535932634737718,
+      "rtol": 1e-06
+    },
+    "R_em05_fit": {
+      "kind": "value",
+      "value": 4.708608373784946,
+      "rtol": 1e-06
+    },
+    "R_em08_exact": {
+      "kind": "value",
+      "value": 10.000962563549567,
+      "rtol": 1e-06
+    },
+    "R_em08_fit": {
+      "kind": "value",
+      "value": 7.6966187434268045,
+      "rtol": 1e-06
+    },
+    "argmin_tanphi_e0.95": {
+      "kind": "value",
+      "value": 0.21760856219777372,
+      "rtol": 1e-06
+    },
+    "argmin_tanphi_e0.9": {
+      "kind": "value",
+      "value": 0.21814315633611212,
+      "rtol": 1e-06
+    },
+    "argmin_tanphi_e0.8": {
+      "kind": "value",
+      "value": 0.22001914455020438,
+      "rtol": 1e-06
+    },
+    "argmin_tanphi_e0.6": {
+      "kind": "value",
+      "value": 0.22676203510211038,
+      "rtol": 1e-06
+    },
+    "nu_c": {
+      "kind": "value",
+      "value": 0.15568851209768578,
+      "rtol": 1e-06
+    },
+    "nubar": {
+      "kind": "value",
+      "value": 0.5141889480115804,
+      "rtol": 1e-06
+    },
+    "U_over_Uh": {
+      "kind": "value",
+      "value": 0.9407458744586336,
+      "rtol": 1e-06
+    },
+    "q0": {
+      "kind": "value",
+      "value": 0.003988989442531437,
+      "rtol": 1e-06
+    },
+    "c14_ratio": {
+      "kind": "value",
+      "value": 1.2604566654056981,
+      "rtol": 1e-06
+    },
+    "lin_gap09": {
+      "kind": "value",
+      "value": 0.03937789798074436,
+      "rtol": 1e-06
+    },
+    "lin_gap099": {
+      "kind": "value",
+      "value": 0.003876983896574438,
+      "rtol": 1e-06
+    },
+    "maxrel_gam_atR": {
+      "kind": "value",
+      "value": 4.260884822844036,
+      "rtol": 0.0001,
+      "note": "location of a maximum"
+    },
+    "maxrel_pxy_atR": {
+      "kind": "value",
+      "value": 7.0976791936568,
+      "rtol": 0.0001,
+      "note": "location of a maximum"
+    },
+    "maxrel_gam_d4large_atR": {
+      "kind": "value",
+      "value": 7.470816167557734,
+      "rtol": 0.0001,
+      "note": "location of a maximum"
+    },
+    "tanphi_mean_minus_tau": {
+      "kind": "value",
+      "value": 0.0009910809132181453,
+      "rtol": 0.0001,
+      "note": "a difference at n = 1600"
+    },
+    "c1_gam_margin": {
+      "kind": "bound",
+      "value": 0.061699094409689466,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "largest deviation of eq 3.16 minus 5e-3; threshold fixed before the run (CHOSEN)"
+    },
+    "c2_pxy_margin": {
+      "kind": "bound",
+      "value": 0.01219637346925129,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "largest deviation of eq 3.15 minus 5e-3; threshold fixed before the run (CHOSEN)"
+    },
+    "c3_d3_margin": {
+      "kind": "bound",
+      "value": 4.6160978355419504e-05,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "half unit of the printed d3 minus |root - printed|"
+    },
+    "c3_d4_margin": {
+      "kind": "bound",
+      "value": 2.1535130061095484e-07,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "half unit of the printed d4 minus |root - printed|"
+    },
+    "c4_series_gap": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "fit series against the exact series through R^3, any d (transcription check)"
+    },
+    "c5_fit_excess": {
+      "kind": "bound",
+      "value": 0.047293575271124766,
+      "min": 0.02,
+      "basis": "chosen",
+      "note": "R(e = 0) of the fits minus 2.735; threshold fixed before the run (CHOSEN)"
+    },
+    "c5_exact_excess": {
+      "kind": "bound",
+      "value": 0.22383534560489382,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "R(e = 0) of the integrals minus 2.735; threshold fixed before the run (CHOSEN)"
+    },
+    "c6_gap": {
+      "kind": "bound",
+      "value": 0.17654177033376905,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "R(e = 0) integrals minus fits; threshold fixed before the run (CHOSEN)"
+    },
+    "c8_margin": {
+      "kind": "bound",
+      "value": 0.0016259825566918799,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "|R^2 coefficient of eq 3.13| minus 1e-4; threshold fixed before the run (CHOSEN)"
+    },
+    "c8_rc_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "reading RC against both exact R^4 coefficients"
+    },
+    "c9_margin_1303": {
+      "kind": "bound",
+      "value": 0.00044003174111956157,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "half unit minus |computed - printed|"
+    },
+    "c9_margin_ogawa_064": {
+      "kind": "bound",
+      "value": 0.00024942980216041645,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "half unit minus |computed - printed|"
+    },
+    "c9_margin_ogawa_074": {
+      "kind": "bound",
+      "value": 0.0004514771042180006,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "half unit minus |computed - printed|"
+    },
+    "c9_margin_js": {
+      "kind": "bound",
+      "value": 0.0007418583505537325,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "half unit minus |computed - printed|"
+    },
+    "c10_identity_gap": {
+      "kind": "bound",
+      "value": 1.0658141036401503e-14,
+      "max": 1e-13,
+      "basis": "identity",
+      "note": "section 4 sums and ratios (transcription check)"
+    },
+    "c11_min_slope": {
+      "kind": "bound",
+      "value": 0.03074156348990751,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smallest d tan phi_D/d nu on [0.3, 0.6], four e; threshold fixed before the run (CHOSEN)"
+    },
+    "c13_maxdev": {
+      "kind": "bound",
+      "value": 9.43689570931383e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "adiabatic walls give the homogeneous state (transcription check)"
+    },
+    "c15_identity_gap": {
+      "kind": "bound",
+      "value": 1.0436096431476471e-14,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "S' against (2 tau/mu_s)(d tan phi_D/d nu)|d nu/dT|"
+    },
+    "v1_gap": {
+      "kind": "bound",
+      "value": 8.393286066166183e-14,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "two quadrature routes and grid doubling"
+    },
+    "v2_gap": {
+      "kind": "bound",
+      "value": 2.3148666046690636e-05,
+      "max": 0.0001,
+      "basis": "theory",
+      "note": "R = 1000 against the limits; tail 1/R^2"
+    },
+    "v3_gap": {
+      "kind": "bound",
+      "value": 5.35716367575656e-05,
+      "max": 0.005,
+      "basis": "theory",
+      "note": "series against quadrature, Richardson in R^2"
+    },
+    "companion_max": {
+      "kind": "bound",
+      "value": 2.5883934459504614e-12,
+      "max": 1e-10,
+      "basis": "chosen",
+      "note": "discrete energy balance over max|q|, every level; threshold fixed before the run (CHOSEN)"
+    },
+    "finest_diff_over_floor": {
+      "kind": "bound",
+      "value": 940668.125,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "finest ladder difference over the Newton restart change"
+    },
+    "c17_gap_nubar": {
+      "kind": "bound",
+      "value": 1.8818280267396403e-13,
+      "max": 1e-09,
+      "basis": "chosen",
+      "note": "Richardson(800, 1600) against solve_bvp; threshold fixed before the run (CHOSEN)"
+    },
+    "c17_gap_U": {
+      "kind": "bound",
+      "value": 3.290701044988964e-12,
+      "max": 1e-09,
+      "basis": "chosen",
+      "note": "Richardson(800, 1600) against solve_bvp; threshold fixed before the run (CHOSEN)"
+    },
+    "c17_gap_Tc": {
+      "kind": "bound",
+      "value": 2.90878432451791e-14,
+      "max": 1e-09,
+      "basis": "chosen",
+      "note": "Richardson(800, 1600) against solve_bvp; threshold fixed before the run (CHOSEN)"
+    },
+    "c14_margin": {
+      "kind": "bound",
+      "value": 0.16045666540569803,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "(T_h - T(H/2))/(T_h - T_w) minus 1.1; threshold fixed before the run (CHOSEN)"
+    },
+    "c19_ratio": {
+      "kind": "bound",
+      "value": 10.156838158532782,
+      "min": 8.0,
+      "max": 12.0,
+      "basis": "theory",
+      "note": "first order of the linearisation in (theta - 1); window fixed before the run"
+    },
+    "order_min_nubar": {
+      "kind": "bound",
+      "value": 1.9837923507325768,
+      "min": 1.95,
+      "basis": "theory",
+      "note": "second-order scheme, four finest triples"
+    },
+    "order_max_nubar": {
+      "kind": "bound",
+      "value": 1.997948979276551,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "second-order scheme, four finest triples"
+    },
+    "order_min_U": {
+      "kind": "bound",
+      "value": 1.9838725203925203,
+      "min": 1.95,
+      "basis": "theory",
+      "note": "second-order scheme, four finest triples"
+    },
+    "order_max_U": {
+      "kind": "bound",
+      "value": 1.9979591303333037,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "second-order scheme, four finest triples"
+    },
+    "order_min_Tc": {
+      "kind": "bound",
+      "value": 2.0010843371583693,
+      "min": 1.95,
+      "basis": "theory",
+      "note": "second-order scheme, four finest triples"
+    },
+    "order_max_Tc": {
+      "kind": "bound",
+      "value": 2.0084892172304363,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "second-order scheme, four finest triples"
+    }
+  },
+  "quoted": {
+    "maxrel_gam": [
+      "7 %"
+    ]
+  },
+  "breaks": {
+    "d3_root": [
+      "eq 3.15: 285/8000 for 285/8008"
+    ],
+    "d4_root_small": [
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280"
+    ],
+    "d4_root_large": [
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280"
+    ],
+    "c8_c2": [
+      "C8 check only: eq 3.13 read with rho^2",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "e_printed_273": [
+      "eq 3.15: 285/8000 for 285/8008",
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280",
+      "d4 = the other root of its condition",
+      "C7 check only: eq 3.17 with |p*_xy|"
+    ],
+    "gam_small_R": [
+      "eq 3.11: 3^(1/3) as printed"
+    ],
+    "ogawa_coef_064": [
+      "Ogawa et al.: psi1 for psi3",
+      "comparison nu 0.55 for 0.5",
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "ogawa_coef_074": [
+      "Ogawa et al.: psi1 for psi3",
+      "comparison nu 0.55 for 0.5",
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "ogawa_ratio_064": [
+      "eq 3.11: 3^(1/3) as printed",
+      "Ogawa et al.: psi1 for psi3",
+      "comparison nu 0.55 for 0.5",
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "ogawa_ratio_074": [
+      "eq 3.11: 3^(1/3) as printed",
+      "Ogawa et al.: psi1 for psi3",
+      "comparison nu 0.55 for 0.5",
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "ogawa_R0_064": [
+      "comparison nu 0.55 for 0.5"
+    ],
+    "ogawa_R0_074": [
+      "comparison nu 0.55 for 0.5"
+    ],
+    "shen_R0_064": [
+      "comparison nu 0.55 for 0.5"
+    ],
+    "shen_R0_074": [
+      "comparison nu 0.55 for 0.5"
+    ],
+    "shen_R0_064_derived": [
+      "comparison nu 0.55 for 0.5"
+    ],
+    "shen_R0_074_derived": [
+      "comparison nu 0.55 for 0.5"
+    ],
+    "js_R0": [
+      "eq 3.50: 3 for 10/3"
+    ],
+    "ce_ratio_nu0.2": [
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "ce_ratio_nu0.3": [
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "ce_ratio_nu0.5": [
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "g0_over_chi0_nu0.6": [
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "F_05": [
+      "comparison nu 0.55 for 0.5",
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "R_05": [
+      "comparison nu 0.55 for 0.5",
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "tanphi_05": [
+      "comparison nu 0.55 for 0.5",
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "peak18_05": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "Fig. 18 e = 0.9 for 0.8"
+    ],
+    "peak18_03": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "Fig. 18 e = 0.9 for 0.8"
+    ],
+    "peak18_js": [
+      "eq 3.50: 3 for 10/3",
+      "Fig. 18 e = 0.9 for 0.8"
+    ],
+    "Sp": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "768/(25 pi) dropped from mu_s in the energy source",
+      "homogeneous state nu_h = 0.18"
+    ],
+    "ell": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "eq 4.21: 64/25 for 64/(25 pi)",
+      "768/(25 pi) dropped from mu_s in the energy source"
+    ],
+    "pi_ell": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "eq 4.21: 64/25 for 64/(25 pi)",
+      "768/(25 pi) dropped from mu_s in the energy source"
+    ],
+    "maxrel_gam": [
+      "scan only R <= 0.5 and R >= 40",
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280",
+      "eq 3.11: 3^(1/3) as printed",
+      "d4 = the other root of its condition"
+    ],
+    "maxrel_pxy": [
+      "scan only R <= 0.5 and R >= 40",
+      "eq 3.15: 285/8000 for 285/8008"
+    ],
+    "maxrel_gam_d4large": [
+      "scan only R <= 0.5 and R >= 40",
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280",
+      "eq 3.11: 3^(1/3) as printed"
+    ],
+    "maxrel_pyy_RA": [
+      "scan only R <= 0.5 and R >= 40",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "maxrel_pzz_RA": [
+      "scan only R <= 0.5 and R >= 40",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "maxrel_pyy_RA2": [
+      "scan only R <= 0.5 and R >= 40",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "maxrel_pzz_RA2": [
+      "scan only R <= 0.5 and R >= 40",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "maxrel_pyy_RB": [
+      "scan only R <= 0.5 and R >= 40",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "maxrel_pzz_RB": [
+      "scan only R <= 0.5 and R >= 40",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "maxrel_pyy_RC": [
+      "scan only R <= 0.5 and R >= 40",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "maxrel_pzz_RC": [
+      "scan only R <= 0.5 and R >= 40",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "maxrel_pyy_RD": [
+      "scan only R <= 0.5 and R >= 40",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "maxrel_pzz_RD": [
+      "scan only R <= 0.5 and R >= 40",
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "R_e0_exact": [
+      "eq 3.11: 3^(1/3) as printed",
+      "e(R) from the first terms (3.47)-(3.49) in both routes"
+    ],
+    "R_e0_fit": [
+      "eq 3.15: 285/8000 for 285/8008",
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280",
+      "e(R) from the first terms (3.47)-(3.49) in both routes",
+      "d4 = the other root of its condition"
+    ],
+    "R_e09_exact": [
+      "eq 3.11: 3^(1/3) as printed",
+      "e(R) from the first terms (3.47)-(3.49) in both routes"
+    ],
+    "R_e09_fit": [
+      "eq 3.16: 9/208 for 9/280",
+      "e(R) from the first terms (3.47)-(3.49) in both routes",
+      "d4 = the other root of its condition"
+    ],
+    "R_em05_exact": [
+      "eq 3.11: 3^(1/3) as printed",
+      "e(R) from the first terms (3.47)-(3.49) in both routes"
+    ],
+    "R_em05_fit": [
+      "eq 3.15: 285/8000 for 285/8008",
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280",
+      "e(R) from the first terms (3.47)-(3.49) in both routes",
+      "d4 = the other root of its condition"
+    ],
+    "R_em08_exact": [
+      "e(R) from the first terms (3.47)-(3.49) in both routes"
+    ],
+    "R_em08_fit": [
+      "eq 3.15: 285/8000 for 285/8008",
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280",
+      "e(R) from the first terms (3.47)-(3.49) in both routes",
+      "d4 = the other root of its condition"
+    ],
+    "argmin_tanphi_e0.95": [
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "argmin_tanphi_e0.9": [
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "argmin_tanphi_e0.8": [
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "argmin_tanphi_e0.6": [
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "nu_c": [
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "nubar": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "eq 4.21: 64/25 for 64/(25 pi)",
+      "homogeneous state nu_h = 0.18",
+      "pymrm route only: source x (1 + h/H)",
+      "pymrm route only: k_nu = 0"
+    ],
+    "U_over_Uh": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "eq 4.21: 64/25 for 64/(25 pi)",
+      "homogeneous state nu_h = 0.18",
+      "pymrm route only: source x (1 + h/H)",
+      "pymrm route only: k_nu = 0"
+    ],
+    "q0": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "eq 4.21: 64/25 for 64/(25 pi)",
+      "homogeneous state nu_h = 0.18",
+      "pymrm route only: source x (1 + h/H)",
+      "pymrm route only: k_nu = 0"
+    ],
+    "c14_ratio": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "eq 4.21: 64/25 for 64/(25 pi)",
+      "homogeneous state nu_h = 0.18",
+      "pymrm route only: source x (1 + h/H)",
+      "pymrm route only: k_nu = 0"
+    ],
+    "lin_gap09": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "eq 4.21: 64/25 for 64/(25 pi)",
+      "homogeneous state nu_h = 0.18",
+      "pymrm route only: source x (1 + h/H)",
+      "pymrm route only: k_nu = 0",
+      "pymrm route only: finest level solved at n = 800",
+      "linear closed form with cosh (sign of S' flipped)"
+    ],
+    "lin_gap099": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "eq 4.21: 64/25 for 64/(25 pi)",
+      "homogeneous state nu_h = 0.18",
+      "pymrm route only: source x (1 + h/H)",
+      "pymrm route only: k_nu = 0",
+      "linear closed form with cosh (sign of S' flipped)"
+    ],
+    "maxrel_gam_atR": [
+      "scan only R <= 0.5 and R >= 40",
+      "eq 3.16: 9/208 for 9/280",
+      "d4 = the other root of its condition"
+    ],
+    "maxrel_pxy_atR": [
+      "scan only R <= 0.5 and R >= 40",
+      "eq 3.15: 285/8000 for 285/8008"
+    ],
+    "maxrel_gam_d4large_atR": [
+      "scan only R <= 0.5 and R >= 40",
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280",
+      "eq 3.11: 3^(1/3) as printed"
+    ],
+    "tanphi_mean_minus_tau": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "eq 4.21: 64/25 for 64/(25 pi)",
+      "homogeneous state nu_h = 0.18",
+      "pymrm route only: source x (1 + h/H)",
+      "pymrm route only: k_nu = 0"
+    ],
+    "c1_gam_margin": [
+      "scan only R <= 0.5 and R >= 40"
+    ],
+    "c2_pxy_margin": [
+      "scan only R <= 0.5 and R >= 40"
+    ],
+    "c3_d3_margin": [
+      "eq 3.15: 285/8000 for 285/8008"
+    ],
+    "c3_d4_margin": [
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280"
+    ],
+    "c4_series_gap": [
+      "eq 3.15: 285/8000 for 285/8008",
+      "eq 3.16: 9/8000 for 9/8008",
+      "eq 3.16: 9/208 for 9/280"
+    ],
+    "c5_fit_excess": [
+      "e(R) from the first terms (3.47)-(3.49) in both routes"
+    ],
+    "c5_exact_excess": [
+      "e(R) from the first terms (3.47)-(3.49) in both routes"
+    ],
+    "c6_gap": [
+      "e(R) from the first terms (3.47)-(3.49) in both routes",
+      "d4 = the other root of its condition"
+    ],
+    "c8_margin": [
+      "C8 check only: eq 3.13 read with rho^2"
+    ],
+    "c8_rc_gap": [
+      "eqs 3.13-3.14: 885 for 858 and 2574/5 for 2574/7"
+    ],
+    "c9_margin_1303": [
+      "eq 3.11: 3^(1/3) as printed"
+    ],
+    "c9_margin_ogawa_064": [
+      "Ogawa et al.: psi1 for psi3",
+      "comparison nu 0.55 for 0.5",
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "c9_margin_ogawa_074": [
+      "Ogawa et al.: psi1 for psi3",
+      "comparison nu 0.55 for 0.5",
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "c9_margin_js": [
+      "eq 3.50: 3 for 10/3"
+    ],
+    "c10_identity_gap": [
+      "eq 4.21: 64/25 for 64/(25 pi)"
+    ],
+    "c11_min_slope": [
+      "g0 = 1 in sections 3.3 and 4 and in R6"
+    ],
+    "c13_maxdev": [
+      "C13 check only: wall energy flux 1e-4"
+    ],
+    "c15_identity_gap": [
+      "768/(25 pi) dropped from mu_s in the energy source"
+    ],
+    "v1_gap": [
+      "V1 check only: 30 azimuthal nodes in the first route"
+    ],
+    "v2_gap": [
+      "eq 3.11: 3^(1/3) as printed"
+    ],
+    "v3_gap": [
+      "eq 3.11: 3^(1/3) as printed"
+    ],
+    "companion_max": [
+      "companion sum only: tau of e = 0.95"
+    ],
+    "finest_diff_over_floor": [
+      "pymrm route only: finest level solved at n = 800"
+    ],
+    "c17_gap_nubar": [
+      "pymrm route only: source x (1 + h/H)",
+      "pymrm route only: k_nu = 0",
+      "pymrm route only: finest level solved at n = 800"
+    ],
+    "c17_gap_U": [
+      "pymrm route only: source x (1 + h/H)",
+      "pymrm route only: k_nu = 0",
+      "pymrm route only: finest level solved at n = 800"
+    ],
+    "c17_gap_Tc": [
+      "pymrm route only: source x (1 + h/H)",
+      "pymrm route only: k_nu = 0",
+      "pymrm route only: finest level solved at n = 800"
+    ],
+    "c14_margin": [
+      "g0 = 1 in sections 3.3 and 4 and in R6",
+      "homogeneous state nu_h = 0.18"
+    ],
+    "c19_ratio": [
+      "homogeneous state nu_h = 0.18",
+      "pymrm route only: k_nu = 0",
+      "linear closed form with cosh (sign of S' flipped)"
+    ],
+    "order_min_nubar": [
+      "pymrm route only: source x (1 + h/H)"
+    ],
+    "order_max_nubar": [
+      "pymrm route only: ladder n - 10 cells, ratio 2 assumed"
+    ],
+    "order_min_U": [
+      "pymrm route only: source x (1 + h/H)"
+    ],
+    "order_max_U": [
+      "pymrm route only: ladder n - 10 cells, ratio 2 assumed"
+    ],
+    "order_min_Tc": [
+      "pymrm route only: source x (1 + h/H)"
+    ],
+    "order_max_Tc": [
+      "pymrm route only: ladder n - 10 cells, ratio 2 assumed"
+    ]
+  },
+  "rows": {
+    "defined": 27,
+    "recorded": 27
+  }
+}
