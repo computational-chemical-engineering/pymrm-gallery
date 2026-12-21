@@ -1,0 +1,35 @@
+dataset_id: ward-dao-1999-text-values
+title: "Ward and Dao (1999), the numbers stated in the text, the equations and the Fig. 7 legend, as printed"
+status: complete
+source:
+  authors: ["Ward, T. L.", "Dao, T."]
+  year: 1999
+  title: "Model of hydrogen permeation behavior in palladium membranes"
+  container: "Journal of Membrane Science 153, 211-231"
+  doi: 10.1016/S0376-7388(98)00256-7
+  pages: "pp. 213-227 as listed per row (journal page = PDF page + 210)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "Numbers stated in the running text, in Eqs (21), (30) and (31) and in the Fig. 7 legend. Rounded statements; the page judges them only with the bands it states."
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 300 ppi; each value read on the image of the page in the page column. The
+    what column paraphrases the context and is not a quote. dH_printed and dS_printed are given as printed
+    (positive); Eq. (30) needs them negative (see the page). P2_misprint is the value printed on p. 224.
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 ppi"
+  estimated_error: "half a unit of the last printed digit; approximate statements (about, roughly) as printed"
+use: "C1-C4, C9, C11, the misprint list and the Eq. (35) example."
+columns:
+- {name: name, unit: "-", description: "the page's name for the value"}
+- {name: value, unit: "as unit", description: "value as printed"}
+- {name: unit, unit: "-", description: "unit"}
+- {name: page, unit: "-", description: "journal page"}
+- {name: what, unit: "-", description: "what the value is (paraphrase)"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

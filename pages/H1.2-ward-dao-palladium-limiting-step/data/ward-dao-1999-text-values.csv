@@ -1,0 +1,42 @@
+name,value,unit,page,what
+h,5,cm/s,213,gas mass transfer coefficient used for the films (Re = 10; 1 atm; 750 K)
+K_precursor,0.05,-,214,precursor-state constant of Eq. (6)
+w,0.5,kcal/mol,214,lateral interaction energy of Eqs (5) and (11)
+S0,1,-,214,sticking coefficient at zero coverage (near unity; taken as 1)
+Ed_initial,12.0,kcal/mol H,215,desorption activation energy used first (Fig. 3)
+dEad,20,kcal/mol,216,heat of adsorption for Ed = 10 kcal/mol
+EA_Ed10,13.3,kcal/mol,216,surface-to-bulk activation energy for Ed = 10 kcal/mol
+Ediff_Holleck,5.26,kcal/mol H,216,diffusion activation energy reported by Holleck (5.3 used)
+a_lattice,0.389,nm,216,lattice parameter of FCC Pd
+alpha_denominator,12,-,216,alpha = 1/12 for octahedral sites
+Gamma_j0,2.3e13,1/s,216,jump attempt frequency of Eq. (21)
+dH_printed,2000,cal/mol,217,Holleck dissolution enthalpy as printed (sign: see the page)
+dS_printed,11.65,cal/(mol K),217,Holleck dissolution entropy as printed (sign: see the page)
+Eq30_entropy_term,23.3,cal/(mol K),217,the 23.3 of exp(-2000/RT + 23.3/2R)
+Ks0,351.6,atm^0.5,217,prefactor of Eq. (30)
+KsT,1007,K,217,exponent temperature of Eq. (30)
+C31,10.154,-,217,constant of Eq. (31)
+ratio_lo,2,-,217,beta0/nu0 ranged from about 2 ...
+ratio_hi,7.5,-,217,... to 7.5
+C2_tol,1e-10,mol/cm3,218,convergence criterion on C2
+P_tol,8e-6,atm,218,equivalent partial-pressure criterion
+dT_shift,100,K,220,drop in flux begins roughly 100 K lower (Ed 10 against 12)
+n_none,0.493,-,222,Fig. 7 power-law exponent with no external mass transfer resistance
+n_h1,0.615,-,222,Fig. 7 exponent with h = 5 cm/s on the high P side
+n_h2,0.652,-,222,Fig. 7 exponent with h = 5 cm/s on the low P side
+J_example,1e-3,mol H/cm2 s,223,flux of the Eq. (35) example at 673 K
+h1_crit,14,cm/s,223,Eq. (35) example; high side
+h2_crit,44,cm/s,223,Eq. (35) example; low side at mean P2 = 0.1 atm
+P2bar_example,0.1,atm,223,mean low-side pressure of the example
+dp_support,0.4,atm,223,pressure drop in the porous support
+h_support,138,cm/s,223,equivalent mass transfer coefficient of the support
+P2_text,4.6754,atm,223,low-side pressure of Fig. 8 (text and legend)
+P2_caption,4.67544,atm,223,low-side pressure of Fig. 8 (caption)
+X1_max_1atm,0.03,-,224,X1 is below 0.03 for P1 = 1 atm
+X1_hi_10atm,0.1,-,224,X1 approaches 0.1 at low temperature for P = 10 atm
+T_X1_hi,400,K,224,the low temperature named with it
+theta1_min_10atm,0.90,-,224,theta1 remains above 0.90 (P1 = 10 atm)
+P2_misprint,5.6754,atm,224,low-side pressure in the theta1 sentence
+Gamma_text,3,mol H2/cm2 s,224,molecular bombardment rate for P1 = 1 atm (also p. 227)
+T_switch_1um,525,K,227,diffusion to desorption switch for a 1 um membrane (Fig. 11)
+T_surface_bulk,373,K,227,competitive diffusion and surface-to-bulk rates approaching this T
