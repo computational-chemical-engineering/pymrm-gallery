@@ -282,10 +282,13 @@ def limits(c, L=1e-4):
     return out
 
 
-def t_star(L, p=P0, P1=1.0):
-    """Temperature where the desorption limit 2 kd Ns^2 equals the Sieverts diffusion limit (closed form)."""
+def t_star(L, p=P0, P1=1.0, R=R_CAL):
+    """Temperature where the desorption limit 2 kd Ns^2 equals the Sieverts diffusion limit (closed form).
+
+    ``R`` (cal/(mol K)) is the gas constant of the Arrhenius factors (the printed constants fix it only to an interval).
+    """
     lhs = math.log(2.0 * p.k0 * p.Ns ** 2 * p.Ks0 * L / (p.D0 * p.Nb * math.sqrt(P1)))
-    return ((2.0 * p.Ed - p.Ediff) / R_CAL + p.KsT) / lhs
+    return ((2.0 * p.Ed - p.Ediff) / R + p.KsT) / lhs
 
 
 def n_local(fun, P, h=1e-3):

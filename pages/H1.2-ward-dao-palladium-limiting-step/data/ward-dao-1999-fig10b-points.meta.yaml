@@ -30,7 +30,7 @@ acquisition:
     every comparison on the page. Abscissae of the comparison are the nominal plotted temperatures (or pressures);
     the digitised abscissa is kept as a column.
   operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
-  estimated_error: "+-2 px = +-0.003 in theta2, plus the unknown drawing accuracy of the original"
+  estimated_error: "+-2 px = +-0.003 in theta2 for free-standing symbols; symbols on the top frame line (theta2 = 1) read up to 0.010 above 1, plus the unknown drawing accuracy of the original"
 use: "C8: the rebuilt model under each reading of Eq. (31) against the plotted model points."
 columns:
 - {name: thickness_um, unit: "um", description: "membrane thickness"}

@@ -6291,12 +6291,12 @@ models:
     slug: ward-dao-palladium-limiting-step
     title: "Which step limits hydrogen permeation through palladium (Ward and Dao 1999)"
     description: >
-      Seven permeation steps in series, every rate constant from print. The
-      model reproduces its own plotted points only with nu0 taken at each
-      surface's coverage (of the three readings tested); desorption takes over
-      from diffusion at 528.4 <!-- claim: tstar_1um --> K for a one-micrometre
-      membrane, and a surface limit moves the pressure exponent below or above
-      one half.
+      Seven permeation steps in series, every rate constant from print. Of
+      three readings of Eq. (31) tested, only nu0 taken at each surface's own
+      coverage brings the rebuilt model to the paper's plotted model points
+      within the digitisation error; the diffusion and desorption limits cross
+      at 528.4 <!-- claim: tstar_1um --> K for a one-micrometre membrane, and a
+      surface limit moves the pressure exponent below or above one half.
     section: H
     status: planned
     page: pages/H1.2-ward-dao-palladium-limiting-step/

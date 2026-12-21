@@ -31,7 +31,7 @@ origin_not_consulted:
   - authors: ["Holleck, G. L.", "Behm, R. J. et al.", "King and Wells", "Bird, Stewart and Lightfoot"]
     container: "sources the paper cites ([23], [17], [16] and others) for its rate constants and h = 5 cm/s"
     note: "Cited as the paper cites them; not consulted. No number of the page needs them."
-  - authors: ["the permeation data sources of the paper's Figs. 4 and 6"]
+  - authors: ["the permeation data sources of the paper's Fig. 4"]
     container: "literature data plotted by the paper"
     note: "Not consulted and not used; the page claims nothing about them."
 
@@ -50,7 +50,7 @@ datasets:
 
 validation:
   - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
-  - "pymrm monolithic route against the paper's sequential chain at five points on grids of 2 to 256 cells: an identity for the linear bulk, shown with its round-off bound"
+  - "pymrm monolithic route against the paper's sequential chain at five points on grids of 2 to 256 cells: an identity for the linear bulk, shown with its round-off scale"
   - "closed-form limit fluxes against the DIGITISED Fig. 11 curves; the diffusion-desorption crossing against the printed 525 K over the rounding corners of its inputs"
   - "three readings of Eq. (31) scored against the DIGITISED model points of Figs. 5a, 5b, 7, 9b and 10b with thresholds fixed before the run"
   - "each non-structural claim has a break row that moves it"
@@ -63,11 +63,12 @@ adds: >
   concentration-dependent D or a non-planar geometry, which the page does not do.
 
 agreement: >
-  Of the three readings of Eq. (31) tested, only reading L (each face at its own coverage) meets every threshold on
-  the DIGITISED model points (Fig. 10b by a margin of 0.00094 <!-- claim: fig10b_margin -->, inside its reading
-  error). The diffusion and desorption limits cross at 528.43 <!-- claim: tstar_1um --> K for 1 um, inside the
-  rounding-corner window 524.58 <!-- claim: tstar_corner_min --> to 532.33 <!-- claim: tstar_corner_max --> K of
-  the printed "about 525 K".
+  Of three readings of Eq. (31) tested, only reading L (each face at its own coverage) brings the rebuilt model to
+  the paper's plotted model points within the digitisation error (Fig. 10b margin 0.00094 <!-- claim: fig10b_margin -->,
+  inside its reading error). The diffusion and desorption limits cross at 528.43 <!-- claim: tstar_1um --> K for 1 um,
+  3.43 <!-- claim: tstar_minus_525 --> K above the printed "about 525 K", which lies inside the rounding-corner window
+  524.58 <!-- claim: tstar_corner_min --> to 532.33 <!-- claim: tstar_corner_max --> K at the chosen R and leaves it
+  below R = 1.98541 <!-- claim: R_flip_Tstar_window -->.
 
 caveats: >
   The plotted points are the paper's model output, digitised; they test whether the rebuilt model is the paper's

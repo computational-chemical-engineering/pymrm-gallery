@@ -176,6 +176,21 @@
       "basis": "chosen",
       "note": "525 K inside the corner window of T*"
     },
+    "tstar_corner_min_R_low": {
+      "kind": "value",
+      "value": 525.0694600678241,
+      "rtol": 1e-06
+    },
+    "c3_margin_R_low": {
+      "kind": "value",
+      "value": -0.0694600678241386,
+      "rtol": 1e-06
+    },
+    "R_flip_Tstar_window": {
+      "kind": "value",
+      "value": 1.9854101275982836,
+      "rtol": 1e-06
+    },
     "n_corners": {
       "kind": "exact",
       "value": 128,
@@ -246,6 +261,11 @@
       "basis": "chosen",
       "note": "2 px reading band, decades"
     },
+    "fig11_s2b_U": {
+      "kind": "value",
+      "value": 0.017063067659319753,
+      "rtol": 1e-06
+    },
     "fig11_s2b_Z": {
       "kind": "value",
       "value": 0.1635412624237098,
@@ -306,7 +326,7 @@
     },
     "newton_its_max": {
       "kind": "bound",
-      "value": 17.0,
+      "value": 19.0,
       "max": 30.0,
       "basis": "chosen",
       "structural": true,
@@ -350,6 +370,53 @@
     "rejected_min_factor": {
       "kind": "value",
       "value": 22.264077799423188,
+      "rtol": 1e-06
+    },
+    "rejected_min_factor_Ns_formula": {
+      "kind": "value",
+      "value": 22.439506641845863,
+      "rtol": 1e-06
+    },
+    "rejected_min_factor_Tdig": {
+      "kind": "value",
+      "value": 22.28615329176544,
+      "rtol": 1e-06
+    },
+    "fig7_score_Ns_formula": {
+      "kind": "value",
+      "value": 0.007371605751084794,
+      "rtol": 1e-06
+    },
+    "fig5a_score_Ns_formula": {
+      "kind": "value",
+      "value": 0.015998724178399648,
+      "rtol": 1e-06
+    },
+    "fig10b_read_max": {
+      "kind": "exact",
+      "value": 1.0088,
+      "structural": true,
+      "note": "largest kept read of the file: a symbol on the top frame line"
+    },
+    "fig10b_n_above_one": {
+      "kind": "exact",
+      "value": 5,
+      "structural": true,
+      "note": "kept reads of the file above full coverage"
+    },
+    "fig10b_score_le_one": {
+      "kind": "value",
+      "value": 0.0021765587936184855,
+      "rtol": 1e-06
+    },
+    "fig10b_score_all_points": {
+      "kind": "value",
+      "value": 0.010435971513404918,
+      "rtol": 1e-06
+    },
+    "fig10b_score_Tdig": {
+      "kind": "value",
+      "value": 0.013008628002464606,
       "rtol": 1e-06
     },
     "ratio_min": {
@@ -441,6 +508,21 @@
     "n_673_P1e-6": {
       "kind": "value",
       "value": 0.6837554563835132,
+      "rtol": 1e-06
+    },
+    "lowP_J_over_ads": {
+      "kind": "value",
+      "value": 0.41144746484298905,
+      "rtol": 1e-06
+    },
+    "lowP_theta1_over_eq": {
+      "kind": "value",
+      "value": 0.7672248380741427,
+      "rtol": 1e-06
+    },
+    "lowP_theta2_over_theta1": {
+      "kind": "value",
+      "value": 0.8362174481570521,
       "rtol": 1e-06
     },
     "F7_J_none_U": {
@@ -812,6 +894,123 @@
       "Ns from the p. 215 formula (reading L only on the figures)",
       "Gamma times 1e6 (a pressure-unit slip)"
     ],
+    "tstar_1um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_10um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_100um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_minus_525": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_corner_min": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_corner_max": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "c3_margin": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_corner_min_R_low": [
+      "1007 read as 1006 in the R interval of Eq. (30)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "c3_margin_R_low": [
+      "1007 read as 1006 in the R interval of Eq. (30)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "dtstar_1um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "dtstar_10um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "dtstar_100um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "c4_band_margin": [
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "j_over_js_at_tstar": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "dzstar_573": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "dzstar_673": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "fig11_score": [
+      "Ed = 12 for 10 kcal/mol",
+      "Fig. 11 surface-to-bulk curve under reading Z",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig11_s2b_U": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig11_s2b_Z": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig11_s2b_L": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "ratio_theta1_373": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "s2b_limit_L_373": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "s2b_limit_U_373": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
     "test_J": [
       "Eq. (3) without the 2 pi (reading L only on the figures)",
       "Ed = 12 for 10 kcal/mol",
@@ -839,6 +1038,34 @@
     "test_n_local": [
       "Eq. (3) without the 2 pi (reading L only on the figures)",
       "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig7_score_Ns_formula": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig5a_score_Ns_formula": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_score_le_one": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_score_all_points": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_score_Tdig": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
       "Eq. (31) without its T^-0.25, every reading",
       "reading U for the coupled model"
     ],
@@ -909,6 +1136,9 @@
       "Eq. (31) without its T^-0.25, every reading",
       "reading U for the coupled model"
     ],
+    "R_flip_Tstar_window": [
+      "D0 of Table 1 one per cent high in the T* window"
+    ],
     "c11_order_margin": [
       "Gamma times 1e6 (a pressure-unit slip)",
       "Fig. 7 films on the swapped sides"
@@ -934,6 +1164,18 @@
       "Gamma times 1e6 (a pressure-unit slip)"
     ],
     "n_673_P1e-6": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "lowP_J_over_ads": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "lowP_theta1_over_eq": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "lowP_theta2_over_theta1": [
       "Gamma times 1e6 (a pressure-unit slip)",
       "Ed = 8 kcal/mol in the exponent study"
     ],
@@ -1043,43 +1285,6 @@
       "Ed = 8 kcal/mol in the exponent study",
       "Fig. 7 films on the swapped sides"
     ],
-    "tstar_1um": [
-      "Ed = 12 for 10 kcal/mol"
-    ],
-    "tstar_10um": [
-      "Ed = 12 for 10 kcal/mol"
-    ],
-    "tstar_100um": [
-      "Ed = 12 for 10 kcal/mol"
-    ],
-    "tstar_minus_525": [
-      "Ed = 12 for 10 kcal/mol"
-    ],
-    "tstar_corner_min": [
-      "Ed = 12 for 10 kcal/mol"
-    ],
-    "tstar_corner_max": [
-      "Ed = 12 for 10 kcal/mol"
-    ],
-    "c3_margin": [
-      "Ed = 12 for 10 kcal/mol"
-    ],
-    "dtstar_1um": [
-      "Ed = 12 for 10 kcal/mol",
-      "second Ed of the map 11 for 12 kcal/mol"
-    ],
-    "dtstar_10um": [
-      "Ed = 12 for 10 kcal/mol",
-      "second Ed of the map 11 for 12 kcal/mol"
-    ],
-    "dtstar_100um": [
-      "Ed = 12 for 10 kcal/mol",
-      "second Ed of the map 11 for 12 kcal/mol"
-    ],
-    "c4_band_margin": [
-      "Ed = 12 for 10 kcal/mol",
-      "second Ed of the map 11 for 12 kcal/mol"
-    ],
     "t_half_1um": [
       "Ed = 12 for 10 kcal/mol"
     ],
@@ -1095,44 +1300,16 @@
       "Ed = 12 for 10 kcal/mol",
       "second Ed of the map 11 for 12 kcal/mol"
     ],
-    "j_over_js_at_tstar": [
-      "Ed = 12 for 10 kcal/mol",
-      "Eq. (31) without its T^-0.25, every reading"
-    ],
-    "dzstar_573": [
-      "Ed = 12 for 10 kcal/mol"
-    ],
-    "dzstar_673": [
-      "Ed = 12 for 10 kcal/mol"
-    ],
-    "fig11_score": [
-      "Ed = 12 for 10 kcal/mol",
-      "Fig. 11 surface-to-bulk curve under reading Z",
-      "Eq. (31) without its T^-0.25, every reading"
-    ],
-    "fig11_s2b_Z": [
-      "Ed = 12 for 10 kcal/mol",
-      "Eq. (31) without its T^-0.25, every reading"
-    ],
-    "fig11_s2b_L": [
-      "Ed = 12 for 10 kcal/mol",
-      "Eq. (31) without its T^-0.25, every reading"
-    ],
-    "ratio_theta1_373": [
-      "Eq. (31) without its T^-0.25, every reading"
-    ],
-    "s2b_limit_L_373": [
-      "Ed = 12 for 10 kcal/mol",
-      "Eq. (31) without its T^-0.25, every reading"
-    ],
-    "s2b_limit_U_373": [
-      "Ed = 12 for 10 kcal/mol",
-      "Eq. (31) without its T^-0.25, every reading"
-    ],
     "readings_passing": [
       "Eq. (31) without its T^-0.25, every reading"
     ],
     "rejected_min_factor": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "rejected_min_factor_Ns_formula": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "rejected_min_factor_Tdig": [
       "Eq. (31) without its T^-0.25, every reading"
     ],
     "X1_max": [
@@ -1216,7 +1393,7 @@
     ]
   },
   "rows": {
-    "defined": 19,
-    "recorded": 19
+    "defined": 20,
+    "recorded": 20
   }
 }

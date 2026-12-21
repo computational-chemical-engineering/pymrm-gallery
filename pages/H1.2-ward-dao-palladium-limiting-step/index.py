@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Which step limits hydrogen permeation through palladium (Ward and Dao 1999)"
-# description: "Seven permeation steps in series, every rate constant from print. Rebuilt, the model reproduces its own plotted points only with nu0 taken at each surface's coverage; desorption takes over from diffusion where two closed-form limits cross, and a surface limit moves the pressure exponent below or above 0.5."
+# description: "Seven permeation steps in series, every rate constant from print. Of three readings of Eq. (31) tested, only nu0 taken at each surface's own coverage brings the rebuilt model to the paper's plotted model points within the digitisation error; desorption takes over from diffusion where two closed-form limits cross, and a surface limit moves the pressure exponent below or above 0.5."
 # categories: [sec:H, struct:S3, tier:T1, data:tier4]
 # date: 2026-12-21
 # ---
@@ -103,7 +103,7 @@ def say(text, **v):
 # from that law. Ward and Dao built the whole series of steps to see which one takes over where.
 # Every comparison on this page is the rebuilt model against the paper's own plotted model (digitised, labelled
 # DIGITISED) or against its text statements. The page says nothing about real palladium and nothing about the
-# literature data of the paper's Figs. 4 and 6.
+# literature data of the paper's Fig. 4.
 #
 # Sibling pages: `H1.1` lumps the surface into one exchange step in series with the wall, which moves the exponent
 # from 0.5 toward 1; `H1.7` is linear solution-diffusion. Here adsorption, desorption and both surface-bulk
@@ -134,7 +134,8 @@ def say(text, **v):
 #
 # **The ambiguous step.** Eq. (31) holds a coverage, and the paper says only that "the value of $\nu_0$ was
 # determined using Eq. (31) as a function of $\theta$ for the particular surface" (p. 217). Three readings are
-# tested: **L**, the bracket at each face's own coverage; **U**, the bracket set to 1; **Z**, the bracket at
+# tested: **L**, the bracket at each face's own coverage (the reading the quoted sentence states; U and Z are tested beside it
+# because Fig. 11's surface-to-bulk curve follows U); **U**, the bracket set to 1; **Z**, the bracket at
 # $\theta \to 0$, which equals $e^{w/2RT}$.
 
 # %% [markdown]
@@ -149,7 +150,8 @@ def say(text, **v):
 # - $N_s$ = 2.8e-9 mol/cm$^2$ from Table 1, not the p. 215 formula value (Fig. 9b decides it, below);
 # - $E_d$ = 10 kcal/mol, so $E_A$ = 13.3 kcal/mol, as the paper uses "for all further calculations" (p. 220);
 #   $E_d$ = 12 only for the regime-map comparison of Figs. 3 and 5a;
-# - comparisons at the nominal temperature of each plotted symbol; digitised points with a correlation peak below
+# - comparisons at the nominal temperature of each plotted symbol (inferred from its position; the paper prints no
+#   point temperatures); digitised points with a correlation peak below
 #   0.4 are excluded (rule fixed before any comparison);
 # - the local exponent $d\ln J/d\ln P_1$ by central differences in $\ln P$, $h = 10^{-3}$, Richardson over $h$
 #   and $h/2$.
@@ -186,7 +188,8 @@ def tv(name):
 # curves are DIGITISED from 300 ppi renders by template matching; each file's sidecar gives the method, the
 # reading error and the exclusion rule. They are model output, not measurements: they test whether the rebuilt
 # model is the paper's model. Table 1 and the text values are read from the page images. The check values are
-# computed by a separate script (numpy and scipy, not this page's code) from the same equations.
+# computed by a separate script (numpy and scipy, not this page's code) from the same equations. Fig. 6 (p. 222),
+# the calculated permeability for the same three thicknesses, is model output too and is not scored here.
 
 # %%
 for f_ in ("ward-dao-1999-table1.csv", "ward-dao-1999-text-values.csv", "ward-dao-1999-fig5a-points.csv",
@@ -230,9 +233,10 @@ N_CV = len(load_data("check_values.csv", page=PAGE))
 print(f"{len(_dev)} of {N_CV} check values met, each within its own rtol "
       f"(here worst relative deviation {max(abs(v) for v in _dev.values()):.1e})")
 assert BASE["newton_restarts"] == 0, "a baseline pymrm solve needed a restart"
-print(f"Newton iterations per route-B solve on the ladder: {BASE['newton_its_min']} to {BASE['newton_its_max']}; "
+assert np.isfinite(BASE["R_flip_Tstar_window"]), "525 K does not leave the T* window for any R of the interval"
+print(f"Newton iterations per route-B solve on every grid: {BASE['newton_its_min']} to {BASE['newton_its_max']}; "
       f"restarts {BASE['newton_restarts']}")
-print("route B against route A (T, L um, n: round-off bound n^2 eps X1/(X1 - X2) (here relative gap) | iterations | restarts)")
+print("route B against route A (T, L um, n: round-off scale n^2 eps X1/(X1 - X2) (here relative gap) | iterations | restarts)")
 for T_, L_, n_, g_, b_, it_, rs_ in BASE["routes_rows"]:
     print(f"  {T_:.0f} K, {L_ * 1e4:g} um, n = {n_:3d}: {b_:.1e} (here {g_:.1e}) | {it_} | {rs_}")
 
@@ -259,18 +263,24 @@ say("**Eq. (30) is internally inconsistent (an identity on printed digits).** $1
     c31=B["C31_recomputed_Eq23_Eq30"], c31b=B["C31_with_M2_R1p987"])
 say("Eq. (3) gives a bombardment rate at 1 atm of <<g3:.3f>> mol H$_2$ cm$^{-2}$ s$^{-1}$ at 373 K, <<g6:.3f>> at "
     "673 K and <<g9:.3f>> at 973 K; the text's \"approximately " + tv("Gamma_text") + " mol H$_2$/cm$^2$ s\" (p. 224, "
-    "again p. 227) follows only without the $2\\pi$ (<<g6n:.3f>> at 673 K). Eq. (35) at the paper's example "
+    "again p. 227) is not what Eq. (3) gives at 673 K: Fig. 11 plots $2\\Gamma$ with the $2\\pi$ ($2\\Gamma$ = <<g3x:.3f>> at "
+    "373 K, twice <<g3:.3f>>), and the printed \"about 3\" follows without the $2\\pi$ (<<g6n:.3f>> at 673 K) or as the atomic "
+    "rate $2\\Gamma$ at the cold end. Eq. (35) at the paper's example "
     "(10$^{-3}$ mol H cm$^{-2}$ s$^{-1}$, 673 K) gives <<h1:.2f>> and <<h2:.2f>> cm/s, the printed "
     + tv("h1_crit") + " and " + tv("h2_crit") + ". The support's \"h≈" + tv("h_support") + " cm/s\" (p. 223) "
-    "follows only if the 10$^{-3}$ flow is counted in mol H$_2$ (<<hs2:.2f>>; <<hs1:.2f>> in mol H).",
+    "is reproduced with its \"viscous H$_2$ flow\" counted in mol H$_2$, as printed (<<hs2:.2f>>; <<hs1:.2f>> in mol H, "
+    "the unit of the Eq. (35) example).",
     g3=B["Gamma_1atm_373K_molH2"], g6=B["Gamma_1atm_673K_molH2"], g9=B["Gamma_1atm_973K_molH2"],
-    g6n=B["Gamma_673K_no2pi"], h1=B["h1_Eq35_cm_s"], h2=B["h2_Eq35_cm_s"], hs2=B["h_support_molH2_cm_s"],
+    g6n=B["Gamma_673K_no2pi"], g3x=2.0 * B["Gamma_1atm_373K_molH2"], h1=B["h1_Eq35_cm_s"], h2=B["h2_Eq35_cm_s"], hs2=B["h_support_molH2_cm_s"],
     hs1=B["h_support_molH_cm_s"])
 _d973 = B["fig9b_973_digitised"]
 say("**$N_s$.** At 973 K and 1 atm the upstream coverage at gas equilibrium is <<tp:.5f>> with Table 1's "
     "$N_s$ = " + T1.loc["Ns", "value"] + " and <<tf:.5f>> with the p. 215 formula value <<nsf:.4e>>; Fig. 9b's "
-    "symbol reads <<d:.4f>> (DIGITISED; " + ERR["fig9b"] + "), so the printed value is <<m:.4f>> closer and is "
-    "used.", tp=B["theta1_eq_973K_1atm"], tf=B["theta1_eq_973K_1atm_Ns_formula"], nsf=B["Ns_from_Nb_formula"],
+    "symbol reads <<d:.4f>> (DIGITISED; " + ERR["fig9b"] + "), so Fig. 9b at 973 K selects Table 1's value by <<m:.4f>> in coverage and it is "
+    "used. With the formula value reading L scores <<f7:.4f>> on Fig. 7 (threshold <<t7:g>>) and <<f5:.4f>> on "
+    "Fig. 5a (threshold <<t5:g>>): the verdict of R4 that reading L meets every threshold holds for Table 1's value "
+    "only.", f7=B["fig7_score_Ns_formula"],
+    t7=S.THRESH["fig7"], f5=B["fig5a_score_Ns_formula"], t5=S.THRESH["fig5a"], tp=B["theta1_eq_973K_1atm"], tf=B["theta1_eq_973K_1atm_Ns_formula"], nsf=B["Ns_from_Nb_formula"],
     d=_d973, m=B["ns_margin"])
 
 # %% [markdown]
@@ -302,23 +312,27 @@ ax.legend(fontsize=7)
 plt.show()
 
 say("Over the <<n:d>> digitised Fig. 11 points kept, the closed forms meet the plotted curves to <<sc:.3f>> decade at "
-    "most (DIGITISED; " + ERR["fig11"] + "), with the surface-to-bulk curve taken under reading U. That curve "
+    "most over all five curves (DIGITISED; " + ERR["fig11"] + "), with the surface-to-bulk curve taken under reading U: "
+    "that curve alone is met to <<su:.3f>> decade, the other four to <<so:.3f>>. The surface-to-bulk curve "
     "matches the bracket of Eq. (31) set to 1: under reading Z it misses by up to <<z:.3f>> decade, and reading L "
     "at $\\theta_1 = 1$ (bracket $e/K$, $\\beta_0/\\nu_0$ = <<r1:.3f>> at 373 K, limit <<l:.3e>> against <<u:.3e>>) "
     "by up to <<lsc:.3f>>.",
-    n=B["fig11_n_points"], sc=B["fig11_score"], z=B["fig11_s2b_Z"], r1=B["ratio_theta1_373K"],
+    n=B["fig11_n_points"], sc=B["fig11_score"], su=B["fig11_s2b_U"], so=B["fig11_others"], z=B["fig11_s2b_Z"], r1=B["ratio_theta1_373K"],
     l=B["F11_surface_to_bulk_Ltheta1_373K"], u=B["F11_surface_to_bulk_U_373K"], lsc=B["fig11_s2b_L"])
 say("**The diffusion and desorption limits cross at $T^*$ = <<ts:.1f>> K for 1 um**, <<dt:.1f>> K above the printed "
     "\"about " + tv("T_switch_1um") + " K\". Over the <<nc:d>> rounding corners of the seven printed inputs of $T^*$ "
     "($k_0$, $N_s$, $D_0$, $N_b$, 351.6, 1007, $E_{diff}$, each at half a unit of its last printed digit; $E_d$ = 10 "
     "taken as exact) $T^*$ runs from <<lo:.2f>> to <<hi:.2f>> K: " + tv("T_switch_1um") + " K lies inside by "
-    "<<m:.2f>> K, so the printed temperature is the crossing within the rounding of the printed constants. For 10 "
-    "and 100 um the crossing is at <<t10:.1f>> and <<t100:.1f>> K. The crossing is a closed form of two limits; "
+    "<<m:.2f>> K, close to the corner where the inputs round the favourable way. The margin depends on the CHOSEN $R$: "
+    "at the low end of the interval that 1007 needs ($R$ = <<rlo:.5f>>) the window starts at <<lo2:.2f>> K and "
+    "525 K is outside by <<m2:.2f>> K, and the window leaves 525 K below $R$ = <<rf:.5f>>. \"About 525 K\" is a reading "
+    "off Fig. 11, and the comparison is no sharper than that. For 10 and 100 um the crossing is at <<t10:.1f>> and <<t100:.1f>> K. The crossing is a closed form of two limits; "
     "in the full model $J/J_S$ = <<jr:.3f>> at $T^*$ (1 um), and $J/J_S$ = 1/2 at $T_{1/2}$ = <<th:.1f>> K, a "
     "companion computed by root finding on the full model. The critical thickness at which the two limits are "
     "equal (p. 227) is <<z5:.3f>> um at 573 K and <<z6:.4f>> um at 673 K.",
     ts=B["Tstar_1um_Ed10"], dt=B["Tstar_minus_525"], nc=B["n_corners"], lo=B["Tstar_1um_corner_min"],
-    hi=B["Tstar_1um_corner_max"], m=B["c3_margin"], t10=B["Tstar_10um_Ed10"], t100=B["Tstar_100um_Ed10"],
+    hi=B["Tstar_1um_corner_max"], m=B["c3_margin"], rlo=B["c2_R_1007_lo"], lo2=B["Tstar_1um_corner_min_R_low"],
+    m2=-B["c3_margin_R_low"], rf=B["R_flip_Tstar_window"], t10=B["Tstar_10um_Ed10"], t100=B["Tstar_100um_Ed10"],
     jr=B["J_over_JS_at_Tstar_1um"], th=B["T_half_1um_Ed10"], z5=B["dzstar_cm_573K"] * 1e4,
     z6=B["dzstar_cm_673K"] * 1e4)
 say("Raising $E_d$ from 10 to 12 kcal/mol moves the crossing up by <<a:.1f>>, <<b:.1f>> and <<c:.1f>> K for 1, 10 "
@@ -337,12 +351,14 @@ say("Raising $E_d$ from 10 to 12 kcal/mol moves the crossing up by <<a:.1f>>, <<
 # %%
 say("The relative gap on the 2-to-64-cell ladder stays below 1e-9 (here <<g:.1e>>; an IDENTITY: the linear bulk is "
     "exact on any grid), at 256 cells below 1e-8 (here <<g2:.1e>>), and it never exceeds 10 times (here <<r:.2f>>) "
-    "the round-off bound $n^2\\epsilon X_1/(X_1 - X_2)$ printed beside each row. Newton took <<i0:d>> to <<i1:d>> "
-    "iterations from the local closures and needed no restart. At the test condition (573 K, 1 um, $P_1$ = 1 atm, "
+    "the round-off scale $n^2\\epsilon X_1/(X_1 - X_2)$ printed beside each row. It is round-off, not the solver "
+    "tolerance: at 373 K and 1 um the gap on 64 and 256 cells changes by under 1e-6 (here <<tc:.1e>>) when the Newton "
+    "tolerance goes from 1e-12 to 1e-13. Newton took <<i0:d>> to <<i1:d>> iterations on every grid, 256 cells "
+    "included, from the local closures and needed no restart. At the test condition (573 K, 1 um, $P_1$ = 1 atm, "
     "$P_2$ = 0) $J$ = <<j:.6e>> mol H cm$^{-2}$ s$^{-1}$, <<jr:.4f>> of the Sieverts flux, with $\\theta_1$ = "
     "<<t1:.5f>>, $\\theta_2$ = <<t2:.4f>> and local exponent <<n:.4f>>.",
     g=B["route_gap_max"], g2=B["route_gap_256_max"], r=B["route_gap_over_roundoff_max"], i0=B["newton_its_min"],
-    i1=B["newton_its_max"], j=B["test_J"], jr=B["test_J_over_JS"], t1=B["test_theta1"], t2=B["test_theta2"],
+    i1=B["newton_its_max"], tc=B["route_gap_tol_change"], j=B["test_J"], jr=B["test_J_over_JS"], t1=B["test_theta1"], t2=B["test_theta2"],
     n=B["test_n_local"])
 
 # %% [markdown]
@@ -379,17 +395,28 @@ plt.tight_layout()
 plt.show()
 
 _pass = B["readings_passing"]
-say("**Of the three readings tested, only reading <<p>> reproduces the plotted model points** on every figure that "
-    "separates them, and it is CHOSEN for the coupled model. Its margins to the thresholds are <<m5a:.4f>> "
-    "(Fig. 5a), <<m5b:.4f>> (Fig. 5b), <<m7:.4f>> (Fig. 7) and <<m10:.4f>> (Fig. 10b); the Fig. 10b margin is "
-    "smaller than the reading error of that figure (" + ERR["fig10b"] + "), so that figure is met at the edge of what the "
-    "digitisation can tell. Readings U and Z miss Figs. 5a, 5b, 7 and 10b by <<fac:.1f>> times "
+say("**Of the three readings tested, only reading <<p>> brings the rebuilt model to the paper's plotted model points "
+    "within the digitisation error** on every figure that separates them, and it is CHOSEN for the coupled model. "
+    "Its margins to the thresholds are <<m5a:.4f>> (Fig. 5a), <<m5b:.4f>> (Fig. 5b), <<m7:.4f>> (Fig. 7) and "
+    "<<m10:.4f>> (Fig. 10b); each margin is smaller than the reading error of its figure, so every threshold is met at "
+    "the edge of what the digitisation can tell. The Fig. 10b score is a symbol on the top frame line read at "
+    "$\\theta_2$ = <<rmax:.4f>>: <<nab:d>> kept reads lie past full coverage, where no model value can follow, and "
+    "without them the score is <<sle:.4f>>. Without the ncc rule it is <<sall:.4f>> and at the digitised instead of "
+    "the nominal temperatures <<sdig:.4f>>, both past the threshold. The nominal temperatures are inferred from the "
+    "symbol positions (the paper prints none), so the Fig. 10b verdict rests on both rules. The pass of every "
+    "threshold by reading L rests on Table 1's $N_s$ (R1: with the p. 215 formula value it misses Fig. 7) and on "
+    "those inferred temperatures, while the separation of L from U and Z holds under both: with the formula $N_s$ "
+    "readings U and Z still miss by <<fn:.1f>> times their thresholds, and at the digitised temperatures by "
+    "<<ft:.1f>> times, or more. Readings U and Z miss Figs. 5a, 5b, 7 and 10b by <<fac:.1f>> times "
     "their thresholds or more. Fig. 9b does not separate the readings: the upstream coverage is set by adsorption and desorption "
     "alone (scores <<a:.4f>>, <<b:.4f>>, <<c:.4f>> for L, U, Z). The paper's \"ratio ranged from about "
     + tv("ratio_lo") + " to " + tv("ratio_hi") + "\" (p. 217) is <<rl:.3f>> to <<rh:.3f>> under L over every solve "
     "of these figures (within the CHOSEN 10 % band at both ends), <<ul:.3f>> to <<uh:.3f>> under U and <<zl:.3f>> "
     "to <<zh:.3f>> under Z. Fig. 11's surface-to-bulk curve alone is drawn under U (R2); the page states both.",
     p=_pass, fac=B["rejected_min_factor"], m5a=B["fig5a_margin"], m5b=B["fig5b_margin"], m7=B["fig7_margin"], m10=B["fig10b_margin"],
+    rmax=B["fig10b_read_max"], nab=B["fig10b_n_above_one"], sle=B["fig10b_score_le_one"],
+    sall=B["fig10b_score_all_points"], sdig=B["fig10b_score_Tdig"], fn=B["rejected_min_factor_Ns_formula"],
+    ft=B["rejected_min_factor_Tdig"],
     a=B["fig9b_score_L"], b=B["fig9b_score_U"], c=B["fig9b_score_Z"], rl=B["ratio_min"], rh=B["ratio_max"],
     ul=B["ratio_min_U"], uh=B["ratio_max_U"], zl=B["ratio_min_Z"], zh=B["ratio_max_Z"])
 say("Text statements of p. 224 on the model (373 to 973 K by 25 K): at $P_1$ = 1 atm the largest $X_1$ is <<x:.5f>> "
@@ -424,14 +451,18 @@ say("No fit rule reproduces all three printed exponents, so the page claims the 
     "cm$^{-2}$ s$^{-1}$ (readings U and Z would give <<ju:.3e>> and <<jz:.3e>> without films).",
     m=B["c11_order_margin"], j0=B["F7_J_1atm_none"], j1=B["F7_J_1atm_h1"], j2=B["F7_J_1atm_h2"],
     ju=B["F7_J_1atm_none_reading_U"], jz=B["F7_J_1atm_none_reading_Z"])
-say("**Desorption control drives the exponent toward 0**: at 1 um and 1 atm the local exponent is <<a:.5f>> at "
+say("**Desorption control at high coverage drives the exponent toward 0**: at 1 um and 1 atm the local exponent is <<a:.5f>> at "
     "473 K (desorption limited), <<b:.4f>> at $T^*$ = <<ts:.1f>> K and <<c:.4f>> at 973 K. **A gas film pushes it "
     "above 0.5** (Fig. 7, above). **EXTENSION of the paper's p. 227 remark** that adsorption \"could become rate "
     "limiting under conditions of very low upstream partial pressure\": at 673 K and 1 um the local exponent is "
-    "<<e6:.4f>> at $P_1$ = 1e-6 atm and <<e8:.4f>> at 1e-8 atm, moving toward 1 as adsorption takes over. The paper "
-    "computes no such case; this is the rebuilt model's result, not the paper's.",
+    "<<e6:.4f>> at $P_1$ = 1e-6 atm and <<e8:.4f>> at 1e-8 atm, moving toward 1 as the surface steps take over: at "
+    "low coverage adsorption and pair desorption both make $J$ proportional to $P_1$. At 1e-8 atm $J$ is <<jo:.2f>> of "
+    "the bare-surface adsorption rate $2 \\Gamma P_1$, $\\theta_1$ is <<t1:.2f>> of its gas-equilibrium value and "
+    "$\\theta_2$ is <<t2:.2f>> of $\\theta_1$. The paper computes no such case; this is the rebuilt model's result, not "
+    "the paper's.",
     a=B["n_local_1um_473K"], b=B["n_local_1um_Tstar"], ts=B["Tstar_1um_Ed10"], c=B["n_local_1um_973K"],
-    e6=B["n_local_1um_673K_P1_1e-06"], e8=B["n_local_1um_673K_P1_1e-08"])
+    e6=B["n_local_1um_673K_P1_1e-06"], e8=B["n_local_1um_673K_P1_1e-08"], jo=B["lowP_J_over_ads"],
+    t1=B["lowP_theta1_over_eq"], t2=B["lowP_theta2_over_theta1"])
 say("**Langmuir against quasi-chemical sticking.** The paper writes that values \"except surface coverage were "
     "typically identical for at least the first three significant figures\" (p. 226). Over 373 to 973 K by 100 K at "
     "1 atm the largest relative flux change is <<a:.2e>> (1 um), <<b:.2e>> (10 um) and <<c:.2e>> (100 um). This "
@@ -443,7 +474,7 @@ say("**Langmuir against quasi-chemical sticking.** The paper writes that values 
 #
 # - The independent check table (numpy and scipy, not this page's code) agrees row by row before any claim.
 # - Route B (pymrm) against route A (the paper's chain) at five points on six grids: an IDENTITY for this linear
-#   bulk, shown with its round-off bound, not a test of accuracy.
+#   bulk, shown with its round-off scale, not a test of accuracy.
 # - The closed-form limits against Fig. 11 and the T* window against the printed rounding.
 # - The break table below: each claim is moved by a named defect injected through the configuration, and every
 #   study the defect enters is rerun. A row that applies a defect to one route only says so in its label.
@@ -481,6 +512,9 @@ SPEC = [  # (claim name, result key, kind, options)
     ("tstar_corner_min", "Tstar_1um_corner_min", "value", dict(rtol=1e-6)),
     ("tstar_corner_max", "Tstar_1um_corner_max", "value", dict(rtol=1e-6)),
     ("c3_margin", "c3_margin", "bound", dict(min=0.0, basis="chosen", note="525 K inside the corner window of T*")),
+    ("tstar_corner_min_R_low", "Tstar_1um_corner_min_R_low", "value", dict(rtol=1e-6)),
+    ("c3_margin_R_low", "c3_margin_R_low", "value", dict(rtol=1e-6)),
+    ("R_flip_Tstar_window", "R_flip_Tstar_window", "value", dict(rtol=1e-6)),
     ("n_corners", "n_corners", "exact", dict(structural=True, note="2^7 corners, a count of the construction")),
     ("dtstar_1um", "dTstar_1um", "value", dict(rtol=1e-6)),
     ("dtstar_10um", "dTstar_10um", "value", dict(rtol=1e-6)),
@@ -494,6 +528,7 @@ SPEC = [  # (claim name, result key, kind, options)
     ("dzstar_573", "dzstar_cm_573K", "value", dict(rtol=1e-6)),
     ("dzstar_673", "dzstar_cm_673K", "value", dict(rtol=1e-6)),
     ("fig11_score", "fig11_score", "bound", dict(max=0.035, basis="chosen", note="2 px reading band, decades")),
+    ("fig11_s2b_U", "fig11_s2b_U", "value", dict(rtol=1e-6)),
     ("fig11_s2b_Z", "fig11_s2b_Z", "value", dict(rtol=1e-6)),
     ("fig11_s2b_L", "fig11_s2b_L", "value", dict(rtol=1e-6)),
     ("fig11_n_points", "fig11_n_points", "exact", dict(structural=True, note="points of the file with ncc >= 0.4")),
@@ -513,6 +548,15 @@ SPEC = [  # (claim name, result key, kind, options)
     ("test_n_local", "test_n_local", "value", dict(rtol=1e-6)),
     ("readings_passing", "readings_passing", "exact", {}),
     ("rejected_min_factor", "rejected_min_factor", "value", dict(rtol=1e-6)),
+    ("rejected_min_factor_Ns_formula", "rejected_min_factor_Ns_formula", "value", dict(rtol=1e-6)),
+    ("rejected_min_factor_Tdig", "rejected_min_factor_Tdig", "value", dict(rtol=1e-6)),
+    ("fig7_score_Ns_formula", "fig7_score_Ns_formula", "value", dict(rtol=1e-6)),
+    ("fig5a_score_Ns_formula", "fig5a_score_Ns_formula", "value", dict(rtol=1e-6)),
+    ("fig10b_read_max", "fig10b_read_max", "exact", dict(structural=True, note="largest kept read of the file: a symbol on the top frame line")),
+    ("fig10b_n_above_one", "fig10b_n_above_one", "exact", dict(structural=True, note="kept reads of the file above full coverage")),
+    ("fig10b_score_le_one", "fig10b_score_le_one", "value", dict(rtol=1e-6)),
+    ("fig10b_score_all_points", "fig10b_score_all_points", "value", dict(rtol=1e-6)),
+    ("fig10b_score_Tdig", "fig10b_score_Tdig", "value", dict(rtol=1e-6)),
     ("ratio_min", "ratio_min", "value", dict(rtol=1e-6)),
     ("ratio_max", "ratio_max", "value", dict(rtol=1e-6)),
     ("ratio_lo_band", "ratio_lo_band", "bound", dict(max=0.1, basis="chosen", note="10 % band on 'about 2'")),
@@ -528,6 +572,9 @@ SPEC = [  # (claim name, result key, kind, options)
     ("n_973", "n_local_1um_973K", "value", dict(rtol=1e-6)),
     ("n_673_P1e-8", "n_local_1um_673K_P1_1e-08", "bound", dict(min=0.9, basis="chosen", note="extension: toward 1")),
     ("n_673_P1e-6", "n_local_1um_673K_P1_1e-06", "value", dict(rtol=1e-6)),
+    ("lowP_J_over_ads", "lowP_J_over_ads", "value", dict(rtol=1e-6)),
+    ("lowP_theta1_over_eq", "lowP_theta1_over_eq", "value", dict(rtol=1e-6)),
+    ("lowP_theta2_over_theta1", "lowP_theta2_over_theta1", "value", dict(rtol=1e-6)),
     ("F7_J_none_U", "F7_J_1atm_none_reading_U", "value", dict(rtol=1e-6)),
     ("F7_J_none_Z", "F7_J_1atm_none_reading_Z", "value", dict(rtol=1e-6)),
 ]
@@ -572,12 +619,13 @@ def P(**kw):
 ALL_R = ("figures",)
 ROWS = [  # (label, configuration, studies rerun)
     ("alpha = 1/6 in Eq. (20)", replace(S.C0, alpha_den=6.0), ("constants",)),
-    ("1007 read as 1006 in the R interval of Eq. (30)", replace(S.C0, KsT_interval=1006.0), ("constants",)),
+    ("1007 read as 1006 in the R interval of Eq. (30)", replace(S.C0, KsT_interval=1006.0), ("constants", "regime")),
     ("351.6 read as 351.5 in the R interval of Eq. (30)", replace(S.C0, Ks0_interval=351.5), ("constants",)),
     ("Eq. (3) without the 2 pi (reading L only on the figures)", P(two_pi=False),
      ("constants", "figures", "testpoint")),
     ("Ns from the p. 215 formula (reading L only on the figures)", P(Ns=B["Ns_from_Nb_formula"]),
-     ("constants", "figures")),
+     ("constants", "regime", "figures")),
+    ("D0 of Table 1 one per cent high in the T* window", P(D0=1.01 * S.C0.p.D0), ("regime",)),
     ("Gamma times 1e6 (a pressure-unit slip)", P(gamma_factor=1e6), ("constants", "exponents")),
     ("Eq. (35) example with J counted in mol H2", replace(S.C0, eq35_J_per_H2=True), ("constants",)),
     ("Ed = 12 for 10 kcal/mol", P(Ed=12000.0), ("regime", "thalf", "testpoint")),
@@ -629,7 +677,7 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 
 # %% [markdown]
 # **What the page does not claim.** That the paper is wrong beyond the misprints listed in the README. Anything
-# about real palladium or about the literature data of the paper's Figs. 4 and 6. Which fit produced the Fig. 7
+# about real palladium or about the literature data of the paper's Fig. 4. Which fit produced the Fig. 7
 # exponents. That pymrm improves on the paper's accuracy. That the very-low-pressure exponent is the paper's
 # result: it extends a remark of p. 227. That reading L is the only possible reading: it is the only one of the
 # three tested that reproduces the plotted model.
@@ -656,7 +704,6 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 #   constant face flux by a face coefficient times the gradient and differentiate it in `residual` (this page does
 #   not check that case).
 # - Related: `H1.1` (Sieverts permeation with a lumped surface step), `H1.3`, `H1.6`, `H1.7` (solution-diffusion).
-#   The oxide-membrane sibling H1.10 asks the same question for surface exchange against Wagner diffusion.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

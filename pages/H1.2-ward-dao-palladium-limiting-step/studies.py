@@ -128,11 +128,22 @@ def regime(cfg, data):
     out["c4_band_margin"] = min(min(out[f"dTstar_{t}"] - 70.0, 130.0 - out[f"dTstar_{t}"]) for _, t in THICK)
     # rounding corners of the seven printed inputs of T* (Ed exact): half a unit of each last printed digit
     half = {"k0": 0.05e21, "Ns": 0.05e-9, "D0": 0.05e-3, "Nb": 0.0005, "Ks0": 0.05, "KsT": 0.5, "Ediff": 50.0}
-    corners = [M.t_star(1e-4, replace(p, **{k: getattr(p, k) + s * h for (k, h), s in zip(half.items(), signs)}))
-               for signs in itertools.product((-1.0, 1.0), repeat=len(half))]
+    def corner_temperatures(R):
+        return [M.t_star(1e-4, replace(p, **{k: getattr(p, k) + s * h for (k, h), s in zip(half.items(), signs)}), R=R)
+                for signs in itertools.product((-1.0, 1.0), repeat=len(half))]
+    corners = corner_temperatures(M.R_CAL)
     out["n_corners"] = len(corners)
     out["Tstar_1um_corner_min"], out["Tstar_1um_corner_max"] = min(corners), max(corners)
     out["c3_margin"] = min(525.0 - min(corners), max(corners) - 525.0)
+    # the window moves with the CHOSEN R: at the low end of the R interval that "1007" needs, and the R where it leaves 525 K
+    r_lo = 2000.0 / (cfg.KsT_interval + 0.5)
+    low = corner_temperatures(r_lo)
+    out["Tstar_1um_corner_min_R_low"] = min(low)
+    out["c3_margin_R_low"] = min(525.0 - min(low), max(low) - 525.0)
+    flip = find_roots(lambda R: min(corner_temperatures(R)) - 525.0, r_lo, M.R_CAL, n_scan=9, xtol=1e-12)
+    if len(flip["roots"]) > 1 or flip["failed"]:
+        raise RuntimeError(f"R flip of the T* window: {flip['message']}")
+    out["R_flip_Tstar_window"] = flip["roots"][0] if flip["roots"] else float("nan")    # nan: 525 K never leaves the window
     out["Tstar_minus_525"] = out["Tstar_1um_Ed10"] - 525.0
     for T in (573.0, 673.0):
         c = case(cfg, T)
@@ -184,7 +195,7 @@ def thalf(cfg, data):
 
 # ---------------------------------------------------------------- R3: the two routes
 def routes(cfg, data):
-    """Route B (pymrm) against route A at five points on the ladder, with the round-off bound n^2 eps X1/(X1 - X2)."""
+    """Route B (pymrm) against route A at five points on the ladder, with the round-off scale n^2 eps X1/(X1 - X2)."""
     out, gaps, nits, restarts, ratio_rb = {}, [], [], 0, []
     rows = []
     for T, L in POINTS_B:
@@ -196,14 +207,21 @@ def routes(cfg, data):
             bound = n * n * np.finfo(float).eps * sol["X1"] / (sol["X1"] - sol["X2"])
             rows.append((T, L, n, gap, bound, sol["nit"], sol["restarts"]))
             restarts += sol["restarts"]
+            nits.append(sol["nit"])
             if n in LADDER:
                 gaps.append(gap)
-                nits.append(sol["nit"])
             ratio_rb.append(gap / bound)
     out["routes_rows"] = rows
     out["route_gap_max"] = max(gaps)
     out["route_gap_256_max"] = max(r[3] for r in rows if r[2] == N_ROUNDOFF)
     out["route_gap_over_roundoff_max"] = max(ratio_rb)
+    # the gap at 373 K and 1 um on 64 and 256 cells for the Newton tolerance 1e-12 (used) and 1e-13: round-off, not tolerance
+    c373, ja = case(cfg, 373.0, cfg.fv_reading), M.solve_chain(case(cfg, 373.0), 1e-4, 1.0)["J"]
+    chg = []
+    for n in (64, N_ROUNDOFF):
+        g12, g13 = (abs(M.MembraneFV(c373, 1e-4, n, wall=cfg.fv_wall).solve(tol=t)["J"] / ja - 1.0) for t in (1e-12, 1e-13))
+        chg.append(abs(g13 / g12 - 1.0))
+    out["route_gap_tol_change"] = max(chg)
     out["newton_restarts"] = restarts
     out["newton_its_max"] = max(nits)
     out["newton_its_min"] = min(nits)
@@ -225,33 +243,45 @@ def testpoint(cfg, data):
 
 
 # ---------------------------------------------------------------- R4: the paper's plotted model
-def _figure_model(cfg, reading, data):
-    """Model values at every digitised point (nominal abscissa) under one reading; ncc < 0.4 excluded."""
+def _figure_model(cfg, reading, data, ncc_min=NCC_MIN, abscissa="T_nominal_K", figs=None):
+    """Model values at every digitised point under one reading; points with ncc below ``ncc_min`` are excluded.
+
+    ``abscissa`` names the temperature column compared at (nominal by default); ``figs`` limits the figures solved.
+    """
+    figs = figs or FIGS
     res, ratios = {}, []
 
     def solve(T, L, P1, P2=0.0, **kw):
         st = M.solve_chain(case(cfg, T, reading), L, P1, P2, **kw)
         ratios.extend((st["ratio1"], st["ratio2"]))
         return st
-    d = data["fig5a"][data["fig5a"]["ncc"] >= NCC_MIN]
-    res["fig5a"] = [abs(math.log10(r.J_digitised_molH_cm2_s)
-                        - math.log10(solve(r.T_nominal_K, r.thickness_um * 1e-4, 1.0)["J"])) for r in d.itertuples()]
-    d = data["fig5b"][data["fig5b"]["ncc"] >= NCC_MIN]
-    res["fig5b"] = [abs(math.log10(r.J_digitised_molH_cm2_s)
-                        - math.log10(solve(r.T_nominal_K, r.thickness_um * 1e-4, 1.0, h2=H_FILM)["J"]))
-                    for r in d.itertuples()]
     films = {"none": {}, "h1": {"h1": H_FILM}, "h2": {"h2": H_FILM}}
-    res["fig7"] = [abs(r.J_digitised_molH_cm2_s - solve(673.0, 1e-3, r.P1_nominal_atm, **films[r.series])["J"])
-                   / FRAME_FIG7 for r in data["fig7"].itertuples()]
-    d = data["fig9b"][data["fig9b"]["ncc"] >= NCC_MIN]
-    res["fig9b"] = [abs(r.theta1_digitised - (solve(r.T_nominal_K, 1e-4, 1.0)["theta1"] if r.series == "1atm" else
-                                              solve(r.T_nominal_K, 1e-4, cfg.p1_hi, P2_FIG8)["theta1"]))
-                    for r in d.itertuples()]
-    d = data["fig10b"][data["fig10b"]["ncc"] >= NCC_MIN]
-    res["fig10b"] = [abs(r.theta2_digitised - solve(r.T_nominal_K, r.thickness_um * 1e-4,
-                                                     1.0 if r.P1_atm == 1 else cfg.p1_hi,
-                                                     0.0 if r.P1_atm == 1 else P2_FIG8)["theta2"])
-                     for r in d.itertuples()]
+
+    def kept(name):
+        return data[name][data[name]["ncc"] >= ncc_min]
+    if "fig5a" in figs:
+        res["fig5a"] = [abs(math.log10(r.J_digitised_molH_cm2_s)
+                            - math.log10(solve(getattr(r, abscissa), r.thickness_um * 1e-4, 1.0)["J"]))
+                        for r in kept("fig5a").itertuples()]
+    if "fig5b" in figs:
+        res["fig5b"] = [abs(math.log10(r.J_digitised_molH_cm2_s)
+                            - math.log10(solve(getattr(r, abscissa), r.thickness_um * 1e-4, 1.0, h2=H_FILM)["J"]))
+                        for r in kept("fig5b").itertuples()]
+    if "fig7" in figs:
+        res["fig7"] = [abs(r.J_digitised_molH_cm2_s - solve(673.0, 1e-3, r.P1_nominal_atm, **films[r.series])["J"])
+                       / FRAME_FIG7 for r in data["fig7"].itertuples()]
+    if "fig9b" in figs:
+        res["fig9b"] = [abs(r.theta1_digitised
+                            - (solve(getattr(r, abscissa), 1e-4, 1.0)["theta1"] if r.series == "1atm" else
+                               solve(getattr(r, abscissa), 1e-4, cfg.p1_hi, P2_FIG8)["theta1"]))
+                        for r in kept("fig9b").itertuples()]
+    if "fig10b" in figs:
+        d = kept("fig10b")
+        res["fig10b_reads"] = list(d["theta2_digitised"])
+        res["fig10b"] = [abs(r.theta2_digitised - solve(getattr(r, abscissa), r.thickness_um * 1e-4,
+                                                         1.0 if r.P1_atm == 1 else cfg.p1_hi,
+                                                         0.0 if r.P1_atm == 1 else P2_FIG8)["theta2"])
+                         for r in d.itertuples()]
     return res, ratios
 
 
@@ -273,6 +303,24 @@ def figures(cfg, data):
         out["rejected_min_factor"] = min(out[f"{f}_score_{r}"] / THRESH[f] for r in ("U", "Z")
                                          for f in ("fig5a", "fig5b", "fig7", "fig10b"))
     ch = cfg.reading
+    # Fig. 10b: symbols on the top frame line (theta2 = 1) are read above full coverage, where no model value can follow
+    res10, _ = _figure_model(cfg, ch, data, figs=("fig10b",))
+    reads, dev = np.array(res10["fig10b_reads"]), np.array(res10["fig10b"])
+    out["fig10b_read_max"] = float(reads.max())
+    out["fig10b_n_above_one"] = int((reads > 1.0).sum())
+    out["fig10b_score_le_one"] = float(dev[reads <= 1.0].max())
+    out["fig10b_score_all_points"] = max(_figure_model(cfg, ch, data, ncc_min=0.0, figs=("fig10b",))[0]["fig10b"])
+    out["fig10b_score_Tdig"] = max(_figure_model(cfg, ch, data, abscissa="T_digitised_K", figs=("fig10b",))[0]["fig10b"])
+    # the p. 215 formula value of Ns in place of Table 1's, under the CHOSEN reading
+    ns_formula = cfg.p.Nb ** (2.0 / 3.0) / M.N_AV ** (1.0 / 3.0)
+    resN, _ = _figure_model(replace(cfg, p=replace(cfg.p, Ns=ns_formula)), ch, data, figs=("fig5a", "fig7"))
+    out["fig7_score_Ns_formula"], out["fig5a_score_Ns_formula"] = max(resN["fig7"]), max(resN["fig5a"])
+    if set(cfg.readings) == set(M.READINGS):     # the separation of U and Z from L under each of the two CHOSEN inputs
+        cfgN = replace(cfg, p=replace(cfg.p, Ns=ns_formula))
+        for tag, cf, kw in (("Ns_formula", cfgN, {}), ("Tdig", cfg, {"abscissa": "T_digitised_K"})):
+            out[f"rejected_min_factor_{tag}"] = min(
+                max(_figure_model(cf, r, data, figs=(f,), **kw)[0][f]) / THRESH[f]
+                for r in ("U", "Z") for f in ("fig5a", "fig5b", "fig7", "fig10b"))
     for f in FIGS:
         out[f"{f}_score"] = out[f"{f}_score_{ch}"]
         out[f"{f}_margin"] = THRESH[f] - out[f"{f}_score"]
@@ -336,6 +384,11 @@ def exponents(cfg, data):
     c6 = case(cfg, 673.0)
     for P in (1e-6, 1e-8):
         out[f"n_local_1um_673K_P1_{P:g}"] = M.n_local(lambda q: M.solve_chain(c6, 1e-4, q)["J"], P)
+    # what takes over at 1e-8 atm: the flux against the bare-surface adsorption rate, and the coverages against equilibrium
+    st = M.solve_chain(c6, 1e-4, 1e-8)
+    out["lowP_J_over_ads"] = st["J"] / (M.limits(c6)["adsorption"] * 1e-8)
+    out["lowP_theta1_over_eq"] = st["theta1"] / M.theta_eq(c6, 1e-8)
+    out["lowP_theta2_over_theta1"] = st["theta2"] / st["theta1"]
     return out
 
 
