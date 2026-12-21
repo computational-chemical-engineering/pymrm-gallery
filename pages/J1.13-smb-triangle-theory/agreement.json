@@ -1,0 +1,618 @@
+{
+  "page": "J1.13",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_n_match": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 4.087193460492245e-05,
+      "min_margin": 1e-05,
+      "note": "captions whose Omega_F equals Eq. 14 rounded half up (margin: distance to the edge)"
+    },
+    "c1_n": {
+      "kind": "exact",
+      "value": 5,
+      "structural": true,
+      "note": "captions with a printed Omega_F"
+    },
+    "c2_mismatch": {
+      "kind": "exact",
+      "value": 0,
+      "note": "grid cells where explicit and implicit regions differ, three systems"
+    },
+    "c2_cells": {
+      "kind": "exact",
+      "value": 4327203,
+      "structural": true,
+      "note": "three grids of 1201 x 1201"
+    },
+    "c2_vertex_disc": {
+      "kind": "bound",
+      "value": 8.881784197001252e-16,
+      "max": 1e-12,
+      "basis": "theory",
+      "note": "vanishing discriminant at tangent vertices"
+    },
+    "c2_vertex_root": {
+      "kind": "bound",
+      "value": 2.98023263844982e-08,
+      "max": 1e-07,
+      "basis": "theory",
+      "note": "vanishing e60/e61 at vertices (sqrt of round-off)"
+    },
+    "c2_vertex_others": {
+      "kind": "bound",
+      "value": 0.028695042266919657,
+      "min": 0.001,
+      "basis": "chosen",
+      "note": "smallest non-vanishing condition at a vertex"
+    },
+    "c3_W_minus_grid_min": {
+      "kind": "bound",
+      "value": 0.0016787011807446461,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "W's m3 - m2 minus the grid maximum"
+    },
+    "c3_W_search_absmax": {
+      "kind": "bound",
+      "value": 6.953234743534153e-08,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "|W - bounded search maximum|, window 10 x 5e-5"
+    },
+    "c3_W14": {
+      "kind": "value",
+      "value": 0.648242920504947,
+      "rtol": 1e-09
+    },
+    "c4_n_in_F": {
+      "kind": "exact",
+      "value": 32,
+      "margin": 0.04603594994753024,
+      "min_margin": 0.0001,
+      "note": "corners inside of 32"
+    },
+    "c4_n_in_H": {
+      "kind": "exact",
+      "value": 32,
+      "margin": 0.027441490238407695,
+      "min_margin": 0.0001,
+      "note": "corners inside of 32"
+    },
+    "c4_n_in_J": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.0014154469202516395,
+      "min_margin": 0.0001,
+      "note": "corners inside of 32"
+    },
+    "c4_n_in_G": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.3213706954152,
+      "min_margin": 0.0001,
+      "note": "corners inside of 32"
+    },
+    "c4_n_in_C": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.09673123171943665,
+      "min_margin": 0.0001,
+      "note": "corners inside of 32"
+    },
+    "c4_n_outside": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.0014154469202516395,
+      "min_margin": 0.0001,
+      "note": "runs outside at all 32 corners"
+    },
+    "c4_n_undecided": {
+      "kind": "exact",
+      "value": 1,
+      "note": "runs inside at some but not all corners"
+    },
+    "c4_n_corners": {
+      "kind": "exact",
+      "value": 32,
+      "structural": true,
+      "note": "2^5 corners"
+    },
+    "c5_B_dev": {
+      "kind": "bound",
+      "value": 8.526512829121202e-14,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "staged minus closed form, run B, all N"
+    },
+    "c5_roundoff_ratio": {
+      "kind": "bound",
+      "value": 10790599591.083334,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "finest ladder difference over the run-B round-off spread"
+    },
+    "c6_balance": {
+      "kind": "bound",
+      "value": 4.9404924595819466e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "overall A, B balance of every staged solve"
+    },
+    "c7_n_ok": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.41704133987170167,
+      "min_margin": 0.01,
+      "note": "corner windows meeting printed +-0.05"
+    },
+    "c7_n": {
+      "kind": "exact",
+      "value": 5,
+      "structural": true,
+      "note": "printed calculated purities below 100"
+    },
+    "c8_dL_800": {
+      "kind": "bound",
+      "value": -4.910535658730897e-05,
+      "min": -0.0001,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "left 99 % edge, staged N=800 minus ET"
+    },
+    "c8_dR_800": {
+      "kind": "bound",
+      "value": 5.6539330193450255e-05,
+      "min": -0.0001,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "right 99 % edge, staged N=800 minus ET"
+    },
+    "c8_decreasing": {
+      "kind": "exact",
+      "value": 1,
+      "note": "both edge deviations shrink over the cut ladder"
+    },
+    "c8_dev_200": {
+      "kind": "value",
+      "value": 0.0006927786677104475,
+      "rtol": 0.0001
+    },
+    "cut_ET_width": {
+      "kind": "value",
+      "value": 0.05857811728860718,
+      "rtol": 1e-09
+    },
+    "ed_G_gap": {
+      "kind": "value",
+      "value": 0.00010337499254831073,
+      "rtol": 0.05
+    },
+    "ed_C_gap": {
+      "kind": "value",
+      "value": 0.00020641136880783506,
+      "rtol": 0.05
+    },
+    "ed_B_gap": {
+      "kind": "bound",
+      "value": 2.842170943040401e-14,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "feed zone: sections 2 and 3 at the feed state for every delta"
+    },
+    "jac_err": {
+      "kind": "bound",
+      "value": 2.2869149934629255e-09,
+      "max": 1e-06,
+      "basis": "theory",
+      "note": "check_jacobian, N = 20"
+    },
+    "c9_w1": {
+      "kind": "bound",
+      "value": 0.046403178039281553,
+      "min": 0.0,
+      "basis": "chosen",
+      "structural": true,
+      "note": "reading y_B = 1 - y_A: excess beyond +-0.05 is positive; a reading, no verdict"
+    },
+    "c9_yA1": {
+      "kind": "bound",
+      "value": 0.48913260538832587,
+      "min": 0.485,
+      "max": 0.495,
+      "basis": "chosen",
+      "structural": true,
+      "note": "inside the rounding"
+    },
+    "c9_w2": {
+      "kind": "bound",
+      "value": -0.008832343840668958,
+      "max": 0.0,
+      "basis": "chosen",
+      "structural": true,
+      "note": "independent rounding, plan convention: fits; a reading, no verdict"
+    },
+    "c9_sum2": {
+      "kind": "bound",
+      "value": 0.9991017279695813,
+      "min": 0.99,
+      "max": 1.01,
+      "basis": "chosen",
+      "structural": true,
+      "note": "inside the rounding"
+    },
+    "c9_w3": {
+      "kind": "bound",
+      "value": 0.0394427228471244,
+      "min": 0.0,
+      "basis": "chosen",
+      "structural": true,
+      "note": "independent rounding, consistent denominator: positive; a reading, no verdict"
+    },
+    "fig13_ratio_min": {
+      "kind": "exact",
+      "value": 1.5002,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "fig13_ratio_max": {
+      "kind": "exact",
+      "value": 1.5067,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "fig13_Wa_m3": {
+      "kind": "exact",
+      "value": 2.18,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "fig11_W_cal": {
+      "kind": "exact",
+      "value": 0.0004,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "fig11_WWp": {
+      "kind": "exact",
+      "value": 0.1348,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "fig11_box": {
+      "kind": "exact",
+      "value": 0.0554,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "fig11_disk": {
+      "kind": "exact",
+      "value": 0.0718,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "fig11_shift": {
+      "kind": "exact",
+      "value": 0.081,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "fig14_maxdev": {
+      "kind": "exact",
+      "value": 0.0126,
+      "structural": true,
+      "note": "figure reading"
+    },
+    "c5_G_cf": {
+      "kind": "value",
+      "value": 80.89081446849215,
+      "rtol": 1e-09
+    },
+    "c5_G_rich_gap": {
+      "kind": "bound",
+      "value": 4.0824341255074614e-05,
+      "min": -0.0001,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200, p = 2) minus closed form"
+    },
+    "c5_G_order_cf": {
+      "kind": "bound",
+      "value": 1.930846815348896,
+      "min": 1.8,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "order of the error against the closed form, 1600/3200"
+    },
+    "c5_G_order_self": {
+      "kind": "value",
+      "value": 1.8465245737316576,
+      "rtol": 0.001,
+      "note": "self-convergence, 800/1600/3200, no verdict"
+    },
+    "c5_G_P3200": {
+      "kind": "value",
+      "value": 80.89146866740572,
+      "rtol": 1e-09
+    },
+    "c5_C_cf": {
+      "kind": "value",
+      "value": 84.6938613342886,
+      "rtol": 1e-09
+    },
+    "c5_C_rich_gap": {
+      "kind": "bound",
+      "value": 3.140333134865614e-05,
+      "min": -0.0001,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200, p = 2) minus closed form"
+    },
+    "c5_C_order_cf": {
+      "kind": "bound",
+      "value": 1.9705637475723603,
+      "min": 1.8,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "order of the error against the closed form, 1600/3200"
+    },
+    "c5_C_order_self": {
+      "kind": "value",
+      "value": 1.9323648843854633,
+      "rtol": 0.001,
+      "note": "self-convergence, 800/1600/3200, no verdict"
+    },
+    "c5_C_P3200": {
+      "kind": "value",
+      "value": 84.69502747798629,
+      "rtol": 1e-09
+    },
+    "c5_J_cf": {
+      "kind": "value",
+      "value": 99.62420595336629,
+      "rtol": 1e-09
+    },
+    "c5_J_rich_gap": {
+      "kind": "bound",
+      "value": 8.281582547908783e-05,
+      "min": -0.0001,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "Richardson(1600, 3200, p = 2) minus closed form"
+    },
+    "c5_J_order_cf": {
+      "kind": "bound",
+      "value": 1.936729758606788,
+      "min": 1.8,
+      "max": 2.1,
+      "basis": "chosen",
+      "note": "order of the error against the closed form, 1600/3200"
+    },
+    "c5_J_order_self": {
+      "kind": "value",
+      "value": 1.8584492263382355,
+      "rtol": 0.001,
+      "note": "self-convergence, 800/1600/3200, no verdict"
+    },
+    "c5_J_P3200": {
+      "kind": "value",
+      "value": 99.62565351799759,
+      "rtol": 1e-09
+    },
+    "c7_diff_G_PE": {
+      "kind": "value",
+      "value": -0.1091855315078476,
+      "rtol": 1e-06
+    },
+    "c7_diff_C_PR": {
+      "kind": "value",
+      "value": 0.09386133428860433,
+      "rtol": 1e-06
+    },
+    "c7_diff_J_PR": {
+      "kind": "value",
+      "value": 0.2242059533662797,
+      "rtol": 1e-06
+    },
+    "c7_diff_B_PE": {
+      "kind": "value",
+      "value": 0.21506224676066665,
+      "rtol": 1e-06
+    },
+    "c7_diff_B_PR": {
+      "kind": "value",
+      "value": -0.2004549073126327,
+      "rtol": 1e-06
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_n_match": [
+      "y_A^F and y_B^F exchanged in Eq. 14 (captions)"
+    ],
+    "c2_mismatch": [
+      "y_A^F and y_B^F exchanged in Eqs. 66-68 (explicit region)"
+    ],
+    "c2_vertex_disc": [
+      "vertices (Eqs. 70-78) from the exchanged feed"
+    ],
+    "c2_vertex_root": [
+      "vertices (Eqs. 70-78) from the exchanged feed"
+    ],
+    "c2_vertex_others": [
+      "vertices (Eqs. 70-78) from the exchanged feed"
+    ],
+    "c3_W_minus_grid_min": [
+      "vertices (Eqs. 70-78) from the exchanged feed"
+    ],
+    "c3_W_search_absmax": [
+      "vertices (Eqs. 70-78) from the exchanged feed"
+    ],
+    "c3_W14": [
+      "vertices (Eqs. 70-78) from the exchanged feed"
+    ],
+    "c4_n_in_F": [
+      "sign of the y_A^F term in b2 flipped (Eq. 41)",
+      "rounding corners at 50 half units"
+    ],
+    "c4_n_in_H": [
+      "sign of the y_A^F term in b2 flipped (Eq. 41)",
+      "rounding corners at 50 half units"
+    ],
+    "c4_n_in_J": [
+      "sign of the y_A^F term in b2 flipped (Eq. 41)",
+      "rounding corners at 50 half units"
+    ],
+    "c4_n_in_G": [
+      "rounding corners at 50 half units"
+    ],
+    "c4_n_in_C": [
+      "rounding corners at 50 half units"
+    ],
+    "c4_n_outside": [
+      "sign of the y_A^F term in b2 flipped (Eq. 41)",
+      "rounding corners at 50 half units"
+    ],
+    "c4_n_undecided": [
+      "sign of the y_A^F term in b2 flipped (Eq. 41)",
+      "rounding corners at 50 half units"
+    ],
+    "c7_n_ok": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*",
+      "closed forms only: theta^F of the feed zone from the exchanged feed"
+    ],
+    "c7_diff_G_PE": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+    ],
+    "c7_diff_C_PR": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+    ],
+    "c7_diff_J_PR": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+    ],
+    "c7_diff_B_PE": [
+      "closed forms only: theta^F of the feed zone from the exchanged feed"
+    ],
+    "c7_diff_B_PR": [
+      "closed forms only: theta^F of the feed zone from the exchanged feed"
+    ],
+    "c5_B_dev": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B"
+    ],
+    "c5_roundoff_ratio": [
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B"
+    ],
+    "c6_balance": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B"
+    ],
+    "c5_G_cf": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+    ],
+    "c5_G_rich_gap": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*",
+      "refinement ratio 3 in the order and Richardson formulas"
+    ],
+    "c5_G_order_cf": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*",
+      "refinement ratio 3 in the order and Richardson formulas"
+    ],
+    "c5_G_order_self": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
+      "refinement ratio 3 in the order and Richardson formulas"
+    ],
+    "c5_G_P3200": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B"
+    ],
+    "c5_C_cf": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+    ],
+    "c5_C_rich_gap": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*",
+      "refinement ratio 3 in the order and Richardson formulas"
+    ],
+    "c5_C_order_cf": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*",
+      "refinement ratio 3 in the order and Richardson formulas"
+    ],
+    "c5_C_order_self": [
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
+      "refinement ratio 3 in the order and Richardson formulas"
+    ],
+    "c5_C_P3200": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B"
+    ],
+    "c5_J_cf": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+    ],
+    "c5_J_rich_gap": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*",
+      "refinement ratio 3 in the order and Richardson formulas"
+    ],
+    "c5_J_order_cf": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*",
+      "refinement ratio 3 in the order and Richardson formulas"
+    ],
+    "c5_J_order_self": [
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B",
+      "refinement ratio 3 in the order and Richardson formulas"
+    ],
+    "c5_J_P3200": [
+      "pymrm only: feed node fed y_A^F + 0.01, y_B^F - 0.01",
+      "pymrm only: section-3 cell velocity m3 (1 + 0.2 N^-1/2), runs G, C, J, B"
+    ],
+    "ed_G_gap": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+    ],
+    "ed_C_gap": [
+      "closed forms only: K_B, K_D exchanged in g*, K_A, K_D in h*"
+    ],
+    "c8_dL_800": [
+      "cut ladder reversed (N = 800, 200, 50)"
+    ],
+    "c8_dR_800": [
+      "cut ladder reversed (N = 800, 200, 50)"
+    ],
+    "c8_decreasing": [
+      "cut ladder reversed (N = 800, 200, 50)"
+    ],
+    "c8_dev_200": [
+      "cut ladder at N = 25, 100, 800 (middle level halved)"
+    ],
+    "cut_ET_width": [
+      "purity target 98 % instead of 99 % (ET edges)"
+    ],
+    "jac_err": [
+      "Jacobian without the derivative of the isotherm denominator"
+    ]
+  },
+  "rows": {
+    "defined": 14,
+    "recorded": 14
+  }
+}

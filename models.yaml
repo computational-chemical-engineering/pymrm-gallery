@@ -7265,6 +7265,48 @@ models:
         prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
     related: [J1.9, J1.10, J1.5]
 
+  - id: J1.13
+    slug: smb-triangle-theory
+    title: "The SMB triangle: where equilibrium theory puts complete separation, and the purities just outside it"
+    description: >
+      Storti, Mazzotti, Morbidelli and Carra's 1993 analysis of a four-section countercurrent adsorber turns complete
+      separation into a region of the (m2, m3) plane with explicit boundaries and an optimal vertex. This page checks
+      that the boundaries are exact consequences of the implicit conditions, derives the equilibrium purities outside
+      the region (the paper does not print them), and reaches them with a pymrm staged true moving bed whose two
+      streams run in opposite directions. The paper's calculated purities agree with the page's closed forms within
+      the rounding of its inputs, and the printed digits cannot place one of its six runs on either side of the
+      boundary.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S5, S7]
+    phases: [gas-solid]
+    predicts:
+      - the complete-separation region in the (m2, m3) plane and its vertices for three printed systems, explicit
+        against implicit conditions
+      - the optimal point W and the placement of six SMB runs under the rounding of the printed inputs
+      - equilibrium extract and raffinate purities outside the region, in closed form (the page's derivation) and
+        from a staged true moving bed converging at second order
+      - how many stages per section bring the purity edges of a chosen target onto the triangle's
+    pymrm_api: [construct_convflux_upwind, construct_div, newton, check_jacobian, observed_orders, find_roots]
+    reference:
+      authors: ["Storti, G.", "Mazzotti, M.", "Morbidelli, M.", "Carra, S."]
+      year: 1993
+      container: "AIChE Journal 39(3), 471-492"
+      doi: 10.1002/aic.690390310
+    origin_not_consulted:
+      - authors: ["Storti, G.", "Masi, M.", "Carra, S.", "Morbidelli, M."]
+        container: "Optimal Design of Multicomponent Adsorption Separation Processes Involving Nonlinear Equilibria,
+          Chemical Engineering Science 44, 1329 (1989)"
+        note: "Not on disk; cited by the paper for the equilibrium solution. The page derives its own closed forms."
+      - authors: ["Storti, G.", "Mazzotti, M.", "Furlan, L. T.", "Morbidelli, M.", "Carra, S."]
+        container: "Performance of a Six Port Simulated Moving Bed Adsorption Pilot Plant for Vapor-Phase Separations,
+          Separation Science and Technology 27, 1889 (1992)"
+        note: "Not on disk; the SMB experiments. Table 3 is used as the 1993 paper prints it."
+    data: {tier: 2, method: table}
+    related: [J1.9, J1.11, J1.10, A2.4, J1.1]
+
   - id: J2.1
     slug: hulburt-katz-population-balance
     title: "Population balance equation"

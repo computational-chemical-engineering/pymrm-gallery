@@ -1,0 +1,82 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J1.13
+slug: smb-triangle-theory
+title: "The SMB triangle: where equilibrium theory puts complete separation, and the purities just outside it"
+section: J
+status: planned
+tier: T1
+priority: P2
+structures: [S5, S7]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Storti, G.", "Mazzotti, M.", "Morbidelli, M.", "Carra, S."]
+  year: 1993
+  title: "Robust Design of Binary Countercurrent Adsorption Separation Processes"
+  container: "AIChE Journal 39(3), 471-492"
+  doi: "10.1002/aic.690390310"
+  note: >
+    Read from the page images (journal page = PDF page + 470): Eqs. 1, 4 and 8 (pp. 472-473), Eq. 14 (p. 475),
+    Table 1 (p. 477), Eqs. 34 and 39-42 (p. 478), Eqs. 58-69 (pp. 480-481), Eqs. 70-78 (p. 481), Figs. 8, 9, 11,
+    13 and 14 with their captions (pp. 480-485), Eq. 82 and Table 2 (p. 484), Table 3 (p. 485). The paper prints
+    no purity formula outside the region and does not say how Table 3's calculated purities were obtained; the
+    closed forms on the page are the page's own derivation. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Storti, G.", "Masi, M.", "Carra, S.", "Morbidelli, M."]
+    container: "Optimal Design of Multicomponent Adsorption Separation Processes Involving Nonlinear Equilibria, Chemical Engineering Science 44, 1329 (1989)"
+    note: "Not on disk; cited by the paper for the equilibrium solution of the countercurrent unit. The page derives its own closed forms and never presents them as this work's."
+  - authors: ["Storti, G.", "Mazzotti, M.", "Furlan, L. T.", "Morbidelli, M.", "Carra, S."]
+    container: "Performance of a Six Port Simulated Moving Bed Adsorption Pilot Plant for Vapor-Phase Separations, Separation Science and Technology 27, 1889 (1992)"
+    note: "Not on disk; the SMB experiments. Table 3 is used as the 1993 paper prints it."
+  - authors: ["Rhee, H.-K.", "Aris, R.", "Amundson, N. R."]
+    container: "Philosophical Transactions of the Royal Society A 269, 187 (1971)"
+    note: "Not on disk; cited by the paper for the boundaries of the constant states. Not needed by the page."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 95
+datasets:
+  - storti-1993-table2.csv
+  - storti-1993-table3.csv
+  - storti-1993-fig11-points.csv
+  - storti-1993-fig13-points.csv
+  - storti-1993-fig14-run-points.csv
+  - check_values.csv
+
+validation:
+  - "every row of the independent check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "the explicit region (Eqs. 65-78) against the implicit one (Eqs. 60-64) on a full grid for three systems, and the conditions that vanish at each vertex"
+  - "W the maximum of m3 - m2: grid maximum below W, and a bounded search along the implicit boundary"
+  - "the staged true moving bed against the page's closed forms: a stage ladder with the order of the error, self-convergence orders, Richardson extrapolation and a round-off companion, windows fixed before the run; run B N-independent"
+  - "a third route (equilibrium-dispersive, solve_bvp) for runs G, C and B"
+  - "overall A and B balance of every staged solve; check_jacobian on the analytic Jacobian"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  The staged true moving bed: fluid and solid as two construct_convflux_upwind operators in opposite directions,
+  construct_div, the 16 inlet values as external unknowns through shapes_d with their node rows, one monolithic
+  sparse Newton system with the analytic Jacobian (check_jacobian). It reaches the purities outside the region by
+  a route independent of the closed forms and finds, by find_roots on the staged purity, how many stages per
+  section bring the 99 % purity edges onto the triangle's. The triangle itself is equilibrium theory and needs no
+  pymrm; the staged model is a CHOSEN cascade of equilibrium stages, not the paper's model.
+
+agreement: >
+  The explicit region equals the implicit one for the three printed systems (0 <!-- claim: c2_mismatch -->
+  grid cells differ) and W maximises m3 - m2. The pymrm staged true moving bed reaches the page's closed-form
+  purities outside the region (the page's derivation, not printed by the paper) with Richardson gaps of
+  0.000041 <!-- claim: c5_G_rich_gap --> (G), 0.000031 <!-- claim: c5_C_rich_gap --> (C) and 0.000083
+  <!-- claim: c5_J_rich_gap --> (J) points. Table 3's calculated purities lie within the closed forms' rounding
+  windows for 5 <!-- claim: c7_n_ok --> of 5 <!-- claim: c7_n --> values, not to their last digit. Run J is
+  inside at 16 <!-- claim: c4_n_in_J --> of 32 <!-- claim: c4_n_corners --> rounding corners: undecided.
+
+caveats: >
+  The closed-form purities outside the region are the page's derivation, not printed by the paper, and hold zone
+  by zone with sections 1 and 4 regenerating. Table 3's calculated purities are compared with those closed forms
+  under the rounding of the printed inputs; how the paper computed them is not printed. The page solves the
+  true moving bed, never the port switching of an SMB. The K values were fitted by the authors and carry no
+  printed uncertainty; the rounding of the feed composition dominates every window.
