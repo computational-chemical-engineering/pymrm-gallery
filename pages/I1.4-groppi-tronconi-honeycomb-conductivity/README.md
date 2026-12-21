@@ -5,7 +5,7 @@ Groppi and Tronconi (1996) model a nonadiabatic honeycomb as two continua (gas i
 - **Structures:** `S6` (two-phase monolith, gas plug flow exchanging with a conducting solid), `S7` (2-D conduction with a conductivity jump in the unit cell; radial conduction to a wall)
 - **Reference:** G. Groppi and E. Tronconi, AIChE J. 42(8) 2382-2387 (1996), doi 10.1002/aic.690420829 (journal page = PDF page + 2381). Tronconi et al. (the discrete model), Grigull and Tratz, Kolaczkowski et al., Aris, Finlayson, Liu and Zygourakis are each cited by the paper, not consulted.
 - **Data:** Table 1 as printed (tier 2); the eps = 0.9 curve of Fig. 2, the Fig. 3 curve and the W* line of Fig. 4, DIGITISED (tier 4, scales only); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

@@ -3027,7 +3027,7 @@
     not assessed beyond the identity check; verify numerics against the page image
   supports:
     - {case: I1.1, role: "origin", status: needs-paper}
-    - {case: I1.4, role: "origin", status: unclaimed}
+    - {case: I1.4, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-10-31 drop; Zotero key groppi1996continuous, item 8Y435IF2.
 

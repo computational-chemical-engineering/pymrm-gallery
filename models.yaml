@@ -6753,7 +6753,8 @@ models:
       grid of one cell per channel ring are 10.62 % <!-- claim: ring_gap_quadratic_sup_5p4 --> at
       k_s* = 5.4 and 0.058 % <!-- claim: ring_gap_quadratic_sup_1000 --> at 1000.
     section: I
-    status: planned
+    status: published
+    page: pages/I1.4-groppi-tronconi-honeycomb-conductivity/
     tier: T1
     priority: P2
     structures: [S6, S7]
