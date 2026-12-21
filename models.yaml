@@ -6058,9 +6058,9 @@ models:
     description: >
       Interphase force closures in separated-phase momentum balances give gas
       fraction and pressure gradient with no adjustable constant. The page
-      reproduces the model curves of the high-pressure figures with stated
-      borrowed properties, infers the unprinted static saturation, shows
-      which reading of the stagnant-gas case the 6 MPa water curve follows,
+      reproduces the tested model curves on the stated windows with borrowed
+      properties, infers the unprinted static saturation, finds that reading c
+      fits the 6 MPa water curve above the split with chosen N2 inputs,
       locates that branch's fold, re-solves without the gas-liquid drag,
       and integrates the axial gas expansion as one monolithic system.
     section: G
