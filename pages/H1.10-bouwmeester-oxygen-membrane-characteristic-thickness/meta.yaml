@@ -1,0 +1,71 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: H1.10
+slug: bouwmeester-oxygen-membrane-characteristic-thickness
+title: "Surface exchange against Wagner diffusion in an oxide membrane (Bouwmeester, Kruidhof and Burggraaf 1994)"
+section: H
+status: planned
+tier: T1
+priority: P2
+structures: [S3]
+phases: [solid, gas]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+  year: 1994
+  title: "Importance of the surface exchange kinetics as rate limiting step in oxygen permeation through mixed-conducting oxides"
+  container: "Solid State Ionics 72, 185-194"
+  doi: "10.1016/0167-2738(94)90145-7"
+  note: >
+    Read from the page images (journal page = PDF page + 184): Eq. (3) and the validity of the surface law (p. 187),
+    Eqs (4)-(8) and the small-gradient statements (p. 188), Eqs (9)-(10), Table 1, the half-flux thicknesses and
+    Dou et al.'s value (p. 189), Table 2 and the 900 C range (p. 190), Eqs (12)-(13) (p. 191), Figs. 3-4 and Table
+    3 (p. 192), the conclusions (p. 193). The DOI is that of the PII in the PDF metadata; it is not printed. No PDF
+    and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Dou et al.", "Bouwmeester et al. (1992)", "Ishigaki et al.", "Mizusaki et al.", "Wagner", "Tuller"]
+    container: "sources the paper cites ([10], [11], [12], [28], [32])"
+    note: "Not consulted; their values enter only as the paper prints or cites them."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 5
+datasets:
+  - bouwmeester-1994-table1.csv
+  - bouwmeester-1994-table2.csv
+  - bouwmeester-1994-table3.csv
+  - bouwmeester-1994-text-values.csv
+  - bouwmeester-1994-fig3-points.csv
+  - bouwmeester-1994-fig4-points.csv
+  - check_values.csv
+
+validation:
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "pymrm against the Kirchhoff closed form on the ladder 20 to 1280 cells: second-order flux and profile, Richardson gap, face-flux identity and an a = 0 round-off companion"
+  - "solve_bvp as a second general route at the test point"
+  - "thin and thick limits of the paper; the small-gradient limit L_1/2 -> L_c and its slope (m - a)/2"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  The table recomputations, the readings and every verdict rest on the Kirchhoff closed form (one scalar root for
+  this power-law conductivity); pymrm is not needed for any verdict. pymrm solves the nonlinear finite-gradient
+  problem with two nonlinear surface rows as wall unknowns in one Newton system, matches the closed form at second
+  order, gives the profile and carries to a conductivity or exchange rate with no closed form.
+
+agreement: >
+  Eq. (6) meets the printed Table 1 within rounding corners in 8 <!-- claim: t1_n_within --> of 8 rows and Eq. (8)
+  the printed Table 2 in 27 <!-- claim: t2_n_within --> of 28. At the experiment's pressure ratio the half-flux
+  thickness of Eq. (3) is 41.98 <!-- claim: Lhalf_over_Lc_A --> L_c under reading A (CHOSEN baseline), 1.915
+  <!-- claim: Lhalf_over_Lc_B --> (B), 0.460 <!-- claim: Lhalf_over_Lc_C --> (C) and 145.4
+  <!-- claim: Lhalf_over_Lc_D --> (D), against a measured window of 3.792 <!-- claim: win_lo --> to 4.102
+  <!-- claim: win_hi --> L_c.
+
+caveats: >
+  Where the exchange rate is evaluated at a finite gradient is not stated in the paper; four readings are shown and
+  none is called right. The paper derives L_c for small gradients and restricts its surface law to near
+  equilibrium; the page does not say the paper or its experiment is wrong. How the measured thicknesses were
+  estimated and their uncertainty are not printed. Figs. 3-4 are digitised and serve one check only.

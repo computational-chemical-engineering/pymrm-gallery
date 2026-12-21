@@ -1,0 +1,38 @@
+dataset_id: bouwmeester-1994-fig4-points
+title: Bouwmeester, Kruidhof and Burggraaf (1994), Fig. 4, plotted permeation points, DIGITISED
+status: complete
+source:
+  authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+  year: 1994
+  title: "Importance of the surface exchange kinetics as rate limiting step in oxygen permeation through mixed-conducting oxides"
+  container: "Solid State Ionics 72, 185-194"
+  doi: 10.1016/0167-2738(94)90145-7
+  figure: >-
+    Figure 4, p. 192 (PDF page 8): "Pressure dependence of oxygen permeation through SrCo0.8Fe0.2O3-delta", T = 750 C, n = +0.50; matched to the Table 3 row L = 0.20 cm by T and n. Axes: p'O2^n - p''O2^n [atm^n] 0.00 to 1.00; jO2 [mol cm-2 s-1] x 1e7, 0.00 to 1.00. Seven filled squares and a fitted line.
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 7
+  note: "Digitised points of the authors' measured fluxes. Used only for C12 (the Table 3 line of Eq. (13) against the plotted points); nothing about perovskite permeation beyond that is claimed. P' and P'' of the points are not printed, only the abscissa."
+acquisition:
+  method: digitised
+  date: 2026-12-21
+  tool: "pdftoppm -r 600 render of the scan (native 300 ppi) and the planner's script digitise_figs34.py (kept in the build notes, not in the repository)"
+  figure: Figure 4
+  resolution: "600 ppi render; markers about 35 px wide"
+  procedure: >
+    Ink is grey below 128. The plot frame comes from the longest dark rows and columns; calibration x 0.00 at column 2648.5, 1.00 at 3996.5; y 1.00 at row 767.5, 0.00 at 2487.5; interior ticks within 2 px of the calibration.
+    Markers are the connected components that survive a 21 px binary opening (the fitted line and the ticks do
+    not survive); each read is the marker centroid. Columns px_x, px_y and area_px are the script's raw output.
+  operator: "planner (Claude Opus 5.5), 2026-12-21"
+  estimated_error: "+-2 px per read: +-0.0015 atm^n in x and +-0.0012 (1e-7 mol cm-2 s-1) in y, plus the unknown drawing accuracy of the original"
+use: "C12 only: least-squares slope through the origin of the plotted points against beta/L of Table 3."
+columns:
+- {name: x_atm_n, unit: "atm^n", description: "abscissa p'O2^n - p''O2^n read"}
+- {name: j_1e7_mol_cm2_s, unit: "1e-7 mol cm-2 s-1", description: "oxygen flux read"}
+- {name: px_x, unit: "px", description: "marker centroid column in the 600 ppi render"}
+- {name: px_y, unit: "px", description: "marker centroid row in the 600 ppi render"}
+- {name: area_px, unit: "px2", description: "marker area after the opening"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

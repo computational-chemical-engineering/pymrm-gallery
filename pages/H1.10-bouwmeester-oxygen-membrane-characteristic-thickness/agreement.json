@@ -1,0 +1,725 @@
+{
+  "page": "H1.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "t1_n_within": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.7772378068073362,
+      "min_margin": 0.1,
+      "note": "Table 1 rows whose Eq. (6) corner interval meets the printed L_c's rounding interval"
+    },
+    "t1_min_overlap": {
+      "kind": "value",
+      "value": 0.7772378068073362,
+      "rtol": 0.05,
+      "unit": "half units"
+    },
+    "t1_n_round": {
+      "kind": "exact",
+      "value": 3
+    },
+    "t1_Lc_CSZ_1e5": {
+      "kind": "value",
+      "value": 0.026496687321443894,
+      "rtol": 0.05,
+      "unit": "cm"
+    },
+    "t1_pair_n_within": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.10398477992893225,
+      "min_margin": 0.05,
+      "note": "1e1 Pa j0 cells against the 1e5 Pa cells times (1e-4)^m"
+    },
+    "t1_sigma_pair_n_exact": {
+      "kind": "exact",
+      "value": 3
+    },
+    "t2_n_within": {
+      "kind": "exact",
+      "value": 27,
+      "margin": 1.3714285714285712,
+      "min_margin": 0.1,
+      "note": "Table 2 rows whose Eq. (8) corner interval meets the printed L_c's rounding interval"
+    },
+    "t2_outside_rows": {
+      "kind": "exact",
+      "value": "LaCoO3-d 700 C"
+    },
+    "t2_LaCoO3_overlap": {
+      "kind": "value",
+      "value": -2.333333333333331,
+      "rtol": 0.05,
+      "unit": "half units"
+    },
+    "t2_LaCoO3_Dk": {
+      "kind": "value",
+      "value": 0.0009,
+      "rtol": 0.05,
+      "unit": "cm"
+    },
+    "t2_n_round": {
+      "kind": "exact",
+      "value": 23
+    },
+    "t2_900_min_um": {
+      "kind": "exact",
+      "value": 20.0
+    },
+    "t2_900_max_um": {
+      "kind": "exact",
+      "value": 3000.0
+    },
+    "Lc_650": {
+      "kind": "value",
+      "value": 0.041620743206000656,
+      "rtol": 0.05,
+      "unit": "cm"
+    },
+    "Lc_800": {
+      "kind": "value",
+      "value": 0.021256072927113175,
+      "rtol": 0.05,
+      "unit": "cm"
+    },
+    "curve_L0.01": {
+      "kind": "value",
+      "value": 0.003869535614222018,
+      "rtol": 0.05
+    },
+    "curve_L0.1": {
+      "kind": "value",
+      "value": 0.038161976938294935,
+      "rtol": 0.05
+    },
+    "curve_L1": {
+      "kind": "value",
+      "value": 0.3281877804168007,
+      "rtol": 0.05
+    },
+    "curve_L10": {
+      "kind": "value",
+      "value": 0.9178447140146417,
+      "rtol": 0.05
+    },
+    "test_J_over_JW": {
+      "kind": "value",
+      "value": 0.06048873500592041,
+      "rtol": 0.05
+    },
+    "test_bulk_share": {
+      "kind": "value",
+      "value": 0.024488556245901016,
+      "rtol": 0.05
+    },
+    "test_P_s1": {
+      "kind": "value",
+      "value": 97207.44880141082,
+      "rtol": 0.05,
+      "unit": "Pa"
+    },
+    "test_P_s2": {
+      "kind": "value",
+      "value": 77579.2041911333,
+      "rtol": 0.05,
+      "unit": "Pa"
+    },
+    "limit_thin": {
+      "kind": "bound",
+      "value": 0.9999847418375151,
+      "min": 0.9999,
+      "basis": "theory",
+      "note": "thin limit: J independent of L, equal to the surface-only flux"
+    },
+    "limit_thick": {
+      "kind": "bound",
+      "value": 0.9993196199790735,
+      "min": 0.995,
+      "basis": "theory",
+      "note": "thick limit: J = J_W, Wagner"
+    },
+    "small_limit": {
+      "kind": "bound",
+      "value": 1.3284562339066497e-08,
+      "max": 1e-06,
+      "basis": "identity",
+      "note": "L_1/2 / L_c -> 1 as Delta -> 0 (evaluated at Delta = 1e-7, where the slope term is 1.9e-8)"
+    },
+    "small_slope": {
+      "kind": "bound",
+      "value": 0.1874985044397759,
+      "min": 0.1874,
+      "max": 0.1876,
+      "basis": "theory",
+      "note": "(m - a)/2 = 3/16 for BE25, first-order Richardson on Delta = 0.02, 0.01"
+    },
+    "small_Delta10": {
+      "kind": "value",
+      "value": 0.4687009949413558,
+      "rtol": 0.05
+    },
+    "small_P2_over_P1": {
+      "kind": "value",
+      "value": 0.6258146769381014,
+      "rtol": 0.05
+    },
+    "Lhalf_over_Lc_A": {
+      "kind": "value",
+      "value": 41.97760353002088,
+      "rtol": 0.05
+    },
+    "Lhalf_over_Lc_B": {
+      "kind": "value",
+      "value": 1.915204407645165,
+      "rtol": 0.05
+    },
+    "Lhalf_over_Lc_C": {
+      "kind": "value",
+      "value": 0.4599156895877129,
+      "rtol": 0.05
+    },
+    "Lhalf_over_Lc_D": {
+      "kind": "value",
+      "value": 145.43811107441581,
+      "rtol": 0.05
+    },
+    "Lhalf_A_650_cm": {
+      "kind": "value",
+      "value": 1.7471390569263057,
+      "rtol": 0.05,
+      "unit": "cm"
+    },
+    "Lhalf_A_800_cm": {
+      "kind": "value",
+      "value": 0.8922790019395677,
+      "rtol": 0.05,
+      "unit": "cm"
+    },
+    "Lhalf_A_cells": {
+      "kind": "value",
+      "value": 43.135386520354494,
+      "rtol": 0.05
+    },
+    "LhalfA_over_printed_Lc_1e1": {
+      "kind": "value",
+      "value": 1.3439531207125428,
+      "rtol": 0.05
+    },
+    "spread_D_over_C": {
+      "kind": "value",
+      "value": 316.2277660168377,
+      "rtol": 0.05
+    },
+    "spread_identity": {
+      "kind": "bound",
+      "value": 8.881784197001252e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "D/C = (P'/P'')^m for any sigma(P): both readings have equal j0 at both faces"
+    },
+    "T_identity": {
+      "kind": "bound",
+      "value": 7.771561172376096e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "L_1/2/L_c depends only on a, m, Delta and the reading: K, sigma_r and j_r cancel"
+    },
+    "meas_ratio_650": {
+      "kind": "value",
+      "value": 3.8442369759733666,
+      "rtol": 0.05
+    },
+    "meas_ratio_800": {
+      "kind": "value",
+      "value": 4.234084080752307,
+      "rtol": 0.05
+    },
+    "win_lo": {
+      "kind": "value",
+      "value": 3.792380168426756,
+      "rtol": 0.05
+    },
+    "win_hi": {
+      "kind": "value",
+      "value": 4.102331904667772,
+      "rtol": 0.05
+    },
+    "meas_overlap": {
+      "kind": "bound",
+      "value": 0.309951736241016,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "the corner intervals of 0.16/L_c(650) and 0.09/L_c(800) must overlap to form one window"
+    },
+    "factor_B_below": {
+      "kind": "bound",
+      "value": 1.9757521515636474,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "reading B, the nearest below, at least a factor 1.5 below the window over P'' 5-20 Pa"
+    },
+    "factor_A_above": {
+      "kind": "bound",
+      "value": 7.172084333399482,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "reading A, the nearest above, at least a factor 5 above the window over P'' 5-20 Pa"
+    },
+    "bracket": {
+      "kind": "exact",
+      "value": "A650:above B650:inside C650:below D650:above meas650:inside A800:above B800:inside C800:below D800:above meas800:inside"
+    },
+    "bound_650": {
+      "kind": "value",
+      "value": 0.12401440371245516,
+      "rtol": 0.05
+    },
+    "bound_800": {
+      "kind": "value",
+      "value": 0.13659080223844508,
+      "rtol": 0.05
+    },
+    "bound_650_cell": {
+      "kind": "value",
+      "value": 0.1206773381705901,
+      "rtol": 0.05
+    },
+    "bound_800_cell": {
+      "kind": "value",
+      "value": 0.13238101077318581,
+      "rtol": 0.05
+    },
+    "bound_worst": {
+      "kind": "bound",
+      "value": 0.22143419036454964,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "the surface-only flux stays below half of J_W/2 over the corners and P'' 5-20 Pa"
+    },
+    "bound_worst_T": {
+      "kind": "value",
+      "value": 0.2215374086512063,
+      "rtol": 0.05
+    },
+    "bound_P2_root": {
+      "kind": "value",
+      "value": 524.5405339807036,
+      "rtol": 0.05,
+      "unit": "Pa"
+    },
+    "fig3_gap": {
+      "kind": "bound",
+      "value": 0.03262910002730195,
+      "min": -1.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "LS slope through the origin of the digitised points within the printed +- / L of beta / L"
+    },
+    "fig4_gap": {
+      "kind": "bound",
+      "value": -0.14601248695747526,
+      "min": -1.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "as fig3_gap"
+    },
+    "Ea_apparent": {
+      "kind": "value",
+      "value": 178.6328693412757,
+      "rtol": 0.05,
+      "unit": "kJ/mol"
+    },
+    "fv_J_orders_min": {
+      "kind": "bound",
+      "value": 1.9282399479785588,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "observed orders of J on the triples from (40, 80, 160) to (320, 640, 1280)"
+    },
+    "fv_J_orders_max": {
+      "kind": "bound",
+      "value": 1.9915446144994355,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "as fv_J_orders_min"
+    },
+    "fv_prof_orders_min": {
+      "kind": "bound",
+      "value": 1.9709792471168655,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "orders of the largest cell-centre error of s against the Kirchhoff profile, pairs from n = 40"
+    },
+    "fv_prof_orders_max": {
+      "kind": "bound",
+      "value": 1.9982462056628205,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "as fv_prof_orders_min"
+    },
+    "fv_richardson": {
+      "kind": "bound",
+      "value": 3.0219604596481986e-11,
+      "max": 1e-09,
+      "basis": "theory",
+      "note": "Richardson (320, 640) of J against the closed form, relative"
+    },
+    "fv_face_spread": {
+      "kind": "bound",
+      "value": 5.097005794553281e-13,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "the conservative scheme carries one flux through every face: the spread is the solve's residual"
+    },
+    "fv_a0": {
+      "kind": "bound",
+      "value": 2.7755575615628914e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "round-off companion a = 0: the exact profile is linear and the scheme holds it"
+    },
+    "fv_finest_over_roundoff": {
+      "kind": "bound",
+      "value": 1222740.7118103895,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "finest relative difference of J at least 1e3 times the round-off companion"
+    },
+    "bvp_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "solve_bvp tol 1e-10, bc_tol 1e-13"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "t1_n_within": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "temperature in degC in RT"
+    ],
+    "t1_min_overlap": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "temperature in degC in RT"
+    ],
+    "t1_n_round": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "temperature in degC in RT"
+    ],
+    "t1_Lc_CSZ_1e5": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "temperature in degC in RT"
+    ],
+    "t1_pair_n_within": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading"
+    ],
+    "t1_sigma_pair_n_exact": [
+      "BE25 sigma_el exponent 1/2 for 1/4"
+    ],
+    "t2_n_within": [
+      "Eq. (4)'s 1/2 carried into Eq. (8)"
+    ],
+    "t2_outside_rows": [
+      "Eq. (4)'s 1/2 carried into Eq. (8)"
+    ],
+    "t2_LaCoO3_overlap": [
+      "Eq. (4)'s 1/2 carried into Eq. (8)"
+    ],
+    "t2_LaCoO3_Dk": [
+      "Eq. (4)'s 1/2 carried into Eq. (8)"
+    ],
+    "t2_n_round": [
+      "Eq. (4)'s 1/2 carried into Eq. (8)"
+    ],
+    "t2_900_min_um": [
+      "Eq. (4)'s 1/2 carried into Eq. (8)"
+    ],
+    "t2_900_max_um": [
+      "Eq. (4)'s 1/2 carried into Eq. (8)"
+    ],
+    "Lc_650": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "temperature in degC in RT"
+    ],
+    "Lc_800": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "temperature in degC in RT"
+    ],
+    "curve_L0.01": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "curve_L0.1": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "curve_L1": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "curve_L10": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "test_J_over_JW": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "test_bulk_share": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "test_P_s1": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "reading A with m = a"
+    ],
+    "test_P_s2": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "limit_thin": [
+      "surface-only reference flux of the feed face only",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "limit_thick": [
+      "Wagner flux with the arithmetic mean of sigma at the two gases"
+    ],
+    "small_limit": [
+      "Eq. (6) with 16 F^2 for 8 F^2"
+    ],
+    "small_slope": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "small-gradient slope under reading C",
+      "reading A with m = a"
+    ],
+    "Lhalf_over_Lc_A": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "Lhalf_over_Lc_B": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading B with m = 1"
+    ],
+    "Lhalf_over_Lc_C": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa"
+    ],
+    "Lhalf_over_Lc_D": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa"
+    ],
+    "Lhalf_A_650_cm": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "Lhalf_A_800_cm": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "Lhalf_A_cells": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa"
+    ],
+    "LhalfA_over_printed_Lc_1e1": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "spread_D_over_C": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "permeate at 5e4 Pa for 10 Pa"
+    ],
+    "spread_identity": [],
+    "T_identity": [],
+    "meas_ratio_650": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "temperature in degC in RT",
+      "measured thickness against L_c of the other temperature"
+    ],
+    "meas_ratio_800": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "temperature in degC in RT",
+      "measured thickness against L_c of the other temperature"
+    ],
+    "win_lo": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "temperature in degC in RT",
+      "measured thickness against L_c of the other temperature"
+    ],
+    "win_hi": [
+      "Eq. (6) with 16 F^2 for 8 F^2",
+      "temperature in degC in RT",
+      "measured thickness against L_c of the other temperature"
+    ],
+    "meas_overlap": [
+      "measured thickness against L_c of the other temperature"
+    ],
+    "factor_B_below": [
+      "reading B with m = 1"
+    ],
+    "factor_A_above": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "reading A with m = a"
+    ],
+    "bracket": [
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "bound_650": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a",
+      "surface-only bound under reading C"
+    ],
+    "bound_800": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a",
+      "surface-only bound under reading C"
+    ],
+    "bound_650_cell": [
+      "temperature in degC in RT",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "surface-only bound under reading C"
+    ],
+    "bound_800_cell": [
+      "temperature in degC in RT",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "permeate at 5e4 Pa for 10 Pa",
+      "surface-only bound under reading C"
+    ],
+    "bound_worst": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "surface-only bound under reading C"
+    ],
+    "bound_worst_T": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4",
+      "surface-only bound under reading C"
+    ],
+    "bound_P2_root": [
+      "temperature in degC in RT",
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4"
+    ],
+    "fig3_gap": [
+      "Eq. (13) without 1/L"
+    ],
+    "fig4_gap": [
+      "Eq. (13) without 1/L"
+    ],
+    "Ea_apparent": [
+      "temperature in degC in RT"
+    ],
+    "fv_J_orders_min": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "pymrm route only: face sigma of the left cell",
+      "reading A with m = a"
+    ],
+    "fv_J_orders_max": [
+      "pymrm route only: face sigma of the left cell"
+    ],
+    "fv_prof_orders_min": [
+      "pymrm route only: face sigma of the left cell",
+      "pymrm route only: sigma doubled",
+      "reading A with m = a"
+    ],
+    "fv_prof_orders_max": [
+      "pymrm route only: face sigma of the left cell",
+      "pymrm route only: sigma doubled",
+      "permeate at 5e4 Pa for 10 Pa",
+      "reading A with m = a"
+    ],
+    "fv_richardson": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "pymrm route only: face sigma of the left cell",
+      "pymrm route only: sigma doubled",
+      "reading A with m = a"
+    ],
+    "fv_face_spread": [],
+    "fv_a0": [
+      "pymrm route only: sigma doubled"
+    ],
+    "fv_finest_over_roundoff": [
+      "pymrm route only: sigma doubled"
+    ],
+    "bvp_gap": [
+      "solve_bvp route only: j0 doubled in both boundary rows"
+    ],
+    "small_Delta10": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4"
+    ],
+    "small_P2_over_P1": [
+      "BE25 j0 exponent 1/2 (Eq. 10's) for 5/8, every reading",
+      "BE25 sigma_el exponent 1/2 for 1/4"
+    ]
+  },
+  "rows": {
+    "defined": 17,
+    "recorded": 17
+  }
+}
