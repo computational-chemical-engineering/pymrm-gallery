@@ -7385,7 +7385,7 @@ models:
       once its last summation limit is corrected, and comparisons with the paper for the constant, sum and
       product kernels and binary breakage.
     section: J
-    status: planned
+    status: published
     page: pages/J2.4-kumar-ramkrishna-fixed-pivot/
     tier: T1
     priority: P2

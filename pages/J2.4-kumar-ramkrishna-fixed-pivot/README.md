@@ -5,7 +5,7 @@ Kumar and Ramkrishna (1996) discretise the population balance for aggregation an
 - **Structures:** `S11` (population balance with integral birth and death terms in the internal coordinate)
 - **Reference:** S. Kumar and D. Ramkrishna, Chem. Eng. Sci. 51(8), 1311-1332 (1996), doi `10.1016/0009-2509(96)88489-2` (journal page = PDF page + 1310). Hounslow et al. (1988) and Batterham et al. (1981) are used only through the paper's reprints (Eqs. 14 and 15); Scott (1968), Ziff and McGrady (1985) and Ziff (1991) are cited by the paper, not consulted: the closed forms are the page's own derivations, verified on the page.
 - **Data:** the printed (t, N(t)/N(0)) states of Figs. 3(b) and 5-7 (tier 2, as printed); the last columns of Figs. 8 and 9, DIGITISED (tier 4, readings only); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
