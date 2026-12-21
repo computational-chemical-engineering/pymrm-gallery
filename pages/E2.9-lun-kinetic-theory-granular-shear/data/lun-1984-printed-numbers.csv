@@ -1,0 +1,31 @@
+name,printed,where,page
+d1sq_factor,858,eq 3.13: d_1^2 = 858(4 - pi),230
+d2sq_factor,2574/7,eq 3.14: d_2^2 = (2574/7)(4 - pi),230
+pxy_c2,285/8008,eq 3.15,230
+d3,20.6474,eq 3.15 text,230
+gam_c1,6/5,eq 3.16,230
+gam_c2a,9/280,eq 3.16,230
+gam_c2b,3/5,eq 3.16,230
+gam_c3a,9/8008,eq 3.16,230
+gam_c3b,9/560,eq 3.16,230
+gam_c3c,3/20,eq 3.16,230
+d4,0.888348,eq 3.16 text,230
+R_e0,2.73,sec 3.2 text: R > 2.73,230
+gam_small_R,1.303,sec 3.3 text: 1.303R^-3,233
+nu_cmp,0.5,sec 3.3 text: nu taken as 0.5,233
+nustar_random,0.64,sec 3.3 text,233
+nustar_close,0.74,sec 3.3 text,233
+ogawa_gam_064,0.648,sec 3.3 text: 0.648R^-3,233
+ogawa_gam_074,0.398,sec 3.3 text: 0.398R^-3,233
+ogawa_c,24,eq 3.27,233
+shen_c,0.212,eq 3.41,237
+js_c,10/3,eq 3.50,238
+js_R0,1.83,sec 3.3 text: R = 1.83 at e = 0,238
+chi0_c1,5/2,eq 3.56,242
+chi0_c2,4.5904,eq 3.56,242
+ce_shear,1.016,eq 3.58,242
+ce_c,38.06,eq 3.58,242
+ce_nu,0.2,sec 3.3 text: nu = 0.2 and higher,244
+e_central,0.9,sec 3.3 text: At e = 0.9,240
+tanphi_nu,0.3,sec 4.2.3 text: nu > 0.3,254
+e_fig18,0.8,sec 4.2.4 text: e = 0.8,254
