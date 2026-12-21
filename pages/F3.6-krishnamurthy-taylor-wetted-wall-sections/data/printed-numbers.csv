@@ -1,0 +1,44 @@
+name,value,scale,unit,equation_or_table,source,page
+y10,0.7471,1,-,Example 8.8.1 bulk vapour at 300 mm,TK1993,216
+y20,0.2072,1,-,Example 8.8.1 bulk vapour at 300 mm,TK1993,216
+y30,0.0457,1,-,Example 8.8.1 bulk vapour at 300 mm,TK1993,216
+y1d,0.8906,1,-,Example 8.8.1 interface vapour,TK1993,216
+y2d,0.0995,1,-,Example 8.8.1 interface vapour,TK1993,216
+y3d,0.0099,1,-,Example 8.8.1 interface vapour,TK1993,216
+D12,2.228,1e-6,m2/s,Example 8.8.1 data,TK1993,216
+D13,2.065,1e-6,m2/s,Example 8.8.1 data,TK1993,216
+D23,1.832,1e-6,m2/s,Example 8.8.1 data,TK1993,216
+mu,8.819,1e-6,Pa s,Example 8.8.1 data,TK1993,216
+rho,2.810,1,kg/m3,Example 8.8.1 data,TK1993,216
+ct,34.14,1,mol/m3,Example 8.8.1 data,TK1993,216
+G,8.68,1,kg/(m2 s),Example 8.8.1 data,TK1993,216
+d,2.21,1e-2,m,Example 8.8.1 text (2.21-cm inside diameter),TK1993,216
+out_D11,2.093,1e-6,m2/s,Example 8.8.1 [D],TK1993,217
+out_D12m,-0.130,1e-6,m2/s,Example 8.8.1 [D],TK1993,217
+out_D21m,-0.067,1e-6,m2/s,Example 8.8.1 [D],TK1993,217
+out_D22,2.148,1e-6,m2/s,Example 8.8.1 [D],TK1993,217
+out_Dhat1,2.218,1e-6,m2/s,Example 8.8.1 eigenvalues,TK1993,217
+out_Dhat2,2.0231,1e-6,m2/s,Example 8.8.1 eigenvalues,TK1993,217
+out_Re,21752,1,-,"Example 8.8.1 (printed as 21,752)",TK1993,218
+out_Sc1,1.4153,1,-,Example 8.8.1,TK1993,218
+out_Sc2,1.5513,1,-,Example 8.8.1,TK1993,218
+out_Sh1,106.71,1,-,Example 8.8.1 (Eqs. 8.8.10),TK1993,218
+out_Sh2,111.11,1,-,Example 8.8.1 (Eqs. 8.8.10),TK1993,218
+out_khat1,1.071,1e-2,m/s,Example 8.8.1,TK1993,218
+out_khat2,1.017,1e-2,m/s,Example 8.8.1,TK1993,218
+out_k11,1.036,1e-2,m/s,Example 8.8.1 [k] (Eqs. 8.4.31),TK1993,218
+out_k12,-0.0359,1e-2,m/s,Example 8.8.1 [k] (Eqs. 8.4.31),TK1993,218
+out_k21,-0.0184,1e-2,m/s,Example 8.8.1 [k] (Eqs. 8.4.31),TK1993,218
+out_k22,1.0516,1e-2,m/s,Example 8.8.1 [k] (Eqs. 8.4.31),TK1993,218
+out_N1,-5.209,1e-2,mol/(m2 s),Example 8.8.1 (N),TK1993,218
+out_N2,3.957,1e-2,mol/(m2 s),Example 8.8.1 (N),TK1993,218
+out_N3,1.252,1e-2,mol/(m2 s),Example 8.8.1 N3 (unit not printed on this line),TK1993,218
+gs_a,0.023,1,-,Gilliland-Sherwood correlation (unnumbered),KT1985-II,459
+gs_re,0.83,1,-,Gilliland-Sherwood correlation (unnumbered),KT1985-II,459
+gs_sc,0.44,1,-,Gilliland-Sherwood correlation (unnumbered),KT1985-II,459
+d_kt,0.0220,1,m,Table 1 column diameter (Dribika and Sandall row),KT1985-II,457
+length_kt,1.0,1,m,Table 1 column length (Dribika and Sandall row),KT1985-II,457
+z_point,300,1e-3,m,Example 8.8.1 sample height (300 mm from the bottom),TK1993,216
+top_avg_bte,0.00549,1,mole fraction (unit not printed),Table 2 row 5 error at top sampling point average,KT1985-II,459
+all_avg_bte,0.00774,1,mole fraction (unit not printed),Table 2 row 5 error for all sampling points average,KT1985-II,459
+n_sections_kt,10,1,-,text: column divided into ten sections,KT1985-II,458

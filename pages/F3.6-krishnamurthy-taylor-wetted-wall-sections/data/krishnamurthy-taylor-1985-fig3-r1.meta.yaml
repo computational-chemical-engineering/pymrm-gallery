@@ -1,0 +1,49 @@
+dataset_id: krishnamurthy-taylor-1985-fig3-r1
+title: "Krishnamurthy and Taylor (1985, Part II), Fig. 3: run R1 benzene and toluene profiles, measured and predicted, and the R4 and R9 compositions at 30 cm (DIGITISED)"
+status: complete
+source:
+  authors: ["Krishnamurthy, R.", "Taylor, R."]
+  year: 1985
+  title: "A Nonequilibrium Stage Model of Multicomponent Separation Processes. Part II: Comparison with Experiment"
+  container: "AIChE Journal 31(3), 456-465"
+  doi: 10.1002/aic.690310313
+  pages: "Fig. 3, p. 460 (PDF page 5)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (points re-measured; the figure image is not reproduced)
+provenance_tier:
+  tier: 4
+  note: >
+    Digitised points. The measured series are Dribika and Sandall's (1979) wetted-wall data as Part II plots
+    them (that source was not consulted); the predicted series are Part II's model curve, which rests on inputs
+    the papers do not print. The height axis ('Location Height (from reboiler end)', 0-100) has no unit; it is
+    read as cm of the 1.0 m column of Table 1.
+acquisition:
+  method: digitised
+  figure: "Figure 3"
+  date: 2026-12-21
+  tool: "pdftoppm -gray -r 300 render; pixel rows read from binarised dumps"
+  procedure: >
+    Axis calibration from the frame and tick marks: mole fraction 1.0 at row 158.5 and 0.0 at row 884.3 (725.8 px
+    per unit); height 0 at column 1401.5 and 100 at column 2171. Run R1 read at the six marker columns (15 to 90).
+    Where circle and plus coincide (15-60) one blob centre is read for both series (coincident = 1); at 75 and 90
+    the solid and dashed line vertices are interpolated from the line rows 20 columns either side and checked
+    against the circle ring. R4 and R9 at 30 are blob centres. Column centre_row is the pixel row read.
+  operator: "Claude Opus 5.5 (planner), 2026-12-21; copied unchanged by the builder"
+  estimated_error: "+-2 px per read = +-0.0028 mole fraction (column u_read; 0.01 for the R9 benzene blob); a difference of two reads +-0.0040 (in quadrature)"
+use: >
+  (1) Identifies the composition printed in Example 8.8.1 with run R1 at 30 cm (CHOSEN; the nearest run).
+  (2) Labelled check of the constructed column's 30 to 90 cm increments against Part II's predicted R1
+  increments (claim c12); the measured increments are reported only. (3) The R4 and R9 compositions at 30 cm
+  start the scan of the equal-diffusivity verdict. No other result rests on these points.
+columns:
+- {name: run, unit: "-", description: "Part II Fig. 3 run label"}
+- {name: component, unit: "-", description: "benzene or toluene"}
+- {name: series, unit: "-", description: "measured (circles, solid line) or predicted (plus signs, dashed line)"}
+- {name: height_cm, unit: cm, description: "height from the reboiler end, unit read as cm"}
+- {name: centre_row, unit: px, description: "pixel row read on the 300 ppi render"}
+- {name: mole_fraction, unit: "-", description: "mole fraction as plotted in Fig. 3 (Part II p. 458: liquid-phase samples; the phase of the predicted curve is not stated)"}
+- {name: coincident, unit: "-", description: "1 when one blob was read for both series"}
+- {name: u_read, unit: "-", description: "read error of one value, mole fraction"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No page image is reproduced.
