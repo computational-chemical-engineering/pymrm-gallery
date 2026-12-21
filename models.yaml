@@ -7375,6 +7375,45 @@ models:
       the batch model and the three rates are the page's own choices.
     related: [J2.1, J2.2, J2.6, J2.7]
 
+  - id: J2.5
+    slug: mcgraw-quadrature-method-of-moments
+    title: "McGraw (1997): the quadrature method of moments on diffusion-controlled droplet growth, and its direct form (Marchisio and Fox 2005)"
+    description: >
+      McGraw's three-node quadrature closure for droplets growing as dr/dt = k2/r from a gamma start,
+      rebuilt from the paper (Table 1 reproduced from its printed moments, the product-difference
+      algorithm with its Eq. A5 corrected), with Marchisio and Fox's direct form (DQMOM) as a second
+      route. The page tests McGraw's two-parts-per-thousand claim and the comparison with the Laguerre
+      closure, shows that for pure growth the weights stay fixed and the nodes follow the characteristics,
+      and measures how the error falls with the number of nodes and how many first-order upwind cells
+      match three nodes.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S1, S11]
+    phases: [gas-liquid]
+    reference:
+      authors: ["McGraw, R."]
+      year: 1997
+      container: "Aerosol Science and Technology 27(2), 255-265"
+      doi: 10.1080/02786829708965471
+    reference_secondary:
+      authors: ["Marchisio, D. L.", "Fox, R. O."]
+      year: 2005
+      container: "Journal of Aerosol Science 36, 43-73"
+      doi: 10.1016/j.jaerosci.2004.07.009
+      note: >
+        Supplies the DQMOM form (Eqs. 11, 18-26, 67-74) and the Section 4.1 power-law growth test;
+        prints its results as figures only. Its aggregation-breakage and dispersion cases are not used.
+    pymrm_api: [construct_convflux_upwind, construct_div, checks.find_roots, checks.observed_orders]
+    data: {tier: 6, method: table, status: partial, note: "Table 1 transcribed; McGraw Figs. 2-3 and Marchisio-Fox Fig. 1 digitised for reading scores only"}
+    note: >
+      Read in full from the page images (300 ppi). Eq. A5 misprinted (P(1,n-2) for P(1,n-1)); Table 1
+      follows from the printed six-digit moments. The integrator, the start of the QMOM run and the
+      method for the Laguerre higher moments are not printed; the page scores each reading against Table 1
+      and Figs. 2-3.
+    related: [J2.1, J2.6, J2.7]
+
   - id: J2.6
     slug: smoluchowski-coagulation-kinetics
     title: "Smoluchowski (1917): coagulation kinetics and Zsigmondy's counts"

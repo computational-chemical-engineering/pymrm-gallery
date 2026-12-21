@@ -1,18 +1,34 @@
 id: J2.5
 section: J
-title: QMOM / DQMOM
+title: 'McGraw (1997): the quadrature method of moments on diffusion-controlled droplet growth, and its direct form (Marchisio and Fox 2005)'
 catalog_reference: McGraw (1997); Marchisio & Fox (2005)
 priority: P2
 tier: T1
-structures: S1
+structures: [S1, S11]
 status: unclaimed
-reference: {}
+source_decision: 'Decided by the planner 2026-12-21 from the page images (300 ppi). Origin McGraw 1997 on disk,
+  read in full (Aerosol Sci. Technol. 27(2) 255-265, page = PDF page + 253, PDF page 1 is a cover). Secondary
+  Marchisio and Fox 2005 on disk (J. Aerosol Sci. 36, 43-73, page = PDF page + 42): DQMOM form and Section 4.1
+  only; its results are figures without numbers; aggregation-breakage and dispersion cases not used (no D,
+  figure-only). Gordon 1968, Pruppacher and Klett 1980, McGraw and Wright 2003 not on disk and not needed (A1-A10
+  and k2 printed). Not printed: integrator, QMOM start, Laguerre higher-moment method, k1 (ledger X1-X9).'
+reference:
+  authors:
+  - McGraw, R.
+  year: 1997
+  title: 'Description of aerosol dynamics by the quadrature method of moments'
+  container: Aerosol Science and Technology 27(2), 255-265
+  doi: 10.1080/02786829708965471
 paper:
   on_disk:
-  - /home/eajfpeters/papers/pymrm-gallery/Marchisio2005-DQMOM-population-balance-JAerosolSci36-43.pdf
   - /home/eajfpeters/papers/pymrm-gallery/McGraw1997-aerosol-dynamics-QMOM-AerosolSciTech27-255.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/Marchisio2005-DQMOM-population-balance-JAerosolSci36-43.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-21'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Secondary: Marchisio, D. L. and Fox, R. O. (2005) J. Aerosol Sci. 36, 43-73, doi 10.1016/j.jaerosci.2004.07.009
+  (issue number not printed). Misprints: McGraw Eq. A5 prints P(1,n-2), must be P(1,n-1) (verified against A6, A8
+  and Table 1, 11/11); Marchisio and Fox Fig. 1 ordinate labelled d32(t)/d32(0) but plots d32(t). Table 1 columns
+  3-6 come from the printed six-digit moments, not the exact ones. Session check 2026-12-21: e1 minimum -1.9636e-3
+  at 1.9014 s and the sign change at 19.5278 s reproduced by an independent closed-form script.'
+updated: '2026-12-21'

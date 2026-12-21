@@ -1,0 +1,90 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J2.5
+slug: mcgraw-quadrature-method-of-moments
+title: "McGraw (1997): the quadrature method of moments on diffusion-controlled droplet growth, and its direct form (Marchisio and Fox 2005)"
+section: J
+status: planned
+tier: T1
+priority: P2
+structures: [S1, S11]
+phases: [gas-liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["McGraw, R."]
+  year: 1997
+  title: "Description of aerosol dynamics by the quadrature method of moments"
+  container: "Aerosol Science and Technology 27(2), 255-265"
+  doi: "10.1080/02786829708965471"
+  note: >
+    Read from the page images (journal page = PDF page + 253; PDF page 1 is a cover): Eqs. 10 and 11 and
+    the parameters (p. 259), Fig. 1, Eqs. 12-14 and the text on the weights and the mu1 error (p. 260),
+    Fig. 3 and its caption (p. 262), Eqs. A5-A10 and Table 1 (p. 264). The closed form of N-node QMOM for
+    pure growth and the gamma reading of the Laguerre higher moments are the page's own derivations,
+    verified on the page. No PDF and no page image is stored in the repository.
+
+reference_secondary:
+  authors: ["Marchisio, D. L.", "Fox, R. O."]
+  year: 2005
+  title: "Solution of population balance equations using the direct quadrature method of moments"
+  container: "Journal of Aerosol Science 36, 43-73"
+  doi: "10.1016/j.jaerosci.2004.07.009"
+  note: >
+    Read from the page images (journal page = PDF page + 42): the conditioning remark (p. 45), the accuracy
+    with N (p. 49), Eqs. 18-26 and Section 4.1 (p. 51), Fig. 1 (p. 52), the three-node abscissas of the
+    uniform start (p. 54). Used for the DQMOM form and the power-law test only.
+
+origin_not_consulted:
+  - authors: ["Gordon, R. G."]
+    year: 1968
+    container: "as cited by McGraw (1997), reference list"
+    note: "Not on disk; the PD algorithm is used as McGraw prints it (Eqs. A1-A10)."
+  - authors: ["Pruppacher, H. R.", "Klett, J. D."]
+    year: 1980
+    container: "as cited by McGraw (1997), reference list"
+    note: "Not on disk; cited by McGraw for k2, which he prints directly."
+  - authors: ["Hulburt, H. M.", "Katz, S."]
+    year: 1964
+    container: "as cited by McGraw (1997), reference list"
+    note: "Cited by McGraw for the Laguerre closure; page J2.1 is built from it. This page uses McGraw's Eq. 10 only."
+  - authors: ["Fox, R. O."]
+    year: 2003
+    container: "as cited by Marchisio and Fox (2005), reference list"
+    note: "Not on disk; cited by Marchisio and Fox for the minimum-norm solution, not used."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 70
+datasets:
+  - mcgraw-1997-table1.csv
+  - mcgraw-1997-fig3.csv
+  - mcgraw-1997-fig2-laguerre.csv
+  - marchisio-fox-2005-fig1.csv
+  - check_values.csv
+
+validation:
+  - "every row of the independent check table (numpy, scipy and mpmath, not the page's code) agrees within its rtol before the first result"
+  - "exact moments by composite Gauss-Legendre against adaptive quadrature"
+  - "identities with their integrator floor: mu0, mu2, mu4 of three-node QMOM, Eqs. 13a and 14, the linear law, QMOM moment ODE against DQMOM and against the closed form, with a looser-tolerance companion"
+  - "the sectional route conserves mu0 and converges at first order to the exact moments (order against the exact reference and self-convergence order)"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  Little: QMOM, DQMOM, the PD algorithm and the Laguerre closure are NumPy and SciPy. pymrm supplies the
+  sectional route (construct_convflux_upwind and construct_div, one constant operator integrated exactly in
+  time), find_roots for the crossings and the derivative roots behind the extremes, and observed_orders for
+  the self-convergence orders.
+
+agreement: >
+  Table 1 is reproduced entry by entry from its printed moments once Eq. A5 is corrected. McGraw's maximum
+  mu1 error of "two parts per thousand" within "the first 5 s" is reproduced; his "decreasing error" holds
+  until the mu1 error changes sign shortly before 20 s. The values are printed on the page and checked by CI.
+
+caveats: >
+  McGraw does not print his integrator, the start of his QMOM run or how the Laguerre higher moments were
+  obtained; these are readings scored on digitised points of Figs. 2 and 3. Marchisio and Fox print no number
+  for Section 4.1. Pure growth in one internal coordinate only: no aggregation, breakage or nucleation. The
+  sectional comparison is with first-order upwind on this case only.

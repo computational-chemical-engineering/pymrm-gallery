@@ -1,0 +1,50 @@
+dataset_id: marchisio-fox-2005-fig1
+title: "Fig. 1 of Marchisio and Fox (2005): the QMOM curves of d32 for growth G = L^r, r = 1, 0, -1 (N = 2)"
+status: complete
+
+source:
+  authors: ["Marchisio, D. L.", "Fox, R. O."]
+  year: 2005
+  title: "Solution of population balance equations using the direct quadrature method of moments"
+  container: "Journal of Aerosol Science 36, 43-73"
+  doi: "10.1016/j.jaerosci.2004.07.009"
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF
+    and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads (model output drawn by the paper), not data."
+
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 29.15 px per unit d32, 175 px per unit time"
+  figure: "Fig. 1, journal page 52"
+  tool: "poppler pdftoppm at 300 ppi + pixel-column runs read by the planner (no script kept; the method is described under procedure)"
+  procedure: >
+    Frame calibrated on the labelled ticks: rows 424.5 px = 20 and 1007.5 px = 0 (29.15 px per
+    unit); columns 836.5 px = t 0 and 1536.5 px = t 4 (175 px per unit time). Each curve read as the
+    centre of its dark run in the column at t = 1.5, 2.5, 3.5, 3.9, between the DQMOM symbols at
+    integer t so that symbols do not bias the read. The r = 1 curve leaves the frame before t = 3.5.
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar brought to the repository schema by the builder"
+  date: 2026-12-21
+  estimated_error: "about 1 px = +-0.034 in d32"
+  completeness: "10 points: r = 1 at 2 times, r = 0 and r = -1 at 4 times each"
+
+conditions: >
+  Uniform initial distribution on [0, 1], m_k(0) = 1/(k + 1), power-law growth G = L^r, N = 2.
+  The axis is labelled d32(t)/d32(0) but the curves plot d32(t) = m3/m2 (they start at 0.75); the
+  column d32_exact is the exact d32(t) of the uniform start along the characteristics, computed for
+  this comparison, not read from the figure. Used only to establish the axis-label misprint.
+
+columns:
+  - {name: r_exponent, unit: "-", description: "growth exponent r of G = L^r"}
+  - {name: t, unit: "s (dimensionless as printed)", description: "time"}
+  - {name: d32_plotted, unit: "-", description: "ordinate of the QMOM curve as plotted"}
+  - {name: d32_exact, unit: "-", description: "exact d32(t) = m3/m2, computed (not digitised)"}
+use: >
+  DIGITISED READING only: the 10 points score reading A4 (what the ordinate of Fig. 1 plots, R6); the d32_exact column is the page's computation, not a read.
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
