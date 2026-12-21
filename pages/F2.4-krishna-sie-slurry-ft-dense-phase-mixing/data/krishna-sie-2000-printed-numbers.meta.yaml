@@ -1,0 +1,47 @@
+dataset_id: krishna-sie-2000-printed-numbers
+title: Krishna and Sie (2000), Table 1, the constants of eqs 1-19 and the numbers stated in the text; Sie and Krishna (1999), the dispersion recipe and its 4 m2/s; as printed
+status: complete
+source:
+  authors: ["Krishna, R.", "Sie, S. T."]
+  year: 2000
+  title: "Design and scale-up of the Fischer-Tropsch bubble column slurry reactor"
+  container: "Fuel Processing Technology 64, 73-105"
+  doi: 10.1016/S0378-3820(99)00128-9
+  pages: "eqs 1-7 pp. 88-89; eq. 9 and 1.29 kg/m3 p. 90; eqs 10-11, 7 kg/m3, 0.43 and the 30 MPa misprint p. 91; eq. 14 and 2e-9 m2/s p. 93; eq. 15 and nu_L p. 93; eq. 16 and the 10 m2/s p. 95; Table 1 and eq. 17 p. 97; eqs 18-19 p. 98; phi, 5 % inerts and alpha_ASF p. 99; 80 %, 6000 tubes and 0.15 m p. 101 (journal page = PDF page + 72)"
+  second_source:
+    authors: ["Sie, S. T.", "Krishna, R."]
+    year: 1999
+    title: "Fundamentals and selection of advanced Fischer-Tropsch reactors"
+    container: "Applied Catalysis A: General 186, 55-70"
+    doi: 10.1016/S0926-860X(99)00164-7
+    pages: "D_ax = 0.25 V_b D_T, 4 m2/s at 10 m, U = 0.3 m/s (Fig. 16) and eps_s = 0.36 (Fig. 15), p. 67 (journal page = PDF page + 54)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Printed parameters and stated numbers. Table 1 gives the operating conditions and properties of the commercial
+    reactor; the closures' constants are the authors' fits or those of the works they cite (Krishna et al., Collins,
+    Riquarts, Yates and Satterfield as cited; not consulted).
+acquisition:
+  method: table
+  date: 2026-12-20
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 300 dpi (KS pp. 83, 88-91, 93, 95, 97-99, 101; SK p. 67) and every value read
+    on the image; the text layer was not used for any digit. Values are kept as printed (strings); P_text is the
+    "30 MPa" of p. 91 where Table 1 gives 3 MPa.
+  operator: "Claude Opus 5.5 (builder), 2026-12-20, after the planner's reading at 130 dpi"
+  estimated_error: "half a unit of the last printed digit"
+use: >
+  Every parameter of the page's closures and every printed number a verdict compares with (C1-C3) is read from
+  this file with dtype=str.
+columns:
+- {name: name, unit: "-", description: "the page's name of the number"}
+- {name: value, unit: "see where", description: "as printed (string)"}
+- {name: where, unit: "-", description: "equation, table or text, with the unit as printed"}
+- {name: source, unit: "-", description: "KS (Krishna and Sie 2000) or SK (Sie and Krishna 1999)"}
+- {name: page, unit: "-", description: "journal page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No table image or text is reproduced.
