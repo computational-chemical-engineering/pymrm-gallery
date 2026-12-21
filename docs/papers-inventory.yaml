@@ -4575,7 +4575,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: H1.10, role: "origin", status: unclaimed}
+    - {case: H1.10, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key bouwmeester1994importance, item 36RI7W7P.
 
