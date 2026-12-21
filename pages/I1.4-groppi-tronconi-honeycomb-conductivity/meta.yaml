@@ -1,0 +1,71 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I1.4
+slug: groppi-tronconi-honeycomb-conductivity
+title: "Groppi-Tronconi honeycomb: the radial conductivity bound and the one-channel grid"
+section: I
+status: planned
+tier: T1
+priority: P2
+structures: [S6, S7]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Groppi, G.", "Tronconi, E."]
+  year: 1996
+  title: "Continuous vs. discrete models of nonadiabatic monolith catalysts"
+  container: "AIChE Journal 42(8), 2382-2387"
+  doi: "10.1002/aic.690420829"
+  note: >
+    Read from the page images (journal page = PDF page + 2381): the assumptions and Eqs. 1-7 with k_as (p. 2383),
+    Eqs. 8-12, the limits and the Fig. 2 text (p. 2384), Table 1, the numerical method, the comparison index and
+    Fig. 3 (p. 2385), Fig. 4, the reading of the deviations and the conclusions (p. 2386), the reference list
+    (p. 2387). The authors report no measurements of their own. No PDF and no page image is stored in the
+    repository.
+
+origin_not_consulted:
+  - authors: ["Tronconi, E., Bassini, M., Forzatti, P. and Carmello, D.", "Grigull, U. and Tratz, H.", "Kolaczkowski, S. T., Crumpton, P. and Spence, A.", "Aris, R.", "Finlayson, B. A.", "Liu, Y.", "Zygourakis, K."]
+    container: "works as printed on the paper's reference list (p. 2387)"
+    note: "Each is cited by the paper, not consulted. The discrete model (Tronconi et al.) is not rebuilt; no number of the page needs these works."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 130
+datasets:
+  - groppi-tronconi-1996-table1.csv
+  - groppi-tronconi-1996-fig2-eps09-curve.csv
+  - groppi-tronconi-1996-fig3-curve.csv
+  - groppi-tronconi-1996-fig4-W-curve.csv
+  - check_values.csv
+
+validation:
+  - "all rows of the independent check table (numpy and scipy, not the page's code) agree within their rtol before the first result"
+  - "identities, labelled so: the limits of Eq. 12, Eq. 12 equal to the isothermal-planes construction, the duality of the two-dimensional cell (proof on the page), the conservation of Q, the flux balance of the cell at its round-off scale"
+  - "the pymrm unit cell against an independent finite-element route at four points, with observed orders on m = 2 to 16"
+  - "the pymrm two-phase continuum against exact Bessel modes at k_s* 5.4 and 1000, with observed orders on four grids"
+  - "the 20-ring solve with pymrm against the semi-discrete route, exact in z"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  Two solves the paper does not make: the conduction problem of the unit cell with its conductivity jump on a
+  graded 2-D grid with harmonic face conductivities (construct_grad, construct_div, construct_coefficient_matrix),
+  which turns Eq. 12 into a bound with a measured bias; and the two-phase continuum model on (z, r) as one
+  monolithic Newton system (ConvFluxTVD, newton on the exact Jacobian). The Bessel-mode route exists only because
+  the model is linear with constant coefficients; with the paper's temperature-dependent air properties only the
+  pymrm route would remain, which this page does not do.
+
+agreement: >
+  Eq. 12 is 2.86 % <!-- claim: bias_0p7_5p4 --> above the exact cell at the Fig. 4 point and up to
+  16.93 % <!-- claim: c5_bias_max_1000 --> over Table 1's open frontal area at k_s* = 1000. In the continuum model
+  the bias moves Q by 1.37 % <!-- claim: eq12_effect_on_Q_min_5p4 --> to 1.40 % <!-- claim: eq12_effect_on_Q_max_5p4 -->
+  at k_s* = 5.4, where the 20-ring surrogate loses 1.94 % <!-- claim: ring_gap_quadratic_min_5p4 --> to
+  10.35 % <!-- claim: ring_gap_quadratic_max_5p4 --> over the Nu scan.
+
+caveats: >
+  The paper's Figs. 2-4 are model output and are shown as DIGITISED scales only. Nu = 3 and z* = 1 are chosen by
+  the page, not printed by the paper; verdicts that depend on Nu are stated over a 7-point scan of Table 1's range.
+  The 20-ring surrogate is the page's construction, not the paper's discrete model, and its gap depends on Nu where
+  the paper reports that the continuous-discrete deviations do not. Constant properties throughout.

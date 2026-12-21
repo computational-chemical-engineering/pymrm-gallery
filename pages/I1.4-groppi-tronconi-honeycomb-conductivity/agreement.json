@@ -1,0 +1,901 @@
+{
+  "page": "I1.4",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_limits_dev": {
+      "kind": "bound",
+      "value": 2.6076918402395677e-12,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "Eq. 12 at eps 1e-12 and 1 - 1e-12"
+    },
+    "c2_identity_dev": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "Eq. 12 = isothermal-planes bound"
+    },
+    "c2_low_margin": {
+      "kind": "bound",
+      "value": 0.0028014093065271695,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "f_low < f_cell, 9 points"
+    },
+    "c2_up_margin": {
+      "kind": "bound",
+      "value": 0.0044732069238182515,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "f_cell < Eq. 12, 9 points"
+    },
+    "c3_order_min": {
+      "kind": "bound",
+      "value": 1.9553880182644015,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "smallest cell order"
+    },
+    "c3_order_max": {
+      "kind": "bound",
+      "value": 2.0092896469150863,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "largest cell order"
+    },
+    "c3_rich_gap_max": {
+      "kind": "bound",
+      "value": 5.4222612178023155e-08,
+      "max": 2e-07,
+      "basis": "chosen",
+      "note": "pymrm vs FEM rows, 4 points"
+    },
+    "c3_balance_m8": {
+      "kind": "bound",
+      "value": 7.415054126269638e-10,
+      "max": 1e-09,
+      "basis": "theory",
+      "structural": true,
+      "note": "flux in = flux out, m = 2 to 8: round-off"
+    },
+    "c3_balance_m16": {
+      "kind": "bound",
+      "value": 9.512768350816714e-09,
+      "max": 1e-08,
+      "basis": "theory",
+      "structural": true,
+      "note": "flux in = flux out, m = 16: round-off"
+    },
+    "c3_balance_over_roundoff": {
+      "kind": "bound",
+      "value": 0.12812120660963472,
+      "max": 1.0,
+      "basis": "identity",
+      "structural": true,
+      "note": "flux in = flux out (an identity of the scheme) to within its round-off scale eps sum|A||T|"
+    },
+    "arith_mean_shift": {
+      "kind": "bound",
+      "value": 1.565769515154969e-07,
+      "max": 2e-07,
+      "basis": "chosen",
+      "note": "arithmetic face mean, Fig. 4 point"
+    },
+    "c4_dev": {
+      "kind": "bound",
+      "value": 1.1197618166036705e-08,
+      "max": 1e-07,
+      "basis": "identity",
+      "note": "duality product of the cell"
+    },
+    "c4_eq12_product_5p4": {
+      "kind": "value",
+      "value": 1.0470534321229739,
+      "rtol": 1e-09
+    },
+    "c4_eq12_product_1000": {
+      "kind": "value",
+      "value": 1.1569592421406194,
+      "rtol": 1e-09
+    },
+    "c5_bias_max_1000": {
+      "kind": "value",
+      "value": 0.169256983529964,
+      "rtol": 1e-05
+    },
+    "c5_bias_max_5p4": {
+      "kind": "value",
+      "value": 0.0672622372806746,
+      "rtol": 1e-05
+    },
+    "c5_eps_at_max_1000": {
+      "kind": "value",
+      "value": 0.3742084707845864,
+      "rtol": 0.002
+    },
+    "c5_eps_at_max_5p4": {
+      "kind": "value",
+      "value": 0.32015049645764293,
+      "rtol": 0.002
+    },
+    "c6_corner_035": {
+      "kind": "value",
+      "value": 0.9610229073212244,
+      "rtol": 1e-09
+    },
+    "c6_corner_0035": {
+      "kind": "value",
+      "value": 0.6581043137271387,
+      "rtol": 1e-09
+    },
+    "c6_margin": {
+      "kind": "bound",
+      "value": 0.03897709267877558,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "both corners below the infimum"
+    },
+    "f12_inf_0p5": {
+      "kind": "value",
+      "value": 0.36939806251812923,
+      "rtol": 1e-09
+    },
+    "f12_inf_0p9": {
+      "kind": "value",
+      "value": 0.053942816145585853,
+      "rtol": 1e-09
+    },
+    "eps_035": {
+      "kind": "value",
+      "value": 0.9334358043011901,
+      "rtol": 1e-09
+    },
+    "win_055_lo": {
+      "kind": "value",
+      "value": 638.5833225526903,
+      "rtol": 1e-06
+    },
+    "win_055_hi": {
+      "kind": "value",
+      "value": 1784.7660271339444,
+      "rtol": 1e-06
+    },
+    "win_037": {
+      "kind": "value",
+      "value": 141.71067811865157,
+      "rtol": 1e-06
+    },
+    "fig2_n": {
+      "kind": "exact",
+      "value": 88,
+      "structural": true,
+      "note": "reads in the file"
+    },
+    "fig2_n_outside_frame": {
+      "kind": "exact",
+      "value": 0,
+      "structural": true,
+      "note": "reads outside the frame"
+    },
+    "fig2_n_above": {
+      "kind": "exact",
+      "value": 88,
+      "structural": true,
+      "note": "DIGITISED reads above 0.0355"
+    },
+    "fig2_min_read": {
+      "kind": "exact",
+      "value": 0.0557942,
+      "structural": true,
+      "note": "smallest read of the file"
+    },
+    "fig2_over_eq12_min": {
+      "kind": "value",
+      "value": 0.014870412399123456,
+      "rtol": 1e-06
+    },
+    "fig2_over_eq12_max": {
+      "kind": "value",
+      "value": 0.02861727459079355,
+      "rtol": 1e-06
+    },
+    "c8_order_min": {
+      "kind": "bound",
+      "value": 1.9867473986841266,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "Q error orders"
+    },
+    "c8_order_max": {
+      "kind": "bound",
+      "value": 1.9990163086896315,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "Q error orders"
+    },
+    "c8_rich_gap_max": {
+      "kind": "bound",
+      "value": 6.339995117787822e-08,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "Richardson(4,8) vs modes"
+    },
+    "c8_wmax": {
+      "kind": "bound",
+      "value": 1.3778284180698819e-05,
+      "max": 5e-05,
+      "basis": "chosen",
+      "note": "outlet W error at m = 8"
+    },
+    "c8_worder_min": {
+      "kind": "bound",
+      "value": 1.9679270093758066,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "outlet W orders"
+    },
+    "c8_worder_max": {
+      "kind": "bound",
+      "value": 2.002473484318221,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "outlet W orders"
+    },
+    "c8_nonmono": {
+      "kind": "exact",
+      "value": 0,
+      "structural": true,
+      "note": "a count; asserted 0 at baseline"
+    },
+    "c9_cons_max": {
+      "kind": "bound",
+      "value": 5.51605428000812e-11,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "Q from faces = from wall flux"
+    },
+    "newton_its_max": {
+      "kind": "exact",
+      "value": 2,
+      "structural": true,
+      "note": "a count of iterations"
+    },
+    "c10_route_gap_max": {
+      "kind": "bound",
+      "value": 2.9788216338033635e-10,
+      "max": 1e-08,
+      "basis": "chosen",
+      "note": "pymrm ring vs semi-discrete"
+    },
+    "c10_margin_min": {
+      "kind": "bound",
+      "value": 0.3830480567124064,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "both orderings, both closures"
+    },
+    "c10_n_nu_flips": {
+      "kind": "exact",
+      "value": 0
+    },
+    "nu_spread_q_5p4": {
+      "kind": "value",
+      "value": 5.349853757215915,
+      "rtol": 1e-05
+    },
+    "nu_spread_2_5p4": {
+      "kind": "value",
+      "value": 4.083737639583082,
+      "rtol": 1e-05
+    },
+    "c11_spline_check": {
+      "kind": "bound",
+      "value": 1.6082504452619162e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "spline midpoints of the Nu 3 crossover intervals"
+    },
+    "c11_spline_check_first": {
+      "kind": "value",
+      "value": 1.167771323595801e-05,
+      "rtol": 0.05
+    },
+    "x_q_nu3": {
+      "kind": "value",
+      "value": 19.37915465444923,
+      "rtol": 0.0001
+    },
+    "x_2_nu3": {
+      "kind": "value",
+      "value": 54.36977496576199,
+      "rtol": 0.0001
+    },
+    "x_q_min": {
+      "kind": "value",
+      "value": 6.609480262321005,
+      "rtol": 0.0001
+    },
+    "x_q_max": {
+      "kind": "value",
+      "value": 19.37915465444923,
+      "rtol": 0.0001
+    },
+    "x_2_min": {
+      "kind": "value",
+      "value": 16.93750851959316,
+      "rtol": 0.0001
+    },
+    "x_2_max": {
+      "kind": "value",
+      "value": 54.36977496576199,
+      "rtol": 0.0001
+    },
+    "layer_W": {
+      "kind": "value",
+      "value": 3.174179435009863,
+      "rtol": 1e-06
+    },
+    "layer_T": {
+      "kind": "value",
+      "value": 2.839558318688371,
+      "rtol": 1e-06
+    },
+    "coll_n3": {
+      "kind": "value",
+      "value": 0.25751470764621676,
+      "rtol": 0.0001
+    },
+    "coll_n6": {
+      "kind": "value",
+      "value": -0.002049312442520712,
+      "rtol": 0.001
+    },
+    "coll_n9": {
+      "kind": "value",
+      "value": -6.0306281453592625e-05,
+      "rtol": 0.01
+    },
+    "coll_n9_00": {
+      "kind": "value",
+      "value": 0.0001567145372227685,
+      "rtol": 0.01
+    },
+    "coll_max6": {
+      "kind": "value",
+      "value": 0.02076746917486394,
+      "rtol": 0.0001
+    },
+    "coll_max9": {
+      "kind": "value",
+      "value": 0.001667114750927512,
+      "rtol": 0.001
+    },
+    "c7_eps0p5": {
+      "kind": "value",
+      "value": 0.04283641300684837,
+      "rtol": 1e-09
+    },
+    "c7_eps0p6": {
+      "kind": "value",
+      "value": 0.06422753558890859,
+      "rtol": 1e-09
+    },
+    "c7_eps0p7": {
+      "kind": "value",
+      "value": 0.09896484940496797,
+      "rtol": 1e-09
+    },
+    "c7_eps0p8": {
+      "kind": "value",
+      "value": 0.1670089583528973,
+      "rtol": 1e-09
+    },
+    "c7_eps0p9": {
+      "kind": "value",
+      "value": 0.3683361771459812,
+      "rtol": 1e-09
+    },
+    "bias_0p3_5p4": {
+      "kind": "value",
+      "value": 0.06707733266608851,
+      "rtol": 1e-05
+    },
+    "bias_0p3_1000": {
+      "kind": "value",
+      "value": 0.16402472386618872,
+      "rtol": 1e-05
+    },
+    "bias_0p5_5p4": {
+      "kind": "value",
+      "value": 0.055716474876081,
+      "rtol": 1e-05
+    },
+    "bias_0p5_1000": {
+      "kind": "value",
+      "value": 0.15705338903366273,
+      "rtol": 1e-05
+    },
+    "bias_0p7_5p4": {
+      "kind": "value",
+      "value": 0.028589679135578194,
+      "rtol": 1e-05
+    },
+    "bias_0p7_50": {
+      "kind": "value",
+      "value": 0.08858702258775386,
+      "rtol": 1e-05
+    },
+    "bias_0p7_1000": {
+      "kind": "value",
+      "value": 0.10448855303496685,
+      "rtol": 1e-05
+    },
+    "bias_0p9_5p4": {
+      "kind": "value",
+      "value": 0.0044732069238182515,
+      "rtol": 1e-05
+    },
+    "bias_0p9_1000": {
+      "kind": "value",
+      "value": 0.03530256263769527,
+      "rtol": 1e-05
+    },
+    "eq12_effect_on_Q_min_5p4": {
+      "kind": "value",
+      "value": 0.01368179342005238,
+      "rtol": 1e-05
+    },
+    "eq12_effect_on_Q_max_5p4": {
+      "kind": "value",
+      "value": 0.01399217207209591,
+      "rtol": 1e-05
+    },
+    "ring_gap_quadratic_min_5p4": {
+      "kind": "value",
+      "value": 0.01935184639349785,
+      "rtol": 1e-05
+    },
+    "ring_gap_quadratic_max_5p4": {
+      "kind": "value",
+      "value": 0.10352954813731974,
+      "rtol": 1e-05
+    },
+    "ring_gap_two_point_min_5p4": {
+      "kind": "value",
+      "value": 0.06458693585449171,
+      "rtol": 1e-05
+    },
+    "ring_gap_two_point_max_5p4": {
+      "kind": "value",
+      "value": 0.2637561009743259,
+      "rtol": 1e-05
+    },
+    "eq12_effect_on_Q_min_50": {
+      "kind": "value",
+      "value": 0.039306499016413365,
+      "rtol": 1e-05
+    },
+    "eq12_effect_on_Q_max_50": {
+      "kind": "value",
+      "value": 0.04187269609767541,
+      "rtol": 1e-05
+    },
+    "ring_gap_quadratic_min_50": {
+      "kind": "value",
+      "value": 0.0023020778599482927,
+      "rtol": 1e-05
+    },
+    "ring_gap_quadratic_max_50": {
+      "kind": "value",
+      "value": 0.010895793687903499,
+      "rtol": 1e-05
+    },
+    "ring_gap_two_point_min_50": {
+      "kind": "value",
+      "value": 0.01191356762700524,
+      "rtol": 1e-05
+    },
+    "ring_gap_two_point_max_50": {
+      "kind": "value",
+      "value": 0.045593597911097294,
+      "rtol": 1e-05
+    },
+    "eq12_effect_on_Q_min_1000": {
+      "kind": "value",
+      "value": 0.019568792997189055,
+      "rtol": 1e-05
+    },
+    "eq12_effect_on_Q_max_1000": {
+      "kind": "value",
+      "value": 0.04111052606647192,
+      "rtol": 1e-05
+    },
+    "ring_gap_quadratic_min_1000": {
+      "kind": "value",
+      "value": 0.00025005502151542736,
+      "rtol": 1e-05
+    },
+    "ring_gap_quadratic_max_1000": {
+      "kind": "value",
+      "value": 0.0005786946421140193,
+      "rtol": 1e-05
+    },
+    "ring_gap_two_point_min_1000": {
+      "kind": "value",
+      "value": 0.0006597381701169969,
+      "rtol": 1e-05
+    },
+    "ring_gap_two_point_max_1000": {
+      "kind": "value",
+      "value": 0.002248109335511117,
+      "rtol": 1e-05
+    },
+    "c5_n_increasing": {
+      "kind": "exact",
+      "value": 12,
+      "note": "intervals of the 13 nodes on which the bias grows (of 12)"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_limits_dev": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "c2_identity_dev": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "c2_low_margin": [
+      "cell materials swapped (frame gas, core solid)"
+    ],
+    "c2_up_margin": [
+      "Eq. 11 with R2 for R2/2",
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "c4_dev": [
+      "Eq. 12 in the duality product"
+    ],
+    "c4_eq12_product_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "c4_eq12_product_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "c5_bias_max_1000": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "c5_bias_max_5p4": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "c5_eps_at_max_1000": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "c5_eps_at_max_5p4": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "c6_corner_035": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "c6_corner_0035": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "c6_margin": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "f12_inf_0p5": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "f12_inf_0p9": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "eps_035": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "win_055_lo": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "win_055_hi": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "win_037": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "fig2_over_eq12_min": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "fig2_over_eq12_max": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "c10_margin_min": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)"
+    ],
+    "c10_n_nu_flips": [
+      "40 rings (D*, not D*/2)"
+    ],
+    "nu_spread_q_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "nu_spread_2_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "c7_eps0p5": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "c7_eps0p6": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "c7_eps0p7": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "c7_eps0p8": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "c7_eps0p9": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3"
+    ],
+    "bias_0p3_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "bias_0p3_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "bias_0p5_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "bias_0p5_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "bias_0p7_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "bias_0p7_50": [
+      "Eq. 11 with R2 for R2/2",
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "bias_0p7_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "bias_0p9_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "bias_0p9_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "cell materials swapped (frame gas, core solid)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "eq12_effect_on_Q_min_5p4": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "eq12_effect_on_Q_max_5p4": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "ring_gap_quadratic_min_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_quadratic_max_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_two_point_min_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_two_point_max_5p4": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "eq12_effect_on_Q_min_50": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "eq12_effect_on_Q_max_50": [
+      "Eq. 11 with R2 for R2/2",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_quadratic_min_50": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_quadratic_max_50": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_two_point_min_50": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_two_point_max_50": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "eq12_effect_on_Q_min_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "eq12_effect_on_Q_max_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_quadratic_min_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_quadratic_max_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_two_point_min_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "ring_gap_two_point_max_1000": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "c5_n_increasing": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "c3_order_min": [
+      "cell on a uniform grid (p = 1)"
+    ],
+    "c3_order_max": [
+      "cell on a uniform grid (p = 1)"
+    ],
+    "c3_rich_gap_max": [
+      "cell on a uniform grid (p = 1)",
+      "cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2"
+    ],
+    "arith_mean_shift": [
+      "cell on a uniform grid (p = 1)"
+    ],
+    "c8_order_min": [
+      "gas limiter zero (first-order upwind)",
+      "pymrm continuum only: k_as = k_s",
+      "pymrm continuum only: nu = 0 (slab)"
+    ],
+    "c8_order_max": [
+      "gas limiter zero (first-order upwind)",
+      "pymrm continuum only: k_as = k_s",
+      "pymrm continuum only: nu = 0 (slab)"
+    ],
+    "c8_rich_gap_max": [
+      "gas limiter zero (first-order upwind)",
+      "pymrm continuum only: k_as = k_s",
+      "pymrm continuum only: nu = 0 (slab)"
+    ],
+    "c8_wmax": [
+      "gas limiter zero (first-order upwind)",
+      "pymrm continuum only: k_as = k_s",
+      "pymrm continuum only: nu = 0 (slab)",
+      "outlet read by linear extrapolation of the last two cells"
+    ],
+    "c8_worder_min": [
+      "gas limiter zero (first-order upwind)",
+      "pymrm continuum only: k_as = k_s",
+      "pymrm continuum only: nu = 0 (slab)"
+    ],
+    "c8_worder_max": [
+      "gas limiter zero (first-order upwind)",
+      "pymrm continuum only: k_as = k_s",
+      "pymrm continuum only: nu = 0 (slab)"
+    ],
+    "c9_cons_max": [
+      "pymrm continuum only: nu = 0 (slab)",
+      "outlet read by linear extrapolation of the last two cells"
+    ],
+    "c10_route_gap_max": [
+      "pymrm ring route only: k_as = k_s"
+    ],
+    "c11_spline_check": [
+      "linear interpolation between the spline nodes"
+    ],
+    "c11_spline_check_first": [
+      "linear interpolation between the spline nodes"
+    ],
+    "x_q_nu3": [
+      "40 rings (D*, not D*/2)",
+      "10 rings (D*/4, not D*/2)"
+    ],
+    "x_2_nu3": [
+      "40 rings (D*, not D*/2)",
+      "10 rings (D*/4, not D*/2)"
+    ],
+    "x_q_min": [
+      "10 rings (D*/4, not D*/2)"
+    ],
+    "x_q_max": [
+      "10 rings (D*/4, not D*/2)"
+    ],
+    "x_2_min": [
+      "10 rings (D*/4, not D*/2)"
+    ],
+    "x_2_max": [
+      "10 rings (D*/4, not D*/2)"
+    ],
+    "layer_W": [
+      "Eq. 2 without its factor 4 (kr = k_rs*/D*^2)"
+    ],
+    "layer_T": [
+      "Eq. 2 without its factor 4 (kr = k_rs*/D*^2)"
+    ],
+    "coll_n3": [
+      "slab Laplacian in the collocation (4 x u'' + 2 u')"
+    ],
+    "coll_n6": [
+      "slab Laplacian in the collocation (4 x u'' + 2 u')"
+    ],
+    "coll_n9": [
+      "slab Laplacian in the collocation (4 x u'' + 2 u')"
+    ],
+    "coll_n9_00": [
+      "slab Laplacian in the collocation (4 x u'' + 2 u')"
+    ],
+    "coll_max6": [
+      "slab Laplacian in the collocation (4 x u'' + 2 u')"
+    ],
+    "coll_max9": [
+      "slab Laplacian in the collocation (4 x u'' + 2 u')"
+    ]
+  },
+  "rows": {
+    "defined": 17,
+    "recorded": 17
+  }
+}

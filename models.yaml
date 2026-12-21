@@ -6662,6 +6662,35 @@ models:
     data: {tier: 6, method: table, status: complete}
     related: [I1.2, A3.15, C2.1, D2.2]
 
+  - id: I1.4
+    slug: groppi-tronconi-honeycomb-conductivity
+    title: "Groppi-Tronconi honeycomb: the radial conductivity bound and the one-channel grid"
+    description: >
+      Groppi and Tronconi's resistance-network conductivity of a square-channel honeycomb (Eq. 12) is the
+      isothermal-planes upper bound of the unit cell: a pymrm conduction solve of the cell puts it
+      2.86 % <!-- claim: bias_0p7_5p4 --> high at the paper's Fig. 4 conditions and up to
+      16.93 % <!-- claim: c5_bias_max_1000 --> high over its range of open frontal area. The text's "0.35 to 0.035"
+      is not Eq. 12 at any conductivity ratio; Fig. 2 is. In the two-phase (z, r) continuum model, solved with
+      pymrm and checked against an exact Bessel-mode solution, the bias moves the heat taken up by the gas by
+      1.37 % <!-- claim: eq12_effect_on_Q_min_5p4 --> to 4.19 % <!-- claim: eq12_effect_on_Q_max_50 -->, while a
+      radial grid of one cell per channel ring loses up to 10.35 % <!-- claim: ring_gap_quadratic_max_5p4 --> at
+      k_s* = 5.4 and up to 0.058 % <!-- claim: ring_gap_quadratic_max_1000 --> at 1000.
+    section: I
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S6, S7]
+    phases: [gas-solid]
+    predicts: [effective radial conductivity of a square-channel honeycomb, heat uptake of the gas in a nonadiabatic monolith, radial temperature profiles at the wall, error of a one-cell-per-channel radial grid]
+    pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, ConvFluxTVD, newton]
+    reference:
+      authors: ["Groppi, G.", "Tronconi, E."]
+      year: 1996
+      container: "AIChE Journal 42(8) 2382-2387"
+      doi: 10.1002/aic.690420829
+    data: {tier: 2, method: table}
+    related: [I1.3, I1.2, A3.12, A3.15]
+
   - id: I1.7
     slug: reverse-flow-reactor
     title: "Reverse-flow reactor: how long may the half-cycle be?"
