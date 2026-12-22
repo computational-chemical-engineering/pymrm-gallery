@@ -1,0 +1,38 @@
+dataset_id: abad2007-table4
+title: "Abad et al. (2007) Table 4: average concentrations and solids inventories"
+status: complete
+
+source:
+  authors: ["Abad, A.", "García-Labiano, F.", "de Diego, L. F.", "Gayán, P.", "Adánez, J."]
+  year: 2007
+  title: "Reduction Kinetics of Cu-, Ni-, and Fe-Based Oxygen Carriers Using Syngas (CO + H2) for Chemical-Looping Combustion"
+  container: "Energy & Fuels 21(4), 1843-1853"
+  doi: "10.1021/ef070025k"
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this
+    repository. Journal page = PDF page + 1842.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+  origin: "Table 4, p. 1851"
+
+acquisition:
+  method: table
+  resolution: "as printed; trailing zeros kept, so read the file as text when the half unit of the last digit matters"
+  operator: "Claude Opus 5.6 (assisted), transcribed and checked digit by digit against page renders at 300 ppi, 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "half a unit of the last printed digit; the paper prints no error margins"
+
+conditions: >
+  Note a: 1223 K; gas conversion 0.995 (Cu, Fe) or 0.98 (Ni); solid conversion change 0.3 from fully
+  oxidised solids. Pattern syngas: 45 CO, 30 H2, 10 CO2, 15 H2O vol %.
+
+columns:
+  - {name: "quantity", unit: "-", description: "mean concentration or solids inventory"}
+  - {name: "P_MPa", unit: "MPa", description: "total pressure; empty where the table gives none"}
+  - {name: "gas", unit: "-", description: "H2, CO, syngas (note b, no WGS equilibrium) or syngas_WGS (note c, with WGS equilibrium)"}
+  - {name: "unit", unit: "-", description: "unit of the row"}
+  - {name: "Cu10Al-I", unit: "per row", description: "CuO on alumina by impregnation"}
+  - {name: "Fe60Al-FG", unit: "per row", description: "Fe2O3 with alumina, freeze granulated"}
+  - {name: "Ni40Al-FG", unit: "per row", description: "NiO with alumina, freeze granulated"}
+
+notes: >
+  The text on p. 1851 refers to this table as Table 3.

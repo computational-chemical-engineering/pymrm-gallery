@@ -1,0 +1,39 @@
+dataset_id: abad2007-table3
+title: "Abad et al. (2007) Table 3: kinetic parameters and reactivities"
+status: complete
+
+source:
+  authors: ["Abad, A.", "García-Labiano, F.", "de Diego, L. F.", "Gayán, P.", "Adánez, J."]
+  year: 2007
+  title: "Reduction Kinetics of Cu-, Ni-, and Fe-Based Oxygen Carriers Using Syngas (CO + H2) for Chemical-Looping Combustion"
+  container: "Energy & Fuels 21(4), 1843-1853"
+  doi: "10.1021/ef070025k"
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this
+    repository. Journal page = PDF page + 1842.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+  origin: "Table 3, p. 1846"
+
+acquisition:
+  method: table
+  resolution: "as printed; trailing zeros kept, so read the file as text when the half unit of the last digit matters"
+  operator: "Claude Opus 5.6 (assisted), transcribed and checked digit by digit against page renders at 300 ppi, 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "half a unit of the last printed digit; the paper prints no error margins"
+
+conditions: >
+  Reactivities at 1223 K, 20 % reacting gas and solid conversion 0.3 (note a of the table).
+
+columns:
+  - {name: "parameter", unit: "-", description: "printed parameter; r_g_or_L is the grain radius (Fe, Ni) or the layer thickness (Cu)"}
+  - {name: "unit", unit: "-", description: "unit of the row"}
+  - {name: "Cu_H2", unit: "per row", description: "Cu carrier with H2"}
+  - {name: "Cu_CO", unit: "per row", description: "Cu carrier with CO"}
+  - {name: "Fe_H2", unit: "per row", description: "Fe carrier with H2"}
+  - {name: "Fe_CO", unit: "per row", description: "Fe carrier with CO"}
+  - {name: "Ni_H2", unit: "per row", description: "Ni carrier with H2"}
+  - {name: "Ni_CO", unit: "per row", description: "Ni carrier with CO"}
+
+notes: >
+  q is the exponent of Eq. 11 (p. 1848). The constants of the copper carrier are taken by the paper from
+  its ref 16 (p. 1848).

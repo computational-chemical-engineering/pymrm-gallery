@@ -1,0 +1,9 @@
+quantity,P_MPa,gas,unit,Cu10Al-I,Fe60Al-FG,Ni40Al-FG
+mean_concentration,,H2,%,24.2,19.2,26.6
+mean_concentration,,CO,%,19.2,14.5,19.2
+inventory,0.1,H2,kg/MW,16,15,16
+inventory,0.1,CO,kg/MW,34,32,22
+inventory,2.0,H2,kg/MW,13,30,15
+inventory,2.0,CO,kg/MW,38,23,32
+inventory,2.0,syngas,kg/MW,43,31,49
+inventory,2.0,syngas_WGS,kg/MW,19,30,34
