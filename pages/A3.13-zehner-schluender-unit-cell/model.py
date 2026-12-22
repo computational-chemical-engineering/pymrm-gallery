@@ -130,7 +130,7 @@ class UnitCell:
     """Heat conduction in the unit cell of K Eq. 8, finite volumes on an ``(r, z)`` grid.
 
     The domain is two half cells, ``z`` in [0, 2] from one particle mid-plane to the next, so the contact
-    plane ``z = 1`` is an interior face; ``r`` in [0, R] with ``R = (1 - eps)^(-1/4)``.
+    plane ``z = 1`` is an interior face; ``r`` in [0, R] with ``R = (1 - eps)^(-1/4)`` unless ``r_out`` is given.
 
     Parameters
     ----------
@@ -149,13 +149,16 @@ class UnitCell:
         interface, or the harmonic mean of the two cell-centre values.
     aligned : bool
         Put the ``z`` faces on the interface at the ``r`` faces; False takes a graded grid that ignores it.
+    r_out : float, optional
+        Outer radius in particle radii; default ``(1 - eps)^(-1/4)``.
     """
 
     # codehealth: allow params -- the cell, its grid and the two choices of the face rule
-    def __init__(self, eps, b=None, n=128, beta=5.0, contact_radius=0.0, face_mean="segment", aligned=True):
+    def __init__(self, eps, b=None, n=128, beta=5.0, contact_radius=0.0, face_mean="segment", aligned=True,
+                 r_out=None):
         self.eps, self.b = eps, shape_exact(eps) if b is None else b
         self.a, self.face_mean = contact_radius, face_mean
-        self.r_out = (1 - eps) ** -0.25
+        self.r_out = (1 - eps) ** -0.25 if r_out is None else r_out
         self.r_f, self.z_f = self._faces(n, beta) if aligned else self._faces_ignoring_interface(n)
         self.r_c = (self.r_f[1:] + self.r_f[:-1]) / 2
         self.z_c = (self.z_f[1:] + self.z_f[:-1]) / 2

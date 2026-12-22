@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Zehner and Schlünder's bed conductivity against its own unit cell"
-# description: "The Zehner-Schlünder formula is its unit cell with sideways conduction forbidden, a lower bound. The same cell solved with pymrm conducts more, and with the same uniform gas conductivity it lies above every one of 39 printed measurements, which the formula with a contact term follows with a mean error of 6.3 %."
+# description: "The Zehner-Schlünder formula is its unit cell with sideways conduction forbidden, a lower bound for that cell. The same cell solved with pymrm conducts more, and with the same uniform gas conductivity it lies above every one of 39 printed measurements, which the formula with a contact term follows with a mean absolute error of 6.3 %."
 # categories: [sec:A, struct:S6, tier:T1, data:tier2]
 # date: 2026-12-22
 # ---
@@ -30,12 +30,12 @@
 # of the solid, that of the gas and the porosity. Kandula (2010) prints the unit cell that goes with it.
 # This page derives the formula from the printed cell, solves heat conduction in the same cell with pymrm,
 # and compares both with 39 printed rows of measurements. **The formula is its unit cell with sideways
-# conduction forbidden, which is a lower bound. At porosity 0.40 and a conductivity ratio of 100 the
-# resolved cell conducts 44.5 % more. With a point contact and the uniform gas conductivity recovered from
-# the printed predictions, it lies 21 to 79 % above each of the 39 measurements, while the formula with the
-# contact term of Mou et al. has a mean absolute error of 6.3 %. So this agreement does not show that heat
-# flows in the cell as the formula assumes. The difference must be made up elsewhere, for example by a
-# neglected resistance in the narrow gap or by contacts rounder than the cell's.** The page computes how
+# conduction forbidden, a lower bound for that cell. Resolved, the cell conducts 44.5 % more (porosity 0.40,
+# conductivity ratio 100). With point contact and the uniform gas conductivity recovered from the printed
+# predictions it lies 21 to 79 % above all 39 measurements, which the formula with Mou et al.'s contact term
+# follows to 6.3 % (mean absolute error). So that agreement does not show the assumed heat paths. A sphere of
+# the same porosity in the cell exceeds the formula by 9.8 % only, so it removes part of the excess; the rest
+# must come from something else, such as a neglected gap resistance.** The page computes how
 # large one candidate, the rarefied gas in the narrow gap beside the contact, would have to be. It does not
 # claim that this is the cause. Radiation is not included.
 
@@ -186,14 +186,16 @@ def say(text, **v):
 #   the length, one value for all the gas. The page's reading puts the local gap width there, so the gas
 #   conducts least where the gap is narrowest. The conductivity is then a function of $r$.
 # - Every threshold in the claims table. The windows of claims C1 to C17 were fixed before the page was
-#   written, after a first solution of the cell by other code; those on the finite-element bracket, the
-#   round-off margin and the plain harmonic mean were set afterwards.
+#   written, after a first solution of the cell by other code; those on the finite-element bracket and the
+#   round-off margin were set afterwards; the numbers on the plain harmonic mean are stored values without a
+#   threshold.
 #
 # **Assumed:** point contact unless a disc is named, no radiation, no flow, $\kappa \ge 1$.
 #
 # **Not printed by either source:** the gas conductivities (M takes them from REFPROP), the molar mass
-# $M_s$ used in Eq. 4, and any property of air. The page brings in no outside value for them: it recovers
-# $k_g^*$ from the printed predictions.
+# $M_s$ used in Eq. 4 (M, p. 14, refers to its supplementary Table S9, not consulted), and any property of
+# air. The page brings in no outside gas conductivity or air property: it recovers $k_g^*$ from the printed
+# predictions. Molar masses, where a result needs them, are the page's own.
 
 # %%
 EPS = 0.40                                   # reference porosity, CHOSEN
@@ -211,13 +213,14 @@ print(f"B exact {B:.6f}, B fitted {M.shape_fit(EPS):.6f}, outer radius {(1 - EPS
 # Tables 1, 2 and 3 of M (pp. 2, 15 and 16), typed from the page images. Table 2 holds 17 rows measured by
 # Hahne and Kallweit (M's Ref. 46) in nitrogen, argon and helium at 0.11 to 2.62 MPa. Table 3 holds 22 rows
 # from four other papers (M's Refs. 15, 23, 25 and 55) in air and argon at atmospheric pressure. Each row
-# has the measured conductivity, the predictions of four or five models and their printed relative errors.
+# has the measured conductivity, the predictions of three to five models and their printed relative errors.
 # The measurements that Mou et al. made themselves, on the powders of Table 1, are printed only as figures,
 # so the page cannot use them.
 #
 # Two printed cells disagree with their own row. In Table 3, SS 304 at 400 °C, the prediction 0.278 has a
 # printed error of 5 %, which fits 0.378. In the LaNi5 row at porosity 0.669 the Yagi-Kunii error is printed as
-# 48 %, and the row gives 21 %. Neither column enters the results below; the files keep the printed digits.
+# 48 %, and the row gives 21 %. Apart from the count of printed errors (R7), neither column enters the results
+# below; the files keep the printed digits.
 
 # %%
 t1, t2, t3 = (load_data(f"mou2025-table{i}.csv", page=PAGE) for i in (1, 2, 3))
@@ -253,7 +256,7 @@ display(rows.groupby(["material", "gas"], sort=False).agg(
 
 # %%
 CELL_DEFAULTS = dict(b=None, jump=0.0, lateral=True, dtype=float, contact_radius=0.0, beta=5.0,
-                     face_mean="segment", aligned=True)
+                     face_mean="segment", aligned=True, r_out=None)
 
 
 @lru_cache(maxsize=None)
@@ -386,7 +389,7 @@ CHECK = check_quantities()
 deviation = assert_check_values(CHECK, page=PAGE)
 
 # %% [markdown]
-# **Studies behind the claims.** Each function below returns the numbers of one or two claims, and takes its
+# **Studies behind the claims.** Each function below returns the numbers of one or more claims, and takes its
 # possible defects as arguments, so that the break table at the end runs the same code.
 
 # %%
@@ -518,9 +521,20 @@ def study_gap(mass=M_LANI, n=N_ROWS):
     return {"c20_gap_low": min(below), "c20_gap_high": max(below)}
 
 
-def study_sphere(b=1.0):
-    """Cell with shape factor ``b`` in the outer cylinder of the reference porosity, below the formula."""
-    return {f"c19_sphere_k{k}": 1 - cell(k, b=b) / zs(k) for k in (100, 1000)}
+def study_sphere(b=1.0, eps_min=1 / 3):
+    """Cell with shape factor ``b`` in the outer cylinder that gives a sphere the porosity of the bed.
+
+    Excess over the formula at the reference porosity, and over the measurement on the rows with porosity
+    above ``eps_min`` (the sphere fits the cylinder only above 1/3)."""
+    def outer(eps):
+        return np.sqrt(2 / 3 / (1 - eps))
+
+    q = {f"c19_sphere_eq_k{k}": cell(k, b=b, r_out=outer(EPS)) / zs(k) - 1 for k in (100, 1000)}
+    excess = np.array([k * cell(k_s / k, eps, n=N_ROWS, b=b, r_out=outer(eps)) / k_m - 1
+                       for k, k_s, eps, k_m in zip(k_gas, rows["k_s"], rows["eps"], measured) if eps > eps_min])
+    return q | {"c19_sphere_eq_rows_min": excess.min(), "c19_sphere_eq_rows_max": excess.max(),
+                "c19_sphere_eq_rows_mean": excess.mean(), "c19_sphere_eq_rows_above": int((excess > 0).sum()),
+                "c19_sphere_eq_rows_n": len(excess)}
 
 
 def study_factors(lateral=True):
@@ -607,17 +621,19 @@ print(f"{len(D)} numbers; (here {time.time() - T_START:.0f} s so far)")
 # %%
 say("""**In short, at porosity 0.40 unless said otherwise.**
 
-1. The formula is the conductance of its cell with sideways conduction forbidden, a lower bound.
+1. The formula is the conductance of its cell with sideways conduction forbidden, a lower bound for that cell.
 2. The resolved cell conducts <<a:.1%>> more at a conductivity ratio of 10, <<b:.1%>> more at 100 and
    <<c:.1%>> more at 1000.
 3. With the same uniform gas conductivity the resolved cell lies <<lo:.1%>> to <<hi:.1%>> above the
    measurement on <<n>> of <<tot>> printed rows (each at its own porosity). The formula with M's contact term
    follows the same rows with a mean absolute error of <<m:.1%>>.
 4. **So this agreement is no evidence that the heat takes the paths the formula assumes: something else has
-   to make up the difference, for example resistance in the narrow gap or rounder contacts.** With a local
+   to make up the difference, for example resistance in the narrow gap.** A sphere of the same porosity in the cell
+   removes part of the excess (R2).
+   With a local
    gap in the gas correction, a jump length of <<j1:.2%>> of the particle diameter would bring the cell down
    to the formula at a ratio of 1000, and <<j2:.2%>> at 100. For the six rows of LaNi4.7Al0.3 every input is
-   printed or recovered. With M's Eqs. 3 to 5, the formula weight as $M_s$ and the local gap as the length,
+   printed or recovered except the molar masses, which the page supplies. With M's Eqs. 3 to 5, the formula weight as $M_s$ and the local gap as the length,
    the cell lies <<g0:.1%>> to <<g1:.1%>> below the measurement. Taken alone, this candidate has the right
    sign and is too large there. The page does not claim that it is the cause.""",
     a=D["c7_ratio_k10"] - 1, b=D["c7_ratio_k100"] - 1, c=D["c7_ratio_k1000"] - 1, lo=D["c10_excess_min"],
@@ -685,11 +701,19 @@ strips along $z$ do not allow. Over the ratios 3 to 1000 the resolved cell excee
 <<e:.1%>> (at the lowest ratio), and its largest value relative to the upper bound is <<u:.3f>>. The sign follows from the bounds, for
 isotropic conduction with an adiabatic side wall and isothermal mid-planes; the size is the result.""",
     e=D["c6_min_excess"], u=D["c6_over_upper"])
-say("""The excess belongs to this shape. Near the contact the gas film is $r^2/(2B)$, at porosity 0.40
-<<x:.2f>> times that of a sphere. With $B = 1$ in the same outer cylinder (porosity <<p:.2f>>) the resolved
-cell lies <<a:.1%>> below the formula for porosity 0.40, with its exact $B$, at a ratio of 100 and
-<<b:.1%>> below at 1000. The two bodies share the outer cylinder, not the porosity, and these are two
-ratios.""", x=1 / B, p=1 - M.solid_fraction_inner(1.0) * F, a=D["c19_sphere_k100"], b=D["c19_sphere_k1000"])
+say("""The comparison with the formula depends on the body in the cell. Near the contact the gas film is
+$r^2/(2B)$, at porosity 0.40 <<x:.2f>> times that of a sphere. A sphere ($B = 1$) has the porosity of the bed
+in an outer cylinder of radius $R_o$, with $R_o^2 = (2/3)/(1-\\varepsilon)$ in units of the particle radius.
+It fits only for $\\varepsilon > 1/3$. At porosity 0.40 this sphere lies <<a:.1%>> above the formula at a ratio
+of 100 and <<b:.1%>> at 1000, where the cell with the flattened body lies <<a0:.1%>> and <<b0:.1%>> above.
+
+Of the <<tot>> printed rows, <<n>> have a porosity above 1/3. There, with the same recovered gas
+conductivity, the sphere lies from <<lo:.1%>> below to <<hi:.1%>> above the measurement, on average
+<<m:.1%>> above, and above it on <<na>> rows. So the sphere takes away most of the excess over the formula
+and part of the excess over the measurements, not all of it.""", x=1 / B, a=D["c19_sphere_eq_k100"],
+    b=D["c19_sphere_eq_k1000"], a0=D["c7_ratio_k100"] - 1, b0=D["c7_ratio_k1000"] - 1, tot=len(rows),
+    n=D["c19_sphere_eq_rows_n"], lo=-D["c19_sphere_eq_rows_min"], hi=D["c19_sphere_eq_rows_max"],
+    m=D["c19_sphere_eq_rows_mean"], na=D["c19_sphere_eq_rows_above"])
 
 # %% [markdown]
 # ### R3. Growth with the conductivity ratio
@@ -814,7 +838,7 @@ say("""M prints no uncertainty for these measurements. In helium a measured rise
 (<<b:.1%>> of the reading) would bring the fraction to one third.""", a=D["c22_he_shift"], b=D["c22_he_share"])
 
 # %% [markdown]
-# **Which molar mass?** M does not say what $M_s$ is for an alloy. Table 2 has six pairs in which both beds
+# **Which molar mass?** The article does not say what $M_s$ is for an alloy (its supplement was not consulted). Table 2 has six pairs in which both beds
 # share gas, pressure and temperature, so one $k_g$ must serve both. HWT 5800 has no printed molar
 # mass; its window spans 56 to 610 g/mol.
 
@@ -883,7 +907,8 @@ difference is more than 1000 times larger.""",
 
 # %% [markdown]
 # **An interface that cuts cells.** The harmonic mean of two cell-centre conductivities is the right face value
-# when the jump lies on the face. Here the interface passes through the cells, and the harmonic mean puts it
+# when the jump lies midway between the two
+# centres (on the face of a uniform grid). Here the interface passes through the cells, and the harmonic mean puts it
 # in the wrong place by up to half a cell. The series resistance of the segment between the centres has
 # the interface where it is.
 
@@ -915,8 +940,8 @@ second route both show it.""",
 # %% [markdown]
 # ### Claims
 #
-# Each number above is registered with its check. `c1` to `c17` follow the order of the results; `c18` is the
-# face-conductivity comparison. The note of a chosen threshold says when it was
+# Each number above is registered with its check. The names `c1` to `c22` are labels, not the order of the page; `c18` is
+# the face-conductivity comparison. The note of a chosen threshold says when it was
 # fixed.
 
 # %%
@@ -947,14 +972,16 @@ for k, low, window in zip((100, 500, 1000), (3, 10, 10), ((6.5e-3, 7.2e-3), (1.7
 values = {f"c7_cell_k{k}": 1e-3 for k in KAPPAS} | {n: 0.01 for n in (
     "c9_mape_T2", "c9_mape_T3", "c10_excess_max", "c10_excess_mean", "c10_ratio_min", "c10_ratio_max",
     "c10_factor_min", "c10_factor_max", "c13_jump_min", "c14_rise_min", "c14_rise_max", "c7_excess_k100",
-    "c9_mape_default", "c15_ms_low", "c15_ms_high", "c19_sphere_k100", "c19_sphere_k1000", "c20_gap_low",
+    "c9_mape_default", "c15_ms_low", "c15_ms_high", "c19_sphere_eq_k100", "c19_sphere_eq_k1000",
+    "c19_sphere_eq_rows_min", "c19_sphere_eq_rows_max", "c19_sphere_eq_rows_mean", "c20_gap_low",
     "c20_gap_high", "c21_err_max", "c21_fitB_min", "c22_he_shift", "c22_he_share",
     *(f"c21_kg_{g}_{e}" for g in KG_SETS for e in ("low", "high")))} | {
     n: 0.03 for n in ("c18_order_k100", "c18_order_k1000", "c18_error_k100", "c18_error_k1000", "c18_error_ignoring")}
 exacts = {"c10_rows_above": dict(margin=np.abs(k_cell / measured - 1).min(), min_margin=0.05),
           "c15_pairs": dict(margin=min(abs(x) for x in overlaps["formula weight"].values()), min_margin=1e-6),
           "c16_outside": dict(margin=min(abs(a["excess"]) for a in audit), min_margin=1e-6), "c16_cells": {},
-          "c21_fitB_rows": dict(margin=np.abs(k_cell_fit / measured - 1).min(), min_margin=0.05)}
+          "c21_fitB_rows": dict(margin=np.abs(k_cell_fit / measured - 1).min(), min_margin=0.05),
+          "c19_sphere_eq_rows_above": {}, "c19_sphere_eq_rows_n": {}}
 for name, x in D.items():
     if name in bounds:
         claims.bound(name, x, **bounds[name])
@@ -966,13 +993,14 @@ print(f"{len(claims.metrics)} claims; margins of the counts: " + ", ".join(f"{k}
 print("thresholds chosen after the first run: " + ", ".join(n for n, v in bounds.items() if v.get("note") == AFTER))
 # numbers typed in the description, the opening and Reuse
 for literal, name in (("44.5 %", "c7_excess_k100"), ("21 %", "c10_excess_min"), ("79 %", "c10_excess_max"),
-                      ("39", "c10_rows_above"), ("6.3 %", "c9_mape_all"), ("7.5 %", "c9_mape_default")):
+                      ("39", "c10_rows_above"), ("6.3 %", "c9_mape_all"), ("7.5 %", "c9_mape_default"), ("9.8 %", "c19_sphere_eq_k100")):
     claims.says(literal, name)
 
 # %% [markdown]
 # ### Break table
 #
-# Each row injects one defect through the arguments of the study that a claim comes from. A claim that no row moves
+# Each row injects one defect, or in the rows marked sensitivity another input, through the arguments of the
+# study that a claim comes from. A claim that no row moves
 # past its check would be worth nothing.
 
 # %%
@@ -1004,6 +1032,7 @@ BREAKS = [
     ("segment resistance where the harmonic mean is measured", lambda: study_face(face_mean="segment")),
     ("a jump length of 1e-4 in the pymrm route only", lambda: study_ladder(jump=1e-4)),
     ("sensitivity: exact B in place of B = 1", lambda: study_sphere(b=B)),
+    ("sensitivity: sphere rows above porosity 0.40 only", lambda: study_sphere(eps_min=0.40)),
     ("sensitivity: HWT 5800 molar mass window 56 to 150 g/mol", lambda: study_mass_range(unknown=(56.0, 150.0))),
     ("sensitivity: HWT 5800 molar mass window 200 to 610 g/mol", lambda: study_mass_range(unknown=(200.0, 610.0))),
 ]
@@ -1042,7 +1071,8 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 #   formula underpredicts above a ratio of $10^3$ (p. 7).
 # - **Do not put the contact fraction into a resolved model as an area** (R5).
 # - **This cell with uniform gas overestimates every measured row used here** (R4). A small jump length in
-#   the narrow gap (R6) or a rounder contact (R2) moves the result strongly.
+#   the narrow gap (R6) moves the result strongly, and a sphere of the same porosity in the cell (R2) removes
+#   part of the excess over the measurements.
 # - **For another geometry** with an interface that cuts cells, take the two rules of `UnitCell`: put faces on the
 #   interface where the film is thin, and use the series resistance of the segment between cell centres.
 # - Limits: no radiation, no flow, ratios of at least 1, porosity 0.40 for the single numbers.

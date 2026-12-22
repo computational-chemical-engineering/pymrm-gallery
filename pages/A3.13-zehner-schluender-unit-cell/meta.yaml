@@ -63,7 +63,7 @@ validation:
   - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first claim"
   - "the formula against quadrature over the strips of the printed cell"
   - "the pymrm solution without sideways conduction against the formula"
-  - "the resolved cell between two finite-element bounds, for the temperature and for the stream function"
+  - "the grid limit of the resolved cell within 2e-5 of the finite-element temperature solution, and the two finite-element bounds less than 1e-3 apart"
   - "second-order grid convergence with faces on the interface"
   - "each claim has a break row that moves it"
 
@@ -73,7 +73,7 @@ adds: >
   the page's own code.
 
 agreement: >
-  The formula follows the printed rows with a small mean error; the resolved cell of the same formula, with
+  The formula follows the printed rows with a small mean absolute error; the resolved cell of the same formula, with
   the same uniform gas conductivity, lies above every one of them. The values are printed on the page and
   checked by CI.
 

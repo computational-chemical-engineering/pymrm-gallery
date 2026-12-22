@@ -445,15 +445,38 @@
       "value": 0.48288913917120546,
       "rtol": 0.01
     },
-    "c19_sphere_k100": {
+    "c19_sphere_eq_k100": {
       "kind": "value",
-      "value": 0.030848400670104192,
+      "value": 0.0979879820520404,
       "rtol": 0.01
     },
-    "c19_sphere_k1000": {
+    "c19_sphere_eq_k1000": {
       "kind": "value",
-      "value": 0.010538935089123846,
+      "value": 0.13249051111884746,
       "rtol": 0.01
+    },
+    "c19_sphere_eq_rows_min": {
+      "kind": "value",
+      "value": -0.08627084673859386,
+      "rtol": 0.01
+    },
+    "c19_sphere_eq_rows_max": {
+      "kind": "value",
+      "value": 0.6669545223158901,
+      "rtol": 0.01
+    },
+    "c19_sphere_eq_rows_mean": {
+      "kind": "value",
+      "value": 0.23330027600154432,
+      "rtol": 0.01
+    },
+    "c19_sphere_eq_rows_above": {
+      "kind": "exact",
+      "value": 30
+    },
+    "c19_sphere_eq_rows_n": {
+      "kind": "exact",
+      "value": 36
     },
     "c15_ms_low": {
       "kind": "value",
@@ -484,6 +507,9 @@
     ],
     "c9_mape_default": [
       "7.5 %"
+    ],
+    "c19_sphere_eq_k100": [
+      "9.8 %"
     ]
   },
   "breaks": {
@@ -719,11 +745,28 @@
     "c18_error_ignoring": [
       "segment resistance where the harmonic mean is measured"
     ],
-    "c19_sphere_k100": [
+    "c19_sphere_eq_k100": [
       "sensitivity: exact B in place of B = 1"
     ],
-    "c19_sphere_k1000": [
+    "c19_sphere_eq_k1000": [
       "sensitivity: exact B in place of B = 1"
+    ],
+    "c19_sphere_eq_rows_min": [
+      "sensitivity: exact B in place of B = 1",
+      "sensitivity: sphere rows above porosity 0.40 only"
+    ],
+    "c19_sphere_eq_rows_max": [
+      "sensitivity: exact B in place of B = 1"
+    ],
+    "c19_sphere_eq_rows_mean": [
+      "sensitivity: exact B in place of B = 1",
+      "sensitivity: sphere rows above porosity 0.40 only"
+    ],
+    "c19_sphere_eq_rows_above": [
+      "sensitivity: exact B in place of B = 1"
+    ],
+    "c19_sphere_eq_rows_n": [
+      "sensitivity: sphere rows above porosity 0.40 only"
     ],
     "c15_ms_low": [
       "sensitivity: HWT 5800 molar mass window 200 to 610 g/mol"
@@ -733,7 +776,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 28,
+    "recorded": 28
   }
 }
