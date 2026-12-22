@@ -28,7 +28,7 @@ reference:
     image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 210
+runtime_seconds: 205
 datasets:
   - numaguchi1988-fig2.csv
   - numaguchi1988-fig3.csv
@@ -54,8 +54,8 @@ adds: >
   constant effectiveness factor and the refits of the five runs need only scipy.
 
 agreement: >
-  One constant effectiveness factor, fitted, redraws the 2-bar design curves from a space velocity of 5,000 1/h
-  upward; below that and above 2 bar the misses are recorded. With the pellet equation and one fitted
+  One constant effectiveness factor, fitted, redraws the 2-bar design curves for space velocities from 5,000 to
+  8,500 1/h; below that and above 2 bar the misses are recorded. With the pellet equation and one fitted
   diffusivity the intrinsic law comes close to the drawn apparent curve and not to the drawn intrinsic one. The
   values are printed on the page
   and checked by CI.
