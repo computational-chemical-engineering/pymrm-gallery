@@ -1,16 +1,28 @@
 id: J5.8
 section: J
-title: Multi-site Ziegler–Natta deconvolution
 catalog_reference: Soares & Hamielec
 priority: P2
 tier: T1
-structures: S1
 status: unclaimed
-reference: {}
+title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (POLYMER 36(11)
+  2257-2263, PAGE = PDF + 2256). ALL EQUATIONS, THE TRUE SITES, SSR, ITERATIONS AND FITTED SITES PRINTED. NOT PRINTED: GRID,
+  DATA DIGITS, WEIGHTS, STOPPING RULE, NOISE, PP DATA (LEDGER X1-X11). NO CITED WORK IS NEEDED.'
+structures: []
+reference:
+  authors:
+  - Soares, J. B. P.
+  - Hamielec, A. E.
+  year: 1995
+  title: 'Deconvolution of chain-length distributions of linear polymers made by multiple-site-type catalysts'
+  container: Polymer 36(11) 2257-2263
+  doi: 10.1016/0032-3861(95)95305-K
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Soares1995-deconvolution-chain-length-multiple-site-Polymer36-2257.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-22'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'The DOI is not printed on the pages (PII in the PDF title field; DOI from the inventory). Misprints: Table 1 masses of sites 1 and 3 are
+  0.05 and 0.30 in the computed distribution, not 0.10 and 0.25; Table 5 six-site tau(6) is 1.86e-2, not 1.86e-3. The case file had no
+  reference and gave structures as a string.'
+updated: '2026-12-22'

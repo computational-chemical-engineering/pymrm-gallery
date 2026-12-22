@@ -9161,6 +9161,33 @@ models:
     pymrm_api: [construct_convflux_upwind, construct_div, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
     related: [J5.3, J5.1, J5.2, J2.1, J2.2, J2.6]
+  - id: J5.8
+    slug: soares-hamielec-site-deconvolution
+    title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
+    description: >
+      The deconvolution of a chain-length distribution into most probable distributions, one per
+      catalyst site type, rebuilt from the paper with both of its optimisers and its rules for adding
+      sites. The page recovers the printed sums of squares for two to five sites after correcting two printed masses, shows
+      that the sixth site of the test case is found because the test data carry almost no error, and
+      measures the noise and the spacing between sites at which one more site can be told apart.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: []
+    phases: [liquid]
+    reference:
+      authors: ["Soares, J. B. P.", "Hamielec, A. E."]
+      year: 1995
+      container: "Polymer 36(11), 2257-2263"
+      doi: 10.1016/0032-3861(95)95305-K
+    pymrm_api: [checks.find_roots]
+    data: {tier: 2, method: table, status: partial, note: "Tables 1 to 6; residuals of Figs. 3b, 4b, 5b, 8b and 9b digitised by the planner and labelled"}
+    note: >
+      Read in full from the page images (300 ppi). The grid, the digits of the data, the weights, the
+      threshold of the stopping rule and the numbers of the measured polypropylene curve are not printed;
+      the readings of the grid, weights and digits are scored against Table 2 and the residual figures. No differential equation, so no structure code.
+    related: [J5.1, J5.3, J5.6, J4.4, A2.4]
   - id: J6.1
     slug: zero-reflectance-radiative-transfer
     title: "Brucato and Rizzuti (1997): zero reflectance against the radiative transfer equation in a TiO2 slab"

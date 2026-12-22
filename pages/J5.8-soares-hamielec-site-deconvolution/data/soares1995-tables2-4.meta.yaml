@@ -1,0 +1,27 @@
+dataset_id: soares1995-tables2-4
+title: "Tables 2 and 4 of Soares and Hamielec (1995): sums of squares of the residuals, as printed"
+status: complete
+source:
+  authors: ["Soares, J. B. P.", "Hamielec, A. E."]
+  year: 1995
+  title: "Deconvolution of chain-length distributions of linear polymers made by multiple-site-type catalysts"
+  container: "Polymer 36(11), 2257-2263"
+  doi: 10.1016/0032-3861(95)95305-K
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored here."
+  licence: "all rights reserved (facts extracted; no table or page image reproduced)"
+acquisition:
+  method: table
+  figure: "Table 2, p. 2260, and Table 4, p. 2262"
+  tool: "page images at 300 ppi (poppler pdftoppm), read by eye twice"
+  operator: "Claude Opus 5.6 (assisted): planner's reading, read again by the builder on the page images"
+  date: 2026-12-22
+  estimated_error: "none beyond the printed rounding"
+notes: >
+  Strings as printed. Table 4 prints a larger value for seven sites than for six.
+columns:
+  - {name: sites, unit: "-", description: "number of site types"}
+  - {name: ssr_model, unit: "-", description: "sum of squares for the model distribution (Table 2)"}
+  - {name: ssr_pp, unit: "-", description: "sum of squares for the polypropylene sample (Table 4)"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

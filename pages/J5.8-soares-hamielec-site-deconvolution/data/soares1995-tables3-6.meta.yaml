@@ -1,0 +1,33 @@
+dataset_id: soares1995-tables3-6
+title: "Tables 3 and 6 of Soares and Hamielec (1995): computing times and iterations, as printed"
+status: complete
+source:
+  authors: ["Soares, J. B. P.", "Hamielec, A. E."]
+  year: 1995
+  title: "Deconvolution of chain-length distributions of linear polymers made by multiple-site-type catalysts"
+  container: "Polymer 36(11), 2257-2263"
+  doi: 10.1016/0032-3861(95)95305-K
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored here."
+  licence: "all rights reserved (facts extracted; no table or page image reproduced)"
+acquisition:
+  method: table
+  figure: "Table 3, p. 2261, and Table 6, p. 2263"
+  tool: "page images at 300 ppi (poppler pdftoppm), read by eye twice"
+  operator: "Claude Opus 5.6 (assisted): planner's reading, read again by the builder on the page images"
+  date: 2026-12-22
+  estimated_error: "none beyond the printed rounding"
+notes: >
+  As printed, with the Total row. The convergence criterion and the definition of an iteration are not printed. The times are in seconds.
+columns:
+  - {name: sites, unit: "-", description: "number of site types, or Total"}
+  - {name: model_lm_s, unit: "-", description: "Levenberg-Marquardt computing time in s (Table 3)"}
+  - {name: model_lm_iter, unit: "-", description: "Levenberg-Marquardt iterations (Table 3)"}
+  - {name: model_gp_s, unit: "-", description: "Golub-Pereyra computing time in s (Table 3)"}
+  - {name: model_gp_iter, unit: "-", description: "Golub-Pereyra iterations (Table 3)"}
+  - {name: pp_lm_s, unit: "-", description: "Levenberg-Marquardt computing time in s (Table 6)"}
+  - {name: pp_lm_iter, unit: "-", description: "Levenberg-Marquardt iterations (Table 6)"}
+  - {name: pp_gp_s, unit: "-", description: "Golub-Pereyra computing time in s (Table 6)"}
+  - {name: pp_gp_iter, unit: "-", description: "Golub-Pereyra iterations (Table 6)"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

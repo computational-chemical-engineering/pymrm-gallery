@@ -1,0 +1,27 @@
+dataset_id: soares1995-table1
+title: "Table 1 of Soares and Hamielec (1995): the six sites of the model distribution, as printed"
+status: complete
+source:
+  authors: ["Soares, J. B. P.", "Hamielec, A. E."]
+  year: 1995
+  title: "Deconvolution of chain-length distributions of linear polymers made by multiple-site-type catalysts"
+  container: "Polymer 36(11), 2257-2263"
+  doi: 10.1016/0032-3861(95)95305-K
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored here."
+  licence: "all rights reserved (facts extracted; no table or page image reproduced)"
+acquisition:
+  method: table
+  figure: "Table 1, p. 2259"
+  tool: "page images at 300 ppi (poppler pdftoppm), read by eye twice"
+  operator: "Claude Opus 5.6 (assisted): planner's reading, read again by the builder on the page images"
+  date: 2026-12-22
+  estimated_error: "none beyond the printed rounding"
+notes: >
+  Strings as printed. The masses of sites 1 and 3 are not the ones the paper computed with; the page infers 0.05 and 0.30 from the printed averages.
+columns:
+  - {name: site, unit: "-", description: "site type j"}
+  - {name: tau, unit: "-", description: "tau(j), dead chains per propagation step"}
+  - {name: m, unit: "-", description: "mass fraction m(j)"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
