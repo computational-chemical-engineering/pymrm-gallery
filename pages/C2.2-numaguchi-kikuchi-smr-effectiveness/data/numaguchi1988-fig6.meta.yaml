@@ -1,0 +1,41 @@
+dataset_id: numaguchi1988-fig6
+title: Numaguchi and Kikuchi (1988), Fig. 6, apparent rate constants (NN)
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED curve of the authors' own simulation or regression, not a measurement.
+source:
+  authors:
+  - Numaguchi, T.
+  - Kikuchi, K.
+  year: 1988
+  title: Intrinsic kinetics and design simulation in a complex reaction network; steam-methane reforming
+  container: Chemical Engineering Science 43(8), 2295-2301
+  doi: 10.1016/0009-2509(88)87118-5
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 6, journal page 2299
+  resolution: rendered at 600 ppi from a native 300 ppi bilevel scan
+  tool: poppler pdftoppm and the planner's script digitise_numaguchi.py (numpy), kept in the build notes (gallery-sweep-notes/c22_data/),
+    not in the repository
+  procedure: 'The four frame lines are fitted through their dark pixels and mapped bilinearly, so that the skew
+    of the scan drops out; a curve is the centre of the dark run nearest a guide polyline in five neighbouring pixel
+    columns (circles of Fig. 3: centres read by eye on enlarged crops). Overlays checked by eye. 98 points.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 1 K and 1.5 units (1 px = 0.6 units)
+  completeness: 98 points
+columns:
+- name: series
+  unit: '-'
+  description: curve or subset
+- name: T_K
+  unit: K
+  description: temperature
+- name: k
+  unit: kmol/(m3 bed h bar)
+  description: rate constant as drawn
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.
