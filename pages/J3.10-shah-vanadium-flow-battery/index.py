@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Shah, Watt-Smith and Walsh (2008): a vanadium flow battery and what its vanadium balance allows"
-# description: "A transient two-dimensional vanadium flow cell with two tanks. A one-line vanadium balance explains the effect of the flow rate on the discharge time, but not the charge times the paper prints for three porosities."
+# description: "A transient two-dimensional vanadium flow cell with two tanks. A one-line vanadium balance gives the direction and the diminishing gain of the flow-rate effect on the discharge time, with steps about a quarter too small, but not the charge times the paper prints for three porosities."
 # categories: [sec:J, struct:S4, struct:S6, struct:S7, struct:S10, tier:T2, data:tier4]
 # date: 2026-12-22
 # ---
@@ -171,11 +171,11 @@ def up(x, digits=1):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# All values of Tables 2 to 5 (p. 8091) are the defaults of `Case` in `model.py`, each with its table. Two of
-# them are fits of the authors to a measured curve, "fitted only once (in the first simulation)" (p. 8094): $k_1$ and the
+# The values of Tables 2 to 5 (p. 8091) that the model uses are the defaults of `Case` in `model.py`, each with its table. Two of
+# the defaults are fits of the authors to a measured curve, "fitted only once (in the first simulation)" (p. 8094): $k_1$ and the
 # 131 mV shift.
 #
-# **How the page reads the paper.** Each choice below has competing readings, scored further on.
+# **How the page reads the paper.** Most choices below have competing readings, scored further on.
 #
 # - **Pump.** The paper prints $\omega=v_{in}\epsilon A_{out}$ (p. 8093) while $v$ in Eqs. 5 and 6 is superficial.
 #   The page uses $v=\omega/A_{out}$, with the tank at $\omega$.
@@ -197,7 +197,7 @@ def up(x, digits=1):
 # - The ionic diffusivities of HSO₄⁻ and SO₄²⁻, which Table 5 lists "in the membrane", are used in the electrolyte.
 #
 # **Left out.** Water, pressure and proton balances, the migration of vanadium and the diffusion current of Eq. 9; the last
-# two and the protons are estimated in R2. None of these enters the vanadium balance of a side. Side reactions are absent from the paper's model too. The diffusive flux
+# two and the protons are estimated in R2. None of these changes the total vanadium of a side. Side reactions are absent from the paper's model too. The diffusive flux
 # through the inlet plane is set to zero, so that Eq. 33 closes the vanadium balance exactly.
 
 # %% [markdown]
@@ -237,8 +237,7 @@ print(cite_data(meta))
 # - `construct_convflux_upwind` carries vanadium along $y$. With `shapes_d` its inlet value is an unknown, the
 #   tank, so recirculation is part of the constant matrix; the outlet is `{"outflow": True}`.
 # - The charge balances fix the potentials up to a constant, so one $\phi_s$ is tied to zero.
-# - `newton` gets the exact Jacobian, written by hand. `NumJac` differences with a fixed step, too coarse where
-#   V(II) runs out. Constant operators are assembled once; each iteration adds one sparse product with the local derivatives.
+# - `newton` gets the exact Jacobian, written by hand and checked against central differences (`check_jacobian`). Constant operators are assembled once; each iteration adds one sparse product with the local derivatives.
 #
 # Grid: 16 cells per electrode across, widths growing by 1.12 from both faces, 8 along the flow, 6 per
 # collector. Time: variable-step BDF2, 0.5 s after each change of current, growing 1.5-fold up to 100 s,
@@ -310,8 +309,10 @@ _t = [abs(S["drawn_table"][f"c5_gap_{k}"]) for k in (1, 2, 3)]
 say("""
 **In this model the current and tanks set the time to a state of charge. A one-line vanadium balance gives the
 discharge time of the 2-D cell within <<c3:.1f>> % down to 0.6 V and within <<c308b:.1f>> % down to 0.8 V, the paper's typical
-minimum. The flow-rate effect follows: the cell meets the drawn discharge times at 1, 2 and 3 mL/s within
-<<c5:.1f>> % from the 5 % state of charge of a table footnote; from the table's 2.5 % it misses by <<lo:.1f>> to <<hi:.1f>> %.
+minimum. The flow-rate effect follows in direction and diminishing gain (its steps are about a quarter smaller than the drawn
+ones, see below): the cell meets the drawn discharge times at 1, 2 and 3 mL/s within <<c5:.1f>> %, at the drawn charge times and
+end voltages, from the 5 % state of charge of a table footnote; from the table's 2.5 % it misses by <<lo:.1f>> to <<hi:.1f>> %.
+At the printed charge time of 2017 s the gap at 1 mL/s is <<g17:.1f>> %.
 The porosity effect does not follow: at one volume the paper's Eq. 34 gives one charge time. The paper prints 2311, 2017
 and 1796 s, and its maps show nearly the same state of charge at 2311 and 1796 s.**
 
@@ -322,7 +323,7 @@ and 1796 s, and its maps show nearly the same state of charge at 2311 and 1796 s
   smaller rate constants change the discharge time about as much as the step from 1 to 2 mL/s does (R3).
 - With the printed specific area, the paper's maps contain a rate constant near <<k:.0f>>e-9 m/s in the negative
   electrode, where Table 4 prints 1.75e-7 m/s (R5). Interchanging the two constants of the table moves the voltage by at
-  most <<swap:.1f>> mV between 60 and 3700 s, so the voltage does not tell which electrode is slow; 3e-9 m/s in both
+  most <<swap:.1f>> mV between 60 and 3700 s over the three proton diffusivities (<<sw:.1f>> mV at 1.4e-9 m²/s), so the voltage does not tell which electrode is slow; 3e-9 m/s in both
   electrodes moves it by up to <<both:.0f>> mV (proton diffusivity 1.4e-9 m²/s).
 """, c3=up(100 * S["closed"]["c3_max_gap"]), c308b=up(100 * S["closed_08"]["c3_max_gap"]), both=up(S["both"]["c13_max_dE"], 0),
     d1=S["drawn"]["c6_drawn_12"], d2=S["drawn"]["c6_drawn_23"], m1=S["drawn"]["c6_cell_12"], m2=S["drawn"]["c6_cell_23"], c5=up(S["drawn"]["c5_max_gap"]), lo=min(_t), hi=max(_t),
@@ -330,7 +331,8 @@ and 1796 s, and its maps show nearly the same state of charge at 2311 and 1796 s
     c393=up(100 * S["closed_93"]["c3_max_gap"]), c593=up(S["drawn_93"]["c5_max_gap"]),
     c308=up(100 * max(S[k]["c3_max_gap"] for k in ("closed_08", "closed_08_0", "closed_08_93"))),
     k=(S["mapk"]["c10_k_min"] + S["mapk"]["c10_k_max"]) / 2,
-    swap=up(max(S[k]["c13_max_dE"] for k in ("swap", "swap_0", "swap_93"))))
+    swap=up(max(S[k]["c13_max_dE"] for k in ("swap", "swap_0", "swap_93"))), sw=up(S["swap"]["c13_max_dE"]),
+    g17=S["printed"]["c5_gap_1"])
 
 # %% [markdown]
 # ## Results
@@ -396,7 +398,7 @@ The third is the proton balance of Table 1. By reaction (2) and one proton cross
 gains <<dp:.0f>> mol/m³ of protons on 1200 during the charge. In Eq. 10 that raises the ionic conductivity at the end of the
 charge by <<r1:.0f>> % in the negative and <<r2:.0f>> % in the positive electrode. With that composition during the whole cycle the voltage changes
 by <<e1:+.0f>> mV at the end of the charge and by <<e2:+.0f>> mV 60 s into the discharge, and the discharge takes <<t8:.0f>> s longer to 0.8 V and
-<<t6:.0f>> s longer to 0.6 V. For the discharge times this is an upper bound, because the protons are used up again.
+<<t6:.0f>> s longer to 0.6 V. For the discharge times this is probably an upper bound, because the protons are used up again.
 """, dp=S["protons"]["c21_protons"], r1=100 * S["protons"]["c21_kappa_neg"], r2=100 * S["protons"]["c21_kappa_pos"],
     e1=S["protons"]["c21_dE_end"], e2=S["protons"]["c21_dE_dis"], t8=S["protons"]["c21_dt_08"], t6=S["protons"]["c21_dt_06"], a=S["height"]["c19_height"], b=S["height_2"]["c19_height"], fi=_field, sh=1e3 * _shift, di=100 * _idiff)
 
@@ -618,7 +620,7 @@ say("""
   ionic drop is left out and $\\sigma_s$ is fitted (one number for two maps; Table 5 prints 500 S/m). Fig. 9 is redrawn less
   well, and better with a second fitted number, printed above.
 - **The printed values do not redraw the maps**, for any of the three proton diffusivities: rms <<ti:.2f>> A/cm³ or
-  more, and an overpotential of at most <<te:.1f>> mV at 6.1 mm, where the maps show 61 to 76 mV.
+  more, and an overpotential of at most <<te:.1f>> mV at 6.1 mm, where the maps show 61 to 76 mV in the inlet row.
 - **Fig. 11 shows the in-out difference of 2 mL/s**, about half that of 1 mL/s. The caption of Fig. 10, with the same three runs,
   refers to Tables 2 to 5, hence 1 mL/s. Fig. 3a has the difference of 1 mL/s. The flow rate does not enter Eq. 34, so this changes nothing in R4.
 """, n=S["mapk"]["c10_points"] // 2, k1=S["mapk"]["c10_k_min"], k2=S["mapk"]["c10_k_max"], ri=up(S["recovered"]["c11_rms_i"], 4),
@@ -628,7 +630,7 @@ say("""
 # ### R6. The voltage
 #
 # The measured points come from Figs. 2 and 8. The authors fitted two parameters to a measured curve in their
-# first simulation (p. 8094), so agreement with it is no test of the model. They attribute the differences to side reactions: "The small discrepancies in cell voltage between
+# first simulation (p. 8094), so agreement with it is not an independent test of the model. They attribute the differences to side reactions: "The small discrepancies in cell voltage between
 # the experiments and simulations are likely to be due to the known presence of side reactions" (p. 8094).
 
 # %%
@@ -666,7 +668,7 @@ say("""
   present from the start, the smallest of the three gaps is <<pg:.0f>> mV.
 - **3e-9 m/s in both electrodes** comes closest to the drawn curve among the readings in the table (<<b1:.0f>> mV on
   charge, <<b2:.1f>> mV on discharge). No map shows the positive electrode, so this is a score and not a finding.
-- **Interchanging $k_1$ and $k_2$** moves the voltage by at most <<sw:.1f>> mV (<<sw0:.1f>> and <<sw9:.1f>> mV at the two bounds of the
+- **Interchanging $k_1$ and $k_2$** moves the voltage by at most <<sw:.1f>> mV at the CHOSEN proton diffusivity (<<sw0:.1f>> and <<sw9:.1f>> mV at the two bounds of the
   proton diffusivity). The two half cells are close to mirror images, so the terminal voltage does not tell which
   electrode is slow. The maps of R5 do.
 """, gl=1e3 * S["rest"]["c14_gap_ln"], gg=1e3 * S["rest"]["c14_gap_log10"], pg=1e3 * S["protons"]["c21_start_gap"], me=S["rest"]["measured"], mi=1e3 * S["rest"]["c16_missing"],

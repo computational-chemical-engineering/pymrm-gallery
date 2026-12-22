@@ -26,7 +26,7 @@ reference:
     form for the discharge time is the page's own. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 150
+runtime_seconds: 149
 datasets:
   - shah2008-measured-voltage.csv
   - shah2008-drawn-voltage.csv

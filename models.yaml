@@ -7686,7 +7686,7 @@ models:
     data: {tier: 4, method: digitised, status: partial, note: "Measured voltages of Figs. 2 and 8, drawn curves and contour maps digitised for this page"}
     note: >
       Read in full from the page images (300 ppi). The proton diffusivity in the electrolyte, the units of the maps, the
-      flow rate of Fig. 11 and the end criterion of a discharge are not printed; every reading is scored. The 131 mV shift
+      flow rate of Fig. 11 and the end criterion of a discharge are not printed; the readings with competing values are scored. The 131 mV shift
       and the rate constant k1 are fits of the authors. Water transport, pressure and migration are left out.
     related: [J3.1, J3.4, J3.6, J3.17]
 
