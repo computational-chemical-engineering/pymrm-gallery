@@ -5,7 +5,7 @@ Heterotrophs and autotrophs grow in one biofilm and compete for oxygen and for s
 - **Structures:** `S12` (moving film surface), `S4` (transient, one space dimension), `S5` (biomass carried without diffusion)
 - **Reference:** O. Wanner and W. Gujer, Biotechnol. Bioeng. 28, 314-328 (1986), doi `10.1002/bit.260280304` (journal page = PDF page + 313). The closed forms, the terminal wave, the time scale at the support and the 15-node readings are the page's own.
 - **Data:** Table VI (program output, read from the page image), Fig. 6a-e and the organics curve of Fig. 8 (DIGITISED model curves) and independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

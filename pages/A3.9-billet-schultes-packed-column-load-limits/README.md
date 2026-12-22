@@ -5,7 +5,7 @@ Billet and Schultes (1999) give closed equations for the loading point, the floo
 - **Structures:** `S3` (coupled balances with an algebraic constraint), `S10` (turning point)
 - **Reference:** R. Billet and M. Schultes, Trans. IChemE 77 Part A (1999) 498-504, doi `10.1205/026387699526520` (journal page = PDF page + 497). The authors' earlier papers, cited there, were not consulted. The film balance is the page's own derivation, verified on the page.
 - **Data:** Tables 2a and 2b (69 packings), Figs. 3 and 4 DIGITISED (tier 4), independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

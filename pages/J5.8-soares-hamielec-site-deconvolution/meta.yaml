@@ -4,7 +4,7 @@ id: J5.8
 slug: soares-hamielec-site-deconvolution
 title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
 section: J
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: []
@@ -47,7 +47,7 @@ origin_not_consulted:
     container: "Principles of Polymer Chemistry, Cornell University Press"
     note: "Cited by the paper for the most probable distribution."
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 98
 datasets:
   - soares1995-table1.csv

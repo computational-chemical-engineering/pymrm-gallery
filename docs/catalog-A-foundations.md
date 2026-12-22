@@ -104,7 +104,7 @@ exercise to start from.
 | A3.10 | Rocha–Bravo–Fair | *IECR* 32 (1993), 35 (1996) | Structured packing hydraulics/MT | — | T1 | P2 |
 | A3.11 | Dixon–Cresswell heat transfer params | *AIChE J* 25 (1979) | λ_er, h_w, and their interdependence | S6 | T1 | P2 |
 | A3.12 | Yagi–Kunii effective conductivity | *AIChE J* 3 (1957) | λ_eff of packed beds, static + dynamic | S6 | T0 | P1 |
-| A3.13 | Zehner–Bauer–Schlünder | (1970s) | Stagnant bed conductivity incl. radiation | S6 | T1 | P2 |
+| A3.13 | Zehner–Bauer–Schlünder | (1970s) | Stagnant bed conductivity | S6 | T1 | P2 |
 | A3.14 | Martin–Nilles wall heat transfer | *Chem. Ing. Tech.* 65 (1993) | h_w in tubular packed beds | S6 | T1 | P2 |
 | A3.15 | Graetz–Nusselt problem | Graetz (1883) | Developing thermal/concentration BL in a tube | S6 | T0 | P1 |
 | A3.16 | Gunn Nusselt correlation and its DNS successors | Gunn, *International Journal of Heat and Mass Transfer* 21 (1978) | Fluid-particle Nu(phi, Re, Pr) in dense beds | S3+S4 | T1 | P1 |

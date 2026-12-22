@@ -5,7 +5,7 @@ Martin and Nilles (1993) fit two parameters, a radial conductivity and a wall co
 - **Structures:** `S6` (axisymmetric bed: radial conduction, marched in the axial direction; one 2-D solution with axial conduction)
 - **Reference:** H. Martin and M. Nilles, Chem. Ing. Tech. 65(12), 1468-1477 (1993), in German, doi `10.1002/cite.330651206` (journal page = PDF page + 1467). The works it cites (Nilles, Hennecke, Daszkowski, Tsotsas, the VDI-Wärmeatlas) were not consulted. The straight line, the crossing, the correlation of the two parameters and the error amplification are the page's own, by elementary regression and algebra; no novelty is claimed.
 - **Data:** the measured points of Abb. 9 and 10, the calculated curves of Abb. 8 and two points of the drawn line of Abb. 10a, all DIGITISED (tier 4); check values from a separate script. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

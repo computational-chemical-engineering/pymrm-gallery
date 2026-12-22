@@ -44,7 +44,7 @@ origin_not_consulted:
     container: "as cited by Rocha, Bravo and Fair (1993)"
     note: "Not on disk; origin of the form of the correction factors of eqs. 15 and 18."
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 31
 datasets:
   - rocha-1993-table2-packings.csv

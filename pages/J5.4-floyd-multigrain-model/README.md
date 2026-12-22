@@ -5,7 +5,7 @@ Floyd and co-workers (1986) analyse diffusion of monomer and heat in a growing p
 - **Structures:** `S8` (two nested diffusion levels), `S12` (the particle grows), `S3` (non-isothermal particle)
 - **Reference:** S. Floyd, K. Y. Choi, T. W. Taylor and W. H. Ray, J. Appl. Polym. Sci. 32, 2935-2960 (1986), doi `10.1002/app.1986.070320108` (journal page = PDF page + 2934). The paper prints no growth equation: the shell balance, its slope at the start, the critical moduli, the monomer-flow term and the growing-particle form of the storage (Eq. 1) and film (Eq. 3a) terms are the page's own.
 - **Data:** Figs. 4 to 12, DIGITISED (tier 4): model curves of the paper, not measurements; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

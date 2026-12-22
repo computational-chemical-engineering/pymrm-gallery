@@ -4,7 +4,7 @@ id: A3.14
 slug: martin-nilles-wall-coefficient
 title: "Martin and Nilles (1993): how well a radial profile fixes the wall coefficient of a packed tube"
 section: A
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: [S6]
@@ -39,7 +39,7 @@ origin_not_consulted:
     container: "thesis, cited by Martin and Nilles (1993) as [7]"
     note: "Not on disk; the paper quotes its largest deviations of the radial conductivity."
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 26
 datasets:
   - martin-nilles-1993-abb9-10-points.csv

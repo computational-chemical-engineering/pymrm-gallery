@@ -5,7 +5,7 @@ A catalyst with several types of active site makes a polymer with a broad chain-
 - **Structures:** none (a sum of closed forms and a least-squares fit; no differential equation)
 - **Reference:** J. B. P. Soares and A. E. Hamielec, Polymer 36(11), 2257-2263 (1995), doi `10.1016/0032-3861(95)95305-K` (journal page = PDF page + 2256). Flory (1953), Golub and Pereyra (1973), Bates and Watts (1988), Press et al. (1992) and Vickroy et al. (1993) are cited by the paper, not consulted. The closed-form start, the convex certificate, the detection bound, the noise study and the spacing study are the page's own.
 - **Data:** Tables 1 to 6 and the printed averages and first guesses, as printed (tier 2); the residuals of Figs. 3b, 4b, 5b, 8b and 9b, DIGITISED; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

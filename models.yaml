@@ -2510,17 +2510,6 @@ models:
       Rocha-Bravo-Fair (A3.10): that comparison is not part of this page; A3.6 and A3.7 are stirred
       tanks and nothing transfers.
 
-  - id: A3.11
-    slug: dixon-cresswell-effective-parameters
-    title: "Dixon and Cresswell (1979): which effective parameter carries the contact between solid and wall in a packed bed"
-    description: >
-      The two-phase model of a wall-heated packed bed, with axial and radial conduction in fluid and
-      solid and a wall coefficient for each, solved in full in two dimensions and compared with the
-      one-phase bed whose radial conductivity and wall Biot number Dixon and Cresswell derived from it by
-      matching one-point collocation solutions. The page checks the paper's two worked cases, asks
-      which of the two effective parameters takes up the contact between solid and wall when both models
-      are solved without that approximation, sets both against the radial Peclet numbers the paper fitted to its measurements, and re-derives
-      the reduction of Yagi and Wakao from the printed ratios and sets it against the printed least-squares Biot numbers.
   - id: A3.9
     slug: billet-schultes-packed-column-load-limits
     title: "Billet and Schultes (1999): packed-column load limits as one film balance"
@@ -2532,27 +2521,10 @@ models:
       follows from the turning point. The paper prints no derivation, and the page does not say which
       route the authors took.
     section: A
-    status: planned
+    status: published
+    page: pages/A3.9-billet-schultes-packed-column-load-limits/
     tier: T1
     priority: P2
-    structures: [S6, S7]
-    phases: [gas-solid]
-    reference:
-      authors: ["Dixon, A. G.", "Cresswell, D. L."]
-      year: 1979
-      title: "Theoretical prediction of effective heat transfer parameters in packed beds"
-      container: "AIChE Journal 25(4), 663-676"
-      doi: 10.1002/aic.690250413
-    predicts:
-      - fluid and solid temperature fields in a wall-heated packed bed
-      - effective radial conductivity and apparent wall Biot number of a two-phase bed
-    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, construct_coefficient_matrix, checks.observed_orders, checks.find_roots]
-    data: {tier: 2, method: table, status: partial, note: "Table 1 (11 runs) and two worked cases are printed; 22 radial Peclet numbers and their 95 % intervals are digitised from Figure 5; all other measurements are figures only"}
-    note: >
-      Read in full from the page images (300 ppi). The paper begins halfway down the first PDF page, after
-      the references of another article. The solid/wall coefficient is not measured in the paper; the authors
-      recommend an infinite solid/wall Biot number, and the page varies it.
-    related: [A2.5, A2.6, A3.4, A3.12, A3.15, D1.1]
     structures: [S3, S10]
     phases: [gas-liquid]
     pymrm_api: [construct_grad, construct_div, newton, continuation, checks.find_roots, checks.check_jacobian, checks.observed_orders]
@@ -2561,6 +2533,9 @@ models:
       year: 1999
       container: "Chemical Engineering Research and Design (Trans. IChemE Part A) 77(6) 498-504"
       doi: 10.1205/026387699526520
+    data: {tier: 4, method: digitised}
+    related: [A3.8, A1.1, G1.3, D2.4, A3.10]
+
   - id: A3.10
     slug: rocha-bravo-fair-structured-packing-hydraulics
     title: "Rocha, Bravo and Fair (1993): structured-packing hydraulics and its flooding fold"
@@ -2585,7 +2560,42 @@ models:
       container: "Industrial & Engineering Chemistry Research 32(4) 641-651"
       doi: 10.1021/ie00016a010
     data: {tier: 4, method: digitised}
-    related: [A3.8, A1.1, G1.3, D2.4]
+    related: [A3.8, A1.1, G1.3, D2.4, A3.9]
+
+  - id: A3.11
+    slug: dixon-cresswell-effective-parameters
+    title: "Dixon and Cresswell (1979): which effective parameter carries the contact between solid and wall in a packed bed"
+    description: >
+      The two-phase model of a wall-heated packed bed, with axial and radial conduction in fluid and
+      solid and a wall coefficient for each, solved in full in two dimensions and compared with the
+      one-phase bed whose radial conductivity and wall Biot number Dixon and Cresswell derived from it by
+      matching one-point collocation solutions. The page checks the paper's two worked cases, asks
+      which of the two effective parameters takes up the contact between solid and wall when both models
+      are solved without that approximation, sets both against the radial Peclet numbers the paper fitted to its measurements, and re-derives
+      the reduction of Yagi and Wakao from the printed ratios and sets it against the printed least-squares Biot numbers.
+    section: A
+    status: published
+    page: pages/A3.11-dixon-cresswell-effective-parameters/
+    tier: T1
+    priority: P2
+    structures: [S6, S7]
+    phases: [gas-solid]
+    reference:
+      authors: ["Dixon, A. G.", "Cresswell, D. L."]
+      year: 1979
+      title: "Theoretical prediction of effective heat transfer parameters in packed beds"
+      container: "AIChE Journal 25(4), 663-676"
+      doi: 10.1002/aic.690250413
+    predicts:
+      - fluid and solid temperature fields in a wall-heated packed bed
+      - effective radial conductivity and apparent wall Biot number of a two-phase bed
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, construct_coefficient_matrix, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: partial, note: "Table 1 (11 runs) and two worked cases are printed; 22 radial Peclet numbers and their 95 % intervals are digitised from Figure 5; all other measurements are figures only"}
+    note: >
+      Read in full from the page images (300 ppi). The paper begins halfway down the first PDF page, after
+      the references of another article. The solid/wall coefficient is not measured in the paper; the authors
+      recommend an infinite solid/wall Biot number, and the page varies it.
+    related: [A2.5, A2.6, A3.4, A3.12, A3.15, D1.1]
 
   - id: A3.12
     slug: yagi-kunii-effective-conductivity
@@ -2663,16 +2673,9 @@ models:
     - A2.3
     - B3.1
     - D1.5
+    - A3.13
+    - A3.14
 
-  - id: A3.14
-    slug: martin-nilles-wall-coefficient
-    title: "Martin and Nilles (1993): how well a radial profile fixes the wall coefficient of a packed tube"
-    description: >
-      The two-parameter standard model of a packed tube (radial conductivity and wall coefficient)
-      against the fits Martin and Nilles print inside their figures: their sums of squares and
-      standard deviations are recomputed from the digitised profiles, in a developed profile with a known
-      constant wall flux the wall coefficient follows from the intercept and the conductivity from the slope
-      of one straight line, and that sets when each of them is the less certain one. Also the wall share of the total resistance.
   - id: A3.13
     slug: zehner-schluender-unit-cell
     title: "Zehner and Schlünder's bed conductivity against its own unit cell"
@@ -2684,19 +2687,13 @@ models:
       measurements printed in the tables of Mou et al., which the formula follows closely. The page also computes what a
       contact area and the rarefied gas in the narrow gap would do. Radiation is not included.
     section: A
-    status: planned
+    status: published
+    page: pages/A3.13-zehner-schluender-unit-cell/
     tier: T1
     priority: P2
     structures: [S6]
     phases: [gas-solid]
     reference:
-      authors: ["Martin, H.", "Nilles, M."]
-      year: 1993
-      container: "Chemie Ingenieur Technik 65(12), 1468-1477"
-      doi: 10.1002/cite.330651206
-    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, checks.observed_orders, checks.find_roots]
-    data: {tier: 4, method: digitised, status: complete}
-    related: [A3.12, A3.15, D2.5]
       authors: ["Zehner, P.", "Schlünder, E. U."]
       year: 1970
       container: "Chemie Ingenieur Technik 42, 933-941"
@@ -2712,6 +2709,31 @@ models:
       Origin not on disk. The gas conductivity is not printed and is recovered from the printed
       predictions. Contact fraction and gas correction are those of Mou et al.
     related: [A3.12, A3.15, D1.1]
+
+  - id: A3.14
+    slug: martin-nilles-wall-coefficient
+    title: "Martin and Nilles (1993): how well a radial profile fixes the wall coefficient of a packed tube"
+    description: >
+      The two-parameter standard model of a packed tube (radial conductivity and wall coefficient)
+      against the fits Martin and Nilles print inside their figures: their sums of squares and
+      standard deviations are recomputed from the digitised profiles, in a developed profile with a known
+      constant wall flux the wall coefficient follows from the intercept and the conductivity from the slope
+      of one straight line, and that sets when each of them is the less certain one. Also the wall share of the total resistance.
+    section: A
+    status: published
+    page: pages/A3.14-martin-nilles-wall-coefficient/
+    tier: T1
+    priority: P2
+    structures: [S6]
+    phases: [gas-solid]
+    reference:
+      authors: ["Martin, H.", "Nilles, M."]
+      year: 1993
+      container: "Chemie Ingenieur Technik 65(12), 1468-1477"
+      doi: 10.1002/cite.330651206
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete}
+    related: [A3.12, A3.15, D2.5, A3.13]
 
   - id: A3.15
     slug: graetz-nusselt
@@ -2779,7 +2801,7 @@ models:
       constants, and the page inverts the raw temperature and mass columns
       instead. Every reference value used for comparison is one the paper itself
       prints; no modern conductivity is quoted anywhere.
-    related: [A2.3, A2.1, A3.4, I1.3]
+    related: [A2.3, A2.1, A3.4, I1.3, A3.14]
 
   - id: A3.4
     slug: wakao-funazkri
@@ -3039,7 +3061,7 @@ models:
       - apparent activation energy
     pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, compute_boundary_values, NumJac, newton, find_roots]
     data: {tier: 6, method: analytical, status: complete}
-    related: [B1.1, B1.5, B1.6, B1.7, B1.3, B1.2, D1.4, J4.7]
+    related: [B1.1, B1.5, B1.6, B1.7, B1.3, B1.2, D1.4, J4.7, J5.4]
 
   - id: B1.5
     slug: weisz-hicks
@@ -3093,7 +3115,7 @@ models:
     pymrm_api: [BlockLayout, construct_grad, construct_div, construct_coefficient_matrix,
                 compute_boundary_values, newton, pseudo_transient]
     data: {tier: 6, method: analytical, status: complete}
-    related: [B1.1, B1.5, B1.4, B1.2, D1.4, J4.7]
+    related: [B1.1, B1.5, B1.4, B1.2, D1.4, J4.7, J5.4]
 
   - id: B1.12
     slug: contour-averaged-particle
@@ -3586,7 +3608,7 @@ models:
         axes are unreconstructable; validation is the exact closed form derived
         from the paper's own equations, the reduction to the published B3.1, and
         structural/order checks.
-    related: [B3.1, B3.4, B1.1, B2.2]
+    related: [B3.1, B3.4, B1.1, B2.2, J5.4]
 
   - id: B3.1
     slug: shrinking-core
@@ -4923,7 +4945,7 @@ models:
         The digitised Fig. 4 curves are the authors' computed solutions, not measurements;
         Figs. 1 and 2 compare two correlations and are recomputed, not digitised.
     page: pages/D2.5-vortmeyer-schaefer-equivalence/
-    related: [A2.1, A2.3, A3.12, A2.6, D1.1, D2.1]
+    related: [A2.1, A2.3, A3.12, A2.6, D1.1, D2.1, A3.14]
   - id: D2.6
     slug: mehta-sams-luss-wrong-way
     title: "Mehta, Sams and Luss (1981): wrong-way behaviour of a packed bed"
@@ -8190,7 +8212,7 @@ models:
         activation energies) for the Broussely et al. cells. Single, Latz and Horstmann (2018, ChemSusChem 11 1950,
         doi 10.1002/cssc.201800077) are cited from an arXiv copy for a qualitative point only, as provisional.
     data: {tier: 2, method: table, status: complete}
-    related: [J3.5, J3.4, J3.17, B3.1, B3.2]
+    related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
 
   - id: J4.1
     slug: monod
@@ -8363,7 +8385,7 @@ models:
       [1973]; Rawlings' mu_m S/(K_s+S+K_1 S^2)) belongs to J4.2 and gets no
       quantitative treatment here; Williams' structured model, eqs. (1.5.2-5) to
       (1.5.2-8) of the same section, is J4.9's.
-    related: [J4.2, J4.6, J4.8, J4.9, J1.1, C1.1, B1.1, J4.7]
+    related: [J4.2, J4.6, J4.8, J4.9, J1.1, C1.1, B1.1, J4.7, J4.10]
 
   - id: J4.2
     slug: andrews-substrate-inhibition
@@ -8557,7 +8579,7 @@ models:
       method: table
       status: complete
     page: pages/J4.3-contois-growth-kinetics/
-    related: [J4.1, J4.2, J4.4, J4.6]
+    related: [J4.1, J4.2, J4.4, J4.6, J4.10]
 
   - id: J4.4
     slug: luedeking-piret
@@ -8862,7 +8884,7 @@ models:
         The abbreviated report in Water Research, not the IWA Scientific and
         Technical Report No. 1 that the catalogue cites; the matrix is the same.
     data: {tier: 6, method: table, status: complete}
-    related: [J4.9, J4.1]
+    related: [J4.9, J4.1, J4.10]
   - id: J4.10
     slug: wanner-gujer-multispecies-biofilm
     title: "Wanner and Gujer (1986): a multispecies biofilm that grows, is sheared and sloughs"
@@ -8873,7 +8895,8 @@ models:
       traces its surface organics flux error to the 15 nodes, and tests the paper's sentences on the relative growth rate, the depth of the autotrophs, the
       final rate of thickening and the sheared film against converged solutions.
     section: J
-    status: planned
+    status: published
+    page: pages/J4.10-wanner-gujer-multispecies-biofilm/
     tier: T1
     priority: P2
     structures: [S12, S4, S5]
@@ -8916,7 +8939,7 @@ models:
         Section V.C read from the page images. It plots calculated styrene distributions in Figs. 14-17; rebuilding the curves from Ray's account would require the missing numerical rate constants and base conditions.
     data: {tier: 0, method: table, status: complete}
     page: pages/J5.1-ray-free-radical-moments/
-    related: [J5.3, J5.6, J5.2, J5.7]
+    related: [J5.3, J5.6, J5.2, J5.7, J5.4, J5.8]
 
   - id: J5.3
     slug: chiu-gel-effect
@@ -9107,6 +9130,7 @@ models:
       - J4.4
       - J4.2
       - C1.1
+      - J5.4
   - id: J5.4
     slug: floyd-multigrain-model
     title: "Floyd, Choi, Taylor and Ray (1986): the multigrain model and what growth does to its diffusion resistances"
@@ -9121,7 +9145,8 @@ models:
       thirds if it shows 4000 (both by Eq. 42, without the film), the range covering the transport terms kept (quasi-steady, storage, film, an estimated monomer flow). The growth
       balance is the page's own.
     section: J
-    status: planned
+    status: published
+    page: pages/J5.4-floyd-multigrain-model/
     tier: T1
     priority: P2
     structures: [S8, S12, S3]
@@ -9160,7 +9185,7 @@ models:
       doi: 10.1063/1.1746951
     pymrm_api: [construct_convflux_upwind, construct_div, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
-    related: [J5.3, J5.1, J5.2, J2.1, J2.2, J2.6]
+    related: [J5.3, J5.1, J5.2, J2.1, J2.2, J2.6, J5.4, J5.8]
   - id: J5.8
     slug: soares-hamielec-site-deconvolution
     title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
@@ -9171,7 +9196,8 @@ models:
       that the sixth site of the test case is found because the test data carry almost no error, and
       measures the noise and the spacing between sites at which one more site can be told apart.
     section: J
-    status: planned
+    status: published
+    page: pages/J5.8-soares-hamielec-site-deconvolution/
     tier: T1
     priority: P2
     structures: []

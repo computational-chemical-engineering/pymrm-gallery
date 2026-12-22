@@ -158,7 +158,7 @@ generality, and it reaches a large audience outside classical reaction engineeri
 | J4.7 | Immobilised enzyme/biofilm pellet | Atkinson; Characklis | Diffusion-limited biocatalysis (= B1.1 with MM kinetics) | S3 | T0 | **P1** |
 | J4.8 | **ASM1 activated sludge** | Henze et al., IWA (1987) | Wastewater plant dynamics | S1 | T1 | P1 |
 | J4.9 | **ADM1 anaerobic digestion** | Batstone et al., IWA (2002) | Digester dynamics, biogas | S1+S10 | T1 | P1 |
-| J4.10 | Biofilm reactor model | Wanner & Gujer (1986); Rittmann | Multispecies biofilm gradients | S4+S12 | T1 | P2 |
+| J4.10 | Biofilm reactor model | Wanner & Gujer (1986) | Multispecies biofilm gradients | S12+S4+S5 | T1 | P2 |
 | J4.11 | Fed-batch fermentation optimisation | — | Feeding policy | S1 | T1 | P2 |
 | J4.12 | Flux balance analysis | Palsson | Metabolic yields (constraint-based, not PDE) | — | T1 | P3 |
 | J4.13 | One-stage partial nitritation-anammox biofilm | Hao et al., *Biotechnology and Bioengineering* 77 (2002) | Nitrogen removal versus bulk O2 | S3+S7 | T1 | P1 |
@@ -184,7 +184,7 @@ visibly: a bioengineer arriving at J4.7 discovers B1.1 and the whole `S3` family
 | J5.5 | Polymer particle growth / broken-grain | — | Fragmentation and diffusion limitation | S8+S12 | T2 | P3 |
 | J5.6 | Smith–Ewart emulsion polymerisation | (1948) | Particle number, rate | S1+S11 | T0 | P2 |
 | J5.7 | Full MWD via PBE / Galerkin | Wulkow | Chain length distribution | S11 | T2 | P3 |
-| J5.8 | Multi-site Ziegler–Natta deconvolution | Soares & Hamielec | MWD from site heterogeneity | S1 | T1 | P2 |
+| J5.8 | Multi-site Ziegler–Natta deconvolution | Soares & Hamielec | MWD from site heterogeneity | none | T1 | P2 |
 
 ## J6 — Emerging / cross-cutting
 

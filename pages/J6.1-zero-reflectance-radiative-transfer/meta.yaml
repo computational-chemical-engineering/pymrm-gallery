@@ -40,7 +40,7 @@ origin_not_consulted:
     container: "as cited by Cassano and Alfano (2000), ref. 11"
     note: "Not on disk; the source of Fig. 9, which is read second hand from the review."
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 27
 datasets:
   - cassano2000-fig9.csv

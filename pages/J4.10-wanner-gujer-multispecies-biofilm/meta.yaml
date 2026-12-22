@@ -4,7 +4,7 @@ id: J4.10
 slug: wanner-gujer-multispecies-biofilm
 title: "Wanner and Gujer (1986): a multispecies biofilm that grows, is sheared and sloughs"
 section: J
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: [S12, S4, S5]
@@ -26,7 +26,7 @@ reference:
     Fig. 6 (p. 321). The closed forms, the terminal wave, the time scale at the support and the 15-node readings are
     the page's own. No PDF and no page image is stored in the repository.
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 140
 datasets:
   - wanner-gujer-1986-table-vi.csv

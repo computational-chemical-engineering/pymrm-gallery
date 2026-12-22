@@ -5,7 +5,7 @@ Dixon and Cresswell (1979) derive the effective radial Peclet number and the app
 - **Structures:** `S6` (steady two-dimensional field), `S7` (two phases, each with its own temperature, conductivity and wall coefficient)
 - **Reference:** A. G. Dixon and D. L. Cresswell, AIChE J. 25(4), 663-676 (1979), doi `10.1002/aic.690250413` (journal page = PDF page + 662). Yagi and Wakao (1959), Olbrich (1970) and the other works are cited by the paper, not consulted. The paper credits the two-phase model without axial conduction, and an exact solution of it, to Olbrich (p. 665). The deep-bed mode, the closed form for equal wall Biot numbers and the apparent parameters of the full bed are the page's own, verified on the page.
 - **Data:** Table 1 (tier 2, 11 runs, printed); Fig. 5, DIGITISED (tier 4): 22 fitted symbols, the ends of their confidence intervals and two drawn curves; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

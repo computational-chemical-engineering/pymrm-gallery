@@ -5,7 +5,7 @@ The Zehner-Schlünder formula for the stagnant conductivity of a packed bed come
 - **Structures:** `S6` (steady conduction on an `(r, z)` grid)
 - **Reference:** P. Zehner and E. U. Schlünder, Chem. Ing. Tech. 42, 933-941 (1970), doi `10.1002/cite.330421408`, not consulted. Read from M. Kandula, NASA KSC-2010-007 (2010), Eqs. 8 to 10 (the cell and the formula), and X. Mou, W. Zhou, Z. Bao and W. Huang, Powder Technol. 453, 120604 (2025), doi `10.1016/j.powtec.2024.120604` (contact term, gas correction, tables). The strip derivation, the bounds, the growth law, the contact disc, the local gap and the solution of the cell are the page's own.
 - **Data:** Tables 1, 2 and 3 of Mou et al., typed from the page images (tier 2; the measurements are those of five earlier papers, read second hand); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
