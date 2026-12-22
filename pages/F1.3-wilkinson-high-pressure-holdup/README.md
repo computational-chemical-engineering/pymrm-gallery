@@ -48,7 +48,8 @@ a **transcription cross-check between the pages, not an independent computation*
 **Wilkinson's correlation predicts the total gas holdup reasonably well, but not how
 the gas is divided over small and large bubbles.** In a 0.10 m column with tetradecane at
 atmospheric pressure, above 0.1 m/s, its total deviates on average by
--1 % <!-- claim: total_dev_fig5_helium --> for helium, -13 % <!-- claim: total_dev_fig5_air --> for
+-1 % <!-- claim: total_dev_fig5_helium --> for helium (still within 2 % with the one helium
+marker that the data file leaves out), -13 % <!-- claim: total_dev_fig5_air --> for
 air and -23 % <!-- claim: total_dev_fig5_argon --> for argon from the markers of Figure 5. For air
 it gives the small bubbles almost nothing. Over the large-bubble markers of all gases together, taken at air density, it gives
 79 % <!-- claim: churn_eps_b_dev --> too much. The two errors largely cancel in the total, the
