@@ -189,7 +189,8 @@ caveats: >
   handbook that is not on disk. THAT THE CALCULATION IS THE INVERSION OF
   kL = sqrt(Ds) IS AN INFERENCE AND IS FLAGGED AS ONE, on the page and in the CSV
   sidecar: the paper says only "tentative values of s, calculated from published
-  values of kL", and eq. 8 is the only relation in it joining the two. Film
+  values of kL". It also identifies sqrt(Ds) with kL at eqs. 5 and 8 and says on
+  p. 1463 that s "might be determined from measurements of kL". Film
   theory fits the same datum exactly as well by inverting kL = D/x_L: at
   D = 1e-5 cm2/s the two give kL = 7.07e-3 cm/s and x_L = 14.1 um, one free
   constant each, zero residual each. Separating them needs at least two solutes

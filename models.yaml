@@ -1989,8 +1989,8 @@ models:
       that rest on experiment, both for carbon dioxide and water, one is an apparent
       surface-resistance coefficient of about 0.05 cm/s quoted from Higbie (1935),
       and the other, s ~ 5 per second, comes from inverting k_L = sqrt(Ds) (an
-      inference, flagged as one, since the paper says only "calculated from
-      published values of k_L"), which film theory fits exactly as well by
+      inference, flagged as one: the paper says "calculated from published values of
+      k_L" and identifies sqrt(Ds) with k_L at eqs. 5 and 8), which film theory fits exactly as well by
       inverting k_L = D/x_L: one free constant each, zero residual each.
     section: A
     status: published
@@ -2040,7 +2040,7 @@ models:
           and the second-order solver against eq. 15 - use only what 1951 prints.
       - authors: ["Higbie, R."]
         year: 1935
-        container: "Transactions of the American Institute of Chemical Engineers 31, 65 - the 1951 paper's reference (7)"
+        container: "Transactions of the American Institute of Chemical Engineers 31, 365-389 - the 1951 paper's reference (7), printed there as 31, 65"
         note: >
           The source the 1951 paper credits for the apparent surface-resistance
           coefficient of carbon dioxide and water, about 0.05 cm/s (p. 1463). Not on

@@ -51,8 +51,9 @@ conditions:
     themselves are not printed in this article. The article says only "tentative
     values of s, calculated from published values of kL"; THAT THE CALCULATION IS
     THE INVERSION OF kL = sqrt(D s) - the very relation one would want to test -
-    IS AN INFERENCE, not something the paper states. It is a safe one (eq. 8 is
-    the only relation in the article joining s to kL, and the implied kL is the
+    IS AN INFERENCE, not something the paper states. It is a safe one (the
+    article identifies sqrt(D s) with kL at eqs. 5 and 8 and says on p. 1463 that s
+    "might be determined from measurements of kL", and the implied kL is the
     right order for a packed tower) but it is labelled an inference here and on
     the page, alongside the mu, rho and g of the falling-film check. The page
     uses the row only as the paper's own order of magnitude and says so.

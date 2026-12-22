@@ -312,9 +312,10 @@ def rel(a, b):
 # from inverting $k_L = \sqrt{Ds}$, the very relation one would want to test, is
 # an inference, and is flagged as one here**, like $\mu$, $\rho$ and $g$ in the
 # falling-film check: the paper says only "tentative values of $s$, calculated from
-# published values of $k_L$", without writing the step down. Eq. 8 is the only
-# relation in the article connecting the two, and *What pymrm adds* runs the
-# inversion back to the $k_L$ it implies. It is still an inference.
+# published values of $k_L$", without writing the step down. It is a strong inference:
+# the paper identifies $\sqrt{Ds}$ with $k_L$ at eqs. 5 and 8, and says on p. 1463 that
+# $s$ "might be determined from measurements of $k_L$". *What pymrm adds* runs the
+# inversion back to the $k_L$ it implies.
 
 # %%
 printed = load_data("danckwerts-1951-printed-numbers.csv", page=PAGE).set_index("id")
@@ -642,13 +643,13 @@ things break it.
   not exponential, they destroy the power law entirely.
 * A **reagent with its own diffusivity**. In eqs. 15 and 16, with the gas's $D$ varied
   at fixed $D'$ and fixed $s$, the exponent at $D = D'$ is
-  {claims['n_eq15_c0p1']:.2f}, {claims['n_eq15_c0p3']:.2f} and
-  {claims['n_eq15_c0p10']:.2f} at $c_o'/c^*$ = 1, 3 and 10, with no series resistance at
+  {claims['n_eq15_c0p1']:.3f}, {claims['n_eq15_c0p3']:.3f} and
+  {claims['n_eq15_c0p10']:.3f} at $c_o'/c^*$ = 1, 3 and 10, with no series resistance at
   all. As the excess of reagent grows the rate tends to $c_o'\sqrt{{D's}}$, the supply
   of reagent to a reaction plane close to the surface, in which $D$ does not appear. If
   $D'$ varies together with $D$ the exponent is $\tfrac12$ again.
-* A **liquid layer thin enough to reach steady state** (*What pymrm adds 3*), which
-  pulls $n$ up towards 1.
+* A **liquid layer over a well-mixed bulk, thin enough to reach steady state** (*What
+  pymrm adds 3*), which pulls $n$ up towards 1.
 """))
 
 # %% [markdown]
@@ -670,8 +671,10 @@ things break it.
 #
 # ### 1. Six numbers the paper prints
 #
-# The CSV holds three more stated results. The threshold of eq. 36 is recomputed in
-# section 2. The two 5 % bounds (a falling film against a stagnant liquid for
+# The CSV holds five more stated results. The threshold of eq. 36 is recomputed in
+# section 2, and the 10 % error bound that goes with it is tested in *What pymrm adds 1*.
+# The renewal rate $s \sim 5$ s⁻¹ rests on $k_L$ values the paper does not print, so it
+# cannot be recomputed. The two 5 % bounds (a falling film against a stagnant liquid for
 # $L < 0.1$, and $\psi_2$ against $\psi_1$ at $r'c^*\theta = 0.05$) are used as
 # printed and not recomputed here.
 
@@ -1379,8 +1382,9 @@ the purpose he states it for.
 # Higbie, 1935) and $s \sim 5$ s⁻¹. The second Danckwerts obtains from published
 # $k_L$. He writes only that they are "calculated from published values
 # of $k_L$"; that the calculation is **the inversion of $k_L = \sqrt{Ds}$** is an
-# inference (eq. 8 is the only relation in the paper joining the two, and the
-# number below is what it implies), and it is labelled one rather than asserted.
+# inference (the paper identifies $\sqrt{Ds}$ with $k_L$ at eqs. 5 and 8 and says on
+# p. 1463 that $s$ "might be determined from measurements of $k_L$"; the number below is
+# what that implies), and it is labelled one rather than asserted.
 # Film theory fits the same single measurement exactly as well, by inverting
 # $k_L = D/x_L$. Both models have one free parameter and one datum: **both
 # residuals are zero, for any $k_L$ whatever.** No amount of care with a single
