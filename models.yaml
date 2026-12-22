@@ -1576,6 +1576,41 @@ models:
       grid moves the exit by 4.7e-04, 15 times that grid's face error) and is
       measured on the page rather than assumed away.
 
+  - id: A2.9
+    slug: baldyga-bourne-engulfment
+    title: "Baldyga and Bourne (1989): micromixing-limited selectivity from engulfment alone"
+    description: >
+      The engulfment (E) model of micromixing for two unmixed feeds, rebuilt from its two papers for
+      semi-batch, stirred-tank and plug-flow reactors, and scored against every printed product
+      distribution that can be recomputed. With the reaction constants the papers print, and four steps
+      they leave open read as in R3, the engulfment model reproduces 126 of the 130 printed results that
+      can be recomputed to within one unit of the last digit, and 107 of them round to the print. The
+      authors say that 20 feed parts are too few for three
+      figures but acceptable for experimental accuracy; the page adds the order and the limit to their table. The number of
+      feed parts is the step of a first-order march in the feed, with a limit that is one more
+      differential equation, while the steady state of the stirred tank does not depend on it. The page
+      also tests the printed ranking of the reactors over a wide range of conditions, the effect of
+      self-engulfment, and the assumption of an instantaneous first reaction.
+    section: A
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S1]
+    phases: [liquid]
+    reference:
+      authors: ["Baldyga, J.", "Bourne, J. R."]
+      year: 1989
+      title: "Simplification of micromixing calculations. I. Derivation and application of new model"
+      container: "The Chemical Engineering Journal 42, 83-92"
+      doi: 10.1016/0300-9467(89)85002-6
+    pymrm_api: [newton, NumJac, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: table, status: partial, note: "130 printed model results of Parts I and II; the pH and EDD tables of Part I cannot be recomputed (equilibrium constants and the shrinkage velocity are not printed)"}
+    note: >
+      Read in full from the page images (300 ppi). Part II is The Chemical Engineering Journal 42, 93-101,
+      doi 10.1016/0300-9467(89)85003-8. The engulfment-deformation-diffusion model that the E model
+      simplifies is not printed in full, so its condition on the Schmidt number is quoted, not tested.
+    related: [A2.1, A2.4, A2.8]
+
   - id: A2.3
     slug: taylor-aris-dispersion
     title: "Taylor–Aris dispersion"

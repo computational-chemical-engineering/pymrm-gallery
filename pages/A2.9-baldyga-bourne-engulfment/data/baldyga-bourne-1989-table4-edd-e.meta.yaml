@@ -1,0 +1,34 @@
+dataset_id: baldyga-bourne-1989-table4-edd-e
+title: "Part I Table 4 of Baldyga and Bourne (1989): X_S of the EDD and E models against the Schmidt number"
+status: complete
+provenance_tier:
+  tier: 6
+  note: MODEL results printed by the authors, not measurements.
+source:
+  authors: ["Baldyga, J.", "Bourne, J. R."]
+  year: 1989
+  title: "Simplification of micromixing calculations. I. Derivation and application of new model"
+  container: "The Chemical Engineering Journal 42, 83-92"
+  doi: 10.1016/0300-9467(89)85002-6
+  companion: "Part II, New applications, The Chemical Engineering Journal 42, 93-101, doi 10.1016/0300-9467(89)85003-8"
+  access: "Publisher PDFs held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no table image or page image is reproduced)"
+acquisition:
+  method: table
+  resolution: "as printed: four decimals"
+  table: "Part I Table 4, p. 90"
+  procedure: "Typed from the page image rendered at 300 ppi and read against it a second time."
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: "half a unit of the last printed digit"
+conditions: "Semi-batch reactor with the pH model, a = 50, F = 0.021, 20 feed parts, M = 100."
+notes: "Quoted, not computed: the equilibrium constants and the EDD layer velocity are not printed."
+columns:
+  - {name: Sc, unit: "-", description: "Schmidt number"}
+  - {name: model, unit: "-", description: "EDD or E"}
+  - {name: X_S, unit: "-", description: "printed product distribution"}
+  - {name: in_parentheses, unit: "-", description: "yes when the paper prints the value in parentheses and calls it inaccurate (p. 90)"}
+use: "Shown beside each other; no claim rests on them."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No table image or page image is reproduced.

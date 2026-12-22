@@ -1,0 +1,49 @@
+dataset_id: baldyga-bourne-1989-printed-results
+title: "Every printed result of the engulfment model in Baldyga and Bourne (1989) that can be recomputed"
+status: complete
+provenance_tier:
+  tier: 6
+  note: MODEL results printed by the authors, not measurements.
+source:
+  authors: ["Baldyga, J.", "Bourne, J. R."]
+  year: 1989
+  title: "Simplification of micromixing calculations. I. Derivation and application of new model"
+  container: "The Chemical Engineering Journal 42, 83-92"
+  doi: 10.1016/0300-9467(89)85002-6
+  companion: "Part II, New applications, The Chemical Engineering Journal 42, 93-101, doi 10.1016/0300-9467(89)85003-8"
+  access: "Publisher PDFs held outside the repository, lawful access. No PDF and no page image is stored in this repository."
+  licence: "all rights reserved (facts extracted; no table image or page image is reproduced)"
+acquisition:
+  method: table
+  resolution: "as printed: three or four decimals"
+  table: "Part I Table 2 (p. 88); Part II problem 1 (p. 94), problem 2 and Table 1 (p. 95), Table 2 (p. 97), Tables 3 and 4 (p. 98), Table 5 (p. 100)"
+  procedure: "Typed from page images rendered at 300 ppi and read against them a second time."
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: "half a unit of the last printed digit"
+  completeness: >
+    130 entries. Left out: Part II problem 2 (a), which repeats the last column of Part II Table 1, and Part I Tables 1 and 3
+    to 7, which need the EDD layer velocity or equilibrium constants that are not printed.
+conditions: "First reaction instantaneous. Each row carries its volume ratio, concentration ratio, Da-bar and number of feed parts."
+notes: >
+  Read with dtype=str: the score counts units of the last digit. F = 0.105 for a = 50 in Part II Table 2 is the
+  footnote as printed; p. 96 gives N_A0/N_B0 = 1.05, so the page uses 0.021. The entry 0.1449 is as printed.
+  Part II Table 3 prints Da = 0.2927 instead of Da-bar, so its Da_bar cells are empty.
+columns:
+  - {name: source, unit: "-", description: "part and table or problem"}
+  - {name: part, unit: "-", description: "Part I or II"}
+  - {name: page, unit: "-", description: "journal page"}
+  - {name: reactor, unit: "-", description: "semi-batch, batch or tank"}
+  - {name: a, unit: "-", description: "volume or flow ratio of solution A to B (solution of B and C to A in Part II Table 5)"}
+  - {name: F, unit: "-", description: "concentration ratio of the feeds; 1/a in Part II Table 5 (p. 100)"}
+  - {name: Da_bar, unit: "-", description: "Damkoehler number on the mixed concentration, as printed"}
+  - {name: sigma, unit: "-", description: "number of feed parts (per residence time for the tank)"}
+  - {name: Z0, unit: "-", description: "initial volume fraction of B in the plug flow zone (Part II Table 3)"}
+  - {name: R0_A0, unit: "-", description: "R added per mole of A (Part II Table 4)"}
+  - {name: t_over_tau, unit: "-", description: "time over mean residence time (tank)"}
+  - {name: quantity, unit: "-", description: "X_S, S_T, X_SS (X_S of the two-reaction scheme) or X_Q"}
+  - {name: value, unit: "-", description: "printed value"}
+use: "Scored against the page's own solution in half units of the last printed digit."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No table image or page image is reproduced.
