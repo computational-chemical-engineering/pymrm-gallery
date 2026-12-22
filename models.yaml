@@ -2475,6 +2475,30 @@ models:
       belongs to whichever of those two is built second; A3.6 and A3.7 are stirred
       tanks and nothing transfers.
 
+  - id: A3.9
+    slug: billet-schultes-packed-column-load-limits
+    title: "Billet and Schultes (1999): packed-column load limits as one film balance"
+    description: >
+      Loading, flooding, holdup, pressure drop and mass transfer of dumped and arranged packings from closed
+      equations and six constants per packing. A film balance solved with pymrm returns the loading and
+      flooding equations; the flooding velocity follows from the condition the paper names as well as
+      from the film's turning point, the flooding holdup from the turning point. The method is then run
+      from the printed constants against the paper's own pressure drop and efficiency figures.
+    section: A
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S3, S10]
+    phases: [gas-liquid]
+    pymrm_api: [construct_grad, construct_div, newton, continuation, checks.find_roots, checks.observed_orders]
+    reference:
+      authors: ["Billet, R.", "Schultes, M."]
+      year: 1999
+      container: "Chemical Engineering Research and Design (Trans. IChemE Part A) 77(6) 498-504"
+      doi: 10.1205/026387699526520
+    data: {tier: 4, method: digitised}
+    related: [A3.8, A1.1, G1.3, D2.4]
+
   - id: A3.12
     slug: yagi-kunii-effective-conductivity
     title: Yagi–Kunii effective thermal conductivity

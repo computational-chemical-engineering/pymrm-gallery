@@ -1,0 +1,586 @@
+{
+  "page": "A3.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_gap": {
+      "kind": "bound",
+      "value": 1.5259575825155025e-09,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "coefficient 12 of Eq. 11, Richardson (80, 160)"
+    },
+    "c2_gap": {
+      "kind": "bound",
+      "value": 1.3070877713516893e-11,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "turning point against Eqs. 13 and 36, six values, Richardson (80, 160)"
+    },
+    "c3_order_min": {
+      "kind": "bound",
+      "value": 1.9995787144832204,
+      "min": 1.99,
+      "max": 2.01,
+      "basis": "theory",
+      "note": "second order from three grids, 12 orders, lowest"
+    },
+    "c3_order_max": {
+      "kind": "bound",
+      "value": 1.9999735721105043,
+      "min": 1.99,
+      "max": 2.01,
+      "basis": "theory",
+      "note": "the same, highest"
+    },
+    "c3_exact_min": {
+      "kind": "value",
+      "value": 1.9996629804816761,
+      "rtol": 0.001
+    },
+    "c3_exact_max": {
+      "kind": "value",
+      "value": 1.9999947155806044,
+      "rtol": 0.001
+    },
+    "c4_down": {
+      "kind": "exact",
+      "value": 0,
+      "note": "IDENTITY of the film: downward flows at zero wall gradient, of 49 holdups"
+    },
+    "c4_flow": {
+      "kind": "value",
+      "value": -0.16666666666671184,
+      "rtol": 1e-06
+    },
+    "c4_down_dp": {
+      "kind": "exact",
+      "value": 0,
+      "note": "IDENTITY: the same with the gas pressure gradient on the film"
+    },
+    "c4_wall_dp": {
+      "kind": "bound",
+      "value": 8.25298611223347e-14,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "wall gradient at k = H(1-H)^3 with beta = 1"
+    },
+    "c4_wall_velocity": {
+      "kind": "bound",
+      "value": 4.1300296516055823e-14,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "velocity at zero wall gradient with beta = 1 over Eq. 36, minus 1, largest of 49 holdups"
+    },
+    "jacobian_error": {
+      "kind": "bound",
+      "value": 2.0413752620427957e-07,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "central differences, checks.check_jacobian"
+    },
+    "c5_success": {
+      "kind": "exact",
+      "value": 0,
+      "note": "continuation up to 1.2 times the flooding load: 0, it stops"
+    },
+    "c5_short": {
+      "kind": "bound",
+      "value": 2.4614238528508636e-06,
+      "min": 0.0,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "1 - u_last/u_turning point, 40 cells"
+    },
+    "c6_spread": {
+      "kind": "bound",
+      "value": 0.02098224553221728,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "5 % of Table 3 as the scale; water, Table 1 loads"
+    },
+    "c6_min": {
+      "kind": "value",
+      "value": 0.8645268107004743,
+      "rtol": 1e-06
+    },
+    "c6_max": {
+      "kind": "value",
+      "value": 0.8826665245117764,
+      "rtol": 1e-06
+    },
+    "c7_jump": {
+      "kind": "bound",
+      "value": 7.600997440104784e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "four printed digits of the branch constants"
+    },
+    "c8_med_min": {
+      "kind": "bound",
+      "value": 0.6825008582120818,
+      "min": 0.65,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "'about 70 %' (p. 504), lowest median over six FP"
+    },
+    "c8_med_max": {
+      "kind": "bound",
+      "value": 0.7208407073816026,
+      "min": 0.65,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "the same, highest median"
+    },
+    "c8_inside_least": {
+      "kind": "exact",
+      "value": 52,
+      "margin": 4.468258456524765e-05,
+      "min_margin": 1e-06,
+      "note": "of 65 packings within 0.65 to 0.75, least over six FP"
+    },
+    "c9_low": {
+      "kind": "bound",
+      "value": 0.1510931628683148,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "slope of ln C_Fl on ln a minus two standard errors"
+    },
+    "c9_slope": {
+      "kind": "value",
+      "value": 0.21896750865784972,
+      "rtol": 1e-06
+    },
+    "c9_u_table": {
+      "kind": "value",
+      "value": -0.35679504240594123,
+      "rtol": 0.0001
+    },
+    "c9_u_one": {
+      "kind": "value",
+      "value": -0.628466889375978,
+      "rtol": 0.0001
+    },
+    "c10_median_max": {
+      "kind": "bound",
+      "value": 0.029151581696160944,
+      "max": 0.067,
+      "basis": "chosen",
+      "note": "6.7 % of Table 3 as the scale; largest median over three loads"
+    },
+    "c10_above_10": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.08031655551908079,
+      "min_margin": 0.0001,
+      "note": "of 65 packings above 6.7 % at 10 m3/(m2 h)"
+    },
+    "c10_largest": {
+      "kind": "value",
+      "value": 1.1694526200501376,
+      "rtol": 1e-05
+    },
+    "c11_below_least": {
+      "kind": "exact",
+      "value": 64,
+      "margin": 0.19192593213414189,
+      "min_margin": 0.001,
+      "note": "of 64 packings, least over 20, 40, 60 m3/(m2 h)"
+    },
+    "c11_median_20": {
+      "kind": "value",
+      "value": 0.4750065700735425,
+      "rtol": 1e-05
+    },
+    "c12_in": {
+      "kind": "bound",
+      "value": 0.08957771698952358,
+      "max": 0.11,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 4, 56 markers at 22.6 to 45.3 m3/(m2 h)"
+    },
+    "c12_ratio": {
+      "kind": "bound",
+      "value": 1.7505569649418846,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 4, 59 markers beyond Table 1 over 56 inside"
+    },
+    "c12_out": {
+      "kind": "value",
+      "value": 0.1568108963796035,
+      "rtol": 0.0001
+    },
+    "c12_dry": {
+      "kind": "value",
+      "value": 0.09314133175718757,
+      "rtol": 0.0001
+    },
+    "c13_in": {
+      "kind": "bound",
+      "value": 0.009802181688054912,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "DIGITISED: gas load at 700 Pa/m, 22.6 to 45.3 m3/(m2 h), largest"
+    },
+    "c13_out": {
+      "kind": "bound",
+      "value": 0.07969525933933053,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "DIGITISED: the same at 90.5 to 135.8 m3/(m2 h), smallest"
+    },
+    "c13_flip": {
+      "kind": "value",
+      "value": 514.0185896117666,
+      "rtol": 0.0001
+    },
+    "c14_dev": {
+      "kind": "bound",
+      "value": 0.022316635203958324,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "DIGITISED: flood ends of Fig. 3, largest of three; 5 % of Table 3 as the scale"
+    },
+    "plateau": {
+      "kind": "value",
+      "value": 2.9082629638527635,
+      "rtol": 1e-05
+    },
+    "c15_peak_min": {
+      "kind": "bound",
+      "value": 1.5171036067887633,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "DIGITISED: largest calculated over largest drawn, lowest of three panels"
+    },
+    "c15_peak_a": {
+      "kind": "value",
+      "value": 1.7042598476965758,
+      "rtol": 0.001
+    },
+    "c15_peak_b": {
+      "kind": "value",
+      "value": 1.7203315558878656,
+      "rtol": 0.001
+    },
+    "c15_peak_c": {
+      "kind": "value",
+      "value": 1.5171036067887633,
+      "rtol": 0.001
+    },
+    "c15_moved_a": {
+      "kind": "value",
+      "value": 1.1546989125882503,
+      "rtol": 0.001
+    },
+    "c15_moved_b": {
+      "kind": "value",
+      "value": 1.0228269483412078,
+      "rtol": 0.001
+    },
+    "c15_moved_c": {
+      "kind": "value",
+      "value": 1.023035795585695,
+      "rtol": 0.001
+    },
+    "c15_rival_a": {
+      "kind": "value",
+      "value": 1.214704196545255,
+      "rtol": 0.001
+    },
+    "c15_rival_b": {
+      "kind": "value",
+      "value": 1.223328607438614,
+      "rtol": 0.001
+    },
+    "c15_rival_c": {
+      "kind": "value",
+      "value": 1.092189724753935,
+      "rtol": 0.001
+    },
+    "c16_min": {
+      "kind": "bound",
+      "value": 0.9962838331031258,
+      "min": 0.75,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "DIGITISED: best power of the bracket, lowest of three panels"
+    },
+    "c16_max": {
+      "kind": "bound",
+      "value": 1.1603226839723166,
+      "min": 0.75,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "the same, highest"
+    },
+    "c17_c15_dev": {
+      "kind": "bound",
+      "value": 0.15901821781122938,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "DIGITISED: fitted coefficient of Eq. 15 against 10.5, three windows"
+    },
+    "c17_q_min": {
+      "kind": "bound",
+      "value": 0.8792019574928072,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "DIGITISED: fitted power, lowest of three windows"
+    },
+    "c17_q_max": {
+      "kind": "bound",
+      "value": 0.9712076789070372,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "the same, highest"
+    },
+    "c17_rms_printed": {
+      "kind": "value",
+      "value": 0.29271626164902254,
+      "rtol": 0.001
+    },
+    "c17_rms_moved": {
+      "kind": "value",
+      "value": 0.07480189599844016,
+      "rtol": 0.001
+    },
+    "c17_rms_rival": {
+      "kind": "value",
+      "value": 0.11400374647653384,
+      "rtol": 0.001
+    },
+    "c18_dev": {
+      "kind": "bound",
+      "value": 0.08105877802196937,
+      "max": 0.12,
+      "basis": "chosen",
+      "note": "DIGITISED: printed form up to 0.8 of flooding, largest deviation"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_gap": [
+      "no gas shear on the film at the loading point",
+      "gas pressure gradient on the film",
+      "slip length of half a cell at the wall"
+    ],
+    "c2_gap": [
+      "gas pressure gradient on the film",
+      "slip length of half a cell at the wall"
+    ],
+    "c3_order_min": [
+      "slip length of half a cell at the wall"
+    ],
+    "c3_order_max": [
+      "slip length of half a cell at the wall"
+    ],
+    "c3_exact_min": [
+      "gas pressure gradient on the film",
+      "slip length of half a cell at the wall"
+    ],
+    "c3_exact_max": [
+      "gas pressure gradient on the film",
+      "slip length of half a cell at the wall"
+    ],
+    "c4_down": [
+      "zero surface velocity in place of zero wall gradient"
+    ],
+    "c4_flow": [
+      "zero surface velocity in place of zero wall gradient"
+    ],
+    "c4_down_dp": [
+      "beta = 1: shear short of zero wall gradient by H/2"
+    ],
+    "c4_wall_dp": [
+      "beta = 1: shear short of zero wall gradient by H/2"
+    ],
+    "c4_wall_velocity": [
+      "half of the gas pressure gradient on the film without wall gradient"
+    ],
+    "jacobian_error": [
+      "Jacobian without the derivative of the shear"
+    ],
+    "c5_success": [
+      "gas load raised to 0.9 of the flooding value only"
+    ],
+    "c5_short": [
+      "reference turning point with the pressure gradient",
+      "gas load raised to 0.9 of the flooding value only"
+    ],
+    "c6_spread": [
+      "liquid of 104e-6 m2/s, the top of Table 1"
+    ],
+    "c6_min": [
+      "liquid of 104e-6 m2/s, the top of Table 1",
+      "half of the gas pressure gradient on the film"
+    ],
+    "c6_max": [
+      "half of the gas pressure gradient on the film"
+    ],
+    "c7_jump": [
+      "viscosity powers of Eqs. 35 and 40 dropped"
+    ],
+    "c8_med_min": [
+      "exponent -0.194 for -0.326 at loading"
+    ],
+    "c8_med_max": [
+      "exponent -0.194 for -0.326 at loading"
+    ],
+    "c8_inside_least": [
+      "exponent -0.194 for -0.326 at loading"
+    ],
+    "c9_low": [
+      "C_S regressed in place of C_Fl"
+    ],
+    "c9_slope": [
+      "C_S regressed in place of C_Fl"
+    ],
+    "c9_u_table": [
+      "exponent -0.326 for -0.194 at flooding"
+    ],
+    "c9_u_one": [
+      "exponent -0.326 for -0.194 at flooding"
+    ],
+    "c10_median_max": [
+      "exponent 6 for 13 in Eqs. 12 and 14"
+    ],
+    "c10_above_10": [
+      "exponent 6 for 13 in Eqs. 12 and 14"
+    ],
+    "c10_largest": [
+      "exponent 6 for 13 in Eqs. 12 and 14"
+    ],
+    "c12_in": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "exponent -0.326 for -0.194 at flooding"
+    ],
+    "c12_ratio": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "exponent -0.326 for -0.194 at flooding"
+    ],
+    "c12_out": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "exponent -0.326 for -0.194 at flooding",
+      "10000 for 13300 in the Froude factor of Eq. 29",
+      "no wall factor"
+    ],
+    "c12_dry": [
+      "no wall factor"
+    ],
+    "c13_in": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "exponent -0.326 for -0.194 at flooding",
+      "10000 for 13300 in the Froude factor of Eq. 29"
+    ],
+    "c13_out": [
+      "exponent 6 for 13 in Eqs. 12 and 14"
+    ],
+    "c14_dev": [
+      "exponent -0.326 for -0.194 at flooding"
+    ],
+    "plateau": [
+      "12^(1/6) of Eq. 6 dropped"
+    ],
+    "c15_peak_min": [
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_peak_a": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_peak_b": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_peak_c": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_moved_a": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_moved_b": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_moved_c": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_rival_a": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "rival coefficient 8 for 7"
+    ],
+    "c15_rival_b": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "rival coefficient 8 for 7"
+    ],
+    "c15_rival_c": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "rival coefficient 8 for 7"
+    ],
+    "c16_min": [
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c16_max": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c17_c15_dev": [
+      "exponent 6 for 13 in Eqs. 12 and 14"
+    ],
+    "c17_q_min": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "drawn curves replaced by curves computed as printed"
+    ],
+    "c17_q_max": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "drawn curves replaced by curves computed as printed"
+    ],
+    "c17_rms_printed": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "drawn curves replaced by curves computed as printed"
+    ],
+    "c17_rms_moved": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "drawn curves replaced by curves computed as printed"
+    ],
+    "c17_rms_rival": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "rival coefficient 8 for 7",
+      "drawn curves replaced by curves computed as printed"
+    ],
+    "c18_dev": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c11_below_least": [
+      "psi_Fl of Eq. 37 in Eq. 28"
+    ],
+    "c11_median_20": [
+      "psi_Fl of Eq. 37 in Eq. 28"
+    ],
+    "c13_flip": [
+      "no wall factor"
+    ]
+  },
+  "rows": {
+    "defined": 24,
+    "recorded": 24
+  }
+}

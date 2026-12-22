@@ -1,0 +1,37 @@
+dataset_id: billet-1999-fig3-model-curves
+title: "Fig. 3 of Billet and Schultes (1999): the curves labelled Model calculated curve"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads, not data tables."
+source:
+  authors: ["Billet, R.", "Schultes, M."]
+  year: 1999
+  title: "Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes"
+  container: "Transactions of the Institution of Chemical Engineers 77, Part A, 498-504"
+  doi: 10.1205/026387699526520
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository. The DOI is from Crossref; the paper does not print it.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: "digitised"
+  resolution: "300 ppi; the grid fit has rms 0.006 to 0.008 in F_V and 0.005 to 0.010 1/m"
+  figure: "Fig. 3, journal page 502 (PDF page 5)"
+  tool: "pdftoppm (native 300 ppi bilevel scan) + the planner's digitise_fig3_axes.py and digitise_fig3_curves.py (numpy, scipy.ndimage), kept in the build notes (gallery-sweep-notes/a39_data/), not in the repository"
+  procedure: "Linear axes calibrated by an affine least-squares fit to all printed grid lines; centre of the curve in a column of pixels, or in a row on the near-vertical tail."
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: 2026-12-22
+  estimated_error: "+-0.01 in F_V and +-0.02 1/m; +-0.05 1/m within 0.1 of the flood end"
+  completeness: "60 points on three panels, up to the end of each curve"
+conditions: >
+  MODEL curves of the paper, not measurements. Panels, not lettered in the paper: a = 25 mm plastic Hiflow rings, chlorobenzene/ethylbenzene, 67 mbar, molar L/V = 1; b = 50 mm plastic Hiflow rings, carbon dioxide-water/air, 1 bar, 293 K, 15 m3/(m2 h); c = 50 mm metal Hiflow rings, ammonia-air/water, 1 bar, 293 K, 10 m3/(m2 h). The curves end (flood) at F_V 3.205 (a), 3.42 (b), 4.06 (c). Axis labels: the left edge of b is F_V = 0 by the grid though labelled 0.2; the right edge of a is 3.6 though labelled 3.4.
+columns:
+  - {name: panel, unit: "-", description: "a, b or c, from top to bottom"}
+  - {name: quantity, unit: "-", description: "NTU_OV/H (a, c) or NTU_L/H (b)"}
+  - {name: FV_sqrtPa, unit: "Pa^0.5", description: "gas capacity factor"}
+  - {name: NTU_per_m, unit: "1/m", description: "transfer units per height"}
+use: "DIGITISED READING of model curves: flood ends and the shape above loading (R4)."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
