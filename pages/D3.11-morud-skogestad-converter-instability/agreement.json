@@ -1,0 +1,955 @@
+{
+  "page": "D3.11",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c4_miss_x0": {
+      "kind": "value",
+      "value": 0.11367754729630519,
+      "rtol": 0.01
+    },
+    "c4_miss_x0.1": {
+      "kind": "value",
+      "value": 0.055343491494028285,
+      "rtol": 0.01
+    },
+    "c4_miss_x0.5": {
+      "kind": "value",
+      "value": 0.07000335350835485,
+      "rtol": 0.01
+    },
+    "c4_miss_x1": {
+      "kind": "value",
+      "value": 0.043889780143814505,
+      "rtol": 0.01
+    },
+    "c4_miss_x1.5": {
+      "kind": "value",
+      "value": 0.012176054467033737,
+      "rtol": 0.01
+    },
+    "c4_inside": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.013677547296305187,
+      "min_margin": 0.005,
+      "note": "of 5 margins within 0.1 bar of the second route; the miss is x 0"
+    },
+    "x0_hopf": {
+      "kind": "value",
+      "value": 204.8170465998677,
+      "rtol": 0.0001
+    },
+    "x0_fold": {
+      "kind": "value",
+      "value": 167.660897751164,
+      "rtol": 0.0001
+    },
+    "x0_gap": {
+      "kind": "value",
+      "value": 37.15614884870371,
+      "rtol": 0.0001
+    },
+    "x0.1_hopf": {
+      "kind": "value",
+      "value": 199.25124675872453,
+      "rtol": 0.0001
+    },
+    "x0.1_fold": {
+      "kind": "value",
+      "value": 167.23793757521855,
+      "rtol": 0.0001
+    },
+    "x0.1_gap": {
+      "kind": "value",
+      "value": 32.01330918350598,
+      "rtol": 0.0001
+    },
+    "x0.2_hopf": {
+      "kind": "value",
+      "value": 194.79616086305543,
+      "rtol": 0.0001
+    },
+    "x0.2_fold": {
+      "kind": "value",
+      "value": 166.82754994851055,
+      "rtol": 0.0001
+    },
+    "x0.2_gap": {
+      "kind": "value",
+      "value": 27.968610914544882,
+      "rtol": 0.0001
+    },
+    "x0.5_hopf": {
+      "kind": "value",
+      "value": 185.23568307167858,
+      "rtol": 0.0001
+    },
+    "x0.5_fold": {
+      "kind": "value",
+      "value": 165.54586617718695,
+      "rtol": 0.0001
+    },
+    "x0.5_gap": {
+      "kind": "value",
+      "value": 19.689816894491628,
+      "rtol": 0.0001
+    },
+    "x1_hopf": {
+      "kind": "value",
+      "value": 172.81856206865396,
+      "rtol": 0.0001
+    },
+    "x1_fold": {
+      "kind": "value",
+      "value": 163.42651113879776,
+      "rtol": 0.0001
+    },
+    "x1_gap": {
+      "kind": "value",
+      "value": 9.392050929856197,
+      "rtol": 0.0001
+    },
+    "x1.5_hopf": {
+      "kind": "value",
+      "value": 163.81453573751295,
+      "rtol": 0.0001
+    },
+    "x1.5_fold": {
+      "kind": "value",
+      "value": 161.37161196798,
+      "rtol": 0.0001
+    },
+    "x1.5_gap": {
+      "kind": "value",
+      "value": 2.4429237695329675,
+      "rtol": 0.0001
+    },
+    "cells10_hopf": {
+      "kind": "value",
+      "value": 175.22825606559783,
+      "rtol": 0.0001
+    },
+    "cells10_fold": {
+      "kind": "value",
+      "value": 167.12334788542555,
+      "rtol": 0.0001
+    },
+    "cells10_gap": {
+      "kind": "value",
+      "value": 8.104908180172288,
+      "rtol": 0.0001
+    },
+    "cells80_hopf": {
+      "kind": "value",
+      "value": 197.89415827519036,
+      "rtol": 0.0001
+    },
+    "cells80_fold": {
+      "kind": "value",
+      "value": 167.60630923383002,
+      "rtol": 0.0001
+    },
+    "cells80_gap": {
+      "kind": "value",
+      "value": 30.287849041360346,
+      "rtol": 0.0001
+    },
+    "closing_hopf": {
+      "kind": "value",
+      "value": 172.0386564586148,
+      "rtol": 0.0001
+    },
+    "closing_fold": {
+      "kind": "value",
+      "value": 160.42894169034835,
+      "rtol": 0.0001
+    },
+    "closing_gap": {
+      "kind": "value",
+      "value": 11.609714768266457,
+      "rtol": 0.0001
+    },
+    "c9_period_rel": {
+      "kind": "bound",
+      "value": 0.00019187547289711837,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "against the DIGITISED peaks of Fig. 3, 5000 to 7200 s"
+    },
+    "c9_peak_dev": {
+      "kind": "bound",
+      "value": 0.13069127137578107,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "K, DIGITISED peaks, 5000 to 7200 s"
+    },
+    "c9_troughs_inside": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.6300993317775578,
+      "min_margin": 0.1,
+      "note": "of 5 DIGITISED troughs within 3 K: the rule is missed; troughs are read high"
+    },
+    "c9_trough_dev": {
+      "kind": "value",
+      "value": 4.356726733360006,
+      "rtol": 0.01
+    },
+    "cycle_period": {
+      "kind": "value",
+      "value": 424.4314223569236,
+      "rtol": 0.001
+    },
+    "cycle_min": {
+      "kind": "value",
+      "value": 322.69459393948273,
+      "rtol": 0.001
+    },
+    "cycle_max": {
+      "kind": "value",
+      "value": 528.7785889639941,
+      "rtol": 0.001
+    },
+    "dt_period_shift": {
+      "kind": "bound",
+      "value": 0.05719263910555128,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "s, step 2 against 1 s"
+    },
+    "dt_min_shift": {
+      "kind": "bound",
+      "value": 0.06610659268079644,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "K, step 2 against 1 s"
+    },
+    "cj_units": {
+      "kind": "value",
+      "value": 223.28955904868505,
+      "rtol": 0.0001
+    },
+    "cj_g0": {
+      "kind": "value",
+      "value": 0.44128955904868505,
+      "rtol": 0.0001
+    },
+    "cj_fig6_200": {
+      "kind": "value",
+      "value": 13.027005025987858,
+      "rtol": 0.0001
+    },
+    "cj_fig6_170": {
+      "kind": "value",
+      "value": 15.512886724088357,
+      "rtol": 0.0001
+    },
+    "cj_step_min": {
+      "kind": "value",
+      "value": -1.0297447294869042,
+      "rtol": 0.0001
+    },
+    "cj_step_time": {
+      "kind": "value",
+      "value": 313.57047058835957,
+      "rtol": 0.0001
+    },
+    "mean_units": {
+      "kind": "value",
+      "value": 54.66713779068918,
+      "rtol": 0.0001
+    },
+    "mean_g0": {
+      "kind": "value",
+      "value": 0.2726671377906892,
+      "rtol": 0.0001
+    },
+    "mean_fig6_200": {
+      "kind": "value",
+      "value": 6.604636896886958,
+      "rtol": 0.0001
+    },
+    "mean_fig6_170": {
+      "kind": "value",
+      "value": 6.674087151865287,
+      "rtol": 0.0001
+    },
+    "mean_step_min": {
+      "kind": "value",
+      "value": -0.9886179672333829,
+      "rtol": 0.0001
+    },
+    "mean_step_time": {
+      "kind": "value",
+      "value": 310.4415639113584,
+      "rtol": 0.0001
+    },
+    "up_units": {
+      "kind": "value",
+      "value": 19.15708560789231,
+      "rtol": 0.0001
+    },
+    "up_g0": {
+      "kind": "value",
+      "value": 0.2139795390709384,
+      "rtol": 0.0001
+    },
+    "up_fig6_200": {
+      "kind": "value",
+      "value": 1.263142838656411,
+      "rtol": 0.0001
+    },
+    "up_fig6_170": {
+      "kind": "value",
+      "value": 1.5378872638156704,
+      "rtol": 0.0001
+    },
+    "up_step_min": {
+      "kind": "value",
+      "value": -0.9424444910812277,
+      "rtol": 0.0001
+    },
+    "up_step_time": {
+      "kind": "value",
+      "value": 304.7914763904579,
+      "rtol": 0.0001
+    },
+    "c8_units": {
+      "kind": "bound",
+      "value": 1.429127309402256,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "units of the last printed digit, 7 numbers"
+    },
+    "c8_g0": {
+      "kind": "value",
+      "value": 0.21793065420338845,
+      "rtol": 0.0001
+    },
+    "c8_fig6_200": {
+      "kind": "value",
+      "value": 0.45107597148440803,
+      "rtol": 0.0001
+    },
+    "c8_fig6_170": {
+      "kind": "value",
+      "value": 0.541643405608018,
+      "rtol": 0.0001
+    },
+    "c8_step_min": {
+      "kind": "value",
+      "value": -0.9740409888515598,
+      "rtol": 0.0001
+    },
+    "c8_step_time": {
+      "kind": "value",
+      "value": 307.38308281534347,
+      "rtol": 0.0001
+    },
+    "res_units": {
+      "kind": "value",
+      "value": 53.697561834657265,
+      "rtol": 0.0001
+    },
+    "res_g0": {
+      "kind": "value",
+      "value": 0.27169756183465726,
+      "rtol": 0.0001
+    },
+    "res_fig6_200": {
+      "kind": "value",
+      "value": 3.8296917841603966,
+      "rtol": 0.0001
+    },
+    "res_fig6_170": {
+      "kind": "value",
+      "value": 3.5478423698801684,
+      "rtol": 0.0001
+    },
+    "res_step_min": {
+      "kind": "value",
+      "value": -1.0027216893002626,
+      "rtol": 0.0001
+    },
+    "res_step_time": {
+      "kind": "value",
+      "value": 305.7846051627637,
+      "rtol": 0.0001
+    },
+    "refit_cj_units": {
+      "kind": "value",
+      "value": 6.255019028940274,
+      "rtol": 0.01
+    },
+    "refit_mean_units": {
+      "kind": "value",
+      "value": 3.3467575232004956,
+      "rtol": 0.01
+    },
+    "refit_up_units": {
+      "kind": "value",
+      "value": 0.24416323884907803,
+      "rtol": 0.05
+    },
+    "fit_f_x0": {
+      "kind": "value",
+      "value": 6.368516638527192,
+      "rtol": 0.0001
+    },
+    "fit_gap_x0": {
+      "kind": "value",
+      "value": 28.282233819565192,
+      "rtol": 0.0001
+    },
+    "fit_f_x0.1": {
+      "kind": "value",
+      "value": 6.124853092401837,
+      "rtol": 0.0001
+    },
+    "fit_gap_x0.1": {
+      "kind": "value",
+      "value": 25.765221936654996,
+      "rtol": 0.0001
+    },
+    "fit_f_x0.5": {
+      "kind": "value",
+      "value": 5.409869166120395,
+      "rtol": 0.0001
+    },
+    "fit_gap_x0.5": {
+      "kind": "value",
+      "value": 17.808644370101888,
+      "rtol": 0.0001
+    },
+    "fit_f_x1.5": {
+      "kind": "value",
+      "value": 4.279431688696904,
+      "rtol": 0.0001
+    },
+    "fit_gap_x1.5": {
+      "kind": "value",
+      "value": 2.7922701506414285,
+      "rtol": 0.0001
+    },
+    "c1_hopf_miss": {
+      "kind": "bound",
+      "value": 0.022839607346043067,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "bar, 40 cells against collocation"
+    },
+    "c2_fold_miss": {
+      "kind": "bound",
+      "value": 0.021050172797771438,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "bar, 40 cells against collocation"
+    },
+    "c3_factor": {
+      "kind": "bound",
+      "value": 7.285488195075203,
+      "min": 4.0,
+      "basis": "chosen",
+      "note": "miss on 20 cells over miss on 40; no order is claimed"
+    },
+    "period_at_limit": {
+      "kind": "value",
+      "value": 416.046926208635,
+      "rtol": 0.0001
+    },
+    "to_at_limit_C": {
+      "kind": "value",
+      "value": 501.7445448668851,
+      "rtol": 0.0001
+    },
+    "feed_limit_C": {
+      "kind": "value",
+      "value": 235.77289867310077,
+      "rtol": 0.0001
+    },
+    "c5_ratio": {
+      "kind": "bound",
+      "value": 7.556816951424429,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "shift of the first over shift of the second limit, x 1 to x 0"
+    },
+    "mult_200bar": {
+      "kind": "value",
+      "value": 0.08607867609841578,
+      "rtol": 0.0001
+    },
+    "mult_no_margin": {
+      "kind": "value",
+      "value": 2.0770500195177597,
+      "rtol": 0.0001
+    },
+    "march_hopf": {
+      "kind": "value",
+      "value": 204.9250599124245,
+      "rtol": 0.0001
+    },
+    "march_fold": {
+      "kind": "value",
+      "value": 167.65523351658877,
+      "rtol": 0.0001
+    },
+    "c6_gap": {
+      "kind": "bound",
+      "value": 28.282233819565192,
+      "min": 20.0,
+      "basis": "chosen",
+      "note": "bar, margin at x 0 with f refitted"
+    },
+    "c6_target_miss": {
+      "kind": "bound",
+      "value": 6.307303380026497e-06,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "bar, first limit after the refit of f, 4 cases"
+    },
+    "c7_ladder_miss": {
+      "kind": "bound",
+      "value": 4.816627097170567e-10,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "bar, 8 limits; same scheme in a second code, guards the transcription"
+    },
+    "f470_units": {
+      "kind": "value",
+      "value": 0.8722335517683255,
+      "rtol": 0.0001
+    },
+    "c10_hopf_sum": {
+      "kind": "bound",
+      "value": 6.61516620635976,
+      "max": 6.7,
+      "basis": "chosen",
+      "note": "bar, 16 half units one at a time, first limit"
+    },
+    "c10_gap_sum": {
+      "kind": "bound",
+      "value": 0.9387941542024976,
+      "max": 0.95,
+      "basis": "chosen",
+      "note": "bar, 16 half units one at a time, margin"
+    },
+    "n_states_200": {
+      "kind": "exact",
+      "value": 3
+    },
+    "n_states_170": {
+      "kind": "exact",
+      "value": 3
+    },
+    "n_states_twice": {
+      "kind": "exact",
+      "value": 1
+    },
+    "n_states_150": {
+      "kind": "exact",
+      "value": 1
+    },
+    "ti_low": {
+      "kind": "value",
+      "value": 256.31572620137507,
+      "rtol": 0.0001
+    },
+    "ti_mid": {
+      "kind": "value",
+      "value": 369.3648383009255,
+      "rtol": 0.0001
+    },
+    "ti_high": {
+      "kind": "value",
+      "value": 414.2933728229344,
+      "rtol": 0.0001
+    },
+    "fig5_rms_resolved": {
+      "kind": "value",
+      "value": 4.359498221129671,
+      "rtol": 0.01
+    },
+    "fig5_rms_cells": {
+      "kind": "value",
+      "value": 1.568405910399185,
+      "rtol": 0.01
+    },
+    "bvp_gap": {
+      "kind": "bound",
+      "value": 1.9149650754002323e-09,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "solve_bvp against collocation, relative"
+    },
+    "id_heat": {
+      "kind": "bound",
+      "value": 6.110667527536862e-13,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "K, flux balance over a bed"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_hopf_miss": [
+      "dispersive flux dropped (resolved, 40 cells)",
+      "preheater efficiency 0.639",
+      "c by first-order upwind in the resolved model"
+    ],
+    "period_at_limit": [
+      "dispersive flux dropped (resolved, 40 cells)"
+    ],
+    "to_at_limit_C": [
+      "dispersive flux dropped (resolved, 40 cells)"
+    ],
+    "x1_hopf": [
+      "dispersive flux dropped (resolved, 40 cells)",
+      "preheater efficiency 0.639"
+    ],
+    "x1_fold": [
+      "dispersive flux dropped (resolved, 40 cells)",
+      "preheater efficiency 0.639"
+    ],
+    "x1_gap": [
+      "dispersive flux dropped (resolved, 40 cells)",
+      "preheater efficiency 0.639"
+    ],
+    "c4_miss_x1": [
+      "dispersive flux dropped (resolved, 40 cells)",
+      "dispersion changed in bed 3 only"
+    ],
+    "fig5_rms_resolved": [
+      "dispersive flux dropped (resolved, 40 cells)"
+    ],
+    "res_units": [
+      "dispersive flux dropped (resolved, 40 cells)"
+    ],
+    "res_g0": [
+      "dispersive flux dropped (resolved, 40 cells)"
+    ],
+    "res_fig6_200": [
+      "dispersive flux dropped (resolved, 40 cells)"
+    ],
+    "res_fig6_170": [
+      "dispersive flux dropped (resolved, 40 cells)"
+    ],
+    "res_step_min": [
+      "dispersive flux dropped (resolved, 40 cells)"
+    ],
+    "res_step_time": [
+      "dispersive flux dropped (resolved, 40 cells)"
+    ],
+    "c2_fold_miss": [
+      "preheater efficiency 0.639"
+    ],
+    "ti_low": [
+      "preheater efficiency 0.639"
+    ],
+    "ti_mid": [
+      "preheater efficiency 0.639"
+    ],
+    "ti_high": [
+      "preheater efficiency 0.639"
+    ],
+    "n_states_200": [
+      "preheater efficiency 0.50"
+    ],
+    "n_states_170": [
+      "preheater efficiency 0.50"
+    ],
+    "c3_factor": [
+      "c by first-order upwind in the resolved model"
+    ],
+    "c4_miss_x0": [
+      "dispersion changed in bed 3 only"
+    ],
+    "c4_miss_x0.1": [
+      "dispersion changed in bed 3 only"
+    ],
+    "c4_miss_x0.5": [
+      "dispersion changed in bed 3 only"
+    ],
+    "c4_miss_x1.5": [
+      "dispersion changed in bed 3 only"
+    ],
+    "c4_inside": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0_hopf": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0_fold": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0_gap": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0.1_hopf": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0.1_fold": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0.1_gap": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0.2_hopf": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0.2_fold": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0.2_gap": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0.5_hopf": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0.5_fold": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x0.5_gap": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x1.5_hopf": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x1.5_fold": [
+      "dispersion changed in bed 3 only"
+    ],
+    "x1.5_gap": [
+      "dispersion changed in bed 3 only"
+    ],
+    "c5_ratio": [
+      "Gamma x 0.5 instead of x 0 in the first limit only"
+    ],
+    "c6_target_miss": [
+      "activity left at 4.75 in the refit"
+    ],
+    "fit_f_x0": [
+      "activity left at 4.75 in the refit"
+    ],
+    "fit_f_x0.1": [
+      "activity left at 4.75 in the refit"
+    ],
+    "fit_f_x0.5": [
+      "activity left at 4.75 in the refit"
+    ],
+    "fit_f_x1.5": [
+      "activity left at 4.75 in the refit"
+    ],
+    "fit_gap_x0": [
+      "activity left at 4.75 in the refit"
+    ],
+    "fit_gap_x0.1": [
+      "activity left at 4.75 in the refit"
+    ],
+    "fit_gap_x0.5": [
+      "activity left at 4.75 in the refit"
+    ],
+    "fit_gap_x1.5": [
+      "activity left at 4.75 in the refit"
+    ],
+    "c6_gap": [
+      "dispersion kept at x 1 in the refit"
+    ],
+    "feed_limit_C": [
+      "activity factor 4.80"
+    ],
+    "mult_200bar": [
+      "activity factor 4.80"
+    ],
+    "mult_no_margin": [
+      "activity factor 4.80"
+    ],
+    "march_hopf": [
+      "activity factor 4.80"
+    ],
+    "march_fold": [
+      "activity factor 4.80"
+    ],
+    "c7_ladder_miss": [
+      "van Leer in place of upwind (40 cells)"
+    ],
+    "cells10_hopf": [
+      "upstream composition in Eqs. 3 and 4"
+    ],
+    "cells10_fold": [
+      "upstream composition in Eqs. 3 and 4"
+    ],
+    "cells10_gap": [
+      "upstream composition in Eqs. 3 and 4"
+    ],
+    "cells80_hopf": [
+      "upstream composition in Eqs. 3 and 4"
+    ],
+    "cells80_fold": [
+      "upstream composition in Eqs. 3 and 4"
+    ],
+    "cells80_gap": [
+      "upstream composition in Eqs. 3 and 4"
+    ],
+    "c8_units": [
+      "cell composition in the closing scheme"
+    ],
+    "c8_g0": [
+      "cell composition in the closing scheme"
+    ],
+    "c8_fig6_200": [
+      "cell composition in the closing scheme"
+    ],
+    "c8_fig6_170": [
+      "cell composition in the closing scheme"
+    ],
+    "c8_step_min": [
+      "cell composition in the closing scheme"
+    ],
+    "c8_step_time": [
+      "cell composition in the closing scheme"
+    ],
+    "closing_hopf": [
+      "cell composition in the closing scheme"
+    ],
+    "closing_fold": [
+      "cell composition in the closing scheme"
+    ],
+    "closing_gap": [
+      "cell composition in the closing scheme"
+    ],
+    "fig5_rms_cells": [
+      "cell composition in the closing scheme"
+    ],
+    "cj_units": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "cj_g0": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "cj_fig6_200": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "cj_fig6_170": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "cj_step_min": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "cj_step_time": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "mean_units": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "mean_g0": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "mean_fig6_200": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "mean_fig6_170": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "mean_step_min": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "mean_step_time": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "up_units": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "up_g0": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "up_fig6_200": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "up_fig6_170": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "up_step_min": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "up_step_time": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "f470_units": [
+      "readings: heat of reaction 2.75e6"
+    ],
+    "refit_cj_units": [
+      "refits: composition a quarter upstream"
+    ],
+    "refit_mean_units": [
+      "refits: composition a quarter upstream"
+    ],
+    "refit_up_units": [
+      "refits: composition a quarter upstream"
+    ],
+    "n_states_twice": [
+      "catalyst density divided out once"
+    ],
+    "n_states_150": [
+      "steady states counted at 170 bar instead of 150"
+    ],
+    "c9_peak_dev": [
+      "cycle: cell composition in the rate (goes out)"
+    ],
+    "c9_troughs_inside": [
+      "cycle: cell composition in the rate (goes out)",
+      "cycle: catalyst heat capacity 1200 J/(kg K)"
+    ],
+    "c9_trough_dev": [
+      "cycle: cell composition in the rate (goes out)",
+      "cycle: catalyst heat capacity 1200 J/(kg K)",
+      "cycle: time step 8 s"
+    ],
+    "cycle_min": [
+      "cycle: cell composition in the rate (goes out)",
+      "cycle: catalyst heat capacity 1200 J/(kg K)",
+      "cycle: time step 8 s"
+    ],
+    "cycle_max": [
+      "cycle: cell composition in the rate (goes out)"
+    ],
+    "dt_min_shift": [
+      "cycle: cell composition in the rate (goes out)",
+      "cycle: catalyst heat capacity 1200 J/(kg K)",
+      "cycle: time step 8 s"
+    ],
+    "c9_period_rel": [
+      "cycle: catalyst heat capacity 1200 J/(kg K)"
+    ],
+    "cycle_period": [
+      "cycle: catalyst heat capacity 1200 J/(kg K)",
+      "cycle: time step 8 s"
+    ],
+    "dt_period_shift": [
+      "cycle: catalyst heat capacity 1200 J/(kg K)",
+      "cycle: time step 8 s"
+    ],
+    "c10_hopf_sum": [
+      "half unit of the heat of reaction as 0.1e6"
+    ],
+    "c10_gap_sum": [
+      "half unit of the heat of reaction as 0.1e6"
+    ],
+    "bvp_gap": [
+      "solve_bvp only: preheater efficiency 0.6291"
+    ],
+    "id_heat": [
+      "outlet read from the last cell"
+    ]
+  },
+  "rows": {
+    "defined": 22,
+    "recorded": 22
+  }
+}
