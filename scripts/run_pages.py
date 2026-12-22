@@ -4,6 +4,7 @@
     python scripts/run_pages.py             # all pages
     python scripts/run_pages.py --changed   # only pages touched since origin/main
     python scripts/run_pages.py 900         # all pages, 900 s timeout
+    python scripts/run_pages.py --part=2/4  # the second of four parts of all pages
 
 Each notebook runs with its own directory as the working directory so that
 page-relative data paths behave the same as they do locally.
@@ -13,12 +14,14 @@ from __future__ import annotations
 
 import os
 import platform
+import re
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 import nbformat
+import yaml
 from nbclient import NotebookClient
 from nbclient.exceptions import CellExecutionError, DeadKernelError
 
@@ -103,7 +106,43 @@ def changed_pages() -> set[str]:
     return hits
 
 
+def split(pages: dict[str, float], n: int) -> list[list[str]]:
+    """Divide ``{page: seconds}`` into ``n`` parts of about equal time.
+
+    Longest page first, each to the part with the least time so far. The result
+    depends on the pages and their times only, so CI jobs that each compute it
+    from the same checkout agree, and every page is in exactly one part.
+    """
+    parts: list[list[str]] = [[] for _ in range(n)]
+    load = [0.0] * n
+    for page in sorted(pages, key=lambda p: (-pages[p], p)):
+        i = load.index(min(load))
+        parts[i].append(page)
+        load[i] += pages[page]
+    return parts
+
+
+def runtime(page_dir: Path) -> float:
+    """``runtime_seconds`` of the page's meta.yaml, or 60 when it has no number."""
+    meta = page_dir / "meta.yaml"
+    data = yaml.safe_load(meta.read_text(encoding="utf-8")) if meta.is_file() else None
+    value = (data or {}).get("runtime_seconds")
+    return float(value) if isinstance(value, (int, float)) and value > 0 else 60.0
+
+
+def part_arg(argv: list[str]) -> tuple[int, int] | None:
+    """``(k, n)`` of ``--part=k/n``, or None without one; exits on a malformed value."""
+    given = [a for a in argv if a.startswith("--part")]
+    if not given:
+        return None
+    match = re.fullmatch(r"--part=(\d+)/(\d+)", given[0])
+    if len(given) > 1 or not match or not 1 <= int(match[1]) <= int(match[2]):
+        sys.exit(f"expected one --part=k/n with 1 <= k <= n, got {' '.join(given)}")
+    return int(match[1]), int(match[2])
+
+
 def main() -> int:
+    part = part_arg(sys.argv[1:])
     notebooks = sorted((ROOT / "pages").glob("*/index.ipynb"))
     if not notebooks:
         print("no page notebooks found")
@@ -122,6 +161,12 @@ def main() -> int:
         else:
             print("--changed: nothing under pages/ has changed; running nothing\n")
             return 0
+
+    if part:
+        k, n = part
+        mine = set(split({nb.parent.name: runtime(nb.parent) for nb in notebooks}, n)[k - 1])
+        print(f"--part={k}/{n}: {len(mine)} of {len(notebooks)} page(s)\n")
+        notebooks = [nb for nb in notebooks if nb.parent.name in mine]
 
     print("arithmetic: " + ", ".join(f"{k}={os.environ[k]}" for k in PINNED_ENV)
           + f"; GALLERY_OFFLINE={os.environ['GALLERY_OFFLINE']}\n")
