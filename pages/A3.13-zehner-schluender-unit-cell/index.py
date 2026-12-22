@@ -15,12 +15,9 @@
 # ---
 
 # %% [markdown]
-#
-
-# %% [markdown]
 # ---
 # title: "Zehner and Schlünder's bed conductivity against its own unit cell"
-# description: "The Zehner-Schlünder formula is its unit cell with sideways conduction forbidden, a lower bound. The same cell solved with pymrm conducts more, and lies above every one of 39 printed measurements that the formula follows closely."
+# description: "The Zehner-Schlünder formula is its unit cell with sideways conduction forbidden, a lower bound. The same cell solved with pymrm conducts more, and with the same uniform gas conductivity it lies above every one of 39 printed measurements, which the formula with a contact term follows with a mean error of 6.3 %."
 # categories: [sec:A, struct:S6, tier:T1, data:tier2]
 # date: 2026-12-22
 # ---
@@ -30,21 +27,23 @@
 # **Catalog ID:** `A3.13` · **Structures:** `S6` · **Tier:** T1
 #
 # The Zehner-Schlünder formula gives the conductivity of a packed bed without flow from the conductivity
-# of the solid, that of the gas and the porosity. It is usually introduced with a drawing of a unit cell.
+# of the solid, that of the gas and the porosity. Kandula (2010) prints the unit cell that goes with it.
 # This page derives the formula from the printed cell, solves heat conduction in the same cell with pymrm,
-# and compares both with 39 printed rows of measurements. **The formula is the cell with sideways
-# conduction forbidden, which is a lower bound. The resolved cell conducts more, and with the same uniform
-# gas conductivity it lies above every one of the 39 measurements, which the formula follows closely. So the
-# agreement of the formula with data does not show that heat flows in the cell as the formula assumes: a
-# neglected effect of the opposite sign would have to be about as large.** The page computes how large
-# one candidate, the rarefied gas in the narrow gap beside the contact, would have to be. It does not claim
-# that this is the cause. Radiation is not included.
+# and compares both with 39 printed rows of measurements. **The formula is its unit cell with sideways
+# conduction forbidden, which is a lower bound. At porosity 0.40 and a conductivity ratio of 100 the
+# resolved cell conducts 44.5 % more. With a point contact and the uniform gas conductivity recovered from
+# the printed predictions, it lies 21 to 79 % above each of the 39 measurements, while the formula with the
+# contact term of Mou et al. has a mean absolute error of 6.3 %. So this agreement does not show that heat
+# flows in the cell as the formula assumes. The difference must be made up elsewhere, for example by a
+# neglected resistance in the narrow gap or by contacts rounder than the cell's.** The page computes how
+# large one candidate, the rarefied gas in the narrow gap beside the contact, would have to be. It does not
+# claim that this is the cause. Radiation is not included.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
 # published with. Works in a checkout, in CI and on a fresh Colab VM.
 GALLERY_REF = "main"  # replaced by the release tag at publication
-PYMRM = ">=3.4.0,<4"  # equals meta.yaml pymrm_min_version, up to the next major
+PYMRM = ">=3.4.1,<4"  # equals meta.yaml pymrm_min_version, up to the next major
 PAGE = "A3.13-zehner-schluender-unit-cell"  # equals the page directory
 
 import os, sys, urllib.request
@@ -65,7 +64,8 @@ from gallery_bootstrap import setup
 setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
 
 # %%
-# Imports. pymrm (in model.py): construct_grad, construct_div, checks.find_roots; here checks.observed_orders.
+# Imports. pymrm (in model.py): construct_grad, construct_div, checks.find_roots; here checks.observed_orders
+# and checks.find_roots.
 import re
 import time
 from functools import lru_cache
@@ -74,7 +74,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
-from pymrm.checks import observed_orders
+from pymrm.checks import find_roots, observed_orders
 from gallery_utils import Claims, assert_check_values, cite_data, load_data, load_meta
 import model as M
 
@@ -186,8 +186,8 @@ def say(text, **v):
 #   the length, one value for all the gas. The page's reading puts the local gap width there, so the gas
 #   conducts least where the gap is narrowest. The conductivity is then a function of $r$.
 # - Every threshold in the claims table. The windows of claims C1 to C17 were fixed before the page was
-#   written; those on the finite-element bracket, the round-off margin and the plain harmonic mean were
-#   set afterwards.
+#   written, after a first solution of the cell by other code; those on the finite-element bracket, the
+#   round-off margin and the plain harmonic mean were set afterwards.
 #
 # **Assumed:** point contact unless a disc is named, no radiation, no flow, $\kappa \ge 1$.
 #
@@ -252,21 +252,37 @@ display(rows.groupby(["material", "gas"], sort=False).agg(
 # bound).
 
 # %%
+CELL_DEFAULTS = dict(b=None, jump=0.0, lateral=True, dtype=float, contact_radius=0.0, beta=5.0,
+                     face_mean="segment", aligned=True)
+
+
 @lru_cache(maxsize=None)
+def _cell(kappa, eps, n, options):
+    return M.cell_conductivity(kappa, eps, n=n, **dict(options))
+
+
 def cell(kappa, eps=EPS, n=N_POINT, **kw):
     """``k_e/k_g`` of the resolved cell, solved once per set of arguments in this run."""
-    return M.cell_conductivity(kappa, eps, n=n, **kw)
+    return _cell(kappa, eps, n, tuple(sorted((CELL_DEFAULTS | kw).items())))
 
 
 @lru_cache(maxsize=None)
-def bracket(kappa, m=8, flow_factor=1.0):
-    """Finite-element lower and upper bound at the reference porosity."""
+def _bracket(kappa, m, flow_factor):
     return M.fem_bounds(kappa, EPS, B, m=m, kappa_flow=flow_factor * kappa)
 
 
+def bracket(kappa, m=8, flow_factor=1.0):
+    """Finite-element lower and upper bound at the reference porosity."""
+    return _bracket(kappa, m, flow_factor)
+
+
 @lru_cache(maxsize=None)
-def crossing(kappa, eps=EPS, jump_scale=1.0):
-    return M.crossing_jump(kappa, eps, n=N_ROWS, jump_scale=jump_scale)
+def _crossing(kappa, eps, jump_scale, n):
+    return M.crossing_jump(kappa, eps, n=n, jump_scale=jump_scale)
+
+
+def crossing(kappa, eps=EPS, jump_scale=1.0, n=N_ROWS):
+    return _crossing(kappa, eps, jump_scale, n)
 
 
 def zs(kappa, **kw):
@@ -278,6 +294,7 @@ measured, predicted = rows["k_exp"].to_numpy(), rows["pred_modified_SZBS"].to_nu
 k_gas = np.array([M.gas_conductivity(*x) for x in zip(rows["k_s"], rows["eps"], predicted)])
 kappa_rows = rows["k_s"].to_numpy() / k_gas
 k_cell = M.rows_cell(rows, k_gas, n=N_ROWS)
+k_cell_fit = M.rows_cell(rows, k_gas, n=N_ROWS, shape=M.shape_fit)      # fitted B in the cell
 
 # the factor on k_g* at which the cell meets each measurement: ranked on a coarse grid, both ends refined
 _f = [M.gas_factor_needed(*x, n=32) for x in zip(rows["k_s"], rows["eps"], k_gas, measured)]
@@ -329,7 +346,7 @@ def row_quantities():
          "kappa_min_rows": kappa_rows.min(), "kappa_max_rows": kappa_rows.max(),
          "rows_formula_below_measured": np.sum(predicted < measured),
          "cell_excess_min": excess.min(), "cell_excess_max": excess.max(), "cell_excess_mean": excess.mean(),
-         "cell_excess_min_fitB": (M.rows_cell(rows, k_gas, N_ROWS, shape=M.shape_fit) / measured - 1).min(),
+         "cell_excess_min_fitB": (k_cell_fit / measured - 1).min(),
          "cell_over_closed_min_rows": over.min(), "cell_over_closed_max_rows": over.max(),
          "kg_factor_needed_min": factor_min, "kg_factor_needed_max": factor_max}
     q |= {f"kgstar_row{i}": k_gas[i - 1] for i in (1, 4, 8, 12, 18, 27, 32, 39)}
@@ -424,6 +441,7 @@ def study_curve(jump=0.0, weight="sqrt"):
 
 def study_headline(lateral=True):
     q = {f"c7_ratio_k{k}": cell(k, lateral=lateral) / zs(k) for k in KAPPAS}
+    q["c7_excess_k100"] = q["c7_ratio_k100"] - 1
     return q | {f"c7_cell_k{k}": cell(k, lateral=lateral) for k in KAPPAS}
 
 
@@ -435,7 +453,15 @@ def study_growth(lateral=True, weight="sqrt"):
 
 def study_formula_rows(column="modified_SZBS"):
     dev = np.abs(rows[f"pred_{column}"].to_numpy() / measured - 1)
-    return {"c9_mape_all": dev.mean(), "c9_mape_T2": dev[IS_T2].mean(), "c9_mape_T3": dev[~IS_T2].mean()}
+    return {"c9_mape_all": dev.mean(), "c9_mape_T2": dev[IS_T2].mean(), "c9_mape_T3": dev[~IS_T2].mean(),
+            "c21_err_max": dev.max()}
+
+
+def study_default(column=None):
+    """Mean error of the default call of the formula (exact B, no contact) with ``k_g*``."""
+    k_e = (k_gas * [M.zs_conductivity(k, e) for k, e in zip(kappa_rows, rows["eps"])] if column is None
+           else rows[f"pred_{column}"].to_numpy())
+    return {"c9_mape_default": np.abs(k_e / measured - 1).mean()}
 
 
 def study_identity(delta=M.DELTA):
@@ -447,13 +473,54 @@ def study_identity(delta=M.DELTA):
 FORMULA_ROWS = k_gas * [M.zs_conductivity(k, e) for k, e in zip(kappa_rows, rows["eps"])]
 
 
-def study_cell_rows(lateral=True, k_scale=1.0):
-    same = lateral and k_scale == 1.0
-    k_e = k_cell if same else M.rows_cell(rows, k_scale * k_gas, N_ROWS, lateral=lateral)
+def study_cell_rows(lateral=True, k_scale=1.0, n=N_ROWS):
+    same = lateral and k_scale == 1.0 and n == N_ROWS
+    k_e = k_cell if same else M.rows_cell(rows, k_scale * k_gas, n, lateral=lateral)
     excess, over = k_e / measured - 1, k_e / FORMULA_ROWS
     return {"c10_excess_min": excess.min(), "c10_excess_max": excess.max(), "c10_excess_mean": excess.mean(),
             "c10_rows_above": int((excess > 0).sum()),
             "c10_ratio_min": over.min(), "c10_ratio_max": over.max()}
+
+
+def study_fit_cell(k_scale=1.0, n=N_ROWS):
+    k_e = (k_cell_fit if k_scale == 1.0 and n == N_ROWS
+           else M.rows_cell(rows, k_scale * k_gas, n, shape=M.shape_fit))
+    excess = k_e / measured - 1
+    return {"c21_fitB_min": excess.min(), "c21_fitB_rows": int((excess > 0).sum())}
+
+
+KG_SETS = {"N2": "nitrogen", "Ar": "argon", "He": "helium"}
+ROOM = (rows["T_C"] <= 25).to_numpy()
+
+
+def study_kg(delta=M.DELTA):
+    """Range of the recovered gas conductivity per gas, on the rows at 20 to 25 C."""
+    k = np.array([M.gas_conductivity(*x, delta) for x in zip(rows["k_s"], rows["eps"], predicted)])
+    q = {}
+    for gas in KG_SETS:
+        x = k[ROOM & (rows["gas"] == gas).to_numpy()]
+        q |= {f"c21_kg_{gas}_low": x.min(), f"c21_kg_{gas}_high": x.max()}
+    return q
+
+
+LANI = np.flatnonzero(rows["material"] == "LaNi4.7Al0.3")
+
+
+def study_gap(mass=M_LANI, n=N_ROWS):
+    """The LaNi4.7Al0.3 rows with M Eqs. 3 to 5, ``mass`` as M_s and the local gap: deficit of the cell."""
+    below = []
+    for i in LANI:
+        r = rows.iloc[i]
+        j = M.jump_length(M.accommodation(M.GAS_MASS[r["gas"]], mass), M.mean_free_path(r["gas"], r["p_MPa"]),
+                          r["d_p_um"] * 1e-6)
+        k0 = k_gas[i] * (1 + j)
+        below.append(1 - k0 * cell(r["k_s"] / k0, r["eps"], n=n, jump=j) / measured[i])
+    return {"c20_gap_low": min(below), "c20_gap_high": max(below)}
+
+
+def study_sphere(b=1.0):
+    """Cell with shape factor ``b`` in the outer cylinder of the reference porosity, below the formula."""
+    return {f"c19_sphere_k{k}": 1 - cell(k, b=b) / zs(k) for k in (100, 1000)}
 
 
 def study_factors(lateral=True):
@@ -466,8 +533,8 @@ def study_disc(radius=DISC["contact_radius"]):
             / (zs(k, delta=M.DELTA) - zs(k)) for k in (100, 500, 1000)}
 
 
-def study_crossing(jump_scale=1.0):
-    return {f"c12_jump_k{k}": crossing(k, jump_scale=jump_scale) for k in (100, 500, 1000)}
+def study_crossing(jump_scale=1.0, n=N_ROWS):
+    return {f"c12_jump_k{k}": crossing(k, jump_scale=jump_scale, n=n) for k in (100, 500, 1000)}
 
 
 def study_powders(alpha=None):
@@ -479,13 +546,28 @@ def study_powders(alpha=None):
 
 
 def study_rise(column="modified_SZBS"):
-    x = list(M.pressure_rise(t2, f"pred_{column}").values())
-    return {"c14_worst_corner": max(M.pressure_rise(t2, f"pred_{column}", M.HALF_UNIT).values()),
+    rise = M.pressure_rise(t2, f"pred_{column}")
+    x = list(rise.values())
+    # the helium series with the largest fraction: the shortfall in its measured rise that gives one third
+    key = max((k for k in rise if k[1] == "He"), key=rise.get)
+    g = t2[(t2["material"] == key[0]) & (t2["gas"] == key[1])]
+    low, high = g.loc[g["p_MPa"].idxmin()], g.loc[g["p_MPa"].idxmax()]
+    shift = (high["k_exp"] - low["k_exp"]) - 3 * (high[f"pred_{column}"] - low[f"pred_{column}"])
+    return {"c22_he_shift": shift, "c22_he_share": shift / high["k_exp"],
+            "c14_worst_corner": max(M.pressure_rise(t2, f"pred_{column}", M.HALF_UNIT).values()),
             "c14_rise_min": min(x), "c14_rise_max": max(x)}
 
 
 def study_pairs(mass=M_LANI):
     return {"c15_pairs": sum(x >= 0 for x in M.pair_overlaps(t2, mass).values())}
+
+
+def study_mass_range(unknown=(56.0, 610.0)):
+    """Molar masses of LaNi4.7Al0.3 at the two ends of the range in which every pair has one ``k_g``."""
+    res = find_roots(lambda m: min(M.pair_overlaps(t2, m, unknown).values()), 100, 2000, n_scan=16,
+                     log=True, xtol=1e-8)
+    low, high = res["roots"] if len(res["roots"]) == 2 and not len(res["failed"]) else (np.nan, np.nan)
+    return {"c15_ms_low": low, "c15_ms_high": high}
 
 
 def study_audit(repair=False, models=MODELS):
@@ -513,7 +595,7 @@ def study_face(face_mean="harmonic"):
 STUDIES = (study_formula, study_no_lateral, study_ladder, study_roundoff, study_bracket, study_curve,
            study_headline, study_growth, study_formula_rows, study_identity, study_cell_rows, study_factors,
            study_disc, study_crossing, study_powders, study_rise, study_pairs, study_audit, study_fit,
-           study_face)
+           study_face, study_default, study_fit_cell, study_kg, study_gap, study_sphere, study_mass_range)
 D = {}
 for study in STUDIES:
     D |= study()
@@ -529,16 +611,18 @@ say("""**In short, at porosity 0.40 unless said otherwise.**
 2. The resolved cell conducts <<a:.1%>> more at a conductivity ratio of 10, <<b:.1%>> more at 100 and
    <<c:.1%>> more at 1000.
 3. With the same uniform gas conductivity the resolved cell lies <<lo:.1%>> to <<hi:.1%>> above the
-   measurement on <<n>> of <<tot>> printed rows (each at its own porosity). The formula follows the same
-   rows with a mean absolute error of <<m:.1%>>.
-4. **So the agreement of the formula with data does not show that heat flows in the cell as the formula
-   assumes. A neglected effect of the opposite sign, for example the rarefied gas in the narrow gap, would
-   have to be about as large.** With a local gap in the gas correction, a jump length of <<j1:.2%>> of the
-   particle diameter would do it at a ratio of 1000, and <<j2:.2%>> at 100. Whether the measured beds have it
-   cannot be computed from the printed data, and the page does not claim that it is the cause.""",
+   measurement on <<n>> of <<tot>> printed rows (each at its own porosity). The formula with M's contact term
+   follows the same rows with a mean absolute error of <<m:.1%>>.
+4. **So this agreement is no evidence that the heat takes the paths the formula assumes: something else has
+   to make up the difference, for example resistance in the narrow gap or rounder contacts.** With a local
+   gap in the gas correction, a jump length of <<j1:.2%>> of the particle diameter would bring the cell down
+   to the formula at a ratio of 1000, and <<j2:.2%>> at 100. For the six rows of LaNi4.7Al0.3 every input is
+   printed or recovered. With M's Eqs. 3 to 5, the formula weight as $M_s$ and the local gap as the length,
+   the cell lies <<g0:.1%>> to <<g1:.1%>> below the measurement. Taken alone, this candidate has the right
+   sign and is too large there. The page does not claim that it is the cause.""",
     a=D["c7_ratio_k10"] - 1, b=D["c7_ratio_k100"] - 1, c=D["c7_ratio_k1000"] - 1, lo=D["c10_excess_min"],
     hi=D["c10_excess_max"], n=D["c10_rows_above"], tot=len(rows), m=D["c9_mape_all"],
-    j1=D["c12_jump_k1000"], j2=D["c12_jump_k100"])
+    j1=D["c12_jump_k1000"], j2=D["c12_jump_k100"], g0=D["c20_gap_low"], g1=D["c20_gap_high"])
 
 # %% [markdown]
 # ### R1. The formula from the cell
@@ -601,16 +685,25 @@ strips along $z$ do not allow. Over the ratios 3 to 1000 the resolved cell excee
 <<e:.1%>> (at the lowest ratio), and its largest value relative to the upper bound is <<u:.3f>>. The sign follows from the bounds, for
 isotropic conduction with an adiabatic side wall and isothermal mid-planes; the size is the result.""",
     e=D["c6_min_excess"], u=D["c6_over_upper"])
+say("""The excess belongs to this shape. Near the contact the gas film is $r^2/(2B)$, at porosity 0.40
+<<x:.2f>> times that of a sphere. With $B = 1$ in the same outer cylinder (porosity <<p:.2f>>) the resolved
+cell lies <<a:.1%>> below the formula for porosity 0.40, with its exact $B$, at a ratio of 100 and
+<<b:.1%>> below at 1000. The two bodies share the outer cylinder, not the porosity, and these are two
+ratios.""", x=1 / B, p=1 - M.solid_fraction_inner(1.0) * F, a=D["c19_sphere_k100"], b=D["c19_sphere_k1000"])
 
 # %% [markdown]
 # ### R3. Growth with the conductivity ratio
 
 # %%
-fem_slope = (bracket(10000)[1] - bracket(1000)[1]) / (np.log(10) * B * F)
+per_log = np.log(10) * B * F
+slope_low = (bracket(10000)[0] - bracket(1000)[1]) / per_log
+slope_high = (bracket(10000)[1] - bracket(1000)[0]) / per_log
+assert slope_high < D["c8_slope_cell"] < slope_high + 0.05
 say("""Between ratios of $10^3$ and $10^4$ the slope $d(k_e/k_g)/d\\ln\\kappa$, in units of $Bf$, is <<f:.3f>> for the
-formula and <<c:.3f>> for the resolved cell (<<e:.3f>> by finite elements). The limits derived above are 2 and 4:
+formula and <<c:.2f>> for the resolved cell. The finite-element bounds at the two ratios allow <<s0:.2f>> to
+<<s1:.2f>>; the grid error at $10^4$ puts the pymrm value just above that. The limits derived above are 2 and 4:
 in the limit of a large ratio the cell grows twice as fast with $\\ln\\kappa$.""",
-    f=D["c8_slope_formula"], c=D["c8_slope_cell"], e=fem_slope)
+    f=D["c8_slope_formula"], c=D["c8_slope_cell"], s0=slope_low, s1=slope_high)
 
 # %% [markdown]
 # ### R4. The 39 printed rows
@@ -647,6 +740,15 @@ as figures, so the page cannot test it. The two printed tables give the errors a
     a=D["c9_mape_all"], b=D["c9_mape_T2"], c=D["c9_mape_T3"], n=D["c10_rows_above"], tot=len(rows),
     lo=D["c10_excess_min"], hi=D["c10_excess_max"], mean=D["c10_excess_mean"], r0=D["c10_ratio_min"],
     r1=D["c10_ratio_max"], f0=D["c10_factor_min"], f1=D["c10_factor_max"])
+i_err = int(np.argmax(np.abs(predicted / measured - 1)))
+assert i_err == int(np.argmin(k_cell / measured))
+kg = {f"{g}{end}": D[f"c21_kg_{g}_{name}"] for g in KG_SETS for end, name in ((0, "low"), (1, "high"))}
+say("""The largest error of the formula is <<e:.1%>>, on the <<mat>> row (<<d:.0f>> µm) where the cell has its
+smallest excess. With the fitted $B$ in the cell the smallest excess is <<g:.1%>>, still on <<n2>> of <<tot>> rows.
+The recovered $k_g^*$ are <<N20:.4f>> to <<N21:.4f>> W/m/K for nitrogen at 20 °C, <<Ar0:.4f>> to <<Ar1:.4f>> for
+argon at 20 to 25 °C and <<He0:.3f>> to <<He1:.3f>> for helium, to be compared with a property table.""",
+    e=D["c21_err_max"], mat=rows["material"][i_err], d=rows["d_p_um"][i_err], g=D["c21_fitB_min"],
+    n2=D["c21_fitB_rows"], tot=len(rows), **kg)
 
 # %% [markdown]
 # ### R5. The contact fraction taken as an area
@@ -662,8 +764,8 @@ for k in (100, 500, 1000):
     print(f"{k:6d}   {cell(k):17.3f}   {cell(k, **DISC):10.3f}  {cell(k, **DISC) - cell(k):6.3f}"
           f"   {zs(k, delta=M.DELTA) - zs(k):19.4f}   {D[f'c11_gain_k{k}']:9.1f}")
 say("""A disc of area fraction $\\delta$ adds <<a:.1f>> times the contact term of the formula at a ratio of 100 and
-<<b:.1f>> times at 1000. So $1.7\\times10^{-3}$ is a coefficient of the formula, as M's word "empirical" says, and
-not a contact area for a resolved model.""", a=D["c11_gain_k100"], b=D["c11_gain_k1000"])
+<<b:.1f>> times at 1000. So $1.7\\times10^{-3}$, the area share of a straight column in the formula, cannot be
+carried over unchanged as the contact area of a resolved cell. M calls it empirical (p. 6).""", a=D["c11_gain_k100"], b=D["c11_gain_k1000"])
 
 # %% [markdown]
 # ### R6. The rarefied gas in the narrow gap
@@ -687,13 +789,13 @@ plt.show()
 
 say("""The cell with a local gap falls to the formula at a jump length of <<a:.2e>>, <<b:.2e>> and <<c:.2e>> particle
 diameters for ratios of 100, 500 and 1000. For scale, M prints ranges of $\\alpha_c$ (p. 14) and particle sizes (Table 1) for its
-own powders. Their most favourable ends (largest $\\alpha_c$, largest particle; the pairing and 20 °C are
-CHOSEN) give a smallest jump length of <<j:.4f>> at 0.3 MPa. That is <<m:.2f>> times the crossing at a ratio of 100
-and the porosity <<e:.2f>> printed for LaNi5. The jump length falls as one over
-the pressure, so this minimum passes the crossing at <<p:.2f>> MPa. An effect of this size is thus not excluded for
+own powders. The ends that make the jump length smallest (largest $\\alpha_c$, largest particle; the pairing and
+20 °C are CHOSEN) give <<j:.4f>> at 0.3 MPa. That is <<m:.2f>> times the crossing at a ratio of 100
+and the porosity <<e:.2f>> printed for LaNi5. The crossing falls as the
+ratio rises, so for these powders in argon and nitrogen (ratios above <<k:.0f>>) the margin is larger. An effect of this size is thus not excluded for
 such powders at 0.3 MPa. The page cannot go further, because the measurements on them are not printed as numbers.""",
     a=D["c12_jump_k100"], b=D["c12_jump_k500"], c=D["c12_jump_k1000"], j=D["c13_jump_min"], m=D["c13_margin"],
-    e=t1["eps"].max(), p=0.3 * D["c13_margin"])
+    e=t1["eps"].max(), k=t1["k_s"].min() / max(D["c21_kg_N2_high"], D["c21_kg_Ar_high"]))
 
 # %% [markdown]
 # ### R7. What the tables say about the gas correction
@@ -708,6 +810,8 @@ display(rise)
 say("""On the data of Ref. 46 in Table 2 the formula has <<a:.3f>> to <<b:.3f>> of the measured rise
 (five series; <<c:.3f>> at the most favourable rounding of the printed digits). The statement is about these
 series: the authors' own powders cannot be tested from the article.""", a=D["c14_rise_min"], b=D["c14_rise_max"], c=D["c14_worst_corner"])
+say("""M prints no uncertainty for these measurements. In helium a measured rise smaller by <<a:.3f>> W/m/K
+(<<b:.1%>> of the reading) would bring the fraction to one third.""", a=D["c22_he_shift"], b=D["c22_he_share"])
 
 # %% [markdown]
 # **Which molar mass?** M does not say what $M_s$ is for an alloy. Table 2 has six pairs in which both beds
@@ -723,6 +827,8 @@ say("""Of the three readings tried, the formula weight of LaNi4.7Al0.3 (<<m:.1f>
 <<w:.1%>> of $k_g$, so the count is close to its edge there.""", m=M_LANI, n=len(overlaps["formula weight"]),
     a=D["c15_pairs"], b=sum(x >= 0 for x in overlaps["mean atomic mass"].values()),
     c=sum(x >= 0 for x in overlaps["no correction"].values()), w=min(overlaps["formula weight"].values()))
+say("""Any $M_s$ of <<lo:.0f>> to <<hi:.0f>> g/mol for LaNi4.7Al0.3 gives <<a>> of <<n>> pairs.""",
+    lo=D["c15_ms_low"], hi=D["c15_ms_high"], a=D["c15_pairs"], n=len(overlaps["formula weight"]))
 
 audit = M.error_audit(rows, MODELS)
 say("""**Printed errors.** Of the <<n>> printed relative errors, <<b>> lie outside what the rounding of their row allows:
@@ -740,7 +846,7 @@ for a in audit:
 #
 # **Against finite elements.** The second route shares the geometry of K Eq. 8 and the boundary conditions with
 # pymrm, and no operator, grid or face rule. Its temperature solution bounds the conductivity from above
-# and its stream function from below, up to the quadrature and the curved element edges.
+# and its stream function from below, up to the quadrature and the curved element edges. It is a check only.
 #
 # **Grid.** Orders are self-convergence orders, from successive differences of three grids; the orders
 # against the finite-element value are printed beside them. The window in the claims applies to the last
@@ -766,13 +872,14 @@ for k in KAPPAS:
 say("""The Richardson limits agree with the finite-element temperature solution within 2e-5 (here <<g:.1e>>), and the two
 finite-element bounds are less than 1e-3 apart (relative, here <<w:.1e>>). The finite-element lower bound alone lies <<e:.1%>> or more
 above the formula at ratios of 3, 10, 100 and 1000, so the excess does not rest on pymrm. At a ratio of
-$10^4$, used in R3 only, the grid is not yet in its asymptotic range: n = <<n>> is <<h:.1e>> above the finite elements.
+$10^4$, used in R3 only, the grid is not yet in its asymptotic range: n = <<n>> is <<h:.1e>> above the
+finite-element upper bound, and the two bounds are <<w4:.1e>> apart there.
 
 Two identities hold by construction in exact arithmetic: the heat flow is the same through every $z$ plane, and
 $T(z) + T(2-z) = 1$. They show the round-off of the solve, below 1e-8 (here <<s:.0e>> and <<t:.0e>>); the last grid
 difference is more than 1000 times larger.""",
     g=max(D[f"c5_limit_gap_k{k}"] for k in KAPPAS), w=D["c6_bracket_width"], e=D["c6_fem_lower_excess"],
-    n=N_POINT, h=cell(10000) / bracket(10000)[1] - 1, s=D["c4_flux_spread"], t=D["c4_antisymmetry"])
+    n=N_POINT, h=cell(10000) / bracket(10000)[1] - 1, w4=bracket(10000)[1] / bracket(10000)[0] - 1, s=D["c4_flux_spread"], t=D["c4_antisymmetry"])
 
 # %% [markdown]
 # **An interface that cuts cells.** The harmonic mean of two cell-centre conductivities is the right face value
@@ -813,7 +920,7 @@ second route both show it.""",
 # fixed.
 
 # %%
-RULE = "threshold CHOSEN before the run"
+RULE = "threshold CHOSEN before the page was run, with the plan's values known"
 AFTER = "threshold CHOSEN after the first run"
 bounds = {
     "c1_strip_gap": dict(max=1e-10, basis="tolerance"), "c2_porosity_gap": dict(max=1e-10, basis="tolerance"),
@@ -839,11 +946,15 @@ for k, low, window in zip((100, 500, 1000), (3, 10, 10), ((6.5e-3, 7.2e-3), (1.7
     bounds[f"c12_jump_k{k}"] = dict(min=window[0], max=window[1], basis="chosen", note=RULE)
 values = {f"c7_cell_k{k}": 1e-3 for k in KAPPAS} | {n: 0.01 for n in (
     "c9_mape_T2", "c9_mape_T3", "c10_excess_max", "c10_excess_mean", "c10_ratio_min", "c10_ratio_max",
-    "c10_factor_min", "c10_factor_max", "c13_jump_min", "c14_rise_min", "c14_rise_max")} | {
+    "c10_factor_min", "c10_factor_max", "c13_jump_min", "c14_rise_min", "c14_rise_max", "c7_excess_k100",
+    "c9_mape_default", "c15_ms_low", "c15_ms_high", "c19_sphere_k100", "c19_sphere_k1000", "c20_gap_low",
+    "c20_gap_high", "c21_err_max", "c21_fitB_min", "c22_he_shift", "c22_he_share",
+    *(f"c21_kg_{g}_{e}" for g in KG_SETS for e in ("low", "high")))} | {
     n: 0.03 for n in ("c18_order_k100", "c18_order_k1000", "c18_error_k100", "c18_error_k1000", "c18_error_ignoring")}
 exacts = {"c10_rows_above": dict(margin=np.abs(k_cell / measured - 1).min(), min_margin=0.05),
           "c15_pairs": dict(margin=min(abs(x) for x in overlaps["formula weight"].values()), min_margin=1e-6),
-          "c16_outside": dict(margin=min(abs(a["excess"]) for a in audit), min_margin=1e-6), "c16_cells": {}}
+          "c16_outside": dict(margin=min(abs(a["excess"]) for a in audit), min_margin=1e-6), "c16_cells": {},
+          "c21_fitB_rows": dict(margin=np.abs(k_cell_fit / measured - 1).min(), min_margin=0.05)}
 for name, x in D.items():
     if name in bounds:
         claims.bound(name, x, **bounds[name])
@@ -852,6 +963,11 @@ for name, x in D.items():
     else:
         claims.exact(name, int(x), **exacts[name])
 print(f"{len(claims.metrics)} claims; margins of the counts: " + ", ".join(f"{k} {v['margin']:.1e}" for k, v in exacts.items() if v))
+print("thresholds chosen after the first run: " + ", ".join(n for n, v in bounds.items() if v.get("note") == AFTER))
+# numbers typed in the description, the opening and Reuse
+for literal, name in (("44.5 %", "c7_excess_k100"), ("21 %", "c10_excess_min"), ("79 %", "c10_excess_max"),
+                      ("39", "c10_rows_above"), ("6.3 %", "c9_mape_all"), ("7.5 %", "c9_mape_default")):
+    claims.says(literal, name)
 
 # %% [markdown]
 # ### Break table
@@ -870,21 +986,26 @@ BREAKS = [
     ("a gas film resistance (j = 0.01) in the cell", lambda: study_curve(jump=0.01)),
     ("inner cylinder weighted with 1 - eps in the upper bound", lambda: study_curve(weight="linear")),
     ("no sideways conduction in the cell", lambda: study_headline(lateral=False) | study_growth(lateral=False)
-     | study_cell_rows(lateral=False) | study_factors(lateral=False)),
+     | study_cell_rows(lateral=False, n=64) | study_factors(lateral=False)),
     ("inner cylinder weighted with 1 - eps in the formula", lambda: study_growth(weight="linear")),
-    ("the ZBS column scored instead of Eq. 7", lambda: study_formula_rows("ZBS") | study_rise("ZBS")),
+    ("the ZBS column scored instead of Eq. 7", lambda: study_formula_rows("ZBS") | study_rise("ZBS")
+     | study_default("ZBS")),
     ("the Yagi-Kunii column scored instead of Eq. 7", lambda: study_formula_rows("YK")),
-    ("contact term dropped when the prediction is recomputed", lambda: study_identity(delta=0.0)),
-    ("k_g* 40 % lower in the cell", lambda: study_cell_rows(k_scale=0.6)),
+    ("contact term dropped when the prediction is recomputed", lambda: study_identity(delta=0.0) | study_kg(delta=0.0)),
+    ("k_g* 40 % lower in the cell", lambda: study_cell_rows(k_scale=0.6, n=64) | study_fit_cell(k_scale=0.6, n=64)),
     ("disc radius delta instead of sqrt(delta)", lambda: study_disc(radius=M.DELTA)),
-    ("jump length per particle radius", lambda: study_crossing(jump_scale=2.0)),
+    ("jump length per particle radius", lambda: study_crossing(jump_scale=2.0, n=64)),
     ("full accommodation (alpha = 1)", lambda: study_powders(alpha=1.0)),
-    ("mean atomic mass as M_s", lambda: study_pairs(M_LANI / 6)),
+    ("sensitivity: mean atomic mass as M_s", lambda: study_pairs(M_LANI / 6) | study_gap(M_LANI / 6, n=64)),
     ("no gas correction in the pair test", lambda: study_pairs(None)),
     ("0.278 read as 0.378", lambda: study_audit(repair=True)),
     ("the MS column left out of the audit", lambda: study_audit(models=[m for m in MODELS if m != "MS"])),
     ("exponent 1 instead of 10/9 in the fit of B", lambda: study_fit(m=1.0)),
     ("segment resistance where the harmonic mean is measured", lambda: study_face(face_mean="segment")),
+    ("a jump length of 1e-4 in the pymrm route only", lambda: study_ladder(jump=1e-4)),
+    ("sensitivity: exact B in place of B = 1", lambda: study_sphere(b=B)),
+    ("sensitivity: HWT 5800 molar mass window 56 to 150 g/mol", lambda: study_mass_range(unknown=(56.0, 150.0))),
+    ("sensitivity: HWT 5800 molar mass window 200 to 610 g/mol", lambda: study_mass_range(unknown=(200.0, 610.0))),
 ]
 claims.define_rows([label for label, _ in BREAKS])
 caught = set()
@@ -915,11 +1036,13 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # %% [markdown]
 # ## Reuse
 #
-# - **As a correlation**, use `zs_conductivity(kappa, eps)` from `model.py`. On the rows of Tables 2 and 3 its error is
-#   that of the table in R4. K states that it underpredicts above a ratio of $10^3$ (p. 7).
+# - **As a correlation**, use `zs_conductivity` from `model.py`. The errors in R4 belong to M's form,
+#   `zs_conductivity(kappa, eps, shape_fit(eps), DELTA)` with the corrected gas conductivity; the default
+#   call (exact $B$, no contact) has a mean absolute error of 7.5 % on the same rows. K states that the
+#   formula underpredicts above a ratio of $10^3$ (p. 7).
 # - **Do not put the contact fraction into a resolved model as an area** (R5).
-# - **A resolved model of a contact needs the local gas gap.** With uniform gas the cell overestimates every
-#   measured row used here (R4), and a small jump length moves the result strongly (R6).
+# - **This cell with uniform gas overestimates every measured row used here** (R4). A small jump length in
+#   the narrow gap (R6) or a rounder contact (R2) moves the result strongly.
 # - **For another geometry** with an interface that cuts cells, take the two rules of `UnitCell`: put faces on the
 #   interface where the film is thin, and use the series resistance of the segment between cell centres.
 # - Limits: no radiation, no flow, ratios of at least 1, porosity 0.40 for the single numbers.

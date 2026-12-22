@@ -6,10 +6,12 @@ to 8 and 14. The strip integral, the bounds, the two-dimensional solutions and t
 page's own. No plotting and no data loading here.
 """
 
+from functools import lru_cache
+
 import numpy as np
 import scipy.sparse as sps
 from scipy.integrate import quad
-from scipy.sparse.linalg import spsolve
+from scipy.sparse.linalg import splu, spsolve
 
 from pymrm import construct_div, construct_grad
 from pymrm.checks import find_roots
@@ -249,7 +251,11 @@ class UnitCell:
         if lateral:
             jac = jac + self.div_r @ sps.diags_array(k_r.ravel(), format="csc") @ self.grad_r
         rhs = -(self.div_z @ (k_z @ self.grad_z_bc)).toarray().ravel()
-        temp = spsolve(jac.astype(dtype), rhs.astype(dtype)).astype(float)
+        if dtype is float:      # symmetric ordering: faster than the default on this pattern
+            temp = splu(jac, permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0.0,
+                        options={"SymmetricMode": True}).solve(rhs)
+        else:
+            temp = spsolve(jac.astype(dtype), rhs.astype(dtype)).astype(float)
         flux = -(k_z @ (self.grad_z @ temp + self.grad_z_bc.toarray().ravel())).reshape(self.shape[0], -1)
         flow = (flux * np.diff(self.r_f**2)[:, None]).sum(0)         # times pi
         temp = temp.reshape(self.shape)
@@ -274,6 +280,8 @@ def crossing_jump(kappa, eps, n=128, jump_scale=1.0):
 
 
 # ---------------------------------------------------------------------------------------------------
+# Check only. Plain NumPy and SciPy on purpose, so that it shares no operator, grid or face rule with
+# UnitCell. The page's results come from UnitCell; do not copy this as a pymrm pattern.
 # Second route: biquadratic finite elements fitted to the interface, z in [0, 1]
 # ---------------------------------------------------------------------------------------------------
 def _element_tables(n_gauss):
@@ -405,10 +413,11 @@ def jump_length(alpha, mfp, d):
     return 2 * (2 - alpha) * mfp / (alpha * d)
 
 
-def gas_conductivity(k_s, eps, predicted):
+@lru_cache(maxsize=None)
+def gas_conductivity(k_s, eps, predicted, delta=DELTA):
     """The corrected gas conductivity ``k_g*`` that returns a printed prediction through M Eq. 7."""
     b = shape_fit(eps)
-    return single_root(lambda k: k * zs_conductivity(k_s / k, eps, b, DELTA) - predicted, 1e-3, 1.9,
+    return single_root(lambda k: k * zs_conductivity(k_s / k, eps, b, delta) - predicted, 1e-3, 1.9,
                        n_scan=12, xtol=1e-14)
 
 

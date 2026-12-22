@@ -51,8 +51,8 @@ origin_not_consulted:
     container: "Int. J. Hydrogen Energy 23, 107-114"
     note: "Not on disk; its measurements are read second hand from Table 2 of Mou et al."
 
-pymrm_min_version: "3.4.0"
-runtime_seconds: 120
+pymrm_min_version: "3.4.1"
+runtime_seconds: 75
 datasets:
   - mou2025-table1.csv
   - mou2025-table2.csv
