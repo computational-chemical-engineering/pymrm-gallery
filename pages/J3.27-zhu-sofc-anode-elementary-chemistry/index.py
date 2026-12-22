@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Zhu et al. (2005): what the reforming kinetics are worth in a solid-oxide fuel cell anode"
-# description: "A solid-oxide fuel cell anode with 42 elementary surface steps on nickel, dusty-gas transport and a 5 cm fuel channel, rebuilt from the paper. Elementary kinetics and equilibrated reforming give nearly the same total current there because the fuel is almost used up; halfway along the channel they differ by a tenth."
+# description: "A solid-oxide fuel cell anode with 42 elementary surface steps on nickel, dusty-gas transport and a 5 cm fuel channel, rebuilt from the paper. Elementary kinetics and equilibrated reforming give nearly the same total current there because the fuel is almost used up; up to halfway along the channel, equilibrium delivers a tenth more."
 # categories: [sec:J, struct:S2, struct:S3, struct:S9, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -31,15 +31,13 @@
 # reactions, dusty-gas transport and a 5 cm fuel channel, and compare it with a limit in which reforming and
 # water-gas shift are so fast that the gas is in chemical equilibrium everywhere in the anode ("equilibrium" below).
 #
-# **Zhu et al. find the cell performance "quite similar" with elementary kinetics and at equilibrium (800 °C, 0.5 V,
-# 5 cm channel), and the reason is that the fuel runs out: their efficiency of 39.2 % already uses 95 to 96 % of the
-# charge in the fuel, so no reforming model can add more than 5.4 %. In a shorter cell the kinetics count: up to
-# 2.4 cm, the two current curves drawn in the paper's Fig. 8 have delivered 10 % more current at equilibrium than with
-# the kinetics, and this page's model gives the same 10 %, with 73 % of the charge used. The authors say themselves
-# that the fuel is mostly consumed at the exit and that the local profiles differ; the page adds the numbers. The 10 %
-# holds for the same cell constants in both cases and the printed catalyst area: with twice that area it is 7 %, with
-# half of it 16 %, and an equilibrium model with refitted diffusivities can follow the kinetic current, though not the
-# methane in the channel.**
+# **Zhu et al. find the cell performance "quite similar" with 42 elementary steps and with reforming at equilibrium
+# (800 °C, 0.5 V, 5 cm channel). The reason is that the fuel runs out: their efficiency of 39.2 % already uses about
+# 95 % of the charge in the fuel, so 5.4 % is the most that faster reforming can add. In a channel of half that length
+# the kinetics count: up to 2.4 cm, equilibrium delivers 1.10 times the current, both on the curves drawn in the
+# paper's Fig. 8 and in this page's model. The number depends on the nickel surface area: it is 1.07 with twice the
+# printed area and 1.16 with half of it. The authors say themselves that the fuel is mostly consumed at the exit and
+# that the local profiles differ; the page adds the numbers.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -111,8 +109,8 @@ def say(text, **v):
 # be looked for before the fuel runs out.
 #
 # There are no measurements for this reforming cell. Figs. 5, 6 and 8 are model curves. The cell data in the paper
-# (Fig. 4, upper panel) are for mixtures of hydrogen and steam; the paper validates the reaction mechanism on other
-# reactors.
+# (Fig. 4, upper panel) are for mixtures of hydrogen and steam; the paper reports validation of the mechanism in
+# monoliths and in porous Ni-YSZ anode structures (p. A2433), not in a working cell.
 
 # %% [markdown]
 # ## The published model
@@ -159,7 +157,9 @@ def say(text, **v):
 #
 # **CHOSEN by the page, because the paper does not print them:**
 #
-# - binary diffusivities by the Fuller correlation with the volumes of page `A4.5`, not scaled to the paper's curves;
+# - binary diffusivities by the Fuller correlation with the volumes of page `A4.5`, taken at the local pressure
+#   ($D_{kl} \propto 1/p$), not scaled. The paper refers to "standard expressions derived from kinetic theory"
+#   (p. A2429), which have this dependence;
 # - gas viscosity 4e-4 g/(cm s); oxygen at 0.21 atm, uniform;
 # - standard potential, equilibrium constants and heats of oxidation from the NIST rows of page `D3.8`, at 800 °C;
 # - sticking coefficients $\gamma$ of Table I used as $\gamma/(1-\gamma/2)$, the usual correction for a surface that
@@ -175,6 +175,10 @@ def say(text, **v):
 # The acceptance windows below were set before the page was run, but after planning runs of the same model had shown
 # the values. They separate the readings tested here; they are not blind predictions. Two readings, the sticking factor
 # and the leakage in the channel, were chosen because the drawn curves follow them.
+#
+# The refit with free diffusivities was added after the first run. Its two windows (methane off by more than 0.02, end
+# points of Fig. 4 below 0.7 of the drawn ones) were set with the value known, and so was the bound 1e-5 on the
+# Jacobian mismatch, which measures the error of the central differences.
 #
 # **Assumptions of the paper kept here:** only H₂ gives charge; uniform temperature and pressure in the channel; no
 # coke and no nickel oxide. The paper chooses conditions where coking is not a primary concern (p. A2433); the page
@@ -270,7 +274,7 @@ anode = M.AnodeFV(cell, M.SurfaceMechanism(), 40)
 at_test = anode.solve(M.TEST_GAS, 0.5)
 jac = check_jacobian(lambda z: anode.residual(z, M.TEST_GAS, e_cell=0.5), anode.z * 1.01)
 print(f"test gas, n = 40: i = {at_test['i']:.6f} A/cm2, pressure rise {at_test['dp']:.4f} kPa")
-print(f"Jacobian against central differences: largest relative mismatch below 1e-6 (here {jac['max_rel_error']:.1e})")
+print(f"Jacobian against central differences: largest relative mismatch below 1e-5 (here {jac['max_rel_error']:.1e})")
 
 # %% [markdown]
 # ## Results
@@ -338,14 +342,27 @@ def button_cell(x_h2, e_cell, chemistry, d_scale=1.0):
     return M.AnodeFV(make_cell(d_scale=d_scale), chemistry, 40).solve(np.array([x_h2, 0, 1 - x_h2, 0, 0]), e_cell)["i"]
 
 
-B["r2_i25"] = button_cell(0.25, 0.22, M.NoReaction())
-B["r2_i50"] = button_cell(0.50, 0.03, M.NoReaction())
+# Where the curves of Fig. 4 end, read from the figure by eye to about 0.05 A/cm2: (H2 fraction, V) -> A/cm2
+DRAWN_ENDS = {(0.25, 0.22): 2.58, (0.50, 0.03): 4.95, (0.75, 0.0): 6.8, (0.98, 0.02): 7.7}      # computed, lower panel
+MEASURED_END = (0.20, 0.14, 1.25)                                                               # measured, upper panel
+
+
+def end_points(d_scale=1.0):
+    """The model at the ends of the four computed curves and of the measured curve at 20 % H2."""
+    names = ("r2_i25", "r2_i50", "r2_i75", "r2_i98", "r2_m20")
+    return {k: button_cell(*at, M.NoReaction(), d_scale) for k, at in zip(names, [*DRAWN_ENDS, MEASURED_END[:2]])}
+
+
+B.update(end_points())
 B["r2_blind"] = abs(button_cell(0.25, 0.22, M.SurfaceMechanism()) / B["r2_i25"] - 1)
-say("At the voltages where the drawn curves of Fig. 4 end, the model gives <<a:.2f>> A/cm² (25 % H₂, 0.22 V) and "
-    "<<b:.2f>> A/cm² (50 % H₂, 0.03 V). The curves are drawn to about 2.6 and 4.95 A/cm² (read by eye), so the unscaled "
-    "Fuller diffusivities are somewhat high for this figure, and by a different amount for the two mixtures. They "
-    "are not adjusted.\n\nWith and without the 42 steps the current is the same, to below 1e-8 (here <<c:.0e>>): an "
-    "identity for a gas without carbon.", a=B["r2_i25"], b=B["r2_i50"], c=B["r2_blind"])
+drawn4 = list(DRAWN_ENDS.values())
+say("At the voltages where the four computed curves of Fig. 4 end, the model gives <<a:.2f>> A/cm² (25 % H₂, 0.22 V), "
+    "<<b:.2f>> (50 %, 0.03 V), <<c:.2f>> (75 %, 0 V) and <<d:.2f>> (98 %, 0.02 V). The curves are drawn to about "
+    "<<e>>, <<f>>, <<g>> and <<h>> A/cm² (read by eye, about 0.05); the largest difference is <<m:.2f>>. The Fuller "
+    "diffusivities are not scaled.\n\nWith and without the 42 steps the current is the same, to below 1e-8 (here "
+    "<<n:.0e>>): an identity for a gas without carbon.", a=B["r2_i25"], b=B["r2_i50"], c=B["r2_i75"], d=B["r2_i98"],
+    e=drawn4[0], f=drawn4[1], g=drawn4[2], h=drawn4[3], n=B["r2_blind"],
+    m=max(abs(B[k] - v) for k, v in zip(("r2_i25", "r2_i50", "r2_i75", "r2_i98"), drawn4)))
 
 # %% [markdown]
 # ### R3: the 5 cm channel against the printed numbers and Figs. 6 and 8
@@ -393,6 +410,7 @@ B.update(c5_eff=base["eff"], c6_e_wall=base["e_wall"], c6_dp=base["dp"], c7_spec
 C5_SET = ("sticking as printed", "diffusivities x 0.85", "diffusivities x 1.15", "no leakage in the channel")
 effs = [base["eff"]] + [CASES[k]["eff"] for k in C5_SET]
 B["c5_low"], B["c5_high"] = min(effs), max(effs)
+B["c5_25c"] = 100 * stream.charge * 0.5 / stream.heat_25c * base["util"]
 B["r3_i_exit"], B["r3_dp_in"], B["r3_dp_out"] = prof["i"][-1], prof["dp"][0], prof["dp"][-1]
 
 # %%
@@ -406,10 +424,12 @@ def feed_gap(ch4):
 
 
 B["c4_gap"] = feed_gap(0.6)
-say("**Without any fitted number the channel gives an efficiency of <<e:.2f>> %; the paper prints 39.2 %.** Over the "
-    "readings of what the paper does not print (sticking, diffusivities ±15 %, leakage) it lies between <<lo:.2f>> and "
-    "<<hi:.2f>> %. The exit current is <<ix:.2f>> A/cm² (printed: about 0.2), and the pressure rise falls from "
-    "<<p0:.1f>> to <<p5:.1f>> kPa (printed: around 12,000 Pa near the entrance and around 1000 Pa near the exit).\n\n"
+say("**Without any fitted number the channel gives an efficiency of <<e:.2f>> %; the paper prints 39.2 %.** With the heats "
+    "of oxidation at 25 °C instead of 800 °C it is <<e25:.2f>> %, just outside the window of 0.5 points set for this "
+    "comparison. Changing one reading at a time (sticking, diffusivities ±15 %, leakage) gives <<lo:.2f>> to <<hi:.2f>> "
+    "%. The test is weak: all fuel used would give <<cap:.1f>> %. The exit current is <<ix:.2f>> A/cm² (printed: about "
+    "0.2), and the pressure rise falls from <<p0:.1f>> to <<p5:.1f>> kPa (printed: around 12,000 Pa near the entrance "
+    "and around 1000 Pa near the exit).\n\n"
     "The inlet gas is indeed close to the equilibrium of 60 % CH₄ and 40 % H₂O, as the paper says (p. A2436): H₂ "
     "<<h:.3f>>, CH₄ <<m:.3f>>, CO <<c:.3f>> against 0.66, 0.12, 0.22.\n\n"
     "The drawn curves tell the sticking readings apart. With the factor $1/(1-\\gamma/2)$ all five species of Fig. 8 lie "
@@ -419,7 +439,8 @@ say("**Without any fitted number the channel gives an efficiency of <<e:.2f>> %;
     "statements compare the listed readings only; other changes of the constants could follow the curves as well.\n\n"
     "The current of Fig. 8 is followed to <<ir:.3f>> A/cm² (reading error 0.02), better with the coefficients as "
     "printed (<<ip:.3f>>): the figure does not favour one reading on every curve.",
-    e=B["c5_eff"], lo=B["c5_low"], hi=B["c5_high"], ix=B["r3_i_exit"], p0=B["r3_dp_in"], p5=B["r3_dp_out"],
+    e=B["c5_eff"], e25=B["c5_25c"], cap=100 * stream.charge * 0.5 / stream.heat, lo=B["c5_low"],
+    hi=B["c5_high"], ix=B["r3_i_exit"], p0=B["r3_dp_in"], p5=B["r3_dp_out"],
     h=feed_60_40[0], m=feed_60_40[1], c=feed_60_40[4], s=B["c7_species"], co=B["c7_plain_co"],
     l=CASES["no leakage in the channel"]["e_wall"], l0=B["c6_e_wall"], ir=B["r3_i_rms"],
     ip=CASES["sticking as printed"]["i"])
@@ -450,8 +471,8 @@ for curve, key, colour in (("Erev_channel_V", "e_channel", "C4"), ("Erev_interfa
     tw.plot(d.x_cm[::3], d.value[::3], "o", ms=3.5, mfc="none", color=colour)
     tw.plot(prof["x"][1:], prof[key][1:], color=colour, label=curve.replace("_V", "").replace("Erev_", "E rev, "))
 tw.set(ylabel="V", ylim=(0.4, 1.2))
-for a in ax[:2]:
-    a.legend(fontsize=8)
+ax[0].legend(fontsize=8)
+ax[1].legend(fontsize=8, loc="center right", bbox_to_anchor=(1.0, 0.63))
 h1, l1 = ax[2].get_legend_handles_labels()
 h2, l2 = tw.get_legend_handles_labels()
 ax[2].legend(h1 + h2, l1 + l2, fontsize=8, loc="lower left")
@@ -504,8 +525,8 @@ assert len(_roots) == 1
 B["r4_local_one"] = _roots[0]
 B["r4_u_none"] = stream.utilisation(ref["none"].charge(5.0))
 B["r4_u_shift"] = stream.utilisation(ref["shift"].charge(5.0))
-say("**The cap (paper's numbers only).** The feed carries <<q:.3f>> A. An efficiency between 39.15 and 39.25 % uses "
-    "<<ul:.3f>> to <<uh:.3f>> of it (heats of oxidation at 25 °C and at 800 °C). No anode model can add more than "
+say("**The cap (the paper's numbers and NIST heats of oxidation).** The feed carries <<q:.3f>> A. An efficiency "
+    "between 39.15 and 39.25 % uses <<ul:.3f>> to <<uh:.3f>> of it (heats of oxidation at 25 °C and at 800 °C). No anode model can add more than "
     "<<cl:.1f>> to <<ch:.2f>> %.\n\n"
     "**The drawn curves (no model).** Integrating the two current curves of Fig. 8, equilibrium has delivered "
     "<<dp:.3f>> times the kinetic charge at <<dx:.2f>> cm, where the kinetic case has used <<du:.0%>> of the fuel "
@@ -572,7 +593,7 @@ def area_flip(key, level):
 
 
 B["flip_peak"], B["flip_exit"] = area_flip("peak", 1.08), area_flip("exit", 1.05)
-FLIP = [M.channel_case(make_cell, DATA, limit=eq, area_scale=B[k])[m] for k, m in (("flip_peak", "peak"), ("flip_exit", "exit"))]
+FLIP = [M.channel_case(make_cell, DATA, limit=eq, area_scale=B[k]) for k in ("flip_peak", "flip_exit")]
 TIMES["own K and catalyst area"] = time.time() - _t
 say("Over the <<n>> readings of unprinted inputs and the two exchange constants (halved and doubled, although printed) "
     "in the table above, and with Table I's own equilibrium constants in the equilibrium case (<<ok:.3f>>, exit "
@@ -585,16 +606,17 @@ say("Over the <<n>> readings of unprinted inputs and the two exchange constants 
     "<<r1:.4f>> and <<r2:.4f>>.",
     n=len(UNPRINTED), ok=B["r4_own_peak"], oe=B["r4_own_exit"], a=B["alt_peak_min"], b=B["alt_peak_max"],
     c=B["alt_exit_min"], d=B["alt_exit_max"], do=100 * abs(B["r4_own_exit"] - B["c8_exit"]), h=half["peak"],
-    he=half["exit"], t=twice["peak"], te=twice["exit"], f1=B["flip_peak"], f2=B["flip_exit"], r1=FLIP[0], r2=FLIP[1])
+    he=half["exit"], t=twice["peak"], te=twice["exit"], f1=B["flip_peak"], f2=B["flip_exit"], r1=FLIP[0]["peak"],
+    r2=FLIP[1]["exit"])
 
 # %%
 _t = time.time()
 
 
-def refit(target, n_par=2):
+def refit(target, n_par=2, start=None):
     """Refit factors on i*_H2, i*_O2 (and the diffusivities) in the equilibrium case to a current profile."""
     return M.refit_equilibrium(lambda a, b, d=1.0: make_cell(i_h2_scale=a, i_o2_scale=b, d_scale=d), stream, target,
-                               None, n_par)
+                               start, n_par)
 
 
 def methane_miss(run, gas):
@@ -607,19 +629,42 @@ fit3, _, B["c13_three"], run3 = refit(prof["i"], 3)
 B["c13_d"], B["c13_ch4"] = fit3[2], methane_miss(run3, prof["gas"])
 B["c13_peak2"], _, _ = M.ratio_peak(run2, prof)
 B["c13_peak3"], _, B["c13_exit3"] = M.ratio_peak(run3, prof)
+
+
+def refitted_ends(d_scale):
+    """Fig. 4 with the refitted exchange constants and a factor on the diffusivities, by the initial-value route."""
+    def end(x_h2, volt, **kw):
+        gas = np.array([[x_h2, 0, 1 - x_h2, 0, 0]])
+        return float(M.limit_anode(make_cell(d_scale=d_scale, **kw), gas, volt, "none")[0][0])
+    out = {k: end(*at, i_h2_scale=fit3[0], i_o2_scale=fit3[1]) for k, at in zip(("c13_f25", "c13_f50"), DRAWN_ENDS)}
+    out["c13_fig4"] = max(out["c13_f25"] / drawn4[0], out["c13_f50"] / drawn4[1])
+    out["c13_m20"] = end(*MEASURED_END[:2])
+    return out
+
+
+B.update(refitted_ends(fit3[2]))
+CASES["refitted diffusivities"] = M.channel_case(make_cell, DATA, d_scale=fit3[2])
+B["c13_both"] = CASES["refitted diffusivities"]["peak"]
+assert fit2[0] > 100
 TIMES["refits"] = time.time() - _t
 say("**Can other constants hide the difference?** Fitted to the kinetic current profile, the equilibrium case with free "
     "exchange constants $i^*_{H_2}$ and $i^*_{O_2}$ goes from <<b:.3f>> to <<a:.3f>> A/cm² (rms; reading error of the "
-    "figure 0.02), so two electrochemical constants cannot do it. The constant $i^*_{H_2}$ runs to the upper bound of the "
-    "search (<<h:.0f>> times its value): beyond that the anode overpotential no longer matters.\n\n"
-    "**With the diffusivities free as well, they can.** With diffusivities <<d:.2f>> times the Fuller values the "
-    "equilibrium case follows the kinetic current to <<t:.3f>> A/cm², within the reading error, and the excess is gone "
-    "(largest ratio <<p3:.3f>>, exit <<e3:.3f>>). The current alone therefore does not show which reforming model is "
-    "right unless the diffusivities are known independently. The gas does: this refitted "
-    "case misses the methane in the channel by <<m:.3f>> (rms mole fraction), against a reading error of 0.003. The "
-    "catalyst area does not enter the equilibrium case.",
+    "figure 0.02), so two electrochemical constants cannot do it. The constant $i^*_{H_2}$ grows to more than 100 "
+    "times its value (here <<h:.0f>>) and is not determined: the anode overpotential no longer matters there.\n\n"
+    "**With the diffusivities free as well they can, but the paper's own Fig. 4 excludes it.** With diffusivities "
+    "<<d:.2f>> times the Fuller values the equilibrium case follows the kinetic current to <<t:.3f>> A/cm², within the "
+    "reading error, and the excess is gone (largest ratio <<p3:.3f>>, exit <<e3:.3f>>). With these constants the computed "
+    "curves of Fig. 4 would end at <<f25:.2f>> and <<f50:.2f>> A/cm² (25 and 50 % H₂) instead of the drawn <<d25>> and "
+    "<<d50>>, and the paper uses the \"physical and electrochemical parameters of this MEA model\" for the channel too "
+    "(p. A2435). The refitted case also misses the methane in the channel by <<m:.3f>> (rms mole fraction; reading error "
+    "0.003). With the factor <<d:.2f>> in both cases the largest ratio is <<both:.3f>>.\n\n"
+    "For a real cell the question is more open: the measured curves in the upper panel of Fig. 4 end at lower currents "
+    "than the computed ones (about <<m0>> A/cm² at 20 % H₂, read by eye; the model gives <<m1:.2f>> with the Fuller values "
+    "and <<m2:.2f>> with <<d:.2f>> times these). A measured current profile alone therefore identifies the reforming "
+    "model only when the diffusivities are known independently.",
     b=B["c13_before"], a=B["c13_after"], h=fit2[0], d=fit3[2], t=B["c13_three"], p3=B["c13_peak3"], e3=B["c13_exit3"],
-    m=B["c13_ch4"])
+    m=B["c13_ch4"], f25=B["c13_f25"], f50=B["c13_f50"], d25=drawn4[0], d50=drawn4[1], both=B["c13_both"],
+    m0=MEASURED_END[2], m1=B["r2_m20"], m2=B["c13_m20"])
 
 # %% [markdown]
 # ### R5: why the kinetics count, and where
@@ -732,8 +777,8 @@ def long_efficiencies(length=25.0):
 B.update(long_efficiencies())
 say("The kinetic case gives <<k:.2f>> %. The equilibrium case gives <<n:.2f>> % with NIST constants and <<o:.2f>> % with "
     "the constants implied by Table I. **The sign of the difference depends on which constants are used**, so at these "
-    "conditions it shows the inconsistency of R1 and not the value of the kinetics. It is also a reminder that "
-    "equilibrium is not an upper bound on the kinetic case unless both rest on the same thermodynamics.",
+    "conditions it shows the inconsistency of R1 and not the value of the kinetics. Equilibrium is "
+    "therefore not automatically an upper bound on the kinetic case.",
     k=B["r7_kin"], n=B["r7_nist"], o=B["r7_own"])
 
 # %% [markdown]
@@ -824,7 +869,7 @@ B["jac_err"] = jacobian_gap()
 flux = at_test["flux"] @ M.ELEMENTS.T * 2 * M.F * cell.ct / at_test["i"]
 B["id_elements"] = np.abs(flux - np.array([0.0, 0.0, -1.0])).max()
 B["id_eff"] = abs(base["eff"] / 100 / (CHECK["eff_cap_0p5"] * base["util"]) - 1)
-scaled = M.channel_case(make_cell, DATA, length=10.0, u0=60.0, limit=eq)
+scaled = M.channel_case(make_cell, DATA, length=10.0, u0=60.0)
 B["id_length"] = abs(scaled["util"] / one["util"] - 1)
 B["restarts"] = sum(c["restarts"] for c in [base, scaled, *CASES.values()]) + long_kin.restarts
 print(f"no reaction, n = 40, against the initial-value route: {B['c16_none']:.1e} (window 1e-4)")
@@ -837,7 +882,7 @@ print(f"  element fluxes C 0, H 0, O -i/2F at every face: below 1e-9 (here {B['i
 print(f"  efficiency = cap x share of the charge used: below 1e-12 (here {B['id_eff']:.0e})")
 print(f"  channel length and feed velocity enter as L/u0 only (10 cm at 60 cm/s): below 1e-5 (here {B['id_length']:.0e})")
 print("  without reaction the share used cannot pass the hydrogen of the feed: "
-      f"{B['r4_u_none']:.5f} against {1.32 / 2.72:.5f}")
+      f"{B['r4_u_none']:.5f} against {M.FEED[0] * M.N_EL[0] / (M.FEED @ M.N_EL):.5f}")
 
 # %% [markdown]
 # ### Claims and the defects that break them
@@ -849,6 +894,7 @@ SPEC = [  # (claim, kind, options)
     ("c2_hco", "bound", dict(max=-0.1, basis="chosen", note="HCO loop, ln at 1073 K")),
     ("c4_gap", "bound", dict(max=0.005, basis="chosen", note="inlet gas against equilibrium of 60/40")),
     ("c5_eff", "bound", dict(min=38.7, max=39.7, basis="chosen", note="efficiency within 0.5 points of 39.2 %")),
+    ("c5_25c", "value", dict(rtol=0.001, unit="%", note="efficiency with the heats of oxidation at 25 C")),
     ("c5_low", "bound", dict(min=38.7, max=39.7, basis="chosen", note="lowest over the readings")),
     ("c5_high", "bound", dict(min=38.7, max=39.7, basis="chosen", note="highest over the readings")),
     ("c6_e_wall", "bound", dict(max=0.010, basis="chosen", note="V, rms against Fig. 6")),
@@ -874,6 +920,11 @@ SPEC = [  # (claim, kind, options)
     ("c13_d", "value", dict(rtol=0.02, note="factor on the diffusivities in that refit")),
     ("c13_ch4", "bound", dict(min=0.02, basis="chosen", note="channel methane of that refit against the kinetic run")),
     ("c13_peak3", "value", dict(rtol=0.005)), ("c13_exit3", "value", dict(rtol=0.005)),
+    ("c13_f25", "value", dict(rtol=0.02, unit="A/cm2", note="that refit on Fig. 4, 25 % H2")),
+    ("c13_f50", "value", dict(rtol=0.02, unit="A/cm2", note="that refit on Fig. 4, 50 % H2")),
+    ("c13_fig4", "bound", dict(max=0.7, basis="chosen", note="the larger of the two over the drawn end points")),
+    ("c13_m20", "value", dict(rtol=0.02, unit="A/cm2", note="20 % H2 at 0.14 V, refitted diffusivities only")),
+    ("c13_both", "value", dict(rtol=0.002, note="largest ratio, refitted diffusivities in both cases")),
     ("c13_before", "value", dict(rtol=0.02, unit="A/cm2")),
     ("c14_h2", "bound", dict(max=1.0, basis="chosen", note="kPa, all Knudsen coefficients as H2")),
     ("c14_h2o", "bound", dict(max=1.0, basis="chosen", note="kPa, all Knudsen coefficients as H2O")),
@@ -887,9 +938,11 @@ SPEC = [  # (claim, kind, options)
     ("c16_none", "bound", dict(max=1e-4, basis="chosen", note="no reaction, n = 40")),
     ("c16_fast", "bound", dict(max=5e-4, basis="chosen", note="fast global reactions, n = 40")),
     ("fv_channel", "bound", dict(max=1e-4, basis="chosen", note="charge used in 5 cm, n = 40 against collocation")),
-    ("jac_err", "bound", dict(max=1e-6, basis="tolerance", note="check_jacobian, n = 20")),
+    ("jac_err", "bound", dict(max=1e-5, basis="tolerance", note="check_jacobian, n = 20; central-difference error")),
     ("restarts", "exact", dict(note="failed warm starts of the coverages, all finite-volume channel runs")),
     ("r2_i25", "value", dict(rtol=0.01, unit="A/cm2")), ("r2_i50", "value", dict(rtol=0.01, unit="A/cm2")),
+    ("r2_i75", "value", dict(rtol=0.01, unit="A/cm2")), ("r2_i98", "value", dict(rtol=0.01, unit="A/cm2")),
+    ("r2_m20", "value", dict(rtol=0.01, unit="A/cm2", note="20 % H2 at 0.14 V, Fuller diffusivities")),
     ("r3_i_rms", "value", dict(rtol=0.05, unit="A/cm2")), ("r3_eq_rms", "value", dict(rtol=0.05, unit="A/cm2")),
     ("r3_i_exit", "value", dict(rtol=0.01, unit="A/cm2")), ("r3_dp_in", "value", dict(rtol=0.01, unit="kPa")),
     ("r3_dp_out", "value", dict(rtol=0.01, unit="kPa")),
@@ -928,7 +981,8 @@ _t = time.time()
 
 def case_claims(c):
     """The claims a kinetic channel run feeds."""
-    return dict(c5_eff=c["eff"], c6_e_wall=c["e_wall"], c6_dp=c["dp"], c7_species=c["species"], r3_i_rms=c["i"],
+    return dict(c5_eff=c["eff"], c5_25c=100 * c["stream"].charge * 0.5 / c["stream"].heat_25c * c["util"],
+                c6_e_wall=c["e_wall"], c6_dp=c["dp"], c7_species=c["species"], r3_i_rms=c["i"],
                 r3_i_exit=c["prof"]["i"][-1], r3_dp_in=c["prof"]["dp"][0], r3_dp_out=c["prof"]["dp"][-1],
                 c8_u_kin=c["util"])
 
@@ -1022,8 +1076,28 @@ def equilibrium_gas():
 
 
 def refit_self():
-    _, before, after, run = refit(eq.i_of_x(M.STATIONS))
+    _, before, after, run = refit(eq.i_of_x(M.STATIONS), start=(0.0, -0.1))
     return dict(c13_before=before, c13_after=after, c13_ch4=methane_miss(run, eq.gas(eq.q_of_x(M.STATIONS))))
+
+
+def held_diffusivity(factor):
+    """The three-constant refit with its diffusivity factor replaced by ``factor``."""
+    c = make_cell(i_h2_scale=fit3[0], i_o2_scale=fit3[1], d_scale=factor)
+    run = M.LimitChannel(c, stream, "equilibrium", nodes=6, steps=6)
+    p, _, e = M.ratio_peak(run, prof)
+    rms = float(np.sqrt(np.mean((run.i_of_x(M.STATIONS) - prof["i"]) ** 2)))
+    return dict(c13_three=rms, c13_d=factor, c13_peak3=p, c13_exit3=e, **refitted_ends(factor))
+
+
+def nist_in_own():
+    run = M.LimitChannel(cell, stream, "equilibrium", ln_k=LN_K, nodes=6, steps=8)
+    p, _, e = M.ratio_peak(run, prof)
+    return dict(r4_own_peak=p, r4_own_exit=e)
+
+
+def two_point():
+    order = order_study(wall_points=2)[0]
+    return dict(c15_order=order, c15_hit=in_window(order))
 
 
 def larger_area_shares():
@@ -1051,43 +1125,46 @@ ROWS = [
     ("inlet gas as equilibrium of 50 % CH4 and 50 % H2O", lambda: dict(c4_gap=feed_gap(0.5))),
     ("active width 1.0 mm (channel face without the rib)",
      lambda: (lambda c: {**case_claims(c), **with_case(c, "")})(M.channel_case(make_cell, DATA, perimeter=0.10))),
-    ("active width 1.4 mm", lambda: with_case(M.channel_case(make_cell, DATA, perimeter=0.14, limit=eq), "")),
-    ("no leakage overpotential", no_leak_row),
+    ("no leakage overpotential (sensitivity)", no_leak_row),
     ("no viscous flow in the anode", lambda: case_claims(M.channel_case(make_cell, DATA, limit=eq, darcy=0.0))),
     ("CO2 adsorption and desorption (steps 9, 10) x 0.1",
      lambda: case_claims(M.channel_case(make_cell, DATA, limit=eq, scale={9: 0.1, 10: 0.1}))),
-    ("sticking factor kept in the 'as printed' run", lambda: dict(c7_plain_co=one["CO"])),
+    ("sticking factor kept in the 'as printed' run", 
+     lambda: dict(c7_plain_co=M.channel_case(make_cell, DATA, limit=eq, sticking="corrected")["CO"])),
     ("shift equilibrium only in place of equilibrium", shift_row),
     ("catalyst area x 0.5 (also added to the set of readings)", lambda: area_row(half)),
     ("catalyst area x 2 (also added to the set of readings)", lambda: with_case(twice, "area")),
-    ("area factor left at 1 in the area runs", lambda: dict(as_half_peak=one["peak"], as_half_exit=one["exit"],
-                                                            as_twice_peak=one["peak"], as_twice_exit=one["exit"])),
-    ("thresholds 1.10 and 1.04 in the area crossings", no_flip_change),
+    ("areas of the two crossings in place of x 2 and x 0.5",
+     lambda: dict(as_twice_peak=FLIP[0]["peak"], as_twice_exit=FLIP[0]["exit"],
+                  as_half_peak=FLIP[1]["peak"], as_half_exit=FLIP[1]["exit"])),
+    ("thresholds 1.10 and 1.04 in the area crossings (sensitivity)", no_flip_change),
     ("drawn equilibrium curve read 3 % high", lambda: drawn_row(1.03)),
     ("drawn equilibrium curve read 3 % low", lambda: drawn_row(0.97)),
     ("drawn charge taken at 2.0 cm", lambda: dict(c9_u=float(stream.utilisation(q_drawn(2.0))))),
     ("printed efficiency 38.0 %", lambda: eff_row(0.380)),
-    ("NIST constants in the 'own K' run", lambda: dict(r4_own_peak=B["c8_peak"], r4_own_exit=B["c8_exit"])),
+    ("NIST constants in the 'own K' run", nist_in_own),
     ("Q/K evaluated on the equilibrium run", equilibrium_gas),
     ("order taken for H2, control for steps 35/36",
      lambda: dict(c12_order=reaction_order("H2"), c12_control=mech.rate_control(M.TEST_GAS, (35, 36)))),
     ("refit target: the equilibrium curve itself", refit_self),
-    ("diffusivities held in the three-constant refit",
-     lambda: dict(c13_three=B["c13_after"], c13_d=1.0, c13_peak3=B["c13_peak2"], c13_exit3=M.ratio_peak(run2, prof)[2])),
+    ("diffusivity factor 0.7 in place of the refitted one", lambda: held_diffusivity(0.7)),
+    ("diffusivity factor 0.85 in both cases", lambda: dict(c13_both=CASES["diffusivities x 0.85"]["peak"])),
     ("unequal Knudsen coefficients in the 'equal' runs", unequal_knudsen),
     ("no reaction and no viscous flow at the inlet", no_reaction_no_darcy),
-    ("diffusivities x 0.85 at the inlet", lambda: dict(c14_base=M.AnodeFV(make_cell(d_scale=0.85), M.SurfaceMechanism(),
+    ("diffusivities x 0.85 at the inlet (sensitivity)",
+     lambda: dict(c14_base=M.AnodeFV(make_cell(d_scale=0.85), M.SurfaceMechanism(),
                                                                           40).solve(M.FEED, 0.5)["dp"])),
     ("voltage read from the last cell instead of the face", last_cell),
-    ("two-point wall gradients", lambda: dict(c15_order=B["c15_two_point"], c15_hit=in_window(B["c15_two_point"]))),
-    ("three-point wall gradients in the two-point run", lambda: dict(c15_two_point=B["c15_order"])),
+    ("two-point wall gradients", two_point),
+    ("last cell instead of the face in the two-point run",
+     lambda: dict(c15_two_point=order_study(wall_points=2, electrode="cell")[0])),
     ("ladder scatter of a 1 % change in H2", loose_ladder),
     ("sticking as printed in the finite-volume route only", one_route_plain),
-    ("global reactions with k = 1e-5 instead of 0.1", lambda: dict(c16_fast=limit_gap("equil", M.GlobalReactions(LN_K, 1e-5)))),
+    ("global reactions with k = 1e-5 instead of 0.1 (sensitivity)",
+     lambda: dict(c16_fast=limit_gap("equil", M.GlobalReactions(LN_K, 1e-5)))),
     ("Jacobian with 0.9 of the reaction derivative", lambda: dict(jac_err=jacobian_gap(source_slope=0.9))),
     ("coverage Newton stopped after one iteration", capped_coverages),
-    ("diffusivities x 0.9 in the H2-H2O cell", lambda: dict(r2_i25=button_cell(0.25, 0.22, M.NoReaction(), 0.9),
-                                                          r2_i50=button_cell(0.50, 0.03, M.NoReaction(), 0.9))),
+    ("diffusivities x 1.1 in the H2-H2O cell (sensitivity)", lambda: end_points(1.1)),
     ("twice the catalyst area in the depth shares", larger_area_shares),
     ("shorter channels (2 cm at 0.5 V, 20 cm at 0.8 V)", short_channel),
 ]
@@ -1111,10 +1188,10 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f
 
 # %%
 # The numbers of the opening paragraph, checked against the claims.
-for literal, name in (("1.10", "c8_peak"), ("2.4", "c8_x"), ("73 %", "c8_u"), ("1.10", "c9_peak"), ("95 %", "u_low"),
-                      ("96 %", "u_high"), ("1.07", "as_twice_peak"), ("1.16", "as_half_peak")):
+for literal, name in (("1.10", "c8_peak"), ("2.4", "c8_x"), ("1.10", "c9_peak"), ("95 %", "u_low"),
+                      ("5.4 %", "c10_high"), ("1.07", "as_twice_peak"), ("1.16", "as_half_peak")):
     claims.says(literal, name)
-assert B["c10_high"] < 0.054 and B["c10_low"] > 0
+assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "the most" holds after rounding
 
 # %% [markdown]
 # **What the page does not say.** That the mechanism is right for this cell: there are no measurements of it, and Fig. 4
@@ -1122,7 +1199,8 @@ assert B["c10_high"] < 0.054 and B["c10_low"] > 0
 # table whose effect on the headline is small. That the authors used the sticking factor: the drawn curves follow it.
 # That equilibrium always gives more current: near the exit its local current density is the lower one, and at 0.8 V the
 # order of the totals depends on the constants.
-# That a measured current would identify the reforming kinetics: a refit of the diffusivities can hide the difference.
+# That a measured current alone would identify the reforming kinetics: a refit of the diffusivities can hide the
+# difference, and only Fig. 4 of the paper excludes that refit, for the paper's model.
 # That a 5 cm cell is typical. Anything about coke or nickel oxide.
 
 # %% [markdown]
@@ -1141,12 +1219,14 @@ assert B["c10_high"] < 0.054 and B["c10_low"] > 0
 # %% [markdown]
 # ## Reuse
 #
-# - **Another feed, voltage or length:** `KineticChannel(AnodeFV(cell, SurfaceMechanism(), n), stream, e_cell, length)`.
+# - **Another feed, voltage or length:** set `model.FEED`, then `stream = FuelStream(cell)` and
+#   `KineticChannel(AnodeFV(cell, SurfaceMechanism(), n), stream, e_cell, length)`.
 #   Before comparing two reforming models, compute the share of the fuel charge that is used. Above about 95 % the
 #   total current cannot tell them apart by more than a few per cent; compare a shorter channel or a higher flow, and
 #   measure the methane along the channel as well as the current.
-# - **Another mechanism on another metal:** replace `TABLE_I` and `SURFACE`; check `loop_closures` and
-#   `table_equilibrium` first, because an inconsistent table has its own equilibrium.
+# - **Another mechanism:** `SurfaceMechanism` is written for the 13 surface species and step numbers of Table I. Another
+#   table needs its own `SURFACE`, `REACTIONS`, `LOOPS` and `table_equilibrium`, and the array size 13 replaced. Check
+#   the loops first: an inconsistent table has its own equilibrium.
 # - **Dusty gas in another layer:** `Cell.flux` returns fluxes and exact derivatives for five species; page `A4.3` has the
 #   same transport in a catalyst pellet with global kinetics, page `D3.1` the reforming tube.
 # - `limit_anode` and `LimitChannel` give the equilibrium case without a boundary-value problem.
@@ -1154,10 +1234,10 @@ assert B["c10_high"] < 0.054 and B["c10_low"] > 0
 #   (thermochemistry).
 
 # %%
-# The advice of the first two points, run once: twice the velocity, and the other route to the equilibrium case.
-fast = M.channel_case(make_cell, DATA, u0=60.0)
-print(f"feed at 60 cm/s: kinetic run uses {fast['util']:.3f} of the charge; exit ratio {fast['exit']:.3f}, largest "
-      f"{fast['peak']:.3f}")
+# The advice of the first two points, run once: twice the velocity, and the loop check on a misread table.
+used = scaled["stream"].utilisation(scaled["run"].charge(5.0))
+print(f"feed at 60 cm/s: the kinetic run uses {used:.3f} of the charge in 5 cm; equilibrium delivers "
+      f"{scaled['limit'].charge(5.0) / scaled['run'].charge(5.0):.3f} times its current there")
 print("a table with step 35 read as 1.77e24: largest loop closure "
       f"{scale_row({35: 1.77 / 1.70})['c2_closed']:.3f} instead of {B['c2_closed']:.1e}")
 

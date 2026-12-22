@@ -26,7 +26,7 @@ reference:
     stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 148
+runtime_seconds: 144
 datasets:
   - zhu2005-fig6.csv
   - zhu2005-fig8-current.csv
@@ -47,13 +47,13 @@ adds: >
   equilibrium constants implied by Table I and the origin of the pressure rise. No measurement and no new physics.
 
 agreement: >
-  The channel gives an efficiency of 39.31 <!-- claim: c5_eff --> % against the printed 39.2 %. The kinetic species
-  curves of Fig. 8 are followed within 0.0034 <!-- claim: c7_species --> (rms), the current within 0.030
-  <!-- claim: r3_i_rms --> A/cm2 and the pressure rise of Fig. 6 within 0.30 <!-- claim: c6_dp --> kPa. These are model
+  The channel gives an efficiency of 39.26 <!-- claim: c5_eff --> % against the printed 39.2 %. The kinetic species
+  curves of Fig. 8 are followed within 0.0034 <!-- claim: c7_species --> (rms), the current within 0.021
+  <!-- claim: r3_i_rms --> A/cm2 and the pressure rise of Fig. 6 within 0.28 <!-- claim: c6_dp --> kPa. These are model
   curves, and the sticking and leakage readings were chosen because the curves follow them.
 
 caveats: >
   There are no measurements of the reforming cell, so the page tests neither the mechanism nor the model for it. Binary
   diffusivities, viscosity, thermochemistry and the sticking factor are not printed and are CHOSEN. The largest excess of
   equilibrium over the kinetics depends on the catalyst area, and a refit with diffusivities 0.52 <!-- claim: c13_d -->
-  times as large hides it in the current, though not in the channel methane. Coke and nickel oxide are outside the model.
+  times as large hides it in the current, but the computed curves of Fig. 4 exclude that factor for the paper's cell. Coke and nickel oxide are outside the model.

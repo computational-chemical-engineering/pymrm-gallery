@@ -439,10 +439,12 @@ class Cell:
         self.i_max = t["i_max"]
 
     def h_matrix(self, u):
-        """H of Eq. 17 for compositions ``u`` of shape ``(..., 5)``."""
-        x = u / u.sum(-1, keepdims=True)
-        h = -x[..., :, None] * self.inv_d
-        h[..., range(5), range(5)] = 1 / self.d_kn + x @ self.inv_d
+        """H of Eq. 17 for pressures ``u`` (atm) of shape ``(..., 5)``.
+
+        Kinetic theory gives D_kl proportional to 1/p, so X_k/D_kl(p) = u_k/D_kl(1 atm).
+        """
+        h = -u[..., :, None] * self.inv_d
+        h[..., range(5), range(5)] = 1 / self.d_kn + u @ self.inv_d
         return h
 
     def conductance(self, u):
@@ -452,15 +454,11 @@ class Cell:
 
     def flux(self, u, grad):
         """Dusty-gas fluxes and their exact derivatives with respect to ``u`` and ``grad``, for ``(m, 5)`` arrays."""
-        total = u.sum(1)
-        x = u / total[:, None]
         slope = self.kappa * grad.sum(1)[:, None] / self.d_kn
         inverse = np.linalg.inv(self.h_matrix(u))
         n = -(inverse @ (grad + u * slope)[..., None])[..., 0]
-        d_x = n[:, :, None] * self.inv_d                           # d(H N)/dx at constant N
-        d_x[:, range(5), range(5)] -= n @ self.inv_d
-        d_u = (d_x - (d_x @ x[..., None])) / total[:, None, None]
-        d_u[:, range(5), range(5)] += slope
+        d_u = n[:, :, None] * self.inv_d                           # d(H N)/du at constant N
+        d_u[:, range(5), range(5)] += slope - n @ self.inv_d
         drive = np.eye(5) + (self.kappa * u / self.d_kn)[:, :, None]
         return n, -inverse @ d_u, -inverse @ drive
 
@@ -892,7 +890,8 @@ class LimitChannel:
         # the charge at which the open-circuit voltage has fallen to the cell voltage
         def open_circuit(share):
             return cell.voltage(0.0, self.gas(share * stream.charge / stream.P_e)[0])[0] - e_cell
-        top = {"equilibrium": 1.0, "shift": 1.76 / 2.72, "none": 1.32 / 2.72}[mode]
+        n = FEED * N_EL                                            # electrons per mole of feed: H2, CH4 and CO
+        top = {"equilibrium": 1.0, "shift": (n[0] + n[4]) / n.sum(), "none": n[0] / n.sum()}[mode]
         self.q_end = brentq(open_circuit, 0.2 * top, top * (1 - 1e-6), xtol=1e-15) * stream.charge / stream.P_e
         t = np.cos(np.pi * (np.arange(nodes) + 0.5) / nodes)[::-1]
         a, b = self.EDGES[:-1, None], self.EDGES[1:, None]
@@ -1052,25 +1051,30 @@ def scanned_maximum(f, low, high, n=400):
     return float(-best.fun), float(best.x)
 
 
-def refit_equilibrium(cell_for, stream, target, first, n_par=2, x=STATIONS):
+def refit_equilibrium(cell_for, stream, target, start=None, n_par=2, x=STATIONS):
     """Fit constants of the equilibrium case to a current profile ``target`` at ``x``.
 
     ``cell_for(a, b, ...)`` builds the cell with factors on i*_H2, i*_O2 and, for ``n_par=3``, the diffusivities.
-    The search is bounded at factors of e^-6 and e^6. Returns the factors, the root-mean-square distances before and
-    after (A/cm2) and the fitted channel.
+    The search is bounded at factors of e^-6 and e^6. It starts from the logarithms ``start``, by default a large
+    i*_H2 and, for ``n_par=3``, small diffusivities, and stops at a relative change of 1e-3 in the sum of squares.
+    Returns the factors, the root-mean-square distances before and after (A/cm2) and the fitted channel.
     """
     from scipy.optimize import least_squares
-    memory, last = [first], []
+    memory, last = [None], []
 
     def miss(p):
         run = LimitChannel(cell_for(*np.exp(p)), stream, "equilibrium", nodes=6, steps=6, guess=memory[0])
         memory[0] = run.i_nodes
         last[:] = [run]
         return run.i_of_x(x) - target
-    start = miss(np.zeros(n_par))
-    best = least_squares(miss, np.array([0.0, -0.1, 0.0])[:n_par], diff_step=1e-2, max_nfev=15, bounds=(-6, 6))
+    unfitted = miss(np.zeros(n_par))
+    if start is None:
+        start = {2: [3.0, -0.5], 3: [3.0, -0.2, -0.6]}[n_par]
+    best = least_squares(miss, start, diff_step=1e-2, max_nfev=15, ftol=1e-3, bounds=(-6, 6))
+    if not best.success:
+        raise RuntimeError("the refit did not converge")
     miss(best.x)
-    return np.exp(best.x), float(np.sqrt(np.mean(start**2))), float(np.sqrt(np.mean(best.fun**2))), last[0]
+    return np.exp(best.x), float(np.sqrt(np.mean(unfitted**2))), float(np.sqrt(np.mean(best.fun**2))), last[0]
 
 
 TEST_GAS = np.array([0.33, 0.09, 0.35, 0.11, 0.12])

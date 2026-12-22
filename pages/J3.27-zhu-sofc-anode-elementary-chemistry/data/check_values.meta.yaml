@@ -19,9 +19,9 @@ acquisition:
   operator: "Claude Opus 5.6 (assisted): the plan agent's script j327_check_values.py (numpy and scipy; no pymrm, no page code), kept in the build notes, 2026-12-22"
   date: 2026-12-22
   procedure: >
-    The equilibrium-channel rows were regenerated with 20 nodes per panel, because the first table was not converged to
-    its own tolerance for the current at 5 cm. The names and tolerances are unchanged; 11 rows moved, all by less than
-    5e-6 relative.
+    The binary diffusivities are taken at the local pressure, D_kl proportional to 1/p as in kinetic theory (p. A2429).
+    The equilibrium channel is integrated with 20 nodes per panel. The derivatives of the flux law in the script were
+    checked against central differences.
   estimated_error: "below each row's rtol"
 conditions: >
   800 C and 1 atm unless the name says otherwise. _test rows: 33 % H2, 9 % CH4, 35 % H2O, 11 % CO2, 12 % CO at 0.5 V.
