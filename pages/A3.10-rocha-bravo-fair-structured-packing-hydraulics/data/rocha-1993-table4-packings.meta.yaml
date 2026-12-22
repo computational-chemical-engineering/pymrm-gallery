@@ -1,0 +1,31 @@
+dataset_id: rocha-1993-table4-packings
+title: "Packings of the distillation tests (Table IV)"
+status: complete
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  table: "Table IV, journal page 648"
+  resolution: "typed from the page image at 300 ppi, digit by digit"
+  operator: builder (Claude Opus 5.6, assisted)
+  date: 2026-12-22
+  estimated_error: "half a unit of the last printed digit"
+conditions: >
+  Column 0.43 m inside diameter, 3 m packing height.
+notes: >
+  All rows of the table. Intalox 1T appears in no figure and is not used.
+columns:
+  - {name: packing, unit: "-", description: "packing"}
+  - {name: a_p_m2_m3, unit: "m2/m3", description: "packing surface area"}
+  - {name: S_m, unit: "m", description: "side dimension of the corrugation"}
+  - {name: void_fraction, unit: "-", description: "void fraction"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

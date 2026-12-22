@@ -1,0 +1,9 @@
+packing,data_source,S_m,void_fraction
+Flexipac 1,McNulty and Hsieh (1982),0.009,0.91
+Flexipac 2,McNulty and Hsieh (1982),0.018,0.95
+Flexipac 3,McNulty and Hsieh (1982),0.036,0.96
+Flexipac 4,McNulty and Hsieh (1982),0.072,0.98
+Gempak 4A,"Chen, Kitterman, and Shieh (1982, 1983)",0.009,0.91
+Gempak 3A,"Chen, Kitterman, and Shieh (1982, 1983)",0.013,0.93
+Gempak 2A,"Chen, Kitterman, and Shieh (1982, 1983)",0.018,0.95
+Gempak 1A,"Chen, Kitterman, and Shieh (1982, 1983)",0.036,0.96

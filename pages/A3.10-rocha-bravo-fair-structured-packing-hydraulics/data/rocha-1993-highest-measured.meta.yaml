@@ -1,0 +1,44 @@
+dataset_id: rocha-1993-highest-measured
+title: "Highest visible measured marker of every measured pressure-drop series, Figs. 7, 8 and 10 to 13"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi bilevel scan; 1 px is about 1 % in either coordinate"
+  figure: "Figures 7 (p. 647), 8 (p. 648), open circles and triangles (0.007 and 0.021 m/s); Figures 10, 11 (p. 649), 12 and 13 (p. 650), filled circles"
+  tool: >
+    poppler pdftoppm and the planner's script digitise_figs7_13.py (numpy, scipy.ndimage), kept in the build notes
+    (gallery-sweep-notes/a310_data/), not in the repository
+  procedure: >
+    Pages rendered at 300 ppi (pdftoppm), ink grey below 128. Each panel frame is located from its longest dark rows and columns, mapped bilinearly to the log-log axes. Open circles and triangles of Figs. 7 and 8 by ring and triangle templates (score of 1 is a perfect match, listed where below 0.8); filled circles of Figs. 10 to 13 from the file of fully visible measured points. Highest marker per series; legend markers excluded; the top of every series of Figs. 7 and 8 checked on a 240 px crop.
+  operator: builder (Claude Sonnet 5.5); the Gempak 4A 0.021 m/s series also read by the Opus reviewer (820 Pa/m at F_s 1.42)
+  date: 2026-12-22
+  estimated_error: "about 3 % in pressure drop, 1 % in F_s; where a marker is partly covered by a calculated one, the read is of the visible part"
+  completeness: "all 26 measured series (14 of Figs. 7 and 8, 12 of Figs. 10 to 13); the highest VISIBLE marker, so where a measured marker is hidden under a calculated one the true highest is higher (noted per row)"
+conditions: >
+  Cyclohexane/n-heptane at total reflux, Table III; MEASURED by the Separations Research Program.
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: packing, unit: "-", description: "packing as named in the figure"}
+  - {name: U_LS_m_s, unit: "m/s", description: "liquid load of the series, or total reflux"}
+  - {name: pressure_bar, unit: "bar", description: "column pressure, or atmospheric"}
+  - {name: F_s_highest, unit: "(m/s)(kg/m3)^0.5", description: "abscissa of the highest visible measured marker"}
+  - {name: dPdZ_highest_Pa_m, unit: "Pa/m", description: "its pressure drop"}
+  - {name: reaches_1025, unit: "-", description: "yes when the highest visible marker is at or above 1025 Pa/m"}
+  - {name: note, unit: "-", description: "what is hidden or uncertain"}
+use: >
+  The count of measured series that reach 1025 Pa/m and the load of those that do not against the fold (R5). No average and no verdict.
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

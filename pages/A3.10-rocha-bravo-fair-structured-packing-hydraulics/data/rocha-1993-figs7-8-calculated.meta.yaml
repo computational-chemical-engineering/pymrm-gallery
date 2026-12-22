@@ -1,0 +1,46 @@
+dataset_id: rocha-1993-figs7-8-calculated
+title: "Calculated irrigated pressure drops, Figs. 7 and 8, air/water"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi bilevel scan; 1 px is about 1 % in either coordinate"
+  figure: "Figures 7 (p. 647) and 8 (p. 648), filled markers"
+  tool: >
+    poppler pdftoppm and the planner's script digitise_figs7_13.py (numpy, scipy.ndimage), kept in the build notes
+    (gallery-sweep-notes/a310_data/), not in the repository
+  procedure: >
+    Page scan at its native 300 ppi (pdftoppm); ink is grey below 128. Each panel frame is located from its longest
+    dark rows and columns at both ends of every side and mapped bilinearly to the log-log axes (frame = axis limits). Marker centres are the components left by an erosion with a disk of radius 11 px or a triangle of 28 x 27 px.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: 2026-12-22
+  estimated_error: "about 3 % in pressure drop: the 28 flagged markers read 971 to 1027 and 1923 to 2012 Pa/m where 1000 and 2000 appear to be drawn; isolated F_s reads within 1.4 % of the grid value"
+  completeness: "markers that merge (reads more than 2 % from a grid value) are left out"
+conditions: >
+  Air/water at atmospheric pressure, U_LS = 0.007 and 0.021 m/s (legend). MODEL OUTPUT of the authors, not measurements.
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: packing, unit: "-", description: "packing as named in the figure"}
+  - {name: U_LS_legend_m_s, unit: "m/s", description: "superficial liquid velocity in the legend"}
+  - {name: F_s_grid, unit: "(m/s)(kg/m3)^0.5", description: "abscissa snapped to the F_s grid of the figure (multiples of 0.2; 0.5 for Flexipac 4)"}
+  - {name: F_s_read, unit: "(m/s)(kg/m3)^0.5", description: "abscissa as read"}
+  - {name: dPdZ_read_Pa_m, unit: "Pa/m", description: "pressure drop as read"}
+  - {name: kind, unit: "-", description: "regular, or flagged for the two isolated markers near 1000 and 2000 Pa/m that end a series"}
+  - {name: px_x, unit: "px", description: "marker centre on the page image"}
+  - {name: px_y, unit: "px", description: "marker centre on the page image"}
+use: >
+  Level of eq. 30 against the calculated points, the recovered angle, and the points at 1000 and 2000 Pa/m (R3).
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
