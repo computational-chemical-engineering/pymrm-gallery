@@ -4,14 +4,15 @@
 flux balance at its inlet and a zero concentration gradient at its outlet, the
 Danckwerts conditions. Setting the inlet concentration equal to the feed,
 `c(0) = c_in`, instead over-predicts the outlet concentration by
-50 % <!-- claim: dirichlet_inlet_error_at_ww_fig4 --> at the Peclet number `Pe = uL/D` and
-rate group `R = kL/u = 2` that Wehner and Wilhelm chose for their own figure, and by
-179 % <!-- claim: naive_f_error_pe0p1 --> at Pe = 0.1 and the same R. Once Pe is large
-this error depends only on `kD/u²` and not on the bed length: a bed ten times longer
-than that of the figure, at the same `u`, `D` and `k`, keeps an error of
-50 % <!-- claim: naive_f_error_long_bed -->. The naive inlet is therefore nearly harmless
-for the outlet concentration only when `kD/u² ≪ 1`. As Pe → 0 at fixed R it predicts no
-conversion at all, in a limit that has to be a stirred tank.**
+50 % <!-- claim: dirichlet_inlet_error_at_ww_fig4 --> at a Peclet number
+`Pe = uL/D = 2.667` and a rate group `R = kL/u = 2`, the values of Wehner and Wilhelm's
+own figure, and by 179 % <!-- claim: naive_f_error_pe0p1 --> at Pe = 0.1 and the same R
+(velocity `u`, bed length `L`, axial dispersion coefficient `D`, rate constant `k`).
+Once Pe is large this error depends only on `kD/u²` and not on the bed length: a bed ten
+times longer than that of the figure, at the same `u`, `D` and `k`, keeps an error of
+50 % <!-- claim: naive_f_error_long_bed -->, so in such a long bed the naive inlet is
+nearly harmless for the outlet concentration only when `kD/u² ≪ 1`. As Pe → 0 at fixed R
+it predicts no conversion at all, in a limit that has to be a stirred tank.**
 
 Danckwerts (1953) gave the right pair: a **flux** balance
 at the inlet, which makes the concentration drop across the bed entrance
@@ -121,12 +122,13 @@ condition.
 
 The size of the mistake. `c(0) = c_in` over-predicts the outlet concentration by
 179 % <!-- claim: naive_f_error_pe0p1 --> at Pe = 0.1, 50 % <!-- claim: dirichlet_inlet_error_at_ww_fig4 -->
-at the Peclet number Wehner and Wilhelm printed on their own Figure 4, and 1 %
+at Pe = 2.667, the value Wehner and Wilhelm printed on their own Figure 4, and 1 %
 <!-- claim: naive_f_error_pe200 --> at Pe = 200 (all at `R = kL/u = 2`; the error
 grows with R), and as Pe → 0 it predicts *no conversion at all* where the answer must
 be a stirred tank. Making the bed longer at fixed `u`, `D` and `k` raises Pe and R
-together and leaves the error in the outlet concentration where it was, while the
-error in conversion vanishes. Both papers had that algebra; neither plotted it.
+together and does not remove the error in the outlet concentration: it rises to
+`(a - 1)/2`, with `a = sqrt(1 + 4kD/u²)`, and stays there, while the error in
+conversion vanishes. Both papers had that algebra; neither plotted it.
 
 Danckwerts' criterion for neglecting dispersion, `R²/Pe ≪ 1`, needs Pe far above `R²`:
 at R = 2 dispersion raises the outlet concentration over plug flow by
@@ -176,8 +178,9 @@ F curve of tanks in series and `A2.8` the degree of segregation; neither covers
 hold-back or the laminar pipe.
 
 The page is steady. In a transient (tracer, start-up, breakthrough) the pair of
-conditions holds only when the pipes before and after the bed do not disperse; Wehner
-& Wilhelm's Appendix (p. 93) says so for the zero outlet gradient.
+conditions holds only when the pipes before and after the bed do not disperse: Wehner
+& Wilhelm's Appendix (p. 93) derives the inlet balance for a fore section without
+diffusion and restricts the zero outlet gradient to an after section without diffusion.
 
 ## Reproduce
 
@@ -219,7 +222,7 @@ No PDF and no dataset needed.
   relative.
 - 2026-12-22: stated of the naive inlet that "the error it reports shrinks with
   $\mathrm{Pe}$, so on a long, weakly dispersed reactor the naive inlet is nearly
-  harmless". The error in the
+  harmless". As the bed gets longer at fixed `u`, `D` and `k`, the error in the
   outlet concentration tends to `(a - 1)/2` with `a = sqrt(1 + 4R/Pe)`, and
   `R/Pe = kD/u²` does not contain the bed length: the bed of Wehner & Wilhelm's
   Fig. 4 made ten times longer keeps an error of
@@ -227,3 +230,8 @@ No PDF and no dataset needed.
 - 2026-12-22: stated "His own criterion k^2 D L/u^3 = R^2/Pe < 1 is met once Pe
   exceeds R^2". Danckwerts prints `<< 1`, and at Pe = R² = 4 dispersion still raises
   the outlet concentration by 59 % <!-- claim: dispersion_excess_pe4 --> over plug flow.
+- 2026-12-22: stated that `ClosedVessel` can be copied "for any `S4` model", that `F2.3`
+  records what happens when the variable-velocity inlet is got wrong, and that `A2.4` is
+  the catalog entry for hold-back, segregation and the laminar pipe. The model is steady
+  and its pair of conditions is not general in a transient; `F2.3` has no axial-dispersion
+  inlet; `A2.4` has the F curve only.

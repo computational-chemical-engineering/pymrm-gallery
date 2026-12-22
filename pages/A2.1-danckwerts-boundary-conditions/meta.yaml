@@ -37,13 +37,13 @@ adds: >
   Nothing to the result: Danckwerts' conditions are right, Wehner & Wilhelm's
   derivation is correct and the closed form is exact. What the page measures is
   the size of the mistake and where the checks run out. The naive inlet condition
-  c(0) = c* is wrong by 179 % in f at Pe = 0.1, 50 % at the Peclet number Wehner
+  c(0) = c* is wrong by 179 % in f at Pe = 0.1, 50 % at Pe = 2.667, the value Wehner
   and Wilhelm printed on their own Figure 4, and 1 % at Pe = 200 (all at
   R = kL/u = 2; the error grows with R). Once Pe is large the error in f depends
   only on kD/u^2 and not on the bed length: a bed ten times longer than that of
-  Figure 4 at the same u, D and k keeps an error of 50 %, so the naive inlet is
-  nearly harmless for the outlet concentration only when kD/u^2 << 1. As Pe tends to
-  zero it predicts no conversion at all where the answer must be a stirred tank.
+  Figure 4 at the same u, D and k keeps an error of 50 %, so in such a long
+  bed the naive inlet is nearly harmless for the outlet concentration only when
+  kD/u^2 << 1. As Pe tends to zero it predicts no conversion at all where the answer must be a stirred tank.
   Both papers had that algebra, neither plotted it. The outward-normal trap is
   measured and found to be asymmetric: a flipped sign at the inlet is a 197 %
   error, at the outlet it is undetectable by any test whatsoever because b = d =
@@ -102,6 +102,6 @@ caveats: >
   the F curve of tanks in series and A2.8 the degree of segregation, neither covers
   hold-back or the laminar pipe. The page is steady: in a transient the pair of
   conditions holds only when the pipes before and after the bed do not disperse
-  (Wehner & Wilhelm, Appendix, p. 93, for the outlet). The conditions carry
+  (Wehner & Wilhelm, Appendix, p. 93). The conditions carry
   Danckwerts' name, but Rawlings & Ekerdt (2nd ed., p. 443) record that Langmuir
   derived them in 1908 (not consulted here).

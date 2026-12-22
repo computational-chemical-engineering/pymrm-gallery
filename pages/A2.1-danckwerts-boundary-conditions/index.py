@@ -29,14 +29,15 @@
 # **A steady tubular reactor with axial dispersion and a first-order reaction needs a
 # flux balance at its inlet and a zero concentration gradient at its outlet, the
 # Danckwerts conditions. Setting the inlet concentration equal to the feed,
-# $c(0) = c_{\mathrm{in}}$, instead over-predicts the outlet concentration by 50 % at the
-# Peclet number $\mathrm{Pe} = uL/D$ and rate group $R = kL/u = 2$ that Wehner and
-# Wilhelm chose for their own figure, and by 179 % at $\mathrm{Pe} = 0.1$ and the same
-# $R$. Once $\mathrm{Pe}$ is large this error depends only on $kD/u^{2}$ and not on the
+# $c(0) = c_{\mathrm{in}}$, instead over-predicts the outlet concentration by 50 % at a
+# Peclet number $\mathrm{Pe} = uL/D = 2.667$ and a rate group $R = kL/u = 2$, the values
+# of Wehner and Wilhelm's own figure, and by 179 % at $\mathrm{Pe} = 0.1$ and the same
+# $R$ (velocity $u$, bed length $L$, axial dispersion coefficient $D$, rate constant
+# $k$). Once $\mathrm{Pe}$ is large this error depends only on $kD/u^{2}$ and not on the
 # bed length: a bed ten times longer than that of the figure, at the same $u$, $D$ and
-# $k$, keeps an error of 50 %. The naive inlet is therefore nearly harmless for the
-# outlet concentration only when $kD/u^{2} \ll 1$. As $\mathrm{Pe} \to 0$ at fixed $R$
-# it predicts no conversion at all, in a limit that has to be a stirred tank.**
+# $k$, keeps an error of 50 %, so in such a long bed the naive inlet is nearly harmless
+# for the outlet concentration only when $kD/u^{2} \ll 1$. As $\mathrm{Pe} \to 0$ at
+# fixed $R$ it predicts no conversion at all, in a limit that has to be a stirred tank.**
 #
 # The right pair is Danckwerts' (1953): a **flux** balance at the inlet, which
 # makes the concentration drop across the bed entrance (discontinuously in the
@@ -1381,8 +1382,9 @@ for r in (0.5, R_REF, 5.0, 10.0, 50.0):
 # $(a-1)/2$ with $a=\sqrt{1+4R/\mathrm{Pe}}$, about $R/\mathrm{Pe}=kD/u^{2}$ when that
 # is small. It does not contain the bed length: a longer bed at the same $u$, $D$ and
 # $k$ keeps the same relative error in the outlet concentration, although the error
-# in conversion vanishes. The naive inlet is nearly harmless for the outlet
-# concentration only when $kD/u^{2} \ll 1$, as in the last row of the first table.
+# in conversion vanishes. At large $\mathrm{Pe}$ the naive inlet is nearly harmless for
+# the outlet concentration only when $kD/u^{2} \ll 1$, as in the last row of the first
+# table.
 #
 # ### Claims: what each number is, and how it is checked
 #
@@ -1850,8 +1852,8 @@ print(f"  3. a 200-cell upwind grid at Pe = 200 runs at Pe_eff = "
 #   cells" doubles it) and dominates the error.
 # - At a jump in diffusivity, average $D$ **harmonically** at the face. The
 #   arithmetic mean is silently wrong there (the profile stays smooth and the
-#   exit value barely moves here, because the jump borders an inert section), and what it costs is an **order**: first instead of
-#   second at the jump, so the penalty grows in proportion to $n$. The page
+#   exit value barely moves here, because the jump borders an inert section), and what
+#   it costs is an **order**: first instead of second at the jump, so the penalty grows in proportion to $n$. The page
 #   measures both rates; do not copy a single "$N\times$ worse" figure out of it.
 #   Where the cells on the two sides of the jump differ in width, weight the
 #   harmonic mean by the half-cell distances (pitfall P2); `ThreeSection` keeps
