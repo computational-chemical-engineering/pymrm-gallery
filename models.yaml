@@ -5810,6 +5810,47 @@ models:
       Sayed shear-cell data are cited as the paper cites them, not consulted. pymrm solves only the wall-bounded layer; the rest is quadrature and algebra.
     related: [E2.1, E2.2, E2.3, E2.4, E2.7, J3.6, B1.1]
 
+  - id: E2.10
+    slug: deshmukh-membrane-assisted-fluidised-bed
+    title: "Deshmukh et al. (2005): what a staged feed does in a membrane-assisted fluidised bed for methanol oxidation"
+    description: >
+      Deshmukh, Laverman, van Sint Annaland and Kuipers feed part of the gas of a bubbling bed through membranes to oxidise
+      methanol to formaldehyde, and model it as two series of tanks, bubbles and emulsion, with a bubble diameter factor fitted
+      to the conversions. The page solves the printed balances, kinetics and closures as one coupled system, compares them with
+      the paper's drawn curves and measured points (digitised), and separates the effect of the staged gas from that of the
+      fitted step in the factor. At fixed total feed and one bubble diameter factor the computed effect on the formaldehyde yield depends
+      on the oxygen fraction of the membrane gas, which the paper does not print. At the paper's feed, staged nitrogen gives a gain and
+      staged air gives a loss. Most of the nitrogen gain disappears when the bubble diameter is evaluated at the total feed velocity.
+      The loss goes with a shortage of oxygen in the lower emulsion. With the distributor oxygen fraction held instead of the overall
+      oxygen fraction the order reverses. The authors stage the oxygen for safety and for yield.
+    section: E
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S7]
+    phases: [gas-solid]
+    predicts:
+      - methanol conversion and selectivities of a bubbling bed with part of the gas fed through membranes
+      - the effect of the oxygen fraction of the membrane gas on the yield at fixed total feed
+      - the bubble diameter factor that the measured conversions need, for each oxygen fraction
+    pymrm_api: [construct_convflux_upwind, construct_div, construct_coefficient_matrix, NumJac, newton, checks.find_roots, checks.check_jacobian]
+    reference:
+      authors: ["Deshmukh, S. A. R. K.", "Laverman, J. A.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+      year: 2005
+      container: "Industrial & Engineering Chemistry Research 44(16), 5966-5976"
+      doi: 10.1021/ie049092h
+    reference_secondary:
+      authors: ["Deshmukh, S. A. R. K.", "Laverman, J. A.", "Cents, A. H. G.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+      year: 2005
+      container: "Industrial & Engineering Chemistry Research 44(16), 5955-5965"
+      doi: 10.1021/ie049102e
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 5 and 8 to 11 of part 2 digitised; Table 2 is printed"}
+    note: >
+      Read from the page images of both parts. Not printed and chosen by the page: gas viscosity, density, diffusivity and mean
+      particle size; the gas velocity is inferred from the time axis of Fig. 10. Two closures are printed with exponents that
+      are not dimensionless; every reading is scored. The thesis cited for the kinetics (Deshmukh, Twente, 2004) was not consulted.
+    related: [E2.1, E2.2, E1.1, E1.4, E2.4, H1.5, C1.3]
+
   # ---------------------------------------------------------------- section F
   - id: F1.1
     slug: akita-yoshida-bubble-column
