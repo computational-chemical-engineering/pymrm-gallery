@@ -1,0 +1,43 @@
+dataset_id: morud1998-fig3-extrema
+title: 'Fig. 3 of Morud and Skogestad (1998): peaks and troughs of the simulated outlet temperature'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED figure reads of the authors' own simulations, not measurements.
+source:
+  authors:
+  - Morud, J. C.
+  - Skogestad, S.
+  year: 1998
+  title: Analysis of instability in an industrial ammonia reactor
+  container: AIChE Journal 44(4), 888-895
+  doi: 10.1002/aic.690440414
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 ppi (native scan); 1 px = 0.35 K and 0.17 min'
+  figure: Fig. 3, journal page 890
+  tool: poppler pdftoppm + the planner's script digitise_morud.py (numpy, Pillow), kept in the build
+    notes (d311_data/), not in the repository
+  procedure: "Column scan of the page image. Axes from the frame and the ticks. Troughs: lowest dark row of the curve minus half the line thickness (5 px); peaks: highest dark row plus half of it. Time: mean of the columns that reach that row."
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder; troughs and peaks re-read from the line edges in review
+  date: '2026-12-22'
+  estimated_error: "0.15 min; 1 K"
+  completeness: all 20 peaks and 21 troughs from 7 to 146 min
+conditions: Pressure 200 to 170 bar at t = 0, to 150 bar at 20 min, back to 200 bar at 120 min; feed 250 C.
+columns:
+- name: kind
+  unit: '-'
+  description: peak or trough
+- name: time_min
+  unit: 'min'
+  description: time of the extremum
+- name: To_C
+  unit: 'degC'
+  description: reactor outlet temperature
+use: 'DIGITISED READING of a model curve: scores the simulated cycle (R6).'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

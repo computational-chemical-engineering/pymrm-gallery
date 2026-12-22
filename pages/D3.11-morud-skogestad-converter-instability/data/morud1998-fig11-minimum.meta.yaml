@@ -1,0 +1,43 @@
+dataset_id: morud1998-fig11-minimum
+title: 'Fig. 11 of Morud and Skogestad (1998): minimum of the step response'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED figure reads of the authors' own simulations, not measurements.
+source:
+  authors:
+  - Morud, J. C.
+  - Skogestad, S.
+  year: 1998
+  title: Analysis of instability in an industrial ammonia reactor
+  container: AIChE Journal 44(4), 888-895
+  doi: 10.1002/aic.690440414
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 ppi (native scan)'
+  figure: Fig. 11, journal page 893
+  tool: poppler pdftoppm + the planner's script digitise_morud.py (numpy, Pillow), kept in the build
+    notes (d311_data/), not in the repository
+  procedure: Column scan of the page image; lowest columns of the curve.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 5 s and 0.01
+  completeness: the minimum only
+conditions: Linear model of the reactor without preheater at 172 bar, unit step in the inlet temperature.
+columns:
+- name: quantity
+  unit: '-'
+  description: name of the quantity
+- name: value
+  unit: 'see unit'
+  description: value
+- name: unit
+  unit: '-'
+  description: unit of the value
+use: 'DIGITISED READING of a model curve: compared with the readings of the cell rate (R5).'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

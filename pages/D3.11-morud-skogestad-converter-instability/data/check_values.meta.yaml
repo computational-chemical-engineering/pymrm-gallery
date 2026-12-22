@@ -1,0 +1,31 @@
+dataset_id: check_values
+title: "Check values for the Morud and Skogestad (1998) converter (steady states, limits, eigenvalues, cycle)"
+status: complete
+source:
+  authors: ["Morud, J. C.", "Skogestad, S."]
+  year: 1998
+  title: "Analysis of instability in an industrial ammonia reactor"
+  container: "AIChE Journal 44(4), 888-895"
+  doi: 10.1002/aic.690440414
+  access: >
+    The equations and inputs are those of the paper (Eqs. 1-9, pp. 889-890; appendix, p. 895), with the steps it does not
+    print as stated on the page. The values are computed from them by a second code, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second code, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script d311_check_values.py (numpy and scipy: Chebyshev collocation per bed, solve_bvp, solve_ivp with DOP853 and LSODA, brentq and fsolve; no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "below each row's rtol, except as stated in the notes for the cycle"
+conditions: >
+  Appendix values at 200 bar with rho_cat once, R = 8.314 J/(mol K), 0 C = 273.15 K, efficiency 0.629. Names: pde_ Eqs. 1 and 2
+  with the printed dispersion, gam{x}_ with x times it, cells{n}_ Eqs. 3 and 4 as printed with n cells, up_ the same with the
+  upstream composition in the rate, upclose_ also with R = 8.31, 0 C = 273 K and the efficiency from the printed U and A.
+notes: >
+  81 rows; the script's output, unchanged. The three upclose_cycle150_ rows start from the steady profile of the reactor alone at
+  170 bar with the inlet temperature of the 200 bar state, not from the 200 bar steady state of Fig. 3 that the page uses. The
+  minimum in the window then differs by about 0.6 K, inside the row's tolerance.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name (bar, K, 1/s, s, C)"}
+  - {name: value, unit: "-", description: "value computed by the second code"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
