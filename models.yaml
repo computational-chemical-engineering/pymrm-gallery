@@ -6668,10 +6668,10 @@ models:
     description: >
       Trickle-bed hydrodynamics at up to 7.5 MPa: the pressure-gradient
       correlation contains the liquid hold-up and the hold-up correlation
-      contains the pressure gradient, so they only predict anything as a coupled
-      pair - closed here against the figures they were derived from, with the
-      gas-density-not-pressure claim reduced to a matched-pair number, plus the
-      plug-flow CO2-absorption model behind the paper's interfacial-area
+      contains the pressure gradient, so at high gas density they must be solved
+      as a pair - closed here against the paper's own figures, with
+      the size of the gas effect on the hold-up checked on one pair of series,
+      plus the plug-flow CO2-absorption model behind the paper's interfacial-area
       measurements as a pymrm S3 solve.
     section: G
     status: published
