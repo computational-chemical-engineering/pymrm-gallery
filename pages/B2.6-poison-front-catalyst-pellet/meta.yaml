@@ -1,0 +1,69 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B2.6
+slug: poison-front-catalyst-pellet
+title: "A poison front in a catalyst pellet: can it replace a second type of site?"
+section: B
+status: planned
+tier: T1
+priority: P2
+structures: [S12, S3]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Markoš, J.", "Brunovská, A.", "Ilavský, J."]
+  year: 1987
+  title: "Modelling of catalytic reactors with catalyst deactivation. IV. Parameter estimation of the rate equations of heterogeneous catalyst deactivation"
+  container: "Chemical Papers 41(3), 375-393"
+  doi: null
+  note: >
+    No DOI is printed. Read from the page images: the models and eqs. (1)-(38) (pp. 375-381), the reactor, the kinetics and
+    Tables 1 and 2 (pp. 382-383), eqs. (44)-(52) (pp. 384-385), Table 3 (p. 386), Figs. 2 and 3 (pp. 387-388), Figs. 5 and 6
+    (p. 390). The resolved pellet, its reduction and the reactor integral are the page's own. No PDF and no page image is
+    stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Wheeler, A.", "Robell, A. J."]
+    year: 1969
+    container: "J. Catal. 13, 299, as cited by Markoš et al. (1987), reference 1"
+    note: "Not on disk; cited by the paper for the two limit cases."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 120
+datasets:
+  - markos1987-fig2-benzene.csv
+  - markos1987-fig3-thiophene.csv
+  - markos1987-fig4-activity.csv
+  - markos1987-fig5-activity.csv
+  - markos1987-fig6-core.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table agrees within its rtol before the first result; the resolved-pellet rows come from collocation (solve_bvp), the rows of the reduced groups guard the transcription only"
+  - "observed order of the finite volumes, from successive differences and against the collocation value"
+  - "a time march of the original two-field system against the reduced equation"
+  - "the uniform and the shell limit with their error laws"
+  - "the best points of the scan with the cells and the exposures doubled"
+  - "Fig. 5 (five runs) scored without exit curve or poison rate"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The paper computes the two limits; the page adds the resolved pellet between them, with diffusion of the reactant, in the
+  paper's reactor. pymrm supplies the finite-volume operators, newton, NumJac, checks.find_roots and checks.observed_orders.
+
+agreement: >
+  With the printed rate law, one type of sites with a front fits the digitised exit curves less well than the two-type
+  model, with a fresh pellet that benzene diffusion slows below the printed rate. At the fresh rate that Figs. 2 and 4 of
+  the paper imply, two types with one refitted pair of site constants for both runs fit better than one type, at 413 K in
+  one weighting only slightly better than a front with a slower fresh pellet. With the printed site constants one type
+  fits better at 413 K and worse at 346 K. The ratios are printed on the page and checked by CI.
+
+caveats: >
+  All measurements are digitised from figures, and only two of the five runs have exit curves. The paper prints no catalyst
+  density, no hydrogen pressure and no benzene diffusivity: the first matters for the printed shell only, the second is scored
+  in two readings, the third is a scanned ratio. The activities plotted in Fig. 4 imply a fresh rate other than
+  that of Table 3, and the site constants depend on it. The verdict thresholds were set after planning runs had shown the values.

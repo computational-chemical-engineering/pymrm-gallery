@@ -1,0 +1,28 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (reduced groups, resolved pellet, limits, activities and scores)"
+status: complete
+source:
+  authors: ["Markoš, J.", "Brunovská, A.", "Ilavský, J."]
+  year: 1987
+  title: "Modelling of catalytic reactors with catalyst deactivation. IV. Parameter estimation of the rate equations of heterogeneous catalyst deactivation"
+  container: "Chemical Papers 41(3), 375-393"
+  doi: null
+  access: >
+    Constants from Tables 1 to 3 (pp. 383 and 386), equations (8), (10), (23) to (29), (35) to (37), (39), (46), (47),
+    (50) and (51). The resolved pellet and its limits are the page's own. The values are computed by a second route,
+    not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script b26_check_values.py (numpy and scipy: solve_bvp collocation with continuation in the adsorption number, quad, brentq, minimize_scalar, solve_ivp; no pymrm, no finite volumes, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "none beyond floating point for the closed forms; 1e-7 or better for the collocation rows; the one-site score row rests on 63 core radii per limit law and linear interpolation"
+conditions: >
+  TC: phi_J 5, theta 3, Da 100; FC: phi_J 20, theta 30, Da 1000; both with delta 1 and the constants of run 1.
+  Activities at half poisoning with phi_B 5. Rows run1_F_ and run4_F_ rest on DIGITISED points of Figs. 2 and 3.
+notes: "43 rows; the script's output, unchanged. The rows tau, Da, Da1, kappa, M and DJ_over_kS_R repeat the page's formulas and guard the transcription only."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name (min for tau and t)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
