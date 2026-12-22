@@ -3,13 +3,14 @@
 **In fixed-bed catalytic cracking, the carbon left on the catalyst after a given time is
 nearly independent of how fast the oil is fed. In Voorhies' two tables, at a two-hour period,
 the feed-rate exponent of carbon on catalyst is +0.022 <!-- claim: m_cat_tableI_withT --> ± 0.022 <!-- claim: m_cat_tableI_withT_se -->
-for a gas oil, with temperature allowed for, and -0.042 <!-- claim: m_cat_tableII_pooled --> ± 0.029 <!-- claim: m_cat_tableII_pooled_se -->
-for two pure compounds, where a deposit that followed the oil passed, at the paper's own time
-exponent, would give 0.44 <!-- claim: n_eq2 -->. With time the carbon grows as a power, with printed
-exponents of 0.38 <!-- claim: n_printed_min --> to 0.53 <!-- claim: n_printed_max --> that this page
-quotes and does not test. The size of the deposit does not carry over: two fixed-bed studies
-in the paper differ by a factor 1.82 <!-- claim: A_campaign_gap_ratio --> at the same nominal
-conditions. Fit both constants to your own unit, over the times you need.**
+(one standard error, 32 <!-- claim: n_rows_tableI --> runs) for a gas oil over a twofold range of feed rate, with temperature
+allowed for, and -0.042 <!-- claim: m_cat_tableII_pooled --> ± 0.029 <!-- claim: m_cat_tableII_pooled_se --> (one standard error, 8 <!-- claim: n_rows_tableII --> runs)
+for two pure compounds over a fourfold range; a deposit that followed the oil passed, at the
+paper's own time exponent, would give 0.44 <!-- claim: n_eq2 -->. With time the carbon grows as a power, with printed
+exponents of 0.41 <!-- claim: n_eq1 --> and 0.44 <!-- claim: n_eq2 --> in fixed beds and 0.38 <!-- claim: n_printed_min --> and 0.53 <!-- claim: n_printed_max --> in fluid
+cracking, that this page quotes and does not test. Two fixed-bed studies in the paper differ by
+a factor 1.82 <!-- claim: A_campaign_gap_ratio --> in the deposit at the same nominal conditions, and the paper does not say why.
+Fit both constants to your own unit, over the times you need.**
 
 **Catalog ID:** `B2.1` · **Section:** B · **Tier:** T0 · **Priority:** P1 ·
 **Structures:** `S1` · **Data tier:** 2 (tables printed in the paper, the
@@ -95,7 +96,7 @@ and II sit at a single $\theta$).
   standard errors from the band's upper end, so Table I does not contradict the band for the
   natural catalyst; synthetic 175.8 <!-- claim: doubling_dT_synthetic_F -->
   ± 4.8 <!-- claim: doubling_dT_synthetic_se_F --> °F, -3.0 <!-- claim: doubling_synthetic_vs_band_low_se -->
-  standard errors from the band's lower end (negative: below it) on a straight line through its rows, which the rows reject (quadratic term -3.6 <!-- claim: doubling_quadratic_t_synthetic --> standard errors); on its four block means it is -1.5 <!-- claim: doubling_synthetic_vs_band_low_blockmean_se --> standard errors (2 degrees of freedom). The two
+  standard errors from the band's lower end (negative: below it) on a straight line through its rows, which the rows reject (quadratic term -3.6 <!-- claim: doubling_quadratic_t_synthetic --> standard errors); on its four block means it is -1.5 <!-- claim: doubling_synthetic_vs_band_low_blockmean_se --> standard errors (2 degrees of freedom), and -4.4 <!-- claim: doubling_synthetic_vs_band_blockmean_clean_basis_se --> if the printed per cent is of the coked catalyst, which would put it below the band. The two
   catalysts differ by 29.8 <!-- claim: doubling_dT_split_F --> °F, 3.5 <!-- claim: doubling_dT_split_over_se -->
   standard errors of the difference on the 16 rows and 1.8 <!-- claim: doubling_dT_split_over_se_blockmean -->
   on the four block means each. A two-point route on the extreme blocks gives
@@ -107,13 +108,15 @@ and II sit at a single $\theta$).
   overshoots `A theta^0.5` by exactly $\sqrt2$ = 1.4142 <!-- claim: K_printed_numeric_overshoot --> with the
   printed $K$). Consequence-free in the paper ($K$ appears nowhere else); reported, never repaired.
 - **The two campaigns differ by a factor 1.82 <!-- claim: A_campaign_gap_ratio --> in the deposit at the two-hour period; they cannot
-  show which constant moved**: eq. (2) against Table I, for the same oil, catalyst type and nominal conditions. Table I has
+  show which constant moved**: eq. (2) against Table I, for an East Texas gas oil in both, the same catalyst type and nominal conditions. Table I has
   one residence time, so for its unit the gap can be put in $A$ (with $n$ kept) or in $n$, which would then be
-  0.56 <!-- claim: n_campaign_if_A_kept --> (with $A$ kept). The catalysts differ too: the density implied by the paper's
-  own mass balance differs by a factor 1.58 <!-- claim: catalyst_density_ratio_campaigns -->. The four printed exponents
+  0.56 <!-- claim: n_campaign_if_A_kept --> (with $A$ kept). The catalysts seem to differ too: the density implied by the paper's
+  own mass balance differs by a factor 1.58 <!-- claim: catalyst_density_ratio_campaigns --> with the per cent as printed. The page reads
+  the printed per cent as per cent of the clean catalyst; if that of Table I is of the coked catalyst, this factor becomes
+  1.41 <!-- claim: catalyst_density_ratio_clean_basis --> and the gap between the deposits 2.01 <!-- claim: campaign_gap_clean_basis -->. The four printed exponents
   lie in 0.38 <!-- claim: n_printed_min --> to 0.53 <!-- claim: n_printed_max -->, exactly the range Froment
   & Bischoff quote, reconciled against `B2.2`'s transcription in the notebook. The four correlations span a factor
-  3.6 <!-- claim: A_span_factor --> at one minute, the ratio of the printed $A$, and 2.0 <!-- claim: correlation_span_120min --> at two hours.
+  3.6 <!-- claim: A_span_factor --> at one minute, the ratio of the printed $A$, and 2.0 <!-- claim: correlation_span_120min --> at two hours, both partly by extrapolation beyond the times each was fitted on.
 - **The "faulty point" remark made quantitative** (labelled inference): the printed
   "36 % to 41 %" pair is the measured conversion and the one eq. (5) predicts for the flagged run
   (41.4 <!-- claim: faulty_point_eq5_V_pct --> % when recomputed). Eq. (3) at the predicted conversion gives the carbon yield the
@@ -138,9 +141,12 @@ labels appear in the notebook, `meta.yaml`, and the data sidecars.
 - 2026-11-04: "the floors ARE the verdict's error bar" was wrong: the rounding floor bounds the print only, and the standard error of the slope exceeds it in 8 <!-- claim: groups_se_exceeds_floor --> of the ten groups.
 - 2026-11-04: "The implied-$W/U$ temperature drift (~5–8 % down across blocks) is unexplained." understated the drift: it is 7.9 <!-- claim: WU_block_drift_natural_pct --> % for the natural and 8.7 <!-- claim: WU_block_drift_synthetic_pct --> % for the synthetic catalyst.
 - 2026-12-22: "**$A$ is local, $n$ is portable, measured from the paper's own two campaigns**" was wrong. The campaigns differ by a factor 1.82 <!-- claim: A_campaign_gap_ratio --> in the deposit at one residence time, which cannot be assigned to $A$ or to $n$.
-- 2026-12-22: "the doubling claim with standard errors that show it holds for the natural catalyst and not for the synthetic one" was wrong for the synthetic catalyst: it is -1.5 <!-- claim: doubling_synthetic_vs_band_low_blockmean_se --> standard errors from the band's lower end on its four block means, so Table I contradicts the band for neither catalyst.
+- 2026-12-22: "the doubling claim with standard errors that show it holds for the natural catalyst and not for the synthetic one" was wrong for the synthetic catalyst: it is -1.5 <!-- claim: doubling_synthetic_vs_band_low_blockmean_se --> standard errors from the band's lower end on its four block means, so Table I, with the per cent as printed, contradicts the band for neither catalyst. Read as per cent of the coked catalyst, the synthetic one is -4.4 <!-- claim: doubling_synthetic_vs_band_blockmean_clean_basis_se --> standard errors away, below the band.
 - 2026-12-22: "not the value printed for the fluid-derivation unit" was wrong: the printed density ratio belongs to the paper's other fixed-bed study, that of eqs. (2) to (5), and not to fluid cracking.
 - 2026-12-22: "implies that the run's measured carbon on feed was" was wrong: 1.89 <!-- claim: faulty_point_implied_Cf_wtpct --> wt % is the carbon yield the correlations predict for the flagged run at the conversion eq. (5) predicts, not a measurement.
+- 2026-12-22: "a feed-rate exponent of a few hundredths at most" was too narrow: the 95 % intervals reach -0.12 <!-- claim: m_cat_tableII_pooled_ci95_low --> on Table II and +0.07 <!-- claim: m_cat_tableI_withT_ci95_high --> on Table I with temperature.
+- 2026-12-22: "only the unit and the catalyst batch differ" was wrong: the carbon was also measured differently, the implied catalyst densities differ, and the paper does not say whether the oil or the unit was the same.
+- 2026-12-22: "a quantitative $n = 0.5$ does not" was wrong: the printed exponents carry no error bars, so they do not exclude it.
 
 ## Files
 

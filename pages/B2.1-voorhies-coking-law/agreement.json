@@ -584,6 +584,10 @@
       "basis": "tolerance",
       "note": "change of either ODE ratio when rtol 1e-10 is tightened to 1e-12"
     },
+    "n_eq1": {
+      "kind": "exact",
+      "value": 0.41
+    },
     "n_eq2": {
       "kind": "exact",
       "value": 0.44
@@ -628,6 +632,41 @@
     "catalyst_density_ratio_campaigns": {
       "kind": "value",
       "value": 1.5838008065909484,
+      "rtol": 0.001
+    },
+    "catalyst_density_ratio_clean_basis": {
+      "kind": "value",
+      "value": 1.414130770381646,
+      "rtol": 0.001
+    },
+    "campaign_gap_clean_basis": {
+      "kind": "value",
+      "value": 2.0108657023607264,
+      "rtol": 0.001
+    },
+    "m_cat_clean_basis_shift_max": {
+      "kind": "value",
+      "value": 0.004585273218096653,
+      "rtol": 0.001
+    },
+    "doubling_dT_natural_clean_basis_F": {
+      "kind": "value",
+      "value": 192.5012227464794,
+      "rtol": 0.001
+    },
+    "doubling_natural_vs_band_blockmean_clean_basis_se": {
+      "kind": "value",
+      "value": -0.5778527818143121,
+      "rtol": 0.001
+    },
+    "doubling_dT_synthetic_clean_basis_F": {
+      "kind": "value",
+      "value": 157.39540056650006,
+      "rtol": 0.001
+    },
+    "doubling_synthetic_vs_band_blockmean_clean_basis_se": {
+      "kind": "value",
+      "value": -4.41950336423832,
       "rtol": 0.001
     },
     "A_span_factor": {
@@ -1432,6 +1471,9 @@
     "K_numeric_tolerance_shift": [
       "ODE tolerance, rtol 1e-10 -> 1e-6"
     ],
+    "n_eq1": [
+      "printed constant eq1_n 0.41 -> 0.47"
+    ],
     "n_eq2": [
       "printed constant eq2_n 0.44 -> 0.41",
       "printed constant eq2_n 0.44 -> 0.5"
@@ -1484,6 +1526,69 @@
       "last row of Table I dropped (32 -> 31 rows)",
       "printed constant eq4_density_ratio 0.58 -> 0.53",
       "printed constant theta_tables_min 120 -> 60"
+    ],
+    "catalyst_density_ratio_clean_basis": [
+      "Table I synthetic 906 F: C_feed_wtpct 6.8 -> 6.3",
+      "Table I synthetic 911 F: C_cat_wtpct 11.8 -> 11.3",
+      "Table I synthetic 911 F: feed_rate_vvhr 1.1 -> 1",
+      "Table I synthetic block 4, U 0.6: C_cat_wtpct 14 -> 13",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "Table I: the two carbon columns swapped",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "printed constant eq4_density_ratio 0.58 -> 0.53",
+      "printed constant theta_tables_min 120 -> 60"
+    ],
+    "campaign_gap_clean_basis": [
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "printed constant eq2_A 0.65 -> 0.85",
+      "printed constant eq2_n 0.44 -> 0.41",
+      "printed constant eq2_n 0.44 -> 0.5",
+      "printed constant theta_tables_min 120 -> 60"
+    ],
+    "m_cat_clean_basis_shift_max": [
+      "Table I synthetic 911 F: C_cat_wtpct 11.8 -> 11.3",
+      "Table I synthetic 911 F: feed_rate_vvhr 1.1 -> 1",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I synthetic block 4, U 0.6: C_cat_wtpct 14 -> 13",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "Table II: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "Table I natural block 3: carbon on catalyst x 1.2",
+      "last row of Table I dropped (32 -> 31 rows)"
+    ],
+    "doubling_dT_natural_clean_basis_F": [
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I: temperatures read as degrees C (x 5/9)",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "Table I natural block 3: carbon on catalyst x 1.2"
+    ],
+    "doubling_natural_vs_band_blockmean_clean_basis_se": [
+      "Table I natural 962 F: temp_F 962 -> 902",
+      "Table I natural block 1, U 0.6: C_cat_wtpct 5 -> 5.5",
+      "Table I: temperatures read as degrees C (x 5/9)",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "Table I natural block 3: carbon on catalyst x 1.2",
+      "printed constant doubling_high_F 200 -> 210"
+    ],
+    "doubling_dT_synthetic_clean_basis_F": [
+      "Table I synthetic 911 F: C_cat_wtpct 11.8 -> 11.3",
+      "Table I synthetic block 4, U 0.6: C_cat_wtpct 14 -> 13",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "Table I: temperatures read as degrees C (x 5/9)",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "Table I synthetic block 2: temperatures read 30 F too high",
+      "last row of Table I dropped (32 -> 31 rows)"
+    ],
+    "doubling_synthetic_vs_band_blockmean_clean_basis_se": [
+      "Table I synthetic 911 F: C_cat_wtpct 11.8 -> 11.3",
+      "Table I synthetic block 4, U 0.6: C_cat_wtpct 14 -> 13",
+      "Table I synthetic block 3: the two carbon columns swapped",
+      "Table I: temperatures read as degrees C (x 5/9)",
+      "Table I: carbon on catalyst made proportional to the feed rate (throughput hypothesis)",
+      "Table I synthetic block 2: temperatures read 30 F too high",
+      "last row of Table I dropped (32 -> 31 rows)",
+      "printed constant doubling_low_F 190 -> 180"
     ],
     "A_span_factor": [
       "printed constant eq1_A 0.86 -> 0.88",

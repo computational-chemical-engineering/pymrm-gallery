@@ -3185,8 +3185,8 @@ models:
       eq. 8 requires A^2/2; consequence-free, reported not repaired), and
       shows that the deposits of the paper's own two fixed-bed campaigns differ by a
       factor 1.82 <!-- claim: A_campaign_gap_ratio --> at identical nominal conditions,
-      which one residence time cannot assign to A or n, so both constants belong
-      to the unit; the four printed exponents lie in 0.38 <!-- claim: n_printed_min -->-0.53 <!-- claim: n_printed_max -->
+      which one residence time cannot assign to A or n, so both constants must
+      be fitted on the unit in hand; the four printed exponents lie in 0.38 <!-- claim: n_printed_min -->-0.53 <!-- claim: n_printed_max -->
       (exactly the range Froment & Bischoff quote,
       reconciled against B2.2's transcription). Deliberately scoped to printed
       tables and printed equations: no figure digitised, so the time exponent n is
