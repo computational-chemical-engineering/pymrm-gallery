@@ -1,0 +1,710 @@
+{
+  "page": "J3.7",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_factor": {
+      "kind": "value",
+      "value": 0.8627777433539492,
+      "rtol": 1e-05
+    },
+    "c1_ratio": {
+      "kind": "value",
+      "value": 0.4078084348779487,
+      "rtol": 1e-05
+    },
+    "c1_vapour": {
+      "kind": "value",
+      "value": 0.09218318199763127,
+      "rtol": 1e-05
+    },
+    "c1_count": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.4444513292101595,
+      "min_margin": 0.05,
+      "note": "of 3 printed numbers; margin in half units"
+    },
+    "c2_rms": {
+      "kind": "bound",
+      "value": 0.043480568574746095,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "Eq. A-11 on nine levels of Fig. 9, DIGITISED, 1e-5 cm/s; about three reading errors"
+    },
+    "c2_max": {
+      "kind": "value",
+      "value": 0.09080388285314367,
+      "rtol": 0.0001
+    },
+    "c3_gap": {
+      "kind": "bound",
+      "value": 5.4838040027482826e-05,
+      "max": 0.0002,
+      "basis": "chosen",
+      "note": "v_m, finite volumes against the closed form with gas moments; the moments drop gas convection"
+    },
+    "c4_order_min": {
+      "kind": "bound",
+      "value": 1.971800828432316,
+      "min": 1.95,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "order of V from three levels, second order"
+    },
+    "c4_order_max": {
+      "kind": "bound",
+      "value": 2.017856735071477,
+      "min": 1.95,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "order of V from three levels, second order"
+    },
+    "c4_noise_share": {
+      "kind": "bound",
+      "value": 1.8842107351467143e-05,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "change of V by a second solve over the finest grid difference"
+    },
+    "c5_gap": {
+      "kind": "bound",
+      "value": 1.783541104805053e-07,
+      "max": 2e-06,
+      "basis": "chosen",
+      "note": "V, Richardson limit against collocation, volt"
+    },
+    "c6_shift_lo": {
+      "kind": "bound",
+      "value": -0.14123838438921887,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "edge of the full model against Eq. A-11"
+    },
+    "c6_shift_mem": {
+      "kind": "bound",
+      "value": -0.2242332683023217,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "edge of the full model against Eq. A-11"
+    },
+    "c6_shift_hi": {
+      "kind": "bound",
+      "value": -0.26071767443745486,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "edge of the full model against Eq. A-11"
+    },
+    "edge_full_lo": {
+      "kind": "value",
+      "value": 166.10736392633274,
+      "rtol": 1e-05
+    },
+    "edge_full_mem": {
+      "kind": "value",
+      "value": 340.5431082057564,
+      "rtol": 1e-05
+    },
+    "edge_full_hi": {
+      "kind": "value",
+      "value": 417.21629716909064,
+      "rtol": 1e-05
+    },
+    "edge_a11_lo": {
+      "kind": "value",
+      "value": 193.4266284225936,
+      "rtol": 1e-05
+    },
+    "edge_a11_mem": {
+      "kind": "value",
+      "value": 438.97616937054795,
+      "rtol": 1e-05
+    },
+    "edge_a11_hi": {
+      "kind": "value",
+      "value": 564.3531337660704,
+      "rtol": 1e-05
+    },
+    "c7_largest_lo": {
+      "kind": "bound",
+      "value": -0.12026519698846605,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "smallest shift at one corner of the printed half units"
+    },
+    "c7_largest_mem": {
+      "kind": "bound",
+      "value": -0.1880613153754287,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "smallest shift at one corner of the printed half units"
+    },
+    "c7_largest_hi": {
+      "kind": "bound",
+      "value": -0.21293450072764686,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "smallest shift at one corner of the printed half units"
+    },
+    "c7_corners": {
+      "kind": "exact",
+      "value": 16384,
+      "note": "2 to the number of inputs"
+    },
+    "c8_above": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.04148661245308349,
+      "min_margin": 0.01,
+      "note": "of 3 crossings of Fig. 9, DIGITISED"
+    },
+    "c8_inside": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.0725136134762907,
+      "min_margin": 0.01,
+      "note": "of 3 crossings of Fig. 9, DIGITISED"
+    },
+    "fig9_zero_lo": {
+      "kind": "value",
+      "value": 197.40634272997033,
+      "rtol": 0.0001
+    },
+    "fig9_zero_mem": {
+      "kind": "value",
+      "value": 439.8550724637681,
+      "rtol": 0.0001
+    },
+    "fig9_zero_hi": {
+      "kind": "value",
+      "value": 556.7073170731707,
+      "rtol": 0.0001
+    },
+    "c9_count": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 1.053733995237721,
+      "min_margin": 0.1,
+      "note": "of 4 layer pressure rises, full minus Fig. 8 above 0.05 atm, DIGITISED"
+    },
+    "c9_least": {
+      "kind": "bound",
+      "value": 0.10268669976188605,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "atm; five reading errors"
+    },
+    "c10_gap": {
+      "kind": "bound",
+      "value": 0.0033028911341890215,
+      "max": 0.004,
+      "basis": "chosen",
+      "note": "anode band of Fig. 4 minus eta_a and layer drop, V, DIGITISED; two reading errors"
+    },
+    "c10_excess": {
+      "kind": "bound",
+      "value": 0.008984852034799616,
+      "min": 0.008,
+      "basis": "chosen",
+      "note": "anode band of Fig. 4 minus eta_a, V, DIGITISED"
+    },
+    "c11_worst": {
+      "kind": "bound",
+      "value": 0.004020356156298366,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "edges of A-11 with the thicker membrane against the full model"
+    },
+    "c12_need": {
+      "kind": "bound",
+      "value": 0.211106914232064,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "anode water, full minus A-11, per water made, 0.6 A/cm2"
+    },
+    "c13_change": {
+      "kind": "bound",
+      "value": 9.311460000938077e-06,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "relative change of v_m, five kinetic changes, 0.05 to 1 A/cm2"
+    },
+    "c13_left": {
+      "kind": "bound",
+      "value": 1.1029137918373853e-38,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "hypothesis of c13: larger gas concentration at the membrane over saturation"
+    },
+    "c14_gap": {
+      "kind": "bound",
+      "value": 1.2685523465005843e-10,
+      "max": 1e-06,
+      "basis": "identity",
+      "note": "Tafel limit, V"
+    },
+    "c14_dV": {
+      "kind": "value",
+      "value": 0.07004018464139272,
+      "rtol": 1e-05
+    },
+    "c15_variation": {
+      "kind": "bound",
+      "value": 0.006916594013368194,
+      "max": 0.01,
+      "basis": "theory",
+      "note": "the printed 'less than 1%'"
+    },
+    "c16_rms": {
+      "kind": "bound",
+      "value": 0.0154847042698445,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "V, 16 points of Fig. 3, DIGITISED"
+    },
+    "c16_negative": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 4.746171820974254,
+      "min_margin": 1.0,
+      "note": "of 16 points; margin in mV"
+    },
+    "c17_dV": {
+      "kind": "bound",
+      "value": 0.007758589762046353,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "V at 1 A/cm2, permeabilities doubled and halved"
+    },
+    "c17_vm_min": {
+      "kind": "bound",
+      "value": -1.4383552639977446,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "1e-5 cm/s; the sign changes"
+    },
+    "c17_vm_max": {
+      "kind": "bound",
+      "value": 9.364532284109808,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "1e-5 cm/s; the sign changes"
+    },
+    "c18_a11": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.42587464935718344,
+      "min_margin": 0.1,
+      "note": "of 2 printed ends within 25 mA/cm2 (CHOSEN)"
+    },
+    "c18_full": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.3557054429466905,
+      "min_margin": 0.1,
+      "note": "of 2 printed ends within 25 mA/cm2 (CHOSEN)"
+    },
+    "c19_outside": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.11764779784231734,
+      "min_margin": 0.05,
+      "note": "of 2 conductivities; margin over the printed range"
+    },
+    "c19_zero_07": {
+      "kind": "value",
+      "value": 74.48098407322419,
+      "rtol": 1e-05
+    },
+    "c19_zero_17": {
+      "kind": "value",
+      "value": 180.88238989211587,
+      "rtol": 1e-05
+    },
+    "r4_thickness_lo": {
+      "kind": "value",
+      "value": 16.421320521129942,
+      "rtol": 1e-05
+    },
+    "r4_thickness_mem": {
+      "kind": "value",
+      "value": 9.440176002409602,
+      "rtol": 1e-05
+    },
+    "r4_thickness_hi": {
+      "kind": "value",
+      "value": 7.756485826649586,
+      "rtol": 1e-05
+    },
+    "t_drag": {
+      "kind": "value",
+      "value": 1.7290004337402396,
+      "rtol": 0.0001
+    },
+    "t_ratio_full": {
+      "kind": "value",
+      "value": 0.4938356084149165,
+      "rtol": 0.0001
+    },
+    "t_share_a11": {
+      "kind": "value",
+      "value": 73.47698550758238,
+      "rtol": 0.0001
+    },
+    "t_share_full": {
+      "kind": "value",
+      "value": 96.47555796422354,
+      "rtol": 0.0001
+    },
+    "t_back_a11": {
+      "kind": "value",
+      "value": 1.4191605461281682,
+      "rtol": 0.0001
+    },
+    "t_back_full": {
+      "kind": "value",
+      "value": 1.6539318991717629,
+      "rtol": 0.0001
+    },
+    "t_J13_a11": {
+      "kind": "value",
+      "value": 106.2128349127952,
+      "rtol": 0.0001
+    },
+    "t_J13_full": {
+      "kind": "value",
+      "value": 94.81413464801578,
+      "rtol": 0.0001
+    },
+    "t_vapour_c": {
+      "kind": "value",
+      "value": 0.02675388851646076,
+      "rtol": 0.0001
+    },
+    "read_full": {
+      "kind": "value",
+      "value": 0.8983819099791176,
+      "rtol": 0.0001
+    },
+    "read_no_eps": {
+      "kind": "value",
+      "value": 0.3819194729548754,
+      "rtol": 0.0001
+    },
+    "read_inner": {
+      "kind": "value",
+      "value": 0.20841437763800094,
+      "rtol": 0.0001
+    },
+    "read_printed": {
+      "kind": "value",
+      "value": 2.8701656735310492,
+      "rtol": 0.0001
+    },
+    "fig3_rms_no_layer_drop": {
+      "kind": "value",
+      "value": 0.0042529987080804415,
+      "rtol": 0.0001
+    },
+    "bruggeman_lo": {
+      "kind": "value",
+      "value": 152.60960772973553,
+      "rtol": 0.0001
+    },
+    "bruggeman_hi": {
+      "kind": "value",
+      "value": 360.3229487828896,
+      "rtol": 0.0001
+    },
+    "a11_identity": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "Eq. A-11 term by term against the compact form"
+    },
+    "balance_gap": {
+      "kind": "bound",
+      "value": 4.064498848599385e-09,
+      "max": 1e-07,
+      "basis": "identity",
+      "note": "water, charge, hydrogen, oxygen; holds to the residual of the solve"
+    },
+    "regularisation_dV": {
+      "kind": "bound",
+      "value": 7.475633378994928e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "V; d = 1e-5 against 1e-4"
+    },
+    "jacobian_error": {
+      "kind": "bound",
+      "value": 6.123885653384573e-08,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "central differences"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_factor": [
+      "k_phi of the 1991 paper"
+    ],
+    "c1_ratio": [
+      "k_phi of the 1991 paper",
+      "anode pressure 1 % higher in the vapour flux"
+    ],
+    "c1_vapour": [
+      "anode pressure 1 % higher in the vapour flux"
+    ],
+    "c1_count": [
+      "k_phi of the 1991 paper"
+    ],
+    "c2_rms": [
+      "Eq. A-11 as printed (sign of the middle term)",
+      "anode vapour step left out of Eq. A-11"
+    ],
+    "c2_max": [
+      "Eq. A-11 as printed (sign of the middle term)",
+      "anode vapour step left out of Eq. A-11"
+    ],
+    "a11_identity": [
+      "Eq. A-11 as printed (sign of the middle term)"
+    ],
+    "c3_gap": [
+      "eps_m left out of both flux laws, pymrm route only"
+    ],
+    "c4_order_min": [
+      "gas wall value imposed at the first cell centre"
+    ],
+    "c4_order_max": [
+      "gas wall value imposed at the first cell centre"
+    ],
+    "c4_noise_share": [
+      "second solve with d = 1e-3"
+    ],
+    "c5_gap": [
+      "gas wall value imposed at the first cell centre"
+    ],
+    "c6_shift_lo": [
+      "layers of 1 um"
+    ],
+    "c6_shift_mem": [
+      "layers of 1 um"
+    ],
+    "c6_shift_hi": [
+      "layers of 1 um"
+    ],
+    "edge_full_lo": [
+      "layers of 1 um",
+      "k_P 2 % higher"
+    ],
+    "edge_full_mem": [
+      "layers of 1 um",
+      "k_P 2 % higher"
+    ],
+    "edge_full_hi": [
+      "layers of 1 um",
+      "k_P 2 % higher"
+    ],
+    "c7_largest_lo": [
+      "layers of 1 um",
+      "eps_m left out of the closed form with layers"
+    ],
+    "c7_largest_mem": [
+      "layers of 1 um",
+      "eps_m left out of the closed form with layers"
+    ],
+    "c7_largest_hi": [
+      "layers of 1 um"
+    ],
+    "c7_corners": [
+      "rounding of l_m left out"
+    ],
+    "c9_count": [
+      "layers of 1 um"
+    ],
+    "c9_least": [
+      "layers of 1 um"
+    ],
+    "c12_need": [
+      "layers of 1 um"
+    ],
+    "c8_above": [
+      "eps_m left out of the closed form with layers"
+    ],
+    "c8_inside": [
+      "k_phi of the 1991 paper in the corner ranges"
+    ],
+    "fig9_zero_lo": [
+      "levels of Fig. 9 read 0.10e-5 cm/s too high"
+    ],
+    "fig9_zero_mem": [
+      "levels of Fig. 9 read 0.10e-5 cm/s too high"
+    ],
+    "fig9_zero_hi": [
+      "levels of Fig. 9 read 0.10e-5 cm/s too high"
+    ],
+    "c18_a11": [
+      "eps_m left out of the closed form with layers"
+    ],
+    "c18_full": [
+      "eps_m left out of the closed form with layers"
+    ],
+    "read_full": [
+      "levels of Fig. 9 read 0.10e-5 cm/s too high",
+      "k_P 2 % higher"
+    ],
+    "read_no_eps": [
+      "levels of Fig. 9 read 0.10e-5 cm/s too high",
+      "k_P 2 % higher"
+    ],
+    "read_inner": [
+      "levels of Fig. 9 read 0.10e-5 cm/s too high",
+      "k_P 2 % higher"
+    ],
+    "read_printed": [
+      "levels of Fig. 9 read 0.10e-5 cm/s too high",
+      "k_P 2 % higher"
+    ],
+    "c10_gap": [
+      "drop of the anode layer left out of the anode band",
+      "anode a i0 ten times smaller"
+    ],
+    "c10_excess": [
+      "anode a i0 ten times smaller"
+    ],
+    "c11_worst": [
+      "one layer instead of two in the thicker membrane"
+    ],
+    "c13_change": [
+      "kinetics changed at 2 mA/cm2, hydrogen not used up"
+    ],
+    "c13_left": [
+      "kinetics changed at 2 mA/cm2, hydrogen not used up"
+    ],
+    "c14_gap": [
+      "cathode a i0 x 10 instead of x 100"
+    ],
+    "c14_dV": [
+      "cathode a i0 x 10 instead of x 100"
+    ],
+    "c15_variation": [
+      "pD of water-oxygen doubled"
+    ],
+    "t_drag": [
+      "eps_w 0.285 instead of 0.28"
+    ],
+    "t_ratio_full": [
+      "pD of water-oxygen doubled",
+      "k_P 2 % higher",
+      "eps_w 0.285 instead of 0.28"
+    ],
+    "t_share_a11": [
+      "pD of water-oxygen doubled",
+      "k_P 2 % higher",
+      "eps_w 0.285 instead of 0.28"
+    ],
+    "t_share_full": [
+      "pD of water-oxygen doubled",
+      "k_P 2 % higher",
+      "eps_w 0.285 instead of 0.28"
+    ],
+    "t_back_a11": [
+      "pD of water-oxygen doubled",
+      "k_P 2 % higher",
+      "eps_w 0.285 instead of 0.28"
+    ],
+    "t_back_full": [
+      "pD of water-oxygen doubled",
+      "k_P 2 % higher",
+      "eps_w 0.285 instead of 0.28"
+    ],
+    "t_J13_a11": [
+      "pD of water-oxygen doubled",
+      "k_P 2 % higher",
+      "eps_w 0.285 instead of 0.28"
+    ],
+    "t_J13_full": [
+      "pD of water-oxygen doubled",
+      "k_P 2 % higher",
+      "eps_w 0.285 instead of 0.28"
+    ],
+    "t_vapour_c": [
+      "pD of water-oxygen doubled"
+    ],
+    "c16_rms": [
+      "kappa = 0.07 S/cm (1991 fit)",
+      "cathode a i0 ten times larger"
+    ],
+    "c16_negative": [
+      "kappa = 0.07 S/cm (1991 fit)",
+      "cathode a i0 ten times larger"
+    ],
+    "fig3_rms_no_layer_drop": [
+      "kappa = 0.07 S/cm (1991 fit)",
+      "cathode a i0 ten times larger"
+    ],
+    "c17_dV": [
+      "kappa halved instead of a permeability"
+    ],
+    "c17_vm_min": [
+      "kappa halved instead of a permeability"
+    ],
+    "c17_vm_max": [
+      "k_P doubled only"
+    ],
+    "c19_outside": [
+      "k_P and k_phi of 1992 in the 1991 half cell"
+    ],
+    "c19_zero_07": [
+      "k_P and k_phi of 1992 in the 1991 half cell"
+    ],
+    "c19_zero_17": [
+      "k_P and k_phi of 1992 in the 1991 half cell"
+    ],
+    "edge_a11_lo": [
+      "k_P 2 % higher"
+    ],
+    "edge_a11_mem": [
+      "k_P 2 % higher"
+    ],
+    "edge_a11_hi": [
+      "k_P 2 % higher"
+    ],
+    "r4_thickness_lo": [
+      "k_P 2 % higher"
+    ],
+    "r4_thickness_mem": [
+      "k_P 2 % higher"
+    ],
+    "r4_thickness_hi": [
+      "k_P 2 % higher"
+    ],
+    "bruggeman_lo": [
+      "k_P 2 % higher"
+    ],
+    "bruggeman_hi": [
+      "k_P 2 % higher"
+    ],
+    "balance_gap": [
+      "water made taken as 1/4 per electron"
+    ],
+    "regularisation_dV": [
+      "d = 1e-3 against 1e-4"
+    ],
+    "jacobian_error": [
+      "dr/dc left out of the Jacobian"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  }
+}

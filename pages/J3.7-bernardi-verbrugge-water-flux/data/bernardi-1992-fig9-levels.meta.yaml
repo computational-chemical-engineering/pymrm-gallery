@@ -1,0 +1,41 @@
+dataset_id: bernardi-1992-fig9-levels
+title: Fig. 9, superficial water velocity plateaus (Bernardi and Verbrugge 1992)
+status: complete
+source:
+  authors:
+  - Bernardi, D. M.
+  - Verbrugge, M. W.
+  year: 1992
+  title: A mathematical model of the solid-polymer-electrolyte fuel cell
+  container: Journal of the Electrochemical Society 139(9), 2477-2491
+  doi: 10.1149/1.2221251
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier:
+  tier: 6
+  note: DIGITISED reads of the paper's own model curves, not measurements.
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.011e-5 cm/s
+  figure: Fig. 9, journal page 2485 (PDF page 10)
+  tool: pdftoppm -r 300 + the planner's script digitise_bernardi.py (numpy, Pillow), kept in the build notes (gallery-sweep-notes/j37_data/),
+    not in the repository
+  procedure: Mean dark row over each plateau, nine plateaus. Axes from the frame lines, tilt corrected where it
+    exceeds 1 px.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.03e-5 cm/s (1 px = 0.011e-5); the dotted 105 mA/cm2 lines are the least certain
+conditions: 'Base case of Tables I to III: Nafion 117, 80 C, 5 atm air, 3 atm hydrogen. MODEL curves of the paper,
+  not measurements.'
+columns:
+- name: J_A_cm2
+  unit: A/cm2
+  description: current density (magnitude)
+- name: region
+  unit: '-'
+  description: anode diffuser, membrane or cathode diffuser
+- name: vs_1e5_cm_s
+  unit: 1e-5 cm/s
+  description: superficial liquid water velocity, positive toward the cathode
+use: 'DIGITISED READING of model curves. Fig. 9: scores Eq. A-11 and its competing readings (C2, C8)'

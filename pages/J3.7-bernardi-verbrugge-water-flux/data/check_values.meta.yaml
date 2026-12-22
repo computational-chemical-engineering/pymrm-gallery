@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (closed forms, corners, the full model at seven currents, window edges, sensitivities)"
+status: complete
+source:
+  authors: ["Bernardi, D. M.", "Verbrugge, M. W."]
+  year: 1992
+  title: "A mathematical model of the solid-polymer-electrolyte fuel cell"
+  container: "Journal of the Electrochemical Society 139(9), 2477-2491"
+  doi: 10.1149/1.2221251
+  access: >
+    The equations are those of the paper: Fig. 2 (p. 2479), Eqs. 1-23 (pp. 2480-2481), Tables I to III
+    (pp. 2481-2483) and Appendices A and B (p. 2489). The two half1991 rows use Tables 2 and 3 of the 1991 half
+    cell (AIChE Journal 37(8), p. 1157). The closed form with layers, the gas moments and the cell-potential sum
+    are the page's own, not the paper's. The values are computed from these equations by a second route, not
+    read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j37_check_values.py (numpy and scipy: the two catalyst layers by collocation with solve_bvp, membrane and diffusers eliminated exactly, brentq for the edges, quad for the diffuser mean; no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "none beyond floating point for the closed-form rows; full_ rows changed by less than 1e-7 V and 1e-9 relative in v_m between collocation tolerances 1e-6 and 1e-7"
+conditions: >
+  Base case of Tables I to III with T = 353 K (CHOSEN for the printed 80 C); current densities 0.05 to 1 A/cm2;
+  corner rows at the 16384 corners of 14 printed half units.
+notes: "155 rows; the script's output, unchanged."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
