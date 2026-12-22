@@ -5,7 +5,7 @@ Numaguchi and Kikuchi (1988) fitted a rate law for steam reforming and shift to 
 - **Structures:** `S2` (march along the bed), `S3` (pellet boundary-value problem), `S8` (pellets nested in the bed)
 - **Reference:** T. Numaguchi and K. Kikuchi, Chem. Eng. Sci. 43(8), 2295-2301 (1988), doi `10.1016/0009-2509(88)87118-5` (journal page = PDF page + 2294). Compared with Xu and Froment, AIChE J. 35(1), 88-96 (1989), through page `C2.1`.
 - **Data:** Table 1 (five measured outlets, in `model.py`); Figs. 2, 3 and 5 to 11, DIGITISED (tier 4; Figs. 5 to 11 are regression results and simulations of the authors); independent check values. Each file has a provenance sidecar. Borrowed: rate constants from `C2.1`, Shomate rows from `D3.8`.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

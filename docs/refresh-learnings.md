@@ -536,3 +536,7 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 509 | 2026-12-22 | `J3.10` | "Mainly shifts the voltage" depends on where the discharge ends: down to 0.6 V kinetics move J3.10's discharge time by at most 17 % of the flow-rate step, down to 0.8 V, the source's typical minimum, by 94 %. |
 | 510 | 2026-12-22 | `J3.10` | Two starting compositions for two results hide a choice: look for one that serves all (J3.10: 1053 with 55.4 mol/m3 returns the printed 0.794 and the drawn times within 1.3 %). |
 | 511 | 2026-12-22 | `J3.10` | A miss at the threshold is refined before it is called a miss: J3.10's 1.57 % against a window of 1.5 % is 1.47 % on the finest grid. |
+| 512 | 2026-12-22 | `C2.2` | A fall "along the bed" is compared on one temperature profile: C2.2's 36 fold came from a bed that left 154 K hotter; at the states of the reference bed it is 19. |
+| 513 | 2026-12-22 | `C2.2` | Before a miss counts against a model, score the rival on the same datum: C2.2's pellet makes three times the measured CO2 of run 1, and so does the paper's apparent law without a pellet. |
+| 514 | 2026-12-22 | `C2.2` | "Its sign is open" needs a look at the source's own data: C2.2's extra volume runs from -15 to +21 % over the diffusivities scanned, but at the diffusivity that the measured run asks for it has the paper's sign in all 21 cases. |
+| 515 | 2026-12-22 | `C2.2` | Print two fits of one unprinted parameter side by side: Lambda 61 to 66 from Fig. 11 and 87 to 1,793 from run 1 do not agree, and the page says so without a cause. |
