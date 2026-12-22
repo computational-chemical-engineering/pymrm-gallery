@@ -180,14 +180,14 @@
       "value": 0.5235771698808587,
       "min": 0.4,
       "basis": "chosen",
-      "note": "C11: pellet to the YY curve, best Lam, smallest of three sets, % CH4"
+      "note": "C11: pellet to the YY curve, best Lam, smallest of three sets, % CH4; reading error 0.06 to 0.1"
     },
     "c12_max": {
       "kind": "bound",
       "value": 0.19290984399218142,
       "max": 0.25,
       "basis": "chosen",
-      "note": "C12: pellet to the NN curve, best Lam, largest of three sets, % CH4"
+      "note": "C12: pellet to the NN curve, best Lam, largest of three sets, % CH4; reading error 0.06 to 0.1"
     },
     "family_best_ED_kJ": {
       "kind": "bound",
@@ -241,11 +241,14 @@
       "note": "C15: the same with a constant eta, 7 shapes"
     },
     "c16_max": {
-      "kind": "bound",
-      "value": 0.3811601375979355,
-      "max": 0.4,
-      "basis": "chosen",
-      "note": "C16: refit of Table 1 at imposed E_R, worst of 12, %"
+      "kind": "value",
+      "value": 0.3812,
+      "rtol": 0.001
+    },
+    "run1_wrong_sign": {
+      "kind": "exact",
+      "value": 0,
+      "note": "cases, of 21, in which the Lam of run 1 gives no extra volume (Lam taken equal at 1.2 and 2 bar)"
     },
     "xf_mean_E_gap_intrinsic": {
       "kind": "bound",
@@ -532,6 +535,166 @@
       "value": -1.8983960689579311,
       "rtol": 0.001
     },
+    "c10_const_states_min": {
+      "kind": "value",
+      "value": 11.067014350497578,
+      "rtol": 0.001
+    },
+    "c10_const_states_max": {
+      "kind": "value",
+      "value": 19.110831219376315,
+      "rtol": 0.001
+    },
+    "pellet_eta_in_min": {
+      "kind": "value",
+      "value": 0.1923156786747818,
+      "rtol": 0.001
+    },
+    "pellet_eta_in_max": {
+      "kind": "value",
+      "value": 0.8112910328228835,
+      "rtol": 0.001
+    },
+    "pellet_T_out_max": {
+      "kind": "value",
+      "value": 1312.4150294785961,
+      "rtol": 0.001
+    },
+    "fig11_YY_T_out_eta0.054": {
+      "kind": "value",
+      "value": 1158.3421314401817,
+      "rtol": 0.001
+    },
+    "c12_Lam_min": {
+      "kind": "value",
+      "value": 60.85647092524145,
+      "rtol": 0.001
+    },
+    "c12_Lam_max": {
+      "kind": "value",
+      "value": 65.78944049093954,
+      "rtol": 0.001
+    },
+    "fall_cond_min": {
+      "kind": "value",
+      "value": 9.881378112745534,
+      "rtol": 0.001
+    },
+    "fall_cond_max": {
+      "kind": "value",
+      "value": 36.403134584237186,
+      "rtol": 0.001
+    },
+    "fall_film_min": {
+      "kind": "value",
+      "value": 13.057701753501247,
+      "rtol": 0.001
+    },
+    "fall_film_max": {
+      "kind": "value",
+      "value": 39.01934153724497,
+      "rtol": 0.001
+    },
+    "fall_mix_min": {
+      "kind": "value",
+      "value": 8.581655934346687,
+      "rtol": 0.001
+    },
+    "fall_mix_max": {
+      "kind": "value",
+      "value": 21.4687384397272,
+      "rtol": 0.001
+    },
+    "fall_T3_min": {
+      "kind": "value",
+      "value": 8.047868836836452,
+      "rtol": 0.001
+    },
+    "fall_T3_max": {
+      "kind": "value",
+      "value": 16.34996847646596,
+      "rtol": 0.001
+    },
+    "run1_Lam_min": {
+      "kind": "value",
+      "value": 86.76285177963273,
+      "rtol": 0.001
+    },
+    "run1_Lam_max": {
+      "kind": "value",
+      "value": 1792.5987870353508,
+      "rtol": 0.001
+    },
+    "run1_excess_min": {
+      "kind": "value",
+      "value": 1.6527085213752735,
+      "rtol": 0.001
+    },
+    "run1_excess_max": {
+      "kind": "value",
+      "value": 33.66485298355328,
+      "rtol": 0.001
+    },
+    "run1_eta_min": {
+      "kind": "value",
+      "value": 0.04148788541373047,
+      "rtol": 0.001
+    },
+    "run1_eta_max": {
+      "kind": "value",
+      "value": 0.22838845707655925,
+      "rtol": 0.001
+    },
+    "run1_CO2_NN_min": {
+      "kind": "value",
+      "value": 3.255427768501929,
+      "rtol": 0.001
+    },
+    "run1_CO2_NN_max": {
+      "kind": "value",
+      "value": 3.6835766317266354,
+      "rtol": 0.001
+    },
+    "fig3_run1_CO2_est": {
+      "kind": "value",
+      "value": 0.8021,
+      "rtol": 0.001
+    },
+    "fig3_scatter_rms": {
+      "kind": "value",
+      "value": 0.6478950388478334,
+      "rtol": 0.001
+    },
+    "table1_fit_rms_fig2_ER30": {
+      "kind": "value",
+      "value": 0.1803,
+      "rtol": 0.001
+    },
+    "table1_fit_rms_fig2_ER200": {
+      "kind": "value",
+      "value": 0.4233,
+      "rtol": 0.001
+    },
+    "xf_E_NK_L100_no_reverse": {
+      "kind": "value",
+      "value": 60.63084547874888,
+      "rtol": 0.001
+    },
+    "excess_volume_pct_flux_held": {
+      "kind": "value",
+      "value": 8.850702026174533,
+      "rtol": 0.001
+    },
+    "reject_VN_24.055_rms_K": {
+      "kind": "value",
+      "value": 9.069080693368106,
+      "rtol": 0.001
+    },
+    "reject_VN_24.055_fig11_YY_pct": {
+      "kind": "value",
+      "value": 0.7339556221360501,
+      "rtol": 0.001
+    },
     "flux_identity": {
       "kind": "bound",
       "value": 4.1744385725905886e-14,
@@ -602,6 +765,9 @@
       "no effectiveness factor on Fig. 11",
       "V_N 24.055 (20 C)"
     ],
+    "fig11_YY_T_out_eta0.054": [
+      "V_N 24.055 (20 C)"
+    ],
     "fig11_best_eta": [
       "V_N 24.055 (20 C)"
     ],
@@ -669,6 +835,7 @@
       "V_N 24.055 (20 C)"
     ],
     "c16_max": [
+      "V_N 24.055 (20 C)",
       "synthetic outlets at ten times the space velocity"
     ],
     "c16_min": [
@@ -685,7 +852,11 @@
       "diffusivity with E_D = 100 kJ/mol"
     ],
     "c10_max": [
+      "heat flux 3 % low",
       "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_T_out_max": [
+      "heat flux 3 % low"
     ],
     "pellet_equal_m0.5_best_rms_YY": [
       "diffusivity with E_D = 100 kJ/mol"
@@ -714,6 +885,12 @@
     "c12_max": [
       "diffusivity with E_D = 100 kJ/mol"
     ],
+    "c12_Lam_min": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "c12_Lam_max": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
     "pellet_L66_eta_in": [
       "diffusivity with E_D = 100 kJ/mol"
     ],
@@ -722,6 +899,42 @@
     ],
     "pellet_L66_eta_out": [
       "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "c10_const_states_min": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "c10_const_states_max": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_eta_in_min": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_eta_in_max": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "fall_T3_min": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "fall_T3_max": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "fall_cond_min": [
+      "pellet conductivity 0.03 instead of 0.3 W/(m K) (sensitivity)"
+    ],
+    "fall_cond_max": [
+      "pellet conductivity 0.03 instead of 0.3 W/(m K) (sensitivity)"
+    ],
+    "fall_film_min": [
+      "heat film 200 instead of 500 W/(m2 K) (sensitivity)"
+    ],
+    "fall_film_max": [
+      "heat film 200 instead of 500 W/(m2 K) (sensitivity)"
+    ],
+    "fall_mix_min": [
+      "Wilke's rule without the diffusion volumes"
+    ],
+    "fall_mix_max": [
+      "Wilke's rule without the diffusion volumes"
     ],
     "family_best_ED_kJ": [
       "E_R halved in the pellet, k_R(1000 K) kept"
@@ -774,13 +987,53 @@
       "k_S0 ten times smaller, run 1 with the pellet"
     ],
     "run1_CO2_all_pellet_max": [
-      "k_S0 ten times smaller, run 1 with the pellet"
+      "k_S0 ten times smaller, run 1 with the pellet",
+      "SVo of run 1 4,530 (digits of 5,430 exchanged)"
     ],
     "run1_CO2_all_const_min": [
       "k_S0 five times larger, run 1 with constant eta"
     ],
     "run1_CO2_all_const_max": [
       "k_S0 five times larger, run 1 with constant eta"
+    ],
+    "run1_CO2_NN_min": [
+      "k_S0 ten times smaller, run 1 with NN"
+    ],
+    "run1_CO2_NN_max": [
+      "k_S0 ten times smaller, run 1 with NN"
+    ],
+    "run1_eta_min": [
+      "SVo of run 1 4,530 (digits of 5,430 exchanged)"
+    ],
+    "run1_eta_max": [
+      "SVo of run 1 4,530 (digits of 5,430 exchanged)"
+    ],
+    "run1_Lam_min": [
+      "SVo of run 1 4,530 (digits of 5,430 exchanged)"
+    ],
+    "run1_Lam_max": [
+      "SVo of run 1 4,530 (digits of 5,430 exchanged)"
+    ],
+    "run1_excess_min": [
+      "SVo of run 1 4,530 (digits of 5,430 exchanged)"
+    ],
+    "run1_excess_max": [
+      "SVo of run 1 4,530 (digits of 5,430 exchanged)"
+    ],
+    "run1_wrong_sign": [
+      "SVo of run 1 4,530 (digits of 5,430 exchanged)"
+    ],
+    "fig3_run1_CO2_est": [
+      "estimates of Fig. 3 read 10 % high"
+    ],
+    "fig3_scatter_rms": [
+      "estimates of Fig. 3 read 10 % high"
+    ],
+    "table1_fit_rms_fig2_ER30": [
+      "synthetic outlets at ten times the space velocity"
+    ],
+    "table1_fit_rms_fig2_ER200": [
+      "synthetic outlets at ten times the space velocity"
     ],
     "xf_E_XF_intrinsic": [
       "Xu and Froment: 'intrinsic' taken in a pellet, Lam 100"
@@ -801,6 +1054,9 @@
       "Xu and Froment: pellets with Lam 29,000 instead of 100"
     ],
     "c17_in_pellet": [
+      "Xu and Froment: pellets with Lam 29,000 instead of 100"
+    ],
+    "xf_E_NK_L100_no_reverse": [
       "Xu and Froment: pellets with Lam 29,000 instead of 100"
     ],
     "c18_order_min": [
@@ -839,10 +1095,19 @@
     ],
     "alt_count": [
       "E_D = 100 kJ/mol in the alternative 'K of page C2.1'"
+    ],
+    "reject_VN_24.055_rms_K": [
+      "heat flux 3 % low, in the two readings that turn the result"
+    ],
+    "reject_VN_24.055_fig11_YY_pct": [
+      "heat flux 3 % low, in the two readings that turn the result"
+    ],
+    "excess_volume_pct_flux_held": [
+      "heat flux 3 % low, in the two readings that turn the result"
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 36,
+    "recorded": 36
   }
 }

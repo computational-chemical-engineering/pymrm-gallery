@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Numaguchi and Kikuchi (1988): a steam-reforming rate law tied to one effectiveness factor"
-# description: "The Numaguchi-Kikuchi reforming law rebuilt and tested as an intrinsic law: one constant effectiveness factor redraws the paper's 2-bar design curves, while its own pellet equation solved in full gives a factor that falls about tenfold or more along the bed."
+# description: "The Numaguchi-Kikuchi reforming law rebuilt and tested as an intrinsic law: one constant effectiveness factor redraws the paper's 2-bar design curves, while its own pellet equation, solved for an isothermal pellet without film, gives a factor that falls more than tenfold along that bed."
 # categories: [sec:C, struct:S2, struct:S3, struct:S8, tier:T2, data:tier4]
 # date: 2026-12-22
 # ---
@@ -29,8 +29,8 @@
 # Numaguchi and Kikuchi fitted a rate law for steam reforming and shift to five runs of a packed tube with
 # full-size pellets. They give two sets of constants: YY, "the intrinsic rate equation", and NN, an apparent law
 # fitted without diffusion (p. 2299), and compare the catalyst volumes that the two need. This page rebuilds the
-# law from its printed constants, solves the paper's pellet equation in full, and asks whether the design curves
-# and the five measured outlets show an intrinsic law.
+# law from its printed constants, solves the paper's pellet equation for an isothermal pellet without film, and asks
+# whether the design curves and the five measured outlets show an intrinsic law.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -100,8 +100,9 @@ def say(text, **v):
 # The paper describes how it did this: the rate equations "were determined by the calculation of mass and heat
 # balances considering interphase and intraphase diffusions using a numerical solution of the non-linear two-point
 # boundary value problem" (abstract, p. 2295). It also states the consequence for the constants: the apparent
-# activation energy "is approximately half of the intrinsic activation energy" (p. 2299), and it ascribes the
-# difference in catalyst volume mainly to that difference (p. 2295). Both statements are the authors'.
+# activation energy "is approximately half of the intrinsic activation energy" (p. 2299), which it
+# ascribes to "the effect of intraphase diffusion" (p. 2299), and it ascribes the difference in catalyst volume mainly
+# to that difference (p. 2295). These statements are the authors'.
 #
 # The question here is narrower. Can the printed law be used as what it is called, and does the printed material
 # decide it? `C2.1` tests the rival law of Xu and Froment on data taken with crushed catalyst and has no pellet;
@@ -170,18 +171,22 @@ def say(text, **v):
 # equilibrium constants, the heats of reaction, the constants of NN as numbers, and the temperature profiles of
 # four of the five runs.
 #
-# **Fitted by the page:** one number, η = 0.054, from the drawn design curves.
+# **Fitted by the page:** one number, η = 0.054, CHOSEN between the best values for Fig. 11 and for the approach
+# temperatures, which R3 prints.
 #
 # **CHOSEN by the page:**
 #
 # - E in Table 2 is in J/mol, although the foot of the table prints kJ/g-mol (the abstract prints 106.87 kJ/g-mol);
 # - NN: least squares of $\ln k$ in $1/T$ on Fig. 6, each residual weighted by $k$; steam exponent as in YY, after
 #   "expressed by the same term" (p. 2299);
-# - $\eta_S=\eta_R$, after the abstract; normal conditions 0 °C and 1 atm, $V_N$ = 22.414 m³/kmol;
+# - $\eta_S=\eta_R$, after the abstract; normal conditions 0 °C and 1 atm, $V_N$ = 22.414 m³/kmol (the paper prints
+#   "N.T.P.", p. 2301, without a temperature);
 # - $K_1$, $K_2$, heats and heat capacities from the NIST Shomate rows of page `D3.8`; ideal gas; no pressure drop;
 # - pellet: isothermal, no film (the paper calls the interphase effect "small", p. 2299), diffusivity
 #   $\Lambda\,(T/1000)^m$ with $m$ = 0.5 or 1.75, equal diffusivities or Knudsen ratios $D_j\propto M_j^{-1/2}$, no
 #   effect of pressure on D, and Λ from 20 to 500 1/h;
+# - for the variants in R4 only: conductivity of the pellet 0.3 W/(m K), heat film 500 W/(m² K), $\rho_p/\rho_a$ = 0.6, and
+#   a diffusivity of CH₄ in the local bulk gas after Wilke with the diffusion volumes of Fuller et al.;
 # - the shape of the unprinted temperature profiles of Table 1: that of Fig. 2, or a power of $z$;
 # - in R7, $E_S/E_R$ kept at the ratio of Table 2; in R8, one scale factor between the two laws;
 # - every threshold in the claims table. Those marked C1 to C19 were set after the scans of a separate planning
@@ -192,7 +197,7 @@ def say(text, **v):
 
 # %%
 C0 = M.C0
-R_P = 3 * (0.0079375 * 0.00635) / (2 * (0.0079375 + 0.00635))  # m, sphere with the V/S of a 5/8 x 1/4 inch cylinder
+R_P = M.R_PELLET  # m, sphere with the V/S of a 5/8 x 1/4 inch cylinder
 LAM_TO_D = R_P**2 / 3600  # Lam (1/h) to D rho_p/rho_a (m2/s)
 print(f"Table 2: kR0 {C0.kR0:g}, ER {C0.ER:g} J/mol, kS0 {C0.kS0:g}, ES {C0.ES:g} J/mol, delta_R {C0.dR}")
 print(f"design: d {C0.d_tube} m, heat flux {C0.q_in:g} to {C0.q_out:g} kJ/(m2 h); V_N {C0.VN} m3/kmol; eta {C0.eta} (fitted)")
@@ -207,6 +212,9 @@ print(f"equivalent sphere R_p {1e3 * R_P:.2f} mm (inch assumed); Lam 20, 66, 500
 # - **Figs. 2, 3, 5 to 11, DIGITISED** (tier 4), one file and one provenance sidecar each. Fig. 2 is measured (run
 #   No-4). The abscissae of Fig. 3 are measured. **Figs. 5 and 6 are regression results and Figs. 7 to 11 are the
 #   authors' simulations**: they show what the paper computed.
+# - **Fig. 4 (p. 2298), not used:** measured concentrations along the bed of a sixth run (21 bar, 840 K at the inlet,
+#   7,260 1/h). Its S/C and its temperature profile are not printed and the page did not digitise it, so what it could
+#   add to the five outlets is not tested here.
 # - **From page `C2.1`:** the constants of Xu and Froment (1989). What that page found about these rows and what it
 #   means here: the constants have two reference temperatures (the CSV's pre-exponential factors already account for
 #   that); they hold for the partially deactivated reference catalyst, which enters here only through a free scale
@@ -251,11 +259,15 @@ print(f"C2.1, largest round-trip deviation of a pre-exponential factor: "
 base = M.Case(C0, D)
 B = {}
 for name in ("law", "point", "outlets", "fig11", "design", "excess", "L66", "eta", "sets", "family", "overdesign",
-             "run1", "ident", "xf", "order", "routes", "radau"):
+             "reference", "variants", "run1", "fig3", "ident", "xf", "reverse", "order", "routes", "radau"):
     _t = time.time()
     B.update(getattr(M, f"study_{name}")(base))
     TIMES[name] = time.time() - _t
-B["reject_VN_24.055_rms_K"] = M.study_design(M.Case(replace(C0, VN=24.055), D), detail=False)["dTap_2bar_rms_K"]
+_k = M.Case(replace(C0, VN=24.055), D)
+B["reject_VN_24.055_rms_K"] = M.study_design(_k, detail=False)["dTap_2bar_rms_K"]
+B["reject_VN_24.055_fig11_YY_pct"] = M.study_fig11(_k)["c7_YY_rms"]
+B["table1_fit_rms_fig2_ER200"] = M.study_ident(base, (200.0,), ("fig2",))["c16_max"]
+ERR11 = sorted(float(v) for v in re.findall(r"([\d.]+) %", load_meta("numaguchi1988-fig11.csv", page=PAGE)["acquisition"]["estimated_error"])[:2])  # of Fig. 11, % CH4
 B["reject_deltaNN_0.8_rms_K"] = M.study_design(M.Case(replace(C0, dR_NN=0.8), D), detail=False)["dTap_2bar_rms_K"]
 B["excess_volume_pct_flux_held"] = M.study_excess(M.Case(replace(C0, excess_reading="held"), D))["excess_volume_pct_eta0.054"]
 _tab = load_data("check_values.csv", page=PAGE)
@@ -274,23 +286,31 @@ assert 0.045 < B["fig11_best_eta"] < 0.06, "stop rule: eta of the YY curve"
 # %%
 OD = [B[f"overdesign_pct_L{L}_m{m}"] for L in (20, 500) for m in ("0.5", "1.75")]
 MESSAGE = (
-    "**The paper prints one narrow range of effectiveness factors, 0.05 to 0.065, and one value in it, 0.054, redraws its "
-    "design curves at 2 bar (from 5,000 1/h up). Its pellet equation, solved in full with a diffusivity rising as "
-    "$T^{0.5}$ to $T^{1.75}$, makes the factor fall <<lo:.0f>> to <<hi:.0f>> fold along the same bed, and the intrinsic law then "
-    "gives the paper's apparent curve. So the size of the printed 11.9 % of extra catalyst volume, and even its sign, "
-    "depends on the pore diffusivity, which is not printed: <<a:.0f>> to +<<b:.0f>> % over the diffusivities scanned "
-    "(Λ from 20 to 500 1/h). Near 2 bar, use Table 2 times 0.054 as an apparent law, not inside a pellet model.**")
-say(MESSAGE, lo=B["c10_min"], hi=B["c10_max"], a=min(OD), b=max(OD))
-say("The numbers behind it. Fig. 11 (DIGITISED): with η = 0.054 the YY curve is met within <<c:.2f>> % CH₄ (rms); with the pellet solved "
-    "in full the closest approach to it over Λ and three sets of diffusivities is <<y:.2f>> %, and the same law comes within "
+    "**The abstract prints one narrow range of effectiveness factors, 0.05 to 0.065, without saying where along the bed it holds; one "
+    "fitted value in it, 0.054, redraws the design curves at 2 bar (from 5,000 1/h up). The paper designs with YY by \"calculating "
+    "equations (1) - (6)\" (p. 2299), pellet equation included. Solved for an isothermal pellet without film, it makes the factor fall "
+    "<<lo:.0f>> to <<hi:.0f>> fold along that design's bed; at one fitted diffusivity (Λ <<L0:.0f>> to <<L1:.0f>> 1/h) the intrinsic law gives the "
+    "apparent curve. The 11.9 % extra catalyst volume depends on the unprinted pore diffusivity: <<a:.0f>> to "
+    "+<<b:.0f>> % for Λ 20 to 500 1/h, with the paper's sign where run 1 puts Λ. Use Table 2 times 0.054 only to redraw that design.**")
+say(MESSAGE, lo=B["c10_const_states_min"], hi=B["c10_const_states_max"], L0=B["c12_Lam_min"], L1=B["c12_Lam_max"], a=min(OD), b=max(OD))
+say("How the authors computed their curves is not known to this page. The statement about run 1 assumes the same diffusivity at the 1.2 bar of that run and at the 2 bar of the "
+    "design. Run 1 asks for Λ from <<l0:.0f>> to <<l1:,.0f>> 1/h, Fig. 11 for <<L0:.0f>> to <<L1:.0f>> 1/h: these two fits of one unprinted number do not agree, and the page names no cause (R6).",
+    l0=B["run1_Lam_min"], l1=B["run1_Lam_max"], L0=B["c12_Lam_min"], L1=B["c12_Lam_max"])
+say("The numbers behind it. Fig. 11 (DIGITISED, reading error <<r0:g>> to <<r1:g>> % CH₄): with η = 0.054 the YY curve is met within <<c:.2f>> % CH₄ (rms); with the pellet equation "
+    "the closest approach to it over Λ and three sets of diffusivities is <<y:.2f>> %, and the same law comes within "
     "<<n0:.2f>> to <<n1:.2f>> % of the NN curve. The scanned Λ corresponds to $D\\rho_p/\\rho_a$ from <<d0:.1e>> to <<d1:.1e>> m²/s "
-    "for a sphere with the volume to surface ratio of the 5/8 × 1/4 (inch assumed) pellet; that is the page's estimate. A "
-    "nearly constant factor is the authors' own number, printed in the abstract; the page's result is that the "
-    "printed law in the printed pellet equation (isothermal, no film) does not give such a narrow range over this bed.",
+    "for a sphere with the volume to surface ratio of the 5/8 × 1/4 (inch assumed) pellet; that is the page's estimate. "
+    "The range is the authors' own number, printed in the abstract. The paper does not say at which temperature or position it holds. The page's result is that the "
+    "printed law in the printed pellet equation (isothermal, no film) does not stay in such a narrow range over this bed. A printed number shows the same: "
+    "the ratio 13.5 at the inlet needs η = <<e:.4f>> at 723 K, where the pellet gives <<i0:.2f>> to <<i1:.2f>> for Λ from 20 to 500 1/h.",
     c=B["c7_YY_rms"], y=B["c11_min"], n0=min(B[f"pellet_{s[0]}_best_rms_NN"] for s in M.SETS), n1=B["c12_max"],
-    d0=20 * LAM_TO_D, d1=500 * LAM_TO_D)
+    d0=20 * LAM_TO_D, d1=500 * LAM_TO_D, r0=ERR11[0], r1=ERR11[1], e=B["eta_from_13p5"], i0=B["pellet_eta_in_min"], i1=B["pellet_eta_in_max"])
+say("**Two choices turn the constant-factor part.** The 11.9 % follows (<<x:.2f>> %) when the flux profile is kept over the length fraction; with the flux held at its outlet value beyond the outlet it is "
+    "<<h:.2f>> %, and the paper does not say how the volumes were matched. The factor 0.054 redraws the curves with a normal volume at 0 °C; at 20 °C it misses Fig. 11 by <<m:.2f>> % CH₄ and the "
+    "approach temperatures by <<k:.1f>> K (rms). The paper prints \"N.T.P.\" (p. 2301) without a temperature.",
+    x=B["excess_volume_pct_eta0.054"], h=B["excess_volume_pct_flux_held"], m=B["reject_VN_24.055_fig11_YY_pct"], k=B["reject_VN_24.055_rms_K"])
 say("**The five measured outlets do not settle it.** Four of them left within <<a:.0f>> K of reforming equilibrium. On the fifth, one run with "
-    "one CO₂ analysis, the pellet makes about three times the measured CO₂. With the two rate constants refitted, a law with $E_R$ imposed at six values from 30 to "
+    "one CO₂ analysis, the pellet makes about three times the measured CO₂; so does the apparent law NN, which has no pellet, so this miss does not single out the pellet. With the two rate constants refitted, a law with $E_R$ imposed at six values from 30 to "
     "180 kJ/mol fits the ten outlet numbers within <<f:.2f>> % each time (rms, two temperature shapes).",
     a=np.ceil(B["c4_max"]), f=B["c16_max"])
 
@@ -353,8 +373,8 @@ say("The feed is taken as methane and steam: Fig. 1 shows a methane cylinder and
 # %% [markdown]
 # ### R3. One constant effectiveness factor and the design curves
 #
-# The abstract prints one narrow range for both factors, "ηR, ηS = 0.05 - 0.065" (p. 2295). A nearly constant factor is
-# thus the authors' number. Here one value is used for both reactions over the whole bed.
+# The abstract prints one narrow range for both factors, "ηR, ηS = 0.05 - 0.065" (p. 2295). The paper does not
+# say where along a bed this range holds. Here one value is used for both reactions over the whole bed.
 
 # %%
 yy, nn = base.fig("fig11", "YY"), base.fig("fig11", "NN")
@@ -386,8 +406,9 @@ _main = q[(q[:, 0] == 2.0) & (q[:, 2] > 4990)]
 say("**The rate ratio.** With the constants of Fig. 6 the inlet ratio NN/YY at 723 K is <<r:.3f>> if the YY rate is not reduced; the paper prints 13.5. The two agree "
     "for η = <<e:.4f>>, inside the printed range.", r=B["NN_over_YY_intrinsic_723K"], e=B["eta_from_13p5"])
 say("**Fig. 11.** Table 2 times 0.054 coincides with the drawn YY curve to <<a:.3f>> % CH₄ (rms, <<n:d>> points; without the factor <<o:.2f>> %), and the NN law "
-    "with the constants of Fig. 6 coincides with the drawn NN curve to <<b:.3f>> %. The best single value on the YY curve alone is <<c:.4f>>.",
-    a=B["c7_YY_rms"], n=len(yy), o=B["fig11_YY_rms_eta1"], b=B["fig11_NN_rms_pct"], c=B["fig11_best_eta"])
+    "with the constants of Fig. 6 coincides with the drawn NN curve to <<b:.3f>> %. The best single value on the YY curve alone is <<c:.4f>>; "
+    "on the approach temperatures below it is <<d:.4f>>, and 0.054 is CHOSEN between the two.",
+    a=B["c7_YY_rms"], n=len(yy), o=B["fig11_YY_rms_eta1"], b=B["fig11_NN_rms_pct"], c=B["fig11_best_eta"], d=B["dTap_2bar_best_eta"])
 say("**Figs. 7 to 10 at 2 bar, SVo of 5,000 1/h and more.** Over <<n:d>> drawn points (T_in <<t0:.0f>> to <<t1:.0f>> K, S/C <<s0:.1f>> to <<s1:.1f>>) the rms distance is <<a:.2f>> K and the largest "
     "<<b:.2f>> K, on differences from <<v0:.0f>> to <<v1:.0f>> K. Taken point by point, the drawn values need η between <<c:.4f>> and <<d:.4f>>. The factor of the shift is weakly "
     "determined by these curves (table below), so η here is that of the reforming reaction.",
@@ -430,11 +451,16 @@ say("**Steps that the paper does not print, scored at one η** (rms distances; �
     "| reading | ΔT_ap, K | Fig. 11 YY | Fig. 11 NN |\n|---|---|---|---|\n" + "\n".join(f"| {n} | {a:.2f} | {b:.3f} | {c:.3f} |" for n, (a, b, c) in RD.items()))
 say("The source of the equilibrium constants hardly moves the scores: the curves do not test it. The other normal volume, the other steam exponents and "
     "the other equilibrium pressures score worse on at least one of the three. An unhindered shift (η_S = 1) raises the ΔT_ap distance to <<x:.1f>> K only, so these curves say little about the shift.", x=RD["η_S = 1"][0])
+_T = [M.Case(replace(C0, VN=v), D).bed(base.yy, Tin=np.array([723.0, 823.0]), eta=C0.eta).at(1.0)[2] for v in (C0.VN, 24.055)]
+say("The paper prints an outlet at 1173 K (p. 2299), without the inlet temperature. The bed with η = 0.054 leaves at <<a:.0f>> K (inlet 723 K) or <<b:.0f>> K (823 K), and with the normal volume at 20 °C at "
+    "<<c:.0f>> or <<d:.0f>> K, so this number does not decide the normal volume.", a=_T[0][0], b=_T[0][1], c=_T[1][0], d=_T[1][1])
 
 # %% [markdown]
-# ### R4. The pellet equation solved in full
+# ### R4. The pellet equation, solved for an isothermal pellet without film
 #
-# The same bed (Fig. 11: 2 bar, S/C 4.5, 5,000 1/h, 723 K at the inlet), now with Eq. 6 solved at every position.
+# The same bed (Fig. 11: 2 bar, S/C 4.5, 5,000 1/h, 723 K at the inlet), now with Eq. 6 solved at every position. The
+# factor is read in two ways: at the bulk states of the bed with the constant factor, and along a bed that marches
+# with its own pellets.
 
 # %%
 zz = np.linspace(0, 1, 101)
@@ -450,7 +476,7 @@ for L, e, c in zip(LS, E_Z, ("C0", "C2", "C4")):
     ax[0].semilogy(100 * zz, e, color=c, label=f"Λ = {L:.0f} 1/h, $T^{{0.5}}$")
 ax[0].semilogy(100 * zz, E_F, "k--", label=f"Λ = {B['family_best_Lam']:.0f} 1/h, $E_D$ = {ED:.0f} kJ/mol")
 ax[0].axhspan(0.05, 0.065, color="C1", alpha=0.4, label="abstract: 0.05 to 0.065")
-ax[0].set(xlabel="catalyst length, %", ylabel="effectiveness factor of RF", title="η along the bed of Fig. 11")
+ax[0].set(xlabel="catalyst length, %", ylabel="effectiveness factor of RF", title="η along the bed of Fig. 11, marched with its pellets")
 ax[0].legend(fontsize=8)
 pe = (0.0, 20.0, 60.0, 100.0, 140.0)
 ax[1].plot(pe, [B[f"family_ED{e:.0f}_best_rms_YY"] for e in pe], "o-", label="closest to the YY curve")
@@ -462,20 +488,36 @@ fig.tight_layout()
 plt.show()
 
 # %%
-say("**The factor falls along the bed.** Inlet over outlet: <<a:.1f>> and <<b:.1f>> for Λ = 20 and 500 1/h with $T^{0.5}$, <<c:.1f>> and <<d:.1f>> with $T^{1.75}$ (smallest <<lo:.2f>>, "
-    "threshold 8). Over nine values of Λ between these ends and both powers the ratio lies between <<s0:.1f>> and <<s1:.1f>>. At Λ = 66 1/h it goes from <<i:.3f>> through <<m:.4f>> halfway to <<o:.4f>>. On 101 positions the factor falls at every step in <<f:d>> of the 3 beds drawn. "
+say("**The factor falls along the bed.** At the bulk states of the bed with the constant factor (723 K to <<tc:.0f>> K) the pellets fall <<r0:.1f>> to <<r1:.1f>> fold from inlet to outlet, over nine values "
+    "of Λ from 20 to 500 1/h with $T^{0.5}$ and $T^{1.75}$. At the inlet they give η from <<i0:.2f>> to <<i1:.2f>>; the printed ratio 13.5 needs <<e:.4f>> there.",
+    tc=B["fig11_YY_T_out_eta0.054"], r0=B["c10_const_states_min"], r1=B["c10_const_states_max"], i0=B["pellet_eta_in_min"], i1=B["pellet_eta_in_max"], e=B["eta_from_13p5"])
+say("**Along beds that march with their own pellets** the fall is wider, <<lo:.1f>> to <<hi:.1f>> fold (smallest <<lo:.2f>>, threshold 8): <<a:.1f>> and <<b:.1f>> for Λ = 20 and 500 1/h with $T^{0.5}$, <<c:.1f>> and <<d:.1f>> with $T^{1.75}$. "
+    "Over the same nine values of Λ the ratio lies between <<s0:.1f>> and <<s1:.1f>>. The temperatures make the difference: these beds leave at <<t0:.0f>> to <<t1:.0f>> K, hottest for the slowest diffusion, because less reaction then takes up the "
+    "same heat. At Λ = 66 1/h η goes from <<i:.3f>> through <<m:.4f>> halfway to <<o:.4f>>. On 101 positions the factor falls at every step in <<f:d>> of the 3 beds drawn. "
     "The rate constant rises with temperature along this bed much faster than these diffusivities do.",
     a=B["pellet_L20_m0.5_eta_in_over_out"], b=B["pellet_L500_m0.5_eta_in_over_out"], c=B["pellet_L20_m1.75_eta_in_over_out"],
-    d=B["pellet_L500_m1.75_eta_in_over_out"], lo=B["c10_min"], i=B["pellet_L66_eta_in"], m=B["pellet_L66_eta_mid"], o=B["pellet_L66_eta_out"], f=falls,
-    s0=B["eta_scan"].min(), s1=B["eta_scan"].max())
-say("**Which curve does the intrinsic law then give?** Closest approach over Λ from 20 to 200 1/h, rms in % CH₄ (Fig. 11, DIGITISED):\n\n"
+    d=B["pellet_L500_m1.75_eta_in_over_out"], lo=B["c10_min"], hi=B["c10_max"], i=B["pellet_L66_eta_in"], m=B["pellet_L66_eta_mid"], o=B["pellet_L66_eta_out"], f=falls,
+    s0=B["eta_scan"].min(), s1=B["eta_scan"].max(), t0=B["pellet_T_out_min"], t1=B["pellet_T_out_max"])
+_v = [("isothermal, no film", "$T^{0.5}$", B["pellet_L20_m0.5_eta_in_over_out"], B["pellet_L500_m0.5_eta_in_over_out"]),
+      ("isothermal, no film", "$T^{1.75}$", B["pellet_L20_m1.75_eta_in_over_out"], B["pellet_L500_m1.75_eta_in_over_out"]),
+      ("isothermal, no film", "$T^3$", *B["fall_T3"]),
+      (f"conductivity {C0.var_cond:g} W/(m K)", "$T^{0.5}$", *B["fall_cond"][:2]), (f"conductivity {C0.var_cond:g} W/(m K)", "$T^{1.75}$", *B["fall_cond"][2:]),
+      (f"the same, with a heat film of {C0.var_film:g} W/(m² K)", "$T^{0.5}$", *B["fall_film"]),
+      ("isothermal, diffusivity follows the bulk composition", "$T^{1.75}$", *B["fall_mix"])]
+say("**Other pellets.** The paper also prints the heat balances of the film and of the pellet (Eqs. 3 and 5, p. 2297) and solves Eq. 5 together with Eq. 6. Fall of η from inlet to outlet, each bed marched with its own pellets; "
+    "the heat-transfer values are CHOSEN, the paper prints none:\n\n| pellet | diffusivity | fall at Λ = 20 1/h | fall at Λ = 500 1/h |\n|---|---|---|---|\n"
+    + "\n".join(f"| {n} | {p} | {a:.1f} | {b:.1f} |" for n, p, a, b in _v))
+say("The smallest fall in this table is <<a:.1f>> fold, and the ends of the printed range differ by a factor <<b:.1f>>: none of these pellets keeps the factor in the printed range.",
+    a=min(min(v[2:]) for v in _v), b=0.065 / 0.05)
+say("**Which curve does the intrinsic law then give?** Closest approach over Λ from 20 to 200 1/h, rms in % CH₄ (Fig. 11, DIGITISED, reading error " + f"{ERR11[0]:g} to {ERR11[1]:g}" + " %):\n\n"
     "| diffusivities | to the YY curve | at Λ | to the NN curve | at Λ |\n|---|---|---|---|---|\n"
     + "\n".join(f"| {t} | {B[f'pellet_{s}_best_rms_YY']:.3f} | {B[f'pellet_{s}_best_Lam_YY']:.1f} | {B[f'pellet_{s}_best_rms_NN']:.3f} | {B[f'pellet_{s}_best_Lam_NN']:.1f} |"
                 for s, t in (("equal_m0.5", "equal, $T^{0.5}$"), ("knudsen_m0.5", "Knudsen ratios, $T^{0.5}$"), ("equal_m1.75", "equal, $T^{1.75}$"))))
-say("With one fitted diffusivity the YY law in the pellet gives the curve of the *apparent* law, not its own. **What would give the YY curve?** A diffusivity with its own activation "
+say("With one fitted diffusivity (Λ <<l0:.0f>> to <<l1:.0f>> 1/h) the YY law in the pellet gives the curve of the *apparent* law, not its own. **What would give the YY curve?** A diffusivity with its own activation "
     "energy $E_D$: the closest is $E_D$ = <<e:.1f>> kJ/mol at Λ = <<L:.0f>> 1/h (rms <<r:.3f>> %; a direct solve there gives <<rd:.3f>> %), close to $E_R$ = 106.87 kJ/mol. "
     "The factor has equal values at both ends of the bed (Λ = 43 1/h) for $E_D$ = <<q:.1f>> kJ/mol. For comparison, a diffusivity in $T^{1.75}$ has the slope of "
-    "<<s:.0f>> kJ/mol at 1000 K.", e=ED, L=B["family_best_Lam"], r=B["family_best_rms_YY"], rd=B["family_best_rms_direct"], q=B["family_ED_equal_ends_kJ"], s=1.75 * M.R)
+    "<<s:.0f>> kJ/mol at 1000 K. Gas diffusion in pores rises as $T^{0.5}$ (Knudsen) to $T^{1.75}$ (molecular); an activation energy near 100 kJ/mol is not a property of gas diffusion.",
+    l0=B["c12_Lam_min"], l1=B["c12_Lam_max"], e=ED, L=B["family_best_Lam"], r=B["family_best_rms_YY"], rd=B["family_best_rms_direct"], q=B["family_ED_equal_ends_kJ"], s=1.75 * M.R)
 say("How the authors obtained their design curves is not known to this page. The drawn YY curve coincides with that of a constant factor; it does not coincide with that of any "
     "$T^{0.5}$ or $T^{1.75}$ diffusivity scanned here.")
 
@@ -485,7 +527,7 @@ say("How the authors obtained their design curves is not known to this page. The
 # %%
 fig, ax = plt.subplots(figsize=(6.4, 4.2))
 for m, c in ((0.5, "C0"), (1.75, "C3")):
-    ax.semilogx(M.OD_LAMS, B["od_curve"][m], "o-", color=c, label=f"pellet solved in full, $T^{{{m:g}}}$")
+    ax.semilogx(M.OD_LAMS, B["od_curve"][m], "o-", color=c, label=f"isothermal pellet, no film, $T^{{{m:g}}}$")
 ax.axhline(11.9, color="k", ls="--", lw=1, label="printed: 11.9 %")
 ax.axhline(0, color="0.5", lw=1)
 ax.set(xlabel="Λ (CH₄, 1000 K), 1/h", ylabel="extra catalyst volume with NN, %", title="2 bar, S/C 4.5, 5,000 1/h, 823 K")
@@ -496,7 +538,9 @@ fig.tight_layout()
 plt.show()
 say("With Table 2 in the pellet, the extra volume that NN asks for runs from <<a:.1f>> % at Λ = 20 1/h to <<b:.1f>> % at 500 1/h ($T^{0.5}$), and from <<c:.1f>> to <<d:.1f>> % with $T^{1.75}$. It is zero at "
     "Λ = <<e:.1f>> and <<f:.1f>> 1/h, one crossing each, and equals the printed 11.9 % at <<g:.0f>> and <<h:.0f>> 1/h. In a pellet that diffuses more slowly than the crossing value, this calculation makes the "
-    "reformer designed with NN too small. This does not say that the over-design of the paper is absent; it says that the printed material does not fix it.",
+    "reformer designed with NN too small. This does not say that the over-design of the paper is absent; it says that the printed material does not fix it. "
+    "If the diffusivity is the same at 1.2 and at 2 bar, the methane of run 1 asks for a Λ that gives the paper's sign: in <<w:d>> of the <<n:d>> cases of R6 the extra volume is positive, "
+    "and over all of them it runs from <<x0:+.1f>> to <<x1:+.1f>> %.", w=len(B["run1_excess"]) - B["run1_wrong_sign"], n=len(B["run1_excess"]), x0=B["run1_excess_min"], x1=B["run1_excess_max"],
     a=B["overdesign_pct_L20_m0.5"], b=B["overdesign_pct_L500_m0.5"], c=B["overdesign_pct_L20_m1.75"], d=B["overdesign_pct_L500_m1.75"],
     e=B["overdesign_zero_Lam_m0.5"], f=B["overdesign_zero_Lam_m1.75"], g=B["Lam_for_11p9_m0.5"], h=B["Lam_for_11p9_m1.75"])
 
@@ -533,23 +577,36 @@ say("| choice | η 0.054: YY, % | NN, % | extra volume, % | fall of η | pellet 
 say("The pellet part of the message (fall of η over 8 fold, YY curve missed by more than 0.4 %, NN curve met within 0.25 %, one change of sign) holds in <<n:d>> of <<m:d>> alternatives. "
     "The constant-factor part does not survive every choice: with the normal volume at 20 °C the drawn curves are missed for both laws, NN included, which is why 0 °C was kept. "
     "For the slab, Λ is multiplied by 9, which keeps the volume to surface ratio. "
-    "A film, a temperature gradient in the pellet and a pressure-dependent diffusivity were not run.", n=B["alt_count"], m=len(ALT) - 1)
+    "R4 gives the fall of η with a film, a temperature gradient in the pellet and a composition-dependent diffusivity; the extra volume was not computed with them, and a pressure-dependent diffusivity was not run.", n=B["alt_count"], m=len(ALT) - 1)
 
 # %% [markdown]
 # ### R6. Run 1, the one kinetic outlet
 #
 # For each temperature shape the free number (η, or Λ) is set so that the outlet methane equals the measured 5.84 %;
-# the outlet CO₂ is then a prediction.
+# the outlet CO₂ is then a prediction. The same is done with the apparent law NN, which has no pellet, by one factor on
+# both of its rates. The last columns give the Λ that the methane of run 1 asks for, and the extra catalyst volume of R5
+# at that Λ.
 
 # %%
 _n = [s[0] for s in M.SETS]
-say("| temperature shape | constant η | CO₂, % | CO₂ with the pellet, %: equal $T^{0.5}$ | Knudsen $T^{0.5}$ | equal $T^{1.75}$ |\n|---|---|---|---|---|---|\n"
-    + "\n".join(f"| {'Fig. 2' if s == 'fig2' else '$' + s.replace('^', '^{') + '}$'} | {B['run1_const'][s][0]:.4f} | {B['run1_const'][s][1]:.2f} | "
+_lab = {s: "Fig. 2" if s == "fig2" else "$" + s.replace("^", "^{") + "}$" for s in M.SHAPES}
+say("CO₂ at the outlet of run 1, %; measured 1.10. Fig. 3 (DIGITISED, reading error 0.2 %) carries the authors' own estimate of it.\n\n"
+    "| temperature shape | constant η | CO₂, constant η | CO₂, law NN | CO₂, authors (Fig. 3) | CO₂ with the pellet: equal $T^{0.5}$ | Knudsen $T^{0.5}$ | equal $T^{1.75}$ |\n|---|---|---|---|---|---|---|---|\n"
+    + "\n".join(f"| {_lab[s]} | {B['run1_const'][s][0]:.4f} | {B['run1_const'][s][1]:.2f} | {B['run1_NN'][s][1]:.2f} | {B['fig3_run1_CO2_est']:.2f} | "
                 + " | ".join(f"{B['run1_pellet'][s, n][1]:.2f}" for n in _n) + " |" for s in M.SHAPES))
+say("| temperature shape | Λ needed, 1/h: equal $T^{0.5}$ | Knudsen $T^{0.5}$ | equal $T^{1.75}$ | extra volume at that Λ, %: equal $T^{0.5}$ | Knudsen $T^{0.5}$ | equal $T^{1.75}$ |\n|---|---|---|---|---|---|---|\n"
+    + "\n".join(f"| {_lab[s]} | " + " | ".join(f"{B['run1_pellet'][s, n][0]:,.0f}" for n in _n) + " | " + " | ".join(f"{B['run1_excess'][s, n]:+.1f}" for n in _n) + " |" for s in M.SHAPES))
 _slow = M.study_run1(M.Case(replace(C0, run1_kS=0.1), D), ("fig2",), M.SETS[:1], ("pellet",))["run1_CO2_all_pellet_min"]
-say("On this one run, with its one CO₂ analysis of 1.10 %, a constant factor gives <<a:.2f>> to <<b:.2f>> % CO₂ and the pellet solved in full <<c:.2f>> to <<d:.2f>> %, over seven temperature shapes and "
-    "three sets of diffusivities. The excess goes with the shift inside the pellet: with $k_S^\\circ$ ten times smaller the pellet gives <<e:.2f>> % (shape of Fig. 2). The profile of run 1 is not printed, "
-    "and the pellet here is isothermal and has no film.", a=B["run1_CO2_all_const_min"], b=B["run1_CO2_all_const_max"], c=B["run1_CO2_all_pellet_min"], d=B["run1_CO2_all_pellet_max"], e=_slow)
+say("On this one run, with its one CO₂ analysis of 1.10 %, a constant factor gives <<a:.2f>> to <<b:.2f>> % CO₂ and the pellet (isothermal, no film) <<c:.2f>> to <<d:.2f>> %, over seven temperature shapes and "
+    "three sets of diffusivities. The apparent law NN, fitted without a pellet, gives <<n0:.2f>> to <<n1:.2f>> % at the same methane, so this miss does not single out the pellet. "
+    "The authors' own estimate reads <<g:.2f>> % in Fig. 3, nearer to the constant factor than to either. In the pellet the excess goes with the shift inside the pellet: with $k_S^\\circ$ ten times smaller the pellet gives <<e:.2f>> % (shape of Fig. 2). The profile of run 1 is not printed, "
+    "and the pellet here is isothermal and has no film.", n0=B["run1_CO2_NN_min"], n1=B["run1_CO2_NN_max"], g=B["fig3_run1_CO2_est"], a=B["run1_CO2_all_const_min"], b=B["run1_CO2_all_const_max"], c=B["run1_CO2_all_pellet_min"], d=B["run1_CO2_all_pellet_max"], e=_slow)
+
+_far = [s for s in M.SHAPES if all(B["run1_pellet"][s, n][0] > 500 for n in _n)]
+say("**The diffusivity that run 1 asks for.** Λ runs from <<l0:.0f>> to <<l1:,.0f>> 1/h, for <<f:d>> of the <<m:d>> shapes beyond the scanned 500 1/h, and always above the <<k0:.0f>> to <<k1:.0f>> 1/h at which the pellet gives the NN curve of Fig. 11. "
+    "The two fits of the same unprinted number do not agree; the page has no cause for it. With the diffusivity of run 1 (1.2 bar) also at 2 bar, the extra volume runs from <<x0:+.1f>> to <<x1:+.1f>> %, "
+    "with the paper's sign in <<p:d>> of <<n:d>> cases.", l0=B["run1_Lam_min"], l1=B["run1_Lam_max"], f=len(_far), m=len(M.SHAPES), k0=B["c12_Lam_min"], k1=B["c12_Lam_max"],
+    x0=B["run1_excess_min"], x1=B["run1_excess_max"], n=len(B["run1_excess"]), p=len(B["run1_excess"]) - B["run1_wrong_sign"])
 
 # %% [markdown]
 # ### R7. What Table 1 can decide
@@ -562,11 +619,14 @@ say("On this one run, with its one CO₂ analysis of 1.10 %, a constant factor g
 say("| rms, % | " + " | ".join(f"$E_R$ = {e:g}" for e in M.ENERGIES) + " | Table 2 × 0.054 | Table 2 × 0.065 |\n|" + "---|" * 9 + "\n"
     + "\n".join(f"| {t} | " + " | ".join(f"{B[f'table1_fit_rms_{s}_ER{e:g}']:.3f}" for e in M.ENERGIES)
                 + f" | {B[f'table1_rms_const_eta0.054_{s}']:.3f} | {B[f'table1_rms_const_eta0.065_{s}']:.3f} |" for s, t in (("fig2", "shape of Fig. 2"), ("z^1", "linear"))))
+_f2 = [B[f"table1_fit_rms_fig2_ER{e:g}"] for e in M.ENERGIES]
 _syn = M.study_ident(M.Case(replace(C0, data_SV=10.0), D), (30.0, 180.0), ("fig2",))
-say("Every imposed energy fits within <<a:.3f>> % (smallest <<b:.3f>> %), for this form of law, this refit and these two shapes. The differences between energies are of the size of the differences between the two shapes, and the shape is not known, so the page reads no preference from them. The distance to "
+say("Every imposed energy fits within <<a:.3f>> % (smallest <<b:.3f>> %), for this form of law, this refit and these two shapes. With the shape of Fig. 2 the rms <<up:s>>, from <<g0:.3f>> to <<g1:.3f>> %, and is <<g2:.3f>> % at 200 kJ/mol, beyond the scanned range. "
+    "All of these are below the <<s:.2f>> % rms between the authors' own estimates and the measured values in Fig. 3 (DIGITISED, <<n:d>> circles), and the shape is not known, so the page reads no preference from them. The distance to "
     "equilibrium matters here, not only the number of runs: synthetic outlets of the same five runs at ten times the space velocity (Table 2 times 0.054, shape of Fig. 2) are missed by <<c:.2f>> % at 30 kJ/mol "
     "and <<d:.2f>> % at 180 kJ/mol. The constant factor 0.054 fits Table 1 with the shape of Fig. 2 (<<e:.2f>> %) and poorly with a linear profile (<<f:.2f>> %).",
-    a=B["c16_max"], b=B["c16_min"], c=_syn["table1_fit_rms_fig2_ER30"], d=_syn["table1_fit_rms_fig2_ER180"], e=B["table1_rms_const_eta0.054_fig2"], f=B["table1_rms_const_eta0.054_z^1"])
+    up="rises with the imposed energy at every step" if (np.diff(_f2) > 0).all() else "does not rise at every step", g0=_f2[0], g1=_f2[-1], g2=B["table1_fit_rms_fig2_ER200"],
+    s=B["fig3_scatter_rms"], n=len(D["fig3"]), a=B["c16_max"], b=B["c16_min"], c=_syn["table1_fit_rms_fig2_ER30"], d=_syn["table1_fit_rms_fig2_ER180"], e=B["table1_rms_const_eta0.054_fig2"], f=B["table1_rms_const_eta0.054_z^1"])
 
 # %% [markdown]
 # ### R8. Against Xu and Froment (1989)
@@ -582,9 +642,10 @@ say("| | Λ, 1/h | E, this law | E, Xu and Froment | mean gap over 24 conditions
     + "\n".join(f"| {t} | {L} | {B[f'xf_E_NK_{n}']:.1f} | {B[f'xf_E_XF_{n}']:.1f} | {B[f'xf_mean_E_gap_{n}']:.1f} | {B[f'xf_max_E_gap_{n}']:.1f} | {B[f'xf_H2order_NK_{n}']:.2f} | {B[f'xf_H2order_XF_{n}']:.2f} |"
                 for n, t, L in (("intrinsic", "no diffusion", "-"), ("L100", "pellet", "100"), ("L25", "pellet", "25"))))
 say("Energies in kJ/mol; the single columns are at the central condition. Without diffusion the two laws differ by <<a:.0f>> kJ/mol on average, and in a hydrogen order of <<h:.1f>> against zero. In a pellet (η = <<e1:.3f>> and <<e2:.3f>> for this law at the central condition) "
-    "the mean gap is about <<b:.0f>> kJ/mol. In such pellets the activation energy hardly separates the two laws, while their orders in hydrogen still differ. This is a comparison of two laws, without a referee: Xu and Froment measured steam reforming with "
+    "the mean gap is about <<b:.0f>> kJ/mol. This law's energy rises in the pellet, to <<e3:.0f>> kJ/mol at Λ = 100 1/h, where the paper finds \"approximately half\" for its apparent law; without the reverse term of reforming it is "
+    "<<e4:.0f>> kJ/mol there. In such pellets the activation energy hardly separates the two laws, while their orders in hydrogen still differ. This is a comparison of two laws, without a referee: Xu and Froment measured steam reforming with "
     "crushed catalyst at 773 to 848 K, and this law was fitted up to 1160 K. Their rate becomes infinite without hydrogen in the gas; this one does not.",
-    a=B["xf_mean_E_gap_intrinsic"], h=B["xf_H2order_XF_intrinsic"], b=max(B["xf_mean_E_gap_L100"], B["xf_mean_E_gap_L25"]), e1=B["xf_eta_L100"], e2=B["xf_eta_L25"])
+    a=B["xf_mean_E_gap_intrinsic"], h=B["xf_H2order_XF_intrinsic"], b=max(B["xf_mean_E_gap_L100"], B["xf_mean_E_gap_L25"]), e1=B["xf_eta_L100"], e2=B["xf_eta_L25"], e3=B["xf_E_NK_L100"], e4=B["xf_E_NK_L100_no_reverse"])
 say("Xu and Froment require $E>\\Delta H$ (Eq. 8, p. 94) and note that most authors found less than 170 kJ/mol; they do not name Numaguchi and Kikuchi there. Here $E_R$ is 106.87 and $\\Delta H_{RF}$ is <<h:.1f>> kJ/mol at 1000 K. "
     "An energy that lumps adsorption terms need not meet that criterion, so the page draws no verdict from it.", h=B["dH_RF_1000K_kJ"])
 
@@ -621,7 +682,7 @@ say("**The table of check values.** <<n:d>> of <<m:d>> rows are reproduced, each
 #
 # The numbers of the message and the main numbers of the results are registered with their checks; the tables print
 # further values that the check table above covers. Each row of the break table changes one input, or takes a competing
-# reading, and shows which claims then fail.
+# reading or another CHOSEN value (marked "sensitivity"), and shows which claims then fail.
 
 # %%
 CH = "chosen"
@@ -654,8 +715,8 @@ SPEC = {
     "eta_for_11p9_pct": V(),
     "c10_min": gt(8.0, "C10: eta at the inlet over eta at the outlet, smallest of Lam 20, 500 and T^0.5, T^1.75"),
     "c10_max": V(),
-    "c11_min": gt(0.4, "C11: pellet to the YY curve, best Lam, smallest of three sets, % CH4"),
-    "c12_max": lt(0.25, "C12: pellet to the NN curve, best Lam, largest of three sets, % CH4"),
+    "c11_min": gt(0.4, "C11: pellet to the YY curve, best Lam, smallest of three sets, % CH4; reading error 0.06 to 0.1"),
+    "c12_max": lt(0.25, "C12: pellet to the NN curve, best Lam, largest of three sets, % CH4; reading error 0.06 to 0.1"),
     "family_best_ED_kJ": win(80.0, 115.0, "C13: E_D whose pellet gives the YY curve, kJ/mol; E_R is 106.87"),
     "family_best_rms_YY": V(1e-3), "family_ED_equal_ends_kJ": V(),
     "c14_at20": lt(0.0, "C14: extra volume at Lam 20, both T powers, %"),
@@ -663,7 +724,8 @@ SPEC = {
     "c14_roots": ("exact", dict(note="C14: changes of sign for Lam from 20 to 500 1/h, each T power")),
     "run1_CO2_all_pellet_min": gt(2.2, "C15: one run, one CO2 analysis (1.10 %); 7 shapes, 3 sets"),
     "run1_CO2_all_const_max": lt(1.4, "C15: the same with a constant eta, 7 shapes"),
-    "c16_max": lt(0.4, "C16: refit of Table 1 at imposed E_R, worst of 12, %"),
+    "c16_max": V(),
+    "run1_wrong_sign": ("exact", dict(note="cases, of 21, in which the Lam of run 1 gives no extra volume (Lam taken equal at 1.2 and 2 bar)")),
     "xf_mean_E_gap_intrinsic": gt(40.0, "C17: kJ/mol, 24 conditions"),
     "c17_in_pellet": lt(8.0, "C17: mean and central gap at Lam 100 and 25, largest, kJ/mol"),
     "c18_order_min": win(1.9, 2.1, "C18: three grids, 40 to 320 cells", "theory"),
@@ -687,10 +749,17 @@ for s in M.SETS:
 for n in ("pellet_equal_m0.5_best_Lam_NN", "pellet_L66_eta_in", "pellet_L66_eta_mid", "pellet_L66_eta_out", "overdesign_pct_L20_m0.5", "overdesign_pct_L500_m0.5",
           "overdesign_pct_L20_m1.75", "overdesign_pct_L500_m1.75", "overdesign_zero_Lam_m0.5", "overdesign_zero_Lam_m1.75", "Lam_for_11p9_m0.5",
           "Lam_for_11p9_m1.75", "run1_CO2_all_pellet_max", "run1_CO2_all_const_min", "c16_min", "table1_rms_const_eta0.054_fig2",
-          "table1_rms_const_eta0.054_z^1", "xf_E_NK_L100", "xf_E_XF_L100", "xf_mean_E_gap_L100", "xf_E_XF_intrinsic", "xf_H2order_XF_intrinsic"):
+          "table1_rms_const_eta0.054_z^1", "xf_E_NK_L100", "xf_E_XF_L100", "xf_mean_E_gap_L100", "xf_E_XF_intrinsic", "xf_H2order_XF_intrinsic",
+          "c10_const_states_min", "c10_const_states_max", "pellet_eta_in_min", "pellet_eta_in_max", "pellet_T_out_max", "fig11_YY_T_out_eta0.054",
+          "c12_Lam_min", "c12_Lam_max", "fall_cond_min", "fall_cond_max", "fall_film_min", "fall_film_max", "fall_mix_min", "fall_mix_max", "fall_T3_min", "fall_T3_max",
+          "run1_Lam_min", "run1_Lam_max", "run1_excess_min", "run1_excess_max", "run1_eta_min", "run1_eta_max", "run1_CO2_NN_min", "run1_CO2_NN_max",
+          "fig3_run1_CO2_est", "fig3_scatter_rms", "table1_fit_rms_fig2_ER30", "table1_fit_rms_fig2_ER200", "xf_E_NK_L100_no_reverse",
+          "excess_volume_pct_flux_held", "reject_VN_24.055_rms_K", "reject_VN_24.055_fig11_YY_pct"):
     SPEC[n] = V()
+REFIT = ("c16_max", "table1_fit_rms_fig2_ER30", "table1_fit_rms_fig2_ER200")  # four decimals: the optimiser's tolerance reaches the fifth
 for name, (kind, opt) in SPEC.items():
-    getattr(claims, kind)(name, int(B[name]) if kind == "exact" else float(B[name]), **opt)
+    x = round(float(B[name]), 4) if name in REFIT else B[name]
+    getattr(claims, kind)(name, int(x) if kind == "exact" else float(x), **opt)
 claims.bound("flux_identity", B["flux_identity"], max=1e-10, basis="identity", structural=True,
              note="volume average of the source against the face flux; equal by construction, no input moves it")
 
@@ -708,18 +777,25 @@ ROWS = [  # (label, configuration, studies with their arguments)
     ("steam exponent of NN 0", quick(dR_NN=0.0), [("law", {}), ("fig11", {})]),
     ("no effectiveness factor on Fig. 11", quick(fig11_eta_one=True), [("fig11", {})]),
     ("V_N 24.055 (20 C)", quick(VN=24.055), [("fig11", {}), ("design", {}), ("excess", {}), ("ident", dict(energies=(106.87,)))]),
-    ("heat flux 3 % low", quick(q_in=0.97 * C0.q_in, q_out=0.97 * C0.q_out), [("design", {})]),
+    ("heat flux 3 % low", quick(q_in=0.97 * C0.q_in, q_out=0.97 * C0.q_out), [("design", {}), ("eta", {})]),
     ("design curves with the pellet, Lam 66", quick(design_pellet=66.0), [("design", dict(detail=False))]),
     ("flux held at its outlet value beyond the outlet", quick(excess_reading="held"), [("excess", {})]),
-    ("diffusivity with E_D = 100 kJ/mol", quick(pellet_ED=100.0), [("eta", {}), ("sets", {}), ("L66", {})]),
+    ("diffusivity with E_D = 100 kJ/mol", quick(pellet_ED=100.0), [("eta", {}), ("sets", {}), ("L66", {}), ("reference", {}), ("variants", dict(parts=("T3",)))]),
+    ("pellet conductivity 0.03 instead of 0.3 W/(m K) (sensitivity)", quick(var_cond=0.03), [("variants", dict(parts=("cond",)))]),
+    ("heat film 200 instead of 500 W/(m2 K) (sensitivity)", quick(var_film=200.0), [("variants", dict(parts=("film",)))]),
+    ("Wilke's rule without the diffusion volumes", quick(mix_D="mass"), [("variants", dict(parts=("mix",)))]),
     ("E_R halved in the pellet, k_R(1000 K) kept", half, [("family", dict(EDs=(80.0, 110.0, 140.0, 170.0, 200.0), detail=False))]),
     ("k_R0 ten times larger in the pellet", quick(kR0=10 * C0.kR0), [("overdesign", dict(powers=(0.5,)))]),
     ("k_R0 ten times smaller in the pellet", quick(kR0=0.1 * C0.kR0), [("overdesign", dict(powers=(0.5,)))]),
     ("k_R0 10 % larger in the pellet", quick(kR0=1.1 * C0.kR0), [("overdesign", {})]),
     ("k_S0 ten times smaller, run 1 with the pellet", quick(run1_kS=0.1), [("run1", dict(shapes=one, sets=M.SETS[:1], parts=("pellet",)))]),
     ("k_S0 five times larger, run 1 with constant eta", quick(run1_kS=5.0), [("run1", dict(shapes=one, parts=("const",)))]),
-    ("synthetic outlets at ten times the space velocity", quick(data_SV=10.0), [("ident", dict(energies=(30.0, 180.0), shapes=one))]),
-    ("Xu and Froment: pellets with Lam 29,000 instead of 100", quick(xf_lams=(29000.0, 25.0)), [("xf", {})]),
+    ("k_S0 ten times smaller, run 1 with NN", quick(run1_kS=0.1), [("run1", dict(parts=("nn",)))]),
+    ("SVo of run 1 4,530 (digits of 5,430 exchanged)", quick(run1_SV=4530 / 5430),
+     [("run1", dict(shapes=("z^0.25", "z^2.5"), sets=(M.SETS[0], M.SETS[2]), parts=("const", "pellet")))]),
+    ("estimates of Fig. 3 read 10 % high", quick(fig3_scale=1.1), [("fig3", {})]),
+    ("synthetic outlets at ten times the space velocity", quick(data_SV=10.0), [("ident", dict(energies=(30.0, 180.0, 200.0), shapes=one))]),
+    ("Xu and Froment: pellets with Lam 29,000 instead of 100", quick(xf_lams=(29000.0, 25.0)), [("xf", {}), ("reverse", {})]),
     ("Xu and Froment: 'intrinsic' taken in a pellet, Lam 100", quick(xf_intrinsic=100.0), [("xf", {})]),
     ("one-sided surface gradient", quick(surface="onesided"), [("order", {})]),
     ("slab operator (nu = 0) for the sphere", quick(nu=0), [("order", {})]),
@@ -727,8 +803,9 @@ ROWS = [  # (label, configuration, studies with their arguments)
     ("rate or Lam 1 % high in the Radau route only", replace(C0, radau_route=1.01), [("routes", dict(parts=("radau",))), ("radau", {})]),
 ]
 R_ALT = "E_D = 100 kJ/mol in the alternative 'K of page C2.1'"
+R_FLUX = "heat flux 3 % low, in the two readings that turn the result"
 R_NEWTON = "round-off companion read on two equal grids"
-claims.define_rows([r[0] for r in ROWS] + [R_ALT, R_NEWTON])
+claims.define_rows([r[0] for r in ROWS] + [R_ALT, R_FLUX, R_NEWTON])
 _t, BREAK = time.time(), []
 
 
@@ -745,16 +822,21 @@ for row, cfg, studies in ROWS:
 _al = dict(AL)
 _al["K of page C2.1"] = M.study_alternative(M.Case(quick(K_source="c21", pellet_ED=100.0), D))
 record(R_ALT, "alt_count", alt_count(_al)[0])
+_low = dict(q_in=0.97 * C0.q_in, q_out=0.97 * C0.q_out)
+_k = M.Case(quick(VN=24.055, **_low), D)
+record(R_FLUX, "reject_VN_24.055_rms_K", M.study_design(_k, detail=False)["dTap_2bar_rms_K"])
+record(R_FLUX, "reject_VN_24.055_fig11_YY_pct", M.study_fig11(_k)["c7_YY_rms"])
+record(R_FLUX, "excess_volume_pct_flux_held", M.study_excess(M.Case(quick(excess_reading="held", **_low), D))["excess_volume_pct_eta0.054"])
 record(R_NEWTON, "c18_finest_diff", float(np.abs(M.point_eta(base, 320) - B["values"][320]).max()))
 TIMES["break table"] = time.time() - _t
 
 # %%
-print(f"{'injected defect or competing reading':<58} {'failed':>6}  examples (claim: value with the defect)")
+print(f"{'injected defect or competing reading':<63} {'failed':>6}  examples (claim: value with the defect)")
 for r_ in dict.fromkeys(b[0] for b in BREAK):
     hit = [(n, v) for q_, n, v, c_ in BREAK if q_ == r_ and c_]
-    print(f"{r_:<58} {len(hit):6d}  " + "; ".join(f"{n}: {v:.4g}" for n, v in hit[:3]))
+    print(f"{r_:<63} {len(hit):6d}  " + "; ".join(f"{n}: {v:.4g}" for n, v in hit[:3]))
 _caught = {n for _, n, _, c_ in BREAK if c_}
-print(f"\n{len(ROWS) + 2} rows; {len(_caught)} of {len(claims.metrics)} claims fail in at least one row; not moved: "
+print(f"\n{len(ROWS) + 3} rows; {len(_caught)} of {len(claims.metrics)} claims fail in at least one row; not moved: "
       f"{', '.join(sorted(set(claims.metrics) - _caught)) or 'none'}")
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{a} {b:.1f}" for a, b in TIMES.items()) + ")")
 
@@ -764,6 +846,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{a} {b:.1f
 # law, or that the true factor is 0.054. That any diffusivity here is the paper's. That the over-design is absent.
 # That Xu and Froment's law is the referee. Anything about the shift factor from Figs. 7 to 10. That Table 1 favours
 # a low activation energy. That the pellet result for run 1 holds with a film or a temperature gradient in the pellet.
+# Why run 1 and Fig. 11 ask for different diffusivities.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -776,10 +859,14 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{a} {b:.1f
 
 # %% [markdown]
 # ## Reuse
-#
-# - **Table 2 near 2 bar and for a pellet like this one:** multiply both rates by 0.054 and use no pellet model
-#   (`march(..., eta=0.054)`). The factor was read from simulated curves at 2 bar; the drawn curves at 4 to 11 bar need
-#   a slightly smaller one, and the table of misses shows where one value fails.
+
+# %%
+say("- **Table 2 times 0.054, without a pellet model (`march(..., eta=0.054)`): only to redraw the paper's design with YY.** That is a 0.06 m tube with the printed heat flux, 2 bar, <<v0:,.0f>> to <<v1:,.0f>> 1/h, "
+    "S/C <<s0:.1f>> to <<s1:.1f>> and <<t0:.0f>> to <<t1:.0f>> K at the inlet. The factor rests on the paper's simulation; no measurement tests it. Run 1, at 1.2 bar, needs <<a:.3f>> to <<b:.3f>>, "
+    "depending on its unprinted temperature profile. The drawn curves at 4 to 11 bar need a slightly smaller factor, and the table of misses shows where one value fails.",
+    v0=round(_main[:, 2].min(), -2), v1=round(_main[:, 2].max(), -2), s0=_main[:, 1].min(), s1=_main[:, 1].max(), t0=_main[:, 3].min(), t1=_main[:, 3].max(), a=B["run1_eta_min"], b=B["run1_eta_max"])
+
+# %% [markdown]
 # - **Do not put Table 2 in a pellet model** and expect the paper's design. For a pellet model use a law measured on
 #   crushed catalyst, such as `C2.1`, within its own range.
 # - **Another law or pellet:** a law is an object with `at(T)` returning the two rates; `FVPellet` takes any of them. Give

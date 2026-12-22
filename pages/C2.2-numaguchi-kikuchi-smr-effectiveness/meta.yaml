@@ -28,7 +28,7 @@ reference:
     image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 175
+runtime_seconds: 210
 datasets:
   - numaguchi1988-fig2.csv
   - numaguchi1988-fig3.csv
@@ -49,17 +49,20 @@ validation:
   - "each claim that is not an identity has a break row that fails it"
 
 adds: >
-  pymrm solves the pellet equation of the paper in full, in batches nested in the bed. The results with a
+  pymrm solves the pellet equation of the paper, for an isothermal pellet without film, in batches nested in the
+  bed. The results with a
   constant effectiveness factor and the refits of the five runs need only scipy.
 
 agreement: >
   One constant effectiveness factor, fitted, redraws the 2-bar design curves from a space velocity of 5,000 1/h
-  upward; below that and above 2 bar the misses are recorded. With the pellet solved in full the intrinsic law
-  comes close to the drawn apparent curve and not to the drawn intrinsic one. The values are printed on the page
+  upward; below that and above 2 bar the misses are recorded. With the pellet equation and one fitted
+  diffusivity the intrinsic law comes close to the drawn apparent curve and not to the drawn intrinsic one. The
+  values are printed on the page
   and checked by CI.
 
 caveats: >
   The paper prints no pore diffusivity, density, equilibrium constant or apparent constants, so the page scans the
   diffusivity and lists its choices. The design figures are the authors' simulations, digitised. The pellet is
-  isothermal and has no film. The only measurements are five outlets, four of them near equilibrium. The constants
+  isothermal and has no film, except in two variants with chosen values. The measurements used are five outlets,
+  four of them near equilibrium; the measured axial profile of Fig. 4 is not used. The constants
   of Xu and Froment are borrowed from C2.1 and the thermochemistry from D3.8.

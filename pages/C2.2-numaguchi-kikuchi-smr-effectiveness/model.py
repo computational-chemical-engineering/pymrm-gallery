@@ -28,6 +28,9 @@ SPECIES = ("CH4", "H2O", "H2", "CO", "CO2")
 MOLAR = np.array([16.043, 18.015, 2.016, 28.010, 44.010])  # g/mol
 RF = np.array([-1.0, -1.0, 3.0, 1.0, 0.0])  # CH4 + H2O = CO + 3 H2 (Eq. 9)
 SF = np.array([0.0, -1.0, 1.0, -1.0, 1.0])  # CO + H2O = CO2 + H2 (Eq. 10)
+R_PELLET = 3 * (0.0079375 * 0.00635) / (2 * (0.0079375 + 0.00635))  # m, sphere with the V/S of a 5/8 x 1/4 inch cylinder
+DENSITY_RATIO = 0.6  # CHOSEN: rho_p/rho_a, packed bed over pellet; used only with a conductivity or a film
+VOLUMES = np.array([25.14, 13.1, 6.12, 18.0, 26.9])  # diffusion volumes of Fuller et al., cm3/mol
 EQUAL = np.ones(5)
 KNUDSEN = np.sqrt(MOLAR[0] / MOLAR)  # D_j/D_CH4 in the Knudsen regime
 SETS = (("equal_m0.5", 0.5, EQUAL), ("knudsen_m0.5", 0.5, KNUDSEN), ("equal_m1.75", 1.75, EQUAL))
@@ -75,6 +78,13 @@ class Config:
     richardson: bool = True
     n_bed: int = 40  # radial cells of the coarser grid in a bed
     run1_kS: float = 1.0  # factor on k_S0 in run 1
+    run1_SV: float = 1.0  # factor on SVo of run 1
+    pellet_cond: float = 0.0  # W/(m K), conductivity of the pellet; 0: isothermal
+    pellet_film: float = 0.0  # W/(m2 K), heat film around the pellet; 0: no film; needs a conductivity
+    mix_D: str = ""  # "wilke": the diffusivity follows the bulk composition; "mass": the same without diffusion volumes
+    var_cond: float = 0.3  # CHOSEN: W/(m K), the conductivity of study_variants
+    var_film: float = 500.0  # CHOSEN: W/(m2 K), the film of study_variants
+    fig3_scale: float = 1.0  # factor on the estimates read from Fig. 3
     data_SV: float = 1.0  # synthetic Table 1: factor on SVo, outlets from Table 2 times eta
     radau_route: float = 1.0  # factor on the rate in the Radau route only
     xf_lams: tuple = (100.0, 25.0)
@@ -166,6 +176,7 @@ class ReformingLaw:
 
     def __init__(self, thermo, kR0, ER, kS0, ES, dR, K_source="nist", eq=None):
         self.th, self.k, self.dR, self.K_source, self.eq = thermo, (kR0, ER, kS0, ES), dR, K_source, eq
+        self.reverse = 1.0  # factor on the reverse term of reforming; 0 removes it
 
     def constants(self, T, extra=False):
         a, b, c, d = (_col(v, extra) for v in self.k)
@@ -179,7 +190,7 @@ class ReformingLaw:
             pa, pb = self.eq(T)
             return lambda p: (kR * (p[..., 0] - pa) / p[..., 1]**dR, kS * (p[..., 3] - pb))
         K1, K2 = (_col(v, extra) for v in self.th.K(T, self.K_source))
-        return lambda p: (kR * (p[..., 0] - p[..., 3] * p[..., 2]**3 / (K1 * p[..., 1])) / p[..., 1]**dR,
+        return lambda p: (kR * (p[..., 0] - self.reverse * p[..., 3] * p[..., 2]**3 / (K1 * p[..., 1])) / p[..., 1]**dR,
                           kS * (p[..., 3] - p[..., 4] * p[..., 2] / (K2 * p[..., 1])))
 
 
@@ -247,14 +258,19 @@ class FVPellet:
         self.numjac = NumJac(self.shape)  # couples the two fields of one cell
         self.U, self.nit = None, 0
 
+    def rates(self, pb, T, c, g, law):
+        """Function of the two fields that gives the two local rates; the pellet is isothermal."""
+        rate = law.at(T, extra=True)
+        return lambda U: rate(_others(U, pb, g))
+
     def system(self, pb, T, Lam, g, law):
         """The function for :func:`pymrm.newton` and the source of the two fields."""
         c = 100.0 / (R * T) * Lam
-        rate = law.at(T, extra=True)
+        rate = self.rates(pb, T, c, g, law)
         inv = 1 / (c[:, None] * g[:, [0, 4]])
 
         def source(U):
-            r1, r2 = rate(_others(U, pb, g))
+            r1, r2 = rate(U)
             return np.stack([-r1 * inv[:, None, 0], r2 * inv[:, None, 1]], axis=-1)
         b = (self.lap_b * pb[:, None, [0, 4]]).ravel()
 
@@ -344,6 +360,56 @@ class ChebPellet:
         raise RuntimeError("collocation pellet did not converge")
 
 
+def mixture_factor(p, volumes=True):
+    """Diffusivity of CH4 in the gas ``p`` over that in steam: Wilke's rule with binary values after Fuller et al."""
+    d = np.sqrt(1 / MOLAR[0] + 1 / MOLAR)
+    if volumes:
+        d = d / (VOLUMES[0]**(1 / 3) + VOLUMES**(1 / 3))**2
+    return p[:, 1:].sum(1) / (p[:, 1:] * (d[1] / d[1:])).sum(1)
+
+
+class WarmPellet(FVPellet):
+    """:class:`FVPellet` with conduction, a heat film, or a diffusivity that follows the bulk composition.
+
+    With a constant conductivity, and heats of reaction at the surface temperature, the two balances leave one relation:
+    T = T_s + (c Lam/k_b) [dH_RF (P_CH4 - P_CH4,s) - dH_SF g_CO2 (P_CO2 - P_CO2,s)], k_b = conductivity (rho_p/rho_a)/R_p^2.
+    The film gives T_s from the heat that the pellet takes up; it has no resistance to mass transfer, and the
+    diffusivity is taken at the gas temperature.
+    """
+
+    def __init__(self, n, m, c):
+        super().__init__(n, m, c.nu, c.surface)
+        self.cond, self.film, self.mix, self.dT = c.pellet_cond, c.pellet_film, c.mix_D, np.zeros(m)
+
+    def rates(self, pb, T, c, g, law):
+        """As :meth:`FVPellet.rates`, at the local temperature of the pellet."""
+        if not self.cond:
+            return super().rates(pb, T, c, g, law)
+        h = law.th.h(T)  # kJ/kmol
+        beta = c / (3.6 * self.cond * DENSITY_RATIO / R_PELLET**2)  # 3.6: W to kJ/h
+        b1, b2 = (beta * (h @ RF))[:, None], (beta * (h @ SF) * g[:, 4])[:, None]
+
+        def rate(U):
+            t = T[:, None] + b1 * (U[..., 0] - pb[:, None, 0]) - b2 * (U[..., 1] - pb[:, None, 4])
+            return law.at(t)(_others(U, pb, g))
+        return rate
+
+    def solve(self, pb, T, Lam, g, law, damping="auto"):
+        """As :meth:`FVPellet.solve`; with a film the surface temperature is iterated."""
+        if self.mix:
+            Lam = Lam * mixture_factor(pb, self.mix == "wilke")
+        if not self.film:
+            return super().solve(pb, T, Lam, g, law, damping)
+        h, area = law.th.h(T), 3.6 * self.film * DENSITY_RATIO * 3 / R_PELLET  # kJ/(m3 bed h K)
+        for _ in range(60):
+            r = super().solve(pb, T + self.dT, Lam, g, law, damping)
+            new = -(r[0] * (h @ RF) + r[1] * (h @ SF)) / area
+            gap, self.dT = np.abs(new - self.dT).max(), new
+            if gap < 1e-5:
+                return r
+        raise RuntimeError("the surface temperature of the pellet did not converge")
+
+
 @lru_cache(maxsize=64)
 def _fv(n, m, nu, surface):
     return FVPellet(n, m, nu, surface)
@@ -354,6 +420,11 @@ def pellet(n, m, nu=2, surface="face"):
     p = _fv(n, m, nu, surface)
     p.U = None
     return p
+
+
+def bed_pellet(c, n, m):
+    """The pellet that configuration ``c`` asks for."""
+    return WarmPellet(n, m, c) if c.pellet_cond or c.mix_D else pellet(n, m, c.nu, c.surface)
 
 
 # ---------------------------------------------------------------- the bed, Eqs. 1 and 2
@@ -394,8 +465,8 @@ def march(c, th, law, P=2.0, sc=4.5, sv=5000.0, Tin=823.0, eta=1.0, eta_S=None, 
           pel=None, method="LSODA", rtol=None, atol=None, span=(0.0, 1.0), start=None):
     """Integrate ``m`` beds together over the length fraction z (isobaric).
 
-    ``eta``, ``eta_S`` are constant factors on the two rates. ``Lam(T)`` (1/h) switches to pellets solved in
-    full, by ``pel``. ``Tz(z)`` imposes the temperature; otherwise the printed heat flux drives the heat balance.
+    ``eta``, ``eta_S`` are constant factors on the two rates. ``Lam(T)`` (1/h) switches to the pellet
+    equation, solved by ``pel``. ``Tz(z)`` imposes the temperature; otherwise the printed heat flux drives the heat balance.
     """
     if rtol is None:
         rtol = c.tol if Lam is None else min(1e3 * c.tol, 1e-5)
@@ -479,14 +550,14 @@ class Case:
 
     def pellet_beds(self, L, m=0.5, E=0.0, g=EQUAL, law=None, take=lambda b: b.ch4(), n=None, rtol=None,
                     **kw):
-        """Beds with pellets solved in full; ``take(bed)`` is Richardson-extrapolated from n and 2n cells."""
+        """Beds with the pellet equation solved at every position; ``take(bed)`` is Richardson-extrapolated from n and 2n cells."""
         c = self.c
         if c.pellet_ED >= 0:
             m, E = 0.0, c.pellet_ED
         L = np.atleast_1d(np.asarray(L, float)) * c.lam_factor
         M = np.broadcast(L, m, E, np.empty(np.shape(g)[:-1] or 1)).size
         n = n or c.n_bed
-        q = [take(self.bed(law or self.yy, Lam=diffusivity(L, m, E), g=g, pel=pellet(k, M, c.nu, c.surface),
+        q = [take(self.bed(law or self.yy, Lam=diffusivity(L, m, E), g=g, pel=bed_pellet(c, k, M),
                            rtol=rtol, **kw)) for k in ((n, 2 * n) if c.richardson else (n,))]
         return q[1] + (q[1] - q[0]) / 3 if c.richardson else q[0]
 
@@ -818,19 +889,22 @@ def study_excess(k):
 LAMS = np.exp(np.linspace(np.log(20.0), np.log(200.0), 9))
 
 
-def eta_along(k, L, m=0.5, E=0.0, g=EQUAL, z=np.array([0.0, 0.5, 1.0]), Tin=723.0, full=False):
-    """eta_RF of the pellets at positions ``z`` of beds with diffusivities L, m, E: shape (bed, z)."""
+def eta_along(k, L, m=0.5, E=0.0, g=EQUAL, z=np.array([0.0, 0.5, 1.0]), Tin=723.0, full=False, states=None):
+    """eta_RF of the pellets at positions ``z`` of beds with diffusivities L, m, E: shape (bed, z).
+
+    ``states`` (a :class:`Bed`) puts the pellets at the bulk states of that bed instead of their own.
+    """
     L, m, E = (np.asarray(v, float) for v in np.broadcast_arrays(np.atleast_1d(L) * k.c.lam_factor, m, E))
     if k.c.pellet_ED >= 0:
         m, E = np.zeros(L.shape), np.full(L.shape, k.c.pellet_ED)
     G = np.broadcast_to(g, (L.size, 5))
     c, out = k.c, []
     for n in ((c.n_bed, 2 * c.n_bed) if c.richardson else (c.n_bed,)):
-        b = k.bed(k.yy, Tin=Tin, Lam=diffusivity(L, m, E), g=G, pel=pellet(n, L.size, c.nu, c.surface))
-        x, y, T = b.at(z)
+        b = states or k.bed(k.yy, Tin=Tin, Lam=diffusivity(L, m, E), g=G, pel=bed_pellet(c, n, L.size))
+        x, y, T = (np.broadcast_to(v, (L.size, z.size)) for v in b.at(z))
         p = composition(x, y, 4.5, 2.0)[1].reshape(-1, 5)
         t, r = T.ravel(), lambda v: np.repeat(v, z.size)
-        pel = pellet(n, t.size, c.nu, c.surface)  # all pellets of all beds in one Newton solve
+        pel = bed_pellet(c, n, t.size)  # all pellets of all beds in one Newton solve
         r1, _ = pel.solve(p, t, diffusivity(r(L), r(m), r(E))(t), np.repeat(G, z.size, axis=0), k.yy)
         out.append((r1 / k.yy.at(t)(p)[0]).reshape(L.size, z.size))
         info = dict(z=z, T=T, p=p.reshape(L.size, z.size, 5), nit=pel.nit, bed=b)
@@ -846,7 +920,7 @@ def best_fit(L, prof, fig, what):
 
 
 def study_sets(k, sets=SETS):
-    """C11, C12: the pellet solved in full against both curves of Fig. 11, three diffusivity sets."""
+    """C11, C12: the pellet equation against both curves of Fig. 11, three diffusivity sets."""
     o, yy, nn = {}, k.fig("fig11", "YY"), k.fig("fig11", "NN")
     z = np.r_[yy[:, 0], nn[:, 0]] / 100
     L = np.tile(LAMS, len(sets))
@@ -858,6 +932,8 @@ def study_sets(k, sets=SETS):
             o[f"pellet_{name}_best_rms_{s}"], o[f"pellet_{name}_best_Lam_{s}"] = v, l_
     o["c11_min"] = min(o[f"pellet_{s[0]}_best_rms_YY"] for s in sets)
     o["c12_max"] = max(o[f"pellet_{s[0]}_best_rms_NN"] for s in sets)
+    at = [o[f"pellet_{s[0]}_best_Lam_NN"] for s in sets]
+    o["c12_Lam_min"], o["c12_Lam_max"] = min(at), max(at)
     return o
 
 
@@ -869,8 +945,33 @@ def study_eta(k):
     o = {f"pellet_L{a:g}_m{b:g}_eta_in_over_out": float(v) for a, b, v in zip(L, m, q)}
     o["c10_min"], o["c10_max"] = float(q.min()), float(q.max())
     if k.c.pellet_ED < 0:  # between the ends: nine values of Lam with each power
-        e = eta_along(k, np.tile(OD_LAMS, 2), np.repeat([0.5, 1.75], 9))
+        e, info = eta_along(k, np.tile(OD_LAMS, 2), np.repeat([0.5, 1.75], 9), full=True)
         o["eta_scan"] = (e[:, 0] / e[:, 2]).reshape(2, 9)
+        o["pellet_T_out_min"], o["pellet_T_out_max"] = float(info["T"][:, 2].min()), float(info["T"][:, 2].max())
+    return o
+
+
+def study_reference(k):
+    """The pellets of C10 at the bulk states of the bed with the constant factor (Fig. 11)."""
+    b = k.bed(k.yy, Tin=723.0, eta=k.c.eta, eta_S=k.c.eta * k.c.eta_S_ratio)
+    e = eta_along(k, np.tile(OD_LAMS, 2), np.repeat([0.5, 1.75], 9), states=b)
+    q = e[:, 0] / e[:, 2]
+    return dict(c10_const_states_min=float(q.min()), c10_const_states_max=float(q.max()),
+                pellet_eta_in_min=float(e[:, 0].min()), pellet_eta_in_max=float(e[:, 0].max()))
+
+
+def study_variants(k, parts=("cond", "film", "mix", "T3")):
+    """The fall of eta at Lam 20 and 500 1/h with conduction, a heat film, a composition-dependent diffusivity, T^3."""
+    c, o = k.c, {}
+    heat = dict(pellet_cond=c.var_cond)
+    cases = dict(cond=((0.5, 1.75), heat), film=((0.5,), dict(heat, pellet_film=c.var_film)),
+                 mix=((1.75,), dict(mix_D=c.mix_D or "wilke")), T3=((3.0,), {}))
+    for name in parts:
+        powers, change = cases[name]
+        e = eta_along(Case(replace(c, **change), k.d), np.tile([20.0, 500.0], len(powers)), np.repeat(powers, 2))
+        q = e[:, 0] / e[:, 2]
+        o[f"fall_{name}"] = q
+        o[f"fall_{name}_min"], o[f"fall_{name}_max"] = float(q.min()), float(q.max())
     return o
 
 
@@ -930,7 +1031,7 @@ OD_LAMS = np.exp(np.linspace(np.log(20.0), np.log(500.0), 9))
 
 
 def study_overdesign(k, powers=(0.5, 1.75), detail=True, out=None):
-    """C14: extra volume of NN over the pellet solved in full, against Lam."""
+    """C14: extra volume of NN over the bed with pellets, against Lam."""
     o, ex = {}, ExcessVolume(k)
     base = k.bed(k.nn).ch4()[0]
     L = np.r_[OD_LAMS, 40.0, 200.0]
@@ -1006,17 +1107,30 @@ def _root_batch(f, members, target, lo, hi, n, what):
     return np.exp(q), out, float(np.abs(out[:, 0] - target).max())
 
 
-def study_run1(k, shapes=SHAPES, sets=SETS, parts=("const", "pellet")):
-    """C15: CO2 of run 1 at the measured CH4, for a constant eta and for the pellet."""
+def study_run1(k, shapes=SHAPES, sets=SETS, parts=("const", "pellet", "nn")):
+    """C15: CO2 of run 1 at the measured CH4, for a constant eta, for the pellet and for the law NN times a factor.
+
+    The extra volume of the design case is computed at each Lam that run 1 asks for. The extremes of eta, Lam and the
+    extra volume are returned only when both outer shapes are among ``shapes``.
+    """
     c, o = k.c, {}
     law = ReformingLaw(k.th, c.kR0, c.ER, c.kS0 * c.run1_kS, c.ES, c.dR, c.K_source)
-    r1, target = RUNS[0], RUNS[0, 5]
+    r1, target = RUNS[0] * np.array([1, 1, c.run1_SV, 1, 1, 1, 1]), RUNS[0, 5]
+    outer = {"z^0.25", "z^2.5"} <= set(shapes)
+
+    def out(e, law=law):
+        v = e.ravel()
+        f = lambda i, **kw: k.bed(law, eta=v[i], eta_S=v[i] * c.eta_S_ratio, rtol=1e-7, **kw).outlet()  # noqa: E731
+        return run_outlets(k, np.repeat(r1[None], v.size, 0), list(shapes) * len(e), f).reshape(*e.shape, 2)
+    if "nn" in parts:
+        nn = ReformingLaw(k.th, *k.nn.k[:2], k.nn.k[2] * c.run1_kS, k.nn.k[3], k.nn.dR, c.K_source)
+        e, v, o["run1_residual_NN"] = _root_batch(lambda q: out(q, nn), len(shapes), target, 0.3, 40.0, 16, "run 1, NN")
+        o["run1_NN"] = dict(zip(shapes, zip(e, v[:, 1])))
+        o["run1_CO2_NN_min"], o["run1_CO2_NN_max"] = float(v[:, 1].min()), float(v[:, 1].max())
     if "const" in parts:
-        def out(e):
-            v = e.ravel()
-            f = lambda i, **kw: k.bed(law, eta=v[i], eta_S=v[i] * c.eta_S_ratio, rtol=1e-7, **kw).outlet()  # noqa: E731
-            return run_outlets(k, np.repeat(r1[None], v.size, 0), list(shapes) * len(e), f).reshape(*e.shape, 2)
         e, v, o["run1_residual_const"] = _root_batch(out, len(shapes), target, 0.02, 0.6, 12, "run 1, eta")
+        if outer:
+            o["run1_eta_min"], o["run1_eta_max"] = float(e.min()), float(e.max())
         co2 = v[:, 1]
         o["run1_const"] = dict(zip(shapes, zip(e, co2)))
         o["run1_CO2_all_const_min"], o["run1_CO2_all_const_max"] = float(co2.min()), float(co2.max())
@@ -1034,6 +1148,12 @@ def study_run1(k, shapes=SHAPES, sets=SETS, parts=("const", "pellet")):
         co2 = v[:, 1]
         o["run1_pellet"] = {(s, t[0]): (a, b) for (s, t), a, b in zip(combo, L, co2)}
         o["run1_CO2_all_pellet_min"], o["run1_CO2_all_pellet_max"] = float(co2.min()), float(co2.max())
+        if outer:
+            ex = ExcessVolume(k)(k.pellet_beds(L, m, g=g))
+            o["run1_excess"] = {(s, t[0]): a for (s, t), a in zip(combo, ex)}
+            o["run1_Lam_min"], o["run1_Lam_max"] = float(L.min()), float(L.max())
+            o["run1_excess_min"], o["run1_excess_max"] = float(ex.min()), float(ex.max())
+            o["run1_wrong_sign"] = int((ex <= 0).sum())
     for s in ("fig2", "z^1"):
         if s in shapes:
             if "const" in parts:
@@ -1041,6 +1161,12 @@ def study_run1(k, shapes=SHAPES, sets=SETS, parts=("const", "pellet")):
             if "pellet" in parts:
                 o[f"run1_Lam_pellet_{s}"], o[f"run1_CO2_pellet_{s}"] = (float(v) for v in o["run1_pellet"][s, "equal_m0.5"])
     return o
+
+
+def study_fig3(k):
+    """The authors' own estimates in Fig. 3: that of the lowest measured value (CO2 of run 1), and the rms scatter."""
+    d = k.fig("fig3") * np.array([1.0, k.c.fig3_scale])
+    return dict(fig3_run1_CO2_est=float(d[np.argsort(d[:, 0])[0], 1]), fig3_scatter_rms=float(rms(d[:, 1], d[:, 0])))
 
 
 # R7 ------------------------------------------------------------------------------------------------
@@ -1147,6 +1273,21 @@ def study_xf(k):
         o[f"xf_mean_H2order_gap_{name}"] = float(np.abs(h[1] - h[0]).mean())
     o["c17_in_pellet"] = max(o[f"xf_{a}_E_gap_{b}"] for a in ("mean", "centre") for b in ("L100", "L25"))
     return o
+
+
+def study_reverse(k):
+    """Apparent energy of this law in the pellet at the central condition, without the reverse term of reforming."""
+    n = np.array([1.0, 3.0, 1.25, 0.0, 0.0])
+    p, T = np.repeat((10 * n / n.sum())[None], 2, 0), np.array([828.0, 818.0])
+    law = ReformingLaw(k.th, *k.yy.k, k.yy.dR, k.c.K_source)
+    law.reverse, L, q = 0.0, k.c.xf_lams[0], []
+    for m in (40, 80):
+        pel = pellet(m, 2)
+        for v in np.geomspace(max(3e4, L), L, 8):
+            r = pel.solve(p, T, np.full(2, v), np.ones((2, 5)), law, damping="monotone")[0]
+        q.append(r)
+    r = q[1] + (q[1] - q[0]) / 3
+    return dict(xf_E_NK_L100_no_reverse=float(-R / 1e3 * np.log(r[0] / r[1]) / (1 / T[0] - 1 / T[1])))
 
 
 def jacobian_gap(k):
