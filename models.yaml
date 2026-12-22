@@ -8667,7 +8667,7 @@ models:
     description: >
       The deconvolution of a chain-length distribution into most probable distributions, one per
       catalyst site type, rebuilt from the paper with both of its optimisers and its rules for adding
-      sites. The page recovers the printed sums of squares after correcting two printed masses, shows
+      sites. The page recovers the printed sums of squares for two to five sites after correcting two printed masses, shows
       that the sixth site of the test case is found because the test data carry almost no error, and
       measures the noise and the spacing between sites at which one more site can be told apart.
     section: J
@@ -8685,8 +8685,8 @@ models:
     data: {tier: 2, method: table, status: partial, note: "Tables 1 to 6; residuals of Figs. 3b, 4b, 5b, 8b and 9b digitised by the planner and labelled"}
     note: >
       Read in full from the page images (300 ppi). The grid, the digits of the data, the weights, the
-      stopping rule and the measured polypropylene curve are not printed; the readings are scored
-      against Table 2 and the residual figures. No differential equation, so no structure code.
+      threshold of the stopping rule and the numbers of the measured polypropylene curve are not printed;
+      the readings of the grid, weights and digits are scored against Table 2 and the residual figures. No differential equation, so no structure code.
     related: [J5.1, J5.3, J5.6, J4.4, A2.4]
   - id: I1.9
     slug: sorption-enhanced-reforming

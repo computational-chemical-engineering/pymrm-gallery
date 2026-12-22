@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
-# description: "The deconvolution of a chain-length distribution into most probable distributions, one per catalyst site type, rebuilt with both optimisers of the paper; the page recovers the printed sums of squares after correcting two printed masses, and measures the noise and the spacing between sites at which one more site can be told apart."
+# description: "The deconvolution of a chain-length distribution into most probable distributions, one per catalyst site type, rebuilt with both optimisers of the paper; the page recovers the printed sums of squares for two to five sites after correcting two printed masses, and measures the noise and the spacing between sites at which one more site can be told apart."
 # categories: [sec:J, tier:T1, data:tier2, phase:liquid]
 # date: 2026-12-22
 # ---
@@ -201,7 +201,7 @@ def table(rows):
 #
 # Tables 1 to 6 and the averages and first guesses printed in the text and on Figs. 1 and 6 are stored as printed.
 # The residuals of Figs. 3b, 4b, 5b (model distribution) and 8b, 9b (polypropylene) are DIGITISED from the page images. The
-# measured curve itself is not printed, so R7 rebuilds it from a fitted column of Table 5 plus the digitised residuals. The
+# measured curve itself is not printed as numbers, so R7 rebuilds it from a fitted column of Table 5 plus the digitised residuals. The
 # check values come from a separate script with other algorithms. No other page's data are used.
 
 # %%
@@ -1002,13 +1002,13 @@ B.update(_c8)
 say("""
 From the printed first guesses and the rule for adding a site, both optimisers reach the sums of squares of Table 2 for two to five
 sites. The largest difference is <<c5_max_units:.2f>> of one unit in the last printed digit, and the two methods agree with each other and with
-the lowest of many starts to better than 1e-6.
+the lowest of several starts to better than 1e-6.
 
 The paper does not print the grid, the ordinate or the weights. Eqs. 3 and 4 (p. 2258) print the sum of the masses, so the reading without it tests Eq. 3. The second table scores each reading by its largest
 relative gap to Table 2. The reading used here has <<r2_score:.4f>>. A wider grid (up to <<r2_wide:.3f>>) or exact
 data (<<r2_exact:.4f>>) are not clearly separated by Table 2. The other six are off by <<r2_rejected:.2f>> or more, the masses as printed in Table 1 among them.
 
-The residuals drawn in Figs. 3b and 4b say the same (DIGITISED). They differ from the recomputed ones by <<c8_rms_3b:.4f>>e-3 and
+The residuals drawn in Figs. 3b and 4b agree with the reading used here (DIGITISED). They differ from the recomputed ones by <<c8_rms_3b:.4f>>e-3 and
 <<c8_rms_4b:.4f>>e-3 (rms), on axes that span 8e-3 and 0.9e-3.
 """)
 
@@ -1049,7 +1049,7 @@ The sixth site does not need five digits. With four, five sites still leave <<c7
 case needs is data with almost no error, and R5 puts a number on "almost".
 
 For seven sites Table 2 prints 2.09e-10. The best of twelve starts here, with the signs of the masses left free, stays below the six-site value (here <<c7_seven_over_six:.2f>> times), and
-the fitted parameters mean nothing at this level.
+the seventh site has only the rounding of the data to fit.
 """)
 
 # %% [markdown]
@@ -1082,9 +1082,9 @@ methods "some indirect evidence" of the optimum (p. 2262). How indirect can be s
   The third site has gone to $\\tau$ = <<c11_tau3:.4f>>, where its curve peaks at a chain length shorter than any on the grid. Both have found the same wrong stationary point.
 - From (1.7e-4, 1.08e-3, 0.3) GP finds the lowest fit (<<c12_gp:.3f>> times) and LM the wrong one (<<c12_lm:.4f>> times). LM also needs masses to start from. They are CHOSEN here
   as those of the linear step, with negative ones set to 0.001. So equal starts in $\\tau$ do not always give equal answers.
-- From the place that the paper's rule gives the third site (<<rule_start:.2e>>) both reach the lowest fit. In these three cases the start decided where a method ended.
+- From where the paper's rule would put the third site if applied to the first guesses (<<rule_start:.2e>>) both reach the lowest fit. In these three cases the start decided where a method ended.
 
-These starts are the page's, chosen to show the effect; the paper's own rule does not lead to them.
+The first two starts are the page's, chosen to show the effect; the paper's own rule does not lead to them.
 """)
 
 # %% [markdown]
@@ -1201,8 +1201,8 @@ table([{"sites": n, "Table 4": T24.ssr_pp[n - 2], "rebuilt curve (DIGITISED), LM
                        "difference": f"{B[f'c20_dev{n}']:+.1%}"} for n in PP_LM])
 say("""
 **A misprint in Table 5 (p. 2262).** The six-site column prints $\\tau_6$ = 1.86e-3. It must be 1.86e-2. Table 4 limits how far the two fitted curves of Table 5 can lie apart (triangle inequality, with half a unit added to both
-entries). With the printed value the squared distance on the 100 marker positions is <<c19_printed_over:.2f>> times that limit; no search inside the rounding of Table 5 brought
-it below <<c19_box_over:.2f>> times. With 1.86e-2 it is <<c19_corrected_over:.3f>> times. The refit below gives <<c21_tau6_8b:.4e>>. The number average does not show the misprint: Table 5 gives
+entries). With the printed value the squared distance on the 100 marker positions is <<c19_printed_over:.2f>> times that limit; a search from three starts inside the rounding of Table 5
+did not bring it below <<c19_box_over:.2f>> times. With 1.86e-2 it is <<c19_corrected_over:.3f>> times. The refit below gives <<c21_tau6_8b:.4e>>. The number average does not show the misprint: Table 5 gives
 <<c19_nn_corrected:.0f>> when corrected and <<c19_nn_printed:.0f>> as printed, and Fig. 6 prints 842. The measured curve starts at $\\log r$ = 1.37; over that window the rebuilt curve has the three averages of Fig. 6 to within
 <<v_pp_averages:.2%>>.
 
@@ -1247,7 +1247,7 @@ say("""
 **The method reproduces Table 2 for two to five sites: from the printed first guesses and rules both optimisers end within one unit of its last digit, once two masses of Table 1 are corrected. The
 sixth site is found because the test data carry almost no error; data exact to five digits reproduce the printed floor. With random errors as large as those left in the paper's own polypropylene fit
 (<<c13_sigma_share:.2%>> of the peak), independent from point to point on the 71 points of this page's grid, even the best possible test sees this sixth site in <<c13_power:.0%>> of cases, and it takes errors of <<c13_share_95:.4%>> of the peak or less to see it in 95 %. In simulated data
-the paper's rule, in the readings chosen here, stops at five sites on at least nine in ten copies (at four if read strictly). Six equal sites need a factor of about <<c17_q6:.1f>> between neighbouring $\\tau$ to be told from five at that error; the test catalyst has
+the paper's rule, in the readings chosen here, stops at five sites on at least nine in ten copies (at four if read strictly). Six equal sites need a factor of about <<c17_q6:.1f>> between neighbouring $\\tau$ to be told from five at the polypropylene error level; the test catalyst has
 <<paper_ratio:.1f>> on average.**
 
 The <<c13_power:.0%>> is a bound for a known error level, two known curves, independent Gaussian errors of constant size in $\\log r$, 71 points and 5 % false alarms.
@@ -1263,13 +1263,14 @@ catalyst at this error: wider spacing (R6), smaller errors or more independent p
 # There is no discretisation, so there is no grid to refine and no order of convergence. The checks are second routes:
 #
 # - the 96 check values above, from other algorithms (fits, averages, starts, spacings, the pair limit);
-# - the two optimisers against each other, and both against MINPACK from the same starts;
+# - the two optimisers against each other, and both against MINPACK from the three three-site starts of R4;
 # - the closed-form start put back into Eqs. 12 to 14 (an identity: zero by construction, up to rounding);
 # - the simulated detection rate against the closed-form bound;
-# - the spacing of two close sites against its limit in closed form;
+# - the sum of squares that one site leaves on two close sites against its limit in closed form;
 # - the polypropylene curve rebuilt twice, from Figs. 8b and 9b with different columns of Table 5.
 #
-# Every number stated on the page is registered below, and each has a row in the break table that moves it. The windows for
+# Every number stated on the page, apart from printed or digitised values, settings and the pair limit 0.94442 (held by
+# the check values), is registered below, and each has a row in the break table that moves it. The windows for
 # Table 2, its floor, Table 4, the drawn residuals, the detection rates, the simulation and the spacing were set in a separate planning calculation before this page was run; the
 # others are the page's.
 
@@ -1458,18 +1459,19 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # ## What pymrm adds
 #
 # pymrm contributes nothing to the model or the fits, which are closed forms, numpy and scipy (`least_squares`, `nnls`). Its `checks.find_roots` finds the spacings of R6
-# and reports how many roots lie in the scanned range, so that the page can stop unless there is exactly one.
+# and reports how many roots its scan of the range finds, so that the page can stop unless there is exactly one.
 
 # %% [markdown]
 # ## Reuse
 #
-# - **Your own distribution:** pass $w(\log r)$ and the chain lengths to `ladder(w, n_max, r)`. It returns the best positive fit for each number of sites from several starts.
+# - **Your own distribution:** pass $w(\log r)$ and the chain lengths to `ladder(w, n_max, r)`. It returns the lowest positive fit found for each number of sites from several starts,
+#   set for this test case (its averages; added sites with $\tau$ from 5e-5 to 2.5e-2).
 #   Do not rely on two optimisers agreeing; use several starts.
 # - **Before counting sites**, estimate the error of your curve from repeated measurements. Take the best fit with one site fewer (`one_site_fewer`) and compute $d'$ = distance over error.
-#   Below about 3.3 the last site cannot be told reliably, whatever the method. For correlated errors use `correlated_distance`.
-# - **Check a fit** with `convex_optimum`: if its certificate is zero with $n$ sites, more positive sites will not improve the sum of squares.
+#   Below about 3.3 the last site cannot be told reliably, whatever the method. For correlated errors use `correlated_distance`, with `step` and `spacing_pp` set to your point spacing.
+# - **Check a fit** with `convex_optimum`: if its certificate is zero with $n$ sites, more positive sites with $\tau$ between `lo` and `hi` will not improve the sum of squares.
 # - **Limits.** The page takes Eq. 1 as exact for each site. Peak broadening, conditions that change during the polymerisation and transport limitation all broaden the curve of a
-#   single site, and the fit would then report extra sites.
+#   single site, and the fit could then report extra sites.
 # - **Related pages:** `J5.1` (moments of chain-length distributions in free-radical polymerisation), `J5.3` (kinetics with the gel effect), `J5.6` (emulsion polymerisation), `J4.4` (a fit of a
 #   kinetic model to data), `A2.4` (what the moments of a distribution can decide).
 #

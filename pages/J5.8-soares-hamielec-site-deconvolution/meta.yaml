@@ -68,8 +68,8 @@ structures_note: >
 
 validation:
   - "every row of the check table agrees within its rtol before the first result; fits, averages, starts and spacings come from other algorithms, the detection and standard-error rows guard the transcription"
-  - "both optimisers against each other and against MINPACK from the same starts"
-  - "the spacing of two close sites against its limit in closed form"
+  - "both optimisers against each other, and against MINPACK from the three three-site starts of R4"
+  - "the sum of squares that one site leaves on two close sites against its limit in closed form"
   - "the simulated detection rate against the closed-form bound"
   - "each claim has a break row that moves it"
 
@@ -83,7 +83,7 @@ agreement: >
   digits reproduce the printed floor within 20 %. The iteration counts are not reproduced. The values are printed on the page and checked by CI.
 
 caveats: >
-  The grid, the digits of the data, the weights, the stopping rule and the measured polypropylene curve are not printed; the
-  readings are scored against Table 2 and the residual figures. The detection rate is a bound for two known curves, a known
+  The grid, the digits of the data, the weights, the threshold of the stopping rule and the numbers of the measured
+  polypropylene curve are not printed; the readings of the grid, weights and digits are scored against Table 2 and the residual figures. The detection rate is a bound for two known curves, a known
   error level and independent Gaussian errors of constant size in log r on the 71 points of the page's grid, and the error level comes from the residuals of the
   polypropylene fit, not from the test case. The polypropylene results rest on digitised residuals.
