@@ -19,6 +19,9 @@ BRACKET = (1.0e-8, 2000.0)        # CHOSEN: bracket of every bed-balance root (R
 SIG_B = 0.025                     # Beetstra p. 494: the data error "on average 2.5%" (an average error estimated from scatter over configurations)
 K_SIGMA = 3.0                     # CHOSEN
 RZ_K = 33                         # CHOSEN: Richardson-Zaki is UNDECIDED when fewer than this many of the 66 cells have one position
+SINGLES = {"SN": cf.f_sn, "White": cf.f_white, "TL": cf.f_tl, "Dalla": cf.f_dallavalle, "eq17phi0": lambda R: cf.f17(0.0, R)}
+RZ_SETS = {"rule": ("SN", "White", "TL"), "SN_TL": ("SN", "TL"), "table1": ("SN", "White", "TL", "Dalla"),
+           "eq17phi0": ("SN", "eq17phi0", "White")}      # the first set is the one the rule is applied to (CHOSEN)
 PAIRS = {105.0: "100", 210.0: "200", 1049.4: "1000"}      # Table 2 Re -> Tang Table 3 Re (CHOSEN near-matching pairs)
 T_CELL = (105.0, 0.4)             # CHOSEN test condition: a Table 2 cell next to Tang's (0.4, 100)
 
@@ -26,9 +29,10 @@ DEFAULTS = dict(ergun_a=150.0, ergun_b=1.75, phi0_coef_exact=True, hkl_dF=True, 
                 count_rows="top", deviation_sign="sim_minus_F", middle_compare="eq6", wenyu_beta=3.7,
                 sigma_beetstra=SIG_B, tang_as_total=False, rescale="eq21", tenneti_conversion=True,
                 beetstra_re="superficial", stokes_closed_drop_voidage=False, alpha_inf_coef=0.413,
-                wy_beta_sign=-1.0, rz_index_reading="n", stokes_coef=10.0, alpha_term3=3.0, rz_step=0.005, hill_carman=10.0, hill_kr_ln=135 / 64)
+                wy_beta_sign=-1.0, rz_index_reading="n", stokes_coef=10.0, alpha_term3=3.0, rz_step=0.005, hill_carman=10.0, tl_c=16300.0, third_law="TL")
 
 ROOTS_PER_SOLVE: list[int] = []   # every solve of the page records its root count here (V4)
+_TERMINAL: dict = {}              # {(single-sphere law, Ar/18, tl_c, third_law): terminal Re}: a break row that leaves both as they are needs no new solve
 
 
 def one_root(f, lo, hi, what, n_scan=64):
@@ -148,23 +152,25 @@ def compute(t2, t3, **defect):
     r2 = np.abs(s2 / Fsim - 1)
     M["r2_middle_max_gap"] = float(r2.max())
     M["r2_middle_outside"] = int(np.sum(r2 > band + 0.0005 / (1 - d2c)))
-    # middle row against Hill, Koch and Ladd (2001a) eq. 10 (Kim and Russel, dilute) and eq. 11 (Carman) for the Stokes term, times 1 - phi
-    hill_half = {}
-    for phi_h in (0.1, 0.3, 0.5):
-        best = []
-        for law in ("eq10", "eq11"):
-            F_h = (1 + 3 / math.sqrt(2) * math.sqrt(phi_h) + D["hill_kr_ln"] * phi_h * math.log(phi_h) + 16.456 * phi_h) if law == "eq10" \
-                else D["hill_carman"] * phi_h / (1 - phi_h) ** 3
-            worst = 0.0
-            for (R_h, p_h), v in t2.items():
-                if abs(p_h - phi_h) < 1e-9:
-                    F_mid = (1 - phi_h) * F_h + cf.alpha7(p_h, R_h, with_df=True) * R_h
-                    d_pred = 1 - F_mid * (1 - v[2]) / float(cf.f17(p_h, R_h))
-                    worst = max(worst, abs(d_pred - v[3]) / 0.0005)
-            best.append(worst)
-        hill_half[phi_h] = min(best)
-    M["r2_middle_hill_half_phi01"], M["r2_middle_hill_half_phi03"], M["r2_middle_hill_half_phi05"] = hill_half[0.1], hill_half[0.3], hill_half[0.5]
-    M["r2_middle_hill_half_max"] = max(hill_half.values())
+    # middle row turned around: the Stokes-flow drag each entry implies, as the interval the rounding of its two printed entries allows
+    alpha_mid = np.array([cf.alpha7(p, R, with_df=D["hkl_dF"]) for p, R in zip(phi_c, Re_c)]) * Re_c
+    ends = np.array([_f_sim(F17c, d1 + e1 * 0.0005, D["deviation_sign"]) * (1 - d2 - e2 * 0.0005) - alpha_mid for e1 in (-1, 1) for e2 in (-1, 1)])
+    s_lo, s_hi = ends.min(axis=0), ends.max(axis=0)
+    common, edge, implied = 0, np.inf, {}
+    for p in np.unique(phi_c):
+        lo, hi = s_lo[phi_c == p], s_hi[phi_c == p]
+        n_in = [int(np.sum((lo <= c) & (c <= hi))) for c in lo]        # the largest overlap starts at a lower end
+        c = lo[int(np.argmax(n_in))]; held = (lo <= c) & (c <= hi)
+        common += max(n_in); implied[float(p)] = 0.5 * (lo[held].max() + hi[held].min())
+        edge = min(edge, (hi[held].min() - lo[held].max()) / implied[float(p)])
+    M["r2_middle_one_stokes_cells"] = common; M["r2_middle_one_stokes_edge"] = float(edge)
+    for p in (0.1, 0.2, 0.3):
+        M[f"r2_middle_stokes_phi{p}"] = implied[p]
+    dense = phi_c >= 0.4
+    carman = D["hill_carman"] * phi_c / (1 - phi_c) ** 2               # Hill, Koch and Ladd (2001a) eq. 11 times 1 - phi
+    M["r2_middle_carman_total"] = int(dense.sum())
+    M["r2_middle_carman_within"] = int(np.sum(((s_lo <= carman) & (carman <= s_hi))[dense]))
+    M["r2_middle_carman_below"] = int(np.sum(((s_lo <= carman) & (carman <= s_hi))[~dense]))
     # bottom row
     f3 = np.where(phi_c <= 0.2, cf.f_wenyu(phi_c, Re_c, D["wenyu_beta"]), cf.f_ergun(phi_c, Re_c, D["ergun_a"], D["ergun_b"]))
     r3 = np.abs(f3 / (1 - d3) / Fsim - 1)
@@ -256,10 +262,29 @@ def compute(t2, t3, **defect):
     tb = [float(cf.f43_tenneti(p, 105.0, conv)) / FS[(105.0, p)] for p in (0.1, 0.2, 0.3, 0.4, 0.5)]
     M["r3_ten_over_beetstra_max"] = max(tb)
     M["r3_ten_over_eq17_phi02_Re300"] = float(cf.f43_tenneti(0.2, 300.0, conv) / cf.f17(0.2, 300.0))
+    # Tenneti's law and eq. 17 against Tang's data at Re = 200 (phi <= 0.5), and the three laws against each other
+    t200 = [(p, TF[(200.0, p)]) for (Re, p) in TF if Re == 200.0 and p <= 0.5 + 1e-12]
+    for nm, law in (("ten", lambda p, R: cf.f43_tenneti(p, R, conv)), ("eq17", cf.f17)):
+        rr = np.array([float(law(p, 200.0)) / f for p, (f, s) in t200])
+        zz = np.array([abs(math.log(x)) / math.hypot(D["sigma_beetstra"], s / f) for x, (p, (f, s)) in zip(rr, t200)])
+        M[f"r3_{nm}_over_tang200_min"] = float(rr.min()); M[f"r3_{nm}_over_tang200_max"] = float(rr.max())
+        M[f"r3_{nm}_tang200_within"] = int(np.sum(zz <= K_SIGMA)); M[f"r3_{nm}_tang200_z_margin"] = float(np.min(np.abs(zz - K_SIGMA)))
+    M["r3_tang200_total"] = len(t200)
+    law17 = (lambda p, R: cf.f17(p, R / (1 - p))) if D["beetstra_re"] == "interstitial" else cf.f17
+    grid = np.linspace(0.1, 0.6, 11)
+    low = np.array([law17(grid, R) / cf.f21_tang(grid, R) for R in (50.0, 100.0)])
+    ten = np.array([cf.f43_tenneti(grid[:9], R, conv) / cf.f21_tang(grid[:9], R) for R in (200.0, 300.0)])
+    M["r3_eq17_over_eq21_low_min"] = float(low.min()); M["r3_eq17_over_eq21_low_max"] = float(low.max())
+    M["r3_ten_over_eq21_min"] = float(ten.min()); M["r3_ten_over_eq21_max"] = float(ten.max())
+    # the cell that carries the smallest z near Re = 200: Tang's entry against their own eq. 21, and z with eq. 21 in its place
+    f_s, sd_s = TF[(200.0, 0.2)]
+    M["r3_tang_phi02_Re200_excess"] = f_s / float(cf.f21_tang(0.2, 200.0)) - 1
+    M["r3_tang_neighbours_excess"] = [TF[(200.0, p)][0] / float(cf.f21_tang(p, 200.0)) - 1 for p in (0.15, 0.25)]
+    M["r3_z_phi02_Re200_smooth"] = abs(math.log(FS[(210.0, 0.2)] / float(cf.f21_tang(0.2, 200.0)) / float(cf.f17(0.2, 210.0) / cf.f17(0.2, 200.0)))) \
+        / math.hypot(D["sigma_beetstra"], sd_s / f_s)
     # ------------------------------------------------------------------ R4 bed expansion
     pT, ReT0 = 0.4, 105.0
     A18_T = FS[T_CELL] * ReT0 / (1 - pT)
-    law17 = (lambda p, R: cf.f17(p, R / (1 - p))) if D["beetstra_re"] == "interstitial" else cf.f17
     M["r4_A18_T"] = A18_T
     M["r4_rebed_T"] = re_bed(law17, pT, A18_T, what="T")
     stokes_only = lambda p, R: cf.f_stokes(p)
@@ -281,43 +306,60 @@ def compute(t2, t3, **defect):
     M["r4_wy_index_viscous"] = n_v; M["r4_wy_index_inertial"] = n_i
     M["r4_wy_closed_viscous"] = float(cf.wy_index(3.7, 0.0)); M["r4_wy_closed_inertial"] = float(cf.wy_index(3.7, 1.0))
     # velocity gap and Richardson-Zaki at Tang's cells
-    singles = {"SN": lambda R: cf.f_sn(R), "eq17phi0": lambda R: cf.f17(0.0, R), "White": cf.f_white}
-    gap = {}; pos = {nm: {"in": 0, "above": 0, "below": 0} for nm in singles}; margin = np.inf
-    same = above_all = 0; rzv = {}
-    variants = [{**cf.RZ_CONSTS, k: cf.RZ_CONSTS[k] + sg * D["rz_step"]} for k in cf.RZ_CONSTS for sg in (-1, 1)]
-    same_var = [0] * len(variants)
+    singles = {**SINGLES, "TL": (lambda R: cf.f_tl(R, D["tl_c"])) if D["third_law"] == "TL" else SINGLES[D["third_law"]]}
+    gap = {}; pos = {nm: {"in": 0, "above": 0, "below": 0} for nm in SINGLES}; margin = np.inf
+    rzv = {}; bed = {}; where = {}
+    variants = [cf.RZ_CONSTS] + [{**cf.RZ_CONSTS, k: cf.RZ_CONSTS[k] + sg * D["rz_step"]} for k in cf.RZ_CONSTS for sg in (-1, 1)]
+    same_var = {st: [0] * len(variants) for st in RZ_SETS}
     for (Re, p), (f, s) in TF.items():
         A18 = f * Re / (1 - p)
-        rb = re_bed(law17, p, A18, what=f"tang {Re} {p}")
+        rb = bed[(Re, p)] = re_bed(law17, p, A18, what=f"tang {Re} {p}")
         gap[(Re, p)] = Re / rb
-        lo, hi = min(Re, rb), max(Re, rb); flags = []; Rts = {}; fl_var = [[] for _ in variants]
+        lo, hi = min(Re, rb), max(Re, rb); flags = {}
         for nm, sfun in singles.items():
-            Rt = Rts[nm] = re_terminal(sfun, A18, what=f"{nm} {Re} {p}")
-            rz = Rt * (1 - p) ** cf.n_rz(Rt, D["rz_index_reading"])
-            for iv, cv in enumerate(variants):
-                rzx = Rt * (1 - p) ** cf.n_rz(Rt, D["rz_index_reading"], cv)
-                fl_var[iv].append("in" if lo <= rzx <= hi else ("above" if rzx > hi else "below"))
-            rzv[(Re, p, nm)] = rz
-            w = "in" if lo <= rz <= hi else ("above" if rz > hi else "below")
-            pos[nm][w] += 1; flags.append(w)
+            key = (nm, A18, D["tl_c"], D["third_law"])
+            if key not in _TERMINAL:
+                _TERMINAL[key] = re_terminal(sfun, A18, what=f"{nm} {Re} {p}")
+            Rt = _TERMINAL[key]
+            rzx = [Rt * (1 - p) ** cf.n_rz(Rt, D["rz_index_reading"], cv) for cv in variants]
+            flags[nm] = ["in" if lo <= x <= hi else ("above" if x > hi else "below") for x in rzx]
+            rz = rzv[(Re, p, nm)] = rzx[0]
+            pos[nm][flags[nm][0]] += 1
             margin = min(margin, abs(rz - lo) / lo, abs(rz - hi) / hi)
-        above_all += all(w == "above" for w in flags); same += len(set(flags)) == 1
-        for iv in range(len(variants)):
-            same_var[iv] += len(set(fl_var[iv])) == 1
+        where[(Re, p)] = flags
+        for st, names in RZ_SETS.items():
+            for iv in range(len(variants)):
+                same_var[st][iv] += len({flags[nm][iv] for nm in names}) == 1
+    above_all = {st: sum(all(w[nm][0] == "above" for nm in names) for w in where.values()) for st, names in RZ_SETS.items()}
+    # Richardson-Zaki against both bed velocities: Re up to 100 under all four correlations of Table 1, and the factor for two of them
+    slow = [c for c in TF if c[0] <= 100.0]; fast = [c for c in TF if c[0] >= 500.0]
+    M["r4_rz_slow_total"] = len(slow)
+    for st in ("table1", "SN_TL"):
+        up = [sum(all(where[c][nm][iv] == "above" for nm in RZ_SETS[st]) for c in slow) for iv in range(len(variants))]
+        M[f"r4_rz_slow_above_{st}"] = up[0]; M[f"r4_rz_slow_above_{st}_lo"] = min(up)
+    M["r4_rz_slow_margin"] = min(abs(rzv[c + (nm,)] / max(c[0], bed[c]) - 1) for c in slow for nm in RZ_SETS["table1"])
+    two = [rzv[c + (nm,)] / b for c in slow for nm in RZ_SETS["SN_TL"] for b in (c[0], bed[c])]
+    M["r4_rz_slow_factor_min"], M["r4_rz_slow_factor_max"] = min(two), max(two)
+    fT = [rzv[c + (nm,)] / c[0] for c in fast for nm in RZ_SETS["SN_TL"]]
+    M["r4_rz_fast_factor_min"], M["r4_rz_fast_factor_max"] = min(fT), max(fT)
+    for nm in SINGLES:
+        M[f"r4_single_{nm}_over_TL"] = float(singles[nm](1000.0) / singles["TL"](1000.0))
     raw["gap"] = gap; raw["rz"] = rzv
     M["r4_gap_phi06_Re1000"] = gap[(1000.0, 0.6)]; M["r4_gap_phi04_Re100"] = gap[(100.0, 0.4)]
     M["r4_gap_max"] = max(gap.values())
     M["r4_gap_maxabslog_le100"] = max(abs(math.log(v)) for (R, p), v in gap.items() if R <= 100)
     M["r4_gap_minabslog_ge500"] = min(abs(math.log(v)) for (R, p), v in gap.items() if R >= 500)
     M["r4_together_holds"] = int(M["r4_gap_maxabslog_le100"] < 0.10); M["r4_apart_holds"] = int(M["r4_gap_minabslog_ge500"] > 0.10)
-    for nm in singles:
+    for nm in SINGLES:
         for w in ("in", "above", "below"):
             M[f"r4_rz_{nm}_{w}"] = pos[nm][w]
-    M["r4_rz_above_all"] = above_all; M["r4_rz_same_all"] = same; M["r4_rz_total"] = len(TF)
-    M["r4_rz_same_min_rounded"] = min(same_var + [same]); M["r4_rz_same_max_rounded"] = max(same_var + [same])
-    M["r4_rz_step"] = D["rz_step"]; M["r4_rz_threshold"] = RZ_K; M["r4_rz_margin_rounded"] = RZ_K - M["r4_rz_same_max_rounded"]
-    M["r4_rz_margin"] = float(margin); M["r4_rz_undecided_holds"] = int(same < RZ_K)
-    for nm in singles:
+    M["r4_rz_total"] = len(TF)
+    for st in RZ_SETS:
+        M[f"r4_rz_same_{st}"] = same_var[st][0]; M[f"r4_rz_above_{st}"] = above_all[st]
+        M[f"r4_rz_same_{st}_lo"] = min(same_var[st]); M[f"r4_rz_same_{st}_hi"] = max(same_var[st])
+    M["r4_rz_step"] = D["rz_step"]; M["r4_rz_threshold"] = RZ_K
+    M["r4_rz_margin"] = float(margin); M["r4_rz_undecided_holds"] = int(M["r4_rz_same_rule"] < RZ_K)
+    for nm in SINGLES:
         M[f"r4_rz_phi06_Re1000_{nm}"] = rzv[(1000.0, 0.6, nm)]
     M["r4_rebed_phi06_Re1000"] = 1000.0 / gap[(1000.0, 0.6)]
     M["r4_roots_max"] = max(ROOTS_PER_SOLVE); M["r4_roots_min"] = min(ROOTS_PER_SOLVE); M["r4_solves"] = len(ROOTS_PER_SOLVE)
@@ -377,8 +419,8 @@ def check_computed(M, raw):
         "velocity_gap_min_abs_log_Re_ge_500": M["r4_gap_minabslog_ge500"], "rebed_F17_at_tang_phi06_Re1000": M["r4_rebed_phi06_Re1000"],
         "re_rz_tang_phi06_Re1000_SN": M["r4_rz_phi06_Re1000_SN"], "re_rz_tang_phi06_Re1000_eq17phi0": M["r4_rz_phi06_Re1000_eq17phi0"],
         "re_rz_tang_phi06_Re1000_White": M["r4_rz_phi06_Re1000_White"], "velocity_gap_phi04_Re100": M["r4_gap_phi04_Re100"],
-        "rz_above_under_all_three_single_sphere_laws": M["r4_rz_above_all"],
-        "rz_same_position_under_all_three_single_sphere_laws": M["r4_rz_same_all"],
+        "rz_above_under_all_three_single_sphere_laws": M["r4_rz_above_eq17phi0"],
+        "rz_same_position_under_all_three_single_sphere_laws": M["r4_rz_same_eq17phi0"],
     }
     for nm in ("SN", "eq17phi0", "White"):
         for w in ("in", "above", "below"):

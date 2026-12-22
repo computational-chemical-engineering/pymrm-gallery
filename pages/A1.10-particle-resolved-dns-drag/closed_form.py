@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 
-__all__ = ["f_stokes", "alpha16", "f17", "f17_phi0_printed", "alpha_inf", "alpha7", "df8", "f_ergun", "f_sn", "f_white",
+__all__ = ["f_stokes", "alpha16", "f17", "f17_phi0_printed", "alpha_inf", "alpha7", "df8", "f_ergun", "f_sn", "f_white", "f_tl", "f_dallavalle",
            "f_wenyu", "f21_tang", "f43_tenneti", "n_rz", "re_stokes_closed", "re_inertial_closed", "n0_stokes",
            "n_inf", "wy_index", "hkl_from_hill", "RZ_CONSTS"]
 
@@ -98,6 +98,16 @@ def f_white(Re):
     return 1 + 0.25 * Re ** 0.5 / (1 + Re ** -0.5) + 0.4 / 24 * Re
 
 
+def f_tl(Re, c=16300.0):
+    """Table 1, Turton and Levenspiel: ``1 + 0.173 Re^0.657 + (0.413/24) Re/(1 + c Re^-1.09)`` with ``c = 16300``."""
+    return 1 + 0.173 * Re ** 0.657 + 0.413 / 24 * Re / (1 + c * Re ** -1.09)
+
+
+def f_dallavalle(Re):
+    """Table 1, Dallavalle: ``1 + 0.2624 Re^0.5 + (0.413/24) Re``."""
+    return 1 + 0.2624 * Re ** 0.5 + 0.413 / 24 * Re
+
+
 def f_wenyu(phi, Re, beta=3.7, sign=-1.0):
     """Eq. 4 with a constant ``beta`` and Schiller and Nauman for ``F(0, Re)`` (as Beetstra describes Wen and Yu, p. 492).
 
@@ -132,7 +142,7 @@ def n_rz(Re_t, reading="n", consts=RZ_CONSTS):
     Re_t : float
         Reynolds number of the single particle at its terminal velocity.
     reading : str
-        ``"n"`` (the index of V_c/V_i = eps^n) or ``"n+1"`` (A1.8's alternative reading of a velocity ratio).
+        ``"n"`` (the index of V_c/V_i = eps^n) or ``"n+1"`` (a deliberately wrong reading, used by a break row).
     consts : dict
         The six printed constants (``RZ_CONSTS``): 4.65 of eq. 33, 4.35 and -0.03 of eq. 34, 4.45 and -0.1 of eq. 35, 2.39 of eq. 36.
     """

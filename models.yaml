@@ -908,8 +908,9 @@ models:
       sphere arrays at 35 <!-- claim: r2_cells --> conditions. This page recovers the drag values from the paper's deviation table, checks the printed
       fit precision against those deviations, sets the recovered values beside a later immersed-boundary DNS printed in the same normalisation and a third
       DNS law, and carries the difference into the force balance of a homogeneously expanded bed, with
-      Richardson and Zaki as the experimental comparison. The printed fit band is not the uncertainty a user inherits: the gap to Tang's DNS is
-      larger at higher Reynolds numbers, it becomes a bed-velocity factor (eq. 17 against Tang's data), and Richardson and Zaki are undecided by the page's rule.
+      Richardson and Zaki as the experimental comparison. The printed fit band is not the uncertainty a user inherits: from Re of about 200
+      Beetstra's values lie well above the later simulations of Tang and co-workers, as those authors state, and the difference becomes a
+      factor in the bed velocity. Richardson and Zaki's expansion law gives a higher bed velocity than both at Re up to 100.
     section: A
     status: published
     page: pages/A1.10-particle-resolved-dns-drag/
@@ -947,6 +948,11 @@ models:
         container: "Journal of Fluid Mechanics 448, 243-278"
         doi: 10.1017/S0022112001005936
         note: "Eqs. 3, 4 and 7, read to pin the conversion behind Beetstra's eq. 7."
+      - authors: ["Hill, R. J.", "Koch, D. L.", "Ladd, A. J. C."]
+        year: 2001
+        container: "Journal of Fluid Mechanics 448, 213-241"
+        doi: 10.1017/S0022112001005948
+        note: "Eq. 11 (Carman) of p. 222, read from a page render: times 1 - phi it is the Stokes term of Table 2's middle row from phi = 0.4."
       - authors: ["Richardson, J. F.", "Zaki, W. N."]
         year: 1954
         container: "Transactions of the Institution of Chemical Engineers 32, 35-53"
@@ -957,10 +963,11 @@ models:
         year: 2005
         container: "Journal of Fluid Mechanics 528, 233 (Beetstra ref. 12, 'reference I')"
         note: "Origin of the Stokes law eq. 6. Not on disk; eq. 6 is used as the 2007 paper prints it."
-      - authors: ["Hill, R. J.", "Koch, D. L.", "Ladd, A. J. C."]
-        year: 2001
-        container: "Journal of Fluid Mechanics 448, 213 (Beetstra ref. 9)"
-        note: "Holds the Stokes fit Table 2's middle row appears to use. Not on disk; the page says only that the row is not eq. 7 on eq. 6."
+      - authors: ["Koch, D. L.", "Sangani, A. S."]
+        year: 1999
+        container: "Journal of Fluid Mechanics 400, 229-263"
+        doi: 10.1017/S0022112099006485
+        note: "Not on disk. The paper to check for the Stokes-flow fit of Table 2's middle row below phi = 0.4, which the 2007 paper does not print."
       - authors: ["Wen, C. Y.", "Yu, Y. H."]
         year: 1966
         container: "Chem. Eng. Progr. Symposium Series 62, 100 (Beetstra ref. 11, misprinted as AIChE J.)"

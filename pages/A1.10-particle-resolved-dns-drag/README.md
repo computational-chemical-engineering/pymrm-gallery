@@ -20,40 +20,49 @@ and carries the gap into the force balance of a homogeneously expanded bed, with
 
 ## Finding
 
-**Table 2's printed deviations for eq. 17 give a largest absolute deviation of 0.080 <!-- claim: r2_max_abs --> and a mean absolute
-deviation of 0.031 <!-- claim: r2_mean_abs --> across 35 <!-- claim: r2_cells --> cells, consistent with the paper's printed "8%" maximum; that fit band is
-not the uncertainty a user inherits. Against Tang et al.'s DNS, in the same normalisation, Beetstra's recovered data agree within three times the chosen
-log-ratio uncertainty scale at 4 <!-- claim: r3_pairs100_agree --> of the 6 <!-- claim: r3_pairs100_total --> matched cells near Re = 100 and differ
-beyond that threshold at 6 <!-- claim: r3_pairs200_disagree --> of 6 <!-- claim: r3_pairs200_total --> matched cells near Re = 200 and 8
-<!-- claim: r3_pairs1000_disagree --> of 8 <!-- claim: r3_pairs1000_total --> near Re = 1000, by a factor of 1.5 <!-- claim: r3_ratio1000_min_eq21 -->
-to 2.1 <!-- claim: r3_ratio1000_max_eq21 --> at Re = 1049.4, so the gap to Tang's DNS is larger at Re >= 200. Tenneti's law is below Tang's data by more than three
-times the chosen log-ratio uncertainty scale at 8 <!-- claim: r3_ten_below_count --> of 9 <!-- claim: r3_ten_total --> cells at Re = 100 with phi up to 0.5. The scale
-is hypot(0.025, DeltaF/F_d): 0.025 <!-- claim: r3_sigma_beetstra --> is Beetstra's "on average 2.5%" data error (p. 494) for the pairs and stands for the "average deviation of 2.5%" Tenneti prints for its law (p. 1089), an average and not an SD;
-using Tang's fractional SD alone gives 9 <!-- claim: r3_ten_below_count_tang_sd --> of 9 <!-- claim: r3_ten_total -->. At Tang's sampled cells, the expansion balance
-F Re = (1 - phi) Ar/18 (derived by the page, and recovering Beetstra's two beta-n rules for a Wen-Yu-type law in the two limits) turns the gap between eq. 17 and Tang's data into a
-bed-velocity factor of up to 1.55 <!-- claim: r4_gap_phi06_Re1000 --> at phi = 0.6 and a largest gap of 8.7 % <!-- claim: r4_gap_frac_le100 --> at Re up to 100. The Richardson-Zaki
-comparison is undecided by the page's rule: its position relative to the two bed velocities is the same under three single-sphere laws at 21 <!-- claim: r4_rz_same_all --> of
-66 <!-- claim: r4_rz_total --> cells (18 <!-- claim: r4_rz_same_min_rounded --> to 25 <!-- claim: r4_rz_same_max_rounded --> when one constant
-of eqs. 33 to 36 moves by 0.005 <!-- claim: r4_rz_step -->, with the rule requiring fewer than 33 <!-- claim: r4_rz_threshold -->).**
+**The drag law that Beetstra, van der Hoef and Kuipers (2007) fitted to simulations of flow through static random sphere arrays follows its own
+35 <!-- claim: r2_cells --> simulated values to within 8.0 % <!-- claim: r2_max_abs --> (3.1 % <!-- claim: r2_mean_abs --> on average), but that is not its uncertainty: from a particle
+Reynolds number Re of about 200 those values lie above the later simulations of Tang et al. (2015) at all 14 <!-- claim: r3_pairs_above200_disagree --> matched conditions, by a factor of
+1.5 <!-- claim: r3_ratio1000_min_eq21 --> to 2.1 <!-- claim: r3_ratio1000_max_eq21 --> at Re = 1049.4 (Tang et al. report the disagreement, pages 695 and 696), while near Re = 100 the two agree at
+4 <!-- claim: r3_pairs100_agree --> of 6 <!-- claim: r3_pairs100_total -->. At Re = 200 and solids fractions phi up to 0.5 the third law, of Tenneti et al. (2011), is 0.77 <!-- claim: r3_ten_over_tang200_min --> to 1.05 <!-- claim: r3_ten_over_tang200_max --> times Tang's data
+and Beetstra's is 1.12 <!-- claim: r3_eq17_over_tang200_min --> to 1.41 <!-- claim: r3_eq17_over_tang200_max --> times them, so the two later simulations stand closer together there; at Re = 100 Tenneti's law is the outlier, at
+0.78 <!-- claim: r3_ten_over_tang_min --> to 0.92 <!-- claim: r3_ten_over_tang_max -->. In a homogeneously expanded bed of given particles, using Beetstra's law in place of Tang's data changes the gas velocity by a factor of up to
+1.55 <!-- claim: r4_gap_phi06_Re1000 --> (phi = 0.6, Re = 1000), but by 8.7 % <!-- claim: r4_gap_frac_le100 --> or less at Re up to 100. Richardson and Zaki's expansion law gives a higher bed velocity than both at all
+22 <!-- claim: r4_rz_slow_above_table1 --> conditions with Re up to 100, by a factor of 1.16 <!-- claim: r4_rz_slow_factor_min --> to 1.40 <!-- claim: r4_rz_slow_factor_max --> with Schiller and Nauman's or Turton and Levenspiel's drag of a single sphere; at Re of 500 and
+more it lies above, between or below them, depending on phi and on the single-sphere law.**
+
+- **Uncertainty scale:** "agree" means |ln ratio| within three times hypot(0.025, DeltaF/F_d). 0.025 <!-- claim: r3_sigma_beetstra --> is Beetstra's "on average 2.5%" data error (p. 494) and also stands for the
+  "average deviation of 2.5%" Tenneti prints for its law (p. 1089), an average and not an SD. Near Re = 200, 6 <!-- claim: r3_pairs200_disagree --> of 6 <!-- claim: r3_pairs200_total --> matched cells disagree, and near 1000, 8 <!-- claim: r3_pairs1000_disagree --> of 8 <!-- claim: r3_pairs1000_total -->.
+  Tenneti's law is below Tang's data by more than that at 8 <!-- claim: r3_ten_below_count --> of 9 <!-- claim: r3_ten_total --> cells at Re = 100 (9 <!-- claim: r3_ten_below_count_tang_sd --> with Tang's SD alone); at Re = 200 it is within it at
+  4 <!-- claim: r3_ten_tang200_within --> of 9 <!-- claim: r3_tang200_total --> cells and eq. 17 at 0 <!-- claim: r3_eq17_tang200_within -->.
+- **Bed balance:** F Re = (1 - phi) Ar/18, derived by the page; it recovers Beetstra's two beta-n rules for a Wen-Yu-type law in the two limits.
+- **Richardson and Zaki, all 66 <!-- claim: r4_rz_total --> cells:** the position relative to the two bed velocities is the same under Schiller-Nauman, White and Turton-Levenspiel at 37 <!-- claim: r4_rz_same_rule --> cells
+  (34 <!-- claim: r4_rz_same_rule_lo --> to 38 <!-- claim: r4_rz_same_rule_hi --> when one constant of eqs. 33 to 36 moves by 0.005 <!-- claim: r4_rz_step -->), so by the page's rule (undecided when fewer than 33 <!-- claim: r4_rz_threshold -->) the comparison is decided. The count depends on the laws:
+  62 <!-- claim: r4_rz_same_SN_TL --> with Schiller-Nauman and Turton-Levenspiel only, 33 <!-- claim: r4_rz_same_table1 --> (30 <!-- claim: r4_rz_same_table1_lo --> to 35 <!-- claim: r4_rz_same_table1_hi -->) with Dallavalle added to the three. The statement for Re up to 100 holds for all four;
+  moving a constant keeps 22 <!-- claim: r4_rz_slow_above_SN_TL_lo --> of the 22 <!-- claim: r4_rz_slow_total --> cells with the first two and 21 <!-- claim: r4_rz_slow_above_table1_lo --> with all four. Eq. 17 at phi = 0 is not used as a single-sphere law: at Re = 1000 its drag is
+  1.62 <!-- claim: r4_single_eq17phi0_over_TL --> times Turton and Levenspiel's.
+- **Which law to use (static arrays, phi 0.1 to 0.6):** at Re from 200 to 1000 Tang's eq. 21, which follows their data to 4.0 % <!-- claim: r3_eq21_mean_dev --> on average; at Re = 200 and 300 and phi up to 0.5 Tenneti's law is 0.81 <!-- claim: r3_ten_over_eq21_min --> to
+  1.02 <!-- claim: r3_ten_over_eq21_max --> times it. At Re from 50 to 100 eqs. 17 and 21 differ little (ratio 0.95 <!-- claim: r3_eq17_over_eq21_low_min --> to 1.15 <!-- claim: r3_eq17_over_eq21_low_max -->). Do not use eq. 21 above Re = 1000.
 
 Verdict rules are fixed before the run. The page reports the verdicts and prints threshold distances for the underlying comparisons; a miss would be reported as a miss.
 
 - **What the sources print and do not:** the source's own arithmetic closes within half a unit of its last printed digit at
-  7 <!-- claim: r1_items_within_half_unit --> of 7 <!-- claim: r1_items_total --> checked items. None of the four papers read for this page (Beetstra 2007, Tang 2015, Tenneti 2011, Hill 2001) prints a ratio
-  between the two DNS or a bed velocity: those are the page's (derived or CHOSEN, labelled on the page). The paper prints an average data error of "2.5%" and a maximum and mean fit deviation of "8%" and "3%" for eq. 17.
+  7 <!-- claim: r1_items_within_half_unit --> of 7 <!-- claim: r1_items_total --> checked items. The disagreement between the DNS is in both later papers (Tang p. 695 and 696, Tenneti p. 1085); the recovered data points, the factor at each matched cell with its verdict, and the bed velocity are the page's (derived or CHOSEN, labelled on the page). The paper prints an average data error of "2.5%" and a maximum and mean fit deviation of "8%" and "3%" for eq. 17.
 - **Misprints and inconsistencies in the sources:** the Fig. 2 caption (p. 495) gives "alpha = 0.2375 + 1.85/Re" for eq. 7 at phi = 0.5,
   which eqs. 7 and 8 as printed do not give (the constant misses by 0.0086 <!-- claim: r1_fig2_const_miss -->; the printed
   "1.85" against 2.00 <!-- claim: r1_fig2_dF_phi05 -->). Page 493 says "phi = 0.4 - 0.9" for what is the voidage range; Table 2's
-  footnote gives phi < 0.2 for Wen-Yu and phi > 0.2 for Ergun, leaving phi = 0.2 unassigned; the phi = 0.2 entries favour the Wen-Yu interpretation in the page's comparison. Table 2's middle row is not eq. 7 on eq. 6:
-  31 <!-- claim: r2_middle_outside --> of the 35 cells lie outside rounding, largest gap 0.044 <!-- claim: r2_middle_max_gap -->;
-  the Stokes-flow drag of random arrays printed by Hill, Koch and Ladd (2001a, J. Fluid Mech. 448, 213, eqs. 10 and 11, p. 222; their simulated values in table 1 are not compared) does not reproduce it either: with the Stokes term as (1 - phi) times the closer of the two, the row is off by 2.6 <!-- claim: r2_middle_hill_half_phi01 --> half units of its printed digit at phi = 0.1, 98 <!-- claim: r2_middle_hill_half_phi03 --> at phi = 0.3 and 1.2 <!-- claim: r2_middle_hill_half_phi05 --> at phi = 0.5, largest 98 <!-- claim: r2_middle_hill_half_max -->. The bottom row closes on the top row within rounding at 4 <!-- claim: r2_bottom_re21_within -->
+  footnote gives phi < 0.2 for Wen-Yu and phi > 0.2 for Ergun, leaving phi = 0.2 unassigned; the phi = 0.2 entries favour the Wen-Yu interpretation in the page's comparison. The bottom row closes on the top row within rounding at 4 <!-- claim: r2_bottom_re21_within -->
   of the 5 <!-- claim: r2_bottom_re21_total --> Ergun cells at Re = 21 and up to 0.032 <!-- claim: r2_bottom_max_gap --> elsewhere.
   Reference 11 gives the wrong journal for Wen and Yu, and reference 22 gives the wrong volume and page for Richardson and Zaki.
-- **Limits of the finding:** (1) Everything concerns static arrays, as the paper states. (2) Tang et al. attribute under-resolution to the Beetstra law (p. 696) and Beetstra et al. report their own resolution test (p. 495), both quoted on the page; the page leaves the cause of the gap open.
+- **Table 2's middle row confirms the recovered values.** On eq. 6 as the Stokes-flow drag it does not reproduce (31 <!-- claim: r2_middle_outside --> of the 35 <!-- claim: r2_cells --> cells outside rounding, largest gap 0.044 <!-- claim: r2_middle_max_gap -->). Solved for that drag instead,
+  one value per packing fraction fits 35 <!-- claim: r2_middle_one_stokes_cells --> of the 35 <!-- claim: r2_cells --> entries within rounding, so the row is consistent with eqs. 7 and 8. From phi = 0.4 the value is Carman's as Hill, Koch and Ladd (2001a, p. 222, eq. 11) print it, times 1 - phi, at 23 <!-- claim: r2_middle_carman_within --> of
+  23 <!-- claim: r2_middle_carman_total --> entries; at phi = 0.1, 0.2 and 0.3 it is 2.54 <!-- claim: r2_middle_stokes_phi0.1 -->, 4.18 <!-- claim: r2_middle_stokes_phi0.2 --> and 6.61 <!-- claim: r2_middle_stokes_phi0.3 -->. The paper does not print that Stokes-flow fit. A source that prints it would settle the last three values; Koch and Sangani (1999, J. Fluid Mech. 400, 229, doi 10.1017/S0022112099006485),
+  cited by Hill et al. for this drag, is the one to check and is not on disk.
+- **Limits of the finding:** (1) Everything concerns static arrays, as the paper states. (2) Tang et al. (p. 696) and Tenneti et al. (pp. 1074, 1085) attribute under-resolution to the Beetstra simulations and Beetstra et al. report their own resolution test (p. 495), all quoted on the page; the page leaves the cause of the gap open.
   (3) Tang's standard deviations describe scatter over configurations, and the page applies Beetstra's "on average 2.5%" error as a fractional uncertainty proxy at each matched cell. (4) One <!-- claim: r3_pairs_all_undecided --> of the 20 <!-- claim: r3_pairs_all_total --> pairs turns on the rescaling law: z = 3.22 <!-- claim: r3_z_phi03_Re105_eq21 -->
   under eq. 21 and 2.995 <!-- claim: r3_z_phi03_Re105_eq17 --> under eq. 17, so it is undecided; under eq. 17, rounding of the printed entries gives z from
   2.976 <!-- claim: r3_z_edge_lo --> to 3.015 <!-- claim: r3_z_edge_hi -->, crossing the disagree/undecided cutoff. With the printed entries unchanged, z = 3 at an assumed Beetstra fractional uncertainty of
-  0.0249 <!-- claim: r3_sd_at_z3 -->, compared with the 0.025 <!-- claim: r3_sigma_beetstra --> used. Near Re = 200 the smallest z is 3.16 <!-- claim: r3_z_min_pairs200 --> (phi = 0.2, eq. 17 rescaling); it falls to 3 at an assumed Beetstra fractional uncertainty of 0.0269 <!-- claim: r3_sd_spread_flip -->, above which that cell no longer disagrees and the SPREAD rule does not hold. The 4 <!-- claim: r3_pairs100_agree --> AGREE cells are robust: their largest z
+  0.0249 <!-- claim: r3_sd_at_z3 -->, compared with the 0.025 <!-- claim: r3_sigma_beetstra --> used. Near Re = 200 the smallest z is 3.16 <!-- claim: r3_z_min_pairs200 --> (phi = 0.2, eq. 17 rescaling); it falls to 3 at an assumed Beetstra fractional uncertainty of 0.0269 <!-- claim: r3_sd_spread_flip -->, above which that cell no longer disagrees and the SPREAD rule does not hold. Tang's entry at that cell is 8.7 % <!-- claim: r3_tang_phi02_Re200_excess --> above their own eq. 21 while both neighbours are lower than it; with eq. 21 in its place z would be 5.94 <!-- claim: r3_z_phi02_Re200_smooth -->. The 4 <!-- claim: r3_pairs100_agree --> AGREE cells are robust: their largest z
   over the rounding corners is 2.51 <!-- claim: r3_z_agree_max -->. (5) The
   expansion balance assumes a homogeneous bed of particles at rest on average; Richardson-Zaki's position is a comparison, not an
   explanation, and the Richardson-Zaki comparison uses a terminal Reynolds number from each single-sphere law and compares the resulting bed velocities. (6) Viscous-limit Richardson-Zaki index of eq. 6: 9.42 <!-- claim: r4_n0_phi0.1 -->
@@ -64,3 +73,8 @@ Verdict rules are fixed before the run. The page reports the verdicts and prints
 
 `index.py` (paired `index.ipynb`) is the page; `closed_form.py` the printed laws, conversions and closed-form limits;
 `studies.py` the data recovery, the pair verdicts and the bed roots (`studies.compute` supplies the metrics read by the claims and is rerun with a keyword override for each break row); `data/` the two transcribed tables and the check values, each with a provenance sidecar.
+
+## Corrections
+
+- 2026-12-22: said that the comparison with Richardson and Zaki "is undecided by the page's rule", with the position "the same under three single-sphere laws at 21" of "66" cells. One of the three laws was eq. 17 at phi = 0, which is far above measured single-sphere drag. With Turton and Levenspiel's correlation in its place the rule is met at 37 <!-- claim: r4_rz_same_rule --> cells, and Richardson and Zaki give a higher bed velocity than both DNS at all 22 <!-- claim: r4_rz_slow_above_table1 --> cells with Re up to 100.
+- 2026-12-22: listed Table 2's middle row under misprints and inconsistencies in the sources, and the page said "the middle row is not reproduced either". The row is consistent: with eqs. 7 and 8 it implies one Stokes-flow drag per packing fraction at 35 <!-- claim: r2_middle_one_stokes_cells --> of 35 <!-- claim: r2_cells --> cells. Only its Stokes-flow fit is not printed in the paper.

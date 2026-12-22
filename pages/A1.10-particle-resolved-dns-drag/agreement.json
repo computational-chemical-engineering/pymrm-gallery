@@ -109,25 +109,36 @@
       "value": 0.04352238407113673,
       "rtol": 0.01
     },
-    "r2_middle_hill_half_phi01": {
-      "kind": "value",
-      "value": 2.56066259680085,
-      "rtol": 0.01
+    "r2_middle_one_stokes_cells": {
+      "kind": "exact",
+      "value": 35,
+      "margin": 0.002493877407572502,
+      "min_margin": 0.0001
     },
-    "r2_middle_hill_half_phi03": {
-      "kind": "value",
-      "value": 98.1801957583314,
-      "rtol": 0.01
+    "r2_middle_carman_within": {
+      "kind": "exact",
+      "value": 23
     },
-    "r2_middle_hill_half_phi05": {
-      "kind": "value",
-      "value": 1.1642203082374847,
-      "rtol": 0.01
+    "r2_middle_carman_total": {
+      "kind": "exact",
+      "value": 23,
+      "structural": true,
+      "note": "cells of the table with phi of 0.4 and more"
     },
-    "r2_middle_hill_half_max": {
+    "r2_middle_stokes_phi0.1": {
       "kind": "value",
-      "value": 98.1801957583314,
-      "rtol": 0.01
+      "value": 2.5422616360135324,
+      "rtol": 0.005
+    },
+    "r2_middle_stokes_phi0.2": {
+      "kind": "value",
+      "value": 4.17610373885334,
+      "rtol": 0.005
+    },
+    "r2_middle_stokes_phi0.3": {
+      "kind": "value",
+      "value": 6.612702680238655,
+      "rtol": 0.005
     },
     "r2_bottom_re21_within": {
       "kind": "exact",
@@ -386,6 +397,80 @@
       "value": 0.6458659164134624,
       "rtol": 0.01
     },
+    "r3_ten_over_tang200_min": {
+      "kind": "value",
+      "value": 0.77338164747031,
+      "rtol": 0.01
+    },
+    "r3_ten_over_tang200_max": {
+      "kind": "value",
+      "value": 1.0511554048591838,
+      "rtol": 0.01
+    },
+    "r3_ten_tang200_within": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.41751591694960055,
+      "min_margin": 0.02
+    },
+    "r3_eq17_over_tang200_min": {
+      "kind": "value",
+      "value": 1.1146340661126892,
+      "rtol": 0.01
+    },
+    "r3_eq17_over_tang200_max": {
+      "kind": "value",
+      "value": 1.4062301092618867,
+      "rtol": 0.01
+    },
+    "r3_eq17_tang200_within": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.6208180001669628,
+      "min_margin": 0.02
+    },
+    "r3_tang200_total": {
+      "kind": "exact",
+      "value": 9,
+      "structural": true,
+      "note": "cells at Re = 200 with phi up to 0.5"
+    },
+    "r3_eq17_over_eq21_low_min": {
+      "kind": "value",
+      "value": 0.9528168551685083,
+      "rtol": 0.01
+    },
+    "r3_eq17_over_eq21_low_max": {
+      "kind": "value",
+      "value": 1.1477946313287142,
+      "rtol": 0.01
+    },
+    "r3_ten_over_eq21_min": {
+      "kind": "value",
+      "value": 0.8103367139333182,
+      "rtol": 0.01
+    },
+    "r3_ten_over_eq21_max": {
+      "kind": "value",
+      "value": 1.024537750333081,
+      "rtol": 0.01
+    },
+    "r3_tang_phi02_Re200_excess": {
+      "kind": "value",
+      "value": 0.08691160320433267,
+      "rtol": 0.01
+    },
+    "r3_z_phi02_Re200_smooth": {
+      "kind": "value",
+      "value": 5.9374954672967295,
+      "rtol": 0.01
+    },
+    "r3_pairs_above200_disagree": {
+      "kind": "exact",
+      "value": 14,
+      "margin": 0.004500016919878558,
+      "min_margin": 0.001
+    },
     "r4_rebed_T": {
       "kind": "value",
       "value": 105.40418959312036,
@@ -507,33 +592,23 @@
       "margin": 9.632074038250948e-05,
       "min_margin": 1e-05
     },
-    "r4_rz_phi06_Re1000_SN": {
-      "kind": "value",
-      "value": 596.7957145065943,
-      "rtol": 0.01
-    },
-    "r4_rz_eq17phi0_in": {
-      "kind": "exact",
-      "value": 28,
-      "margin": 9.632074038250948e-05,
-      "min_margin": 1e-05
-    },
-    "r4_rz_eq17phi0_above": {
+    "r4_rz_TL_in": {
       "kind": "exact",
       "value": 16,
       "margin": 9.632074038250948e-05,
       "min_margin": 1e-05
     },
-    "r4_rz_eq17phi0_below": {
+    "r4_rz_TL_above": {
       "kind": "exact",
-      "value": 22,
+      "value": 48,
       "margin": 9.632074038250948e-05,
       "min_margin": 1e-05
     },
-    "r4_rz_phi06_Re1000_eq17phi0": {
-      "kind": "value",
-      "value": 510.0874761591356,
-      "rtol": 0.01
+    "r4_rz_TL_below": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
     },
     "r4_rz_White_in": {
       "kind": "exact",
@@ -553,40 +628,205 @@
       "margin": 9.632074038250948e-05,
       "min_margin": 1e-05
     },
-    "r4_rz_phi06_Re1000_White": {
-      "kind": "value",
-      "value": 566.7502778803113,
-      "rtol": 0.01
+    "r4_rz_Dalla_in": {
+      "kind": "exact",
+      "value": 33,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
     },
-    "r4_rz_above_all": {
+    "r4_rz_Dalla_above": {
+      "kind": "exact",
+      "value": 23,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_Dalla_below": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_eq17phi0_in": {
+      "kind": "exact",
+      "value": 28,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_eq17phi0_above": {
       "kind": "exact",
       "value": 16,
       "margin": 9.632074038250948e-05,
       "min_margin": 1e-05
     },
-    "r4_rz_same_all": {
+    "r4_rz_eq17phi0_below": {
+      "kind": "exact",
+      "value": 22,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_phi06_Re1000_SN": {
+      "kind": "value",
+      "value": 596.7957145065943,
+      "rtol": 0.01
+    },
+    "r4_rz_phi06_Re1000_TL": {
+      "kind": "value",
+      "value": 629.0040906870358,
+      "rtol": 0.01
+    },
+    "r4_rz_phi06_Re1000_White": {
+      "kind": "value",
+      "value": 566.7502778803113,
+      "rtol": 0.01
+    },
+    "r4_rz_same_rule": {
+      "kind": "exact",
+      "value": 37,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_rule_lo": {
+      "kind": "exact",
+      "value": 34,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_rule_hi": {
+      "kind": "exact",
+      "value": 38,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_SN_TL": {
+      "kind": "exact",
+      "value": 62,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_SN_TL_lo": {
+      "kind": "exact",
+      "value": 59,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_SN_TL_hi": {
+      "kind": "exact",
+      "value": 62,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_table1": {
+      "kind": "exact",
+      "value": 33,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_table1_lo": {
+      "kind": "exact",
+      "value": 30,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_table1_hi": {
+      "kind": "exact",
+      "value": 35,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_eq17phi0": {
       "kind": "exact",
       "value": 21,
       "margin": 9.632074038250948e-05,
       "min_margin": 1e-05
+    },
+    "r4_rz_same_eq17phi0_lo": {
+      "kind": "exact",
+      "value": 18,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_same_eq17phi0_hi": {
+      "kind": "exact",
+      "value": 25,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_above_rule": {
+      "kind": "exact",
+      "value": 26,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_slow_above_table1_lo": {
+      "kind": "exact",
+      "value": 21,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_slow_above_SN_TL": {
+      "kind": "exact",
+      "value": 22,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_slow_above_SN_TL_lo": {
+      "kind": "exact",
+      "value": 22,
+      "margin": 9.632074038250948e-05,
+      "min_margin": 1e-05
+    },
+    "r4_rz_slow_above_table1": {
+      "kind": "exact",
+      "value": 22,
+      "margin": 0.008426575391537128,
+      "min_margin": 0.001
+    },
+    "r4_rz_slow_total": {
+      "kind": "exact",
+      "value": 22,
+      "structural": true,
+      "note": "Tang cells with Re up to 100"
+    },
+    "r4_rz_slow_factor_min": {
+      "kind": "value",
+      "value": 1.1591165158064738,
+      "rtol": 0.01
+    },
+    "r4_rz_slow_factor_max": {
+      "kind": "value",
+      "value": 1.4044545727488136,
+      "rtol": 0.01
+    },
+    "r4_rz_fast_factor_min": {
+      "kind": "value",
+      "value": 0.5967957145065943,
+      "rtol": 0.01
+    },
+    "r4_rz_fast_factor_max": {
+      "kind": "value",
+      "value": 1.172572561931265,
+      "rtol": 0.01
+    },
+    "r4_single_White_over_TL": {
+      "kind": "value",
+      "value": 1.3369010345217875,
+      "rtol": 0.01
+    },
+    "r4_single_Dalla_over_TL": {
+      "kind": "value",
+      "value": 1.3989761318997054,
+      "rtol": 0.01
+    },
+    "r4_single_eq17phi0_over_TL": {
+      "kind": "value",
+      "value": 1.6249509369613921,
+      "rtol": 0.01
     },
     "r4_rz_total": {
       "kind": "exact",
       "value": 66,
       "structural": true,
       "note": "Tang cells"
-    },
-    "r4_rz_same_min_rounded": {
-      "kind": "exact",
-      "value": 18,
-      "margin": 15.0,
-      "min_margin": 1.0
-    },
-    "r4_rz_same_max_rounded": {
-      "kind": "exact",
-      "value": 25,
-      "margin": 8.0,
-      "min_margin": 1.0
     },
     "r4_rz_threshold": {
       "kind": "exact",
@@ -596,8 +836,8 @@
     },
     "r4_rz_undecided_holds": {
       "kind": "exact",
-      "value": 1,
-      "margin": 12.0,
+      "value": 0,
+      "margin": 4.0,
       "min_margin": 1.0
     },
     "r4_roots_max": {
@@ -609,25 +849,16 @@
   },
   "quoted": {
     "r2_max_abs": [
-      "0.080"
+      "8.0 %"
     ],
     "r2_mean_abs": [
-      "0.031"
+      "3.1 %"
     ],
     "r2_cells": [
       "35"
     ],
-    "r3_pairs100_agree": [
-      "4"
-    ],
-    "r3_pairs100_total": [
-      "6"
-    ],
-    "r3_pairs200_disagree": [
-      "6"
-    ],
-    "r3_pairs1000_disagree": [
-      "8"
+    "r3_pairs_above200_disagree": [
+      "14"
     ],
     "r3_ratio1000_min_eq21": [
       "1.5"
@@ -635,11 +866,29 @@
     "r3_ratio1000_max_eq21": [
       "2.1"
     ],
-    "r3_ten_below_count": [
-      "8"
+    "r3_pairs100_agree": [
+      "4"
     ],
-    "r3_ten_total": [
-      "9"
+    "r3_pairs100_total": [
+      "6"
+    ],
+    "r3_ten_over_tang200_min": [
+      "0.77"
+    ],
+    "r3_ten_over_tang200_max": [
+      "1.05"
+    ],
+    "r3_eq17_over_tang200_min": [
+      "1.12"
+    ],
+    "r3_eq17_over_tang200_max": [
+      "1.41"
+    ],
+    "r3_ten_over_tang_min": [
+      "0.78"
+    ],
+    "r3_ten_over_tang_max": [
+      "0.92"
     ],
     "r4_gap_phi06_Re1000": [
       "1.55"
@@ -647,11 +896,14 @@
     "r4_gap_frac_le100": [
       "8.7 %"
     ],
-    "r4_rz_same_all": [
-      "21"
+    "r4_rz_slow_above_table1": [
+      "22"
     ],
-    "r4_rz_total": [
-      "66"
+    "r4_rz_slow_factor_min": [
+      "1.16"
+    ],
+    "r4_rz_slow_factor_max": [
+      "1.40"
     ]
   },
   "breaks": {
@@ -675,6 +927,15 @@
     "r2_middle_max_gap": [
       "eq. 8 term dF left out of eq. 7",
       "middle row compared with the top row"
+    ],
+    "r2_middle_stokes_phi0.1": [
+      "eq. 8 term dF left out of eq. 7"
+    ],
+    "r2_middle_stokes_phi0.2": [
+      "eq. 8 term dF left out of eq. 7"
+    ],
+    "r2_middle_stokes_phi0.3": [
+      "eq. 8 term dF left out of eq. 7"
     ],
     "r1_fig2_const_phi05": [
       "Hill's F3 used without the conversion"
@@ -706,20 +967,14 @@
     "r2_top_reproduced": [
       "deviation sign reversed (F_sim = F (1 + d))"
     ],
+    "r2_middle_one_stokes_cells": [
+      "deviation sign reversed (F_sim = F (1 + d))"
+    ],
     "r2_middle_outside": [
       "middle row compared with the top row"
     ],
-    "r2_middle_hill_half_phi03": [
-      "Carman coefficient 12 instead of 10 in the Stokes term of Hill et al."
-    ],
-    "r2_middle_hill_half_phi05": [
-      "Carman coefficient 12 instead of 10 in the Stokes term of Hill et al."
-    ],
-    "r2_middle_hill_half_max": [
-      "Carman coefficient 12 instead of 10 in the Stokes term of Hill et al."
-    ],
-    "r2_middle_hill_half_phi01": [
-      "Kim-Russel c ln c coefficient 2.5 instead of 135/64"
+    "r2_middle_carman_within": [
+      "Carman coefficient 12 instead of 10"
     ],
     "r2_phi02_Re21_beta_minus_assumed": [
       "Wen-Yu beta = 2.7"
@@ -796,6 +1051,15 @@
     "r3_pairs_all_undecided": [
       "no rescaling of Tang's value to Beetstra's Re"
     ],
+    "r3_pairs_above200_disagree": [
+      "Beetstra's SD read as 25 %"
+    ],
+    "r3_eq17_tang200_within": [
+      "Beetstra's SD read as 25 %"
+    ],
+    "r3_z_phi02_Re200_smooth": [
+      "Beetstra's SD read as 25 %"
+    ],
     "r3_eq21_mean_dev": [
       "Tang's F read as the total force (times 1 - phi)"
     ],
@@ -864,15 +1128,14 @@
       "Tang's F read as the total force (times 1 - phi)",
       "Tenneti's F not converted by 1 - phi"
     ],
-    "r4_rz_same_min_rounded": [
-      "Tang's F read as the total force (times 1 - phi)",
-      "Richardson-Zaki index read as n + 1",
-      "Richardson-Zaki constants moved by 0.05 instead of 0.005"
+    "r3_tang_phi02_Re200_excess": [
+      "Tang's F read as the total force (times 1 - phi)"
     ],
-    "r4_rz_same_max_rounded": [
-      "Tang's F read as the total force (times 1 - phi)",
-      "Richardson-Zaki index read as n + 1",
-      "Richardson-Zaki constants moved by 0.05 instead of 0.005"
+    "r3_eq17_over_tang200_min": [
+      "Tang's F read as the total force (times 1 - phi)"
+    ],
+    "r3_eq17_over_tang200_max": [
+      "Tang's F read as the total force (times 1 - phi)"
     ],
     "r3_factor_holds": [
       "Tang's F divided by (1 - phi)"
@@ -895,7 +1158,28 @@
     "r3_ten_over_eq17_phi02_Re300": [
       "Tenneti's F not converted by 1 - phi"
     ],
+    "r3_ten_over_tang200_min": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_ten_over_tang200_max": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_ten_tang200_within": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_ten_over_eq21_min": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
+    "r3_ten_over_eq21_max": [
+      "Tenneti's F not converted by 1 - phi"
+    ],
     "r4_rebed_T": [
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r3_eq17_over_eq21_low_min": [
+      "eq. 17 root read on the interstitial Re (that route only)"
+    ],
+    "r3_eq17_over_eq21_low_max": [
       "eq. 17 root read on the interstitial Re (that route only)"
     ],
     "r4_stokes_gap": [
@@ -922,14 +1206,16 @@
     "r4_rz_SN_below": [
       "Richardson-Zaki index read as n + 1"
     ],
-    "r4_rz_eq17phi0_in": [
-      "Richardson-Zaki index read as n + 1"
+    "r4_rz_TL_in": [
+      "Turton and Levenspiel's 16300 read as 1630"
     ],
-    "r4_rz_eq17phi0_above": [
-      "Richardson-Zaki index read as n + 1"
+    "r4_rz_TL_above": [
+      "Richardson-Zaki index read as n + 1",
+      "Turton and Levenspiel's 16300 read as 1630"
     ],
-    "r4_rz_eq17phi0_below": [
-      "Richardson-Zaki index read as n + 1"
+    "r4_rz_TL_below": [
+      "Richardson-Zaki index read as n + 1",
+      "Turton and Levenspiel's 16300 read as 1630"
     ],
     "r4_rz_White_in": [
       "Richardson-Zaki index read as n + 1"
@@ -940,23 +1226,115 @@
     "r4_rz_White_below": [
       "Richardson-Zaki index read as n + 1"
     ],
-    "r4_rz_above_all": [
+    "r4_rz_Dalla_in": [
       "Richardson-Zaki index read as n + 1"
     ],
-    "r4_rz_same_all": [
+    "r4_rz_Dalla_above": [
       "Richardson-Zaki index read as n + 1"
     ],
-    "r4_rz_undecided_holds": [
+    "r4_rz_Dalla_below": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_eq17phi0_in": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_eq17phi0_above": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_eq17phi0_below": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_same_rule": [
+      "Richardson-Zaki index read as n + 1",
+      "eq. 17 at phi = 0 as the third single-sphere law"
+    ],
+    "r4_rz_same_rule_lo": [
+      "Richardson-Zaki index read as n + 1",
+      "eq. 17 at phi = 0 as the third single-sphere law",
+      "Richardson-Zaki constants moved by 0.05 instead of 0.005"
+    ],
+    "r4_rz_same_rule_hi": [
+      "Richardson-Zaki index read as n + 1",
+      "eq. 17 at phi = 0 as the third single-sphere law"
+    ],
+    "r4_rz_same_SN_TL": [
+      "Richardson-Zaki index read as n + 1",
+      "Turton and Levenspiel's 16300 read as 1630"
+    ],
+    "r4_rz_same_SN_TL_lo": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_same_SN_TL_hi": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_same_table1": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_same_table1_lo": [
+      "Richardson-Zaki index read as n + 1",
+      "Richardson-Zaki constants moved by 0.05 instead of 0.005"
+    ],
+    "r4_rz_same_table1_hi": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_same_eq17phi0": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_same_eq17phi0_lo": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_same_eq17phi0_hi": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_above_rule": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_slow_above_table1": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_slow_above_table1_lo": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_slow_above_SN_TL": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_slow_above_SN_TL_lo": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_slow_factor_min": [
+      "Richardson-Zaki index read as n + 1",
+      "Turton and Levenspiel's 16300 read as 1630"
+    ],
+    "r4_rz_slow_factor_max": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_fast_factor_min": [
+      "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_rz_fast_factor_max": [
       "Richardson-Zaki index read as n + 1"
     ],
     "r4_rz_phi06_Re1000_SN": [
       "Richardson-Zaki index read as n + 1"
     ],
-    "r4_rz_phi06_Re1000_eq17phi0": [
-      "Richardson-Zaki index read as n + 1"
+    "r4_rz_phi06_Re1000_TL": [
+      "Richardson-Zaki index read as n + 1",
+      "Turton and Levenspiel's 16300 read as 1630"
     ],
     "r4_rz_phi06_Re1000_White": [
       "Richardson-Zaki index read as n + 1"
+    ],
+    "r4_single_White_over_TL": [
+      "Turton and Levenspiel's 16300 read as 1630"
+    ],
+    "r4_single_Dalla_over_TL": [
+      "Turton and Levenspiel's 16300 read as 1630"
+    ],
+    "r4_single_eq17phi0_over_TL": [
+      "Turton and Levenspiel's 16300 read as 1630"
+    ],
+    "r4_rz_undecided_holds": [
+      "eq. 17 at phi = 0 as the third single-sphere law"
     ],
     "r4_rz_step": [
       "Richardson-Zaki constants moved by 0.05 instead of 0.005"
@@ -978,7 +1356,7 @@
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 25,
+    "recorded": 25
   }
 }
