@@ -2,7 +2,7 @@
   "page": "A4.4",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -142,6 +142,28 @@
       "min_margin": 0.0001,
       "note": "steps phi 10 -> 30 -> 100, of 2, where the bulk-limit error rises"
     },
+    "bulk_error_phi_limit_vs_bischoff": {
+      "kind": "bound",
+      "value": 5.219610491774551e-05,
+      "max": 0.0005,
+      "basis": "theory",
+      "note": "bulk-limit error at phi = 30 and 100 extrapolated in 1/phi against Bischoff's eq. (33); the next term is of order 1/phi^2"
+    },
+    "bosanquet_eta_error_bulk_xa10": {
+      "kind": "value",
+      "value": 0.031752554302311706,
+      "rtol": 1e-06
+    },
+    "bosanquet_eta_error_kn10": {
+      "kind": "value",
+      "value": 0.026740563453369372,
+      "rtol": 1e-06
+    },
+    "bischoff_limit_error": {
+      "kind": "value",
+      "value": 0.27649742523652,
+      "rtol": 1e-06
+    },
     "closed_form_error_map_dev": {
       "kind": "bound",
       "value": 6.661338147750939e-16,
@@ -267,7 +289,23 @@
       "note": "second-order discretisation error of 600 cells against the classical closed forms"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "bosanquet_eta_error_bulk": [
+      "27.0 %"
+    ],
+    "bosanquet_eta_error_kn1": [
+      "14.1 %"
+    ],
+    "bosanquet_eta_error_kn10": [
+      "2.7 %"
+    ],
+    "bosanquet_eta_error_bulk_xa10": [
+      "3.2 %"
+    ],
+    "bosanquet_flux_error_isobaric_bulk": [
+      "-41.3 %"
+    ]
+  },
   "breaks": {
     "eq85_scaling_dev": [
       "eq. (85) mass exponent +1/2: scalings"
@@ -384,6 +422,21 @@
       "nu_B = 1/2: quoted errors",
       "quoted errors on ladders of 20 to 320 cells"
     ],
+    "bulk_error_phi_limit_vs_bischoff": [
+      "nu_B = 1/2: quoted errors",
+      "interior face composition from the left cell: quoted errors",
+      "quoted errors on ladders of 20 to 320 cells"
+    ],
+    "bosanquet_eta_error_bulk_xa10": [
+      "pure A at the surface: diluted pellet",
+      "nu_B = 1/2: diluted pellet, Kn = 10 and Bischoff's limit"
+    ],
+    "bosanquet_eta_error_kn10": [
+      "nu_B = 1/2: diluted pellet, Kn = 10 and Bischoff's limit"
+    ],
+    "bischoff_limit_error": [
+      "nu_B = 1/2: diluted pellet, Kn = 10 and Bischoff's limit"
+    ],
     "closed_form_error_map_dev": [
       "eq. (109) read with x_A/rho: closed-form map"
     ],
@@ -435,8 +488,8 @@
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
+    "defined": 30,
+    "recorded": 30
   },
   "rows_nan": {
     "bosanquet_eta_error_bulk_grid_error": [
