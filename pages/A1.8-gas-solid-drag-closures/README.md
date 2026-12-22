@@ -1,9 +1,19 @@
 # A1.8: Two ways to close gas-solid drag
 
-One scalar decides almost everything a two-fluid fluidised-bed simulation does,
-and the MFIX Theory Guide says in one paragraph why there is no single answer to
-it. This page builds the two families that paragraph names, divides them, and
-puts each against a measurement it never saw.
+At a voidage of `0.44`, Syamlal-O'Brien's drag law and Ergun's equation read as a drag
+law differ by 19 <!-- claim: limit_gap_viscous_pct_eps044 --> % for slow flow and 4 <!-- claim: limit_gap_inertial_pct_eps044 --> % for fast flow, but in between
+Syamlal-O'Brien gives as little as 0.58 <!-- claim: worst_ratio_SO_over_Ergun_at_eps044 --> of Ergun's drag, at a particle
+Reynolds number of 4.1 <!-- claim: dip_Re_m_eps044 -->. This factor stays between 1.7 <!-- claim: factor_over_constant_sets_min --> and
+2.1 <!-- claim: factor_over_constant_sets_max --> for six sets of Ergun constants, whereas the small gaps in the two limits
+change with the constants and with the voidage. Three drag laws from particle-resolved
+simulations of static random arrays ([`A1.10`](../A1.10-particle-resolved-dns-drag/))
+side with Ergun there: 1.1 <!-- claim: dns_over_ergun_min --> to 1.3 <!-- claim: dns_over_ergun_max --> times Ergun's drag, and
+1.9 <!-- claim: dns_over_syamlal_obrien_min --> to 2.2 <!-- claim: dns_over_syamlal_obrien_max --> times Syamlal-O'Brien's. Against
+Richardson and Zaki's settling table, the hindered velocity in Syamlal-O'Brien's law is
+on average -17 <!-- claim: check3_velocity_bias_pct_eps070 --> % off at a voidage of `0.70` and -5 <!-- claim: check3_velocity_bias_pct_eps095 --> % at `0.95`.
+On eight sieve cuts of plastic spheres measured by Geldart, at the voidage that follows from
+his columns, Ergun, Syamlal-O'Brien and Richardson-Zaki predict minimum-fluidisation velocities
+that are on average 42 <!-- claim: check4_ergun_bias_pct -->, 101 <!-- claim: check4_syamlal_obrien_bias_pct --> and 111 <!-- claim: check4_richardson_zaki_bias_pct --> % too high.
 
 - **Structures:** `S3`, algebraic closures. **No pymrm operator appears** except
   `pymrm.checks.find_roots`, which locates every crossing, threshold and extremum
@@ -43,36 +53,30 @@ attribution in the 1993 report, which is the reprint route of `AGENTS.md`.
 fluidisation: Part I*, Trans. Instn Chem. Engrs **32** (1954) 35-53, from the
 verbatim Golden Jubilee reprint, Trans IChemE **75** (Dec 1997) S82-S100,
 [doi:10.1016/S0263-8762(97)80006-8](https://doi.org/10.1016/S0263-8762(97)80006-8),
-on 300 dpi renders. Its Table VI is shipped here. That paper is `A1.5`'s source;
-`A1.5` is untouched and only one of its tables is used.
+on 300 dpi renders. Its Table VI is shipped here. That paper is the subject of
+[`A1.5`](../A1.5-richardson-zaki/); only one of its tables is used here.
+
+**Beetstra, R., van der Hoef, M. A. and Kuipers, J. A. M.**, AIChE J. **53** (2007) 489-501,
+[doi:10.1002/aic.11065](https://doi.org/10.1002/aic.11065), pages 492 and 493, for the
+Wen-Yu drag law and the hybrid rule attributed to Gidaspow, both reprinted there.
+
+**Ergun, S.**, Chem. Eng. Prog. **48** (1952) 89-94: Figures 6 and 8 for the range of his runs.
 
 ## Scope: read this before anything else
 
-The catalogue asks for **Gidaspow / Syamlal-O'Brien / Wen-Yu**. The document on
-disk carries **Syamlal-O'Brien complete and neither of the other two**:
+The catalogue asks for **Gidaspow / Syamlal-O'Brien / Wen-Yu**. The MFIX report
+carries **Syamlal-O'Brien complete and neither of the other two**: the strings "Wen and
+Yu" and "Wen & Yu" do not occur in it, and it prints no Gidaspow drag closure and no
+blend rule (Gidaspow 1986 is cited once in §2.2.1, for the observation that a packed-bed
+correlation must be supplemented at low solids fraction; the name occurs elsewhere, and
+the report adopts a Ding & Gidaspow (1990) expression as its eq. (88)).
 
-- the strings "Wen and Yu" and "Wen & Yu" do **not occur anywhere** in the
-  report;
-- the report prints **no Gidaspow drag closure and no blend rule**. Gidaspow
-  (1986), "Hydrodynamics of Fluidization and Heat Transfer: Supercomputer
-  Modeling", Appl. Mech. Rev. **39**, 1-23, is cited exactly once in §2.2.1, for
-  the observation that a packed-bed correlation must be supplemented at low
-  solids fraction.
-
-  The name Gidaspow runs through the introduction, the ill-posedness
-  discussion, the solids-stress section and the heat-transfer section, and the
-  report **adopts a Ding & Gidaspow (1990) expression as its own eq. (88)**
-  (granular-energy transfer, §2.5.3) and a Syamlal & Gidaspow (1985)
-  conductivity model in the heat-transfer section. What is load-bearing, and
-  true, is only that no Gidaspow *drag* law and no blend rule appear anywhere.
-
-Nothing about either is written here from memory. What replaces them is the pair
-the report's own paragraph on journal page 10 points at, both on disk: **Ergun
-(1952)**, via `A1.1`, and **Richardson & Zaki (1954)**. Two documents would
-complete the case, and they are named on the page and in `models.yaml`:
-Gidaspow's 1994 monograph, and the Wen & Yu Chem. Eng. Progr. Symposium Series
-paper (**not** the A.I.Ch.E. Journal communication on disk, which is `A1.6`'s
-source and contains no drag law).
+The Wen-Yu law and the hybrid attributed to Gidaspow are read from the reprint in
+Beetstra et al. (2007) and evaluated in Results 5. The originals (Gidaspow's 1994
+monograph, and Wen & Yu in the Chem. Eng. Progr. Symposium Series, which is not the
+A.I.Ch.E. Journal communication `A1.6` is built from) were not consulted. The main
+comparison is the pair the report's own paragraph on journal page 10 points at: **Ergun
+(1952)**, via `A1.1`, and **Richardson & Zaki (1954)**.
 
 ## Contents
 
@@ -84,9 +88,10 @@ source and contains no drag law).
 | `agreement.json` | the claims the notebook registers, written by its last cell and checked by CI |
 | `meta.yaml` | page metadata |
 
-Both CSVs have a `.meta.yaml` provenance sidecar. Three further datasets are
-**borrowed**: `A1.1`'s Ergun constants and its marker file, and `A1.7`'s Geldart
-table. The page's *The data* section lists what those pages have already
+Both CSVs have a `.meta.yaml` provenance sidecar. Further datasets are
+**borrowed**: `A1.1`'s Ergun constants, its marker file and its file of Eisfeld and
+Schnitzlein's constants, `A1.7`'s Geldart table, and the lowest Reynolds number of
+`A1.10`'s Beetstra table. The page's *The data* section lists what those pages have already
 established about the rows it uses.
 
 ## What the page checks
@@ -95,16 +100,17 @@ established about the rows it uses.
 |---|---|---|
 | 2, identity | `V_rm(eps_g = 1) = 1` at every Re | residual below 1e-9 <!-- claim: check1_Vrm_unity_identity -->: the radicand of eq. (12) is a perfect square. **Blind to all three voidage exponents, to the `0.8` and to the switch voidage** (1^x = 1): 0 <!-- claim: check1_voidage_constants_seen --> of those five are seen, and 4 <!-- claim: check1_readings_seen --> of ten injected mis-readings |
 | 2, identity | the force balance returns `v_slip = V_rm v_t` | residual below 1e-9 <!-- claim: check2_force_balance_identity --> over four decades of size. Catches 5 <!-- claim: check2_structural_readings_seen --> of five structural mis-readings of eq. (11), with residuals from 0.28 <!-- claim: check2_smallest_structural_residual --> to 23.1 <!-- claim: check2_largest_structural_residual -->; **blind to every constant of eqs. (12) and (16)**: 0 <!-- claim: check2_constant_readings_seen --> of four seen |
-| 3, measurement | vs Richardson & Zaki's Table VI, no fitting | implied index biased **+3.2 <!-- claim: check3_index_bias_pct_eps045 --> %** (standard error 1.2 <!-- claim: check3_index_bias_se_pct_eps045 --> %) at eps_g = `0.45`, **+5.4 <!-- claim: check3_index_bias_pct_eps050 --> %** (1.1 <!-- claim: check3_index_bias_se_pct_eps050 --> %) at `0.50`, **+29.2 <!-- claim: check3_index_bias_pct_eps095 --> %** (2.9 <!-- claim: check3_index_bias_se_pct_eps095 --> %) at `0.95`, growing with voidage because the closed form is not a power law. In the viscous limit the index is the exponent of A plus one against their tabulated asymptote: **+10.5 <!-- claim: check3_viscous_index_vs_RZ_pct --> %**. **Conditional on a reading, see below** |
-| 3, measurement | vs Geldart's measured minimum-fluidisation velocities of the eight Diakon cuts | **all three overpredict at the derived voidage**: Ergun **+42.1 <!-- claim: check4_ergun_bias_pct --> %**, Syamlal-O'Brien **+101.2 <!-- claim: check4_syamlal_obrien_bias_pct --> %**, Richardson-Zaki **+111.1 <!-- claim: check4_richardson_zaki_bias_pct --> %**, each on 8 <!-- claim: check4_rows_overpredicted_ergun --> of eight rows. No closure is validated; Ergun has the smallest absolute bias at 4 <!-- claim: check4_ergun_least_abs_bias_voidages --> of five voidages tried, each by at least 3.98 <!-- claim: check4_ergun_lead_min_over_se --> standard errors of the paired difference; Syamlal-O'Brien and Richardson-Zaki are separated by more than two standard errors at only 1 <!-- claim: check4_so_rz_order_resolved_voidages --> of the five, so no order of those two is claimed |
+| 3, measurement | vs Richardson & Zaki's Table VI, no fitting | **as a velocity**: -8.9 <!-- claim: check3_velocity_bias_pct_eps045 --> % on average at eps_g = `0.45` (0.69 <!-- claim: check3_velocity_ratio_min_eps045 --> to 1.11 <!-- claim: check3_velocity_ratio_max_eps045 --> of theirs, row by row), -16.7 <!-- claim: check3_velocity_bias_pct_eps070 --> % at `0.70`, -4.7 <!-- claim: check3_velocity_bias_pct_eps095 --> % at `0.95`; the mean shortfall is largest at 0.67 <!-- claim: check3_velocity_bias_lowest_eps -->. **As an index**: +3.2 <!-- claim: check3_index_bias_pct_eps045 --> % (standard error 1.2 <!-- claim: check3_index_bias_se_pct_eps045 --> %) at `0.45`, +5.4 <!-- claim: check3_index_bias_pct_eps050 --> % (1.1 <!-- claim: check3_index_bias_se_pct_eps050 --> %) at `0.50`, +29.2 <!-- claim: check3_index_bias_pct_eps095 --> % (2.9 <!-- claim: check3_index_bias_se_pct_eps095 --> %) at `0.95`; near eps_g = 1 a large difference in index is a small difference in velocity. In the viscous limit the index is the exponent of A plus one against their tabulated asymptote: +10.5 <!-- claim: check3_viscous_index_vs_RZ_pct --> % |
+| 3, measurement | vs Geldart's measured minimum-fluidisation velocities of the eight Diakon cuts | **all three overpredict at the derived voidage**: Ergun **+42.1 <!-- claim: check4_ergun_bias_pct --> %**, Syamlal-O'Brien **+101.2 <!-- claim: check4_syamlal_obrien_bias_pct --> %**, Richardson-Zaki **+111.1 <!-- claim: check4_richardson_zaki_bias_pct --> %**, each on 8 <!-- claim: check4_rows_overpredicted_ergun --> of eight rows. No closure is validated; Ergun has the smallest absolute bias at every voidage from 0.39 <!-- claim: check4_ergun_least_bias_from_eps --> to `0.60`, the end of the range scanned; Syamlal-O'Brien and Richardson-Zaki are separated by more than two standard errors at only 1 <!-- claim: check4_so_rz_order_resolved_voidages --> of five voidages read, so no order of those two is claimed |
 | 2, identity | Table VI against its own two log₁₀ columns | residuals below 2e-3 <!-- claim: check5_tableVI_logRe_residual --> and below 2e-3 <!-- claim: check5_tableVI_logn0_residual -->; a single-digit slip in either moves it to 1.00 <!-- claim: check5_slip_residual_n0 --> |
 | 2, cross-page | `A1.6`'s and `A1.1`'s published numbers, recomputed by independent code | Ergun at eps_MB **+58.43 <!-- claim: check4_ergun_bias_pct_at_epsMB --> %**; at the settled eps₀ **+42.06 <!-- claim: check4_ergun_bias_pct --> %**; at a textbook voidage **+4.82 <!-- claim: check4_ergun_bias_pct_at_eps042 --> %**; Wen & Yu eq. (1) **-25.21 <!-- claim: check4_wen_yu_bias_pct --> %**, all to a relative gap below 1e-6 <!-- claim: reconcile_A16_wen_yu_gap -->; `A1.1`'s refit reproduced to a relative gap below 1e-9 <!-- claim: refit_vs_A11_k1_gap --> |
+| 2, two routes | the explicit form of V_rm in the terminal Reynolds number against the root of eq. (12) | relative gap below 1e-10 <!-- claim: explicit_Vrm_vs_root_gap --> |
 | 4, digitised | none | **nothing on this page is digitised.** The one digitised dataset it loads is `A1.1`'s, used only to bound Ergun's own constants |
 
 **The Check-3 break table is swept over voidage.** Eq. (14) is branched, so the
 evaluation voidage decides which of its constants are live: at `0.50` the dilute
 branch is never reached and its exponent and the switch voidage move nothing in
-any of the four checks, while the page's own headline, +29.2 <!-- claim: check3_index_bias_pct_eps095 --> % at `0.95`, is
+any of the four checks, while the index bias of +29.2 <!-- claim: check3_index_bias_pct_eps095 --> % at `0.95`, is
 computed **on** that branch. Swept over six voidages, 7 <!-- claim: check3_readings_invisible_at_eps050 --> of fifteen injected
 mis-readings that the `0.50` column cannot see become visible: -15.3 <!-- claim: check3_break_dilute_exponent_2p65_to_1p65_pts_at_eps095 --> points at `0.95` for a
 dilute exponent one lower, -41.1 <!-- claim: check3_break_dilute_branch_deleted_pts_at_eps095 --> for deleting the dilute branch, +17.5 <!-- claim: check3_break_switch_0p85_to_0p55_pts_at_eps060 --> at `0.60` and
@@ -119,15 +125,21 @@ exercise.
 | --- | --- |
 | the two closures at eps_g = `0.44`, viscous limit | **1.192 <!-- claim: ratio_viscous_limit_eps044 -->**: they agree to 19 <!-- claim: limit_gap_viscous_pct_eps044 --> % |
 | the same, inertial limit | **0.957 <!-- claim: ratio_inertial_limit_eps044 -->**: 4 <!-- claim: limit_gap_inertial_pct_eps044 --> % |
-| the same, worst point in between | **0.579 <!-- claim: worst_ratio_SO_over_Ergun_at_eps044 --> at Re_m = 4.11 <!-- claim: dip_Re_m_eps044 -->**, the root of the analytic derivative, i.e. a factor **1.73 <!-- claim: disagreement_factor_eps044 -->**: on Ergun's own abscissa that is Re/(1-ε) = **7.33 <!-- claim: dip_abscissa_ergun_eps044 -->**, and his 244 <!-- claim: ergun_markers_rows --> recovered markers start at **7.45 <!-- claim: ergun_markers_abscissa_min -->**, so the worst point sits 1.6 <!-- claim: dip_below_markers_pct_eps044 --> % *below* his data. At eps_g = `0.50` the dip is at 9.49 <!-- claim: dip_abscissa_ergun_eps050 -->, inside it |
+| the same, worst point in between | **0.579 <!-- claim: worst_ratio_SO_over_Ergun_at_eps044 --> at Re_m = 4.11 <!-- claim: dip_Re_m_eps044 -->**, the root of the analytic derivative, i.e. a factor **1.73 <!-- claim: disagreement_factor_eps044 -->**: on Ergun's own abscissa that is Re/(1-ε) = **7.33 <!-- claim: dip_abscissa_ergun_eps044 -->**, inside the range he measured: his Figures 6 and 8 show his own runs down to about `1`, while the 244 <!-- claim: ergun_markers_rows --> markers recovered from his Figure 7 (72 <!-- claim: ergun_markers_own_runs --> of his own runs, 172 <!-- claim: ergun_markers_other_laboratories --> of Burke and Plummer and of Morcom) start at 7.45 <!-- claim: ergun_markers_abscissa_min --> |
+| the same at eps_g = `0.40` | the limits differ by 36 <!-- claim: limit_gap_viscous_pct_eps040 --> % and 11 <!-- claim: limit_gap_inertial_pct_eps040 --> %, and the lowest ratio is 0.52 <!-- claim: worst_ratio_SO_over_Ergun_at_eps040 --> |
+| over six sets of Ergun constants, at `0.44` | the factor in between runs from 1.70 <!-- claim: factor_over_constant_sets_min --> to 2.06 <!-- claim: factor_over_constant_sets_max -->; the viscous gap from -0.7 <!-- claim: signed_gap_viscous_over_constant_sets_min_pct --> to +22.0 <!-- claim: signed_gap_viscous_over_constant_sets_max_pct --> % and the inertial gap from -11.2 <!-- claim: signed_gap_inertial_over_constant_sets_min_pct --> to +26.7 <!-- claim: signed_gap_inertial_over_constant_sets_max_pct --> % |
+| drag from three simulation laws for static random arrays, at the same point | 1.12 <!-- claim: dns_over_ergun_min --> to 1.28 <!-- claim: dns_over_ergun_max --> times Ergun's, 1.93 <!-- claim: dns_over_syamlal_obrien_min --> to 2.21 <!-- claim: dns_over_syamlal_obrien_max --> times Syamlal-O'Brien's; Syamlal-O'Brien's normalised drag falls to 0.50 <!-- claim: so_drag_minimum_over_stokes_eps044 --> of its own Stokes value at Re_m = 3.3 <!-- claim: so_drag_minimum_Re_m_eps044 --> |
+| the hybrid attributed to Gidaspow, at its switch (eps_g = `0.8`) | Ergun's drag is 1.14 <!-- claim: hybrid_jump_ratio_Re0 --> times Wen-Yu's at low Reynolds number and 1.71 <!-- claim: hybrid_jump_ratio_Re100 --> times at Re = `100` |
 | where the interior minimum stops being the lowest point of the ratio | above eps_g = 0.53 <!-- claim: dip_stops_being_lowest_eps -->, where the inertial limit becomes lower; the ratio has an interior minimum at 4 <!-- claim: dip_voidages_with_interior_minimum --> of the six voidages tabulated and it is the lowest point at 3 <!-- claim: dip_voidages_where_minimum_is_lowest --> of them |
 | Ergun drag / isolated-sphere drag as eps_s → 0 | **7.9 <!-- claim: ergun_isolated_Re1_pct --> %** at Reynolds number one, **0.10 <!-- claim: ergun_isolated_Re0p01_pct --> %** at a hundredth of it, **5.79 <!-- claim: ergun_isolated_Re1e6_ratio -->×** at Re = 10⁶, overshooting above Re = 29 <!-- claim: ergun_isolated_crossover_Re --> |
 | the eps_g = `0.85` branch switch in eq. (14) | **+0.049 <!-- claim: B_branch_jump_pct_at_switch --> %** in B; at most **0.049 <!-- claim: Vrm_branch_jump_max_pct --> %** in V_rm, 0.61 <!-- claim: B_jump_in_half_units_of_dilute_exponent --> half-units of the last printed digit of the dilute exponent. **It is not a discontinuity** |
 | Dalla Valle's viscous limit | C_D·Re → `23.04` against Stokes' 24, **-4.00 <!-- claim: dalla_valle_vs_stokes_pct --> %** |
 | the closures cross in the viscous limit at | eps_g = 0.507 <!-- claim: cross_viscous_lower_eps --> and 0.827 <!-- claim: cross_viscous_upper_eps -->, in the inertial limit at 0.428 <!-- claim: cross_inertial_eps -->; the viscous-limit ratio has its minimum 0.822 <!-- claim: viscous_ratio_minimum --> at 0.682 <!-- claim: viscous_ratio_minimum_eps --> |
-| implied index vs Richardson & Zaki, eps_g = `0.45` → `0.95` | **+3.2 <!-- claim: check3_index_bias_pct_eps045 --> % → +29.2 <!-- claim: check3_index_bias_pct_eps095 --> %**, on a 15 <!-- claim: check3_row_spread_pts_eps045 -->-point row-to-row spread at `0.45`, **under the slip reading of V_rm**. Under the superficial reading it is **-26.3 <!-- claim: check3_alt_reading_bias_pct_eps045 --> % → -0.3 <!-- claim: check3_alt_reading_bias_pct_eps095 --> %**. Row by row the implied index exceeds every tabulated one from eps_g = 0.53 <!-- claim: check3_all_rows_above_from_eps --> |
+| hindered velocity vs Richardson & Zaki, eps_g = `0.45` → `0.95` | -8.9 <!-- claim: check3_velocity_bias_pct_eps045 --> % → -4.7 <!-- claim: check3_velocity_bias_pct_eps095 --> %, largest shortfall at 0.67 <!-- claim: check3_velocity_bias_lowest_eps -->; as an index +3.2 <!-- claim: check3_index_bias_pct_eps045 --> % → +29.2 <!-- claim: check3_index_bias_pct_eps095 --> %, on a 15 <!-- claim: check3_row_spread_pts_eps045 -->-point row-to-row spread at `0.45`. Row by row the implied index exceeds every tabulated one from eps_g = 0.53 <!-- claim: check3_all_rows_above_from_eps --> |
 | Geldart's eight cuts, at the derived eps₀ (0.441 <!-- claim: eps0_diakon_min --> to 0.498 <!-- claim: eps0_diakon_max -->) | Ergun **+42.1 <!-- claim: check4_ergun_bias_pct --> %** (standard error 5.3 <!-- claim: check4_ergun_bias_se_pct --> %), Syamlal-O'Brien **+101.2 <!-- claim: check4_syamlal_obrien_bias_pct --> %** (17.7 <!-- claim: check4_syamlal_obrien_bias_se_pct --> %), Richardson-Zaki **+111.1 <!-- claim: check4_richardson_zaki_bias_pct --> %** (10.1 <!-- claim: check4_richardson_zaki_bias_se_pct --> %) |
 | the same, at a textbook voidage (`A1.6`'s choice) | Ergun **+4.8 <!-- claim: check4_ergun_bias_pct_at_eps042 --> %** |
+| the two coarsest cuts, where Geldart's reported voidage is the one at minimum fluidisation | Ergun +47 <!-- claim: check4_ergun_dev_pct_second_coarsest --> % and +61 <!-- claim: check4_ergun_dev_pct_coarsest --> % |
+| if Geldart's microscope sizes are projected diameters, sphericity `0.9` | Ergun +15 <!-- claim: check4_ergun_bias_pct_projected_phi090 --> %; the other two do not move |
 | voidage each closure would need to be unbiased on those rows | Ergun **0.4147 <!-- claim: check4_eps_erasing_ergun_bias -->**, Richardson-Zaki 0.3708 <!-- claim: check4_eps_erasing_richardson_zaki_bias -->, Syamlal-O'Brien 0.3538 <!-- claim: check4_eps_erasing_syamlal_obrien_bias -->: all 3 <!-- claim: check4_closures_needing_voidage_below_table --> below the lowest settled voidage of the rows, Ergun by the least |
 | Syamlal-O'Brien / Ergun on those rows | **0.97 <!-- claim: ratio_SO_over_Ergun_min_diakon --> to 1.68 <!-- claim: ratio_SO_over_Ergun_max_diakon -->**, with its largest value of 1.6812 <!-- claim: ratio_SO_over_Ergun_max_diakon --> at 263 <!-- claim: ratio_SO_over_Ergun_max_row_d_sv_um --> µm and 1.6717 <!-- claim: ratio_SO_over_Ergun_last_cut_diakon --> at 318 <!-- claim: ratio_SO_over_Ergun_last_row_d_sv_um --> µm: **not** monotone |
 | Syamlal-O'Brien / Richardson-Zaki on those rows | **0.74 <!-- claim: ratio_SO_over_RZ_min_diakon --> to 1.12 <!-- claim: ratio_SO_over_RZ_max_diakon -->**: an *algebraic identity*, not a measured result, since v_t cancels out of it to a relative gap below 1e-12 <!-- claim: check4_vt_cancels_out_of_SO_over_RZ --> |
@@ -135,31 +147,25 @@ exercise.
 
 ## What is not here
 
-- **Nothing about Gidaspow's closure or Wen-Yu drag.** The eps_g = `0.8`
-  discontinuity a comparison of blended closures exists for is neither computed
-  nor asserted. The only switch measured here is Garside & Al-Dibouni's at `0.85`,
-  and it turns out to be continuous.
+- **No test of the Wen-Yu law or the hybrid against measurement.** They are read from a
+  reprint and evaluated only.
+- **Nothing on moving particles.** The simulation laws are for static random arrays.
 - **The inertial half of every closure is essentially untested against
-  measurement.** Every Geldart row is a group A powder at a single-particle Re_t
+  measurement.** Every Diakon row is group A or at the A/B boundary, at a single-particle Re_t
   below 28 <!-- claim: check4_Re_t_max_diakon --> and a bed Reynolds number below 2 <!-- claim: check4_Re_mf_max_diakon -->. Table VI constrains eqs. (12)-(14)
   only, and Check 3 is exactly blind to the single-sphere drag curve.
 - **No claim that Ergun is a reference standard, and no claim that any closure is
-  validated.** `A1.6` shows Ergun is +58 <!-- claim: check4_ergun_bias_pct_at_epsMB --> % biased at Geldart's reported ε_MB and
-  +4.8 <!-- claim: check4_ergun_bias_pct_at_eps042 --> % at a textbook voidage; both are recomputed here rather than quoted. What
+  validated.** Ergun is +58 <!-- claim: check4_ergun_bias_pct_at_epsMB --> % biased at Geldart's reported ε_MB and
+  +4.8 <!-- claim: check4_ergun_bias_pct_at_eps042 --> % at a textbook voidage. What
   the page *does* support is the narrow statement that Ergun has the smallest
-  absolute bias at 4 <!-- claim: check4_ergun_least_abs_bias_voidages --> of five voidages tried and needs the smallest change of voidage to
-  be unbiased, with the absolute bias attributed to the voidage, which nobody
-  measured, rather than to the closures.
+  absolute bias at every voidage from 0.39 <!-- claim: check4_ergun_least_bias_from_eps --> to `0.60` and needs the smallest change of voidage to
+  be unbiased. The absolute bias depends strongly on the voidage, but also on the particle
+  size and on Ergun's constants, and it remains on the two rows where Geldart's own voidage
+  is the one at minimum fluidisation.
 - **Neither Check-4 ratio is measurement-facing.** v_t cancels identically out of
   Syamlal-O'Brien / Richardson-Zaki, so 0.74 <!-- claim: ratio_SO_over_RZ_min_diakon --> to 1.12 <!-- claim: ratio_SO_over_RZ_max_diakon --> is Check 3 restated at Geldart's eight
   (ε₀, Re_t) pairs and would read the same if the experiment had never been done.
   Geldart's U₀ enters only the per-cent columns.
-- **Which of two readings of V_rm the report meant.** Eq. (11) forces the slip
-  ratio; the report's own prose introducing V_rm implies the superficial one.
-  They are one unit of index apart and the alternative **reverses the sign** of
-  Check 3 (-26.3 <!-- claim: check3_alt_reading_bias_pct_eps045 --> %, -24.2 <!-- claim: check3_alt_reading_bias_pct_eps050 --> %, -0.3 <!-- claim: check3_alt_reading_bias_pct_eps095 --> %, viscous limit -11.0 <!-- claim: check3_alt_reading_viscous_index_vs_RZ_pct --> %). Both are printed
-  and CI-tracked; the page adopts the one eq. (11) implements and says so. Garside &
-  Al-Dibouni (1977), which would settle it, is not on disk.
 - **The table lookup holds Table VI's index constant outside its Reynolds range.**
   4 <!-- claim: check4_context_rows_clipped --> of the context rows fall outside it; 0 <!-- claim: check4_diakon_rows_clipped --> of the eight Diakon rows the result is taken
   on do.
@@ -192,6 +198,12 @@ exercise.
   evaluated at "$Re = 10^{{-9}}$ and $10^{{7}}$ to". The full expression had been evaluated at those values of the slip
   velocity in m/s, not of Re_m. At the stated Re_m the relative gap is 0.0047 <!-- claim: limit_closed_form_gap --> at worst (the page now evaluates at the
   stated Re_m).
+- 2026-12-22: said of the bias of eq. (12) against Richardson and Zaki's table that it is "growing with voidage". Only the index does that. The hindered velocity itself is -8.9 <!-- claim: check3_velocity_bias_pct_eps045 --> % off on average at eps_g = `0.45`, -16.7 <!-- claim: check3_velocity_bias_pct_eps070 --> % at `0.70` and -4.7 <!-- claim: check3_velocity_bias_pct_eps095 --> % at `0.95`, with the largest mean shortfall at 0.67 <!-- claim: check3_velocity_bias_lowest_eps -->.
+- 2026-12-22: said of the question what V_rm is a ratio of that "the report answers it twice, inconsistently", and made the comparison with Richardson and Zaki conditional on a second reading. The report is consistent: it introduces eq. (11) as a formula for converting terminal velocity correlations to drag correlations, and says only that V_rm can be calculated numerically from their correlation, not that it is their superficial ratio. Read as that ratio, eq. (12) would give 1.53 <!-- claim: check3_ratio_without_eps_g_min_eps045 --> to 2.47 <!-- claim: check3_ratio_without_eps_g_max_eps045 --> times their velocity at eps_g = `0.45`.
+- 2026-12-22: said the largest disagreement is an "extrapolation of his correlation, by a whisker, at the worst point". It lies inside the range Ergun measured: the figure whose markers were recovered starts at Re/(1-ε) of about `7`, but his Figures 6 and 8 show his own runs down to about `1`. Of the 244 <!-- claim: ergun_markers_rows --> recovered markers 72 <!-- claim: ergun_markers_own_runs --> are his own runs.
+- 2026-12-22: said of the gaps between the two closures in the limits that "These gaps are far larger than the uncertainty in Ergun's own constants". Over six sets of constants the viscous gap runs from -0.7 <!-- claim: signed_gap_viscous_over_constant_sets_min_pct --> to +22.0 <!-- claim: signed_gap_viscous_over_constant_sets_max_pct --> % and the inertial gap from -11.2 <!-- claim: signed_gap_inertial_over_constant_sets_min_pct --> to +26.7 <!-- claim: signed_gap_inertial_over_constant_sets_max_pct --> %. The factor in between does survive: 1.70 <!-- claim: factor_over_constant_sets_min --> to 2.06 <!-- claim: factor_over_constant_sets_max -->.
+- 2026-12-22: said the jump of the hybrid closure attributed to Gidaspow "cannot be computed here". The hybrid and the Wen-Yu law are printed in Beetstra et al. (2007): at the switch Ergun's drag is 1.14 <!-- claim: hybrid_jump_ratio_Re0 --> times Wen-Yu's at low Reynolds number and 1.71 <!-- claim: hybrid_jump_ratio_Re100 --> times at Re = `100`.
+- 2026-12-22: said of the two drag functions "so they drop into a two-fluid residual unchanged". Syamlal-O'Brien's returned nan at zero and at reversed slip, and Ergun's took a reversed slip with the wrong sign. Both now use the magnitude of the slip velocity and return their viscous limits at zero slip, to a relative gap below 1e-12 <!-- claim: zero_slip_vs_viscous_limit_gap -->.
 
 ## Related
 
@@ -199,5 +211,6 @@ exercise.
 constant used here), [`A1.6`](../A1.6-wen-yu-minimum-fluidisation/) (the
 empirical u_mf correlation, and the caveats that bound Check 4),
 [`A1.7`](../A1.7-geldart-classification/) (the measured dataset and the derived
-voidage), `A1.5` (Richardson-Zaki in its own right), `E1.2` and `E2.1`
+voidage), [`A1.5`](../A1.5-richardson-zaki/) (Richardson-Zaki in its own right),
+[`A1.10`](../A1.10-particle-resolved-dns-drag/) (drag laws from particle-resolved simulations), `E1.2` and `E2.1`
 (fluidised-bed models that consume u_mf rather than a drag law).

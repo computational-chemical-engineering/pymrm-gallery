@@ -38,7 +38,17 @@
     "ergun_markers_rows": {
       "kind": "exact",
       "value": 244,
-      "note": "rows of A1.1's marker file"
+      "note": "rows of A1.1's marker file, by its column series"
+    },
+    "ergun_markers_own_runs": {
+      "kind": "exact",
+      "value": 72,
+      "note": "rows of A1.1's marker file, by its column series"
+    },
+    "ergun_markers_other_laboratories": {
+      "kind": "exact",
+      "value": 172,
+      "note": "rows of A1.1's marker file, by its column series"
     },
     "geldart_rows": {
       "kind": "exact",
@@ -98,6 +108,27 @@
       "max": 1e-12,
       "basis": "chosen",
       "note": "A1.7's stored range of the same quantity, same arithmetic"
+    },
+    "explicit_Vrm_vs_root_gap": {
+      "kind": "bound",
+      "value": 4.707345624410664e-14,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "the explicit form and the root of eq. (12), relative; round-off and the root tolerance"
+    },
+    "zero_slip_vs_viscous_limit_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "both drag coefficients are finite at zero slip and equal their viscous limits"
+    },
+    "reversed_slip_gap": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "the coefficients depend on the magnitude of the slip velocity only"
     },
     "limit_closed_form_gap": {
       "kind": "bound",
@@ -244,6 +275,24 @@
       "rtol": 1e-06,
       "note": "root of an analytic derivative, or arithmetic on the marker file"
     },
+    "limit_gap_viscous_pct_eps040": {
+      "kind": "value",
+      "value": 36.42464968453285,
+      "rtol": 1e-06,
+      "note": "root of an analytic derivative, or arithmetic on the marker file"
+    },
+    "limit_gap_inertial_pct_eps040": {
+      "kind": "value",
+      "value": 10.996875332657407,
+      "rtol": 1e-06,
+      "note": "root of an analytic derivative, or arithmetic on the marker file"
+    },
+    "worst_ratio_SO_over_Ergun_at_eps040": {
+      "kind": "value",
+      "value": 0.5187670945652588,
+      "rtol": 1e-06,
+      "note": "root of an analytic derivative, or arithmetic on the marker file"
+    },
     "dip_voidages_with_interior_minimum": {
       "kind": "exact",
       "value": 4,
@@ -262,6 +311,42 @@
       "margin": 0.21493749993267347,
       "min_margin": 0.05,
       "note": "margin: distance of the abscissa to the nearer end of the marker span, relative to the abscissa"
+    },
+    "factor_over_constant_sets_min": {
+      "kind": "value",
+      "value": 1.6953314952214171,
+      "rtol": 1e-05,
+      "note": "over six constant sets from the data files of A1.1, at eps_g = 0.44"
+    },
+    "factor_over_constant_sets_max": {
+      "kind": "value",
+      "value": 2.0618739988601904,
+      "rtol": 1e-05,
+      "note": "over six constant sets from the data files of A1.1, at eps_g = 0.44"
+    },
+    "signed_gap_viscous_over_constant_sets_min_pct": {
+      "kind": "value",
+      "value": -0.6667881195842607,
+      "rtol": 1e-05,
+      "note": "over six constant sets from the data files of A1.1, at eps_g = 0.44"
+    },
+    "signed_gap_viscous_over_constant_sets_max_pct": {
+      "kind": "value",
+      "value": 21.984434379553306,
+      "rtol": 1e-05,
+      "note": "over six constant sets from the data files of A1.1, at eps_g = 0.44"
+    },
+    "signed_gap_inertial_over_constant_sets_min_pct": {
+      "kind": "value",
+      "value": -11.161413441057356,
+      "rtol": 1e-05,
+      "note": "over six constant sets from the data files of A1.1, at eps_g = 0.44"
+    },
+    "signed_gap_inertial_over_constant_sets_max_pct": {
+      "kind": "value",
+      "value": 26.71111666501571,
+      "rtol": 1e-05,
+      "note": "over six constant sets from the data files of A1.1, at eps_g = 0.44"
     },
     "ergun_isolated_Re1_pct": {
       "kind": "value",
@@ -341,6 +426,71 @@
       "basis": "theory",
       "note": "V_rm tends to B as Re_m grows, so the largest jump of V_rm is the jump of B up to the first correction of order 1/Re_m"
     },
+    "hybrid_jump_ratio_Re0": {
+      "kind": "value",
+      "value": 1.1405169066572671,
+      "rtol": 1e-06,
+      "note": "closed forms at the switch; Re on the superficial velocity"
+    },
+    "hybrid_jump_ratio_Re1": {
+      "kind": "value",
+      "value": 1.0496061387353113,
+      "rtol": 1e-06,
+      "note": "closed forms at the switch; Re on the superficial velocity"
+    },
+    "hybrid_jump_ratio_Re10": {
+      "kind": "value",
+      "value": 1.0440605635830484,
+      "rtol": 1e-06,
+      "note": "closed forms at the switch; Re on the superficial velocity"
+    },
+    "hybrid_jump_ratio_Re100": {
+      "kind": "value",
+      "value": 1.7132861216236748,
+      "rtol": 1e-06,
+      "note": "closed forms at the switch; Re on the superficial velocity"
+    },
+    "dns_over_ergun_min": {
+      "kind": "value",
+      "value": 1.1190143075963126,
+      "rtol": 1e-05,
+      "note": "printed laws evaluated at eps_g = 0.44"
+    },
+    "dns_over_ergun_max": {
+      "kind": "value",
+      "value": 1.2767559644916902,
+      "rtol": 1e-05,
+      "note": "printed laws evaluated at eps_g = 0.44"
+    },
+    "dns_over_syamlal_obrien_min": {
+      "kind": "value",
+      "value": 1.9341687207463554,
+      "rtol": 1e-05,
+      "note": "printed laws evaluated at eps_g = 0.44"
+    },
+    "dns_over_syamlal_obrien_max": {
+      "kind": "value",
+      "value": 2.2068184774604656,
+      "rtol": 1e-05,
+      "note": "printed laws evaluated at eps_g = 0.44"
+    },
+    "so_drag_minimum_over_stokes_eps044": {
+      "kind": "value",
+      "value": 0.5015617430384324,
+      "rtol": 1e-05,
+      "note": "printed laws evaluated at eps_g = 0.44"
+    },
+    "so_drag_minimum_Re_m_eps044": {
+      "kind": "value",
+      "value": 3.2612128180350295,
+      "rtol": 1e-05,
+      "note": "printed laws evaluated at eps_g = 0.44"
+    },
+    "laws_that_fall_with_Re": {
+      "kind": "exact",
+      "value": 0,
+      "note": "of Ergun and the three simulation laws at eps_g = 0.44: those with a decrease on 200 points of Re_m from 1e-4 to 1e3"
+    },
     "check1_Vrm_unity_identity": {
       "kind": "bound",
       "value": 2.220446049250313e-16,
@@ -364,7 +514,7 @@
     },
     "check2_force_balance_identity": {
       "kind": "bound",
-      "value": 1.1331217817146087e-15,
+      "value": 4.829408243201642e-16,
       "max": 1e-09,
       "basis": "tolerance",
       "note": "the identity is exact; what is left is the tolerance of the two root finds"
@@ -372,14 +522,14 @@
     "check2_structural_readings_seen": {
       "kind": "exact",
       "value": 5,
-      "margin": 0.9999994967245792,
+      "margin": 0.9999918646381548,
       "min_margin": 0.5,
       "note": "of five mis-readings of eq. (11), those whose residual exceeds the bound"
     },
     "check2_constant_readings_seen": {
       "kind": "exact",
       "value": 0,
-      "margin": 0.9999994967245792,
+      "margin": 0.9999918646381548,
       "min_margin": 0.5,
       "note": "of four mis-read constants of eqs. (12) and (16), those seen"
     },
@@ -397,25 +547,19 @@
     },
     "check3_index_bias_pct_eps045": {
       "kind": "value",
-      "value": 3.212511617019133,
+      "value": 3.2125116170191346,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
     "check3_index_bias_se_pct_eps045": {
       "kind": "value",
-      "value": 1.2145147356288726,
+      "value": 1.2145147356288735,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
     "check3_bias_over_se_eps045": {
       "kind": "value",
-      "value": 2.6450989212211597,
-      "rtol": 1e-06,
-      "note": "mean of the 18 row deviations, or a closed-form index"
-    },
-    "check3_alt_reading_bias_pct_eps045": {
-      "kind": "value",
-      "value": -26.297974320722123,
+      "value": 2.6450989212211593,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
@@ -427,61 +571,145 @@
     },
     "check3_index_bias_se_pct_eps050": {
       "kind": "value",
-      "value": 1.1012106898472382,
+      "value": 1.1012106898472396,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
     "check3_bias_over_se_eps050": {
       "kind": "value",
-      "value": 4.859273865539058,
-      "rtol": 1e-06,
-      "note": "mean of the 18 row deviations, or a closed-form index"
-    },
-    "check3_alt_reading_bias_pct_eps050": {
-      "kind": "value",
-      "value": -24.159401612114326,
+      "value": 4.859273865539052,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
     "check3_index_bias_pct_eps095": {
       "kind": "value",
-      "value": 29.20422714139684,
+      "value": 29.20422714139683,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
     "check3_index_bias_se_pct_eps095": {
       "kind": "value",
-      "value": 2.943113605524175,
+      "value": 2.9431136055241756,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
     "check3_bias_over_se_eps095": {
       "kind": "value",
-      "value": 9.922901748196534,
+      "value": 9.922901748196528,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
-    "check3_alt_reading_bias_pct_eps095": {
+    "check3_velocity_bias_pct_eps045": {
       "kind": "value",
-      "value": -0.3062587963444099,
+      "value": -8.876791636541503,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
-    "check3_alt_reading_bias_pct_eps085": {
+    "check3_velocity_rms_pct_eps045": {
       "kind": "value",
-      "value": -0.742773832093039,
+      "value": 16.551728611505023,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_bias_pct_eps050": {
+      "kind": "value",
+      "value": -12.536240120494513,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_rms_pct_eps050": {
+      "kind": "value",
+      "value": 16.794661207532428,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_bias_pct_eps060": {
+      "kind": "value",
+      "value": -16.168722411252467,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_rms_pct_eps060": {
+      "kind": "value",
+      "value": 17.45174196794571,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_bias_pct_eps070": {
+      "kind": "value",
+      "value": -16.70084903442155,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_rms_pct_eps070": {
+      "kind": "value",
+      "value": 16.958979468209925,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_bias_pct_eps085": {
+      "kind": "value",
+      "value": -14.0374375913225,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_rms_pct_eps085": {
+      "kind": "value",
+      "value": 14.323304209000554,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_bias_pct_eps095": {
+      "kind": "value",
+      "value": -4.745863721581555,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_rms_pct_eps095": {
+      "kind": "value",
+      "value": 4.851060090482914,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_ratio_min_eps045": {
+      "kind": "value",
+      "value": 0.6891639184342696,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_ratio_max_eps045": {
+      "kind": "value",
+      "value": 1.1096876885778095,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_ratio_without_eps_g_min_eps045": {
+      "kind": "value",
+      "value": 1.531475374298377,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_ratio_without_eps_g_max_eps045": {
+      "kind": "value",
+      "value": 2.4659726412840213,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_ratio_without_eps_g_min_eps060": {
+      "kind": "value",
+      "value": 1.2534978658011007,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_ratio_without_eps_g_max_eps060": {
+      "kind": "value",
+      "value": 1.5736284593232392,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
     "check3_viscous_index_vs_RZ_pct": {
       "kind": "value",
       "value": 10.537634408602138,
-      "rtol": 1e-06,
-      "note": "mean of the 18 row deviations, or a closed-form index"
-    },
-    "check3_alt_reading_viscous_index_vs_RZ_pct": {
-      "kind": "value",
-      "value": -10.967741935483888,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
@@ -493,7 +721,13 @@
     },
     "check3_all_rows_above_from_eps": {
       "kind": "value",
-      "value": 0.5273965617803913,
+      "value": 0.5273965617803912,
+      "rtol": 1e-06,
+      "note": "mean of the 18 row deviations, or a closed-form index"
+    },
+    "check3_velocity_bias_lowest_eps": {
+      "kind": "value",
+      "value": 0.6716164542046015,
       "rtol": 1e-06,
       "note": "mean of the 18 row deviations, or a closed-form index"
     },
@@ -516,12 +750,12 @@
       "value": 0,
       "note": "decreases of the mean bias along the six voidages (it grows with voidage)"
     },
-    "check3_readings_one_unit_apart": {
-      "kind": "bound",
-      "value": 1.3322676295501878e-15,
-      "max": 1e-12,
-      "basis": "identity",
-      "note": "the slip and superficial indices differ by exactly one: ln(eps V)/ln eps - ln V/ln eps = 1"
+    "check3_velocity_error_smallest_at_eps095": {
+      "kind": "exact",
+      "value": true,
+      "margin": 1.9526132313019229,
+      "min_margin": 0.2,
+      "note": "of the six voidages, 0.95 has the smallest rms error in velocity and the smallest mean shortfall; margin: relative gap of the rms to the next smallest"
     },
     "check3_readings_invisible_at_eps050": {
       "kind": "exact",
@@ -539,49 +773,49 @@
     },
     "check3_break_dilute_exponent_2p65_to_1p65_pts_at_eps095": {
       "kind": "value",
-      "value": -15.338224089081606,
+      "value": -15.33822408908153,
       "rtol": 0.0001,
       "note": "difference of two evaluations of the mean bias"
     },
     "check3_break_dilute_branch_deleted_pts_at_eps095": {
       "kind": "value",
-      "value": -41.0857473398214,
+      "value": -41.08574733982135,
       "rtol": 0.0001,
       "note": "difference of two evaluations of the mean bias"
     },
     "check3_break_switch_0p85_to_0p55_pts_at_eps060": {
       "kind": "value",
-      "value": 17.486934816631766,
+      "value": 17.48693481663175,
       "rtol": 0.0001,
       "note": "difference of two evaluations of the mean bias"
     },
     "check3_break_switch_0p85_to_0p95_pts_at_eps095": {
       "kind": "value",
-      "value": 44.51505747441858,
+      "value": 44.51505747441861,
       "rtol": 0.0001,
       "note": "difference of two evaluations of the mean bias"
     },
     "check3_break_switch_small_displacement_max_pts": {
       "kind": "value",
-      "value": 0.048150146061257004,
+      "value": 0.048150146061271215,
       "rtol": 0.0001,
       "note": "difference of two evaluations of the mean bias"
     },
     "check3_break_joint_max_pts": {
       "kind": "value",
-      "value": 27.116276496057882,
+      "value": 27.11627649605788,
       "rtol": 0.0001,
       "note": "difference of two evaluations of the mean bias"
     },
     "check3_break_aexp_one_unit_pts_eps050": {
       "kind": "value",
-      "value": 7.030922826191973,
+      "value": 7.030922826191978,
       "rtol": 0.0001,
       "note": "difference of two evaluations of the mean bias"
     },
     "check3_break_aexp_4p00_pts_eps050": {
       "kind": "value",
-      "value": 1.1609964721766461,
+      "value": 1.1609964721766453,
       "rtol": 0.0001,
       "note": "difference of two evaluations of the mean bias"
     },
@@ -627,6 +861,54 @@
       "rtol": 0.0001,
       "note": "Wen and Yu's eq. (1) on the eight Diakon rows"
     },
+    "check4_ergun_dev_pct_second_coarsest": {
+      "kind": "value",
+      "value": 47.47002133087585,
+      "rtol": 0.0001,
+      "note": "the eight Diakon rows at the derived voidage, or a root over them"
+    },
+    "check4_ergun_dev_pct_coarsest": {
+      "kind": "value",
+      "value": 61.146669924923565,
+      "rtol": 0.0001,
+      "note": "the eight Diakon rows at the derived voidage, or a root over them"
+    },
+    "check4_ergun_bias_pct_projected_phi090": {
+      "kind": "value",
+      "value": 15.359970893551843,
+      "rtol": 0.0001,
+      "note": "the eight Diakon rows at the derived voidage, or a root over them"
+    },
+    "check4_ergun_bias_pct_k1_carman": {
+      "kind": "value",
+      "value": 18.72172886299402,
+      "rtol": 0.0001,
+      "note": "the eight Diakon rows at the derived voidage, or a root over them"
+    },
+    "check4_size_cut_erasing_ergun_bias_pct": {
+      "kind": "value",
+      "value": 16.261742497787026,
+      "rtol": 0.0001,
+      "note": "the eight Diakon rows at the derived voidage, or a root over them"
+    },
+    "check4_size_cut_erasing_syamlal_obrien_bias_pct": {
+      "kind": "value",
+      "value": 25.717386136329278,
+      "rtol": 0.0001,
+      "note": "the eight Diakon rows at the derived voidage, or a root over them"
+    },
+    "check4_size_cut_erasing_richardson_zaki_bias_pct": {
+      "kind": "value",
+      "value": 29.758331197796995,
+      "rtol": 0.0001,
+      "note": "the eight Diakon rows at the derived voidage, or a root over them"
+    },
+    "check4_ergun_least_bias_from_eps": {
+      "kind": "value",
+      "value": 0.39004730323990044,
+      "rtol": 0.0001,
+      "note": "the eight Diakon rows at the derived voidage, or a root over them"
+    },
     "check4_ergun_bias_pct": {
       "kind": "value",
       "value": 42.060113630370665,
@@ -648,20 +930,20 @@
     },
     "check4_syamlal_obrien_bias_pct": {
       "kind": "value",
-      "value": 101.21544733475527,
+      "value": 101.21544733475528,
       "rtol": 0.0001,
       "note": "mean over the eight Diakon rows at the settled voidage, no fitting"
     },
     "check4_syamlal_obrien_bias_se_pct": {
       "kind": "value",
-      "value": 17.722477677565333,
+      "value": 17.722477677565337,
       "rtol": 0.0001,
       "note": "standard deviation of the eight row deviations over the square root of eight"
     },
     "check4_rows_overpredicted_syamlal_obrien": {
       "kind": "exact",
       "value": 8,
-      "margin": 20.243965952261725,
+      "margin": 20.243965952261707,
       "min_margin": 1.0,
       "note": "rows with a predicted velocity above the measured one; margin: smallest |deviation| in %"
     },
@@ -705,7 +987,7 @@
     },
     "check4_ergun_lead_min_over_se": {
       "kind": "value",
-      "value": 3.983478371187026,
+      "value": 3.9834783711870276,
       "rtol": 0.0001,
       "note": "over the voidage readings where Ergun has the smallest |mean bias|: the smallest lead over either other closure, in standard errors of the paired difference over the eight rows"
     },
@@ -724,7 +1006,7 @@
     "check4_so_rz_order_resolved_voidages": {
       "kind": "exact",
       "value": 1,
-      "margin": 0.11891920957411806,
+      "margin": 0.11891920957411739,
       "min_margin": 0.05,
       "note": "of the five voidage readings, those at which the paired difference of Syamlal-O'Brien and Richardson-Zaki biases exceeds two standard errors; margin: relative distance of the nearest from two"
     },
@@ -762,13 +1044,13 @@
     },
     "ratio_SO_over_Ergun_min_diakon": {
       "kind": "value",
-      "value": 0.9722546695617273,
+      "value": 0.9722546695617272,
       "rtol": 0.0001,
       "note": "ratio of two predictions on the Diakon rows, or a row's size"
     },
     "ratio_SO_over_Ergun_max_diakon": {
       "kind": "value",
-      "value": 1.6811669047550364,
+      "value": 1.6811669047550368,
       "rtol": 0.0001,
       "note": "ratio of two predictions on the Diakon rows, or a row's size"
     },
@@ -792,7 +1074,7 @@
     },
     "ratio_SO_over_RZ_min_diakon": {
       "kind": "value",
-      "value": 0.7414413559987917,
+      "value": 0.7414413559987916,
       "rtol": 0.0001,
       "note": "ratio of two predictions on the Diakon rows, or a row's size"
     },
@@ -805,7 +1087,7 @@
     "ratio_SO_over_Ergun_turns_over": {
       "kind": "exact",
       "value": true,
-      "margin": 0.005635678439238903,
+      "margin": 0.005635678439239166,
       "min_margin": 0.001,
       "note": "the largest ratio is not on the last of the eight cuts; margin: relative gap between the largest and the last"
     },
@@ -844,13 +1126,13 @@
     },
     "check4_rho_f_decade_points_so": {
       "kind": "value",
-      "value": 7.020367524585495,
+      "value": 7.020367524585538,
       "rtol": 0.0001,
       "note": "difference of two predictions of the mean bias, in points"
     },
     "check4_dalla_valle_slope_points_so": {
       "kind": "value",
-      "value": 62.81165171090588,
+      "value": 62.81165171090586,
       "rtol": 0.0001,
       "note": "difference of two predictions of the mean bias, in points"
     },
@@ -874,33 +1156,33 @@
       "rtol": 0.0001,
       "note": "difference of two predictions of the mean bias, in points"
     },
-    "check4_route_gap_points": {
+    "check4_ergun_k1_carman_points": {
       "kind": "value",
-      "value": 59.1553337043846,
+      "value": 23.338384767376645,
       "rtol": 0.0001,
       "note": "difference of two predictions of the mean bias, in points"
     },
-    "check4_route_gap_over_refit": {
+    "check4_route_gap_points": {
       "kind": "value",
-      "value": 34.01406679284681,
+      "value": 59.15533370438462,
       "rtol": 0.0001,
       "note": "difference of two predictions of the mean bias, in points"
     },
     "check4_flat_eps050_points_so": {
       "kind": "value",
-      "value": 65.41439731294442,
+      "value": 65.4143973129444,
       "rtol": 0.0001,
       "note": "difference of two predictions of the mean bias, in points"
     },
     "check4_flat_eps0383_points_so": {
       "kind": "value",
-      "value": 77.6082137122533,
+      "value": 77.60821371225332,
       "rtol": 0.0001,
       "note": "difference of two predictions of the mean bias, in points"
     },
     "check4_unit_slip_points_so": {
       "kind": "value",
-      "value": 5029.398644384032,
+      "value": 5029.398644384038,
       "rtol": 0.0001,
       "note": "difference of two predictions of the mean bias, in points"
     },
@@ -931,7 +1213,50 @@
       "note": "residual with one printed digit mis-read"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "limit_gap_viscous_pct_eps044": [
+      "19"
+    ],
+    "limit_gap_inertial_pct_eps044": [
+      "4"
+    ],
+    "worst_ratio_SO_over_Ergun_at_eps044": [
+      "0.58"
+    ],
+    "dip_Re_m_eps044": [
+      "4.1"
+    ],
+    "dip_slip_velocity_300um_air": [
+      "0.21"
+    ],
+    "factor_over_constant_sets_min": [
+      "1.7"
+    ],
+    "factor_over_constant_sets_max": [
+      "2.1"
+    ],
+    "dns_over_ergun_min": [
+      "1.1"
+    ],
+    "dns_over_ergun_max": [
+      "1.3"
+    ],
+    "check3_velocity_bias_pct_eps095": [
+      "-5"
+    ],
+    "check3_velocity_bias_pct_eps070": [
+      "-17"
+    ],
+    "check4_ergun_bias_pct": [
+      "42"
+    ],
+    "check4_syamlal_obrien_bias_pct": [
+      "101"
+    ],
+    "check4_richardson_zaki_bias_pct": [
+      "111"
+    ]
+  },
   "breaks": {
     "refit_vs_A11_k1_gap": [
       "unweighted fit (the top decade dominates)",
@@ -952,6 +1277,13 @@
     ],
     "ergun_markers_rows": [
       "one marker row dropped from the file"
+    ],
+    "ergun_markers_own_runs": [
+      "one of Ergun's own runs counted as Morcom's"
+    ],
+    "ergun_markers_other_laboratories": [
+      "one marker row dropped from the file",
+      "one of Ergun's own runs counted as Morcom's"
     ],
     "geldart_rows": [
       "last Geldart row dropped",
@@ -998,6 +1330,15 @@
       "H_MB/H_0 column ignored (eps_0 := eps_MB)",
       "eps_0 from H_0/H_MB instead of H_MB/H_0",
       "H_MB/H_0 column read 0.05 high"
+    ],
+    "explicit_Vrm_vs_root_gap": [
+      "explicit form built with the A exponent 4.65"
+    ],
+    "zero_slip_vs_viscous_limit_gap": [
+      "slip of 0.01 m/s where zero is meant"
+    ],
+    "reversed_slip_gap": [
+      "reversed slip 10 % larger than the forward one"
     ],
     "limit_closed_form_gap": [
       "outer 0.5 -> 0.55",
@@ -1200,6 +1541,60 @@
       "Ergun k1 150 -> 180",
       "Ergun k2 1.75 -> 1.40"
     ],
+    "limit_gap_viscous_pct_eps040": [
+      "A exponent 4.14 -> 4.65",
+      "3/4 -> 1",
+      "C_D slope 4.8 -> 4.0",
+      "Ergun on A1.1's refitted constants",
+      "Ergun k1 150 -> 180"
+    ],
+    "limit_gap_inertial_pct_eps040": [
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "3/4 -> 1",
+      "C_D offset 0.63 -> 0.44",
+      "Ergun on A1.1's refitted constants",
+      "Ergun k2 1.75 -> 1.40"
+    ],
+    "worst_ratio_SO_over_Ergun_at_eps040": [
+      "A exponent 4.14 -> 4.65",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "3/4 -> 1",
+      "C_D offset 0.63 -> 0.44",
+      "C_D slope 4.8 -> 4.0",
+      "outer 0.5 -> 0.55",
+      "0.06 and 0.12 a decimal place out",
+      "Ergun on A1.1's refitted constants",
+      "Ergun k1 150 -> 180",
+      "Ergun k2 1.75 -> 1.40"
+    ],
+    "factor_over_constant_sets_min": [
+      "constant sets compared at eps_g = 0.50",
+      "marker ordinate read 30 % high"
+    ],
+    "factor_over_constant_sets_max": [
+      "constant sets compared at eps_g = 0.50",
+      "Carman's constant read as 280",
+      "marker ordinate read 30 % high"
+    ],
+    "signed_gap_viscous_over_constant_sets_min_pct": [
+      "constant sets compared at eps_g = 0.50",
+      "Carman's constant read as 280",
+      "marker ordinate read 30 % high"
+    ],
+    "signed_gap_viscous_over_constant_sets_max_pct": [
+      "constant sets compared at eps_g = 0.50",
+      "marker ordinate read 30 % high"
+    ],
+    "signed_gap_inertial_over_constant_sets_min_pct": [
+      "constant sets compared at eps_g = 0.50",
+      "marker ordinate read 30 % high"
+    ],
+    "signed_gap_inertial_over_constant_sets_max_pct": [
+      "constant sets compared at eps_g = 0.50",
+      "Eisfeld and Schnitzlein's k2 read as 0.77 (their cylinders)"
+    ],
     "ergun_isolated_Re1_pct": [
       "3/4 -> 1",
       "C_D offset 0.63 -> 0.44",
@@ -1288,6 +1683,59 @@
       "scan to Re_m = 1e14, where the radicand cancels",
       "scan cut at Re_m = 1e2"
     ],
+    "hybrid_jump_ratio_Re0": [
+      "Wen and Yu's exponent read as 4.7",
+      "switch at a solids fraction of 0.3"
+    ],
+    "hybrid_jump_ratio_Re1": [
+      "Wen and Yu's exponent read as 4.7",
+      "switch at a solids fraction of 0.3"
+    ],
+    "hybrid_jump_ratio_Re10": [
+      "Wen and Yu's exponent read as 4.7",
+      "switch at a solids fraction of 0.3"
+    ],
+    "hybrid_jump_ratio_Re100": [
+      "Wen and Yu's exponent read as 4.7",
+      "switch at a solids fraction of 0.3"
+    ],
+    "dns_over_ergun_min": [
+      "simulation laws compared at eps_g = 0.50",
+      "simulation laws compared at ten times the Re_m",
+      "viscous factor 10 of the simulation laws read as 1.0, Tenneti's 5.81 as 0.581",
+      "sign of the first inertial term of Tang's law reversed"
+    ],
+    "dns_over_ergun_max": [
+      "simulation laws compared at eps_g = 0.50",
+      "simulation laws compared at ten times the Re_m",
+      "viscous factor 10 of the simulation laws read as 1.0, Tenneti's 5.81 as 0.581",
+      "sign of the first inertial term of Tang's law reversed"
+    ],
+    "dns_over_syamlal_obrien_min": [
+      "simulation laws compared at eps_g = 0.50",
+      "simulation laws compared at ten times the Re_m",
+      "viscous factor 10 of the simulation laws read as 1.0, Tenneti's 5.81 as 0.581",
+      "C_D offset 0.63 -> 0.44 in Syamlal-O'Brien",
+      "sign of the first inertial term of Tang's law reversed"
+    ],
+    "dns_over_syamlal_obrien_max": [
+      "simulation laws compared at eps_g = 0.50",
+      "simulation laws compared at ten times the Re_m",
+      "viscous factor 10 of the simulation laws read as 1.0, Tenneti's 5.81 as 0.581",
+      "C_D offset 0.63 -> 0.44 in Syamlal-O'Brien",
+      "sign of the first inertial term of Tang's law reversed"
+    ],
+    "so_drag_minimum_over_stokes_eps044": [
+      "simulation laws compared at eps_g = 0.50",
+      "C_D offset 0.63 -> 0.44 in Syamlal-O'Brien"
+    ],
+    "so_drag_minimum_Re_m_eps044": [
+      "simulation laws compared at eps_g = 0.50",
+      "C_D offset 0.63 -> 0.44 in Syamlal-O'Brien"
+    ],
+    "laws_that_fall_with_Re": [
+      "sign of the first inertial term of Tang's law reversed"
+    ],
     "check1_Vrm_unity_identity": [
       "outer 0.5 -> 0.55",
       "0.12 -> 0.10 in the cross term",
@@ -1327,9 +1775,6 @@
     "check2_constant_readings_seen": [
       "constants read differently on the two sides"
     ],
-    "check3_readings_one_unit_apart": [
-      "alternative bridge with a wrong power of eps_g (eps^2 V)"
-    ],
     "check3_index_bias_pct_eps045": [
       "A exponent 4.14 -> 4.65",
       "A exponent 4.14 -> 4.00",
@@ -1337,7 +1782,7 @@
       "B prefactor 0.8 -> 1.0",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
@@ -1348,7 +1793,7 @@
       "B prefactor 0.8 -> 1.0",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
@@ -1359,18 +1804,7 @@
       "B prefactor 0.8 -> 1.0",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
-      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
-      "Table VI: the n_0 column read one row low"
-    ],
-    "check3_alt_reading_bias_pct_eps045": [
-      "A exponent 4.14 -> 4.65",
-      "A exponent 4.14 -> 4.00",
-      "dense B exponent 1.28 -> 1.39",
-      "B prefactor 0.8 -> 1.0",
-      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
-      "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
@@ -1381,7 +1815,7 @@
       "B prefactor 0.8 -> 1.0",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
@@ -1392,7 +1826,7 @@
       "B prefactor 0.8 -> 1.0",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
@@ -1403,18 +1837,7 @@
       "B prefactor 0.8 -> 1.0",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
-      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
-      "Table VI: the n_0 column read one row low"
-    ],
-    "check3_alt_reading_bias_pct_eps050": [
-      "A exponent 4.14 -> 4.65",
-      "A exponent 4.14 -> 4.00",
-      "dense B exponent 1.28 -> 1.39",
-      "B prefactor 0.8 -> 1.0",
-      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
-      "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
@@ -1423,11 +1846,11 @@
       "A exponent 4.14 -> 4.00",
       "dilute B exponent 2.65 -> 2.39",
       "dilute B exponent 2.65 -> 1.65",
-      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: 3 crossings of n_0 = 3.76)",
+      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: expected one root on [0.45, 0.95]: 2 roots: multiplicity, report all of them)",
       "switch voidage 0.85 -> 0.95",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
@@ -1436,11 +1859,11 @@
       "A exponent 4.14 -> 4.00",
       "dilute B exponent 2.65 -> 2.39",
       "dilute B exponent 2.65 -> 1.65",
-      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: 3 crossings of n_0 = 3.76)",
+      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: expected one root on [0.45, 0.95]: 2 roots: multiplicity, report all of them)",
       "switch voidage 0.85 -> 0.95",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
@@ -1449,28 +1872,107 @@
       "A exponent 4.14 -> 4.00",
       "dilute B exponent 2.65 -> 2.39",
       "dilute B exponent 2.65 -> 1.65",
-      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: 3 crossings of n_0 = 3.76)",
+      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: expected one root on [0.45, 0.95]: 2 roots: multiplicity, report all of them)",
       "switch voidage 0.85 -> 0.95",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
-    "check3_alt_reading_bias_pct_eps095": [
+    "check3_velocity_bias_pct_eps045": [
       "A exponent 4.14 -> 4.65",
       "A exponent 4.14 -> 4.00",
-      "dilute B exponent 2.65 -> 2.39",
-      "dilute B exponent 2.65 -> 1.65",
-      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: 3 crossings of n_0 = 3.76)",
-      "switch voidage 0.85 -> 0.95",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
-    "check3_alt_reading_bias_pct_eps085": [
+    "check3_velocity_rms_pct_eps045": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_bias_pct_eps050": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_rms_pct_eps050": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_bias_pct_eps060": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "switch voidage 0.85 -> 0.55",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_rms_pct_eps060": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "switch voidage 0.85 -> 0.55",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_bias_pct_eps070": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "switch voidage 0.85 -> 0.55",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_rms_pct_eps070": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "switch voidage 0.85 -> 0.55",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_bias_pct_eps085": [
       "A exponent 4.14 -> 4.65",
       "A exponent 4.14 -> 4.00",
       "dense B exponent 1.28 -> 1.39",
@@ -1479,16 +1981,119 @@
       "switch voidage 0.85 -> 0.55",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
-    "check3_viscous_index_vs_RZ_pct": [
+    "check3_velocity_rms_pct_eps085": [
       "A exponent 4.14 -> 4.65",
       "A exponent 4.14 -> 4.00",
-      "Richardson-Zaki viscous asymptote read as 4.50"
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "switch voidage 0.85 -> 0.80",
+      "switch voidage 0.85 -> 0.55",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
     ],
-    "check3_alt_reading_viscous_index_vs_RZ_pct": [
+    "check3_velocity_bias_pct_eps095": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dilute B exponent 2.65 -> 2.39",
+      "dilute B exponent 2.65 -> 1.65",
+      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: expected one root on [0.45, 0.95]: 2 roots: multiplicity, report all of them)",
+      "switch voidage 0.85 -> 0.95",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_rms_pct_eps095": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dilute B exponent 2.65 -> 2.39",
+      "dilute B exponent 2.65 -> 1.65",
+      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: expected one root on [0.45, 0.95]: 2 roots: multiplicity, report all of them)",
+      "switch voidage 0.85 -> 0.95",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_ratio_min_eps045": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_ratio_max_eps045": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_ratio_without_eps_g_min_eps045": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_ratio_without_eps_g_max_eps045": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_ratio_without_eps_g_min_eps060": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "switch voidage 0.85 -> 0.55",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_ratio_without_eps_g_max_eps060": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "switch voidage 0.85 -> 0.55",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_error_smallest_at_eps095": [
+      "B prefactor 0.8 -> 1.0",
+      "switch voidage 0.85 -> 0.95",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_viscous_index_vs_RZ_pct": [
       "A exponent 4.14 -> 4.65",
       "A exponent 4.14 -> 4.00",
       "Richardson-Zaki viscous asymptote read as 4.50"
@@ -1500,7 +2105,7 @@
       "B prefactor 0.8 -> 1.0",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
@@ -1511,20 +2116,20 @@
       "B prefactor 0.8 -> 1.0",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
       "0.06 and 0.12 a decimal place out",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
       "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
     "check3_rows_above_eps095": [
-      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: 3 crossings of n_0 = 3.76)",
+      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: expected one root on [0.45, 0.95]: 2 roots: multiplicity, report all of them)",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)"
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)"
     ],
     "check3_bias_falls_between_voidages": [
       "dense B exponent 1.28 -> 1.39",
       "dilute B exponent 2.65 -> 2.39",
       "dilute B exponent 2.65 -> 1.65",
-      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: 3 crossings of n_0 = 3.76)",
+      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: expected one root on [0.45, 0.95]: 2 roots: multiplicity, report all of them)",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)"
     ],
     "check3_all_rows_above_from_eps": [
@@ -1533,6 +2138,17 @@
       "dense B exponent 1.28 -> 1.39",
       "B prefactor 0.8 -> 1.0",
       "0.06 and 0.12 a decimal place out",
+      "Table VI: the n_0 column read one row low"
+    ],
+    "check3_velocity_bias_lowest_eps": [
+      "A exponent 4.14 -> 4.65",
+      "A exponent 4.14 -> 4.00",
+      "dense B exponent 1.28 -> 1.39",
+      "B prefactor 0.8 -> 1.0",
+      "switch voidage 0.85 -> 0.55",
+      "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)",
+      "0.06 and 0.12 a decimal place out",
+      "Table VI: Re column of the eleventh row read 1.82 instead of 18.2",
       "Table VI: the n_0 column read one row low"
     ],
     "check3_readings_invisible_at_eps050": [
@@ -1935,12 +2551,11 @@
       "effects measured with the gas viscosity a decimal place out",
       "effects measured on the eight rows without the coarsest cut"
     ],
-    "check4_route_gap_points": [
-      "effects measured with the A exponent 4.65",
+    "check4_ergun_k1_carman_points": [
       "effects measured with the gas viscosity a decimal place out",
       "effects measured on the eight rows without the coarsest cut"
     ],
-    "check4_route_gap_over_refit": [
+    "check4_route_gap_points": [
       "effects measured with the A exponent 4.65",
       "effects measured with the gas viscosity a decimal place out",
       "effects measured on the eight rows without the coarsest cut"
@@ -1959,6 +2574,36 @@
       "effects measured with the A exponent 4.65",
       "effects measured with the gas viscosity a decimal place out",
       "effects measured on the eight rows without the coarsest cut"
+    ],
+    "check4_ergun_dev_pct_second_coarsest": [
+      "sensitivities with Ergun on A1.1's refitted constants"
+    ],
+    "check4_ergun_dev_pct_coarsest": [
+      "sensitivities with Ergun on A1.1's refitted constants"
+    ],
+    "check4_ergun_bias_pct_projected_phi090": [
+      "sensitivities with Ergun on A1.1's refitted constants",
+      "sensitivities with a sphericity of 0.95 for 0.90 and Carman's constant read as 150"
+    ],
+    "check4_ergun_bias_pct_k1_carman": [
+      "sensitivities with Ergun on A1.1's refitted constants",
+      "sensitivities with a sphericity of 0.95 for 0.90 and Carman's constant read as 150"
+    ],
+    "check4_size_cut_erasing_ergun_bias_pct": [
+      "sensitivities with Ergun on A1.1's refitted constants"
+    ],
+    "check4_size_cut_erasing_syamlal_obrien_bias_pct": [
+      "sensitivities with the C_D slope 4.8 -> 4.0",
+      "sensitivities with the A exponent 4.65"
+    ],
+    "check4_size_cut_erasing_richardson_zaki_bias_pct": [
+      "sensitivities with the C_D slope 4.8 -> 4.0",
+      "sensitivities on Table VI read one row low"
+    ],
+    "check4_ergun_least_bias_from_eps": [
+      "sensitivities with Ergun on A1.1's refitted constants",
+      "sensitivities with the C_D slope 4.8 -> 4.0",
+      "sensitivities on Table VI read one row low"
     ],
     "check5_tableVI_logn0_residual": [
       "n_0 of the fifth row read 41.7 instead of 4.17",
@@ -2019,9 +2664,13 @@
       "dense B exponent 1.28 -> 0.40 (no admissible root on the whole range: expected one root on [0.001, 1]: no sign change in the scanned range)"
     ],
     "check3_all_rows_above_from_eps": [
-      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: the implied index is below n_0 = 41.7 at eps_g = 0.99)",
-      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: 3 crossings of n_0 = 3.76)",
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: expected one root on [0.45, 0.95]: 2 roots: multiplicity, report all of them)",
       "outer 0.5 -> 0.55 (no admissible root on the whole range: the implied index is below n_0 = 4.52 at eps_g = 0.99)"
+    ],
+    "check3_velocity_bias_lowest_eps": [
+      "Table VI: n_0 of the fifth row read 41.7 instead of 4.17 (no admissible root on the whole range: expected one root on [0.45, 0.95]: no sign change in the scanned range)",
+      "dilute branch deleted (B = 1 above the switch) (no admissible root on the whole range: expected one root on [0.45, 0.95]: 2 roots: multiplicity, report all of them)"
     ],
     "check4_eps_erasing_ergun_bias": [
       "d_sv taken as mm, not um -> cm (x10) (no admissible root on the whole range: expected one root on [0.2, 0.9]: no sign change in the scanned range)",
