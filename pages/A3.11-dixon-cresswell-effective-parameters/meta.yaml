@@ -38,8 +38,8 @@ origin_not_consulted:
     container: "Chemeca '70, as cited by Dixon and Cresswell (1979)"
     note: "Not consulted. The paper credits it with the two-phase model without axial conduction and its exact solution (p. 665) and with the estimate of the solid/wall coefficient (Eq. 34), which is used as the paper prints it."
 
-pymrm_min_version: "3.4.0"
-runtime_seconds: 62
+pymrm_min_version: "3.4.1"
+runtime_seconds: 61
 datasets:
   - dixon-1979-table1.csv
   - dixon-1979-fig5-symbols.csv
@@ -62,8 +62,8 @@ adds: >
   support the orders and the crossings.
 
 agreement: >
-  The worked cases of p. 675 are reproduced, apart from the perturbation line of case (2). The measurements
-  in the paper lie with its formulas: the radial Peclet numbers of Fig. 5 (digitised) follow Eq. 24 and not
+  The worked cases of p. 675 are reproduced, apart from the perturbation line of case (2). The radial Peclet
+  numbers the paper fitted to its measurements (Fig. 5, digitised) lie with its formulas: they follow Eq. 24 and not
   the deep full two-phase bed with the same inputs, and the range printed for the measured Biot numbers
   (p. 671) holds Eq. 36 and none of the page's full-bed values with an infinite solid/wall Biot number. The
   values are printed on the page and checked by CI.
@@ -73,5 +73,5 @@ caveats: >
   apparent parameters rest on the page's definition of the fit (CHOSEN, rerun with other weights and depths);
   the factor on the Biot number depends on the depth. The
   comparison with Fig. 5 rests on digitised symbols and on one set of correlations with an infinite
-  solid/wall Biot number, which the paper does not measure and recommends because Eq. 24 then agrees best
-  with these same data (p. 670).
+  solid/wall Biot number, which the paper does not measure; it finds the best agreement with these same data
+  there and, without data on the coefficient, recommends that value (p. 670).

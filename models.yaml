@@ -2484,8 +2484,8 @@ models:
       one-phase bed whose radial conductivity and wall Biot number Dixon and Cresswell derived from it by
       matching one-point collocation solutions. The page checks the paper's two worked cases, asks
       which of the two effective parameters takes up the contact between solid and wall when both models
-      are solved without that approximation, sets both against the radial Peclet numbers the paper measured, and repeats its
-      comparison of two ways to reduce measured temperatures to a Biot number.
+      are solved without that approximation, sets both against the radial Peclet numbers the paper fitted to its measurements, and re-derives
+      the reduction of Yagi and Wakao from the printed ratios and sets it against the printed least-squares Biot numbers.
     section: A
     status: planned
     tier: T1
