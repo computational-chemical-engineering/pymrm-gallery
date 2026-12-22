@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed reverse rate constants and the catalyst that remembers"
-# description: "A bed with periodic flow reversal and a vanadium catalyst with its own dynamics: the printed rate constants imply an equilibrium constant about five times too high; repaired from the paper's own profiles they give its table of model variants, and show when the memory of the catalyst costs conversion."
+# title: "Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed rate constants and the catalyst that remembers"
+# description: "A bed with periodic flow reversal and a vanadium catalyst with its own dynamics: the printed rate constants imply an equilibrium constant about five times too high; a repair read from the paper's own profiles comes close to its table of model variants, and shows when the memory of the catalyst costs conversion and when it gains."
 # categories: [sec:D, struct:S4, struct:S10, struct:S5, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
 #
-# # Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed reverse rate constants and the catalyst that remembers
+# # Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed rate constants and the catalyst that remembers
 #
 # **Catalog ID:** `D3.10` · **Structures:** `S4`, `S10`, `S5` · **Tier:** T1
 #
@@ -162,7 +162,7 @@ def say(text, **v):
 # - the rule at $\Theta^*$ is smoothed over 5 K;
 # - the feed carries 10⁻⁴ SO3. Without any SO3, "no reaction, all vanadium as V(4+)" solves the quasi-steady equations exactly, and the
 #   active state branches off from it;
-# - quasi-steady rows keep 5 % of their inertia, for the same reason;
+# - quasi-steady rows keep 5 % of their inertia on 120 cells and 1 % on 200 cells, for the same reason;
 # - $\theta_4 = 0$ in the variants without step IV;
 # - $V_0$ = 0.022414 m³/mol and the digits of the gas constant.
 
@@ -170,33 +170,34 @@ def say(text, **v):
 # ## The data
 #
 # Table 2 is transcribed. Points of Figs. 3 to 6 and 11 to 13 are DIGITISED. **All of them are computed results of the paper.** Four
-# digitised readings enter a result (R2); all other points are comparisons. Four files hold results of an independent
-# program (box scheme on nodes, no pymrm): check values, a grid refinement and two sets of scores. Two files hold cyclic states computed with
-# this page's `model.py` by `variant_sets.py`, because repeating them here would take about 20 minutes.
+# digitised readings enter a result (R2); all other points are comparisons. Five files hold results of an independent
+# program (box scheme on nodes, no pymrm): check values, a grid refinement, the runs of Fig. 11 and two sets of scores. Three files hold results for cyclic states computed with
+# this page's `model.py` by `variant_sets.py`, because repeating them here would take about an hour.
 #
 # The same paper shows more results of these runs. Scored here: Table 2, Fig. 11 at 20 to 120 min, Fig. 12 lines 1 and 1',
-# Fig. 13 at $\kappa$ = 1, the front in Fig. 4(b), the SO3 breakthrough of line 3 in Fig. 3(a). Not scored: the cyclic
-# profiles in Figs. 4(d), 5(e) to (h) and 6(d) to (f); Figs. 7 to 10 (Fig. 7 states a half-cycle of 10 min); Fig. 12 at longer space
+# Fig. 13 at $\kappa$ = 1, the front in Fig. 4(b), the SO3 breakthrough and peak of line 3 in Fig. 3(a), the coverages in the middle of
+# the bed in Figs. 5(e) to (h) and the outlet SO3 in Fig. 6(f). Not scored: the rest of the cyclic profiles in Figs. 4(d), 5(e) to (h) and 6(d) to (f); Figs. 7 to 10 (Fig. 7 states a half-cycle of 10 min); Fig. 12 at longer space
 # times and Fig. 13 at other $\kappa$; Fig. 14 (a feed with 0.9 % SO2). Lines 1 and 2 of Fig. 3 (no $\Theta^*$ rule, and
 # $\Theta^*$ = 400 °C) are not reproduced here.
 
 # %%
 FILES = ["bunimovich-1995-table2", "bunimovich-1995-steady-exit", "bunimovich-1995-fig11", "bunimovich-1995-shared-runs",
-         "bunimovich-1995-front-breakthrough", "refit-scores", "reading-scores", "variant-sets",
-         "convergence-series", "check-route-series", "check_values"]
+         "bunimovich-1995-front-breakthrough", "bunimovich-1995-cyclic-readings", "refit-scores", "reading-scores", "variant-sets", "midbed-coverages",
+         "convergence-series", "check-route-series", "check-route-periods", "check_values"]
 D = {f: load_data(f + ".csv", page=PAGE) for f in FILES}
-for f in FILES[:5]:
+for f in FILES[:6]:
     print(load_meta(f + ".csv", page=PAGE)["title"])
 TABLE2, FIG11, SETS = D["bunimovich-1995-table2"], D["bunimovich-1995-fig11"], D["variant-sets"]
 PX, PT = TABLE2.conversion_pct.to_numpy(float), TABLE2.tmax_C.to_numpy(float)
 READ = D["bunimovich-1995-steady-exit"].set_index("quantity")["value"]
 FRONT = D["bunimovich-1995-front-breakthrough"]
+CYC = D["bunimovich-1995-cyclic-readings"].set_index("quantity")["value"]
 CHECK = D["check_values"].set_index("name")
 
 
-def stored(name, x1=0.06, cycle=40, cells=120):
-    """Conversion and maximum temperature of a stored set, in the order of the variants."""
-    q = SETS[(SETS["set"] == name) & (SETS.x1_in == x1) & (SETS.cycle_min == cycle) & (SETS.cells == cells)]
+def stored(name, x1=0.06, cycle=40, cells=120, plain=False):
+    """Conversion and maximum temperature of a stored set, in the order of the variants; plain: 200 cells with the baseline settings."""
+    q = SETS[(SETS["set"] == name) & (SETS.x1_in == x1) & (SETS.cycle_min == cycle) & (SETS.cells == cells) & ((SETS.steps == 60) == plain)]
     return q.sort_values("variant")[["conversion_pct", "tmax_C"]].to_numpy().T
 
 
@@ -214,18 +215,20 @@ def fig11(x1, model, cycle):
 #
 # - **Gas.** $\partial/\partial\xi$ is assembled once from `construct_convflux_upwind`, `construct_grad` and `construct_div`:
 #   the inlet value is the feed, the outlet is `{"outflow": True}`. $T$, $x_1$ and $x_2$ use linear upwind face values (second order);
-#   $x_3$ uses first-order upwind, which keeps it positive. The gas layer behind the inlet is
+#   $x_3$ uses first-order upwind on the baseline grid, which keeps it positive, and linear upwind on 200 cells. The gas layer behind the inlet is
 #   thinner than a cell; the first interior face treats the feed as the value of a cell before the bed (CHOSEN).
 # - **Local terms.** Rates, film exchange and the mass terms couple the fields within a cell: `NumJac((n, 9))`.
 # - **Time.** Two-stage SDIRK of second order, L-stable. `newton` solves each stage; a stage that does not
 #   converge is never accepted, the step is halved. An iteration that runs away is stopped, and a root far outside
 #   the physical range (coverages near -1 occur) is refused as well. The outlet averages use the stage weights, so what leaves the bed and what
 #   the solid stores balance to round-off.
-# - **Variants.** The quasi-steady variants multiply the inertia of the rows (15) or (16) by 0.05; the equations stay the same.
-# - **Grid.** 120 cells and 48 steps per half-cycle, unless 200 cells and 60 steps are named. What that costs is measured under Validation.
+# - **Variants.** The quasi-steady variants multiply the inertia of the rows (15) or (16) by 0.05, on 200 cells by 0.01; the equations stay the same.
+# - **Grid.** The baseline has 120 cells and 48 steps per half-cycle. States named "200 cells" have 80 steps (160 for cycles of 80 and 120 min) and the finer settings named above.
+#   What the baseline costs is measured under Validation.
 # - **Cycle.** The fixed point of "one half-cycle, then flip" is found with Anderson acceleration, and tested on the
 #   flipped temperature profile (change below 0.03 K). Variant 1 starts from a uniform hot bed, all others from its cyclic state. Only cycles that
-#   repeat after one flip are sought.
+#   repeat after one flip are sought. The independent program also found a second state from a lopsided start, which alternates between two different half-cycles;
+#   the test on the flipped profile excludes it, and it is not studied here.
 
 # %%
 _t0 = time.time()
@@ -235,13 +238,13 @@ K_BAL = M.scaled(M.K_PRINTED, F_BAL, (4, 5, 6))
 BASE = M.Case(k=K_REP)
 RUN = {("rep", 1): M.solve(BASE, keep=True)}
 S1 = RUN["rep", 1]["start"]
-for i in range(2, 8):
+for i in range(2, 5):
     RUN["rep", i] = M.solve(BASE.variant(i), S1)
 RUN["printed", 1] = M.solve(replace(BASE, k=M.K_PRINTED), S1)
 RUN["balanced", 1] = M.solve(replace(BASE, k=K_BAL), S1)
 RUN["series"] = M.solve(V.series_case(*V.SERIES[0]), RUN["balanced", 1]["start"])
 RUN["solid"] = M.solve(replace(BASE, cap=265.0 * (1 - 0.4)), S1, keep=True)
-RUN["fine"] = M.solve(replace(BASE, n=200, nt=60), S1, keep=True)
+RUN["fine"] = M.solve(replace(BASE, **V.FINE), S1, keep=True)
 RUN["coarse"] = M.solve(replace(BASE, n=60, nt=24), S1)
 RUN["first order"] = M.solve(replace(BASE, first_order=True), S1)
 T_SOLVE = time.time() - _t0
@@ -251,7 +254,7 @@ print(f"{len(RUN)} cyclic states, {sum(r['stages'] for r in RUN.values())} impli
 # %% [markdown]
 # Before the first result, every function is compared with a table of values from an independent program. It marches along the
 # gas node by node with the trapezoidal rule and solves five equations per node, so it shares the equations with the page but not
-# the discretisation, the solver or the code. Variants 2 to 7 of the printed and balanced sets and the runs at 3 and 9 % SO2 come from the stored file.
+# the discretisation, the solver or the code. Variants 5 to 7 of the repaired set, 2 to 7 of the printed and balanced sets and the runs at 3 and 9 % SO2 come from the stored file.
 #
 # **Tolerances widened after a miss.** The planned tolerances were 1 % in conversion and 2.5 % in $T_{max}$. The repaired set meets them. Five of the 28 rows of the
 # printed and balanced sets did not, because the coarse grid of this page is less accurate there, so all 28 rows now have 3 % and 3.5 %. The values were not changed. In exchange the page
@@ -260,7 +263,8 @@ print(f"{len(RUN)} cyclic states, {sum(r['stages'] for r in RUN.values())} impli
 # %%
 def sets_XT():
     """Conversion and Tmax of the seven variants for each set; variant 1 is always solved on this page."""
-    out = {"plateau": np.array([[RUN["rep", i][q] for i in range(1, 8)] for q in ("X", "Tmax")])}
+    out = {"plateau": stored("repaired")}
+    out["plateau"][:, :4] = [[RUN["rep", i][q] for i in range(1, 5)] for q in ("X", "Tmax")]
     for name in ("printed", "balanced"):
         a = stored(name)
         a[:, 0] = RUN[name, 1]["X"], RUN[name, 1]["Tmax"]
@@ -323,25 +327,30 @@ def second(name, i, u="X_pct", x=""):
 
 # %%
 KP_RATIO = {T: M.kp_rates(M.K_PRINTED, T) / M.kp_froment(T) for T in (693.15, 770.0, 873.15)}
-FINE = {n: stored(n, cells=200) for n in ("repaired", "printed")}
+FINE = {n: stored(n, cells=200) for n in ("repaired", "printed", "balanced", "balanced4", "factor3.6", "forward", "k-1 x32")}
 FINE_X = {x: stored("repaired", x1=x, cells=200) for x in (0.03, 0.09)}
 SCORE = {n: M.rms(*FINE[n], PX, PT) for n in FINE}                         # 200 cells
 SCORE120 = {"repaired": M.rms(*XT["plateau"], PX, PT), "printed": M.rms(*XT["printed"], PX, PT),
             "balanced": M.rms(*XT["balanced"], PX, PT),
-            **{n: M.rms(*stored(n), PX, PT) for n in ("balanced4", "factor3.6", "forward")}}
+            **{n: M.rms(*stored(n), PX, PT) for n in ("balanced4", "factor3.6", "forward", "k-1 x32")}}
 RATIO = np.array(K_REP[4:]) / np.array(M.K_PRINTED[4:])
 DX3, DX9 = (float(FINE_X[x][0, 0] - FINE_X[x][0, 1]) for x in (0.03, 0.09))
 P3 = fig11(0.03, "dynamic", 40)
-say("**Before you use a set of forward and reverse rate constants, compute the equilibrium constant that they imply: one line of arithmetic "
-    "shows that Table 1 of this paper implies a $K_p$ <<r:.1f>> times the thermodynamic one at 497 °C. With 6 % SO2 and a 40 min cycle, "
-    "the constants as printed miss the paper's own table of seven model variants by <<px:.1f>> conversion points and <<pt:.0f>> K (rms). "
-    "Reverse constants read from four points of the paper's steady-state profiles, <<lo:.1f>> to <<hi:.1f>> times larger, bring this to "
-    "<<rx:.1f>> points and <<rt:.0f>> K, but the repair is not unique: one factor of 3.6 on all four also comes within the paper's own scatter. "
-    "With the repaired constants and a 40 min cycle, a catalyst that remembers its state converts less than a quasi-steady one at 3 % SO2 "
-    "(<<d3:+.1f>> points) and slightly more at 9 % (<<d9:+.1f>>), as in the paper's figures. Not reproduced: the change of sign that the paper shows for 6 % SO2 at a "
-    "cycle of about 40 min, and the maximum temperature at 3 % (<<t3:.0f>> °C against <<q3:.0f>> °C).**",
+F11 = FIG11.assign(page_X=np.nan, page_T=np.nan)                            # every point of Fig. 11 beside the 200-cell state
+for j, q in F11.iterrows():
+    F11.loc[j, ["page_X", "page_T"]] = stored("repaired", q.x1_in, q.cycle_min, 200)[:, 0 if q.model == "dynamic" else 1]
+_dx, _dt = F11.page_X - F11.conversion_pct, F11.page_T - F11.tmax_C
+F11_ALL = dict(n=len(F11), mean=float(_dx.mean()), X=float(np.sqrt((_dx ** 2).mean())), T=float(np.sqrt((_dt ** 2).mean())), nT=int(_dt.notna().sum()),
+               low=float(_dx.min()))
+say("**Compute the equilibrium constant that a set of forward and reverse rate constants implies before you use it: Table 1 of this paper implies a $K_p$ "
+    "<<r:.2f>> times the thermodynamic one at 497 °C. With the printed constants the model misses the paper's own table of seven variants by <<px:.1f>> conversion points "
+    "and <<pt:.0f>> K (rms; 6 % SO2, 40 min cycle). Reverse constants <<lo:.1f>> to <<hi:.1f>> times larger, four numbers read from one steady-state line of the paper's own "
+    "figures, reduce this to <<rx:.1f>> points and <<rt:.0f>> K, but conversions stay <<m:.1f>> points above its Fig. 11 on average. This repair is not unique, and which constant is "
+    "misprinted is not known. At a 40 min cycle a catalyst with memory converts <<d3:.1f>> points less than a quasi-steady one at 3 % SO2 and <<d9:.1f>> more at 9 %, "
+    "as in the paper; its gain at 6 % for longer cycles is not reproduced.**\n\n"
+    "These conversions and temperatures come from states on 200 cells that are stored with the page (`variant_sets.py`). One of them is solved again here and compared (Validation).",
     r=KP_RATIO[770.0], px=SCORE["printed"][0], pt=SCORE["printed"][1], lo=RATIO.min(), hi=RATIO.max(),
-    rx=SCORE["repaired"][0], rt=SCORE["repaired"][1], d3=DX3, d9=DX9, t3=FINE_X[0.03][1, 0], q3=P3[1])
+    rx=SCORE["repaired"][0], rt=SCORE["repaired"][1], m=F11_ALL["mean"], d3=-DX3, d9=DX9)
 
 # %% [markdown]
 # ### R1. The equilibrium constant in Table 1
@@ -353,6 +362,8 @@ say("**Before you use a set of forward and reverse rate constants, compute the e
 # The reference is $K_p = \exp(11300/T - 10.68)$ atm$^{-1/2}$ (Froment, Bischoff and De Wilde 2011, p. 523).
 
 # %%
+REFIT = D["refit-scores"]
+T420 = REFIT[REFIT.input == "all constants at 420 C"].iloc[0]
 SCALE_X = max(abs(PX[0] - fig11(0.06, "dynamic", 40)[0]), abs(PX[1] - fig11(0.06, "quasi-steady", 40)[0]))
 SCALE_T = max(abs(PT[0] - fig11(0.06, "dynamic", 40)[1]), abs(PT[1] - fig11(0.06, "quasi-steady", 40)[1]))
 say("| temperature | Table 1 | Froment et al. | ratio | repaired (R2) over Froment |\n|---|---|---|---|---|\n"
@@ -362,7 +373,10 @@ say("| temperature | Table 1 | Froment et al. | ratio | repaired (R2) over Frome
     "reference <<h:.1f>>. So the constants at 770 K do not fit together, not the energies. The page cannot tell which of them is misprinted.\n\n"
     "What it means for one adiabatic bed fed at 420 °C, long enough to reach equilibrium: <<xp:.1f>> % conversion and <<tp:.1f>> °C with Table 1, "
     "<<xb:.1f>> % and <<tb:.1f>> °C with $K_p$ of Froment. The paper's own steady state at this inlet (line 1 of Figs. 4 and 6, DIGITISED) ends at "
-    "<<xf:.1f>> % and <<tf:.0f>> °C. Its figures therefore belong to other constants than its table.",
+    "<<xf:.1f>> % and <<tf:.0f>> °C. Its figures therefore belong to other constants than its table.\n\n"
+    "The paper takes the constants from Ivanov and Balzhinimaev (1987) (p. 568), not consulted here. Read as constants at 420 °C, where they would obey $K_p$, they still miss Table 2 by "
+    "<<x4:.1f>> points and <<t4:.0f>> K (independent program, 121 nodes).",
+    x4=T420.rms_X_points, t4=T420.rms_T_K,
     q=M.Q_TOTAL, h=11300 * M.R, xp=100 * EXIT["printed"][0], tp=EXIT["printed"][1] - M.KELVIN, xb=100 * EXIT["balance"][0],
     tb=EXIT["balance"][1] - M.KELVIN, xf=100 * (1 - READ["x1_so2"] / 0.06), tf=READ["temperature_C"])
 
@@ -427,11 +441,12 @@ fig.tight_layout()
 plt.show()
 
 # %%
+SO3_PEAK = 6 * float(RUN["fine"]["outs"][:, 3].max())
 say("The outlet SO3 is not steady: the cool outlet end first absorbs it, and when the heat arrives it is released, so that the outlet carries up to "
-    "<<m:.1f>> % SO3 with 6 % SO2 in the feed.\n\n**Table 2 (6 % SO2, 40 min).** The yardstick is the paper itself: Table 2 and Fig. 11 show the same two runs "
+    "<<m:.1f>> % SO3 with 6 % SO2 in the feed. The paper draws a lower peak: <<p3:.1f>> % in Fig. 3(a), line 3, and about <<p6:.1f>> % at the outlet in Fig. 6(f) (DIGITISED).\n\n**Table 2 (6 % SO2, 40 min).** The yardstick is the paper itself: Table 2 and Fig. 11 show the same two runs "
     "(variants 1 and 2) and differ by up to <<sx:.2f>> points and <<st:.0f>> K. The rules below use 1.9 points and 11 K; they were set when "
     "approximate results of an independent program were known. They are statements about this table, not blind predictions.",
-    m=6 * r["outs"][:, 3].max(), sx=SCALE_X, st=SCALE_T)
+    m=SO3_PEAK, p3=100 * CYC["so3_outlet_peak"], p6=100 * CYC["so3_outlet_end_profile"], sx=SCALE_X, st=SCALE_T)
 lines = ["| variant | 1 | 2 | 3 | 4 | 5 | 6 | 7 | rms gap |", "|---|---|---|---|---|---|---|---|---|"]
 for lab, a in (("Table 2, conversion %", PX), ("repaired, 200 cells", FINE["repaired"][0]), ("repaired, 120 cells", XT["plateau"][0]),
                ("printed, 200 cells", FINE["printed"][0]), ("Table 2, $T_{max}$ °C", PT), ("repaired, 200 cells", FINE["repaired"][1]),
@@ -447,37 +462,87 @@ F11_T = np.array([fig11(0.06, m, 40)[1] for m in ("dynamic", "quasi-steady")])
 FIG11_SCORE = M.rms(FINE["repaired"][0, :2], FINE["repaired"][1, :2], F11_X, F11_T)
 say("Grid error of these levels: on 200 cells the repaired set differs from the independent program by up to <<gx:.1f>> points and <<gt:.0f>> K; from 120 to 200 cells it "
     "moves by up to <<mx:.1f>> points and <<mt:.0f>> K.\n\nThe repaired set is inside the yardstick (<<a:.1f>> points and <<b:.1f>> K), the printed set is not (<<c:.1f>> and <<d:.0f>>). "
-    "**Against the same two runs as drawn in Fig. 11 the repaired set scores <<e:.1f>> points and <<f:.0f>> K, <<v>>**: Fig. 11 has lower conversions than Table 2.\n\n"
+    "**Against the same two runs as drawn in Fig. 11 the repaired set scores <<e:.1f>> points and <<f:.0f>> K, <<v>>**: Fig. 11 has lower conversions than Table 2. "
+    "Over all <<n:d>> points of Fig. 11 (3, 6 and 9 % SO2, cycles of 20 to 120 min) the rms gap is <<ax:.1f>> points and <<at:.0f>> K (<<nt:d>> temperatures), and the page's conversion is "
+    "<<am:.1f>> points higher on average<<hi>>.\n\n"
     "How independent is this? The four readings come from a steady state without reversal, fed at 420 °C; Table 2 is a cyclic state fed at 50 °C. "
     "No number of Table 2 entered the readings. But both come from one model, and Table 2 served to choose between moving the reverse and the forward constants.",
+    n=F11_ALL["n"], ax=F11_ALL["X"], at=F11_ALL["T"], nt=F11_ALL["nT"], am=F11_ALL["mean"], hi=" and higher at every point" if F11_ALL["low"] > 0 else "",
     gx=GRID_X, gt=GRID_T, mx=np.abs(FINE["repaired"][0] - XT["plateau"][0]).max(), mt=np.abs(FINE["repaired"][1] - XT["plateau"][1]).max(),
     a=SCORE["repaired"][0], b=SCORE["repaired"][1], c=SCORE["printed"][0], d=SCORE["printed"][1], e=FIG11_SCORE[0], f=FIG11_SCORE[1],
     v="outside the yardstick for conversion" if FIG11_SCORE[0] > 1.9 else "inside it")
 
 # %% [markdown]
-# **Is the repair unique?** Three alternatives, scored on the 14 numbers of Table 2.
+# **Is the repair unique?** Alternatives, scored on the 14 numbers of Table 2.
 
 # %%
-REFIT = D["refit-scores"]
-SINGLE = REFIT[~REFIT.input.str.contains("common")]
-EXCESS = np.maximum(SINGLE.rms_X_points / 1.9, SINGLE.rms_T_K / 11.0).to_numpy()     # 1: at the edge of the yardstick
+SINGLE = REFIT[~REFIT.input.str.contains("common|all")]
+SINGLE = SINGLE.assign(excess=np.maximum(SINGLE.rms_X_points / 1.9, SINGLE.rms_T_K / 11.0))     # 1: at the edge of the yardstick
+BEST1 = SINGLE.loc[SINGLE.groupby("input").excess.idxmin()].sort_values("excess")
+KM = SINGLE[SINGLE.input == "k-1"].set_index("factor").sort_index()
+KM_OK = KM[KM.rms_X_points <= 1.0]                                          # the factors near the minimum in conversion
+KB = KP_RATIO[770.0] ** 2                                                   # factor on one reverse constant that restores K_p
+_kb = KM.loc[KM.index[np.abs(KM.index - KB).argmin()]]
+
+
+def scan_edges(first_only):
+    """Inputs whose best factor is an end of the range that was scanned for them."""
+    out = []
+    for n, g in SINGLE.groupby("input", sort=False):
+        g = g[g["range"] == "first"] if first_only else g
+        f = g.loc[g.excess.idxmin(), "factor"]
+        if f <= min(0.125, g.factor.min()) or f >= max(8.0, g.factor.max()):
+            out.append(f"$k_{{{n[1:]}}}$" if n[0] == "k" else n)
+    return out
+
+
+EDGE1, EDGE2 = scan_edges(True), scan_edges(False)
 READINGS = D["reading-scores"].set_index("reading")
 MOVED = READINGS[READINGS.index.str.match(r"plateau (x1|th1|th3|th4) [+-]")]
-_v = lambda s: "yes" if s[0] <= 1.9 and s[1] <= 11 else "no"     # noqa: E731
-say("| constants (120 cells, this page's model) | conversion, points | $T_{max}$, K | within 1.9 points and 11 K |\n|---|---|---|---|\n"
-    + "\n".join(f"| {l} | {SCORE120[n][0]:.1f} | {SCORE120[n][1]:.1f} | {_v(SCORE120[n])} |" for l, n in (
+_v = lambda s: "yes" if s[0] <= 1.9 and s[1] <= 11 else "conversion only" if s[0] <= 1.9 else "no"     # noqa: E731
+say("| constants, this page's model | 200 cells: conversion, points | $T_{max}$, K | within 1.9 points and 11 K | 120 cells: conversion, points | $T_{max}$, K |\n|---|---|---|---|---|---|\n"
+    + "\n".join(f"| {l} | {SCORE[n][0]:.1f} | {SCORE[n][1]:.1f} | {_v(SCORE[n])} | {SCORE120[n][0]:.1f} | {SCORE120[n][1]:.1f} |" for l, n in (
         ("Table 1 as printed", "printed"), ("four readings, reverse constants moved (used)", "repaired"),
         ("four readings, forward constants moved", "forward"),
         (f"$k_{{-1}}..k_{{-3}}$ times {F_BAL:.2f}, from $K_p$ of Froment", "balanced"),
-        (f"$k_{{-1}}..k_{{-4}}$ times {F_BAL:.2f}", "balanced4"), ("$k_{-1}..k_{-4}$ times 3.6, fitted to Table 2", "factor3.6")))
+        (f"$k_{{-1}}..k_{{-4}}$ times {F_BAL:.2f}", "balanced4"), ("$k_{-1}..k_{-4}$ times 3.6, fitted to Table 2", "factor3.6"),
+        (f"$k_{{-1}}$ alone times {V.KM1}, fitted to Table 2", "k-1 x32")))
     + "\n\n- **Thermodynamics alone**, without any reading, repairs the conversions but leaves $T_{max}$ too high.\n"
     "- **One factor of 3.6** on all four reverse constants does as well as four readings by this yardstick. It is a fit to Table 2.\n"
-    "- **Any other single input?** The independent program multiplied each of <<n:d>> inputs of Table 1 by a free factor from 1/8 to 8, the rest as printed "
-    "(121 nodes; the factor was searched on variants 1, 2 and 5). None comes inside the yardstick; the closest, <<best>>, misses by a factor <<e:.1f>> "
-    "in its worse half. Pairs of inputs were not tried, so this does not show that only the reverse constants can be wrong.\n"
+    "- **One constant alone.** Restoring $K_p$ with one reverse constant takes a factor of <<kb:.1f>>. The independent program (121 nodes) gives, for $k_{-1}$ alone at that factor, <<x24:.1f>> points and <<t24:.1f>> K. "
+    "**$k_{-1}$ alone, <<f0:.0f>> to <<f1:.0f>> times larger, repairs the conversions too (<<x32:.1f>> points) and misses $T_{max}$ by <<ta:.0f>> to <<tb:.0f>> K**, against <<tr:.1f>> K for the four readings (200 cells). This page's model gives <<kx:.1f>> points and <<kt:.0f>> K for a factor <<kf:d>> on 200 cells. On 120 cells $T_{max}$ is too high, "
+    "which hides most of that miss: the maximum temperature has to be judged on the finer grid. "
+    "So the repair used here is one of several that fit the conversions of Table 2.\n"
+    "- **Any other single input?** The same program multiplied each of <<n:d>> inputs of Table 1 by a free factor from 1/8 to 8, the rest as printed "
+    "(the factor was searched on variants 1, 2 and 5). The best factor was an end of that range for <<e1>>, so the eight rate constants were tried beyond it, up to <<fmax:.0f>> times larger (reverse) or down to 1/<<fmin:.0f>> (forward). "
+    "None comes inside the yardstick in both halves; the closest, <<best>> times <<bf:.3g>>, misses by a factor <<e:.1f>> in its worse half. Still at an end of the scan: <<e2>>. "
+    "Pairs of inputs were not tried, so this does not show that only the reverse constants can be wrong.\n"
     "- **The readings** moved one at a time by their reading error give <<x0:.1f>> to <<x1:.1f>> points and <<t0:.1f>> to <<t1:.1f>> K (same program).",
-    n=len(SINGLE), best=f"$k_{{{SINGLE.input.iloc[int(EXCESS.argmin())][1:]}}}$", e=float(EXCESS.min()), x0=MOVED.rms_X_points.min(),
-    x1=MOVED.rms_X_points.max(), t0=MOVED.rms_T_K.min(), t1=MOVED.rms_T_K.max())
+    n=len(BEST1), best=f"$k_{{{BEST1.input.iloc[0][1:]}}}$", bf=BEST1.factor.iloc[0], e=float(BEST1.excess.iloc[0]), x0=MOVED.rms_X_points.min(),
+    x1=MOVED.rms_X_points.max(), t0=MOVED.rms_T_K.min(), t1=MOVED.rms_T_K.max(), kx=SCORE["k-1 x32"][0], kt=SCORE["k-1 x32"][1], kf=V.KM1, kb=KB, x24=_kb.rms_X_points, t24=_kb.rms_T_K,
+    f0=KM_OK.index.min(), f1=KM_OK.index.max(), x32=KM_OK.rms_X_points.max(), ta=KM_OK.rms_T_K.min(), tb=KM_OK.rms_T_K.max(), tr=SCORE["repaired"][1],
+    e1=", ".join(EDGE1), e2=", ".join(EDGE2) or "none", fmax=SINGLE.factor.max(), fmin=1 / SINGLE.factor.min())
+
+# %% [markdown]
+# **What the inner profiles say.** Table 2 holds only outlet conversions and maximum temperatures. Figs. 5(e) to (h) show the four coverages along the bed in the cyclic state. In the middle of the
+# bed they are flat, and no repair used them.
+
+# %%
+MID_P = CYC[[f"theta{i}_midbed" for i in range(1, 5)]].to_numpy(float)
+MID = {q["set"]: q[[f"theta{i}" for i in range(1, 5)]].to_numpy(float) for _, q in D["midbed-coverages"].iterrows()}      # 200 cells, stored
+MID["repaired"] = M.midbed(RUN["fine"])                                    # solved here
+MID_GAP = {n: float(np.abs(v - MID_P).max()) for n, v in MID.items()}
+MID_GRID = float(np.abs(M.midbed(RUN["rep", 1]) - MID["repaired"]).max())
+MID_NEXT = min((g, n) for n, g in MID_GAP.items() if n != "repaired")
+say("| middle of the bed, constants | $\\theta_1$ | $\\theta_2$ | $\\theta_3$ | $\\theta_4$ | largest gap |\n|---|---|---|---|---|---|\n"
+    + "| Figs. 5(e) to (h) (DIGITISED) | " + " | ".join(f"{v:.3f}" for v in MID_P) + " | |\n"
+    + "\n".join(f"| {l} | " + " | ".join(f"{v:.3f}" for v in MID[n]) + f" | {MID_GAP[n]:.3f} |" for l, n in (
+        ("four readings (used)", "repaired"), ("$k_{-1}..k_{-4}$ times 3.6", "factor3.6"), (f"$k_{{-1}}$ alone times {V.KM1}", "k-1 x32"),
+        (f"$k_{{-1}}..k_{{-3}}$ times {F_BAL:.2f}", "balanced"), ("Table 1 as printed", "printed")))
+    + "\n\n**The four readings give the coverages of the figure to <<a:.3f>>; the next best set misses by <<b:.3f>>.** The reading error is 0.004. The states have 200 cells, half-way through the half-cycle; on 120 cells the repaired values are up to <<g:.3f>> away. "
+    "This supports the repair where Table 2 does not decide. It is not an independent test: the readings come from the same authors' model at a steady state, and a repair that gives the right step constants there should also give them here. "
+    "It does not show which printed constant is wrong.",
+    a=MID_GAP["repaired"], b=MID_NEXT[0], g=MID_GRID)
 
 # %% [markdown]
 # ### R4. What each piece of memory does
@@ -507,28 +572,33 @@ say("| difference in conversion, points | both dynamic (1-2) | catalyst dynamic 
 # ### R5. When does memory help? Inlet SO2 and cycle period
 
 # %%
-def diff_model(x, t):
-    """Dynamic minus quasi-steady conversion (points) at 120 cells: solved here at 6 % and 40 min, else stored."""
-    a = [RUN["rep", i]["X"] for i in (1, 2)] if (x, t) == (0.06, 40) else stored("repaired", x1=x, cycle=t)[0]
-    return float(a[0] - a[1])
-
-
 PER = {0.03: (20, 40, 80), 0.06: (20, 40, 80, 120), 0.09: (20, 40, 80, 120)}
-DM = {(x, t): diff_model(x, t) for x in PER for t in PER[x]}
-DP = {(x, t): fig11(x, "dynamic", t)[0] - fig11(x, "quasi-steady", t)[0] for x, t in DM}
+CPER = D["check-route-periods"].set_index(["x1_in", "cycle_min", "model"])["conversion_pct"]
+
+
+def differences(x, t):
+    """Dynamic minus quasi-steady conversion (points): stored states on 200 cells, independent program, Fig. 11."""
+    a = stored("repaired", x, t, 200)[0]
+    return (float(a[0] - a[1]), float(CPER[x, t, "dynamic"] - CPER[x, t, "quasi-steady"]),
+            fig11(x, "dynamic", t)[0] - fig11(x, "quasi-steady", t)[0])
+
+
+DM, DC, DP = ({(x, t): differences(x, t)[i] for x in PER for t in PER[x]} for i in range(3))
 fig, ax = plt.subplots(figsize=(6.6, 3.8))
 for x, c in ((0.03, "#0072B2"), (0.06, "#009E73"), (0.09, "#D55E00")):
     ax.plot(PER[x], [DM[x, t] for t in PER[x]], "-", color=c, label=f"{100 * x:.0f} % SO2, this page")
-    ax.plot(PER[x], [DP[x, t] for t in PER[x]], "o", color=c, mfc="w", label=f"{100 * x:.0f} % SO2, Fig. 11 (DIGITISED)")
+    ax.plot(PER[x], [DC[x, t] for t in PER[x]], ":", color=c, label="independent program")
+    ax.plot(PER[x], [DP[x, t] for t in PER[x]], "o", color=c, mfc="w", label="Fig. 11 (DIGITISED)")
 ax.axhline(0, color="k", lw=0.8)
-ax.set(xlabel="cycle period, min", ylabel="conversion, dynamic minus\nquasi-steady catalyst, points", title="Memory costs conversion at low SO2 (120 cells)")
+ax.set(xlabel="cycle period, min", ylabel="conversion, dynamic minus\nquasi-steady catalyst, points", title="Memory costs conversion at low SO2 (200 cells)")
 ax.legend(fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.17))
 plt.show()
-D200 = {0.03: DX3, 0.06: float(CON["repaired, 200 cells"][0]), 0.09: DX9}                  # the same at 40 min on 200 cells
-DIND = {x: second("plateau", 1, x=t) - second("plateau", 2, x=t) for x, t in ((0.03, "_x3pct"), (0.06, ""), (0.09, "_x9pct"))}
-DERR = {x: max(abs(DM[x, 40] - D200[x]), abs(DM[x, 40] - DIND[x])) for x in PER}           # error of the 120-cell differences at 40 min
-OPEN = {x: sum(abs(DM[x, t]) < DERR[x] for t in PER[x]) for x in PER}                       # smaller than that error: sign undecided
+ROUTE = {k: abs(DM[k] - DC[k]) for k in DM}                                  # what the numerics of the two programs leave open
+OPEN = sum(abs(DM[k]) < ROUTE[k] for k in DM)                                # smaller than that: sign undecided
+OPEN_MARGIN = min(abs(abs(DM[k]) - ROUTE[k]) for k in DM)
+CLOSE = min(DM, key=lambda k: abs(DM[k]) - ROUTE[k])
 AGREE = {x: sum(np.sign(DM[x, t]) == np.sign(DP[x, t]) for t in PER[x]) for x in PER}
+RANGE = lambda d, x: (min(d[x, t] for t in PER[x]), max(d[x, t] for t in PER[x]))     # noqa: E731
 SH = D["bunimovich-1995-shared-runs"]
 
 
@@ -541,23 +611,25 @@ def others(x):
 
 F9 = [fig11(0.09, m, 40) for m in ("dynamic", "quasi-steady")]
 Q3 = fig11(0.03, "quasi-steady", 40)
-say("| SO2 in the feed | cycle, min | this page (120 cells) | Fig. 11 (DIGITISED) |\n|---|---|---|---|\n"
-    + "\n".join(f"| {100 * x:.0f} % | {t} | {DM[x, t]:+.1f} | {DP[x, t]:+.1f} |" for x, t in DM)
-    + "\n\n**The sign with inlet SO2 at 40 min.** Memory costs <<a:.1f>> points at 3 % and gains <<b:.1f>> at 9 % (200 cells). The paper draws: at 3 % <<o3>>; at 9 % <<o9>>.\n\n"
-    "**The gain at 9 % is small against the grid error.** At 40 min it is <<g1:+.2f>> points on 120 cells, <<b:+.2f>> on 200 and <<g3:+.2f>> in the independent program: positive on all three and growing with "
-    "refinement, but its size is not resolved. An error of <<e9:.1f>> points at 9 % leaves <<u9:d>> of the 4 signs in the table above (120 cells) undecided. At 3 % (error <<e3:.1f>>) and 6 % (<<e6:.1f>>) "
-    "every sign is decided; it agrees with Fig. 11 at <<s3:d>> of 3 periods at 3 % and <<s6:d>> of 4 at 6 %.\n\n"
+say("Conversion with the dynamic catalyst minus conversion with the quasi-steady one, in points:\n\n"
+    "| SO2 in the feed | cycle, min | this page (200 cells, stored) | independent program (201 nodes) | Fig. 11 (DIGITISED) |\n|---|---|---|---|---|\n"
+    + "\n".join(f"| {100 * x:.0f} % | {t} | {DM[x, t]:+.1f} | {DC[x, t]:+.1f} | {round(DP[x, t], 1) + 0.0:+.1f} |" for x, t in DM)
+    + "\n\n**The sign changes with inlet SO2, as in the paper.** At 3 % memory costs conversion at every period computed (<<l3:+.1f>> to <<h3:+.1f>> points). At 9 % the dynamic catalyst converts more at every period "
+    "computed (<<l9:+.1f>> to <<h9:+.1f>>; independent program <<c9:+.1f>> to <<e9:+.1f>>), and the gain grows with the period. The signs agree with Fig. 11 at <<s3:d>> of 3 periods at 3 % and <<s9:d>> of 4 at 9 %. "
+    "At 40 min the paper draws, at 3 %: <<o3>>; at 9 %: <<o9>>. The gain at 9 % is smaller here than in the figure.\n\n"
+    "**Not reproduced at 6 %.** In Fig. 11 the two lines meet at a cycle of 40 min (difference <<p40:.1f>>) and the dynamic catalyst is ahead by <<p80:.1f>> points at 80 min and <<p120:.1f>> at 120 min. "
+    "Here it stays behind at all four periods (<<l6:+.1f>> to <<h6:+.1f>>), and in the independent program too (<<c6:+.1f>> to <<e6:+.1f>>). The loss shrinks with the period, as in the figure, "
+    "but does not turn into a gain. Table 2 of the paper has <<t2:+.1f>> at 40 min.\n\n"
+    "**Numerical error.** The two programs differ by up to <<g:.1f>> points in this difference. <<u:d>> of the <<n:d>> differences are smaller than their own gap between the programs; the closest call is <<cx:.0f>> % at <<ct:d>> min.\n\n"
     "**The levels are off where the signs hold.** Conversion and $T_{max}$ at 40 min, this page on 200 cells against Fig. 11:\n\n"
     "| SO2 | catalyst | this page | Fig. 11 |\n|---|---|---|---|\n"
     "| 3 % | dynamic | <<x31:.1f>> %, <<t31:.0f>> °C | <<p31:.1f>> %, <<q31:.0f>> °C |\n| 3 % | quasi-steady | <<x32:.1f>> %, <<t32:.0f>> °C | <<p32:.1f>> %, <<q32:.0f>> °C |\n"
-    "| 9 % | dynamic | <<x91:.1f>> %, <<t91:.0f>> °C | <<p91:.1f>> %, <<q91:.0f>> °C |\n| 9 % | quasi-steady | <<x92:.1f>> %, <<t92:.0f>> °C | <<p92:.1f>> %, <<q92:.0f>> °C |\n\n"
-    "**Not reproduced at 6 %.** In Fig. 11 the two lines cross at a cycle of about 40 min and the dynamic catalyst is ahead by <<d8:.1f>> points at 80 min. "
-    "Here it stays behind at all four periods from 20 to 120 min (<<m0:+.1f>> to <<m1:+.1f>> points). Table 2 of the paper has <<t2:+.1f>> at 40 min.",
-    a=-DX3, b=DX9, o3=others(0.03), o9=others(0.09), s3=AGREE[0.03], s6=AGREE[0.06], g1=DM[0.09, 40], g3=DIND[0.09],
-    e3=DERR[0.03], e6=DERR[0.06], e9=DERR[0.09], u9=OPEN[0.09],
+    "| 9 % | dynamic | <<x91:.1f>> %, <<t91:.0f>> °C | <<p91:.1f>> %, <<q91:.0f>> °C |\n| 9 % | quasi-steady | <<x92:.1f>> %, <<t92:.0f>> °C | <<p92:.1f>> %, <<q92:.0f>> °C |",
+    l3=RANGE(DM, 0.03)[0], h3=RANGE(DM, 0.03)[1], l6=RANGE(DM, 0.06)[0], h6=RANGE(DM, 0.06)[1], l9=RANGE(DM, 0.09)[0], h9=RANGE(DM, 0.09)[1],
+    c6=RANGE(DC, 0.06)[0], e6=RANGE(DC, 0.06)[1], c9=RANGE(DC, 0.09)[0], e9=RANGE(DC, 0.09)[1], p40=abs(DP[0.06, 40]), p80=DP[0.06, 80], p120=DP[0.06, 120],
+    o3=others(0.03), o9=others(0.09), s3=AGREE[0.03], s9=AGREE[0.09], g=max(ROUTE.values()), u=OPEN, n=len(DM), cx=100 * CLOSE[0], ct=CLOSE[1], t2=PX[0] - PX[1],
     x31=FINE_X[0.03][0, 0], t31=FINE_X[0.03][1, 0], x32=FINE_X[0.03][0, 1], t32=FINE_X[0.03][1, 1], p31=P3[0], q31=P3[1], p32=Q3[0], q32=Q3[1],
-    x91=FINE_X[0.09][0, 0], t91=FINE_X[0.09][1, 0], x92=FINE_X[0.09][0, 1], t92=FINE_X[0.09][1, 1], p91=F9[0][0], q91=F9[0][1], p92=F9[1][0], q92=F9[1][1],
-    d8=DP[0.06, 80], m0=min(DM[0.06, t] for t in PER[0.06]), m1=max(DM[0.06, t] for t in PER[0.06]), t2=PX[0] - PX[1])
+    x91=FINE_X[0.09][0, 0], t91=FINE_X[0.09][1, 0], x92=FINE_X[0.09][0, 1], t92=FINE_X[0.09][1, 1], p91=F9[0][0], q91=F9[0][1], p92=F9[1][0], q92=F9[1][1])
 
 # %% [markdown]
 # ### R6. The front fixes one group
@@ -597,40 +669,68 @@ say("With the repaired constants one adiabatic bed fed at 420 °C cannot do bett
 # %%
 W_CYC, N_CYC = worst(DEV, "cyc_")
 _live = [n for n in DEV if n.startswith("cyc_")]
-MISS = []                                                         # Tmax on 200 cells against the planned limit of 1.2 %
-for n, key in (("plateau", "repaired"), ("printed", "printed")):
-    MISS += [(f"{key}, variant {i}", FINE[key][1, i - 1] / second(n, i, "Tmax_C") - 1) for i in range(1, 8)]
-for x, tag in ((0.03, "_x3pct"), (0.09, "_x9pct")):
-    MISS += [(f"repaired, variant {i} at {100 * x:.0f} % SO2", FINE_X[x][1, i - 1] / second("plateau", i, "Tmax_C", tag) - 1) for i in (1, 2)]
-N_FINE, FINE_MARGIN = len(MISS), min(abs(abs(v) - 0.012) for _, v in MISS)
-MISS = [(n, v) for n, v in MISS if abs(v) > 0.012]
+
+
+def planned_limit(plain):
+    """Relative gaps in Tmax to the independent program, 18 states on 200 cells: the page's settings, or the baseline settings."""
+    out = []
+    for n, key in (("plateau", "repaired"), ("printed", "printed")):
+        q = stored(key, cells=200, plain=plain)[1]
+        out += [(f"{key}, variant {i}", q[i - 1] / second(n, i, "Tmax_C") - 1) for i in range(1, 8)]
+    for x, tag in ((0.03, "_x3pct"), (0.09, "_x9pct")):
+        q = stored("repaired", x1=x, cells=200, plain=plain)[1]
+        out += [(f"repaired, variant {i} at {100 * x:.0f} % SO2", q[i - 1] / second("plateau", i, "Tmax_C", tag) - 1) for i in (1, 2)]
+    return out
+
+
+GAPS_T = {plain: planned_limit(plain) for plain in (True, False)}
+N_FINE = len(GAPS_T[True])
+MISS = {plain: [(n, v) for n, v in q if abs(v) > 0.012] for plain, q in GAPS_T.items()}
+MISS_MARGIN = {plain: min(abs(abs(v) - 0.012) for _, v in q) for plain, q in GAPS_T.items()}
 say("All <<n:d>> rows agree within their tolerance: <<c:d>> closed forms and <<m:d>> cyclic results. The tolerances of the cyclic rows are 1 % in conversion and 2.5 % in $T_{max}$ for the repaired set "
     "(twice that at 3 and 9 % SO2), 3 % and 3.5 % for the printed and balanced sets (widened after a miss, see above), and 25 and 35 % for the rms scores. "
     "The tightest cyclic row, `<<w>>`, uses <<u:.0f>> % of its tolerance. The row `cf_Xeq_at_Tmax_plateau_v1` is taken at the maximum temperature of the table itself.\n\n"
-    "**A limit that is missed.** On 200 cells $T_{max}$ was to agree within 1.2 %. <<k:d>> of <<f:d>> states do not: <<l>>.",
-    n=len(DEV), c=len(DEV) - len(_live), m=len(_live), w=N_CYC, u=100 * W_CYC, k=len(MISS), f=N_FINE, l="; ".join(f"{n} ({100 * v:+.2f} %)" for n, v in MISS))
+    "**A limit that the baseline settings miss.** On 200 cells and 60 steps $T_{max}$ was to agree within 1.2 %. With first-order convection of $x_3$ and 5 % inertia <<k:d>> of <<f:d>> states do not: <<l>>. "
+    "With the settings used for the 200-cell results of this page (80 steps, second order, 1 % inertia) <<k2:d>> of <<f:d>> miss it; the largest gap is <<g2:.2f>> %.",
+    n=len(DEV), c=len(DEV) - len(_live), m=len(_live), w=N_CYC, u=100 * W_CYC, k=len(MISS[True]), f=N_FINE, l="; ".join(f"{n} ({100 * v:+.2f} %)" for n, v in MISS[True]),
+    k2=len(MISS[False]), g2=100 * max(abs(v) for _, v in GAPS_T[False]))
 REF_X, REF_T = CHECK.loc["cyc_plateau_v1_X_pct", "value"], CHECK.loc["cyc_plateau_v1_Tmax_C", "value"]
-LADDER = [("coarse", 60, 24), (("rep", 1), 120, 48), ("fine", 200, 60)]
+
+
+def grid_cost(**swap):
+    """Largest gap in conversion of the 120-cell states to the check table, by catalyst; swap replaces the page's value of a row."""
+    out = {"dynamic": 0.0, "quasi-steady": 0.0}
+    for n, v in {**ROWS_PAGE, **swap}.items():
+        m = re.match(r"cyc_\w+?_v(\d).*_X_pct$", n)
+        if m:
+            c = "quasi-steady" if m[1] in "2467" else "dynamic"
+            out[c] = max(out[c], abs(v - CHECK.loc[n, "value"]))
+    return out
+
+
+GRID120 = grid_cost()
+LADDER = [("coarse", 60, 24), (("rep", 1), 120, 48), ("fine", 200, V.FINE["nt"])]
 say("### Grid and time step\n\nVariant 1, repaired constants. The independent program gives <<X:.2f>> % and <<T:.1f>> °C on 201 nodes with 200 steps (and changes by 0.06 points and 1.4 K on twice as many).\n\n"
     "| cells | steps per half-cycle | conversion, % | gap | $T_{max}$, °C | gap |\n|---|---|---|---|---|---|\n"
     + "\n".join(f"| {n} | {m} | {RUN[k]['X']:.2f} | {RUN[k]['X'] - REF_X:+.2f} | {RUN[k]['Tmax']:.1f} | {RUN[k]['Tmax'] - REF_T:+.1f} |" for k, n, m in LADDER)
     + f"\n| 120, first-order upwind for all gas fields | 48 | {RUN['first order']['X']:.2f} | {RUN['first order']['X'] - REF_X:+.2f} | {RUN['first order']['Tmax']:.1f} | {RUN['first order']['Tmax'] - REF_T:+.1f} |"
     + "\n\n**$T_{max}$ converges slowly.** It belongs to a peak behind the moving front that is a few cells wide, and it is the largest cell value over the time steps. "
     "At 120 cells it is <<g:.0f>> K too high, so the closeness of a coarse grid to the printed 598 °C is no evidence. Values of $T_{max}$ in the text are from 200 cells. "
-    "Cells and steps were not refined by one common factor, so no order is quoted.",
-    X=REF_X, T=REF_T, g=RUN["rep", 1]["Tmax"] - REF_T)
+    "The 200-cell row also has second-order convection of $x_3$, so no order is quoted.\n\n"
+    "**What the baseline grid costs in conversion.** Against the independent program the 120-cell states are off by up to <<gd:.1f>> points with a dynamic catalyst and up to <<gq:.1f>> with a quasi-steady one.",
+    X=REF_X, T=REF_T, g=RUN["rep", 1]["Tmax"] - REF_T, gd=GRID120["dynamic"], gq=GRID120["quasi-steady"])
 
 # %% [markdown]
 # ### Do the two routes converge to the same answer?
 #
 # The largest miss was the conversion of variant 2 with the balanced constants. Two shortcuts of the baseline matter there: the 5 % inertia left in the quasi-steady rows
-# and the first-order convection of $x_3$. The series below uses 1 % inertia and second-order convection, and refines cells and steps by one common factor. The first row is solved here, the others are stored.
+# and the first-order convection of $x_3$. The series below uses 1 % inertia and second-order convection, as the 200-cell states of this page do, and refines cells and steps by one common factor. The first row is solved here, the others are stored.
 
 # %%
-SER, CSER = D["convergence-series"], D["check-route-series"]
+SER, CSER = D["convergence-series"], D["check-route-series"]          # target: the finest grid of the independent program
 SN = SER.cells.to_numpy(float)
 SX = np.r_[RUN["series"]["X"], SER.conversion_pct.to_numpy(float)[1:]]
-TARGET = second("balance", 2)
+TARGET = float(CSER[(CSER.quantity == "balanced_v2_X_pct") & (CSER.nodes == 801)]["value"].iloc[0])
 
 
 def to_zero(n, v):
@@ -651,13 +751,13 @@ say("| balanced set, variant 2 | conversion, % | $T_{max}$, °C |\n|---|---|---|
     + "\n".join(f"| this page, {n:.0f} cells | {x:.2f} | {t:.1f} |" for n, x, t in zip(SN, SX, np.r_[RUN["series"]["Tmax"], SER.tmax_C.to_numpy(float)[1:]]))
     + "\n| this page, extrapolated in 1/n | <<z:.2f>> | |\n| baseline of this page, 120 cells | <<b:.2f>> | <<bt:.1f>> |\n"
     + "\n".join(f"| independent program, {n:d} nodes | {x:.2f} | " + (f"{second('balance', 2, 'Tmax_C'):.1f}" if n == 201 else "") + " |" for n, x in zip(_c.nodes, _c.value))
-    + "\n\n**For this state they do.** The gap to the check value at 201 nodes falls on every refinement, and the extrapolated conversion lies <<g:.2f>> points from it (limit 0.5, CHOSEN after the miss). "
-    "The check value itself still falls when its own grid is refined, towards the page's extrapolation. The linear law is CHOSEN; a quadratic one would give <<q:.2f>>. So for this state "
+    + "\n\n**For this state they do.** The gap to the independent program on its finest grid, 801 nodes, falls on every refinement, and the extrapolated conversion lies <<g:.2f>> points from it (limit 0.3, "
+    "CHOSEN with this gap known). The check table holds the value on 201 nodes, which is <<h:.2f>> higher. The linear law is CHOSEN; a quadratic one would give <<q:.2f>>. So for this state "
     "the miss is an error of this page's coarse grid and its two shortcuts, not a different model.\n\n"
     "$T_{max}$ of variant 1 with the printed constants closes in the same way: <<a1:.1f>> and <<a2:.1f>> °C on 120 and 200 cells against <<b1:.1f>> °C on 201 and <<b2:.1f>> °C on 801 nodes. "
     "The other missed rows were not followed to finer grids.",
     q=float((SX[-1] * SN[-1] ** 2 - SX[-2] * SN[-2] ** 2) / (SN[-1] ** 2 - SN[-2] ** 2)), a1=XT["printed"][1, 0], a2=FINE["printed"][1, 0],
-    b1=_t[201], b2=_t[801], z=to_zero(SN, SX), b=stored("balanced")[0, 1], bt=stored("balanced")[1, 1], g=SER_GAP)
+    b1=_t[201], b2=_t[801], z=to_zero(SN, SX), b=stored("balanced")[0, 1], bt=stored("balanced")[1, 1], g=SER_GAP, h=second("balance", 2) - TARGET)
 
 # %%
 MAXCLOSE = max(abs(r["closure"]) for r in RUN.values())
@@ -687,13 +787,14 @@ def jac_gap(h=1e-4, wrong=False):
 
 
 JAC = jac_gap()
-STORED_GAP = max(*(abs(stored(n)[0, 0] - RUN[n, 1]["X"]) for n in ("printed", "balanced")), abs(SER.conversion_pct.iloc[0] - RUN["series"]["X"]))
+STORED_GAP = max(*(abs(stored(n)[0, 0] - RUN[n, 1]["X"]) for n in ("printed", "balanced")), abs(SER.conversion_pct.iloc[0] - RUN["series"]["X"]),
+                 abs(stored("repaired", cells=200)[0, 0] - RUN["fine"]["X"]), *np.abs(stored("repaired")[0, :4] - XT["plateau"][0, :4]))
 say("### Balances and limits\n\n"
     "- **SO2 + SO3 over a half-cycle.** What enters equals what leaves plus what the melt and the sulfite complex store, to below 10⁻¹¹ of the feed (here <<a:.0e>>). This holds by construction of the "
     "time averages; it tests the coding only. In the converged cycle nothing is stored over a half-cycle, and outlet and feed agree to below 10⁻³ (here <<b:.0e>>). This tests the convergence of the cycle.\n"
     "- **Adiabatic limit.** The bed without reversal, fed at 420 °C, ends at <<x:.2f>> % and <<t:.2f>> °C; the closed form of R1 gives <<x0:.2f>> % and <<t0:.2f>> °C. "
     "The closed form has no SO3 in the feed and the bed has 10⁻⁴.\n"
-    "- **Stored states.** Variant 1 of the printed and balanced sets and the first row of the grid series, solved here, agree with the stored files to better than 0.01 points.\n"
+    "- **Stored states.** Variants 1 to 4 of the repaired set on 120 cells, its variant 1 on 200 cells, variant 1 of the printed and balanced sets and the first row of the grid series, solved here, agree with the stored files to better than 0.01 points.\n"
     "- **Jacobian.** The Newton matrix in the middle of a half-cycle agrees with central differences to below 10⁻⁴ of the largest entry of each column (here <<j:.0e>>).\n"
     "- **Rejected steps.** <<h:d>> of all time steps in this notebook were halved.",
     j=JAC, a=MAXCLOSE, b=MAXDRIFT, x=100 * X_SS, t=T_SS, x0=100 * EXIT["plateau"][0], t0=EXIT["plateau"][1] - M.KELVIN, h=sum(r["halved"] for r in RUN.values()))
@@ -703,10 +804,10 @@ say("### Balances and limits\n\n"
 #
 # Each number is registered with its check. The break table puts in one defect or one competing reading at a time and shows which claims fail. The thresholds
 # 1.9 points and 11 K, the 0.03 of the front and the signs were fixed before this page was run, with approximate results of the independent program known.
+# The limits on the grid series, the margin in the middle of the bed, the scores of $k_{-1}$ alone and the signs at other periods than 40 min were set with the values known.
 
 # %%
 CH = "chosen"
-LEAST6 = max(DM[0.06, t] for t in PER[0.06])
 SGN = lambda n: float(np.abs(CON[n]).min())     # noqa: E731
 claims.value("dT_adiabatic", M.DT_AD, rtol=1e-6, unit="K per mole fraction")
 for T, tag in ((693.15, "420C"), (770.0, "770K"), (873.15, "600C")):
@@ -728,6 +829,9 @@ claims.value("c2_rms_X_value", SCORE["repaired"][0], rtol=0.02, unit="points")
 claims.value("c2_rms_T_value", SCORE["repaired"][1], rtol=0.02, unit="K")
 claims.value("fig11_rms_X", FIG11_SCORE[0], rtol=0.02, unit="points")
 claims.value("fig11_rms_T", FIG11_SCORE[1], rtol=0.02, unit="K")
+claims.value("fig11_all_rms_X", F11_ALL["X"], rtol=0.02, unit="points", note="all 22 points of Fig. 11, 200 cells")
+claims.value("fig11_all_rms_T", F11_ALL["T"], rtol=0.02, unit="K", note="the 21 temperatures of Fig. 11, 200 cells")
+claims.value("fig11_all_mean_X", F11_ALL["mean"], rtol=0.02, unit="points", note="page minus Fig. 11, mean")
 claims.bound("c3_rms_X", SCORE["printed"][0], min=1.9, basis=CH, note="C3: printed set, 200 cells")
 claims.bound("c3_rms_T", SCORE["printed"][1], min=11.0, basis=CH, note="C3: printed set, 200 cells")
 claims.value("c3_rms_X_value", SCORE["printed"][0], rtol=0.02, unit="points")
@@ -736,15 +840,30 @@ claims.bound("c4_rms_X", SCORE120["balanced"][0], max=1.9, basis=CH, note="C4: k
 claims.bound("c4_rms_T", SCORE120["balanced"][1], min=11.0, basis=CH, note="C4: the same set misses Tmax")
 claims.bound("factor36_rms_X", SCORE120["factor3.6"][0], max=1.9, basis=CH, note="one fitted factor on k-1..k-4")
 claims.bound("factor36_rms_T", SCORE120["factor3.6"][1], max=11.0, basis=CH, note="one fitted factor on k-1..k-4")
-claims.bound("single_input_excess", float(EXCESS.min()), min=1.0, basis=CH,
+claims.value("km1_restoring_factor", KB, rtol=1e-6, note="factor on one reverse constant that gives K_p of Froment")
+claims.bound("km1_rms_X", SCORE["k-1 x32"][0], max=1.9, basis=CH, note="k-1 alone times 32, 200 cells: conversions repaired; factor from the scan on Table 2")
+claims.bound("km1_rms_T", SCORE["k-1 x32"][1], min=11.0, basis=CH, note="k-1 alone times 32, 200 cells: misses Tmax")
+claims.value("km1_rms_X_value", SCORE["k-1 x32"][0], rtol=0.02, unit="points")
+claims.value("km1_rms_T_value", SCORE["k-1 x32"][1], rtol=0.02, unit="K")
+claims.value("midbed_gap_repaired", MID_GAP["repaired"], rtol=0.05, note="largest gap of the four coverages to Fig. 5(e) to (h), DIGITISED")
+claims.value("midbed_gap_factor36", MID_GAP["factor3.6"], rtol=0.02, note="the same, one factor of 3.6")
+claims.value("midbed_gap_km1", MID_GAP["k-1 x32"], rtol=0.02, note="the same, k-1 alone times 32")
+claims.bound("midbed_margin", MID_NEXT[0] - MID_GAP["repaired"], min=0.004, basis=CH, note="next best set minus the repaired one, against the reading error")
+claims.value("so3_peak", SO3_PEAK, rtol=0.01, unit="%", note="outlet SO3, 6 % SO2, 40 min, 200 cells")
+claims.bound("single_input_excess", float(BEST1.excess.iloc[0]), min=1.0, basis=CH,
              note="best single input of Table 1: worse of rms/1.9 points and rms/11 K, independent program")
 claims.exact("c5_signs", SIGNS["repaired, 200 cells"], margin=SGN("repaired, 200 cells"), min_margin=0.2, note="C5: of 5; margin in points")
 claims.exact("c5_signs_120", SIGNS["repaired, 120 cells"], margin=SGN("repaired, 120 cells"), min_margin=0.2, note="C5 on 120 cells")
 claims.bound("c6_diff_3pct", DX3, max=0.0, basis=CH, note="C6: dynamic minus quasi-steady at 3 % SO2, 40 min, 200 cells")
-claims.bound("c6_diff_9pct", DX9, min=0.0, basis=CH, note="C6: the same at 9 % SO2; positive on 120 and 200 cells and in the independent program, size not resolved")
+claims.bound("c6_diff_9pct", DX9, min=0.0, basis=CH, note="C6: the same at 9 % SO2; positive in the independent program too")
 claims.value("diff_3pct", DX3, rtol=0.02, unit="points")
+claims.value("loss_3pct", -DX3, rtol=0.02, unit="points", note="the same as a loss")
 claims.value("diff_9pct", DX9, rtol=0.02, unit="points")
-claims.bound("diff_6pct_highest", LEAST6, max=0.0, basis=CH, note="6 % SO2, 20 to 120 min: the dynamic catalyst stays behind (not as Fig. 11)")
+claims.bound("diff_3pct_highest", RANGE(DM, 0.03)[1], max=0.0, basis=CH, note="3 % SO2, 20 to 80 min: the dynamic catalyst stays behind")
+claims.bound("diff_9pct_lowest", RANGE(DM, 0.09)[0], min=0.0, basis=CH, note="9 % SO2, 20 to 120 min: the dynamic catalyst is ahead at every period")
+claims.value("diff_route_gap", max(ROUTE.values()), rtol=0.05, unit="points", note="largest gap of the difference between the page and the independent program, 11 points")
+claims.exact("diff_open_signs", OPEN, margin=OPEN_MARGIN, min_margin=0.01, note="of 11 differences, smaller than their gap between the programs; margin in points")
+claims.bound("diff_6pct_highest", RANGE(DM, 0.06)[1], max=0.0, basis=CH, note="6 % SO2, 20 to 120 min: the dynamic catalyst stays behind (not as Fig. 11)")
 claims.value("tmax_3pct_dynamic", FINE_X[0.03][1, 0], rtol=5e-3, unit="C")
 claims.bound("c7_gain", RUN["fine"]["X"] - 100 * EXIT["plateau"][0], min=0.0, basis=CH, note="C7: reversed bed over one adiabatic bed at 420 C, points")
 claims.value("v1_X", RUN["fine"]["X"], rtol=2e-3, unit="%")
@@ -753,12 +872,15 @@ claims.value("equilibrium_at_Tmax", 100 * XEQ, rtol=5e-3, unit="%")
 claims.bound("c8_front_gap", abs(FR["bed"][-1] - F20), max=0.03, basis=CH, note="C8: 325 C front after 20 min against Fig. 4(b), DIGITISED")
 claims.value("front_20min", FR["bed"][-1], rtol=5e-3)
 claims.bound("c9_check_rows", max(worst(DEV, "cyc_")[0], worst(DEV, "cf_")[0]), max=1.0, basis="tolerance", note="C9: worst deviation over the row's own rtol, 88 rows; 28 of them widened after a miss")
-claims.exact("fine_T_misses", len(MISS), margin=FINE_MARGIN, min_margin=1e-4, note="of 18 states on 200 cells: Tmax off by more than 1.2 % (planned limit, missed)")
-claims.bound("series_gap", SER_GAP, max=0.5, basis=CH, unit="points", note="balanced set, variant 2: extrapolation in 1/n against the check value; limit set after the miss")
+claims.exact("fine_T_misses", len(MISS[True]), margin=MISS_MARGIN[True], min_margin=1e-4, note="of 18 states on 200 cells, baseline settings: Tmax off by more than 1.2 % (planned limit, missed)")
+claims.exact("fine_T_misses_second_order", len(MISS[False]), margin=MISS_MARGIN[False], min_margin=1e-4, note="the same with second-order x3, 1 % inertia and 80 steps")
+claims.bound("series_gap", SER_GAP, max=0.3, basis=CH, unit="points", note="balanced set, variant 2: extrapolation in 1/n against the independent program on 801 nodes; limit set with the gap known")
 claims.bound("series_fall", SER_FALL, min=0.0, basis=CH, unit="points", note="smallest fall of that gap from one grid to the next")
 claims.value("series_limit", to_zero(SN, SX), rtol=2e-3, unit="%")
 claims.bound("fine_X_gap", abs(RUN["fine"]["X"] - REF_X), max=0.2, basis="tolerance", unit="points", note="200 cells against the independent program")
 claims.bound("fine_T_gap", abs(RUN["fine"]["Tmax"] / REF_T - 1), max=0.012, basis="tolerance", note="200 cells against the independent program, relative in C")
+claims.value("grid120_dynamic", GRID120["dynamic"], rtol=0.03, unit="points", note="120-cell conversions against the check table")
+claims.value("grid120_quasi_steady", GRID120["quasi-steady"], rtol=0.03, unit="points", note="120-cell conversions against the check table")
 claims.bound("closure", MAXCLOSE, max=1e-11, basis="identity", structural=True, note="SO2 + SO3 with storage, by construction of the averages")
 claims.bound("cyclic_drift", MAXDRIFT, max=1e-3, basis="tolerance", note="SO2 + SO3 without storage: zero in a converged cycle")
 claims.bound("steady_X_gap", GAP_SS[0], max=1e-3, basis="tolerance", note="bed without reversal against the closed form")
@@ -777,7 +899,7 @@ def readings(**d):
 ROWS = {}
 R_KP = min(M.kp_rates(K_REP, T) / M.kp_froment(T) for T in KP_RATIO)
 ROWS["repaired constants instead of Table 1"] = {
-    "kp_ratio_min": R_KP, "kp_ratio_420C": M.kp_rates(K_REP, 693.15) / M.kp_froment(693.15), "kp_ratio_770K": M.kp_rates(K_REP) / M.kp_froment(770.0),
+    "km1_restoring_factor": (M.kp_rates(K_REP) / M.kp_froment(770.0)) ** 2, "kp_ratio_min": R_KP, "kp_ratio_420C": M.kp_rates(K_REP, 693.15) / M.kp_froment(693.15), "kp_ratio_770K": M.kp_rates(K_REP) / M.kp_froment(770.0),
     "kp_ratio_600C": M.kp_rates(K_REP, 873.15) / M.kp_froment(873.15), "exit420_X_printed": 100 * EXIT["plateau"][0],
     "exit420_T_printed": EXIT["plateau"][1] - M.KELVIN, "c3_rms_X": SCORE["repaired"][0], "c3_rms_T": SCORE["repaired"][1],
     "c3_rms_X_value": SCORE["repaired"][0], "c3_rms_T_value": SCORE["repaired"][1]}
@@ -797,22 +919,36 @@ ROWS["forward constants moved (120 cells)"] = {
 ROWS["thermodynamic factor on k-4 too"] = {"c4_rms_X": SCORE120["balanced4"][0], "c4_rms_T": SCORE120["balanced4"][1]}
 ROWS["factor 1 instead of 3.6"] = {"factor36_rms_X": SCORE120["printed"][0], "factor36_rms_T": SCORE120["printed"][1]}
 _g = REFIT[REFIT.input == "k-1..k-4 common"].iloc[0]
+ROWS["Table 1 as printed instead of k-1 times 32"] = {"km1_rms_X": SCORE["printed"][0], "km1_rms_X_value": SCORE["printed"][0], "km1_rms_T_value": SCORE["printed"][1]}
+ROWS["four readings instead of k-1 times 32"] = {"km1_rms_T": SCORE["repaired"][1], "midbed_gap_km1": MID_GAP["repaired"], "midbed_gap_factor36": MID_GAP["repaired"]}
+ROWS["thermodynamic factor instead of the four readings"] = {
+    "midbed_gap_repaired": MID_GAP["balanced"], "midbed_margin": min(g for n, g in MID_GAP.items() if n != "balanced") - MID_GAP["balanced"]}
 ROWS["all four reverse constants counted as one input"] = {"single_input_excess": max(_g.rms_X_points / 1.9, _g.rms_T_K / 11.0)}
 _s = M.signs_as(stored("forward")[0], PX)
 ROWS["forward constants moved, signs of the contrasts"] = {"c5_signs": _s, "c5_signs_120": _s}
 ROWS["Fig. 11 replaced by Table 2"] = dict(zip(("fig11_rms_X", "fig11_rms_T"), M.rms(*FINE["repaired"][:, :2], PX[:2], PT[:2])))
-ROWS["9 % SO2 in the feed instead of 3 or 6 %"] = {"c6_diff_3pct": DX9, "diff_3pct": DX9, "diff_6pct_highest": max(DM[0.09, t] for t in PER[0.09]),
+_lx = F11.assign(model=F11.model.map({"dynamic": "quasi-steady", "quasi-steady": "dynamic"})).merge(
+    FIG11, on=["x1_in", "cycle_min", "model"], suffixes=("_own", ""))
+ROWS["the two lines of Fig. 11 exchanged"] = {"fig11_all_rms_X": float(np.sqrt(((_lx.page_X - _lx.conversion_pct) ** 2).mean())),
+                                             "fig11_all_rms_T": float(np.sqrt(((_lx.page_T - _lx.tmax_C) ** 2).mean()))}
+ROWS["only the 3 % points of Fig. 11 (sensitivity)"] = {"fig11_all_mean_X": float(_dx[F11.x1_in == 0.03].mean())}
+_d120 = {(x, 40): float(np.subtract(*stored("repaired", x1=x)[0, :2])) for x in PER}        # baseline grid and settings, 40 min only
+_g120 = {k: abs(v - DC[k]) for k, v in _d120.items()}
+ROWS["baseline grid with 5 % inertia, 40 min cycles"] = {"diff_route_gap": max(_g120.values()), "diff_open_signs": sum(abs(_d120[k]) < _g120[k] for k in _d120)}
+ROWS["9 % SO2 in the feed instead of 3 or 6 %"] = {"c6_diff_3pct": DX9, "diff_3pct": DX9, "loss_3pct": -DX9, "diff_3pct_highest": RANGE(DM, 0.09)[1], "diff_6pct_highest": RANGE(DM, 0.09)[1],
                                                    "tmax_3pct_dynamic": FINE_X[0.09][1, 0]}
 _d6 = float(CON["repaired, 200 cells"][0])
-ROWS["6 % SO2 in the feed instead of 9 %"] = {"c6_diff_9pct": _d6, "diff_9pct": _d6}
-ROWS["heat capacity times (1 - eps)"] = {"c8_front_gap": abs(FR["solid"][-1] - F20), "front_20min": FR["solid"][-1]}
+ROWS["6 % SO2 in the feed instead of 9 %"] = {"c6_diff_9pct": _d6, "diff_9pct": _d6, "diff_9pct_lowest": RANGE(DM, 0.06)[0]}
+ROWS["heat capacity times (1 - eps)"] = {"c8_front_gap": abs(FR["solid"][-1] - F20), "front_20min": FR["solid"][-1],
+                                         "so3_peak": 6 * float(RUN["solid"]["outs"][:, 3].max())}
 _fo = RUN["first order"]
 _xt = {**XT, "plateau": XT["plateau"].copy()}
 _xt["plateau"][:, 0] = _fo["X"], _fo["Tmax"]
 _c = check_rows(_xt, RUN)
 ROWS["first-order upwind for all gas fields"] = {
     "c9_check_rows": max(abs(_c[n] / CHECK.loc[n, "value"] - 1) / CHECK.loc[n, "rtol"] for n in _c), "v1_X": _fo["X"],
-    "fine_X_gap": abs(_fo["X"] - REF_X)}
+    "fine_X_gap": abs(_fo["X"] - REF_X), "grid120_dynamic": grid_cost(cyc_plateau_v1_X_pct=_fo["X"])["dynamic"]}
+ROWS["second-order x3 and 1 % inertia in balanced variant 2 (sensitivity)"] = {"grid120_quasi_steady": grid_cost(cyc_balance_v2_X_pct=RUN["series"]["X"])["quasi-steady"]}
 _co = RUN["coarse"]
 ROWS["60 cells and 24 steps"] = {"v1_Tmax": _co["Tmax"], "fine_T_gap": abs(_co["Tmax"] / REF_T - 1),
                                  "equilibrium_at_Tmax": 100 * M.equilibrium_conversion(K_REP, _co["Tmax"] + M.KELVIN)}
@@ -822,8 +958,8 @@ ROWS["closed form with the printed constants"] = {"steady_X_gap": abs(X_SS - EXI
 ROWS["one derivative left out of the Jacobian"] = {"jacobian": jac_gap(wrong=True)}
 _g, _f = series_checks(second("plateau", 2))
 ROWS["repaired set as the target of the grid series"] = {"series_gap": _g, "series_fall": _f, "series_limit": second("plateau", 2)}
-ROWS["120 cells instead of 200 for the planned limit"] = {"fine_T_misses": sum(
-    abs(XT[n][1, i - 1] / second(n, i, "Tmax_C") - 1) > 0.012 for n in ("plateau", "printed") for i in range(1, 8))}
+_n120 = sum(abs(XT[n][1, i - 1] / second(n, i, "Tmax_C") - 1) > 0.012 for n in ("plateau", "printed") for i in range(1, 8))
+ROWS["120 cells instead of 200 for the planned limit"] = {"fine_T_misses": _n120, "fine_T_misses_second_order": _n120}
 ROWS["variant 2 of the file read as variant 1"] = {"stored_gap": max(abs(stored(n)[0, 1] - RUN[n, 1]["X"]) for n in ("printed", "balanced"))}
 
 claims.define_rows(list(ROWS))
@@ -845,14 +981,17 @@ print("claims that a row was aimed at and did not move:", _missed or "none")
 # %% [markdown]
 # ## Reuse
 #
-# - **Another reversible reaction:** change `K_PRINTED`, `E_ACT` and `Bed.rates`. Compute the equilibrium constant that the rate constants imply first (`kp_rates`).
-# - **Another variant:** `Case.f_theta` and `Case.f_so3` set the inertia of the catalyst and of dissolved SO3, `Case.step_iv` and `Case.heat_D` switch terms.
-# - **Grids:** 120 cells are enough for conversion to 0.1 or, for a quasi-steady catalyst, 1 point; use 200 or more for the maximum temperature. For a quasi-steady catalyst close to equilibrium
-#   use `x3_linear=True` and an inertia of 0.01 as well, as in the grid series.
+# - **Another reversible reaction:** change `K_PRINTED`, `E_ACT`, `Bed.rates`, `Bed.local` (stoichiometry and closed form of the pellet gas), `kp_rates` and `Q_TOTAL`. Compute the
+#   equilibrium constant that the rate constants imply first (`kp_rates`).
+# - **Another variant:** `Case.f_theta` and `Case.f_so3` set the inertia of the catalyst and of dissolved SO3 (not both 0: the step fails), `Case.step_iv` and `Case.heat_D` switch terms.
 # - **Limits:** no pellet diffusion, no axial conduction, constant gas properties. The paper itself does not expect "a wide application of the dynamic model for
 #   design" soon, because the parameters of a commercial catalyst are hard to determine (pp. 574-575).
 # - **Related pages:** `I1.7` (reverse flow with an irreversible, quasi-steady rate and the limit of fast reversal), `C1.3` (a redox rate law, SO2 oxidation without a bed),
 #   `D2.6` (what a moving front does after one change of the feed).
+
+# %%
+say("- **Grids:** 120 cells give the conversion to <<a:.1f>> or, for a quasi-steady catalyst, <<b:.0f>> points (see the grid table); use 200 or more for the maximum temperature. For a quasi-steady "
+    "catalyst, and for differences between variants, use `x3_linear=True` and an inertia of 0.01 as well (`variant_sets.FINE`).", a=GRID120["dynamic"], b=GRID120["quasi-steady"])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

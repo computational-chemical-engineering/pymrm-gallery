@@ -5039,11 +5039,11 @@ models:
 
   - id: D3.10
     slug: bunimovich-reverse-flow-so2
-    title: "Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed reverse rate constants and the catalyst that remembers"
+    title: "Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed rate constants and the catalyst that remembers"
     description: >
       Two-phase model of an SO2 oxidation bed with periodic flow reversal, in which the vanadium catalyst has its own dynamics: four
       surface intermediates and SO3 dissolved in the melt. The page checks the printed rate constants against the equilibrium constant,
-      repairs the reverse constants from the paper's own steady-state profiles, and recomputes the paper's table of seven model variants
+      repairs them from the paper's own steady-state profiles (one of several possible repairs), and recomputes the paper's table of seven model variants
       and the effect of inlet SO2 on the difference between dynamic and quasi-steady catalyst models.
     section: D
     status: planned

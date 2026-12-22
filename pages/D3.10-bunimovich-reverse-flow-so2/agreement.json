@@ -118,79 +118,100 @@
     },
     "c2_rms_X": {
       "kind": "bound",
-      "value": 1.246984490681419,
+      "value": 1.2483629686227384,
       "max": 1.9,
       "basis": "chosen",
       "note": "C2: repaired set, 200 cells; the paper's own scatter"
     },
     "c2_rms_T": {
       "kind": "bound",
-      "value": 3.531895363277756,
+      "value": 3.6886852284093865,
       "max": 11.0,
       "basis": "chosen",
       "note": "C2: repaired set, 200 cells; the paper's own scatter"
     },
     "c2_rms_X_120": {
       "kind": "bound",
-      "value": 1.3980725264613232,
+      "value": 1.3980665459181685,
       "max": 1.9,
       "basis": "chosen",
       "note": "C2 on 120 cells"
     },
     "c2_rms_T_120": {
       "kind": "bound",
-      "value": 6.976448417677009,
+      "value": 6.9764670591657385,
       "max": 11.0,
       "basis": "chosen",
       "note": "C2 on 120 cells"
     },
     "c2_rms_X_value": {
       "kind": "value",
-      "value": 1.246984490681419,
+      "value": 1.2483629686227384,
       "rtol": 0.02,
       "unit": "points"
     },
     "c2_rms_T_value": {
       "kind": "value",
-      "value": 3.531895363277756,
+      "value": 3.6886852284093865,
       "rtol": 0.02,
       "unit": "K"
     },
     "fig11_rms_X": {
       "kind": "value",
-      "value": 3.0003999483402155,
+      "value": 2.8454592177713605,
       "rtol": 0.02,
       "unit": "points"
     },
     "fig11_rms_T": {
       "kind": "value",
-      "value": 12.766362402814663,
+      "value": 12.162580523885524,
       "rtol": 0.02,
       "unit": "K"
     },
+    "fig11_all_rms_X": {
+      "kind": "value",
+      "value": 2.686016449045957,
+      "rtol": 0.02,
+      "unit": "points",
+      "note": "all 22 points of Fig. 11, 200 cells"
+    },
+    "fig11_all_rms_T": {
+      "kind": "value",
+      "value": 18.198148441923603,
+      "rtol": 0.02,
+      "unit": "K",
+      "note": "the 21 temperatures of Fig. 11, 200 cells"
+    },
+    "fig11_all_mean_X": {
+      "kind": "value",
+      "value": 2.5353090909090907,
+      "rtol": 0.02,
+      "unit": "points",
+      "note": "page minus Fig. 11, mean"
+    },
     "c3_rms_X": {
       "kind": "bound",
-      "value": 8.750263138737193,
+      "value": 8.629688776708992,
       "min": 1.9,
       "basis": "chosen",
       "note": "C3: printed set, 200 cells"
     },
     "c3_rms_T": {
       "kind": "bound",
-      "value": 48.61283970898458,
+      "value": 54.1326780367328,
       "min": 11.0,
       "basis": "chosen",
       "note": "C3: printed set, 200 cells"
     },
     "c3_rms_X_value": {
       "kind": "value",
-      "value": 8.750263138737193,
+      "value": 8.629688776708992,
       "rtol": 0.02,
       "unit": "points"
     },
     "c3_rms_T_value": {
       "kind": "value",
-      "value": 48.61283970898458,
+      "value": 54.1326780367328,
       "rtol": 0.02,
       "unit": "K"
     },
@@ -222,9 +243,73 @@
       "basis": "chosen",
       "note": "one fitted factor on k-1..k-4"
     },
+    "km1_restoring_factor": {
+      "kind": "value",
+      "value": 24.295080283282015,
+      "rtol": 1e-06,
+      "note": "factor on one reverse constant that gives K_p of Froment"
+    },
+    "km1_rms_X": {
+      "kind": "bound",
+      "value": 0.83403440747798,
+      "max": 1.9,
+      "basis": "chosen",
+      "note": "k-1 alone times 32, 200 cells: conversions repaired; factor from the scan on Table 2"
+    },
+    "km1_rms_T": {
+      "kind": "bound",
+      "value": 16.969120349286566,
+      "min": 11.0,
+      "basis": "chosen",
+      "note": "k-1 alone times 32, 200 cells: misses Tmax"
+    },
+    "km1_rms_X_value": {
+      "kind": "value",
+      "value": 0.83403440747798,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "km1_rms_T_value": {
+      "kind": "value",
+      "value": 16.969120349286566,
+      "rtol": 0.02,
+      "unit": "K"
+    },
+    "midbed_gap_repaired": {
+      "kind": "value",
+      "value": 0.0032193084815492073,
+      "rtol": 0.05,
+      "note": "largest gap of the four coverages to Fig. 5(e) to (h), DIGITISED"
+    },
+    "midbed_gap_factor36": {
+      "kind": "value",
+      "value": 0.0344,
+      "rtol": 0.02,
+      "note": "the same, one factor of 3.6"
+    },
+    "midbed_gap_km1": {
+      "kind": "value",
+      "value": 0.5111999999999999,
+      "rtol": 0.02,
+      "note": "the same, k-1 alone times 32"
+    },
+    "midbed_margin": {
+      "kind": "bound",
+      "value": 0.031180691518450793,
+      "min": 0.004,
+      "basis": "chosen",
+      "note": "next best set minus the repaired one, against the reading error"
+    },
+    "so3_peak": {
+      "kind": "value",
+      "value": 7.502930495128239,
+      "rtol": 0.01,
+      "unit": "%",
+      "note": "outlet SO3, 6 % SO2, 40 min, 200 cells"
+    },
     "single_input_excess": {
       "kind": "bound",
-      "value": 2.7157894736842105,
+      "value": 1.5090909090909093,
       "min": 1.0,
       "basis": "chosen",
       "note": "best single input of Table 1: worse of rms/1.9 points and rms/11 K, independent program"
@@ -232,7 +317,7 @@
     "c5_signs": {
       "kind": "exact",
       "value": 5,
-      "margin": 0.9121000000000095,
+      "margin": 1.3611999999999966,
       "min_margin": 0.2,
       "note": "C5: of 5; margin in points"
     },
@@ -245,65 +330,100 @@
     },
     "c6_diff_3pct": {
       "kind": "bound",
-      "value": -6.288799999999995,
+      "value": -6.238699999999994,
       "max": 0.0,
       "basis": "chosen",
       "note": "C6: dynamic minus quasi-steady at 3 % SO2, 40 min, 200 cells"
     },
     "c6_diff_9pct": {
       "kind": "bound",
-      "value": 0.41260000000001185,
+      "value": 0.8343000000000131,
       "min": 0.0,
       "basis": "chosen",
-      "note": "C6: the same at 9 % SO2; positive on 120 and 200 cells and in the independent program, size not resolved"
+      "note": "C6: the same at 9 % SO2; positive in the independent program too"
     },
     "diff_3pct": {
       "kind": "value",
-      "value": -6.288799999999995,
+      "value": -6.238699999999994,
       "rtol": 0.02,
       "unit": "points"
+    },
+    "loss_3pct": {
+      "kind": "value",
+      "value": 6.238699999999994,
+      "rtol": 0.02,
+      "unit": "points",
+      "note": "the same as a loss"
     },
     "diff_9pct": {
       "kind": "value",
-      "value": 0.41260000000001185,
+      "value": 0.8343000000000131,
       "rtol": 0.02,
       "unit": "points"
     },
+    "diff_3pct_highest": {
+      "kind": "bound",
+      "value": -5.606000000000009,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "3 % SO2, 20 to 80 min: the dynamic catalyst stays behind"
+    },
+    "diff_9pct_lowest": {
+      "kind": "bound",
+      "value": 0.3295000000000101,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "9 % SO2, 20 to 120 min: the dynamic catalyst is ahead at every period"
+    },
+    "diff_route_gap": {
+      "kind": "value",
+      "value": 0.3176999999999879,
+      "rtol": 0.05,
+      "unit": "points",
+      "note": "largest gap of the difference between the page and the independent program, 11 points"
+    },
+    "diff_open_signs": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.018000000000014893,
+      "min_margin": 0.01,
+      "note": "of 11 differences, smaller than their gap between the programs; margin in points"
+    },
     "diff_6pct_highest": {
       "kind": "bound",
-      "value": -1.4410999999999916,
+      "value": -0.717400000000012,
       "max": 0.0,
       "basis": "chosen",
       "note": "6 % SO2, 20 to 120 min: the dynamic catalyst stays behind (not as Fig. 11)"
     },
     "tmax_3pct_dynamic": {
       "kind": "value",
-      "value": 491.073,
+      "value": 489.483,
       "rtol": 0.005,
       "unit": "C"
     },
     "c7_gain": {
       "kind": "bound",
-      "value": 4.570143084021794,
+      "value": 4.644435963059394,
       "min": 0.0,
       "basis": "chosen",
       "note": "C7: reversed bed over one adiabatic bed at 420 C, points"
     },
     "v1_X": {
       "kind": "value",
-      "value": 87.5701430840218,
+      "value": 87.6444359630594,
       "rtol": 0.002,
       "unit": "%"
     },
     "v1_Tmax": {
       "kind": "value",
-      "value": 595.8374547098574,
+      "value": 593.3972284646559,
       "rtol": 0.005,
       "unit": "C"
     },
     "equilibrium_at_Tmax": {
       "kind": "value",
-      "value": 76.38203110969482,
+      "value": 77.01002940287238,
       "rtol": 0.005,
       "unit": "%"
     },
@@ -331,15 +451,22 @@
       "value": 3,
       "margin": 0.0005074528278212857,
       "min_margin": 0.0001,
-      "note": "of 18 states on 200 cells: Tmax off by more than 1.2 % (planned limit, missed)"
+      "note": "of 18 states on 200 cells, baseline settings: Tmax off by more than 1.2 % (planned limit, missed)"
+    },
+    "fine_T_misses_second_order": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.0030538122283165665,
+      "min_margin": 0.0001,
+      "note": "the same with second-order x3, 1 % inertia and 80 steps"
     },
     "series_gap": {
       "kind": "bound",
-      "value": 0.385088203699965,
-      "max": 0.5,
+      "value": 0.1326999999999714,
+      "max": 0.3,
       "basis": "chosen",
       "unit": "points",
-      "note": "balanced set, variant 2: extrapolation in 1/n against the check value; limit set after the miss"
+      "note": "balanced set, variant 2: extrapolation in 1/n against the independent program on 801 nodes; limit set with the gap known"
     },
     "series_fall": {
       "kind": "bound",
@@ -357,7 +484,7 @@
     },
     "fine_X_gap": {
       "kind": "bound",
-      "value": 0.06513166607820153,
+      "value": 0.009161212959398313,
       "max": 0.2,
       "basis": "tolerance",
       "unit": "points",
@@ -365,14 +492,28 @@
     },
     "fine_T_gap": {
       "kind": "bound",
-      "value": 0.009576070864357744,
+      "value": 0.005441396205729143,
       "max": 0.012,
       "basis": "tolerance",
       "note": "200 cells against the independent program, relative in C"
     },
+    "grid120_dynamic": {
+      "kind": "value",
+      "value": 0.31011671939999985,
+      "rtol": 0.03,
+      "unit": "points",
+      "note": "120-cell conversions against the check table"
+    },
+    "grid120_quasi_steady": {
+      "kind": "value",
+      "value": 1.8841117963000045,
+      "rtol": 0.03,
+      "unit": "points",
+      "note": "120-cell conversions against the check table"
+    },
     "closure": {
       "kind": "bound",
-      "value": 1.960020687419295e-15,
+      "value": 6.400912785919921e-15,
       "max": 1e-11,
       "basis": "identity",
       "structural": true,
@@ -418,6 +559,9 @@
   },
   "quoted": {},
   "breaks": {
+    "km1_restoring_factor": [
+      "repaired constants instead of Table 1"
+    ],
     "kp_ratio_min": [
       "repaired constants instead of Table 1"
     ],
@@ -517,6 +661,30 @@
     "factor36_rms_T": [
       "factor 1 instead of 3.6"
     ],
+    "km1_rms_X": [
+      "Table 1 as printed instead of k-1 times 32"
+    ],
+    "km1_rms_X_value": [
+      "Table 1 as printed instead of k-1 times 32"
+    ],
+    "km1_rms_T_value": [
+      "Table 1 as printed instead of k-1 times 32"
+    ],
+    "km1_rms_T": [
+      "four readings instead of k-1 times 32"
+    ],
+    "midbed_gap_km1": [
+      "four readings instead of k-1 times 32"
+    ],
+    "midbed_gap_factor36": [
+      "four readings instead of k-1 times 32"
+    ],
+    "midbed_gap_repaired": [
+      "thermodynamic factor instead of the four readings"
+    ],
+    "midbed_margin": [
+      "thermodynamic factor instead of the four readings"
+    ],
     "single_input_excess": [
       "all four reverse constants counted as one input"
     ],
@@ -532,10 +700,31 @@
     "fig11_rms_T": [
       "Fig. 11 replaced by Table 2"
     ],
+    "fig11_all_rms_X": [
+      "the two lines of Fig. 11 exchanged"
+    ],
+    "fig11_all_rms_T": [
+      "the two lines of Fig. 11 exchanged"
+    ],
+    "fig11_all_mean_X": [
+      "only the 3 % points of Fig. 11 (sensitivity)"
+    ],
+    "diff_route_gap": [
+      "baseline grid with 5 % inertia, 40 min cycles"
+    ],
+    "diff_open_signs": [
+      "baseline grid with 5 % inertia, 40 min cycles"
+    ],
     "c6_diff_3pct": [
       "9 % SO2 in the feed instead of 3 or 6 %"
     ],
     "diff_3pct": [
+      "9 % SO2 in the feed instead of 3 or 6 %"
+    ],
+    "loss_3pct": [
+      "9 % SO2 in the feed instead of 3 or 6 %"
+    ],
+    "diff_3pct_highest": [
       "9 % SO2 in the feed instead of 3 or 6 %"
     ],
     "diff_6pct_highest": [
@@ -550,10 +739,16 @@
     "diff_9pct": [
       "6 % SO2 in the feed instead of 9 %"
     ],
+    "diff_9pct_lowest": [
+      "6 % SO2 in the feed instead of 9 %"
+    ],
     "c8_front_gap": [
       "heat capacity times (1 - eps)"
     ],
     "front_20min": [
+      "heat capacity times (1 - eps)"
+    ],
+    "so3_peak": [
       "heat capacity times (1 - eps)"
     ],
     "c9_check_rows": [
@@ -564,6 +759,12 @@
     ],
     "fine_X_gap": [
       "first-order upwind for all gas fields"
+    ],
+    "grid120_dynamic": [
+      "first-order upwind for all gas fields"
+    ],
+    "grid120_quasi_steady": [
+      "second-order x3 and 1 % inertia in balanced variant 2 (sensitivity)"
     ],
     "v1_Tmax": [
       "60 cells and 24 steps"
@@ -598,12 +799,15 @@
     "fine_T_misses": [
       "120 cells instead of 200 for the planned limit"
     ],
+    "fine_T_misses_second_order": [
+      "120 cells instead of 200 for the planned limit"
+    ],
     "stored_gap": [
       "variant 2 of the file read as variant 1"
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 30,
+    "recorded": 30
   }
 }

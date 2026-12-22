@@ -1,0 +1,31 @@
+dataset_id: midbed-coverages
+title: "Coverages in the middle of the bed in the cyclic state, five sets of constants, computed with the page's own model"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Table 1 and eqs (1) to (24)"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "The equations and constants are those of the paper; the values are computed, not read from it."
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed with the page's own model.py
+  tool: "variant_sets.py midbed in the page directory (pymrm 3.4.1)"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "the page solves the repaired set again; on 120 cells its coverages are up to 0.006 away"
+
+columns:
+  - {name: set, unit: "-", description: "rate constants, names as in variant-sets.csv"}
+  - {name: cells, unit: "-", description: "grid cells"}
+  - {name: steps, unit: "-", description: "time steps per half-cycle"}
+  - {name: theta1, unit: "-", description: "peroxo complex"}
+  - {name: theta2, unit: "-", description: "oxo complex"}
+  - {name: theta3, unit: "-", description: "sulfite complex"}
+  - {name: theta4, unit: "-", description: "inactive V(4+)"}
+
+notes: >
+  Not data of the paper. Variant 1, 6 % SO2, 40 min; mean over the cells between 0.45 and 0.60 of the bed, half-way through the half-cycle.

@@ -464,6 +464,12 @@ def breakthrough(r, level=0.03):
     return _one_root(lambda t: float(f(t)) - level, 0.0, r["tau"][top])
 
 
+def midbed(r, lo=0.45, hi=0.60):
+    """The four coverages half-way through a kept half-cycle, averaged over the cells with lo < xi < hi."""
+    y = r["prof"][r["case"].nt // 2][(r["x_c"] > lo) & (r["x_c"] < hi), 2:5].mean(0)
+    return np.r_[y, 1 - y.sum()]
+
+
 # ---------------------------------------------------------------- scores against Table 2
 CONTRASTS = ((1, 2), (3, 2), (4, 2), (5, 6), (7, 4))              # one change each, pairs of Table 2
 

@@ -20,7 +20,8 @@ acquisition:
 
 columns:
   - {name: input, unit: "-", description: "input of Table 1 that is multiplied"}
-  - {name: factor, unit: "-", description: "best factor found between 1/8 and 8 with the printed constants otherwise"}
+  - {name: factor, unit: "-", description: "factor on the input, the printed constants otherwise"}
+  - {name: range, unit: "-", description: "first: best factor found between 1/8 and 8; extended: a factor beyond that range; none: no factor"}
   - {name: rms_X_points, unit: "points", description: "rms gap to Table 2, conversion, seven variants"}
   - {name: rms_T_K, unit: "K", description: "rms gap to Table 2, maximum temperature, seven variants"}
   - {name: X1_pct, unit: "%", description: "conversion, variant 1"}
@@ -39,6 +40,10 @@ columns:
   - {name: T7_C, unit: "C", description: "maximum temperature, variant 7"}
 
 notes: >
-  The factor was searched on variants 1, 2 and 5 and scored on all seven. k1, k4, k-1, k-3 and k-4 end at an
-  edge of the scan. In k4, k-4, H3, beta0 and CsRhos some nodes did not converge; those lines are indicative.
+  In the first range the factor was searched on variants 1, 2 and 5 and scored on all seven. k1, k4, k-1, k-3 and k-4 end at an
+  edge of that range, so the rate constants were evaluated beyond it as well; 24.3 is the factor on one reverse constant that
+  restores the equilibrium constant. On 201 nodes k-1 times 24.3 scores 1.77 points and 18.1 K, times 32 it scores 0.85 and 19.2.
+  In the extended rows of k1, k2, k3, k4 and k-4 some nodes did not converge; those lines are indicative too. k-2 times 24.3 and 40
+  and k2 times 0.025 did not reach a repeating cycle and are left out.
+  The row "all constants at 420 C" reads the printed values at 693.15 K instead of 770 K. In k4, k-4, H3, beta0 and CsRhos some nodes did not converge; those lines are indicative.
   Pairs of inputs were not refitted.

@@ -5,7 +5,7 @@ priority: P2
 tier: T1
 status: unclaimed
 blocker: null
-title: "Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed reverse rate constants and the catalyst that remembers"
+title: "Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed rate constants and the catalyst that remembers"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). BUILD FROM BUNIMOVICH ET AL. 1995 (CES 50, 565-580, ON
   DISK, PAGE = PDF + 564): COMPLETE MODEL, TABLES 1 AND 2. THE 1996 REVIEW PRINTS NO SO2 MODEL WITH PARAMETERS. TABLE 1 REVERSE RATE
   CONSTANTS GIVE KP 4.9 TIMES THERMODYNAMICS; REPAIRED FROM THE PAPER''S OWN FIGS 5 AND 6 (FOUR DIGITISED READINGS, LABELLED).'
