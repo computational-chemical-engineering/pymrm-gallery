@@ -31,6 +31,7 @@ origin_not_consulted:
     note: "Not consulted; the theories, the pair function and the data enter only as Lun et al. print or cite them."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 21
 datasets:
   - lun-1984-printed-numbers.csv

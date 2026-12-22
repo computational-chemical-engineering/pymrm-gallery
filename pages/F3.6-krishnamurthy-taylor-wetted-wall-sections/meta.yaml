@@ -51,6 +51,7 @@ origin_not_consulted:
     note: "Not consulted; their models and data enter only as the papers and the book print or cite them. Also Taylor (1981a), as cited on TK p. 171."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 9
 datasets:
   - printed-numbers.csv

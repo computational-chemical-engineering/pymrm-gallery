@@ -40,6 +40,7 @@ origin_not_consulted:
     note: "Not consulted; the reactor results of Figs 18-20 and the correlations enter only as Krishna and Sie print or cite them."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 238
 datasets:
   - krishna-sie-2000-printed-numbers.csv

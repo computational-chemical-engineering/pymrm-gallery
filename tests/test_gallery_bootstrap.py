@@ -192,6 +192,49 @@ def test_setup_without_checkout_downloads_to_temp(monkeypatch, clean_state, tmp_
     assert not (tmp_path / "gallery_utils.py").exists()   # never the working directory
 
 
+# -- page modules -------------------------------------------------------------------
+
+def test_page_modules_flow_list():
+    assert gb.page_modules("id: X\nmodules: [closed_form.py, studies.py]  # two\nx: 1\n") \
+        == ["closed_form.py", "studies.py"]
+
+
+def test_page_modules_block_list():
+    text = "id: X\nmodules:\n  - closed_form.py\n  - studies.py\nother: 1\n"
+    assert gb.page_modules(text) == ["closed_form.py", "studies.py"]
+
+
+def test_page_modules_absent_or_empty():
+    assert gb.page_modules("id: X\npymrm_min_version: '3.4.0'\n") == []
+    assert gb.page_modules("modules: []\n") == []
+
+
+@pytest.mark.parametrize("bad", ["../studies.py", "sub/studies.py", "studies", "model.txt",
+                                 "1a.py", "http://x/y.py"])
+def test_page_modules_bad_name_raises(bad):
+    with pytest.raises(ValueError, match="bare file name"):
+        gb.page_modules(f"modules: [{bad}]\n")
+
+
+def test_setup_downloads_the_listed_modules(monkeypatch, clean_state, tmp_path):
+    monkeypatch.delenv("GALLERY_OFFLINE", raising=False)
+    monkeypatch.setattr(gb, "_checkout_root", lambda page: None)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    urls = []
+
+    def fake(url, dest):
+        urls.append(url.rsplit("/", 1)[1])
+        if url.endswith("/model.py"):
+            raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+        text = "modules: [studies.py]\n" if url.endswith("/meta.yaml") else "# fetched\n"
+        Path(dest).write_text(text)
+
+    monkeypatch.setattr(gb.urllib.request, "urlretrieve", fake)
+    folder = gb.setup("X0.0-demo", ">=3.1.0,<4", "main")
+    assert urls == ["gallery_utils.py", "model.py", "meta.yaml", "studies.py"]
+    assert (folder / "studies.py").is_file()
+
+
 # -- gallery_utils ----------------------------------------------------------------
 
 def test_raw_url_follows_gallery_ref(monkeypatch):
