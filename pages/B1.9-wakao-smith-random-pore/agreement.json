@@ -1,0 +1,838 @@
+{
+  "page": "B1.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_obs_worst": {
+      "kind": "bound",
+      "value": 0.006902798552994804,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "raw rates against the printed observed column, 22 runs"
+    },
+    "c18_ratio_mean": {
+      "kind": "value",
+      "value": 2.56573572486402,
+      "rtol": 1e-06
+    },
+    "ratio_se": {
+      "kind": "value",
+      "value": 0.016954752411521785,
+      "rtol": 1e-06
+    },
+    "c18_upper": {
+      "kind": "bound",
+      "value": 2.599645229687064,
+      "max": 2.645524669983882,
+      "basis": "chosen",
+      "note": "mean flux ratio + 2 standard errors against the root of the mass ratio"
+    },
+    "ratio_below": {
+      "kind": "exact",
+      "value": 19,
+      "margin": 0.0028487938863028806,
+      "min_margin": 0.001,
+      "note": "of 22 runs"
+    },
+    "c2_macro_rms": {
+      "kind": "bound",
+      "value": 0.005309596244826342,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "macropore column of pellets A, B, C, E"
+    },
+    "c2_macro_rms_value": {
+      "kind": "value",
+      "value": 0.005309596244826342,
+      "rtol": 1e-06
+    },
+    "eq9_gap": {
+      "kind": "value",
+      "value": 0.002535566305627901,
+      "rtol": 1e-06
+    },
+    "knudsen_share_min": {
+      "kind": "value",
+      "value": 0.8286078464547504,
+      "rtol": 1e-06
+    },
+    "b2_ratio": {
+      "kind": "value",
+      "value": 2.4763358778625952,
+      "rtol": 1e-06
+    },
+    "c3_macro_max": {
+      "kind": "bound",
+      "value": 0.957249228956787,
+      "max": 0.985,
+      "basis": "chosen",
+      "note": "pellet D at eps_a 0.185, recomputed over printed"
+    },
+    "c4_rows": {
+      "kind": "exact",
+      "value": "C1 C2",
+      "margin": 0.38461538461536693,
+      "min_margin": 0.1,
+      "note": "rows whose contributions miss their total beyond rounding"
+    },
+    "span": {
+      "kind": "value",
+      "value": 38.28561810990491,
+      "rtol": 1e-06
+    },
+    "c5_ws_max": {
+      "kind": "bound",
+      "value": 0.1366994353754501,
+      "max": 0.15,
+      "basis": "chosen",
+      "note": "rms ln of the formula, 4 readings and rounding"
+    },
+    "c5_noseries_min": {
+      "kind": "bound",
+      "value": 0.17984640200150812,
+      "min": 0.15,
+      "basis": "chosen",
+      "note": "rms ln without the series path, 4 readings and rounding"
+    },
+    "rms_ws": {
+      "kind": "value",
+      "value": 0.10175046510810008,
+      "rtol": 1e-06
+    },
+    "rms_noseries": {
+      "kind": "value",
+      "value": 0.22018879814372586,
+      "rtol": 1e-06
+    },
+    "rms_planes1": {
+      "kind": "value",
+      "value": 0.9232079421309567,
+      "rtol": 1e-06
+    },
+    "rms_planes3": {
+      "kind": "value",
+      "value": 0.456653988755068,
+      "rtol": 1e-06
+    },
+    "rms_macro": {
+      "kind": "value",
+      "value": 0.9159778029980024,
+      "rtol": 1e-06
+    },
+    "rms_emt": {
+      "kind": "value",
+      "value": 0.2564642952177993,
+      "rtol": 1e-06
+    },
+    "ws_min": {
+      "kind": "value",
+      "value": 0.8161257798265921,
+      "rtol": 1e-06
+    },
+    "ws_max": {
+      "kind": "value",
+      "value": 1.1889365131838476,
+      "rtol": 1e-06
+    },
+    "c5_ws_min": {
+      "kind": "value",
+      "value": 0.07892377553282606,
+      "rtol": 1e-06
+    },
+    "c5_ws_max_value": {
+      "kind": "value",
+      "value": 0.1366994353754501,
+      "rtol": 1e-06
+    },
+    "mean_noseries_D": {
+      "kind": "value",
+      "value": 0.7332816642038587,
+      "rtol": 1e-06
+    },
+    "mean_noseries_E": {
+      "kind": "value",
+      "value": 0.757780987071744,
+      "rtol": 1e-06
+    },
+    "half": {
+      "kind": "value",
+      "value": 0.1332090596579063,
+      "rtol": 1e-06
+    },
+    "double": {
+      "kind": "value",
+      "value": 0.20059738093063895,
+      "rtol": 1e-06
+    },
+    "best_m": {
+      "kind": "value",
+      "value": 2.0338277258223454,
+      "rtol": 1e-05
+    },
+    "mult": {
+      "kind": "value",
+      "value": 0.9478639931579727,
+      "rtol": 1e-05
+    },
+    "mult_D": {
+      "kind": "value",
+      "value": 0.7748036057724559,
+      "rtol": 1e-05
+    },
+    "noseries_fit_m": {
+      "kind": "value",
+      "value": 1.8053632048863135,
+      "rtol": 1e-05
+    },
+    "noseries_fit_rms": {
+      "kind": "value",
+      "value": 0.142800994896115,
+      "rtol": 1e-05
+    },
+    "noseries_Dki_factor": {
+      "kind": "value",
+      "value": 1.6822854429347163,
+      "rtol": 1e-05
+    },
+    "noseries_Dki_rms": {
+      "kind": "value",
+      "value": 0.10053456342381238,
+      "rtol": 1e-05
+    },
+    "c6_min": {
+      "kind": "bound",
+      "value": 1.9931078280241665,
+      "min": 1.9,
+      "max": 2.2,
+      "basis": "chosen",
+      "note": "smallest best power over the 41 fits"
+    },
+    "c6_max": {
+      "kind": "bound",
+      "value": 2.115982418583111,
+      "min": 1.9,
+      "max": 2.2,
+      "basis": "chosen",
+      "note": "largest best power over the 41 fits"
+    },
+    "c7_planes1_min": {
+      "kind": "bound",
+      "value": 0.886709867249225,
+      "min": 0.35,
+      "basis": "chosen",
+      "note": "rms ln of F_1, readings and rounding"
+    },
+    "c7_planes3_min": {
+      "kind": "bound",
+      "value": 0.408170070011315,
+      "min": 0.35,
+      "basis": "chosen",
+      "note": "rms ln of F_3, readings and rounding"
+    },
+    "c8_share_low": {
+      "kind": "bound",
+      "value": 0.11052434456928838,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "printed micro + series share of B2 and B3, lower rounding corner"
+    },
+    "c9_P": {
+      "kind": "bound",
+      "value": 4.411181193969917,
+      "min": 4.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "atm, one root on 1 to 12 atm"
+    },
+    "c10_P": {
+      "kind": "bound",
+      "value": 3.677990864173805,
+      "min": 3.0,
+      "max": 4.5,
+      "basis": "chosen",
+      "note": "atm, one root on 1 to 12 atm"
+    },
+    "c9_P_value": {
+      "kind": "value",
+      "value": 4.411181193969917,
+      "rtol": 1e-06
+    },
+    "c9_low": {
+      "kind": "value",
+      "value": 4.176615044738767,
+      "rtol": 1e-06
+    },
+    "c9_high": {
+      "kind": "value",
+      "value": 4.6603858251613675,
+      "rtol": 1e-06
+    },
+    "c10_P_value": {
+      "kind": "value",
+      "value": 3.677990864173805,
+      "rtol": 1e-06
+    },
+    "c10_low": {
+      "kind": "value",
+      "value": 3.0168501346547694,
+      "rtol": 1e-06
+    },
+    "c10_high": {
+      "kind": "value",
+      "value": 4.378723262356761,
+      "rtol": 1e-06
+    },
+    "departure_A4": {
+      "kind": "value",
+      "value": 0.03636891887628663,
+      "rtol": 1e-06
+    },
+    "departure_D1": {
+      "kind": "value",
+      "value": 0.018632971935251375,
+      "rtol": 1e-06
+    },
+    "closed_gap": {
+      "kind": "bound",
+      "value": 2.3314683517128287e-15,
+      "max": 1e-12,
+      "basis": "tolerance",
+      "note": "Eq. 7 against quadrature over enumerated joints"
+    },
+    "planes2_gap": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "F_2 = F"
+    },
+    "c11_order_min": {
+      "kind": "bound",
+      "value": 2.0047904815576647,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "order against Eq. 7, run A4"
+    },
+    "c11_order_max": {
+      "kind": "bound",
+      "value": 2.0095158959886787,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "order against Eq. 7, run A4"
+    },
+    "c11_gap": {
+      "kind": "bound",
+      "value": 3.3921910483902806e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "80 cells against Eq. 7, run A4"
+    },
+    "self_A4": {
+      "kind": "value",
+      "value": 2.011080665387291,
+      "rtol": 0.001
+    },
+    "limit_gap": {
+      "kind": "bound",
+      "value": 1.9627058200910596e-08,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "extrapolated limit against Eq. 7, runs A4 and D1"
+    },
+    "netcheck_gap": {
+      "kind": "bound",
+      "value": 2.190692072190359e-12,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "pymrm network against an incidence matrix solved directly, 4 runs"
+    },
+    "c12_margin": {
+      "kind": "bound",
+      "value": 0.11394761144644139,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "1 - network/joint mean, smallest of all solves; theorem"
+    },
+    "c13_rms_min": {
+      "kind": "bound",
+      "value": 0.45286591898617523,
+      "min": 0.35,
+      "basis": "chosen",
+      "note": "rms ln of the network, smallest of 5 parameter sets"
+    },
+    "c13_ratio_max": {
+      "kind": "bound",
+      "value": 0.8905936177744999,
+      "max": 0.95,
+      "basis": "chosen",
+      "note": "network over formula, largest of 5 parameter sets"
+    },
+    "net_rms": {
+      "kind": "value",
+      "value": 0.49921438668622803,
+      "rtol": 1e-05
+    },
+    "net_ratio_min": {
+      "kind": "value",
+      "value": 0.35735471086469656,
+      "rtol": 1e-05
+    },
+    "net_ratio_max": {
+      "kind": "value",
+      "value": 0.8855359032507524,
+      "rtol": 1e-05
+    },
+    "mean_y_error": {
+      "kind": "value",
+      "value": 0.009397467631117151,
+      "rtol": 1e-05
+    },
+    "lateral_zero": {
+      "kind": "value",
+      "value": 0.018851607373320853,
+      "rtol": 1e-05
+    },
+    "c14_gap": {
+      "kind": "bound",
+      "value": 0.019713235120603745,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "lateral factor 1e4 against the joint mean, D1, 21 grains per side"
+    },
+    "c15_worst_mean": {
+      "kind": "bound",
+      "value": 0.8527706033608977,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "upper bound over measured, largest mean of the 3 parameter sets of D1"
+    },
+    "c15_below": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.21785740072256043,
+      "min_margin": 0.05,
+      "note": "samples of D1 with the upper bound below the measured flux, of 6"
+    },
+    "c15_largest": {
+      "kind": "value",
+      "value": 0.7821425992774396,
+      "rtol": 1e-05
+    },
+    "c15_smallest": {
+      "kind": "value",
+      "value": 0.7181146759032113,
+      "rtol": 1e-05
+    },
+    "c15_mean": {
+      "kind": "value",
+      "value": 0.748109895849884,
+      "rtol": 1e-05
+    },
+    "c15_worst_sample": {
+      "kind": "value",
+      "value": 0.8717431428398859,
+      "rtol": 1e-05
+    },
+    "low_mean": {
+      "kind": "value",
+      "value": 0.480064332603027,
+      "rtol": 1e-05
+    },
+    "flip_020": {
+      "kind": "bound",
+      "value": 0.9599688761704406,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "largest sample at eps_a 0.20: still below the measured flux"
+    },
+    "flip_021": {
+      "kind": "bound",
+      "value": 1.068794275808122,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "the same sample at eps_a 0.21: above it"
+    },
+    "c16_gap": {
+      "kind": "bound",
+      "value": 0.05649662023278079,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "smallest step in the order of the five bounds, 6 samples"
+    },
+    "c17_dense": {
+      "kind": "exact",
+      "value": 0,
+      "note": "of 8 samples of D and E with a spanning macropore path"
+    },
+    "c17_open": {
+      "kind": "exact",
+      "value": 12,
+      "note": "of 12 samples of A, B and C with a spanning macropore path"
+    },
+    "bulk_A": {
+      "kind": "value",
+      "value": 0.58832328106152,
+      "rtol": 1e-09
+    },
+    "bulk_B": {
+      "kind": "value",
+      "value": 0.46765093233883864,
+      "rtol": 1e-09
+    },
+    "bulk_C": {
+      "kind": "value",
+      "value": 0.4040200000000001,
+      "rtol": 1e-09
+    },
+    "bulk_D": {
+      "kind": "value",
+      "value": 0.2934142995755003,
+      "rtol": 1e-09
+    },
+    "bulk_E": {
+      "kind": "value",
+      "value": 0.24202975609756097,
+      "rtol": 1e-09
+    },
+    "tau_A": {
+      "kind": "value",
+      "value": 1.3597966046092018,
+      "rtol": 1e-09
+    },
+    "tau_E": {
+      "kind": "value",
+      "value": 2.107178919745808,
+      "rtol": 1e-09
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_obs_worst": [
+      "end area of a 2.5 cm disk, 4.909 cm2"
+    ],
+    "c18_ratio_mean": [
+      "helium rates 4 % high"
+    ],
+    "ratio_se": [
+      "helium rates 4 % high"
+    ],
+    "c18_upper": [
+      "helium rates 4 % high"
+    ],
+    "ratio_below": [
+      "helium rates 4 % high"
+    ],
+    "c2_macro_rms": [
+      "helium rates 4 % high",
+      "alpha = 1 - 2.64 in every run"
+    ],
+    "c2_macro_rms_value": [
+      "helium rates 4 % high",
+      "alpha = 1 - 2.64 in every run"
+    ],
+    "eq9_gap": [
+      "helium rates 4 % high",
+      "alpha = 1 - 2.64 in every run"
+    ],
+    "knudsen_share_min": [
+      "helium rates 4 % high",
+      "alpha = 1 - 2.64 in every run"
+    ],
+    "b2_ratio": [
+      "helium rates 4 % high"
+    ],
+    "c3_macro_max": [
+      "pellet D tried at eps_a = 0.19"
+    ],
+    "c4_rows": [
+      "total of run C1 corrected to 0.0484"
+    ],
+    "span": [
+      "observed group without the composition difference"
+    ],
+    "c5_ws_max": [
+      "micropore radius doubled (46 A)",
+      "half the series term"
+    ],
+    "c5_noseries_min": [
+      "micropore radius doubled (46 A)",
+      "no series path, power 1.81"
+    ],
+    "rms_ws": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "half the series term"
+    ],
+    "rms_noseries": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "no series path, power 1.81"
+    ],
+    "rms_planes1": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "two planes instead of one and three"
+    ],
+    "rms_planes3": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "two planes instead of one and three"
+    ],
+    "rms_macro": [
+      "end area of a 2.5 cm disk, 4.909 cm2"
+    ],
+    "rms_emt": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)"
+    ],
+    "ws_min": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "half the series term"
+    ],
+    "ws_max": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "half the series term"
+    ],
+    "c5_ws_min": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "half the series term"
+    ],
+    "c5_ws_max_value": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "half the series term"
+    ],
+    "mean_noseries_D": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "no series path, power 1.81"
+    ],
+    "mean_noseries_E": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "no series path, power 1.81"
+    ],
+    "half": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "half the series term"
+    ],
+    "double": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "half the series term"
+    ],
+    "best_m": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "half the series term",
+      "power fitted with the macropore path alone"
+    ],
+    "mult": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "half the series term"
+    ],
+    "mult_D": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)",
+      "half the series term"
+    ],
+    "noseries_fit_m": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)"
+    ],
+    "noseries_fit_rms": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)"
+    ],
+    "noseries_Dki_factor": [
+      "end area of a 2.5 cm disk, 4.909 cm2",
+      "micropore radius doubled (46 A)"
+    ],
+    "noseries_Dki_rms": [
+      "end area of a 2.5 cm disk, 4.909 cm2"
+    ],
+    "c6_min": [
+      "half the series term",
+      "power fitted with the macropore path alone"
+    ],
+    "c6_max": [
+      "micropore radius doubled (46 A)",
+      "power fitted with the macropore path alone"
+    ],
+    "c7_planes1_min": [
+      "two planes instead of one and three"
+    ],
+    "c7_planes3_min": [
+      "micropore radius doubled (46 A)",
+      "two planes instead of one and three"
+    ],
+    "c8_share_low": [
+      "printed row B1 instead of B2 and B3"
+    ],
+    "departure_A4": [
+      "alpha = 1 - 2.64 in every run"
+    ],
+    "departure_D1": [
+      "alpha = 1 - 2.64 in every run"
+    ],
+    "bulk_A": [
+      "half the series term"
+    ],
+    "bulk_B": [
+      "half the series term"
+    ],
+    "bulk_C": [
+      "half the series term"
+    ],
+    "bulk_D": [
+      "half the series term"
+    ],
+    "bulk_E": [
+      "half the series term"
+    ],
+    "tau_A": [
+      "half the series term"
+    ],
+    "tau_E": [
+      "half the series term"
+    ],
+    "closed_gap": [
+      "enumerated route only: a joint counted as one half grain"
+    ],
+    "planes2_gap": [
+      "identity tested with three planes"
+    ],
+    "c9_P": [
+      "micropore Knudsen diffusivity halved"
+    ],
+    "c9_P_value": [
+      "micropore Knudsen diffusivity halved"
+    ],
+    "c9_low": [
+      "micropore Knudsen diffusivity halved"
+    ],
+    "c9_high": [
+      "micropore Knudsen diffusivity halved"
+    ],
+    "c10_P": [
+      "macropore radius of pellet E 1000 A"
+    ],
+    "c10_P_value": [
+      "macropore radius of pellet E 1000 A"
+    ],
+    "c10_low": [
+      "macropore radius of pellet E 1000 A"
+    ],
+    "c10_high": [
+      "macropore radius of pellet E 1000 A"
+    ],
+    "c11_order_min": [
+      "1-D pellet: composition of the upstream cell at a face",
+      "1-D pellet: diffusivity at the mean composition"
+    ],
+    "c11_order_max": [
+      "1-D pellet: composition of the upstream cell at a face",
+      "1-D pellet: diffusivity at the mean composition"
+    ],
+    "c11_gap": [
+      "1-D pellet: composition of the upstream cell at a face",
+      "1-D pellet: diffusivity at the mean composition"
+    ],
+    "self_A4": [
+      "1-D pellet: composition of the upstream cell at a face",
+      "1-D pellet: diffusivity at the mean composition"
+    ],
+    "limit_gap": [
+      "1-D pellet: composition of the upstream cell at a face",
+      "1-D pellet: diffusivity at the mean composition"
+    ],
+    "netcheck_gap": [
+      "network: arithmetic mean at the faces (17 grains per side)"
+    ],
+    "c12_margin": [
+      "network: arithmetic mean at the faces (21 grains per side)"
+    ],
+    "c13_rms_min": [
+      "network: joints across the flux times 1e4 (21 grains per side)"
+    ],
+    "c13_ratio_max": [
+      "network: arithmetic mean at the faces (21 grains per side)",
+      "network: joints across the flux times 1e4 (21 grains per side)"
+    ],
+    "net_rms": [
+      "network: arithmetic mean at the faces (21 grains per side)",
+      "network: joints across the flux times 1e4 (21 grains per side)",
+      "network: micropore radius doubled (21 grains per side)"
+    ],
+    "net_ratio_min": [
+      "network: arithmetic mean at the faces (21 grains per side)",
+      "network: joints across the flux times 1e4 (21 grains per side)"
+    ],
+    "net_ratio_max": [
+      "network: arithmetic mean at the faces (21 grains per side)",
+      "network: joints across the flux times 1e4 (21 grains per side)"
+    ],
+    "mean_y_error": [
+      "network: micropore radius doubled (21 grains per side)"
+    ],
+    "lateral_zero": [
+      "network: micropore radius doubled (21 grains per side)"
+    ],
+    "c14_gap": [
+      "large lateral factor replaced by 1"
+    ],
+    "c15_worst_mean": [
+      "cubes: macroporosity 0.25, looser bound (2 elements), 3 samples"
+    ],
+    "c15_below": [
+      "cubes: macroporosity 0.25, looser bound (2 elements), 3 samples"
+    ],
+    "c15_largest": [
+      "cubes: macroporosity 0.25, looser bound (2 elements), 3 samples"
+    ],
+    "c15_smallest": [
+      "cubes: macroporosity 0.25, looser bound (2 elements), 3 samples"
+    ],
+    "c15_mean": [
+      "cubes: macroporosity 0.25, looser bound (2 elements), 3 samples"
+    ],
+    "c15_worst_sample": [
+      "cubes: macroporosity 0.25, looser bound (2 elements), 3 samples"
+    ],
+    "low_mean": [
+      "cubes: arithmetic mean at the faces, sample 0"
+    ],
+    "c16_gap": [
+      "cubes: arithmetic mean at the faces, sample 0"
+    ],
+    "c17_dense": [
+      "spanning test: pellet D at eps_a = 0.45"
+    ],
+    "c17_open": [
+      "spanning test: pellet C at eps_a = 0.18"
+    ],
+    "flip_020": [
+      "flip bracket: 0.20 replaced by 0.21"
+    ],
+    "flip_021": [
+      "flip bracket: 0.21 replaced by 0.20"
+    ]
+  },
+  "rows": {
+    "defined": 29,
+    "recorded": 29
+  }
+}
