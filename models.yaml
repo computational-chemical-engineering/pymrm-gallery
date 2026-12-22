@@ -8863,6 +8863,33 @@ models:
         Technical Report No. 1 that the catalogue cites; the matrix is the same.
     data: {tier: 6, method: table, status: complete}
     related: [J4.9, J4.1]
+  - id: J4.10
+    slug: wanner-gujer-multispecies-biofilm
+    title: "Wanner and Gujer (1986): a multispecies biofilm that grows, is sheared and sloughs"
+    description: >
+      The multispecies biofilm model with its example of heterotrophs and autotrophs competing for oxygen and
+      space, rebuilt from the printed equations and program listing on a grid that moves with the film surface.
+      The page returns the printed output of the program with every row within one per cent of its largest entry,
+      traces its surface organics flux error to the 15 nodes, and tests the paper's sentences on the relative growth rate, the depth of the autotrophs, the
+      final rate of thickening and the sheared film against converged solutions.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S12, S4, S5]
+    phases: [liquid-solid]
+    predicts: [biofilm thickness, species fractions over depth, substrate fluxes, steady sheared film]
+    reference:
+      authors: ["Wanner, O.", "Gujer, W."]
+      year: 1986
+      container: "Biotechnology and Bioengineering 28, 314-328"
+      doi: 10.1002/bit.260280304
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, construct_convflux_upwind, ConvFluxTVD, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: table, status: partial, note: "Table VI is the output of the paper's program, not a measurement; Fig. 6a-e digitised by the planner, the organics curve of Fig. 8 digitised"}
+    note: >
+      Read in full from the page images. Every equation, constant and initial value is printed. The difference
+      formula of the original program is not; the readings of it differ in the last digits of the printed table.
+    related: [J4.8, J4.1, J4.3, J3.18]
   - id: J5.1
     slug: ray-free-radical-moments
     title: "Method of moments (free radical)"

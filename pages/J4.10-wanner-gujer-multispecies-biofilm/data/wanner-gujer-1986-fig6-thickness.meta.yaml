@@ -1,0 +1,51 @@
+dataset_id: wanner-gujer-1986-fig6-thickness
+title: 'Fig. 6a-e of Wanner and Gujer (1986): biofilm thickness against time, cases 1 to 5'
+status: complete
+provenance_tier:
+  tier: 6
+  note: DIGITISED curves computed by the paper, not measurements.
+source:
+  authors:
+  - Wanner, O.
+  - Gujer, W.
+  year: 1986
+  title: A multispecies biofilm model
+  container: Biotechnology and Bioengineering 28, 314-328
+  doi: 10.1002/bit.260280304
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.0032 mm in L and 0.026 d in t
+  figure: Fig. 6a-e, journal page 321
+  tool: the planner's script digitise_wanner_fig6.py (numpy, PIL) on the pdftoppm rendering, kept in the build notes
+    (gallery-p-notes/j410_data/), not in the repository
+  procedure: In the pixel column of each time the curve is the first black run above the time axis; its value is
+    the centre of the run, scaled linearly between the frame lines 0 and 1.25 mm. The rule was fixed before any
+    comparison.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: '+-0.005 mm: 1 px in L, lines 4 to 8 px thick, and 0.004 mm from the time reading at the steepest
+    slope (0.16 mm/d)'
+  completeness: 11 times per panel; t = 6 d and t = 10 d are left out (step in case 4, frame line at the right edge)
+conditions: MODEL curves of the paper, not measurements. Cases 1 to 5 in panels a to e.
+columns:
+- name: panel
+  unit: '-'
+  description: figure panel
+- name: case
+  unit: '-'
+  description: case study
+- name: t_d
+  unit: d
+  description: time
+- name: L_mm
+  unit: mm
+  description: biofilm thickness
+- name: run_px
+  unit: px
+  description: height of the black run
+use: Scores the thickness histories (R7); no other result rests on it.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

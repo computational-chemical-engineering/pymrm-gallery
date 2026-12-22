@@ -1,0 +1,59 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J4.10
+slug: wanner-gujer-multispecies-biofilm
+title: "Wanner and Gujer (1986): a multispecies biofilm that grows, is sheared and sloughs"
+section: J
+status: planned
+tier: T1
+priority: P2
+structures: [S12, S4, S5]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Wanner, O.", "Gujer, W."]
+  year: 1986
+  title: "A multispecies biofilm model"
+  container: "Biotechnology and Bioengineering 28, 314-328"
+  doi: 10.1002/bit.260280304
+  note: >
+    Read from the page images (journal page = PDF page + 313): the balances (Eqs. 20 to 28), the exchange velocity
+    (Eq. 34), the reactor (Eqs. 36 to 39), Tables II to VI (pp. 324 to 327), the program listing (pp. 325 and 326) and
+    Fig. 6 (p. 321). The closed forms, the terminal wave, the time scale at the support and the 15-node readings are
+    the page's own. No PDF and no page image is stored in the repository.
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 140
+datasets:
+  - wanner-gujer-1986-table-vi.csv
+  - wanner-gujer-1986-fig6-thickness.csv
+  - wanner-gujer-1986-fig8-organics.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (an independent script, not the page's code; mostly collocation with an implicit Runge-Kutta integrator) agrees within its rtol before the first result; the 15-node rows and the rows from printed numbers guard the transcription only"
+  - "the surface composition of case 1 against its closed form"
+  - "second order in space against the collocation and in time by self-convergence"
+  - "the long-time rate of thickening against a travelling-wave solution, and against a run without autotrophs"
+  - "the organics at the support of the steady film against the closed form of equal net growth rates"
+  - "each claim has a finite break row that moves it"
+
+adds: >
+  The paper already solved this model. pymrm supplies the operators, the van Leer flux with its derivatives,
+  BlockLayout, newton and the checks. It has no moving-boundary tool and no time integrator: the moving-grid terms,
+  the hand-written Jacobian and the BDF2 march are the page's own. The page adds the converged numbers, the terminal
+  rate and, for the steady sheared film, the closed form of its support condition and its time scale.
+
+agreement: >
+  Computation against computation: the paper contains no measurement. Table VI comes back with every row within
+  1 % of its largest entry and the three printed 10-day fluxes in every digit. Two sentences on the growing film do not
+  follow, as worded, from the converged model. The values are printed on the page and checked by CI.
+
+caveats: >
+  The words "exponentially" and "about" have no printed tolerance: the measures are CHOSEN and printed. The remainders of
+  Table VI in cases 1 and 4 and of Fig. 6e and Fig. 8 (digitised) in case 5 are not explained. The slow approach to the terminal
+  rate comes from autotrophs that survive in the film, shown by a run without them. The steady film is not shown to be unique.
