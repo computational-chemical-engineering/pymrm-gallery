@@ -8343,6 +8343,38 @@ models:
       cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
     related: [J3.1, J3.6, D3.1, D3.8, C2.1]
 
+  - id: J3.9
+    slug: marangio-pem-electrolyser-pressure
+    title: "Marangio, Santarelli and Cali (2009): the pressure penalty of a PEM water electrolyser"
+    description: >
+      Marangio, Santarelli and Cali's model of a 12-cell PEM electrolyser with up to 7 MPa at the cathode. Most of the
+      reported voltage penalty of pressure is not the Nernst term, if water does not dilute the hydrogen and the anode stays
+      near atmospheric pressure, and the measured polarisation curves do not identify the loss that carries it. A resolved
+      membrane water balance (electro-osmotic drag, diffusion and Darcy back flow, with a cathode that water can leave but
+      not enter) keeps the membrane fully wet only as long as water leaves at the cathode, which the printed permeability
+      does not support.
+    section: J
+    status: planned
+    tier: T2
+    priority: P1
+    structures: [S3, S10]
+    phases: [gas-liquid, liquid-solid]
+    reference:
+      authors: ["Marangio, F.", "Santarelli, M.", "Cali, M."]
+      year: 2009
+      container: "International Journal of Hydrogen Energy 34, 1143-1158"
+      doi: 10.1016/j.ijhydene.2008.11.083
+    also:
+      authors: ["Carmo, M.", "Fritz, D. L.", "Mergel, J.", "Stolten, D."]
+      year: 2013
+      container: "International Journal of Hydrogen Energy 38, 4901-4934"
+      doi: 10.1016/j.ijhydene.2013.01.151
+      note: "One row of its Table 6 only (exchange current densities it lists for Marangio et al.)."
+    predicts: [cell voltage against current density, share of each loss in the pressure penalty, membrane water profile and resistance]
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, NumJac, newton, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 4, method: digitised, status: complete}
+    related: [J3.6, J3.1, H1.7]
+
   - id: J3.10
     slug: shah-vanadium-flow-battery
     title: "Shah, Watt-Smith and Walsh (2008): a vanadium flow battery and what its vanadium balance allows"
@@ -8460,6 +8492,40 @@ models:
         doi 10.1002/cssc.201800077) are cited from an arXiv copy for a qualitative point only, as provisional.
     data: {tier: 2, method: table, status: complete}
     related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
+
+  - id: J3.31
+    slug: lifepo4-shrinking-core-electrode
+    title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
+    description: >
+      The porous LiFePO4 electrode with a moving phase boundary in every particle, rebuilt from the paper. The page compares
+      what a faster diffusion and a smaller ohmic resistance each win back, by equal factors at three currents, and shows
+      where the order reverses up to a 2.5 V cut-off (the paper says that removing the contact and matrix
+      resistances helps mainly at high power, p. A1525). It checks the known closed form for one particle with a
+      pseudo-steady shell against the
+      resolved front, measures what this shell changes in the capacity of the whole electrode, and compares the front with a
+      solid solution of equal diffusivity. It also reads the unit of the exchange current density and the correction of the
+      matrix conductivity from the paper's own figures.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S12, S8, S10]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Srinivasan, V.", "Newman, J."]
+      year: 2004
+      container: "Journal of The Electrochemical Society 151(10) A1517-A1529"
+      doi: 10.1149/1.1785012
+    predicts:
+      - utilisation and core radius of a particle with a moving phase boundary at constant current
+      - discharge curves and capacity of the electrode at six currents, with the resolved front and the pseudo-steady shell
+      - capacity won back when the diffusivity is doubled or the ohmic resistances are halved
+    pymrm_api: [construct_grad, construct_div, construct_boundary_value_matrices, BlockLayout, newton, checks.find_roots, checks.check_jacobian]
+    data: {tier: 4, method: digitised, status: partial, note: "model lines of Figs. A1, A2, 4b, 5, 6, 7c and 8 and measured points of Fig. 5, digitised"}
+    note: >
+      The electrode equations are cited in the paper, not printed; the page uses the forms of J3.4. Temperature,
+      separator porosity and salt activity are not printed and are chosen by the page.
+    related: [J3.5, J3.4, J3.17, J3.18, B3.1]
 
   - id: J4.1
     slug: monod
