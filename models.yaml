@@ -2552,6 +2552,30 @@ models:
     - B3.1
     - D1.5
 
+  - id: A3.14
+    slug: martin-nilles-wall-coefficient
+    title: "Martin and Nilles (1993): how well a radial profile fixes the wall coefficient of a packed tube"
+    description: >
+      The two-parameter standard model of a packed tube (radial conductivity and wall coefficient)
+      against the fits Martin and Nilles print inside their figures: their sums of squares and
+      standard deviations are recomputed from the digitised profiles, the wall coefficient turns
+      out to be the intercept and the conductivity the slope of one straight line, and that sets
+      when each of them is the less certain one. Also the wall share of the total resistance.
+    section: A
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S6]
+    phases: [gas-solid]
+    reference:
+      authors: ["Martin, H.", "Nilles, M."]
+      year: 1993
+      container: "Chemie Ingenieur Technik 65(12), 1468-1477"
+      doi: 10.1002/cite.330651206
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete}
+    related: [A3.12, A3.15, D2.5]
+
   - id: A3.15
     slug: graetz-nusselt
     title: "Graetz–Nusselt problem"

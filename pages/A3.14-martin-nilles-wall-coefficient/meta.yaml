@@ -1,0 +1,72 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: A3.14
+slug: martin-nilles-wall-coefficient
+title: "Martin and Nilles (1993): how well a radial profile fixes the wall coefficient of a packed tube"
+section: A
+status: planned
+tier: T1
+priority: P2
+structures: [S6]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Martin, H.", "Nilles, M."]
+  year: 1993
+  title: "Radiale Wärmeleitung in durchströmten Schüttungsrohren"
+  container: "Chemie Ingenieur Technik 65(12), 1468-1477"
+  doi: 10.1002/cite.330651206
+  note: >
+    In German. Read from the page images (journal page = PDF page + 1467): Eqs. 1 to 2 (p. 1468), 3 to 5 (p. 1469),
+    Abb. 6 to 9 and Eq. 6 (p. 1471), Abb. 10 and Eqs. 7 and 8 (p. 1472), Eqs. 9 and 10 (p. 1473), Eqs. 11 and 12
+    (p. 1474). The straight-line form, the crossing, the correlation of the two parameters and the error
+    amplification are the page's own (elementary regression). No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Nilles, M."]
+    year: 1991
+    container: "thesis, cited by Martin and Nilles (1993) as [3]"
+    note: "Not on disk; source of the measured profiles and of the correlation of Eqs. 10 and 11."
+  - authors: ["Hennecke, F. W."]
+    year: 1972
+    container: "thesis, as cited by Martin and Nilles (1993)"
+    note: "Not on disk; its route from an overall coefficient to a wall coefficient is examined as the paper describes it."
+  - authors: ["Daszkowski"]
+    container: "thesis, cited by Martin and Nilles (1993) as [7]"
+    note: "Not on disk; the paper quotes its largest deviations of the radial conductivity."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 25
+datasets:
+  - martin-nilles-1993-abb9-10-points.csv
+  - martin-nilles-1993-abb8-curves.csv
+  - martin-nilles-1993-abb10a-drawn.csv
+  - check_values.csv
+
+validation:
+  - "the pymrm finite-volume march against the Bessel series: order against the series, self-convergence order and extrapolated limit"
+  - "the statistics of the fits by the pymrm profiles and by the series"
+  - "the 2-D solution with axial conduction against the closed-form shift of the developed zone"
+  - "a Monte Carlo of noisy straight-line fits against the closed form for the ratio of the two uncertainties"
+  - "every row of the check table within its rtol before the first result (a guard on the transcription)"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Little for constant coefficients, where the series does the whole job. pymrm supplies the radial and axial operators,
+  the wall value from the flux condition, checks.observed_orders and checks.find_roots; the 2-D solution with axial
+  conduction needs the numerical model.
+
+agreement: >
+  With the printed parameters and one inferred inlet temperature per panel, the sums of squares of Abb. 9a, 9b and 10a and
+  their six standard deviations are reproduced within thresholds fixed before the run. The wall share printed in Abb. 6 is
+  about twice what the paper's correlations give, a miss. The values are printed on the page and checked by CI.
+
+caveats: >
+  The profiles are digitised. The paper prints no inlet temperature, heat flux, bed length or number of points, nor how its
+  standard deviations were computed. The rule for the crossing of the two uncertainties holds for a developed profile, sensors
+  spread evenly over the cross-section, constant wall flux and equal noise. The scatter of Abb. 10a is lack of symmetry, not
+  random noise.

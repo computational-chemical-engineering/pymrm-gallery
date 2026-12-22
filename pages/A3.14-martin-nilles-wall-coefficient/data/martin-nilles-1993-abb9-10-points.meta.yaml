@@ -1,0 +1,55 @@
+dataset_id: martin-nilles-1993-abb9-10-points
+title: 'Radial temperature profiles of Abb. 9 and Abb. 10 of Martin and Nilles (1993): the measured points'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Martin, H.
+  - Nilles, M.
+  year: 1993
+  title: 'Radiale Wärmeleitung in durchströmten Schüttungsrohren'
+  container: Chemie Ingenieur Technik 65(12), 1468-1477
+  doi: 10.1002/cite.330651206
+  language: German
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '600 ppi render of the 300 ppi page scan'
+  figure: Abb. 9a and 9b (journal page 1471), Abb. 10a and 10b (journal page 1472)
+  tool: the planner's digitising script (numpy, Pillow), kept in the build notes (gallery-p-notes/a314_data/), not in
+    the repository
+  procedure: >
+    Symbol centres by template matching (octagon and square outlines, filled squares). Temperature from the printed
+    axis ticks, piecewise linear. The scan is skewed (about 0.3 mm in r over the height of a panel); the skew was
+    measured on the drawn frame, which spans -23.3 to 23.3 mm, and removed. The radii then fall within 0.2 mm
+    (0.33 mm at two overlapped symbols of 10b) of whole millimetres, and r_mm holds those whole millimetres.
+  spot_check: >
+    The builder read ten symbols again by eye on a 600 ppi render shown at about half size (9a: r = -21, 0, 11;
+    9b: 0, 21, 22; 10a: 0, 18, 21; 10b: -14). Largest difference 0.004 K in 9a and 0.15 K in the other panels.
+  operator: planner (Claude Opus 5.6, assisted); spot check and sidecar by the builder (Claude Opus 5.6, assisted)
+  date: '2026-12-22'
+  estimated_error: 'T: about 0.005 K (9a), 0.1 K (9b, 10a, 10b); two overlapped symbols of 10b (r = -22, -19) 0.5 K'
+  completeness: >
+    All visible symbols: 16 in 9a (nothing at r = -18 in the 0 degree plane; the 90 degree plane has a square at
+    r = -8 and none at +8), 17 in each other panel. The paper does not print the number of points.
+conditions: >
+  Electrically heated tube, D = 46.6 mm, air. 9a: 2 mm glass, Pe 1.73; 9b: 5 mm glass, Pe 407; 10a: 20 mm ceramic,
+  Pe 376; 10b: 40 mm ceramic, Pe 6171. Inlet temperature, heat flux and bed length are not printed.
+wall_temperature: >
+  The dash-dot line T_Wand, DIGITISED: 58.913 (9a), 91.254 (9b), 108.6 (10a), 95.0 (10b) degC; the page holds these in
+  model.py (BOX). The builder's second reading gives 108.5 (10a) and between 94.2 and 94.8 (10b, where the tick spacing
+  on the scan is uneven); 10b enters no claim.
+columns:
+- {name: panel, unit: '-', description: 'panel of the figure: 9a, 9b, 10a, 10b'}
+- {name: plane_deg, unit: degree, description: 'measuring plane, 0 (octagons) or 90 (squares)'}
+- {name: r_mm, unit: mm, description: 'radial position, signed'}
+- {name: T_C, unit: degC, description: 'measured temperature'}
+use: 'DIGITISED READING of measured points; used for the sums of squares and the standard deviations at the printed
+  parameters.'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
