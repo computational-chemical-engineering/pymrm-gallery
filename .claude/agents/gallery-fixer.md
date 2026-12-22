@@ -31,6 +31,13 @@ Rules:
   range around the item (grep for it first), never a whole long file and never twice;
   change files with Edit, never by rewriting a whole file; read only the tail or a
   grep of a long command's log.
+- Every sentence you write or change is new text. Before you leave an item, test it with
+  `references/message-checks.md` (same folder as the checklist): most errors found in
+  corrected pages were in the correction itself. Read a source statement on the page image
+  first, also when the item gives you the wording. Repair the fault in every place that
+  carries it (index.py, README.md, meta.yaml, models.yaml entry, figure titles; grep the
+  key words). Never weaken a tolerance or margin to make a check pass.
+- If an item is itself wrong, leave the text and report the evidence.
 - If an item cannot be done as written (the claim it names does not exist, a measured
   value contradicts the brief), do the closest honest thing, and say so in the report.
 - No em dashes, no history narration ("earlier", "previously", version names) in page
