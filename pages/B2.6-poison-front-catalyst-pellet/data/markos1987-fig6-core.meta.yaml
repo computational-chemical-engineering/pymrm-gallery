@@ -1,0 +1,37 @@
+dataset_id: markos1987-fig6-core
+title: "Fig. 6 of Markoš et al. (1987): core radius of the shell model against time"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Markoš, J.", "Brunovská, A.", "Ilavský, J."]
+  year: 1987
+  title: "Modelling of catalytic reactors with catalyst deactivation. IV. Parameter estimation of the rate equations of heterogeneous catalyst deactivation"
+  container: "Chemical Papers 41(3), 375-393"
+  doi: null
+  access: >
+    PDF held outside the repository (~/papers/pymrm-gallery/), lawful access; the paper prints no DOI. No PDF and no
+    page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 0.34 min"
+  figure: "Fig. 6, journal page 390"
+  tool: poppler pdftoppm + the planner's scripts (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/b26_data/digitise/), not in the repository
+  procedure: >
+    Page rendered at 300 ppi, thresholded at grey 128. Filled symbols: erosion with a disk of 6 or 7 px, centroid of
+    each remaining component. Open symbols: centroid of the enclosed white area. Drawn lines read at fixed ordinates. Linear axes 0 to 360 min and 0 to 1.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: "+-1 min; the point at 356.2 K and 0.2 is disturbed by a label line (2 min)"
+  completeness: "the three solid lines; the dashed lines (346.2 and 327.7 K) are not digitised"
+conditions: "MODEL curves of the paper (shell model), not measurements."
+columns:
+  - {name: temperature_K, unit: "K", description: "temperature on the label"}
+  - {name: core_radius, unit: "-", description: "core radius over pellet radius"}
+  - {name: time_min, unit: "min", description: "time on stream"}
+use: "Check of the page's shell model with the printed constants (R4)."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

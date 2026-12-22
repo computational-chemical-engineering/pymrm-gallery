@@ -3374,6 +3374,30 @@ models:
       a few. Whole page: about 660 s (the central-difference Jacobian
       and the identifiability profiles doubled it from 310 s).
 
+  - id: B2.6
+    slug: poison-front-catalyst-pellet
+    title: "A poison front in a catalyst pellet: can it replace a second type of site?"
+    description: >
+      Markoš, Brunovská and Ilavský (1987) fitted uniform poisoning, a shell and two types
+      of sites to benzene hydrogenation on nickel poisoned by thiophene. One resolved pellet
+      model holds the uniform and the shell limit and shows where each applies. Coupled to
+      their stirred reactor, with diffusion of the reactant, it tests whether a poison front
+      can explain what the authors explain with a second type of site.
+    section: B
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S12, S3]
+    phases: [gas-solid]
+    predicts: [poison front, activity against poisoned fraction, exit concentrations during poisoning]
+    reference:
+      authors: ["Markoš, J.", "Brunovská, A.", "Ilavský, J."]
+      year: 1987
+      container: "Chemical Papers 41(3), 375-393"
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
+    data: {tier: 4, method: digitised, status: complete}
+    related: [B1.1, B2.2, B2.3, B3.1]
+
   - id: B3.2
     slug: grain-model
     title: "Szekely–Evans grain model for gas–solid reactions with a moving boundary"
