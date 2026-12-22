@@ -1,0 +1,44 @@
+dataset_id: refit-scores
+title: "One input of the model at a time times a free factor: best score on Table 2, independent route"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Table 1 (inputs) and Table 2 (scores)"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "The equations and constants are those of the paper; the values are computed, not read from it."
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  tool: "plan agent's script d310_check_values.py --refit (numpy and scipy: nodes along the gas flow, trapezoidal rule in space, one 5 x 5 Newton solve per node, SDIRK2 in time; no pymrm, no page code), 121 nodes"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "121 nodes: the maximum temperature is about 4 K above that of 201 nodes"
+
+columns:
+  - {name: input, unit: "-", description: "input of Table 1 that is multiplied"}
+  - {name: factor, unit: "-", description: "best factor found between 1/8 and 8 with the printed constants otherwise"}
+  - {name: rms_X_points, unit: "points", description: "rms gap to Table 2, conversion, seven variants"}
+  - {name: rms_T_K, unit: "K", description: "rms gap to Table 2, maximum temperature, seven variants"}
+  - {name: X1_pct, unit: "%", description: "conversion, variant 1"}
+  - {name: X2_pct, unit: "%", description: "conversion, variant 2"}
+  - {name: X3_pct, unit: "%", description: "conversion, variant 3"}
+  - {name: X4_pct, unit: "%", description: "conversion, variant 4"}
+  - {name: X5_pct, unit: "%", description: "conversion, variant 5"}
+  - {name: X6_pct, unit: "%", description: "conversion, variant 6"}
+  - {name: X7_pct, unit: "%", description: "conversion, variant 7"}
+  - {name: T1_C, unit: "C", description: "maximum temperature, variant 1"}
+  - {name: T2_C, unit: "C", description: "maximum temperature, variant 2"}
+  - {name: T3_C, unit: "C", description: "maximum temperature, variant 3"}
+  - {name: T4_C, unit: "C", description: "maximum temperature, variant 4"}
+  - {name: T5_C, unit: "C", description: "maximum temperature, variant 5"}
+  - {name: T6_C, unit: "C", description: "maximum temperature, variant 6"}
+  - {name: T7_C, unit: "C", description: "maximum temperature, variant 7"}
+
+notes: >
+  The factor was searched on variants 1, 2 and 5 and scored on all seven. k1, k4, k-1, k-3 and k-4 end at an
+  edge of the scan. In k4, k-4, H3, beta0 and CsRhos some nodes did not converge; those lines are indicative.
+  Pairs of inputs were not refitted.

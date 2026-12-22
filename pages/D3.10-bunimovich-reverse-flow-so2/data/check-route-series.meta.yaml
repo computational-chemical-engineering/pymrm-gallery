@@ -1,0 +1,27 @@
+dataset_id: check-route-series
+title: "Grid refinement of the independent program: two rows of the check table"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Table 1 and eqs (1) to (24)"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "The equations and constants are those of the paper; the values are computed, not read from it."
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  tool: "the functions of the script d310_check_values.py (numpy and scipy, no pymrm), with as many time steps per half-cycle as intervals between nodes"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "the series itself; values rounded to 0.01 points and 0.1 C"
+
+columns:
+  - {name: quantity, unit: "-", description: "balanced_v2_X_pct: conversion of variant 2, balanced set; printed_v1_Tmax_C: maximum temperature of variant 1, printed set"}
+  - {name: nodes, unit: "-", description: "nodes along the bed"}
+  - {name: value, unit: "% or C", description: "as the name of the quantity"}
+
+notes: >
+  Run after the tolerances of the first page grid were missed, to see which route moves. The rows at 201 nodes are those of check_values.csv.

@@ -1,0 +1,34 @@
+dataset_id: convergence-series
+title: "Grid refinement of the page's model: balanced set, variant 2, small inertia, second-order SO3 convection"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Table 1 and eqs (1) to (24)"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "The equations and constants are those of the paper; the values are computed, not read from it."
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed with the page's own model.py
+  tool: "variant_sets.py series, in the page directory (pymrm 3.4.1)"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "the series itself; the page recomputes its first row and compares"
+
+columns:
+  - {name: set, unit: "-", description: "rate constants: balanced (k-1..k-3 times 2.896)"}
+  - {name: variant, unit: "-", description: "model variant of Table 2"}
+  - {name: inertia, unit: "-", description: "inertia left in the quasi-steady rows, as a fraction"}
+  - {name: x3_order, unit: "-", description: "order of the SO3 convection operator"}
+  - {name: cells, unit: "-", description: "grid cells"}
+  - {name: steps, unit: "-", description: "time steps per half-cycle"}
+  - {name: conversion_pct, unit: "%", description: "cycle-average SO2 conversion"}
+  - {name: tmax_C, unit: "C", description: "maximum temperature of the bed"}
+  - {name: half_cycles, unit: "-", description: "half-cycles to the cyclic state"}
+  - {name: halved_steps, unit: "-", description: "time steps that were halved because a stage did not converge"}
+
+notes: >
+  Not data of the paper. Cells and steps are refined by one common factor.

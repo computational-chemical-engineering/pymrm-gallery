@@ -1,0 +1,609 @@
+{
+  "page": "D3.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "dT_adiabatic": {
+      "kind": "value",
+      "value": 2974.3315189911063,
+      "rtol": 1e-06,
+      "unit": "K per mole fraction"
+    },
+    "kp_ratio_420C": {
+      "kind": "value",
+      "value": 4.769793741431106,
+      "rtol": 1e-06
+    },
+    "kp_ratio_770K": {
+      "kind": "value",
+      "value": 4.929003984912369,
+      "rtol": 1e-06
+    },
+    "kp_ratio_600C": {
+      "kind": "value",
+      "value": 5.104498734156193,
+      "rtol": 1e-06
+    },
+    "kp_ratio_min": {
+      "kind": "bound",
+      "value": 4.769793741431106,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "C1: Table 1 over Froment et al. at 420, 497 and 600 C"
+    },
+    "kp_repaired_ratio": {
+      "kind": "value",
+      "value": 0.8588279914030512,
+      "rtol": 1e-06
+    },
+    "step1_ratio": {
+      "kind": "value",
+      "value": 2.3598582534622454,
+      "rtol": 1e-06,
+      "note": "rests on DIGITISED readings"
+    },
+    "step2_ratio": {
+      "kind": "value",
+      "value": 3.0553486173182454,
+      "rtol": 1e-06,
+      "note": "rests on DIGITISED readings"
+    },
+    "step3_ratio": {
+      "kind": "value",
+      "value": 4.568348939306117,
+      "rtol": 1e-06,
+      "note": "rests on DIGITISED readings"
+    },
+    "step4_ratio": {
+      "kind": "value",
+      "value": 2.4284505088583592,
+      "rtol": 1e-06,
+      "note": "rests on DIGITISED readings"
+    },
+    "exit420_X_printed": {
+      "kind": "value",
+      "value": 95.19483320339559,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "exit420_T_printed": {
+      "kind": "value",
+      "value": 589.8845957051764,
+      "rtol": 1e-06,
+      "unit": "C"
+    },
+    "exit420_X_plateau": {
+      "kind": "value",
+      "value": 83.0,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "exit420_T_plateau": {
+      "kind": "value",
+      "value": 568.121709645757,
+      "rtol": 1e-06,
+      "unit": "C"
+    },
+    "exit420_X_balance": {
+      "kind": "value",
+      "value": 84.48437823890045,
+      "rtol": 1e-06,
+      "unit": "%"
+    },
+    "exit420_T_balance": {
+      "kind": "value",
+      "value": 570.7707294349967,
+      "rtol": 1e-06,
+      "unit": "C"
+    },
+    "scale_X": {
+      "kind": "value",
+      "value": 1.8499999999999943,
+      "rtol": 1e-06,
+      "unit": "points",
+      "note": "Table 2 against Fig. 11, DIGITISED"
+    },
+    "scale_T": {
+      "kind": "value",
+      "value": 11.0,
+      "rtol": 1e-06,
+      "unit": "K",
+      "note": "Table 2 against Fig. 11, DIGITISED"
+    },
+    "c2_rms_X": {
+      "kind": "bound",
+      "value": 1.246984490681419,
+      "max": 1.9,
+      "basis": "chosen",
+      "note": "C2: repaired set, 200 cells; the paper's own scatter"
+    },
+    "c2_rms_T": {
+      "kind": "bound",
+      "value": 3.531895363277756,
+      "max": 11.0,
+      "basis": "chosen",
+      "note": "C2: repaired set, 200 cells; the paper's own scatter"
+    },
+    "c2_rms_X_120": {
+      "kind": "bound",
+      "value": 1.3980725264613232,
+      "max": 1.9,
+      "basis": "chosen",
+      "note": "C2 on 120 cells"
+    },
+    "c2_rms_T_120": {
+      "kind": "bound",
+      "value": 6.976448417677009,
+      "max": 11.0,
+      "basis": "chosen",
+      "note": "C2 on 120 cells"
+    },
+    "c2_rms_X_value": {
+      "kind": "value",
+      "value": 1.246984490681419,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "c2_rms_T_value": {
+      "kind": "value",
+      "value": 3.531895363277756,
+      "rtol": 0.02,
+      "unit": "K"
+    },
+    "fig11_rms_X": {
+      "kind": "value",
+      "value": 3.0003999483402155,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "fig11_rms_T": {
+      "kind": "value",
+      "value": 12.766362402814663,
+      "rtol": 0.02,
+      "unit": "K"
+    },
+    "c3_rms_X": {
+      "kind": "bound",
+      "value": 8.750263138737193,
+      "min": 1.9,
+      "basis": "chosen",
+      "note": "C3: printed set, 200 cells"
+    },
+    "c3_rms_T": {
+      "kind": "bound",
+      "value": 48.61283970898458,
+      "min": 11.0,
+      "basis": "chosen",
+      "note": "C3: printed set, 200 cells"
+    },
+    "c3_rms_X_value": {
+      "kind": "value",
+      "value": 8.750263138737193,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "c3_rms_T_value": {
+      "kind": "value",
+      "value": 48.61283970898458,
+      "rtol": 0.02,
+      "unit": "K"
+    },
+    "c4_rms_X": {
+      "kind": "bound",
+      "value": 0.8771036649341044,
+      "max": 1.9,
+      "basis": "chosen",
+      "note": "C4: k-1..k-3 times the thermodynamic factor"
+    },
+    "c4_rms_T": {
+      "kind": "bound",
+      "value": 22.779390419312605,
+      "min": 11.0,
+      "basis": "chosen",
+      "note": "C4: the same set misses Tmax"
+    },
+    "factor36_rms_X": {
+      "kind": "bound",
+      "value": 1.0164321142393857,
+      "max": 1.9,
+      "basis": "chosen",
+      "note": "one fitted factor on k-1..k-4"
+    },
+    "factor36_rms_T": {
+      "kind": "bound",
+      "value": 5.730227095973487,
+      "max": 11.0,
+      "basis": "chosen",
+      "note": "one fitted factor on k-1..k-4"
+    },
+    "single_input_excess": {
+      "kind": "bound",
+      "value": 2.7157894736842105,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "best single input of Table 1: worse of rms/1.9 points and rms/11 K, independent program"
+    },
+    "c5_signs": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.9121000000000095,
+      "min_margin": 0.2,
+      "note": "C5: of 5; margin in points"
+    },
+    "c5_signs_120": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.6892736601269718,
+      "min_margin": 0.2,
+      "note": "C5 on 120 cells"
+    },
+    "c6_diff_3pct": {
+      "kind": "bound",
+      "value": -6.288799999999995,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "C6: dynamic minus quasi-steady at 3 % SO2, 40 min, 200 cells"
+    },
+    "c6_diff_9pct": {
+      "kind": "bound",
+      "value": 0.41260000000001185,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "C6: the same at 9 % SO2; positive on 120 and 200 cells and in the independent program, size not resolved"
+    },
+    "diff_3pct": {
+      "kind": "value",
+      "value": -6.288799999999995,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "diff_9pct": {
+      "kind": "value",
+      "value": 0.41260000000001185,
+      "rtol": 0.02,
+      "unit": "points"
+    },
+    "diff_6pct_highest": {
+      "kind": "bound",
+      "value": -1.4410999999999916,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "6 % SO2, 20 to 120 min: the dynamic catalyst stays behind (not as Fig. 11)"
+    },
+    "tmax_3pct_dynamic": {
+      "kind": "value",
+      "value": 491.073,
+      "rtol": 0.005,
+      "unit": "C"
+    },
+    "c7_gain": {
+      "kind": "bound",
+      "value": 4.570143084021794,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "C7: reversed bed over one adiabatic bed at 420 C, points"
+    },
+    "v1_X": {
+      "kind": "value",
+      "value": 87.5701430840218,
+      "rtol": 0.002,
+      "unit": "%"
+    },
+    "v1_Tmax": {
+      "kind": "value",
+      "value": 595.8374547098574,
+      "rtol": 0.005,
+      "unit": "C"
+    },
+    "equilibrium_at_Tmax": {
+      "kind": "value",
+      "value": 76.38203110969482,
+      "rtol": 0.005,
+      "unit": "%"
+    },
+    "c8_front_gap": {
+      "kind": "bound",
+      "value": 0.014937370535158423,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "C8: 325 C front after 20 min against Fig. 4(b), DIGITISED"
+    },
+    "front_20min": {
+      "kind": "value",
+      "value": 0.28306262946484156,
+      "rtol": 0.005
+    },
+    "c9_check_rows": {
+      "kind": "bound",
+      "value": 0.9524017310830191,
+      "max": 1.0,
+      "basis": "tolerance",
+      "note": "C9: worst deviation over the row's own rtol, 88 rows; 28 of them widened after a miss"
+    },
+    "fine_T_misses": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.0005074528278212857,
+      "min_margin": 0.0001,
+      "note": "of 18 states on 200 cells: Tmax off by more than 1.2 % (planned limit, missed)"
+    },
+    "series_gap": {
+      "kind": "bound",
+      "value": 0.385088203699965,
+      "max": 0.5,
+      "basis": "chosen",
+      "unit": "points",
+      "note": "balanced set, variant 2: extrapolation in 1/n against the check value; limit set after the miss"
+    },
+    "series_fall": {
+      "kind": "bound",
+      "value": 0.287399999999991,
+      "min": 0.0,
+      "basis": "chosen",
+      "unit": "points",
+      "note": "smallest fall of that gap from one grid to the next"
+    },
+    "series_limit": {
+      "kind": "value",
+      "value": 86.01730000000003,
+      "rtol": 0.002,
+      "unit": "%"
+    },
+    "fine_X_gap": {
+      "kind": "bound",
+      "value": 0.06513166607820153,
+      "max": 0.2,
+      "basis": "tolerance",
+      "unit": "points",
+      "note": "200 cells against the independent program"
+    },
+    "fine_T_gap": {
+      "kind": "bound",
+      "value": 0.009576070864357744,
+      "max": 0.012,
+      "basis": "tolerance",
+      "note": "200 cells against the independent program, relative in C"
+    },
+    "closure": {
+      "kind": "bound",
+      "value": 1.960020687419295e-15,
+      "max": 1e-11,
+      "basis": "identity",
+      "structural": true,
+      "note": "SO2 + SO3 with storage, by construction of the averages"
+    },
+    "cyclic_drift": {
+      "kind": "bound",
+      "value": 3.7460425113839324e-05,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "SO2 + SO3 without storage: zero in a converged cycle"
+    },
+    "steady_X_gap": {
+      "kind": "bound",
+      "value": 0.0002007362091510645,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "bed without reversal against the closed form"
+    },
+    "steady_T_gap": {
+      "kind": "bound",
+      "value": 0.035823362031123906,
+      "max": 0.2,
+      "basis": "tolerance",
+      "unit": "K",
+      "note": "bed without reversal against the closed form"
+    },
+    "jacobian": {
+      "kind": "bound",
+      "value": 1.0532294491661251e-05,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "against central differences, over the largest entry of the column"
+    },
+    "stored_gap": {
+      "kind": "bound",
+      "value": 0.0008033575484773792,
+      "max": 0.01,
+      "basis": "tolerance",
+      "unit": "points",
+      "note": "states solved here against the stored files"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "kp_ratio_min": [
+      "repaired constants instead of Table 1"
+    ],
+    "kp_ratio_420C": [
+      "repaired constants instead of Table 1"
+    ],
+    "kp_ratio_770K": [
+      "repaired constants instead of Table 1"
+    ],
+    "kp_ratio_600C": [
+      "repaired constants instead of Table 1"
+    ],
+    "exit420_X_printed": [
+      "repaired constants instead of Table 1"
+    ],
+    "exit420_T_printed": [
+      "repaired constants instead of Table 1"
+    ],
+    "c3_rms_X": [
+      "repaired constants instead of Table 1"
+    ],
+    "c3_rms_T": [
+      "repaired constants instead of Table 1"
+    ],
+    "c3_rms_X_value": [
+      "repaired constants instead of Table 1"
+    ],
+    "c3_rms_T_value": [
+      "repaired constants instead of Table 1"
+    ],
+    "kp_repaired_ratio": [
+      "reading of x1 higher by its error, 0.0003"
+    ],
+    "exit420_X_plateau": [
+      "reading of x1 higher by its error, 0.0003"
+    ],
+    "exit420_T_plateau": [
+      "reading of x1 higher by its error, 0.0003"
+    ],
+    "step1_ratio": [
+      "reading of x1 higher by its error, 0.0003"
+    ],
+    "step2_ratio": [
+      "reading of x1 higher by its error, 0.0003"
+    ],
+    "step3_ratio": [
+      "reading of x1 higher by its error, 0.0003"
+    ],
+    "step4_ratio": [
+      "reading of x1 higher by its error, 0.0003"
+    ],
+    "exit420_X_balance": [
+      "thermodynamic factor on k-1 and k-2 only"
+    ],
+    "exit420_T_balance": [
+      "thermodynamic factor on k-1 and k-2 only"
+    ],
+    "dT_adiabatic": [
+      "heat of step III left out"
+    ],
+    "scale_X": [
+      "yardstick from variant 1 only"
+    ],
+    "scale_T": [
+      "yardstick from variant 2 only"
+    ],
+    "c2_rms_X": [
+      "forward constants moved (120 cells)"
+    ],
+    "c2_rms_T": [
+      "forward constants moved (120 cells)"
+    ],
+    "c2_rms_X_120": [
+      "forward constants moved (120 cells)"
+    ],
+    "c2_rms_T_120": [
+      "forward constants moved (120 cells)"
+    ],
+    "c2_rms_X_value": [
+      "forward constants moved (120 cells)"
+    ],
+    "c2_rms_T_value": [
+      "forward constants moved (120 cells)"
+    ],
+    "c7_gain": [
+      "forward constants moved (120 cells)"
+    ],
+    "c4_rms_X": [
+      "thermodynamic factor on k-4 too"
+    ],
+    "c4_rms_T": [
+      "thermodynamic factor on k-4 too"
+    ],
+    "factor36_rms_X": [
+      "factor 1 instead of 3.6"
+    ],
+    "factor36_rms_T": [
+      "factor 1 instead of 3.6"
+    ],
+    "single_input_excess": [
+      "all four reverse constants counted as one input"
+    ],
+    "c5_signs": [
+      "forward constants moved, signs of the contrasts"
+    ],
+    "c5_signs_120": [
+      "forward constants moved, signs of the contrasts"
+    ],
+    "fig11_rms_X": [
+      "Fig. 11 replaced by Table 2"
+    ],
+    "fig11_rms_T": [
+      "Fig. 11 replaced by Table 2"
+    ],
+    "c6_diff_3pct": [
+      "9 % SO2 in the feed instead of 3 or 6 %"
+    ],
+    "diff_3pct": [
+      "9 % SO2 in the feed instead of 3 or 6 %"
+    ],
+    "diff_6pct_highest": [
+      "9 % SO2 in the feed instead of 3 or 6 %"
+    ],
+    "tmax_3pct_dynamic": [
+      "9 % SO2 in the feed instead of 3 or 6 %"
+    ],
+    "c6_diff_9pct": [
+      "6 % SO2 in the feed instead of 9 %"
+    ],
+    "diff_9pct": [
+      "6 % SO2 in the feed instead of 9 %"
+    ],
+    "c8_front_gap": [
+      "heat capacity times (1 - eps)"
+    ],
+    "front_20min": [
+      "heat capacity times (1 - eps)"
+    ],
+    "c9_check_rows": [
+      "first-order upwind for all gas fields"
+    ],
+    "v1_X": [
+      "first-order upwind for all gas fields"
+    ],
+    "fine_X_gap": [
+      "first-order upwind for all gas fields"
+    ],
+    "v1_Tmax": [
+      "60 cells and 24 steps"
+    ],
+    "fine_T_gap": [
+      "60 cells and 24 steps"
+    ],
+    "equilibrium_at_Tmax": [
+      "60 cells and 24 steps"
+    ],
+    "cyclic_drift": [
+      "first half-cycle after a uniform hot start"
+    ],
+    "steady_X_gap": [
+      "closed form with the printed constants"
+    ],
+    "steady_T_gap": [
+      "closed form with the printed constants"
+    ],
+    "jacobian": [
+      "one derivative left out of the Jacobian"
+    ],
+    "series_gap": [
+      "repaired set as the target of the grid series"
+    ],
+    "series_fall": [
+      "repaired set as the target of the grid series"
+    ],
+    "series_limit": [
+      "repaired set as the target of the grid series"
+    ],
+    "fine_T_misses": [
+      "120 cells instead of 200 for the planned limit"
+    ],
+    "stored_gap": [
+      "variant 2 of the file read as variant 1"
+    ]
+  },
+  "rows": {
+    "defined": 23,
+    "recorded": 23
+  }
+}

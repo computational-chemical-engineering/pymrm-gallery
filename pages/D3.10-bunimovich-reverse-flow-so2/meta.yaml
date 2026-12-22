@@ -1,0 +1,63 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D3.10
+slug: bunimovich-reverse-flow-so2
+title: "Reverse-flow SO2 oxidation (Bunimovich et al. 1995): the printed reverse rate constants and the catalyst that remembers"
+section: D
+status: planned
+tier: T1
+priority: P2
+structures: [S4, S10, S5]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580"
+  doi: 10.1016/0009-2509(94)00443-U
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 165
+datasets:
+  - bunimovich-1995-table2.csv
+  - bunimovich-1995-steady-exit.csv
+  - bunimovich-1995-fig11.csv
+  - bunimovich-1995-shared-runs.csv
+  - bunimovich-1995-front-breakthrough.csv
+  - refit-scores.csv
+  - reading-scores.csv
+  - variant-sets.csv
+  - convergence-series.csv
+  - check-route-series.csv
+  - check_values.csv
+
+validation:
+  - 88 values of an independent program (numpy and scipy, another discretisation); the tolerances of 28 rows were widened after five of them were missed
+  - grid series of the state with the largest miss, extrapolated against the independent program
+  - grid and time-step refinement of the repaired base case, with a planned limit on Tmax that 3 of 18 states miss
+  - balance of SO2 and SO3 over a half-cycle, with and without storage
+  - the bed without reversal against the closed-form adiabatic equilibrium
+  - the Newton matrix against central differences
+  - each claim has a break row that moves it
+
+adds: >
+  pymrm supplies the gas operators, the NumJac Jacobian of the nine coupled fields per cell and the newton solver, so that
+  every quasi-steady variant is one factor on a row of the same system. The physics is the paper's. The page adds the check of
+  the printed constants against thermodynamics, their repair with its alternatives, and the comparison across the paper's
+  table and figures.
+
+agreement: >
+  All targets are computed results of the paper, not measurements. With reverse constants from four digitised readings the
+  page is within the paper's own scatter of Table 2, and outside it for conversion against Fig. 11. The sign of the
+  difference between dynamic and quasi-steady catalyst agrees at 3 % SO2 at 40 min cycle and at 9 % by a margin smaller than the grid
+  error; the change of sign at 6 % SO2 is not reproduced.
+
+caveats: >
+  Which printed constant is wrong is not known and the repair is not unique. The signs of the contrasts in Table 2 do not
+  tell the sets of constants apart. Tmax converges slowly on uniform grids. The heat capacity per bed volume, the
+  smoothing at 500 C, the SO3 in the feed and the inertia left in quasi-steady rows are choices of the page.
