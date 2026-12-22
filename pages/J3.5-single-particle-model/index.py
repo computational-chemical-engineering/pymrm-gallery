@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "How much battery model do you actually need?"
-# description: "Marquis et al.'s asymptotic reduction of the Doyle–Fuller–Newman model, the SPM and the SPMe, applied to the gallery's own 1993 cell, with the error scaling the asymptotics promise measured against the full model."
+# title: "Marquis et al. (2019): when a single particle model can replace the full battery model"
+# description: "The single particle model without (SPM) and with (SPMe) an electrolyte correction, tested against the full model of the 1993 lithium cell. The correction makes the voltage error at low current far smaller and lets it fall with the square of the current, but only while the salt concentration stays close to uniform, which on this cell ends near 5 A/m²."
 # categories: [sec:J, struct:S8, struct:S10, struct:S3, tier:T1, data:tier6, phase:liquid-solid]
 # date: 2026-07-31
 # ---
 #
-# # How much battery model do you actually need?
+# # Marquis et al. (2019): when a single particle model can replace the full battery model
 #
 # **Catalog ID:** `J3.5` · **Structures:** `S8` (coupled multi-phase transport
 # with electroneutrality), `S10` (porous electrode with a distributed interfacial
@@ -36,6 +36,16 @@
 # not as ad-hoc simplifications but as the leading- and first-order terms of a
 # systematic asymptotic expansion, and then measures whether the errors shrink
 # at the rate the asymptotics promise.
+#
+# **For the 1993 Li | TiS$_2$ cell, one linear salt equation added to the single particle
+# model lowers its voltage error against the full model from 12.14 mV to 0.0451 mV at
+# 1 A/m², and what remains falls with the square of the current as the current goes to
+# zero. This holds only while the salt concentration stays close to uniform: the group
+# $IL/(DFc_0)$ must be far below one, and it is 1.04 at 5 A/m² and 2.07 at 10 A/m², where
+# the error has grown to 2.8 and 41 mV. The square law is the low-current limit on this
+# cell, whose electrolyte properties are constant; the errors Marquis et al. print for
+# their own cell fall more slowly, with exponents of 1.2 to 1.5, and the reason is not
+# known. Every comparison here is between models, and none is a test against experiment.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -72,7 +82,7 @@ from pymrm.checks import find_roots, observed_orders
 from gallery_utils import load_data, load_meta, cite_data, Claims, load_claims
 from model import (Cell, SPMe, F_CONST, bv_eta, bv_invert, c_e, c_r, crossing, dfn_at, eta_anode,
                    i_eq17, kappa_from_delta, kappa_from_nu, kappa_hat, ocp, pre0, rtf, s_c,
-                   s_s, sigma_bar, t_full, u_of_t, v_spm)
+                   s_s, a_spec, salt_group, sigma_bar, t_full, u_of_t, v_spm)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -114,8 +124,9 @@ def orders_with_ratio(vals, ratio):
 # particle in the electrode does the same thing. The SPM is what is left: one
 # representative particle per electrode and an algebraic voltage expression.
 #
-# For twenty years the literature extended the SPM with electrolyte corrections
-# by ad-hoc argument, each version keeping a different subset of terms. Marquis,
+# Several groups (the paper's Refs. 14 to 19, dated 2012 to 2016) extended the SPM
+# with electrolyte corrections by ad-hoc argument, each version keeping a different
+# subset of terms. Marquis,
 # Sulzer, Timms, Please and Chapman (2019) replaced the guesswork with an
 # asymptotic derivation: expand the DFN model in $\mathcal{C}_e$, the ratio of
 # the electrolyte transport timescale to the discharge timescale, in the
@@ -130,8 +141,10 @@ def orders_with_ratio(vals, ratio):
 # Li | separator | TiS$_2$ half-cell of Doyle, Fuller & Newman (1993), exactly as
 # implemented on [`J3.4`](../J3.4-doyle-fuller-newman/). The full model, its
 # parameter set and its reductions then live in one place, and the reduced
-# models are tested against a full solution whose own fidelity the gallery has
-# already established.
+# models are tested against the full solution of `J3.4`. That solution itself deviates
+# from the published curves, by far more than the SPMe error measured at low current
+# (the number is printed where the copy of the model is checked), so a small error
+# here means close to J3.4, not close to the 1993 curves.
 #
 # **Nothing on this page touches a measurement.** The J3.4 reference is a
 # reproduction of a published simulation (its Figure 2 has no experimental
@@ -195,8 +208,13 @@ def orders_with_ratio(vals, ratio):
 # V \;=\; \underbrace{\overline{\Phi_1(x_p)-\Phi_2(x_p)}}_{\text{cathode kinetics + OCP}}
 # \;+\; \underbrace{\overline{\Phi_2(x_p)-\Phi_2(0)}}_{\text{electrolyte}}
 # \;-\; \underbrace{\eta_{s1}}_{\text{foil kinetics}}
-# \;-\; \underbrace{\frac{I\delta_c}{2\sigma}}_{\text{matrix}} .
+# \;-\; \underbrace{\frac{I\delta_c}{3\sigma}}_{\text{matrix}} .
 # $$
+#
+# The matrix term is an electrode average too. For a uniform reaction the matrix
+# current rises linearly from zero at the separator to $I$ at the collector, and the drop
+# from the reaction point to the collector, averaged over the cathode, is
+# $I\delta_c/(3\sigma)$, the half-cell twin of the paper's Eq. 48q.
 #
 # **Leading order (SPM).** Doyle's group $S_c$ (their Eq. 26), the particle
 # diffusion time over the discharge time, is far below one for this cell (it is
@@ -213,12 +231,12 @@ def orders_with_ratio(vals, ratio):
 # \Phi_1-\Phi_2 = U' (c_s) + \frac{RT}{\alpha F}\ln z ,
 # $$
 #
-# taking the positive root $z$. At $I\to0$ this reduces exactly to the Eq. 16
-# open-circuit potential. The SPM voltage is therefore **purely algebraic**:
+# taking the positive root $z$. At $I\to0$ and $\alpha=1/2$, the value of this cell,
+# this reduces exactly to the Eq. 16 open-circuit potential. The SPM voltage is therefore **purely algebraic**:
 #
 # $$
 # V^0(u, I) = U'(uc_T) + \frac{RT}{\alpha F}\ln z\big|_{c=c_0}
-# - \eta_{s1}(I, c_0) - \frac{I\delta_c}{2\sigma}.
+# - \eta_{s1}(I, c_0) - \frac{I\delta_c}{3\sigma}.
 # $$
 #
 # **First order (SPMe).** The electrolyte perturbation $\tilde c = c - c_0$
@@ -239,7 +257,7 @@ def orders_with_ratio(vals, ratio):
 # V^1 = U'(uc_T) + \frac{RT}{\alpha F}\ln \bar z
 # \;-\; I\Big(\frac{\delta_s}{\kappa} + \frac{\delta_c}{3\kappa\epsilon^{3/2}}\Big)
 # \;+\; \frac{2RT}{F}(1-t^0_+)\frac{\langle\tilde c\rangle_c - \tilde c(0)}{c_0}
-# \;-\; \eta_{s1}\big(I, c(0)\big) - \frac{I\delta_c}{2\sigma},
+# \;-\; \eta_{s1}\big(I, c(0)\big) - \frac{I\delta_c}{3\sigma},
 # $$
 #
 # where $\bar z$ uses the exchange-current prefactor averaged over the cathode
@@ -518,6 +536,8 @@ claims.bound("j34_copy_max_rel_gap", J34C["j34_copy_max_rel_gap"], max=1e-8, bas
                   "I = 10; newton tolerance 1e-9 on the root of the trace")
 print(f"largest relative gap to J3.4's stored claims: below 1e-8 "
       f"(here {J34C['j34_copy_max_rel_gap']:.1e})")
+print(f"J3.4 itself deviates from the published discharge curves by "
+      f"{J34['discharge_pooled_mad_mV']:.1f} mV (mean absolute, its stored claim).")
 
 # %% [markdown]
 # ## Results
@@ -525,9 +545,13 @@ print(f"largest relative gap to J3.4's stored claims: below 1e-8 "
 # ### Before running anything: does the reduction apply here?
 #
 # This is the point of a systematic derivation: the conditions are checkable
-# from the inputs alone (Marquis et al., Table VI). **All five** of their
-# conditions are evaluated below, at every current of Doyle's Figure 2 and at
-# $I=1$. Two of the five have a cross-paper identity for this cell:
+# from the inputs alone (Marquis et al., Table VI). **All five rows** are evaluated
+# below, at every current of Doyle's Figure 2 and at $I=1$, and with them the condition
+# in the table's caption, $\mathcal{C}_e \ll c_{e,\rm typ}/c_{n,\max} \ll
+# 1/\mathcal{C}_e$, which the paper calls true in practical situations. The capacity
+# cancels from its first half, which reads $IL/(DFc_0)\ll1$: the change of the salt
+# concentration must be small against $c_0$. Two of the five rows have a cross-paper
+# identity for this cell:
 #
 # * their $\mathcal{C}_e$ is *exactly* the group $S_s$ that Doyle, Fuller &
 #   Newman print as their Eq. 27, algebraically identical once $\tau_d$ is built
@@ -548,10 +572,11 @@ I_TAB = (1.0, 5.0, 10.0, 13.0, 20.0)          # the currents of Doyle's Figure 2
 
 
 def table6_metrics(P=P, kappa=KAPPA, spme_kw=None):
-    """All five conditions, the identities and the current at which c reaches 0."""
+    """The five rows and the caption, the identities and the current at which c reaches 0."""
     rows = {"C_e": [c_e(I, P) for I in I_TAB], "sigma_bar": [sigma_bar(I, P) for I in I_TAB],
             "kappa_hat": [kappa_hat(I, kappa, P) for I in I_TAB],
-            "S_c": [s_c(I, P) for I in I_TAB], "C_r": [c_r(I, P) for I in I_TAB]}
+            "S_c": [s_c(I, P) for I in I_TAB], "C_r": [c_r(I, P) for I in I_TAB],
+            "salt": [salt_group(I, P) for I in I_TAB]}
     ce = np.array(rows["C_e"])
     # conditions 2, 4 and 5 in orders of magnitude: sigma_bar >> 1, S_c and C_r << 1/C_e
     margin = min(np.log10(rows["sigma_bar"]).min(), (-np.log10(np.array(rows["S_c"]) * ce)).min(),
@@ -565,7 +590,9 @@ def table6_metrics(P=P, kappa=KAPPA, spme_kw=None):
         raise RuntimeError(f"{len(res['roots'])} roots of c(L) = 0: {res['message']}")
     out = {"Ce_doyle_at_I10": c_e(10.0, P), "Ce_at_I1": c_e(1.0, P), "Ce_at_I20": c_e(20.0, P),
            "kappa_hat_at_I1": kappa_hat(1.0, kappa, P), "kappa_hat_at_I10": kappa_hat(10.0, kappa, P),
-           "kappa_hat_at_I20": kappa_hat(20.0, kappa, P), "C_r_doyle_at_I10": c_r(10.0, P),
+           "kappa_hat_at_I20": kappa_hat(20.0, kappa, P),
+           "salt_group_at_I1": salt_group(1.0, P), "salt_group_at_I5": salt_group(5.0, P),
+           "salt_group_at_I10": salt_group(10.0, P), "C_r_doyle_at_I10": c_r(10.0, P),
            "table6_conditions_245_min_orders": float(margin),
            "Ce_equals_S_s_gap": max(abs(c_e(I, P) / s_s(I, P) - 1) for I in I_TAB),
            "I_depletion_Am2": float(res["roots"][0]),
@@ -577,13 +604,17 @@ def table6_metrics(P=P, kappa=KAPPA, spme_kw=None):
 
 
 T6 = table6_metrics()
-print("Marquis et al.'s Table VI for the Doyle half-cell, all five conditions:")
+print("Marquis et al.'s Table VI for the Doyle half-cell, the five rows and the caption:")
 print(f"{'parameter combination':>30}{'required':>11}" + "".join(f"{'I=' + f'{I:g}':>9}" for I in I_TAB))
 for name, req, key in [("C_e = tau_e/tau_d", "<< 1", "C_e"), ("sigma_bar (matrix)", ">> 1", "sigma_bar"),
                        ("kappa_hat (electrolyte)", ">> 1", "kappa_hat"),
                        ("S_c (solid diffusion)", "<< 1/C_e", "S_c"), ("C_r (reaction)", "<< 1/C_e", "C_r")]:
     print(f"{name:>30}{req:>11}" + "".join(f"{v:>9.3g}" for v in T6["_rows"][key]))
 print(f"{'1/C_e (the bound for the last two)':>41}" + "".join(f"{1 / v:>9.3g}" for v in T6["_rows"]["C_e"]))
+print(f"{'caption: I L/(D F c_0)':>30}{'<< 1':>11}" + "".join(f"{v:>9.3g}" for v in T6["_rows"]["salt"]))
+_right = max(ce ** 2 / g for ce, g in zip(T6["_rows"]["C_e"], T6["_rows"]["salt"]))
+print(f"The second half of the caption, c_e,typ/c_n,max << 1/C_e, holds: C_e c_e,typ/c_n,max is at "
+      f"most {_right:.3f}.")
 print(f"\nC_e at I = 10 is {T6['Ce_doyle_at_I10']:.3f}; Doyle et al. print S_s = {tab2[('S_s', TAB2)]} (Eq. 27). "
       f"C_e against Doyle's S_s formula: identical to below 1e-15 (here {T6['Ce_equals_S_s_gap']:.1e}).")
 print(f"S_c at I = 10 is {s_c(10.0, P):.1e}; Doyle et al. print {tab2[('S_c', TAB2)]:.1e} (Eq. 26).")
@@ -597,6 +628,8 @@ claims.value("Ce_at_I20", T6["Ce_at_I20"])
 claims.value("kappa_hat_at_I1", T6["kappa_hat_at_I1"])
 claims.value("kappa_hat_at_I10", T6["kappa_hat_at_I10"])
 claims.value("kappa_hat_at_I20", T6["kappa_hat_at_I20"])
+for k in ("salt_group_at_I1", "salt_group_at_I5", "salt_group_at_I10"):
+    claims.value(k, T6[k])
 claims.value("C_r_doyle_at_I10", T6["C_r_doyle_at_I10"])
 claims.bound("table6_conditions_245_min_orders", T6["table6_conditions_245_min_orders"], min=4.0,
              basis="chosen", note="smallest margin of sigma_bar >> 1, S_c << 1/C_e and C_r << 1/C_e "
@@ -615,24 +648,22 @@ display(Markdown(
     f"**Verdict before any comparison.** Conditions 2, 4 and 5 hold by at least "
     f"{T6['table6_conditions_245_min_orders']:.0f} orders of magnitude at every current: the "
     f"matrix is metal-like, and particle diffusion and the reaction are both far faster than "
-    f"the discharge. The binding pair is the first and the third. $\\mathcal{{C}}_e$ and "
-    f"$\\hat\\kappa_e$ are comfortable at $I=1$ ({T6['Ce_at_I1']:.3f}, "
-    f"{T6['kappa_hat_at_I1']:.1f}), marginal at $I=10$ ({T6['Ce_doyle_at_I10']:.2f}, "
-    f"{T6['kappa_hat_at_I10']:.2f}) and violated at $I=20$ ({T6['Ce_at_I20']:.2f}, "
-    f"{T6['kappa_hat_at_I20']:.2f}). At $I=10$, $\\mathcal{{C}}_e$ = "
+    f"the discharge. The binding condition is the one in the caption: $IL/(DFc_0)$ is "
+    f"{T6['salt_group_at_I1']:.2f} at $I=1$, {T6['salt_group_at_I5']:.2f} at $I=5$ and "
+    f"{T6['salt_group_at_I10']:.2f} at $I=10$, so for this polymer electrolyte it is not true in "
+    f"practice. Of the five rows the first and the third are the tightest: $\\mathcal{{C}}_e$ and "
+    f"$\\hat\\kappa_e$ are {T6['Ce_at_I1']:.3f} and {T6['kappa_hat_at_I1']:.1f} at $I=1$, "
+    f"{T6['Ce_doyle_at_I10']:.2f} and {T6['kappa_hat_at_I10']:.2f} at $I=10$, and "
+    f"{T6['Ce_at_I20']:.2f} and {T6['kappa_hat_at_I20']:.2f} at $I=20$. The reduction therefore "
+    f"holds at $I=1$, is at its limit near $I=5$ and fails at $I=10$ and 20: the currents of "
+    f"Doyle's Figure 2 lie at or beyond that limit. At $I=10$, $\\mathcal{{C}}_e$ = "
     f"{T6['Ce_doyle_at_I10']:.3f} is Doyle's own $S_s$, printed as "
-    f"{tab2[('S_s', TAB2)]:g} in 1993.\n\n"
-    f"The first-order profile itself predicts zero salt at the collector above "
-    f"$I$ = {T6['I_depletion_Am2']:.1f} A/m²: there the SPMe declares itself inapplicable a "
-    f"priori. That is the transport-limited regime Doyle et al. describe at $I=20$, where the "
-    f"potential drops sharply at $u$ = {U_DROP:.2f} (\"about 30 % of the cathode material\", "
-    f"their text, journal page 1529; carried in J3.4's stated results). Doyle's own Figure 2 "
-    f"currents mostly sit outside the SPMe's regime."))
+    f"{tab2[('S_s', TAB2)]:g} in 1993."))
 
 # %% [markdown]
 # ### The discharge curves
 #
-# Four currents spanning valid, marginal and failed. The DFN (thick pale) is the
+# Four currents: one inside the conditions, one at their limit and two beyond it. The DFN (thick pale) is the
 # J3.4 model on this page's grid with its production time steps; SPMe solid, SPM
 # dashed. The SPMe curve is drawn only while its electrolyte stays positive: at
 # $I=20$ the salt at the collector is exhausted early, located as the one root of
@@ -686,6 +717,50 @@ for I in SHOW_I:
     ex = "never" if np.isnan(U_EX[I]) else f"at u = {U_EX[I]:.3f}"
     print(f"I = {I:4g}: DFN march ended on {r['end']} at u = {r['u'][-1]:.3f}; "
           f"SPMe collector salt reaches zero {ex}")
+
+
+def curve_error(I, s=sp, v=None):
+    """RMS over 0.05 <= u <= 0.80 of (reduced - DFN) at the DFN's own steps, in mV.
+
+    The mean is a trapezoid rule in u, because the steps are not equal."""
+    r = RUNS[I]
+    m = (r["u"] >= 0.05) & (r["u"] <= 0.80)
+    u = r["u"][m]
+    e = (s.v_at(u, I) if v is None else v(u, I, P)) - r["V"][m]
+    return 1e3 * float(np.sqrt(np.trapezoid(e ** 2, u) / (u[-1] - u[0])))
+
+
+CURVE = {I: (curve_error(I, v=v_spm), curve_error(I)) for I in (1.0, 5.0, 10.0)}
+print("RMS voltage error over 0.05 <= u <= 0.80, in mV, at the DFN's production steps (their time "
+      "error is not removed here; Validation 3 removes it for the low currents):")
+for I, (e0, e1) in CURVE.items():
+    print(f"  I = {I:4g}: SPM {e0:7.2f}   SPMe {e1:7.3f}")
+claims.value("rms_spme_I5_mV", CURVE[5.0][1], unit="mV")
+claims.value("rms_spme_I10_mV", CURVE[10.0][1], unit="mV")
+U_LATE = 0.60
+_t13 = (U_LATE - P["u_0"]) * t_full(P) / 13.0
+RUN13 = cell.march(13.0, nodes=[_t13], stop_on_failure=True)      # above the SPMe's limit
+_mean13, _jn13 = cell.wall_flux_mean(RUN13["snaps"][_t13])
+J_COLL = float(_jn13[-1] / _mean13)            # reaction rate in the last cell over its mean
+U_CUT13 = crossing(RUN13["u"], RUN13["V"], P["V_cutoff"])
+claims.value("dfn_u_cutoff_I13", U_CUT13)
+print(f"DFN at I = 13: {P['V_cutoff']:g} V reached at u = {U_CUT13:.3f}; at u = {U_LATE:.2f} the "
+      f"reaction rate next to the collector is {J_COLL:.2g} times its cathode mean")
+
+# %%
+display(Markdown(
+    f"The curves agree with the verdict. The SPMe error is {CURVE[5.0][1]:.1f} mV at $I=5$ and "
+    f"{CURVE[10.0][1]:.0f} mV at $I=10$ (the SPM: {CURVE[5.0][0]:.0f} and {CURVE[10.0][0]:.0f} mV).\n\n"
+    f"The first-order profile predicts zero salt at the collector above "
+    f"$I$ = {T6['I_depletion_Am2']:.1f} A/m². Salt depletion is also what ends Doyle's discharge at "
+    f"$I=20$, but not at that moment: the SPMe runs out at $u$ = {U_EX[20.0]:.2f}, while the "
+    f"published curve drops at $u$ = {U_DROP:.2f} (\"about 30 % of the cathode material\", their "
+    f"text, journal page 1529; carried in J3.4's stated results). The limit of "
+    f"{T6['I_depletion_Am2']:.1f} A/m² is the reduction's, not the cell's: the SPMe keeps the "
+    f"reaction uniform, while in the full model it moves away from the depleted collector (at $I=13$ "
+    f"and $u$ = {U_LATE:.2f} the rate there is {J_COLL:.2g} times the mean). "
+    f"At $I=13$, above that limit, "
+    f"the full model still reaches $u$ = {U_CUT13:.2f} before the cutoff of {P['V_cutoff']:g} V."))
 
 # %% [markdown]
 # ### What the electrolyte correction actually is
@@ -992,6 +1067,55 @@ claims.bound("spm_finest_over_roundoff", ERR["spm_finest_over_roundoff"], min=1e
 claims.bound("spme_finest_over_roundoff", ERR["spme_finest_over_roundoff"], min=1e3, basis="theory",
              note="as spm_finest_over_roundoff")
 
+# %% [markdown]
+# #### The same slopes in the paper's own error table
+#
+# Marquis et al. print no order. Their Table IV gives the RMS voltage errors of both models
+# on their cell at five C-rates, and the slope between neighbouring rates can be read from
+# it. The page's errors are read the same way below, as slopes between neighbouring
+# currents.
+
+# %%
+C_RATES = (("0p1C", 0.1), ("0p5C", 0.5), ("1C", 1.0), ("2C", 2.0), ("3C", 3.0))
+
+
+def two_point_slopes(x, e):
+    return np.diff(np.log(e)) / np.diff(np.log(x))
+
+
+def table4_metrics(stated=STATED):
+    s = {q: two_point_slopes([c for _, c in C_RATES], [stated[f"rms_{q}_{k}"] for k, _ in C_RATES])
+         for q in ("spm", "spme")}
+    return {"table4_spm_slope_min": float(s["spm"].min()), "table4_spm_slope_max": float(s["spm"].max()),
+            "table4_spme_slope_min": float(s["spme"].min()),
+            "table4_spme_slope_max": float(s["spme"].max()), "_s": s}
+
+
+T4 = table4_metrics()
+SLOPE = {q: two_point_slopes(SWEEP_I, [ERR[f"_e_{q}"][I] for I in SWEEP_I]) for q in ("spm", "spme")}
+print("slope of the RMS voltage error between neighbouring currents")
+print("their cell, Table IV, " + ", ".join(f"{a:g} to {b:g} C" for (_, a), (_, b) in
+                                           zip(C_RATES[:-1], C_RATES[1:]))
+      + f" (C_e = {STATED['C_e_table3'] * 0.1:.1e} to {STATED['C_e_table3'] * 3:.1e}):")
+for q, name in (("spm", "SPM"), ("spme", "SPMe")):
+    print(f"  {name:<5}" + "".join(f"{x:>7.2f}" for x in T4["_s"][q]))
+print(f"this page's cell, I = {SWEEP_I[-1]:g} to {SWEEP_I[0]:g} A/m2, low to high "
+      f"(C_e = {c_e(SWEEP_I[-1], P):.1e} to {c_e(SWEEP_I[0], P):.1e}):")
+for q, name in (("spm", "SPM"), ("spme", "SPMe")):
+    print(f"  {name:<5}" + "".join(f"{x:>7.2f}" for x in SLOPE[q][::-1]))
+for k in ("table4_spm_slope_min", "table4_spm_slope_max", "table4_spme_slope_min", "table4_spme_slope_max"):
+    claims.value(k, T4[k])
+
+# %%
+display(Markdown(
+    f"On their cell the SPMe error grows with slopes of {T4['table4_spme_slope_min']:.1f} to "
+    f"{T4['table4_spme_slope_max']:.1f}, not 2, at values of $\\mathcal{{C}}_e$ inside this page's "
+    f"range or below it; the SPM slopes are {T4['table4_spm_slope_min']:.1f} to "
+    f"{T4['table4_spm_slope_max']:.1f}. The cause is not known: the paper names the strong curvature "
+    f"of the open-circuit potential, but only for its largest error, at 3 C. The order 2 is the limit "
+    f"$\\mathcal{{C}}_e\\to0$ on this page's cell. Do not assume that halving the current divides the "
+    f"SPMe error by four on another cell."))
+
 # %%
 def budget_metrics(REF=REF, space=True, n=GRID[0]):
     """What is left of the discretisation error in each model, over the SPMe error, per rung.
@@ -1069,10 +1193,12 @@ display(Markdown(
 # %% [markdown]
 # #### 4. What the scaling resolves, and what it does not
 #
-# A scaling test is only as strong as the terms it can see. Each of the four
-# first-order corrections is now mis-scaled or deleted in turn, on the *same*
-# electrolyte solution and against the *same* DFN reference, so the table below
-# isolates the voltage assembly alone.
+# A scaling test is only as strong as the terms it can see. Four terms of the
+# voltage are now mis-scaled or deleted in turn, on the *same* electrolyte solution and
+# against the *same* DFN reference, so the table below isolates the voltage assembly
+# alone. The matrix drop is not among them: it is nanovolts at the conductivity of this
+# cell's matrix, and the DFN carries it in the same closed form, so no comparison here
+# can test it.
 
 # %%
 PRE0 = pre0(P)
@@ -1109,6 +1235,31 @@ claims.bound("mut_conc_order_lowest", MUTM["mut_conc_order_lowest"], min=0.8, ma
              note="as mut_ohm_order_lowest")
 claims.value("mut_anode_order_lowest", MUTM["mut_anode_order_lowest"])
 
+
+def cathode_kinetics(I, P=P):
+    """The exchange-current term of the SPMe at current ``I``, largest over UGRID.
+
+    Returns the relative change of the prefactor by averaging, the cathode
+    overpotential in microvolts and the part of it that the averaging adds."""
+    s = SPMe(P, KAPPA, *GRID)
+    pre_bar = s.record(s.profile((UGRID - P["u_0"]) * t_full(P) / I, I), I)["pre_bar"]
+    i_loc, cs = -I / (a_spec(P) * P["delta_c"]), UGRID * P["c_T"]
+    rest = bv_eta(cs, 0.0, pre0(P), P)                    # zero current: the equilibrium part
+    eta = bv_eta(cs, i_loc, pre_bar, P) - rest
+    return {"pre_change": float(np.max(np.abs(pre_bar / pre0(P) - 1))),
+            "cathode_eta_I1_uV": 1e6 * float(np.max(np.abs(eta))),
+            "shift_uV": 1e6 * float(np.max(np.abs(eta - (bv_eta(cs, i_loc, pre0(P), P) - rest))))}
+
+
+KIN = {I: cathode_kinetics(I) for I in (1.0, 4.0)}
+K2_SLOW = 1e-4
+KIN_SLOW = cathode_kinetics(1.0, dict(P, k_2=K2_SLOW * P["k_2"]))
+claims.value("cathode_eta_I1_uV", KIN[1.0]["cathode_eta_I1_uV"], unit="uV")
+print(f"\nexchange-current term, largest over the comparison points:")
+for name, k in (("I = 1", KIN[1.0]), ("I = 4", KIN[4.0]), (f"I = 1, k_2 x {K2_SLOW:g}", KIN_SLOW)):
+    print(f"  {name:<18} averaging changes the prefactor by {100 * k['pre_change']:.1f} %; cathode "
+          f"overpotential {k['cathode_eta_I1_uV']:.3g} uV, of which the averaging {k['shift_uV']:.2g} uV")
+
 # %%
 display(Markdown(
     f"Two of the four terms are resolved sharply. A 10 % error in the ohmic or the concentration "
@@ -1118,10 +1269,14 @@ display(Markdown(
     f"$O(\\mathcal{{C}}_e)$ remainder then dominates, which is the failure the asymptotics "
     f"predict. The other two are **not** resolved on this cell. Deleting the electrode-averaged "
     f"exchange-current correction (their Eqs. 48n and 48o) changes the error by "
-    f"{100 * (MUTM['mut_exchange_avg_error_ratio_I1'] - 1):.2f} %: for a 1:1 salt at "
-    f"$c_0$ = {P['c_0']:.0f} against $c_{{\\max}}$ = {P['c_max']:.0f} mol/m³ the cathode average of "
-    f"the prefactor is indistinguishable from its value at $c_0$, so a sign error in that term "
-    f"would pass. Evaluating the anode overpotential at $c_0$ instead of $c(0)$ changes the error "
+    f"{100 * (MUTM['mut_exchange_avg_error_ratio_I1'] - 1):.2f} %. The averaging does change the "
+    f"prefactor, by {100 * KIN[1.0]['pre_change']:.1f} % at $I=1$ and "
+    f"{100 * KIN[4.0]['pre_change']:.0f} % at $I=4$, but the cathode reaction is so fast "
+    f"($\\mathcal{{C}}_r$ = {c_r(1.0, P):.0e} at $I=1$) that its whole overpotential is at most "
+    f"{KIN[1.0]['cathode_eta_I1_uV']:.2f} µV, so a sign error in that term would pass. On a cell with "
+    f"slow kinetics it would not: with $k_2$ a factor {1 / K2_SLOW:.0f} smaller the averaging moves the "
+    f"voltage by {1e-3 * KIN_SLOW['shift_uV']:.2f} mV, against the {ERR['rms_spme_I1_mV']:.3f} mV of the "
+    f"SPMe error at $I=1$. Evaluating the anode overpotential at $c_0$ instead of $c(0)$ changes the error "
     f"by {100 * (MUTM['mut_anode_error_ratio_I1'] - 1):.0f} % and leaves the lowest order at "
     f"{MUTM['mut_anode_order_lowest']:.2f}: visible, not sharp. Read the ladder as verifying the "
     f"ohmic and concentration corrections, and as bounding, not verifying, the exchange-current "
@@ -1263,6 +1418,10 @@ run_row("Table I D_e_typ 10 % high (data)",
 run_row("printed values rounded instead of truncated (data)",
         marquis_counts(marquis_metrics(M, stated={**STATED, **{
             k: round(v / UNIT[k]) * UNIT[k] for k, v in MQ["_der"].items()}})))
+run_row("Table IV 0.5 C entries 20 % high (data)", table4_metrics(
+    {**STATED, **{k: 1.2 * STATED[k] for k in ("rms_spm_0p5C", "rms_spme_0p5C")}}))
+run_row("Table IV 3 C entries 10 % high (data)", table4_metrics(
+    {**STATED, **{k: 1.1 * STATED[k] for k in ("rms_spm_3C", "rms_spme_3C")}}))
 brk("Table III gamma_n row counted (data)", "marquis_tables_checked", MQ["marquis_tables_checked"] + 1)
 
 # Table VI and the depletion current: parameter defects
@@ -1271,9 +1430,17 @@ row = "D 7.5e-12 -> 5.7e-12 in the reductions (P)"
 run_row(row, table6_metrics(P_D))
 run_row("sigma 1.0e4 -> 1.0e2 (P)", table6_metrics(dict(P, sigma=1.0e2)))
 run_row("k_2 x10 (P)", table6_metrics(dict(P, k_2=10 * P["k_2"])))
+brk("k_2 x10 (P)", "cathode_eta_I1_uV",
+    cathode_kinetics(1.0, dict(P, k_2=10 * P["k_2"]))["cathode_eta_I1_uV"])
 run_row("kappa from the Eq. 29 route (kappa)", table6_metrics(kappa=KAPPA_29))
 sp_D = SPMe(P_D, KAPPA, *GRID)
 brk(row, "spme_salt_exhausted_u_I20", spme_exhaustion_u(20.0, sp_D))
+brk(row, "rms_spme_I5_mV", curve_error(5.0, s=sp_D))
+_r = Cell(P_D, KAPPA, *GRID).march(13.0, stop_on_failure=True)
+brk("D 7.5e-12 -> 5.7e-12 in the DFN (P)", "dfn_u_cutoff_I13", crossing(_r["u"], _r["V"], P["V_cutoff"]))
+for I, key in ((5.0, "rms_spme_I5_mV"), (10.0, "rms_spme_I10_mV")):
+    brk("kappa from the Eq. 29 route in the SPMe only (kappa)", key,
+        curve_error(I, s=SPMe(P, KAPPA_29, *GRID)))
 run_row(row, error_metrics(models={n: SPMe(P_D, KAPPA, n, 2 * n) for n in SPACE}))
 for I, key in ((1.0, "profile_dev_I1_frac"), (5.0, "profile_dev_I5_frac")):
     brk(row, key, profile_dev(I, s=sp_D)[0])
@@ -1369,14 +1536,15 @@ print(f"\n{len(BREAK)} rows over {len(claims.metrics)} claims; {len(_caught)} cl
 # measures *which* of the four correction terms that test can resolve: two
 # sharply, two not.
 #
-# **An a-priori verdict on the 1993 paper's own operating window.** Evaluating
-# all five conditions of Table VI for the Doyle cell says, before any
-# simulation, that the SPMe holds at a few A/m², is marginal at $I=10$ and
-# inapplicable at $I=20$, where its own first-order profile predicts zero salt at
-# the collector. That is the transport-limited collapse Doyle, Fuller & Newman
-# describe at $I=20$, the physics the reduction warns it cannot carry. And two of
-# the five conditions are Doyle's own printed groups: $\mathcal{C}_e \equiv S_s$
-# (their Eq. 27) and the solid-diffusion condition $\equiv S_c$ (their Eq. 26).
+# **An a-priori verdict on the 1993 paper's own operating window.** The five rows of
+# Table VI and the condition in its caption say, before any simulation, that for the
+# Doyle cell the SPMe holds at $I=1$, is at its limit near $I=5$, where $IL/(DFc_0)$
+# reaches one, and fails at $I=10$ and 20. Its first-order profile also predicts zero
+# salt at the collector, at a current computed above. Salt depletion is what ends Doyle's
+# discharge at $I=20$ too, but much later in the discharge than the SPMe says: that
+# limit is the reduction's, not the cell's. Two of the five rows are Doyle's own printed
+# groups: $\mathcal{C}_e \equiv S_s$ (their Eq. 27) and the solid-diffusion condition
+# $\equiv S_c$ (their Eq. 26).
 #
 # **A closed-form SPMe(S) for the half-cell, and an exact-in-time SPMe.** The
 # quasi-steady correction is a piecewise quadratic with one conservation
@@ -1388,8 +1556,11 @@ print(f"\n{len(BREAK)} rows over {len(claims.metrics)} claims; {len(_caught)} cl
 # **Honest limits.** With constant $\kappa$ and $D$, the SPMe's correction terms
 # here have exactly the right functional form, so its absolute accuracy flatters
 # the method relative to a cell with concentration-dependent properties. The
-# orders, not the mV values, are the transferable result, and the SPM's order 1
-# is close to structural on this cell rather than evidence. The mutation table
+# order 2 is the limit $\mathcal{C}_e\to0$ on this cell. Marquis et al. print no order,
+# and their own Table IV gives clearly smaller slopes for the SPMe between 0.1 C and 3 C
+# (computed above; the cause is not known), so do not assume that halving the current
+# divides the SPMe error by four on another cell. The SPM's order 1 is close to
+# structural on this cell rather than evidence. The mutation table
 # bounds the rest: the exchange-current average is *not* resolved by anything on
 # this page and the anode concentration correction only weakly, and a shared
 # parameter cancels, so nothing here tests the parameter set. Their Table IV is
@@ -1416,9 +1587,10 @@ print(f"\n{len(BREAK)} rows over {len(claims.metrics)} claims; {len(_caught)} cl
 # balancing datum in a Neumann dictionary, so conservation is an identity; and an
 # exact quasi-steady solution to test the operator against.
 #
-# **The applicability calculator.** `c_e`, `kappa_hat` and the root of the
-# collector concentration cost microseconds and decide *before* any solve
-# whether the reduction may be used. Any reduced model worth shipping should
+# **The applicability calculator.** `salt_group`, `c_e`, `kappa_hat` and the root of the
+# collector concentration cost milliseconds and decide *before* any solve
+# whether the reduction may be used. Look at `salt_group` first: on this cell it is the
+# one that binds. Any reduced model worth shipping should
 # travel with its own version of these.
 #
 # **The closed-form Butler–Volmer inversion, under one condition.** `bv_invert`
@@ -1429,10 +1601,11 @@ print(f"\n{len(BREAK)} rows over {len(claims.metrics)} claims; {len(_caught)} cl
 # a quadratic at all; the function raises otherwise. Doyle's cell has
 # $\alpha_a = \alpha_c$, so everything on this page is inside the condition.
 # Validation item 5 measures what the formula would deliver outside it. `J3.1`
-# derives the same $\alpha$ condition for Doyle's Eq. 17 to Eq. 16/30 collapse.
+# derives another condition, $\alpha_a+\alpha_c=1$, for Doyle's Eq. 17 to collapse to
+# Eq. 30; the pair 0.3/0.7 meets that one and not this one.
 #
-# **What not to reuse.** The linearised electrolyte correction above the current
-# at which its own profile reaches zero salt, computed above for this cell, and
+# **What not to reuse.** The linearised electrolyte correction where $IL/(DFc_0)$ is
+# not well below one, and
 # the constant-$\kappa$ ohmic term for any electrolyte whose conductivity
 # actually varies: there, use Marquis et al.'s Eqs. 40 with the full
 # $\kappa_e(c_e)$, or stay with the DFN.
@@ -1446,4 +1619,9 @@ print(f"\n{len(BREAK)} rows over {len(claims.metrics)} claims; {len(_caught)} cl
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
 # raises when a claim fails its own check or has no break row.
+for _lit, _name in (("12.14", "rms_spm_I1_mV"), ("0.0451", "rms_spme_I1_mV"),
+                    ("1.04", "salt_group_at_I5"), ("2.07", "salt_group_at_I10"),
+                    ("2.8", "rms_spme_I5_mV"), ("41", "rms_spme_I10_mV"),
+                    ("1.2", "table4_spme_slope_min"), ("1.5", "table4_spme_slope_max")):
+    claims.says(_lit, _name)          # the numbers written in the opening
 claims.report();   # the semicolon keeps the notebook from echoing the payload
