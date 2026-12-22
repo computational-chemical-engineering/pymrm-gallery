@@ -33,7 +33,8 @@ adds: >
   contributes the root finds of every threshold (pymrm.checks.find_roots) and the
   operating envelope, J3.4's porous-electrode cell solved by newton on a NumJac
   Jacobian per implicit-Euler step, with the time-step orders from
-  pymrm.checks.observed_orders. The Tafel threshold has an exact closed form that
+  pymrm.checks.observed_orders. The Tafel threshold, the usual criterion that the back
+  reaction is a small fraction of the current, has an exact closed form that
   depends on the transfer coefficients only through their sum; the linear
   threshold depends on the split and is the first of several crossings. In the
   cell the two electrodes sit 2.9 <!-- claim: eta_separation_decades --> decades
@@ -45,8 +46,8 @@ agreement: >
   148.4 <!-- claim: eta_tafel_1pct_mV --> mV; the symmetric linear form is 5 %
   out at 35.9 <!-- claim: eta_linear_5pct_mV --> mV and 1 % out at
   15.8 <!-- claim: eta_linear_1pct_mV --> mV. In the J3.4 cell at I = 10 A/m2 the
-  porous cathode runs at a mean surface overpotential of
-  0.032 <!-- claim: cell_cathode_mean_eta_s_mV --> mV, while the lithium foil runs
+  porous cathode runs at a mean surface overpotential of at most
+  0.032 <!-- claim: cell_cathode_mean_eta_s_mV --> mV, at start-up, while the lithium foil runs
   at 24.8 <!-- claim: cell_anode_eta_s_I10_mV --> mV, and at
   46.6 <!-- claim: cell_anode_eta_s_I20_mV --> mV at I = 20. Substituting Tafel in
   the cathode moves the cell potential by 519 <!-- claim: tafel_cathode_dV_mV -->
@@ -58,12 +59,16 @@ caveats: >
   sources of the Butler-Volmer equation were not consulted and no DOI is asserted
   for them. The nu^2/delta residual is reported, not explained, and it is the
   same disagreement as J3.4's kappa spread, not a second one. The peak cathode
-  overpotential sits in the first cathode cell and the first time step and is
-  converged in neither knob; with both refined it is
-  1.519 <!-- claim: corner_peak_eta_mV --> mV, a margin of
-  10.4 <!-- claim: corner_peak_margin_factor --> times to the 1 % linear threshold,
-  and the sustained value past the transient is
-  0.146 <!-- claim: sustained_peak_eta_mV --> mV. The absolute overpotentials
+  overpotential is a start-up value; its limit for t to 0 is
+  2.01 <!-- claim: eta_front_start_I10_mV --> mV, a margin of
+  7.9 <!-- claim: margin_start_1pct --> times to the 1 % linear threshold, and the
+  sustained value past the transient is
+  0.146 <!-- claim: sustained_peak_eta_mV --> mV. The foil's place depends on
+  alpha_a = alpha_c = 0.5, which Table II marks as having no data: at I = 10 it is
+  inside the 5 % window only for alpha_a between
+  0.41 <!-- claim: foil_alpha_lo_5pct --> and 0.54 <!-- claim: foil_alpha_hi_5pct -->;
+  the cathode is inside for any split at the same exchange current density. The
+  cutoff utilisations are for the factor 2 in Eq. 5. The absolute overpotentials
   belong to one cell at 100 C with a rate constant its authors chose as "a value
   corresponding to a nearly reversible situation"; the thresholds transfer, these
   overpotentials do not.

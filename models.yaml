@@ -7946,12 +7946,13 @@ models:
     title: "Butler–Volmer kinetics and its linear and Tafel limits"
     description: >
       The interfacial charge-transfer law as Doyle, Fuller and Newman print it,
-      with the exchange current density derived from their own equations rather
-      than quoted, and the overpotential at which each of its two standard
-      approximations goes wrong by a stated fraction: closed form for Tafel, a
-      first crossing for the linear limit, checked against the overpotentials the
-      published J3.4 cell actually runs at. Its two electrodes sit
-      2.9 <!-- claim: eta_separation_decades --> decades apart in |eta_s|.
+      and the overpotential at which each of its two standard approximations goes
+      wrong by a stated fraction. The Tafel limit depends on the transfer
+      coefficients only through their sum, the linear limit also on their split.
+      In the simulated J3.4 cell the porous cathode is deep in the linear range,
+      also at its start-up peak, and the lithium foil,
+      2.9 <!-- claim: eta_separation_decades --> decades higher in |eta_s|, is at
+      its edge.
     section: J
     status: published
     page: pages/J3.1-butler-volmer-tafel/
