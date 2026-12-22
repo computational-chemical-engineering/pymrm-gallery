@@ -405,7 +405,7 @@ is not a paper.
 | Page | What it shows | Headline |
 |---|---|---|
 | `J1.3` BET | The 1938 paper's own refutation of the polarization theory, reproduced chain by chain | inflection ≤ 2/√3 · v_m for any c — so the authors' best corroboration (v_m vs point B) is largely guaranteed by their equation's own shape; "840 ± 70 for all twelve adsorbents" is the eleven-row number |
-| `A3.5` Ranz–Marshall | The four constants have four different statuses; only the intercept is testable | +2.91 / +2.61 / −13.39 % against a 0.68 % replicate scatter; page range resolved to 141–146 and the filename is now known to be wrong |
+| `A3.5` Ranz–Marshall | The 0.60 was fitted to Table 1 only; Tables 2, 3 and 4 are the authors' tests of it | hot-air runs over-predicted by 6.8 % (Table 2) and 6.4 % (Table 3) on the printed values (Table 2's depends on the sensible-heat correction); at exponent 1/2 the water mass-transfer runs extrapolate to 1.73 ± 0.19 at rest (95 %), with a free exponent they do not exclude 2.0; page range resolved to 141–146 and the filename is now known to be wrong |
 | `E1.1` Toomey–Johnstone | The postulate has two limbs and their data separate them | dense phase runs ~23 % above `u_mf`, so Y = 0.766 at 2 `u_mf`; `E2.1` inherits exactly the limb that fails. Tier 2 against `E2.1`'s tier 6 — that contrast is the case's reason to exist |
 | `A4.1` Wilke mixture rule | Broken against the exact solution of the author's **own** eight problems | 86.6 % worst / 21.6 % median — and the cause is the frozen *composition*, not the harmonic average: his own Method 2 keeps the mean, moves the composition, and drops the worst case to 12.1 % |
 | `A2.4` Tanks-in-series | What a two-moment fit is worth, and an inverted rule in the book's own figure | chains matching mean *and* variance exactly differ by up to 83.1 % in conversion (closed-form supremum, one-sided); Fig. 14.7's `N = ½(D/uL)` must be `½(uL/D)` |
@@ -447,9 +447,10 @@ Toomey & Johnstone's own beads gives 2.048 / 0.928 / 0.465, a 4.4× spread
 straddling 1, which cannot fix even the sign. Verification found the caveat
 buried in two files and absent from `README.md` entirely.
 
-`A3.5` also recovered a convention neither part states (properties at the film
-temperature) — and then found Part II states it after all, which turns Table 3
-into an unused held-out test 81 K beyond the fit range.
+`A3.5` first called the film temperature a convention that neither part states. Part I
+states it (folio 146, under eq. 16: "dry air at the arithmetic average temperature"), and
+the printed Reynolds column confirms it (w = 0.4996). Table 3 prints no Reynolds column
+and is a held-out test of that law, 81 K beyond the fit range.
 
 **Two defect classes went into the playbooks from these two cases** (see the
 commits): *settle an ambiguous glyph by arithmetic, never by pixel shape* —
