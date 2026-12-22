@@ -1,0 +1,9 @@
+parameter,symbol,printed,low,high,unit
+Open frontal area,eps,0.1-0.9,0.1,0.9,-
+Monolith pitch,m,1-9·10^-3 m,1e-3,9e-3,m
+Monolith length,L,0.05-5 m,0.05,5,m
+Monolith diameter,D,0.04-0.9 m,0.04,0.9,m
+Thermal conductivity of the solid,k_s,0.14-100 W/(m·K),0.14,100,W/(m K)
+Specific mass-flow rate,G,0.1-5 kg/(m2·s),0.1,5,kg/(m2 s)
+Nusselt number,Nu_inf,0.3-30,0.3,30,-
+External wall to gas inlet temperature ratio,T*_ext,0.3-3,0.3,3,-

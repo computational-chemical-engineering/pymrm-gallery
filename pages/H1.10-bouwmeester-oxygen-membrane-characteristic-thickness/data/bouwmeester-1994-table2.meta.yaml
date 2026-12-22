@@ -1,0 +1,37 @@
+dataset_id: bouwmeester-1994-table2
+title: Bouwmeester, Kruidhof and Burggraaf (1994), Table 2, tracer diffusion coefficient, surface exchange coefficient and characteristic thickness of selected perovskite-type oxides, as printed
+status: complete
+source:
+  authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+  year: 1994
+  title: "Importance of the surface exchange kinetics as rate limiting step in oxygen permeation through mixed-conducting oxides"
+  container: "Solid State Ionics 72, 185-194"
+  doi: 10.1016/0167-2738(94)90145-7
+  pages: "Table 2, p. 190 (journal page = PDF page + 184); Lc footnote a) 'Calculated from eq. (8)'"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "Printed compilation of D* and k from the works in its Refs. column ([20], [21], [28], [29], [38]; cited, not consulted). One significant digit throughout."
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 300 ppi and every value read on the image; the text layer was not used for
+    any digit. Values are kept as printed and read with dtype=str where rounding matters.
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 and 600 ppi"
+  estimated_error: "half a unit of the last printed digit"
+use: "R2 and C3: every row recomputed by Eq. (8), Lc = D*/k, over the rounding corners of D* and k; the 900 C range of p. 190 from the seven polycrystalline oxides other than La0.5Sr0.5MnO3."
+columns:
+- {name: material, unit: "-", description: "composition as printed (delta written d)"}
+- {name: single_crystal, unit: "-", description: "yes for the rows printed as single crystal"}
+- {name: T_C, unit: "degC", description: "temperature"}
+- {name: P_kPa, unit: "kPa", description: "oxygen partial pressure (printed once per material)"}
+- {name: Dstar_cm2_s, unit: "cm2/s", description: "tracer diffusion coefficient"}
+- {name: k_cm_s, unit: "cm/s", description: "surface exchange coefficient"}
+- {name: Lc_cm, unit: "cm", description: "characteristic thickness, printed"}
+- {name: ref, unit: "-", description: "reference column as printed"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.
