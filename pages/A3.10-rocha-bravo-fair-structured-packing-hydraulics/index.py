@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Rocha, Bravo and Fair (1993): structured-packing hydraulics and its flooding fold"
-# description: "Holdup and pressure drop of corrugated structured packings as one implicit equation: two roots up to a fold, none beyond, and a fold that comes at a lower pressure drop than the flooding value the model is given."
+# description: "Holdup and pressure drop of corrugated structured packings as one implicit equation: two roots up to a fold, none beyond; for the paper's input of 1025 Pa/m the fold lies at 542 to 822 Pa/m for air and water, below the 900 to 1200 Pa/m the paper reports for incipient flooding."
 # categories: [sec:A, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -147,14 +147,14 @@ def say(text, **v):
 # $$c = \frac{(1-X_f)^{4/3}}{1 + \frac23 X_f}.$$
 #
 # The right side falls from 1 to 0, so $X_f$ is unique for $0 < c < 1$. Below the dry pressure drop $\Phi(X_f)$ there
-# are two roots, above it none. For every $c > 0$, $X_f < 1$: **that the fold lies below the flooding input is an
+# are two roots, above it none. For every $0 < c < 1$, $X_f < 1$ (at $c \geq 1$ eq. 30 has no solution at any gas load): **that the fold lies below the flooding input is an
 # identity of this model class, not a result. How far below is the result.** At a fixed liquid load $X_f$ does not depend on
 # the flooding input, so the fold pressure drop is proportional to it.
 #
 # Two more relations follow. The direct substitution $X \leftarrow d\,[1 - c\,y]^{-5}$, with $y = (1-X)^{-1/3}$ and $d$ the
 # right side of eq. 30, has at a root the contraction ratio
 # $G' = 5Xcy/[3(1-X)(1-cy)]$, which is 1 at the fold. And the fold load moves with the flooding input with elasticity
-# $(AU + B)/(2AU + B)$, between 0.5 (inertial) and 1 (viscous). Each is checked against a second route below.
+# $(AU + B)/(2AU + B)$, between 0.5 (inertial) and 1 (viscous) at a fixed liquid load; at total reflux the liquid load rises with the gas load and the elasticity is smaller (printed in R5). Each is checked against a second route below.
 #
 # | symbol | meaning | code |
 # |---|---|---|
@@ -197,7 +197,7 @@ def say(text, **v):
 TABLES = {k: load_data(f"rocha-1993-{f}.csv", page=PAGE) for k, f in {
     "table2": "table2-packings", "table3": "table3-conditions", "table4": "table4-packings",
     "fig78": "figs7-8-calculated", "fig9": "fig9-calculated", "cells": "flood-cells", "srp2": "figs10-13-srp2",
-    "visible": "figs10-13-measured-visible", "brackets": "measured-flood-brackets"}.items()}
+    "visible": "figs10-13-measured-visible", "brackets": "measured-flood-brackets", "highest": "highest-measured"}.items()}
 D, C0 = M.assemble(TABLES), M.C0
 for k, g in D["packings"].items():
     print(f"{k:<14} S = {g[0]:<7} m  void fraction {g[1]}")
@@ -222,7 +222,7 @@ print(f"air/water, 20 C (CHOSEN): {M.WATER[20]}")
 
 # %%
 for f in ("table2-packings", "table3-conditions", "table4-packings", "figs7-8-calculated", "fig9-calculated", "flood-cells",
-          "figs10-13-srp2", "figs10-13-measured-visible", "measured-flood-brackets"):
+          "figs10-13-srp2", "figs10-13-measured-visible", "measured-flood-brackets", "highest-measured"):
     print(cite_data(load_meta(f"rocha-1993-{f}.csv", page=PAGE)))
 print("check values:", cite_data(load_meta("check_values.csv", page=PAGE)))
 print({k: len(v) for k, v in TABLES.items()}, "rows")
@@ -258,7 +258,7 @@ bed = M.Bed(D["packings"]["Flexipac 2"], M.WATER[20], 0.007)
 JAC = checks.check_jacobian(lambda x: bed.pair(x, 3.0), np.array([1.1, 0.4]))
 assert JAC["ok"], "exact Jacobian of the pair"
 assert B["_c10_basin_wrong"] == 0 and B["c9_success"] == 0
-assert B["c1_rms"] <= 0.05 and B["c5_hits"] == 16 and B["c4_worst"] < 900 and 43 <= B["c2_min"] <= B["c2_max"] <= 47, "stop rule"
+assert B["c1_rms"] <= 0.05 and B["c5_hits"] == 16 and B["_semilog_ok"] and B["c4_worst"] < 900 and 43 <= B["c2_min"] <= B["c2_max"] <= 47, "stop rule"
 
 # %% [markdown]
 # ## Results
@@ -266,20 +266,20 @@ assert B["c1_rms"] <= 0.05 and B["c5_hits"] == 16 and B["c4_worst"] < 900 and 43
 # ### The message
 
 # %%
-say("**The model floods before the flooding pressure drop it is given. Eq. 30 has two roots up to a fold and none beyond, "
-    "and the fold comes at <<a:.0f>> to <<b:.0f>> Pa/m for the eight air/water packings of Table II at 0.007 to 0.035 m/s "
-    "and at <<e:.0f>> to <<f:.0f>> Pa/m for the twelve distillation cases, for the input of 1025 Pa/m. That it lies below the input holds "
-    "for every packing of this model class (an identity); that it lies below the 900 to 1200 Pa/m the paper reports for "
-    "incipient flooding in most of its data is the result. "
-    "The points that Figs. 7 and 8 show at 1000 and 2000 Pa/m do not solve eq. 30: at 2000 Pa/m the effective gravity is "
-    "negative, and at 1000 Pa/m the plotted gas load gives a dry pressure drop at least <<k:.1f>> times the one eq. 30 "
-    "allows, with water at 15, 20 or 25 °C. Direct substitution from the dry pressure drop finds the "
+say("**For the paper's input of 1025 Pa/m, eq. 30 has two roots up to a fold and none beyond, and the fold lies at <<a:.0f>> to <<b:.0f>> Pa/m "
+    "for the eight air/water packings of Table II at 0.007 to 0.035 m/s and at <<e:.0f>> to <<f:.0f>> Pa/m for the twelve distillation cases, "
+    "below the 900 to 1200 Pa/m that the paper reports for incipient flooding in most of its data. That the fold lies below the input itself holds "
+    "for every packing of this model class (an identity); how far below is the result. "
+    "The points that Figs. 7 and 8 show at 1000 and 2000 Pa/m (called flagged here; the paper does not say how they were made) do not solve eq. 30: at 2000 Pa/m the effective gravity is "
+    "negative, and at 1000 Pa/m the plotted gas load gives a dry pressure drop at least <<k:.2f>> times the one eq. 30 "
+    "allows, the smallest over water at 15, 20 and 25 °C with the reading error included. Direct substitution from the dry pressure drop finds the "
     "lower root up to the fold and leaves the domain beyond it. This reading does not "
-    "reproduce every point of the paper: in distillation, <<n:d>> of its own regular calculated points lie beyond the "
-    "fold at the printed conditions, the farthest by <<w:.0f>> %. The page names no cause.**",
+    "reproduce every point of the paper: in distillation, <<n:d>> of its own regular calculated points (those that follow the curve of a series, "
+    "unlike the flagged ones) lie beyond the "
+    "fold at the printed conditions, <<n1:d>> of them by more than the 1 % reading error in gas load, the farthest by <<w2:.0f>> %. The page names no cause.**",
     a=B["c4_aw_min"], b=B["c4_aw_max"], e=B["c4_di_min"], f=B["c4_di_max"],
-    k=min(B["flag_excess_min"], B["alt_15C_flag_excess_min"], B["alt_25C_flag_excess_min"]),
-    n=B["dist_beyond"], w=100 * (B["dist_worst"] - 1))
+    k=B["flag_excess_least"],
+    n=B["dist_beyond"], n1=B["dist_beyond_1pct"], w2=100 * (B["dist_worst"] - 1))
 say("The angle (45°) and the water properties (20 °C) are CHOSEN. At 15 °C, 25 °C and 60° the largest air/water fold pressure drop is "
     "<<a:.0f>>, <<b:.0f>> and <<c:.0f>> Pa/m. The size scales with the input: with 1200 Pa/m instead of 1025 the air/water folds lie "
     "at <<d:.0f>> to <<e:.0f>> Pa/m, below that input again but no longer all below 900 Pa/m.",
@@ -346,14 +346,17 @@ for k in D["measured_at_reflux"]:
 XC = max(M.Bed(D["packings"][k], M.WATER[20], u).fold_X() for k in D["table2"] for u in np.geomspace(1e-9, 0.035, 60))
 say("The closed form and the zero of the derivative of the dimensional equation agree to better than $10^{-8}$ in pressure drop and "
     "gas load over 15 air/water cases (here <<g:.0e>> and <<h:.0e>>). The largest of the 36 tabulated fold pressure drops is <<m:.0f>> Pa/m. "
-    "The unprinted angle cannot lift it to 900: $c \\propto (\\sin\\theta)^{-8/15}$, so 90° gives the highest fold, and "
-    "with 30 °C water at 0.0068 m/s, the lowest liquid load of Table II, it is <<b:.1f>> Pa/m, <<p:.1f>> % under 900.",
-    g=B["c3_gap_dP"], h=B["c3_gap_Fs"], m=max(B["c4_aw_max"], B["c4_di_max"]), b=B["c4_bound"], p=100 * (1 - B["c4_bound"] / 900))
+    "The unprinted angle cannot lift it to 900: $c \\propto (\\sin\\theta)^{-8/15}$, so at a fixed liquid load 90° gives the highest fold, and "
+    "with 30 °C water at 0.0068 m/s, the lowest liquid load of Table II, it is <<b:.1f>> Pa/m, <<p:.1f>> % under 900. At total reflux 90° does not "
+    "give the highest fold: the largest of the twelve distillation folds is <<d90:.1f>> Pa/m at 90° and <<d45:.1f>> Pa/m at 45°.",
+    g=B["c3_gap_dP"], h=B["c3_gap_Fs"], m=max(B["c4_aw_max"], B["c4_di_max"]), b=B["c4_bound"], p=100 * (1 - B["c4_bound"] / 900),
+    d90=B["c4_di_max_90"], d45=B["c4_di_max"])
 say("**When the verdict changes.** The fold approaches the input as $c \\to 0$. At 45° and 20 °C every Table II packing "
     "folds below 900 Pa/m at liquid loads above <<u:.5f>> m/s; below that load at least one folds higher. "
     "At the page's loads the largest air/water fold reaches 900 Pa/m when the flooding input is raised to <<i:.0f>> Pa/m. The "
     "verdict is about the paper's input of 1025 Pa/m. The identity $X_f < 1$ was also evaluated for liquid loads from "
-    "$10^{-9}$ to 0.035 m/s (largest $X_f$ here <<x:.6f>>).", u=B["c4_flip_load"], i=B["c4_flip_input"], x=XC)
+    "$10^{-9}$ to 0.035 m/s (largest $X_f$ here <<x:.6f>>). The authors remark that \"flooding does not necessarily occur at the same pressure drop for all liquid loadings\" "
+    "(p. 643); the fold pressure drop of this model does not either, as the figure below shows.", u=B["c4_flip_load"], i=B["c4_flip_input"], x=XC)
 
 # %%
 fig, ax = plt.subplots(figsize=(7.2, 4.3))
@@ -424,12 +427,17 @@ plt.show()
 # %%
 _w = B["_dist_worst"]
 say("**Distillation, unresolved.** At the printed conditions of Table III the level of the paper's calculated points agrees below 0.8 of the "
-    "fold load (rms <<r:.3f>>, <<n:d>> points). Near flooding it does not: only <<c:d>> of 12 folds lie between the last regular and the first "
+    "fold load (rms <<r:.3f>>, <<n:d>> points; the limit 0.8 is CHOSEN). Above it the gap has one sign: <<nb:d>> of the <<nn:d>> regular points between 0.8 of the fold load and the fold "
+    "lie below eq. 30 (mean of ln(read/eq. 30): <<nm:+.1f>> %), and over all <<na:d>> points that have a root the rms is <<ra:.3f>>. For comparison, <<ab:d>> of the <<an:d>> air/water points "
+    "of Figs. 7 and 8 in that range lie below (mean of ln(read/eq. 30): <<am:+.1f>> %). Near flooding the reading fails: only <<c:d>> of 12 folds lie between the last regular and the first "
     "flagged point, and <<b:d>> regular points lie beyond the fold, where eq. 30 has no root; <<b1:d>> of them by more than the 1 % reading "
     "error. The farthest is <<k>> at <<p>> bar, read at $F_s$ = <<x:.2f>> against a fold at <<f:.2f>>. A flooding input of 1100 or 1200 Pa/m "
     "would place <<c11:d>> or <<c12:d>> of 12, with <<b11:d>> or <<b12:d>> points beyond, but the paper states that \"All calculations are based currently on a value of "
-    "flooding pressure drop of 1025 Pa/m\" (p. 649), and on the air/water series 1200 Pa/m places <<a12:d>> of 16. So the page's reading of "
+    "flooding pressure drop of 1025 Pa/m\" (p. 649), although p. 643 says of the expressions that carry that value (the effective gravity) \"These expressions are only valid for the air/water system and for the packings studied\" "
+    "and asks for a value between 900 and 1200 Pa/m for other systems; and on the air/water series 1200 Pa/m places <<a12:d>> of 16. So the page's reading of "
     "the calculation does not reproduce all plotted points.",
+    nb=B["dist_near_below"], nn=B["_dist_near_n"], nm=100 * B["dist_near_mean"], na=B["_dist_all_n"], ra=B["dist_rms_all"],
+    ab=B["_aw_near_below"], an=B["_aw_near_n"], am=100 * B["_aw_near_mean"],
     r=B["dist_rms"], n=B["_dist_n"], c=B["dist_cells"], b=B["dist_beyond"], b1=B["dist_beyond_1pct"], k=_w[1], p=_w[2], x=_w[3], f=_w[4],
     c11=B["alt_1100_dist_cells"], c12=B["alt_1200_dist_cells"], b11=B["alt_1100_dist_beyond"], b12=B["alt_1200_dist_beyond"],
     a12=B["alt_1200_c5_hits"])
@@ -460,6 +468,15 @@ for t, lab in (("15C", "water at 15 C"), ("25C", "water at 25 C"), ("table2_load
 for p in (900, 1100, 1200):
     print(f"  {f'flooding input {p} Pa/m':<34} {'':9}   {B[f'alt_{p}_c5_hits']:>2}   {B[f'alt_{p}_dist_cells']}, {B[f'alt_{p}_dist_beyond']}")
 
+# %%
+print("single readings tried against the distillation mismatch (best of a grid, most folds placed first, then fewest points beyond)")
+print(f"  {'reading':<14} {'folds placed':>12} {'beyond':>7} {'distillation rms':>17} {'air/water rms':>14} {'air/water mean':>15}")
+for lab, c_, b_, dr_, ar_, am_ in B["_readings"]:
+    print(f"  {lab:<14} {c_:>9} /12 {b_:>7} {dr_:>17.3f} {ar_:>14.3f} {am_:>+15.3f}")
+say("One flooding input for all packings (grid step 10 Pa/m) places at most <<c1:d>> of 12 folds; one angle for all packings (step 0.5°) at most <<c2:d>>, and then the air/water "
+    "level has a mean of <<m2:+.0f>> %. At 50° <<b3:d>> point lies beyond, and the rms of the distillation level rises from <<r0:.3f>> to <<r3:.3f>>. No single reading removes the mismatch.",
+    c1=B["_readings"][1][1], c2=B["_readings"][2][1], m2=100 * B["_readings"][2][5], b3=B["_readings"][3][2], r0=B["_readings"][0][3], r3=B["_readings"][3][3])
+
 # %% [markdown]
 # ### R4. The recommended algorithm near the fold
 
@@ -477,12 +494,16 @@ for k, u, last, F, ok, msg, _, _ in B["_march"]:
     print(f"continuation, {k}, {u} m/s: reached every load: {ok}; last load {last:.5f}, fold {F:.5f} (short by {1 - last / F:.1e})")
 say("`continuation` with steps of 0.2 in $F_s$ stops within $10^{-3}$ of the closed-form fold load on both series and names a turning point as a possible cause. "
     "It cannot tell a fold from a failing corrector; the empty root scan beyond the fold does.")
-say("**No inflection.** At a fixed liquid load the slope of the log-log curve is "
+say("**No inflection on the axes of the paper's figures.** At a fixed liquid load the slope of the log-log curve is "
     "$s = \\frac{2AU+B}{AU+B}\\cdot\\frac{1}{1-G'}$. Both factors are at least 1 and rise with $U$ along the lower branch, so $s$ rises from "
-    "1 at low load to infinity at the fold. On linear axes $dP/dU = sP/U$ (with $P$ the pressure drop) rises too. On neither kind of axes "
-    "does eq. 30 have the inflection the recipe on p. 649 asks for: what marks the flooding gas rate is the end of the curve, the fold. Finite differences on 24 curves of 400 points agree with the "
+    "1 at low load to infinity at the fold. On linear axes $dP/dU = sP/U$ (with $P$ the pressure drop) rises too. So on logarithmic axes, those of Figs. 7 to 13, "
+    "and on linear axes the lower branch of eq. 30 has no inflection in the mathematical sense: <<ll:d>> of 24 curves change curvature on it on linear axes, and <<lu:d>> of 24 do on the upper "
+    "branch (Flexipac 2 at 0.007 m/s at $F_s$ = <<f2:.2f>>). A plot of log pressure drop against a linear gas load does have an inflection "
+    "on the lower branch, because its slope $s/U$ is large at both ends: at <<a:.3f>> to <<b:.3f>> of the fold load on the 24 curves, so it does not mark the flooding gas rate either. "
+    "If the paper means the sharp rise (p. 643), that rise ends at the fold. Finite differences on 24 curves of 400 points agree with the "
     "closed form to better than $10^{-5}$ (here <<g:.0e>>), and the smallest increase of the slope between points is <<m:.5f>>.",
-    g=B["c11_slope_gap"], m=B["c11_min_step"])
+    g=B["c11_slope_gap"], m=B["c11_min_step"], a=B["c11_semilog_min"], b=B["c11_semilog_max"], ll=sum(c > 0 for c in B["_lin_lower"]),
+    lu=sum(c > 0 for c in B["_lin_upper"]), f2=B["_lin_upper_F2"])
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
@@ -510,17 +531,33 @@ plt.show()
 print(f"{'packing':<14} {'U_LS (m/s)':>13} {'P (bar)':>12}  {'markers F_s':>14}  measured at 1025   fold   fold/measured")
 for k, u, p, a, b, Fm, F in B["_flood"]:
     print(f"{k:<14} {u:>13} {p:>12}  {a:6.3f} {b:6.3f}  {Fm:12.3f} {F:12.3f} {F / Fm:10.3f}")
+say("The authors read a flood point off these curves themselves: \"Figures 7-9 indicate that the predictions of the flood point by this model in the air/water system appear reasonable\", "
+    "and for distillation \"An accurate indication of the flood point is also achieved\" (p. 649). The numbers below measure that statement. "
+    "<<u:d>> of <<a:d>> measured series have two visible markers on either side of 1025 Pa/m and are used (the highest marker below it and the lowest above it); "
+    "<<r:d>> of the <<a:d>> reach 1025 Pa/m at all, and <<o:d>> do not or have no visible marker below it that the digitisation accepts (500 Pa/m and above).", u=B["series_used"], a=B["_series_all"],
+    r=sum(r_["dPdZ_highest_Pa_m"] >= 1025 for r_ in D["highest"]), o=B["_series_all"] - B["series_used"])
+print(f"series whose highest visible measured marker is below 1025 Pa/m: highest load against the fold load")
+print(f"  {'figure':<6} {'packing':<14} {'U_LS / bar':<22} {'F_s':>6} {'Pa/m':>6} {'fold F_s':>9} {'ratio':>6}  note")
+for fg_, pk_, ul_, pb_, Fh_, dh_, Ff_, rt_, nt_ in B["_not_reached"]:
+    print(f"  {fg_:<6} {pk_:<14} {str(ul_) if pb_ == 'atmospheric' else str(pb_) + ' bar':<22} {Fh_:6.3f} {dh_:6.0f} {Ff_:9.3f} {rt_:6.3f}  {nt_[:60]}")
+say("The Gempak 4A series at 0.021 m/s (Fig. 8) is one of them: its highest visible marker is at $F_s$ = <<f:.2f>>, <<p:.0f>> Pa/m, a ratio of <<g:.2f>> to a fold at <<ff:.2f>>. "
+    "So the count of agreement below (9 of 11 within 10 %) describes the <<u:d>> series of <<a:d>> that pass the rule, and not all measured series: "
+    "a series whose highest visible marker lies below 1025 Pa/m says nothing about where its fold lies against its measured flood.",
+    f=[r_ for r_ in B["_not_reached"] if r_[1] == "Gempak 4A" and str(r_[2]) == "0.021"][0][4],
+    p=[r_ for r_ in B["_not_reached"] if r_[1] == "Gempak 4A" and str(r_[2]) == "0.021"][0][5], g=B["g4a_021_ratio"],
+    ff=[r_ for r_ in B["_not_reached"] if r_[1] == "Gempak 4A" and str(r_[2]) == "0.021"][0][6], u=B["series_used"], a=B["_series_all"])
 say("Although the fold lies below the printed range of flooding pressure drops, its gas load is close to the measured one at 1025 Pa/m. In <<w:d>> of <<n:d>> series the two agree "
     "within 10 % after interpolation between two markers. Without interpolation the statement is weaker: in <<b:d>> series the fold is within 10 % "
-    "of both markers, in <<o:d>> it is within 10 % of neither. The ratio runs from <<lo:.3f>> to <<hi:.3f>>, mean <<m:.3f>>. At 15 and 25 °C the count is <<w15:d>> and "
+    "of both markers (with the fold loads 1 % higher it would be <<bu:d>>, the margin of the count being <<bm:.2f>> % of a ratio), in <<o:d>> it is within 10 % of neither. The ratio runs from <<lo:.3f>> to <<hi:.3f>>, mean <<m:.3f>>. At 15 and 25 °C the count is <<w15:d>> and "
     "<<w25:d>>. The constants of the model were fitted to the air/water data, so the four air/water series are no independent test; the "
     "seven distillation series were not used in the fit.",
-    w=B["c13_within"], n=len(B["_flood"]), b=B["c13_both"], o=B["c13_neither"], lo=B["c13_min"], hi=B["c13_max"], m=B["c13_mean"],
+    w=B["c13_within"], n=len(B["_flood"]), b=B["c13_both"], bu=B["_c13_both_up"], bm=100 * B["_c13_both_margin"], o=B["c13_neither"], lo=B["c13_min"], hi=B["c13_max"], m=B["c13_mean"],
     w15=B["alt_15C_c13_within"], w25=B["alt_25C_c13_within"])
 say("**Why the load is insensitive.** The curve is steep near the fold, and the fold load follows the flooding input with an elasticity of <<a:.3f>> to <<b:.3f>> "
-    "(24 air/water cases; closed form and numerical derivative agree to better than $10^{-6}$, here <<g:.0e>>). An input of 900 Pa/m lowers the fold load by <<c:.1f>> to <<d:.1f>> %, "
+    "at a fixed liquid load (24 air/water cases; closed form and numerical derivative agree to better than $10^{-6}$, here <<g:.0e>>); at total reflux, where the liquid load rises with the gas load, "
+    "it is <<ra:.3f>> to <<rb:.3f>> over the 12 distillation cases. An input of 900 Pa/m lowers the fold load by <<c:.1f>> to <<d:.1f>> %, "
     "1200 Pa/m raises it by <<e:.1f>> to <<f:.1f>> %.",
-    a=B["c12_min"], b=B["c12_max"], g=B["c12_gap"], c=-100 * B["c12_900_max"], d=-100 * B["c12_900_min"], e=100 * B["c12_1200_min"], f=100 * B["c12_1200_max"])
+    a=B["c12_min"], b=B["c12_max"], ra=B["c12_reflux_min"], rb=B["c12_reflux_max"], g=B["c12_gap"], c=-100 * B["c12_900_max"], d=-100 * B["c12_900_min"], e=100 * B["c12_1200_min"], f=100 * B["c12_1200_max"])
 say("**No verdict on the measured distillation pressure drops.** The <<n:d>> fully visible measured points of Figs. 10 to 13 below 0.8 of the fold load have a ratio of eq. 30 to "
     "measurement from <<lo:.2f>> to <<hi:.2f>>. These are the points that a calculated marker does not cover, so they over-represent disagreement, and "
     "no average is given.", n=B["_vis_n"], lo=B["vis_min"], hi=B["vis_max"])
@@ -542,10 +579,11 @@ plt.show()
 # ### R6. Two statements about the holdup equations
 
 # %%
-say("**Static holdup.** The paper drops the static term of eq. 16 because it \"is usually very small and its calculation adds a certain complexity\" (p. 644). At 0.007 m/s, zero gas load and the paper's "
-    "$F_s'$ = 0.014, applied to all eight packings (CHOSEN; p. 643 calls it independent of packing size), the static part is <<a:.0f>> to <<b:.0f>> % of the total from eq. 16. "
+say("**Static holdup.** The paper drops the static term of eq. 16 because it \"is usually very small and its calculation adds a certain complexity\" (p. 644). At zero gas load, where the share is largest, and with the paper's "
+    "$F_s'$ = 0.014 for all eight packings (CHOSEN; p. 643 calls it independent of packing size), the static part of eq. 16 is <<a:.0f>> to <<b:.0f>> % of the total at 0.007 m/s, the lowest load of the figures, "
+    "<<a2:.0f>> to <<b2:.0f>> % at 0.021 m/s and <<a3:.0f>> to <<b3:.0f>> % at 0.035 m/s. "
     "Eq. 24, which replaces it with refitted constants, gives <<c:.0f>> to <<d:.0f>> % less holdup than eq. 16 there.",
-    a=100 * B["c14_min"], b=100 * B["c14_max"], c=100 * (1 - B["c14_ratio_max"]), d=100 * (1 - B["c14_ratio_min"]))
+    a=100 * B["c14_min"], b=100 * B["c14_max"], a2=100 * B["c14_021_min"], b2=100 * B["c14_021_max"], a3=100 * B["c14_035_min"], b3=100 * B["c14_035_max"], c=100 * (1 - B["c14_ratio_max"]), d=100 * (1 - B["c14_ratio_min"]))
 say("**Contact angle.** The two branches of eqs. 27 and 28 meet at $\\sigma$ = <<m:.4f>> N/m, not at the printed 0.055 N/m. At 0.055 $\\cos\\gamma$ drops from 0.9 to "
     "<<c:.3f>> and the holdup of eq. 24 jumps by a factor <<j:.3f>>. With a switch at 0.045 N/m the factor would be <<j45:.3f>>; that 0.055 is a misprint is probable, not shown. No "
     "fluid of the paper lies between the two values, so no result here depends on it.", m=B["c15_meet"], c=B["c15_cos"], j=B["c15_jump"], j45=B["c15_jump_045"])
@@ -603,7 +641,7 @@ SPEC = [  # (name, kind, options)
     ("c5_scale_lo", "value", V()), ("c5_scale_hi", "value", V()),
     ("flag_excess_min", "bound", dict(min=1.0, basis="theory", note="1 would be a solution of eq. 30 at 1000 Pa/m")),
     ("flag_excess_lowest_read", "bound", dict(min=1.0, basis="theory", note="the same at the lowest DIGITISED read")),
-    ("flag_excess_value", "value", V()), ("flag_excess_lowest_read_value", "value", V()),
+    ("flag_excess_least", "value", V()), ("flag_excess_value", "value", V()), ("flag_excess_lowest_read_value", "value", V()),
     ("c6_spread", "bound", dict(max=0.03, basis=CH, note="spread of six flagged holdups over h0, DIGITISED Fig. 9")),
     ("c6_min", "value", V()), ("c6_max", "value", V()), ("c6_implied_dP", "value", V()),
     ("c6_fold_multiple_min", "value", V()), ("c6_fold_multiple_max", "value", V()),
@@ -618,19 +656,26 @@ SPEC = [  # (name, kind, options)
     ("c10_leaves", "exact", dict(note="of 36 runs beyond the fold")),
     ("c11_min_step", "bound", dict(min=0.0, basis="theory", note="smallest increase of the log-log slope, 24 curves")),
     ("c11_min_step_value", "value", V(1e-3)),
+    ("c11_semilog_min", "value", V(1e-4)), ("c11_semilog_max", "value", V(1e-4)),
     ("c11_slope_gap", "bound", dict(max=1e-5, basis="tolerance", note="finite differences against the closed form")),
     ("c12_min", "bound", dict(min=0.5, max=0.6, basis=CH, note="0.5 is the inertial limit, an identity")),
     ("c12_max", "bound", dict(min=0.5, max=0.6, basis=CH, note="largest of 24 cases")),
+    ("c12_reflux_min", "value", V()), ("c12_reflux_max", "value", V()), ("c4_di_max_90", "value", V()),
     ("c12_min_value", "value", V()), ("c12_max_value", "value", V()),
     ("c12_gap", "bound", dict(max=1e-6, basis="tolerance", note="closed form against a central difference")),
     ("c12_900_min", "value", V()), ("c12_900_max", "value", V()), ("c12_1200_min", "value", V()), ("c12_1200_max", "value", V()),
     ("c13_within", "exact", E_(B["_c13_margin"], "of 11 DIGITISED measured series, 20 C")),
-    ("c13_both", "exact", dict(note="of 11, within 10 % of both markers")), ("c13_neither", "exact", dict(note="of 11, within 10 % of neither marker")),
+    ("series_used", "exact", dict(note="of 26 measured series, DIGITISED: a visible marker below and one above 1025 Pa/m")),
+    ("g4a_021_ratio", "value", V(1e-3)),
+    ("c13_both", "exact", E_(B["_c13_both_margin"], "of 11, within 10 % of both markers")), ("c13_neither", "exact", dict(note="of 11, within 10 % of neither marker")),
     ("c13_min", "value", V()), ("c13_max", "value", V()), ("c13_mean", "value", V()),
     ("c14_min", "bound", dict(min=0.10, basis=CH, note="smallest static share of eq. 16, eight packings, 0.007 m/s")),
-    ("c14_min_value", "value", V()), ("c14_max", "value", V()), ("c14_ratio_min", "value", V()), ("c14_ratio_max", "value", V()),
+    ("c14_min_value", "value", V()), ("c14_max", "value", V()),
+    ("c14_021_min", "value", V()), ("c14_021_max", "value", V()), ("c14_035_min", "value", V()), ("c14_035_max", "value", V()), ("c14_ratio_min", "value", V()), ("c14_ratio_max", "value", V()),
     ("c15_meet", "value", V()), ("c15_cos", "value", V()), ("c15_jump", "value", V()), ("c15_jump_045", "value", V()),
     ("dist_rms", "value", V(1e-4)), ("dist_worst", "value", V()),
+    ("dist_near_below", "exact", E_(B["_dist_near_margin"], "regular points between 0.8 of the fold load and the fold below eq. 30, DIGITISED")),
+    ("dist_near_mean", "value", V(1e-4)), ("dist_rms_all", "value", V(1e-4)),
     ("dist_cells", "exact", E_(B["_dist_margin"], "of 12, DIGITISED")), ("dist_beyond", "exact", E_(B["_dist_margin"], "DIGITISED regular points beyond the fold")),
     ("dist_beyond_1pct", "exact", E_(B["_dist_margin_1pct"], "the same by more than 1 % in F_s")),
     ("vis_min", "value", V()), ("vis_max", "value", V()),
@@ -714,14 +759,14 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #
 # Little. The model is a pair of algebraic equations, and SciPy would do. pymrm supplies `checks.find_roots`, which returns both roots or
 # reports that there is none, `newton` for the pair with an exact Jacobian and bounds, `continuation`, which stops at the
-# fold and says so, and `checks.check_jacobian`. No operator, grid or order of convergence is involved. The fold condition, the
+# fold and names a turning point as one possible cause, and `checks.check_jacobian`. No operator, grid or order of convergence is involved. The fold condition, the
 # contraction ratio, the slope and the elasticity are the page's own derivations; the comparison with the figures is NumPy.
 
 # %% [markdown]
 # ## Reuse
 #
 # - **Compute the flooding load as the fold.** `Bed(geom, fluid, UL).fold()` returns the gas load and the pressure drop; at total reflux
-#   use `reflux_fold`. Do not look for an inflection and do not wait for the pressure drop to reach the flooding input.
+#   use `reflux_fold`. Do not look for an inflection on logarithmic or linear axes and do not wait for the pressure drop to reach the flooding input.
 # - **Treat a failed substitution as information.** Close to the fold it converges slowly; beyond the fold there is no root.
 #   Compare the gas load with the fold load before iterating.
 # - **Take the lower root.** The upper one also solves the equations, at a higher holdup, and direct substitution does not converge to it.

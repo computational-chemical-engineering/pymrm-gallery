@@ -338,8 +338,9 @@ def study_folds(D, cfg):
     cb = replace(cfg, theta=90.0)
     top = max(Bed(D["packings"][k], WATER[30], 0.0068 * cfg.load_scale, cb).fold()[1] for k in D["table2"])
     pa, pd = [v[1] for v in aw.values()], [v[1] for v in di.values()]
+    di90 = max(reflux_fold(D["packings"][k], q, cb)[1] for k in D["measured_at_reflux"] for q in D["distillation"].values())
     return {"_aw": aw, "_di": di, "c4_aw_min": min(pa), "c4_aw_max": max(pa), "c4_di_min": min(pd),
-            "c4_di_max": max(pd), "c4_bound": top, "c4_worst": max(pa + pd + [top]),
+            "c4_di_max": max(pd), "c4_di_max_90": di90, "c4_bound": top, "c4_worst": max(pa + pd + [top]),
             "c4_flip_input": 900.0 / max(pa) * cfg.PF}
 
 
@@ -365,18 +366,24 @@ def study_two_routes(D, cfg):
 def study_level(D, cfg):
     """R3, C1: level of the regular calculated points of Figs. 7 and 8."""
     v = _ln_level(D, cfg)
+    near, beds = [], {}
+    for r in D["fig78"]:
+        if r["kind"] == "regular":
+            b = beds.setdefault((r["packing"], r["U_LS_legend_m_s"]), _aw(D, r["packing"], r["U_LS_legend_m_s"], cfg))
+            if cfg.level_limit * b.fold()[0] <= r["F_s_grid"] < b.fold()[0]:
+                near.append(math.log(r["dPdZ_read_Pa_m"] / b.lower(r["F_s_grid"])))
     return {"c1_rms": rms(v), "c1_mean": float(np.nanmean(v)), "c1_no_root": int(np.isnan(v).sum()),
-            "_c1_n": len(v), "_c1_v": v}
+            "_c1_n": len(v), "_c1_v": v, "_aw_near_n": len(near), "_aw_near_below": sum(q < 0 for q in near),
+            "_aw_near_mean": float(np.mean(near)) if near else math.nan}
 
 
-def study_flagged(D, cfg):
-    """R3: the points drawn at 1000 and 2000 Pa/m in Figs. 7 and 8 put into eq. 30.
+def _flag_ratios(D, cfg):
+    """Dry pressure drop at the plotted gas load over the one eq. 30 allows, for the flagged markers.
 
-    ``flag_excess_lowest_read`` is the same at the lowest digitised read of those markers.
-    ``flag_excess_min`` is the smallest ratio of the dry pressure drop at the plotted gas load to
-    the one for which eq. 30 gives the lower flagged pressure drop, over the series that reach it.
+    Returns the ratios at the nominal flagged pressure drop, at the lowest digitised read and at 3 %
+    below the nominal one, the number of series that lie outside the physical range and the lowest read.
     """
-    e, low, outside, n = [], [], 0, 0
+    nom, low, m3, outside, n = [], [], [], 0, 0
     read = min(r["dPdZ_read_Pa_m"] for r in D["fig78"] if r["kind"] == "flagged")
     for r in D["cells"]:
         if r["figure"] == 9:
@@ -387,10 +394,33 @@ def study_flagged(D, cfg):
         if X >= 1 - b.c**3:
             outside += 1
             continue
-        e.append(b.dry(r["F_s_first_flagged"]) / (b.PF * b.phi(X)))
-        low.append(b.dry(r["F_s_first_flagged"]) / (b.PF * b.phi(read * cfg.flag_pressure / 1000 / b.PF)))
-    return {"flag_excess_min": min(e) if e else math.inf, "flag_excess_lowest_read": min(low) if low else math.inf,
-            "_flag_n": n, "_flag_outside": outside, "_flag_read": read}
+        dry = b.dry(r["F_s_first_flagged"])
+        nom.append(dry / (b.PF * b.phi(X)))
+        low.append(dry / (b.PF * b.phi(read * cfg.flag_pressure / 1000 / b.PF)))
+        m3.append(dry / (b.PF * b.phi(0.97 * X)))
+    return nom, low, m3, outside, n, read
+
+
+def study_flagged(D, cfg):
+    """R3: the points drawn at 1000 and 2000 Pa/m in Figs. 7 and 8 put into eq. 30.
+
+    ``flag_excess_min`` is the smallest ratio of the dry pressure drop at the plotted gas load to
+    the one for which eq. 30 gives the lower flagged pressure drop, over the series that reach it.
+    ``flag_excess_lowest_read`` is the same at the lowest digitised read of those markers.
+    ``flag_excess_least`` is the smallest ratio over water at 15, 20 and 25 C and over the nominal
+    pressure drop, the lowest read and 3 % below the nominal one (the reading errors).
+    """
+    nom, low, m3, outside, n, read = _flag_ratios(D, cfg)
+    least = []
+    for T in (15, 20, 25):
+        r = _flag_ratios(D, replace(cfg, water=T))
+        for lab, v in zip(("the nominal pressure drop", "the lowest read", "3 % below the nominal"), r[:3]):
+            if v:
+                least.append((min(v), T, lab))
+    best = min(least) if least else (math.inf, 0, "")
+    return {"flag_excess_min": min(nom) if nom else math.inf, "flag_excess_lowest_read": min(low) if low else math.inf,
+            "flag_excess_least": best[0], "_flag_least_where": best[1:], "_flag_n": n, "_flag_outside": outside,
+            "_flag_read": read}
 
 
 def study_cells(D, cfg):
@@ -478,7 +508,7 @@ def study_angle(D, cfg):
 
 def study_distillation(D, cfg):
     """R3: the paper's own calculated distillation points against eq. 30 at Table III conditions."""
-    hit, beyond, v, over, near = 0, 0, [], [], []
+    hit, beyond, v, over, near, vn = 0, 0, [], [], [], []
     for k in D["measured_at_reflux"]:
         for p, q in D["distillation"].items():
             F = reflux_fold(D["packings"][k], q, cfg)[0]
@@ -494,11 +524,14 @@ def study_distillation(D, cfg):
                 if x > F:
                     beyond += 1
                     over.append((x / F, k, p, x, F))
-                if x < cfg.level_limit * F:
-                    v.append(math.log(r["dPdZ_read_Pa_m"] / reflux_bed(D["packings"][k], q, x, cfg).lower(x)))
+                if x < F:
+                    lv = math.log(r["dPdZ_read_Pa_m"] / reflux_bed(D["packings"][k], q, x, cfg).lower(x))
+                    (v if x < cfg.level_limit * F else vn).append(lv)
     worst = max(over) if over else (1.0, "", 0.0, 0.0, 0.0)
     return {"dist_cells": hit, "dist_beyond": beyond, "dist_beyond_1pct": sum(o[0] > 1.01 for o in over),
             "dist_worst": worst[0], "dist_rms": rms(v), "_dist_worst": worst, "_dist_n": len(v),
+            "dist_near_below": sum(q < 0 for q in vn), "dist_near_mean": float(np.mean(vn)), "dist_rms_all": rms(v + vn),
+            "_dist_near_n": len(vn), "_dist_all_n": len(v) + len(vn), "_dist_near_margin": min(abs(q) for q in vn),
             "_dist_margin": min(near), "_dist_margin_1pct": min([abs(o[0] - 1.01) for o in over] or [1.0])}
 
 
@@ -557,7 +590,55 @@ def study_slope(D, cfg):
             U = np.array([b.load(b.PF * b.phi(v)) / b.sg for v in X])
             closed = (2 * b.A * U + b.B) / (b.A * U + b.B) / (1 - m * X * cy / (3 * (1 - X) * (1 - cy)))
             gap.append(np.max(abs(s / closed - 1)))
-    return {"c11_min_step": min(step), "c11_slope_gap": max(gap)}
+    out = {"c11_min_step": min(step), "c11_slope_gap": max(gap)}
+    out.update(_semilog_and_linear(D, cfg))
+    return out
+
+
+def _semilog_and_linear(D, cfg):
+    """Where log(pressure drop) against a linear gas load has its inflection, and the curvature on linear axes.
+
+    On the lower branch the semilog slope ``s / F`` falls and then rises: its minimum, found by a bounded search
+    after a scan that must show one sign change of the differences, is the inflection. On linear axes
+    ``d2P/dU2`` has the sign of ``-U'' U'`` along the curve ``U(X)``, so sign changes of ``U''`` count the
+    inflections of each branch.
+    """
+    frac, ok, lower, upper, up_F2 = [], True, [], [], math.nan
+    for k in D["table2"]:
+        for u in LOADS:
+            b = _aw(D, k, u, cfg)
+            Ff, Xf, m = b.fold()[0], b.fold_X(), cfg.m_closed_slope or b.m
+
+            def sF(x):
+                cy = b.c * (1 - x) ** (-1 / 3)
+                F = b.load(b.PF * b.phi(x))
+                U = F / b.sg
+                return (2 * b.A * U + b.B) / (b.A * U + b.B) / (1 - m * x * cy / (3 * (1 - x) * (1 - cy))) / F, F
+
+            X = np.linspace(0.002, Xf * (1 - 1e-3), 400)
+            g = np.array([sF(x)[0] for x in X])
+            d = np.diff(g)
+            if np.sum(np.diff(np.sign(d)) != 0) != 1 or d[0] >= 0 or d[-1] <= 0:
+                ok = False
+                continue
+            i = int(np.argmin(g))
+            r = minimize_scalar(lambda x: sF(x)[0], bounds=(X[i - 1], X[i + 1]), method="bounded", options={"xatol": 1e-13})
+            frac.append(sF(r.x)[1] / Ff)
+            Xs = [np.linspace(0.002, Xf * (1 - 1e-2), 1500), np.linspace(Xf * (1 + 1e-2), (1 - b.c**3) * (1 - 1e-4), 1500)]
+            for br, store in zip(Xs, (lower, upper)):
+                U = np.array([b.load(b.PF * b.phi(x)) for x in br])
+                u2 = np.gradient(np.gradient(U, br), br)
+                store.append(int(np.sum(np.diff(np.sign(u2)) != 0)))
+                if store is upper and k == "Flexipac 2" and u == 0.007 and store[-1] == 1:
+                    j = int(np.nonzero(np.diff(np.sign(u2)))[0][0])
+                    f2 = lambda x: b.load(b.PF * b.phi(x + 1e-4)) - 2 * b.load(b.PF * b.phi(x)) + b.load(b.PF * b.phi(x - 1e-4))
+                    try:
+                        up_F2 = b.load(b.PF * b.phi(one_root(f2, br[j], br[j + 1], n_scan=4)))
+                    except ValueError:
+                        up_F2 = math.nan
+    nan = math.nan
+    return {"c11_semilog_min": min(frac) if ok else nan, "c11_semilog_max": max(frac) if ok else nan, "_semilog_ok": ok,
+            "_lin_lower": lower, "_lin_upper": upper, "_lin_upper_F2": up_F2}
 
 
 def study_march(D, cfg):
@@ -589,13 +670,22 @@ def study_sensitivity(D, cfg):
             gap.append(abs(num / e - 1))
             lo.append(f(900.0) / F - 1)
             hi.append(f(1200.0) / F - 1)
-    return {"c12_min": min(el), "c12_max": max(el), "c12_gap": max(gap), "c12_900_min": min(lo),
+    er = []
+    try:   # a defect that moves the fold out of the scanned load range leaves no elasticity: nan
+        for k in D["measured_at_reflux"]:
+            for q in D["distillation"].values():
+                f = lambda PF: reflux_fold(D["packings"][k], q, replace(cfg, PF=PF))[0]
+                er.append((math.log(f(cfg.PF * math.exp(h))) - math.log(f(cfg.PF * math.exp(-h)))) / (2 * h))
+    except ValueError:
+        er = [math.nan]
+    return {"c12_reflux_min": min(er), "c12_reflux_max": max(er), "_c12_reflux_n": len(er),
+            "c12_min": min(el), "c12_max": max(el), "c12_gap": max(gap), "c12_900_min": min(lo),
             "c12_900_max": max(lo), "c12_1200_min": min(hi), "c12_1200_max": max(hi)}
 
 
 def study_floods(D, cfg):
     """R5, C13: fold load over measured gas load at 1025 Pa/m (log-log between two markers)."""
-    q, both, out, rows = [], 0, 0, []
+    q, both, both_up, bm, out, rows = [], 0, 0, [], 0, []
     for r in D["brackets"]:
         k, a, pa, b, pb = (r[n] for n in ("packing", "F_s_below", "dPdZ_below_Pa_m", "F_s_above", "dPdZ_above_Pa_m"))
         Fm = a * (b / a) ** (math.log(1025 / pa) / math.log(pb / pa))
@@ -606,22 +696,40 @@ def study_floods(D, cfg):
         q.append(F / Fm)
         lo, hi = F / b, F / a
         both += lo >= 1 - cfg.within and hi <= 1 + cfg.within
+        both_up += 1.01 * lo >= 1 - cfg.within and 1.01 * hi <= 1 + cfg.within
+        bm.append(min(abs(lo - (1 - cfg.within)), abs(hi - (1 + cfg.within))))
         out += lo > 1 + cfg.within or hi < 1 - cfg.within
         rows.append((k, r["U_LS_m_s"], r["pressure_bar"], a, b, Fm, F))
     q = np.array(q)
-    return {"c13_within": int(np.sum(abs(q - 1) <= cfg.within)), "c13_both": both, "c13_neither": out,
+    used = sum(r["dPdZ_below_Pa_m"] < cfg.PF <= r["dPdZ_above_Pa_m"] for r in D["brackets"])
+    short, g4a = [], math.nan
+    for r in D["highest"]:
+        if r["dPdZ_highest_Pa_m"] >= cfg.PF:
+            continue
+        if r["pressure_bar"] == "atmospheric":
+            F = _aw(D, r["packing"], float(r["U_LS_m_s"]), cfg).fold()[0]
+        else:
+            F = reflux_fold(D["packings"][r["packing"]], D["distillation"][float(r["pressure_bar"])], cfg)[0]
+        short.append((r["figure"], r["packing"], r["U_LS_m_s"], r["pressure_bar"], r["F_s_highest"], r["dPdZ_highest_Pa_m"], F,
+                      r["F_s_highest"] / F, r["note"]))
+        if r["packing"] == "Gempak 4A" and str(r["U_LS_m_s"]) == "0.021":
+            g4a = r["F_s_highest"] / F
+    return {"series_used": int(used), "g4a_021_ratio": g4a, "_series_all": len(D["highest"]), "_not_reached": short,
+            "c13_within": int(np.sum(abs(q - 1) <= cfg.within)), "c13_both": both, "c13_neither": out,
             "c13_min": q.min(), "c13_max": q.max(), "c13_mean": q.mean(), "_flood": rows,
-            "_c13_margin": float(np.min(abs(abs(q - 1) - cfg.within)))}
+            "_c13_margin": float(np.min(abs(abs(q - 1) - cfg.within))), "_c13_both_margin": min(bm), "_c13_both_up": both_up}
 
 
 def study_static(D, cfg):
-    """R6, C14: static share of eq. 16 and eq. 24 over eq. 16, at 0.007 m/s and zero gas load."""
-    sh, ra = [], []
-    for k in D["table2"]:
-        h, s, _ = holdup_eq16(D["packings"][k], _water(cfg), 0.007, cfg)
-        sh.append(s / h)
-        ra.append(_aw(D, k, 0.007, cfg).h0 / h)
-    return {"c14_min": min(sh), "c14_max": max(sh), "c14_ratio_min": min(ra), "c14_ratio_max": max(ra)}
+    """R6, C14: static share of eq. 16 at zero gas load and the three liquid loads, and eq. 24 over eq. 16 at 0.007 m/s."""
+    out = {}
+    for u, tag in zip(LOADS, ("", "_021", "_035")):
+        hs = [holdup_eq16(D["packings"][k], _water(cfg), u, cfg) for k in D["table2"]]
+        sh = [h[1] / h[0] for h in hs]
+        out.update({f"c14{tag}_min": min(sh), f"c14{tag}_max": max(sh)})
+    ra = [_aw(D, k, 0.007, cfg).h0 / holdup_eq16(D["packings"][k], _water(cfg), 0.007, cfg)[0] for k in D["table2"]]
+    out.update(c14_ratio_min=min(ra), c14_ratio_max=max(ra))
+    return out
 
 
 def study_contact(D, cfg):
@@ -650,6 +758,25 @@ def study_alternatives(D, cfg):
     return out
 
 
+def study_readings(D, cfg):
+    """R3: single readings of the unprinted or CHOSEN inputs that could place the distillation folds.
+
+    One flooding input for all packings, or one angle for all packings, each scanned on a grid; the best of
+    each (most folds between the last regular and the first flagged point, then fewest points beyond) with
+    the air/water level it gives, and the angle of 50 degrees.
+    """
+    def row(label, c):
+        d = study_distillation(D, c)
+        v = _ln_level(D, c)
+        return (label, d["dist_cells"], d["dist_beyond"], d["dist_rms"], rms(v), float(np.nanmean(v)))
+
+    base = row("page reading", cfg)
+    pf = [row(f"{x:.0f} Pa/m", replace(cfg, PF=float(x))) for x in np.arange(800.0, 1801.0, 10.0)]
+    th = [row(f"{x:.1f} deg", replace(cfg, theta=float(x))) for x in np.arange(40.0, 56.01, 0.5)]
+    pick = lambda rows: min(rows, key=lambda r: (-r[1], r[2]))
+    return {"_readings": [base, pick(pf), pick(th), row("50.0 deg", replace(cfg, theta=50.0))]}
+
+
 def study_alt_angle(D, cfg):
     """The angle recovered from Figs. 7 and 8 with water at 15 and 25 C."""
     return {f"alt_{T}C_angle": fit_angle(lambda t: _ln_level(D, replace(cfg, theta=t, water=T))) for T in (15, 25)}
@@ -661,7 +788,7 @@ STUDIES = {
     "angle": study_angle, "distillation": study_distillation, "visible": study_visible,
     "substitution": study_substitution, "slope": study_slope, "march": study_march,
     "sensitivity": study_sensitivity, "floods": study_floods, "static": study_static, "contact": study_contact,
-    "alternatives": study_alternatives, "alt_angle": study_alt_angle,
+    "alternatives": study_alternatives, "alt_angle": study_alt_angle, "readings": study_readings,
 }
 
 
@@ -679,7 +806,7 @@ def assemble(tables):
     geom = {r["packing"]: (float(r["S_m"]), float(r["void_fraction"])) for r in rec["table4"] + rec["table2"]}
     fluids = {float(r["pressure_bar"]): Fluid(float(r["rho_g_kg_m3"]), float(r["rho_L_kg_m3"]), r["mu_g_mPa_s"] * 1e-3,
                                               r["mu_L_mPa_s"] * 1e-3, r["sigma_N_m"]) for r in rec["table3"]}
-    D = {k: rec[k] for k in ("fig78", "fig9", "cells", "srp2", "visible", "brackets")}
+    D = {k: rec[k] for k in ("fig78", "fig9", "cells", "srp2", "visible", "brackets", "highest")}
     D.update(packings=geom, distillation=fluids, table2=[r["packing"] for r in rec["table2"]],
              distinct=["Flexipac 1", "Flexipac 2", "Flexipac 3", "Flexipac 4", "Gempak 3A"],
              measured_at_reflux=["Gempak 2A", "Intalox 2T", "Jaeger Maxpak", "Sulzer BX"])

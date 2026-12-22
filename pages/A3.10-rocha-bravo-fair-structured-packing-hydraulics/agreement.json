@@ -167,6 +167,11 @@
       "basis": "theory",
       "note": "the same at the lowest DIGITISED read"
     },
+    "flag_excess_least": {
+      "kind": "value",
+      "value": 1.2408687928907545,
+      "rtol": 1e-06
+    },
     "flag_excess_value": {
       "kind": "value",
       "value": 1.8831000881159847,
@@ -308,6 +313,16 @@
       "value": 0.0012115855770016282,
       "rtol": 0.001
     },
+    "c11_semilog_min": {
+      "kind": "value",
+      "value": 0.7907303998682027,
+      "rtol": 0.0001
+    },
+    "c11_semilog_max": {
+      "kind": "value",
+      "value": 0.8482248268628293,
+      "rtol": 0.0001
+    },
     "c11_slope_gap": {
       "kind": "bound",
       "value": 1.0793936855435504e-07,
@@ -330,6 +345,21 @@
       "max": 0.6,
       "basis": "chosen",
       "note": "largest of 24 cases"
+    },
+    "c12_reflux_min": {
+      "kind": "value",
+      "value": 0.3195966093000324,
+      "rtol": 1e-06
+    },
+    "c12_reflux_max": {
+      "kind": "value",
+      "value": 0.38817707352589714,
+      "rtol": 1e-06
+    },
+    "c4_di_max_90": {
+      "kind": "value",
+      "value": 741.5958795618324,
+      "rtol": 1e-06
     },
     "c12_min_value": {
       "kind": "value",
@@ -375,9 +405,21 @@
       "min_margin": 0.0001,
       "note": "of 11 DIGITISED measured series, 20 C"
     },
+    "series_used": {
+      "kind": "exact",
+      "value": 11,
+      "note": "of 26 measured series, DIGITISED: a visible marker below and one above 1025 Pa/m"
+    },
+    "g4a_021_ratio": {
+      "kind": "value",
+      "value": 0.7822342881419767,
+      "rtol": 0.001
+    },
     "c13_both": {
       "kind": "exact",
       "value": 5,
+      "margin": 0.0006047649673983635,
+      "min_margin": 0.0001,
       "note": "of 11, within 10 % of both markers"
     },
     "c13_neither": {
@@ -415,6 +457,26 @@
     "c14_max": {
       "kind": "value",
       "value": 0.324026129104677,
+      "rtol": 1e-06
+    },
+    "c14_021_min": {
+      "kind": "value",
+      "value": 0.08254847339374266,
+      "rtol": 1e-06
+    },
+    "c14_021_max": {
+      "kind": "value",
+      "value": 0.18921584779119444,
+      "rtol": 1e-06
+    },
+    "c14_035_min": {
+      "kind": "value",
+      "value": 0.06167555481860946,
+      "rtol": 1e-06
+    },
+    "c14_035_max": {
+      "kind": "value",
+      "value": 0.14435759074119936,
       "rtol": 1e-06
     },
     "c14_ratio_min": {
@@ -456,6 +518,23 @@
       "kind": "value",
       "value": 1.1329914885034036,
       "rtol": 1e-06
+    },
+    "dist_near_below": {
+      "kind": "exact",
+      "value": 24,
+      "margin": 0.004964092322053324,
+      "min_margin": 0.0001,
+      "note": "regular points between 0.8 of the fold load and the fold below eq. 30, DIGITISED"
+    },
+    "dist_near_mean": {
+      "kind": "value",
+      "value": -0.0760086672246947,
+      "rtol": 0.0001
+    },
+    "dist_rms_all": {
+      "kind": "value",
+      "value": 0.061781340566751386,
+      "rtol": 0.0001
     },
     "dist_cells": {
       "kind": "exact",
@@ -806,6 +885,16 @@
     "c12_max": [
       "gas viscosity x 100"
     ],
+    "c12_reflux_min": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "c12_reflux_max": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "c4_di_max_90": [
+      "exponent 4 for 5 in eq. 20",
+      "flooding input 1200 Pa/m"
+    ],
     "c12_min_value": [
       "exponent 4 for 5 in eq. 20",
       "gas viscosity x 100",
@@ -841,6 +930,16 @@
       "60 deg for every packing",
       "flooding input 1200 Pa/m",
       "band of 5 % instead of 10 % for flood loads"
+    ],
+    "series_used": [
+      "flooding input 1200 Pa/m"
+    ],
+    "g4a_021_ratio": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
     ],
     "c13_both": [
       "exponent 4 for 5 in eq. 20",
@@ -883,6 +982,21 @@
       "flooding input 1200 Pa/m"
     ],
     "dist_worst": [
+      "exponent 4 for 5 in eq. 20",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "dist_near_below": [
+      "exponent 4 for 5 in eq. 20",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "dist_near_mean": [
+      "exponent 4 for 5 in eq. 20",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "dist_rms_all": [
       "exponent 4 for 5 in eq. 20",
       "60 deg for every packing",
       "flooding input 1200 Pa/m"
@@ -1012,6 +1126,11 @@
       "60 deg for every packing",
       "flooding input 1200 Pa/m"
     ],
+    "flag_excess_least": [
+      "60 deg for every packing",
+      "friction constant 0.177 x 1.5",
+      "flooding input 1200 Pa/m"
+    ],
     "flag_excess_value": [
       "water at 15 C",
       "60 deg for every packing",
@@ -1079,6 +1198,14 @@
       "liquid loads divided by 10",
       "effective gravity floored at half its value"
     ],
+    "c11_semilog_min": [
+      "liquid loads divided by 10",
+      "exponent 4 in the closed-form slope only"
+    ],
+    "c11_semilog_max": [
+      "liquid loads divided by 10",
+      "exponent 4 in the closed-form slope only"
+    ],
     "c11_slope_gap": [
       "effective gravity floored at half its value",
       "exponent 4 in the closed-form slope only"
@@ -1096,6 +1223,18 @@
       "F_s' divided by 10"
     ],
     "c14_max": [
+      "F_s' divided by 10"
+    ],
+    "c14_021_min": [
+      "F_s' divided by 10"
+    ],
+    "c14_021_max": [
+      "F_s' divided by 10"
+    ],
+    "c14_035_min": [
+      "F_s' divided by 10"
+    ],
+    "c14_035_max": [
       "F_s' divided by 10"
     ],
     "c14_ratio_min": [
@@ -1120,5 +1259,13 @@
   "rows": {
     "defined": 21,
     "recorded": 21
+  },
+  "rows_nan": {
+    "c12_reflux_min": [
+      "gas viscosity x 100"
+    ],
+    "c12_reflux_max": [
+      "gas viscosity x 100"
+    ]
   }
 }

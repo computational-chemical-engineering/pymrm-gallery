@@ -45,7 +45,7 @@ origin_not_consulted:
     note: "Not on disk; origin of the form of the correction factors of eqs. 15 and 18."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 23
+runtime_seconds: 29
 datasets:
   - rocha-1993-table2-packings.csv
   - rocha-1993-table3-conditions.csv
@@ -67,7 +67,7 @@ validation:
 
 adds: >
   Little: the model is two algebraic equations and SciPy would do. pymrm supplies checks.find_roots, which returns both
-  roots or reports that there is none, newton for the pair, and continuation, which stops at the fold and says so.
+  roots or reports that there is none, newton for the pair, and continuation, which stops at the fold and names a turning point as one possible cause.
 
 agreement: >
   With an angle of 45 degrees and water at 20 C (both CHOSEN; the paper prints neither), eq. 30 reproduces the level of the paper's own
