@@ -5,7 +5,7 @@ Bunimovich and co-workers (1995) model an SO2 oxidation bed with periodic flow r
 - **Structures:** `S4` (transient bed), `S10` (gas as algebraic rows; quasi-steady catalyst states with 5 % or 1 % of their inertia), `S5` (convection without dispersion, moving fronts)
 - **Reference:** G. A. Bunimovich, N. V. Vernikovskaya, V. O. Strots, B. S. Balzhinimaev and Yu. Sh. Matros, Chem. Eng. Sci. 50(4) 565-580 (1995), doi 10.1016/0009-2509(94)00443-U. The equilibrium constant is that of Froment, Bischoff and De Wilde (2011), p. 523.
 - **Data:** Table 2 as printed; points of Figs. 3 to 6 and 11 to 13, DIGITISED; results of an independent program; stored cyclic states of `model.py`. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

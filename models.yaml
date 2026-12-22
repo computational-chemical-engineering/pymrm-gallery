@@ -4279,6 +4279,7 @@ models:
       - B1.4
       - B1.6
       - D2.2
+      - D3.10
 
   - id: C2.10
     slug: o-xylene-phthalic-anhydride
@@ -5151,7 +5152,7 @@ models:
     predicts: [Transient temperature excursion on cooling]
     pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
-    related: [D1.1, D2.2, D2.3, I1.2, I1.7, D3.11]
+    related: [D1.1, D2.2, D2.3, I1.2, I1.7, D3.11, D3.10]
 
   - id: D3.1
     slug: xu-froment-reformer-tube
@@ -5357,7 +5358,7 @@ models:
       and equilibrium constants. The comparisons also use C2.1's equilibrium correlation and an SVNA enthalpy band. The comparison is with the authors' simulated outlets; no measured data are
       judged.
     page: pages/D3.8-degroote-froment-cpox-adiabatic-reformer/
-    related: [D3.1, C2.1, I1.9, D3.7, D3.5]
+    related: [D3.1, C2.1, I1.9, D3.7, D3.5, J3.27]
 
   - id: D3.9
     slug: korsten-hoffmann-hds-trickle-bed
@@ -5412,7 +5413,8 @@ models:
       repairs them from the paper's own steady-state profiles (one of several possible repairs), and recomputes the paper's table of seven model variants
       and the effect of inlet SO2 on the difference between dynamic and quasi-steady catalyst models.
     section: D
-    status: planned
+    status: published
+    page: pages/D3.10-bunimovich-reverse-flow-so2/
     tier: T1
     priority: P2
     structures: [S4, S10, S5]
@@ -5430,7 +5432,6 @@ models:
     data: {tier: 6, method: digitised, status: complete}
     related: [I1.7, C1.3, D2.6]
 
-  # ---------------------------------------------------------------- section E
   - id: D3.11
     slug: morud-skogestad-converter-instability
     title: "Morud and Skogestad (1998): an ammonia converter that oscillates before it goes out"
@@ -7353,7 +7354,7 @@ models:
       review) and Matros, Catalytic Processes under Unsteady State Conditions, Elsevier (1989) (ref. 20 of the review).
       Neither is on disk or was consulted; the relaxed model, eq. 22 and eqs. 31 and 36 are used as the review prints
       them, corrected where marked on the page.
-    related: [D2.6, I1.2, I1.9, J1.11]
+    related: [D2.6, I1.2, I1.9, J1.11, D3.10]
   - id: I1.8
     slug: chemical-looping-combustion-inventory
     title: "Chemical-looping combustion: how much oxygen carrier do the fuel and air reactors need?"
@@ -8267,7 +8268,7 @@ models:
       - the surface overpotential distribution in a porous electrode
     pymrm_api: [construct_grad, construct_div, NumJac, stencil_block_diagonals, newton, find_roots, observed_orders]
     data: {tier: 6, method: analytical, status: complete}
-    related: [J3.4, J3.5, J3.3, J3.2, B1.6, D1.4, J3.9]
+    related: [J3.4, J3.5, J3.3, J3.2, B1.6, D1.4, J3.9, J3.27]
 
   - id: J3.5
     slug: single-particle-model
@@ -8340,7 +8341,7 @@ models:
     predicts: [membrane water content profile, net water flux per proton, membrane resistance]
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, compute_boundary_values, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
-    related: [J3.4, J3.5, J3.2, J3.7, B1.1, J3.9]
+    related: [J3.4, J3.5, J3.2, J3.7, B1.1, J3.9, J3.27]
 
   - id: J3.7
     slug: bernardi-verbrugge-water-flux
@@ -8604,7 +8605,8 @@ models:
       fuel channel. The page asks why elementary kinetics and equilibrated reforming give nearly the same total current
       in the paper's 5 cm channel, and how far they differ before the fuel is used up.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.27-zhu-sofc-anode-elementary-chemistry/
     tier: T1
     priority: P2
     structures: [S2, S3, S9, S10]

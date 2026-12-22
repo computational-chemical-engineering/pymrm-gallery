@@ -5,7 +5,7 @@ Zhu, Kee, Janardhanan, Deutschmann and Goodwin (2005) model an anode-supported s
 - **Structures:** `S2`, `S3`, `S9`, `S10`
 - **Reference:** H. Zhu, R. J. Kee, V. M. Janardhanan, O. Deutschmann and D. G. Goodwin, J. Electrochem. Soc. 152(12), A2427-A2440 (2005), doi `10.1149/1.2116607`
 - **Data:** Figs. 6 and 8, DIGITISED (tier 6: model curves of the paper, not measurements); independent check values. Borrowed: Fuller volumes (`A4.5`), NIST thermochemistry (`D3.8`). Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
