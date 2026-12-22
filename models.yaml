@@ -8427,7 +8427,7 @@ models:
       The multispecies biofilm model with its example of heterotrophs and autotrophs competing for oxygen and
       space, rebuilt from the printed equations and program listing on a grid that moves with the film surface.
       The page returns the printed output of the program with every row within one per cent of its largest entry,
-      traces its flux error to the 15 nodes, and tests the paper's sentences on the relative growth rate, the depth of the autotrophs, the
+      traces its surface organics flux error to the 15 nodes, and tests the paper's sentences on the relative growth rate, the depth of the autotrophs, the
       final rate of thickening and the sheared film against converged solutions.
     section: J
     status: planned
