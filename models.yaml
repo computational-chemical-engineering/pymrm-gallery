@@ -7661,6 +7661,35 @@ models:
     data: {tier: 0, method: table, status: complete}
     related: [J3.4, J3.5, J3.2, J3.7, B1.1]
 
+  - id: J3.8
+    slug: achenbach-planar-sofc
+    title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
+    description: >
+      Achenbach's adiabatic planar solid oxide fuel cell with methane reforming in the fuel channel, rebuilt
+      as three coupled temperature fields under one uniform cell voltage. The ohmic resistance, which the paper
+      does not print, is read off its cross-flow maps as one curve of temperature; with it the cell is run in co-
+      and counter-flow and set against the paper's performance table and isotherms, and the order of the three
+      arrangements is traced to the temperature dependence of the resistances.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S6, S7, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Achenbach, E."]
+      year: 1994
+      container: "Journal of Power Sources 49, 333-348"
+      doi: 10.1016/0378-7753(93)01833-4
+    predicts: [cell voltage at a given load, solid temperature extremes and gradients, current density distribution, methane conversion along the cell]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, continuation, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 6, method: digitised, status: complete}
+    note: >
+      Read in full from the page images (300 ppi). Heat transfer coefficients, channel heights, in-plane conductivity
+      and the area of the reforming rate are not printed; the page chooses or calibrates them on the cross-flow case only
+      and scans them. Stack ends, load change and recycling are not treated.
+    related: [J3.1, J3.6, D3.1, D3.8, C2.1]
+
   - id: J3.17
     slug: chen-lgm50-dfn
     title: "DFN with a measured parameter set, LG M50 (Chen et al.): what the tuned parameters do"

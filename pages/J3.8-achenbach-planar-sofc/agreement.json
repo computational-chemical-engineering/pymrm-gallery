@@ -1,0 +1,982 @@
+{
+  "page": "J3.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_max_dev": {
+      "kind": "bound",
+      "value": 0.004483096794256625,
+      "max": 0.0051,
+      "basis": "chosen",
+      "note": "percentage points; half a unit of the last printed digit is 0.005"
+    },
+    "c2_faraday_gap": {
+      "kind": "bound",
+      "value": 0.050164719271322156,
+      "min": 0.01,
+      "basis": "chosen",
+      "note": "mol/h, printed air outlet against 30 A"
+    },
+    "c2_oxidation_gap": {
+      "kind": "bound",
+      "value": 0.0010879999999993117,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "mol/h, printed air outlet against complete oxidation"
+    },
+    "c3_cross_gap": {
+      "kind": "bound",
+      "value": 4.494390373329793,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "degC between printed range and closing range, positive when apart"
+    },
+    "c3_co_gap": {
+      "kind": "bound",
+      "value": -0.9974435676984967,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "as c3_cross_gap; negative: the ranges meet"
+    },
+    "c3_counter_gap": {
+      "kind": "bound",
+      "value": -1.4922621222530097,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "as c3_cross_gap; negative: the ranges meet"
+    },
+    "c3_cross_closing": {
+      "kind": "value",
+      "value": 1008.3084049345158,
+      "rtol": 1e-05,
+      "unit": "degC"
+    },
+    "c4_Rc": {
+      "kind": "bound",
+      "value": 0.09972024292143465,
+      "min": 0.095,
+      "max": 0.105,
+      "basis": "chosen",
+      "note": "ohm cm2, rounds to the printed 0.1"
+    },
+    "c5_Ro": {
+      "kind": "value",
+      "value": 0.24290377890528633,
+      "rtol": 0.0001,
+      "unit": "ohm cm2",
+      "note": "DIGITISED maps"
+    },
+    "c5_Eo": {
+      "kind": "value",
+      "value": 44.501301920175216,
+      "rtol": 0.0001,
+      "unit": "kJ/mol",
+      "note": "DIGITISED maps"
+    },
+    "c5_rms": {
+      "kind": "bound",
+      "value": 0.008882545092211024,
+      "max": 0.012,
+      "basis": "chosen",
+      "note": "ohm cm2, DIGITISED"
+    },
+    "c5_max": {
+      "kind": "bound",
+      "value": 0.024971778117452825,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "ohm cm2, DIGITISED"
+    },
+    "c5_points": {
+      "kind": "exact",
+      "value": 101
+    },
+    "c5_loo_Ro": {
+      "kind": "bound",
+      "value": 0.002045393619160424,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "ohm cm2, leaving out one line"
+    },
+    "c5_loo_Eo": {
+      "kind": "bound",
+      "value": 1.9813174389987367,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "kJ/mol, leaving out one line"
+    },
+    "c6_fr_y86": {
+      "kind": "bound",
+      "value": 0.5319358860880825,
+      "min": 0.5,
+      "max": 0.57,
+      "basis": "chosen",
+      "note": "area factor, DIGITISED line y = 8.6 cm"
+    },
+    "c6_fr_y96": {
+      "kind": "bound",
+      "value": 0.5337772999944126,
+      "min": 0.5,
+      "max": 0.57,
+      "basis": "chosen",
+      "note": "area factor, DIGITISED line y = 9.6 cm"
+    },
+    "c6_rms": {
+      "kind": "bound",
+      "value": 0.0014336700776652151,
+      "max": 0.003,
+      "basis": "chosen",
+      "note": "label units, larger of two lines"
+    },
+    "c6_edge": {
+      "kind": "bound",
+      "value": 0.0028229187369573916,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "change of f_r for 0 or 10 degC edge fall"
+    },
+    "c7_left_map": {
+      "kind": "bound",
+      "value": 0.0959274336468099,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "fraction of the inlet methane 15 mm from the inlet, smaller of two lines"
+    },
+    "c7_left_cell": {
+      "kind": "bound",
+      "value": 0.08722310521897599,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "the same in the cross-flow cell, mean over the width"
+    },
+    "c8_co": {
+      "kind": "bound",
+      "value": -2.326831968209153,
+      "min": -5.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "mV from Table 2"
+    },
+    "c8_counter": {
+      "kind": "bound",
+      "value": 0.26510875035445913,
+      "min": -5.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "mV from Table 2"
+    },
+    "c9_co_Tsmax": {
+      "kind": "bound",
+      "value": -0.537294879282399,
+      "min": -5.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "degC from Table 2"
+    },
+    "c9_co_Tsmin": {
+      "kind": "bound",
+      "value": -1.733151775231363,
+      "min": -5.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "degC from Table 2"
+    },
+    "c9_co_Taout": {
+      "kind": "bound",
+      "value": 0.6032191744480997,
+      "min": -5.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "degC from Table 2"
+    },
+    "c9_counter_Tsmax": {
+      "kind": "bound",
+      "value": -3.437781978834664,
+      "min": -5.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "degC from Table 2"
+    },
+    "c9_counter_Tsmin": {
+      "kind": "bound",
+      "value": 3.147910514153068,
+      "min": -5.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "degC from Table 2"
+    },
+    "c9_counter_Taout": {
+      "kind": "bound",
+      "value": -0.22687001359793157,
+      "min": -5.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "degC from Table 2"
+    },
+    "c10_co": {
+      "kind": "bound",
+      "value": -8.475295062114164,
+      "min": -10.0,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "% from Table 2"
+    },
+    "c10_counter": {
+      "kind": "bound",
+      "value": 0.9618419747740248,
+      "min": -10.0,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "% from Table 2"
+    },
+    "c11_cell": {
+      "kind": "bound",
+      "value": 2.4126621071863483,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "degC/mm, largest co-flow gradient over the 14 scan cases"
+    },
+    "c11_map": {
+      "kind": "bound",
+      "value": 2.1978021978021975,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "degC/mm, DIGITISED Fig. 3(c), steeper of two lines"
+    },
+    "c12_cross": {
+      "kind": "bound",
+      "value": 3.410264274374962,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "degC rms, DIGITISED Fig. 3(a)"
+    },
+    "c12_co": {
+      "kind": "bound",
+      "value": 6.117453225559537,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "degC rms, DIGITISED Fig. 3(c)"
+    },
+    "c12_counter": {
+      "kind": "bound",
+      "value": 5.510311885095154,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "degC rms, DIGITISED Fig. 3(b)"
+    },
+    "c13_exceptions": {
+      "kind": "exact",
+      "value": 0,
+      "note": "scan cases of 14 without the order counter > cross > co"
+    },
+    "c13_dj_exceptions": {
+      "kind": "exact",
+      "value": 0,
+      "note": "scan cases of 14 in which co-flow has not the smallest current spread"
+    },
+    "c13_counter_cross": {
+      "kind": "bound",
+      "value": 17.697502400686517,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "mV, smallest over the scan"
+    },
+    "c13_cross_co": {
+      "kind": "bound",
+      "value": 8.915144458813188,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "mV, smallest over the scan"
+    },
+    "c14_order": {
+      "kind": "exact",
+      "value": "cross > counter > co",
+      "margin": 0.11153450803883369,
+      "min_margin": 0.03,
+      "note": "base case; margin is the smallest relative step"
+    },
+    "c15_spread": {
+      "kind": "bound",
+      "value": 1.2728308770089125,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "mV, all three resistances without their exponentials"
+    },
+    "c16_share": {
+      "kind": "bound",
+      "value": 0.6661996513298465,
+      "min": 0.6,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "isothermal cells at the mean temperatures, share of the gain"
+    },
+    "c17_U_co": {
+      "kind": "bound",
+      "value": 1.667474773814348e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "relative, 200 and 400 cells extrapolated against solve_bvp"
+    },
+    "c17_U_counter": {
+      "kind": "bound",
+      "value": 1.9624920670757717e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "relative, 200 and 400 cells extrapolated against solve_bvp"
+    },
+    "c17_T_co": {
+      "kind": "bound",
+      "value": 0.0029182425581666394,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "degC, the same for the extremes"
+    },
+    "c17_T_counter": {
+      "kind": "bound",
+      "value": 0.006622722503607292,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "degC, the same for the extremes"
+    },
+    "c18_1d_co": {
+      "kind": "bound",
+      "value": 1.0148093246653516,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "self-convergence of U, 100 to 400 cells"
+    },
+    "c18_1d_counter": {
+      "kind": "bound",
+      "value": 1.0144809459403676,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "self-convergence of U, 100 to 400 cells"
+    },
+    "c18_cross": {
+      "kind": "bound",
+      "value": 0.9721577656442213,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "self-convergence of U on the three framed grids"
+    },
+    "c18_co": {
+      "kind": "bound",
+      "value": 1.0426357746972577,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "self-convergence of U on the three framed grids"
+    },
+    "c18_counter": {
+      "kind": "bound",
+      "value": 1.0454889987658864,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "theory",
+      "note": "self-convergence of U on the three framed grids"
+    },
+    "c19_energy": {
+      "kind": "bound",
+      "value": 1.8605866037095118e-13,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "conservative scheme, solver tolerance"
+    },
+    "j_jacobian": {
+      "kind": "bound",
+      "value": 6.0799125297833874e-05,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "step of NumJac"
+    },
+    "v_cross_U": {
+      "kind": "value",
+      "value": 0.6846975318054517,
+      "rtol": 0.001,
+      "unit": "V"
+    },
+    "v_cross_Tsmax": {
+      "kind": "value",
+      "value": 1067.940938913897,
+      "rtol": 0.001,
+      "unit": "degC"
+    },
+    "v_cross_Tsmin": {
+      "kind": "value",
+      "value": 823.7738150892998,
+      "rtol": 0.001,
+      "unit": "degC"
+    },
+    "v_cross_Taout": {
+      "kind": "value",
+      "value": 1007.4330861144491,
+      "rtol": 0.001,
+      "unit": "degC"
+    },
+    "v_cross_grad": {
+      "kind": "value",
+      "value": 7.3209466233997675,
+      "rtol": 0.02,
+      "unit": "degC/mm"
+    },
+    "v_cross_dj": {
+      "kind": "value",
+      "value": 384.0576371628585,
+      "rtol": 0.01,
+      "unit": "mA/cm2"
+    },
+    "v_co_U": {
+      "kind": "value",
+      "value": 0.6716731680317909,
+      "rtol": 0.001,
+      "unit": "V"
+    },
+    "v_co_Tsmax": {
+      "kind": "value",
+      "value": 1012.4627051207176,
+      "rtol": 0.001,
+      "unit": "degC"
+    },
+    "v_co_Tsmin": {
+      "kind": "value",
+      "value": 859.2668482247686,
+      "rtol": 0.001,
+      "unit": "degC"
+    },
+    "v_co_Taout": {
+      "kind": "value",
+      "value": 1008.6032191744481,
+      "rtol": 0.001,
+      "unit": "degC"
+    },
+    "v_co_grad": {
+      "kind": "value",
+      "value": 2.0175157887531547,
+      "rtol": 0.02,
+      "unit": "degC/mm"
+    },
+    "v_co_dj": {
+      "kind": "value",
+      "value": 168.40545708570994,
+      "rtol": 0.01,
+      "unit": "mA/cm2"
+    },
+    "v_counter_U": {
+      "kind": "value",
+      "value": 0.7082651087503544,
+      "rtol": 0.001,
+      "unit": "V"
+    },
+    "v_counter_Tsmax": {
+      "kind": "value",
+      "value": 1048.5622180211653,
+      "rtol": 0.001,
+      "unit": "degC"
+    },
+    "v_counter_Tsmin": {
+      "kind": "value",
+      "value": 913.1479105141531,
+      "rtol": 0.001,
+      "unit": "degC"
+    },
+    "v_counter_Taout": {
+      "kind": "value",
+      "value": 1008.7731299864021,
+      "rtol": 0.001,
+      "unit": "degC"
+    },
+    "v_counter_grad": {
+      "kind": "value",
+      "value": 6.586342187717303,
+      "rtol": 0.02,
+      "unit": "degC/mm"
+    },
+    "v_counter_dj": {
+      "kind": "value",
+      "value": 436.1551573310238,
+      "rtol": 0.01,
+      "unit": "mA/cm2"
+    },
+    "s_inside": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.11875931945314733,
+      "min_margin": 0.03,
+      "note": "scan cases of 14 with both predicted rows inside all windows"
+    },
+    "s_co_U_min": {
+      "kind": "value",
+      "value": -7.698805016025823,
+      "rtol": 0.02,
+      "unit": "mV"
+    },
+    "s_co_U_max": {
+      "kind": "value",
+      "value": 9.278665610728654,
+      "rtol": 0.02,
+      "unit": "mV"
+    },
+    "s_counter_U_min": {
+      "kind": "value",
+      "value": -1.0402318043928327,
+      "rtol": 0.02,
+      "unit": "mV"
+    },
+    "s_counter_U_max": {
+      "kind": "value",
+      "value": 1.8913124702284456,
+      "rtol": 0.02,
+      "unit": "mV"
+    },
+    "s_co_T_worst": {
+      "kind": "value",
+      "value": 15.513524790468182,
+      "rtol": 0.01,
+      "unit": "degC"
+    },
+    "s_counter_T_worst": {
+      "kind": "value",
+      "value": 23.885197546188692,
+      "rtol": 0.01,
+      "unit": "degC"
+    },
+    "s_co_dj_min": {
+      "kind": "value",
+      "value": -15.584557159100665,
+      "rtol": 0.02,
+      "unit": "%"
+    },
+    "s_co_dj_max": {
+      "kind": "value",
+      "value": 8.742787290321296,
+      "rtol": 0.02,
+      "unit": "%"
+    },
+    "s_counter_dj_min": {
+      "kind": "value",
+      "value": -9.577989159832345,
+      "rtol": 0.02,
+      "unit": "%"
+    },
+    "s_counter_dj_max": {
+      "kind": "value",
+      "value": 8.425853463510036,
+      "rtol": 0.02,
+      "unit": "%"
+    },
+    "k_Ro": {
+      "kind": "value",
+      "value": 0.2777263901904379,
+      "rtol": 0.001,
+      "unit": "ohm cm2",
+      "note": "constant ohmic resistance that gives cross-flow 0.682 V"
+    },
+    "k_counter_U": {
+      "kind": "value",
+      "value": -6.954487342170301,
+      "rtol": 0.01,
+      "unit": "mV"
+    },
+    "k_counter_dj": {
+      "kind": "value",
+      "value": -17.177796955330127,
+      "rtol": 0.01,
+      "unit": "%"
+    },
+    "k_iso_co": {
+      "kind": "value",
+      "value": 1.2384469189063516,
+      "rtol": 0.02,
+      "unit": "degC"
+    },
+    "k_iso_counter": {
+      "kind": "value",
+      "value": 4.414701081856975,
+      "rtol": 0.02,
+      "unit": "degC"
+    },
+    "t_ratio": {
+      "kind": "bound",
+      "value": 0.0016895979944895334,
+      "min": -0.01,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "counter over cross gradient minus 1 at f_r = 1: a near tie"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_max_dev": [
+      "inlet gas with exactly 30 % pre-reforming",
+      "methane fraction 0.160 instead of 0.171"
+    ],
+    "c2_faraday_gap": [
+      "current for 100 % utilisation, 35.26 A"
+    ],
+    "c2_oxidation_gap": [
+      "methane fraction 0.160 instead of 0.171"
+    ],
+    "c3_cross_gap": [
+      "table voltages 18 mV higher in the energy balance"
+    ],
+    "c3_co_gap": [
+      "methane fraction 0.160 instead of 0.171",
+      "table voltages 18 mV higher in the energy balance"
+    ],
+    "c3_counter_gap": [
+      "methane fraction 0.160 instead of 0.171",
+      "table voltages 18 mV higher in the energy balance"
+    ],
+    "c3_cross_closing": [
+      "methane fraction 0.160 instead of 0.171",
+      "table voltages 18 mV higher in the energy balance"
+    ],
+    "c4_Rc": [
+      "order m = 0.5 in Eq. 9"
+    ],
+    "c5_Ro": [
+      "maps read with U = 0.700 V",
+      "maps read with U = 0.650 V",
+      "map points every 0.8 cm from the inlet edge"
+    ],
+    "c5_Eo": [
+      "maps read with U = 0.700 V",
+      "maps read with U = 0.650 V",
+      "map points every 0.8 cm from the inlet edge"
+    ],
+    "c5_rms": [
+      "maps read with U = 0.700 V",
+      "maps read with U = 0.650 V"
+    ],
+    "c5_max": [
+      "maps read with U = 0.700 V",
+      "maps read with U = 0.650 V"
+    ],
+    "c5_points": [
+      "map points every 0.8 cm from the inlet edge"
+    ],
+    "c5_loo_Ro": [
+      "maps read with U = 0.650 V"
+    ],
+    "c5_loo_Eo": [
+      "maps read with U = 0.650 V"
+    ],
+    "c6_fr_y86": [
+      "reforming on the whole area on the map",
+      "E_CH4 = 92 kJ/mol on the map"
+    ],
+    "c6_fr_y96": [
+      "reforming on the whole area on the map",
+      "E_CH4 = 92 kJ/mol on the map"
+    ],
+    "c6_rms": [
+      "reforming on the whole area on the map"
+    ],
+    "c6_edge": [
+      "reforming on the whole area on the map",
+      "E_CH4 = 92 kJ/mol on the map",
+      "edge fall of 40 degC"
+    ],
+    "c7_left_map": [
+      "map read 19 mm from the inlet instead of 15"
+    ],
+    "c7_left_cell": [
+      "reforming on the whole area in the cell"
+    ],
+    "c8_co": [
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
+    "c8_counter": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
+    "c9_co_Tsmax": [
+      "air ratio 5 instead of 7"
+    ],
+    "c9_co_Tsmin": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC"
+    ],
+    "c9_co_Taout": [
+      "air ratio 5 instead of 7"
+    ],
+    "c9_counter_Tsmax": [
+      "air ratio 5 instead of 7"
+    ],
+    "c9_counter_Tsmin": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow"
+    ],
+    "c9_counter_Taout": [
+      "air ratio 5 instead of 7"
+    ],
+    "c10_co": [
+      "air ratio 5 instead of 7",
+      "ohmic resistance 15 % higher"
+    ],
+    "c10_counter": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow"
+    ],
+    "c12_cross": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC"
+    ],
+    "c12_co": [
+      "air ratio 5 instead of 7",
+      "80 kJ/mol ohmic law, set on cross-flow"
+    ],
+    "c12_counter": [
+      "air ratio 5 instead of 7",
+      "80 kJ/mol ohmic law, set on cross-flow"
+    ],
+    "c14_order": [
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC"
+    ],
+    "v_cross_U": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_cross_Tsmax": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_cross_Tsmin": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC"
+    ],
+    "v_cross_Taout": [
+      "air ratio 5 instead of 7",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_cross_grad": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC"
+    ],
+    "v_cross_dj": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_co_U": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_co_Tsmax": [
+      "air ratio 5 instead of 7",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_co_Tsmin": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC"
+    ],
+    "v_co_Taout": [
+      "air ratio 5 instead of 7",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_co_grad": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "80 kJ/mol ohmic law, set on cross-flow"
+    ],
+    "v_co_dj": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_counter_U": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_counter_Tsmax": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_counter_Tsmin": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow"
+    ],
+    "v_counter_Taout": [
+      "air ratio 5 instead of 7",
+      "constant ohmic resistance, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
+    "v_counter_grad": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC"
+    ],
+    "v_counter_dj": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
+    "c11_cell": [
+      "a_a = 60 added to the scan"
+    ],
+    "c13_exceptions": [
+      "cell with frozen resistances added to the scan"
+    ],
+    "c13_dj_exceptions": [
+      "cell with frozen resistances added to the scan"
+    ],
+    "c13_counter_cross": [
+      "cell with frozen resistances added to the scan"
+    ],
+    "c13_cross_co": [
+      "cell with frozen resistances added to the scan"
+    ],
+    "s_inside": [
+      "a_f = 900 added to the scan"
+    ],
+    "s_co_U_min": [
+      "two cases beyond the range added to the scan"
+    ],
+    "s_co_U_max": [
+      "two cases beyond the range added to the scan",
+      "cell with frozen resistances added to the scan"
+    ],
+    "s_counter_U_min": [
+      "two cases beyond the range added to the scan"
+    ],
+    "s_counter_U_max": [
+      "a_a = 60 added to the scan",
+      "two cases beyond the range added to the scan",
+      "cell with frozen resistances added to the scan"
+    ],
+    "s_co_T_worst": [
+      "a_a = 60 added to the scan",
+      "two cases beyond the range added to the scan"
+    ],
+    "s_counter_T_worst": [
+      "two cases beyond the range added to the scan"
+    ],
+    "s_co_dj_min": [
+      "two cases beyond the range added to the scan"
+    ],
+    "s_co_dj_max": [
+      "a_a = 60 added to the scan",
+      "two cases beyond the range added to the scan",
+      "cell with frozen resistances added to the scan"
+    ],
+    "s_counter_dj_min": [
+      "two cases beyond the range added to the scan",
+      "cell with frozen resistances added to the scan"
+    ],
+    "s_counter_dj_max": [
+      "two cases beyond the range added to the scan"
+    ],
+    "c11_map": [
+      "Fig. 3(c) axis taken as 100 mm wide"
+    ],
+    "c15_spread": [
+      "only the ohmic resistance frozen"
+    ],
+    "c16_share": [
+      "isothermal cells at the maximum temperatures"
+    ],
+    "c17_U_co": [
+      "a_a = 220 in the finite volumes only",
+      "another stretching on the finest grid, 1-D"
+    ],
+    "c17_U_counter": [
+      "a_a = 220 in the finite volumes only",
+      "another stretching on the finest grid, 1-D"
+    ],
+    "c17_T_co": [
+      "a_a = 220 in the finite volumes only",
+      "another stretching on the finest grid, 1-D"
+    ],
+    "c17_T_counter": [
+      "a_a = 220 in the finite volumes only",
+      "another stretching on the finest grid, 1-D"
+    ],
+    "c18_1d_co": [
+      "another stretching on the finest grid, 1-D"
+    ],
+    "c18_1d_counter": [
+      "another stretching on the finest grid, 1-D"
+    ],
+    "c18_cross": [
+      "another stretching on the finest grid, framed"
+    ],
+    "c18_co": [
+      "another stretching on the finest grid, framed"
+    ],
+    "c18_counter": [
+      "another stretching on the finest grid, framed"
+    ],
+    "c19_energy": [
+      "inlet enthalpy of the printed, not equilibrated, gas"
+    ],
+    "j_jacobian": [
+      "NumJac step 1e-3"
+    ],
+    "k_Ro": [
+      "alternative law with 80 kJ/mol instead of constant"
+    ],
+    "k_counter_U": [
+      "alternative law with 80 kJ/mol instead of constant"
+    ],
+    "k_counter_dj": [
+      "alternative law with 80 kJ/mol instead of constant"
+    ],
+    "k_iso_co": [
+      "alternative law with 80 kJ/mol instead of constant"
+    ],
+    "k_iso_counter": [
+      "alternative law with 80 kJ/mol instead of constant"
+    ],
+    "t_ratio": [
+      "near tie evaluated at f_r = 0.533"
+    ]
+  },
+  "rows": {
+    "defined": 32,
+    "recorded": 32
+  }
+}
