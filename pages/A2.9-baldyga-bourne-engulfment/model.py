@@ -236,6 +236,7 @@ def limit(a, F, Dab, scheme=SIMPLE, rtol=1e-9, dilute=True):
     return selectivity(s.y[:, -1], scheme)[0]
 
 
+@lru_cache(maxsize=None)
 def midpoint_march(a, F, Dab, sigma):
     """A defect for the order claim: the same feed equation by the second-order midpoint rule."""
     rhs, y, h = feed_rhs(a, Dab * (1 + a)), a * fresh(F), 1.0 / sigma
@@ -366,6 +367,7 @@ class Config:
     dilute: bool = True
     parts: int = 20                   # sigma whose error is scored
     parts_a: tuple = (10, 50)         # volume ratios at which it is scored
+    parts_ref: int = 100              # the reference number of parts of the gap at a = 10
     da_c11: float = 0.1358
     parts_c11: tuple = (100, 200)
     drop_feed: bool = False
@@ -559,6 +561,9 @@ def study_parts(c):
     out = {}
     for a in c.parts_a:
         out[f"c10_error_a{a}"], out[f"c10_da_a{a}"] = largest_error(a, N0, c.parts)
+    if 10 in c.parts_a:
+        D = out["c10_da_a10"]   # X_S with parts_ref parts minus X_S with parts, at the maximum of the error
+        out["c10_gap100_a10"] = parts_error(10, N0, D, c.parts) - parts_error(10, N0, D, c.parts_ref)
     return out
 
 
@@ -566,30 +571,6 @@ def study_hundred(c):
     """R4: the error at 100 and 200 parts for the second row of I Table 2."""
     lo, hi = (parts_error(50, N0, c.da_c11, s) for s in c.parts_c11)
     return {"c11_error_100": lo, "c11_error_200": hi}
-
-
-def study_flips(c):
-    """R4: where the verdict at 0.004 changes, in a (n = 1.05) and in n (a = 10)."""
-    def crossing(f, lo, hi):
-        found = find_roots(f, lo, hi, n_scan=5, xtol=1e-5)["roots"]
-        if len(found) != 1:
-            raise RuntimeError("expected one crossing of 0.004")
-        return found[0]
-
-    def solve(error, case, lo, hi):
-        """The maximum is flat in Da-bar: cross at 0.22, move to the maximum, cross again."""
-        first = crossing(lambda q: error(q, 0.22), lo, hi)
-        D = _peak(*case(first), c.parts, (-1.0, -0.3), 1e-2)[1]
-        return crossing(lambda q: error(q, D), lo, hi)
-
-    a1 = solve(lambda a, D: parts_error(a, N0, D, c.parts) - 0.004, lambda a: (a, N0), 10, 50)
-    n1 = solve(lambda n, D: parts_error(10, n, D, c.parts) - 0.004, lambda n: (10, n), 1.01, 2)
-    out = {"c10_flip_a": a1, "c10_flip_n": n1}
-    if c.parts != C0.parts:
-        return out
-    out["flip_errors"] = [largest_error(*q, c.parts, 1e-2)[0] for q in ((a1, N0), (10, n1))]
-    out["n_errors"] = {n: largest_error(10, n, c.parts, 1e-2)[0] for n in (1.01, 1.2, 2.0)}
-    return out
 
 
 def study_tank(c):
@@ -619,7 +600,7 @@ def three_reactors(a, n, D, switch=1.0, backmixed=True, rtol=RTOL):
 
 
 def selectivity_in_age(A, Z, Da, Z0=0.0):
-    """2 s of one part by a second route: LSODA in the age T, with an event at C_B = 1e-11."""
+    """2 s of one part by a second route: Radau in the age T, with an event at C_B = 1e-11."""
     def rhs(T, y):
         v = math.exp(T) / (1 - Z0 + Z0 * math.exp(T))
         g, q = 1 - Z0 * v, Da * y[0] * y[1]
@@ -628,7 +609,7 @@ def selectivity_in_age(A, Z, Da, Z0=0.0):
     def done(T, y):
         return y[0] - 1e-11
     done.terminal = True
-    s = solve_ivp(rhs, (0, 60), [1.0, 0.0, 0.0], method="LSODA", rtol=1e-11, atol=1e-15,
+    s = solve_ivp(rhs, (0, 60), [1.0, 0.0, 0.0], method="Radau", rtol=1e-11, atol=1e-15,
                   events=done)
     if len(s.t_events[0]) != 1:
         raise RuntimeError("B is not used up")
@@ -643,11 +624,23 @@ def tank_and_batch_in_age(a, n, D):
             selectivity_in_age(F, F, Da, 1 / (1.0 + a)))
 
 
+def tank_causes(a, n, Dab):
+    """X_S of one part in the surroundings of the steady tank, split into its two ingredients.
+
+    Returns (fresh A with the R of the tank, the A of the tank without R). The tank zones
+    meet accumulated R and little A; each ingredient alone is applied to a part.
+    """
+    F, (X, _) = n / a, tank_steady(a, n / a, Dab)
+    A, R, Da = (n - 1 + X / 2) / (a + 1), (1 - X) / (a + 1), Dab * (1 + a)
+    return 2 * zone(F, F + R, 0.0, Da)[3], 2 * zone(A, A, 0.0, Da)[3]
+
+
 def study_ranking(c):
     """R6: tank above batch above semi-batch on the scan of conditions."""
     X = np.array([three_reactors(*q, c.batch_switch, c.tank_backmixed) for q in SCAN])
     r1, r2 = X[:, 0] / X[:, 1], X[:, 1] / X[:, 2]
     return {"c14_tank_batch": int((r1 > 1).sum()), "c14_batch_semi": int((r2 > 1).sum()),
+            "c14_both": min(int((r1 > 1).sum()), int((r2 > 1).sum())),
             "c14_ratio_tank": float(r1.min()), "c14_ratio_batch": float(r2.min()),
             "scan_X": X, "scan_at": (SCAN[int(r1.argmin())], SCAN[int(r2.argmin())]),
             "c14_margin_tank": float(np.abs(r1 - 1).min()),
@@ -696,7 +689,7 @@ def study_finite(c):
 
 
 STUDIES = {"rate": study_rate, "part": study_part, "slopes": study_slopes, "order": study_order,
-           "parts": study_parts, "hundred": study_hundred, "flips": study_flips,
+           "parts": study_parts, "hundred": study_hundred,
            "tank": study_tank, "ranking": study_ranking,
            "self": study_self, "plug": study_plug, "parallel": study_parallel,
            "finite": study_finite}

@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Baldyga and Bourne (1989): micromixing-limited selectivity from engulfment alone"
-# description: "The engulfment model of micromixing rebuilt from its two papers and scored on every printed product distribution that can be recomputed: the error of a finite number of feed parts, the stirred tank that does not depend on it, and the ranking of three reactors."
+# description: "The engulfment model of micromixing rebuilt from its two papers and scored on every printed product distribution that can be recomputed: the error of a finite number of feed parts, the steady stirred tank that does not depend on it, and the ranking of three reactors."
 # categories: [sec:A, struct:S1, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -68,6 +68,7 @@ from dataclasses import replace
 
 import numpy as np
 import matplotlib.pyplot as plt
+from scipy.optimize import minimize_scalar
 from IPython.display import Markdown, display
 from gallery_utils import Claims, assert_check_values, load_data, load_meta, cite_data
 import model as M
@@ -188,7 +189,7 @@ def say(text, **v):
 # ## The data
 #
 # The "data" are **model results printed by the authors**, not measurements. "No specific comparison is made here between
-# models and experiments" (I p. 91), and Part II says the same (p. 101). The first file has every printed result of the E model that can be
+# models and experiments" (I p. 91). Part II says the same and adds "Experimental results agree with the trends calculated from the model" (p. 101). The first file has every printed result of the E model that can be
 # recomputed, as printed strings, because the score counts units of the last digit. The second has the EDD and E values of
 # I Table 4, which the page quotes and does not compute. The check values come from a separate script, not from the page.
 
@@ -210,7 +211,7 @@ print(f"{len(TAB)} printed results to recompute; {sum(NOT_COMPUTED.values())} X_
 # - **`newton` with `NumJac((1, 3))`** for the steady stirred tank with four reactions. The unknowns are
 #   $\langle C_A\rangle$, $\langle Z\rangle$ and $\langle W\rangle$, each divided by its feed value so that they are of order one;
 # - **`checks.observed_orders`** for the order in $1/\sigma$;
-# - **`checks.find_roots`** for the crossings: where the error of 20 parts equals 0.004, and where a ratio of yields equals 1.1.
+# - **`checks.find_roots`** for the crossing where a ratio of yields equals 1.1.
 #
 # S is integrated as a state of its own. Taken from the B balance it would lose its digits at small Da.
 #
@@ -237,17 +238,16 @@ assert B["c1_within_unit"] == 126 and B["c6_gap"] < 1e-7 and B["c9_gap"] < 1e-7,
 # ### The message
 
 # %%
-say("**The engulfment model is complete as printed: <<k:d>> of the <<n:d>> printed results that can be recomputed come back within one unit of the "
-    "last digit. The authors say that 20 feed parts are too few for three figures but acceptable at the experimental accuracy of 0.004. The page puts "
-    "numbers on that: the error is first order in $1/\\sigma$, and at $\\sigma = 20$ it reaches <<e10:.4f>> at $a = 10$ and <<e50:.4f>> at $a = 50$ for "
-    "$n = 1.05$, so their sentence holds at $a = 50$ and is missed by a little at $a = 10$. In a stirred tank at steady state $\\sigma$ drops out. Their "
+say("**The engulfment model is complete as printed for the reactions with printed constants: <<k:d>> of the <<n:d>> printed results that can be recomputed come back within one unit of the "
+    "last digit, and <<r:d>> round to the print. The authors say that 20 feed parts are too few for three figures but acceptable for experimental accuracy, and show it for $a = 50$. "
+    "The page extends that to the limit of many parts: the error is first order in $1/\\sigma$, and at $\\sigma = 20$ it reaches <<e50:.4f>> at $a = 50$ and <<e10:.4f>> at $a = 10$ ($n = 1.05$), "
+    "beside their analytical error of about 0.004. In a stirred tank at steady state $\\sigma$ drops out. Their "
     "ranking of reactors, printed for one stoichiometric ratio, holds at <<m:d>> of the <<mm:d>> conditions scanned.**",
-    k=B["c1_within_unit"], n=len(TAB), e10=B["c10_error_a10"], e50=B["c10_error_a50"],
-    m=min(B["c14_tank_batch"], B["c14_batch_semi"]), mm=len(M.SCAN))
-say("Three limits of that statement. The 0.004 is the authors' analytical error of a measured $X_S$, not a numerical tolerance. The verdict at $a = 10$ depends on $n$: "
-    "the largest error is <<a:.4f>> at $n = 1.01$, <<b:.4f>> at 1.2 and <<c:.4f>> at 2. And the authors give $\\sigma$ a physical meaning, the feed time "
-    "over the bulk mixing time (I eq. 30); when $\\sigma$ is that ratio, a finite $\\sigma$ is part of the model and not an error.",
-    a=B["n_errors"][1.01], b=B["n_errors"][1.2], c=B["n_errors"][2.0])
+    k=B["c1_within_unit"], n=len(TAB), r=B["c1_rounded"], e10=B["c10_error_a10"], e50=B["c10_error_a50"],
+    m=B["c14_both"], mm=len(M.SCAN))
+say("Three limits of that statement. The 0.004 is the authors' analytical error of a measured $X_S$, given as \"about\", not a numerical tolerance. The reference matters: against 100 parts, the number the authors name, "
+    "the error at $a = 10$ is <<g:.4f>> (R4). And the authors give $\\sigma$ a physical meaning, the feed time "
+    "over the bulk mixing time (I eq. 30); when $\\sigma$ is that ratio, a finite $\\sigma$ is part of the model and not an error.", g=B["c10_gap100_a10"])
 
 # %% [markdown]
 # ### R1. The rate and the groups
@@ -315,15 +315,29 @@ _f4 = M.four_reactions(701.5)
 _run = M.tank_march(10, 0.105, 0.25986 * 11, 20, _f4)
 T1_WINDOW = sum(M.half_units(M.selectivity(_run[int(r.t_over_tau)], _f4)[int(r.quantity == "S_T")], r.value) <= 1
                 for r in _t1.itertuples())
-_n48 = 0.1048
-_tank48 = M.selectivity(M.tank_march(10, _n48, 0.0315 * 11, 20)[-1])[0]
+_t2c = TAB[(TAB.source == "II Table 2") & (TAB.a == "10")]
+
+
+def _column(F, D, printed_D):
+    """Half units of the four entries of one column of II Table 2 (a = 10): tank, batch, semi-batch with 1 and 100 parts."""
+    q = _t2c[_t2c.Da_bar == printed_D].set_index(["reactor", "sigma"]).value
+    v = [M.selectivity(M.tank_march(10, F, D * 11, 20)[-1])[0], M.batch(10, F, D), M.semibatch(10, F, D, 1)[0], M.semibatch(10, F, D, 100)[0]]
+    return [M.half_units(x, q[k]) for x, k in zip(v, (("tank", "20"), ("batch", "1"), ("semi-batch", "1"), ("semi-batch", "100")))]
+
+
+# inputs that round to the printed F = 0.105 and Da-bar = 0.0315: a grid over both rounding windows, and the nearest point of a finer search
+_grid = [(max(_column(F, D, "0.0315")), D, F) for F in np.linspace(0.10455, 0.10545, 5) for D in np.linspace(0.031455, 0.031545, 5)]
+_best = min(_grid)
+_near = _column(0.10478, 0.031475, "0.0315")
+_next = minimize_scalar(lambda D: max(_column(0.10478, D, "0.315")), bounds=(0.31450, 0.31550), method="bounded", options={"xatol": 1e-6}).fun
 say("- **The three $S_T$ entries** need no other model. With $\\overline{\\mathrm{Da}}$ = 0.25986 and $k_{1o}$ = 701.5, both a small change of the printed 0.260 and 700, "
     "<<w:d>> of the <<nw:d>> entries of II Table 1 round to the print at once. That shows a window of inputs, not the values the authors used.\n"
     "- **0.1449** (II Table 2, stirred tank, $a = 10$, $\\overline{\\mathrm{Da}}$ = 0.0315) is <<s:.1f>> half units from the computed value, and the next largest miss among the $X_S$, $X_{SS}$ and $X_Q$ entries is "
-    "<<x:.2f>>. A change of $n$ from 1.05 to 1.048 gives <<t:.4f>> for the tank but moves the batch entry of the same column <<h:.1f>> half units from its print. A slip in the last digits (0.1445) is likely; "
-    "it is not proved.",
-    w=T1_WINDOW, nw=len(_t1), s=B["c2_slip"], x=B["c2_next"], t=_tank48, h=M.half_units(M.batch(10, _n48, 0.0315), "0.0917"))
-assert T1_WINDOW == len(_t1)
+    "<<x:.2f>>. No inputs that round to the printed $\\overline{\\mathrm{Da}}$ and $F$ were found that make all four entries of this column round to the print: on a grid of <<ng:d>> such inputs the smallest largest miss is <<g:.2f>> half units, "
+    "and the nearest point of a finer search ($\\overline{\\mathrm{Da}}$ 0.031475, $F$ 0.10478) brings them within <<b:.2f>> half units. But the same $F$ misses the next column (0.315) by <<c:.1f>> half units even at the best "
+    "$\\overline{\\mathrm{Da}}$ that rounds to 0.315 (bounded search). A slip in the last digits (0.1445) is likely; it is not proved.",
+    w=T1_WINDOW, nw=len(_t1), s=B["c2_slip"], x=B["c2_next"], ng=len(_grid), g=_best[0], b=max(_near), c=_next)
+assert T1_WINDOW == len(_t1) and _best[0] > 1 and max(_near) > 1 and _next > 2
 
 # %%
 _sel = {"xss": TAB.quantity == "X_SS", "t2": (TAB.source == "II Table 2") & (TAB.a == "50"),
@@ -385,15 +399,15 @@ fig.tight_layout()
 plt.show()
 
 # %%
+_t2 = TAB[(TAB.source == "I Table 2") & (TAB.a == "50") & (TAB.Da_bar == "0.1358")].set_index("sigma").value
 say("**How large.** With 20 parts $X_S$ is too low by up to <<e10:.6f>> at $a = 10$ (at $\\overline{\\mathrm{Da}}$ = <<d10:.3f>>) and <<e50:.6f>> at $a = 50$ (at <<d50:.3f>>), for $n = 1.05$. "
-    "Each maximum comes from a scan of $\\overline{\\mathrm{Da}}$ from 0.001 to 10 with one turning point, then a bounded search. So \"for experimental accuracy σ = 20 is acceptable\" holds at $a = 50$, "
-    "the $a$ of the table the sentence refers to, by <<m50:.4f>>, and is missed at $a = 10$ by <<m10:.4f>>.",
-    e10=B["c10_error_a10"], e50=B["c10_error_a50"], d10=B["c10_da_a10"], d50=B["c10_da_a50"],
-    m50=0.004 - B["c10_error_a50"], m10=B["c10_error_a10"] - 0.004)
-say("**Where the verdict changes.** The largest error equals 0.004 at $a$ = <<a:.2f>> for $n = 1.05$, and at $n$ = <<n:.3f>> for $a = 10$ (at each root the bounded search returns 0.004 to within $10^{-6}$). "
-    "At larger $a$ or $n$ on the ranges searched ($a$ from 10 to 50, $n$ from 1.01 to 2) 20 parts are within 0.004. The authors write \"about ±0.004\", so both numbers move with that value.",
-    a=B["c10_flip_a"], n=B["c10_flip_n"])
-assert max(abs(q - 0.004) for q in B["flip_errors"]) < 1e-6
+    "Each maximum comes from a scan of $\\overline{\\mathrm{Da}}$ from 0.001 to 10 with one turning point, then a bounded search. "
+    "The sentence \"for experimental accuracy σ = 20 is acceptable\" follows \"Table 2 shows the effect of σ\", the table for $a = 50$, which itself prints <<x20>> for 20 parts and <<x1000>> for 1000: a difference of <<t2:.4f>> "
+    "at $\\overline{\\mathrm{Da}}$ = 0.1358. At $a = 10$ Part I makes no such statement. The page gives no verdict against their \"about\" 0.004 at $a = 10$: against the limit "
+    "of many parts the error there is <<e10:.4f>>, and against 100 parts, the number the authors name, it is <<g:.4f>> ($X_S$ with 100 parts minus $X_S$ with 20, at the same $\\overline{\\mathrm{Da}}$). "
+    "Both are of the size of the authors' error.",
+    e10=B["c10_error_a10"], e50=B["c10_error_a50"], d10=B["c10_da_a10"], d50=B["c10_da_a50"], g=B["c10_gap100_a10"],
+    x20=_t2["20"], x1000=_t2["1000"], t2=float(_t2["1000"]) - float(_t2["20"]))
 say("**Three figures.** At $a = 50$ and $\\overline{\\mathrm{Da}}$ = 0.1358 the error is <<x:.2e>> with 100 parts and <<y:.2e>> with 200. Read as $5\\times10^{-4}$ (CHOSEN), \"should exceed 10²\" is right. "
     "At $\\overline{\\mathrm{Da}}$ = 0.01358 the error with 100 parts is <<z:.2e>>, already below $5\\times10^{-4}$.",
     x=B["c11_error_100"], y=B["c11_error_200"], z=M.parts_error(50, 1.05, 0.01358, 100))
@@ -460,20 +474,31 @@ _i = M.SCAN.index(_c1)
 _a, _b = M.three_reactors(*_c1)[:2], [M.tank_steady(_c1[0], _c1[1] / _c1[0], _c1[2], 1e-12)[0], M.batch(_c1[0], _c1[1] / _c1[0], _c1[2], 1.0, 1e-12)]
 RANK_NOISE = max(abs(p / q - 1) for p, q in zip(_a, _b))
 RANK_AGE = max(abs(p / q - 1) for p, q in zip(M.tank_and_batch_in_age(*_c1), _a))
+_ex = [(lambda x: x[0] / x[1] - 1)(M.three_reactors(_c1[0], _c1[1], q)) for q in (_c1[2] / 10, _c1[2])]
+RANK_DECADE = _ex[0] / _ex[1]
 say("**The scan (CHOSEN grid).** Two reactions, semi-batch in the limit of many parts, <<t:d>> conditions: $a$ = 5, 10, 50, 200; $n$ = 1.01, 1.05, 1.2, 2, 5; $\\overline{\\mathrm{Da}}$ from $10^{-4}$ to 100 by decades; $F \\le 0.5$. "
     "The tank is above the batch reactor at <<p:d>> and the batch reactor above the semi-batch reactor at <<q:d>> of them. This is a scan, not a proof.\n\n"
     "**Is it resolved?** The smallest ratio of tank to batch is <<r1:.7f>>, at $a$ = <<a1:d>>, $n$ = <<n1:g>>, $\\overline{\\mathrm{Da}}$ = <<d1:g>>, where $X_S$ is <<x0:.7f>> and <<x1:.7f>>. A hundred times tighter integration tolerance "
-    "changes these two by less than $10^{-7}$ relative (here <<e:.0e>>), and a second route, another integrator in the age $T$ instead of $U$, gives both to better than $10^{-7}$ (here <<k:.0e>>), so the difference of <<w:.1e>> is resolved. "
-    "It is far below any measurement. The smallest ratio of batch to semi-batch is <<r2:.5f>>, at $a$ = <<a2:d>>, $n$ = <<n2:g>>, $\\overline{\\mathrm{Da}}$ = <<d2:g>>.",
+    "changes these two by less than $10^{-7}$ relative (here <<e:.0e>>), and a second route, `scipy`'s Radau on the equations in the age $T$ with an event instead of in $U$, gives both to better than $10^{-7}$ (here <<k:.0e>>), so the difference of <<w:.1e>> is resolved. "
+    "It is far below any measurement. Both smallest ratios sit at the corner of the grid (the largest $a$, $n$ and $\\overline{\\mathrm{Da}}$), where the excess of the tank over the batch reactor still falls by a factor of <<f:.1f>> per decade "
+    "of $\\overline{\\mathrm{Da}}$ (from 10 to 100): they are the smallest on the grid, not lower bounds. <<o:d>> of the <<t:d>> conditions have $F$ above 0.105, the largest value printed in the papers; they lie beyond the papers' condition $F \\ll 1$ "
+    "and test the equations, not the range of the model. The smallest ratio of batch to semi-batch is <<r2:.5f>>, at $a$ = <<a2:d>>, $n$ = <<n2:g>>, $\\overline{\\mathrm{Da}}$ = <<d2:g>>.",
     t=len(M.SCAN), p=B["c14_tank_batch"], q=B["c14_batch_semi"], r1=B["c14_ratio_tank"], r2=B["c14_ratio_batch"], a1=_c1[0], n1=_c1[1], d1=_c1[2],
-    a2=_c2[0], n2=_c2[1], d2=_c2[2], x0=X[_i, 0], x1=X[_i, 1], e=RANK_NOISE, k=RANK_AGE, w=B["c14_ratio_tank"] - 1)
+    a2=_c2[0], n2=_c2[1], d2=_c2[2], x0=X[_i, 0], x1=X[_i, 1], e=RANK_NOISE, k=RANK_AGE, w=B["c14_ratio_tank"] - 1,
+    f=RANK_DECADE, o=sum(q[1] / q[0] > 0.105 + 1e-9 for q in M.SCAN))
 assert RANK_NOISE < 1e-7 and RANK_AGE < 1e-7
+assert _c1 == _c2 == (max(q[0] for q in M.SCAN), max(q[1] for q in M.SCAN), max(q[2] for q in M.SCAN)), "the corner of the grid"
 _d = [M.batch(a, M.N0 / a, D) - M.limit(a, M.N0 / a, D) for a, D in M.TABLE2]
-say("**Two causes, each removed in turn.** Without self-engulfment the batch reactor falls below the semi-batch reactor at every condition of the scan (break table). In the four cases of II Table 2 self-engulfment raises the batch "
-    "$X_S$ by a factor of <<f0:.2f>>, <<f1:.2f>>, <<f2:.2f>> and <<f3:.2f>>. And if the tank fed its zones with fresh solution A instead of its own contents, which hold the accumulated R and little A, it would fall below the batch reactor "
-    "everywhere on the scan (break table).\n\n"
+_cz = [M.tank_causes(a, M.N0, D) for a, D in M.TABLE2]
+_bt = [M.batch(a, M.N0 / a, D) for a, D in M.TABLE2]
+assert all(r > b > l for (r, l), b in zip(_cz, _bt)), "R alone keeps the tank above the batch reactor, low A alone does not"
+say("**Two causes.** Without self-engulfment the batch reactor falls below the semi-batch reactor at every condition of the scan (break table). In the four cases of II Table 2 self-engulfment raises the batch "
+    "$X_S$ by a factor of <<f0:.2f>>, <<f1:.2f>>, <<f2:.2f>> and <<f3:.2f>>. The tank is highest because its zones engulf accumulated R: with that R in fresh solution A, $X_S$ is <<r0:.4f>>, <<r1:.4f>>, <<r2:.4f>> and <<r3:.4f>> "
+    "in the four printed cases, above the batch values <<b0:.4f>>, <<b1:.4f>>, <<b2:.4f>> and <<b3:.4f>>; with A as low as in the tank but no R it is <<l0:.4f>>, <<l1:.4f>>, <<l2:.4f>> and <<l3:.4f>>, below them. "
+    "The break-table row \"tank zones fed with fresh A\" is the batch reactor without self-engulfment: it removes both at once, and it takes the tank below the batch reactor everywhere on the scan.\n\n"
     "Batch minus semi-batch (many parts) in the four printed cases is <<d0:.4f>>, <<d1:.4f>>, <<d2:.4f>> and <<d3:.4f>>. Against the analytical error of 0.004 the third could not be measured and the first is on the edge.",
-    **{f"f{i}": q for i, q in enumerate(B["self_factors"])}, **{f"d{i}": q for i, q in enumerate(_d)})
+    **{f"f{i}": q for i, q in enumerate(B["self_factors"])}, **{f"d{i}": q for i, q in enumerate(_d)},
+    **{f"r{i}": q[0] for i, q in enumerate(_cz)}, **{f"l{i}": q[1] for i, q in enumerate(_cz)}, **{f"b{i}": q for i, q in enumerate(_bt)})
 
 # %%
 print("X_S / Da-bar for Da to 0 (closed forms of the page), n = 1.05; solver at Da-bar = 1e-5 over the closed form, minus 1")
@@ -503,21 +528,25 @@ fig.tight_layout()
 plt.show()
 print("     a      Z0   parts with less A than B   A over B, last part   T for 99 % of B, last part")
 for a in (20, 18.34, 17.5):
-    for z in (0.0, 0.0074, 0.0148):
+    for z in (0.0, 0.0074, 0.0120, 0.0148):
         n, s, T = M.plug_zone(a, z)
         print(f"{a:6g} {z:7.4f} {n:14d} of 20 {s:22.3f} {T:24.2f}")
-say("The paper explains the rise of $X_S$ by \"too little A flowing into the reaction zone (especially towards the end of the run\" (II p. 98). The numbers agree. At $a = 17.5$ and $Z_0 = 0.0148$, <<k:d>> of the 20 parts meet less A than they bring B; the last "
+_w20 = [M.selectivity(M.feed_march(20, 0.06, 0.2927, 20, Z0=z)[-1])[0] for z in (0.0, 0.0120)]
+assert M.plug_zone(20, 0.0120)[0] == 0 and _w20[1] > _w20[0], "no part short of A at a = 20, Z0 = 0.0120"
+say("The paper explains the rise of $X_S$ by \"too little A flowing into the reaction zone (especially towards the end of the run\" (II p. 98). The numbers agree for the steep rises, which come where parts run short of A (the table above). At $a = 20$ no part is short up to $Z_0$ = 0.0120, and $X_S$ still rises from <<w0:.4f>> to <<w1:.4f>>: "
+    "self-engulfment raises $X_S$ also with A in excess. At $a = 17.5$ and $Z_0 = 0.0148$, <<k:d>> of the 20 parts meet less A than they bring B; the last "
     "part meets <<s:.2f>> mol of A per mol of B. Its B can go only into S once A is gone: 99 % of it (CHOSEN) is used after $T$ = <<t:.0f>>, <<r:.0f>> times as long as without self-engulfment. "
     "\"Fresh solution B reacts completely in the plug flow reactor\" (II p. 97) therefore asks for a long reactor in these cases.",
-    k=B["c17_short"], s=B["c17_supply"], t=B["c17_T"], r=B["c17_ratio"])
+    k=B["c17_short"], s=B["c17_supply"], t=B["c17_T"], r=B["c17_ratio"], w0=_w20[0], w1=_w20[1])
 
 # %% [markdown]
 # ### R8. Added R, and two parallel reactions
 
 # %%
 _e = [M.selectivity(M.feed_march(10, 0.105, 1e-6 * 11, 100, R0=R)[-1], R0=R * 0.105 * 10 / 11)[0] for R in (0.0, 1.0, 5.0)]
+_p4 = TAB[(TAB.source == "II Table 4") & (TAB.a == "10") & (TAB.Da_bar == "0.001")].set_index("R0_A0").value.astype(float)
 say("**Added R (II Table 4).** For $\\mathrm{Da}\\to0$ adding $R_0$ mol of R per mol of A multiplies $X_S$ by $1 + R_0/A_0$: at $\\overline{\\mathrm{Da}} = 10^{-6}$, $a = 10$ and 100 parts the factors for 1 and 5 mol are <<a:.4f>> and <<b:.4f>>. "
-    "At $10^{-3}$ the printed entries give <<c:.2f>> and <<d:.2f>>.", a=_e[1] / _e[0], b=_e[2] / _e[0], c=0.0064 / 0.0032, d=0.0190 / 0.0032)
+    "At $10^{-3}$ the printed entries give <<c:.2f>> and <<d:.2f>>.", a=_e[1] / _e[0], b=_e[2] / _e[0], c=_p4["1"] / _p4["0"], d=_p4["5"] / _p4["0"])
 _t5 = TAB[TAB.source == "II Table 5"]
 fig, ax = plt.subplots(figsize=(6.2, 3.8))
 for a, c in ((10, "C0"), (50, "C1")):
@@ -530,8 +559,10 @@ ax.set(xlabel="Da-bar", ylabel="$X_Q$", title="II Table 5: yield of Q")
 ax.legend(fontsize=8)
 fig.tight_layout()
 plt.show()
-say("**Volume ratio.** \"The effect of a is rather weak\" (II p. 100). From $a = 10$ to 50 at the same $\\overline{\\mathrm{Da}}$ the yield $X_Q$ rises by a factor of <<r:.4f>> at $\\overline{\\mathrm{Da}}$ = 0.005 (the limit for Da to 0 is <<l:.4f>>). The factor falls to 1.1 at "
-    "$\\overline{\\mathrm{Da}}$ = <<d:.3f>> (one crossing between 0.03 and 10). So the statement fits the entries from 0.5 up, where the largest ratio is <<h:.3f>>, and not the lower end of the table.\n\n"
+say("**Volume ratio.** \"The effect of a is rather weak\" (II p. 100) is said beside a fivefold rise of $c_{A0}$ (from $a = 10$ to 50 at constant $aF$): \"Because of the mixing limitation of the reaction rate, whose extent depends on "
+    "Da-bar, the Q-forming reaction is accelerated by less than a factor of 5.\" From $a = 10$ to 50 at the same $\\overline{\\mathrm{Da}}$ the yield $X_Q$ rises by a factor of <<r:.4f>> at $\\overline{\\mathrm{Da}}$ = 0.005 "
+    "(the limit for Da to 0 is <<l:.4f>>), far below 5, so the statement holds on the authors' own measure. The factor falls to 1.1 at "
+    "$\\overline{\\mathrm{Da}}$ = <<d:.3f>> (one crossing between 0.03 and 10), and the largest ratio from 0.5 up is <<h:.3f>>. The mark of 1.5 in the claim is the page's, not the paper's.\n\n"
     "**Segregated limit.** $0.5 - X_Q$ at $a = 10$ is <<g1:.5f>>, <<g2:.5f>> and <<g3:.5f>> at $\\overline{\\mathrm{Da}}$ = $10^2$, $10^3$ and $10^4$. The local exponent over the last decade is <<e:.4f>>: the approach goes as $\\mathrm{Da}^{-1/2}$, "
     "the scaling of a thin reaction layer just before the fed reagent runs out.",
     r=B["c18_ratio"], l=B["c18_limit"], h=max(M.yield_q(50, float(D)) / M.yield_q(10, float(D)) for D in _t5.Da_bar if float(D) >= 0.5), d=B["c18_da"], g1=B["q_gaps"][0], g2=B["q_gaps"][1], g3=B["q_gaps"][2], e=B["c19_slope"])
@@ -545,8 +576,12 @@ _rows = "\n".join(f"| ({l}) a = {a}, Da-bar = {D:g} | {i[0]:.5f} | {f[0]:.5f} | 
                   for (l, a, F, D), i, f, d in zip(M.PROBLEM1, B["instant"], B["finite"], B["finite_shift"]))
 say("Part II assumes that $k_{1p} + k_{1o}$ is so high that \"A and B will not coexist\" (p. 93). With its own four rate constants and five species the assumption can be tested (problem 1, 20 parts):\n\n"
     "| case | $X_S$, instantaneous | $X_S$, printed constants | shift |\n|---|---|---|---|\n" + _rows + "\n\n"
-    "The shift is <<a:.5f>> to <<b:.5f>>: below the analytical error of 0.004, but it changes the third decimal that Part II prints. The CHOSEN end of a part, $C_B = 10^{-9}$, does not matter: $10^{-7}$ gives the same $X_S$ to better than $10^{-5}$ (here <<c:.0e>>).",
-    a=B["c20_min"], b=B["c20_max"], c=max(abs(p - q[0]) for p, q in zip(_f7, B["finite"])))
+    "The shift is <<a:.5f>> to <<b:.5f>>: below the analytical error of 0.004, but it changes the third decimal that Part II prints. The CHOSEN end of a part, $C_B = 10^{-9}$, does not matter: $10^{-7}$ gives the same $X_S$ to better than $10^{-5}$ (here <<c:.0e>>).\n\n"
+    "Part I made the same test in its pH model: $X_S$ is <<t1>>, <<t2>> and <<t3>> at $k_1/k_2$ = 4000, 8000 and infinity (I Table 7, read from the page image), a decrease it calls \"not measurable\" (p. 90). "
+    "Here $(k_{1p} + k_{1o})/k_{2o}$ is <<q:.0f>> and the shift has the same sign and size.",
+    a=B["c20_min"], b=B["c20_max"], c=max(abs(p - q[0]) for p, q in zip(_f7, B["finite"])),
+    t1="0.0419", t2="0.0412", t3="0.0401", q=(M.K1P + M.K1O) / M.K2O)
+assert min(B["finite_shift"]) > 0, "finite k1 raises X_S, as the decrease with k1 in I Table 7"
 assert max(abs(p - q[0]) for p, q in zip(_f7, B["finite"])) < 1e-5
 
 # %% [markdown]
@@ -612,12 +647,9 @@ SPEC = [  # (name, kind, options)
     ("c8_order_max", "bound", dict(min=0.98, max=1.02, basis="theory", note="the same, largest of 3 cases")),
     ("c8_noise", "bound", dict(max=1e-3, basis="tolerance", note="tolerance effect over the finest difference")),
     ("c9_gap", "bound", dict(max=1e-7, basis="tolerance", note="feed equation against the extrapolated march")),
-    ("c10_error_a10", "bound", dict(min=0.004, basis=CH, note="largest error of 20 parts, a = 10, n = 1.05")),
-    ("c10_error_a50", "bound", dict(max=0.004, basis=CH, note="the same at a = 50")),
     ("c10_value_a10", "value", V(1e-4)),
     ("c10_value_a50", "value", V(1e-4)),
-    ("c10_flip_a", "value", V(1e-3)),
-    ("c10_flip_n", "value", V(1e-4)),
+    ("c10_gap100_a10", "value", V(1e-4)),
     ("c11_error_100", "bound", dict(min=5e-4, basis=CH, note="a = 50, Da-bar 0.1358, 100 parts")),
     ("c11_error_200", "bound", dict(max=5e-4, basis=CH, note="the same, 200 parts")),
     ("c12_gap", "bound", dict(max=1e-7, basis="tolerance", note="march at 25 tau with 5, 20, 100 parts against the root")),
@@ -628,6 +660,7 @@ SPEC = [  # (name, kind, options)
     ("c14_total", "exact", dict(structural=True, note="size of the CHOSEN grid")),
     ("c14_tank_batch", "exact", dict(margin=B["c14_margin_tank"], min_margin=1e-5, note="of 133 conditions; margin in the ratio")),
     ("c14_batch_semi", "exact", dict(margin=B["c14_margin_batch"], min_margin=1e-4, note="of 133 conditions; margin in the ratio")),
+    ("c14_both", "exact", dict(margin=min(B["c14_margin_tank"], B["c14_margin_batch"]), min_margin=1e-5, note="the smaller of the two counts; margin in the ratio")),
     ("c14_ratio_tank", "value", V(1e-6)),
     ("c14_ratio_batch", "value", V(1e-6)),
     ("c15_factor", "bound", dict(min=1.2, basis=CH, note="smallest of the 4 cases of II Table 2")),
@@ -679,7 +712,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("feed volume left out of the feed equation", replace(C0, dilute=False), ("order",)),
     ("50 parts instead of 20, a = 10", replace(C0, parts=50, parts_a=(10,)), ("parts",)),
     ("10 parts instead of 20, a = 50", replace(C0, parts=10, parts_a=(50,)), ("parts",)),
-    ("19 parts instead of 20, crossings", replace(C0, parts=19), ("flips",)),
+    ("sensitivity: 200 parts as the reference of the gap, a = 10", replace(C0, parts_ref=200, parts_a=(10,)), ("parts",)),
     ("three figures judged at Da-bar 0.01358", replace(C0, da_c11=0.01358), ("hundred",)),
     ("three figures judged at 50 and 100 parts", replace(C0, parts_c11=(50, 100)), ("hundred",)),
     ("stirred tank: a' left out of (phi - a' - e^T)", replace(C0, drop_feed=True), ("tank",)),
@@ -729,14 +762,14 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # `NumJac` for the steady tank with four reactions, which replaces a march over many residence times, and the checks `observed_orders` and `find_roots`. The diffusion equation
 # of the older EDD model is where pymrm's operators would matter, and its layer velocity and conditions are not printed in these papers.
 #
-# The page itself adds the closed form of one part, the sigma-free limit, the slopes for a slow second reaction, the scan of the ranking and the test with finite $k_1$. The papers do not state them.
+# The page itself adds the closed form of one part, the sigma-free limit, the slopes for a slow second reaction and the scan of the ranking. The papers do not state them. The test with finite $k_1$ extends the one Part I makes in its pH model (R9).
 
 # %% [markdown]
 # ## Reuse
 #
 # - **Use the sigma-free limit** (`limit(a, F, Da_bar)`) for a slow feed. Use a finite $\sigma$ (`semibatch`) when $\sigma$ is the ratio of the feed time to the bulk mixing time.
 # - **A steady stirred tank needs no march:** `tank_steady` for two reactions, `tank_steady_newton` for four.
-# - **From a stirred vessel to Da:** $E = 0.05776(\varepsilon/\nu)^{1/2}$ with the *local* dissipation rate at the feed point, then $\overline{\mathrm{Da}} = k_2c_{B0}/[E(1+a)]$.
+# - **From a stirred vessel to Da:** $E = 0.05776(\varepsilon/\nu)^{1/2}$ with the dissipation rate at the feed point, then $\overline{\mathrm{Da}} = k_2c_{B0}/[E(1+a)]$.
 # - **Other fast-slow pairs:** two parallel reactions are in `yield_q`; a first reaction that is not instantaneous needs the actual concentrations (`semibatch_finite_k1`).
 # - **Stay inside the papers' conditions:** Sc ≪ 4000 and $F$ ≪ 1, with A in excess of the B fed. The page does not test them.
 # - **Related pages:** `A2.8` (bounds on conversion for one premixed feed), `A2.4` (tanks in series) and `A2.1` (axial dispersion and its boundary conditions).

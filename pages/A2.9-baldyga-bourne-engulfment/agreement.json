@@ -153,20 +153,6 @@
       "basis": "tolerance",
       "note": "feed equation against the extrapolated march"
     },
-    "c10_error_a10": {
-      "kind": "bound",
-      "value": 0.004522837718856643,
-      "min": 0.004,
-      "basis": "chosen",
-      "note": "largest error of 20 parts, a = 10, n = 1.05"
-    },
-    "c10_error_a50": {
-      "kind": "bound",
-      "value": 0.003486616105773943,
-      "max": 0.004,
-      "basis": "chosen",
-      "note": "the same at a = 50"
-    },
     "c10_value_a10": {
       "kind": "value",
       "value": 0.004522837718856643,
@@ -177,14 +163,9 @@
       "value": 0.003486616105773943,
       "rtol": 0.0001
     },
-    "c10_flip_a": {
+    "c10_gap100_a10": {
       "kind": "value",
-      "value": 17.50719518481427,
-      "rtol": 0.001
-    },
-    "c10_flip_n": {
-      "kind": "value",
-      "value": 1.128468965056343,
+      "value": 0.0036159801206603337,
       "rtol": 0.0001
     },
     "c11_error_100": {
@@ -251,6 +232,13 @@
       "margin": 0.0006414044851803524,
       "min_margin": 0.0001,
       "note": "of 133 conditions; margin in the ratio"
+    },
+    "c14_both": {
+      "kind": "exact",
+      "value": 133,
+      "margin": 2.7509305098316617e-05,
+      "min_margin": 1e-05,
+      "note": "the smaller of the two counts; margin in the ratio"
     },
     "c14_ratio_tank": {
       "kind": "value",
@@ -428,23 +416,15 @@
       "integration tolerance 1e-3 in the order study",
       "feed volume left out of the feed equation"
     ],
-    "c10_error_a10": [
-      "50 parts instead of 20, a = 10"
-    ],
     "c10_value_a10": [
       "50 parts instead of 20, a = 10"
     ],
-    "c10_error_a50": [
-      "10 parts instead of 20, a = 50"
+    "c10_gap100_a10": [
+      "50 parts instead of 20, a = 10",
+      "sensitivity: 200 parts as the reference of the gap, a = 10"
     ],
     "c10_value_a50": [
       "10 parts instead of 20, a = 50"
-    ],
-    "c10_flip_a": [
-      "19 parts instead of 20, crossings"
-    ],
-    "c10_flip_n": [
-      "19 parts instead of 20, crossings"
     ],
     "c11_error_100": [
       "three figures judged at Da-bar 0.01358"
@@ -478,6 +458,10 @@
     ],
     "c14_batch_semi": [
       "scan: batch without self-engulfment"
+    ],
+    "c14_both": [
+      "scan: batch without self-engulfment",
+      "scan: tank zones fed with fresh A"
     ],
     "c14_ratio_tank": [
       "scan: batch without self-engulfment",

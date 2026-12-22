@@ -37,7 +37,7 @@ origin_not_consulted:
     note: "Not on disk; cited by the paper for the pH model."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 155
+runtime_seconds: 135
 datasets:
   - baldyga-bourne-1989-printed-results.csv
   - baldyga-bourne-1989-table4-edd-e.csv
@@ -60,7 +60,7 @@ agreement: >
   names. The values are printed on the page and checked by CI.
 
 caveats: >
-  The "data" are model results of the authors, not measurements; the papers make no comparison with experiment.
+  The "data" are model results of the authors, not measurements; the papers make no specific comparison with experiment.
   The diffusion model that the E model simplifies and the pH constants are not printed, so the condition on the Schmidt
-  number and Part I Tables 1 and 3 to 7 are not tested. The ranking of reactors is a scan with a CHOSEN grid. The verdict on 20 feed
-  parts depends on the stoichiometric ratio and on the authors' analytical error.
+  number and Part I Tables 1 and 3 to 7 are not tested. The ranking of reactors is a scan with a CHOSEN grid. Whether 20 feed
+  parts stay inside the authors' analytical error depends on the stoichiometric ratio, on the number of parts taken as the reference, and on that error, which the papers give as "about".

@@ -1583,7 +1583,7 @@ models:
       The engulfment (E) model of micromixing for two unmixed feeds, rebuilt from its two papers for
       semi-batch, stirred-tank and plug-flow reactors, and scored against every printed product
       distribution that can be recomputed. The authors say that 20 feed parts are too few for three
-      figures but acceptable at the experimental accuracy; the page puts numbers on that. The number of
+      figures but acceptable for experimental accuracy; the page adds the order and the limit to their table. The number of
       feed parts is the step of a first-order march in the feed, with a limit that is one more
       differential equation, while the steady state of the stirred tank does not depend on it. The page
       also tests the printed ranking of the reactors over a wide range of conditions, the effect of
