@@ -471,16 +471,18 @@ models:
 
   - id: A1.1
     slug: ergun-pressure-drop
-    title: "Four packed-bed pressure-drop correlations, against the data Ergun fitted"
+    title: "Four packed-bed pressure-drop correlations, on the data in Ergun's Figure 7"
     description: >
-      The two constants everyone quotes, 150 and 1.75, fitted in 1952 to 640
-      experiments that survive only as scatter in the figures of a scan with no text
-      layer and no tables. 244 of those markers are recovered and the constants are
-      refitted from them, coming back to 1.3 % and 3.0 % from three sources
-      calibrated separately - and on the same axes Kozeny-Carman, Darcy-Forchheimer
-      and the Eisfeld-Schnitzlein wall correction become a quantitative comparison
-      instead of a qualitative ranking. The two most-used correlations in the field
-      disagree by a quarter, and about the turbulent constant, not the famous 150.
+      Ergun's equation for the pressure drop of a packed bed, with its constants 150
+      (viscous) and 1.75 (inertial), describes 172 measurements by Burke & Plummer
+      and by Morcom to 8.1 % rms, up to a particle Reynolds number over solid
+      fraction of 1820, although by our reading of the 1952 paper it was not fitted
+      to them. The markers are recovered from Ergun's Figure 7, together with 72 of
+      his own runs, and refitting the two constants to the 172 gives 152.4 and 1.68.
+      Kozeny-Carman, Darcy-Forchheimer and the Eisfeld-Schnitzlein wall correction
+      are compared on the same axes. For spheres without a wall effect, Ergun and
+      Eisfeld differ by a quarter in the inertial constant and by 3 % in the viscous
+      one; for cylinders it is the other way round.
     section: A
     status: published
     page: pages/A1.1-ergun-pressure-drop/

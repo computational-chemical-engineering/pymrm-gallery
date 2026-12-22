@@ -1,6 +1,18 @@
 # A1.1: Ergun, Kozeny–Carman, Darcy–Forchheimer and the Eisfeld wall correction
 
-One page, four correlations, one dataset: Ergun's own.
+One page, four correlations, one dataset: the markers of Ergun's Figure 7.
+
+**Ergun's equation for the pressure drop of a packed bed, with its constants 150
+(viscous) and 1.75 (inertial), describes 172 <!-- claim: n_markers_not_fitted_panels --> measurements by Burke & Plummer and by
+Morcom to 8.1 % <!-- claim: ergun_rms_not_fitted_panels --> rms, although by our reading of the paper it was not fitted to them.
+This holds for N_Re/(1 − ε), the particle Reynolds number divided by the solid fraction, up to
+1820 <!-- claim: not_fitted_panels_x_max -->, and without the mixtures and the beds narrower than ten particle diameters that
+Ergun left out of Burke & Plummer's data. Refitting the two constants to those points
+gives 152.4 <!-- claim: k1_refit_not_fitted_panels --> and 1.68 <!-- claim: k2_refit_not_fitted_panels -->. The Kozeny–Carman equation, which has no inertial term, is within
+10 % of Ergun's only for N_Re/(1 − ε) between 7.8 <!-- claim: kc_within_10pct_lo --> and 28.6 <!-- claim: kc_within_10pct_hi -->; at 1000 its difference is
+-90.5 % <!-- claim: kc_vs_ergun_x1000 -->. The Eisfeld–Schnitzlein equation, which adds the effect of the tube wall, has for
+spheres in a bed without walls a viscous constant that differs by +2.7 % <!-- claim: eis_viscous_vs_ergun --> from Ergun's and an
+inertial constant that differs by -24.5 % <!-- claim: eis_inertial_vs_ergun -->.**
 
 From Ergun, S., *Fluid flow through packed columns*, **Chem. Eng. Prog.**
 48(2) 89–94 (1952), with the wall correction from Eisfeld, B. and Schnitzlein,
@@ -31,7 +43,7 @@ so long as the misses are scattered, which is what was reported.
 | `index.py`, `index.ipynb` | the page, as a jupytext pair; edit `index.py`. Runs in about 4 s |
 | `data/ergun-1952-fig7-markers.csv` | **244** markers from Ergun's Figure 7, three panels |
 | `data/ergun-1952-fig5-present-markers.csv` | 74 markers from Figure 5's top panel: the *same* runs, other ordinate, digitised independently as a cross-check |
-| `data/ergun-1952-parameters.csv` | his constants, and the measured level of the line he labels "Kozeny–Carman" |
+| `data/ergun-1952-parameters.csv` | Ergun's constants, and the measured level of the line he labels "Kozeny–Carman" |
 | `data/eisfeld-2001-wall-correction.csv` | Eisfeld & Schnitzlein Tables 2 and 3 |
 | `data/eisfeld-2001-table1-sources.csv` | their Table 1 rows for the sources Ergun plotted; this is where D/dₚ comes from |
 | `meta.yaml` | page metadata |
@@ -47,19 +59,22 @@ off a 600 dpi render, and the dataset was digitised from figures. The catalog's
 note that "Ergun's original data are tabulated in the 1952 paper" is wrong: it
 is not.
 
-**The round trip is the point, and it is not circular.** Ergun's constants were
-least-squares fitted to these very points, so recovering them is the check the
-paper pays for, but only if the extraction cannot be reading his drawn line
+**The refit is not circular.** Ergun's constants were least-squares fitted to
+his own runs and to data he had presented earlier; of Figure 7 only the
+72 <!-- claim: n_markers_fitted_panel --> markers of the top panel belong to that set. The other 172 <!-- claim: n_markers_not_fitted_panels --> are an
+independent test. For Morcom this follows from the paper's list of fitted
+materials; for Burke & Plummer it is our reading of "also shown" (journal page 92).
+Neither is circular as long as the extraction cannot be reading his drawn line
 instead of his markers. It cannot: detection keys on the enclosed *white
 interior* of an open circle, a line has none, and the half of the top panel that
 contains the printed line and no markers returns zero points. That test is
 repeated on the page from the CSV itself.
 
-**"Least squares" needs a weight here.** f_v spans two and a half decades, so an
-unweighted fit in Ergun's linear coordinates is dominated by a handful of
+**"Least squares" needs a weight here.** f_v spans a factor of
+20.5 <!-- claim: fv_range_factor -->, so an unweighted fit in Ergun's linear coordinates is dominated by the
 high-Reynolds points and returns k₁ = 168.5 <!-- claim: k1_unweighted --> (+12 % <!-- claim: k1_unweighted_relative_error -->). The page quotes the fit with
-equal *relative* weight, k₁ = 151.9 <!-- claim: k1_refit_all_points -->, and prints both so the round trip is not
-resting on a hidden choice.
+equal *relative* weight, k₁ = 151.9 <!-- claim: k1_refit_all_points -->, and prints both because the result
+depends on the choice; Ergun does not say whether he weighted.
 
 ## Headline results
 
@@ -69,18 +84,43 @@ N_Re = Re_dp = G dₚ / μ.
 | | |
 | --- | --- |
 | refit of k₁, k₂ from Ergun's own figure | **151.9 <!-- claim: k1_refit_all_points --> and 1.697 <!-- claim: k2_refit_all_points -->** vs his printed 150 and 1.75 |
-| per-panel refit (3 sources, 3 calibrations) | k₁ = 146.6 <!-- claim: k1_panel_present_investigation --> / 154.6 <!-- claim: k1_panel_burke_plummer --> / 151.0 <!-- claim: k1_panel_morcom --> |
+| refit of the two panels that, by our reading, he did not fit | 152.4 <!-- claim: k1_refit_not_fitted_panels --> and 1.685 <!-- claim: k2_refit_not_fitted_panels -->; his printed equation describes them to 8.1 % <!-- claim: ergun_rms_not_fitted_panels --> rms |
+| per-panel refit (3 sources, 3 calibrations) | k₁ = 146.6 <!-- claim: k1_panel_present_investigation --> / 154.6 <!-- claim: k1_panel_burke_plummer --> / 151.0 <!-- claim: k1_panel_morcom -->, ±2.7 % <!-- claim: k1_panel_spread -->; k₂ = 1.88 <!-- claim: k2_panel_present_investigation --> / 1.73 <!-- claim: k2_panel_burke_plummer --> / 1.64 <!-- claim: k2_panel_morcom -->, ±7.0 % <!-- claim: k2_panel_spread --> |
 | Ergun's eq. vs the 244 <!-- claim: n_markers --> points | bias +0.35 % <!-- claim: ergun_bias_on_own_data -->, mean abs 5.16 % <!-- claim: ergun_mean_abs_dev_on_own_data -->, rms 7.13 % <!-- claim: ergun_rms_on_own_data --> |
 | scatter about Ergun's line by panel | Morcom 10.2 % <!-- claim: ergun_rms_morcom -->, Burke and Plummer 5.1 % <!-- claim: ergun_rms_burke_plummer -->, his own runs 3.9 % <!-- claim: ergun_rms_present_investigation --> |
 | Fig. 5 ⇄ Fig. 7 cross-check | 1.029 <!-- claim: fig5_fig7_cross_check_ratio --> on binned median f_v, no trend beyond its standard error |
 | the line he calls "Kozeny–Carman" | f_v = 149.2 ± 0.5, i.e. 0.995 <!-- claim: kozeny_carman_line_over_k1 --> of his 150, not Carman's 180 (0.829 <!-- claim: kozeny_carman_line_over_carman -->) |
 | Kozeny–Carman vs Ergun | +7.5 % <!-- claim: kc_vs_ergun_x10 --> at x = 10, -44.6 % <!-- claim: kc_vs_ergun_x100 --> at 100, -90.5 % <!-- claim: kc_vs_ergun_x1000 --> at 1000; +20 % <!-- claim: kc_vs_ergun_creeping --> as x → 0 |
-| Eisfeld (infinite bed) vs Ergun | +2.7 % <!-- claim: eis_viscous_vs_ergun --> viscous, **-24.5 % <!-- claim: eis_inertial_vs_ergun --> inertial** |
+| Eisfeld (spheres, no wall) vs Ergun | +2.7 % <!-- claim: eis_viscous_vs_ergun --> viscous, **-24.5 % <!-- claim: eis_inertial_vs_ergun --> inertial** |
+| the same at D/dₚ = 10 | +26.7 % <!-- claim: eis_r10_viscous_vs_ergun --> viscous, -18.3 % <!-- claim: eis_r10_inertial_vs_ergun --> inertial |
+| the same for Eisfeld's cylinders, no wall | +26.7 % <!-- claim: eis_cyl_viscous_vs_ergun --> viscous, -3.6 % <!-- claim: eis_cyl_inertial_vs_ergun --> inertial |
+| Ergun's σ in Eisfeld & Schnitzlein's definition | 6.9 % <!-- claim: ergun_sigma_eisfeld_def --> on Figure 7; they find 19.1 % <!-- claim: sigma_ergun_other_labs --> on their spheres and 19.8 % <!-- claim: sigma_ergun_all_shapes --> on all shapes |
 | Eisfeld at D/dₚ = 5, vs Ergun | +46.0 % <!-- claim: eis_r5_vs_ergun_x10 --> on f_v at x = 10, -11.2 % <!-- claim: eis_r5_vs_ergun_x1000 --> at x = 1000 |
 | the wall correction itself, D/dₚ = 1.624 | +178 % <!-- claim: wall_corr_smallest_x3 --> at x = 3, -24.5 % <!-- claim: wall_corr_smallest_x30000 --> at x = 30000, it changes sign |
 | compressible bed, 2 m, G = 1 kg/(m² s) | Δp 6.29 kPa <!-- claim: bed_dp_kpa_ergun --> (Ergun); the wall at D/dₚ = 5 adds 22.4 % <!-- claim: wall_dp_effect_G1 --> to Eisfeld's infinite-bed value |
 
 ## Corrections
+
+- 2026-12-22: said that "Ergun's constants were least-squares fitted to these very points".
+  Only the 72 <!-- claim: n_markers_fitted_panel --> markers of his own runs belong to the data the paper says it fitted.
+  The 172 <!-- claim: n_markers_not_fitted_panels --> of Burke & Plummer and Morcom were added to the figure after the fit
+  (journal pages 91 and 92; for Burke & Plummer this is our reading of the text), so
+  they test the constants.
+- 2026-12-22: called Eisfeld & Schnitzlein's rms for Ergun's equation "the honest error bar to
+  carry into a design", gave it as their value over all 2391 points from other laboratories, and
+  called its ratio to the rms on Figure 7 "the price of extrapolating a fit". The 19.1 % <!-- claim: sigma_ergun_other_labs --> is their value for spheres; over all shapes it is
+  19.8 % <!-- claim: sigma_ergun_all_shapes -->. Their database includes beds down to D/dₚ = 1.624 and 427 <!-- claim: eisfeld_points_from_ergun_sources --> points
+  from sources that Ergun used or plotted, so the ratio does not measure one effect.
+- 2026-12-22: said that the rms on this page is "directly comparable with their numbers".
+  The page's rms divides by the measured value and Eisfeld & Schnitzlein's σ by the
+  computed one. For Kozeny–Carman the two are 50.2 % <!-- claim: kc_rms_on_own_data --> and 299 % <!-- claim: kc_sigma_eisfeld_def -->; for Ergun's equation they are
+  7.13 % <!-- claim: ergun_rms_on_own_data --> and 6.89 % <!-- claim: ergun_sigma_eisfeld_def -->.
+- 2026-12-22: said "Any of these correlations with a guessed $\epsilon$ is worse than the poorest of them
+  with a measured one". It is not: a voidage 5 % low moves the viscous term by +24.5 % <!-- claim: viscous_factor_eps_5pct_low -->,
+  while Kozeny–Carman differs from Ergun by -90.5 % <!-- claim: kc_vs_ergun_x1000 --> at x = 1000.
+- 2026-12-22: said that "f_v spans two and a half decades" and that Eisfeld & Schnitzlein's database is
+  "fifty times larger". f_v spans a factor of 20.5 <!-- claim: fv_range_factor -->, a little more than one decade, and their
+  database is about ten times larger than the 244 <!-- claim: n_markers --> markers.
 
 - 2026-11-02: said that at D/dₚ = 5 the wall "lowers the inertial coefficient by
   8 %" and that the wall's two effects nearly cancel in the compressible-bed

@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: A1.1
 slug: ergun-pressure-drop
-title: "Four packed-bed pressure-drop correlations, against the data Ergun fitted"
+title: "Four packed-bed pressure-drop correlations, on the data in Ergun's Figure 7"
 section: A
 status: published
 tier: T0
@@ -30,9 +30,9 @@ datasets:
   - eisfeld-2001-table1-sources
 
 validation:
-  - "refitting Ergun's own two constants from 244 markers digitised out of his Figure 7 gives k1 = 151.9 and k2 = 1.697 against the printed 150 and 1.75, i.e. +1.3 % and -3.0 %"
-  - "the three panels are three different experimental sources with three independently fitted axis calibrations, and fitted separately they give k1 = 146.6, 154.6, 151.0 - a spread of +/-2.7 % about their mean"
-  - "the round trip cannot be circular: detection keys on the enclosed white interior of an open circle, a drawn line has none, and the half of the top panel that contains the printed eq. (14b) line and no markers returns zero points"
+  - "refitting Ergun's two constants, with equal relative weight, to the 172 markers of Burke & Plummer and Morcom in his Figure 7, which by our reading of the paper he did not fit, gives k1 = 152.4 and k2 = 1.685 against the printed 150 and 1.75; all 244 markers give 151.9 and 1.697 (+1.3 % and -3.0 %), and without a weight 168.5 and 1.605"
+  - "the three panels are three different experimental sources with three independently fitted axis calibrations, and fitted separately they give k1 = 146.6, 154.6, 151.0 - a spread of +/-2.7 % about their mean, and k2 = 1.884, 1.731, 1.639, a spread of +/-7.0 %"
+  - "the refit cannot be circular: detection keys on the enclosed white interior of an open circle, a drawn line has none, and the half of the top panel that contains the printed eq. (14b) line and no markers returns zero points"
   - "Figures 5 and 7 are the same runs on two ordinates (stated by Ergun, journal page 93); digitised independently with separate calibrations they agree on binned median f_v to 2.9 % with no trend"
   - "the grid ladder fit reproduces the printed graph-paper lines to 1.3 % or better, and the four independently calibrated panels agree on the decade width to 1.7 %"
   - "the line Ergun labels Kozeny-Carman on Fig. 6 measures f_v = 149.2 +/- 0.5, i.e. his own k1 = 150 (-0.5 %) and not Carman's 180 (-17.1 %)"
@@ -40,39 +40,41 @@ validation:
   - "the compressible-bed integration is done two independent ways - the closed form p = sqrt(p_in^2 - 2Kz) and a direct solve_ivp of dp/dz = -K/p - agreeing below 1e-9 (a bound set by the solve_ivp tolerance)"
 
 adds: >
-  Ergun's 150 and 1.75 are quoted everywhere and the 640 experiments behind them
-  have been effectively unreadable since 1952: the paper is a pure scan with no
-  text layer, no tables, and its data survives only as scatter in four figures.
-  This page recovers 244 of those points and gets the constants back to 1.3 % and
-  3.0 %, from three sources fitted separately.
+  Ergun's equation, with its constants 150 (viscous) and 1.75 (inertial),
+  describes 172 measurements by Burke & Plummer and by Morcom to 8.1 % rms, up to
+  N_Re/(1-eps) = 1820, although by our reading of the paper it was not fitted to
+  them. The paper has no tables; this page recovers 244 markers of its Figure 7, of
+  which the 72 of Ergun's own runs belong to the data he fitted. Refitting the
+  constants to the other 172 gives 152.4 and 1.68.
 
-  On top of that it makes the four-correlation comparison quantitative instead of
-  qualitative. Kozeny-Carman is 7.5 % high at N_Re/(1-eps) = 10, 44.6 % low at 100 and a
+  On top of that it makes the four-correlation comparison quantitative.
+  Kozeny-Carman is 7.5 % high at N_Re/(1-eps) = 10, 44.6 % low at 100 and a
   factor of ten low at 1000, and 20 % high against Ergun's viscous constant as
-  Re -> 0, because its constant is Carman's 180 and not Ergun's 150. Eisfeld &
-  Schnitzlein's refitted infinite-bed form sits 2.7 % above Ergun's viscous
-  constant and 24.5 % below his inertial one - the disagreement between the two
-  most-used correlations in the field is about the turbulent constant, not the
-  famous 150. The wall correction at D/dp = 5 (46 % at x = 10, 14 % at 1000) beats
-  the Ergun-to-Eisfeld gap only up to x = 378 and the Kozeny-Carman gap only up to
-  x = 71. Below D/dp = 10 is where Morcom's packings sit: 3.7 to 10.6 for his
-  spheres, tablets and nodules, a range Ergun explicitly discarded from Burke &
-  Plummer's data and kept in Morcom's, and the panel with the largest scatter
-  about Ergun's line (10.2 % rms against 5.1 % and 3.9 %).
+  Re -> 0, because its constant is Carman's 180 and not Ergun's 150. For spheres in
+  a bed without walls, Eisfeld & Schnitzlein's form sits 2.7 % above Ergun's
+  viscous constant and 24.5 % below his inertial one. That does not carry over:
+  with a wall at D/dp = 10 the two differences are +27 % and -18 %, and for their
+  cylinder constants +27 % and -4 %. The wall correction at D/dp = 5 (46 % at
+  x = 10, 14 % at 1000) beats the Ergun-to-Eisfeld gap only up to x = 378 and the
+  Kozeny-Carman gap only up to x = 71.
 
-  One small correction to the folklore, possible only because the figure was
-  measured rather than read about: the line labelled "Kozeny-Carman" on Ergun's
-  Figure 6 is drawn at f_v = 149, i.e. at his own 150, not at Carman's 180.
+  Morcom's spheres and tablets sit at D/dp = 3.7 to 9.1, a range Ergun dropped from
+  Burke & Plummer's data and kept in Morcom's. That panel has the largest scatter
+  about Ergun's line (10.2 % rms against 5.1 % and 3.9 %), but this is not evidence
+  of a wall effect: in Figure 5, read by eye, the nodules at D/dp = 10.6 scatter
+  most. The line labelled "Kozeny-Carman" on Figure 6 is, as Ergun says, an
+  asymptote of his own equation; it measures f_v = 149, not Carman's 180.
 
 agreement: >
-  Experimental, against the data the correlation was fitted to. Ergun's eq. (13c)
-  describes the 244 recovered markers with a bias of +0.35 %, a mean absolute
-  deviation of 5.16 % and an rms of 7.13 %. Refitting the two constants freely
-  (which is what Darcy-Forchheimer is) improves that only to 6.99 % rms, and moves
-  k1 and k2 by 1.3 % and 3.0 % - the equation is at its own optimum on its own
-  data. For scale, Eisfeld & Schnitzlein measure a relative rms of 19.05 % for the
-  same equation over 2391 points from twelve other laboratories; the factor of 2.7
-  is the price of extrapolating a fit and is the honest error bar for design.
+  Experimental. Ergun's eq. (13c) describes the 244 recovered markers (72 of his own
+  runs, 172 from two other sources that by our reading he did not fit) with a bias of
+  +0.35 %, a mean absolute deviation of 5.16 % and an rms of 7.13 %; on the 172 alone
+  the rms is 8.1 %. Refitting the two constants freely (which is what
+  Darcy-Forchheimer is) to all 244 improves the rms only to 6.99 % and moves k1 and k2
+  by 1.3 % and 3.0 %. Eisfeld & Schnitzlein find a relative rms of 19.05 % for the
+  same equation on their sphere data and 19.84 % on all 2391 points (divided by the
+  computed value; in that definition Figure 7 gives 6.9 %). Their database includes
+  beds down to D/dp = 1.624 and part of the sources Ergun used or plotted.
 
 caveats: >
   The digitisation was reviewed by the maintainer against the numbered overlays
@@ -87,8 +89,8 @@ caveats: >
   Ergun's 640: a marker is detected by the enclosed white region inside its
   ring, so where markers overlap into a solid blob there is no interior left to
   find, and the low-Reynolds half of the "Present investigation" panel is
-  largely such a chain; Figures 6 and 8 carry further sources (Oman & Watson)
-  that were not attempted. It affects precision and any count - the number of
+  largely such a chain; Figures 6 and 8, which carry further sources (Oman &
+  Watson) and Ergun's own runs at lower N_Re/(1-eps), were not attempted. It affects precision and any count - the number of
   markers in a region is not the number of experiments Ergun ran there, and the
   panel-level k2 for the present-investigation panel is separately poorly
   determined because its markers stop at N_Re/(1-eps) = 136. It does not affect

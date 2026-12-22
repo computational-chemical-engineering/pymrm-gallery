@@ -2,7 +2,7 @@
   "page": "A1.1",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -16,6 +16,14 @@
     "n_markers_fig5": {
       "kind": "exact",
       "value": 74
+    },
+    "n_markers_fitted_panel": {
+      "kind": "exact",
+      "value": 72
+    },
+    "n_markers_not_fitted_panels": {
+      "kind": "exact",
+      "value": 172
     },
     "eisfeld_inertial_coeff_inf": {
       "kind": "value",
@@ -35,6 +43,16 @@
     "ergun_rms_on_own_data": {
       "kind": "value",
       "value": 0.07134025678026669,
+      "rtol": 0.05
+    },
+    "ergun_rms_not_fitted_panels": {
+      "kind": "value",
+      "value": 0.08109868001125803,
+      "rtol": 0.05
+    },
+    "not_fitted_panels_x_max": {
+      "kind": "value",
+      "value": 1820.2095,
       "rtol": 0.05
     },
     "ergun_rms_burke_plummer": {
@@ -111,6 +129,26 @@
       "value": -0.24504086132448522,
       "rtol": 0.05
     },
+    "eis_r10_viscous_vs_ergun": {
+      "kind": "value",
+      "value": 0.2674897119341564,
+      "rtol": 0.05
+    },
+    "eis_r10_inertial_vs_ergun": {
+      "kind": "value",
+      "value": -0.18290075614210566,
+      "rtol": 0.05
+    },
+    "eis_cyl_viscous_vs_ergun": {
+      "kind": "value",
+      "value": 0.26666666948148166,
+      "rtol": 0.05
+    },
+    "eis_cyl_inertial_vs_ergun": {
+      "kind": "value",
+      "value": -0.036214248501453605,
+      "rtol": 0.05
+    },
     "kc_vs_ergun_creeping": {
       "kind": "value",
       "value": 0.19999999999999996,
@@ -139,6 +177,11 @@
     "morcom_noncyl_Dp_max": {
       "kind": "value",
       "value": 10.569,
+      "rtol": 0.05
+    },
+    "morcom_spheres_tablets_Dp_max": {
+      "kind": "value",
+      "value": 9.11,
       "rtol": 0.05
     },
     "morcom_cylinders_Dp_max": {
@@ -278,6 +321,16 @@
       "value": -0.030453967630608036,
       "rtol": 0.05
     },
+    "k1_refit_not_fitted_panels": {
+      "kind": "value",
+      "value": 152.42158303844835,
+      "rtol": 0.05
+    },
+    "k2_refit_not_fitted_panels": {
+      "kind": "value",
+      "value": 1.6846784530736687,
+      "rtol": 0.05
+    },
     "k1_panel_burke_plummer": {
       "kind": "value",
       "value": 154.56863382330815,
@@ -313,6 +366,11 @@
       "value": 0.02651411608022532,
       "rtol": 0.05
     },
+    "k2_panel_spread": {
+      "kind": "value",
+      "value": 0.07014156634430861,
+      "rtol": 0.05
+    },
     "k1_unweighted": {
       "kind": "value",
       "value": 168.528707160624,
@@ -326,6 +384,11 @@
     "k1_unweighted_relative_error": {
       "kind": "value",
       "value": 0.12352471440416002,
+      "rtol": 0.05
+    },
+    "fv_range_factor": {
+      "kind": "value",
+      "value": 20.53889449605493,
       "rtol": 0.05
     },
     "present_panel_x_max": {
@@ -405,7 +468,27 @@
       "value": 1.1111200848290537e-09,
       "max": 1e-08,
       "basis": "theory",
-      "note": "the gap is of order 1 / (D/d_p)^2 times k1/k2"
+      "note": "the gap is of order 1 / ((D/d_p) (1-eps)), from A_w"
+    },
+    "ergun_sigma_eisfeld_def": {
+      "kind": "value",
+      "value": 0.06894649946824129,
+      "rtol": 0.05
+    },
+    "kc_sigma_eisfeld_def": {
+      "kind": "value",
+      "value": 2.9892606606790304,
+      "rtol": 0.05
+    },
+    "forchheimer_sigma_eisfeld_def": {
+      "kind": "value",
+      "value": 0.07005138423586837,
+      "rtol": 0.05
+    },
+    "eis_inf_sigma_eisfeld_def": {
+      "kind": "value",
+      "value": 0.1689931359946345,
+      "rtol": 0.05
     },
     "kc_rms_on_own_data": {
       "kind": "value",
@@ -422,10 +505,14 @@
       "value": 0.13637727305410877,
       "rtol": 0.05
     },
-    "ergun_extrapolation_factor": {
+    "sigma_ergun_all_shapes": {
       "kind": "value",
-      "value": 2.670301574421777,
+      "value": 0.1984,
       "rtol": 0.05
+    },
+    "eisfeld_points_from_ergun_sources": {
+      "kind": "exact",
+      "value": 427
     },
     "viscous_factor_eps_5pct_low": {
       "kind": "value",
@@ -450,11 +537,44 @@
     "n_markers_fig5": [
       "74"
     ],
+    "n_markers_fitted_panel": [
+      "72"
+    ],
+    "n_markers_not_fitted_panels": [
+      "172"
+    ],
     "eisfeld_inertial_coeff_inf": [
       "1.32"
     ],
+    "ergun_rms_not_fitted_panels": [
+      "8.1 %"
+    ],
+    "not_fitted_panels_x_max": [
+      "1820"
+    ],
+    "eis_viscous_vs_ergun": [
+      "2.7 %"
+    ],
+    "eis_inertial_vs_ergun": [
+      "-24.5 %"
+    ],
+    "kc_vs_ergun_x1000": [
+      "-90.5 %"
+    ],
+    "kc_within_10pct_lo": [
+      "7.8"
+    ],
+    "kc_within_10pct_hi": [
+      "28.6"
+    ],
     "burke_plummer_Dp_min": [
       "5.4"
+    ],
+    "k1_refit_not_fitted_panels": [
+      "152.4"
+    ],
+    "k2_refit_not_fitted_panels": [
+      "1.68"
     ],
     "k1_panel_spread": [
       "3 %"
@@ -466,6 +586,12 @@
   "breaks": {
     "n_markers": [
       "Morcom's panel left out of the count (156 markers)"
+    ],
+    "n_markers_fitted_panel": [
+      "Burke & Plummer's panel counted as fitted"
+    ],
+    "n_markers_not_fitted_panels": [
+      "Burke & Plummer's panel counted as fitted"
     ],
     "n_markers_fig5": [
       "Figure 5 read only below N_Re/(1-eps) = 100 (70 markers)"
@@ -481,6 +607,12 @@
     ],
     "ergun_rms_on_own_data": [
       "Ergun's k1 = 180 (Carman's 36k) in place of 150"
+    ],
+    "ergun_rms_not_fitted_panels": [
+      "Ergun's k2 = 2 in place of 1.75"
+    ],
+    "not_fitted_panels_x_max": [
+      "Ergun's own runs read in place of the two other panels"
     ],
     "ergun_rms_burke_plummer": [
       "Ergun's k2 = 2 in place of 1.75"
@@ -529,6 +661,18 @@
     "eis_inertial_vs_ergun": [
       "Eisfeld's cylinder coefficient k2"
     ],
+    "eis_r10_viscous_vs_ergun": [
+      "D/d_p = 5 in place of 10"
+    ],
+    "eis_cyl_viscous_vs_ergun": [
+      "the sphere coefficients in place of the cylinders'"
+    ],
+    "eis_r10_inertial_vs_ergun": [
+      "D/d_p = 5 in place of 10"
+    ],
+    "eis_cyl_inertial_vs_ergun": [
+      "the sphere coefficients in place of the cylinders'"
+    ],
     "kc_vs_ergun_creeping": [
       "Kozeny-Carman with k = 4"
     ],
@@ -540,6 +684,9 @@
     ],
     "kc_within_10pct_hi": [
       "Kozeny-Carman with k = 4"
+    ],
+    "morcom_spheres_tablets_Dp_max": [
+      "Morcom's nodules counted with the spheres and tablets"
     ],
     "morcom_noncyl_Dp_max": [
       "Morcom's cylinders counted with the rest"
@@ -628,6 +775,12 @@
     "k2_relative_error": [
       "only the present-investigation panel fitted"
     ],
+    "k1_refit_not_fitted_panels": [
+      "the fit left unweighted (weight exponent 0)"
+    ],
+    "k2_refit_not_fitted_panels": [
+      "only the present-investigation panel fitted"
+    ],
     "k1_panel_burke_plummer": [
       "the panel fit left unweighted",
       "Fig. 7's f_k fitted as if it were f_v (ordinates confused)"
@@ -651,6 +804,9 @@
     "k1_panel_spread": [
       "the panel fits left unweighted"
     ],
+    "k2_panel_spread": [
+      "Fig. 7's f_k fitted as if it were f_v (ordinates confused)"
+    ],
     "k1_unweighted": [
       "the 1/f_v weight applied"
     ],
@@ -659,6 +815,9 @@
     ],
     "k1_unweighted_relative_error": [
       "the 1/f_v weight applied"
+    ],
+    "fv_range_factor": [
+      "only the present-investigation panel"
     ],
     "present_panel_x_max": [
       "all three panels pooled (the detector following the drawn line would not stop)"
@@ -696,6 +855,18 @@
     "eisfeld_inertial_limit_gap": [
       "D/d_p = 100 in place of infinity"
     ],
+    "ergun_sigma_eisfeld_def": [
+      "Ergun's k1 = 180 (Carman's 36k) in place of 150"
+    ],
+    "kc_sigma_eisfeld_def": [
+      "Kozeny-Carman with k = 4"
+    ],
+    "forchheimer_sigma_eisfeld_def": [
+      "the Forchheimer refit left unweighted"
+    ],
+    "eis_inf_sigma_eisfeld_def": [
+      "Eisfeld's cylinder coefficients"
+    ],
     "kc_rms_on_own_data": [
       "Kozeny-Carman with k = 4"
     ],
@@ -705,8 +876,11 @@
     "eis_inf_rms_on_own_data": [
       "Eisfeld's cylinder coefficients"
     ],
-    "ergun_extrapolation_factor": [
-      "Ergun's k1 = 180 (Carman's 36k) in place of 150"
+    "sigma_ergun_all_shapes": [
+      "the cylinders' value in place of all shapes"
+    ],
+    "eisfeld_points_from_ergun_sources": [
+      "Oman and Watson left out"
     ],
     "viscous_factor_eps_5pct_low": [
       "eps^2 in place of eps^3 in the voidage factor"

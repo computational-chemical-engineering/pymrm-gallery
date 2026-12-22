@@ -16,24 +16,34 @@
 
 # %% [markdown]
 # ---
-# title: "Four packed-bed pressure-drop correlations, against the data Ergun fitted"
-# description: "Ergun, Kozeny-Carman, Darcy-Forchheimer and the Eisfeld-Schnitzlein wall correction on one dataset - 244 markers recovered from Ergun's own 1952 figure, which give back his 150 and 1.75."
+# title: "Four packed-bed pressure-drop correlations, on the data in Ergun's Figure 7"
+# description: "Ergun's equation describes 172 measurements by Burke & Plummer and by Morcom, which by our reading of his paper he did not fit, to 8.1 % rms. Kozeny-Carman, Darcy-Forchheimer and the Eisfeld-Schnitzlein wall correction are compared with it on the 244 markers recovered from his Figure 7."
 # categories: [sec:A, struct:S3, tier:T0, data:tier4, phase:gas-solid]
 # date: 2026-07-30
 # ---
 #
-# # Four packed-bed pressure-drop correlations, against the data Ergun fitted
+# # Four packed-bed pressure-drop correlations, on the data in Ergun's Figure 7
 #
 # **Catalog ID:** `A1.1` (also covers `A1.2` Kozeny–Carman, `A1.3`
 # Darcy–Forchheimer, `A1.4` Eisfeld–Schnitzlein) · **Structures:** `S3` ·
 # **Tier:** T0
 #
-# The Ergun equation is the most-used correlation in reactor engineering and its
-# two constants, 150 and 1.75, are quoted far more often than they are questioned.
-# They were fitted, in 1952, to 640 experiments that survive only as scatter in
-# four figures of a scanned journal.
+# **Ergun's equation for the pressure drop of a packed bed, with its constants 150
+# (viscous) and 1.75 (inertial), describes 172 measurements by Burke & Plummer and by
+# Morcom to 8.1 % rms, although by our reading of the paper it was not fitted to them.
+# This holds for $N_{Re}/(1-\epsilon)$, the particle Reynolds number divided by the
+# solid fraction, up to 1820, and without the mixtures and the beds narrower than ten
+# particle diameters that Ergun left out of Burke & Plummer's data. Refitting the two
+# constants to those 172 points gives 152.4 and 1.68. The Kozeny–Carman equation, which
+# has no inertial term, is within 10 % of Ergun's only for $N_{Re}/(1-\epsilon)$ between
+# 7.8 and 28.6 and is 90.5 % below it at 1000. The Eisfeld–Schnitzlein equation, which
+# adds the effect of the tube wall, has for spheres in a bed without walls a viscous
+# constant 2.7 % above Ergun's and an inertial constant 24.5 % below it.**
 #
-# This page recovers 244 of those points and asks the constants to come back out.
+# Ergun fitted his constants in 1952 to 640 experiments. The paper has no tables: its
+# data are the markers in its figures. This page recovers 244 of the markers in his
+# Figure 7: 72 of his own runs, which are among the data he fitted, and 172 of Burke &
+# Plummer and Morcom, which the paper adds to the figure after the fit.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -114,10 +124,10 @@ R_GAS = 8.314462618          # J/(mol K)
 # through faster, while the wall itself adds friction; the two effects pull
 # opposite ways and their balance depends on Reynolds number. Below about
 # $D/d_p = 10$ this is a tens-of-percent correction, and Ergun knew it: he
-# discarded such systems from his own figure.
+# left such systems out when he replotted Burke & Plummer's data.
 #
 # The catalog asks for these four on one dataset rather than four pages, and that
-# is what follows. The dataset is Ergun's.
+# is what follows. The dataset is Ergun's Figure 7.
 
 # %% [markdown]
 # ## The published model
@@ -173,8 +183,8 @@ R_GAS = 8.314462618          # J/(mol K)
 # **Darcy–Forchheimer** is $f_v = A + Bx$ with $A$ and $B$ free. It is not a
 # competitor to Ergun on these axes: it is the *family*, and Ergun's equation is
 # one member of it. That is exactly what makes the refit below a fair test: fitting
-# Forchheimer to Ergun's own points is asking his data, without his arithmetic,
-# what $A$ and $B$ should be.
+# Forchheimer to the markers of Ergun's figure asks those data, without his
+# arithmetic, what $A$ and $B$ should be.
 #
 # **Eisfeld–Schnitzlein** take Reichelt's wall-corrected Ergun form and refit it to
 # 2391 points spanning $1.6 \le D/d_p \le 250$ (their eqs. 3 and 4):
@@ -232,6 +242,16 @@ R_GAS = 8.314462618          # J/(mol K)
 # Figure 7 rather than Figure 6 because Figure 6 pools everything into a single
 # band 640 markers deep, while Figure 7 separates the sources and is sparse enough
 # to resolve.
+#
+# **Only the first panel belongs to the data Ergun fitted.** The paper says that "data
+# of the present investigation and those presented earlier" gave the constants by least
+# squares, over "various-sized spheres, sand, pulverized coke" and the gases CO₂, N₂,
+# CH₄ and H₂ (journal page 91). It then says that "data of Burke and Plummer and those
+# of Morcom are also shown in Figure 5" (journal page 92), which Figure 7 replots.
+# Morcom's tablets, cylinders and nodules are not in the list of fitted materials. That
+# Burke & Plummer's points were not fitted either is our reading of "also shown"; it is
+# supported by the list of gases, which has no air, the gas that Ergun and Orning (1949)
+# give for Burke & Plummer's lead shot.
 #
 # **How the markers were found matters for what follows.** They are open circles
 # about 13 px across on logarithmic graph paper, and the detector does not look
@@ -316,6 +336,15 @@ claims.says("244", "n_markers")
 claims.says("74", "n_markers_fig5")
 brk(f"Morcom's panel left out of the count ({n_markers(obs, ['burke_plummer', 'present_investigation'])} markers)",
     "n_markers", n_markers(obs, ["burke_plummer", "present_investigation"]))
+FITTED = ["present_investigation"]            # the panel that belongs to the data Ergun fitted
+NOT_FITTED = ["burke_plummer", "morcom"]      # the panels he added to the figure after the fit
+claims.exact("n_markers_fitted_panel", n_markers(obs, FITTED))
+claims.exact("n_markers_not_fitted_panels", n_markers(obs, NOT_FITTED))
+claims.says("72", "n_markers_fitted_panel")
+claims.says("172", "n_markers_not_fitted_panels")
+brk("Burke & Plummer's panel counted as fitted", "n_markers_fitted_panel",
+    n_markers(obs, FITTED + ["burke_plummer"]))
+brk("Burke & Plummer's panel counted as fitted", "n_markers_not_fitted_panels", n_markers(obs, ["morcom"]))
 brk(f"Figure 5 read only below N_Re/(1-eps) = 100 ({int((obs5.Re_over_one_minus_eps < 100).sum())} markers)",
     "n_markers_fig5", int((obs5.Re_over_one_minus_eps < 100).sum()))
 
@@ -345,11 +374,12 @@ def ergun_fv(x, k1=None, k2=None):
     return k1 + k2 * np.asarray(x, float)
 
 
-def kozeny_carman_fv(x, k=KC_K):
+def kozeny_carman_fv(x, k=None):
     """Carman's creeping-flow limit. f_v = 6^(3-n) k with n = 1, i.e. 36k.
 
     Constant by construction: no inertial term exists. `x` is accepted only so
     that all four correlations share one signature."""
+    k = KC_K if k is None else k
     return np.full_like(np.asarray(x, float), 36.0 * k)
 
 
@@ -390,6 +420,7 @@ def to_fk(fv, x):
 
 
 EPS = 0.40            # voidage of the worked examples
+R_WALL = 5.0          # D/d_p of the narrow-tube example
 D_INF = 1e9           # D/d_p standing in for an infinite bed
 
 print("the four, in the infinite-bed limit (D/d_p -> inf, eps = 0.40):")
@@ -411,8 +442,9 @@ brk(f"cylinder coefficient k2 = {EIS_CYL['k2']:g} in place of {EIS['k2']:g}",
 # ## Results
 #
 # Ergun's Figure 7 rebuilt from the extracted points, panel by panel, with all
-# four correlations on it. The Eisfeld curves are drawn at the $D/d_p$ that
-# Eisfeld & Schnitzlein's Table 1 records for each panel's source.
+# four correlations on it. For Burke & Plummer and Morcom the Eisfeld band covers the
+# $D/d_p$ range that Eisfeld & Schnitzlein's Table 1 records for the source. Ergun's own
+# runs are not listed there; $D/d_p$ = 30 is an assumed value for that panel.
 
 # %%
 # representative D/d_p and voidage per panel, from Eisfeld's Table 1
@@ -447,9 +479,9 @@ for ax, (key, meta) in zip(axes, PANEL.items()):
                         to_fk(eisfeld_fv(xx, meta["eps"], lo), xx),
                         color="tab:orange", alpha=0.25, lw=0,
                         label=f"Eisfeld, $D/d_p$ {lo:.1f}–{hi:.0f}")
-    else:
+    else:       # not in Table 1: an assumed ratio
         ax.loglog(xx, to_fk(eisfeld_fv(xx, meta["eps"], 30.0), xx), "-.",
-                  lw=1.4, color="tab:orange", label=r"Eisfeld, $D/d_p=30$")
+                  lw=1.4, color="tab:orange", label=r"Eisfeld, $D/d_p=30$ (assumed)")
     ax.set(xlabel=r"$N_{Re}/(1-\epsilon)$", title=meta["label"],
            ylim=(0.8, 40))
     ax.legend(fontsize=7.2, loc="lower left")
@@ -465,7 +497,7 @@ def deviation_stats(model, measured):
 
 
 bias_e, mad_e, rms_e = deviation_stats(ergun_fv(x), f_v)
-print("Ergun's own eq. (13c) against the 244 points he drew it through:")
+print(f"Ergun's own eq. (13c) against the {len(obs)} points of his Figure 7:")
 print(f"   bias {bias_e*100:+5.2f} %   mean |dev| {mad_e*100:5.2f} %   rms {rms_e*100:5.2f} %")
 print("   (deviation = (model - measured)/measured, throughout)")
 
@@ -475,6 +507,21 @@ claims.value("ergun_rms_on_own_data", rms_e, rtol=0.05)
 for i_, m_ in enumerate(("ergun_bias_on_own_data", "ergun_mean_abs_dev_on_own_data", "ergun_rms_on_own_data")):
     brk(f"Ergun's k1 = {KC_FV:g} (Carman's 36k) in place of {K1_ERGUN:g}", m_,
         deviation_stats(ergun_fv(x, k1=KC_FV), f_v)[i_])
+
+# the two panels Ergun did not fit
+OTHER = obs[obs.series.isin(NOT_FITTED)]
+bias_o, mad_o, rms_o = deviation_stats(ergun_fv(OTHER.Re_over_one_minus_eps), OTHER.f_v)
+print(f"and against the {len(OTHER)} of Burke & Plummer and Morcom, which by our reading he did not fit, "
+      f"up to N_Re/(1-eps) = {OTHER.Re_over_one_minus_eps.max():.0f}:")
+print(f"   bias {bias_o*100:+5.2f} %   mean |dev| {mad_o*100:5.2f} %   rms {rms_o*100:5.2f} %")
+claims.value("ergun_rms_not_fitted_panels", rms_o, rtol=0.05)
+claims.value("not_fitted_panels_x_max", OTHER.Re_over_one_minus_eps.max(), rtol=0.05)
+claims.says("8.1 %", "ergun_rms_not_fitted_panels")      # introduction
+claims.says("1820", "not_fitted_panels_x_max")           # introduction
+brk(f"Ergun's k2 = 2 in place of {K2_ERGUN:g}", "ergun_rms_not_fitted_panels",
+    deviation_stats(ergun_fv(OTHER.Re_over_one_minus_eps, k2=2.0), OTHER.f_v)[2])
+brk("Ergun's own runs read in place of the two other panels", "not_fitted_panels_x_max",
+    obs[obs.series.isin(FITTED)].Re_over_one_minus_eps.max())
 
 # per-panel scatter about Ergun's line
 PANEL_RMS = {}
@@ -510,7 +557,7 @@ ax.loglog(xx, eisfeld_fv(xx, EPS, D_INF), "-.", lw=1.6, color="tab:orange",
 ax.loglog(xx, eisfeld_fv(xx, EPS, 5.0), ":", lw=1.8, color="tab:orange",
           label=r"Eisfeld, $D/d_p=5$")
 ax.loglog(x, f_v, ".", ms=3, color="tab:blue", alpha=0.55,
-          label=f"Ergun's data ({len(x)})")
+          label=f"markers of Ergun's Figure 7 ({len(x)})")
 ax.set(xlabel=r"$N_{Re}/(1-\epsilon)$", ylabel=r"$f_v$",
        title="the linear form Ergun fitted in")
 ax.legend(fontsize=8, loc="upper left")
@@ -528,7 +575,7 @@ ax.axhline(0, color="k", lw=1.6)
 ax.axhspan(-mad_e, mad_e, color="tab:blue", alpha=0.12, lw=0)
 ax.set(xlabel=r"$N_{Re}/(1-\epsilon)$",
        ylabel="(correlation $-$ Ergun) / Ergun", ylim=(-0.55, 0.85),
-       title="divergence from Ergun, with his own scatter shaded")
+       title="divergence from Ergun, scatter of the markers shaded")
 ax.legend(fontsize=8, ncol=2)
 fig.tight_layout()
 plt.show()
@@ -567,6 +614,34 @@ brk("Eisfeld's cylinder coefficient K1", "eis_viscous_vs_ergun", EIS_CYL["K1"] /
 brk("Eisfeld's cylinder coefficient k2", "eis_inertial_vs_ergun",
     eisfeld_coeffs(EPS, D_INF, **EIS_CYL)[1] / K2_ERGUN - 1)
 
+# the same comparison at a finite tube width, and with the cylinder constants
+R_WIDE = 10.0
+
+
+def coeffs_vs_ergun(r, **kw):
+    """Eisfeld's viscous and inertial coefficients at D/d_p = r, relative to Ergun's constants."""
+    a, b = eisfeld_coeffs(EPS, r, **kw)
+    return a / K1_ERGUN - 1, b / K2_ERGUN - 1
+
+
+VISC_R10, INERT_R10 = coeffs_vs_ergun(R_WIDE)
+VISC_CYL, INERT_CYL = coeffs_vs_ergun(D_INF, **EIS_CYL)
+print("\nEisfeld's viscous and inertial coefficients against Ergun's 150 and 1.75:")
+for lab, (dv, di) in (("spheres, no wall", (VISC_EIS_ERGUN, INERT_EIS_ERGUN)),
+                      (f"spheres, D/d_p = {R_WIDE:g}", (VISC_R10, INERT_R10)),
+                      ("cylinders, no wall", (VISC_CYL, INERT_CYL))):
+    print(f"   {lab:22s} {dv:+7.1%} {di:+7.1%}")
+claims.value("eis_r10_viscous_vs_ergun", VISC_R10, rtol=0.05)
+claims.value("eis_r10_inertial_vs_ergun", INERT_R10, rtol=0.05)
+claims.value("eis_cyl_viscous_vs_ergun", VISC_CYL, rtol=0.05)
+claims.value("eis_cyl_inertial_vs_ergun", INERT_CYL, rtol=0.05)
+for i_, m_ in enumerate(("viscous", "inertial")):
+    brk("D/d_p = 5 in place of 10", f"eis_r10_{m_}_vs_ergun", coeffs_vs_ergun(R_WALL)[i_])
+    brk("the sphere coefficients in place of the cylinders'", f"eis_cyl_{m_}_vs_ergun", coeffs_vs_ergun(D_INF)[i_])
+claims.says("2.7 %", "eis_viscous_vs_ergun")             # introduction
+claims.says("-24.5 %", "eis_inertial_vs_ergun")
+claims.says("-90.5 %", "kc_vs_ergun_x1000")
+
 # Kozeny-Carman: where it is right
 kc0 = vs_ergun(kozeny_carman_fv(0.0), 0.0)
 kc3 = vs_ergun(kozeny_carman_fv(3.0), 3.0)
@@ -582,6 +657,8 @@ claims.value("kc_vs_ergun_creeping", kc0, rtol=0.05)
 claims.value("kc_vs_ergun_x3", kc3, rtol=0.05)
 claims.value("kc_within_10pct_lo", KC_LO, rtol=0.05)
 claims.value("kc_within_10pct_hi", KC_HI, rtol=0.05)
+claims.says("7.8", "kc_within_10pct_lo")                 # introduction
+claims.says("28.6", "kc_within_10pct_hi")
 brk("Kozeny-Carman with k = 4", "kc_vs_ergun_creeping", vs_ergun(kozeny_carman_fv(0.0, k=4.0), 0.0))
 brk("Kozeny-Carman with k = 4", "kc_vs_ergun_x3", vs_ergun(kozeny_carman_fv(3.0, k=4.0), 3.0))
 brk(f"Carman's constant {KC_FV:g} 5 % low (k = {KC_K * 0.95:g})", "kc_within_10pct_lo", kc_window(+0.10, k=KC_K * 0.95))
@@ -644,23 +721,25 @@ def morcom_range(exclude=("cylinders",)):
     return float(m.D_over_dp_min.min()), float(m.D_over_dp_max.max())
 
 
-MORCOM_LO, MORCOM_HI = morcom_range()
+MORCOM_LO, MORCOM_HI = morcom_range()          # the upper end is the nodules
+SPH_TAB_HI = morcom_range(exclude=("cylinders", "nodules"))[1]
 CYL_HI = morcom_range(exclude=())[1]
 BP_LO = float(src[src.ergun_fig7_panel == "burke_plummer"].D_over_dp_min.min())
 claims.value("morcom_noncyl_Dp_min", MORCOM_LO, rtol=0.05)
 claims.value("morcom_noncyl_Dp_max", MORCOM_HI, rtol=0.05)
+claims.value("morcom_spheres_tablets_Dp_max", SPH_TAB_HI, rtol=0.05)
 claims.value("morcom_cylinders_Dp_max", CYL_HI, rtol=0.05)
 claims.value("burke_plummer_Dp_min", BP_LO, rtol=0.05)
 claims.says("5.4", "burke_plummer_Dp_min")     # "honest limits" text below
+brk("Morcom's nodules counted with the spheres and tablets", "morcom_spheres_tablets_Dp_max", morcom_range()[1])
 brk("Morcom's cylinders counted with the rest", "morcom_noncyl_Dp_max", morcom_range(exclude=())[1])
 brk("Morcom's spheres and tablets left out", "morcom_noncyl_Dp_min", morcom_range(exclude=("spheres", "tablets"))[0])
 brk("Burke & Plummer's range read from Ergun and Orning's row", "burke_plummer_Dp_min",
     float(src[src.source.str.startswith("Ergun and Orning")].D_over_dp_min.min()))
 brk("the cylinders' lower end", "morcom_cylinders_Dp_max", float(src[src.particles == "cylinders"].D_over_dp_min.min()))
-print(f"\nMorcom's spheres, tablets and nodules sit at D/d_p = {MORCOM_LO:.1f}-{MORCOM_HI:.1f}; only his")
-print(f"cylinders reach {CYL_HI:.1f}. On Ergun's own criterion - he dropped the Burke &")
-print(f"Plummer systems below D/d_p = 10 - most of that panel is inside the")
-print("wall-effect regime, and he kept it. Eisfeld's Burke & Plummer row itself")
+print(f"\nMorcom's spheres and tablets sit at D/d_p = {MORCOM_LO:.1f}-{SPH_TAB_HI:.1f}, below the ratio of 10 under")
+print("which Ergun dropped Burke & Plummer's systems, and he kept them. The nodules")
+print(f"are at {MORCOM_HI:.1f} and the cylinders reach {CYL_HI:.1f}. Eisfeld's Burke & Plummer row itself")
 print(f"reaches down to D/d_p = {BP_LO:.1f}.")
 
 R_SMALL = float(eis[eis.quantity == "D_over_dp_min"].value.iloc[0])      # smallest D/d_p of the 2391 points
@@ -681,8 +760,6 @@ print("   wall friction raising the viscous term, looser near-wall packing")
 print("   lowering the inertial one.")
 
 # How big is the wall correction next to the gaps between the correlations?
-R_WALL = 5.0
-
 
 def gap_ergun_eis(xq, **kw):
     """Eisfeld's infinite-bed form against Ergun, relative."""
@@ -887,17 +964,20 @@ $D/d_p$ = {R_SIGN:.2f} (previous section), so at $D/d_p$ = 5 it is a pure increa
 # %% [markdown]
 # ## Validation
 #
-# Seven checks. The first is the one the paper pays for: Ergun's constants were
-# fitted to these points, so refitting them has to give 150 and 1.75 back.
+# Seven checks. The first refits the two constants. Only the present-investigation
+# panel belongs to the data Ergun fitted (journal page 91: his own runs and those he
+# presented earlier, over spheres, sand and coke). Burke & Plummer and Morcom were added
+# to the figure afterwards (page 92; for Burke & Plummer this is our reading, see "The
+# data"), so for them the refit is an independent test of 150 and 1.75.
 
 # %%
 def fit_forchheimer(x, fv, power=1.0):
     """Least squares on f_v = A + B x, with weight 1/f_v**power.
 
-    The weighting is not cosmetic. f_v spans two and a half decades here, so an
-    unweighted fit (power = 0) in these coordinates is dominated by a handful of
-    high-Re points; equal RELATIVE weight (power = 1) is what "least squares"
-    has to mean when the data are read off log axes."""
+    The weighting is not cosmetic. An unweighted fit (power = 0) in these
+    coordinates is dominated by the high-Re points, where f_v is largest; equal
+    RELATIVE weight (power = 1) suits data read off log axes, where the reading
+    error is a fixed fraction of the value."""
     x = np.asarray(x, float); fv = np.asarray(fv, float)
     A = np.vstack([np.ones_like(x), x]).T
     w = fv ** -power
@@ -910,7 +990,7 @@ def panel_fits(o, power=1.0, ordinate="f_v"):
             for s, g in o.groupby("series")}
 
 
-print("1. Refit Ergun's two constants from his own figure")
+print("1. Refit Ergun's two constants from his Figure 7")
 A_all, B_all = fit_forchheimer(x, f_v)
 print(f"   all {len(x)} points   k1 = {A_all:7.2f}  ({A_all/K1_ERGUN-1:+.1%})"
       f"     k2 = {B_all:6.3f}  ({B_all/K2_ERGUN-1:+.1%})")
@@ -928,6 +1008,18 @@ brk("only the present-investigation panel fitted", "k2_refit_all_points",
 brk("only the present-investigation panel fitted", "k2_relative_error",
     panel_fits(obs)["present_investigation"][1] / K2_ERGUN - 1)
 
+A_o, B_o = fit_forchheimer(OTHER.Re_over_one_minus_eps, OTHER.f_v)
+print(f"   the {len(OTHER)} points of the two panels he did not fit:"
+      f"  k1 = {A_o:.2f}  ({A_o/K1_ERGUN-1:+.1%})   k2 = {B_o:.3f}  ({B_o/K2_ERGUN-1:+.1%})")
+claims.value("k1_refit_not_fitted_panels", A_o, rtol=0.05)
+claims.value("k2_refit_not_fitted_panels", B_o, rtol=0.05)
+claims.says("152.4", "k1_refit_not_fitted_panels")       # introduction
+claims.says("1.68", "k2_refit_not_fitted_panels")        # introduction
+brk("the fit left unweighted (weight exponent 0)", "k1_refit_not_fitted_panels",
+    fit_forchheimer(OTHER.Re_over_one_minus_eps, OTHER.f_v, power=0.0)[0])
+brk("only the present-investigation panel fitted", "k2_refit_not_fitted_panels",
+    panel_fits(obs)["present_investigation"][1])
+
 print("\n   and independently, panel by panel - three sources, three separate")
 print("   axis calibrations, no shared arithmetic:")
 per_panel = panel_fits(obs)
@@ -943,18 +1035,25 @@ for s, g in obs.groupby("series"):
         panel_fits(obs, ordinate="f_k")[s][1])
 
 
-def k1_spread(fits):
-    """Half the range of k1 over the panels, relative to its mean."""
-    k1s = np.array([v[0] for v in fits.values()])
-    return float(np.ptp(k1s) / 2 / k1s.mean())
+def k_spread(fits, i):
+    """Half the range of k1 (i = 0) or k2 (i = 1) over the panels, relative to its mean."""
+    ks = np.array([v[i] for v in fits.values()])
+    return float(np.ptp(ks) / 2 / ks.mean())
 
 
 k1s = np.array([v[0] for v in per_panel.values()])
 print(f"   spread in k1 across the three panels: "
-      f"{k1s.min():.1f} to {k1s.max():.1f}, i.e. +/-{k1_spread(per_panel):.1%}")
-claims.value("k1_panel_spread", k1_spread(per_panel), rtol=0.05)
+      f"{k1s.min():.1f} to {k1s.max():.1f}, i.e. +/-{k_spread(per_panel, 0):.1%}")
+claims.value("k1_panel_spread", k_spread(per_panel, 0), rtol=0.05)
 claims.says("3 %", "k1_panel_spread")          # "honest limits" text below
-brk("the panel fits left unweighted", "k1_panel_spread", k1_spread(panel_fits(obs, power=0.0)))
+brk("the panel fits left unweighted", "k1_panel_spread", k_spread(panel_fits(obs, power=0.0), 0))
+
+K2_SPREAD = k_spread(per_panel, 1)
+print(f"   spread in k2: {min(v[1] for v in per_panel.values()):.2f} to "
+      f"{max(v[1] for v in per_panel.values()):.2f}, i.e. +/-{K2_SPREAD:.1%}")
+claims.value("k2_panel_spread", K2_SPREAD, rtol=0.05)
+brk("Fig. 7's f_k fitted as if it were f_v (ordinates confused)", "k2_panel_spread",
+    k_spread(panel_fits(obs, ordinate="f_k"), 1))
 
 print("\n   The weighting is a real choice, so here is the alternative:")
 print(f"      unweighted   k1 = {A_u:6.2f} ({A_u/K1_ERGUN-1:+.1%})   "
@@ -967,10 +1066,18 @@ claims.value("k1_unweighted_relative_error", A_u / K1_ERGUN - 1, rtol=0.05)
 brk("the 1/f_v weight applied", "k1_unweighted", A_all)
 brk("the 1/f_v weight applied", "k2_unweighted", B_all)
 brk("the 1/f_v weight applied", "k1_unweighted_relative_error", A_all / K1_ERGUN - 1)
-print("   Unweighted, the top decade of f_v carries a hundred times the weight")
-print("   of the bottom one, and k1 - which lives at the bottom - drifts. The")
-print("   relative-weight fit is the one quoted; the other is shown so that the")
-print("   round trip is not resting on a hidden choice.")
+def f_v_factor(o):
+    """Largest over smallest f_v in a digitised table."""
+    return float(o.f_v.max() / o.f_v.min())
+
+
+FV_FACTOR = f_v_factor(obs)
+claims.value("fv_range_factor", FV_FACTOR, rtol=0.05)
+brk("only the present-investigation panel", "fv_range_factor", f_v_factor(obs[obs.series.isin(FITTED)]))
+print(f"   f_v spans a factor of {FV_FACTOR:.1f} ({np.log10(FV_FACTOR):.1f} decades). Unweighted, a marker counts")
+print("   with the square of its f_v, and k1, which lives at the low end, drifts.")
+print("   Ergun does not say whether he weighted. The relative-weight fit is the")
+print("   one quoted; the other is shown because the result depends on the choice.")
 
 # %%
 print("2. The round trip is not circular - the detector cannot see the drawn line")
@@ -1070,9 +1177,9 @@ print(f"   Carman's 36k with k = {KC_K:.0f}"
 GAP_PX = px_gap(K1_ERGUN, KC_FV)
 print(f"   On that ordinate {KC_FV:g} sits {GAP_PX:.0f} px from {K1_ERGUN:g} "
       f"({PX_PER_DECADE:.0f} px per decade), so this is not a close call.")
-print("   Ergun is drawing the viscous ASYMPTOTE of his own equation and naming")
-print("   it after the theory it reproduces - which is worth knowing before")
-print("   quoting 'the Kozeny-Carman constant' from his figure.")
+print("   Ergun says that Figure 6 shows the data 'together with the asymptotes of")
+print("   the resulting curve' (journal page 92): the line is the viscous asymptote")
+print("   of his own equation, not Carman's constant.")
 claims.value("kozeny_carman_line_over_k1", KC_DRAWN / K1_ERGUN, rtol=0.05)
 claims.value("kozeny_carman_line_over_carman", KC_DRAWN / KC_FV, rtol=0.05)
 claims.value("carman_vs_k1_px", GAP_PX, rtol=0.05)
@@ -1128,12 +1235,22 @@ print(f"   relative gaps below 1e-8 (here {e_a:.1e} and {e_b:.1e}); at D/d_p = {
 claims.bound("eisfeld_viscous_limit_gap", e_a, max=1e-8, basis="theory",
              note="the gap is of order 1 / ((D/d_p) (1-eps))")
 claims.bound("eisfeld_inertial_limit_gap", e_b, max=1e-8, basis="theory",
-             note="the gap is of order 1 / (D/d_p)^2 times k1/k2")
+             note="the gap is of order 1 / ((D/d_p) (1-eps)), from A_w")
 brk("D/d_p = 100 in place of infinity", "eisfeld_viscous_limit_gap", eisfeld_limit_gaps(100.0)[0])
 brk("D/d_p = 100 in place of infinity", "eisfeld_inertial_limit_gap", eisfeld_limit_gaps(100.0)[1])
 
 # %%
-print("7. How the four score, here and on a database fifty times larger")
+N_ALL = E[("n_data_points", "all")]
+print(f"7. How the four score, here and on a database {N_ALL/len(obs):.0f} times larger")
+
+
+def sigma_eisfeld(model, measured):
+    """Eisfeld & Schnitzlein's sigma: sqrt(sum(((exp - comp)/comp)^2) / (N - 1))."""
+    d = np.asarray(measured, float) / np.asarray(model, float) - 1
+    return float(np.sqrt((d ** 2).sum() / (d.size - 1)))
+
+
+print("   (rms divides by the measured value, sigma by the computed one)")
 SIGMA = {}
 for name, model in (
         ("Ergun (150, 1.75)", ergun_fv(x)),
@@ -1141,10 +1258,22 @@ for name, model in (
         ("Forchheimer, refitted here", forchheimer_fv(x, A_all, B_all)),
         ("Eisfeld, D/d_p -> inf", eisfeld_fv(x, EPS, D_INF))):
     b_, m_, r_ = deviation_stats(model, f_v)
-    SIGMA[name] = (b_, m_, r_)
-    print(f"   {name:28s} bias {b_*100:+6.2f} %   mean|dev| {m_*100:5.2f} %   rms {r_*100:5.2f} %")
-print("   (rms here is Eisfeld's sigma: sqrt(mean of squared relative deviation),")
-print("    so it includes the bias and is directly comparable with their numbers)")
+    SIGMA[name] = (b_, m_, r_, sigma_eisfeld(model, f_v))
+    print(f"   {name:28s} bias {b_*100:+6.2f} %   mean|dev| {m_*100:5.2f} %   rms {r_*100:5.2f} %"
+          f"   sigma {SIGMA[name][3]*100:6.2f} %")
+print("   Only the sigma column uses Eisfeld & Schnitzlein's definition and can be set")
+print("   beside their numbers. The two differ most where a correlation is far too low.")
+claims.value("ergun_sigma_eisfeld_def", SIGMA["Ergun (150, 1.75)"][3], rtol=0.05)
+claims.value("kc_sigma_eisfeld_def", SIGMA["Kozeny-Carman"][3], rtol=0.05)
+claims.value("forchheimer_sigma_eisfeld_def", SIGMA["Forchheimer, refitted here"][3], rtol=0.05)
+claims.value("eis_inf_sigma_eisfeld_def", SIGMA["Eisfeld, D/d_p -> inf"][3], rtol=0.05)
+brk(f"Ergun's k1 = {KC_FV:g} (Carman's 36k) in place of {K1_ERGUN:g}", "ergun_sigma_eisfeld_def",
+    sigma_eisfeld(ergun_fv(x, k1=KC_FV), f_v))
+brk("Kozeny-Carman with k = 4", "kc_sigma_eisfeld_def", sigma_eisfeld(kozeny_carman_fv(x, k=4.0), f_v))
+brk("the Forchheimer refit left unweighted", "forchheimer_sigma_eisfeld_def",
+    sigma_eisfeld(forchheimer_fv(x, A_u, B_u), f_v))
+brk("Eisfeld's cylinder coefficients", "eis_inf_sigma_eisfeld_def",
+    sigma_eisfeld(eisfeld_fv(x, EPS, D_INF, **EIS_CYL), f_v))
 claims.value("kc_rms_on_own_data", SIGMA["Kozeny-Carman"][2], rtol=0.05)
 claims.value("forchheimer_rms_on_own_data", SIGMA["Forchheimer, refitted here"][2], rtol=0.05)
 claims.value("eis_inf_rms_on_own_data", SIGMA["Eisfeld, D/d_p -> inf"][2], rtol=0.05)
@@ -1153,31 +1282,35 @@ brk("the Forchheimer refit left unweighted", "forchheimer_rms_on_own_data",
     deviation_stats(forchheimer_fv(x, A_u, B_u), f_v)[2])
 brk("Eisfeld's cylinder coefficients", "eis_inf_rms_on_own_data",
     deviation_stats(eisfeld_fv(x, EPS, D_INF, **EIS_CYL), f_v)[2])
-print("\n   Eisfeld & Schnitzlein's own relative-rms deviations, over "
-      f"{E[('n_data_points','all')]:.0f}")
-print(f"   points spanning D/d_p = {E[('D_over_dp_min','all')]:g} to {E[('D_over_dp_max','all')]:g} "
-      "(their Tables 2 and 3, spheres):")
+print(f"\n   Eisfeld & Schnitzlein's own sigma for spheres (their Tables 2 and 3); all shapes")
+print(f"   together are {N_ALL:.0f} points spanning D/d_p = {E[('D_over_dp_min','all')]:g} to {E[('D_over_dp_max','all')]:g}:")
 print(f"      Ergun (1952)                {E[('sigma_ergun1952','spheres')]:.4f}")
 print(f"      Carman (1937)               {E[('sigma_carman1937','spheres')]:.4f}")
 print(f"      Reichelt (1972), wall-corr. {E[('sigma_reichelt1972','spheres')]:.4f}")
 print(f"      the same form refitted      {E[('sigma_rel_rms','spheres')]:.4f}"
       "   <- their eq. (3), K1 = 154")
+print("   Their Carman (1937) entry is not the viscous line used on this page: over a")
+print("   database that reaches high Reynolds numbers a line without an inertial term")
+print("   cannot score that low.")
 SIGMA_OTHERS = E[("sigma_ergun1952", "spheres")]
+SIGMA_ALL = E[("sigma_ergun1952", "all")]
 
 
-def price_of_extrapolation(sigma_others=SIGMA_OTHERS, k1=None, k2=None):
-    """Eisfeld's rms for Ergun on other laboratories' beds over Ergun's rms on his own figure."""
-    return sigma_others / deviation_stats(ergun_fv(x, k1, k2), f_v)[2]
+def shared_points(sources=("Burke", "Ergun", "Morcom", "Oman")):
+    """Points of Eisfeld's Table 1 that come from sources Ergun used or plotted."""
+    return int(src[src.source.str.startswith(tuple(sources))].n_data.sum())
 
 
-PRICE = price_of_extrapolation()
-print(f"\n   Ergun's equation describes Ergun's own figure to {rms_e*100:.1f} % rms and everyone else's beds")
-print(f"   to {SIGMA_OTHERS*100:.1f} %. The factor of {PRICE:.1f} is the "
-      "price of extrapolating a fit,")
-print("   and it is the honest error bar to carry into a design.")
-claims.value("ergun_extrapolation_factor", PRICE, rtol=0.05)
-brk(f"Ergun's k1 = {KC_FV:g} (Carman's 36k) in place of {K1_ERGUN:g}", "ergun_extrapolation_factor",
-    price_of_extrapolation(k1=KC_FV))
+N_SHARED = shared_points()
+print(f"\n   On the {len(obs)} markers of his Figure 7 Ergun's equation has a sigma of "
+      f"{SIGMA['Ergun (150, 1.75)'][3]*100:.1f} %. On")
+print(f"   Eisfeld & Schnitzlein's sphere data it is {SIGMA_OTHERS*100:.1f} %, and on all their shapes {SIGMA_ALL*100:.1f} %.")
+print(f"   Their database includes very narrow tubes and, for {N_SHARED} of its {N_ALL:.0f} points, sources")
+print("   that Ergun used or plotted, so the difference has no single cause.")
+claims.value("sigma_ergun_all_shapes", SIGMA_ALL, rtol=0.05)
+claims.exact("eisfeld_points_from_ergun_sources", N_SHARED)
+brk("the cylinders' value in place of all shapes", "sigma_ergun_all_shapes", E[("sigma_ergun1952", "cylinders")])
+brk("Oman and Watson left out", "eisfeld_points_from_ergun_sources", shared_points(("Burke", "Ergun", "Morcom")))
 
 # %%
 def visc_factor(eps, power=3.0):
@@ -1229,38 +1362,38 @@ print("rows that do not fail their claim: "
 
 # %%
 display(Markdown(rf"""
-What this page adds is quantitative, and it is of three kinds.
+What this page adds is quantitative.
 
-**A round trip nobody had done.** Ergun's {K1_ERGUN:g} and {K2_ERGUN:g} are quoted everywhere and
-the {P['n_experiments_fitted']:.0f} experiments behind them have been effectively unreadable since 1952: the paper is a
-pure scan with no text layer and no tables. Recovering {len(obs)} of the points and
-refitting gives $k_1$ = {A_all:.1f} and $k_2$ = {B_all:.2f}, within {abs(A_all/K1_ERGUN-1):.1%} and
-{abs(B_all/K2_ERGUN-1):.1%} of the printed values, from three sources fitted separately and agreeing among
-themselves to ±{k1_spread(per_panel):.1%} in $k_1$. That is a check on the digitisation and on the paper at
-once, and it is the reason the rest of the page can be believed.
+**The constants from the figure.** Ergun's paper has no tables, so {K1_ERGUN:g} and {K2_ERGUN:g} can only be
+checked against its figures. Refitting the {len(obs)} recovered markers with equal relative weight gives
+$k_1$ = {A_all:.1f} and $k_2$ = {B_all:.2f} (without a weight {A_u:.1f} and {B_u:.2f}). The three panels fitted
+separately agree to ±{k_spread(per_panel, 0):.1%} in $k_1$ and ±{K2_SPREAD:.0%} in $k_2$. The {len(OTHER)} markers that,
+by our reading, he did not fit give {A_o:.1f} and {B_o:.2f}, and his printed equation describes them to {rms_o:.1%} rms.
 
 **A number for how far the four diverge, instead of a qualitative ranking.**
 Kozeny–Carman is {vs_ergun(kozeny_carman_fv(10), 10):+.1%} at $N_{{Re}}/(1-\epsilon)=10$,
 {vs_ergun(kozeny_carman_fv(100), 100):+.1%} at 100 and {vs_ergun(kozeny_carman_fv(1000), 1000):+.1%}
-at 1000 (a factor {1/(1+vs_ergun(kozeny_carman_fv(1000), 1000)):.1f} low). Eisfeld's infinite-bed form sits
-{abs(VISC_EIS_ERGUN):.1%} {'above' if VISC_EIS_ERGUN > 0 else 'below'} Ergun's viscous constant and {abs(INERT_EIS_ERGUN):.1%} {'above' if INERT_EIS_ERGUN > 0 else 'below'} his inertial one: the
-two most-used correlations in the field disagree by a quarter at high Reynolds number, and it is the
-*turbulent* constant they disagree about, not the famous {K1_ERGUN:g}. The wall correction at
+at 1000 (a factor {1/(1+vs_ergun(kozeny_carman_fv(1000), 1000)):.1f} low). For spheres in a bed without walls, Eisfeld's
+form sits {VISC_EIS_ERGUN:+.1%} from Ergun's viscous constant and {INERT_EIS_ERGUN:+.1%} from his inertial one. The
+conclusion does not carry over: with a wall at $D/d_p$ = {R_WIDE:g} the two differences are {VISC_R10:+.0%} and
+{INERT_R10:+.0%}, and for Eisfeld's cylinder constants {VISC_CYL:+.0%} and {INERT_CYL:+.0%}. The markers of Figure 7
+lie closer to Ergun's equation ({rms_e:.1%} rms) than to Eisfeld's form without a wall
+({SIGMA['Eisfeld, D/d_p -> inf'][2]:.1%}). The wall correction at
 $D/d_p$ = {R_WALL:g} ({wall_corr(10, R_WALL):+.1%}, {wall_corr(100, R_WALL):+.1%}, {wall_corr(1000, R_WALL):+.1%}
 at $x$ = 10, 100, 1000) outweighs the Ergun-to-Eisfeld gap up to $x$ of about {XW_EIS_ROUND:.0f}.
 
-**A regime where Ergun's own figure contains the effect it cannot show.**
-Morcom's spheres, tablets and nodules sit at $D/d_p$ = {MORCOM_LO:.1f}–{MORCOM_HI:.1f}. Ergun dropped
-exactly that range from Burke & Plummer's data: journal page 93, "those for
+**Narrow tubes in Morcom's panel.** Morcom's spheres and tablets sit at $D/d_p$ =
+{MORCOM_LO:.1f}–{SPH_TAB_HI:.1f}. Ergun dropped that range from Burke & Plummer's data (journal page 93, "those for
 which the ratio of tube diameter to particle size was less than 10 … have been
-omitted", and kept it in Morcom's. It is the panel with the largest scatter of
-the three: {PANEL_RMS['morcom']:.1%} rms about Ergun's line against
-{PANEL_RMS['burke_plummer']:.1%} for Burke & Plummer and {PANEL_RMS['present_investigation']:.1%} for his own runs.
+omitted") and kept it here. The panel has the largest scatter of the three:
+{PANEL_RMS['morcom']:.1%} rms about Ergun's line against {PANEL_RMS['burke_plummer']:.1%} for Burke & Plummer and
+{PANEL_RMS['present_investigation']:.1%} for his own runs. That is not evidence of a wall effect: Figure 5 gives each
+of Morcom's shapes its own symbol, and there the nodules, at $D/d_p$ = {MORCOM_HI:.1f}, scatter most about the
+line (read by eye; the symbols are not in the dataset).
 
-And one small correction to the folklore, which the page can make because it
-measured the figure rather than reading about it: the line labelled
-"Kozeny–Carman" on Ergun's Figure 6 is drawn at $f_v$ = {KC_DRAWN:.0f}, i.e. at *his* {K1_ERGUN:g},
-not at Carman's {KC_FV:g}.
+**The line labelled "Kozeny–Carman".** Ergun draws it in Figure 6 as an asymptote of his own
+equation (journal page 92), and the figure confirms it: it lies at $f_v$ = {KC_DRAWN:.0f}, not at Carman's
+{KC_FV:g}.
 """))
 
 # %% [markdown]
@@ -1275,8 +1408,9 @@ not at Carman's {KC_FV:g}.
 # detection rule itself: a marker is found by the enclosed white region inside its
 # ring, so where several markers overlap into a solid blob there is no interior
 # left to find, and the low-Reynolds half of the "Present investigation" panel is
-# largely such a chain. Figures 6 and 8 carry further sources (Oman & Watson) that
-# were not attempted at all.
+# largely such a chain. Figures 6 and 8 were not attempted at all. They carry further
+# sources (Oman & Watson) and markers of Ergun's own runs at lower $N_{Re}/(1-\epsilon)$
+# than Figure 7 reaches, where $f_v$ is closest to $k_1$; those would fix $k_1$ best.
 #
 # *What that affects.* Precision, and any count. Every constant fitted on this
 # page is fitted to a sample, so it carries a wider interval than 244 independent
@@ -1290,7 +1424,7 @@ not at Carman's {KC_FV:g}.
 # that was recovered, and, because what was reported is a few scattered misses
 # rather than a run of them, the central values. Random misses add variance; they
 # do not move a fit. Only a systematic loss would bias it, and two independent
-# things argue against one here: the refit returns Ergun's own constants to within
+# things argue against one here: the refit returns Ergun's printed constants to within
 # a few percent, and three panels calibrated separately agree on $k_1$ to ±3 %, so
 # any systematic loss would have to be common to three independent digitisations.
 # The one failure mode that could have produced exactly that (a series drawn with
@@ -1315,7 +1449,8 @@ not at Carman's {KC_FV:g}.
 #
 # **The four correlations are standalone.** `ergun_fv`, `kozeny_carman_fv`,
 # `forchheimer_fv` and `eisfeld_fv` all return $f_v$ against
-# $N_{Re}/(1-\epsilon)$ and depend on nothing else on this page. `to_fk` converts
+# $N_{Re}/(1-\epsilon)$. The first two and `eisfeld_fv` take their default constants from
+# the data cell; pass them as arguments when you copy a function. `to_fk` converts
 # to the Blake-type friction factor. To get back to a pressure gradient:
 #
 # $$
@@ -1331,9 +1466,10 @@ not at Carman's {KC_FV:g}.
 display(Markdown(rf"""
 **Which one to use.**
 
-- $D/d_p > 10$ and you want one number: **Ergun**, and carry ±{SIGMA_OTHERS*100:.0f} %: that is
-  Eisfeld & Schnitzlein's measured relative rms for it over {E[('n_data_points','all')]:.0f} points, not a
-  rule of thumb.
+- $D/d_p > 10$ and you want one number: **Ergun**. Eisfeld & Schnitzlein find a relative rms of
+  {SIGMA_OTHERS*100:.0f} % for it on their sphere data and {SIGMA_ALL*100:.0f} % on all {N_ALL:.0f} points. That database includes beds
+  down to $D/d_p$ = {R_SMALL:.1f} and part of the sources Ergun used or plotted, so it is an indication, not the error for a
+  wide bed.
 - $D/d_p < 10$: **Eisfeld–Schnitzlein**, spheres coefficients
   $K_1=154,\,k_1=1.15,\,k_2=0.87$; cylinders ${EIS_CYL['K1']:g},\,{EIS_CYL['k1']:.2f},\,{EIS_CYL['k2']:.2f}$; mixed
   ${E[('K1','all')]:g},\,{E[('k1','all')]:.2f},\,{E[('k2','all')]:.2f}$. Valid for
@@ -1343,15 +1479,14 @@ display(Markdown(rf"""
   equation: it is {kc0:+.0%} above it as $x \to 0$ and within 10 % only for $x$ between {KC_LO:.1f} and
   {KC_HI:.1f}. Above that it degrades fast.
 - No particle diameter (foam, monolith, rock, fibre mat): **Darcy–Forchheimer**
-  with $K$ and $\beta$ measured on the medium. `forchheimer_fv` plus
-  `fit_forchheimer` is the whole procedure; note the $1/f_v$ weighting, which is
-  not optional when the data span decades.
+  with $K$ and $\beta$ measured on the medium. Fit $(\Delta P/L)/(\mu U)$ against $\rho U/\mu$ with
+  `fit_forchheimer`: the intercept is $1/K$ and the slope is $\beta$. No $d_p$ or $\epsilon$ is needed. Keep
+  the relative weighting when the data span decades.
 
-**Voidage is the sensitivity that dominates everything above.** $f_v$ carries
-$(1-\epsilon)^2/\epsilon^3$; at $\epsilon = {EPS:g}$ a {EPS_SENS:.0%} error in $\epsilon$
-moves the viscous coefficient by {VF_LOW:+.1%} (voidage low) or {VF_HIGH:+.1%} (voidage high).
-Any of these correlations with a guessed $\epsilon$ is worse than the poorest of them
-with a measured one.
+**Measure the voidage.** The pressure drop carries $(1-\epsilon)^2/\epsilon^3$ in the viscous term; at
+$\epsilon = {EPS:g}$ a {EPS_SENS:.0%} error in $\epsilon$ moves that term by {VF_LOW:+.1%} (voidage low) or {VF_HIGH:+.1%}
+(voidage high). That is about as large as the difference between the inertial constants of Ergun and of
+Eisfeld's bed without walls ({INERT_EIS_ERGUN:+.1%}).
 """))
 
 # %% [markdown]
