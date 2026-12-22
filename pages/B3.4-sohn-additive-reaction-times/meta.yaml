@@ -23,7 +23,7 @@ reference:
   note: >
     Read in full from the page images at 300 ppi (8 pages): [1]-[18] (pp. 89-91), [19]-[37] (pp. 91-92), the regime criteria (pp. 92-93),
     [39]-[42] and Figs. 7-8 (pp. 94-95). The paper prints no table and no numerical deviation; its results are Figs. 1-8. Figs. 1 and 2 are
-    digitised for an overlay only. No PDF and no page image is stored in the repository.
+    digitised for an overlay only. A published Discussion (Metall. Trans. B 10, 295-296, 1979, doi 10.1007/bf02652474) exists and was not consulted. No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
 modules: [closed_form.py]
@@ -33,7 +33,7 @@ datasets:
   - check_values.csv
 
 validation:
-  - "PRIMARY - The exact porous pellet is computed two ways with pymrm that share the grid and spatial operators (the time-free exposure BVP of the page's derivation D1, and Sohn's own time march of [24]-[25]), checked against independent shooting and Chebyshev values. For Sohn's kinetics on a sphere the largest amount by which the law runs ahead of the exact conversion is 0.0924 <!-- claim: R3_peak_dXmax_n1 --> (n = 1) and 0.0828 <!-- claim: R3_peak_dXmax_n3 --> (n = 3), at sigma-hat_N = 2.968 <!-- claim: R3_peak_sigma_n1 --> and 2.453 <!-- claim: R3_peak_sigma_n3 -->, not at sigma-hat_N = 1 where it is 0.0429 <!-- claim: R3_dXmax_n1_s1 --> and 0.0558 <!-- claim: R3_dXmax_n3_s1 -->."
+  - "PRIMARY - The exact porous pellet is computed two ways with pymrm that share the grid and spatial operators (the time-free exposure BVP, method of Del Borghi, Dunn and Bischoff 1976 as cited in Problem 4.2 of Froment, De Wilde and Bischoff 2011, and Sohn's own time march of [24]-[25]), checked against independent shooting and Chebyshev values. For a porous isothermal sphere with first-order gas kinetics, Sh* = inf and Erofeev solid kinetics the law runs ahead of the exact conversion by up to 0.0924 <!-- claim: R3_peak_dXmax_n1 --> (n = 1) and 0.0828 <!-- claim: R3_peak_dXmax_n3 --> (n = 3), at sigma-hat_N = 2.968 <!-- claim: R3_peak_sigma_n1 --> and 2.453 <!-- claim: R3_peak_sigma_n3 -->, not at sigma-hat_N = 1 where it is 0.0429 <!-- claim: R3_dXmax_n1_s1 --> and 0.0558 <!-- claim: R3_dXmax_n3_s1 -->."
   - "For a nonporous solid the law reproduces B3.1's pymrm shrinking core, as Sohn states (tested at sigma_s = 1, Sh* = 10): B3.1's pymrm shell equals Sohn's [2] to round-off for the slab and at second order for the cylinder and sphere. Under a rate constant ramped ten times faster than Sohn's Fig. 8 the law errs more: its largest gap (law minus exact) is 0.0697 <!-- claim: R5_dXmax_ramp5000 --> against -0.0554 <!-- claim: R5_dXmax_fig8 -->."
 
 adds: >
@@ -48,6 +48,6 @@ agreement: >
   window (the Richardson values are within it). Sohn's dashed law curves set the reading error; his exact curves sit up to 1.36 <!-- claim: r2_max_offset_fig1 --> and 1.86 <!-- claim: r2_max_offset_fig2 --> reading errors off the page's.
 
 caveats: >
-  Sh* = inf, the modulus scan, the deviation metrics, the two extra ramp factors and the Y history of the D2 check are the page's choices. The page
+  Sh* = inf, the modulus scan, the deviation metrics, the three extra ramp factors and the Y history of the D2 check are the page's choices. The page
   does not claim that Sohn's exact curves are wrong, that the law is poor, or anything for non-first-order gas kinetics, non-isothermal pellets,
-  varying D_e, finite Sh*, shapes other than the sphere beyond the R1 and slab checks, or temperature histories other than Fig. 7's and the linear family.
+  varying D_e, finite Sh* (beyond the film term, which is the same in the exact time and in the law), shapes other than the sphere beyond the R1 and slab checks, or temperature histories other than Fig. 7's and the linear family.
