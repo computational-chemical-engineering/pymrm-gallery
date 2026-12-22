@@ -95,6 +95,11 @@
       "value": 9.510589395171465,
       "rtol": 0.02
     },
+    "c3_entry_max": {
+      "kind": "value",
+      "value": 0.016548572994692503,
+      "rtol": 0.01
+    },
     "c4_converged_off": {
       "kind": "bound",
       "value": 0.002946984384920359,
@@ -141,6 +146,25 @@
       "value": 10.37840770637648,
       "rtol": 0.0001
     },
+    "c5_margin": {
+      "kind": "value",
+      "value": 0.00032971025449823454,
+      "rtol": 0.01
+    },
+    "c5_err_step": {
+      "kind": "bound",
+      "value": 3.875271691574274e-05,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "step error of the 10-day ammonium flux, well below its margin"
+    },
+    "c5_err_grid": {
+      "kind": "bound",
+      "value": 4.364087379471471e-05,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "grid error of the same flux"
+    },
     "c6_excess": {
       "kind": "bound",
       "value": 0.009562642249492326,
@@ -160,6 +184,16 @@
       "kind": "value",
       "value": 499.4965347431547,
       "rtol": 0.0001
+    },
+    "c6_Lmax_um": {
+      "kind": "value",
+      "value": 504.75968092242914,
+      "rtol": 0.0001
+    },
+    "c6_t_Lmax_d": {
+      "kind": "value",
+      "value": 10.640299958199998,
+      "rtol": 0.01
     },
     "c7_worst": {
       "kind": "bound",
@@ -229,6 +263,16 @@
       "value": 2.378064781707749,
       "rtol": 0.001
     },
+    "c11_uL3_um": {
+      "kind": "value",
+      "value": 158.0768496997818,
+      "rtol": 0.001
+    },
+    "c11_t_rise_d": {
+      "kind": "value",
+      "value": 3.2513066666666792,
+      "rtol": 0.02
+    },
     "c12_off_um": {
       "kind": "bound",
       "value": 83.20133018838186,
@@ -251,6 +295,36 @@
       "value": 387.5,
       "rtol": 0.001
     },
+    "c12_band_lo_um": {
+      "kind": "value",
+      "value": 392.9761139616762,
+      "rtol": 0.001
+    },
+    "c12_band_hi_um": {
+      "kind": "value",
+      "value": 464.7088042559363,
+      "rtol": 0.001
+    },
+    "c12_bracket_lo_um": {
+      "kind": "value",
+      "value": 290.6,
+      "rtol": 0.001
+    },
+    "c12_bracket_hi_um": {
+      "kind": "value",
+      "value": 484.40000000000003,
+      "rtol": 0.001
+    },
+    "c12_nodes_lo_um": {
+      "kind": "value",
+      "value": 435.89887434248305,
+      "rtol": 0.001
+    },
+    "c12_nodes_hi_um": {
+      "kind": "value",
+      "value": 439.10322826849557,
+      "rtol": 0.001
+    },
     "c13_ratio": {
       "kind": "bound",
       "value": 1.813774101806078,
@@ -268,29 +342,37 @@
       "value": 65.36563880400868,
       "rtol": 0.0001
     },
-    "c13_product_ratio": {
-      "kind": "bound",
-      "value": 1.0504864411649344,
-      "min": 0.9,
-      "max": 1.1,
-      "basis": "chosen",
-      "note": "(rate - U) t at 150 d over 50 d; window set after trial runs"
+    "c13_excess_50": {
+      "kind": "value",
+      "value": 0.07113925818749567,
+      "rtol": 0.001
     },
-    "c13_product_150": {
-      "kind": "bound",
-      "value": 244.13024925204178,
-      "min": 220.0,
-      "max": 260.0,
-      "basis": "chosen",
-      "note": "(rate - U) t at 150 d, um; window set after trial runs"
+    "c13_excess_100": {
+      "kind": "value",
+      "value": 0.037533453878968226,
+      "rtol": 0.001
     },
     "c13_excess_150": {
       "kind": "bound",
-      "value": 0.024898938108653512,
+      "value": 0.025528510299041907,
       "min": 0.02,
       "max": 0.03,
       "basis": "chosen",
-      "note": "rate at 150 d over the terminal rate, minus 1; window set after trial runs"
+      "note": "rate at 150 d over the terminal rate, minus 1"
+    },
+    "c13_excess_grid": {
+      "kind": "bound",
+      "value": 0.0006295721903883944,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "excess over U at 50, 100, 150 d, 168 against 336 cells"
+    },
+    "c13_removed_50": {
+      "kind": "bound",
+      "value": 0.0007786013559204497,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "distance of the rate from U at 50 d, autotrophs inert from 20 d"
     },
     "c14_oxygen": {
       "kind": "bound",
@@ -392,6 +474,25 @@
       "max": 1e-12,
       "basis": "identity",
       "note": "sum of the fractions minus 1, all steps of the five cases"
+    },
+    "c21_fmin": {
+      "kind": "bound",
+      "value": 1.9478629848838683e-06,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "smallest fraction, all steps of the five cases"
+    },
+    "c22_fig8_worst": {
+      "kind": "value",
+      "value": 0.13700857081399698,
+      "rtol": 0.01
+    },
+    "c23_central_stop_d": {
+      "kind": "bound",
+      "value": 33.88462217694756,
+      "max": 100.0,
+      "basis": "chosen",
+      "note": "day at which newton stops with linear face values, 56 cells"
     }
   },
   "quoted": {},
@@ -467,6 +568,12 @@
       "K_O = 0.2 g/m3",
       "diffusivities of water in the film"
     ],
+    "c3_entry_max": [
+      "k1 = 0.09 1/d",
+      "Y1 = 0.42",
+      "K_O = 0.2 g/m3",
+      "diffusivities of water in the film"
+    ],
     "c4_converged_off": [
       "score row: a five-point value in place of the converged flux"
     ],
@@ -507,6 +614,15 @@
       "lambda = 700 1/(m d)"
     ],
     "c5_oxygen": [
+      "lambda = 700 1/(m d)"
+    ],
+    "c5_margin": [
+      "lambda = 700 1/(m d)"
+    ],
+    "c6_Lmax_um": [
+      "lambda = 700 1/(m d)"
+    ],
+    "c6_t_Lmax_d": [
       "lambda = 700 1/(m d)"
     ],
     "c6_excess": [
@@ -551,6 +667,12 @@
     "c11_t80": [
       "diffusivities ten times larger"
     ],
+    "c11_uL3_um": [
+      "diffusivities ten times larger"
+    ],
+    "c11_t_rise_d": [
+      "diffusivities ten times larger"
+    ],
     "c12_off_um": [
       "bulk oxygen 5 instead of 8 g/m3"
     ],
@@ -560,7 +682,19 @@
     "c12_gross_um": [
       "bulk oxygen 5 instead of 8 g/m3"
     ],
+    "c12_band_lo_um": [
+      "bulk oxygen 5 instead of 8 g/m3"
+    ],
+    "c12_band_hi_um": [
+      "bulk oxygen 5 instead of 8 g/m3"
+    ],
     "c12_printed_peak_um": [
+      "score row: printed f2 alone instead of the turnover"
+    ],
+    "c12_bracket_lo_um": [
+      "score row: printed f2 alone instead of the turnover"
+    ],
+    "c12_bracket_hi_um": [
       "score row: printed f2 alone instead of the turnover"
     ],
     "c13_ratio": [
@@ -572,10 +706,34 @@
     "c13_U": [
       "b1 = 0 in the march and in the wave"
     ],
-    "c13_product_ratio": [
+    "c13_removed_50": [
+      "autotrophs kept in the film after 20 d"
+    ],
+    "c13_excess_grid": [
+      "sensitivity: long march on 56 cells with evenly spaced faces"
+    ],
+    "c5_err_step": [
+      "sensitivity: implicit Euler in the two ammonium step runs"
+    ],
+    "c5_err_grid": [
+      "sensitivity: upwind face values in the two ammonium grid runs"
+    ],
+    "c23_central_stop_d": [
+      "sensitivity: van Leer fluxes in the same long march"
+    ],
+    "c21_fmin": [
+      "autotrophs seeded at a negative fraction"
+    ],
+    "c12_nodes_lo_um": [
+      "bulk oxygen 5 g/m3 in a 15-node run"
+    ],
+    "c12_nodes_hi_um": [
+      "bulk oxygen 5 g/m3 in a 15-node run"
+    ],
+    "c13_excess_50": [
       "K_S1 = 4.9 in the wave only"
     ],
-    "c13_product_150": [
+    "c13_excess_100": [
       "K_S1 = 4.9 in the wave only"
     ],
     "c13_excess_150": [
@@ -601,6 +759,9 @@
     "c16_case5_least_mm": [
       "sublayer 100 um in case 5"
     ],
+    "c22_fig8_worst": [
+      "sublayer 100 um in case 5"
+    ],
     "c17_quasi": [
       "storage of substrate 100 times larger"
     ],
@@ -609,7 +770,7 @@
     ]
   },
   "rows": {
-    "defined": 30,
-    "recorded": 30
+    "defined": 37,
+    "recorded": 37
   }
 }

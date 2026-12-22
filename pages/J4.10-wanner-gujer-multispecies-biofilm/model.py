@@ -9,6 +9,7 @@ positive here (the paper prints them negative).
 """
 
 import time
+import warnings
 from dataclasses import dataclass, replace
 
 import numpy as np
@@ -373,7 +374,7 @@ class Film:
         a = self.rate(u)
         J = np.array(p.D) * slope / L
         return dict(L=L, uL=a * L, J=J, Jm=J + a * L * u[self.i_s], w1=u[self.i_w[-1]], S0=(self.at_support @ S).ravel(),
-                    SL=u[self.i_b].copy(), f0=self.mean[[0], :] @ f, f1=self.mean[[-1], :] @ f, sumf=np.abs(f.sum(1) - 1).max())
+                    SL=u[self.i_b].copy(), f0=self.mean[[0], :] @ f, f1=self.mean[[-1], :] @ f, sumf=np.abs(f.sum(1) - 1).max(), fmin=f.min())
 
     def table(self, u):
         """The eleven rows of Table VI at ``zeta = k/7``: um, -, g COD/(m2 d), g/m3, g/(m2 d) with the paper's sign."""
@@ -494,7 +495,6 @@ def table_states(p, n=112, dt=0.02, scheme="central", slough=True):
 def remove_organics(p, u, h, n=112, dt=0.02, to=10.0):
     """Case 2: bulk organics ``p.Sb[0]`` from 6 d on; returns film, state, history and the look at 6.01 d."""
     q, film, h = dt / 0.02, Film(p, n), copy_history(h)
-    h.rows[-1] = dict(h.rows[-1])
     u = march(film, u, T_TABLE, steps(T_TABLE, 6.01, 0.002 * q, 8), h)
     early = film.look(u)
     if to > 6.01:
@@ -506,36 +506,69 @@ def remove_organics(p, u, h, n=112, dt=0.02, to=10.0):
 def relax(p, u, n=112, t0=10.0, t1=3000.0, cap=50.0):
     """Implicit Euler with van Leer fluxes from ``t0`` to ``t1``, steps growing by 1.3 up to ``cap``.
 
-    Returns the film, the state at ``t1``, the look at 1000 d and the largest departure of sum f from 1.
+    Returns the film, the state at ``t1``, the look at 1000 d, the largest departure of sum f from 1 and
+    ``(L, t)`` at the largest thickness of the steps.
     """
     film = Film(p, n, "vanleer")
-    mass, t, h, at, worst = film.mass(), t0, 0.02, None, 0.0
+    mass, t, h, at, worst, peak = film.mass(), t0, 0.02, None, 0.0, (0.0, t0)
     while t < t1 - 1e-9:
         stop = 1000.0 if t < 1000.0 - 1e-9 else t1
         s = min(h, cap, stop - t)
         u = film.solve(u, 1 / s, -u / s, mass)
         t, h = t + s, 1.3 * h
         worst = max(worst, np.abs(u[film.i_f].sum(1) - 1).max())
+        peak = max(peak, (float(np.exp(u[film.i_l])), t))
         if abs(t - 1000.0) < 1e-9:
             at = film.look(u)
-    return film, u, at, worst
+    return film, u, at, worst, peak
+
+
+def _long_steps(t0, t1, dt, growth, cap):
+    """Steps from ``t0`` to ``t1`` that grow with time up to ``cap``."""
+    t, hs = t0, [dt]
+    while t + hs[-1] < t1:
+        t += hs[-1]
+        hs.append(min(1.2 * hs[-1], growth * t, cap))
+    return np.array(hs) * (t1 - t0) / np.sum(hs)
+
+
+def _crowded(n, power):
+    """Faces crowded towards the surface, ``1 - zeta = (1 - s)^power``."""
+    return 1 - (1 - np.linspace(0, 1, n + 1))**power
 
 
 def late_growth(p, t_end=150.0, n=168, dt=0.04, growth=0.015, cap=0.25, power=1.5):
     """Growth without detachment far beyond 10 d; steps grow with time up to ``cap``.
 
-    The faces crowd towards the surface, ``1 - zeta = (1 - s)^power``, because the active layer keeps its
-    thickness while the film grows. The fractions use van Leer fluxes: linear face values oscillate and
-    newton stops near 50 d on every grid tried.
+    The faces crowd towards the surface because the active layer keeps its thickness while the film grows.
+    The fractions use van Leer fluxes (see `march_stops` for linear face values).
     """
-    x_f = 1 - (1 - np.linspace(0, 1, n + 1))**power
-    film, u, h = grow(p, 10.0, n, dt, "vanleer", x_f=x_f)
-    t, hs = 10.0, [dt]
-    while t + hs[-1] < t_end:
-        t += hs[-1]
-        hs.append(min(1.2 * hs[-1], growth * t, cap))
-    march(film, u, 10.0, np.array(hs) * (t_end - 10.0) / np.sum(hs), h)
+    film, u, h = grow(p, 10.0, n, dt, "vanleer", x_f=_crowded(n, power))
+    march(film, u, 10.0, _long_steps(10.0, t_end, dt, growth, cap), h)
     return h
+
+
+def late_without_autotrophs(p, t_switch=20.0, t_end=75.0, n=168, dt=0.04, growth=0.015, cap=0.25, power=1.5):
+    """`late_growth` with all autotrophs turned into inerts at ``t_switch``; history from there on."""
+    film, u, _ = grow(p, t_switch, n, dt, "vanleer", x_f=_crowded(n, power))
+    u = u.copy()
+    u[film.i_f[:, 2]] += u[film.i_f[:, 1]]
+    u[film.i_f[:, 1]] = 0.0
+    h = History()
+    march(film, u, t_switch, _long_steps(t_switch, t_end, dt, growth, cap), h)
+    return h
+
+
+def march_stops(p, scheme="central", t_end=150.0, n=56, dt=0.04, growth=0.015, cap=0.25, power=1.5):
+    """Time (d) that the long march reaches: ``t_end``, or less when newton stops."""
+    film, u, h = grow(p, 10.0, n, dt, scheme, x_f=_crowded(n, power))
+    with warnings.catch_warnings(), np.errstate(all="ignore"):     # trial steps that newton then gives up on
+        warnings.simplefilter("ignore", RuntimeWarning)
+        try:
+            march(film, u, 10.0, _long_steps(10.0, t_end, dt, growth, cap), h)
+        except RuntimeError:
+            pass
+    return float(h.t[-1])
 
 
 # ---------------------------------------------------------------------------------- measures
@@ -575,7 +608,10 @@ def exponential_phase(p, h):
 
     def share(t):
         return float(s(t)) / uniform_film(p, t)[2]
-    return dict(at3=share(3.0), rate3=float(s(3.0)), share=share,
+    t, uL = np.array(h.t), h.get("uL")
+    falls = np.flatnonzero((np.diff(uL) < 0) & (t[:-1] > 0.5))          # first time the thickening rate falls
+    return dict(at3=share(3.0), rate3=float(s(3.0)), share=share, uL3=float(h.spline("uL")(3.0)),
+                t_rise=float(t[falls[0]] if len(falls) else t[-1]),
                 **{f"t{q}": one_root(lambda t: share(t) - q / 100, 0.5, 6.0) for q in (95, 90, 80)})
 
 
@@ -690,7 +726,8 @@ class FifteenNodes:
                 raise RuntimeError(sol.message)
             y = sol.y[:, -1]
         f1, f2, S, L = self.unpack(y)
-        w = self.rates(f1, f2, S)[-1]
+        _, _, _, _, g2, _, w = self.rates(f1, f2, S)
+        self.peak_um = float((1 - self.z[np.argmax((g2 - p.k[1]) * f2)]) * L * 1e6)
         J = -np.array(p.D)[:, None] / L * (S @ self.slope.T)
         return np.array([self.z * L * 1e6, f1, f2, 1 - f1 - f2, p.rho * L * w, S[0], J[0], S[1], J[1], S[2], J[2]])[:, ::2]
 
@@ -725,9 +762,9 @@ def study_table(p, printed, n=112, dt=0.02, scheme="central", slough=True):
     return r
 
 
-def study_shear(p, n=112, dt=0.02):
+def study_shear(p, n=112, dt=0.02, scheme="central", order=2):
     """Case 3 to 10 d."""
-    film, u, h = grow(p, 10.0, n, dt)
+    film, u, h = grow(p, 10.0, n, dt, scheme, order)
     return dict(film=film, u=u, h=h, look=film.look(u), L8=float(h.thickness()(8.0)))
 
 
@@ -795,15 +832,21 @@ def baseline(printed, fig6):
     s3 = run("case3", study_shear, CASE3)
 
     def steady():
-        f, u, at, worst = relax(CASE3, s3["u"], n)
-        return dict(study_steady(CASE3, u, n), at1000=at, worst=worst)
+        f, u, at, worst, peak = relax(CASE3, s3["u"], n)
+        return dict(study_steady(CASE3, u, n), at1000=at, worst=worst, peak=peak)
     run("steady", steady)
     run("case5", study_reactor, CASE5)
     run("wave", terminal_wave, CASE1)
-    run("late", late_growth, CASE1)
-    run("late_coarse", late_growth, CASE1, n=84)
+    run("late", late_growth, CASE1, n=336)
+    run("late_coarse", late_growth, CASE1, n=168)
+    run("removed", late_without_autotrophs, CASE1)
+    run("central_stop", march_stops, CASE1)
+    run("ammonium_dt", study_shear, CASE3, n, 0.01)
+    run("ammonium_grid", study_shear, CASE3, 2 * n)
     run("quasi", lambda: {q: float(film_L(replace(CASE1, speed=q))) for q in (100.0, 0.01)})
-    run("nodes", lambda: {k: FifteenNodes(*a).table() for k, a in READINGS.items()})
+    fifteen = {k: FifteenNodes(*a) for k, a in READINGS.items()}
+    run("nodes", lambda: {k: q.table() for k, q in fifteen.items()})
+    R["node_peaks"] = {k: q.peak_um for k, q in fifteen.items()}
     run("nodes4", lambda: {k: FifteenNodes(*READINGS[k]).table(True) for k in NODES4})
     h1 = {c: R[f"case{c}"]["h"].thickness() for c in range(1, 6)}
     R["fig6"] = {c: fig6_deviation(fig6, c, h1[c]) for c in h1}
@@ -856,6 +899,16 @@ def defects(printed, fig6, u_steady, n=56, dt=0.04):
     for lam in (800.0, 850.0, 900.0):                                  # continuation in lambda
         D[f"lam_{lam:.0f}"] = q = study_steady(replace(CASE3, lam=lam), u, 112)
         u = q["u"]
+    q = FifteenNodes(*READINGS["fd15_5pt_even_slope"], p=replace(CASE1, Sb=(3.0, 13.0, 5.0)))
+    q.table()
+    D["nodes_O2_5"] = q.peak_um
+    D["lam_700_peak"] = relax(replace(CASE3, lam=700.0), D["lam_700"]["u"], n, t1=30.0)[4]
+    D["Ll_100"] = study_reactor(replace(CASE5, Ll=1e-4), n, dt)
+    D["late_even"] = late_growth(CASE1, n=56, power=1.0)
+    D["central_vanleer"] = march_stops(CASE1, "vanleer", t_end=120.0)
+    D["negative_seed"] = grow(replace(CASE1, f0=(0.651, -0.001, 0.35)), 1.0, n, dt)[2]
+    D["ammonium_euler"] = [study_shear(CASE3, 112, d_, order=1)["look"]["J"][1] for d_ in (0.02, 0.01)]
+    D["ammonium_upwind"] = [study_shear(CASE3, m_, scheme="upwind")["look"]["J"][1] for m_ in (112, 224)]
     film, u, h = grow(replace(CASE1, L0=1e-5), 10.0, n, dt)
     D["L0_10um"] = fig6_deviation(fig6, 1, h.thickness())
     return D
