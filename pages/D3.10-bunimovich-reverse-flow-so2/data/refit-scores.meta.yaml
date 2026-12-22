@@ -45,5 +45,8 @@ notes: >
   restores the equilibrium constant. On 201 nodes k-1 times 24.3 scores 1.77 points and 18.1 K, times 32 it scores 0.85 and 19.2.
   In the extended rows of k1, k2, k3, k4 and k-4 some nodes did not converge; those lines are indicative too. k-2 times 24.3 and 40
   and k2 times 0.025 did not reach a repeating cycle and are left out.
-  The row "all constants at 420 C" reads the printed values at 693.15 K instead of 770 K. In k4, k-4, H3, beta0 and CsRhos some nodes did not converge; those lines are indicative.
+  The row "all constants at 420 C" reads the printed values at 693.15 K instead of 770 K. In five rows of the first range the cycle did not converge: k4 times 0.125,
+  k-4 times 8, H3 times 5.93, beta0 times 1.65 and CsRhos times 0.449. The temperature profile still changed by 1.8, 1.1, 6.1, 1.5 and 0.49 K
+  from one half-cycle to the next (limit 0.05 K), and some nodes did not converge; those scores are indicative. H3, beta0 and CsRhos have no
+  converged row at their best factor, so they are not ruled out.
   Pairs of inputs were not refitted.

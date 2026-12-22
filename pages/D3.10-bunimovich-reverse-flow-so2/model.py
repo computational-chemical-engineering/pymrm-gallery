@@ -471,7 +471,7 @@ def midbed(r, lo=0.45, hi=0.60):
 
 
 # ---------------------------------------------------------------- scores against Table 2
-CONTRASTS = ((1, 2), (3, 2), (4, 2), (5, 6), (7, 4))              # one change each, pairs of Table 2
+CONTRASTS = ((1, 2), (3, 2), (4, 2), (5, 6), (7, 4))              # pairs of Table 2: one change each, except (1, 2) with two
 
 
 def rms(X, T, X_ref, T_ref):

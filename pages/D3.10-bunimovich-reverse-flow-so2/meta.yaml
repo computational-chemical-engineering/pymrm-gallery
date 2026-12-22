@@ -43,11 +43,11 @@ validation:
   - 88 values of an independent program (numpy and scipy, another discretisation); the tolerances of 28 rows were widened after five of them were missed
   - grid series of the state with the largest miss, extrapolated against the finest grid of the independent program
   - the difference between dynamic and quasi-steady catalyst at 11 feeds and periods, against the independent program
-  - grid and time-step refinement of the repaired base case, with a planned limit on Tmax that 3 of 18 states miss with the baseline settings
+  - grid and time-step refinement of the repaired base case; a planned limit on Tmax on 200 cells that 3 of 18 states (two sets, three feeds) miss with the baseline settings
   - balance of SO2 and SO3 over a half-cycle, with and without storage
   - the bed without reversal against the closed-form adiabatic equilibrium
   - the Newton matrix against central differences
-  - each claim has a break row that moves it
+  - each claim except the structural identity of the balance has a break row that moves it
 
 adds: >
   pymrm supplies the gas operators, the NumJac Jacobian of the nine coupled fields per cell and the newton solver, so that
@@ -57,12 +57,12 @@ adds: >
 
 agreement: >
   All targets are computed results of the paper, not measurements. With reverse constants from four digitised readings the
-  page is within the paper's own scatter of Table 2, and outside it for conversion against Fig. 11. The sign of the
+  page is within the paper's own scatter of Table 2, and outside it against Fig. 11, in conversion and in maximum temperature. The sign of the
   difference between dynamic and quasi-steady catalyst agrees with Fig. 11 at every period computed at 3 % and at 9 % SO2; the change
   of sign at 6 % SO2 is not reproduced.
 
 caveats: >
   Which printed constant is wrong is not known and the repair is not unique: other changes fit Table 2 too, and the coverages in the
   middle of the bed favour the one used. The signs of the contrasts in Table 2 do not
-  tell the sets of constants apart. Tmax converges slowly on uniform grids. The heat capacity per bed volume, the
+  tell the repaired constants from the printed ones. Tmax converges slowly on uniform grids. The heat capacity per bed volume, the
   smoothing at 500 C, the SO3 in the feed and the inertia left in quasi-steady rows are choices of the page.
