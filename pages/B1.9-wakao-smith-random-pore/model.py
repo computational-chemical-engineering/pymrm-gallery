@@ -65,7 +65,8 @@ class Config:
     seeds_fine: tuple = (0, 1)  # samples of D1 that also get the finest finite-volume mesh
     N_alt: int = 21  # grains per side of the network in the other readings
     other_runs: tuple = ("D2", "D3", "D4", "D5", "D6")  # runs of pellet D with an upper bound in one sample
-    flip_dki: tuple = (1.5, 1.6)  # factors on D_ki that bracket the change of the verdict in D1
+    m_fine: tuple = (4, 6)  # elements per grain edge for the refinement in D1
+    fine_dki: float = 1.6  # factor on D_ki of a better conducting powder in that refinement
     span_eps: tuple = ()  # (pellet, macroporosity) pairs that replace Table 1 in the spanning test
 
 
@@ -754,7 +755,7 @@ def study_cubes(cfg, t):
 
 
 def study_cube_runs(cfg, t):
-    """R8: the upper bound over the measured flux in one sample, for other runs of pellet D and changed D_i.
+    """R8: the upper bound over the measured flux in one sample, for other runs of pellet D.
 
     The sample is the one of D1 with the highest bound.
     """
@@ -771,15 +772,29 @@ def study_cube_runs(cfg, t):
 
     out = {"cube_other": {k: over(k) for k in cfg.other_runs}, "cube_seed": seed}
     out.update({f"cube_{k}": v for k, v in out["cube_other"].items()})
-    if cfg.flip_dki:
-        out["cube_dki_below"], out["cube_dki_above"] = (over("D1", f) for f in cfg.flip_dki)
-        out["cube_power"] = over("D1", power=micro_power(r, cfg)[0])
+    return out
+
+
+def study_cube_fine(cfg, t):
+    """R8: the upper bound over the measured flux of D1 on a coarse and a fine element grid.
+
+    The sample is the one with the highest bound; ``D_ki`` is taken as printed and times ``cfg.fine_dki``.
+    """
+    e, rat, meas = cube_case(cfg, t)
+    n = cfg.N_cubes
+    seed = cfg.seeds_cubes[int(np.argmax([cubes_fem(n, e, s, rat, max(cfg.m_fem)) for s in cfg.seeds_cubes]))]
+    q = one(make_runs(t["t1"], t["t2"], cfg), "D1")
+    a, b = replace(q, Dki=q.Dki * cfg.fine_dki).diffusivities(q.y_mean)
+    out = {}
+    for key, ratio in (("base", rat), ("dki", float(b / a))):
+        up = [cubes_fem(n, e, seed, ratio, m) / meas for m in cfg.m_fine]
+        out[f"cube_coarse_{key}"], out[f"cube_fine_{key}"] = up[0], up[-1]
     return out
 
 
 STUDIES = {"data": study_data, "score": study_score, "power": study_power, "series": study_series, "routes": study_routes, "ten percent": study_ten_percent, "macro series": study_macro_series, "bulk": study_bulk,
            "pellet": study_pellet, "network": study_network, "lateral": study_lateral, "span": study_span,
-           "cubes": study_cubes, "cube runs": study_cube_runs, "netcheck": lambda cfg, t: study_netcheck(cfg, t)}
+           "cubes": study_cubes, "cube runs": study_cube_runs, "cube fine": study_cube_fine, "netcheck": lambda cfg, t: study_netcheck(cfg, t)}
 
 
 def run(cfg, names, t):

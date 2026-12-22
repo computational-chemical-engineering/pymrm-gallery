@@ -27,7 +27,7 @@ reference:
     stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 95
+runtime_seconds: 105
 datasets:
   - wakao-smith-1962-table1.csv
   - wakao-smith-1962-table2.csv
@@ -55,6 +55,7 @@ caveats: >
   The micropore Knudsen diffusivity was read by the authors from their own fluxes; the adsorption radius gives nearly
   the same value. The data show a need for a series path at that diffusivity and with the square rule inside the powder,
   not its exact size; a better conducting powder does as well without the path. The network and the
-  cubes are one idealised geometry (cubic lattice, one length, two diffusivities), and the bound in all six samples is
-  computed for run D1; at the two highest pressures of that pellet it lies above the measured flux. The paper prints no error estimate for the rates. The silver and low-area alumina data are not used: their
-  inputs are not printed.
+  cubes are one idealised geometry (cubic lattice, one length, two diffusivities), and the upper bound (4 elements
+  per grain edge; it still falls on finer grids) is below the measured flux in all six samples of run D1; at the two
+  highest pressures of that pellet it lies above it. The paper prints no error estimate for the rates. The silver and
+  low-area alumina data are not used: their inputs are not all printed.

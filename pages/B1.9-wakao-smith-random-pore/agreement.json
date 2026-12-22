@@ -446,20 +446,6 @@
       "value": 0.4812156190491831,
       "rtol": 1e-05
     },
-    "flip_020": {
-      "kind": "bound",
-      "value": 0.9599688792596597,
-      "max": 1.0,
-      "basis": "chosen",
-      "note": "largest sample at eps_a 0.20: still below the measured flux"
-    },
-    "flip_021": {
-      "kind": "bound",
-      "value": 1.0687942786587825,
-      "min": 1.0,
-      "basis": "chosen",
-      "note": "the same sample at eps_a 0.21: above it"
-    },
     "c16_gap": {
       "kind": "bound",
       "value": 0.056936059916096404,
@@ -556,19 +542,15 @@
       "basis": "chosen",
       "note": "upper bound over measured flux, run D6, one sample: above the measurement"
     },
-    "cube_dki_below": {
-      "kind": "bound",
-      "value": 0.9878279058934125,
-      "max": 1.0,
-      "basis": "chosen",
-      "note": "run D1, D_ki 1.5 times: the bound is still below the measured flux"
+    "cube_fine_base": {
+      "kind": "value",
+      "value": 0.7461580197382945,
+      "rtol": 1e-05
     },
-    "cube_dki_above": {
-      "kind": "bound",
-      "value": 1.0266596098771061,
-      "min": 1.0,
-      "basis": "chosen",
-      "note": "run D1, D_ki 1.6 times: the bound is above it"
+    "cube_fine_dki": {
+      "kind": "value",
+      "value": 0.9913333330585438,
+      "rtol": 1e-05
     }
   },
   "quoted": {
@@ -918,6 +900,12 @@
     "cube_D6": [
       "sensitivity: micropore D_ki halved, D5 and D6, looser bound"
     ],
+    "cube_fine_base": [
+      "cubes: highest-bound sample of D1 on 4 elements instead of 6"
+    ],
+    "cube_fine_dki": [
+      "cubes: highest-bound sample of D1 on 4 elements instead of 6"
+    ],
     "low_mean": [
       "cubes: arithmetic mean at the faces, sample 0"
     ],
@@ -929,22 +917,10 @@
     ],
     "c17_open": [
       "spanning test: pellet C at eps_a = 0.18"
-    ],
-    "flip_020": [
-      "sensitivity: flip bracket 0.20 replaced by 0.21"
-    ],
-    "flip_021": [
-      "sensitivity: flip bracket 0.21 replaced by 0.20"
-    ],
-    "cube_dki_below": [
-      "sensitivity: D_ki factor 1.5 replaced by 1.6"
-    ],
-    "cube_dki_above": [
-      "sensitivity: D_ki factor 1.6 replaced by 1.5"
     ]
   },
   "rows": {
-    "defined": 32,
-    "recorded": 32
+    "defined": 29,
+    "recorded": 29
   }
 }
