@@ -190,7 +190,7 @@ problem would fill that gap in the meantime.
 | B3.7 | Kobayashi two-competing-rate devolatilisation | (1977) | Volatile yield vs heating rate | S1 | T1 | P2 |
 | B3.8 | CPD / FG-DVC coal pyrolysis | Fletcher & Kerstein; Solomon | Network pyrolysis | S1 | T2 | P3 |
 | B3.9 | Broido–Shafizadeh biomass pyrolysis | Di Blasi review, *PECS* 34 (2008) | Competing char/tar/gas paths | S1 | T1 | P1 |
-| B3.10 | Oxygen-carrier reduction/oxidation | Abad & Adánez, *Chem. Eng. Sci.* (2007) | CLC particle conversion | S12 | T1 | P2 |
+| B3.10 | Oxygen-carrier reduction/oxidation | Abad et al., *Energy & Fuels* 21 (2007) | CLC particle conversion | S3+S12 | T1 | P2 |
 | B3.11 | Random pore model for cyclic CaO carbonation | Grasa et al., *AIChE Journal* 55 (2009) | Carbonation conversion per calcium-looping cycle | S1+S3 | T1 | P1 |
 | B3.12 | Ranzi multistep biomass pyrolysis kinetics | Ranzi et al., *Energy & Fuels* 22 (2008) | Mass loss and product lumps of cellulose, hemicellulose, lignin | S1 | T1 | P1 |
 | B3.13 | PET chemical depolymerisation (hydrolysis, glycolysis) | Wan et al., *Industrial & Engineering Chemistry Research* 40 (2001) | Depolymerisation conversion versus time and temperature | S1+S12 | T2 | P1 |

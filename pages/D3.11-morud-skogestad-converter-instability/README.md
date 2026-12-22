@@ -18,5 +18,5 @@ Morud and Skogestad (1998) explain the temperature oscillations of an industrial
 - **Structures:** `S4` (transient one-dimensional bed), `S10` (algebraic composition and preheater)
 - **Reference:** J. C. Morud and S. Skogestad, AIChE J. 44(4), 888-895 (1998), doi `10.1002/aic.690440414` (journal page = PDF page + 887). The thesis of Morud (1995) and van Heerden (1953) are cited by the paper, not consulted.
 - **Data:** points of Figs. 3, 5, 6 and 11, DIGITISED (tier 6): the authors' own simulations, not measurements; check values from a second code. Each file has a provenance sidecar. The plant recording of Fig. 1 is not used.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`

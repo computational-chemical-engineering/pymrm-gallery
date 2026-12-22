@@ -5,7 +5,7 @@ Shah, Watt-Smith and Walsh (2008) model a vanadium redox-flow battery: a transie
 - **Structures:** `S4` (transient, tanks), `S6` (two space dimensions), `S7` (coupled domains), `S10` (algebraic charge balances)
 - **Reference:** A. A. Shah, M. J. Watt-Smith and F. C. Walsh, Electrochim. Acta 53, 8087-8100 (2008), doi `10.1016/j.electacta.2008.05.067` (journal page = PDF page + 8086). The closed form for the discharge time is the page's own; Eq. 34 is the paper's.
 - **Data:** Figs. 2, 3, 8, 9, 10 and 11, DIGITISED (tier 4): the measured voltages, and the paper's own model curves and contour maps; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

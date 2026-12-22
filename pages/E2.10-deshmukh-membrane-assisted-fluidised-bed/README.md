@@ -5,7 +5,7 @@ Deshmukh, Laverman, van Sint Annaland and Kuipers feed part of the gas of a bubb
 - **Structures:** `S7` (two phases with exchange)
 - **Reference:** S. A. R. K. Deshmukh, J. A. Laverman, M. van Sint Annaland and J. A. M. Kuipers, Ind. Eng. Chem. Res. 44(16), 5966-5976 (2005), doi `10.1021/ie049092h` (part 2; journal page = PDF page + 5965). The closures are from part 1, by the same authors with A. H. G. Cents, 5955-5965, doi `10.1021/ie049102e`. The thesis cited for the kinetics (Deshmukh, Twente, 2004) was not consulted.
 - **Data:** Figs. 5 and 8 to 11 of part 2, DIGITISED (tier 4); Table 2 as printed; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

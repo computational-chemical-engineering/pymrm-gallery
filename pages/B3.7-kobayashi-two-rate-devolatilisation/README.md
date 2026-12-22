@@ -5,7 +5,7 @@ Kobayashi, Howard and Sarofim (1977) measured the volatile yield of a lignite an
 - **Structures:** `S1` (reactions along a temperature history), `S4` (transient radial conduction in the particle)
 - **Reference:** H. Kobayashi, J. B. Howard and A. F. Sarofim, Symp. (Int.) Combust. 16(1), 411-425 (1977), doi `10.1016/S0082-0784(77)80341-X` (journal page = PDF page + 410). The two theses it cites for the scheme and for the flow model were not consulted.
 - **Data:** Fig. 6, DIGITISED (tier 4): measured symbols and the authors' calculated curves; two long-hold symbols of Fig. 2, DIGITISED; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

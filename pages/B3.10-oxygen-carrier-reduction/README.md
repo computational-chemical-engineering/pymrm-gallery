@@ -5,7 +5,7 @@ Abad et al. (2007) measured the reduction of a copper, an iron and a nickel oxyg
 - **Structures:** `S3` (diffusion and reaction in a porous particle), `S12` (shrinking grain cores)
 - **Reference:** A. Abad, F. García-Labiano, L. F. de Diego, P. Gayán and J. Adánez, Energy & Fuels 21(4), 1843-1853 (2007), doi `10.1021/ef070025k` (journal page = PDF page + 1842). The works it cites were not consulted. The formulas for the mean concentration and the characteristic reactivity are derived on the page; the resolved particle is the page's extension.
 - **Data:** Tables 1 to 4 of the paper, transcribed as printed (tier 2), and independent check values. Each file has a provenance sidecar. No figure is digitised.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

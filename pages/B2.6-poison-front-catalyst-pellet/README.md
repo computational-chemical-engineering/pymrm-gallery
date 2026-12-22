@@ -5,7 +5,7 @@ Markoš, Brunovská and Ilavský (1987) fitted uniform poisoning, a poisoned she
 - **Structures:** `S12`, `S3`
 - **Reference:** J. Markoš, A. Brunovská and J. Ilavský, Chemical Papers 41(3), 375-393 (1987); no DOI printed. Wheeler and Robell (1969) is cited by the paper, not consulted. The resolved pellet and its reduction are the page's own.
 - **Data:** Figs. 2 to 6, DIGITISED (tier 4), and independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

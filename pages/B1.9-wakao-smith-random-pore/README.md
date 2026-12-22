@@ -5,7 +5,7 @@ Wakao and Smith predict the effective diffusivity of a pellet with macropores an
 - **Structures:** `S3` (steady counter-diffusion through the pellet), `S6` (a steady problem with one operator per axis: the grain network)
 - **Reference:** N. Wakao and J. M. Smith, Chem. Eng. Sci. 17, 825-834 (1962), doi `10.1016/0009-2509(62)87015-8` (journal page = PDF page + 824). The plane family, the grain network, the bounds and the scores are the page's own.
 - **Data:** Tables 1 and 2 of the paper (tier 2, printed numbers): pellet properties, 22 measured runs and the authors' calculated columns; check values from a second route. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
