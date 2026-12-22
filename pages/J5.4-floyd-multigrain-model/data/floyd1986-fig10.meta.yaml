@@ -1,0 +1,33 @@
+dataset_id: floyd1986-fig10
+title: 'Fig. 10 of Floyd et al. (1986): D_l Phi_g against observed activity, d_c = 20 um'
+status: complete
+provenance_tier: {tier: 4, note: 'DIGITISED figure reads, not data tables.'}
+source:
+  authors: ["Floyd, S.", "Choi, K. Y.", "Taylor, T. W.", "Ray, W. H."]
+  year: 1986
+  title: 'Polymerization of olefins through heterogeneous catalysis. III. Polymer particle modelling with an analysis of intraparticle heat and mass transfer effects'
+  container: Journal of Applied Polymer Science 32, 2935-2960
+  doi: 10.1002/app.1986.070320108
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '300 ppi; 1 px = 0.0148 decades in the ordinate'
+  figure: Fig. 10, journal page 2956
+  tool: poppler pdftoppm + the planner's script digitise_floyd.py (numpy, Pillow), kept in the build notes, not in the repository
+  procedure: '300 ppi 1-bit page scan. Axes from straight lines fitted to the four frame sides (skew removed). Curves followed from
+    eye-read seed points, no model value used; value = median of a local linear fit to the centres of the dark runs in each of 25 abscissa bins.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: '+-0.030 decades in the ordinate (2 px; 1 px = 0.0148 decades)'
+  completeness: '100 points on 4 curves'
+conditions: 'MODEL curves of the paper, not measurements. The catalyst density used for them is not printed.'
+columns:
+- {name: curve, unit: '-', description: curve label as printed}
+- {name: Rob_over_Ms_MW, unit: '(g/(g cat h))/((mol/L)(g/mol))', description: 'R_ob/(M_S MW)'}
+- {name: D_l_Phi_g_cm2_s, unit: 'cm2/s', description: 'D_l Phi_g'}
+- {name: columns, unit: '-', description: pixel columns used}
+use: 'DIGITISED READING of model curves: implied catalyst density (C4).'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
