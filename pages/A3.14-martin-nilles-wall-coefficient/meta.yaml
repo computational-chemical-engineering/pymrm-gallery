@@ -24,7 +24,7 @@ reference:
     In German. Read from the page images (journal page = PDF page + 1467): Eqs. 1 to 2 (p. 1468), 3 to 5 (p. 1469),
     Abb. 6 to 9 and Eq. 6 (p. 1471), Abb. 10 and Eqs. 7 and 8 (p. 1472), Eqs. 9 and 10 (p. 1473), Eqs. 11 and 12
     (p. 1474). The straight-line form, the crossing, the correlation of the two parameters and the error
-    amplification are the page's own (elementary regression). No PDF and no page image is stored in the repository.
+    amplification are the page's own (elementary regression and algebra). No PDF and no page image is stored in the repository.
 
 origin_not_consulted:
   - authors: ["Nilles, M."]
@@ -58,15 +58,15 @@ validation:
 adds: >
   Little for constant coefficients, where the series does the whole job. pymrm supplies the radial and axial operators,
   the wall value from the flux condition, checks.observed_orders and checks.find_roots; the 2-D solution with axial
-  conduction needs the numerical model.
+  conduction checks the closed-form shift.
 
 agreement: >
   With the printed parameters and one inferred inlet temperature per panel, the sums of squares of Abb. 9a, 9b and 10a and
-  their six standard deviations are reproduced within thresholds fixed before the run. The wall share printed in Abb. 6 is
-  about twice what the paper's correlations give, a miss. The values are printed on the page and checked by CI.
+  their six standard deviations are reproduced within thresholds fixed before the run. The wall share from the temperature
+  differences printed in Abb. 6 is about twice what the paper's correlations give, a miss. The values are printed on the page and checked by CI.
 
 caveats: >
   The profiles are digitised. The paper prints no inlet temperature, heat flux, bed length or number of points, nor how its
   standard deviations were computed. The rule for the crossing of the two uncertainties holds for a developed profile, sensors
-  spread evenly over the cross-section, a known constant wall flux and equal noise. The scatter of Abb. 10a is lack of symmetry, not
-  random noise.
+  spread evenly over the cross-section, a known constant wall flux and equal noise. The profile of Abb. 10a is not radially symmetric
+  (p. 1472 of the paper).

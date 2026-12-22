@@ -2559,8 +2559,8 @@ models:
       The two-parameter standard model of a packed tube (radial conductivity and wall coefficient)
       against the fits Martin and Nilles print inside their figures: their sums of squares and
       standard deviations are recomputed from the digitised profiles, in a developed profile with a known
-      constant wall flux the wall coefficient is the intercept and the conductivity the slope of one
-      straight line, and that sets when each of them is the less certain one. Also the wall share of the total resistance.
+      constant wall flux the wall coefficient follows from the intercept and the conductivity from the slope
+      of one straight line, and that sets when each of them is the less certain one. Also the wall share of the total resistance.
     section: A
     status: planned
     tier: T1
