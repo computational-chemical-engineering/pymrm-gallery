@@ -7915,9 +7915,12 @@ models:
     slug: doyle-fuller-newman
     title: "Doyle–Fuller–Newman lithium-ion battery model"
     description: >
-      The P2D battery model, rebuilt from a paper that does not print one of the
-      properties it needs, with an open-circuit expression that checks against
-      the figure's own dashed curve to 3.25 <!-- claim: ocp_eq16_mad_mV --> mV.
+      The 1993 porous-electrode (P2D) battery cell, rebuilt from a paper that does
+      not print the conductivity it needs. With that recovered from the paper's own
+      dimensionless groups, the model follows the paper's simulated discharge
+      curves to 25.5 <!-- claim: discharge_pooled_mad_mV --> mV but is over-polarised,
+      most on charge; different changes close the discharge gap equally well, so the
+      cause is not identified.
     section: J
     status: published
     page: pages/J3.4-doyle-fuller-newman/
