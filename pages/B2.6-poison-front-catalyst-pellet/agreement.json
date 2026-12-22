@@ -147,28 +147,28 @@
     },
     "c12_min": {
       "kind": "bound",
-      "value": 2.725883399228198,
+      "value": 2.725894812970445,
       "min": 2.0,
       "basis": "chosen",
       "note": "one-site over two-type misfit, delta 0.3 to 3, both weights and runs, main reaction as printed; DIGITISED points"
     },
     "c12_wide": {
       "kind": "bound",
-      "value": 2.231294994133171,
+      "value": 2.231295965255689,
       "min": 2.0,
       "basis": "chosen",
       "note": "the same from delta 0.03; threshold carried over from c12_min"
     },
     "c13_min": {
       "kind": "bound",
-      "value": 2.60762014431142,
+      "value": 2.6077051722107494,
       "min": 2.0,
       "basis": "chosen",
       "note": "leave one of the DIGITISED points out, delta 0.3 and 1"
     },
     "c14_spread": {
       "kind": "bound",
-      "value": 1.0761735794233618,
+      "value": 1.0761926736045604,
       "max": 1.1,
       "basis": "chosen",
       "note": "best F_b over phi_J 0.5 to 80, delta 1, main reaction as printed"
@@ -196,21 +196,21 @@
     },
     "spline_change": {
       "kind": "bound",
-      "value": 0.0011061187591678845,
+      "value": 0.0037716654502446545,
       "max": 0.01,
       "basis": "chosen",
       "note": "the same, spline against direct solve"
     },
     "read_ii_min": {
       "kind": "bound",
-      "value": 3.2424458909206395,
+      "value": 3.2973598420437122,
       "min": 2.0,
       "basis": "chosen",
       "note": "lowest ratio, kinetics with the fresh resistance in them, coarse scan"
     },
     "read_hydrogen_min": {
       "kind": "bound",
-      "value": 2.5179755796500753,
+      "value": 2.52026377160396,
       "min": 2.0,
       "basis": "chosen",
       "note": "lowest ratio with P_H = P, delta 0.3"
@@ -218,7 +218,7 @@
     "read_ii_skipped_413": {
       "kind": "exact",
       "value": 12,
-      "note": "points with phi_B above 200, of 108"
+      "note": "points with phi_B above 200, of 72"
     },
     "read_ii_skipped_346": {
       "kind": "exact",
@@ -227,52 +227,52 @@
     },
     "c12_a_413": {
       "kind": "value",
-      "value": 5.873329601122102,
+      "value": 5.8726814886670935,
       "rtol": 0.001
     },
     "c12_wide_a_413": {
       "kind": "value",
-      "value": 2.4825397098285946,
+      "value": 2.4825204935999046,
       "rtol": 0.001
     },
     "c12_b_413": {
       "kind": "value",
-      "value": 4.471037224617119,
+      "value": 4.471041510887161,
       "rtol": 0.001
     },
     "c12_wide_b_413": {
       "kind": "value",
-      "value": 3.71069846349468,
+      "value": 3.710712576413391,
       "rtol": 0.001
     },
     "c13_413": {
       "kind": "value",
-      "value": 3.446039950954485,
+      "value": 3.4460588962426146,
       "rtol": 0.001
     },
     "c12_a_346": {
       "kind": "value",
-      "value": 5.637406400528033,
+      "value": 5.637457037313922,
       "rtol": 0.001
     },
     "c12_wide_a_346": {
       "kind": "value",
-      "value": 4.339003442583956,
+      "value": 4.339077377616653,
       "rtol": 0.001
     },
     "c12_b_346": {
       "kind": "value",
-      "value": 2.725883399228198,
+      "value": 2.725894812970445,
       "rtol": 0.001
     },
     "c12_wide_b_346": {
       "kind": "value",
-      "value": 2.231294994133171,
+      "value": 2.231295965255689,
       "rtol": 0.001
     },
     "c13_346": {
       "kind": "value",
-      "value": 2.60762014431142,
+      "value": 2.6077051722107494,
       "rtol": 0.001
     },
     "r5_rmsJ_two_413": {
@@ -455,6 +455,16 @@
       "value": 4.637882241526558,
       "rtol": 0.002
     },
+    "free_exit_413": {
+      "kind": "value",
+      "value": 0.012849559652145483,
+      "rtol": 0.002
+    },
+    "free_activity_413": {
+      "kind": "value",
+      "value": 1.1719717952208295,
+      "rtol": 0.002
+    },
     "free_kw_a_346": {
       "kind": "value",
       "value": 1.5386986173656632,
@@ -483,6 +493,440 @@
     "free_cap_b_346": {
       "kind": "value",
       "value": 1.6735552546703918,
+      "rtol": 0.002
+    },
+    "free_exit_346": {
+      "kind": "value",
+      "value": 0.07077877140224703,
+      "rtol": 0.002
+    },
+    "free_activity_346": {
+      "kind": "value",
+      "value": 1.2204679685962627,
+      "rtol": 0.002
+    },
+    "refit_two_a_413": {
+      "kind": "value",
+      "value": 0.5072115925518643,
+      "rtol": 0.002
+    },
+    "refit_two_b_413": {
+      "kind": "value",
+      "value": 0.42188296775683315,
+      "rtol": 0.002
+    },
+    "refit_two_a_346": {
+      "kind": "value",
+      "value": 0.08420296298443887,
+      "rtol": 0.002
+    },
+    "refit_two_b_346": {
+      "kind": "value",
+      "value": 0.3991318926392365,
+      "rtol": 0.002
+    },
+    "refit_fresh_b_413": {
+      "kind": "value",
+      "value": 16.118762818213632,
+      "rtol": 0.002
+    },
+    "refit_fresh_b_346": {
+      "kind": "value",
+      "value": 11.110604826317795,
+      "rtol": 0.002
+    },
+    "kwfig_sign_413": {
+      "kind": "bound",
+      "value": 0.8719978149465655,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "one over two types, largest over the fresh rates of the DIGITISED points and both weights; one constant refitted in each"
+    },
+    "kwfig_sign_346": {
+      "kind": "bound",
+      "value": 1.4851558231815205,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "the same, smallest over the median and the t = 0 symbol"
+    },
+    "kwfig_front_b_413": {
+      "kind": "bound",
+      "value": 1.063624271777643,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "phi_J from 3 up over phi_J = 0.5, F_b at the median fresh rate"
+    },
+    "kwfig_front_b_346": {
+      "kind": "bound",
+      "value": 1.0705294890440962,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "phi_J from 3 up over phi_J = 0.5, F_b at the median fresh rate"
+    },
+    "kwfig_points_413": {
+      "kind": "exact",
+      "value": 7,
+      "note": "DIGITISED points"
+    },
+    "kwfig_points_346": {
+      "kind": "exact",
+      "value": 17,
+      "note": "DIGITISED points"
+    },
+    "kwfig_turned_a_346": {
+      "kind": "exact",
+      "value": 6,
+      "note": "DIGITISED points"
+    },
+    "kwfig_turned_b_346": {
+      "kind": "exact",
+      "value": 4,
+      "note": "DIGITISED points"
+    },
+    "fig5_uniform_worse_printed": {
+      "kind": "exact",
+      "value": 5,
+      "note": "DIGITISED points"
+    },
+    "fig5_front_wins_printed": {
+      "kind": "exact",
+      "value": 2,
+      "note": "DIGITISED points"
+    },
+    "fig5_uniform_worse_shared_a": {
+      "kind": "exact",
+      "value": 5,
+      "note": "DIGITISED points"
+    },
+    "fig5_front_wins_shared_a": {
+      "kind": "exact",
+      "value": 4,
+      "note": "DIGITISED points"
+    },
+    "fig5_uniform_worse_shared_b": {
+      "kind": "exact",
+      "value": 5,
+      "note": "DIGITISED points"
+    },
+    "fig5_front_wins_shared_b": {
+      "kind": "exact",
+      "value": 4,
+      "note": "DIGITISED points"
+    },
+    "shared_ratio_a_413": {
+      "kind": "bound",
+      "value": 1.388454638263727,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
+    },
+    "shared_ratio_a_346": {
+      "kind": "bound",
+      "value": 5.199842941829492,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
+    },
+    "shared_front_ratio_a_413": {
+      "kind": "bound",
+      "value": 1.0818712349158566,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
+    },
+    "shared_front_ratio_a_346": {
+      "kind": "bound",
+      "value": 5.1544542719092385,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
+    },
+    "shared_ratio_b_413": {
+      "kind": "bound",
+      "value": 2.3232300631300236,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
+    },
+    "shared_ratio_b_346": {
+      "kind": "bound",
+      "value": 3.937101225672702,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
+    },
+    "shared_front_ratio_b_413": {
+      "kind": "bound",
+      "value": 2.3224817996189757,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
+    },
+    "shared_front_ratio_b_346": {
+      "kind": "bound",
+      "value": 3.945041083305649,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
+    },
+    "kwfig_low_413": {
+      "kind": "value",
+      "value": 0.4700532914451392,
+      "rtol": 0.002
+    },
+    "kwfig_413": {
+      "kind": "value",
+      "value": 0.5196458881489814,
+      "rtol": 0.002
+    },
+    "kwfig_high_413": {
+      "kind": "value",
+      "value": 0.5425521860223169,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_low_a_413": {
+      "kind": "value",
+      "value": 0.276899020303568,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_low_b_413": {
+      "kind": "value",
+      "value": 0.4933619773008363,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_a_413": {
+      "kind": "value",
+      "value": 0.5249039295256867,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_b_413": {
+      "kind": "value",
+      "value": 0.7353769249080019,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_high_a_413": {
+      "kind": "value",
+      "value": 0.6873240915884545,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_high_b_413": {
+      "kind": "value",
+      "value": 0.8719978149465655,
+      "rtol": 0.002
+    },
+    "kwfig_low_346": {
+      "kind": "value",
+      "value": 0.4760039695013797,
+      "rtol": 0.002
+    },
+    "kwfig_346": {
+      "kind": "value",
+      "value": 0.7084527250972222,
+      "rtol": 0.002
+    },
+    "kwfig_high_346": {
+      "kind": "value",
+      "value": 0.7956358787342248,
+      "rtol": 0.002
+    },
+    "kwfig_t0_346": {
+      "kind": "value",
+      "value": 0.7554286105516896,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_low_a_346": {
+      "kind": "value",
+      "value": 0.7790099433454392,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_low_b_346": {
+      "kind": "value",
+      "value": 0.7125638062460143,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_a_346": {
+      "kind": "value",
+      "value": 1.963629693958581,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_b_346": {
+      "kind": "value",
+      "value": 1.4851558231815205,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_high_a_346": {
+      "kind": "value",
+      "value": 8.068769430591514,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_high_b_346": {
+      "kind": "value",
+      "value": 2.278711142739447,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_t0_a_346": {
+      "kind": "value",
+      "value": 4.112584011155723,
+      "rtol": 0.002
+    },
+    "kwfig_ratio_t0_b_346": {
+      "kind": "value",
+      "value": 1.8979215385921744,
+      "rtol": 0.002
+    },
+    "kwfig_front_a_413": {
+      "kind": "value",
+      "value": 0.8467584274979495,
+      "rtol": 0.002
+    },
+    "kwfig_front_a_346": {
+      "kind": "value",
+      "value": 1.0036379823253982,
+      "rtol": 0.002
+    },
+    "shared_ratio_top_a_413": {
+      "kind": "value",
+      "value": 1.2390266973412856,
+      "rtol": 0.002
+    },
+    "shared_ratio_top_a_346": {
+      "kind": "value",
+      "value": 14.55545338151115,
+      "rtol": 0.002
+    },
+    "shared_gamma_a": {
+      "kind": "value",
+      "value": 0.8589654099938612,
+      "rtol": 0.002
+    },
+    "shared_f_a": {
+      "kind": "value",
+      "value": 0.04943575689295706,
+      "rtol": 0.002
+    },
+    "shared_front_stress_a_413": {
+      "kind": "value",
+      "value": 0.8517858906752083,
+      "rtol": 0.002
+    },
+    "shared_front_stress_a_346": {
+      "kind": "value",
+      "value": 5.1544568748625075,
+      "rtol": 0.002
+    },
+    "shared_ratio_top_b_413": {
+      "kind": "value",
+      "value": 2.2166632449034243,
+      "rtol": 0.002
+    },
+    "shared_ratio_top_b_346": {
+      "kind": "value",
+      "value": 4.102586734925581,
+      "rtol": 0.002
+    },
+    "shared_gamma_b": {
+      "kind": "value",
+      "value": 0.9130344350209356,
+      "rtol": 0.002
+    },
+    "shared_f_b": {
+      "kind": "value",
+      "value": 0.06818793590342806,
+      "rtol": 0.002
+    },
+    "shared_gamma_printed_b": {
+      "kind": "value",
+      "value": 0.6648561677283188,
+      "rtol": 0.002
+    },
+    "shared_f_printed_b": {
+      "kind": "value",
+      "value": 0.3697286825859924,
+      "rtol": 0.002
+    },
+    "shared_front_stress_b_413": {
+      "kind": "value",
+      "value": 2.3167375475862086,
+      "rtol": 0.002
+    },
+    "shared_front_stress_b_346": {
+      "kind": "value",
+      "value": 3.9468523216415106,
+      "rtol": 0.002
+    },
+    "fig5_two_run1": {
+      "kind": "value",
+      "value": 0.06325673898060294,
+      "rtol": 0.002
+    },
+    "fig5_two_run2": {
+      "kind": "value",
+      "value": 0.07876857569081479,
+      "rtol": 0.002
+    },
+    "fig5_two_run3": {
+      "kind": "value",
+      "value": 0.037811804928818936,
+      "rtol": 0.002
+    },
+    "fig5_two_run4": {
+      "kind": "value",
+      "value": 0.07481727435467152,
+      "rtol": 0.002
+    },
+    "fig5_two_run5": {
+      "kind": "value",
+      "value": 0.03205538683885462,
+      "rtol": 0.002
+    },
+    "fig5_uniform_run1": {
+      "kind": "value",
+      "value": 0.16151056818785461,
+      "rtol": 0.002
+    },
+    "fig5_uniform_run2": {
+      "kind": "value",
+      "value": 0.21886055174725094,
+      "rtol": 0.002
+    },
+    "fig5_uniform_run3": {
+      "kind": "value",
+      "value": 0.14665823598358935,
+      "rtol": 0.002
+    },
+    "fig5_uniform_run4": {
+      "kind": "value",
+      "value": 0.08196263006561422,
+      "rtol": 0.002
+    },
+    "fig5_uniform_run5": {
+      "kind": "value",
+      "value": 0.1124744073453704,
+      "rtol": 0.002
+    },
+    "fig5_front_run1": {
+      "kind": "value",
+      "value": 0.022525470611007417,
+      "rtol": 0.002
+    },
+    "fig5_front_run2": {
+      "kind": "value",
+      "value": 0.026731135471783515,
+      "rtol": 0.002
+    },
+    "fig5_front_run3": {
+      "kind": "value",
+      "value": 0.07599963813626293,
+      "rtol": 0.002
+    },
+    "fig5_front_run4": {
+      "kind": "value",
+      "value": 0.08084143258614698,
+      "rtol": 0.002
+    },
+    "fig5_front_run5": {
+      "kind": "value",
+      "value": 0.05123437824529814,
       "rtol": 0.002
     }
   },
@@ -523,14 +967,14 @@
       "cylinder instead of sphere, pellet and limit laws"
     ],
     "c7_phi": [
-      "activity at half poisoning with phi_B = 6 instead of 5"
+      "sensitivity: activity at half poisoning with phi_B = 6 instead of 5"
     ],
     "c7_uniform": [
-      "activity at half poisoning with phi_B = 6 instead of 5",
+      "sensitivity: activity at half poisoning with phi_B = 6 instead of 5",
       "no diffusion resistance for the reactant (both ends 0.5, so no crossing)"
     ],
     "c7_sharp": [
-      "activity at half poisoning with phi_B = 6 instead of 5",
+      "sensitivity: activity at half poisoning with phi_B = 6 instead of 5",
       "no diffusion resistance for the reactant (both ends 0.5, so no crossing)"
     ],
     "c8_front_min": [
@@ -556,7 +1000,7 @@
     ],
     "c15_change": [
       "D_J,inf 1000 times smaller",
-      "insensitivity tested with D_J/1000 instead of D_J/100"
+      "sensitivity: insensitivity tested with D_J/1000 instead of D_J/100"
     ],
     "r5_rmsJ_two_413": [
       "panels of Fig. 3 as captioned",
@@ -564,53 +1008,53 @@
     ],
     "r5_rmsB_two_413": [
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fa_two_413": [
       "panels of Fig. 3 as captioned",
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fb_two_413": [
       "panels of Fig. 3 as captioned",
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_rmsJ_uniform_413": [
       "panels of Fig. 3 as captioned"
     ],
     "r5_rmsB_uniform_413": [
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fa_uniform_413": [
       "panels of Fig. 3 as captioned",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fb_uniform_413": [
       "panels of Fig. 3 as captioned",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_rmsJ_shell_413": [
       "D_J,inf 1000 times smaller",
-      "density 1000 instead of 1500 kg/m3",
+      "sensitivity: density 1000 instead of 1500 kg/m3",
       "panels of Fig. 3 as captioned"
     ],
     "r5_rmsB_shell_413": [
       "D_J,inf 1000 times smaller",
-      "density 1000 instead of 1500 kg/m3",
-      "P_H = P in the main reaction"
+      "sensitivity: density 1000 instead of 1500 kg/m3",
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fa_shell_413": [
       "D_J,inf 1000 times smaller",
-      "density 1000 instead of 1500 kg/m3",
+      "sensitivity: density 1000 instead of 1500 kg/m3",
       "panels of Fig. 3 as captioned",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fb_shell_413": [
       "D_J,inf 1000 times smaller",
-      "density 1000 instead of 1500 kg/m3",
+      "sensitivity: density 1000 instead of 1500 kg/m3",
       "panels of Fig. 3 as captioned",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_rmsJ_two_346": [
       "panels of Fig. 3 as captioned",
@@ -618,59 +1062,59 @@
     ],
     "r5_rmsB_two_346": [
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fa_two_346": [
       "panels of Fig. 3 as captioned",
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fb_two_346": [
       "panels of Fig. 3 as captioned",
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_rmsJ_uniform_346": [
       "panels of Fig. 3 as captioned"
     ],
     "r5_rmsB_uniform_346": [
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fa_uniform_346": [
       "panels of Fig. 3 as captioned",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fb_uniform_346": [
       "panels of Fig. 3 as captioned",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_rmsJ_shell_346": [
       "D_J,inf 1000 times smaller",
-      "density 1000 instead of 1500 kg/m3",
+      "sensitivity: density 1000 instead of 1500 kg/m3",
       "panels of Fig. 3 as captioned"
     ],
     "r5_rmsB_shell_346": [
       "D_J,inf 1000 times smaller",
-      "density 1000 instead of 1500 kg/m3",
-      "P_H = P in the main reaction"
+      "sensitivity: density 1000 instead of 1500 kg/m3",
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fa_shell_346": [
       "D_J,inf 1000 times smaller",
-      "density 1000 instead of 1500 kg/m3",
+      "sensitivity: density 1000 instead of 1500 kg/m3",
       "panels of Fig. 3 as captioned",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "r5_Fb_shell_346": [
       "D_J,inf 1000 times smaller",
-      "density 1000 instead of 1500 kg/m3",
+      "sensitivity: density 1000 instead of 1500 kg/m3",
       "panels of Fig. 3 as captioned",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "fresh_exit_413": [
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "fresh_exit_346": [
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "thio_uniform_413": [
       "panels of Fig. 3 as captioned"
@@ -687,7 +1131,7 @@
     "free_kw_a_413": [
       "panels of Fig. 3 as captioned",
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "free_kw_both_a_413": [
       "panels of Fig. 3 as captioned",
@@ -696,7 +1140,7 @@
     "free_kw_b_413": [
       "panels of Fig. 3 as captioned",
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "free_kw_both_b_413": [
       "panels of Fig. 3 as captioned",
@@ -708,12 +1152,20 @@
     "free_cap_b_413": [
       "panels of Fig. 3 as captioned",
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
+    ],
+    "free_exit_413": [
+      "panels of Fig. 3 as captioned",
+      "sensitivity: P_H = P in the main reaction"
+    ],
+    "free_activity_413": [
+      "panels of Fig. 3 as captioned",
+      "sensitivity: P_H = P in the main reaction"
     ],
     "free_kw_a_346": [
       "panels of Fig. 3 as captioned",
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "free_kw_both_a_346": [
       "panels of Fig. 3 as captioned",
@@ -722,7 +1174,7 @@
     "free_kw_b_346": [
       "panels of Fig. 3 as captioned",
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
     ],
     "free_kw_both_b_346": [
       "panels of Fig. 3 as captioned",
@@ -734,7 +1186,33 @@
     "free_cap_b_346": [
       "panels of Fig. 3 as captioned",
       "two-type model with gamma = f = 1 (one type)",
-      "P_H = P in the main reaction"
+      "sensitivity: P_H = P in the main reaction"
+    ],
+    "free_exit_346": [
+      "panels of Fig. 3 as captioned",
+      "sensitivity: P_H = P in the main reaction"
+    ],
+    "free_activity_346": [
+      "panels of Fig. 3 as captioned",
+      "sensitivity: P_H = P in the main reaction"
+    ],
+    "refit_two_a_413": [
+      "panels of Fig. 3 as captioned"
+    ],
+    "refit_two_b_413": [
+      "panels of Fig. 3 as captioned"
+    ],
+    "refit_two_a_346": [
+      "panels of Fig. 3 as captioned"
+    ],
+    "refit_two_b_346": [
+      "panels of Fig. 3 as captioned"
+    ],
+    "refit_fresh_b_413": [
+      "panels of Fig. 3 as captioned"
+    ],
+    "refit_fresh_b_346": [
+      "panels of Fig. 3 as captioned"
     ],
     "c12_min": [
       "two-type model with gamma = f = 1 (one type)"
@@ -781,6 +1259,89 @@
     "c13_346": [
       "two-type model with gamma = f = 1 (one type)"
     ],
+    "fig5_uniform_worse_printed": [
+      "two-type model with gamma = f = 1 (one type)",
+      "axes of Fig. 5 exchanged"
+    ],
+    "fig5_front_wins_printed": [
+      "two-type model with gamma = f = 1 (one type)",
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_uniform_worse_shared_a": [
+      "axes of Fig. 5 exchanged"
+    ],
+    "fig5_front_wins_shared_a": [
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_uniform_worse_shared_b": [
+      "axes of Fig. 5 exchanged"
+    ],
+    "fig5_front_wins_shared_b": [
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_two_run1": [
+      "two-type model with gamma = f = 1 (one type)",
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_two_run2": [
+      "two-type model with gamma = f = 1 (one type)",
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_two_run3": [
+      "two-type model with gamma = f = 1 (one type)",
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_two_run4": [
+      "two-type model with gamma = f = 1 (one type)",
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_two_run5": [
+      "two-type model with gamma = f = 1 (one type)",
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_uniform_run1": [
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_uniform_run2": [
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_uniform_run3": [
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_uniform_run4": [
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_uniform_run5": [
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_front_run1": [
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_front_run2": [
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_front_run3": [
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_front_run4": [
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
+    "fig5_front_run5": [
+      "axes of Fig. 5 exchanged",
+      "poisoned instead of free fraction in Fig. 5"
+    ],
     "c14_spread": [
       "Da kept at its printed value over phi_J 0.5 to 20"
     ],
@@ -791,17 +1352,238 @@
       "12 exposures instead of 96 at the best points"
     ],
     "spline_change": [
-      "benzene table with 5 nodes instead of 24"
+      "benzene table with 5 nodes instead of 16"
     ],
     "read_ii_skipped_413": [
-      "coarse reading scan: points left out above phi_B = 100"
+      "sensitivity: coarse reading scan, points left out above phi_B = 100"
     ],
     "read_ii_skipped_346": [
-      "coarse reading scan: points left out above phi_B = 100"
+      "sensitivity: coarse reading scan, points left out above phi_B = 100"
+    ],
+    "kwfig_sign_413": [
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_sign_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4"
+    ],
+    "kwfig_front_b_413": [
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_front_b_346": [
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_points_413": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate"
+    ],
+    "kwfig_points_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate"
+    ],
+    "kwfig_turned_a_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_turned_b_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_low_413": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_413": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_high_413": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_low_a_413": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_low_b_413": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_a_413": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_b_413": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_high_a_413": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_high_b_413": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_low_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_high_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_t0_346": [
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_low_a_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_low_b_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_a_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_b_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_high_a_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_high_b_346": [
+      "free fraction instead of the activity of Fig. 4 in the fresh rate",
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_t0_a_346": [
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_ratio_t0_b_346": [
+      "adsorption term left out of the fresh rate from Figs. 2 and 4",
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_front_a_413": [
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "kwfig_front_a_346": [
+      "sensitivity: fresh rate as printed instead of from Figs. 2 and 4"
+    ],
+    "shared_ratio_a_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_ratio_a_346": [
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_front_ratio_a_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_front_ratio_a_346": [
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_ratio_b_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_ratio_b_346": [
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_front_ratio_b_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_front_ratio_b_346": [
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_ratio_top_a_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_ratio_top_a_346": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_gamma_a": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_f_a": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_front_stress_a_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_front_stress_a_346": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_ratio_top_b_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_ratio_top_b_346": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_gamma_b": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_f_b": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_gamma_printed_b": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_f_printed_b": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_front_stress_b_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
+    ],
+    "shared_front_stress_b_346": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "the same, and two types at the rate of the lowest point"
     ]
   },
   "rows": {
-    "defined": 20,
-    "recorded": 20
+    "defined": 27,
+    "recorded": 27
   }
 }

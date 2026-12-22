@@ -32,7 +32,7 @@ columns:
   - {name: quantity, unit: "-", description: "Phi or Phi_c"}
   - {name: time_min, unit: "min", description: "time on stream"}
   - {name: value, unit: "-", description: "activity"}
-use: "Shown in no figure and scored in no claim; kept with the other reads of the same paper."
+use: "Phi, with the exit benzene of Fig. 2, gives the rate on the fresh catalyst (R6); Phi_c only in a break row."
 redistribution_basis: >
   Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
   covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -3382,7 +3382,9 @@ models:
       of sites to benzene hydrogenation on nickel poisoned by thiophene. One resolved pellet
       model holds the uniform and the shell limit and shows where each applies. Coupled to
       their stirred reactor, with diffusion of the reactant, it tests whether a poison front
-      can explain what the authors explain with a second type of site.
+      can replace the second type of site. The runs favour two types, but the constants of the
+      two types depend on the rate of the fresh catalyst, for which the paper's own table and
+      figures give different values.
     section: B
     status: planned
     tier: T1

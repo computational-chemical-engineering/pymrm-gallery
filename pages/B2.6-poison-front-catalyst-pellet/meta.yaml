@@ -33,7 +33,7 @@ origin_not_consulted:
     note: "Not on disk; cited by the paper for the two limit cases."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 161
+runtime_seconds: 120
 datasets:
   - markos1987-fig2-benzene.csv
   - markos1987-fig3-thiophene.csv
@@ -48,6 +48,7 @@ validation:
   - "a time march of the original two-field system against the reduced equation"
   - "the uniform and the shell limit with their error laws"
   - "the best points of the scan with the cells and the exposures doubled"
+  - "Fig. 5 (five runs) scored without exit curve or poison rate"
   - "each claim has a break row that moves it"
 
 adds: >
@@ -55,11 +56,13 @@ adds: >
   paper's reactor. pymrm supplies the finite-volume operators, newton, NumJac, checks.find_roots and checks.observed_orders.
 
 agreement: >
-  With the printed constants of the main reaction and the printed capacity, one type of sites with a front fits the
-  digitised exit curves less well than the two-type model; with the rate constant of the main reaction free, uniform poisoning of
-  one type comes close to it. The ratios are printed on the page and checked by CI.
+  With the printed rate law, one type of sites with a front fits the digitised exit curves less well than the two-type
+  model. At the fresh rate that Figs. 2 and 4 of the paper imply, two types with one refitted pair of site constants for both
+  runs fit better than one type, at 413 K in one weighting only slightly better than a front. With the printed site constants
+  one type fits better at 413 K and worse at 346 K. The ratios are printed on the page and checked by CI.
 
 caveats: >
   All measurements are digitised from figures, and only two of the five runs have exit curves. The paper prints no catalyst
   density, no hydrogen pressure and no benzene diffusivity: the first matters for the printed shell only, the second is scored
-  in two readings, the third is a scanned ratio. The verdict thresholds were set after planning runs had shown the values.
+  in two readings, the third is a scanned ratio. Table 3 and the measured activities disagree on the rate of the fresh
+  catalyst, and the site constants depend on it. The verdict thresholds were set after planning runs had shown the values.

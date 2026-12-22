@@ -31,7 +31,7 @@ columns:
   - {name: temperature_K, unit: "K", description: "temperature of the run (Table 2)"}
   - {name: Phi, unit: "-", description: "activity from the reaction rate, Eq. 49"}
   - {name: Phi_c, unit: "-", description: "free fraction from the adsorbed amount, Eq. 25"}
-use: "Shown beside the models (R6), not scored."
+use: "Scored for all five runs and shown beside the models (R6)."
 redistribution_basis: >
   Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
   covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
