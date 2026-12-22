@@ -1,0 +1,37 @@
+dataset_id: srinivasan2004-fig8-lines
+title: "Fig. 8 of Srinivasan and Newman (2004): energy against power, two lines"
+status: partial
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads, not data tables."
+source:
+  authors: ["Srinivasan, V.", "Newman, J."]
+  year: 2004
+  title: "Discharge Model for the Lithium Iron-Phosphate Electrode"
+  container: "Journal of The Electrochemical Society 151(10), A1517-A1529"
+  doi: 10.1149/1.1785012
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "twofold enlargement of 300 ppi; 1 px = 0.8 % in power and 0.17 % in energy"
+  figure: "Fig. 8, p. A1525 (PDF page 10): the line of the present cell and the line for 52 nm without ohmic resistance"
+  tool: "by eye on a twofold enlargement of the 300 ppi render, axes from the printed ticks"
+  procedure: >
+    Points read by eye on the logarithmic axes; the present cell at its measured symbols, which the line
+    meets.
+  operator: "builder (Claude Opus 5.6, assisted)"
+  date: 2026-12-22
+  estimated_error: "2 % in power, 1 % in energy"
+  completeness: "four points of one line and six of the other; the lines for 26 and 13 nm and for one size are left out"
+conditions: >
+  MODEL lines per square metre of electrode.
+columns:
+  - {name: line, unit: "-", description: "which line"}
+  - {name: power_W_m2, unit: "W/m2", description: "mean power"}
+  - {name: energy_Wh_m2, unit: "Wh/m2", description: "energy"}
+use: "an extra comparison for the runs with and without ohmic resistance"
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
