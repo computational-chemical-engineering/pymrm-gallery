@@ -498,7 +498,7 @@ structural and now supports nothing.
 | `B2.2` Froment–Bischoff coking | The profile diagnostic gets an amplitude; 3 printed claims corrected | Voorhies exponents 0.38–0.7 provably unreachable by parallel-exponential (≥ 1) |
 | `B3.2` Grain model | The quasi-steady model is **exactly integrable** (not in the paper) | E.P./ℓ = √(6X(θ)), lag Δ = 1/4 + g/30; diffuse zone 0.295 cm from printed constants |
 | `C1.1` LHHW (Hougen & Watson) | A 1946 worksheet error diagnosed: one corrupted Σ(R·p_S) behind 8 rows | ±8.44 % is 16.9 % in rate space; d vs h structurally inseparable at this design |
-| `C1.3` Mars–van Krevelen | **Every number is SO₂**; the aromatic side the mechanism is named for has none | the authors' own discussion disclaims mechanistic proof; converter split 23.6:76.4 vs 23:77 |
+| `C1.3` Mars–van Krevelen | **Every tabulated number is SO₂**; the aromatic rate constants are in figures only | the authors' own discussion disclaims mechanistic proof; converter split 23.6:76.4 vs 23:77 |
 | `C2.10` Froment o-xylene | Hot spots reproduced; the padded bracket unpadded | 2-D runaway 0.008 °C *outside* the paper's bracket — reported, not padded; covers `D3.4` |
 | `H1.9` M–S membrane mixture | Data discriminate decisively between models and agree with neither | Funke +4.3 %, Bakker 3.38×; without exchange terms 31× low |
 
