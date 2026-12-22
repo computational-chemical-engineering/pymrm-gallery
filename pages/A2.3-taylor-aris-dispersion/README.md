@@ -1,12 +1,25 @@
 # A2.3: Taylor–Aris dispersion
 
-Shear plus molecular diffusion produces spreading that looks exactly like
-diffusion but is thousands of times faster and, counter-intuitively, gets
-*slower* as the solute diffuses faster.
+**A slug of solute in laminar tube flow ends up spreading as if by diffusion, but
+the variance of the slug takes much longer to follow that law than its growth rate
+suggests. At a centreline Peclet number of 50, for a slug released evenly over the
+cross-section, the variance grows at 95 % of Taylor's rate or more from
+`τ = tD/a²` = 0.20 <!-- claim: tau_settle_5pct_modal --> on. The variance itself,
+which is what a lumped dispersion coefficient predicts, is then still 30 %
+<!-- claim: variance_short_at_rate_5pct_modal --> short, and comes within 5 % only
+from `τ` = 1.24 <!-- claim: tau_variance_5pct_modal -->, 18.2
+<!-- claim: variance_5pct_equilibration_times --> radial equilibration times. A lumped
+axial dispersion coefficient applied from the inlet of a laminar tube therefore needs
+a residence time of tens of equilibration times.**
+
+At high Peclet number the dispersion coefficient is far larger than the molecular
+diffusivity, and it gets *smaller* as the solute diffuses faster.
 
 - **Structures:** `S3` (1-D steady BVP), `S6` (2-D PDE)
 - **Reference:** Taylor (1953), Proc. R. Soc. Lond. A 219(1137) 186–203,
-  doi:10.1098/rspa.1953.0139
+  doi:10.1098/rspa.1953.0139. The sum `D + k` is Aris's (1956, Proc. R. Soc. Lond. A
+  235, 67–77); the transient modal series is Barton's (1983, J. Fluid Mech. 126,
+  205–218), as given by Vedel & Bruus (2012, J. Fluid Mech. 691, 95–122), the text read
 - **Source of the page:** `index.py` (paired with `index.ipynb`); model code in
   `model.py` (`closure`, the homogenisation closure; `Slug` and `run_history`,
   the 2-D transient with per-step moments and settling roots), tested by
@@ -16,7 +29,8 @@ diffusion but is thousands of times faster and, counter-intuitively, gets
 
 ## Agreement
 
-Two independent routes to Taylor's Eq. 25, `k = a²u₀²/(192 D)`:
+Two independent routes to Taylor's Eq. 25, `k = a²u₀²/(192 D)`; the 2-D route is compared
+with `D + k`:
 
 | Route | Result |
 |---|---|
@@ -27,8 +41,12 @@ Two independent routes to Taylor's Eq. 25, `k = a²u₀²/(192 D)`:
 
 Against the paper: Taylor's worked capillary run recomputes to 0.04 %
 <!-- claim: taylor_k_rel_err --> in `k` and 0.38 % <!-- claim: taylor_D_rel_err -->
-in the diffusivity it implies, and that value, 5.98e-6 cm²/s, lies inside the
-4.35e-6 to 1.50e-5 range Furth & Ullmann measured independently.
+in the diffusivity it implies, 5.98e-6 <!-- claim: taylor_D_inferred --> cm²/s. Two
+further runs in the same 0.0252 cm tube give 7.85e-6 <!-- claim: taylor_D_eq42 -->
+(Eq. 42, printed "0.79 × 10⁻⁵") and 8.02e-6 <!-- claim: taylor_D_eq43 --> (Eq. 43, printed
+"0.80 × 10⁻⁵"). All three lie inside the range "0.435 × 10⁻⁵ to 1.5 × 10⁻⁵" that Furth &
+Ullmann measured between 0.01 g/ml and infinite dilution. That range is the
+concentration dependence of `D`, not a scatter, so this alone is a loose test.
 
 ## Watch the velocity convention
 
@@ -38,22 +56,27 @@ gives an answer four times too small, the commonest way to get this wrong.
 
 ## What the page adds
 
-Taylor bounded when his result applies (wait "much longer than" the radial
-equilibration time `a²/(3.83²D)`) but left it as an inequality. The modal series
-of the closure, derived on the page, gives the time after which the variance
-growth rate stays within a band of Taylor's value:
+Taylor states when his result applies as an inequality: a time of flow long compared
+with the radial equilibration time `a²/(3.83²D)`. The page evaluates the known transient
+series of the closure and checks it with the 2-D simulation. It answers two different
+questions, for a slug released evenly over the cross-section at Pe = 50:
 
-| band | τ = tD/a² | equilibration times |
+| band | the growth rate only: within the band from τ | the variance itself: within the band from τ |
 |---|---|---|
-| ±10 % | 0.1498 <!-- claim: tau_settle_10pct_modal --> | 2.20 |
-| ±5 % | 0.1970 <!-- claim: tau_settle_5pct_modal --> | 2.89 |
-| ±3 % | 0.2318 <!-- claim: tau_settle_3pct_modal --> | 3.40 |
-| ±2 % | 0.2594 <!-- claim: tau_settle_2pct_modal --> | 3.80 |
-| ±1 % | 0.3066 <!-- claim: tau_settle_1pct_modal --> | 4.50 |
+| ±10 % | 0.1498 <!-- claim: tau_settle_10pct_modal --> | 0.619 <!-- claim: tau_variance_10pct_modal --> |
+| ±5 % | 0.1970 <!-- claim: tau_settle_5pct_modal --> | 1.238 <!-- claim: tau_variance_5pct_modal --> |
+| ±3 % | 0.2318 <!-- claim: tau_settle_3pct_modal --> | 2.064 <!-- claim: tau_variance_3pct_modal --> |
+| ±2 % | 0.2594 <!-- claim: tau_settle_2pct_modal --> | 3.096 <!-- claim: tau_variance_2pct_modal --> |
+| ±1 % | 0.3066 <!-- claim: tau_settle_1pct_modal --> | 6.191 <!-- claim: tau_variance_1pct_modal --> |
 
-close to `ln(A/b)/3.83²` with `A` = 0.9014 <!-- claim: modal_amplitude --> at
+The variance keeps the start-up deficit: its shortfall fades only as
+`k/(D + k)/(15 τ)`. The simulation, extrapolated in Δz, gives 0.620
+<!-- claim: tau_variance_10pct_sim --> for the ±10 % variance time; the tighter
+variance bands rest on the series.
+
+The rate times are close to `ln(A/b)/3.83²` with `A` = 0.9014 <!-- claim: modal_amplitude --> at
 Pe = 50: each factor e of accuracy costs one equilibration time. The 2-D pymrm
-simulation reproduces these once its upwind numerical-dispersion floor (1.114 %
+simulation reproduces the rate times once its upwind numerical-dispersion floor (1.114 %
 <!-- claim: numerical_dispersion_floor_n3200 --> of the rate at `n_z = 3200`,
 equal to its closed form `Pe Δz/8 / (1 + Pe²/192)` to the radial error of the
 24-cell grid) is removed: the corrected times lie 0.58 %
@@ -69,10 +92,12 @@ the 2-D transient (`construct_grad`, `construct_div`, `construct_convflux_upwind
 ## Honest limits
 
 Data tier 2, and the comparison is indirect: Taylor's raw concentration profiles
-are not transcribed, only his worked inference and the independently measured
-range it is checked against. His second inferred value (Eq. 42) is left out
-because the tube radius for those runs is not stated beside the calculation, and
-back-solving it implies a different tube.
+are not transcribed, only his worked inferences and the independently measured
+range they are checked against. `D` changes with concentration over the runs, and the
+model takes it constant.
+
+The slug is only nearly symmetric: its skewness is 0.28 <!-- claim: skewness_tau0.2 -->
+at τ = 0.2 and 0.20 <!-- claim: skewness_tau1 --> at τ = 1, and fades as `τ^(-1/2)`.
 
 The direct simulation uses first-order upwind; its numerical dispersion is
 measured, checked against a closed form and removed from the settling times by a
@@ -130,3 +155,20 @@ No PDF needed: the dataset is a committed CSV.
   conditions let upwind carry `u' C` through the two end faces; mass was
   conserved because the slug never reached them. The ends now carry no flux,
   which moves no published number.
+- 2026-12-22: stated that "a lumped axial dispersion coefficient becomes safe once
+  the residence time is a few radial diffusion times" and that this is "not an
+  order-of-magnitude margin". The settling times behind it are those of the growth rate
+  of the variance. The variance itself, which a lumped coefficient predicts, is still
+  30 % <!-- claim: variance_short_at_rate_5pct_modal --> short when the rate is within
+  5 %, and is within 5 % only from τ = 1.24 <!-- claim: tau_variance_5pct_modal -->,
+  18.2 <!-- claim: variance_5pct_equilibration_times --> equilibration times.
+- 2026-12-22: stated that the second inferred value (Eq. 42) is left out "because the
+  tube radius for those runs is not stated beside the calculation, and back-solving it
+  implies a different tube". Eq. 42 prints the radius, 0.0252 cm, the same tube; Eqs. 42
+  and 43 recompute to 7.85e-6 <!-- claim: taylor_D_eq42 --> and 8.02e-6
+  <!-- claim: taylor_D_eq43 --> cm²/s.
+- 2026-12-22: the Reuse section advised to "Swap `velocity_deviation` for a turbulent
+  profile, an annulus or a packed-bed velocity distribution" in the closure. The closure
+  mixes radially by a constant molecular `D`, so that holds for laminar profiles only
+  (an annulus also needs its own faces and weights); turbulent flow and packed beds need
+  the radial profile of the eddy diffusivity or radial dispersion coefficient.
