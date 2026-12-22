@@ -7667,10 +7667,10 @@ models:
     description: >
       Achenbach's adiabatic planar solid oxide fuel cell with methane reforming in the fuel channel, rebuilt
       as three coupled temperature fields under one uniform cell voltage. The ohmic resistance, which the paper
-      does not print, is read off its cross-flow maps as one curve of temperature; with it the cell is run in co-
-      and counter-flow and set against the paper's performance table and isotherms, a scan shows which statements
-      do not rest on the unprinted thermal inputs, and the voltage order in the rebuilt cell is traced to the
-      temperature dependence of the resistances.
+      does not print, is fitted by an Arrhenius curve to resistance estimates from its cross-flow maps; with it the
+      cell is run in co- and counter-flow for comparison with the paper's performance table and isotherms. The scan
+      reports which results hold in every tested case, and freezing the temperature dependence of the resistances
+      (their Arrhenius factors) removes the rebuilt cell's counter-flow lead.
     section: J
     status: planned
     tier: T1
