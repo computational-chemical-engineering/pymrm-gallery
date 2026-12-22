@@ -7683,7 +7683,7 @@ models:
       doi: 10.1016/j.electacta.2008.05.067
     predicts: [cell voltage during charge and discharge, state of charge of the tanks, discharge time and coulombic efficiency against flow rate and porosity, reaction distribution in the electrodes]
     pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, BlockLayout, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
-    data: {tier: 4, method: digitised, status: partial, note: "Measured voltages of Figs. 2 and 8, drawn curves and contour maps digitised by the planner"}
+    data: {tier: 4, method: digitised, status: partial, note: "Measured voltages of Figs. 2 and 8, drawn curves and contour maps digitised for this page"}
     note: >
       Read in full from the page images (300 ppi). The proton diffusivity in the electrolyte, the units of the maps, the
       flow rate of Fig. 11 and the end criterion of a discharge are not printed; every reading is scored. The 131 mV shift

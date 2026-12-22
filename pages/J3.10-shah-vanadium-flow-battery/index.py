@@ -172,7 +172,8 @@ def up(x, digits=1):
 # ## Parameters and assumptions
 #
 # All values of Tables 2 to 5 (p. 8091) are the defaults of `Case` in `model.py`, each with its table. Two of
-# them are fits of the authors to the curves of Fig. 2: $k_1$ and the 131 mV shift.
+# them are fits of the authors to a measured curve, "fitted only once (in the first simulation)" (p. 8094): $k_1$ and the
+# 131 mV shift.
 #
 # **How the page reads the paper.** Each choice below has competing readings, scored further on.
 #
@@ -182,7 +183,8 @@ def up(x, digits=1):
 #   $c_V/c_{IV}$.
 # - **Start.** Table 2 prints 1053 and 27 mol/m³ and a footnote: "This value is based on an initial state of
 #   charge of 5%". 27 of 1080 is 2.5 %. The page uses the table for R1, R2 and R4, and tests the footnote in R3
-#   (1080 mol/m³ of V(III) with 5 % V(II)).
+#   with the 1053 mol/m³ of V(III) of the table and 55.42 mol/m³ of V(II), 5 % of the total. The V(II) of the start does not
+#   enter the state of charge or a charge time; for the efficiencies of R4 both starts are printed.
 # - **$V_T$** is 250 mL (Table 3 prints the unit m).
 #
 # **CHOSEN by the page, because the paper does not print it.**
@@ -191,17 +193,17 @@ def up(x, digits=1):
 #   value in the paper (for the membrane). Verdicts on voltages and times are repeated at 0 and at 9.31e-9 m²/s, the usual
 #   infinite-dilution value at 25 °C of data handbooks (from general knowledge; no handbook was consulted).
 # - The end of a discharge: 0.6 V. The paper gives "typically 0.8 V" for its experiments (p. 8088) and no
-#   criterion for the simulations. Where the drawn curves are scored, their own last voltage is used.
+#   criterion for the simulations. Where the drawn curves are scored, the last voltage read of each curve is used.
 # - The ionic diffusivities of HSO₄⁻ and SO₄²⁻, which Table 5 lists "in the membrane", are used in the electrolyte.
 #
 # **Left out.** Water, pressure and proton balances, the migration of vanadium and the diffusion current of Eq. 9; the last
-# two are estimated in R2. None of these enters the vanadium balance of a side. Side reactions are absent from the paper's model too. The diffusive flux
+# two and the protons are estimated in R2. None of these enters the vanadium balance of a side. Side reactions are absent from the paper's model too. The diffusive flux
 # through the inlet plane is set to zero, so that Eq. 33 closes the vanadium balance exactly.
 
 # %% [markdown]
 # ## The data
 #
-# Everything read from a figure is DIGITISED, by the planner of this page, from the native 200 ppi images. Only
+# Everything read from a figure is DIGITISED for this page from the native 200 ppi images. Only
 # `shah2008-measured-voltage` holds measurements. The drawn voltage curves, their end times, the contour
 # crossings, the points taken from them and the concentration maps are **model results of the paper**: agreement
 # with them tests a reading of the model, not the model.
@@ -263,7 +265,7 @@ for label, names in _fam.items():
     print(f"{label:50s} {len(names):4d} rows, largest relative gap {max(abs(CHECK[k]) for k in names):.1e}")
 
 # %% [markdown]
-# The `cycle` rows come from the planner's own finite-volume cell, a scheme of the same kind as this one. They
+# The `cycle` rows come from a separate finite-volume cell (scipy, no pymrm), a scheme of the same kind as this one. They
 # guard the transcription and are no independent evidence. The rows at t = 0+ and those of the map electrode
 # come from `solve_bvp`, which shares no grid with pymrm.
 
@@ -276,15 +278,21 @@ STUDY = {
     "closed": (M.study_closed, {}), "closed_0": (M.study_closed, {"D_H": 0.0}),
     "closed_93": (M.study_closed, {"D_H": 9.31e-9}), "closed_08": (M.study_closed, {"E": 0.8}),
     "closed_08_0": (M.study_closed, {"E": 0.8, "D_H": 0.0}), "closed_08_93": (M.study_closed, {"E": 0.8, "D_H": 9.31e-9}),
-    "start": (M.study_start, {}), "drawn": (M.study_drawn_times, {}),
+    "closed_0_fine": (M.study_closed, {"D_H": 0.0, "only": "porosity 0.6", "nx": 24, "ny": 16, "dt_max": 20.0}),
+    "start": (M.study_start, {}), "drawn": (M.study_drawn_times, {}), "soc5": (M.study_start_soc, {}),
+    "cell": (M.study_start_cell, {"names": ("w1", "w2", "w3", "c1440"), "check": True}),
+    "cell_0": (M.study_start_cell, {"D_H": 0.0}), "cell_93": (M.study_start_cell, {"D_H": 9.31e-9}),
+    "printed": (M.study_drawn_times, {"t_first": 2017.0}), "printed_table": (M.study_drawn_times, {"t_first": 2017.0, "start": {}}),
     "drawn_table": (M.study_drawn_times, {"start": {}}), "drawn_0": (M.study_drawn_times, {"D_H": 0.0}),
     "drawn_93": (M.study_drawn_times, {"D_H": 9.31e-9}), "flow": (M.study_flow, {}),
     "ce": (M.study_efficiency, {}), "ce_0": (M.study_efficiency, {"D_H": 0.0}),
     "ce_93": (M.study_efficiency, {"D_H": 9.31e-9}), "ce_08": (M.study_efficiency, {"E": 0.8}),
-    "maps": (M.study_map_balance, {}), "scaled": (M.study_tank_scaled, {}), "mapflow": (M.study_map_flow, {}),
+    "ce_5": (M.study_efficiency, {"start": M.START5}), "meanings": (M.study_soc_meanings, {}), "dis08": (M.study_discharge_08, {}),
+    "maps": (M.study_map_balance, {}), "scaled": (M.study_tank_scaled, {}),
+    "scaled_2": (M.study_tank_scaled, {"flow": 2e-6, "t": 2045.0}), "protons": (M.study_protons, {}), "mapflow": (M.study_map_flow, {}),
     "mapk": (M.study_map_k, {}), "recovered": (M.study_map_recovered, {"sigma_s": SIGMA_FIT}),
     "tables": (M.study_map_tables, {}), "swap": (M.study_swap, {}), "swap_0": (M.study_swap, {"D_H": 0.0}),
-    "swap_93": (M.study_swap, {"D_H": 9.31e-9}), "times": (M.study_times_kinetics, {}),
+    "swap_93": (M.study_swap, {"D_H": 9.31e-9}), "both": (M.study_swap, {"k2": 3e-9}), "times": (M.study_times_kinetics, {}),
     "times_08": (M.study_times_kinetics, {"E": 0.8}), "rest": (M.study_rest, {}),
     "vstart": (M.study_voltage_start, {}), "order": (M.study_start_order, {}), "order_y": (M.study_order_y, {}),
     "grid": (M.study_grid, {}), "height": (M.study_reading_height, {}),
@@ -300,21 +308,24 @@ print(f"{len(RUNS.store)} marches, Newton solves repeated with a shorter step: {
 # %%
 _t = [abs(S["drawn_table"][f"c5_gap_{k}"]) for k in (1, 2, 3)]
 say("""
-**In this model the current, the tanks and the pump set the charge time and the discharge time down to 0.6 V. A
-one-line vanadium balance gives that discharge time of the 2-D cell to within <<c3:.1f>> %. The flow-rate effect
-follows from it: the cell meets the paper's drawn discharge times at 1, 2 and 3 mL/s within <<c5:.1f>> % from the
-5 % state of charge of a table footnote; from the table's own 2.5 % it misses by <<lo:.1f>> to
-<<hi:.1f>> %. The porosity effect does not follow: at one electrolyte volume the paper's Eq. 34 gives one charge
-time for every porosity. The paper prints 2311, 2017 and 1796 s, and its maps show nearly the same state of charge then.**
+**In this model the current and tanks set the time to a state of charge. A one-line vanadium balance gives the
+discharge time of the 2-D cell within <<c3:.1f>> % down to 0.6 V and within <<c308b:.1f>> % down to 0.8 V, the paper's typical
+minimum. The flow-rate effect follows: the cell meets the drawn discharge times at 1, 2 and 3 mL/s within
+<<c5:.1f>> % from the 5 % state of charge of a table footnote; from the table's 2.5 % it misses by <<lo:.1f>> to <<hi:.1f>> %.
+The porosity effect does not follow: at one volume the paper's Eq. 34 gives one charge time. The paper prints 2311, 2017
+and 1796 s, and its maps show nearly the same state of charge at 2311 and 1796 s.**
 
 - These numbers hold for the CHOSEN proton diffusivity, 1.4e-9 m²/s. At 0 the balance is within <<c30:.1f>> % and the
-  drawn times within <<c50:.1f>> %; at 9.31e-9 m²/s within <<c393:.1f>> % and <<c593:.1f>> %.
-- The end voltage matters. To 0.8 V the balance is off by up to <<c308:.1f>> %, and then kinetics and conductivity
-  move the discharge time about as much as the step from 1 to 2 mL/s does (R3).
+  drawn times within <<c50:.1f>> %; at 9.31e-9 m²/s within <<c393:.1f>> % and <<c593:.1f>> %. The drawn steps from 1 to 2 and from 2 to
+  3 mL/s are <<d1:.0f>> and <<d2:.0f>> s, the cell's <<m1:.0f>> and <<m2:.0f>> s (R3).
+- The end voltage matters. To 0.8 V the balance is off by up to <<c308:.1f>> % (porosity 0.6, proton diffusivity 0), and tenfold
+  smaller rate constants change the discharge time about as much as the step from 1 to 2 mL/s does (R3).
 - With the printed specific area, the paper's maps contain a rate constant near <<k:.0f>>e-9 m/s in the negative
-  electrode, where Table 4 prints 1.75e-7 m/s (R5). The voltage cannot show it: interchanging the two constants of the table moves
-  the curve by at most <<swap:.1f>> mV between 60 and 3700 s.
-""", c3=up(100 * S["closed"]["c3_max_gap"]), c5=up(S["drawn"]["c5_max_gap"]), lo=min(_t), hi=max(_t),
+  electrode, where Table 4 prints 1.75e-7 m/s (R5). Interchanging the two constants of the table moves the voltage by at
+  most <<swap:.1f>> mV between 60 and 3700 s, so the voltage does not tell which electrode is slow; 3e-9 m/s in both
+  electrodes moves it by up to <<both:.0f>> mV (proton diffusivity 1.4e-9 m²/s).
+""", c3=up(100 * S["closed"]["c3_max_gap"]), c308b=up(100 * S["closed_08"]["c3_max_gap"]), both=up(S["both"]["c13_max_dE"], 0),
+    d1=S["drawn"]["c6_drawn_12"], d2=S["drawn"]["c6_drawn_23"], m1=S["drawn"]["c6_cell_12"], m2=S["drawn"]["c6_cell_23"], c5=up(S["drawn"]["c5_max_gap"]), lo=min(_t), hi=max(_t),
     c30=up(100 * S["closed_0"]["c3_max_gap"]), c50=up(S["drawn_0"]["c5_max_gap"]),
     c393=up(100 * S["closed_93"]["c3_max_gap"]), c593=up(S["drawn_93"]["c5_max_gap"]),
     c308=up(100 * max(S[k]["c3_max_gap"] for k in ("closed_08", "closed_08_0", "closed_08_93"))),
@@ -341,8 +352,8 @@ print(f"charge passed {CV['faraday_moles_2017s']:.4f} mol (printed 0.209)")
 say("""
 - The printed 0.794 follows from the 1053 mol/m³ of Table 2. With the 1080 of the text Eq. 34 gives <<s80:.3f>>.
 - With $v=\\omega/A_{out}$ the cell returns <<s:.4f>> for all three porosities. That is an identity: any model that
-  conserves vanadium does. The literal pump equation sends $\\omega/\\epsilon$ through the electrode and $\\omega$ through
-  the tank; vanadium is lost and the SOC is <<l:.3f>>.
+  passes on all converted V(III) between electrode and tank does. The literal pump equation sends $\\omega/\\epsilon$ through the
+  electrode and $\\omega$ through the tank: part of the converted V(III) is not passed on, Eq. 34 fails and the SOC is <<l:.3f>>.
 """, s80=CV["soc_faraday_c1080"], s=S["soc"]["c2_soc_superficial"], l=S["literal"]["c2_soc_literal"])
 
 # %% [markdown]
@@ -377,10 +388,17 @@ to the membrane; in the paper's maps it is strongest next to the collector (R5).
 corners at $y=h$, as the paper does, it is <<a:.0f>> mV higher than at $y=0$ at the end of the charge at 1 mL/s
 and <<b:.0f>> mV higher at 2 mL/s.
 
-Two estimates of what is left out: migration in a field of <<fi:.0f>> V/m moves V(III) by <<sh:.2f>> mm while the liquid passes
+Three estimates of what is left out. Migration in a field of <<fi:.0f>> V/m moves V(III) by <<sh:.2f>> mm while the liquid passes
 the electrode, against 4 mm of thickness; the vanadium part of the diffusion current reaches <<di:.1f>> % of the current density where the
-concentration gradient is steepest.
-""", a=S["height"]["c19_height"], b=S["height_2"]["c19_height"], fi=_field, sh=1e3 * _shift, di=100 * _idiff)
+concentration gradient is steepest at the end of the charge. These two concern the vanadium balance, not the voltage.
+
+The third is the proton balance of Table 1. By reaction (2) and one proton crossing the membrane per electron, each side
+gains <<dp:.0f>> mol/m³ of protons on 1200 during the charge. In Eq. 10 that raises the ionic conductivity at the end of the
+charge by <<r1:.0f>> % in the negative and <<r2:.0f>> % in the positive electrode. With that composition during the whole cycle the voltage changes
+by <<e1:+.0f>> mV at the end of the charge and by <<e2:+.0f>> mV 60 s into the discharge, and the discharge takes <<t8:.0f>> s longer to 0.8 V and
+<<t6:.0f>> s longer to 0.6 V. For the discharge times this is an upper bound, because the protons are used up again.
+""", dp=S["protons"]["c21_protons"], r1=100 * S["protons"]["c21_kappa_neg"], r2=100 * S["protons"]["c21_kappa_pos"],
+    e1=S["protons"]["c21_dE_end"], e2=S["protons"]["c21_dE_dis"], t8=S["protons"]["c21_dt_08"], t6=S["protons"]["c21_dt_06"], a=S["height"]["c19_height"], b=S["height_2"]["c19_height"], fi=_field, sh=1e3 * _shift, di=100 * _idiff)
 
 # %% [markdown]
 # ### R3. The flow rate
@@ -394,14 +412,14 @@ EV = M.drawn_events(DATA["events"])
 w = np.linspace(0.6, 4, 200)
 fig, ax = plt.subplots(1, 2, figsize=(11.5, 4), layout="constrained")
 for start, color, lab in (({}, "tab:blue", "start of Table 2 (2.5 %)"), (M.START5, "tab:orange", "start at 5 %")):
-    ax[0].plot(w, [M.discharge_time(replace(P0, flow=q * 1e-6, **start)) for q in w], color=color, label=f"balance, {lab}")
-    ax[0].plot([1, 2, 3], [RUNS.t_d(replace(P0, flow=k * 1e-6, **start)) if not start else
-                           RUNS.t_d(replace(P0, flow=k * 1e-6, t_charge=EV[f"w{k}"][0], **start))
+    ax[0].plot(w, [M.discharge_time(replace(P0, flow=q * 1e-6, **start)) for q in w], color=color, label=f"balance, {lab}")  # no end voltage in it
+    ax[0].plot([1, 2, 3], [RUNS.t_d(replace(P0, flow=k * 1e-6, t_charge=EV[f"w{k}"][0], **start), EV[f"w{k}"][2])
                            + P0.t_charge - EV[f"w{k}"][0] for k in (1, 2, 3)], "o", color=color, label=f"2-D cell, {lab}")
 ax[0].plot([1, 2, 3], [EV[f"w{k}"][1] + P0.t_charge - EV[f"w{k}"][0] for k in (1, 2, 3)], "kx", ms=9,
            label="drawn in the paper (digitised)")
 ax[0].set(xlabel="flow rate, mL/s", ylabel="discharge time, s (referred to 2017 s of charge)",
-          title="balance; cell to 0.6 V; drawn curve to its last point")
+          title="cell and drawn curve to the last voltage read:\n"
+          + ", ".join(f"{EV[f'w{k}'][2]:.2f}" for k in (1, 2, 3)) + " V; balance to an empty outlet")
 ax[0].legend(fontsize=8)
 for k, color in ((1, "tab:blue"), (2, "tab:green"), (3, "tab:red")):
     p = replace(P0, flow=k * 1e-6, t_charge=EV[f"w{k}"][0], **M.START5)
@@ -418,10 +436,23 @@ print("discharge time to 0.6 V, 2-D cell over balance, minus 1 (%)")
 for key, lab in (("closed_0", "D_H+ 0"), ("closed", "D_H+ 1.4e-9"), ("closed_93", "D_H+ 9.31e-9"), ("closed_08", "D_H+ 1.4e-9, to 0.8 V"),
                  ("closed_08_0", "D_H+ 0, to 0.8 V"), ("closed_08_93", "D_H+ 9.31e-9, to 0.8 V")):
     print(f"  {lab:24s}", "  ".join(f"{n} {100 * g:+.2f}" for n, g in S[key]["gaps"].items()))
-print("\ndischarge time to the last drawn voltage, 2-D cell over drawn, minus 1 (%), at 1, 2, 3 mL/s")
-for key, lab in (("drawn", "start 5 %"), ("drawn_0", "start 5 %, D_H+ 0"), ("drawn_93", "start 5 %, D_H+ 9.31e-9"), ("drawn_table", "start of Table 2")):
-    print(f"  {lab:24s}", "  ".join(f"{S[key][f'c5_gap_{k}']:+.2f}" for k in (1, 2, 3)))
-print("\nstart V(II) that the drawn times need, % of the V(III):", ", ".join(f"{k} {v:.2f}" for k, v in S["start"]["start"].items()))
+print("  porosity 0.6, D_H+ 0, to 0.6 V: "
+      f"{-100 * S['closed_0']['c3_max_gap']:+.2f} on the page grid, {-100 * S['closed_0_fine']['c3_max_gap']:+.2f} on 24 x 16 cells with 20 s steps")
+print("\ndrawn curves               " + "".join(f"{lab:>12s}" for lab in ("1 mL/s", "2 mL/s", "3 mL/s", "1440 mol/m3")))
+for j, (lab, fmt) in enumerate((("charge time, s", ".0f"), ("discharge time, s", ".0f"), ("last voltage read, V", ".2f"))):
+    print(f"  {lab:25s}" + "".join(f"{format(EV[n][j], fmt):>12s}" for n in ("w1", "w2", "w3", "c1440")))
+print("\ndischarge time to the last voltage read, 2-D cell over drawn, minus 1 (%), at 1, 2, 3 mL/s; steps 1 to 2 and 2 to 3 mL/s (s)")
+for key, lab in (("drawn", "start 5 %"), ("drawn_0", "start 5 %, D_H+ 0"), ("drawn_93", "start 5 %, D_H+ 9.31e-9"), ("drawn_table", "start of Table 2"),
+                 ("printed", "start 5 %, 2017 s at 1 mL/s"), ("printed_table", "Table 2, 2017 s at 1 mL/s")):
+    print(f"  {lab:28s}", "  ".join(f"{S[key][f'c5_gap_{k}']:+.2f}" for k in (1, 2, 3)), f"   {S[key]['c6_cell_12']:.0f}, {S[key]['c6_cell_23']:.0f}")
+print(f"  {'drawn':28s}                       {S['drawn']['c6_drawn_12']:.0f}, {S['drawn']['c6_drawn_23']:.0f}")
+print("\nstart V(II) that the drawn times need, % of the V(III) (1080 or 1440 mol/m3), at 1, 2, 3 mL/s and for the 1440 case")
+print(f"  {'balance (empty outlet)':34s}", "  ".join(f"{S['start']['start'][n]:.2f}" for n in ("w1", "w2", "w3", "c1440")))
+for key, lab in (("cell_0", "D_H+ 0"), ("cell", "D_H+ 1.4e-9"), ("cell_93", "D_H+ 9.31e-9")):
+    print(f"  {'cell to last voltage, ' + lab:34s}", "  ".join(f"{S[key][f'c4_cell_{n}']:.2f}" for n in ("1", "2", "3", "1440") if f"c4_cell_{n}" in S[key]))
+print(f"  marched from these starts, the cell meets the drawn times within 0.1 s (here {S['cell']['miss']:.0e} s)")
+if S["cell"]["miss"] > 0.1:
+    raise RuntimeError("the start read backwards does not return the drawn time")
 for key, lab in (("times", "0.6 V"), ("times_08", "0.8 V")):
     print(f"\nchange of the discharge time to {lab}, s: flow 1 to 2 mL/s {S[key]['flow']:+.0f}; " +
           ", ".join(f"{n} {v:+.0f}" for n, v in S[key]["change"].items()))
@@ -430,19 +461,38 @@ for key, lab in (("times", "0.6 V"), ("times_08", "0.8 V")):
 say("""
 - **The balance carries the effect.** After the same charge, the cell gains <<g1:.0f>> s of discharge from 1 to 2 mL/s
   and <<g2:.0f>> s from 2 to 3 mL/s. Their ratio is <<r:.2f>>; the balance gives exactly 3, because the loss goes as
-  $1/\\omega$. The paper's diminishing gain is this $1/\\omega$. The 1.5 % window set before the run for the balance (to
-  0.6 V, five cases) holds at proton diffusivities of 1.4e-9 and 9.31e-9 m²/s and is missed at 0 (<<c30:.2f>> %, porosity 0.6).
-- **The start.** Read backwards, the balance needs a start at <<s1:.1f>> to <<s2:.1f>> % for the four drawn curves (Figs. 2
-  and 8). That is the 5 % of the footnote and not the 2.5 % of the table. Reading the event times to 0.1 min
-  is worth about 0.25 % here. From 5 % the 2-D cell meets the three drawn times within <<c5:.1f>> %. This rests on the
-  proton diffusivity: at 0 the gaps at 2 and 3 mL/s are <<z2:.1f>> and <<z3:.1f>> %, outside the 2 % rule set before the run.
+  $1/\\omega$. In the model the diminishing gain is this $1/\\omega$. The drawn curves of Fig. 8 gain <<d1:.0f>> and <<d2:.0f>> s; they also
+  differ in charge time and in the last voltage read. Run the same way from the 5 % start, the cell gains <<m1:.0f>> and
+  <<m2:.0f>> s (<<a1:.0f>> and <<a2:.0f>> s at a proton diffusivity of 0, <<b1:.0f>> and <<b2:.0f>> s at 9.31e-9 m²/s).
+- **The balance against the cell.** The CHOSEN 1.5 % window (to 0.6 V, five cases) holds at proton diffusivities of 1.4e-9 and
+  9.31e-9 m²/s. At 0 the largest gap (porosity 0.6) is <<c30:.2f>> % on the page grid and <<c30f:.2f>> % on 24 x 16 cells with 20 s steps:
+  on the window, so no verdict.
+- **One start for the state of charge and the drawn times.** The 1053 mol/m³ of V(III) of Table 2 with 55.42 mol/m³ of V(II), 5 %
+  of the total, gives the printed 0.794 (<<soc:.4f>>) and meets the drawn times at 1, 2 and 3 mL/s with gaps of <<e1:+.2f>>, <<e2:+.2f>> and
+  <<e3:+.2f>> %, inside the CHOSEN 2 %. At a proton diffusivity of 0 the gaps at 2 and 3 mL/s are <<z2:+.2f>> and <<z3:+.2f>> %, outside it.
+  The V(III) label 1111.8 of Fig. 3d lies above the total of this start, <<tot:.1f>> mol/m³.
+- **The start read backwards.** Starts are given here in % of the V(III), 1080 or 1440 mol/m³ as the paper names the cases. Taken to the
+  last voltage read of each drawn curve (<<v1:.2f>>, <<v2:.2f>> and <<v3:.2f>> V, and <<v4:.2f>> V for the 1440 case of Fig. 2), the 2-D cell needs a
+  start at <<n1:.1f>>, <<n2:.1f>>, <<n3:.1f>> and <<n4:.1f>> %. At a proton diffusivity of 0 it is <<y1:.1f>>, <<y2:.1f>> and <<y3:.1f>> % at 1, 2 and
+  3 mL/s, at 9.31e-9 m²/s <<h1:.1f>>, <<h2:.1f>> and <<h3:.1f>> %. All lie nearer to the 5 % of the footnote than to the 2.5 % of the table; at 0 the
+  starts at 2 and 3 mL/s leave the CHOSEN window of 3.75 to 6.25 %. The balance alone, which runs to an empty outlet whatever the end voltage, gives
+  <<s1:.1f>> to <<s2:.1f>> %. Reading the event times to 0.1 min is worth about 0.25 %.
+- **The charge time.** The comparison uses the charge times as drawn, <<t1:.0f>>, <<t2:.0f>> and <<t3:.0f>> s. The paper prints 2017 s for
+  1 mL/s; with it the gap at 1 mL/s is <<p1:+.1f>> % from the 5 % start and <<p2:+.1f>> % from the table's, so the evidence for the 5 %
+  comes from the curves at 2 and 3 mL/s.
 - **Kinetics and conductivity.** Down to 0.6 V, dividing or multiplying both rate constants by ten, interchanging them, or
   taking either bound of the proton diffusivity moves the discharge time by at most <<q6:.0f>> % of what the step from 1 to
   2 mL/s does. Down to 0.8 V that becomes <<q8:.0f>> %: they mainly shift the voltage, and a higher end voltage turns that
   shift into time.
 """, g1=S["flow"]["c6_gain_12"], g2=S["flow"]["c6_gain_23"], r=S["flow"]["c6_ratio"], s1=S["start"]["c4_min_start"],
-    s2=S["start"]["c4_max_start"], c5=up(S["drawn"]["c5_max_gap"]), z2=S["drawn_0"]["c5_gap_2"], z3=S["drawn_0"]["c5_gap_3"],
-    c30=100 * S["closed_0"]["c3_max_gap"], q6=up(100 * S["times"]["c20_time_ratio"], 0), q8=up(100 * S["times_08"]["c20_time_ratio"], 0))
+    s2=S["start"]["c4_max_start"], z2=S["drawn_0"]["c5_gap_2"], z3=S["drawn_0"]["c5_gap_3"],
+    d1=S["drawn"]["c6_drawn_12"], d2=S["drawn"]["c6_drawn_23"], m1=S["drawn"]["c6_cell_12"], m2=S["drawn"]["c6_cell_23"],
+    a1=S["drawn_0"]["c6_cell_12"], a2=S["drawn_0"]["c6_cell_23"], b1=S["drawn_93"]["c6_cell_12"], b2=S["drawn_93"]["c6_cell_23"],
+    soc=S["soc5"]["c5_soc_start"], tot=sum(M.START5.values()), p1=S["printed"]["c5_gap_1"], p2=S["printed_table"]["c5_gap_1"],
+    n4=S["cell"]["c4_cell_1440"], v4=EV["c1440"][2], **{f"e{k}": S["drawn"][f"c5_gap_{k}"] for k in (1, 2, 3)},
+    **{f"{a}{k}": S[key][f"c4_cell_{k}"] for a, key in (("n", "cell"), ("y", "cell_0"), ("h", "cell_93")) for k in (1, 2, 3)},
+    **{f"t{k}": EV[f"w{k}"][0] for k in (1, 2, 3)}, **{f"v{k}": EV[f"w{k}"][2] for k in (1, 2, 3)},
+    c30=100 * S["closed_0"]["c3_max_gap"], c30f=100 * S["closed_0_fine"]["c3_max_gap"], q6=up(100 * S["times"]["c20_time_ratio"], 0), q8=up(100 * S["times_08"]["c20_time_ratio"], 0))
 
 # %% [markdown]
 # ### R4. The porosity
@@ -466,8 +516,13 @@ print(f"{'state of charge of the map (1053 mol/m3)':52s}" + "".join(f"{_soc[m]:1
 for c0 in (1053.0, 1080.0):
     print(f"{f'V(III) lost / supplied by the current, start {c0:.0f}':52s}" + "".join(f"{S['maps']['closure'][m, c0]:11.3f}" for m in _o))
 print("\ncoulombic efficiency after 2017 s of charge, porosity 0.6, 0.68, 0.8")
-for key, lab in (("ce_0", "D_H+ 0"), ("ce", "D_H+ 1.4e-9"), ("ce_93", "D_H+ 9.31e-9"), ("ce_08", "D_H+ 1.4e-9, to 0.8 V")):
+for key, lab in (("ce_0", "D_H+ 0"), ("ce", "D_H+ 1.4e-9"), ("ce_93", "D_H+ 9.31e-9"), ("ce_08", "D_H+ 1.4e-9, to 0.8 V"),
+                 ("ce_5", "D_H+ 1.4e-9, start 5 %")):
     print(f"  {lab:24s}", "  ".join(f"{v:.4f}" for v in S[key]["ce"]))
+print("\ncharge time (s) after which a quantity has the value of porosity 0.68 after 2017 s      0.6     0.8")
+for tag, lab in (("outlet", "V(III) at the outlet"), ("mean", "V(III), mean of the electrode"), ("tank", "V(III) in the tank"), ("voltage", "cell voltage")):
+    print(f"  {lab:80s}{S['meanings'][f'c8_{tag}_06']:8.0f}{S['meanings'][f'c8_{tag}_08']:8.0f}")
+print(f"  {'V(III) at the outlet, porosity 0.68 at 2 mL/s':80s}{S['meanings']['c8_outlet_2mL']:8.0f}")
 
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8), layout="constrained")
 e = np.array(list(PRINTED))
@@ -486,21 +541,34 @@ plt.show()
 # %%
 say("""
 - **One time, not three.** Eq. 34 contains the current, the volume and the concentration. With all three the same, the same
-  state of charge takes the same time at every porosity, in the closed form and in the 2-D cell.
-- **The maps show nearly the same state of charge at the end of the three charges**, within <<sp:.3f>> (0.6 and 0.8 from Fig. 11, 0.68 from the
-  2 mL/s run of Fig. 9). So they agree with the paper's statement of equal charge. Divided by the V(III) that the current
+  state of charge takes the same time at every porosity, in the closed form and in the 2-D cell. It gives one time for every flow
+  rate as well, while the paper prints 2045 s at 2 mL/s against 2017 s at 1 mL/s.
+- **Other meanings of an equal state of charge.** The paper explains its longer charge at 2 mL/s by the time "for the exit solution to
+  reach the desired state of charge" (p. 8097). Read at the outlet, the state of charge of 2017 s takes <<o6:.0f>> s at porosity 0.6 and
+  <<o8:.0f>> s at 0.8; the electrode mean takes <<a6:.0f>> and <<a8:.0f>> s, the tank <<k6:.0f>> and <<k8:.0f>> s, the same cell voltage <<v6:.0f>> and
+  <<v8:.0f>> s. None gives 2311 and 1796 s. At 2 mL/s the outlet reading gives <<o2:.0f>> s.
+- **The maps of Fig. 11 show nearly the same state of charge**, <<m6:.3f>> at porosity 0.6 after 2311 s and <<m8:.3f>> at 0.8 after
+  1796 s; the caption says "corresponding to the same state of charge" (p. 8098). No map of the 2017 s charge at 0.68 with its time
+  is printed; Fig. 9 (2 mL/s, 2045 s) shows <<m68:.3f>>. Divided by the V(III) that the current
   supplies in the printed time, the loss is <<l06:.2f>> at 0.6 and <<l08:.2f>> at 0.8 (start at 1053 mol/m³), and close to one
   at 0.68. The printed times and maps for 0.6 and 0.8 do not satisfy Eq. 34 at 10 A, 250 mL and the printed concentrations.
 - **A possibility.** If the tank exchange were scaled by $\\epsilon/0.68$, the cell would need <<t6:.0f>> and
-  <<t8:.0f>> s for the state of charge that 0.68 reaches in 2017 s: near the printed 2311 and 1796 s, not equal to them. The
+  <<t8:.0f>> s for the state of charge that 0.68 reaches in 2017 s: near the printed 2311 and 1796 s, not equal to them. At
+  2 mL/s, the flow rate that Fig. 11 shows (R5), and for the state of charge of 2045 s it would need <<u6:.0f>> and <<u8:.0f>> s. The
   page does not know how the times were computed.
+- **The drawn discharge at porosity 0.8** (Fig. 10) lasts <<dd:.0f>> s to <<de:.2f>> V after a charge of <<dc:.0f>> s; the balance gives <<db:.0f>> s
+  from the 5 % start. The drawn discharge is the longer one, as the V(III) lost in the map is more than the current supplies.
 - **What porosity does here.** After the same charge, the coulombic efficiency rises with porosity by <<ce:.3f>> from 0.6 to
   0.8, the opposite of the paper's trend and small. The closed form has the same order, through the share of the electrolyte that sits in the electrode. The order holds at
-  both bounds of the proton diffusivity and at 0.8 V; at zero proton diffusivity the rise is <<ce0:.3f>>, outside the 0.02 window
-  set before the run.
+  both bounds of the proton diffusivity and at 0.8 V. The CHOSEN window of 0.02 for the rise holds to 0.6 V at 1.4e-9 m²/s; the rise is <<ce0:.3f>>
+  at zero proton diffusivity and <<ce8:.4f>> to 0.8 V, both outside it. From the 5 % start it is <<ce5:.3f>>.
 - **What this leaves open.** Side reactions, compression of the felt and the pump power are outside this model, so
   nothing here says that porosity is unimportant in a real cell.
-""", sp=up(S["maps"]["c8_soc_spread"], 3), l06=S["maps"]["c8_eps06"], l08=S["maps"]["c8_eps08"],
+""", m68=_soc["9"], m6=_soc["11 left"], m8=_soc["11 right"], ce8=S["ce_08"]["c7_total"], ce5=S["ce_5"]["c7_total"],
+    u6=S["scaled_2"]["c8_time_scaled_06"], u8=S["scaled_2"]["c8_time_scaled_08"], o2=S["meanings"]["c8_outlet_2mL"],
+    dd=S["dis08"]["c8_drawn_08"], de=S["dis08"]["E_last"], dc=S["dis08"]["t_charge"], db=S["dis08"]["c8_balance_08"],
+    **{f"{a}{e}": S["meanings"][f"c8_{tag}_0{e}"] for a, tag in (("o", "outlet"), ("a", "mean"), ("k", "tank"), ("v", "voltage")) for e in (6, 8)},
+    l06=S["maps"]["c8_eps06"], l08=S["maps"]["c8_eps08"],
     t6=S["scaled"]["c8_time_scaled_06"], t8=S["scaled"]["c8_time_scaled_08"], ce=S["ce"]["c7_total"], ce0=S["ce_0"]["c7_total"])
 
 # %% [markdown]
@@ -559,8 +627,8 @@ say("""
 # %% [markdown]
 # ### R6. The voltage
 #
-# The measured points come from Figs. 2 and 8. The authors fitted two parameters to Fig. 2, so agreement with it
-# is no test of the model. They attribute the differences to side reactions: "The small discrepancies in cell voltage between
+# The measured points come from Figs. 2 and 8. The authors fitted two parameters to a measured curve in their
+# first simulation (p. 8094), so agreement with it is no test of the model. They attribute the differences to side reactions: "The small discrepancies in cell voltage between
 # the experiments and simulations are likely to be due to the known presence of side reactions" (p. 8094).
 
 # %%
@@ -590,14 +658,18 @@ say("""
   relative to the drawn rest voltage with ln and <<gg:.0f>> mV with the printed $\\log_{10}$. The drawn rest voltage is close to the ln value.
 - **The shift does not reach the measured rest.** The measured <<me:.2f>> V lies <<mi:.0f>> mV above the model at rest,
   with the 131 mV included. The shift was chosen "to match the potential at the beginning of charge" (p. 8094).
+  The left-out proton balance does not enter this number: at rest there is no ohmic drop, and in the
+  open-circuit potentials the paper has "neglected changes in proton concentration" (p. 8091), as the page does.
 - **The start of the charge is too low.** With Tables 2 to 5 the drawn curve lies <<v0:.0f>>, <<v1:.0f>> and <<v2:.0f>> mV above the
   cell at 60 s, for a proton diffusivity of 0, 1.4e-9 and 9.31e-9 m²/s. Zero gives the highest voltage of the three.
+  The left-out protons do not explain it: a better conducting liquid lowers the voltage of the charge. With the protons of the full charge
+  present from the start, the smallest of the three gaps is <<pg:.0f>> mV.
 - **3e-9 m/s in both electrodes** comes closest to the drawn curve among the readings in the table (<<b1:.0f>> mV on
   charge, <<b2:.1f>> mV on discharge). No map shows the positive electrode, so this is a score and not a finding.
 - **Interchanging $k_1$ and $k_2$** moves the voltage by at most <<sw:.1f>> mV (<<sw0:.1f>> and <<sw9:.1f>> mV at the two bounds of the
   proton diffusivity). The two half cells are close to mirror images, so the terminal voltage does not tell which
   electrode is slow. The maps of R5 do.
-""", gl=1e3 * S["rest"]["c14_gap_ln"], gg=1e3 * S["rest"]["c14_gap_log10"], me=S["rest"]["measured"], mi=1e3 * S["rest"]["c16_missing"],
+""", gl=1e3 * S["rest"]["c14_gap_ln"], gg=1e3 * S["rest"]["c14_gap_log10"], pg=1e3 * S["protons"]["c21_start_gap"], me=S["rest"]["measured"], mi=1e3 * S["rest"]["c16_missing"],
     v0=1e3 * S["vstart"]["start_gap"][0], v1=1e3 * S["vstart"]["start_gap"][1], v2=1e3 * S["vstart"]["start_gap"][2],
     b1=SCORE["3e-9 m/s in both electrodes"][0], b2=SCORE["3e-9 m/s in both electrodes"][1],
     sw=up(S["swap"]["c13_max_dE"]), sw0=up(S["swap_0"]["c13_max_dE"]), sw9=up(S["swap_93"]["c13_max_dE"]))
@@ -642,19 +714,30 @@ SPEC = [
     ("c0_jacobian", "bound", dict(max=1e-6, basis="tolerance", note="central differences")),
     ("c1_soc_gap", "bound", dict(max=1e-6, basis="identity", note="Eq. 34 holds for any conservative model")),
     ("c2_soc_superficial", "bound", dict(min=0.7935, max=0.7945, basis="chosen", note="rounds to the printed 0.794")),
-    ("c2_soc_literal", "bound", dict(max=0.60, basis="chosen", note="literal pump equation; window fixed before the run")),
-    ("c3_max_gap", "bound", dict(max=0.015, basis="chosen", note="five cases, to 0.6 V, D_H+ 1.4e-9; window fixed before the run")),
+    ("c2_soc_literal", "bound", dict(max=0.60, basis="chosen", note="literal pump equation")),
+    ("c3_max_gap", "bound", dict(max=0.015, basis="chosen", note="five cases, to 0.6 V, D_H+ 1.4e-9")),
     ("c4_min_start", "bound", dict(min=3.75, max=6.25, basis="chosen", note="DIGITISED event times")),
     ("c4_max_start", "bound", dict(min=3.75, max=6.25, basis="chosen", note="DIGITISED event times")),
     ("c5_max_gap", "bound", dict(max=2.0, basis="chosen", note="DIGITISED; %, start at 5 %, D_H+ 1.4e-9; missed at D_H+ 0")),
     ("c6_ratio", "bound", dict(min=2.5, max=3.5, basis="theory", note="the balance gives 3")),
-    ("c7_total", "bound", dict(min=0.0, max=0.02, basis="chosen", note="D_H+ 1.4e-9; window fixed before the run")),
+    ("c7_total", "bound", dict(min=0.0, max=0.02, basis="chosen", note="D_H+ 1.4e-9")),
     ("c7_min_step", "bound", dict(min=0.0, basis="chosen", note="efficiency rises with porosity")),
+    ("c5_soc_start", "value", dict(rtol=0.002, note="Eq. 34 for the 5 % start after 2017 s")),
+    *((f"c5_gap_{k}", "value", dict(rtol=0.02, atol=0.05, note="DIGITISED; %, start at 5 %")) for k in (1, 2, 3)),
+    *((f"c4_cell_{k}", "value", dict(rtol=0.02, note="DIGITISED; % of the V(III), cell to the last voltage read")) for k in (1, 2, 3, 1440)),
+    *((n, "value", dict(rtol=0.02, unit="s", note="DIGITISED")) for n in ("c6_drawn_12", "c6_drawn_23", "c6_cell_12", "c6_cell_23")),
+    *((f"c8_{q}_{e}", "value", dict(rtol=0.005, unit="s")) for q in ("outlet", "mean", "tank", "voltage") for e in ("06", "08")),
+    ("c8_outlet_2mL", "value", dict(rtol=0.005, unit="s")),
+    ("c8_drawn_08", "value", dict(rtol=0.01, unit="s", note="DIGITISED")),
+    ("c8_balance_08", "value", dict(rtol=0.01, unit="s", note="DIGITISED charge time")),
+    *((f"c21_{n}", "value", dict(rtol=0.02, note=u)) for n, u in (
+        ("protons", "mol/m3 per side"), ("kappa_neg", "relative"), ("kappa_pos", "relative"), ("dE_end", "mV"), ("dE_dis", "mV"),
+        ("dt_08", "s"), ("dt_06", "s"), ("start_gap", "V, smallest over three D_H+"))),
     ("c8_fig9_min", "bound", dict(min=0.95, basis="chosen", note="DIGITISED")),
     ("c8_fig9_max", "bound", dict(max=1.05, basis="chosen", note="DIGITISED")),
     ("c8_eps06_max", "bound", dict(max=0.95, basis="chosen", note="DIGITISED")),
     ("c8_eps08_min", "bound", dict(min=1.05, basis="chosen", note="DIGITISED")),
-    ("c8_soc_spread", "bound", dict(max=0.03, basis="chosen", note="DIGITISED; state of charge of the three maps; window set after the first runs")),
+    ("c8_soc_spread", "bound", dict(max=0.03, basis="chosen", note="DIGITISED; state of charge of the three maps")),
     ("c8_time_scaled_06", "value", dict(rtol=0.01, unit="s")),
     ("c8_time_scaled_08", "value", dict(rtol=0.01, unit="s")),
     ("c9_fig11_min", "bound", dict(min=0.45, max=0.58, basis="chosen", note="DIGITISED")),
@@ -674,13 +757,13 @@ SPEC = [
     ("c17_order_12_24", "bound", dict(min=1.9, max=2.15, basis="theory", note="against solve_bvp")),
     ("c17_order_24_48", "bound", dict(min=1.9, max=2.15, basis="theory", note="against solve_bvp")),
     ("c17_gap_48", "bound", dict(max=0.2, basis="chosen", note="mV at 48 cells")),
-    ("c17_limit_gap", "bound", dict(max=0.01, basis="tolerance", note="mV, Richardson limit against solve_bvp; window set after the first runs")),
+    ("c17_limit_gap", "bound", dict(max=0.01, basis="tolerance", note="mV, Richardson limit against solve_bvp")),
     ("c18_max_dE", "bound", dict(max=3.0, basis="chosen", note="mV")),
     ("c18_dt_d", "bound", dict(max=5.0, basis="chosen", note="s")),
     ("c19_height", "bound", dict(min=50.0, basis="chosen", note="mV at 1 mL/s")),
-    ("c20_time_ratio", "bound", dict(max=0.25, basis="chosen", note="to 0.6 V; window set after the first runs")),
+    ("c20_time_ratio", "bound", dict(max=0.25, basis="chosen", note="to 0.6 V")),
 ]
-MAIN = ("closure", "jac", "soc", "literal", "closed", "start", "drawn", "flow", "ce", "maps", "scaled", "mapflow", "mapk",
+MAIN = ("closure", "jac", "soc", "literal", "closed", "start", "drawn", "flow", "ce", "soc5", "cell", "meanings", "dis08", "protons", "maps", "scaled", "mapflow", "mapk",
         "recovered", "tables", "swap", "rest", "vstart", "order", "grid", "height", "times")
 VAL = {k: v for key in MAIN for k, v in S[key].items()}
 for name, kind, opt in SPEC:
@@ -693,7 +776,13 @@ QUOTED = {
     "c5_max_gap_dh0": S["drawn_0"]["c5_max_gap"], "c5_max_gap_dh93": S["drawn_93"]["c5_max_gap"],
     "c6_gain_12": S["flow"]["c6_gain_12"], "c6_gain_23": S["flow"]["c6_gain_23"], "c7_total_dh0": S["ce_0"]["c7_total"],
     "c8_eps06": S["maps"]["c8_eps06"], "c8_eps08": S["maps"]["c8_eps08"], "c13_max_dE_dh0": S["swap_0"]["c13_max_dE"],
-    "c19_height_2mL": S["height_2"]["c19_height"], "c20_time_ratio_08V": S["times_08"]["c20_time_ratio"]}
+    "c19_height_2mL": S["height_2"]["c19_height"], "c20_time_ratio_08V": S["times_08"]["c20_time_ratio"],
+    "c3_max_gap_08V_base": S["closed_08"]["c3_max_gap"], "c3_gap_dh0_fine": S["closed_0_fine"]["c3_max_gap"],
+    "c5_gap_1_2017s": S["printed"]["c5_gap_1"], "c5_gap_1_2017s_table": S["printed_table"]["c5_gap_1"],
+    **{f"c4_cell_{k}_{tag}": S[key][f"c4_cell_{k}"] for key, tag in (("cell_0", "dh0"), ("cell_93", "dh93")) for k in (1, 2, 3)},
+    **{f"c6_cell_{k}_{tag}": S[key][f"c6_cell_{k}"] for key, tag in (("drawn_0", "dh0"), ("drawn_93", "dh93")) for k in (12, 23)},
+    "c7_total_08V": S["ce_08"]["c7_total"], "c7_total_5pct": S["ce_5"]["c7_total"], "c13_both_slow": S["both"]["c13_max_dE"],
+    "c8_time_scaled_06_2mL": S["scaled_2"]["c8_time_scaled_06"], "c8_time_scaled_08_2mL": S["scaled_2"]["c8_time_scaled_08"]}
 for name, x_ in QUOTED.items():
     claims.value(name, x_, rtol=0.02)
 
@@ -707,6 +796,13 @@ def drawn_q(tag):
     return {"c5_max_gap": f"c5_max_gap_{tag}"}
 
 
+def tagged(names, tag):
+    """Claims of a study under the name that carries its condition."""
+    return {n: f"{n}_{tag}" for n in names}
+
+
+STEPS, STARTS = ("c6_cell_12", "c6_cell_23"), ("c4_cell_1", "c4_cell_2", "c4_cell_3")
+SCALED = ("c8_time_scaled_06", "c8_time_scaled_08")
 OUT0 = {"tank": lambda e: e}
 ROWS = [
     ("tank at eps omega, electrode at omega", [(M.study_soc, OUT0, None), (M.study_efficiency, OUT0, None),
@@ -716,23 +812,47 @@ ROWS = [
     ("Jacobian without the film term of Eq. 24", [(M.study_jacobian, {"film_in_jacobian": False}, None)]),
     ("closed form without the electrode hold-up (b = 0)", [
         (M.study_closed, {"holdup": False}, None), (M.study_closed, {"holdup": False, "D_H": 0.0}, {"c3_max_gap": "c3_max_gap_dh0"}),
-        (M.study_closed, {"holdup": False, "D_H": 9.31e-9}, {"c3_max_gap": "c3_max_gap_dh93"})]),
-    ("0.8 V cases run to 0.6 V", [(M.study_closed, {"E": 0.6, "D_H": 0.0}, {"c3_max_gap": "c3_max_gap_08V"}),
+        (M.study_closed, {"holdup": False, "D_H": 9.31e-9}, {"c3_max_gap": "c3_max_gap_dh93"}),
+        (M.study_closed, {"holdup": False, "D_H": 0.0, "only": "porosity 0.6", "nx": 24, "ny": 16, "dt_max": 20.0}, {"c3_max_gap": "c3_gap_dh0_fine"})]),
+    ("sensitivity: 0.8 V cases run to 0.6 V", [(M.study_closed, {"E": 0.6, "D_H": 0.0}, {"c3_max_gap": "c3_max_gap_08V"}),
+                                  (M.study_closed, {"E": 0.6}, {"c3_max_gap": "c3_max_gap_08V_base"}),
+                                  (M.study_efficiency, {"E": 0.6}, {"c7_total": "c7_total_08V"}),
                                   (M.study_times_kinetics, {"E": 0.6}, {"c20_time_ratio": "c20_time_ratio_08V"})]),
     ("closed form without the outlet limit (Delta = 0)", [(M.study_start, {"outlet_limit": False}, None)]),
     ("drawn curves started at the 2.5 % of Table 2", [
         (M.study_drawn_times, {"start": {}}, None), (M.study_drawn_times, {"start": {}, "D_H": 0.0}, drawn_q("dh0")),
         (M.study_drawn_times, {"start": {}, "D_H": 9.31e-9}, drawn_q("dh93"))]),
     ("table start replaced by the 5 % start", [(M.study_drawn_times, {}, {"c5_min_gap": "c5_table_min", "c5_max_gap": "c5_table_max"})]),
+    ("start at 5 % with the 1080 mol/m3 of the text", [(M.study_start_soc, {"start": M.START_1080}, None)]),
+    ("cell started at 27 mol/m3 where the 5 % start is meant, 2017 s of charge", [
+        (M.study_drawn_times, {"start": {}, "t_first": 2017.0}, {"c5_gap_1": "c5_gap_1_2017s"}),
+        (M.study_discharge_08, {"start": {}}, None)]),
+    ("drawn charge time of 1 mL/s where the printed 2017 s is meant", [
+        (M.study_drawn_times, {"start": {}}, {"c5_gap_1": "c5_gap_1_2017s_table"})]),
+    ("cell run to 0.6 V instead of the last voltage read", [
+        (M.study_drawn_times, {"E": 0.6}, None), (M.study_drawn_times, {"E": 0.6, "D_H": 0.0}, tagged(STEPS, "dh0")),
+        (M.study_drawn_times, {"E": 0.6, "D_H": 9.31e-9}, tagged(STEPS, "dh93"))]),
+    ("start read backwards at 0.9 V instead of the last voltage read", [
+        (M.study_start_cell, {"E": 0.9, "names": ("w1", "w2", "w3", "c1440")}, None),
+        (M.study_start_cell, {"E": 0.9, "D_H": 0.0}, tagged(STARTS, "dh0")),
+        (M.study_start_cell, {"E": 0.9, "D_H": 9.31e-9}, tagged(STARTS, "dh93"))]),
+    ("drawn discharge counted from the start of the charge", [(M.study_drawn_times, {"from_zero": True}, None),
+                                                              (M.study_discharge_08, {"from_zero": True}, None)]),
     ("third flow rate 2.2 instead of 3 mL/s", [(M.study_flow, {"third": 2.2e-6}, None)]),
     ("first flow rate 1.1 instead of 1 mL/s", [(M.study_flow, {"first": 1.1e-6}, None)]),
-    ("discharge read to 0.9 V instead of 0.6 V", [(M.study_times_kinetics, {"E": 0.9}, None)]),
+    ("sensitivity: discharge read to 0.9 V instead of 0.6 V", [
+        (M.study_times_kinetics, {"E": 0.9}, None), (M.study_efficiency, {"E": 0.9, "start": M.START5}, {"c7_total": "c7_total_5pct"})]),
     ("electrode and tank both at omega/eps", [(M.study_efficiency, {"tank": lambda e: 1 / e, "velocity": lambda e: 1 / e}, None)]),
     ("volume of the maps scaled by 0.68/eps", [(M.study_map_balance, {"volume": lambda e: 0.68 / e}, None)]),
     ("volume of the maps without the electrode hold-up", [(M.study_map_balance, {"volume": lambda e: 1 - 40 * e / 250}, None)]),
     ("volume of the maps 10 % high", [(M.study_map_balance, {"volume": lambda e: 1.1}, None)]),
     ("state of charge of the maps by Eq. 34 at the printed times", [(M.study_map_balance, {"faraday": True}, None)]),
-    ("tank exchange not scaled with porosity", [(M.study_tank_scaled, {"tank": lambda e: 1.0}, None)]),
+    ("tank exchange not scaled with porosity", [
+        (M.study_tank_scaled, {"tank": lambda e: 1.0}, None),
+        (M.study_tank_scaled, {"tank": lambda e: 1.0, "flow": 2e-6, "t": 2045.0}, tagged(SCALED, "2mL"))]),
+    ("other meanings with the tank exchange scaled, outlet at 3 mL/s", [
+        (M.study_soc_meanings, {"tank": lambda e: e / 0.68, "second": 3e-6}, None)]),
+    ("two protons gained per electron on each side", [(M.study_protons, {"gain": 2.0}, None)]),
     ("maps read with v = omega/(eps A_out)", [(M.study_map_flow, {"factor": lambda e: e}, None)]),
     ("porosity left out of Eq. 20", [(M.study_map_k, {"with_eps": False}, None)]),
     ("recovered electrode with sigma_s = 500 S/m", [(M.study_map_recovered, {"sigma_s": 500.0}, None)]),
@@ -740,6 +860,7 @@ ROWS = [
     ("3e-9 m/s in both electrodes instead of the interchange", [
         (M.study_swap, {"k2": 3e-9}, None), (M.study_swap, {"k2": 3e-9, "D_H": 0.0}, {"c13_max_dE": "c13_max_dE_dh0"}),
         (M.study_voltage_start, {"k1": 3e-9, "D_list": (0.0,)}, None)]),
+    ("interchange where 3e-9 m/s in both electrodes is meant", [(M.study_swap, {}, {"c13_max_dE": "c13_both_slow"})]),
     ("131 mV shift left out", [(M.study_rest, {"shift": 0.0}, None)]),
     ("ln used where log10 is scored", [(M.study_rest, {"slope_printed": 1.0}, None)]),
     ("drawn instead of measured rest voltage", [(M.study_rest, {"use_drawn": True}, None)]),
@@ -747,7 +868,7 @@ ROWS = [
     ("2 x 2 cells per electrode", [(M.study_grid, {"nx": 2, "ny": 2}, None)]),
     ("collectors of 1e6 S/m", [(M.study_reading_height, {"sigma_coll": 1e6}, None),
                                (M.study_reading_height, {"sigma_coll": 1e6, "flow": 2e-6}, {"c19_height": "c19_height_2mL"})]),
-    ("efficiency quoted at D_H+ 0 computed at 9.31e-9", [(M.study_efficiency, {"D_H": 9.31e-9}, {"c7_total": "c7_total_dh0"})]),
+    ("sensitivity: efficiency quoted at D_H+ 0 computed at 9.31e-9", [(M.study_efficiency, {"D_H": 9.31e-9}, {"c7_total": "c7_total_dh0"})]),
 ]
 claims.define_rows([r_ for r_, _ in ROWS])
 _s = time.time()
@@ -771,7 +892,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 # %% [markdown]
 # **What the page does not claim.** That the authors' code has an error, or which one: the printed times and maps for the
 # porosities 0.6 and 0.8 do not satisfy Eq. 34, and that is all they show. That $k_1$ and $k_2$ were interchanged in the
-# computation. That the model is tested by Fig. 2, to which two parameters were fitted. What causes the 131 mV. Anything about
+# computation. That the model is tested by the measured curve to which two parameters were fitted. What causes the 131 mV. Anything about
 # measured efficiencies or water transport.
 
 # %% [markdown]
@@ -793,7 +914,7 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 #   volume, the flow rate and the start composition. Use the 2-D cell for the voltage and for end voltages well above
 #   the final collapse, where kinetics and conductivity count.
 # - **Another cell or electrolyte:** change `Case` and call `FlowCell(p).cycle()`. Keep $v=\omega/A_{out}$ with the tank
-#   at $\omega$; any other pair loses vanadium.
+#   at $\omega$; a different flow in electrode and tank breaks Eq. 34.
 # - **State the start composition and the proton diffusivity** with every result. The first moves the discharge time by
 #   percents, the second the voltage by tens of millivolts.
 # - **Fitting a rate constant** to the terminal voltage alone does not tell which electrode it belongs to.

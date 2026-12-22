@@ -502,7 +502,8 @@ class FlowCell:
         when E passes ``E_end``. ``stop`` ends it at that time of the charge.
         """
         p, x, t, before = self.p, self.initial(), 0.0, 0.0
-        out = {"t": [], "E": [], "soc": [], "stage": [], "state": {}, "iterations": 0, "retries": 0, "closure": 0.0}
+        out = {"t": [], "E": [], "soc": [], "stage": [], "outlet": [], "mean": [], "tank": [], "state": {},
+               "iterations": 0, "retries": 0, "closure": 0.0}
         stages = [("charge", 1.0, p.t_charge), ("rest", 0.0, p.t_rest), ("discharge", -1.0, np.inf)]
         if stop is not None:
             stages = [("charge", 1.0, stop)]
@@ -512,6 +513,10 @@ class FlowCell:
                 out["E"].append(E)
                 out["soc"].append(self.soc(x))
                 out["stage"].append(k)
+                c3 = self.dx @ self.layout.view(x, "c_neg") * p.c_tot / p.L_t  # V(III) along y, mean over x
+                out["outlet"].append(float(c3[-1]))
+                out["mean"].append(float(c3.mean()))
+                out["tank"].append(float(self.layout.view(x, "tank")[0]) * p.c_tot)
                 out["iterations"] += nit
                 charged = (s, p.t_charge, p.t_charge - s)[k]  # net seconds of charging current
                 expected = p.c_ox - p.current * charged / (F * p.V_T)
@@ -519,7 +524,7 @@ class FlowCell:
             t, before = t + s, sign
             out["retries"] += retries
             out["state"][name] = x
-        for name in ("t", "E", "soc", "stage"):
+        for name in ("t", "E", "soc", "stage", "outlet", "mean", "tank"):
             out[name] = np.array(out[name])
         return out
 
@@ -726,7 +731,8 @@ def fit_maps(data, k=3e-9):
 # ---------------------------------------------------------------- check rows
 
 DH_LIST = {"dh0": 0.0, "dh14": 1.4e-9, "dh93": 9.31e-9}
-START5 = {"c_ox": 1080.0, "c_ch": 56.84}  # 5 % of charge with 1080 mol/m3 of V(III) (footnote of Table 2)
+START5 = {"c_ox": 1053.0, "c_ch": 55.42}  # V(III) of Table 2 with V(II) as 5 % of the total (its footnote)
+START_1080 = {"c_ox": 1080.0, "c_ch": 56.84}  # the 1080 mol/m3 of the text with 5 %; start of the check rows soc5
 
 
 def drawn_events(events):
@@ -747,7 +753,7 @@ def check_cases(data):
              "w3": replace(p, flow=3e-6, t_charge=2045.0), "eps06": replace(p, eps=0.6),
              "eps08": replace(p, eps=0.8), "w2_2017": replace(p, flow=2e-6), "w3_2017": replace(p, flow=3e-6)}
     for k in (1, 2, 3):
-        cases[f"soc5_w{k}"] = replace(p, flow=k * 1e-6, t_charge=ev[f"w{k}"][0], **START5)
+        cases[f"soc5_w{k}"] = replace(p, flow=k * 1e-6, t_charge=ev[f"w{k}"][0], **START_1080)
     return cases
 
 
@@ -877,7 +883,7 @@ class Runs:
             run = cell.cycle(dt_max=dt_max, stop=stop)
             self.iterations += run["iterations"]
             self.retries += run["retries"]
-            if p.tank_factor == p.velocity_factor:  # the readings that lose vanadium are left out
+            if p.tank_factor == p.velocity_factor:  # readings in which Eq. 34 fails are left out
                 self.closure = max(self.closure, run["closure"])
             self.store[key] = cell, run
         return self.store[key]
@@ -916,9 +922,10 @@ def closed_cases(D_H=None):
             "porosity 0.8": replace(p, eps=0.8)}
 
 
-def study_closed(runs, data, holdup=True, D_H=None, E=None):
-    """C3: discharge time of the 2-D cell over the closed form, minus 1."""
-    gap = {k: runs.t_d(q, E) / discharge_time(q, holdup=holdup) - 1 for k, q in closed_cases(D_H).items()}
+def study_closed(runs, data, holdup=True, D_H=None, E=None, only=None, **grid):
+    """C3: discharge time of the 2-D cell over the closed form, minus 1; ``only`` picks one of the cases."""
+    gap = {k: runs.t_d(q, E, **grid) / discharge_time(q, holdup=holdup) - 1
+           for k, q in closed_cases(D_H).items() if only in (None, k)}
     return {"gaps": gap, "c3_max_gap": max(abs(g) for g in gap.values())}
 
 
@@ -931,16 +938,53 @@ def study_start(runs, data, outlet_limit=True):
     return {"start": out, "c4_min_start": min(out.values()), "c4_max_start": max(out.values())}
 
 
-def study_drawn_times(runs, data, start=None, D_H=None):
-    """C5: discharge time to the last drawn voltage against the drawn one, relative gaps in %."""
-    p, ev, gap = Case(), drawn_events(data["events"]), {}
+def study_start_cell(runs, data, D_H=None, E=None, names=("w1", "w2", "w3"), check=False):
+    """C4: start that the 2-D cell needs to meet the drawn time at the last voltage read of each curve.
+
+    In % of the V(III), 1080 or 1440 mol/m3 as the paper names the cases. The discharge time is linear in the V(II) of the
+    start, so two marches per curve fix it; ``check`` marches from the result and returns the largest miss.
+    ``E`` replaces the last voltages.
+    """
+    p, ev, out, miss = Case() if D_H is None else replace(Case(), D_H=D_H), drawn_events(data["events"]), {}, 0.0
+    for name in names:
+        tc, td, E_last = ev[name]
+        high = name == "c1440"
+        q = replace(p, t_charge=tc, flow={"w2": 2e-6, "w3": 3e-6}.get(name, 1e-6), c_ox=1440.0 if high else 1080.0,
+                    E_end=0.55 if high else p.E_end)
+        level = E_last if E is None else E
+        a, b = (65.0, 80.0) if high else (START_1080["c_ch"], 75.0)
+        ta, tb = (runs.t_d(replace(q, c_ch=c), level) for c in (a, b))
+        need = a + (td - ta) * (b - a) / (tb - ta)
+        if check:
+            miss = max(miss, abs(runs.t_d(replace(q, c_ch=need), level) - td))
+        out[f"c4_cell_{name[1:]}"] = 100 * need / q.c_ox
+    return dict(out, miss=miss)
+
+
+def study_drawn_times(runs, data, start=None, D_H=None, E=None, t_first=None, from_zero=False):
+    """C5, C6: discharge time to the last voltage read against the drawn one, relative gaps in %, and the steps in s.
+
+    ``t_first`` replaces the drawn charge time at 1 mL/s and ``E`` the last voltages; ``from_zero`` counts the
+    drawn discharge from the start of the charge (a defect).
+    """
+    p, ev, gap, drawn, cell = Case(), drawn_events(data["events"]), {}, [], []
     p = p if D_H is None else replace(p, D_H=D_H)
     for k in (1, 2, 3):
-        tc, td, E = ev[f"w{k}"]
+        tc, td, E_last = ev[f"w{k}"]
+        drawn.append(td + (tc + p.t_rest if from_zero else 0.0))
+        tc = t_first if k == 1 and t_first else tc
         q = replace(p, flow=k * 1e-6, t_charge=tc, **(START5 if start is None else start))
-        gap[k] = 100 * (runs.t_d(q, E) / td - 1)
+        cell.append(runs.t_d(q, E_last if E is None else E))
+        gap[k] = 100 * (cell[-1] / drawn[-1] - 1)
     out = {f"c5_gap_{k}": g for k, g in gap.items()}
-    return dict(out, c5_max_gap=max(abs(g) for g in gap.values()), c5_min_gap=min(abs(g) for g in gap.values()))
+    return dict(out, c5_max_gap=max(abs(g) for g in gap.values()), c5_min_gap=min(abs(g) for g in gap.values()),
+                c6_drawn_12=drawn[1] - drawn[0], c6_drawn_23=drawn[2] - drawn[1],
+                c6_cell_12=cell[1] - cell[0], c6_cell_23=cell[2] - cell[1])
+
+
+def study_start_soc(runs, data, start=None):
+    """State of charge after 2017 s (Eq. 34) of the start used for the drawn curves."""
+    return {"c5_soc_start": soc_faraday(replace(Case(), **(START5 if start is None else start)))}
 
 
 def study_flow(runs, data, first=1e-6, third=3e-6):
@@ -950,9 +994,11 @@ def study_flow(runs, data, first=1e-6, third=3e-6):
     return {"c6_gain_12": t[1] - t[0], "c6_gain_23": t[2] - t[1], "c6_ratio": (t[1] - t[0]) / (t[2] - t[1])}
 
 
-def study_efficiency(runs, data, D_H=None, tank=lambda e: 1.0, velocity=lambda e: 1.0, E=None):
+def study_efficiency(runs, data, D_H=None, tank=lambda e: 1.0, velocity=lambda e: 1.0, E=None,
+                     start=None):
     """C7: coulombic efficiency t_d/t_c for the three porosities after the same charge."""
-    p = Case() if D_H is None else replace(Case(), D_H=D_H)
+    p = replace(Case(), **(start or {}))
+    p = p if D_H is None else replace(p, D_H=D_H)
     ce = [runs.t_d(replace(p, eps=e, tank_factor=tank(e), velocity_factor=velocity(e)), E) / p.t_charge
           for e in (0.6, 0.68, 0.8)]
     return {"ce": ce, "c7_total": ce[2] - ce[0], "c7_min_step": min(np.diff(ce))}
@@ -972,19 +1018,71 @@ def study_map_balance(runs, data, volume=lambda e: 1.0, faraday=False):
             "c8_soc_spread": max(soc) - min(soc)}
 
 
-def study_tank_scaled(runs, data, tank=lambda e: e / 0.68):
-    """Charge time to the state of charge of the base case if the tank exchange scales with porosity."""
-    p, out = Case(), {}
-    target = soc_faraday(p)
+def charge_until(p, run, name, target, lo=1000.0):
+    """Time of the charge at which a recorded quantity reaches ``target``, s (one root)."""
+    curve = PchipInterpolator(run["t"], run[name])
+    roots = find_roots(lambda t: float(curve(t)) - target, lo, run["t"][-1])["roots"]
+    if len(roots) != 1:
+        raise RuntimeError(f"no single charge time for {name}")
+    return roots[0]
+
+
+def charge_end(e, tank):
+    """End of the marches at porosity ``e`` and tank exchange ``tank``, s: before V(III) runs out."""
+    return 2100.0 if tank == 1 else 2350.0 if e < 0.68 else 1900.0
+
+
+def study_tank_scaled(runs, data, tank=lambda e: e / 0.68, flow=1e-6, t=2017.0):
+    """Charge time to the state of charge of ``t`` at porosity 0.68 if the tank exchange scales with porosity."""
+    p, out = replace(Case(), flow=flow), {}
     for e in (0.6, 0.8):
-        end = 2100.0 if tank(e) == 1 else 2350.0 if e < 0.68 else 1900.0  # before V(III) runs out
-        _, run = runs(replace(p, eps=e, tank_factor=tank(e)), stop=end)
-        curve = PchipInterpolator(run["t"], run["soc"])
-        roots = find_roots(lambda t: float(curve(t)) - target, 1000.0, end)["roots"]
-        if len(roots) != 1:
-            raise RuntimeError("no single charge time")
-        out[f"c8_time_scaled_{e:g}".replace(".", "")] = roots[0]
+        q = replace(p, eps=e, tank_factor=tank(e))
+        run = runs(q, stop=charge_end(e, tank(e)))[1]
+        out[f"c8_time_scaled_{e:g}".replace(".", "")] = charge_until(q, run, "soc", soc_faraday(p, t))
     return out
+
+
+def study_soc_meanings(runs, data, tank=lambda e: 1.0, second=2e-6):
+    """Charge times at which the outlet, the electrode mean, the tank and the voltage reach their value for
+    porosity 0.68 after 2017 s at 1 mL/s; and the outlet at the flow ``second``."""
+    p, out = Case(), {}
+    base = runs(p, stop=2017.0)[1]
+    for e in (0.6, 0.8):
+        q = replace(p, eps=e, tank_factor=tank(e))
+        run = runs(q, stop=charge_end(e, tank(e)))[1]
+        for name, tag in (("outlet", "outlet"), ("mean", "mean"), ("tank", "tank"), ("E", "voltage")):
+            out[f"c8_{tag}_{e:g}".replace(".", "")] = charge_until(q, run, name, base[name][-1])
+    q = replace(p, flow=second)
+    return dict(out, c8_outlet_2mL=charge_until(q, runs(q, stop=2200.0)[1], "outlet", base["outlet"][-1]))
+
+
+def study_discharge_08(runs, data, start=None, from_zero=False):
+    """Drawn discharge at porosity 0.8 (Fig. 10) and the closed form after the drawn charge, s."""
+    ev = data["events"]
+    r = ev[(ev["figure"] == 10) & (ev["series"] == "eps 0.8")].iloc[0]
+    rest = r["rest_end_min"] * 60
+    q = replace(Case(), eps=0.8, t_charge=rest - 120.0, **(START5 if start is None else start))
+    return {"c8_drawn_08": r["t_last_min"] * 60 - (0.0 if from_zero else rest), "c8_balance_08": discharge_time(q),
+            "t_charge": q.t_charge, "E_last": r["E_last_V"]}
+
+
+def study_protons(runs, data, gain=1.0):
+    """What the left-out proton balance is worth: ``gain`` protons per side and electron, added to c_H+.
+
+    The conductivity is taken at the end of the charge. The voltages and times come from a cycle with that
+    proton concentration from the start, an upper bound of the effect before the end of the charge.
+    """
+    p = Case()
+    dc = p.current * p.t_charge / (F * p.V_T)
+    q, c_end = replace(p, c_H=p.c_H + gain * dc), p.c_ox - dc
+    a, b = runs(p)[1], runs(q)[1]
+    t60 = p.t_charge + p.t_rest + 60.0
+    return {"c21_protons": gain * dc, "c21_kappa_neg": kappa(q, c_end) / kappa(p, c_end) - 1,
+            "c21_kappa_pos": kappa(q, c_end, False) / kappa(p, c_end, False) - 1,
+            "c21_dE_end": 1e3 * (voltage_at(b, p.t_charge) - voltage_at(a, p.t_charge)),
+            "c21_dE_dis": 1e3 * (voltage_at(b, t60) - voltage_at(a, t60)),
+            "c21_dt_08": runs.t_d(q, 0.8) - runs.t_d(p, 0.8), "c21_dt_06": runs.t_d(q) - runs.t_d(p),
+            "c21_start_gap": study_voltage_start(runs, data, c_H=q.c_H)["c15_min_gap"]}
 
 
 def study_map_flow(runs, data, factor=lambda e: 1.0):
@@ -1046,11 +1144,12 @@ def study_rest(runs, data, shift=0.131, slope_printed=1 / np.log(10), use_drawn=
             "c16_missing": (drawn if use_drawn else measured) - ln}
 
 
-def study_voltage_start(runs, data, k1=1.75e-7, k2=3e-9, D_list=tuple(DH_LIST.values())):
+def study_voltage_start(runs, data, k1=1.75e-7, k2=3e-9, D_list=tuple(DH_LIST.values()), c_H=None):
     """C15: drawn minus computed voltage at the first drawn point (0.96 min) against 60 s of charge."""
+    p, stop = (Case(), None) if c_H is None else (replace(Case(), c_H=c_H), 60.0)
     v = data["voltage"]
     drawn = float(v[(v["figure"] == 8) & (v["series"] == "flow 1")]["E_V"].iloc[0])
-    gap = [drawn - voltage_at(runs(replace(Case(), k1=k1, k2=k2, D_H=D))[1], 60.0) for D in D_list]
+    gap = [drawn - voltage_at(runs(replace(p, k1=k1, k2=k2, D_H=D), stop=stop)[1], 60.0) for D in D_list]
     return {"start_gap": gap, "c15_min_gap": min(gap)}
 
 
