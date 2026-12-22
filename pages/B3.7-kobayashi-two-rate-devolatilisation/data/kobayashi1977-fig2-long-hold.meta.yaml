@@ -1,0 +1,54 @@
+dataset_id: kobayashi1977-fig2-long-hold
+title: 'Fig. 2 of Kobayashi et al. (1977): two long-hold lignite symbols that Fig. 6 does not show'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables. MEASUREMENTS of the paper.
+source:
+  authors:
+  - Kobayashi, H.
+  - Howard, J. B.
+  - Sarofim, A. F.
+  year: 1977
+  title: Coal devolatilization at high temperatures
+  container: Symposium (International) on Combustion 16(1), 411-425
+  doi: 10.1016/S0082-0784(77)80341-X
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 2, journal page 415, upper panel (lignite), right of the axis break
+  tool: poppler pdftoppm at 300 ppi, centroid of the white interior of each symbol (numpy, scipy.ndimage)
+  operator: Claude Opus 5.6, assisted; read twice independently
+  date: '2026-12-22'
+  estimated_error: '+-1.5 % weight loss and +-2 ms'
+  procedure: Time from the ticks right of the axis break (100, 120 to 220 ms), interpolated between the top and the
+    bottom frame; weight loss from the ticks at the right frame. The two readings are 177 ms, 50.2 % and 174 ms,
+    40.3 % (used here), and 176.9 ms, 50.2 % and 174.5 ms, 40.2 %. Furnace temperature from the symbol shape
+    (diamond 1740 K, square 1510 K). No model value used.
+  completeness: Only these two symbols. The other symbols of Fig. 2 that Fig. 6 lacks are 1000 K points at or below
+    zero loss, or lie in the range that Fig. 6 covers
+  resolution: 300 ppi page scan; the drawn zero line lies about 1 % of weight loss above the zero of the ticks
+conditions: Laminar flow furnace, argon, atmospheric pressure, +400-325 Tyler mesh coal; weight loss by difference.
+  MEASUREMENTS.
+columns:
+- name: coal
+  unit: '-'
+  description: lignite (Montana, Savage mine)
+- name: furnace_K
+  unit: K
+  description: furnace temperature
+- name: t_ms
+  unit: ms
+  description: residence time
+- name: weight_loss_pct_daf
+  unit: '% of d.a.f. coal'
+  description: weight loss
+- name: symbol
+  unit: '-'
+  description: whole
+use: 'DIGITISED READING of measurements: a test of the refits to Fig. 6 (R5), and two added symbols in a second set of
+  fits. Not in the scores and fits to Fig. 6.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
