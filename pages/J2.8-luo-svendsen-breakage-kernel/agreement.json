@@ -75,6 +75,18 @@
       "basis": "chosen",
       "note": "the same with water at 20 C"
     },
+    "c3_fig1_px": {
+      "kind": "value",
+      "value": 2.8644108622384468,
+      "rtol": 0.0001
+    },
+    "c3_fig1_inside_25": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.0001080898351296742,
+      "min_margin": 0.0001,
+      "note": "of 16 DIGITISED circles within the sidecar reading error 0.01, water at 25 C; margin in eta v"
+    },
     "c4_fig2_rms_25": {
       "kind": "bound",
       "value": 0.0026456545654513115,
@@ -307,6 +319,11 @@
       "value": 0.06161785825934842,
       "rtol": 0.001
     },
+    "c17_d_min_first_mm": {
+      "kind": "value",
+      "value": 50.37936859667188,
+      "rtol": 0.001
+    },
     "c17_b_max_half": {
       "kind": "value",
       "value": 0.0406964228417567,
@@ -433,50 +450,65 @@
       "value": 3.146842685874951e-05,
       "rtol": 0.01
     },
+    "c20_onpivot_order_min": {
+      "kind": "bound",
+      "value": 1.7982610546367936,
+      "min": 1.7,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "the window of c20_order_max reused: lowest order with a pivot on lambda_min, limit 31.4 at 10 s, 25 and 20 C"
+    },
+    "c20_onpivot_err_max": {
+      "kind": "bound",
+      "value": 0.0002186897539839805,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "largest error of d32 on 321 pivots over the four runs of the pivot-position test"
+    },
     "c21_d32_worst": {
       "kind": "bound",
-      "value": 0.01959444250888076,
+      "value": 0.019574248155274532,
       "max": 0.03,
       "basis": "chosen",
       "note": "d32, 11.4 to 31.4, tau 1 and 10 s"
     },
     "c21_number_least": {
       "kind": "bound",
-      "value": -0.1275419975144867,
+      "value": -0.1275656503308894,
       "max": -0.1,
       "basis": "chosen",
       "note": "number, 11.4 to 31.4, tau 1 and 10 s"
     },
     "c21_d32_change_tau1": {
       "kind": "value",
-      "value": 0.0008503060135525153,
+      "value": 0.000851747476074749,
       "rtol": 0.0001
     },
     "c21_d32_change_tau10": {
       "kind": "value",
-      "value": 0.01959444250888076,
+      "value": 0.019574248155274532,
       "rtol": 0.0001
     },
     "c21_number_change_tau1": {
       "kind": "value",
-      "value": -0.1275419975144867,
+      "value": -0.1275656503308894,
       "rtol": 1e-05
     },
     "c21_number_change_tau10": {
       "kind": "value",
-      "value": -0.45154946720409617,
+      "value": -0.4512383070804523,
       "rtol": 1e-05
     },
     "c22_change": {
       "kind": "bound",
-      "value": -0.21278998146493322,
+      "value": -0.21275263081091822,
       "max": -0.15,
       "basis": "chosen",
       "note": "d32 with twice the rate, tau 1 s"
     },
     "c22_change_value": {
       "kind": "value",
-      "value": -0.21278998146493322,
+      "value": -0.21275263081091822,
       "rtol": 1e-05
     },
     "c23_mass": {
@@ -515,6 +547,16 @@
       "sigma = 0.040 N/m"
     ],
     "c3_fig1_rms_20": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "sigma = 0.040 N/m"
+    ],
+    "c3_fig1_px": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "sigma = 0.040 N/m"
+    ],
+    "c3_fig1_inside_25": [
       "beta-tilde = 2.0, c3 kept",
       "beta = 2.41 (beta-tilde used for beta)",
       "sigma = 0.040 N/m"
@@ -713,6 +755,10 @@
     "c17_b_min_first": [
       "eddy density as lambda^(-3)"
     ],
+    "c17_d_min_first_mm": [
+      "eddy density as lambda^(-3)",
+      "sigma = 0.040 N/m"
+    ],
     "c17_b_max_half": [
       "eddy density as lambda^(-3)"
     ],
@@ -776,31 +822,31 @@
       "balance: upper eddy limit 12 instead of 31.4",
       "balance: upper eddy limit 60 instead of 31.4"
     ],
+    "c20_onpivot_order_min": [
+      "fixed pivot only: one-point daughter cells"
+    ],
+    "c20_onpivot_err_max": [
+      "fixed pivot only: one-point daughter cells"
+    ],
     "c21_d32_worst": [
-      "fixed pivot only: one-point daughter cells",
       "balance: upper eddy limit 60 instead of 31.4"
     ],
     "c21_number_least": [
-      "fixed pivot only: one-point daughter cells",
       "balance: upper eddy limit 12 instead of 31.4"
     ],
     "c21_d32_change_tau1": [
-      "fixed pivot only: one-point daughter cells",
       "balance: upper eddy limit 12 instead of 31.4",
       "balance: upper eddy limit 60 instead of 31.4"
     ],
     "c21_d32_change_tau10": [
-      "fixed pivot only: one-point daughter cells",
       "balance: upper eddy limit 12 instead of 31.4",
       "balance: upper eddy limit 60 instead of 31.4"
     ],
     "c21_number_change_tau1": [
-      "fixed pivot only: one-point daughter cells",
       "balance: upper eddy limit 12 instead of 31.4",
       "balance: upper eddy limit 60 instead of 31.4"
     ],
     "c21_number_change_tau10": [
-      "fixed pivot only: one-point daughter cells",
       "balance: upper eddy limit 12 instead of 31.4",
       "balance: upper eddy limit 60 instead of 31.4"
     ],
@@ -808,7 +854,6 @@
       "balance: rate factor 1.1 instead of 2"
     ],
     "c22_change_value": [
-      "fixed pivot only: one-point daughter cells",
       "balance: rate factor 1.1 instead of 2"
     ],
     "c23_mass": [

@@ -15,7 +15,7 @@ source:
 acquisition:
   method: computed by a second route, not by the page
   resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
-  operator: "Claude Opus 5.6 (assisted): the plan agent's script j28_check_values.py (numpy and scipy: eddy integral by panel Gauss-Legendre in xi^(1/6), total rate with the order of integration swapped, scipy quad for the limit shape, brentq and minimize_scalar, adjoint Volterra equation by Chebyshev collocation; no pymrm, no page code), 2026-12-22"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j28_check_values.py (numpy and scipy: eddy integral by panel Gauss-Legendre in xi^(1/6), total rate with the order of integration swapped, scipy quad for the limit shape, brentq and minimize_scalar, adjoint Volterra equation by Chebyshev collocation, with the incomplete gamma form of the kernel (j28_fv_route.py); no pymrm, no page code), 2026-12-22"
   date: 2026-12-22
   estimated_error: "none beyond floating point for the closed-form and quadrature rows; rows at rtol 1e-6 to 1e-3 are finite differences, the balance and the places of extremes"
 conditions: >

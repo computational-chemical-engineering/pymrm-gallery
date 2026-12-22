@@ -59,6 +59,10 @@ class Config:
     fig7_rule: str = "exact"       # C13
     laso_curve: str = "eq28"       # C15: "eq28" or "drawn"
     hesketh_cond: tuple = (3e-3, 13.3)
+    px_fig1: float = 0.0054        # one pixel in eta v on Fig. 1 (sidecar luo1996-fig1.meta.yaml)
+    px_fig2: float = 0.0013        # one pixel in the fraction on Fig. 2 (sidecar luo1996-fig2.meta.yaml)
+    read_err_fig1: float = 0.01    # reading error of the circles of Fig. 1 (sidecar: +-0.01, 2 px)
+    sigma_alt: float = 0.0705      # N/m, an unprinted step that takes Figs. 1 and 2 to about one pixel
     # population balance (CHOSEN)
     d0: float = 6e-3
     eps_pbe: float = 1.0
@@ -430,11 +434,18 @@ def study_gamma(cfg, data=None):
     return dict(c2_gamma_gap=gap, c2_edge_exponent=float(np.log(hi / lo) / (2 * h)), id_symmetry=float(sym))
 
 
-def _shape_scores(cfg, data, rule=None):
+def _fig1_residuals(cfg, data):
+    """Eq. 29 minus the digitised circles of Fig. 1 (exact integral, no eddy limit)."""
     k = Kernel(cfg)
     F1 = data["fig1"][data["fig1"].marker == "circle"]
-    r1 = [float(k.eta_v(q.f_BV, q.d_mm * 1e-3, q.eps_m2_s3, rule=rule)) - q.eta_v for q in F1.itertuples()]
-    bars = {c: k.fractions(c[0] * 1e-3, c[1], rule=rule) for c in ((3.0, 0.5), (3.0, 1.0), (6.0, 0.5), (6.0, 1.0))}
+    return np.array([float(k.eta_v(q.f_BV, q.d_mm * 1e-3, q.eps_m2_s3)) - q.eta_v for q in F1.itertuples()])
+
+
+def _shape_scores(cfg, data, rule=None, r=0.0):
+    k = Kernel(cfg)
+    F1 = data["fig1"][data["fig1"].marker == "circle"]
+    r1 = [float(k.eta_v(q.f_BV, q.d_mm * 1e-3, q.eps_m2_s3, r, rule=rule)) - q.eta_v for q in F1.itertuples()]
+    bars = {c: k.fractions(c[0] * 1e-3, c[1], r, rule=rule) for c in ((3.0, 0.5), (3.0, 1.0), (6.0, 0.5), (6.0, 1.0))}
     r2 = [bars[float(q.d_mm), q.eps_m2_s3][int(round((q.f_mid - 0.025) / 0.05))] - q.fraction
           for q in data["fig2"].itertuples()]
     return _rms(r1), _rms(r2), len(r1), len(r2), bars
@@ -458,6 +469,18 @@ def study_shapes(cfg, data):
             out.update(n_fig1=n1, n_fig2=n2, first_T=bars[3.0, 0.5][0], last_T=bars[3.0, 0.5][9],
                        first_d6e1=bars[6.0, 1.0][0], c5_last_d6e1=bars[6.0, 1.0][9],
                        first_d6e1_gauss=k.fractions(6e-3, 1.0, rule=g10)[0])
+    # Fig. 1 against its reading error and the pixel; three unprinted steps that take it to about one pixel
+    for tag, c in (("25", cfg), ("20", at_20C(cfg))):
+        res = _fig1_residuals(c, data)
+        gap = np.abs(np.abs(res) - cfg.read_err_fig1)
+        out[f"c3_fig1_inside_{tag}"] = int(np.sum(np.abs(res) <= cfg.read_err_fig1))
+        out[f"c3_fig1_inside_margin_{tag}"] = float(gap.min())
+        if tag == "25":
+            out.update(c3_fig1_px=out["c3_fig1_rms_25"] / cfg.px_fig1, c4_fig2_px=out["c4_fig2_rms_25"] / cfg.px_fig2,
+                       fig1_mean_res=float(np.mean(res)), fig1_same_sign=int(max(np.sum(res < 0), np.sum(res > 0))))
+    out["alt_sigma"] = _shape_scores(replace(cfg, sigma_aw=cfg.sigma_alt), data)[:2]
+    out["alt_gauss"] = _shape_scores(cfg, data, rule=g10)[:2]
+    out["alt_limit"] = _shape_scores(cfg, data, r=cfg.r_high)[:2]
     out["c5_last_max"] = float(max(last))
     out["c5_last_all"] = last
     return out
@@ -480,6 +503,17 @@ def sigma_flips(cfg, data, lo=0.068, hi=0.076):
              "c5": lambda s: last(s) - 0.065,
              "c6_low": lambda s: ratio(s) - 1.95, "c6_high": lambda s: ratio(s) - 2.05}
     return {nm: find_roots(f, lo, hi, n_scan=7, xtol=1e-7)["roots"] for nm, f in tests.items()}
+
+
+def sigma_pass(cfg, data, lo=0.060, hi=0.076):
+    """Air-water surface tensions on [lo, hi] N/m between which Fig. 1 (C3) and Fig. 2 (C4) pass: both roots (find_roots)."""
+    tests = {"c3": lambda s: _shape_scores(replace(cfg, sigma_aw=s), data)[0] - 0.03,
+             "c4": lambda s: _shape_scores(replace(cfg, sigma_aw=s), data)[1] - 0.005}
+    out = {nm: sorted(find_roots(f, lo, hi, n_scan=9, xtol=1e-7)["roots"]) for nm, f in tests.items()}
+    for nm, v in out.items():
+        if len(v) != 2:
+            raise ValueError(f"{nm}: expected a pass interval with two ends on [{lo}, {hi}], got {v}")
+    return out
 
 
 def nu_flip(cfg, lo=0.8e-6, hi=1.3e-6):
@@ -587,9 +621,18 @@ def study_small(cfg, data):
     alt = gauss_single(cfg.single_n)
     out.update(c14_alt_fig7_rms=_rms(log_residuals(cfg, data, alt)), c14_alt_fig6_rms=_rms(fig6_residuals(cfg, data, alt)),
                c14_first_node=float(g[0].min()), c14_alt_first_node=float(alt[0].min()))
-    s7 = {n: _rms(log_residuals(cfg, data, gauss_rule(n))) for n in cfg.gauss_scan}
-    s6 = {n: _rms(fig6_residuals(cfg, data, gauss_rule(n))) for n in cfg.gauss_scan}
+    res7 = {n: log_residuals(cfg, data, gauss_rule(n)) for n in cfg.gauss_scan}
+    res6 = {n: fig6_residuals(cfg, data, gauss_rule(n)) for n in cfg.gauss_scan}
+    s7 = {n: _rms(v) for n, v in res7.items()}
+    s6 = {n: _rms(v) for n, v in res6.items()}
     out.update(c14_best_n_fig7=min(s7, key=s7.get), c14_best_n_fig6=min(s6, key=s6.get), s7=s7, s6=s6)
+    # the factor left free at n = gauss_n, from the scan's residuals (no new kernel call), and the factor 1 at its best n
+    y6 = data["fig6"].rate_1_s.to_numpy()
+    t6 = (res6[cfg.gauss_n] + y6) / cfg.figure_factor
+    out.update(free_factor_fig7=float(cfg.figure_factor * 10 ** (-res7[cfg.gauss_n].mean())),
+               free_factor_fig6=float(np.dot(t6, y6) / np.dot(t6, t6)))
+    s1 = {n: _rms(v - np.log10(cfg.figure_factor)) for n, v in res7.items()}
+    out.update(factor1_best_n_fig7=min(s1, key=s1.get), factor1_best_score_fig7=min(s1.values()))
     for nm, s in (("fig7", s7), ("fig6", s6)):      # margin: second-best score over the best
         v = sorted(s.values())
         out[f"c14_margin_{nm}"] = v[1] / v[0] - 1
@@ -610,6 +653,8 @@ def study_large(cfg, data=None):
     out["c17_min_first"], x, t1 = turning_point(s[:, 1], 1, grid, lambda v: k.shape(10.0**v)[1])
     out["c17_max_half"], y, t2 = turning_point(s[:, 0], -1, grid, lambda v: k.shape(10.0**v)[0])
     out.update(c17_b_min_first=10.0**x, c17_b_max_half=10.0**y, c17_turns=t1 + t2, scan=(10.0**grid, s))
+    # the bubble of the first-interval minimum at 1 m2/s3: the inverse of Kernel.group
+    out["c17_d_min_first_mm"] = 1e3 * (12 * k.sigma / (k.beta * cfg.rho * 10.0**x)) ** 0.6
     return out
 
 
@@ -625,8 +670,12 @@ def study_hesketh(cfg, data):
         a, b, c = (_rms(np.delete(m[nm] - D, i)) for nm in ("ls", "flat", "hesketh"))
         n += a < b < c
         gap = min(gap, b - a, c - b)
+    m6 = dict(m, ls=Kernel(cfg).fractions(6e-3, e))                # the same comparison with 6 mm
+    n6 = sum(_rms(np.delete(m6["ls"] - D, i)) < _rms(np.delete(m6["flat"] - D, i)) < _rms(np.delete(m6["hesketh"] - D, i))
+             for i in range(10))
     return dict(c18_rms_ls=r["ls"], c18_rms_flat=r["flat"], c18_rms_hesketh=r["hesketh"], c18_count=int(n),
-                c18_min_gap=float(gap), c18_first=float(m["ls"][0]), c18_first_data=float(D[0]))
+                c18_min_gap=float(gap), c18_first=float(m["ls"][0]), c18_first_data=float(D[0]),
+                c18_count_6mm=int(n6), c18_rms_ls_6mm=_rms(m6["ls"] - D))
 
 
 def study_systems(cfg, data=None):
@@ -663,16 +712,45 @@ def study_balance(cfg, data=None):
                c20_self_min=min(t["self_order"] for t in table), c20_self_max=max(t["self_order"] for t in table),
                c20_extrap_gap=max(abs(t["extrapolated"]) for t in table),
                c23_mass=max(abs(t["mass"]) for t in table), adj_mass=max(abs(q["mass"] - 1) for a in adj.values() for q in a.values()))
+    # the changes are read from the adjoint (error about 1e-8); the fixed pivot on the finest grid is kept beside them
     for tau, t in ((cfg.taus[0], "tau1"), (cfg.taus[-1], "tau10")):
-        lo, hi = sol[cfg.r_low, N3, tau], sol[cfg.r_high, N3, tau]
+        lo, hi = adj[cfg.r_low][tau], adj[cfg.r_high][tau]
         out[f"c21_d32_change_{t}"] = hi["d32"] / lo["d32"] - 1
         out[f"c21_number_change_{t}"] = hi["number"] / lo["number"] - 1
+        lo, hi = sol[cfg.r_low, N3, tau], sol[cfg.r_high, N3, tau]
+        out[f"fixed_d32_change_{t}"] = hi["d32"] / lo["d32"] - 1
+        out[f"fixed_number_change_{t}"] = hi["number"] / lo["number"] - 1
     out["c21_d32_worst"] = max(abs(out["c21_d32_change_tau1"]), abs(out["c21_d32_change_tau10"]))
     out["c21_number_least"] = max(out["c21_number_change_tau1"], out["c21_number_change_tau10"])
-    two = bal[0.0, N3].solve(cfg.pbe_factor * cfg.taus[0])      # the rate enters only as tau times Omega
-    out["c22_change"] = two["d32"] / sol[0.0, N3, cfg.taus[0]]["d32"] - 1
+    tau2 = cfg.pbe_factor * cfg.taus[0]                      # the rate enters only as tau times Omega
+    two = bal[0.0, N3].solve(tau2)
+    out["fixed_c22_change"] = two["d32"] / sol[0.0, N3, cfg.taus[0]]["d32"] - 1
+    out["c22_change"] = adjoint(k, 0.0, (tau2,))[tau2]["d32"] / adj[0.0][cfg.taus[0]]["d32"] - 1
     out.update(table=table, sol=sol, adj=adj, x=bal[0.0, N3].x)
     return out
+
+
+def study_onpivot(cfg, data=None):
+    """R8: the order test with the first pivot placed so that lambda_min lies on a pivot (th = 0) or halfway (th = 0.5).
+
+    Upper eddy limit, longest residence time, water at 25 C and at 20 C; orders against the adjoint on the
+    pivot grids of ``cfg.pivots``. ``v_first`` makes pivot ``m`` from the top fall on (or half a cell short of)
+    the volume of an eddy-limited bubble.
+    """
+    r, tau, n0 = cfg.r_high, cfg.taus[-1], cfg.pivots[0]
+    table = []
+    for label, c in (("25 C", cfg), ("20 C", at_20C(cfg))):
+        k = Kernel(c)
+        vl = (r * k.lambda_d(c.eps_pbe) / c.d0) ** 3
+        ref = adjoint(k, r, (tau,))[tau]["d32"]
+        m = round(np.log(vl) / np.log(c.v_first) * (n0 - 1))     # pivot index from the top nearest to lambda_min
+        for th in (0.0, 0.5):
+            v1 = float(np.exp(np.log(vl) * (n0 - 1) / (m - th)))
+            kk = Kernel(replace(c, v_first=v1))
+            e = [abs(BreakageBalance(kk, n, r).solve(tau)["d32"] / ref - 1) for n in cfg.pivots]
+            table.append(dict(water=label, th=th, v1=v1, err=e, orders=(_log2_ratio(e[0], e[1]), _log2_ratio(e[1], e[2]))))
+    on = [o for t in table if t["th"] == 0.0 for o in t["orders"]]
+    return dict(c20_onpivot_order_min=min(on), c20_onpivot_err_max=max(t["err"][-1] for t in table), onpivot=table)
 
 
 def study_readings(cfg, data):
@@ -703,7 +781,8 @@ def readings_table(cfg, data):
 
 STUDIES = dict(constants=study_constants, gamma=study_gamma, shapes=study_shapes, rates=study_rates,
                limit=study_limit, deficit=study_deficit, forbidden=study_forbidden, small=study_small, large=study_large,
-               hesketh=study_hesketh, systems=study_systems, readings=study_readings, balance=study_balance)
+               hesketh=study_hesketh, systems=study_systems, readings=study_readings, balance=study_balance,
+               onpivot=study_onpivot)
 
 
 def run(cfg=C0, only=None, data=None):

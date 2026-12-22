@@ -23,7 +23,7 @@ paper:
   open_access: null
   checked: '2026-12-22'
 blocker: null
-notes: 'Figs. 5-7 plot twice Eq. 28. The text value 0.07 (p. 1230) is 0.058 by Eq. 29 and 0.059 on the bar of Fig. 2. The
+notes: 'Fig. 5 plots twice Eq. 28 (exact integral); Figs. 6-7 fit twice Eq. 28 only under a fitted 10-point Gauss reading. The text value 0.07 (p. 1230) is 0.058 by Eq. 29 and 0.059 on the bar of Fig. 2. The
   text blames the low oil-water rate on drop density and viscosity, which Eqs. 27-28 do not contain. Printed c4 0.923 follows
   from the rounded 0.822 and 2.41 (exact 0.9238). The case file was stale: it held only the doi and structures as a string.'
 updated: '2026-12-22'

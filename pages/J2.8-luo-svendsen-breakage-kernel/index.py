@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Luo and Svendsen (1996): a breakage kernel with its daughter distribution built in"
-# description: "The breakage rate of drops and bubbles in isotropic turbulence, rebuilt from the paper: the daughter distribution is an output, the drawn rates are twice the printed equation, and the open lower eddy size matters for the number of bubbles."
+# description: "The breakage rate of drops and bubbles in isotropic turbulence, rebuilt from the paper: the daughter distribution is an output, the rates drawn for bubbles in Fig. 5 are twice the printed equation, and the open lower eddy size matters for the number of bubbles."
 # categories: [sec:J, struct:S11, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -173,11 +173,12 @@ def say(text, **v):
 # viscosity of the water in the oil-water figures, the eddy limit used in any figure, and the quadrature
 # over $f$.
 #
-# **CHOSEN by the page:** standard values for water at 25 °C (surface tension 0.0720 N/m, density
+# **CHOSEN by the page:** rounded values for water at 25 °C, typed in by the page: the paper prints none and no
+# handbook was read for this page (surface tension 0.0720 N/m, density
 # 997 kg/m³, kinematic viscosity $0.893\times10^{-6}$ m²/s), with the scores for 20 °C (0.0728 N/m,
 # 998.2 kg/m³, $1.004\times10^{-6}$ m²/s) printed beside them; $\lambda_d = (\nu^3/\varepsilon)^{1/4}$;
 # the whole population balance of R8 (6 mm feed, $\varepsilon$ = 1 m²/s³, residence times 1, 2 and 10 s,
-# no coalescence, steady stirred vessel, geometric pivots); and every threshold used in a verdict. The
+# no coalescence, dilute, $1-\varepsilon_d = 1$ (CHOSEN), steady stirred vessel, geometric pivots); and every threshold used in a verdict. The
 # thresholds were fixed from a separate planning calculation before this page was run. **Every number
 # that depends on $\lambda_{min}$ rests on the CHOSEN viscosity and on the page's formula for $\lambda_d$.**
 #
@@ -246,6 +247,7 @@ print(f"{len(CHECK)} of {len(_tab)} check values reproduced, each within its rto
       f"{max(abs(CHECK[n]) / r for n, r in zip(_tab.name, _tab.rtol)):.2f})")
 _s = time.time()
 FLIP = M.sigma_flips(C0, DATA)
+PASS = M.sigma_pass(C0, DATA)
 NU7 = M.nu_flip(C0)
 C20 = M.at_20C(C0)
 B20 = M.run(C20, ("limit", "forbidden", "balance"), DATA)
@@ -259,16 +261,17 @@ assert B["c17_turns"] == 2, "stop rule: one turning point per extreme"
 # ### The message
 
 # %%
-say("**With no fitted constant and standard water properties (25 °C, CHOSEN), Eq. 29 redraws the daughter "
-    "distributions of Figs. 1, 2 and 4: the distribution is an output of the model, as the paper says. The drawn "
+say("**With no fitted constant and water properties CHOSEN by the page (25 °C), Eq. 29 redraws the daughter "
+    "distributions of Figs. 1, 2 and 4 within the CHOSEN thresholds, with a same-sign offset on Fig. 1 (<<p1:.1f>> pixels): the distribution is "
+    "an output of the model, as the paper says. The drawn "
     "rates do not follow from Eq. 28 as printed. Those of Fig. 5 equal the integral over the whole "
     "interval $0 < f < 1$, that is Eq. 28 without its factor 1/2 (measured ratio <<q:.2f>>). The steep fall of "
     "the drawn rate for small drops in Fig. 7 is not in Eq. 28, which without an eddy limit falls only as $d^{11/6}$. "
     "With the printed eddy limit the rate is zero for drops smaller than 11.4 to 31.4 $\\lambda_d$. For larger bubbles the distribution gets flatter "
-    "from 3 to 6 mm, as the paper shows, but its limit is a fixed U shape. The lower eddy "
+    "from 3 to 6 mm, as the paper shows, but it never gets flat: the first interval stays above <<m:.3f>> (flat is 0.1), and for $b \\to 0$ without an eddy limit the shape is one fixed U. The lower eddy "
     "size, which the paper leaves open, moves the rate by at most <<c:.2f>> % at the paper's six bubble conditions, but "
     "the number of bubbles in a breakage-only balance by <<a:.0f>> to <<b:.0f>> %.**",
-    q=B["c6_ratio_mean"], c=100 * B["c7_rate_change"], a=-100 * B["c21_number_change_tau1"], b=-100 * B["c21_number_change_tau10"])
+    q=B["c6_ratio_mean"], p1=B["c3_fig1_px"], m=B["c17_min_first"], c=100 * B["c7_rate_change"], a=-100 * B["c21_number_change_tau1"], b=-100 * B["c21_number_change_tau10"])
 
 # %% [markdown]
 # ### R1. The constants
@@ -324,11 +327,21 @@ say("rms of Eq. 29 minus the digitised figure, exact integral over $f$, no eddy 
     "| figure | points | water 25 °C | water 20 °C | CHOSEN threshold |\n|---|---|---|---|---|\n"
     "| Fig. 1, circles | <<n1:d>> | <<a:.4f>> | <<b:.4f>> | 0.03 |\n"
     "| Fig. 2, bars | <<n2:d>> | <<c:.4f>> | <<d:.4f>> | 0.005 |\n\n"
-    "Both pass at both temperatures. The verdicts depend on the surface tension, which the paper does not print: "
-    "keeping the other 25 °C values, Fig. 1 fails above <<s3:.4f>> N/m and Fig. 2 above <<s4:.4f>> N/m "
-    "(scan of 0.068 to 0.076 N/m).",
+    "Both pass at both temperatures, at thresholds the page chose. The verdicts depend on the surface tension, which the paper does not print: "
+    "keeping the other 25 °C values, Fig. 1 passes from <<s3a:.4f>> to <<s3b:.4f>> N/m and Fig. 2 from <<s4a:.4f>> to <<s4b:.4f>> N/m "
+    "(roots on 0.060 to 0.076 N/m).",
     n1=B["n_fig1"], n2=B["n_fig2"], a=B["c3_fig1_rms_25"], b=B["c3_fig1_rms_20"], c=B["c4_fig2_rms_25"],
-    d=B["c4_fig2_rms_20"], s3=FLIP["c3"][0], s4=FLIP["c4"][0])
+    d=B["c4_fig2_rms_20"], s3a=PASS["c3"][0], s3b=PASS["c3"][1], s4a=PASS["c4"][0], s4b=PASS["c4"][1])
+say("One pixel is <<x1:.4f>> on Fig. 1 and <<x2:.4f>> on Fig. 2, so at 25 °C the exact integral lies <<p1:.1f>> and <<p2:.1f>> pixels from the "
+    "drawn values, and <<ns:d>> of the <<n1:d>> residuals on Fig. 1 have the same sign (mean <<mr:.4f>>). This is an offset, not digitisation scatter; a shared axis error of the digitisation could be part of it. "
+    "The sidecar gives a reading error of <<re:.2f>> on the circles: <<i25:d>> of <<n1:d>> circles lie within it at 25 °C and <<i20:d>> at 20 °C. "
+    "So the figures are redrawn within the CHOSEN thresholds (three times the reading error on Fig. 1), with an offset of one sign. Three unprinted "
+    "steps each take the offset to about one pixel, and Figs. 1 and 2 cannot tell them apart: a surface tension of <<sb:.4f>> N/m "
+    "(rms <<r1:.4f>> and <<r2:.4f>>), the 10-point reading of R6 (<<g1:.4f>> and <<g2:.4f>>) and the eddy limit 31.4 "
+    "(<<l1:.4f>> and <<l2:.4f>>). The page does not refit the surface tension.",
+    x1=C0.px_fig1, x2=C0.px_fig2, p1=B["c3_fig1_px"], p2=B["c4_fig2_px"], ns=B["fig1_same_sign"], n1=B["n_fig1"], mr=B["fig1_mean_res"],
+    re=C0.read_err_fig1, i25=B["c3_fig1_inside_25"], i20=B["c3_fig1_inside_20"], sb=C0.sigma_alt, r1=B["alt_sigma"][0], r2=B["alt_sigma"][1],
+    g1=B["alt_gauss"][0], g2=B["alt_gauss"][1], l1=B["alt_limit"][0], l2=B["alt_limit"][1])
 _bar = float(F2[(F2.d_mm == 6) & (F2.eps_m2_s3 == 1.0)].sort_values("f_mid").fraction.iloc[-1])
 say("The text prints four values read off Fig. 2 (p. 1230):\n\n| interval | condition | printed | Eq. 29 |\n|---|---|---|---|\n"
     "| first | 3 mm, 0.5 m²/s³ | ~0.6 | <<a:.4f>> |\n| last | 3 mm, 0.5 m²/s³ | about 0.02 | <<b:.4f>> |\n"
@@ -339,6 +352,7 @@ say("The text prints four values read off Fig. 2 (p. 1230):\n\n| interval | cond
     "without a verdict, because a surface tension within 0.068 to 0.076 N/m decides whether they round to the printed digits.",
     a=B["first_T"], b=B["last_T"], c=B["first_d6e1"], d=B["c5_last_d6e1"], m=B["c5_last_max"], bar=_bar)
 assert not FLIP["c5"]
+assert B["fig1_same_sign"] == B["n_fig1"], "the same-sign statement of the text"
 
 # %% [markdown]
 # ### R4. The rate of Fig. 5 (DIGITISED) is twice Eq. 28
@@ -373,7 +387,7 @@ say("The drawn curves equal the integral of $\\omega$ over the whole interval $0
 
 # %% [markdown]
 # What this means for a user: the captions define the ordinate as $\Omega_B/[(1-\varepsilon_d)n]$, the
-# quantity of Eq. 28. A population balance that takes its rate from the figures and gives each breakage two
+# quantity of Eq. 28. A population balance that takes its rate from Fig. 5 and gives each breakage two
 # daughters breaks particles twice as fast as Eq. 28; R8 measures the effect on the Sauter mean diameter.
 
 # %% [markdown]
@@ -448,7 +462,7 @@ say("**(c) A quadrature reading that reproduces the drawn curve.** The paper sum
     "$n$ = <<n6:d>> (Fig. 6). With it, twice Eq. 28 without an eddy limit coincides with the drawn curve: over "
     "15 nodes the largest gap is <<mx:.3f>> decades (rms <<r7:.4f>>; one pixel is 0.0086) and with Fig. 6 to rms <<r6:.3f>> 1/s. The number $n$ is **fitted** to the figures. "
     "One Gauss rule with <<N:d>> points on the whole interval is nearly as good: rms <<a7:.4f>> decades and <<a6:.3f>> 1/s. The two "
-    "rules put their first node at nearly the same place, $f$ = <<f1:.2e>> and <<f2:.2e>>. **The figures fix the first node, "
+    "rules put their first node at nearly the same place, $f$ = <<f1:.2e>> and <<f2:.2e>>. **Among Gauss-type rules the figures fix the first node, "
     "not the rule**, and the page does not know which rule was used.",
     n7=B["c14_best_n_fig7"], n6=B["c14_best_n_fig6"], mx=B["c14_fig7_maxdev"], r7=B["c14_fig7_rms"], r6=B["c14_fig6_rms"],
     N=C0.single_n, a7=B["c14_alt_fig7_rms"], a6=B["c14_alt_fig6_rms"], f1=B["c14_first_node"], f2=B["c14_alt_first_node"])
@@ -471,10 +485,16 @@ print("- : no rate at a drawn point (lambda_min >= d), or, for the single rule, 
 # %% [markdown]
 # On Figs. 1 to 5 the exact integral and the 10-point rule both stay close to the drawn curves. Only
 # Figs. 6 and 7, small drops with a narrow peak at $f = 0$, separate them clearly. On Fig. 5 the factor 2 is needed with
-# either quadrature. On Figs. 6 and 7 it is part of the reading: no exact row fits them, with factor 1 or 2, and
-# the 10-point rule fits them with the factor 2 and not with 1. The claim that the model has no adjustable parameter is therefore scoped here: no
-# fitted constant is needed for Figs. 1, 2 and 4, while the lower eddy size is an open choice, and its effect is
-# what R5 and R8 measure.
+# either quadrature.
+
+# %%
+say("On Figs. 6 and 7 the factor belongs to the reading: no exact row fits them, with factor 1 or 2. With the 10-point rule and the "
+    "factor left free, Fig. 7 alone gives <<f7:.2f>> and Fig. 6 alone <<f6:.2f>>. With the factor 1 the best of $n$ = 6 to 16 is "
+    "$n$ = <<n1:d>> at <<s1:.3f>> decades on Fig. 7, against <<s2:.4f>> for $n$ = 10 with the factor 2. The claim that the model has "
+    "no adjustable parameter is therefore scoped here: no fitted constant is needed for Figs. 1, 2 and 4, while the lower eddy size "
+    "is an open choice, and its effect is what R5 and R8 measure.",
+    f7=B["free_factor_fig7"], f6=B["free_factor_fig6"], n1=B["factor1_best_n_fig7"], s1=B["factor1_best_score_fig7"],
+    s2=B["s7"][C0.gauss_n])
 
 # %% [markdown]
 # ### R7. Large bubbles, the Hesketh bars, and oil against air
@@ -508,9 +528,13 @@ say("The distribution does get flatter from 3 to 6 mm, as the paper shows: at 0.
     "$\\eta v$ = <<h:.4f>> at equal halves against 2 for a flat one. On the way the first interval passes one minimum, "
     "<<m:.4f>> at $b$ = <<bm:.4f>>, and $\\eta v(1/2)$ one maximum, <<x:.4f>> at $b$ = <<bx:.4f>>: the flattest states of the model, still "
     "at more than twice the flat value in the first interval. (Bounded searches from a scan of $b$ from $10^{-6}$ to $10^{2.5}$, one turning point each. "
-    "Exact without an eddy limit.)",
+    "Exact without an eddy limit.) At 1 m²/s³ the minimum is reached by a bubble of <<dm:.1f>> mm. The first interval is <<va:.4f>> at 20 mm, "
+    "<<vb:.4f>> at <<dd:.0f>> mm and <<vc:.4f>> at 1 m, so the limit <<f:.4f>> is not reached by any bubble. With the eddy limits 11.4 and 31.4 "
+    "the 20 mm value is <<e1:.4f>> and <<e2:.4f>>: the eddy limit does not matter here.",
     a=_d3, b=_d6, f=B["c16_first"], l=B["c16_last"], h=B["c16_etav_half"], m=B["c17_min_first"], bm=B["c17_b_min_first"],
-    x=B["c17_max_half"], bx=B["c17_b_max_half"])
+    x=B["c17_max_half"], bx=B["c17_b_max_half"], dm=B["c17_d_min_first_mm"], dd=B["c17_d_min_first_mm"],
+    va=K0.fractions(20e-3, 1.0)[0], vb=K0.fractions(B["c17_d_min_first_mm"] * 1e-3, 1.0)[0], vc=K0.fractions(1.0, 1.0)[0],
+    e1=K0.fractions(20e-3, 1.0, 11.4)[0], e2=K0.fractions(20e-3, 1.0, 31.4)[0])
 
 # %%
 F4 = DATA["fig4"]
@@ -531,9 +555,10 @@ plt.show()
 say("**Fig. 4.** The paper calls the agreement with the measured bars \"very good\" (p. 1231). Over ten bars the rms distance is <<a:.4f>> for "
     "Eq. 29 at 3 mm, <<b:.4f>> for a flat distribution and <<c:.4f>> for the model of Hesketh et al. as drawn. The same order holds in "
     "<<n:d>> of 10 cases when one bar is left out (smallest gap <<g:.4f>>). The largest miss is the first interval: <<f:.3f>> against the "
-    "measured <<fd:.3f>>. The bars are second hand and the bubble sizes behind them are not printed, so this ranks three laws; it does "
+    "measured <<fd:.3f>>. With 6 mm the order also holds in <<n6:d>> of 10 (rms <<r6:.4f>>). The bars are second hand and the bubble sizes behind them are not printed, so this ranks three laws; it does "
     "not test the kernel's rate.",
-    a=B["c18_rms_ls"], b=B["c18_rms_flat"], c=B["c18_rms_hesketh"], n=B["c18_count"], g=B["c18_min_gap"], f=B["c18_first"], fd=B["c18_first_data"])
+    a=B["c18_rms_ls"], b=B["c18_rms_flat"], c=B["c18_rms_hesketh"], n=B["c18_count"], g=B["c18_min_gap"], f=B["c18_first"], fd=B["c18_first_data"],
+    n6=B["c18_count_6mm"], r6=B["c18_rms_ls_6mm"])
 say("**Oil against air.** The paper explains the low oil-water rates by \"the increased density and viscosity of the fluid "
     "particles\" (p. 1232). Eqs. 27 and 28 contain neither. At equal diameter and dissipation rate only the surface tension differs, "
     "and it favours the oil: at 1 m²/s³ Eq. 28 gives oil drops <<a:.4f>> times the rate of air bubbles at 0.38 mm and <<b:.4f>> times at 1 mm "
@@ -543,7 +568,7 @@ say("**Oil against air.** The paper explains the low oil-water rates by \"the in
 # %% [markdown]
 # ### R8. A breakage-only population balance (CHOSEN, not in the paper)
 #
-# A steady stirred vessel is fed with bubbles of one size $v_0$; there is no coalescence. For every size,
+# A steady stirred vessel is fed with bubbles of one size $v_0$; there is no coalescence, and the dispersion is dilute, $1-\varepsilon_d = 1$ (CHOSEN). For every size,
 #
 # $$n(v)\,[1 + \tau\,\Omega(v)] = n_{in}(v) + \tau\int_v^{v_0}\omega(v/v';v')\,\frac{n(v')}{v'}\,dv'.$$
 #
@@ -551,7 +576,8 @@ say("**Oil against air.** The paper explains the low oil-water rates by \"the in
 # pivots (the method of `J2.4`): geometric pivots, each daughter shared between its two neighbours so
 # that number and mass are kept. Daughters below the first pivot go to it with their mass, not their number.
 # The second route is the adjoint equation: $a_m(v)$, the expected exit sum of $v^m$ per bubble fed at size
-# $v$, divided by $v^m$, solves a Volterra equation on a different grid (Chebyshev collocation).
+# $v$, divided by $v^m$, solves a Volterra equation on a different grid (Chebyshev collocation). Both routes call the same kernel
+# function, so their agreement tests the balance and not the kernel.
 
 # %%
 BB = M.BreakageBalance(K0, 41, 11.4)
@@ -581,12 +607,15 @@ _num, _area = (float((_y * w)[_small].sum() / (_y * w).sum()) for w in (1.0, x *
 say("**The open eddy limit.** Going from $\\lambda_{min}/\\lambda_d$ = 11.4 to 31.4 changes the Sauter mean diameter by <<a:.3f>> % at "
     "$\\tau$ = 1 s and <<b:.2f>> % at 10 s, but the number of bubbles by <<c:.1f>> % and <<d:.1f>> %. Small bubbles "
     "carry much of the number and little of the surface: with the limit 11.4 at 10 s, those below 0.2 mm are <<sn:.0f>> % of the number and <<sa:.1f>> % of the surface. With water at 20 °C the diameter changes by <<b20:.2f>> % and the number by <<d20:.1f>> % "
-    "at 10 s. The CHOSEN thresholds (3 % on the diameter, 10 % on the number) hold at both temperatures.",
+    "at 10 s. The changes are read from the adjoint route (error about 1e-8); the fixed pivot on 321 pivots gives <<fa:.3f>> % and <<fb:.2f>> % on the diameter "
+    "and <<fc:.1f>> % and <<fd:.1f>> % on the number. The CHOSEN thresholds (3 % on the diameter, 10 % on the number) hold at both temperatures.",
     sn=100 * _num, sa=100 * _area, a=100 * B["c21_d32_change_tau1"], b=100 * B["c21_d32_change_tau10"], c=100 * B["c21_number_change_tau1"],
-    d=100 * B["c21_number_change_tau10"], b20=100 * B20["c21_d32_change_tau10"], d20=100 * B20["c21_number_change_tau10"])
+    d=100 * B["c21_number_change_tau10"], fa=100 * B["fixed_d32_change_tau1"], fb=100 * B["fixed_d32_change_tau10"],
+    fc=100 * B["fixed_number_change_tau1"], fd=100 * B["fixed_number_change_tau10"], b20=100 * B20["c21_d32_change_tau10"], d20=100 * B20["c21_number_change_tau10"])
 assert B20["c21_d32_worst"] < 0.03 and B20["c21_number_least"] < -0.10
-say("**The factor 2.** Taking the rate from the figures instead of Eq. 28 doubles $\\Omega$ and the births, which is the same as "
-    "doubling $\\tau$. At $\\tau$ = 1 s and without an eddy limit it lowers the Sauter mean diameter by <<a:.1f>> %.", a=-100 * B["c22_change"])
+say("**The factor 2.** Taking the rate from Fig. 5 instead of Eq. 28 doubles $\\Omega$ and the births, which is the same as "
+    "doubling $\\tau$. At $\\tau$ = 1 s and without an eddy limit it lowers the Sauter mean diameter by <<a:.1f>> % (adjoint route; the fixed pivot on 321 pivots gives <<f:.1f>> %).",
+    a=-100 * B["c22_change"], f=-100 * B["fixed_c22_change"])
 
 # %% [markdown]
 # ## Validation
@@ -612,9 +641,38 @@ say("**Fixed pivot against the adjoint.** Two definitions of the order of $d_{32
     "18 orders run from <<a:.3f>> to <<b:.3f>> (window 1.70 to 2.0, fixed for this definition before the run), and the largest error on "
     "321 pivots is <<e:.2e>> (threshold 5e-4). From the three grids alone they run from <<sa:.3f>> to <<sb:.3f>>. The limit is "
     "right as well as the order: the values extrapolated from the three grids agree with the adjoint, the largest gap being <<x:.1e>>. "
-    "The order window is met with water at 25 °C and missed at 20 °C: there the lowest order is <<o20:.3f>> and the largest error <<e20:.2e>>.",
+    "The window and the error bound are examined at 20 °C below.",
     a=B["c20_order_min"], b=B["c20_order_max"], e=B["c20_err_max"], sa=B["c20_self_min"], sb=B["c20_self_max"],
-    x=B["c20_extrap_gap"], o20=B20["c20_order_min"], e20=B20["c20_err_max"])
+    x=B["c20_extrap_gap"])
+_o20 = [(o, t) for t in B20["table"] for o in t["orders"]]
+_in20 = [o for o, _ in _o20 if 1.70 <= o <= 2.0]
+_low20 = min(_o20, key=lambda q: q[0])
+_fine = M.adjoint(K0, C0.r_high, (10.0,), n=96, nq=48)[10.0]
+_ad = max(abs(_fine[q] / B["adj"][C0.r_high][10.0][q] - 1) for q in ("d32", "number"))
+print("first pivot placed so that lambda_min (limit 31.4, 10 s) lies on a pivot of the 81-pivot grid (th = 0) or halfway (th = 0.5):")
+print("  water   th   first pivot   error on 81, 161, 321 pivots     orders 81-161, 161-321")
+for t in B["onpivot"]:
+    print(f"  {t['water']:6s} {t['th']:4.1f}  {t['v1']:.3e}   " + " ".join(f"{e:.2e}" for e in t["err"])
+          + "      " + " ".join(f"{o:.3f}" for o in t["orders"]))
+_hw = {t["water"]: min(t["orders"]) for t in B["onpivot"] if t["th"] == 0.5}
+say("**The window at 20 °C.** <<k:d>> of the 18 orders stay in the window at 20 °C (<<a20:.3f>> to <<b20:.3f>>) and <<nm:d>> miss it: the lowest, "
+    "<<o20:.3f>>, is for the limit <<rm:.1f>> at <<tm:.0f>> s; the largest error on 321 pivots is <<e20:.2e>>. The cause is the eddy limit, not the "
+    "temperature: the rate is zero below $d = \\lambda_{min}$ and rises from there, the pivots are not placed on that size, and each "
+    "refinement moves it within its pivot cell. The test above, added after the miss, isolates this: with the first pivot chosen so that "
+    "$\\lambda_{min}$ lies on a pivot, the lowest order over both temperatures is <<on:.3f>> (the window 1.70 to 2.0 reused), and with "
+    "$\\lambda_{min}$ halfway between two pivots the lowest order is <<h25:.3f>> at 25 °C and <<h20:.3f>> at 20 °C, while the largest error "
+    "on 321 pivots over the four runs stays at <<oe:.2e>> (threshold 5e-4). So the pass at 25 °C depends on where the pivots fall, and the error "
+    "bound is the robust statement. The break table shows the same effect for the limit 60, a sensitivity and not a defect: the window is "
+    "missed there. The adjoint values of the diameter and the number themselves change by less than <<ad:.0e>> from 64 to 96 collocation points with 1.5 times the quadrature points (here <<adh:.1e>>).",
+    k=len(_in20), a20=min(_in20), b20=max(_in20), nm=18 - len(_in20), o20=_low20[0], rm=_low20[1]["r"], tm=_low20[1]["tau"],
+    e20=B20["c20_err_max"], on=B["c20_onpivot_order_min"], h25=_hw["25 C"], h20=_hw["20 C"], oe=B["c20_onpivot_err_max"], ad=2e-8, adh=abs(_ad))
+assert abs(_ad) < 2e-8
+_pbe = [n for n in CHECK if n.startswith("pbe_")]
+say("**What the balance rows of the check table are.** The <<n:d>> balance rows of the check table come from the same adjoint scheme (the same panels and "
+    "collocation points) with the gamma form of the kernel, so they guard the transcription and not the method: the page meets them "
+    "within their tolerance <<x:.0e>> (here the worst deviation is <<xh:.1e>>) where the scheme's own error is <<y:.0e>>. The independent check of the balance is the fixed pivot against the "
+    "adjoint. These two routes share `Kernel.partial`, the factor of Eq. 28 and $\\lambda_d$, and nothing of the discretisation.",
+    n=len(_pbe), x=max(r for n, r in zip(_tab.name, _tab.rtol) if n in _pbe), xh=max(abs(CHECK[n]) for n in _pbe), y=abs(_ad))
 say("**Identities (they hold by construction and test the coding only).** Mass out over mass in differs from 1 by less than $10^{-5}$ on the pivots "
     "(here <<m:.1e>>; the gap is the difference between the quadrature sums for $f$ and for $1-f$) and by less than $10^{-11}$ in the adjoint "
     "(here <<am:.1e>>). The largest bubble gives <<n:.6f>> daughters per breakage with the limit 11.4. The number without an eddy limit is <<nd:.2f>> % "
@@ -643,6 +701,8 @@ SPEC = [  # (name, kind, options)
     ("id_symmetry", "bound", dict(max=1e-12, basis="identity", note="c_f(f) = c_f(1 - f)")),
     ("c3_fig1_rms_25", "bound", dict(max=0.03, basis=CH, note="DIGITISED Fig. 1, 16 circles; 6 px")),
     ("c3_fig1_rms_20", "bound", dict(max=0.03, basis=CH, note="the same with water at 20 C")),
+    ("c3_fig1_px", "value", V(1e-4)),
+    ("c3_fig1_inside_25", "exact", dict(margin=B["c3_fig1_inside_margin_25"], min_margin=1e-4, note="of 16 DIGITISED circles within the sidecar reading error 0.01, water at 25 C; margin in eta v")),
     ("c4_fig2_rms_25", "bound", dict(max=0.005, basis=CH, note="DIGITISED Fig. 2, 40 bars; 4 px")),
     ("c4_fig2_rms_20", "bound", dict(max=0.005, basis=CH, note="the same with water at 20 C")),
     ("c5_last_d6e1", "value", V(1e-6)),
@@ -682,6 +742,7 @@ SPEC = [  # (name, kind, options)
     ("c17_min_first_value", "value", V(1e-8)),
     ("c17_max_half", "value", V(1e-8)),
     ("c17_b_min_first", "value", V(1e-3)),
+    ("c17_d_min_first_mm", "value", V(1e-3)),
     ("c17_b_max_half", "value", V(1e-3)),
     ("c18_count", "exact", dict(margin=B["c18_min_gap"], min_margin=0.005, note="of 10 deletions, DIGITISED second-hand bars")),
     ("c18_rms_ls", "value", V(1e-5)),
@@ -698,6 +759,8 @@ SPEC = [  # (name, kind, options)
     ("c20_err_max", "bound", dict(max=5e-4, basis=CH, note="relative error of d32 on 321 pivots")),
     ("c20_self_min", "value", V(1e-3)),
     ("c20_extrap_gap", "value", V(1e-2)),
+    ("c20_onpivot_order_min", "bound", dict(min=1.70, max=2.0, basis=CH, note="the window of c20_order_max reused: lowest order with a pivot on lambda_min, limit 31.4 at 10 s, 25 and 20 C")),
+    ("c20_onpivot_err_max", "bound", dict(max=5e-4, basis=CH, note="largest error of d32 on 321 pivots over the four runs of the pivot-position test")),
     ("c21_d32_worst", "bound", dict(max=0.03, basis=CH, note="d32, 11.4 to 31.4, tau 1 and 10 s")),
     ("c21_number_least", "bound", dict(max=-0.10, basis=CH, note="number, 11.4 to 31.4, tau 1 and 10 s")),
     ("c21_d32_change_tau1", "value", V(1e-4)),
@@ -735,7 +798,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("gamma route only: exponent 5/11 replaced by 6/11", replace(C0, gamma_p2=6 / 11), ("gamma",)),
     ("c_f replaced by f", replace(C0, cf_kind="f"), ("gamma", "deficit", "small")),
     ("eddy density as lambda^(-3)", replace(C0, eddy_power=3.0), ("gamma", "large")),
-    ("sigma = 0.040 N/m", replace(C0, sigma_aw=0.040), ("shapes",)),
+    ("sigma = 0.040 N/m", replace(C0, sigma_aw=0.040), ("shapes", "large")),
     ("Eq. 28 without its factor 1/2", replace(C0, half=1.0), ("rates",)),
     ("a 1.5 mm bubble at 1 m2/s3 added to the six conditions", replace(C0, c7_extra=((1.5e-3, 1.0),)), ("limit",)),
     ("deficit against xi_min = 0.04 instead of no limit", replace(C0, c8_reference_xi=0.04), ("deficit",)),
@@ -751,7 +814,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("limit shape c_f^(-5/11)", replace(C0, limit_power=5 / 11), ("large",)),
     ("Fig. 4 compared with 1 mm, 0.5 m2/s3", replace(C0, hesketh_cond=(1e-3, 0.5)), ("hesketh",)),
     ("oil-water tension set to the air-water one", replace(C0, sigma_ow=C0.sigma_aw), ("systems",)),
-    ("fixed pivot only: one-point daughter cells", replace(C0, one_point=True), ("balance",)),
+    ("fixed pivot only: one-point daughter cells", replace(C0, one_point=True), ("balance", "onpivot")),
     ("balance: upper eddy limit 12 instead of 31.4", replace(C0, r_high=12.0), ("balance",)),
     ("balance: upper eddy limit 60 instead of 31.4", replace(C0, r_high=60.0), ("balance",)),
     ("balance: rate factor 1.1 instead of 2", replace(C0, pbe_factor=1.1), ("balance",)),
