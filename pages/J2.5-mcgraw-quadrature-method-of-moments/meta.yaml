@@ -43,7 +43,7 @@ origin_not_consulted:
   - authors: ["Gordon, R. G."]
     year: 1968
     container: "as cited by McGraw (1997), reference list"
-    note: "Not on disk; the PD algorithm is used as McGraw prints it (Eqs. A1-A10)."
+    note: "Not on disk; the page uses McGraw's PD algorithm (Eqs. A1-A10) with the denominator index in Eq. A5 corrected."
   - authors: ["Pruppacher, H. R.", "Klett, J. D."]
     year: 1980
     container: "as cited by McGraw (1997), reference list"
@@ -70,13 +70,13 @@ validation:
   - "every row of the independent check table (numpy, scipy and mpmath, not the page's code) agrees within its rtol before the first result"
   - "exact moments by composite Gauss-Legendre against adaptive quadrature"
   - "identities with their integrator floor: mu0, mu2, mu4 of three-node QMOM, Eqs. 13a and 14, the linear law, QMOM moment ODE against DQMOM and against the closed form, with a looser-tolerance companion"
-  - "the sectional route conserves mu0 and converges at first order to the exact moments (order against the exact reference and self-convergence order)"
+  - "the sectional route keeps sampled mu0 within tolerance and gives near-first-order convergence of peak absolute mu1 relative error on the finest grids, measured against the exact reference and by self-convergence"
   - "each non-structural claim has a break row that moves it"
 
 adds: >
   Little: QMOM, DQMOM, the PD algorithm and the Laguerre closure are NumPy and SciPy. pymrm supplies the
   sectional route (construct_convflux_upwind and construct_div, one constant operator integrated exactly in
-  time), find_roots for the crossings and the derivative roots behind the extremes, and observed_orders for
+  time), find_roots for the crossings and selected error extrema, and observed_orders for
   the self-convergence orders.
 
 agreement: >
@@ -86,6 +86,7 @@ agreement: >
 
 caveats: >
   McGraw does not print his integrator, the start of his QMOM run or how the Laguerre higher moments were
-  obtained; these are readings scored on digitised points of Figs. 2 and 3. Marchisio and Fox print no number
-  for Section 4.1. Pure growth in one internal coordinate only: no aggregation, breakage or nucleation. The
+  obtained. The page chooses an integrator and scores alternative QMOM starts and Laguerre reconstructions
+  on digitised points of Figs. 3 and 2, respectively. For Section 4.1, Marchisio and Fox present d32 in
+  Fig. 1 and give no numerical d32 values or QMOM-DQMOM differences in the text. Pure growth in one internal coordinate only: no aggregation, breakage or nucleation. The
   sectional comparison is with first-order upwind on this case only.

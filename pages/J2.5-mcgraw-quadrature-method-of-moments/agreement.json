@@ -391,6 +391,16 @@
       "value": -213.5799274018711,
       "rtol": 1e-06
     },
+    "c19_prod_a_log10": {
+      "kind": "value",
+      "value": -344.19390275669446,
+      "rtol": 1e-06
+    },
+    "c19_prod_b_log10": {
+      "kind": "value",
+      "value": -344.1427502341681,
+      "rtol": 1e-06
+    },
     "c20_mu0_max": {
       "kind": "bound",
       "value": 2.3081536681957004e-13,
@@ -745,6 +755,12 @@
       "sensitivity: PD scaling length 3 times the mean"
     ],
     "c19_p_before_zero_log10": [
+      "sensitivity: PD scaling length 3 times the mean"
+    ],
+    "c19_prod_a_log10": [
+      "sensitivity: PD scaling length 3 times the mean"
+    ],
+    "c19_prod_b_log10": [
       "sensitivity: PD scaling length 3 times the mean"
     ]
   },

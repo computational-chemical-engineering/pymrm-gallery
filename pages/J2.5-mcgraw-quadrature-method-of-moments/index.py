@@ -34,15 +34,18 @@
 # abscissas directly (DQMOM). This page rebuilds both from the papers and measures what the closure
 # gets right, what it gets wrong, and what that depends on.
 #
-# **For pure growth QMOM is exact in its weights: the $N$ nodes are the initial Gauss quadrature carried
-# along the characteristics, so QMOM, DQMOM and that closed form are one ODE. With $\phi = k_2/r$ and
-# three nodes, $\mu_0$, $\mu_2$ and $\mu_4$ are exact by construction and the error enters only the odd
-# moments. McGraw's "two parts per thousand" within "the first 5 s" holds on $\mu_1$; his "decreasing
-# error ... for the remainder" holds until the $\mu_1$ error changes sign shortly before 20 s. QMOM beats
-# the Laguerre closure on $\mu_3$ and $\mu_5$ at every time, but on $\mu_1$ only after the first second.
-# A first-order upwind sectional solution needs hundreds of cells to match three nodes on $\mu_1$ and
-# thousands on $\mu_3$. The error falls only algebraically with the number of nodes, and the
-# double-precision PD algorithm fails before ten nodes, by underflow of its products.** The numbers behind each sentence are computed
+# **For pure growth in one internal coordinate, QMOM carries the initial Gauss nodes along the
+# characteristics with fixed weights. QMOM, DQMOM and the closed form give the same transported moments
+# in exact arithmetic. With $\phi = k_2/r$ and three nodes, $\mu_0$, $\mu_2$ and $\mu_4$ are exact by
+# construction, and among the transported moments only the odd orders have quadrature error. McGraw's
+# "two parts per thousand" within "the first 5 s" holds on $\mu_1$; his "decreasing
+# error ... for the remainder" holds until the $\mu_1$ error changes sign shortly before 20 s. Over the
+# 0.05 to 20 s comparison window the smallest Laguerre-to-QMOM error ratios favour QMOM on $\mu_3$ and
+# $\mu_5$; on $\mu_1$ the scan finds QMOM overtaking the Laguerre closure just before 1 s.
+# Among the tested first-order upwind grids, hundreds of cells are enough to beat the measured
+# three-node peak error on $\mu_1$ and thousands on $\mu_3$. The largest $|e_1|$ falls over the tested
+# node ladder with rising apparent algebraic order. For this start with mean scaling, double-precision
+# PD fails before ten nodes, when the products in a product-difference entry underflow to zero.** The numbers behind each sentence are computed
 # below and listed in the Results summary.
 #
 # The class covered: pure growth in one internal coordinate (the droplet radius), with no aggregation,
@@ -121,10 +124,11 @@ def say(text, **v):
 #
 # The classic fix assumes a shape for the distribution: Hulburt and Katz (1964) take the leading term
 # of a Laguerre series (a gamma density) parameterised by $\mu_0$, $\mu_1$, $\mu_2$ (`J2.1` tests that
-# closure with nucleation). McGraw's QMOM assumes no shape: it replaces every integral over $f$ by an
-# $N$-point Gauss quadrature whose nodes and weights are computed from the first $2N$ moments at each
-# instant. Marchisio and Fox's DQMOM transports the nodes and weights instead of the moments and needs
-# no PD algorithm; for one internal coordinate they show it equivalent to QMOM.
+# closure with nucleation). McGraw's QMOM assumes no parametric shape for $f$. It approximates the growth integrals in the
+# transported moment equations by an $N$-point Gauss quadrature whose nodes and weights are computed from
+# the first $2N$ moments at each instant. Marchisio and Fox's DQMOM transports the weights and weighted
+# abscissas directly and needs no PD algorithm; for one internal coordinate they show it equivalent to
+# QMOM.
 
 # %% [markdown]
 # ## The published model
@@ -158,21 +162,22 @@ def say(text, **v):
 # **DQMOM (Marchisio and Fox Eqs. 11, 18-26).** With $\zeta_\alpha = w_\alpha \xi_\alpha$, the $2N$
 # equations $(1-k)\sum_\alpha \xi_\alpha^k a_\alpha + k \sum_\alpha \xi_\alpha^{k-1} b_\alpha = S_k$,
 # $S_k = k \sum_\alpha w_\alpha \xi_\alpha^{k-1} G(\xi_\alpha)$, give $dw_\alpha/dt = a_\alpha$ and
-# $d\zeta_\alpha/dt = b_\alpha$. For pure growth $S = A_2 P g$ (Eq. 18), so $a = 0$ and $b = P g$:
-# $dw_\alpha/dt = 0$ and $d\xi_\alpha/dt = G(\xi_\alpha)$ (Eqs. 25, 26). McGraw states the same for
+# $d\zeta_\alpha/dt = b_\alpha$. For pure growth $S = A_2 P g$ (Eq. 18). With distinct nodes the system gives $a = 0$ and
+# $b = P g$, hence $dw_\alpha/dt = 0$ and $d\xi_\alpha/dt = G(\xi_\alpha)$ (Eqs. 25, 26). McGraw states the same for
 # his case: "the weights are unchanged because no particle loss mechanisms or sources of new
 # particles are present in the model" (p. 260).
 #
 # **The page's closed form (derived here, verified below).** Because the weights stay fixed and each
 # node follows its characteristic, $N$-node QMOM for pure growth is
 # $\mu_k^{Q}(t) = \sum_i w_i(0)\,R(t; r_i(0))^k$ with $R = \sqrt{r_0^2 + 2k_2t}$. With three nodes the
-# quadrature integrates $r_0^0$, $r_0^2$ and $r_0^4$ of $f_0$ exactly and $R^2$ is linear in $r_0^2$,
-# so $\mu_0$, $\mu_2$, $\mu_4$ are exact; only the odd moments err.
+# quadrature integrates $r_0^0$, $r_0^2$ and $r_0^4$ of $f_0$ exactly. Since $R^2$ is linear in $r_0^2$,
+# $\mu_0$, $\mu_2$ and $\mu_4$ are exact in exact arithmetic, and the transported odd moments can have
+# quadrature error.
 #
 # | symbol | meaning | code |
 # |---|---|---|
 # | $k_2$ | growth constant, $\mu$m$^2$/s | `Config.k2` |
-# | $b$ | exponent of Eq. 11, 1/$\mu$m | `Config.b` |
+# | $b$ | exponential decay coefficient in Eq. 11, 1/$\mu$m | `Config.b` |
 # | $N$ | number of quadrature nodes | `Config.N` |
 # | $r_i, w_i$ | nodes and weights | `pd(...)["r"]`, `["w"]` |
 # | $e_k$ | relative error $\mu_k/\mu_k^{\text{exact}} - 1$ | `Errors.e(t, k)` |
@@ -183,7 +188,8 @@ def say(text, **v):
 # Printed by McGraw: $k_2 = 0.78\ \mu$m$^2$/s (air at 278 K, 101 % saturation, p. 259), $b = 0.6\
 # \mu$m$^{-1}$, three nodes, 0 to 20 s. Not printed (the page says so wherever it matters): the
 # integrator and its tolerance, the start of the QMOM run of Figs. 2-3, and how the Laguerre curves for
-# $\mu_3$-$\mu_5$ were obtained. The page scores each reading against Table 1 and Figs. 2-3.
+# $\mu_3$-$\mu_5$ were obtained. The page scores the Table 1 inputs against the table, the two QMOM starts against Fig. 3 and the
+# higher-moment Laguerre readings against Fig. 2.
 #
 # CHOSEN by the page: the exact Gauss start for R3-R5 and R7 (the paper's start is a reading, R3); the
 # linear law $\phi = c_0 + c_1 r$ with $c_0 = 0.1\ \mu$m/s, $c_1 = 0.05$ 1/s for the reduction to the
@@ -236,7 +242,7 @@ assert sorted(PRINTED) == sorted(M.TABLE1_KEYS)
 #
 # - **the sectional route of R9**: the same population balance as convection in $r$ on $n$ uniform cells,
 #   `construct_convflux_upwind` (face velocity $k_2/r_f$, zero at $r = 0$; outflow at the right end,
-#   where material leaves) and `construct_div` (`nu = 0`: the radius is a Cartesian coordinate),
+#   where material leaves) and `construct_div` (`nu = 0`: the balance is for density per unit particle radius),
 #   assembled once into one constant operator and integrated exactly in time by `expm_multiply`;
 # - **`checks.find_roots`** for every crossing and every extreme found as a root of an analytic
 #   derivative ($de_k/dt$ follows from $d\mu_k/dt = k k_2 \mu_{k-2}$ for both moments);
@@ -281,9 +287,9 @@ say("PD on the printed six-digit moments reproduces <<h:d>> of 11 entries (small
     "of a half unit, at $w_1$: <<w:.2e>> of 5e-8). The exact moments (5, 100/3, 2500/9, ...) reproduce "
     "<<ha:d>> of 11, and the exact moments rounded to float32 <<hc:d>> of 11. Read as printed, Eq. A5 "
     "gives $a_2$ = <<a2:.6g>> and $b_2$ = <<b2:.5g>> against the printed 8.33343 and 4.7139 "
-    "(<<hp:d>> of 11 entries: only $a_1$ and $b_1$, which do not depend on the misprinted index once "
-    "the undefined $P(1,0)$ is taken as 1; no choice of $P(1,0)$ from $\\pm 10^{-8}$ to $\\pm 10^{8}$ gives "
-    "more than <<hb:d>> of 11). Under the mean scaling of R8 the same reading scores <<hps:d>> of 11, and "
+    "(with $P(1,0)$ taken as 1, only $a_1$ and $b_1$ agree, which do not depend on the misprinted index: "
+    "<<hp:d>> of 11 entries; the best score on the unscaled scan over $P(1,0) = \\pm 10^j$ for "
+    "$j = -8, \\ldots, 8$ is <<hb:d>> of 11). Under the mean scaling of R8 the same reading scores <<hps:d>> of 11, and "
     "the corrected index <<hcs:d>> of 11. Eq. A6, printed on the same page, gives "
     "$\\alpha(4) = (\\mu_1\\mu_3 - \\mu_2^2)/(\\mu_1\\mu_2 - \\mu_1^3)$, which is $P(1,5)/[P(1,4)P(1,3)]$: "
     "the denominator index is $n - 1$. The page reads Eq. A5 as a misprint of the index.",
@@ -319,8 +325,8 @@ say("QMOM moment ODE (PD at every call, $N = 3$, exact start), largest $|e_2|$ a
     "$10^{-13}$ (here <<z:.1e>>; structural, the weights never change). At 20 s the ODE gives "
     "$\\mu_2$ = <<m2:.10f>> and $\\mu_4$ = <<m4:.8f>>, Eqs. 13a and 14 give <<i2:.10f>> and "
     "<<i4:.8f>>. For the CHOSEN linear law ($c_0 = 0.1$, $c_1 = 0.05$), where McGraw's Eq. 3 closure "
-    "holds, three-node QMOM gives every moment to 20 s exactly: largest $|e_k(20)|$, $k = 1..5$, below "
-    "$10^{-10}$ (here <<l:.1e>>).",
+    "holds, three-node QMOM is exact for its transported moments in exact arithmetic. At 20 s the largest "
+    "$|e_k(20)|$ for $k = 1..5$ is below $10^{-10}$ (here <<l:.1e>>).",
     n=C0.n_out, e=B["even_max"], z=B["mu0_max"], m2=B["even_mu2_t20"], m4=B["even_mu4_t20"],
     i2=CV["id_mu2_t20_eq13a"], i4=CV["id_mu4_t20_eq14"], l=B["lin_max"])
 
@@ -330,8 +336,8 @@ say("QMOM moment ODE (PD at every call, $N = 3$, exact start), largest $|e_2|$ a
 # McGraw (p. 260): "For example, in the case of $\mu_1$ a maximum error of just two parts per thousand
 # is reached within the first 5 s of growth, followed by decreasing error with time for the remainder
 # of the calculation period". The extreme of $e_1$ is the root of $de_1/dt$ (`find_roots`, 400-point
-# scan on [0.02, 20] s, exactly one root asserted); the sign changes of $e_1$ are counted by the same
-# scan and refined.
+# scan on [0.02, 20] s, exactly one root asserted); the sign changes of $e_1$ are located and refined
+# by a separate 400-point scan on [0.05, 20] s.
 
 # %%
 E = B["E_obj"]
@@ -349,9 +355,9 @@ ax[0].legend(fontsize=8)
 ax[-1].set_xlabel("t (s)")
 fig.tight_layout()
 plt.show()
-say("$e_1$ reaches its largest magnitude <<e:.6e>> at t = <<t:.4f>> s (the root of $de_1/dt$; one "
-    "interior extreme on (0, 20] s). It changes sign <<nz:d>> time on (0, 20] s, at t = <<z:.4f>> s, and "
-    "$e_1(20)$ = <<e20:+.4e>>. So the maximum rounds to two parts per thousand at one significant "
+say("At the largest magnitude found, the signed error is $e_1$ = <<e:.6e>> at t = <<t:.4f>> s, the one "
+    "interior root of $de_1/dt$ found by the scan on [0.02, 20] s. The scan on [0.05, 20] s finds "
+    "<<nz:d>> sign change at t = <<z:.4f>> s, and $e_1(20)$ = <<e20:+.4e>>. So the maximum rounds to two parts per thousand at one significant "
     "digit (window [1.5e-3, 2.5e-3), CHOSEN reading; margins <<m1:.2e>> to the lower and <<m2:.2e>> to "
     "the upper end), it is reached within the first 5 s (margin <<mt:.3f>> s), and $|e_1|$ decreases "
     "from <<t:.2f>> s until <<z:.2f>> s, then grows again to 20 s. At 5 s, $e_1$ = <<e5:.4e>>. Fig. 3's "
@@ -405,22 +411,22 @@ say("At 20 s the Laguerre closure (reading A) gives $e_1$ = <<e1:+.4%>>, $e_3$ =
     "of the exact density at <<er:.4f>> um). Reading B gives $e_3$ = <<b3:+.3%>> and $e_5$ = <<b5:+.3%>>. "
     "Against the <<n:d>> DIGITISED thin-curve points of Fig. 2, reading A lies within 3 px at <<ha:d>> "
     "(worst <<ma:.1f>> px, margin <<mga:.2f>> px), reading B at <<hb:d>> (nearest <<mb:.1f>> px). "
-    "Reading B also leaves $\\mu_4$ exact, which McGraw's \"particularly the higher-order moments "
-    "($\\mu_3$-$\\mu_5$), depart substantially\" (p. 259) excludes. The page uses reading A.",
+    "Reading B also leaves $\\mu_4$ exact. McGraw's description of departures in the higher-order "
+    "moments (p. 259) supports reading A, which the page uses.",
     e1=B["lag_e1_t20"], e3=B["lag_e3_t20"], e4=B["lag_e4_t20"], e5=B["lag_e5_t20"],
     lam=B["lag_shape_t20"], pr=B["lag_peak_r"], er=CV["b3_peak_r_t20"], b3=B["lag_B_e3_t20"],
     b5=B["lag_B_e5_t20"], n=B["fig2_n"], ha=B["fig2_a_hits"], ma=B["fig2_a_maxpx"],
     mga=B["fig2_a_margin"], hb=B["fig2_b_hits"], mb=B["fig2_b_minpx"])
 say("QMOM against Laguerre (reading A), both against the exact moments, from 0.05 s to 20 s: the "
-    "smallest ratio $|e_3^L|/|e_3^Q|$ is <<r3:.1f>> (at <<t3:.2f>> s) and the smallest "
-    "$|e_5^L|/|e_5^Q|$ is <<r5:.1f>> (at the end of the window, 20 s, so at or beyond it). On $\\mu_1$ "
+    "smallest ratio $|e_3^L|/|e_3^Q|$ found is <<r3:.1f>> (at <<t3:.2f>> s) and the smallest "
+    "$|e_5^L|/|e_5^Q|$ found is <<r5:.1f>> (at the window endpoint, 20 s). On $\\mu_1$ "
     "the Laguerre error is the smaller one until $|e_1^Q| = |e_1^L|$ at t = <<tc:.4f>> s "
     "(`find_roots`, <<nc:d>> crossing on [0.05, 20] s); at the QMOM extreme the ratio is <<rq:.3f>>, "
     "and the largest Laguerre $|e_1|$ (<<lm:.4e>> at <<lt:.2f>> s) is <<rm:.3f>> times the largest QMOM "
     "$|e_1|$. McGraw's \"much smaller than the errors encountered with the Laguerre closure method\" "
-    "(p. 260) holds for $\\mu_3$ and $\\mu_5$ at every time of the window; on $\\mu_1$ the QMOM error is the "
-    "smaller one after the crossing and 10 times smaller (the CHOSEN reading of \"much smaller\") only "
-    "after t = <<t10:.2f>> s.",
+    "(p. 260) is supported for $\\mu_3$ and $\\mu_5$ by these smallest ratios on the window; on $\\mu_1$ "
+    "the QMOM error is the smaller one after the crossing and 10 times smaller (the CHOSEN reading of "
+    "\"much smaller\") from t = <<t10:.2f>> s.",
     r3=B["cmp_e3_min_ratio"], t3=B["cmp_e3_min_ratio_t"], r5=B["cmp_e5_min_ratio"], tc=B["cmp_cross_t"],
     nc=B["cmp_n_cross"], rq=B["cmp_ratio_at_qmin"], lm=B["lag_e1_absmax"], lt=B["lag_e1_tmax"],
     rm=B["cmp_ratio_maxima"], t10=B["cmp_e1_ratio10_t"])
@@ -430,7 +436,8 @@ say("QMOM against Laguerre (reading A), both against the exact moments, from 0.0
 #
 # Three routes from the exact three-node start: the QMOM moment ODE with PD at every right-hand-side
 # call, DQMOM by the $2N \times 2N$ solve of Marchisio and Fox's Eq. 11 at every call, and the closed
-# form. Their gaps measure the integrator tolerance only.
+# form. Their gaps are at the integrator's tolerance: the gap from the closed form increases when the
+# ODE tolerance is loosened.
 
 # %%
 say("Largest relative gap of DQMOM from QMOM over <<n:d>> times and $k = 1..5$: below $10^{-9}$ (here "
@@ -447,8 +454,9 @@ say("Largest relative gap of DQMOM from QMOM over <<n:d>> times and $k = 1..5$: 
 #
 # $G(\xi) = \xi^r$ with $r = 1, 0, -1$ (MF Eq. 23), $f(\xi; 0) = 1$ on [0, 1] (Eq. 24), $d_{32} =
 # m_3/m_2$. For $r = 1$ and $r = 0$ the law is linear and QMOM is exact; for $r = -1$ it is the
-# diffusion law. They print no numbers, only Fig. 1 (two nodes) and: "The results for $d_{32}$ with
-# $N = 3$ are identical to those shown in Fig. 1." (p. 51). In the nucleation discussion (Section 4.3,
+# diffusion law. Section 4.1 presents the $d_{32}$ results in Fig. 1 (two nodes) without tabulating their values
+# or the differences. The authors write, "The results for $d_{32}$ with $N = 3$ are identical to those
+# shown in Fig. 1." (p. 51). In the nucleation discussion (Section 4.3,
 # p. 54) they print the three-node abscissas of a uniform distribution on $0 \le \xi \le \varepsilon$ as
 # $0.1127\varepsilon$, $0.5000\varepsilon$ and $0.8873\varepsilon$ (a nucleation-rate distribution, not the
 # start of Section 4.1); the page compares them, at $\varepsilon = 1$, with the nodes of the uniform
@@ -457,7 +465,7 @@ say("Largest relative gap of DQMOM from QMOM over <<n:d>> times and $k = 1..5$: 
 # %%
 say("PD on $m_k = 1/(k+1)$ gives the nodes <<x:s>>, which round to the printed values at <<h:d>> of 3 "
     "(they are the Gauss-Legendre nodes $1/2 \\mp \\sqrt{15}/10$ and $1/2$ to <<gap:.1e>>: an identity). "
-    "For $r = -1$ the largest relative $d_{32}$ error on [0, 4] is <<e2:.4e>> with two nodes (at "
+    "For $r = -1$ the largest relative $d_{32}$ error found on [$10^{-4}$, 4] is <<e2:.4e>> with two nodes (at "
     "t = <<t2:.4f>>) and <<e3:.4e>> with three (at t = <<t3:.4f>>). The largest gap between the two-node "
     "and three-node $d_{32}$ is <<ga:.3e>> in absolute terms, below 0.017 (half a pixel of Fig. 1; margin "
     "<<gm:.4f>>), and <<gr:.4e>> relative. For $r = 1$ and $r = 0$ two nodes give the exact $d_{32}$ "
@@ -474,13 +482,13 @@ say("Fig. 1's ordinate is labelled $d_{32}(t)/d_{32}(0)$, but its curves start n
     mb=B["mf1_b_minpx"])
 
 # %% [markdown]
-# ### R7. More nodes: the error falls algebraically
+# ### R7. More nodes: the largest error falls over the tested ladder
 #
 # Marchisio and Fox: "the accuracy of the N-point quadrature representation ... will increase with
 # increasing N" (p. 49). McGraw studies no other $N$. The ladder $N = 1$ to 8 (CHOSEN) starts from the PD
-# nodes of the exact moments; for each $N$ the largest $|e_1|$ on (0, 20] s is the larger of the
-# derivative roots and the value at 20 s. Two orders are printed. **Order against the exact reference**:
-# $p_N = \ln(E_{N-1}/E_N)/\ln(N/(N-1))$ with $E_N$ the largest $|e_1|$ (whose limit is 0). **Self-convergence
+# nodes of the exact moments; for each $N$ the largest $|e_1|$ found is the maximum of $|e_1|$ at the
+# derivative roots found on [0.02, 20] s and at 20 s. Two orders are printed. **Order against the exact reference**:
+# $p_N = \ln(E_{N-1}/E_N)/\ln(N/(N-1))$ with $E_N$ the largest $|e_1|$ found for each tested $N$. **Self-convergence
 # order** from three levels $N = 2, 4, 8$ (`observed_orders`, no reference); reported without a verdict.
 
 # %%
@@ -503,8 +511,8 @@ for N in Ns:
 say("The largest $|e_1|$ decreases strictly at <<nd:d>> of <<nt:d>> steps of the ladder. The order "
     "against the exact reference grows from <<o12:.3f>> ($N$ = 1 to 2) to <<o78:.4f>> ($N$ = 7 to 8; window "
     "[3.50, 3.68], CHOSEN; margins <<ml:.4f>> and <<mu:.4f>>) and is still rising at $N$ = 8 "
-    "(no statement is made about its limit). The convergence is not exponential over this ladder: "
-    "geometric convergence keeps $\\ln(E_{N-1}/E_N)$ constant, and it falls at <<lf:d>> of <<lfs:d>> steps, "
+    "(no statement is made about its limit). The successive log ratios "
+    "$\\ln(E_{N-1}/E_N)$ fall at <<lf:d>> of <<lfs:d>> steps, "
     "from <<l2:.3f>> ($N$ = 2) to <<l8:.3f>> ($N$ = 8). The self-convergence order from "
     "$N$ = 2, 4, 8 is <<so:.4f>> (the order against the exact reference on the same three levels: "
     "<<eo:.4f>>).",
@@ -528,23 +536,29 @@ print("N: largest relative node error (here, this machine)")
 print("  ".join(f"{N}: {errs[N]:.1e}" for N in errs))
 print("N: smallest |P(1,j)| in the PD recursion (mean scaling)")
 print("  ".join(f"{N}: {B['pd_p1min'][N]:.1e}" for N in errs))
+assert max(B["pd_prod_log10"]) < math.log10(5e-324)   # both products underflow, or the sentence below is not printed
 say("Node error at $N = 3$: below $10^{-13}$ (here <<e3:.1e>>); the largest error for $N \\le 8$ is "
-    "below $10^{-9}$ (here <<e8:.1e>>, over the $N$ where PD succeeds). PD fails at $N$ = <<ff:d>> because "
-    "the products in $P$ underflow ($|P(1,<<j1:d>>)|$ = <<p:.1e>>, $P(1,<<j:d>>) = 0$); the nodes at $N = 8$ "
-    "are still accurate to <<e8:.1e>> and the smallest $|P(1,j)|$ there is <<p8:.1e>>: the exponent range "
-    "of double precision, not the ill-conditioning Marchisio and Fox describe. Without the mean scaling it "
-    "fails at a smaller $N$. So for this distribution \"small enough\" means fewer than <<ff:d>> nodes in double "
-    "precision, a bound on Marchisio and Fox's remark for this case only.",
+    "below $10^{-9}$ (here <<e8:.1e>>, over the $N$ where PD succeeds). With mean scaling, the first "
+    "failure of double-precision PD for this distribution is at $N$ = <<ff:d>> under the page's criterion, "
+    "where $|P(1,<<j1:d>>)|$ = <<p:.1e>> and $P(1,<<j:d>>) = 0$. That entry is the difference "
+    "$P(1,<<j1:d>>)\\,P(2,<<j2:d>>) - P(1,<<j2:d>>)\\,P(2,<<j1:d>>)$; the $\\log_{10}$ of the two "
+    "products, computed as $\\log_{10}|a| + \\log_{10}|b|$ from the finite double factors, are "
+    "<<pa:.2f>> and <<pb:.2f>>, both below $\\log_{10}$ of the smallest positive double (<<lmin:.1f>>), so "
+    "each product is 0 in double and $P(1,<<j:d>>) = 0$. This happens before any loss of accuracy shows "
+    "in the nodes (error <<e8:.1e>> at $N$ = 8, where the smallest $|P(1,j)|$ is <<p8:.1e>>). Marchisio and "
+    "Fox's remark concerns conditioning; the page did not measure the conditioning of PD. Without the mean "
+    "scaling it fails at a smaller $N$.",
     e3=B["pd_err_N3"], e8=np.nanmax([errs[N] for N in range(1, 9)]), ff=B["pd_first_fail"],
-    j=B["pd_zero_j"], j1=B["pd_zero_j"] - 1, p=B["pd_p_before_zero"], p8=B["pd_p1min"][8])
+    j=B["pd_zero_j"], j1=B["pd_zero_j"] - 1, j2=B["pd_zero_j"] - 2, p=B["pd_p_before_zero"],
+    p8=B["pd_p1min"][8], pa=B["pd_prod_log10"][0], pb=B["pd_prod_log10"][1], lmin=math.log10(5e-324))
 
 # %% [markdown]
 # ### R9. How many first-order upwind cells match three nodes
 #
 # The same population balance solved on $n$ uniform cells of [0, 64] $\mu$m (CHOSEN), exact cell
 # averages of $f_0$ at t = 0, exact in time. The
-# largest $|e_1|$ of each grid is refined by a bounded search on [17, 20] s (a 61-point scan, one
-# extreme asserted, then a bounded refinement); the largest $|e_3|$ is taken over the output times, and
+# largest $|e_1|$ on [17, 20] s for each grid is estimated from a 61-point scan that allows at most one
+# sampled reversal, with bounded refinement for an interior scan maximum; the largest $|e_3|$ is taken over the output times, and
 # where $|e_3|$ grows at every output time it sits at 20 s.
 
 # %%
@@ -567,13 +581,13 @@ qe1, qe3 = abs(B["q_e1_min"]), abs(B["q_e3_min"])
 say("Mass of $f_0$ beyond 64 um at t = 0: <<tail:.1e>> of the total. $|e_3|$ grows at every output time "
     "on <<nm:d>> of <<ng:d>> grids.", tail=1 - M.gammainc(3.0, C0.b * C0.fv_rmax),
     nm=sum(fv[n]["e3_monotone"] for n in ns), ng=len(ns))
-say("$\\mu_0$ is conserved on every grid: largest $|\\mu_0 - 1|$ below $10^{-12}$ (here <<m0:.1e>>). The "
+say("On every tested grid, the largest $|\\mu_0 - 1|$ at the output times is below $10^{-12}$ (here <<m0:.1e>>). The "
     "order of the largest $|e_1|$ against the exact reference from 3200 to 6400 cells is <<o:.5f>> "
     "(window [0.97, 1.03], CHOSEN; first order is what upwind gives); the self-convergence order from "
     "1600, 3200, 6400 is <<so:.5f>>. On $\\mu_1$, 400 cells give <<a:.4e>> and 800 give <<b:.4e>> "
-    "against QMOM's <<q:.4e>>: between 400 and 800 cells match three nodes (relative margins <<ma:.3f>> "
-    "and <<mb:.3f>>). On $\\mu_3$, 3200 cells give <<c:.4e>> and 6400 give <<d:.4e>> against QMOM's "
-    "<<q3:.4e>>: between 3200 and 6400 cells (margins <<mc:.3f>> and <<md:.3f>>). On $\\mu_5$, 6400 cells "
+    "against QMOM's <<q:.4e>>: the tested grids bracket the three-node error between 400 and 800 cells "
+    "(relative margins <<ma:.3f>> and <<mb:.3f>>). On $\\mu_3$, 3200 cells give <<c:.4e>> and 6400 give <<d:.4e>> against QMOM's "
+    "<<q3:.4e>>: bracketed between 3200 and 6400 cells (margins <<mc:.3f>> and <<md:.3f>>). On $\\mu_5$, 6400 cells "
     "leave <<r5:.2f>> times QMOM's largest $|e_5|$, so the ladder does not reach it; a first-order "
     "extrapolation would need about that factor more cells (extrapolated, not a claim). This compares "
     "with first-order upwind on this case only, not with sectional methods in general.",
@@ -590,7 +604,8 @@ say("$\\mu_0$ is conserved on every grid: largest $|\\mu_0 - 1|$ below $10^{-12}
 #   the first result; the table includes the mass of Eq. B3 at 20 s against the substitution form.
 # - The exact moments by Gauss-Legendre against adaptive quadrature (Implementation).
 # - The identities of R2 and R5 with their integrator floor and a looser-tolerance companion.
-# - The sectional route conserves $\mu_0$ and converges at first order to the exact moments (R9).
+# - The sectional route keeps sampled $\mu_0$ within the stated tolerance and gives near-first-order
+#   convergence of the peak $|e_1|$ on the finest grids (R9).
 # - Each non-structural claim has a break row that moves it (below).
 
 # %%
@@ -674,6 +689,7 @@ def derive(R):
         if R["pd_zero_j"] is not None:
             D["c19_p1_zero_j"] = int(R["pd_zero_j"])
             D["c19_p_before_zero_log10"] = math.log10(max(R["pd_p_before_zero"], 5e-324))
+            D["c19_prod_a_log10"], D["c19_prod_b_log10"] = R["pd_prod_log10"]
     if "fv" in R:
         f = R["fv"]
         D["c20_mu0_max"] = float(R["fv_mu0_max"])
@@ -759,6 +775,8 @@ SPEC = [  # (name, kind, options); kinds: value, bound, exact, structural
     ("c19_p1_zero_j", "exact", dict(note="first j with P(1,j) = 0 at the first failing N")),
     ("c19_p1min_n8_log10", "value", V(1e-6)),
     ("c19_p_before_zero_log10", "value", V(1e-6)),
+    ("c19_prod_a_log10", "value", V(1e-6)),
+    ("c19_prod_b_log10", "value", V(1e-6)),
     ("c20_mu0_max", "bound", dict(max=1e-12, basis="identity", note="conservative upwind, no outflow loss on [0, 64] um")),
     ("c21_order", "value", V(1e-3)),
     ("c21_order_window", "bound", dict(min=0.97, max=1.03, basis="theory", note="first-order upwind")),
@@ -862,12 +880,14 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 # %%
 say("**Summary.** Table 1: <<h:d>> of 11 entries from the printed moments with Eq. A5 corrected "
     "(<<hp:d>> of 11 as printed). Identities: $\\mu_0$, $\\mu_2$, $\\mu_4$ exact to the integrator floor "
-    "(below $10^{-10}$); QMOM, DQMOM and the closed form agree to below $10^{-10}$. McGraw's maximum $\\mu_1$ error: "
-    "<<e:.4e>> at <<t:.3f>> s; the error changes sign at <<z:.3f>> s. QMOM against Laguerre: at least "
-    "<<r3:.0f>>-fold smaller on $\\mu_3$ and <<r5:.0f>>-fold on $\\mu_5$; on $\\mu_1$ only after <<tc:.3f>> s. "
+    "(below $10^{-10}$); QMOM, DQMOM and the closed form agree to below $10^{-10}$. With the exact Gauss start, "
+    "the scan finds a maximum absolute $\\mu_1$ relative error of <<e:.4e>> at <<t:.3f>> s and a sign change "
+    "at <<z:.3f>> s. QMOM against Laguerre: from 0.05 to 20 s the smallest Laguerre-to-QMOM error ratios are "
+    "<<r3:.1f>> on $\\mu_3$ and <<r5:.1f>> on $\\mu_5$; on $\\mu_1$ the scan finds a crossover at about "
+    "<<tc:.3f>> s, after which QMOM has the smaller error in the comparison. "
     "Node ladder: order against the exact reference <<o:.3f>> at $N$ = 7 to 8, still rising; PD fails at "
-    "$N$ = <<ff:d>>. First-order upwind cells to match three nodes: 400 to 800 on $\\mu_1$, 3200 to 6400 "
-    "on $\\mu_3$.",
+    "$N$ = <<ff:d>>. The tested first-order upwind grids bracket the three-node error between 400 and 800 cells on "
+    "$\\mu_1$ and between 3200 and 6400 cells on $\\mu_3$.",
     h=B["t1_hits"], hp=B["t1_hits_a5_printed"],
     e=abs(B["q_e1_min"]), t=B["q_e1_tmin"], z=B["q_e1_zero_t"], r3=B["cmp_e3_min_ratio"],
     r5=B["cmp_e5_min_ratio"], tc=B["cmp_cross_t"], o=B["lad_order_78"], ff=B["pd_first_fail"])
@@ -887,22 +907,22 @@ say("**Summary.** Table 1: <<h:d>> of 11 entries from the printed moments with E
 # Little, and the page says so. The moment methods (QMOM, DQMOM, the PD algorithm, the Laguerre
 # closure) are NumPy and SciPy; pymrm has no moment-method operator. pymrm supplies the sectional route
 # of R9 (`construct_convflux_upwind` and `construct_div`, one constant operator assembled once and
-# integrated exactly in time), which gives the cost comparison with three nodes, and the checks:
-# `find_roots` for the crossings and the derivative roots behind every extreme of the QMOM and
-# Laguerre errors, and `observed_orders` for the self-convergence orders of the node ladder and the
-# sectional ladder. Beyond that the page reproduces McGraw's case and tests his statements.
+# integrated exactly in time), which gives the comparison of sectional grid sizes against three-node QMOM accuracy, and the checks:
+# `find_roots` for the crossings and selected error extrema, and `observed_orders` for the
+# self-convergence orders of the node ladder and the sectional ladder. Beyond that the page reproduces McGraw's case and tests his statements.
 
 # %% [markdown]
 # ## Reuse
 #
 # - **Another growth law:** pass a law to `M.qmom_ode` or `M.dqmom_ode` (`phi` and `characteristic` in
 #   `model.py`); for pure growth the closed form `M.qmom_closed` holds for any law with a known
-#   characteristic. The Laguerre closure (`M.laguerre`) holds only for $\phi = k_2/r$ and raises for
+#   characteristic. `M.laguerre` implements the Laguerre closure for $\phi = k_2/r$ and raises for
 #   other laws. For a law $c_0 + c_1 r$ QMOM is the exact method of moments (R2).
 # - **Another start:** give the moments to `M.pd` (mean scaling on; in double precision keep $N$ below
 #   the first failure found in R8 for that distribution).
-# - **Nucleation, aggregation or breakage:** the weights then change and the closed form no longer
-#   holds; DQMOM's source terms are Marchisio and Fox's Eqs. 11 and 67. This page does not test that.
+# - **Nucleation, aggregation or breakage:** nucleation, aggregation or breakage can change the weights and
+#   require source terms. Marchisio and Fox's Eqs. 11 and 67 give linear systems for the DQMOM source
+#   coefficients. This page does not test that.
 # - **Related pages:** `J2.1` (the Laguerre closure of Hulburt and Katz with nucleation), `J2.6`
 #   (Smoluchowski coagulation, where the weights change), `J2.7` (drop breakage and coalescence).
 

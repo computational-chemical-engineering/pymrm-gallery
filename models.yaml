@@ -7403,15 +7403,15 @@ models:
       container: "Journal of Aerosol Science 36, 43-73"
       doi: 10.1016/j.jaerosci.2004.07.009
       note: >
-        Supplies the DQMOM form (Eqs. 11, 18-26, 67-74) and the Section 4.1 power-law growth test;
-        prints its results as figures only. Its aggregation-breakage and dispersion cases are not used.
+        Supplies the DQMOM form (Eqs. 11, 18-26, 67-74) and the Section 4.1 power-law growth test,
+        with d32 curves in Fig. 1 and qualitative agreement reported in the text. Its aggregation-breakage and dispersion cases are not used.
     pymrm_api: [construct_convflux_upwind, construct_div, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: table, status: partial, note: "Table 1 transcribed; McGraw Figs. 2-3 and Marchisio-Fox Fig. 1 (computed curves, not experiment) digitised for reading scores only (C10, C11, C17)"}
     note: >
       Read in full from the page images (300 ppi). Eq. A5 misprinted (P(1,n-2) for P(1,n-1)); Table 1
       follows from the printed six-digit moments. The integrator, the start of the QMOM run and the
-      method for the Laguerre higher moments are not printed; the page scores each reading against Table 1
-      and Figs. 2-3.
+      method for the Laguerre higher moments are not printed. The page chooses an integrator and scores the
+      readings of the QMOM start and the Laguerre higher moments against Figs. 3 and 2, respectively.
     related: [J2.1, J2.6, J2.7]
 
   - id: J2.6

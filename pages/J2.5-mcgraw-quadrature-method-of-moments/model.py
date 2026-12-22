@@ -233,7 +233,7 @@ def pd(m, N, a5="corrected", scale=True, square=True, p10=1.0, scale_by=1.0):
         a = np.array([alpha[2 * n] + alpha[2 * n - 1] for n in range(1, N + 1)])
         bb = np.array([alpha[2 * n + 1] * alpha[2 * n] for n in range(1, N)])
     out = {"a": a * mean, "b": np.sqrt(np.abs(bb)) * mean, "alpha": alpha, "ok": ok,
-           "p1": np.abs(P[1, 1:n2 + 1]), "r": None, "w": None}
+           "p1": np.abs(P[1, 1:n2 + 1]), "P": P, "r": None, "w": None}
     if not ok and a5 == "corrected":
         return out
     if np.any(bb <= 0) or not np.all(np.isfinite(bb)):
@@ -917,6 +917,7 @@ def study_ladder(cfg, B, CV):
 def study_pd(cfg, B):
     """R8: node error of double-precision PD against roots_genlaguerre, N = 1..pd_N_max."""
     errs, first_fail, p1min, zero_j, p_before = {}, None, {}, None, None
+    prod_log10 = None
     for N in range(1, cfg.pd_N_max + 1):
         q = pd(f0_moments(2 * N - 1, cfg.b), N, cfg.a5, cfg.pd_scale, cfg.a10_square,
                scale_by=cfg.pd_scale_by)
@@ -928,6 +929,11 @@ def study_pd(cfg, B):
                 if len(zeros):   # P(1,j) = 0 at the first j (1-based j = index + 1)
                     zero_j = int(zeros[0]) + 1
                     p_before = float(q["p1"][zeros[0] - 1])
+                    # the two products whose difference gives P(1,j): P(1,j-1) P(2,j-2) and P(1,j-2) P(2,j-1)
+                    Pm = q["P"]
+                    prod_log10 = tuple(float(math.log10(abs(Pm[a, j1]) ) + math.log10(abs(Pm[b, j2])))
+                                       for (a, j1, b, j2) in ((1, zero_j - 1, 2, zero_j - 2),
+                                                              (1, zero_j - 2, 2, zero_j - 1)))
             errs[N] = np.nan
             continue
         rg, _ = gauss_f0(N, cfg.b)
@@ -935,7 +941,7 @@ def study_pd(cfg, B):
         if not errs[N] < 1e-2 and first_fail is None:
             first_fail = N
     B.update(pd_errs=errs, pd_first_fail=first_fail, pd_err_N3=errs[3], pd_p1min=p1min,
-             pd_zero_j=zero_j, pd_p_before_zero=p_before)
+             pd_zero_j=zero_j, pd_p_before_zero=p_before, pd_prod_log10=prod_log10)
 
 
 def study_fv(cfg, B, cache):
