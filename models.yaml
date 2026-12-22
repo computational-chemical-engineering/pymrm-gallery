@@ -7385,7 +7385,7 @@ models:
     slug: ldf-breakthrough
     title: "The linear driving force: Glueckauf's 15 holds for a gradual surface change, not for a step"
     description: >
-      Most adsorption models replace diffusion inside a particle by one rate, 15 D/r^2
+      Many adsorption models replace diffusion inside a particle by one rate, 15 D/r^2
       times the difference between the surface and the mean loading (Glueckauf 1955). Solving
       the single sphere shows that the 15 holds when the surface loading changes gradually:
       a linear rise over a time r^2/D leaves an error of at most

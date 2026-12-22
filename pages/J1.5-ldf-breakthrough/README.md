@@ -1,6 +1,6 @@
 # J1.5: The linear driving force: Glueckauf's 15 holds for a gradual surface change, not for a step
 
-**Most adsorption models replace diffusion inside a particle by a single rate,
+**Many adsorption models replace diffusion inside a particle by a single rate,
 `15 D/r²` times the difference between the surface loading and the mean loading: the
 linear driving force (LDF), with `D` the diffusivity in the particle and `r` its radius.
 The 15 holds when the surface loading changes gradually: for a sphere with constant `D`
@@ -39,13 +39,13 @@ time gives this limit: the coefficient settles at 15.00 <!-- claim: k_eff_ramp -
 profile becomes the parabola (largest gap below 1e-3 <!-- claim: ramp_parabola_gap --> of
 `q* − q̄`). After a step the surface no longer changes and the coefficient settles at π²
 instead. So 15 is good when the surface changes slowly compared with `r²/D`, as in a broad
-front, and not at the end of a step uptake, although the particle is close to equilibrium
-there too.
+front, and not at the end of a step uptake, where the difference between surface and mean is
+small too but the surface stands still while the mean still changes.
 
 ## What the page shows
 
 The coefficient the LDF *would need* at each instant after a step (Glueckauf plots the
-same ratio for gradually and exponentially rising surfaces),
+same ratio against the loading, in his Fig. 4 also for the step, as the limit `k/ε = ∞`),
 
 ```
 k_eff(τ) = (dq̄/dτ) / (q* − q̄)
@@ -72,12 +72,12 @@ over-predicts by 0.036 <!-- claim: ldf_over_prediction_max --> at worst.
 - The surface changes over a time long compared with `r²/D` (a broad front, a linear or
   mildly curved isotherm): 15 is the right constant.
 - The surface jumps: the errors of the step apply in full, also for a small step. A
-  diffusivity read with the 15 from the half-uptake time comes out
-  1.51 <!-- claim: half_uptake_D_ratio --> times too large.
+  diffusivity read with the 15 from the half-uptake time comes out at
+  1.51 <!-- claim: half_uptake_D_ratio --> times the true value.
 - Repeated steps can be worse: a pulse of length 0.166 <!-- claim: pulse_length --> `r²/D`
-  gives an error of 0.206 <!-- claim: pulse_worst_err -->. Solve the sphere there.
-- A steep front in a column: Glueckauf finds the difference between his four rate
-  expressions in the break-through curve, except for irreversible exchange, "hardly big
+  gives an error of up to 0.206 <!-- claim: pulse_worst_err --> of the pulse height. Solve the sphere there.
+- A steep front in a column: Glueckauf finds the difference between the four rate
+  expressions he compares in the break-through curve, except for irreversible exchange, "hardly big
   enough to warrant the use of equations more complex than" the LDF. This page does not
   test that.
 
@@ -93,7 +93,7 @@ below 1e-12 <!-- claim: flux_balance_gap -->, a geometry index `nu`).
 
 Provenance tier 6: the reference is the analytic series, not measurement.
 Glueckauf's Tables 3 to 5 give the exact rate and four approximations for a surface
-concentration that rises exponentially, not for the step solved here, so they are not used.
+concentration that approaches its final value as `1 − exp(−kt)`, not for the step solved here, so they are not used.
 
 The page treats a prescribed surface concentration, a step or a linear rise. The
 coupled case, where the surface value tracks a bulk the particle is itself
@@ -117,8 +117,14 @@ diffusion in spheres in closed form.
   counts is how fast the surface changes compared with `r²/D`.
 - 2026-12-22: said that "Glueckauf argued from tabulated comparisons at a handful of points"
   and that his Fig. 2 compares uptake curves "qualitatively". His Figs. 2 to 4 plot the
-  coefficient `k_eff` itself, for gradually and exponentially rising surfaces; Fig. 2 is for
-  a diffuse front, not a step.
+  coefficient `k_eff` itself: Fig. 2 for a diffuse front, Figs. 3 and 4 for the rise
+  `1 − exp(−kt)`, and Fig. 4 also for the step (`k/ε = ∞`).
+- 2026-12-22: said that the 15 "has been carried forward since 1955 largely without being
+  re-examined". Its range of validity has been studied many times since, for example by
+  Hills (1986) and by Sircar and Hufton (2000).
+- 2026-12-22: called Glueckauf's Tables 3 to 5 a "tabulated approximation" to the series of
+  this page. They are for another surface history, `1 − exp(−kt)`, and give the exact rate
+  beside four approximations.
 - 2026-11-03: said the volume weights "sum to one". They were the midpoint rule
   `3 r² Δr`, which does not (the page's break row for `weights_sum_gap` prints its
   gap). The weights are now the exact cell volumes and sum to one to round-off.

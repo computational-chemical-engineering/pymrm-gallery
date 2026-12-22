@@ -80,7 +80,7 @@ agreement: >
 caveats: >
   Provenance tier 6: the reference is the analytic series, not measurement.
   Glueckauf's Tables 3 to 5 give the exact rate and four approximations for a surface
-  concentration that rises exponentially, not for the step solved here, so they are not
+  concentration that approaches its final value as 1 - exp(-kt), not for the step solved here, so they are not
   used. The page treats a prescribed surface concentration, a step or a linear rise; it
   solves no column and gives no break-through curve. The coupled case, where the surface value tracks a bulk the
   particle is itself depleting, is the S8 problem of D1.4 and is not solved here.

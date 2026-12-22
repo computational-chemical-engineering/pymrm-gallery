@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The linear driving force: Glueckauf's 15 holds for a gradual surface change, not for a step"
-# description: "Most adsorption models replace diffusion inside a particle by one rate, 15 D/r² times the distance from equilibrium. Solving the single sphere shows that the 15 holds when the surface loading changes gradually, and how large the error is after a sudden step."
+# description: "Many adsorption models replace diffusion inside a particle by one rate, 15 D/r² times the distance from equilibrium. Solving the single sphere shows that the 15 holds when the surface loading changes gradually, and how large the error is after a sudden step."
 # categories: [sec:J, struct:S3, struct:S4, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-27
 # ---
@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `J1.5` · **Structures:** `S3` (1-D BVP), `S4` (1-D transient PDE) · **Tier:** T0
 #
-# **Most adsorption models replace diffusion inside a particle by a single rate,
+# **Many adsorption models replace diffusion inside a particle by a single rate,
 # $15D/r^2$ times the difference between the surface loading and the mean loading:
 # the linear driving force (LDF), with $D$ the diffusivity in the particle and $r$ its
 # radius. The 15 holds when the surface loading changes gradually: for a sphere with
@@ -187,8 +187,9 @@ def brk(row, metric, broken):
 # is exact, and $15D/r^2$ is a published approximation to it. This page is
 # provenance tier 6, like [`B1.1`](../B1.1-thiele-weisz-hicks/) and
 # [`F3.1`](../F3.1-hatta-regimes/). Glueckauf's Tables 3 to 5
-# give the exact rate and four approximations for a surface concentration that rises
-# exponentially, not for the step solved here, so they are not used.
+# give the exact rate and four approximations for a surface concentration that
+# approaches its final value as $1 - \mathrm{e}^{-kt}$, not for the step solved here, so
+# they are not used.
 #
 # **Numerical parameters** (chosen, then measured in *Validation*): 200 uniform
 # cells in $r'/r$, a backward-Euler step of $2\times10^{-5}$ in $\tau$, and the
@@ -382,10 +383,13 @@ brk("coefficient 12 instead of 15 (k_effective_crossing(12))", "profile_gap_at_k
 # %% [markdown]
 # ### The coefficient the LDF would need, instant by instant
 #
-# Glueckauf plots this ratio, $(\mathrm{d}\bar q/\mathrm{d}(Et))/(q^{*} - \bar q)$, for
-# gradually and for exponentially rising surface concentrations (his Figs. 2 to 4). The
-# same question for the step: **at each instant, what coefficient would the LDF have to
-# use to be right?**
+# Glueckauf plots this ratio, $(\mathrm{d}\bar q/\mathrm{d}(Et))/(q^{*} - \bar q)$, against the
+# loading: for a gradual rise of the surface concentration (his Fig. 2), for the rise
+# $1 - \mathrm{e}^{-kt}$ at several values of $k$ (Figs. 3 and 4) and, as the limit of
+# infinite $k$ in Fig. 4, for the step itself. The series of this page reproduces the five
+# points he plots for the step to within the error of reading them off the printed figure,
+# about 0.15 in the coefficient. Here the step is followed in time: **at each instant, what
+# coefficient would the LDF have to use to be right?**
 #
 # $$
 # k_{\mathrm{eff}}(\tau) = \frac{\mathrm{d}\bar q/\mathrm{d}\tau}{q^{*}-\bar q}
@@ -445,7 +449,7 @@ brk("decay constant read early, at tau = 0.05", "long_time_decay_constant",
 # So after a step 15 is the coefficient the particle needs at **one instant**,
 # $\tau = 0.0217$ with the particle 43 % loaded, and there it is a statement about
 # the surface gradient, not about the profile. Before it the true coefficient is
-# far higher, $3/\sqrt{\pi\tau}$ at short times, and after it the coefficient
+# higher, and at short times it is $3/\sqrt{\pi\tau}$, without bound; after it the coefficient
 # settles towards $\pi^2 = 9.87$, which it reaches to within about
 # $3\times10^{-7}$ (relative) by $\tau = 0.5$.
 #
@@ -522,10 +526,12 @@ brk("LDF constant 12 instead of 15", "half_uptake_D_ratio", half_uptake_diffusiv
 # %% [markdown]
 # On the rising surface the coefficient settles at 15.00 and the profile becomes the
 # parabola. After a step the surface no longer changes, the second term of Eq. (10) is
-# zero, and the coefficient settles at $\pi^2$, not at 15. Glueckauf states the condition
-# as "close enough to equilibrium"; what that means is a mean loading that keeps up with
-# a surface that is still changing. The end of a step uptake is also close to
-# equilibrium, and there 15 is wrong.
+# zero, and the coefficient settles at $\pi^2$, not at 15. Glueckauf's condition
+# for the 15 is "close enough to equilibrium that, in the first approximation, we can
+# replace" $\mathrm{d}q^{*}/\mathrm{d}(Et)$ by $\mathrm{d}\bar q/\mathrm{d}(Et)$ (p. 1543): the
+# mean must change at the same rate as the surface. A small difference $q^{*} - \bar q$ is
+# not enough. At the end of a step uptake that difference is small too, but the surface
+# stands still while the mean still changes, so the condition is not met and 15 is wrong.
 #
 # So 15 is good when the surface changes slowly compared with $r^2/D$, as in a broad
 # front. With a linear rise over $r^2/D$ the largest error in the mean loading is 0.0082
@@ -534,7 +540,9 @@ brk("LDF constant 12 instead of 15", "half_uptake_D_ratio", half_uptake_diffusiv
 #
 # For a front that is steep on the scale of $r^2/D$ the particle rate is wrong by tens of
 # percent, as here for the step. Glueckauf's Fig. 5 shows how much of that reaches a
-# break-through curve at $K_d = 10$: little at the break-through point.
+# break-through curve at $K_d = 10$: by his judgement little, above all at the
+# break-through point; in the middle of the front the LDF curve (B) lies visibly below his
+# near-theoretical curve (D).
 
 # %% [markdown]
 # ## Validation
@@ -806,9 +814,9 @@ print("rows that do not fail their claim: "
 # also for a small step close to equilibrium, because the problem is linear.
 #
 # - Do not take $D$ from a step-uptake experiment with the 15: read at half uptake, it
-#   comes out 1.51 times too large. Fit the series.
+#   comes out at 1.51 times the true value. Fit the series.
 # - Repeated steps, as in a fast pressure-swing cycle, can be worse than one step: a pulse
-#   that lasts $0.166\,r^2/D$ gives an error of 0.206. Solve the sphere there.
+#   that lasts $0.166\,r^2/D$ gives an error of up to 0.206 of the pulse height. Solve the sphere there.
 # - For a steep front in a column, see what Glueckauf found for the break-through curve
 #   (*Background*); this page does not test it.
 #
