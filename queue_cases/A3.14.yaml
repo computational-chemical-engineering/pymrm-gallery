@@ -1,37 +1,9 @@
 id: A3.14
 section: A
-title: Martin–Nilles wall heat transfer
 catalog_reference: Chem. Ing. Tech. 65 (1993)
 priority: P2
 tier: T1
-structures: S6
 status: unclaimed
-reference:
-  authors: ["Martin, Holger", "Nilles, Michael"]
-  year: 1993
-  title: Radiale Wärmeleitung in durchströmten Schüttungsrohren
-  title_en: Radial heat conduction in packed tubes with through-flow
-  container: Chemie Ingenieur Technik 65(12) 1468-1477 (1993)
-  language: German
-  affiliation: Institut für Thermische Verfahrenstechnik, Universität Karlsruhe (TH);
-    M. Nilles' new address given as BASF AG, ZET, Ludwigshafen
-  presented: >
-    Vortrag von H. Martin auf dem Jahrestreffen der Verfahrens-Ingenieure,
-    29. Sept. bis 2. Okt. 1992 in Wien (lecture at the 1992 process engineers'
-    annual meeting, Vienna) - so the journal article is the published record of a
-    conference lecture. It is a full journal article, not an abstract.
-paper:
-  on_disk: "Martin1993-radiale-waermeleitung-schuettungsrohren-CIT65-1468.pdf"
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    Opened on 2026-08-05 and read from its own first page: "Radiale Wärmeleitung
-    in durchströmten Schüttungsrohren / Holger Martin und Michael Nilles", with
-    the footer "1468" and the PDF's own Subject metadata "Chemie Ingenieur
-    Technik 1993.65:1468-1477". Complete, 10 pp. The umlauts in the filename are
-    mangled by the filesystem encoding, not by the document.
-blocker: null
-
 language_warning: >
   IN GERMAN, and it must be treated with the same care A3.15's builder is
   currently applying to the 1882 Graetz paper. Specific traps in this file:
@@ -97,7 +69,31 @@ related_on_disk: >
   the same two parameters and both have their papers on disk; A3.12 HAS A LIVE
   BUILDER as of 2026-08-05. Martin & Nilles is in part a verdict on that
   literature, so whichever page is built last must read the others and reconcile.
-notes: >
-  Ranked below every printed-table case in docs/source-map-2026-08-05.md for the
-  validation_route reason above, despite being P2/T1 like several of them.
-updated: '2026-08-05'
+title: 'Martin and Nilles (1993): how well a radial profile fixes the wall coefficient of a packed tube'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 AND 600 PPI). ORIGIN, ON DISK: CHEM. ING.
+  TECH. 65(12) (1993) 1468-1477 [PAGE = PDF + 1467], GERMAN. PRINTED IN FULL: EQS 1-12; THE FIT RESULTS, STANDARD
+  DEVIATIONS AND SUMS OF SQUARES IN THE BOXES OF ABB. 9 AND 10 (FOUR PROFILES); WALL JUMPS IN ABB. 6 AND 7; THE INPUTS
+  OF THE CALCULATED CURVES OF ABB. 8 EXCEPT KINF F(D/D) AND PR. ONLY AS FIGURES: EVERY PROFILE, ABB. 8 AND ALL NU_W
+  DATA. NOT PRINTED: INLET TEMPERATURE, HEAT FLUX, BED LENGTH AND LBED/LF OF ABB. 9-10, KINF F(D/D), HOW SIGMA WAS
+  COMPUTED. CITED, NOT ON DISK, NOT CONSULTED: NILLES, FREIWALD, BORKINK, HENNECKE, DASZKOWSKI, VDI-WAERMEATLAS.
+  DIXON1979 AND YAGI1957 ARE ON DISK BUT SUPPLY NOTHING HERE. DIGITISED DATA USED, LABELLED. STRUCTURE S6.'
+structures: [S6]
+reference:
+  authors:
+  - Martin, H.
+  - Nilles, M.
+  year: 1993
+  title: 'Radiale Wärmeleitung in durchströmten Schüttungsrohren'
+  container: Chemie Ingenieur Technik 65(12) 1468-1477
+  doi: 10.1002/cite.330651206
+  language: German
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Martin1993-radiale-waermeleitung-schuettungsrohren-CIT65-1468.pdf
+  open_access: null
+  checked: '2026-12-22'
+blocker: null
+notes: 'Corrects the case file: the paper has 24 figures, not eleven, and it does print results as numbers (boxes in Abb.
+  9 and 10, jumps in Abb. 6 and 7); the figure-review gate no longer applies. DOI from the publisher line in the page margin.
+  Misprints: sign of Eq. (1c); Eq. (12) 1/(1 - D/d) for 1/(1 - d/D); "Gl. (9)" for (10); "Tsotsas [7]" for [8]; "6,9 ≤
+  D/d = 13,8". Not tested: the correlation Eqs. (10)-(11) against data, and the missing length dependence (Abb. 13).'
+updated: '2026-12-22'
