@@ -1,0 +1,924 @@
+{
+  "page": "B3.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_count": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 1.4000039790450085,
+      "min_margin": 0.05,
+      "note": "of 12 reactivities; margin in half units"
+    },
+    "c1_dev_max": {
+      "kind": "bound",
+      "value": 0.06072558193706512,
+      "max": 0.07,
+      "basis": "chosen",
+      "note": "recomputed over printed reactivity, minus 1"
+    },
+    "c1_dev_min": {
+      "kind": "bound",
+      "value": -0.02873126434753448,
+      "min": -0.07,
+      "basis": "chosen",
+      "note": "the same, smallest"
+    },
+    "c1_rg_Fe": {
+      "kind": "value",
+      "value": 2.580645161290323e-07,
+      "rtol": 1e-09
+    },
+    "c1_rg_Ni": {
+      "kind": "value",
+      "value": 6.970260223048327e-07,
+      "rtol": 1e-09
+    },
+    "c1_rg_count": {
+      "kind": "exact",
+      "value": 2,
+      "note": "of 2 grain radii of Eq. 10 within the rounding of the BET area"
+    },
+    "c2_phi_plate": {
+      "kind": "value",
+      "value": 0.959117743903786,
+      "rtol": 1e-09
+    },
+    "c2_phi_sphere": {
+      "kind": "value",
+      "value": 2.325875832740432,
+      "rtol": 1e-09
+    },
+    "c2_rounds": {
+      "kind": "exact",
+      "value": 2,
+      "note": "of 2, Phi rounds to the printed 0.96 and 2.3"
+    },
+    "c2_dh_syngas": {
+      "kind": "value",
+      "value": 199.89000000000001,
+      "rtol": 1e-06
+    },
+    "c3_count": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.0057961442956195874,
+      "min_margin": 0.001,
+      "note": "of 6 slip windows that contain 0.001; margin relative to the slip"
+    },
+    "c3_slip_max": {
+      "kind": "bound",
+      "value": 0.001081508854284967,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "largest slip any printed mean allows; note a means 5e-3"
+    },
+    "c3_common_lo": {
+      "kind": "value",
+      "value": 0.0009942372573920745,
+      "rtol": 1e-06
+    },
+    "c3_common_hi": {
+      "kind": "value",
+      "value": 0.0010429687515626806,
+      "rtol": 1e-06
+    },
+    "c3_mean_stated_count": {
+      "kind": "exact",
+      "value": 0,
+      "note": "of 6 means at the conversion of note a that round to the printed one"
+    },
+    "c5_count": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.8628699512183005,
+      "min_margin": 0.05,
+      "note": "of 4 ends of the ranges in the text; margin in half units"
+    },
+    "m_Cu_H2_0.1": {
+      "kind": "value",
+      "value": 16.035227812549927,
+      "rtol": 1e-06
+    },
+    "m_Cu_CO_0.1": {
+      "kind": "value",
+      "value": 34.477284642214535,
+      "rtol": 1e-06
+    },
+    "m_Fe_H2_0.1": {
+      "kind": "value",
+      "value": 15.33630020969234,
+      "rtol": 1e-06
+    },
+    "m_Fe_CO_0.1": {
+      "kind": "value",
+      "value": 32.76944663430674,
+      "rtol": 1e-06
+    },
+    "m_Cu_H2_2.0": {
+      "kind": "value",
+      "value": 13.119731846631758,
+      "rtol": 1e-06
+    },
+    "m_Cu_CO_2.0": {
+      "kind": "value",
+      "value": 37.92501310643598,
+      "rtol": 1e-06
+    },
+    "m_Fe_H2_2.0": {
+      "kind": "value",
+      "value": 30.67260041938468,
+      "rtol": 1e-06
+    },
+    "m_Fe_CO_2.0": {
+      "kind": "value",
+      "value": 23.69483064326795,
+      "rtol": 1e-06
+    },
+    "c4_count": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.8452714490389894,
+      "min_margin": 0.05,
+      "note": "of 8 copper and iron inventories at 0.995; margin in half units"
+    },
+    "c4_absdev": {
+      "kind": "bound",
+      "value": 0.030210027968171627,
+      "max": 0.04,
+      "basis": "chosen",
+      "note": "largest deviation; half a unit of the printed 13 is 3.8 %"
+    },
+    "c4_dev_min": {
+      "kind": "value",
+      "value": -0.0019733393043162017,
+      "rtol": 0.0001
+    },
+    "c4_dev_max": {
+      "kind": "value",
+      "value": 0.030210027968171627,
+      "rtol": 0.0001
+    },
+    "c4_count_alt": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.0535314658380841,
+      "min_margin": 0.02,
+      "note": "of 8 at 0.999"
+    },
+    "c4_alt_dev_min": {
+      "kind": "value",
+      "value": 0.06714440555171164,
+      "rtol": 0.0001
+    },
+    "c4_alt_dev_max": {
+      "kind": "value",
+      "value": 0.34315071499651983,
+      "rtol": 0.0001
+    },
+    "c6_cost_min": {
+      "kind": "value",
+      "value": 0.06479999463831887,
+      "rtol": 1e-06
+    },
+    "c6_cost_max": {
+      "kind": "value",
+      "value": 0.30376396902828096,
+      "rtol": 1e-06
+    },
+    "c6_eq14_CuH2": {
+      "kind": "value",
+      "value": 1.0596603309384196,
+      "rtol": 1e-06
+    },
+    "c6_eq14_FeCO": {
+      "kind": "value",
+      "value": 1.2951411723356285,
+      "rtol": 1e-06
+    },
+    "r3_order_min": {
+      "kind": "value",
+      "value": -0.04787939163490407,
+      "rtol": 0.0001
+    },
+    "r3_order_max": {
+      "kind": "value",
+      "value": 0.05644396076857494,
+      "rtol": 0.0001
+    },
+    "c7_H2_with": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 3.3420471752267957,
+      "min_margin": 0.05,
+      "note": "of 2 nickel H2 entries that return with Ceq; margin in half units"
+    },
+    "c7_H2_without": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.23620357203414954,
+      "min_margin": 0.05,
+      "note": "of 2 nickel H2 entries that return without Ceq; margin in half units"
+    },
+    "c7_CO_with": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 1.28665498676785,
+      "min_margin": 0.05,
+      "note": "of 2 nickel CO entries that return with Ceq; margin in half units"
+    },
+    "c7_CO_without": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 4.472386739606456,
+      "min_margin": 0.05,
+      "note": "of 2 nickel CO entries that return without Ceq; margin in half units"
+    },
+    "c7_pow_count": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.47009670445281415,
+      "min_margin": 0.05,
+      "note": "of 4 nickel entries that return with (C - Ceq)^n; margin in half units"
+    },
+    "c7_H2_with_dev": {
+      "kind": "value",
+      "value": 0.23378563230002092,
+      "rtol": 0.0001
+    },
+    "c7_H2_without_dev": {
+      "kind": "value",
+      "value": -0.05747910915255516,
+      "rtol": 0.0001
+    },
+    "c7_CO_with_dev": {
+      "kind": "value",
+      "value": 0.055756980679388946,
+      "rtol": 0.0001
+    },
+    "c7_CO_without_dev": {
+      "kind": "value",
+      "value": -0.15870409708962074,
+      "rtol": 0.0001
+    },
+    "syn_Cu": {
+      "kind": "value",
+      "value": 43.13326171434264,
+      "rtol": 1e-06
+    },
+    "syn_Fe": {
+      "kind": "value",
+      "value": 31.509736600524015,
+      "rtol": 1e-06
+    },
+    "syn_Cu_wgs": {
+      "kind": "value",
+      "value": 18.87090174267803,
+      "rtol": 1e-06
+    },
+    "syn_Fe_wgs": {
+      "kind": "value",
+      "value": 30.997124122832986,
+      "rtol": 1e-06
+    },
+    "syn_Ni_wgs": {
+      "kind": "value",
+      "value": 34.855284045304806,
+      "rtol": 1e-06
+    },
+    "syn_Ni_added": {
+      "kind": "value",
+      "value": 38.772293337180734,
+      "rtol": 1e-06
+    },
+    "syn_Ni": {
+      "kind": "value",
+      "value": 54.236117420915605,
+      "rtol": 1e-06
+    },
+    "c8_count": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.32036458968110537,
+      "min_margin": 0.05,
+      "note": "of 6 syngas numbers; margin in half units"
+    },
+    "c9_low": {
+      "kind": "bound",
+      "value": 51.03361672780788,
+      "min": 49.5,
+      "basis": "chosen",
+      "note": "lowest corner of the entry printed as 49, kg/MW"
+    },
+    "c9_high": {
+      "kind": "value",
+      "value": 57.74986340113016,
+      "rtol": 1e-06
+    },
+    "syn_switch": {
+      "kind": "value",
+      "value": 3.0210159453676844,
+      "rtol": 1e-06
+    },
+    "syn_h2_at_10": {
+      "kind": "value",
+      "value": 0.0009993045287728843,
+      "rtol": 1e-06
+    },
+    "k_wgs": {
+      "kind": "value",
+      "value": 0.6338002380298454,
+      "rtol": 1e-06
+    },
+    "c10_xmax": {
+      "kind": "value",
+      "value": 0.9877333333333334,
+      "rtol": 1e-06
+    },
+    "c10_rounds": {
+      "kind": "exact",
+      "value": 1,
+      "note": "1: rounds to the printed 0.988"
+    },
+    "read_both_hits": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of 4 printed nickel syngas numbers returned under this reading"
+    },
+    "read_co_hits": {
+      "kind": "exact",
+      "value": 2,
+      "note": "of 4 printed nickel syngas numbers returned under this reading"
+    },
+    "read_h2_hits": {
+      "kind": "exact",
+      "value": 1,
+      "note": "of 4 printed nickel syngas numbers returned under this reading"
+    },
+    "read_none_hits": {
+      "kind": "exact",
+      "value": 0,
+      "note": "of 4 printed nickel syngas numbers returned under this reading"
+    },
+    "march_gap_single": {
+      "kind": "bound",
+      "value": 9.641398790449784e-12,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "ODE march against the closed form, 4 inventories"
+    },
+    "march_gap": {
+      "kind": "bound",
+      "value": 2.882667438086628e-10,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "ODE march against the quadratures, 6 syngas numbers"
+    },
+    "march_gap_faster": {
+      "kind": "bound",
+      "value": 7.38935655775208e-07,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "the same for the faster gas, choice smoothed over 1e-4"
+    },
+    "c11_c1_min": {
+      "kind": "bound",
+      "value": 3.987017158408333,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "H2 over CO rate at c1, smallest of 3 carriers"
+    },
+    "c11_c2_absdev": {
+      "kind": "bound",
+      "value": 0.17220822816546622,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "distance of the ratio from 1 at c2, largest of 3"
+    },
+    "c11_c3_max": {
+      "kind": "bound",
+      "value": 0.5373148436013185,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "ratio at c3, largest of 3"
+    },
+    "c11_c4_Cu": {
+      "kind": "value",
+      "value": 2.646347298611107,
+      "rtol": 1e-06
+    },
+    "c11_c4_Fe": {
+      "kind": "value",
+      "value": 0.8130248419671068,
+      "rtol": 1e-06
+    },
+    "c11_c4_Ni": {
+      "kind": "value",
+      "value": 2.4800189251924443,
+      "rtol": 1e-06
+    },
+    "c12_order_dev": {
+      "kind": "bound",
+      "value": 0.00914273144944655,
+      "max": 0.05,
+      "basis": "theory",
+      "note": "distance from 2 of the orders from three grids, 5 laws, 2 orders each"
+    },
+    "c12_order_min": {
+      "kind": "value",
+      "value": 2.001883691698147,
+      "rtol": 0.0001
+    },
+    "c12_order_max": {
+      "kind": "value",
+      "value": 2.0091427314494466,
+      "rtol": 0.0001
+    },
+    "c12_ref_order_min": {
+      "kind": "value",
+      "value": 2.0009098422333973,
+      "rtol": 0.001
+    },
+    "c12_ref_order_max": {
+      "kind": "value",
+      "value": 2.0080443465839157,
+      "rtol": 0.001
+    },
+    "c12_finest": {
+      "kind": "bound",
+      "value": 1.276203613786997e-05,
+      "min": 1e-07,
+      "basis": "chosen",
+      "note": "smallest relative change of t50 from N = 40 to 80, against round-off"
+    },
+    "c13_gap": {
+      "kind": "bound",
+      "value": 1.8927613476549254e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "t50 limit against Chebyshev collocation, 5 laws"
+    },
+    "c14_gap": {
+      "kind": "bound",
+      "value": 1.976156446481525e-06,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "critical phi2 against Chebyshev collocation, 5 laws"
+    },
+    "r6_slope_gap": {
+      "kind": "bound",
+      "value": 1.38160671430132e-05,
+      "max": 0.001,
+      "basis": "theory",
+      "note": "small-phi2 slope against the derived one, 5 laws"
+    },
+    "r6_kinetic_gap": {
+      "kind": "bound",
+      "value": 5.306866057708248e-14,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "t50 without diffusion resistance; exact by construction"
+    },
+    "tstar_Cu_H2": {
+      "kind": "value",
+      "value": 9.4029245689382,
+      "rtol": 1e-05
+    },
+    "tstar_Cu_CO": {
+      "kind": "value",
+      "value": 4.506468943763441,
+      "rtol": 1e-05
+    },
+    "tstar_Fe_H2": {
+      "kind": "value",
+      "value": 8.686591297911022,
+      "rtol": 1e-05
+    },
+    "tstar_Fe_CO": {
+      "kind": "value",
+      "value": 4.012463969537527,
+      "rtol": 1e-05
+    },
+    "tstar_Ni_H2": {
+      "kind": "value",
+      "value": 64.29788498387236,
+      "rtol": 1e-05
+    },
+    "tstar_Ni_CO": {
+      "kind": "value",
+      "value": 15.938622043618247,
+      "rtol": 1e-05
+    },
+    "c15_small_max": {
+      "kind": "bound",
+      "value": 4.506468943763441,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "critical tortuosity, CO on iron and copper"
+    },
+    "c15_large_min": {
+      "kind": "bound",
+      "value": 8.686591297911022,
+      "min": 8.0,
+      "basis": "chosen",
+      "note": "critical tortuosity, the other four"
+    },
+    "c16_effect_max": {
+      "kind": "bound",
+      "value": 0.0375935845197947,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "largest size effect at tortuosity 3, six cases"
+    },
+    "r6_series_FeCO": {
+      "kind": "value",
+      "value": 3.344588375157644,
+      "rtol": 1e-05
+    },
+    "r6_lowest": {
+      "kind": "value",
+      "value": 3.2788913937651483,
+      "rtol": 1e-05
+    },
+    "r6_storage": {
+      "kind": "value",
+      "value": 0.0004990150268823365,
+      "rtol": 1e-06
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_count": [
+      "no pressure factor (q = 0)",
+      "reactivities of Table 3 at 1123 K"
+    ],
+    "c1_dev_max": [
+      "no pressure factor (q = 0)"
+    ],
+    "c1_dev_min": [
+      "reactivities of Table 3 at 1123 K"
+    ],
+    "c1_rg_Fe": [
+      "Eq. 10 with 2 instead of 3 (cylinders)"
+    ],
+    "c1_rg_Ni": [
+      "Eq. 10 with 2 instead of 3 (cylinders)"
+    ],
+    "c1_rg_count": [
+      "Eq. 10 with 2 instead of 3 (cylinders)"
+    ],
+    "c2_phi_plate": [
+      "solids in plug flow instead of mixed"
+    ],
+    "c2_phi_sphere": [
+      "solids in plug flow instead of mixed"
+    ],
+    "c2_rounds": [
+      "solids in plug flow instead of mixed"
+    ],
+    "c2_dh_syngas": [
+      "heat of combustion of H2 with liquid water"
+    ],
+    "c11_c1_min": [
+      "H2 and CO contents of c1 exchanged"
+    ],
+    "c11_c2_absdev": [
+      "copper mixture tests at 1223 K (caption of Fig. 6)"
+    ],
+    "c11_c3_max": [
+      "copper mixture tests at 1223 K (caption of Fig. 6)"
+    ],
+    "c11_c4_Cu": [
+      "no pressure factor (q = 0)"
+    ],
+    "c11_c4_Fe": [
+      "no pressure factor (q = 0)"
+    ],
+    "c11_c4_Ni": [
+      "no pressure factor (q = 0)"
+    ],
+    "m_Cu_H2_0.1": [
+      "heat of combustion of H2 with liquid water",
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "m_Cu_CO_0.1": [
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "m_Fe_H2_0.1": [
+      "heat of combustion of H2 with liquid water",
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "m_Fe_CO_0.1": [
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "m_Cu_H2_2.0": [
+      "heat of combustion of H2 with liquid water",
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "m_Cu_CO_2.0": [
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "m_Fe_H2_2.0": [
+      "heat of combustion of H2 with liquid water",
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "m_Fe_CO_2.0": [
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "c4_count": [
+      "heat of combustion of H2 with liquid water",
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "c4_absdev": [
+      "heat of combustion of H2 with liquid water",
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "c4_dev_min": [
+      "heat of combustion of H2 with liquid water",
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "c4_dev_max": [
+      "note a read as 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "c4_count_alt": [
+      "heat of combustion of H2 with liquid water",
+      "competing conversion 0.995 instead of 0.999"
+    ],
+    "c4_alt_dev_min": [
+      "heat of combustion of H2 with liquid water",
+      "competing conversion 0.995 instead of 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "c4_alt_dev_max": [
+      "competing conversion 0.995 instead of 0.999",
+      "d = 1 instead of 1/2"
+    ],
+    "c6_cost_min": [
+      "note a read as 0.999",
+      "competing conversion 0.995 instead of 0.999"
+    ],
+    "c6_cost_max": [
+      "note a read as 0.999",
+      "competing conversion 0.995 instead of 0.999"
+    ],
+    "c6_eq14_CuH2": [
+      "note a read as 0.999",
+      "Eq. 14 with the mean concentration of 0.995"
+    ],
+    "c6_eq14_FeCO": [
+      "note a read as 0.999",
+      "Eq. 14 with the mean concentration of 0.995"
+    ],
+    "r3_order_min": [
+      "note a read as 0.999",
+      "order varied by 0.1 instead of 0.05"
+    ],
+    "r3_order_max": [
+      "note a read as 0.999",
+      "order varied by 0.1 instead of 0.05"
+    ],
+    "c3_count": [
+      "mean concentrations read with order 1 for all",
+      "mean concentrations read with order 0.9 for all"
+    ],
+    "c3_slip_max": [
+      "mean concentrations read with order 1 for all",
+      "mean concentrations read with order 0.9 for all"
+    ],
+    "c3_common_lo": [
+      "mean concentrations read with order 1 for all",
+      "mean concentrations read with order 0.9 for all"
+    ],
+    "c3_common_hi": [
+      "mean concentrations read with order 0.9 for all"
+    ],
+    "c3_mean_stated_count": [
+      "note a read as 0.999"
+    ],
+    "c5_count": [
+      "text ranges at 0.998 instead of 0.999"
+    ],
+    "c7_H2_with": [
+      "nickel: maximum conversion 0.9999"
+    ],
+    "c7_H2_without": [
+      "d = 1 instead of 1/2",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_CO_with": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_CO_without": [
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_pow_count": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_H2_with_dev": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_H2_without_dev": [
+      "d = 1 instead of 1/2",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_CO_with_dev": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_CO_without_dev": [
+      "d = 1 instead of 1/2",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "syn_Cu": [
+      "d = 1 instead of 1/2",
+      "copper: only the faster gas reacts"
+    ],
+    "syn_Fe": [
+      "d = 1 instead of 1/2"
+    ],
+    "syn_Cu_wgs": [
+      "d = 1 instead of 1/2",
+      "copper: only the faster gas reacts",
+      "water-gas shift constant upside down"
+    ],
+    "syn_Fe_wgs": [
+      "d = 1 instead of 1/2",
+      "water-gas shift constant upside down"
+    ],
+    "syn_Ni_wgs": [
+      "d = 1 instead of 1/2",
+      "water-gas shift constant upside down",
+      "nickel syngas: equilibrium term for CO only"
+    ],
+    "syn_Ni_added": [
+      "d = 1 instead of 1/2",
+      "nickel syngas: equilibrium term for CO only"
+    ],
+    "syn_Ni": [
+      "d = 1 instead of 1/2",
+      "nickel syngas: equilibrium term for CO only"
+    ],
+    "c8_count": [
+      "d = 1 instead of 1/2",
+      "copper: only the faster gas reacts",
+      "water-gas shift constant upside down",
+      "nickel syngas: equilibrium term for CO only"
+    ],
+    "c9_low": [
+      "nickel syngas: equilibrium term for CO only"
+    ],
+    "c9_high": [
+      "d = 1 instead of 1/2",
+      "nickel syngas: equilibrium term for CO only"
+    ],
+    "syn_switch": [
+      "d = 1 instead of 1/2",
+      "nickel syngas: equilibrium term for CO only"
+    ],
+    "syn_h2_at_10": [
+      "d = 1 instead of 1/2"
+    ],
+    "k_wgs": [
+      "water-gas shift constant upside down"
+    ],
+    "c10_xmax": [
+      "nickel syngas: equilibrium term for CO only"
+    ],
+    "c10_rounds": [
+      "nickel syngas: equilibrium term for CO only"
+    ],
+    "read_both_hits": [
+      "d = 1 instead of 1/2",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "read_co_hits": [
+      "d = 1 instead of 1/2",
+      "Phi = 2.0 for spherical grains"
+    ],
+    "read_h2_hits": [
+      "d = 1 instead of 1/2"
+    ],
+    "read_none_hits": [
+      "Phi = 2.0 for spherical grains"
+    ],
+    "march_gap_single": [
+      "ODE march only: Phi 1 % too high"
+    ],
+    "march_gap": [
+      "ODE march only: Phi 1 % too high"
+    ],
+    "march_gap_faster": [
+      "ODE march only: Phi 1 % too high"
+    ],
+    "c12_order_dev": [
+      "particle: backward Euler for the cores"
+    ],
+    "c12_order_min": [
+      "particle: backward Euler for the cores",
+      "particle: divergence of a slab",
+      "particle: refinement study at phi2 = 1e-6"
+    ],
+    "c12_order_max": [
+      "particle: divergence of a slab",
+      "particle: refinement study at phi2 = 1e-6"
+    ],
+    "c12_ref_order_min": [
+      "particle: backward Euler for the cores",
+      "particle: divergence of a slab",
+      "particle: refinement study at phi2 = 1e-6"
+    ],
+    "c12_ref_order_max": [
+      "particle: divergence of a slab",
+      "particle: refinement study at phi2 = 1e-6"
+    ],
+    "c12_finest": [
+      "particle: refinement study at phi2 = 1e-6"
+    ],
+    "c13_gap": [
+      "particle: backward Euler for the cores",
+      "particle: divergence of a slab"
+    ],
+    "r6_slope_gap": [
+      "particle: backward Euler for the cores",
+      "particle: divergence of a slab"
+    ],
+    "r6_kinetic_gap": [
+      "particle: time to 55 % against the closed form for 50 %"
+    ],
+    "c14_gap": [
+      "particle: divergence of a slab"
+    ],
+    "tstar_Cu_H2": [
+      "particle: divergence of a slab",
+      "particle: pure fuel at the surface"
+    ],
+    "tstar_Cu_CO": [
+      "particle: divergence of a slab",
+      "particle: pure fuel at the surface"
+    ],
+    "tstar_Fe_H2": [
+      "particle: divergence of a slab",
+      "particle: pure fuel at the surface"
+    ],
+    "tstar_Fe_CO": [
+      "particle: divergence of a slab"
+    ],
+    "tstar_Ni_H2": [
+      "particle: divergence of a slab",
+      "particle: pure fuel at the surface"
+    ],
+    "tstar_Ni_CO": [
+      "particle: divergence of a slab",
+      "particle: pure fuel at the surface"
+    ],
+    "c15_small_max": [
+      "particle: pure fuel at the surface"
+    ],
+    "c15_large_min": [
+      "particle: divergence of a slab"
+    ],
+    "c16_effect_max": [
+      "particle: divergence of a slab",
+      "particle: tortuosity 5 instead of 3"
+    ],
+    "r6_series_FeCO": [
+      "particle: divergence of a slab"
+    ],
+    "r6_lowest": [
+      "particle: divergence of a slab",
+      "particle: pure fuel at the surface"
+    ],
+    "r6_storage": [
+      "particle: pure fuel at the surface"
+    ]
+  },
+  "rows": {
+    "defined": 27,
+    "recorded": 27
+  }
+}

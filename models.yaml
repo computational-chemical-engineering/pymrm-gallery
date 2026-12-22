@@ -3924,6 +3924,34 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [B3.7, B3.8, C1.5, B3.1]
 
+  - id: B3.10
+    slug: oxygen-carrier-reduction
+    title: "Oxygen-carrier reduction kinetics and the fuel-reactor inventory (Abad et al. 2007)"
+    description: >
+      The shrinking-core grain kinetics that Abad et al. print for copper, iron and nickel oxygen carriers with H2 and
+      CO, and the carrier inventories of a chemical-looping fuel reactor they derive from them. The page returns the
+      copper and iron inventories from the printed reactivities at the stated gas conversion, shows what the last part
+      of the fuel conversion costs and which conversion the printed mean concentrations belong to, and resolves the
+      porous particle with pymrm to see what pore tortuosity would make the tested particle sizes matter.
+    section: B
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S3, S12]
+    phases: [gas-solid]
+    predicts:
+      - reactivity of three oxygen carriers with H2 and CO at 0.1 and 2.0 MPa
+      - oxygen-carrier inventory per MW of fuel for H2, CO and syngas, and its dependence on the gas conversion
+      - particle size and pore tortuosity at which intraparticle diffusion slows the reduction by a stated fraction
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Abad, A.", "García-Labiano, F.", "de Diego, L. F.", "Gayán, P.", "Adánez, J."]
+      year: 2007
+      container: "Energy & Fuels 21(4) 1843-1853"
+      doi: 10.1021/ef070025k
+    data: {tier: 2, method: table, status: complete}
+    related: [B3.1, B3.2, B3.4, B3.5, E2.1]
+
   - id: C1.1
     slug: lhhw-hougen-watson
     title: "Langmuir-Hinshelwood-Hougen-Watson kinetics: the 1947 codimer estimation, re-run"
