@@ -1,0 +1,35 @@
+dataset_id: abad2007-table1
+title: "Abad et al. (2007) Table 1: properties of the three oxygen carriers"
+status: complete
+
+source:
+  authors: ["Abad, A.", "García-Labiano, F.", "de Diego, L. F.", "Gayán, P.", "Adánez, J."]
+  year: 2007
+  title: "Reduction Kinetics of Cu-, Ni-, and Fe-Based Oxygen Carriers Using Syngas (CO + H2) for Chemical-Looping Combustion"
+  container: "Energy & Fuels 21(4), 1843-1853"
+  doi: "10.1021/ef070025k"
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this
+    repository. Journal page = PDF page + 1842.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+  origin: "Table 1, p. 1845"
+
+acquisition:
+  method: table
+  resolution: "as printed; trailing zeros kept, so read the file as text when the half unit of the last digit matters"
+  operator: "Claude Opus 5.6 (assisted), transcribed and checked digit by digit against page renders at 300 ppi, 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "half a unit of the last printed digit; the paper prints no error margins"
+
+conditions: >
+  Oxygen carriers in the oxidised form; measured by Hg porosimetry and N2 physisorption.
+
+columns:
+  - {name: "property", unit: "-", description: "name of the property"}
+  - {name: "unit", unit: "-", description: "unit of the row"}
+  - {name: "Cu10Al-I", unit: "per row", description: "CuO on alumina by impregnation"}
+  - {name: "Fe60Al-FG", unit: "per row", description: "Fe2O3 with alumina, freeze granulated"}
+  - {name: "Ni40Al-FG", unit: "per row", description: "NiO with alumina, freeze granulated"}
+
+notes: >
+  The solid density is printed in kg/m3 here and in g/m3 in the Nomenclature (p. 1853).

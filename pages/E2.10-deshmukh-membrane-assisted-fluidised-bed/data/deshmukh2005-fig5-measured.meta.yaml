@@ -1,0 +1,53 @@
+dataset_id: deshmukh2005-fig5-measured
+title: 'Fig. 5 of Deshmukh et al. (2005), part 2: measured conversion, selectivities and yield against velocity'
+status: complete
+source:
+  authors:
+  - Deshmukh, S. A. R. K.
+  - Laverman, J. A.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2005
+  title: Development of a Membrane-Assisted Fluidized Bed Reactor. 2. Experimental Demonstration and Modeling for the
+    Partial Oxidation of Methanol
+  container: Industrial & Engineering Chemistry Research 44(16), 5966-5976
+  doi: 10.1021/ie049092h
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 5, journal page 5969
+  tool: poppler pdfimages + the plan agent's script digitise_deshmukh.py (numpy, scipy, Pillow; kept outside the repository)
+  resolution: native 600 dpi 1-bit figure images of the PDF
+  procedure: 'Native 600 ppi 1-bit figure image. Axes from the frame lines, checked against the printed ticks. Symbols:
+    outline matching, centre of the bounding box. Curves: local line fit through the centres of the dark runs.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+  estimated_error: +-0.1 points where a symbol is free; up to +-0.5 where symbols overlap (0.15 m at 6 u_mf, 0.20 m at
+    8 u_mf). S_HCHO x X/100 reproduces Y within 0.15 points at free symbols
+  completeness: 16 rows
+conditions: MEASURED. 275 C, 17 % CH3OH, 9 % O2 overall. u/u_mf 10 at 0.15 m, 0 %, has two runs; the upper symbol is
+  read.
+columns:
+- name: H_packed_m
+  unit: m
+  description: catalyst packed bed height
+- name: F
+  unit: '-'
+  description: fraction of the total gas fed through the membranes
+- name: u_over_umf_room
+  unit: '-'
+  description: u/u_mf corresponding to room temperature
+- name: X_pct
+  unit: '%'
+  description: methanol conversion
+- name: S_HCHO_pct
+  unit: '%'
+  description: formaldehyde selectivity
+- name: Y_HCHO_pct
+  unit: '%'
+  description: formaldehyde yield
+- name: S_CO_pct
+  unit: '%'
+  description: carbon monoxide selectivity

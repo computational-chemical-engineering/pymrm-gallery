@@ -1,0 +1,38 @@
+dataset_id: abad2007-table2
+title: "Abad et al. (2007) Table 2: gas compositions of the tests with H2 and CO together"
+status: complete
+
+source:
+  authors: ["Abad, A.", "García-Labiano, F.", "de Diego, L. F.", "Gayán, P.", "Adánez, J."]
+  year: 2007
+  title: "Reduction Kinetics of Cu-, Ni-, and Fe-Based Oxygen Carriers Using Syngas (CO + H2) for Chemical-Looping Combustion"
+  container: "Energy & Fuels 21(4), 1843-1853"
+  doi: "10.1021/ef070025k"
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this
+    repository. Journal page = PDF page + 1842.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+  origin: "Table 2, p. 1845"
+
+acquisition:
+  method: table
+  resolution: "as printed; trailing zeros kept, so read the file as text when the half unit of the last digit matters"
+  operator: "Claude Opus 5.6 (assisted), transcribed and checked digit by digit against page renders at 300 ppi, 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "half a unit of the last printed digit; the paper prints no error margins"
+
+conditions: >
+  Balance N2. The text (p. 1845) assigns 1073 K to the copper carrier and 1223 K to the iron and nickel
+  carriers at 0.1 MPa.
+
+columns:
+  - {name: "condition", unit: "-", description: "c1 to c4"}
+  - {name: "P_MPa", unit: "MPa", description: "total pressure"}
+  - {name: "T_K", unit: "K", description: "temperature"}
+  - {name: "H2", unit: "vol %", description: "hydrogen"}
+  - {name: "CO", unit: "vol %", description: "carbon monoxide"}
+  - {name: "CO2", unit: "vol %", description: "carbon dioxide"}
+  - {name: "H2O", unit: "vol %", description: "steam"}
+
+notes: >
+  The table is transposed: one row per printed column.

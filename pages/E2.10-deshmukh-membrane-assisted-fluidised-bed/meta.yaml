@@ -1,0 +1,75 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: E2.10
+slug: deshmukh-membrane-assisted-fluidised-bed
+title: "Deshmukh et al. (2005): what a staged feed does in a membrane-assisted fluidised bed for methanol oxidation"
+section: E
+status: published
+tier: T2
+priority: P1
+structures: [S7]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Deshmukh, S. A. R. K.", "Laverman, J. A.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+  year: 2005
+  title: "Development of a Membrane-Assisted Fluidized Bed Reactor. 2. Experimental Demonstration and Modeling for the Partial Oxidation of Methanol"
+  container: "Industrial & Engineering Chemistry Research 44(16), 5966-5976"
+  doi: "10.1021/ie049092h"
+  note: >
+    Read from the page images (journal page = PDF page + 5965): Table 1 (p. 5967), Table 2 (p. 5970), Tables 3 and 4
+    (p. 5971), Table 5 and Fig. 7 (p. 5972), Figs. 8 to 10 (p. 5973), Fig. 11 (p. 5974). No PDF and no page image is stored in
+    the repository.
+
+reference_secondary:
+  authors: ["Deshmukh, S. A. R. K.", "Laverman, J. A.", "Cents, A. H. G.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+  year: 2005
+  title: "Development of a Membrane-Assisted Fluidized Bed Reactor. 1. Gas Phase Back-Mixing and Bubble-to-Emulsion Phase Mass Transfer Using Tracer Injection and Ultrasound Experiments"
+  container: "Industrial & Engineering Chemistry Research 44(16), 5955-5965"
+  doi: "10.1021/ie049102e"
+  note: "Source of the closures (journal page = PDF page + 5954): Table 1 and Eq. 1 (p. 5961), Table 2 (p. 5962)."
+
+origin_not_consulted:
+  - authors: ["Deshmukh, S. A. R. K."]
+    year: 2004
+    container: "Ph.D. thesis, University of Twente, as cited by part 2 (ref 6)"
+    note: "Not on disk; the paper cites it for the reaction scheme and the kinetics, which are taken here from Tables 1, 4 and 5 of part 2."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 195
+datasets:
+  - deshmukh2005-fig5-measured.csv
+  - deshmukh2005-fig8-model.csv
+  - deshmukh2005-fig9-model.csv
+  - deshmukh2005-fig10-model.csv
+  - deshmukh2005-fig11-model.csv
+  - deshmukh2005-fig11-measured.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the Results section; the tank rows were marched tank by tank, the plug and pfr rows come from an initial-value solver, the Table 2 and Fig. 10 rows guard the transcription"
+  - "the coupled solve against the same tanks solved one after the other, without pymrm"
+  - "first-order convergence to the plug-flow limit computed with solve_ivp, on a stretched grid"
+  - "physical bounds and carbon and oxygen balances in the standard coupled-bed solves"
+  - "the main result under sixteen readings of the unprinted steps, with the total feed velocity in the diameter formula, with other gas properties, and without bubbles"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The paper solves this model already. pymrm supplies the solver and the checks: the tanks as a first-order upwind operator,
+  both phases and many operating conditions in one Newton system. The sweep over the oxygen fraction of the membrane gas, the
+  removal of single causes, the runs with the total feed velocity in the diameter formula, the one-phase comparison and the plug-flow limit are additions of the page.
+
+agreement: >
+  The two-phase figure scores use the inputs specified for each reading. The computed conversions differ from the paper's drawn curves by a few points, and no reading comes within the
+  reading error of the digitised figures. Across the sixteen readings the computed CO selectivity falls below the curve in Fig. 11a. The printed plug-flow kinetics also miss the Fig. 10a markers at the best catalyst-to-flow ratio found. The paper's fitted bubble factors follow from its own curves. The values are
+  printed on the page and checked by CI.
+
+caveats: >
+  A statement about the printed model, not about the reactor: no experiment in the paper separates staging the gas from
+  staging the oxygen. The main result holds the overall feed fixed; with the distributor oxygen fraction held instead of the overall oxygen fraction, the order of nitrogen
+  and air reverses. The oxygen fraction of the membrane gas, the gas properties and the representative particle diameter used in the model are unreported. The
+  velocity is inferred from Fig. 10. Comparisons with figures rest on digitised points.

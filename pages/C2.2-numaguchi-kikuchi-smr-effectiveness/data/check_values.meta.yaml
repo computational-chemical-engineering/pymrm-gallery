@@ -1,0 +1,32 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (law, outlets of Table 1, design curves, pellets, refits, comparison with Xu and Froment)"
+status: complete
+source:
+  authors: ["Numaguchi, T.", "Kikuchi, K."]
+  year: 1988
+  title: "Intrinsic kinetics and design simulation in a complex reaction network; steam-methane reforming"
+  container: "Chemical Engineering Science 43(8), 2295-2301"
+  doi: 10.1016/0009-2509(88)87118-5
+  access: >
+    The law, the pellet and the bed are Eqs. 1, 2, 6, 8, 13 and 14 with Tables 1 and 2 of the paper. The
+    equilibrium constants, the diffusivity group and the comparisons are the page's own. The values are
+    computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script c22_check_values.py (numpy and scipy: Chebyshev collocation and a dense Newton for the pellet, solve_ivp LSODA one bed at a time, brentq, minimize_scalar and least_squares; no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: >
+    None beyond floating point for the closed forms. The pellet rows are independent of the page (collocation
+    against finite volumes). The rows of beds with a constant factor use the same integrator (LSODA) as the page
+    and guard the transcription only.
+conditions: >
+  Test point 1000 K, 2 bar, S/C 4.5, extents 0.30 and 0.12, Lam 66 1/h; the five runs of Table 1; the design
+  cases of Figs. 7 to 11 (2 to 11 bar, SVo 3,200 to 8,500 1/h, T_in 520 to 880 K); Lam 20 to 500 1/h with
+  T^0.5 and T^1.75; the 24 steam-reforming conditions of Table 1 of Xu and Froment (1989).
+notes: "219 rows; the script's output, unchanged. Rows on digitised points use the CSV files of this folder."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

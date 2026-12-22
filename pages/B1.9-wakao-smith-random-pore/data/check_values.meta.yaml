@@ -1,0 +1,26 @@
+dataset_id: check-values
+title: "Check values for the page's functions (fluxes, scores, crossings, pellet profile, bulk limits and grain networks)"
+status: complete
+source:
+  authors: ["Wakao, N.", "Smith, J. M."]
+  year: 1962
+  title: "Diffusion in catalyst pellets"
+  container: "Chemical Engineering Science 17, 825-834"
+  doi: 10.1016/0009-2509(62)87015-8
+  access: >
+    The equations are those of the paper: Eqs. 3 to 7 (pp. 826-827), Eq. 16 (p. 830), with the inputs of Tables 1
+    and 2 (pp. 828-829). The plane family and the grain network are the page's own, not the paper's. The values are
+    computed, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script b19_check_values.py (numpy and scipy: joints enumerated one by one, adaptive quadrature over the composition, minimize_scalar and brentq, solve_bvp, incidence matrix with a sparse direct solver; no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "below each row's rtol"
+conditions: "helium-nitrogen at 24 C, D0_AB 0.697 atm cm2/s, D_ki 0.0072 cm2/s, measured flux ratio of each run; networks of 17 grains per side, sample 0"
+notes: "64 rows; the script's output, unchanged. The mean speed, D_k, Eq. 16, the observed groups and the bulk limits use the same arithmetic as the page and guard the transcription; the other rows come from a different numerical route. The network rows need the numpy stream default_rng(0).permutation."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

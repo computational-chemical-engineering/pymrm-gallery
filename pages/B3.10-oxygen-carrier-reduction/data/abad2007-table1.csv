@@ -1,0 +1,7 @@
+property,unit,Cu10Al-I,Fe60Al-FG,Ni40Al-FG
+active_MeO,wt %,10,60,40
+particle_size,mm,0.17,0.15,0.2
+porosity,-,0.57,0.30,0.36
+S_BET,m2/g,41.3,2.5,0.8
+solid_density,kg/m3,4180,4650,5380
+R_OC,-,0.02,0.04,0.084

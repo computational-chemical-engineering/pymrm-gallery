@@ -1,0 +1,37 @@
+dataset_id: markos1987-fig5-activity
+title: "Fig. 5 of Markoš et al. (1987): activity from the rate against activity from the adsorbed amount"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Markoš, J.", "Brunovská, A.", "Ilavský, J."]
+  year: 1987
+  title: "Modelling of catalytic reactors with catalyst deactivation. IV. Parameter estimation of the rate equations of heterogeneous catalyst deactivation"
+  container: "Chemical Papers 41(3), 375-393"
+  doi: null
+  access: >
+    PDF held outside the repository (~/papers/pymrm-gallery/), lawful access; the paper prints no DOI. No PDF and no
+    page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 0.0017"
+  figure: "Fig. 5, journal page 390"
+  tool: poppler pdftoppm + the planner's scripts (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/b26_data/digitise/), not in the repository
+  procedure: >
+    Page rendered at 300 ppi, thresholded at grey 128. Filled symbols: erosion with a disk of 6 or 7 px, centroid of
+    each remaining component. Open symbols: centroid of the enclosed white area. Linear axes, Phi from 1 (left) to 0 (right), Phi_c 0 to 1. Symbol classes from the shape of the enclosed area, checked by eye; three touching symbols are read by eye.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: "+-0.005 in both; +-0.01 for the triangles and four overlapping symbols at the lower right"
+  completeness: "five runs; a symbol hidden behind another is not recovered"
+conditions: "Values the authors computed from their measurements of all five runs."
+columns:
+  - {name: temperature_K, unit: "K", description: "temperature of the run (Table 2)"}
+  - {name: Phi, unit: "-", description: "activity from the reaction rate, Eq. 49"}
+  - {name: Phi_c, unit: "-", description: "free fraction from the adsorbed amount, Eq. 25"}
+use: "Scored for all five runs and shown beside the models (R6)."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

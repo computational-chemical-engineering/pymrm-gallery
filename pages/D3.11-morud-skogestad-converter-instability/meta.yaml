@@ -1,0 +1,67 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: D3.11
+slug: morud-skogestad-converter-instability
+title: "Morud and Skogestad (1998): an ammonia converter that oscillates before it goes out"
+section: D
+status: published
+tier: T1
+priority: P2
+structures: [S4, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Morud, J. C.", "Skogestad, S."]
+  year: 1998
+  title: "Analysis of instability in an industrial ammonia reactor"
+  container: "AIChE Journal 44(4), 888-895"
+  doi: "10.1002/aic.690440414"
+  note: >
+    Read from the page images (journal page = PDF page + 887): Eqs. 1-6 (p. 889), Eqs. 7-9 and Fig. 3 (p. 890), Figs. 5 and 6 and
+    the eigenvalues (p. 891), the gains (p. 892), Fig. 11 (p. 893), the data (p. 895). The extinction limit, the margin and their
+    dependence on the dispersion are the page's own results. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Morud, J."]
+    year: 1995
+    container: "Dr. Ing. thesis, Trondheim, as cited by Morud and Skogestad (1998)"
+    note: "Not consulted; cited by the paper for more details of the model."
+  - authors: ["van Heerden, C."]
+    year: 1953
+    container: "Ind. Eng. Chem. 45, 1242, as cited by Morud and Skogestad (1998)"
+    note: "Not consulted; the steady-state criterion is described as the paper describes it."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 112
+datasets:
+  - morud1998-fig3-extrema.csv
+  - morud1998-fig5.csv
+  - morud1998-fig6.csv
+  - morud1998-fig11-minimum.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (a second code, numpy and scipy) agrees within its rtol before the first result"
+  - "finite volumes against Legendre collocation with dispersion, and against a Runge-Kutta march without it"
+  - "the first limit by solve_bvp as a third route"
+  - "heat balance over each bed (identity); time step of the simulated cycle halved"
+  - "each claim has a break row that moves it"
+
+adds: >
+  pymrm supplies one residual and its exact Jacobian (ConvFluxTVD, construct_convflux_upwind, construct_grad, construct_div) that
+  serves the steady state and both limits, and in the upwind cell scheme also the time step, with newton and checks.find_roots. A second code (numpy and scipy) reproduces the check values.
+
+agreement: >
+  With the printed dispersion the oscillation limit is 172.8 <!-- claim: x1_hopf --> bar against "about 172"; the rounding of the printed
+  inputs covers the difference. The seven printed numbers of the linear analysis follow within 1.43 <!-- claim: c8_units --> units of their
+  last digit from the ten-cell scheme with the upstream composition in the rate and three constants picked to reproduce them (R, 0 °C, preheater efficiency), an inference. All
+  5 <!-- claim: c9_troughs_inside --> digitised late troughs of Fig. 3 meet the 3 K rule. The values are printed on the page and checked by CI.
+
+caveats: >
+  The paper prints no boundary conditions, no conversion from mass fraction to partial pressure and no gas constant: each is CHOSEN.
+  All digitised data are the authors' own simulations, not measurements. A case without dispersion is a limit of the model, not a
+  description of a real bed, and nothing here is a statement about the plant.

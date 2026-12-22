@@ -1,0 +1,48 @@
+dataset_id: wakao-smith-1962-table2
+title: "Table 2 of Wakao and Smith (1962): 22 helium-nitrogen runs at 24 C"
+status: complete
+provenance_tier:
+  tier: 2
+  note: "numbers printed in tables of the paper"
+source:
+  authors: ["Wakao, N.", "Smith, J. M."]
+  year: 1962
+  title: "Diffusion in catalyst pellets"
+  container: "Chemical Engineering Science 17, 825-834"
+  doi: 10.1016/0009-2509(62)87015-8
+  access: "publisher PDF held outside the repository, lawful access; the doi is not printed in the paper"
+  licence: "all rights reserved (facts extracted; no figure, table image or page image reproduced)"
+acquisition:
+  method: table
+  figure: "Table 2, journal page 829"
+  resolution: "300 ppi render of the scanned page, read by eye; no text layer used"
+  tool: "poppler pdftoppm"
+  procedure: >
+    Printed numbers transcribed character by character by the plan agent on an enlarged page image and read
+    again on the page image by the build agent. No value was corrected.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: "none beyond the printed rounding (half a unit in the last place)"
+conditions: "Constant and equal pressure on both sides, S = 5.07 cm2, A = nitrogen, B = helium."
+known_defects: >
+  Kept as printed. Run C1: the total 0.0584 and the micropore entry 0.00132 fit neither Eq. 9 nor the sum of the row
+  (0.0484). Run C2: total 0.0697, sum of the row 0.0687. Run B2: ratio 2.54, the two rates give 2.476. Pellet D: the
+  three calculated columns do not follow from the porosities printed in Table 1.
+use: "columns up to ratio and obs are MEASUREMENTS (obs is formed from the rates); calc, macro, micro and series are the authors' own CALCULATION from Eq. 9"
+columns:
+  - {name: run, unit: "-", description: run number}
+  - {name: pellet, unit: "-", description: pellet of Table 1}
+  - {name: P_atm, unit: atm, description: total pressure}
+  - {name: yHe_N2side, unit: "-", description: "helium mole fraction on the nitrogen side, 1 - yA1"}
+  - {name: yN2_Heside, unit: "-", description: "nitrogen mole fraction on the helium side, yA2"}
+  - {name: SNB_1e-4_mol_s, unit: "1e-4 mol/s", description: "helium rate, -S N_B"}
+  - {name: SNA_1e-4_mol_s, unit: "1e-4 mol/s", description: "nitrogen rate, S N_A"}
+  - {name: ratio, unit: "-", description: "-N_B/N_A as printed"}
+  - {name: obs, unit: atm, description: "R T L N_A/((yA1 - yA2) D0_AB), observed (printed without unit)"}
+  - {name: calc, unit: atm, description: "the same group from Eq. 9, as printed"}
+  - {name: macro, unit: atm, description: macropore contribution as printed}
+  - {name: micro, unit: atm, description: micropore contribution as printed}
+  - {name: series, unit: atm, description: series contribution as printed}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No table image or page image is reproduced.

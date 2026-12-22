@@ -1,0 +1,61 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B1.9
+slug: wakao-smith-random-pore
+title: "Wakao and Smith (1962): the random-pore diffusivity on its own pellets and on a random grain network"
+section: B
+status: published
+tier: T1
+priority: P2
+structures: [S3, S6]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Wakao, N.", "Smith, J. M."]
+  year: 1962
+  title: "Diffusion in catalyst pellets"
+  container: "Chemical Engineering Science 17, 825-834"
+  doi: 10.1016/0009-2509(62)87015-8
+  note: >
+    Read from the page images (journal page = PDF page + 824): Eqs. 1 to 6 (p. 826), Eqs. 7 to 9 (p. 827),
+    Table 1 (p. 828), Table 2 (p. 829), Eqs. 14 to 16 (p. 830), Fig. 5 (p. 831), Eqs. 17 to 20 (p. 832). The plane
+    family, the grain network, the resolved cubes and the scores are the page's own. No PDF and no page image is
+    stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 105
+datasets:
+  - wakao-smith-1962-table1.csv
+  - wakao-smith-1962-table2.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result"
+  - "Eq. 7 against a quadrature over the four joints enumerated one by one"
+  - "the 1-D pymrm pellet against Eq. 7: second order, and the extrapolated limit agrees"
+  - "the pymrm grain network against an incidence matrix solved directly"
+  - "finite volumes (lower bound) and finite elements (upper bound) on the same random cubes keep their order"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The test of the formula on the 22 fluxes is arithmetic and needs no pymrm. pymrm supplies the grain network and
+  the lower bound of the resolved cubes (construct_grad and construct_div on three axes with harmonic faces), the
+  pellet profile with a diffusivity that depends on the composition (newton), and checks.find_roots and
+  checks.observed_orders. The paper solves no network; that part is the page's own.
+
+agreement: >
+  With the measured flux ratio of each run and no constant fitted by the page, Eq. 7 predicts the 22 fluxes to about
+  10 % rms. The values are printed on the page and checked by CI.
+
+caveats: >
+  The micropore Knudsen diffusivity was read by the authors from their own fluxes; the adsorption radius gives nearly
+  the same value. The data show a need for a series path at that diffusivity and with the square rule inside the powder,
+  not its exact size; a better conducting powder does as well without the path. The network and the
+  cubes are one idealised geometry (cubic lattice, one length, two diffusivities), and the upper bound (4 elements
+  per grain edge; it still falls on finer grids) is below the measured flux in all six samples of run D1; at the two
+  highest pressures of that pellet it lies above it. The paper prints no error estimate for the rates. The silver and
+  low-area alumina data are not used: their inputs are not all printed.

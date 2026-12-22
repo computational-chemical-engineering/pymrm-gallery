@@ -506,3 +506,37 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 479 | 2026-12-22 | `J5.8` | A detection rate or power states its number of independent points beside the error level: J5.8 gave 13 % without saying that it is for 71 points; at the same error per point 230 give 25 % and 701 give 52 % (d' grows with the square root). |
 | 480 | 2026-12-22 | `J5.8` | "At that error" after two error levels points to the last one named: J5.8 gave the spacing factor 2.14 (0.265 % of the peak) directly after 0.0435 %, where the factor is 1.81. Name the level. |
 | 481 | 2026-12-22 | `J5.8` | Pandas Styler output holds a memory address, so the three-kernel text check fails: print tables as Markdown. |
+| 482 | 2026-12-22 | `B1.9` | Before "the data need term X", refit the other constants and exponents without X: a better conducting powder replaces the series path (rms 0.101 against 0.102). |
+| 483 | 2026-12-22 | `B1.9` | An upper bound that falls with refinement supports only "below": a crossing at 4 elements per edge (1.027) was 0.991 at 6 and 0.973 at 8. The review, the coordinator and the fix round missed it; the prose pass found it by running finer grids. |
+| 484 | 2026-12-22 | `B1.9` | For random samples, rest a verdict on the largest sample, not on the mean. |
+| 485 | 2026-12-22 | `B1.9` | Show a bound for the sibling runs as well as for the most extreme run. |
+| 486 | 2026-12-22 | `B2.6` | Before freeing a rate constant, look for a figure of the source that implies the fresh state; free the constants of the main reaction before concluding on sites. |
+| 487 | 2026-12-22 | `B2.6` | Refit shared constants for all runs together: constants that differ per run are not a model, constants kept as printed can turn a verdict. |
+| 488 | 2026-12-22 | `B2.6` | Compare models at the same fresh-pellet rate: reactant diffusion slows a front's fresh pellet and can give it a near tie. |
+| 489 | 2026-12-22 | `B2.6` | If the best "front" sits at the uniform end of the scan, it is not a front. |
+| 490 | 2026-12-22 | `B2.6` | Scan the Damkohler number densely for sharp fronts: about ten values can miss the minimum. |
+| 491 | 2026-12-22 | `B3.7` | If two figures show the same runs, score a verdict on the symbols that one of them omits: two long-hold symbols of Fig. 2 took away most of the advantage of the consecutive scheme. |
+| 492 | 2026-12-22 | `B3.7` | Compare two schemes with the same number of fitted constants, and at each number: 0.98 with four each, 0.87 with six each. |
+| 493 | 2026-12-22 | `B3.7` | A spread between refits is not an error: write "can differ by", not "can be wrong by". |
+| 494 | 2026-12-22 | `B3.7` | Replacing k2 - k1 by a floor where two rates cross gives one wrong step and a false minimum on one BLAS kernel; use scipy.special.exprel. |
+| 495 | 2026-12-22 | `B3.10` | A term's presence and its form are separate readings: score both (the nickel inventories return with the equilibrium term inside the power, not as Eq. 5 prints it). |
+| 496 | 2026-12-22 | `B3.10` | A break row can leave one end of a min/max pair unmoved: check both ends. |
+| 497 | 2026-12-22 | `B3.10` | Rank the cases again under combined readings: the smallest case can change. |
+| 498 | 2026-12-22 | `B3.10` | A reading that contradicts the source's own composition table (all solid counted as oxide, 3.2 times the uptake) must not enter a combined worst case. |
+| 499 | 2026-12-22 | `D3.11` | Digitise extrema of thick lines at the line edge, not at the centre: two troughs moved by 4 K. |
+| 500 | 2026-12-22 | `D3.11` | Run each piece of Reuse advice once: "change the number of beds" raised an error. |
+| 501 | 2026-12-22 | `D3.11` | Check a refit against the bounds of the search: a limit found at the edge of the span is not a limit. |
+| 502 | 2026-12-22 | `D3.11` | The Jacobian of a TVD scheme depends on the inlet value, so the feedback through a preheater needs that term. |
+| 503 | 2026-12-22 | `D3.11` | Refining a first-order cell scheme reduces its numerical dispersion, it does not remove it: 30 bar at 80 cells against 37 bar without. |
+| 504 | 2026-12-22 | `E2.10` | A comparison "at fixed feed" names its basis and shows the other one a designer would choose: E2.10's air staging loses 15 to 21 points at a fixed overall feed and gains up to 4.4 with the distributor oxygen held. |
+| 505 | 2026-12-22 | `E2.10` | An equal fitted factor is not an equal property when its correlation contains a variable that the comparison changes: E2.10's equal bubble factor hid bubbles half as large in the first cell, and most of the nitrogen gain with them. |
+| 506 | 2026-12-22 | `E2.10` | Remove a named cause in the page's own model, not only in a simple one: E2.10's loss was blamed on a by-product, then on the reaction order; switching off the oxygen consumption showed a shortage of oxygen. |
+| 507 | 2026-12-22 | `E2.10` | When a message is shortened its scope goes first: E2.10 lost "in the printed model" to a word limit and read as a statement about the reactor. Protect the scope words in the brief. |
+| 508 | 2026-12-22 | `J3.10` | Compare a drawn curve at its own end voltage and charge time, and print both: J3.10's start read backwards from curves ending at 0.60, 0.75 and 0.85 V is 4.3, 5.7 and 6.1 %, while a closed form that ignores the end voltage gave 4.8, 5.2 and 4.3 %. |
+| 509 | 2026-12-22 | `J3.10` | "Mainly shifts the voltage" depends on where the discharge ends: down to 0.6 V kinetics move J3.10's discharge time by at most 17 % of the flow-rate step, down to 0.8 V, the source's typical minimum, by 94 %. |
+| 510 | 2026-12-22 | `J3.10` | Two starting compositions for two results hide a choice: look for one that serves all (J3.10: 1053 with 55.4 mol/m3 returns the printed 0.794 and the drawn times within 1.3 %). |
+| 511 | 2026-12-22 | `J3.10` | A miss at the threshold is refined before it is called a miss: J3.10's 1.57 % against a window of 1.5 % is 1.47 % on the finest grid. |
+| 512 | 2026-12-22 | `C2.2` | A fall "along the bed" is compared on one temperature profile: C2.2's 36 fold came from a bed that left 154 K hotter; at the states of the reference bed it is 19. |
+| 513 | 2026-12-22 | `C2.2` | Before a miss counts against a model, score the rival on the same datum: C2.2's pellet makes three times the measured CO2 of run 1, and so does the paper's apparent law without a pellet. |
+| 514 | 2026-12-22 | `C2.2` | "Its sign is open" needs a look at the source's own data: C2.2's extra volume runs from -15 to +21 % over the diffusivities scanned, but at the diffusivity that the measured run asks for it has the paper's sign in all 21 cases. |
+| 515 | 2026-12-22 | `C2.2` | Print two fits of one unprinted parameter side by side: Lambda 61 to 66 from Fig. 11 and 87 to 1,793 from run 1 do not agree, and the page says so without a cause. |

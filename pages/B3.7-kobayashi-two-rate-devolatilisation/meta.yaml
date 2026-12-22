@@ -1,0 +1,71 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: B3.7
+slug: kobayashi-two-rate-devolatilisation
+title: "Kobayashi, Howard and Sarofim (1977): two competing rates of coal devolatilization, and what their data fix"
+section: B
+status: published
+tier: T1
+priority: P2
+structures: [S1, S4]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Kobayashi, H.", "Howard, J. B.", "Sarofim, A. F."]
+  year: 1977
+  title: "Coal devolatilization at high temperatures"
+  container: "Symposium (International) on Combustion 16(1), 411-425"
+  doi: 10.1016/S0082-0784(77)80341-X
+  note: >
+    Read from the page images (journal page = PDF page + 410): abstract (p. 411), apparatus (pp. 412-413), results
+    (pp. 414-415, Fig. 2), Eqs. 1 and 2 (p. 418), one-reaction constants (p. 419), Eqs. 3 to 6, Fig. 6 and its caption
+    (pp. 421-422), status of the constants (pp. 422-423), printed discussion (pp. 424-425). The history-free bound,
+    the ramps, the refits and the particle model are the page's own. No PDF and no page image is stored in the
+    repository.
+
+origin_not_consulted:
+  - authors: ["Kobayashi, H."]
+    year: 1972
+    container: "M.S. thesis, M.I.T., as cited by Kobayashi et al. (1977), Ref. 25"
+    note: "Not on disk; the paper credits the two-reaction model to it."
+  - authors: ["Kobayashi, H."]
+    year: 1976
+    container: "Ph.D. thesis, M.I.T., as cited by Kobayashi et al. (1977), Ref. 9"
+    note: "Not on disk; the paper refers to it for the flow model behind the temperature histories."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 100
+datasets:
+  - kobayashi1977-fig6-curves.csv
+  - kobayashi1977-fig6-points.csv
+  - kobayashi1977-fig2-long-hold.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the rows on the digitised data guard the transcription of the fit rules"
+  - "Gauss sums along a history, and exponential-integral ramps, against adaptive ODE solvers"
+  - "the history-free bound against seeded random histories"
+  - "the finite-volume sphere against the exact temperature series, with observed orders"
+  - "each claim that is not an identity has a break row that moves it"
+
+adds: >
+  The sphere with radial conduction, which tests the assumption of one temperature per particle: construct_grad,
+  construct_div, NumJac and newton, with checks.check_jacobian, checks.observed_orders and checks.find_roots. The
+  kinetics and all fits are NumPy and SciPy.
+
+agreement: >
+  With one heating time per curve, read back by the page, the printed constants return the twelve calculated curves
+  of Fig. 6. On the digitised symbols, with these histories, the printed pair (six constants) is
+  closer than the printed single reaction (three) for the lignite and for both coals together, and ties for the bituminous coal. No scheme on the page reaches the replicate scatter. The
+  values are printed on the page and checked by CI.
+
+caveats: >
+  The paper prints no temperature histories, no particle size in micrometres and no coal properties; the heating
+  times are the page's reading of the drawn curves, not the authors' histories. Yields are digitised. The statement
+  on slow heating is an extrapolation below the heating rates of the paper. The agreement of the refits at
+  1e5 K/s holds for both coals together and a second yield of 1; it is not an error bound on the yield. Some fits outside the main verdicts end on a bound of the first
+  activation energy; the page counts and lists them.

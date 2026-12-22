@@ -1,0 +1,42 @@
+"""Fast checks of model.py for page B3.7 (GALLERY_OFFLINE=1, PYTHONPATH=shared)."""
+
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1] / "shared"))
+
+from gallery_utils import load_claims, load_data  # noqa: E402
+import model as M  # noqa: E402
+
+PAGE = HERE.name
+
+
+def _agrees(name, value):
+    cv = load_data("check_values.csv", page=PAGE).set_index("name")
+    return abs(value / float(cv.loc[name, "value"]) - 1) <= float(cv.loc[name, "rtol"])
+
+
+def test_loss_along_a_history():
+    """Eq. 6 and the consecutive scheme at the test condition against the check rows."""
+    T = M.temperature(M.GRID.nodes, 1510.0, 0.0258)
+    for kind in ("compete", "consec"):
+        assert _agrees(f"W_{kind}_1510K_100ms", M.LOSS[kind](T, M.GRID.h, M.PRINTED)[1000])
+
+
+def test_ramp():
+    """A linear ramp to 2100 K by the exponential integral."""
+    assert _agrees("ramp_yield_1e+05_2100K", M.ramp_yield(1e5, 2100.0, M.PRINTED))
+
+
+def test_sphere():
+    """One fast solve: 10 cells against the exact series."""
+    y = M.SphereModel(2100, 2.95e-3, 10.0, n=10).solve(200)["yield"]
+    assert abs(y - M.sphere_series(2100, 2.95e-3, 10.0)) < 4e-4
+
+
+def test_stored_claim():
+    """One stored claim: the size at which the yield falls by 0.01."""
+    size = M.study_size(M.Config(), None)["c17_size_um"]
+    assert abs(size / load_claims(PAGE)["c17_size_um"] - 1) < 1e-4

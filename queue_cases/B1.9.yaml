@@ -1,29 +1,9 @@
 id: B1.9
 section: B
-title: Wakao–Smith random pore
 catalog_reference: Chem. Eng. Sci. 17 (1962)
 priority: P2
 tier: T1
-structures: S3
 status: unclaimed
-reference:
-  authors: ["Wakao, N.", "Smith, J. M."]
-  year: 1962
-  title: Diffusion in catalyst pellets
-  container: Chemical Engineering Science 17 (1962) 825-834
-  affiliation: University of California, Davis, California
-  received: 10 April 1962
-paper:
-  on_disk: Wakao1962-random-pore-diffusion-pellets-CES17-825.pdf
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    Read from the PDF's own first page: the running head "Chemical Engineering
-    Science, 1962, Vol. 17, pp. 825-834. Pergamon Press Ltd., London.", the title
-    (OCR'd as "Difhsion in catalyst pellets"), the by-line "N. WAKAO and J. M.
-    SMITH / University of California, Davis, California", "(Received 10 April
-    1962)" and the abstract. 10 pp, complete. Matches the catalogue exactly.
-blocker: null
 text_layer:
   quality: >
     Poor for symbols, adequate for prose. 1962 Pergamon scan; reference numbers
@@ -49,14 +29,27 @@ validation_route: >
   diffusion rates are figure-only this case hits the review gate and there is no
   maintainer available as of 2026-08-05. Ranked on that uncertainty in
   docs/source-map-2026-08-05b.md.
-notes: >
-  Cross-links: A4.3 (dusty gas) and A4.4 (Knudsen/Bosanquet) are both published
-  and both supply the transport this model sums; B1.13 (bimodal pellet) is the
-  reactive version of the same bidisperse structure and its proposed source
-  arrived in the same drop. Decide the B1.9/B1.13 scope split before dispatching
-  two builders.
-updated: '2026-08-05'
-doi_source: >
-  No DOI resolved and none should be guessed - the case previously had an empty
-  reference block. Container read off the document 2026-08-05; Elsevier PII is
-  0009250962870158.
+title: 'Wakao and Smith (1962): the random-pore diffusivity on its own pellets and on a random grain network'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (CHEM. ENG.
+  SCI. 17, 825-834, PAGE = PDF + 824). ALL EQUATIONS PRINTED. TABLE 1 (FIVE PELLETS) AND TABLE 2 (22 RUNS: RAW RATES, OBSERVED
+  GROUP, THREE CALCULATED CONTRIBUTIONS) ARE PRINTED NUMBERS, SO THE CASE IS EXPERIMENTAL WITHOUT DIGITISING. NOT USABLE: SILVER
+  PELLETS (NO PORE RADII, P. 832) AND LOW-AREA ALUMINA (D0_AB, TEMPERATURE AND COMPOSITIONS NOT PRINTED, P. 833); BOTH ONLY IN
+  FIGURES. CITED WORKS ROTHFELD-WATSON, MASAMUNE-SMITH, MISCHKE-SMITH, HENRY NOT ON DISK, NOT NEEDED.'
+structures: [S3, S6]
+reference:
+  authors:
+  - Wakao, N.
+  - Smith, J. M.
+  year: 1962
+  title: Diffusion in catalyst pellets
+  container: Chemical Engineering Science 17, 825-834
+  doi: 10.1016/0009-2509(62)87015-8
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Wakao1962-random-pore-diffusion-pellets-CES17-825.pdf
+  open_access: null
+  checked: '2026-12-22'
+blocker: null
+notes: 'Corrects the case file: the measurements are tables, so no figure-review gate applies; the doi is in docs/papers-inventory.yaml
+  (not printed in the paper). Misprints in Table 2: C1 total and micro, C2 total, B2 ratio; the calculated columns of pellet D do not
+  follow from Table 1. B1.13 keeps the reactive bimodal pellet.'
+updated: '2026-12-22'

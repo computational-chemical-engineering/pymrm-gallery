@@ -1,34 +1,12 @@
 id: B3.7
 section: B
-title: Kobayashi two-competing-rate devolatilisation
 catalog_reference: (1977)
 catalog_reference_was_bare: >
   B3.7's reference column was the bare year "(1977)". The document on disk
   resolves it.
 priority: P2
 tier: T1
-structures: S1
 status: unclaimed
-reference:
-  authors: ["Kobayashi, H.", "Howard, J. B.", "Sarofim, A. F."]
-  year: 1977
-  title: Coal Devolatilization at High Temperatures
-  container: Sixteenth Symposium (International) on Combustion, The Combustion Institute
-    (1977), p. 411 ff.
-  affiliation: Department of Chemical Engineering, Massachusetts Institute of Technology,
-    Cambridge, Massachusetts 02139
-paper:
-  on_disk: Kobayashi1977-coal-devolatilization-high-T-SympCombust16-411.pdf
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    Read from the PDF's own first page: the display title "COAL DEVOLATILIZATION
-    AT HIGH TEMPERATURES", the by-line "H. KOBAYASHI, J. B. HOWARD, AND A. F.
-    SAROFIM / Department of Chemical Engineering, Massachusetts Institute of
-    Technology", the abstract and the printed folio 411. The PII in the filename
-    (S0082-0784(77)80341-X) is the Combustion Symposium series prefix. 15 pp,
-    complete.
-blocker: null
 text_layer:
   quality: >
     Poor. The scan's OCR inserts spaces inside words throughout the body ("has
@@ -56,14 +34,28 @@ validation_route: >
   quantitative claim a page can re-run. Whether the yields are tabulated or only
   plotted has NOT been checked off the renders. CHECK FIRST: if figure-only this
   case reaches the review gate, and no maintainer is available as of 2026-08-05.
-notes: >
-  Cluster with B3.8 (CPD/FG-DVC, three files, same drop) and B3.9 (Di Blasi
-  biomass review, same drop). B3.7 is the simplest and the origin; build it
-  first and let B3.8 cite it as the model it supersedes - Grant1989-chemical-percolation-devolatilization-CPD-EnergyFuels3-175.pdf's own
-  introduction names "Kobayashi, Howard, and Sarofim" as having "used a set of
-  two competing reactions, allowing preferential char formation at lower
-  temperatures", which is a cross-document confirmation of this identification.
-updated: '2026-08-05'
-doi_source: >
-  No DOI resolved. Container read off the document 2026-08-05; the Elsevier PII
-  is S0082-0784(77)80341-X. The case previously had an empty reference block.
+title: "Kobayashi, Howard and Sarofim (1977): two competing rates of coal devolatilization, and what their data fix"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN OF THE DATA AND THE SIX CONSTANTS ON DISK, READ
+  IN FULL (PAGE = PDF + 410). EQS. 1-6 AND ALL CONSTANTS PRINTED (CAPTION OF FIG. 6, P. 422; PP. 418-419). YIELDS ONLY AS FIGURES: FIG. 6
+  DIGITISED BY THE PLANNER (133 SYMBOLS, 12 CURVES). NOT PRINTED: TEMPERATURE HISTORIES (REF. 9), SIZE IN UM, DENSITY, CONDUCTIVITY.
+  THE HISTORIES ARE RECOVERED FROM THE DRAWN CURVES, ONE HEATING TIME EACH.'
+structures: [S1, S4]
+reference:
+  authors:
+  - Kobayashi, H.
+  - Howard, J. B.
+  - Sarofim, A. F.
+  year: 1977
+  title: Coal devolatilization at high temperatures
+  container: Symposium (International) on Combustion 16(1), 411-425
+  doi: 10.1016/S0082-0784(77)80341-X
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Kobayashi1977-coal-devolatilization-high-T-SympCombust16-411.pdf
+  open_access: null
+  checked: '2026-12-22'
+blocker: null
+doi_source: docs/papers-inventory.yaml (the PII in the PDF title field is the same string); not looked up on the web
+notes: 'The yields are figure-only (the open question of validation_route). The scheme itself is credited by the paper to Ref. 25, an M.S.
+  thesis of 1972. Misprints: Eq. 6 lacks the minus sign in the exponent; the abstract gives 30 % at 1260 K and 20 ms, the figures show it near
+  200 ms. The better fit of the abstract holds for the lignite and for both coals together; for the bituminous coal it is a tie.'
+updated: '2026-12-22'

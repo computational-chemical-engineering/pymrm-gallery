@@ -1,0 +1,46 @@
+dataset_id: deshmukh2005-fig10-model
+title: 'Fig. 10 of Deshmukh et al. (2005), part 2: model markers: conversion against residence time'
+status: complete
+source:
+  authors:
+  - Deshmukh, S. A. R. K.
+  - Laverman, J. A.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2005
+  title: Development of a Membrane-Assisted Fluidized Bed Reactor. 2. Experimental Demonstration and Modeling for the
+    Partial Oxidation of Methanol
+  container: Industrial & Engineering Chemistry Research 44(16), 5966-5976
+  doi: 10.1021/ie049092h
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image
+    is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 10, journal page 5973
+  tool: poppler pdfimages + the plan agent's script digitise_deshmukh.py (numpy, scipy, Pillow; kept outside the repository)
+  resolution: native 600 dpi 1-bit figure images of the PDF
+  procedure: 'Native 600 ppi 1-bit figure image. Axes from the frame lines, checked against the printed ticks. Symbols:
+    outline matching, centre of the bounding box. Curves: local line fit through the centres of the dark runs.'
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+  estimated_error: +-0.002 in X, +-0.002 s in tau
+  completeness: 71 rows
+conditions: MODEL markers of the paper, 275 C, 17/9 %. u_over_umf_room is INFERRED from tau N = 12.955 s (0 %) and 15.155
+  s (40 %) with H 0.25 m; it is not printed. The marker of f_db 0.9 at N = 100 is not drawn or hidden.
+columns:
+- name: F
+  unit: '-'
+  description: fraction of the total gas fed through the membranes
+- name: f_db
+  unit: '-'
+  description: 'bubble diameter factor of the drawn curve (PFR: plug flow)'
+- name: u_over_umf_room
+  unit: '-'
+  description: u/u_mf corresponding to room temperature
+- name: tau_s
+  unit: s
+  description: abscissa read from the figure; its definition is not printed
+- name: X
+  unit: '-'
+  description: methanol conversion, fraction
