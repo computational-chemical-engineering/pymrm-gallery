@@ -5930,12 +5930,14 @@ models:
     slug: slurry-bubble-column-ft
     title: "Slurry bubble column for Fischer–Tropsch synthesis"
     description: >
-      Plug-flow large bubbles over a well-mixed slurry, solved as one Newton
-      system on pymrm operators with the large-bubble balance written for the
-      molar flux of a contracting gas. The hydrodynamics are tested against
-      measured holdup; the reactor approaches the published conversions only
-      after two printed constants are corrected against the paper's own results,
-      and the gas contraction of eq. 21 is read as a molar conversion.
+      Maretto and Krishna's 7 m slurry column: large bubbles in plug flow over a
+      well-mixed slurry, solved as one Newton system on pymrm operators with the
+      large-bubble balance written for the molar flux of a contracting gas. The
+      authors' conversions are reproduced only with the printed rate prefactor
+      divided by 10⁶ and with a rate measured in moles of CO plus H₂ used as moles
+      of CO, three times the measured activity; the page also gives the conversions
+      with the rate as measured. The model follows the authors' Figure 6 at 35 vol %
+      solids and lies increasingly above it at lower solids.
     section: F
     status: published
     page: pages/F2.3-slurry-bubble-column-ft/

@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "A Fischer–Tropsch slurry bubble column, and two typos that stop it working"
-# description: "Plug-flow large bubbles over a well-mixed slurry. The hydrodynamics are tested against measured holdup; the reactor reaches the published conversions only after two printed constants are corrected against the paper's own results, and the gas contraction is read as a molar conversion."
+# title: "A Fischer–Tropsch slurry bubble column: a misprinted prefactor, and a rate used three times over"
+# description: "Maretto and Krishna's 7 m slurry column: large bubbles in plug flow over a well-mixed slurry. Their conversions are reproduced only with the printed rate prefactor divided by 10⁶ and with a rate measured in moles of CO plus H₂ used as moles of CO, three times the measured activity; the model follows their Figure 6 at 35 vol % solids and lies increasingly above it at lower solids."
 # categories: [sec:F, struct:S7, struct:S8, tier:T1, data:tier4, phase:gas-liquid-solid]
 # date: 2026-07-30
 # ---
 #
-# # A Fischer–Tropsch slurry bubble column, and two typos that stop it working
+# # A Fischer–Tropsch slurry bubble column: a misprinted prefactor, and a rate used three times over
 #
 # **Catalog ID:** `F2.3` · **Structures:** `S7` (multiphase coupling), `S8` (reactor
 # plus transport) · **Tier:** T1
@@ -32,12 +32,19 @@
 # stay long enough to equilibrate with it. Large bubbles rise through the column in
 # plug flow, and they shrink as the syngas they carry is converted.
 #
-# This page builds Maretto and Krishna's (1999) model of that reactor. The
-# hydrodynamics are checked against the paper's measured holdup; the reactor is
-# checked against the conversions and productivities the authors report, which it
-# only approaches after two printed constants are corrected. The whole reactor,
-# gas profiles and liquid concentrations together, is one Newton solve on pymrm
-# operators, checked against an independent ODE route.
+# **Maretto and Krishna's (1999) model of that reactor, at 240 °C, 30 bar and 30 vol %
+# solids in the slurry, converts 93.5 % of the syngas at a gas velocity of 0.12 m/s and
+# 65.8 % at 0.40 m/s, against the 96 % and 63 % they state. It does so only with their
+# own use of the kinetics: the printed rate prefactor divided by $10^6$, and a rate
+# that was measured as moles of CO plus H₂ entered as moles of CO, which is three times
+# the measured activity. With the rate as measured the same column converts 73.1 % and
+# 24.3 %. The model follows the authors' conversion curves (their Figure 6) within
+# 0.003 at 35 vol % solids, but lies above them by up to 0.135 at 20 vol %, for a reason
+# this page does not find. Every reactor comparison is model against model.**
+#
+# The whole reactor, gas profiles and liquid concentrations together, is one Newton
+# solve on pymrm operators, checked against an independent ODE route. The holdup
+# correlations are compared with the measured holdup of the paper's Figures 2 and 3.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -70,8 +77,8 @@ import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from pymrm.checks import find_roots, observed_orders
 from gallery_utils import load_data, load_meta, cite_data, Claims
-from model import (PARAMS, ColumnSolution, Operating, SlurryColumn, hydrodynamics,
-                   reactor_ode)
+from model import (D_L_PRINTED, NU_MEASURED, PARAMS, ColumnSolution, Operating, SlurryColumn,
+                   hydrodynamics, reactor_ode)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -139,7 +146,7 @@ def brk(row, metric, broken):
 # **Kinetics** are Yates and Satterfield's on cobalt (eqs. 1 to 3), with the
 # partial pressures in equilibrium with the liquid:
 #
-# $$-R = \frac{a\,p_{\mathrm{H}_2}p_{\mathrm{CO}}}{(1+b\,p_{\mathrm{CO}})^2}.$$
+# $$-R_{\mathrm{CO+H_2}} = \frac{a\,p_{\mathrm{H}_2}p_{\mathrm{CO}}}{(1+b\,p_{\mathrm{CO}})^2}.$$
 #
 # **Reactor** (eqs. 15 to 21). Large bubbles in plug flow at superficial velocity
 # $U - U_{df}$, small bubbles and slurry well mixed:
@@ -183,7 +190,7 @@ def brk(row, metric, broken):
 # Table 1 of the paper: $T$ = 240 °C, $P$ = 30 bar, $D_T$ = 7 m, $H$ = 30 m,
 # catalyst partial density 647 kg/m³, contraction factor $\alpha = -0.648$ at 5
 # vol % inert. Solubilities $m_{\mathrm{CO}} = 2.478$ and $m_{\mathrm{H}_2} = 2.964$,
-# diffusivities $45.5$ and $17.2 \times 10^{-9}$ m²/s. Feed H₂/CO = 2, the
+# diffusivities $17.2$ (CO) and $45.5 \times 10^{-9}$ m²/s (H₂). Feed H₂/CO = 2, the
 # consumption ratio, so CO, H₂ and syngas conversions coincide. The feed is an
 # ideal gas at $P$ and $T$ with 5 % inert.
 #
@@ -195,14 +202,22 @@ def brk(row, metric, broken):
 # is taken per kg of catalyst with $\varepsilon_L\varepsilon_s\rho_p$ kg per m³ of
 # reactor.
 #
-# **Two printed constants are corrected**, each against the paper's own reported
-# results (shown in the Results):
+# **Three points where the printed paper cannot be used as it stands:**
 #
-# 1. Eq. 2 prints the prefactor $a = 8.8533\times10^{3}$ mol/(s·kg$_{cat}$·bar²).
-#    It is used as $8.8533\times10^{-3}$.
-# 2. Eq. 1 labels its rate $-R_{\mathrm{CO+H_2}}$, but eqs. 19 and 20 put it into the
-#    CO balance with coefficient 1 and the H₂ balance with 2, and the paper says
-#    $R_{\mathrm{H_2}} = 2R_{\mathrm{CO}}$. It is used as the CO rate.
+# 1. **The prefactor.** Eq. 2 prints $a = 8.8533\times10^{3}$ mol/(s·kg$_{cat}$·bar²).
+#    It is used as $8.8533\times10^{-3}$. Krishna and Sie (2000, eq. 18) print that
+#    value, and Yates and Satterfield's own Table V gives $8.852\times10^{-3}$ at 220 °C
+#    (computed below). The reactor results confirm it.
+# 2. **The rate basis.** Eq. 1 is labelled $-R_{\mathrm{CO+H_2}}$, and that is what Yates
+#    and Satterfield measured: moles of H₂ plus CO converted per mass of unreduced
+#    catalyst (1991, p. 168). Eqs. 19 and 20 nevertheless put it into the CO balance with
+#    coefficient 1 and into the H₂ balance with 2, that is, as a CO rate: three times the
+#    measured activity. The page computes both. It follows eqs. 19 and 20 by default,
+#    because only they reproduce the paper, and gives the rate as measured beside it.
+# 3. **The diffusivities.** Page 284 gives "17.2" and "45.5" for "the H₂ and CO species",
+#    in that order, which makes H₂ the slower molecule. Krishna and Sie (2000, p. 93)
+#    print the same two numbers for "the CO and H₂ species", and so does their property
+#    table. The page uses CO 17.2 and H₂ 45.5; the printed order is a comparison case.
 
 # %%
 p = PARAMS
@@ -210,7 +225,19 @@ print(f"T = {p['T'] - 273.15:.0f} C, P = {p['P'] / 1e5:.0f} bar, D_T = {p['DT']}
       f"H = {p['H']} m, rho_p = {p['rho_p']} kg/m3, alpha = {p['alpha']}, "
       f"inert = {p['inert']}")
 print(f"m = {p['m']}, D_L = {p['D_L']} m2/s, a = {p['a_pre']:.4e} (printed 8.8533e+03), "
-      f"rate read as CO (nu = {p['nu']})")
+      f"nu = {p['nu']} (eqs. 19 and 20)")
+print(f"diffusivities as printed on p. 284, for comparison: D_L = {D_L_PRINTED} m2/s")
+A_TABLE_V = 53.11      # mmol/(min g MPa2), Yates and Satterfield's Table V, a at 220 C
+
+
+def table_v_prefactor(a=A_TABLE_V):
+    """Table V's rate constant in the units of eq. 2, mol/(s kg_cat bar^2)."""
+    return a / 60.0 / 10.0**2      # mmol/(min g) -> mol/(s kg) and 1/MPa2 -> 1/bar2
+
+
+print(f"Yates and Satterfield's Table V at 220 C: {A_TABLE_V} mmol/(min g MPa2) = "
+      f"{table_v_prefactor():.3e} mol/(s kg_cat bar2)")
+claims.value("a_from_yates_table_v", table_v_prefactor(), rtol=1e-6)
 N_REP = 1600          # cells over the 30 m height for every reported reactor number
 PAPER = dict(conv_U012=0.96, conv_U040=0.63,          # section 5, eps_s = 0.30
              prod_U012=1200.0, prod_U040=2640.0)      # t C1/day, same runs
@@ -225,8 +252,13 @@ M_CH2 = 12.011 + 2 * 1.008                           # g/mol, the C1 unit of the
 # picks the wrong glyph, so series identity comes from which curve a marker sits
 # on, not from its matched shape. Detections inside the merged cluster at the
 # origin are carried with `resolved = no` and an empty `eps_s` and excluded from
-# every number below. The figure also carries the authors' model curves, which
-# were not extracted.
+# every number below.
+#
+# Two more readings are used. **Figure 6**: the authors' simulated conversion at four
+# solids fractions, read at the seven velocities where the drawn curves bend.
+# **Figure 3**: the measured holdup in a 0.38 m column at $\varepsilon_s$ = 0.35, only the
+# markers above 0.13 m/s, where they can be told apart. Their reading errors are 0.003
+# in conversion and 0.003 in holdup.
 
 # %%
 obs = load_data("maretto-krishna-1999-fig2.csv", page=PAGE)
@@ -247,6 +279,12 @@ for s, g in res.groupby("eps_s"):
           f"   eps {g.eps_total.min():.3f}-{g.eps_total.max():.3f}")
 print(f"\n{cite_data(meta)}")
 print(f"review: {meta['review']['verdict']}")
+fig6 = load_data("maretto-krishna-1999-fig6-reads.csv", page=PAGE)
+fig3 = load_data("maretto-krishna-1999-fig3-038m.csv", page=PAGE)
+print(f"Figure 6, the authors' simulation: {len(fig6)} readings, "
+      f"{load_meta('maretto-krishna-1999-fig6-reads.csv', page=PAGE)['acquisition']['estimated_error']}")
+print(f"Figure 3, 0.38 m column, eps_s = 0.35: {len(fig3)} markers above 0.13 m/s, "
+      f"U {fig3.U_m_s.min():.3f}-{fig3.U_m_s.max():.3f} m/s")
 claims.exact("data_rows", n_rows, structural=True,
              note="the length of the committed CSV; no model defect can change it")
 claims.exact("data_resolved", n_res)
@@ -284,9 +322,11 @@ LOG = []   # every reported solve: (case, solution)
 
 
 def solve(U, eps_s=0.30, n=N_REP, op_kw=None, record=True, tol=1e-12, maxfev=50,
-          check=True, **col_kw):
-    """One reactor solve; reported solves are logged for the balance checks."""
+          check=True, x_start=0.05, **col_kw):
+    """One reactor solve, from y = 1 and x = ``x_start``; reported solves are logged
+    for the balance checks."""
     sol = SlurryColumn(Operating(U, eps_s, **(op_kw or {})), n, **col_kw).solve(
+        guess=np.concatenate([np.ones(2 * n), [x_start, x_start]]),
         tol=tol, maxfev=maxfev, check=check)
     if record:
         LOG.append(((U, eps_s, n, tuple(sorted((op_kw or {}).items())),
@@ -374,7 +414,7 @@ for s in SERIES:
     claims.value(f"holdup_mad_eps_s_{TAG[s]}", mad, rtol=1e-6)
     claims.value(f"holdup_bias_eps_s_{TAG[s]}", bias, rtol=1e-6)
 n_used = sum(HS[s][3] for s in SERIES)
-print(f"{n_used} markers used, one set of constants, nothing fitted")
+print(f"{n_used} markers used, one set of constants, no refit on this page")
 claims.exact("n_used_total", n_used)
 
 # %% [markdown]
@@ -389,6 +429,11 @@ for s in SERIES:
     claims.value(f"holdup_mad_C0268_eps_s_{TAG[s]}", HS268[s][1], rtol=1e-6)
 
 # %% [markdown]
+# This comparison is in-sample. The paper calls eq. 7 "obtained by experimental data
+# fitting", and Krishna et al. (1997) fitted 0.3 to these experiments for slurries above
+# $\varepsilon_s = 0.16$, keeping 0.268 below 0.10. Nothing is refitted here, so the
+# agreement checks the transcription, not how well the correlation predicts.
+#
 # 0.3 is the more consistent of the two across the three concentrations. 0.268
 # fits $\varepsilon_s = 0.16$ better and is clearly worse at 0.35, the range this
 # paper's eq. 9 is stated for.
@@ -402,11 +447,11 @@ for s in SERIES:
 U_LIST = (0.12, 0.20, 0.30, 0.40)
 UTAG = {0.12: "U012", 0.20: "U020", 0.30: "U030", 0.40: "U040"}
 X030 = {U: conv(U) for U in U_LIST}
-print("reactor, eps_s = 0.30:")
+print("reactor, eps_s = 0.30, the rate used as in eqs. 19 and 20:")
 for U in U_LIST:
     print(f"   U = {U:.2f} m/s   conversion = {X030[U] * 100:5.1f} %")
     claims.value(f"conversion_{UTAG[U]}", X030[U], rtol=1e-4)
-print(f"   the paper reports {PAPER['conv_U012'] * 100:.0f} % at U = 0.12 and "
+print(f"   the paper's text states {PAPER['conv_U012'] * 100:.0f} % at U = 0.12 and "
       f"{PAPER['conv_U040'] * 100:.0f} % at U = 0.40")
 
 # The paper's productivities for the same two runs, converted back to conversion
@@ -443,18 +488,82 @@ for k, v in GP.items():
     claims.value(k, v, rtol=1e-4)
 
 # %%
+F6_ES = (0.35, 0.30, 0.25, 0.20)
+F6TAG = {0.35: "035", 0.30: "030", 0.25: "025", 0.20: "020"}
+F6_N = 400      # cells for the 27 comparisons; the grid error is far below the reading error
+
+
+def fig6_dev(law="molar", **over):
+    """Model minus Figure 6 at every reading: ``{eps_s: array}`` over its velocities."""
+    return {e: np.array([conv(u, e, n=F6_N, op_kw=over, record=False, law=law) - x
+                         for u, x in zip(g.U_m_s, g.conversion)])
+            for e, g in ((e, fig6[fig6.eps_s == e]) for e in F6_ES)}
+
+
+def fig6_claims(dev):
+    """Smallest and largest deviation per curve and the rms over all readings."""
+    out = {f"fig6_dev_{w}_eps_s_{F6TAG[e]}": float(getattr(dev[e], w)())
+           for e in (0.30, 0.25, 0.20) for w in ("min", "max")}
+    out["fig6_absdev_max_eps_s_035"] = float(np.abs(dev[0.35]).max())
+    out["fig6_rms"] = float(np.sqrt(np.mean(np.concatenate(list(dev.values())) ** 2)))
+    return out
+
+
+def fig6_alternatives(**over):
+    """The same comparison with the other reading of eq. 21, and with the measured rate."""
+    con, mea = fig6_dev(law="concentration", **over), fig6_dev(**{"nu": NU_MEASURED, **over})
+    c, m = fig6_claims(con), fig6_claims(mea)
+    return dict(fig6_absdev_max_eps_s_035_concentration=c["fig6_absdev_max_eps_s_035"],
+                fig6_rms_concentration=c["fig6_rms"], fig6_rms_measured_rate=m["fig6_rms"])
+
+
+def fig6_u90(eps_s, level=0.90):
+    """Velocity at which a curve of Figure 6 passes ``level``; its segments are straight."""
+    g = fig6[fig6.eps_s == eps_s].sort_values("U_m_s")
+    return find_roots(lambda u: float(np.interp(u, g.U_m_s, g.conversion)) - level,
+                      g.U_m_s.min(), g.U_m_s.max(), n_scan=40)["roots"][0]
+
+
+D6 = fig6_dev()
+F6 = {**fig6_claims(D6), **fig6_alternatives()}
+print("model minus the paper's Figure 6 (conversion):")
+print("   eps_s " + "".join(f"{u:>9.2f}" for u in sorted(set(fig6.U_m_s))) + "   m/s")
+for e in F6_ES:
+    print(f"   {e:5.2f} " + " " * 9 * (7 - len(D6[e])) + "".join(f"{d:+9.3f}" for d in D6[e]))
+
+
+def fig6_reading(U, eps_s=0.30):
+    """Figure 6's conversion at one of the velocities read."""
+    return float(fig6[(fig6.eps_s == eps_s) & (fig6.U_m_s == U)].conversion.iloc[0])
+
+
+f6_text, f6_text40 = fig6_reading(0.12), fig6_reading(0.40)
+print(f"rms over {len(fig6)} readings: {F6['fig6_rms']:.3f}; with the rate as measured "
+      f"{F6['fig6_rms_measured_rate']:.3f}")
+for k, v in F6.items():
+    claims.value(k, v, rtol=1e-3)
+claims.value("fig6_reading_eps_s_030_U012", f6_text, rtol=1e-6)
+U90_F6 = {e: fig6_u90(e) for e in (0.30, 0.35)}
+print(f"Figure 6 passes 90 % at U = {U90_F6[0.30]:.3f} (eps_s = 0.30) and {U90_F6[0.35]:.3f} m/s (0.35)")
+claims.value("fig6_u90_eps_s_030", U90_F6[0.30], rtol=1e-4)
+claims.value("fig6_u90_eps_s_035", U90_F6[0.35], rtol=1e-4)
+
+# %%
 fig, ax = plt.subplots(1, 2, figsize=(12.4, 4.3))
 US = np.linspace(0.12, 0.40, 8)
 for es, c in ((0.20, "tab:blue"), (0.30, "tab:green"), (0.35, "tab:red")):
-    ax[0].plot(US, [conv(u, es) * 100 for u in US], "o-", color=c, lw=1.9, ms=4,
-               label=rf"$\epsilon_s$ = {es}")
-ax[0].plot(US, [conv(u, law="concentration") * 100 for u in US], "--", color="tab:green",
-           lw=1.2, label=r"$\epsilon_s$ = 0.30, $\chi = 1 - r$ in eq. 21")
-ax[0].plot([0.12, 0.40], [PAPER["conv_U012"] * 100, PAPER["conv_U040"] * 100], "k*", ms=14,
-           label=r"paper, $\epsilon_s$ = 0.30")
+    ax[0].plot(US, [conv(u, es) * 100 for u in US], "-", color=c, lw=1.9,
+               label=rf"model, $\epsilon_s$ = {es}")
+    g = fig6[fig6.eps_s == es]
+    ax[0].plot(g.U_m_s, g.conversion * 100, "s", color=c, mfc="none", ms=6)
+ax[0].plot(US, [conv(u, op_kw=dict(nu=NU_MEASURED)) * 100 for u in US], "--", color="tab:green",
+           lw=1.2, label=r"model, $\epsilon_s$ = 0.30, rate as measured")
+ax[0].plot([], [], "ks", mfc="none", label="the paper's Figure 6")
+ax[0].plot([0.12, 0.40], [PAPER["conv_U012"] * 100, PAPER["conv_U040"] * 100], "k*", ms=12,
+           label=r"the paper's text, $\epsilon_s$ = 0.30")
 ax[0].set(xlabel="inlet superficial gas velocity $U$ [m/s]", ylabel="syngas conversion [%]",
-          ylim=(0, 105), title="conversion falls as throughput rises")
-ax[0].legend(fontsize=8)
+          ylim=(0, 105), title="conversion, model against the authors' simulation")
+ax[0].legend(fontsize=7)
 r = solve(0.30)
 ax[1].plot(r.col.z_c, r.y[:, 0], lw=2, label="CO, $c_G/c_G^i$")
 ax[1].plot(r.col.z_c, r.y[:, 1], lw=2, label="H$_2$, $c_G/c_G^i$")
@@ -467,25 +576,28 @@ ax[1].legend(fontsize=8)
 fig.tight_layout(); plt.show()
 
 # %%
-x_conc40 = conv(0.40, law="concentration")   # the other reading of eq. 21, see below
 display(Markdown(
-    "The model gives 93.3 % at $U$ = 0.12 m/s and 65.7 % at 0.40, against the 96 % and "
-    "63 % the paper reports. The paper's productivities for the same runs imply "
+    "The model gives 93.5 % at $U$ = 0.12 m/s and 65.8 % at 0.40, against the 96 % and "
+    "63 % the paper's text states. The text's productivities for the same runs imply "
     "96.3 % and 63.5 % with this page's feed, which confirms the feed basis (ideal gas "
-    "at 30 bar and 240 °C, 5 % inert, a 7 m column) and the CH₂ unit of \"t C1\". The "
-    "model sits 3.0 percentage points below at low velocity, which this page does not "
-    "close, and 2.2 above at high velocity, where the other reading of eq. 21 (below) "
-    f"gives {x_conc40 * 100:.1f} %."))
+    "at 30 bar and 240 °C, 5 % inert, a 7 m column) and the CH₂ unit of \"t C1\".\n\n"
+    f"The text's 96 % is not what the paper's own Figure 6 shows: its curve for "
+    f"$\\varepsilon_s$ = 0.30 reads {f6_text:.2f} at $U$ = 0.12 and {f6_text40:.2f} at 0.40. "
+    "Against Figure 6 the model lies within 0.003 of the $\\varepsilon_s$ = 0.35 curve at "
+    "all seven velocities, the size of the reading error, and above the other three: by "
+    "0.018 to 0.039 at 0.30, by 0.044 to 0.082 at 0.25 and by 0.089 to 0.135 at 0.20. This "
+    "page does not identify what makes the misfit grow as the solids fraction falls."))
 
 # %% [markdown]
-# ### The two corrected constants, and what the alternatives give
+# ### The prefactor and the rate basis, and what the alternatives give
 #
 # Eq. 2 at 240 °C and the feed partial pressures, and each decade of the
-# prefactor with each reading of eq. 1, against the paper:
+# prefactor with each basis of eq. 1 ("CO": as eqs. 19 and 20 use it; "syngas": moles
+# of CO plus H₂, as it was measured), against the paper:
 
 # %%
 EXPONENTS = (3, -2, -3, -4)
-READINGS = (("CO", (1.0, 2.0)), ("syngas", (1 / 3, 2 / 3)))
+READINGS = (("CO", PARAMS["nu"]), ("syngas", NU_MEASURED))   # eqs. 19 and 20; as measured
 
 
 def decade_table(mantissa=8.8533, record=True, **over):
@@ -519,7 +631,8 @@ def rate_factor(**over):
     """Factor on the prefactor ``a`` that makes the model give the paper's 96 % at
     U = 0.12: the one root on 1 <= factor <= 4 (nan when the range holds none)."""
     a0 = {**PARAMS, **over}["a_pre"]
-    out = find_roots(lambda f: conv(0.12, op_kw={**over, "a_pre": f * a0}, record=False)
+    out = find_roots(lambda f: conv(0.12, op_kw={**over, "a_pre": f * a0}, record=False,
+                                    x_start=0.02)      # a fast rate leaves little CO in the liquid
                      - PAPER["conv_U012"], 1.0, 4.0, n_scan=12, log=True)
     if len(out["roots"]) > 1 or out["failed"]:
         raise RuntimeError(f"rate factor: {out['message']}")
@@ -528,10 +641,10 @@ def rate_factor(**over):
 
 RF = rate_factor()
 print(f"prefactor scaled by {RF['rate_factor_for_96pct_U012']:.2f} gives the paper's 96 % "
-      f"at U = 0.12 (one root on 1 to 4); 1.8e-2 at the feed is no rate this page computes")
+      f"at U = 0.12 (one root on 1 to 4)")
 claims.value("rate_factor_for_96pct_U012", RF["rate_factor_for_96pct_U012"], rtol=1e-4)
 DT_TAB = decade_table()
-print(f"\n   {'prefactor a':>14}{'rate is':>9}{'conv U=0.12':>13}{'conv U=0.40':>13}")
+print(f"\n   {'prefactor a':>14}{'rate of':>9}{'conv U=0.12':>13}{'conv U=0.40':>13}")
 for e in EXPONENTS:
     for lab, _nu in READINGS:
         c1, c4 = DT_TAB[f"conversion_a{e:+d}_{lab}_U012"], DT_TAB[f"conversion_a{e:+d}_{lab}_U040"]
@@ -542,18 +655,22 @@ for k, v in DT_TAB.items():
 
 # %% [markdown]
 # **The prefactor.** As printed, $8.8533\times10^{3}$ makes the rate at the feed
-# 1.6e4 mol CO/(s·kg$_{cat}$), $10^6$ times the 1.6e-2 of $8.8533\times10^{-3}$; the
+# 1.6e4 mol/(s·kg$_{cat}$), $10^6$ times the 1.6e-2 of $8.8533\times10^{-3}$; the
 # catalyst then consumes whatever mass transfer delivers and the conversion is
 # 99.6 % and 99.9 %, nearly independent of throughput. Only the $10^{-3}$ decade,
-# read as the CO rate, comes near both published values; one decade either way
+# used as a CO rate, comes near both published values; one decade either way
 # misses one of them by tens of points. The rate at the feed, 1.6e-2, is 2.9 times
 # the mean CO rate the 96 % needs (5.4e-3), as it must be: the liquid sits well
 # below the feed partial pressures.
 #
-# **The reading of eq. 1.** As a syngas rate (one third of it CO) the model gives
-# 72.8 % and 24.3 %; as the CO rate, which is how eqs. 19 and 20 use it, 93.3 % and
-# 65.7 %. Neither correction is a fitted number: each is a discrete choice between
-# stated alternatives.
+# **The rate basis.** Used as eqs. 19 and 20 write it, as a CO rate, the model gives
+# 93.5 % and 65.8 %. With the rate as Yates and Satterfield measured it, moles of CO plus
+# H₂, one third of it is CO and the same column converts 73.1 % and 24.3 %. Over
+# Figure 6 the rms deviation is 0.067 with the authors' use and 0.33 with the measured
+# basis. The authors' results are therefore reproduced only with their own reading of
+# the rate, and that reading makes the catalyst three times as active as the
+# measurement it cites. For the reactor itself the lower conversions are the ones that
+# follow from the measured kinetics.
 #
 # ### What the contraction does
 #
@@ -605,16 +722,16 @@ for k, v in CM.items():
     claims.value(k, v, rtol=1e-4)
 
 # %% [markdown]
-# The contraction is worth 3.6 percentage points at $U$ = 0.12 and 6.6 at 0.40:
+# The contraction is worth 3.5 percentage points at $U$ = 0.12 and 6.5 at 0.40:
 # shrinking bubbles rise more slowly and stay longer. The two readings of $\chi$
-# differ by 0.3 and 2.1 points. The concentration reading lands at 63.6 % at $U$ = 0.40,
-# where the paper's productivity implies 63.5 %, and the molar reading at 65.7 %.
-# That match is one number at one velocity, and it comes with an inconsistency:
-# with $\chi = 1 - c/c_{\mathrm{in}}$, eq. 21 is evaluated at a conversion 16.2 points
-# below the large-bubble conversion that actually leaves the column. The page
-# keeps the molar reading, the usual meaning of a conversion and the one
-# $\alpha = -0.648$ "for 100 % syngas conversion" is defined with, and reports the
-# other beside it.
+# differ by 0.3 and 2.1 points. At $\varepsilon_s$ = 0.30 and $U$ = 0.40 the concentration
+# reading gives 63.7 %, where the paper's productivity implies 63.5 %, and the molar
+# reading 65.8 %. Figure 6 does not settle it: on the $\varepsilon_s$ = 0.35 curve the
+# molar reading is within 0.003 and the concentration reading misses by up to 0.023,
+# but over all 27 readings the rms deviations are alike, 0.067 and 0.057. The page keeps
+# the molar reading for its meaning: with $\chi = 1 - c/c_{\mathrm{in}}$, eq. 21 is
+# evaluated at a conversion 16.2 points below the large-bubble conversion that leaves
+# the column, while $\alpha = -0.648$ is defined "for 100% syngas conversion".
 #
 # ### The paper's sensitivity test
 #
@@ -634,18 +751,31 @@ def sensitivity(**over):
 
 
 SE = sensitivity()
-print(f"kLa / 3   : {SE['kla_third_change'] * 100:+.1f} %")
-print(f"kLa x 10  : {SE['kla_tenfold_change'] * 100:+.2f} %")
-print(f"a x 2     : {SE['a_double_change'] * 100:+.1f} %   (paper: +60 %)")
-for k, v in SE.items():
-    claims.value(k, v, rtol=1e-4)
+SP = {f"{k}_printed_D": v for k, v in sensitivity(D_L=D_L_PRINTED).items() if k.startswith("kla")}
+XP = {f"conversion_{UTAG[U]}_printed_D": conv(U, op_kw=dict(D_L=D_L_PRINTED)) for U in (0.12, 0.40)}
+print(f"{'':12s}{'CO 17.2, H2 45.5':>18}{'as printed (H2 17.2, CO 45.5)':>32}")
+print(f"kLa / 3   : {SE['kla_third_change'] * 100:+16.1f} %{SP['kla_third_change_printed_D'] * 100:+30.1f} %")
+print(f"kLa x 10  : {SE['kla_tenfold_change'] * 100:+16.2f} %{SP['kla_tenfold_change_printed_D'] * 100:+30.2f} %")
+_op = Operating(0.40, 0.25)
+_x = {k: solve(0.40, 0.25, op_kw=dict(kla_factor=k), record=False).x for k in (1.0, 1 / 3)}
+print(f"liquid at kLa and kLa / 3: CO {_x[1.0][0]:.3f} -> {_x[1 / 3][0]:.3f}, H2 {_x[1.0][1]:.3f} -> "
+      f"{_x[1 / 3][1]:.3f} of the feed; b p_CO = {_op.b * _x[1.0][0] * _op.to_bar[0]:.1f}, so the "
+      f"rate falls as CO rises")
+print(f"a x 2     : {SE['a_double_change'] * 100:+16.1f} %   (paper: +60 %)")
+print(f"conversion at eps_s = 0.30, U = 0.12 and 0.40, with the printed pair: "
+      f"{XP['conversion_U012_printed_D'] * 100:.1f} % and {XP['conversion_U040_printed_D'] * 100:.1f} %")
+for k, v in {**SE, **SP, **XP}.items():
+    claims.value(k, v, rtol=1e-3 if k.startswith("kla_tenfold") else 1e-4)
 
 # %% [markdown]
 # Doubling $a$ adds 56.9 %, against the paper's 60 %. Ten times the mass transfer
-# adds 0.12 %; a third of it changes the productivity by -6.8 %. The ranking the
-# paper draws, kinetics first, holds; "negligible" holds for the increase, not for
-# the reduction. The conversion comparison above therefore
-# tests the kinetics mainly, and the mass transfer at the level of a few per cent.
+# changes the productivity by -0.01 %, a third of it by +1.2 %: both negligible, as the
+# paper says, and the reactor is kinetically controlled at this condition. The sign of
+# the second follows from the kinetics: $b\,p_{\mathrm{CO}}$ is well above 1, so CO
+# inhibits the rate, and slower transfer lowers CO, the slower molecule, more than H₂. With the diffusivities in the order they are
+# printed, CO the faster molecule, the reduction would give -6.8 %, and the
+# conversions at $\varepsilon_s$ = 0.30 would be 93.3 % and 65.7 %. The conversion
+# comparison above therefore tests the kinetics, and hardly the mass transfer.
 #
 # ### Where the conversion drops to 90 %
 #
@@ -681,11 +811,11 @@ claims.exact("u90_crossings", sum(v is not None for v in U90.values()),
 
 # %% [markdown]
 # At $\varepsilon_s$ = 0.30 the model crosses 90 % at 0.19 m/s and at 0.35 at
-# 0.26 m/s; at 0.20 it never reaches 90 %. That is compatible with the paper's "below
-# 0.3 m/s" but tighter, as it must be for a model that sits 3 points below the
-# paper at low velocity.
+# 0.26 m/s; at 0.20 it never reaches 90 %. The paper's Figure 6 crosses 90 % at 0.16 m/s
+# for 0.30 and at 0.26 m/s for 0.35, so "below 0.3 m/s" is the limit of the most
+# concentrated slurry only.
 #
-# ### Can the dropped liquid outflow close the low-velocity gap?
+# ### Can the dropped liquid outflow explain the misfit?
 #
 # Eqs. 19 and 20 carry a term $A U_L^o c_L$ that removes dissolved syngas with the
 # liquid; Table 1 does not give $U_L^o$. Dissolved syngas that leaves with the
@@ -707,18 +837,18 @@ for t, ul in (("ul001", 0.01), ("ul01", 0.1), ("ul1", 1.0)):
     claims.value(f"liquid_outflow_gain_{t}", LQ[f"liquid_outflow_gain_{t}"], rtol=1e-4)
 
 # %% [markdown]
-# A liquid flowing out as fast as the gas, 0.1 m/s, adds 0.36 percentage points of
-# the 3.0; even 1 m/s adds 1.7. The conversion counts the syngas that leaves dissolved
-# in the liquid as converted, so these gains are upper bounds on what the term can do.
-# The dropped term is not what separates this model from the paper at low velocity,
-# and this page does not identify what does.
+# A liquid flowing out as fast as the gas, 0.1 m/s, adds 0.31 percentage points; even
+# 1 m/s adds 1.6. The conversion counts the syngas that leaves dissolved in the liquid as
+# converted, so these gains are upper bounds on what the term can do. The term can only
+# raise the conversion, and the model already lies above Figure 6: the dropped term does
+# not explain that misfit.
 #
 # ### The diameter exponent of eq. 9
 #
 # The cap makes $\min(D_T, 1) = 1$ at the reactor's 7 m, so $1^{-0.18} = 1$ for any
-# exponent: on the reactor path the $-0.18$ cannot be tested. On the figure path
-# it is live, but every marker is at the one diameter of 0.10 m, so the data fix
-# only the product $C\,D_T^{-0.18}$.
+# exponent: on the reactor path the $-0.18$ cannot be tested. On the Figure 2 path
+# it is live, but every marker is at the one diameter of 0.10 m, so those data fix
+# only the product $C\,D_T^{-0.18}$. The paper's Figure 3 adds a second diameter.
 
 # %%
 def diameter_metrics(**over):
@@ -764,12 +894,36 @@ print(f"with C rescaled the mean deviations move by less than 1e-15 (here {resc:
 claims.bound("holdup_rescaled_C_shift", resc, max=1e-15, basis="identity", structural=True,
              note="all markers at one diameter: only C*D_T^n enters")
 
+# %%
+def holdup_038(dt_exp=PARAMS["dt_exp"], rho_g=FIG["rho_g"], d_t=0.38, **over):
+    """Mean |dev| and mean dev of eq. 9 at Figure 3's 0.38 m markers, eps_s = 0.35.
+
+    ``C`` is rescaled so that ``C * 0.10**n`` keeps the value Figure 2 fixes."""
+    c = PARAMS["C9"] * 0.10 ** (PARAMS["dt_exp"] - dt_exp)
+    h = hydrodynamics(fig3.U_m_s.values, 0.35, d_t=d_t, rho_g=rho_g,
+                      **{"C9": c, "dt_exp": dt_exp, **over})
+    dev = h["eps"] / fig3.eps_total.values - 1.0
+    return float(np.abs(dev).mean()), float(dev.mean())
+
+
+print(f"Figure 3, 0.38 m column, {len(fig3)} markers, C * 0.10^n held at "
+      f"{DM['c_dt_product_0p10m']:.4f}:")
+H038 = {n: holdup_038(n) for n in (-0.18, 0.0, -0.09, -0.36)}
+for n, (mad, bias) in H038.items():
+    print(f"   exponent {n:5.2f}   mean |dev| {mad * 100:5.1f} %   mean dev {bias * 100:+6.1f} %")
+claims.value("holdup_mad_038m", H038[-0.18][0], rtol=1e-6)
+claims.value("holdup_bias_038m_no_exponent", H038[0.0][1], rtol=1e-6)
+claims.value("holdup_bias_038m_double_exponent", H038[-0.36][1], rtol=1e-6)
+
 # %% [markdown]
-# Deleting the exponent leaves the reactor's conversion unchanged, exactly. On the
-# figure path, rescaling $C$ to hold $C\,D_T^{n}$ = 0.454 reproduces the figure with
-# any exponent. Between the two the exponent is live and untested: eq. 9 at a
-# 0.10 m column gives $\varepsilon_b$ 1.514 times the 7 m reactor's at the same
-# $(U, \varepsilon_s)$ and moves the $U$ = 0.40 conversion from 65.7 % to 60.6 %.
+# Deleting the exponent leaves the reactor's conversion unchanged, exactly. Figure 2
+# alone cannot separate $C$ from the exponent: rescaling $C$ to hold $C\,D_T^{n}$ = 0.454
+# reproduces it with any exponent. **Figure 3 can.** In its 0.38 m column at
+# $\varepsilon_s$ = 0.35 eq. 9 is within 2.1 % of the markers on average, while the same
+# $C\,D_T^{n}$ with no exponent is 26 % too high and with twice the exponent 17 % too low.
+# Between 0.38 m and the 1 m cap the exponent is an extrapolation of these data, and it
+# matters: eq. 9 at a 0.10 m column gives $\varepsilon_b$ 1.514 times the 7 m reactor's
+# at the same $(U, \varepsilon_s)$ and moves the $U$ = 0.40 conversion from 65.8 % to 60.6 %.
 #
 # ## Validation
 #
@@ -792,16 +946,17 @@ def ladder(U, cap=None, ns=NS, cells=lambda n: n, **col_kw):
                                            **col_kw).syngas_conversion(), ns)
 
 
+U_ORD = (0.30, 0.40)     # velocities whose exit still depends on the profile
 ODE = {U: reactor_ode(Operating(U, 0.30)) for U in U_LIST}
 LAD = {U: ladder(U) for U in U_LIST}
 
 
 def order_metrics(lad):
     """Smallest and largest observed order and the finest difference over round-off,
-    over U = 0.20, 0.30, 0.40 (at 0.12 the exit is equilibrated with the liquid)."""
-    orders = np.concatenate([np.asarray(lad[U]["orders"]) for U in (0.20, 0.30, 0.40)])
+    over ``U_ORD`` (at 0.12 and 0.20 the exit is nearly equilibrated with the liquid)."""
+    orders = np.concatenate([np.asarray(lad[U]["orders"]) for U in U_ORD])
     fin = [abs(lad[U]["values"][-1] - lad[U]["values"][-2]) / (EPS * abs(lad[U]["values"][-1]))
-           for U in (0.20, 0.30, 0.40)]
+           for U in U_ORD]
     return dict(conversion_order_min=orders.min(), conversion_order_max=orders.max(),
                 conversion_finest_over_roundoff=min(fin))
 
@@ -814,7 +969,7 @@ def grid_metrics(lad, ode):
     out["pymrm_vs_ode_n1600"] = max(abs(np.asarray(lad[U]["values"])[NS.index(N_REP)]
                                         - ode[U]["syngas_conversion"]) for U in U_LIST)
     out["richardson_vs_ode"] = max(abs(lad[U]["extrapolated"] - ode[U]["syngas_conversion"])
-                                   for U in (0.20, 0.30, 0.40))
+                                   for U in U_ORD)
     return out
 
 
@@ -824,19 +979,19 @@ for U in U_LIST:
     print(f"   {U:5.2f}" + "".join(f"{v:11.7f}" for v in LAD[U]["values"])
           + f"{ODE[U]['syngas_conversion']:13.9f}")
 print("   observed orders (successive triples):")
-for U in (0.20, 0.30, 0.40):
+for U in U_ORD:
     print(f"   {U:5.2f}  " + "  ".join(f"{o:.3f}" for o in LAD[U]["orders"]))
 print(f"orders between {GM['conversion_order_min']:.3f} and {GM['conversion_order_max']:.3f}, "
       f"approaching 1 from above; the finest difference is at least "
       f"{GM['conversion_finest_over_roundoff']:.1e} times its round-off")
 print(f"U = 0.12: the conversion changes by less than 1e-11 over the ladder "
       f"(here {GM['grid_dependence_U012']:.1e}): the large bubbles leave in equilibrium "
-      f"with the liquid, whatever the profile")
+      f"with the liquid, whatever the profile; at 0.20 nearly so, and no order is read there")
 print(f"pymrm on {N_REP} cells against the ODE route: {GM['pymrm_vs_ode_n1600']:.2e} worst (U = 0.40)")
 print(f"Richardson limit of the finest triple against the ODE route: below 1e-7 "
       f"(here {GM['richardson_vs_ode']:.1e})")
 claims.bound("conversion_order_min", GM["conversion_order_min"], min=0.95, basis="theory",
-             note="first-order upwind, every triple at U = 0.20, 0.30, 0.40")
+             note="first-order upwind, every triple at U = 0.30 and 0.40")
 claims.bound("conversion_order_max", GM["conversion_order_max"], max=1.6, basis="theory",
              note="pre-asymptotic triples approach 1 from above")
 claims.bound("conversion_finest_over_roundoff", GM["conversion_finest_over_roundoff"],
@@ -911,8 +1066,8 @@ claims.exact("balance_blind_to_contraction", int(sum(ident)), structural=True,
 # flag ignored, Newton stopped early, a root scan stopped short, a grid ladder
 # whose finest rung is not refined and an order study that includes the equilibrated
 # $U$ = 0.12 exit. A transposed catalyst density is also a transcription row. The
-# row for the other reading of eq. 21 is a comparison, not a defect: it shows which
-# claims depend on the reading.
+# rows for the other reading of eq. 21 and for the printed order of the diffusivities
+# are comparisons: they show which claims depend on them.
 
 # %%
 def reactor_claims(op_kw=None, **col_kw):
@@ -958,6 +1113,28 @@ run_row(row, decade_table(record=False, kla_large=0.05))
 brk(row, "grid_dependence_U012", float(np.max(np.abs(np.diff(observed_orders(
     lambda n: solve(0.12, n=n, op_kw=dict(kla_large=0.05), record=False).syngas_conversion(),
     NS)["values"])))))
+row = "a 8.8533e-3 -> 8.5833e-3 (a_pre)"
+run_row(row, fig6_claims(fig6_dev(a_pre=8.5833e-3)))
+run_row(row, fig6_alternatives(a_pre=8.5833e-3))
+run_row(row, {f"conversion_{UTAG[U]}_printed_D":
+              conv(U, op_kw=dict(D_L=D_L_PRINTED, a_pre=8.5833e-3), record=False) for U in (0.12, 0.40)})
+run_row(row, {f"{k}_printed_D": v for k, v in
+              sensitivity(D_L=D_L_PRINTED, a_pre=8.5833e-3).items() if k.startswith("kla")})
+row = "D_L as printed, CO and H2 swapped (D_L)"
+run_row(row, reactor_claims(dict(D_L=D_L_PRINTED)))
+run_row(row, fig6_claims(fig6_dev(D_L=D_L_PRINTED)))
+brk("Table V's a at 240 C, 75.76, read for 220 C (a)", "a_from_yates_table_v",
+    table_v_prefactor(75.76))
+row = "Figure 6 crossing read at 0.89 (level)"
+for es in (0.30, 0.35):
+    brk(row, f"fig6_u90_eps_s_{F6TAG[es]}", fig6_u90(es, level=0.89))
+brk("Figure 6 read on the eps_s = 0.25 curve (eps_s)", "fig6_reading_eps_s_030_U012",
+    fig6_reading(0.12, eps_s=0.25))
+row = "0.38 m markers evaluated at the reactor's gas density, 7 kg/m3 (rho_g)"
+brk(row, "holdup_mad_038m", holdup_038(rho_g=PARAMS["rho_g"])[0])
+brk(row, "holdup_bias_038m_no_exponent", holdup_038(0.0, rho_g=PARAMS["rho_g"])[1])
+brk(row, "holdup_bias_038m_double_exponent", holdup_038(-0.36, rho_g=PARAMS["rho_g"])[1])
+brk("0.38 m markers evaluated at 0.10 m (d_t)", "holdup_mad_038m", holdup_038(d_t=0.10)[0])
 row = "inert 0.05 -> 0.50 (inert)"
 brk(row, "paper_implied_conversion_U012", implied_conversion(PAPER["prod_U012"], 0.12, inert=0.5))
 brk(row, "paper_implied_conversion_U040", implied_conversion(PAPER["prod_U040"], 0.40, inert=0.5))
@@ -987,7 +1164,7 @@ brk("newton stopped after 2 iterations (maxfev)", "newton_residual_worst",
 for step, ns_w, cells_w in ((2 ** 0.5, NS, lambda n: round((200 * n) ** 0.5)),
                             (4, (25, 50, 100, 200), lambda n: n * n // 25)):
     row = f"cells grow by {step:.3g} per rung, orders read with ratio 2 (cells)"
-    om = order_metrics({U: ladder(U, ns=ns_w, cells=cells_w) for U in (0.20, 0.30, 0.40)})
+    om = order_metrics({U: ladder(U, ns=ns_w, cells=cells_w) for U in U_ORD})
     brk(row, "conversion_order_min", om["conversion_order_min"])
     brk(row, "conversion_order_max", om["conversion_order_max"])
 row = f"finest rung solved on n = {NS[-2]} again (cap)"
@@ -1061,8 +1238,8 @@ display(Markdown(
     "The advective form, which drops $c\\,d(U-U_{df})/dz$, breaks the syngas balance and "
     f"moves the $U$ = 0.40 conversion from {X030[0.40] * 100:.1f} % to {x_adv * 100:.1f} %. "
     "With no outlet condition no gas leaves the large bubbles by convection; `newton` "
-    f"still converges at $U$ = 0.12, to {x_none12 * 100:.1f} %, nearer the paper than the "
-    "correct model and for the wrong reason, and "
+    f"still converges at $U$ = 0.12, to {x_none12 * 100:.1f} %, a plausible number for "
+    "the wrong reason, and "
     + ("fails at 0.40. " if np.isnan(x_none40) else f"gives {x_none40 * 100:.1f} % at 0.40. ")
     + "The balance and the CO/H₂ equality stay inside their bounds under every "
     "transcription row (they are identities) and fail only on the formula defects. Three "
@@ -1080,25 +1257,26 @@ display(Markdown(
 # velocity of eq. 21. The syngas balance closes to round-off on every solve, and the
 # finite-volume conversion converges at first order to an independent ODE route.
 #
-# **Two printed constants localised against the paper's own numbers.** The
-# prefactor as printed is $10^6$ too large, and the rate labelled CO + H₂ enters the
-# balances as the CO rate. Each is a discrete choice between stated alternatives,
-# and the decade table shows what each gives. The paper's productivities fix the
-# feed basis independently of the model, and its sensitivity test (doubling $a$:
-# +56.9 % here, +60 % in the paper) supports the kinetics.
+# **What the paper's numbers rest on.** The prefactor as printed is $10^6$ too large;
+# Krishna and Sie (2000) print the right one, and the decade table shows that the
+# reactor confirms it. The rate that Yates and Satterfield measured as moles of CO plus
+# H₂ enters eqs. 19 and 20 as moles of CO. The page computes the reactor both ways, so
+# the difference between the authors' conversions and those of the measured rate is a
+# number, not a remark. The sensitivity test (doubling $a$: +56.9 % here, +60 % in the
+# paper) supports the kinetics.
 #
 # **What eq. 21's conversion has to be.** Read as a molar conversion the
-# contraction is self-consistent; read as a concentration ratio it lands nearer the
-# paper's 63 % at $U$ = 0.40 and is inconsistent with its own exit by 16.2 points.
-# Both are on the page.
+# contraction is self-consistent; read as a concentration ratio it is inconsistent with
+# its own exit by 16.2 points. The paper's results do not decide between them.
 #
 # **What is not established.** The reactor is never compared with a measurement:
-# no commercial slurry column data are public and the paper reports none, so every
-# conversion is checked against the authors' own simulation output. The 3-point
-# gap at $U$ = 0.12 is not closed, and the dropped liquid outflow is not its cause.
-# The holdup is tested in a 0.10 m column at ambient pressure while the reactor
-# runs at 7 m and 30 bar, so eq. 11's pressure factor and the $D_T$ cap are used
-# outside anything tested here. Axial dispersion in the slurry is assumed away.
+# the paper compares with none, so every conversion is checked against the authors' own
+# simulation output. The model lies above their Figure 6 by an amount that grows as the
+# solids fraction falls, and the cause is not identified.
+# The holdup is compared with measurements in 0.10 m and 0.38 m columns at ambient
+# pressure, to which the correlation was fitted, while the reactor runs at 7 m and
+# 30 bar: eq. 11's pressure factor and the $D_T$ cap are used outside anything tested
+# here. Axial dispersion in the slurry is assumed away.
 #
 # ## Reuse
 #
@@ -1117,9 +1295,11 @@ display(Markdown(
 # interchangeable.
 #
 # **Before changing `d_t`:** at and above 1 m the cap makes the exponent inert, so a
-# 7 m and a 1.5 m column are the same here; below 1 m the exponent is live and
-# nothing on this page tests it. Check it against a source that measured more than
-# one diameter.
+# 7 m and a 1.5 m column are the same here. Below 1 m the exponent is live; Figure 3
+# supports it between 0.10 and 0.38 m, and from there to 1 m it is an extrapolation.
+#
+# **The solids fraction** must stay below 0.3857, where eq. 7 brings the small-bubble
+# holdup to zero; `hydrodynamics` raises a `ValueError` above that.
 #
 # **`SlurryColumn` is the reusable pymrm piece**: a plug-flow phase whose velocity
 # depends on its own composition, exchanging with lumped phases, in one Newton
@@ -1133,9 +1313,14 @@ display(Markdown(
 #   convection; the solve can still converge to a plausible conversion.
 # - Read eq. 21's conversion as molar, $s = (1+\alpha)/(1+\alpha r)$.
 #
+# **For a design with the Yates-Satterfield catalyst** pass `nu=(1/3, 2/3)`
+# (`NU_MEASURED` in `model.py`): the default `nu=(1, 2)` reproduces the paper, not the
+# measured rate (see [`C2.7`](../C2.7-yates-satterfield-fischer-tropsch/)).
+#
 # **To adapt it:** replace `rate` and `kinetics`, set the solubilities,
 # diffusivities, `inert` and `alpha` for the feed; the reactor geometry is `DT` and
-# `H` in `PARAMS`.
+# `H` in `PARAMS`. Change `rho_g` together with `P`: the gas density sets the
+# small-bubble holdup and does not follow the pressure by itself.
 #
 # **Related pages.** [`F1.4`](../F1.4-krishna-ellenberger-holdup/) (the holdup
 # correlation this consumes), [`E2.1`](../E2.1-kunii-levenspiel-bubbling-bed/) (a
@@ -1146,26 +1331,43 @@ display(Markdown(
 # bubble column slurry reactor for Fischer–Tropsch synthesis*, Catalysis Today
 # **52**(2-3) 279–289 (1999),
 # [doi:10.1016/S0920-5861(99)00082-6](https://doi.org/10.1016/S0920-5861(99)00082-6).
+# The kinetics are from Yates, I. C. and Satterfield, C. N., Energy & Fuels **5**,
+# 168–173 (1991), [doi:10.1021/ef00025a029](https://doi.org/10.1021/ef00025a029); the
+# right prefactor and diffusivities are printed in Krishna, R. and Sie, S. T., Fuel
+# Processing Technology **64**, 73–105 (2000),
+# [doi:10.1016/S0378-3820(99)00128-9](https://doi.org/10.1016/S0378-3820(99)00128-9); the
+# holdup correlations are fitted in Krishna, R. et al., AIChE Journal **43**, 311–316
+# (1997), [doi:10.1002/aic.690430204](https://doi.org/10.1002/aic.690430204).
 
 # %%
 # Numbers stated in the Markdown cells, each checked against its claim.
-PROSE = [("93.3 %", "conversion_U012"), ("65.7 %", "conversion_U040"),
+PROSE = [("93.5 %", "conversion_U012"), ("65.8 %", "conversion_U040"),
          ("96.3 %", "paper_implied_conversion_U012"), ("63.5 %", "paper_implied_conversion_U040"),
-         ("3.0 %", "gap_implied_U012"), ("2.2 %", "gap_implied_U040"),
+         ("8.852e-3", "a_from_yates_table_v"),
          ("1.6e4", "rate_feed_printed"), ("1.6e-2", "rate_feed_corrected"),
          ("5.4e-3", "rate_needed_U012"), ("2.9", "rate_feed_over_needed"),
          ("99.6 %", "conversion_a+3_CO_U012"), ("99.9 %", "conversion_a+3_CO_U040"),
-         ("72.8 %", "conversion_a-3_syngas_U012"), ("24.3 %", "conversion_a-3_syngas_U040"),
+         ("73.1 %", "conversion_a-3_syngas_U012"), ("24.3 %", "conversion_a-3_syngas_U040"),
+         ("0.003", "fig6_absdev_max_eps_s_035"),
+         ("0.018", "fig6_dev_min_eps_s_030"), ("0.039", "fig6_dev_max_eps_s_030"),
+         ("0.044", "fig6_dev_min_eps_s_025"), ("0.082", "fig6_dev_max_eps_s_025"),
+         ("0.089", "fig6_dev_min_eps_s_020"), ("0.135", "fig6_dev_max_eps_s_020"),
+         ("0.067", "fig6_rms"), ("0.33", "fig6_rms_measured_rate"),
+         ("0.023", "fig6_absdev_max_eps_s_035_concentration"), ("0.057", "fig6_rms_concentration"),
+         ("0.16", "fig6_u90_eps_s_030"), ("0.26", "fig6_u90_eps_s_035"),
          ("0.318", "products_per_syngas"),
-         ("3.6 %", "contraction_worth_U012"), ("6.6 %", "contraction_worth_U040"),
+         ("3.5 %", "contraction_worth_U012"), ("6.5 %", "contraction_worth_U040"),
          ("0.3 %", "reading_gap_U012"), ("2.1 %", "reading_gap_U040"),
-         ("63.6 %", "conversion_concentration_reading_U040"),
+         ("63.7 %", "conversion_concentration_reading_U040"),
          ("16.2 %", "concentration_reading_chi_gap_U040"),
-         ("56.9 %", "a_double_change"), ("0.12 %", "kla_tenfold_change"),
-         ("-6.8 %", "kla_third_change"),
+         ("56.9 %", "a_double_change"), ("-0.01 %", "kla_tenfold_change"),
+         ("1.2 %", "kla_third_change"), ("-6.8 %", "kla_third_change_printed_D"),
+         ("93.3 %", "conversion_U012_printed_D"), ("65.7 %", "conversion_U040_printed_D"),
          ("0.19", "u90_eps_s_030"), ("0.26", "u90_eps_s_035"),
-         ("0.36 %", "liquid_outflow_gain_ul01"), ("1.7 %", "liquid_outflow_gain_ul1"),
+         ("0.31 %", "liquid_outflow_gain_ul01"), ("1.6 %", "liquid_outflow_gain_ul1"),
          ("0.454", "c_dt_product_0p10m"), ("1.514", "eps_b_ratio_0p10m_to_7m"),
+         ("2.1 %", "holdup_mad_038m"), ("26 %", "holdup_bias_038m_no_exponent"),
+         ("-17 %", "holdup_bias_038m_double_exponent"),
          ("60.6 %", "conversion_U040_dt010")]
 for _lit, _name in PROSE:   # a "%" literal on a points quantity reads as percentage points
     claims.says(_lit, _name)
