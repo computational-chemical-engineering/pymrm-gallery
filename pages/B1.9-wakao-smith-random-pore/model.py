@@ -13,7 +13,7 @@ from math import comb
 import numpy as np
 import scipy.sparse as sp
 from scipy.ndimage import label
-from scipy.optimize import minimize_scalar
+from scipy.optimize import minimize, minimize_scalar
 from scipy.sparse.linalg import cg
 
 from pymrm import construct_convflux_upwind_int, construct_div, construct_grad, newton
@@ -62,6 +62,10 @@ class Config:
     cubes_eps_a: float | None = None  # macroporosity of the cubes of D1
     m_fem: tuple = (2, 4)
     m_fv: tuple = (1, 3, 5)
+    seeds_fine: tuple = (0, 1)  # samples of D1 that also get the finest finite-volume mesh
+    N_alt: int = 21  # grains per side of the network in the other readings
+    other_runs: tuple = ("D2", "D3", "D4", "D5", "D6")  # runs of pellet D with an upper bound in one sample
+    flip_dki: tuple = (1.5, 1.6)  # factors on D_ki that bracket the change of the verdict in D1
     span_eps: tuple = ()  # (pellet, macroporosity) pairs that replace Table 1 in the spanning test
 
 
@@ -230,7 +234,7 @@ def cross_macro_series(q, lo=1.0, hi=12.0):
     return one_root(lambda P: terms(q, P=P)[0] - terms(q, P=P)[2], lo, hi)
 
 
-# --- studies on the tables (R1 to R4, R8) -------------------------------------------------------
+# --- studies on the tables (R1 to R4, R7) -------------------------------------------------------
 
 def half_units(column):
     """Half a unit in the last printed place of a column read as strings."""
@@ -346,6 +350,28 @@ def study_power(cfg, t):
     return out
 
 
+def micro_power(r, cfg):
+    """Power of eps_i/(1 - eps_a) in D_i with the smallest rms without a series path, and that rms."""
+    a, b, _ = terms(r)
+    x = r.ei / (1 - r.ea)
+    return scanned_min(lambda q: rms(np.log((a * r.ea ** (cfg.m_noseries - 2) + b * x ** (q - 2)) / r.observed)), 0.8, 2.8)
+
+
+def free_fit(r, model, x0):
+    """Smallest rms of ``model(terms, x0)`` when the micropore diffusivity is fitted with it.
+
+    ``model(runs_terms, x)`` returns the group; the second unknown is the logarithm of the factor on D_ki.
+    Returns (x, factor, rms).
+    """
+    def f(z):
+        q = replace(r, Dki=np.exp(z[1]) * r.Dki)
+        return rms(np.log(model(q, z[0]) / r.observed))
+    o = minimize(f, (x0, 0.2), method="Nelder-Mead", options=dict(xatol=1e-9, fatol=1e-13, maxiter=8000))
+    if not o.success:
+        raise RuntimeError(o.message)
+    return float(o.x[0]), float(np.exp(o.x[1])), float(o.fun)
+
+
 def study_series(cfg, t):
     """R3: the size of the series term, and what replaces it when it is left out."""
     R = {k: make_runs(t["t1"], t["t2"], cfg, k) for k in READINGS}
@@ -362,6 +388,22 @@ def study_series(cfg, t):
     k, out["noseries_Dki_rms"] = scanned_min(
         lambda u: rms(np.log(sum(terms(replace(r, Dki=np.exp(u) * r.Dki))[:2]) / r.observed)), -1.0, 1.5)
     out["noseries_Dki_factor"] = np.exp(k)
+    out["noseries_micropower"], out["noseries_micropower_rms"] = micro_power(r, cfg)
+
+    def powered(series):
+        def model(q, m):
+            a_, b_, c_ = terms(q)
+            return a_ * q.ea ** (m - 2) + b_ + series * c_
+        return model
+
+    out["noseries_Dki_m"], out["noseries_Dki_m_factor"], out["noseries_Dki_m_rms"] = free_fit(r, powered(0.0), 2.0)
+    out["series_Dki_m"], out["series_Dki_m_factor"], out["series_Dki_m_rms"] = free_fit(r, powered(cfg.series), 2.0)
+
+    def weighted(q, s):
+        a_, b_, c_ = terms(q)
+        return a_ + b_ + s * cfg.series * c_
+
+    out["mult_free"], out["mult_free_Dki"], out["mult_free_rms"] = free_fit(r, weighted, 0.5)
     return out
 
 
@@ -394,7 +436,7 @@ def study_macro_series(cfg, t):
 
 
 def study_bulk(cfg, t):
-    """R8: D_e/D_AB when no pore has a Knudsen resistance, and the tortuosity it implies."""
+    """R7: D_e/D_AB when no pore has a Knudsen resistance, and the tortuosity it implies."""
     p, out = t["t1"], {}
     for _, q in p.iterrows():
         F = joint(q.eps_a, 1.0, (q.eps_i / (1 - q.eps_a)) ** 2, cfg.series)
@@ -500,7 +542,7 @@ def study_pellet(cfg, t):
     return out
 
 
-# --- random grains in three dimensions (R6, R7) -------------------------------------------------
+# --- random grains in three dimensions (R6, R8) -------------------------------------------------
 
 def grains(n, eps, seed):
     """Boolean (n, n, n) array with round(eps n^3) macropore grains at random places."""
@@ -538,14 +580,14 @@ class Box:
         inner = 2 * a * b / (a + b) if mean == "harmonic" else (a + b) / 2
         return np.moveaxis(np.concatenate([D[:1], inner, D[-1:]]), 0, ax).ravel()
 
-    def conductivity(self, D, lateral=1.0, mean="harmonic", field=False):
+    def conductivity(self, D, lateral=1.0, mean="harmonic", field=False, rtol=1e-9):  # codehealth: allow params -- the relative residual differs between network and cubes
         """Flux times (planes - 1) per unit area and unit drop, from the dissipation of the solution."""
         K = [self.faces(D, ax, mean) * (lateral if ax else 1.0) for ax in range(3)]
         A = b = 0
         for k, (grad, div, g0) in zip(K, self.ops):
             A = A - div @ (sp.diags_array(k, format="csc") @ grad)
             b = b + div @ (k * g0)
-        u = solve_spd(A, b)
+        u = solve_spd(A, b, rtol)
         flux = sum((k * (grad @ u + g0) ** 2).sum() for k, (grad, _, g0) in zip(K, self.ops))
         k = float(flux / (self.shape[1] * self.shape[2]) * (self.shape[0] - 1))
         if not field:
@@ -555,9 +597,9 @@ class Box:
         return k, full
 
 
-def solve_spd(A, b):
-    """Conjugate gradients with diagonal scaling to a relative residual of 1e-9."""
-    x, info = cg(A, b, rtol=1e-9, atol=0.0, M=sp.diags_array(1 / A.diagonal(), format="csc"), maxiter=50000)
+def solve_spd(A, b, rtol=1e-9):
+    """Conjugate gradients with diagonal scaling to a relative residual of ``rtol``."""
+    x, info = cg(A, b, rtol=rtol, atol=0.0, M=sp.diags_array(1 / A.diagonal(), format="csc"), maxiter=50000)
     if info:
         raise RuntimeError(f"conjugate gradients stopped with info = {info}")
     return x
@@ -585,7 +627,7 @@ def joint_mean(n, eps, seed, ratio):
 def cubes_fv(n, eps, seed, ratio, m, mean="harmonic"):  # codehealth: allow params -- one sample of the cache key
     """Resolved cubes by finite volumes, ``m`` (odd) cells per grain edge: a lower bound with harmonic faces."""
     D = refine(np.where(grains(n, eps, seed), 1.0, ratio), m, (m - 1) // 2)
-    return box(D.shape).conductivity(D, 1.0, mean)
+    return box(D.shape).conductivity(D, 1.0, mean, rtol=1e-6)
 
 
 @lru_cache(maxsize=None)
@@ -606,7 +648,7 @@ def cubes_fem(n, eps, seed, ratio, m):  # codehealth: allow params -- one sample
     u, free = np.zeros(nodes.size), nodes[1:-1].ravel()
     u[nodes[0].ravel()] = 1.0
     Af = A[:, free]
-    u[free] = solve_spd(Af[free], -(Af.T @ u))
+    u[free] = solve_spd(Af[free], -(Af.T @ u), 1e-6)
     return float(u @ (A @ u) / (D.shape[1] * D.shape[2]) * D.shape[0])
 
 
@@ -629,9 +671,9 @@ def study_network(cfg, t):
         r = make_runs(t["t1"], t["t2"], cfg, reading)
         rat, F, ln = ratio_of(r), sum(terms(r)), []
         w = joint(r.ea, 1.0, rat)
-        n_s = cfg.seeds if reading == "base" else cfg.seeds_alt
-        k = np.array([[network(cfg.N, e, s, q, cfg.lateral, cfg.faces) for s in range(n_s)] for e, q in zip(r.ea, rat)])
-        ub = np.array([[joint_mean(cfg.N, e, s, q) for s in range(n_s)] for e, q in zip(r.ea, rat)])
+        n_s, N = (cfg.seeds, cfg.N) if reading == "base" else (cfg.seeds_alt, min(cfg.N, cfg.N_alt))
+        k = np.array([[network(N, e, s, q, cfg.lateral, cfg.faces) for s in range(n_s)] for e, q in zip(r.ea, rat)])
+        ub = np.array([[joint_mean(N, e, s, q) for s in range(n_s)] for e, q in zip(r.ea, rat)])
         ln = np.log(k.mean(1) / w * F / r.observed)
         rows[reading] = dict(rms=rms(ln), ratio=k.mean(1) / w, margin=(1 - k / ub).min(), over_obs=np.exp(ln),
                              sd=k.std(axis=1) / k.mean(1), n=k.size)
@@ -652,7 +694,9 @@ def study_lateral(cfg, t, factors=(0.0, 0.1, 1.0, 10.0, 100.0)):
     up, k = joint_mean(21, e, 0, rat), {}
     for lam in (*factors, cfg.lateral_test):
         k[lam] = network(21, e, 0, rat, lam)
-    return {"lateral": k, "lateral_mean": up, "lateral_formula": joint(e, 1.0, rat),
+    D = np.where(grains(21, e, 0), 1.0, rat)
+    planes_ = 1 / np.mean(1 / (2 * D[:-1] * D[1:] / (D[:-1] + D[1:])).mean(axis=(1, 2)))
+    return {"lateral": k, "lateral_planes": float(planes_), "lateral_planes_gap": float(planes_ / k[cfg.lateral_test] - 1), "lateral_mean": up, "lateral_formula": joint(e, 1.0, rat),
             "lateral_series": 1 / (e + (1 - e) / rat), "c14_gap": abs(k[cfg.lateral_test] / up - 1),
             "lateral_zero": k.get(0.0)}
 
@@ -680,7 +724,7 @@ def cube_case(cfg, t, name="table"):
 
 
 def study_cubes(cfg, t):
-    """R7: lower and upper bounds for resolved random cubes in run D1 against the measured flux."""
+    """R8: lower and upper bounds for resolved random cubes in run D1 against the measured flux."""
     out, n = {}, cfg.N_cubes
     e, rat, meas = cube_case(cfg, t)
     up = {m: np.array([cubes_fem(n, e, s, rat, m) for s in cfg.seeds_cubes]) for m in cfg.m_fem}
@@ -696,16 +740,46 @@ def study_cubes(cfg, t):
     out["c15_worst_mean"] = max([top.mean()] + [v.mean() for v in other.values()])
     out["c15_worst_sample"] = max([top.max()] + [v.max() for v in other.values()])
     if cfg.m_fv:
-        lo = {m: np.array([cubes_fv(n, e, s, rat, m, cfg.faces) for s in cfg.seeds_cubes]) for m in cfg.m_fv}
-        chain = [lo[m] for m in sorted(cfg.m_fv)] + [up[m] for m in sorted(cfg.m_fem, reverse=True)]
-        out.update(cubes_low=lo, low_mean=(lo[max(cfg.m_fv)] / meas).mean(),
-                   c16_gap=min((b / a - 1).min() for a, b in zip(chain[:-1], chain[1:])))
+        finest = max(cfg.m_fv)
+        lo = {m: np.array([cubes_fv(n, e, s, rat, m, cfg.faces) for s in cfg.seeds_cubes
+                           if m < finest or s in cfg.seeds_fine]) for m in cfg.m_fv}
+        upper = [up[m] for m in sorted(cfg.m_fem, reverse=True)]
+        steps = []
+        for i, s in enumerate(cfg.seeds_cubes):
+            chain = [lo[m][cfg.seeds_fine.index(s) if m == finest else i] for m in sorted(cfg.m_fv)
+                     if m < finest or s in cfg.seeds_fine] + [u[i] for u in upper]
+            steps += [b / a - 1 for a, b in zip(chain[:-1], chain[1:])]
+        out.update(cubes_low=lo, low_mean=(lo[finest] / meas).mean(), c16_gap=min(steps))
+    return out
+
+
+def study_cube_runs(cfg, t):
+    """R8: the upper bound over the measured flux in one sample, for other runs of pellet D and changed D_i.
+
+    The sample is the one of D1 with the highest bound.
+    """
+    e, rat, _ = cube_case(cfg, t)
+    n, m = cfg.N_cubes, max(cfg.m_fem)
+    seed = cfg.seeds_cubes[int(np.argmax([cubes_fem(n, e, s, rat, m) for s in cfg.seeds_cubes]))]
+    r = make_runs(t["t1"], t["t2"], cfg)
+
+    def over(name, factor=1.0, power=2.0):
+        q = one(r, name)
+        a, b = replace(q, Dki=q.Dki * factor).diffusivities(q.y_mean)
+        meas = float(joint(q.ea, 1.0, float(ratio_of(q))) * q.observed / sum(terms(q)))
+        return cubes_fem(n, float(q.ea), seed, float(b / a * (q.ei / (1 - q.ea)) ** (power - 2)), m) / meas
+
+    out = {"cube_other": {k: over(k) for k in cfg.other_runs}, "cube_seed": seed}
+    out.update({f"cube_{k}": v for k, v in out["cube_other"].items()})
+    if cfg.flip_dki:
+        out["cube_dki_below"], out["cube_dki_above"] = (over("D1", f) for f in cfg.flip_dki)
+        out["cube_power"] = over("D1", power=micro_power(r, cfg)[0])
     return out
 
 
 STUDIES = {"data": study_data, "score": study_score, "power": study_power, "series": study_series, "routes": study_routes, "ten percent": study_ten_percent, "macro series": study_macro_series, "bulk": study_bulk,
            "pellet": study_pellet, "network": study_network, "lateral": study_lateral, "span": study_span,
-           "cubes": study_cubes, "netcheck": lambda cfg, t: study_netcheck(cfg, t)}
+           "cubes": study_cubes, "cube runs": study_cube_runs, "netcheck": lambda cfg, t: study_netcheck(cfg, t)}
 
 
 def run(cfg, names, t):
