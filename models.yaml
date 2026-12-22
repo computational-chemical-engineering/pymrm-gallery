@@ -6724,13 +6724,13 @@ models:
       compared with his earlier one for nine gas pairs (H2/O2 and He/O2 have no present
       bound, CO2/N2 and N2/CH4 no prior one). Most of the rise sits in the front factor k
       (median share 0.98 at each pair's mean selectivity), but the share depends on where it
-      is read: for He/H2 and H2/CO2 it runs 0.56 to 1.03 at the selectivities of his own
-      Table 13. The two lines are near-parallel for 6 of the nine pairs. The selectivity gain
+      is read: for H2/CO2 it is 0.56 at one selectivity of his own Table 13 and 1.39 at the
+      pair's mean selectivity. The two lines are near-parallel for 6 of the nine pairs. The selectivity gain
       at fixed permeability puts the paper's three "significant" pairs on top at every
       evaluation point inside the permeability range all nine pairs share (third-to-fourth
       gap 0.011 to 0.111 decades), and dlog k does not. It does not reproduce the rest:
-      H2/CO2, the only pair called "minor", comes between place 4 and place 9. The distance
-      between the lines at right angles in the log-log plot gives the same top three, so the
+      H2/CO2, the only pair the Conclusions call "minor", comes between place 4 and place 9. The distance
+      between the lines at right angles in the log-log plot (equal scales on both axes) gives the same top three, so the
       test does not show which measure Robeson used. The two H2/CO2 bounds, drawn crossing in
       the paper's Fig. 10, cross at alpha = 37.47 on the Table 12 constants, inside the
       paper's own data range, and at 17.9 when a covering line replaces the printed 2008

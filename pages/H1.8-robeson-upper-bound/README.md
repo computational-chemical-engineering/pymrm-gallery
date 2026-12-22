@@ -7,19 +7,22 @@ The prior bounds are read from this paper's restatement of Robeson (1991) and
 Robeson et al. (1994). The digits of the nine 1991 pairs were compared with
 machine-read text of that paper; the 1994 paper was not consulted.
 
-**Robeson's 2008 upper bound for homogeneous polymer membranes can be compared
-with his earlier one for nine gas pairs. Most of the rise sits in the front
-factor $k$ (median share 0.98 <!-- claim: front_factor_share_median --> at each
-pair's mean selectivity), but the share depends on where it is read: for He/H2
-and H2/CO2 it runs from 0.56 <!-- claim: v2_kshare_min --> to
-1.03 <!-- claim: v2_kshare_max --> at the selectivities of his own Table 13. The
+**Robeson's 2008 upper bound, the line $P = k\alpha^n$ above which almost no
+homogeneous polymer membrane lies in a plot of selectivity against permeability,
+can be compared with his earlier one for nine gas pairs. Most of the rise sits in
+the front factor $k$ (median share 0.98 <!-- claim: front_factor_share_median -->
+at each pair's mean selectivity), but the share depends on where it is read: for
+H2/CO2 it is 0.56 <!-- claim: v2_kshare_h2co2_13a --> at one selectivity of his
+own Table 13 and 1.39 <!-- claim: h2co2_share_gm --> at the pair's mean
+selectivity. The
 three helium pairs he calls "significant" come out on top when the gain is
 measured in selectivity at fixed permeability, a test that does not single out
 one measure. For H2/CO2 the two lines cross, at $\alpha =$
 37.5 <!-- claim: h2co2_crossing_alpha --> on the Table 12 constants, so above
 that selectivity the 2008 line is the lower one. The line is a dated reference
 drawn by eye, not a limit: 19 <!-- claim: points_above_present_bound --> of the
-117 <!-- claim: points_total --> films he tabulates beside it lie above it.**
+117 <!-- claim: points_total --> data points he tabulates close to his lines, for
+eleven gas pairs, lie above them.**
 
 ## Contents
 
@@ -76,15 +79,16 @@ the paper's three "significant" pairs on top
 0.011 <!-- claim: dlogA_gap_min_over_eval_points --> to
 0.111 <!-- claim: dlogA_gap_third_to_fourth --> decades depending on where it
 is evaluated; $\Delta\log k$ gets 2 <!-- claim: dlogk_top3_hits --> of 3. It
-does not reproduce the rest: H2/CO2, the only pair called "minor", comes between
+does not reproduce the rest: H2/CO2, the only pair the Conclusions call "minor", comes between
 place 4 <!-- claim: h2co2_dlogA_rank_first --> and place
 9 <!-- claim: h2co2_dlogA_rank_last --> of the nine. The distance between the
-lines at right angles in the log-log plot gives the same top three
+lines at right angles in the log-log plot (equal scales on both axes) gives the same top three
 (3 <!-- claim: perp_top3_hits_min --> of 3, gap
 0.085 <!-- claim: perp_gap_min --> to 0.125 <!-- claim: perp_gap_max -->
 decades), so the test does not show which measure Robeson used. The choice
 matters in use: He/H2 gained a factor 67 <!-- claim: permeability_gain_heh2 -->
-in permeability and 2.35 <!-- claim: alpha_gain_heh2 --> in selectivity.
+in permeability and 2.35 <!-- claim: alpha_gain_heh2 --> in selectivity (each at
+the mean of its tabulated points).
 
 **The H2/CO2 bounds cross**, as Robeson's Fig. 10 shows and his text does not
 mention. On the Table 12 constants they cross at $\alpha^\star =$
@@ -102,7 +106,7 @@ another would add to them).
 117 <!-- claim: points_total --> points tabulated as close to the present
 bound lie above it (16 <!-- claim: points_above_whatever_rounding --> whatever
 the rounding of the printed values), by up to a factor
-3.49 <!-- claim: excursion_max -->. The line has been redrawn since (2015 and
+3.49 <!-- claim: excursion_max -->. The line has been redrawn since for some gas pairs (2015 and
 2019 papers, cited on the page, not consulted), so a point above it is not
 impossible.
 
@@ -138,8 +142,20 @@ from the 1994 paper, H2/CO2 and He/CO2, are not checked.
   H2/CO2 bounds, that it is "a consequence the paper does not draw", and that
   without one tabulated point "Result 2 has nothing to stand on". Fig. 10 (p. 396)
   draws both lines and shows them crossing; only the text is silent. The figure
-  shows 4 <!-- claim: fig10_films_above_crossing --> films at higher
-  selectivity than the crossing, of which Table 10 lists one.
+  shows 4 <!-- claim: fig10_films_above_crossing --> films (a lower limit) at
+  higher selectivity than the crossing, of which Table 10 lists one.
+- 2026-12-22: stated that for a given selectivity there is a "permeability no
+  homogeneous polymer film has beaten"; 19 <!-- claim: points_above_present_bound -->
+  of the tabulated points lie above the line.
+- 2026-12-22: stated that the selectivity gain reproduces "the paper's own ranking
+  of which bounds moved most". It finds only the three "significant" pairs, and so
+  does the distance between the lines at right angles.
+- 2026-12-22: stated that the 1991 paper is "not on disk". Its machine-read text
+  was, and it confirms the digits of nine prior pairs.
+- 2026-12-22: gave "primarily a slight slope change" and a warning about the
+  low-permeability end as the paper's account of the H2/CO2 slope. The paper
+  (p. 396) names poly(trimethylsilylpropyne) points at the higher permeability end
+  as the cause; the few low-permeability points are only a reservation.
 - 2026-10-30: stated that $\alpha = 1$, where $\Delta\log k$ is the shift, lies
   "outside every dataset in the paper" and that "no pair's data reach" it, and
   that the envelope's $\Delta\log k$ is extrapolated "one to four decades

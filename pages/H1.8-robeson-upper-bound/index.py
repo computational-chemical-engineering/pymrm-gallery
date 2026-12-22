@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Robeson upper bound, revisited: where the 2008 line moved, and what \"primarily the front factor\" can mean"
-# description: "Robeson's 2008 upper bound for polymer membranes can be compared with his earlier one for nine gas pairs. Most of the rise sits in the front factor k, but the share depends on the selectivity at which it is read. The three helium pairs he calls significant come out on top by the selectivity gain at fixed permeability, a test that does not single out one measure. For H2/CO2 the two lines cross, as his Fig. 10 shows, at alpha = 37.5 on the Table 12 constants, so above it the 2008 line is the lower one. The line is a dated reference drawn by eye, not a limit: 19 of the 117 films he tabulates beside it lie above it."
+# description: "Robeson's 2008 upper bound, the line P = k alpha^n above which almost no homogeneous polymer membrane lies in a plot of selectivity against permeability, can be compared with his earlier one for nine gas pairs. Most of the rise sits in the front factor k, but the share depends on the selectivity at which it is read. The three helium pairs he calls significant come out on top by the selectivity gain at fixed permeability, a test that does not single out one measure. For H2/CO2 the two lines cross, as his Fig. 10 shows, at alpha = 37.5 on the Table 12 constants, so above it the 2008 line is the lower one. The line is a dated reference drawn by eye, not a limit: 19 of the 117 data points he tabulates close to his lines, for eleven gas pairs, lie above them."
 # categories: [sec:H, tier:T0, data:tier2, phase:gas, kind:correlation]
 # date: 2026-08-08
 # ---
@@ -26,16 +26,18 @@
 #
 # **Catalog ID:** `H1.8` · **Structures:** none (see below) · **Tier:** T0
 #
-# **Robeson's 2008 upper bound for homogeneous polymer membranes can be compared
-# with his earlier one for nine gas pairs. Most of the rise sits in the front
-# factor $k$ (median share 0.98 at each pair's mean selectivity), but the share
-# depends on where it is read: for He/H2 and H2/CO2 it runs from 0.56 to 1.03 at
-# the selectivities of his own Table 13. The three helium pairs he calls
+# **Robeson's 2008 upper bound, the line $P = k\alpha^n$ above which almost no
+# homogeneous polymer membrane lies in a plot of selectivity against permeability,
+# can be compared with his earlier one for nine gas pairs. Most of the rise sits in
+# the front factor $k$ (median share 0.98 at each pair's mean selectivity), but the
+# share depends on where it is read: for H2/CO2 it is 0.56 at one selectivity of
+# his own Table 13 and 1.39 at the pair's mean selectivity. The three helium pairs he calls
 # "significant" come out on top when the gain is measured in selectivity at fixed
 # permeability, a test that does not single out one measure. For H2/CO2 the two
 # lines cross, at $\alpha = 37.5$ on the Table 12 constants, so above that
 # selectivity the 2008 line is the lower one. The line is a dated reference drawn
-# by eye, not a limit: 19 of the 117 films he tabulates beside it lie above it.**
+# by eye, not a limit: 19 of the 117 data points he tabulates close to his lines,
+# for eleven gas pairs, lie above them.**
 #
 # Every polymer membrane paper that plots selectivity against permeability draws
 # one diagonal line on it. That line is
@@ -76,12 +78,14 @@
 #    three *"significant"* pairs (He/CH4, He/CO2, He/H2) on top. $\Delta\log k$
 #    and the permeability gain at fixed selectivity do not: CO2/CH4, which the
 #    paper calls *modest*, interleaves with them. The distance between the two
-#    lines at right angles in the log-log plot gives the same top three, so the
+#    lines at right angles in the log-log plot (equal scales on both axes) gives the same top three, so the
 #    test does not show which measure Robeson used.
 # 3. **The two H2/CO2 bounds cross inside the paper's own data range.** Robeson's
-#    Fig. 10 draws both lines and shows the crossing; his text mentions only
-#    *"a slight slope change"* that the few low-permeability points *"may have
-#    skewed"*. This page puts a number on it: $\alpha^\star = 37$ from Table 12,
+#    Fig. 10 draws both lines and shows the crossing; his text does not
+#    mention it. The text reports *"primarily a slight slope change resulting from a
+#    number of poly(trimethylsilylpropyne) data points at the higher permeability
+#    end"*, and adds that the few points at low permeability *"may have skewed the
+#    slope"*. This page puts a number on it: $\alpha^\star = 37$ from Table 12,
 #    and 17.9 when this page's covering line (V3) replaces the printed 2008 line,
 #    a wide range because the bounds are drawn by eye. Above $\alpha^\star$ the
 #    2008 "upper bound" lies *below* the 1994 one. Fig. 10 plots at least 4 films
@@ -162,8 +166,8 @@ claims = Claims(PAGE.split("-")[0])
 # prior-bound value on this page is read from the 2008 paper, which restates them
 # under its own heading *"Prior upper bound data (1,2)"*. Robeson (1991),
 # *J. Membr. Sci.* **62**, 165, prints $k$ and $n$ for nine pairs just before its
-# eq. (7). That paper was available only as machine-read (OCR) text, which loses
-# most decimal points but no digits: the digits of all 18 values equal those of
+# eq. (7). That paper was available only as machine-read (OCR) text, which has
+# lost most decimal points in this list: the digits of all 18 values equal those of
 # the prior block of the 2008 Table 12 (counted in the loading cell). They cover
 # seven of the nine comparable pairs, plus H2/O2 and He/O2. The values for H2/CO2
 # and He/CO2 come from Robeson, Burgoyne, Langsam, Savoca & Tien (1994),
@@ -714,19 +718,21 @@ print(f"With the covering line through Table 10's {len(sub)} points (V3: k = {_k
 print(f"printed 2008 line, the crossing moves to alpha = {ALPHA_STAR_ENV:.1f}, with {N_ABOVE_ENV} of the "
       f"{len(sub)} tabulated points above it:")
 print(f"a factor {ALPHA_STAR / ALPHA_STAR_ENV:.1f} between two ways of drawing one of the lines.")
-print(f"\nThe paper names the cause on p. 396: the H2/CO2 shift is")
-print(f'"primarily a slight slope change" and "the limited number of data points at the lower')
-print(f'permeability area of the dataset may have skewed the slope versus the original')
-print(f'correlation [2]".')
+print(f"\nThe paper names the cause on p. 396: \"primarily a slight slope change resulting from a number of")
+print("poly(trimethylsilylpropyne) data points at the higher permeability end of the relationship\". It adds")
+print("that \"the limited number of data points at the lower permeability area of the dataset may have")
+print("skewed the slope versus the original correlation [2]\".")
 
 # %% [markdown]
 # ### Result 3: Vertical or horizontal? Which measures put the "significant" pairs on top
 #
-# The paper sorts the nine pairs into *modest* (5), *minor* (1) and
+# The Conclusions of the paper sort the nine pairs into *modest* (5), *minor* (1) and
 # *significant* (3). The test here is whether a measure of the shift puts the
 # three significant pairs in its top three. It says nothing about the order
 # within or below that class, so the place of the one *minor* pair, H2/CO2, is
-# printed as well.
+# printed as well. The lower two classes are not sharp in the paper: its text calls
+# the shifts of H2/N2 and He/N2 *"very minor"* (p. 393) and its Conclusions call them
+# *modest*.
 
 # %%
 rank_rows = []
@@ -834,7 +840,7 @@ def gains_at(Pfun):
                                - np.log10(Pfun(g) / prior.k_barrer[g]) / prior.n[g]) for g in PAIRS})
 _rk_minor = [int((gains_at(f) >= gains_at(f)[MINOR]).sum()) for _, f in EVAL]
 MINOR_RANK_MIN, MINOR_RANK_MAX = min(_rk_minor), max(_rk_minor)
-print(f"\nBelow the top class the measure does not follow the paper: {MINOR}, the only pair called 'minor',")
+print(f"\nBelow the top class the measure does not follow the paper: {MINOR}, the only pair the Conclusions call 'minor',")
 print(f"is number {', '.join(map(str, _rk_minor))} of {len(PAIRS)} at the {len(EVAL)} evaluation points above, "
       f"so {MINOR_RANK_MIN}th to {MINOR_RANK_MAX}th.")
 
@@ -851,7 +857,7 @@ PERP = [(lab, *perp_top3(_al(f))) for lab, f in
          ("alpha_median", np.median), ("alpha_max", np.max)]]
 PERP_HITS_MIN = min(h for _, h, _ in PERP)
 PERP_GAP_MIN, PERP_GAP_MAX = min(gp for *_, gp in PERP), max(gp for *_, gp in PERP)
-print("\nThe distance between the two lines at right angles in the log-log plot gives the same top three:")
+print("\nThe distance between the two lines at right angles in the log-log plot (equal scales on both axes)\ngives the same top three:")
 print("\n".join(f"  each pair's own {lab:13s} {h} of 3, gap {gp:.4f} decades" for lab, h, gp in PERP))
 print("So this test does not show which measure Robeson used. It shows that dlog k and the permeability")
 print("gain at fixed selectivity do not give his top three.")
@@ -2372,9 +2378,9 @@ for lab, _ in ROWS:
 #   **not** put the paper's three "significant" pairs on top, and that the
 #   selectivity gain at fixed permeability does at every evaluation point inside
 #   the range all nine pairs share, with a third-to-fourth margin of 0.011 to
-#   0.111 decades. It does not reproduce the rest: H2/CO2, the only pair called
-#   "minor", comes between place 4 and place 9 of the nine. The distance between
-#   the lines at right angles in the log-log plot gives the same top three
+#   0.111 decades. It does not reproduce the rest: H2/CO2, the only pair the
+#   Conclusions call "minor", comes between place 4 and place 9 of the nine. The distance between
+#   the lines at right angles in the log-log plot (equal scales on both axes) gives the same top three
 #   (margin 0.085 to 0.125 decades), so the test does not show which measure
 #   Robeson used.
 # - It puts a number on the crossing that Robeson's Fig. 10 draws for H2/CO2, and
@@ -2414,8 +2420,8 @@ for lab, _ in ROWS:
 # **Use the bound as a dated reference line, and quote it correctly.** Given a
 # claimed $(P_i,\alpha_{ij})$ for a homogeneous polymer film,
 # `excursion(P, alpha, k, n)` in `model.py` returns $r$. $r>1$ means above the
-# 2008 line, not impossible: 19 of Robeson's own tabulated films are above it, and
-# the line has been redrawn since (Swaidan, Ghanem & Pinnau, *ACS Macro Lett.*
+# 2008 line, not impossible: 19 of Robeson's own 117 tabulated points are above it, and
+# the line has been redrawn since for some gas pairs (Swaidan, Ghanem & Pinnau, *ACS Macro Lett.*
 # **4**, 947, 2015, doi:`10.1021/acsmacrolett.5b00512`; Comesaña-Gándara et al.,
 # *Energy Environ. Sci.* **12**, 2733, 2019, doi:`10.1039/c9ee01384a`; neither was
 # consulted here). Judge a new material against the latest line for its gas pair.
@@ -2441,7 +2447,8 @@ for lab, _ in ROWS:
 #    pairs differently, because $|n|$ runs from 0.79 (He/CH4) to 5.8 (O2/N2). Use
 #    the first when selectivity limits the separation, the second when membrane
 #    area does; $\Delta\log k$ is the second at $\alpha = 1$. The two can differ
-#    widely: He/H2 gained a factor 2.35 in selectivity and 67 in permeability.
+#    widely: He/H2 gained a factor 2.35 in selectivity and 67 in permeability
+#    (each at the mean of its tabulated points).
 # 4. **The bound applies to homogeneous polymer films only.** The paper excludes
 #    heterogeneous, surface-modified, mixed-matrix, carbon molecular-sieve and
 #    thermally-rearranged membranes explicitly, and shows TR polymers above the
