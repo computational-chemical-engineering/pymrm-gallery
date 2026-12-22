@@ -1,0 +1,908 @@
+{
+  "page": "J3.27",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_match": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.06626419371251663,
+      "min_margin": 0.02,
+      "note": "printed numbers of Eq. 41 met after rounding, of 4"
+    },
+    "c2_closed": {
+      "kind": "bound",
+      "value": 0.0002267316640485184,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "five loops of Table I, largest |ln|"
+    },
+    "c2_hco": {
+      "kind": "bound",
+      "value": -0.1637962525554819,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "HCO loop, ln at 1073 K"
+    },
+    "c4_gap": {
+      "kind": "bound",
+      "value": 0.0033986480228311855,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "inlet gas against equilibrium of 60/40"
+    },
+    "c5_eff": {
+      "kind": "bound",
+      "value": 39.31240352862684,
+      "min": 38.7,
+      "max": 39.7,
+      "basis": "chosen",
+      "note": "efficiency within 0.5 points of 39.2 %"
+    },
+    "c5_low": {
+      "kind": "bound",
+      "value": 38.86961427709442,
+      "min": 38.7,
+      "max": 39.7,
+      "basis": "chosen",
+      "note": "lowest over the readings"
+    },
+    "c5_high": {
+      "kind": "bound",
+      "value": 39.616482599032345,
+      "min": 38.7,
+      "max": 39.7,
+      "basis": "chosen",
+      "note": "highest over the readings"
+    },
+    "c6_e_wall": {
+      "kind": "bound",
+      "value": 0.00345286615886987,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "V, rms against Fig. 6"
+    },
+    "c6_dp": {
+      "kind": "bound",
+      "value": 0.3001358614528539,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "kPa, rms against Fig. 6"
+    },
+    "c7_species": {
+      "kind": "bound",
+      "value": 0.0033848100596971195,
+      "max": 0.006,
+      "basis": "chosen",
+      "note": "largest species rms against Fig. 8"
+    },
+    "c7_plain_co": {
+      "kind": "bound",
+      "value": 0.010633473497448843,
+      "min": 0.008,
+      "basis": "chosen",
+      "note": "CO rms with the sticking coefficients as printed"
+    },
+    "c8_peak": {
+      "kind": "bound",
+      "value": 1.1048877876952259,
+      "min": 1.08,
+      "basis": "chosen",
+      "note": "largest charge ratio equilibrium/kinetic"
+    },
+    "c8_exit": {
+      "kind": "bound",
+      "value": 1.0270174642478531,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "the ratio at 5 cm"
+    },
+    "c8_x": {
+      "kind": "value",
+      "value": 2.3692457560843465,
+      "rtol": 0.01,
+      "unit": "cm"
+    },
+    "c8_u": {
+      "kind": "value",
+      "value": 0.7303828334886769,
+      "rtol": 0.005
+    },
+    "c9_235": {
+      "kind": "bound",
+      "value": 1.10235048343005,
+      "min": 1.08,
+      "basis": "chosen",
+      "note": "drawn curves, 2.35 cm"
+    },
+    "c9_exit": {
+      "kind": "bound",
+      "value": 1.0281718531900919,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "drawn curves, 5 cm"
+    },
+    "c9_peak": {
+      "kind": "value",
+      "value": 1.102370232196897,
+      "rtol": 0.005
+    },
+    "c9_u": {
+      "kind": "value",
+      "value": 0.718757696805847,
+      "rtol": 0.01
+    },
+    "c9_route": {
+      "kind": "bound",
+      "value": 0.00020116390234226067,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "two integrations of the drawn curves"
+    },
+    "c10_low": {
+      "kind": "bound",
+      "value": 0.03793014796406813,
+      "min": 0.0,
+      "max": 0.055,
+      "basis": "chosen",
+      "note": "cap, most favourable corner"
+    },
+    "c10_high": {
+      "kind": "bound",
+      "value": 0.05353576864406295,
+      "max": 0.055,
+      "basis": "chosen",
+      "note": "cap, over heats at 25 and 800 C and 39.15-39.25 %"
+    },
+    "u_low": {
+      "kind": "value",
+      "value": 0.9491846691517979,
+      "rtol": 0.002
+    },
+    "u_high": {
+      "kind": "value",
+      "value": 0.9634559724096373,
+      "rtol": 0.002
+    },
+    "c11_max": {
+      "kind": "bound",
+      "value": 0.005309202999648552,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "Q/K of reforming, channel gas, 0.5 to 5 cm"
+    },
+    "c11_inside": {
+      "kind": "bound",
+      "value": 0.005064132199419152,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "the same inside the anode, ten stations"
+    },
+    "c12_order": {
+      "kind": "bound",
+      "value": 1.001565718112038,
+      "min": 0.98,
+      "max": 1.02,
+      "basis": "chosen",
+      "note": "order in methane, test gas"
+    },
+    "c12_control": {
+      "kind": "bound",
+      "value": 0.7316341395540409,
+      "min": 0.6,
+      "basis": "chosen",
+      "note": "rate control of steps 27/28, test gas"
+    },
+    "c13_after": {
+      "kind": "bound",
+      "value": 0.14863566101931427,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "A/cm2, equilibrium with two refitted constants"
+    },
+    "c13_three": {
+      "kind": "value",
+      "value": 0.017756473153456145,
+      "rtol": 0.05,
+      "unit": "A/cm2",
+      "note": "diffusivities refitted as well: within reading error"
+    },
+    "c13_d": {
+      "kind": "value",
+      "value": 0.5173016318506826,
+      "rtol": 0.02,
+      "note": "factor on the diffusivities in that refit"
+    },
+    "c13_ch4": {
+      "kind": "bound",
+      "value": 0.05713937927892807,
+      "min": 0.02,
+      "basis": "chosen",
+      "note": "channel methane of that refit against the kinetic run"
+    },
+    "c13_peak3": {
+      "kind": "value",
+      "value": 0.9971990647816522,
+      "rtol": 0.005
+    },
+    "c13_exit3": {
+      "kind": "value",
+      "value": 0.9917357165151856,
+      "rtol": 0.005
+    },
+    "c13_before": {
+      "kind": "value",
+      "value": 0.20911030354173826,
+      "rtol": 0.02,
+      "unit": "A/cm2"
+    },
+    "c14_h2": {
+      "kind": "bound",
+      "value": 0.21338280417165464,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "kPa, all Knudsen coefficients as H2"
+    },
+    "c14_h2o": {
+      "kind": "bound",
+      "value": 0.7480852672616153,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "kPa, all Knudsen coefficients as H2O"
+    },
+    "c14_no_reaction": {
+      "kind": "bound",
+      "value": 1.0627231397066101,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "pressure rise without reaction, relative"
+    },
+    "c14_base": {
+      "kind": "value",
+      "value": 13.41695997842461,
+      "rtol": 0.005,
+      "unit": "kPa"
+    },
+    "c14_no_darcy": {
+      "kind": "value",
+      "value": 1.0652834808097271,
+      "rtol": 0.01
+    },
+    "c15_rich": {
+      "kind": "bound",
+      "value": 2.1270506112003318e-07,
+      "max": 1e-06,
+      "basis": "chosen",
+      "note": "Richardson(40, 80) against collocation"
+    },
+    "c15_order": {
+      "kind": "value",
+      "value": 2.3490563062052963,
+      "rtol": 0.01,
+      "note": "order on 20-40-80; MISSES the planned window 1.9 to 2.1"
+    },
+    "c15_hit": {
+      "kind": "exact",
+      "value": 0,
+      "note": "0: the planned order window is missed"
+    },
+    "c15_two_point": {
+      "kind": "value",
+      "value": 1.9819465754640637,
+      "rtol": 0.01,
+      "note": "the order with two-point wall gradients"
+    },
+    "c15_roundoff": {
+      "kind": "bound",
+      "value": 17053392.500486854,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "finest ladder step over the solver scatter"
+    },
+    "c16_none": {
+      "kind": "bound",
+      "value": 1.3340492821534156e-07,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "no reaction, n = 40"
+    },
+    "c16_fast": {
+      "kind": "bound",
+      "value": 0.00012754730222508393,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "fast global reactions, n = 40"
+    },
+    "fv_channel": {
+      "kind": "bound",
+      "value": 5.403376105772573e-06,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "charge used in 5 cm, n = 40 against collocation"
+    },
+    "jac_err": {
+      "kind": "bound",
+      "value": 4.524437943103117e-07,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "check_jacobian, n = 20"
+    },
+    "restarts": {
+      "kind": "exact",
+      "value": 0,
+      "note": "failed warm starts of the coverages, all finite-volume channel runs"
+    },
+    "r2_i25": {
+      "kind": "value",
+      "value": 2.6901762998681114,
+      "rtol": 0.01,
+      "unit": "A/cm2"
+    },
+    "r2_i50": {
+      "kind": "value",
+      "value": 5.3387360059020414,
+      "rtol": 0.01,
+      "unit": "A/cm2"
+    },
+    "r3_i_rms": {
+      "kind": "value",
+      "value": 0.030383819137589974,
+      "rtol": 0.05,
+      "unit": "A/cm2"
+    },
+    "r3_eq_rms": {
+      "kind": "value",
+      "value": 0.03882125512984639,
+      "rtol": 0.05,
+      "unit": "A/cm2"
+    },
+    "r3_i_exit": {
+      "kind": "value",
+      "value": 0.2286059519670171,
+      "rtol": 0.01,
+      "unit": "A/cm2"
+    },
+    "r3_dp_in": {
+      "kind": "value",
+      "value": 13.416959978415834,
+      "rtol": 0.01,
+      "unit": "kPa"
+    },
+    "r3_dp_out": {
+      "kind": "value",
+      "value": 1.0161759760321871,
+      "rtol": 0.01,
+      "unit": "kPa"
+    },
+    "c8_u_kin": {
+      "kind": "value",
+      "value": 0.9649877699218655,
+      "rtol": 0.001
+    },
+    "c8_u_eq": {
+      "kind": "value",
+      "value": 0.991059292495345,
+      "rtol": 0.001
+    },
+    "r4_u_none": {
+      "kind": "value",
+      "value": 0.48508561575024556,
+      "rtol": 0.001
+    },
+    "r4_u_shift": {
+      "kind": "value",
+      "value": 0.646056562824243,
+      "rtol": 0.001
+    },
+    "r4_local_peak": {
+      "kind": "value",
+      "value": 1.1606638912099245,
+      "rtol": 0.005
+    },
+    "r4_local_one": {
+      "kind": "value",
+      "value": 2.690597779698331,
+      "rtol": 0.01,
+      "unit": "cm"
+    },
+    "r4_local_exit": {
+      "kind": "value",
+      "value": 0.3401723324318647,
+      "rtol": 0.01
+    },
+    "r4_own_peak": {
+      "kind": "value",
+      "value": 1.1178921599667067,
+      "rtol": 0.002
+    },
+    "r4_own_exit": {
+      "kind": "value",
+      "value": 1.0292432826209064,
+      "rtol": 0.001
+    },
+    "alt_peak_min": {
+      "kind": "value",
+      "value": 1.0837697509297288,
+      "rtol": 0.002
+    },
+    "alt_peak_max": {
+      "kind": "value",
+      "value": 1.1253925701514083,
+      "rtol": 0.002
+    },
+    "alt_exit_min": {
+      "kind": "value",
+      "value": 1.0213274231529004,
+      "rtol": 0.002
+    },
+    "alt_exit_max": {
+      "kind": "value",
+      "value": 1.041289859824366,
+      "rtol": 0.002
+    },
+    "as_half_peak": {
+      "kind": "value",
+      "value": 1.155675522222647,
+      "rtol": 0.002
+    },
+    "as_half_exit": {
+      "kind": "value",
+      "value": 1.0578746964989725,
+      "rtol": 0.002
+    },
+    "as_twice_peak": {
+      "kind": "value",
+      "value": 1.065781917341626,
+      "rtol": 0.002
+    },
+    "as_twice_exit": {
+      "kind": "value",
+      "value": 1.0108108486341425,
+      "rtol": 0.002
+    },
+    "flip_peak": {
+      "kind": "value",
+      "value": 1.5172840893219082,
+      "rtol": 0.02
+    },
+    "flip_exit": {
+      "kind": "value",
+      "value": 0.5805135239550526,
+      "rtol": 0.02
+    },
+    "r5_share_0": {
+      "kind": "value",
+      "value": 0.35400145841115915,
+      "rtol": 0.01
+    },
+    "r5_share_4": {
+      "kind": "value",
+      "value": 0.6288331878007319,
+      "rtol": 0.01
+    },
+    "r7_kin": {
+      "kind": "value",
+      "value": 57.95080312984846,
+      "rtol": 0.001,
+      "unit": "%"
+    },
+    "r7_nist": {
+      "kind": "value",
+      "value": 57.26802435589282,
+      "rtol": 0.001,
+      "unit": "%"
+    },
+    "r7_own": {
+      "kind": "value",
+      "value": 58.040855886617614,
+      "rtol": 0.001,
+      "unit": "%"
+    },
+    "r2_blind": {
+      "kind": "bound",
+      "value": 2.0483614804334138e-13,
+      "max": 1e-08,
+      "basis": "identity",
+      "structural": true,
+      "note": "no carbon, no net surface rate"
+    },
+    "id_elements": {
+      "kind": "bound",
+      "value": 6.179390332761159e-12,
+      "max": 1e-09,
+      "basis": "identity",
+      "structural": true,
+      "note": "C 0, H 0, O -i/2F"
+    },
+    "id_eff": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "efficiency = cap x charge used"
+    },
+    "id_length": {
+      "kind": "bound",
+      "value": 2.3222690437307847e-10,
+      "max": 1e-05,
+      "basis": "identity",
+      "structural": true,
+      "note": "L/u0 only; channel tolerance"
+    },
+    "c3_smr": {
+      "kind": "bound",
+      "value": 0.6455935239621384,
+      "min": 0.02,
+      "max": 0.693,
+      "basis": "chosen",
+      "note": "|ln(K implied by Table I / NIST)|: within a factor 2, not equal"
+    },
+    "k_smr": {
+      "kind": "value",
+      "value": 0.5243512347091548,
+      "rtol": 0.005
+    },
+    "c3_wgs": {
+      "kind": "bound",
+      "value": 0.5024787669955885,
+      "min": 0.02,
+      "max": 0.693,
+      "basis": "chosen",
+      "note": "|ln(K implied by Table I / NIST)|: within a factor 2, not equal"
+    },
+    "k_wgs": {
+      "kind": "value",
+      "value": 1.6528131358658937,
+      "rtol": 0.005
+    },
+    "c3_h2o": {
+      "kind": "bound",
+      "value": 0.03189961429909616,
+      "min": 0.02,
+      "max": 0.693,
+      "basis": "chosen",
+      "note": "|ln(K implied by Table I / NIST)|: within a factor 2, not equal"
+    },
+    "k_h2o": {
+      "kind": "value",
+      "value": 0.9686038111713933,
+      "rtol": 0.005
+    }
+  },
+  "quoted": {
+    "c8_peak": [
+      "1.10"
+    ],
+    "c8_x": [
+      "2.4"
+    ],
+    "c8_u": [
+      "73 %"
+    ],
+    "c9_peak": [
+      "1.10"
+    ],
+    "u_low": [
+      "95 %"
+    ],
+    "u_high": [
+      "96 %"
+    ],
+    "as_twice_peak": [
+      "1.07"
+    ],
+    "as_half_peak": [
+      "1.16"
+    ]
+  },
+  "breaks": {
+    "c1_match": [
+      "Eq. 41 with the molar mass of H for H2"
+    ],
+    "c3_smr": [
+      "Table I: A of step 5 x 10",
+      "Table I: A of step 7 x 10"
+    ],
+    "c3_wgs": [
+      "Table I: A of step 10 x 10",
+      "Table I: A of step 9 x 10",
+      "Table I: A of step 7 x 10"
+    ],
+    "c3_h2o": [
+      "Table I: A of step 7 x 10"
+    ],
+    "k_smr": [
+      "Table I: A of step 5 x 10",
+      "Table I: A of step 7 x 10"
+    ],
+    "k_wgs": [
+      "Table I: A of step 10 x 10",
+      "Table I: A of step 9 x 10",
+      "Table I: A of step 7 x 10"
+    ],
+    "k_h2o": [
+      "Table I: A of step 7 x 10"
+    ],
+    "c2_closed": [
+      "Table I: A of step 35 read as 1.77e24"
+    ],
+    "c2_hco": [
+      "Table I: A of step 25 x 1.178"
+    ],
+    "c4_gap": [
+      "inlet gas as equilibrium of 50 % CH4 and 50 % H2O"
+    ],
+    "c5_eff": [
+      "active width 1.0 mm (channel face without the rib)",
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "c6_e_wall": [
+      "active width 1.0 mm (channel face without the rib)",
+      "no leakage overpotential",
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "c6_dp": [
+      "active width 1.0 mm (channel face without the rib)",
+      "no leakage overpotential",
+      "no viscous flow in the anode"
+    ],
+    "c7_species": [
+      "active width 1.0 mm (channel face without the rib)",
+      "no leakage overpotential",
+      "CO2 adsorption and desorption (steps 9, 10) x 0.1",
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "r3_i_rms": [
+      "active width 1.0 mm (channel face without the rib)",
+      "no leakage overpotential",
+      "CO2 adsorption and desorption (steps 9, 10) x 0.1",
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "r3_i_exit": [
+      "active width 1.0 mm (channel face without the rib)",
+      "no leakage overpotential",
+      "CO2 adsorption and desorption (steps 9, 10) x 0.1",
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "r3_dp_in": [
+      "no leakage overpotential",
+      "no viscous flow in the anode",
+      "CO2 adsorption and desorption (steps 9, 10) x 0.1"
+    ],
+    "r3_dp_out": [
+      "active width 1.0 mm (channel face without the rib)",
+      "no leakage overpotential",
+      "no viscous flow in the anode",
+      "CO2 adsorption and desorption (steps 9, 10) x 0.1",
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "c8_u_kin": [
+      "active width 1.0 mm (channel face without the rib)",
+      "no leakage overpotential",
+      "CO2 adsorption and desorption (steps 9, 10) x 0.1",
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "c5_low": [
+      "active width 1.0 mm (channel face without the rib)",
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "c5_high": [
+      "active width 1.4 mm",
+      "catalyst area x 2 (also added to the set of readings)"
+    ],
+    "c8_u_eq": [
+      "no leakage overpotential"
+    ],
+    "r4_local_one": [
+      "no leakage overpotential"
+    ],
+    "r4_local_exit": [
+      "no leakage overpotential"
+    ],
+    "r3_eq_rms": [
+      "no leakage overpotential"
+    ],
+    "c7_plain_co": [
+      "sticking factor kept in the 'as printed' run"
+    ],
+    "c8_peak": [
+      "shift equilibrium only in place of equilibrium"
+    ],
+    "c8_x": [
+      "shift equilibrium only in place of equilibrium"
+    ],
+    "c8_u": [
+      "shift equilibrium only in place of equilibrium"
+    ],
+    "r4_local_peak": [
+      "shift equilibrium only in place of equilibrium"
+    ],
+    "c8_exit": [
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "alt_peak_min": [
+      "catalyst area x 2 (also added to the set of readings)"
+    ],
+    "alt_peak_max": [
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "alt_exit_min": [
+      "catalyst area x 2 (also added to the set of readings)"
+    ],
+    "alt_exit_max": [
+      "catalyst area x 0.5 (also added to the set of readings)"
+    ],
+    "as_half_peak": [
+      "area factor left at 1 in the area runs"
+    ],
+    "as_half_exit": [
+      "area factor left at 1 in the area runs"
+    ],
+    "as_twice_peak": [
+      "area factor left at 1 in the area runs"
+    ],
+    "as_twice_exit": [
+      "area factor left at 1 in the area runs"
+    ],
+    "flip_peak": [
+      "thresholds 1.10 and 1.04 in the area crossings"
+    ],
+    "flip_exit": [
+      "thresholds 1.10 and 1.04 in the area crossings"
+    ],
+    "c9_235": [
+      "drawn equilibrium curve read 3 % low"
+    ],
+    "c9_exit": [
+      "drawn equilibrium curve read 3 % high"
+    ],
+    "c9_peak": [
+      "drawn equilibrium curve read 3 % high",
+      "drawn equilibrium curve read 3 % low"
+    ],
+    "c9_route": [
+      "drawn equilibrium curve read 3 % high",
+      "drawn equilibrium curve read 3 % low"
+    ],
+    "c9_u": [
+      "drawn charge taken at 2.0 cm"
+    ],
+    "c10_low": [
+      "printed efficiency 38.0 %"
+    ],
+    "c10_high": [
+      "printed efficiency 38.0 %"
+    ],
+    "u_low": [
+      "printed efficiency 38.0 %"
+    ],
+    "u_high": [
+      "printed efficiency 38.0 %"
+    ],
+    "r4_own_peak": [
+      "NIST constants in the 'own K' run"
+    ],
+    "r4_own_exit": [
+      "NIST constants in the 'own K' run"
+    ],
+    "c11_max": [
+      "Q/K evaluated on the equilibrium run"
+    ],
+    "c11_inside": [
+      "Q/K evaluated on the equilibrium run"
+    ],
+    "c12_order": [
+      "order taken for H2, control for steps 35/36"
+    ],
+    "c12_control": [
+      "order taken for H2, control for steps 35/36"
+    ],
+    "c13_before": [
+      "refit target: the equilibrium curve itself"
+    ],
+    "c13_after": [
+      "refit target: the equilibrium curve itself"
+    ],
+    "c13_ch4": [
+      "refit target: the equilibrium curve itself"
+    ],
+    "c13_three": [
+      "diffusivities held in the three-constant refit"
+    ],
+    "c13_d": [
+      "diffusivities held in the three-constant refit"
+    ],
+    "c13_peak3": [
+      "diffusivities held in the three-constant refit"
+    ],
+    "c13_exit3": [
+      "diffusivities held in the three-constant refit"
+    ],
+    "c14_h2": [
+      "unequal Knudsen coefficients in the 'equal' runs"
+    ],
+    "c14_h2o": [
+      "unequal Knudsen coefficients in the 'equal' runs"
+    ],
+    "c14_no_reaction": [
+      "no reaction and no viscous flow at the inlet"
+    ],
+    "c14_no_darcy": [
+      "no reaction and no viscous flow at the inlet"
+    ],
+    "c14_base": [
+      "diffusivities x 0.85 at the inlet"
+    ],
+    "c15_order": [
+      "voltage read from the last cell instead of the face",
+      "two-point wall gradients"
+    ],
+    "c15_rich": [
+      "voltage read from the last cell instead of the face",
+      "sticking as printed in the finite-volume route only"
+    ],
+    "c16_none": [
+      "voltage read from the last cell instead of the face"
+    ],
+    "c15_hit": [
+      "two-point wall gradients"
+    ],
+    "c15_two_point": [
+      "three-point wall gradients in the two-point run"
+    ],
+    "c15_roundoff": [
+      "ladder scatter of a 1 % change in H2"
+    ],
+    "fv_channel": [
+      "sticking as printed in the finite-volume route only"
+    ],
+    "c16_fast": [
+      "global reactions with k = 1e-5 instead of 0.1"
+    ],
+    "jac_err": [
+      "Jacobian with 0.9 of the reaction derivative"
+    ],
+    "restarts": [
+      "coverage Newton stopped after one iteration"
+    ],
+    "r2_i25": [
+      "diffusivities x 0.9 in the H2-H2O cell"
+    ],
+    "r2_i50": [
+      "diffusivities x 0.9 in the H2-H2O cell"
+    ],
+    "r5_share_0": [
+      "twice the catalyst area in the depth shares"
+    ],
+    "r5_share_4": [
+      "twice the catalyst area in the depth shares"
+    ],
+    "r7_kin": [
+      "shorter channels (2 cm at 0.5 V, 20 cm at 0.8 V)"
+    ],
+    "r7_nist": [
+      "shorter channels (2 cm at 0.5 V, 20 cm at 0.8 V)"
+    ],
+    "r7_own": [
+      "shorter channels (2 cm at 0.5 V, 20 cm at 0.8 V)"
+    ],
+    "r4_u_none": [
+      "shorter channels (2 cm at 0.5 V, 20 cm at 0.8 V)"
+    ],
+    "r4_u_shift": [
+      "shorter channels (2 cm at 0.5 V, 20 cm at 0.8 V)"
+    ]
+  },
+  "rows": {
+    "defined": 42,
+    "recorded": 42
+  }
+}

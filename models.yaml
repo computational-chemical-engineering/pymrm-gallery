@@ -7837,6 +7837,30 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [J3.5, J3.4, J3.17, B3.1, B3.2]
 
+  - id: J3.27
+    slug: zhu-sofc-anode-elementary-chemistry
+    title: "Zhu et al. (2005): what the reforming kinetics are worth in a solid-oxide fuel cell anode"
+    description: >
+      The anode-supported solid-oxide cell of Zhu, Kee, Janardhanan, Deutschmann and Goodwin, rebuilt from the paper: 42
+      elementary steps on nickel, dusty-gas transport through the anode, Butler-Volmer charge transfer and a plug-flow
+      fuel channel. The page asks why elementary kinetics and equilibrated reforming give nearly the same total current
+      in the paper's 5 cm channel, and how far they differ before the fuel is used up.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S2, S3, S9, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Zhu, H.", "Kee, R. J.", "Janardhanan, V. M.", "Deutschmann, O.", "Goodwin, D. G."]
+      year: 2005
+      container: "Journal of The Electrochemical Society 152(12) A2427-A2440"
+      doi: 10.1149/1.2116607
+    predicts: [current density and gas composition along the fuel channel, pressure rise in the anode, current with equilibrated and with frozen reforming]
+    pymrm_api: [construct_grad, construct_div, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: digitised, status: complete}
+    related: [A4.3, A4.5, D3.1, D3.8, J3.1, J3.6]
+
   - id: J4.1
     slug: monod
     title: "Monod: what a growth curve can and cannot pick out of the family"

@@ -1,0 +1,33 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (closed forms, surface mechanism, anode at a test gas, limits, fuel channel)"
+status: complete
+source:
+  authors: ["Zhu, H.", "Kee, R. J.", "Janardhanan, V. M.", "Deutschmann, O.", "Goodwin, D. G."]
+  year: 2005
+  title: "Modeling Elementary Heterogeneous Chemistry and Electrochemistry in Solid-Oxide Fuel Cells"
+  container: "Journal of The Electrochemical Society 152(12), A2427-A2440"
+  doi: 10.1149/1.2116607
+  access: >
+    The equations are those of Zhu et al. (2005): Eqs. 4-18, 24-30, 37-49 and 51-53, Table I (p. A2430), Table II
+    (p. A2435) and the constants of pp. A2434-A2436, with the page's CHOSEN inputs (Fuller diffusivities, NIST
+    thermochemistry, sticking factor, viscosity). The values are computed from these equations by a second route, not
+    read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j327_check_values.py (numpy and scipy; no pymrm, no page code), kept in the build notes, 2026-12-22"
+  date: 2026-12-22
+  procedure: >
+    The equilibrium-channel rows were regenerated with 20 nodes per panel, because the first table was not converged to
+    its own tolerance for the current at 5 cm. The names and tolerances are unchanged; 11 rows moved, all by less than
+    5e-6 relative.
+  estimated_error: "below each row's rtol"
+conditions: >
+  800 C and 1 atm unless the name says otherwise. _test rows: 33 % H2, 9 % CH4, 35 % H2O, 11 % CO2, 12 % CO at 0.5 V.
+  _kin and _eq rows: the 5 cm channel at 0.5 V. _plain rows: sticking coefficients as printed. Closed-form rows (p*,
+  coverages of Eq. 40, resistances, open-circuit voltages, ln K, caps, Q/K) guard the transcription only.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
