@@ -1,0 +1,29 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (rate constants, closures, tank and plug-flow solutions, sweeps, refits, Table 2 arithmetic)"
+status: complete
+source:
+  authors: ["Deshmukh, S. A. R. K.", "Laverman, J. A.", "van Sint Annaland, M.", "Kuipers, J. A. M."]
+  year: 2005
+  title: "Development of a Membrane-Assisted Fluidized Bed Reactor. 2. Experimental Demonstration and Modeling for the Partial Oxidation of Methanol"
+  container: "Industrial & Engineering Chemistry Research 44(16), 5966-5976"
+  doi: 10.1021/ie049092h
+  access: >
+    The equations are those of the paper: balances, rates and constants from part 2 (Tables 3 to 5, pp. 5971-5972),
+    closures from part 1 (Table 2, p. 5962, and Eq. 1, p. 5961). The values are computed from these equations by a second
+    route, not read from the paper. The rows fig10_*, refit_* and pfr_scale/pfr_rms also use the digitised CSVs of this
+    folder, and the rows T2_* the printed Table 2.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script e210_check_values.py (numpy and scipy: tanks marched one by one with their own Newton iteration, solve_ivp for the plug-flow limit and the plug-flow kinetics, cubic splines and bounded minimisation for the refits, brentq for the roots; no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "none beyond solver tolerance for the tanks; rows named plug_* and pfr_* are integrator results; refit rows carry rtol 1e-5 to 5e-3"
+conditions: >
+  Test condition: packed height 0.20 m, 10 u_mf (room temperature), 275 C, 17 % CH3OH and 9 % O2 overall, factor 0.9 at F 0
+  and 0.8 at F 0.4, membrane gas with 9 % O2; gas properties, particle size and velocity as CHOSEN by the page.
+notes: "172 rows; the script's output, unchanged. The rows T2_* and fig10_* use the same arithmetic as the page and guard the transcription only."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

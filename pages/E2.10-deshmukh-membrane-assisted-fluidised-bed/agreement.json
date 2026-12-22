@@ -1,0 +1,936 @@
+{
+  "page": "E2.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_gap": {
+      "kind": "bound",
+      "value": 9.992007221626409e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "coupled solve against marched tanks, X and S_CO, 16 cases"
+    },
+    "c2_order_min": {
+      "kind": "bound",
+      "value": 0.9989583558934032,
+      "min": 0.95,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "order of X against solve_ivp, 160 to 640 stretched cells"
+    },
+    "c2_order_max": {
+      "kind": "bound",
+      "value": 1.0281741545773295,
+      "min": 0.95,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "c2_self_min": {
+      "kind": "value",
+      "value": 0.9984073918286539,
+      "rtol": 0.001,
+      "note": "order from the three grids alone"
+    },
+    "c2_self_max": {
+      "kind": "value",
+      "value": 1.0411478582412725,
+      "rtol": 0.001,
+      "note": "order from the three grids alone"
+    },
+    "c3_gap": {
+      "kind": "bound",
+      "value": 1.8455515603532646e-06,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "Richardson value of X against solve_ivp"
+    },
+    "c4_n2_min": {
+      "kind": "bound",
+      "value": 1.2557204914343756,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "points of yield, nitrogen against no staging, smallest of nine conditions"
+    },
+    "c4_worst": {
+      "kind": "bound",
+      "value": 0.2560585289615114,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "the same, smallest over sixteen readings"
+    },
+    "c5_air_max": {
+      "kind": "bound",
+      "value": -14.926933709452294,
+      "max": -5.0,
+      "basis": "chosen",
+      "note": "points of yield, air against no staging, largest of nine conditions"
+    },
+    "c5_worst": {
+      "kind": "bound",
+      "value": -9.62111891902242,
+      "max": -5.0,
+      "basis": "chosen",
+      "note": "the same, largest over sixteen readings"
+    },
+    "c6_step_max": {
+      "kind": "bound",
+      "value": -1.1769136593799079,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "largest step of the yield between neighbouring x_m, points"
+    },
+    "c6_worst": {
+      "kind": "bound",
+      "value": -0.33300932508529835,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "the same over sixteen readings"
+    },
+    "fine_step_max": {
+      "kind": "bound",
+      "value": -0.14984094281218496,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "the same on 22 values of x_m, baseline"
+    },
+    "gain_n2_max": {
+      "kind": "value",
+      "value": 5.065286339051589,
+      "rtol": 0.0001
+    },
+    "gain_uniform_min": {
+      "kind": "value",
+      "value": -3.9160967037048855,
+      "rtol": 0.0001
+    },
+    "gain_uniform_max": {
+      "kind": "value",
+      "value": 1.8668833370325766,
+      "rtol": 0.0001
+    },
+    "gain_air_min": {
+      "kind": "value",
+      "value": -20.572784826188627,
+      "rtol": 0.0001
+    },
+    "gain_n2_test": {
+      "kind": "value",
+      "value": 4.199270923860854,
+      "rtol": 0.0001
+    },
+    "gain_air_test": {
+      "kind": "value",
+      "value": -16.962743595134132,
+      "rtol": 0.0001
+    },
+    "xm_even_min": {
+      "kind": "value",
+      "value": 0.039445799244779756,
+      "rtol": 1e-05
+    },
+    "xm_even_max": {
+      "kind": "value",
+      "value": 0.11215979017999932,
+      "rtol": 1e-05
+    },
+    "xm_even_test": {
+      "kind": "value",
+      "value": 0.09531199335578515,
+      "rtol": 1e-05
+    },
+    "c8_co_change": {
+      "kind": "bound",
+      "value": 0.0028592105758819264,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "points of S_CO, x_m 9 % to 21 %, test condition"
+    },
+    "c8_dme_rise": {
+      "kind": "bound",
+      "value": 10.600070381195078,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "points of S_DME, x_m 9 % to 21 %, test condition"
+    },
+    "cause_no_dme_min": {
+      "kind": "bound",
+      "value": 0.8818323163345442,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "part of the loss with air that stays without DME formation, smallest of nine"
+    },
+    "cause_no_dme_max": {
+      "kind": "value",
+      "value": 0.9091494224608799,
+      "rtol": 0.0001
+    },
+    "cause_no_order_min": {
+      "kind": "bound",
+      "value": 0.9664973354274965,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "part that stays without an order in oxygen, smallest of nine"
+    },
+    "cause_no_order_max": {
+      "kind": "value",
+      "value": 1.0688694321314252,
+      "rtol": 0.0001
+    },
+    "cause_no_use_min": {
+      "kind": "bound",
+      "value": 0.3858591202864359,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "points gained with air if no oxygen is consumed, smallest of nine"
+    },
+    "cause_no_use_max": {
+      "kind": "value",
+      "value": 3.105174317190129,
+      "rtol": 0.0001
+    },
+    "o2_first_unstaged": {
+      "kind": "value",
+      "value": 2.7314554046807067,
+      "rtol": 0.001
+    },
+    "o2_first_air": {
+      "kind": "value",
+      "value": 0.011180560098229932,
+      "rtol": 0.001
+    },
+    "ch3oh_first_air": {
+      "kind": "value",
+      "value": 14.567855482163244,
+      "rtol": 0.001
+    },
+    "o2_last_air": {
+      "kind": "value",
+      "value": 4.498595963638614,
+      "rtol": 0.001
+    },
+    "one_n2": {
+      "kind": "value",
+      "value": 0.4381241916138312,
+      "rtol": 0.0001
+    },
+    "one_uniform": {
+      "kind": "value",
+      "value": -1.7221243624621518,
+      "rtol": 0.0001
+    },
+    "one_air": {
+      "kind": "value",
+      "value": -8.849366603726573,
+      "rtol": 0.0001
+    },
+    "one_step_max": {
+      "kind": "bound",
+      "value": -1.039641230442534,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "one phase: largest step of the yield in x_m"
+    },
+    "one_xm_even": {
+      "kind": "value",
+      "value": 0.02294341890578414,
+      "rtol": 1e-05
+    },
+    "one_no_dme": {
+      "kind": "value",
+      "value": -7.809628755400643,
+      "rtol": 0.0001
+    },
+    "one_no_order": {
+      "kind": "value",
+      "value": -4.105740919287815,
+      "rtol": 0.0001
+    },
+    "one_no_use": {
+      "kind": "value",
+      "value": -3.0608109497691216,
+      "rtol": 0.0001
+    },
+    "split_place_min": {
+      "kind": "value",
+      "value": -2.525464895312652,
+      "rtol": 0.0001
+    },
+    "split_place_max": {
+      "kind": "value",
+      "value": 1.78242673626103,
+      "rtol": 0.0001
+    },
+    "split_comp_min": {
+      "kind": "value",
+      "value": 3.2828596027905803,
+      "rtol": 0.0001
+    },
+    "split_comp_max": {
+      "kind": "value",
+      "value": 4.04096629446525,
+      "rtol": 0.0001
+    },
+    "split_utot_place_min": {
+      "kind": "value",
+      "value": -3.195867836243025,
+      "rtol": 0.0001
+    },
+    "split_utot_place_max": {
+      "kind": "value",
+      "value": -1.4032546628325093,
+      "rtol": 0.0001
+    },
+    "split_utot_comp_min": {
+      "kind": "value",
+      "value": 1.8483036443801524,
+      "rtol": 0.0001
+    },
+    "split_utot_comp_max": {
+      "kind": "value",
+      "value": 3.4519263652045424,
+      "rtol": 0.0001
+    },
+    "split_utot_total_min": {
+      "kind": "value",
+      "value": 0.2560585289615176,
+      "rtol": 0.0001
+    },
+    "split_utot_total_max": {
+      "kind": "value",
+      "value": 0.44504898154764305,
+      "rtol": 0.0001
+    },
+    "feeds_step_max": {
+      "kind": "bound",
+      "value": -0.11025856904465225,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "largest step in x_m over ten feeds, F 0.4 and 0.5"
+    },
+    "feeds_n2_min": {
+      "kind": "bound",
+      "value": 0.8731439575685451,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "smallest gain with nitrogen over the same"
+    },
+    "feed_share_air": {
+      "kind": "value",
+      "value": 93.33333333333334,
+      "rtol": 1e-09
+    },
+    "feed_o2_air": {
+      "kind": "value",
+      "value": 0.9999999999999987,
+      "rtol": 1e-09
+    },
+    "feed_share_uniform": {
+      "kind": "value",
+      "value": 40.0,
+      "rtol": 1e-09
+    },
+    "feed_share_15": {
+      "kind": "value",
+      "value": 66.66666666666666,
+      "rtol": 1e-09
+    },
+    "feed_o2_n2": {
+      "kind": "value",
+      "value": 15.0,
+      "rtol": 1e-09
+    },
+    "feed_ch3oh_n2": {
+      "kind": "value",
+      "value": 28.33333333333334,
+      "rtol": 1e-09
+    },
+    "c9_gain_max": {
+      "kind": "bound",
+      "value": -0.37999999999999545,
+      "max": 0.4,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 10, staging at f 0.8, points of X"
+    },
+    "c9_gain_min": {
+      "kind": "value",
+      "value": -1.2399999999999949,
+      "rtol": 1e-06,
+      "note": "DIGITISED"
+    },
+    "c9_step_min": {
+      "kind": "bound",
+      "value": 1.5300000000000011,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 10, step f 0.9 to 0.8, points of X"
+    },
+    "step_X_min": {
+      "kind": "value",
+      "value": 1.2724826742473425,
+      "rtol": 0.0001
+    },
+    "step_X_max": {
+      "kind": "value",
+      "value": 2.7892657989637257,
+      "rtol": 0.0001
+    },
+    "step_Y_min": {
+      "kind": "value",
+      "value": 1.3699313376084632,
+      "rtol": 0.0001
+    },
+    "step_Y_max": {
+      "kind": "value",
+      "value": 2.723732379738024,
+      "rtol": 0.0001
+    },
+    "c10_f0": {
+      "kind": "bound",
+      "value": 0.8898988560536575,
+      "min": 0.85,
+      "max": 0.95,
+      "basis": "chosen",
+      "note": "DIGITISED, rounds to 0.9; bed height of the curves inferred"
+    },
+    "c10_f40": {
+      "kind": "bound",
+      "value": 0.8282227918202463,
+      "min": 0.75,
+      "max": 0.85,
+      "basis": "chosen",
+      "note": "DIGITISED, rounds to 0.8"
+    },
+    "c10_step": {
+      "kind": "value",
+      "value": -0.06414964040237833,
+      "rtol": 1e-05,
+      "note": "DIGITISED"
+    },
+    "c10_se": {
+      "kind": "value",
+      "value": 0.02267840689937875,
+      "rtol": 1e-05,
+      "note": "DIGITISED"
+    },
+    "c11_worst": {
+      "kind": "bound",
+      "value": -0.20402650160210994,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "DIGITISED conversions; step at 21 % minus step at 9 %, largest of four readings"
+    },
+    "refit_f0": {
+      "kind": "value",
+      "value": 0.8057203899392881,
+      "rtol": 0.0001,
+      "note": "DIGITISED"
+    },
+    "refit_step_9": {
+      "kind": "value",
+      "value": -0.05082647660965889,
+      "rtol": 0.001,
+      "note": "DIGITISED"
+    },
+    "refit_step_21": {
+      "kind": "value",
+      "value": -0.3140647381662277,
+      "rtol": 0.001,
+      "note": "DIGITISED"
+    },
+    "c12_rms": {
+      "kind": "bound",
+      "value": 4.7411509385190085,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "DIGITISED plug-flow curve, points of X at the best catalyst-to-flow ratio"
+    },
+    "c12_scale": {
+      "kind": "value",
+      "value": 0.4450225848260454,
+      "rtol": 0.001,
+      "note": "DIGITISED"
+    },
+    "c13_ratio_min": {
+      "kind": "bound",
+      "value": 2.3207530926046633,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 11a, drawn over computed S_CO, four heights and sixteen readings"
+    },
+    "c13_ratio_max": {
+      "kind": "value",
+      "value": 2.848704700932675,
+      "rtol": 0.0001,
+      "note": "DIGITISED"
+    },
+    "c14_min": {
+      "kind": "bound",
+      "value": 2.210000000000008,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED, smallest of three gaps between two drawings of one condition, points of X"
+    },
+    "c14_gap_1": {
+      "kind": "value",
+      "value": 3.469999999999999,
+      "rtol": 1e-06,
+      "note": "DIGITISED"
+    },
+    "c14_gap_2": {
+      "kind": "value",
+      "value": 2.8900000000000006,
+      "rtol": 1e-06,
+      "note": "DIGITISED"
+    },
+    "c14_gap_3": {
+      "kind": "value",
+      "value": 2.210000000000008,
+      "rtol": 1e-06,
+      "note": "DIGITISED"
+    },
+    "c15_row6": {
+      "kind": "bound",
+      "value": 0.5339420000000104,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "points, row 40/40/20 of Table 2"
+    },
+    "c15_others": {
+      "kind": "bound",
+      "value": 0.005124000000009232,
+      "max": 0.0143,
+      "basis": "chosen",
+      "note": "points, half units of X, S and Y"
+    },
+    "t2_S_from_Y": {
+      "kind": "value",
+      "value": 90.85203701733857,
+      "rtol": 1e-06
+    },
+    "t2_r": {
+      "kind": "value",
+      "value": 0.9771542984055098,
+      "rtol": 1e-06
+    },
+    "t2_spread": {
+      "kind": "value",
+      "value": 2.710000000000008,
+      "rtol": 1e-06
+    },
+    "c16_spread": {
+      "kind": "bound",
+      "value": 0.22801597743099933,
+      "max": 0.3,
+      "basis": "chosen",
+      "note": "points of X over seven splits, x_m 9 %, largest of sixteen readings"
+    },
+    "c17_u_ratio": {
+      "kind": "bound",
+      "value": 32.47287094167216,
+      "min": 25.0,
+      "basis": "chosen",
+      "note": "10 u_mf (room) over the printed u_mf at 548 K"
+    },
+    "c18_atoms": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "carbon and oxygen in every solve of the sweeps"
+    },
+    "o2_order_9": {
+      "kind": "value",
+      "value": 0.1474481824357913,
+      "rtol": 1e-06
+    },
+    "o2_order_2": {
+      "kind": "value",
+      "value": 0.2350575686961194,
+      "rtol": 1e-06
+    },
+    "rms_fig8": {
+      "kind": "value",
+      "value": 3.80132839488503,
+      "rtol": 0.0001,
+      "note": "DIGITISED"
+    },
+    "rms_fig9": {
+      "kind": "value",
+      "value": 4.218391425152549,
+      "rtol": 0.0001,
+      "note": "DIGITISED"
+    },
+    "rms_fig10_low": {
+      "kind": "value",
+      "value": 2.1597637429486523,
+      "rtol": 0.0001,
+      "note": "DIGITISED"
+    },
+    "rms_fig10": {
+      "kind": "value",
+      "value": 6.1094960962175575,
+      "rtol": 0.0001,
+      "note": "DIGITISED"
+    },
+    "rms_fig11": {
+      "kind": "value",
+      "value": 3.1438611776931804,
+      "rtol": 0.0001,
+      "note": "DIGITISED"
+    },
+    "c7_inside": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.00784020982000068,
+      "min_margin": 0.0001,
+      "note": "of nine roots inside 3 to 12 % O2; window CHOSEN"
+    },
+    "feeds_rich_gain": {
+      "kind": "exact",
+      "value": 2,
+      "note": "of twenty rows in which the richest membrane gas still gains somewhere"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_gap": [
+      "zero-gradient outlet instead of the tank value, coupled solve alone"
+    ],
+    "c2_order_min": [
+      "gas made by reaction left out, coupled solve alone",
+      "equal cells instead of stretched ones"
+    ],
+    "c2_order_max": [
+      "gas made by reaction left out, coupled solve alone"
+    ],
+    "c2_self_min": [
+      "equal cells instead of stretched ones"
+    ],
+    "c2_self_max": [
+      "gas made by reaction left out, coupled solve alone",
+      "equal cells instead of stretched ones"
+    ],
+    "c3_gap": [
+      "gas made by reaction left out, coupled solve alone",
+      "equal cells instead of stretched ones"
+    ],
+    "c4_n2_min": [
+      "distributor gas kept at 9 % O2 whatever the membranes add"
+    ],
+    "gain_n2_max": [
+      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "feed with 19 % O2 instead of 9 %",
+      "no DME formation",
+      "competing reading: membrane gas to the bubbles"
+    ],
+    "gain_uniform_min": [
+      "feed with 19 % O2 instead of 9 %",
+      "no DME formation",
+      "competing reading: membrane gas to the bubbles"
+    ],
+    "gain_uniform_max": [
+      "feed with 19 % O2 instead of 9 %",
+      "no DME formation",
+      "competing reading: membrane gas to the bubbles"
+    ],
+    "gain_air_min": [
+      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "feed with 19 % O2 instead of 9 %",
+      "no DME formation",
+      "competing reading: membrane gas to the bubbles"
+    ],
+    "c5_air_max": [
+      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "feed with 19 % O2 instead of 9 %"
+    ],
+    "c6_step_max": [
+      "distributor gas kept at 9 % O2 whatever the membranes add"
+    ],
+    "gain_n2_test": [
+      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "feed with 19 % O2 instead of 9 %",
+      "no DME formation",
+      "competing reading: membrane gas to the bubbles"
+    ],
+    "gain_air_test": [
+      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "feed with 19 % O2 instead of 9 %",
+      "no DME formation",
+      "competing reading: membrane gas to the bubbles"
+    ],
+    "c8_co_change": [
+      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "competing reading: membrane gas to the bubbles"
+    ],
+    "c8_dme_rise": [
+      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "feed with 19 % O2 instead of 9 %",
+      "no DME formation"
+    ],
+    "c4_worst": [
+      "distributor gas kept at 9 % O2 whatever the membranes add"
+    ],
+    "c5_worst": [
+      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "feed with 19 % O2 instead of 9 %"
+    ],
+    "c6_worst": [
+      "distributor gas kept at 9 % O2 whatever the membranes add"
+    ],
+    "fine_step_max": [
+      "distributor gas kept at 9 % O2 whatever the membranes add"
+    ],
+    "one_uniform": [
+      "no DME formation"
+    ],
+    "one_air": [
+      "the same defect, one phase, x_m from 5 %",
+      "no DME formation"
+    ],
+    "one_step_max": [
+      "the same defect, one phase, x_m from 5 %"
+    ],
+    "cause_no_dme_min": [
+      "the same defect, causes and profile"
+    ],
+    "cause_no_dme_max": [
+      "the same defect, causes and profile"
+    ],
+    "cause_no_order_min": [
+      "the same defect, causes and profile"
+    ],
+    "cause_no_order_max": [
+      "the same defect, causes and profile"
+    ],
+    "cause_no_use_min": [
+      "half of the oxygen consumed instead of none"
+    ],
+    "cause_no_use_max": [
+      "the same defect, causes and profile",
+      "half of the oxygen consumed instead of none"
+    ],
+    "o2_first_unstaged": [
+      "rates of all five reactions 10 % higher, unstaged feed"
+    ],
+    "o2_first_air": [
+      "the same defect, causes and profile"
+    ],
+    "ch3oh_first_air": [
+      "the same defect, causes and profile"
+    ],
+    "o2_last_air": [
+      "the same defect, causes and profile"
+    ],
+    "feeds_step_max": [
+      "the same defect, one other feed"
+    ],
+    "feeds_n2_min": [
+      "the same defect, one other feed"
+    ],
+    "feeds_rich_gain": [
+      "feed 20/12 of the 250 C row computed at 275 C (rows that gain somewhere)"
+    ],
+    "c7_inside": [
+      "factor step left in (f 0.8 staged against 0.9 not staged)"
+    ],
+    "xm_even_min": [
+      "factor step left in (f 0.8 staged against 0.9 not staged)"
+    ],
+    "xm_even_max": [
+      "factor step left in (f 0.8 staged against 0.9 not staged)"
+    ],
+    "xm_even_test": [
+      "factor step left in (f 0.8 staged against 0.9 not staged)"
+    ],
+    "one_n2": [
+      "no DME formation"
+    ],
+    "one_xm_even": [
+      "no DME formation"
+    ],
+    "one_no_dme": [
+      "one phase with 20 % more catalyst"
+    ],
+    "one_no_order": [
+      "one phase with 20 % more catalyst"
+    ],
+    "one_no_use": [
+      "one phase with 20 % more catalyst"
+    ],
+    "split_place_min": [
+      "D_g 30 % higher"
+    ],
+    "split_place_max": [
+      "D_g 30 % higher"
+    ],
+    "split_comp_min": [
+      "D_g 30 % higher"
+    ],
+    "split_comp_max": [
+      "D_g 30 % higher"
+    ],
+    "split_utot_place_min": [
+      "D_g 30 % higher"
+    ],
+    "split_utot_place_max": [
+      "D_g 30 % higher"
+    ],
+    "split_utot_comp_min": [
+      "D_g 30 % higher"
+    ],
+    "split_utot_comp_max": [
+      "D_g 30 % higher"
+    ],
+    "split_utot_total_min": [
+      "D_g 30 % higher"
+    ],
+    "split_utot_total_max": [
+      "D_g 30 % higher"
+    ],
+    "step_X_min": [
+      "D_g 30 % higher"
+    ],
+    "step_X_max": [
+      "D_g 30 % higher"
+    ],
+    "step_Y_min": [
+      "D_g 30 % higher"
+    ],
+    "step_Y_max": [
+      "D_g 30 % higher"
+    ],
+    "feed_share_air": [
+      "30 % of the gas staged instead of 40 %"
+    ],
+    "feed_o2_air": [
+      "30 % of the gas staged instead of 40 %"
+    ],
+    "feed_share_uniform": [
+      "30 % of the gas staged instead of 40 %"
+    ],
+    "feed_share_15": [
+      "30 % of the gas staged instead of 40 %"
+    ],
+    "feed_o2_n2": [
+      "30 % of the gas staged instead of 40 %"
+    ],
+    "feed_ch3oh_n2": [
+      "30 % of the gas staged instead of 40 %"
+    ],
+    "c9_gain_max": [
+      "Fig. 10 read at f 1 for the staging"
+    ],
+    "c9_step_min": [
+      "Fig. 10 step read from f 0.9 to 1"
+    ],
+    "c9_gain_min": [
+      "Fig. 10 read at f 1 for the staging"
+    ],
+    "c10_f0": [
+      "bed height left out of the abscissa of Fig. 10"
+    ],
+    "c10_f40": [
+      "bed height left out of the abscissa of Fig. 10"
+    ],
+    "c10_step": [
+      "bed height left out of the abscissa of Fig. 10"
+    ],
+    "c10_se": [
+      "bed height left out of the abscissa of Fig. 10"
+    ],
+    "c11_worst": [
+      "x_m ignored in the refit (9 % in both)"
+    ],
+    "refit_f0": [
+      "competing reading in the refit: closures at u_tot"
+    ],
+    "refit_step_9": [
+      "competing reading in the refit: closures at u_tot"
+    ],
+    "refit_step_21": [
+      "competing reading in the refit: closures at u_tot"
+    ],
+    "c12_rms": [
+      "no water term in the plug-flow kinetics"
+    ],
+    "c12_scale": [
+      "no water term in the plug-flow kinetics"
+    ],
+    "c13_ratio_min": [
+      "k_CO 2.5 times the printed value"
+    ],
+    "c13_ratio_max": [
+      "k_CO 0.8 times the printed value"
+    ],
+    "rms_fig8": [
+      "competing reading: exponent 0.55 z/D_T"
+    ],
+    "rms_fig9": [
+      "competing reading: exponent 0.55 z/D_T"
+    ],
+    "rms_fig10_low": [
+      "competing reading: exponent 0.55 z/D_T"
+    ],
+    "rms_fig10": [
+      "competing reading: exponent 0.55 z/D_T"
+    ],
+    "rms_fig11": [
+      "competing reading: exponent 0.55 z/D_T"
+    ],
+    "c14_gap_1": [
+      "Fig. 9 read at f 1 instead of 0.9"
+    ],
+    "c14_gap_2": [
+      "Fig. 10 read at f 1 instead of 0.9 and 0.8"
+    ],
+    "c14_gap_3": [
+      "Fig. 10 read at f 1 instead of 0.9 and 0.8"
+    ],
+    "c14_min": [
+      "Fig. 9 read at f 1 instead of 0.9",
+      "Fig. 10 read at f 1 instead of 0.9 and 0.8"
+    ],
+    "c15_row6": [
+      "selectivity 90.85 in row 40/40/20",
+      "yield 85.94 in row 40/40/20"
+    ],
+    "c15_others": [
+      "row 40/40/20 counted among the others, S 90.0 in it"
+    ],
+    "t2_S_from_Y": [
+      "yield 85.94 in row 40/40/20"
+    ],
+    "t2_r": [
+      "row 33/33/33 of Table 2 left out"
+    ],
+    "t2_spread": [
+      "row 33/33/33 of Table 2 left out"
+    ],
+    "c16_spread": [
+      "air through the bundles"
+    ],
+    "c17_u_ratio": [
+      "viscosity of cold gas (1.76e-5 Pa s)"
+    ],
+    "c18_atoms": [
+      "one HCHO per DME oxidised"
+    ],
+    "o2_order_9": [
+      "rate constants at 250 C"
+    ],
+    "o2_order_2": [
+      "rate constants at 250 C"
+    ]
+  },
+  "rows": {
+    "defined": 36,
+    "recorded": 36
+  }
+}
