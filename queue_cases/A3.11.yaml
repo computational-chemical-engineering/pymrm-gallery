@@ -1,19 +1,9 @@
 id: A3.11
 section: A
-title: Dixon–Cresswell heat transfer params
 catalog_reference: AIChE J 25 (1979)
 priority: P2
 tier: T1
-structures: S6
 status: unclaimed
-reference:
-  authors: ["Dixon, Anthony G.", "Cresswell, David L."]
-  year: 1979
-  title: Theoretical Prediction of Effective Heat Transfer Parameters in Packed Beds
-  container: AIChE Journal 25(4) 663-676 (1979)
-  doi: 10.1002/aic.690250413
-  affiliation: University of Edinburgh; Systems Engineering Group, E.T.H.-Zentrum, Zurich
-  received: Manuscript received September 6, 1978; revision received March 19, accepted March 29, 1979
 paper:
   on_disk: "Dixon1979-effective-heat-transfer-parameters-AIChEJ25-663.pdf"
   open_access: null
@@ -29,13 +19,6 @@ paper:
     LNG / saturated-liquid-density paper citing Kay, Klosek & McKinley, Soave and
     so on. Dixon & Cresswell begins halfway down that same page. Anyone who reads
     only the first screen will conclude this is the wrong file. It is not.
-doi_source: >
-  crossref-VERIFIED against the document on 2026-08-05. The recorded
-  crossref-auto DOI 10.1002/aic.690250413 is printed in the Wiley Online Library
-  stamp down the margin of every page ("aiche.onlinelibrary.wiley.com/doi/
-  10.1002/aic.690250413 by Technical University Eindhoven ... [05/08/2026]"),
-  and volume, issue, year and page range all agree with the printed running
-  heads. Verified against the document, not merely against Crossref metadata.
 blocker: null
 
 text_layer:
@@ -83,11 +66,23 @@ related_on_disk: >
   and Wakao data-analysis method. Coordinate: whichever page is built second must
   read the first and reconcile, per AGENTS.md's rule on borrowed datasets. Do not
   build both in ignorance of each other.
-
-validation_route: printed numbers (Table 1) plus the Olbrich analytical solution; the rest is figures
-notes: >
-  S6 (two-dimensional axial-plus-radial), so this is a real pymrm page rather
-  than a correlation plot - construct_div with nu=1 for the cylindrical geometry
-  and a Robin wall condition. Check the A1.8/A3.12 sign convention on the
-  outward normal before writing the wall bc.
-updated: '2026-08-05'
+title: "Dixon and Cresswell (1979): which effective parameter carries the wall in a packed bed"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL. BOTH MODELS, ALL
+  RELATIONS AND ONE WORKED CASE WITH EVERY GROUP ARE PRINTED. MEASUREMENTS ARE PRINTED ONLY IN TABLE 1; FIG. 5 IS DIGITISED (22 SYMBOLS).'
+structures: [S6, S7]
+reference:
+  authors:
+  - Dixon, Anthony G.
+  - Cresswell, David L.
+  year: 1979
+  title: Theoretical prediction of effective heat transfer parameters in packed beds
+  container: AIChE Journal 25(4), 663-676
+  doi: 10.1002/aic.690250413
+  affiliation: 'Systems Engineering Group, E.T.H.-Zentrum, Zurich; Dixon at the Mathematics Research Center, University of Wisconsin'
+  received: 'July 12, 1978; revision received March 1, accepted March 23, 1979 (p. 676)'
+validation_route: 'two worked cases of the Appendix (p. 675), Table 1 (p. 671), Fig. 5 (digitised); full model by pymrm and by a spectral route'
+notes: 'Case-file errors: the received dates given before (September 6, 1978 ...) belong to the preceding article on PDF page 1; the title
+  block says E.T.H. Zurich, not Edinburgh; Olbrich (1970) is cited, not used as a check; the defining equation of the third axial Peclet
+  number is (A16); Table 1 is not the only printed result, p. 675 prints two worked cases. Misprints: sign in (A15); x < 0 for x > 0 and a
+  slip in the perturbation line of case (2); Table 1 row Re 429 (temperatures give 0.777, printed 0.793); H. Wakao for N. Wakao.'
+updated: '2026-12-22'
