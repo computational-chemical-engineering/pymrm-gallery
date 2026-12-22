@@ -2552,6 +2552,39 @@ models:
     - B3.1
     - D1.5
 
+  - id: A3.13
+    slug: zehner-schluender-unit-cell
+    title: "Zehner and Schlünder's bed conductivity against its own unit cell"
+    description: >
+      The Zehner-Schlünder formula for the stagnant conductivity of a packed bed, derived from its
+      printed unit cell and compared with a pymrm solution of heat conduction in that same cell. The
+      formula is the cell with sideways conduction forbidden, a lower bound. The resolved cell conducts
+      more, and with the same uniform gas conductivity it lies above every one of the printed
+      measurements of Mou et al., which the formula follows closely. The page also computes what a
+      contact area and the rarefied gas in the narrow gap would do. Radiation is not included.
+    section: A
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S6]
+    phases: [gas-solid]
+    reference:
+      authors: ["Zehner, P.", "Schlünder, E. U."]
+      year: 1970
+      container: "Chemie Ingenieur Technik 42, 933-941"
+      doi: 10.1002/cite.330421408
+    reference_read_from:
+      authors: ["Kandula, M."]
+      year: 2010
+      container: "NASA Kennedy Space Center, KSC-2010-007"
+      note: "Reprints the unit cell, the formula and the porosity condition as its Eqs. 8 to 10. Tables, contact term and gas correction from Mou et al. (2025), Powder Technology 453, 120604, doi 10.1016/j.powtec.2024.120604."
+    pymrm_api: [construct_grad, construct_div, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: partial, note: "Tables 2 and 3 of Mou et al. (2025), typed from the page images; measurements of five earlier papers"}
+    note: >
+      Origin not on disk. The gas conductivity is not printed and is recovered from the printed
+      predictions. Contact fraction and gas correction are those of Mou et al.
+    related: [A3.12, A3.15, D1.1]
+
   - id: A3.15
     slug: graetz-nusselt
     title: "Graetz–Nusselt problem"
