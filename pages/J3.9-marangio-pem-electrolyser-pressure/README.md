@@ -5,7 +5,7 @@ Marangio, Santarelli and Cali tested a 12-cell PEM electrolyser stack with up to
 - **Structures:** `S3`, `S10`
 - **Reference:** F. Marangio, M. Santarelli and M. Cali, Int. J. Hydrogen Energy 34, 1143-1158 (2009), doi `10.1016/j.ijhydene.2008.11.083`. One table row of Carmo et al., Int. J. Hydrogen Energy 38, 4901-4934 (2013), doi `10.1016/j.ijhydene.2013.01.151`. The local membrane balance and its closed forms are the page's own.
 - **Data:** Figs. 12, 13 and 19 to 23, DIGITISED (tier 4) from the line art; only Fig. 19 shows measured points, for two of the 21 tests. Independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

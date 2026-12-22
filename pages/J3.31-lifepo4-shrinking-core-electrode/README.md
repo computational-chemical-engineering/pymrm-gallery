@@ -5,7 +5,7 @@ Srinivasan and Newman (2004) model the discharge of a porous LiFePO4 electrode i
 - **Structures:** `S12` (front in every particle), `S8` (particles in an electrode), `S10` (potentials without a time derivative)
 - **Reference:** V. Srinivasan and J. Newman, J. Electrochem. Soc. 151(10), A1517-A1529 (2004), doi `10.1149/1.1785012` (journal page = PDF page + 1515). The porous-electrode equations are cited by the paper, not printed; the page uses the forms of `J3.4`. The closed form for one particle and its group J are those of V. R. Subramanian, H. J. Ploehn and R. E. White, J. Electrochem. Soc. 147(8), 2868 (2000), doi `10.1149/1.1393618` (Eqs. 32 to 36, not on disk, read from the author copy on the web); its first correction is derived here.
 - **Data:** Figs. A1, A2, 4b, 5, 6, 7c and 8, DIGITISED (tier 4): model lines of the paper, plus measured points of Fig. 5; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

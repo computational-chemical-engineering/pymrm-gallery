@@ -4,7 +4,7 @@ id: J3.31
 slug: lifepo4-shrinking-core-electrode
 title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
 section: J
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: [S12, S8, S10]

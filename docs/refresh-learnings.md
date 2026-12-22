@@ -540,3 +540,12 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 513 | 2026-12-22 | `C2.2` | Before a miss counts against a model, score the rival on the same datum: C2.2's pellet makes three times the measured CO2 of run 1, and so does the paper's apparent law without a pellet. |
 | 514 | 2026-12-22 | `C2.2` | "Its sign is open" needs a look at the source's own data: C2.2's extra volume runs from -15 to +21 % over the diffusivities scanned, but at the diffusivity that the measured run asks for it has the paper's sign in all 21 cases. |
 | 515 | 2026-12-22 | `C2.2` | Print two fits of one unprinted parameter side by side: Lambda 61 to 66 from Fig. 11 and 87 to 1,793 from run 1 do not agree, and the page says so without a cause. |
+| 516 | 2026-12-22 | `J3.9` | Score a refit verdict with the omitted points put back: one point near zero current reversed it. |
+| 517 | 2026-12-22 | `J3.9` | Refit without points at an instrument limit (two currents, one voltage) before saying that a loss vanishes. |
+| 518 | 2026-12-22 | `J3.9` | One test drawn in several figures of a paper can differ by more than the reading error; curve end points expose swapped legend labels. |
+| 519 | 2026-12-22 | `J3.9` | A constant offset and the logarithm of an exchange current are the same constant away from zero current: name both. |
+| 520 | 2026-12-22 | `J3.31` | Compare remedies at equal factors: D x 1000 against resistances removed gave another order than D x 2 against resistances / 2. |
+| 521 | 2026-12-22 | `J3.31` | Search the origin of a closed form before calling it the page's own (Subramanian, Ploehn and White 2000). |
+| 522 | 2026-12-22 | `J3.31` | Before a page says where a paper's advice stops, read what the paper says on the next page: it had already named the high-power case. |
+| 523 | 2026-12-22 | `J3.31` | Three-point boundary gradients show a low order on coarse grids; state the missed rule and use a Richardson gap. |
+| 524 | 2026-12-22 | `J3.31` | An exact charge balance exposed a wrong check row. |
