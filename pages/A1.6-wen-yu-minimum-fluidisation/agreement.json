@@ -90,10 +90,10 @@
     },
     "voidages_with_viscous_end_worse": {
       "kind": "exact",
-      "value": 4,
-      "margin": 0.8485044394791927,
-      "min_margin": 0.5,
-      "note": "of the five voidages, margin in percentage points"
+      "value": 3,
+      "margin": 8.360158087908886,
+      "min_margin": 1.0,
+      "note": "of the four voidages other than 0.36, margin in percentage points; at 0.36 the two ends differ by less than 1 point"
     },
     "viscous_turbulent_flip_eps": {
       "kind": "value",

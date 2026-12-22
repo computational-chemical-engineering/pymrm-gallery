@@ -30,8 +30,8 @@
 # to fluidise from particle size, densities and viscosity alone, without a voidage or a
 # sphericity. Its constants 33.7 and 0.0408 follow from Ergun's packed-bed equation
 # (constants 150 and 1.75) when two groups of voidage and sphericity are set to 11 and 14.
-# For small spheres that is the same as assuming a bed voidage of 0.383, so the estimate
-# is too low when the bed is looser than that. On eight sieve cuts of one spherical
+# For small spheres that is the same as assuming a bed voidage of 0.383, so by Ergun's
+# equation the estimate is too low when the bed is looser than that. On eight sieve cuts of one spherical
 # plastic powder in air (Geldart, 1973) it is low on every cut, by 25 % on average and by
 # 54.5 % for the finest, if the particles are true spheres. Whether the voidage or
 # Ergun's constants are to blame stays open: at the voidage that follows from Geldart's
@@ -652,9 +652,10 @@ print("the paper's 0.36 to 0.46 for spheres, just below the lowest of its three 
 assert EPS_QUOTED[0] < EPS_FROM_2 < EPS_QUOTED[1]
 
 # %%
-display(Markdown(fill(r"""Wen and Yu's Figure 3 draws both relations against $\phi_s$: the two curves cross near
-$\phi_s$ = 0.6 and again near 0.1 (read by eye), and are apart at $\phi_s$ = 1. The
-calculation gives the crossings of the printed numbers 11 and 14 exactly.
+display(Markdown(fill(r"""Wen and Yu's Figure 3 draws both relations against $\phi_s$. The two curves cross near $\phi_s$ = 0.6
+and again near 0.1, and at $\phi_s$ = 1 they end near $\epsilon_{mf}$ = 0.42 and 0.46 (all read by eye, the last two to about
+0.01). The printed numbers 11 and 14 give lower voidages for a sphere, @@e2@@ and @@e3@@; the calculation below uses the printed
+numbers, because they are the ones that give 33.7 and 0.0408.
 
 The constants 33.7 and 0.0408 behave as though every powder were a packing of
 sphericity $\phi_s \approx @@phi@@$ at a voidage $\epsilon_{mf} \approx @@eps@@$. Wen
@@ -676,7 +677,8 @@ about @@gap@@ % apart, and only the first of them matters at small particle size
 because equation (2) is what multiplies the viscous term. That single number,
 @@e2@@, is what decides the fine powders in Check 3: it lies in the lower part of the
 0.36 to 0.46 the paper gives for spheres, just below the lowest of its three averages
-(0.386, 0.40, 0.42).
+(0.386, 0.40, 0.42), and 0.002 below the 0.385 at which the range given for relations
+(2) and (3), all shapes, begins.
 
 The second root of the quartic, $\phi_s \approx @@phi2@@$, is excluded by the
 paper's own printed $\phi_s$ range, 0.136 to 1.0. It is recorded here because a
@@ -743,9 +745,13 @@ claims.value("dev_vs_exact_ergun_turbulent_eps042_pct", DEV_TURB_042)
 claims.value("dev_vs_exact_ergun_viscous_eps040_pct", DEV_VISC_040)
 claims.value("dev_vs_exact_ergun_viscous_eps036_pct", LIM[0.36][0])
 claims.value("dev_vs_exact_ergun_turbulent_eps036_pct", LIM[0.36][1])
-DIFF_WORSE = np.array([abs(LIM[e][0]) - abs(LIM[e][1]) for e in EPS_QUOTED])
-N_VISC_WORSE = claims.count("voidages_with_viscous_end_worse", DIFF_WORSE, 0.0, min_margin=0.5,
-                            note="of the five voidages, margin in percentage points")
+# At 0.36 the two ends differ by less than 1 point (the flip lies at 0.361, inside the rounding of a
+# printed 0.36), so the count runs over the other four voidages, where the margin is more than 1 point.
+EPS_CLEAR = tuple(e for e in EPS_QUOTED if e != EPS_QUOTED[0])
+DIFF_WORSE = np.array([abs(LIM[e][0]) - abs(LIM[e][1]) for e in EPS_CLEAR])
+N_VISC_WORSE = claims.count("voidages_with_viscous_end_worse", DIFF_WORSE, 0.0, min_margin=1.0,
+                            note="of the four voidages other than 0.36, margin in percentage points; "
+                                 "at 0.36 the two ends differ by less than 1 point")
 def flip_voidage(lower=False, **kw):
     """A voidage at which the viscous and turbulent deviations are equal in size, by ``find_roots``.
 
@@ -773,7 +779,7 @@ print(f"eq. (1) is {abs(DEV_VISC_042):.1f} % LOW in the viscous limit and {abs(D
 print(f"The viscous limit is exact (zero deviation) at eps_mf = {EPS_FROM_2:.4f}, the turbulent limit at "
       f"{EPS_FROM_3:.4f} (the voidages eqs. (2) and (3) force on a sphere):")
 print(f"between them eq. (1) is low at the viscous end and high at the turbulent end. The viscous end is the worse one in "
-      f"{N_VISC_WORSE} of the {len(EPS_QUOTED)} voidages above.")
+      f"{N_VISC_WORSE} of the {len(EPS_CLEAR)} voidages above other than 0.36, where the two differ by less than 1 point.")
 print(f"The two ends are equally far from the balance at eps_mf = {EPS_FLIP:.3f} and {EPS_FLIP_LOW:.3f}; between these the "
       "turbulent end is the worse one, outside them the viscous end.")
 
@@ -789,9 +795,9 @@ the square root halves whatever error equation (3) carries. At the $\epsilon_{mf
 and Yu print for their own data, equation (2)'s group is far from its target (the viscous
 end is @@v42@@ % low) while equation (3)'s is close (the turbulent end is @@t42@@ % low). At
 0.386 the order reverses: the viscous end is only @@v386@@ % low and the turbulent end is
-@@t386@@ % **high**. At 0.36, the lower end of the paper's range for spheres, both ends are high,
-by @@v36@@ % (viscous) and @@t36@@ % (turbulent). Of the five voidages the paper quotes for spheres,
-the viscous end is the worse one at @@nv@@, the turbulent end at @@nt@@.
+@@t386@@ % **high**. At 0.36, the lower end of the paper's range for spheres, both ends are high and nearly equal,
+by @@v36@@ % (viscous) and @@t36@@ % (turbulent). Of the other four voidages the paper quotes for spheres,
+the viscous end is clearly the worse one at @@nv@@, the turbulent end at @@nt@@; at 0.36 the two ends differ by less than 1 point.
 
 This matters for reading the rest of the page. Every measurement available here
 is at the viscous end, so the deviations reported below test that end and say
@@ -804,11 +810,12 @@ correlation's error over its whole range depends on a voidage the data do not fi
 runs, @@n7x@@ from two other laboratories) and got @@k1r@@ and @@k2r@@ against the printed 150
 and 1.75. The next cell pushes that refit through the same derivation, and then four
 others: each of the three panels alone, and all markers without a weight. How far the
-result moves from one refit to the next is the measure of how well the constants are known.
+result moves from one refit to the next shows how well this one figure fixes the constants; the five are
+not independent, because the fits to all markers contain the three panels.
 """, v42=f"{abs(DEV_VISC_042):.1f}", t42=f"{abs(DEV_TURB_042):.1f}", v36=f"{LIM[0.36][0]:.1f}",
     v386=f"{abs(LIM[0.386][0]):.1f}", t36=f"{LIM[0.36][1]:.1f}", t386=f"{LIM[0.386][1]:.1f}",
     n7=N_E7, n7o=N_E7_OWN, n7x=N_E7 - N_E7_OWN,
-    nv=N_VISC_WORSE, nt=len(EPS_QUOTED) - N_VISC_WORSE, k1r=f"{K1_REFIT:.1f}", k2r=f"{K2_REFIT:.3f}")))
+    nv=N_VISC_WORSE, nt=len(EPS_CLEAR) - N_VISC_WORSE, k1r=f"{K1_REFIT:.1f}", k2r=f"{K2_REFIT:.3f}")))
 
 # %%
 def error_budget(refit=(K1_REFIT, K2_REFIT), eps=0.42, printed=(C1_PRINT, C2_PRINT)):
@@ -1027,7 +1034,7 @@ def cost_claims(**kw):
     v42, t42 = limit_deviations(eps=0.42, **kw)
     v40, _ = limit_deviations(eps=0.40, **kw)
     count = int(sum(abs(limit_deviations(eps=e, **kw)[0]) > abs(limit_deviations(eps=e, **kw)[1])
-                    for e in EPS_QUOTED))
+                    for e in EPS_CLEAR))
     v36, t36 = limit_deviations(eps=0.36, **kw)
     out = dict(dev_vs_exact_ergun_viscous_eps042_pct=v42, dev_vs_exact_ergun_turbulent_eps042_pct=t42,
                dev_vs_exact_ergun_viscous_eps040_pct=v40, voidages_with_viscous_end_worse=count,
@@ -1053,7 +1060,7 @@ brk_all("every voidage of the table read 0.05 high",
         dict(dev_vs_exact_ergun_viscous_eps042_pct=_sh[0.42][0], dev_vs_exact_ergun_turbulent_eps042_pct=_sh[0.42][1],
              dev_vs_exact_ergun_viscous_eps040_pct=_sh[0.40][0],
              dev_vs_exact_ergun_viscous_eps036_pct=_sh[0.36][0], dev_vs_exact_ergun_turbulent_eps036_pct=_sh[0.36][1],
-             voidages_with_viscous_end_worse=int(sum(abs(v) > abs(t) for v, t in _sh.values()))))
+             voidages_with_viscous_end_worse=int(sum(abs(v) > abs(t) for e, (v, t) in _sh.items() if e in EPS_CLEAR))))
 for row, kw in [("the refit of the present-investigation panel alone used (k1 = 146.6, k2 = 1.884)", dict(refit=A1_PANEL)),
                 ("refit constants swapped (k1 and k2 exchanged)", dict(refit=(K2_REFIT, K1_REFIT))),
                 ("Kozeny-Carman k1 = 180 as the refit", dict(refit=(K1_CARMAN, K2_REFIT))),
@@ -1594,8 +1601,8 @@ print("      The REFERENCE is phi_s-free; eq. (1) is not (Check 4). So sphericit
 print("      can move the correlation but cannot move this contradiction.")
 BIAS_PROJ = MEAS["exact_ergun_bias_eps_0_projected_phi_s_090_pct"]
 print("      This holds if the printed size is a true surface/volume diameter. Geldart sized by")
-print("      microscope count; if that gave a projected diameter, eq. (1) would not depend on phi_s")
-print(f"      here and the exact balance at eps_0 would fall from {BIAS_AT_E0:+.0f} % to {BIAS_PROJ:+.0f} % at phi_s = 0.9.")
+print("      microscope count; if the printed size is instead the volume-equivalent diameter, eq. (1) does not")
+print(f"      depend on phi_s here and the exact balance at eps_0 falls from {BIAS_AT_E0:+.0f} % to {BIAS_PROJ:+.0f} % at phi_s = 0.9.")
 print("\n    SO THE PAGE DOES NOT CLAIM THAT THE BIAS BELONGS TO EQS. (2) AND (3)")
 print("    RATHER THAN TO THE ERGUN EQUATION. What the data support is narrower:")
 print(f"    the voidage eq. (2) forces at phi_s = 1 ({EPS_FROM_2:.3f}) is below the band that")
@@ -1744,8 +1751,8 @@ print("So the measured verdict is a JOINT test of the voidage approximation AND 
 print("Diakon's sphericity, and the page cannot separate them: Geldart prints no")
 print("numerical phi_s, only the phrase 'having spherical particles'.")
 print("This holds if the printed size is a true surface/volume diameter. Geldart sized by microscope")
-print("count; if that gave a projected diameter, eq. (1) would not depend on phi_s here and the exact")
-print(f"balance at eps_0 would fall from {BIAS_AT_E0:+.0f} % to {BIAS_PROJ:+.0f} % at phi_s = 0.9.")
+print("count; if the printed size is instead the volume-equivalent diameter, eq. (1) does not depend on")
+print(f"phi_s here and the exact balance at eps_0 falls from {BIAS_AT_E0:+.0f} % to {BIAS_PROJ:+.0f} % at phi_s = 0.9.")
 print("Under the plausible readings the headline is:")
 for p, word in ((1.00, "spherical exactly"), (0.95, "very nearly spherical"), (0.90, "roughly spherical")):
     print(f"   phi_s = {p:.2f} ({word:22s}) -> eq. (1) low by {abs(dia_bias_at(p)):.1f} % on average")
@@ -1979,9 +1986,9 @@ sphere. Force $\phi_s = 1$ and they contradict each other by @@gap@@ % in
 $\epsilon_{mf}$; the one that sets the viscous term is @@e2@@, just below the lowest
 average (0.386) the paper gives for spheres. Anyone using equation (1) on a fine
 spherical powder is in effect using the Ergun equation at $\epsilon_{mf}$ = @@e2@@, a
-denser packing than any of the averages its authors give, so it predicts a low velocity
-when the bed is looser than that. The paper's Figure 3 shows the same two relations as
-curves; the page adds the numbers.
+denser packing than any of the averages its authors give, so by that equation it predicts
+a low velocity when the bed is looser than that. The paper's Figure 3 draws the same two relations, but its curves lie about 0.04 higher at
+$\phi_s$ = 1 than the printed 11 and 14 give; the page uses the printed numbers.
 
 **The error budget, split, one limit at a time, and with the voidage it depends on.**
 At the $\epsilon_{mf} = 0.42$ Wen and Yu print for their own data, the voidage cost in
