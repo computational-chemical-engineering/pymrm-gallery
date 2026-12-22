@@ -7928,6 +7928,16 @@ models:
     data: {tier: 0, method: table, status: complete}
     related: [J3.4, J3.5, J3.2, J3.7, B1.1]
 
+  - id: J3.8
+    slug: achenbach-planar-sofc
+    title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
+    description: >
+      Achenbach's adiabatic planar solid oxide fuel cell with methane reforming in the fuel channel, rebuilt
+      as three coupled temperature fields under one uniform cell voltage. The ohmic resistance, which the paper
+      does not print, is fitted by an Arrhenius curve to resistance estimates from its cross-flow maps; with it the
+      cell is run in co- and counter-flow for comparison with the paper's performance table and isotherms. The scan
+      reports which results hold in every tested case, and freezing the temperature dependence of the resistances
+      (their Arrhenius factors) removes the rebuilt cell's counter-flow lead.
   - id: J3.7
     slug: bernardi-verbrugge-water-flux
     title: "Bernardi and Verbrugge (1992): fuel-cell water flux and the thickness of the catalyst layers"
@@ -7941,6 +7951,21 @@ models:
     status: planned
     tier: T1
     priority: P2
+    structures: [S6, S7, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Achenbach, E."]
+      year: 1994
+      container: "Journal of Power Sources 49, 333-348"
+      doi: 10.1016/0378-7753(93)01833-4
+    predicts: [cell voltage at a given load, solid temperature extremes and gradients, current density distribution, methane conversion along the cell]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, continuation, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 6, method: digitised, status: complete}
+    note: >
+      Read in full from the page images (300 ppi). Heat transfer coefficients, channel heights, in-plane conductivity
+      and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
+      cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
+    related: [J3.1, J3.6, D3.1, D3.8, C2.1]
     structures: [S3, S10]
     phases: [gas-liquid-solid]
     reference:
