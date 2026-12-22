@@ -21,6 +21,8 @@ datasets:
   - robeson-2008-near-bound-points
   - robeson-2008-table13-knudsen-transition
   - robeson-2008-printed-claims
+  - robeson-1991-prior-bounds-text
+  - robeson-2008-fig10-circles
 
 structures_note: >
   DELIBERATELY EMPTY, and the page says so in its "PyMRM implementation" section. The Robeson
@@ -55,17 +57,19 @@ reference_read_from:
   container: "Journal of Membrane Science 320(1-2) 390-400"
   doi: 10.1016/j.memsci.2008.04.030
   note: >
-    THE PRIOR BOUNDS ARE READ FROM THIS PAPER'S RESTATEMENT, NOT FROM THEIR ORIGIN. Robeson (1991),
-    J. Membr. Sci. 62, 165 and Robeson, Burgoyne, Langsam, Savoca & Tien (1994), Polymer 35, 4970
-    are the origin of every value in Table 12's "Prior upper bound data (1,2)" block. Neither is on
-    disk and neither was consulted. Nothing on this page can establish that the 2008 restatement is
-    faithful to the 1991/1994 papers, and the page says so wherever a prior value carries a result.
+    THE PRIOR BOUNDS ARE READ FROM THIS PAPER'S RESTATEMENT. Robeson (1991), J. Membr. Sci. 62, 165
+    and Robeson, Burgoyne, Langsam, Savoca & Tien (1994), Polymer 35, 4970 are the origin of the
+    values in Table 12's "Prior upper bound data (1,2)" block. The 1991 paper was available as
+    machine-read (OCR) text only: the digits of its 18 values of k and n for nine pairs all equal
+    that block. The 1994 values (H2/CO2 and He/CO2) were not checked against their source.
 
-origin_not_consulted:
+origin_read_as_text_only:
   - authors: ["Robeson, L. M."]
     year: 1991
     container: "Journal of Membrane Science 62, 165"
-    role: "origin of the prior upper bounds for O2/N2, CO2/CH4, H2/N2, H2/CH4, He/N2, He/CH4, He/H2, H2/O2, He/O2"
+    role: "origin of the prior upper bounds for O2/N2, CO2/CH4, H2/N2, H2/CH4, He/N2, He/CH4, He/H2, H2/O2, He/O2; its Table 2 also prints Breck's kinetic diameters"
+
+origin_not_consulted:
   - authors: ["Robeson, L. M.", "Burgoyne, W. F.", "Langsam, M.", "Savoca, A. C.", "Tien, C. F."]
     year: 1994
     container: "Polymer 35, 4970"
@@ -75,7 +79,8 @@ origin_not_consulted:
     container: "Zeolite Molecular Sieves"
     role: >
       source of the Lennard-Jones kinetic diameters behind Fig. 12. NOT consulted and NOT needed:
-      the 2008 paper prints no diameters, so Fig. 12's slope-diameter correlation is out of scope.
+      the 2008 paper prints no diameters (Table 2 of the 1991 paper does), and Fig. 12's
+      slope-diameter correlation is out of scope.
       Searched for: the string "diameter" in the full text layer; every occurrence is prose, a
       caption or eq. (1), and the only numeric diameters printed anywhere are PTMSP's pore size.
   - authors: ["Freeman, B. D."]
@@ -89,11 +94,12 @@ origin_not_consulted:
 data:
   tier: 2
   method: >
-    four datasets, all transcription of printed tables and printed sentences from digit-scale crops
+    four datasets are transcription of printed tables and printed sentences from digit-scale crops
     of 300 dpi renders, cross-checked against the born-digital text layer: Table 12 (26 rows, NA
     structure preserved), Tables 1-11 (117 near-bound points), Tables 13a/13b (26 rows), and the
-    prose claims tested, quoted verbatim. NO FIGURE WAS DIGITISED and none needed to be - the
-    twelve figures carry data clouds the tables already print the relevant part of.
+    prose claims tested, quoted verbatim. Two small lists support single
+    statements: nine pairs of prior constants from the machine-read text of the 1991 paper, and five
+    circles of Fig. 10 read by eye. No figure was digitised as a data set.
   status: complete
 
 fit_or_test: >
@@ -102,9 +108,9 @@ fit_or_test: >
   that lie above the line are not fit residuals; they are what "by eye" amounts to. Three labels
   are used throughout: (a) TRANSCRIPTION, Tables 1-13 as printed; (b) INTERNAL CONSISTENCY, V1
   (Tables 13a/13b from Table 12) and V2 (the printed prior/present pairs of Table 13), which test
-  this page's arithmetic and transcription and cannot test Robeson's; (c) INDEPENDENT ESTIMATE,
+  this page's arithmetic and transcription and cannot test Robeson's; (c) SEPARATE ESTIMATE,
   V3's covering-line envelope, a different objective on a subset of the data, offered as a
-  diagnostic and not as a correction. V2 is a consistency identity, not a second route: its
+  diagnostic and not as a correction, on points Robeson chose for lying close to his present line. V2 is a consistency identity, not a second route: its
   residual is the difference of the two corresponding V1 residuals, which the page registers as
   an identity claim. The only second route to the shift is (c), whose scope is the present line
   only; both routes read the prior block from the same restatement and use the same reference
@@ -122,7 +128,7 @@ caveats:
   - "The 117 points are a COMPILATION citing 44 distinct primary references, none of which was consulted. The page can show a point sits above the line Robeson drew; it cannot show the point is right"
   - "ks in Tables 13a/13b is an INPUT, not a checked quantity: eqs. (4) and (5) need critical and Lennard-Jones temperatures the paper does not print. Had Robeson mis-evaluated eq. (4), V1 and V2 would both still pass"
   - "V3's envelope re-fit is NOT a corrected bound and must not be quoted as one. It optimises a different objective on a subset of Robeson's data and is pinned by extreme points including, for O2/N2, the very point the paper says it distrusts. Its slope disagreement follows the lever arm: the 4 pairs whose points span the fewest decades of selectivity are exactly the 4 with the largest |dn|, as sets and not rank by rank. The pairs spanning more than 1.5 decades all agree to |dn| <= 0.278"
-  - "Fig. 12's -1/n versus gas-diameter correlation and Freeman's eq. (2) are OUT OF SCOPE, for a searched reason: the inputs are not printed in this paper. No verdict is offered on either"
+  - "Fig. 12's -1/n versus gas-diameter correlation and Freeman's eq. (2) are OUT OF SCOPE: the inputs are not printed in this paper (the 1991 paper lists the diameters). No verdict is offered on either"
   - "H2/O2 and He/O2 appear in the paper ONLY as cells of Table 12 (searched: the full text layer, both the 'H2/O2' and extractor-inserted 'H2 /O2' spellings). No section, no table, no figure, no sentence, and no stated reason for dropping them"
 
 agreement: >
@@ -139,25 +145,30 @@ agreement: >
   comparisons, because its residual is the difference of two V1 residuals (equal below 1e-12
   decades). Its use is the reference-dependence on numbers Robeson printed: the front-factor share
   runs 0.5647 to 1.0334 across those four selectivities.
-  THE SECOND ROUTE (V3): a covering line re-estimated from the 117 near-bound points by exact
+  THE SECOND ROUTE (V3): a covering line re-estimated from the 117 near-bound points (which
+  Robeson chose for being close to his line, so agreement on size is partly built in) by exact
   active-set enumeration replaces the printed present line. At each pair's geometric-mean
   selectivity the two routes agree on the sign of the shift for 9 of 9 pairs and on its size to
   0.086 decades on the 7 pairs whose points span more than 1.5 decades of selectivity; across
   each pair's own minimum, geometric-mean, median and maximum selectivity the worst residual on
   those pairs reaches 0.543 decades and the sign count falls to 8 of 9. The route reproduces the
-  ranking of Result 3 (3 of 3) at 5 of the 7 evaluation points the primary route is held to, and
+  top three of Result 3 (3 of 3) at 5 of the 7 evaluation points the primary route is held to, and
   2 of 3 at the others, against 3 of 3 at every one of them for the primary route. It does not reproduce
   the front-factor share (median 0.43 against 0.98, range -0.03 to 1.55).
   HEADLINE RESULTS: on the nine comparable pairs the front-factor share at each pair's own
   geometric-mean selectivity has median 0.98 (range 0.59 to 1.39) and the two lines are
-  near-parallel for 6 of 9; the paper's three "significant" pairs are reproduced by the
+  near-parallel for 6 of 9; the paper's three "significant" pairs are put on top by the
   selectivity gain at fixed permeability (3 of 3, with a third-to-fourth gap of 0.011 to 0.111
   decades across the evaluation points) and by neither dlog k nor the permeability gain at fixed
-  selectivity (2 of 3 each); H2/CO2's two bounds cross at alpha = 37.47, inside its own tabulated
-  range, and at the largest tabulated alpha (100.9) the 2008 bound sits 30.4 % below the 1994
-  one; the "inside its own range" verdict rests on 1 tabulated point, which a break row removes;
+  selectivity (2 of 3 each); the distance between the lines at right angles in the log-log plot
+  also does it (3 of 3, gap 0.085 to 0.125 decades), and H2/CO2, the only pair called "minor",
+  comes between place 4 and place 9 by the selectivity gain, so the test does not show which
+  measure Robeson used; H2/CO2's two bounds, drawn crossing in the paper's Fig. 10, cross at
+  alpha = 37.47 on the Table 12 constants and at 17.9 with the covering line in place of the
+  printed 2008 line; at the largest tabulated alpha (100.9) the 2008 bound sits 30.4 % below the
+  1994 one; Table 10 lists 1 film above the crossing and Fig. 10 plots at least 4 (eye readings);
   and 19 of the 117 tabulated "close to the upper bound" points lie above the bound they are
-  tabulated against, r up to 3.49, geometric mean 0.478.
+  tabulated against (16 whatever the rounding of the printed values), r up to 3.49, geometric mean 0.478.
   Every number is a registered claim (agreement.json, format 2), and a break table of
   single-cell and single-row transcription errors in Tables 12, 1-11 and 13, sign and log
   conventions and two algebra slips recomputes every claim; each claim fails at least one row.

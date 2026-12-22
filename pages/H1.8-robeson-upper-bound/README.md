@@ -4,7 +4,22 @@ From Robeson, L. M., *The upper bound revisited*, *J. Membr. Sci.* **320**(1–2
 390–400 (2008),
 [doi:10.1016/j.memsci.2008.04.030](https://doi.org/10.1016/j.memsci.2008.04.030).
 The prior bounds are read from this paper's restatement of Robeson (1991) and
-Robeson et al. (1994), which were not consulted.
+Robeson et al. (1994). The digits of the nine 1991 pairs were compared with
+machine-read text of that paper; the 1994 paper was not consulted.
+
+**Robeson's 2008 upper bound for homogeneous polymer membranes can be compared
+with his earlier one for nine gas pairs. Most of the rise sits in the front
+factor $k$ (median share 0.98 <!-- claim: front_factor_share_median --> at each
+pair's mean selectivity), but the share depends on where it is read: for He/H2
+and H2/CO2 it runs from 0.56 <!-- claim: v2_kshare_min --> to
+1.03 <!-- claim: v2_kshare_max --> at the selectivities of his own Table 13. The
+three helium pairs he calls "significant" come out on top when the gain is
+measured in selectivity at fixed permeability, a test that does not single out
+one measure. For H2/CO2 the two lines cross, at $\alpha =$
+37.5 <!-- claim: h2co2_crossing_alpha --> on the Table 12 constants, so above
+that selectivity the 2008 line is the lower one. The line is a dated reference
+drawn by eye, not a limit: 19 <!-- claim: points_above_present_bound --> of the
+117 <!-- claim: points_total --> films he tabulates beside it lie above it.**
 
 ## Contents
 
@@ -18,11 +33,14 @@ Robeson et al. (1994), which were not consulted.
 | `data/robeson-2008-near-bound-points.csv` | Tables 1–11, the near-bound points |
 | `data/robeson-2008-table13-knudsen-transition.csv` | Tables 13a/13b |
 | `data/robeson-2008-printed-claims.csv` | the prose claims tested, verbatim |
+| `data/robeson-1991-prior-bounds-text.csv` | k and n of nine pairs from the machine-read 1991 text |
+| `data/robeson-2008-fig10-circles.csv` | five circles of Fig. 10, read by eye |
 | `meta.yaml` | page metadata, validated against `models.yaml` |
 
-Every numeric cell was read twice, from the born-digital text layer and from
+Every numeric cell of the 2008 tables was read twice, from the born-digital text layer and from
 digit-scale crops of 300 dpi renders: 382 <!-- claim: cells_total --> cells,
-no disagreement. No figure was digitised.
+no disagreement. No figure was digitised as a data set; five circles of Fig. 10
+were read by eye.
 
 ## What the page is
 
@@ -52,24 +70,46 @@ own Table 13 supplies it runs 0.5647 <!-- claim: v2_kshare_min --> to
 (0.93 <!-- claim: h2ch4_spread_over_shift -->) and H2/CO2
 (2.05 <!-- claim: h2co2_spread_over_shift -->).
 
-**Rank by selectivity gain, not by $k$.** The selectivity gain at fixed
-permeability puts the paper's three "significant" pairs on top
+**Say which gain you rank by.** The selectivity gain at fixed permeability puts
+the paper's three "significant" pairs on top
 (3 <!-- claim: dlogA_top3_hits --> of 3), with a third-to-fourth gap of
 0.011 <!-- claim: dlogA_gap_min_over_eval_points --> to
 0.111 <!-- claim: dlogA_gap_third_to_fourth --> decades depending on where it
-is evaluated; $\Delta\log k$ gets 2 <!-- claim: dlogk_top3_hits --> of 3.
+is evaluated; $\Delta\log k$ gets 2 <!-- claim: dlogk_top3_hits --> of 3. It
+does not reproduce the rest: H2/CO2, the only pair called "minor", comes between
+place 4 <!-- claim: h2co2_dlogA_rank_first --> and place
+9 <!-- claim: h2co2_dlogA_rank_last --> of the nine. The distance between the
+lines at right angles in the log-log plot gives the same top three
+(3 <!-- claim: perp_top3_hits_min --> of 3, gap
+0.085 <!-- claim: perp_gap_min --> to 0.125 <!-- claim: perp_gap_max -->
+decades), so the test does not show which measure Robeson used. The choice
+matters in use: He/H2 gained a factor 67 <!-- claim: permeability_gain_heh2 -->
+in permeability and 2.35 <!-- claim: alpha_gain_heh2 --> in selectivity.
 
-**The H2/CO2 bounds cross** at $\alpha^\star =$
-37.47 <!-- claim: h2co2_crossing_alpha -->, inside Table 10's range, and at its
-largest tabulated $\alpha$ (100.9 <!-- claim: h2co2_alpha_max -->) the 2008
-bound sits 30.4 <!-- claim: h2co2_present_below_prior_at_alpha_max_pct --> %
-below the 1994 one. "Inside the range" rests on
-1 <!-- claim: h2co2_points_above_crossing --> tabulated point, which break row
-(T1) removes.
+**The H2/CO2 bounds cross**, as Robeson's Fig. 10 shows and his text does not
+mention. On the Table 12 constants they cross at $\alpha^\star =$
+37.47 <!-- claim: h2co2_crossing_alpha -->; with this page's covering line in
+place of the printed 2008 line, at
+17.9 <!-- claim: h2co2_crossing_alpha_covering_line -->. At the largest $\alpha$
+of Table 10 (100.9 <!-- claim: h2co2_alpha_max -->) the 2008 bound sits
+30.4 <!-- claim: h2co2_present_below_prior_at_alpha_max_pct --> % lower than the
+1994 one. Table 10 lists 1 <!-- claim: h2co2_points_above_crossing --> film at a
+higher selectivity than $\alpha^\star$; Fig. 10 shows
+4 <!-- claim: fig10_films_above_crossing --> (eye readings; a circle hidden behind
+another would add to them).
 
 **What "by eye" costs.** 19 <!-- claim: points_above_present_bound --> of the
 117 <!-- claim: points_total --> points tabulated as close to the present
-bound lie above it, by up to a factor 3.49 <!-- claim: excursion_max -->.
+bound lie above it (16 <!-- claim: points_above_whatever_rounding --> whatever
+the rounding of the printed values), by up to a factor
+3.49 <!-- claim: excursion_max -->. The line has been redrawn since (2015 and
+2019 papers, cited on the page, not consulted), so a point above it is not
+impossible.
+
+**The prior constants.** The digits of all
+18 <!-- claim: prior_values_equal_1991_text --> values of $k$ and $n$ in the
+machine-read text of the 1991 paper equal Table 12's prior block. The two pairs
+from the 1994 paper, H2/CO2 and He/CO2, are not checked.
 
 ## Validation
 
@@ -79,12 +119,14 @@ bound lie above it, by up to a factor 3.49 <!-- claim: excursion_max -->.
   printing band; 13a O2/N2 misses by -0.612 % <!-- claim: t13a_o2n2_rel -->.
 - **V2** is a consistency identity, not a second route: its residual is the
   difference of two V1 residuals.
-- **V3**, the second route: a covering line re-estimated from the 117 points.
+- **V3**, the second route: a covering line re-estimated from the 117 points
+  (which Robeson chose for being close to his line, so agreement on size is partly
+  built in).
   At each pair's geometric-mean selectivity it agrees on the size of the shift
   to 0.086 <!-- claim: envelope_offset_max_abs_wide_span --> decades on the
-  well-levered pairs (up to 0.543
-  <!-- claim: envelope_offset_max_abs_wide_span_max_over_alpha0 --> across
-  references) and does not reproduce the front-factor share (median
+  well-levered pairs (up to
+  0.543 <!-- claim: envelope_offset_max_abs_wide_span_max_over_alpha0 -->
+  across references) and does not reproduce the front-factor share (median
   0.43 <!-- claim: envelope_implied_share_median -->).
 - **V4**, the break table: single defects (sign and log conventions, glyph,
   digit and row errors in Tables 12, 1–11 and 13, two algebra slips), each
@@ -92,6 +134,12 @@ bound lie above it, by up to a factor 3.49 <!-- claim: excursion_max -->.
 
 ## Corrections
 
+- 2026-12-22: stated that the paper "does not state the crossing" of the two
+  H2/CO2 bounds, that it is "a consequence the paper does not draw", and that
+  without one tabulated point "Result 2 has nothing to stand on". Fig. 10 (p. 396)
+  draws both lines and shows them crossing; only the text is silent. The figure
+  shows 4 <!-- claim: fig10_films_above_crossing --> films at higher
+  selectivity than the crossing, of which Table 10 lists one.
 - 2026-10-30: stated that $\alpha = 1$, where $\Delta\log k$ is the shift, lies
   "outside every dataset in the paper" and that "no pair's data reach" it, and
   that the envelope's $\Delta\log k$ is extrapolated "one to four decades

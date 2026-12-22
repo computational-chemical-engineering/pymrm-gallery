@@ -1,0 +1,15 @@
+# Robeson, L. M., "Correlation of separation factor versus permeability for polymeric membranes",
+# J. Membr. Sci. 62, 165-185 (1991): the k and n listed for nine gas pairs just before eq. (7).
+# Copied from the machine-read (OCR) text of the article, not from a page image. The OCR loses most
+# decimal points (a space stands in their place) but no digits; the strings are kept as they stand
+# in the text, so compare DIGITS, not values. Gas-pair labels are normalised (OCR: "He/N,", "Hz/CHa").
+gas_pair,k_in_text,n_in_text
+He/N2,"12,500",-10242
+H2/N2,"52,918",-1 5275
+He/CH4,"5,002",-0 7857
+H2/CH4,"18,500",-1 2112
+O2/N2,"389,224",-5 800
+He/O2,"4,600",-1 295
+H2/O2,"35,760",-2 277
+CO2/CH4,"1,073,700",-2 6264
+He/H2,960,-4 9535
