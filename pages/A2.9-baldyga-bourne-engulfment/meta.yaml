@@ -37,7 +37,7 @@ origin_not_consulted:
     note: "Not on disk; cited by the paper for the pH model."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 135
+runtime_seconds: 138
 datasets:
   - baldyga-bourne-1989-printed-results.csv
   - baldyga-bourne-1989-table4-edd-e.csv
@@ -56,11 +56,10 @@ adds: >
   reactions, checks.observed_orders and checks.find_roots.
 
 agreement: >
-  The printed results of the engulfment model come back within one unit of the last digit with four exceptions, which the page
-  names. The values are printed on the page and checked by CI.
+  With the reaction constants the papers print, and four steps they leave open read as in R3, the engulfment model reproduces 126 of the 130 printed results that can be recomputed to within one unit of the last digit, and 107 of them round to the print. The values are printed on the page and checked by CI.
 
 caveats: >
   The "data" are model results of the authors, not measurements; the papers make no specific comparison with experiment.
   The diffusion model that the E model simplifies and the pH constants are not printed, so the condition on the Schmidt
   number and Part I Tables 1 and 3 to 7 are not tested. The ranking of reactors is a scan with a CHOSEN grid. Whether 20 feed
-  parts stay inside the authors' analytical error depends on the stoichiometric ratio, on the number of parts taken as the reference, and on that error, which the papers give as "about".
+  parts stay inside the authors' analytical error depends on the volume ratio a, on the number of parts taken as the reference, and on that error, which the papers give as "about".

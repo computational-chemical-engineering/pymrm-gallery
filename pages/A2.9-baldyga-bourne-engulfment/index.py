@@ -104,7 +104,7 @@ def say(text, **v):
 # goes on to react with R. The yield of S therefore measures the mixing. The papers' example is the coupling of
 # 1-naphthol (A) with diazotized sulphanilic acid (B).
 #
-# The older engulfment, deformation and diffusion (EDD) model solves a diffusion equation in each vortex. Part I argues that
+# The engulfment, deformation and diffusion (EDD) model, which the E model simplifies, solves unsteady diffusion and reaction in a deforming vortex (I eq. 1, p. 83). Part I argues that
 # deformation and diffusion can be left out "provided that Sc ≪ 4000 and F ≪ 1", and that the engulfment (E)
 # model that remains "contains no arbitrary parameters" (p. 83).
 #
@@ -145,7 +145,7 @@ def say(text, **v):
 # for a plug flow zone in a semi-batch process (eq. 42); R added to solution A (eq. 43); and two parallel reactions A + B → P
 # (instantaneous) and A + C → Q (eqs. 44 to 67), with yield $X_Q$.
 #
-# **What the page derives (the papers do not state it), checked below.**
+# **What the page derives (we did not find it stated in the two papers), checked below.**
 #
 # 1. *$U$ as the independent variable.* $U$ falls during the whole part, so $\ln v$ ($v = e^T$), $Z$ and the S formed per unit of B
 #    fed, $s$, are integrated from $U = 1$ to $U = 0$. No stop rule is needed.
@@ -179,8 +179,7 @@ def say(text, **v):
 # **CHOSEN by the page:** with self-engulfment a part ends at $U = 10^{-9}$, because the exchange and $U$ can vanish together; with finite
 # $k_1$ it ends at $C_B = 10^{-9}$; the grid of conditions for the ranking in R6 ($n$ from 1.01 to 5, $a$ from 5 to 200, $\overline{\mathrm{Da}}$ from
 # $10^{-4}$ to 100, $F \le 0.5$); 99 % of B in R7; $5\times10^{-4}$ as the meaning of "three-figure accuracy"; "within one unit of
-# the last digit" as the score; and the thresholds of the claims. The thresholds were fixed in a separate planning calculation
-# before this page was run.
+# the last digit" as the score; and the thresholds of the claims.
 #
 # **Assumptions of the papers:** B is fed slowly into perfectly mixed surroundings; the composition in a zone is uniform;
 # A is in excess over the B fed or, in the parallel reactions, equal to it.
@@ -238,8 +237,8 @@ assert B["c1_within_unit"] == 126 and B["c6_gap"] < 1e-7 and B["c9_gap"] < 1e-7,
 # ### The message
 
 # %%
-say("**The engulfment model is complete as printed for the reactions with printed constants: <<k:d>> of the <<n:d>> printed results that can be recomputed come back within one unit of the "
-    "last digit, and <<r:d>> round to the print. The authors say that 20 feed parts are too few for three figures but acceptable for experimental accuracy, and show it for $a = 50$. "
+say("**With the reaction constants the papers print, and four steps they leave open read as in R3, the engulfment model reproduces <<k:d>> of the <<n:d>> printed results that can be recomputed to within one unit of the "
+    "last digit, and <<r:d>> of them round to the print. The authors say that 20 feed parts are too few for three figures but acceptable for experimental accuracy, and show it for $a = 50$. "
     "The page extends that to the limit of many parts: the error is first order in $1/\\sigma$, and at $\\sigma = 20$ it reaches <<e50:.4f>> at $a = 50$ and <<e10:.4f>> at $a = 10$ ($n = 1.05$), "
     "beside their analytical error of about 0.004. In a stirred tank at steady state $\\sigma$ drops out. Their "
     "ranking of reactors, printed for one stoichiometric ratio, holds at <<m:d>> of the <<mm:d>> conditions scanned.**",
@@ -247,7 +246,7 @@ say("**The engulfment model is complete as printed for the reactions with printe
     m=B["c14_both"], mm=len(M.SCAN))
 say("Three limits of that statement. The 0.004 is the authors' analytical error of a measured $X_S$, given as \"about\", not a numerical tolerance. The reference matters: against 100 parts, the number the authors name, "
     "the error at $a = 10$ is <<g:.4f>> (R4). And the authors give $\\sigma$ a physical meaning, the feed time "
-    "over the bulk mixing time (I eq. 30); when $\\sigma$ is that ratio, a finite $\\sigma$ is part of the model and not an error.", g=B["c10_gap100_a10"])
+    "over the bulk mixing time, about $10^2$ to $10^3$ at laboratory scale (I eq. 30, p. 88); when $\\sigma$ is that ratio, a finite $\\sigma$ is part of the model and not an error, but they call 20 too low for it.", g=B["c10_gap100_a10"])
 
 # %% [markdown]
 # ### R1. The rate and the groups
@@ -332,9 +331,9 @@ _near = _column(0.10478, 0.031475, "0.0315")
 _next = minimize_scalar(lambda D: max(_column(0.10478, D, "0.315")), bounds=(0.31450, 0.31550), method="bounded", options={"xatol": 1e-6}).fun
 say("- **The three $S_T$ entries** need no other model. With $\\overline{\\mathrm{Da}}$ = 0.25986 and $k_{1o}$ = 701.5, both a small change of the printed 0.260 and 700, "
     "<<w:d>> of the <<nw:d>> entries of II Table 1 round to the print at once. That shows a window of inputs, not the values the authors used.\n"
-    "- **0.1449** (II Table 2, stirred tank, $a = 10$, $\\overline{\\mathrm{Da}}$ = 0.0315) is <<s:.1f>> half units from the computed value, and the next largest miss among the $X_S$, $X_{SS}$ and $X_Q$ entries is "
+    "- **0.1449** (II Table 2, stirred tank, $a = 10$, $\\overline{\\mathrm{Da}}$ = 0.0315) is <<s:.1f>> half units from the computed value, and the next largest deviation among the $X_S$, $X_{SS}$ and $X_Q$ entries is "
     "<<x:.2f>>. No inputs that round to the printed $\\overline{\\mathrm{Da}}$ and $F$ were found that make all four entries of this column round to the print: on a grid of <<ng:d>> such inputs the smallest largest miss is <<g:.2f>> half units, "
-    "and the nearest point of a finer search ($\\overline{\\mathrm{Da}}$ 0.031475, $F$ 0.10478) brings them within <<b:.2f>> half units. But the same $F$ misses the next column (0.315) by <<c:.1f>> half units even at the best "
+    "and the nearest point found by a finer search made outside the page ($\\overline{\\mathrm{Da}}$ 0.031475, $F$ 0.10478) brings them within <<b:.2f>> half units. But the same $F$ misses the next column (0.315) by <<c:.1f>> half units even at the best "
     "$\\overline{\\mathrm{Da}}$ that rounds to 0.315 (bounded search). A slip in the last digits (0.1445) is likely; it is not proved.",
     w=T1_WINDOW, nw=len(_t1), s=B["c2_slip"], x=B["c2_next"], ng=len(_grid), g=_best[0], b=max(_near), c=_next)
 assert T1_WINDOW == len(_t1) and _best[0] > 1 and max(_near) > 1 and _next > 2
@@ -481,7 +480,7 @@ say("**The scan (CHOSEN grid).** Two reactions, semi-batch in the limit of many 
     "**Is it resolved?** The smallest ratio of tank to batch is <<r1:.7f>>, at $a$ = <<a1:d>>, $n$ = <<n1:g>>, $\\overline{\\mathrm{Da}}$ = <<d1:g>>, where $X_S$ is <<x0:.7f>> and <<x1:.7f>>. A hundred times tighter integration tolerance "
     "changes these two by less than $10^{-7}$ relative (here <<e:.0e>>), and a second route, `scipy`'s Radau on the equations in the age $T$ with an event instead of in $U$, gives both to better than $10^{-7}$ (here <<k:.0e>>), so the difference of <<w:.1e>> is resolved. "
     "It is far below any measurement. Both smallest ratios sit at the corner of the grid (the largest $a$, $n$ and $\\overline{\\mathrm{Da}}$), where the excess of the tank over the batch reactor still falls by a factor of <<f:.1f>> per decade "
-    "of $\\overline{\\mathrm{Da}}$ (from 10 to 100): they are the smallest on the grid, not lower bounds. <<o:d>> of the <<t:d>> conditions have $F$ above 0.105, the largest value printed in the papers; they lie beyond the papers' condition $F \\ll 1$ "
+    "of $\\overline{\\mathrm{Da}}$ (from 10 to 100): the smallest ratio of tank to batch is the smallest on the grid, not a lower bound; the ratio of batch to semi-batch was not followed along $\\overline{\\mathrm{Da}}$. <<o:d>> of the <<t:d>> conditions have $F$ above 0.105, the largest value printed in the papers; they lie beyond the largest $F$ the papers print, where $F \\ll 1$ may no longer hold, "
     "and test the equations, not the range of the model. The smallest ratio of batch to semi-batch is <<r2:.5f>>, at $a$ = <<a2:d>>, $n$ = <<n2:g>>, $\\overline{\\mathrm{Da}}$ = <<d2:g>>.",
     t=len(M.SCAN), p=B["c14_tank_batch"], q=B["c14_batch_semi"], r1=B["c14_ratio_tank"], r2=B["c14_ratio_batch"], a1=_c1[0], n1=_c1[1], d1=_c1[2],
     a2=_c2[0], n2=_c2[1], d2=_c2[2], x0=X[_i, 0], x1=X[_i, 1], e=RANK_NOISE, k=RANK_AGE, w=B["c14_ratio_tank"] - 1,
@@ -492,10 +491,10 @@ _d = [M.batch(a, M.N0 / a, D) - M.limit(a, M.N0 / a, D) for a, D in M.TABLE2]
 _cz = [M.tank_causes(a, M.N0, D) for a, D in M.TABLE2]
 _bt = [M.batch(a, M.N0 / a, D) for a, D in M.TABLE2]
 assert all(r > b > l for (r, l), b in zip(_cz, _bt)), "R alone keeps the tank above the batch reactor, low A alone does not"
-say("**Two causes.** Without self-engulfment the batch reactor falls below the semi-batch reactor at every condition of the scan (break table). In the four cases of II Table 2 self-engulfment raises the batch "
+say("**Two causes.** Without self-engulfment the batch reactor is not above the semi-batch reactor at any condition of the scan (break table). In the four cases of II Table 2 self-engulfment raises the batch "
     "$X_S$ by a factor of <<f0:.2f>>, <<f1:.2f>>, <<f2:.2f>> and <<f3:.2f>>. The tank is highest because its zones engulf accumulated R: with that R in fresh solution A, $X_S$ is <<r0:.4f>>, <<r1:.4f>>, <<r2:.4f>> and <<r3:.4f>> "
     "in the four printed cases, above the batch values <<b0:.4f>>, <<b1:.4f>>, <<b2:.4f>> and <<b3:.4f>>; with A as low as in the tank but no R it is <<l0:.4f>>, <<l1:.4f>>, <<l2:.4f>> and <<l3:.4f>>, below them. "
-    "The break-table row \"tank zones fed with fresh A\" is the batch reactor without self-engulfment: it removes both at once, and it takes the tank below the batch reactor everywhere on the scan.\n\n"
+    "The break-table row \"tank zones fed with fresh A\" is the batch reactor without self-engulfment: it removes both at once, and it leaves the tank above the batch reactor nowhere on the scan.\n\n"
     "Batch minus semi-batch (many parts) in the four printed cases is <<d0:.4f>>, <<d1:.4f>>, <<d2:.4f>> and <<d3:.4f>>. Against the analytical error of 0.004 the third could not be measured and the first is on the edge.",
     **{f"f{i}": q for i, q in enumerate(B["self_factors"])}, **{f"d{i}": q for i, q in enumerate(_d)},
     **{f"r{i}": q[0] for i, q in enumerate(_cz)}, **{f"l{i}": q[1] for i, q in enumerate(_cz)}, **{f"b{i}": q for i, q in enumerate(_bt)})
@@ -561,10 +560,9 @@ fig.tight_layout()
 plt.show()
 say("**Volume ratio.** \"The effect of a is rather weak\" (II p. 100) is said beside a fivefold rise of $c_{A0}$ (from $a = 10$ to 50 at constant $aF$): \"Because of the mixing limitation of the reaction rate, whose extent depends on "
     "Da-bar, the Q-forming reaction is accelerated by less than a factor of 5.\" From $a = 10$ to 50 at the same $\\overline{\\mathrm{Da}}$ the yield $X_Q$ rises by a factor of <<r:.4f>> at $\\overline{\\mathrm{Da}}$ = 0.005 "
-    "(the limit for Da to 0 is <<l:.4f>>), far below 5, so the statement holds on the authors' own measure. The factor falls to 1.1 at "
+    "(the limit for Da to 0 is <<l:.4f>>), far below 5, so the effect of $a$ on the yield is weak against that factor (the authors' factor is for the reaction rate, which the page does not compute). The factor falls to 1.1 at "
     "$\\overline{\\mathrm{Da}}$ = <<d:.3f>> (one crossing between 0.03 and 10), and the largest ratio from 0.5 up is <<h:.3f>>. The mark of 1.5 in the claim is the page's, not the paper's.\n\n"
-    "**Segregated limit.** $0.5 - X_Q$ at $a = 10$ is <<g1:.5f>>, <<g2:.5f>> and <<g3:.5f>> at $\\overline{\\mathrm{Da}}$ = $10^2$, $10^3$ and $10^4$. The local exponent over the last decade is <<e:.4f>>: the approach goes as $\\mathrm{Da}^{-1/2}$, "
-    "the scaling of a thin reaction layer just before the fed reagent runs out.",
+    "**Segregated limit.** $0.5 - X_Q$ at $a = 10$ is <<g1:.5f>>, <<g2:.5f>> and <<g3:.5f>> at $\\overline{\\mathrm{Da}}$ = $10^2$, $10^3$ and $10^4$. The local exponent over the last decade is <<e:.4f>>: the approach goes as $\\mathrm{Da}^{-1/2}$.",
     r=B["c18_ratio"], l=B["c18_limit"], h=max(M.yield_q(50, float(D)) / M.yield_q(10, float(D)) for D in _t5.Da_bar if float(D) >= 0.5), d=B["c18_da"], g1=B["q_gaps"][0], g2=B["q_gaps"][1], g3=B["q_gaps"][2], e=B["c19_slope"])
 
 # %% [markdown]
@@ -752,8 +750,8 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 
 # %% [markdown]
 # **What the page does not claim.** That the E model agrees with experiment, or that it equals the EDD model: neither can be tested with what is printed. That 20 parts are
-# wrong for the steady tank, or at $a = 50$ with an error of 0.004. That 0.1449 is proved a misprint, or that the authors' runs were inaccurate: their entries are right for the $\sigma$ they
-# state. That the ranking holds outside the scan, for $F$ near 1 or with B in excess. That the bounds of `A2.8` bracket these results: that page has one premixed feed.
+# wrong for the steady tank, or at $a = 50$ with an error of 0.004. That 0.1449 is proved a misprint, or that the authors' runs were inaccurate: their entries come back for the $\sigma$ they
+# state, except the four listed in R3. That the ranking holds outside the scan, for $F$ near 1 or with B in excess. That the bounds of `A2.8` bracket these results: that page has one premixed feed.
 
 # %% [markdown]
 # ## What pymrm adds
@@ -762,7 +760,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # `NumJac` for the steady tank with four reactions, which replaces a march over many residence times, and the checks `observed_orders` and `find_roots`. The diffusion equation
 # of the older EDD model is where pymrm's operators would matter, and its layer velocity and conditions are not printed in these papers.
 #
-# The page itself adds the closed form of one part, the sigma-free limit, the slopes for a slow second reaction and the scan of the ranking. The papers do not state them. The test with finite $k_1$ extends the one Part I makes in its pH model (R9).
+# The page itself adds the closed form of one part, the sigma-free limit, the slopes for a slow second reaction and the scan of the ranking. We did not find them stated in the two papers. The test with finite $k_1$ extends the one Part I makes in its pH model (R9).
 
 # %% [markdown]
 # ## Reuse
