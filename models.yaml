@@ -7519,9 +7519,10 @@ models:
     description: >
       The Prince-Blanch rates of bubble coalescence (turbulent, buoyant and shear collisions times a
       film-drainage efficiency) and of break-up by turbulent eddies, rebuilt from the paper. The page
-      finds that the computed break-up curve follows from the printed equations, that the computed
-      coalescence curve does not follow with the same scale but lies above the drawn one, and that the
-      factor on the drainage-to-contact ratio that would remove this depends on the bubble sizes that
+      finds that, with the reconstructed kernel and equal class numbers, the break-up calculation matches
+      seven of eight drawn nodes with one fitted scale; that with that scale and the baseline dissipation the
+      computed coalescence rates exceed the drawn values for the tested closures and partner ranges; and that
+      the factor on the drainage-to-contact ratio that would remove this depends on the bubble sizes that
       take part, which the paper does not print. A steady population balance in the bubble volume
       shows that the printed mean radii do not decide that factor.
     section: J
