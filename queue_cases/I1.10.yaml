@@ -1,20 +1,34 @@
 id: I1.10
 section: I
-title: Simulated moving bed (reactive)
 catalog_reference: Broughton & Gerhold (1961); triangle theory (Mazzotti, Storti,
   Morbidelli)
 priority: P2
 tier: T1
-structures: S5+S7
 status: unclaimed
-reference: {}
+title: "Simulated against true moving bed: the cost of port switching, counted in tanks"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). MODEL, PARAMETERS AND TABLES 1-2 FROM MAZZOTTI,
+  STORTI AND MORBIDELLI, J CHROMATOGR A 769 (1997) 3-24 (PAGE = PDF + 2). ORIGIN OF THE PROCESS: BROUGHTON AND GERHOLD, US 2985589
+  (1961), QUOTED, NOT MODELLED (NO ISOTHERM, NO CAPACITY). RUTHVEN 1984 PP. 395-400 QUOTED. NO SOURCE HAS A REACTIVE CASE: TITLE
+  NARROWED. NOT PRINTED: PLATE COUNT, EXTRA-COLUMN VOLUME, LAYOUT OF THE EMD UNIT. STORTI 1993 STAYS WITH J1.13.'
+structures: S4+S5+S7
+reference:
+  authors:
+  - Mazzotti, M.
+  - Storti, G.
+  - Morbidelli, M.
+  year: 1997
+  title: 'Optimal operation of simulated moving bed units for nonlinear chromatographic separations'
+  container: Journal of Chromatography A 769, 3-24
+  doi: 10.1016/S0021-9673(97)00048-4
 paper:
-  on_disk: [/home/eajfpeters/papers/pymrm-gallery/Mazzotti1997-optimal-operation-SMB-nonlinear-JChromA769-3.pdf, /home/eajfpeters/papers/pymrm-gallery/Storti1993-robust-design-countercurrent-adsorption-AIChEJ39-471.pdf, PATENT-Broughton1961-continuous-sorption-moving-inlets-outlets-US2985589.pdf]
+  on_disk: [/home/eajfpeters/papers/pymrm-gallery/Mazzotti1997-optimal-operation-SMB-nonlinear-JChromA769-3.pdf,
+    /home/eajfpeters/papers/pymrm-gallery/PATENT-Broughton1961-continuous-sorption-moving-inlets-outlets-US2985589.pdf,
+    /home/eajfpeters/papers/pymrm-gallery/BOOK-Ruthven-1984-principles-of-adsorption-and-adsorption-processes-1ed.pdf]
   open_access: null
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-22'
+  identified_by: 'Title pages read on the image 2026-12-22 (title, authors, journal, volume, pages; patent number and date).'
 blocker: null
-notes: '2026-11-19: arrived and on disk: mazzotti1997optimal, storti1993robust. Still
-  needed (Zotero "Needed for planned pages", see needed-remaining.bib): broughton1961continuous.'
-updated: '2026-12-13'
+notes: 'Eqs. 49-50 print c for n. Run 2 (93.8, 43.0) breaks the component balance of a racemic feed. Run X lies outside the
+  region at every rounding corner. Patent Example I: raffinate "10 gallons/hr" must be 1.0. The old note "still needed: broughton1961"
+  is out of date.'
+updated: '2026-12-22'
