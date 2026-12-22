@@ -1,18 +1,29 @@
 id: J4.10
 section: J
-title: Biofilm reactor model
-catalog_reference: Wanner & Gujer (1986); Rittmann
 priority: P2
 tier: T1
-structures: S4+S12
 status: unclaimed
+title: "Wanner and Gujer (1986): a multispecies biofilm that grows, is sheared and sloughs"
+catalog_reference: 'Wanner & Gujer (1986)'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES. ORIGIN ON DISK, READ IN FULL (BIOTECHNOL BIOENG 28,
+  314-328, PAGE = PDF + 313). ALL EQUATIONS, CONSTANTS, INITIAL VALUES AND THE PROGRAM LISTING ARE PRINTED. RESULTS AS NUMBERS:
+  TABLE VI (CASES 1 AND 4 AT 6 D), SIX FLUXES IN FIG. 7, 56 % (P. 324). THE REST FIGURES; FIG. 6A-E DIGITISED BY THE PLANNER. NO
+  MEASUREMENTS. NOT PRINTED: THE FORMULA BEHIND NCUP = 5. RITTMANN IS NOT USED. NO DOCUMENT IS MISSING.'
+structures: [S12, S4, S5]
 reference:
+  authors:
+  - Wanner, O.
+  - Gujer, W.
+  year: 1986
+  title: 'A multispecies biofilm model'
+  container: Biotechnology and Bioengineering 28, 314-328
   doi: 10.1002/bit.260280304
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Wanner1986-multispecies-biofilm-model-BiotechBioeng28-314.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-22'
 blocker: null
-notes: null
-updated: '2026-11-19'
-doi_source: crossref-auto
+notes: 'Example of heterotrophs and autotrophs competing for oxygen and space, five cases. Appendix B calls Table VI "Table V".
+  Table VI prints a negative oxygen concentration (-0.001) at the support. The case file was stale: it held only the doi and the
+  structures as a string, and named Rittmann.'
+updated: '2026-12-22'
