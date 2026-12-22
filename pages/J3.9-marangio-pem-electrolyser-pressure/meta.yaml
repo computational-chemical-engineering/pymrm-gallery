@@ -22,7 +22,7 @@ reference:
   doi: "10.1016/j.ijhydene.2008.11.083"
   note: >
     Read from the page images: Eqs. 1-8 (p. 1145), 9-13 (p. 1146), 14-24 (p. 1147), Eqs. 33-37 (pp. 1148-1149),
-    Eqs. 60-64 (p. 1152), Eqs. 65 and 66 and the fitted constants (pp. 1155-1156), Figs. 12, 13 and 19 to 23,
+    Eqs. 60-63 (p. 1152), Eqs. 64-66 and the fitted constants (pp. 1155-1156), Figs. 12, 13 and 19 to 23,
     the voltage steps in the text of p. 1157. The local membrane balance, its closed forms and the refits of the
     measured points are the page's own. No PDF and no page image is stored in the repository.
 also:
@@ -63,7 +63,7 @@ agreement: >
   The published expression redraws the paper's fitted curves closely. On the measured points of the 40 C, 7 MPa test above
   0.03 A/cm2 it fits worse than the same expression without a cathode loss and with a free constant voltage or anode constant, which is itself a poor
   fit; with the point near zero current included the order reverses,
-  and without the last two points, which have the same voltage, a cathode loss is found. The values are printed on the page and checked by CI.
+  and without the last two points, which have the same voltage, a fit with three free constants finds a cathode loss (the two-constant comparison still favours none). The values are printed on the page and checked by CI.
 
 caveats: >
   The curves and points are digitised (tier 4), and measured points exist for 2 of the 21 tests. The membrane thickness, the anode
