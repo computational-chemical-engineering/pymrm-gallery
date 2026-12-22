@@ -163,7 +163,7 @@
     "c10_high": {
       "kind": "bound",
       "value": 0.05353576864406295,
-      "max": 0.055,
+      "max": 0.054,
       "basis": "chosen",
       "note": "cap, over heats at 25 and 800 C and 39.15-39.25 %"
     },
@@ -651,7 +651,7 @@
       "95 %"
     ],
     "c10_high": [
-      "5.4 %"
+      "at most 5.4 %"
     ],
     "as_twice_peak": [
       "1.07"

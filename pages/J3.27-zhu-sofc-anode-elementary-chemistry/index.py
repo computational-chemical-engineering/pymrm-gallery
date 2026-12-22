@@ -918,7 +918,7 @@ SPEC = [  # (claim, kind, options)
     ("c9_peak", "value", dict(rtol=0.005)), ("c9_u", "value", dict(rtol=0.01)),
     ("c9_route", "bound", dict(max=1e-3, basis="chosen", note="two integrations of the drawn curves")),
     ("c10_low", "bound", dict(min=0.0, max=0.055, basis="chosen", note="cap, most favourable corner")),
-    ("c10_high", "bound", dict(max=0.055, basis="chosen", note="cap, over heats at 25 and 800 C and 39.15-39.25 %")),
+    ("c10_high", "bound", dict(max=0.054, basis="chosen", note="cap, over heats at 25 and 800 C and 39.15-39.25 %")),
     ("u_low", "value", dict(rtol=0.002)), ("u_high", "value", dict(rtol=0.002)),
     ("c11_max", "bound", dict(max=0.01, basis="chosen", note="Q/K of reforming, channel gas, 0.5 to 5 cm")),
     ("c11_inside", "bound", dict(max=0.01, basis="chosen", note="the same inside the anode, ten stations")),
@@ -1198,7 +1198,7 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f
 # %%
 # The numbers of the opening paragraph, checked against the claims.
 for literal, name in (("1.10", "c8_peak"), ("2.4", "c8_x"), ("1.10", "c9_peak"), ("95 %", "u_low"),
-                      ("5.4 %", "c10_high"), ("1.07", "as_twice_peak"), ("1.16", "as_half_peak")):
+                      ("at most 5.4 %", "c10_high"), ("1.07", "as_twice_peak"), ("1.16", "as_half_peak")):
     claims.says(literal, name)
 assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "at most" holds after rounding
 
