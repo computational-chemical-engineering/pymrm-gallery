@@ -1,0 +1,49 @@
+dataset_id: luo1996-fig6
+title: 'Fig. 6 of Luo and Svendsen (1996): specific breakage rate against drop diameter, oil-water'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Luo, H.
+  - Svendsen, H. F.
+  year: 1996
+  title: Theoretical model for drop and bubble breakup in turbulent dispersions
+  container: AIChE Journal 42(5), 1225-1233
+  doi: 10.1002/aic.690420505
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '299 ppi; 1 px = 0.019 1/s'
+  figure: Fig. 6, journal page 1232
+  tool: poppler pdfimages + the planner's script digitise_luo.py (numpy, scipy.ndimage), kept in the build
+    notes (gallery-sweep-notes/j28_data/), not in the repository
+  procedure: 'Native 299 ppi 1-bit page scan (pdfimages). Axes from straight lines fitted to the four frame sides
+    (skew removed), checked against the printed ticks. Curves followed from eye-read seed points, no model value
+    used; value = local linear fit to the centres of the dark runs over the columns around each abscissa. '
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.04 1/s (2 px; 1 px = 0.019 1/s); up to +-0.1 on the steep 70 m2/s3 curve
+  completeness: 34 points; dash gaps leave out some abscissas
+conditions: 'Oil droplets in water, interfacial tension 0.05 N/m (printed); water properties not printed. MODEL
+  curves of the paper. '
+columns:
+- name: eps_m2_s3
+  unit: m2/s3
+  description: energy dissipation rate
+- name: d_mm
+  unit: mm
+  description: drop diameter
+- name: rate_1_s
+  unit: 1/s
+  description: ordinate as plotted; twice Eq. 28 under the scored reading
+- name: columns
+  unit: '-'
+  description: pixel columns used
+use: 'DIGITISED READING of model curves: scores the quadrature reading (R6).'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

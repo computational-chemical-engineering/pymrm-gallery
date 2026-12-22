@@ -1,0 +1,867 @@
+{
+  "page": "J2.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_c3": {
+      "kind": "value",
+      "value": 0.8222021381557727,
+      "rtol": 1e-06
+    },
+    "c1_c4": {
+      "kind": "value",
+      "value": 0.923805497494307,
+      "rtol": 1e-06
+    },
+    "c1_c4_rounded_inputs": {
+      "kind": "value",
+      "value": 0.9233782699252673,
+      "rtol": 1e-06
+    },
+    "c1_c3_round": {
+      "kind": "value",
+      "value": 0.822,
+      "rtol": 1e-09
+    },
+    "c1_c4_round": {
+      "kind": "value",
+      "value": 0.924,
+      "rtol": 1e-09
+    },
+    "c1_c4_rounded_round": {
+      "kind": "value",
+      "value": 0.923,
+      "rtol": 1e-09
+    },
+    "c2_gamma_gap": {
+      "kind": "bound",
+      "value": 5.040412531798211e-14,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "gamma form against scipy quad, 52 cases"
+    },
+    "c2_edge_exponent": {
+      "kind": "bound",
+      "value": -0.4848018254158641,
+      "min": -0.486,
+      "max": -0.483,
+      "basis": "theory",
+      "note": "-16/33"
+    },
+    "id_symmetry": {
+      "kind": "bound",
+      "value": 3.774758283725532e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "c_f(f) = c_f(1 - f)"
+    },
+    "c3_fig1_rms_25": {
+      "kind": "bound",
+      "value": 0.015467818656087614,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 1, 16 circles; 6 px"
+    },
+    "c3_fig1_rms_20": {
+      "kind": "bound",
+      "value": 0.022342452073657728,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "the same with water at 20 C"
+    },
+    "c3_fig1_px": {
+      "kind": "value",
+      "value": 2.8644108622384468,
+      "rtol": 0.0001
+    },
+    "c3_fig1_inside_25": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.0001080898351296742,
+      "min_margin": 0.0001,
+      "note": "of 16 DIGITISED circles within the sidecar reading error 0.01, water at 25 C; margin in eta v"
+    },
+    "c4_fig2_rms_25": {
+      "kind": "bound",
+      "value": 0.0026456545654513115,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 2, 40 bars; 4 px"
+    },
+    "c4_fig2_rms_20": {
+      "kind": "bound",
+      "value": 0.0034101802962343115,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "the same with water at 20 C"
+    },
+    "c5_last_d6e1": {
+      "kind": "value",
+      "value": 0.05809381848709498,
+      "rtol": 1e-06
+    },
+    "c5_last_max": {
+      "kind": "bound",
+      "value": 0.05849525435838384,
+      "max": 0.065,
+      "basis": "chosen",
+      "note": "0.065 rounds to the printed 0.07"
+    },
+    "c6_ratio_mean": {
+      "kind": "bound",
+      "value": 1.9913236853310032,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 5 over Eq. 28, 48 points"
+    },
+    "c6_ratio_min": {
+      "kind": "value",
+      "value": 1.9560083536945636,
+      "rtol": 1e-05
+    },
+    "c6_ratio_max": {
+      "kind": "value",
+      "value": 2.0031365902304015,
+      "rtol": 1e-05
+    },
+    "c7_rate_change": {
+      "kind": "bound",
+      "value": 0.018290398858384682,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "rate change 11.4 to 31.4, worst of 6 conditions"
+    },
+    "c7_first_change": {
+      "kind": "value",
+      "value": 0.010474693641625676,
+      "rtol": 1e-05
+    },
+    "c8_order_last": {
+      "kind": "bound",
+      "value": 2.9390838336322784,
+      "min": 2.8333333333333335,
+      "max": 3.0,
+      "basis": "theory",
+      "note": "order against the exact reference; law 17/6"
+    },
+    "c8_falling": {
+      "kind": "exact",
+      "value": 2,
+      "note": "falls between successive orders, of 2"
+    },
+    "c8_self_last": {
+      "kind": "value",
+      "value": 3.057465470045424,
+      "rtol": 1e-05
+    },
+    "c9_d10_e1_mm": {
+      "kind": "value",
+      "value": 1.6120952763801397,
+      "rtol": 1e-06
+    },
+    "c9_d10_e05_mm": {
+      "kind": "value",
+      "value": 1.9334698901030303,
+      "rtol": 1e-06
+    },
+    "c10_change_c3_kept": {
+      "kind": "value",
+      "value": -0.34504413317256843,
+      "rtol": 1e-06
+    },
+    "c10_change_alpha": {
+      "kind": "value",
+      "value": -0.21043607042038537,
+      "rtol": 1e-06
+    },
+    "c10_over_limit": {
+      "kind": "bound",
+      "value": 11.505275092670672,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "beta-tilde 2.0 against the eddy limit"
+    },
+    "c11_count": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.02668087375832373,
+      "min_margin": 0.01,
+      "note": "of 15 DIGITISED nodes of Fig. 7, nu CHOSEN"
+    },
+    "c11_nu_needed": {
+      "kind": "bound",
+      "value": 1.8090901049937193e-07,
+      "max": 2e-07,
+      "basis": "chosen",
+      "note": "m2/s, to allow 0.10 mm; water has 0.893e-6"
+    },
+    "c12_exponent_10um": {
+      "kind": "bound",
+      "value": 1.836661821497998,
+      "min": 1.8333333333333333,
+      "max": 1.84,
+      "basis": "theory",
+      "note": "11/6 law"
+    },
+    "c12_exponent_100um": {
+      "kind": "bound",
+      "value": 1.8570860311211135,
+      "max": 1.9,
+      "basis": "chosen",
+      "note": "still close to the 11/6 law"
+    },
+    "c13_ratio_100um": {
+      "kind": "bound",
+      "value": 2572.578468083045,
+      "min": 1000.0,
+      "basis": "chosen",
+      "note": "2 x Eq. 28 over DIGITISED Fig. 7 at 0.10 mm"
+    },
+    "c14_fig7_maxdev": {
+      "kind": "bound",
+      "value": 0.030106316815620815,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "decades, 15 DIGITISED nodes; 6 px"
+    },
+    "c14_fig7_rms": {
+      "kind": "value",
+      "value": 0.009732116810846063,
+      "rtol": 0.0001
+    },
+    "c14_fig6_rms": {
+      "kind": "value",
+      "value": 0.03213159921315995,
+      "rtol": 0.0001
+    },
+    "c14_best_n_fig7": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 17.055371882585174,
+      "min_margin": 0.5,
+      "note": "fitted integer, n = 6 to 16"
+    },
+    "c14_best_n_fig6": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 1.928585152322266,
+      "min_margin": 0.5,
+      "note": "fitted integer, n = 6 to 16"
+    },
+    "c14_alt_fig7_rms": {
+      "kind": "value",
+      "value": 0.02021497247318328,
+      "rtol": 0.0001
+    },
+    "c14_alt_fig6_rms": {
+      "kind": "value",
+      "value": 0.02678592975034539,
+      "rtol": 0.0001
+    },
+    "c14_first_node": {
+      "kind": "value",
+      "value": 0.0006523367870707065,
+      "rtol": 1e-09
+    },
+    "c14_alt_first_node": {
+      "kind": "value",
+      "value": 0.0006684789330910212,
+      "rtol": 1e-09
+    },
+    "c15_above": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.23918711536366022,
+      "min_margin": 0.1,
+      "note": "of 15 DIGITISED nodes; margin in decades"
+    },
+    "c15_margin": {
+      "kind": "value",
+      "value": 0.23918711536366022,
+      "rtol": 1e-05
+    },
+    "c16_etav_half": {
+      "kind": "value",
+      "value": 1.4084923212110299,
+      "rtol": 1e-09
+    },
+    "c16_first": {
+      "kind": "value",
+      "value": 0.24761205626022792,
+      "rtol": 1e-09
+    },
+    "c17_min_first": {
+      "kind": "bound",
+      "value": 0.2172027433642009,
+      "min": 0.2,
+      "basis": "chosen",
+      "note": "flat is 0.1"
+    },
+    "c17_min_first_value": {
+      "kind": "value",
+      "value": 0.2172027433642009,
+      "rtol": 1e-08
+    },
+    "c17_max_half": {
+      "kind": "value",
+      "value": 1.5036692858908678,
+      "rtol": 1e-08
+    },
+    "c17_b_min_first": {
+      "kind": "value",
+      "value": 0.06161785825934842,
+      "rtol": 0.001
+    },
+    "c17_d_min_first_mm": {
+      "kind": "value",
+      "value": 50.37936859667188,
+      "rtol": 0.001
+    },
+    "c17_b_max_half": {
+      "kind": "value",
+      "value": 0.0406964228417567,
+      "rtol": 0.001
+    },
+    "c18_count": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.014144245983801405,
+      "min_margin": 0.005,
+      "note": "of 10 deletions, DIGITISED second-hand bars"
+    },
+    "c18_rms_ls": {
+      "kind": "value",
+      "value": 0.034787297143046104,
+      "rtol": 1e-05
+    },
+    "c18_first": {
+      "kind": "value",
+      "value": 0.2615673290433646,
+      "rtol": 1e-06
+    },
+    "c19_ratio_min": {
+      "kind": "bound",
+      "value": 1.7561401799685554,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "oil over air rate at 0.38 and 1 mm"
+    },
+    "c19_ratio_380um": {
+      "kind": "value",
+      "value": 1.7561401799685554,
+      "rtol": 1e-06
+    },
+    "c19_ratio_1mm": {
+      "kind": "value",
+      "value": 1.8193787474600074,
+      "rtol": 1e-06
+    },
+    "read_gauss_fig1": {
+      "kind": "value",
+      "value": 0.0038689940184902204,
+      "rtol": 0.0001
+    },
+    "read_gauss_fig2": {
+      "kind": "value",
+      "value": 0.0009472934544510408,
+      "rtol": 0.0001
+    },
+    "read_gauss_fig3": {
+      "kind": "value",
+      "value": 0.008851831209323533,
+      "rtol": 0.0001
+    },
+    "read_gauss_fig4": {
+      "kind": "value",
+      "value": 0.000496944383999346,
+      "rtol": 0.0001
+    },
+    "read_gauss_fig5": {
+      "kind": "value",
+      "value": 0.16003071936148833,
+      "rtol": 0.0001
+    },
+    "read_exact_fig3": {
+      "kind": "value",
+      "value": 0.013807936415909577,
+      "rtol": 0.0001
+    },
+    "read_exact_fig4": {
+      "kind": "value",
+      "value": 0.0015325882959903773,
+      "rtol": 0.0001
+    },
+    "read_exact_fig6": {
+      "kind": "value",
+      "value": 0.9236316550385942,
+      "rtol": 0.0001
+    },
+    "read_exact_fig7": {
+      "kind": "value",
+      "value": 1.3111065801182964,
+      "rtol": 0.0001
+    },
+    "read_factor1_fig5": {
+      "kind": "value",
+      "value": 18.983387403107912,
+      "rtol": 0.0001
+    },
+    "read_factor1_fig7": {
+      "kind": "value",
+      "value": 0.2966084015512615,
+      "rtol": 0.0001
+    },
+    "c20_order_min": {
+      "kind": "bound",
+      "value": 1.747043032955539,
+      "min": 1.7,
+      "basis": "chosen",
+      "note": "order of d32 against the adjoint, 9 cases, 2 orders each"
+    },
+    "c20_order_max": {
+      "kind": "bound",
+      "value": 1.9160990036293892,
+      "min": 1.7,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "c20_err_max": {
+      "kind": "bound",
+      "value": 0.00030972005566587413,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "relative error of d32 on 321 pivots"
+    },
+    "c20_self_min": {
+      "kind": "value",
+      "value": 1.688762205067564,
+      "rtol": 0.001
+    },
+    "c20_extrap_gap": {
+      "kind": "value",
+      "value": 3.146842685874951e-05,
+      "rtol": 0.01
+    },
+    "c20_onpivot_order_min": {
+      "kind": "bound",
+      "value": 1.7982610546367936,
+      "min": 1.7,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "the window of c20_order_max reused: lowest order with a pivot on lambda_min, limit 31.4 at 10 s, 25 and 20 C"
+    },
+    "c20_onpivot_err_max": {
+      "kind": "bound",
+      "value": 0.0002186897539839805,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "largest error of d32 on 321 pivots over the four runs of the pivot-position test"
+    },
+    "c21_d32_worst": {
+      "kind": "bound",
+      "value": 0.019574248155274532,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "d32, 11.4 to 31.4, tau 1 and 10 s"
+    },
+    "c21_number_least": {
+      "kind": "bound",
+      "value": -0.1275656503308894,
+      "max": -0.1,
+      "basis": "chosen",
+      "note": "number, 11.4 to 31.4, tau 1 and 10 s"
+    },
+    "c21_d32_change_tau1": {
+      "kind": "value",
+      "value": 0.000851747476074749,
+      "rtol": 0.0001
+    },
+    "c21_d32_change_tau10": {
+      "kind": "value",
+      "value": 0.019574248155274532,
+      "rtol": 0.0001
+    },
+    "c21_number_change_tau1": {
+      "kind": "value",
+      "value": -0.1275656503308894,
+      "rtol": 1e-05
+    },
+    "c21_number_change_tau10": {
+      "kind": "value",
+      "value": -0.4512383070804523,
+      "rtol": 1e-05
+    },
+    "c22_change": {
+      "kind": "bound",
+      "value": -0.21275263081091822,
+      "max": -0.15,
+      "basis": "chosen",
+      "note": "d32 with twice the rate, tau 1 s"
+    },
+    "c22_change_value": {
+      "kind": "value",
+      "value": -0.21275263081091822,
+      "rtol": 1e-05
+    },
+    "c23_mass": {
+      "kind": "bound",
+      "value": 4.6829482736043815e-07,
+      "max": 1e-05,
+      "basis": "identity",
+      "note": "mass out over mass in, 321 pivots"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_c3": [
+      "beta-tilde = 2.0, c3 from alpha"
+    ],
+    "c1_c4": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta-tilde = 2.0, c3 from alpha"
+    ],
+    "c1_c4_rounded_inputs": [
+      "2.0 for 2.41 in the rounded-input c4"
+    ],
+    "c1_c3_round": [
+      "beta-tilde = 2.0, c3 from alpha"
+    ],
+    "c1_c4_round": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta-tilde = 2.0, c3 from alpha"
+    ],
+    "c1_c4_rounded_round": [
+      "2.0 for 2.41 in the rounded-input c4"
+    ],
+    "c3_fig1_rms_25": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "sigma = 0.040 N/m"
+    ],
+    "c3_fig1_rms_20": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "sigma = 0.040 N/m"
+    ],
+    "c3_fig1_px": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "sigma = 0.040 N/m"
+    ],
+    "c3_fig1_inside_25": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "sigma = 0.040 N/m"
+    ],
+    "c4_fig2_rms_25": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "sigma = 0.040 N/m"
+    ],
+    "c4_fig2_rms_20": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "sigma = 0.040 N/m"
+    ],
+    "c5_last_d6e1": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "sigma = 0.040 N/m"
+    ],
+    "c5_last_max": [
+      "sigma = 0.040 N/m"
+    ],
+    "c6_ratio_mean": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "Eq. 28 without its factor 1/2"
+    ],
+    "c6_ratio_min": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "Eq. 28 without its factor 1/2"
+    ],
+    "c6_ratio_max": [
+      "beta-tilde = 2.0, c3 kept",
+      "beta = 2.41 (beta-tilde used for beta)",
+      "Eq. 28 without its factor 1/2"
+    ],
+    "c12_exponent_10um": [
+      "c_f replaced by f"
+    ],
+    "c12_exponent_100um": [
+      "small drops integrated with the 10-point Gauss reading"
+    ],
+    "c13_ratio_100um": [
+      "small drops integrated with the 10-point Gauss reading"
+    ],
+    "c14_fig7_maxdev": [
+      "beta-tilde = 2.0, c3 kept",
+      "c_f replaced by f",
+      "9 Gauss points per interval",
+      "11 Gauss points per interval",
+      "factor 1 instead of 2 on Figs. 6 and 7"
+    ],
+    "c14_fig7_rms": [
+      "beta-tilde = 2.0, c3 kept",
+      "c_f replaced by f",
+      "9 Gauss points per interval",
+      "11 Gauss points per interval",
+      "factor 1 instead of 2 on Figs. 6 and 7"
+    ],
+    "c14_fig6_rms": [
+      "beta-tilde = 2.0, c3 kept",
+      "c_f replaced by f",
+      "9 Gauss points per interval",
+      "11 Gauss points per interval",
+      "factor 1 instead of 2 on Figs. 6 and 7"
+    ],
+    "c14_best_n_fig7": [
+      "beta-tilde = 2.0, c3 kept",
+      "c_f replaced by f",
+      "factor 1 instead of 2 on Figs. 6 and 7"
+    ],
+    "c14_best_n_fig6": [
+      "beta-tilde = 2.0, c3 kept",
+      "c_f replaced by f",
+      "factor 1 instead of 2 on Figs. 6 and 7"
+    ],
+    "c14_alt_fig7_rms": [
+      "beta-tilde = 2.0, c3 kept",
+      "c_f replaced by f",
+      "factor 1 instead of 2 on Figs. 6 and 7",
+      "single Gauss rule with 40 points instead of 46"
+    ],
+    "c14_alt_fig6_rms": [
+      "beta-tilde = 2.0, c3 kept",
+      "c_f replaced by f",
+      "factor 1 instead of 2 on Figs. 6 and 7",
+      "single Gauss rule with 40 points instead of 46"
+    ],
+    "c14_first_node": [
+      "9 Gauss points per interval",
+      "11 Gauss points per interval"
+    ],
+    "c14_alt_first_node": [
+      "single Gauss rule with 40 points instead of 46"
+    ],
+    "c15_above": [
+      "Laso comparison made with the drawn curve (Gauss, factor 2)"
+    ],
+    "c15_margin": [
+      "beta-tilde = 2.0, c3 kept",
+      "c_f replaced by f",
+      "Laso comparison made with the drawn curve (Gauss, factor 2)"
+    ],
+    "c18_count": [
+      "Fig. 4 compared with 1 mm, 0.5 m2/s3"
+    ],
+    "c18_rms_ls": [
+      "beta-tilde = 2.0, c3 kept",
+      "Fig. 4 compared with 1 mm, 0.5 m2/s3"
+    ],
+    "c18_first": [
+      "beta-tilde = 2.0, c3 kept",
+      "Fig. 4 compared with 1 mm, 0.5 m2/s3"
+    ],
+    "read_gauss_fig1": [
+      "beta-tilde = 2.0, c3 kept",
+      "9 Gauss points per interval",
+      "11 Gauss points per interval"
+    ],
+    "read_gauss_fig2": [
+      "beta-tilde = 2.0, c3 kept",
+      "9 Gauss points per interval",
+      "11 Gauss points per interval"
+    ],
+    "read_gauss_fig3": [
+      "beta-tilde = 2.0, c3 kept",
+      "9 Gauss points per interval",
+      "11 Gauss points per interval"
+    ],
+    "read_gauss_fig4": [
+      "beta-tilde = 2.0, c3 kept",
+      "9 Gauss points per interval",
+      "11 Gauss points per interval"
+    ],
+    "read_gauss_fig5": [
+      "beta-tilde = 2.0, c3 kept",
+      "9 Gauss points per interval",
+      "11 Gauss points per interval"
+    ],
+    "read_exact_fig3": [
+      "beta-tilde = 2.0, c3 kept"
+    ],
+    "read_exact_fig4": [
+      "beta-tilde = 2.0, c3 kept"
+    ],
+    "read_exact_fig6": [
+      "beta-tilde = 2.0, c3 kept"
+    ],
+    "read_exact_fig7": [
+      "beta-tilde = 2.0, c3 kept"
+    ],
+    "read_factor1_fig5": [
+      "beta-tilde = 2.0, c3 kept"
+    ],
+    "read_factor1_fig7": [
+      "beta-tilde = 2.0, c3 kept",
+      "9 Gauss points per interval",
+      "11 Gauss points per interval"
+    ],
+    "c2_gamma_gap": [
+      "gamma route only: exponent 5/11 replaced by 6/11"
+    ],
+    "c2_edge_exponent": [
+      "c_f replaced by f",
+      "eddy density as lambda^(-3)"
+    ],
+    "id_symmetry": [
+      "c_f replaced by f"
+    ],
+    "c8_order_last": [
+      "c_f replaced by f",
+      "deficit against xi_min = 0.04 instead of no limit"
+    ],
+    "c8_falling": [
+      "deficit against xi_min = 0.04 instead of no limit"
+    ],
+    "c8_self_last": [
+      "c_f replaced by f"
+    ],
+    "c16_etav_half": [
+      "limit shape c_f^(-5/11)"
+    ],
+    "c16_first": [
+      "limit shape c_f^(-5/11)"
+    ],
+    "c17_min_first": [
+      "eddy density as lambda^(-3)"
+    ],
+    "c17_min_first_value": [
+      "eddy density as lambda^(-3)"
+    ],
+    "c17_max_half": [
+      "eddy density as lambda^(-3)"
+    ],
+    "c17_b_min_first": [
+      "eddy density as lambda^(-3)"
+    ],
+    "c17_d_min_first_mm": [
+      "eddy density as lambda^(-3)",
+      "sigma = 0.040 N/m"
+    ],
+    "c17_b_max_half": [
+      "eddy density as lambda^(-3)"
+    ],
+    "c7_rate_change": [
+      "a 1.5 mm bubble at 1 m2/s3 added to the six conditions"
+    ],
+    "c7_first_change": [
+      "a 1.5 mm bubble at 1 m2/s3 added to the six conditions",
+      "upper end of the eddy limit 20 instead of 31.4"
+    ],
+    "c9_d10_e1_mm": [
+      "upper end of the eddy limit 20 instead of 31.4"
+    ],
+    "c9_d10_e05_mm": [
+      "upper end of the eddy limit 20 instead of 31.4"
+    ],
+    "c10_change_c3_kept": [
+      "beta-tilde alternative 2.40 instead of 2.0"
+    ],
+    "c10_change_alpha": [
+      "beta-tilde alternative 2.40 instead of 2.0"
+    ],
+    "c10_over_limit": [
+      "a 1.5 mm bubble at 1 m2/s3 added to the six conditions",
+      "beta-tilde alternative 2.40 instead of 2.0"
+    ],
+    "c11_count": [
+      "lower end of the eddy limit 3 instead of 11.4"
+    ],
+    "c11_nu_needed": [
+      "lower end of the eddy limit 3 instead of 11.4"
+    ],
+    "c19_ratio_min": [
+      "oil-water tension set to the air-water one"
+    ],
+    "c19_ratio_380um": [
+      "oil-water tension set to the air-water one"
+    ],
+    "c19_ratio_1mm": [
+      "oil-water tension set to the air-water one"
+    ],
+    "c20_order_min": [
+      "fixed pivot only: one-point daughter cells",
+      "balance: upper eddy limit 60 instead of 31.4"
+    ],
+    "c20_order_max": [
+      "fixed pivot only: one-point daughter cells",
+      "balance: upper eddy limit 60 instead of 31.4"
+    ],
+    "c20_err_max": [
+      "fixed pivot only: one-point daughter cells",
+      "balance: upper eddy limit 60 instead of 31.4"
+    ],
+    "c20_self_min": [
+      "fixed pivot only: one-point daughter cells",
+      "balance: upper eddy limit 12 instead of 31.4",
+      "balance: upper eddy limit 60 instead of 31.4"
+    ],
+    "c20_extrap_gap": [
+      "fixed pivot only: one-point daughter cells",
+      "balance: upper eddy limit 12 instead of 31.4",
+      "balance: upper eddy limit 60 instead of 31.4"
+    ],
+    "c20_onpivot_order_min": [
+      "fixed pivot only: one-point daughter cells"
+    ],
+    "c20_onpivot_err_max": [
+      "fixed pivot only: one-point daughter cells"
+    ],
+    "c21_d32_worst": [
+      "balance: upper eddy limit 60 instead of 31.4"
+    ],
+    "c21_number_least": [
+      "balance: upper eddy limit 12 instead of 31.4"
+    ],
+    "c21_d32_change_tau1": [
+      "balance: upper eddy limit 12 instead of 31.4",
+      "balance: upper eddy limit 60 instead of 31.4"
+    ],
+    "c21_d32_change_tau10": [
+      "balance: upper eddy limit 12 instead of 31.4",
+      "balance: upper eddy limit 60 instead of 31.4"
+    ],
+    "c21_number_change_tau1": [
+      "balance: upper eddy limit 12 instead of 31.4",
+      "balance: upper eddy limit 60 instead of 31.4"
+    ],
+    "c21_number_change_tau10": [
+      "balance: upper eddy limit 12 instead of 31.4",
+      "balance: upper eddy limit 60 instead of 31.4"
+    ],
+    "c22_change": [
+      "balance: rate factor 1.1 instead of 2"
+    ],
+    "c22_change_value": [
+      "balance: rate factor 1.1 instead of 2"
+    ],
+    "c23_mass": [
+      "fixed pivot only: one-point daughter cells"
+    ]
+  },
+  "rows": {
+    "defined": 27,
+    "recorded": 27
+  }
+}

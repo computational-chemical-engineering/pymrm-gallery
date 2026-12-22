@@ -1,0 +1,47 @@
+dataset_id: luo1996-fig7
+title: 'Fig. 7 of Luo and Svendsen (1996): the curves This work and Laso et al. (1987)'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Luo, H.
+  - Svendsen, H. F.
+  year: 1996
+  title: Theoretical model for drop and bubble breakup in turbulent dispersions
+  container: AIChE Journal 42(5), 1225-1233
+  doi: 10.1002/aic.690420505
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '299 ppi; 1 px = 0.0086 decades'
+  figure: Fig. 7, journal page 1232
+  tool: poppler pdfimages + the planner's script digitise_luo.py (numpy, scipy.ndimage), kept in the build
+    notes (gallery-sweep-notes/j28_data/), not in the repository
+  procedure: Native 299 ppi 1-bit page scan (pdfimages). Axes from straight lines fitted to the four frame sides
+    (skew removed), checked against the printed ticks. The curve is a polyline with kinks every 0.02 mm; each kink
+    read as the centre of the dark run in the column of the node. The first node lies on the end of the drawn line.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.02 decades (2 px; 1 px = 0.0086), +-0.05 at 0.10 and 0.12 mm, where the curve is steep; Laso
+    +-0.03 where the two curves merge (0.20 to 0.22 mm)
+  completeness: 15 nodes from 0.10 to 0.38 mm; the Narsimhan and Coulaloglou curves are not read
+conditions: Oil droplets in water, interfacial tension 0.05 N/m (printed); water properties not printed. MODEL curves
+  of the paper. epsilon = 1 m2/s3 (p. 1232). The Laso curve is a model with parameters the paper does not print.
+columns:
+- name: d_mm
+  unit: mm
+  description: drop diameter
+- name: log10_rate_this_work
+  unit: log10(1/s)
+  description: ordinate of the curve This work
+- name: log10_rate_laso1987
+  unit: log10(1/s)
+  description: ordinate of the curve Laso et al. (1987)
+use: 'DIGITISED READING of model curves: small-drop comparison and the quadrature reading (R6); the Laso curve is another model as drawn by the paper.'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

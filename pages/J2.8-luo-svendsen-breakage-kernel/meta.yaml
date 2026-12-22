@@ -1,0 +1,80 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J2.8
+slug: luo-svendsen-breakage-kernel
+title: "Luo and Svendsen (1996): a breakage kernel with its daughter distribution built in"
+section: J
+status: planned
+tier: T1
+priority: P2
+structures: [S11]
+phases: [gas-liquid, liquid-liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Luo, H.", "Svendsen, H. F."]
+  year: 1996
+  title: "Theoretical model for drop and bubble breakup in turbulent dispersions"
+  container: "AIChE Journal 42(5), 1225-1233"
+  doi: "10.1002/aic.690420505"
+  note: >
+    Read from the page images (journal page = PDF page + 1224): Eq. 9 (p. 1227), Eqs. 10-16 (p. 1228),
+    Eqs. 17-27 and the eddy limit (p. 1229), Eqs. 28 and 29, Fig. 1 and the text values of Fig. 2
+    (p. 1230), Figs. 2-4 (p. 1231), Figs. 5-7 (p. 1232). The incomplete gamma form, the asymptotes, the
+    large-bubble limit and the population balance are the page's own. No PDF and no page image is stored
+    in the repository.
+
+origin_not_consulted:
+  - authors: ["Hesketh, R. P.", "Etchells, A. W.", "Russell, T. W. F."]
+    year: 1991
+    container: "as cited by Luo and Svendsen (1996), 1991a,b"
+    note: "Not on disk; the measured bars are read second hand from Fig. 4 of Luo and Svendsen."
+  - authors: ["Laso, M.", "Steiner, L.", "Hartland, S."]
+    year: 1987
+    container: "as cited by Luo and Svendsen (1996)"
+    note: "Not on disk; its curve is read second hand from Fig. 7 of Luo and Svendsen."
+  - authors: ["Tennekes, H.", "Lumley, J. L."]
+    year: 1972
+    container: "as cited by Luo and Svendsen (1996)"
+    note: "Not on disk; cited by the paper for alpha and for the range of lambda_min/lambda_d."
+  - authors: ["Kuboi, R.", "Komasawa, I.", "Otake, T."]
+    year: 1972
+    container: "as cited by Luo and Svendsen (1996), 1972a"
+    note: "Not on disk; cited by the paper for the measured beta-tilde."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 38
+datasets:
+  - luo1996-fig1.csv
+  - luo1996-fig2.csv
+  - luo1996-fig3.csv
+  - luo1996-fig4.csv
+  - luo1996-fig5.csv
+  - luo1996-fig6.csv
+  - luo1996-fig7.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the kernel rows come from a second route, the balance rows from the same adjoint scheme"
+  - "the incomplete gamma form of Eq. 27 against adaptive quadrature in the eddy size"
+  - "the fixed pivot against an adjoint Volterra equation, two discretisations of transposed equations"
+  - "the small-drop power law and the large-bubble limit shape against the computed rate and distribution"
+  - "each claim has a break row that moves it"
+
+adds: >
+  Little: the kernel, its gamma form and the fixed pivot are NumPy and SciPy. pymrm supplies newton for
+  the steady balance (linear, exact Jacobian), checks.check_jacobian, checks.observed_orders and
+  checks.find_roots.
+
+agreement: >
+  Eq. 29 redraws the daughter distributions of Figs. 1 and 2 with water at 25 C (CHOSEN; the paper prints no water properties) and no fitted constant.
+  The digitised rates in Fig. 5 average about twice Eq. 28 from 4 mm up. The values are printed on the page and checked by CI.
+
+caveats: >
+  The paper prints no water properties, no value of the lower eddy limit used, no formula for lambda_d and
+  no quadrature over the breakage volume fraction: each is CHOSEN or scored as a reading. Verdicts on the
+  figures rest on digitised points of model curves. The measured bars of Fig. 4 are second hand and their
+  bubble sizes are not printed. The population balance is the page's own case, with breakage only.

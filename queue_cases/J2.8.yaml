@@ -1,18 +1,29 @@
 id: J2.8
 section: J
-title: Luo–Svendsen breakup
 catalog_reference: AIChE J 42 (1996)
 priority: P2
 tier: T1
-structures: S11
 status: unclaimed
+title: "Luo and Svendsen (1996): a breakage kernel with its daughter distribution built in"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL
+  (AICHE J 42(5) 1225-1233, PAGE = PDF + 1224). ALL EQUATIONS AND CONSTANTS PRINTED; NO TABLE; FOUR RESULTS AS NUMBERS
+  (P. 1230), THE REST FIGURES 1-7, DIGITISED BY THE PLANNER. NOT PRINTED: WATER PROPERTIES, EDDY LIMIT USED, F QUADRATURE
+  (LEDGER X1-X5). HESKETH 1991, NARSIMHAN 1984, LASO 1987, KUBOI 1972, TENNEKES-LUMLEY 1972 NOT ON DISK AND NOT NEEDED.'
+structures: [S11]
 reference:
+  authors:
+  - Luo, H.
+  - Svendsen, H. F.
+  year: 1996
+  title: 'Theoretical model for drop and bubble breakup in turbulent dispersions'
+  container: AIChE Journal 42(5) 1225-1233
   doi: 10.1002/aic.690420505
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Luo1996-drop-bubble-breakup-turbulent-AIChEJ42-1225.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-22'
 blocker: null
-notes: null
-updated: '2026-11-19'
-doi_source: crossref-auto
+notes: 'Fig. 5 plots twice Eq. 28 (exact integral); Figs. 6-7 fit twice Eq. 28 only under a fitted 10-point Gauss reading. The text value 0.07 (p. 1230) is 0.058 by Eq. 29 and 0.059 on the bar of Fig. 2. The
+  text blames the low oil-water rate on drop density and viscosity, which Eqs. 27-28 do not contain. Printed c4 0.923 follows
+  from the rounded 0.822 and 2.41 (exact 0.9238). The case file was stale: it held only the doi and structures as a string.'
+updated: '2026-12-22'
