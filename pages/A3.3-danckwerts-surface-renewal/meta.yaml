@@ -18,10 +18,11 @@ pymrm_min_version: "3.3.0"
 runtime_seconds: 200
 datasets:
   - danckwerts-1951-printed-numbers.csv
+  - danckwerts-1951-quoted-experiment.csv
 
 validation:
   - >-
-    All six numerical statements in the paper's running text reproduce. Three are
+    Six of the numerical statements in the paper's running text reproduce. Three are
     looser than they look and the page says so rather than rounding them away:
     the equivalent saturated layer is 2.141 mm against "about 2 mm" (+7 %), the
     depth-of-penetration coefficient is 3.6428 against the printed 3.6 (+1.19 %),
@@ -81,19 +82,22 @@ validation:
     of eq. 31 agree to below 1e-13, which certifies the two transcriptions
     against each other.
   - >-
-    THE CASE DANCKWERTS SAYS HE COULD NOT SOLVE. The second-order pair (two
+    THE CASE DANCKWERTS SAYS HE COULD NOT SOLVE (DeCoursey later gave an explicit
+    approximation, tested on F3.3). The second-order pair (two
     fields, an analytic Jacobian of the pointwise source checked against central
     differences, one newton solve per age step with success checked) is solved
     directly and extrapolated in the age step and in the grid. At his own
     illustrative point (r'c0'/s = 1, c0'/c* = 50) the pseudo-first-order
     substitution is in error by +0.210 % (+0.313 % raw at 250 cells and 400 steps,
     +0.220 % extrapolated in the step only). It reaches 10 % at c0'/c* = 0.856
-    (root-found), so eq. 36's demand of 53 is conservative by a factor of 62 in
-    the concentration ratio. It is below 1 % only from c0'/c* = 25 upward of the
+    (root-found), so at r'c0'/s = 1 eq. 36's demand of 53 is conservative by a
+    factor of 62 in the concentration ratio.
+    The error is below 1 % only from c0'/c* = 25 upward of the
     sweep (1.04 % at 10). A case whose answer is known exactly (c0'/c* = 1e6,
     answer sqrt(2)) shows the solver at 250 cells and 400 steps inventing
     +0.1006 % raw and +0.0104 % after the step extrapolation, which is grid error,
-    and below 0.002 % after both.
+    and below 0.002 % after both. DeCoursey's explicit approximation for this model
+    (1974, Eq. 21) gives +0.206 % at c0'/c* = 50 and a 10 % point at 0.82.
   - >-
     A SECOND ROUTE TO EQS. 15 AND 16. Driving r'c0'/s to 3000 in the second-order
     solver, which never forms beta and never evaluates an error function, lands
@@ -106,7 +110,7 @@ validation:
     eq. 17 collapse at D = D' is an algebraic identity (below 1e-13) and is
     labelled one.
   - >-
-    Break table of 84 rows, every non-structural claim failed by at least one,
+    Break table of 92 rows, every non-structural claim failed by at least one,
     each defect injected through an argument, an input or a formula: the Robin
     sign flip, the base outflow
     read from the last cell centre (which alone moves the reacting element by
@@ -123,16 +127,21 @@ adds: >
   Three things, and one refusal.
   (1) The second-order reaction Danckwerts states "no solution has so far been
   found" for is solved directly, which turns eq. 36 from an assumption into a
-  measurement: his 10 % bound holds, and the error reaches 10 % only at
-  c0'/c* = 0.856, a factor of 62 below the 53 eq. 36 demands (+0.210 % at his own
+  measurement: at r'c0'/s = 1 his 10 % bound holds, and the error reaches 10 %
+  only at c0'/c* = 0.856, a factor of 62 below the 53 eq. 36 demands (+0.210 % at his own
   illustrative point, extrapolated in step and grid, and checked against a case
-  whose answer is known exactly).
+  whose answer is known exactly). The case was not left open: DeCoursey (1974)
+  gave an explicit approximation, his Eq. 21, which agrees (+0.206 %, and 10 % at
+  0.82), and F3.3 tests it against the exact model.
   (2) That same solver gives eqs. 15 and 16 a second route that can fail,
   because it reaches them without ever forming beta.
   (3) The film picture and surface renewal are two ends of ONE calculation. A
   layer of depth d over a well-mixed bulk, with the surface still renewed at
-  rate s, gives kL = sqrt(Ds) coth(d sqrt(s/D)), a closed form the paper does
-  not contain, whose limits are its eq. 8 (z to infinity) and eq. 1 with
+  rate s, gives kL = sqrt(Ds) coth(d sqrt(s/D)). This is the film-penetration
+  model of Toor and Marchello (1958), as given in Froment, De Wilde and Bischoff
+  (2011, p. 355), with Danckwerts' age distribution, and the k = 0 case of
+  Eq. 6.4.3-1 there, which that book credits to Huang and Kuo. Its
+  limits are Danckwerts' eq. 8 (z to infinity) and eq. 1 with
   x_L = d (z to 0). The exponent n = dln kL/dln D = 1/2 + z/sinh(2z)
   interpolates: half-way between the theories at z = 1.089, within 10 % of 1/2
   only beyond z = 2.250. Danckwerts' own depth-of-penetration rule reads as
@@ -141,8 +150,10 @@ adds: >
   The refusal: the sqrt(D) exponent is the paper's discriminating prediction and
   NOTHING here tests it. The page maps where the exponent survives (any age
   distribution, any patchwork of s, a first-order reaction at fixed r: all
-  exactly 1/2, because sqrt(D) factors out of eqs. 21 and 22) and where it does
-  not (any resistance in series with the liquid), and shows why a test is
+  exactly 1/2, because sqrt(D) factors out) and where it does not: a resistance in
+  series (0.25 with eq. 6 at kE = sqrt(Ds)), an instantaneous reaction with a
+  reagent of fixed diffusivity (eqs. 15 and 16, D varied at fixed D', at D = D':
+  0.35, 0.21 and 0.085 at c0'/c* = 1, 3 and 10), and a thin liquid layer. It shows why a test is
   impossible from this source.
   pymrm computes the operators (construct_grad, construct_div,
   construct_coefficient_matrix), the face fluxes (compute_boundary_values), the
@@ -163,18 +174,23 @@ agreement: >
 
 caveats: >
   TIER 6, AND NOT EVEN REPRODUCTION OF A COMPUTATION: THE PAPER IS PURE THEORY.
-  It contains no figures, no tables and no measurements, and Danckwerts says so:
+  It contains no figures, no tables and no measurements of its own, and Danckwerts says so:
   "No attempt has been made to compare the expressions derived here with
   published experimental measurements." Every target on this page is an
   arithmetic statement he makes about his own equations.
 
   THE PAGE CANNOT TEST THE sqrt(D) EXPONENT, WHICH IS THE THEORY'S ONLY
-  DISCRIMINATING CLAIM. The single physical number in the paper, s ~ 5 s^-1, is
+  DISCRIMINATING CLAIM. Two numbers in the paper rest on experiment, both for CO2
+  and water. The first is an apparent surface-resistance coefficient kS of about
+  0.05 cm/s, quoted from Higbie (1935, not on disk) with the remark that it
+  requires confirmation; in series with sqrt(Ds) at s = 5 s^-1 and independent of D
+  it would lower the exponent to 0.44 (eq. 10). The second, s ~ 5 s^-1, is
   obtained from published CO2/water coefficients that are not printed here, in a
   handbook that is not on disk. THAT THE CALCULATION IS THE INVERSION OF
   kL = sqrt(Ds) IS AN INFERENCE AND IS FLAGGED AS ONE, on the page and in the CSV
   sidecar: the paper says only "tentative values of s, calculated from published
-  values of kL", and eq. 8 is the only relation in it joining the two. Film
+  values of kL". It also identifies sqrt(Ds) with kL at eqs. 5 and 8 and says on
+  p. 1463 that s "might be determined from measurements of kL". Film
   theory fits the same datum exactly as well by inverting kL = D/x_L: at
   D = 1e-5 cm2/s the two give kL = 7.07e-3 cm/s and x_L = 14.1 um, one free
   constant each, zero residual each. Separating them needs at least two solutes
@@ -207,9 +223,10 @@ caveats: >
   rests on it. What is converged is the age average, because the quadrature runs
   on the cumulative uptake, which is exactly zero at theta = 0.
 
-  The error of the pseudo-first-order substitution at finite c0'/c*, its 10 %
-  point and the instantaneous-limit residue have no second route: they rest on
-  the second-order solver, checked at its two limits and refined in both axes.
+  The error of the pseudo-first-order substitution at finite c0'/c* and its 10 %
+  point have only an approximate second route, DeCoursey's Eq. 21. The
+  instantaneous-limit residue rests on the second-order solver, checked at its two
+  limits and refined in both axes.
 
   Two earlier Danckwerts papers are cited by this one and are NOT on disk and NOT
   consulted: Research 2, 494 (1949) and Trans. Faraday Soc. 46, 300 and 701
