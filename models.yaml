@@ -5731,9 +5731,11 @@ models:
     title: "Krishna–Ellenberger two-bubble-class gas holdup"
     description: >
       A large-bubble holdup correlation with no fluid property in it at all,
-      tested against the figure it was fitted to - and against the one it
-      replaced, which overpredicts the large-bubble holdup at every gas density.
-      The figure cannot settle the gas-density question.
+      tested against a figure of its own paper and against the one it replaced,
+      which overpredicts the large-bubble holdup at every gas density. The level is
+      right; the gas independence is not supported: at equal, low excess velocity the
+      air and argon markers lie on average about a quarter above the helium markers, by two eye
+      readings of the marker shapes.
     section: F
     status: published
     page: pages/F1.4-krishna-ellenberger-holdup/

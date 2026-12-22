@@ -1,0 +1,53 @@
+dataset_id: krishna-ellenberger-1996-fig11-gas-labels
+title: Gas of the Figure 11 markers between 0.05 and 0.09 m/s, two eye readings
+status: complete
+
+source:
+  authors:
+    - "Krishna, R."
+    - "Ellenberger, J."
+  year: 1996
+  container: "AIChE Journal 42(9) 2627-2634"
+  doi: 10.1002/aic.690420923
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; no page image reproduced)"
+
+acquisition:
+  method: digitised
+  figure: "Figure 11, journal page 2633"
+  tool: "poppler pdftoppm at 600 dpi (the scan itself is 300 dpi), read by eye on enlarged crops"
+  procedure: >
+    Triangle helium, square air, circle argon. Each reader labelled the markers with
+    excess velocity from 0.05 up to 0.09 m/s without seeing the other's labels.
+    Reading A assigns a gas to the positions already in
+    krishna-ellenberger-1996-fig11.csv: it names five triangles, one of which (drawn
+    inside a square) that file lacks, and takes every other marker as air or argon,
+    without separating the two. Reading B places a glyph outline over each marker
+    and takes the centre of its bounding box, with the axis calibration of
+    krishna-ellenberger-1996-fig11.csv; an overlay of the outlines on the crop
+    was checked by eye.
+  operator: "Claude (assisted), two separate sessions"
+  date: 2026-12-22
+  estimated_error: >
+    Positions: a few pixels at 600 dpi, about 1 % in either coordinate for reading B.
+    Labels: the five triangles are unobstructed or nearly so and both readings agree on them.
+    The markers called `likely` in reading B lie where several outlines cross
+    near the eq. (19) line; their shape and their number are less certain.
+
+not_read:
+  - "The band between about 0.1 and 0.24 m/s, where the outlines overlap too much to
+     name the hidden markers."
+
+columns:
+  - {name: reading,     unit: "-", description: "A or B, the two independent readings"}
+  - {name: gas,         unit: "-", description: "helium, air, argon, or `air or argon` where the reading does not separate them"}
+  - {name: U_minus_Udf, unit: m/s, description: "excess gas velocity above the dense-phase velocity, measured"}
+  - {name: eps_b,       unit: "-", description: "large-bubble gas holdup"}
+  - {name: certainty,   unit: "-", description: "clear, or likely where part of the outline is hidden"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3), which cannot be overridden
+  by contract. No page image is reproduced.

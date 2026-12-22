@@ -16,23 +16,34 @@
 
 # %% [markdown]
 # ---
-# title: "Large-bubble holdup in a churn-turbulent bubble column"
-# description: "A correlation with no fluid property in it at all, tested against the figure it was fitted to, and against the one it replaced. The figure supports the first test well and cannot settle the gas-density question it is usually quoted for."
+# title: "Large-bubble holdup in a churn-turbulent bubble column: the level is right, gas independence is not"
+# description: "A correlation with no fluid property in it at all, tested against a figure of its own paper and against the correlation it replaced. The level is right. The gas independence is not supported: at equal, low excess velocity the air and argon markers lie on average about a quarter above the helium markers, by two eye readings of the marker shapes."
 # categories: [sec:F, struct:S1, tier:T1, data:tier4, phase:gas-liquid]
 # date: 2026-07-28
 # ---
 #
-# # Large-bubble holdup in a churn-turbulent bubble column
+# # Large-bubble holdup in a churn-turbulent bubble column: the level is right, gas independence is not
 #
 # **Catalog ID:** `F1.4` · **Structures:** `S1` (algebraic closure) · **Tier:** T1
+#
+# **In a 0.1 m column with tetradecane, Krishna and Ellenberger's Eq. 19, which
+# contains no fluid property, gets the level of the large-bubble holdup right: its
+# mean deviation from the 63 digitised markers of their Figure 11 is 13.8 %, where
+# the Wilkinson correlation it replaced is 64 % too high. The same figure does not
+# support the independence of gas density. At excess velocities of 0.05 to 0.09 m/s,
+# where the marker shapes can be read, the air and argon markers lie on average
+# 25 % to 27 % above the helium markers (two independent eye readings); Wilkinson requires 11 % to
+# 13 % there and Eq. 19 none. Those velocities straddle the lower limit of the range
+# Eq. 19 was fitted over, so this is evidence that the light gases differ, not a
+# measured density exponent.**
 #
 # Above about 0.1 m/s a bubble column separates into two populations: small
 # bubbles carried with the liquid, and fast large bubbles that short-circuit the
 # column. The large ones carry most of the gas throughput and almost none of the
 # residence time, so how much of the column they occupy decides the conversion.
 #
-# Krishna and Ellenberger measured that holdup over a large data set and found it
-# depends on almost nothing. This page runs their correlation, Eq. 19, against the
+# Krishna and Ellenberger measured that holdup over a large data set and report that
+# it depends on almost nothing. This page runs their correlation, Eq. 19, against the
 # markers of their Figure 11, next to the Wilkinson correlation it replaced.
 
 # %%
@@ -65,12 +76,15 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # algebra: it calls no pymrm operator and solves nothing.
 import re
 from dataclasses import dataclass, replace
+from functools import lru_cache
+from itertools import combinations
+from types import FunctionType
 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
-from gallery_utils import Claims, cite_data, load_data, load_meta
+from gallery_utils import Claims, cite_data, load_claims, load_data, load_meta
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -188,7 +202,7 @@ def say(text, **v):
 #
 # Figure 11 is a single column and a single liquid (one diameter, tetradecane,
 # sintered glass plate) varied only in the gas. That is the cleanest possible
-# test of the gas-density claim, which is why it is the figure this page uses.
+# test of the gas-density claim, and it is the figure the paper rests that claim on.
 #
 # **Two traps.** First, the abscissa of Figure 11 is $(U - U_{df})$ using
 # **measured** $U_{df}$ for the data points, while the model curves on the same
@@ -199,11 +213,11 @@ def say(text, **v):
 # velocity its holdup is higher still, and `F1.3` carries that comparison; this
 # page does not close it.
 #
-# Second, **$U$ itself is not on the figure.** Eq. 19 was fitted for $U > 0.1$ m/s,
-# and a marker is certainly inside that window only when its excess velocity
-# alone exceeds 0.1 m/s. The page splits the markers there, and does not call the
-# others outside the window, since the measured $U_{df}$ needed to say so is not
-# on the figure.
+# Second, **$U$ itself is not on the figure**, but Table 1 gives its range: the SF₆
+# runs stop at a superficial velocity below the 0.1 m/s from which Eq. 19 was fitted,
+# so every SF₆ marker is outside its window (counted below). Of the others, a marker
+# is certainly inside when its excess velocity alone exceeds 0.1 m/s; the page splits
+# the markers there.
 
 # %%
 # Every published constant sits in one dictionary that every function takes as an
@@ -216,6 +230,7 @@ K = dict(
     mo_sig=3, mo_rho=1, mo_g=-1, mo_mu=-4, g=9.81,        # Morton number
     aR=0.59, pB=1.5, rR=0.96, sR=0.12,                    # Reilly Eq. 8
     vR=2.84, vrR=-0.04, vsR=0.12,                         # Reilly V_small
+    d_big=7.0,            # m, the commercial column diameter of `F2.3`
     dig_x=0.005, dig_y=0.004,   # relative digitisation error in U - U_df and eps_b
 )                               # (the estimated_error of the data sidecar)
 PARAM = dict(
@@ -228,7 +243,7 @@ PARAM = dict(
     mo_mu="Morton mu_L power", g="g",
     aR="Eq. 8 coefficient", pB="Eq. 8 B exponent", rR="Eq. 8 rho_G exponent",
     sR="Eq. 8 sigma exponent", vR="Reilly V_small divisor", vrR="Reilly V_small rho_G exponent",
-    vsR="Reilly V_small sigma exponent", dig_x="digitisation error in U - U_df",
+    vsR="Reilly V_small sigma exponent", d_big="commercial column diameter (m)", dig_x="digitisation error in U - U_df",
     dig_y="digitisation error in eps_b")
 GAS_NAMES = ("helium", "air", "argon", "SF6")
 
@@ -246,16 +261,33 @@ GAS_NAMES = ("helium", "air", "argon", "SF6")
 # overlay against the original figure said so: SF₆ is confined to low excess
 # velocity and well separated, everything above that is unreliable.
 #
-# Rather than curate a subset, the labels were dropped everywhere except the SF₆
-# group. **Eq. 19 has no gas-density term**, so testing it needs no labels at all
-# and can use every point. The labels are needed only for the independence test,
-# and for that the SF₆ group alone is usable, because it is the density extreme.
+# In that file the labels are therefore dropped everywhere except the SF₆ group.
+# **Eq. 19 has no gas-density term**, so testing its level needs no labels at all
+# and can use every point.
+#
+# **The gas-density test does need labels, and part of the figure gives them.**
+# Between 0.05 and 0.09 m/s the markers overlap little enough for the shapes to be read by
+# eye. Two readers labelled them there without seeing each other's result; both
+# readings are in a second file. Reading A assigns the digitised positions and adds
+# the helium triangle that file misses; it does not separate air from argon. Reading
+# B places every marker anew, and marks as `likely` those whose outline is partly
+# hidden. These are eye readings of a scanned figure, not the authors' data.
 
 # %%
 obs = load_data("krishna-ellenberger-1996-fig11.csv", page=PAGE)
 par = load_data("krishna-ellenberger-1996-parameters.csv", page=PAGE)
+lab = load_data("krishna-ellenberger-1996-fig11-gas-labels.csv", page=PAGE)
+tab1 = load_data("krishna-ellenberger-1996-table1-ranges.csv", page=PAGE)
 obs_meta = load_meta("krishna-ellenberger-1996-fig11.csv", page=PAGE)
-P = dict(zip(par.quantity, par.value))
+P = {**dict(zip(par.quantity, par.value)), **dict(zip(tab1.quantity, tab1.value))}
+
+# Two rules of later papers, for Reuse, from the pages that hold them: the large-bubble
+# prefactor of `F2.3` above its diameter cap, and the pressure rule of `F2.4`.
+_f23 = load_claims("F2.3-slurry-bubble-column-ft")
+_f24 = load_data("krishna-sie-2000-printed-numbers.csv",
+                 page="F2.4-krishna-sie-slurry-ft-dense-phase-mixing").set_index("name").value
+P["f23_prefactor_large"] = _f23["c_dt_product_0p10m"] / _f23["eps_b_ratio_0p10m_to_7m"]
+P["f24_rho_G_ref"], P["f24_rho_G"] = float(_f24["rho_G_ref"]), float(_f24["rho_G"])
 
 
 @dataclass(frozen=True)
@@ -264,11 +296,12 @@ class Ctx:
     x: np.ndarray      # U - U_df, m/s, the abscissa of Figure 11
     y: np.ndarray      # eps_b
     sf6: np.ndarray    # bool, True where the marker carries the SF6 label
-    par: dict          # the parameters file, by quantity
+    par: dict          # the parameters and Table 1 files, by quantity, in file units
+    lab: pd.DataFrame  # the two eye readings of the gas, 0.05 to 0.09 m/s
 
 
 C = Ctx(x=obs.U_minus_Udf.to_numpy(float), y=obs.eps_b.to_numpy(float),
-        sf6=(obs.gas == "SF6").to_numpy(), par=P)
+        sf6=(obs.gas == "SF6").to_numpy(), par=P, lab=lab)
 rho_G_all = obs.loc[obs.gas == "SF6", "rho_G_kg_m3"]
 
 print(f"{len(C.x)} digitised points, {C.sf6.sum()} carrying a gas label")
@@ -279,6 +312,10 @@ print(f"\ntetradecane: rho_L {P['liquid_density']:.0f} kg/m3, mu_L {P['liquid_vi
 print("gas densities, kg/m3: " + ", ".join(f"{g} {P['rho_G_' + g]}" for g in GAS_NAMES))
 print(f"the rho_G column of the labelled rows agrees with the parameters file: "
       f"{bool((rho_G_all == P['rho_G_SF6']).all())}")
+print("largest superficial velocity of the tetradecane runs (Table 1), m/s: "
+      + ", ".join(f"{g} {P['U_max_' + g]}" for g in GAS_NAMES))
+print("\nmarkers labelled by eye, by reading and gas:")
+print(lab.groupby(["reading", "gas"]).size().to_string())
 print(f"\n{cite_data(obs_meta)}")
 print(f"\nreview verdict: {obs_meta['review']['verdict']}")
 
@@ -288,8 +325,15 @@ print(f"\nreview verdict: {obs_meta['review']['verdict']}")
 # SF₆ is labelled, and the page uses it that way. The sidecar's estimated
 # digitisation error, a fraction of a percent in each coordinate and quoted with
 # the validation below, is the only error budget the data carry; the page uses it to say how much of the scatter
-# digitisation can explain. One marker, the second helium triangle from the left,
-# drawn inside a square, is missing from the file; the page cannot recover it.
+# digitisation can explain.
+#
+# **The digitised file is not complete.** In the dense band between about 0.1 and
+# 0.24 m/s many markers overlap and were not resolved, so the isolated markers at its
+# edges weigh too much in every average below. Two isolated markers are missing as
+# well: the second helium triangle from the left, drawn inside a square (both eye
+# readings have it), and a diamond at the corner of the axes, near 0.01 m/s and a
+# holdup of 0.01.
+#
 # The parameters file transcribes Table 2, the Figure 11 legend and Table 3; the
 # surface tension of tetradecane is an estimate, as Table 2 states.
 
@@ -306,51 +350,82 @@ print(f"\nreview verdict: {obs_meta['review']['verdict']}")
 # What the correlation is *for* is to be consumed by a reactor model. A
 # churn-turbulent bubble column with the two-phase structure (large bubbles in
 # near-plug-flow, dense phase with axial dispersion, mass transfer between them)
-# is a genuine `S7` multi-phase coupling, and $\varepsilon_b$ from Eq. 19 is one of
-# its closures. That page is `F2.3`; this one supplies a number it needs, and
-# establishes how far that number can be trusted.
+# is a genuine `S7` multi-phase coupling, and $\varepsilon_b$ is one of its closures.
+# `F2.3` is such a model, for a slurry, with its own form of the closure.
 #
 # So what follows is three functions and a study that computes every number the
 # page states from them.
 
 # %%
-def liquid(par):
-    """Liquid properties and column diameter in SI from the parameters file."""
-    return (par["liquid_density"], par["liquid_viscosity"] * 1e-3,
-            par["surface_tension"] * 1e-3, par["column_diameter"])
+def si_parameters(par):
+    """Liquid properties in SI from the parameters file, which holds the viscosity in
+    mPa s and the surface tension in mN/m.
+
+    Returns a dict with ``rho_L`` (kg/m3), ``mu_L`` (Pa s), ``sigma`` (N/m), the column
+    diameter ``d_t`` (m) and the Reilly constant ``B`` (-): the ``liq`` argument of the
+    correlations below."""
+    return dict(rho_L=par["liquid_density"], mu_L=par["liquid_viscosity"] * 1e-3,
+                sigma=par["surface_tension"] * 1e-3, d_t=par["column_diameter"],
+                B=par["reilly_constant_B"])
 
 
-def reilly_transition(rho_G, k, par):
-    """Reilly et al. (1994) Eq. 8. Returns (eps_trans, V_small, U_trans)."""
-    rho_L, mu_L, sigma, d_t = liquid(par)
-    eps = k["aR"] * par["reilly_constant_B"] ** k["pB"] * np.sqrt(
-        rho_G ** k["rR"] / rho_L * sigma ** k["sR"])
-    v_small = (1.0 / k["vR"]) * rho_G ** k["vrR"] * sigma ** k["vsR"]
+def reilly_transition(rho_G, k, liq):
+    """Reilly et al. (1994) Eq. 8. ``rho_G`` in kg/m3, ``k`` the constants, ``liq`` with
+    ``rho_L``, ``sigma`` and ``B`` in SI. Returns (eps_trans, V_small, U_trans)."""
+    eps = k["aR"] * liq["B"] ** k["pB"] * np.sqrt(
+        rho_G ** k["rR"] / liq["rho_L"] * liq["sigma"] ** k["sR"])
+    v_small = (1.0 / k["vR"]) * rho_G ** k["vrR"] * liq["sigma"] ** k["vsR"]
     return eps, v_small, v_small * eps * (1.0 - eps)
 
 
-def eq19(u_excess, k, par):
-    """Krishna & Ellenberger Eq. 19. No fluid property enters."""
-    d_t = par["column_diameter"]
-    return k["a19"] * d_t ** k["d19"] * np.asarray(u_excess, float) ** k["e19"]
+def eq19(u_excess, k, liq):
+    """Krishna & Ellenberger Eq. 19: eps_b at the excess velocity ``u_excess`` (m/s).
+    ``liq`` supplies only the column diameter ``d_t`` (m): no fluid property enters."""
+    return k["a19"] * liq["d_t"] ** k["d19"] * np.asarray(u_excess, float) ** k["e19"]
 
 
-def morton(k, par):
-    """Morton number sigma^3 rho_L / (g mu_L^4) with the exponents of ``k``."""
-    rho_L, mu_L, sigma, d_t = liquid(par)
-    return sigma ** k["mo_sig"] * rho_L ** k["mo_rho"] * k["g"] ** k["mo_g"] * mu_L ** k["mo_mu"]
+def morton(k, liq):
+    """Morton number sigma^3 rho_L / (g mu_L^4), exponents from ``k``, ``liq`` in SI."""
+    return (liq["sigma"] ** k["mo_sig"] * liq["rho_L"] ** k["mo_rho"] * k["g"] ** k["mo_g"]
+            * liq["mu_L"] ** k["mo_mu"])
 
 
-def wilkinson(u_excess, rho_G, k, par):
-    """Wilkinson et al. (1992) Eqs. 1, 3 and 4, evaluated at a given excess
-    velocity. Returns eps_b."""
-    rho_L, mu_L, sigma, d_t = liquid(par)
-    mo = morton(k, par)
+def wilkinson(u_excess, rho_G, k, liq):
+    """Wilkinson et al. (1992) Eqs. 1, 3 and 4: eps_b at the excess velocity ``u_excess``
+    (m/s) and gas density ``rho_G`` (kg/m3). ``liq`` holds ``rho_L``, ``mu_L`` and
+    ``sigma`` in SI. Calls ``morton``."""
+    rho_L, mu_L, sigma = liq["rho_L"], liq["mu_L"], liq["sigma"]
+    mo = morton(k, liq)
     v_small = k["a3"] * mo ** k["m3"] * (rho_L / rho_G) ** k["r3"] * sigma / mu_L
     u = np.asarray(u_excess, float)
     v_b = v_small + k["a4"] * (u * mu_L / sigma) ** k["e4"] * mo ** k["m4"] \
         * (rho_L / rho_G) ** k["r4"] * sigma / mu_L
     return u / v_b
+
+
+LIQ = si_parameters(P)   # the page's liquid and column, SI
+
+# %%
+# One test of the functions as a reader would take them: each runs with nothing around
+# it but numpy (and `morton` for `wilkinson`), on SI values typed here, and gives what
+# the equations give when they are written out in full.
+def lifted(f, **needs):
+    """``f`` with no page global but numpy and ``needs``: a hidden global raises."""
+    return FunctionType(f.__code__, {"np": np, **needs}, f.__name__)
+
+
+_liq = dict(rho_L=763.0, mu_L=2.2e-3, sigma=27e-3, d_t=0.10, B=3.85)
+_mo = 27e-3 ** 3 * 763.0 / (9.81 * 2.2e-3 ** 4)
+_vs = 2.25 * _mo ** -0.273 * (763.0 / 1.3) ** 0.03 * 27e-3 / 2.2e-3
+_vb = _vs + 2.4 * (0.2 * 2.2e-3 / 27e-3) ** 0.757 * _mo ** -0.077 \
+    * (763.0 / 1.3) ** 0.077 * 27e-3 / 2.2e-3
+_et = 0.59 * 3.85 ** 1.5 * np.sqrt(1.3 ** 0.96 / 763.0 * 27e-3 ** 0.12)
+_ut = 1.3 ** -0.04 * 27e-3 ** 0.12 / 2.84 * _et * (1 - _et)
+_got = (lifted(eq19)(0.2, K, _liq), lifted(wilkinson, morton=lifted(morton))(0.2, 1.3, K, _liq),
+        lifted(reilly_transition)(1.3, K, _liq)[2])
+np.testing.assert_allclose(_got, (0.268 * 0.10 ** -0.18 * 0.2 ** 0.58, 0.2 / _vb, _ut), rtol=1e-12)
+print(f"air, tetradecane, 0.1 m column, excess velocity 0.2 m/s: eps_b {_got[0]:.3f} (Eq. 19), "
+      f"{_got[1]:.3f} (Wilkinson); U_trans {_got[2]:.4f} m/s (Reilly)")
 
 # %% [markdown]
 # Deviation is **(model − measured)/measured** throughout, for Eq. 19 and for
@@ -361,14 +436,38 @@ def wilkinson(u_excess, rho_G, k, par):
 # appears.
 
 # %%
+@lru_cache(maxsize=None)
+def subsets(n, m):
+    """Every choice of ``m`` markers out of ``n``, one per row."""
+    return np.array(list(combinations(range(n), m)))
+
+
+def helium_gap(u, eps, helium, k, liq):
+    """Air and argon against helium at equal excess velocity. The logs of
+    measured over Eq. 19 are averaged per group: Eq. 19 only takes out the velocity.
+
+    Returns the group means, their difference, its standard error, and the share of all
+    ways to call that many markers helium that give a difference at least as large."""
+    q = np.log(eps / eq19(u, k, liq))
+    n, m = len(q), int(helium.sum())
+    h, o = q[helium], q[~helium]
+    gap = o.mean() - h.mean()
+    sums = q[subsets(n, m)].sum(axis=1)
+    gaps = (q.sum() - sums) / (n - m) - sums / m
+    return dict(helium=h.mean(), other=o.mean(), gap=gap,
+                se=np.sqrt(h.var(ddof=1) / m + o.var(ddof=1) / (n - m)),
+                share=np.mean(gaps >= gap - 1e-12))
+
+
 def study(k, c):
     """Every number the page states, for constants ``k`` and context ``c``.
     Entries ``name__margin`` are the margins of exact results decided by a threshold."""
     M = {}
     par_, x, y, sf6 = c.par, c.x, c.y, c.sf6
+    liq = si_parameters(par_)
     gas = {g: par_["rho_G_" + g] for g in GAS_NAMES}
     light = ~sf6
-    dev = eq19(x, k, par_) / y - 1
+    dev = eq19(x, k, liq) / y - 1
     in_win = x >= k["window"]
 
     M["n_points"], M["n_sf6"], M["n_light"] = int(len(x)), int(sf6.sum()), int(light.sum())
@@ -376,6 +475,9 @@ def study(k, c):
     M["n_in_window__margin"] = float(np.abs(x - k["window"]).min() / k["window"])
     M["n_below_window"] = int((~in_win).sum())
     M["n_below_window__margin"] = M["n_in_window__margin"]
+    # Table 1: is the largest superficial velocity of the SF6 runs below the window?
+    M["n_sf6_outside_window"] = int(sf6.sum()) if par_["U_max_SF6"] < k["window"] else 0
+    M["n_sf6_outside_window__margin"] = float(abs(par_["U_max_SF6"] / k["window"] - 1))
     M["eq19_mean_abs_dev"] = float(np.abs(dev).mean())
     M["eq19_median_abs_dev"] = float(np.median(np.abs(dev)))
     M["eq19_worst_dev"] = float(np.abs(dev).max())
@@ -386,12 +488,12 @@ def study(k, c):
     M["eq19_bias_below_window"] = float(dev[~in_win].mean())
     # what the sidecar's digitisation error can do to the headline: both errors at once,
     # in the direction that raises the predicted-to-measured ratio
-    dev_dig = eq19(x * (1 + k["dig_x"]), k, par_) / (y * (1 - k["dig_y"])) - 1
+    dev_dig = eq19(x * (1 + k["dig_x"]), k, liq) / (y * (1 - k["dig_y"])) - 1
     M["digitisation_shift_mean_abs_dev"] = float(abs(np.abs(dev_dig).mean() - np.abs(dev).mean()))
 
     # Wilkinson at the plotted abscissa. The gas of each marker is not known, so the
     # whole set is evaluated at air (the mid density) and at each other gas for the span.
-    wdev = {g: wilkinson(x, r, k, par_) / y - 1 for g, r in gas.items()}
+    wdev = {g: wilkinson(x, r, k, liq) / y - 1 for g, r in gas.items()}
     M["wilkinson_mean_abs_dev"] = float(np.abs(wdev["air"]).mean())
     M["wilkinson_bias"] = float(wdev["air"].mean())
     for g in GAS_NAMES:
@@ -403,7 +505,28 @@ def study(k, c):
     M["table3_eps_b_wilkinson_over_replacement"] = float(
         par_["delta_eps_b_wilkinson"] / par_["delta_eps_b_this_work"])
 
-    # the gas-independence test: a free power law on the unlabelled markers (helium,
+    # the gas-density test at equal excess velocity, for each eye reading of the labels
+    L, u_lab = c.lab, c.lab.U_minus_Udf.to_numpy(float)
+    he, clear = (L.gas == "helium").to_numpy(), (L.certainty == "clear").to_numpy()
+    in_a, in_b = (L.reading == "A").to_numpy(), (L.reading == "B").to_numpy()
+    for tag, use in (("a", in_a), ("b", in_b), ("b_clear", in_b & clear)):
+        t = helium_gap(u_lab[use], L.eps_b.to_numpy(float)[use], he[use], k, liq)
+        M["air_argon_over_helium_reading_" + tag] = float(np.exp(t["gap"]) - 1)
+        if tag == "b_clear":
+            continue
+        M["n_helium_reading_" + tag] = int((he & use).sum())
+        M["n_air_argon_reading_" + tag] = int((~he & use).sum())
+        M["helium_over_eq19_reading_" + tag] = float(np.exp(t["helium"]) - 1)
+        M["air_argon_over_eq19_reading_" + tag] = float(np.exp(t["other"]) - 1)
+        M["helium_gap_log_se_reading_" + tag] = float(t["se"])
+        M["helium_gap_label_share_reading_" + tag] = float(t["share"])
+        # the relative error in U - U_df that would produce the whole gap
+        M["helium_gap_as_velocity_error_reading_" + tag] = float(np.exp(t["gap"] / k["e19"]) - 1)
+    for g in ("air", "argon"):
+        M["wilkinson_" + g + "_over_helium_labelled"] = float(np.mean(
+            wilkinson(u_lab, gas[g], k, liq) / wilkinson(u_lab, gas["helium"], k, liq) - 1))
+
+    # the SF6 test: a free power law on the unlabelled markers (helium,
     # air and argon, mix unknown), extrapolated onto the SF6 markers
     xl, yl, xs, ys = x[light], y[light], x[sf6], y[sf6]
     A = np.column_stack([np.log(xl), np.ones(len(xl))])
@@ -429,15 +552,20 @@ def study(k, c):
     # what Wilkinson implies for the same quantity, at the SF6 markers, for each
     # light gas the unlabelled markers could be
     for g in ("helium", "air", "argon"):
-        ratio = wilkinson(xs, gas["SF6"], k, par_) / wilkinson(xs, gas[g], k, par_)
+        ratio = wilkinson(xs, gas["SF6"], k, liq) / wilkinson(xs, gas[g], k, liq)
         M["sf6_wilkinson_excess_over_" + g] = float(np.mean(ratio - 1))
         if g != "air":
             M["sf6_excess_z_vs_wilkinson_" + g] = float((ln_excess - np.mean(np.log(ratio))) / se)
     M["wilkinson_predicted_gap_at_0p2"] = float(
-        wilkinson(0.2, gas["SF6"], k, par_) / wilkinson(0.2, gas["helium"], k, par_) - 1)
+        wilkinson(0.2, gas["SF6"], k, liq) / wilkinson(0.2, gas["helium"], k, liq) - 1)
+
+    # Eq. 19 against two rules of later papers (Reuse)
+    M["eq19_vs_f23_prefactor_large_column"] = float(
+        k["a19"] * k["d_big"] ** k["d19"] / par_["f23_prefactor_large"] - 1)
+    M["f24_holdup_factor_at_pressure"] = float(np.sqrt(par_["f24_rho_G"] / par_["f24_rho_G_ref"]))
 
     # where Wilkinson's density sensitivity comes from
-    M["morton_number"] = float(morton(k, par_))
+    M["morton_number"] = float(morton(k, liq))
     dens_ratio = gas["SF6"] / gas["helium"]
     M["gas_density_ratio_SF6_helium"] = float(dens_ratio)
     M["exponent_variation_eq3"] = float(dens_ratio ** k["r3"])
@@ -445,7 +573,7 @@ def study(k, c):
 
     # Reilly's transition at the four gases of the figure
     for g in GAS_NAMES:
-        e_, v_, u_ = reilly_transition(gas[g], k, par_)
+        e_, v_, u_ = reilly_transition(gas[g], k, liq)
         M["reilly_eps_trans_" + g] = float(e_)
         M["reilly_U_trans_" + g] = float(u_)
     return M
@@ -458,7 +586,7 @@ x, y, is_sf6 = C.x, C.y, C.sf6
 print("Reilly Eq. 8, tetradecane:")
 print(f"   {'gas':8s}{'rho_G':>7}{'eps_trans':>11}{'V_small':>10}{'U_trans':>10}")
 for g in GAS_NAMES:
-    e, vs, ut = reilly_transition(GAS[g], K, P)
+    e, vs, ut = reilly_transition(GAS[g], K, LIQ)
     print(f"   {g:8s}{GAS[g]:7.2f}{e:11.4f}{vs:10.4f}{ut:10.4f}")
 print("   Eq. 8 is not used for any comparison below, because Figure 11's abscissa already")
 print("   contains the measured U_df; it is tabulated for Reuse, and `F1.3` tests it against Figure 6.")
@@ -473,8 +601,8 @@ print("   contains the measured U_df; it is tabulated for Reuse, and `F1.3` test
 
 # %%
 xx = np.logspace(np.log10(0.012), np.log10(0.45), 200)
-dev = eq19(x, K, P) / y - 1
-wdev_air = wilkinson(x, GAS["air"], K, P) / y - 1
+dev = eq19(x, K, LIQ) / y - 1
+wdev_air = wilkinson(x, GAS["air"], K, LIQ) / y - 1
 
 fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.4))
 ax = axes[0]
@@ -482,9 +610,9 @@ ax.loglog(x[~is_sf6], y[~is_sf6], "o", ms=5, mfc="none", mew=1.2,
           color="tab:blue", label=f"digitised, gas unassigned ({(~is_sf6).sum()})")
 ax.loglog(x[is_sf6], y[is_sf6], "D", ms=6, mfc="none", mew=1.4,
           color="tab:purple", label=f"digitised, SF$_6$ ({is_sf6.sum()})")
-ax.loglog(xx, eq19(xx, K, P), "k-", lw=2.0, label="eq. (19)")
+ax.loglog(xx, eq19(xx, K, LIQ), "k-", lw=2.0, label="eq. (19)")
 for gas, ls in (("helium", "--"), ("SF6", ":")):
-    ax.loglog(xx, wilkinson(xx, GAS[gas], K, P), ls, lw=1.5, color="tab:red",
+    ax.loglog(xx, wilkinson(xx, GAS[gas], K, LIQ), ls, lw=1.5, color="tab:red",
               label=f"Wilkinson, {gas}")
 ax.set(xlabel=r"$U - U_{df}$  [m/s]", ylabel=r"$\varepsilon_b$  [-]",
        title="Figure 11, rebuilt from the extracted points")
@@ -497,7 +625,7 @@ ax.axhline(0, color="k", lw=1.2)
 ax.axvline(K["window"], color="grey", lw=1.0, ls="-.")
 ax.text(K["window"], -0.55, " certainly inside\n the fitted window", fontsize=7.5, color="grey")
 for gas, ls in (("helium", "--"), ("SF6", ":")):
-    ax.semilogx(xx, wilkinson(xx, GAS[gas], K, P) / eq19(xx, K, P) - 1, ls, lw=1.5,
+    ax.semilogx(xx, wilkinson(xx, GAS[gas], K, LIQ) / eq19(xx, K, LIQ) - 1, ls, lw=1.5,
                 color="tab:red", label=f"Wilkinson over eq. (19), {gas}")
 ax.set(xlabel=r"$U - U_{df}$  [m/s]", ylabel="(model $-$ measured) / measured",
        ylim=(-0.6, 1.4), title="the same thing as a residual")
@@ -513,23 +641,25 @@ them.
 **Split at the fitted window.** The <<n_in:d>> markers whose excess velocity alone exceeds
 <<win:g>> m/s are certainly inside the window Eq. 19 was fitted over: there the mean absolute
 deviation is <<mad_in:pct1>> and the bias <<bias_in:+pct1>>. The other <<n_below:d>> markers
-include every SF₆ marker, may lie below the window, and are higher: <<mad_below:pct1>> with a
-bias of <<bias_below:+pct1>>. The correlation overpredicts at small excess velocity, which is where
+include every SF₆ marker. All <<n_out:d>> SF₆ markers lie outside the window: Table 1 stops
+those runs at <<usf6:g>> m/s superficial. The deviation of the <<n_below:d>> is larger:
+<<mad_below:pct1>> with a bias of <<bias_below:+pct1>>. The correlation overpredicts at small excess velocity, which is where
 a free power law of exponent <<slope:.3f>> (fitted below to the unlabelled markers) departs from
 the correlation's <<e19:g>>.""",
     n=M["n_points"], mad=M["eq19_mean_abs_dev"], med=M["eq19_median_abs_dev"],
     worst=M["eq19_worst_dev"], bias=M["eq19_bias"], n_in=M["n_in_window"], win=K["window"],
     mad_in=M["eq19_mean_abs_dev_in_window"], bias_in=M["eq19_bias_in_window"],
+    n_out=M["n_sf6_outside_window"], usf6=P["U_max_SF6"],
     n_below=M["n_below_window"], mad_below=M["eq19_mean_abs_dev_below_window"],
     bias_below=M["eq19_bias_below_window"], slope=M["light_fit_exponent"], e19=K["e19"])
 
 # %% [markdown]
 # ## Validation
 #
-# Four things to check: that the correlation sits through the points it was
-# fitted to, that the scatter is consistent with what the authors report and is
-# not digitisation, how far Wilkinson is from the points, and what the figure can
-# say about gas independence.
+# Four things to check: that the correlation sits through the points of its own
+# paper, that the scatter is consistent with what the authors report and is
+# not digitisation, how far Wilkinson is from the points, and what the figure
+# says about gas independence.
 
 # %%
 d_ours, d_wilk = P["delta_eps_b_this_work"], P["delta_eps_b_wilkinson"]
@@ -545,31 +675,92 @@ because the gas labels are not reliable): mean absolute deviation <<w_mad:.3f>>,
 <<w_bias:+.3f>>. Assuming instead that every point is helium or every point SF₆ gives a
 bias of <<w_he:+pct0>> or <<w_sf6:+pct0>>, so the density assumption moves the level but not the
 sign: the lowest bias over the four gases is <<w_lo:+pct0>>, and the four differ from each other by
-at most <<w_sp:pct0>> points of bias. Table 3 gives $\delta = <<d_wilk:.2f>>$ for Wilkinson. Both say the same thing: Wilkinson
+at most <<w_sp:.0f>> percentage points. Table 3 gives $\delta = <<d_wilk:.2f>>$ for Wilkinson. Both say the same thing: Wilkinson
 overpredicts, and by a lot. The ratio of mean absolute deviations, Wilkinson to Eq. 19, is
-<<ratio:.1f>> here and <<t3:.1f>> in Table 3. This page does not explain the difference. One
-candidate is the paper's larger columns, which `F1.3` turns into an implied bias without
-testing it here.""",
+<<ratio:.1f>> here and <<t3:.1f>> in Table 3. The paper gives one
+reason for the larger ratio (p. 2632): Wilkinson "takes no account of the significant column
+diameter influence", and Table 3 includes columns up to <<dmax:g>> m. `F1.3` turns that into an
+implied bias; this page, with one column, does not test it.""",
     mad=M["eq19_mean_abs_dev"], d_ours=d_ours, dx=K["dig_x"], dy=K["dig_y"],
     shift=M["digitisation_shift_mean_abs_dev"] * 100, w_mad=M["wilkinson_mean_abs_dev"],
     w_bias=M["wilkinson_bias"], w_he=M["wilkinson_bias_all_helium"],
     w_sf6=M["wilkinson_bias_all_SF6"], d_wilk=d_wilk,
-    w_lo=M["wilkinson_bias_lowest_over_gases"], w_sp=M["wilkinson_bias_spread_over_gases"],
-    ratio=M["wilkinson_over_eq19_mean_abs_dev"], t3=M["table3_eps_b_wilkinson_over_replacement"])
+    w_lo=M["wilkinson_bias_lowest_over_gases"], w_sp=M["wilkinson_bias_spread_over_gases"] * 100,
+    dmax=P["D_T_max"], ratio=M["wilkinson_over_eq19_mean_abs_dev"], t3=M["table3_eps_b_wilkinson_over_replacement"])
 
 # %% [markdown]
-# ### 3. The gas-independence claim, and what this figure can say about it
+# ### 3. The gas-independence claim, tested at equal excess velocity
 #
-# The obvious test, comparing the SF₆ points' bias against the rest, **does not
-# work here, and it is worth saying why rather than quietly reporting the number.**
-# On this figure the two groups occupy *disjoint* velocity windows: every SF₆ point
-# lies at lower excess velocity than every other point, with no overlap at all. A
-# bias difference between them is therefore confounded with velocity. If Eq. 19's
+# The paper says of gas density that "it has hardly any influence on the holdup of the
+# large bubbles; see Figure 11" (p. 2632). The direct test of that sentence compares
+# gases at the same excess velocity. Between 0.05 and 0.09 m/s the figure allows it:
+# the helium triangles there are the lower edge of the cloud, and most circles and
+# squares lie above them, though a few squares sit at the helium level. Each marker is divided by Eq. 19, which takes out the
+# velocity and nothing else, and the logs are averaged per group.
+
+# %%
+u_lab = lab.U_minus_Udf
+u_lo = u_lab.min() + reilly_transition(GAS["helium"], K, LIQ)[2]
+u_hi = u_lab.max() + reilly_transition(GAS["argon"], K, LIQ)[2]
+say(r"""| eye reading | helium markers | air and argon markers | helium against Eq. 19 | air and argon against Eq. 19 | air and argon above helium |
+| --- | --- | --- | --- | --- | --- |
+| A | <<nha:d>> | <<noa:d>> | <<ha:+pct0>> | <<oa:+pct0>> | <<ga:pct1>> |
+| B | <<nhb:d>> | <<nob:d>> | <<hb:+pct0>> | <<ob:+pct0>> | <<gb:pct1>> |
+
+**Air and argon lie on average <<gb:pct0>> to <<ga:pct0>> above helium at equal excess velocity**, with a
+standard error of <<sa:.3f>> (A) and <<sb:.3f>> (B) in logs. Without the markers that reading B
+calls only likely, the gap is <<gc:pct0>>. Of all ways to call <<nha:d>> of the markers helium, a share of
+<<pa:.4f>> (A) and <<pb:.4f>> (B) gives a gap as large as this. Wilkinson requires <<wair:pct0>> for
+air and <<war:pct0>> for argon at these velocities, Eq. 19 requires none. So the figure shows a
+gas-density effect with the sign of Wilkinson's and about twice its size, against Eq. 19 and
+against the paper's reading of the figure.
+
+**What this does not show.** The labels are eye readings of marker shapes in a scan. With $U_{df}$ taken
+as Reilly's $U_{\mathrm{trans}}$ the markers lie at $U$ between about <<ulo:.2f>> and <<uhi:.2f>> m/s, on both
+sides of the lower limit of Eq. 19's window (<<win:g>> m/s); in the dense band above it the shapes
+cannot be read well enough here to repeat the test. An error in the measured
+$U_{df}$ of one gas would shift its markers sideways, but it would have to change $U - U_{df}$ by
+<<eb:pct0>> to <<ea:pct0>> to produce the whole gap. Scatter within a group says nothing about an
+error common to all runs of one gas.""",
+    nha=M["n_helium_reading_a"], noa=M["n_air_argon_reading_a"], nhb=M["n_helium_reading_b"],
+    nob=M["n_air_argon_reading_b"], ha=M["helium_over_eq19_reading_a"],
+    hb=M["helium_over_eq19_reading_b"], oa=M["air_argon_over_eq19_reading_a"],
+    ob=M["air_argon_over_eq19_reading_b"], ga=M["air_argon_over_helium_reading_a"],
+    gb=M["air_argon_over_helium_reading_b"], gc=M["air_argon_over_helium_reading_b_clear"],
+    sa=M["helium_gap_log_se_reading_a"], sb=M["helium_gap_log_se_reading_b"],
+    pa=M["helium_gap_label_share_reading_a"], pb=M["helium_gap_label_share_reading_b"],
+    wair=M["wilkinson_air_over_helium_labelled"], war=M["wilkinson_argon_over_helium_labelled"],
+    ulo=u_lo, uhi=u_hi, win=K["window"], ea=M["helium_gap_as_velocity_error_reading_a"],
+    eb=M["helium_gap_as_velocity_error_reading_b"])
+
+fig, ax = plt.subplots(figsize=(6.6, 4.2))
+for g, mk, col in (("helium", "^", "tab:red"), ("air", "s", "tab:blue"), ("argon", "o", "tab:green")):
+    m = (lab.reading == "B") & (lab.gas == g)
+    ax.loglog(u_lab[m], lab.eps_b[m], mk, ms=8, mfc="none", mew=1.4, color=col, label=f"{g} (reading B)")
+uu = np.linspace(0.048, 0.092, 50)
+ax.loglog(uu, eq19(uu, K, LIQ), "k-", lw=2.0, label="eq. (19)")
+ax.set_xticks([0.05, 0.06, 0.07, 0.08, 0.09], ["0.05", "0.06", "0.07", "0.08", "0.09"])
+ax.set_xticks([], minor=True)
+ax.set_yticks([0.05, 0.06, 0.08, 0.10], ["0.05", "0.06", "0.08", "0.10"])
+ax.set_yticks([], minor=True)
+ax.set(xlabel=r"$U - U_{df}$  [m/s]", ylabel=r"$\varepsilon_b$  [-]",
+       title="helium against air and argon at equal excess velocity")
+ax.legend(fontsize=8)
+fig.tight_layout()
+plt.show()
+
+# %% [markdown]
+# ### 4. The SF₆ markers, by extrapolation
+#
+# SF₆ is the density extreme, but its markers cannot be compared at equal velocity.
+# On this figure SF₆ and the other gases occupy *disjoint* velocity windows: every SF₆
+# marker lies at lower excess velocity than every other digitised marker. A
+# difference in bias between them is therefore confounded with velocity. If Eq. 19's
 # exponent is slightly off at the low end, the SF₆ group will look displaced for a
 # reason that has nothing to do with gas density.
 #
-# What the data *can* support is an extrapolation test. Fit a free power law to the
-# unlabelled markers, which are helium, air and argon in an unknown mix, and use it
+# What remains is an extrapolation test, and it is the weaker one. Fit a free power
+# law to the unlabelled markers, which are helium, air and argon in an unknown mix, and use it
 # to predict the SF₆ markers, which are denser than any of them and were not seen by
 # the fit. If gas density matters as Wilkinson says it does, SF₆ should sit **above**
 # that extrapolation (Wilkinson's rise velocity falls as the gas gets denser), by an
@@ -579,7 +770,8 @@ testing it here.""",
 # scatter of the mean of the SF₆ markers about it, assumed independent and
 # log-normal. This statement is measured over extrapolated, not model over measured.
 # This standard error is sampling only: it leaves out the error of continuing a
-# power law below the fitted range, which the figure cannot measure.
+# power law below the fitted range, which the figure cannot measure, and the
+# reference mix changes with velocity: every marker above 0.24 m/s reads as helium.
 
 # %%
 light = ~is_sf6
@@ -608,7 +800,7 @@ the mean of the point ratios), with a standard error of <<se:.3f>> in logs, so i
 # relative to the same excess velocity at each candidate light gas, is the number
 # the measured excess has to be compared with. The helium-to-SF₆ spread is the
 # largest, and it is the right comparison only if every unlabelled marker is
-# helium, which the labels do not support.
+# helium, which they are not.
 
 # %%
 say(r"""At the SF₆ markers Wilkinson puts the holdup <<w_ar:pct1>> above argon's, <<w_air:pct1>> above
@@ -617,8 +809,8 @@ light-gas curve that stays a power law below <<xlo:.3f>> m/s, it requires an exc
 between <<w_ar:pct1>> and <<w_he:pct1>>. The measured excess (<<exc:pct1>>) lies inside that range:
 measured minus Wilkinson, in standard errors, is <<z_he:+.1f>> against helium's value and
 <<z_ar:+.1f>> against argon's. Eq. (19) requires zero, and the measured excess is <<z0:.1f>>
-standard errors from it. **The figure cannot distinguish the two:** the SF₆
-markers are consistent with Wilkinson's gas-density dependence, and not inconsistent with
+standard errors from it. **The SF₆ markers cannot distinguish the two:** they
+are consistent with Wilkinson's gas-density dependence, and not inconsistent with
 none at all. A mix that changes with velocity, or a curve that bends below the fitted range,
 moves what Wilkinson requires by more than the standard error. (At a fixed excess velocity of 0.2 m/s the helium-to-SF₆ spread
 Wilkinson predicts is <<gap:pct0>>; no marker of the labelled group sits near that velocity.)""",
@@ -629,12 +821,13 @@ Wilkinson predicts is <<gap:pct0>>; no marker of the labelled group sits near th
     xlo=x[~is_sf6].min())
 
 # %%
-assert x[is_sf6].max() < K["window"]
-say(r"""The SF₆ markers all have excess velocity below <<win:g>> m/s, so none is certainly inside
-Eq. 19's fitted window, and a gas-density test on them is a test at small velocity, not at the
-churn-turbulent velocities the correlation is for. The paper's own statement, that gas density
-does not matter, rests on its full data set and its Figure 6, not on this figure; the page
-checks what this figure shows and does not repeat the claim on its behalf.""", win=K["window"])
+assert P["U_max_SF6"] < K["window"]
+say(r"""The SF₆ runs stop at <<usf6:g>> m/s superficial velocity (Table 1), below the <<win:g>> m/s from
+which Eq. 19 was fitted. So Eq. 19 was not fitted to these markers, a gas-density test on them is
+a test at small velocity, and the paper has no tetradecane run denser than argon (<<rar:g>> kg/m³)
+inside its own window. The paper rests its statement that gas density has "hardly any influence on
+the holdup of the large bubbles" on this figure (p. 2632); its Figure 6 shows the dense phase,
+where gas density does matter.""", win=K["window"], usf6=P["U_max_SF6"], rar=GAS["argon"])
 
 # %% [markdown]
 # ## What pymrm adds
@@ -643,14 +836,15 @@ checks what this figure shows and does not repeat the claim on its behalf.""", w
 # algebraic closure; the page calls no pymrm operator, and no pymrm function at all
 # beyond its environment setup. The gallery's value here is not a better solver but
 # a quantitative test of what the paper states qualitatively, on data extracted from
-# the figure that supports it, and a statement of what that figure cannot show.
+# the figure the paper cites for it.
 #
-# What the numbers add is a sharper version of the paper's case against Wilkinson.
 # Krishna and Ellenberger write that Wilkinson "predicts an exaggerated influence of
-# gas density". This figure cannot test that: the SF₆ extrapolation is consistent
-# with Wilkinson's density dependence and with none. What it does show is the level:
-# Wilkinson overpredicts the large-bubble holdup at every gas density, whichever gas
-# the markers are assumed to be, by more than its own density dependence spans.
+# gas density". This figure does not support that. At equal excess velocity air and
+# argon lie on average further above helium than Wilkinson requires, where Eq. 19 requires no
+# difference; the SF₆ markers, compared by extrapolation only, are consistent with
+# both. What is wrong with Wilkinson here is the level: it overpredicts the
+# large-bubble holdup whichever gas the markers are assumed to be, by more than its
+# own density dependence spans.
 
 # %%
 # Where does Wilkinson's gas-density sensitivity come from? Trace it through.
@@ -670,7 +864,7 @@ the two gases, against a level error of <<bias:+pct0>> at air.""",
 fig, ax = plt.subplots(figsize=(7.0, 4.2))
 rho = np.logspace(np.log10(0.1), np.log10(10), 100)
 for u, col in zip((0.05, 0.1, 0.2, 0.35), plt.cm.viridis(np.linspace(.15, .85, 4))):
-    ax.semilogx(rho, wilkinson(u, rho, K, P) / eq19(u, K, P), color=col, lw=1.8,
+    ax.semilogx(rho, wilkinson(u, rho, K, LIQ) / eq19(u, K, LIQ), color=col, lw=1.8,
                 label=f"$U-U_{{df}}$ = {u} m/s")
 ax.axhline(1.0, color="k", lw=1.2)
 for g, v in GAS.items():
@@ -678,7 +872,7 @@ for g, v in GAS.items():
     ax.text(v, 2.05, g, rotation=90, fontsize=7.5, ha="right", color="grey")
 ax.set(xlabel=r"gas density $\rho_G$  [kg/m$^3$]",
        ylabel=r"Wilkinson $\varepsilon_b$ / eq. (19)", ylim=(0.9, 2.2),
-       title="the dependence eq. (19) says is not there")
+       title="the gas-density dependence that eq. (19) leaves out")
 ax.legend(fontsize=8)
 fig.tight_layout()
 plt.show()
@@ -687,9 +881,11 @@ plt.show()
 # **The honest limits of this page.** The comparison rests on one figure of the
 # paper's eleven, so it tests the shape of Eq. 19 in one column and one liquid, and
 # it does not test the column-diameter or liquid-property claims at all (those are
-# Figures 7 and 9; digitising them is the obvious next step). The gas labels exist
-# only for SF₆, which is why the independence test is an extrapolation with a
-# standard error that is comparable to the effect Wilkinson predicts. The scatter
+# Figures 7 and 9; digitising them is the obvious next step). The test against
+# helium rests on eye readings of marker shapes over a narrow range of low excess
+# velocity, and the SF₆ test is an extrapolation with a standard error comparable to
+# the effect Wilkinson predicts. The digitised set misses many markers of the dense
+# band. The scatter
 # of the correlation is the experiment's: the digitisation error the data sidecar
 # gives accounts for a small fraction of it. And Wilkinson is evaluated at the
 # plotted abscissa rather than from its own transition velocity, which is what the
@@ -699,29 +895,40 @@ plt.show()
 # %% [markdown]
 # ## Reuse
 #
-# **The three correlations are standalone.** `eq19`, `wilkinson` and
-# `reilly_transition` take SI arguments, the dictionary of published constants and
-# the parameters, and have no dependence on anything else on this page. `eq19`
-# needs only the excess velocity and the column diameter; the other two need the
-# fluid properties, which is exactly the difference at issue.
-#
-# **Where the closure is consumed.** A churn-turbulent bubble column model needs
-# $\varepsilon_b$ to split the gas between a fast large-bubble phase and the dense
-# phase: that is the `S7` structure, and `F2.3` (Maretto & Krishna's slurry bubble
-# column for Fischer–Tropsch) is the page that builds it. Use Eq. 19 there in
-# preference to Wilkinson, and use Reilly's Eq. 8 for the transition, which is what
-# this paper recommends in its conclusions.
-#
-# **Range of validity, from the paper.** $U > 0.1$ m/s and dispersion height above
-# 1 m, the window Eq. 19 was fitted over. Below the regime transition there are no
-# large bubbles to speak of and the correlation has nothing to describe.
-#
+# **To reuse the correlations** copy `eq19`, `reilly_transition`, `wilkinson` with
+# `morton`, and the dictionary `K`. They need numpy and nothing else of this page (the
+# test below their definition runs them that way). Every argument is in SI: velocities in m/s, gas
+# density in kg/m³, and `liq` with `rho_L` in kg/m³, `mu_L` in Pa s, `sigma` in N/m,
+# `d_t` in m and Reilly's `B`. The parameters file holds mPa s and mN/m;
+# `si_parameters` converts it.
+
+# %%
+say(r"""**Where Eq. 19 applies.** For a solid-free column near atmospheric pressure the paper
+recommends Eq. 19 over Wilkinson, with Reilly's Eq. 8 for the transition, and on this figure the
+level supports that. Its range is $U >$ <<win:g>> m/s, dispersion height above 1 m, columns up to
+<<dmax:g>> m and gas densities up to <<rsf6:g>> kg/m³; the authors write that "The validity of this
+conclusion needs to be tested for higher gas densities" (p. 2633). For helium at low excess velocity
+expect less: the markers lie <<hb:pct0>> below Eq. 19 here. Below the regime transition there are no
+large bubbles to speak of and the correlation has nothing to describe.
+
+**Do not put Eq. 19 in a slurry reactor model.** The large-bubble closure of `F2.3` (Maretto and
+Krishna's slurry bubble column for Fischer-Tropsch) has the same form with a larger coefficient and a cap on the
+column diameter; at <<d:g>> m Eq. 19 would give <<low:pct0>> less.
+
+**At elevated pressure do not use it as it stands.** Krishna and Sie (2000) multiply the
+large-bubble rise velocity by $\sqrt{<<rref:g>>/\rho_G}$, which raises the holdup by a factor
+<<fac:.1f>> at <<rp:g>> kg/m³ (`F2.4`).""",
+    win=K["window"], dmax=P["D_T_max"], rsf6=GAS["SF6"], hb=-M["helium_over_eq19_reading_b"],
+    d=K["d_big"], low=-M["eq19_vs_f23_prefactor_large_column"], rref=P["f24_rho_G_ref"],
+    fac=M["f24_holdup_factor_at_pressure"], rp=P["f24_rho_G"])
+
+# %% [markdown]
 # **Careful with $U_{df}$.** Eq. 19 is written in the *measured* dense-phase
 # velocity. When predicting rather than correlating you do not have that, and the
 # paper's recommendation is to substitute Reilly's $U_{\mathrm{trans}}$, which is
 # what its own model curves do.
 #
-# **Related pages.** `F2.3` (the reactor model this feeds), `F1.3` (Wilkinson's
+# **Related pages.** `F2.3` (a reactor model with the slurry form of this closure), `F2.4` (its pressure rule), `F1.3` (Wilkinson's
 # correlation end to end, and the abscissa question), `F3.1` (gas–liquid reaction
 # regimes), `F1.1`, `F1.6`.
 #
@@ -754,7 +961,18 @@ register(M,
          n_sf6=lambda n, v, m: claims.exact(n, v),
          n_light=lambda n, v, m: claims.exact(n, v),
          n_in_window=lambda n, v, m: claims.exact(n, v, margin=m, min_margin=0.01),
-         n_below_window=lambda n, v, m: claims.exact(n, v, margin=m, min_margin=0.01))
+         n_below_window=lambda n, v, m: claims.exact(n, v, margin=m, min_margin=0.01),
+         n_sf6_outside_window=lambda n, v, m: claims.exact(n, v, margin=m, min_margin=0.01),
+         **{f"n_{g}_reading_{t}": lambda n, v, m: claims.exact(n, v)
+            for g in ("helium", "air_argon") for t in "ab"})
+
+# The numbers of the bold opening, checked against the claims.
+for literal, name in (("63", "n_points"), ("13.8 %", "eq19_mean_abs_dev"), ("64 %", "wilkinson_bias"),
+                      ("27 %", "air_argon_over_helium_reading_a"),
+                      ("25 %", "air_argon_over_helium_reading_b"),
+                      ("11 %", "wilkinson_air_over_helium_labelled"),
+                      ("13 %", "wilkinson_argon_over_helium_labelled")):
+    claims.says(literal, name)
 
 # %% [markdown]
 # ### The break table
@@ -796,6 +1014,14 @@ def without(i):
     return C.x[keep], C.y[keep], C.sf6[keep]
 
 
+def relabel_gas(reading, gas_from, gas_to):
+    """The first ``gas_from`` marker of a reading called ``gas_to`` instead."""
+    L = C.lab.copy()
+    i = L.index[(L.reading == reading) & (L.gas == gas_from)][0]
+    L.loc[i, "gas"] = gas_to
+    return f"reading {reading}: a marker read as {gas_to}, not {gas_from}", K, replace(C, lab=L)
+
+
 def drop_row(label, i):
     xs_, ys_, fs_ = without(i)
     return f"{label} ({len(C.x)} -> {len(C.x) - 1} points)", K, replace(C, x=xs_, y=ys_, sf6=fs_)
@@ -834,6 +1060,12 @@ DEFECTS = [
     drop_row("an unlabelled marker dropped", light_marker(0)),
     drop_row("the largest-velocity marker dropped", int(np.argmax(C.x))),
     drop_row("the smallest-velocity marker dropped", int(np.argmin(C.x))),
+    relabel_gas("A", "helium", "air or argon"), relabel_gas("B", "helium", "air"),
+    relabel_gas("A", "air or argon", "helium"), relabel_gas("B", "argon", "helium"),
+    with_par("Table 1 largest SF6 velocity", "U_max_SF6", 0.75),
+    transposed("d_big", 0.7), with_par("F2.3 large-column prefactor", "f23_prefactor_large", 0.268),
+    with_par("F2.4 gas density", "f24_rho_G", 1.7),
+    with_par("F2.4 reference density", "f24_rho_G_ref", 1.92),
     relabel(light_marker(0), True), relabel(sf6_marker(0), False),
 ]
 CONTROLS = [
@@ -841,6 +1073,7 @@ CONTROLS = [
     ("control: markers in reverse order", K, replace(C, x=C.x[::-1].copy(), y=C.y[::-1].copy(),
                                                      sf6=C.sf6[::-1].copy())),
 ]
+claims.define_rows([row for row, _, _ in CONTROLS + DEFECTS])
 for row, k_, c_ in CONTROLS + DEFECTS:
     for name, value in study(k_, c_).items():
         if not name.endswith("__margin") and name in claims.metrics:

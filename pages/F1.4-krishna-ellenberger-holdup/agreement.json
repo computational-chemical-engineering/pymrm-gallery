@@ -2,7 +2,7 @@
   "page": "F1.4",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -31,6 +31,12 @@
       "kind": "exact",
       "value": 30,
       "margin": 0.03499999999999989,
+      "min_margin": 0.01
+    },
+    "n_sf6_outside_window": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.2500000000000001,
       "min_margin": 0.01
     },
     "eq19_mean_abs_dev": {
@@ -128,6 +134,97 @@
       "value": 7.8125,
       "rtol": 1e-06
     },
+    "air_argon_over_helium_reading_a": {
+      "kind": "value",
+      "value": 0.2742773430725225,
+      "rtol": 1e-06
+    },
+    "n_helium_reading_a": {
+      "kind": "exact",
+      "value": 5
+    },
+    "n_air_argon_reading_a": {
+      "kind": "exact",
+      "value": 12
+    },
+    "helium_over_eq19_reading_a": {
+      "kind": "value",
+      "value": -0.24831350573710398,
+      "rtol": 1e-06
+    },
+    "air_argon_over_eq19_reading_a": {
+      "kind": "value",
+      "value": -0.04214293126717783,
+      "rtol": 1e-06
+    },
+    "helium_gap_log_se_reading_a": {
+      "kind": "value",
+      "value": 0.040168183565590175,
+      "rtol": 1e-06
+    },
+    "helium_gap_label_share_reading_a": {
+      "kind": "value",
+      "value": 0.0004848093083387201,
+      "rtol": 1e-06
+    },
+    "helium_gap_as_velocity_error_reading_a": {
+      "kind": "value",
+      "value": 0.5187615317434286,
+      "rtol": 1e-06
+    },
+    "air_argon_over_helium_reading_b": {
+      "kind": "value",
+      "value": 0.24686051234719697,
+      "rtol": 1e-06
+    },
+    "n_helium_reading_b": {
+      "kind": "exact",
+      "value": 5
+    },
+    "n_air_argon_reading_b": {
+      "kind": "exact",
+      "value": 16
+    },
+    "helium_over_eq19_reading_b": {
+      "kind": "value",
+      "value": -0.24790147463386925,
+      "rtol": 1e-06
+    },
+    "air_argon_over_eq19_reading_b": {
+      "kind": "value",
+      "value": -0.062238047326415025,
+      "rtol": 1e-06
+    },
+    "helium_gap_log_se_reading_b": {
+      "kind": "value",
+      "value": 0.03750320984894122,
+      "rtol": 1e-06
+    },
+    "helium_gap_label_share_reading_b": {
+      "kind": "value",
+      "value": 0.0006388520320408865,
+      "rtol": 1e-06
+    },
+    "helium_gap_as_velocity_error_reading_b": {
+      "kind": "value",
+      "value": 0.46286155397308937,
+      "rtol": 1e-06
+    },
+    "air_argon_over_helium_reading_b_clear": {
+      "kind": "value",
+      "value": 0.20545096844822708,
+      "rtol": 1e-06
+    },
+    "wilkinson_air_over_helium_labelled": {
+      "kind": "value",
+      "value": 0.11155802463461635,
+      "rtol": 1e-06
+    },
+    "wilkinson_argon_over_helium_labelled": {
+      "kind": "value",
+      "value": 0.13183211650334917,
+      "rtol": 1e-06
+    },
     "light_fit_exponent": {
       "kind": "value",
       "value": 0.6640889186330227,
@@ -203,6 +300,16 @@
       "value": 0.25251408974598544,
       "rtol": 1e-06
     },
+    "eq19_vs_f23_prefactor_large_column": {
+      "kind": "value",
+      "value": -0.37064470256925697,
+      "rtol": 1e-06
+    },
+    "f24_holdup_factor_at_pressure": {
+      "kind": "value",
+      "value": 2.3294541397390263,
+      "rtol": 1e-06
+    },
     "morton_number": {
       "kind": "value",
       "value": 65351581.176149145,
@@ -264,7 +371,29 @@
       "rtol": 1e-06
     }
   },
-  "quoted": {},
+  "quoted": {
+    "n_points": [
+      "63"
+    ],
+    "eq19_mean_abs_dev": [
+      "13.8 %"
+    ],
+    "wilkinson_bias": [
+      "64 %"
+    ],
+    "air_argon_over_helium_reading_a": [
+      "27 %"
+    ],
+    "air_argon_over_helium_reading_b": [
+      "25 %"
+    ],
+    "wilkinson_air_over_helium_labelled": [
+      "11 %"
+    ],
+    "wilkinson_argon_over_helium_labelled": [
+      "13 %"
+    ]
+  },
   "breaks": {
     "n_points": [
       "an SF6 marker dropped (63 -> 62 points)",
@@ -295,6 +424,13 @@
       "an SF6 marker dropped (63 -> 62 points)",
       "an unlabelled marker dropped (63 -> 62 points)",
       "the smallest-velocity marker dropped (63 -> 62 points)"
+    ],
+    "n_sf6_outside_window": [
+      "an SF6 marker dropped (63 -> 62 points)",
+      "the smallest-velocity marker dropped (63 -> 62 points)",
+      "Table 1 largest SF6 velocity 0.075 -> 0.75",
+      "marker 12 labelled SF6 instead of unassigned",
+      "marker 0 labelled unassigned instead of SF6"
     ],
     "eq19_mean_abs_dev": [
       "Eq. 19 prefactor 0.268 -> 0.286",
@@ -623,6 +759,136 @@
       "Table 3 Wilkinson eps_b deviation 1.25 -> 1.52",
       "Table 3 replacement eps_b deviation 0.16 -> 0.61"
     ],
+    "air_argon_over_helium_reading_a": [
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "reading A: a marker read as air or argon, not helium",
+      "reading A: a marker read as helium, not air or argon"
+    ],
+    "n_helium_reading_a": [
+      "reading A: a marker read as air or argon, not helium",
+      "reading A: a marker read as helium, not air or argon"
+    ],
+    "n_air_argon_reading_a": [
+      "reading A: a marker read as air or argon, not helium",
+      "reading A: a marker read as helium, not air or argon"
+    ],
+    "helium_over_eq19_reading_a": [
+      "Eq. 19 prefactor 0.268 -> 0.286",
+      "Eq. 19 diameter exponent -0.18 -> -0.081",
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "column diameter 0.1 -> 0.19",
+      "reading A: a marker read as air or argon, not helium",
+      "reading A: a marker read as helium, not air or argon"
+    ],
+    "air_argon_over_eq19_reading_a": [
+      "Eq. 19 prefactor 0.268 -> 0.286",
+      "Eq. 19 diameter exponent -0.18 -> -0.081",
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "column diameter 0.1 -> 0.19",
+      "reading A: a marker read as air or argon, not helium",
+      "reading A: a marker read as helium, not air or argon"
+    ],
+    "helium_gap_log_se_reading_a": [
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "reading A: a marker read as air or argon, not helium",
+      "reading A: a marker read as helium, not air or argon"
+    ],
+    "helium_gap_label_share_reading_a": [
+      "reading A: a marker read as air or argon, not helium",
+      "reading A: a marker read as helium, not air or argon"
+    ],
+    "helium_gap_as_velocity_error_reading_a": [
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "reading A: a marker read as air or argon, not helium",
+      "reading A: a marker read as helium, not air or argon"
+    ],
+    "air_argon_over_helium_reading_b": [
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "reading B: a marker read as air, not helium",
+      "reading B: a marker read as helium, not argon"
+    ],
+    "n_helium_reading_b": [
+      "reading B: a marker read as air, not helium",
+      "reading B: a marker read as helium, not argon"
+    ],
+    "n_air_argon_reading_b": [
+      "reading B: a marker read as air, not helium",
+      "reading B: a marker read as helium, not argon"
+    ],
+    "helium_over_eq19_reading_b": [
+      "Eq. 19 prefactor 0.268 -> 0.286",
+      "Eq. 19 diameter exponent -0.18 -> -0.081",
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "column diameter 0.1 -> 0.19",
+      "reading B: a marker read as air, not helium",
+      "reading B: a marker read as helium, not argon"
+    ],
+    "air_argon_over_eq19_reading_b": [
+      "Eq. 19 prefactor 0.268 -> 0.286",
+      "Eq. 19 diameter exponent -0.18 -> -0.081",
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "column diameter 0.1 -> 0.19",
+      "reading B: a marker read as air, not helium",
+      "reading B: a marker read as helium, not argon"
+    ],
+    "helium_gap_log_se_reading_b": [
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "reading B: a marker read as air, not helium",
+      "reading B: a marker read as helium, not argon"
+    ],
+    "helium_gap_label_share_reading_b": [
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "reading B: a marker read as air, not helium",
+      "reading B: a marker read as helium, not argon"
+    ],
+    "helium_gap_as_velocity_error_reading_b": [
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "reading B: a marker read as air, not helium",
+      "reading B: a marker read as helium, not argon"
+    ],
+    "air_argon_over_helium_reading_b_clear": [
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "reading B: a marker read as air, not helium",
+      "reading B: a marker read as helium, not argon"
+    ],
+    "wilkinson_air_over_helium_labelled": [
+      "Eq. 3 coefficient 2.25 -> 2.52",
+      "Eq. 3 Mo exponent -0.273 -> -0.237",
+      "Eq. 3 density exponent 0.03 -> 0.3",
+      "Eq. 4 coefficient 2.4 -> 2",
+      "Eq. 4 velocity exponent 0.757 -> 0.577",
+      "Eq. 4 Mo exponent -0.077 -> 0.077",
+      "Eq. 4 density exponent 0.077 -> 0.07",
+      "Morton sigma power 3 -> 2",
+      "Morton rho_L power 1 -> 2",
+      "Morton g power -1 -> 1",
+      "Morton mu_L power -4 -> -3",
+      "g 9.81 -> 9.18",
+      "tetradecane viscosity (mPa s) 2.2 -> 2.9",
+      "surface tension (mN/m) 27 -> 72",
+      "liquid density 763 -> 673",
+      "air density 1.3 -> 1.2",
+      "helium density 0.18 -> 0.81"
+    ],
+    "wilkinson_argon_over_helium_labelled": [
+      "Eq. 3 coefficient 2.25 -> 2.52",
+      "Eq. 3 Mo exponent -0.273 -> -0.237",
+      "Eq. 3 density exponent 0.03 -> 0.3",
+      "Eq. 4 coefficient 2.4 -> 2",
+      "Eq. 4 velocity exponent 0.757 -> 0.577",
+      "Eq. 4 Mo exponent -0.077 -> 0.077",
+      "Eq. 4 density exponent 0.077 -> 0.07",
+      "Morton sigma power 3 -> 2",
+      "Morton rho_L power 1 -> 2",
+      "Morton g power -1 -> 1",
+      "Morton mu_L power -4 -> -3",
+      "g 9.81 -> 9.18",
+      "tetradecane viscosity (mPa s) 2.2 -> 2.9",
+      "surface tension (mN/m) 27 -> 72",
+      "liquid density 763 -> 673",
+      "helium density 0.18 -> 0.81",
+      "argon density 1.83 -> 1.38"
+    ],
     "light_fit_exponent": [
       "an unlabelled marker dropped (63 -> 62 points)",
       "the largest-velocity marker dropped (63 -> 62 points)",
@@ -836,6 +1102,16 @@
       "helium density 0.18 -> 0.81",
       "SF6 density 6.7 -> 7.6"
     ],
+    "eq19_vs_f23_prefactor_large_column": [
+      "Eq. 19 prefactor 0.268 -> 0.286",
+      "Eq. 19 diameter exponent -0.18 -> -0.081",
+      "commercial column diameter (m) 7 -> 0.7",
+      "F2.3 large-column prefactor 0.3 -> 0.268"
+    ],
+    "f24_holdup_factor_at_pressure": [
+      "F2.4 gas density 7 -> 1.7",
+      "F2.4 reference density 1.29 -> 1.92"
+    ],
     "morton_number": [
       "Morton sigma power 3 -> 2",
       "Morton rho_L power 1 -> 2",
@@ -952,5 +1228,9 @@
       "liquid density 763 -> 673",
       "SF6 density 6.7 -> 7.6"
     ]
+  },
+  "rows": {
+    "defined": 55,
+    "recorded": 55
   }
 }

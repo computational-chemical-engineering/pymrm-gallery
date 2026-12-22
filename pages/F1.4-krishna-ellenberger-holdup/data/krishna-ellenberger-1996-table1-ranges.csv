@@ -1,0 +1,9 @@
+# Krishna & Ellenberger (1996), AIChE J 42(9) 2627-2634, Table 1 (journal page 2629).
+# Upper end of the superficial velocity range of the tetradecane runs in the 0.1 m
+# column with the sintered glass plate, and the largest column of the table.
+quantity,value,unit,source,note
+U_max_helium,0.407,m/s,"Table 1","He-tetradecane, 0.005-0.407"
+U_max_air,0.17,m/s,"Table 1","air-tetradecane, 0.001-0.17"
+U_max_argon,0.249,m/s,"Table 1","Ar-tetradecane, 0.001-0.249"
+U_max_SF6,0.075,m/s,"Table 1","SF6-tetradecane, 0.005-0.075"
+D_T_max,0.63,m,"Table 1","sparger column"
