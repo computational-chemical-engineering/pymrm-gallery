@@ -33,10 +33,11 @@
 # always comes before 39.35 % conversion, whatever the pore structure. The
 # spherical-grain model imitates it best at $\psi = 1.03$, to within 0.0131 in
 # conversion, and Petersen's (1957) model of equal pores stays within 0.0218 of it up
-# to 75 % conversion on the one parameter set the paper compares. These are
-# properties of the model and not evidence about a real solid: no measured curve is
-# used, and one of the three measured maxima that the paper quotes in prose, at about
-# 40 to 50 % conversion, is out of the model's reach.**
+# to 75 % conversion on the parameter set for which the paper reports good agreement,
+# but disagrees with it on the paper's other set. These are properties of the model and
+# not evidence about a real solid: no measured curve is used, and one of the three
+# measured maxima that the paper quotes in prose, at about 40 to 50 % conversion, lies
+# above the model's limit, though at its lower end by only 0.0065 in conversion.**
 #
 # Grain models and order-of-reaction models say that the reaction rate must fall
 # monotonically; the char-gasification literature kept reporting that it does not.
@@ -541,6 +542,7 @@ claims.value("XM_exceeds_printed_psi", psi_xm_reaches(P["XM_sup"]), rtol=1e-4)
 claims.value("walker_raats_psi", psi_xm_reaches(P["walker_raats_XM"]), rtol=1e-6)
 claims.says("13.0", "walker_raats_psi")
 claims.value("kawahata_lo_minus_XM_sup", P["kawahata_XM_lo"] - xm_sup(), rtol=1e-4)
+claims.says("0.0065", "kawahata_lo_minus_XM_sup")
 for lab, d in (("eq. (33) as (2-psi)/psi (XM_eq33(..., denom=1))", 1.0),):
     brk(lab, "XM_sup_vs_printed_rel", abs(xm_sup(d) - P["XM_sup"]) / P["XM_sup"])
     brk(lab, "XM_exceeds_printed_psi", psi_xm_reaches(P["XM_sup"], d))
@@ -815,8 +817,8 @@ Curve A has $\psi$ = {FA.psi:.4f}, so it has a rate maximum (at $X_M$ = {XM_eq33
 {claims['fig7_max_dX_upto_75']:.4f} in conversion** (at $X$ = 0.75 itself, where the
 gap is still growing). They part by 0.02, a threshold this page chooses, at
 $X$ = {V['X_part']:.4f} ({PART[0.015]:.3f} for 0.015, {PART[0.03]:.3f} for 0.03, {PART[0.05]:.3f} for 0.05).
-The paper gives no threshold, so "about 75 %" is consistent with a tolerance of about 0.02
-in $X$, no more. The two curves cross twice. Petersen's
+The paper gives no threshold. "About 75 %" fits a tolerance of about 0.02 in $X$; one below
+{V['lead']:.4f} is already exceeded before the second crossing. The two curves cross twice. Petersen's
 initial rate is {100*claims['fig7_rate0_excess']:.2f} % the faster, so curve A trails
 curve B up to $X$ = {V['early']:.4f} (by at most {abs(d_ext[0]):.1e} in $X$) before
 overtaking; the second crossing is at $X$ = {V['second']:.4f}. Curve A leads by at most
@@ -833,8 +835,8 @@ gives {claims['fig7_max_dX_S_L']:.4f} and {claims['fig7_X_part_S_L']:.4f}. The p
 conversion moves by {max(V['X_part'], claims['fig7_X_part_eps_S'], claims['fig7_X_part_S_L']) - min(V['X_part'], claims['fig7_X_part_eps_S'], claims['fig7_X_part_S_L']):.3f} across the three readings, and by {PART[0.03] - PART[0.015]:.3f} between
 the thresholds 0.015 and 0.03.
 
-**The surfaces part far earlier than the conversions**, as the paper says of its
-Figure 4: "the agreement is, in general, only fair" (p. 384). On the Fig. 4 set the
+**The surfaces part far earlier than the conversions.** Of the surfaces in its Figure 4
+the paper says that "the agreement is, in general, only fair" (p. 384). On the Fig. 4 set the
 random pore surface is {100*SURF['surf_dev_f4_25']:+.2f} % against Petersen's at
 $X$ = 0.25 and {100*SURF['surf_dev_f4_75']:+.2f} % at $X$ = 0.75; on curves A and B's set
 {100*SURF['surf_dev_AB_25']:+.2f} % and {100*SURF['surf_dev_AB_75']:+.2f} %.
@@ -1502,8 +1504,8 @@ real work.
 # **Reading `B3.1` before using it** (it has no `data/` directory, so what
 # travels is its findings):
 #
-# - `B3.1` verifies its eq. (6) against an independent integration of eq. (5)'s
-#   three resistances, so the transcription used here is established there.
+# - `B3.1` verifies its eq. (6) against an independent integration of the three
+#   local resistances in series, so the transcription used here is established there.
 # - `B3.1` states its reaction-control limit at $\omega = 10^{-9}$, not at
 #   $\omega = 0$. Its committed claim `eq6_to_reaction_limit` is loaded below
 #   and reproduced on `B3.1`'s own grid ($x = r/R$ at 400 points) before the

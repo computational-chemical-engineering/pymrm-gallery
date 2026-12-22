@@ -10,15 +10,19 @@ used only as a search index.
 
 **In the random pore model a porous solid that reacts under kinetic control, in a
 particle much larger than its pores, speeds up before it slows down if and only if
-its pore structure parameter $\psi$ exceeds 2.0000 <!-- claim: rate_max_onset_psi_sigma_inf -->.
+its pore structure parameter $\psi = 4\pi L_o(1-\epsilon_o)/S_o^2$ (initial pore length
+$L_o$, porosity $\epsilon_o$ and surface $S_o$ per volume) exceeds 2.0000 <!-- claim: rate_max_onset_psi_sigma_inf -->.
 The fastest rate always comes before 39.35 % <!-- claim: XM_sup --> conversion, whatever the
 pore structure. The spherical-grain model imitates it best at $\psi$ = 1.03
 <!-- claim: rpm_vs_grain_best_psi -->, to within 0.0131 <!-- claim: rpm_vs_grain_min_max_dX --> in
 conversion, and Petersen's (1957) model of equal pores stays within 0.0218
-<!-- claim: fig7_max_dX_upto_75 --> of it up to 75 % conversion on the one parameter set the
-paper compares. These are properties of the model and not evidence about a real
+<!-- claim: fig7_max_dX_upto_75 --> of it up to 75 % conversion on the parameter set for
+which the paper reports good agreement, but disagrees with it on the paper's other set.
+These are properties of the model and not evidence about a real
 solid: no measured curve is used, and one of the three measured maxima that the paper
-quotes in prose, at "about 40 to 50% conversion", is out of the model's reach.**
+quotes in prose, at "about 40 to 50% conversion", lies above the model's
+limit, though at its lower end by only 0.0065 <!-- claim: kawahata_lo_minus_XM_sup --> in
+conversion.**
 
 ## Contents
 
@@ -88,8 +92,9 @@ paper attributes the last to a large closed pore volume.
   <!-- claim: fig7_max_dX_upto_75 --> up to $X = 0.75$ and first part by 0.02, a threshold
   this page chooses, at $X = 0.7423$ <!-- claim: fig7_X_at_two_points -->. With 0.015 it is
   0.719 <!-- claim: fig7_X_part_gap_0015 -->, with 0.03 it is 0.783 <!-- claim: fig7_X_part_gap_0030 --> and
-  with 0.05 it is 0.854 <!-- claim: fig7_X_part_gap_0050 -->; the paper gives no threshold, so its
-  "about 75 %" is consistent with a tolerance of about 0.02, no more.
+  with 0.05 it is 0.854 <!-- claim: fig7_X_part_gap_0050 -->; the paper gives no threshold. Its
+  "about 75 %" fits a tolerance of about 0.02 in $X$; one below 0.0114 <!-- claim: fig7_lead_max -->
+  is already exceeded before the second crossing.
   The other two pairings of the over-determined triple part at 0.7599
   <!-- claim: fig7_X_part_eps_S --> and 0.7687 <!-- claim: fig7_X_part_S_L -->.
   The two overlap laws, $1-e^{-V_E}$ and $3u^2-2u^3$, differ at order
@@ -154,8 +159,7 @@ Kinetic control throughout, the paper's own title. Part II ("Diffusion and
 transport effects", AIChE J. 27, 1981) is not on disk and nothing here depends on it.
 Petersen (1957) and Avrami (1940) are read only as this paper reprints them.
 `B3.2` is the neighbouring page where intergrain diffusion matters; `B3.1` is
-the
-shrinking core that eq. (32) approaches when $\sigma \to 0$: at $\sigma = 0.01$ it is
+the shrinking core that eq. (32) approaches when $\sigma \to 0$: at $\sigma = 0.01$ it is
 within 1.12e-3 <!-- claim: small_sigma_shrinking_max_dX --> of $1-(1-\tau/\sigma)^3$ for $\psi$ from 0 to 100.
 
 ## Corrections
@@ -194,3 +198,11 @@ within 1.12e-3 <!-- claim: small_sigma_shrinking_max_dX --> of $1-(1-\tau/\sigma
 - 2026-12-22: said "The paper's only comparison with experiment is Figure 8". That is the
   only plotted one; pp. 382-383 also compare eq. (33) in prose with three measured
   maxima, one of which the model cannot reach.
+- 2026-12-22: said "A rate maximum exists if and only if $\psi \ge 2$" without a condition on
+  the particle size. That is the limit $\sigma \to \infty$, with $\psi > 2$; at finite $\sigma$ the
+  threshold is $2 + 12/\sigma + 12/\sigma^2$, 3.320 <!-- claim: rate_max_onset_psi_sigma_10 --> at
+  $\sigma = 10$.
+- 2026-12-22: said that the curves of Figure 7 part at the printed "about 75 %", "to three
+  digits". The digits follow from a threshold of 0.02 in $X$ that this page chose; with 0.015
+  it is 0.719 <!-- claim: fig7_X_part_gap_0015 --> and with 0.03 it is
+  0.783 <!-- claim: fig7_X_part_gap_0030 -->.

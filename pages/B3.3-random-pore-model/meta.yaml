@@ -68,8 +68,9 @@ agreement: >
   parting by 0.02 at X = 0.7423, with at most 0.0218 up to X = 0.75 (0.7599 and 0.7687 under the
   other two pairings); tau_1/2 within 2.92 % of its plateau at sigma = 100 and
   spreading 7.16 % at sigma = 0.25. X_M < 0.393 is the
-  supremum 0.39347 to three digits. Out of the model's reach: the maximum at
-  about 40 to 50 % conversion of Kawahata and Walker. Printed defects: "This match at m = 1" [sic] where m = 1 misfits
+  supremum 0.39347 to three digits. Above the model's limit, by
+  0.0065 at the lower end: the maximum at about 40 to 50 % conversion of Kawahata
+  and Walker. Printed defects: "This match at m = 1" [sic] where m = 1 misfits
   5.34 times worse than the optimum at psi = 1; Park and Levenspiel 1976 in the
   text, 1975 in the reference list. The worked example of eq. (35) is consistent
   at its printed precision (eps_o = 0.1 gives 0.6738, printed 0.67).
