@@ -1,0 +1,48 @@
+dataset_id: bernardi-1992-fig4-bands
+title: Fig. 4, edges of the loss bands at three currents (Bernardi and Verbrugge 1992)
+status: complete
+source:
+  authors:
+  - Bernardi, D. M.
+  - Verbrugge, M. W.
+  year: 1992
+  title: A mathematical model of the solid-polymer-electrolyte fuel cell
+  container: Journal of the Electrochemical Society 139(9), 2477-2491
+  doi: 10.1149/1.2221251
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier:
+  tier: 6
+  note: DIGITISED reads of the paper's own model curves, not measurements.
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.0010 V
+  figure: Fig. 4, journal page 2483 (PDF page 8)
+  tool: pdftoppm -r 300 + the planner's script digitise_bernardi.py (numpy, Pillow), kept in the build notes (gallery-sweep-notes/j37_data/),
+    not in the repository
+  procedure: Band edges read by eye on 8x and 10x enlargements at 0.4, 0.6 and 0.8 A/cm2 (the hatching defeats a
+    column scan). Axes from the frame lines, tilt corrected where it exceeds 1 px.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.002 V (1 px = 0.0010 V); the edge between electrodes and anode is the least certain
+conditions: 'Base case of Tables I to III: Nafion 117, 80 C, 5 atm air, 3 atm hydrogen. MODEL curves of the paper,
+  not measurements.'
+columns:
+- name: J_A_cm2
+  unit: A/cm2
+  description: current density (magnitude)
+- name: V_below_cathode
+  unit: V
+  description: potential at the lower edge of the band cathode activation overpotential
+- name: V_below_membrane
+  unit: V
+  description: lower edge of the band membrane
+- name: V_below_electrodes
+  unit: V
+  description: lower edge of the band ohmic electrodes
+- name: V_cell
+  unit: V
+  description: cell potential (lower edge of the band anode activation)
+use: 'DIGITISED READING of model curves. Fig. 4: scores the anode band against eta_a plus the potential drop of
+  the anode layer (C10)'

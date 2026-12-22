@@ -7928,6 +7928,41 @@ models:
     data: {tier: 0, method: table, status: complete}
     related: [J3.4, J3.5, J3.2, J3.7, B1.1]
 
+  - id: J3.7
+    slug: bernardi-verbrugge-water-flux
+    title: "Bernardi and Verbrugge (1992): fuel-cell water flux and the thickness of the catalyst layers"
+    description: >
+      The polymer-electrolyte fuel cell of Bernardi and Verbrugge with a saturated membrane, where water is driven
+      by pressure and by the potential gradient. The page solves the printed model with its two catalyst layers and tests
+      the paper's explicit formula for the water velocity, which treats these layers as interfaces. It measures how far
+      the layers move the range of current that needs no external water, shows that the water flux is independent of the rate constants and the oxygen order to a fraction 0.0000093 <!-- claim: c13_change -->
+      while both gases are used up inside their layers, and gives the equivalent membrane thickness with which the formula follows the full model to within a fraction 0.0040 <!-- claim: c11_worst --> at the base case.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S3, S10]
+    phases: [gas-liquid-solid]
+    reference:
+      authors: ["Bernardi, D. M.", "Verbrugge, M. W."]
+      year: 1992
+      container: "Journal of the Electrochemical Society 139(9), 2477-2491"
+      doi: 10.1149/1.2221251
+    also:
+      authors: ["Bernardi, D. M.", "Verbrugge, M. W."]
+      year: 1991
+      container: "AIChE Journal 37(8), 1151-1163"
+      doi: 10.1002/aic.690370805
+      note: "The half cell in which the membrane and cathode equations are derived."
+    predicts: [liquid water velocity in membrane and electrodes, hydraulic pressure profile, cell potential and its losses]
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, BlockLayout, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    data: {tier: 6, method: digitised, status: partial, note: "Figs. 3, 4, 8 and 9 (model curves of the paper) digitised by the planner"}
+    note: >
+      Read in full from the page images (300 ppi). All base-case inputs are printed; the membrane permeability and the cathode
+      exchange current are fits of the authors. Eq. A-11 is used with one sign corrected. The equation for the
+      cell potential is not printed and is the page's own sum.
+    related: [J3.6, J3.4, J3.1, J3.17, B1.3]
+
   - id: J3.17
     slug: chen-lgm50-dfn
     title: "DFN with a measured parameter set, LG M50 (Chen et al.): what the tuned parameters do"
