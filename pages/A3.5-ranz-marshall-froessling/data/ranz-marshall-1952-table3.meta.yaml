@@ -65,10 +65,10 @@ validation:
     is self-consistent; what disagrees with it is the correlation, by up to 21.9 %
     on a within-run N_Nu ratio.
   what_it_tests: >
-    These rows are inside Figure 9 and so inside the fit for the 0.60, but they are
-    the only high-temperature transfer data in either part, and the notebook uses
-    them as the out-of-range set: the coefficient is refitted on Table 1's
-    room-temperature runs alone and then applied here.
+    A test of the correlation, made after the fit: Part II obtains the 0.60 from
+    Figure 6 (Table 1) and plots these rows in Figure 9. They are the hottest transfer
+    data in either part. The notebook scores eq. (21) on them as printed, and again with the
+    coefficient refitted on Table 1's room-temperature runs alone.
 
 printed_defects: []
 

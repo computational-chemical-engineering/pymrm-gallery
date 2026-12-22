@@ -1,6 +1,6 @@
 quantity,value,role,where_printed
 correlation_intercept,2.0,theoretical,"Part I eq. (7) [folio 142] derives N_Nu = N_Nu' = 2.0 at N_Re = 0 from eqs. (1),(2),(5),(6); carried into Part II eqs. (21),(22) [folio 173]"
-correlation_coefficient_K,0.60,fitted,"Part II eqs. (21),(22) [folio 173]; the constant K1 = K2 of Part I eqs. (8),(9) [folio 143], fitted to Figs. 6, 7, 9"
+correlation_coefficient_K,0.60,fitted,"Part II eqs. (21),(22) [folio 173]; the constant K1 = K2 of Part I eqs. (8),(9) [folio 143], fitted to Fig. 6, that is, to Table 1"
 exponent_Pr_Sc,0.3333333333333333,assumed,"Part I [folio 143]: ""K1 = K2, p = m = 1/3"" - taken from Froessling's boundary-layer form, not fitted here"
 exponent_Re,0.5,assumed,"Part I [folio 143]: ""q = n = 1/2"" - taken from Froessling's boundary-layer form, not fitted here"
 exponent_Gr_free_convection,0.25,assumed,"Part I eqs. (10),(11) [folio 143]; Fig. 13 caption [folio 177]"
@@ -9,7 +9,7 @@ aqueous_collapsed_coefficient,0.54,derived,"Part II eq. (24) [folio 179]: h = h_
 stillair_Nu_measured,2.23,measured,"Part II [folio 173] and Table 1 still-air row [folio 174]; obtained by substituting Fig. 8's D_p^2-vs-time slope into eq. (19)"
 stillair_Nuprime_measured,1.79,measured,"Part II [folio 173] and Table 1 still-air row [folio 174]; same route through eq. (20)"
 Dv_backed_out_cm2_s,0.204,derived,"Part II [folio 173]: the D_v the still-air data require IF N_Nu' = 2.0 is imposed, at 290 K and 741 mm Hg; the authors call it ""a low value compared with other methods of determination"""
-Dv_backout_temperature_K,290.0,measured,"Part II [folio 173], same sentence: D_v = 0.204 sq.cm./sec. ""at an average temperature of 290 deg K."" - the only statement in either part of WHICH average temperature the air properties are evaluated at"
+Dv_backout_temperature_K,290.0,measured,"Part II [folio 173], same sentence: D_v = 0.204 sq.cm./sec. ""at an average temperature of 290 deg K.""; Part I [folio 146] states the rule: properties of dry air ""at the arithmetic average temperature"""
 Dv_backout_pressure_mmHg,741.0,measured,"Part II [folio 173], same sentence: ""and a pressure of 741 mm. Hg."" - equal to Table 1's printed still-air pressure"
 test80_Nu_apparent,5.83,measured,"Part I [folio 146], typical test No. 80"
 test80_correction_sensible_heat,0.028,derived,"Part I [folio 146], eq. (18) correction series"
