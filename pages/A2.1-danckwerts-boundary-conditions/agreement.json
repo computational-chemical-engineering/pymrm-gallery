@@ -2,7 +2,7 @@
   "page": "A2.1",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -471,6 +471,24 @@
       "value": 0.22190247503197907,
       "rtol": 0.001
     },
+    "dispersion_excess_pe4": {
+      "kind": "value",
+      "value": 0.5863950197637282,
+      "rtol": 0.05,
+      "note": "closed form, R = 2"
+    },
+    "dispersion_excess_pe40": {
+      "kind": "value",
+      "value": 0.09310344390668512,
+      "rtol": 0.05,
+      "note": "closed form, R = 2"
+    },
+    "dispersion_excess_pe400": {
+      "kind": "value",
+      "value": 0.009925659668432507,
+      "rtol": 0.05,
+      "note": "closed form, R = 2"
+    },
     "dirichlet_vs_hulburt_closed_form": {
       "kind": "value",
       "value": 9.374531907413441e-07,
@@ -501,6 +519,12 @@
       "rtol": 0.05,
       "note": "closed form"
     },
+    "naive_f_error_long_bed": {
+      "kind": "value",
+      "value": 0.4999531297602331,
+      "rtol": 0.05,
+      "note": "closed form, W&W Fig. 4 bed ten times longer at fixed u, D, k"
+    },
     "naive_f_limit_pe_to_zero": {
       "kind": "value",
       "value": 0.9999990000012011,
@@ -510,6 +534,9 @@
   },
   "quoted": {
     "dirichlet_inlet_error_at_ww_fig4": [
+      "50 %"
+    ],
+    "naive_f_error_long_bed": [
       "50 %"
     ],
     "naive_f_error_pe0p1": [
@@ -770,6 +797,18 @@
     ],
     "naive_conversion_error_at_ww_fig4": [
       "eq. 22 exponents a Pe/2 read as Pe/2"
+    ],
+    "naive_f_error_long_bed": [
+      "only Pe scaled with the bed length, R kept at 2"
+    ],
+    "dispersion_excess_pe4": [
+      "eq. 34 numerator 4a read as 2a"
+    ],
+    "dispersion_excess_pe40": [
+      "eq. 34 numerator 4a read as 2a"
+    ],
+    "dispersion_excess_pe400": [
+      "eq. 34 numerator 4a read as 2a"
     ],
     "naive_f_limit_pe_to_zero": [
       "Hulburt's division by f(0) dropped"
