@@ -16,20 +16,31 @@
 
 # %% [markdown]
 # ---
-# title: "The linear driving force: where Glueckauf's 15 comes from, and when it fails"
-# description: "One number stands in for a whole diffusion equation in most adsorption models. Solving the sphere it approximates shows exactly what the shortcut costs, and when."
+# title: "The linear driving force: Glueckauf's 15 holds for a gradual surface change, not for a step"
+# description: "Most adsorption models replace diffusion inside a particle by one rate, 15 D/r² times the distance from equilibrium. Solving the single sphere shows that the 15 holds when the surface loading changes gradually, and how large the error is after a sudden step."
 # categories: [sec:J, struct:S3, struct:S4, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-27
 # ---
 #
-# # The linear driving force: where Glueckauf's 15 comes from, and when it fails
+# # The linear driving force: Glueckauf's 15 holds for a gradual surface change, not for a step
 #
 # **Catalog ID:** `J1.5` · **Structures:** `S3` (1-D BVP), `S4` (1-D transient PDE) · **Tier:** T0
 #
-# Almost every adsorption, ion-exchange and chromatography model replaces
-# diffusion inside the particle with a single first-order relaxation. The constant
-# in it is $15D/r^2$, and the 15 has been carried forward since 1955 largely
-# without being re-examined.
+# **Most adsorption models replace diffusion inside a particle by a single rate,
+# $15D/r^2$ times the difference between the surface loading and the mean loading:
+# the linear driving force (LDF), with $D$ the diffusivity in the particle and $r$ its
+# radius. The 15 holds when the surface loading changes gradually: for a sphere with
+# constant $D$ whose surface loading rises linearly over a time $r^2/D$, the mean
+# loading is wrong by at most 0.0082 of the rise. After a sudden step it is wrong by up
+# to 0.170 of the step, because the coefficient the sphere needs starts far above 15 and
+# ends at 9.87. That error is the same for a small step close to equilibrium, because
+# the problem is linear. The page solves one sphere, not a column, so it gives no
+# break-through curve.**
+#
+# The constant is from Glueckauf (1955); its range of validity has been studied many
+# times since (for example
+# [Hills 1986](https://doi.org/10.1016/0009-2509(86)80009-4);
+# [Sircar and Hufton 2000](https://doi.org/10.1023/a:1008965317983)).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -64,8 +75,9 @@ from scipy.special import jn_zeros
 from pymrm.checks import observed_orders
 from gallery_utils import Claims
 from model import (Particle, crank_profile, crank_series, crank_tail, crank_uptake,
-                   k_effective, k_effective_crossing, ldf_constant, ldf_crossing,
-                   ldf_error_extremes, ldf_uptake)
+                   half_uptake_diffusivity_ratio, k_effective, k_effective_crossing,
+                   ldf_constant, ldf_crossing, ldf_error_extremes, ldf_uptake, pulse_error,
+                   ramp_k_effective, ramp_worst_error)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -105,9 +117,13 @@ def brk(row, metric, broken):
 #
 # The paper is careful about the limits: Glueckauf compares four candidate
 # expressions and concludes that the LDF is "fully adequate" for linear or
-# moderately curved isotherms held near equilibrium, and *not* adequate for steep
-# fronts or nearly irreversible exchange. This page reproduces the underlying
-# comparison and puts numbers on it.
+# moderately curved isotherms ($K_d < 3$, with $K_d$ the distribution coefficient)
+# held near equilibrium. For steeper fronts another expression follows the particle
+# better, yet for the break-through curve of a column he finds the difference "hardly
+# big enough to warrant the use of equations more complex than" the LDF, except for
+# irreversible exchange ($K_d > 100$). This page does not solve a column. It takes the
+# hardest single change for the particle, a sudden step in surface concentration,
+# and a gradual one, a linear rise, and puts numbers on both.
 
 # %% [markdown]
 # ## The published model
@@ -142,38 +158,37 @@ def brk(row, metric, broken):
 # flux gives $\mathrm{d}\bar q/\mathrm{d}t = 6Db/r^{2}$, and eliminating $b$
 # leaves exactly $15D/r^{2}$. In a geometry with index $\nu$ ($\nu = 2$ sphere,
 # $1$ long cylinder, $0$ slab) the same argument gives $(\nu+1)(\nu+3)$: 15, 8
-# and 3.
+# and 3. Glueckauf himself obtains 15 in another way, from a series expansion for a
+# slowly changing surface concentration (his Eqs. 9, 10 and 3a); *Results* shows that
+# the two agree, because such a surface makes the profile a parabola.
 #
-# **But no constant can be right everywhere**, and that is structural rather than
-# a matter of picking better. At short times the solute has only penetrated a thin
+# **After a step no constant can be right at all times**, and that is structural rather
+# than a matter of picking better. At short times the solute has only penetrated a thin
 # shell, uptake grows as $\sqrt{\tau}$, and no exponential can match a square
 # root: the implied coefficient diverges. At long times the exact solution decays
 # into its slowest eigenmode, $\exp(-\pi^{2}\tau)$, so the coefficient tends to
-# $\pi^{2} \approx 9.87$. Glueckauf's 15 is the parabolic-profile value, and the
-# *Results* section measures where it sits between those two limits and what
-# "parabolic" does and does not mean there.
+# $\pi^{2} \approx 9.87$. The *Results* section measures where 15 sits between those
+# two limits, and then does the same for a surface that keeps changing.
 
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# **Assumptions:** a spherical particle; constant diffusivity; a step change in
-# surface concentration held constant thereafter; no external film resistance; a
-# linear isotherm, so the surface value is fixed rather than coupled to a bulk
-# that is itself changing.
+# **Assumptions:** a spherical particle; constant diffusivity; a prescribed surface
+# concentration, either a step held constant thereafter or (one section of *Results*) a
+# linear rise; no external film resistance; no coupling of the surface value to a bulk
+# that the particle depletes.
 #
 # Everything is dimensionless. Lengths are in particle radii and time is
-# $\tau = Dt/r^{2}$, so **there are no parameters left at all**: the comparison
-# between the exact solution and the LDF is universal, which is why one number
-# can be argued about for seventy years.
+# $\tau = Dt/r^{2}$, so for the step **there are no parameters left at all**: one
+# comparison between the exact solution and the LDF serves every particle. The linear
+# rise adds one, its duration in units of $r^2/D$.
 #
 # **What serves as data.** The sources here are analytical: the series solution
 # is exact, and $15D/r^2$ is a published approximation to it. This page is
 # provenance tier 6, like [`B1.1`](../B1.1-thiele-weisz-hicks/) and
-# [`F3.1`](../F3.1-hatta-regimes/). Glueckauf's own Tables 3-5 tabulate his
-# numerical comparison, but this 1955 scan loses decimal points wholesale (it
-# renders 0.8647 as `8647` and 0.0279 as `*0279`), so they are not transcribed
-# here. Nothing is lost by that: the exact series is a stronger reference than his
-# tabulated approximation to it.
+# [`F3.1`](../F3.1-hatta-regimes/). Glueckauf's Tables 3 to 5
+# give the exact rate and four approximations for a surface concentration that rises
+# exponentially, not for the step solved here, so they are not used.
 #
 # **Numerical parameters** (chosen, then measured in *Validation*): 200 uniform
 # cells in $r'/r$, a backward-Euler step of $2\times10^{-5}$ in $\tau$, and the
@@ -241,8 +256,7 @@ for t, e, n_, l in zip(TAUS, EX, PROD["mean"], ldf_uptake(TAUS)):
 #
 # ### The LDF against the sphere
 #
-# The left panel is the comparison Glueckauf's Fig. 2 makes qualitatively. The
-# right panel is why it matters: the LDF is built on a parabolic profile, and the
+# The left panel compares the uptake curves after a step. The right panel is why it matters: the parabolic profile gives the LDF its 15, and the
 # dashed curve is the parabola that has the same mean loading as the profile at
 # the instant the LDF's coefficient is exactly 15.
 
@@ -274,7 +288,7 @@ axes[0].semilogx(tau_fine, ldf_uptake(tau_fine, np.pi**2), color="tab:blue", lw=
 axes[0].plot(TAUS, PROD["mean"], "o", ms=5, mfc="none", color="tab:green", mew=1.4,
              label="pymrm, sphere")
 axes[0].set(xlabel=r"$\tau = Dt/r^2$", ylabel=r"$\bar q/q^*$", ylim=(0, 1.05),
-            title="uptake into a sphere")
+            title="uptake into a sphere after a step")
 axes[0].legend(fontsize=8, loc="upper left")
 prof_taus = (0.002, 0.01, 0.05, 0.2)
 for tau, col in zip(prof_taus, plt.cm.viridis(np.linspace(0.15, 0.85, 4))):
@@ -357,7 +371,7 @@ brk("coefficient 12 instead of 15 (k_effective_crossing(12))", "uptake_at_k_eff_
 brk("coefficient 12 instead of 15 (k_effective_crossing(12))", "profile_gap_at_k_eff_15", _dev12)
 
 # %% [markdown]
-# So the LDF with Glueckauf's 15 under-predicts uptake from an empty particle by
+# So the LDF with Glueckauf's 15 under-predicts the uptake after a step by
 # at most $0.170$ (in $\bar q/q^*$) at $\tau = 0.0118$, crosses the exact curve at
 # $\tau = 0.094$, and over-predicts by at most $0.036$ at $\tau = 0.178$. At
 # $\tau = 0.0217$ (the instant at which 15 is the coefficient it would need) the
@@ -368,9 +382,10 @@ brk("coefficient 12 instead of 15 (k_effective_crossing(12))", "profile_gap_at_k
 # %% [markdown]
 # ### The coefficient the LDF would need, instant by instant
 #
-# Glueckauf argued from tabulated comparisons at a handful of points. With the
-# exact solution in closed form the question can be put directly: **at each
-# instant, what coefficient would the LDF have to use to be right?**
+# Glueckauf plots this ratio, $(\mathrm{d}\bar q/\mathrm{d}(Et))/(q^{*} - \bar q)$, for
+# gradually and for exponentially rising surface concentrations (his Figs. 2 to 4). The
+# same question for the step: **at each instant, what coefficient would the LDF have to
+# use to be right?**
 #
 # $$
 # k_{\mathrm{eff}}(\tau) = \frac{\mathrm{d}\bar q/\mathrm{d}\tau}{q^{*}-\bar q}
@@ -388,7 +403,9 @@ brk("coefficient 12 instead of 15 (k_effective_crossing(12))", "profile_gap_at_k
 tau_k = np.logspace(-4, 0.6, 400)
 k_eff = k_effective(tau_k, n_terms=n_fine)
 fig, ax = plt.subplots(figsize=(7.4, 4.4))
-ax.loglog(tau_k, k_eff, color="tab:blue", lw=2.0, label=r"$k_{\mathrm{eff}}(\tau)$, exact")
+ax.loglog(tau_k, k_eff, color="tab:blue", lw=2.0, label=r"$k_{\mathrm{eff}}(\tau)$, step")
+ax.loglog(tau_k, ramp_k_effective(tau_k), color="tab:orange", lw=2.0,
+          label=r"$k_{\mathrm{eff}}(\tau)$, surface rising linearly (next section)")
 ax.axhline(15.0, color="tab:red", lw=1.5, ls="--", label="Glueckauf 15 (parabolic profile)")
 ax.axhline(np.pi**2, color="tab:green", lw=1.5, ls=":", label=r"$\pi^2$ = 9.87 (slowest eigenmode)")
 early = tau_k < 3e-3
@@ -425,24 +442,99 @@ brk("decay constant read early, at tau = 0.05", "long_time_decay_constant",
     float(k_effective(0.05)[0]))
 
 # %% [markdown]
-# So Glueckauf's 15 is the coefficient the particle needs at **one instant**,
+# So after a step 15 is the coefficient the particle needs at **one instant**,
 # $\tau = 0.0217$ with the particle 43 % loaded, and there it is a statement about
 # the surface gradient, not about the profile. Before it the true coefficient is
-# climbing without bound like $3/\sqrt{\pi\tau}$, and after it the coefficient
+# far higher, $3/\sqrt{\pi\tau}$ at short times, and after it the coefficient
 # settles towards $\pi^2 = 9.87$, which it reaches to within about
 # $3\times10^{-7}$ (relative) by $\tau = 0.5$.
 #
-# That is why the paper's own conclusion is framed the way it is. Near
-# equilibrium, with a linear or mildly curved isotherm, a particle never sees a
-# step: it stays close to its surface value and lives in the region where 15 is a
-# good constant, and the LDF is, in his words, fully adequate. Give it a steep
-# front (a fresh particle meeting a step, his $K_d > 3$ case) and the process
-# happens entirely in the region the LDF cannot represent, where it under-predicts
-# uptake by tens of percent.
+# ### Why 15 works: a surface that changes gradually
 #
-# Nothing here overturns the 15. It shows what the number is *for*, which is
-# harder to see from the paper than it should be given how far the constant has
-# travelled since, usually without its caveats.
+# The step is the wrong place to look for the reason the 15 works. Glueckauf derives it
+# for a surface concentration that changes gradually (p. 1543): for $Et > 0.1$ his
+# Eq. (10) is
+#
+# $$
+# \frac{\mathrm{d}\bar q}{\mathrm{d}(Et)} = \pi^2 (q^{*} - \bar q)
+# + \left(1 - \frac{\pi^2}{15}\right)\frac{\mathrm{d}q^{*}}{\mathrm{d}(Et)}
+# $$
+#
+# plus smaller terms, and when the mean follows the surface at the same rate,
+# $\mathrm{d}\bar q = \mathrm{d}q^{*}$, this becomes $15\,(q^{*} - \bar q)$. A surface
+# that rises linearly in time reaches exactly this limit. The next cell takes that
+# surface twice: from the time integral of the series above, and with the pymrm sphere,
+# whose surface value is then a function of time.
+
+# %%
+T_RAMP, DT_RAMP = 1.0, 1e-3
+
+
+def ramp_sphere(pt, tau, dt=DT_RAMP):
+    """k_eff and the gap to the same-mean parabola (over q* - qbar), pymrm, q* = tau."""
+    res = pt.march([tau - dt, tau], dt, surface=lambda t: t)
+    deficit = tau - res["mean"][1]
+    parabola = tau - 2.5 * deficit * (1.0 - pt.r_c**2)
+    return (float((res["mean"][1] - res["mean"][0]) / dt / deficit),
+            float(np.max(np.abs(res["profiles"][:, 1] - parabola)) / deficit))
+
+
+K_RAMP = float(ramp_k_effective(T_RAMP)[0])
+k_pym, PAR_GAP = ramp_sphere(p, T_RAMP)
+KGAP = abs(k_pym / K_RAMP - 1.0)
+print("surface rising linearly, q* = tau:")
+for t in (0.1, 0.3, 0.5, 1.0):
+    print(f"   tau = {t:.1f}   k_eff {ramp_k_effective(t)[0]:7.3f}   (after a step {k_effective(t)[0]:7.3f})")
+print(f"pymrm at tau = {T_RAMP:g}: k_eff = {k_pym:.4f}; relative gap to the series below 1e-3 (here {KGAP:.1e})")
+print(f"gap between that profile and the parabola with the same mean, over q* - qbar: below 1e-3 (here {PAR_GAP:.1e})")
+claims.value("k_eff_ramp", K_RAMP, rtol=1e-3, unit="-")
+claims.bound("k_eff_ramp_pymrm_gap", KGAP, max=1e-3, basis="chosen",
+             note="relative gap between the pymrm sphere and the series, q* = tau at tau = 1")
+claims.bound("ramp_parabola_gap", PAR_GAP, max=1e-3, basis="chosen",
+             note="profile against the same-mean parabola, over q* - qbar, q* = tau at tau = 1")
+brk("a step instead of a linear rise", "k_eff_ramp", float(k_effective(T_RAMP)[0]))
+brk("geometry index 1 in construct_div for a sphere (nu_div=1)", "k_eff_ramp_pymrm_gap",
+    abs(ramp_sphere(Particle(N_R, nu_div=1), T_RAMP)[0] / K_RAMP - 1.0))
+brk("linear rise read early, at tau = 0.05", "ramp_parabola_gap", ramp_sphere(p, 0.05)[1])
+
+print("\nsurface rising linearly from 0 to 1 over a time T, then constant:")
+print("   T D/r^2   largest LDF error in the mean, as a fraction of the rise")
+for T in (0.1, 0.2, 0.5, 1.0, 2.0, 5.0):
+    print(f"   {T:7.1f}   {ramp_worst_error(T):.4f}")
+ERR_RAMP = ramp_worst_error(1.0)
+claims.value("ramp_worst_err_T1", ERR_RAMP, unit="-")
+brk("LDF constant 12 instead of 15", "ramp_worst_err_T1", ramp_worst_error(1.0, 12.0))
+
+# Two consequences of the step error: a pulse, and a diffusivity read with the 15.
+L_PULSE = float(t_hi - t_lo)
+ERR_PULSE = pulse_error(t_hi, L_PULSE)
+D_RATIO = half_uptake_diffusivity_ratio()
+print(f"\npulse of length {L_PULSE:.3f} r^2/D: LDF error {ERR_PULSE:.3f}, against {abs(err_lo):.3f} for one step")
+print(f"D read with the 15 from the half-uptake time of a step: {D_RATIO:.2f} times the true D")
+claims.value("pulse_length", L_PULSE, unit="-")
+claims.value("pulse_worst_err", ERR_PULSE, unit="-")
+claims.value("half_uptake_D_ratio", D_RATIO, unit="-")
+brk("LDF constant 12 instead of 15", "pulse_length", float(_w[0][1] - _w[0][0]))
+brk("pulse of length 1 (the particle is full when it ends)", "pulse_worst_err",
+    pulse_error(1.0 + t_lo, 1.0))
+brk("LDF constant 12 instead of 15", "half_uptake_D_ratio", half_uptake_diffusivity_ratio(12.0))
+
+# %% [markdown]
+# On the rising surface the coefficient settles at 15.00 and the profile becomes the
+# parabola. After a step the surface no longer changes, the second term of Eq. (10) is
+# zero, and the coefficient settles at $\pi^2$, not at 15. Glueckauf states the condition
+# as "close enough to equilibrium"; what that means is a mean loading that keeps up with
+# a surface that is still changing. The end of a step uptake is also close to
+# equilibrium, and there 15 is wrong.
+#
+# So 15 is good when the surface changes slowly compared with $r^2/D$, as in a broad
+# front. With a linear rise over $r^2/D$ the largest error in the mean loading is 0.0082
+# of the rise, against 0.170 for the step, and it falls in inverse proportion to the
+# duration (the table above, for every duration listed).
+#
+# For a front that is steep on the scale of $r^2/D$ the particle rate is wrong by tens of
+# percent, as here for the step. Glueckauf's Fig. 5 shows how much of that reaches a
+# break-through curve at $K_d = 10$: little at the break-through point.
 
 # %% [markdown]
 # ## Validation
@@ -675,8 +767,8 @@ print("rows that do not fail their claim: "
 # ## What pymrm adds
 #
 # **Nothing to the answer.** Everything this page concludes about the LDF (where
-# 15 is exact, how it fails, the thin-shell and slowest-mode limits) comes from the
-# closed-form series, which uses no pymrm; even the profiles have a series.
+# 15 is exact, how it fails, the thin-shell and slowest-mode limits, the linear rise)
+# comes from the closed-form series, which uses no pymrm; the pymrm sphere confirms it.
 #
 # **What the pymrm solve is for.** It is the *inner problem of a coupled column*,
 # which has no closed form once the isotherm is nonlinear or the diffusivity
@@ -701,20 +793,30 @@ print("rows that do not fail their claim: "
 # **Coupling it to a column.** In a real breakthrough calculation the surface
 # value $q^*$ is not fixed: it tracks a bulk concentration that the particle is
 # itself depleting. That is the `S8` nested coupling: replace the Dirichlet
-# surface condition with a flux matched to the bed equation, exactly as `D1.4`
-# does for a catalyst pellet. This page is the inner problem of that pair, and the
+# surface condition with a flux matched to the bed equation, exactly as
+# [`D1.4`](../D1.1-froment-fixed-bed-ladder/) does for a catalyst pellet. This page is the inner problem of that pair, and the
 # LDF is what lets it be skipped. The constant operators stay as they are; only
 # the surface boundary value becomes an external unknown (`shapes_d` in
 # `construct_grad`).
 #
-# **When you can use the shortcut.** Near-equilibrium operation with a linear or
-# mildly curved isotherm: yes, and the error in fractional uptake stays small
-# (the figures above are for the harshest case, a step from an empty particle).
-# Steep fronts, nearly irreversible exchange, or anything where the particle sees
-# a step: solve the sphere.
+# **When you can use the shortcut.** What counts is how fast the surface value changes
+# compared with $r^2/D$, not how far the particle is from equilibrium. If it changes over
+# a time long compared with $r^2/D$, as in a broad front with a linear or mildly curved
+# isotherm, 15 is the right constant. If it jumps, the errors of the step apply in full,
+# also for a small step close to equilibrium, because the problem is linear.
+#
+# - Do not take $D$ from a step-uptake experiment with the 15: read at half uptake, it
+#   comes out 1.51 times too large. Fit the series.
+# - Repeated steps, as in a fast pressure-swing cycle, can be worse than one step: a pulse
+#   that lasts $0.166\,r^2/D$ gives an error of 0.206. Solve the sphere there.
+# - For a steep front in a column, see what Glueckauf found for the break-through curve
+#   (*Background*); this page does not test it.
 #
 # **Related pages.** [`B1.1`](../B1.1-thiele-weisz-hicks/) (the steady version of
-# the same particle), `D1.4` (the nested coupling), `J1.1`, `J1.6`.
+# the same particle), [`D1.4`](../D1.1-froment-fixed-bed-ladder/) (the nested coupling),
+# [`J1.1`](../J1.1-langmuir-isotherm/) (the Langmuir isotherm),
+# [`J1.7`](../J1.7-rosen-solid-diffusion-breakthrough/) (the coupled linear column with
+# diffusion in spheres, in closed form).
 #
 # **Cite the source, not this page:** Glueckauf, E., *Theory of chromatography.
 # Part 10. Formulae for diffusion into spheres and their application to
@@ -729,7 +831,9 @@ PROSE = [("0.0217", "k_eff_equals_15_tau"), ("43 %", "uptake_at_k_eff_15"),
          ("0.036", "ldf_over_prediction_max"), ("0.178", "ldf_over_prediction_max"),
          ("96 %", "ldf_max_rel_err_early"), ("9.87", "long_time_decay_constant"),
          ("3e-7", "k_eff_gap_pi2"), ("0.42", "profile_gap_at_k_eff_15"),
-         ("97 %", "time_error_share_tau1e3")]
+         ("97 %", "time_error_share_tau1e3"), ("0.0082", "ramp_worst_err_T1"),
+         ("15.00", "k_eff_ramp"), ("0.166", "pulse_length"), ("0.206", "pulse_worst_err"),
+         ("1.51", "half_uptake_D_ratio")]
 PROSE = [(lit, name) if name != "ldf_over_prediction_max" or lit != "0.178"
          else (lit, "ldf_over_prediction_tau") for lit, name in PROSE]
 for _lit, _name in PROSE:

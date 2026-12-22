@@ -7383,11 +7383,15 @@ models:
 
   - id: J1.5
     slug: ldf-breakthrough
-    title: "Linear driving force and adsorption breakthrough"
+    title: "The linear driving force: Glueckauf's 15 holds for a gradual surface change, not for a step"
     description: >
-      One number stands in for a whole diffusion equation in most adsorption
-      models. Solving the sphere it approximates shows what the shortcut costs,
-      and exactly when.
+      Most adsorption models replace diffusion inside a particle by one rate, 15 D/r^2
+      times the difference between the surface and the mean loading (Glueckauf 1955). Solving
+      the single sphere shows that the 15 holds when the surface loading changes gradually:
+      a linear rise over a time r^2/D leaves an error of at most
+      0.0082 <!-- claim: ramp_worst_err_T1 --> of the rise. After a sudden step, small or
+      large, the error reaches 0.170 <!-- claim: ldf_worst_abs_err --> of the step. No column
+      is solved.
     section: J
     status: published
     tier: T0
@@ -7403,8 +7407,7 @@ models:
       year: 1955
       container: "Transactions of the Faraday Society 51 1540–1551"
       doi: 10.1039/tf9555101540
-    note: "Build as a triptych with J1.6 (analytical) and J1.8 (general rate model)."
-    related: [J1.6, J1.8, J1.10]
+    related: [J1.7, J1.10, J1.1, B1.1, D1.4]
 
   - id: J1.7
     slug: rosen-solid-diffusion-breakthrough

@@ -1,8 +1,15 @@
-# J1.5: The linear driving force
+# J1.5: The linear driving force: Glueckauf's 15 holds for a gradual surface change, not for a step
 
-Almost every adsorption, ion-exchange and chromatography model replaces
-diffusion inside the particle with a single first-order relaxation at
-`k = 15 D/r²`. This page solves the sphere that approximation stands in for.
+**Most adsorption models replace diffusion inside a particle by a single rate,
+`15 D/r²` times the difference between the surface loading and the mean loading: the
+linear driving force (LDF), with `D` the diffusivity in the particle and `r` its radius.
+The 15 holds when the surface loading changes gradually: for a sphere with constant `D`
+whose surface loading rises linearly over a time `r²/D`, the mean loading is wrong by at
+most 0.0082 <!-- claim: ramp_worst_err_T1 --> of the rise. After a sudden step it is wrong
+by up to 0.170 <!-- claim: ldf_worst_abs_err --> of the step, because the coefficient the
+sphere needs starts far above 15 and ends at 9.87 <!-- claim: long_time_decay_constant -->.
+That error is the same for a small step close to equilibrium, because the problem is
+linear. The page solves one sphere, not a column, so it gives no break-through curve.**
 
 - **Structures:** `S3` (1-D BVP), `S4` (1-D transient PDE)
 - **Reference:** Glueckauf (1955), Trans. Faraday Soc. 51 1540–1551,
@@ -26,9 +33,19 @@ Assume a parabolic profile `q = a + b(r'/r)²`. Then `q* − q̄ = (2/5)b` while
 surface flux gives `dq̄/dt = 6Db/r²`; eliminating `b` leaves exactly `15 D/r²`.
 In a geometry with index `ν` the same argument gives `(ν+1)(ν+3)`: 15, 8 and 3.
 
+Glueckauf himself obtains 15 in another way, from a series expansion for a slowly
+changing surface concentration (his Eqs. 9, 10 and 3a). A surface that rises linearly in
+time gives this limit: the coefficient settles at 15.00 <!-- claim: k_eff_ramp --> and the
+profile becomes the parabola (largest gap below 1e-3 <!-- claim: ramp_parabola_gap --> of
+`q* − q̄`). After a step the surface no longer changes and the coefficient settles at π²
+instead. So 15 is good when the surface changes slowly compared with `r²/D`, as in a broad
+front, and not at the end of a step uptake, although the particle is close to equilibrium
+there too.
+
 ## What the page shows
 
-The coefficient the LDF *would need* at each instant,
+The coefficient the LDF *would need* at each instant after a step (Glueckauf plots the
+same ratio for gradually and exponentially rising surfaces),
 
 ```
 k_eff(τ) = (dq̄/dτ) / (q* − q̄)
@@ -42,13 +59,27 @@ computed in closed form from the series. It is not flat:
 | `τ = 0.0217` <!-- claim: k_eff_equals_15_tau --> | passes through **15**, particle 43 % <!-- claim: uptake_at_k_eff_15 --> loaded |
 | `τ → ∞` | settles on **π² = 9.87** <!-- claim: long_time_decay_constant --> |
 
-15 is exact at one instant in the sense that the surface gradient equals that of
+After a step, 15 is exact at one instant in the sense that the surface gradient equals that of
 the parabola with the same mean. It does not mean the profile is parabolic there:
 that parabola's gap to the real profile, largest at the centre, is 0.42 <!-- claim: profile_gap_at_k_eff_15 -->
-while the real centre is still empty. The LDF with 15 under-predicts uptake from
-an empty particle by 0.170 <!-- claim: ldf_worst_abs_err --> at worst, at `τ = 0.0118` <!-- claim: ldf_worst_abs_err_tau -->,
+while the real centre is still empty. The LDF with 15 under-predicts the uptake
+after a step by 0.170 <!-- claim: ldf_worst_abs_err --> at worst, at `τ = 0.0118` <!-- claim: ldf_worst_abs_err_tau -->,
 crosses the exact curve at `τ = 0.094` <!-- claim: ldf_crossing_tau -->, and
 over-predicts by 0.036 <!-- claim: ldf_over_prediction_max --> at worst.
+
+## When to use the shortcut
+
+- The surface changes over a time long compared with `r²/D` (a broad front, a linear or
+  mildly curved isotherm): 15 is the right constant.
+- The surface jumps: the errors of the step apply in full, also for a small step. A
+  diffusivity read with the 15 from the half-uptake time comes out
+  1.51 <!-- claim: half_uptake_D_ratio --> times too large.
+- Repeated steps can be worse: a pulse of length 0.166 <!-- claim: pulse_length --> `r²/D`
+  gives an error of 0.206 <!-- claim: pulse_worst_err -->. Solve the sphere there.
+- A steep front in a column: Glueckauf finds the difference between his four rate
+  expressions in the break-through curve, except for irreversible exchange, "hardly big
+  enough to warrant the use of equations more complex than" the LDF. This page does not
+  test that.
 
 ## What pymrm adds
 
@@ -61,16 +92,33 @@ below 1e-12 <!-- claim: flux_balance_gap -->, a geometry index `nu`).
 ## Honest limits
 
 Provenance tier 6: the reference is the analytic series, not measurement.
-Glueckauf's Tables 3–5 are not transcribed (the 1955 scan drops decimal points
-wholesale, rendering 0.8647 as `8647`), and nothing is lost, since the exact
-series is a stronger reference than his tabulated approximation to it.
+Glueckauf's Tables 3 to 5 give the exact rate and four approximations for a surface
+concentration that rises exponentially, not for the step solved here, so they are not used.
 
-The page treats a step in surface concentration with a linear isotherm. The
+The page treats a prescribed surface concentration, a step or a linear rise. The
 coupled case, where the surface value tracks a bulk the particle is itself
-depleting, is the `S8` problem of `D1.4` and is not solved here.
+depleting, is the `S8` problem of `D1.4` and is not solved here. `J1.7` has the linear column with
+diffusion in spheres in closed form.
 
 ## Corrections
 
+- 2026-12-22: said that near equilibrium a particle "lives in the region where 15 is a
+  good constant". After a step the coefficient near equilibrium is
+  9.87 <!-- claim: long_time_decay_constant -->. The 15 belongs to a surface that changes
+  slowly compared with `r²/D`; for a linear rise it is 15.00 <!-- claim: k_eff_ramp -->.
+- 2026-12-22: gave as Glueckauf's conclusion that the LDF is "*not* adequate for steep
+  fronts or nearly irreversible exchange". That is his finding for the rate of the particle.
+  For the break-through curve of a column he finds the LDF sufficient except for irreversible
+  exchange.
+- 2026-12-22: advised the shortcut for "Near-equilibrium operation" and called a step from
+  an empty particle "the harshest case". The problem is linear, so a small step near
+  equilibrium has the same relative error, and a pulse gives
+  0.206 <!-- claim: pulse_worst_err --> against 0.170 <!-- claim: ldf_worst_abs_err -->. What
+  counts is how fast the surface changes compared with `r²/D`.
+- 2026-12-22: said that "Glueckauf argued from tabulated comparisons at a handful of points"
+  and that his Fig. 2 compares uptake curves "qualitatively". His Figs. 2 to 4 plot the
+  coefficient `k_eff` itself, for gradually and exponentially rising surfaces; Fig. 2 is for
+  a diffuse front, not a step.
 - 2026-11-03: said the volume weights "sum to one". They were the midpoint rule
   `3 r² Δr`, which does not (the page's break row for `weights_sum_gap` prints its
   gap). The weights are now the exact cell volumes and sum to one to round-off.
