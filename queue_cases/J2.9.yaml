@@ -25,5 +25,7 @@ paper:
 blocker: null
 notes: 'DOI confirmed on the document stamp. Eq. 19 as printed gives r/4 for equal bubbles; two initial film thicknesses are
   printed (1e-4 m, p. 1488; 1e-3 cm, p. 1489); the critical Weber number 2.3 is on the radius; Eq. 36 has an extra H_T/L_p.
+  Fig. 1: the break-up curve follows with one free scale; the coalescence curve does not follow with it, and the factor on
+  the drainage-to-contact ratio that would remove this depends on the partner sizes, which are not printed.
   Optional: Prince and Blanch, AIChE J 36, 1425 (1990), for the salt part.'
 updated: '2026-12-22'

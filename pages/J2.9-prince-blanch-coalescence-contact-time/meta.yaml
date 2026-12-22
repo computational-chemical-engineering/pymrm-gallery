@@ -54,7 +54,7 @@ origin_not_consulted:
     note: "Cited by the paper for the equivalent radius (spelled Hoffman in its text, Hofman in its reference list)."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 30
+runtime_seconds: 41
 datasets:
   - prince1990-fig1.csv
   - prince1990-fig2.csv
@@ -75,13 +75,17 @@ adds: >
   steady quadratic balance, checks.check_jacobian, checks.find_roots and checks.observed_orders.
 
 agreement: >
-  The drawn break-up curve of Fig. 1 follows from the printed equations with one free scale. The shape of
-  the drawn coalescence curve needs a drainage-to-contact ratio of about twice the largest printed one. The
-  values are printed on the page and checked by CI.
+  The drawn break-up curve of Fig. 1 follows from the printed equations with one free scale. The drawn
+  coalescence curve does not follow with that scale: at the printed closures and Eq. 6 as printed the computed
+  rate lies above it at every node. The factor on the ratio of drainage to contact time that would remove this
+  depends on the bubble sizes that take part, which the paper does not print, and the printed mean radii do
+  not decide it. The values are printed on the page and checked by CI.
 
 caveats: >
-  The paper prints no gas hold-up, no water properties, no class fractions for Fig. 1 and no value of the
-  length in the contact time. Water properties are CHOSEN; the hold-up is taken from the correlation of
+  The paper prints no gas hold-up, no water properties, no class fractions for Fig. 1, no largest
+  bubble for its sums or its simulation and no value of the length in the contact time. Water properties
+  and the size ranges are CHOSEN; the hold-up is taken from the correlation of
   Akita and Yoshida (1973), used for a column size they did not test. Verdicts on the figures rest on
-  digitised points. The level of the coalescence curve and the mean radii support the factor of about two
-  only for the dissipation rate of Eq. 6 as printed. Salt solutions are not modelled.
+  digitised points. The dissipation rate matters: a rate above Eq. 6 brings the
+  computed coalescence curve closer to the drawn one.
+  Salt solutions are not modelled.

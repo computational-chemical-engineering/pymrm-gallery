@@ -215,12 +215,12 @@
     },
     "read_min_radius_c": {
       "kind": "value",
-      "value": 2.4123071591538263,
+      "value": 2.412307159153815,
       "rtol": 0.0001
     },
     "read_min_radius_dev": {
       "kind": "value",
-      "value": 0.10665278245870202,
+      "value": 0.10665278245870091,
       "rtol": 0.0001
     },
     "read_max_radius_dev_c1": {
@@ -228,12 +228,121 @@
       "value": 0.18751242867815887,
       "rtol": 1e-05
     },
+    "c2_first_gap": {
+      "kind": "value",
+      "value": 0.0010825922866530397,
+      "rtol": 1e-05
+    },
+    "c2_dev_all": {
+      "kind": "value",
+      "value": 1.423982349757217,
+      "rtol": 1e-05
+    },
+    "lvl_min_100": {
+      "kind": "bound",
+      "value": 2.396859548069294,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "smallest computed over drawn coalescence, c = 1, Eq. 6 as printed, 3 length rules x 4 partner ranges, DIGITISED Fig. 1; the limit was set after the first run"
+    },
+    "lvl_smallest_100": {
+      "kind": "value",
+      "value": 2.396859548069294,
+      "rtol": 1e-05
+    },
+    "lvl_min_110": {
+      "kind": "value",
+      "value": 1.3631010910515395,
+      "rtol": 1e-05
+    },
+    "lvl_eps_one_25": {
+      "kind": "value",
+      "value": 1.155383857552159,
+      "rtol": 1e-05
+    },
+    "lvl_eps_one_20": {
+      "kind": "value",
+      "value": 1.172291321673678,
+      "rtol": 1e-05
+    },
+    "wide_dev1_worst": {
+      "kind": "bound",
+      "value": 0.16915348122452922,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "largest shape deviation at c = 1 over 3 length rules, partners up to 0.25 cm3: the verdict of c5_min flips"
+    },
+    "wide_dev1_harm": {
+      "kind": "value",
+      "value": 0.16915348122452922,
+      "rtol": 1e-05
+    },
+    "wide_dev1_mean": {
+      "kind": "value",
+      "value": 0.11131143469972793,
+      "rtol": 1e-05
+    },
+    "wide_dev1_max": {
+      "kind": "value",
+      "value": 0.07287700300919764,
+      "rtol": 1e-05
+    },
+    "wide_c_min": {
+      "kind": "value",
+      "value": 1.1641322206291886,
+      "rtol": 0.0001
+    },
+    "wide_c_max": {
+      "kind": "value",
+      "value": 1.609048706550843,
+      "rtol": 0.0001
+    },
+    "larger_eps_min": {
+      "kind": "value",
+      "value": 0.16741235976975144,
+      "rtol": 1e-05
+    },
+    "larger_eps_max": {
+      "kind": "value",
+      "value": 0.20122096522731803,
+      "rtol": 1e-05
+    },
+    "c6_eps3_min": {
+      "kind": "value",
+      "value": 1.5769821756690108,
+      "rtol": 0.0001
+    },
+    "c6_eps3_max": {
+      "kind": "value",
+      "value": 2.1390449701517125,
+      "rtol": 0.0001
+    },
+    "drop_dev1_min": {
+      "kind": "value",
+      "value": 0.10561852065009303,
+      "rtol": 1e-05
+    },
+    "drop_dev1_max": {
+      "kind": "value",
+      "value": 0.11645434659360143,
+      "rtol": 1e-05
+    },
+    "drop_c_min": {
+      "kind": "value",
+      "value": 1.8702785102366983,
+      "rtol": 0.0001
+    },
+    "drop_c_max": {
+      "kind": "value",
+      "value": 1.9444267202774264,
+      "rtol": 0.0001
+    },
     "c5_min": {
       "kind": "bound",
       "value": 0.22096875675717964,
       "min": 0.2,
       "basis": "chosen",
-      "note": "smallest shape deviation, 4 closures x 2 lengths x 2 temperatures, DIGITISED Fig. 1"
+      "note": "eight drawn classes: smallest shape deviation, 4 closures x 2 lengths x 2 temperatures, DIGITISED Fig. 1"
     },
     "c5_eps_min": {
       "kind": "value",
@@ -246,11 +355,11 @@
       "min": 1.6,
       "max": 2.4,
       "basis": "chosen",
-      "note": "best c by shape, 3 lengths x 2 temperatures"
+      "note": "eight drawn classes: best c by shape, 3 lengths x 2 temperatures"
     },
     "c6_max": {
       "kind": "bound",
-      "value": 2.0448524703881485,
+      "value": 2.044852470388085,
       "min": 1.6,
       "max": 2.4,
       "basis": "chosen",
@@ -258,15 +367,15 @@
     },
     "c6_eps_min": {
       "kind": "bound",
-      "value": 1.905212736936921,
+      "value": 1.9052127369369296,
       "min": 1.6,
       "max": 2.4,
       "basis": "chosen",
-      "note": "best c by shape, Eq. 6 times 0.85 to 1.25"
+      "note": "eight drawn classes, equivalent radius: best c by shape, Eq. 6 times 0.85 to 1.25"
     },
     "c6_eps_max": {
       "kind": "bound",
-      "value": 2.139044970151712,
+      "value": 2.1390449701517125,
       "min": 1.6,
       "max": 2.4,
       "basis": "chosen",
@@ -274,27 +383,27 @@
     },
     "c6_harm": {
       "kind": "value",
-      "value": 2.037603498295213,
+      "value": 2.0376034982952183,
       "rtol": 0.0001
     },
     "c6_harm_dev": {
       "kind": "value",
-      "value": 0.03438237833638724,
+      "value": 0.03438237833638769,
       "rtol": 0.0001
     },
     "c6_mean_dev": {
       "kind": "value",
-      "value": 0.01242281812824575,
+      "value": 0.01242281812824797,
       "rtol": 0.0001
     },
     "c6_corner_min": {
       "kind": "value",
-      "value": 1.9800070841131439,
+      "value": 1.980007084113142,
       "rtol": 0.0001
     },
     "c6_corner_max": {
       "kind": "value",
-      "value": 2.095528113653779,
+      "value": 2.0955281136537702,
       "rtol": 0.0001
     },
     "c7_min": {
@@ -345,12 +454,12 @@
     },
     "r2_dev_2": {
       "kind": "value",
-      "value": 0.04040978592064848,
+      "value": 0.040409785920648256,
       "rtol": 1e-05
     },
     "r2_dev_2.5": {
       "kind": "value",
-      "value": 0.09911170941396907,
+      "value": 0.09911170941396952,
       "rtol": 1e-05
     },
     "r2_level_1": {
@@ -375,7 +484,7 @@
     },
     "readB_dev": {
       "kind": "value",
-      "value": 0.05834628595640856,
+      "value": 0.05834628595640834,
       "rtol": 1e-05
     },
     "readB_dev_mean": {
@@ -497,7 +606,7 @@
       "value": 1,
       "margin": 0.007978637202307862,
       "min_margin": 0.002,
-      "note": "of 4 cases with the whole rounding interval inside 0.100 to 0.163"
+      "note": "of 4 cases with the whole rounding interval inside 0.100 to 0.163, classes up to 1.2 cm3"
     },
     "c14_touching": {
       "kind": "exact",
@@ -537,7 +646,7 @@
       "min": 1.6,
       "max": 2.2,
       "basis": "chosen",
-      "note": "c needed at the Akita-Yoshida hold-up, 2 gas rates with rounding edges"
+      "note": "c needed at the Akita-Yoshida hold-up with shear, classes up to 1.2 cm3, 2 gas rates with rounding edges"
     },
     "c15_max": {
       "kind": "bound",
@@ -556,6 +665,119 @@
       "kind": "value",
       "value": 1.8488522166676795,
       "rtol": 1e-05
+    },
+    "c15_none_44": {
+      "kind": "value",
+      "value": 1.3060554199303847,
+      "rtol": 1e-05
+    },
+    "c15_none_52": {
+      "kind": "value",
+      "value": 1.2738151674978675,
+      "rtol": 1e-05
+    },
+    "c15_110_44": {
+      "kind": "value",
+      "value": 1.6466855556406053,
+      "rtol": 1e-05
+    },
+    "c15_110_52": {
+      "kind": "value",
+      "value": 1.6238593878110532,
+      "rtol": 1e-05
+    },
+    "c15_base_44": {
+      "kind": "value",
+      "value": 1.4641672080189634,
+      "rtol": 1e-05
+    },
+    "c15_base_52": {
+      "kind": "value",
+      "value": 1.4485352964698064,
+      "rtol": 1e-05
+    },
+    "x8_hundredths_44": {
+      "kind": "exact",
+      "value": 24,
+      "margin": 0.004605296776095997,
+      "min_margin": 0.001,
+      "note": "0.01 cm; eight classes, c = 1, no shear, 4.4 cm/s; printed 0.24"
+    },
+    "x8_hundredths_52": {
+      "kind": "exact",
+      "value": 23,
+      "margin": 0.0035169217004980225,
+      "min_margin": 0.001,
+      "note": "0.01 cm; the same at 5.2 cm/s; printed 0.23"
+    },
+    "x8_inside": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.0021319730300809747,
+      "min_margin": 0.002,
+      "note": "of 4 cases with the whole rounding interval inside 0.100 to 0.163, eight classes alone"
+    },
+    "x8_r_44": {
+      "kind": "value",
+      "value": 0.239605296776096,
+      "rtol": 1e-05
+    },
+    "x8_r_52": {
+      "kind": "value",
+      "value": 0.231483078299502,
+      "rtol": 1e-05
+    },
+    "x8_hold_none": {
+      "kind": "value",
+      "value": 0.10556722799397188,
+      "rtol": 1e-05
+    },
+    "x8_hold_shear": {
+      "kind": "value",
+      "value": 0.1460199985359393,
+      "rtol": 1e-05
+    },
+    "x8_c_none_44": {
+      "kind": "value",
+      "value": 0.9854564246322018,
+      "rtol": 1e-05
+    },
+    "x8_c_none_52": {
+      "kind": "value",
+      "value": 1.049695284615322,
+      "rtol": 1e-05
+    },
+    "x8_c_shear_44": {
+      "kind": "value",
+      "value": 1.572815859724336,
+      "rtol": 1e-05
+    },
+    "x8_c_shear_52": {
+      "kind": "value",
+      "value": 1.6356281666091756,
+      "rtol": 1e-05
+    },
+    "fig2_c_ay": {
+      "kind": "value",
+      "value": 1.551968079447529,
+      "rtol": 1e-05
+    },
+    "need_2_shear_44": {
+      "kind": "value",
+      "value": 0.10918776641952106,
+      "rtol": 1e-05
+    },
+    "band_high_fig": {
+      "kind": "value",
+      "value": 0.13593082714304075,
+      "rtol": 1e-06
+    },
+    "band_fig_fits": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.0017815054913524753,
+      "min_margin": 0.001,
+      "note": "1 if the interval of c = 2 with shear ends inside the band of the figures alone"
     },
     "r3_radius_1_none_4.4": {
       "kind": "value",
@@ -658,7 +880,7 @@
       "value": 0.22710114940852122,
       "max": 0.5,
       "basis": "chosen",
-      "note": "plotted over needed number change, DIGITISED Figs. 5 to 7, 0.58 cm/s"
+      "note": "consistency of the paper's data reduction: plotted over needed number change, DIGITISED Figs. 5 to 7, 0.58 cm/s"
     },
     "c19_ratio_087": {
       "kind": "bound",
@@ -670,6 +892,16 @@
     "c19_ratio_175": {
       "kind": "value",
       "value": 0.9787239000732051,
+      "rtol": 1e-06
+    },
+    "c19_ratio_262": {
+      "kind": "value",
+      "value": 1.8893704187929647,
+      "rtol": 1e-06
+    },
+    "c19_ratio_349": {
+      "kind": "value",
+      "value": 4.178790632534481,
       "rtol": 1e-06
     },
     "c20_volume": {
@@ -772,6 +1004,21 @@
       "kind": "value",
       "value": 0.17244996070173563,
       "rtol": 1e-05
+    },
+    "flip_c2_leaves": {
+      "kind": "value",
+      "value": 1.095567204805509,
+      "rtol": 1e-05
+    },
+    "flip_c15_16": {
+      "kind": "value",
+      "value": 1.0592827423579194,
+      "rtol": 1e-05
+    },
+    "flip_level_all": {
+      "kind": "value",
+      "value": 2.556435904190503,
+      "rtol": 1e-05
     }
   },
   "quoted": {
@@ -781,8 +1028,20 @@
     "c6_min": [
       "1.69"
     ],
-    "c8_min": [
-      "15.6"
+    "lvl_smallest_100": [
+      "at least 2.39"
+    ],
+    "lvl_min_110": [
+      "1.36"
+    ],
+    "lvl_eps_one_25": [
+      "1.16"
+    ],
+    "wide_c_min": [
+      "1.16"
+    ],
+    "wide_c_max": [
+      "1.61"
     ]
   },
   "breaks": {
@@ -938,6 +1197,20 @@
       "smallest eddy 0.10",
       "surface tension 71 dyn/cm"
     ],
+    "c2_first_gap": [
+      "1.5 for the 1.4 of Eq. 7",
+      "Weber number 2.3 on the diameter",
+      "critical velocity doubled",
+      "smallest eddy 0.10",
+      "surface tension 71 dyn/cm"
+    ],
+    "c2_dev_all": [
+      "1.5 for the 1.4 of Eq. 7",
+      "Weber number 2.3 on the diameter",
+      "critical velocity doubled",
+      "smallest eddy 0.10",
+      "surface tension 71 dyn/cm"
+    ],
     "c15_min": [
       "film thickness 1e-3 cm in Eq. 18",
       "half the hold-up"
@@ -953,6 +1226,18 @@
       "half the hold-up"
     ],
     "c15_need_52": [
+      "liquid depth 2.5 m, viscosity 20 % higher",
+      "surface tension 71 dyn/cm",
+      "film thickness 1e-3 cm in Eq. 18",
+      "half the hold-up"
+    ],
+    "c15_none_44": [
+      "liquid depth 2.5 m, viscosity 20 % higher",
+      "surface tension 71 dyn/cm",
+      "film thickness 1e-3 cm in Eq. 18",
+      "half the hold-up"
+    ],
+    "c15_none_52": [
       "liquid depth 2.5 m, viscosity 20 % higher",
       "surface tension 71 dyn/cm",
       "film thickness 1e-3 cm in Eq. 18",
@@ -1095,6 +1380,136 @@
     ],
     "read_max_radius_dev_c1": [
       "surface tension 71 dyn/cm"
+    ],
+    "lvl_min_100": [
+      "Eq. 22 with 1/4 for its 1/2",
+      "sensitivity: c = 2 in the level bound",
+      "dissipation rate 10 % higher"
+    ],
+    "lvl_smallest_100": [
+      "surface tension 71 dyn/cm",
+      "Eq. 22 without its 1/2",
+      "Eq. 22 with 1/4 for its 1/2",
+      "sensitivity: c = 2 in the level bound",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "lvl_min_110": [
+      "surface tension 71 dyn/cm",
+      "Eq. 22 without its 1/2",
+      "Eq. 22 with 1/4 for its 1/2",
+      "sensitivity: c = 2 in the level bound",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "lvl_eps_one_25": [
+      "surface tension 71 dyn/cm",
+      "Eq. 22 without its 1/2",
+      "Eq. 22 with 1/4 for its 1/2",
+      "sensitivity: c = 2 in the level bound",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "lvl_eps_one_20": [
+      "Eq. 22 without its 1/2",
+      "Eq. 22 with 1/4 for its 1/2",
+      "sensitivity: c = 2 in the level bound",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "wide_dev1_worst": [
+      "sensitivity: partners to 0.15, not 0.25 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "wide_dev1_harm": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: partners to 0.15, not 0.25 cm3",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "wide_dev1_mean": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: partners to 0.15, not 0.25 cm3",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "wide_dev1_max": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: partners to 0.15, not 0.25 cm3",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "wide_c_min": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: partners to 0.15, not 0.25 cm3",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "wide_c_max": [
+      "sensitivity: partners to 0.15, not 0.25 cm3",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "larger_eps_min": [
+      "surface tension 71 dyn/cm",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "larger_eps_max": [
+      "surface tension 71 dyn/cm",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "c6_eps3_min": [
+      "surface tension 71 dyn/cm",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "c6_eps3_max": [
+      "surface tension 71 dyn/cm",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "drop_dev1_min": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: node 0.03, not 0.01 cm3, left out",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "drop_dev1_max": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: node 0.03, not 0.01 cm3, left out",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "drop_c_min": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: node 0.03, not 0.01 cm3, left out",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
+    ],
+    "drop_c_max": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: node 0.03, not 0.01 cm3, left out",
+      "coalescence curve read 0.002 too high",
+      "film thickness 1e-3 cm in Eq. 18",
+      "dissipation rate 10 % higher"
     ],
     "c5_min": [
       "c = 2 counted as a printed closure",
@@ -1306,6 +1721,82 @@
       "film thickness 1e-3 cm in Eq. 18",
       "dissipation rate 10 % higher"
     ],
+    "c15_110_44": [
+      "surface tension 71 dyn/cm"
+    ],
+    "c15_110_52": [
+      "surface tension 71 dyn/cm"
+    ],
+    "c15_base_44": [
+      "surface tension 71 dyn/cm"
+    ],
+    "c15_base_52": [
+      "surface tension 71 dyn/cm"
+    ],
+    "x8_hundredths_44": [
+      "sensitivity: classes to 0.24, not 0.16 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "x8_hundredths_52": [
+      "sensitivity: classes to 0.24, not 0.16 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "x8_inside": [
+      "sensitivity: classes to 0.24, not 0.16 cm3"
+    ],
+    "x8_r_44": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: classes to 0.24, not 0.16 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "x8_r_52": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: classes to 0.24, not 0.16 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "x8_hold_none": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: classes to 0.24, not 0.16 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "x8_hold_shear": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: classes to 0.24, not 0.16 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "x8_c_none_44": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: classes to 0.24, not 0.16 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "x8_c_none_52": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: classes to 0.24, not 0.16 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "x8_c_shear_44": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: classes to 0.24, not 0.16 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "x8_c_shear_52": [
+      "surface tension 71 dyn/cm",
+      "sensitivity: classes to 0.24, not 0.16 cm3",
+      "film thickness 1e-3 cm in Eq. 18"
+    ],
+    "fig2_c_ay": [
+      "surface tension 71 dyn/cm"
+    ],
+    "need_2_shear_44": [
+      "surface tension 71 dyn/cm"
+    ],
+    "band_high_fig": [
+      "bottom volume at 5.24 cm/s read as 0.038 cm3",
+      "bottom volume at 5.24 cm/s read as 0.044 cm3"
+    ],
+    "band_fig_fits": [
+      "bottom volume at 5.24 cm/s read as 0.044 cm3"
+    ],
     "fig8_gap_min": [
       "surface tension 71 dyn/cm"
     ],
@@ -1325,11 +1816,13 @@
       "surface tension 71 dyn/cm"
     ],
     "band_low": [
-      "bottom volume at 5.24 cm/s read as 0.038 cm3"
+      "bottom volume at 5.24 cm/s read as 0.038 cm3",
+      "bottom volume at 5.24 cm/s read as 0.044 cm3"
     ],
     "band_high": [
       "surface tension 71 dyn/cm",
-      "bottom volume at 5.24 cm/s read as 0.038 cm3"
+      "bottom volume at 5.24 cm/s read as 0.038 cm3",
+      "bottom volume at 5.24 cm/s read as 0.044 cm3"
     ],
     "flip_level_17": [
       "surface tension 71 dyn/cm"
@@ -1353,6 +1846,15 @@
       "surface tension 71 dyn/cm"
     ],
     "flip_half_shear_high": [
+      "surface tension 71 dyn/cm"
+    ],
+    "flip_c2_leaves": [
+      "surface tension 71 dyn/cm"
+    ],
+    "flip_c15_16": [
+      "surface tension 71 dyn/cm"
+    ],
+    "flip_level_all": [
       "surface tension 71 dyn/cm"
     ],
     "c10_gap": [
@@ -1400,11 +1902,17 @@
     ],
     "c19_ratio_175": [
       "bottom volume at 1.75 cm/s read as 0.036 cm3"
+    ],
+    "c19_ratio_262": [
+      "bottom volume at 2.62 cm/s read as 0.040 cm3"
+    ],
+    "c19_ratio_349": [
+      "bottom volume at 3.49 cm/s read as 0.042 cm3"
     ]
   },
   "rows": {
-    "defined": 33,
-    "recorded": 33
+    "defined": 41,
+    "recorded": 41
   },
   "rows_nan": {
     "c14_need_1_none": [

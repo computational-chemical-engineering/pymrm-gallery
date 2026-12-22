@@ -64,6 +64,11 @@ class Config:
     v_bottom: tuple = ()                    # ((row, cm3), ...) misread bottom volumes of Fig. 6
     contact_B: float = 0.25                 # contact length of reading B over r
     read_shift: float = 0.0                 # 1/(cm3 s) added to the drawn coalescence curve
+    partners: float = 0.15                  # cm3, largest partner class in the sums of Fig. 1, CHOSEN
+    partners_wide: float = 0.25             # cm3, the wider range at which the shape verdicts are repeated
+    c_level: float = 1.0                    # factor c of the level bound: the largest printed closure
+    drop_node: int = 0                      # node of the coalescence curve left out in the repeated shape score
+    v_top: float = 0.16                     # cm3, upper end of the class range of the figures
     # class balance
     daughters: str = "uniform"              # or "halves"
     edge_split: bool = True                 # the 1/4 share of the edge cell of the daughters
@@ -213,23 +218,30 @@ def minimax(model, drawn):
 
 
 class Fig1:
-    """Fig. 1 at 3.5 cm/s: eight classes with equal numbers ``n_i``, no laminar shear."""
+    """Fig. 1 at 3.5 cm/s: eight classes with equal numbers ``n_i``, no laminar shear.
+
+    The partners of a class are the eight drawn classes, and further classes with the same number up
+    to ``cfg.partners`` when that is above 0.15 cm3.
+    """
 
     def __init__(self, cfg, drawn_coal, drawn_break, weights=None):
         self.cfg, self.U = cfg, 3.5
         self.w = np.ones(8) if weights is None else np.asarray(weights) * 8 / np.sum(weights)
-        vi, vj = VC[:, None], VC[None, :]
+        vp = 0.01 + 0.02 * np.arange(int(round((cfg.partners - 0.01) / 0.02)) + 1)
+        self.wp = np.concatenate([self.w, np.ones(len(vp) - 8)])
+        vi, vj = VC[:, None], vp[None, :]
         turb, buoy, _ = collision_kernels(vi, vj, self.U, 0.0, cfg)
         self.K0, self.X = turb + buoy, time_ratio(vi, vj, self.U, cfg)
         self.b = breakup_frequency(VC, self.U, cfg) * self.w
         self.drawn_break = np.asarray(drawn_break, float)
         self.n, self.dev_break = minimax(self.b[1:], self.drawn_break[1:])
+        self.dev_break_all = minimax(self.b, self.drawn_break)[1]                     # first node included
         self.curve = np.asarray(drawn_coal, float)           # the drawn coalescence curve
         self.drawn = self.curve if cfg.fit_target == "drawn" else self.sums(1.0)     # target of the shape fit
 
     def sums(self, c):
         """Sum over j of the kernel, per class, cm3/s."""
-        return self.w * ((self.K0 * np.exp(-c * self.X)) @ self.w)
+        return self.w * ((self.K0 * np.exp(-c * self.X)) @ self.wp)
 
     def rate(self, c):
         """Coalescence rate per class with the number of the break-up curve, 1/(cm3 s)."""
@@ -243,10 +255,14 @@ class Fig1:
         """Mean over the nodes of computed over drawn rate."""
         return float(np.mean(self.rate(c) / self.curve))
 
-    def shape_fit(self, drawn=None):
+    def ratio(self, c):
+        """Computed over drawn rate at each node, with the scale of the break-up curve."""
+        return self.rate(c) / self.curve
+
+    def shape_fit(self, drawn=None, keep=slice(None)):
         """The factor with the smallest shape deviation: scan of 0 to 5, one minimum, bounded search."""
         y = self.drawn if drawn is None else drawn
-        f = lambda c: minimax(self.sums(c), y)[1]                                   # noqa: E731
+        f = lambda c: minimax(self.sums(c)[keep], y[keep])[1]                       # noqa: E731
         grid = np.linspace(0.0, 5.0, 51)
         sign = np.sign(np.diff([f(c) for c in grid]))
         turn = np.flatnonzero(sign[1:] != sign[:-1])
@@ -448,13 +464,13 @@ HOLDUPS = 0.02 * 1.25 ** np.arange(15)      # 0.02 to 0.455, scanned upwards
 
 
 @lru_cache(maxsize=None)
-def holdup_needed(U, c, shear, r_target, cfg, h=0.005):
+def holdup_needed(U, c, shear, r_target, cfg, h=0.005, v_max=1.2):
     """Hold-up at which the balance has the mean radius ``r_target``.
 
     Scans ``HOLDUPS`` upwards, requires one sign change over the part of the scan that converges, and
     refines it. Returns ``inf`` when the radius stays below the target on the whole scan.
     """
-    f = lambda p: steady(U, c, shear, float(p), h, cfg)["r"] - r_target              # noqa: E731
+    f = lambda p: steady(U, c, shear, float(p), h, cfg, v_max)["r"] - r_target              # noqa: E731
     scan = []
     for p in HOLDUPS:
         try:
@@ -471,15 +487,17 @@ def holdup_needed(U, c, shear, r_target, cfg, h=0.005):
 
 
 @lru_cache(maxsize=None)
-def factor_needed(U, shear, r_target, phi, cfg, h=0.005):
+def factor_needed(U, shear, r_target, phi, cfg, h=0.005, v_max=1.2):
     """Factor c at which the balance at hold-up ``phi`` has the mean radius ``r_target``."""
-    return one_root(lambda c: steady(U, float(c), shear, phi, h, cfg)["r"] - r_target, 0.5, 4.0, n_scan=15, xtol=1e-9)
+    return one_root(lambda c: steady(U, float(c), shear, phi, h, cfg, v_max)["r"] - r_target, 0.5, 4.0, n_scan=15, xtol=1e-9)
 
 
 # ---- studies: each returns the claim values of one configuration ---------------------------
 CASES = ((1.0, False), (1.0, True), (2.0, False), (2.0, True))
 PRINTED_R = {4.4: 0.24, 5.2: 0.23}          # cm, predicted mean radii (p. 1494)
-BAND = (0.100, 0.163)                       # hold-ups implied by the paper's figures, rounded
+BAND = (0.100, 0.163)                       # hold-ups: lower end from the figures, upper end with the page's b; rounded
+PARTNERS = (0.15, 0.19, 0.25, 0.31)         # cm3, largest partner classes of the scan
+RULES = ("harm", "mean", "max")             # radius in Eq. 20: equivalent, mean, larger
 EPS_SCAN = tuple(np.round(np.arange(0.85, 1.2501, 0.05), 2))
 CLASS_ONLY = dict(daughters="uniform", edge_split=True, jac_factor=1.0)
 
@@ -545,6 +563,8 @@ def study_breakup(cfg, data):
     small = replace(cfg, cut=cfg.small_cut)
     b52, s52 = (breakup_frequency(VC, 5.2, k) for k in (cfg, small))
     s35 = breakup_frequency(VC, 3.5, small) / breakup_frequency(VC, 3.5, cfg) - 1
+    gap = F.drawn_break[0] - F.n * F.b[0]
+    out |= dict(c2_first_gap=gap, c2_dev_all=F.dev_break_all, c2_dev_all_20=fig1(at_20C(cfg), data).dev_break_all)
     out |= dict(c2_n_i=F.n, c2_first_computed=F.n * F.b[0], c3_ratios=ratio, c3_ratio_min=min(ratio), c3_ratio_max=max(ratio),
                 c3_b_data=x8[0] @ b52, c3_b_model=x8[1] @ b52, c4_share_fig8=x8[0] @ s52 / (x8[0] @ b52) - 1,
                 c4_share_003=s35[1], c4_share_015=s35[-1])
@@ -593,6 +613,46 @@ def study_coalescence(cfg, data):
                 readB_level=FB.level(1.0), readB_dev_mean=fig1(replace(b, length="mean"), data).dev(1.0),
                 readA_dev_mean=fig1(replace(cfg, length="mean"), data).dev(2.0))
     return out
+
+
+def level_min(cfg, data, c, top=PARTNERS):
+    """Smallest ratio of computed to drawn coalescence over the nodes, length rules and partner ranges."""
+    return min(float(fig1(replace(cfg, length=q, partners=p), data).ratio(c).min()) for q in RULES for p in top)
+
+
+def study_partners(cfg, data):
+    """R2: what the unprinted partner range and length rule do to the level and the shape of Fig. 1."""
+    out, table = {}, {}
+    for p in PARTNERS:
+        for q in RULES:
+            F = fig1(replace(cfg, length=q, partners=p), data)
+            x = F.ratio(1.0)
+            table[p, q] = (*F.shape_fit(), F.dev(1.0), float(x.min()), float(x.max()))
+    out["partner_table"] = table
+    k = lambda e, base=cfg: replace(base, eps_factor=base.eps_factor * float(e))     # noqa: E731
+    out["lvl_closures"] = {c: level_min(cfg, data, c) for c in cfg.closures}
+    out["lvl_min_100"] = level_min(cfg, data, cfg.c_level)
+    out["lvl_smallest_100"] = out["lvl_min_100"]     # quoted as a value beside the bound
+    out["lvl_max_100"] = max(x[4] for x in table.values())
+    out["lvl_min_110"] = level_min(k(1.10), data, cfg.c_level)
+    for t, base in ((25, cfg), (20, at_20C(cfg))):
+        out[f"lvl_eps_one_{t}"] = one_root(lambda e: math.log(level_min(k(e, base), data, cfg.c_level)), 0.9, 1.4, 8, 1e-10)
+    wide = {q: fig1(replace(cfg, length=q, partners=cfg.partners_wide), data) for q in RULES}
+    for q, F in wide.items():
+        out[f"wide_c_{q}"], out[f"wide_dev1_{q}"] = F.shape_fit()[0], F.dev(1.0)
+    cs = [fig1(replace(b, length=q, partners=cfg.partners_wide), data).shape_fit()[0] for b in (cfg, at_20C(cfg)) for q in RULES]
+    out |= dict(wide_c_min=min(cs), wide_c_max=max(cs))
+    out["wide_dev1_worst"] = max(out[f"wide_dev1_{q}"] for q in RULES)
+    # the eight classes again: Eq. 6 scan for all rules, and the score with one node left out
+    scan = {q: [fig1(replace(k(e), length=q), data) for e in EPS_SCAN] for q in RULES}
+    cs = [F.shape_fit()[0] for q in RULES for F in scan[q]]
+    larger = [F.dev(1.0) for F in scan["max"]]
+    keep = np.arange(8) != cfg.drop_node
+    eight = [fig1(replace(cfg, length=q), data) for q in RULES]
+    d1 = [minimax(F.sums(1.0)[keep], F.drawn[keep])[1] for F in eight]
+    c1 = [F.shape_fit(keep=keep)[0] for F in eight]
+    return out | dict(c6_eps3_min=min(cs), c6_eps3_max=max(cs), larger_eps_min=min(larger), larger_eps_max=max(larger),
+                      drop_dev1_min=min(d1), drop_dev1_max=max(d1), drop_c_min=min(c1), drop_c_max=max(c1))
 
 
 def study_corners(cfg, data, err=0.0009):
@@ -675,12 +735,37 @@ def study_radii(cfg, data):
     phi = {U: holdup_akita(U, cfg) for U in PRINTED_R}
     need = {(U, s): [factor_needed(U, s, r + d, phi[U], cfg) for d in (0.005, 0.0, -0.005)] for U, r in PRINTED_R.items() for s in (True, False)}
     flat = need[4.4, True] + need[5.2, True]
-    out = dict(phi_ay=phi, c_need=need, c15_need_44=need[4.4, True][1], c15_need_52=need[5.2, True][1], c15_min=min(flat), c15_max=max(flat))
+    out = dict(phi_ay=phi, c_need=need, c15_need_44=need[4.4, True][1], c15_need_52=need[5.2, True][1], c15_min=min(flat), c15_max=max(flat),
+               c15_none_44=need[4.4, False][1], c15_none_52=need[5.2, False][1])
     for U in PRINTED_R:
         out[f"r3_phi_ay_{U}"] = phi[U]
         for name, c, s in (("1_none", 1.0, False), ("1_shear", 1.0, True), ("2_none", 2.0, False), ("2_shear", 2.0, True), ("B_shear", 0.75 * 4 ** (2 / 3), True)):
             out[f"r3_radius_{name}_{U}"] = steady(U, c, s, phi[U], 0.0025, cfg)["r"]
     return out
+
+
+def study_eight(cfg, data):
+    """R3: the class balance on the classes of the figures alone (``v_top``, width 0.02 cm3)."""
+    phi = {U: holdup_akita(U, cfg) for U in PRINTED_R}
+    out, inside, gaps = {}, 0, []
+    for c, shear in CASES:
+        need = tuple(holdup_needed(5.2, c, shear, r, cfg, 0.02, cfg.v_top) for r in (0.225, 0.23, 0.235))
+        out[f"x8_need_{c:g}_{'shear' if shear else 'none'}"] = need
+        inside += BAND[0] <= need[0] and need[2] <= BAND[1]
+        gaps += [abs(a - b) for a in (need[0], need[2]) for b in BAND if math.isfinite(a)]
+    for U, r in PRINTED_R.items():
+        x = steady(U, 1.0, False, phi[U], 0.02, cfg, cfg.v_top)["r"]
+        t = f"{10 * U:.0f}"
+        out |= {f"x8_r_{t}": x, f"x8_hundredths_{t}": round(100 * x), f"x8_margin_{t}": 0.005 - abs(x - round(100 * x) / 100)}
+        for s, name in ((False, "none"), (True, "shear")):
+            out[f"x8_c_{name}_{t}"] = factor_needed(U, s, r, phi[U], cfg, 0.02, cfg.v_top)
+    share = []                                       # gas volume above the figures' classes, open range
+    for c, shear in CASES:
+        s = steady(5.2, c, shear, holdup_needed(5.2, c, shear, 0.23, cfg), 0.005, cfg)
+        v = balance(5.2, c, shear, 0.005, cfg).v
+        share.append(float((s["n_i"] * v)[v > 0.16].sum() / (s["n_i"] @ v)))
+    return out | dict(x8_inside=int(inside), x8_gap=min(gaps, default=math.inf), x8_hold_none=out["x8_need_1_none"][1],
+                      x8_hold_shear=out["x8_need_2_shear"][1], x8_above_min=min(share), x8_above_max=max(share))
 
 
 def study_mechanisms(cfg, data):
@@ -708,12 +793,13 @@ def bottom_volumes(cfg, data):
 
 
 def study_ports(cfg, data):
-    """R6: number balance between the ports, plotted against needed (Figs. 5 to 7, measured)."""
+    """R6: number balance between the ports, plotted points of Figs. 5 to 7 against needed."""
     f, vb = data["fig567"], bottom_volumes(cfg, data)
     need = f.U_cm_s.to_numpy() / 100.0 * (1 / f.V_top_cm3.to_numpy() - 1 / vb)
     plotted = (f.breakup_data - f.coalescence_data).to_numpy()
     out = dict(need=need, plotted=plotted)
-    return out | dict(c19_ratio_058=plotted[0] / need[0], c19_ratio_087=plotted[1] / need[1], c19_ratio_175=plotted[3] / need[3])
+    names = ("058", "087", "131", "175", "262", "349", "437")          # at 5.24 cm/s nothing is needed
+    return out | {f"c19_ratio_{t}": plotted[i] / need[i] for i, t in enumerate(names)}
 
 
 def study_figures(cfg, data):
@@ -727,6 +813,9 @@ def study_figures(cfg, data):
     out["fig2_mean_volume"] = v2
     for c in (1.0, 2.0):
         out[f"fig2_need_{c:g}"] = holdup_needed(3.5, c, False, float(radius(v2)), cfg)
+    r2, phi35 = float(radius(v2)), holdup_akita(3.5, cfg)
+    out["fig2_c_ay"] = factor_needed(3.5, False, r2, phi35, cfg)
+    out["need_2_shear_44"] = holdup_needed(4.4, 2.0, True, PRINTED_R[4.4], cfg)
     f, z, fits = data["fig567"], data["zero"], {}
     for U, row, name, x in ((3.5, 5, "Fig. 2 bars", x2 / x2.sum()), (3.5, 5, "Fig. 8 data bars", bars(data["fig8"]["data"])),
                             (5.2, 7, "Fig. 8 data bars", bars(data["fig8"]["data"])), (5.2, 7, "Fig. 8 model bars", model)):
@@ -737,6 +826,10 @@ def study_figures(cfg, data):
     out |= dict(fig57_factors=fits, fig57_min=min(fits.values()), fig57_max=max(fits.values()))
     z11 = float(z[z.figure == 11].per_bubble_1_s.iloc[0])
     v7 = bottom_volumes(cfg, data)[7]
+    z14 = float(z[(z.figure == 14) & (z.kind == "model")].per_bubble_1_s.iloc[0])
+    out["band_high_fig"] = f.breakup_model.iloc[7] / z14 * v7              # figures alone
+    high = holdup_needed(5.2, 2.0, True, 0.235, cfg)
+    out |= dict(band_fig_fits=int(high <= out["band_high_fig"]), band_fig_margin=abs(high - out["band_high_fig"]))
     out["band_low"] = f.coalescence_model.iloc[7] / z11 * v7
     out["band_high"] = f.breakup_model.iloc[7] / (bars(data["fig8"]["data"]) @ breakup_frequency(VC, 5.2, cfg)) * v7
     return out
@@ -754,13 +847,20 @@ def study_flips(cfg, data):
                flip_dev_high=one_root(lambda e: fig1(k(e), data).dev_break - 0.08, 1.05, 1.25, 8, 1e-10),
                flip_agree=one_root(lambda e: fig1(k(e), data).level_fit() - fig1(k(e), data).shape_fit()[0], 0.9, 1.1, 8, 1e-10),
                flip_c1_enters=one_root(lambda e: r1(e) - 0.23, 0.95, 1.25, 7, 1e-9),
+               flip_c2_leaves=one_root(lambda e: steady(5.2, 2.0, True, BAND[1], 0.005, k(e))["r"] - 0.235, 0.8, 1.3, 7, 1e-9),
+               flip_c15_16=min(one_root(lambda e: steady(U, 1.6, True, holdup_akita(U, cfg), 0.005, k(e))["r"] - r - 0.005, 0.8, 1.3, 7, 1e-9)
+                               for U, r in PRINTED_R.items()),
                flip_c1_edge=one_root(lambda e: r1(e) - 0.235, 0.95, 1.25, 7, 1e-9))
+    for name, e in (("110", 1.10), ("base", pressure_ratio(cfg))):
+        out |= {f"c15_{name}_{10 * U:.0f}": factor_needed(U, True, r, holdup_akita(U, cfg), k(e)) for U, r in PRINTED_R.items()}
+    out["flip_level_all"] = fig1(replace(cfg, half=1.0), data).level_fit()
     half = replace(cfg, c_shear=cfg.c_shear / 2)
     out["flip_half_shear_high"] = holdup_needed(5.2, 2.0, True, 0.235, half)
     return out
 
 
-STUDIES = dict(constants=study_constants, breakup=study_breakup, readings=study_readings, coalescence=study_coalescence, corners=study_corners,
+STUDIES = dict(constants=study_constants, breakup=study_breakup, readings=study_readings, coalescence=study_coalescence,
+               partners=study_partners, corners=study_corners, eight=study_eight,
                contact=study_contact, film=study_film, balance=study_balance, holdup=study_holdup, radii=study_radii,
                mechanisms=study_mechanisms, ports=study_ports, figures=study_figures, flips=study_flips)
 

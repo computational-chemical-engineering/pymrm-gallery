@@ -7520,9 +7520,10 @@ models:
       The Prince-Blanch rates of bubble coalescence (turbulent, buoyant and shear collisions times a
       film-drainage efficiency) and of break-up by turbulent eddies, rebuilt from the paper. The page
       finds that the computed break-up curve follows from the printed equations, that the computed
-      coalescence curve needs a drainage-to-contact ratio about twice the largest printed one (the
-      paper leaves the length in the contact time open), and tests that factor on the printed mean
-      radii with a steady population balance in the bubble volume.
+      coalescence curve does not follow with the same scale but lies above the drawn one, and that the
+      factor on the drainage-to-contact ratio that would remove this depends on the bubble sizes that
+      take part, which the paper does not print. A steady population balance in the bubble volume
+      shows that the printed mean radii do not decide that factor.
     section: J
     status: planned
     tier: T1
@@ -7535,7 +7536,7 @@ models:
       container: "AIChE Journal 36(10), 1485-1499"
       doi: 10.1002/aic.690361004
     pymrm_api: [newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
-    data: {tier: 4, method: digitised, status: partial, note: "Figs. 1, 2, 5-8 and the zero-salt points of Figs. 11, 12, 14 digitised by the planner; Fig. 1 is a computed curve"}
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 1, 2, 5-8 and the zero-salt points of Figs. 11, 12, 14 digitised from the page images; Fig. 1 is a computed curve"}
     note: >
       Read in full from the page images (300 ppi). Gas hold-up, water properties, the class fractions of
       Fig. 1 and the characteristic length of the contact time are not printed; the hold-up is taken from
