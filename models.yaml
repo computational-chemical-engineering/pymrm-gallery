@@ -3608,6 +3608,36 @@ models:
     data: {tier: 2, method: table, status: complete}
     related: [B3.1, B3.2, B3.3, B3.10, I1.8]
 
+  - id: B3.7
+    slug: kobayashi-two-rate-devolatilisation
+    title: "Kobayashi, Howard and Sarofim (1977): two competing rates of coal devolatilization, and what their data fix"
+    description: >
+      Two competing first-order reactions with the six constants printed by Kobayashi, Howard and Sarofim. The page
+      recovers the unprinted particle heating times from the paper's calculated curves and tests the constants on the
+      digitised yields of a lignite and a bituminous coal. Refits with very different low-temperature yields all lie
+      closer to these yields than the printed set. Within the competing scheme they fix the yield at the fast end of
+      the measured heating rates, leave it open to about 0.099 <!-- claim: c11_mid_spread --> at their slow end, and
+      wide open below them. The consecutive scheme of the printed discussion fits about as well. A sphere with radial
+      conduction gives the particle size above which the yield falls.
+    section: B
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S1, S4]
+    phases: [gas-solid]
+    reference:
+      authors: ["Kobayashi, H.", "Howard, J. B.", "Sarofim, A. F."]
+      year: 1977
+      container: "Symposium (International) on Combustion 16(1), 411-425"
+      doi: 10.1016/S0082-0784(77)80341-X
+    predicts: [volatile yield against time and furnace temperature, effect of heating rate and final temperature on yield, particle size above which the yield falls]
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.observed_orders]
+    data: {tier: 4, method: digitised, status: partial, note: "Fig. 6 digitised by the planner: 133 symbols and 12 calculated curves"}
+    note: >
+      Read in full from the page images (300 ppi). The temperature histories, the particle size in micrometres and the
+      coal properties are not printed; the histories are recovered from Fig. 6, one heating time per curve.
+    related: [B3.9, B3.1, C1.5]
+
   - id: B3.9
     slug: competing-paths-wood-pyrolysis
     title: "Competing char, tar and gas paths in wood pyrolysis (Shafizadeh-Chin and Bradbury schemes, Di Blasi's review)"

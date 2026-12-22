@@ -1,0 +1,31 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (closed forms, Eq. 6 along a history, ramps, spheres, heating times and refits)"
+status: complete
+source:
+  authors: ["Kobayashi, H.", "Howard, J. B.", "Sarofim, A. F."]
+  year: 1977
+  title: "Coal devolatilization at high temperatures"
+  container: "Symposium (International) on Combustion 16(1), 411-425"
+  doi: 10.1016/S0082-0784(77)80341-X
+  access: >
+    The equations and constants are those of the paper: Eqs. 1 and 2 (p. 418), Eqs. 3 to 6 and the caption of
+    Fig. 6 (pp. 421-422), one-reaction constants (pp. 418-419). The bound, the ramps and the sphere are the page's
+    own, not the paper's. The values are computed by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script b37_check_values.py (numpy and scipy: quad, solve_ivp, brentq, least_squares, exp1; no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "below half of each row's rtol: the script evaluates every row twice, by another formula, another solver or a finer rule"
+conditions: >
+  Test condition: furnace 1510 K, heating time 25.8 ms, start 300 K. Ramps at 1e3 to 1e6 K/s. Spheres at Lam = 1, 10
+  and 30 with heating times 2.95 ms (2100 K), 4.64 ms (1740 K) and 25.8 ms (1510 K).
+notes: >
+  110 rows; the script's output, unchanged. The rows tau_ms_*, mean_rate_*, rms_*, *_a1_*, final_yield_consec6 and
+  t_schemes_part_* rest on the DIGITISED Fig. 6 and on the page's fit rules: they guard the transcription of the
+  rules, not the data.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name (ms, K, K/s, s), yields and rms as fractions"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

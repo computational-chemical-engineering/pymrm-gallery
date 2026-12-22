@@ -1,0 +1,59 @@
+dataset_id: kobayashi1977-fig6-points
+title: 'Fig. 6 of Kobayashi et al. (1977): measured weight loss against residence time'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables. MEASUREMENTS of the paper.
+source:
+  authors:
+  - Kobayashi, H.
+  - Howard, J. B.
+  - Sarofim, A. F.
+  year: 1977
+  title: Coal devolatilization at high temperatures
+  container: Symposium (International) on Combustion 16(1), 411-425
+  doi: 10.1016/S0082-0784(77)80341-X
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 6, journal page 422, both panels
+  tool: poppler pdftoppm + the planner's script digitise_kobayashi.py (numpy, scipy.ndimage), kept in the build
+    notes (gallery-p-notes/b37_data/), not in the repository
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: '+-0.5 % weight loss and +-0.3 ms (tick residuals of a linear axis: at most 0.45 %)'
+  procedure: Centroid of the white interior of each symbol on the native 300 ppi 1-bit scan; furnace temperature
+    from the symbol shape. No model value used.
+  completeness: 133 symbols. Fig. 2 (p. 415) shows more (among them lignite near 178 ms at 1510 and 1740 K, and
+    negative losses at 1000 K); it is not used, because its axis is broken at 100 ms and its zero line is about
+    1 % off the ticks
+  resolution: 300 ppi page scan; tick residuals of a linear axis at most 0.45 % weight loss
+conditions: Laminar flow furnace, argon, atmospheric pressure, +400-325 Tyler mesh coal; weight loss by difference.
+  MEASUREMENTS.
+columns:
+- name: coal
+  unit: '-'
+  description: lignite (Montana, Savage mine) or bituminous (Pittsburgh Seam No. 8, Ireland mine)
+- name: furnace_K
+  unit: K
+  description: furnace temperature
+- name: t_ms
+  unit: ms
+  description: residence time
+- name: weight_loss_pct_daf
+  unit: '% of d.a.f. coal'
+  description: weight loss
+- name: symbol
+  unit: '-'
+  description: whole; hid = partly hidden, centre from the lower edge; cut = cut by an axis
+notes:
+- 'Six cut symbols: four at t below 1.5 ms (7 to 21 % loss at almost zero time) and the two 1000 K lignite triangles
+  on the zero line.'
+- The bituminous diamond at 7 ms, 3 % and the square at 46 ms, 1 % are 1000 K triangles in Fig. 2; kept as drawn
+  in Fig. 6.
+use: 'DIGITISED READING of measurements: the bound (R3, all symbols) and the scores and fits (R4, R5, symbols not
+  cut by an axis).'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
