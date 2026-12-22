@@ -56,7 +56,7 @@ adds: >
   (SF6), a 33 pp span and a V_b shortfall of 32-44 %. The shape
   does not favour Wilkinson: above U = 0.1 m/s, the range of eq. 19, the data have a
   slope of 0.61 +- 0.05, Wilkinson 0.51 and eq. 19 0.58. The total holdup hides both
-  defects: against Figure 5 it is 1 % low for helium, 13 % for air and 23 % for argon
+  defects: against Figure 5 it is within 2 % for helium, 13 % low for air and 23 % for argon
   on average, best where eq. 2 is worst.
   Two further results are not in the source. First, the two transition closures are
   NOT complementary: in the liquids of Table 2 Reilly's eq. 8 exceeds Wilkinson's

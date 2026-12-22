@@ -5812,8 +5812,8 @@ models:
       population. Separately, the large-bubble holdup is 64 % too high at the measured
       excess velocity, which is the large-bubble rise velocity, eq. 4. The two errors
       largely cancel in the total holdup, which is what the correlation was fitted to:
-      in a 0.10 m column with tetradecane, above 0.1 m/s, the total is on average 1 %
-      low for helium, 13 % for air and 23 % for argon. The transition gap does
+      in a 0.10 m column with tetradecane, above 0.1 m/s, the total is on average within 2 %
+      for helium, 13 % low for air and 23 % for argon. The transition gap does
       not close with density: in the liquids of the source Reilly's transition closure
       exceeds Wilkinson's at every density, so the two never cross, and above 6.7 kg/m3
       neither has support in this source. Run end to end from a physical velocity,

@@ -34,7 +34,7 @@
 #
 # **Wilkinson's correlation predicts the total gas holdup reasonably well, but not how the gas is divided over
 # small and large bubbles. In a 0.10 m column with tetradecane at atmospheric pressure, above 0.1 m/s, its total
-# is on average 1 % low for helium, 13 % low for air and 23 % low for argon. For air, however, it gives the small
+# is on average within 2 % for helium, 13 % low for air and 23 % low for argon. For air, however, it gives the small
 # bubbles a holdup of 0.003, where a gas voidage of 0.139 was measured between the large bubbles, and over the
 # large-bubble markers of all gases together it gives about 80 % too much. The two errors largely cancel in the total, the only holdup the correlation was
 # fitted to. For a reactor model that needs the split, in a pure liquid, use Reilly's transition equation with Krishna and
