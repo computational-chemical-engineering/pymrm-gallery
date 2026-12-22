@@ -1,0 +1,34 @@
+dataset_id: prince1990-fig8
+title: 'Fig. 8 of Prince and Blanch (1990): bubble size distribution at 5.2 cm/s'
+status: complete
+source:
+  authors:
+  - Prince, M. J.
+  - Blanch, H. W.
+  year: 1990
+  title: Bubble coalescence and break-up in air-sparged bubble columns
+  container: AIChE Journal 36(10), 1485-1499
+  doi: 10.1002/aic.690361004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 8, journal page 1494 (PDF page 10)
+  tool: poppler pdftoppm 300 ppi (native 1-bit scan) + digitise_prince.py (numpy, pillow)
+  procedure: 'Axes from straight lines through the printed tick marks. Centre of the top line of each bar.'
+  resolution: 'native 300 ppi scan; 3 px = 0.002'
+  operator: 'Claude Opus 5.6 (assisted), plan agent; the script digitise_prince.py is kept outside the repository'
+  date: '2026-12-22'
+  estimated_error: '+-0.002 (3 px); the bars look like whole percents'
+  completeness: 'all sixteen bars; they sum to 0.99 (model) and 1.01 (data) in whole percents'
+conditions: 'model = Monte Carlo result; data = photographic measurement; superficial gas velocity 5.2 cm/s, distilled water.'
+columns:
+- name: V_cm3
+  unit: cm3
+  description: 'class centre'
+- name: model
+  unit: '-'
+  description: 'hatched bars'
+- name: data
+  unit: '-'
+  description: 'open bars'

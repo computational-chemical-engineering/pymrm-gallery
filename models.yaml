@@ -7513,6 +7513,35 @@ models:
     data: {tier: 6, method: digitised, status: complete}
     related: [J2.1, J2.4, J2.6]
 
+  - id: J2.9
+    slug: prince-blanch-coalescence-contact-time
+    title: "Prince and Blanch (1990): bubble coalescence and break-up rates, and the contact time behind them"
+    description: >
+      The Prince-Blanch rates of bubble coalescence (turbulent, buoyant and shear collisions times a
+      film-drainage efficiency) and of break-up by turbulent eddies, rebuilt from the paper. The page
+      finds that the computed break-up curve follows from the printed equations, that the computed
+      coalescence curve needs a drainage-to-contact ratio about twice the largest printed one (the
+      paper leaves the length in the contact time open), and tests that factor on the printed mean
+      radii with a steady population balance in the bubble volume.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S11]
+    phases: [gas-liquid]
+    reference:
+      authors: ["Prince, M. J.", "Blanch, H. W."]
+      year: 1990
+      container: "AIChE Journal 36(10), 1485-1499"
+      doi: 10.1002/aic.690361004
+    pymrm_api: [newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 1, 2, 5-8 and the zero-salt points of Figs. 11, 12, 14 digitised by the planner; Fig. 1 is a computed curve"}
+    note: >
+      Read in full from the page images (300 ppi). Gas hold-up, water properties, the class fractions of
+      Fig. 1 and the characteristic length of the contact time are not printed; the hold-up is taken from
+      Akita and Yoshida (1973), page F1.1. The salt solutions of the paper are not modelled.
+    related: [J2.1, J2.6, J2.7, F1.1]
+
   - id: J3.4
     slug: doyle-fuller-newman
     title: "Doyle–Fuller–Newman lithium-ion battery model"

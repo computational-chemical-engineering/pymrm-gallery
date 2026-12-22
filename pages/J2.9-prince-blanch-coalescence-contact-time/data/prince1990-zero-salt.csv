@@ -1,0 +1,6 @@
+figure,quantity,kind,per_bubble_1_s
+11,coalescence,model,0.80023
+12,coalescence,model,0.74615
+12,coalescence,data,0.77778
+14,breakup,model,0.7781
+14,breakup,data,0.78715
