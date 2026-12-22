@@ -34,7 +34,7 @@ datasets:
   - check_values.csv
 
 validation:
-  - "125 values from a separate program (numpy and scipy, not the page's code) agree within their tolerances before the first result"
+  - "125 values from a separate program (numpy and scipy, not the page's code) agree within their tolerances"
   - "the finite-volume anode against Chebyshev collocation, with Richardson extrapolation; the observed order misses its planned window and is stated"
   - "the finite-volume anode against an initial-value route, without reaction and with fast global reactions"
   - "the finite-volume channel against the collocation channel; check_jacobian on the exact Jacobian; element fluxes"
@@ -43,17 +43,20 @@ validation:
 adds: >
   A finite-volume anode in pymrm (construct_grad and construct_div on five species, the channel gas and the
   electrolyte-face gas as external boundary values, BlockLayout and newton with an exact Jacobian). To the paper it
-  adds the comparison of the two cases along the channel, the cap from the printed efficiency, two further limits, the
-  equilibrium constants implied by Table I and the origin of the pressure rise. No measurement and no new physics.
+  adds the comparison of the current delivered up to each position by the two cases, the cap from the printed
+  efficiency, two further limits, the equilibrium constants implied by Table I and the origin of the pressure rise.
+  No measurement and no new physics.
 
 agreement: >
   The channel gives an efficiency of 39.26 <!-- claim: c5_eff --> % against the printed 39.2 %. The kinetic species
   curves of Fig. 8 are followed within 0.0034 <!-- claim: c7_species --> (rms), the current within 0.021
   <!-- claim: r3_i_rms --> A/cm2 and the pressure rise of Fig. 6 within 0.28 <!-- claim: c6_dp --> kPa. These are model
-  curves, and the sticking and leakage readings were chosen because the curves follow them.
+  curves, and the sticking and leakage readings were chosen because the drawn H₂, H₂O, CO₂, CO and
+  potential curves follow them.
 
 caveats: >
-  There are no measurements of the reforming cell, so the page tests neither the mechanism nor the model for it. Binary
-  diffusivities, viscosity, thermochemistry and the sticking factor are not printed and are CHOSEN. The largest excess of
-  equilibrium over the kinetics depends on the catalyst area, and a refit with diffusivities 0.52 <!-- claim: c13_d -->
-  times as large hides it in the current, but the computed curves of Fig. 4 exclude that factor for the paper's cell. Coke and nickel oxide are outside the model.
+  There are no measurements of the reforming cell, so the page tests neither the mechanism nor the model for it.
+  Binary diffusivities, viscosity, thermochemistry and the sticking factor are not printed and are CHOSEN. The largest
+  excess of equilibrium over the kinetics depends on the catalyst area, and a refit of the exchange constants and of
+  the diffusivities (0.52 <!-- claim: c13_d --> times) hides it in the current, but the computed curves of Fig. 4
+  exclude that refit for the paper's cell. Coke and nickel oxide are outside the model.

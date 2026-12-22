@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Zhu et al. (2005): what the reforming kinetics are worth in a solid-oxide fuel cell anode"
-# description: "A solid-oxide fuel cell anode with 42 elementary surface steps on nickel, dusty-gas transport and a 5 cm fuel channel, rebuilt from the paper. Elementary kinetics and equilibrated reforming give nearly the same total current there because the fuel is almost used up; up to halfway along the channel, equilibrium delivers a tenth more."
+# description: "A solid-oxide fuel cell anode with 42 elementary surface steps on nickel, dusty-gas transport and a 5 cm fuel channel, rebuilt from the paper. Elementary kinetics and equilibrated reforming give nearly the same total current there (800 °C, 0.5 V) because the fuel is almost used up; over the first half of the channel equilibrium delivers a tenth more."
 # categories: [sec:J, struct:S2, struct:S3, struct:S9, struct:S10, tier:T1, data:tier6]
 # date: 2026-12-22
 # ---
@@ -31,13 +31,17 @@
 # reactions, dusty-gas transport and a 5 cm fuel channel, and compare it with a limit in which reforming and
 # water-gas shift are so fast that the gas is in chemical equilibrium everywhere in the anode ("equilibrium" below).
 #
-# **Zhu et al. find the cell performance "quite similar" with 42 elementary steps and with reforming at equilibrium
-# (800 °C, 0.5 V, 5 cm channel). The reason is that the fuel runs out: their efficiency of 39.2 % already uses about
-# 95 % of the charge in the fuel, so 5.4 % is the most that faster reforming can add. In a channel of half that length
-# the kinetics count: up to 2.4 cm, equilibrium delivers 1.10 times the current, both on the curves drawn in the
-# paper's Fig. 8 and in this page's model. The number depends on the nickel surface area: it is 1.07 with twice the
-# printed area and 1.16 with half of it. The authors say themselves that the fuel is mostly consumed at the exit and
-# that the local profiles differ; the page adds the numbers.**
+# **In a solid-oxide fuel cell that reforms methane inside its nickel anode, Zhu et al. find the cell performance "quite
+# similar" whether reforming and water-gas shift follow 42 elementary steps (single reactions on the nickel surface,
+# each with its own rate) or are so fast that the gas is at chemical equilibrium everywhere in the anode (feed 66 % H₂,
+# 22 % CO, 12 % CH₄; 800 °C, 0.5 V, 5 cm channel). The reason is that the fuel runs out: their efficiency of 39.2 %
+# already means a fuel utilisation (the share of the charge in the fuel that becomes current) of about 95 %, so faster
+# reforming can add at most 5.4 % more current. Over the first 2.4 cm of the same channel the kinetics do count:
+# equilibrium delivers 1.10 times the current of the 42 steps, both on the curves drawn in the paper's Fig. 8 and in
+# this page's model. That is the largest ratio along the channel; it depends on the nickel surface area, and in the
+# model the largest ratio is 1.07 with twice the printed area and 1.16 with half of it. The authors say themselves that
+# equilibrium gives more current upstream and less downstream and that the fuel is mostly consumed at the exit (pp.
+# A2436-A2437); the page adds the numbers.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -105,7 +109,7 @@ def say(text, **v):
 # (Eqs. 52-53), and conclude: "In spite of the local differences, the cell performance integrated over the entire
 # channel is quite similar for the two cases" (p. A2437). They also write that at the exit the current density is low
 # "because the fuel has been mostly consumed" (p. A2436). The page puts the two statements together. When nearly
-# all fuel is converted, every model that converts it gives the same total current. The value of the kinetics must
+# all fuel is converted, every model that converts it gives nearly the same total current. The value of the kinetics must
 # be looked for before the fuel runs out.
 #
 # There are no measurements for this reforming cell. Figs. 5, 6 and 8 are model curves. The cell data in the paper
@@ -151,9 +155,9 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# Printed, and used as printed: Table I (p. A2430), Table II (p. A2435), the electrochemical constants of p. A2434,
-# the channel of pp. A2435-A2436 (5 cm, 1 mm², $P_e$ = 1.2 mm; 66 % H₂, 22 % CO, 12 % CH₄ at 30 cm/s, 800 °C, 1 atm).
-# They are listed in `model.py`.
+# Printed, and used as printed apart from the sticking factor and the O₂ steps below: Table I (p. A2430), Table II (p.
+# A2435), the electrochemical constants of p. A2434, the channel of pp. A2435-A2436 (5 cm, 1 mm², $P_e$ = 1.2 mm; 66 %
+# H₂, 22 % CO, 12 % CH₄ at 30 cm/s, 800 °C, 1 atm). They are listed in `model.py`.
 #
 # **CHOSEN by the page, because the paper does not print them:**
 #
@@ -163,8 +167,8 @@ def say(text, **v):
 # - gas viscosity 4e-4 g/(cm s); oxygen at 0.21 atm, uniform;
 # - standard potential, equilibrium constants and heats of oxidation from the NIST rows of page `D3.8`, at 800 °C;
 # - sticking coefficients $\gamma$ of Table I used as $\gamma/(1-\gamma/2)$, the usual correction for a surface that
-#   removes a sizeable part of the molecules that hit it. The paper does not mention this factor. The drawn curves of
-#   Fig. 8 follow it (R3), and both readings are run;
+#   removes a sizeable part of the molecules that hit it. The paper does not mention this factor. The drawn H₂,
+#   H₂O, CO₂ and CO curves of Fig. 8 follow it (R3), and both readings are run;
 # - the leakage term of Eq. 49 acts in the channel (the curves of Fig. 6 follow it);
 # - equilibrium by the two laws of Eqs. 52-53 with NIST constants; where the page imposes it by fast rates, the rate
 #   constant is 0.1 mol/(cm² s atm²);
@@ -174,7 +178,7 @@ def say(text, **v):
 #
 # The acceptance windows below were set before the page was run, but after planning runs of the same model had shown
 # the values. They separate the readings tested here; they are not blind predictions. Two readings, the sticking factor
-# and the leakage in the channel, were chosen because the drawn curves follow them.
+# and the leakage in the channel, were chosen because the drawn H₂, H₂O, CO₂, CO and potential curves follow them.
 #
 # The refit with free diffusivities was added after the first run. Its two windows (methane off by more than 0.02, end
 # points of Fig. 4 below 0.7 of the drawn ones) were set with the value known, and so was the bound 1e-5 on the
@@ -182,7 +186,7 @@ def say(text, **v):
 #
 # **Assumptions of the paper kept here:** only H₂ gives charge; uniform temperature and pressure in the channel; no
 # coke and no nickel oxide. The paper chooses conditions where coking is not a primary concern (p. A2433); the page
-# has no carbon phase and tests nothing about it.
+# has no carbon phase and draws no conclusion about coking (the check table gives the feed a graphite activity above 1).
 
 # %%
 print("cell (Table II):", M.TABLE_II)
@@ -245,8 +249,7 @@ for name in ("zhu2005-fig8-current.csv", "zhu2005-fig8-species-kinetic.csv", "zh
 # - The electrolyte-face gas has its own five equations (Eq. 18), and the current follows from the cell voltage.
 # - The 13 coverages are local unknowns: every cell solves its own steady surface balance, started from the last
 #   solution. Their derivatives with respect to the gas follow from the implicit function theorem, so the Jacobian
-#   given to `newton` is exact. It must be: the pressures of trace species are far smaller than the fixed step of a
-#   numerical Jacobian.
+#   given to `newton` is exact.
 #
 # `scipy.integrate.solve_ivp` marches the channel, with an anode solve at every station (relative tolerance 1e-6).
 #
@@ -254,7 +257,7 @@ for name in ("zhu2005-fig8-current.csv", "zhu2005-fig8-species-kinetic.csv", "zh
 # discretisation. The limits (equilibrium, shift equilibrium with frozen methane, no reaction) need no boundary-value
 # solve: without net surface production of an element its flux is constant, so $c(y)$ follows from an initial-value
 # problem, and the channel gas depends on the charge passed only. The routes share the constitutive laws and the
-# mechanism of `model.py`; the check table shares neither.
+# mechanism of `model.py`; the check table shares no code, but the same equations and chosen inputs.
 
 # %%
 _t = time.time()
@@ -322,7 +325,8 @@ say("Eq. 41 gives <<n>> of the 4 printed numbers. The closest call is p* at 900 
     "printed 4.9 with <<r:.3f>> atm to spare.\n\n"
     "Five of the six internal loops of Table I close within <<c:.1e>>. The sixth, through HCO (steps 25/26, 33/34, "
     "19/20 and 23/24), gives <<h:.3f>>.\n\n"
-    "The forward and reverse constants also imply equilibrium constants. Relative to NIST at 800 °C they are "
+    "The forward and reverse constants also imply equilibrium constants. The paper says that the reverse constants are "
+    "computed for thermodynamic consistency (p. A2433). Relative to NIST at 800 °C they are "
     "<<a:.2f>> for reforming, <<b:.2f>> for shift and <<d:.2f>> for hydrogen oxidation with the sticking factor, and "
     "<<ap:.2f>>, <<bp:.2f>> and <<dp:.2f>> with the coefficients as printed. The kinetic case therefore relaxes to a "
     "slightly different equilibrium than the equilibrium case; R4 shows what this changes.",
@@ -424,7 +428,7 @@ def feed_gap(ch4):
 
 
 B["c4_gap"] = feed_gap(0.6)
-say("**Without any fitted number the channel gives an efficiency of <<e:.2f>> %; the paper prints 39.2 %.** With the heats "
+say("**With no number fitted by the page the channel gives an efficiency of <<e:.2f>> %; the paper prints 39.2 %.** With the heats "
     "of oxidation at 25 °C instead of 800 °C it is <<e25:.2f>> %, just outside the window of 0.5 points set for this "
     "comparison. Changing one reading at a time (sticking, diffusivities ±15 %, leakage) gives <<lo:.2f>> to <<hi:.2f>> "
     "%. The test is weak: all fuel used would give <<cap:.1f>> %. The exit current is <<ix:.2f>> A/cm² (printed: about "
@@ -527,7 +531,8 @@ B["r4_u_none"] = stream.utilisation(ref["none"].charge(5.0))
 B["r4_u_shift"] = stream.utilisation(ref["shift"].charge(5.0))
 say("**The cap (the paper's numbers and NIST heats of oxidation).** The feed carries <<q:.3f>> A. An efficiency "
     "between 39.15 and 39.25 % uses <<ul:.3f>> to <<uh:.3f>> of it (heats of oxidation at 25 °C and at 800 °C). No anode model can add more than "
-    "<<cl:.1f>> to <<ch:.2f>> %.\n\n"
+    "<<cl:.1f>> to <<ch:.2f>> %. The paper itself notes that some H₂ is left in the exhaust, so the efficiency is a bit "
+    "lower than the roughly 40 % of its Fig. 7 (p. A2437).\n\n"
     "**The drawn curves (no model).** Integrating the two current curves of Fig. 8, equilibrium has delivered "
     "<<dp:.3f>> times the kinetic charge at <<dx:.2f>> cm, where the kinetic case has used <<du:.0%>> of the fuel "
     "charge, and <<de:.3f>> times at the exit.\n\n"
@@ -535,7 +540,9 @@ say("**The cap (the paper's numbers and NIST heats of oxidation).** The feed car
     "and is <<e:.4f>> at the exit. The kinetic run uses <<uk:.3f>> of the charge in 5 cm, the equilibrium run "
     "<<ue:.3f>>.\n\n"
     "The local current densities behave differently: their ratio is largest, <<lp:.3f>>, at <<lx:.2f>> cm, passes 1 at "
-    "<<l1:.2f>> cm and is <<le:.2f>> at the exit, where the equilibrium case has less fuel left.\n\n"
+    "<<l1:.2f>> cm and is <<le:.2f>> at the exit, where the equilibrium case has less fuel left. The paper "
+    "already says that the equilibrium current is higher upstream and lower downstream, because of the higher H₂ and CO "
+    "concentrations near the entrance (p. A2437).\n\n"
     "For scale: without any reaction in the anode 5 cm use <<un:.3f>> of the charge (at most the hydrogen of the feed), "
     "and with shift equilibrium but frozen methane <<us:.3f>>.",
     q=stream.charge, ul=B["u_low"], uh=B["u_high"], cl=100 * B["c10_low"], ch=100 * B["c10_high"], dp=B["c9_peak"],
@@ -595,8 +602,8 @@ def area_flip(key, level):
 B["flip_peak"], B["flip_exit"] = area_flip("peak", 1.08), area_flip("exit", 1.05)
 FLIP = [M.channel_case(make_cell, DATA, limit=eq, area_scale=B[k]) for k in ("flip_peak", "flip_exit")]
 TIMES["own K and catalyst area"] = time.time() - _t
-say("Over the <<n>> readings of unprinted inputs and the two exchange constants (halved and doubled, although printed) "
-    "in the table above, and with Table I's own equilibrium constants in the equilibrium case (<<ok:.3f>>, exit "
+say("Over the <<n>> readings in the table above that keep the catalyst area (unprinted inputs, and the two exchange "
+    "constants halved and doubled, although printed), and with Table I's own equilibrium constants in the equilibrium case (<<ok:.3f>>, exit "
     "<<oe:.3f>>), the maximum lies between <<a:.3f>> and <<b:.3f>> and the exit ratio between <<c:.3f>> and <<d:.3f>>. "
     "The inconsistency of R1 thus moves the headline by about one percentage point at the maximum and by <<do:.1f>> at the "
     "exit.\n\n"
@@ -645,24 +652,25 @@ def refitted_ends(d_scale):
 B.update(refitted_ends(fit3[2]))
 CASES["refitted diffusivities"] = M.channel_case(make_cell, DATA, d_scale=fit3[2])
 B["c13_both"] = CASES["refitted diffusivities"]["peak"]
-assert fit2[0] > 100
+assert fit2[0] > 100 and fit3[0] > 100
 TIMES["refits"] = time.time() - _t
 say("**Can other constants hide the difference?** Fitted to the kinetic current profile, the equilibrium case with free "
     "exchange constants $i^*_{H_2}$ and $i^*_{O_2}$ goes from <<b:.3f>> to <<a:.3f>> A/cm² (rms; reading error of the "
-    "figure 0.02), so two electrochemical constants cannot do it. The constant $i^*_{H_2}$ grows to more than 100 "
+    "figure 0.02), so the two exchange constants cannot do it. The constant $i^*_{H_2}$ grows to more than 100 "
     "times its value (here <<h:.0f>>) and is not determined: the anode overpotential no longer matters there.\n\n"
-    "**With the diffusivities free as well they can, but the paper's own Fig. 4 excludes it.** With diffusivities "
-    "<<d:.2f>> times the Fuller values the equilibrium case follows the kinetic current to <<t:.3f>> A/cm², within the "
+    "**With the diffusivities free as well they can, but the paper's own Fig. 4 excludes it.** With both exchange "
+    "constants refitted as well ($i^*_{H_2}$ more than 100 times its value, $i^*_{O_2}$ <<o3:.2f>> times) and "
+    "diffusivities <<d:.2f>> times the Fuller values the equilibrium case follows the kinetic current to <<t:.3f>> A/cm², within the "
     "reading error, and the excess is gone (largest ratio <<p3:.3f>>, exit <<e3:.3f>>). With these constants the computed "
     "curves of Fig. 4 would end at <<f25:.2f>> and <<f50:.2f>> A/cm² (25 and 50 % H₂) instead of the drawn <<d25>> and "
     "<<d50>>, and the paper uses the \"physical and electrochemical parameters of this MEA model\" for the channel too "
     "(p. A2435). The refitted case also misses the methane in the channel by <<m:.3f>> (rms mole fraction; reading error "
     "0.003). With the factor <<d:.2f>> in both cases the largest ratio is <<both:.3f>>.\n\n"
-    "For a real cell the question is more open: the measured curves in the upper panel of Fig. 4 end at lower currents "
+    "For a real cell the question is more open: the diluted-hydrogen curves measured in the upper panel of Fig. 4 end at lower currents "
     "than the computed ones (about <<m0>> A/cm² at 20 % H₂, read by eye; the model gives <<m1:.2f>> with the Fuller values "
     "and <<m2:.2f>> with <<d:.2f>> times these). A measured current profile alone therefore identifies the reforming "
     "model only when the diffusivities are known independently.",
-    b=B["c13_before"], a=B["c13_after"], h=fit2[0], d=fit3[2], t=B["c13_three"], p3=B["c13_peak3"], e3=B["c13_exit3"],
+    b=B["c13_before"], a=B["c13_after"], h=fit2[0], o3=fit3[1], d=fit3[2], t=B["c13_three"], p3=B["c13_peak3"], e3=B["c13_exit3"],
     m=B["c13_ch4"], f25=B["c13_f25"], f50=B["c13_f50"], d25=drawn4[0], d50=drawn4[1], both=B["c13_both"],
     m0=MEASURED_END[2], m1=B["r2_m20"], m2=B["c13_m20"])
 
@@ -707,11 +715,12 @@ B["r5_share_0"], B["r5_share_4"] = half_shares()
 say("In the channel gas the reforming quotient reaches <<q:.4f>> of its equilibrium constant between 0.5 and 5 cm, "
     "and falls along the channel; inside the anode it stays below <<qi:.4f>> at ten stations. The shift "
     "reaction is close to equilibrium in comparison, between <<w0:.2f>> and <<w1:.2f>>. So methane reforms almost "
-    "irreversibly, and its rate matters as long as there is methane.\n\n"
+    "irreversibly, and its rate matters as long as there is methane. The paper says that reforming persists until CH₄ and CO "
+    "are largely consumed by about 3 cm (p. A2436).\n\n"
     "At the test gas the consumption is first order in methane (<<o:.4f>>) and <<c:.0%>> controlled by one pair of steps, "
     "the dissociation of adsorbed methane (27 and 28).\n\n"
-    "The reaction uses the whole thickness: the half of the anode next to the channel consumes <<s0:.0%>> of the "
-    "methane at the inlet and <<s4:.0%>> at 4 cm.",
+    "The reaction uses the whole thickness: the half of the anode next to the channel accounts for <<s0:.0%>> of "
+    "the anode's methane consumption at the inlet and <<s4:.0%>> at 4 cm.",
     q=B["c11_max"], qi=np.ceil(inside * 1e4) / 1e4, w0=q_wgs.min(), w1=q_wgs.max(), o=B["c12_order"],
     c=B["c12_control"], s0=B["r5_share_0"], s4=B["r5_share_4"])
 
@@ -749,8 +758,8 @@ B["c14_h2"], B["c14_h2o"] = dp["dp_kpa_inlet_equal_dk_h2"], dp["dp_kpa_inlet_equ
 B["c14_base"], B["c14_no_reaction"] = dp["dp_kpa_inlet"], dp["dp_kpa_inlet_no_reaction"] / dp["dp_kpa_inlet"]
 B["c14_no_darcy"] = dp["dp_kpa_inlet_no_darcy"] / dp["dp_kpa_inlet"]
 say("At the inlet the rise is <<b:.2f>> kPa. If every species had the Knudsen coefficient of H₂ it would be <<h:.2f>> "
-    "kPa, with that of H₂O <<w:.2f>> kPa. **So the rise is Knudsen friction: at zero net molar flux heavy steam leaves "
-    "against light hydrogen.** Without surface reactions the rise is <<n:.1%>> larger, and without viscous flow "
+    "kPa, with that of H₂O <<w:.2f>> kPa. **So the rise is Knudsen friction: at the electrolyte, where the net molar flux is zero, "
+    "heavy steam leaves against light hydrogen.** Without surface reactions the rise is <<n:.1%>> larger, and without viscous flow "
     "<<d:.1%>> larger, so the pressure-driven flow relieves it a little.",
     b=B["c14_base"], h=B["c14_h2"], w=B["c14_h2o"], n=B["c14_no_reaction"] - 1, d=B["c14_no_darcy"] - 1)
 
@@ -786,7 +795,7 @@ say("The kinetic case gives <<k:.2f>> %. The equilibrium case gives <<n:.2f>> % 
 #
 # None of these checks uses the drawn curves.
 #
-# - 125 check values from a separate program, before the first result.
+# - 125 check values from a separate program.
 # - The finite-volume anode against collocation on n = 20, 40 and 80, with Richardson extrapolation.
 # - The finite-volume anode against the initial-value route, without reaction and with fast global reactions.
 # - The finite-volume channel against the collocation channel.
@@ -1191,16 +1200,18 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f
 for literal, name in (("1.10", "c8_peak"), ("2.4", "c8_x"), ("1.10", "c9_peak"), ("95 %", "u_low"),
                       ("5.4 %", "c10_high"), ("1.07", "as_twice_peak"), ("1.16", "as_half_peak")):
     claims.says(literal, name)
-assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "the most" holds after rounding
+assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "at most" holds after rounding
 
 # %% [markdown]
 # **What the page does not say.** That the mechanism is right for this cell: there are no measurements of it, and Fig. 4
 # cannot test it. That the paper is wrong: its conclusion holds for the 5 cm channel, and R1 is a property of a printed
-# table whose effect on the headline is small. That the authors used the sticking factor: the drawn curves follow it.
+# table whose effect on the headline is small. That the authors used the sticking factor: their drawn
+# H₂, H₂O, CO₂ and CO curves follow it.
 # That equilibrium always gives more current: near the exit its local current density is the lower one, and at 0.8 V the
 # order of the totals depends on the constants.
-# That a measured current alone would identify the reforming kinetics: a refit of the diffusivities can hide the
-# difference, and only Fig. 4 of the paper excludes that refit, for the paper's model.
+# That a measured current alone would identify the reforming kinetics: a refit of the exchange constants and
+# diffusivities can hide the difference in the current; for the paper's model the methane along the channel and Fig. 4
+# still show it.
 # That a 5 cm cell is typical. Anything about coke or nickel oxide.
 
 # %% [markdown]
@@ -1212,24 +1223,28 @@ assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "the most" holds af
 # `observed_orders` and `find_roots`. The dusty-gas inversion, the surface mechanism with its coverage solver and the
 # exact Jacobian are the page's own code, and SciPy marches the channel.
 #
-# To the paper the page adds the comparison along the channel, the cap from the printed efficiency, the two further
-# limits (shift only, no reaction), the equilibrium constants implied by Table I, and the origin of the pressure rise.
-# It adds no measurement and no new physics.
+# To the paper the page adds the comparison of the current delivered up to each position, the cap from the printed
+# efficiency, the two further limits (shift only, no reaction), the equilibrium constants implied by Table I, and the
+# origin of the pressure rise. It adds no measurement and no new physics.
 
 # %% [markdown]
 # ## Reuse
 #
-# - **Another feed, voltage or length:** set `model.FEED`, then `stream = FuelStream(cell)` and
+# - **Another feed, voltage or length:** set `model.FEED` (keep some H₂ or CO in it: the cold start fails on CH₄ and
+#   steam alone), then `stream = FuelStream(cell)` and
 #   `KineticChannel(AnodeFV(cell, SurfaceMechanism(), n), stream, e_cell, length)`.
-#   Before comparing two reforming models, compute the share of the fuel charge that is used. Above about 95 % the
-#   total current cannot tell them apart by more than a few per cent; compare a shorter channel or a higher flow, and
-#   measure the methane along the channel as well as the current.
-# - **Another mechanism:** `SurfaceMechanism` is written for the 13 surface species and step numbers of Table I. Another
-#   table needs its own `SURFACE`, `REACTIONS`, `LOOPS` and `table_equilibrium`, and the array size 13 replaced. Check
-#   the loops first: an inconsistent table has its own equilibrium.
+#   Before comparing two reforming models, compute the share of the fuel charge that each uses. When both use above
+#   about 95 %, the total current cannot tell them apart by more than about 5 %; compare a shorter channel or a higher
+#   flow, and measure the methane along the channel as well as the current.
+# - **Another mechanism:** `SurfaceMechanism` is written for the 13 surface species of Table I and leaves out steps 3 and 4
+#   (the O₂ steps) by number. Another table needs its own `SURFACE`, `REACTIONS`, `LOOPS` and `table_equilibrium`, that
+#   exclusion changed and the array size 13 replaced. Check the loops and the implied equilibrium constants against
+#   thermochemistry first: a table has its own equilibrium.
 # - **Dusty gas in another layer:** `Cell.flux` returns fluxes and exact derivatives for five species; page `A4.3` has the
 #   same transport in a catalyst pellet with global kinetics, page `D3.1` the reforming tube.
-# - `limit_anode` and `LimitChannel` give the equilibrium case without a boundary-value problem.
+# - `limit_anode` and `LimitChannel` give the equilibrium case without a boundary-value problem, for a feed with carbon.
+#   Their `"none"` mode needs H₂ in the feed; `"shift"` needs CH₄, CO or CO₂, and H₂ or the CO and steam that make it.
+#   Other feeds raise an error.
 # - Related: `J3.1` (Butler-Volmer kinetics), `J3.6` (membrane fuel cell), `A4.5` (diffusivities), `D3.8`
 #   (thermochemistry).
 

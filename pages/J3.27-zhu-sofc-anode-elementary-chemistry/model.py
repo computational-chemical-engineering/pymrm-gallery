@@ -780,9 +780,12 @@ def integrate_limit(cell, u0, i, mode, steps=16):
 def limit_anode(cell, u0, e_cell, mode, guess=None, steps=16):
     """Currents at the voltage ``e_cell`` for a batch of channel gases ``u0``, by safeguarded Newton.
 
-    Returns the currents and the pressures at the electrolyte, shapes ``(m,)`` and ``(m, 5)``.
+    Returns the currents and the pressures at the electrolyte, shapes ``(m,)`` and ``(m, 5)``. The mode "none" needs H2
+    in the gas and the other modes need all five species; another gas raises ``ValueError``.
     """
     u0 = np.atleast_2d(u0)
+    if not (u0[:, 0] > 0).all() or (mode != "none" and not (u0 > 0).all()):
+        raise ValueError(f'the "{mode}" limit needs {"H2" if mode == "none" else "all five species"} in the gas')
     low, high = np.zeros(len(u0)), np.full(len(u0), 20.0)
     i = np.full(len(u0), 0.5) if guess is None else np.array(guess, float)
     for _ in range(80):
@@ -877,7 +880,8 @@ class LimitChannel:
     """The channel for equilibrated reforming, equilibrated shift or no reaction.
 
     The channel gas is then a function of the charge q alone, so dq/dx = i(q) and x is the integral of dq/i. The
-    currents come from :func:`limit_anode` at Chebyshev points of geometrically graded panels in q.
+    currents come from :func:`limit_anode` at Chebyshev points of geometrically graded panels in q. A feed without the
+    species that the case needs raises ``ValueError``.
     """
 
     EDGES = np.r_[0, 0.02, 0.06, 0.12, 0.2, 0.32, 0.48, 0.64, 1 - 0.7 ** np.arange(4, 26)]
@@ -887,6 +891,12 @@ class LimitChannel:
         self.cell, self.stream, self.mode, self.e_cell, self.length = cell, stream, mode, e_cell, length
         self.ln_k = cell.thermo.ln_k() if ln_k is None else ln_k
         self.steps = steps
+        if mode != "none" and not ELEMENTS[0] @ FEED > 0:
+            raise ValueError(f'the "{mode}" limit needs carbon in the feed; use "none" for H2 and steam')
+        if mode == "shift" and not (FEED[1] > 0 and FEED[3] + FEED[4] > 0):
+            raise ValueError('the "shift" limit needs CH4, and CO or CO2, in the feed')
+        if not self.gas(0.0)[0, 0] > 1e-12:
+            raise ValueError(f'the "{mode}" limit needs H2 in the feed' + ', or CO with steam' * (mode == "shift"))
         # the charge at which the open-circuit voltage has fallen to the cell voltage
         def open_circuit(share):
             return cell.voltage(0.0, self.gas(share * stream.charge / stream.P_e)[0])[0] - e_cell

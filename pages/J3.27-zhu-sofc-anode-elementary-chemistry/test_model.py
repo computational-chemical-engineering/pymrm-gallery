@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -39,6 +40,20 @@ def test_anode_against_collocation():
     assert abs(a["i"] / _check("i_kin_test") - 1) < 1e-5
     flux = a["flux"] @ M.ELEMENTS.T * 2 * M.F * cell.ct / a["i"]
     assert np.abs(flux - [0, 0, -1]).max() < 1e-9
+
+
+def test_limits_refuse_feeds_without_a_solution(monkeypatch):
+    """The limiting cases raise a clear error for a feed without the species they need."""
+    cell = _cell()
+    cases = (("shift", [0.97, 0, 0.03, 0, 0], "carbon"), ("equilibrium", [0.97, 0, 0.03, 0, 0], "carbon"),
+             ("shift", [0, 0.5, 0, 0.5, 0], "H2"), ("shift", [0.5, 0, 0, 0, 0.5], "CH4"),
+             ("none", [0, 1 / 3, 2 / 3, 0, 0], "H2"))
+    for mode, feed, word in cases:
+        monkeypatch.setattr(M, "FEED", np.array(feed, float))
+        with pytest.raises(ValueError, match=f"needs {word}"):
+            M.LimitChannel(cell, M.FuelStream(cell), mode)
+    with pytest.raises(ValueError, match="needs all five"):
+        M.limit_anode(cell, np.array([0.97, 0, 0.03, 0, 0]), 0.5, "shift")
 
 
 def test_stored_claim():
