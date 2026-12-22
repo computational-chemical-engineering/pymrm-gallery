@@ -8647,8 +8647,8 @@ models:
       its typical operating points, and follows a particle whose shells grow at their own rates. Whether growth
       reduces the diffusion resistance from the start depends on how the particle grows: at the lowest pore
       diffusivity of Table I a 60 um propylene slurry particle whose shells grow at their own rates first loses
-      between a quarter and three eighths of its rate if it shows about 1000 g/(g cat h) observed, and about two
-      thirds if it shows 4000, the range covering the transport terms kept (quasi-steady, storage, film, an estimated monomer flow). The growth
+      between a quarter and three eighths of its rate if it shows about 1000 g/(g cat h), and about two
+      thirds if it shows 4000 (both by Eq. 42, without the film), the range covering the transport terms kept (quasi-steady, storage, film, an estimated monomer flow). The growth
       balance is the page's own.
     section: J
     status: planned
