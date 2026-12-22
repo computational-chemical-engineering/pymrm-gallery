@@ -1,26 +1,27 @@
 id: D3.11
 section: D
-title: Ammonia converter instability and load flexibility
 catalog_reference: Morud & Skogestad, AIChE Journal 44 (1998)
 priority: P2
 tier: T1
-structures: S2+S4+S10
 status: unclaimed
+title: "Morud and Skogestad (1998): an ammonia converter that oscillates before it goes out"
+source_decision: 'BUILD. DECIDED BY THE PLANNER 2026-12-22 FROM PAGE IMAGES (300 AND 400 PPI). ORIGIN READ IN FULL (AICHE J 44(4)
+  888-895, PAGE = PDF + 887). ALL EQUATIONS AND CONSTANTS PRINTED (EQS. 1-9, APPENDIX P. 895). NOT PRINTED: BOUNDARY CONDITIONS,
+  MOLE-FRACTION CONVERSION, GAS CONSTANT, EXTINCTION PRESSURE (LEDGER X1-X6). FAHR 2023 NOT USED. NOTHING MISSING ON DISK.'
+structures: [S4, S10]
 reference:
   authors:
   - Morud, J. C.
   - Skogestad, S.
   year: 1998
   title: Analysis of instability in an industrial ammonia reactor
-  container: AIChE Journal 44 888-895
+  container: AIChE Journal 44(4) 888-895
   doi: 10.1002/aic.690440414
 paper:
-  on_disk: [Morud1998-analysis-instability-industrial-ammonia-reactor-AIChEJ44-888.pdf, Fahr2023-design-thermodynamic-analysis-large-scale-ChemEngJ471-144612.pdf]
+  on_disk: [Morud1998-analysis-instability-industrial-ammonia-reactor-AIChEJ44-888.pdf]
   open_access: false
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-22'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'rho_cat is divided out twice in print (Eq. 7 and the text below Eq. 9); once is right. The printed eigenvalues and gains follow
+  from the rate at the upstream composition, not from Eq. 3 as printed (inference). Images of Figs. 9 and 10 are exchanged.'
+updated: '2026-12-22'
