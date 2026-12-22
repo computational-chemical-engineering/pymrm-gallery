@@ -530,7 +530,7 @@
       "value": 2.432866352819474e-09,
       "max": 1e-07,
       "basis": "identity",
-      "note": "the same at Newton tolerance 1e-10; round-off floor"
+      "note": "the same at Newton tolerance 1e-10; not set by the tolerance"
     },
     "regularisation_dV": {
       "kind": "bound",

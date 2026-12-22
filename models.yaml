@@ -7668,8 +7668,8 @@ models:
       The polymer-electrolyte fuel cell of Bernardi and Verbrugge with a saturated membrane, where water is driven
       by pressure and by the potential gradient. The page solves the printed model with its two catalyst layers and tests
       the paper's explicit formula for the water velocity, which treats these layers as interfaces. It measures how far
-      the layers move the range of current that needs no external water, shows that the water flux does not depend
-      on the electrode kinetics while both gases are used up inside their layers, and gives the equivalent membrane thickness that repairs the formula.
+      the layers move the range of current that needs no external water, shows that the water flux is independent of the rate constants and the oxygen order to a fraction 0.0000093 <!-- claim: c13_change -->
+      while both gases are used up inside their layers, and gives the equivalent membrane thickness with which the formula follows the full model to within a fraction 0.0040 <!-- claim: c11_worst --> at the base case.
     section: J
     status: planned
     tier: T1

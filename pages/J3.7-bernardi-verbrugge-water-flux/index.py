@@ -138,7 +138,7 @@ T_START = time.time()
 # $$\frac{k_P}{\mu}\left[p(L_3)-p(0)\right]=\frac{k_\Phi c_fF}{\mu\kappa}J\left(l_m+\frac{\theta_al_c}{\epsilon_m}+\frac{\theta_cl_c}{\epsilon_m}\right)
 # -(1+\beta)\left[q\left(l_m+\frac{2l_c}{\epsilon_m}\right)+w(1-\theta_c)\frac{l_c}{\epsilon_m}\right]$$
 #
-# This is exact for the model. For $\theta_a=\theta_c=1$ it is Eq. A-11 with $l_m$ replaced by $l_m+2l_c/\epsilon_m$.
+# This is exact for the model once $\theta_a$ and $\theta_c$ are known. For $\theta_a=\theta_c=1$ it is Eq. A-11 with $l_m$ replaced by $l_m+2l_c/\epsilon_m$.
 # Moments of the two gas balances close it without kinetics: if each gas is used up inside its layer,
 # $J(1-\theta_a)l_c=2F\epsilon_mD_{H_2}c_{H_2}^{sat}$ and $J(1-\theta_c)l_c=4F\epsilon_mD_{O_2}c_{O_2}^{sat}$ (convection of dissolved gas dropped).
 # No rate constant and no reaction order appears.
@@ -262,15 +262,15 @@ print(f"every solve of the full model converged from its one start (here {len(_i
 display(Markdown(f"""
 **In the printed model at its base case, one of the two assumptions of Appendix A is minor and the other is not. The cathode vapour
 flux varies by at most {100 * B['c15_variation']:.2f} %, at the limiting current, within the printed "less than 1%", and taking it
-constant moves the three reversal currents by a fraction {B['c15_edge']:.1e}. But the catalyst layers do not vanish. Each
+constant moves the three reversal currents by at most a fraction {B['c15_edge']:.1e}. But the catalyst layers do not vanish. Each
 {1e4 * P.l_c:.0f} µm layer holds {100 * P.eps_m:.0f} % membrane, so for water and current it counts as $l_c/\\epsilon_m$ =
 {1e4 * M.equivalent(P):.0f} µm of membrane, against {1e4 * P.l_m:.0f} µm for the membrane itself. Solved with its layers, the model moves
 the upper end of the current range that needs no external water from {B['edge_a11_hi']:.0f} to {B['edge_full_hi']:.0f} mA/cm² and the
 lower end from {B['edge_a11_lo']:.0f} to {B['edge_full_lo']:.0f} mA/cm² (the paper prints "approximately 150 and 550"). The levels drawn
 in the paper's Fig. 9 (DIGITISED) follow the formula (rms {B['c2_rms']:.3f}, largest gap {B['c2_max']:.3f}, {B['c2_within']} of 9 within the reading error of
 {M.READING_FIG9}, in 1e-5 cm/s), not the full equations ({B['read_full']:.3f}). The full model shares a property the paper prints for its formula,
-"independent of the electrochemical reaction rate characteristics" (p. 2489): its water flux does not depend on the kinetics while both gases
-are used up inside their layers (checked from 0.05 to 1 A/cm²). With $l_m+2l_c/\\epsilon_m$ in place of $l_m$ the formula gives the three
+"independent of the electrochemical reaction rate characteristics" (p. 2489): its water flux changes by at most a fraction {B['c13_change']:.1e} under tenfold and hundredfold changes of the rate constants and a change of the
+oxygen order, while both gases are used up inside their layers (checked from 0.05 to 1 A/cm²). With $l_m+2l_c/\\epsilon_m$ in place of $l_m$ the formula gives the three
 currents at which the water reverses in the full model to {100 * B['c11_worst']:.2f} %.**
 
 These currents rest on the authors' fitted $k_P$ and on the printed porosity correction. If the transport coefficients of the layers fell as
@@ -355,7 +355,7 @@ The paper speaks of the back pressure "at the membrane/cathode interface" (p. 24
 | Eq. A-11 as printed | {B['read_printed']:.3f} |
 
 Of these five readings the corrected Eq. A-11 is the closest: it follows the levels but does not reach all of them within the reading error. The layers that fit the nine levels best, with
-all the current at the outer face, are {B['c2_best_layer']:.2f} µm of membrane each, that is none, against {1e4 * M.equivalent(P):.0f} µm for the printed layers (rms {B['c2_layer_rms']:.2f}). The second one also contradicts Fig. 7 (p. 2485), where oxygen is used up
+all the current at the outer face, are {B['c2_best_layer']:.2f} µm of membrane each, that is none, against {1e4 * M.equivalent(P):.0f} µm for the printed layers (rms {B['c2_layer_rms']:.2f}). The reading with all reaction at the membrane side (second row) also contradicts Fig. 7 (p. 2485), where oxygen is used up
 at the diffuser side. The page takes the full printed equations as "the model", because $\\epsilon_m^c$ is printed in Fig. 2 and Eq. 16 and
 $l_c$ in Table I.
 
@@ -405,7 +405,7 @@ standing in for the full model. The two chamber pressures, printed as 5 and 3 at
 {_tabE}
 
 - **The layers move each edge by more than 10 % (CHOSEN threshold).** At equal rounding of the inputs the smallest shift is
-  {100 * abs(B['c7_largest_lo']):.1f} %, so rounding cannot remove the effect; for the lower edge that verdict would change at a threshold above this value.
+  {100 * abs(B['c7_largest_lo']):.1f} %, so half-unit rounding of these 14 inputs does not remove the effect; for the lower edge that verdict would change at a threshold above this value.
 - **Pressures.** With half an atmosphere on both chamber pressures added to the corner inputs ({PRESS['p_corners']} corners) the smallest shifts are
   {100 * PRESS['p_largest_lo']:.1f} %, {100 * PRESS['p_largest_mem']:.1f} % and {100 * PRESS['p_largest_hi']:.1f} % (lower end, membrane zero, upper end), so the verdict stays. The
   count of the next item falls to 2 of 3 at a pressure difference of {PRESS['c8_flip_dp']:.3f} atm instead of {P.p_plus - P.p_minus:.0f}.
@@ -495,8 +495,8 @@ $k_P$, $k_\\Phi$ and $k^d_{{P,s}}$ one at a time moves $V$ at 1 A/cm² by at mos
 
 ### Why this page does not rest on the 1991 half cell
 
-The authors' 1991 paper (AIChE J. 37, 1151) models the cathode alone and prints a range of "approximately" 125 to 175 mA/cm² (p. 1162) for water leaving on both sides;
-the membrane flux vanishes at the upper end of that range. From its Tables 2 to 4 the two ends are, in mA/cm² (lower end: the cathode side starts to give water; upper end: the
+The authors' 1991 paper (AIChE J. 37, 1151) models a half cell (membrane and cathode, no anode) and prints a range of "approximately" 125 to 175 mA/cm² (p. 1162) for water leaving on both sides;
+the page reads the upper end of that range as the current at which the membrane flux vanishes. From its Tables 2 to 4 the two ends are, in mA/cm² (lower end: the cathode side starts to give water; upper end: the
 membrane flux vanishes), for the fitted and the estimated conductivity:
 
 | conductivity, S/cm | lower end | against 125 | upper end | against 175 |
@@ -533,9 +533,9 @@ the order against the collocation value is printed beside it. The last column co
 - **Two routes for the water flux.** Finite volumes against the closed form with layers and gas moments: largest relative difference {B['c3_gap']:.1e} over
   {len(M.J_PLAN)} currents, at the lowest one. The moments drop the convection of dissolved gas; the finite volumes do not.
 - **Eq. A-11 term by term** in the paper's signs equals the page's compact form (identity, below 1e-12; here {B['a11_identity']:.0e}).
-- **Balances** of water, charge, hydrogen and oxygen over the cell close below 1e-7 (identity; here {B['balance_gap']:.0e}). Tightening the Newton tolerance from
-  1e-7 to 1e-10 does not lower the gap (here {B['balance_gap_tight']:.0e}): it is a round-off floor of the face fluxes. The bound of 1e-7 was set after a first run.
-- **Jacobian** against central differences (`check_jacobian`): below 1e-4 (here {B['jacobian_error']:.0e}).
+- **Balances** of water, charge, hydrogen and oxygen over the cell at 0.4 A/cm² close below 1e-7 (identity; here {B['balance_gap']:.0e}). Tightening the Newton tolerance from
+  1e-7 to 1e-10 lowers the gap only from {B['balance_gap']:.0e} to {B['balance_gap_tight']:.0e}: it does not follow the solver tolerance. The bound of 1e-7 was set after a first run.
+- **Jacobian** against central differences (`check_jacobian`) at 0.4 A/cm², at the start of the Newton iteration: below 1e-4 (here {B['jacobian_error']:.0e}).
 - **Regularisation:** $d=10^{{-5}}$ instead of $10^{{-4}}$ moves $V$ by less than 1e-6 V (here {B['regularisation_dV']:.0e} V).
 """))
 
@@ -592,7 +592,7 @@ SPEC = [
                                     "fig3_rms_no_layer_drop", "bruggeman_lo", "bruggeman_hi")],
     ("a11_identity", "bound", dict(max=1e-12, basis="identity", note="Eq. A-11 term by term against the compact form")),
     ("balance_gap", "bound", dict(max=1e-7, basis="identity", note="water, charge, hydrogen, oxygen; set after a first run")),
-    ("balance_gap_tight", "bound", dict(max=1e-7, basis="identity", note="the same at Newton tolerance 1e-10; round-off floor")),
+    ("balance_gap_tight", "bound", dict(max=1e-7, basis="identity", note="the same at Newton tolerance 1e-10; not set by the tolerance")),
     ("regularisation_dV", "bound", dict(max=1e-6, basis="tolerance", note="V; d = 1e-5 against 1e-4")),
     ("jacobian_error", "bound", dict(max=1e-4, basis="tolerance", note="central differences")),
 ]
