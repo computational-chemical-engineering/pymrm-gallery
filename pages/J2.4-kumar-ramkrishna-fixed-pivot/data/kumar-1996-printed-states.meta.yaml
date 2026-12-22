@@ -1,0 +1,34 @@
+dataset_id: kumar-1996-printed-states
+title: "Kumar and Ramkrishna (1996), the printed (t, N(t)/N(0)) states of Figs. 3(b), 5, 6 and 7"
+status: complete
+source:
+  authors: ["Kumar, S.", "Ramkrishna, D."]
+  year: 1996
+  title: "On the solution of population balance equations by discretization - I. A fixed pivot technique"
+  container: "Chemical Engineering Science 51(8), 1311-1332"
+  doi: 10.1016/0009-2509(96)88489-2
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "values printed in the figure legends and labels, transcribed as printed (strings)"
+acquisition:
+  method: transcribed
+  date: 2026-12-21
+  resolution: "as printed; the column N_over_N0 keeps the printed literal, so its last digit fixes the half-unit rounding"
+  procedure: >-
+    Read on 300 ppi renders of pp. 1321, 1323 and 1324: the legend times (t=10, t=1e3, t=20, t=65, t=15, t=50,
+    t=10 and t=3e4) and the labels N(t)/N(0) beside the curves. Fig. 3(b) prints "~6" and "300" for the breakage
+    states, kept as printed.
+  operator: "builder (Claude Opus 5.5), 2026-12-21, from the planner's ledger, every value checked on the page image"
+  estimated_error: "half a unit in the last printed digit; the paper's time unit and kernel prefactor are not printed"
+use: "fixes one time scale per kernel (K1) and the dimensionless state of every comparison"
+columns:
+- {name: figure, unit: "-", description: "figure"}
+- {name: page, unit: "-", description: "journal page"}
+- {name: kernel, unit: "-", description: "aggregation kernel or breakage case"}
+- {name: t, unit: "-", description: "printed time (unit not printed)"}
+- {name: N_over_N0, unit: "-", description: "printed degree of aggregation N(t)/N(0), as a string"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

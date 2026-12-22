@@ -1,18 +1,33 @@
 id: J2.4
 section: J
-title: Kumar–Ramkrishna fixed pivot / cell average
+title: 'The fixed pivot technique and the two moments it keeps (Kumar and Ramkrishna 1996)'
 catalog_reference: Chem. Eng. Sci. 51 (1996)
 priority: P2
 tier: T1
 structures: S11
 status: unclaimed
+source_decision: 'Decided by the planner 2026-12-21 from the page images (300 ppi). Origin on disk and read in full:
+  Kumar and Ramkrishna, Chem. Eng. Sci. 51(8) 1311-1332 [page = PDF page + 1310]. No tables; the results are
+  Figs. 3-12 with printed states (N/N0 and t) and grid ratios s. The cell average technique (Kumar et al. 2006) and
+  Part II (moving pivot) are not on disk: title narrowed to the fixed pivot. The analytical solutions (Scott 1968,
+  Ziff and McGrady 1985, Ziff 1991) are not on disk: the page derives its closed forms and verifies them. Kernel
+  prefactors, N0, v0, the largest pivot, the integrator and the initial condition of Figs. 8-9 are not printed.'
 reference:
+  authors:
+  - Kumar, S.
+  - Ramkrishna, D.
+  year: 1996
+  title: 'On the solution of population balance equations by discretization - I. A fixed pivot technique'
+  container: Chemical Engineering Science 51(8), 1311-1332
   doi: 10.1016/0009-2509(96)88489-2
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Kumar1996-PBE-discretization-I-fixed-pivot-CES51-1311.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-21'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'DOI = PII in the PDF metadata; p. 1311 prints the SSDI 0009-2509(95)00299-5. Misprints: Eq. 15 (Hounslow)
+  last sum printed from j = 1, must be j = i (page image checked by the session; j = i equals Eq. 42 at s = 2 to
+  round-off, j = 1 loses mass: reproduced by an independent script); Notation Gamma = k_b(v - v0) against Eq. 46
+  k_b(v - 1).'
+updated: '2026-12-21'
 doi_source: crossref-auto

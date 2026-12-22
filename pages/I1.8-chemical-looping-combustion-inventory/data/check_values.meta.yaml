@@ -1,0 +1,32 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (Table 2 arithmetic, Table 12 against Eq. 66, the Fig. 21 and Fig. 24 comparisons, the closure optimum, the exact constant-rate loop and the Monte Carlo of the shrinking-core loop)"
+status: complete
+source:
+  authors: ["Adanez, J.", "Abad, A.", "Garcia-Labiano, F.", "Gayan, P.", "de Diego, L. F."]
+  year: 2012
+  title: "Progress in Chemical-Looping Combustion and Reforming technologies"
+  container: "Progress in Energy and Combustion Science 38, 215-282"
+  doi: 10.1016/j.pecs.2011.09.001
+  access: >
+    The equations are those of Adanez et al. (2012): reaction (3) and Table 2 (pp. 220, 224), Eq. 4 with the
+    Nomenclature's M_O (pp. 223, 268), Fig. 4's R_O (p. 223), Eqs. 66-67 and Table 12 with the per-visit rule
+    (p. 262), the inventory from Eq. 67 and the oxygen balance (pp. 264-265), with the page's CHOSEN values
+    (Delta H_c from the NiO/Ni row, the Table 12 points, rho 1/4 and 4, the Fig. 24 bins, the asymmetric loops,
+    the Monte Carlo settings and seed 20261221). Test condition: symmetric loop, rho = 1, Delta X_s = 0.4. The
+    values are computed from these equations by a second route, not read from the review.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script i18_check_values.py (numpy and scipy: arithmetic, adaptive quadrature, brentq and bounded searches, a block matrix exponential, Monte Carlo over independent particles; no pymrm, no page code), 2026-12-21"
+  date: 2026-12-21
+  estimated_error: "none beyond floating point for the arithmetic and closed-form rows; the quadrature, root and search rows carry their own tolerance, stated in each row's rtol; the loop2_ Monte Carlo rows carry 6 standard errors from 40 batches as rtol"
+conditions: >
+  hess_, fuel_flow_, oxygen_flow_, ROC_min_ and min_wt_ rows: R1 arithmetic; t12_ rows: Table 12 against Eq. 66
+  (Phi and Delta X_s from the quadrature); fig21_ rows: the DIGITISED Fig. 21 reads against row 2; closure_ rows:
+  the closure optimum and the rule penalty; fig24_ rows: the Fig. 24 reading and crossings; loop1_ rows: the exact
+  constant-rate loop; loop2_ rows: the Monte Carlo of the shrinking-core loop (rho = 1).
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -1,0 +1,15 @@
+parameter,symbol,value,unit
+saturation loading,Gamma_inf,0.135,kg/kg
+equilibrium ratio B,K_B,1,-
+equilibrium ratio D,K_D,1.50,-
+equilibrium ratio A,K_A,1.95,-
+operating temperature,T,523,K
+operating pressure,P,3e6,Pa
+feed mole fraction A,y_A_F,0.49,-
+feed mole fraction B,y_B_F,0.51,-
+bed void fraction,eps,0.42,-
+particle porosity,eps_p,0.21,-
+solid density,rho_s,1490,kg/m3
+fluid density,rho_f,7,kg/m3
+column cross section,A,1.767e-4,m2
+column length,L,1,m

@@ -1,0 +1,42 @@
+dataset_id: kumar-1996-fig9
+title: "Kumar and Ramkrishna (1996), Fig. 9, M2(t), sum kernel, s = 2, DIGITISED"
+status: complete
+source:
+  authors: ["Kumar, S.", "Ramkrishna, D."]
+  year: 1996
+  title: "On the solution of population balance equations by discretization - I. A fixed pivot technique"
+  container: "Chemical Engineering Science 51(8), 1311-1332"
+  doi: 10.1016/0009-2509(96)88489-2
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+  figure: "Fig. 9, p. 1326 (PDF page 16): M2(t) for the sum kernel, s = 2; same symbols as Fig. 8"
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads (model output drawn by the paper), not data."
+acquisition:
+  method: digitised
+  figure: "Fig. 9, p. 1326 (PDF page 16)"
+  date: 2026-12-21
+  tool: "pdftoppm -r 300 grey render and the planner's script digitise_kumar.py (kept in the build notes, gallery-sweep-notes/j24_data/, not in the repository)"
+  resolution: "300 ppi; frame top y = 243.5 (M2 = 1e6), bottom y = 1390.5 (M2 = 1), 191.17 px per decade; time ticks t = 1 at x = 629.5 and t = 100 at x = 1699.5 (535 px per decade)"
+  procedure: >-
+    Symbol centres from dark-pixel components. The last column's + marker (mass and v^2, on the analytic line) is
+    centred at x = 1675.5, y = 646.5 (the bars of the cross); its row (plus_marker) was converted by the builder with
+    the same calibration. The analytic_line_extrapolated row is an earlier line reading at x = 1673, superseded by
+    the + marker and not used.
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; plus_marker row and sidecar by the builder (Claude Opus 5.5)"
+  estimated_error: "about 1 px for symbol centres, 1.2 % in M2 per px; the symbol columns read at t = 9.94 to 89.2 sit about 2 px left of t = 10, 15, ..., 90"
+use: >-
+  DIGITISED READING only: the last column (t = 90) gives the ratios diamond/+ and square/+, compared with the page's
+  values at tau = 4.5 under two readings of the unprinted initial condition and largest pivot (R6). No claim of
+  agreement rests on it.
+columns:
+- {name: series, unit: "-", description: "diamond (numbers and mass), square (numbers and v^2), plus_marker (mass and v^2), analytic_line_extrapolated (not used)"}
+- {name: preserved_pair, unit: "-", description: "preserved pair of the series"}
+- {name: x_px, unit: px, description: "symbol centre, column"}
+- {name: y_px, unit: px, description: "symbol centre, row"}
+- {name: t, unit: "-", description: "time read (the paper's time unit is not printed)"}
+- {name: M2, unit: "-", description: "second moment read"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

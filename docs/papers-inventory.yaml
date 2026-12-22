@@ -3749,7 +3749,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: I1.8, role: "origin", status: unclaimed}
+    - {case: I1.8, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key adanez2012progress, item PLSL75QA.
 
@@ -3805,7 +3805,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: J1.13, role: "origin", status: unclaimed}
+    - {case: J1.13, role: "origin", status: published}
     - {case: I1.10, role: "origin", status: needs-paper}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key storti1993robust, item 6J98LUSB.
@@ -4127,7 +4127,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: J2.4, role: "origin", status: unclaimed}
+    - {case: J2.4, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key kumar1996solution, item JLECGS6M.
 

@@ -1,0 +1,35 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (Eq. 14, the vertices and the implicit and explicit regions, the maximum of m3 - m2, the run conditions and rounding corners, the page-derived closed-form purities, the joint min-max, the cut through run F, Fig. 10, and the Fig. 11 and Fig. 13 readings)"
+status: complete
+source:
+  authors: ["Storti, G.", "Mazzotti, M.", "Morbidelli, M.", "Carra, S."]
+  year: 1993
+  title: "Robust Design of Binary Countercurrent Adsorption Separation Processes"
+  container: "AIChE Journal 39(3), 471-492"
+  doi: 10.1002/aic.690390310
+  access: >
+    The equations are those of Storti et al. (1993): Eq. 14 (p. 475), Eqs. 39-42 and 60-64 (pp. 478, 480),
+    Eqs. 65-78 (pp. 480-481), Eq. 34 (p. 478) for Fig. 10, Tables 2 and 3 (pp. 484-485), and the figure
+    captions; the closed-form purities outside the region and the tangency capacities g* and h* are the page's
+    own derivation (not printed by the paper), with the page's CHOSEN readings (K_B = 1 exact, y_B = 1 - y_A,
+    rounding corners at half units of K_A, K_D, y_A, m2, m3, the Fig. 11 erosion readings). Test condition: the
+    Table 2 system with the Table 3 runs. The values are computed from these equations by a second route, not read
+    from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.5 (assisted): the plan agent's script j113_check_values.py (numpy and scipy: arithmetic, meshgrid scans, brentq, SLSQP from 60 random starts; no pymrm, no page code), 2026-12-21"
+  date: 2026-12-21
+  estimated_error: "none beyond floating point for the arithmetic, vertex, grid and closed-form rows; the joint min-max rows carry the optimiser's tolerance and the digitised rows the reading error, stated in each row's rtol"
+conditions: >
+  OmegaF_ and table2_ rows: Eq. 14 and the Table 2 arithmetic; vertex_ rows: Eqs. 70-78; grid1201_ rows: the
+  implicit (Eqs. 60-64) and explicit (Eqs. 65-69) regions on a 1201 x 1201 grid over [0, max(W_m3, A) + 0.1];
+  maxgap_ rows: m3 - m2 over the grid, a 801 x 801 grid of step 5e-5 around W, and at W; run*_ rows: the
+  conditions and zone margins at the Table 3 runs and the closed-form purities; corners_ rows: the 32 rounding
+  corners; joint_ rows: the joint min-max over shared inputs (the independent rows with y_A + y_B at most 1 and the feed's desorbent in the balance, by differential evolution); cutF_ rows: the cut m3 - m2 = 0.369; fig10_ rows:
+  Eq. 34; fig11_ and fig13_ rows: the digitised readings.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
