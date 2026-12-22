@@ -2475,6 +2475,40 @@ models:
       belongs to whichever of those two is built second; A3.6 and A3.7 are stirred
       tanks and nothing transfers.
 
+  - id: A3.11
+    slug: dixon-cresswell-effective-parameters
+    title: "Dixon and Cresswell (1979): which effective parameter carries the wall in a packed bed"
+    description: >
+      The two-phase model of a wall-heated packed bed, with axial and radial conduction in fluid and
+      solid and a wall coefficient for each, solved in full in two dimensions and compared with the
+      one-phase bed whose radial conductivity and wall Biot number Dixon and Cresswell derived from it by
+      matching one-point collocation solutions. The page checks the paper's two worked cases, asks
+      which of the two effective parameters takes up the wall when both models are solved without that
+      approximation, sets both against the radial Peclet numbers the paper measured, and repeats its
+      comparison of two ways to reduce measured temperatures to a Biot number.
+    section: A
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S6, S7]
+    phases: [gas-solid]
+    reference:
+      authors: ["Dixon, A. G.", "Cresswell, D. L."]
+      year: 1979
+      title: "Theoretical prediction of effective heat transfer parameters in packed beds"
+      container: "AIChE Journal 25(4), 663-676"
+      doi: 10.1002/aic.690250413
+    predicts:
+      - fluid and solid temperature fields in a wall-heated packed bed
+      - effective radial conductivity and apparent wall Biot number of a two-phase bed
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, construct_coefficient_matrix, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: partial, note: "Table 1 (11 runs) and two worked cases are printed; 22 radial Peclet numbers are digitised from Figure 5; all other measurements are figures only"}
+    note: >
+      Read in full from the page images (300 ppi). The paper begins halfway down the first PDF page, after
+      the references of another article. The solid/wall coefficient is not measured in the paper; the authors
+      recommend an infinite solid/wall Biot number, and the page varies it.
+    related: [A2.5, A2.6, A3.4, A3.12, A3.15, D1.1]
+
   - id: A3.12
     slug: yagi-kunii-effective-conductivity
     title: Yagi–Kunii effective thermal conductivity

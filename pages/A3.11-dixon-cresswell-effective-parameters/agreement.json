@@ -1,0 +1,752 @@
+{
+  "page": "A3.11",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_rounded": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.47730925066409213,
+      "min_margin": 0.05,
+      "note": "of 6 printed coefficients; margin in half units"
+    },
+    "c1_D0_case2": {
+      "kind": "bound",
+      "value": 121.29848305277694,
+      "min": 121.03,
+      "max": 121.57,
+      "basis": "theory",
+      "note": "printed 121.23; range from the rounding of 10.16"
+    },
+    "c2_gap": {
+      "kind": "bound",
+      "value": 0.015306315721193025,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "largest gap of 8 printed curves"
+    },
+    "c3_amp": {
+      "kind": "bound",
+      "value": 0.6868420641424476,
+      "min": 0.685,
+      "max": 0.695,
+      "basis": "theory",
+      "note": "rounds to the printed 0.69"
+    },
+    "c3_rate": {
+      "kind": "bound",
+      "value": 1.9473712479690823,
+      "min": 1.945,
+      "max": 1.955,
+      "basis": "theory",
+      "note": "rounds to the printed 1.95"
+    },
+    "c3_rate_off": {
+      "kind": "bound",
+      "value": 2.2819016815020374,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "rate by Eqs. A16-A19 minus the printed 1.95"
+    },
+    "c4_derived": {
+      "kind": "bound",
+      "value": 0.10867495800764283,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "derived line minus collocated bed, case (2)"
+    },
+    "c4_printed": {
+      "kind": "bound",
+      "value": -0.11034004004333173,
+      "max": -0.05,
+      "basis": "chosen",
+      "note": "printed line minus collocated bed, case (2)"
+    },
+    "c5_gap": {
+      "kind": "bound",
+      "value": 0.0179599445291293,
+      "max": 0.02,
+      "basis": "theory",
+      "note": "the paper's 2 % at 10 d_p, one-phase bed, Bi = 2"
+    },
+    "c6_order_min": {
+      "kind": "bound",
+      "value": 1.9088120352295819,
+      "min": 1.85,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "against the spectral reference, 6 orders"
+    },
+    "c6_order_max": {
+      "kind": "bound",
+      "value": 1.9775978426558514,
+      "min": 1.85,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c6_gap": {
+      "kind": "bound",
+      "value": 2.0468106313731305e-05,
+      "max": 5e-05,
+      "basis": "chosen",
+      "note": "T and t, 336 x 120 cells"
+    },
+    "c6_roundoff": {
+      "kind": "bound",
+      "value": 4.263256414560601e-14,
+      "max": 1e-11,
+      "basis": "tolerance",
+      "note": "another elimination order"
+    },
+    "c6_gap_over_roundoff": {
+      "kind": "bound",
+      "value": 480104978.9973958,
+      "min": 1000.0,
+      "basis": "chosen",
+      "note": "the orders are not fitted to round-off"
+    },
+    "outlet_change": {
+      "kind": "bound",
+      "value": 5.60331102306133e-06,
+      "max": 5e-05,
+      "basis": "chosen",
+      "note": "outlet at 8 or 14, profile at x = 5"
+    },
+    "route_bessel": {
+      "kind": "bound",
+      "value": 1.7641443861293737e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "Bessel determinant against collocation"
+    },
+    "c7_Bi_off": {
+      "kind": "bound",
+      "value": 0.004362881392478868,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "finite volumes, x = 5, Bi_s = Bi_f"
+    },
+    "c7_PeR_off": {
+      "kind": "bound",
+      "value": 0.00039493381353006285,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "the same against the closed form"
+    },
+    "c7_deep_identity": {
+      "kind": "bound",
+      "value": 1.7719159473017498e-13,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "Bi_s = Bi_f, deep mode"
+    },
+    "c8_Bi_min": {
+      "kind": "bound",
+      "value": 3.791678563001581,
+      "min": 2.0,
+      "basis": "chosen",
+      "note": "Bi/Bi_f at 10 d_p, least of three weightings"
+    },
+    "c8_PeR_min": {
+      "kind": "bound",
+      "value": 1.5375987845689705,
+      "min": 1.25,
+      "basis": "chosen",
+      "note": "Pe'_R/(24) at 10 d_p, least of three weightings"
+    },
+    "c8_Bi_max": {
+      "kind": "value",
+      "value": 4.832297242089938,
+      "rtol": 0.001
+    },
+    "c8_PeR_max": {
+      "kind": "value",
+      "value": 1.5833096701344713,
+      "rtol": 0.001
+    },
+    "c8_Bi": {
+      "kind": "value",
+      "value": 16.015905167651834,
+      "rtol": 0.001
+    },
+    "c8_PeR": {
+      "kind": "value",
+      "value": 6.873445966139504,
+      "rtol": 0.001
+    },
+    "r3_centre_gap": {
+      "kind": "value",
+      "value": 0.05389094782579351,
+      "rtol": 0.001
+    },
+    "deep_Bi_ratio": {
+      "kind": "value",
+      "value": 4.908314192174802,
+      "rtol": 1e-06
+    },
+    "deep_Bi_ratio_rule": {
+      "kind": "value",
+      "value": 6.24041446870844,
+      "rtol": 1e-06
+    },
+    "deep_PeR_ratio": {
+      "kind": "value",
+      "value": 1.5826293253245152,
+      "rtol": 1e-06
+    },
+    "flip_Bi": {
+      "kind": "value",
+      "value": 4.610834104953639,
+      "rtol": 1e-06
+    },
+    "flip_PeR": {
+      "kind": "value",
+      "value": 5.6509199538112505,
+      "rtol": 1e-06
+    },
+    "c9_PeR": {
+      "kind": "bound",
+      "value": 1.0304977295610431,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "largest over smallest, Bi_s 2 to infinity, deep"
+    },
+    "c9_Bi": {
+      "kind": "bound",
+      "value": 7.468675677956378,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "the same for Bi"
+    },
+    "c9_eq24": {
+      "kind": "bound",
+      "value": 2.0775285703652533,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "the same for Eq. 24"
+    },
+    "c10_pair": {
+      "kind": "bound",
+      "value": 1.0891315976673974,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "decay rate, formulas over full bed"
+    },
+    "c10_only_PeR": {
+      "kind": "bound",
+      "value": 0.7180155856842831,
+      "max": 0.8,
+      "basis": "chosen",
+      "note": "only Pe'_R taken from the full bed"
+    },
+    "c10_only_Bi": {
+      "kind": "bound",
+      "value": 1.4982082354710335,
+      "min": 1.2,
+      "basis": "chosen",
+      "note": "only Bi taken from the full bed"
+    },
+    "cond_count": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.1639669604379359,
+      "min_margin": 0.02,
+      "note": "of 8 conditions with a smaller spread of Pe'_R than Eq. 24"
+    },
+    "cond_PeR_min": {
+      "kind": "value",
+      "value": 1.0157341504333446,
+      "rtol": 1e-05
+    },
+    "cond_PeR_max": {
+      "kind": "value",
+      "value": 1.0806138033817623,
+      "rtol": 1e-05
+    },
+    "cond_Bi_min": {
+      "kind": "value",
+      "value": 1.9492224517375194,
+      "rtol": 1e-05
+    },
+    "cond_Bi_max": {
+      "kind": "value",
+      "value": 7.421202708567831,
+      "rtol": 1e-05
+    },
+    "cond_eq24_min": {
+      "kind": "value",
+      "value": 1.1822809916929091,
+      "rtol": 1e-05
+    },
+    "cond_eq24_max": {
+      "kind": "value",
+      "value": 2.0758086333192725,
+      "rtol": 1e-05
+    },
+    "cond_mu_min": {
+      "kind": "value",
+      "value": 0.8505189381056294,
+      "rtol": 1e-05
+    },
+    "cond_mu_max": {
+      "kind": "value",
+      "value": 1.088799349973429,
+      "rtol": 1e-05
+    },
+    "cond_f_PeR_min": {
+      "kind": "value",
+      "value": 1.153182288851029,
+      "rtol": 1e-05
+    },
+    "cond_f_PeR_max": {
+      "kind": "value",
+      "value": 1.618016058133151,
+      "rtol": 1e-05
+    },
+    "cond_f_Bi_min": {
+      "kind": "value",
+      "value": 1.9220880300406913,
+      "rtol": 1e-05
+    },
+    "cond_f_Bi_max": {
+      "kind": "value",
+      "value": 4.879692367367852,
+      "rtol": 1e-05
+    },
+    "c11_loss_inf": {
+      "kind": "bound",
+      "value": 1.3833205522451597,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "one-point loss over exact, Bi infinite"
+    },
+    "c11_loss_2": {
+      "kind": "bound",
+      "value": 1.0423842162191703,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "the same at Bi = 2"
+    },
+    "c11_ladder": {
+      "kind": "bound",
+      "value": 0.020214862472510253,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "deep Bi with 4 points (Chebyshev extrema)"
+    },
+    "c11_ladder_gauss": {
+      "kind": "value",
+      "value": 0.035828350562956635,
+      "rtol": 1e-05
+    },
+    "c12_eq24": {
+      "kind": "bound",
+      "value": 1.0629183201692627,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "mean factor to 22 DIGITISED symbols of Fig. 5"
+    },
+    "c12_full": {
+      "kind": "bound",
+      "value": 1.3752978010292025,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "the same for the deep full bed"
+    },
+    "c12_count": {
+      "kind": "exact",
+      "value": 22,
+      "margin": 0.08169175704700353,
+      "min_margin": 0.02,
+      "note": "of 22 DIGITISED symbols closer to Eq. 24"
+    },
+    "c13_min": {
+      "kind": "bound",
+      "value": 1.3752978010292025,
+      "min": 1.3,
+      "basis": "chosen",
+      "note": "full bed, least of Bi_s = Bi_f, Eq. 34, infinity"
+    },
+    "read_24_max": {
+      "kind": "value",
+      "value": 1.204668652962059,
+      "rtol": 1e-05
+    },
+    "read_full_min": {
+      "kind": "value",
+      "value": 1.3725762076873038,
+      "rtol": 1e-05
+    },
+    "read_full_max": {
+      "kind": "value",
+      "value": 1.3935939577071257,
+      "rtol": 1e-05
+    },
+    "read_24_below": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.019466295924932098,
+      "min_margin": 0.005,
+      "note": "of 10 readings with Eq. 24 below 1.10"
+    },
+    "read_all22": {
+      "kind": "exact",
+      "value": 10,
+      "note": "of 10 readings with 22 of 22 symbols closer to Eq. 24"
+    },
+    "runs_Bi_gap": {
+      "kind": "bound",
+      "value": 0.0004900929478950378,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "finite volumes against collocation, 11 runs"
+    },
+    "runs_PeR_gap": {
+      "kind": "bound",
+      "value": 0.00026824875900688383,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "the same for Pe_R"
+    },
+    "runs_Bi_min": {
+      "kind": "value",
+      "value": 1.8136185596276266,
+      "rtol": 0.001
+    },
+    "runs_Bi_max": {
+      "kind": "value",
+      "value": 3.4385171336146283,
+      "rtol": 0.001
+    },
+    "c14_Bi": {
+      "kind": "bound",
+      "value": 0.013454746233812376,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "Table 1, Bi (Y/W) from the printed ratio, worst of 11"
+    },
+    "c14_lam": {
+      "kind": "bound",
+      "value": 0.004548404917968041,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "Table 1, lambda_1, worst of 11"
+    },
+    "c14_inside": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.0017707774798926268,
+      "min_margin": 0.0001,
+      "note": "of 11 printed ratios within rounding of the temperatures"
+    },
+    "c15_deep": {
+      "kind": "bound",
+      "value": 0.9601418506584429,
+      "min": 0.95,
+      "basis": "chosen",
+      "note": "recovered over true Bi, least of 10 deeper runs"
+    },
+    "c15_short": {
+      "kind": "bound",
+      "value": 0.5593414174266687,
+      "max": 0.7,
+      "basis": "chosen",
+      "note": "the same at 51 mm"
+    },
+    "c16_min": {
+      "kind": "bound",
+      "value": 1.6095327276341926,
+      "min": 1.25,
+      "basis": "chosen",
+      "note": "spread of Bi d_p/R at one Re, least of three Re"
+    },
+    "c16_max": {
+      "kind": "value",
+      "value": 1.9797598554592004,
+      "rtol": 1e-05
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_rounded": [
+      "Bi_f of both cases from Eq. 37"
+    ],
+    "c1_D0_case2": [
+      "Bi_f of both cases from Eq. 37"
+    ],
+    "c2_gap": [
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity"
+    ],
+    "c3_amp": [
+      "the slip of case (2) scored on case (1)"
+    ],
+    "c3_rate": [
+      "Bi_f of both cases from Eq. 37",
+      "the slip of case (2) scored on case (1)"
+    ],
+    "c3_rate_off": [
+      "the slip of case (2) scored on case (1)"
+    ],
+    "c4_derived": [
+      "derived line of case (2) with the slip"
+    ],
+    "c4_printed": [
+      "derived line in place of the printed one"
+    ],
+    "c5_gap": [
+      "16 for 32 in Eq. A27"
+    ],
+    "deep_Bi_ratio": [
+      "Bi_f of both cases from Eq. 37",
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f",
+      "exchange N_S, N_F halved"
+    ],
+    "deep_Bi_ratio_rule": [
+      "Bi_f of both cases from Eq. 37",
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f",
+      "exchange N_S, N_F halved"
+    ],
+    "deep_PeR_ratio": [
+      "Bi_f of both cases from Eq. 37",
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f",
+      "exchange N_S, N_F halved"
+    ],
+    "flip_Bi": [
+      "Bi_f of both cases from Eq. 37",
+      "change of verdict at 20 % instead of 10 %",
+      "exchange N_S, N_F halved"
+    ],
+    "flip_PeR": [
+      "Bi_f of both cases from Eq. 37",
+      "change of verdict at 20 % instead of 10 %",
+      "exchange N_S, N_F halved"
+    ],
+    "c9_PeR": [
+      "deep fit with Bi held at Bi_f"
+    ],
+    "c9_Bi": [
+      "deep fit with Bi held at Bi_f",
+      "exchange N_S, N_F halved"
+    ],
+    "c9_eq24": [
+      "Eq. 24 without its Bi_s"
+    ],
+    "c10_pair": [
+      "decay rate with only Pe'_R replaced"
+    ],
+    "c10_only_PeR": [
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f"
+    ],
+    "c10_only_Bi": [
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f"
+    ],
+    "c8_Bi_min": [
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f",
+      "exchange N_S, N_F halved"
+    ],
+    "c8_PeR_min": [
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f"
+    ],
+    "c8_Bi_max": [
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f",
+      "exchange N_S, N_F halved"
+    ],
+    "c8_PeR_max": [
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f",
+      "exchange N_S, N_F halved"
+    ],
+    "c8_Bi": [
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f",
+      "exchange N_S, N_F halved"
+    ],
+    "c8_PeR": [
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f",
+      "exchange N_S, N_F halved"
+    ],
+    "r3_centre_gap": [
+      "solid/wall Biot number 7.95 (Eq. 34) instead of infinity",
+      "case (1) with Bi_s = Bi_f",
+      "exchange N_S, N_F halved"
+    ],
+    "c6_order_min": [
+      "pymrm bed only: upwind convection without the central term",
+      "pymrm bed only: nu = 0 (slab)"
+    ],
+    "c6_order_max": [
+      "pymrm bed only: upwind convection without the central term",
+      "pymrm bed only: nu = 0 (slab)"
+    ],
+    "c6_gap": [
+      "pymrm bed only: upwind convection without the central term",
+      "pymrm bed only: nu = 0 (slab)"
+    ],
+    "c6_roundoff": [
+      "second elimination order in single precision"
+    ],
+    "c6_gap_over_roundoff": [
+      "second elimination order in single precision"
+    ],
+    "route_bessel": [
+      "Bessel route only: K 10 % low"
+    ],
+    "outlet_change": [
+      "outlet at x = 5.5"
+    ],
+    "c7_Bi_off": [
+      "equal Biot numbers: Bi_s twice Bi_f",
+      "equal Biot numbers: Bi_s half of Bi_f"
+    ],
+    "c7_PeR_off": [
+      "equal Biot numbers: Bi_s half of Bi_f"
+    ],
+    "c7_deep_identity": [
+      "equal Biot numbers: Bi_s twice Bi_f",
+      "equal Biot numbers: Bi_s half of Bi_f"
+    ],
+    "cond_count": [
+      "Eq. 24 without its Bi_s"
+    ],
+    "cond_PeR_min": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_PeR_max": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_Bi_min": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_Bi_max": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_eq24_min": [
+      "Eq. 24 without its Bi_s",
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_eq24_max": [
+      "Eq. 24 without its Bi_s",
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_mu_min": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_mu_max": [
+      "Eq. 24 without its Bi_s",
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_f_PeR_min": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_f_PeR_max": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_f_Bi_min": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "cond_f_Bi_max": [
+      "eight conditions with Nu_fs x 1/4"
+    ],
+    "c11_loss_inf": [
+      "one-point loss at Bi = 3.97 instead of infinity and 2"
+    ],
+    "c11_loss_2": [
+      "one-point loss at Bi = 3.97 instead of infinity and 2"
+    ],
+    "c11_ladder": [
+      "2 collocation points instead of 4"
+    ],
+    "c11_ladder_gauss": [
+      "2 collocation points instead of 4"
+    ],
+    "c12_eq24": [
+      "Fig. 5 and uniqueness with Bi_s = Bi_f",
+      "k_rs/k_g 50 % high"
+    ],
+    "c12_full": [
+      "k_rs/k_g 50 % high"
+    ],
+    "c12_count": [
+      "Fig. 5 and uniqueness with Bi_s = Bi_f",
+      "k_rs/k_g 50 % high"
+    ],
+    "c13_min": [
+      "k_rs/k_g 50 % high"
+    ],
+    "read_24_max": [
+      "Fig. 5 and uniqueness with Bi_s = Bi_f",
+      "k_rs/k_g 50 % high"
+    ],
+    "read_full_min": [
+      "Fig. 5 and uniqueness with Bi_s = Bi_f",
+      "k_rs/k_g 50 % high"
+    ],
+    "read_full_max": [
+      "Fig. 5 and uniqueness with Bi_s = Bi_f",
+      "k_rs/k_g 50 % high"
+    ],
+    "read_24_below": [
+      "Fig. 5 and uniqueness with Bi_s = Bi_f",
+      "k_rs/k_g 50 % high"
+    ],
+    "read_all22": [
+      "Fig. 5 and uniqueness with Bi_s = Bi_f",
+      "k_rs/k_g 50 % high"
+    ],
+    "c16_min": [
+      "Fig. 5 and uniqueness with Bi_s = Bi_f"
+    ],
+    "c16_max": [
+      "Fig. 5 and uniqueness with Bi_s = Bi_f"
+    ],
+    "runs_Bi_gap": [
+      "runs, pymrm bed only: upwind convection"
+    ],
+    "runs_PeR_gap": [
+      "runs, pymrm bed only: upwind convection"
+    ],
+    "runs_Bi_min": [
+      "runs, pymrm bed only: upwind convection"
+    ],
+    "runs_Bi_max": [
+      "runs, pymrm bed only: upwind convection"
+    ],
+    "c14_Bi": [
+      "parabola in place of J0 in Eqs. 49 and 50"
+    ],
+    "c14_lam": [
+      "parabola in place of J0 in Eqs. 49 and 50"
+    ],
+    "c14_inside": [
+      "wall at 100 C instead of the printed T_w"
+    ],
+    "c15_deep": [
+      "all beds of Table 1 51 mm deep",
+      "all beds of Table 1 178 mm deep"
+    ],
+    "c15_short": [
+      "all beds of Table 1 178 mm deep"
+    ]
+  },
+  "rows": {
+    "defined": 29,
+    "recorded": 29
+  }
+}

@@ -1,0 +1,44 @@
+dataset_id: dixon-1979-fig5-eq24-curves
+title: 'Fig. 5 of Dixon and Cresswell (1979): the two drawn curves of Eq. 24'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED reads of model curves, not measurements.
+source:
+  authors:
+  - Dixon, A. G.
+  - Cresswell, D. L.
+  year: 1979
+  title: Theoretical prediction of effective heat transfer parameters in packed beds
+  container: AIChE Journal 25(4), 663-676
+  doi: 10.1002/aic.690250413
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no table, figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.013 in Pe_R
+  figure: Fig. 5, journal page 669, solid curves for k_rs/k_g 8.3 and 17.8
+  tool: poppler pdftoppm and a column scan for the dark run of the curve
+  procedure: Same axes as the symbols; middle of the dark run in the pixel column at each listed Re, between grid
+    lines and symbols.
+  operator: planner (Claude Opus 5.6, assisted); checked against the page image and brought to the repository schema
+    by the builder
+  date: '2026-12-22'
+  estimated_error: about 1 %; the drawn curve of Eq. 44 read in the same way lies 0 to 1.4 % above its printed formula
+  completeness: 21 points between grid lines and symbols
+conditions: MODEL curves of the paper, d_t/d_p = 7.5 (p. 670), Pe_RF(infinity) = 10; the correlations behind them
+  are not printed.
+columns:
+- name: krs_over_kg
+  unit: '-'
+  description: printed conductivity ratio of the curve
+- name: Re
+  unit: '-'
+  description: Reynolds number on the particle diameter
+- name: Pe_R
+  unit: '-'
+  description: effective radial Peclet number on the particle diameter
+use: scores of the readings of the unprinted correlation choices; no claim of the page rests on it
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
