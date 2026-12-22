@@ -45,7 +45,7 @@ origin_not_consulted:
     note: "Not on disk; origin of the form of the correction factors of eqs. 15 and 18."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 29
+runtime_seconds: 31
 datasets:
   - rocha-1993-table2-packings.csv
   - rocha-1993-table3-conditions.csv
@@ -56,6 +56,7 @@ datasets:
   - rocha-1993-figs10-13-srp2.csv
   - rocha-1993-figs10-13-measured-visible.csv
   - rocha-1993-measured-flood-brackets.csv
+  - rocha-1993-highest-measured.csv
   - check_values.csv
 
 validation:
@@ -75,6 +76,6 @@ agreement: >
   it does not reproduce all of them: some regular points lie beyond the fold. The values are printed on the page and checked by CI.
 
 caveats: >
-  Every holdup and pressure drop of the paper is in a figure, so the comparisons rest on digitised points. The counts of flood loads
+  Apart from the relative static holdups of Table I, every holdup and pressure drop of the paper is in a figure, so the comparisons rest on digitised points. The counts of flood loads
   depend on the unprinted water temperature, and the page prints them at three temperatures. The constants were fitted to the air/water
   measurements. Hydraulics only; part 2 (mass transfer) is not used.

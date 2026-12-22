@@ -12,7 +12,7 @@ figure,packing,U_LS_m_s,pressure_bar,F_s_highest,dPdZ_highest_Pa_m,reaches_1025,
 8,Gempak 2A,0.007,atmospheric,3.648,835,no,open circle
 8,Gempak 2A,0.021,atmospheric,2.951,835,no,open triangle; template score 0.80
 8,Gempak 4A,0.007,atmospheric,2.712,843,no,open circle partly covered by a calculated marker (template score 0.65)
-8,Gempak 4A,0.021,atmospheric,1.414,858,no,open triangle; the Opus reviewer read 820 Pa/m at F_s 1.42 (4.6 % lower in pressure drop)
+8,Gempak 4A,0.021,atmospheric,1.414,858,no,open triangle; a second reading gave 820 Pa/m at F_s 1.42 (4.6 % lower in pressure drop)
 10,Gempak 2A,total reflux,0.33,3.382,841,no,"filled circle; markers hidden under calculated markers are not counted, so the true highest may be higher"
 10,Gempak 2A,total reflux,1.63,3.021,1834,yes,filled circle
 10,Gempak 2A,total reflux,4.14,1.222,93,no,"filled circle; the highest visible lies far below the calculated series, so the true highest marker is hidden under calculated markers"
