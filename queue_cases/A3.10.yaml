@@ -1,38 +1,9 @@
 id: A3.10
 section: A
-title: Rocha–Bravo–Fair
 catalog_reference: IECR 32 (1993), 35 (1996)
 priority: P2
 tier: T1
-structures: ''
 status: unclaimed
-reference:
-  authors: ["Rocha, J. Antonio", "Bravo, Jose L.", "Fair, James R."]
-  year: 1993
-  title: 'Distillation Columns Containing Structured Packings: A Comprehensive Model
-    for Their Performance. 1. Hydraulic Models'
-  container: Industrial & Engineering Chemistry Research 32 (1993) 641-651
-  doi: 10.1021/ie00016a010
-  affiliation: Separations Research Program, The University of Texas at Austin
-paper:
-  on_disk: Rocha1993-structured-packing-hydraulics-pt1-IECR32-641.pdf
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    Opened on 2026-08-05 and read from its own first page: "Ind. Eng. Chem. Res.
-    1993, 32, 641-651 / Distillation Columns Containing Structured Packings: A
-    Comprehensive Model for Their Performance. 1. Hydraulic Models / J. Antonio
-    Rocha, Jose L. Bravo, and James R. Fair". Complete, 11 pp, ending in the
-    Nomenclature on journal page 651. The ACS download stamp on every page gives
-    the DOI. `Rocha1993-structured-packing-hydraulics-pt1-IECR32-641.pdf` is an opaque ACS article id - nothing about the
-    identity is inferrable from the filename.
-doi_source: >
-  verified 2026-08-05 against the document. The ACS download stamp printed down
-  every page reads "pubs.acs.org/iecred/article-pdf/32/4/641/10683713/
-  Rocha1993-structured-packing-hydraulics-pt1-IECR32-641.pdf", which fixes journal, volume, issue and first page, and the
-  PDF's own Author and Title metadata match the printed title block.
-blocker: null
-
 text_layer:
   quality: >
     Prose fair, NUMBERS BAD. The figure captions are the worst part - "Us 0.007
@@ -77,10 +48,32 @@ what_is_missing: >
   "structured packing hydraulics/MT".
 
 validation_route: printed tables for constants; FIGURE-ONLY for the holdup and pressure-drop data
-notes: >
-  See queue_cases/A3.9.yaml - Billet & Schultes (1999), unblocked in the same
-  batch, covers arranged packings too and has its data situation the other way
-  round (full constant tables, aggregate deviations, no raw data). A single page
-  overlaying both on arranged packings may be worth more than two pages. Decide
-  scope first.
-updated: '2026-08-05'
+title: Structured-packing hydraulics and its flooding fold (Rocha, Bravo and Fair 1993, part 1)
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI, NATIVE). ORIGIN, ON DISK: IND. ENG. CHEM. RES. 32
+  (1993) 641-651 [PAGE = PDF + 640]. PRINTED IN FULL: EQS 1-30; S AND EPSILON (TABLES II, IV); DISTILLATION PROPERTIES (TABLE III);
+  FLOODING INPUT 1025 PA/M AND THE MEASURED RANGE 900-1200 PA/M (P. 643). ONLY AS FIGURES: EVERY HOLDUP AND PRESSURE DROP, MEASURED
+  OR CALCULATED (FIGS 3-13). NOT PRINTED: THE CORRUGATION ANGLE, THE AIR/WATER PROPERTIES, ANY MEASURE OF FIT, WHAT THE PROGRAM DOES
+  WITHOUT CONVERGENCE. ANGLE AND PROPERTIES ARE RECOVERED FROM THE CALCULATED POINTS (45 DEG, 20 C) AND DO NOT DECIDE THE HEADLINE.
+  CITED, NOT ON DISK, NOT CONSULTED: PART 2 (1996), BRAVO ET AL. 1986, SHI AND MERSMANN 1985, MCNULTY AND HSIEH 1982, CHEN ET AL.
+  1982-83, FAIR AND BRAVO 1990, STICHLMAIR ET AL. 1989. BILLET 1999 IS ON DISK FOR A3.9, NOT NEEDED HERE. HYDRAULICS ONLY.'
+structures: []
+reference:
+  authors:
+  - Rocha, J. A.
+  - Bravo, J. L.
+  - Fair, J. R.
+  year: 1993
+  title: 'Distillation Columns Containing Structured Packings: A Comprehensive Model for Their Performance. 1. Hydraulic Models'
+  container: Industrial & Engineering Chemistry Research 32(4) 641-651
+  doi: 10.1021/ie00016a010
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Rocha1993-structured-packing-hydraulics-pt1-IECR32-641.pdf
+  open_access: null
+  checked: '2026-12-22'
+blocker: null
+notes: 'Corrections to this file: the static factor of Table I is F_s (F_s prime), not F_a, and eqs 20-30 do not use it, so it is not "the
+  constant table the model needs" (p. 649 names only S and void fraction); Table II prints no measure of fit; crimp heights 6-25 mm are in
+  the text (p. 643), not in Table II. Scope: one page on the 1993 paper; the overlay with Billet and Schultes goes to A3.9 (coordinator).
+  Misprints: Table II upper U_LS 0.340 and 0.204 for 0.0340 and 0.0204; Fig. 6 caption "Equation 4" for 23; p. 646 "eq 18" for 20; eqs 27-28 switch
+  at 0.055 N/m where the branches meet at 0.0453 (probable); Fig. 9 Gempak 4A legend 0.035 m/s for 0.014; p. 651 A, B "dimensionless".'
+updated: '2026-12-22'
