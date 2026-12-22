@@ -23,13 +23,13 @@ datasets:
 
 validation:
   - Table 2's gas-density coefficients recomputed from the ideal gas law at 293 K (N2 -0.0%, He +2.7%), and the paper's He-7.0-MPa == N2-1.0-MPa density-equivalence argument reproduced
-  - the printed fitted-range caps recomputed from the printed operating envelope (Ga_l of water on 3.2 mm packing IS the 0.32e6 cap to 0.5%; Re_l at v_l,max = 51 vs cap 55)
+  - the two upper fitted-range caps recomputed from the printed operating envelope (Ga_l of water on 3.2 mm packing IS the 0.32e6 cap to 0.5%; Re_l at v_l,max = 51 vs cap 55)
   - the Eq. (7)/(8) prefactor discrepancy quantified (factor 155 x 6^-0.37 = 80) and the implemented friction factor shown to reproduce Eq. (8) as an identity
   - the pymrm S3 plug-flow solve of Eqs. (1)-(2), outlet read on the exit face, against the paper's own closed form Eq. (3), with observed first-order grid convergence (orders 0.991 to 0.999, finest error 2.5e8 times the round-off bound) and an a_gl round trip
   - the coupled Eqs. (8)+(9) solved by newton for all points at once and by brentq point by point, agreeing below 1e-9; one root per point (the residual is monotone in the hold-up, and a scan finds one sign change at all 36 points)
   - coupled Eqs. (8)+(9) against 16 digitised Fig. 7 hold-up points, deviations compared with the paper's own 8% mean relative error
-  - coupled Eqs. (8)+(9) against 20 digitised Fig. 6 pressure-gradient points, compared with the paper's own 12%, with in-range/out-of-range Re_g split and measured sensitivities to porosity, particle diameter and gas identity
-  - the gas-density claim tested on the one properly matched pair in the data (two series sharing v_g and the same four nominal v_l settings, differing only 5x in rho_g) - measured shift 9.2%, predicted 13.1%, i.e. the mechanism is confirmed in sign and order of magnitude and overpredicted in size
+  - coupled Eqs. (8)+(9) against 20 digitised Fig. 6 pressure-gradient points, compared with the paper's own 12%, with the points split at the printed Re_g range (Re_g on the hydraulic diameter eps/a_s) and measured sensitivities to porosity, particle diameter and gas identity
+  - the size of the gas effect on the hold-up, from the one pair of series that shares v_g and the same four nominal v_l settings while rho_g differs 5x - measured shift 9.2%, predicted 13.1%; pressure changes with density in this pair, so it does not test density against pressure (the paper's Fig. 2 does)
   - the a_s-per-bed-volume convention in Eq. (9) confirmed against the data (the per-particle-volume reading multiplies Eq. (9) by 1.44 at a given pressure gradient and, in the coupled solve, raises the hold-ups by 21% to 41%, a +29.5% bias)
 
 adds: >
@@ -39,10 +39,12 @@ adds: >
   never shows the closed loop. This page closes it - 36 operating points solved
   simultaneously with NumJac + newton - and shows the coupled pair reproduces
   the paper's hold-up figure to 2.9% and its pressure-gradient figure to ~10%
-  with nothing fitted. The gas-density mechanism becomes a matched-pair number
-  that can disagree, and mildly does: a 5x density change moves the measured
-  hold-up by 9.2%, while routing the whole effect through the pressure gradient
-  - which is what Eq. (9) does - predicts 13.1%. The plug-flow CO2-absorption model
+  with nothing fitted. It also puts a number on the gas effect on the hold-up:
+  between 52.2 and 10.4 kg/m3 the measured hold-up changes by 9.2%, while Eq. (9),
+  which routes the whole effect through the pressure gradient, predicts 13.1%. On
+  the ratio that is 3.5%, inside the 5% reproducibility the paper gives for a
+  dynamic hold-up, so the pair gives no evidence for a density effect outside the
+  pressure gradient. The plug-flow CO2-absorption model
   behind the paper's interfacial-area measurements is discretised with pymrm
   operators, its outlet read on the exit face, and converges at first order onto
   the paper's own closed form.
@@ -53,14 +55,17 @@ agreement: >
   deviation 2.9% (bias -2.0%, worst 6.8%) against the paper's own stated 8%
   mean relative error for Eq. (9), and the 20 digitised Fig. 6
   pressure-gradient points with mean absolute deviation 10.4% (bias +10.3%;
-  8.9% over the 12 points inside Eq. 8's fitted Reynolds range) against the
+  8.6% over the 9 points inside Eq. 8's fitted Reynolds range, Re_g on eps/a_s as
+  printed) against the
   paper's stated 12%. Nothing is fitted anywhere. The systematic +10% pressure
-  bias has two published-parameter candidates, each enough alone: the bias
+  bias has three candidates among the printed constants, each enough alone: the bias
   vanishes at eps = 0.3987, under +0.01 on the printed 0.39 for the tall bed,
   whose porosity is not printed (+0.02 overshoots to -11.8%), and at
-  d_p = 3.18 mm, inside the printed 3 +/- 0.5 mm size fraction. The gas-identity
+  d_p = 3.18 mm, inside the printed 3 +/- 0.5 mm size fraction, and with a
+  prefactor of 135 instead of 155 in Eq. (8), which also brings the hold-ups of the
+  other packing to 2.0%. Fig. 6 cannot tell these apart. The gas-identity
   ambiguity is the smallest candidate (1.45 points). These are sensitivities,
-  not fits - the page keeps the printed 0.39 and 3.0 mm and says so.
+  not fits - the page keeps the printed 0.39, 3.0 mm and 155 and says so.
 
 caveats: >
   The measured points are the same experiments the correlations were fitted to,
@@ -79,7 +84,10 @@ caveats: >
   helium below 1.15 kg/m3 and nitrogen above 12; the rest affects only the gas
   viscosity, at most 3.9% in dP/L). Eq. (7) as printed lacks the prefactor that
   Eq. (8) carries; the page implements Eq. (8) and documents the discrepancy.
-  The one Fig. 7 point below beta_t = 0.25 and the four above Re_g = 5000 are
-  mild extrapolations of Eq. (8), reported as such. The correlations are
+  The one Fig. 7 point below beta_t = 0.25 and the points below Re_g = 200 (5 of
+  16 in Fig. 7, 11 of 20 in Fig. 6; Re_g on the hydraulic diameter eps/a_s) are
+  extrapolations of Eq. (8), reported as such. The CO2 balance has no gas-side
+  resistance, which the paper finds can no longer be neglected above 18 kg/m3 for
+  the aqueous DEA solution. The correlations are
   algebra; pymrm's operators enter only through the S3 absorption model, and
   the page says so.

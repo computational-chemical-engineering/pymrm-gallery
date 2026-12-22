@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "High-pressure trickle-bed hydrodynamics"
-# description: "Two coupled correlations, a pressure gradient that needs the hold-up and a hold-up that needs the pressure gradient, closed as a pair against the figures they were derived from, at gas densities no atmospheric study can reach."
+# description: "Two coupled correlations, a pressure gradient that needs the hold-up and a hold-up that needs the pressure gradient, solved as a pair: 2.9 % mean deviation on the hold-ups and 10 % on the pressure gradients of the experiments they were fitted to, at up to 7.5 MPa."
 # categories: [sec:G, struct:S3, tier:T1, data:tier4, phase:gas-liquid-solid]
 # date: 2026-07-31
 # ---
@@ -27,17 +27,31 @@
 # **Catalog ID:** `G1.7` · **Structures:** `S3` (1D steady plug-flow BVP) + algebraic
 # closure pair · **Tier:** T1
 #
-# Industrial trickle-bed reactors hydrotreat at 20 to 30 MPa; until this work,
-# essentially every published hydrodynamic correlation had been measured at
+# **At elevated pressure the liquid hold-up and the pressure gradient of a trickle
+# bed have to be predicted together, because each of the two correlations of
+# Wammes and Westerterp contains the other quantity. Solved as a pair, with
+# nothing fitted, they reproduce the 16 dynamic hold-ups of the paper's Fig. 7 with
+# a mean deviation of 2.9 % and the 20 pressure gradients of its Fig. 6 with 10 %,
+# almost all of it overprediction. When the gas density falls from 52.2 to
+# 10.4 kg/m³ the measured hold-up rises by 9.2 % and the predicted one by 13.1 %;
+# that is the size of the gas effect, not a test of density against pressure. The
+# comparison covers trickle flow of water or ethanol over packings of about 3 mm at
+# up to 7.5 MPa, and its points belong to the experiments the correlations were
+# fitted to. It therefore checks the printed equations and constants, not how well
+# they predict another bed.**
+#
+# Industrial trickle-bed reactors operate at pressures of up to 20 to 30 MPa; until
+# this work, essentially every published hydrodynamic correlation had been measured at
 # 1 bar. Wammes and Westerterp pressurised a laboratory trickle bed to 7.5 MPa,
 # switched between nitrogen and helium to separate pressure from gas density, and
 # found that **the hydrodynamics depends on the gas density and not on the
-# reactor pressure**. They then packaged the results as two correlations that need
+# reactor pressure**; their evidence is the trickle-to-pulse transition of Fig. 2,
+# where helium at 7.0 MPa and nitrogen at 1.0 MPa, equal in density, share one
+# line. They then packaged the results as two correlations that need
 # each other: the pressure gradient contains the liquid hold-up, and the hold-up
 # contains the pressure gradient.
 #
-# This page closes that pair, with nothing fitted, against the two figures the
-# correlations describe.
+# This page closes that pair, with nothing fitted, against two of the paper's figures.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -69,6 +83,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.optimize import brentq
 from scipy.sparse.linalg import splu
+from pymrm import NewtonBreakdown
 from gallery_utils import load_data, load_meta, cite_data, Claims
 from model import (G, gas_viscosity, OperatingPoints, closure_residual,
                    HoldupPressureClosure, CO2PlugFlow, conversion_exact,
@@ -117,14 +132,19 @@ R_GAS = 8.314
 # states their fitted ranges and error statistics, and carries the two figures
 # used below. The same group's *Chem. Eng. Sci.* **46** (1991) 409–417 companion
 # (Wammes, Mechielsen and Westerterp) treats the atmospheric limit; it is needed
-# only for the zero-gas-flow limit, whose exponent the CET text quotes.
+# only for the zero-gas-flow limit, whose exponent the CET text quotes. Eq. (5) and
+# the force balances behind both correlations come from the paper's reference [11],
+# Wammes, Middelkamp, Huisman, de Baas and Westerterp, *AIChE J.* **37** (1991)
+# 1849–1862, [doi:10.1002/aic.690371210](https://doi.org/10.1002/aic.690371210). It
+# was not consulted here beyond its abstract; it is the place to look for the
+# porosity of the tall bed.
 
 # %% [markdown]
 # ## The published model
 #
 # **Interfacial area by chemical absorption** (Section 2.1). For an
 # instantaneous-regime-free, pseudo-first-order fast reaction
-# ($2 < Ha \ll E_{CO_2,\infty}$), the absorption flux is
+# ($2 < Ha \ll E_{CO_2,\infty}$) and without gas-side resistance, the absorption flux is
 #
 # $$
 # J_{CO_2} = m\,c_{CO_2,g}\,\sqrt{k_{1,p}\,c^p_{DEA,l}\,D_{CO_2,l}} \tag{1}
@@ -154,7 +174,19 @@ R_GAS = 8.314
 # $$
 #
 # with the empirical two-phase friction factor fitted for $\beta_t > 0.25$ and
-# $200 < Re_g < 5000$, giving the dimensionless correlation
+# $200 < Re_g < 5000$. The paper bases this Reynolds number on $u_g$ and on the
+# "hydraulic diameter for a dry packing" $R_h = \varepsilon/a_s$ (p. 411 and the
+# symbol list). With $a_s = 6(1-\varepsilon)/d_p$ per unit bed volume,
+#
+# $$
+# Re_g = \frac{\rho_g u_g R_h}{\eta_g}
+# = \frac{\rho_g u_g}{\eta_g}\,\frac{\varepsilon}{a_s}
+# = \frac{1}{6}\,\frac{\rho_g u_g \varepsilon d_p}{\eta_g (1-\varepsilon)},
+# $$
+#
+# one sixth of the group inside the resulting dimensionless correlation, Eq. (8).
+# `solve()` returns both, as `Re_g_hyd` and `Re_g_eq8`; the range belongs to the
+# first.
 #
 # $$
 # \frac{\Delta P}{\tfrac12 \rho_g u_g^2}\left(\frac{d_p}{L}\right)
@@ -165,8 +197,8 @@ R_GAS = 8.314
 # Mean relative error 12 %, standard deviation 0.14, per the paper.
 #
 # *A prefactor discrepancy worth recording:* the intermediate Eq. (7) is printed
-# as $f_{lg} = Re_g^{-0.37}$ with **no prefactor**, with $Re_g$ on the hydraulic
-# diameter $\varepsilon/a_s$. Substituting that into Eq. (5) does *not* reproduce
+# as $f_{lg} = Re_g^{-0.37}$ with **no prefactor**, with $Re_g$ on
+# $\varepsilon/a_s$. Substituting that into Eq. (5) does *not* reproduce
 # Eq. (8): the two printed forms differ by the factor
 # $155 \times 6^{-0.37} \approx 80$. Eq. (8) is self-contained, is the form the
 # error statistics are quoted for, and (as shown below) is the form the data
@@ -228,6 +260,9 @@ R_GAS = 8.314
 #    points, are ambiguous. Only the viscosity depends on the answer, and it
 #    enters as $Re_g^{-0.37}$. The Validation section flips all eight to the
 #    other gas and measures the consequence rather than bounding it by hand.
+#    Fig. 7 does not name the gas of its 10.4 kg/m³ series either. It is computed
+#    here with nitrogen; helium changes the predicted hold-up shift between the
+#    two densities from 13.1 % to 12.6 %.
 # 3. $a_s$ in Eq. (9) is the packing area per unit **bed** volume, making
 #    $a_s d_p/\varepsilon = 6(1-\varepsilon)/\varepsilon$. The alternative
 #    reading (per particle volume) multiplies the right-hand side of Eq. (9) by
@@ -484,6 +519,9 @@ def table2_checks(p):
     ga_w = p["cylinder_dp"] ** 3 * p["water_density"] ** 2 * G / p["water_viscosity"] ** 2
     out["ga_cap_relerr"] = ga_w / p["Ga_l_max"] - 1.0
     out["re_l_vlmax"] = p["water_density"] * 16e-3 * p["cylinder_dp"] / p["water_viscosity"]
+    out["ga_min"] = min(p[f"{pack}_dp"] ** 3 * p[f"{liq}_density"] ** 2 * G
+                        / p[f"{liq}_viscosity"] ** 2
+                        for pack in ("cylinder", "sphere") for liq in ("water", "ethanol", "etg40"))
     return out
 
 
@@ -501,12 +539,14 @@ print(f"   rho(He, 7.0 MPa) = {P['he_density_per_bar']*70:.1f} kg/m3, "
       f"rho(N2, 1.0 MPa) = {P['n2_density_per_bar']*10:.1f} kg/m3 "
       f"({T2['equiv_relerr']*100:+.1f} %): 'the same' within the coefficients' 2 digits")
 
-print("\n3. The fitted-range endpoints are the operating envelope, recomputed")
+print("\n3. The two upper range caps are the operating envelope, recomputed")
 print(f"   Ga_l(water, 3.2 mm) = {P['Ga_l_max']*(1+T2['ga_cap_relerr']):.3g} vs printed cap "
       f"0.32e6 ({T2['ga_cap_relerr']*100:+.1f} %)")
 print(f"   Re_l(water, v_l max 16 mm/s) = {T2['re_l_vlmax']:.1f} vs printed cap 55")
 print("   -> both printed range caps are reproduced by the printed operating")
 print("      conditions; the transcriptions are mutually consistent")
+print(f"   the printed floor Ga_l = {P['Ga_l_min']:.2g} is not reached by any Table 2 liquid on")
+print(f"      these packings (lowest {T2['ga_min']:.2g}, 40 % ethylene glycol on the spheres)")
 
 
 def eq5_vs_eq8(re_for_f="eq8", a_s_per_bed=True):
@@ -615,9 +655,21 @@ print(f"   a scan of 2000 hold-ups in [0, 1 - beta_r) finds exactly one sign cha
       f"{N_UNIQUE} of {ROOTS.size} points")
 
 # %%
+def re_g_range(s, group="Re_g_hyd"):
+    """Points of a solve inside the printed range 200 < Re_g < 5000 of Eq. (8).
+
+    ``group`` names the Reynolds number the range is applied to: ``Re_g_hyd`` on
+    eps/a_s, as printed on p. 411, or ``Re_g_eq8``, the group inside Eq. (8).
+    """
+    re_g, lo, hi = s[group], P["Re_g_min"], P["Re_g_max"]
+    return {"inside": (re_g >= lo) & (re_g <= hi), "n_above": int(np.sum(re_g > hi)),
+            "n_below": int(np.sum(re_g < lo)), "min": float(re_g.min()), "max": float(re_g.max()),
+            "margin": float(min(np.min(np.abs(re_g - lo)) / lo, np.min(np.abs(re_g - hi)) / hi))}
+
+
 def range_stats(s7):
-    """Range checks of the Fig. 7 solve against the printed validity ranges."""
-    re_l, dp, bt, re_g = s7["Re_l"], s7["dP_grav"], s7["beta_t"], s7["Re_g"]
+    """Range checks of the Fig. 7 solve against the other printed validity ranges."""
+    re_l, dp, bt = s7["Re_l"], s7["dP_grav"], s7["beta_t"]
     return {
         "n_re_l": int(np.sum((re_l >= P["Re_l_min"]) & (re_l <= P["Re_l_max"]))),
         "re_l_margin": float(min(np.min(np.abs(re_l - P["Re_l_min"])) / P["Re_l_min"],
@@ -625,13 +677,14 @@ def range_stats(s7):
         "dp_grav_max": float(dp.max()),
         "n_bt": int(np.sum(bt > P["beta_t_min"])),
         "bt_min": float(bt.min()),
-        "n_re_g": int(np.sum((re_g >= P["Re_g_min"]) & (re_g <= P["Re_g_max"]))),
-        "re_g_margin": float(np.min(np.abs(re_g - P["Re_g_max"])) / P["Re_g_max"]),
+
     }
 
 
 SER24 = (holdup.v_g_m_s == 0.24).values
-RS7 = range_stats(sol7)
+SER10 = (holdup.rho_g_kg_m3 == 10.4).values
+RS7, RG7, RG7_EQ8 = range_stats(sol7), re_g_range(sol7), re_g_range(sol7, "Re_g_eq8")
+IN7 = RG7["inside"]
 print("7. Hold-up: coupled pair vs the 16 digitised Fig. 7 points")
 print(f"   mean |dev| {np.abs(dev7).mean()*100:.1f} %, bias {dev7.mean()*100:+.1f} %, "
       f"worst {np.abs(dev7).max()*100:.1f} %")
@@ -648,33 +701,46 @@ print("         approaching the Ergun limits")
 GA7 = DP_C ** 3 * P["water_density"] ** 2 * G / P["water_viscosity"] ** 2
 print(f"      Ga_l = {GA7:.4g}: this system IS the printed range cap 0.32e6 "
       f"({(GA7/0.32e6-1)*100:+.1f} %, check 3)")
-print(f"      Re_g in [200,5000]: {RS7['n_re_g']}/16 (the v_g = 0.24 m/s series sits at "
-      f"Re_g {sol7['Re_g'][SER24].min():.0f}-{sol7['Re_g'][SER24].max():.0f}, just above "
-      "Eq. 8's fitted cap;")
-print("      the paper itself notes f_lg tends to Re^-0.25 there, a mild extrapolation,")
-print(f"      and that series' deviations, {dev7[SER24].min()*100:+.1f} % to "
-      f"{dev7[SER24].max()*100:+.1f} %, do not stand out)")
+print(f"      Re_g (hydraulic diameter eps/a_s, p. 411) in [200,5000]: {IN7.sum()}/16; "
+      f"{RG7['n_above']} above 5000,")
+print(f"      {RG7['n_below']} below 200: {int(np.sum(SER10 & ~IN7))} of the {SER10.sum()} points of the "
+      f"10.4 kg/m3 series ({sol7['Re_g_hyd'][SER10].min():.0f} to "
+      f"{sol7['Re_g_hyd'][SER10].max():.0f})")
+print(f"      and {int(np.sum(~SER10 & ~IN7))} other (at {sol7['Re_g_hyd'][~SER10 & ~IN7].max():.0f}). "
+      "Eq. (8) is extrapolated downwards there; the hold-ups")
+print(f"      do not suffer: mean |dev| {np.abs(dev7[~IN7]).mean()*100:.1f} % below 200, "
+      f"{np.abs(dev7[IN7]).mean()*100:.1f} % inside")
+print(f"      the v_g = 0.24 m/s series, at Re_g {sol7['Re_g_hyd'][SER24].min():.0f} to "
+      f"{sol7['Re_g_hyd'][SER24].max():.0f}, is inside; its deviations run from "
+      f"{dev7[SER24].min()*100:+.1f} % to {dev7[SER24].max()*100:+.1f} %")
 
 # %%
-INR = (sol6["Re_g"] >= P["Re_g_min"]) & (sol6["Re_g"] <= P["Re_g_max"])
-RE_G6_MARGIN = float(min(np.min(np.abs(sol6["Re_g"] - P["Re_g_min"])) / P["Re_g_min"],
-                         np.min(np.abs(sol6["Re_g"] - P["Re_g_max"])) / P["Re_g_max"]))
+RG6, RG6_EQ8 = re_g_range(sol6), re_g_range(sol6, "Re_g_eq8")
+INR = RG6["inside"]
 N_HI = int(np.sum(sol6["dP_grav"] > P["dP_rho_gL_max"]))
 DPG_MARGIN = float(np.min(np.abs(sol6["dP_grav"] - P["dP_rho_gL_max"])) / P["dP_rho_gL_max"])
 print("8. Pressure gradient: coupled pair vs the 20 digitised Fig. 6 points")
 print(f"   all 20 points:      mean |dev| {np.abs(dev6).mean()*100:.1f} %, "
       f"bias {dev6.mean()*100:+.1f} %")
-print(f"   Re_g in [200,5000] ({INR.sum()} pts): mean |dev| "
+print(f"   Re_g in [200,5000] ({INR.sum()} pts, on eps/a_s): mean |dev| "
       f"{np.abs(dev6[INR]).mean()*100:.1f} %, bias {dev6[INR].mean()*100:+.1f} %")
+print(f"   Re_g below 200 ({RG6['n_below']} pts, down to {RG6['min']:.1f}): mean |dev| "
+      f"{np.abs(dev6[~INR]).mean()*100:.1f} %, bias {dev6[~INR].mean()*100:+.1f} %; "
+      f"{RG6['n_above']} above 5000 (largest {RG6['max']:.0f})")
+print(f"   the range is read as printed. Applied to the group inside Eq. (8) it would hold "
+      f"{RG7_EQ8['inside'].sum()} of the 16")
+print(f"      and {RG6_EQ8['inside'].sum()} of the 20 points instead; the paper does not say more")
 print(f"   note: {N_HI} high-density point{'s' if N_HI != 1 else ''} "
       f"sit{'' if N_HI != 1 else 's'} above Eq. 9's fitted "
       f"dP/rho_l gL <= 16 (max {sol6['dP_grav'].max():.1f}); there the co-predicted")
-print("   hold-up is an extrapolation, exactly as the paper warns near pulse flow")
+print(f"   hold-up is an extrapolation of Eq. (9); the largest measured value, "
+      f"{pgrad.dP_L_N_m3.max()/(P['ethanol_density']*G):.1f}, is")
+print("   above the printed 16 as well")
 print(f"   paper's own statistics for Eq. (8): mean rel. error "
       f"{P['eq8_mean_rel_error']*100:.0f} %, std {P['eq8_error_std']}")
-print("   -> inside the stated error, but with a systematic +10 % bias; the")
+print(f"   -> inside the stated error, but with a systematic {dev6.mean()*100:+.0f} % bias; the")
 print("      candidates are the unprinted tall-bed porosity, d_p = 3 +/- 0.5 mm,")
-print("      and the gas-identity ambiguity, each measured:")
+print("      the gas-identity ambiguity and Eq. (8)'s own prefactor, each measured:")
 
 
 def pgrad_bias(op):
@@ -750,6 +816,32 @@ print(f"      per small step: 0.05 mm in d_p moves the bias by {STEP_DP:.1f} poi
       f"0.005 in eps by {STEP_EPS:.1f}")
 
 
+def prefactor_for_zero_bias(op, lo=80.0, hi=400.0):
+    """Prefactor of Eq. (8) at which the Fig. 6 bias vanishes; ``brentq`` raises
+    when the bias has one sign over the whole bracket."""
+    return brentq(lambda c: pgrad_bias(op.with_(eq8_prefactor=c)), lo, hi, xtol=1e-9)
+
+
+def fig6_and_fig7(prefactor, op7=OP7):
+    """Mean |dev| of Fig. 6, and mean |dev| and bias of Fig. 7, with that prefactor."""
+    d7, d6 = deviations(HoldupPressureClosure(op7.with_(eq8_prefactor=prefactor)).solve(),
+                        HoldupPressureClosure(OP6.with_(eq8_prefactor=prefactor)).solve())
+    return np.abs(d6).mean(), np.abs(d7).mean(), d7.mean()
+
+
+C8_ZERO = prefactor_for_zero_bias(OP6)
+C8_D6, C8_D7, C8_B7 = fig6_and_fig7(C8_ZERO)
+EPS_D6, DP_D6 = (np.abs(HoldupPressureClosure(op).solve()["dPL"] / pgrad.dP_L_N_m3.values - 1).mean()
+                 for op in (OP6.with_(eps=EPS_ZERO), OP6.with_(d_p=DP_ZERO)))
+print(f"      Eq. (8)'s prefactor, fitted to more systems than this one: {C8_ZERO:.0f} instead of 155")
+print(f"      also removes the bias, and brings the Fig. 7 hold-ups, on the other packing, from")
+print(f"      {np.abs(dev7).mean()*100:.1f} % to {C8_D7*100:.1f} % mean |dev| "
+      f"(bias {dev7.mean()*100:+.1f} % to {C8_B7*100:+.1f} %)")
+print(f"      Fig. 6 cannot tell the three apart: mean |dev| {EPS_D6*100:.1f} % with eps, "
+      f"{DP_D6*100:.1f} % with d_p, {C8_D6*100:.1f} % with")
+print("      the prefactor at its zero-bias value. The page keeps the printed constants")
+
+
 def gas_flip(op, he=HE, n2=N2):
     """Flip every gas-ambiguous Fig. 6 point (nitrogen by default) to helium.
 
@@ -772,27 +864,29 @@ print(f"      viscosity ratio reaches {VISC_RATIO:.3f}, but it enters as Re_g^-0
 print(f"      {N_AMBIGUOUS} to the other gas moves dP/L by at most {FLIP_MAX*100:.1f} % "
       f"and the overall bias from")
 print(f"      {dev6.mean()*100:+.1f} % to {FLIP_BIAS*100:+.1f} % "
-      f"({(FLIP_BIAS - dev6.mean())*100:+.2f} points). It is the smallest of the three candidates,")
+      f"({(FLIP_BIAS - dev6.mean())*100:+.2f} points). It is the smallest of the candidates,")
 print("      and it cannot explain the bias: it points the wrong way.")
 
 # %% [markdown]
-# ### The gas-density claim, tested on a properly matched pair
+# ### The size of the gas effect on the hold-up, from one pair of series
 #
-# Fig. 7 contains one clean group comparison: the open-circle and filled-square
-# series share $v_g = 0.05$ m/s and the same four nominal $v_l$ settings, and
-# differ only in gas density (52.2 vs 10.4 kg/m³). Unlike the `F1.4` SF₆ test,
-# the groups overlap in every other variable, so the measured ratio is the gas
-# effect, with no confound. The digitised abscissae are not bit-identical between the
-# two series, because each was read off the figure separately; the cell below
-# prints how far apart they are and what that is worth, so the pairing is
-# measured rather than asserted.
+# In Fig. 7 the open-circle and filled-square series share $v_g = 0.05$ m/s and
+# the same four nominal $v_l$ settings, and differ in gas density (52.2 against
+# 10.4 kg/m³). The figure does not name the gas. Within the 7.5 MPa of the
+# apparatus 52.2 kg/m³ must be nitrogen; 10.4 kg/m³ is either nitrogen or helium, at
+# the pressures printed below. In both cases the pressure changes with the
+# density, so this pair measures the size of the gas effect. It cannot separate
+# density from pressure. That separation is the paper's Fig. 2, where helium at
+# 7.0 MPa and nitrogen at 1.0 MPa share one transition line.
 #
-# The model says the entire effect routes through $\Delta P$ in Eq. (9) (that
-# much is structural, since $\rho_g$ appears nowhere else in Eq. (9)), so the
-# test is whether the *size* of the shift comes out right: at higher $\rho_g$ the
-# pressure gradient grows, the modified Galileo number grows, and the hold-up
-# falls. This one can fail, and it partly does: the direction and order of
-# magnitude are right, the magnitude is overpredicted. The numbers are below.
+# The model routes the entire effect through $\Delta P$ in Eq. (9), since $\rho_g$
+# appears nowhere else in it: at higher $\rho_g$ the pressure gradient grows, the
+# modified Galileo number grows, and the hold-up falls. The cell compares the
+# size of that shift with the measured one. As a yardstick it also prints the same
+# comparison for the two pairs of series at constant density, where only $v_g$
+# differs. The digitised abscissae of the paired series are not bit-identical,
+# because each was read off the figure separately; the cell prints how far apart
+# they are and what that is worth.
 
 # %%
 def matched_pair(s7, low="filled_square", high="open_circle"):
@@ -812,18 +906,41 @@ print(f"how well matched the two series are in v_l: worst mismatch "
 print(f"   beta_dyn ~ Re_l^0.55, so that is worth "
       f"{((1+VL_MISMATCH.max())**0.55 - 1)*100:.1f} % on the ratio, an order of")
 print("   magnitude smaller than the effect being measured, so the pairing holds")
-print("\nbeta_dyn(rho_g=10.4) / beta_dyn(rho_g=52.2), matched v_g = 0.05 m/s:")
+
+
+def pair_gap(s7, low, high):
+    """Model over measured mean hold-up ratio of two Fig. 7 series, minus 1."""
+    _, r_meas, r_model, _ = matched_pair(s7, low, high)
+    return r_model.mean() / r_meas.mean() - 1.0
+
+
+def helium_shift(op):
+    """Predicted density shift of the hold-up with the 10.4 kg/m3 series in helium."""
+    eta = np.where(SER10, gas_viscosity(op.rho_g, *HE), op.eta_g)
+    return matched_pair(HoldupPressureClosure(op.with_(eta_g=eta)).solve())[2].mean() - 1.0
+
+
+SHIFT_HE = helium_shift(OP7)
+GAP_V1 = pair_gap(sol7, "open_circle", "filled_circle")     # v_g 0.05 against 0.11 m/s
+GAP_V2 = pair_gap(sol7, "filled_circle", "open_square")     # v_g 0.11 against 0.24 m/s
+REPRODUCIBILITY = 0.05     # p. 407: dynamic hold-ups "reproducible within a relative error of 5"
+print("\nbeta_dyn(rho_g=10.4) / beta_dyn(rho_g=52.2), both at v_g = 0.05 m/s:")
 print(pd.DataFrame({"v_l [mm/s]": OC.v_l_m_s.values * 1e3, "measured": R_MEAS,
                     "model": R_MODEL}).to_string(index=False, float_format="%.3f"))
 print(f"   mean measured ratio {R_MEAS.mean():.3f}, mean model ratio {R_MODEL.mean():.3f}")
-print(f"   -> a 5x density change moves the measured hold-up by {SHIFT_MEAS*100:.1f} %; "
-      "routing that")
-print(f"      through the pressure gradient alone, as Eq. (9) does, predicts {SHIFT_MODEL*100:.1f} %.")
-print(f"      The mechanism is confirmed in sign and order of magnitude and")
-print(f"      OVERPREDICTED in size by a factor {SHIFT_MODEL/SHIFT_MEAS:.1f}. The check can fail and it")
-print(f"      partly does: {(R_MODEL.mean()/R_MEAS.mean()-1)*100:+.1f} % on the ratio itself, which is")
-print("      inside the +/-8 % Eq. (9) carries, so this sharpens the paper's")
-print("      claim without contradicting it.")
+print(f"   gas and pressure (Table 2): 52.2 kg/m3 is nitrogen at {52.2/N2[0]:.0f} bar; "
+      f"10.4 kg/m3 is nitrogen at {10.4/N2[0]:.0f} bar")
+print(f"      or helium at {10.4/HE[0]:.0f} bar")
+print(f"   -> between the two densities the measured hold-up changes by {SHIFT_MEAS*100:.1f} %; "
+      f"Eq. (9), through the")
+print(f"      pressure gradient alone, predicts {SHIFT_MODEL*100:.1f} % "
+      f"({SHIFT_HE*100:.1f} % if the 10.4 kg/m3 gas is helium),")
+print(f"      {SHIFT_MODEL/SHIFT_MEAS:.1f} times the measured shift")
+print(f"      on the ratio itself that is {(R_MODEL.mean()/R_MEAS.mean()-1)*100:+.1f} %, against the "
+      f"{REPRODUCIBILITY*100:.0f} % reproducibility of a dynamic hold-up (p. 407)")
+print(f"      the same comparison at constant density: {GAP_V1*100:+.1f} % for v_g = 0.05 against "
+      f"0.11 m/s, {GAP_V2*100:+.1f} % for 0.11 against 0.24")
+print("      The pair gives no evidence for a density effect outside the pressure gradient.")
 
 
 def as_reading(op):
@@ -842,6 +959,27 @@ print(f"   pressure gradient; coupled, the hold-up predictions rise by "
       f"{(AS_RATIO.min()-1)*100:.0f} % to {(AS_RATIO.max()-1)*100:.0f} %,")
 print(f"   a bias of {AS_BIAS*100:+.1f} % against the data, where the per-bed-volume reading "
       f"gives {dev7.mean()*100:+.1f} %: the per-bed-volume reading is the paper's")
+
+# %%
+def no_gas_holdup(v_g, eps=EPS_C):
+    """Dynamic hold-up of water at 8 mm/s on the cylinders at gas velocity ``v_g``."""
+    op = OperatingPoints([v_g], [8e-3], [52.2], [float(gas_viscosity(52.2, *N2))],
+                         P["water_density"], P["water_viscosity"], eps, DP_C, EPS_BR)
+    return float(HoldupPressureClosure(op).solve()["beta_dyn"][0])
+
+
+print("the limit of no gas flow (water at 8 mm/s on the cylinders)")
+try:
+    with np.errstate(all="ignore"):
+        no_gas_holdup(0.0)
+    print("   v_g = 0: solved")
+except (NewtonBreakdown, RuntimeError) as err:
+    print(f"   v_g = 0: raises {type(err).__name__}, because Eq. (8) contains Re_g^-0.37")
+B_NO_GAS = no_gas_holdup(1e-6)
+print(f"   v_g = 1e-6 m/s: beta_dyn = {B_NO_GAS:.4f}")
+GAS_SIDE_BAR = 18.0 / P["n2_density_per_bar"]     # p. 410: 18 kg/m3, aqueous DEA
+print(f"gas-side resistance of the CO2 absorption can no longer be neglected above 18 kg/m3 (p. 410),")
+print(f"   which is nitrogen at {GAS_SIDE_BAR:.0f} bar")
 
 # %% [markdown]
 # ### Claims: what each number is, and how it is checked
@@ -869,6 +1007,9 @@ claims.value("pgrad_bias", dev6.mean())
 claims.value("pgrad_worst_abs_dev", np.abs(dev6).max())
 claims.value("pgrad_inrange_mean_abs_dev", np.abs(dev6[INR]).mean())
 claims.value("pgrad_inrange_bias", dev6[INR].mean())
+claims.value("pgrad_below200_mean_abs_dev", np.abs(dev6[~INR]).mean(), note="Re_g on eps/a_s")
+claims.value("holdup_inrange_mean_abs_dev", np.abs(dev7[IN7]).mean(), note="Re_g on eps/a_s")
+claims.value("holdup_below200_mean_abs_dev", np.abs(dev7[~IN7]).mean(), note="Re_g on eps/a_s")
 claims.value("ser024_dev_min", dev7[SER24].min(), note="v_g = 0.24 m/s series")
 claims.value("ser024_dev_max", dev7[SER24].max(), note="v_g = 0.24 m/s series")
 # --- counts set by the data ------------------------------------------------------------
@@ -886,10 +1027,13 @@ claims.value("fig7_dp_grav_max", RS7["dp_grav_max"])
 claims.count("fig7_n_beta_t_above_025", sol7["beta_t"], P["beta_t_min"], min_margin=0.01,
              note="beta_t > 0.25, Eq. 8's fitted floor")
 claims.value("fig7_beta_t_min", RS7["bt_min"], rtol=0.01)
-claims.exact("fig7_n_re_g_in_range", RS7["n_re_g"], margin=RS7["re_g_margin"], min_margin=0.01,
-             note="margin: closest Re_g to 5000, relative")
-claims.exact("fig6_n_re_g_in_range", int(INR.sum()), margin=RE_G6_MARGIN, min_margin=0.01,
-             note="margin: closest Re_g to 200 or 5000, relative")
+for fig, rg in (("fig7", RG7), ("fig6", RG6)):     # Re_g on eps/a_s, as printed on p. 411
+    for name, n in (("in_range", int(rg["inside"].sum())), ("below_200", rg["n_below"]),
+                    ("above_5000", rg["n_above"])):
+        claims.exact(f"{fig}_n_re_g_{name}", n, margin=rg["margin"], min_margin=0.01,
+                     note="Re_g on eps/a_s; margin: closest Re_g to 200 or 5000, relative")
+    claims.value(f"{fig}_re_g_min", rg["min"])
+    claims.value(f"{fig}_re_g_max", rg["max"])
 claims.exact("fig6_n_dp_grav_above_16", N_HI, margin=DPG_MARGIN, min_margin=0.01,
              note="margin: closest dP/(rho_l g L) to 16, relative")
 # --- the closure ---------------------------------------------------------------------
@@ -905,6 +1049,7 @@ claims.value("he_n2_density_coeff_ratio", T2["he_n2_ratio"], rtol=1e-9)
 claims.value("he70_n2_10_equiv_relerr", T2["equiv_relerr"], rtol=1e-9)
 claims.value("ga_l_cap_relerr", T2["ga_cap_relerr"], rtol=1e-6)
 claims.value("re_l_at_vl_max", T2["re_l_vlmax"], rtol=1e-9)
+claims.value("ga_l_table2_min", T2["ga_min"], rtol=1e-6)
 claims.bound("eq5_eq8_identity", EQ58_GAP, max=1e-14, basis="identity",
              note="Eq. 5 with f_lg = 155 Re^-0.37 is Eq. 8 rearranged")
 claims.value("eq7_eq8_factor", EQ78_FACTOR, rtol=1e-9, note="155 x 6^-0.37")
@@ -938,6 +1083,10 @@ claims.value("pgrad_bias_dp25", BIAS_DP[2.5e-3])
 claims.value("dp_zero_bias_mm", DP_ZERO * 1e3, rtol=1e-6, note="brentq to 1e-12 m")
 claims.value("bias_step_dp_005mm_pts", STEP_DP)
 claims.value("bias_step_eps_0005_pts", STEP_EPS)
+claims.value("eq8_prefactor_zero_bias", C8_ZERO, rtol=1e-3, note="brentq to 1e-9; 155 is printed")
+claims.value("pgrad_mean_abs_dev_prefactor", C8_D6, note="Fig. 6 at the zero-bias prefactor")
+claims.value("holdup_mean_abs_dev_prefactor", C8_D7, note="Fig. 7 at the zero-bias prefactor")
+claims.value("holdup_bias_prefactor", C8_B7, note="Fig. 7 at the zero-bias prefactor")
 claims.exact("gas_flip_smallest_candidate",
              bool(abs(FLIP_BIAS - dev6.mean()) * 100 < min(abs(STEP_DP), abs(STEP_EPS))),
              margin=min(abs(STEP_DP), abs(STEP_EPS)) - abs(FLIP_BIAS - dev6.mean()) * 100,
@@ -954,11 +1103,17 @@ claims.value("gas_density_shift_meas_pct", SHIFT_MEAS * 100)
 claims.value("gas_density_shift_model_pct", SHIFT_MODEL * 100)
 claims.value("gas_density_overprediction", SHIFT_MODEL / SHIFT_MEAS)
 claims.value("gas_density_ratio_discrepancy_pct", (R_MODEL.mean() / R_MEAS.mean() - 1) * 100)
+claims.value("gas_density_shift_model_he_pct", SHIFT_HE * 100, note="10.4 kg/m3 series in helium")
+claims.value("vg_005_011_ratio_discrepancy_pct", GAP_V1 * 100, note="constant density")
+claims.value("vg_011_024_ratio_discrepancy_pct", GAP_V2 * 100, note="constant density")
 claims.value("matched_pair_vl_mismatch_max", VL_MISMATCH.max())
 claims.value("as_alt_factor", AS_FACTOR, rtol=1e-9)
 claims.value("as_alt_coupled_rise_min_pct", (AS_RATIO.min() - 1) * 100)
 claims.value("as_alt_coupled_rise_max_pct", (AS_RATIO.max() - 1) * 100)
 claims.value("as_alt_bias", AS_BIAS)
+# --- limits quoted in Reuse and in What pymrm adds ----------------------------------------
+claims.value("no_gas_beta_dyn", B_NO_GAS, rtol=0.01, note="v_g = 1e-6 m/s, water at 8 mm/s")
+claims.value("gas_side_limit_n2_bar", GAS_SIDE_BAR, rtol=1e-6, note="18 kg/m3 of nitrogen")
 
 # prose numbers
 claims.says("80", "eq7_eq8_factor")                          # The published model
@@ -971,6 +1126,18 @@ claims.says("9.2", "gas_density_shift_meas_pct")
 claims.says("13.1", "gas_density_shift_model_pct")
 claims.says("1.4", "gas_density_overprediction")
 claims.says("3.5", "gas_density_ratio_discrepancy_pct")
+claims.says("12.6", "gas_density_shift_model_he_pct")         # assumption 2
+claims.says("2.4", "vg_005_011_ratio_discrepancy_pct")
+claims.says("-2.4", "vg_011_024_ratio_discrepancy_pct")
+claims.says("16", "gas_side_limit_n2_bar")
+claims.says("8.6 %", "pgrad_inrange_mean_abs_dev")           # meta.yaml agreement
+claims.says("9", "fig6_n_re_g_in_range")
+claims.says("5", "fig7_n_re_g_below_200")                    # meta.yaml caveats
+claims.says("11", "fig6_n_re_g_below_200")
+claims.says("135", "eq8_prefactor_zero_bias")                # meta.yaml agreement
+claims.says("3.8 %", "pgrad_mean_abs_dev_prefactor")
+claims.says("2.0 %", "holdup_mean_abs_dev_prefactor")
+claims.says("3.5e4", "ga_l_table2_min")                      # Reuse
 claims.says("under 0.01", "eps_zero_shift")                  # printed and in meta.yaml
 claims.says("0.3987", "eps_zero_bias")
 claims.says("-11.8 %", "pgrad_bias_eps041")
@@ -1017,7 +1184,16 @@ for metric, val in (("holdup_mean_abs_dev", np.abs(_d7).mean()), ("holdup_bias",
                     ("fig7_dp_grav_max", _rs7["dp_grav_max"]),
                     ("fig7_n_beta_t_above_025", _rs7["n_bt"]),
                     ("fig7_beta_t_min", _rs7["bt_min"]),
-                    ("fig7_n_re_g_in_range", _rs7["n_re_g"])):
+                    ("holdup_inrange_mean_abs_dev",
+                     np.abs(_d7[re_g_range(_s7)["inside"]]).mean()),
+                    ("holdup_below200_mean_abs_dev",
+                     np.abs(_d7[~re_g_range(_s7)["inside"]]).mean()),
+                    ("gas_density_shift_model_he_pct", helium_shift(_op7) * 100),
+                    ("vg_005_011_ratio_discrepancy_pct",
+                     pair_gap(_s7, "open_circle", "filled_circle") * 100),
+                    ("vg_011_024_ratio_discrepancy_pct",
+                     pair_gap(_s7, "filled_circle", "open_square") * 100),
+                    ("no_gas_beta_dyn", no_gas_holdup(1e-6, eps=0.41))):
     brk(ROW, metric, val)
 _f, _r, _b = as_reading(_op7)
 brk(ROW, "as_alt_factor", _f)
@@ -1029,6 +1205,14 @@ brk(ROW, "gas_density_ratio_model", _rp.mean())
 brk(ROW, "gas_density_shift_model_pct", (_rp.mean() - 1) * 100)
 brk(ROW, "gas_density_overprediction", (_rp.mean() - 1) / (_rm.mean() - 1))
 brk(ROW, "gas_density_ratio_discrepancy_pct", (_rp.mean() / _rm.mean() - 1) * 100)
+
+# --- the Reynolds number the printed range refers to ----------------------------------------
+ROW = "range 200 to 5000 applied to the group inside Eq. 8"
+for _fig, _rg in (("fig7", re_g_range(sol7, "Re_g_eq8")), ("fig6", re_g_range(sol6, "Re_g_eq8"))):
+    for metric, val in (("n_re_g_in_range", int(_rg["inside"].sum())),
+                        ("n_re_g_below_200", _rg["n_below"]), ("n_re_g_above_5000", _rg["n_above"]),
+                        ("re_g_min", _rg["min"]), ("re_g_max", _rg["max"])):
+        brk(ROW, f"{_fig}_{metric}", val)
 
 # --- the Fig. 7 liquid: water viscosity 1.5 mPa s instead of 1.0 --------------------------------
 ROW = "water viscosity 1.5 mPa s instead of 1.0"
@@ -1044,12 +1228,13 @@ ROW = "sphere diameter 3.5 mm instead of 3.0"
 _op6 = OP6.with_(d_p=3.5e-3)
 _s6 = HoldupPressureClosure(_op6).solve()
 _d6 = _s6["dPL"] / pgrad.dP_L_N_m3.values - 1.0
-_inr = (_s6["Re_g"] >= P["Re_g_min"]) & (_s6["Re_g"] <= P["Re_g_max"])
+_inr = re_g_range(_s6)["inside"]
 for metric, val in (("pgrad_mean_abs_dev", np.abs(_d6).mean()), ("pgrad_bias", _d6.mean()),
                     ("pgrad_worst_abs_dev", np.abs(_d6).max()),
                     ("pgrad_inrange_mean_abs_dev", np.abs(_d6[_inr]).mean()),
                     ("pgrad_inrange_bias", _d6[_inr].mean()),
-                    ("fig6_n_re_g_in_range", int(_inr.sum())),
+                    ("pgrad_below200_mean_abs_dev", np.abs(_d6[~_inr]).mean()),
+                    ("eq8_prefactor_zero_bias", prefactor_for_zero_bias(_op6)),
                     ("fig6_n_dp_grav_above_16",
                      int(np.sum(_s6["dP_grav"] > P["dP_rho_gL_max"]))),
                     ("pgrad_bias_eps037", pgrad_bias(_op6.with_(eps=0.37))),
@@ -1063,6 +1248,10 @@ brk(ROW, "gas_flip_bias_shift_pts", (_fb - _d6.mean()) * 100)
 _ef, _ec = eps_elasticity(_op6)
 brk(ROW, "dpl_eps_exponent_coupled_min", _ec.min())
 brk(ROW, "dpl_eps_exponent_coupled_max", _ec.max())
+ROW = "Eq. 8 prefactor left at 155"
+for metric, val in zip(("pgrad_mean_abs_dev_prefactor", "holdup_mean_abs_dev_prefactor",
+                        "holdup_bias_prefactor"), fig6_and_fig7(155.0)):
+    brk(ROW, metric, val)
 ROW = "sphere porosity 0.41 instead of 0.39"
 brk(ROW, "pgrad_bias_dp25", pgrad_bias(OP6.with_(eps=0.41, d_p=2.5e-3)))
 brk(ROW, "pgrad_bias_dp35", pgrad_bias(OP6.with_(eps=0.41, d_p=3.5e-3)))
@@ -1099,12 +1288,15 @@ brk(ROW, "gas_flip_dpl_change_max", _fm)
 # --- Table 2 transcription -------------------------------------------------------------------------
 ROW = "N2 density coefficient 1.25 per bar instead of 1.15"
 _t2 = table2_checks(dict(P, n2_density_per_bar=1.25))
+brk(ROW, "gas_side_limit_n2_bar", 18.0 / 1.25)
 brk(ROW, "table2_n2_density_relerr", _t2["rho_relerr_n2"])
 brk(ROW, "he_n2_density_coeff_ratio", _t2["he_n2_ratio"])
 brk(ROW, "he70_n2_10_equiv_relerr", _t2["equiv_relerr"])
 ROW = "He density coefficient 0.18 per bar instead of 0.16"
 _t2 = table2_checks(dict(P, he_density_per_bar=0.18))
 brk(ROW, "table2_he_density_relerr", _t2["rho_relerr_he"])
+brk("ethylene glycol viscosity 2.6 mPa s instead of 2.9", "ga_l_table2_min",
+    table2_checks(dict(P, etg40_viscosity=2.6e-3))["ga_min"])
 
 # --- Eqs. 5, 7 and 8 -------------------------------------------------------------------------------
 brk("Eq. 7 as printed used as the friction factor of Eq. 5", "eq5_eq8_identity",
@@ -1172,19 +1364,22 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # `compute_boundary_values`, and the paper's own Eq. (3) provides the exact
 # solution that measures the discretisation error (first order, as upwind must
 # be). Swap the linear sink for the real DEA kinetics with liquid-side balances
-# and this skeleton becomes a working high-pressure absorber model: that is the
-# reuse path.
+# and a gas-side resistance and this skeleton becomes an absorber model. The gas
+# side is not optional at pressure: the paper (p. 410) estimates that for CO₂ it
+# can no longer be neglected above 18 kg/m³ (nitrogen at about 16 bar) for the
+# aqueous DEA solution used here and above 70 kg/m³ for the viscous one, and it has
+# no $k_g$ data for trickle flow.
 #
-# **And a sharpened version of the paper's argument.** "Density, not pressure"
-# is demonstrated in the paper by overlaying transition lines. Here it becomes a
-# matched-pair number, and a number can disagree: a 5× density change moves the
-# measured hold-up by 9.2 %, while routing the whole effect through the pressure
-# gradient (which is what Eq. (9) does, $\rho_g$ appearing nowhere else in it)
-# predicts 13.1 %. The mechanism is right in sign and order of magnitude and
-# overpredicted in size by a factor of 1.4. That is a 3.5 % discrepancy on the ratio
-# itself, inside the 8 % Eq. (9) carries, so it sharpens the paper's claim rather
-# than contradicting it; but it is evidence that the pressure gradient is not
-# quite the *whole* of the density effect, and the page reports it as such.
+# **And a number for the gas effect on the hold-up.** The paper shows "density,
+# not pressure" with the transition lines of its Fig. 2; this page does not test
+# that. It measures the size of the gas effect on the hold-up: between 52.2 and
+# 10.4 kg/m³ the measured hold-up changes by 9.2 %, while routing the whole effect
+# through the pressure gradient, as Eq. (9) does, predicts 13.1 %, larger by a
+# factor of 1.4. On the ratio of the hold-ups that is 3.5 %, inside the 5 %
+# reproducibility the paper gives for a dynamic hold-up (p. 407). At constant
+# density the closure misses the hold-up ratios of the same figure by +2.4 % ($v_g$ =
+# 0.05 against 0.11 m/s) and -2.4 % (0.11 against 0.24). The pair therefore gives no evidence for
+# a density effect outside the pressure gradient.
 
 # %% [markdown]
 # ## Reuse
@@ -1194,15 +1389,21 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # properties and $(\varepsilon, d_p, \varepsilon\beta_r)$ in SI, and its
 # `solve()` returns hold-up, pressure gradient, and the dimensionless groups for
 # range checking; it raises when Newton does not converge. Use it as the
-# hydrodynamic closure of any trickle-bed reactor model: `G1.8` (partial
-# wetting, this paper's sibling case) is the natural consumer, and a
-# high-pressure hydrogenation model needs exactly this pair.
+# hydrodynamic closure of a trickle-bed reactor model inside the ranges below, for
+# example a high-pressure hydrogenation. A gas velocity of exactly zero raises, because
+# Eq. (8) contains $Re_g^{-0.37}$; pass a small one such as 1e-6 m/s instead (the cell
+# above the claims shows both). Without gas flow the paper lowers the exponent
+# on $Re_l$ from 0.55 to 0.36 as $Re_l$ falls from 15 to 11 (p. 412), which Eq. (9)
+# does not contain.
 #
 # **Ranges, from the paper.** $\beta_t > 0.25$ and $200 < Re_g < 5000$ for the
-# pressure gradient (below $\beta_t = 0.25$ it *underestimates*, approaching the
-# Ergun limits); $2 \le Re_l \le 55$, $3.2{\times}10^3 \le Ga_l \le
-# 0.32{\times}10^6$, $\Delta P/\rho_l g L \le 16$ for the hold-up. Trickle-flow
-# regime only: past the pulse transition the hold-up is overestimated and the
+# pressure gradient, with $Re_g$ on the hydraulic diameter $\varepsilon/a_s$
+# (`Re_g_hyd`), one sixth of the group printed in Eq. (8) (`Re_g_eq8`). Below
+# $\beta_t = 0.25$ Eq. (8) *underestimates*, approaching the Ergun limits. For the
+# hold-up, $2 \le Re_l \le 55$, $3.2{\times}10^3 \le Ga_l \le
+# 0.32{\times}10^6$, $\Delta P/\rho_l g L \le 16$ (`Re_l`, `Ga_l`, `dP_grav`).
+# The lowest $Ga_l$ of a Table 2 liquid on these packings is 3.5e4, above the
+# printed floor. Trickle-flow regime only: under stronger pulse flow the hold-up is overestimated and the
 # pressure drop underestimated (the paper says so). Non-foaming liquids; the
 # correlations carry no surface-tension term because none was observed on the
 # dynamic hold-up. `solve()` does not check these ranges; the returned groups
@@ -1220,7 +1421,8 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # the absorber's outlet with `CO2PlugFlow.conversion()`, which takes the exit-face
 # value, not the last cell.
 #
-# **Related pages.** `G1.8` (trickle-bed reactor consuming this closure),
+# **Related pages.** [`G1.8`](../G1.8-trickle-bed-partial-wetting/) (partially wetted catalyst
+# pellet; a liquid hold-up is what its wetting efficiency would need),
 # [`F1.4`](../F1.4-krishna-ellenberger-holdup/) (the template for testing a
 # correlation on its own figure), [`F2.3`](../F2.3-slurry-bubble-column-ft/)
 # (multiphase column with hydrodynamic closures), `F3.1` (the fast-reaction
@@ -1231,7 +1433,9 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # Chemical Engineering & Technology **14**(6) 406–413 (1991),
 # [doi:10.1002/ceat.270140608](https://doi.org/10.1002/ceat.270140608). The
 # atmospheric companion study is Wammes, Mechielsen and Westerterp, Chem. Eng.
-# Sci. 46 (1991) 409–417.
+# Sci. 46 (1991) 409–417; the force balances are from Wammes, Middelkamp, Huisman,
+# de Baas and Westerterp, AIChE J. 37 (1991) 1849–1862,
+# [doi:10.1002/aic.690371210](https://doi.org/10.1002/aic.690371210).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
