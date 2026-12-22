@@ -2,9 +2,9 @@
 
 Model code of gallery page B3.1 (Yagi and Kunii 1955). The conversion-time
 relation of the paper (eq. 6) holds three resistances in series; the page
-checks it against the integral of the resistances (eq. 5) and against its three
-classical limits, and solves the quasi-steady gas profile in the ash shell by
-pymrm.
+checks it against the integral of the three local resistances, whose mean over
+the core radius is eq. (5), and against its three classical limits, and solves
+the quasi-steady gas profile in the ash shell by pymrm.
 
 Contents
 --------
@@ -15,13 +15,21 @@ eq6, groups, theta_from_resistances, flow_analytic
 LAWS, limit_gaps
     The three classical single-resistance laws and the distance of eq. (6) from
     each in its limit.
+sum_of_times, own_time_error, time_error_map
+    The three laws, each with the time of its own resistance: their sum, the
+    error in the time when one of them is used alone, and that error over a
+    grid of (omega, gamma).
 regime_map
-    For a grid of (omega, gamma), the closest single-resistance law and its
-    largest error in the conversion time.
+    For a grid of (omega, gamma), the single-resistance law closest in shape
+    and its largest distance from eq. (6), with the total time of the three
+    resistances given.
 single_law_error, crest, resistance_shares
-    The same error at one point, its maximum over gamma at a given omega (the
+    The same distance at one point, its maximum over gamma at a given omega (the
     crest of the map, a kink found by a bounded 1D maximisation), and the
     shares of the three resistances.
+kc1_prefactor, kc1_parker_hottel
+    The reaction coefficient ``k_c1`` in cm/s from the specific combustion rate
+    of the paper's eq. (1).
 Shell
     The gas profile in the shell ``r_c < r < R`` by pymrm, and the molar flows
     to the core and from the film, read on the faces.
@@ -39,7 +47,8 @@ from scipy.sparse.linalg import spsolve
 from pymrm import compute_boundary_values, construct_div, construct_grad
 
 __all__ = ["eq6", "groups", "theta_from_resistances", "flow_analytic", "LAWS", "limit_gaps",
-           "regime_map", "single_law_error", "crest", "resistance_shares", "Shell"]
+           "sum_of_times", "own_time_error", "time_error_map", "regime_map", "single_law_error",
+           "crest", "resistance_shares", "kc1_prefactor", "kc1_parker_hottel", "Shell"]
 
 
 # ----------------------------------------------------------------- closed forms
@@ -167,8 +176,86 @@ def limit_gaps(x, eps_film=1e-9, big_ash=1e7, eps_reaction=1e-9):
     }
 
 
+def sum_of_times(x, omega, gamma, laws=LAWS):
+    """``theta / theta_B`` as the sum of the times of the three laws.
+
+    Each law is multiplied by the time of its own resistance, which is its
+    share of the total time ``theta_B``.
+
+    Parameters
+    ----------
+    x : array_like
+        ``r / R``.
+    omega, gamma : float
+        The two groups of eq. (6).
+    laws : dict
+        ``{name: f(X)}``; defaults to :data:`LAWS`, another dict is a defect.
+
+    Returns
+    -------
+    numpy.ndarray
+    """
+    X = 1 - np.asarray(x, float) ** 3
+    s = dict(zip(("reaction", "ash", "film"), resistance_shares(omega, gamma)))
+    return sum(s[k] * laws[k](X) for k in s)
+
+
+def own_time_error(omega, gamma, n_x=301):
+    """Smallest error in the time when one law is used with its own coefficient.
+
+    Read from the curves: for each law, the largest distance over the history
+    between eq. (6) and the law multiplied by the time of its own resistance.
+
+    Parameters
+    ----------
+    omega, gamma : float
+        The two groups of eq. (6).
+    n_x : int
+        Points in ``x = r / R`` from 0 to 1.
+
+    Returns
+    -------
+    float
+        The smallest of the three distances, as a fraction of ``theta_B``.
+    """
+    x = np.linspace(0.0, 1.0, n_x)
+    X = 1 - x**3
+    full = eq6(x, omega, gamma)
+    s = dict(zip(("reaction", "ash", "film"), resistance_shares(omega, gamma)))
+    return min(float(np.abs(full - s[k] * LAWS[k](X)).max()) for k in s)
+
+
+def time_error_map(om_g, ga_g, ash=1.0):
+    """One minus the largest resistance share, over a grid of (omega, gamma).
+
+    This is the error in the time for complete conversion, as a fraction of
+    that time, when the law of the largest resistance is used alone with its own
+    coefficient.
+
+    Parameters
+    ----------
+    om_g, ga_g : array_like
+        Values of omega (columns) and gamma (rows).
+    ash : float
+        Weight of the ash resistance; 0 drops it, a defect.
+
+    Returns
+    -------
+    numpy.ndarray
+        Shape ``(len(ga_g), len(om_g))``.
+    """
+    reaction = 1.0 / np.asarray(om_g, float)[None, :]
+    film = 1.0 / np.asarray(ga_g, float)[:, None]
+    largest = np.maximum(np.maximum(reaction, film), ash)
+    return 1.0 - largest / (reaction + film + ash)
+
+
 def regime_map(om_g, ga_g, n_x=300, laws=LAWS, cubic="printed"):
-    """The closest single-resistance law and its error over a grid of (omega, gamma).
+    """The law closest in shape to eq. (6) over a grid of (omega, gamma).
+
+    Both curves are ``theta / theta_B`` with ``theta_B`` the total time of the
+    three resistances, so the distance is an error of the curve shape and not of
+    the time a law predicts from its own coefficient (:func:`time_error_map`).
 
     Parameters
     ----------
@@ -203,7 +290,7 @@ def regime_map(om_g, ga_g, n_x=300, laws=LAWS, cubic="printed"):
 
 
 def single_law_error(omega, gamma, n_x=20001, laws=LAWS):
-    """Error of the closest single-resistance law at one (omega, gamma).
+    """Shape error of the closest single-resistance law at one (omega, gamma).
 
     Parameters
     ----------
@@ -282,6 +369,32 @@ def resistance_shares(omega, gamma):
     r = np.array([1.0 / omega, 1.0, 1.0 / gamma])
     r = r / r.sum()
     return float(r[0]), float(r[1]), float(r[2])
+
+
+def kc1_prefactor(molar_mass=12.0):
+    """Prefactor ``A`` of ``k_c1 = A sqrt(T) exp(-44000 / (R T))`` in cm/s.
+
+    The paper's eq. (1) gives ``10^3 K_c = 9.55e9 / sqrt(T) P_1 exp(-44000/RT)``
+    with ``K_c`` in g/(cm^2 s) and ``P_1`` in atm. One mole of oxygen burns one
+    mole of carbon (C + O2 -> CO2), so ``k_c1 C_1 = K_c / 12`` with the ideal gas
+    concentration ``C_1 = P_1 / (82.06 T)`` in mol/cm^3.
+
+    Parameters
+    ----------
+    molar_mass : float
+        g of solid per mole of oxygen, 12 for carbon; another value is a defect.
+
+    Returns
+    -------
+    float
+        cm/(s K^0.5).
+    """
+    return 1e-3 * 9.55e9 * 82.06 / molar_mass
+
+
+def kc1_parker_hottel(T):
+    """Reaction coefficient ``k_c1`` (cm/s) at temperature ``T`` (K)."""
+    return kc1_prefactor() * np.sqrt(T) * np.exp(-44000.0 / (1.987 * T))
 
 
 # ------------------------------------------------------------------- ash shell
