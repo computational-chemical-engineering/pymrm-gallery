@@ -1,48 +1,9 @@
 id: A2.9
 section: A
-title: Baldyga–Bourne engulfment
 catalog_reference: Chem. Eng. Sci. (1989)
-catalog_reference_is_wrong: >
-  WRONG JOURNAL. Both papers are in THE CHEMICAL ENGINEERING JOURNAL (Elsevier),
-  volume 42 (1989), ISSN 0300-9467 - not Chemical Engineering Science
-  (0009-2509). Read off the running head of both PDFs, and confirmed by the PII
-  prefix in both filenames. Same class of catalogue-citation error as A1.6 (wrong
-  Wen & Yu paper) and A1.8 (unpublished report plus a bubble-simulation paper).
-  Fix the catalogue row when a page is built; do not propagate "Chem. Eng. Sci."
-  into meta.yaml or models.yaml.
 priority: P2
 tier: T1
-structures: S1
 status: unclaimed
-reference:
-  authors: ["Baldyga, J.", "Bourne, J. R."]
-  year: 1989
-  title: 'Simplification of Micromixing Calculations. I. Derivation and Application
-    of New Model'
-  container: The Chemical Engineering Journal 42 (1989) 83-92
-  affiliation: Technisch-Chemisches Laboratorium, ETH, CH-8092 Zürich, Switzerland
-  received: 24 October 1988; in final form 31 May 1989
-  companion:
-    title: 'Simplification of Micromixing Calculations. II. New Applications'
-    container: The Chemical Engineering Journal 42 (1989) 93-101
-    on_disk: Baldyga1989-micromixing-simplification-pt2-ChemEngJ42-93.pdf
-    note: >
-      ALSO ON DISK. Only one filename can be the value in
-      docs/papers-on-disk.yaml (find_papers.py calls `.is_file()` on it), so the
-      map keys Part I and names Part II in its comment. Do not request either.
-paper:
-  on_disk: Baldyga1989-micromixing-simplification-pt1-ChemEngJ42-83.pdf
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    Both PDFs opened on 2026-08-05 and read from their own first pages. Part I:
-    "The Chemical Engineering Journal, 42 (1989) 83-92 / Simplification of
-    Micromixing Calculations. I. Derivation and Application of New Model /
-    J. BALDYGA ... Technisch-Chemisches Laboratorium, ETH, CH-8092 Zurich".
-    Part II: same journal and volume, "93-101 ... II. New Applications". Neither
-    is a preview or an abstract; both are complete (10 pp and 9 pp).
-blocker: null
-
 text_layer:
   quality: >
     Prose good; EQUATIONS ABSENT. Acrobat 3.0 Capture keeps the equation NUMBERS
@@ -76,11 +37,33 @@ what_it_carries: >
   maintainer needed.
 
 validation_route: printed tables (Part I Tables 1-5, Part II Tables 1-5)
-notes: >
-  Micromixing selectivity is S1 (a pointwise ODE system), so this is a small
-  page. The interesting pymrm angle is that the E model exists precisely to
-  AVOID the PDE the EDD model needs - so a page that solves both and shows where
-  the simplification's Sc < 4000 / F < 1 bound bites would be a genuine
-  extension rather than a reproduction. Note that requires the earlier EDD
-  papers, which are NOT on disk; do not claim the comparison without them.
-updated: '2026-08-05'
+title: "Baldyga and Bourne (1989): micromixing-limited selectivity from engulfment alone"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). BOTH PARTS ON DISK, READ IN FULL. E MODEL AND
+  ALL ITS INPUTS PRINTED; 130 PRINTED RESULTS RECOMPUTED, 126 WITHIN ONE UNIT OF THE LAST DIGIT. NOT PRINTED: U(X,T) OF THE EDD
+  MODEL AND THE PK VALUES, SO PART I TABLES 1 AND 3-7 AND THE SC < 4000 CONDITION ARE NOT TESTABLE.'
+catalog_reference_is_wrong: 'Catalogue says Chem. Eng. Sci. (1989). Both papers are in The Chemical Engineering Journal 42 (1989).'
+structures: [S1]
+reference:
+  authors:
+  - Baldyga, J.
+  - Bourne, J. R.
+  year: 1989
+  title: 'Simplification of micromixing calculations. I. Derivation and application of new model'
+  container: The Chemical Engineering Journal 42, 83-92
+  doi: 10.1016/0300-9467(89)85002-6
+  companion:
+    title: 'Simplification of micromixing calculations. II. New applications'
+    container: The Chemical Engineering Journal 42, 93-101
+    doi: 10.1016/0300-9467(89)85003-8
+    on_disk: Baldyga1989-micromixing-simplification-pt2-ChemEngJ42-93.pdf
+paper:
+  on_disk: Baldyga1989-micromixing-simplification-pt1-ChemEngJ42-83.pdf
+  open_access: null
+  checked: '2026-12-22'
+blocker: null
+notes: 'Case-file errors: Part I has Tables 1-7, not 1-5; the discretisation parameter is sigma, not u; 640-2560 is a range cited
+  from ref. 2, not in Table 1; Table 1 is EDD, not E; the printed conditions are Sc << 4000 and F << 1 (Sc < 4000 only on p. 90);
+  Part II has one flow sketch. Misprints: I eq. 29 alpha for a; I p. 88 M = 50 for 100; II Table 2 footnote F = 0.105 holds for
+  a = 10 only (0.021 at a = 50); II p. 94 (c) M = 50; II Table 2 CSTR 0.1449 (computed 0.14449). DOIs are from the inventory, they
+  are not printed on the scans.'
+updated: '2026-12-22'
