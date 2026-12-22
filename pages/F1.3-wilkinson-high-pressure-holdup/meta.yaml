@@ -18,16 +18,18 @@ pymrm_min_version: "3.3.0"
 runtime_seconds: 4
 datasets:
   - krishna-ellenberger-1996-table2-liquids.csv
+  - krishna-ellenberger-1996-fig5.csv
   - krishna-ellenberger-1996-fig11.csv        # loaded cross-page from F1.4
   - krishna-ellenberger-1996-parameters.csv   # loaded cross-page from F1.4
 
 validation:
-  - dimensional identity - 4 of the 4 groups of eqs. 3 and 4 come out exactly dimensionless by exponent arithmetic on (kg, m, s), while the 3 groups of the transition equations of Wilkinson (eq. 2) and Reilly (eq. 8) do not, so their constants carry units; the source's own Notation list on its page 2634 declares sigma in N/m, mu_L in Pa s and rho_G in kg/m3, so SI is the paper's stated convention rather than an inference. The identity constrains exponents INSIDE the groups only - an exponent on an already dimensionless group (0.757, -0.273, -0.077, 0.03, 0.077) is unconstrained by it and rests on the 600 dpi render alone
+  - dimensional identity - 4 of the 4 groups of eqs. 3 and 4 come out exactly dimensionless by exponent arithmetic on (kg, m, s), while the 3 groups of the transition equations of Wilkinson (eq. 2) and Reilly (eq. 8) do not, so their constants carry units; the source's own Notation list on its page 2634 declares sigma in N/m, mu_L in Pa s and rho_G in kg/m3, so SI is the paper's stated convention rather than an inference. The identity constrains exponents INSIDE the groups only - an exponent on an already dimensionless group (0.757, -0.273, -0.077, 0.03, 0.077) is unconstrained by it and is tested by the dashed Wilkinson curves of Figure 11 instead
   - continuity identity - eps_b -> (U - U_trans)/V_small and eps -> eps_trans as U -> U_trans, so eq. 4's first term is exactly eq. 3's V_small and the correlation is C1 across its own regime boundary. This is a structural identity and NOT a transcription check, because the exponent 0.757 is an input to the arithmetic
   - monotonicity and invertibility of eps_b(U), with every inverse solve done by pymrm.checks.find_roots on a physical range that must return exactly one root, and eps < 1 over the whole useful range (eps = 1 only at U = 12.2 m/s)
-  - reproduction of the authors' own computed lines, on two different figures - on Figure 4's LOGARITHMIC axes eq. 2 gives 0.0102 for air-water and 0.0028 for air-tetradecane, matching where the authors draw their own evaluation (one significant figure, no coordinates extracted); on Figure 6's LINEAR axes eq. 8 reproduces (0.057 and 0.174 against lines read at ~0.055 and ~0.17 at rho_G = 0.18 and 1.83) while eq. 2 is drawn indistinguishable from zero, which corroborates the collapse without quantifying it. Labelled reproduction, not validation. Recorded there too - Reilly's U_trans as printed comes out about 20 % below (-18 % and -22 % at the two densities read) the authors' own drawn Reilly curve in Figure 6's velocity panel while their eps_trans curve reproduces, which is an inconsistency in the source and not a transcription error here
-  - measurement - the 63 digitised Figure 11 markers, giving Wilkinson a mean absolute deviation of 63.9 % with a bias of +63.9 % at air density, +46.8 % to +79.4 % across the four gases, and a fitted power-law slope of 0.621 against the data's 0.636. Evaluated end to end from a physical velocity instead of at the plotted abscissa, the bias at air is +106 % (+99 % with the U_df read off Figure 6), so the abscissa convention matters at the small excess velocities of the markers (up to a factor 2.4 in eps_b) although it is worth at most 15 % at 0.15 and 0.30 m/s
-  - break table - 42 injected defects (a published constant mistyped, or an input changed) and 2 control rows, every claim but one structural identity failed by at least one row, and no control row fails a claim
+  - reproduction of the authors' own computed lines, on two different figures - on Figure 4's LOGARITHMIC axes eq. 2 gives 0.0102 for air-water and 0.0028 for air-tetradecane, matching where the authors draw their own evaluation (one significant figure, no coordinates extracted); on Figure 6's LINEAR axes eq. 8 reproduces (0.057 and 0.174 against lines read at 0.057 and 0.171 at rho_G = 0.18 and 1.83) and Wilkinson's curves rise to about 0.0071 and 0.0018 m/s at argon where eqs. 2 and 3 give 0.0074 and 0.0018 m/s; on Figure 11 the ends of the two dashed Wilkinson curves are reproduced to 5.5 %, which tests every exponent of eqs. 3 and 4. Labelled reproduction, not validation. The Reilly curve drawn in Figure 6's velocity panel is the eps_trans of eq. 8 times the V_small of Wilkinson's eq. 3 (reproduced to 1.7 %), not the U_trans of eq. 8 as printed, which lies 12 % (helium) and 23 % (argon) below it
+  - measurement - the 63 digitised Figure 11 markers, giving Wilkinson a mean absolute deviation of 63.9 % with a bias of +63.9 % at air density, +46.8 % to +79.4 % across the four gases, and a power-law slope above U = 0.1 m/s of 0.51 against the data's 0.61 +- 0.05. Evaluated end to end from a physical velocity instead of at the plotted abscissa, the bias at air is +106 % (+99 % with the U_df read off Figure 6), so the abscissa convention matters at the small excess velocities of the markers (up to a factor 2.4 in eps_b) although it is worth at most 15 % at 0.15 and 0.30 m/s
+  - measurement - the total holdup of Figure 5 for helium, air and argon above 0.1 m/s (63 markers), run from the superficial velocity alone - mean deviation -1 % (helium), -13 % (air) and -23 % (argon) for Wilkinson, and -12 %, -4 % and -9 % for eqs. 8, 19 and 20
+  - break table - 44 injected defects (a published constant mistyped, or an input changed) and 2 control rows, every claim but one structural identity failed by at least one row, and no control row fails a claim
 
 adds: >
   Nothing to the correlation itself, which is algebra; the one pymrm call is
@@ -42,32 +44,37 @@ adds: >
   at helium (eps_trans = 0.0028 for air-tetradecane against a measured 0.139, and
   1.5e-8 against 0.089 for helium), which empties the small-bubble population; that
   defect is entirely eq. 2's. At the measured excess velocity eq. 2 does not enter
-  at all, so the +64 % on eps_b belongs to eqs. 3 and 4 JOINTLY - V_b is 39 % low on
-  average, and V_b's first term is eq. 3's V_small, which supplies 46 % of V_b on
+  at all, so the +64 % on eps_b belongs to eq. 4 - V_b is 39 % low on average. Its
+  first term, eq. 3's V_small, is not too low: it is 1.49 times the measured
+  U_df/eps_df of Figure 6 at air, and the measured value in eq. 4 would raise the
+  bias to +94 %. V_small supplies 46 % of V_b on
   average over these points (23-77 %, and 77 % at the lowest excess velocity), while
   eq. 4's second term is the larger one at 42 of the 63 points. Running end to end
   from a physical velocity adds eq. 2's transition error on top: +106 % at air. The
   gas labels on Figure 11 are unreliable, so all 63 points are evaluated at air
   density; redoing it at the other three gases gives +46.8 % (helium) to +79.4 %
-  (SF6), a 33 pp span and a V_b shortfall of 32-44 %. What is not wrong is the
-  shape: over the window Figure 11 covers, the power-law slope Wilkinson predicts
-  (0.621) is closer to the measured 0.636 than the replacement correlation's 0.58 is.
-  Two further results are in neither source. First, the two transition closures are
-  NOT complementary: Reilly's eq. 8 exceeds Wilkinson's eq. 2 at every gas density,
-  the ratio bottoming out at 2.85 near 29 kg/m3 and rising again, so the curves
+  (SF6), a 33 pp span and a V_b shortfall of 32-44 %. The shape
+  does not favour Wilkinson: above U = 0.1 m/s, the range of eq. 19, the data have a
+  slope of 0.61 +- 0.05, Wilkinson 0.51 and eq. 19 0.58. The total holdup hides both
+  defects: against Figure 5 it is 1 % low for helium, 13 % for air and 23 % for argon
+  on average, best where eq. 2 is worst.
+  Two further results are not in the source. First, the two transition closures are
+  NOT complementary: in the liquids of Table 2 Reilly's eq. 8 exceeds Wilkinson's
+  eq. 2 at every gas density, in tetradecane the ratio bottoming out at 2.85 near 29 kg/m3 and rising again, so the curves
   never cross and there is no density at which Wilkinson takes over. They fail in
   opposite directions instead - eq. 2 is low wherever it can be tested and is
   hard-bounded by its prefactor 0.5, while eq. 8 is the better-supported of the two
   but passes its authors' stated ceiling of 0.32 just past SF6 at 6.7 kg/m3, turns
   non-monotone at 15 kg/m3 and exceeds 1 at 70 - so above 6.7 kg/m3 neither closure
   has support in this source. Second, Table 3's pattern follows from the split: eq. 2
-  underpredicts eps_small by about twice as much (0.128) as eq. 1 overpredicts eps_b
-  (0.066), the signs are opposite, so roughly two-thirds of the absolute error
-  cancels in the total, which is why Wilkinson is 7.8 times worse than its
+  underpredicts eps_small by about 1.4 times as much (0.128) as eq. 1 overpredicts eps_b
+  (0.095) when run end to end, the signs are opposite, so about 85 % of the absolute
+  error cancels in the total, which is why Wilkinson is 7.8 times worse than its
   replacement on eps_b and level with it on the total. That cancellation figure is
   close to a restatement of the two terms it is built from, and its small-bubble
-  term uses Reilly's eps_df - a model - as the stand-in for a measured small-bubble
-  holdup that is not published.
+  term uses Reilly's eps_df, a model, as a stand-in marker by marker; Figure 3 of the
+  source plots the measured small-bubble holdup for air and Figure 5 the measured total.
+
 
 agreement: >
   Deviation is (model - measured)/measured throughout, the same convention as
@@ -79,39 +86,43 @@ agreement: >
   cross-check between two pages, not an independent computation. Evaluating all 63
   points at air density is itself an assumption forced by the unreliable gas labels:
   the four-gas span is +46.8 % (helium) to +79.4 % (SF6), i.e. a V_b shortfall of
-  32-44 %. The fitted log-log slope over that window is 0.621 against the data's
-  free-fit 0.636, and the deviation correlates with log(U - U_df) at only -0.11, so
-  the error is mostly in the level and not the shape. Nothing here reproduces
+  32-44 %. Above U = 0.1 m/s the log-log slope is 0.51 against the
+  data's 0.61 +- 0.05. Against the measured total holdup of Figure 5, above 0.1 m/s,
+  the mean deviation is -1 % for helium, -13 % for air and -23 % for argon. Nothing here reproduces
   Table 3, whose raw runs are not published: the printed deltas are quoted as the
   authors' own and used only for pattern. What carries the transcription is the
   dimensional identity on eqs. 3 and 4 plus the source's own Notation list for the
   units, and the reproduction of the authors' plotted evaluation of eq. 2 on
-  Figures 4 and 6. The C1 identity does NOT carry it.
+  Figures 4 and 6 and of eqs. 3 and 4 on Figure 11. The C1 identity does NOT carry it.
 
 caveats: >
   The primary source, Wilkinson et al. (1992), was not available. Eqs. 1-4 are
   taken from Krishna and Ellenberger's (1996) reprint of them and verified on
   600 dpi renders of that paper, so a mis-set exponent there would be inherited
   here. The defence is the dimensional identity plus the reproduction of the
-  authors' own plotted lines on Figures 4 and 6 - NOT the C1 continuity check,
+  authors' own plotted lines on Figures 4, 6 and 11 - NOT the C1 continuity check,
   which is structural and labelled as such on the page. The dimensional identity
   also does not reach an exponent applied to an already dimensionless group
-  (0.757, -0.273, -0.077, 0.03, 0.077); those five numbers rest on the 600 dpi
-  render alone. Wilkinson's own stated range of validity is therefore unknown -
-  every statement about where eq. 2 behaves is a statement about the formula, not
+  (0.757, -0.273, -0.077, 0.03, 0.077); those five numbers are tested
+  by the dashed Wilkinson curves of Figure 11. Wilkinson's full range of validity was
+  not read: the abstract gives 0.1 to 2.0 MPa, two column sizes and an average error
+  of about 10 % on the gas holdup equation. Every statement about where eq. 2 behaves is a statement about the formula, not
   a quotation of its authors, and 14 kg/m3 is only where eq. 2 crosses a FIXED
   0.15, which is a lower bound on adequacy rather than a crossover, because the
   measured dense-phase voidage rises with density too. Krishna and Ellenberger
   are replacing this correlation, so they are a hostile witness, and every claim
   of theirs used here is attributed. This is an algebraic closure, not a
   discretised model; no pymrm operator appears and the page says so rather than
-  inventing a PDE. The only measurements used are the 63 Figure 11 markers - one
-  column, one liquid, four gases - loaded cross-page from F1.4, whose maintainer
+  inventing a PDE. The measurements used are the total holdup markers of Figure 5,
+  digitised for this page (tier 4), and the 63 Figure 11 markers - one 0.10 m column
+  with a sintered glass plate, one liquid, four gases. Holdup is commonly taken as
+  independent of the diameter only from 0.15 m on (Zahradnik et al. 1997, p. 3818,
+  citing Wilkinson et al.), in the heterogeneous regime, so the large-bubble bias is
+  not shown here for wider columns. The Figure 11 markers are loaded cross-page from F1.4, whose maintainer
   review found the marker positions trustworthy and the gas labels not, so no test
-  here depends on series identity. The liquid-property and column-diameter
+  on those rows depends on series identity. The liquid-property and column-diameter
   behaviour is discussed and not tested; those are Figures 7 and 9 and neither is
-  digitised, and the largest column diameter (0.63 m) is quoted from F1.4, not from
-  a dataset. Six numbers are read by eye off Figure 6 to two significant figures
+  digitised; the column diameters are those of the source's Table 1. Six numbers are read by eye off Figure 6 to two significant figures
   - eps_df 0.089/0.139/0.192 from panel (a) and U_df 0.0161/0.0230/0.0269 m/s from
   panel (b), at rho_G = 0.18/1.30/1.83 - and are used as plot markers and to put a
   scale on a trend the paper states in words; the panels carry no (a)/(b) marks and
@@ -122,9 +133,9 @@ caveats: >
   with the U_df read off Figure 6, and the extrapolated measured level near 14 kg/m3,
   which is labelled a three-point reconstruction. The end-to-end bias uses Reilly's U_trans
   (or the three Figure 6 readings) in place of each marker's measured U_df, which
-  is not published point by point. The total-holdup comparison uses a reference
-  built from the measured eps_b plus Reilly's eps_df, because no total holdup is
-  published for these runs, and is labelled indicative. The column-diameter
+  is not published point by point. The cancellation figure uses a reference
+  built from the measured eps_b plus Reilly's eps_df, marker by marker, and is labelled
+  indicative; the measured total is that of Figure 5. The column-diameter
   argument propagates the measured bias with eq. 19's own diameter exponent and is
   an internal-consistency argument between two of the paper's results, not a
   reproduction of either. The pressure sweep is an extrapolation with nothing here

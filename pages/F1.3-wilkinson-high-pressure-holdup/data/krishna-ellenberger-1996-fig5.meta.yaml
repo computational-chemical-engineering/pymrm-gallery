@@ -1,0 +1,61 @@
+dataset_id: krishna-ellenberger-1996-fig5
+title: Total gas holdup vs superficial gas velocity for three gas densities (Figure 5)
+status: complete
+
+source:
+  authors:
+    - "Krishna, R."
+    - "Ellenberger, J."
+  year: 1996
+  container: "AIChE Journal 42(9) 2627-2634"
+  doi: 10.1002/aic.690420923
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; figure image not reproduced)"
+
+conditions:
+  column_diameter_m: 0.10
+  liquid: tetradecane
+  distributor: "sintered glass plate"
+  pressure: "near atmospheric at the top of the column"
+  gases_and_densities_kg_m3: {helium: 0.18, air: 1.3, argon: 1.83}
+
+acquisition:
+  method: digitised
+  figure: "Figure 5, journal page 2631"
+  tool: "the embedded 300 dpi page scan; numpy and scipy.ndimage outline matching, with every accepted marker checked by eye on an enlarged overlay"
+  procedure: >
+    Axes calibrated on the printed ticks: 2030 px per m/s and 1351 px per unit
+    holdup. Marker centres are the centres of the bounding box of the outline
+    (triangle helium, square air, circle argon). Only markers above 0.1 m/s were
+    read: there the three series are separate bands, so the gas of a marker
+    follows from its band as well as from its shape. Below 0.1 m/s the series
+    overlap. SF6 has no markers above 0.1 m/s.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: >
+    About +/- 0.001 m/s in U and +/- 0.003 in the holdup for a separate marker
+    (4 px); about +/- 0.005 in the holdup for the air markers between 0.12 and
+    0.17 m/s, where squares coincide and are recorded once.
+
+validation:
+  second_reading: >
+    A separate reading by eye of 46 markers of the same figure gives the same mean
+    deviation of the correlation per gas to within one percentage point.
+
+missing:
+  - "Near-coincident air markers between 0.12 and 0.17 m/s, which cannot be counted."
+  - "All markers at or below 0.1 m/s, including every SF6 marker."
+
+columns:
+  - {name: U_m_s,       unit: m/s,   description: "superficial gas velocity"}
+  - {name: eps,         unit: "-",   description: "total gas holdup"}
+  - {name: gas,         unit: "-",   description: "helium, air or argon, from marker shape and band"}
+  - {name: rho_G_kg_m3, unit: kg/m3, description: "gas density, from the figure legend"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3), which cannot be overridden
+  by contract. The figure image is NOT reproduced; the points are re-plotted
+  from the extracted coordinates.

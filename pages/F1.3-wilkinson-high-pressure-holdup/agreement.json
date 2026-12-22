@@ -2,7 +2,7 @@
   "page": "F1.3",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -96,12 +96,22 @@
     },
     "reilly_U_trans_vs_curve_helium_density": {
       "kind": "value",
-      "value": -0.17813531255394244,
+      "value": -0.11746073831295833,
       "rtol": 1e-06
     },
     "reilly_U_trans_vs_curve_argon_density": {
       "kind": "value",
-      "value": -0.22021637746344924,
+      "value": -0.2333062704077079,
+      "rtol": 1e-06
+    },
+    "eq8_eps_times_eq3_V_vs_curve_max": {
+      "kind": "value",
+      "value": 0.017469959554856862,
+      "rtol": 1e-06
+    },
+    "fig11_dashed_curve_max_dev": {
+      "kind": "value",
+      "value": 0.05499375460966793,
       "rtol": 1e-06
     },
     "reilly_U_trans_vs_measured_min": {
@@ -149,10 +159,15 @@
       "value": 2.853832347179544,
       "rtol": 1e-06
     },
+    "eq8_over_eq2_min_ratio_table2": {
+      "kind": "value",
+      "value": 2.1126649972770215,
+      "rtol": 1e-06
+    },
     "eq8_exceeds_eq2_everywhere": {
       "kind": "exact",
       "value": true,
-      "margin": 1.853832347179544,
+      "margin": 1.1126649972770215,
       "min_margin": 0.1
     },
     "fig6_eps_df_exponent": {
@@ -247,6 +262,46 @@
       "kind": "value",
       "value": 0.3833266049408849,
       "rtol": 1e-06
+    },
+    "n_fig5_points": {
+      "kind": "exact",
+      "value": 63
+    },
+    "total_dev_fig5_helium": {
+      "kind": "value",
+      "value": -0.013505184574353943,
+      "rtol": 1e-06
+    },
+    "total_dev_fig5_eqs8_19_20_helium": {
+      "kind": "value",
+      "value": -0.11537740572598328,
+      "rtol": 1e-06
+    },
+    "total_dev_fig5_air": {
+      "kind": "value",
+      "value": -0.1251352345527056,
+      "rtol": 1e-06
+    },
+    "total_dev_fig5_eqs8_19_20_air": {
+      "kind": "value",
+      "value": -0.04454746916142984,
+      "rtol": 1e-06
+    },
+    "total_dev_fig5_argon": {
+      "kind": "value",
+      "value": -0.22923744961878767,
+      "rtol": 1e-06
+    },
+    "total_dev_fig5_eqs8_19_20_argon": {
+      "kind": "value",
+      "value": -0.08894370935340848,
+      "rtol": 1e-06
+    },
+    "total_best_at_helium": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.11163004997835164,
+      "min_margin": 0.05
     },
     "n_points": {
       "kind": "exact",
@@ -375,6 +430,21 @@
       "value": -0.10870229473691935,
       "rtol": 1e-06
     },
+    "measured_slope_churn": {
+      "kind": "value",
+      "value": 0.6120396678224521,
+      "rtol": 1e-06
+    },
+    "measured_slope_churn_se": {
+      "kind": "value",
+      "value": 0.05082934459609767,
+      "rtol": 1e-06
+    },
+    "wilkinson_slope_churn": {
+      "kind": "value",
+      "value": 0.5143342304595746,
+      "rtol": 1e-06
+    },
     "V_small_fraction_of_V_b_mean": {
       "kind": "value",
       "value": 0.4579377299301037,
@@ -404,6 +474,31 @@
     "eq4_terms_equal_excess": {
       "kind": "value",
       "value": 0.07186554009451797,
+      "rtol": 1e-06
+    },
+    "eq3_V_small_over_measured_helium": {
+      "kind": "value",
+      "value": 1.4419173840736548,
+      "rtol": 1e-06
+    },
+    "eq3_V_small_over_measured_air": {
+      "kind": "value",
+      "value": 1.4856040887484228,
+      "rtol": 1e-06
+    },
+    "eq3_V_small_over_measured_argon": {
+      "kind": "value",
+      "value": 1.7366401537976421,
+      "rtol": 1e-06
+    },
+    "measured_V_small_air": {
+      "kind": "value",
+      "value": 0.16546762589928055,
+      "rtol": 1e-06
+    },
+    "bias_with_measured_V_small_air": {
+      "kind": "value",
+      "value": 0.9357882018410415,
       "rtol": 1e-06
     },
     "abscissa_convention_max_effect": {
@@ -453,12 +548,12 @@
     },
     "large_bubble_error_mean": {
       "kind": "value",
-      "value": 0.06618294301803625,
+      "value": 0.09467733151482799,
       "rtol": 1e-06
     },
     "total_holdup_error_cancellation": {
       "kind": "value",
-      "value": 0.6821057959518578,
+      "value": 0.8456280347155888,
       "rtol": 1e-06
     },
     "churn_points": {
@@ -469,12 +564,12 @@
     },
     "churn_eps_b_dev": {
       "kind": "value",
-      "value": 0.6171657255688593,
+      "value": 0.7934843655637348,
       "rtol": 1e-06
     },
     "churn_eps_dev": {
       "kind": "value",
-      "value": 0.17106103316241292,
+      "value": 0.09447794293221361,
       "rtol": 1e-06
     },
     "table3_eps_b_wilkinson_over_replacement": {
@@ -489,11 +584,30 @@
     },
     "implied_bias_at_0p63m": {
       "kind": "value",
-      "value": 1.2833391189937844,
+      "value": 1.49792212102652,
       "rtol": 1e-06
     }
   },
-  "quoted": {},
+  "quoted": {
+    "total_dev_fig5_helium": [
+      "-0.01"
+    ],
+    "total_dev_fig5_air": [
+      "-0.13"
+    ],
+    "total_dev_fig5_argon": [
+      "-0.23"
+    ],
+    "eps_trans_wilkinson_air_tetradecane": [
+      "0.003"
+    ],
+    "churn_eps_b_dev": [
+      "0.8"
+    ],
+    "rho_G_where_reilly_reaches_0p32": [
+      "6.5"
+    ]
+  },
   "breaks": {
     "eps_trans_wilkinson_air_tetradecane": [
       "eq. 2 prefactor 0.5 -> 0.6",
@@ -682,6 +796,40 @@
       "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
       "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0"
     ],
+    "eq8_eps_times_eq3_V_vs_curve_max": [
+      "eq. 3 prefactor 2.25 -> 2.52",
+      "eq. 3 Morton exponent -0.273 -> -0.237",
+      "eq. 3 density-ratio exponent 0.03 -> 0.3",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "mu_L exponent in the Morton group -4 -> -3",
+      "eq. 8 prefactor 0.59 -> 0.95",
+      "Reilly's B 3.85 -> 3.58",
+      "Reilly's B 3.85 -> 1.9",
+      "eq. 8 density exponent 0.96 -> 0.69",
+      "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "g 9.81 -> 9.18",
+      "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
+      "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)"
+    ],
+    "fig11_dashed_curve_max_dev": [
+      "eq. 3 prefactor 2.25 -> 2.52",
+      "eq. 3 Morton exponent -0.273 -> -0.237",
+      "eq. 3 density-ratio exponent 0.03 -> 0.3",
+      "eq. 4 prefactor 2.4 -> 2",
+      "eq. 4 excess-velocity exponent 0.757 -> 0.577",
+      "eq. 4 Morton exponent -0.077 -> 0.077",
+      "eq. 4 density-ratio exponent 0.077 -> 0.07",
+      "weight of V_small in eq. 4's first term 1 -> 0.9",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "mu_L exponent in the Morton group -4 -> -3",
+      "g 9.81 -> 9.18",
+      "SF6 density 6.7 -> 7.6 kg/m3",
+      "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)"
+    ],
     "reilly_U_trans_vs_measured_min": [
       "eq. 8 prefactor 0.59 -> 0.95",
       "Reilly's B 3.85 -> 3.58",
@@ -773,6 +921,19 @@
       "eq. 8 surface-tension exponent 0.12 -> 0.21",
       "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
       "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)"
+    ],
+    "eq8_over_eq2_min_ratio_table2": [
+      "eq. 2 prefactor 0.5 -> 0.6",
+      "eq. 2 constant 193 -> 139",
+      "eq. 2 density exponent -0.61 -> -0.51",
+      "eq. 2 viscosity exponent 0.5 -> 0.6",
+      "eq. 2 surface-tension exponent 0.11 -> 0.17",
+      "eq. 8 prefactor 0.59 -> 0.95",
+      "Reilly's B 3.85 -> 3.58",
+      "Reilly's B 3.85 -> 1.9",
+      "eq. 8 density exponent 0.96 -> 0.69",
+      "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0"
     ],
     "eq8_exceeds_eq2_everywhere": [
       "Reilly's B 3.85 -> 1.9"
@@ -1443,6 +1604,54 @@
       "abscissa U - U_df scaled by 1.1",
       "last marker dropped (63 -> 62 points)"
     ],
+    "measured_slope_churn": [
+      "eq. 8 prefactor 0.59 -> 0.95",
+      "Reilly's B 3.85 -> 3.58",
+      "Reilly's B 3.85 -> 1.9",
+      "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
+      "abscissa U - U_df scaled by 1.1",
+      "last marker dropped (63 -> 62 points)"
+    ],
+    "measured_slope_churn_se": [
+      "eq. 8 prefactor 0.59 -> 0.95",
+      "Reilly's B 3.85 -> 3.58",
+      "Reilly's B 3.85 -> 1.9",
+      "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
+      "abscissa U - U_df scaled by 1.1",
+      "last marker dropped (63 -> 62 points)"
+    ],
+    "wilkinson_slope_churn": [
+      "eq. 3 prefactor 2.25 -> 2.52",
+      "eq. 3 Morton exponent -0.273 -> -0.237",
+      "eq. 3 density-ratio exponent 0.03 -> 0.3",
+      "eq. 4 prefactor 2.4 -> 2",
+      "eq. 4 excess-velocity exponent 0.757 -> 0.577",
+      "eq. 4 Morton exponent -0.077 -> 0.077",
+      "eq. 4 density-ratio exponent 0.077 -> 0.07",
+      "weight of V_small in eq. 4's first term 1 -> 0.9",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "mu_L exponent in the Morton group -4 -> -3",
+      "eq. 8 prefactor 0.59 -> 0.95",
+      "Reilly's B 3.85 -> 3.58",
+      "Reilly's B 3.85 -> 1.9",
+      "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
+      "g 9.81 -> 9.18",
+      "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
+      "air density 1.3 -> 1.2 kg/m3",
+      "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)",
+      "abscissa U - U_df scaled by 1.1",
+      "last marker dropped (63 -> 62 points)"
+    ],
     "V_small_fraction_of_V_b_mean": [
       "eq. 3 prefactor 2.25 -> 2.52",
       "eq. 3 Morton exponent -0.273 -> -0.237",
@@ -1550,6 +1759,63 @@
       "air density 1.3 -> 1.2 kg/m3",
       "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)",
       "root tolerance 1e-12 -> 0.001"
+    ],
+    "eq3_V_small_over_measured_helium": [
+      "eq. 3 prefactor 2.25 -> 2.52",
+      "eq. 3 Morton exponent -0.273 -> -0.237",
+      "eq. 3 density-ratio exponent 0.03 -> 0.3",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "mu_L exponent in the Morton group -4 -> -3",
+      "g 9.81 -> 9.18",
+      "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)"
+    ],
+    "eq3_V_small_over_measured_air": [
+      "eq. 3 prefactor 2.25 -> 2.52",
+      "eq. 3 Morton exponent -0.273 -> -0.237",
+      "eq. 3 density-ratio exponent 0.03 -> 0.3",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "mu_L exponent in the Morton group -4 -> -3",
+      "g 9.81 -> 9.18",
+      "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)",
+      "Figure 6 eps read at rho_G 1.3: 0.139 -> 0.193",
+      "Figure 6 u read at rho_G 1.3: 0.023 -> 0.032"
+    ],
+    "eq3_V_small_over_measured_argon": [
+      "eq. 3 prefactor 2.25 -> 2.52",
+      "eq. 3 Morton exponent -0.273 -> -0.237",
+      "eq. 3 density-ratio exponent 0.03 -> 0.3",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "mu_L exponent in the Morton group -4 -> -3",
+      "g 9.81 -> 9.18",
+      "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)"
+    ],
+    "measured_V_small_air": [
+      "Figure 6 eps read at rho_G 1.3: 0.139 -> 0.193",
+      "Figure 6 u read at rho_G 1.3: 0.023 -> 0.032"
+    ],
+    "bias_with_measured_V_small_air": [
+      "eq. 4 prefactor 2.4 -> 2",
+      "eq. 4 excess-velocity exponent 0.757 -> 0.577",
+      "eq. 4 Morton exponent -0.077 -> 0.077",
+      "eq. 4 density-ratio exponent 0.077 -> 0.07",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "mu_L exponent in the Morton group -4 -> -3",
+      "g 9.81 -> 9.18",
+      "air density 1.3 -> 1.2 kg/m3",
+      "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)",
+      "abscissa U - U_df scaled by 1.1",
+      "large-bubble holdup scaled by 1.1",
+      "last marker dropped (63 -> 62 points)",
+      "Figure 6 eps read at rho_G 1.3: 0.139 -> 0.193",
+      "Figure 6 u read at rho_G 1.3: 0.023 -> 0.032"
     ],
     "abscissa_convention_max_effect": [
       "eq. 2 prefactor 0.5 -> 0.6",
@@ -1821,6 +2087,11 @@
       "last marker dropped (63 -> 62 points)"
     ],
     "large_bubble_error_mean": [
+      "eq. 2 prefactor 0.5 -> 0.6",
+      "eq. 2 constant 193 -> 139",
+      "eq. 2 density exponent -0.61 -> -0.51",
+      "eq. 2 viscosity exponent 0.5 -> 0.6",
+      "eq. 2 surface-tension exponent 0.11 -> 0.17",
       "eq. 3 prefactor 2.25 -> 2.52",
       "eq. 3 Morton exponent -0.273 -> -0.237",
       "eq. 3 density-ratio exponent 0.03 -> 0.3",
@@ -1833,7 +2104,16 @@
       "rho_L exponent in the Morton group 1 -> 2",
       "g exponent in the Morton group -1 -> 1",
       "mu_L exponent in the Morton group -4 -> -3",
+      "eq. 8 prefactor 0.59 -> 0.95",
+      "Reilly's B 3.85 -> 3.58",
+      "Reilly's B 3.85 -> 1.9",
+      "eq. 8 density exponent 0.96 -> 0.69",
+      "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small density exponent -0.04 -> 0.04",
+      "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
       "g 9.81 -> 9.18",
+      "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
       "air density 1.3 -> 1.2 kg/m3",
       "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)",
       "abscissa U - U_df scaled by 1.1",
@@ -1863,6 +2143,9 @@
       "Reilly's B 3.85 -> 1.9",
       "eq. 8 density exponent 0.96 -> 0.69",
       "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small density exponent -0.04 -> 0.04",
+      "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
       "g 9.81 -> 9.18",
       "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
       "air density 1.3 -> 1.2 kg/m3",
@@ -1883,6 +2166,11 @@
       "last marker dropped (63 -> 62 points)"
     ],
     "churn_eps_b_dev": [
+      "eq. 2 prefactor 0.5 -> 0.6",
+      "eq. 2 constant 193 -> 139",
+      "eq. 2 density exponent -0.61 -> -0.51",
+      "eq. 2 viscosity exponent 0.5 -> 0.6",
+      "eq. 2 surface-tension exponent 0.11 -> 0.17",
       "eq. 3 prefactor 2.25 -> 2.52",
       "eq. 3 Morton exponent -0.273 -> -0.237",
       "eq. 3 density-ratio exponent 0.03 -> 0.3",
@@ -1898,8 +2186,10 @@
       "eq. 8 prefactor 0.59 -> 0.95",
       "Reilly's B 3.85 -> 3.58",
       "Reilly's B 3.85 -> 1.9",
+      "eq. 8 density exponent 0.96 -> 0.69",
       "eq. 8 surface-tension exponent 0.12 -> 0.21",
       "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small density exponent -0.04 -> 0.04",
       "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
       "g 9.81 -> 9.18",
       "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
@@ -1933,6 +2223,7 @@
       "eq. 8 density exponent 0.96 -> 0.69",
       "eq. 8 surface-tension exponent 0.12 -> 0.21",
       "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small density exponent -0.04 -> 0.04",
       "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
       "g 9.81 -> 9.18",
       "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
@@ -1949,6 +2240,11 @@
       "Table 3 Wilkinson eps_b deviation 1.25 -> 1.52"
     ],
     "implied_bias_at_0p63m": [
+      "eq. 2 prefactor 0.5 -> 0.6",
+      "eq. 2 constant 193 -> 139",
+      "eq. 2 density exponent -0.61 -> -0.51",
+      "eq. 2 viscosity exponent 0.5 -> 0.6",
+      "eq. 2 surface-tension exponent 0.11 -> 0.17",
       "eq. 3 prefactor 2.25 -> 2.52",
       "eq. 3 Morton exponent -0.273 -> -0.237",
       "eq. 3 density-ratio exponent 0.03 -> 0.3",
@@ -1961,14 +2257,152 @@
       "rho_L exponent in the Morton group 1 -> 2",
       "g exponent in the Morton group -1 -> 1",
       "mu_L exponent in the Morton group -4 -> -3",
+      "eq. 8 prefactor 0.59 -> 0.95",
+      "Reilly's B 3.85 -> 3.58",
+      "Reilly's B 3.85 -> 1.9",
+      "eq. 8 density exponent 0.96 -> 0.69",
+      "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small density exponent -0.04 -> 0.04",
+      "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
       "eq. 19 diameter exponent -0.18 -> -0.081",
       "g 9.81 -> 9.18",
+      "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
       "air density 1.3 -> 1.2 kg/m3",
       "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)",
       "abscissa U - U_df scaled by 1.1",
       "large-bubble holdup scaled by 1.1",
       "last marker dropped (63 -> 62 points)",
       "column diameter 0.1 -> 0.19 m"
+    ],
+    "n_fig5_points": [
+      "last argon marker of Figure 5 dropped (63 -> 62 points)"
+    ],
+    "total_dev_fig5_helium": [
+      "eq. 2 constant 193 -> 139",
+      "eq. 2 density exponent -0.61 -> -0.51",
+      "eq. 2 viscosity exponent 0.5 -> 0.6",
+      "eq. 2 surface-tension exponent 0.11 -> 0.17",
+      "eq. 3 prefactor 2.25 -> 2.52",
+      "eq. 3 Morton exponent -0.273 -> -0.237",
+      "eq. 3 density-ratio exponent 0.03 -> 0.3",
+      "eq. 4 prefactor 2.4 -> 2",
+      "eq. 4 excess-velocity exponent 0.757 -> 0.577",
+      "eq. 4 Morton exponent -0.077 -> 0.077",
+      "eq. 4 density-ratio exponent 0.077 -> 0.07",
+      "weight of V_small in eq. 4's first term 1 -> 0.9",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "mu_L exponent in the Morton group -4 -> -3",
+      "g 9.81 -> 9.18",
+      "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)",
+      "Figure 5 total holdup scaled by 0.85"
+    ],
+    "total_dev_fig5_eqs8_19_20_helium": [
+      "eq. 8 prefactor 0.59 -> 0.95",
+      "Reilly's B 3.85 -> 3.58",
+      "Reilly's B 3.85 -> 1.9",
+      "eq. 8 density exponent 0.96 -> 0.69",
+      "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small density exponent -0.04 -> 0.04",
+      "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
+      "eq. 19 prefactor 0.268 -> 0.286",
+      "eq. 19 diameter exponent -0.18 -> -0.081",
+      "eq. 19 excess-velocity exponent 0.58 -> 0.85",
+      "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
+      "Figure 5 total holdup scaled by 0.85",
+      "column diameter 0.1 -> 0.19 m"
+    ],
+    "total_dev_fig5_air": [
+      "eq. 2 prefactor 0.5 -> 0.6",
+      "eq. 2 constant 193 -> 139",
+      "eq. 2 density exponent -0.61 -> -0.51",
+      "eq. 2 viscosity exponent 0.5 -> 0.6",
+      "eq. 2 surface-tension exponent 0.11 -> 0.17",
+      "eq. 3 prefactor 2.25 -> 2.52",
+      "eq. 3 Morton exponent -0.273 -> -0.237",
+      "eq. 3 density-ratio exponent 0.03 -> 0.3",
+      "eq. 4 prefactor 2.4 -> 2",
+      "eq. 4 excess-velocity exponent 0.757 -> 0.577",
+      "eq. 4 Morton exponent -0.077 -> 0.077",
+      "eq. 4 density-ratio exponent 0.077 -> 0.07",
+      "weight of V_small in eq. 4's first term 1 -> 0.9",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "mu_L exponent in the Morton group -4 -> -3",
+      "g 9.81 -> 9.18",
+      "air density 1.3 -> 1.2 kg/m3",
+      "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)",
+      "Figure 5 total holdup scaled by 0.85"
+    ],
+    "total_dev_fig5_eqs8_19_20_air": [
+      "eq. 8 prefactor 0.59 -> 0.95",
+      "Reilly's B 3.85 -> 3.58",
+      "Reilly's B 3.85 -> 1.9",
+      "eq. 8 density exponent 0.96 -> 0.69",
+      "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small density exponent -0.04 -> 0.04",
+      "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
+      "eq. 19 prefactor 0.268 -> 0.286",
+      "eq. 19 diameter exponent -0.18 -> -0.081",
+      "eq. 19 excess-velocity exponent 0.58 -> 0.85",
+      "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
+      "air density 1.3 -> 1.2 kg/m3",
+      "Figure 5 total holdup scaled by 0.85",
+      "column diameter 0.1 -> 0.19 m"
+    ],
+    "total_dev_fig5_argon": [
+      "eq. 2 prefactor 0.5 -> 0.6",
+      "eq. 2 constant 193 -> 139",
+      "eq. 2 density exponent -0.61 -> -0.51",
+      "eq. 2 viscosity exponent 0.5 -> 0.6",
+      "eq. 2 surface-tension exponent 0.11 -> 0.17",
+      "eq. 3 prefactor 2.25 -> 2.52",
+      "eq. 3 Morton exponent -0.273 -> -0.237",
+      "eq. 3 density-ratio exponent 0.03 -> 0.3",
+      "eq. 4 prefactor 2.4 -> 2",
+      "eq. 4 excess-velocity exponent 0.757 -> 0.577",
+      "eq. 4 Morton exponent -0.077 -> 0.077",
+      "eq. 4 density-ratio exponent 0.077 -> 0.07",
+      "weight of V_small in eq. 4's first term 1 -> 0.9",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "mu_L exponent in the Morton group -4 -> -3",
+      "g 9.81 -> 9.18",
+      "tetradecane viscosity 2.2 -> 2.9 mPa s (paraffin oil B)",
+      "Figure 5 total holdup scaled by 0.85",
+      "last argon marker of Figure 5 dropped (63 -> 62 points)"
+    ],
+    "total_dev_fig5_eqs8_19_20_argon": [
+      "eq. 8 prefactor 0.59 -> 0.95",
+      "Reilly's B 3.85 -> 3.58",
+      "Reilly's B 3.85 -> 1.9",
+      "eq. 8 density exponent 0.96 -> 0.69",
+      "eq. 8 surface-tension exponent 0.12 -> 0.21",
+      "eq. 8 V_small divisor 2.84 -> 2.48",
+      "eq. 8 V_small density exponent -0.04 -> 0.04",
+      "eq. 8 V_small surface-tension exponent 0.12 -> 0.21",
+      "eq. 19 prefactor 0.268 -> 0.286",
+      "eq. 19 diameter exponent -0.18 -> -0.081",
+      "eq. 19 excess-velocity exponent 0.58 -> 0.85",
+      "eq. 8 density exponent 0.96 -> 1 and eq. 8 surface-tension exponent 0.12 -> 0",
+      "Figure 5 total holdup scaled by 0.85",
+      "last argon marker of Figure 5 dropped (63 -> 62 points)",
+      "column diameter 0.1 -> 0.19 m"
+    ],
+    "total_best_at_helium": [
+      "eq. 3 density-ratio exponent 0.03 -> 0.3",
+      "eq. 4 prefactor 2.4 -> 2",
+      "eq. 4 Morton exponent -0.077 -> 0.077",
+      "sigma exponent in the Morton group 3 -> 2",
+      "rho_L exponent in the Morton group 1 -> 2",
+      "g exponent in the Morton group -1 -> 1",
+      "Figure 5 total holdup scaled by 0.85"
     ]
   }
 }

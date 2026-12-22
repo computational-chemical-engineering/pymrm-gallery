@@ -5804,14 +5804,18 @@ models:
     title: "Wilkinson high-pressure bubble-column gas holdup"
     description: >
       The four-equation correlation that predicts bubble-column gas holdup from
-      fluid properties alone, run end to end. Pressure enters it in one place only,
-      the gas density, and that is where it fails: at atmospheric densities its
+      fluid properties alone, run end to end. It predicts the total holdup reasonably
+      well, but not how the gas is divided over small and large bubbles. Pressure
+      enters it in one place only, the gas density: at atmospheric densities its
       transition equation puts the regime change 1.4-1.7 decades too low at air and
       argon and 6.8 decades too low at helium, which empties the small-bubble
-      population and accounts for one half of the statistic that replaced it - the
-      other half being the rise-velocity pair, eqs. 3 and 4 jointly. The gap does
-      not close with density: Reilly's transition closure exceeds Wilkinson's at
-      every density up to 1000 kg/m3, so the two never cross, and above 6.7 kg/m3
+      population. Separately, the large-bubble holdup is 64 % too high at the measured
+      excess velocity, which is the large-bubble rise velocity, eq. 4. The two errors
+      largely cancel in the total holdup, which is what the correlation was fitted to:
+      in a 0.10 m column with tetradecane, above 0.1 m/s, the total is on average 1 %
+      low for helium, 13 % for air and 23 % for argon. The transition gap does
+      not close with density: in the liquids of the source Reilly's transition closure
+      exceeds Wilkinson's at every density, so the two never cross, and above 6.7 kg/m3
       neither has support in this source. Run end to end from a physical velocity,
       rather than at the plotted abscissa, the bias on the Figure 11 markers rises
       from +64 % to +106 %, so the abscissa convention matters at small excess
@@ -5844,11 +5848,10 @@ models:
         Reprints Wilkinson's correlation in full as its Eqs. 1-4, together with
         Reilly et al. (1994) Eq. 8, the Table 2 liquid properties and the Table 3
         deviations. Every equation was verified on a 600 dpi render of that paper.
-    # tier 4 by the cross-page rule in docs/data-strategy.md §3a: the page's own
-    # dataset is the tier-2 Table 2 liquid properties; the deviations it reports
-    # are measured against F1.4's tier-4 digitised Figure 11, loaded cross-page.
-    data: {tier: 4, method: digitised, status: complete, own_tier: 2,
-           tier_from: F1.4}
+    # the page's own datasets are the tier-4 digitised total holdup of Figure 5 and
+    # the tier-2 Table 2 liquid properties; the large-bubble deviations are measured
+    # against F1.4's tier-4 digitised Figure 11, loaded cross-page.
+    data: {tier: 4, method: digitised, status: complete}
     related: [F1.4, F1.9, F2.3, F1.1, F3.1]
 
   - id: F1.8
