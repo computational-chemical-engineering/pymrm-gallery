@@ -1,0 +1,35 @@
+dataset_id: storti-1993-fig13-points
+title: "Storti et al. (1993), Fig. 13, the optimal points W_a, W_b, W_c and W'' of three feed compositions, DIGITISED"
+status: complete
+source:
+  authors: ["Storti, G.", "Mazzotti, M.", "Morbidelli, M.", "Carra, S."]
+  year: 1993
+  title: "Robust Design of Binary Countercurrent Adsorption Separation Processes"
+  container: "AIChE Journal 39(3), 471-492"
+  doi: 10.1002/aic.690390310
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+  figure: "Fig. 13, p. 484 (PDF page 14): complete separation regions for K_A = 2.67, K_B = 1, K_D = 2.21 and (a) y_A 0.5, (b) 0.6, (c) 0.4"
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads (model output drawn by the paper), not data."
+acquisition:
+  method: digitised
+  figure: "Fig. 13, p. 484 (PDF page 14): complete separation regions for K_A = 2.67, K_B = 1, K_D = 2.21 and (a) y_A 0.5, (b) 0.6, (c) 0.4"
+  date: 2026-12-21
+  tool: "pdftoppm -r 600 render and the planner's script digitise_storti.py (kept in the build notes, gallery-sweep-notes/j113_data/, not in the repository)"
+  resolution: "600 ppi render; frame lines at x 585 (m2 = 0) and 2154 (m2 = 3), y 2056.5 (m3 = 0) and 491.5 (m3 = 3), about 522 px per unit"
+  procedure: >-
+    Ring markers W_a, W_b, W_c and W'' located by Gaussian ring template matching; coordinates from the frame lines.
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
+  estimated_error: "ring centres about 0.5 px (1e-3 in m); frame lines 1 px"
+use: "DIGITISED, misprint evidence only (M1): the rings lie at about 1.5 times the coordinates that the caption's parameters give through Eqs. 14 and 73. Not used for any other result."
+columns:
+- {name: point, unit: "-", description: "marker label (W_dprime is W'')"}
+- {name: x_px, unit: px, description: "ring centre, column"}
+- {name: y_px, unit: px, description: "ring centre, row"}
+- {name: m2, unit: "-", description: "abscissa read"}
+- {name: m3, unit: "-", description: "ordinate read"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

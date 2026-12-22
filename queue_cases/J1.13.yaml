@@ -1,16 +1,36 @@
 id: J1.13
 section: J
-title: SMB triangle theory
 catalog_reference: Storti, Mazzotti, Morbidelli (1993)
 priority: P2
 tier: T1
-structures: S5+S7
+blocker: null
+title: 'The SMB triangle: where equilibrium theory puts complete separation, and the purities just outside it'
 status: unclaimed
-reference: {}
+source_decision: 'Decided by the planner 2026-12-21 from the page images (300 ppi; Figs. 11, 13, 14 at 600). Origin,
+  on disk, the only source: Storti, Mazzotti, Morbidelli and Carra, AIChE J. 39 (1993) 471-492 [PDF page = page - 470],
+  four authors. Printed in full: Eqs. 1-14 (pp. 472-475), Table 1 (p. 477), Eqs. 31-44 (p. 478), Eqs. 58-78 (pp. 480-481),
+  Eq. 82, Table 2 (p. 484), Table 3 (p. 485). Not printed: how Table 3 was calculated, the purities outside the region,
+  t* and G_j of the runs, the construction of Fig. 11. Cited, not on disk, not needed: Storti et al. 1989 CES 44 1329,
+  Storti et al. 1992 Sep Sci Technol 27 1889, Rhee, Aris and Amundson 1971. Mazzotti 1997 J Chromatogr A 769 3 (on disk,
+  Langmuir, inert desorbent) left to I1.10. Structures S5, S7.'
+structures: S5+S7
+reference:
+  authors:
+  - Storti, G.
+  - Mazzotti, M.
+  - Morbidelli, M.
+  - Carra, S.
+  year: 1993
+  title: 'Robust Design of Binary Countercurrent Adsorption Separation Processes'
+  container: AIChE Journal 39(3), 471-492
+  doi: 10.1002/aic.690390310
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Storti1993-robust-design-countercurrent-adsorption-AIChEJ39-471.pdf
   open_access: null
-  checked: '2026-07-31'
-blocker: null
-notes: null
-updated: '2026-11-19'
+  checked: '2026-12-21'
+  identified_by: 'Title page (PDF 1) and running heads verified 2026-12-21: title, four authors (catalogue lists three),
+    journal, volume, issue, pages; doi from the download stamp.'
+notes: 'Misprint: Fig. 13 is drawn at 1.5 times its caption coordinates (W_a ordinate 2.18 > 1/y_A = 2). Table 3
+  calculated purities agree with the page-derived equilibrium purities within the rounding of the printed inputs; run J
+  is undecided by those digits. Fig. 11 is a sketch. The page builds a staged TMB in pymrm.'
+updated: '2026-12-21'
