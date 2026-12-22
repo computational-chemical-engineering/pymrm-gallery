@@ -19,13 +19,15 @@ runtime_seconds: 95
 datasets: []
 
 fit_vs_test: >
-  Fitted: nothing. No constant on this page is adjusted to make any comparison
-  work; the only averaging is a diagnostic mean of the page's OWN computed
-  late-time asymptote, on the stated window 12 <= theta <= 20. Every check is a
-  test.
+  Fitted: C0 of the paper's Fig. 7, one constant from one point (the start of the
+  zone of complete reduction), used only to place that figure's time axis; and the
+  one rate constant of a shrinking core fitted to the page's own exact curve, to
+  show how closely it follows. No check of the pymrm march contains a fitted
+  constant; the late-time lag is a mean over the stated window 12 <= theta <= 20 of
+  the page's own computed curve.
 
 validation:
-  - the pymrm finite-volume march (two interleaved fields via BlockLayout, exact Jacobian, newton per step) against the exact closed-form penetration law E = sqrt(6 X(theta)) derived on the page from the paper's Eqs. 21 + 27 (the two routes share no code); 3.4e-5 and 6.2e-5 max relative over every step with 0.1 <= theta <= 20 at g = 0.5 and g = 5
+  - the pymrm finite-volume march (two interleaved fields via BlockLayout, exact Jacobian, newton per step) against the exact closed-form penetration law E = sqrt(6 X(theta)), evaluated from the paper's Eqs. 21 + 27 by the method of Del Borghi, Dunn and Bischoff 1976 (the two routes share no code); 3.4e-5 and 6.2e-5 max relative over every step with 0.1 <= theta <= 20 at g = 0.5 and g = 5
   - the gas and grain profiles at the cell centres against the exact profiles at theta = 0.25, 1 and 2, 2.9e-5 and 1.7e-5 on 600 cells
   - the same march with NumJac((n, 2)) for the pointwise terms reaches the same state (below 1e-10) at theta = 2, and the analytic Jacobian itself agrees with NumJac mid-march to below 1e-5, a measurement that a Jacobian missing a term fails
   - the simulated surface-grain history against B3.1's Yagi-Kunii eq. 6 (no film, omega = g/6), converging onto it at observed order 1.94 on 300 and 600 cells, 4.3e-4 at n = 600; the algebraic identity between the two printed functions is checked separately (4.4e-13, the film term at gamma = 1e12)
@@ -34,23 +36,28 @@ validation:
   - mass balance split into its two parts - the spatial telescoping identity labelled structural (round-off), and the temporal closure gas-in vs solid-consumed, which closes to 1.0e-6 and catches Eqs. 21 and 27 transcribed with inconsistent resistance denominators (the break row moves it by orders of magnitude)
   - a dimensional run in cgs on the printed Fig. 7 base case against ell * E_exact(t/tau), closing the ell/tau/g reduction algebra end to end, 2.3e-4 with its own step ladder; on a domain of 6 ell instead of 30 ell the check fails
   - the late-time lag from the page's own computed curves against Delta = 1/4 + g/30, which the exact route satisfies exactly beyond theta*, 2.2e-4 and 1.2e-4 relative
-  - a break table of one injected defect per row (shell resistance, sink area exponent, Eq. 21 vs Eq. 27 denominators, surface concentration, surface read-off, geometry index, far boundary, time scheme, ladder rungs, domain length, conversion levels of the zone width, band width of the departure map, eq. 6 cubic coefficient); every claim except the structural spatial identity is failed by at least one row, and the far-boundary row fails none, which is the domain-truncation statement
+  - the distance between the two grain-model curves of the paper's Fig. 7 (E.P. and zone of complete reduction), 0.181 cm by the exact law without any C0; the figure reads 3.4 % more, a difference larger than the reading error and not explained
+  - a break table of one injected defect per row (shell resistance, sink area exponent, Eq. 21 vs Eq. 27 denominators, surface concentration, surface read-off, geometry index, far boundary, time scheme, ladder rungs, domain length, conversion levels of the zone width, band width of the departure map, the fitted shrinking core without its reaction, eq. 6 cubic coefficient); every claim except the structural spatial identity is failed by at least one row, and the far-boundary row fails none, which is the domain-truncation statement
 
 adds: >
   The exact closed form E.P. = ell * sqrt(6 X(theta)) for the semi-infinite
-  grain model, derived from the paper's own equations via an exposure
-  transformation - for their exact formulation the numerical integration
+  grain model, evaluated from the paper's own equations by the exposure
+  transformation of Del Borghi, Dunn and Bischoff 1976 (as cited in Problem 4.2 of
+  Froment, De Wilde and Bischoff 2011, which prints the slab law) - for their exact formulation the numerical integration
   Szekely and Evans ran was avoidable. From it: the diffuse reaction zone the
   paper could only plot becomes a number (a travelling zone of exactly constant
   width w(g)*ell, 0.295 cm for the printed Fig. 7 base case, from printed
   constants alone with no C0 required); the lag Delta = 1/4 + g/30 separating
   the grain model from the specimen-scale shrinking core, exact once the surface
-  grains are consumed; and a 5 % departure map showing the window where neither
-  textbook limit works growing with g over many orders of magnitude in time,
-  up to the paper's base case g = 500. The pymrm
-  march is validated against the exact law at second order in both axes, and is
-  what survives every generalisation (gas holdup, non-first-order kinetics,
-  evolving structure, finite pellet) that kills the closed form.
+  grains are consumed; a 5 % departure map with the textbook law sqrt(6 theta)
+  (a factor 21.6 in time at g = 0.5 where neither limit holds) and with the lag
+  (3.88); and the comparison with a shrinking core with one fitted rate constant,
+  which follows the exact curve within 2.9 % for theta from 1 to 5 at g = 0.5, so a
+  penetration curve alone hardly identifies the model. The pymrm
+  march is validated against the exact law at second order in both axes, and can be
+  extended to every generalisation (gas holdup, non-first-order kinetics,
+  evolving structure, finite pellet) that kills the closed form; the exposure
+  transformation itself survives holdup and a finite pellet (page B3.4).
 
 agreement: >
   Not applicable in the experimental sense; tier 6 by necessity - the source
@@ -67,9 +74,12 @@ caveats: >
   "reasonable values" - a trend claim, not a fit, which this page inherits and
   must not be presented as a validated prediction. The geometry is Part I's
   semi-infinite slab; the finite spherical pellet is Part II (CES 26 (1971)
-  1901), unavailable as a readable scan. C0 is printed nowhere, so the
-  absolute time axes of Figs. 6-19 cannot be reconstructed and no figure is
-  digitised; the dimensional check uses a chosen, labelled C0 whose value
+  1901), unavailable as a readable scan. C0 is not printed; Fig. 7
+  implies about 1.66e-5 mol/cm3, one constant fitted to one point. No curve is
+  digitised, and the end points of Figs. 9 to 19 are not compared with the exact
+  law. The early limit E = 3 theta is reaction with pore diffusion, not kinetic
+  control. GrainModel(nu=2) alone is not a pellet and returns zero conversion.
+  The dimensional check uses a chosen, labelled C0 whose value
   cannot affect its verdict. The break table shows what each check is blind
   to; what no check on the page can catch is a model mis-statement shared by
   both routes AND by B3.1's closed form, bounded by B3.1's own independent

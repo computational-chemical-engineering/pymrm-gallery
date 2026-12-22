@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The grain model: a solid made of shrinking cores, and the exact penetration law inside it"
-# description: "Szekely and Evans replaced the shrinking-core model's empirical rate constant with structure: porosity, grain size, two diffusivities and a rate constant that no longer depends on the solid. The page rebuilds their grain model with pymrm, derives the exact closed-form penetration law their quasi-steady equations imply, and shows the model collapsing onto the published B3.1 shrinking core at the exposed face."
+# description: "Szekely and Evans replaced the shrinking-core model's empirical rate constant with structure: porosity, grain size, two diffusivities and a rate constant that no longer depends on the structure of the solid. The page rebuilds their grain model for a thick slab with pymrm, checks it against a closed penetration formula evaluated by the published method of Del Borghi, Dunn and Bischoff (1976), and shows how long the textbook limits fail and why a penetration curve alone hardly identifies the model."
 # categories: [sec:B, struct:S3, struct:S12, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-05
 # ---
@@ -26,6 +26,16 @@
 #
 # **Catalog ID:** `B3.2` · **Structures:** `S3` (1-D reaction-diffusion BVP) + `S12`
 # (moving boundary) · **Tier:** T0
+#
+# **For a thick slab of porous solid made of equal spherical grains, with a quasi-steady gas, first-order kinetics and
+# a structure that does not change, the extent of reaction follows a closed formula with one group, $g = kR_g/D$, and
+# a pymrm march reproduces it to below 1e-4. The method is published (Del Borghi, Dunn and Bischoff 1976, as cited in
+# Problem 4.2 of Froment, De Wilde and Bischoff 2011); this page evaluates it for Szekely and Evans' grains. Once the
+# grains at the surface are 95 % converted, the reaction zone keeps a constant width, 0.295 cm at the paper's base
+# case. The textbook laws, linear in time at first and a square root of time later, leave a gap in which neither is
+# within 5 %: a factor 21.6 in time at $g$ = 0.5 and 2.37e5 at $g$ = 500, or 3.88 and 5.27e4 when the square-root
+# law is given the time lag of the grain model. A penetration curve alone hardly identifies the model: at $g$ = 0.5 a
+# shrinking core with one fitted rate constant follows it within 2.9 % for dimensionless times from 1 to 5.**
 #
 # A porous ore pellet is not a solid lump with a sharp reaction front. Szekely and
 # Evans' 1970 paper models it as what it is under the microscope: a packing of
@@ -72,8 +82,9 @@ import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 from pymrm.checks import observed_orders
 from gallery_utils import Claims, load_claims
-from model import (E_exact, G_of_xi, GrainModel, X_of_theta, departure_thetas, lag,
-                   profile_exact, scales, xi_of_zeta, yagi_kunii_eq6, zone_width)
+from model import (C0_from_onset, E_exact, G_of_xi, GrainModel, apparent_order, combined_core_fit,
+                   complete_zone_gap, departure_thetas, lag, profile_exact, scales, yagi_kunii_eq6,
+                   zone_width)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -103,7 +114,7 @@ def brk(row, metric, broken):
 # The paper proposes two structural models, a **pore model** (parallel
 # cylindrical pores) and a **grain model** (a packing of spherical grains), and
 # shows they behave almost identically. This page builds the **grain model**,
-# which became the canonical one: the solid is spherical grains of radius $R_g$;
+# which became the canonical one: the solid is spherical grains of radius $R_g$ (the paper's $R_s$);
 # gas diffuses through the interstices with an effective diffusivity $D'$; each
 # grain is consumed as a little shrinking core with product-layer diffusivity $D$
 # and first-order surface rate constant $k$.
@@ -189,7 +200,12 @@ def brk(row, metric, broken):
 # ### The exact solution the quasi-steady equations imply
 #
 # Because the gas equation is quasi-steady and the kinetics first order, the model
-# is integrable, a consequence the source does not use. Define the local
+# is integrable. The source does not use this. The method is published: Problem 4.2 of
+# Froment, De Wilde and Bischoff, *Chemical Reactor Analysis and Design* (3rd ed., 2011,
+# pp. 264 to 266) states it for a reaction of first order in the gas and any dependence
+# on the solid, "e.g., a grain model", and refers to Del Borghi, Dunn and Bischoff (1976)
+# for more general results. That paper is named here as the book cites it; it was not
+# read. Define the local
 # **exposure** $\zeta(\eta,\theta) = \int_0^\theta \psi\,\mathrm{d}\theta'$.
 # The grain ODE integrates pointwise to
 #
@@ -203,8 +219,9 @@ def brk(row, metric, broken):
 # $$\frac{\partial^2\zeta}{\partial\eta^2} = \frac{x(\zeta)}{3},
 # \qquad x(\zeta) = 1-\xi^3(\zeta),\qquad \zeta(0,\theta)=\theta,\ \ \zeta(\infty)=0,$$
 #
-# whose first integral, $\partial\zeta/\partial\eta = -\sqrt{2X(\zeta)/3}$, yields a
-# **closed-form penetration law**:
+# (part (d) of the problem, on a slab without a centre), whose first integral, $\partial\zeta/\partial\eta = -\sqrt{2X(\zeta)/3}$, yields a
+# **closed-form penetration law**, the conversion formula of part (e) with the exposure
+# at depth infinity equal to zero:
 #
 # $$\boxed{\;E(\theta) = \sqrt{6\,X(\theta)}\;},\qquad
 # X(\theta) = \int_0^\theta x(s)\,\mathrm{d}s ,$$
@@ -218,13 +235,17 @@ def brk(row, metric, broken):
 # with no cancellation at small exposure. The gas profile is exact too:
 # $\psi = \sqrt{X(\zeta)/X(\theta)}$. Both limits fall out:
 #
-# * **early / kinetic**: $E \to 3\theta$, the exponential initial profile
-#   (the grain-model analogue of the paper's Eq. 18) eating every grain in place;
+# * **early / reaction with pore diffusion**: $E \to 3\theta$, that is E.P.
+#   proportional to $\sqrt{kD'}$, not to $k$: the exponential initial profile
+#   (the grain-model analogue of the paper's Eq. 18) consumes the grains in place.
+#   A semi-infinite solid has no regime of pure kinetic control, and a rate constant
+#   read from the initial slope as if it were kinetic shows half the activation energy
+#   (when $D'$ hardly depends on temperature);
 # * **late / diffusion through the reacted layer**:
 #   $E = \sqrt{6(\theta-\Delta)}$ **exactly** for $\theta \ge \theta^{\ast}$, with a lag
-#   $\Delta = \theta^{\ast} - X(\theta^{\ast}) = \tfrac14 + \tfrac{g}{30}$: the sharp-interface
-#   shrinking core of the *whole specimen*, which is the classical picture the
-#   paper set out to generalise.
+#   $\Delta = \theta^{\ast} - X(\theta^{\ast}) = \tfrac14 + \tfrac{g}{30}$. The textbook
+#   parabolic law of a sharp-interface shrinking core of the *whole specimen* is
+#   $E = \sqrt{6\theta}$, without the lag; the lag is a result of the grain model.
 #
 # Since the slope $\partial\zeta/\partial\eta$ depends on $\zeta$ alone, the
 # exposure profile is a **travelling wave**: its shape never changes, it only
@@ -232,10 +253,11 @@ def brk(row, metric, broken):
 # reaction zone included, is therefore exactly constant in time once both levels
 # exist.
 #
-# This closed form is derived here from Eqs. 21 + 27; it is the second,
-# independent route against which the pymrm solve is judged, and it is a close
-# relative of the additive-reaction-time law Sohn later built on this model
-# (planned page `B3.4`, which cites this paper).
+# This page evaluates the published method for the grain law of Eq. 21: the polynomial
+# $X$, the lag $\Delta$ and the zone width $w(g)$. The result is the second,
+# independent route against which the pymrm solve is judged. Sohn's law of additive
+# reaction times ([`B3.4`](../B3.4-sohn-additive-reaction-times/)) approximates the
+# finite pellet of the same model.
 #
 # ### The reduction to the published `B3.1`
 #
@@ -275,22 +297,24 @@ def brk(row, metric, broken):
 #   the pore-model contour computation; the text brackets practical solids as
 #   $0.01 < \rho < 0.1$ g mol/cm³.
 #
-# **What the paper never prints: $C_0$.** Every E.P.-time result is plotted
+# **What the paper does not print: $C_0$.** Every E.P.-time result is plotted
 # against $t/\rho$, and the bulk gas concentration used in the computations is
-# stated nowhere. Since time enters the model only as $kC_0t/(\rho R_g)$, the
-# absolute abscissa of Figs. 6-19 cannot be reconstructed from the printed text,
-# and this page does not attempt it, the same refusal as `B3.1`'s missing unit
-# conversion. Everything runs in the model's own dimensionless groups, where the
+# stated nowhere. Fig. 7 fixes it all the same: its zone of complete reduction starts
+# where the surface grains are consumed, at $\theta^{\ast} = 1+g/6$, so the start read on
+# the $t/\rho$ axis gives $C_0 = \theta^{\ast} R_g/(k\,(t/\rho))$. That is **one constant
+# fitted to one point** of one figure. It is printed below and used only to place the
+# time axis of Fig. 7. Everything else runs in the model's dimensionless groups, where the
 # paper's printed parameter sets translate cleanly: the four printed rate
 # constants of the Fig. 19 sweep give, at the base-case $R_g$ and $D$, the four
 # values of $g$ printed below, and the Fig. 7 base case is the largest. Those four
 # $g$ values are used throughout this page, so every curve below is anchored to a
-# printed parameter set. (One deliberately *chosen* value appears in the
-# dimensional check below, and is labelled there.)
+# printed parameter set. (The dimensional check below uses a *chosen* round value of
+# $C_0$, labelled there; its verdict does not depend on it.)
 #
-# **Fitted: nothing.** No constant on this page is adjusted to make any
-# comparison work; the only least-squares operation is a diagnostic mean of the
-# page's *own computed* late-time asymptote, with a stated window.
+# **Fitted: $C_0$ of Fig. 7, from one point**, and, as an exercise on the page's own
+# exact curve, the rate constant of a shrinking core. No constant is adjusted in any
+# check of the pymrm march; the late-time lag is a mean over a stated window of the
+# page's *own computed* curve.
 
 # %%
 FIG7 = dict(Dp=8.0, Rg=5.0e-3, D=2.0e-4, k=20.0, Sg=0.25, FT=2.75)  # Fig. 7 caption, cgs
@@ -298,6 +322,9 @@ K_SWEEP = [0.005, 0.02, 0.2, 20.0]           # Fig. 19 / Table 1, cm/s
 G_SWEEP = [kk * FIG7["Rg"] / FIG7["D"] for kk in K_SWEEP]
 RHO = 0.07     # g mol/cm3, printed in Fig. 5's inset
 C0 = 1.0e-5    # g mol/cm3, CHOSEN (not printed): enters only the dimensional check
+# Read by hand on the 300 ppi image of Fig. 7 (p. 1099): t/rho in s cm3/mol, to about 20;
+# the distance between the two grain-model curves in cm, to about 0.003.
+FIG7_READ = dict(onset=1270.0, axis_end=6410.0, gap_at_end=0.187, gap_err=0.003)
 SC = scales(**FIG7, rho=RHO, C0=C0)
 ell = SC["ell"]
 print("printed Fig. 7 base case ->  D' = Sg*Dp/FT = %.4f cm^2/s" % SC["Deff"])
@@ -305,6 +332,14 @@ print("length scale ell = sqrt(D' Rg / (3(1-Sg)k)) = %.4e cm" % ell)
 print("g = k Rg / D for the printed k-sweep {0.005, 0.02, 0.2, 20} cm/s:",
       [f"{gg:g}" for gg in G_SWEEP])
 print("theta* = 1 + g/6 (surface burnout):", [f"{1 + gg / 6:g}" for gg in G_SWEEP])
+C0_FIG7 = C0_from_onset(FIG7_READ["onset"], FIG7["k"], FIG7["Rg"], SC["g"])
+THETA_END7 = (1 + SC["g"] / 6) * FIG7_READ["axis_end"] / FIG7_READ["onset"]
+claims.value("fig7_c0_fitted", C0_FIG7, rtol=1e-6)
+brk("product shell ignored, theta* = 1 (C0_from_onset(..., shell=False))", "fig7_c0_fitted",
+    C0_from_onset(FIG7_READ["onset"], FIG7["k"], FIG7["Rg"], SC["g"], shell=False))
+print(f"Fig. 7: complete zone read to start at t/rho = {FIG7_READ['onset']:.0f} s cm3/mol "
+      f"-> C0 = {C0_FIG7:.2e} mol/cm3 (one constant, fitted to one point);")
+print(f"with it the time axis of Fig. 7 ends at theta = {THETA_END7:.0f}")
 
 # %% [markdown]
 # ## The data
@@ -317,23 +352,22 @@ print("theta* = 1 + g/6 (surface burnout):", [f"{1 + gg / 6:g}" for gg in G_SWEE
 # other investigators" is the trend statement quoted above, made against
 # literature it cites, not against tables it prints).
 #
-# No figure is digitised for this page. Two reasons, in order: the validation
-# available *without* any figure, an exact closed form plus reduction to the
-# independently published `B3.1`, ranks higher than a digitised curve in this
-# gallery's hierarchy; and a figure route would require a maintainer review gate
-# for which no maintainer is currently available. Since $C_0$ is unprinted, a
-# digitised ordinate could in any case only be compared up to an unknown scale
-# factor on the time axis.
+# No curve is digitised for this page. Three points of Fig. 7 are read by hand: the
+# start of the zone of complete reduction, which fixes the unprinted $C_0$; the end of
+# the time axis; and the distance between the figure's two grain-model curves, which
+# tests the exact law without any $C_0$ (in Results). With the fitted $C_0$ the end
+# points of Figs. 9 to 19 could be compared with the exact law too; that comparison is
+# not made here. The validation rests on the closed form and on the reduction to the
+# independently published `B3.1`.
 #
-# This page is therefore provenance **tier 6** by necessity, like `B3.1`. Nothing
-# below is fitted to anything; *fit vs test* reduces to "everything is test".
+# This page is provenance **tier 6**, like `B3.1`: the source holds no measurements.
 
 # %% [markdown]
 # ## PyMRM implementation
 #
 # Two independent routes to the same model, both in `model.py`.
 #
-# **Route 1, the exact closed form** derived above (`E_exact`, `X_of_theta`,
+# **Route 1, the exact closed form** given above (`E_exact`, `X_of_theta`,
 # `profile_exact`, `zone_width`): polynomials, a scalar inversion of $G$, a
 # square root, and for the profiles one ODE in $u$ integrated by DOP853 at the
 # requested depths. No grid, no time march, no linear algebra.
@@ -421,8 +455,9 @@ print(f"With d(sink)/d(xi) dropped the converged state to theta = 2 still agrees
 #
 # The four printed $g$ values of the Fig. 19 sweep, run both ways: exact closed
 # form (lines) and the pymrm march (markers, two of the four). Dashed envelopes
-# are the two classical limits the grain model interpolates: the kinetic law
-# $E = 3\theta$ and the specimen-scale shrinking core $E = \sqrt{6(\theta-\Delta)}$.
+# are the limits: the early law $E = 3\theta$, the textbook parabolic law of a
+# specimen-scale shrinking core $E = \sqrt{6\theta}$, and the same law with the lag of
+# the grain model, $E = \sqrt{6(\theta-\Delta)}$.
 
 # %%
 def ep_error(m, g, lo=0.1):
@@ -442,17 +477,18 @@ def lag_error(m, g, lo=12.0):
 
 theta_plot = np.logspace(-2.3, np.log10(20.0), 220)
 COL = {0.125: "tab:blue", 0.5: "tab:orange", 5.0: "tab:green", 500.0: "tab:red"}
-fig, ax = plt.subplots(1, 2, figsize=(12.4, 4.5))
+fig, ax = plt.subplots(1, 2, figsize=(12.4, 5.2))
 for gg in G_SWEEP:
     ax[0].loglog(theta_plot, E_exact(theta_plot, gg), lw=1.9, color=COL[gg], label=f"exact, $g$ = {gg:g}")
 for gg, m in runs.items():
     h = m.history()
     ax[0].loglog(h["t"][99::100], h["EP"][99::100], "o", ms=4, mfc="none", color=COL[gg],
                  label=f"pymrm, $g$ = {gg:g}")
-ax[0].loglog(theta_plot, 3 * theta_plot, "k--", lw=1.1, alpha=0.6, label=r"kinetic limit $E=3\theta$ (slope 1)")
+ax[0].loglog(theta_plot, 3 * theta_plot, "k--", lw=1.1, alpha=0.6, label=r"early limit $E=3\theta$ (slope 1)")
 th_l = np.linspace(0.35, 20, 100)
 ax[0].loglog(th_l, np.sqrt(np.maximum(6 * (th_l - lag(0.5)), 0)), "k:", lw=1.6, alpha=0.9,
-             label=r"diffusion limit, $g$ = 0.5 (slope $\frac{1}{2}$)")
+             label=r"$\sqrt{6(\theta-\Delta)}$, $g$ = 0.5")
+ax[0].loglog(th_l, np.sqrt(6 * th_l), "-.", color="0.45", lw=1.2, label=r"textbook $\sqrt{6\theta}$ (slope $\frac{1}{2}$)")
 ax[0].set(xlabel=r"$\theta = kC_0t/(\rho R_g)$", ylabel=r"$E = \mathrm{E.P.}/\ell$", ylim=(1e-2, 30),
           title="the printed Fig. 19 sweep, dimensionless:\n" r"$g = kR_g/D$ = 0.125, 0.5, 5, 500")
 ax[0].legend(fontsize=8, loc="upper left")
@@ -484,6 +520,19 @@ print("The two routes share no code: one is a finite-volume march through (psi, 
 print("with a Newton solve per step, the other a polynomial and one scalar inversion.")
 print("They DO share the model statement itself; what that agreement cannot detect")
 print("is discussed under Validation.")
+claims.says("below 1e-4", "ep_vs_exact_g05_relmax")   # the page's opening
+claims.says("below 1e-4", "ep_vs_exact_g5_relmax")
+
+# ------- what the early slope depends on, at a fixed time ---------------------
+EARLY = {**FIG7, "k": K_SWEEP[1], "rho": RHO, "C0": C0}      # g = 0.5
+ORD = {name: apparent_order(name, 1e-3, **EARLY) for name in ("k", "Dp")}
+for name, cl in (("k", "early_order_k"), ("Dp", "early_order_Dp")):
+    claims.value(cl, ORD[name], rtol=0.01)
+    brk("depth ell held fixed when the parameter changes (apparent_order(..., freeze_depth=True))", cl,
+        apparent_order(name, 1e-3, freeze_depth=True, **EARLY))
+print(f"\nEarly limit (theta = 1e-3, g = 0.5): d ln E.P. / d ln k = {ORD['k']:.3f} and "
+      f"d ln E.P. / d ln D' = {ORD['Dp']:.3f}:")
+print("reaction with pore diffusion, not kinetic control.")
 
 # %%
 # ------- profiles: pymrm markers against the exact solution at the cell centres ------
@@ -556,6 +605,11 @@ brk("5 % and 95 % levels read on 1 - xi instead of 1 - xi^3 (zone_width(..., xi_
 print(f"\nFor the printed Fig. 7 base case (g = 500): zone width = {WG[500.0]:.1f} ell = {W_CM:.3f} cm,")
 print("using only printed constants (Dp, Rg, D, k, Sg, FT); no C0 enters, because ell and w")
 print("are both C0-free. Szekely & Evans' diffuse-zone claim, made quantitative.")
+TH95 = float(G_of_xi((1 - 0.95) ** (1 / 3), 500.0))      # the surface grains reach 95 % conversion
+print(f"The full width exists only from theta = {TH95:.1f} (E.P. = {float(E_exact(TH95, 500.0)) * ell:.3f} cm), "
+      "when the surface grains")
+print("reach 95 % conversion; before that the zone is still forming at the exposed face.")
+claims.says("0.295", "zone_width_cm_fig7base")
 
 # ------- E.P. and the zone of complete reaction (Fig. 7's two curves) -------
 fig, ax = plt.subplots(figsize=(7.4, 4.4))
@@ -568,16 +622,30 @@ ax.set(xlabel=r"$\theta$", ylabel=r"depth / $\ell$",
 ax.legend(fontsize=9)
 fig.tight_layout(); plt.show()
 print("The gap between each pair of curves is the diffuse zone's inventory. Once theta >= theta*,")
-print("E^2 = 6 (theta - Delta) exactly, with Delta = 1/4 + g/30 (checked below): a shrinking-core fit")
-print("to grain-model data returns a rate constant contaminated by structure, the paper's opening complaint.")
+print("E^2 = 6 (theta - Delta) exactly, with Delta = 1/4 + g/30 (checked below), and the gap is constant.")
 
-# ------- where the model departs from each classical limit ------------------
+# the same gap in the paper's Fig. 7: no C0 and no time axis enters
+GAP7 = complete_zone_gap(500.0) * ell
+claims.value("fig7_gap_cm", GAP7, rtol=1e-6)
+claims.value("fig7_gap_read_excess", FIG7_READ["gap_at_end"] / GAP7 - 1, rtol=1e-6)
+_g1 = complete_zone_gap(500.0, theta=1.0) * ell
+_lab = "gap read at theta = 1, before the surface burnout (complete_zone_gap(..., theta=1))"
+brk(_lab, "fig7_gap_cm", _g1)
+brk(_lab, "fig7_gap_read_excess", FIG7_READ["gap_at_end"] / _g1 - 1)
+print(f"\nPrinted Fig. 7 base case: the exact gap is {GAP7:.3f} cm. The figure reads {FIG7_READ['gap_at_end']:.3f} cm at the "
+      f"end of its axis, {FIG7_READ['gap_at_end'] / GAP7 - 1:.1%} more;")
+print(f"the reading error is about {FIG7_READ['gap_err']:.3f} cm, less than the difference, whose cause is not established.")
+
+# ------- where the model departs from each limit ------------------
 print("\nWhere the grain model departs from each limit (exact route, 5 % bands):")
-print("g        kinetic E=3theta good to   sqrt-law within 5 % from   window ratio")
+print("                              sqrt(6(theta-Delta))         textbook sqrt(6 theta)")
+print("g        early E=3theta to    good from    window ratio    good from    window ratio")
 DEP = {gg: departure_thetas(gg) for gg in G_SWEEP}
+DEPT = {gg: departure_thetas(gg, with_lag=False) for gg in G_SWEEP}
 for gg in G_SWEEP:
     te, tl = DEP[gg]
-    print(f"{gg:7.3f}   theta < {te:8.4f}          theta > {tl:9.3f}          {tl / te:9.3g}")
+    tb = DEPT[gg][1]
+    print(f"{gg:7.3f}  {te:14.5f}  {tl:13.3f}  {tl / te:12.3g}  {tb:14.3f}  {tb / te:12.3g}")
 claims.value("theta_early5_g05", DEP[0.5][0], rtol=1e-6)
 claims.value("theta_late5_g05", DEP[0.5][1], rtol=1e-6)
 for gg, name in ((0.125, "window_ratio_g0125"), (0.5, "window_ratio_g05"), (500.0, "window_ratio_g500")):
@@ -588,12 +656,55 @@ brk(_lab, "theta_early5_g05", _d90[0.5][0])
 brk(_lab, "theta_late5_g05", _d90[0.5][1])
 for gg, name in ((0.125, "window_ratio_g0125"), (0.5, "window_ratio_g05"), (500.0, "window_ratio_g500")):
     brk(_lab, name, _d90[gg][1] / _d90[gg][0])
+_t90 = {gg: departure_thetas(gg, frac=0.9, with_lag=False) for gg in (0.125, 0.5, 500.0)}
+_lab_t = "10 % bands instead of 5 % (departure_thetas(..., frac=0.9, with_lag=False))"
+for gg, name in ((0.125, "window_ratio_textbook_g0125"), (0.5, "window_ratio_textbook_g05"),
+                 (500.0, "window_ratio_textbook_g500")):
+    claims.value(name, DEPT[gg][1] / DEPT[gg][0], rtol=1e-6)
+    brk(_lab_t, name, _t90[gg][1] / _t90[gg][0])
+# the share of the time axis of the paper's Fig. 7 (fitted C0) on which each late law is within 5 %
+SHARE = {"lag": 1 - DEP[500.0][1] / THETA_END7, "textbook": 1 - DEPT[500.0][1] / THETA_END7}
+claims.value("fig7_share_lagged", SHARE["lag"], rtol=1e-6)
+claims.value("fig7_share_textbook", SHARE["textbook"], rtol=1e-6)
+brk(_lab, "fig7_share_lagged", 1 - _d90[500.0][1] / THETA_END7)
+brk(_lab_t, "fig7_share_textbook", 1 - _t90[500.0][1] / THETA_END7)
+for lit, name in (("21.6", "window_ratio_textbook_g05"), ("2.37e5", "window_ratio_textbook_g500"),
+                  ("3.88", "window_ratio_g05"), ("5.27e4", "window_ratio_g500")):
+    claims.says(lit, name)                            # the page's opening
+
+# ------- can a penetration curve tell the grain model from a shrinking core? -------
+FIT = {w: combined_core_fit(0.5, *w) for w in ((0.1, 2.0), (1.0, 5.0), (5.0, 20.0))}
+FIT500 = combined_core_fit(500.0, 4.5, 448.0)
+RATE_RISE = FIT[0.1, 2.0][0] / FIT[5.0, 20.0][0]      # the fitted rate constant is proportional to 1/a
+claims.value("core_fit_err_g05", FIT[1.0, 5.0][1], rtol=1e-3)
+claims.value("core_fit_err_g500", FIT500[1], rtol=1e-3)
+claims.value("core_fit_rate_rise_g05", RATE_RISE, rtol=1e-3)
+_lab = "no surface reaction in the shrinking core, a = 0 (combined_core_fit(..., with_reaction=False))"
+brk(_lab, "core_fit_err_g05", combined_core_fit(0.5, 1.0, 5.0, with_reaction=False)[1])
+brk(_lab, "core_fit_err_g500", combined_core_fit(500.0, 4.5, 448.0, with_reaction=False)[1])
+brk("diffusion coefficient 6.6 instead of 6 in the fitted core (combined_core_fit(..., coeff=6.6))",
+    "core_fit_rate_rise_g05", combined_core_fit(0.5, 0.1, 2.0, coeff=6.6)[0]
+    / combined_core_fit(0.5, 5.0, 20.0, coeff=6.6)[0])
+claims.says("2.9 %", "core_fit_err_g05")
+print("\nShrinking core theta = E^2/6 + a E, its one constant a fitted to the exact curve:")
+for (lo, hi), (a, err) in FIT.items():
+    print(f"   g = 0.5, theta {lo:g} to {hi:g}: a = {a:.3f}, largest error {err:.2%}")
+print(f"   g = 500, theta 4.5 to 448: a = {FIT500[0]:.3f}, largest error {FIT500[1]:.2%}")
 display(Markdown(rf"""
-Small $g$: the two classical laws nearly meet, and the grain model is only needed in a window of a factor
-{DEP[0.125][1] / DEP[0.125][0]:.1f} in $\theta$ at $g$ = 0.125 ({DEP[0.5][1] / DEP[0.5][0]:.1f} at $g$ = 0.5).
-Large $g$ (the printed Fig. 7 base case, $g$ = 500): the window spans a factor
-{DEP[500.0][1] / DEP[500.0][0]:.3g} in time, and neither textbook law describes
-most of the conversion history.
+With the textbook law $\sqrt{{6\theta}}$, the one a reader without the grain model has, the window where neither limit
+is within 5 % spans a factor {DEPT[0.125][1] / DEPT[0.125][0]:.0f} in $\theta$ at $g$ = 0.125,
+{DEPT[0.5][1] / DEPT[0.5][0]:.0f} at $g$ = 0.5 and {DEPT[500.0][1] / DEPT[500.0][0]:.2g} at $g$ = 500. With the lag
+$\Delta$ subtracted, which takes the grain model to know, it is {DEP[0.125][1] / DEP[0.125][0]:.1f},
+{DEP[0.5][1] / DEP[0.5][0]:.1f} and {DEP[500.0][1] / DEP[500.0][0]:.2g}. At $g$ = 500 most of that factor lies at very
+short times: on the time axis of the paper's Fig. 7, placed with the fitted $C_0$, the law with the lag is within 5 %
+for {SHARE["lag"]:.0%} of the plotted time and the textbook law for {SHARE["textbook"]:.0%}.
+
+Those windows hold against laws with one resistance. A shrinking core with both resistances and one fitted rate
+constant follows the exact curve within {FIT[1.0, 5.0][1]:.1%} for $\theta$ from 1 to 5 at $g$ = 0.5, and within
+{FIT500[1]:.1%} for $\theta$ from 4.5 to 448 at $g$ = 500, so a penetration curve alone hardly separates the two
+models. The paper finds the same for its pore model (Fig. 6, where the shrinking core is "almost identical"). The
+profiles differ: the shrinking core has no reaction zone. The fitted rate constant is not a constant either: at $g$ =
+0.5 it rises by a factor {RATE_RISE:.1f} between a fit on $\theta$ = 0.1 to 2 and one on 5 to 20.
 """))
 
 # %% [markdown]
@@ -712,6 +823,15 @@ brk("far boundary zero flux instead of psi = 0 (GrainModel(..., far_bc='neumann'
     init_error(600, far_bc="neumann"))
 print("   (the paper prints the pore-model twin of this profile as its Eq. 18; the orders")
 print("   rise towards 2, the error peaking near eta = 1)")
+
+# nu = 2 alone is not a pellet: the class exposes x = 0, the centre of the sphere
+NU2_EP = GrainModel(n=100, L=3.0, g=5.0, nu=2).march(1.0, 0.01).EP()
+claims.bound("nu2_alone_ep", NU2_EP, max=1e-12, basis="identity",
+             note="E.P. of GrainModel(nu=2) at theta = 1 with no other edit; the exposed face has zero area")
+brk("nu = 0, the slab (GrainModel(..., nu=0))", "nu2_alone_ep",
+    GrainModel(n=100, L=3.0, g=5.0, nu=0).march(1.0, 0.01).EP())
+print(f"   GrainModel(nu=2) with no other edit gives E.P. below 1e-12 (here {NU2_EP:.1e}) at theta = 1,")
+print("   without an error: the gas enters at x = 0, the centre of the sphere, where the area is zero.")
 
 # %%
 print("4a. grid refinement, Delta_theta = 2e-3 fixed, theta_end = 2, vs exact")
@@ -903,33 +1023,32 @@ print("rows that do not fail their claim: "
 # ## What pymrm adds
 #
 # **To the semi-infinite grain model's penetration curve: nothing, and the page
-# shows it.** The exact law $E = \sqrt{6X(\theta)}$, derived here from the
-# paper's own Eqs. 21 and 27 via the exposure transformation, replaces the
-# numerical integration Szekely and Evans ran, for their exact formulation
-# (quasi-steady gas, first-order kinetics). The closed form is this page's
-# contribution; it is a near relative of results in the later Sohn-Szekely
-# lineage (the additive-reaction-time law, planned `B3.4`), and no novelty is
-# claimed for it.
+# shows it.** The exact law $E = \sqrt{6X(\theta)}$ replaces the numerical integration
+# Szekely and Evans ran, for their exact formulation (quasi-steady gas, first-order
+# kinetics). The transformation and the slab law are published: Problem 4.2 of Froment,
+# De Wilde and Bischoff, *Chemical Reactor Analysis and Design* (3rd ed., 2011), prints
+# the conversion of a slab for any local rate law and refers to Del Borghi, Dunn and
+# Bischoff, *Chem. Eng. Sci.* **31** (1976) 1065-1069 (cited there, not read here). This
+# page evaluates it for the grain law of Eq. 21: the polynomial $X$, the lag $\Delta$ and
+# the zone width $w(g)$.
 #
-# **What the pymrm march adds is everything the transformation cannot survive.**
-# The exposure trick fails the moment the gas equation gains a holdup term, the
-# kinetics stop being first order, the structure evolves (the authors' own
-# assumption 5), or the geometry becomes a finite pellet (Part II), while the
-# finite-volume march above extends to each of those by changing a coefficient
-# or `nu`. The page's value is having the two side by side: an exact law to
-# stand on, and the general machine validated against it at second order in both
-# axes before any generalisation is attempted.
+# **What the march adds.** The transformation also holds for a finite pellet of any
+# shape, with an external film, and with gas holdup;
+# [`B3.4`](../B3.4-sohn-additive-reaction-times/) solves the finite pellet that way. Only
+# the square-root law is lost there. The transformation itself fails when the kinetics
+# are not first order in the gas or when $D'$ changes with conversion. The march covers
+# those cases once the terms are added to `GrainModel`; none of them is run on this
+# page, which validates the march against the exact law at second order in both axes.
 #
 # **What the analysis adds beyond the paper**: the diffuse zone the paper could
 # only plot is quantified, a travelling reaction zone of exactly constant width
 # $w(g)\,\ell$ (for the printed base case, from printed constants alone, no $C_0$
 # required: the value is printed in Results), the lag $\Delta = 1/4 + g/30$
 # separating the grain model from the specimen-scale shrinking core exactly once
-# the surface grains are consumed, and the 5 % departure map showing the window
-# where neither textbook limit works growing with $g$ over many orders of
-# magnitude in time, up to the paper's own base case $g = 500$ (values in Results).
+# the surface grains are consumed, the 5 % departure map with and without that lag, and
+# the comparison with a shrinking core whose rate constant is fitted (values in Results).
 #
-# **Honesty**: nothing here is validated against measurement; the source
+# **Limits**: nothing here is validated against measurement; the source
 # contains none. The paper's own claim for the model is reproducing "general
 # trends" with "reasonable values", and this page inherits exactly that
 # epistemic status, plus internal mathematical consistency.
@@ -940,10 +1059,14 @@ print("rows that do not fail their claim: "
 # **`E_exact(theta, g)` is the whole semi-infinite grain model**: one parameter
 # in, penetration history out, with `G_of_xi`, `X_of_theta`, `xi_of_zeta`,
 # `profile_exact` and `zone_width` as by-products. `B3.4` (Sohn's law of
-# additive reaction times, whose paper cites this one) should import these as
-# its exact reference. Anyone fitting shrinking-core rate constants to
-# porous-solid data can use $\Delta = 1/4 + g/30$ to see how much structure their
-# "rate constant" has absorbed.
+# additive reaction times, whose paper cites this one) uses the grain law.
+#
+# **Fitting a shrinking-core rate constant to porous-solid data?** Plot $t$ against
+# (E.P.)$^2$: beyond $\theta^{\ast}$ the grain model is a straight line with intercept
+# $\Delta\tau$. A fitted shrinking-core rate constant is not a constant there; its rise
+# from an early to a late window at $g$ = 0.5 is printed in Results. Do not read a rate
+# constant from the initial slope as if it were kinetic: that slope goes with
+# $\sqrt{kD'}$.
 #
 # **`GrainModel` is the reusable pymrm piece**: a 1-D quasi-steady field coupled
 # to a pointwise internal-state ODE with a complementarity constraint, the
@@ -951,10 +1074,12 @@ print("rows that do not fail their claim: "
 # section B. Its two fields share one grid through `BlockLayout.from_fields`,
 # and the pointwise $2\times2$ Jacobian blocks go in with
 # `construct_coefficient_matrix`; the complementarity row switches between the
-# grain equation's derivatives and those of $\xi$ itself. To make it a finite
-# spherical pellet (Part II, `B3.4`'s geometry): `nu=2`, a symmetry condition
-# `{"a": 1, "b": 0, "d": 0}` at the centre, and the film condition of `B3.1` at
-# the surface.
+# grain equation's derivatives and those of $\xi$ itself. For a finite spherical
+# pellet the class must be edited: `nu=2`, symmetry `{"a": 1, "b": 0, "d": 0}` at $x=0$,
+# the film condition of `B3.1` at $x=L$, and the uptake, E.P. and surface read-offs moved
+# to $x=L$ with volume weights. `nu=2` alone puts the exposed face at the centre and
+# returns zero conversion without an error (check 3).
+# [`B3.4`](../B3.4-sohn-additive-reaction-times/) has a working pellet.
 #
 # **Three traps; (i) and (iii) have a row in the break table.** (i) `nu` is the *sample*
 # geometry, not the grain geometry: the grains' sphericity is in the closure, and
@@ -973,15 +1098,18 @@ print("rows that do not fail their claim: "
 # for constants.
 #
 # **Related pages.** [`B3.1`](../B3.1-shrinking-core/) (the closure, and the
-# model this one reduces to at the exposed face), `B3.4` (planned: the
-# closed-form bridge between the two pictures), `B1.1` (the porous-catalyst
+# model this one reduces to at the exposed face), [`B3.4`](../B3.4-sohn-additive-reaction-times/) (the finite
+# pellet and Sohn's additive-times law), `B1.1` (the porous-catalyst
 # counterpart where the solid is not consumed), `B2.2` (deactivation fronts,
 # same mathematical shape).
 #
 # **Cite the source, not this page:** Szekely, J. and Evans, J. W., *A
 # structural model for gas-solid reactions with a moving boundary*, Chemical
 # Engineering Science **25**(6), 1091-1107 (1970),
-# doi:10.1016/0009-2509(70)85053-9.
+# doi:10.1016/0009-2509(70)85053-9. For the exposure method: Del Borghi, M., Dunn, J. C.
+# and Bischoff, K. B., Chemical Engineering Science **31**, 1065 (1976), as cited in
+# Froment, G. F., De Wilde, J. and Bischoff, K. B., *Chemical Reactor Analysis and
+# Design*, 3rd ed. (2011), Problem 4.2.
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

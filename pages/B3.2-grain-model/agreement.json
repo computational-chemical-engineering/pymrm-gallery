@@ -2,13 +2,18 @@
   "page": "B3.2",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
     "threads": "1"
   },
   "metrics": {
+    "fig7_c0_fitted": {
+      "kind": "value",
+      "value": 1.6601049868766403e-05,
+      "rtol": 1e-06
+    },
     "numjac_route_gap": {
       "kind": "bound",
       "value": 5.717648576819556e-15,
@@ -33,6 +38,16 @@
       "value": 6.172898100502837e-05,
       "rtol": 0.05
     },
+    "early_order_k": {
+      "kind": "value",
+      "value": 0.49950037451581963,
+      "rtol": 0.01
+    },
+    "early_order_Dp": {
+      "kind": "value",
+      "value": 0.5000000000018029,
+      "rtol": 0.01
+    },
     "profile_psi_dev_n600": {
       "kind": "value",
       "value": 2.9228221140542576e-05,
@@ -51,6 +66,16 @@
     "zone_width_cm_fig7base": {
       "kind": "value",
       "value": 0.2950715920610988,
+      "rtol": 1e-06
+    },
+    "fig7_gap_cm": {
+      "kind": "value",
+      "value": 0.18079510139068672,
+      "rtol": 1e-06
+    },
+    "fig7_gap_read_excess": {
+      "kind": "value",
+      "value": 0.03432005934665727,
       "rtol": 1e-06
     },
     "theta_early5_g05": {
@@ -77,6 +102,46 @@
       "kind": "value",
       "value": 52662.623242533205,
       "rtol": 1e-06
+    },
+    "window_ratio_textbook_g0125": {
+      "kind": "value",
+      "value": 17.99285247905844,
+      "rtol": 1e-06
+    },
+    "window_ratio_textbook_g05": {
+      "kind": "value",
+      "value": 21.56460225014069,
+      "rtol": 1e-06
+    },
+    "window_ratio_textbook_g500": {
+      "kind": "value",
+      "value": 237166.7540755288,
+      "rtol": 1e-06
+    },
+    "fig7_share_lagged": {
+      "kind": "value",
+      "value": 0.9094881837200486,
+      "rtol": 1e-06
+    },
+    "fig7_share_textbook": {
+      "kind": "value",
+      "value": 0.5923789520750793,
+      "rtol": 1e-06
+    },
+    "core_fit_err_g05": {
+      "kind": "value",
+      "value": 0.02889981822929477,
+      "rtol": 0.001
+    },
+    "core_fit_err_g500": {
+      "kind": "value",
+      "value": 0.061064544457276715,
+      "rtol": 0.001
+    },
+    "core_fit_rate_rise_g05": {
+      "kind": "value",
+      "value": 6.013777502226692,
+      "rtol": 0.001
     },
     "b31_identity_structural": {
       "kind": "bound",
@@ -109,6 +174,13 @@
       "kind": "value",
       "value": 4.7862945818710756e-05,
       "rtol": 0.05
+    },
+    "nu2_alone_ep": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "E.P. of GrainModel(nu=2) at theta = 1 with no other edit; the exposed face has zero area"
     },
     "grid_order_observed": {
       "kind": "bound",
@@ -184,8 +256,36 @@
       "rtol": 0.05
     }
   },
-  "quoted": {},
+  "quoted": {
+    "ep_vs_exact_g05_relmax": [
+      "below 1e-4"
+    ],
+    "ep_vs_exact_g5_relmax": [
+      "below 1e-4"
+    ],
+    "zone_width_cm_fig7base": [
+      "0.295"
+    ],
+    "window_ratio_textbook_g05": [
+      "21.6"
+    ],
+    "window_ratio_textbook_g500": [
+      "2.37e5"
+    ],
+    "window_ratio_g05": [
+      "3.88"
+    ],
+    "window_ratio_g500": [
+      "5.27e4"
+    ],
+    "core_fit_err_g05": [
+      "2.9 %"
+    ]
+  },
   "breaks": {
+    "fig7_c0_fitted": [
+      "product shell ignored, theta* = 1 (C0_from_onset(..., shell=False))"
+    ],
     "numjac_route_gap": [
       "NumJac route with the sink area xi^3 (GrainModel(..., area_exponent=3))"
     ],
@@ -198,6 +298,12 @@
     "ep_vs_exact_g5_relmax": [
       "sink area xi^3 instead of xi^2 (area_exponent=3)"
     ],
+    "early_order_k": [
+      "depth ell held fixed when the parameter changes (apparent_order(..., freeze_depth=True))"
+    ],
+    "early_order_Dp": [
+      "depth ell held fixed when the parameter changes (apparent_order(..., freeze_depth=True))"
+    ],
     "profile_psi_dev_n600": [
       "shell resistance g xi for g xi (1 - xi) (shield_sink=False, shield_rate=False)"
     ],
@@ -209,6 +315,12 @@
     ],
     "zone_width_cm_fig7base": [
       "5 % and 95 % levels read on 1 - xi instead of 1 - xi^3 (zone_width(..., xi_exponent=1))"
+    ],
+    "fig7_gap_cm": [
+      "gap read at theta = 1, before the surface burnout (complete_zone_gap(..., theta=1))"
+    ],
+    "fig7_gap_read_excess": [
+      "gap read at theta = 1, before the surface burnout (complete_zone_gap(..., theta=1))"
     ],
     "theta_early5_g05": [
       "10 % bands instead of 5 % (departure_thetas(..., frac=0.9))"
@@ -224,6 +336,30 @@
     ],
     "window_ratio_g500": [
       "10 % bands instead of 5 % (departure_thetas(..., frac=0.9))"
+    ],
+    "window_ratio_textbook_g0125": [
+      "10 % bands instead of 5 % (departure_thetas(..., frac=0.9, with_lag=False))"
+    ],
+    "window_ratio_textbook_g05": [
+      "10 % bands instead of 5 % (departure_thetas(..., frac=0.9, with_lag=False))"
+    ],
+    "window_ratio_textbook_g500": [
+      "10 % bands instead of 5 % (departure_thetas(..., frac=0.9, with_lag=False))"
+    ],
+    "fig7_share_lagged": [
+      "10 % bands instead of 5 % (departure_thetas(..., frac=0.9))"
+    ],
+    "fig7_share_textbook": [
+      "10 % bands instead of 5 % (departure_thetas(..., frac=0.9, with_lag=False))"
+    ],
+    "core_fit_err_g05": [
+      "no surface reaction in the shrinking core, a = 0 (combined_core_fit(..., with_reaction=False))"
+    ],
+    "core_fit_err_g500": [
+      "no surface reaction in the shrinking core, a = 0 (combined_core_fit(..., with_reaction=False))"
+    ],
+    "core_fit_rate_rise_g05": [
+      "diffusion coefficient 6.6 instead of 6 in the fitted core (combined_core_fit(..., coeff=6.6))"
     ],
     "b31_identity_structural": [
       "eq. 6 cubic coefficient read as omega (1 - gamma) (yagi_kunii_eq6(..., cubic='misread'))"
@@ -241,6 +377,9 @@
     "init_profile_relmax_n600": [
       "spherical divergence for the slab (GrainModel(..., nu=2))",
       "surface concentration 10 % low (GrainModel(..., c_surf=0.9))"
+    ],
+    "nu2_alone_ep": [
+      "nu = 0, the slab (GrainModel(..., nu=0))"
     ],
     "grid_order_observed": [
       "exact E taken one step late (E_exact(2 + 2e-3))"

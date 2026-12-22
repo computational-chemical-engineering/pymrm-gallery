@@ -3565,12 +3565,15 @@ models:
       diffusion: the model that took the structure out of the shrinking core's
       empirical rate constant. The page rebuilds Part I's semi-infinite grain
       model with pymrm (coupled gas BVP + grain complementarity ODEs on one grid
-      via BlockLayout, newton with the exact Jacobian), derives the exact
-      closed-form penetration law the quasi-steady
-      equations imply, shows the model collapsing onto the published B3.1
-      shrinking core at the exposed face, and quantifies the diffuse reaction
-      zone the paper could only plot, 0.295 cm wide for the paper's own printed
-      base case, from printed constants alone.
+      via BlockLayout, newton with the exact Jacobian) and checks it against the
+      closed penetration formula of the quasi-steady equations, evaluated by the
+      method of Del Borghi, Dunn and Bischoff (1976). The reaction zone the paper
+      could only plot is 0.295 cm wide for its base case, from printed constants
+      alone, once the surface grains are 95 % converted. The textbook laws leave a
+      gap of a factor 21.6 in time at g = 0.5 in which neither is within 5 %, and a
+      shrinking core with one fitted rate constant follows the curve within 2.9 %
+      for dimensionless times from 1 to 5, so a penetration curve alone hardly
+      identifies the model.
     section: B
     status: published
     page: pages/B3.2-grain-model/
@@ -3582,7 +3585,7 @@ models:
       - equivalent penetration (extent of reaction) vs time for a porous solid of shrinking-core grains
       - gas and local-conversion profiles through the diffuse reaction zone, exactly and numerically
       - the width of the diffuse reaction zone and the lag Delta = 1/4 + g/30 against the specimen-scale shrinking core
-      - where the kinetic and diffusion-controlled textbook limits each fail, as a function of g = k*Rg/D
+      - where the early law (reaction with pore diffusion) and the parabolic law each fail, with and without the lag, as a function of g = k*Rg/D
     pymrm_api:
       - construct_grad
       - construct_div
@@ -3601,11 +3604,11 @@ models:
       method: none
       status: final
       note: >
-        Fitted: nothing (the page's only averaging is a labelled diagnostic mean
-        of its own computed asymptote). The paper prints parameter sets, ranges and
+        Fitted: C0 of Fig. 7, one constant from one point; no check of the march
+        contains a fitted constant. The paper prints parameter sets, ranges and
         closed forms but no measurements; every E.P.-time result exists only as
-        figures, none digitised. C0 is not printed, so the figures' absolute time
-        axes are unreconstructable; validation is the exact closed form derived
+        figures. C0 is not printed; Fig. 7 implies about 1.66e-5 mol/cm3. No curve is
+        digitised. Validation is the exact closed form evaluated
         from the paper's own equations, the reduction to the published B3.1, and
         structural/order checks.
     related: [B3.1, B3.4, B1.1, B2.2, J5.4]
