@@ -30,8 +30,8 @@ acquisition:
   completeness: 'All 14 markers of each brand in the upper panel. Lower panel: markers 1-10; P25 markers 11-14 lie
     on the axis (0, reading error 30 cm2/g); Aldrich and Hombikat markers 11-14 are hidden behind them (nan).'
   resolution: embedded 1-bit image, 1000 ppi; values rounded to 10 cm2/g
-conditions: Reproduced by the review from its ref. 11 (Cabrera et al. 1996); water suspensions; phase function isotropic
-  (p. 193). The 14 markers are evenly spaced, 9.33 nm apart on the drawn axis, which does not match a 10 nm grid;
+conditions: Reproduced by the review from its ref. 11 (Cabrera et al. 1996); water suspensions; the procedure ends with the
+  isotropic phase function as the best (pp. 177, 178, 193); the caption of Fig. 9 names none. The 14 markers are evenly spaced, 9.33 nm apart on the drawn axis, which does not match a 10 nm grid;
   the text gives 290 to 410 nm. The two 10 nm readings are the page's own, not the paper's.
 columns:
 - name: brand
