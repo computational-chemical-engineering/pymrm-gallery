@@ -1,20 +1,45 @@
 id: E2.10
 section: E
-title: Membrane-assisted fluidised bed
 catalog_reference: Deshmukh, van Sint Annaland & Kuipers (TU/e)
 priority: P1
 tier: T2
-structures: S7+H
 status: unclaimed
+title: "Deshmukh et al. (2005): in the printed membrane-assisted fluidised bed model, staging inert gas raises the yield and staging the oxygen lowers it"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). MAIN SOURCE: IECR 44(16) 5966-5976 (PART 2, PAGE = PDF + 5965).
+  CLOSURES: IECR 44(16) 5955-5965 (PART 1, PAGE = PDF + 5954). BOTH ON DISK, READ IN FULL. MODEL FULLY PRINTED; RESULTS AS NUMBERS ONLY IN TABLE 2 OF PART 2;
+  FIGS. 5, 8-11 DIGITISED BY THE PLANNER. NOT PRINTED: OXYGEN FRACTION OF THE MEMBRANE GAS, GAS PROPERTIES, MEAN PARTICLE SIZE, U_MF IN M/S.
+  REF 6 (PH.D. THESIS DESHMUKH, TWENTE 2004) IS CITED FOR THE KINETICS, NOT ON DISK, NOT NEEDED.'
+structures: [S7]
 reference:
-  doi: 10.2202/1542-6580.1183
+  authors:
+  - Deshmukh, S. A. R. K.
+  - Laverman, J. A.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2005
+  title: 'Development of a Membrane-Assisted Fluidized Bed Reactor. 2. Experimental Demonstration and Modeling for the Partial Oxidation of Methanol'
+  container: Industrial & Engineering Chemistry Research 44(16), 5966-5976
+  doi: 10.1021/ie049092h
+reference_secondary:
+  authors:
+  - Deshmukh, S. A. R. K.
+  - Laverman, J. A.
+  - Cents, A. H. G.
+  - van Sint Annaland, M.
+  - Kuipers, J. A. M.
+  year: 2005
+  title: 'Development of a Membrane-Assisted Fluidized Bed Reactor. 1. Gas Phase Back-Mixing and Bubble-to-Emulsion Phase Mass Transfer Using Tracer Injection and Ultrasound Experiments'
+  container: Industrial & Engineering Chemistry Research 44(16), 5955-5965
+  doi: 10.1021/ie049102e
 paper:
   on_disk:
-  - /home/eajfpeters/papers/pymrm-gallery/Deshmukh2005-heat-transfer-membrane-assisted-BFB-IJCRE3-A1.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/Deshmukh2005-membrane-assisted-fluidized-bed-reactor-2-methanol-partial-oxidation-IECR44-5966.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/Deshmukh2005-membrane-assisted-fluidized-bed-reactor-1-gas-back-mixing-mass-transfer-IECR44-5955.pdf
   - /home/eajfpeters/papers/pymrm-gallery/Deshmukh2007-membrane-assisted-fluidized-bed-reactors-CES62-416.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-22'
 blocker: null
-notes: null
-updated: '2026-11-19'
-doi_source: crossref-auto
+doi_source: title pages, read by the planner
+notes: 'The case file named the heat transfer paper (doi 10.2202/1542-6580.1183), which holds no reactor model. Table 2, row 40/40/20: S 91.42 does not go with X 94.01 and Y 85.41
+  (90.85 does). The model curves of Figs. 8-9, 10 and 11 differ by 2.2 to 3.5 points at the same printed condition. The authors include colleagues of the group that runs the gallery.'
+updated: '2026-12-22'
