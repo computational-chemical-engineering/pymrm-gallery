@@ -13,7 +13,7 @@ source:
 
 acquisition:
   method: table
-  figure: "Section 9 'Comparison with previous measurements', journal pages 201 (Eqs. 35 and 36) and 202 (the Furth and Ullmann range), running text, not a table"
+  figure: "Section 9 'Calculation of molecular diffusion coefficient from measurements of longitudinal diffusivity', journal page 201 (Eqs. 35 and 36), and Section 10 'Comparison with previous measurements', page 202 (the Furth and Ullmann range); running text, not a table"
   tool: "poppler pdftoppm at 600 dpi; values read from the rendered page image"
   procedure: >
     Read from a 600 dpi render, not from the text layer. This 1953 Royal Society

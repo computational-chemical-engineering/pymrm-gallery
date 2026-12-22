@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Taylor–Aris dispersion: how a velocity profile becomes a diffusivity, and how long that takes"
-# description: "In laminar tube flow a slug ends up spreading as if by diffusion, far faster than molecular diffusion at high Peclet number. The growth rate of its variance settles on Taylor's value early; the variance itself, which a lumped dispersion coefficient predicts, needs tens of radial equilibration times. Computed by two routes and set against Taylor's capillary runs."
+# description: "In laminar tube flow a slug ends up spreading as if by diffusion, far faster than molecular diffusion at high Peclet number. The growth rate of its variance settles on Taylor's value early; the variance itself, which a lumped dispersion coefficient predicts, needs tens of radial equilibration times to come within a few per cent. Computed by two routes and set against Taylor's capillary runs."
 # categories: [sec:A, struct:S3, struct:S6, tier:T0, data:tier2, phase:liquid]
 # date: 2026-07-27
 # ---
@@ -29,12 +29,14 @@
 # **A slug of solute in laminar tube flow ends up spreading as if by diffusion, but
 # the variance of the slug takes much longer to follow that law than its growth rate
 # suggests. At a centreline Peclet number of 50, for a slug released evenly over the
-# cross-section, the variance grows at 95 % of Taylor's rate or more from
-# $\tau = tD/a^2 = 0.20$ on. The variance itself, which is what a lumped dispersion
+# cross-section, the variance grows at 95 % or more of its final, constant rate
+# (Taylor's) from $\tau = tD/a^2 = 0.20$ on, with $a$ the tube radius and $D$ the
+# molecular diffusivity. The variance itself, which is what a lumped dispersion
 # coefficient predicts, is then still 30 % short, and comes within 5 % only from
-# $\tau = 1.24$, about 18 radial equilibration times. A lumped axial dispersion
-# coefficient applied from the inlet of a laminar tube therefore needs a residence
-# time of tens of equilibration times.**
+# $\tau = 1.24$, about 18 radial equilibration times or 31 tube radii of travel. To
+# predict the spread within a few per cent, a lumped axial dispersion coefficient
+# applied from the inlet of a laminar tube therefore needs a residence time of tens
+# of equilibration times.**
 #
 # Taylor explained in 1953 how a velocity profile and radial molecular diffusion
 # together act as an axial diffusivity, and turned the effect into a way of measuring
@@ -90,8 +92,8 @@ claims = Claims(PAGE.split("-")[0])
 # with a long tail at the axis.
 #
 # That is not what happens. Griffiths (1911) found that the colour spreads out
-# **symmetrically from a point moving at the mean speed**; Taylor quotes him,
-# repeated the observation, and explained it: after a while the slug spreads as
+# **symmetrically from a point moving at the mean speed**. Taylor, who learned of
+# this only after his own experiments, predicted it and confirmed it: after a while the slug spreads as
 # though obeying Fick's law with an effective diffusivity that at high Peclet
 # number is far larger than the molecular one. The explanation is a competition:
 #
@@ -184,8 +186,10 @@ claims = Claims(PAGE.split("-")[0])
 # with $\sum_n \alpha_n = 1$ and, in closed form, $\alpha_n = 3072/j_n^6$. This is
 # the known transient result for a steady tube flow, obtained by Barton (1983) as
 # given by Vedel and Bruus (2012, their Eq. 3.26); it is rederived here from the
-# closure. (Aris 1956 and Barton 1983 are cited through Vedel and Bruus, the text
-# read for this page.) Taylor's paper gives only the first zero.
+# closure. (Barton 1983 is cited through Vedel and Bruus, Aris 1956 through
+# Levenspiel, *Chemical Reaction Engineering*, 3rd ed. 1999, Fig. 15.2; the originals
+# were not read. Vedel and Bruus, p. 95, print the sum $D + k$ under Taylor's name;
+# Taylor's Eq. 25 is $k$ alone.) Taylor's paper gives only the first zero.
 #
 # **The approach of the variance.** Integrating the rate from the release gives the
 # variance, and since $\sum_n \alpha_n/j_n^2 = 1/15$ its shortfall is
@@ -251,8 +255,10 @@ print(f"Pe = {PE_REF:.0f}, (D + k)/D = {TARGET:.4f}, equilibration time {T_EQ:.4
 # concentration, falling from its upper end at infinite dilution to its lower end
 # at 0.01 g/ml (Taylor's Fig. 9), so a constant $D$ is itself an approximation in
 # this experiment. Taylor gives six values in all, the three recomputed here and
-# three that he only plots, and in his Fig. 9 they rise as the concentrations in
-# the run fall, as the independent measurements do.
+# three that he only plots. His Fig. 9 shows them as five lines (one, at
+# $0.8 \times 10^{-5}$, serves for Eqs. 42 and 43), which rise as the concentrations
+# in the run fall, as the independent measurements do. He expects less accuracy of
+# Eq. 43, because that slug was measured at its final position only.
 #
 # The sidecar's reading check is quoted below.
 
@@ -678,15 +684,16 @@ print(f"   floor: observed order {FLOOR_ORDER:.3f} (3200 to 6400), "
 # 3. Against Taylor's own measurement. His claim is that dispersion can be
 #    inverted into a molecular diffusivity, so the test is whether the D implied
 #    by his capillary runs falls inside the independently measured range.
-def inferred_D(k, u0, a=TAY["tube_radius"]):
-    """Eq. 25 solved for D; u0 is the centreline velocity."""
-    return a ** 2 * u0 ** 2 / (192.0 * k)
+def inferred_D(k, u0, a=TAY["tube_radius"], divisor=192.0):
+    """Eq. 25 solved for D; u0 is the centreline velocity (48 goes with the mean)."""
+    return a ** 2 * u0 ** 2 / (divisor * k)
 
 
-def taylor_inversion(a=TAY["tube_radius"], t=TAY["elapsed_time"], u0=TAY["centreline_velocity"]):
+def taylor_inversion(a=TAY["tube_radius"], t=TAY["elapsed_time"], u0=TAY["centreline_velocity"],
+                     divisor=192.0):
     """k from his erf fit (4 k t = beta^-2), then D from Eq. 25."""
     k = 1.0 / (4.0 * t * TAY["erf_fit_parameter"] ** 2)
-    return k, inferred_D(k, u0, a)
+    return k, inferred_D(k, u0, a, divisor)
 
 
 def b1_inversions(velocity=1.0):
@@ -717,6 +724,9 @@ print(f"   relative agreement   k {100 * abs(K_FIT / TAY['dispersion_coefficient
 for eq, k, D in ((42, K_42, D_42), (43, K_43, D_43)):
     print(f"   Eq. {eq}, same tube     k {k:.4f} (he prints {TAY2[f'eq{eq}_k_printed']}), "
           f"D {D:.3e} cm2/s (he prints {TAY2[f'eq{eq}_D_printed']:.1e})")
+D_42_ROUNDED = inferred_D(TAY2["eq42_k_printed"],
+                          round(2 * TAY2["fig8_distance"] / TAY2["fig8_time"], 3))
+print(f"   Eq. 42 from his rounded k and u0: D {D_42_ROUNDED:.3e} cm2/s, which gives the value he prints")
 print(f"   independently measured range (Furth & Ullmann 1927, KMnO4, 18 C, D falling with "
       f"concentration by a factor {HI / LO:.1f}): "
       f"{LO:.3e} to {HI:.3e} cm2/s")
@@ -938,6 +948,8 @@ for b in BANDS:
           note="the variance itself within the band, modal series")
 value("variance_5pct_equilibration_times", TAU_VAR[0.05] / T_EQ, rtol=1e-6,
       note="tau_variance_5pct_modal over 1/3.83^2")
+value("tube_length_variance_5pct", PE_REF * TAU_VAR[0.05] / 2, rtol=1e-6,
+      note="tube radii travelled at the mean velocity in tau_variance_5pct_modal, Pe = 50")
 value("variance_short_at_rate_5pct_modal", VAR_SHORT_MODAL, rtol=1e-6,
       note="shortfall of the variance when the rate is within 5 %")
 value("variance_short_at_rate_5pct_sim", VAR_SHORT_SIM, rtol=0.01,
@@ -1042,6 +1054,11 @@ brk("Taylor: elapsed time 240 s read as 420 s", "taylor_k_rel_err",
 _, _Da = taylor_inversion(a=0.0522)
 _, _Dmean = taylor_inversion(u0=TAY["centreline_velocity"] / 2)
 MEAN_ROW = "Taylor: mean velocity in Eq. 25, 192 kept"
+# the opposite slip: the mean-velocity form of Eq. 25 (48) fed with the centreline velocity
+_, _D48 = taylor_inversion(divisor=48.0)
+FORM_ROW = "Taylor: Eq. 25 with the mean velocity, 192 -> 48"
+brk(FORM_ROW, "taylor_D_rel_err", abs(_D48 / TAY["inferred_diffusivity"] - 1))
+brk(FORM_ROW, "taylor_D_inside_range", bool(LO <= _D48 <= HI))
 brk("Taylor: tube radius 0.0252 read as 0.0522 cm", "taylor_D_rel_err",
     abs(_Da / TAY["inferred_diffusivity"] - 1))
 brk(MEAN_ROW, "taylor_D_rel_err", abs(_Dmean / TAY["inferred_diffusivity"] - 1))
@@ -1074,6 +1091,7 @@ _var_m0 = {b: modal_variance_settle(b, coeffs=_m0) for b in BANDS}
 for b in BANDS:
     brk(J0_ROW, f"tau_variance_{100 * b:.0f}pct_modal", _var_m0[b])
 brk(J0_ROW, "variance_5pct_equilibration_times", _var_m0[0.05] / T_EQ)
+brk(J0_ROW, "tube_length_variance_5pct", PE_REF * _var_m0[0.05] / 2)
 brk(J0_ROW, "variance_short_at_rate_5pct_modal", variance_deficit(TAU_MODAL[0.05], coeffs=_m0))
 brk(J0_ROW, "modal_alpha_closed_form_gap", alpha_gap(_m0))
 brk(J0_ROW, "modal_tail_sum_gap", tail_gap(_m0))
@@ -1150,10 +1168,11 @@ print("rows that do not fail their claim: " + (", ".join(f"{n} -> {m}" for n, m 
 # keeps the start-up deficit: it stays below $2(D+k)t$ by the fraction
 # $\frac{k}{D+k}\,\frac{1}{15\,\tau}$. When the rate is within 5 %
 # ($\tau = 0.20$) the variance is still 30 % short; it is within 5 % only from
-# $\tau = 1.24$, about 18 equilibration times, and within 1 % from $\tau = 6.19$. A
-# lumped axial dispersion coefficient applied from the inlet therefore needs a
-# residence time of tens of equilibration times $a^2/(3.83^2 D)$: the
-# order-of-magnitude margin in Taylor's inequality is real.
+# $\tau = 1.24$, about 18 equilibration times or 31 tube radii of travel at the mean
+# velocity ($\mathrm{Pe}\,\tau/2$ at Pe = 50), and within 1 % from $\tau = 6.19$. For
+# an error of a few per cent, a lumped axial dispersion coefficient applied from the
+# inlet therefore needs a residence time of tens of equilibration times
+# $a^2/(3.83^2 D)$: the order-of-magnitude margin in Taylor's inequality is real.
 #
 # **What the page measures about the numerics.** First-order upwind adds a floor
 # to the simulated rate, in closed form $\mathrm{Pe}\,\Delta z/8$ over
@@ -1177,7 +1196,7 @@ for b in BANDS:
 print("  variance itself within the band from tau = "
       + ", ".join(f"{claims[f'tau_variance_{100 * b:.0f}pct_modal']:.3f} ({100 * b:.0f} %)"
                   for b in BANDS)
-      + f" by the series; simulation {claims['tau_variance_10pct_sim']:.3f} (10 %)")
+      + f" by the series ({claims['tube_length_variance_5pct']:.1f} tube radii for 5 %); simulation {claims['tau_variance_10pct_sim']:.3f} (10 %)")
 print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
       f"{100 * claims['numerical_dispersion_floor_n3200']:.3f} %, "
       f"{claims['floor_over_closed_form_n3200']:.5f} of its closed form")
@@ -1207,8 +1226,9 @@ print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
 # [`A2.5`](../A2.5-edwards-richardson-dispersion/). For the tube, the modal series says
 # when the lumping holds, for a slug released across the section at high Peclet
 # number: the variance is within $b$ of the lumped prediction after about $1/(15\,b)$
-# radial diffusion times $a^2/D$; the rate of spreading is within $b$ much sooner,
-# after about $\ln(0.9/b)/3.83^2$. A release concentrated near the axis changes the
+# radial diffusion times $a^2/D$, which is a tube length of about
+# $\mathrm{Pe}/(30\,b)$ radii; the rate of spreading is within $b$ much sooner,
+# after about $\ln(0.97/b)/3.83^2$. A release concentrated near the axis changes the
 # amplitudes, leaves the centre of the slug ahead of the mean flow by a constant
 # distance, and needs its own series.
 #
@@ -1222,7 +1242,8 @@ print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
 # **Careful with the velocity convention.** $u_0$ here is the centreline value, as
 # in Taylor's paper. Using the mean velocity in Eq. 25 without changing 192 to 48
 # gives an answer four times too small; the break table makes that slip in Taylor's
-# three inferred diffusivities.
+# three inferred diffusivities, and in the first of them also the opposite one, 48 with
+# the centreline velocity.
 #
 # **Related pages.** [`A2.1`](../A2.1-danckwerts-boundary-conditions/) closes the
 # axial dispersion model that this page justifies for a laminar tube; [`A4.9`](../A4.9-duncan-toor/)
@@ -1232,7 +1253,8 @@ print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
 # **Cite the source, not this page:** Taylor, G. I., *Dispersion of soluble matter
 # in solvent flowing slowly through a tube*, Proc. R. Soc. Lond. A **219**(1137)
 # 186-203 (1953), [doi:10.1098/rspa.1953.0139](https://doi.org/10.1098/rspa.1953.0139).
-# For $D + k$: Aris, R., Proc. R. Soc. Lond. A **235**, 67-77 (1956). For the transient:
+# For $D + k$: Aris, R., Proc. R. Soc. Lond. A **235**, 67-77 (1956), as given by
+# Levenspiel, O., *Chemical Reaction Engineering*, 3rd ed., Wiley (1999), Fig. 15.2. For the transient:
 # Barton, N. G., *On the method of moments for solute dispersion*, J. Fluid Mech.
 # **126**, 205-218 (1983), as given by Vedel, S. and Bruus, H., *Transient Taylor-Aris
 # dispersion for time-dependent flows in straight channels*, J. Fluid Mech. **691**,
@@ -1243,7 +1265,9 @@ print(f"  A = alpha_1 k/(D + k) = {A_MODAL:.4f}; the floor on n_z = 3200 is "
 # exception raised when a claim fails its own check or has no break row.
 claims.says("2.2e3", "taylor_pe_experiment")            # Parameters and assumptions
 claims.says("2.5e4", "taylor_k_over_D_experiment")      # Parameters and assumptions
-claims.says("0.9", "modal_amplitude")                   # What pymrm adds, Reuse
+claims.says("0.9", "modal_amplitude")                   # What pymrm adds
+claims.says("0.97", "modal_alpha1")                     # Reuse, the high-Pe limit of A
+claims.says("31", "tube_length_variance_5pct")          # opening, What pymrm adds
 claims.says("0.20", "tau_settle_5pct_modal")            # opening, What pymrm adds
 claims.says("30 %", "variance_short_at_rate_5pct_modal")  # opening, What pymrm adds
 claims.says("1.24", "tau_variance_5pct_modal")          # opening, What pymrm adds

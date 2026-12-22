@@ -1620,7 +1620,8 @@ models:
       Peclet number far faster than by molecular diffusion, and slower as the
       solute diffuses faster. The growth rate of its variance settles on Taylor's
       value early; the variance itself, which a lumped dispersion coefficient
-      predicts, needs tens of radial equilibration times.
+      predicts, needs tens of radial equilibration times to come within a few
+      per cent.
     section: A
     status: published
     tier: T0

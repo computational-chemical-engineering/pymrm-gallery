@@ -318,6 +318,12 @@
       "rtol": 1e-06,
       "note": "tau_variance_5pct_modal over 1/3.83^2"
     },
+    "tube_length_variance_5pct": {
+      "kind": "value",
+      "value": 30.955918380937007,
+      "rtol": 1e-06,
+      "note": "tube radii travelled at the mean velocity in tau_variance_5pct_modal, Pe = 50"
+    },
     "variance_short_at_rate_5pct_modal": {
       "kind": "value",
       "value": 0.2970232947059586,
@@ -446,6 +452,12 @@
     "modal_amplitude": [
       "0.9"
     ],
+    "modal_alpha1": [
+      "0.97"
+    ],
+    "tube_length_variance_5pct": [
+      "31"
+    ],
     "tau_settle_5pct_modal": [
       "0.20"
     ],
@@ -527,6 +539,12 @@
       "Taylor: elapsed time 240 s read as 420 s"
     ],
     "taylor_D_rel_err": [
+      "Taylor: Eq. 25 with the mean velocity, 192 -> 48",
+      "Taylor: tube radius 0.0252 read as 0.0522 cm",
+      "Taylor: mean velocity in Eq. 25, 192 kept"
+    ],
+    "taylor_D_inside_range": [
+      "Taylor: Eq. 25 with the mean velocity, 192 -> 48",
       "Taylor: tube radius 0.0252 read as 0.0522 cm",
       "Taylor: mean velocity in Eq. 25, 192 kept"
     ],
@@ -537,10 +555,6 @@
       "Taylor: mean velocity in Eq. 25, 192 kept"
     ],
     "taylor_D_eq43": [
-      "Taylor: mean velocity in Eq. 25, 192 kept"
-    ],
-    "taylor_D_inside_range": [
-      "Taylor: tube radius 0.0252 read as 0.0522 cm",
       "Taylor: mean velocity in Eq. 25, 192 kept"
     ],
     "taylor_pe_experiment": [
@@ -626,6 +640,9 @@
       "series: modes of an absorbing wall (J0 zeros)"
     ],
     "variance_5pct_equilibration_times": [
+      "series: modes of an absorbing wall (J0 zeros)"
+    ],
+    "tube_length_variance_5pct": [
       "series: modes of an absorbing wall (J0 zeros)"
     ],
     "variance_short_at_rate_5pct_modal": [

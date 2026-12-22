@@ -3,14 +3,16 @@
 **A slug of solute in laminar tube flow ends up spreading as if by diffusion, but
 the variance of the slug takes much longer to follow that law than its growth rate
 suggests. At a centreline Peclet number of 50, for a slug released evenly over the
-cross-section, the variance grows at 95 % of Taylor's rate or more from
-`τ = tD/a²` = 0.20 <!-- claim: tau_settle_5pct_modal --> on. The variance itself,
+cross-section, the variance grows at 95 % or more of its final, constant rate (Taylor's) from
+`τ = tD/a²` = 0.20 <!-- claim: tau_settle_5pct_modal --> on, with `a` the tube radius and
+`D` the molecular diffusivity. The variance itself,
 which is what a lumped dispersion coefficient predicts, is then still 30 %
 <!-- claim: variance_short_at_rate_5pct_modal --> short, and comes within 5 % only
 from `τ` = 1.24 <!-- claim: tau_variance_5pct_modal -->, 18.2
-<!-- claim: variance_5pct_equilibration_times --> radial equilibration times. A lumped
-axial dispersion coefficient applied from the inlet of a laminar tube therefore needs
-a residence time of tens of equilibration times.**
+<!-- claim: variance_5pct_equilibration_times --> radial equilibration times or 31.0
+<!-- claim: tube_length_variance_5pct --> tube radii of travel. To predict the spread
+within a few per cent, a lumped axial dispersion coefficient applied from the inlet of a
+laminar tube therefore needs a residence time of tens of equilibration times.**
 
 At high Peclet number the dispersion coefficient is far larger than the molecular
 diffusivity, and it gets *smaller* as the solute diffuses faster.
@@ -18,8 +20,10 @@ diffusivity, and it gets *smaller* as the solute diffuses faster.
 - **Structures:** `S3` (1-D steady BVP), `S6` (2-D PDE)
 - **Reference:** Taylor (1953), Proc. R. Soc. Lond. A 219(1137) 186–203,
   doi:10.1098/rspa.1953.0139. The sum `D + k` is Aris's (1956, Proc. R. Soc. Lond. A
-  235, 67–77); the transient modal series is Barton's (1983, J. Fluid Mech. 126,
-  205–218), as given by Vedel & Bruus (2012, J. Fluid Mech. 691, 95–122), the text read
+  235, 67–77), as given by Levenspiel (1999, *Chemical Reaction Engineering*, 3rd ed.,
+  Fig. 15.2); the transient modal series is Barton's (1983, J. Fluid Mech. 126,
+  205–218), as given by Vedel & Bruus (2012, J. Fluid Mech. 691, 95–122,
+  doi:10.1017/jfm.2011.444)
 - **Source of the page:** `index.py` (paired with `index.ipynb`); model code in
   `model.py` (`closure`, the homogenisation closure; `Slug` and `run_history`,
   the 2-D transient with per-step moments and settling roots), tested by
@@ -70,7 +74,8 @@ questions, for a slug released evenly over the cross-section at Pe = 50:
 | ±1 % | 0.3066 <!-- claim: tau_settle_1pct_modal --> | 6.191 <!-- claim: tau_variance_1pct_modal --> |
 
 The variance keeps the start-up deficit: its shortfall fades only as
-`k/(D + k)/(15 τ)`. The simulation, extrapolated in Δz, gives 0.620
+`k/(D + k)/(15 τ)`. At high Peclet number a band `b` needs a tube of about `Pe/(30 b)`
+radii. The simulation, extrapolated in Δz, gives 0.620
 <!-- claim: tau_variance_10pct_sim --> for the ±10 % variance time; the tighter
 variance bands rest on the series.
 
@@ -97,7 +102,8 @@ range they are checked against. `D` changes with concentration over the runs, an
 model takes it constant.
 
 The slug is only nearly symmetric: its skewness is 0.28 <!-- claim: skewness_tau0.2 -->
-at τ = 0.2 and 0.20 <!-- claim: skewness_tau1 --> at τ = 1, and fades as `τ^(-1/2)`.
+at τ = 0.2 and 0.20 <!-- claim: skewness_tau1 --> at τ = 1, and it
+fades only slowly, as `τ^(-1/2)` at long times.
 
 The direct simulation uses first-order upwind; its numerical dispersion is
 measured, checked against a closed form and removed from the settling times by a
@@ -128,7 +134,9 @@ No PDF needed: the dataset is a committed CSV.
   (`n_z = 1600`), with the ±3 % threshold at τ = 0.1950 and the ±2 % band
   "never settling". Both were the mesh's numerical-dispersion floor: the ±2 %
   band is entered, and the thresholds are higher (see the table above).
-- 2026-08-05: the Reuse section said `τ ≳ 1`; the page's own result was `τ ≳ 0.2`.
+- 2026-08-05: the Reuse section said `τ ≳ 1` where the page's result, for the growth
+  rate only, was `τ ≳ 0.2`. The variance does need `τ ≳ 1`: see the first entry of
+  2026-12-22.
 - 2026-10-31: stated that the closure reproduces Eq. 25 to 1.0e-4 at
   `n_r = 200`, converging at second order, and that its singular system can be
   pinned at any cell. The exact mean `u₀/2` was subtracted, whose average on the
@@ -172,3 +180,7 @@ No PDF needed: the dataset is a committed CSV.
   mixes radially by a constant molecular `D`, so that holds for laminar profiles only
   (an annulus also needs its own faces and weights); turbulent flow and packed beds need
   the radial profile of the eddy diffusivity or radial dispersion coefficient.
+- 2026-12-22: stated that every axial-dispersion coefficient in an `S4` model, `J1.5`
+  adsorption included, is a lumped stand-in for this calculation, and that the slug
+  stays symmetric. The first holds for laminar flow in an open tube only; the slug is
+  nearly symmetric, with a skewness of 0.28 <!-- claim: skewness_tau0.2 --> at τ = 0.2.

@@ -33,7 +33,7 @@ validation:
   # IDENTITIES
   - "mass conservation in the transient solve to round-off on every mesh, with closed ends (no diffusive flux and zero face velocity on the end faces) so that the column sums of the volume-weighted operator are zero to round-off; both are bounds with break rows (a wall uptake b = 0.03 loses 6.9 % of the mass, open ends give column sums of 2.1)"
   # DEFECT INJECTION
-  - "a defect-injection table in which every claim is failed by at least one row: a plane-channel geometry and a dropped mean subtraction in the closure, the exact mean in place of the grid's, a coarser mesh, a doubled time step, a wall uptake on one and on both rungs, open ends, no extrapolation in dz for the variance, absorbing-wall modes in the series, the slab eigenvalue in the floor shift, digit slips in Taylor's tube radius and elapsed time, and Eq. 25 read with the mean velocity and 192 kept, which also flips the Furth-Ullmann acceptance test"
+  - "a defect-injection table in which every claim but one, labelled structural, is failed by at least one row: a plane-channel geometry and a dropped mean subtraction in the closure, the exact mean in place of the grid's, a coarser mesh, a doubled time step, a wall uptake on one and on both rungs, open ends, no extrapolation in dz for the variance, absorbing-wall modes in the series, the slab eigenvalue in the floor shift, digit slips in Taylor's tube radius and elapsed time, and Eq. 25 read with the mean velocity and 192 kept, which also flips the Furth-Ullmann acceptance test"
 
 adds: >
   Taylor states when his result applies as an inequality: a time of flow long
@@ -44,7 +44,7 @@ adds: >
   close to ln(A/b) equilibration times with A = 0.901. The variance itself, which a
   lumped dispersion coefficient predicts, keeps the start-up deficit and is within
   the same bands only from 0.619, 1.238, 2.064, 3.096 and 6.191 a^2/D on, that is 9
-  to 91 equilibration times. The modal series of the closure is a known transient
+  to 91 equilibration times (31.0 tube radii of travel for 5 % at Pe = 50). The modal series of the closure is a known transient
   result (Barton 1983, as given by Vedel and Bruus 2012), rederived on the page.
   The 2-D pymrm simulation reproduces the rate times once
   its upwind numerical-dispersion floor is removed, 0.58 % above the series in
