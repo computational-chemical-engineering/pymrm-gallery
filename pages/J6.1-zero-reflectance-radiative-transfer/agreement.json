@@ -514,6 +514,21 @@
       "value": 0.3990020428302525,
       "rtol": 1e-06
     },
+    "c18_flip_half": {
+      "kind": "value",
+      "value": 0.34904137397192503,
+      "rtol": 1e-05
+    },
+    "c18_flip_one": {
+      "kind": "value",
+      "value": 0.6691545479992755,
+      "rtol": 1e-05
+    },
+    "c18_flip_one_corner": {
+      "kind": "value",
+      "value": 0.5945959405812038,
+      "rtol": 1e-05
+    },
     "c18_sigma": {
       "kind": "value",
       "value": 16246.303307678818,
@@ -679,6 +694,16 @@
       "value": 0.37236334072248395,
       "rtol": 1e-06
     },
+    "hl_down_max": {
+      "kind": "value",
+      "value": 0.5010241254893641,
+      "rtol": 1e-06
+    },
+    "hl_down_min": {
+      "kind": "value",
+      "value": 0.33424538164390116,
+      "rtol": 1e-06
+    },
     "hl_eq14_max": {
       "kind": "value",
       "value": 0.45182931396247705,
@@ -717,6 +742,16 @@
     "hl_low_min": {
       "kind": "value",
       "value": 0.36894701374841465,
+      "rtol": 1e-06
+    },
+    "hl_up_max": {
+      "kind": "value",
+      "value": 0.5465767021415954,
+      "rtol": 1e-06
+    },
+    "hl_up_min": {
+      "kind": "value",
+      "value": 0.40457520408491454,
       "rtol": 1e-06
     },
     "hl_wall_max": {
@@ -784,6 +819,26 @@
       "value": 1.071796769724491,
       "rtol": 1e-06
     },
+    "p25_m10_col": {
+      "kind": "value",
+      "value": 0.3009457063251808,
+      "rtol": 1e-06
+    },
+    "p25_m10_diff": {
+      "kind": "value",
+      "value": 0.25265486579866336,
+      "rtol": 1e-06
+    },
+    "p25_m7_col": {
+      "kind": "value",
+      "value": 0.5951952691068568,
+      "rtol": 1e-06
+    },
+    "p25_m7_diff": {
+      "kind": "value",
+      "value": 0.532283922274063,
+      "rtol": 1e-06
+    },
     "p25_m8_col": {
       "kind": "value",
       "value": 0.5250572040750912,
@@ -829,6 +884,126 @@
       "value": 0.7296467424993954,
       "rtol": 1e-06
     },
+    "refit_c1_max": {
+      "kind": "value",
+      "value": 0.9253341023617677,
+      "rtol": 1e-06
+    },
+    "refit_c1_min": {
+      "kind": "value",
+      "value": 0.8672369401888096,
+      "rtol": 1e-06
+    },
+    "refit_c2_max": {
+      "kind": "value",
+      "value": 0.8986153300097556,
+      "rtol": 1e-06
+    },
+    "refit_c2_min": {
+      "kind": "value",
+      "value": 0.8207165590953026,
+      "rtol": 1e-06
+    },
+    "refit_c3_max": {
+      "kind": "value",
+      "value": 0.8345928458761626,
+      "rtol": 1e-06
+    },
+    "refit_c3_min": {
+      "kind": "value",
+      "value": 0.7033067978551643,
+      "rtol": 1e-06
+    },
+    "refit_c4_max": {
+      "kind": "value",
+      "value": 0.7912634603655643,
+      "rtol": 1e-06
+    },
+    "refit_c4_min": {
+      "kind": "value",
+      "value": 0.6225799563024184,
+      "rtol": 1e-06
+    },
+    "refit_cell_flip_hi": {
+      "kind": "value",
+      "value": 0.059567087687073556,
+      "rtol": 1e-05
+    },
+    "refit_cell_flip_lo": {
+      "kind": "value",
+      "value": 0.012149853143135141,
+      "rtol": 1e-05
+    },
+    "refit_eq14_c3_max": {
+      "kind": "value",
+      "value": 0.3283386862888881,
+      "rtol": 1e-06
+    },
+    "refit_eq14_c3_min": {
+      "kind": "value",
+      "value": 0.17345956843463292,
+      "rtol": 1e-06
+    },
+    "refit_eq14_c4_max": {
+      "kind": "value",
+      "value": 0.3855190267440088,
+      "rtol": 1e-06
+    },
+    "refit_eq14_c4_min": {
+      "kind": "value",
+      "value": 0.263218989222492,
+      "rtol": 1e-06
+    },
+    "refit_eq14_from_m8": {
+      "kind": "value",
+      "value": 2.0203459236386596,
+      "rtol": 1e-06
+    },
+    "refit_eq14_from_m9": {
+      "kind": "value",
+      "value": 2.979511475017179,
+      "rtol": 1e-06
+    },
+    "refit_hi": {
+      "kind": "value",
+      "value": 0.9253341023617677,
+      "rtol": 1e-06
+    },
+    "refit_lo": {
+      "kind": "value",
+      "value": 0.6225799563024184,
+      "rtol": 1e-06
+    },
+    "refit_sim_flip": {
+      "kind": "value",
+      "value": 0.7952388084480124,
+      "rtol": 1e-05
+    },
+    "refit_sim_max": {
+      "kind": "value",
+      "value": 0.5423308875872498,
+      "rtol": 1e-06
+    },
+    "refit_sim_min": {
+      "kind": "value",
+      "value": 0.37254407012599555,
+      "rtol": 1e-06
+    },
+    "share_p25_m8": {
+      "kind": "value",
+      "value": 0.07148530579825259,
+      "rtol": 1e-06
+    },
+    "share_p25_m9": {
+      "kind": "value",
+      "value": 0.04080596004063664,
+      "rtol": 1e-06
+    },
+    "sigma_flip": {
+      "kind": "value",
+      "value": 0.011689397587733848,
+      "rtol": 1e-05
+    },
     "t0_high": {
       "kind": "value",
       "value": 35.436,
@@ -868,6 +1043,11 @@
       "kind": "value",
       "value": 849.4866535306801,
       "rtol": 1e-06
+    },
+    "wall_flip": {
+      "kind": "value",
+      "value": 0.10710742154781465,
+      "rtol": 1e-05
     },
     "zrm_carlo": {
       "kind": "value",
@@ -1143,25 +1323,25 @@
       "Aldrich coefficients in place of P25",
       "every sigma* divided by 4",
       "kappa* of P25 10 % high",
-      "mean cosine 0.3 instead of 0.5"
+      "sensitivity: mean cosine 0.3 instead of 0.5"
     ],
     "hg_m8_diff": [
       "Aldrich coefficients in place of P25",
       "every sigma* divided by 4",
       "kappa* of P25 10 % high",
-      "mean cosine 0.3 instead of 0.5"
+      "sensitivity: mean cosine 0.3 instead of 0.5"
     ],
     "hg_m9_col": [
       "Aldrich coefficients in place of P25",
       "every sigma* divided by 4",
       "kappa* of P25 10 % high",
-      "mean cosine 0.3 instead of 0.5"
+      "sensitivity: mean cosine 0.3 instead of 0.5"
     ],
     "hg_m9_diff": [
       "Aldrich coefficients in place of P25",
       "every sigma* divided by 4",
       "kappa* of P25 10 % high",
-      "mean cosine 0.3 instead of 0.5"
+      "sensitivity: mean cosine 0.3 instead of 0.5"
     ],
     "hl_base_max": [
       "Aldrich coefficients in place of P25",
@@ -1169,6 +1349,16 @@
       "kappa* of P25 10 % high"
     ],
     "hl_base_min": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_down_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_down_min": [
       "Aldrich coefficients in place of P25",
       "every sigma* divided by 4",
       "kappa* of P25 10 % high"
@@ -1187,13 +1377,13 @@
       "Aldrich coefficients in place of P25",
       "every sigma* divided by 4",
       "kappa* of P25 10 % high",
-      "mean cosine 0.3 instead of 0.5"
+      "sensitivity: mean cosine 0.3 instead of 0.5"
     ],
     "hl_hg_min": [
       "Aldrich coefficients in place of P25",
       "every sigma* divided by 4",
       "kappa* of P25 10 % high",
-      "mean cosine 0.3 instead of 0.5"
+      "sensitivity: mean cosine 0.3 instead of 0.5"
     ],
     "hl_high_max": [
       "Aldrich coefficients in place of P25",
@@ -1211,6 +1401,16 @@
       "kappa* of P25 10 % high"
     ],
     "hl_low_min": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_up_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_up_min": [
       "Aldrich coefficients in place of P25",
       "every sigma* divided by 4",
       "kappa* of P25 10 % high"
@@ -1259,6 +1459,26 @@
     "fig27_ratio": [
       "Fig. 27 plateau of Aldrich read as 0.50"
     ],
+    "p25_m10_col": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "p25_m10_diff": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "p25_m7_col": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "p25_m7_diff": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
     "p25_m8_col": [
       "Aldrich coefficients in place of P25",
       "every sigma* divided by 4",
@@ -1300,6 +1520,16 @@
       "kappa* of P25 10 % high"
     ],
     "ratio_m9": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "share_p25_m8": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "share_p25_m9": [
       "Aldrich coefficients in place of P25",
       "every sigma* divided by 4",
       "kappa* of P25 10 % high"
@@ -1553,6 +1783,102 @@
       "all points of Fig. 3",
       "concentration axis of Fig. 3 read 2 % off"
     ],
+    "refit_c1_max": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c1_min": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c2_max": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c2_min": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c3_max": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c3_min": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c4_max": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c4_min": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_cell_flip_hi": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_cell_flip_lo": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_c3_max": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_c3_min": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_c4_max": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_c4_min": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_from_m8": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_from_m9": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_hi": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_lo": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_sim_flip": [
+      "kappa* of P25 10 % high"
+    ],
+    "refit_sim_max": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "refit_sim_min": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "sigma_flip": [
+      "kappa* of P25 10 % high"
+    ],
     "tau1_m8": [
       "kappa* of P25 10 % high",
       "no scattering",
@@ -1565,6 +1891,9 @@
       "absorption share 0.5",
       "absorption share 0.9"
     ],
+    "wall_flip": [
+      "kappa* of P25 10 % high"
+    ],
     "c13_share_over_k": [
       "every sigma* divided by 1000 in the decay constant"
     ],
@@ -1574,6 +1903,15 @@
     "k_gap": [
       "every sigma* divided by 1000 in the decay constant",
       "Eq. 14 in the modes, isotropic closed form"
+    ],
+    "c18_flip_half": [
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "c18_flip_one": [
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "c18_flip_one_corner": [
+      "concentration axis of Fig. 3 read 2 % off"
     ],
     "limit_gap": [
       "limit without absorption from a share of 1e-7"
@@ -1585,17 +1923,17 @@
       "forward-peaked, mean cosine 0.7, for Eq. 14"
     ],
     "fwd_held": [
-      "mean cosine 0.3 instead of 0.5"
+      "sensitivity: mean cosine 0.3 instead of 0.5"
     ],
     "fwd_c10_max": [
-      "mean cosine 0.3 instead of 0.5"
+      "sensitivity: mean cosine 0.3 instead of 0.5"
     ],
     "fwd_c18_ratio": [
-      "mean cosine 0.3 instead of 0.5"
+      "sensitivity: mean cosine 0.3 instead of 0.5"
     ]
   },
   "rows": {
-    "defined": 36,
-    "recorded": 36
+    "defined": 37,
+    "recorded": 37
   }
 }

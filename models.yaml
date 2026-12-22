@@ -8699,8 +8699,9 @@ models:
     note: >
       Read from the page images (300 ppi). The wavelengths of the markers of Fig. 9, the detector
       angle of the transmission test and the lamp spectrum are not printed; verdicts are stated per
-      marker or hold under every reading. The plateaus are for isotropic scattering and for the
-      other phase function of the review; a forward-peaked one gives higher values.
+      marker or hold under every reading. The plateaus are for isotropic scattering; the
+      coefficients were fitted together with a phase function, so the lines with another one are
+      sensitivities at fixed coefficients.
     related: [B1.1, B1.6, H1.1]
   - id: I1.9
     slug: sorption-enhanced-reforming

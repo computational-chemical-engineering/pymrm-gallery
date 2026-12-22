@@ -13,6 +13,7 @@ page's choices, so that a defect for the break table is one changed field.
 """
 
 import itertools
+import re
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
@@ -28,6 +29,7 @@ from pymrm.checks import find_roots, observed_orders
 LN100 = np.log(100.0)
 INLETS = ("diff", "col")  # diffuse window (Eq. 33a) and a beam along x (CHOSEN extension)
 BRANDS = ("P25", "Aldrich", "Hombikat")
+C9_LIMIT = 0.55  # CHOSEN limit on the four plateaus of the headline
 READINGS = {"A": "lambda_drawn_nm", "B": "lambda_275_405_nm", "C": "lambda_280_410_nm"}
 
 # ---------------------------------------------------------------- printed numbers of BR (SI, sizes in um)
@@ -73,6 +75,9 @@ class Config:
     mc_cosine: float = None           # another mean cosine in the Monte Carlo only
     mc_photons: int = 200000          # per case
     wall: float = 0.1                 # part of the light leaving at the window that comes back (CHOSEN sensitivity)
+    moved: float = 0.01               # part of sigma* counted as kappa* or the reverse (CHOSEN sensitivity)
+    refit_cells: tuple = (0.3, 1.0, 4.0, 16.0)  # optical thickness of CA's sample cell (CHOSEN, not printed)
+    cell_inlet: str = "col"           # light on the sample cell: a beam (CA Fig. 7)
     reactor_length: float = 10.0      # cm (CA p. 183)
     front_loss: float = 4.6           # optical thickness of BR's 1 % rule (p. 4742)
     path_cm: float = 5.0              # path of the transmission test (BR Fig. 2)
@@ -362,6 +367,22 @@ class Fig9:
         return tuple(np.interp(wavelength, self.wave[reading], v[:, i]) for i in (0, 1))
 
 
+def reading_errors(fig9_meta, fig3_meta, lines_meta):
+    """Reading errors from the texts of the provenance sidecars; raises when a text no longer holds them.
+
+    ``kappa`` and ``sigma`` in cm2/g, ``c`` (kg/m3) and ``ln`` for the points of BR Fig. 3, ``c_low`` and
+    ``ln_low`` for its overlapping markers below ``low`` kg/m3, ``slope`` in m3/kg for the drawn P25 line.
+    """
+    num = r"\+-([\d.]*\d)"
+    a, b, c = (m["acquisition"]["estimated_error"] for m in (fig9_meta, fig3_meta, lines_meta))
+    found = [re.search(pattern, " ".join(text.split())) for pattern, text in (
+        (rf"sigma\* {num} cm2/g, kappa\* {num} cm2/g", a),
+        (rf"C {num} kg/m3, .*? {num}; .* below ([\d.]+) kg/m3 {num} and {num}", b),
+        (rf"about {num} m3/kg on the slope of the P25 line", c))]
+    names = ("sigma", "kappa", "c", "ln", "low", "c_low", "ln_low", "slope")
+    return dict(zip(names, (float(x) for m in found for x in m.groups()), strict=True))
+
+
 # ---------------------------------------------------------------- studies
 def optical_sizes(cfg):
     """BR's five computed diameters, or the sieve means in their place."""
@@ -389,6 +410,7 @@ def study_zrm(cfg, data):
     # CA p. 183: 212.4 cm3 for a "radius" of 5.2 cm and a length of 10 cm
     out["volume_radius"] = np.pi * 5.2 ** 2 * cfg.reactor_length
     out["volume_diameter"] = np.pi * 2.6 ** 2 * cfg.reactor_length
+    out["n_printed"] = len(got)
     out["c1_count"], out["c1_margin"] = count, min(map(abs, margins))
     window = [optical_size(cfg.mix_slope + d, P["rho_glass"], shape=cfg.shape) for d in (0.005, -0.005)]
     sizes = optical_sizes(cfg)
@@ -410,7 +432,7 @@ def study_glass(cfg, data):
     corners = [fit(np.array(c), opt) for c in itertools.product(*zip(lo, hi))]
     leave = [fit(np.delete(mid, i), np.delete(opt, i)) for i in range(5)]
     return {"glass_needed": (opt / hi).max(), "glass_allowed": (opt / lo).min(),
-            "c2_ratio": (opt / hi).max() / (opt / lo).min(), "c3_max": max(corners), "c3_min": min(corners),
+            "c2_ratio": (opt / hi).max() / (opt / lo).min(), "n_corners": len(corners), "c3_max": max(corners), "c3_min": min(corners),
             "c3_centre": fit(mid, opt), "c3_loo_min": min(leave), "c3_loo_max": max(leave)}
 
 
@@ -463,17 +485,21 @@ def study_none(cfg, data):
 
 def study_plateaus(cfg, data):
     """R4: the plateau of the absorbed fraction for 30 powder-marker pairs, and P25 against Aldrich."""
-    f9, out = Fig9(data["fig9"], cfg), {}
+    f9, out, err = Fig9(data["fig9"], cfg), {}, data["errors"]
     pl = {(b, m, i): plateau(f9.share(b, m), i, cfg) for b, m in f9.pairs for i in INLETS}
     out["plateaus"] = pl
     for m in (8, 9):
         for i in INLETS:
             out[f"p25_m{m}_{i}"], out[f"aldrich_m{m}_{i}"] = pl["P25", m, i], pl["Aldrich", m, i]
         out[f"share_p25_m{m}"] = f9.share("P25", m)
+    for m in (7, 10):
+        for i in INLETS:
+            out[f"p25_m{m}_{i}"] = pl["P25", m, i]
     out["c9_max"], out["c9_min"] = (f(out[f"p25_m{m}_{i}"] for m in (8, 9) for i in INLETS) for f in (max, min))
     for i in INLETS:
         out["c10_" + i] = max(pl[b, m, i] for b, m in f9.pairs)
-        corner = max(plateau((f9(b, m)[0] + 45) / (sum(f9(b, m)) + 45 - 300), i, cfg) for b, m in f9.pairs)
+        corner = max(plateau((f9(b, m)[0] + err["kappa"]) / (sum(f9(b, m)) + err["kappa"] - err["sigma"]), i, cfg)
+                     for b, m in f9.pairs)
         out[f"c10_{i}_corner"] = corner
     top = [max(f9.pairs, key=lambda q: pl[(*q, i)]) for i in INLETS]
     out["c10_top"] = top[0] if top[0] == top[1] else None
@@ -555,15 +581,24 @@ def ceiling(tau, cfg=None):
     return np.log(transmitted_no_absorption(tau, "col", cfg))
 
 
+def p25_points(cfg, data):
+    """(C, ln T) of BR's P25 points inside the window, as read and with the reading errors that favour CA's sigma*."""
+    e = data["errors"]
+    pts = [(cfg.conc_scale * c, y) for n, c, y in data["fig3"].itertuples(index=False)
+           if n.startswith("P25") and c >= cfg.window]
+    corner = [(c - e["c_low"], y - e["ln_low"]) if c < e["low"] else (c - e["c"], y - e["ln"]) for c, y in pts]
+    return pts, corner
+
+
 def study_transmission(cfg, data):
     """R7: BR's P25 points (Fig. 3) against CA's P25 coefficients (Fig. 9), both DIGITISED."""
     f9, out = Fig9(data["fig9"], cfg), {}
     f3 = data["fig3"]
-    pts = [(cfg.conc_scale * c, y) for n, c, y in f3.itertuples(index=False) if n.startswith("P25") and c >= cfg.window]
+    pts, corner = p25_points(cfg, data)
     # sigma* (cm2/g) for which even the whole hemisphere without absorption passes as little light as measured
     need = lambda c, y: one_root(lambda t: ceiling(t, cfg) - y, 0.01, 400, n_scan=40) / (cfg.path_cm * 1e-3 * c)
     sig = [need(c, y) for c, y in pts]
-    err = [need(c - (0.002 if c < 0.03 else 0.0015), y - (0.08 if c < 0.03 else 0.05)) for c, y in pts]
+    err = [need(c, y) for c, y in corner]
     ref = f9("P25", 11)[1]
     out.update(c18_sigma=min(sig), c18_ratio=min(sig) / ref, c18_corner=min(err) / ref, c18_points=len(pts),
                c18_sigma_max=max(sig), narrow=[-y / c for c, y in pts], c18_ref=ref)
@@ -588,6 +623,24 @@ def study_transmission(cfg, data):
         q = ln[ln.line == name]
         out[tag] = -(q.C_kg_m3 @ q.ln_GL_G0) / (q.C_kg_m3 @ q.C_kg_m3) / cfg.conc_scale
     return out
+
+
+def study_hemisphere(cfg, data):
+    """R7: mean cosine at which the largest sigma* that fits BR's points is a given part of CA's at marker 11.
+
+    The largest sigma* that fits is r times CA's when the hemisphere without absorption, at r times CA's
+    sigma*, touches the first point: no inner root is needed.
+    """
+    ref = Fig9(data["fig9"], cfg)("P25", 11)[1]
+
+    def cosine(points, ratio):
+        def gap(g):
+            c1 = replace(cfg, phase="hg", cosine=g)
+            return min(ceiling(ratio * ref * c * cfg.path_cm * 1e-3, c1) - y for c, y in points)
+        return one_root(gap, 0.0, 0.8, n_scan=9, xtol=1e-10)
+    pts, corner = p25_points(cfg, data)
+    return {"c18_flip_half": cosine(pts, 0.5), "c18_flip_one": cosine(pts, 1.0),
+            "c18_flip_one_corner": cosine(corner, 1.0)}
 
 
 def smallest_excess(cfg, data, extrapolate=True):
@@ -625,11 +678,15 @@ def study_p1(cfg, data):
     return out
 
 
-def headline(cfg, data, k_error=0.0, s_error=0.0, factor=1.0, wall=0.0):
-    """Smallest and largest of the four plateaus of the headline: P25, markers 8 and 9, diffuse light and a beam."""
+def headline(cfg, data, k_error=0.0, s_error=0.0, factor=1.0, wall=0.0, moved=0.0):
+    """Smallest and largest of the four plateaus of the headline: P25, markers 8 and 9, diffuse light and a beam.
+
+    ``moved`` is the part of sigma* that is counted as kappa* instead, with beta* kept.
+    """
     f9, v = Fig9(data["fig9"], cfg), []
     for m in (8, 9):
         k, s = f9("P25", m)
+        k, s = k + moved * s, s - moved * s
         e = (k + k_error) / (k + k_error + s + s_error)
         a = {i: slab(factor * thick(e), e, i, cfg).A for i in INLETS}
         # a window that sends back the part `wall` of the light that leaves there, spread evenly over all directions
@@ -639,9 +696,11 @@ def headline(cfg, data, k_error=0.0, s_error=0.0, factor=1.0, wall=0.0):
 
 def study_headline(cfg, data):
     """The headline range at every alternative of the page's choices."""
-    hg = replace(cfg, phase="hg", cosine=cfg.hg_cosine)
+    hg, err = replace(cfg, phase="hg", cosine=cfg.hg_cosine), data["errors"]
     cases = {"base": headline(cfg, data), "eq14": headline(replace(cfg, phase="eq14"), data),
-             "hg": headline(hg, data), "low": headline(cfg, data, -45, 300), "high": headline(cfg, data, 45, -300),
+             "hg": headline(hg, data), "low": headline(cfg, data, -err["kappa"], err["sigma"]),
+             "high": headline(cfg, data, err["kappa"], -err["sigma"]),
+             "up": headline(cfg, data, moved=cfg.moved), "down": headline(cfg, data, moved=-cfg.moved),
              "wall": headline(cfg, data, wall=cfg.wall), "dirs": headline(replace(cfg, n_dir=cfg.n_dir_low), data),
              "deep": headline(cfg, data, factor=2.0)}
     out = {f"hl_{n}_{q}": v[j] for n, v in cases.items() for j, q in enumerate(("min", "max"))}
@@ -650,6 +709,59 @@ def study_headline(cfg, data):
     for m in (8, 9):
         for i in INLETS:
             out[f"hg_m{m}_{i}"] = plateau(f9.share("P25", m), i, hg)
+    return out
+
+
+def study_margins(cfg, data):
+    """How far the largest plateau of the headline is from C9_LIMIT: part of sigma* moved, light sent back."""
+    top = lambda **kw: headline(cfg, data, **kw)[1] - C9_LIMIT
+    return {"sigma_flip": one_root(lambda f: top(moved=f), 0.0, 0.1, n_scan=9, xtol=1e-12),
+            "wall_flip": one_root(lambda w: top(wall=w), 0.0, 0.5, n_scan=9, xtol=1e-12)}
+
+
+def refit_share(cfg, share, cell):
+    """Absorption share that keeps CA's two measurements when the phase function becomes that of ``cfg``.
+
+    beta* is kept, and so is the light that leaves a sample cell of optical thickness ``cell`` in the forward
+    hemisphere (CA Fig. 7b). ``share`` belongs to isotropic scattering. Returns None when even a powder that
+    absorbs nothing sends less light forward: no kappa* >= 0 fits.
+    """
+    target = Modes(cell, 1 - share, cfg.n_dir, cfg.cell_inlet).T
+    if transmitted_no_absorption(cell, cfg.cell_inlet, cfg) < target:
+        return None
+    return one_root(lambda e: np.log(slab(cell, e, cfg.cell_inlet, cfg).T / target), 1e-8, 0.99, n_scan=7, xtol=1e-14)
+
+
+def study_refit(cfg, data):
+    """The headline when the coefficients change with the phase function: a sensitivity, not a fit to a target.
+
+    ``refit_sim``: kappa* and sigma*(1 - g) kept, beta* not. ``refit_c1`` to ``refit_c4``: beta* and the forward
+    light through a sample cell kept, for the optical thicknesses of ``cfg.refit_cells``.
+    """
+    f9 = Fig9(data["fig9"], cfg)
+    pairs = [f9("P25", m) for m in (8, 9)]
+    hg = lambda g: replace(cfg, phase="hg", cosine=g)
+    # light scattered forward goes deeper: the thickness of "any loading" grows with 1/(1 - g)
+    deep = lambda e, i, c1: slab(thick(e) / (1 - c1.cosine), e, i, c1).A
+    ends = lambda shares, c1: [f(deep(e, i, c1) for e in shares for i in INLETS) for f in (min, max)]
+    sim = lambda g: ends([k / (k + s / (1 - g)) for k, s in pairs], hg(g))
+    cell = lambda c1, t: ends([refit_share(c1, k / (k + s), t) for k, s in pairs], c1)
+    flip = lambda f, lo, hi: one_root(lambda g: f(g)[1] - C9_LIMIT, lo, hi, n_scan=5, xtol=1e-10)
+    out = dict(zip(("refit_sim_min", "refit_sim_max"), sim(cfg.hg_cosine)))
+    out["refit_sim_flip"] = flip(sim, 0.0, 0.9)
+    alt, rows = replace(cfg, phase="eq14"), []
+    for j, t in enumerate(cfg.refit_cells, 1):
+        out[f"refit_c{j}_min"], out[f"refit_c{j}_max"] = rows_j = cell(hg(cfg.hg_cosine), t)
+        rows += rows_j
+        if None not in [refit_share(alt, k / (k + s), t) for k, s in pairs]:
+            out[f"refit_eq14_c{j}_min"], out[f"refit_eq14_c{j}_max"] = cell(alt, t)
+    out["refit_lo"], out["refit_hi"] = min(rows), max(rows)
+    for j, tag in ((0, "lo"), (-1, "hi")):
+        out["refit_cell_flip_" + tag] = flip(lambda g: cell(hg(g), cfg.refit_cells[j]), 0.0, 0.2)
+    for m, (k, s) in zip((8, 9), pairs):     # the thinnest cell for which Eq. 14 leaves a kappa* >= 0
+        gap = lambda t: np.log(transmitted_no_absorption(t, cfg.cell_inlet, alt)
+                               / Modes(t, s / (k + s), cfg.n_dir, cfg.cell_inlet).T)
+        out[f"refit_eq14_from_m{m}"] = one_root(gap, 0.3, 16.0, n_scan=17, xtol=1e-10)
     return out
 
 
@@ -679,7 +791,7 @@ def study_flip(cfg, data):
     def cosine(pairs, limit):
         top = lambda g: max(plateau(f9.share(*p), i, replace(cfg, phase="hg", cosine=g)) for p in pairs for i in INLETS)
         return one_root(lambda g: top(g) - limit, 0.0, 0.7, n_scan=15, xtol=1e-10)
-    return {"c9_flip": cosine([("P25", 8), ("P25", 9)], 0.55), "c10_flip": cosine(f9.pairs, 0.75)}
+    return {"c9_flip": cosine([("P25", 8), ("P25", 9)], C9_LIMIT), "c10_flip": cosine(f9.pairs, 0.75)}
 
 
 def monte_carlo(t0, share, inlet, kind, cosine, photons, rng):
@@ -725,7 +837,8 @@ STUDIES = {"zrm": study_zrm, "glass": study_glass, "ladder": study_ladder, "dire
            "none": study_none, "plateaus": study_plateaus, "causes": study_causes, "exponent": study_exponent, "beam": study_beam,
            "transmission": study_transmission, "limit": study_limit,
            "p1": study_p1, "headline": study_headline, "phase": study_phase,
-           "forward": study_forward, "flip": study_flip, "photons": study_photons}
+           "forward": study_forward, "flip": study_flip, "photons": study_photons,
+           "margins": study_margins, "refit": study_refit, "hemisphere": study_hemisphere}
 
 
 def run(cfg, only, data):
@@ -738,7 +851,7 @@ def run(cfg, only, data):
 
 # ---------------------------------------------------------------- verdicts
 VERDICTS = {  # claim: (result, lower limit, upper limit), the limits of the claims
-    "C9": [("c9_max", None, 0.55)], "C10": [("c10_max", None, 0.75)], "C11": [("c11_min", 0.05, None)],
+    "C9": [("c9_max", None, C9_LIMIT)], "C10": [("c10_max", None, 0.75)], "C11": [("c11_min", 0.05, None)],
     "C12": [("c12_min", 1.5, None)], "C13": [("c13_share_over_k", None, 0.5), ("c13_k", None, 0.9)],
     "C14": [("c14_low", None, -0.2), ("c14_high", 0.5, None)],
     "C15": [("c15_wall_min", 5.0, None), ("c15_roots", 1, 1)],
