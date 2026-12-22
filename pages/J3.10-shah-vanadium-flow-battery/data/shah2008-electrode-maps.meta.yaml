@@ -1,0 +1,57 @@
+dataset_id: shah2008-electrode-maps
+title: 'Figs. 9 and 11 of Shah et al. (2008): V(III), transfer current density and overpotential at the same points'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Shah, A. A.
+  - Watt-Smith, M. J.
+  - Walsh, F. C.
+  year: 2008
+  title: A dynamic performance model for redox-flow batteries involving soluble species
+  container: Electrochimica Acta 53, 8087-8100
+  doi: 10.1016/j.electacta.2008.05.067
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 200 ppi; 1 px = 0.007 mm in x
+  figure: Fig. 9 (page 8097), Fig. 11 (page 8098)
+  tool: poppler pdfimages + the planner's script digitise_shah.py (numpy, scipy), kept in the build notes (gallery-sweep-notes/j310_data/),
+    not in the repository
+  procedure: Monotone interpolation between the crossings of shah2008-map-contours at 8 positions; V(III) from a
+    least-squares surface through all contour crossings of the concentration map.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 'i +-1 %, eta +-0.3 mV, V(III) +-1 mol/m3 (porosity 0.8: +-2)'
+  completeness: 3 maps, 2 rows, 8 positions
+conditions: 'Model results of the paper at the end of charge: porosity 0.68 at 2045 s and 2 mL/s (map 9), 0.6 at
+  2311 s and 0.8 at 1796 s (map 11).'
+columns:
+- name: map
+  unit: '-'
+  description: figure and side
+- name: porosity
+  unit: '-'
+  description: electrode porosity
+- name: y_cm
+  unit: cm
+  description: height above the inlet
+- name: x_mm
+  unit: mm
+  description: position
+- name: c_V3_mol_m3
+  unit: mol/m3
+  description: V(III) in the liquid
+- name: i_A_cm3
+  unit: A/cm3
+  description: magnitude of the transfer current density
+- name: eta_mV
+  unit: mV
+  description: overpotential
+use: Rate constant and conductivities of the maps (R5). Model results of the paper, not measurements.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

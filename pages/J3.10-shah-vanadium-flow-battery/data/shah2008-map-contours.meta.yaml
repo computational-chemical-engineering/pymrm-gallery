@@ -1,0 +1,49 @@
+dataset_id: shah2008-map-contours
+title: 'Figs. 9 and 11 of Shah et al. (2008): contour crossings of the current density and overpotential maps'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Shah, A. A.
+  - Watt-Smith, M. J.
+  - Walsh, F. C.
+  year: 2008
+  title: A dynamic performance model for redox-flow batteries involving soluble species
+  container: Electrochimica Acta 53, 8087-8100
+  doi: 10.1016/j.electacta.2008.05.067
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 200 ppi; 1 px = 0.007 mm; contour levels printed to 5 digits
+  figure: Fig. 9b, 9c (page 8097), Fig. 11c to 11f (page 8098)
+  tool: poppler pdfimages + the planner's script digitise_shah.py (numpy, scipy), kept in the build notes (gallery-sweep-notes/j310_data/),
+    not in the repository
+  procedure: Native 200 ppi images. Coloured contour lines are found on one pixel row as peaks of (max - min) over
+    the colour channels, with sub-pixel centres. Levels are the printed labels, which are equally spaced; they are
+    counted from the contour nearest the membrane.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.01 mm in x (1 px = 0.007 mm); the levels are printed to 5 digits
+  completeness: rows y = 0.15 and 9.0 cm; contours hidden by a label are skipped (the level count accounts for them)
+conditions: 'Model results of the paper. Units are not printed: A/cm3 and mV follow from the mean 10 A/40 cm3 and
+  from Eq. 20.'
+columns:
+- name: panel
+  unit: '-'
+  description: figure panel
+- name: y_cm
+  unit: cm
+  description: height above the inlet
+- name: x_mm
+  unit: mm
+  description: position; 6 = collector, 10 = membrane
+- name: level
+  unit: A/cm3 or mV
+  description: 'contour level: 9b, 11e, 11f current density; 9c, 11c, 11d overpotential'
+use: Integral of the drawn current density (R5). Model results of the paper, not measurements.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

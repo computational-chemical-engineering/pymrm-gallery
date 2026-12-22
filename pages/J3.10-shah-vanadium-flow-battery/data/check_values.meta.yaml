@@ -1,0 +1,41 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (closed forms, solve_bvp cells and electrodes, map arithmetic,
+  cycles)
+status: complete
+source:
+  authors:
+  - Shah, A. A.
+  - Watt-Smith, M. J.
+  - Walsh, F. C.
+  year: 2008
+  title: A dynamic performance model for redox-flow batteries involving soluble species
+  container: Electrochimica Acta 53, 8087-8100
+  doi: 10.1016/j.electacta.2008.05.067
+  access: The equations and parameters are those of the paper (Eqs. 4 to 34, Tables 2 to 5). The closed form for
+    the discharge time is not in the paper. The values are computed, not read from the paper; the map and event
+    rows start from the digitised files of this page.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j310_check_values.py (numpy and scipy: solve_bvp,
+    minimize_scalar, and the planner''s own finite-volume cell j310_fv_cell.py; no pymrm, no page code), 2026-12-22'
+  date: '2026-12-22'
+  estimated_error: none beyond floating point for the closed forms; 1e-9 for solve_bvp; 1e-3 to 1e-2 for fits, rms
+    values and discharge times
+conditions: Tables 2 to 5 with a proton diffusivity in the electrolyte of 1.4e-9 m2/s (CHOSEN) unless the row name
+  says dh0, dh93 or dhinf.
+notes: '271 rows; the script''s output, unchanged. The cycle_ rows and swap_max_abs_dE_mV come from a finite-volume
+  cell of the same kind as the page''s: they guard the transcription only. The E_start_ and eta_ rows (solve_bvp)
+  are independent of any grid of the page; the page reproduces them with its own solve_bvp and compares its pymrm
+  cell with them. The map_rms_ and eta_x61_ rows come from solve_bvp and are reproduced by the page''s pymrm electrode.'
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name and the equations
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

@@ -1,0 +1,64 @@
+dataset_id: shah2008-drawn-events
+title: 'Figs. 2, 8 and 10 of Shah et al. (2008): drawn end of charge, end of rest and last point of the MODEL curves'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Shah, A. A.
+  - Watt-Smith, M. J.
+  - Walsh, F. C.
+  year: 2008
+  title: A dynamic performance model for redox-flow batteries involving soluble species
+  container: Electrochimica Acta 53, 8087-8100
+  doi: 10.1016/j.electacta.2008.05.067
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 200 ppi; 1 px = 0.13 to 0.17 min
+  figure: Fig. 2 (page 8091), Fig. 8 left (page 8096), Fig. 10 (page 8097)
+  tool: poppler pdfimages + the planner's script digitise_shah.py (numpy, scipy), kept in the build notes (gallery-sweep-notes/j310_data/),
+    not in the repository
+  procedure: 'Native 200 ppi images. Steps: darkness-weighted mean pixel column of the vertical line between two
+    voltages. Last point: centre of the dark run in the last clear column of the curve.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.05 min for the steps, +-0.1 min and +-0.02 V for the last point
+  completeness: 6 curves; the porosity 0.6 curve stops at 1.016 V
+conditions: Model curves of the paper, not measurements. The drawn end of charge is 33.36 min in the 1 mL/s case
+  (printed charge time 2017 s = 33.62 min) and 44.84 min in the 1440 case (printed 2714 s = 45.23 min); the others
+  agree with the printed times within 0.05 min. The end of rest minus 2 min gives 33.32 and 44.83 min.
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: series
+  unit: '-'
+  description: curve
+- name: c_total_mol_m3
+  unit: mol/m3
+  description: label of the case
+- name: porosity
+  unit: '-'
+  description: electrode porosity
+- name: flow_caption_mL_s
+  unit: mL/s
+  description: flow rate by the caption or Table 2
+- name: charge_end_min
+  unit: min
+  description: end of charge
+- name: rest_end_min
+  unit: min
+  description: end of rest
+- name: t_last_min
+  unit: min
+  description: time of the last read point
+- name: E_last_V
+  unit: V
+  description: voltage of the last read point
+use: Drawn discharge times (R3). Model results of the paper, not measurements.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
