@@ -7755,7 +7755,9 @@ models:
     description: >
       The porous LiFePO4 electrode with a moving phase boundary in every particle, rebuilt from the paper. The page compares
       what a faster diffusion and a smaller ohmic resistance each win back, by equal factors at three currents, and shows
-      where the order reverses. It checks the known closed form for one particle with a pseudo-steady shell against the
+      where the order reverses up to a 2.5 V cut-off (the paper says that removing the contact and matrix
+      resistances helps mainly at high power, p. A1525). It checks the known closed form for one particle with a
+      pseudo-steady shell against the
       resolved front, measures what this shell changes in the capacity of the whole electrode, and compares the front with a
       solid solution of equal diffusivity. It also reads the unit of the exchange current density and the correction of the
       matrix conductivity from the paper's own figures.
