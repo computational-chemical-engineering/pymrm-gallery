@@ -8198,34 +8198,6 @@ models:
     data: {tier: 0, method: table, status: complete}
     related: [J3.4, J3.5, J3.2, J3.7, B1.1]
 
-  - id: J3.10
-    slug: shah-vanadium-flow-battery
-    title: "Shah, Watt-Smith and Walsh (2008): a vanadium flow battery and what its vanadium balance allows"
-    description: >
-      The transient two-dimensional vanadium redox-flow cell of Shah, Watt-Smith and Walsh, with two porous
-      electrodes, a membrane, current collectors and two tanks. The page solves the charge and vanadium balances
-      in one Newton system and tests the paper's statements on flow rate and porosity against a closed-form balance,
-      the drawn discharge curves and the contour maps, from which it also reads the rate constant of the negative
-      electrode.
-    section: J
-    status: planned
-    tier: T2
-    priority: P2
-    structures: [S4, S6, S7, S10]
-    phases: [liquid-solid]
-    reference:
-      authors: ["Shah, A. A.", "Watt-Smith, M. J.", "Walsh, F. C."]
-      year: 2008
-      container: "Electrochimica Acta 53, 8087-8100"
-      doi: 10.1016/j.electacta.2008.05.067
-    predicts: [cell voltage during charge and discharge, state of charge of the tanks, discharge time and coulombic efficiency against flow rate and porosity, reaction distribution in the electrodes]
-    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, BlockLayout, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
-    data: {tier: 4, method: digitised, status: partial, note: "Measured voltages of Figs. 2 and 8, drawn curves and contour maps digitised for this page"}
-    note: >
-      Read in full from the page images (300 ppi). The proton diffusivity in the electrolyte, the units of the maps, the
-      flow rate of Fig. 11 and the end criterion of a discharge are not printed; the readings with competing values are scored. The 131 mV shift
-      and the rate constant k1 are fits of the authors. Water transport, pressure and migration are left out.
-    related: [J3.1, J3.4, J3.6, J3.17]
   - id: J3.7
     slug: bernardi-verbrugge-water-flux
     title: "Bernardi and Verbrugge (1992): fuel-cell water flux and the thickness of the catalyst layers"
@@ -8292,6 +8264,35 @@ models:
       and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
       cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
     related: [J3.1, J3.6, D3.1, D3.8, C2.1]
+
+  - id: J3.10
+    slug: shah-vanadium-flow-battery
+    title: "Shah, Watt-Smith and Walsh (2008): a vanadium flow battery and what its vanadium balance allows"
+    description: >
+      The transient two-dimensional vanadium redox-flow cell of Shah, Watt-Smith and Walsh, with two porous
+      electrodes, a membrane, current collectors and two tanks. The page solves the charge and vanadium balances
+      in one Newton system and tests the paper's statements on flow rate and porosity against a closed-form balance,
+      the drawn discharge curves and the contour maps, from which it also reads the rate constant of the negative
+      electrode.
+    section: J
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S4, S6, S7, S10]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Shah, A. A.", "Watt-Smith, M. J.", "Walsh, F. C."]
+      year: 2008
+      container: "Electrochimica Acta 53, 8087-8100"
+      doi: 10.1016/j.electacta.2008.05.067
+    predicts: [cell voltage during charge and discharge, state of charge of the tanks, discharge time and coulombic efficiency against flow rate and porosity, reaction distribution in the electrodes]
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, BlockLayout, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    data: {tier: 4, method: digitised, status: partial, note: "Measured voltages of Figs. 2 and 8, drawn curves and contour maps digitised for this page"}
+    note: >
+      Read in full from the page images (300 ppi). The proton diffusivity in the electrolyte, the units of the maps, the
+      flow rate of Fig. 11 and the end criterion of a discharge are not printed; the readings with competing values are scored. The 131 mV shift
+      and the rate constant k1 are fits of the authors. Water transport, pressure and migration are left out.
+    related: [J3.1, J3.4, J3.6, J3.17]
 
   - id: J3.17
     slug: chen-lgm50-dfn
