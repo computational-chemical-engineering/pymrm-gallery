@@ -1,0 +1,62 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.27
+slug: zhu-sofc-anode-elementary-chemistry
+title: "Zhu et al. (2005): what the reforming kinetics are worth in a solid-oxide fuel cell anode"
+section: J
+status: planned
+tier: T1
+priority: P2
+structures: [S2, S3, S9, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Zhu, H.", "Kee, R. J.", "Janardhanan, V. M.", "Deutschmann, O.", "Goodwin, D. G."]
+  year: 2005
+  title: "Modeling Elementary Heterogeneous Chemistry and Electrochemistry in Solid-Oxide Fuel Cells"
+  container: "Journal of The Electrochemical Society 152(12), A2427-A2440"
+  doi: "10.1149/1.2116607"
+  note: >
+    Read from the page images: Eqs. 4-18 (pp. A2428-A2431), Table I (p. A2430), Eqs. 24-30 and 37-49
+    (pp. A2431-A2434), Table II (p. A2435), Eqs. 51-53 and Figs. 4-8 (pp. A2434-A2437). No PDF and no page image is
+    stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 144
+datasets:
+  - zhu2005-fig6.csv
+  - zhu2005-fig8-current.csv
+  - zhu2005-fig8-species-kinetic.csv
+  - check_values.csv
+
+validation:
+  - "125 values from a separate program (numpy and scipy, not the page's code) agree within their tolerances"
+  - "the finite-volume anode against Chebyshev collocation, with Richardson extrapolation; the observed order misses its planned window and is stated"
+  - "the finite-volume anode against an initial-value route, without reaction and with fast global reactions"
+  - "the finite-volume channel against the collocation channel; check_jacobian on the exact Jacobian; element fluxes"
+  - "each non-structural claim has a break row that moves it"
+
+adds: >
+  A finite-volume anode in pymrm (construct_grad and construct_div on five species, the channel gas and the
+  electrolyte-face gas as external boundary values, BlockLayout and newton with an exact Jacobian). To the paper it
+  adds the comparison of the current delivered up to each position by the two cases, the cap from the printed
+  efficiency, two further limits, the equilibrium constants implied by Table I and the origin of the pressure rise.
+  No measurement and no new physics.
+
+agreement: >
+  The channel gives an efficiency of 39.26 <!-- claim: c5_eff --> % against the printed 39.2 %. The kinetic species
+  curves of Fig. 8 are followed within 0.0034 <!-- claim: c7_species --> (rms), the current within 0.021
+  <!-- claim: r3_i_rms --> A/cm2 and the pressure rise of Fig. 6 within 0.28 <!-- claim: c6_dp --> kPa. These are model
+  curves, and the sticking and leakage readings were chosen because the drawn H₂, H₂O, CO₂, CO and
+  potential curves follow them.
+
+caveats: >
+  There are no measurements of the reforming cell, so the page tests neither the mechanism nor the model for it.
+  Binary diffusivities, viscosity, thermochemistry and the sticking factor are not printed and are CHOSEN. The largest
+  excess of equilibrium over the kinetics depends on the catalyst area, and a refit of the exchange constants and of
+  the diffusivities (0.52 <!-- claim: c13_d --> times) hides it in the current, but the computed curves of Fig. 4
+  exclude that refit for the paper's cell. Coke and nickel oxide are outside the model.
