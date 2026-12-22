@@ -48,6 +48,43 @@
       "value": 3.634834026353878,
       "rtol": 1e-06
     },
+    "both_sides_40_mV": {
+      "kind": "value",
+      "value": 39.38099470682628,
+      "rtol": 1e-06
+    },
+    "both_sides_55_mV": {
+      "kind": "value",
+      "value": 41.2673588154081,
+      "rtol": 1e-06
+    },
+    "both_sides_share_55": {
+      "kind": "bound",
+      "value": 0.41267358815408095,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "Nernst share if both sides rose, the larger of 40 and 55 C; threshold set with the value known"
+    },
+    "diluted_share_40": {
+      "kind": "value",
+      "value": 0.4830053775549527,
+      "rtol": 1e-06
+    },
+    "diluted_share_55": {
+      "kind": "value",
+      "value": 0.6579839662719306,
+      "rtol": 1e-06
+    },
+    "gap_measured_B_mV": {
+      "kind": "value",
+      "value": -16.566524753182765,
+      "rtol": 0.0001
+    },
+    "ratio_measured_40": {
+      "kind": "value",
+      "value": 4.320617448515898,
+      "rtol": 0.0001
+    },
     "i_equal_40": {
       "kind": "value",
       "value": 0.15659940081109475,
@@ -175,7 +212,7 @@
       "value": 39.315583360713504,
       "min": 0.0,
       "basis": "chosen",
-      "note": "DIGITISED; at the smallest i0cat the 55 C, 1 MPa curve allows"
+      "note": "DIGITISED; at the smallest i0cat the 55 C, 1 MPa curve allows; threshold set after the planning run"
     },
     "split_10_40_K1_mV": {
       "kind": "value",
@@ -369,7 +406,7 @@
       "value": 0.2542202450863597,
       "min": 0.2,
       "basis": "chosen",
-      "note": "DIGITISED; A/cm2, misfit within 1.1 times the best, K1 free"
+      "note": "DIGITISED; A/cm2, misfit within 1.1 times the best, K1 free, all 17 points"
     },
     "i0cat_low_A": {
       "kind": "value",
@@ -386,7 +423,66 @@
       "value": 1.27029721030264e-05,
       "min": 0.0,
       "basis": "chosen",
-      "note": "DIGITISED; misfit with any cathode loss minus misfit without, K1 free"
+      "note": "DIGITISED; misfit with any cathode loss minus misfit without, K1 free, all 17 points; threshold set after the planning run"
+    },
+    "set_nolast_gain_mV": {
+      "kind": "bound",
+      "value": 0.965693861206967,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "DIGITISED; test B without its last two points: gain by a cathode loss, K1 free; threshold set with the value known"
+    },
+    "set_both_ratio": {
+      "kind": "bound",
+      "value": 1.3960851568070634,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; without the last two, with the point near zero current; threshold set with the value known"
+    },
+    "set_nolast_cat_mV": {
+      "kind": "value",
+      "value": 12.857634108535354,
+      "rtol": 0.0001
+    },
+    "set_nolast_noc_mV": {
+      "kind": "value",
+      "value": 7.2396488507127765,
+      "rtol": 0.0001
+    },
+    "set_nolast_free_mV": {
+      "kind": "value",
+      "value": 6.2739549895058095,
+      "rtol": 0.0001
+    },
+    "set_nolast_i0cat": {
+      "kind": "value",
+      "value": 0.24648584446671634,
+      "rtol": 0.001
+    },
+    "set_nolast_i0cat_low": {
+      "kind": "value",
+      "value": 0.15418885501212415,
+      "rtol": 0.001
+    },
+    "set_nolast_i0cat_high": {
+      "kind": "value",
+      "value": 0.5706109624123701,
+      "rtol": 0.001
+    },
+    "set_both_cat_mV": {
+      "kind": "value",
+      "value": 23.69704103766446,
+      "rtol": 0.0001
+    },
+    "set_both_noc_mV": {
+      "kind": "value",
+      "value": 33.0830872529312,
+      "rtol": 0.0001
+    },
+    "set_both_free_mV": {
+      "kind": "value",
+      "value": 15.316989936655535,
+      "rtol": 0.0001
     },
     "c12_lambda_max": {
       "kind": "bound",
@@ -451,7 +547,7 @@
       "value": 0.0,
       "max": 1e-09,
       "basis": "theory",
-      "note": "liquid at the cathode face, R_m over the flat value minus 1"
+      "note": "liquid at the cathode face, R_m over the flat value minus 1; threshold set after the planning run"
     },
     "starved_11": {
       "kind": "value",
@@ -509,7 +605,7 @@
       "value": 3587.932656534676,
       "min": 1000.0,
       "basis": "chosen",
-      "note": "finest grid step over the Newton tolerance"
+      "note": "finest grid step over the Newton tolerance; threshold set after the planning run"
     },
     "c17_gap": {
       "kind": "bound",
@@ -541,6 +637,33 @@
     ],
     "c1_ratio_55": [
       "one electron per H2 in the Nernst term"
+    ],
+    "both_sides_40_mV": [
+      "one electron per H2 in the Nernst term",
+      "one O2 per H2 in the term with both sides at pressure"
+    ],
+    "both_sides_55_mV": [
+      "one electron per H2 in the Nernst term",
+      "one O2 per H2 in the term with both sides at pressure"
+    ],
+    "both_sides_share_55": [
+      "one electron per H2 in the Nernst term",
+      "one O2 per H2 in the term with both sides at pressure"
+    ],
+    "diluted_share_40": [
+      "one electron per H2 in the Nernst term",
+      "n_d = 2.5"
+    ],
+    "diluted_share_55": [
+      "one electron per H2 in the Nernst term",
+      "n_d = 2.5"
+    ],
+    "gap_measured_B_mV": [
+      "curves of Fig. 23 read at 0.9 A/cm2"
+    ],
+    "ratio_measured_40": [
+      "one electron per H2 in the Nernst term",
+      "curves of Fig. 23 read at 0.9 A/cm2"
     ],
     "i_equal_40": [
       "one electron per H2 in the Nernst term"
@@ -674,7 +797,8 @@
       "paper's K1 kept in the fit without a cathode loss"
     ],
     "c8_wins_B": [
-      "paper's K1 kept in the fit without a cathode loss"
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "c8_held_ratio_B": [
       "paper's K1 kept in the fit without a cathode loss"
@@ -693,16 +817,20 @@
       "paper's K1 kept in the fit without a cathode loss"
     ],
     "rms_cat_B_mV": [
-      "i0an = 1.0e-10 A/cm2 in the refits"
+      "i0an = 1.0e-10 A/cm2 in the refits",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "rms_noc_B_mV": [
-      "paper's K1 kept in the fit without a cathode loss"
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "held_cat_B_mV": [
-      "i0an = 1.0e-10 A/cm2 in the refits"
+      "i0an = 1.0e-10 A/cm2 in the refits",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "held_noc_B_mV": [
-      "paper's K1 kept in the fit without a cathode loss"
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "c8_anode_gap": [
       "paper's K1 kept in the fit without a cathode loss",
@@ -712,16 +840,19 @@
       "alpha_an = 1 in the fit with a free i0an only"
     ],
     "ln_i0an_B": [
-      "alpha_an = 1 in the fit with a free i0an only"
+      "alpha_an = 1 in the fit with a free i0an only",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "low_noc_B_mV": [
       "paper's K1 kept in the fit without a cathode loss"
     ],
     "low_noc_value_B_mV": [
-      "paper's K1 kept in the fit without a cathode loss"
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "low_cat_B_mV": [
-      "i0an = 1.0e-10 A/cm2 in the refits"
+      "i0an = 1.0e-10 A/cm2 in the refits",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "c10_rms_mV": [
       "K1 carried from A to B without the Nernst term",
@@ -731,7 +862,8 @@
       "paper's K1 kept in the fit without a cathode loss",
       "i0an = 1.0e-10 A/cm2 in the refits",
       "K1 carried from A to B without the Nernst term",
-      "K1 carried from A to B, Nernst term with the wrong sign"
+      "K1 carried from A to B, Nernst term with the wrong sign",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "K1_carried": [
       "paper's K1 kept in the fit without a cathode loss",
@@ -740,25 +872,82 @@
       "K1 carried from A to B, Nernst term with the wrong sign"
     ],
     "c11_i0cat_low": [
-      "paper's K1 kept in the fit without a cathode loss"
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "i0cat_low_A": [
       "paper's K1 kept in the fit without a cathode loss"
     ],
     "i0cat_low_B": [
-      "paper's K1 kept in the fit without a cathode loss"
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
     ],
     "c11_scan_min_mV": [
-      "paper's K1 kept in the fit without a cathode loss"
+      "paper's K1 kept in the fit without a cathode loss",
+      "test B: the two points with equal voltage left out (sensitivity)"
+    ],
+    "set_nolast_gain_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_both_ratio": [
+      "reduced sets of B: no point near zero (sensitivity)",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_cat_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_noc_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_free_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_i0cat": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_i0cat_low": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_nolast_i0cat_high": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_both_cat_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "reduced sets of B: no point near zero (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_both_noc_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "reduced sets of B: no point near zero (sensitivity)",
+      "alpha_an = 1 in the reduced sets of B"
+    ],
+    "set_both_free_mV": [
+      "reduced sets of B: the two points kept (sensitivity)",
+      "reduced sets of B: no point near zero (sensitivity)",
+      "alpha_cat = 1 in the reduced sets of B",
+      "alpha_an = 1 in the reduced sets of B"
     ],
     "c12_lambda_max": [
-      "D_H+ = 4.5e-9 m2/s (Fig. 13) for all tests"
+      "D_H+ = 4.5e-9 m2/s (read from Fig. 13) for all tests"
     ],
     "c12_lambda_max_value": [
-      "D_H+ = 4.5e-9 m2/s (Fig. 13) for all tests"
+      "D_H+ = 4.5e-9 m2/s (read from Fig. 13) for all tests"
     ],
     "c12_lambda_min": [
-      "D_H+ = 4.5e-9 m2/s (Fig. 13) for all tests"
+      "D_H+ = 4.5e-9 m2/s (read from Fig. 13) for all tests"
     ],
     "c13_excess_40_mV": [
       "K_e in place of K_darcy in the pressure term",
@@ -829,7 +1018,7 @@
     ]
   },
   "rows": {
-    "defined": 29,
-    "recorded": 29
+    "defined": 35,
+    "recorded": 35
   }
 }

@@ -7753,11 +7753,12 @@ models:
     slug: marangio-pem-electrolyser-pressure
     title: "Marangio, Santarelli and Cali (2009): the pressure penalty of a PEM water electrolyser"
     description: >
-      Marangio, Santarelli and Cali's model of a 12-cell PEM electrolyser with up to 7 MPa at the cathode: how the reported
-      voltage penalty of pressure compares with the Nernst term, which loss carries it in the paper's fitted curves, whether
-      the measured polarisation curves identify that loss, and whether a resolved membrane water balance (electro-osmotic
-      drag, diffusion and Darcy back flow, with a cathode that water can leave but not enter) lets pressure change the
-      membrane resistance.
+      Marangio, Santarelli and Cali's model of a 12-cell PEM electrolyser with up to 7 MPa at the cathode. Most of the
+      reported voltage penalty of pressure is not the Nernst term, if water does not dilute the hydrogen and the anode stays
+      near atmospheric pressure, and the measured polarisation curves do not identify the loss that carries it. A resolved
+      membrane water balance (electro-osmotic drag, diffusion and Darcy back flow, with a cathode that water can leave but
+      not enter) keeps the membrane fully wet only as long as water leaves at the cathode, which the printed permeability
+      does not support.
     section: J
     status: planned
     tier: T2

@@ -52,8 +52,12 @@ class Config:
     dEdT: float = 0.846e-3         # V/K, 163.3/(2F), fall of the reversible voltage with temperature
     i_cut: float = 0.03            # A/cm2, measured points used in the refits
     i_low: float = 0.25            # A/cm2, end of the low-current group
+    i_max_drop: float = 1.2        # A/cm2, upper end of the reduced sets of test B: drops its two points at equal voltage
     ln_i0cat_max: float = 5.0      # upper end of the scan of ln i0cat in the refits
     # parts a defect can change
+    o2_per_h2: float = 0.5         # mol O2 per mol H2 in the pressure term with both sides at pressure
+    i_max_fit: float = np.inf      # A/cm2, upper end of the points of test B used in the refits
+    i_zero: float = -1.0           # A/cm2, lower end of the sets that include the point near zero current
     z: float = 2.0                 # electrons per H2 in the Nernst term
     i_read: float = 1.0            # A/cm2, where the curves of Fig. 23 are read
     carmo_an_only: bool = False
@@ -86,6 +90,16 @@ C0 = Config()
 def nernst(cfg, T, ratio):
     """Pressure term of Eqs. 2 and 4 (V) for a hydrogen pressure ratio."""
     return R * T / (cfg.z * F) * np.log(ratio)
+
+
+def nernst_both_sides(cfg, T, ratio):
+    """Pressure term (V) when the hydrogen and the oxygen pressure both rise by ``ratio``."""
+    return nernst(cfg, T, ratio) * (1 + cfg.o2_per_h2)
+
+
+def hydrogen_fraction(cfg):
+    """Hydrogen mole fraction of Eq. 37 with the drag water counted and no back flow: 1/2 H2 and n_d H2O per proton."""
+    return 0.5 / (0.5 + cfg.nd)
 
 
 def eta_act(T, i, i0, alpha):
@@ -391,10 +405,11 @@ def fitted(data, quantity, T_C, p):
     return float(q.iloc[0]) if len(q) else np.nan
 
 
-def measured(cfg, data, test, cut=None):
-    """Measured points of Fig. 19 above the cut: i, V, half bar."""
+# codehealth: allow params -- one test and the two ends of the current range used
+def measured(cfg, data, test, cut=None, top=np.inf):
+    """Measured points of Fig. 19 above the cut and below ``top``: i, V, half bar."""
     d = data["points"]
-    q = d[(d.test == test) & (d.i_A_cm2 > (cfg.i_cut if cut is None else cut))]
+    q = d[(d.test == test) & (d.i_A_cm2 > (cfg.i_cut if cut is None else cut)) & (d.i_A_cm2 < top)]
     return q.i_A_cm2.to_numpy(float), q.V_exp.to_numpy(float), q.half_bar_V.to_numpy(float)
 
 
@@ -424,6 +439,10 @@ def study_penalty(cfg, data=None):
                 f"ratio_high_{t}": (dV + 0.005) / n, f"share_{t}": n / dV, f"work_{t}": 2 * F * dV / 1e3,
                 f"ideal_work_{t}": R * (t + 273.15) * np.log(7.0) / 1e3,
                 f"gauge_ratio_{t}": dV / nernst(cfg, t + 273.15, 7.1 / 1.1)}
+        both = nernst_both_sides(cfg, t + 273.15, 7.0)
+        wet = nernst(cfg, t + 273.15, 7.0 / hydrogen_fraction(cfg))         # the fraction rises from Eq. 37 to 1
+        out |= {f"both_sides_{t}_mV": 1e3 * both, f"both_sides_share_{t}": both / dV,
+                f"diluted_{t}_mV": 1e3 * wet, f"diluted_share_{t}": wet / dV}
     out["id_energy"] = max(abs(2 * F * nernst(C0, T, 7.0) / (R * T * np.log(7.0)) - 1) for T in TK.values())
     return out
 
@@ -450,6 +469,10 @@ def study_curves(cfg, data):
     printed = [q for _, q in cfg.printed_step] + list(cfg.printed_T_step)
     out |= {f"c2_step_{n}_mV": 1e3 * s for n, s in zip(("p40", "p55", "T10", "T70"), steps)}
     out["c2_worst_mV"] = 1e3 * max(abs(a - b) for a, b in zip(steps, printed))
+    # the measured points of test B against the curve fitted to them, linear between points
+    pts = measured(cfg, data, "B")
+    gap = float(np.interp(cfg.i_read, pts[0], pts[1]) - np.interp(cfg.i_read, *drawn(data, "19", 40, 70)))
+    out |= {"gap_measured_B_mV": 1e3 * gap, "ratio_measured_40": (dict(cfg.printed_step)[40] + gap) / nernst(cfg, 313.15, 7.0)}
     # reading of Carmo et al. (2013), Table 6
     T, (ia, ic) = 313.15, cfg.carmo
     ic = 0.0604 if cfg.carmo_an_only else ic
@@ -559,7 +582,7 @@ def study_refits(cfg, data):
     """R4: refits of the measured points of Fig. 19 with and without a cathode loss."""
     out = {"fits": {}}
     for t, T in TK.items():
-        x, y, bar = measured(cfg, data, t)
+        x, y, bar = measured(cfg, data, t, top=cfg.i_max_fit if t == "B" else np.inf)
         K1 = v0(data, "19", {"A": 55, "B": 40}[t], P_BAR[t])
         hold = K1 if cfg.hold_K1 else None
         lo = x < cfg.i_low
@@ -598,6 +621,26 @@ def study_refits(cfg, data):
     KB = A["noc"]["K1"] + cfg.dEdT * 15 + cfg.nernst_sign * nernst(cfg, TK["B"], 7.0)
     q = refit(cfg, B["x"], B["y"], TK["B"], K1=KB, cathode=None)
     out |= {"K1_carried": KB, "r_carried": q["r"], "c10_rms_mV": 1e3 * q["rms"]}
+    return out
+
+
+def study_sets(cfg, data):
+    """R4: test B refitted on four sets of points, with and without its lowest and its two highest currents."""
+    lo, zero, top, T = cfg.i_cut, cfg.i_zero, cfg.i_max_drop, TK["B"]
+    K1 = v0(data, "19", 40, P_BAR["B"])
+    out = {"sets": {}}
+    for name, a, b in (("base", lo, np.inf), ("zero", zero, np.inf), ("nolast", lo, top), ("both", zero, top)):
+        x, y, _ = measured(cfg, data, "B", a, b)
+        cat, noc = refit(cfg, x, y, T, K1=K1), refit(cfg, x, y, T, cathode=None)
+        free = refit(cfg, x, y, T)
+        best = min(free["rms"], noc["rms"])
+        rt = find_roots(lambda q: free["at"](q)[2] - 1.1 * best, -8.0, cfg.ln_i0cat_max, n_scan=200)["roots"]  # noqa: B023
+        out["sets"][name] = dict(n=len(x), free=free)
+        out |= {f"set_{name}_cat_mV": 1e3 * cat["rms"], f"set_{name}_noc_mV": 1e3 * noc["rms"],
+                f"set_{name}_free_mV": 1e3 * free["rms"], f"set_{name}_ratio": noc["rms"] / cat["rms"],
+                f"set_{name}_gain_mV": 1e3 * (noc["rms"] - free["rms"]), f"set_{name}_i0cat": free["i0cat"],
+                f"set_{name}_i0cat_low": float(np.exp(rt[0])) if rt else np.nan,
+                f"set_{name}_i0cat_high": float(np.exp(rt[1] if len(rt) > 1 else cfg.ln_i0cat_max))}
     return out
 
 
@@ -651,6 +694,21 @@ def refit_readings(cfg, data):
             a, b = refit(cfg, x, y, T, K1=K1, w=w), refit(cfg, x, y, T, cathode=None, w=w)
             rows.append((t, name, len(x), 1e3 * a["rms"], 1e3 * b["rms"]))
     return rows
+
+
+def smooth_misfit(cfg, data, test):
+    """Misfit (mV) of a constant, a logarithm, a linear and a quadratic term in the current, all four free."""
+    x, y, _ = measured(cfg, data, test)
+    return 1e3 * _lsq([np.ones_like(x), np.log(x), x, x**2], y)[2]
+
+
+# codehealth: allow params -- one temperature and the two pressures compared
+def split_fitted(cfg, data, T_C, p_low, p_high=70):
+    """Ohmic and cathode part (mV, 1 A/cm2) of a pressure step from the constants of Figs. 20 and 21."""
+    T = T_C + 273.15
+    r = [cfg.dm / sigma_ion(cfg, 1e-9 * fitted(data, "D_H", T_C, p), T) * 1e4 for p in (p_low, p_high)]
+    c = [float(eta_act(T, 1.0, fitted(data, "i0cat", T_C, p), cfg.a_cat)) for p in (p_low, p_high)]
+    return 1e3 * (r[1] - r[0]), 1e3 * (c[1] - c[0])
 
 
 def tafel_scan(cfg, data, test, slopes=(0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0)):
@@ -749,7 +807,7 @@ def study_permeability(cfg, data):
     return {"perm": t, "perm_ratio_min": min(q["ratio"] for q in t.values()), "perm_ratio_max": max(q["ratio"] for q in t.values())}
 
 
-STUDIES = dict(penalty=study_penalty, curves=study_curves, refits=study_refits, cuts=study_cuts, conductivity=study_conductivity,
+STUDIES = dict(penalty=study_penalty, curves=study_curves, refits=study_refits, sets=study_sets, cuts=study_cuts, conductivity=study_conductivity,
                water=study_water, ladder=study_ladder, permeability=study_permeability)
 
 

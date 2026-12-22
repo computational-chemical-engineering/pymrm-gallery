@@ -34,7 +34,7 @@ also:
   note: "One row of its Table 6 (p. 4922) only: the exchange current densities it lists for Marangio et al."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 12
+runtime_seconds: 10
 datasets:
   - marangio-2009-fig19.csv
   - marangio-2009-fig19-model.csv
@@ -62,10 +62,12 @@ adds: >
 agreement: >
   The published expression redraws the paper's fitted curves closely. On the measured points of the 40 C, 7 MPa test above
   0.03 A/cm2 it fits worse than the same expression without a cathode loss and with a free constant voltage or anode constant, which is itself a poor
-  fit; with the point near zero current included the order reverses. The values are printed on the page and checked by CI.
+  fit; with the point near zero current included the order reverses,
+  and without the last two points, which have the same voltage, a cathode loss is found. The values are printed on the page and checked by CI.
 
 caveats: >
   The curves and points are digitised (tier 4), and measured points exist for 2 of the 21 tests. The membrane thickness, the anode
-  pressure, the water content of the wet membrane and the local transport laws are CHOSEN. The page does not say
+  pressure, the water content of the wet membrane, liquid water at the anode face and the local transport laws are CHOSEN.
+  That more than half of the penalty is not thermodynamic assumes hydrogen not diluted by water and an anode near atmospheric pressure. The page does not say
   which loss carries the penalty, does not estimate the permeability, and leaves out crossover, heat and
   transients.
