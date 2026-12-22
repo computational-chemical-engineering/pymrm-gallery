@@ -50,12 +50,10 @@ the gas is divided over small and large bubbles.** In a 0.10 m column with tetra
 atmospheric pressure, above 0.1 m/s, its total deviates on average by
 -1 % <!-- claim: total_dev_fig5_helium --> for helium, -13 % <!-- claim: total_dev_fig5_air --> for
 air and -23 % <!-- claim: total_dev_fig5_argon --> for argon from the markers of Figure 5. For air
-it gives the small bubbles almost nothing and the large bubbles
-79 % <!-- claim: churn_eps_b_dev --> too much, and the two errors largely cancel in the total, the
-only holdup the correlation was fitted to. For the split, use Reilly's Eq. 8 with Krishna and
-Ellenberger's Eq. 19, up to a gas density of about
-6.5 <!-- claim: rho_G_where_reilly_reaches_0p32 --> kg/m³, where both are still inside the data
-behind them.
+it gives the small bubbles almost nothing. Over the large-bubble markers of all gases together, taken at air density, it gives
+79 % <!-- claim: churn_eps_b_dev --> too much. The two errors largely cancel in the total, the
+only holdup the correlation was fitted to. For the split, in a pure liquid, use Reilly's Eq. 8 with Krishna and
+Ellenberger's Eq. 19; above 0.1 m/s their data go no further than argon, 1.83 kg/m³.
 
 **The transition equation. This is the authors' own finding, made specific.** Krishna and Ellenberger
 write that "the Wilkinson correlation severely underpredicts the values of the
@@ -85,7 +83,7 @@ measured excess velocity Eq. 2 does not enter at all, and `ε_b` still comes out
 64 % <!-- claim: wilkinson_eps_b_bias --> high on average, and high at every marker, which is Eq. 4.
 `V_b` is 39 % <!-- claim: V_b_shortfall_all_air --> low on average (the uniform shortfall that gives the mean bias; the mean of each marker's own shortfall is a different statistic, 37 % <!-- claim: V_b_shortfall_marker_mean_all_air -->).
 `V_b`'s first term is Eq. 3's `V_small`, and that is not too low: it is
-1.49 <!-- claim: eq3_V_small_over_measured_air --> times the measured `U_df/ε_df` of Figure 6 at air, and the
+1.49 <!-- claim: eq3_V_small_over_measured_air --> times the measured `U_df/ε_df` of Figure 6 at air (less, but still above 1, with the (1 - ε) factor of Eq. 8), and the
 measured value in Eq. 4 would raise the bias to +94 % <!-- claim: bias_with_measured_V_small_air -->. `V_small`
 supplies 46 % <!-- claim: V_small_fraction_of_V_b_mean --> of `V_b` on average
 (23 % <!-- claim: V_small_fraction_of_V_b_min -->–77 % <!-- claim: V_small_fraction_of_V_b_max -->,
@@ -107,9 +105,11 @@ Wilkinson 7.8 <!-- claim: table3_eps_b_wilkinson_over_replacement --> times wors
 log-log slope of 0.61 <!-- claim: measured_slope_churn --> ± 0.05 <!-- claim: measured_slope_churn_se -->,
 Wilkinson 0.51 <!-- claim: wilkinson_slope_churn --> and Eq. 19 0.58.
 
-**Outside the usual scale-up condition.** The markers come from a 0.10 m column with a sintered glass
+**One narrow column.** The markers come from a 0.10 m column with a sintered glass
 plate. Holdup is commonly taken as independent of the diameter from 0.15 m on, in the heterogeneous regime,
-so the large-bubble bias is not shown here for wider columns.
+so the page's markers cannot show the effect of diameter. The bias is not smaller in wider columns: Figure 7 of the
+source (p. 2632, not digitised here) shows measured large-bubble holdups at 0.19, 0.38 and 0.63 m that fall further below
+Wilkinson's curve as the column gets wider.
 
 Meanwhile Reilly's Eq. 8, which Krishna and Ellenberger recommend instead, passes
 its own authors' stated data ceiling just past SF₆, turns non-monotone at
@@ -123,9 +123,9 @@ dimensionless by exponent arithmetic, while both transition equations do not
 (their constants carry units: feed them mPa·s and mN/m and Eq. 2 returns
 2.95e-153 <!-- claim: eq2_value_with_mPa_s_inputs -->), and the source's own Notation list on p. 2634
 declares σ in N/m, μ_L in Pa·s and ρ_G in kg/m³, so SI is the paper's stated
-convention and not an inference. The exponents the identity cannot test are covered by the authors' dashed
+convention and not an inference. The exponents the identity cannot test are checked only together, in one liquid, by the authors' dashed
 Wilkinson curves in Figure 11, whose ends the page reproduces to
-5.5 % <!-- claim: fig11_dashed_curve_max_dev -->. The correlation is also C¹ across its own regime
+5.5 % <!-- claim: fig11_dashed_curve_max_dev -->. A small error in one of them, such as 0.04 for 0.03, would not show. The correlation is also C¹ across its own regime
 boundary, which is a structural identity, **not** a transcription check.
 
 ## Corrections
@@ -164,7 +164,7 @@ boundary, which is a structural identity, **not** a transcription check.
   "roughly two-thirds of the absolute error cancels in the total". Run end to end, as Table 3 is, the
   large-bubble error is 0.095 <!-- claim: large_bubble_error_mean -->, 85 % <!-- claim: total_holdup_error_cancellation -->
   cancels, the deviation above 0.1 m/s is 79 % <!-- claim: churn_eps_b_dev --> in `ε_b` and
-  9 % <!-- claim: churn_eps_dev --> in the total, and the bias implied at 0.63 m is
+  9 % <!-- claim: churn_eps_dev --> in the total, and the bias implied at 0.63 m, now above 0.1 m/s only, is
   +150 % <!-- claim: implied_bias_at_0p63m -->.
 - 2026-12-22: said the +64 % "belongs to eqs. 3 and 4 JOINTLY". Eq. 3's `V_small` is too high, not too low:
   1.49 <!-- claim: eq3_V_small_over_measured_air --> times the measured value at air. With the measured value the bias
@@ -173,3 +173,9 @@ boundary, which is a structural identity, **not** a transcription check.
   its own title names" and that this "explains where the failure comes from". The title names no density, and the
   abstract of Wilkinson et al. gives experiments between 0.1 and 2.0 MPa. The correlation was fitted to total
   holdup, with no measurement of the large bubbles.
+- 2026-12-22: said "What is not wrong is the shape", with Wilkinson's slope closer to the data than Eq. 19's. That rested on
+  the SF₆ markers at low velocity. Above 0.1 m/s the data give 0.61 <!-- claim: measured_slope_churn -->,
+  Wilkinson 0.51 <!-- claim: wilkinson_slope_churn --> and Eq. 19 0.58.
+- 2026-12-22: said the Reilly velocity curve in Figure 6 is inconsistent with Eq. 8 as printed, by about 20 %, without a cause. The curve is
+  the holdup of Eq. 8 times the small-bubble velocity of Wilkinson's Eq. 3. It was read again: Eq. 8 lies
+  -12 % <!-- claim: reilly_U_trans_vs_curve_helium_density --> (helium) and -23 % <!-- claim: reilly_U_trans_vs_curve_argon_density --> (argon) from it.

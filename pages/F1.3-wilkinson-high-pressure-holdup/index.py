@@ -35,10 +35,10 @@
 # **Wilkinson's correlation predicts the total gas holdup reasonably well, but not how the gas is divided over
 # small and large bubbles. In a 0.10 m column with tetradecane at atmospheric pressure, above 0.1 m/s, its total
 # is on average 1 % low for helium, 13 % low for air and 23 % low for argon. For air, however, it gives the small
-# bubbles a holdup of 0.003, where a gas voidage of 0.139 was measured between the large bubbles, and it gives the
-# large bubbles about 80 % too much. The two errors largely cancel in the total, the only holdup the correlation was
-# fitted to. For a reactor model that needs the split, use Reilly's transition equation with Krishna and
-# Ellenberger's Eq. 19, up to a gas density of about 6.5 kg/m³, where both are still inside the data behind them.**
+# bubbles a holdup of 0.003, where a gas voidage of 0.139 was measured between the large bubbles, and over the
+# large-bubble markers of all gases together it gives about 80 % too much. The two errors largely cancel in the total, the only holdup the correlation was
+# fitted to. For a reactor model that needs the split, in a pure liquid, use Reilly's transition equation with Krishna and
+# Ellenberger's Eq. 19; above 0.1 m/s their data go no further than argon, 1.83 kg/m³.**
 #
 # The numbers are computed below, on markers from two figures of Krishna and Ellenberger (1996).
 
@@ -1152,13 +1152,22 @@ print(f"   Eq. 8 as printed is {M1['reilly_U_trans_vs_curve_helium_density'] * 1
       f"{M1['reilly_U_trans_vs_curve_argon_density'] * 100:+.0f} % (argon) from the curve, the product at most "
       f"{M1['eq8_eps_times_eq3_V_vs_curve_max'] * 100:.1f} %.")
 print("   This page uses eq. 8 as printed.")
+_drawn_rho = {"air": 1.25, "argon": 1.78}    # densities at which the figure is drawn, read off its axis
+_prod = {g: er_ * float(wilkinson_transition(r)[1])
+         for g, r in _drawn_rho.items() for er_ in [float(reilly_transition(r)[0])]}
+print(f"   The figure draws air and argon at about {_drawn_rho['air']} and {_drawn_rho['argon']} kg/m3; there the "
+      f"product is {_prod['air']:.4f} and {_prod['argon']:.4f}, against {FIG6_CURVE_U[1]:.4f} and "
+      f"{FIG6_CURVE_U[2]:.4f} drawn, which accounts for most of the remaining difference.")
 
 print("\nA third reading: the ends of the two dashed Wilkinson curves in Fig. 11, which test")
-print("eqs. 3 and 4 with all their exponents:")
+print("eqs. 3 and 4 together:")
 print(f"   {'gas':>8}{'excess, m/s':>13}{'drawn':>9}{'computed':>10}")
 for g, ex_, e_ in FIG11_DASH:
     print(f"   {g:>8}{ex_:13.4f}{e_:9.4f}{float(wilkinson(ex_, GAS[g], excess_given=True)['eps_b']):10.4f}")
 print(f"   The largest difference is {M1['fig11_dashed_curve_max_dev'] * 100:.1f} %; the reading error is about 2 %.")
+print("   The computed values are " + ("all higher, by more than the reading error; the cause is not known."
+      if all(float(wilkinson(ex_, GAS[g], excess_given=True)['eps_b']) > e_ * 1.02 for g, ex_, e_ in FIG11_DASH)
+      else "not all higher than the drawn ends."))
 
 # %% [markdown]
 # ### 4. Against the Figure 11 markers: the large-bubble holdup
@@ -1658,7 +1667,7 @@ But at the *measured* excess velocity Eq. 2 does not enter at all, and the
 <<bias:+pct0>> on $\varepsilon_b$ belongs instead to **Eq. 4**: $V_b$ is
 <<short:pct0>> low on average over the points. $V_b$'s first term *is* Eq. 3's
 $V_{\mathrm{small}}$, but that is not too low: it is <<v3:.2f>> times the measured value
-at air, and the measured value in Eq. 4 would raise the bias to <<bias_v:+pct0>>.
+at air (<<v3b:.2f>> with the $(1-\varepsilon)$ factor of Eq. 8), and the measured value in Eq. 4 would raise the bias to <<bias_v:+pct0>>.
 $V_{\mathrm{small}}$ supplies <<fr:pct0>> of $V_b$ on average (<<fr_lo:pct0>> to
 <<fr_hi:pct0>>, and <<fr_first:pct0>> at the lowest excess velocity). The second term of
 Eq. 4 is the larger of the two at <<n2:d>> of the <<n:d>> points, above an excess
@@ -1708,7 +1717,8 @@ test it against.""",
     fr=M3["V_small_fraction_of_V_b_mean"], fr_lo=M3["V_small_fraction_of_V_b_min"],
     fr_hi=M3["V_small_fraction_of_V_b_max"], fr_first=M3["V_small_fraction_at_lowest_excess"],
     n2=M3["eq4_second_term_larger_points"], n=M3["n_points"], ex=M3["eq4_terms_equal_excess"],
-    v3=M3["eq3_V_small_over_measured_air"], bias_v=M3["bias_with_measured_V_small_air"],
+    v3=M3["eq3_V_small_over_measured_air"], v3b=M3["eq3_V_small_over_measured_air"] * (1 - FIG6_EPS_DF[1]),
+    bias_v=M3["bias_with_measured_V_small_air"],
     sc=M3["measured_slope_churn"], sce=M3["measured_slope_churn_se"], swc=M3["wilkinson_slope_churn"],
     t_he=M4["total_dev_fig5_helium"], t_air=M4["total_dev_fig5_air"], t_ar=M4["total_dev_fig5_argon"],
     k_he=M4["total_dev_fig5_eqs8_19_20_helium"], k_air=M4["total_dev_fig5_eqs8_19_20_air"],
@@ -1791,9 +1801,9 @@ print("extrapolations, drawn to show where they disagree, not to settle it.")
 #   reads back an exponent typed into the function being evaluated. Note too what
 #   the dimensional identity does *not* reach: an exponent applied to an already
 #   dimensionless group (0.757, −0.273, −0.077, 0.03, 0.077) stays dimensionless
-#   whatever its value. Those five numbers are tested by the dashed Wilkinson curves
+#   whatever its value. Those five numbers are checked only together, in one liquid, by the dashed Wilkinson curves
 #   of Figure 11, which the page reproduces to the few per cent printed in
-#   Validation 3.
+#   Validation 3. A small error in one of them, such as 0.04 for 0.03, would not show.
 # - **Wilkinson's full range of validity is not known here.** The abstract gives
 #   experiments between 0.1 and 2.0 MPa in two column sizes and "an average error of
 #   approximately 10%" for the gas holdup equation; the limits stated in the paper
@@ -1804,7 +1814,10 @@ print("extrapolations, drawn to show where they disagree, not to settle it.")
 # - The measurements used are the markers of Figures 5 and 11: one liquid, four gases
 #   and one 0.10 m column with a sintered glass plate. That is outside the condition
 #   (at least 0.15 m) for which holdup is taken as independent of the diameter, so the
-#   large-bubble bias is not shown here for wider columns. Krishna and Ellenberger also
+#   page's markers cannot show the effect of diameter. The bias is not smaller in wider
+#   columns: Figure 7 of the source (p. 2632, not digitised here) shows measured large-bubble
+#   holdups at 0.19, 0.38 and 0.63 m that fall further below Wilkinson's curve as the column
+#   gets wider. Krishna and Ellenberger also
 #   find that the dense-phase voidage depends on the distributor. The gas labels of Figure 11 are unreliable, so all markers are evaluated at air
 #   density and the resulting bias is quoted with its four-gas span. The
 #   liquid-property and diameter behaviour is discussed and not tested; those are
@@ -1854,8 +1867,10 @@ print("extrapolations, drawn to show where they disagree, not to settle it.")
 # SF₆ density the honest answer is that this source does not settle the question.
 #
 # **Which holdup correlation to use.** For $U > 0.1$ m/s, dispersion heights
-# above 1 m and gas densities up to 6.7 kg/m³, the range of its data, Eq. 19 with
-# Eq. 8 (and Eq. 20 for the total). For higher densities the authors write that their
+# above 1 m, Eq. 19 with Eq. 8 (and Eq. 20 for the total). The authors state it for gas
+# densities up to 6.7 kg/m³, but their SF₆ runs stop at 0.075 m/s (Table 1), so above
+# 0.1 m/s the data end at argon, 1.83 kg/m³. For liquid mixtures such as paraffin oil
+# Eq. 8 is too low as well (p. 2630). For higher densities the authors write that their
 # conclusion "needs to be tested". See [`F1.4`](../F1.4-krishna-ellenberger-holdup/), which tests
 # it against these same markers. If only the total holdup is needed, Wilkinson's
 # correlation is usable at the conditions of Validation 5, with the deviations printed
@@ -1894,7 +1909,6 @@ claims.says("-0.13", "total_dev_fig5_air")
 claims.says("-0.23", "total_dev_fig5_argon")
 claims.says("0.003", "eps_trans_wilkinson_air_tetradecane")
 claims.says("0.8", "churn_eps_b_dev")
-claims.says("6.5", "rho_G_where_reilly_reaches_0p32")
 # Claims: prints every registered number, writes agreement.json for CI, and
 # raises when a claim fails its own check or has no break row.
 claims.report();   # the semicolon keeps the notebook from echoing the payload

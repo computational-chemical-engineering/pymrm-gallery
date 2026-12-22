@@ -603,9 +603,6 @@
     ],
     "churn_eps_b_dev": [
       "0.8"
-    ],
-    "rho_G_where_reilly_reaches_0p32": [
-      "6.5"
     ]
   },
   "breaks": {

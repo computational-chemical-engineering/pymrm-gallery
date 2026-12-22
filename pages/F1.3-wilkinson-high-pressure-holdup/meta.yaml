@@ -23,10 +23,10 @@ datasets:
   - krishna-ellenberger-1996-parameters.csv   # loaded cross-page from F1.4
 
 validation:
-  - dimensional identity - 4 of the 4 groups of eqs. 3 and 4 come out exactly dimensionless by exponent arithmetic on (kg, m, s), while the 3 groups of the transition equations of Wilkinson (eq. 2) and Reilly (eq. 8) do not, so their constants carry units; the source's own Notation list on its page 2634 declares sigma in N/m, mu_L in Pa s and rho_G in kg/m3, so SI is the paper's stated convention rather than an inference. The identity constrains exponents INSIDE the groups only - an exponent on an already dimensionless group (0.757, -0.273, -0.077, 0.03, 0.077) is unconstrained by it and is tested by the dashed Wilkinson curves of Figure 11 instead
+  - dimensional identity - 4 of the 4 groups of eqs. 3 and 4 come out exactly dimensionless by exponent arithmetic on (kg, m, s), while the 3 groups of the transition equations of Wilkinson (eq. 2) and Reilly (eq. 8) do not, so their constants carry units; the source's own Notation list on its page 2634 declares sigma in N/m, mu_L in Pa s and rho_G in kg/m3, so SI is the paper's stated convention rather than an inference. The identity constrains exponents INSIDE the groups only - an exponent on an already dimensionless group (0.757, -0.273, -0.077, 0.03, 0.077) is unconstrained by it and is checked only together with the other exponents, in one liquid, by the dashed Wilkinson curves of Figure 11 instead
   - continuity identity - eps_b -> (U - U_trans)/V_small and eps -> eps_trans as U -> U_trans, so eq. 4's first term is exactly eq. 3's V_small and the correlation is C1 across its own regime boundary. This is a structural identity and NOT a transcription check, because the exponent 0.757 is an input to the arithmetic
   - monotonicity and invertibility of eps_b(U), with every inverse solve done by pymrm.checks.find_roots on a physical range that must return exactly one root, and eps < 1 over the whole useful range (eps = 1 only at U = 12.2 m/s)
-  - reproduction of the authors' own computed lines, on two different figures - on Figure 4's LOGARITHMIC axes eq. 2 gives 0.0102 for air-water and 0.0028 for air-tetradecane, matching where the authors draw their own evaluation (one significant figure, no coordinates extracted); on Figure 6's LINEAR axes eq. 8 reproduces (0.057 and 0.174 against lines read at 0.057 and 0.171 at rho_G = 0.18 and 1.83) and Wilkinson's curves rise to about 0.0071 and 0.0018 m/s at argon where eqs. 2 and 3 give 0.0074 and 0.0018 m/s; on Figure 11 the ends of the two dashed Wilkinson curves are reproduced to 5.5 %, which tests every exponent of eqs. 3 and 4. Labelled reproduction, not validation. The Reilly curve drawn in Figure 6's velocity panel is the eps_trans of eq. 8 times the V_small of Wilkinson's eq. 3 (reproduced to 1.7 %), not the U_trans of eq. 8 as printed, which lies 12 % (helium) and 23 % (argon) below it
+  - reproduction of the authors' own computed lines, on two different figures - on Figure 4's LOGARITHMIC axes eq. 2 gives 0.0102 for air-water and 0.0028 for air-tetradecane, matching where the authors draw their own evaluation (one significant figure, no coordinates extracted); on Figure 6's LINEAR axes eq. 8 reproduces (0.057 and 0.174 against lines read at 0.057 and 0.171 at rho_G = 0.18 and 1.83) and Wilkinson's curves rise to about 0.0071 and 0.0018 m/s at argon where eqs. 2 and 3 give 0.0074 and 0.0018 m/s; on Figure 11 the ends of the two dashed Wilkinson curves are reproduced to 5.5 %, which checks the exponents of eqs. 3 and 4 only together, in one liquid, so a small error in one of them, such as 0.04 for 0.03, would not show. Labelled reproduction, not validation. The Reilly curve drawn in Figure 6's velocity panel is the eps_trans of eq. 8 times the V_small of Wilkinson's eq. 3 (reproduced to 1.7 %), not the U_trans of eq. 8 as printed, which lies 12 % (helium) and 23 % (argon) below it
   - measurement - the 63 digitised Figure 11 markers, giving Wilkinson a mean absolute deviation of 63.9 % with a bias of +63.9 % at air density, +46.8 % to +79.4 % across the four gases, and a power-law slope above U = 0.1 m/s of 0.51 against the data's 0.61 +- 0.05. Evaluated end to end from a physical velocity instead of at the plotted abscissa, the bias at air is +106 % (+99 % with the U_df read off Figure 6), so the abscissa convention matters at the small excess velocities of the markers (up to a factor 2.4 in eps_b) although it is worth at most 15 % at 0.15 and 0.30 m/s
   - measurement - the total holdup of Figure 5 for helium, air and argon above 0.1 m/s (63 markers), run from the superficial velocity alone - mean deviation -1 % (helium), -13 % (air) and -23 % (argon) for Wilkinson, and -12 %, -4 % and -9 % for eqs. 8, 19 and 20
   - break table - 44 injected defects (a published constant mistyped, or an input changed) and 2 control rows, every claim but one structural identity failed by at least one row, and no control row fails a claim
@@ -103,8 +103,9 @@ caveats: >
   authors' own plotted lines on Figures 4, 6 and 11 - NOT the C1 continuity check,
   which is structural and labelled as such on the page. The dimensional identity
   also does not reach an exponent applied to an already dimensionless group
-  (0.757, -0.273, -0.077, 0.03, 0.077); those five numbers are tested
-  by the dashed Wilkinson curves of Figure 11. Wilkinson's full range of validity was
+  (0.757, -0.273, -0.077, 0.03, 0.077); those five numbers are checked
+  only together, in one liquid, by the dashed Wilkinson curves of Figure 11, so a small error
+  in one of them would not show. Wilkinson's full range of validity was
   not read: the abstract gives 0.1 to 2.0 MPa, two column sizes and an average error
   of about 10 % on the gas holdup equation. Every statement about where eq. 2 behaves is a statement about the formula, not
   a quotation of its authors, and 14 kg/m3 is only where eq. 2 crosses a FIXED
@@ -117,8 +118,9 @@ caveats: >
   digitised for this page (tier 4), and the 63 Figure 11 markers - one 0.10 m column
   with a sintered glass plate, one liquid, four gases. Holdup is commonly taken as
   independent of the diameter only from 0.15 m on (Zahradnik et al. 1997, p. 3818,
-  citing Wilkinson et al.), in the heterogeneous regime, so the large-bubble bias is
-  not shown here for wider columns. The Figure 11 markers are loaded cross-page from F1.4, whose maintainer
+  citing Wilkinson et al.), in the heterogeneous regime, so the markers cannot show the
+  effect of diameter. The bias is not smaller in wider columns: Figure 7 of the source (p. 2632, not digitised here) shows
+  measured large-bubble holdups at 0.19, 0.38 and 0.63 m that fall further below Wilkinson's curve as the column gets wider. The Figure 11 markers are loaded cross-page from F1.4, whose maintainer
   review found the marker positions trustworthy and the gas labels not, so no test
   on those rows depends on series identity. The liquid-property and column-diameter
   behaviour is discussed and not tested; those are Figures 7 and 9 and neither is

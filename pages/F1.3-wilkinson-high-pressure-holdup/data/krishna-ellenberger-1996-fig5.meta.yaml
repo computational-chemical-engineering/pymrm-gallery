@@ -35,7 +35,11 @@ acquisition:
   estimated_error: >
     About +/- 0.001 m/s in U and +/- 0.003 in the holdup for a separate marker
     (4 px); about +/- 0.005 in the holdup for the air markers between 0.12 and
-    0.17 m/s, where squares coincide and are recorded once.
+    0.17 m/s, where squares coincide and are recorded once. A helium triangle at
+    U = 0.1006 m/s, holdup 0.170, is left out; with it the helium mean deviation of the
+    total would be about -1.6 %. The same air markers lie at about 3.4 % higher U in
+    Figure 3 of the source; this shifts the mean deviation of the total by about 1.5
+    percentage points.
 
 validation:
   second_reading: >
