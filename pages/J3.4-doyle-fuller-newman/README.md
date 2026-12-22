@@ -4,11 +4,24 @@ The 1993 pseudo-two-dimensional cell model that every physics-based lithium-ion
 battery model descends from, rebuilt in pymrm from the paper, including the one
 transport property the paper never prints.
 
+**Solved from the printed equations, with a constant conductivity recovered from
+the paper's own dimensionless groups and nothing fitted, the model follows the
+paper's four discharge curves with a mean absolute deviation of 25.5 <!-- claim: discharge_pooled_mad_mV -->
+mV. It loses too much voltage on discharge and on charge, and at the same current
+density about 3 <!-- claim: charge_to_discharge_bias_I10 --> times as much on charge. The cause is not
+identified: a doubled conductivity (8.5 <!-- claim: alt_kappa_x2_mad_mV --> mV) and a tenfold
+exchange current density at the lithium (7.7 <!-- claim: alt_i01_x10_mad_mV --> mV) fit the
+discharge curves about equally well, and the paper's numbers allow neither. Eq. 5 as the
+paper prints it, with half the concentration term that thermodynamics requires
+for this salt, comes closer on discharge and on charge, so the published curves
+may have been computed with it. Those curves are simulations, so none of this is
+a test against experiment.**
+
 - **Structures:** `S8` (coupled multi-phase transport with electroneutrality),
   `S10` (porous electrode with a distributed interfacial reaction)
 - **Reference:** Doyle, Fuller & Newman (1993), *J. Electrochem. Soc.* **140**(6)
   1526–1533, doi:10.1149/1.2221597
-- **Runtime:** about 4 minutes
+- **Runtime:** about 5 minutes
 
 ## Provenance: tier 6, not experimental
 
@@ -79,8 +92,21 @@ It is recovered by inverting the paper's own Eqs. 28 and 29, which contain
 (1/κ + 1/σ) and whose values the paper prints. The two routes give
 κ_eff = 7.97e-3 <!-- claim: kappa_eff_from_eq28 --> and 6.72e-3 <!-- claim: kappa_eff_from_eq29 --> S/m, 18.7 <!-- claim: kappa_route_spread_pct -->
 % apart, and both put σ/κ at the paper's order of magnitude. What cannot be
-recovered is the *concentration dependence*, and the opposite biases on charge and
-discharge are where that most likely shows.
+recovered is the *concentration dependence*. The paper places the conductivity
+maximum near the initial concentration, so its κ(*c*) would increase the
+polarisation, not remove the deviation.
+
+## The deviation has no identified cause
+
+The deviation follows the sign of the current, as ohmic, kinetic and concentration
+overpotentials all do. One missing series resistance would act equally on charge
+and discharge, and the bias on charge is the larger by the factor in the opening.
+Doubling κ or raising the lithium exchange current density tenfold brings the
+discharge curves to the deviations given there, but leaves a charge bias of
+38.5 <!-- claim: alt_kappa_x2_charge_bias_mV --> and 31.0 <!-- claim: alt_i01_x10_charge_bias_mV --> mV. The curves do not
+separate the two. The deviation is not uniform along a curve either: every `1.9 V`
+crossing comes early, but at `1.7 V` the model is late on 2 <!-- claim: u17_beyond_figure_count -->
+of the three curves drawn that far.
 
 ## Two ambiguities in the printed model
 
@@ -94,23 +120,48 @@ discharge are where that most likely shows.
 2. **A missing factor ν = 2 in Eq. 5.** As printed, the coefficient of ∇ln c is
    half what a 1:1 salt requires: at zero current the equation must reproduce the
    emf of a lithium concentration cell, which is (2RT/F)∫(1−t⁰₊)dln c. The page
-   uses the corrected form. **Figure 2 does not settle this one**: the printed
-   version gives a smaller mean deviation (18.2 <!-- claim: nu1_mad_mV --> against
-   25.5 <!-- claim: discharge_pooled_mad_mV --> mV) but puts every
-   transport-limited crossing late, by 0.026 <!-- claim: nu1_u19_bias --> on
-   average, where the corrected form puts them early. The two bracket the
-   published curves at every current.
+   uses the corrected form because the identity requires it, not because the
+   figure does. **Figure 2 leans towards the printed factor**: it gives a smaller
+   deviation on discharge (18.2 <!-- claim: nu1_mad_mV --> against
+   25.5 <!-- claim: discharge_pooled_mad_mV --> mV) and on charge (21.7 <!-- claim: nu1_mad_charge_mV -->
+   against 65.1 <!-- claim: mad_charge_mV --> mV), and a utilisation at a porosity of `0.60` of
+   0.966 <!-- claim: nu1_u_at_porosity_060 --> against 0.928 <!-- claim: u_at_porosity_060 -->, where the paper
+   states `0.97`. Against it: it puts the `1.9 V` crossings late, by
+   0.026 <!-- claim: nu1_u19_bias --> on average, and the `1.7 V` cutoff at
+   0.892 <!-- claim: nu1_u_at_cutoff_I10 -->, where the paper states `0.84` and the corrected form
+   gives 0.831 <!-- claim: u_at_cutoff_I10 -->. The two bracket the published `1.9 V` crossings at
+   every discharge current; on charge both are over-polarised, the printed version
+   by a third as much (bias 21.3 <!-- claim: nu1_charge_bias_mV --> against 64.9 <!-- claim: charge_bias_mV -->
+   mV). The published curves may therefore have been computed with Eq. 5 as
+   printed. That is an inference; the paper does not say it.
 
 ## What the page adds
 
 The porosity optimisation the paper reports in one sentence, swept over the
 window it discusses and refined by a bounded maximisation: the maximum lies at a
-porosity of 0.591 <!-- claim: porosity_optimum -->, just below the paper's, and
-it is flat, with the loss above the optimum the larger at equal distance,
+porosity of 0.591 <!-- claim: porosity_optimum -->, equal to the paper's `0.60`
+within the flatness of the maximum, with the loss above the optimum the larger at equal distance,
 0.0216 <!-- claim: loss_above_015 --> against 0.0163 <!-- claim: loss_below_015 --> at `0.15`. No new physics: the model is theirs, unchanged.
 
 ## Corrections
 
+- 2026-12-22: gave the opposite biases on charge and discharge as "the
+  signature of a series resistance, not of the kinetics or the open-circuit
+  potential", and the constant conductivity as the likely reason. The sign excludes only the
+  open-circuit potential. The bias at the same current density is 3.0 <!-- claim: charge_to_discharge_bias_I10 -->
+  times as large on charge, which no single series resistance gives, and a κ(*c*)
+  with its maximum near the initial concentration would increase the deviation. No
+  cause is identified.
+- 2026-12-22: printed the salt flux with the coefficient "\epsilon D_{\rm eff}", as if it
+  were Table I's. Table I prints `εD`, and the equation solved on the page has
+  `D_eff = Dε^0.5` with no further `ε`. The computed results always had this form.
+- 2026-12-22: took the 10 s curve of Fig. 4 to start at `1100 mol/m³`. It meets the axis
+  at `1110` to `1113 mol/m³`, where the model agrees with it, so the model is beyond
+  the reading at 3 <!-- claim: fig4_beyond_reading_count --> of the five times.
+- 2026-12-22: gave the matrix ohmic drop added to the cell potential as
+  "$I\delta_c/2\sigma$". For a uniform reaction, averaged over the electrode, it is
+  `Iδ_c/3σ`. The difference is tens of nanovolts at the matrix conductivity of
+  Table II, so no printed number moves.
 - 2026-11-04: said of the short-time check "Mean 7.7 mol/m3 over five times, no
   conductivity in it and nothing fitted". The model value was read at the centre
   of the first cell, which sits 5.8 <!-- claim: short_time_first_cell_offset_mean -->
@@ -121,7 +172,7 @@ it is flat, with the loss above the optimum the larger at equal distance,
 - 2026-11-04: listed the paper's side of the short-time comparison as "Fig. 4 to ±5",
   a hand read's precision, as if model and figure agreed to it. The model's face
   value differs from that read by up to 15.7 <!-- claim: fig4_dev_max --> mol/m³,
-  beyond the reading at 4 <!-- claim: fig4_beyond_reading_count --> of the five times.
+  beyond the reading at 3 <!-- claim: fig4_beyond_reading_count --> of the five times.
 - 2026-11-04: said "The porosity optimum is found at 0.60, exactly where the paper
   puts it". That was the largest node of a scan in steps of `0.05`; the maximum,
   refined by a bounded maximisation, is at 0.591 <!-- claim: porosity_optimum -->.
