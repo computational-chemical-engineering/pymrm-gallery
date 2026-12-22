@@ -120,7 +120,7 @@ The cell converges to it slowly in grid and step:
 for *t* → 0 is known: (*RT*/*F*) *I*/(*a*δ_c *i*₀) ν coth ν =
 2.01 <!-- claim: eta_front_start_I10_mV --> mV, a margin of
 7.9 <!-- claim: margin_start_1pct --> times to the 1 % threshold, with ν of Doyle's
-Eq. 29 and uniform concentrations. After `10 s` the peak stays at or below
+Eq. 29 and uniform concentrations. After `10 s` the largest value of the peak is
 0.146 <!-- claim: sustained_peak_eta_mV --> mV on the production grid.
 
 The foil's place depends on `α_a = α_c = 0.5`, which Table II marks as having no
