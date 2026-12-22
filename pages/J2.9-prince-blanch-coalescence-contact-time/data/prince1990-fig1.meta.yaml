@@ -1,0 +1,34 @@
+dataset_id: prince1990-fig1
+title: 'Fig. 1 of Prince and Blanch (1990): coalescence and break-up rate against bubble volume'
+status: complete
+source:
+  authors:
+  - Prince, M. J.
+  - Blanch, H. W.
+  year: 1990
+  title: Bubble coalescence and break-up in air-sparged bubble columns
+  container: AIChE Journal 36(10), 1485-1499
+  doi: 10.1002/aic.690361004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 1, journal page 1491 (PDF page 7)
+  tool: poppler pdftoppm 300 ppi (native 1-bit scan) + digitise_prince.py (numpy, pillow)
+  procedure: 'Axes from straight lines through the printed tick marks. The curves are polylines with nodes at the eight class volumes; each node is the mean of the line fits to its two segments. No model value was used.'
+  resolution: '1 px = 0.00053 1/(cm3 s)'
+  operator: 'Claude Opus 5.6 (assisted), plan agent; the script digitise_prince.py is kept outside the repository'
+  date: '2026-12-22'
+  estimated_error: '+-0.0009 1/(cm3 s) (two segments differ by at most this at a node; 1 px = 0.00053)'
+  completeness: 'all eight nodes of both curves; the first break-up node lies on the axis'
+conditions: 'MODEL curves of the paper, not measurements: distilled water, 27 cm column, 2 m liquid, superficial gas velocity 3.5 cm/s (p. 1491). Size fractions, gas hold-up and water properties are not printed.'
+columns:
+- name: V_cm3
+  unit: cm3
+  description: 'bubble volume, class centre'
+- name: coalescence_1_cm3_s
+  unit: 1/(cm3 s)
+  description: 'dashed curve, Event/cc/second'
+- name: breakup_1_cm3_s
+  unit: 1/(cm3 s)
+  description: 'solid curve, Event/cc/second'

@@ -1,0 +1,49 @@
+dataset_id: mcgraw-1997-table1
+title: "Table 1 of McGraw (1997): moments of the t = 0 distribution and their three-point quadrature (a_n, b_n, r_n, w_n)"
+status: complete
+
+source:
+  authors: ["McGraw, R."]
+  year: 1997
+  title: "Description of aerosol dynamics by the quadrature method of moments"
+  container: "Aerosol Science and Technology 27(2), 255-265"
+  doi: "10.1080/02786829708965471"
+  access: >
+    Scanned journal PDF held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (printed numbers transcribed; no table image is reproduced)"
+
+provenance_tier:
+  tier: 6
+  note: "the paper's own printed numbers, transcribed from the page image"
+
+acquisition:
+  method: transcribed
+  resolution: "as printed: six significant digits (mu_n, r_n, w_n), five or six (a_n, b_n)"
+  figure: "Table 1, journal page 264"
+  tool: "poppler pdftoppm at 300 ppi, read by eye; every digit read twice on separate crops"
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar brought to the repository schema by the builder"
+  date: 2026-12-21
+  estimated_error: "none beyond the printed rounding (half a unit in the last printed digit)"
+  completeness: "all 6 rows and 6 columns as printed; empty cells are empty in the table"
+
+conditions: >
+  Initial distribution f = a r^2 exp(-b r), a = 0.108 um^-3 cm^-3, b = 0.6 um^-1 (Eq. 11), moments
+  normalised (mu_0 = 1). Rows n = 1..3 of columns r_n and w_n are the abscissas and weights of the
+  three nodes; a_n and b_n are the Jacobi-matrix elements of Eqs. A7 and A9. Columns 3-6 are
+  reproduced to every printed digit by the PD algorithm (Eq. A5 corrected, see the page) applied
+  to the printed column 2 taken as exact; the exact moments 5, 100/3, 2500/9, ... reproduce only
+  2 of the 11 entries.
+
+columns:
+  - {name: n, unit: "-", description: "row index of Table 1"}
+  - {name: mu_n_t0, unit: "um^n (number normalised)", description: "moment of order n at t = 0, as printed"}
+  - {name: a_n, unit: "um", description: "diagonal element of the Jacobi matrix, as printed"}
+  - {name: b_n, unit: "um", description: "off-diagonal element (positive root of b_n^2), as printed"}
+  - {name: r_n, unit: "um", description: "quadrature abscissa (node radius), as printed"}
+  - {name: w_n, unit: "-", description: "quadrature weight (number fraction), as printed"}
+use: >
+  Table 1 reproduced by the PD algorithm from its printed column 2 (R1, C1-C3); the printed nodes and weights start the reading-A2 run (R3).
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

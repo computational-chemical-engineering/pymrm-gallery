@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (constants, Eqs. 27 to 29 at the printed conditions, limits, extremes and the breakage balance)"
+status: complete
+source:
+  authors: ["Luo, H.", "Svendsen, H. F."]
+  year: 1996
+  title: "Theoretical model for drop and bubble breakup in turbulent dispersions"
+  container: "AIChE Journal 42(5), 1225-1233"
+  doi: 10.1002/aic.690420505
+  access: >
+    The equations are those of the paper: Eqs. 9-26 (pp. 1227-1229), Eq. 27 (p. 1229), Eqs. 28 and 29
+    (p. 1230). The asymptotes, the large-bubble limit and the breakage balance are the page's own, not
+    the paper's. The values are computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j28_check_values.py (numpy and scipy: eddy integral by panel Gauss-Legendre in xi^(1/6), total rate with the order of integration swapped, scipy quad for the limit shape, brentq and minimize_scalar, adjoint Volterra equation by Chebyshev collocation, with the incomplete gamma form of the kernel (j28_fv_route.py); no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "none beyond floating point for the closed-form and quadrature rows; rows at rtol 1e-6 to 1e-3 are finite differences, the balance and the places of extremes"
+conditions: >
+  Air-water with water at 25 C (sigma 0.0720 N/m, density 997 kg/m3, kinematic viscosity 0.893e-6 m2/s,
+  CHOSEN) at 3 and 6 mm and 0.5, 1 and 13.3 m2/s3, with lambda_min/lambda_d = 0, 11.4 and 31.4; oil-water
+  (0.05 N/m, printed) at 1 m2/s3, 0.10 to 0.38 mm; balance with 6 mm feed at 1 m2/s3, residence time 1, 2
+  and 10 s (CHOSEN).
+notes: "186 rows; the script's output, unchanged."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

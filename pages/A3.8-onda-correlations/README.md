@@ -89,7 +89,6 @@ identity and the exponent window are `sympy` and `numpy` and owe pymrm nothing.
 - **No figure digitisation.** Figs. 1, 2, 3 and 7 are scatter plots of the fits,
   Fig. 8 is `Z_cal` against `Z_act`, Fig. 9 the resistance split for distillation.
 - **No comparison with A3.9 (Billet-Schultes) or A3.10 (Rocha-Bravo-Fair).**
-  Neither source is on disk.
 - **The illustrative absorber is not Onda's.** Air and water at 25 °C are
   standard-table properties; `sigma_c/sigma = 0.85`, `m = 1` and the `95 %` duty are
   page choices. The geometry, `a_t D_p = 6(1-eps) = 3.4` for spheres (page 58), is

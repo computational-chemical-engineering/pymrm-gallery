@@ -1,0 +1,33 @@
+dataset_id: rocha-1993-table3-conditions
+title: "Distillation conditions for the pressure drop tests (Table III)"
+status: complete
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  table: "Table III, journal page 648"
+  resolution: "typed from the page image at 300 ppi, digit by digit"
+  operator: builder (Claude Opus 5.6, assisted)
+  date: 2026-12-22
+  estimated_error: "half a unit of the last printed digit"
+conditions: >
+  Cyclohexane/n-heptane at total reflux.
+notes: >
+  All cells of the table.
+columns:
+  - {name: pressure_bar, unit: "bar", description: "column pressure"}
+  - {name: rho_g_kg_m3, unit: "kg/m3", description: "vapour density"}
+  - {name: rho_L_kg_m3, unit: "kg/m3", description: "liquid density"}
+  - {name: mu_g_mPa_s, unit: "mPa s", description: "vapour viscosity"}
+  - {name: mu_L_mPa_s, unit: "mPa s", description: "liquid viscosity"}
+  - {name: sigma_N_m, unit: "N/m", description: "surface tension"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

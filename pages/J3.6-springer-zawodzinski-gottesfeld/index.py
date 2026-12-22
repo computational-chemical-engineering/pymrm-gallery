@@ -983,7 +983,7 @@ print(f"\n{len(by_row)} rows recorded, {len(CRASH)} crashed; {len(_caught)} of "
 # - Read Eqs. 23 and 24 with the drag counted once, and state $\rho_{dry}/M_m$ and the
 #   thickness convention: they move $R_{mem}$ by more than the printed precision.
 # - Related pages: `J3.4` (Doyle-Fuller-Newman), `J3.5` (single particle models), `J3.2`
-#   (Nernst-Planck), `J3.7` (Bernardi-Verbrugge, planned), `B1.1` (nonlinear diffusion).
+#   (Nernst-Planck), `J3.7` (Bernardi-Verbrugge), `B1.1` (nonlinear diffusion).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

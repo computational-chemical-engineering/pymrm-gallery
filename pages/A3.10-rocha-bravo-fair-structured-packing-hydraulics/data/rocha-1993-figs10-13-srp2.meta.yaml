@@ -1,0 +1,44 @@
+dataset_id: rocha-1993-figs10-13-srp2
+title: "Calculated pressure drops (SRP II), Figs. 10 to 13, distillation"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi bilevel scan; 1 px is about 1 % in either coordinate"
+  figure: "Figures 10, 11 (p. 649), 12 and 13 (p. 650), plus signs"
+  tool: >
+    poppler pdftoppm and the planner's script digitise_figs7_13.py (numpy, scipy.ndimage), kept in the build notes
+    (gallery-sweep-notes/a310_data/), not in the repository
+  procedure: >
+    Page scan at its native 300 ppi (pdftoppm); ink is grey below 128. Each panel frame is located from its longest
+    dark rows and columns at both ends of every side and mapped bilinearly to the log-log axes (frame = axis limits). Plus signs are the components left by an erosion with a 17 px cross; crossings of open symbols were removed by eye. Where a filled circle covers the centre, it was read by hand from the visible arms on a 3x crop (read = hand, 7 of 87).
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: 2026-12-22
+  estimated_error: "about 2 to 3 % in pressure drop (hand reads about 5 %), 1 % in F_s"
+  completeness: "all plus signs that could be separated"
+conditions: >
+  Cyclohexane/n-heptane at total reflux, Table III. MODEL OUTPUT of the authors (SRP II = present work). Fig. 10 calls the packing Gempak 2AL, Table IV Gempak 2A.
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: packing, unit: "-", description: "packing as named in the figure"}
+  - {name: pressure_bar, unit: "bar", description: "column pressure"}
+  - {name: F_s_read, unit: "(m/s)(kg/m3)^0.5", description: "abscissa as read"}
+  - {name: dPdZ_read_Pa_m, unit: "Pa/m", description: "pressure drop as read"}
+  - {name: kind, unit: "-", description: "regular, or flagged for markers near 1000 and 2000 Pa/m"}
+  - {name: read, unit: "-", description: "auto or hand"}
+use: >
+  Level, recovered angle and flood cells in distillation (R3).
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

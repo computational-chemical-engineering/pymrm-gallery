@@ -1,0 +1,65 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: A2.9
+slug: baldyga-bourne-engulfment
+title: "Baldyga and Bourne (1989): micromixing-limited selectivity from engulfment alone"
+section: A
+status: published
+tier: T1
+priority: P2
+structures: [S1]
+phases: [liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Baldyga, J.", "Bourne, J. R."]
+  year: 1989
+  title: "Simplification of micromixing calculations. I. Derivation and application of new model"
+  container: "The Chemical Engineering Journal 42, 83-92"
+  doi: "10.1016/0300-9467(89)85002-6"
+  note: >
+    Read from the page images, both parts in full. Part II: "Simplification of micromixing calculations. II. New
+    applications", The Chemical Engineering Journal 42, 93-101, doi 10.1016/0300-9467(89)85003-8. The scans do not
+    print the DOIs. The closed form of one feed part, the limit of many parts and the slopes for a slow second
+    reaction are the page's own. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Baldyga, J.", "Bourne, J. R."]
+    year: 1984
+    container: "Chem. Eng. Commun. 28, 243 and 259, as cited by Baldyga and Bourne (1989)"
+    note: "Not on disk; cited by the paper for the EDD model."
+  - authors: ["Bourne, J. R.", "Gablinger, H.", "Ravindranath, K."]
+    year: 1988
+    container: "Chem. Eng. Sci. 43, 1941, as cited by Baldyga and Bourne (1989)"
+    note: "Not on disk; cited by the paper for the pH model."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 138
+datasets:
+  - baldyga-bourne-1989-printed-results.csv
+  - baldyga-bourne-1989-table4-edd-e.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (scipy in the age T with an event, no page code) agrees within its rtol before the first result"
+  - "the zone volume of one feed part against a closed form in Kummer functions"
+  - "the equation for many feed parts against extrapolation of the march in the feed"
+  - "the steady stirred tank from a root and from pymrm newton against a long march"
+  - "closed-form slopes for a slow second reaction, met in proportion to Da by the three reactors"
+  - "each claim that is not structural has a break row that moves it"
+
+adds: >
+  Nothing to the physics: this is a scipy page. pymrm supplies newton with NumJac for the steady tank with four
+  reactions, checks.observed_orders and checks.find_roots.
+
+agreement: >
+  With the reaction constants the papers print, and four steps they leave open read as in R3, the engulfment model reproduces 126 of the 130 printed results that can be recomputed to within one unit of the last digit, and 107 of them round to the print. The values are printed on the page and checked by CI.
+
+caveats: >
+  The "data" are model results of the authors, not measurements; the papers make no specific comparison with experiment.
+  The diffusion model that the E model simplifies and the pH constants are not printed, so the condition on the Schmidt
+  number and Part I Tables 1 and 3 to 7 are not tested. The ranking of reactors is a scan with a CHOSEN grid. Whether 20 feed
+  parts stay inside the authors' analytical error depends on the volume ratio a, on the number of parts taken as the reference, and on that error, which the papers give as "about".

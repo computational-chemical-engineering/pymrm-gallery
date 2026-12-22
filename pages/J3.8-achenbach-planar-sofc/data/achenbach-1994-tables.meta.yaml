@@ -1,0 +1,32 @@
+dataset_id: achenbach-1994-tables
+title: 'Tables 1 and 2 of Achenbach (1994) as printed'
+status: complete
+source:
+  authors: ["Achenbach, E."]
+  year: 1994
+  title: Three-dimensional and time-dependent simulation of a planar solid oxide fuel cell stack
+  container: Journal of Power Sources 49, 333-348
+  doi: 10.1016/0378-7753(93)01833-4
+  pages: 'Table 1 p. 340, Table 2 p. 342 (journal page = PDF page + 332)'
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted)
+provenance_tier:
+  tier: 6
+  note: Results of the paper's own simulation (Table 1 inlet column and the load are its inputs), not measurements.
+acquisition:
+  method: table
+  tool: transcribed from page images (pdftoppm, 300 ppi)
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+  estimated_error: half a unit of the last printed digit; no uncertainty is printed
+conditions: >
+  Adiabatic cell, 100 mm x 100 mm active area in a 130 mm x 130 mm cell, 300 mA/cm2, inlets 900 degC, 1 bar,
+  fuel utilisation 85 %, air ratio 7. Table 1 is the reference cell (cross-flow).
+notes: Values are kept as printed strings, so that half a unit of the last digit can be taken.
+columns:
+- {name: table, unit: '-', description: table number}
+- {name: column, unit: '-', description: 'inlet or outlet (Table 1); cross, co or counter (Table 2)'}
+- {name: quantity, unit: '-', description: 'quantity; Tsmax, Tsmin solid temperature, Taout mean air outlet, grad largest temperature gradient, dj current density maximum minus minimum'}
+- {name: value, unit: see unit, description: as printed}
+- {name: unit, unit: '-', description: unit as printed}
+redistribution_basis: Facts (numbers) from published tables.

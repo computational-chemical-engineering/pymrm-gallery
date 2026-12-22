@@ -1,0 +1,43 @@
+dataset_id: rocha-1993-flood-cells
+title: "Last regular and first flagged gas load of the calculated series, Figs. 7 to 9"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi bilevel scan; 1 px is about 1 % in either coordinate"
+  figure: "Figures 7 (p. 647), 8 and 9 (p. 648), filled markers"
+  tool: >
+    poppler pdftoppm and the planner's script digitise_figs7_13.py (numpy, scipy.ndimage), kept in the build notes
+    (gallery-sweep-notes/a310_data/), not in the repository
+  procedure: >
+    Page scan at its native 300 ppi (pdftoppm); ink is grey below 128. Each panel frame is located from its longest
+    dark rows and columns at both ends of every side and mapped bilinearly to the log-log axes (frame = axis limits). Taken from the files of Figs. 7 to 9 on the F_s grid of the figure. Where markers merge (Flexipac 3 and Gempak 1A at 0.007 m/s) the last regular marker was read by eye on a 3x crop.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: 2026-12-22
+  estimated_error: "exact on the F_s grid of the figure"
+  completeness: "14 series of Figs. 7 and 8 and two of Fig. 9 that repeat none of them"
+conditions: >
+  Air/water at atmospheric pressure. The 16 series are 10 distinct model curves, because Flexipac 1, 2, 3 and Gempak 4A, 2A, 1A share S and void fraction.
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: packing, unit: "-", description: "packing as named in the figure"}
+  - {name: U_LS_legend_m_s, unit: "m/s", description: "superficial liquid velocity in the legend"}
+  - {name: U_LS_used_m_s, unit: "m/s", description: "load used by the page: the legend, except 0.014 for the Gempak 4A series labelled 0.035"}
+  - {name: F_s_last_regular, unit: "(m/s)(kg/m3)^0.5", description: "last regular marker"}
+  - {name: F_s_first_flagged, unit: "(m/s)(kg/m3)^0.5", description: "first flagged marker"}
+use: >
+  Test of the fold load against the end of the regular points (R3).
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

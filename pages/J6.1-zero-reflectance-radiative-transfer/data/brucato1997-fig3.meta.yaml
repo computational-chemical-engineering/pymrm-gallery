@@ -1,0 +1,44 @@
+dataset_id: brucato1997-fig3
+title: 'Fig. 3 of Brucato and Rizzuti (1997): light transmitted through TiO2 suspensions at 366 nm'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Brucato, A.
+  - Rizzuti, L.
+  year: 1997
+  title: Simplified modeling of radiant fields in heterogeneous photoreactors. 1. Case of zero reflectance
+  container: Industrial & Engineering Chemistry Research 36, 4740-4747
+  doi: 10.1021/ie960259j
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figure 3, journal page 4745 (PDF page 6)
+  tool: poppler pdfimages/pdftoppm + digitise_j61.py (numpy, scipy.ndimage, PIL) (the planner's script, kept in
+    the build notes gallery-sweep-notes/j61_data/, not in the repository)
+  procedure: Outlines in the PDF rendered at 1200 ppi; marker centres by template matching near an eye-read first
+    guess; axes piecewise linear through the ticks.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: C +-0.0015 kg/m3, ln(GL/G0) +-0.05; overlapping P25 markers below 0.03 kg/m3 +-0.002 and +-0.08
+  completeness: Carlo Erba 9, P25 pH 7 11, P25 pH 3 8, Merck 15 points; the two or three merged P25 markers next
+    to the origin are left out
+  resolution: 1200 ppi rendering of vector outlines
+conditions: MEASUREMENTS. Path 5 cm, interference filters 366 nm, collimated beam, photomultiplier behind the cell.
+columns:
+- name: series
+  unit: '-'
+  description: powder; P25 is labelled Degussa P25
+- name: C_kg_m3
+  unit: kg/m3
+  description: solid concentration
+- name: ln_GL_G0
+  unit: '-'
+  description: ln of the transmitted over the incident light
+use: Points scored in R7 (the P25 suspensions of the two laboratories).
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

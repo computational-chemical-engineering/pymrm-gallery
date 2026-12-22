@@ -1576,6 +1576,42 @@ models:
       grid moves the exit by 4.7e-04, 15 times that grid's face error) and is
       measured on the page rather than assumed away.
 
+  - id: A2.9
+    slug: baldyga-bourne-engulfment
+    title: "Baldyga and Bourne (1989): micromixing-limited selectivity from engulfment alone"
+    description: >
+      The engulfment (E) model of micromixing for two unmixed feeds, rebuilt from its two papers for
+      semi-batch, stirred-tank and plug-flow reactors, and scored against every printed product
+      distribution that can be recomputed. With the reaction constants the papers print, and four steps
+      they leave open read as in R3, the engulfment model reproduces 126 of the 130 printed results that
+      can be recomputed to within one unit of the last digit, and 107 of them round to the print. The
+      authors say that 20 feed parts are too few for three
+      figures but acceptable for experimental accuracy; the page adds the order and the limit to their table. The number of
+      feed parts is the step of a first-order march in the feed, with a limit that is one more
+      differential equation, while the steady state of the stirred tank does not depend on it. The page
+      also tests the printed ranking of the reactors over a wide range of conditions, the effect of
+      self-engulfment, and the assumption of an instantaneous first reaction.
+    section: A
+    status: published
+    page: pages/A2.9-baldyga-bourne-engulfment/
+    tier: T1
+    priority: P2
+    structures: [S1]
+    phases: [liquid]
+    reference:
+      authors: ["Baldyga, J.", "Bourne, J. R."]
+      year: 1989
+      title: "Simplification of micromixing calculations. I. Derivation and application of new model"
+      container: "The Chemical Engineering Journal 42, 83-92"
+      doi: 10.1016/0300-9467(89)85002-6
+    pymrm_api: [newton, NumJac, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: table, status: partial, note: "130 printed model results of Parts I and II; the pH and EDD tables of Part I cannot be recomputed (equilibrium constants and the shrinkage velocity are not printed)"}
+    note: >
+      Read in full from the page images (300 ppi). Part II is The Chemical Engineering Journal 42, 93-101,
+      doi 10.1016/0300-9467(89)85003-8. The engulfment-deformation-diffusion model that the E model
+      simplifies is not printed in full, so its condition on the Schmidt number is quoted, not tested.
+    related: [A2.1, A2.4, A2.8]
+
   - id: A2.3
     slug: taylor-aris-dispersion
     title: "Taylor–Aris dispersion"
@@ -2471,9 +2507,34 @@ models:
       geometry taken from the paper is a_t D_p = 6(1-eps) = 3.4 for spheres, page 58.
       The pymrm-versus-closed-form column check is a discretisation check ONLY and is
       labelled as one. The page does NOT compare Onda with Billet-Schultes (A3.9) or
-      Rocha-Bravo-Fair (A3.10) - neither source is on disk - and says that comparison
-      belongs to whichever of those two is built second; A3.6 and A3.7 are stirred
+      Rocha-Bravo-Fair (A3.10): that comparison is not part of this page; A3.6 and A3.7 are stirred
       tanks and nothing transfers.
+
+  - id: A3.10
+    slug: rocha-bravo-fair-structured-packing-hydraulics
+    title: "Rocha, Bravo and Fair (1993): structured-packing hydraulics and its flooding fold"
+    description: >
+      Holdup and pressure drop of corrugated structured packings as one implicit equation. It has two roots up
+      to a fold and none beyond. That the fold lies below the flooding value the model is given is an identity of
+      the model; for the paper's input of 1025 Pa/m it lies at 542 to 822 Pa/m for air and water, below the 900 to
+      1200 Pa/m the paper reports for incipient flooding. The paper's own calculated points are put back into the equation, including those near 1000 and 2000
+      Pa/m that do not solve it, and the fold load is compared with the measured flood loads. Hydraulics only:
+      part 2 (mass transfer) is not used.
+    section: A
+    status: published
+    page: pages/A3.10-rocha-bravo-fair-structured-packing-hydraulics/
+    tier: T1
+    priority: P2
+    structures: []
+    phases: [gas-liquid]
+    pymrm_api: [newton, continuation, checks.find_roots]
+    reference:
+      authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+      year: 1993
+      container: "Industrial & Engineering Chemistry Research 32(4) 641-651"
+      doi: 10.1021/ie00016a010
+    data: {tier: 4, method: digitised}
+    related: [A3.8, A1.1, G1.3, D2.4]
 
   - id: A3.12
     slug: yagi-kunii-effective-conductivity
@@ -7551,6 +7612,71 @@ models:
       the batch model and the three rates are the page's own choices.
     related: [J2.1, J2.2, J2.6, J2.7]
 
+  - id: J2.4
+    slug: kumar-ramkrishna-fixed-pivot
+    title: "Kumar and Ramkrishna (1996): the fixed pivot and the two moments it keeps"
+    description: >
+      The fixed pivot technique for aggregation and breakage population balances, rebuilt from the
+      paper alone: which two of M0, M1 and M2 each pair keeps, the sign and order of the per-event error in
+      the remaining moment, the numbers-and-mass reduction to the paper's reprint of Hounslow et al. (Eq. 15)
+      once its last summation limit is corrected, and comparisons with the paper for the constant, sum and
+      product kernels and binary breakage.
+    section: J
+    status: published
+    page: pages/J2.4-kumar-ramkrishna-fixed-pivot/
+    tier: T1
+    priority: P2
+    structures: [S11]
+    phases: [gas-solid, liquid-solid]
+    reference:
+      authors: ["Kumar, S.", "Ramkrishna, D."]
+      year: 1996
+      container: "Chemical Engineering Science 51(8), 1311-1332"
+      doi: 10.1016/0009-2509(96)88489-2
+    pymrm_api: [checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: digitised, status: complete}
+    related: [J2.1, J2.6, J2.7]
+
+  - id: J2.5
+    slug: mcgraw-quadrature-method-of-moments
+    title: "McGraw (1997): the quadrature method of moments on diffusion-controlled droplet growth, and its direct form (Marchisio and Fox 2005)"
+    description: >
+      McGraw's three-node quadrature closure for droplets growing as dr/dt = k2/r from a gamma start,
+      rebuilt from the paper (Table 1 reproduced from its printed moments, the product-difference
+      algorithm with its Eq. A5 corrected), with Marchisio and Fox's direct form (DQMOM) as a second
+      route. The page tests McGraw's two-parts-per-thousand claim and the comparison with the Laguerre
+      closure, shows that for pure growth the weights stay fixed and the nodes follow the characteristics,
+      and measures how the error falls with the number of nodes and how many first-order upwind cells
+      match three nodes.
+    section: J
+    status: published
+    page: pages/J2.5-mcgraw-quadrature-method-of-moments/
+    tier: T1
+    priority: P2
+    structures: [S1, S11]
+    phases: [gas-liquid]
+    reference:
+      authors: ["McGraw, R."]
+      year: 1997
+      container: "Aerosol Science and Technology 27(2), 255-265"
+      doi: 10.1080/02786829708965471
+    reference_secondary:
+      authors: ["Marchisio, D. L.", "Fox, R. O."]
+      year: 2005
+      container: "Journal of Aerosol Science 36, 43-73"
+      doi: 10.1016/j.jaerosci.2004.07.009
+      note: >
+        Supplies the DQMOM form (Eqs. 11, 18-26, 67-74) and the Section 4.1 power-law growth test,
+        with d32 curves in Fig. 1 and qualitative agreement reported in the text. Its aggregation-breakage and dispersion cases are not used.
+    pymrm_api: [construct_convflux_upwind, construct_div, checks.find_roots, checks.observed_orders]
+    data: {tier: 6, method: table, status: partial, note: "Table 1 transcribed; McGraw Figs. 2-3 and Marchisio-Fox Fig. 1 (computed curves, not experiment) digitised for reading scores only (C10, C11, C17)"}
+    note: >
+      Read in full from the page images (300 ppi). Eq. A5 misprinted (P(1,n-2) for P(1,n-1)); Table 1
+      follows from the printed six-digit moments. The integrator, the start of the QMOM run and the
+      method for the Laguerre higher moments are not printed. The page chooses an integrator and scores the
+      readings of the QMOM start and the Laguerre higher moments against Figs. 3 and 2, respectively.
+    related: [J2.1, J2.4, J2.6, J2.7]
+
   - id: J2.6
     slug: smoluchowski-coagulation-kinetics
     title: "Smoluchowski (1917): coagulation kinetics and Zsigmondy's counts"
@@ -7600,6 +7726,68 @@ models:
     pymrm_api: [newton, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: digitised, status: complete}
     related: [J2.1, J2.4, J2.6]
+
+  - id: J2.8
+    slug: luo-svendsen-breakage-kernel
+    title: "Luo and Svendsen (1996): a breakage kernel with its daughter distribution built in"
+    description: >
+      The Luo-Svendsen breakage kernel for drops and bubbles in isotropic turbulence, rebuilt from the
+      paper with its eddy integral in incomplete gamma functions. The page tests the claim that the
+      daughter size distribution is a result and not an input, finds that digitised Fig. 5 rates average
+      about twice the printed total rate from 4 mm up, that the exact no-eddy-limit rate falls less steeply than the drawn rate for small drops in Fig. 7,
+      and that without an eddy limit the large-bubble distribution tends to a fixed U shape (the smallest first-interval share found in the scan stays well above that of a flat distribution), and
+      measures what the open lower eddy size does to the rate and to a breakage population balance.
+    section: J
+    status: published
+    page: pages/J2.8-luo-svendsen-breakage-kernel/
+    tier: T1
+    priority: P2
+    structures: [S11]
+    phases: [gas-liquid, liquid-liquid]
+    reference:
+      authors: ["Luo, H.", "Svendsen, H. F."]
+      year: 1996
+      container: "AIChE Journal 42(5), 1225-1233"
+      doi: 10.1002/aic.690420505
+    pymrm_api: [newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 1-7 digitised by the planner; the Hesketh data are read second hand from Fig. 4"}
+    note: >
+      Read in full from the page images (300 ppi). Water properties, the lower eddy limit used and the
+      quadrature over the breakage volume fraction are not printed. The table gives available scores for the tested readings
+      on Figs. 1-7. The population balance is the page's own choice.
+    related: [J2.1, J2.4, J2.5, J2.6, J2.7, J2.9]
+
+  - id: J2.9
+    slug: prince-blanch-coalescence-contact-time
+    title: "Prince and Blanch (1990): bubble coalescence and break-up rates, and the contact time behind them"
+    description: >
+      The Prince-Blanch rates of bubble coalescence (turbulent, buoyant and shear collisions times a
+      film-drainage efficiency) and of break-up by turbulent eddies, rebuilt from the paper. The page
+      finds that, with the reconstructed kernel and equal class numbers, the break-up calculation matches
+      seven of eight drawn nodes with one fitted scale; that with that scale and the baseline dissipation the
+      computed coalescence rates exceed the drawn values for the tested closures and partner ranges; and that
+      the factor on the drainage-to-contact ratio that would remove this depends on the bubble sizes that
+      take part, which the paper does not print. A steady population balance in the bubble volume
+      shows that the printed mean radii do not decide that factor.
+    section: J
+    status: published
+    page: pages/J2.9-prince-blanch-coalescence-contact-time/
+    tier: T1
+    priority: P2
+    structures: [S11]
+    phases: [gas-liquid]
+    reference:
+      authors: ["Prince, M. J.", "Blanch, H. W."]
+      year: 1990
+      container: "AIChE Journal 36(10), 1485-1499"
+      doi: 10.1002/aic.690361004
+    pymrm_api: [newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 1, 2, 5-8 and the zero-salt points of Figs. 11, 12, 14 digitised from the page images; Fig. 1 is a computed curve"}
+    note: >
+      Read in full from the page images (300 ppi). Gas hold-up, water properties, the class fractions of
+      Fig. 1 and the characteristic length of the contact time are not printed; the hold-up is taken from
+      Akita and Yoshida (1973), page F1.1. The salt solutions of the paper are not modelled.
+    related: [F1.1, J2.1, J2.4, J2.5, J2.6, J2.7, J2.8]
 
   - id: J3.4
     slug: doyle-fuller-newman
@@ -7748,6 +7936,73 @@ models:
     pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, compute_boundary_values, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
     related: [J3.4, J3.5, J3.2, J3.7, B1.1]
+
+  - id: J3.7
+    slug: bernardi-verbrugge-water-flux
+    title: "Bernardi and Verbrugge (1992): fuel-cell water flux and the thickness of the catalyst layers"
+    description: >
+      The polymer-electrolyte fuel cell of Bernardi and Verbrugge with a saturated membrane, where water is driven
+      by pressure and by the potential gradient. The page solves the printed model with its two catalyst layers and tests
+      the paper's explicit formula for the water velocity, which treats these layers as interfaces. It measures how far
+      the layers move the range of current that needs no external water, shows that the water flux is independent of the rate constants and the oxygen order to a fraction 0.0000093 <!-- claim: c13_change -->
+      while both gases are used up inside their layers, and gives the equivalent membrane thickness with which the formula follows the full model to within a fraction 0.0040 <!-- claim: c11_worst --> at the base case.
+    section: J
+    status: published
+    page: pages/J3.7-bernardi-verbrugge-water-flux/
+    tier: T1
+    priority: P2
+    structures: [S3, S10]
+    phases: [gas-liquid-solid]
+    reference:
+      authors: ["Bernardi, D. M.", "Verbrugge, M. W."]
+      year: 1992
+      container: "Journal of the Electrochemical Society 139(9), 2477-2491"
+      doi: 10.1149/1.2221251
+    also:
+      authors: ["Bernardi, D. M.", "Verbrugge, M. W."]
+      year: 1991
+      container: "AIChE Journal 37(8), 1151-1163"
+      doi: 10.1002/aic.690370805
+      note: "The half cell in which the membrane and cathode equations are derived."
+    predicts: [liquid water velocity in membrane and electrodes, hydraulic pressure profile, cell potential and its losses]
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, BlockLayout, newton, checks.check_jacobian, checks.find_roots, checks.observed_orders]
+    data: {tier: 6, method: digitised, status: partial, note: "Figs. 3, 4, 8 and 9 (model curves of the paper) digitised by the planner"}
+    note: >
+      Read in full from the page images (300 ppi). All base-case inputs are printed; the membrane permeability and the cathode
+      exchange current are fits of the authors. Eq. A-11 is used with one sign corrected. The equation for the
+      cell potential is not printed and is the page's own sum.
+    related: [J3.6, J3.4, J3.1, J3.17, B1.3]
+
+  - id: J3.8
+    slug: achenbach-planar-sofc
+    title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
+    description: >
+      Achenbach's adiabatic planar solid oxide fuel cell with methane reforming in the fuel channel, rebuilt
+      as three coupled temperature fields under one uniform cell voltage. The ohmic resistance, which the paper
+      does not print, is fitted by an Arrhenius curve to resistance estimates from its cross-flow maps; with it the
+      cell is run in co- and counter-flow for comparison with the paper's performance table and isotherms. The scan
+      reports which results hold in every tested case, and freezing the temperature dependence of the resistances
+      (their Arrhenius factors) removes the rebuilt cell's counter-flow lead.
+    section: J
+    status: published
+    page: pages/J3.8-achenbach-planar-sofc/
+    tier: T1
+    priority: P2
+    structures: [S6, S7, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Achenbach, E."]
+      year: 1994
+      container: "Journal of Power Sources 49, 333-348"
+      doi: 10.1016/0378-7753(93)01833-4
+    predicts: [cell voltage at a given load, solid temperature extremes and gradients, current density distribution, methane conversion along the cell]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, continuation, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 6, method: digitised, status: complete}
+    note: >
+      Read in full from the page images (300 ppi). Heat transfer coefficients, channel heights, in-plane conductivity
+      and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
+      cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
+    related: [J3.1, J3.6, D3.1, D3.8, C2.1]
 
   - id: J3.17
     slug: chen-lgm50-dfn
@@ -8749,6 +9004,49 @@ models:
     pymrm_api: [construct_convflux_upwind, construct_div, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
     related: [J5.3, J5.1, J5.2, J2.1, J2.2, J2.6]
+  - id: J6.1
+    slug: zero-reflectance-radiative-transfer
+    title: "Brucato and Rizzuti (1997): zero reflectance against the radiative transfer equation in a TiO2 slab"
+    description: >
+      The zero-reflectance model of a photocatalytic slurry, in which every photon that meets a
+      particle is absorbed, tested on its own transmission data and against the radiative transfer
+      equation with the absorption and scattering coefficients that Cassano and Alfano (2000) report
+      for three TiO2 powders. Discrete ordinates in pymrm give the local rate of photon absorption
+      and the plateau of the absorbed fraction, which depends on the absorption share of the
+      extinction and on the phase function and not on the loading; a transmission line does not
+      see that share. The coefficients, and so the plateaus, are digitised.
+    section: J
+    status: published
+    page: pages/J6.1-zero-reflectance-radiative-transfer/
+    tier: T1
+    priority: P2
+    structures: [S3, S5]
+    # note: the catalogue line (docs/catalog-C-adjacent.md) says S6 and six-flux; the model is one
+    # dimensional in space with a direction axis that has no derivative (S3, S5 operators), and the
+    # six-flux paper (Brucato et al. 2006) was not available.
+    phases: [liquid-solid]
+    reference:
+      authors: ["Brucato, A.", "Rizzuti, L."]
+      year: 1997
+      container: "Industrial & Engineering Chemistry Research 36(11), 4740-4747"
+      doi: 10.1021/ie960259j
+    reference_secondary:
+      authors: ["Cassano, A. E.", "Alfano, O. M."]
+      year: 2000
+      container: "Catalysis Today 58, 167-197"
+      doi: 10.1016/S0920-5861(00)00251-0
+      note: >
+        Source of the radiative transfer equation (Eqs. 32, 33) and the review in which the coefficients of Fig. 9 are read; Fig. 9 is reproduced there from Cabrera et al. (1996), not consulted.
+    pymrm_api: [construct_convflux_upwind, construct_div, construct_grad, construct_coefficient_matrix,
+                checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: partial, note: "bead sizes and slopes printed; the optical coefficients and the transmission points are digitised (tier 4), and the headline rests on them"}
+    note: >
+      Read from the page images (300 ppi). The wavelengths of the markers of Fig. 9, the detector
+      angle of the transmission test and the lamp spectrum are not printed; verdicts are stated per
+      marker or hold under every reading. The plateaus are for isotropic scattering; the
+      coefficients were fitted together with a phase function, so the lines with another one are
+      sensitivities at fixed coefficients.
+    related: [B1.1, B1.6, H1.1]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"

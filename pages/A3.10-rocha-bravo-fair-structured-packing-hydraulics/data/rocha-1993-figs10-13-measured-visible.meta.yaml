@@ -1,0 +1,42 @@
+dataset_id: rocha-1993-figs10-13-measured-visible
+title: "Measured pressure drops that are fully visible, Figs. 10 to 13"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi bilevel scan; 1 px is about 1 % in either coordinate"
+  figure: "Figures 10, 11 (p. 649), 12 and 13 (p. 650), filled circles"
+  tool: >
+    poppler pdftoppm and the planner's script digitise_figs7_13.py (numpy, scipy.ndimage), kept in the build notes
+    (gallery-sweep-notes/a310_data/), not in the repository
+  procedure: >
+    Page scan at its native 300 ppi (pdftoppm); ink is grey below 128. Each panel frame is located from its longest
+    dark rows and columns at both ends of every side and mapped bilinearly to the log-log axes (frame = axis limits). Only circles into which a disk of radius 11 px fits, that is, not covered by another symbol.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: 2026-12-22
+  estimated_error: "about 3 % in pressure drop, 1 % in F_s"
+  completeness: "BIASED SELECTION: a measured point that agrees with a calculated one is hidden by it, so the list over-represents disagreement"
+conditions: >
+  Cyclohexane/n-heptane at total reflux, Table III; MEASURED by the Separations Research Program.
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: packing, unit: "-", description: "packing as named in the figure"}
+  - {name: pressure_bar, unit: "bar", description: "column pressure"}
+  - {name: F_s_read, unit: "(m/s)(kg/m3)^0.5", description: "abscissa as read"}
+  - {name: dPdZ_read_Pa_m, unit: "Pa/m", description: "pressure drop as read"}
+use: >
+  The range of model over measurement (R5) and the brackets file. No average and no verdict.
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

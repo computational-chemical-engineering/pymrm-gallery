@@ -1,0 +1,52 @@
+dataset_id: mcgraw-1997-fig3
+title: "Fig. 3 of McGraw (1997): percent error of the three-point QMOM moments mu1, mu3, mu5 against the exact moments, 0 to 20 s"
+status: complete
+
+source:
+  authors: ["McGraw, R."]
+  year: 1997
+  title: "Description of aerosol dynamics by the quadrature method of moments"
+  container: "Aerosol Science and Technology 27(2), 255-265"
+  doi: "10.1080/02786829708965471"
+  access: >
+    Scanned journal PDF held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads (model output drawn by the paper), not data."
+
+acquisition:
+  method: digitised
+  resolution: "300 ppi; time 53.45 px per s; mu5 panel 401.5 px per 0.015 percent, mu3 470 px per 0.04 percent, mu1 486.5 px per 0.20 percent"
+  figure: "Fig. 3, journal page 262"
+  tool: "poppler pdftoppm at 300 ppi + pixel-column runs (the planner's script digitise_mcgraw.py, kept in the build notes gallery-sweep-notes/j25_data/, not in the repository)"
+  procedure: >
+    Time axis from the t = 0 and t = 20 s ticks (x 528.5 px and 1597.5 px, 53.45 px per s). Each
+    panel calibrated on two labelled ticks: mu5 396.5 px = 0.000 and 798 px = -0.015; mu3 937.5 px =
+    0.00 and 1407.5 px = -0.04; mu1 1492.5 px = 0 and 1979 px = -0.20 (percent). The curve is read
+    as the centre of its dark run in each pixel column, every 0.5 s, away from tick marks and labels.
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar brought to the repository schema by the builder"
+  date: 2026-12-21
+  estimated_error: >
+    About 1 px: mu5 +-4e-5 percent, mu3 +-9e-5 percent, mu1 +-4e-4 percent; up to 2 px where the
+    curve is steep (mu1 before 1 s). Points that coincide with the zero line are less certain.
+  completeness: "mu5 37, mu3 26, mu1 27 points between 0.5 and 20 s; columns where the curve merges with an axis or tick are skipped"
+
+conditions: >
+  Diffusion-controlled growth dr/dt = k2/r, k2 = 0.78 um^2/s, from the Eq. 11 distribution, three
+  quadrature points. The plotted error starts at a nonzero value for mu5 (about -8.5e-4 percent at
+  t = 0.5 s), which matches a QMOM run started from the six-digit nodes of Table 1, not from the
+  exact moments (plan, R3). Not used for any result except the start-reading score, which the
+  plan labels as resting on digitised points.
+
+columns:
+  - {name: moment, unit: "-", description: "mu1, mu3 or mu5"}
+  - {name: t_s, unit: "s", description: "time"}
+  - {name: percent_error, unit: "percent", description: "100 (QMOM - exact)/exact as plotted"}
+use: >
+  DIGITISED READING only: the mu5 points score reading A2 (which start the paper's QMOM run used, R3); the mu1 and mu3 points are plotted beside the page's curves. No claim of agreement rests on them.
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

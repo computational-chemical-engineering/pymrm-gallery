@@ -1,18 +1,38 @@
 id: J3.7
 section: J
-title: Bernardi–Verbrugge
 catalog_reference: AIChE J 37 (1991) / JES (1992)
 priority: P2
 tier: T1
-structures: S3+S10
 status: unclaimed
-reference: {}
+title: "Bernardi and Verbrugge (1992): fuel-cell water flux and the thickness of the catalyst layers"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN = THE 1992 FULL CELL (JES 139(9)
+  2477-2491, PAGE = PDF + 2475), READ IN FULL; ALL EQUATIONS AND BASE-CASE INPUTS PRINTED (FIG. 2, TABLES I-III). kP AND THE
+  CATHODE a i0ref ARE FITS. THE 1991 HALF CELL (AICHE J 37(8) 1151-1163, PAGE = PDF + 1150) SUPPLIES DERIVATIONS ONLY: ITS FIG. 9
+  AND ITS WINDOW 125-175 mA/cm2 DO NOT FOLLOW FROM ITS TABLES. FIGS. 3, 4, 8, 9 OF 1992 DIGITISED BY THE PLANNER.'
+structures: [S3, S10]
+reference:
+  authors:
+  - Bernardi, D. M.
+  - Verbrugge, M. W.
+  year: 1992
+  title: 'A mathematical model of the solid-polymer-electrolyte fuel cell'
+  container: Journal of the Electrochemical Society 139(9), 2477-2491
+  doi: 10.1149/1.2221251
+also:
+  authors:
+  - Bernardi, D. M.
+  - Verbrugge, M. W.
+  year: 1991
+  title: 'Mathematical model of a gas diffusion electrode bonded to a polymer electrolyte'
+  container: AIChE Journal 37(8), 1151-1163
+  doi: 10.1002/aic.690370805
 paper:
   on_disk:
-  - /home/eajfpeters/papers/pymrm-gallery/Bernardi1991-gas-diffusion-electrode-polymer-electrolyte-AIChEJ37-1151.pdf
   - /home/eajfpeters/papers/pymrm-gallery/Bernardi1992-solid-polymer-electrolyte-fuel-cell-model-JES139-2477.pdf
+  - /home/eajfpeters/papers/pymrm-gallery/Bernardi1991-gas-diffusion-electrode-polymer-electrolyte-AIChEJ37-1151.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-22'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Misprints (1992): sign of the middle term of Eq. A-11 and of Eq. A-10, sign in Eq. A-1, Eq. 11 lacks eps_m eps_w, footnote
+  f (<0.004, Eq. 5 gives 0.027). The case file had an empty reference and structures as a string.'
+updated: '2026-12-22'

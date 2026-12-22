@@ -1,0 +1,51 @@
+dataset_id: mcgraw-1997-fig2-laguerre
+title: "Fig. 2 of McGraw (1997): the Laguerre-closure curves of mu3, mu4, mu5 at four times"
+status: complete
+
+source:
+  authors: ["McGraw, R."]
+  year: 1997
+  title: "Description of aerosol dynamics by the quadrature method of moments"
+  container: "Aerosol Science and Technology 27(2), 255-265"
+  doi: "10.1080/02786829708965471"
+  access: >
+    Scanned journal PDF held outside the repository (~/papers/pymrm-gallery/), lawful
+    access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads (model output drawn by the paper), not data."
+
+acquisition:
+  method: digitised
+  resolution: "300 ppi; time 50.5 px per s; mu5 268 px per 30e3 um^5, mu4 213 px per 2000 um^4, mu3 222 px per 200 um^3"
+  figure: "Fig. 2, journal page 261"
+  tool: "poppler pdftoppm at 300 ppi + pixel-column runs (the planner's script digitise_mcgraw.py, kept in the build notes gallery-sweep-notes/j25_data/, not in the repository)"
+  procedure: >
+    Time axis from the 0 and 20 s ticks (x 529 px and 1539 px). Panel ordinates from two labelled
+    ticks each: mu5 475.5 px = 60e3 and 743.5 px = 30e3; mu4 881.5 px = 5000 and 1094.5 px = 3000;
+    mu3 1243.5 px = 500 and 1465.5 px = 300. In each panel the thin line (run of 3 px or less) is the
+    Laguerre curve; the heavy line (5 px or more) is QMOM and exact drawn on top of each other, and
+    is not kept. Read at t = 6, 10, 15, 19.5 s.
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar brought to the repository schema by the builder"
+  date: 2026-12-21
+  estimated_error: "about 1 px: mu5 +-110, mu4 +-9.4, mu3 +-0.9 (um^k)"
+  completeness: >
+    12 points (3 moments x 4 times). The mu1 panel and the heavy curves are not kept: there the
+    thin and heavy runs touch and the run-width test does not separate them.
+
+conditions: >
+  Laguerre closure, Eqs. 9 and 10, from the Eq. 11 distribution, k2 = 0.78 um^2/s. Used only to
+  score the two readings of how mu3-mu5 of the Laguerre model were formed (plan, R4); the result
+  rests on these digitised points and is labelled so on the page.
+
+columns:
+  - {name: moment, unit: "-", description: "mu3, mu4 or mu5"}
+  - {name: t_s, unit: "s", description: "time"}
+  - {name: value_um_k, unit: "um^k (number normalised)", description: "Laguerre-closure moment as plotted"}
+use: >
+  DIGITISED READING only: the 12 thin-curve points score reading A3 (how the paper obtained the Laguerre mu3 to mu5, R4).
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

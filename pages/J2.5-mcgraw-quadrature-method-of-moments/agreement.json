@@ -1,0 +1,794 @@
+{
+  "page": "J2.5",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_table1_hits": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.009335943309095773,
+      "min_margin": 0.001,
+      "note": "of 11 entries, at half a unit; margin in half units"
+    },
+    "c1_w1_margin": {
+      "kind": "value",
+      "value": 4.667971654547886e-10,
+      "rtol": 0.001
+    },
+    "c2_hits_exact": {
+      "kind": "exact",
+      "value": 2,
+      "note": "exact moments, of 11"
+    },
+    "c1_a5_printed_hits": {
+      "kind": "exact",
+      "value": 2,
+      "note": "Eq. A5 as printed, P(1,0) = 1, no scaling, of 11"
+    },
+    "c1_a5_printed_hits_scaled": {
+      "kind": "exact",
+      "value": 3,
+      "note": "Eq. A5 as printed under the mean scaling, of 11"
+    },
+    "c1_a5_p10_best": {
+      "kind": "exact",
+      "value": 2,
+      "note": "best of 34 choices of P(1,0), Eq. A5 as printed, of 11"
+    },
+    "c2_hits_float32": {
+      "kind": "exact",
+      "value": 2,
+      "note": "exact moments rounded to float32, of 11"
+    },
+    "c3_shift": {
+      "kind": "value",
+      "value": 0.0001397739087253269,
+      "rtol": 1e-06
+    },
+    "c3_ratio": {
+      "kind": "bound",
+      "value": 139.7739087213076,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "ill-conditioned when a node or weight moves more than 10 times the moment rounding"
+    },
+    "c4_mf_node_hits": {
+      "kind": "exact",
+      "value": 3,
+      "note": "of the 3 printed MF p. 54 nodes"
+    },
+    "ref_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-15,
+      "max": 1e-13,
+      "basis": "tolerance",
+      "note": "Gauss-Legendre against quad_vec, epsrel 1e-14"
+    },
+    "c5_even_max": {
+      "kind": "bound",
+      "value": 1.7763568394002505e-15,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "mu2, mu4 exact; floor DOP853 rtol 1e-12"
+    },
+    "c5_mu0_max": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 1e-13,
+      "basis": "identity",
+      "structural": true,
+      "note": "weights fixed: mu0 exact by construction"
+    },
+    "c6_mu2_t20": {
+      "kind": "value",
+      "value": 64.53333333333332,
+      "rtol": 1e-11
+    },
+    "c6_mu4_t20": {
+      "kind": "value",
+      "value": 5831.217777777775,
+      "rtol": 1e-11
+    },
+    "c7_lin_max": {
+      "kind": "bound",
+      "value": 8.847367283237872e-13,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "linear law: QMOM is the conventional method of moments"
+    },
+    "c8_e1_absmax": {
+      "kind": "value",
+      "value": 0.0019635886065572095,
+      "rtol": 1e-07
+    },
+    "c8_e1_absmax_window": {
+      "kind": "bound",
+      "value": 0.0019635886065572095,
+      "min": 0.0015,
+      "max": 0.0025,
+      "basis": "chosen",
+      "note": "'two parts per thousand' at one significant digit"
+    },
+    "c8_tmax": {
+      "kind": "value",
+      "value": 1.9013988017981804,
+      "rtol": 0.0001
+    },
+    "c8_tmax_window": {
+      "kind": "bound",
+      "value": 1.9013988017981804,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "'within the first 5 s'"
+    },
+    "c8_n_extreme": {
+      "kind": "exact",
+      "value": 1,
+      "note": "interior extremes of e1 on (0, 20] s"
+    },
+    "c9_n_sign": {
+      "kind": "exact",
+      "value": 1,
+      "note": "sign changes of e1 on (0, 20] s"
+    },
+    "c9_zero_t": {
+      "kind": "value",
+      "value": 19.52779155552633,
+      "rtol": 1e-06
+    },
+    "c9_zero_window": {
+      "kind": "bound",
+      "value": 19.52779155552633,
+      "min": 19.0,
+      "max": 20.0,
+      "basis": "chosen",
+      "note": "the sign change shortly before 20 s"
+    },
+    "c9_e1_t20": {
+      "kind": "value",
+      "value": 1.0360658702968095e-05,
+      "rtol": 1e-05
+    },
+    "c8_e1_t5": {
+      "kind": "value",
+      "value": -0.0013717643402415547,
+      "rtol": 1e-06
+    },
+    "c10_rms_table_start": {
+      "kind": "bound",
+      "value": 0.6326780777245804,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "reading A2 on DIGITISED Fig. 3 mu5, px"
+    },
+    "c10_rms_exact_start": {
+      "kind": "bound",
+      "value": 18.005796237497673,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "reading A2 on DIGITISED Fig. 3 mu5, px"
+    },
+    "c11_reading_a_hits": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.9102581738539963,
+      "min_margin": 0.1,
+      "note": "of 12 DIGITISED Fig. 2 points within 3 px"
+    },
+    "c11_reading_b_hits": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 14.34014546045027,
+      "min_margin": 0.1,
+      "note": "of 12 DIGITISED Fig. 2 points within 3 px"
+    },
+    "c12_lag_e1_t20": {
+      "kind": "value",
+      "value": 0.006947176913137065,
+      "rtol": 1e-08
+    },
+    "c12_lag_e3_t20": {
+      "kind": "value",
+      "value": -0.03894994255505557,
+      "rtol": 1e-08
+    },
+    "c12_lag_e4_t20": {
+      "kind": "value",
+      "value": -0.12232106457368042,
+      "rtol": 1e-08
+    },
+    "c12_lag_e5_t20": {
+      "kind": "value",
+      "value": -0.24920529652171797,
+      "rtol": 1e-08
+    },
+    "c13_e3_min_ratio": {
+      "kind": "value",
+      "value": 112.14119637888915,
+      "rtol": 1e-05
+    },
+    "c13_e3_min_ratio_window": {
+      "kind": "bound",
+      "value": 112.14119637888915,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "'much smaller'"
+    },
+    "c13_e5_min_ratio": {
+      "kind": "value",
+      "value": 1442.7140433535346,
+      "rtol": 1e-05
+    },
+    "c13_e5_min_ratio_window": {
+      "kind": "bound",
+      "value": 1442.7140433535346,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "'much smaller'"
+    },
+    "c13_e1_ratio10_t": {
+      "kind": "value",
+      "value": 8.152141721057705,
+      "rtol": 1e-06
+    },
+    "c13_n_cross": {
+      "kind": "exact",
+      "value": 1,
+      "note": "crossings of |e1 QMOM| and |e1 Laguerre| on [0.05, 20] s"
+    },
+    "c13_cross_t": {
+      "kind": "value",
+      "value": 0.9834525886065227,
+      "rtol": 1e-06
+    },
+    "c13_cross_window": {
+      "kind": "bound",
+      "value": 0.9834525886065227,
+      "min": 0.95,
+      "max": 1.02,
+      "basis": "chosen",
+      "note": "crossing near 1 s"
+    },
+    "c13_ratio_maxima": {
+      "kind": "value",
+      "value": 4.019506591688856,
+      "rtol": 1e-06
+    },
+    "c14_dq_gap": {
+      "kind": "bound",
+      "value": 1.1503020758141247e-12,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "DOP853 rtol 1e-12"
+    },
+    "c14_w_drift": {
+      "kind": "bound",
+      "value": 1.2445600106048005e-13,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "DOP853 rtol 1e-12"
+    },
+    "c15_cf_gap": {
+      "kind": "bound",
+      "value": 1.2609913113692528e-12,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "DOP853 rtol 1e-12"
+    },
+    "c15_cf_gap_loose": {
+      "kind": "bound",
+      "value": 8.774092563612612e-11,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "DOP853 rtol 1e-10"
+    },
+    "c16_n2_vs_n3_abs": {
+      "kind": "bound",
+      "value": 0.0015167110576458365,
+      "max": 0.017,
+      "basis": "chosen",
+      "note": "half a pixel of MF Fig. 1"
+    },
+    "c16_n2_vs_n3_rel": {
+      "kind": "value",
+      "value": 0.001802461896707075,
+      "rtol": 1e-06
+    },
+    "c17_d32_hits": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.33022421587973416,
+      "min_margin": 0.1,
+      "note": "of 10 DIGITISED MF Fig. 1 points within 1.5 px"
+    },
+    "c17_normalised_hits": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 16.169920391548086,
+      "min_margin": 0.1,
+      "note": "of 10 DIGITISED MF Fig. 1 points within 1.5 px"
+    },
+    "c18_n_decreasing": {
+      "kind": "exact",
+      "value": 7,
+      "note": "of 7 ladder steps"
+    },
+    "c18_order_78": {
+      "kind": "value",
+      "value": 3.5888934961041605,
+      "rtol": 0.0001
+    },
+    "c18_order_78_window": {
+      "kind": "bound",
+      "value": 3.5888934961041605,
+      "min": 3.5,
+      "max": 3.68,
+      "basis": "chosen",
+      "note": "order against the exact reference, pre-asymptotic"
+    },
+    "c18_self_order": {
+      "kind": "value",
+      "value": 3.0007313712418497,
+      "rtol": 0.001
+    },
+    "c18_e1max_n8": {
+      "kind": "value",
+      "value": 7.077103743191593e-05,
+      "rtol": 1e-05
+    },
+    "c18_ln_ratio_n2": {
+      "kind": "value",
+      "value": 1.6925602858160638,
+      "rtol": 0.0001
+    },
+    "c18_ln_ratio_n8": {
+      "kind": "value",
+      "value": 0.47922994651588013,
+      "rtol": 0.001
+    },
+    "c18_ln_falling": {
+      "kind": "exact",
+      "value": 6,
+      "note": "steps N = 3..8 at which ln(E_(N-1)/E_N) falls, of 6"
+    },
+    "c19_err_n3": {
+      "kind": "bound",
+      "value": 7.327471962526033e-15,
+      "max": 1e-13,
+      "basis": "tolerance",
+      "note": "double-precision PD"
+    },
+    "c19_err_le8": {
+      "kind": "bound",
+      "value": 1.4254153413162385e-11,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "double-precision PD, N <= 8"
+    },
+    "c19_first_fail": {
+      "kind": "exact",
+      "value": 9,
+      "note": "first failing N, mean scaling"
+    },
+    "c19_p1_zero_j": {
+      "kind": "exact",
+      "value": 19,
+      "note": "first j with P(1,j) = 0 at the first failing N"
+    },
+    "c19_p1min_n8_log10": {
+      "kind": "value",
+      "value": -132.0813367722386,
+      "rtol": 1e-06
+    },
+    "c19_p_before_zero_log10": {
+      "kind": "value",
+      "value": -213.5799274018711,
+      "rtol": 1e-06
+    },
+    "c19_prod_a_log10": {
+      "kind": "value",
+      "value": -344.19390275669446,
+      "rtol": 1e-06
+    },
+    "c19_prod_b_log10": {
+      "kind": "value",
+      "value": -344.1427502341681,
+      "rtol": 1e-06
+    },
+    "c20_mu0_max": {
+      "kind": "bound",
+      "value": 2.3081536681957004e-13,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "conservative upwind, no outflow loss on [0, 64] um"
+    },
+    "c21_order": {
+      "kind": "value",
+      "value": 0.999857675429567,
+      "rtol": 0.001
+    },
+    "c21_order_window": {
+      "kind": "bound",
+      "value": 0.999857675429567,
+      "min": 0.97,
+      "max": 1.03,
+      "basis": "theory",
+      "note": "first-order upwind"
+    },
+    "c21_self_order": {
+      "kind": "value",
+      "value": 0.999572461744121,
+      "rtol": 0.001
+    },
+    "c22_fv_e1_400": {
+      "kind": "value",
+      "value": 0.00245800082246872,
+      "rtol": 1e-06
+    },
+    "c22_fv_e1_800": {
+      "kind": "value",
+      "value": 0.0012299769347302592,
+      "rtol": 1e-06
+    },
+    "c22_fv_e3_3200": {
+      "kind": "value",
+      "value": 0.0006619314299087797,
+      "rtol": 1e-06
+    },
+    "c22_fv_e3_6400": {
+      "kind": "value",
+      "value": 0.00033061664252098666,
+      "rtol": 1e-06
+    },
+    "c22_fv_e5_6400": {
+      "kind": "value",
+      "value": 0.0009993781921615597,
+      "rtol": 1e-06
+    },
+    "c22_q_e3": {
+      "kind": "value",
+      "value": 0.0004133802881635118,
+      "rtol": 1e-06
+    },
+    "r9_q_e5": {
+      "kind": "value",
+      "value": 0.00017273367350223445,
+      "rtol": 1e-06
+    },
+    "c22_e1_bracket": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.25179012256460953,
+      "min_margin": 0.05,
+      "note": "1 when 400 cells are worse and 800 better than QMOM on mu1"
+    },
+    "c22_e3_bracket": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.20021188240545262,
+      "min_margin": 0.05,
+      "note": "1 when 3200 cells are worse and 6400 better than QMOM on mu3"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_table1_hits": [
+      "Eq. A5 as printed (P(1,n-2)) in Table 1 and the PD scan",
+      "exact moments rounded to 9 digits in place of the printed ones"
+    ],
+    "c1_w1_margin": [
+      "Eq. A5 as printed (P(1,n-2)) in Table 1 and the PD scan",
+      "exact moments rounded to 9 digits in place of the printed ones"
+    ],
+    "c2_hits_exact": [
+      "Table 1 readings fed the printed moments"
+    ],
+    "c1_a5_printed_hits": [
+      "Eq. A5 of the as-printed reading replaced by the corrected index"
+    ],
+    "c1_a5_printed_hits_scaled": [
+      "Eq. A5 of the as-printed reading replaced by the corrected index"
+    ],
+    "c1_a5_p10_best": [
+      "Eq. A5 of the as-printed reading replaced by the corrected index"
+    ],
+    "c2_hits_float32": [
+      "Table 1 readings fed the printed moments"
+    ],
+    "c3_shift": [
+      "Eq. A5 as printed (P(1,n-2)) in Table 1 and the PD scan",
+      "exact moments rounded to 9 digits in place of the printed ones",
+      "conditioning measured on the round-trip moments, not the nodes"
+    ],
+    "c3_ratio": [
+      "conditioning measured on the round-trip moments, not the nodes"
+    ],
+    "c4_mf_node_hits": [
+      "Eq. A5 as printed (P(1,n-2)) in Table 1 and the PD scan",
+      "MF p. 54 nodes from N = 2"
+    ],
+    "c19_err_n3": [
+      "Eq. A5 as printed (P(1,n-2)) in Table 1 and the PD scan"
+    ],
+    "c19_err_le8": [
+      "Eq. A5 as printed (P(1,n-2)) in Table 1 and the PD scan"
+    ],
+    "c19_first_fail": [
+      "Eq. A5 as printed (P(1,n-2)) in Table 1 and the PD scan",
+      "PD without the mean scaling",
+      "sensitivity: PD scaling length 3 times the mean"
+    ],
+    "c19_p1min_n8_log10": [
+      "sensitivity: PD scaling length 3 times the mean"
+    ],
+    "ref_gap": [
+      "reference rule with 6 Gauss points per panel"
+    ],
+    "c5_even_max": [
+      "growth law k'/r^2 (k' = 3.9) in the identity study"
+    ],
+    "c5_mu0_max": [],
+    "c6_mu2_t20": [
+      "growth law k'/r^2 (k' = 3.9) in the identity study"
+    ],
+    "c6_mu4_t20": [
+      "growth law k'/r^2 (k' = 3.9) in the identity study"
+    ],
+    "c7_lin_max": [
+      "c2 = -1e-3 added to the linear law"
+    ],
+    "c8_e1_absmax": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run"
+    ],
+    "c8_e1_absmax_window": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run"
+    ],
+    "c8_tmax": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run"
+    ],
+    "c8_tmax_window": [
+      "N = 1 in the main run"
+    ],
+    "c8_n_extreme": [
+      "N = 4 in the main run"
+    ],
+    "c9_n_sign": [
+      "N = 2 in the main run",
+      "N = 1 in the main run"
+    ],
+    "c9_zero_t": [
+      "N = 4 in the main run"
+    ],
+    "c9_zero_window": [
+      "N = 4 in the main run"
+    ],
+    "c9_e1_t20": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run"
+    ],
+    "c8_e1_t5": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run"
+    ],
+    "c12_lag_e1_t20": [
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c12_lag_e3_t20": [
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c12_lag_e4_t20": [
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c12_lag_e5_t20": [
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13_e3_min_ratio": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13_e3_min_ratio_window": [
+      "N = 1 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13_e5_min_ratio": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13_e5_min_ratio_window": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13_e1_ratio10_t": [
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13_n_cross": [
+      "N = 1 in the main run"
+    ],
+    "c13_cross_t": [
+      "N = 2 in the main run",
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13_cross_window": [
+      "N = 2 in the main run",
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c13_ratio_maxima": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
+    "c20_mu0_max": [
+      "sectional domain [0, 20] um, n = 500, 1000"
+    ],
+    "c21_order": [
+      "sectional domain [0, 20] um, n = 500, 1000",
+      "sectional route only: growth constant 1 % low"
+    ],
+    "c21_order_window": [
+      "sectional domain [0, 20] um, n = 500, 1000",
+      "sectional route only: growth constant 1 % low"
+    ],
+    "c21_self_order": [
+      "sectional self-convergence order on the coarse levels 100, 200, 400"
+    ],
+    "c22_fv_e1_400": [
+      "sectional route only: growth constant 1 % low"
+    ],
+    "c22_fv_e1_800": [
+      "sectional route only: growth constant 1 % low"
+    ],
+    "c22_fv_e3_3200": [
+      "sectional route only: growth constant 1 % low"
+    ],
+    "c22_fv_e3_6400": [
+      "sectional route only: growth constant 1 % low"
+    ],
+    "c22_fv_e5_6400": [
+      "sectional route only: growth constant 1 % low"
+    ],
+    "c22_q_e3": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run"
+    ],
+    "r9_q_e5": [
+      "N = 2 in the main run",
+      "N = 1 in the main run",
+      "N = 4 in the main run"
+    ],
+    "c22_e1_bracket": [
+      "N = 2 in the main run"
+    ],
+    "c22_e3_bracket": [
+      "N = 2 in the main run"
+    ],
+    "c10_rms_table_start": [
+      "Fig. 3 'Table 1 start' scored with the exact start"
+    ],
+    "c10_rms_exact_start": [
+      "Fig. 3 'exact start' scored with the Table 1 start"
+    ],
+    "c11_reading_a_hits": [
+      "Fig. 2 reading A scored with the moment ODEs"
+    ],
+    "c11_reading_b_hits": [
+      "Fig. 2 reading B scored with the gamma moments"
+    ],
+    "c17_d32_hits": [
+      "MF Fig. 1 'd32' scored as d32/d32(0)"
+    ],
+    "c17_normalised_hits": [
+      "MF Fig. 1 'normalised' scored as d32"
+    ],
+    "c14_dq_gap": [
+      "DQMOM route only: G evaluated at w xi",
+      "DQMOM route only: source rows with (k + 1) for k",
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c14_w_drift": [
+      "DQMOM route only: source rows with (k + 1) for k"
+    ],
+    "c15_cf_gap": [
+      "DQMOM route only: G evaluated at w xi",
+      "DQMOM route only: source rows with (k + 1) for k",
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c15_cf_gap_loose": [
+      "DQMOM route only: G evaluated at w xi",
+      "DQMOM route only: source rows with (k + 1) for k",
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c16_n2_vs_n3_abs": [
+      "MF comparison of N = 1 with N = 3"
+    ],
+    "c16_n2_vs_n3_rel": [
+      "MF comparison of N = 1 with N = 3"
+    ],
+    "c18_n_decreasing": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c18_order_78": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c18_order_78_window": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c18_self_order": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c18_e1max_n8": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c18_ln_ratio_n2": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c18_ln_ratio_n8": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c18_ln_falling": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c19_p1_zero_j": [
+      "sensitivity: PD scaling length 3 times the mean"
+    ],
+    "c19_p_before_zero_log10": [
+      "sensitivity: PD scaling length 3 times the mean"
+    ],
+    "c19_prod_a_log10": [
+      "sensitivity: PD scaling length 3 times the mean"
+    ],
+    "c19_prod_b_log10": [
+      "sensitivity: PD scaling length 3 times the mean"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  },
+  "rows_nan": {
+    "c9_zero_t": [
+      "N = 1 in the main run",
+      "N = 2 in the main run"
+    ],
+    "c9_zero_window": [
+      "N = 1 in the main run",
+      "N = 2 in the main run"
+    ],
+    "c13_e1_ratio10_t": [
+      "N = 1 in the main run",
+      "N = 2 in the main run"
+    ],
+    "c13_cross_t": [
+      "N = 1 in the main run"
+    ],
+    "c13_cross_window": [
+      "N = 1 in the main run"
+    ],
+    "c19_p1min_n8_log10": [
+      "PD without the mean scaling"
+    ]
+  }
+}

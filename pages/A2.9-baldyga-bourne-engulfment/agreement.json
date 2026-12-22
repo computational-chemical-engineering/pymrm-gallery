@@ -1,0 +1,520 @@
+{
+  "page": "A2.9",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c0_rate": {
+      "kind": "value",
+      "value": 0.057762265046662105,
+      "rtol": 1e-06
+    },
+    "c1_total": {
+      "kind": "exact",
+      "value": 130,
+      "structural": true,
+      "note": "rows of the data file; no defect of the model can move it"
+    },
+    "c1_not_computed": {
+      "kind": "exact",
+      "value": 60,
+      "structural": true,
+      "note": "entries of I Tables 1 and 3 to 7, counted, not computed"
+    },
+    "c1_within_unit": {
+      "kind": "exact",
+      "value": 126,
+      "margin": 0.04866672913403525,
+      "min_margin": 0.02,
+      "note": "of 130, within 2 half units; margin in half units"
+    },
+    "c1_rounded": {
+      "kind": "exact",
+      "value": 107,
+      "note": "of 130, within 1 half unit; two entries sit on the edge"
+    },
+    "c2_slip": {
+      "kind": "bound",
+      "value": 8.247224508056705,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "half units from the printed 0.1449"
+    },
+    "c2_slip_value": {
+      "kind": "value",
+      "value": 8.247224508056705,
+      "rtol": 0.001
+    },
+    "c2_next": {
+      "kind": "bound",
+      "value": 1.825191883839672,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "next largest miss among X_S, X_SS and X_Q, half units"
+    },
+    "c3_xss": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.38190066564192016,
+      "min_margin": 0.1,
+      "note": "of 5 X_SS entries, round to the print"
+    },
+    "c4_table3": {
+      "kind": "exact",
+      "value": 15,
+      "margin": 0.890826057904857,
+      "min_margin": 0.1,
+      "note": "of 15 entries of II Table 3, within one unit"
+    },
+    "c5_dabar": {
+      "kind": "bound",
+      "value": 0.13578306267190246,
+      "min": 0.13575,
+      "max": 0.13585,
+      "basis": "chosen",
+      "note": "rounds to 0.1358"
+    },
+    "c5_xs": {
+      "kind": "bound",
+      "value": 0.3300605747649454,
+      "min": 0.33005,
+      "max": 0.33015,
+      "basis": "chosen",
+      "note": "rounds to 0.3301"
+    },
+    "c6_gap": {
+      "kind": "bound",
+      "value": 1.0095646763019772e-08,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "zone volume, integration against Kummer, 5 parts"
+    },
+    "id_balance": {
+      "kind": "bound",
+      "value": 6.344600678165335e-09,
+      "max": 1e-07,
+      "basis": "identity",
+      "structural": true,
+      "note": "s = 1 - A (v - 1)"
+    },
+    "c7_gap": {
+      "kind": "bound",
+      "value": 0.0003406312849694171,
+      "max": 0.0005,
+      "basis": "theory",
+      "note": "X_S over its small-Da slope at 1e-5, minus 1"
+    },
+    "c7_order_dev": {
+      "kind": "bound",
+      "value": 0.0026800062768603805,
+      "max": 0.01,
+      "basis": "theory",
+      "note": "order of that gap in Da, largest distance from 1 in 6 cases"
+    },
+    "c7_q_gap": {
+      "kind": "bound",
+      "value": 0.0002048289773819434,
+      "max": 0.0005,
+      "basis": "theory",
+      "note": "the same gap for X_Q, a = 10 and 50"
+    },
+    "c8_order_min": {
+      "kind": "bound",
+      "value": 0.9929581114171753,
+      "min": 0.98,
+      "max": 1.02,
+      "basis": "theory",
+      "note": "self-convergence order in 1/sigma, 100-200-400"
+    },
+    "c8_order_max": {
+      "kind": "bound",
+      "value": 0.9996876235448624,
+      "min": 0.98,
+      "max": 1.02,
+      "basis": "theory",
+      "note": "the same, largest of 3 cases"
+    },
+    "c8_noise": {
+      "kind": "bound",
+      "value": 2.37947985371774e-06,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "tolerance effect over the finest difference"
+    },
+    "c9_gap": {
+      "kind": "bound",
+      "value": 2.0241497367123884e-09,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "feed equation against the extrapolated march"
+    },
+    "c10_value_a10": {
+      "kind": "value",
+      "value": 0.004522837718856643,
+      "rtol": 0.0001
+    },
+    "c10_value_a50": {
+      "kind": "value",
+      "value": 0.003486616105773943,
+      "rtol": 0.0001
+    },
+    "c10_gap100_a10": {
+      "kind": "value",
+      "value": 0.0036159801206603337,
+      "rtol": 0.0001
+    },
+    "c11_error_100": {
+      "kind": "bound",
+      "value": 0.0006851358550083453,
+      "min": 0.0005,
+      "basis": "chosen",
+      "note": "a = 50, Da-bar 0.1358, 100 parts"
+    },
+    "c11_error_200": {
+      "kind": "bound",
+      "value": 0.0003427880857481136,
+      "max": 0.0005,
+      "basis": "chosen",
+      "note": "the same, 200 parts"
+    },
+    "c12_gap": {
+      "kind": "bound",
+      "value": 3.193617592600617e-11,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "march at 25 tau with 5, 20, 100 parts against the root"
+    },
+    "c13_gap_xs": {
+      "kind": "bound",
+      "value": 3.1505908992812692e-12,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "newton against the march, X_S"
+    },
+    "c13_gap_st": {
+      "kind": "bound",
+      "value": 8.282957653094059e-14,
+      "max": 1e-07,
+      "basis": "tolerance",
+      "note": "newton against the march, S_T"
+    },
+    "c13_xs": {
+      "kind": "value",
+      "value": 0.4732942000432617,
+      "rtol": 1e-06
+    },
+    "c13_st": {
+      "kind": "value",
+      "value": 0.0398235363080379,
+      "rtol": 1e-06
+    },
+    "c14_total": {
+      "kind": "exact",
+      "value": 133,
+      "structural": true,
+      "note": "size of the CHOSEN grid"
+    },
+    "c14_tank_batch": {
+      "kind": "exact",
+      "value": 133,
+      "margin": 2.7509305098316617e-05,
+      "min_margin": 1e-05,
+      "note": "of 133 conditions; margin in the ratio"
+    },
+    "c14_batch_semi": {
+      "kind": "exact",
+      "value": 133,
+      "margin": 0.0006414044851803524,
+      "min_margin": 0.0001,
+      "note": "of 133 conditions; margin in the ratio"
+    },
+    "c14_both": {
+      "kind": "exact",
+      "value": 133,
+      "margin": 2.7509305098316617e-05,
+      "min_margin": 1e-05,
+      "note": "the smaller of the two counts; margin in the ratio"
+    },
+    "c14_ratio_tank": {
+      "kind": "value",
+      "value": 1.0000275093050983,
+      "rtol": 1e-06
+    },
+    "c14_ratio_batch": {
+      "kind": "value",
+      "value": 1.0006414044851804,
+      "rtol": 1e-06
+    },
+    "c15_factor": {
+      "kind": "bound",
+      "value": 1.2407930187787763,
+      "min": 1.2,
+      "basis": "chosen",
+      "note": "smallest of the 4 cases of II Table 2"
+    },
+    "c15_value": {
+      "kind": "value",
+      "value": 1.2407930187787763,
+      "rtol": 1e-05
+    },
+    "c16_fraction": {
+      "kind": "bound",
+      "value": 0.009320079663200262,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "largest zone fraction of the tank at tau = 1000/E"
+    },
+    "c16_value": {
+      "kind": "value",
+      "value": 0.009320079663200262,
+      "rtol": 1e-05
+    },
+    "c17_ratio": {
+      "kind": "bound",
+      "value": 54.13068377462956,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "time for 99 % of B, Z0 = 0.0148 over 0, a = 17.5"
+    },
+    "c17_value": {
+      "kind": "value",
+      "value": 54.13068377462956,
+      "rtol": 0.001
+    },
+    "c17_short": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.0060788835701067745,
+      "min_margin": 0.003,
+      "note": "of 20 parts, less A than B; margin in A/B"
+    },
+    "c18_ratio": {
+      "kind": "bound",
+      "value": 1.7035037076389252,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "X_Q at a = 50 over a = 10, Da-bar 0.005"
+    },
+    "c18_value": {
+      "kind": "value",
+      "value": 1.7035037076389252,
+      "rtol": 1e-05
+    },
+    "c18_limit": {
+      "kind": "value",
+      "value": 1.7523788346502702,
+      "rtol": 1e-06
+    },
+    "c18_da": {
+      "kind": "value",
+      "value": 0.48139016610019386,
+      "rtol": 0.0001
+    },
+    "c19_slope": {
+      "kind": "bound",
+      "value": -0.49778268153130656,
+      "min": -0.51,
+      "max": -0.49,
+      "basis": "theory",
+      "note": "exponent -1/2"
+    },
+    "c20_min": {
+      "kind": "bound",
+      "value": 0.0007155213353327028,
+      "min": 0.0005,
+      "max": 0.004,
+      "basis": "chosen",
+      "note": "shift of X_S by finite k1, smallest of 3"
+    },
+    "c20_max": {
+      "kind": "bound",
+      "value": 0.00134995368132948,
+      "min": 0.0005,
+      "max": 0.004,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "c20_max_value": {
+      "kind": "value",
+      "value": 0.00134995368132948,
+      "rtol": 0.001
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c0_rate": [
+      "vortex lifetime 10 instead of 12"
+    ],
+    "c5_dabar": [
+      "M = 50 for Da-bar 0.1358 (I p. 88)"
+    ],
+    "c5_xs": [
+      "M = 50 for Da-bar 0.1358 (I p. 88)"
+    ],
+    "c1_within_unit": [
+      "F = 0.105 at a = 50 in II Table 2 (its footnote)",
+      "the entry 0.1449 read as 0.1445",
+      "X_SS with the printed Da-bar (on k2o)",
+      "II Table 3: a part stopped at C_B = 1e-4",
+      "R0 of II eq. 43 not diluted"
+    ],
+    "c1_rounded": [
+      "F = 0.105 at a = 50 in II Table 2 (its footnote)",
+      "the entry 0.1449 read as 0.1445",
+      "X_SS with the printed Da-bar (on k2o)",
+      "II Table 3: a part stopped at C_B = 1e-4",
+      "R0 of II eq. 43 not diluted"
+    ],
+    "c2_slip": [
+      "the entry 0.1449 read as 0.1445"
+    ],
+    "c2_slip_value": [
+      "the entry 0.1449 read as 0.1445"
+    ],
+    "c2_next": [
+      "F = 0.105 at a = 50 in II Table 2 (its footnote)",
+      "X_SS with the printed Da-bar (on k2o)",
+      "II Table 3: a part stopped at C_B = 1e-4",
+      "R0 of II eq. 43 not diluted"
+    ],
+    "c3_xss": [
+      "X_SS with the printed Da-bar (on k2o)"
+    ],
+    "c4_table3": [
+      "II Table 3: a part stopped at C_B = 1e-4"
+    ],
+    "c6_gap": [
+      "closed form only: Da B for Da (1 + B)"
+    ],
+    "id_balance": [],
+    "c7_gap": [
+      "small-Da slopes without the term 2A"
+    ],
+    "c7_order_dev": [
+      "small-Da slopes without the term 2A"
+    ],
+    "c7_q_gap": [
+      "small-Da slopes without the term 2A"
+    ],
+    "c8_order_min": [
+      "feed marched by the midpoint rule",
+      "integration tolerance 1e-3 in the order study"
+    ],
+    "c8_order_max": [
+      "feed marched by the midpoint rule",
+      "integration tolerance 1e-3 in the order study"
+    ],
+    "c8_noise": [
+      "integration tolerance 1e-3 in the order study"
+    ],
+    "c9_gap": [
+      "integration tolerance 1e-3 in the order study",
+      "feed volume left out of the feed equation"
+    ],
+    "c10_value_a10": [
+      "50 parts instead of 20, a = 10"
+    ],
+    "c10_gap100_a10": [
+      "50 parts instead of 20, a = 10",
+      "sensitivity: 200 parts as the reference of the gap, a = 10"
+    ],
+    "c10_value_a50": [
+      "10 parts instead of 20, a = 50"
+    ],
+    "c11_error_100": [
+      "three figures judged at Da-bar 0.01358"
+    ],
+    "c11_error_200": [
+      "three figures judged at 50 and 100 parts"
+    ],
+    "c12_gap": [
+      "stirred tank: a' left out of (phi - a' - e^T)"
+    ],
+    "c13_gap_xs": [
+      "newton route only: beta3 = 1"
+    ],
+    "c13_gap_st": [
+      "newton route only: beta3 = 1"
+    ],
+    "c13_xs": [
+      "newton route only: beta3 = 1"
+    ],
+    "c13_st": [
+      "newton route only: beta3 = 1"
+    ],
+    "c16_fraction": [
+      "residence time 500/E"
+    ],
+    "c16_value": [
+      "residence time 500/E"
+    ],
+    "c14_tank_batch": [
+      "scan: tank zones fed with fresh A"
+    ],
+    "c14_batch_semi": [
+      "scan: batch without self-engulfment"
+    ],
+    "c14_both": [
+      "scan: batch without self-engulfment",
+      "scan: tank zones fed with fresh A"
+    ],
+    "c14_ratio_tank": [
+      "scan: batch without self-engulfment",
+      "scan: tank zones fed with fresh A"
+    ],
+    "c14_ratio_batch": [
+      "scan: batch without self-engulfment"
+    ],
+    "c15_factor": [
+      "batch with a tenth of Z0"
+    ],
+    "c15_value": [
+      "batch with a tenth of Z0"
+    ],
+    "c17_ratio": [
+      "plug flow zone with Z0 = 0.0074"
+    ],
+    "c17_value": [
+      "plug flow zone with Z0 = 0.0074"
+    ],
+    "c17_short": [
+      "plug flow zone with Z0 = 0.0074"
+    ],
+    "c18_ratio": [
+      "a = 20 instead of 50 for X_Q"
+    ],
+    "c18_value": [
+      "a = 20 instead of 50 for X_Q"
+    ],
+    "c18_limit": [
+      "a = 20 instead of 50 for X_Q"
+    ],
+    "c18_da": [
+      "a = 20 instead of 50 for X_Q"
+    ],
+    "c19_slope": [
+      "loss of C second order in A"
+    ],
+    "c20_min": [
+      "k1 a tenth of the printed value",
+      "k1 ten times the printed value"
+    ],
+    "c20_max": [
+      "k1 a tenth of the printed value",
+      "k1 ten times the printed value"
+    ],
+    "c20_max_value": [
+      "k1 a tenth of the printed value",
+      "k1 ten times the printed value"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  }
+}

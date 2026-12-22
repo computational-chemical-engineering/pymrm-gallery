@@ -1,0 +1,1939 @@
+{
+  "page": "J6.1",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_count": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.14285714285713258,
+      "min_margin": 0.05,
+      "note": "of 7 printed results; margin in half units"
+    },
+    "c2_ratio": {
+      "kind": "bound",
+      "value": 1.215625,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "factor needed over factor allowed; 1 would be a fit"
+    },
+    "c3_max": {
+      "kind": "bound",
+      "value": 0.8458593512219045,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "largest exponent over 32 sieve corners; model 1"
+    },
+    "c4_count": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 2.9551302472614793,
+      "min_margin": 1.0,
+      "note": "harmonic mean in twice, mass mean out; margin in um"
+    },
+    "c5_gap": {
+      "kind": "bound",
+      "value": 4.380633356060315e-07,
+      "max": 5e-06,
+      "basis": "tolerance",
+      "note": "finite volumes against eigenmodes, A and R, 6 cases"
+    },
+    "c6_order_min": {
+      "kind": "bound",
+      "value": 0.9684427867927214,
+      "min": 0.95,
+      "max": 1.01,
+      "basis": "theory",
+      "note": "self-convergence order of A, 6 cases, smallest"
+    },
+    "c6_order_max": {
+      "kind": "bound",
+      "value": 0.9882336160068993,
+      "min": 0.95,
+      "max": 1.01,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c7_gap": {
+      "kind": "bound",
+      "value": 5.140526719848992e-07,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "8 against 16 directions per half range"
+    },
+    "c8_gap": {
+      "kind": "bound",
+      "value": 3.968885997629457e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "no scattering, closed forms, t0 = 1 and 5"
+    },
+    "c9_max": {
+      "kind": "bound",
+      "value": 0.5250572040750912,
+      "max": 0.55,
+      "basis": "chosen",
+      "note": "P25, markers 8 and 9, both inlets; rests on DIGITISED Fig. 9"
+    },
+    "c10_max": {
+      "kind": "bound",
+      "value": 0.7160251156393215,
+      "max": 0.75,
+      "basis": "chosen",
+      "note": "largest of 30 plateaus, both inlets; rests on DIGITISED Fig. 9"
+    },
+    "c11_min": {
+      "kind": "bound",
+      "value": 0.12029733400550505,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "rear loss at t0 = 4.6, markers 8 and 9; rests on DIGITISED Fig. 9"
+    },
+    "c12_min": {
+      "kind": "bound",
+      "value": 2.2032575184289853,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "t0 for 1 % rear loss over ln 100; rests on DIGITISED Fig. 9"
+    },
+    "c13_share_over_k": {
+      "kind": "bound",
+      "value": 0.2826576827957328,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "kappa/k, 30 pairs; rests on DIGITISED Fig. 9"
+    },
+    "c13_k": {
+      "kind": "bound",
+      "value": 0.71236132630218,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "k/beta, 30 pairs; rests on DIGITISED Fig. 9"
+    },
+    "c14_low": {
+      "kind": "bound",
+      "value": -0.31439230728663603,
+      "max": -0.2,
+      "basis": "chosen",
+      "note": "exp(-kappa x) at 0.1 g/L; rests on DIGITISED Fig. 9"
+    },
+    "c14_high": {
+      "kind": "bound",
+      "value": 0.7704618961081928,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "exp(-kappa x) at 0.5 g/L; rests on DIGITISED Fig. 9"
+    },
+    "c15_wall_min": {
+      "kind": "bound",
+      "value": 7.1233615648631705,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "ZRM over RTE at the window; rests on DIGITISED Fig. 9"
+    },
+    "c15_roots": {
+      "kind": "exact",
+      "value": 1,
+      "note": "crossings of the local rates, scan of the whole slab"
+    },
+    "c16_gap": {
+      "kind": "bound",
+      "value": 320.0,
+      "min": 225.0,
+      "basis": "chosen",
+      "note": "cm2/g, 5 reading errors; DIGITISED Fig. 9"
+    },
+    "c17_min": {
+      "kind": "bound",
+      "value": 0.4890066616564193,
+      "min": 0.4,
+      "max": 0.95,
+      "basis": "chosen",
+      "note": "part of scattering, markers 8-10, both orders; rests on DIGITISED Fig. 9"
+    },
+    "c17_max": {
+      "kind": "bound",
+      "value": 0.8726813427636074,
+      "min": 0.4,
+      "max": 0.95,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "c18_ratio": {
+      "kind": "bound",
+      "value": 0.3166920722744409,
+      "max": 0.5,
+      "basis": "chosen",
+      "note": "isotropic; DIGITISED BR Fig. 3 and CA Fig. 9"
+    },
+    "c19_min": {
+      "kind": "bound",
+      "value": 7.442507598784195,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "beta* CA over BR, smallest of readings A, B, C"
+    },
+    "c20_max": {
+      "kind": "bound",
+      "value": 0.026385597566582958,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "share at 366 nm, largest of readings A, B, C"
+    },
+    "c21_min": {
+      "kind": "bound",
+      "value": 0.004263330640992935,
+      "min": 0.0,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "P1 plateau error, 30 pairs, smallest"
+    },
+    "c21_max": {
+      "kind": "bound",
+      "value": 0.03498691639832008,
+      "min": 0.0,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "the same, largest"
+    },
+    "c22_order": {
+      "kind": "bound",
+      "value": 1.9989859281066695,
+      "min": 1.95,
+      "max": 2.05,
+      "basis": "theory",
+      "note": "P1 in pymrm, 100-200-400 cells"
+    },
+    "c22_gap": {
+      "kind": "bound",
+      "value": 2.2474603289523998e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "P1 in pymrm, extrapolated, against the closed form"
+    },
+    "c23_balance": {
+      "kind": "bound",
+      "value": 5.10702591327572e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "structural": true,
+      "note": "holds by construction in finite volumes"
+    },
+    "k_gap": {
+      "kind": "bound",
+      "value": 1.5443202272535927e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "eigenvalue against the transcendental equation"
+    },
+    "zrm_excess_min": {
+      "kind": "bound",
+      "value": 0.2839757908057202,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "ZRM minus RTE, absorbed fraction, 30 pairs, 3 thicknesses"
+    },
+    "hl_numeric": {
+      "kind": "bound",
+      "value": 4.3153332440759584e-07,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "headline with 8 directions, or twice the thickness"
+    },
+    "mc_z": {
+      "kind": "bound",
+      "value": 2.2678522468500053,
+      "max": 4.0,
+      "basis": "chosen",
+      "note": "standard errors, seeded photon tracking, 4 cases"
+    },
+    "phase_gap": {
+      "kind": "bound",
+      "value": 3.608622805018058e-07,
+      "max": 5e-06,
+      "basis": "tolerance",
+      "note": "finite volumes (8 directions) against modes (16), 4 cases"
+    },
+    "alt_held": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.08300428459704046,
+      "min_margin": 0.02,
+      "note": "of 9 verdicts, CA Eq. 14; relative margin"
+    },
+    "fwd_held": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.07745250082594413,
+      "min_margin": 0.02,
+      "note": "of 9 verdicts, forward-peaked, CHOSEN"
+    },
+    "c18_points": {
+      "kind": "exact",
+      "value": 15,
+      "note": "points of BR Fig. 3 with C of 0.02 kg/m3 or more"
+    },
+    "T_A_col_high": {
+      "kind": "value",
+      "value": 0.43180231857428086,
+      "rtol": 1e-06
+    },
+    "T_A_col_low": {
+      "kind": "value",
+      "value": 0.36629924770135314,
+      "rtol": 1e-06
+    },
+    "T_A_col_mid": {
+      "kind": "value",
+      "value": 0.4300301568423179,
+      "rtol": 1e-06
+    },
+    "T_A_diff_high": {
+      "kind": "value",
+      "value": 0.37236033664696955,
+      "rtol": 1e-06
+    },
+    "T_A_diff_low": {
+      "kind": "value",
+      "value": 0.3231150440579271,
+      "rtol": 1e-06
+    },
+    "T_A_diff_mid": {
+      "kind": "value",
+      "value": 0.37102931748391843,
+      "rtol": 1e-06
+    },
+    "T_R_col_high": {
+      "kind": "value",
+      "value": 0.5681936816434808,
+      "rtol": 1e-06
+    },
+    "T_R_col_low": {
+      "kind": "value",
+      "value": 0.5645726020601198,
+      "rtol": 1e-06
+    },
+    "T_R_col_mid": {
+      "kind": "value",
+      "value": 0.5681912793064314,
+      "rtol": 1e-06
+    },
+    "T_R_diff_high": {
+      "kind": "value",
+      "value": 0.6276366592351212,
+      "rtol": 1e-06
+    },
+    "T_R_diff_low": {
+      "kind": "value",
+      "value": 0.6249128966479883,
+      "rtol": 1e-06
+    },
+    "T_R_diff_mid": {
+      "kind": "value",
+      "value": 0.6276348549089291,
+      "rtol": 1e-06
+    },
+    "T_T_col_high": {
+      "kind": "value",
+      "value": 3.999782238289836e-06,
+      "rtol": 1e-05
+    },
+    "T_T_col_low": {
+      "kind": "value",
+      "value": 0.06912815023852702,
+      "rtol": 1e-06
+    },
+    "T_T_col_mid": {
+      "kind": "value",
+      "value": 0.0017785638512506667,
+      "rtol": 1e-06
+    },
+    "T_T_diff_high": {
+      "kind": "value",
+      "value": 3.004117909202525e-06,
+      "rtol": 1e-05
+    },
+    "T_T_diff_low": {
+      "kind": "value",
+      "value": 0.051972059294084536,
+      "rtol": 1e-06
+    },
+    "T_T_diff_mid": {
+      "kind": "value",
+      "value": 0.0013358276071524368,
+      "rtol": 1e-06
+    },
+    "alt_c18_ratio": {
+      "kind": "value",
+      "value": 0.21182792837781406,
+      "rtol": 1e-06
+    },
+    "beta_br": {
+      "kind": "value",
+      "value": 7000.0,
+      "rtol": 1e-06
+    },
+    "beyond_m8": {
+      "kind": "value",
+      "value": 0.38971694903290177,
+      "rtol": 1e-06
+    },
+    "beyond_m9": {
+      "kind": "value",
+      "value": 0.43143884600710347,
+      "rtol": 1e-06
+    },
+    "beyond_zrm_m8": {
+      "kind": "value",
+      "value": 0.08775000023638242,
+      "rtol": 1e-06
+    },
+    "beyond_zrm_m9": {
+      "kind": "value",
+      "value": 0.06222693576707956,
+      "rtol": 1e-06
+    },
+    "br_line_A": {
+      "kind": "value",
+      "value": 0.02722534308288882,
+      "rtol": 1e-06
+    },
+    "br_line_B": {
+      "kind": "value",
+      "value": 0.09734208049459725,
+      "rtol": 1e-06
+    },
+    "br_line_C": {
+      "kind": "value",
+      "value": 0.1639473900462477,
+      "rtol": 1e-06
+    },
+    "br_line_zrm": {
+      "kind": "value",
+      "value": 0.9698026165776815,
+      "rtol": 1e-06
+    },
+    "c10_col": {
+      "kind": "value",
+      "value": 0.7160251156393215,
+      "rtol": 1e-06
+    },
+    "c10_corner": {
+      "kind": "value",
+      "value": 0.7173906786544756,
+      "rtol": 1e-06
+    },
+    "c10_diff": {
+      "kind": "value",
+      "value": 0.6595265533274141,
+      "rtol": 1e-06
+    },
+    "c10_flip": {
+      "kind": "value",
+      "value": 0.15311191130264573,
+      "rtol": 1e-05
+    },
+    "c11_m8": {
+      "kind": "value",
+      "value": 0.12029733400550505,
+      "rtol": 1e-06
+    },
+    "c11_m9": {
+      "kind": "value",
+      "value": 0.16400008267735416,
+      "rtol": 1e-06
+    },
+    "c12_m8": {
+      "kind": "value",
+      "value": 2.2032575184289853,
+      "rtol": 1e-06
+    },
+    "c12_m9": {
+      "kind": "value",
+      "value": 2.757837793344714,
+      "rtol": 1e-06
+    },
+    "c15_cross_m8": {
+      "kind": "value",
+      "value": 2.433263413942345,
+      "rtol": 1e-06
+    },
+    "c15_cross_m9": {
+      "kind": "value",
+      "value": 2.7769673220588125,
+      "rtol": 1e-06
+    },
+    "c15_wall_m8": {
+      "kind": "value",
+      "value": 7.1233615648631705,
+      "rtol": 1e-06
+    },
+    "c15_wall_m9": {
+      "kind": "value",
+      "value": 11.464343951841272,
+      "rtol": 1e-06
+    },
+    "c17_first_m10": {
+      "kind": "value",
+      "value": 0.5074532436233514,
+      "rtol": 1e-06
+    },
+    "c17_first_m8": {
+      "kind": "value",
+      "value": 0.8726813427636074,
+      "rtol": 1e-06
+    },
+    "c17_first_m9": {
+      "kind": "value",
+      "value": 0.5293647998316132,
+      "rtol": 1e-06
+    },
+    "c17_last_m10": {
+      "kind": "value",
+      "value": 0.49184015548431076,
+      "rtol": 1e-06
+    },
+    "c17_last_m8": {
+      "kind": "value",
+      "value": 0.8547110828731692,
+      "rtol": 1e-06
+    },
+    "c17_last_m9": {
+      "kind": "value",
+      "value": 0.4890066616564193,
+      "rtol": 1e-06
+    },
+    "c18_corner": {
+      "kind": "value",
+      "value": 0.3990020428302525,
+      "rtol": 1e-06
+    },
+    "c18_flip_half": {
+      "kind": "value",
+      "value": 0.34904137397192503,
+      "rtol": 1e-05
+    },
+    "c18_flip_one": {
+      "kind": "value",
+      "value": 0.6691545479992755,
+      "rtol": 1e-05
+    },
+    "c18_flip_one_corner": {
+      "kind": "value",
+      "value": 0.5945959405812038,
+      "rtol": 1e-05
+    },
+    "c18_sigma": {
+      "kind": "value",
+      "value": 16246.303307678818,
+      "rtol": 1e-06
+    },
+    "c18_sigma_max": {
+      "kind": "value",
+      "value": 159000.6157716734,
+      "rtol": 0.0001
+    },
+    "c19_A": {
+      "kind": "value",
+      "value": 7.442507598784195,
+      "rtol": 1e-06
+    },
+    "c19_B": {
+      "kind": "value",
+      "value": 7.787571428571429,
+      "rtol": 1e-06
+    },
+    "c19_C": {
+      "kind": "value",
+      "value": 8.078,
+      "rtol": 1e-06
+    },
+    "c20_A": {
+      "kind": "value",
+      "value": 0.0037736080225926672,
+      "rtol": 1e-06
+    },
+    "c20_B": {
+      "kind": "value",
+      "value": 0.014528644543503385,
+      "rtol": 1e-06
+    },
+    "c20_C": {
+      "kind": "value",
+      "value": 0.026385597566582958,
+      "rtol": 1e-06
+    },
+    "c22_exact_order": {
+      "kind": "value",
+      "value": 1.9996825424193883,
+      "rtol": 0.0001
+    },
+    "c3_centre": {
+      "kind": "value",
+      "value": 0.6418348575771425,
+      "rtol": 1e-06
+    },
+    "c3_loo_max": {
+      "kind": "value",
+      "value": 0.6713024283613235,
+      "rtol": 1e-06
+    },
+    "c3_loo_min": {
+      "kind": "value",
+      "value": 0.6317328623925861,
+      "rtol": 1e-06
+    },
+    "c3_min": {
+      "kind": "value",
+      "value": 0.4894350668697687,
+      "rtol": 1e-06
+    },
+    "c4_mass": {
+      "kind": "value",
+      "value": 164.25,
+      "rtol": 1e-06
+    },
+    "c4_mass_low": {
+      "kind": "value",
+      "value": 151.0,
+      "rtol": 1e-06
+    },
+    "c4_optical": {
+      "kind": "value",
+      "value": 137.25301204819277,
+      "rtol": 1e-06
+    },
+    "c4_window_hi": {
+      "kind": "value",
+      "value": 140.71294559099437,
+      "rtol": 1e-06
+    },
+    "c4_window_lo": {
+      "kind": "value",
+      "value": 134.1681574239714,
+      "rtol": 1e-06
+    },
+    "c6_exact_max": {
+      "kind": "value",
+      "value": 0.9960277112741845,
+      "rtol": 0.001
+    },
+    "c6_exact_min": {
+      "kind": "value",
+      "value": 0.9791015425757785,
+      "rtol": 0.001
+    },
+    "c9_flip": {
+      "kind": "value",
+      "value": 0.11616030415718517,
+      "rtol": 1e-05
+    },
+    "fig27_ratio": {
+      "kind": "value",
+      "value": 0.8517823639774859,
+      "rtol": 1e-06
+    },
+    "fit_ph7": {
+      "kind": "value",
+      "value": 34.88124552875002,
+      "rtol": 0.001
+    },
+    "fwd_c10_max": {
+      "kind": "value",
+      "value": 0.8394972948629689,
+      "rtol": 1e-06
+    },
+    "fwd_c18_ratio": {
+      "kind": "value",
+      "value": 0.6567915871741664,
+      "rtol": 1e-06
+    },
+    "glass_allowed": {
+      "kind": "value",
+      "value": 0.9142857142857143,
+      "rtol": 1e-06
+    },
+    "glass_needed": {
+      "kind": "value",
+      "value": 1.1114285714285714,
+      "rtol": 1e-06
+    },
+    "hg_m8_col": {
+      "kind": "value",
+      "value": 0.6614238988898127,
+      "rtol": 1e-06
+    },
+    "hg_m8_diff": {
+      "kind": "value",
+      "value": 0.5777033435407987,
+      "rtol": 1e-06
+    },
+    "hg_m9_col": {
+      "kind": "value",
+      "value": 0.55944748719847,
+      "rtol": 1e-06
+    },
+    "hg_m9_diff": {
+      "kind": "value",
+      "value": 0.478605622705108,
+      "rtol": 1e-06
+    },
+    "hl_base_max": {
+      "kind": "value",
+      "value": 0.5250572040750912,
+      "rtol": 1e-06
+    },
+    "hl_base_min": {
+      "kind": "value",
+      "value": 0.37236334072248395,
+      "rtol": 1e-06
+    },
+    "hl_down_max": {
+      "kind": "value",
+      "value": 0.5010241254893641,
+      "rtol": 1e-06
+    },
+    "hl_down_min": {
+      "kind": "value",
+      "value": 0.33424538164390116,
+      "rtol": 1e-06
+    },
+    "hl_eq14_max": {
+      "kind": "value",
+      "value": 0.45182931396247705,
+      "rtol": 1e-06
+    },
+    "hl_eq14_min": {
+      "kind": "value",
+      "value": 0.3220616642551129,
+      "rtol": 1e-06
+    },
+    "hl_hg_max": {
+      "kind": "value",
+      "value": 0.6614238988898127,
+      "rtol": 1e-06
+    },
+    "hl_hg_min": {
+      "kind": "value",
+      "value": 0.478605622705108,
+      "rtol": 1e-06
+    },
+    "hl_high_max": {
+      "kind": "value",
+      "value": 0.527506421339393,
+      "rtol": 1e-06
+    },
+    "hl_high_min": {
+      "kind": "value",
+      "value": 0.37575361827239084,
+      "rtol": 1e-06
+    },
+    "hl_low_max": {
+      "kind": "value",
+      "value": 0.5225986372599825,
+      "rtol": 1e-06
+    },
+    "hl_low_min": {
+      "kind": "value",
+      "value": 0.36894701374841465,
+      "rtol": 1e-06
+    },
+    "hl_up_max": {
+      "kind": "value",
+      "value": 0.5465767021415954,
+      "rtol": 1e-06
+    },
+    "hl_up_min": {
+      "kind": "value",
+      "value": 0.40457520408491454,
+      "rtol": 1e-06
+    },
+    "hl_wall_max": {
+      "kind": "value",
+      "value": 0.5482507524775545,
+      "rtol": 1e-06
+    },
+    "hl_wall_min": {
+      "kind": "value",
+      "value": 0.3972993013454595,
+      "rtol": 1e-06
+    },
+    "kappa_cross_A": {
+      "kind": "value",
+      "value": 338.3275229357798,
+      "rtol": 1e-06
+    },
+    "kappa_cross_B": {
+      "kind": "value",
+      "value": 343.07339449541286,
+      "rtol": 1e-06
+    },
+    "kappa_cross_C": {
+      "kind": "value",
+      "value": 348.07339449541286,
+      "rtol": 1e-06
+    },
+    "limit_gap": {
+      "kind": "value",
+      "value": 2.6887986259716e-06,
+      "rtol": 0.03
+    },
+    "line_carlo": {
+      "kind": "value",
+      "value": 94.9439505298882,
+      "rtol": 0.001
+    },
+    "line_p25": {
+      "kind": "value",
+      "value": 32.654094407206436,
+      "rtol": 0.001
+    },
+    "narrow_max": {
+      "kind": "value",
+      "value": 35.83783783783784,
+      "rtol": 1e-06
+    },
+    "narrow_min": {
+      "kind": "value",
+      "value": 29.967637540453076,
+      "rtol": 1e-06
+    },
+    "order_T_last": {
+      "kind": "value",
+      "value": 1.2931885930143021,
+      "rtol": 0.001
+    },
+    "p1_A": {
+      "kind": "value",
+      "value": 0.3294304285581869,
+      "rtol": 1e-06
+    },
+    "p1_black": {
+      "kind": "value",
+      "value": 1.071796769724491,
+      "rtol": 1e-06
+    },
+    "p25_m10_col": {
+      "kind": "value",
+      "value": 0.3009457063251808,
+      "rtol": 1e-06
+    },
+    "p25_m10_diff": {
+      "kind": "value",
+      "value": 0.25265486579866336,
+      "rtol": 1e-06
+    },
+    "p25_m7_col": {
+      "kind": "value",
+      "value": 0.5951952691068568,
+      "rtol": 1e-06
+    },
+    "p25_m7_diff": {
+      "kind": "value",
+      "value": 0.532283922274063,
+      "rtol": 1e-06
+    },
+    "p25_m8_col": {
+      "kind": "value",
+      "value": 0.5250572040750912,
+      "rtol": 1e-06
+    },
+    "p25_m8_diff": {
+      "kind": "value",
+      "value": 0.4620747832276095,
+      "rtol": 1e-06
+    },
+    "p25_m9_col": {
+      "kind": "value",
+      "value": 0.43180631830007343,
+      "rtol": 1e-06
+    },
+    "p25_m9_diff": {
+      "kind": "value",
+      "value": 0.37236334072248395,
+      "rtol": 1e-06
+    },
+    "ratio_m10": {
+      "kind": "value",
+      "value": 0.774609029301099,
+      "rtol": 1e-06
+    },
+    "ratio_m6": {
+      "kind": "value",
+      "value": 0.9818464053897771,
+      "rtol": 1e-06
+    },
+    "ratio_m7": {
+      "kind": "value",
+      "value": 0.9035136548597886,
+      "rtol": 1e-06
+    },
+    "ratio_m8": {
+      "kind": "value",
+      "value": 0.8104862919522344,
+      "rtol": 1e-06
+    },
+    "ratio_m9": {
+      "kind": "value",
+      "value": 0.7296467424993954,
+      "rtol": 1e-06
+    },
+    "refit_c1_max": {
+      "kind": "value",
+      "value": 0.9253341023617677,
+      "rtol": 1e-06
+    },
+    "refit_c1_min": {
+      "kind": "value",
+      "value": 0.8672369401888096,
+      "rtol": 1e-06
+    },
+    "refit_c2_max": {
+      "kind": "value",
+      "value": 0.8986153300097556,
+      "rtol": 1e-06
+    },
+    "refit_c2_min": {
+      "kind": "value",
+      "value": 0.8207165590953026,
+      "rtol": 1e-06
+    },
+    "refit_c3_max": {
+      "kind": "value",
+      "value": 0.8345928458761626,
+      "rtol": 1e-06
+    },
+    "refit_c3_min": {
+      "kind": "value",
+      "value": 0.7033067978551643,
+      "rtol": 1e-06
+    },
+    "refit_c4_max": {
+      "kind": "value",
+      "value": 0.7912634603655643,
+      "rtol": 1e-06
+    },
+    "refit_c4_min": {
+      "kind": "value",
+      "value": 0.6225799563024184,
+      "rtol": 1e-06
+    },
+    "refit_cell_flip_hi": {
+      "kind": "value",
+      "value": 0.059567087687073556,
+      "rtol": 1e-05
+    },
+    "refit_cell_flip_lo": {
+      "kind": "value",
+      "value": 0.012149853143135141,
+      "rtol": 1e-05
+    },
+    "refit_eq14_c3_max": {
+      "kind": "value",
+      "value": 0.3283386862888881,
+      "rtol": 1e-06
+    },
+    "refit_eq14_c3_min": {
+      "kind": "value",
+      "value": 0.17345956843463292,
+      "rtol": 1e-06
+    },
+    "refit_eq14_c4_max": {
+      "kind": "value",
+      "value": 0.3855190267440088,
+      "rtol": 1e-06
+    },
+    "refit_eq14_c4_min": {
+      "kind": "value",
+      "value": 0.263218989222492,
+      "rtol": 1e-06
+    },
+    "refit_eq14_from_m8": {
+      "kind": "value",
+      "value": 2.0203459236386596,
+      "rtol": 1e-06
+    },
+    "refit_eq14_from_m9": {
+      "kind": "value",
+      "value": 2.979511475017179,
+      "rtol": 1e-06
+    },
+    "refit_hi": {
+      "kind": "value",
+      "value": 0.9253341023617677,
+      "rtol": 1e-06
+    },
+    "refit_lo": {
+      "kind": "value",
+      "value": 0.6225799563024184,
+      "rtol": 1e-06
+    },
+    "refit_sim_flip": {
+      "kind": "value",
+      "value": 0.7952388084480124,
+      "rtol": 1e-05
+    },
+    "refit_sim_max": {
+      "kind": "value",
+      "value": 0.5423308875872498,
+      "rtol": 1e-06
+    },
+    "refit_sim_min": {
+      "kind": "value",
+      "value": 0.37254407012599555,
+      "rtol": 1e-06
+    },
+    "share_p25_m8": {
+      "kind": "value",
+      "value": 0.07148530579825259,
+      "rtol": 1e-06
+    },
+    "share_p25_m9": {
+      "kind": "value",
+      "value": 0.04080596004063664,
+      "rtol": 1e-06
+    },
+    "sigma_flip": {
+      "kind": "value",
+      "value": 0.011689397587733848,
+      "rtol": 1e-05
+    },
+    "t0_high": {
+      "kind": "value",
+      "value": 35.436,
+      "rtol": 1e-06
+    },
+    "t0_low": {
+      "kind": "value",
+      "value": 7.087199999999999,
+      "rtol": 1e-06
+    },
+    "t0_mid": {
+      "kind": "value",
+      "value": 17.718,
+      "rtol": 1e-06
+    },
+    "tau1_m8": {
+      "kind": "value",
+      "value": 10.146375835923271,
+      "rtol": 1e-06
+    },
+    "tau1_m9": {
+      "kind": "value",
+      "value": 12.700312383702265,
+      "rtol": 1e-06
+    },
+    "thiele": {
+      "kind": "value",
+      "value": 2.4796884320414128,
+      "rtol": 1e-06
+    },
+    "volume_diameter": {
+      "kind": "value",
+      "value": 212.37166338267002,
+      "rtol": 1e-06
+    },
+    "volume_radius": {
+      "kind": "value",
+      "value": 849.4866535306801,
+      "rtol": 1e-06
+    },
+    "wall_flip": {
+      "kind": "value",
+      "value": 0.10710742154781465,
+      "rtol": 1e-05
+    },
+    "zrm_carlo": {
+      "kind": "value",
+      "value": 0.2631578947368421,
+      "rtol": 1e-06
+    },
+    "zrm_glass": {
+      "kind": "value",
+      "value": 106.83760683760684,
+      "rtol": 1e-06
+    },
+    "zrm_mcrit": {
+      "kind": "value",
+      "value": 0.3066666666666666,
+      "rtol": 1e-06
+    },
+    "zrm_merck": {
+      "kind": "value",
+      "value": 4.032258064516129,
+      "rtol": 1e-06
+    },
+    "zrm_mix": {
+      "kind": "value",
+      "value": 137.36263736263737,
+      "rtol": 1e-06
+    },
+    "zrm_mix_eq15": {
+      "kind": "value",
+      "value": 137.12328767123287,
+      "rtol": 1e-06
+    },
+    "zrm_p25": {
+      "kind": "value",
+      "value": 0.7142857142857143,
+      "rtol": 1e-06
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_count": [
+      "alpha/gamma = 1 instead of 2/3",
+      "largest bead class of the mixture 210-250 um"
+    ],
+    "c4_count": [
+      "alpha/gamma = 1 instead of 2/3",
+      "mixture slope -0.19 instead of -0.21"
+    ],
+    "c4_mass": [
+      "largest bead class of the mixture 210-250 um"
+    ],
+    "c4_mass_low": [
+      "largest bead class of the mixture 210-250 um"
+    ],
+    "c4_optical": [
+      "optical sizes set to the sieve means"
+    ],
+    "c4_window_hi": [
+      "alpha/gamma = 1 instead of 2/3",
+      "mixture slope -0.19 instead of -0.21"
+    ],
+    "c4_window_lo": [
+      "alpha/gamma = 1 instead of 2/3",
+      "mixture slope -0.19 instead of -0.21"
+    ],
+    "volume_diameter": [
+      "reactor length 12 cm instead of 10 cm"
+    ],
+    "volume_radius": [
+      "reactor length 12 cm instead of 10 cm"
+    ],
+    "zrm_carlo": [
+      "alpha/gamma = 1 instead of 2/3"
+    ],
+    "zrm_glass": [
+      "alpha/gamma = 1 instead of 2/3"
+    ],
+    "zrm_mcrit": [
+      "alpha/gamma = 1 instead of 2/3"
+    ],
+    "zrm_merck": [
+      "alpha/gamma = 1 instead of 2/3"
+    ],
+    "zrm_mix": [
+      "alpha/gamma = 1 instead of 2/3"
+    ],
+    "zrm_mix_eq15": [
+      "largest bead class of the mixture 210-250 um"
+    ],
+    "zrm_p25": [
+      "alpha/gamma = 1 instead of 2/3"
+    ],
+    "c2_ratio": [
+      "optical sizes set to the sieve means"
+    ],
+    "c3_max": [
+      "optical sizes set to the sieve means"
+    ],
+    "c3_centre": [
+      "optical sizes set to the sieve means"
+    ],
+    "c3_loo_max": [
+      "optical sizes set to the sieve means"
+    ],
+    "c3_loo_min": [
+      "optical sizes set to the sieve means"
+    ],
+    "c3_min": [
+      "optical sizes set to the sieve means"
+    ],
+    "glass_allowed": [
+      "optical sizes set to the sieve means"
+    ],
+    "glass_needed": [
+      "optical sizes set to the sieve means"
+    ],
+    "c5_gap": [
+      "0.1 % of the scattering lost, finite volumes only",
+      "uniform grid of 25, 50 and 100 cells"
+    ],
+    "c6_order_min": [
+      "uniform grid of 25, 50 and 100 cells",
+      "every sigma* divided by 4"
+    ],
+    "c6_order_max": [
+      "uniform grid of 25, 50 and 100 cells",
+      "slab of 1.0 cm instead of 1.2 cm"
+    ],
+    "mc_z": [
+      "mean cosine 0.4 in the photon tracking only"
+    ],
+    "phase_gap": [
+      "0.1 % of the scattering lost, finite volumes only"
+    ],
+    "T_A_col_high": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_A_col_low": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_A_col_mid": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_A_diff_high": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_A_diff_low": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_A_diff_mid": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_R_col_high": [
+      "every sigma* divided by 4"
+    ],
+    "T_R_col_low": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_R_col_mid": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_R_diff_high": [
+      "every sigma* divided by 4"
+    ],
+    "T_R_diff_low": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_R_diff_mid": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_T_col_high": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_T_col_low": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_T_col_mid": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_T_diff_high": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_T_diff_low": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "T_T_diff_mid": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "c6_exact_max": [
+      "0.1 % of the scattering lost, finite volumes only",
+      "uniform grid of 25, 50 and 100 cells",
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "c6_exact_min": [
+      "0.1 % of the scattering lost, finite volumes only",
+      "uniform grid of 25, 50 and 100 cells",
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "order_T_last": [
+      "0.1 % of the scattering lost, finite volumes only",
+      "uniform grid of 25, 50 and 100 cells",
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "t0_high": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "t0_low": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "t0_mid": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "every sigma* divided by 4"
+    ],
+    "c21_min": [
+      "no scattering",
+      "P1 face coefficient 1/3 instead of 1/6"
+    ],
+    "c21_max": [
+      "no scattering",
+      "P1 face coefficient 1/3 instead of 1/6"
+    ],
+    "c22_order": [
+      "P1 unknowns placed at 0.4 of their cells"
+    ],
+    "c22_gap": [
+      "P1 face coefficient 1/3, pymrm route only",
+      "P1 unknowns placed at 0.4 of their cells"
+    ],
+    "c22_exact_order": [
+      "no scattering",
+      "P1 face coefficient 1/3, pymrm route only",
+      "P1 unknowns placed at 0.4 of their cells"
+    ],
+    "p1_A": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "no scattering",
+      "P1 face coefficient 1/3 instead of 1/6"
+    ],
+    "p1_black": [
+      "P1 face coefficient 1/3 instead of 1/6"
+    ],
+    "thiele": [
+      "slab of 1.0 cm instead of 1.2 cm",
+      "no scattering"
+    ],
+    "c7_gap": [
+      "2 against 4 directions per half range"
+    ],
+    "hl_numeric": [
+      "2 against 4 directions per half range"
+    ],
+    "hg_m8_col": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "hg_m8_diff": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "hg_m9_col": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "hg_m9_diff": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "hl_base_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_base_min": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_down_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_down_min": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_eq14_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_eq14_min": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_hg_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "hl_hg_min": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "hl_high_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_high_min": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_low_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_low_min": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_up_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_up_min": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "hl_wall_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "window returns 20 % instead of 10 %"
+    ],
+    "hl_wall_min": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "window returns 20 % instead of 10 %"
+    ],
+    "c8_gap": [
+      "albedo 0.01 in the check without scattering"
+    ],
+    "c9_max": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4"
+    ],
+    "c10_max": [
+      "every sigma* divided by 4"
+    ],
+    "c16_gap": [
+      "Aldrich coefficients in place of P25",
+      "kappa* of P25 10 % high"
+    ],
+    "c10_col": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "c10_corner": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "c10_diff": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "fig27_ratio": [
+      "Fig. 27 plateau of Aldrich read as 0.50"
+    ],
+    "p25_m10_col": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "p25_m10_diff": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "p25_m7_col": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "p25_m7_diff": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "p25_m8_col": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "p25_m8_diff": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "p25_m9_col": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "p25_m9_diff": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "ratio_m10": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "ratio_m6": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "ratio_m7": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "ratio_m8": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "ratio_m9": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "share_p25_m8": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "share_p25_m9": [
+      "Aldrich coefficients in place of P25",
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high"
+    ],
+    "c17_min": [
+      "sigma* of P25 given to Aldrich"
+    ],
+    "c17_max": [
+      "kappa* of P25 10 % high",
+      "sigma* of P25 given to Aldrich"
+    ],
+    "c17_first_m10": [
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sigma* of P25 given to Aldrich"
+    ],
+    "c17_first_m8": [
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sigma* of P25 given to Aldrich"
+    ],
+    "c17_first_m9": [
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sigma* of P25 given to Aldrich"
+    ],
+    "c17_last_m10": [
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sigma* of P25 given to Aldrich"
+    ],
+    "c17_last_m8": [
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sigma* of P25 given to Aldrich"
+    ],
+    "c17_last_m9": [
+      "every sigma* divided by 4",
+      "kappa* of P25 10 % high",
+      "sigma* of P25 given to Aldrich"
+    ],
+    "c11_min": [
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "c12_min": [
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "c14_low": [
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "c14_high": [
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "c15_wall_min": [
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9",
+      "kappa exp(-beta x) as the simple model",
+      "kappa exp(-kappa x) as the simple model"
+    ],
+    "c15_roots": [
+      "no scattering",
+      "kappa exp(-beta x) as the simple model",
+      "kappa exp(-kappa x) as the simple model"
+    ],
+    "c18_ratio": [
+      "path of 1 cm in the transmission test"
+    ],
+    "c19_min": [
+      "slope of Carlo Erba (-95) for P25"
+    ],
+    "c20_max": [
+      "330 nm instead of 366 nm"
+    ],
+    "zrm_excess_min": [
+      "kappa exp(-kappa x) as the simple model"
+    ],
+    "c18_points": [
+      "only points with C of 0.03 kg/m3 or more",
+      "all points of Fig. 3"
+    ],
+    "beta_br": [
+      "slope of Carlo Erba (-95) for P25"
+    ],
+    "beyond_m8": [
+      "kappa* of P25 10 % high",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "beyond_m9": [
+      "kappa* of P25 10 % high",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "beyond_zrm_m8": [
+      "kappa* of P25 10 % high",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "beyond_zrm_m9": [
+      "kappa* of P25 10 % high",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "br_line_A": [
+      "kappa* of P25 10 % high",
+      "slope of Carlo Erba (-95) for P25",
+      "330 nm instead of 366 nm"
+    ],
+    "br_line_B": [
+      "kappa* of P25 10 % high",
+      "slope of Carlo Erba (-95) for P25",
+      "330 nm instead of 366 nm"
+    ],
+    "br_line_C": [
+      "kappa* of P25 10 % high",
+      "slope of Carlo Erba (-95) for P25",
+      "330 nm instead of 366 nm"
+    ],
+    "br_line_zrm": [
+      "slope of Carlo Erba (-95) for P25"
+    ],
+    "c10_flip": [
+      "kappa* of P25 10 % high"
+    ],
+    "c11_m8": [
+      "kappa* of P25 10 % high",
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "c11_m9": [
+      "kappa* of P25 10 % high",
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "c12_m8": [
+      "kappa* of P25 10 % high",
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "c12_m9": [
+      "kappa* of P25 10 % high",
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "c15_cross_m8": [
+      "kappa* of P25 10 % high",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "c15_cross_m9": [
+      "kappa* of P25 10 % high",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "c15_wall_m8": [
+      "kappa* of P25 10 % high",
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9",
+      "kappa exp(-beta x) as the simple model",
+      "kappa exp(-kappa x) as the simple model"
+    ],
+    "c15_wall_m9": [
+      "kappa* of P25 10 % high",
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9",
+      "kappa exp(-beta x) as the simple model",
+      "kappa exp(-kappa x) as the simple model"
+    ],
+    "c18_corner": [
+      "path of 1 cm in the transmission test",
+      "all points of Fig. 3",
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "c18_sigma": [
+      "path of 1 cm in the transmission test",
+      "only points with C of 0.03 kg/m3 or more",
+      "all points of Fig. 3",
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "c18_sigma_max": [
+      "path of 1 cm in the transmission test",
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "c19_A": [
+      "kappa* of P25 10 % high",
+      "slope of Carlo Erba (-95) for P25",
+      "330 nm instead of 366 nm"
+    ],
+    "c19_B": [
+      "kappa* of P25 10 % high",
+      "slope of Carlo Erba (-95) for P25",
+      "330 nm instead of 366 nm"
+    ],
+    "c19_C": [
+      "kappa* of P25 10 % high",
+      "slope of Carlo Erba (-95) for P25",
+      "330 nm instead of 366 nm"
+    ],
+    "c20_A": [
+      "kappa* of P25 10 % high",
+      "330 nm instead of 366 nm"
+    ],
+    "c20_B": [
+      "kappa* of P25 10 % high",
+      "330 nm instead of 366 nm"
+    ],
+    "c20_C": [
+      "kappa* of P25 10 % high",
+      "330 nm instead of 366 nm"
+    ],
+    "c9_flip": [
+      "kappa* of P25 10 % high"
+    ],
+    "fit_ph7": [
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "kappa_cross_A": [
+      "kappa* of P25 10 % high"
+    ],
+    "kappa_cross_B": [
+      "kappa* of P25 10 % high"
+    ],
+    "kappa_cross_C": [
+      "kappa* of P25 10 % high"
+    ],
+    "line_carlo": [
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "line_p25": [
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "narrow_max": [
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "narrow_min": [
+      "all points of Fig. 3",
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "refit_c1_max": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c1_min": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c2_max": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c2_min": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c3_max": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c3_min": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c4_max": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_c4_min": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_cell_flip_hi": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_cell_flip_lo": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_c3_max": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_c3_min": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_c4_max": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_c4_min": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_from_m8": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_eq14_from_m9": [
+      "kappa* of P25 10 % high",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_hi": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_lo": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5",
+      "sample cell of the refit lit by diffuse light, not a beam"
+    ],
+    "refit_sim_flip": [
+      "kappa* of P25 10 % high"
+    ],
+    "refit_sim_max": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "refit_sim_min": [
+      "kappa* of P25 10 % high",
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "sigma_flip": [
+      "kappa* of P25 10 % high"
+    ],
+    "tau1_m8": [
+      "kappa* of P25 10 % high",
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "tau1_m9": [
+      "kappa* of P25 10 % high",
+      "no scattering",
+      "absorption share 0.5",
+      "absorption share 0.9"
+    ],
+    "wall_flip": [
+      "kappa* of P25 10 % high"
+    ],
+    "c13_share_over_k": [
+      "every sigma* divided by 1000 in the decay constant"
+    ],
+    "c13_k": [
+      "every sigma* divided by 1000 in the decay constant"
+    ],
+    "k_gap": [
+      "every sigma* divided by 1000 in the decay constant",
+      "Eq. 14 in the modes, isotropic closed form"
+    ],
+    "c18_flip_half": [
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "c18_flip_one": [
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "c18_flip_one_corner": [
+      "concentration axis of Fig. 3 read 2 % off"
+    ],
+    "limit_gap": [
+      "limit without absorption from a share of 1e-7"
+    ],
+    "alt_held": [
+      "forward-peaked, mean cosine 0.7, for Eq. 14"
+    ],
+    "alt_c18_ratio": [
+      "forward-peaked, mean cosine 0.7, for Eq. 14"
+    ],
+    "fwd_held": [
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "fwd_c10_max": [
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ],
+    "fwd_c18_ratio": [
+      "sensitivity: mean cosine 0.3 instead of 0.5"
+    ]
+  },
+  "rows": {
+    "defined": 37,
+    "recorded": 37
+  }
+}

@@ -1,0 +1,43 @@
+dataset_id: rocha-1993-fig9-calculated
+title: "Calculated total holdups, Fig. 9, air/water"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi bilevel scan; 1 px is about 1 % in either coordinate"
+  figure: "Figure 9 (p. 648), filled markers"
+  tool: >
+    poppler pdftoppm and the planner's script digitise_figs7_13.py (numpy, scipy.ndimage), kept in the build notes
+    (gallery-sweep-notes/a310_data/), not in the repository
+  procedure: >
+    Page scan at its native 300 ppi (pdftoppm); ink is grey below 128. Each panel frame is located from its longest
+    dark rows and columns at both ends of every side and mapped bilinearly to the log-log axes (frame = axis limits). Four regular markers per series at the lowest F_s, free of overlap, and the flagged one were selected by eye from the detections.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: 2026-12-22
+  estimated_error: "about 3 % in holdup"
+  completeness: "five of the markers of each series"
+conditions: >
+  Air/water at atmospheric pressure, legend loads 0.007, 0.021 and 0.035 m/s. MODEL OUTPUT of the authors. The Gempak 4A series with the legend 0.035 m/s lies below the 0.021 m/s series and fits 0.014 m/s.
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: packing, unit: "-", description: "packing as named in the figure"}
+  - {name: U_LS_legend_m_s, unit: "m/s", description: "superficial liquid velocity in the legend"}
+  - {name: F_s_read, unit: "(m/s)(kg/m3)^0.5", description: "abscissa as read"}
+  - {name: h_t_read, unit: "-", description: "total holdup as read"}
+  - {name: kind, unit: "-", description: "regular, or flagged for the last isolated marker"}
+use: >
+  Level of eq. 24 and the multiple of the flagged holdups (R3).
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -1,0 +1,67 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.8
+slug: achenbach-planar-sofc
+title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
+section: J
+status: published
+tier: T1
+priority: P2
+structures: [S6, S7, S10]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Achenbach, E."]
+  year: 1994
+  title: "Three-dimensional and time-dependent simulation of a planar solid oxide fuel cell stack"
+  container: "Journal of Power Sources 49, 333-348"
+  doi: "10.1016/0378-7753(93)01833-4"
+  note: >
+    Read from the page images (journal page = PDF page + 332): Eqs. 1-3 (p. 334), Eqs. 4-11 and the electrode
+    constants (p. 335), Eqs. 12-19 (p. 336), Eqs. 20 and 21 and the reference cell (p. 337), Fig. 2 (pp. 338, 339),
+    Table 1 (p. 340), Fig. 3 (pp. 341, 342), Table 2 (p. 342). The ohmic law, the area factor of the reforming rate
+    and the rebuilt cell are the page's own. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Rechenauer, Ch.", "Achenbach, E."]
+    year: 1993
+    container: "as cited by Achenbach (1994), reference 15"
+    note: "Not on disk; the paper refers to it for more detailed information."
+
+pymrm_min_version: "3.4.0"
+modules: [studies.py]
+runtime_seconds: 116
+datasets:
+  - achenbach-1994-tables.csv
+  - achenbach-1994-maps.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the cell rows come from Chebyshev collocation, the map rows from the same algorithm as the page"
+  - "co- and counter-flow without the frame against scipy solve_bvp with the solid balance integrated once"
+  - "first-order convergence of the voltage on the five reported ladders; the main scalar finite-volume comparison values are extrapolated from two grids"
+  - "the energy balance of the conservative scheme closes to the solver tolerance (identity)"
+  - "each claim has a break row that moves it"
+
+adds: >
+  No new physics. pymrm supplies the coupled steady solve: six fields in two dimensions and the cell voltage in one
+  Newton system (construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, continuation), and the
+  checks observed_orders, check_jacobian and find_roots. The map readings and table balances use SciPy.
+
+agreement: >
+  The co- and counter-flow rows of Table 2 are computed without directly fitting either row. At the page's base inputs they
+  agree inside the page's windows for voltage, temperatures and current spread. Most cases of the scan over the unprinted
+  inputs leave a window; the voltage order and the most even current in co-flow hold in all of them. A constant ohmic
+  resistance set on the cross-flow voltage is closer on co-flow voltage, current spread and isotherms than the fitted law, and farther off on counter-flow voltage and the cross-flow maps. The printed gradients are not met: the rebuilt cell is above the
+  tabulated gradient in counter-flow, with the predicted gradient varying across the scan, and far below the table in co-flow, where the sampled map gradient is
+  also far below. The values are printed on the page and checked by CI.
+
+caveats: >
+  The paper prints no ohmic resistance, heat transfer coefficients or in-plane conductivity. The ohmic law and the area
+  factor are fitted to estimates from its figures, one conduction number is set on its cross-flow row, and the rest is CHOSEN.
+  The co- and counter-flow rows were known while the inputs were chosen, so their agreement at the base inputs shows
+  consistency. The reference results taken from the paper are simulated. The paper gives no comparison with a measured cell. Only 300 mA/cm2 is treated.

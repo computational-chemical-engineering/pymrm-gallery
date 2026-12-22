@@ -1,0 +1,53 @@
+dataset_id: luo1996-fig1
+title: 'Fig. 1 of Luo and Svendsen (1996): dimensionless daughter size distribution, air-water'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Luo, H.
+  - Svendsen, H. F.
+  year: 1996
+  title: Theoretical model for drop and bubble breakup in turbulent dispersions
+  container: AIChE Journal 42(5), 1225-1233
+  doi: 10.1002/aic.690420505
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '299 ppi; 1 px = 0.0054 in eta*v'
+  figure: Fig. 1, journal page 1230
+  tool: poppler pdfimages + the planner's script digitise_luo.py (numpy, scipy.ndimage), kept in the build
+    notes (gallery-sweep-notes/j28_data/), not in the repository
+  procedure: Native 299 ppi 1-bit page scan (pdfimages). Axes from straight lines fitted to the four frame sides
+    (skew removed), checked against the printed ticks. Marker centre = centre of the bounding box of the connected
+    dark region at each f_BV; triangles are read about 0.01 high or low because the anchor point of the marker is
+    unknown (use circles for verdicts).
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.01 in eta*v (2 px; 1 px = 0.0054)
+  completeness: f_BV 0.15 to 0.50 (symmetric in f_BV); the crowded markers at 0.10 and two at 0.15 are left out
+conditions: Air-water; surface tension, density and viscosity not printed. MODEL curves of the paper, not measurements.
+  3 and 6 mm, 0.5 and 1.0 m2/s3.
+columns:
+- name: f_BV
+  unit: '-'
+  description: breakage volume fraction
+- name: d_mm
+  unit: mm
+  description: bubble diameter
+- name: eps_m2_s3
+  unit: m2/s3
+  description: energy dissipation rate per unit mass
+- name: eta_v
+  unit: '-'
+  description: eta*v as plotted; its integral over f_BV in (0, 1) is 2
+- name: marker
+  unit: '-'
+  description: marker shape
+use: 'DIGITISED READING of model curves: scores Eq. 29 (R3); circles only in the verdict.'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

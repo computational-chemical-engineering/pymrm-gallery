@@ -1,0 +1,46 @@
+dataset_id: prince1990-figs5-6-7
+title: 'Figs. 5, 6 and 7 of Prince and Blanch (1990): coalescence, bubble volume and break-up against gas velocity'
+status: complete
+source:
+  authors:
+  - Prince, M. J.
+  - Blanch, H. W.
+  year: 1990
+  title: Bubble coalescence and break-up in air-sparged bubble columns
+  container: AIChE Journal 36(10), 1485-1499
+  doi: 10.1002/aic.690361004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figs. 5-7, journal page 1493 (PDF page 9)
+  tool: poppler pdftoppm 300 ppi (native 1-bit scan) + digitise_prince.py (numpy, pillow)
+  procedure: 'Axes from straight lines through the printed tick marks. The skew of Figs. 5 and 7 is removed with the bottom frame line. Curves as in Fig. 1; marker centres read by eye on 3x enlargements.'
+  resolution: '1 px = 0.0045 and 0.0049 1/(cm3 s) (Figs. 5 and 7); 2 px = 0.0003 cm3 (Fig. 6)'
+  operator: 'Claude Opus 5.6 (assisted), plan agent; the script digitise_prince.py is kept outside the repository'
+  date: '2026-12-22'
+  estimated_error: '+-0.01 1/(cm3 s) (2 px; 1 px = 0.0045 and 0.0049); +-0.0003 cm3 (2 px)'
+  completeness: 'all eight gas rates; the break-up curve cannot be told from the axis below 1.3 cm/s and is stored as 0'
+conditions: 'coalescence_model and breakup_model are curves of Eqs. 22 and 33; the data columns are MEASUREMENTS (tracer mixing with a Monte Carlo conversion; break-up from Eq. 36). Distilled water. Hold-up not printed.'
+columns:
+- name: U_cm_s
+  unit: cm/s
+  description: 'superficial gas velocity, read from the markers'
+- name: coalescence_model
+  unit: 1/(cm3 s)
+  description: 'Fig. 5 curve'
+- name: coalescence_data
+  unit: 1/(cm3 s)
+  description: 'Fig. 5 squares'
+- name: breakup_model
+  unit: 1/(cm3 s)
+  description: 'Fig. 7 curve'
+- name: breakup_data
+  unit: 1/(cm3 s)
+  description: 'Fig. 7 squares'
+- name: V_bottom_cm3
+  unit: cm3
+  description: 'Fig. 6, bottom port, average volume'
+- name: V_top_cm3
+  unit: cm3
+  description: 'Fig. 6, top port, average volume'

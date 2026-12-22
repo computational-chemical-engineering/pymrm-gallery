@@ -4127,7 +4127,7 @@
   text_layer: >-
     not assessed beyond the identity check; verify numerics against the page image
   supports:
-    - {case: J2.4, role: "origin", status: unclaimed}
+    - {case: J2.4, role: "origin", status: published}
   notes: >-
     Arrived in the 2026-11-01 drop; Zotero key kumar1996solution, item JLECGS6M.
 

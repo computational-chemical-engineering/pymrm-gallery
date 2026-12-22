@@ -1,0 +1,40 @@
+dataset_id: achenbach-1994-maps
+title: 'Figs. 2(a), 2(d), 2(e), 3(a), 3(b), 3(c) of Achenbach (1994): contour crossings on horizontal lines'
+status: complete
+source:
+  authors:
+  - Achenbach, E.
+  year: 1994
+  title: Three-dimensional and time-dependent simulation of a planar solid oxide fuel cell stack
+  container: Journal of Power Sources 49, 333-348
+  doi: 10.1016/0378-7753(93)01833-4
+  access: Publisher PDF held outside the repository , lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier:
+  tier: 6
+  note: Contours of the paper's own simulation, not measurements.
+acquisition:
+  method: digitised
+  figure: Figs. 2(a), 2(d), 2(e) (journal pages 338, 339) and 3(a) to 3(c) (pages 341, 342)
+  tool: pdftoppm 300 ppi (native scan 300 ppi) + digitise_achenbach.py (numpy, Pillow)
+  procedure: The four sides of the active area (1.5 to 11.5 cm in both directions) are fitted by straight lines; the map
+    from (x, y) to pixels is bilinear in its corners (skew removed). A crossing is the centre of a dark run along
+    y = const. Contour values are counted from the printed labels; contours hidden by a label are left out. Lines were
+    chosen where labels hide the fewest contours.
+  operator: Claude Opus 5.6 (assisted)
+  date: '2026-12-22'
+  estimated_error: +-0.02 cm in x (1 px is 0.023 cm in Fig. 2 and 0.019 cm in Fig. 3); more where crossing_width_cm is
+    above 0.1, because the contour then runs nearly along the line
+  completeness: 458 crossings on y = 3.3, 5.2, 5.7, 8.6, 9.6 and 10.9 cm (Figs. 2(d), 2(e), 3(a)), 5.2 and 7.8 cm (Fig. 3(c)),
+    7.8 cm (Fig. 3(b)), 8.6 and 9.6 cm (Fig. 2(a))
+conditions: Reference cell (cross-flow) for Figs. 2 and 3(a); counter-flow in 3(b), co-flow in 3(c); 300 mA/cm2, fuel
+  utilisation 85 %, air ratio 7, inlets 900 degC, 1 bar. The axes carry no unit; they are read as cm (cell 130 mm).
+columns:
+- {name: figure, unit: '-', description: figure and panel}
+- {name: y_cm, unit: cm, description: stack width coordinate of the line (air flows in +y in cross-flow)}
+- {name: x_cm, unit: cm, description: 'stack length coordinate of the crossing (fuel flows in +x; the active area starts at 1.5)'}
+- {name: value, unit: see unit, description: contour value}
+- {name: unit, unit: '-', description: 'V, mA/cm2, degC, or "molar flux label" (Fig. 2(a) has no printed unit)'}
+- {name: crossing_width_cm, unit: cm, description: length of the dark run along the line}
+redistribution_basis: Facts read from a figure; no part of the figure is reproduced.

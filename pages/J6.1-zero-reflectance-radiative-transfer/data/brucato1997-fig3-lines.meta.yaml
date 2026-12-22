@@ -1,0 +1,44 @@
+dataset_id: brucato1997-fig3-lines
+title: 'Fig. 3 of Brucato and Rizzuti (1997): two points on each of two drawn lines'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Brucato, A.
+  - Rizzuti, L.
+  year: 1997
+  title: Simplified modeling of radiant fields in heterogeneous photoreactors. 1. Case of zero reflectance
+  container: Industrial & Engineering Chemistry Research 36, 4740-4747
+  doi: 10.1021/ie960259j
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 600 ppi rendering; 1 px = 0.00023 kg/m3 and 0.0034 in ln(GL/G0)
+  figure: Figure 3, journal page 4745 (PDF page 6)
+  tool: poppler pdftoppm and numpy
+  procedure: Centre of the drawn line on two pixel rows below the markers; axes linear between the frame lines (0
+    to 0.45 kg/m3 and 0 to -5).
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-22'
+  estimated_error: C +-0.0010 kg/m3 (axis linearity and line width), ln(GL/G0) +-0.01; about +-0.3 m3/kg on the
+    slope of the P25 line. A separate reading by the planner gave -32.5 m3/kg.
+  completeness: Two points per line; the Merck line is not read.
+conditions: Straight lines drawn by the authors through the measurements; the text prints slopes of -35 (Degussa)
+  and -95 (Carlo Erba) m3/kg.
+columns:
+- name: line
+  unit: '-'
+  description: powder
+- name: C_kg_m3
+  unit: kg/m3
+  description: solid concentration
+- name: ln_GL_G0
+  unit: '-'
+  description: ln of the transmitted over the incident light, on the drawn line
+use: Slope of the drawn P25 line, compared with the printed slope; the Carlo Erba line checks the reading.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

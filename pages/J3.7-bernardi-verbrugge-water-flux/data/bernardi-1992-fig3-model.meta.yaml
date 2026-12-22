@@ -1,0 +1,38 @@
+dataset_id: bernardi-1992-fig3-model
+title: Fig. 3, solid model line (cell potential against current density), base case (Bernardi and Verbrugge 1992)
+status: complete
+source:
+  authors:
+  - Bernardi, D. M.
+  - Verbrugge, M. W.
+  year: 1992
+  title: A mathematical model of the solid-polymer-electrolyte fuel cell
+  container: Journal of the Electrochemical Society 139(9), 2477-2491
+  doi: 10.1149/1.2221251
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+provenance_tier:
+  tier: 6
+  note: DIGITISED reads of the paper's own model curves, not measurements.
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.0013 V
+  figure: Fig. 3, journal page 2483 (PDF page 8)
+  tool: pdftoppm -r 300 + the planner's script digitise_bernardi.py (numpy, Pillow), kept in the build notes (gallery-sweep-notes/j37_data/),
+    not in the repository
+  procedure: 16 points read between the experimental dots, 0.03 to 0.95 A/cm2; mean dark row of the line at the
+    column of each current. Axes from the frame lines, tilt corrected where it exceeds 1 px.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.002 V (1 px = 0.0013 V)
+conditions: 'Base case of Tables I to III: Nafion 117, 80 C, 5 atm air, 3 atm hydrogen. MODEL curves of the paper,
+  not measurements.'
+columns:
+- name: J_A_cm2
+  unit: A/cm2
+  description: current density (magnitude)
+- name: V
+  unit: V
+  description: cell potential of the paper's model line
+use: 'DIGITISED READING of model curves. Fig. 3, solid line: scores the cell potential of the page (C16)'

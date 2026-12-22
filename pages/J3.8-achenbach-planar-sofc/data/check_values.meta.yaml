@@ -1,0 +1,37 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (tables, map readings, cells in three flow arrangements, scan corners)"
+status: complete
+source:
+  authors: ["Achenbach, E."]
+  year: 1994
+  title: "Three-dimensional and time-dependent simulation of a planar solid oxide fuel cell stack"
+  container: "Journal of Power Sources 49, 333-348"
+  doi: 10.1016/0378-7753(93)01833-4
+  access: >
+    The equations are those of the paper (Eqs. 4 to 21, pp. 335 to 337) with the ohmic law, the area factor of the
+    reforming rate and the thermal coefficients of the page. The values are computed by a second route, not read
+    from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+provenance_tier:
+  tier: 6
+  note: Computed values.
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits, 5 for the three reissued rows; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j38_check_values.py (numpy and scipy: Chebyshev collocation in three segments per direction for the cells, scipy solve_bvp asserted against the 1-D cells, brentq, curve_fit and least_squares; no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "none beyond floating point for the closed-form rows; the cell rows agree between two meshes within each rtol"
+conditions: >
+  Reference cell of the paper with R_o 0.243 ohm cm2 at 1000 degC, E_o 44.5 kJ/mol, f_r 0.533, a_f 600 and a_a 200 W/(m2 K),
+  ld 0.006 W/K and the 15 mm frame, unless the row name says otherwise (nofr: no frame; scan, frozen, const_law, iso_U).
+notes: >
+  144 rows. Rows law_*, ch4_*, map_* and iso_rms_* read the digitised maps with the same steps as the page: they
+  guard the transcription, not the method (the ch4_* rows integrate Eq. 12 by solve_ivp, the page in closed form). The cell rows (cross_*, co_*, counter_*, nofr_*, scan_*, frozen_*,
+  const_law_*) come from an independent discretisation of the same equations. The three rows scan_fr1_cross_grad,
+  scan_fr1_co_grad and scan_fr1_counter_grad were reissued by the coordinator on 2026-12-22 from a finer mesh of the
+  same script: the first issue used one 20x12 mesh (cross 8.240, co 2.309, counter 8.436), and refinement to 44x18
+  moved them to 8.1693, 2.2633 and 8.2288, so the first counter-flow value was not converged within its rtol.
+columns:
+  - {name: name, unit: "-", description: "quantity; temperatures in degC unless the name ends in _K, gradients in K/mm, dj in mA/cm2, resistances in ohm cm2"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

@@ -1,0 +1,37 @@
+dataset_id: prince1990-zero-salt
+title: 'Zero-salt points of Figs. 11, 12 and 14 of Prince and Blanch (1990)'
+status: complete
+source:
+  authors:
+  - Prince, M. J.
+  - Blanch, H. W.
+  year: 1990
+  title: Bubble coalescence and break-up in air-sparged bubble columns
+  container: AIChE Journal 36(10), 1485-1499
+  doi: 10.1002/aic.690361004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Figs. 11 (page 1494), 12 and 14 (page 1495)
+  tool: poppler pdftoppm 300 ppi (native 1-bit scan) + digitise_prince.py (numpy, pillow)
+  procedure: 'Axes from straight lines through the printed tick marks. Curve read at the left axis; markers read by eye.'
+  resolution: 'native 300 ppi scan; 3 to 5 px = 0.01 1/s'
+  operator: 'Claude Opus 5.6 (assisted), plan agent; the script digitise_prince.py is kept outside the repository'
+  date: '2026-12-22'
+  estimated_error: '+-0.01 1/s (3 to 5 px)'
+  completeness: 'the zero-salt point of each figure; Fig. 15 shows the same point as Fig. 14'
+conditions: '5.2 cm/s, distilled water. Events per bubble per second.'
+columns:
+- name: figure
+  unit: '-'
+  description: 'figure number'
+- name: quantity
+  unit: '-'
+  description: 'coalescence or breakup'
+- name: kind
+  unit: '-'
+  description: 'model curve or measured point'
+- name: per_bubble_1_s
+  unit: 1/s
+  description: 'events per bubble per second'
