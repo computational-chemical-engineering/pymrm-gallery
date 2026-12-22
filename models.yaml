@@ -3614,11 +3614,12 @@ models:
     description: >
       Two competing first-order reactions with the six constants printed by Kobayashi, Howard and Sarofim. The page
       recovers the unprinted particle heating times from the paper's calculated curves and tests the constants on the
-      digitised yields of a lignite and a bituminous coal. Refits with very different low-temperature yields all lie
-      closer to these yields than the printed set. Within the competing scheme they fix the yield at the fast end of
-      the measured heating rates, leave it open to about 0.099 <!-- claim: c11_mid_spread --> at their slow end, and
-      wide open below them. The consecutive scheme of the printed discussion fits about as well. A sphere with radial
-      conduction gives the particle size above which the yield falls.
+      digitised yields of a lignite and a bituminous coal. Refits to both coals with very different low-temperature
+      yields all lie closer to these yields than the printed set. They agree on the yield at 1e5 K/s, differ by about
+      0.099 <!-- claim: c11_mid_spread --> at 1e4 K/s, the lowest rate of the paper, and by more in an extrapolation
+      below it. The consecutive scheme of the printed discussion, with a second yield of 1, fits Fig. 6 somewhat better,
+      but this advantage goes when two long-hold symbols of Fig. 2 are counted. A sphere with radial conduction gives
+      the particle size above which the yield falls.
     section: B
     status: planned
     tier: T1
@@ -3632,7 +3633,7 @@ models:
       doi: 10.1016/S0082-0784(77)80341-X
     predicts: [volatile yield against time and furnace temperature, effect of heating rate and final temperature on yield, particle size above which the yield falls]
     pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.observed_orders]
-    data: {tier: 4, method: digitised, status: partial, note: "Fig. 6 digitised by the planner: 133 symbols and 12 calculated curves"}
+    data: {tier: 4, method: digitised, status: partial, note: "Fig. 6 digitised by the planner: 133 symbols and 12 calculated curves; two long-hold symbols of Fig. 2"}
     note: >
       Read in full from the page images (300 ppi). The temperature histories, the particle size in micrometres and the
       coal properties are not printed; the histories are recovered from Fig. 6, one heating time per curve.

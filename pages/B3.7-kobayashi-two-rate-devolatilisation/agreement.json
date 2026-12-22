@@ -230,7 +230,7 @@
     },
     "c10_deletion_max": {
       "kind": "bound",
-      "value": 0.9102356367370513,
+      "value": 0.910235636766526,
       "max": 1.0,
       "basis": "chosen",
       "note": "the same with any one series left out, all alpha1"
@@ -431,6 +431,246 @@
       "min_margin": 0.01,
       "note": "of 6 temperatures; relative margin in rms"
     },
+    "c5_rate_to1510_max_95": {
+      "kind": "value",
+      "value": 16856.10399001801,
+      "rtol": 0.001
+    },
+    "c5_rate_2100_min_95": {
+      "kind": "value",
+      "value": 176587.3833023304,
+      "rtol": 0.001
+    },
+    "r4_single_refit_both": {
+      "kind": "value",
+      "value": 0.07899177986782822,
+      "rtol": 0.002
+    },
+    "r4_single_refit_lignite": {
+      "kind": "value",
+      "value": 0.07942679756616981,
+      "rtol": 0.002
+    },
+    "r4_single_refit_bituminous": {
+      "kind": "value",
+      "value": 0.07113433489212932,
+      "rtol": 0.002
+    },
+    "r4_single_refit_V": {
+      "kind": "value",
+      "value": 0.5172632362280252,
+      "rtol": 0.002
+    },
+    "r4_pair_refit_both": {
+      "kind": "value",
+      "value": 0.07338640581712835,
+      "rtol": 0.002
+    },
+    "r4_flip_tau": {
+      "kind": "value",
+      "value": 0.8697162944599749,
+      "rtol": 0.002
+    },
+    "fig2_consec_a3_1740": {
+      "kind": "value",
+      "value": 0.8609420222539064,
+      "rtol": 0.004
+    },
+    "fig2_consec_a3_1510": {
+      "kind": "value",
+      "value": 0.5477437693170049,
+      "rtol": 0.004
+    },
+    "fig2_consec_a5_1740": {
+      "kind": "value",
+      "value": 0.5569634455220629,
+      "rtol": 0.004
+    },
+    "fig2_consec_a5_1510": {
+      "kind": "value",
+      "value": 0.5019447353561413,
+      "rtol": 0.004
+    },
+    "fig2_consec_free_1740": {
+      "kind": "value",
+      "value": 0.5971506528343928,
+      "rtol": 0.004
+    },
+    "fig2_consec_free_1510": {
+      "kind": "value",
+      "value": 0.524664732822721,
+      "rtol": 0.004
+    },
+    "fig2_compete_min_1740": {
+      "kind": "value",
+      "value": 0.46592563325043707,
+      "rtol": 0.004
+    },
+    "fig2_compete_min_1510": {
+      "kind": "value",
+      "value": 0.39750139054519795,
+      "rtol": 0.004
+    },
+    "fig2_compete_max_1740": {
+      "kind": "value",
+      "value": 0.503895524898356,
+      "rtol": 0.004
+    },
+    "fig2_compete_max_1510": {
+      "kind": "value",
+      "value": 0.4988860424578889,
+      "rtol": 0.004
+    },
+    "c12_fig2_ratio_a3": {
+      "kind": "value",
+      "value": 0.9833633386182796,
+      "rtol": 0.003
+    },
+    "c12_fig2_ratio_a4": {
+      "kind": "value",
+      "value": 0.9791107682373684,
+      "rtol": 0.003
+    },
+    "c12_fig2_ratio_a5": {
+      "kind": "value",
+      "value": 0.9766319247931344,
+      "rtol": 0.003
+    },
+    "c12_fig2_ratio_lignite": {
+      "kind": "value",
+      "value": 1.0476007171433213,
+      "rtol": 0.003
+    },
+    "c12_fig2_ratio_free": {
+      "kind": "value",
+      "value": 0.867692510414895,
+      "rtol": 0.003
+    },
+    "r5_consec_a5_rms": {
+      "kind": "value",
+      "value": 0.07481518371029933,
+      "rtol": 0.002
+    },
+    "r5_compete_a5_rms": {
+      "kind": "value",
+      "value": 0.07676053724795592,
+      "rtol": 0.002
+    },
+    "r5_short_consec_rms": {
+      "kind": "value",
+      "value": 0.057816781844221156,
+      "rtol": 0.002
+    },
+    "r5_short_compete_rms": {
+      "kind": "value",
+      "value": 0.05755267329305632,
+      "rtol": 0.002
+    },
+    "r5_low_edge_bituminous": {
+      "kind": "value",
+      "value": 0.03236453596428792,
+      "rtol": 0.02
+    },
+    "r5_zero_ratio_bituminous": {
+      "kind": "value",
+      "value": 1.0509518316701818,
+      "rtol": 0.001
+    },
+    "r6_lignite_fast_min": {
+      "kind": "value",
+      "value": 0.5495584707562331,
+      "rtol": 0.005
+    },
+    "r6_lignite_fast_max": {
+      "kind": "value",
+      "value": 0.6450759412142621,
+      "rtol": 0.005
+    },
+    "r6_bituminous_fast_min": {
+      "kind": "value",
+      "value": 0.5577334214278199,
+      "rtol": 0.005
+    },
+    "r6_bituminous_fast_max": {
+      "kind": "value",
+      "value": 0.6196670705267207,
+      "rtol": 0.005
+    },
+    "r6_loss_fast_min": {
+      "kind": "value",
+      "value": 0.5324387565537572,
+      "rtol": 0.005
+    },
+    "r6_loss_fast_max": {
+      "kind": "value",
+      "value": 0.5598095091656632,
+      "rtol": 0.005
+    },
+    "r6_other_fast_spread": {
+      "kind": "value",
+      "value": 0.042546115939209095,
+      "rtol": 0.02
+    },
+    "r5_wide_E2": {
+      "kind": "value",
+      "value": 152.2,
+      "rtol": 0.01
+    },
+    "r6_wide_fast": {
+      "kind": "value",
+      "value": 0.5496428740457998,
+      "rtol": 0.005
+    },
+    "r5_alpha_tie": {
+      "kind": "value",
+      "value": 0.6502085453774666,
+      "rtol": 0.003
+    },
+    "r5_alpha_bound": {
+      "kind": "value",
+      "value": 0.5779,
+      "rtol": 0.003
+    },
+    "r6_alpha_spread": {
+      "kind": "value",
+      "value": 0.6072580537128474,
+      "rtol": 0.003
+    },
+    "r6_low_alpha": {
+      "kind": "value",
+      "value": 0.45,
+      "rtol": 0.02
+    },
+    "r6_low_fast": {
+      "kind": "value",
+      "value": 0.5682634543726456,
+      "rtol": 0.003
+    },
+    "r6_hold_10": {
+      "kind": "value",
+      "value": 0.579272728480845,
+      "rtol": 0.003
+    },
+    "r6_hold_20": {
+      "kind": "value",
+      "value": 0.7186415017436524,
+      "rtol": 0.003
+    },
+    "r6_hold_50": {
+      "kind": "value",
+      "value": 0.9158530932332516,
+      "rtol": 0.003
+    },
+    "r6_part_time": {
+      "kind": "value",
+      "value": 0.6358235690477578,
+      "rtol": 0.005
+    },
+    "r6_part_gap_a5": {
+      "kind": "value",
+      "value": 0.09671915893697636,
+      "rtol": 0.005
+    },
     "c13_hot": {
       "kind": "bound",
       "value": 5.698228056072452e-09,
@@ -564,6 +804,9 @@
   "quoted": {
     "c11_mid_spread": [
       "0.10"
+    ],
+    "c11_slow_spread": [
+      "0.28"
     ]
   },
   "breaks": {
@@ -732,6 +975,21 @@
     "c6_fast_max": [
       "bituminous 1940 K curve run at 2400 K"
     ],
+    "c5_rate_to1510_max_95": [
+      "curves read with E2 = 39 kcal/mol",
+      "curves read with E1 = 26 kcal/mol",
+      "curves read with B2 ten times smaller",
+      "curves read with B1 ten times smaller",
+      "curves read with B1 ten times larger",
+      "bituminous 1260 K curve run at 1220 K"
+    ],
+    "c5_rate_2100_min_95": [
+      "curves read with E2 = 39 kcal/mol",
+      "curves read with E1 = 26 kcal/mol",
+      "curves read with B2 ten times smaller",
+      "curves read with B1 ten times smaller",
+      "curves read with B1 ten times larger"
+    ],
     "c7_largest": [
       "B1 and B2 ten times smaller in the bound"
     ],
@@ -743,6 +1001,24 @@
     ],
     "c8_excess": [
       "energies and factors exchanged in the random histories"
+    ],
+    "r4_single_refit_both": [
+      "alpha1 changed without refitting the rates"
+    ],
+    "r4_single_refit_lignite": [
+      "alpha1 changed without refitting the rates"
+    ],
+    "r4_single_refit_bituminous": [
+      "alpha1 changed without refitting the rates"
+    ],
+    "r4_single_refit_V": [
+      "alpha1 changed without refitting the rates"
+    ],
+    "r4_pair_refit_both": [
+      "alpha1 changed without refitting the rates"
+    ],
+    "r4_flip_tau": [
+      "single reaction with a final yield of 0.6"
     ],
     "c12_ratio_max": [
       "coals and schemes exchanged in the comparisons",
@@ -786,6 +1062,18 @@
     ],
     "r5_best_over_scatter": [
       "replicates within 30 ms instead of 1 ms"
+    ],
+    "r5_consec_a5_rms": [
+      "bituminous coal alone where both are meant"
+    ],
+    "r5_compete_a5_rms": [
+      "bituminous coal alone where both are meant"
+    ],
+    "r5_short_consec_rms": [
+      "bituminous coal alone where both are meant"
+    ],
+    "r5_short_compete_rms": [
+      "bituminous coal alone where both are meant"
     ],
     "c10_ratio_max": [
       "alpha1 = 0.7 added to the refits",
@@ -849,6 +1137,40 @@
       "alpha1 changed without refitting the rates",
       "fast and slow rate exchanged, 3e4 for 1e4 K/s"
     ],
+    "r6_other_fast_spread": [
+      "alpha1 changed without refitting the rates",
+      "fast and slow rate exchanged, 3e4 for 1e4 K/s"
+    ],
+    "r5_wide_E2": [
+      "alpha1 changed without refitting the rates"
+    ],
+    "r6_wide_fast": [
+      "alpha1 changed without refitting the rates",
+      "fast and slow rate exchanged, 3e4 for 1e4 K/s"
+    ],
+    "r6_loss_fast_min": [
+      "fast and slow rate exchanged, 3e4 for 1e4 K/s",
+      "collection losses not subtracted"
+    ],
+    "r6_loss_fast_max": [
+      "fast and slow rate exchanged, 3e4 for 1e4 K/s",
+      "collection losses not subtracted"
+    ],
+    "r6_hold_10": [
+      "fast and slow rate exchanged, 3e4 for 1e4 K/s"
+    ],
+    "r6_hold_20": [
+      "fast and slow rate exchanged, 3e4 for 1e4 K/s"
+    ],
+    "r6_hold_50": [
+      "fast and slow rate exchanged, 3e4 for 1e4 K/s"
+    ],
+    "r6_part_time": [
+      "sensitivity: long hold at 1510 K instead of 1260 K"
+    ],
+    "r6_part_gap_a5": [
+      "sensitivity: long hold at 1510 K instead of 1260 K"
+    ],
     "r5_best_lignite": [
       "coals and schemes exchanged in the comparisons"
     ],
@@ -878,6 +1200,87 @@
     ],
     "r5_left_out_better": [
       "coals and schemes exchanged in the comparisons"
+    ],
+    "r5_low_edge_bituminous": [
+      "coals and schemes exchanged in the comparisons"
+    ],
+    "r5_zero_ratio_bituminous": [
+      "coals and schemes exchanged in the comparisons"
+    ],
+    "r6_lignite_fast_min": [
+      "coals and schemes exchanged in the comparisons"
+    ],
+    "r6_lignite_fast_max": [
+      "coals and schemes exchanged in the comparisons"
+    ],
+    "r6_bituminous_fast_min": [
+      "coals and schemes exchanged in the comparisons"
+    ],
+    "r6_bituminous_fast_max": [
+      "coals and schemes exchanged in the comparisons"
+    ],
+    "fig2_consec_a3_1740": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "fig2_consec_a3_1510": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "fig2_consec_a5_1740": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "fig2_consec_a5_1510": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "fig2_consec_free_1740": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "fig2_consec_free_1510": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "fig2_compete_min_1740": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "fig2_compete_min_1510": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "fig2_compete_max_1740": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "fig2_compete_max_1510": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "c12_fig2_ratio_a3": [
+      "the two Fig. 2 symbols given each other's temperature",
+      "sensitivity: the two Fig. 2 symbols left out of the fits"
+    ],
+    "c12_fig2_ratio_a4": [
+      "the two Fig. 2 symbols given each other's temperature",
+      "sensitivity: the two Fig. 2 symbols left out of the fits"
+    ],
+    "c12_fig2_ratio_a5": [
+      "the two Fig. 2 symbols given each other's temperature"
+    ],
+    "c12_fig2_ratio_lignite": [
+      "the two Fig. 2 symbols given each other's temperature",
+      "sensitivity: the two Fig. 2 symbols left out of the fits"
+    ],
+    "c12_fig2_ratio_free": [
+      "sensitivity: the two Fig. 2 symbols left out of the fits"
+    ],
+    "r5_alpha_tie": [
+      "sensitivity: limits of alpha1 at tau x 1.3"
+    ],
+    "r5_alpha_bound": [
+      "sensitivity: limits of alpha1 at tau x 1.3"
+    ],
+    "r6_alpha_spread": [
+      "sensitivity: limits of alpha1 at tau x 1.3"
+    ],
+    "r6_low_alpha": [
+      "sensitivity: limits of alpha1 at tau x 1.3"
+    ],
+    "r6_low_fast": [
+      "sensitivity: limits of alpha1 at tau x 1.3"
     ],
     "r5_hits": [
       "a fit within 1 of its bound counted as on it"
@@ -932,7 +1335,7 @@
     ]
   },
   "rows": {
-    "defined": 33,
-    "recorded": 33
+    "defined": 38,
+    "recorded": 38
   }
 }
