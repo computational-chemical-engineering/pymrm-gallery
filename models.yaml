@@ -2068,17 +2068,18 @@ models:
     description: >
       Nu = 2 + 0.6 Re^(1/2) Pr^(1/3) taken apart constant by constant. The 0.60 is
       fitted to Table 1, water drops in room-temperature air; the 1/2 is Froessling's and
-      Table 1 supports it (0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> when released); the
+      Table 1's heat-transfer runs support it (0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> when released
+      with the intercept held at 2.0); the
       1/3 is not tested by the transcribed tables; the 2.0 is theory. The hot-air runs of
       Tables 2 and 3 were not in the fit, and the correlation is
       6.8 <!-- claim: t2_heat_eq24_bias_pct --> % and 6.4 <!-- claim: t3_eq21_bias_pct --> % high on them
-      on average. With the exponent held at 1/2, Table 1's heat-transfer runs extrapolate
+      on average on the printed, corrected values. With the exponent held at 1/2, Table 1's heat-transfer runs extrapolate
       to 2.06 <!-- claim: t1_heat_intercept_free --> at rest and its mass-transfer runs to
       1.73 <!-- claim: t1_mass_intercept_free --> ± 0.19 <!-- claim: t1_mass_intercept_ci95 --> (95 %
       interval); with the exponent free the mass-transfer runs no longer exclude 2.0. The
       benzene runs of Table 4 are curved on this axis and are no evidence for 2.0. The
       authors saw the low mass-transfer intercept and listed four possible causes; the page
-      shows that one factor on the diffusivity, the first of them, does not fit all runs.
+      shows that one factor on the diffusivity, the first of them, does not fit all runs with the coefficient 0.60 kept.
       pymrm recomputes the 2.0 from the spherical BVP it comes from and measures the solve
       against the exact answer, solves the closed cell a dense spray needs, then confirms
       the closed form that sizes the radial-convection factor Ranz said in 1993 the papers

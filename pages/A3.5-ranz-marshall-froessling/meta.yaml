@@ -24,7 +24,7 @@ datasets:
   - ranz-marshall-1952-printed-constants.csv
 
 validation:
-  - "FIT VERSUS TEST, LABELLED EVERYWHERE. The correlation contains four numbers with four statuses: 2.0 is THEORETICAL (Part I eq. 7), 0.60 is FITTED to Figure 6, which is Table 1, and the exponents 1/2 and 1/3 are ASSUMED from Froessling. The rms against Table 1 is marked IN-SAMPLE, with null baselines beside it: 1.72 % <!-- claim: t1_heat_eq24_rms_pct --> for eq. (24) against a best null of 39.8 % <!-- claim: t1_heat_null_best_rms_pct -->. Tables 2 and 3 are OUT OF SAMPLE: 7.8 % <!-- claim: t2_heat_eq24_rms_pct --> and 11.0 % <!-- claim: t3_eq21_rms_pct --> rms, with a mean bias of +6.8 % <!-- claim: t2_heat_eq24_bias_pct --> and +6.4 % <!-- claim: t3_eq21_bias_pct --> (standard errors 1.3 <!-- claim: t2_heat_eq24_bias_se_pct --> and 3.2 <!-- claim: t3_eq21_bias_se_pct -->)."
+  - "FIT VERSUS TEST, LABELLED EVERYWHERE. The correlation contains four numbers with four statuses: 2.0 is THEORETICAL (Part I eq. 7), 0.60 is FITTED to Figure 6, which is Table 1, and the exponents 1/2 and 1/3 are ASSUMED from Froessling. The rms against Table 1 is marked IN-SAMPLE, with null baselines beside it: 1.72 % <!-- claim: t1_heat_eq24_rms_pct --> for eq. (24) against a best null of 39.8 % <!-- claim: t1_heat_null_best_rms_pct -->. Tables 2 and 3 are OUT OF SAMPLE: 7.8 % <!-- claim: t2_heat_eq24_rms_pct --> and 11.0 % <!-- claim: t3_eq21_rms_pct --> rms, with a mean bias of +6.8 % <!-- claim: t2_heat_eq24_bias_pct --> and +6.4 % <!-- claim: t3_eq21_bias_pct --> on the printed, corrected values (standard errors 1.3 <!-- claim: t2_heat_eq24_bias_se_pct --> and 3.2 <!-- claim: t3_eq21_bias_se_pct -->); the Table 2 figure falls to 1.8 <!-- claim: t2_bias_half_corr_pct --> % with half of the sensible-heat correction, the part that the authors say was realized."
   - "THE INTERCEPT AT Re = 0, with 95 % intervals from each fit's own scatter, the exponent on Re held at 1/2 and free: heat (Table 1) 2.06 <!-- claim: t1_heat_intercept_free --> +- 0.11 <!-- claim: t1_heat_intercept_ci95 --> and 2.13 <!-- claim: t1_heat_intercept_freeexp --> +- 0.33 <!-- claim: t1_heat_intercept_freeexp_ci95 -->; water mass transfer (Table 1) 1.73 <!-- claim: t1_mass_intercept_free --> +- 0.19 <!-- claim: t1_mass_intercept_ci95 --> and 1.68 <!-- claim: t1_mass_intercept_freeexp --> +- 0.86 <!-- claim: t1_mass_intercept_freeexp_ci95 -->; benzene (Table 4) 2.05 <!-- claim: t4_benzene_intercept_free --> +- 0.27 <!-- claim: t4_benzene_intercept_ci95 --> and 0.73 <!-- claim: t4_benzene_intercept_freeexp --> +- 0.75 <!-- claim: t4_benzene_intercept_freeexp_ci95 -->, curved on this axis (F = 26.4 <!-- claim: t4_benzene_curvature_F -->). The still-air pair has an analogy ratio of 1.2458 <!-- claim: stillair_analogy_ratio --> where the correlation demands 1."
   - "A STATED CONVENTION CHECKED AGAINST THE TABLES. Part I (folio 146) takes the air properties at the arithmetic average temperature. The Reynolds column, over-determined by the columns beside it, puts the reference temperature at w = 0.4996 <!-- claim: re_reference_temperature_weight --> between air and drop (a root of the exact derivative of the residual), with temperature exponent -1.765 <!-- claim: re_law_T_exponent -->. It matches the average temperature Part II prints for the still-air run to 0.15 <!-- claim: stillair_film_minus_stated_K --> K and predicts Table 3, which prints no Reynolds column, to 0.82 % <!-- claim: t3_heldout_rms_pct --> rms against 1.77 % <!-- claim: t3_heldout_rms_pct_free_stream --> at the free stream."
   - "TABLE 4 RUN 11 SETTLED BY ARITHMETIC: both transfer numbers come from one measured rate, so the ratio identity of runs 10 and 12 brackets run 11's N_Nu' in [9.73 <!-- claim: t4_run11_Nuprime_lower_bound -->, 10.06 <!-- claim: t4_run11_Nuprime_upper_bound -->]; read 10.0 the three ratios agree to 1.03 % <!-- claim: t4_ratio_spread_runs_10_12_pct -->, read 10.6 they would spread 6.93 % <!-- claim: t4_run11_alt_ratio_spread_pct -->."
@@ -50,9 +50,9 @@ agreement: >
   from it, -3.08 <!-- claim: mass_intercept_t_water --> standard errors; with the exponent
   free the water runs do not exclude 2.0. The benzene intercept depends on the fitted form. Table 1
   reproduces the fitted 0.60 to +0.34 % <!-- claim: t1_heat_K_recovered_dev_pct -->,
-  and the released Reynolds exponent is 0.4933 <!-- claim: t1_heat_Re_exponent_fitted -->.
+  and the heat runs' Reynolds exponent, released with the intercept held at 2.0, is 0.4933 <!-- claim: t1_heat_Re_exponent_fitted -->.
   Table 3 sits 11.0 % <!-- claim: t3_eq21_rms_pct --> rms from the correlation
-  and was not in the fit.
+  and was not in the fit. pymrm against two closed forms, each on a refinement
   ladder with its order.
 
 caveats: >
@@ -69,7 +69,7 @@ caveats: >
   THE DIFFUSIVITY: the factor on D_v that would close the water intercept,
   1.155 <!-- claim: dv_factor_from_intercept -->, puts the runs with Re > 100
   13.2 % <!-- claim: mass_eq22_fast_bias_scaled_dv_pct --> over eq. (22), so one factor on D_v
-  does not explain the deficit. The page does not name its cause and does not say which
+  with the coefficient 0.60 kept does not explain the deficit. The page does not name its cause and does not say which
   D_v is right.
 
   CITATION: Part I's folios are 141-146, the scan frames carrying a second folio

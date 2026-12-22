@@ -21,7 +21,7 @@ never mixes them:
 |---|---|
 | `2.0` | **theoretical**: Part I eq. (7), derived from the stagnant spherical field. Fitted to nothing. |
 | `0.60` | **fitted**, to Figure 6, that is, to Table 1 (Part II, folio 173). Tables 2, 3 and 4 and the literature data of Figure 12 were compared with it afterwards. |
-| `1/2` on `Re` | **assumed**, from Frössling; Table 1's heat runs support it (0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> when released). |
+| `1/2` on `Re` | **assumed**, from Frössling; Table 1's heat runs support it (0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> when released with the intercept held at 2.0). |
 | `1/3` on `Pr`/`Sc` | **assumed**, from Frössling; not tested by the transcribed tables. |
 
 **Headline.** Ranz and Marshall fitted the 0.60 to one table only, runs on water drops
@@ -29,9 +29,11 @@ of about 1 mm in room-temperature air at `Re` up to 195, and took the 2.0 from t
 the hot-air runs of Tables 2 and 3, which were not in the fit, the correlation is
 6.8 <!-- claim: t2_heat_eq24_bias_pct --> % and 6.4 <!-- claim: t3_eq21_bias_pct --> % high on
 average, with standard errors of 1.3 <!-- claim: t2_heat_eq24_bias_se_pct --> and
-3.2 <!-- claim: t3_eq21_bias_se_pct --> %; only the first is beyond the 5 % point.
+3.2 <!-- claim: t3_eq21_bias_se_pct --> %, but the first figure falls to
+1.8 <!-- claim: t2_bias_half_corr_pct --> ± 1.2 <!-- claim: t2_bias_half_corr_se_pct --> % with half
+of the sensible-heat correction, the part that the authors say was realized.
 A straight line in `Re^(1/2)` through the fitted table's heat-transfer runs extrapolates to
-2.0 at rest, as theory says, but through its mass-transfer runs it extrapolates to
+2.06 <!-- claim: t1_heat_intercept_free --> at rest, as theory says within its interval, but through its mass-transfer runs it extrapolates to
 1.73 <!-- claim: t1_mass_intercept_free --> ± 0.19 <!-- claim: t1_mass_intercept_ci95 --> (95 %
 interval). That deficit rests on the exponent 1/2: with the exponent free the interval
 includes 2.0. The benzene runs of Table 4 are curved on this axis, so their intercept is no
@@ -63,13 +65,17 @@ and a lower intercept, but the disagreement is always less than 10 per cent at a
 at saturation; water vapour from the room air diffusing into the jet at low air rates; and
 "(4) free convection may have been significant at low values of the air velocity".
 
-**One factor on the diffusivity does not explain it.** `N_Nu' ∝ 1/D_v`, so a wrong `D_v`
-shifts every run alike. The printed ratio `N_Nu/N_Nu'` grows from
-1.042 <!-- claim: heat_mass_ratio_fast --> above `Re = 100` to
-1.102 <!-- claim: heat_mass_ratio_slow --> at `Re` smaller than 20. Dividing `D_v` by the
+**One factor on the diffusivity does not explain it, if heat and mass share the coefficient
+0.60.** `N_Nu' ∝ 1/D_v`, so a wrong `D_v` shifts every run alike. The ratio of the apparent
+`N_Nu` to `N_Nu'` is 1.042 <!-- claim: heat_mass_ratio_fast --> above `Re = 100` and
+1.102 <!-- claim: heat_mass_ratio_slow --> in the runs with `Re` smaller than 20, where eqs.
+(21) and (22) ask for a ratio that rises slightly with `Re`. Dividing `D_v` by the
 1.155 <!-- claim: dv_factor_from_intercept --> that the intercept asks for puts the runs with
 `Re > 100` 13.2 <!-- claim: mass_eq22_fast_bias_scaled_dv_pct --> % over eq. (22). The deficit
-belongs to the slow runs, where the third and fourth cause act. Part I (folio 146) counts
+is not confined to the slow runs either: without the runs below `Re = 20` the line still
+extrapolates to 1.72 <!-- claim: t1_mass_intercept_fast --> ± 0.29 <!-- claim: t1_mass_intercept_fast_ci95 --> (95 % interval).
+The water runs are steeper than eq. (22) over the whole range, so the third and fourth cause,
+which act at low air rates, do not explain it alone. Part I (folio 146) counts
 the low still-air value among its reasons to prefer the authors' calculated `D_v` over
 higher literature values; these runs do not contradict that preference, and they do not
 confirm the value either.
@@ -95,6 +101,8 @@ against 1.77 <!-- claim: t3_heldout_rms_pct_free_stream --> % at the free stream
 | Reynolds exponent released | 0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> ± 0.0079 <!-- claim: t1_heat_Re_exponent_se --> against the assumed `1/2` |
 | eq. (24) against Table 1 (in-sample) | 1.72 <!-- claim: t1_heat_eq24_rms_pct --> % rms against a best null of 39.8 <!-- claim: t1_heat_null_best_rms_pct --> % |
 | eq. (24) against Table 2 (out of sample) | 7.8 <!-- claim: t2_heat_eq24_rms_pct --> % rms, mean bias +6.8 <!-- claim: t2_heat_eq24_bias_pct --> % ± 1.3 <!-- claim: t2_heat_eq24_bias_se_pct --> % |
+| eq. (24) against Table 2 with half of the sensible-heat correction | mean bias +1.8 <!-- claim: t2_bias_half_corr_pct --> % ± 1.2 <!-- claim: t2_bias_half_corr_se_pct --> |
+| eq. (22) against Table 2's mass-transfer column | mean bias +6.7 <!-- claim: t2_mass_eq22_bias_pct --> % ± 1.6 <!-- claim: t2_mass_eq22_bias_se_pct --> |
 | eq. (21) against Table 3 (out of sample) | 11.0 <!-- claim: t3_eq21_rms_pct --> % rms, 19.1 <!-- claim: t3_eq21_max_pct --> % worst, mean bias +6.4 <!-- claim: t3_eq21_bias_pct --> % ± 3.2 <!-- claim: t3_eq21_bias_se_pct --> % |
 | Table 3 within-pair identities | inside each pair's printing allowance (worst 1.78 <!-- claim: t3_pair_abscissa_max_dev_pct --> % and 1.82 <!-- claim: t3_pair_nu_ratio_max_dev_pct --> %); eq. (21)'s within-run `N_Nu` ratio off by up to 21.9 <!-- claim: t3_pair_worst_nu_ratio_error_pct --> % |
 | Table 4 run 11, settled by its ratio identity | `N_Nu'` in [9.73 <!-- claim: t4_run11_Nuprime_lower_bound -->, 10.06 <!-- claim: t4_run11_Nuprime_upper_bound -->], read 10.0; the ratios of runs 10-12 agree to 1.03 <!-- claim: t4_ratio_spread_runs_10_12_pct --> %, against 6.93 <!-- claim: t4_run11_alt_ratio_spread_pct --> % for the reading 10.6 |
@@ -118,7 +126,7 @@ the authors used. It also confirms the closed form that sizes the effect Ranz sa
 the papers had underplayed: +1 % on `Sh` at a surface mole fraction of
 1.97 % <!-- claim: stefan_y_for_01pct --> and +10 % at
 17.61 % <!-- claim: stefan_y_for_10pct -->; at the one per cent of water vapour that Part I
-gives as the most in its runs it is 0.50 <!-- claim: stefan_excess_at_y001_pct --> %. The fit/test
+gives as the most (true for the room-temperature runs of Table 1, not for the hot-air runs) it is 0.50 <!-- claim: stefan_excess_at_y001_pct --> %. The fit/test
 split and the reference-temperature check, which carry the page, are NumPy and owe pymrm
 nothing.
 
@@ -128,7 +136,7 @@ nothing.
   changes the Schmidt number, but the papers print no diffusivity for benzene. Part II's
   own test of it is graphical, in Figure 12, which is not digitised.
 - **It does not say which diffusivity of water vapour is right, or what causes the
-  deficit.** It shows that one factor on `D_v` does not fit all runs.
+  deficit.** It shows that one factor on `D_v`, with the coefficient 0.60 kept, does not fit all runs.
 - **Nothing is digitised.** Figures 5, 12, 13 and 14 exist only as curves, so the
   free-convection exponent of eqs. (10) and (11) is never exercised and Table 6's
   calculated rates cannot be reproduced. Table 5 carries no transfer coefficient.
@@ -153,7 +161,18 @@ nothing.
   part". Part II (folio 173) obtains eqs. (21) and (22) from Figure 6, which is Table 1;
   Tables 2, 3 and 4 were compared with them afterwards. Out of sample the correlation is
   6.8 <!-- claim: t2_heat_eq24_bias_pct --> % (Table 2) and 6.4 <!-- claim: t3_eq21_bias_pct --> %
-  (Table 3) high on average.
+  (Table 3) high on average, on the printed, corrected values.
+- 2026-12-22: said that radiation, sensible heat of the feed and conduction along the
+  capillary were removed as corrections. For the points on the correlation curve only the
+  sensible-heat correction was made, and Part I (folio 146) calls it excessive: about half of
+  it was actually realized.
+- 2026-12-22: called benzene "the only second species in either part". It is the only one in
+  the tables; Part II also plots aniline drops (Figure 11).
+- 2026-12-22: called the 11.1 <!-- claim: pymrm_conduction_b10_excess_pct --> % shift of a far field at ten radii "the correction a dense
+  spray needs". That number belongs to a fixed value at the outer sphere. For a closed cell,
+  with the driving force to the mean gas value, it is 21.6 <!-- claim: nu_cell_b10_excess_pct --> %.
+- 2026-12-22: said that the Stefan solve "settles which average Part II's `p_f` is". It shows
+  which average makes the accounting exact, not which one the authors used.
 - 2026-12-22: called the film temperature "A convention the papers never state for the
   tables." Part I (folio 146) states it, directly under eq. (16): the properties of the
   transfer path were taken as those of dry air at the arithmetic average temperature.
@@ -162,8 +181,8 @@ nothing.
   direction the authors argue; one factor on `D_v` does not fit all runs; the benzene
   intercept depends on the fitted form; and the water-vapour `D_v` rests on the same
   source as benzene's (Part II, reference 12).
-- 2026-12-22: the title said "the only constant this paper tests is the 2.0". Table 1 also
-  tests the exponent 1/2 (0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> when released), and
+- 2026-12-22: the title said "the only constant this paper tests is the 2.0". Table 1's
+  heat-transfer runs also test the exponent 1/2 (0.4933 <!-- claim: t1_heat_Re_exponent_fitted --> when released with the intercept held at 2.0), and
   Tables 2 and 3 test the 0.60; the constant left untested here is the 1/3.
 
 ## Reading the sources
