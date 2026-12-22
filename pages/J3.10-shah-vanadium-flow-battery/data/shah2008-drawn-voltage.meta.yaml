@@ -1,0 +1,47 @@
+dataset_id: shah2008-drawn-voltage
+title: 'Figs. 8 and 10 of Shah et al. (2008): the drawn MODEL voltage curves'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Shah, A. A.
+  - Watt-Smith, M. J.
+  - Walsh, F. C.
+  year: 2008
+  title: A dynamic performance model for redox-flow batteries involving soluble species
+  container: Electrochimica Acta 53, 8087-8100
+  doi: 10.1016/j.electacta.2008.05.067
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 200 ppi; 1 px = 0.004 V and 0.13 to 0.17 min
+  figure: Fig. 8, left-hand plot (page 8096), Fig. 10 (page 8097)
+  tool: poppler pdfimages + the planner's script digitise_shah.py (numpy, scipy), kept in the build notes (gallery-sweep-notes/j310_data/),
+    not in the repository
+  procedure: Native 200 ppi images. The centre of the dark run in one pixel column, for a list of times in the script;
+    the run nearest to an approximate value read by eye is taken.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.004 V where the curve is flat; +-0.2 min on the steep end
+  completeness: 65 points; the porosity 0.6 curve is drawn only down to 1.016 V at 71.6 min.
+conditions: Model curves of the paper, not measurements. They contain the 131 mV shift.
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: series
+  unit: '-'
+  description: 'curve: porosity (Fig. 10, 1 mL/s by its caption) or flow in mL/s (Fig. 8)'
+- name: t_min
+  unit: min
+  description: time
+- name: E_V
+  unit: V
+  description: cell voltage
+use: Scores of the voltage readings (R6). Model results of the paper, not measurements.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

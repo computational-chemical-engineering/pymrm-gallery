@@ -1,0 +1,60 @@
+dataset_id: shah2008-concentration-maps
+title: 'Figs. 3a, 9a, 11a, 11b of Shah et al. (2008): V(III) at the inlet, at the outlet and on average'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Shah, A. A.
+  - Watt-Smith, M. J.
+  - Walsh, F. C.
+  year: 2008
+  title: A dynamic performance model for redox-flow batteries involving soluble species
+  container: Electrochimica Acta 53, 8087-8100
+  doi: 10.1016/j.electacta.2008.05.067
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 200 ppi; 1 px = 0.007 mm in x; contour levels printed to 7 digits
+  figure: Fig. 3a (page 8092), Fig. 9a (page 8097), Fig. 11a, 11b (page 8098)
+  tool: poppler pdfimages + the planner's script digitise_shah.py (numpy, scipy), kept in the build notes (gallery-sweep-notes/j310_data/),
+    not in the repository
+  procedure: Least-squares surface (6 x 4 terms) through all contour crossings; inlet also from the labels (highest
+    label plus one step, the way 25 equally spaced levels between the extremes are drawn).
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 'inlet +-1, outlet mean +-1 (11b: +-3), electrode mean +-1 mol/m3; other polynomial orders move
+    the in-out drop by 0.3 (9a), 0.4 (11a), 3 (11b) and 2 (3a)'
+  completeness: 4 maps
+conditions: Model results of the paper, negative electrode during charge. Time of Fig. 3a not printed.
+columns:
+- name: panel
+  unit: '-'
+  description: figure panel
+- name: porosity
+  unit: '-'
+  description: electrode porosity
+- name: t_s
+  unit: s
+  description: printed time
+- name: c_in_labels
+  unit: mol/m3
+  description: inlet value from the labels
+- name: c_in_fit
+  unit: mol/m3
+  description: inlet value of the fit
+- name: c_out_mean
+  unit: mol/m3
+  description: mean over the outlet
+- name: c_electrode_mean
+  unit: mol/m3
+  description: mean over the electrode
+- name: fit_rms
+  unit: mol/m3
+  description: rms residual of the fit
+use: Vanadium balance and flow rate of the maps (R4). Model results of the paper, not measurements.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

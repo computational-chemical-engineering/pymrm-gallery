@@ -1,0 +1,56 @@
+dataset_id: shah2008-measured-voltage
+title: 'Figs. 2 and 8 of Shah et al. (2008): MEASURED cell voltage of one charge, rest and discharge'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Shah, A. A.
+  - Watt-Smith, M. J.
+  - Walsh, F. C.
+  year: 2008
+  title: A dynamic performance model for redox-flow batteries involving soluble species
+  container: Electrochimica Acta 53, 8087-8100
+  doi: 10.1016/j.electacta.2008.05.067
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 200 ppi; 1 px = 0.0043 V and 0.17 min (Fig. 2), 0.0037 V and 0.13 min (Fig. 8)
+  figure: Fig. 2 (journal page 8091) and Fig. 8, right-hand plot (page 8096)
+  tool: poppler pdfimages + the planner's script digitise_shah.py (numpy, scipy), kept in the build notes (gallery-sweep-notes/j310_data/),
+    not in the repository
+  procedure: Native 200 ppi images. Axes from the frame lines, checked against every printed tick. Symbols found
+    by matched filters (ring, square, disc) with sub-pixel centres; the values fall on a 0.01 V lattice and are
+    rounded to it.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.01 V and +-0.2 min (1 px = 0.0043 V and 0.17 min in Fig. 2, 0.0037 V and 0.13 min in Fig.
+    8)
+  completeness: 'Fig. 2: 38 circles and all but a few squares (symbols hidden by a drawn line are left out). Fig.
+    8: all discs except two; of the squares (2 mL/s) only the ones that the filter separates from the dashed line,
+    from 31 min on.'
+conditions: Measured by the authors. 10 A charge and discharge (current of these runs not printed beside the figure;
+  Table 2 gives 10 A), 4000 mol/m3 H2SO4, 297 +- 2 K, 250 mL per side.
+columns:
+- name: figure
+  unit: '-'
+  description: figure number
+- name: c_total_mol_m3
+  unit: mol/m3
+  description: vanadium concentration as labelled in the figure
+- name: flow_mL_s
+  unit: mL/s
+  description: flow rate
+- name: t_min
+  unit: min
+  description: time
+- name: E_V
+  unit: V
+  description: cell voltage
+use: Measured points shown beside the model; two parameters of the model were fitted to the Fig. 2 data, so they
+  validate nothing here.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

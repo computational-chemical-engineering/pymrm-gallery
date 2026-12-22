@@ -1,0 +1,571 @@
+{
+  "page": "J3.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c0_closure": {
+      "kind": "bound",
+      "value": 1.9360973729581692e-13,
+      "max": 1e-08,
+      "basis": "identity",
+      "note": "conservative scheme, tanks in the same system"
+    },
+    "c0_jacobian": {
+      "kind": "bound",
+      "value": 6.067254867216886e-08,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "central differences"
+    },
+    "c1_soc_gap": {
+      "kind": "bound",
+      "value": 8.693046282814976e-14,
+      "max": 1e-06,
+      "basis": "identity",
+      "note": "Eq. 34 holds for any conservative model"
+    },
+    "c2_soc_superficial": {
+      "kind": "bound",
+      "value": 0.7941018764442972,
+      "min": 0.7935,
+      "max": 0.7945,
+      "basis": "chosen",
+      "note": "rounds to the printed 0.794"
+    },
+    "c2_soc_literal": {
+      "kind": "bound",
+      "value": 0.5606060385747706,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "literal pump equation; window fixed before the run"
+    },
+    "c3_max_gap": {
+      "kind": "bound",
+      "value": 0.008303209389960209,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "five cases, to 0.6 V, D_H+ 1.4e-9; window fixed before the run"
+    },
+    "c4_min_start": {
+      "kind": "bound",
+      "value": 4.284917661780089,
+      "min": 3.75,
+      "max": 6.25,
+      "basis": "chosen",
+      "note": "DIGITISED event times"
+    },
+    "c4_max_start": {
+      "kind": "bound",
+      "value": 5.374440397030881,
+      "min": 3.75,
+      "max": 6.25,
+      "basis": "chosen",
+      "note": "DIGITISED event times"
+    },
+    "c5_max_gap": {
+      "kind": "bound",
+      "value": 1.2890401437677168,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "DIGITISED; %, start at 5 %, D_H+ 1.4e-9; missed at D_H+ 0"
+    },
+    "c6_ratio": {
+      "kind": "bound",
+      "value": 2.993174518959084,
+      "min": 2.5,
+      "max": 3.5,
+      "basis": "theory",
+      "note": "the balance gives 3"
+    },
+    "c7_total": {
+      "kind": "bound",
+      "value": 0.010336925612181247,
+      "min": 0.0,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "D_H+ 1.4e-9; window fixed before the run"
+    },
+    "c7_min_step": {
+      "kind": "bound",
+      "value": 0.00495883672872488,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "efficiency rises with porosity"
+    },
+    "c8_fig9_min": {
+      "kind": "bound",
+      "value": 0.9696922139443654,
+      "min": 0.95,
+      "basis": "chosen",
+      "note": "DIGITISED"
+    },
+    "c8_fig9_max": {
+      "kind": "bound",
+      "value": 1.0015394507076907,
+      "max": 1.05,
+      "basis": "chosen",
+      "note": "DIGITISED"
+    },
+    "c8_eps06_max": {
+      "kind": "bound",
+      "value": 0.8673400925517464,
+      "max": 0.95,
+      "basis": "chosen",
+      "note": "DIGITISED"
+    },
+    "c8_eps08_min": {
+      "kind": "bound",
+      "value": 1.091018100192503,
+      "min": 1.05,
+      "basis": "chosen",
+      "note": "DIGITISED"
+    },
+    "c8_soc_spread": {
+      "kind": "bound",
+      "value": 0.017214814814814905,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "DIGITISED; state of charge of the three maps; window set after the first runs"
+    },
+    "c8_time_scaled_06": {
+      "kind": "value",
+      "value": 2258.523400795551,
+      "rtol": 0.01,
+      "unit": "s"
+    },
+    "c8_time_scaled_08": {
+      "kind": "value",
+      "value": 1755.2494548795098,
+      "rtol": 0.01,
+      "unit": "s"
+    },
+    "c9_fig11_min": {
+      "kind": "bound",
+      "value": 0.5069749198783186,
+      "min": 0.45,
+      "max": 0.58,
+      "basis": "chosen",
+      "note": "DIGITISED"
+    },
+    "c9_fig11_max": {
+      "kind": "bound",
+      "value": 0.5255795040940368,
+      "min": 0.45,
+      "max": 0.58,
+      "basis": "chosen",
+      "note": "DIGITISED"
+    },
+    "c9_fig3a": {
+      "kind": "bound",
+      "value": 0.9971161454501798,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "DIGITISED"
+    },
+    "c10_k_min": {
+      "kind": "bound",
+      "value": 2.848166437385361,
+      "min": 2.7,
+      "max": 3.3,
+      "basis": "chosen",
+      "note": "DIGITISED; 1e-9 m/s"
+    },
+    "c10_k_max": {
+      "kind": "bound",
+      "value": 3.065448408203493,
+      "min": 2.7,
+      "max": 3.3,
+      "basis": "chosen",
+      "note": "DIGITISED; 1e-9 m/s"
+    },
+    "c11_rms_i": {
+      "kind": "bound",
+      "value": 0.002210849378086186,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "DIGITISED; sigma_s fitted; A/cm3"
+    },
+    "c11_rms_eta": {
+      "kind": "bound",
+      "value": 0.4652149352337977,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "DIGITISED; sigma_s fitted; mV"
+    },
+    "c12_min_rms_i": {
+      "kind": "bound",
+      "value": 0.23124851995846502,
+      "min": 0.15,
+      "basis": "chosen",
+      "note": "DIGITISED; A/cm3"
+    },
+    "c12_max_eta": {
+      "kind": "bound",
+      "value": 3.200567972469595,
+      "max": 6.0,
+      "basis": "chosen",
+      "note": "mV"
+    },
+    "c13_max_dE": {
+      "kind": "bound",
+      "value": 3.822441151579481,
+      "max": 10.0,
+      "basis": "chosen",
+      "note": "mV"
+    },
+    "c14_gap_ln": {
+      "kind": "bound",
+      "value": -0.009229558231865553,
+      "min": -0.015,
+      "max": 0.015,
+      "basis": "chosen",
+      "note": "DIGITISED; V"
+    },
+    "c14_gap_log10": {
+      "kind": "bound",
+      "value": -0.04966078152091158,
+      "max": -0.04,
+      "basis": "chosen",
+      "note": "DIGITISED; V"
+    },
+    "c15_min_gap": {
+      "kind": "bound",
+      "value": 0.06448837184560863,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "DIGITISED; V, smallest over three D_H+"
+    },
+    "c16_missing": {
+      "kind": "bound",
+      "value": 0.06852955823186568,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "MEASURED, DIGITISED; V"
+    },
+    "c17_order_12_24": {
+      "kind": "bound",
+      "value": 2.0484886861888945,
+      "min": 1.9,
+      "max": 2.15,
+      "basis": "theory",
+      "note": "against solve_bvp"
+    },
+    "c17_order_24_48": {
+      "kind": "bound",
+      "value": 2.0239129094238537,
+      "min": 1.9,
+      "max": 2.15,
+      "basis": "theory",
+      "note": "against solve_bvp"
+    },
+    "c17_gap_48": {
+      "kind": "bound",
+      "value": 0.11033218877054551,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "mV at 48 cells"
+    },
+    "c17_limit_gap": {
+      "kind": "bound",
+      "value": 0.0004021553539068634,
+      "max": 0.01,
+      "basis": "tolerance",
+      "note": "mV, Richardson limit against solve_bvp; window set after the first runs"
+    },
+    "c18_max_dE": {
+      "kind": "bound",
+      "value": 2.1663584012154846,
+      "max": 3.0,
+      "basis": "chosen",
+      "note": "mV"
+    },
+    "c18_dt_d": {
+      "kind": "bound",
+      "value": 0.8827387261278545,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "s"
+    },
+    "c19_height": {
+      "kind": "bound",
+      "value": 90.04816298759577,
+      "min": 50.0,
+      "basis": "chosen",
+      "note": "mV at 1 mL/s"
+    },
+    "c20_time_ratio": {
+      "kind": "bound",
+      "value": 0.16061673480808092,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "to 0.6 V; window set after the first runs"
+    },
+    "c3_max_gap_dh0": {
+      "kind": "value",
+      "value": 0.015717601657119107,
+      "rtol": 0.02
+    },
+    "c3_max_gap_dh93": {
+      "kind": "value",
+      "value": 0.01152215480537433,
+      "rtol": 0.02
+    },
+    "c3_max_gap_08V": {
+      "kind": "value",
+      "value": 0.08982134070395209,
+      "rtol": 0.02
+    },
+    "c5_table_min": {
+      "kind": "value",
+      "value": 2.500236299321057,
+      "rtol": 0.02
+    },
+    "c5_table_max": {
+      "kind": "value",
+      "value": 4.539695355312057,
+      "rtol": 0.02
+    },
+    "c5_max_gap_dh0": {
+      "kind": "value",
+      "value": 2.925170210146444,
+      "rtol": 0.02
+    },
+    "c5_max_gap_dh93": {
+      "kind": "value",
+      "value": 1.762811826351074,
+      "rtol": 0.02
+    },
+    "c6_gain_12": {
+      "kind": "value",
+      "value": 97.80925518015692,
+      "rtol": 0.02
+    },
+    "c6_gain_23": {
+      "kind": "value",
+      "value": 32.677431456342674,
+      "rtol": 0.02
+    },
+    "c7_total_dh0": {
+      "kind": "value",
+      "value": 0.02502883470806272,
+      "rtol": 0.02
+    },
+    "c8_eps06": {
+      "kind": "value",
+      "value": 0.8391585264846758,
+      "rtol": 0.02
+    },
+    "c8_eps08": {
+      "kind": "value",
+      "value": 1.091018100192503,
+      "rtol": 0.02
+    },
+    "c13_max_dE_dh0": {
+      "kind": "value",
+      "value": 6.349619611729862,
+      "rtol": 0.02
+    },
+    "c19_height_2mL": {
+      "kind": "value",
+      "value": 45.069721349886734,
+      "rtol": 0.02
+    },
+    "c20_time_ratio_08V": {
+      "kind": "value",
+      "value": 0.9370823879597105,
+      "rtol": 0.02
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_soc_gap": [
+      "tank at eps omega, electrode at omega",
+      "start of 1080 instead of 1053 mol/m3 of V(III)"
+    ],
+    "c2_soc_superficial": [
+      "tank at eps omega, electrode at omega",
+      "start of 1080 instead of 1053 mol/m3 of V(III)"
+    ],
+    "c7_total": [
+      "tank at eps omega, electrode at omega",
+      "electrode and tank both at omega/eps"
+    ],
+    "c7_min_step": [
+      "electrode and tank both at omega/eps"
+    ],
+    "c0_closure": [
+      "tank at eps omega, electrode at omega"
+    ],
+    "c2_soc_literal": [
+      "literal case run with v = omega/A_out"
+    ],
+    "c0_jacobian": [
+      "Jacobian without the film term of Eq. 24"
+    ],
+    "c3_max_gap": [
+      "closed form without the electrode hold-up (b = 0)"
+    ],
+    "c3_max_gap_dh0": [
+      "closed form without the electrode hold-up (b = 0)"
+    ],
+    "c3_max_gap_dh93": [
+      "closed form without the electrode hold-up (b = 0)"
+    ],
+    "c3_max_gap_08V": [
+      "0.8 V cases run to 0.6 V"
+    ],
+    "c20_time_ratio_08V": [
+      "0.8 V cases run to 0.6 V"
+    ],
+    "c4_min_start": [
+      "closed form without the outlet limit (Delta = 0)"
+    ],
+    "c4_max_start": [
+      "closed form without the outlet limit (Delta = 0)"
+    ],
+    "c5_max_gap": [
+      "drawn curves started at the 2.5 % of Table 2"
+    ],
+    "c5_max_gap_dh0": [
+      "drawn curves started at the 2.5 % of Table 2"
+    ],
+    "c5_max_gap_dh93": [
+      "drawn curves started at the 2.5 % of Table 2"
+    ],
+    "c5_table_min": [
+      "table start replaced by the 5 % start"
+    ],
+    "c5_table_max": [
+      "table start replaced by the 5 % start"
+    ],
+    "c6_gain_12": [
+      "first flow rate 1.1 instead of 1 mL/s"
+    ],
+    "c6_gain_23": [
+      "third flow rate 2.2 instead of 3 mL/s"
+    ],
+    "c6_ratio": [
+      "third flow rate 2.2 instead of 3 mL/s",
+      "first flow rate 1.1 instead of 1 mL/s"
+    ],
+    "c20_time_ratio": [
+      "discharge read to 0.9 V instead of 0.6 V"
+    ],
+    "c8_fig9_min": [
+      "volume of the maps without the electrode hold-up"
+    ],
+    "c8_fig9_max": [
+      "volume of the maps 10 % high"
+    ],
+    "c8_eps06_max": [
+      "volume of the maps scaled by 0.68/eps",
+      "volume of the maps 10 % high"
+    ],
+    "c8_eps08_min": [
+      "volume of the maps scaled by 0.68/eps",
+      "volume of the maps without the electrode hold-up"
+    ],
+    "c8_eps06": [
+      "volume of the maps scaled by 0.68/eps",
+      "volume of the maps without the electrode hold-up",
+      "volume of the maps 10 % high"
+    ],
+    "c8_eps08": [
+      "volume of the maps scaled by 0.68/eps",
+      "volume of the maps without the electrode hold-up",
+      "volume of the maps 10 % high"
+    ],
+    "c8_soc_spread": [
+      "state of charge of the maps by Eq. 34 at the printed times"
+    ],
+    "c8_time_scaled_06": [
+      "tank exchange not scaled with porosity"
+    ],
+    "c8_time_scaled_08": [
+      "tank exchange not scaled with porosity"
+    ],
+    "c9_fig11_min": [
+      "maps read with v = omega/(eps A_out)"
+    ],
+    "c9_fig11_max": [
+      "maps read with v = omega/(eps A_out)"
+    ],
+    "c9_fig3a": [
+      "maps read with v = omega/(eps A_out)"
+    ],
+    "c10_k_min": [
+      "porosity left out of Eq. 20"
+    ],
+    "c10_k_max": [
+      "porosity left out of Eq. 20"
+    ],
+    "c11_rms_i": [
+      "recovered electrode with sigma_s = 500 S/m"
+    ],
+    "c11_rms_eta": [
+      "recovered electrode with sigma_s = 500 S/m"
+    ],
+    "c12_min_rms_i": [
+      "table electrode with k = 3e-9 m/s and no ionic drop"
+    ],
+    "c12_max_eta": [
+      "table electrode with k = 3e-9 m/s and no ionic drop"
+    ],
+    "c13_max_dE": [
+      "3e-9 m/s in both electrodes instead of the interchange"
+    ],
+    "c13_max_dE_dh0": [
+      "3e-9 m/s in both electrodes instead of the interchange"
+    ],
+    "c15_min_gap": [
+      "3e-9 m/s in both electrodes instead of the interchange"
+    ],
+    "c14_gap_ln": [
+      "131 mV shift left out"
+    ],
+    "c14_gap_log10": [
+      "ln used where log10 is scored"
+    ],
+    "c16_missing": [
+      "drawn instead of measured rest voltage"
+    ],
+    "c17_order_12_24": [
+      "cell-centre potential read as the face value"
+    ],
+    "c17_order_24_48": [
+      "cell-centre potential read as the face value"
+    ],
+    "c17_gap_48": [
+      "cell-centre potential read as the face value"
+    ],
+    "c17_limit_gap": [
+      "cell-centre potential read as the face value"
+    ],
+    "c18_max_dE": [
+      "2 x 2 cells per electrode"
+    ],
+    "c18_dt_d": [
+      "2 x 2 cells per electrode"
+    ],
+    "c19_height": [
+      "collectors of 1e6 S/m"
+    ],
+    "c19_height_2mL": [
+      "collectors of 1e6 S/m"
+    ],
+    "c7_total_dh0": [
+      "efficiency quoted at D_H+ 0 computed at 9.31e-9"
+    ]
+  },
+  "rows": {
+    "defined": 30,
+    "recorded": 30
+  }
+}
