@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "Dixon and Cresswell (1979): which effective parameter carries the wall in a packed bed"
-# description: "The two-phase bed behind the formulas of Dixon and Cresswell, solved in full on pymrm: at their worked case the wall of the bed shows up in the apparent wall Biot number, while the formulas put it into the radial Peclet number."
+# title: "Dixon and Cresswell (1979): which effective parameter carries the contact between solid and wall in a packed bed"
+# description: "The two-phase bed behind the formulas of Dixon and Cresswell, solved in full on pymrm: at their worked case the contact between solid and wall shows up in the apparent wall Biot number, while the formulas put it into the radial Peclet number."
 # categories: [sec:A, struct:S6, struct:S7, tier:T1, data:tier2]
 # date: 2026-12-22
 # ---
 #
-# # Dixon and Cresswell (1979): which effective parameter carries the wall in a packed bed
+# # Dixon and Cresswell (1979): which effective parameter carries the contact between solid and wall in a packed bed
 #
 # **Catalog ID:** `A3.11` · **Structures:** `S6`, `S7` · **Tier:** T1
 #
@@ -32,11 +32,10 @@
 # bed and the one-phase bed with one radial collocation point and match the two solutions. This page solves the
 # two-phase bed in full and asks which effective parameters it has.
 #
-# **In the two-phase bed solved in full, at the paper's own worked case, the effective conductivity hardly
-# notices how well the solid touches the wall, and the apparent wall Biot number carries it. The printed
-# formulas do the reverse: they fix the apparent Biot number at that of the fluid and put the wall into the
-# radial Peclet number. The rate at which the bed heats up along its length is nearly the same in both. The
-# radial Peclet numbers the paper measured follow its formula, not the full two-phase bed with the same inputs.**
+# **In the two-phase bed solved in full, at the paper's case (1), which it chose as a worst case (p. 675), the contact
+# between solid and wall shows up in the apparent wall Biot number and hardly in the effective radial Peclet number.
+# The printed formulas do the reverse. The measurements in the paper lie with the formulas, not with the full
+# two-phase bed with the same inputs.** The numbers are computed below and open the Results.
 #
 # This is a result about the two-phase continuum model with these inputs, not about real beds.
 
@@ -109,8 +108,8 @@ def say(text, **v):
 # - the wall coefficient, written as a Biot number, should have "a unique relationship with Reynolds number",
 #   "independent of particle size or conductivity" (p. 664), because the apparent Biot number equals that of
 #   the fluid;
-# - the effective radial conductivity then follows from the two phases, the exchange between them and the wall
-#   (their Eq. 24).
+# - the effective radial conductivity then follows from the two phases, the exchange between them and the contact
+#   of each with the wall (their Eq. 24).
 #
 # The paper is open about the approximation. It avoids matching the first terms of the exact series, which it calls
 # "in itself, an approximate procedure" (p. 665), derives approximate solutions of both models instead, and
@@ -118,6 +117,11 @@ def say(text, **v):
 # experimental data" (pp. 674-675). Its Appendix compares the collocation with the exact solution for the **one-phase** bed
 # (Fig. A1) and the perturbation with the exact solution of the **collocated** two-phase bed (Fig. A2). The two-phase bed without
 # radial collocation is not among those comparisons, and that is the case of this page.
+#
+# The two-phase model is, in the paper's words, "similar to that described by Olbrich (1970) but generalized to include
+# axial conduction", and Olbrich "obtained an exact analytical solution of the two-phase model by neglecting axial
+# conduction terms in both phases" (p. 665). That work was not consulted, so the page cannot say how far its deep-bed
+# mode repeats it.
 
 # %% [markdown]
 # ## The published model
@@ -167,7 +171,9 @@ def say(text, **v):
 # ## Parameters and assumptions
 #
 # **Worked case (1)** of the Appendix ($Re = 50$, $k_{rs}/k_g = 18$, $d_t/d_p = 7.5$, $Bi_s = \infty$; p. 675) is
-# printed with every group, so the main result needs no correlation. **Case (2)** ($Re = 1$) is printed without its
+# printed with every group, so the main result needs no correlation. The authors chose this packing because they
+# "anticipate worst case conditions regarding accuracy when $N_S$ is small" (p. 675, said of the perturbation); in the scan of
+# eight conditions below it has the largest factor on $Bi$. **Case (2)** ($Re = 1$) is printed without its
 # groups: the page takes Eqs. 26, 28 and 31, $K = 1$ and $N_S = 10.16 - 8$ from the printed polynomial.
 #
 # **Correlations** for the other beds (pp. 667-669): Eqs. 26 (with $Pe_{RF}(\infty) = 10$), 28, 29, 30, 31, 36 and 43,
@@ -200,27 +206,33 @@ print(f"width of the wall layer of the model, (N_F + N_S)^(-1/2) = {_wl:.3f} R =
 #
 # - **Table 1 (p. 671), printed:** 11 runs with wall, axis and mean exit temperature, and the wall Biot number
 #   by two reductions.
-# - **Fig. 5 (p. 669), DIGITISED:** 22 measured $Pe_R$, read to about 0.03; and the two drawn curves of Eq. 24.
+# - **Fig. 5 (p. 669), DIGITISED:** 22 measured $Pe_R$, read to about 0.03; the ends of their 95 % confidence intervals, read to
+#   about 0.03 (at five symbols one end is hidden by a drawn curve); and the two drawn curves of Eq. 24.
 # - **Check values:** computed by an independent script, not by the page.
 #
-# Everything else the paper measured is in figures that this page does not use.
+# Everything else the paper measured is in figures that this page does not digitise. One of them bears on Eq. 22: Fig. 2 compares
+# Eq. 37, which rests on $Bi = Bi_f$, with measured Biot numbers (R7).
 
 # %%
 _f5 = load_data("dixon-1979-fig5-symbols.csv", page=PAGE)
+_ci = load_data("dixon-1979-fig5-intervals.csv", page=PAGE)
+assert (_ci[["dp_mm", "krs_over_kg", "Re"]].values == _f5[["dp_mm", "krs_over_kg", "Re"]].values).all(), "rows of Fig. 5 differ"
 _t1 = load_data("dixon-1979-table1.csv", page=PAGE, dtype=str)
 _cu = load_data("dixon-1979-fig5-eq24-curves.csv", page=PAGE)
 _cols = dict(dp="dp_mm", Re="Re", L="bed_depth_mm", Tw="T_w", Tbc="T_bc_L", Tb="T_b_L", ratio="ratio", lambda1="lambda_1",
              Bi_YW="Bi_YW", Bi_NLLS="Bi_NLLS")
 DATA = dict(fig5=[(float(r.dp_mm), float(r.krs_over_kg), float(r.Re), float(r.Pe_R)) for r in _f5.itertuples()],
+            bars=[(float(r.Pe_R_low), float(r.Pe_R_high)) for r in _ci.itertuples()],
             table1=[{k: float(r[c]) for k, c in _cols.items()} for _, r in _t1.iterrows()])
-for f in ("dixon-1979-table1.csv", "dixon-1979-fig5-symbols.csv", "dixon-1979-fig5-eq24-curves.csv", "check_values.csv"):
+for f in ("dixon-1979-table1.csv", "dixon-1979-fig5-symbols.csv", "dixon-1979-fig5-intervals.csv",
+          "dixon-1979-fig5-eq24-curves.csv", "check_values.csv"):
     print(cite_data(load_meta(f, page=PAGE)))
 print(len(DATA["table1"]), "runs;", len(DATA["fig5"]), "symbols;", len(_cu), "points on the drawn curves")
 
 # %% [markdown]
 # ## PyMRM implementation
 #
-# pymrm does the central computation. `TwoPhaseBed` holds both temperatures in one array `(n_x, n_y, 2)`:
+# pymrm solves the full two-phase field. `TwoPhaseBed` holds both temperatures in one array `(n_x, n_y, 2)`:
 #
 # - `construct_grad` and `construct_div` in $x$ (`nu = 0`) and $y$ (`nu = 1`, a cylinder), with a different
 #   conductivity per field through `construct_coefficient_matrix`;
@@ -261,23 +273,28 @@ print("grid m = 8:", _bed.shape, "cells and fields; innermost and outermost cell
 
 # %%
 _d, _fit = B["deep"], B["fits"]
-say("**Case (1), solid at the wall temperature ($Bi_s = \\infty$).** The formulas give $Bi = Bi_f = 3.97$ and $Pe'_R$ = <<p24:.3f>>. "
-    "The full bed at 10 $d_p$ gives $Bi$ = <<bi:.1f>> and $Pe'_R$ = <<pr:.2f>>, that is <<b1:.1f>> to <<b2:.1f>> times $Bi_f$ and "
-    "<<p1:.2f>> to <<p2:.2f>> times Eq. 24 over three weightings of the fit. Far downstream it gives <<bd:.1f>> to <<bdr:.1f>> times $Bi_f$ "
-    "(least squares, ratio rule) and <<pd:.2f>> times Eq. 24. The decay rate along the bed differs by <<mu:.0f>> %.",
-    p24=_d["PeR24"], bi=B["c8_Bi"], pr=B["c8_PeR"], b1=B["c8_Bi_min"], b2=B["c8_Bi_max"], p1=B["c8_PeR_min"], p2=B["c8_PeR_max"],
-    bd=B["deep_Bi_ratio"], bdr=B["deep_Bi_ratio_rule"], pd=B["deep_PeR_ratio"], mu=100 * (B["c10_pair"] - 1))
-say("**When the wall contact of the solid varies ($Bi_s$ from 2 to infinity, far downstream).** The apparent $Bi$ of the full bed changes by a factor "
-    "<<b:.2f>> and its $Pe'_R$ by <<p:.3f>>. In the formulas $Bi$ does not change at all and $Pe'_R$ changes by a factor <<q:.2f>>.",
-    b=B["c9_Bi"], p=B["c9_PeR"], q=B["c9_eq24"])
+say("**At the paper's case (1), its worst case (p. 675), the two-phase bed solved in full puts the contact between solid and wall into the apparent wall Biot number $Bi$, "
+    "hardly into the radial Peclet number $Pe'_R$; the printed formulas do the reverse. From the paper's lower solid/wall Biot number, <<g:.2f>>, "
+    "to infinity the deep bed's $Bi$ changes by a factor <<b:.2f>>, its $Pe'_R$ by <<p:.3f>>; in the formulas by 1 and <<q:.2f>>. "
+    "At 10 $d_p$ and infinity $Bi$ is <<bi:.1f>> against 3.97, $Pe'_R$ <<p1:.2f>> to <<p2:.2f>> times Eq. 24. "
+    "The measurements lie with the formulas: mean factor <<f:.3f>> in Fig. 5, <<h:.3f>> for the deep full bed; the measured range of $Bi\\,d_p/R$ (p. 671) "
+    "holds Eq. 36 at <<n:d>> of 3 Reynolds numbers, <<k:d>> of <<m:d>> full-bed values.**",
+    g=M.C0.low_bis, b=B["bound_Bi"], p=B["bound_PeR"], q=B["bound_PeR24"], bi=B["c8_Bi"], p1=B["c8_PeR_min"], p2=B["c8_PeR_max"], f=B["c12_eq24"], h=B["c12_full"],
+    n=B["unique_eq36_inside"], k=B["unique_full_inside"], m=B["unique_n"])
+say("**A wider range.** From $Bi_s$ = 2, which is below the paper's lower bound, to infinity the factors are <<b:.2f>> for the full bed's $Bi$, <<p:.3f>> for its $Pe'_R$ and "
+    "<<q:.2f>> for Eq. 24. The decay rate of the formulas is <<mu:.3f>> times that of the full bed. **Depth.** The factor on $Bi$ depends on the depth: with infinite $Bi_s$ it is "
+    "<<n1:.1f>> to <<n2:.1f>> at 3.8 $d_p$, <<b1:.1f>> to <<b2:.1f>> at 10 $d_p$ over three weightings and <<bd:.1f>> far downstream (least squares; <<bdr:.1f>> by the ratio rule), and one fit "
+    "over the depths $x$ = 0.1 to 5 gives <<j:.2f>>. The factor on $Pe'_R$ is <<r1:.2f>> to <<r2:.2f>> at 3.8 $d_p$ and <<pd:.2f>> far downstream. The split stays, its size does not.",
+    b=B["c9_Bi"], p=B["c9_PeR"], q=B["c9_eq24"], mu=B["c10_pair"], n1=B["d4_Bi_min"], n2=B["d4_Bi_max"], b1=B["c8_Bi_min"], b2=B["c8_Bi_max"],
+    bd=B["deep_Bi_ratio"], bdr=B["deep_Bi_ratio_rule"], j=B["joint_entry_Bi"], r1=B["d4_PeR_min"], r2=B["d4_PeR_max"], pd=B["deep_PeR_ratio"])
 say("**Scope.** These factors are for case (1). At eight conditions of the paper's range ($Re$ 50 to 1000, $k_{rs}/k_g$ 7 to 18, $d_t/d_p$ 5 to 12; "
     "deep bed, $Bi_s = \\infty$) the full bed has <<a:.2f>> to <<b:.2f>> times $Bi_f$ and <<c:.2f>> to <<d:.2f>> times Eq. 24. "
-    "For case (1) the verdict also needs a solid that touches the wall well enough: the full bed is within 10 % of Eq. 22 below $Bi_s$ = <<e:.2f>> "
-    "and within 10 % of Eq. 24 below <<f:.2f>> (down to $Bi_s = Bi_f$). The paper's own lower bound, Eq. 34, is <<g:.2f>>.",
-    a=B["cond_f_Bi_min"], b=B["cond_f_Bi_max"], c=B["cond_f_PeR_min"], d=B["cond_f_PeR_max"], e=B["flip_Bi"], f=B["flip_PeR"], g=2.12 * 3.75)
-say("**Against measurements.** On the 22 digitised symbols of Fig. 5, Eq. 24 is off by a mean factor <<a:.3f>> and the full bed by <<b:.3f>>. "
-    "The formulas follow these data; the two-phase model they come from, solved in full with the same inputs, does not. "
-    "The page gives no cause.", a=B["c12_eq24"], b=B["c12_full"])
+    "For case (1) the verdict also needs a solid that touches the wall well enough: far downstream the full bed is within 10 % of Eq. 22 below $Bi_s$ = <<e:.2f>> "
+    "and within 10 % of Eq. 24 below <<f:.2f>> (down to $Bi_s = Bi_f$); at 10 $d_p$ the two values are <<e10:.2f>> and <<f10:.2f>>. The paper's own lower bound, Eq. 34, is <<g:.2f>>.",
+    a=B["cond_f_Bi_min"], b=B["cond_f_Bi_max"], c=B["cond_f_PeR_min"], d=B["cond_f_PeR_max"], e=B["flip_Bi"], f=B["flip_PeR"], g=M.C0.low_bis,
+    e10=B["flip_Bi_10"], f10=B["flip_PeR_10"])
+say("**Against measurements.** The formulas follow the paper's data; the two-phase model they come from, solved in full with the same inputs, does not. "
+    "The page gives no cause.")
 
 # %% [markdown]
 # ### R1. The two worked cases
@@ -298,9 +315,10 @@ for k, g in ((1, case1), (2, M.case2())):
             print(f"   {sym} (x {'>' if side == '+' else '<'} 0): " + "  ".join(f"{a[i]:+.4f} exp({r[i]:+.3f} x)" for i in (0, 1))
                   + "   printed " + "  ".join(f"{pa[i]:+g} exp({pr[i]:+g} x)" for i in o)
                   + f"   largest gap {B['gaps'][k, ('T' if q == 0 else 't') + side]:.4f}")
-say("<<n:d>> of 6 printed coefficients round to the print. The seventh, 121.23, is a product with $N_S + 8$; the page gets <<d:.2f>>, and the rounding "
-    "of the printed 10.16 alone allows <<lo:.2f>> to <<hi:.2f>>. The eight printed curves lie within <<g:.4f>> of the computed ones (threshold 0.02, CHOSEN for graphical roots).",
-    n=B["c1_rounded"], d=B["c1_D0_case2"], lo=B["corners"][0][1], hi=B["corners"][1][1], g=B["c2_gap"])
+say("<<n:d>> of 6 printed coefficients round to the print. The seventh, 121.23, is a product with $N_S + 8$; the page gets <<d:.2f>>. The rounding "
+    "of the printed 10.16 alone allows <<lo:.2f>> to <<hi:.2f>>, but the $N_S$ that returns 121.23 returns <<d2:.2f>> for the printed 16.31, so rounding does not explain all three. "
+    "The groups of case (2) are not printed; the page leaves this open. The eight printed curves lie within <<g:.4f>> of the computed ones (threshold 0.02, CHOSEN for graphical roots).",
+    n=B["c1_rounded"], d=B["c1_D0_case2"], lo=B["corners"][0][1], hi=B["corners"][1][1], g=B["c2_gap"], d2=B["c1_D2_at_NS"])
 say("**Fig. A1.** The paper says that one collocation point is \"within 2% of the exact solution at a depth of 10 $d_p$\" (p. 675), "
     "for the one-phase bed with $Bi = 2$. Largest relative gap over the radius: <<a:.1f>> % at 5 $d_p$, <<b:.2f>> % at 10 $d_p$. The statement holds.",
     a=100 * B["fig_a1"][2.0], b=100 * B["c5_gap"])
@@ -317,10 +335,12 @@ print(f"{'printed':38s}  {0.88:.4f}  {0.77:.4f}        {0.69:.4f}  {1.95:.4f}")
 for q, nm in (("derived", "Eqs. A16 to A19 as printed"), ("beta", "Pe'_AF for the corrected one in beta"),
               ("both", "in beta and in the exponent"), ("exponent", "in the exponent only")):
     print(f"{nm:38s}  " + "        ".join(f"{B['readings'][k, q][0]:.4f}  {B['readings'][k, q][1]:.4f}" for k in (1, 2)))
-say("Case (1) follows the equations (rate <<r1:.4f>> against the printed 0.77 comes from rounding or cutting the last digit). Case (2) does not: the equations give $1 - <<a:.3f>>e^{-<<r:.2f>>x}$. "
+say("Case (1) follows the equations (rate <<r1:.4f>>, and <<k1:.4f>> to <<k2:.4f>> over the rounding of the five printed groups, which rounds to 0.78 at every corner; the printed 0.77 is that number cut after two digits or off by one unit, the paper does not say). Case (2) does not: the equations give $1 - <<a:.3f>>e^{-<<r:.2f>>x}$. "
     "With $Pe'_{AF}$ in $\\beta$ they give <<sa:.4f>> and <<sr:.4f>>, which round to the print. (Within the rounding of 10.16 that rate runs from "
     "<<lo:.4f>> to <<hi:.4f>>, so its last digit is at the edge.) The paper calls the agreement in this case \"not so good\" (p. 676). That stands, but the sign turns: "
-    "the printed line lags the collocated bed by up to <<gp:.3f>>, the derived one runs ahead of it by up to <<gd:.3f>>.",
+    "the printed line lags the collocated bed by up to <<gp:.3f>>, the derived one runs ahead of it by up to <<gd:.3f>>. The four printed coefficients of the polynomial alone "
+    "($K = 1$, $Bi_s = \\infty$) fix the derived rate at <<q1:.2f>> to <<q2:.2f>> within their rounding, so no rounding of the groups gives 1.95; Fig. A2 draws the printed line, "
+    "which for $Re = 1$ starts near 0.3 and stays below the exact curve.", k1=B["c1_rate_low"], k2=B["c1_rate_high"], q1=B["c3_poly_low"], q2=B["c3_poly_high"],
     r1=B["readings"][1, "derived"][1], a=B["readings"][2, "derived"][0], r=B["readings"][2, "derived"][1], sa=B["c3_amp"], sr=B["c3_rate"],
     lo=B["corners"][1][3], hi=B["corners"][0][3], gp=-B["c4_printed"], gd=B["c4_derived"])
 
@@ -346,7 +366,7 @@ ax[2].set(xlabel="y = r/R", title="fluid profiles", ylim=(0.05, 1.02))
 ax[2].legend(fontsize=7, loc="lower right")
 fig.tight_layout()
 plt.show()
-say("At 10 $d_p$ the one-phase bed with the printed formulas is too warm on the axis by <<g:.3f>> and has the wrong shape: the root mean square misfit over the section is "
+say("At 10 $d_p$ the one-phase bed with the printed formulas is too warm on the axis by <<g:.3f>> and its profile has another shape: the root mean square misfit over the section is "
     "<<rf:.4f>>. A fitted $Pe'_R$ with $Bi$ held at $Bi_f$ leaves <<rh:.4f>>; both parameters free leave <<rb:.4f>>.",
     g=B["r3_centre_gap"], rf=B["rms_formulas"], rh=B["held"]["rms"], rb=_fit["area"]["rms"])
 
@@ -358,17 +378,23 @@ for x in M.DEPTHS:
         q = _fit[w] if x == M.DEPTHS[1] else M.apparent(_bed, x, pe24[1], w)
         print(f"  {3.75 * x:5.1f} d_p  {w:12s} {q['Bi']:7.3f}  {q['PeR']:7.4f}  {q['rms']:.4f}  {q['corr']:.3f}")
 print("  deep       y dy         %7.3f  %7.4f;  ratio rule (Eq. 49) %.3f  %.4f" % (_d["Bi"], _d["PeR"], _d["Bi_ratio"], _d["PeR_ratio"]))
-for f in (0.5, 2.0, 1e6):
-    q = M.apparent(B["ref"], M.DEPTHS[1], pe24[1] * f)
+for f, q in B["free_fits"].items():
     print(f"  10 d_p, y dy, Pe'_A times {f:g}: Bi {q['Bi']:.2f}, Pe'_R {q['PeR']:.3f}")
-q = M.apparent(_bed, M.DEPTHS[1], pe24[1], form="point")
+q = B["point_fit"]
 print(f"  10 d_p, y dy, the paper's one-point profile (A26) fitted instead of the series: Bi {q['Bi']:.1f}, Pe'_R {q['PeR']:.2f}, rms {q['rms']:.4f}")
-say("No weighting, no $Pe'_A$ and no fitting function in this table brings the pair back to the formulas at 10 $d_p$ or deeper. The two parameters are strongly correlated "
+print("one pair for several depths together, y dy, Pe'_A by Eq. 23 (over Bi_f; over Eq. 24)")
+for k_, nm in (("x1to5", "9 depths, x = 1 to 5 (3.75 to 18.75 d_p)"), ("entry", "15 depths, x = 0.1 to 5 (0.375 to 18.75 d_p)"),
+               ("to10dp", "20 depths, x = 0.13 to 2.67 (0.5 to 10 d_p)")):
+    q = B["joint"][k_]
+    print(f"  {nm:46s} Bi {q['Bi']:6.2f}, Pe'_R {q['PeR']:.3f}  ({B[f'joint_{k_}_Bi']:.2f}; {B[f'joint_{k_}_PeR']:.2f})   rms {q['rms']:.4f}")
+say("At one depth of 10 $d_p$ or more, <<k:d>> of the <<n:d>> fits in this table (weightings, $Pe'_A$, fitting function, ratio rule) bring $Bi$ below twice $Bi_f$ or $Pe'_R$ below 1.25 times Eq. 24, the thresholds of the claims. "
+    "**The entrance weakens the split.** A fit that takes the depths from $x$ = 0.1 to 5 together gives <<j1:.2f>> times $Bi_f$ and <<j2:.2f>> times Eq. 24, and from 0.5 to 10 $d_p$ <<j3:.2f>> and <<j4:.2f>>. The two parameters are strongly correlated "
     "(<<c:.2f>> at 10 $d_p$), and the paper notes that the one-phase solution \"becomes insensitive to $Bi$\" from about $Bi = 10$ (p. 671). So "
-    "an apparent $Bi$ of <<b:.0f>> would be hard to measure; that it is not near 3.97 is what the misfit above shows.", c=_fit["area"]["corr"], b=B["c8_Bi"])
+    "an apparent $Bi$ of <<b:.0f>> would be hard to measure; that it is not near 3.97 is what the misfit above shows.",
+    k=B["back_count"], n=B["n_single"], j1=B["joint_entry_Bi"], j2=B["joint_entry_PeR"], j3=B["joint_to10dp_Bi"], j4=B["joint_to10dp_PeR"], c=_fit["area"]["corr"], b=B["c8_Bi"])
 
 # %% [markdown]
-# ### R4. Which parameter carries the wall
+# ### R4. Which parameter carries the contact between solid and wall
 
 # %%
 SC = [2.0, 3.97, 5.0, 7.95, 10.0, 15.9, 20.0, 50.0, 200.0, np.inf]
@@ -396,8 +422,10 @@ plt.show()
 # %%
 _m = B["mu_pairs"]
 say("The two pairs nearly agree on one number, the decay rate: the formulas give <<a:.3f>> times that of the full bed. They reach it with a different split. "
-    "Taking over only the $Pe'_R$ of the full bed gives <<b:.3f>>, taking over only its $Bi$ gives <<c:.3f>>. **The formulas are a consistent pair; do not mix one of them with a parameter from "
-    "another source.**", a=_m["formulas"], b=_m["PeR"], c=_m["Bi"])
+    "Taking over only the $Pe'_R$ of the full bed gives <<b:.3f>>, taking over only its $Bi$ gives <<c:.3f>>. **The formulas are a consistent pair: do not combine one of them with the full bed's "
+    "value of the other.**", a=_m["formulas"], b=_m["PeR"], c=_m["Bi"])
+say("The paper says that for $Bi_s$ of 10 and more its effect on Eqs. 22 to 24 is \"unusually small\" (p. 668). In case (1) Eq. 24 still changes by a factor <<a:.2f>> between 10 and infinity, "
+    "and the full bed's $Bi$ by <<b:.2f>>.", a=B["ten_PeR24"], b=B["ten_Bi"])
 _h = [M.deep_parameters(M.C0.case1(Bis=b), hold_bi=True)["PeR"] for b in (2.0, np.inf)]
 say("If $Bi$ is held at $Bi_f$ in the deep fit, as Eq. 22 requires, $Pe'_R$ must do the work: it runs from <<a:.2f>> at $Bi_s = 2$ to <<b:.2f>> at infinity, "
     "like Eq. 24 (<<c:.2f>> to <<d:.2f>>).", a=_h[0], b=_h[1], c=SD[0]["PeR24"], d=SD[-1]["PeR24"])
@@ -411,24 +439,34 @@ print("eight conditions, deep bed. Largest over smallest value for Bi_s from 2 t
 print("    Re  k_rs/k_g  d_t/d_p |  Pe'_R full  Bi full  Eq. 24 | mu formulas/full |  at infinity: Pe'_R/(24)  Bi/Bi_f  mu")
 for r in B["cond"]:
     print(f"  {r[0]:5.0f}  {r[1]:6.1f}  {r[2]:6.1f}   |  {r[3]:8.3f}  {r[4]:8.2f}  {r[5]:7.2f} |  {r[6]:.3f} to {r[7]:.3f}  |  {r[8]:14.2f}  {r[9]:12.2f}  {r[10]:.3f}")
-say("At all <<n:d>> of 8 conditions the spread of the full bed's $Pe'_R$ (<<a:.3f>> to <<b:.3f>>) is smaller than that of Eq. 24 (<<c:.2f>> to <<d:.2f>>). Its $Bi$ varies by a factor "
-    "<<e:.2f>> to <<f:.2f>>. The formulas' decay rate is <<g:.2f>> to <<h:.2f>> times that of the full bed over the scan, so the 9 % of case (1) is not a general number.",
+say("At <<n:d>> of 8 conditions the spread of the full bed's $Pe'_R$ (<<a:.3f>> to <<b:.3f>>) is smaller than that of Eq. 24 (<<c:.2f>> to <<d:.2f>>). Its $Bi$ varies by a factor "
+    "<<e:.2f>> to <<f:.2f>>. The formulas' decay rate is <<g:.2f>> to <<h:.2f>> times that of the full bed over the scan, so the <<m:.0f>> % of case (1) is not a general number.", m=100 * (B["c10_pair"] - 1),
     n=B["cond_count"], a=B["cond_PeR_min"], b=B["cond_PeR_max"], c=B["cond_eq24_min"], d=B["cond_eq24_max"], e=B["cond_Bi_min"], f=B["cond_Bi_max"],
     g=B["cond_mu_min"], h=B["cond_mu_max"])
 
 # %% [markdown]
-# ### R5. Why: one collocation point knows one radial number
+# ### R5. Why: one parabola carries one radial number
 #
-# With one point, a phase loses heat at $8Bi/(Bi+4)$, whatever the shape of its profile. This is the overall coefficient
+# One collocation point at any radius $y_1$ gives each phase one parabola that meets that phase's own wall condition. With $y_2 = y_1^2$:
+#
+# 1. a phase at temperature difference $\theta$ at the point loses $L\theta$, with $L(Bi, y_2) = 4/(2/Bi + 1 - y_2)$;
+# 2. the solid passes on what it takes from the fluid, $N_S(\theta_f - \theta_s) = L_s\theta_s$, so the fluid loses
+#    $\{L_f + N_FL_s/(N_S + L_s)\}\theta_f$ in all, with $L_f = L(Bi_f, y_2)$ and $L_s = L(Bi_s, y_2)$ at the same point;
+# 3. the one-phase bed with $Bi = Bi_f$ and the same point loses $(Pe'_{RF}/Pe'_R)L_f\theta_f$, hence
+#    $Pe'_R = Pe'_{RF}/\{1 + N_FL_s/((N_S + L_s)L_f)\}$.
+#
+# At $y_2 = 1/2$ the loss is $8Bi/(Bi+4)$ and the last line is Eq. 24. That loss is the overall coefficient
 # $1/U = 1/h_w + R/(4k_{r,eff})$ that `D1.1` uses to lump a radial profile. The exact first mode loses $\lambda_1^2$ with $\lambda_1J_1(\lambda_1) = Bi\,J_0(\lambda_1)$.
 
 # %%
 b_ = np.logspace(-1, 3, 120)
 fig, ax = plt.subplots(1, 2, figsize=(10.5, 3.6))
-ax[0].semilogx(b_, [M.loss_ratio(v) for v in b_], "C0")
+ax[0].semilogx(b_, [M.loss_ratio(v) for v in b_], "C0", label="the paper's point")
+ax[0].semilogx(b_, [M.loss_ratio(v, M.villadsen_point(v)) for v in b_], "C2--", label="point of Villadsen and Michelsen")
 ax[0].plot([2, 3.97], [M.loss_ratio(2.0), M.loss_ratio(3.97)], "C3o")
 ax[0].axhline(M.loss_ratio(np.inf), color="0.5", ls=":")
-ax[0].set(xlabel="Bi", ylabel=r"$[8Bi/(Bi+4)]\,/\,\lambda_1^2$", title="radial loss, one point over exact")
+ax[0].set(xlabel="Bi", ylabel=r"$L\,/\,\lambda_1^2$", title="radial loss, one point over exact")
+ax[0].legend(fontsize=7)
 _lt = B["ladder_table"]
 for p, c, nm in (("gauss", "C0", "Legendre zeros"), ("lobatto", "C1", "Chebyshev extrema")):
     ns = [n for q, n in _lt if q == p]
@@ -440,10 +478,18 @@ ax[1].legend(fontsize=7)
 fig.tight_layout()
 plt.show()
 say("At $Bi = 2$, the case of Fig. A1, one point overstates the loss by <<a:.1f>> %; at 3.97 by <<b:.1f>> %; at an infinite Biot number, the value recommended for the solid, by <<c:.1f>> %. "
-    "So Fig. A1 tests the approximation where it is good.", a=100 * (B["c11_loss_2"] - 1), b=100 * (B["loss_397"] - 1), c=100 * (B["c11_loss_inf"] - 1))
-say("More collocation points repair it. The error of the deep apparent $Bi$ (the larger of least squares and ratio rule) with 4 points is <<a:.1f>> % for the Chebyshev extrema "
-    "and <<b:.1f>> % for the Legendre zeros, the family to which the paper's own point belongs. The threshold of 3 % (CHOSEN) is met by the first set and **missed by the second**; with 6 points the Legendre set is at "
-    "<<c:.2f>> %.", a=100 * B["c11_ladder"], b=100 * B["c11_ladder_gauss"],
+    "So Fig. A1 tests the approximation where it is good. The paper says so in part: the one-point solution \"is poor at bed entrance but improves rapidly with increasing bed depth\" (p. 675).",
+    a=100 * (B["c11_loss_2"] - 1), b=100 * (B["loss_397"] - 1), c=100 * (B["c11_loss_inf"] - 1))
+_y2 = B["point_y2"]
+say("**Moving the point does not change the picture.** The fluid has one parabola that meets the fluid's own wall condition, so its Biot number is $Bi_f$ wherever the point lies. The paper cites the point of "
+    "Villadsen and Michelsen, $y_1^2 = (Bi+6)/(3(Bi+4))$, and sets it aside because \"Numerically, these give very similar results\" (p. 675). Both phases share one point, so $Bi$ in it must be chosen. "
+    "At $Bi_f$ the point is $y_1^2$ = <<ya:.3f>>: the loss at an infinite Biot number is <<la:.3f>> times the exact one instead of <<l0:.3f>>, and $Pe'_R$ = <<pa:.2f>> instead of <<p0:.2f>>. "
+    "At $Bi_s = \\infty$ it is <<yb:.3f>>: the loss is <<lb:.3f>> times the exact one and $Pe'_R$ = <<pb:.2f>>. The deep full bed has <<pf:.2f>>. Over $y_1^2$ from 0.02 to 0.98 a single point gives at most <<pm:.2f>>, "
+    "at the smallest value, and <<px:.2f>> on the axis itself. So the size of the loss error is not the cause.",
+    ya=_y2["fluid"], la=B["point_loss_fluid"], l0=B["c11_loss_inf"], pa=B["point_PeR_fluid"], p0=_d["PeR24"], yb=_y2["solid"], lb=B["point_loss_solid"], pb=B["point_PeR_solid"],
+    pf=_d["PeR"], pm=B["point_max"], px=B["point_axis"])
+say("**More points do.** With the Legendre zeros, the family to which the paper's own point belongs, the error of the deep apparent $Bi$ (the larger of least squares and ratio rule) is <<b:.1f>> % with 4 points and <<c:.2f>> % with 6. "
+    "The Chebyshev extrema have <<a:.1f>> % with 4 points. The threshold of 3 % with 4 points (CHOSEN) is met by the second set and **missed by the first**.", a=100 * B["c11_ladder"], b=100 * B["c11_ladder_gauss"],
     c=100 * max(abs(_lt["gauss", 6][k_] / _d[k_] - 1) for k_ in ("Bi", "Bi_ratio")))
 
 # %% [markdown]
@@ -461,6 +507,8 @@ for krs, c in ((8.3, "C0"), (17.8, "C3")):
 for (nm, dp), mk in zip((("ceramic", 12.7), ("ceramic", 9.5), ("ceramic", 6.4), ("steel", 9.5)), "o^sD"):
     r = _f5[(_f5.packing == nm) & (_f5.dp_mm == dp)]
     ax[0].plot(r.Re, r.Pe_R, mk, color="k" if nm == "steel" else "w", mec="k", ms=5, label=f"{nm} {dp} mm (digitised)")
+_lo, _hi = _ci.Pe_R_low.fillna(_f5.Pe_R), _ci.Pe_R_high.fillna(_f5.Pe_R)
+ax[0].vlines(_f5.Re, _lo, _hi, color="k", lw=0.8, label="95 % intervals (digitised)")
 ax[0].set(xlabel="Re", ylabel=r"$Pe_R$ (on $d_p$)", title=r"lines for $d_t/d_p$ = 7.5 and two $k_{rs}/k_g$")
 ax[0].legend(fontsize=6, ncol=2)
 R5 = B["fig5"]
@@ -482,15 +530,21 @@ for sh in (0.03, -0.03):
     print(f"  {'base, all reads %+.2f' % sh:52s}  {m_[0][0]:.3f}    {m_[0][1]:.3f}    {m_[0][2]:.3f}      {m_[1]:d} of 22")
 S5 = M.fig5_scan(DATA)
 print("full bed, Bi_f/Bi_s from 1 to 0:", "  ".join(f"{s:.3f}: {v:.3f}" for s, v in S5))
-KF = M.krs_flip(DATA)
-say("**Verdict for the printed correlations and the recommended $Bi_s = \\infty$.** Eq. 24 is closer than the full bed at <<n:d>> of 22 symbols, with mean factors <<a:.3f>> (threshold: less than 1.10) and <<b:.3f>> "
+say("**Verdict for the printed correlations and the recommended $Bi_s = \\infty$.** Eq. 24 is closer than the deep full bed at <<n:d>> of 22 symbols, with mean factors <<a:.3f>> (threshold: less than 1.10) and <<b:.3f>> "
     "(threshold: more than 1.30). The full bed stays more than 1.30 away at the three solid/wall Biot numbers tested, $Bi_f$, Eq. 34 and infinity (smallest <<c:.3f>>), and at each of the <<k:d>> scanned values between "
     "$Bi_f$ and infinity (smallest <<d:.3f>>).", n=B["c12_count"], a=B["c12_eq24"], b=B["c12_full"], c=B["c13_min"], k=len(S5), d=min(v for _, v in S5))
+say("**Depth.** The depths behind Fig. 5 are not printed. Fitted at 10 $d_p$ the full bed is off by <<a:.3f>>, at 178 and 204 mm, depths of Table 1, by <<b:.2f>> and <<c:.2f>>.",
+    a=B["fig5_10dp"], b=B["fig5_178"], c=B["fig5_204"])
+say("**Against the 95 % intervals.** The paper gives its data \"together with their 95% confidence intervals\" (p. 669). Of the <<n:d>> bars with two readable ends, <<a:d>> hold Eq. 24 and <<b:d>> hold the deep full bed; "
+    "the number of bars with an end within the reading error, 0.03, of Eq. 24 is <<k:d>>. The full bed lies above the upper end of all <<u:d>> bars where that end can be read. So the full bed is outside the intervals, and Eq. 24 is not inside all of them.",
+    n=B["bars_read"], a=B["bars_eq24"], b=B["bars_full"], k=B["bars_eq24_near"], u=B["full_above"])
+say("**The infinite $Bi_s$ is not independent of these data.** The paper recommends it because Eq. 24 agrees best with Fig. 5 there (p. 670). With the paper's own estimate of $Bi_s$, Eq. 34, Eq. 24 is off by <<a:.3f>>.",
+    a=B["read_24_max"])
 _out = [t for t in B["readings_table"] if t[1] >= 1.10]
-say("**How far it carries.** Over the ten readings the full bed is off by <<a:.3f>> to <<b:.3f>> and Eq. 24 is closer at all 22 symbols in <<k:d>> of 10. Eq. 24 stays below 1.10 in <<m:d>> of 10; it fails for "
+say("**How far it carries.** Over <<n:d>> readings of the choices that the paper does not print the full bed is off by <<a:.3f>> to <<b:.3f>> and Eq. 24 is closer at all 22 symbols in <<k:d>> of them. Eq. 24 stays below 1.10 in <<m:d>>; it fails for "
     + "; ".join(f"{t[0]} ({t[1]:.3f})" for t in _out).replace("Bi_s = 2.12 R/d_p", "$Bi_s = 2.12R/d_p$").replace("Nu_fs x 1/4", "$Nu_{fs}$ times 1/4")
-    + ". The printed $k_{rs}/k_g$ (8.3 and 17.8) matter most: if both were <<f:.2f>> times larger, the two would be equally far from the data.",
-    a=B["read_full_min"], b=B["read_full_max"], k=B["read_all22"], m=B["read_24_below"], f=KF)
+    + ". If both printed $k_{rs}/k_g$ (8.3 and 17.8) were <<f:.2f>> times larger, the two would be equally far from the data (mean factor <<g:.2f>> each).",
+    n=len(M.READINGS), a=B["read_full_min"], b=B["read_full_max"], k=B["read_all22"], m=B["read_24_below"], f=B["krs_flip"], g=B["krs_flip_factor"])
 say("The full bed stays close to Eq. 44, the parallel sum: <<a:.2f>> to <<b:.2f>> times it at the 22 symbols. The paper itself says that Eq. 44 is not expected to be \"so successful\" for its own data, and that Eq. 24 fits best for "
     "$Bi_s \\to \\infty$, \"to within a few percent\" (p. 670).", a=B["full_over_44"][0], b=B["full_over_44"][1])
 
@@ -531,6 +585,10 @@ for Re, v in B["unique"].items():
     print(f"  Re {Re}: " + " ".join(f"{q:.3f}" for q in v) + f"   Eq. 36: {M.groups(Re, 7.0, 7.5)['Bif'] / 3.75:.3f}   largest over smallest {B['spread'][Re]:.2f}")
 say("At one Reynolds number the full bed spreads by a factor <<a:.2f>> to <<b:.2f>> over these six packings. For $Bi_s = Bi_f$ the spread is 1 (an identity: Eq. 22 is then exact).",
     a=B["c16_min"], b=B["c16_max"])
+say("**Against the measured Biot numbers.** The paper compares Eq. 37 with measured Biot numbers from several laboratories (Fig. 2) and calls it \"fairly close\" (p. 668). It states that for $40 \\le Re \\le 400$ "
+    "\"the Biot number lies in the range (0.7 to 1.2)\" times $R/d_p$ (p. 671). Fig. 2 is not digitised here. Eq. 36 is inside that range at <<a:d>> of 3 Reynolds numbers, the full bed with $Bi_s = \\infty$ at <<b:d>> of <<n:d>> values "
+    "(<<c:.2f>> to <<d:.2f>>). As for $Pe_R$, the measurements lie with the formula and not with the full bed. With Eq. 34 for $Bi_s$ the deep full bed has <<e:.2f>> to <<f:.2f>> ($Re$ 50 to 400).",
+    a=B["unique_eq36_inside"], b=B["unique_full_inside"], n=B["unique_n"], c=B["unique_low"], d=B["unique_high"], e=B["unique34_low"], f=B["unique34_high"])
 
 # %% [markdown]
 # ### R8. Table 1: the reduction of Yagi and Wakao
@@ -546,11 +604,11 @@ for t in B["table1"]:
           f"        {t['printed']:.3f}     {t['rec']:.3f}  ({t['alt'][0]:.3f}, {t['alt'][1]:.3f})")
 print("* outside the range allowed by the rounding of the temperatures; in brackets: Pe_R of Fig. 5, and plug flow")
 _up = [t["Tb_up"] for t in B["table1"]]
-say("**The arithmetic.** From the printed ratios the page finds $Bi$ within <<a:.4f>> and $\\lambda_1$ within <<b:.4f>> of the print in 11 of 11 rows. The ratio itself follows from the printed temperatures in <<n:d>> of 11; "
-    "at $Re = 429$ they give <<q:.3f>>, not 0.793.", a=B["c14_Bi"], b=B["c14_lam"], n=B["c14_inside"], q=[t for t in B["table1"] if t["Re"] == 429][0]["ratio_t"])
+say("**The arithmetic.** From the printed ratios the page finds $Bi$ within <<a:.4f>> and $\\lambda_1$ within <<b:.4f>> of the print, in <<m:d>> of <<r:d>> rows within the thresholds. The ratio itself follows from the printed temperatures in <<n:d>> of <<r:d>>; "
+    "at $Re = 429$ they give <<q:.3f>>, not 0.793.", m=B["rows_ok"], r=len(B["table1"]), a=B["c14_Bi"], b=B["c14_lam"], n=B["c14_inside"], q=B["ratio_429"])
 say("**The bias.** Take a noise-free one-phase bed with the printed NLLS $Bi$, Eqs. 23 and 24 for the Peclet numbers (CHOSEN), and reduce it with Eqs. 49 and 50. "
     "At 51 mm the method returns <<s:.0f>> % of the true $Bi$, so there the neglected terms matter. In the <<n:d>> deeper beds it returns <<d:.1f>> % or more. The printed ratio of the two estimates is <<p:.0f>> to <<r:.0f>> % over all runs. "
-    "In such a bed the neglected terms therefore do not account for the printed bias at the ten deeper runs. Put differently, the printed mean exit temperature is <<u1:.1f>> to <<u2:.1f>> K lower than this bed gives with the printed NLLS $Bi$ and axis temperature; the paper does not say why.",
+    "In such a bed the neglected terms therefore do not account for the printed bias at the <<n:d>> deeper runs. Put differently, the printed mean exit temperature is <<u1:.1f>> to <<u2:.1f>> K lower than this bed gives with the printed NLLS $Bi$ and axis temperature; the paper does not say why.",
     s=100 * B["c15_short"], n=B["n_deep"], d=100 * B["c15_deep"], p=100 * B["printed_deep"][0], r=100 * B["printed_deep"][1], u1=min(_up), u2=max(_up))
 
 # %% [markdown]
@@ -572,7 +630,7 @@ say("**Order, two definitions.** Against the reference the six orders run from <
 say("**Outlet.** Moving the outlet from $x = 8$ to 14 changes the fluid profile at $x = 5$ by <<a:.1e>>.", a=B["outlet_change"])
 say("**Slowest mode, second route.** The decay rate from a 2 x 2 determinant of Bessel functions, without any grid, agrees with collocation to better than 1e-9 at $Bi_s$ = 2, 3.97, 7.95 and infinity (here <<a:.0e>>).", a=B["route_bessel"])
 say("**Equal wall Biot numbers.** For $Bi_s = Bi_f = 3.97$ Eq. 22 must hold far downstream, with $Pe'_R$ = <<p:.4f>> from the closed form. The collocation route returns both to better than 1e-8: an identity that holds by construction and tests the coding (here <<i:.0e>>). "
-    "The finite-volume bed, fitted at $x = 5$ like any other profile, gives $Bi$ = <<b:.3f>> (off by <<bo:.2f>> %, threshold 1 %) and $Pe'_R$ = <<q:.4f>> (off by <<qo:.2f>> %, threshold 0.5 %). Here Eq. 24 is right to about 1 % as well: <<f:.4f>>.",
+    "The finite-volume bed, fitted at $x = 5$ like any other profile, gives $Bi$ = <<b:.3f>> (off by <<bo:.2f>> %, threshold 1 %) and $Pe'_R$ = <<q:.4f>> (off by <<qo:.2f>> %, threshold 0.5 %). Here Eq. 24 is within <<fo:.1f>> % as well: <<f:.4f>>.", fo=100 * abs(B["formula_PeR"] / B["closed"][1] - 1),
     p=B["closed"][1], i=B["c7_deep_identity"], b=B["c7_Bi"], bo=100 * B["c7_Bi_off"], q=B["c7_PeR"], qo=100 * B["c7_PeR_off"], f=B["formula_PeR"])
 say("**The runs of Table 1.** The <<n:d>> distinct beds were solved on pymrm ($m = 4$) and by collocation. The fitted $Bi$ differ by at most <<a:.2f>> %, the $Pe_R$ by at most <<b:.2f>> % (threshold 0.5 %).",
     n=B["n_beds"], a=100 * B["runs_Bi_gap"], b=100 * B["runs_PeR_gap"])
@@ -592,7 +650,12 @@ V = lambda r: dict(rtol=r)   # noqa: E731
 CH = "chosen"
 SPEC = [  # (name, kind, options)
     ("c1_rounded", "exact", dict(margin=B["c1_margin"], min_margin=0.05, note="of 6 printed coefficients; margin in half units")),
-    ("c1_D0_case2", "bound", dict(min=121.03, max=121.57, basis="theory", note="printed 121.23; range from the rounding of 10.16")),
+    ("c1_D0_case2", "bound", dict(min=121.03, max=121.57, basis="theory", note="printed 121.23; range from the rounding of 10.16 alone")),
+    ("c1_D2_at_NS", "bound", dict(max=16.305, basis="theory", note="second coefficient at the N_S that returns 121.23; printed 16.31")),
+    ("c1_rate_low", "bound", dict(min=0.775, basis="theory", note="rate of case (1), least over the rounding of its groups; 0.77 needs less")),
+    ("c1_rate_high", "value", V(1e-5)),
+    ("c3_poly_low", "value", V(1e-5)),
+    ("c3_poly_high", "value", V(1e-5)),
     ("c2_gap", "bound", dict(max=0.02, basis=CH, note="largest gap of 8 printed curves")),
     ("c3_amp", "bound", dict(min=0.685, max=0.695, basis="theory", note="rounds to the printed 0.69")),
     ("c3_rate", "bound", dict(min=1.945, max=1.955, basis="theory", note="rounds to the printed 1.95")),
@@ -617,6 +680,9 @@ SPEC = [  # (name, kind, options)
     ("c8_Bi", "value", V(1e-3)),
     ("c8_PeR", "value", V(1e-3)),
     ("r3_centre_gap", "value", V(1e-3)),
+    *[(n, "value", V(1e-3)) for n in ("d4_Bi_min", "d4_Bi_max", "d4_PeR_min", "d4_PeR_max", "joint_x1to5_Bi", "joint_x1to5_PeR", "joint_entry_Bi",
+                                      "joint_entry_PeR", "joint_to10dp_Bi", "joint_to10dp_PeR", "flip_Bi_10", "flip_PeR_10")],
+    ("back_count", "exact", dict(margin=B["back_margin"], min_margin=0.02, note="of the single-depth fits at 10 d_p or deeper, back within 2 Bi_f or 1.25 Eq. 24")),
     ("deep_Bi_ratio", "value", V(1e-6)),
     ("deep_Bi_ratio_rule", "value", V(1e-6)),
     ("deep_PeR_ratio", "value", V(1e-6)),
@@ -625,6 +691,7 @@ SPEC = [  # (name, kind, options)
     ("c9_PeR", "bound", dict(max=1.10, basis=CH, note="largest over smallest, Bi_s 2 to infinity, deep")),
     ("c9_Bi", "bound", dict(min=5.0, basis=CH, note="the same for Bi")),
     ("c9_eq24", "bound", dict(min=1.5, basis=CH, note="the same for Eq. 24")),
+    *[(n, "value", V(1e-5)) for n in ("bound_Bi", "bound_PeR", "bound_PeR24", "ten_Bi", "ten_PeR24")],
     ("c10_pair", "bound", dict(min=0.9, max=1.1, basis=CH, note="decay rate, formulas over full bed")),
     ("c10_only_PeR", "bound", dict(max=0.8, basis=CH, note="only Pe'_R taken from the full bed")),
     ("c10_only_Bi", "bound", dict(min=1.2, basis=CH, note="only Bi taken from the full bed")),
@@ -633,11 +700,15 @@ SPEC = [  # (name, kind, options)
                                       "cond_mu_min", "cond_mu_max", "cond_f_PeR_min", "cond_f_PeR_max", "cond_f_Bi_min", "cond_f_Bi_max")],
     ("c11_loss_inf", "bound", dict(min=1.3, basis=CH, note="one-point loss over exact, Bi infinite")),
     ("c11_loss_2", "bound", dict(max=1.05, basis=CH, note="the same at Bi = 2")),
+    *[(n, "value", V(1e-6)) for n in ("point_loss_fluid", "point_loss_solid", "point_PeR_fluid", "point_PeR_solid", "point_max", "point_axis")],
     ("c11_ladder", "bound", dict(max=0.03, basis=CH, note="deep Bi with 4 points (Chebyshev extrema)")),
     ("c11_ladder_gauss", "value", V(1e-5)),
     ("c12_eq24", "bound", dict(max=1.10, basis=CH, note="mean factor to 22 DIGITISED symbols of Fig. 5")),
     ("c12_full", "bound", dict(min=1.30, basis=CH, note="the same for the deep full bed")),
     ("c12_count", "exact", dict(margin=B["c12_margin"], min_margin=0.02, note="of 22 DIGITISED symbols closer to Eq. 24")),
+    *[(n, "value", V(1e-4)) for n in ("fig5_10dp", "fig5_178", "fig5_204", "krs_flip", "krs_flip_factor")],
+    ("bars_eq24", "exact", dict(note="of 17 DIGITISED 95 % intervals that hold Eq. 24")),
+    ("bars_full", "exact", dict(margin=B["bars_full_margin"], min_margin=0.03, note="the same for the deep full bed; margin in Pe_R")),
     ("c13_min", "bound", dict(min=1.30, basis=CH, note="full bed, least of Bi_s = Bi_f, Eq. 34, infinity")),
     ("read_24_max", "value", V(1e-5)),
     ("read_full_min", "value", V(1e-5)),
@@ -651,10 +722,17 @@ SPEC = [  # (name, kind, options)
     ("c14_Bi", "bound", dict(max=0.015, basis=CH, note="Table 1, Bi (Y/W) from the printed ratio, worst of 11")),
     ("c14_lam", "bound", dict(max=0.005, basis=CH, note="Table 1, lambda_1, worst of 11")),
     ("c14_inside", "exact", dict(margin=B["c14_margin"], min_margin=1e-4, note="of 11 printed ratios within rounding of the temperatures")),
+    ("rows_ok", "exact", dict(note="of 11 rows with Bi (Y/W) and lambda_1 within the two thresholds")),
+    ("ratio_429", "value", V(1e-6)),
+    ("yw_share_min", "value", V(1e-6)),
+    ("yw_share_max", "value", V(1e-6)),
     ("c15_deep", "bound", dict(min=0.95, basis=CH, note="recovered over true Bi, least of 10 deeper runs")),
     ("c15_short", "bound", dict(max=0.7, basis=CH, note="the same at 51 mm")),
     ("c16_min", "bound", dict(min=1.25, basis=CH, note="spread of Bi d_p/R at one Re, least of three Re")),
     ("c16_max", "value", V(1e-5)),
+    ("unique_full_inside", "exact", dict(margin=B["unique_full_margin"], min_margin=0.02, note="of 18 full-bed values of Bi d_p/R in the printed range 0.7 to 1.2")),
+    ("unique_eq36_inside", "exact", dict(margin=B["unique_eq36_margin"], min_margin=0.02, note="of 3 Reynolds numbers, Eq. 36 in the same range")),
+    *[(n, "value", V(1e-5)) for n in ("unique_low", "unique_high", "unique34_low", "unique34_high")],
 ]
 for name, kind, opt in SPEC:
     if kind == "exact":
@@ -666,9 +744,10 @@ for name, kind, opt in SPEC:
 D = M.variant
 ROWS = [  # (label, configuration, studies rerun)
     ("Bi_f of both cases from Eq. 37", D(bif_from_37=True), ("cases", "scan")),
-    ("solid/wall Biot number 7.95 (Eq. 34) instead of infinity", D(Bis=7.95), ("cases", "depth10", "scan")),
+    ("sensitivity: solid/wall Biot number 7.95 (Eq. 34) instead of infinity", D(Bis=7.95), ("cases", "depth10", "scan")),
     ("the slip of case (2) scored on case (1)", D(slip_case=1), ("cases",)),
-    ("derived line of case (2) with the slip", D(line_with_slip=True), ("cases",)),
+    ("derived lines of both cases with the slip", D(line_with_slip=True), ("cases",)),
+    ("K of case (2) 10 % high", D(case2_K=1.1), ("cases",)),
     ("derived line in place of the printed one", D(printed_line=False), ("cases",)),
     ("16 for 32 in Eq. A27", D(a27_number=16.0), ("cases",)),
     ("pymrm bed only: upwind convection without the central term", D(central=False), ("grid",)),
@@ -678,17 +757,22 @@ ROWS = [  # (label, configuration, studies rerun)
     ("outlet at x = 5.5", D(outlet=5.5), ("outlet",)),
     ("equal Biot numbers: Bi_s twice Bi_f", D(equal_ratio=2.0), ("equal",)),
     ("equal Biot numbers: Bi_s half of Bi_f", D(equal_ratio=0.5), ("equal",)),
-    ("case (1) with Bi_s = Bi_f", D(Bis=3.97), ("depth10", "scan")),
+    ("sensitivity: case (1) with Bi_s = Bi_f", D(Bis=3.97), ("depth10", "joint", "scan")),
     ("deep fit with Bi held at Bi_f", D(hold_bi=True), ("scan",)),
     ("Eq. 24 without its Bi_s", D(use_bis=False), ("scan", "conditions")),
     ("decay rate with only Pe'_R replaced", D(pair="PeR"), ("scan",)),
-    ("change of verdict at 20 % instead of 10 %", D(flip=1.2), ("scan",)),
+    ("sensitivity: change of verdict at 20 % instead of 10 %", D(flip=1.2), ("scan", "flip10")),
     ("exchange N_S, N_F halved", D(NS=21.94 / 2), ("depth10", "scan")),
     ("eight conditions with Nu_fs x 1/4", D(scan_nufs=0.25), ("conditions",)),
     ("one-point loss at Bi = 3.97 instead of infinity and 2", D(loss_bi=(3.97, 3.97)), ("cause",)),
+    ("sensitivity: the paper's point in place of Villadsen and Michelsen's", D(point="paper"), ("cause",)),
+    ("solid's point fixed at y1^2 = 1/2 while the fluid's moves", D(solid_point=0.5), ("cause",)),
     ("2 collocation points instead of 4", D(ladder=2), ("cause",)),
-    ("Fig. 5 and uniqueness with Bi_s = Bi_f", D(fig5_bis="Bif"), ("fig5", "readings", "unique")),
-    ("k_rs/k_g 50 % high", D(krs_factor=1.5), ("fig5", "readings")),
+    ("sensitivity: Fig. 5 and uniqueness with Bi_s = Bi_f", D(fig5_bis="Bif"), ("fig5", "bars", "readings", "unique")),
+    ("k_rs/k_g 50 % high", D(krs_factor=1.5), ("fig5", "bars", "readings")),
+    ("k_rs/k_g twice as high, 95 % intervals", D(krs_factor=2.0), ("bars",)),
+    ("all reads of Fig. 5 0.3 high", D(fig5_shift=0.3), ("fig5_depth",)),
+    ("sensitivity: Nu_fw by Eq. 32 in the uniqueness test", D(unique_fw="32"), ("unique",)),
     ("runs, pymrm bed only: upwind convection", D(runs_central=False), ("runs",)),
     ("parabola in place of J0 in Eqs. 49 and 50", D(parabola=True), ("table1",)),
     ("wall at 100 C instead of the printed T_w", D(t_wall=100.0), ("table1",)),
@@ -706,10 +790,10 @@ for row, cfg, only in ROWS:
 TIMES["break table"] = time.time() - _s
 
 # %%
-print(f"{'injected defect or competing reading':<60} {'failed':>6}  examples (claim: value with the defect)")
+print(f"{'injected defect or competing reading':<74} {'failed':>6}  examples (claim: value with the defect)")
 for r_, _, _ in ROWS:
     hit = [(m_, x_) for q_, m_, x_, c_ in BREAK if q_ == r_ and c_]
-    print(f"{r_:<60} {len(hit):6d}  " + "; ".join(f"{m_}: (here {x_:.1e})" if "roundoff" in m_ else f"{m_}: {x_:.4g}" for m_, x_ in hit[:3]))
+    print(f"{r_:<74} {len(hit):6d}  " + "; ".join(f"{m_}: (here {x_:.1e})" if "roundoff" in m_ else f"{m_}: {x_:.4g}" for m_, x_ in hit[:3]))
 _caught = {m_ for _, m_, _, c_ in BREAK if c_}
 _open = sorted(set(claims.metrics) - _caught)
 print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are failed by at least one row; open: {', '.join(_open) or 'none'}")
@@ -724,10 +808,9 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # ## What pymrm adds
 #
-# The solution the paper does not have: the two-phase bed without radial collocation. In pymrm it is two coupled
+# A solution the paper does not use: the two-phase bed without radial collocation. In pymrm it is two coupled
 # fields on a graded two-dimensional grid with a step in the wall temperature, second-order convection in one field, and a
-# different wall condition per field, assembled from four operator calls and solved in one linear solve of about 80 000
-# unknowns. `checks.observed_orders` measures the order and `checks.find_roots` finds the crossings.
+# different wall condition per field, assembled from pymrm operators and solved in one linear solve. `checks.observed_orders` measures the order and `checks.find_roots` finds the crossings.
 #
 # pymrm is not essential to the main result. The deep bed is a small eigenvalue problem, and the second route here, collocation
 # with exact exponentials, gives the same numbers and serves the scans. The finite-volume bed is the independent check on it, and the
@@ -736,11 +819,11 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # ## Reuse
 #
-# - **Take Eqs. 22 to 24 as a set.** They approximate the decay rate of the two-phase bed. A $Pe_R$ from Eq. 24 with a wall
-#   coefficient from elsewhere does not.
+# - **Take Eqs. 22 to 24 as a set.** Together they approximate the decay rate of the two-phase bed (R4 gives the ratios).
+#   Eq. 24 combined with a Biot number far from $Bi_f$, such as the full bed's own, does not.
 # - **To compare a two-phase model with one-phase parameters,** fit the one-phase bed to the profile of the full one
 #   (`apparent`, `deep_parameters`) and say which phase, weights and depth were used.
-# - **One collocation point** represents one radial number, the overall loss. For the shape of the profile near a wall with a
+# - **One collocation point** gives one parabola, whose Biot number is that of its own wall condition. For the shape of the profile near a wall with a
 #   large Biot number use more points (`SpectralBed(g, n)`) or a grid.
 # - **Another bed:** `groups(Re, krs, dtdp, ...)` gives the groups from the paper's correlations, `TwoPhaseBed(g, m)` solves it. Keep cells inside
 #   the wall layer, whose width is about $(N_F + N_S)^{-1/2}$ tube radii.

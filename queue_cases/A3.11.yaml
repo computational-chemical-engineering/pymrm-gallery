@@ -66,7 +66,7 @@ related_on_disk: >
   and Wakao data-analysis method. Coordinate: whichever page is built second must
   read the first and reconcile, per AGENTS.md's rule on borrowed datasets. Do not
   build both in ignorance of each other.
-title: "Dixon and Cresswell (1979): which effective parameter carries the wall in a packed bed"
+title: "Dixon and Cresswell (1979): which effective parameter carries the contact between solid and wall in a packed bed"
 source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL. BOTH MODELS, ALL
   RELATIONS AND ONE WORKED CASE WITH EVERY GROUP ARE PRINTED. MEASUREMENTS ARE PRINTED ONLY IN TABLE 1; FIG. 5 IS DIGITISED (22 SYMBOLS).'
 structures: [S6, S7]

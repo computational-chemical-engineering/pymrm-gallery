@@ -14,6 +14,7 @@ Temperatures are ``(T - T_o)/(T_w - T_o)``, lengths are divided by the tube radi
 
 from dataclasses import dataclass, replace
 from functools import lru_cache
+from itertools import product
 
 import numpy as np
 from scipy.interpolate import CubicSpline
@@ -145,6 +146,17 @@ def perturbation(g, reading="derived"):
     return (1 + b) / (2 * b), px * (b - 1) / 2
 
 
+def perturbation_from_print(d4, d2, d1, d0, reading="derived"):
+    """Amplitude and rate of ``perturbation`` from the four coefficients of Eq. A36 alone (K = 1, Bi_s infinite).
+
+    gamma is d0/d1, and the axial term of Eq. 23 follows from N_S + 8 = d1 and from d2.
+    """
+    fluid = (d0 - 8 * (d2 - d1 * d4)) / (d1 - 8)          # 8 Bi_f/((Bi_f + 4) Pe'_RF)
+    pe_a = 1 / (d4 + (d1 - 8) * (d2 - d1 * d4 - fluid) / d1**2)
+    b = np.sqrt(1 + 4 * (d0 / d1) * (d4 if reading == "beta" else 1 / pe_a))
+    return (1 + b) / (2 * b), pe_a * (b - 1) / 2
+
+
 def polynomial(g):
     """Coefficients of D^4, D^2, D and 1 in Eq. A36 (that of D^3 is -K); Bi_s infinite."""
     f = 8 * biot_fraction(g["Bif"])
@@ -194,9 +206,28 @@ def decay_rate(pe_r, pe_a, bi):
     return pe_a / 2 * (np.sqrt(1 + 4 * lam**2 / (pe_a * pe_r)) - 1)
 
 
-def loss_ratio(bi):
-    """Radial loss of one-point collocation, 8 Bi/(Bi + 4), over the exact lambda_1^2."""
-    return 8 * biot_fraction(bi) / eigenvalues(bi, 1)[0] ** 2
+def one_point_loss(bi, y2=0.5):
+    """Radial loss of a phase, 4/(2/Bi + 1 - y2), for one collocation point at ``y2 = y1**2``."""
+    return 4 / ((0.0 if np.isinf(bi) else 2 / bi) + 1 - y2)
+
+
+def villadsen_point(bi):
+    """The point of Villadsen and Michelsen (p. 675), y1^2 = (Bi + 6)/(3 (Bi + 4))."""
+    return 1 / 3 if np.isinf(bi) else (bi + 6) / (3 * (bi + 4))
+
+
+def loss_ratio(bi, y2=0.5):
+    """Radial loss of one-point collocation (8 Bi/(Bi + 4) at the paper's ``y2 = 1/2``) over the exact lambda_1^2."""
+    return one_point_loss(bi, y2) / eigenvalues(bi, 1)[0] ** 2
+
+
+def one_point_radial(g, y2=0.5, y2_solid=None):
+    """Pe'_R from one collocation point at any ``y2``; ``y2 = 1/2`` is Eq. 24.
+
+    ``y2_solid`` puts the solid's point elsewhere (a defect for the break table: both phases share one point).
+    """
+    lf, ls = one_point_loss(g["Bif"], y2), one_point_loss(g["Bis"], y2 if y2_solid is None else y2_solid)
+    return g["PeRF"] / (1 + g["NF"] * ls / ((g["NS"] + ls) * lf))
 
 
 # ----------------------------------------------------------------------------------------------------
@@ -439,6 +470,19 @@ def apparent(bed, x, pe_a, weights="area", form="series"):
     return fit_profile(y, w, f, x, pe_a, form)
 
 
+def fit_depths(bed, xs, pe_a):
+    """One pair Pe'_R, Bi for the fluid profiles of ``bed`` at all depths ``xs`` together (weights y dy, equal per depth)."""
+    y, w = np.sqrt(bed.u[:-1]), bed.w / bed.w.sum()
+    f = [bed.values(x)[:-1] for x in xs]
+    s = np.sqrt(w / len(xs))
+    r = least_squares(lambda q: np.concatenate([s * (one_phase(np.exp(q[0]), pe_a, np.exp(q[1]), x, y) - v)
+                                                for x, v in zip(xs, f)]),
+                      np.log([7.0, 6.0]), xtol=1e-12, ftol=1e-13, gtol=1e-13, bounds=(np.log(1e-2), np.log(1e4)))
+    if r.status <= 0:
+        raise RuntimeError("fit did not converge")
+    return dict(PeR=float(np.exp(r.x[0])), Bi=float(np.exp(r.x[1])), rms=float(np.sqrt(2 * r.cost)))
+
+
 def single_root(f, lo, hi, n_scan=64):
     """The one root of f on [lo, hi]; raises for none or several."""
     r = find_roots(f, lo, hi, n_scan=n_scan)
@@ -602,6 +646,11 @@ class Config:
     scan_nufs: float = 1.0            # factor on Nu_fs in the scan of eight conditions
     printed_line: bool = True         # False: score Eqs. A16 to A19 in place of the printed line of case (2)
     outlet: float = 8.0               # outlet position compared with x = 14
+    low_bis: float = 2.12 * 3.75      # least Bi_s of the narrower scan: the paper's lower bound, Eq. 34
+    point: str = "vm"                 # single collocation point: "vm" (Villadsen and Michelsen) or "paper" (y1^2 = 1/2)
+    solid_point: object = None        # y1^2 of the solid alone (None: the same point as the fluid)
+    case2_K: float = 1.0              # K of case (2)
+    unique_fw: str = "31"             # equation for Nu_fw in the uniqueness test
 
     def case1(self, **kw):
         g = {**CASE1, "Bif": self.Bif, "Bis": self.Bis, "NS": self.NS, "NF": CASE1["NF"] * self.NS / CASE1["NS"]}
@@ -610,10 +659,11 @@ class Config:
         return {**g, **kw}
 
     def case2(self, **kw):
-        return case2(bif=3.0 * 3.75 if self.bif_from_37 else None, **kw)
+        return {**case2(bif=3.0 * 3.75 if self.bif_from_37 else None, **kw), "K": self.case2_K}
 
 
 C0 = Config()
+HALF_UNITS = dict(PeRF=0.05, PeAF=0.005, Bif=0.005, NS=0.005, NF=0.05)   # half a unit of the last printed digit, case (1)
 
 
 def study_cases(c, data=None):
@@ -640,6 +690,15 @@ def study_cases(c, data=None):
     out.update(c3_amp=s_amp, c3_rate=s_rate)
     d_amp, d_rate = perturbation(g[c.slip_case])
     out["c3_rate_off"] = abs(d_rate - PRINTED_LINE[c.slip_case][1])
+    ns = single_root(lambda n: polynomial(c.case2(n_s=n))[3] - 121.23, 2.0, 2.4, n_scan=8)
+    out["c1_D2_at_NS"], out["ns_121"] = -polynomial(c.case2(n_s=ns))[1], ns
+    reading = "beta" if c.line_with_slip else "derived"
+    corner = [perturbation({**g[1], **{k: g[1][k] + q * h for (k, h), q in zip(HALF_UNITS.items(), sg)}}, reading)[1]
+              for sg in product((-1, 1), repeat=5)]
+    out.update(c1_rate_low=min(corner), c1_rate_high=max(corner))
+    corner = [perturbation_from_print(0.13 + 0.005 * a, 16.31 + 0.005 * b, 10.16 + 0.005 * d, 121.23 + 0.005 * e, reading)[1]
+              for a, b, d, e in product((-1, 1), repeat=4)]
+    out.update(c3_poly_low=min(corner), c3_poly_high=max(corner))
     out["readings"] = {(k, q): perturbation(g[k], q) for k in (1, 2) for q in ("derived", "beta", "both", "exponent")}
     out["corners"] = [(n, polynomial(case2(n_s=n))[3], *perturbation(case2(n_s=n), "beta")) for n in (2.155, 2.165)]
     amp, rate = perturbation(g[2], "beta" if c.line_with_slip else "derived")
@@ -730,11 +789,48 @@ def study_depth10(c, data=None):
     out["c8_Bi_max"] = max(f["Bi"] / bi for f in fits.values())
     out["c8_PeR_min"] = min(f["PeR"] / pe_r for f in fits.values())
     out["c8_PeR_max"] = max(f["PeR"] / pe_r for f in fits.values())
+    near = [apparent(bed, DEPTHS[0], pe_a, w) for w in WEIGHTS]
+    out.update(d4_Bi_min=min(f["Bi"] for f in near) / bi, d4_Bi_max=max(f["Bi"] for f in near) / bi,
+               d4_PeR_min=min(f["PeR"] for f in near) / pe_r, d4_PeR_max=max(f["PeR"] for f in near) / pe_r)
+    single = [f for f in fits.values()] + [apparent(bed, DEPTHS[2], pe_a, w) for w in WEIGHTS]
+    out["free_fits"] = {f: apparent(bed, DEPTHS[1], pe_a * f) for f in (0.5, 2.0, 1e6)}
+    out["point_fit"] = apparent(bed, DEPTHS[1], pe_a, form="point")
+    d = deep_parameters(g)
+    single += [*out["free_fits"].values(), out["point_fit"], d, dict(Bi=d["Bi_ratio"], PeR=d["PeR_ratio"])]
+    lead = np.array([min(f["Bi"] / bi / 2, f["PeR"] / pe_r / 1.25) for f in single])   # above 1: both stay away
+    out.update(back_count=int((lead <= 1).sum()), back_margin=float(np.abs(lead - 1).min()), n_single=len(single))
     prof = bed.profile(DEPTHS[1])
     out["held"] = fit_profile(bed.y_c, bed.area, prof, DEPTHS[1], pe_a, hold=bi)
     out["rms_formulas"] = float(np.sqrt(bed.area @ (one_phase(pe_r, pe_a, bi, DEPTHS[1], bed.y_c) - prof) ** 2))
     out["r3_centre_gap"] = one_phase(pe_r, pe_a, bi, DEPTHS[1], 0.0)[0] - bed.at(DEPTHS[1], 0.0)
     return out
+
+
+JOINT = {"x1to5": np.linspace(1, 5, 9), "entry": np.linspace(0.1, 5, 15), "to10dp": np.linspace(0.5 / 3.75, DEPTHS[1], 20)}
+
+
+def study_joint(c, data=None):
+    """R3: one pair of parameters for several depths together."""
+    g = c.case1()
+    pe_r, pe_a, bi = relations(g)
+    bed = SpectralBed(g, 40)
+    out = {"joint": {k: fit_depths(bed, xs, pe_a) for k, xs in JOINT.items()}}
+    for k, f in out["joint"].items():
+        out[f"joint_{k}_Bi"], out[f"joint_{k}_PeR"] = f["Bi"] / bi, f["PeR"] / pe_r
+    return out
+
+
+def study_flip10(c, data=None):
+    """R4: the change of verdict of C8 at 10 particle diameters."""
+    bif = c.Bif
+
+    def ratio(s, key):
+        g = c.case1(Bis=1 / s)
+        pe_r, pe_a, _ = relations(g)
+        a = apparent(SpectralBed(g), DEPTHS[1], pe_a)
+        return a["Bi"] / bif if key == "Bi" else a["PeR"] / pe_r
+
+    return {f"flip_{k}_10": 1 / single_root(lambda s: ratio(s, k) - c.flip, 0.02, 1 / bif, n_scan=16) for k in ("Bi", "PeR")}
 
 
 def study_scan(c, data=None):
@@ -746,6 +842,10 @@ def study_scan(c, data=None):
     for key, q in (("c9_PeR", "PeR"), ("c9_Bi", "Bi"), ("c9_eq24", "PeR24")):
         lo, hi, n = extremes(lambda s: par(s)[q], 0.0, 0.5)
         out[key], out[key + "_range"] = hi / lo, (lo, hi, n)
+    for tag, low in (("bound", c.low_bis), ("ten", c.low_bis * 10 / 7.95)):
+        for key in ("PeR", "Bi", "PeR24"):
+            lo, hi, _ = extremes(lambda s: par(s)[key], 0.0, 1 / low)
+            out[f"{tag}_{key}"] = hi / lo
     g = c.case1()
     d = deep_parameters(g)
     bif = g["Bif"]
@@ -796,7 +896,12 @@ def study_cause(c, data=None):
         q = lad[points, c.ladder]
         return max(abs(q["Bi"] / ref["Bi"] - 1), abs(q["Bi_ratio"] / ref["Bi_ratio"] - 1))
 
-    return dict(c11_loss_inf=loss_ratio(c.loss_bi[0]), c11_loss_2=loss_ratio(c.loss_bi[1]),
+    at = {k: 0.5 if c.point == "paper" else villadsen_point(b) for k, b in (("fluid", g["Bif"]), ("solid", INF))}
+    lo, hi, _ = extremes(lambda q: one_point_radial(g, q, c.solid_point), 0.02, 0.98)
+    any_point = dict(point_y2=at, point_max=hi, point_min=lo, point_axis=one_point_radial(g, 0.0, c.solid_point))
+    for k, y2 in at.items():
+        any_point[f"point_loss_{k}"], any_point[f"point_PeR_{k}"] = loss_ratio(INF, y2), one_point_radial(g, y2, c.solid_point)
+    return dict(**any_point, c11_loss_inf=loss_ratio(c.loss_bi[0]), c11_loss_2=loss_ratio(c.loss_bi[1]),
                 c11_ladder=off("lobatto"), c11_ladder_gauss=off("gauss"),
                 ladder_table=lad, loss_397=loss_ratio(3.97))
 
@@ -836,6 +941,41 @@ def study_fig5(c, data):
                 full_over_44=((r[:, 1] / r[:, 2]).min(), (r[:, 1] / r[:, 2]).max()))
 
 
+def fig5_at_depth(rows, depth, bis=INF, shift=0.0, krs_factor=1.0):
+    """Full bed over measured Pe_R when the fit is made at ``depth(dp)`` in mm, one value per symbol."""
+    out = []
+    for dp, krs, Re, pe in rows:
+        g = groups(Re, krs * krs_factor, 2 * R_TUBE / dp, Bis=bis)
+        out.append(apparent(SpectralBed(g), depth(dp) / R_TUBE, relations(g)[1])["PeR"] * dp / R_TUBE / (pe + shift))
+    return np.array(out)
+
+
+def study_fig5_depth(c, data):
+    """R6: the full bed fitted at finite depths, and the k_rs/k_g at which both predictions are equally far."""
+    out = {}
+    for tag, depth in (("10dp", lambda dp: 10 * dp), ("178", lambda dp: 178.0), ("204", lambda dp: 204.0)):
+        out[f"fig5_{tag}"] = mean_factor(fig5_at_depth(data["fig5"], depth, c.fig5_bis, c.fig5_shift, c.krs_factor), 1.0)
+    out["krs_flip"], out["krs_flip_factor"] = krs_flip(data, c.fig5_shift)
+    return out
+
+
+def study_bars(c, data):
+    """R6: symbols whose drawn 95 % interval (both ends read) holds Eq. 24 or the deep full bed."""
+    r = fig5_scores(data["fig5"], c.fig5_bis, 0.0, c.krs_factor)
+    pe = np.array([q[3] for q in data["fig5"]])
+    bars = np.array(data["bars"])
+    ok = np.isfinite(bars).all(1)
+    out = dict(bars_read=int(ok.sum()))
+    for key, col in (("bars_eq24", 0), ("bars_full", 2)):
+        v = pe / r[:, col]
+        room = np.minimum(v - bars[:, 0], bars[:, 1] - v)[ok]          # > 0: inside, in units of Pe_R
+        out[key], out[key + "_margin"] = int((room > 0).sum()), float(np.abs(room).min())
+        out[key + "_near"] = int((np.abs(room) <= 0.03).sum())
+        out[key + "_room"] = room
+    out["full_above"] = int((pe / r[:, 2] > np.where(np.isfinite(bars[:, 1]), bars[:, 1], np.inf)).sum())
+    return out
+
+
 def study_readings(c, data):
     """The ten readings of the unprinted choices, scored on the 22 symbols."""
     tab = []
@@ -863,12 +1003,12 @@ def fig5_scan(data, n=9):
     return out
 
 
-def krs_flip(data):
-    """Factor on both printed k_rs/k_g at which Eq. 24 and the full bed are equally far from the symbols."""
-    def f(q):
-        m = _score(fig5_scores(data["fig5"], krs_factor=q))[0]
-        return float(np.log(m[2] / m[0]))
-    return single_root(f, 1.0, 1.6, n_scan=7)
+def krs_flip(data, shift=0.0):
+    """Factor on both printed k_rs/k_g at which Eq. 24 and the full bed are equally far from the symbols, and how far."""
+    def score(q):
+        return _score(fig5_scores(data["fig5"], shift=shift, krs_factor=q))[0]
+    root = single_root(lambda q: float(np.log(score(q)[2] / score(q)[0])), 1.0, 1.6, n_scan=7)
+    return root, float(score(root)[0])
 
 
 def nearest_symbol(data, dp, Re):
@@ -904,14 +1044,30 @@ def run_ratios(data, **kw):
     return np.array(out)
 
 
+RANGE_671 = (0.7, 1.2)     # printed range of the measured Bi d_p/R for 40 <= Re <= 400 (p. 671)
+
+
+def _inside(v):
+    """Number of values in the printed range and the least relative distance of any value from its ends."""
+    v = np.asarray(v, float)
+    return int(((v >= RANGE_671[0]) & (v <= RANGE_671[1])).sum()), float(min(np.abs(v / q - 1).min() for q in RANGE_671))
+
+
 def study_unique(c, data=None):
-    """R7, C16: Bi d_p/R of the deep full bed at one Re, for six packings."""
-    out = {}
-    for Re in (100, 200, 400):
-        v = [deep_parameters(groups(Re, k, d, Bis=c.fig5_bis))["Bi"] * 2 / d for k in (7.0, 18.0) for d in (5.0, 7.5, 12.0)]
-        out[Re] = np.array(v)
+    """R7, C16: Bi d_p/R of the deep full bed at one Re, for six packings, and the printed range of the measurements."""
+    def group(Re, bis):
+        return np.array([deep_parameters(groups(Re, k, d, fw=c.unique_fw, Bis=bis))["Bi"] * 2 / d
+                         for k in (7.0, 18.0) for d in (5.0, 7.5, 12.0)])
+
+    out = {Re: group(Re, c.fig5_bis) for Re in (100, 200, 400)}
+    bound = np.concatenate([group(Re, "34") for Re in (50, 100, 200, 400)])
+    eq36 = [groups(Re, 7.0, 7.5, fw=c.unique_fw)["Bif"] / 3.75 for Re in out]
+    full = np.concatenate(list(out.values()))
     spread = {Re: v.max() / v.min() for Re, v in out.items()}
-    return dict(unique=out, spread=spread, c16_min=min(spread.values()), c16_max=max(spread.values()))
+    (n_full, m_full), (n_36, m_36) = _inside(full), _inside(eq36)
+    return dict(unique=out, spread=spread, c16_min=min(spread.values()), c16_max=max(spread.values()), unique_n=full.size,
+                unique_full_inside=n_full, unique_full_margin=m_full, unique_eq36_inside=n_36, unique_eq36_margin=m_36,
+                unique_low=full.min(), unique_high=full.max(), unique34_low=bound.min(), unique34_high=bound.max())
 
 
 def study_table1(c, data):
@@ -940,15 +1096,19 @@ def study_table1(c, data):
         tab.append(dict(t, lam_c=lam, bi_c=bi, lo=min(cor), hi=max(cor), rec=rec, alt=alt, printed=t["Bi_YW"] / t["Bi_NLLS"],
                         ratio_t=(tw - t["Tb"]) / (tw - t["Tbc"]), Tb_up=tb - t["Tb"], ok=dist < 0))
     deep, short = [t["rec"] for t in tab if t["L"] > 60], [t["rec"] for t in tab if t["L"] < 60]
-    return dict(table1=tab, c14_Bi=max(abs(t["bi_c"] - t["Bi_YW"]) for t in tab),
+    share = [t["bi_c"] / t["Bi_NLLS"] for t in tab if t["L"] > 60]
+    return dict(table1=tab, yw_share_min=min(share), yw_share_max=max(share),
+                ratio_429=[t["ratio_t"] for t in tab if t["Re"] == 429][0],
+                rows_ok=int(sum(abs(t["bi_c"] - t["Bi_YW"]) < 0.015 and abs(t["lam_c"] - t["lambda1"]) < 0.005 for t in tab)),
+                c14_Bi=max(abs(t["bi_c"] - t["Bi_YW"]) for t in tab),
                 c14_lam=max(abs(t["lam_c"] - t["lambda1"]) for t in tab), c14_inside=int(inside), c14_margin=min(edge),
                 c15_deep=min(deep), c15_short=short[0], n_deep=len(deep),
                 printed_deep=(min(t["printed"] for t in tab), max(t["printed"] for t in tab)))
 
 
 STUDIES = {"cases": study_cases, "grid": study_grid, "routes": study_routes, "outlet": study_outlet, "equal": study_equal,
-           "depth10": study_depth10, "scan": study_scan, "conditions": study_conditions, "cause": study_cause,
-           "fig5": study_fig5, "readings": study_readings, "runs": study_runs, "unique": study_unique,
+           "depth10": study_depth10, "joint": study_joint, "flip10": study_flip10, "scan": study_scan, "conditions": study_conditions, "cause": study_cause,
+           "fig5": study_fig5, "fig5_depth": study_fig5_depth, "bars": study_bars, "readings": study_readings, "runs": study_runs, "unique": study_unique,
            "table1": study_table1}
 
 

@@ -2,7 +2,7 @@
 # models.yaml is canonical; this file must not contradict it.
 id: A3.11
 slug: dixon-cresswell-effective-parameters
-title: "Dixon and Cresswell (1979): which effective parameter carries the wall in a packed bed"
+title: "Dixon and Cresswell (1979): which effective parameter carries the contact between solid and wall in a packed bed"
 section: A
 status: planned
 tier: T1
@@ -36,13 +36,14 @@ origin_not_consulted:
   - authors: ["Olbrich, W. E."]
     year: 1970
     container: "Chemeca '70, as cited by Dixon and Cresswell (1979)"
-    note: "Not consulted; its estimate of the solid/wall coefficient (Eq. 34) is used as the paper prints it."
+    note: "Not consulted. The paper credits it with the two-phase model without axial conduction and its exact solution (p. 665) and with the estimate of the solid/wall coefficient (Eq. 34), which is used as the paper prints it."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 43
+runtime_seconds: 62
 datasets:
   - dixon-1979-table1.csv
   - dixon-1979-fig5-symbols.csv
+  - dixon-1979-fig5-intervals.csv
   - dixon-1979-fig5-eq24-curves.csv
   - check_values.csv
 
@@ -54,17 +55,23 @@ validation:
   - "each claim has a break row that moves it"
 
 adds: >
-  The central computation: the full two-phase bed, two coupled temperature fields on a graded
-  two-dimensional grid with a step in the wall temperature, assembled from pymrm operators and solved in
-  one linear solve. checks.observed_orders and checks.find_roots support the orders and the crossings.
+  The full two-phase field: two coupled temperature fields on a graded two-dimensional grid with a step in
+  the wall temperature, assembled from pymrm operators and solved in one linear solve. It gives the numbers
+  at ten particle diameters and for the runs of Table 1, and it is the independent check on the collocation
+  route (scipy) that gives the deep-bed numbers and the scans. checks.observed_orders and checks.find_roots
+  support the orders and the crossings.
 
 agreement: >
-  The worked cases of p. 675 are reproduced, apart from the perturbation line of case (2). The measured
-  radial Peclet numbers of Fig. 5 (digitised) follow the paper's Eq. 24, not the full two-phase bed with
-  the same inputs. The values are printed on the page and checked by CI.
+  The worked cases of p. 675 are reproduced, apart from the perturbation line of case (2). The measurements
+  in the paper lie with its formulas: the radial Peclet numbers of Fig. 5 (digitised) follow Eq. 24 and not
+  the deep full two-phase bed with the same inputs, and the range printed for the measured Biot numbers
+  (p. 671) holds Eq. 36 and none of the page's full-bed values with an infinite solid/wall Biot number. The
+  values are printed on the page and checked by CI.
 
 caveats: >
   The result is about the two-phase continuum model with the printed inputs, not about real beds. The
-  apparent parameters rest on the page's definition of the fit (CHOSEN, rerun with other weights). The
+  apparent parameters rest on the page's definition of the fit (CHOSEN, rerun with other weights and depths);
+  the factor on the Biot number depends on the depth. The
   comparison with Fig. 5 rests on digitised symbols and on one set of correlations with an infinite
-  solid/wall Biot number, which the paper recommends and does not measure.
+  solid/wall Biot number, which the paper does not measure and recommends because Eq. 24 then agrees best
+  with these same data (p. 670).
