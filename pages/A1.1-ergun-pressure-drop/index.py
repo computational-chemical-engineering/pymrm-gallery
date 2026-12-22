@@ -32,7 +32,7 @@
 # (viscous) and 1.75 (inertial), describes 172 measurements by Burke & Plummer and by
 # Morcom to 8.1 % rms, although by our reading of the paper it was not fitted to them.
 # This holds for $N_{Re}/(1-\epsilon)$, the particle Reynolds number divided by the
-# solid fraction, up to 1820, and without the mixtures and the beds narrower than ten
+# solid fraction, between 7.4 and 1820, and without the mixtures and the beds narrower than ten
 # particle diameters that Ergun left out of Burke & Plummer's data. Refitting the two
 # constants to those 172 points gives 152.4 and 1.68. The Kozeny–Carman equation, which
 # has no inertial term, is within 10 % of Ergun's only for $N_{Re}/(1-\epsilon)$ between
@@ -239,19 +239,18 @@ R_GAS = 8.314462618          # J/(mol K)
 #
 # **244 markers from Figure 7**, whose three panels are Ergun's own runs, Burke &
 # Plummer (1928) and Morcom (1946), all replotted by him onto one pair of axes.
-# Figure 7 rather than Figure 6 because Figure 6 pools everything into a single
-# band 640 markers deep, while Figure 7 separates the sources and is sparse enough
-# to resolve.
+# Figure 7 rather than Figure 6 because Figure 6 pools all sources, with Oman &
+# Watson's added, into one dense band, while Figure 7 separates the sources and is
+# sparse enough to resolve.
 #
-# **Only the first panel belongs to the data Ergun fitted.** The paper says that "data
-# of the present investigation and those presented earlier" gave the constants by least
-# squares, over "various-sized spheres, sand, pulverized coke" and the gases CO₂, N₂,
-# CH₄ and H₂ (journal page 91). It then says that "data of Burke and Plummer and those
-# of Morcom are also shown in Figure 5" (journal page 92), which Figure 7 replots.
-# Morcom's tablets, cylinders and nodules are not in the list of fitted materials. That
-# Burke & Plummer's points were not fitted either is our reading of "also shown"; it is
-# supported by the list of gases, which has no air, the gas that Ergun and Orning (1949)
-# give for Burke & Plummer's lead shot.
+# **By our reading, only the first panel belongs to the data Ergun fitted.** The paper says
+# that "data of the present investigation and those presented earlier" gave the constants by
+# least squares, over "various-sized spheres, sand, pulverized coke" and the gases CO₂, N₂,
+# CH₄ and H₂ (journal page 91). Once the constants were obtained, "the results are shown on
+# the top of Figure 5", and "data of Burke and Plummer and those of Morcom are also shown in
+# Figure 5" (journal page 92), which Figure 7 replots. Morcom's tablets, cylinders and
+# nodules are not in the list of fitted materials. For his spheres and for Burke & Plummer's
+# data the paper does not say it outright; there it is our reading of "also shown".
 #
 # **How the markers were found matters for what follows.** They are open circles
 # about 13 px across on logarithmic graph paper, and the detector does not look
@@ -516,12 +515,38 @@ print(f"and against the {len(OTHER)} of Burke & Plummer and Morcom, which by our
 print(f"   bias {bias_o*100:+5.2f} %   mean |dev| {mad_o*100:5.2f} %   rms {rms_o*100:5.2f} %")
 claims.value("ergun_rms_not_fitted_panels", rms_o, rtol=0.05)
 claims.value("not_fitted_panels_x_max", OTHER.Re_over_one_minus_eps.max(), rtol=0.05)
+claims.value("not_fitted_panels_x_min", OTHER.Re_over_one_minus_eps.min(), rtol=0.005)
 claims.says("8.1 %", "ergun_rms_not_fitted_panels")      # introduction
 claims.says("1820", "not_fitted_panels_x_max")           # introduction
+claims.says("7.4", "not_fitted_panels_x_min")            # introduction
 brk(f"Ergun's k2 = 2 in place of {K2_ERGUN:g}", "ergun_rms_not_fitted_panels",
     deviation_stats(ergun_fv(OTHER.Re_over_one_minus_eps, k2=2.0), OTHER.f_v)[2])
 brk("Ergun's own runs read in place of the two other panels", "not_fitted_panels_x_max",
     obs[obs.series.isin(FITTED)].Re_over_one_minus_eps.max())
+brk("Morcom's panel read in place of the two panels", "not_fitted_panels_x_min",
+    obs[obs.series == "morcom"].Re_over_one_minus_eps.min())
+
+# the top of the range: the single rms hides a trend
+X_TOP = 600.0
+
+
+def top_of_range(threshold=X_TOP, **kw):
+    """Count, bias and rms of Ergun's equation on the markers of the two panels above `threshold`."""
+    top = OTHER[OTHER.Re_over_one_minus_eps > threshold]
+    b_, _, r_ = deviation_stats(ergun_fv(top.Re_over_one_minus_eps, **kw), top.f_v)
+    return len(top), b_, r_
+
+
+n_top, bias_top, rms_top = top_of_range()
+print(f"Above N_Re/(1-eps) = {X_TOP:g} the equation is on average {abs(bias_top)*100:.1f} % "
+      f"too {'high' if bias_top > 0 else 'low'} for these markers ({n_top} of the {len(OTHER)}, "
+      f"{rms_top*100:.1f} % rms).")
+claims.exact("n_not_fitted_above_600", n_top)
+claims.value("ergun_bias_above_600", bias_top, rtol=0.05)
+claims.value("ergun_rms_above_600", rms_top, rtol=0.05)
+brk("threshold 100 in place of 600", "n_not_fitted_above_600", top_of_range(100.0)[0])
+brk("Ergun's k2 = 1.5 in place of 1.75", "ergun_bias_above_600", top_of_range(k2=1.5)[1])
+brk("Ergun's k2 = 2 in place of 1.75", "ergun_rms_above_600", top_of_range(k2=2.0)[2])
 
 # per-panel scatter about Ergun's line
 PANEL_RMS = {}
@@ -967,8 +992,8 @@ $D/d_p$ = {R_SIGN:.2f} (previous section), so at $D/d_p$ = 5 it is a pure increa
 # Seven checks. The first refits the two constants. Only the present-investigation
 # panel belongs to the data Ergun fitted (journal page 91: his own runs and those he
 # presented earlier, over spheres, sand and coke). Burke & Plummer and Morcom were added
-# to the figure afterwards (page 92; for Burke & Plummer this is our reading, see "The
-# data"), so for them the refit is an independent test of 150 and 1.75.
+# to the figure afterwards (page 92; this is our reading, see "The data"), so for them
+# the refit is an independent test of 150 and 1.75.
 
 # %%
 def fit_forchheimer(x, fv, power=1.0):
@@ -1375,7 +1400,7 @@ Kozeny–Carman is {vs_ergun(kozeny_carman_fv(10), 10):+.1%} at $N_{{Re}}/(1-\ep
 {vs_ergun(kozeny_carman_fv(100), 100):+.1%} at 100 and {vs_ergun(kozeny_carman_fv(1000), 1000):+.1%}
 at 1000 (a factor {1/(1+vs_ergun(kozeny_carman_fv(1000), 1000)):.1f} low). For spheres in a bed without walls, Eisfeld's
 form sits {VISC_EIS_ERGUN:+.1%} from Ergun's viscous constant and {INERT_EIS_ERGUN:+.1%} from his inertial one. The
-conclusion does not carry over: with a wall at $D/d_p$ = {R_WIDE:g} the two differences are {VISC_R10:+.0%} and
+conclusion does not carry over: with a wall at $D/d_p$ = {R_WIDE:g} and $\epsilon$ = {EPS:.2f} the two differences are {VISC_R10:+.0%} and
 {INERT_R10:+.0%}, and for Eisfeld's cylinder constants {VISC_CYL:+.0%} and {INERT_CYL:+.0%}. The markers of Figure 7
 lie closer to Ergun's equation ({rms_e:.1%} rms) than to Eisfeld's form without a wall
 ({SIGMA['Eisfeld, D/d_p -> inf'][2]:.1%}). The wall correction at

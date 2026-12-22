@@ -5,7 +5,7 @@ One page, four correlations, one dataset: the markers of Ergun's Figure 7.
 **Ergun's equation for the pressure drop of a packed bed, with its constants 150
 (viscous) and 1.75 (inertial), describes 172 <!-- claim: n_markers_not_fitted_panels --> measurements by Burke & Plummer and by
 Morcom to 8.1 % <!-- claim: ergun_rms_not_fitted_panels --> rms, although by our reading of the paper it was not fitted to them.
-This holds for N_Re/(1 − ε), the particle Reynolds number divided by the solid fraction, up to
+This holds for N_Re/(1 − ε), the particle Reynolds number divided by the solid fraction, between 7.4 <!-- claim: not_fitted_panels_x_min --> and
 1820 <!-- claim: not_fitted_panels_x_max -->, and without the mixtures and the beds narrower than ten particle diameters that
 Ergun left out of Burke & Plummer's data. Refitting the two constants to those points
 gives 152.4 <!-- claim: k1_refit_not_fitted_panels --> and 1.68 <!-- claim: k2_refit_not_fitted_panels -->. The Kozeny–Carman equation, which has no inertial term, is within
@@ -62,8 +62,7 @@ is not.
 **The refit is not circular.** Ergun's constants were least-squares fitted to
 his own runs and to data he had presented earlier; of Figure 7 only the
 72 <!-- claim: n_markers_fitted_panel --> markers of the top panel belong to that set. The other 172 <!-- claim: n_markers_not_fitted_panels --> are an
-independent test. For Morcom this follows from the paper's list of fitted
-materials; for Burke & Plummer it is our reading of "also shown" (journal page 92).
+independent test. That they were not fitted is our reading of journal pages 91 and 92: Morcom's tablets, cylinders and nodules are not in the list of fitted materials, and his spheres and Burke & Plummer's data are only "also shown" after the constants are obtained.
 Neither is circular as long as the extraction cannot be reading his drawn line
 instead of his markers. It cannot: detection keys on the enclosed *white
 interior* of an open circle, a line has none, and the half of the top panel that
@@ -92,7 +91,7 @@ N_Re = Re_dp = G dₚ / μ.
 | the line he calls "Kozeny–Carman" | f_v = 149.2 ± 0.5, i.e. 0.995 <!-- claim: kozeny_carman_line_over_k1 --> of his 150, not Carman's 180 (0.829 <!-- claim: kozeny_carman_line_over_carman -->) |
 | Kozeny–Carman vs Ergun | +7.5 % <!-- claim: kc_vs_ergun_x10 --> at x = 10, -44.6 % <!-- claim: kc_vs_ergun_x100 --> at 100, -90.5 % <!-- claim: kc_vs_ergun_x1000 --> at 1000; +20 % <!-- claim: kc_vs_ergun_creeping --> as x → 0 |
 | Eisfeld (spheres, no wall) vs Ergun | +2.7 % <!-- claim: eis_viscous_vs_ergun --> viscous, **-24.5 % <!-- claim: eis_inertial_vs_ergun --> inertial** |
-| the same at D/dₚ = 10 | +26.7 % <!-- claim: eis_r10_viscous_vs_ergun --> viscous, -18.3 % <!-- claim: eis_r10_inertial_vs_ergun --> inertial |
+| the same at D/dₚ = 10 and the voidage of the worked examples | +26.7 % <!-- claim: eis_r10_viscous_vs_ergun --> viscous, -18.3 % <!-- claim: eis_r10_inertial_vs_ergun --> inertial |
 | the same for Eisfeld's cylinders, no wall | +26.7 % <!-- claim: eis_cyl_viscous_vs_ergun --> viscous, -3.6 % <!-- claim: eis_cyl_inertial_vs_ergun --> inertial |
 | Ergun's σ in Eisfeld & Schnitzlein's definition | 6.9 % <!-- claim: ergun_sigma_eisfeld_def --> on Figure 7; they find 19.1 % <!-- claim: sigma_ergun_other_labs --> on their spheres and 19.8 % <!-- claim: sigma_ergun_all_shapes --> on all shapes |
 | Eisfeld at D/dₚ = 5, vs Ergun | +46.0 % <!-- claim: eis_r5_vs_ergun_x10 --> on f_v at x = 10, -11.2 % <!-- claim: eis_r5_vs_ergun_x1000 --> at x = 1000 |
@@ -104,7 +103,7 @@ N_Re = Re_dp = G dₚ / μ.
 - 2026-12-22: said that "Ergun's constants were least-squares fitted to these very points".
   Only the 72 <!-- claim: n_markers_fitted_panel --> markers of his own runs belong to the data the paper says it fitted.
   The 172 <!-- claim: n_markers_not_fitted_panels --> of Burke & Plummer and Morcom were added to the figure after the fit
-  (journal pages 91 and 92; for Burke & Plummer this is our reading of the text), so
+  (journal pages 91 and 92; this is our reading of the text), so
   they test the constants.
 - 2026-12-22: called Eisfeld & Schnitzlein's rms for Ergun's equation "the honest error bar to
   carry into a design", gave it as their value over all 2391 points from other laboratories, and
@@ -163,3 +162,6 @@ EOF
 The extraction itself is not in this directory: it needs the source scan, which
 must never enter the repository. The method is described in full in the dataset
 sidecars, in enough detail to reproduce from the PDF.
+- 2026-12-22: said that Ergun and Eisfeld & Schnitzlein, "the two most-used correlations in the field", disagree about "the turbulent constant, not the famous 150". That holds only for spheres in a bed without walls; at D/dₚ = 10 and for cylinders the viscous constants differ by a quarter as well. "Most-used" had no source.
+- 2026-12-22: said that Ergun dropped "exactly that range" from Burke & Plummer's data, and read the scatter of Morcom's panel as a wall effect. Ergun's cut is at ten particle diameters; the nodules, at 10.6 <!-- claim: morcom_noncyl_Dp_max -->, are above it and scatter most.
+- 2026-12-22: called the level of the "Kozeny–Carman" line in Figure 6 a "correction to the folklore". Ergun himself says that the figure shows the asymptotes of his curve (journal page 92).

@@ -475,8 +475,8 @@ models:
     description: >
       Ergun's equation for the pressure drop of a packed bed, with its constants 150
       (viscous) and 1.75 (inertial), describes 172 measurements by Burke & Plummer
-      and by Morcom to 8.1 % rms, up to a particle Reynolds number over solid
-      fraction of 1820, although by our reading of the 1952 paper it was not fitted
+      and by Morcom to 8.1 % rms, for a particle Reynolds number over solid
+      fraction between 7.4 and 1820, although by our reading of the 1952 paper it was not fitted
       to them. The markers are recovered from Ergun's Figure 7, together with 72 of
       his own runs, and refitting the two constants to the 172 gives 152.4 and 1.68.
       Kozeny-Carman, Darcy-Forchheimer and the Eisfeld-Schnitzlein wall correction

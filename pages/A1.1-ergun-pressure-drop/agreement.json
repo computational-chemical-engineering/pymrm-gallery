@@ -55,6 +55,25 @@
       "value": 1820.2095,
       "rtol": 0.05
     },
+    "not_fitted_panels_x_min": {
+      "kind": "value",
+      "value": 7.4496,
+      "rtol": 0.005
+    },
+    "n_not_fitted_above_600": {
+      "kind": "exact",
+      "value": 23
+    },
+    "ergun_bias_above_600": {
+      "kind": "value",
+      "value": 0.0741628890217848,
+      "rtol": 0.05
+    },
+    "ergun_rms_above_600": {
+      "kind": "value",
+      "value": 0.12003826097539831,
+      "rtol": 0.05
+    },
     "ergun_rms_burke_plummer": {
       "kind": "value",
       "value": 0.05099530365988048,
@@ -552,6 +571,9 @@
     "not_fitted_panels_x_max": [
       "1820"
     ],
+    "not_fitted_panels_x_min": [
+      "7.4"
+    ],
     "eis_viscous_vs_ergun": [
       "2.7 %"
     ],
@@ -613,6 +635,18 @@
     ],
     "not_fitted_panels_x_max": [
       "Ergun's own runs read in place of the two other panels"
+    ],
+    "not_fitted_panels_x_min": [
+      "Morcom's panel read in place of the two panels"
+    ],
+    "n_not_fitted_above_600": [
+      "threshold 100 in place of 600"
+    ],
+    "ergun_bias_above_600": [
+      "Ergun's k2 = 1.5 in place of 1.75"
+    ],
+    "ergun_rms_above_600": [
+      "Ergun's k2 = 2 in place of 1.75"
     ],
     "ergun_rms_burke_plummer": [
       "Ergun's k2 = 2 in place of 1.75"

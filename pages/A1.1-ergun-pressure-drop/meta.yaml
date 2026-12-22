@@ -41,8 +41,8 @@ validation:
 
 adds: >
   Ergun's equation, with its constants 150 (viscous) and 1.75 (inertial),
-  describes 172 measurements by Burke & Plummer and by Morcom to 8.1 % rms, up to
-  N_Re/(1-eps) = 1820, although by our reading of the paper it was not fitted to
+  describes 172 measurements by Burke & Plummer and by Morcom to 8.1 % rms, for
+  N_Re/(1-eps) between 7.4 and 1820, although by our reading of the paper it was not fitted to
   them. The paper has no tables; this page recovers 244 markers of its Figure 7, of
   which the 72 of Ergun's own runs belong to the data he fitted. Refitting the
   constants to the other 172 gives 152.4 and 1.68.
