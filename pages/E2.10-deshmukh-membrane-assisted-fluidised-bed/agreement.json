@@ -661,7 +661,7 @@
       "value": 0.5674315826013969,
       "min": 0.5,
       "basis": "chosen",
-      "note": "part of the nitrogen gain that disappears at equal bubble size, smallest of nine conditions and two readings"
+      "note": "part of the nitrogen gain that disappears when the total feed velocity is used in the bubble formulas, smallest of nine conditions and two readings"
     },
     "n2_bubble_part_max": {
       "kind": "value",

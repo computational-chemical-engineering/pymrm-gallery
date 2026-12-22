@@ -5497,10 +5497,10 @@ models:
       to the conversions. The page solves the printed balances, kinetics and closures as one coupled system, compares them with
       the paper's drawn curves and measured points (digitised), and separates the effect of the staged gas from that of the
       fitted step in the factor. At fixed total feed and one bubble diameter factor the computed effect on the formaldehyde yield depends
-      on the oxygen fraction of the membrane gas, which the paper does not print: it is a gain for staged nitrogen, mostly through
-      the smaller bubbles that the closures give at the lower gas velocity, and a loss for staged air at the paper's feed.
-      The loss goes with a shortage of oxygen in the lower emulsion. With the distributor gas held instead of the total feed the
-      order reverses. The authors stage the oxygen for safety and for yield.
+      on the oxygen fraction of the membrane gas, which the paper does not print. At the paper's feed, staged nitrogen gives a gain and
+      staged air gives a loss. Most of the nitrogen gain disappears when the bubble diameter is evaluated at the total feed velocity.
+      The loss goes with a shortage of oxygen in the lower emulsion. With the distributor oxygen fraction held instead of the overall
+      oxygen fraction the order reverses. The authors stage the oxygen for safety and for yield.
     section: E
     status: planned
     tier: T2
