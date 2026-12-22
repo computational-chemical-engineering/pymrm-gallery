@@ -33,7 +33,7 @@ origin_not_consulted:
     note: "Not on disk; the paper refers to it for more detailed information."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 130
+runtime_seconds: 116
 datasets:
   - achenbach-1994-tables.csv
   - achenbach-1994-maps.csv
@@ -52,13 +52,17 @@ adds: >
   checks observed_orders, check_jacobian and find_roots. The map readings and table balances use SciPy.
 
 agreement: >
-  At the page's base inputs the co- and counter-flow rows of Table 2 are met inside the page's windows for voltage,
-  temperatures and current spread. Most cases of the scan over the unprinted inputs leave a window; the voltage order
-  and the most even current in co-flow hold in all of them. The printed co-flow gradient is not met. The values are
-  printed on the page and checked by CI.
+  The co- and counter-flow rows of Table 2 are computed without using their numbers. At the page's base inputs they
+  agree inside the page's windows for voltage, temperatures and current spread. Most cases of the scan over the unprinted
+  inputs leave a window; the voltage order and the most even current in co-flow hold in all of them. A constant ohmic
+  resistance set on the cross-flow voltage fits the co-flow row better than the law read off the maps, and the
+  counter-flow voltage and the cross-flow maps worse. The printed gradients are not met: the rebuilt cell is above the
+  table in counter-flow, where the unprinted inputs decide it, and far below it in co-flow, where the paper's own map is
+  also far below. The values are printed on the page and checked by CI.
 
 caveats: >
   The paper prints no ohmic resistance, heat transfer coefficients or in-plane conductivity. The ohmic law and the area
-  factor are read off its figures, one conduction number is set on its cross-flow row, and the rest is CHOSEN. The rows
-  called predictions were known while the inputs were chosen. All reference data are the paper's own simulation; there
+  factor are read off its figures, one conduction number is set on its cross-flow row, and the rest is CHOSEN.
+  The co- and counter-flow rows were known while the inputs were chosen, so their agreement at the base inputs shows
+  consistency. All reference data are the paper's own simulation; there
   is no measured cell. Only 300 mA/cm2 is treated.

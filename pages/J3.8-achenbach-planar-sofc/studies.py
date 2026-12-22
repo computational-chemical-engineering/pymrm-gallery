@@ -13,7 +13,7 @@ from pymrm import checks
 import model as M
 
 FIG = {"cross": "3a", "co": "3c", "counter": "3b"}      # isotherm panels
-PREDICTED = ("co", "counter")
+COMPARED = ("co", "counter")                            # rows whose numbers are not used as input
 TEMPS = ("Tsmax", "Tsmin", "Taout")
 WINDOW = {"U": 5.0, "T": 5.0, "dj": 10.0}               # mV, degC, %
 SCAN = [("base", {})] + [
@@ -22,17 +22,21 @@ SCAN = [("base", {})] + [
     (f"a_f {v:g}", dict(a_f=v)) for v in (300.0, 1200.0)] + [
     (f"a_a {v:g}", dict(a_a=v)) for v in (100.0, 400.0)] + [
     (f"a_a {a:g}, ld {v:g}", dict(a_a=a, ld=v)) for v in (0.004, 0.0125) for a in (100.0, 400.0)]
+FREEZE_AT = (900.0, 941.0, 964.0, 983.0, 1000.0)        # degC, CHOSEN
+RESET = [(f"aa{v:g}", dict(a_a=v)) for v in (100.0, 146.0, 251.0, 400.0)] + [
+    ("fr0p4", dict(f_r=0.4)), ("fr1", dict(f_r=1.0))]
 
 
 @dataclass
 class Context:
-    """Thermodynamics, digitised maps, printed tables and the solver with its solutions."""
+    """Thermodynamics, digitised maps, printed tables, the solver with its solutions, check rows."""
 
     th: M.Thermo
     maps: M.Maps
     t1: dict
     t2: dict
     run: M.Runner
+    ref: dict
 
 
 def printed_tables(frame):
@@ -71,7 +75,11 @@ def law(ctx, cfg=M.BASE, U=0.682, xs=M.X_POINTS):
     """Claim C5: the ohmic law read off the cross-flow maps."""
     s = M.read_law(ctx.th, cfg, ctx.maps, xs, U)
     dev = np.abs(s["loo"] - [s["R_o"], s["E_o"]]).max(axis=0)
-    return {"law": s, "c5_Ro": s["R_o"], "c5_Eo": s["E_o"], "c5_rms": s["rms"], "c5_max": s["max_dev"],
+    p = np.vstack(list(s["points"].values()))
+    low = p[:, 0] < np.median(p[:, 0])
+    three, rms3 = M.fit_law_with_constant(p)
+    return {"c5_rms_const": p[:, 1].std(), "c5_E_low": M.fit_law(p[low])[0][1], "c5_E_high": M.fit_law(p[~low])[0][1],
+            "c5_rms3": rms3, "c5_E3": three[2], "law": s, "c5_Ro": s["R_o"], "c5_Eo": s["E_o"], "c5_rms": s["rms"], "c5_max": s["max_dev"],
             "c5_points": s["n"], "c5_loo_Ro": dev[0], "c5_loo_Eo": dev[1]}
 
 
@@ -112,6 +120,13 @@ def gradient_order(g):
     return " > ".join(rank), min(g[a] / g[b] - 1 for a, b in zip(rank[:-1], rank[1:]))
 
 
+def route_gap(ctx, r):
+    """Largest differences of the cells ``r`` from the collocation rows: mV, degC and, in co-flow, mA/cm2."""
+    gap = lambda f, k: abs(r[f][k] - ctx.ref[f"{f}_{k}"])
+    return {"rt_U": 1e3 * max(gap(f, "U") for f in M.FLOWS), "rt_T": max(gap(f, k) for f in M.FLOWS for k in TEMPS),
+            "rt_co_dj": gap("co", "dj")}
+
+
 def cells(ctx, cfg=M.BASE, fine=2):
     """Claims C7 (cell), C8 to C10, C12 and C14, and the numbers of the three cells."""
     r = {f: ctx.run.limit(cfg, f, fine) for f in M.FLOWS}
@@ -119,11 +134,12 @@ def cells(ctx, cfg=M.BASE, fine=2):
     for f in M.FLOWS:
         out.update({f"v_{f}_{k}": r[f][k] for k in ("U", *TEMPS, "grad", "dj")})
         out[f"c12_{f}"] = isotherm_rms(ctx, cfg, f, fine)
-    for f in PREDICTED:
+    for f in COMPARED:
         d = out["dev"][f]
         out[f"c8_{f}"], out[f"c10_{f}"] = d["U"], d["dj"]
         out.update({f"c9_{f}_{k}": d[k] for k in TEMPS})
     out["c7_left_cell"] = r["cross"]["CH4_15mm"]
+    out.update(route_gap(ctx, r))
     out["c14_order"], out["c14_margin"] = gradient_order({f: r[f]["grad"] for f in M.FLOWS})
     out["n_iso"] = {f: len(ctx.maps.isotherms(FIG[f])) for f in M.FLOWS}
     return out
@@ -132,14 +148,18 @@ def cells(ctx, cfg=M.BASE, fine=2):
 def map_gradient(ctx, width_cm=13.0):
     """Claim C11 (map): steepest spacing of the isotherms of Fig. 3(c) on two lines.
 
-    ``counter_map`` is the same for Fig. 3(b), with its range over the reading error.
+    ``counter_map`` is the closest pair of isotherms at the fuel inlet of Fig. 3(b), with its range over the
+    reading error, and ``g_counter_map30`` the gradient over the 30 degC from 1010 to 1040 degC there.
     """
     v = [ctx.maps.steepest("3c", y, width_cm) for y in (7.8, 5.2)]
     raw = ctx.maps.raw["3b", 7.8]
-    x, step = raw[:, 0], np.abs(np.diff(raw[:, 1]))
+    x, step = raw[:, 0] * width_cm / 13.0, np.abs(np.diff(raw[:, 1]))
     i = int(np.argmax(step / np.diff(x)))
     d = x[i + 1] - x[i]                                  # cm; each crossing is read to 0.02 cm
-    return {"map_gradients": v, "c11_map": max(v),
+    if list(raw[i:i + 4, 1]) != [1010, 1020, 1030, 1040]:
+        raise RuntimeError("the closest isotherms of Fig. 3(b) are not the ones at the fuel inlet")
+    return {"map_gradients": v, "c11_map": max(v), "g_counter_map30": 30 / (10 * (x[i + 3] - x[i])),
+            "counter_steps": step[i:i + 3] / (10 * np.diff(x)[i:i + 3]),
             "counter_map": tuple(step[i] / (10 * s) for s in (d, d + 0.04, d - 0.04))}
 
 
@@ -150,23 +170,36 @@ def energy(ctx, printed_inlet=False):
 
 
 # --------------------------------------------------------------------------- R5
-def frozen(ctx, which="all"):
+def frozen(ctx, which="all", T_C=1000.0):
     """Claim C15: spread of the three voltages with temperature-independent rate constants, mV."""
-    U = {f: ctx.run.limit(M.frozen(M.BASE, which), f)["U"] for f in M.FLOWS}
+    U = {f: ctx.run.limit(M.frozen(M.BASE, which, T_C), f)["U"] for f in M.FLOWS}
     return {"frozen": U, "c15_spread": 1e3 * (max(U.values()) - min(U.values()))}
+
+
+def freeze_range(ctx, which="all", partial="ohmic", temps=FREEZE_AT):
+    """All resistances frozen at each temperature of ``temps``, and only the ohmic one at 1000 degC.
+
+    ``fz_lead`` is the largest lead of counter-flow over the better of the two others, mV.
+    """
+    rows = {T: frozen(ctx, which, T) for T in temps}
+    U = [r["frozen"] for r in rows.values()]
+    part = frozen(ctx, partial)
+    return {"freeze": rows, "freeze_ohmic": part["frozen"], "fz_ohmic": part["c15_spread"],
+            "fz_lead": 1e3 * max(u["counter"] - max(u["co"], u["cross"]) for u in U),
+            **{f"fz_{T:.0f}": rows[T]["c15_spread"] for T in (900.0, 941.0)}}
 
 
 def mean_temperature(ctx, key="Tsmean"):
     """Claim C16: gain of counter- over co-flow in isothermal cells at each cell's own temperature."""
-    r = {f: ctx.run.limit(M.BASE, f, 2) for f in PREDICTED}
-    U = {f: M.isothermal_voltage(ctx.th, M.BASE, r[f][key], f) for f in PREDICTED}
+    r = {f: ctx.run.limit(M.BASE, f, 2) for f in COMPARED}
+    U = {f: M.isothermal_voltage(ctx.th, M.BASE, r[f][key], f) for f in COMPARED}
     gain = r["counter"]["U"] - r["co"]["U"]
     return {"iso_U": U, "gain": gain, "c16_share": (U["counter"] - U["co"]) / gain}
 
 
 # --------------------------------------------------------------------------- R6
 def scan(ctx, extra=(), fine=1):
-    """Claims C11 (cell) and C13 over the scanned cases, and the reach of the prediction windows."""
+    """Claims C11 (cell) and C13 over the scanned cases, the reach of the windows and the range of the gradients."""
     rows = []
     for name, change in [*SCAN, *extra]:
         cfg = change if isinstance(change, M.Config) else replace(M.BASE, **change)
@@ -175,17 +208,39 @@ def scan(ctx, extra=(), fine=1):
                      "dev": {f: deviations(ctx, cfg, f, fine) for f in M.FLOWS}})
     a = np.array([[q[f]["U"] for f in M.FLOWS] for q in rows]) * 1e3
     dj = np.array([[q[f]["dj"] for f in M.FLOWS] for q in rows])
-    size = [max(inside(q["dev"][f]) for f in PREDICTED) for q in rows]
+    size = [max(inside(q["dev"][f]) for f in COMPARED) for q in rows]
     out = {"scan": rows, "c11_cell": max(q["co"]["grad"] for q in rows),
+           "s_co_grad_min": min(q["co"]["grad"] for q in rows),
+           **{f"s_counter_grad_{e.__name__}": e(q["counter"]["grad"] for q in rows) for e in (min, max)},
            "c13_counter_cross": (a[:, 2] - a[:, 0]).min(), "c13_cross_co": (a[:, 0] - a[:, 1]).min(),
            "c13_exceptions": int(np.sum(~((a[:, 2] > a[:, 0]) & (a[:, 0] > a[:, 1])))),
            "c13_dj_exceptions": int(np.sum(dj[:, 1] >= dj[:, [0, 2]].min(axis=1))),
            "size": size, "s_inside": int(np.sum(np.array(size) < 1)), "s_margin": min(abs(v - 1) for v in size)}
-    for f in PREDICTED:
+    for f in COMPARED:
         u, t = [q["dev"][f]["U"] for q in rows], [max(abs(q["dev"][f][k]) for k in TEMPS) for q in rows]
         j = [q["dev"][f]["dj"] for q in rows]
         out.update({f"s_{f}_U_min": min(u), f"s_{f}_U_max": max(u), f"s_{f}_T_worst": max(t),
                     f"s_{f}_dj_min": min(j), f"s_{f}_dj_max": max(j)})
+    return out
+
+
+def reset_scan(ctx, reset=True, T_min=823.0):
+    """Largest miss of the two compared rows, in units of the window, with the conduction number reset.
+
+    ``l`` is set in each case on the printed cross-flow minimum ``T_min``; ``reset=False`` keeps the base value.
+    """
+    out = {"reset": {}}
+    for name, change in RESET:
+        ld = M.BASE.ld
+        if reset:
+            f = lambda v: ctx.run.limit(replace(M.BASE, ld=v, **change), "cross")["Tsmin"] - T_min
+            s = checks.find_roots(f, 0.005, 0.0075, n_scan=2, xtol=2e-6)
+            if len(s["roots"]) != 1 or s["failed"]:
+                raise RuntimeError(f"{name}: {s['message']}")
+            ld = s["roots"][0]
+        d = {f: deviations(ctx, replace(M.BASE, ld=ld, **change), f, 1) for f in COMPARED}
+        out["reset"][name] = {"ld": ld, "dev": d}
+        out[f"rs_{name}"] = max(inside(v) for v in d.values())
     return out
 
 
@@ -210,7 +265,8 @@ def other_law(ctx, E_o=0.0):
     cfg = replace(M.BASE, R_o=R_o, E_o=E_o)
     d = {f: deviations(ctx, cfg, f, 1) for f in M.FLOWS}
     return {"law_cfg": cfg, "law_dev": d, "k_Ro": R_o, "k_counter_U": d["counter"]["U"], "k_co_U": d["co"]["U"],
-            "k_counter_dj": d["counter"]["dj"], "k_iso_co": isotherm_rms(ctx, cfg, "co", 1),
+            "k_counter_dj": d["counter"]["dj"], "k_co_dj": d["co"]["dj"], "k_iso_cross": isotherm_rms(ctx, cfg, "cross", 1),
+            "k_iso_co": isotherm_rms(ctx, cfg, "co", 1),
             "k_iso_counter": isotherm_rms(ctx, cfg, "counter", 1)}
 
 
@@ -224,7 +280,7 @@ def near_tie(ctx, f_r=1.0):
 def one_d(ctx, cfg_page=M.BASE, last_stretch=None):
     """Claims C17 and C18 (1-D): finite volumes on 100, 200, 400 cells against ``solve_bvp``."""
     out = {"one_d": {}}
-    for f in PREDICTED:
+    for f in COMPARED:
         s = [ctx.run.solution(cfg_page, f, k, dims=1) for k in (2, 3)]
         s.append(ctx.run.solution(cfg_page, f, 4, dims=1, stretch=last_stretch))
         v = [q.summary() for q in s]
@@ -244,12 +300,12 @@ def one_d(ctx, cfg_page=M.BASE, last_stretch=None):
     return out
 
 
-def framed_orders(ctx, last_stretch=None):
+def framed_orders(ctx, first_stretch=None):
     """Claim C18 (framed cells): self-convergence order of the voltage over the three grids."""
     out = {}
     for f in M.FLOWS:
-        U = {24: ctx.run.solution(M.BASE, f, 0).U, 48: ctx.run.solution(M.BASE, f, 1).U,
-             96: ctx.run.solution(M.BASE, f, 2, stretch=last_stretch).U}
+        U = {24: ctx.run.solution(M.BASE, f, 0, stretch=first_stretch).U, 48: ctx.run.solution(M.BASE, f, 1).U,
+             96: ctx.run.solution(M.BASE, f, 2).U}
         out[f"c18_{f}"] = checks.observed_orders(U.get, (24, 48, 96))["orders"][0]
     return out
 
@@ -320,5 +376,5 @@ def check_rows(ctx, B):
     V["gain_counter_minus_co_V"] = B["gain"]
     V["share_of_gain_from_mean_T"] = (V["iso_U_counter_9830"] - V["iso_U_co_9411"]) / B["gain"]
     V["const_law_R"] = B["k_Ro"]
-    V.update({f"const_law_U_{f}": ctx.t2[f, "U"] + 1e-3 * B["law_dev"][f]["U"] for f in PREDICTED})
+    V.update({f"const_law_U_{f}": ctx.t2[f, "U"] + 1e-3 * B["law_dev"][f]["U"] for f in COMPARED})
     return V

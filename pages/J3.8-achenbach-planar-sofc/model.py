@@ -71,15 +71,17 @@ BASE = Config()
 EASY = dict(R_o=0.3, E_o=0.0, R_add=0.0, f_r=1.0, ld=0.0125)     # start of the continuation
 
 
-def frozen(cfg, which="all"):
-    """Activation energies set to zero, rate constants at their 1000 degC values.
+def frozen(cfg, which="all", T_C=1000.0):
+    """Activation energies set to zero, rate constants at their values at ``T_C`` degC.
 
     ``which="ohmic"`` freezes the ohmic resistance only.
     """
+    T = T_C + 273.15
+    R_o = cfg.R_o * float(np.exp(cfg.E_o / R * (1 / T - 1 / 1273.15)))
     if which == "ohmic":
-        return replace(cfg, E_o=0.0)
-    arr = lambda E: np.exp(-E / (R * 1273.15))
-    return replace(cfg, E_o=0.0, E_c=0.0, E_A=0.0, k_c=cfg.k_c * arr(cfg.E_c),
+        return replace(cfg, R_o=R_o, E_o=0.0)
+    arr = lambda E: np.exp(-E / (R * T))
+    return replace(cfg, R_o=R_o, E_o=0.0, E_c=0.0, E_A=0.0, k_c=cfg.k_c * arr(cfg.E_c),
                    k_H2=cfg.k_H2 * arr(cfg.E_A), k_CO=cfg.k_CO * arr(cfg.E_A))
 
 
@@ -154,6 +156,19 @@ class Thermo:
     def U_std(self, T):
         """Standard potential of H2 + 1/2 O2 = H2O, V (first term of Eq. 14)."""
         return -(self.g("H2O", T) - self.g("H2", T) - 0.5 * self.g("O2", T)) / (2 * F)
+
+
+class ThermoMemo(Thermo):
+    """Thermo for one evaluation of the pointwise laws: each property once per temperature array."""
+
+    def __init__(self, th):
+        self.rows, self.steps, self.hf, self.seen = th.rows, th.steps, th.hf, {}
+
+    def _pick(self, f, name, T):
+        key = (f, name, id(T))
+        if key not in self.seen:
+            self.seen[key] = (T, super()._pick(f, name, T))      # T is kept, so its id stays unique
+        return self.seen[key][1]
 
 
 # --------------------------------------------------------------------------- pointwise laws
@@ -334,7 +349,7 @@ class Cell:
 
     def pointwise(self, w):
         """Fluxes (0 to 5) and masked sources (6 to 14) in every cell, scaled."""
-        cfg, th, q, E = self.cfg, self.th, self.q, self.E
+        cfg, th, q, E = self.cfg, ThermoMemo(self.th), self.q, self.E
         c, e, Tf, o, Ta, Ts, U = self.physical(w)
         d = local_laws(th, cfg, c, e, Tf, o, Ta, Ts, U)
         n, a, jm = d["n"], self.mask, cfg.j_mean
@@ -785,6 +800,13 @@ def fit_law(points):
     law = lambda T, a, E: a * np.exp(1e3 * E / R * (1 / T - 1 / 1273.15))
     p, _ = curve_fit(law, points[:, 0], points[:, 1], (0.25, 45.0))
     return p, points[:, 1] - law(points[:, 0], *p)
+
+
+def fit_law_with_constant(points):
+    """Least squares of a constant plus the Arrhenius term of :func:`fit_law`: (constant, R_o, E_o), rms."""
+    law = lambda T, c, a, E: c + a * np.exp(1e3 * E / R * (1 / T - 1 / 1273.15))
+    p, _ = curve_fit(law, points[:, 0], points[:, 1], (0.15, 0.1, 90.0), ftol=1e-13, xtol=1e-13)
+    return p, float(np.sqrt(np.mean((points[:, 1] - law(points[:, 0], *p))**2)))
 
 
 def read_law(th, cfg, maps, xs=X_POINTS, U=0.682):

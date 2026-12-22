@@ -177,6 +177,7 @@ def say(text, **v):
 #   and a 3 °C fall between the first drawn isotherm and the edge of the active area (for Eq. 12);
 # - for the balances of R1: a fuel outlet between air outlet and hottest solid in co-flow (1008 to 1013 °C) and
 #   within 10 °C of the coldest solid in counter-flow;
+# - the temperatures at which R5 freezes the resistances;
 # - the ranges of the scan in R6, and every threshold used in a verdict.
 #
 # The windows and thresholds of claims C1 to C19 were fixed from a separate planning calculation before this page was run. The bounds on the
@@ -219,7 +220,8 @@ for f in FILES:
 print(cite_data(load_meta("nist-webbook-shomate.csv", page=SHOMATE)))
 print("crossings per figure:", MAPS.groupby("figure").size().to_dict())
 print("steps removed (J/mol):", ", ".join(f"{k[0]} {v:+.2f} at {k[1]:g} K" for k, v in TH.steps.items() if k[1] < 1500))
-CTX = S.Context(TH, M.Maps(MAPS), T1, T2, M.Runner(TH))
+_tab = load_data(FILES[2], page=PAGE)
+CTX = S.Context(TH, M.Maps(MAPS), T1, T2, M.Runner(TH), dict(zip(_tab.name, _tab.value)))
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -250,7 +252,8 @@ CTX = S.Context(TH, M.Maps(MAPS), T1, T2, M.Runner(TH))
 
 # %%
 STUDIES = (("tables", S.tables), ("law", S.law), ("area", S.area), ("cells", S.cells), ("map gradient", S.map_gradient),
-           ("energy", S.energy), ("frozen", S.frozen), ("mean temperature", S.mean_temperature), ("scan", S.scan),
+           ("energy", S.energy), ("frozen", S.frozen), ("freezing range", S.freeze_range), ("mean temperature", S.mean_temperature), ("scan", S.scan),
+           ("reset scan", S.reset_scan),
            ("constant law", S.other_law), ("f_r = 1", S.near_tie), ("1-D route", S.one_d), ("orders", S.framed_orders),
            ("Jacobian", S.jacobian), ("flips", S.flips))
 B = {}
@@ -270,7 +273,6 @@ CV = S.check_rows(CTX, B)
 with contextlib.redirect_stdout(io.StringIO()):
     CHECK = assert_check_values(CV, page=PAGE)
 TIMES["check rows"] = time.time() - _s
-_tab = load_data("check_values.csv", page=PAGE)
 _worst = max((abs(CHECK[n]) / r, n) for n, r in zip(_tab.name, _tab.rtol))
 print(f"{len(CHECK)} of {len(_tab)} check values reproduced, each within its rtol (largest |deviation|/rtol {_worst[0]:.2f}, {_worst[1]})")
 _c = CTX.run.solution(C0, "cross", 2).cell
@@ -283,23 +285,25 @@ print(f"finest cross-flow grid: field shape {_c.shape}, {6 * _c.N + 1} unknowns;
 
 # %%
 _co, _cn, _cr = (B["dev"][f] for f in ("co", "counter", "cross"))
-_tw = max(abs(B[f"c9_{f}_{k}"]) for f in S.PREDICTED for k in S.TEMPS)
+_tw = max(abs(B[f"c9_{f}_{k}"]) for f in S.COMPARED for k in S.TEMPS)
 _uw = max(abs(B["c8_co"]), abs(B["c8_counter"]))
 _jw = max(abs(B["c10_co"]), abs(B["c10_counter"]))
-_su = max(abs(B[f"s_{f}_U_{e}"]) for f in S.PREDICTED for e in ("min", "max"))
-_st = max(B[f"s_{f}_T_worst"] for f in S.PREDICTED)
-_sj = max(abs(B[f"s_{f}_dj_{e}"]) for f in S.PREDICTED for e in ("min", "max"))
+assert B["s_counter_grad_min"] < T2["counter", "grad"] < B["s_counter_grad_max"] and T2["co", "grad"] > B["c11_cell"]
+assert B["fz_lead"] < 0 and B["fz_ohmic"] > 0.5 * 1e3 * B["gain"]
 say("**The paper never prints the ohmic resistance of its cell, but under Eqs. 9 to 17 its cross-flow maps imply one curve of "
     "temperature: <<R:.3f>> Ω cm² at 1000 °C with <<E:.1f>> kJ/mol (rms residual <<rms:.4f>> Ω cm²). With that law, the printed kinetics, "
-    "a reforming area factor read off the methane map and one conduction number set on the cross-flow row, the rebuilt cell is run in co- and "
-    "counter-flow. At the page's base inputs the largest deviations from the printed voltages, temperatures (solid extremes and air outlet) and current "
-    "spreads are <<u:.1f>> mV, <<t:.1f>> °C and <<j:.1f>> %. No number of those two rows is used, but they were known while the unprinted inputs "
-    "were chosen. The scan of these inputs shows what does not rest on the choice: in all <<n>> cases the voltage order is counter-, cross-, co-flow and "
-    "co-flow has the most even current. The close agreement does rest on it: only <<k>> of the <<n>> cases keep every deviation inside the "
-    "page's windows, and the largest deviations over the scan are <<su:.1f>> mV, <<st:.0f>> °C and <<sj:.0f>> %. In the rebuilt cell the voltage "
-    "order comes from the temperature dependence of the resistances. The printed gradients agree less well: the counter-flow one is <<h:.2f>> °C/mm in Table 2 and "
-    "<<hc:.1f>> in the rebuilt cell, and the co-flow one, <<g:.2f>> in Table 2, is <<gc:.1f>> in the rebuilt cell and <<gm:.1f>> on the paper's own map.**",
-    R=B["c5_Ro"], E=B["c5_Eo"], rms=B["c5_rms"], u=_uw, t=_tw, j=_jw, n=len(B["scan"]), k=B["s_inside"], su=_su, st=_st, sj=_sj,
+    "a reforming area factor read off the methane map and one conduction number set on the cross-flow row, the co- and counter-flow rows are "
+    "computed without using their numbers; at the base inputs they agree with Table 2 within <<u:.1f>> mV, <<t:.1f>> °C (solid extremes and air outlet) and "
+    "<<j:.1f>> % (current spread); over the <<n>> combinations of the unprinted inputs all windows hold together in <<k>>. "
+    "The ohmic law, the conduction number and the area factor were set on the cross-flow case; the other inputs were chosen with all of Table 2 in view. "
+    "What does not rest on the choice: in all <<n>> combinations the voltage order is counter-, cross-, co-flow and co-flow has the most even current. "
+    "A constant resistance fits the co-flow row better (<<ku:+.1f>> mV, <<kj:+.1f>> %, <<ki:.1f>> °C rms on the isotherms) but misses the counter-flow voltage by <<kc:.1f>> mV. "
+    "In the rebuilt cell counter-flow is ahead only when the resistances depend on temperature, and most of its lead comes from the printed electrode laws. "
+    "Two printed gradients are not met. The counter-flow one (<<h:.2f>> °C/mm; cell <<hc:.1f>> at a point) lies inside the scan's <<h1:.1f>> to <<h2:.1f>>, so the unprinted inputs decide it; "
+    "the co-flow one (<<g:.2f>>; cell <<gc:.1f>>, the paper's own map <<gm:.1f>>) lies outside the scan's <<g1:.1f>> to <<g2:.1f>>.**",
+    R=B["c5_Ro"], E=B["c5_Eo"], rms=B["c5_rms"], u=_uw, t=_tw, j=_jw, n=len(B["scan"]), k=B["s_inside"],
+    ku=B["k_co_U"], kj=B["k_co_dj"], ki=B["k_iso_co"], kc=abs(B["k_counter_U"]), h1=B["s_counter_grad_min"], h2=B["s_counter_grad_max"],
+    g1=B["s_co_grad_min"], g2=B["c11_cell"],
     g=T2["co", "grad"], gc=B["v_co_grad"], gm=B["c11_map"], h=T2["counter", "grad"], hc=B["v_counter_grad"])
 
 # %% [markdown]
@@ -309,7 +313,7 @@ say("**The paper never prints the ohmic resistance of its cell, but under Eqs. 9
 
 # %%
 _cl = B["closure"]
-say("- **Inlet gas.** The text gives H₂O/CH₄ = 2.5 after 30 % pre-reforming (p. 337). The printed methane fraction corresponds to <<x:.2f>> %, and at "
+say("- **Inlet gas.** The text gives a mixture of H₂O/CH₄ = 2.5 with 30 % pre-reforming (p. 337); the ratio is the one before pre-reforming (Table 1 has <<w:.2f>> after it). The printed methane fraction corresponds to <<x:.2f>> %, and at "
     "shift equilibrium at 900 °C all five printed fractions follow to <<d:.4f>> % (percentage points), inside half a unit of the last digit.\n"
     "- **Air outlet.** A current of 30 A takes <<a:.3f>> mol/h of air to the outlet by Faraday's law; Table 1 prints <<p:.2f>>. "
     "Complete oxidation of the fuel would give <<b:.3f>>. The printed outlet matches complete oxidation, not the "
@@ -320,7 +324,7 @@ say("- **Inlet gas.** The text gives H₂O/CH₄ = 2.5 after 30 % pre-reforming 
                 + ("meet" if B[f"c3_{f}_gap"] <= 0 else f"miss by {B[f'c3_{f}_gap']:.1f} °C") + " |" for f in M.FLOWS)
     + "\n\nThe co- and counter-flow rows close. The cross-flow row does not: its printed streams, voltage and fuel outlet need an air "
     "outlet near <<c:.1f>> °C.",
-    x=100 * B["extent"], d=B["c1_max_dev"], a=B["air_faraday"], p=T1["outlet", "n_air"], b=B["air_burnt"], c=B["c3_cross_closing"])
+    w=T1["inlet", "H2O"] / T1["inlet", "CH4"], x=100 * B["extent"], d=B["c1_max_dev"], a=B["air_faraday"], p=T1["outlet", "n_air"], b=B["air_burnt"], c=B["c3_cross_closing"])
 say("The cathode law with $p^0$ = 1 bar gives <<r:.4f>> Ω cm² at 1000 °C and 0.21 bar oxygen; the paper prints 0.1 (p. 335). "
     "Power and efficiency in Table 2 are proportional to the voltage at a fixed current, so they add no test.", r=B["c4_Rc"])
 
@@ -351,14 +355,16 @@ ax[1].set(xlabel="stack length (cm)", ylabel="methane flux / inlet", title="Meth
 ax[1].legend(fontsize=7)
 plt.tight_layout()
 plt.show()
-say("<<n>> points on six lines, from <<a:.0f>> to <<b:.0f>> °C, fall on one curve: $R_{OHM}$ = <<R:.4f>> Ω cm² × exp[(<<E:.2f>> kJ/mol/$R$)(1/$T$ - 1/1273.15 K)], "
+say("<<n>> points on six lines, from <<a:.0f>> to <<b:.0f>> °C, follow one curve: $R_{OHM}$ = <<R:.4f>> Ω cm² × exp[(<<E:.2f>> kJ/mol/$R$)(1/$T$ - 1/1273.15 K)], "
     "rms <<r:.4f>> and largest residual <<m:.4f>> Ω cm². Leaving out one line at a time, the largest changes of the two constants are <<dr:.4f>> Ω cm² and "
-    "<<de:.2f>> kJ/mol. The cells use the rounded values 0.243 and 44.5. Below <<a:.0f>> °C the law is extrapolated; the coldest solid of the "
+    "<<de:.2f>> kJ/mol. Fitted separately on the points below and above the median temperature, the activation energy is <<e1:.1f>> and <<e2:.1f>> kJ/mol, "
+    "and a constant plus an Arrhenius term fits a little better (rms <<r3:.4f>> Ω cm², <<e3:.0f>> kJ/mol): the two-parameter form is a description of the points. "
+    "The best constant leaves an rms of <<rc:.4f>> Ω cm². The cells use the rounded values 0.243 and 44.5. Below <<a:.0f>> °C the law is extrapolated; the coldest solid of the "
     "co-flow cell is at <<cold:.0f>> °C.\n\n"
     "This is what the figures imply under Eqs. 9 to 17. It is not the author's input, which the paper does not give; the paper lists "
     "\"temperature-dependent ohmic resistances\" among the features of its model (p. 334) and gives no law.",
     n=_l["n"], a=_all[:, 0].min() - M.T0C, b=_all[:, 0].max() - M.T0C, R=B["c5_Ro"], E=B["c5_Eo"], r=B["c5_rms"], m=B["c5_max"],
-    dr=B["c5_loo_Ro"], de=B["c5_loo_Eo"], cold=B["v_co_Tsmin"])
+    dr=B["c5_loo_Ro"], de=B["c5_loo_Eo"], e1=B["c5_E_low"], e2=B["c5_E_high"], r3=B["c5_rms3"], e3=B["c5_E3"], rc=B["c5_rms_const"], cold=B["v_co_Tsmin"])
 
 # %% [markdown]
 # ### R3. The area on which the reforming rate acts
@@ -378,8 +384,9 @@ say("The two lines give $f_r$ = <<a:.4f>> and <<b:.4f>>, and the larger rms resi
 # ### R4. The three cells against Table 2
 #
 # The cross-flow row is **calibration**: the law is read at its printed voltage, $\ell$ is set on its minimum temperature and
-# $f_r$ on its methane map. The co- and counter-flow rows are **predictions** in the sense that none of their numbers is used. Their printed values were
-# known while the CHOSEN inputs were picked, so R6 matters more than this table.
+# $f_r$ on its methane map. The co- and counter-flow rows are **computed without using any of their numbers**. Their printed
+# values were known while the CHOSEN inputs were picked, and $a_a$ = 200 W/(m² K) lies inside the interval in which the windows
+# hold (R6). The table below therefore shows consistency at the base inputs; R6 says what does not rest on the choice.
 
 # %%
 _q = (("U", "voltage, V", ".3f", ".4f"), ("Tsmax", "highest solid temperature, °C", ".0f", ".1f"),
@@ -408,68 +415,88 @@ say("Colours: solid temperature on the finest grid; circles: contour crossings o
     "**Co- and counter-flow.** Voltage <<u1:+.1f>> and <<u2:+.1f>> mV from the table, the largest of six temperature deviations <<t:.1f>> °C, current spread <<j1:+.1f>> % "
     "and <<j2:+.1f>> %. All ten are inside the page's windows of 5 mV, 5 °C and 10 %. **Cross-flow** is not better, although it is calibrated: "
     "<<u3:+.1f>> mV, <<t3:+.1f>> °C on the maximum and <<t4:+.1f>> °C on the air outlet, the number that R1 finds out of balance.\n\n"
-    "**The counter-flow gradient** has no window: the cell gives <<h:.2f>> °C/mm, <<hp:.0f>> % above the printed <<ht:.2f>>. The closest isotherms of Fig. 3(b) on the line y = 7.8 cm give "
-    "<<m0:.1f>>, or <<m1:.1f>> to <<m2:.1f>> with the reading error of 0.02 cm per crossing.\n\n"
-    "**The co-flow gradient.** Table 2 prints <<g:.2f>> °C/mm. The cell gives <<gc:.2f>>, and the closest isotherms of Fig. 3(c) give <<g1:.2f>> and <<g2:.2f>> on two lines.",
+    "**Gradients.** The paper describes this column of Table 2 only as \"maximum temperature gradients occurring in the solid materials\" (p. 340). It gives no direction and no "
+    "length over which a gradient is taken, and it names a region (steam reforming) for cross-flow only. The page takes the magnitude of the in-plane gradient at a point of the active area.\n\n"
+    "**The counter-flow gradient** has no window: the cell gives <<h:.2f>> °C/mm at a point, <<hp:.0f>> % above the printed <<ht:.2f>>. On Fig. 3(b), line y = 7.8 cm, the steepest stretch lies at the fuel inlet, as in the cell. "
+    "From 1010 to 1040 °C the map gives <<m30:.2f>> (DIGITISED), so on this basis the paper's map agrees with its table. "
+    "A single contour spacing is no basis: the three steps give <<m0:.1f>>, <<n1:.1f>> and <<n2:.1f>>, and the first alone <<m1:.1f>> to <<m2:.1f>> with the reading error of 0.02 cm per crossing. "
+    "Over the scan of R6 the gradient at a point runs from <<h1:.1f>> to <<h2:.1f>>, so the unprinted inputs decide it.\n\n"
+    "**The co-flow gradient.** Table 2 prints <<g:.2f>> °C/mm. The cell gives <<gc:.2f>> (<<z1:.1f>> to <<z2:.1f>> over the scan), and the closest isotherms of Fig. 3(c) give <<g1:.2f>> and <<g2:.2f>> on two lines.",
     a=B["c12_cross"], b=B["c12_co"], c=B["c12_counter"], na=B["n_iso"]["cross"], nb=B["n_iso"]["co"], nc=B["n_iso"]["counter"],
     u1=B["c8_co"], u2=B["c8_counter"], t=_tw, j1=B["c10_co"], j2=B["c10_counter"], u3=_cr["U"], t3=_cr["Tsmax"], t4=_cr["Taout"],
     g=T2["co", "grad"], gc=B["v_co_grad"], g1=B["map_gradients"][0], g2=B["map_gradients"][1],
     h=B["v_counter_grad"], ht=T2["counter", "grad"], hp=100 * (B["v_counter_grad"] / T2["counter", "grad"] - 1),
-    m0=B["counter_map"][0], m1=B["counter_map"][1], m2=B["counter_map"][2])
+    m0=B["counter_map"][0], m1=B["counter_map"][1], m2=B["counter_map"][2], n1=B["counter_steps"][1], n2=B["counter_steps"][2],
+    m30=B["g_counter_map30"],
+    h1=B["s_counter_grad_min"], h2=B["s_counter_grad_max"], z1=B["s_co_grad_min"], z2=B["c11_cell"])
 
 # %%
 _rows = [("read law, 44.5 kJ/mol", B["dev"], (B["c12_co"], B["c12_counter"]))]
 for lab, q in (("constant", B), ("80 kJ/mol", LAW80)):
     _rows.append((f"{lab}, {q['k_Ro']:.4f} Ω cm² set on 0.682 V", q["law_dev"], (q["k_iso_co"], q["k_iso_counter"])))
-display(Markdown("**How much the predictions depend on the ohmic law**\n\n| ohmic law | co: mV | counter: mV | co: spread % | counter: spread % | co: isotherms rms °C | counter: rms °C |\n"
+display(Markdown("**How much the co- and counter-flow rows depend on the ohmic law**\n\n| ohmic law | co: mV | counter: mV | co: spread % | counter: spread % | co: isotherms rms °C | counter: rms °C |\n"
                  "|---|---|---|---|---|---|---|\n" + "\n".join(
                      f"| {n} | {d['co']['U']:+.1f} | {d['counter']['U']:+.1f} | {d['co']['dj']:+.1f} | {d['counter']['dj']:+.1f} | {i[0]:.1f} | {i[1]:.1f} |" for n, d, i in _rows)))
 say("**This limits what the agreement shows.** A constant ohmic resistance, set on the cross-flow voltage alone, fits the co- and counter-flow isotherms "
     "better than the law read off the maps: <<a:.1f>> and <<b:.1f>> °C rms against <<c:.1f>> and <<d:.1f>>. It misses the counter-flow voltage by <<u:.1f>> mV "
-    "and its current spread by <<j:.0f>> %. In co-flow it is closer than the read law on all three scores of the table. So the counter-flow voltage and current "
-    "favour the read law, and the rest of this table does not.",
-    a=B["k_iso_co"], b=B["k_iso_counter"], c=B["c12_co"], d=B["c12_counter"], u=abs(B["k_counter_U"]), j=abs(B["k_counter_dj"]))
-assert all(abs(a) < abs(b) for a, b in ((B["k_co_U"], B["c8_co"]), (B["law_dev"]["co"]["dj"], B["c10_co"]), (B["k_iso_co"], B["c12_co"])))
+    "and its current spread by <<j:.0f>> %. In co-flow it is closer than the read law on all three scores of the table. On the cross-flow maps it is worse: the best constant leaves an rms of "
+    "<<rc:.3f>> Ω cm² on the <<n>> map points against <<rr:.4f>>, and the cell with a constant <<kx:.1f>> °C rms on the cross-flow isotherms against <<cx:.1f>>. The cross-flow maps and the counter-flow "
+    "voltage and current favour the read law; the co-flow voltage and spread and the co- and counter-flow isotherms favour the constant.",
+    a=B["k_iso_co"], b=B["k_iso_counter"], c=B["c12_co"], d=B["c12_counter"], u=abs(B["k_counter_U"]), j=abs(B["k_counter_dj"]),
+    rc=B["c5_rms_const"], n=B["c5_points"], rr=B["c5_rms"], kx=B["k_iso_cross"], cx=B["c12_cross"])
+assert all(abs(a) < abs(b) for a, b in ((B["k_co_U"], B["c8_co"]), (B["law_dev"]["co"]["dj"], B["c10_co"]), (B["k_iso_co"], B["c12_co"]), (B["k_iso_counter"], B["c12_counter"]),
+                                         (B["c12_cross"], B["k_iso_cross"]), (B["c8_counter"], B["k_counter_U"]), (B["c10_counter"], B["k_counter_dj"])))
 
 # %% [markdown]
 # ### R5. Why counter-flow gives the highest voltage
 #
 # The paper explains it by temperature: "Therefore the mean cell temperature is highest and the internal ohmic resistances
 # lowest" (p. 340). Two experiments with the rebuilt cell test this. In the first, all activation energies of the three resistances are set to
-# zero with the rate constants at their 1000 °C values. The factor $T$ in front of Eqs. 9 to 11 stays, so "frozen" means
+# zero with the rate constants at their values at one temperature, which is CHOSEN and therefore varied. The factor $T$ in front of Eqs. 9 to 11 stays, so "frozen" means
 # without the exponential. In the second, each cell is replaced by an isothermal one at its own mean solid temperature.
 
 # %%
-_fz, _oh = B["frozen"], S.frozen(CTX, "ohmic")
-display(Markdown("| voltage, V | cross | co | counter | spread, mV |\n|---|---|---|---|---|\n" + "\n".join(
-    f"| {n} | " + " | ".join(f"{u[f]:.4f}" for f in M.FLOWS) + f" | {1e3 * (max(u.values()) - min(u.values())):.1f} |"
-    for n, u in (("base case", {f: B["cells"][f]["U"] for f in M.FLOWS}), ("ohmic resistance frozen", _oh["frozen"]), ("all three frozen", _fz)))))
-say("With all three resistances frozen the spread falls to <<s:.1f>> mV and counter-flow is no longer ahead of cross-flow. In the rebuilt cell the voltage order therefore comes from "
-    "the temperature dependence of the resistances, not from the fuel and oxygen paths.\n\n"
+_rows = [("base case", {f: B["cells"][f]["U"] for f in M.FLOWS}), ("ohmic resistance frozen at 1000 °C", B["freeze_ohmic"])]
+_rows += [(f"all three frozen at {T:.0f} °C", q["frozen"]) for T, q in B["freeze"].items()]
+_order = lambda u: " > ".join(sorted(u, key=u.get, reverse=True))
+display(Markdown("| voltage, V | cross | co | counter | spread, mV | order |\n|---|---|---|---|---|---|\n" + "\n".join(
+    f"| {n} | " + " | ".join(f"{u[f]:.4f}" for f in M.FLOWS) + f" | {1e3 * (max(u.values()) - min(u.values())):.1f} | {_order(u)} |" for n, u in _rows)))
+_fz = {T: q["frozen"] for T, q in B["freeze"].items()}
+assert all(max(u, key=u.get) == "co" for T, u in _fz.items() if T < 1000) and abs(B["cells"]["co"]["Tsmean"] - 941) < 0.5
+assert _order(B["freeze_ohmic"]) == _order(_rows[0][1])
+say("With all three resistances frozen, the spread and the order depend on the freezing temperature. At 941 °C, the mean of the co-flow cell, the spread is <<s9:.1f>> mV; at 1000 °C it is <<s:.1f>> mV. "
+    "Co-flow is highest at every freezing temperature of the table below 1000 °C. Counter-flow is ahead at none: its voltage stays at least <<w:.1f>> mV behind the best of the other two. With only the ohmic resistance frozen, "
+    "<<o:.1f>> of the <<g:.1f>> mV and the order remain. **In the rebuilt cell counter-flow is ahead only when the resistances depend on temperature, and most of its lead comes from the printed electrode laws.**\n\n"
     "The mean solid temperatures are <<a:.0f>> °C (co) and <<b:.0f>> °C (counter). Isothermal cells at these temperatures give <<h:.0f>> % of the counter-flow gain of <<g:.1f>> mV; "
     "the rest comes from where the hot and cold regions lie.",
-    s=B["c15_spread"], a=B["cells"]["co"]["Tsmean"], b=B["cells"]["counter"]["Tsmean"], h=100 * B["c16_share"], g=1e3 * B["gain"])
+    s=B["c15_spread"], s9=B["fz_941"], w=-B["fz_lead"], o=B["fz_ohmic"], a=B["cells"]["co"]["Tsmean"], b=B["cells"]["counter"]["Tsmean"], h=100 * B["c16_share"], g=1e3 * B["gain"])
 
 # %% [markdown]
 # ### R6. What survives the inputs that the paper does not print
 #
 # The scan covers $a_f$ 300 to 1200, $a_a$ 100 to 400 W/(m² K), $\ell$ 0.004 to 0.0125 W/K and $f_r$ 0.4 to 1, one at a time and at four corners of $a_a$ and $\ell$. The upper end of $\ell$ is a
-# solid slab of about 6.3 mm, the cell pitch read by eye from Fig. 4, with the printed 2 W/(m K) (p. 341). $\ell$ is not reset
-# on the cross-flow minimum in each case.
+# solid slab of about 6.3 mm, the cell pitch read by eye from Fig. 4, with the printed 2 W/(m K) (p. 341). In this scan $\ell$ is not reset
+# on the cross-flow minimum; the last table resets it in each case.
 
 # %%
 print(f"{'case':22s} {'voltage, mV from Table 2':>28s} {'worst |dT|, C':>16s} {'spread, %':>16s} {'co gradient':>12s} {'windows':>8s}")
 print(f"{'':22s} {'cross':>10s}{'co':>9s}{'counter':>9s} {'co':>8s}{'counter':>8s} {'co':>8s}{'counter':>8s} {'C/mm':>12s}")
 for q, z in zip(B["scan"], B["size"]):
     d = q["dev"]
-    tw = [max(abs(d[f][k]) for k in S.TEMPS) for f in S.PREDICTED]
+    tw = [max(abs(d[f][k]) for k in S.TEMPS) for f in S.COMPARED]
     print(f"{q['name']:22s} {d['cross']['U']:10.1f}{d['co']['U']:9.1f}{d['counter']['U']:9.1f} {tw[0]:8.1f}{tw[1]:8.1f} "
           f"{d['co']['dj']:8.1f}{d['counter']['dj']:8.1f} {q['co']['grad']:12.2f} {'inside' if z < 1 else 'left':>8s}")
 print("\nother CHOSEN steps, one at a time:")
 for n, d in ALT.items():
-    tw = [max(abs(d[f][0][k]) for k in S.TEMPS) for f in S.PREDICTED]
+    tw = [max(abs(d[f][0][k]) for k in S.TEMPS) for f in S.COMPARED]
     print(f"{n:44s} U {d['cross'][0]['U']:6.1f}{d['co'][0]['U']:6.1f}{d['counter'][0]['U']:6.1f}  |dT| {tw[0]:4.1f}{tw[1]:5.1f}  "
           f"spread {d['co'][0]['dj']:6.1f}{d['counter'][0]['dj']:5.1f}")
+print("\nconduction number reset on the printed cross-flow minimum of 823 degC in each case (largest miss in units of the window, below 1: all inside):")
+for n, q in B["reset"].items():
+    d = q["dev"]
+    tw = [max(abs(d[f][k]) for k in S.TEMPS) for f in S.COMPARED]
+    print(f"{n.replace('aa', 'a_a ').replace('fr', 'f_r ').replace('p', '.'):10s} l {q['ld']:.4f} W/K  U {d['co']['U']:6.1f}{d['counter']['U']:6.1f}  |dT| {tw[0]:5.1f}{tw[1]:5.1f}  "
+          f"spread {d['co']['dj']:6.1f}{d['counter']['dj']:5.1f}  largest miss {B[f'rs_{n}']:.2f}")
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(10.5, 3.8))
@@ -479,23 +506,26 @@ for i, (f, mk) in enumerate(zip(M.FLOWS, "s^o")):
 ax[0].set_yticks(range(len(B["scan"])), [q["name"] for q in B["scan"]], fontsize=7)
 ax[0].set(xlabel="cell voltage (V)", title="Voltages over the scan (dotted: Table 2)")
 ax[0].legend(fontsize=7, loc="center", bbox_to_anchor=(0.74, 0.5))
-for f, mk, col in zip(S.PREDICTED, "^o", ("C1", "C2")):
+for f, mk, col in zip(S.COMPARED, "^o", ("C1", "C2")):
     ax[1].plot([q["dev"][f]["U"] for q in B["scan"]], [q["dev"][f]["dj"] for q in B["scan"]], mk, color=col, label=f"{f}-flow")
 ax[1].add_patch(plt.Rectangle((-5, -10), 10, 20, fill=False, ls="--", label="page's window"))
-ax[1].set(xlabel="voltage deviation (mV)", ylabel="current spread deviation (%)", title="Predicted rows over the scan")
+ax[1].set(xlabel="voltage deviation (mV)", ylabel="current spread deviation (%)", title="Co- and counter-flow rows over the scan")
 ax[1].legend(fontsize=7)
 plt.tight_layout()
 plt.show()
-_t = B["tie"]
+_t, _rs = B["tie"], list(B["reset"].values())
 say("**What survives.** The voltage order counter > cross > co holds in all <<n>> cases; the smallest steps are <<a:.1f>> mV (counter over cross) and <<b:.1f>> mV (cross over co). Co-flow has the smallest "
     "current spread in all <<n>>. The largest co-flow gradient over the scan is <<g:.2f>> °C/mm.\n\n"
-    "**What does not.** The agreement in R4 rests on the choices. Every deviation of the two predicted rows stays inside the windows in <<k>> of <<n>> cases. Changing only $\\ell$ from the base case, "
+    "**What does not.** The agreement in R4 rests on the choices. Every deviation of the co- and counter-flow rows stays inside the windows in <<k>> of <<n>> cases. Changing only $\\ell$ from the base case, "
     "the co-flow current spread leaves its window below <<l0:.4f>> W/K, the counter-flow minimum above <<l1:.4f>> and the co-flow voltage above <<l2:.4f>>. Changing only $a_a$, the co-flow minimum leaves below <<a1:.0f>> W/(m² K) "
-    "and the co-flow current spread above <<a2:.0f>>. Without the frame the co-flow current spread is <<nf:.0f>> % off. Over the scan the voltage deviates by <<c1:.1f>> to <<c2:+.1f>> mV in co-flow and <<c3:.1f>> to <<c4:+.1f>> mV in counter-flow.\n\n"
+    "and the co-flow current spread above <<a2:.0f>>. With $\\ell$ reset on 823 °C in each case, the largest miss at $a_a$ = 100, 146, 251 and 400 is <<r1:.2f>>, <<r2:.2f>>, <<r3:.2f>> and <<r4:.2f>> windows, so resetting does not widen the interval of $a_a$. Over these four cases and $f_r$ = 0.4 and 1, the co- and counter-flow voltages stay within <<w1:.1f>> and <<w2:.1f>> mV of Table 2, while a temperature misses by up to <<w3:.1f>> °C and a current spread by up to <<w4:.0f>> %. Without the frame the co-flow current spread is <<nf:.0f>> % off. Over the scan the voltage deviates by <<c1:.1f>> to <<c2:+.1f>> mV in co-flow and <<c3:.1f>> to <<c4:+.1f>> mV in counter-flow.\n\n"
     "**Gradient order.** At the base case it is cross <<x:.2f>>, counter <<y:.2f>>, co <<z:.2f>> °C/mm, the order of Table 2. With $f_r$ = 1 cross- and counter-flow nearly tie, <<x1:.2f>> and <<y1:.2f>>. "
     "The page makes no claim on whether cross- or counter-flow has the larger current spread: at $\\ell$ = 0.004 W/K and $a_a$ = 100 W/(m² K) they are <<p1:.0f>> and <<p2:.0f>> mA/cm².",
     n=len(B["scan"]), a=B["c13_counter_cross"], b=B["c13_cross_co"], g=B["c11_cell"], k=B["s_inside"], l0=B["f_ld_co_dj"], l1=B["f_ld_counter_Tsmin"], l2=B["f_ld_co_U"],
     a1=B["f_aa_co_Tsmin"], a2=B["f_aa_co_dj"], nf=abs(ALT["no frame"]["co"][0]["dj"]), c1=B["s_co_U_min"], c2=B["s_co_U_max"], c3=B["s_counter_U_min"], c4=B["s_counter_U_max"],
+    w1=max(abs(q["dev"]["co"]["U"]) for q in _rs), w2=max(abs(q["dev"]["counter"]["U"]) for q in _rs),
+    w3=max(abs(q["dev"][f][k]) for q in _rs for f in S.COMPARED for k in S.TEMPS), w4=max(abs(q["dev"][f]["dj"]) for q in _rs for f in S.COMPARED),
+    r1=B["rs_aa100"], r2=B["rs_aa146"], r3=B["rs_aa251"], r4=B["rs_aa400"],
     x=B["v_cross_grad"], y=B["v_counter_grad"], z=B["v_co_grad"], x1=_t["cross"], y1=_t["counter"],
     p1=B["scan"][10]["cross"]["dj"], p2=B["scan"][10]["counter"]["dj"])
 
@@ -509,7 +539,7 @@ say("**What survives.** The voltage order counter > cross > co holds in all <<n>
 
 # %%
 print("1-D cells without the frame, 100, 200, 400 cells:")
-for f in S.PREDICTED:
+for f in S.COMPARED:
     d = B["one_d"][f]
     print(f"  {f:8s} U {d['U'][0]:.6f} {d['U'][1]:.6f} {d['U'][2]:.6f}, limit {d['limit']['U']:.6f}, solve_bvp {d['bvp']['U']:.6f}; "
           f"order {d['self']:.3f} (three grids), {d['exact'][0]:.3f}, {d['exact'][1]:.3f} (against solve_bvp)")
@@ -519,6 +549,8 @@ for f in M.FLOWS:
     U = [CTX.run.solution(C0, f, k).U for k in range(3)]
     ref = float(_tab.set_index("name").loc[f"{f}_U", "value"])
     print(f"  {f:8s} U {U[0]:.5f} {U[1]:.5f} {U[2]:.5f}, limit {B[f'v_{f}_U']:.5f}, collocation {ref:.5f}; order {B[f'c18_{f}']:.3f} (three grids)")
+print(f"largest differences between the finite volumes and the collocation: voltage {B['rt_U']:.2f} mV, solid extremes and air outlet {B['rt_T']:.2f} degC; "
+      f"co-flow spread {B['v_co_dj']:.1f} against {CTX.ref['co_dj']:.1f} mA/cm2 ({B['c10_co']:+.1f} against {100 * (CTX.ref['co_dj'] / T2['co', 'dj'] - 1):+.1f} % from Table 2)")
 _g = CTX.run.summary(C0, "cross", 0)["Tsmin"] - B["v_cross_Tsmin"]
 print(f"one grid is not enough: on 24x12+2 the cross-flow minimum is {_g:.1f} degC above its extrapolated value")
 print(f"energy: |enthalpy in - out - power| / power below 1e-10 on all nine grids (here {B['c19_energy']:.1e}); an identity of the conservative scheme")
@@ -526,7 +558,7 @@ print(f"Jacobian against central differences, largest relative mismatch below 1e
 
 # %% [markdown]
 # The Jacobian is tested at a state away from the solution. At the solution the methane flux near the outlet is about
-# ten orders of magnitude below its inlet value and whole rows nearly cancel, so a relative test there
+# many orders of magnitude below its inlet value and whole rows nearly cancel, so a relative test there
 # measures round-off and not the Jacobian.
 #
 # The independent route for the framed cells is the collocation in the check table: the same equations, another discretisation. The
@@ -556,14 +588,17 @@ SPEC = [
     ("c5_rms", "bound", W(hi=0.012, note="ohm cm2, DIGITISED")), ("c5_max", "bound", W(hi=0.03, note="ohm cm2, DIGITISED")),
     ("c5_points", "exact", {}),
     ("c5_loo_Ro", "bound", W(hi=0.003, note="ohm cm2, leaving out one line")), ("c5_loo_Eo", "bound", W(hi=2.5, note="kJ/mol, leaving out one line")),
+    ("c5_rms_const", "value", V(1e-3, "ohm cm2", "best constant on the map points")),
+    ("c5_E_low", "value", V(1e-3, "kJ/mol", "map points up to the median temperature")), ("c5_E_high", "value", V(1e-3, "kJ/mol", "map points above it")),
+    ("c5_rms3", "value", V(1e-3, "ohm cm2", "constant plus Arrhenius term")), ("c5_E3", "value", V(1e-3, "kJ/mol", "constant plus Arrhenius term")),
     ("c6_fr_y86", "bound", W(0.50, 0.57, note="area factor, DIGITISED line y = 8.6 cm")),
     ("c6_fr_y96", "bound", W(0.50, 0.57, note="area factor, DIGITISED line y = 9.6 cm")),
     ("c6_rms", "bound", W(hi=0.003, note="label units, larger of two lines")), ("c6_edge", "bound", W(hi=0.005, note="change of f_r for 0 or 10 degC edge fall")),
     ("c7_left_map", "bound", W(lo=0.05, note="fraction of the inlet methane 15 mm from the inlet, smaller of two lines")),
     ("c7_left_cell", "bound", W(lo=0.05, note="the same in the cross-flow cell, mean over the width")),
-    *[(f"c8_{f}", "bound", W(-5.0, 5.0, note="mV from Table 2")) for f in S.PREDICTED],
-    *[(f"c9_{f}_{k}", "bound", W(-5.0, 5.0, note="degC from Table 2")) for f in S.PREDICTED for k in S.TEMPS],
-    *[(f"c10_{f}", "bound", W(-10.0, 10.0, note="% from Table 2")) for f in S.PREDICTED],
+    *[(f"c8_{f}", "bound", W(-5.0, 5.0, note="mV from Table 2")) for f in S.COMPARED],
+    *[(f"c9_{f}_{k}", "bound", W(-5.0, 5.0, note="degC from Table 2")) for f in S.COMPARED for k in S.TEMPS],
+    *[(f"c10_{f}", "bound", W(-10.0, 10.0, note="% from Table 2")) for f in S.COMPARED],
     ("c11_cell", "bound", W(hi=3.0, note="degC/mm, largest co-flow gradient over the 14 scan cases")),
     ("c11_map", "bound", W(hi=2.5, note="degC/mm, DIGITISED Fig. 3(c), steeper of two lines")),
     ("c12_cross", "bound", W(hi=5.0, note="degC rms, DIGITISED Fig. 3(a)")), ("c12_co", "bound", W(hi=8.0, note="degC rms, DIGITISED Fig. 3(c)")),
@@ -572,20 +607,28 @@ SPEC = [
     ("c13_dj_exceptions", "exact", dict(note="scan cases of 14 in which co-flow has not the smallest current spread")),
     ("c13_counter_cross", "bound", W(lo=5.0, note="mV, smallest over the scan")), ("c13_cross_co", "bound", W(lo=5.0, note="mV, smallest over the scan")),
     ("c14_order", "exact", dict(margin=B["c14_margin"], min_margin=0.03, note="base case; margin is the smallest relative step")),
-    ("c15_spread", "bound", W(hi=3.0, note="mV, all three resistances without their exponentials")),
+    ("c15_spread", "bound", W(hi=3.0, note="mV, all three resistances without their exponentials, at their 1000 degC values")),
+    ("fz_lead", "bound", W(hi=0.0, note="mV, largest counter-flow lead with all three frozen at 900, 941, 964, 983 or 1000 degC")),
+    ("fz_900", "value", V(1e-2, "mV")), ("fz_941", "value", V(1e-2, "mV")), ("fz_ohmic", "value", V(1e-2, "mV", "only the ohmic resistance frozen, at 1000 degC")),
     ("c16_share", "bound", W(0.60, 0.75, note="isothermal cells at the mean temperatures, share of the gain")),
-    *[(f"c17_U_{f}", "bound", W(hi=1e-5, note="relative, 200 and 400 cells extrapolated against solve_bvp")) for f in S.PREDICTED],
-    *[(f"c17_T_{f}", "bound", W(hi=0.05, note="degC, the same for the extremes")) for f in S.PREDICTED],
-    *[(f"c18_1d_{f}", "bound", W(0.9, 1.1, "theory", "self-convergence of U, 100 to 400 cells")) for f in S.PREDICTED],
+    *[(f"c17_U_{f}", "bound", W(hi=1e-5, note="relative, 200 and 400 cells extrapolated against solve_bvp")) for f in S.COMPARED],
+    *[(f"c17_T_{f}", "bound", W(hi=0.05, note="degC, the same for the extremes")) for f in S.COMPARED],
+    *[(f"c18_1d_{f}", "bound", W(0.9, 1.1, "theory", "self-convergence of U, 100 to 400 cells")) for f in S.COMPARED],
     *[(f"c18_{f}", "bound", W(0.9, 1.1, "theory", "self-convergence of U on the three framed grids")) for f in FL],
     ("c19_energy", "bound", W(hi=1e-10, basis="identity", note="conservative scheme, solver tolerance")),
     ("j_jacobian", "bound", W(hi=1e-4, basis="tolerance", note="step of NumJac")),
     *[(f"v_{f}_{k}", "value", V(t, u)) for f in FL for k, t, u in (("U", 1e-3, "V"), ("Tsmax", 1e-3, "degC"), ("Tsmin", 1e-3, "degC"),
                                                                    ("Taout", 1e-3, "degC"), ("grad", 2e-2, "degC/mm"), ("dj", 1e-2, "mA/cm2"))],
-    ("s_inside", "exact", dict(margin=B["s_margin"], min_margin=0.03, note="scan cases of 14 with both predicted rows inside all windows")),
-    *[(f"s_{f}_U_{e}", "value", V(2e-2, "mV")) for f in S.PREDICTED for e in ("min", "max")],
-    *[(f"s_{f}_T_worst", "value", V(1e-2, "degC")) for f in S.PREDICTED],
-    *[(f"s_{f}_dj_{e}", "value", V(2e-2, "%")) for f in S.PREDICTED for e in ("min", "max")],
+    ("s_inside", "exact", dict(margin=B["s_margin"], min_margin=0.03, note="scan cases of 14 with the co- and counter-flow rows inside all windows")),
+    *[(f"s_{f}_U_{e}", "value", V(2e-2, "mV")) for f in S.COMPARED for e in ("min", "max")],
+    *[(f"s_{f}_T_worst", "value", V(1e-2, "degC")) for f in S.COMPARED],
+    *[(f"s_{f}_dj_{e}", "value", V(2e-2, "%")) for f in S.COMPARED for e in ("min", "max")],
+    ("s_counter_grad_min", "value", V(2e-2, "degC/mm")), ("s_counter_grad_max", "value", V(2e-2, "degC/mm")), ("s_co_grad_min", "value", V(1e-2, "degC/mm")),
+    ("g_counter_map30", "value", V(1e-3, "degC/mm", "DIGITISED Fig. 3(b), 1010 to 1040 degC")),
+    *[(f"rs_{n}", "value", V(2e-3, "windows", "largest miss, conduction number reset on 823 degC")) for n, _ in S.RESET],
+    ("rt_U", "bound", W(hi=0.2, note="mV, finite volumes against collocation")), ("rt_T", "bound", W(hi=1.0, note="degC, the same")),
+    ("rt_co_dj", "bound", W(hi=2.0, note="mA/cm2, the same, co-flow spread")),
+    ("k_co_U", "value", V(1e-2, "mV")), ("k_co_dj", "value", V(1e-2, "%")), ("k_iso_cross", "value", V(2e-2, "degC")),
     ("k_Ro", "value", V(1e-3, "ohm cm2", "constant ohmic resistance that gives cross-flow 0.682 V")),
     ("k_counter_U", "value", V(1e-2, "mV")), ("k_counter_dj", "value", V(1e-2, "%")),
     ("k_iso_co", "value", V(2e-2, "degC")), ("k_iso_counter", "value", V(2e-2, "degC")),
@@ -643,16 +686,19 @@ ROWS = [  # (label, study with the defect)
     ("a_a = 60 added to the scan", lambda: S.scan(CTX, [("a_a 60", dict(a_a=60.0))])),
     ("two cases beyond the range added to the scan", lambda: S.scan(CTX, [("a", dict(a_a=60.0, ld=0.02)), ("b", dict(a_a=800.0, ld=0.003))])),
     ("a_f = 900 added to the scan", lambda: S.scan(CTX, [("a_f 900", dict(a_f=900.0))])),
+    ("l = 0.02 W/K added to the scan", lambda: S.scan(CTX, [("ld 0.02", dict(ld=0.02))])),
     ("cell with frozen resistances added to the scan", lambda: S.scan(CTX, [("frozen", M.frozen(C0))])),
     ("Fig. 3(c) axis taken as 100 mm wide", lambda: S.map_gradient(CTX, 10.0)),
     ("only the ohmic resistance frozen", lambda: S.frozen(CTX, "ohmic")),
+    ("only the ohmic frozen where all are, and the reverse", lambda: S.freeze_range(CTX, "ohmic", "all", (900.0, 941.0))),
+    ("conduction number not reset", lambda: S.reset_scan(CTX, reset=False)),
     ("isothermal cells at the maximum temperatures", lambda: S.mean_temperature(CTX, "Tsmax")),
     ("a_a = 220 in the finite volumes only", lambda: S.one_d(CTX, replace(C0, a_a=220.0))),
     ("another stretching on the finest grid, 1-D", lambda: S.one_d(CTX, last_stretch=2.5)),
-    ("another stretching on the finest grid, framed", lambda: S.framed_orders(CTX, last_stretch=2.5)),
+    ("another stretching on the coarsest grid, framed", lambda: S.framed_orders(CTX, first_stretch=2.5)),
     ("inlet enthalpy of the printed, not equilibrated, gas", lambda: S.energy(CTX, printed_inlet=True)),
     ("NumJac step 1e-3", lambda: S.jacobian(CTX, 1e-3)),
-    ("alternative law with 80 kJ/mol instead of constant", lambda: LAW80),
+    ("sensitivity: 80 kJ/mol instead of the constant law", lambda: LAW80),
     ("near tie evaluated at f_r = 0.533", lambda: S.near_tie(CTX, C0.f_r)),
 ]
 claims.define_rows([r_ for r_, _ in ROWS])

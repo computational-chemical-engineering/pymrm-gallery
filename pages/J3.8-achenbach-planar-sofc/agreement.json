@@ -111,6 +111,41 @@
       "basis": "chosen",
       "note": "kJ/mol, leaving out one line"
     },
+    "c5_rms_const": {
+      "kind": "value",
+      "value": 0.04455188782299321,
+      "rtol": 0.001,
+      "unit": "ohm cm2",
+      "note": "best constant on the map points"
+    },
+    "c5_E_low": {
+      "kind": "value",
+      "value": 51.0947383238653,
+      "rtol": 0.001,
+      "unit": "kJ/mol",
+      "note": "map points up to the median temperature"
+    },
+    "c5_E_high": {
+      "kind": "value",
+      "value": 37.237266091056995,
+      "rtol": 0.001,
+      "unit": "kJ/mol",
+      "note": "map points above it"
+    },
+    "c5_rms3": {
+      "kind": "value",
+      "value": 0.007633619764704608,
+      "rtol": 0.001,
+      "unit": "ohm cm2",
+      "note": "constant plus Arrhenius term"
+    },
+    "c5_E3": {
+      "kind": "value",
+      "value": 98.93916466785728,
+      "rtol": 0.001,
+      "unit": "kJ/mol",
+      "note": "constant plus Arrhenius term"
+    },
     "c6_fr_y86": {
       "kind": "bound",
       "value": 0.5319358860880825,
@@ -306,7 +341,33 @@
       "value": 1.2728308770089125,
       "max": 3.0,
       "basis": "chosen",
-      "note": "mV, all three resistances without their exponentials"
+      "note": "mV, all three resistances without their exponentials, at their 1000 degC values"
+    },
+    "fz_lead": {
+      "kind": "bound",
+      "value": -0.21180740355208894,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "mV, largest counter-flow lead with all three frozen at 900, 941, 964, 983 or 1000 degC"
+    },
+    "fz_900": {
+      "kind": "value",
+      "value": 15.144035210990726,
+      "rtol": 0.01,
+      "unit": "mV"
+    },
+    "fz_941": {
+      "kind": "value",
+      "value": 7.85114252337793,
+      "rtol": 0.01,
+      "unit": "mV"
+    },
+    "fz_ohmic": {
+      "kind": "value",
+      "value": 26.563680339038665,
+      "rtol": 0.01,
+      "unit": "mV",
+      "note": "only the ohmic resistance frozen, at 1000 degC"
     },
     "c16_share": {
       "kind": "bound",
@@ -511,7 +572,7 @@
       "value": 4,
       "margin": 0.11875931945314733,
       "min_margin": 0.03,
-      "note": "scan cases of 14 with both predicted rows inside all windows"
+      "note": "scan cases of 14 with the co- and counter-flow rows inside all windows"
     },
     "s_co_U_min": {
       "kind": "value",
@@ -572,6 +633,112 @@
       "value": 8.425853463510036,
       "rtol": 0.02,
       "unit": "%"
+    },
+    "s_counter_grad_min": {
+      "kind": "value",
+      "value": 3.740046481642243,
+      "rtol": 0.02,
+      "unit": "degC/mm"
+    },
+    "s_counter_grad_max": {
+      "kind": "value",
+      "value": 8.761259170169204,
+      "rtol": 0.02,
+      "unit": "degC/mm"
+    },
+    "s_co_grad_min": {
+      "kind": "value",
+      "value": 1.9657359562647865,
+      "rtol": 0.01,
+      "unit": "degC/mm"
+    },
+    "g_counter_map30": {
+      "kind": "value",
+      "value": 5.102040816326531,
+      "rtol": 0.001,
+      "unit": "degC/mm",
+      "note": "DIGITISED Fig. 3(b), 1010 to 1040 degC"
+    },
+    "rs_aa100": {
+      "kind": "value",
+      "value": 2.086473851767482,
+      "rtol": 0.002,
+      "unit": "windows",
+      "note": "largest miss, conduction number reset on 823 degC"
+    },
+    "rs_aa146": {
+      "kind": "value",
+      "value": 1.1014653308130165,
+      "rtol": 0.002,
+      "unit": "windows",
+      "note": "largest miss, conduction number reset on 823 degC"
+    },
+    "rs_aa251": {
+      "kind": "value",
+      "value": 1.005340282268531,
+      "rtol": 0.002,
+      "unit": "windows",
+      "note": "largest miss, conduction number reset on 823 degC"
+    },
+    "rs_aa400": {
+      "kind": "value",
+      "value": 1.2047859538819239,
+      "rtol": 0.002,
+      "unit": "windows",
+      "note": "largest miss, conduction number reset on 823 degC"
+    },
+    "rs_fr0p4": {
+      "kind": "value",
+      "value": 0.972963357010429,
+      "rtol": 0.002,
+      "unit": "windows",
+      "note": "largest miss, conduction number reset on 823 degC"
+    },
+    "rs_fr1": {
+      "kind": "value",
+      "value": 2.0791758141055423,
+      "rtol": 0.002,
+      "unit": "windows",
+      "note": "largest miss, conduction number reset on 823 degC"
+    },
+    "rt_U": {
+      "kind": "bound",
+      "value": 0.04270138379092181,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "mV, finite volumes against collocation"
+    },
+    "rt_T": {
+      "kind": "bound",
+      "value": 0.26448356729974876,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "degC, the same"
+    },
+    "rt_co_dj": {
+      "kind": "bound",
+      "value": 1.5276087012900632,
+      "max": 2.0,
+      "basis": "chosen",
+      "note": "mA/cm2, the same, co-flow spread"
+    },
+    "k_co_U": {
+      "kind": "value",
+      "value": 0.5111970223729001,
+      "rtol": 0.01,
+      "unit": "mV"
+    },
+    "k_co_dj": {
+      "kind": "value",
+      "value": 7.1800689899023995,
+      "rtol": 0.01,
+      "unit": "%"
+    },
+    "k_iso_cross": {
+      "kind": "value",
+      "value": 8.790302453736322,
+      "rtol": 0.02,
+      "unit": "degC"
     },
     "k_Ro": {
       "kind": "value",
@@ -669,6 +836,31 @@
     ],
     "c5_loo_Eo": [
       "maps read with U = 0.650 V"
+    ],
+    "c5_rms_const": [
+      "maps read with U = 0.700 V",
+      "maps read with U = 0.650 V",
+      "map points every 0.8 cm from the inlet edge"
+    ],
+    "c5_E_low": [
+      "maps read with U = 0.700 V",
+      "maps read with U = 0.650 V",
+      "map points every 0.8 cm from the inlet edge"
+    ],
+    "c5_E_high": [
+      "maps read with U = 0.700 V",
+      "maps read with U = 0.650 V",
+      "map points every 0.8 cm from the inlet edge"
+    ],
+    "c5_rms3": [
+      "maps read with U = 0.700 V",
+      "maps read with U = 0.650 V",
+      "map points every 0.8 cm from the inlet edge"
+    ],
+    "c5_E3": [
+      "maps read with U = 0.700 V",
+      "maps read with U = 0.650 V",
+      "map points every 0.8 cm from the inlet edge"
     ],
     "c6_fr_y86": [
       "reforming on the whole area on the map",
@@ -855,6 +1047,29 @@
       "80 kJ/mol ohmic law, set on cross-flow",
       "ohmic resistance 15 % higher"
     ],
+    "rt_U": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC",
+      "ohmic resistance 15 % higher"
+    ],
+    "rt_T": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "E_CH4 = 164 kJ/mol, same rate at 1000 degC",
+      "ohmic resistance 15 % higher"
+    ],
+    "rt_co_dj": [
+      "air ratio 5 instead of 7",
+      "reforming on the whole area in the cell",
+      "constant ohmic resistance, set on cross-flow",
+      "80 kJ/mol ohmic law, set on cross-flow",
+      "ohmic resistance 15 % higher"
+    ],
     "c11_cell": [
       "a_a = 60 added to the scan"
     ],
@@ -878,6 +1093,7 @@
     ],
     "s_co_U_max": [
       "two cases beyond the range added to the scan",
+      "l = 0.02 W/K added to the scan",
       "cell with frozen resistances added to the scan"
     ],
     "s_counter_U_min": [
@@ -886,14 +1102,17 @@
     "s_counter_U_max": [
       "a_a = 60 added to the scan",
       "two cases beyond the range added to the scan",
+      "l = 0.02 W/K added to the scan",
       "cell with frozen resistances added to the scan"
     ],
     "s_co_T_worst": [
       "a_a = 60 added to the scan",
-      "two cases beyond the range added to the scan"
+      "two cases beyond the range added to the scan",
+      "l = 0.02 W/K added to the scan"
     ],
     "s_counter_T_worst": [
-      "two cases beyond the range added to the scan"
+      "two cases beyond the range added to the scan",
+      "l = 0.02 W/K added to the scan"
     ],
     "s_co_dj_min": [
       "two cases beyond the range added to the scan"
@@ -901,6 +1120,7 @@
     "s_co_dj_max": [
       "a_a = 60 added to the scan",
       "two cases beyond the range added to the scan",
+      "l = 0.02 W/K added to the scan",
       "cell with frozen resistances added to the scan"
     ],
     "s_counter_dj_min": [
@@ -910,11 +1130,54 @@
     "s_counter_dj_max": [
       "two cases beyond the range added to the scan"
     ],
+    "s_counter_grad_min": [
+      "two cases beyond the range added to the scan",
+      "l = 0.02 W/K added to the scan"
+    ],
+    "s_counter_grad_max": [
+      "two cases beyond the range added to the scan"
+    ],
+    "s_co_grad_min": [
+      "l = 0.02 W/K added to the scan"
+    ],
     "c11_map": [
+      "Fig. 3(c) axis taken as 100 mm wide"
+    ],
+    "g_counter_map30": [
       "Fig. 3(c) axis taken as 100 mm wide"
     ],
     "c15_spread": [
       "only the ohmic resistance frozen"
+    ],
+    "fz_lead": [
+      "only the ohmic frozen where all are, and the reverse"
+    ],
+    "fz_900": [
+      "only the ohmic frozen where all are, and the reverse"
+    ],
+    "fz_941": [
+      "only the ohmic frozen where all are, and the reverse"
+    ],
+    "fz_ohmic": [
+      "only the ohmic frozen where all are, and the reverse"
+    ],
+    "rs_aa100": [
+      "conduction number not reset"
+    ],
+    "rs_aa146": [
+      "conduction number not reset"
+    ],
+    "rs_aa251": [
+      "conduction number not reset"
+    ],
+    "rs_aa400": [
+      "conduction number not reset"
+    ],
+    "rs_fr0p4": [
+      "conduction number not reset"
+    ],
+    "rs_fr1": [
+      "conduction number not reset"
     ],
     "c16_share": [
       "isothermal cells at the maximum temperatures"
@@ -942,13 +1205,13 @@
       "another stretching on the finest grid, 1-D"
     ],
     "c18_cross": [
-      "another stretching on the finest grid, framed"
+      "another stretching on the coarsest grid, framed"
     ],
     "c18_co": [
-      "another stretching on the finest grid, framed"
+      "another stretching on the coarsest grid, framed"
     ],
     "c18_counter": [
-      "another stretching on the finest grid, framed"
+      "another stretching on the coarsest grid, framed"
     ],
     "c19_energy": [
       "inlet enthalpy of the printed, not equilibrated, gas"
@@ -956,27 +1219,36 @@
     "j_jacobian": [
       "NumJac step 1e-3"
     ],
+    "k_co_U": [
+      "sensitivity: 80 kJ/mol instead of the constant law"
+    ],
+    "k_co_dj": [
+      "sensitivity: 80 kJ/mol instead of the constant law"
+    ],
+    "k_iso_cross": [
+      "sensitivity: 80 kJ/mol instead of the constant law"
+    ],
     "k_Ro": [
-      "alternative law with 80 kJ/mol instead of constant"
+      "sensitivity: 80 kJ/mol instead of the constant law"
     ],
     "k_counter_U": [
-      "alternative law with 80 kJ/mol instead of constant"
+      "sensitivity: 80 kJ/mol instead of the constant law"
     ],
     "k_counter_dj": [
-      "alternative law with 80 kJ/mol instead of constant"
+      "sensitivity: 80 kJ/mol instead of the constant law"
     ],
     "k_iso_co": [
-      "alternative law with 80 kJ/mol instead of constant"
+      "sensitivity: 80 kJ/mol instead of the constant law"
     ],
     "k_iso_counter": [
-      "alternative law with 80 kJ/mol instead of constant"
+      "sensitivity: 80 kJ/mol instead of the constant law"
     ],
     "t_ratio": [
       "near tie evaluated at f_r = 0.533"
     ]
   },
   "rows": {
-    "defined": 32,
-    "recorded": 32
+    "defined": 35,
+    "recorded": 35
   }
 }
