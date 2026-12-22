@@ -1,0 +1,37 @@
+dataset_id: billet-1999-fig3-measured
+title: "Fig. 3 of Billet and Schultes (1999): the points labelled Experimental data"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads, not data tables."
+source:
+  authors: ["Billet, R.", "Schultes, M."]
+  year: 1999
+  title: "Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes"
+  container: "Transactions of the Institution of Chemical Engineers 77, Part A, 498-504"
+  doi: 10.1205/026387699526520
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository. The DOI is from Crossref; the paper does not print it.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: "digitised"
+  resolution: "300 ppi; same calibration as the model curves"
+  figure: "Fig. 3, journal page 502 (PDF page 5)"
+  tool: "pdftoppm (native 300 ppi bilevel scan) + the planner's digitise_fig3_axes.py and digitise_fig3_markers.py (numpy, scipy.ndimage), kept in the build notes (gallery-sweep-notes/a39_data/), not in the repository"
+  procedure: "Centroid of the enclosed white area of each open marker (method centroid); markers crossed by a line are read by eye (method hand)."
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: 2026-12-22
+  estimated_error: "+-0.01 in F_V and +-0.03 1/m; hand reads +-0.03 and +-0.05"
+  completeness: "51 markers on three panels"
+conditions: >
+  As billet-1999-fig3-model-curves. The paper does not tabulate these points.
+columns:
+  - {name: panel, unit: "-", description: "a, b or c, from top to bottom"}
+  - {name: FV_sqrtPa, unit: "Pa^0.5", description: "gas capacity factor"}
+  - {name: NTU_per_m, unit: "1/m", description: "transfer units per height"}
+  - {name: method, unit: "-", description: "centroid or hand"}
+use: "Drawn for context (R4); no claim rests on them."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

@@ -1,0 +1,36 @@
+dataset_id: billet-1999-fig4-markers
+title: "Fig. 4 of Billet and Schultes (1999): pressure drop of Raschig Super-Ring No. 2, metal, water/air"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads, not data tables."
+source:
+  authors: ["Billet, R.", "Schultes, M."]
+  year: 1999
+  title: "Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes"
+  container: "Transactions of the Institution of Chemical Engineers 77, Part A, 498-504"
+  doi: 10.1205/026387699526520
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository. The DOI is from Crossref; the paper does not print it.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: "digitised"
+  resolution: "300 ppi; the grid fit has rms 0.4 % in F_V and 0.25 % in pressure drop"
+  figure: "Fig. 4, journal page 502 (PDF page 5)"
+  tool: "pdftoppm (native 300 ppi bilevel scan) + the planner's digitise_fig4_markers.py and digitise_fig4_small_triangles.py (numpy, scipy.ndimage), kept in the build notes (gallery-sweep-notes/a39_data/), not in the repository"
+  procedure: "Log-log axes calibrated by least squares on all printed grid lines; marker centroids by morphological opening (filled markers) or enclosed white area (open markers); series by marker shape."
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: 2026-12-22
+  estimated_error: "about 0.6 % in F_V and 1 % in pressure drop; triangles up to 1.5 % in pressure drop (centroid against marker centre)"
+  completeness: "136 markers, nine liquid loads"
+conditions: >
+  Gas at 6 C, 1 bar, column diameter 0.75 m, packing height 3.0 m, a 98 m2/m3, void fraction 0.98 (caption). The caption does not say that the points are measured, what the drawn lines are, or the liquid temperature.
+columns:
+  - {name: uL_m3_m2_h, unit: "m3/(m2 h)", description: "liquid load, 0 for the dry packing"}
+  - {name: FV_sqrtPa, unit: "Pa^0.5", description: "gas capacity factor"}
+  - {name: dp_Pa_m, unit: "Pa/m", description: "pressure drop per height"}
+use: "DIGITISED READING: scores Eqs. 23 to 30 (R3)."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

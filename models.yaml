@@ -2510,6 +2510,28 @@ models:
       Rocha-Bravo-Fair (A3.10): that comparison is not part of this page; A3.6 and A3.7 are stirred
       tanks and nothing transfers.
 
+  - id: A3.9
+    slug: billet-schultes-packed-column-load-limits
+    title: "Billet and Schultes (1999): packed-column load limits as one film balance"
+    description: >
+      Loading, flooding, holdup, pressure drop and mass transfer of dumped and arranged packings from closed
+      equations and six packing-specific constant columns in Table 2. A film balance solved with pymrm returns the loading and
+      flooding equations: the flooding velocity follows from the film's turning point and, if the gas
+      pressure gradient also acts on the film, from the condition the paper names; the flooding holdup
+      follows from the turning point. The paper prints no derivation, and the page does not say which
+      route the authors took.
+    section: A
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S3, S10]
+    phases: [gas-liquid]
+    pymrm_api: [construct_grad, construct_div, newton, continuation, checks.find_roots, checks.check_jacobian, checks.observed_orders]
+    reference:
+      authors: ["Billet, R.", "Schultes, M."]
+      year: 1999
+      container: "Chemical Engineering Research and Design (Trans. IChemE Part A) 77(6) 498-504"
+      doi: 10.1205/026387699526520
   - id: A3.10
     slug: rocha-bravo-fair-structured-packing-hydraulics
     title: "Rocha, Bravo and Fair (1993): structured-packing hydraulics and its flooding fold"

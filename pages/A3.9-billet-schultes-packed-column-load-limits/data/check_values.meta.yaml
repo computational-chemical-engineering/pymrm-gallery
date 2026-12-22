@@ -1,0 +1,27 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (film, printed equations at a test condition, Table 2 statistics, scores on Figs. 3 and 4)"
+status: complete
+source:
+  authors: ["Billet, R.", "Schultes, M."]
+  year: 1999
+  title: "Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes"
+  container: "Transactions of the Institution of Chemical Engineers 77, Part A, 498-504"
+  doi: 10.1205/026387699526520
+  access: >
+    The equations are those of the paper (pp. 499-504). The film balance behind Eqs. 11, 13, 31 and 36 is the
+    page's own derivation. The values are computed by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script a39_check_values.py (mpmath, numpy and scipy: film by double Gauss-Legendre quadrature at 30 digits, turning point as the zero of a numerical derivative, load limits in closed form at given liquid load, Eq. 13 by its companion matrix; no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "none beyond floating point for the film and the printed equations; the two fitted values are good to 1e-4"
+conditions: >
+  Test condition: Raschig Super-Ring No. 2 metal, air and water at 20 C and 1 bar (CHOSEN properties),
+  22.6 m3/(m2 h), F_V = 3.5 Pa^0.5, column diameter 0.75 m. Film also at W = 1e-4 and 1e-3.
+notes: "97 rows; the script's output, unchanged. The rows of Table 2 and the rows DIG_* use the same algebra as the page on the same CSV files: they guard transcription and arithmetic, not the digitised reads."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations (SI)"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
