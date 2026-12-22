@@ -123,7 +123,7 @@ One case at a time throughout; each committed and pushed before the next began.
 
 | Page | Headline |
 |---|---|
-| `B3.3` Bhatia–Perlmutter | Reduces exactly to the two models it claims to subsume (eq. 40 ≡ published `B3.1` at ω→0, 1.1e-16; Petersen parts at X = 0.7423 against the printed "about 75 %"); **the paper's own least-squares integral contradicts its own sentence** — "this match at m = 1" is m = 0.6639, misfitting 5.34× worse at 1 |
+| `B3.3` Bhatia–Perlmutter | Grain-model integral eq. 40 equals published `B3.1` at ω→0 (1.1e-16), but the random pore model only approximates it (0.0131 in X at best); the other findings are in the page's README |
 | `J4.6` Michaelis–Menten / Briggs–Haldane | The two derivations are **exactly degenerate** — algebraically independent of k₂/k₋₁ at fixed (r_m, K_M), proved symbolically — so NO rate-versus-substrate dataset separates them. The discriminating signal lives in an induction layer ~2e-7 min wide; buying it back costs 18× the enzyme, where the QSSA is itself 89× larger than the effect |
 | `J4.1` Monod | **Contois IS Monod** on any constant-yield batch/PFR run (bijective reparameterisation, residual 0). The model ranking is decided by the DATA REDUCTION, not the data: F = 12.27 one way, 1.44 the other, and a bootstrap with a control convicts the reduction |
 | `J4.2` Andrews | Both Summary claims tested, not illustrated: the batch delay is 94 % lag (but only near his own target — 109 % elsewhere), and the continuous claim is proved with eigenvalues plus an exact bistable window he operates inside without saying so. **Eq. (9) as printed returns the root his own paper calls unstable** |
@@ -498,7 +498,7 @@ structural and now supports nothing.
 | `B2.2` Froment–Bischoff coking | The profile diagnostic gets an amplitude; 3 printed claims corrected | Voorhies exponents 0.38–0.7 provably unreachable by parallel-exponential (≥ 1) |
 | `B3.2` Grain model | The quasi-steady model is **exactly integrable** (not in the paper) | E.P./ℓ = √(6X(θ)), lag Δ = 1/4 + g/30; diffuse zone 0.295 cm from printed constants |
 | `C1.1` LHHW (Hougen & Watson) | A 1946 worksheet error diagnosed: one corrupted Σ(R·p_S) behind 8 rows | ±8.44 % is 16.9 % in rate space; d vs h structurally inseparable at this design |
-| `C1.3` Mars–van Krevelen | **Every number is SO₂**; the aromatic side the mechanism is named for has none | the authors' own discussion disclaims mechanistic proof; converter split 23.6:76.4 vs 23:77 |
+| `C1.3` Mars–van Krevelen | **Every tabulated number is SO₂**; the aromatic rate constants are in figures only | the authors' own discussion disclaims mechanistic proof; converter split 23.6:76.4 vs 23:77 |
 | `C2.10` Froment o-xylene | Hot spots reproduced; the padded bracket unpadded | 2-D runaway 0.008 °C *outside* the paper's bracket — reported, not padded; covers `D3.4` |
 | `H1.9` M–S membrane mixture | Data discriminate decisively between models and agree with neither | Funke +4.3 %, Bakker 3.38×; without exchange terms 31× low |
 
@@ -554,7 +554,7 @@ paper on disk printing it in full with attribution. See `reference_read_from` an
 | `D2.2` Van Welsenaere–Froment runaway | Two criteria for the runaway boundary, swept over the operating plane | 0.054% over all 30 numbers in their Section 6; two independent methods agree to 0.18% |
 | `F3.1` Hatta regimes | Enhancement factor, 3 regimes | 6.3e-3 vs exact; VKH good to 2.1%, DeCoursey to 8.7% |
 | `A2.3` Taylor–Aris dispersion | Homogenisation closure, and when the lumped coefficient becomes defensible | 1.0e-4 vs Eq. 25 at n_r=200, O(h²); Taylor's own capillary run to 0.04% |
-| `J1.5` LDF breakthrough | What the linear-driving-force constant actually is | 6.6e-5 vs the exact series at n_r=400 |
+| `J1.5` Linear driving force | What the linear-driving-force constant actually is | 6.5e-5 vs the exact series at n_r=400 |
 | `F1.4` Krishna–Ellenberger holdup | A correlation with no fluid property in it, against the figure it was fitted to | **experimental** — 13.8% mean deviation, +2.8% bias over 63 digitised points |
 | `H1.7` Wijmans–Baker solution–diffusion | Two constants predict the third — and the figure cannot test the prediction | **experimental** — A and B fitted to 8 points, rejection predicted for the other 4 |
 | `B3.1` Yagi–Kunii shrinking core | The one equation all three textbook regimes come from, plus a map of where they are safe | 6.9e-16 against an independent derivation; all three limits to 2.4e-8 |

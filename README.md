@@ -18,8 +18,8 @@ parallel.
 | `D2.2` Van Welsenaere–Froment runaway criteria | published reference solution — 0.054 % over 30 values (tier 6) |
 | `F3.1` Hatta regimes | exact/reference solutions (provenance tier 6) |
 | `F1.4` Krishna–Ellenberger large-bubble holdup | **experimental** — 13.8 % mean deviation over 63 digitised points |
-| `A2.3` Taylor–Aris dispersion | 1.0e-4 vs Taylor's Eq. 25; his own capillary run to 0.04 % |
-| `J1.5` LDF breakthrough | 6.6e-5 vs the exact series solution (provenance tier 6) |
+| `A2.3` Taylor–Aris dispersion | 1.9e-9 vs Taylor's Eq. 25; his own capillary run to 0.04 % |
+| `J1.5` Linear driving force | 6.5e-5 vs the exact series solution of one sphere (provenance tier 6) |
 | `H1.7` Wijmans–Baker solution–diffusion | **experimental** — two constants fitted to two series predict the third |
 | `B3.1` Yagi–Kunii shrinking core | analytic — 6.9e-16 against an independent derivation of the same equation |
 | `F2.3` Maretto–Krishna FT slurry column | **experimental** — holdup to 5–6 % over 79 digitised points |
