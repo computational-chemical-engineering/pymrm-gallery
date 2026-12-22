@@ -281,8 +281,8 @@ class FuelCell:
         False drops dr/dc from the Jacobian (a break row of the Jacobian check).
     """
 
-    def __init__(self, P=BASE, m=2, layer_flux_porosity=True, wall="face", exact_rate_jacobian=True):
-        self.P, self.m, self.wall, self.exact_rate_jacobian = P, m, wall, exact_rate_jacobian
+    def __init__(self, P=BASE, m=2, layer_flux_porosity=True, wall="face", exact_rate_jacobian=True, tol=1e-7):
+        self.P, self.m, self.wall, self.exact_rate_jacobian, self.tol = P, m, wall, exact_rate_jacobian, tol
         self.na, self.nm, self.nc = na, nm, nc = 30 * m, 15 * m, 40 * m
         self.n = n = na + nm + nc
         self.x_f = x_f = cell_faces(P, m)
@@ -474,7 +474,7 @@ class FuelCell:
         ``start_shift`` multiplies the start by ``1 + start_shift``: a second path to the same state."""
         P, lay = self.P, self.layout
         fun, gas, q0 = self._system(J)
-        sol = newton(fun, (1 + start_shift) * self.guess(J), tol=1e-7, damping="monotone", stagnation=True)
+        sol = newton(fun, (1 + start_shift) * self.guess(J), tol=self.tol, damping="monotone", stagnation=True)
         if not sol.success:
             raise RuntimeError(f"newton failed at J = {J}, m = {self.m}: {sol.message}")
         u, na, nc = sol.x, self.na, self.nc
@@ -556,10 +556,27 @@ def printed_numbers(P=BASE):
     return dict(v, c1_count=sum(o < 1 for o in off), c1_margin=min(abs(1 - o) for o in off))
 
 
+READING_FIG9 = 0.03          # 1e-5 cm/s, reading error of a level of Fig. 9 (sidecar)
+
+
 def fig9_score(velocity, fig9, tag="c2"):
-    """Root mean square and largest gap to the nine levels of Fig. 9, 1e-5 cm/s (DIGITISED)."""
+    """Root mean square, largest gap and count within the reading error, nine levels of Fig. 9, 1e-5 cm/s (DIGITISED)."""
     e = np.array([1e5 * velocity(r.J_A_cm2)[REGION[r.region]] - r.vs_1e5_cm_s for r in fig9.itertuples()])
-    return {f"{tag}_rms": float(np.sqrt(np.mean(e ** 2))), f"{tag}_max": float(np.abs(e).max())}
+    return {f"{tag}_rms": float(np.sqrt(np.mean(e ** 2))), f"{tag}_max": float(np.abs(e).max()),
+            f"{tag}_within": int((np.abs(e) < READING_FIG9).sum()),
+            f"{tag}_within_margin": float(np.min(np.abs(np.abs(e) / READING_FIG9 - 1)))}
+
+
+def fig9_layer_fit(fig9, P=BASE):
+    """Equivalent layer thickness (um of membrane per layer, all current at the outer face) that fits Fig. 9 best.
+
+    Root of the derivative of the mean square gap of ``closed_form(J, P, t, t)`` on [-5, 30] um; also its rms at the
+    page's l_c/eps_m."""
+    def msq(t):
+        return fig9_score(lambda J: closed_form(J, P, t, t), fig9)["c2_rms"] ** 2
+    h = 1e-8
+    t_best = root(lambda t: (msq(t + h) - msq(t - h)) / (2 * h), -5e-4, 3e-3, n_scan=12, xtol=1e-12)
+    return {"c2_best_layer": 1e4 * t_best, "c2_layer_rms": float(np.sqrt(msq(equivalent(P))))}
 
 
 def a11_identity(middle_sign=-1):
@@ -617,9 +634,9 @@ def thick_membrane(edges, P=BASE, layers=2):
     return dict({f"c11_dev_{k}": v for k, v in g.items()}, c11_worst=max(map(abs, g.values())))
 
 
-def corners(P=BASE, layer_porosity=True, leave_out=()):
-    """C7: edges at all corners of the printed half units, with and without the layers."""
-    q = corner_params(P, {k: u for k, u in HALF_UNITS.items() if k not in leave_out})
+def corners(P=BASE, layer_porosity=True, leave_out=(), extra=None):
+    """C7: edges at all corners of the printed half units (plus ``extra`` units), with and without the layers."""
+    q = corner_params(P, {**{k: u for k, u in HALF_UNITS.items() if k not in leave_out}, **(extra or {})})
     a = closed_edges(q)
     b = closed_edges(q, q.l_c / q.eps_m if layer_porosity else q.l_c)
     shift = {k: b[k] / a[k] - 1 for k in a}
@@ -644,6 +661,19 @@ def crossings_against_corners(fig9, P=BASE, layer_porosity=True):
             **{f"fig9_zero_{k}": 1e3 * v for k, v in x.items()}}
 
 
+def pressure_rounding(fig9, P=BASE):
+    """The two chamber pressures, printed as 5 and 3 atm, with half a unit (0.5 atm) added to the corner inputs: the
+    smallest shift of each edge; and the pressure difference (p_minus fixed) at which C8 falls to 2 of 3."""
+    c = corners(P, extra={"p_plus": 0.5, "p_minus": 0.5})
+    x = fig9_crossings(fig9)
+
+    def margin(dp):
+        top = corners(replace(P, p_plus=P.p_minus + dp))["layers"]
+        return min(x[k] / top[k].max() - 1 for k in x)
+    return {**{f"p_largest_{k}": float(v.max()) for k, v in c["shift"].items()}, "p_corners": c["c7_corners"],
+            "c8_flip_dp": root(margin, P.p_plus - P.p_minus, 2.5, n_scan=6, xtol=1e-9)}
+
+
 def layer_pressures(fig8, P=BASE):
     """C9: pressure rise across each catalyst layer, full model and Fig. 8 (DIGITISED), atm."""
     rows = []
@@ -655,14 +685,25 @@ def layer_pressures(fig8, P=BASE):
             "c9_least": min(d), "rows": rows}
 
 
+C10_GAP_MAX, C10_EXCESS_MIN = 0.004, 0.008      # V, CHOSEN: a band edge is read to 2 mV, so a band to at most 4 mV
+
+
 def anode_band(fig4, P=BASE, with_drop=True):
-    """C10: the anode band of Fig. 4 (DIGITISED) against eta_a plus the potential drop of the anode layer, V."""
-    rows = []
+    """C10: the anode band of Fig. 4 (DIGITISED) against eta_a plus the potential drop of the anode layer, V.
+
+    Also the competing reading: the cathode band against -eta_c, the two activation bands together against
+    -eta_c + eta_a, and the whole loss against the page's sum without the drops of both layers."""
+    rows, deficit, pair, total = [], [], [], []
     for r in fig4.itertuples():
         s = full(r.J_A_cm2, P)
-        rows.append((r.J_A_cm2, r.V_below_electrodes - r.V_cell, s["eta_a"], s["V_a"]))
+        cathode, anode = P.U - r.V_below_cathode, r.V_below_electrodes - r.V_cell
+        rows.append((r.J_A_cm2, anode, s["eta_a"], s["V_a"]))
+        deficit.append(-s["eta_c"] - cathode)
+        pair.append(abs(cathode + anode + s["eta_c"] - s["eta_a"]))
+        total.append(abs((P.U - r.V_cell) - (P.U - s["V"] - s["V_a"] - s["V_c"])))
     gap = [abs(b - e - (v if with_drop else 0.0)) for _, b, e, v in rows]
-    return {"c10_gap": max(gap), "c10_excess": min(b - e for _, b, e, _ in rows), "rows": rows}
+    return {"c10_gap": max(gap), "c10_excess": min(b - e for _, b, e, _ in rows), "rows": rows,
+            "fig4_cathode_deficit": min(deficit), "fig4_pair_gap": max(pair), "fig4_total_gap": max(total)}
 
 
 def anode_need(P=BASE, J=0.6):
@@ -689,9 +730,13 @@ def tafel_shift(P=BASE, factor=100.0, J=0.6):
 
 
 def vapour_variation(P=BASE):
-    """C15: relative change of the cathode vapour flux from the chamber to the layer at the limiting current."""
+    """C15: variation of the cathode vapour flux over the diffuser at the limiting current, and what taking it constant
+    does to the three edges of Eq. A-11 (largest relative change)."""
     g = CathodeGas(P)
-    return {"c15_variation": abs(g.vapour(g.A) / g.vapour(g.x_L) - 1)}
+    chamber = closed_edges(P)
+    diffuser = {e: root(lambda J, k=k: closed_form(J, P, vapour="diffuser")[k] * 1e5, 0.05, 0.7, xtol=1e-13) for e, k in EDGES}
+    return {"c15_variation": abs(g.vapour(g.A) / g.vapour(g.x_L) - 1),
+            "c15_edge": max(abs(diffuser[e] / chamber[e] - 1) for e in chamber)}
 
 
 def polarisation(fig3, P=BASE):
@@ -723,13 +768,27 @@ def printed_window(edges, tag, half=25.0):
     return {f"c18_{tag}": sum(x < half for x in d), f"c18_{tag}_margin": min(abs(x / half - 1) for x in d), "off": d}
 
 
-def half_cell_1991(k_phi=1.13e-15, k_p=1.58e-14):
-    """C19: zero membrane flux of the 1991 half cell from its Tables 2 and 3, 2 atm across the membrane, mA/cm2."""
-    P = replace(BASE, k_phi=k_phi, k_p=k_p, mu=3.565e-3)
-    z = {k: 1e3 * P.b * 2.0 / P.l_m * k / P.a for k in (0.07, 0.17)}
-    d = [min(abs(x - 125), abs(x - 175)) / 50 for x in z.values()]
-    return {"c19_outside": sum(not 125 <= x <= 175 for x in z.values()), "c19_margin": min(d),
-            "c19_zero_07": z[0.07], "c19_zero_17": z[0.17]}
+def half_cell_1991(k_phi=1.13e-15, k_p=1.58e-14, allowance=25.0):
+    """C19: the ends of the water-leaves-both-sides range of the 1991 half cell from its Tables 2 to 4, mA/cm2.
+
+    ``c19_zero_*`` is the zero membrane flux with 2 atm across the membrane alone (no diffuser); the ends ``c19_lo_*``
+    and ``c19_up_*`` include the diffuser.
+
+    Lower end: the cathode diffuser starts to give water; upper end: the membrane flux vanishes. 2 atm across the
+    membrane, no anode vapour, both conductivities of the paper. ``c19_both_25`` counts the conductivities
+    (of 2) with both ends within ``allowance`` (CHOSEN, as in C18) of the printed approximate 125 and 175."""
+    ends, alone = {}, {}
+    for kappa in (0.07, 0.17):
+        Q = replace(BASE, kappa=kappa, k_phi=k_phi, k_p=k_p, mu=3.565e-3, k_d=3.03e-12)
+        e = linear_edges(lambda J: closed_form(J, Q, anode_vapour=False))
+        ends[kappa] = (1e3 * e["lo"], 1e3 * e["mem"])
+        alone[kappa] = 1e3 * Q.b * 2.0 / Q.l_m * kappa / Q.a          # 2 atm across the membrane alone, no diffuser
+    gaps = {k: [abs(x - p) for x, p in zip(v, (125.0, 175.0))] for k, v in ends.items()}
+    return {"c19_lo_07": ends[0.07][0], "c19_up_07": ends[0.07][1], "c19_lo_17": ends[0.17][0], "c19_up_17": ends[0.17][1],
+            "c19_zero_07": alone[0.07], "c19_zero_17": alone[0.17],
+            "c19_diffuser_shift": max(abs(ends[k][1] / alone[k] - 1) for k in ends),
+            "c19_both_25": sum(max(g) < allowance for g in gaps.values()),
+            "c19_margin": min(abs(g / allowance - 1) for v in gaps.values() for g in v)}
 
 
 def thickness_for(P=BASE, cost=0.10):
@@ -739,15 +798,31 @@ def thickness_for(P=BASE, cost=0.10):
                                             xtol=1e-14) for k in base}
 
 
-def balances(P=BASE, J=0.4, water_per_electron=0.5):
-    """Water, charge, hydrogen and oxygen over the cell from the face fluxes: largest relative gap (identities)."""
-    s = full(J, P)
+def thickness_for_full(P=BASE, cost=0.10):
+    """R4 in the full model: layer thickness (um of membrane per layer, l_c/eps_m) at which each edge is ``cost`` too high."""
+    base, start = closed_edges(P), thickness_for(P, cost)
+
+    def shift(t, k):
+        layer = 1e-4 * t * P.eps_m                                       # l_c whose l_c/eps_m is t um
+        Q = replace(P, l_a=layer, l_c=layer)
+        edge = root(lambda J: full(float(J), Q)[dict(EDGES)[k]] * 1e5, 0.6 * base[k], 1.02 * base[k], n_scan=4, xtol=1e-9)
+        return edge / base[k] - 1 + cost
+    return {f"r4_full_{k}": root(lambda t, k=k: shift(t, k), 0.8 * start[f"r4_thickness_{k}"], 1.4 * start[f"r4_thickness_{k}"],
+                                 n_scan=4, xtol=1e-5) for k in base}
+
+
+def balances(P=BASE, J=0.4, water_per_electron=0.5, tight=1e-10):
+    """Water, charge, hydrogen and oxygen over the cell from the face fluxes: largest relative gap (identities),
+    at the page's Newton tolerance and at ``tight``."""
     c = cell(P)
     e = J / F / P.rho
-    made = (s["vc"] - s["va"]) / e - s["gas"]["vap"] - P.vapour_a
-    charge = np.abs(s["i"][c.na:c.na + c.nm + 1] / J - 1).max()
-    return {"balance_gap": max(abs(made / water_per_electron - 1), charge,
-                               abs(s["flux_H"][0] - s["flux_H"][-1] - 1), abs(s["flux_O"][0] - s["flux_O"][-1] - 1))}
+
+    def gap(s):
+        made = (s["vc"] - s["va"]) / e - s["gas"]["vap"] - P.vapour_a
+        charge = np.abs(s["i"][c.na:c.na + c.nm + 1] / J - 1).max()
+        return max(abs(made / water_per_electron - 1), charge,
+                   abs(s["flux_H"][0] - s["flux_H"][-1] - 1), abs(s["flux_O"][0] - s["flux_O"][-1] - 1))
+    return {"balance_gap": gap(full(J, P)), "balance_gap_tight": gap(full(J, P, tol=tight))}
 
 
 def regularisation(P=BASE, d=1e-5):
@@ -761,6 +836,17 @@ def jacobian_check(J=0.4, **options):
     return {"jacobian_error": float(check_jacobian(c._system(J)[0], c.guess(J))["max_rel_error"])}
 
 
+def drag_limit(P=BASE, h_cathode=0.0, h_anode=0.0):
+    """Water per proton at zero pressure difference when the diffuser resistances ``h`` (atm s/cm) are as given.
+
+    Both zero: the printed asymptote of very permeable diffusers (Eq. A-11 algebra, vapour flux at the chamber)."""
+    e = 1 / F / P.rho
+    n = CathodeGas(P).vapour(CathodeGas(P).x_L)
+    q = (P.a / P.kappa - P.b * (h_cathode * e * (0.5 + n) - h_anode * e * P.vapour_a) / P.l_m) \
+        / (1 + P.beta + P.eps_w * P.b * (h_cathode + h_anode) / P.l_m)
+    return P.eps_w * q / e
+
+
 def table_values(P=BASE):
     """The printed numbers that are shown with both columns and carry no verdict."""
     w = lambda s, J: 1 + s["va"] / (0.5 * J / F / P.rho)                 # noqa: E731
@@ -770,6 +856,8 @@ def table_values(P=BASE):
             "t_ratio_full": full(0.6, flat)["ratio"],
             "t_share_a11": 100 * w(closed_form(0.4, P), 0.4), "t_share_full": 100 * full(0.4, P)["share"],
             "t_back_a11": closed_form(0.6, P)["p3"] - P.p_plus, "t_back_full": full(0.6, P)["p3"] - P.p_plus,
+            "t_back_full_membrane": full(0.6, P)["p3"] - full(0.6, P)["dp_c"] - P.p_plus,
+            "t_drag_cathode": drag_limit(P, 0.0, P.h),
             "t_J13_a11": z(lambda J: closed_form(J, P)), "t_J13_full": z(lambda J: full(J, P)),
             "t_vapour_c": CathodeGas(P).vapour(CathodeGas(P).x_L)}
 

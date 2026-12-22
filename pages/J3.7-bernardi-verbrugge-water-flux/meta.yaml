@@ -45,7 +45,7 @@ origin_not_consulted:
     note: "Not consulted for this page; cited by the paper for membrane properties."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 25
+runtime_seconds: 39
 datasets:
   - bernardi-1992-fig3-model.csv
   - bernardi-1992-fig4-bands.csv
@@ -65,8 +65,8 @@ adds: >
   pymrm supplies the operators, BlockLayout, newton with an exact Jacobian and monotone damping, and the checks.
 
 agreement: >
-  The paper's explicit formula, with one sign corrected, redraws the nine digitised levels of its Fig. 9; the full
-  printed equations do not. The page's potential lies slightly below the model line of Fig. 3. The values are
+  The paper's explicit formula, with one sign corrected, is followed by the digitised levels of its Fig. 9, though not all of them within the
+  reading error; the full printed equations are followed less closely. The page's potential lies slightly below the model line of Fig. 3. The values are
   printed on the page and checked by CI.
 
 caveats: >
