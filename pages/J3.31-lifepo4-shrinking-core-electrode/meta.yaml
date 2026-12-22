@@ -1,0 +1,90 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J3.31
+slug: lifepo4-shrinking-core-electrode
+title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
+section: J
+status: planned
+tier: T1
+priority: P2
+structures: [S12, S8, S10]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Srinivasan, V.", "Newman, J."]
+  year: 2004
+  title: "Discharge Model for the Lithium Iron-Phosphate Electrode"
+  container: "Journal of The Electrochemical Society 151(10) A1517-A1529"
+  doi: 10.1149/1.1785012
+  note: >
+    Read from the page images (journal page = PDF page + 1515): Eqs. 2-6 (p. A1519), Eqs. 7-10 (p. A1520),
+    Eq. 11 and Table I (p. A1521), Figs. 4 to 8 (pp. A1522-A1525), Appendix A and B with Figs. A1 and A2
+    (pp. A1527, A1528). No PDF and no page image is stored in the repository.
+
+cited_sources:
+  - authors: ["Subramanian, V. R.", "Ploehn, H. J.", "White, R. E."]
+    year: 2000
+    title: "Shrinking Core Model for the Discharge of a Metal Hydride Electrode"
+    container: "Journal of The Electrochemical Society 147(8) 2868"
+    doi: 10.1149/1.1393618
+    note: >
+      The closed form for the pseudo-steady shell and its group J (Eqs. 32 to 36). Not on disk; read by the reviewer of
+      the page from the author copy on the web. The first correction to it is derived on the page.
+
+origin_not_consulted:
+  - authors: ["Pollard, R.", "Newman, J."]
+    year: 1981
+    container: "as cited by Srinivasan and Newman (2004), Ref. 17"
+    note: "Not on disk; the earlier battery model with a pseudo-steady shell, known here only from the paper's remark."
+  - authors: ["Thomas, K. E.", "Darling, R. M.", "Newman, J."]
+    year: 2002
+    container: "as cited by Srinivasan and Newman (2004), Ref. 19"
+    note: "Not on disk; cited by the paper for the porous-electrode equations. The page uses the forms of J3.4."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 176
+datasets:
+  - srinivasan2004-fig4b-ends.csv
+  - srinivasan2004-fig5-lines.csv
+  - srinivasan2004-fig5-symbols.csv
+  - srinivasan2004-fig6-first-curve.csv
+  - srinivasan2004-fig6-later-curves.csv
+  - srinivasan2004-fig7c-large-d.csv
+  - srinivasan2004-fig8-lines.csv
+  - srinivasan2004-figA1.csv
+  - srinivasan2004-figA2.csv
+  - srinivasan2004-figA2-dashed.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table agrees within its rtol before the first result: collocation rows test the front, closed forms guard the transcription, the rows of the solid solution use the page's own series"
+  - "finite volumes of the solid solution against its series on three grids"
+  - "order of the particle scheme on 10 to 80 cells against collocation; the rule first planned, on 10 to 40 cells, was missed and is reported"
+  - "closed form and first correction against the resolved front as delta approaches 1"
+  - "potential at the first instant against scipy solve_bvp on three grids"
+  - "charge balance of particle and electrode (identity) and the electrode on a twice finer grid"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The gain in capacity by equal changes of diffusion and of ohmic resistance at three currents, the check of the closed form
+  of Subramanian et al. (2000) against the resolved front, its first correction, the size of the pseudo-steady error in the
+  whole electrode, the comparison with a solid solution split into its two parts, and scored readings of Table I. pymrm supplies the
+  gradient, the divergence, BlockLayout, newton and checks; the moving front itself is the page's own code.
+  The paper says that removing the contact and matrix resistances helps mainly at high power, with little change at low
+  and intermediate rates (p. A1525); the page puts numbers to this at equal factors and finds the current range in which
+  the order turns.
+
+agreement: >
+  The six model lines of Fig. 5 (DIGITISED) end within the CHOSEN 3.5 mAh/g of the page and the fronts of Fig. A1 within
+  0.005. The broken lines of Fig. A2 and the line with the raised diffusivity in Fig. 7c agree less well. The values are printed on the
+  page and checked by CI.
+
+caveats: >
+  Table I's exchange current density is read in A/cm2 instead of the printed A/m2: the potentials require it, the
+  reaction distribution of Fig. 6 does not support it. Temperature, separator porosity, salt activity, the correction
+  of the matrix conductivity and the form of the exchange current density are not printed and are CHOSEN or scored as readings. Fig. 5 is a
+  fit of six parameters, so agreement is no test of the shrinking core.

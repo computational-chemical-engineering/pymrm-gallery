@@ -1,0 +1,32 @@
+# J3.31: Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first
+
+Srinivasan and Newman (2004) model the discharge of a porous LiFePO4 electrode in which every particle has a lithium-rich shell that grows into a lithium-poor core. The page rebuilds the particle and the electrode from the paper, tests them on its digitised figures, and compares what a faster diffusion and a smaller ohmic resistance each win back.
+
+- **Structures:** `S12` (front in every particle), `S8` (particles in an electrode), `S10` (potentials without a time derivative)
+- **Reference:** V. Srinivasan and J. Newman, J. Electrochem. Soc. 151(10), A1517-A1529 (2004), doi `10.1149/1.1785012` (journal page = PDF page + 1515). The porous-electrode equations are cited by the paper, not printed; the page uses the forms of `J3.4`. The closed form for one particle and its group J are those of V. R. Subramanian, H. J. Ploehn and R. E. White, J. Electrochem. Soc. 147(8), 2868 (2000), doi `10.1149/1.1393618` (Eqs. 32 to 36, not on disk, read from the author copy on the web); its first correction is derived here.
+- **Data:** Figs. A1, A2, 4b, 5, 6, 7c and 8, DIGITISED (tier 4): model lines of the paper, plus measured points of Fig. 5; independent check values. Each file has a provenance sidecar.
+- **Status:** planned in `models.yaml` (set to published at publication)
+- **Runtime:** see `meta.yaml` `runtime_seconds`
+
+## Finding
+
+**Which wins back more capacity, faster diffusion or a less resistive solid, depends on the current. Up to a `2.5 V` cut-off, doubling the diffusivity in the particles recovers 17.4 <!-- claim: eq_diffusion_2.6 --> mAh/g at `2.6 mA/cm2` and halving the contact and matrix resistances 7.0 <!-- claim: eq_ohmic_2.6 -->; at `6.5 mA/cm2` the two recover 9.5 <!-- claim: eq_diffusion_6.5 --> and 49.7 <!-- claim: eq_ohmic_6.5 -->. The paper says that removing these resistances matters mainly at high power (p. A1525); at equal factors and this cut-off the order turns between `3.8` and `6.5 mA/cm2`. For one particle, the closed form of Subramanian et al. (2000) gives the charge within 1.6 % <!-- claim: c4_worst_0.9525 --> at the paper's phase boundary, and in the electrode its pseudo-steady shell changes the capacity by at most about 3.3 <!-- claim: c11_max --> of `156 mAh/g` at the currents computed. The electrode numbers read Table I's exchange current per cm2 and correct its matrix conductivity for porosity, and miss the measured voltages by 80 <!-- claim: meas_rms --> mV rms (the paper's own curves miss them by 53 <!-- claim: meas_rms_line --> mV).**
+
+- **Misprints and conflicts in the paper.**
+  - Table I (p. A1521) prints the exchange current density `3.14 x 10^-6` with the unit A/m2. With that unit the discharge at `0.26 mA/cm2` starts at 2.995 <!-- claim: c9_plain --> V even without contact and matrix resistance, against about `3.37 V` in Fig. 5. In A/cm2 the six lines of Fig. 5 end within 2.9 <!-- claim: c10_max --> mAh/g of the page. The reaction distribution of Fig. 6 does not support this: it fits the printed unit (rms 0.051 <!-- claim: fig6_printed -->) better than A/cm2 (0.111 <!-- claim: fig6_A -->), and half the value in A/cm2 best (0.019 <!-- claim: fig6_half -->, all in `1e-7 mol/(m2 s)`).
+  - Fig. 6 (p. A1524) plots the flux with the sign opposite to Eq. 3.
+- **What the paper does not print, scored as readings.** The matrix conductivity carries the factor `(1 - porosity)^1.5`: refitting the other two constants leaves 3.9 <!-- claim: refit_corrected --> mV rms with it and 15.1 <!-- claim: refit_uncorrected --> mV without. Which form the exchange current density has stays open: Fig. 6 favours the plain form, the text's `40 mV` kinetic drop the form normalised at `50 %` (38 <!-- claim: kinetic_normalised --> mV against 64 <!-- claim: kinetic_plain --> mV); with the contact resistance refitted Fig. 5 is met within 4.1 <!-- claim: contact_plain --> mV rms (plain) and 6.8 <!-- claim: contact_normalised --> mV (normalised).
+- **Where the page and the figures differ.**
+  - The broken lines of Fig. A2 differ from the page by up to 0.071 <!-- claim: a2_dashed_09 --> (relative, `delta = 0.9`) and 0.194 <!-- claim: a2_dashed_0 --> (solid solution). The solid solution's line joins few points: straight segments between computed points meet it within 0.012 <!-- claim: a2_segments --> at two of them; the gap at `delta = 0.9` is not explained.
+  - The line of Fig. 7c with a diffusivity `1000` times larger ends 4.2 <!-- claim: fig7_end --> mAh/g before the page's.
+  - Against the measured points of Fig. 5 the page is off by 80 <!-- claim: meas_rms --> mV rms, the paper's own lines by 53 <!-- claim: meas_rms_line --> mV. At `6.5 mA/cm2` the page gives 13.7 <!-- claim: cap_6.5 --> mAh/g, the measurement (read by eye) about `10`.
+- **Limits.**
+  - The gains are separate experiments, not shares of the loss. The current at which the order reverses depends on the cut-off: at `2.634 V` the two changes are worth the same at `3.8 mA/cm2`, within 1 <!-- claim: eq_tie_3.8 --> mAh/g.
+  - At equal diffusivity a solid solution carries 14.4 <!-- claim: c6_ratio --> times the current of the front at `80 %` of the charge. This comes from the narrow concentration range, not from the front: at equal concentration difference the front would carry 1.46 <!-- claim: c6_same_range --> times the current of the solid solution.
+  - The planned rule for the pseudo-steady shell, "less than 3 mAh/g", is missed between the paper's currents (3.3 <!-- claim: c11_max --> near `0.30 mA/cm2`) and too close to call at `0.26 mA/cm2` (about 2.95 <!-- claim: c11_0.26 -->). The statement holds for the capacity at constant current, not for surface concentrations or other loads.
+  - The planned rule for the order of the particle scheme was missed (orders 1.39 <!-- claim: c1_planned_10_20 --> and 1.80 <!-- claim: c1_planned_20_40 --> on 10 to 40 cells); after that run it was replaced by one on 40 to 80 cells, which holds (1.89 <!-- claim: c1_order_last -->).
+  - Fig. 5 is a fit of six parameters, so agreement with it does not test the shrinking core, an arrangement that the paper itself calls unknown.
+
+## Files
+
+`index.py` (the notebook source, paired with `index.ipynb`), `model.py` (three particle models, the electrode, and the studies as functions of one configuration for the break table), `test_model.py`, `data/` (ten digitised data sets and the check values, each with a provenance sidecar).

@@ -8527,6 +8527,40 @@ models:
       separator porosity and salt activity are not printed and are chosen by the page.
     related: [J3.5, J3.4, J3.17, J3.18, B3.1]
 
+  - id: J3.31
+    slug: lifepo4-shrinking-core-electrode
+    title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
+    description: >
+      The porous LiFePO4 electrode with a moving phase boundary in every particle, rebuilt from the paper. The page compares
+      what a faster diffusion and a smaller ohmic resistance each win back, by equal factors at three currents, and shows
+      where the order reverses up to a 2.5 V cut-off (the paper says that removing the contact and matrix
+      resistances helps mainly at high power, p. A1525). It checks the known closed form for one particle with a
+      pseudo-steady shell against the
+      resolved front, measures what this shell changes in the capacity of the whole electrode, and compares the front with a
+      solid solution of equal diffusivity. It also reads the unit of the exchange current density and the correction of the
+      matrix conductivity from the paper's own figures.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S12, S8, S10]
+    phases: [liquid-solid]
+    reference:
+      authors: ["Srinivasan, V.", "Newman, J."]
+      year: 2004
+      container: "Journal of The Electrochemical Society 151(10) A1517-A1529"
+      doi: 10.1149/1.1785012
+    predicts:
+      - utilisation and core radius of a particle with a moving phase boundary at constant current
+      - discharge curves and capacity of the electrode at six currents, with the resolved front and the pseudo-steady shell
+      - capacity won back when the diffusivity is doubled or the ohmic resistances are halved
+    pymrm_api: [construct_grad, construct_div, construct_boundary_value_matrices, BlockLayout, newton, checks.find_roots, checks.check_jacobian]
+    data: {tier: 4, method: digitised, status: partial, note: "model lines of Figs. A1, A2, 4b, 5, 6, 7c and 8 and measured points of Fig. 5, digitised"}
+    note: >
+      The electrode equations are cited in the paper, not printed; the page uses the forms of J3.4. Temperature,
+      separator porosity and salt activity are not printed and are chosen by the page.
+    related: [J3.5, J3.4, J3.17, J3.18, B3.1]
+
   - id: J4.1
     slug: monod
     title: "Monod: what a growth curve can and cannot pick out of the family"

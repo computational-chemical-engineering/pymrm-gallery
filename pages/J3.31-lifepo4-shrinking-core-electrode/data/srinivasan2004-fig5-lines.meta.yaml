@@ -1,0 +1,38 @@
+dataset_id: srinivasan2004-fig5-lines
+title: "Fig. 5 of Srinivasan and Newman (2004): the six model lines, potential against capacity"
+status: complete
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads, not data tables."
+source:
+  authors: ["Srinivasan, V.", "Newman, J."]
+  year: 2004
+  title: "Discharge Model for the Lithium Iron-Phosphate Electrode"
+  container: "Journal of The Electrochemical Society 151(10), A1517-A1529"
+  doi: 10.1149/1.1785012
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: digitised
+  resolution: "300 ppi; 1 px = 0.17 mAh/g and 2.1 mV"
+  figure: "Fig. 5, p. A1523 (PDF page 8), lines"
+  tool: "the planner's script digitise_srinivasan.py (300 ppi render, numpy), kept with the build notes, not in the repository"
+  procedure: >
+    Lines followed by column on the plateau and by row in the steep part; the six end points read by hand on
+    a twofold enlargement. The end of a line is its row with the largest capacity.
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: 2026-12-22
+  estimated_error: "0.5 mAh/g and 4 mV; symbols that touch a line can shift single points by 1 to 2 px"
+  completeness: "all six lines"
+conditions: >
+  MODEL lines of the paper (two particle sizes, Table I), not measurements; a fit of six parameters (p.
+  A1523).
+columns:
+  - {name: i_mA_cm2, unit: "mA/cm2", description: "current density, the label of the curve"}
+  - {name: q_mAh_g, unit: "mAh/g", description: "capacity per gram of active material"}
+  - {name: V_model_line, unit: "V", description: "potential against Li"}
+use: "scores the readings of Table I and the electrode (C10)"
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
