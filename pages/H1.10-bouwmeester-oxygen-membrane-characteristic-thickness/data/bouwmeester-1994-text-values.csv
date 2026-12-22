@@ -1,0 +1,9 @@
+name,value,unit,page,what
+Lhalf_meas_650,0.16,cm,189,BE25 half-flux thickness at 650 C (pure O2 against He)
+Lhalf_meas_800,0.09,cm,189,BE25 half-flux thickness at 800 C (pure O2 against He)
+P2_text,10,Pa,189,"permeate PO2 of the half-flux experiment, printed as approximately 10 Pa"
+Lc_Dou_CSZ_1230,0.027,cm,189,characteristic thickness for CSZ at 1230 C attributed to Dou et al.
+Lc_900_min,20,um,190,"lower end of the 900 C Lc range, seven polycrystalline oxides"
+Lc_900_max,3000,um,190,"upper end of the 900 C Lc range, seven polycrystalline oxides"
+Ea_low,120,kJ/mol,192,"lower end of the activation energy range, La0.8Sr0.2CoO3, air feed"
+Ea_high,150,kJ/mol,192,"upper end of the activation energy range, La0.8Sr0.2CoO3, air feed"

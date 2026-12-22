@@ -1,0 +1,35 @@
+dataset_id: storti-1993-fig11-points
+title: "Storti et al. (1993), Fig. 11, the optimal points W and W' of the nominal and robust regions, DIGITISED"
+status: complete
+source:
+  authors: ["Storti, G.", "Mazzotti, M.", "Morbidelli, M.", "Carra, S."]
+  year: 1993
+  title: "Robust Design of Binary Countercurrent Adsorption Separation Processes"
+  container: "AIChE Journal 39(3), 471-492"
+  doi: 10.1002/aic.690390310
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+  figure: "Fig. 11, p. 483 (PDF page 13): robust complete separation region, K_A = 2.67, K_B = 1, K_D = 2.21, y_A = y_B = 0.5, Omega_F = 1.46, dm = 0.02"
+provenance_tier:
+  tier: 4
+  note: "DIGITISED figure reads (model output drawn by the paper), not data."
+acquisition:
+  method: digitised
+  figure: "Fig. 11, p. 483 (PDF page 13): robust complete separation region, K_A = 2.67, K_B = 1, K_D = 2.21, y_A = y_B = 0.5, Omega_F = 1.46, dm = 0.02"
+  date: 2026-12-21
+  tool: "pdftoppm -r 600 render and the planner's script digitise_storti.py (kept in the build notes, gallery-sweep-notes/j113_data/, not in the repository)"
+  resolution: "600 ppi render; frame lines at x 593 (m2 = 0) and 2147 (m2 = 2), y 1997.5 (m3 = 0) and 424.5 (m3 = 2), about 777 px per unit"
+  procedure: >-
+    Ring markers located by Gaussian ring template matching with a subpixel centroid; coordinates from the frame lines.
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
+  estimated_error: "ring centres about 0.5 px (3e-4 in m); the calibration at W reads 3.5e-4 from Eq. 73"
+use: "DIGITISED READING only: W calibrates the read; W' is compared with three erosion readings of the robust region (R7). The paper calls the region sketched (p. 483); no claim rests on it."
+columns:
+- {name: point, unit: "-", description: "marker label"}
+- {name: x_px, unit: px, description: "ring centre, column"}
+- {name: y_px, unit: px, description: "ring centre, row"}
+- {name: m2, unit: "-", description: "abscissa read"}
+- {name: m3, unit: "-", description: "ordinate read"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

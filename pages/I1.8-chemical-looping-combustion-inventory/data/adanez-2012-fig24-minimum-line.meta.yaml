@@ -1,0 +1,41 @@
+dataset_id: adanez-2012-fig24-minimum-line
+title: "Adanez et al. (2012), Fig. 24, dashed line of the minimum total solids inventory at a given Delta X_s, DIGITISED"
+status: complete
+source:
+  authors: ["Adanez, J.", "Abad, A.", "Garcia-Labiano, F.", "Gayan, P.", "de Diego, L. F."]
+  year: 2012
+  title: "Progress in Chemical-Looping Combustion and Reforming technologies"
+  container: "Progress in Energy and Combustion Science 38, 215-282"
+  doi: 10.1016/j.pecs.2011.09.001
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+  figure: >-
+    Fig. 24, p. 265 (PDF page 51): total solids inventory (kg per MWth of CH4, carrier Ni40Al-FG, data taken from the review's ref.
+    [124]) as level curves 32 (at Delta X_s = 0), 40, 50, 70, 100, 150, 250 over Delta X_s (top axis) and
+    Xbar_o,outAR (left axis); dashed line: minimum solids inventory at a certain Delta X_s value.
+provenance_tier:
+  tier: 4
+  note: "DIGITISED model output of the review's ref. [124], not data."
+acquisition:
+  method: digitised
+  figure: "Fig. 24, p. 265 (PDF page 51)"
+  date: 2026-12-21
+  tool: "pdftoppm -r 600 render and the planner's script digitise_adanez.py (kept in the build notes, gallery-sweep-notes/i18_data/, not in the repository)"
+  resolution: "600 ppi render; 1337.0 px per unit in Delta X_s, 1333.9 px per unit in Xbar_o,outAR"
+  procedure: >-
+    x calibrated on nine top-axis ticks, y on six left-axis ticks (the top frame is at 0.9994). The dashed line is
+    located by a search over straight lines X = a + b Delta X_s for the largest ink count (a 0.48-0.57, b
+    0.38-0.53, step 0.001), then sampled per pixel column: the centroid of a single run of 3 to 9 px within 8 px
+    of that line. Below Delta X_s = 0.22 no column passes the filter (the 40 level curve and the 32 label crowd
+    the line).
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
+  estimated_error: "dash thickness about 5 px (0.004); a straight line fits the 691 samples with residual standard deviation 0.0013"
+use: "DIGITISED scale and READING only: the review's rule 0.5 + Delta X_s/2 is compared with the line it draws, and the rho = tau_ox/tau_red at which the closure optimum follows the line is a reading of the figure (C9), never an input to a loop result."
+columns:
+- {name: dXs, unit: "-", description: "Delta X_s of the pixel column"}
+- {name: Xo_outAR_digitised, unit: "-", description: "Xbar_o,outAR read"}
+- {name: x_px, unit: px, description: "pixel column"}
+- {name: y_px, unit: px, description: "run centroid"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

@@ -1,0 +1,2039 @@
+{
+  "page": "G1.4",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_mean_N2_jG0.11": {
+      "kind": "value",
+      "value": 0.004864415731623811,
+      "rtol": 1e-06
+    },
+    "c1_mean_He_jG0.09": {
+      "kind": "value",
+      "value": 0.007821404712976985,
+      "rtol": 1e-06
+    },
+    "c1_mean_He_jG0.36": {
+      "kind": "value",
+      "value": 0.0018587558724332174,
+      "rtol": 1e-06
+    },
+    "rd_w91c_rms": {
+      "kind": "value",
+      "value": 0.00856856199593006,
+      "rtol": 1e-06
+    },
+    "rd_w91c_mean_N2_jG0.11": {
+      "kind": "value",
+      "value": 0.0052480516093458465,
+      "rtol": 1e-06
+    },
+    "rd_w91c_mean_He_jG0.09": {
+      "kind": "value",
+      "value": -0.0030489752640498725,
+      "rtol": 1e-06
+    },
+    "rd_w91c_mean_He_jG0.36": {
+      "kind": "value",
+      "value": -0.0142460131551618,
+      "rtol": 1e-06
+    },
+    "rd_T298_rms": {
+      "kind": "value",
+      "value": 0.006585418504339905,
+      "rtol": 1e-06
+    },
+    "rd_T298_mean_N2_jG0.11": {
+      "kind": "value",
+      "value": -0.006067422991837163,
+      "rtol": 1e-06
+    },
+    "rd_T298_mean_He_jG0.09": {
+      "kind": "value",
+      "value": 0.0007301343845057051,
+      "rtol": 1e-06
+    },
+    "rd_T298_mean_He_jG0.36": {
+      "kind": "value",
+      "value": -0.0086484175700339,
+      "rtol": 1e-06
+    },
+    "c3_mean_He_jG0.09": {
+      "kind": "value",
+      "value": 0.10915789996245999,
+      "rtol": 1e-06
+    },
+    "c3_sd_He_jG0.09": {
+      "kind": "value",
+      "value": 0.000415595947173051,
+      "rtol": 1e-06
+    },
+    "c3_mean_N2_jG0.11": {
+      "kind": "value",
+      "value": 0.10879460023623089,
+      "rtol": 1e-06
+    },
+    "c3_sd_N2_jG0.11": {
+      "kind": "value",
+      "value": 0.0007571610483283653,
+      "rtol": 1e-06
+    },
+    "c3_mean_He_jG0.36": {
+      "kind": "value",
+      "value": 0.10868888286288483,
+      "rtol": 1e-06
+    },
+    "c3_sd_He_jG0.36": {
+      "kind": "value",
+      "value": 0.0004260124920328745,
+      "rtol": 1e-06
+    },
+    "c3_sd_max": {
+      "kind": "value",
+      "value": 0.0007571610483283653,
+      "rtol": 1e-06
+    },
+    "c9_maxdev_P5.1MPa": {
+      "kind": "value",
+      "value": 0.009985831787724608,
+      "rtol": 1e-06
+    },
+    "c9_maxdev_P2.1MPa": {
+      "kind": "value",
+      "value": 0.010542965777948887,
+      "rtol": 1e-06
+    },
+    "c9_maxdev_P1.1MPa": {
+      "kind": "value",
+      "value": 0.00435170283679831,
+      "rtol": 1e-06
+    },
+    "c9_maxdev_P0.3MPa": {
+      "kind": "value",
+      "value": 0.0029581852232313244,
+      "rtol": 1e-06
+    },
+    "c6_bstat_a_eg40_0.3MPa": {
+      "kind": "value",
+      "value": 0.10722661853687405,
+      "rtol": 1e-06
+    },
+    "c6_bstat_b_eg40_0.3MPa": {
+      "kind": "value",
+      "value": 0.10758942354627722,
+      "rtol": 1e-06
+    },
+    "c6_bstat_c_eg40_0.3MPa": {
+      "kind": "value",
+      "value": 0.10882313895105361,
+      "rtol": 1e-06
+    },
+    "c6_bstat_a_ethanol_0.1MPa": {
+      "kind": "value",
+      "value": 0.10602717329775367,
+      "rtol": 1e-06
+    },
+    "c6_bstat_b_ethanol_0.1MPa": {
+      "kind": "value",
+      "value": 0.10617331267238377,
+      "rtol": 1e-06
+    },
+    "c6_bstat_c_ethanol_0.1MPa": {
+      "kind": "value",
+      "value": 0.10878238372436483,
+      "rtol": 1e-06
+    },
+    "c6_bstat_a_water_pair": {
+      "kind": "value",
+      "value": 0.10512451326872621,
+      "rtol": 1e-06
+    },
+    "c6_bstat_b_water_pair": {
+      "kind": "value",
+      "value": 0.10825816675446773,
+      "rtol": 1e-06
+    },
+    "c6_bstat_c_water_pair": {
+      "kind": "value",
+      "value": 0.10895286038536668,
+      "rtol": 1e-06
+    },
+    "c6_bstat_c_water_pair_03": {
+      "kind": "value",
+      "value": 0.10630831187139393,
+      "rtol": 1e-06
+    },
+    "c6_bstat_c_water_pair_6": {
+      "kind": "value",
+      "value": 0.11159740889933945,
+      "rtol": 1e-06
+    },
+    "c8_bt_water_03": {
+      "kind": "value",
+      "value": 0.8374385767851014,
+      "rtol": 1e-06
+    },
+    "c8_bt_water_6": {
+      "kind": "value",
+      "value": 0.8403914463741096,
+      "rtol": 1e-06
+    },
+    "c8_bt_eg40_03": {
+      "kind": "value",
+      "value": 0.8636354809407059,
+      "rtol": 1e-06
+    },
+    "c8_bt_ethanol_01": {
+      "kind": "value",
+      "value": 0.8356776002069422,
+      "rtol": 1e-06
+    },
+    "c8_bt_d_water_6": {
+      "kind": "value",
+      "value": 0.8276992794671709,
+      "rtol": 1e-06
+    },
+    "c10_min_N2_0.11": {
+      "kind": "value",
+      "value": 0.16490570229900892,
+      "rtol": 1e-06
+    },
+    "c10_max_N2_0.11": {
+      "kind": "value",
+      "value": 0.352314219272558,
+      "rtol": 1e-06
+    },
+    "c10_min_He_0.09": {
+      "kind": "value",
+      "value": 0.2054262282777951,
+      "rtol": 1e-06
+    },
+    "c10_max_He_0.09": {
+      "kind": "value",
+      "value": 0.42934234968871754,
+      "rtol": 1e-06
+    },
+    "c10_min_He_0.36": {
+      "kind": "value",
+      "value": 0.20498098427875222,
+      "rtol": 1e-06
+    },
+    "c10_max_He_0.36": {
+      "kind": "value",
+      "value": 0.3432471574763226,
+      "rtol": 1e-06
+    },
+    "ax_inlet_T0": {
+      "kind": "value",
+      "value": 3.4927327352878574,
+      "rtol": 1e-06
+    },
+    "ax_Pout_T0": {
+      "kind": "value",
+      "value": 0.9856428157213352,
+      "rtol": 1e-06
+    },
+    "ax_bedmean_T0": {
+      "kind": "value",
+      "value": 3.5124609856060762,
+      "rtol": 1e-06
+    },
+    "ax_fv800_P_out_T0": {
+      "kind": "value",
+      "value": 0.985642713733378,
+      "rtol": 1e-06
+    },
+    "ax_fv800_bedmean_T0": {
+      "kind": "value",
+      "value": 3.5124859367882633,
+      "rtol": 1e-06
+    },
+    "ax_inlet_LP": {
+      "kind": "value",
+      "value": 1.3117196637014086,
+      "rtol": 1e-06
+    },
+    "ax_Pout_LP": {
+      "kind": "value",
+      "value": 0.8888968902710809,
+      "rtol": 1e-06
+    },
+    "ax_bedmean_LP": {
+      "kind": "value",
+      "value": 1.3590594462253105,
+      "rtol": 1e-06
+    },
+    "ax_fv800_P_out_LP": {
+      "kind": "value",
+      "value": 0.8888916498184559,
+      "rtol": 1e-06
+    },
+    "ax_fv800_bedmean_LP": {
+      "kind": "value",
+      "value": 1.3591235496213343,
+      "rtol": 1e-06
+    },
+    "rd_inlet_rms": {
+      "kind": "value",
+      "value": 0.005811659616473034,
+      "rtol": 1e-06
+    },
+    "rd_bedmean_rms": {
+      "kind": "value",
+      "value": 0.010818060686807818,
+      "rtol": 1e-06
+    },
+    "c1_rms": {
+      "kind": "value",
+      "value": 0.005487628241037017,
+      "rtol": 1e-06
+    },
+    "c1_absmean_max": {
+      "kind": "value",
+      "value": 0.007821404712976985,
+      "rtol": 1e-06
+    },
+    "c2_rms": {
+      "kind": "value",
+      "value": 0.21414829503330338,
+      "rtol": 1e-06
+    },
+    "c14_mean_abs": {
+      "kind": "value",
+      "value": 0.07162748148941109,
+      "rtol": 1e-06
+    },
+    "c14_bias": {
+      "kind": "value",
+      "value": -0.057937346317109936,
+      "rtol": 1e-06
+    },
+    "c14_se": {
+      "kind": "value",
+      "value": 0.017305113786264394,
+      "rtol": 1e-06
+    },
+    "c14_max_abs": {
+      "kind": "value",
+      "value": 0.13815723024384197,
+      "rtol": 1e-06
+    },
+    "c3_spread": {
+      "kind": "value",
+      "value": 0.0004690170995751558,
+      "rtol": 1e-06
+    },
+    "beta_stat": {
+      "kind": "value",
+      "value": 0.10885916711740967,
+      "rtol": 1e-06
+    },
+    "beta_r_w91c": {
+      "kind": "value",
+      "value": 0.15384615384615383,
+      "rtol": 1e-06
+    },
+    "fig5m_mean_abs": {
+      "kind": "value",
+      "value": 0.05639698245456678,
+      "rtol": 1e-06
+    },
+    "fig5m_max_abs": {
+      "kind": "value",
+      "value": 0.14063651262832233,
+      "rtol": 1e-06
+    },
+    "c9_maxdev": {
+      "kind": "value",
+      "value": 0.010542965777948887,
+      "rtol": 1e-06
+    },
+    "c9_rms": {
+      "kind": "value",
+      "value": 0.0027141600904326086,
+      "rtol": 1e-06
+    },
+    "c9_low21_maxdev": {
+      "kind": "value",
+      "value": 0.12945357979707217,
+      "rtol": 1e-06
+    },
+    "c9_jG0_beta4": {
+      "kind": "value",
+      "value": 1.1050061287524795,
+      "rtol": 1e-06
+    },
+    "c6_dev_max": {
+      "kind": "value",
+      "value": 0.0027382417819297733,
+      "rtol": 1e-06
+    },
+    "c5_rms_a_6": {
+      "kind": "value",
+      "value": 0.030336206136629112,
+      "rtol": 1e-06
+    },
+    "c5_rms_b_6": {
+      "kind": "value",
+      "value": 0.016930045125519256,
+      "rtol": 1e-06
+    },
+    "c5_rms_c_6": {
+      "kind": "value",
+      "value": 0.0015211701264445942,
+      "rtol": 1e-06
+    },
+    "c5_rms_a_03": {
+      "kind": "value",
+      "value": 0.05327262169719054,
+      "rtol": 1e-06
+    },
+    "c5_rms_b_03": {
+      "kind": "value",
+      "value": 0.05263374549768999,
+      "rtol": 1e-06
+    },
+    "c5_rms_c_03": {
+      "kind": "value",
+      "value": 0.012300317563073098,
+      "rtol": 1e-06
+    },
+    "c5_rms_d_03": {
+      "kind": "value",
+      "value": 0.008069113140207638,
+      "rtol": 1e-06
+    },
+    "c5_rms_c_03He": {
+      "kind": "value",
+      "value": 0.0050547272705781165,
+      "rtol": 1e-06
+    },
+    "c5_rms_c_6He": {
+      "kind": "value",
+      "value": 0.021166567501417856,
+      "rtol": 1e-06
+    },
+    "c8_end_gap_6": {
+      "kind": "value",
+      "value": 2.408964482442748,
+      "rtol": 1e-06
+    },
+    "c8_end_gap_03": {
+      "kind": "value",
+      "value": 0.7986402391693375,
+      "rtol": 1e-06
+    },
+    "c10_min": {
+      "kind": "value",
+      "value": 0.16490570229900892,
+      "rtol": 1e-06
+    },
+    "c10_max": {
+      "kind": "value",
+      "value": 0.42934234968871754,
+      "rtol": 1e-06
+    },
+    "c11_Lmin": {
+      "kind": "value",
+      "value": 6.122778774301666e-07,
+      "rtol": 1e-06
+    },
+    "c11_Lmax": {
+      "kind": "value",
+      "value": 4.928237660667533e-06,
+      "rtol": 1e-06
+    },
+    "c11_ratio": {
+      "kind": "value",
+      "value": 0.0016427458868891775,
+      "rtol": 1e-06
+    },
+    "c13_T0": {
+      "kind": "value",
+      "value": 0.005648371007291653,
+      "rtol": 1e-06
+    },
+    "c13_LP": {
+      "kind": "value",
+      "value": 0.03608986266952696,
+      "rtol": 1e-06
+    },
+    "c12_omin": {
+      "kind": "value",
+      "value": 1.0001277166092646,
+      "rtol": 1e-06
+    },
+    "c12_omax": {
+      "kind": "value",
+      "value": 1.0018282853848455,
+      "rtol": 1e-06
+    },
+    "c8_Re_water_03": {
+      "kind": "value",
+      "value": 45.46700023916934,
+      "rtol": 1e-08,
+      "note": "fold Re_L by find_roots"
+    },
+    "c8_Re_water_6": {
+      "kind": "value",
+      "value": 47.43967448244275,
+      "rtol": 1e-08,
+      "note": "fold Re_L by find_roots"
+    },
+    "c8_Re_eg40_03": {
+      "kind": "value",
+      "value": 10.697213683775537,
+      "rtol": 1e-08,
+      "note": "fold Re_L by find_roots"
+    },
+    "c8_Re_ethanol_01": {
+      "kind": "value",
+      "value": 24.247217828493085,
+      "rtol": 1e-08,
+      "note": "fold Re_L by find_roots"
+    },
+    "c8_Re_d_water_6": {
+      "kind": "value",
+      "value": 38.65419036064518,
+      "rtol": 1e-08,
+      "note": "fold Re_L by find_roots"
+    },
+    "c12_gap_P_out_T0": {
+      "kind": "value",
+      "value": 1.2213387082721407e-11,
+      "rtol": 0.001,
+      "note": "|Richardson(200, 400) - solve_ivp| / solve_ivp"
+    },
+    "c12_gap100_P_out_T0": {
+      "kind": "value",
+      "value": 4.8858279189396483e-11,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 100 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_gap800_P_out_T0": {
+      "kind": "value",
+      "value": 3.0517416579713088e-12,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 800 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_gap_bedmean_T0": {
+      "kind": "value",
+      "value": 8.384679473898037e-10,
+      "rtol": 0.001,
+      "note": "|Richardson(200, 400) - solve_ivp| / solve_ivp"
+    },
+    "c12_gap100_bedmean_T0": {
+      "kind": "value",
+      "value": 3.3541960889117012e-09,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 100 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_gap800_bedmean_T0": {
+      "kind": "value",
+      "value": 2.0950686414335129e-10,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 800 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_radau_T0": {
+      "kind": "bound",
+      "value": 7.712382261857217e-15,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "DOP853 against Radau, rtol 1e-12"
+    },
+    "c12_tele_T0": {
+      "kind": "bound",
+      "value": 5.793976409762536e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "telescoping sum of the conservative scheme, 800 cells"
+    },
+    "c12_roundoff_ratio_T0": {
+      "kind": "bound",
+      "value": 178593423.73626497,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "400-to-800 change of p_out over the telescoping gap (round-off companion)"
+    },
+    "c12_gap_P_out_LP": {
+      "kind": "value",
+      "value": 4.976247084605085e-09,
+      "rtol": 0.001,
+      "note": "|Richardson(200, 400) - solve_ivp| / solve_ivp"
+    },
+    "c12_gap100_P_out_LP": {
+      "kind": "value",
+      "value": 1.991961837880104e-08,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 100 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_gap800_P_out_LP": {
+      "kind": "value",
+      "value": 1.2436132589644175e-09,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 800 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_gap_bedmean_LP": {
+      "kind": "value",
+      "value": 3.9813202220742125e-08,
+      "rtol": 0.001,
+      "note": "|Richardson(200, 400) - solve_ivp| / solve_ivp"
+    },
+    "c12_gap100_bedmean_LP": {
+      "kind": "value",
+      "value": 1.5936985786869787e-07,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 100 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_gap800_bedmean_LP": {
+      "kind": "value",
+      "value": 9.949712257292925e-09,
+      "rtol": 0.01,
+      "note": "|Richardson on the pair ending at 800 cells - solve_ivp| / solve_ivp"
+    },
+    "c12_radau_LP": {
+      "kind": "bound",
+      "value": 1.2596681541244187e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "DOP853 against Radau, rtol 1e-12"
+    },
+    "c12_tele_LP": {
+      "kind": "bound",
+      "value": 9.71445146547012e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "telescoping sum of the conservative scheme, 800 cells"
+    },
+    "c12_roundoff_ratio_LP": {
+      "kind": "bound",
+      "value": 6070064308.788187,
+      "min": 1000.0,
+      "basis": "theory",
+      "note": "400-to-800 change of p_out over the telescoping gap (round-off companion)"
+    },
+    "c12_gaps_met": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.30309806384447874,
+      "min_margin": 0.05,
+      "note": "Richardson gaps at most 1e-8 (log10 of bound over gap); threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c12_gapratio_min": {
+      "kind": "value",
+      "value": 4.000386776087859,
+      "rtol": 0.001,
+      "note": "ratio of Richardson gaps per doubling of n, four quantities"
+    },
+    "c12_gapratio_max": {
+      "kind": "value",
+      "value": 4.002939974670061,
+      "rtol": 0.001,
+      "note": "ratio of Richardson gaps per doubling of n, four quantities"
+    },
+    "c12_omin_window": {
+      "kind": "bound",
+      "value": 1.0001277166092646,
+      "min": 0.95,
+      "basis": "theory",
+      "note": "first-order upwind; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c12_omax_window": {
+      "kind": "bound",
+      "value": 1.0018282853848455,
+      "max": 1.05,
+      "basis": "theory",
+      "note": "first-order upwind; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c1_rms_margin": {
+      "kind": "bound",
+      "value": 0.009512371758962981,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c1_rms at most 0.015; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c1_mean_margin": {
+      "kind": "bound",
+      "value": 0.002178595287023015,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c1_absmean_max at most 0.01; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c2_margin": {
+      "kind": "bound",
+      "value": 0.11414829503330337,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c2_rms at least 0.1; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c3_sd_margin": {
+      "kind": "bound",
+      "value": 0.0012428389516716347,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c3_sd_max at most 0.002; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c3_spread_margin": {
+      "kind": "bound",
+      "value": 0.0015309829004248442,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c3_spread at most 0.002; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c5c_margin": {
+      "kind": "bound",
+      "value": 0.003478829873555406,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c5_rms_c_6 at most 0.005; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c5a_margin": {
+      "kind": "bound",
+      "value": 0.010336206136629111,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c5_rms_a_6 at least 0.02; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c6_margin": {
+      "kind": "bound",
+      "value": 0.002261758218070227,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c6_dev_max at most 0.005; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c9_margin": {
+      "kind": "bound",
+      "value": 0.009457034222051113,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c9_maxdev at most 0.02; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c10_margin": {
+      "kind": "bound",
+      "value": 0.06490570229900891,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c10_min at least 0.1; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c11_margin": {
+      "kind": "bound",
+      "value": 0.008357254113110823,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c11_ratio at most 0.01; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c13_T0_margin": {
+      "kind": "bound",
+      "value": 0.0043516289927083476,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c13_T0 at most 0.01; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c13_LP_margin": {
+      "kind": "bound",
+      "value": 0.01608986266952696,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "c13_LP at least 0.02; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c4_margin": {
+      "kind": "bound",
+      "value": 0.014986986728744156,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "0.06/eps - 0.03 minus the pooled beta_stat; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c7_margin": {
+      "kind": "bound",
+      "value": 3.376519639354818,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "end of the 6 MPa curve minus 3, minus the fold of reading d; threshold fixed in the plan before the run (CHOSEN)"
+    },
+    "c14_count": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.26184276975615806,
+      "min_margin": 0.05,
+      "note": "Fig. 4 markers (DIGITISED) within 40 % of the model"
+    },
+    "c5_nosol_d_6": {
+      "kind": "exact",
+      "value": 24,
+      "note": "6 MPa split points without a trickle root under reading d"
+    },
+    "c5_nosol_c_03He": {
+      "kind": "exact",
+      "value": 3,
+      "note": "0.3 MPa split points beyond the He fold, reading c"
+    },
+    "c5_nosol_c_6He": {
+      "kind": "exact",
+      "value": 6,
+      "note": "6 MPa split points beyond the He fold, reading c"
+    },
+    "fig4_sweep_gap": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "newton against brentq, Fig. 4 sweep"
+    },
+    "fig5_sweep_gap": {
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "newton against brentq, Fig. 5 sweep"
+    },
+    "fig9_sweep_gap": {
+      "kind": "bound",
+      "value": 3.3306690738754696e-16,
+      "max": 1e-10,
+      "basis": "tolerance",
+      "note": "newton against brentq, Fig. 9 sweep"
+    },
+    "mixture_identity": {
+      "kind": "bound",
+      "value": 1.1606143958731372e-15,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "f_GL cancels from the summed balances"
+    },
+    "id_reading_a_closed_form": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "general residual with rho_G = 0, f_GL off against the closed form"
+    },
+    "id_eq10_limit_rate": {
+      "kind": "bound",
+      "value": 3.852459107278605,
+      "max": 10.0,
+      "basis": "theory",
+      "note": "Eq. 12c at alpha = 1 - delta against Eq. 10, gap / delta"
+    },
+    "c9_low21_ymin": {
+      "kind": "exact",
+      "value": 0.82941,
+      "structural": true,
+      "note": "digitised A99 2.1 MPa curve below the window; no model"
+    },
+    "c9_low21_ymax": {
+      "kind": "exact",
+      "value": 0.83941,
+      "structural": true,
+      "note": "digitised A99 2.1 MPa curve below the window; no model"
+    },
+    "c1_readerr_min": {
+      "kind": "bound",
+      "value": 0.002265720813496095,
+      "min": 0.0,
+      "basis": "chosen",
+      "structural": true,
+      "note": "+-2 px reading error of the DIGITISED Fig. 4 curves over the curve value; data only"
+    },
+    "c1_readerr_max": {
+      "kind": "bound",
+      "value": 0.017462821090581344,
+      "min": 0.0,
+      "basis": "chosen",
+      "structural": true,
+      "note": "+-2 px reading error of the DIGITISED Fig. 4 curves over the curve value; data only"
+    },
+    "fig4_n": {
+      "kind": "exact",
+      "value": 572,
+      "structural": true,
+      "note": "number of digitised points used"
+    },
+    "fig5_n": {
+      "kind": "exact",
+      "value": 589,
+      "structural": true,
+      "note": "number of digitised points used"
+    },
+    "c5_n_6": {
+      "kind": "exact",
+      "value": 24,
+      "structural": true,
+      "note": "number of digitised points used"
+    },
+    "c5_n_03": {
+      "kind": "exact",
+      "value": 21,
+      "structural": true,
+      "note": "number of digitised points used"
+    },
+    "c9_low21_n": {
+      "kind": "exact",
+      "value": 14,
+      "structural": true,
+      "note": "number of digitised points used"
+    },
+    "c14_n": {
+      "kind": "exact",
+      "value": 10,
+      "structural": true,
+      "note": "number of digitised points used"
+    },
+    "rd_inlet_n": {
+      "kind": "exact",
+      "value": 58,
+      "structural": true,
+      "note": "number of digitised points used"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_mean_N2_jG0.11": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c1_mean_He_jG0.09": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c1_mean_He_jG0.36": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "rd_w91c_rms": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "rd_w91c_mean_N2_jG0.11": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "rd_w91c_mean_He_jG0.09": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "rd_w91c_mean_He_jG0.36": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "rd_T298_rms": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "rd_T298_mean_N2_jG0.11": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "rd_T298_mean_He_jG0.09": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "rd_T298_mean_He_jG0.36": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c3_mean_He_jG0.09": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c3_sd_He_jG0.09": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c3_mean_N2_jG0.11": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c3_sd_N2_jG0.11": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c3_mean_He_jG0.36": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c3_sd_He_jG0.36": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c3_sd_max": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c9_maxdev_P5.1MPa": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "Larachi bed porosity 0.39 for the printed 0.38 (Fig. 9)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c9_maxdev_P2.1MPa": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "Larachi bed porosity 0.39 for the printed 0.38 (Fig. 9)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c9_maxdev_P1.1MPa": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "Larachi bed porosity 0.39 for the printed 0.38 (Fig. 9)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c9_maxdev_P0.3MPa": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "Larachi bed porosity 0.39 for the printed 0.38 (Fig. 9)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c6_bstat_a_eg40_0.3MPa": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "f_GL switched on inside reading a",
+      "40 % ethylene glycol given the water viscosity"
+    ],
+    "c6_bstat_b_eg40_0.3MPa": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "40 % ethylene glycol given the water viscosity",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c6_bstat_c_eg40_0.3MPa": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "40 % ethylene glycol given the water viscosity",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c6_bstat_a_ethanol_0.1MPa": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "f_GL switched on inside reading a"
+    ],
+    "c6_bstat_b_ethanol_0.1MPa": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c6_bstat_c_ethanol_0.1MPa": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c6_bstat_a_water_pair": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "f_GL switched on inside reading a"
+    ],
+    "c6_bstat_b_water_pair": [
+      "Wammes bed porosity 0.40 for the printed 0.39"
+    ],
+    "c6_bstat_c_water_pair": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c6_bstat_c_water_pair_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c6_bstat_c_water_pair_6": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c8_bt_water_03": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_bt_water_6": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c8_bt_eg40_03": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "40 % ethylene glycol given the water viscosity",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_bt_ethanol_01": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_bt_d_water_6": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "reading d computed with j_r squared",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c10_min_N2_0.11": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c10_max_N2_0.11": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c10_min_He_0.09": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c10_max_He_0.09": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c10_min_He_0.36": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c10_max_He_0.36": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "ax_inlet_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "ax_Pout_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "ax_bedmean_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "ax_fv800_P_out_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "ax_fv800_bedmean_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "ax_inlet_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "ax_Pout_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "ax_bedmean_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "ax_fv800_P_out_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "ax_fv800_bedmean_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "rd_inlet_rms": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "rd_bedmean_rms": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c1_rms": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c1_absmean_max": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c2_rms": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "frictional reading computed without its hydrostatic term",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c14_mean_abs": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c14_bias": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c14_se": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c14_max_abs": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c3_spread": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "beta_stat": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "beta_r_w91c": [
+      "Wammes bed porosity 0.40 for the printed 0.39"
+    ],
+    "fig5m_mean_abs": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "fig5m_max_abs": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c9_maxdev": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "Larachi bed porosity 0.39 for the printed 0.38 (Fig. 9)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c9_rms": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "Larachi bed porosity 0.39 for the printed 0.38 (Fig. 9)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c9_low21_maxdev": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "Larachi bed porosity 0.39 for the printed 0.38 (Fig. 9)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c9_jG0_beta4": [
+      "Larachi bed porosity 0.39 for the printed 0.38 (Fig. 9)"
+    ],
+    "c6_dev_max": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "40 % ethylene glycol given the water viscosity",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5_rms_a_6": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "f_GL switched on inside reading a",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5_rms_b_6": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c5_rms_c_6": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5_rms_a_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "f_GL switched on inside reading a",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5_rms_b_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5_rms_c_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5_rms_d_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "reading d computed with j_r squared",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c5_rms_c_03He": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5_rms_c_6He": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_end_gap_6": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c8_end_gap_03": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c10_min": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c10_max": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c11_Lmin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "inertia shape factors Gamma = 1e4",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c11_Lmax": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "inertia shape factors Gamma = 1e4",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c11_ratio": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "inertia shape factors Gamma = 1e4",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c13_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c13_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_omin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_omax": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c8_Re_water_03": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_Re_water_6": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c8_Re_eg40_03": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "40 % ethylene glycol given the water viscosity",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_Re_ethanol_01": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_Re_d_water_6": [
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "reading d computed with j_r squared",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c12_gap_P_out_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap100_P_out_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap800_P_out_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap_bedmean_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap100_bedmean_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap800_bedmean_T0": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_radau_T0": [
+      "Radau reference only: bed 1e-6 longer"
+    ],
+    "c12_tele_T0": [
+      "telescoping sum only: inlet value 1 + 1e-7"
+    ],
+    "c12_roundoff_ratio_T0": [
+      "pymrm axial route only: gas density frozen at the inlet",
+      "gas density frozen at the inlet in both axial routes",
+      "telescoping sum only: inlet value 1 + 1e-7"
+    ],
+    "c12_gap_P_out_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap100_P_out_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap800_P_out_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap_bedmean_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap100_bedmean_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gap800_bedmean_LP": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_radau_LP": [
+      "Radau reference only: bed 1e-6 longer"
+    ],
+    "c12_tele_LP": [
+      "telescoping sum only: inlet value 1 + 1e-7"
+    ],
+    "c12_roundoff_ratio_LP": [
+      "pymrm axial route only: gas density frozen at the inlet",
+      "gas density frozen at the inlet in both axial routes",
+      "telescoping sum only: inlet value 1 + 1e-7"
+    ],
+    "c12_gaps_met": [
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "temperature 20 K (degC read as K) everywhere",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gapratio_min": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_gapratio_max": [
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c12_omin_window": [
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 1/sqrt(n))",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c12_omax_window": [
+      "pymrm axial route only: gas density frozen at the inlet",
+      "pymrm axial route only: source x (1 + 10/n^2)",
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c1_rms_margin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c1_mean_margin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c2_margin": [
+      "frictional reading computed without its hydrostatic term"
+    ],
+    "c3_sd_margin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c3_spread_margin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5c_margin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5a_margin": [
+      "f_GL switched on inside reading a"
+    ],
+    "c6_margin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "40 % ethylene glycol given the water viscosity",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c9_margin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c10_margin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c11_margin": [
+      "inertia shape factors Gamma = 1e4"
+    ],
+    "c13_T0_margin": [
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c13_LP_margin": [
+      "gas density frozen at the inlet in both axial routes"
+    ],
+    "c4_margin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c7_margin": [
+      "reading d computed with j_r squared",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c14_count": [
+      "gas viscosity set to the liquid viscosity everywhere",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5_nosol_d_6": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "reading d computed with j_r squared",
+      "gas density at 1 bar inside f_GL"
+    ],
+    "c5_nosol_c_03He": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c5_nosol_c_6He": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "Wammes bed porosity 0.40 for the printed 0.39",
+      "gas viscosity set to the liquid viscosity everywhere",
+      "gas density at 1 bar inside f_GL",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "fig4_sweep_gap": [
+      "brentq route only: j_L 1 % high"
+    ],
+    "fig5_sweep_gap": [
+      "brentq route only: j_L 1 % high"
+    ],
+    "fig9_sweep_gap": [
+      "brentq route only: j_L 1 % high"
+    ],
+    "mixture_identity": [
+      "frictional reading computed without its hydrostatic term"
+    ],
+    "id_reading_a_closed_form": [
+      "identity routes only: Eq. 10's A and B x (1 + 1e-6)"
+    ],
+    "id_eq10_limit_rate": [
+      "identity routes only: Eq. 10's A and B x (1 + 1e-6)"
+    ],
+    "c9_low21_ymin": [],
+    "c9_low21_ymax": [],
+    "fig4_n": [],
+    "fig5_n": [],
+    "c5_n_6": [],
+    "c5_n_03": [],
+    "c9_low21_n": [],
+    "c14_n": [],
+    "rd_inlet_n": []
+  },
+  "rows": {
+    "defined": 20,
+    "recorded": 20
+  },
+  "rows_nan": {
+    "c8_bt_water_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)"
+    ],
+    "c8_bt_water_6": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_bt_eg40_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c8_bt_ethanol_01": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)"
+    ],
+    "c8_bt_d_water_6": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_end_gap_6": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_end_gap_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)"
+    ],
+    "c8_Re_water_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)"
+    ],
+    "c8_Re_water_6": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c8_Re_eg40_03": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c8_Re_ethanol_01": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)"
+    ],
+    "c8_Re_d_water_6": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c7_margin": [
+      "f_GL removed everywhere (the same closure without gas-liquid drag)",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c6_bstat_c_eg40_0.3MPa": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c6_bstat_c_ethanol_0.1MPa": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c6_bstat_c_water_pair": [
+      "gas viscosity set to the liquid viscosity everywhere",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "c6_bstat_c_water_pair_03": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c6_bstat_c_water_pair_6": [
+      "gas viscosity set to the liquid viscosity everywhere",
+      "temperature 20 K (degC read as K) everywhere"
+    ],
+    "ax_inlet_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "ax_Pout_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "ax_bedmean_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "ax_fv800_P_out_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "ax_fv800_bedmean_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "ax_inlet_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "ax_Pout_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "ax_bedmean_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "ax_fv800_P_out_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "ax_fv800_bedmean_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c6_dev_max": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c5_rms_c_03He": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c5_rms_c_6He": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c13_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c13_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_omin": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_omax": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap_P_out_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap100_P_out_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap800_P_out_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap_bedmean_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap100_bedmean_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap800_bedmean_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_radau_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_tele_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_roundoff_ratio_T0": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap_P_out_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap100_P_out_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap800_P_out_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap_bedmean_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap100_bedmean_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gap800_bedmean_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_radau_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_tele_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_roundoff_ratio_LP": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gaps_met": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gapratio_min": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_gapratio_max": [
+      "gas density frozen at the inlet in both axial routes",
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_omin_window": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c12_omax_window": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c6_margin": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c13_T0_margin": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c13_LP_margin": [
+      "gas viscosity set to the liquid viscosity everywhere"
+    ],
+    "c6_bstat_b_water_pair": [
+      "temperature 20 K (degC read as K) everywhere"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+dataset_id: adanez-2012-fig21-contours
+title: "Adanez et al. (2012), Fig. 21, level curves of the characteristic reactivity over Delta X_s and Xbar_o,inFR, DIGITISED"
+status: complete
+source:
+  authors: ["Adanez, J.", "Abad, A.", "Garcia-Labiano, F.", "Gayan, P.", "de Diego, L. F."]
+  year: 2012
+  title: "Progress in Chemical-Looping Combustion and Reforming technologies"
+  container: "Progress in Energy and Combustion Science 38, 215-282"
+  doi: 10.1016/j.pecs.2011.09.001
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+  figure: >-
+    Fig. 21, p. 262 (PDF page 48): characteristic reactivity Phi_j as level curves 2.9, 2.8, 2.7, 2.5, 2, 1.5, 1, 0.5 over Delta X_s
+    (top axis, 0 to 1) and Xbar_o,inFR (left axis, 0 to 1); thick diagonal Delta X_s = Xbar_o,inFR. Caption:
+    spherical geometry of particles or grains (Table 12, second row).
+provenance_tier:
+  tier: 4
+  note: "DIGITISED model output (a plot of Table 12 row 2), not data."
+acquisition:
+  method: digitised
+  figure: "Fig. 21, p. 262 (PDF page 48)"
+  date: 2026-12-21
+  tool: "pdftoppm -r 600 render and the planner's script digitise_adanez.py (kept in the build notes, gallery-sweep-notes/i18_data/, not in the repository)"
+  resolution: "600 ppi render; 1613.5 px per unit in Delta X_s, 1627.4 px per unit in Xbar_o,inFR"
+  procedure: >-
+    x calibrated on the six top-axis ticks (0 to 1.0, residuals under 0.5 px), y on the ten inward left-axis
+    ticks. Along the pixel rows at Xbar_o,inFR 0.45, 0.50, 0.55, 0.60, 0.75, 0.80, 0.95 the ink runs are taken;
+    runs at Delta X_s below 0.02 (axis ticks) are dropped; a row is kept only when exactly eight thin runs (at
+    most 8 px) and one wide run (the diagonal, 10 px or more) remain; the thin runs are assigned to the levels
+    by left-to-right order only (no model used). Rows 0.65, 0.70, 0.85, 0.90 are skipped automatically (a
+    level label sits on the row). Level 0 marks the diagonal.
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
+  estimated_error: "line width about 4 px (0.0025 in Delta X_s); calibration residual under 0.5 px. The diagonal reads within 0.0005 of Delta X_s = Xbar_o,inFR. The top frame line is drawn at Xbar_o,inFR = 0.984, not 1.0; the tick calibration is used, not the frame."
+use: "DIGITISED, labelled: C6, the largest deviation of the read Delta X_s from the computed level curve of Table 12 row 2 at the read Xbar_o,inFR. Not a fit target; no parameter is taken from it."
+columns:
+- {name: Xo_inFR, unit: "-", description: "Xbar_o,inFR of the pixel row"}
+- {name: Phi_level, unit: "-", description: "level assigned by order (0 for the diagonal)"}
+- {name: dXs_digitised, unit: "-", description: "Delta X_s read"}
+- {name: x_px, unit: px, description: "run centre, column"}
+- {name: y_px, unit: px, description: "pixel row"}
+- {name: run_px, unit: px, description: "run length"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

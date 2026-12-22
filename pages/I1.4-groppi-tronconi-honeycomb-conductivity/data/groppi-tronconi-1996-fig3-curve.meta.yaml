@@ -1,0 +1,35 @@
+dataset_id: groppi-tronconi-1996-fig3-curve
+title: "Groppi and Tronconi (1996), Fig. 3, percentage difference of the global heat flux, continuous against discrete model, DIGITISED"
+status: complete
+source:
+  authors: ["Groppi, G.", "Tronconi, E."]
+  year: 1996
+  title: "Continuous vs. discrete models of nonadiabatic monolith catalysts"
+  container: "AIChE Journal 42(8), 2382-2387"
+  doi: 10.1002/aic.690420829
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+  figure: >-
+    Fig. 3, p. 2385 (PDF page 4): [(Qcont-Qdisc)/Qdisc] x 100 against k_s*^0, linear axes, x 0 to 1000, y 0 to 30; caption eps = 0.7, Pe'^0 = 202, L* = 40, T*_ext = 1.76, D* = 40. Nu not printed.
+provenance_tier:
+  tier: 4
+  note: "DIGITISED curve of the paper's own model output (not measurements). The authors report no measurements."
+acquisition:
+  method: digitised
+  date: 2026-12-21
+  tool: "pdftoppm -r 300 render and the planner's script digitise_groppi.py (kept in the build notes, gallery-sweep-notes/i14_data/, not in the repository)"
+  resolution: "300 ppi render"
+  procedure: >-
+    Crop of page 4 at 300 ppi. Frame from the long ink lines (x = k_s* 0 and 1000); y calibrated from the tick rows 15 and 27 (21.33 px per percentage point). Per column the centre of the single ink run of length 4 px or more inside the frame.
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
+  estimated_error: "+-0.2 points right of k_s* = 100; the line is about 8 px (0.4 points) wide; on the steep branch below k_s* = 60 a column cuts the line obliquely and the run centre is biased. The first drawn column is at k_s* about 15 (the line start, not a printed abscissa)."
+use: "Scale only: drawn beside the page's 20-ring surrogate gap and the Eq. 12 effect. The paper's discrete model, its Nu and its temperature-dependent properties are not printed, so no verdict compares a page number with this curve. Ratios at five k_s* are printed, not claimed."
+columns:
+- {name: ks_star, unit: "-", description: "abscissa k_s*^0 read"}
+- {name: gap_percent, unit: "%", description: "ordinate read"}
+- {name: x_px, unit: "px", description: "column in the crop"}
+- {name: y_px, unit: "px", description: "run centre row in the crop"}
+- {name: run_px, unit: "px", description: "length of the ink run"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

@@ -1,0 +1,38 @@
+dataset_id: wammes-westerterp-1991-table2
+title: "Physical properties of the fluids at 293 K (Table 2) and the residual hold-up (p. 411) of Wammes and Westerterp (1991)"
+status: complete
+
+source:
+  authors: ["Wammes, W. J. A.", "Westerterp, K. R."]
+  year: 1991
+  title: "Hydrodynamics in a Pressurized Cocurrent Gas-liquid Trickle-bed Reactor"
+  container: "Chemical Engineering & Technology 14(6), 406-413"
+  doi: "10.1002/ceat.270140608"
+  access: >
+    PDF (a 300 ppi scan) held outside the repository (~/papers/pymrm-gallery/); journal page = PDF page + 405.
+    No PDF and no page image is stored in this repository.
+  licence: "all rights reserved (numeric facts transcribed; no text block, table image or page image reproduced)"
+
+acquisition:
+  method: table
+  procedure: >
+    Transcribed as printed (column `printed`, read as strings) from 300 ppi renders of p. 408 (Table 2, whose
+    viscosity column is headed 10^3 eta [N s/m2]) and p. 411 (the residual hold-up sentence), not from the text
+    layer. Viscosities are stored as printed, times 10^3.
+  operator: "Claude Opus 5.5 (assisted), builder agent"
+  date: 2026-12-21
+  estimated_error: "transcription; the printed values carry 2 to 4 significant digits"
+
+conditions: >
+  Wammes and Westerterp's own fluids at 293 K. This paper carries none of the data of Attou et al.'s figures
+  (those come from Wammes et al. 1991a, b and Larachi et al. 1991a, b, not consulted); the page borrows its
+  properties for Attou et al.'s Wammes and Larachi systems (CHOSEN).
+
+columns:
+  - {name: quantity, unit: "-", description: "property; the suffix _x1e3 marks a value printed times 10^3"}
+  - {name: printed, unit: "see unit", description: "value as printed"}
+  - {name: unit, unit: "-", description: "unit of the printed value"}
+  - {name: where, unit: "-", description: "page and table or line of the source"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist Publications v. Rural Telephone, 1991).

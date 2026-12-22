@@ -1,0 +1,34 @@
+dataset_id: storti-1993-table2
+title: "Storti et al. (1993), Table 2, operating, adsorbent and equilibrium parameters of the SMB pilot plant, as printed"
+status: complete
+source:
+  authors: ["Storti, G.", "Mazzotti, M.", "Morbidelli, M.", "Carra, S."]
+  year: 1993
+  title: "Robust Design of Binary Countercurrent Adsorption Separation Processes"
+  container: "AIChE Journal 39(3), 471-492"
+  doi: 10.1002/aic.690390310
+  pages: "Table 2, p. 484 (journal page = PDF page + 470)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "Printed table. The paper says Gamma_inf and the K_i were estimated by fitting preliminary breakthrough experiments on the pilot plant (p. 484); no uncertainty is printed."
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Page rendered with pdftoppm at 300 ppi and every entry read on the image (the text layer, which renders
+    rho_f as "I", was not used for any digit). Values kept as printed so that the half unit of the last digit is
+    known; the pressure 3 x 10^6 Pa is written 3e6.
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 ppi"
+  estimated_error: "half a unit of the last printed digit; K_B = 1 is the reference of the ratios (read as exact, CHOSEN)"
+use: "K_A, K_B, K_D and the feed composition enter every result for the Table 2 system; sigma and eps* are recomputed as a check of the table arithmetic."
+columns:
+- {name: parameter, unit: "-", description: "row label as printed"}
+- {name: symbol, unit: "-", description: "symbol used on the page"}
+- {name: value, unit: "-", description: "value as printed"}
+- {name: unit, unit: "-", description: "unit as printed"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

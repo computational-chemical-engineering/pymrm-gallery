@@ -1,0 +1,37 @@
+dataset_id: bouwmeester-1994-table3
+title: Bouwmeester, Kruidhof and Burggraaf (1994), Table 3, parameters of Eq. (13) fitted to oxygen permeability data of two perovskites, as printed
+status: complete
+source:
+  authors: ["Bouwmeester, H. J. M.", "Kruidhof, H.", "Burggraaf, A. J."]
+  year: 1994
+  title: "Importance of the surface exchange kinetics as rate limiting step in oxygen permeation through mixed-conducting oxides"
+  container: "Solid State Ionics 72, 185-194"
+  doi: 10.1016/0167-2738(94)90145-7
+  pages: "Table 3, p. 192 (journal page = PDF page + 184); Eq. (13), p. 191"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+provenance_tier:
+  tier: 2
+  note: "Fit results of the authors' own permeability data; the meaning of the printed +- is not stated."
+acquisition:
+  method: table
+  date: 2026-12-21
+  tool: transcribed from page images
+  procedure: >
+    Pages rendered with pdftoppm at 300 ppi and every value read on the image; the text layer was not used for
+    any digit. Values are kept as printed and read with dtype=str where rounding matters.
+  operator: "Claude Opus 5.5 (builder), 2026-12-21, after the planner's reading at 300 and 600 ppi"
+  estimated_error: "half a unit of the last printed digit"
+use: "C12: the beta/L slopes of the two figure rows; the 0.05 cm pair gives the apparent activation energy reported, not used, in the README."
+columns:
+- {name: perovskite, unit: "-", description: "composition as printed (delta written d)"}
+- {name: L_cm, unit: "cm", description: "specimen thickness"}
+- {name: T_C, unit: "degC", description: "temperature"}
+- {name: beta_1e10, unit: "1e-10 mol cm-1 s-1 atm-n", description: "beta x 1e10 as printed"}
+- {name: beta_pm_1e10, unit: "1e-10 mol cm-1 s-1 atm-n", description: "printed +- of beta (meaning not stated)"}
+- {name: n, unit: "-", description: "pressure exponent n"}
+- {name: n_pm, unit: "-", description: "printed +- of n"}
+- {name: figure, unit: "-", description: "figure showing the row's data, matched by T and n"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.

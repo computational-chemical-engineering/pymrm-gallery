@@ -1,0 +1,1399 @@
+{
+  "page": "H1.2",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "gamma_j0": {
+      "kind": "value",
+      "value": 22997468956721.145,
+      "rtol": 1e-06
+    },
+    "beta0_eq22": {
+      "kind": "value",
+      "value": 67839141465254.11,
+      "rtol": 1e-06
+    },
+    "c1_gamma_j0_halfunits": {
+      "kind": "bound",
+      "value": 0.005062086557710938,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "half a unit of 2.3e13"
+    },
+    "c1_beta0_halfunits": {
+      "kind": "bound",
+      "value": 0.32171706949178125,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "half a unit of 6.8e13"
+    },
+    "EA_Ed10": {
+      "kind": "exact",
+      "value": 13.3,
+      "structural": true,
+      "note": "Ed + EB - 2.0 on printed numbers (Eq. 15)"
+    },
+    "c2_gap": {
+      "kind": "bound",
+      "value": 7.664703473619916e-05,
+      "min": 0.0,
+      "basis": "identity",
+      "note": "R intervals of Eq. 30's two numbers disjoint"
+    },
+    "c2_R_1007_lo": {
+      "kind": "value",
+      "value": 1.9851116625310175,
+      "rtol": 1e-09
+    },
+    "c2_R_1007_hi": {
+      "kind": "value",
+      "value": 1.987083954297069,
+      "rtol": 1e-09
+    },
+    "c2_R_3516_lo": {
+      "kind": "value",
+      "value": 1.9871606013318053,
+      "rtol": 1e-09
+    },
+    "c2_R_3516_hi": {
+      "kind": "value",
+      "value": 1.9872570091415944,
+      "rtol": 1e-09
+    },
+    "c31_recomputed": {
+      "kind": "value",
+      "value": 10.127653637364212,
+      "rtol": 1e-06
+    },
+    "c31_M2": {
+      "kind": "value",
+      "value": 10.153950868791439,
+      "rtol": 1e-06
+    },
+    "gamma_373": {
+      "kind": "value",
+      "value": 1.6166754065877798,
+      "rtol": 1e-06
+    },
+    "gamma_673": {
+      "kind": "value",
+      "value": 1.2035654591365779,
+      "rtol": 1e-06
+    },
+    "gamma_973": {
+      "kind": "value",
+      "value": 1.0009694607559274,
+      "rtol": 1e-06
+    },
+    "gamma_673_no2pi": {
+      "kind": "value",
+      "value": 3.016891210240988,
+      "rtol": 1e-06
+    },
+    "h1_eq35": {
+      "kind": "value",
+      "value": 13.80615106901,
+      "rtol": 1e-06
+    },
+    "h2_eq35": {
+      "kind": "value",
+      "value": 43.65888309844011,
+      "rtol": 1e-06
+    },
+    "h_support_molH2": {
+      "kind": "value",
+      "value": 138.0615106901,
+      "rtol": 1e-06
+    },
+    "h_support_molH": {
+      "kind": "value",
+      "value": 69.03075534505,
+      "rtol": 1e-06
+    },
+    "theta1_eq_973_Ns_printed": {
+      "kind": "value",
+      "value": 0.7143291822958735,
+      "rtol": 1e-06
+    },
+    "theta1_eq_973_Ns_formula": {
+      "kind": "value",
+      "value": 0.7181039422132435,
+      "rtol": 1e-06
+    },
+    "Ns_formula": {
+      "kind": "exact",
+      "value": 2.767803971728401e-09,
+      "structural": true,
+      "note": "Nb^(2/3)/N_A^(1/3), printed inputs"
+    },
+    "ns_margin": {
+      "kind": "bound",
+      "value": 0.003774759917369974,
+      "min": 0.001,
+      "basis": "chosen",
+      "note": "printed Ns closer to Fig. 9b at 973 K by 2 px or more"
+    },
+    "tstar_1um": {
+      "kind": "value",
+      "value": 528.4303606250288,
+      "rtol": 1e-06
+    },
+    "tstar_10um": {
+      "kind": "value",
+      "value": 461.60100858364245,
+      "rtol": 1e-06
+    },
+    "tstar_100um": {
+      "kind": "value",
+      "value": 409.7774168826149,
+      "rtol": 1e-06
+    },
+    "tstar_minus_525": {
+      "kind": "value",
+      "value": 3.4303606250288112,
+      "rtol": 1e-06
+    },
+    "tstar_corner_min": {
+      "kind": "value",
+      "value": 524.5829018357168,
+      "rtol": 1e-06
+    },
+    "tstar_corner_max": {
+      "kind": "value",
+      "value": 532.3251664039942,
+      "rtol": 1e-06
+    },
+    "c3_margin": {
+      "kind": "bound",
+      "value": 0.4170981642831748,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "525 K inside the corner window of T*"
+    },
+    "tstar_corner_min_R_low": {
+      "kind": "value",
+      "value": 525.0694600678241,
+      "rtol": 1e-06
+    },
+    "c3_margin_R_low": {
+      "kind": "value",
+      "value": -0.0694600678241386,
+      "rtol": 1e-06
+    },
+    "R_flip_Tstar_window": {
+      "kind": "value",
+      "value": 1.9854101275982836,
+      "rtol": 1e-06
+    },
+    "n_corners": {
+      "kind": "exact",
+      "value": 128,
+      "structural": true,
+      "note": "2^7 corners, a count of the construction"
+    },
+    "dtstar_1um": {
+      "kind": "value",
+      "value": 126.56169854137966,
+      "rtol": 1e-06
+    },
+    "dtstar_10um": {
+      "kind": "value",
+      "value": 110.55573647520788,
+      "rtol": 1e-06
+    },
+    "dtstar_100um": {
+      "kind": "value",
+      "value": 98.14372861396555,
+      "rtol": 1e-06
+    },
+    "c4_band_margin": {
+      "kind": "bound",
+      "value": 3.4383014586203444,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "dT* in [70, 130] K at 1, 10, 100 um"
+    },
+    "t_half_1um": {
+      "kind": "value",
+      "value": 507.1868674374579,
+      "rtol": 1e-06
+    },
+    "dt_half_1um": {
+      "kind": "value",
+      "value": 121.77577957626073,
+      "rtol": 1e-06
+    },
+    "dt_half_10um": {
+      "kind": "value",
+      "value": 106.60569528496944,
+      "rtol": 1e-06
+    },
+    "dt_half_100um": {
+      "kind": "value",
+      "value": 94.95796609802471,
+      "rtol": 1e-06
+    },
+    "j_over_js_at_tstar": {
+      "kind": "value",
+      "value": 0.7060276858110696,
+      "rtol": 1e-06
+    },
+    "dzstar_573": {
+      "kind": "value",
+      "value": 2.9022888409279927e-05,
+      "rtol": 1e-06
+    },
+    "dzstar_673": {
+      "kind": "value",
+      "value": 3.2828214774087646e-06,
+      "rtol": 1e-06
+    },
+    "fig11_score": {
+      "kind": "bound",
+      "value": 0.017063067659319753,
+      "max": 0.035,
+      "basis": "chosen",
+      "note": "2 px reading band, decades"
+    },
+    "fig11_s2b_U": {
+      "kind": "value",
+      "value": 0.017063067659319753,
+      "rtol": 1e-06
+    },
+    "fig11_s2b_Z": {
+      "kind": "value",
+      "value": 0.1635412624237098,
+      "rtol": 1e-06
+    },
+    "fig11_s2b_L": {
+      "kind": "value",
+      "value": 0.6019248688194687,
+      "rtol": 1e-06
+    },
+    "fig11_n_points": {
+      "kind": "exact",
+      "value": 33,
+      "structural": true,
+      "note": "points of the file with ncc >= 0.4"
+    },
+    "ratio_theta1_373": {
+      "kind": "value",
+      "value": 7.374740688143882,
+      "rtol": 1e-06
+    },
+    "s2b_limit_L_373": {
+      "kind": "value",
+      "value": 4.702823415346472e-05,
+      "rtol": 1e-06
+    },
+    "s2b_limit_U_373": {
+      "kind": "value",
+      "value": 0.00015010510925678403,
+      "rtol": 1e-06
+    },
+    "route_gap_max": {
+      "kind": "bound",
+      "value": 2.4797941478027496e-12,
+      "max": 1e-09,
+      "basis": "identity",
+      "note": "linear bulk: FV exact; n = 2..64"
+    },
+    "route_gap_256": {
+      "kind": "bound",
+      "value": 5.098207411791122e-10,
+      "max": 1e-08,
+      "basis": "theory",
+      "note": "round-off grows as n^2"
+    },
+    "route_gap_over_roundoff": {
+      "kind": "bound",
+      "value": 2.2369821052593597,
+      "max": 10.0,
+      "basis": "theory",
+      "note": "gap / (n^2 eps X1/(X1-X2))"
+    },
+    "newton_restarts": {
+      "kind": "exact",
+      "value": 0,
+      "structural": true,
+      "note": "a count; asserted 0 at baseline"
+    },
+    "newton_its_max": {
+      "kind": "bound",
+      "value": 19.0,
+      "max": 30.0,
+      "basis": "chosen",
+      "structural": true,
+      "note": "a count of iterations"
+    },
+    "newton_its_min": {
+      "kind": "exact",
+      "value": 5,
+      "structural": true,
+      "note": "a count of iterations"
+    },
+    "test_J": {
+      "kind": "value",
+      "value": 0.00043614993319552117,
+      "rtol": 1e-06
+    },
+    "test_J_over_JS": {
+      "kind": "value",
+      "value": 0.8480508613794341,
+      "rtol": 1e-06
+    },
+    "test_theta1": {
+      "kind": "value",
+      "value": 0.99196913168044,
+      "rtol": 1e-06
+    },
+    "test_theta2": {
+      "kind": "value",
+      "value": 0.5228153285462457,
+      "rtol": 1e-06
+    },
+    "test_n_local": {
+      "kind": "value",
+      "value": 0.444330695352176,
+      "rtol": 1e-06
+    },
+    "readings_passing": {
+      "kind": "exact",
+      "value": "L"
+    },
+    "rejected_min_factor": {
+      "kind": "value",
+      "value": 22.264077799423188,
+      "rtol": 1e-06
+    },
+    "rejected_min_factor_Ns_formula": {
+      "kind": "value",
+      "value": 22.439506641845863,
+      "rtol": 1e-06
+    },
+    "rejected_min_factor_Tdig": {
+      "kind": "value",
+      "value": 22.28615329176544,
+      "rtol": 1e-06
+    },
+    "fig7_score_Ns_formula": {
+      "kind": "value",
+      "value": 0.007371605751084794,
+      "rtol": 1e-06
+    },
+    "fig5a_score_Ns_formula": {
+      "kind": "value",
+      "value": 0.015998724178399648,
+      "rtol": 1e-06
+    },
+    "fig10b_read_max": {
+      "kind": "exact",
+      "value": 1.0088,
+      "structural": true,
+      "note": "largest kept read of the file: a symbol on the top frame line"
+    },
+    "fig10b_n_above_one": {
+      "kind": "exact",
+      "value": 5,
+      "structural": true,
+      "note": "kept reads of the file above full coverage"
+    },
+    "fig10b_score_le_one": {
+      "kind": "value",
+      "value": 0.0021765587936184855,
+      "rtol": 1e-06
+    },
+    "fig10b_score_all_points": {
+      "kind": "value",
+      "value": 0.010435971513404918,
+      "rtol": 1e-06
+    },
+    "fig10b_score_Tdig": {
+      "kind": "value",
+      "value": 0.013008628002464606,
+      "rtol": 1e-06
+    },
+    "ratio_min": {
+      "kind": "value",
+      "value": 2.0734766490590713,
+      "rtol": 1e-06
+    },
+    "ratio_max": {
+      "kind": "value",
+      "value": 7.506045440744568,
+      "rtol": 1e-06
+    },
+    "ratio_lo_band": {
+      "kind": "bound",
+      "value": 0.036738324529535626,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "10 % band on 'about 2'"
+    },
+    "ratio_hi_band": {
+      "kind": "bound",
+      "value": 0.000806058765942419,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "10 % band on '7.5'"
+    },
+    "X1_max": {
+      "kind": "bound",
+      "value": 0.028844054418022586,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "the printed 'below 0.03'"
+    },
+    "theta1_10atm_min": {
+      "kind": "bound",
+      "value": 0.9162825091795724,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "the printed 'above 0.90'"
+    },
+    "X1_400_10atm": {
+      "kind": "value",
+      "value": 0.08704856014226026,
+      "rtol": 1e-06
+    },
+    "X1_373_10atm": {
+      "kind": "value",
+      "value": 0.10246843111020523,
+      "rtol": 1e-06
+    },
+    "c11_order_margin": {
+      "kind": "bound",
+      "value": 0.004183679856173073,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "n_none < 0.5 < n_h1 < n_h2, all rules"
+    },
+    "n_473": {
+      "kind": "bound",
+      "value": 0.0027831454885903404,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "desorption limited: toward 0"
+    },
+    "c10_tstar_margin": {
+      "kind": "bound",
+      "value": 0.11523183900287864,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "0 < n(T*) < 0.5"
+    },
+    "n_tstar": {
+      "kind": "value",
+      "value": 0.38476816099712136,
+      "rtol": 1e-06
+    },
+    "n_973": {
+      "kind": "value",
+      "value": 0.5029604420143663,
+      "rtol": 1e-06
+    },
+    "n_673_P1e-8": {
+      "kind": "bound",
+      "value": 0.9120286193429195,
+      "min": 0.9,
+      "basis": "chosen",
+      "note": "extension: toward 1"
+    },
+    "n_673_P1e-6": {
+      "kind": "value",
+      "value": 0.6837554563835132,
+      "rtol": 1e-06
+    },
+    "lowP_J_over_ads": {
+      "kind": "value",
+      "value": 0.41144746484298905,
+      "rtol": 1e-06
+    },
+    "lowP_theta1_over_eq": {
+      "kind": "value",
+      "value": 0.7672248380741427,
+      "rtol": 1e-06
+    },
+    "lowP_theta2_over_theta1": {
+      "kind": "value",
+      "value": 0.8362174481570521,
+      "rtol": 1e-06
+    },
+    "F7_J_none_U": {
+      "kind": "value",
+      "value": 0.0002774153928205225,
+      "rtol": 1e-06
+    },
+    "F7_J_none_Z": {
+      "kind": "value",
+      "value": 0.0002321973561412671,
+      "rtol": 1e-06
+    },
+    "fig5a_score": {
+      "kind": "bound",
+      "value": 0.008986764987977125,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "C8 threshold"
+    },
+    "fig5a_n": {
+      "kind": "exact",
+      "value": 23,
+      "structural": true,
+      "note": "points of the file with ncc >= 0.4"
+    },
+    "fig5a_score_U": {
+      "kind": "value",
+      "value": 0.5676978084463631,
+      "rtol": 1e-06
+    },
+    "fig5a_score_Z": {
+      "kind": "value",
+      "value": 0.49953870670860834,
+      "rtol": 1e-06
+    },
+    "fig5b_score": {
+      "kind": "bound",
+      "value": 0.017695649019976223,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "C8 threshold"
+    },
+    "fig5b_n": {
+      "kind": "exact",
+      "value": 20,
+      "structural": true,
+      "note": "points of the file with ncc >= 0.4"
+    },
+    "fig5b_score_U": {
+      "kind": "value",
+      "value": 0.48809816606407885,
+      "rtol": 1e-06
+    },
+    "fig5b_score_Z": {
+      "kind": "value",
+      "value": 0.44528155598846375,
+      "rtol": 1e-06
+    },
+    "fig7_score": {
+      "kind": "bound",
+      "value": 0.002553519508414126,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "C8 threshold"
+    },
+    "fig7_n": {
+      "kind": "exact",
+      "value": 12,
+      "structural": true,
+      "note": "points of the file with ncc >= 0.4"
+    },
+    "fig7_score_U": {
+      "kind": "value",
+      "value": 2.204984661763493,
+      "rtol": 1e-06
+    },
+    "fig7_score_Z": {
+      "kind": "value",
+      "value": 1.7156739418827998,
+      "rtol": 1e-06
+    },
+    "fig9b_score": {
+      "kind": "bound",
+      "value": 0.004081770372073801,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "C8 threshold"
+    },
+    "fig9b_n": {
+      "kind": "exact",
+      "value": 19,
+      "structural": true,
+      "note": "points of the file with ncc >= 0.4"
+    },
+    "fig9b_score_U": {
+      "kind": "value",
+      "value": 0.0042929730847945935,
+      "rtol": 1e-06
+    },
+    "fig9b_score_Z": {
+      "kind": "value",
+      "value": 0.004290264729805537,
+      "rtol": 1e-06
+    },
+    "fig10b_score": {
+      "kind": "bound",
+      "value": 0.009057107722208024,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "C8 threshold"
+    },
+    "fig10b_n": {
+      "kind": "exact",
+      "value": 32,
+      "structural": true,
+      "note": "points of the file with ncc >= 0.4"
+    },
+    "fig10b_score_U": {
+      "kind": "value",
+      "value": 0.32244245325499843,
+      "rtol": 1e-06
+    },
+    "fig10b_score_Z": {
+      "kind": "value",
+      "value": 0.28145457870323587,
+      "rtol": 1e-06
+    },
+    "fig5a_margin": {
+      "kind": "value",
+      "value": 0.011013235012022875,
+      "rtol": 1e-06
+    },
+    "fig5b_margin": {
+      "kind": "value",
+      "value": 0.0023043509800237776,
+      "rtol": 1e-06
+    },
+    "fig7_margin": {
+      "kind": "value",
+      "value": 0.002446480491585874,
+      "rtol": 1e-06
+    },
+    "fig10b_margin": {
+      "kind": "value",
+      "value": 0.0009428922777919759,
+      "rtol": 1e-06
+    },
+    "ratio_min_U": {
+      "kind": "value",
+      "value": 1.8180630861007117,
+      "rtol": 1e-06
+    },
+    "ratio_max_U": {
+      "kind": "value",
+      "value": 2.310521164937891,
+      "rtol": 1e-06
+    },
+    "ratio_min_Z": {
+      "kind": "value",
+      "value": 2.0690044879433485,
+      "rtol": 1e-06
+    },
+    "ratio_max_Z": {
+      "kind": "value",
+      "value": 3.237338751592676,
+      "rtol": 1e-06
+    },
+    "F7_J_none": {
+      "kind": "value",
+      "value": 7.721938707214873e-05,
+      "rtol": 1e-06
+    },
+    "F7_n_local_1atm_none": {
+      "kind": "value",
+      "value": 0.4941283004464836,
+      "rtol": 1e-06
+    },
+    "F7_dn_local_1atm_none": {
+      "kind": "value",
+      "value": 0.0011283004464835988,
+      "rtol": 0.0001
+    },
+    "F7_n_nls_none": {
+      "kind": "value",
+      "value": 0.49364380473659636,
+      "rtol": 1e-06
+    },
+    "F7_dn_nls_none": {
+      "kind": "value",
+      "value": 0.0006438047365963651,
+      "rtol": 0.0001
+    },
+    "F7_n_loglog_none": {
+      "kind": "value",
+      "value": 0.4958163201438269,
+      "rtol": 1e-06
+    },
+    "F7_dn_loglog_none": {
+      "kind": "value",
+      "value": 0.0028163201438269336,
+      "rtol": 0.0001
+    },
+    "F7_J_h1": {
+      "kind": "value",
+      "value": 6.25971194237548e-05,
+      "rtol": 1e-06
+    },
+    "F7_n_local_1atm_h1": {
+      "kind": "value",
+      "value": 0.6003263376979836,
+      "rtol": 1e-06
+    },
+    "F7_dn_local_1atm_h1": {
+      "kind": "value",
+      "value": -0.014673662302016388,
+      "rtol": 0.0001
+    },
+    "F7_n_nls_h1": {
+      "kind": "value",
+      "value": 0.6059375529701135,
+      "rtol": 1e-06
+    },
+    "F7_dn_nls_h1": {
+      "kind": "value",
+      "value": -0.009062447029886456,
+      "rtol": 0.0001
+    },
+    "F7_n_loglog_h1": {
+      "kind": "value",
+      "value": 0.6463235128120408,
+      "rtol": 1e-06
+    },
+    "F7_dn_loglog_h1": {
+      "kind": "value",
+      "value": 0.03132351281204082,
+      "rtol": 0.0001
+    },
+    "F7_J_h2": {
+      "kind": "value",
+      "value": 4.0601033809947666e-05,
+      "rtol": 1e-06
+    },
+    "F7_n_local_1atm_h2": {
+      "kind": "value",
+      "value": 0.6485080738475683,
+      "rtol": 1e-06
+    },
+    "F7_dn_local_1atm_h2": {
+      "kind": "value",
+      "value": -0.003491926152431768,
+      "rtol": 0.0001
+    },
+    "F7_n_nls_h2": {
+      "kind": "value",
+      "value": 0.6478680368801967,
+      "rtol": 1e-06
+    },
+    "F7_dn_nls_h2": {
+      "kind": "value",
+      "value": -0.00413196311980335,
+      "rtol": 0.0001
+    },
+    "F7_n_loglog_h2": {
+      "kind": "value",
+      "value": 0.6748965181431776,
+      "rtol": 1e-06
+    },
+    "F7_dn_loglog_h2": {
+      "kind": "value",
+      "value": 0.022896518143177613,
+      "rtol": 0.0001
+    },
+    "langmuir_1um": {
+      "kind": "value",
+      "value": 0.009885720423321587,
+      "rtol": 1e-06
+    },
+    "langmuir_10um": {
+      "kind": "value",
+      "value": 0.0007289812042327037,
+      "rtol": 1e-06
+    },
+    "langmuir_100um": {
+      "kind": "value",
+      "value": 0.0005107725512689676,
+      "rtol": 1e-06
+    },
+    "n_check_rows": {
+      "kind": "exact",
+      "value": 95,
+      "structural": true,
+      "note": "rows of data/check_values.csv met"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "gamma_j0": [
+      "alpha = 1/6 in Eq. (20)"
+    ],
+    "beta0_eq22": [
+      "alpha = 1/6 in Eq. (20)"
+    ],
+    "c1_gamma_j0_halfunits": [
+      "alpha = 1/6 in Eq. (20)"
+    ],
+    "c1_beta0_halfunits": [
+      "alpha = 1/6 in Eq. (20)"
+    ],
+    "c2_gap": [
+      "1007 read as 1006 in the R interval of Eq. (30)"
+    ],
+    "c2_R_1007_lo": [
+      "1007 read as 1006 in the R interval of Eq. (30)"
+    ],
+    "c2_R_1007_hi": [
+      "1007 read as 1006 in the R interval of Eq. (30)"
+    ],
+    "c2_R_3516_lo": [
+      "351.6 read as 351.5 in the R interval of Eq. (30)"
+    ],
+    "c2_R_3516_hi": [
+      "351.6 read as 351.5 in the R interval of Eq. (30)"
+    ],
+    "c31_recomputed": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)"
+    ],
+    "c31_M2": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)"
+    ],
+    "gamma_373": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Gamma times 1e6 (a pressure-unit slip)"
+    ],
+    "gamma_673": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Gamma times 1e6 (a pressure-unit slip)"
+    ],
+    "gamma_973": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Gamma times 1e6 (a pressure-unit slip)"
+    ],
+    "gamma_673_no2pi": [
+      "Gamma times 1e6 (a pressure-unit slip)"
+    ],
+    "h1_eq35": [
+      "Eq. (35) example with J counted in mol H2"
+    ],
+    "h2_eq35": [
+      "Eq. (35) example with J counted in mol H2"
+    ],
+    "h_support_molH2": [
+      "Eq. (35) example with J counted in mol H2"
+    ],
+    "h_support_molH": [
+      "Eq. (35) example with J counted in mol H2"
+    ],
+    "theta1_eq_973_Ns_printed": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Gamma times 1e6 (a pressure-unit slip)"
+    ],
+    "theta1_eq_973_Ns_formula": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Gamma times 1e6 (a pressure-unit slip)"
+    ],
+    "ns_margin": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Gamma times 1e6 (a pressure-unit slip)"
+    ],
+    "tstar_1um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_10um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_100um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_minus_525": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_corner_min": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_corner_max": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "c3_margin": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_corner_min_R_low": [
+      "1007 read as 1006 in the R interval of Eq. (30)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "c3_margin_R_low": [
+      "1007 read as 1006 in the R interval of Eq. (30)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "dtstar_1um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "dtstar_10um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "dtstar_100um": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "c4_band_margin": [
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "j_over_js_at_tstar": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "dzstar_573": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "dzstar_673": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "fig11_score": [
+      "Ed = 12 for 10 kcal/mol",
+      "Fig. 11 surface-to-bulk curve under reading Z",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig11_s2b_U": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig11_s2b_Z": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig11_s2b_L": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "ratio_theta1_373": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "s2b_limit_L_373": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "s2b_limit_U_373": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "test_J": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "test_J_over_JS": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "test_theta1": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "test_theta2": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "test_n_local": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ed = 12 for 10 kcal/mol",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig7_score_Ns_formula": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig5a_score_Ns_formula": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_score_le_one": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_score_all_points": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_score_Tdig": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "ratio_min": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "ratio_max": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "ratio_lo_band": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "ratio_hi_band": [
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig5a_score": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig5b_score": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig7_score": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig9b_score": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)"
+    ],
+    "fig10b_score": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig5a_margin": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig5b_margin": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig7_margin": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_margin": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "R_flip_Tstar_window": [
+      "D0 of Table 1 one per cent high in the T* window"
+    ],
+    "c11_order_margin": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "n_473": [
+      "Ed = 8 kcal/mol in the exponent study",
+      "low-side film h = 5 cm/s in the exponent map"
+    ],
+    "c10_tstar_margin": [
+      "low-side film h = 5 cm/s in the exponent map"
+    ],
+    "n_tstar": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "low-side film h = 5 cm/s in the exponent map"
+    ],
+    "n_973": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "low-side film h = 5 cm/s in the exponent map"
+    ],
+    "n_673_P1e-8": [
+      "Gamma times 1e6 (a pressure-unit slip)"
+    ],
+    "n_673_P1e-6": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "lowP_J_over_ads": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "lowP_theta1_over_eq": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "lowP_theta2_over_theta1": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "F7_J_none_U": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "F7_J_none_Z": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "F7_J_none": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "F7_n_local_1atm_none": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "F7_dn_local_1atm_none": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "F7_n_nls_none": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "F7_dn_nls_none": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "F7_n_loglog_none": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "F7_dn_loglog_none": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study"
+    ],
+    "F7_J_h1": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_n_local_1atm_h1": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_dn_local_1atm_h1": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_n_nls_h1": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_dn_nls_h1": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_n_loglog_h1": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_dn_loglog_h1": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_J_h2": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_n_local_1atm_h2": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_dn_local_1atm_h2": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_n_nls_h2": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_dn_nls_h2": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_n_loglog_h2": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "F7_dn_loglog_h2": [
+      "Gamma times 1e6 (a pressure-unit slip)",
+      "Ed = 8 kcal/mol in the exponent study",
+      "Fig. 7 films on the swapped sides"
+    ],
+    "t_half_1um": [
+      "Ed = 12 for 10 kcal/mol"
+    ],
+    "dt_half_1um": [
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "dt_half_10um": [
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "dt_half_100um": [
+      "Ed = 12 for 10 kcal/mol",
+      "second Ed of the map 11 for 12 kcal/mol"
+    ],
+    "readings_passing": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "rejected_min_factor": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "rejected_min_factor_Ns_formula": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "rejected_min_factor_Tdig": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "X1_max": [
+      "reading U for the coupled model"
+    ],
+    "theta1_10atm_min": [
+      "P1 = 5 for 10 atm in the high-pressure case"
+    ],
+    "X1_400_10atm": [
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model",
+      "P1 = 5 for 10 atm in the high-pressure case"
+    ],
+    "X1_373_10atm": [
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model",
+      "P1 = 5 for 10 atm in the high-pressure case"
+    ],
+    "fig5a_score_U": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig5a_score_Z": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig5b_score_U": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig5b_score_Z": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig7_score_U": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig7_score_Z": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig9b_score_U": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig9b_score_Z": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig10b_score_U": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "fig10b_score_Z": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "ratio_min_U": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "ratio_max_U": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "ratio_min_Z": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "ratio_max_Z": [
+      "Eq. (31) without its T^-0.25, every reading"
+    ],
+    "route_gap_max": [
+      "route B only: wall gradient over a full cell",
+      "route B only: reading Z"
+    ],
+    "route_gap_256": [
+      "route B only: wall gradient over a full cell",
+      "route B only: reading Z"
+    ],
+    "route_gap_over_roundoff": [
+      "route B only: wall gradient over a full cell",
+      "route B only: reading Z"
+    ],
+    "langmuir_1um": [
+      "Langmuir route only: S0 = 0.01"
+    ],
+    "langmuir_10um": [
+      "Langmuir route only: S0 = 0.01"
+    ],
+    "langmuir_100um": [
+      "Langmuir route only: S0 = 0.01"
+    ]
+  },
+  "rows": {
+    "defined": 20,
+    "recorded": 20
+  }
+}

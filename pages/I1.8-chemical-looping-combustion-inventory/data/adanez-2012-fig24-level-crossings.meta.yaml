@@ -1,0 +1,37 @@
+dataset_id: adanez-2012-fig24-level-crossings
+title: "Adanez et al. (2012), Fig. 24, Delta X_s where the level curves cross the dashed minimum line, DIGITISED"
+status: complete
+source:
+  authors: ["Adanez, J.", "Abad, A.", "Garcia-Labiano, F.", "Gayan, P.", "de Diego, L. F."]
+  year: 2012
+  title: "Progress in Chemical-Looping Combustion and Reforming technologies"
+  container: "Progress in Energy and Combustion Science 38, 215-282"
+  doi: 10.1016/j.pecs.2011.09.001
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; no figure, table image or text reproduced)
+  figure: "Fig. 24, p. 265 (PDF page 51), as in adanez-2012-fig24-minimum-line.meta.yaml"
+provenance_tier:
+  tier: 4
+  note: "DIGITISED model output of the review's ref. [124], not data."
+acquisition:
+  method: digitised
+  figure: "Fig. 24, p. 265 (PDF page 51)"
+  date: 2026-12-21
+  tool: "pdftoppm -r 600 render and the planner's script digitise_adanez.py (kept in the build notes, gallery-sweep-notes/i18_data/, not in the repository)"
+  resolution: "600 ppi render, calibration as for the dashed line"
+  procedure: >-
+    Along two lines parallel to the fitted dashed line, 10 px and 14 px below it (the dashes themselves excluded),
+    the ink runs are taken per column; a level curve is a run present on both lines within 0.004 in Delta X_s.
+    Six such crossings remain and are assigned to the levels 40, 50, 70, 100, 150, 250 by order. The 32 level is
+    the printed label at Delta X_s = 0 (not a crossing).
+  operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
+  estimated_error: "line width about 4 px (0.003 in Delta X_s); the two offset lines agree within 0.0008"
+use: "DIGITISED scale: C10, where the smallest closure total reaches each printed level, scaled to the printed 32 kg/MWth at Delta X_s -> 0, with the rounding corners of the printed 32. Not a fit target."
+columns:
+- {name: level_kg_per_MWth, unit: kg/MWth, description: "printed level"}
+- {name: dXs_digitised_off10, unit: "-", description: "crossing read on the line 10 px below"}
+- {name: dXs_digitised_off14, unit: "-", description: "crossing read on the line 14 px below"}
+- {name: dXs_digitised_mean, unit: "-", description: "mean of the two reads (used)"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.
