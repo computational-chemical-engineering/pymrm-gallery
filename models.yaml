@@ -2480,7 +2480,7 @@ models:
     title: "Billet and Schultes (1999): packed-column load limits as one film balance"
     description: >
       Loading, flooding, holdup, pressure drop and mass transfer of dumped and arranged packings from closed
-      equations and six constants per packing. A film balance solved with pymrm returns the loading and
+      equations and six packing-specific constant columns in Table 2. A film balance solved with pymrm returns the loading and
       flooding equations: the flooding velocity follows from the film's turning point and, if the gas
       pressure gradient also acts on the film, from the condition the paper names; the flooding holdup
       follows from the turning point. The paper prints no derivation, and the page does not say which

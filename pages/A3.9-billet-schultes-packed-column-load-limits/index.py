@@ -27,7 +27,7 @@
 # **Catalog ID:** `A3.9` · **Structures:** `S3`, `S10` · **Tier:** T1
 #
 # Billet and Schultes give closed equations for the loading point, the flooding point, the holdup, the
-# pressure drop and the mass transfer of packed columns, with six constants per packing. This page asks two
+# pressure drop and the mass transfer of packed columns, with six packing-specific constant columns in Table 2. This page asks two
 # questions. Do the load equations follow from the liquid film that the paper describes, and from which
 # condition on it? And does the method, run from the paper alone, return the paper's own figures?
 
@@ -124,12 +124,12 @@ def say(text, **v):
 #
 # The last equation has no number in the paper; the text calls it (36). The resistance coefficients are
 # $\psi_S = (g/C_S^2)[FP\,(\eta_L/\eta_V)^{0.4}]^{-2n_S}$ (32) and
-# $\psi_{Fl} = (g/C_{Fl}^2)[FP\,(\eta_L/\eta_V)^{0.2}]^{-2n_{Fl}}$ (37). Up to $FP = 0.4$, $n_S = -0.326$,
-# $n_{Fl} = -0.194$ and the constants are those of Table 2 (34, 39); above it $n_S = -0.723$,
+# $\psi_{Fl} = (g/C_{Fl}^2)[FP\,(\eta_L/\eta_V)^{0.2}]^{-2n_{Fl}}$ (37). The low-$FP$ branch has $n_S = -0.326$,
+# $n_{Fl} = -0.194$ and the constants of Table 2 (34, 39). The high-$FP$ branch has $n_S = -0.723$,
 # $C_S = 0.695\,C_{S,Tab}(\eta_L/\eta_V)^{0.1588}$ (35) and $n_{Fl} = -0.708$,
-# $C_{Fl} = 0.6244\,C_{Fl,Tab}(\eta_L/\eta_V)^{0.1028}$ (40).
+# $C_{Fl} = 0.6244\,C_{Fl,Tab}(\eta_L/\eta_V)^{0.1028}$ (40). Both printed inequalities include $FP = 0.4$.
 #
-# **Between the limits (p. 499).** The holdup and the interface grow with the 13th power of the gas load:
+# **Between the limits (p. 499).** At fixed liquid load and fixed limit references, the increments in holdup and interfacial area scale with the 13th power of the gas load:
 # $h_L = h_{L,S} + (h_{L,Fl} - h_{L,S})(u_V/u_{V,Fl})^{13}$ (12), and the same form for $a_{Ph}/a$ (14), between
 #
 # $$\frac{a_{Ph}}{a} = 1.5\,(a d_h)^{-0.5}\left(\frac{u_L d_h}{\nu_L}\right)^{-0.2}
@@ -188,12 +188,12 @@ def say(text, **v):
 # %% [markdown]
 # ## Parameters and assumptions
 #
-# **Printed:** all exponents and coefficients above; $a$, $\varepsilon$ and the constants of Table 2; the conditions of
-# Figs. 3 and 4 (p. 502); the ranges of Table 1 (p. 499): liquid load 4.88 to 144 m³/(m² h) for the load limits and
+# **Printed:** the empirical exponents and coefficients in the paper's correlations; $a$, $\varepsilon$ and the constants of Table 2; the conditions of
+# Figs. 3 and 4 (p. 502); the liquid-load ranges of Table 1 (p. 499) of 4.88 to 144 m³/(m² h) for the load limits and
 # 0.61 to 60.1 for the pressure drop; the average deviations of Table 3 (p. 503): 5 % for the load limits, 6.7 % for the
 # holdup, 9.1 % for the pressure drop; a minimum of 0.03 kg/s² for $\sigma_L$ in (9) and (15) (p. 500).
 #
-# **Not printed:** the value of $g$, every fluid property, and whether $u_{V,Fl}$ in (12), (14) and (16) is taken at the
+# **Not printed:** the value of $g$, the numerical fluid-property inputs for the systems in Figs. 3 and 4, and whether $u_{V,Fl}$ in (12), (14) and (16) is taken at the
 # liquid load or at the flow ratio $L/V$ of the operating point.
 #
 # **CHOSEN by the page:**
@@ -239,7 +239,7 @@ print(f"g {C0.g} m/s2; film grids {M.GRIDS}; scan of FP {M.FPS}")
 #   "50 hydr."; the page reads it as the plastic ring, a probable misprint.
 # - **Fig. 4** (p. 502), DIGITISED: 136 markers of pressure drop against gas load at nine liquid loads, Raschig Super-Ring
 #   No. 2, metal, water/air. The paper does not say that these markers are measured, nor whether they were used to fit the constants of
-#   this ring, so the figure is not an independent test.
+#   this ring, so the independence of the comparison is unknown.
 # - **Fig. 3** (p. 502), DIGITISED: three curves labelled "Model calculated curve", and the points labelled "Experimental
 #   data", drawn here for context.
 #
@@ -257,14 +257,14 @@ print(f"{len(TAB)} packings, {len(CTX.loaded)} with C_S and C_Fl; {len(FIG4)} ma
       f"{len(FIG3)} points on the curves of Fig. 3, {len(MEAS)} experimental points")
 _err = lambda f: load_meta(f, page=PAGE)["acquisition"]["estimated_error"].replace("+-", "±")   # noqa: E731
 say("**Reading errors, from the sidecars.** Fig. 4: " + _err(FILES[3]) + ". Fig. 3, curves: " + _err(FILES[1]) + ". Two readings of the tail of "
-    "panel b differ by about <<t:.2f>> in $F_V$, so a flood end is read to about <<e:.1f>> %. These errors are small against the ratios and the mean "
+    "panel b differ by about <<t:.2f>> in $F_V$, equivalent to about <<e:.1f>> % of the smallest drawn flood end. These errors are small against the ratios and the mean "
     "deviations scored below. They are not small against the distance to a threshold where a verdict is close to it.",
     t=M.TAIL_READ, e=100 * M.TAIL_READ / min(M.FLOOD_END.values()))
 
 # %% [markdown]
 # ## PyMRM implementation
 #
-# pymrm solves the film (`Film` in `model.py`); everything else on the page is printed algebra with NumPy and SciPy.
+# pymrm solves the film (`Film` in `model.py`). NumPy and SciPy evaluate the printed correlations and perform the page's fits and comparisons.
 #
 # - **Operators.** `construct_grad` and `construct_div` on $n$ uniform cells across the film, shape `(n, 1)`, Cartesian.
 #   Boundary conditions use the outward normal: $U = 0$ at the wall is `{"a": 0, "b": 1, "d": 0}`; at the surface the
@@ -274,8 +274,8 @@ say("**Reading errors, from the sidecars.** Fig. 4: " + _err(FILES[3]) + ". Fig.
 #   one algebraic row). `continuation` follows it in $k$ from the film without gas, with `newton` and the exact Jacobian. It
 #   cannot pass a turning point (S10) and is expected to stop there.
 # - **The turning point.** At given $H$ the discrete balance is linear in the velocities and $k$, so two solves with the operator
-#   serve every state, and $dk/dH$ follows by implicit differentiation. `checks.find_roots` locates its zero between the film
-#   without gas and $H = 0.95$ and the page raises unless there is exactly one.
+#   serve every state, and $dk/dH$ follows by implicit differentiation. `checks.find_roots` scans from just above the no-gas holdup
+#   to $H = 0.95$. The page raises unless the scan returns one root and no failed brackets.
 #
 # Every row of the check table must agree within its tolerance before the Results section.
 
@@ -293,7 +293,7 @@ print(f"{len(CHECK)} of {len(_rtol)} check values reproduced, each within its rt
       f"(here worst |deviation|/rtol {max(abs(CHECK[n]) / _rtol[n] for n in CHECK):.2f})")
 
 # %%
-# The headline verdicts again, at the alternatives of what the page chose
+# The comparisons again, at the alternatives of what the page chose
 _s = time.time()
 ALT4 = {"page: Table 2 geometry, liquid 6 °C, wall factor": C0,
         "caption geometry (98, 0.98)": replace(C0, fig4_geometry=(98.0, 0.98)),
@@ -332,12 +332,12 @@ assert B["c12_in"] < 0.091 and B["c14_dev"] < 0.05       # Table 3: 9.1 % for th
 say("**One laminar film under gas shear returns the four load equations, with a holdup-independent resistance coefficient. "
     "Loading is zero velocity at the film surface, as the paper says. The flooding velocity (Eq. 36) follows from the condition the paper names if the gas "
     "pressure gradient also acts on the film, and from the turning point under shear alone; of these two, only the turning point gives the flooding "
-    "holdup (Eq. 13). The paper prints no derivation, so the page does not say which route the authors took. The printed constants return "
-    "Fig. 4 inside Table 1 (<<i:.1f>> %) and Fig. 3's flood ends (<<e:.1f>> %) within the paper's stated deviations; near flooding, printed Eqs. 6 and "
-    "14 to 16 give <<a:.2f>> to <<b:.2f>> times the largest drawn transfer units.**\n\n"
+    "holdup (Eq. 13). The paper prints no derivation, so the page does not say which route the authors took. In the scored windows of Fig. 3, "
+    "the printed Eqs. 6 and 14 to 16 give peak transfer units per metre of <<a:.2f>> to <<b:.2f>> times the largest drawn value.**\n\n"
+    "Using the printed constants and chosen properties, the mean deviation for wetted Fig. 4 markers within Table 1's liquid-load range is <<i:.1f>> % and the "
+    "largest deviation at Fig. 3's flood ends is <<e:.1f>> %. Both are below the corresponding Table 3 averages.\n\n"
     "The condition the paper names is zero velocity gradient at the packing. The turning point is the largest gas velocity at which the film still carries the "
-    "liquid load down; a film without a gradient at the packing carries no liquid down, with or without the gas pressure gradient. The <<i:.1f>> % is the mean "
-    "deviation at the liquid loads of Fig. 4 inside the range of Table 1 for the pressure drop; beyond that range it is <<o:.1f>> %.\n\n"
+    "liquid load down; a film without a gradient at the packing carries no liquid down, with or without the gas pressure gradient. Beyond the liquid-load range of Table 1 for the pressure drop, the mean deviation of the Fig. 4 markers is <<o:.1f>> %.\n\n"
     "In Fig. 3 the constants that the paper does not print are fitted or read below the loading point, and the comparison runs up to 0.97 of the drawn flood end. "
     "Eq. 16 as printed uses the holdup of Eq. 11, and with nothing changed the equations do not return the drawn curves. Three readings, each with one change, come closer: the "
     "bracket of Eq. 16 taken on $\\beta_L$ itself (<<c:.2f>> to <<d:.2f>> times the largest drawn value), a coefficient of 7 for 10.5 in Eq. 15 (<<f:.2f>> to <<g:.2f>> times), "
@@ -388,7 +388,7 @@ say("**Loading.** At zero surface velocity the film gives $h_L^3 = c\\,\\nu_Lu_L
     "| $W$ | $h_{L,Fl}/\\varepsilon$, film | Eq. 13 | relative gap in $h$ | $k$, film | Eq. 36 | relative gap in $u_V$ |\n|---|---|---|---|---|---|---|\n"
     + "\n".join(f"| {v['W']:.3e} | {v['limit'][0]:.9f} | {v['H']:.9f} | (here {v['gap'][0]:.0e}) | {v['limit'][1] ** 2:.9f} | "
                 f"{v['k']:.9f} | (here {v['gap'][1]:.0e}) |" for v in B["folds"].values())
-    + "\n\nThe first row is Raschig Super-Ring 2 at 22.6 m³/(m² h); the other two are CHOSEN to cover the range of $W$ over Table 2 below. "
+    + "\n\nThe first row is Raschig Super-Ring 2 at 22.6 m³/(m² h); the other two are CHOSEN to test larger values of $W$. "
     "The largest gap is below $10^{-9}$ (here <<g:.1e>>).\n\n"
     "This holds for a resistance coefficient that does not depend on the holdup, as in Eq. 37. With the holdup factors of Eq. 29 in $\\psi$ the film turns at "
     "$h_L/\\varepsilon$ = " + ", ".join(f"{B['c2_psi_H_' + t]:.3f}" for t in B["folds"]) + " for the three rows, not at the "
@@ -400,8 +400,8 @@ say("**The condition the paper names**, zero velocity gradient at the packing, g
     "higher at the flooding holdup of the first row above.\n\n"
     "Neither film gives the **holdup** equation (13), whose liquid load runs down. The flow is $-H^3/6$ for $\\beta = 0$ (<<f:.6f>> $H^3$ on the grid) and $-H^3(1-H)/6$ for "
     "$\\beta = 1$, upwards for every holdup between 0 and 1. On the grid <<d:d>> and <<e:d>> of the <<n:d>> holdups give a downward flow. These are "
-    "identities of the laminar film, not tests. At the turning point the film still runs down at the wall: its gradient there is <<w:.4f>> of the value "
-    "without gas at the same holdup, which equals $h_{L,Fl}/\\varepsilon$ and by Eq. 13 is at least 1/3.",
+    "identities of the laminar film, not tests. At the shear-only turning point the film still runs down just off the wall. Its wall gradient is <<w:.4f>> of the no-gas value "
+    "at the same holdup. This ratio equals $h_{L,Fl}/\\varepsilon$ in the closed form and is at least 1/3 by Eq. 13.",
     v=B["c4_wall_velocity"], z=100 * ((1 - fold["H"]) ** -0.5 - 1), f=B["c4_flow"], n=B["c4_n"], d=B["c4_down"], e=B["c4_down_dp"], w=fold["limit"][2])
 _net = film_dp.at_share(HS, (1 - HS) / (2 - HS))[0]          # zero surface velocity with the pressure gradient on the film
 assert abs(film_dp.profile(HS, (1 - HS) / (2 - HS) * HS * (1 - HS) ** 2)[-1]) < 1e-2 * HS**2
@@ -411,8 +411,8 @@ say("**The two routes to Eq. 36 rest on different assumptions about the gas pres
     "Table 1 and the <<n:d>> packings with both constants, water at 20 °C ($W$ from <<a:.1e>> to <<b:.1e>>), its gas velocity is <<lo:.4f>> to <<hi:.4f>> of "
     "that of Eq. 36 at the same $\\psi$ (13 values of $W$, falling steadily). The loading equations also need the film without this term: with it, zero surface "
     "velocity gives $W = H^3(1-H)/[6(2-H)]$ instead of $H^3/12$, <<l:.1f>> % less at the loading holdup of the first row above.\n\n"
-    "The factor at the turning point varies by <<s:.1f>> %, less than the 5 % of Table 3, so for water a fitted $C_{Fl}$ can absorb it. "
-    "For the most viscous liquid of Table 1 the factor is not constant: see the break table.",
+    "The factor at the turning point varies by <<s:.1f>> % across the water scan, less than the 5 % average in Table 3. A rescaling of $C_{Fl}$ at fixed flow parameter could approximate this factor. "
+    "Extending the upper end of the $W$ scan using the maximum viscosity in Table 1's loading/flooding column increases the variation, as shown in the break table.",
     n=len(CTX.loaded), a=B["c6_W"][0], b=B["c6_W"][-1], lo=B["c6_min"], hi=B["c6_max"], s=100 * B["c6_spread"], p=100 * (1 - B["c6_max"]),
     q=100 * (1 - B["c6_min"]), l=100 * (1 - 12 * _net / HS**3))
 assert np.all(np.diff(B["c6_ratio"]) < 0)
@@ -444,15 +444,15 @@ say("**Loading at \"about 70% of the flooding load\"** (p. 504). At one mass rat
     + _fmt(B["c8_medians"]) + " at $FP$ = " + ", ".join(f"{v:g}" for v in M.FPS) + ". Between " + f"{B['c8_inside'].min()} and {B['c8_inside'].max()}"
     " of the <<n:d>> packings lie within 0.65 to 0.75; the extremes are <<lo:.2f>> and <<hi:.2f>>. With water at 6 °C the medians run from "
     "<<cl:.3f>> to <<ch:.3f>>.\n\n"
-    "At one **liquid load** the ratio is lower and falls with the load: the medians are " + _fmt(B["c8_load_medians"]) + " at "
-    + ", ".join(f"{q:g}" for q in M.FRACTION_LOADS) + " m³/(m² h), over the range of Table 1. They lie within 0.65 to 0.75 at " + " and ".join(f"{q:g}" for q in _in)
+    "At the sampled **liquid loads**, the medians are " + _fmt(B["c8_load_medians"]) + " at "
+    + ", ".join(f"{q:g}" for q in M.FRACTION_LOADS) + " m³/(m² h), respectively, and are lower than the fixed-$L/V$ medians. They lie within 0.65 to 0.75 at " + " and ".join(f"{q:g}" for q in _in)
     + " m³/(m² h) only. At 80 m³/(m² h) the loading point of <<ab:d>> of the <<n:d>> packings lies above $FP = 0.4$, on the other branch of (32). The paper does not say "
     "whether its 70 % holds at one $L/V$ or at one liquid load; two of the three panels of Fig. 3 hold the liquid load.\n\n"
-    "**The branches meet.** At $FP = 0.4$ the two branches of (32) differ by <<js:.1e>> and those of (37) by <<jf:.1e>>, relative. The "
+    "**The branches nearly meet.** At $FP = 0.4$ the two branches of $\\sqrt{g/\\psi_S}$ from (32) differ by <<js:.1e>> and those of $\\sqrt{g/\\psi_{Fl}}$ from (37) by <<jf:.1e>>, relative. The "
     "viscosity powers of (35) and (40) are the ones that make this hold for any $\\eta_L/\\eta_V$.\n\n"
     "**What $C_{Fl}$ does with the packing size.** The slope of $\\ln C_{Fl}$ on $\\ln a$ is <<b:.3f>> with a standard error of <<se:.3f>>; that of $C_S$ is "
-    "<<bs:.3f>> ± <<ss:.3f>>. With one $C_{Fl}$ for all packings $u_{V,Fl}$ at 20 m³/(m² h) would fall with $a$ to the power <<u1:.2f>>; with the constants "
-    "of Table 2 the power is <<ut:.2f>>. So the fitted constant undoes part of the size dependence of the closed form. "
+    "<<bs:.3f>> ± <<ss:.3f>>. Across the scanned packings at 20 m³/(m² h), the fitted slope of $\\ln u_{V,Fl}$ on $\\ln a$ is <<u1:.2f>> with one common $C_{Fl}$ and <<ut:.2f>> with the Table 2 values. "
+    "The tabulated constants make the fitted dependence on size weaker in this comparison. "
     "Several packings share one pair of constants: with one point per distinct pair (<<nd:d>>) the slope is <<bd:.3f>> ± <<sd:.3f>>, and without the ceramic rings "
     "and Table 2b <<bp:.3f>> ± <<sp:.3f>>.",
     ab=B["c8_above_80"], n=len(CTX.loaded), lo=B["c8_low"], hi=B["c8_high"], cl=COLD["c8_med_min"], ch=COLD["c8_med_max"], js=B["c7_jump_S"], jf=B["c7_jump_Fl"],
@@ -463,10 +463,10 @@ _q = lambda loads: ", ".join(f"{v}" for v in loads)   # noqa: E731
 say("**Eq. 12 at the loading point.** Below the loading point the holdup of (12) is \"practically\" $h_{L,S}$ (p. 499). At the loading point itself "
     "(12) exceeds (11) by a median of " + _fmt(100 * B["c10_medians"], ".1f") + " % at " + _q(M.STEP_LOADS) + " m³/(m² h). It exceeds it by more than the "
     "6.7 % of Table 3 for " + _q(B["c10_above"]) + " of the <<n:d>> packings, and by <<x:.0f>> % for the worst, <<w>> <<z>> at 10 m³/(m² h).\n\n"
-    "**The pressure drop at flooding, two ways.** The film at its turning point carries a pressure drop $\\rho_Lg\\,h_{L,Fl}/\\varepsilon$, at least "
-    "<<f:.0f>> Pa/m by Eq. 13. Eq. 28 at the same state (without wall factor) gives a median of " + _fmt(B["c11_medians"], ".2f") + " of it at "
+    "**The pressure drop at flooding, two ways.** For the air/water cases the gas pressure gradient implied by the shear-only turning point is $\\rho_Lg\\,h_{L,Fl}/\\varepsilon$, at least "
+    "<<f:.0f>> Pa/m by Eq. 13 with the chosen water density and $g$. Eq. 28 at the same state (without wall factor) gives a median of " + _fmt(B["c11_medians"], ".2f") + " of it at "
     + _q(M.FLOOD_LOADS) + " m³/(m² h) and lies below it for " + _q(B["c11_below"]) + " of the <<m:d>> packings with $C_{P,0}$ (range <<l:.2f>> to <<h:.2f>>). "
-    "The method has two resistance coefficients at flooding, $\\psi_{Fl}$ and $\\psi_L$, fitted to different quantities, and they are not equal.",
+    "At flooding the velocity formula uses $\\psi_{Fl}$ and the pressure-drop formula uses $\\psi_L$. The two coefficients give different pressure drops in the comparison above.",
     n=len(CTX.loaded), x=100 * B["c10_largest"], w=B["c10_where"].name, z=B["c10_where"].size, f=B["c11_floor"], m=B["c11_n"],
     l=B["c11_smallest"], h=B["c11_largest_10"])
 
@@ -499,22 +499,21 @@ _l = B["fig4_load"]
 _two = FIG4[(FIG4.uL_m3_m2_h == 45.3)].dp_Pa_m.iloc[-2:]           # the two markers on either side of 700 Pa/m
 assert _two.iloc[0] < 700 < _two.iloc[1]
 say("The paper says that Eq. 28 \"applies throughout the load range of a mass transfer column, i.e. up to the flooding point of the two-phase "
-    "countercurrent flow, see Figure 4\" (p. 503). So it is tested here at every marker.\n\n"
+    "countercurrent flow, see Figure 4\" (p. 503). Eq. 28 is tested at every wetted marker and Eq. 23 at every dry marker.\n\n"
     "The mean absolute deviation is <<d:.1f>> % for the dry packing (<<nd:d>> markers), <<i:.1f>> % at the three wetted loads inside the range of "
     "Table 1 for the pressure drop (up to 60.1 m³/(m² h), <<ni:d>> markers) and <<o:.1f>> % at the five loads beyond it (<<no:d>> markers), <<r:.2f>> times as "
-    "large. Table 3 prints 9.1 % as the average for the pressure drop; that average is over an unprinted set of data and all packings, so it "
-    "is a scale here and not a target. The rise beyond the range is not the same at each load:\n\n"
+    "large. Table 3 prints a 9.1 % average for pressure drop, which serves as a reference scale for the Fig. 4 comparison. The rise beyond the range is not the same at each load:\n\n"
     "| $u_L$, m³/(m² h) | " + " | ".join(f"{q:g}" for q in LOADS) + " |\n|" + "---|" * (len(LOADS) + 1)
     + "\n| mean deviation, % | " + " | ".join(f"{100 * np.abs(B['fig4_dev'][q]).mean():.1f}" for q in LOADS)
     + " |\n| last marker, % | " + " | ".join(f"{100 * B['fig4_dev'][q][-1]:+.0f}" for q in LOADS)
     + " |\n| gas load at 700 Pa/m, % | not reached | " + " | ".join(f"{100 * _l[q]:+.1f}" for q in LOADS[1:])
     + " |\n| last marker over calculated flooding gas load | dry | " + " | ".join(f"{B['fig4_last'][q]:.2f}" for q in LOADS[1:]) + " |\n\n"
     "At 158.4 m³/(m² h) the mean is lower than inside the range.\n\n"
-    "**Gas load at 700 Pa/m.** Up to 45.3 m³/(m² h) Eq. 28 reaches this pressure drop within <<ci:.1f>> % of the gas load interpolated between the markers. At 45.3 the two "
+    "**Gas load at 700 Pa/m.** At the tested wetted loads of 22.6, 34.0 and 45.3 m³/(m² h), Eq. 28 reaches 700 Pa/m within <<ci:.1f>> % of the gas load interpolated between the markers. At 45.3 the two "
     "markers are <<ma:.0f>> and <<mb:.0f>> Pa/m, and the upper one lies to the right of the drawn line. Against the line itself, read at <<ln:.3f>> Pa$^{0.5}$ (DIGITISED), the error "
     "there is <<lc:+.1f>> % and not <<lm:+.1f>> %: still inside the CHOSEN 3 %, but by less than the reading error. At 90.5, 113.2 and 135.8 Eq. 28 "
-    "reaches 700 Pa/m at a gas load at least <<co:.1f>> % too high, so there it overstates the capacity. That verdict (more than 5 % at all three) belongs to the CHOSEN level: it flips below <<v:.0f>> Pa/m, "
-    "and at 400 Pa/m the three errors are " + _fmt([100 * LEVELS[400.0][q] for q in (90.5, 113.2, 135.8)], "+.1f") + " %. 67.9 m³/(m² h), at <<m:.1f>> %, is on the edge of the CHOSEN 5 %, and "
+    "reaches 700 Pa/m at a gas load at least <<co:.1f>> % too high, so there it overstates the capacity. That verdict (more than 5 % at all three) belongs to the CHOSEN level: within the 300 to 700 Pa/m search the smallest of the three errors crosses 5 % at <<v:.0f>> Pa/m. "
+    "At 400 Pa/m the three errors are " + _fmt([100 * LEVELS[400.0][q] for q in (90.5, 113.2, 135.8)], "+.1f") + " %. 67.9 m³/(m² h), at <<m:.1f>> %, is on the edge of the CHOSEN 5 %, and "
     "158.4 m³/(m² h) shows no such error.",
     d=100 * B["c12_dry"], i=100 * B["c12_in"], o=100 * B["c12_out"], r=B["c12_ratio"], nd=int((FIG4.uL_m3_m2_h == 0).sum()),
     ni=int(((FIG4.uL_m3_m2_h > 0) & (FIG4.uL_m3_m2_h < 60.1)).sum()), no=int((FIG4.uL_m3_m2_h > 60.1).sum()),
@@ -564,9 +563,9 @@ _row = lambda f: " | ".join(f(PAN[k]) for k in "abc")   # noqa: E731
 _win = lambda key, rows=B: " | ".join(f"{rows[key + k]:.2f}" for k in "abc")   # noqa: E731
 _lump, _part = B["lumps"], B["lump_share"]
 _room = M.Panel("a", replace(C0, full_room=True), CTX).score(0.5, 10.5)["peak"]
-say("**Above the loading point.** The scores below use two lumps fitted by the page to the drawn curve below loading in panels a and c, and the plateau "
-    "3.00 read from it in panel b; nothing is fitted above loading. In panels a and c the liquid-side term, which alone carries the fall near flooding, is "
-    "<<s0:.0f>> to <<s1:.0f>> % and <<s2:.0f>> to <<s3:.0f>> % of the fitted height of a transfer unit below loading, so its lump is the less certain of the two. With it 25 % larger, and the "
+say("**Above the loading point.** The fixed-form comparisons below use two lumps fitted by the page to the drawn curve below loading in panels a and c, and the plateau "
+    "<<pl:.2f>> read from it in panel b. In panels a and c the liquid-side term contains the bracket that drives the fall at calculated flooding and accounts for "
+    "<<s0:.0f>> to <<s1:.0f>> % and <<s2:.0f>> to <<s3:.0f>> % of the fitted height of a transfer unit below loading, respectively. With the liquid-side lump 25 % larger, and the "
     "gas-side lump refitted, the printed form is <<ua:.2f>> and <<uc:.2f>> times too high; with it 20 % smaller, <<da:.2f>> and <<dc:.2f>> times. The fit below loading then has an rms deviation of "
     "<<ra:.1f>> and <<rc:.1f>> %, and <<qa:.1f>> and <<qc:.1f>> %, against <<pa:.1f>> and <<pc:.1f>> %. Panel b has no such constant: there only the plateau is read. "
     "In panel a the gas lump takes $(\\varepsilon - h_{L,S})^{1/2}$ of Eq. 8 as constant; with it the ratio <<k0:.2f>> at the digitised loads becomes <<k1:.2f>>.\n\n"
@@ -575,7 +574,7 @@ say("**Above the loading point.** The scores below use two lumps fitted by the p
     "| drawn points above loading | " + _row(lambda d: f"{d['printed']['n']}") + " |\n"
     "| as printed: largest calculated over largest drawn | " + _win("c15_window_") + " |\n"
     "| the same at the digitised loads alone | " + _win("c15_peak_") + " |\n"
-    "| the same at any load up to flooding | " + _row(lambda d: f"{d['full_ratio']:.2f}") + " |\n"
+    "| peak searched to calculated flooding over largest drawn in the window | " + _row(lambda d: f"{d['full_ratio']:.2f}") + " |\n"
     "| as printed: rms ln deviation | " + _row(lambda d: f"{d['printed']['rms']:.2f}") + " |\n"
     "| bracket on $\\beta_L$: largest over largest | " + _win("c15_window_moved_") + " |\n"
     "| bracket on $\\beta_L$: rms ln deviation | " + _row(lambda d: f"{d['moved']['rms']:.2f}") + " |\n"
@@ -585,10 +584,11 @@ say("**Above the loading point.** The scores below use two lumps fitted by the p
     "| holdup of Eq. 12 in Eq. 16: rms ln deviation | " + _row(lambda d: f"{d['own']['rms']:.2f}") + " |\n"
     "| best power $q$ of the bracket (printed 1/2) | " + _row(lambda d: f"{d['best']:.2f}") + " |\n"
     "| as printed, up to 0.8 of flooding: largest deviation, % | " + _row(lambda d: f"{100 * d['printed']['d80']:.1f}") + " |\n\n"
-    "In all three panels the largest value of the printed form in the window lies at its end, so the ratio depends on where the window ends: over the whole window up to 0.97 of the drawn end "
-    "it is <<ea:.2f>>, <<eb:.2f>> and <<ec:.2f>>, up to 0.95 <<wa:.2f>>, <<wb:.2f>> and <<wc:.2f>>, and without a window <<fa:.2f>>, <<fb:.2f>> and <<fc:.2f>>. At the digitised loads alone "
-    "(the last lies at <<la:.3f>>, <<lb:.3f>> and <<lc:.3f>> of the drawn end) it is <<ta:.2f>>, <<tb:.2f>> and <<tc:.2f>>. Up to 0.8 of flooding, the upper end of the range the paper gives for design (p. 504), the "
-    "printed form stays within <<x:.1f>> % of the drawn curves.", x=100 * B["c18_dev"],
+    "In all three panels the largest value found for the printed form in the window lies at its end, so the ratio of largest calculated to largest drawn depends on where the window ends. The ratio is "
+    "<<ea:.2f>>, <<eb:.2f>> and <<ec:.2f>> up to 0.97 of the drawn end and <<wa:.2f>>, <<wb:.2f>> and <<wc:.2f>> up to 0.95. Extending the calculated peak search to just below calculated flooding gives "
+    "<<fa:.2f>>, <<fb:.2f>> and <<fc:.2f>> against the same drawn maxima as in the 0.97 window. At the digitised loads alone "
+    "(the last lies at <<la:.3f>>, <<lb:.3f>> and <<lc:.3f>> of the drawn end) it is <<ta:.2f>>, <<tb:.2f>> and <<tc:.2f>>. At the digitised loads up to 0.8 of calculated flooding, the upper fraction of the range the paper gives for design (p. 504), the "
+    "printed form stays within <<x:.1f>> % of the drawn curves.", x=100 * B["c18_dev"], pl=M.PLATEAU,
     s0=100 * _part["a"][0], s1=100 * _part["a"][1], s2=100 * _part["c"][0], s3=100 * _part["c"][1], k0=B["c15_peak_a"], k1=_room,
     **{f"u{k}": _lump[k, 1.25][1] for k in "ac"}, **{f"d{k}": _lump[k, 0.8][1] for k in "ac"}, **{f"r{k}": 100 * _lump[k, 1.25][0] for k in "ac"},
     **{f"q{k}": 100 * _lump[k, 0.8][0] for k in "ac"}, **{f"p{k}": 100 * _lump[k, 1.0][0] for k in "ac"},
@@ -609,9 +609,9 @@ say("**Three readings that come closer, none proven.** The rms ln deviation abov
     "$\\beta_L$ has the lowest pooled deviation in the three windows, the holdup of Eq. 12 over the whole drawn curve. Which formula was meant stays open.\n\n"
     "The best coefficient at the printed power also drifts with the window, <<h:.1f>>, <<i:.1f>> and <<j:.1f>>, and with coefficient and power both free the fit returns "
     "a coefficient of <<k:.2f>>, <<l:.2f>>, <<m:.2f>> and a power of <<n:.2f>>, <<o:.2f>>, <<p:.2f>> (windows 0.95, 0.97, 0.99). "
-    "**The measured points do not decide:** between 0.8 of flooding and the end of the window there are only "
-    "<<na:d>>, <<nb:d>> and <<nc:d>> of them in panels a, b and c, and their rms ln deviation is <<pa:.2f>>, <<pb:.2f>>, <<pc:.2f>> as printed and <<qa:.2f>>, <<qb:.2f>>, <<qc:.2f>> "
-    "with the bracket on $\\beta_L$ (better in one panel, worse in two) and <<ra:.2f>>, <<rb:.2f>>, <<rc:.2f>> with the holdup of Eq. 12. The constants are the lumps and the plateau from below loading.",
+    "**The measured-point scores vary by panel.** Between 0.8 of calculated flooding and the end of the window there are only "
+    "<<na:d>>, <<nb:d>> and <<nc:d>> measured points in panels a, b and c. Their rms ln deviations are <<pa:.2f>>, <<pb:.2f>>, <<pc:.2f>> as printed, <<qa:.2f>>, <<qb:.2f>>, <<qc:.2f>> "
+    "with the bracket on $\\beta_L$ (better in one panel, worse in two), and <<ra:.2f>>, <<rb:.2f>>, <<rc:.2f>> with the holdup of Eq. 12. The constants are the lumps and the plateau from below loading.",
     ob=100 * (1 - B["c15_window_own_b"]), oc=100 * (1 - B["c15_window_own_c"]), ra=SCORE["a"][3], rb=SCORE["b"][3], rc=SCORE["c"][3],
     h=_W[0.95]["rival_best"], i=_W[0.97]["rival_best"], j=_W[0.99]["rival_best"], k=_W[0.95]["c15"], l=_W[0.97]["c15"], m=_W[0.99]["c15"],
     n=_W[0.95]["q"], o=_W[0.97]["q"], p=_W[0.99]["q"], na=SCORE["a"][0], nb=SCORE["b"][0], nc=SCORE["c"][0], pa=SCORE["a"][1], pb=SCORE["b"][1],
@@ -626,7 +626,7 @@ say("**The choices of the page on Fig. 3** (largest calculated over largest draw
     "| alternative | as printed | bracket on $\\beta_L$ | holdup of Eq. 12 | best $q$ |\n|" + "---|" * 5 + "\n"
     + "\n".join(f"| {k} | {_t(r, 'c15_window_')} | {_t(r, 'c15_window_moved_')} | {_t(r, 'c15_window_own_')} | {_t(r, 'c16_best_')} |" for k, r in R3.items())
     + "\n\nOver these alternatives and the two changed lumps the printed form is at least <<lo:.2f>> times too high in every panel, and the bracket on $\\beta_L$ at most <<hi:.2f>> times. The size of the excess depends on the lumps. Over the whole drawn "
-    "curve, where the near-vertical tail carries the score, the best powers are <<qa:.2f>>, <<qb:.2f>> and <<qc:.2f>>; in panel a the last digitised point alone moves it from <<qx:.2f>> to <<qa:.2f>>. With the loading and flooding references at the operating $L/V$ (panel b), the "
+    "curve, where the near-vertical tail carries the score, the best powers are <<qa:.2f>>, <<qb:.2f>> and <<qc:.2f>>. In panel a the best power changes from <<qx:.2f>> to <<qa:.2f>> when the cutoff moves from 1.0 to 1.001 of the drawn end. With the loading and flooding references at the operating $L/V$ (panel b), the "
     "printed form is <<r:.2f>> times too high at the digitised loads and the best power <<s:.2f>>. With $a_{Ph,S}$ of Eq. 14 kept at the loading load in panel a the best power is <<v:.2f>>. With the bracket "
     "to the power 1/2 on both film coefficients the rms is <<x:.2f>> in panel a, <<y:.2f>> in b and <<z:.2f>> in c: it fails b, where the gas side plays no part.",
     lo=_low, hi=max(*(_p("c15_window_moved_", r)[1] for r in R3.values()), *(v[2] for v in _lump.values())), qa=R3["whole drawn curve"]["c16_best_a"], qb=R3["whole drawn curve"]["c16_best_b"],
@@ -640,7 +640,7 @@ assert _low >= 1.3 and all(_p("c15_peak_", r)[0] >= 1.3 for r in R3.values())
 # The film has two routes. The finite volumes above are compared with the closed forms (11), (13) and (36), and the film rows of the
 # check table were computed with a double Gauss quadrature and a numerical derivative. The printed equations have a second route
 # only in the solution method: the check table solves the load limits in closed form at given liquid load, the page by a bracketed root. The rows of the check table on Table 2 and on the
-# figures use the same algebra on the same CSV files, so they guard the transcription and the arithmetic only.
+# figures check the equation transcription and arithmetic on the shared CSV inputs.
 
 # %%
 print("turning point: values on 20, 40, 80, 160 cells minus Eqs. 13 and 36, and two definitions of the order")
@@ -652,8 +652,8 @@ for tag, v in B["folds"].items():
         print(f"  W {v['W']:.2e} {q:12s} " + " ".join(f"{e:+.2e}" for e in err) + "   from three grids: "
               + " ".join(f"{o:.4f}" for o in own) + "   against the exact value: " + " ".join(f"{o:.4f}" for o in np.log2(err[:-1] / err[1:])))
 say("**Orders.** From three successive grids alone the orders of the holdup and of the gas velocity at the turning point lie between <<a:.4f>> and "
-    "<<b:.4f>> (window 1.99 to 2.01, which applies to this definition). Against Eqs. 13 and 36 they lie between <<c:.4f>> and <<d:.4f>>. The extrapolated values "
-    "agree with the closed forms to below $10^{-9}$ (here <<g:.1e>>), so the grids converge to the right limit.\n\n"
+    "<<b:.4f>> (window 1.99 to 2.01, which applies to this definition). Against Eqs. 13 and 36 they lie between <<c:.4f>> and <<d:.4f>>. At the three tested loads the extrapolated values "
+    "agree with the closed forms to below $10^{-9}$ relative (here <<g:.1e>>), consistent with convergence to those values.\n\n"
     "**Jacobian.** The Jacobian of the coupled system, checked at $H = 0.3$, $k = 0.05$, with the pressure gradient term on, agrees with central differences to below $10^{-4}$ (here <<j:.0e>>).\n\n"
     "**Continuation.** The march in $k$ on 40 cells does not reach its last value, 1.2 times the $k$ of Eq. 36 (success: <<s>>). It stops below the "
     "turning point of the same grid by less than $10^{-4}$ in gas velocity (here <<x:.1e>>). It follows the lower branch and does not use $dk/dH$, so it is a second "
@@ -788,7 +788,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # Little beyond a check. pymrm solves the film balance (`construct_grad`, `construct_div`, `continuation` with `newton`,
 # `checks.find_roots`), and that balance has a closed form: the film verifies the paper's load equations and does not extend them.
 # R2 to R4 are printed algebra, with `find_roots` for one crossing. The two routes to the flooding velocity, the turning point behind the flooding holdup, the scan over Table 2 and the scores on the
-# digitised figures are the page's additions. No column model is solved here: the paper prints no case that would test one.
+# digitised figures are the page's additions. No column model is solved here: we found no case in the paper that would test a column model.
 
 # %% [markdown]
 # ## Reuse
@@ -797,7 +797,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #   flow ratio. State which of the two you mean: the ratio of loading to flooding depends on it.
 # - **Pressure drop:** `Column.dp(uV, uL)`. On the one packing that could be checked, the deviation grew beyond the 60.1 m³/(m² h) of Table 1.
 #   Do not read the pressure drop at flooding off Eq. 28 and off the film as if they were one number.
-# - **Transfer above 80 % of flooding:** Eqs. 6 and 14 to 16 as printed give more transfer units than the paper's own curves. The paper calls
+# - **Transfer near flooding:** In the scored windows of Fig. 3, Eqs. 6 and 14 to 16 as printed give higher peak transfer units per metre than the drawn curves. The paper calls
 #   operation there uneconomical (p. 504).
 # - **The flooding velocity and the flooding holdup are different statements about the film.** Eq. 36 follows from zero gradient at the packing with the
 #   gas pressure gradient on the film, and from the turning point with shear alone; Eq. 13 follows from the turning point. If you change the
