@@ -64,7 +64,7 @@ adds: >
   inertial one and disagree by a factor 1.73 <!-- claim: disagreement_factor_eps044 --> at Re_m = 4.1 <!-- claim: dip_Re_m_eps044 -->. Over six sets of Ergun
   constants that factor stays between 1.70 <!-- claim: factor_over_constant_sets_min --> and 2.06 <!-- claim: factor_over_constant_sets_max -->, while the gaps in the limits change sign; at
   eps_g = 0.40 the limits differ by 36 <!-- claim: limit_gap_viscous_pct_eps040 --> and 11 <!-- claim: limit_gap_inertial_pct_eps040 --> % and the lowest ratio is 0.52 <!-- claim: worst_ratio_SO_over_Ergun_at_eps040 -->. The dip lies
-  inside the range Ergun measured: Re/(1-eps) = 7.33 <!-- claim: dip_abscissa_ergun_eps044 -->, and his Figures 6 and 8 show his own
+  inside the range Ergun measured: Re/(1-eps), with Re on the superficial velocity, = 3.23 <!-- claim: dip_abscissa_ergun_eps044 -->, and his Figures 6 and 8 show his own
   runs down to about 1. It traces the dip to Syamlal-O'Brien: three drag laws from
   simulations of static random arrays give 1.12 <!-- claim: dns_over_ergun_min --> to 1.28 <!-- claim: dns_over_ergun_max --> times Ergun's drag there and
   1.93 <!-- claim: dns_over_syamlal_obrien_min --> to 2.21 <!-- claim: dns_over_syamlal_obrien_max --> times Syamlal-O'Brien's. It costs the substitution the report makes: eq. (12)
@@ -140,8 +140,8 @@ caveats: >
   +58 <!-- claim: check4_ergun_bias_pct_at_epsMB --> % biased, worse than the empirical u_mf correlation it was set up to
   judge. That number is recomputed here rather than quoted, as are A1.6's other
   numbers on these rows. Sphericity does not enter the comparisons if Geldart's sizes are
-  true surface/volume diameters. He sized by microscope count; if that gave projected
-  diameters, Ergun's bias would fall to +15 <!-- claim: check4_ergun_bias_pct_projected_phi090 --> % at a sphericity of 0.9 and the other two would
+  true surface/volume diameters. He sized by microscope count; if the printed size is instead the volume-equivalent
+  diameter, Ergun's bias would fall to +15 <!-- claim: check4_ergun_bias_pct_projected_phi090 --> % at a sphericity of 0.9 and the other two would
   not move. A particle size 16 <!-- claim: check4_size_cut_erasing_ergun_bias_pct --> % smaller would erase Ergun's bias as well as a voidage of 0.4147 <!-- claim: check4_eps_erasing_ergun_bias -->
   does.
 

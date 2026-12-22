@@ -756,9 +756,9 @@ models:
       while the gaps in the limits change with the constants and with the voidage (at 0.40 they are
       36 <!-- claim: limit_gap_viscous_pct_eps040 --> and 11 <!-- claim: limit_gap_inertial_pct_eps040 --> %). Three drag laws from particle-resolved simulations of static random arrays
       (A1.10) side with Ergun there: they give 1.12 <!-- claim: dns_over_ergun_min --> to 1.28 <!-- claim: dns_over_ergun_max --> times Ergun's drag and 1.93 <!-- claim: dns_over_syamlal_obrien_min --> to 2.21 <!-- claim: dns_over_syamlal_obrien_max -->
-      times Syamlal-O'Brien's. V_rm is the slip-velocity ratio: the report introduces
-      eq. (11) as Syamlal and O'Brien's formula for converting terminal velocity correlations to
-      drag correlations, and the force balance returns v_slip = V_rm v_t (residual below 1e-9 <!-- claim: check2_force_balance_identity -->).
+      times Syamlal-O'Brien's. The report defines V_rm as the ratio of the terminal velocity of a group
+      of particles to that of an isolated particle; with eq. (11) the force balance shows that it is a ratio of
+      slip velocities, v_slip = V_rm v_t (residual below 1e-9 <!-- claim: check2_force_balance_identity -->).
       Against Richardson and Zaki's Table VI the hindered velocity it implies is -9 <!-- claim: check3_velocity_bias_pct_eps045 --> % off on
       average at eps_g = 0.45 (0.69 <!-- claim: check3_velocity_ratio_min_eps045 --> to 1.11 <!-- claim: check3_velocity_ratio_max_eps045 --> of theirs), -17 <!-- claim: check3_velocity_bias_pct_eps070 --> % at 0.70 and -5 <!-- claim: check3_velocity_bias_pct_eps095 --> % at 0.95.
       As an index the bias is +3.2 <!-- claim: check3_index_bias_pct_eps045 --> % at 0.45 and +29.2 <!-- claim: check3_index_bias_pct_eps095 --> % at 0.95, but near eps_g = 1 a large

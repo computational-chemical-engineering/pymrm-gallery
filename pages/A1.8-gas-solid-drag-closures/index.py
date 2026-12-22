@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `A1.8` · **Structures:** `S3` · **Tier:** T1
 #
-# **At a voidage of 0.44, Syamlal-O'Brien's drag law and Ergun's equation read as a drag law differ by 19 % for slow flow and 4 % for fast flow, but in between Syamlal-O'Brien gives as little as 0.58 of Ergun's drag, at a particle Reynolds number of 4.1 (a 300 µm particle in air at 0.21 m/s). This factor stays between 1.7 and 2.1 for six sets of Ergun constants, whereas the small gaps in the two limits change with the constants and with the voidage. Three drag laws from particle-resolved simulations of static random arrays ([`A1.10`](../A1.10-particle-resolved-dns-drag/)) side with Ergun there: they give 1.1 to 1.3 times Ergun's drag and about twice Syamlal-O'Brien's. Against Richardson and Zaki's settling table, the hindered velocity in Syamlal-O'Brien's law is 5 to 17 % low on average, depending on the voidage. On eight sieve cuts of plastic spheres measured by Geldart, at the voidage that follows from his columns, Ergun, Syamlal-O'Brien and Richardson-Zaki predict minimum-fluidisation velocities that are on average 42, 101 and 111 % too high.**
+# **At a voidage of 0.44, Syamlal-O'Brien's drag law and Ergun's equation read as a drag law differ by 19 % for slow flow and 4 % for fast flow, but in between Syamlal-O'Brien gives as little as 0.58 of Ergun's drag, at a particle Reynolds number of 4.1 (a 300 µm particle in air at a slip velocity of 0.21 m/s). This factor stays between 1.7 and 2.1 for six sets of Ergun constants, whereas the small gaps in the two limits change with the constants and with the voidage. Three drag laws from particle-resolved simulations of static random arrays ([`A1.10`](../A1.10-particle-resolved-dns-drag/)) side with Ergun there: they give 1.1 to 1.3 times Ergun's drag and about twice Syamlal-O'Brien's. Against Richardson and Zaki's settling table, the hindered velocity in Syamlal-O'Brien's law is 5 to 17 % low on average at voidages from 0.45 to 0.95. On eight sieve cuts of plastic spheres measured by Geldart, at the voidage that follows from his columns, Ergun, Syamlal-O'Brien and Richardson-Zaki predict minimum-fluidisation velocities that are on average 42, 101 and 111 % too high.**
 #
 # Every two-fluid simulation of a fluidised bed contains one scalar function that
 # decides almost everything the answer does: the drag coefficient $F_{gm}$ linking
@@ -362,11 +362,12 @@ def n_roots(f, lo, hi, want, n=64, log=False, xtol=1e-14):
 #
 # **The bridge between the two notations is one line, and it is not $V_{rm} =
 # \epsilon^n$.** Richardson and Zaki's $V_c$ is superficial, so
-# $V_c = \epsilon_g v_{\text{slip}}$. Syamlal-O'Brien's $V_{rm}$ is the *slip*
-# velocity ratio $v_{\text{slip}}/v_t$: the report introduces eq. (11) as the formula
-# "for converting terminal velocity correlations to drag correlations", and the force
-# balance above returns $v_{\text{slip}} = V_{rm}v_t$ (checked numerically in the
-# Validation section). Hence
+# $V_c = \epsilon_g v_{\text{slip}}$. The report defines $V_{rm}$ as "the ratio of the
+# terminal velocity of a group of particles to that of an isolated particle" (nomenclature,
+# page 48) and does not say whether the velocity of the group is the slip or the superficial
+# one. Eq. (11) decides it: the force balance above returns
+# $v_{\text{slip}} = V_{rm}v_t$ (checked numerically in the Validation section), so
+# $V_{rm}$ is the *slip* velocity ratio. Hence
 #
 # $$
 # \epsilon_g\,V_{rm}(\epsilon_g, Re) \;\longleftrightarrow\; \epsilon_g^{\,n},
@@ -405,7 +406,7 @@ def n_roots(f, lo, hi, want, n=64, log=False, xtol=1e-14):
 # | gas properties for the $u_{mf}$ test | Geldart's own, as recorded in `A1.7`'s sidecar: $\mu$ and $g$ in `GEL` below |
 # | gas density for that test | `GEL["rho"]`, air at room conditions. **Geldart prints no gas density**; this is an assumption, and the break table measures what it is worth |
 # | sphericity | $\phi_s = 1$ on the eight Diakon cuts, read off Geldart's phrase "a plastic moulding powder having spherical particles". See the asymmetry above |
-# | voidage at minimum fluidisation | $\epsilon_0 = 1 - (1-\epsilon_{MB})H_{MB}/H_0$, the quantity `A1.7` derives from Geldart's two reported columns. Both that and $\epsilon_{MB}$ itself are reported on the page |
+# | voidage at minimum fluidisation | $\epsilon_0 = 1 - (1-\epsilon_{MB})H_{MB}/H_0$, the quantity `A1.7` derives from Geldart's two reported columns (taking $H_0$, which he does not define, as the height at minimum fluidisation). Both that and $\epsilon_{MB}$ itself are reported on the page |
 # | Richardson and Zaki's asymptotes | `RZ_N_VISCOUS` and `RZ_N_INERTIAL`: their eqs. (33) and (34) at $d/D = 0$ |
 
 # %%
@@ -424,7 +425,7 @@ GEL = dict(g=981.0, mu=1.8e-4, rho=1.2e-3)          # cm/s2, poise, g/cm3
 # %% [markdown]
 # ## The data
 #
-# Four datasets. Two are shipped with this page, two are borrowed, and borrowing
+# Two datasets are shipped with this page; the others are borrowed from `A1.1`, `A1.7` and `A1.10`, and borrowing
 # means reading the page that owns them, so what each of those pages has already
 # established about these exact rows is listed below and reconciled against this
 # page's own numbers where they overlap.
@@ -498,9 +499,9 @@ GEL = dict(g=981.0, mu=1.8e-4, rho=1.2e-3)          # cm/s2, poise, g/cm3
 #   balance and reports the range it takes over all rows.** This page uses that
 #   derived quantity, recomputes it, and prints its own range beside `A1.7`'s
 #   reported one. *Bears directly.*
-# - **`A1.6` reports the unapproximated Ergun balance as strongly biased at the
-#   voidage Geldart himself reports on the eight spherical cuts, and calls it
-#   "worse than the correlation it is being used to judge".** That number is
+# - **`A1.6` finds the unapproximated Ergun balance strongly biased on the eight spherical cuts, both at the reported
+#   $\epsilon_{MB}$ and at the derived $\epsilon_0$, and further from the data than Wen and Yu's eq. (1), which it was
+#   meant to judge.** Both numbers are
 #   **recomputed independently here** and printed beside `A1.6`'s. *Bears directly:
 #   it is the reason this page does not present Ergun as a reference standard.*
 # - **`A1.6` reports Wen and Yu's eq. (1) on those same eight rows.** Also
@@ -511,6 +512,12 @@ GEL = dict(g=981.0, mu=1.8e-4, rho=1.2e-3)          # cm/s2, poise, g/cm3
 #   numbers at minimum fluidisation (the Check 4 table prints them). *Bears heavily:
 #   the inertial half of every closure here is essentially untested by this
 #   dataset, and the page says so rather than implying otherwise.*
+#
+# ### 5. Beetstra et al.'s Table 2 and Tang et al.'s Table 3, borrowed from `A1.10`
+#
+# Only the lowest Reynolds number of each is used, to say where the simulation laws
+# interpolate. `A1.10` finds that the laws of Beetstra and Tang part at higher Reynolds
+# numbers; *that does not bear at the dip*.
 
 # %%
 # ---- shipped with this page ------------------------------------------------
@@ -1097,7 +1104,7 @@ def dip_claims(p=P0, mk=erg_mk, p_deriv=None):
     out = {}
     for e, tag in ((0.44, "eps044"), (0.50, "eps050")):
         x = row[e][0][0]
-        out[f"dip_abscissa_ergun_{tag}"] = float(x / (1 - e))
+        out[f"dip_abscissa_ergun_{tag}"] = float(e * x / (1 - e))   # Ergun's N_Re is on the superficial velocity, eps_g Re_m
         if tag == "eps044":
             r = float(F_so_star(e, x, p) / F_er_star(e, x, p))
             out.update({"ratio_viscous_limit_eps044": float(ratio_viscous(e, p)),
@@ -1110,10 +1117,9 @@ def dip_claims(p=P0, mk=erg_mk, p_deriv=None):
     xm = mk.Re_over_one_minus_eps.to_numpy()
     out["ergun_markers_abscissa_min"] = float(xm.min())
     out["ergun_markers_abscissa_max"] = float(xm.max())
-    out["dip_below_markers_pct_eps044"] = float(100 * (xm.min() / out["dip_abscissa_ergun_eps044"] - 1))
     x50 = out["dip_abscissa_ergun_eps050"]
     out["dip_inside_markers_eps050"] = bool(xm.min() < x50 < xm.max())
-    out["_margin_inside_eps050"] = float(min(x50 - xm.min(), xm.max() - x50) / x50)
+    out["_margin_inside_eps050"] = float(min(abs(x50 - xm.min()), abs(xm.max() - x50)) / x50)
     out["dip_voidages_with_interior_minimum"] = int(t["interior minimum"].notna().sum())
     gap = (t["inertial limit"] - t["interior minimum"]).fillna(-1.0)
     out["_gap_below_inertial"] = gap
@@ -1220,9 +1226,9 @@ $Re_m = @@x@@$, the root of its analytic derivative, which for a 300 µm particl
 is a slip velocity of @@v@@ m s$^{-1}$. Agreement in both limits is therefore **not** evidence
 that two closures agree.
 
-**The small gaps in the limits belong to this voidage; the dip does not.** 0.44 lies close to the
+**The small gaps in the limits belong to this voidage; the dip is there in every dense bed.** 0.44 lies close to the
 voidages at which the limits cross (Results 1). At $\epsilon_g = 0.40$ the limits differ by
-@@gv40@@ % and @@gi40@@ %, and the dip is deeper: @@r40@@.
+@@gv40@@ % and @@gi40@@ %, the dip is deeper: @@r40@@. It is shallower in a looser bed and gone at 0.70 (first table).
 
 **The same holds for the constants chosen for Ergun.** Over the six sets in the table above ($k_1$ from
 @@k1lo@@ to @@k1hi@@, $k_2$ from @@k2lo@@ to @@k2hi@@) the viscous gap runs from @@gvlo@@ to @@gvhi@@ % and the
@@ -1236,12 +1242,11 @@ above which it stops being the lowest (the inertial limit is lower from there on
 root @@fold@@ of ratio-of-limits minus minimum. At the voidages without an interior minimum
 the derivative has one sign change only, and the ratio falls to its inertial limit.
 
-**The dip lies inside the range Ergun measured.** Ergun plots against $Re/(1-\epsilon_g)$, and on
-that abscissa the dip at $\epsilon_g = 0.44$ sits at **@@xd@@**. The @@nm@@ markers recovered from his
-Figure 7 (@@nown@@ of his own runs, @@noth@@ of Burke and Plummer and of Morcom) start at @@xlo@@, where
-the axis of that figure begins, and run to @@xhi@@; his Figures 6 and 8 (journal pages 92 and 93) show
-his own runs down to about 1. At $\epsilon_g = 0.50$ the dip moves to @@xd50@@, which is @@inside@@ the
-recovered markers as well. For eq. (12) the report gives no range of validity, and Garside & Al-Dibouni (1977)
+**The dip lies inside the range Ergun measured.** Ergun plots against $N_{Re}/(1-\epsilon_g)$ with $N_{Re} = D_pG/\mu$ on the
+superficial velocity (journal page 94), so $N_{Re} = \epsilon_g Re_m$, and on that abscissa the dip at $\epsilon_g = 0.44$ sits at **@@xd@@**. His Figures 6 and 8
+(journal pages 92 and 93) show his own runs from about 1 upwards. The @@nm@@ markers recovered from his Figure 7 (@@nown@@ of his own runs, @@noth@@ of Burke
+and Plummer and of Morcom) do not reach the dip: they run from @@xlo@@, where the axis of that figure begins, to @@xhi@@. At $\epsilon_g = 0.50$ the dip is at
+@@xd50@@, also below those markers and inside the range of his own runs. For eq. (12) the report gives no range of validity, and Garside & Al-Dibouni (1977)
 is not here.""",
     gv=f"{DIP['limit_gap_viscous_pct_eps044']:.0f}", rv=f"{DIP['ratio_viscous_limit_eps044']:.3f}",
     gi=f"{DIP['limit_gap_inertial_pct_eps044']:.0f}", ri=f"{DIP['ratio_inertial_limit_eps044']:.3f}",
@@ -1260,8 +1265,7 @@ is not here.""",
     gilo=f"{CSC['signed_gap_inertial_over_constant_sets_min_pct']:+.1f}",
     gihi=f"{CSC['signed_gap_inertial_over_constant_sets_max_pct']:+.1f}",
     flo=f"{CSC['factor_over_constant_sets_min']:.2f}", fhi=f"{CSC['factor_over_constant_sets_max']:.2f}",
-    xd50=f"{DIP['dip_abscissa_ergun_eps050']:.2f}",
-    inside="inside the span of" if DIP["dip_inside_markers_eps050"] else "outside")
+    xd50=f"{DIP['dip_abscissa_ergun_eps050']:.2f}")
 
 # %% [markdown]
 # ### 3. The dilute limit: why the report says the Ergun route "must be supplemented"
@@ -1409,6 +1413,7 @@ brk_helper("scan to Re_m = 1e14, where the radicand cancels", lambda: switch_cla
 brk_helper("scan cut at Re_m = 1e2", lambda: switch_claims(re_max=1e2)[0], SW_NAMES)
 brk_helper("dilute exponent read with one digit fewer", lambda: switch_claims(hu=0.05)[0], SW_NAMES)
 
+# %% [markdown]
 # ### 5. The hybrid law and the simulations
 #
 # The two other laws of the catalogue title are printed in Beetstra, van der Hoef and
@@ -1430,6 +1435,8 @@ brk_helper("dilute exponent read with one digit fewer", lambda: switch_claims(hu
 # %%
 PAGE_A110 = "A1.10-particle-resolved-dns-drag"   # the three simulation laws and their sources
 RE_BEETSTRA = float(load_data("beetstra-2007-table2.csv", page=PAGE_A110).Re.min())   # lowest inertial case
+RE_TANG = float(load_data("tang-2015-table3.csv", page=PAGE_A110).Re.min())   # lowest case of his table
+PHI_TENNETI = (0.1, 0.5)   # solids fractions of Tenneti et al.'s fit (abstract, journal page 1072; read by hand)
 # Beetstra et al. (2007): p. 492 (Wen and Yu's exponent), Table 1 (Schiller and Nauman), p. 493 (the switch)
 H0 = dict(beta=3.7, sn_c=0.15, sn_e=0.687, phi_switch=0.2)
 
@@ -1493,7 +1500,37 @@ def dns_claims(e=0.44, Re_m=None, p=P0, **kw):
             "laws_that_fall_with_Re": int(sum(np.any(np.diff(l) < 0) for l in laws))}
 
 
+CHK_A110 = load_data("check_values.csv", page=PAGE_A110).set_index("name")
+
+
+def dns_typing_gap(**kw):
+    """Largest relative gap between ``F_dns`` at A1.10's test condition (eps_g = 0.6, Re = 105) and the
+    check values A1.10 computed by a second route."""
+    got = F_dns(0.6, 105.0, **kw)
+    ref = {"Beetstra": "F17_T", "Tang": "F21_tang_T", "Tenneti": "F43_tenneti_beetstra_norm_T"}
+    return {"dns_typing_gap_vs_A110_check": float(max(abs(got[k] / CHK_A110.value[v] - 1) for k, v in ref.items()))}
+
+
+def dns_range_claims(e=0.50, scale=1.0, **kw):
+    """The simulation laws over Ergun's drag at the dip of voidage ``e`` (``scale`` times its Re_m)."""
+    d = dns_claims(e=e, Re_m=scale * dip_points(e)[0][0], **kw)
+    return {"dns_over_ergun_min_eps050": d["dns_over_ergun_min"], "dns_over_ergun_max_eps050": d["dns_over_ergun_max"]}
+
+
+def slow_flow_claims(e=0.44, re_m=1e-12, p=P0, **kw):
+    """Slow flow, Re_m -> 0: Ergun below the three simulation laws, and whether Syamlal-O'Brien lies
+    within their range."""
+    d = np.array(list(F_dns(e, e * re_m, **kw).values()))
+    er, so = (float(F_norm(f(e, re_m, p), e)) for f in (F_er_star, F_so_star))
+    return {"dns_slow_flow_ergun_below_min_pct": float(100 * (1 - er / d.min())),
+            "dns_slow_flow_ergun_below_max_pct": float(100 * (1 - er / d.max())),
+            "dns_slow_flow_syamlal_obrien_within": bool(d.min() <= so <= d.max()),
+            "_margin_within": float(min(so - d.min(), d.max() - so) / so)}
+
+
 JMP, DNS = jump_claims(), dns_claims()
+DNS050, SLOW = dns_range_claims(), slow_flow_claims()
+TYPING = dns_typing_gap()
 _x = DIP["dip_Re_m_eps044"]
 print("Ergun over Wen-Yu at the switch, eps_g = 0.8:")
 for r, v in zip(RE_JUMP, JMP.values()):
@@ -1512,7 +1549,24 @@ claims.exact("laws_that_fall_with_Re", DNS["laws_that_fall_with_Re"],
                   "points of Re_m from 1e-4 to 1e3")
 brk_all("Wen and Yu's exponent read as 4.7", jump_claims(dict(H0, beta=4.7)))
 brk_all("switch at a solids fraction of 0.3", jump_claims(dict(H0, phi_switch=0.3)))
+for name, v in {**DNS050, **{k: v for k, v in SLOW.items() if k != "dns_slow_flow_syamlal_obrien_within"
+                              and not k.startswith("_")}}.items():
+    claims.value(name, v, rtol=1e-5, note="printed laws evaluated at the dip of eps_g = 0.50, or in slow flow")
+claims.exact("dns_slow_flow_syamlal_obrien_within", SLOW["dns_slow_flow_syamlal_obrien_within"],
+             margin=SLOW["_margin_within"], min_margin=0.02,
+             note="margin: distance of Syamlal-O'Brien's drag to the nearer end of the range of the three laws, relative to it")
+claims.bound("dns_typing_gap_vs_A110_check", TYPING["dns_typing_gap_vs_A110_check"], max=1e-10, basis="chosen",
+             note="the three laws as typed here against the check values A1.10 computed by a second route at "
+                  "eps_g = 0.6, Re = 105 (their own tolerance is 1e-11)")
+brk_all("Tenneti's 5.81 read as 0.581", dns_typing_gap(ten=0.581))
+brk_all("Tang's 0.11 read as 0.011", dns_typing_gap(tang=0.011))
+brk_all("Beetstra's 0.413 read as 0.431", dns_typing_gap(a0=0.431))
 brk_all("simulation laws compared at eps_g = 0.50", dns_claims(e=0.50))
+brk_all("dip of eps_g = 0.50 taken at ten times its Re_m", dns_range_claims(scale=10))
+brk_all("slow flow taken at Re_m = 1", slow_flow_claims(re_m=1.0))
+brk_all("slow flow at eps_g = 0.50", slow_flow_claims(e=0.50))
+brk_all("viscous factor 10 of the simulation laws read as 1.0 in slow flow", slow_flow_claims(stokes=1.0))
+brk_all("viscous factor 10 of the simulation laws read as 1.0 at the dip of 0.50", dns_range_claims(stokes=1.0))
 brk_all("simulation laws compared at ten times the Re_m", dns_claims(Re_m=10 * _x))
 brk_all("viscous factor 10 of the simulation laws read as 1.0, Tenneti's 5.81 as 0.581",
         dns_claims(stokes=1.0, ten=0.581))
@@ -1555,15 +1609,23 @@ comes from Syamlal-O'Brien's law: with increasing $Re_m$ its normalised drag fal
 own Stokes value at $Re_m = @@mx@@$, while Ergun and the three simulation laws only rise (@@nf@@ of the four
 fall anywhere between $Re_m$ = 0.0001 and 1000).
 
-Two conditions apply. The arrays are static, and the particles of a fluidised bed move. And
-the point lies between the cases that were simulated in Beetstra's data, the Stokes limit and
-$Re = @@rb@@$ and higher, so there his law interpolates.""",
+In the limit of slow flow it is the other way round: there Syamlal-O'Brien @@sw@@ the range of the three laws
+and Ergun @@b1@@ to @@b2@@ % below them (at $\epsilon_g$ = 0.44).
+
+Three conditions apply. The arrays are static, and the particles of a fluidised bed move. Tenneti's law was
+fitted for solids fractions of @@p1@@ to @@p2@@, and here it is @@ps@@; at $\epsilon_g = 0.50$, inside that range, the
+three laws give **@@h1@@ to @@h2@@** times Ergun's drag at the dip. And at this voidage the inertial cases of Beetstra
+and of Tang start at $Re = @@rb@@$ and @@rt@@, so there their laws interpolate between those cases and the Stokes limit.""",
     j0=f"{JMP['hybrid_jump_ratio_Re0']:.2f}", j1=f"{JMP['hybrid_jump_ratio_Re1']:.2f}",
     j10=f"{JMP['hybrid_jump_ratio_Re10']:.2f}", j100=f"{JMP['hybrid_jump_ratio_Re100']:.2f}",
     e1=f"{DNS['dns_over_ergun_min']:.2f}", e2=f"{DNS['dns_over_ergun_max']:.2f}",
     s1=f"{DNS['dns_over_syamlal_obrien_min']:.2f}", s2=f"{DNS['dns_over_syamlal_obrien_max']:.2f}",
     m=f"{DNS['so_drag_minimum_over_stokes_eps044']:.2f}", mx=f"{DNS['so_drag_minimum_Re_m_eps044']:.1f}",
-    nf=DNS["laws_that_fall_with_Re"], rb=f"{RE_BEETSTRA:g}")
+    nf=DNS["laws_that_fall_with_Re"], rb=f"{RE_BEETSTRA:g}", rt=f"{RE_TANG:g}",
+    sw="lies within" if SLOW["dns_slow_flow_syamlal_obrien_within"] else "lies outside",
+    b1=f"{SLOW['dns_slow_flow_ergun_below_min_pct']:.0f}", b2=f"{SLOW['dns_slow_flow_ergun_below_max_pct']:.0f}",
+    p1=f"{PHI_TENNETI[0]:g}", p2=f"{PHI_TENNETI[1]:g}", ps=f"{1 - 0.44:.2f}",
+    h1=f"{DNS050['dns_over_ergun_min_eps050']:.2f}", h2=f"{DNS050['dns_over_ergun_max_eps050']:.2f}")
 
 # %% [markdown]
 # ## Validation
@@ -1792,7 +1854,7 @@ for row, repl in [("exponent of V_rm in eq. (11) read as 1.5 where the table has
 # ### Check 3: against the velocity-voidage index the closed form replaces
 #
 # This one can fail, and the report itself sets it up: eq. (12) is adopted
-# *because* Richardson and Zaki's correlation "can be calculated only numerically".
+# *because* $V_{rm}$ can be calculated from Richardson and Zaki's correlation "only numerically".
 # So the question with a number attached is **what the substitution costs**.
 #
 # Using the bridge derived in *The published model*, the index implied by
@@ -1993,7 +2055,7 @@ in it.
 **Slip or superficial?** Richardson and Zaki's velocity is superficial and $V_{rm}$ is a slip ratio (the
 force balance of Check 2), so $\\epsilon_gV_{rm}$ is compared with $\\epsilon_g^{\\,n}$. Without the factor
 $\\epsilon_g$ the closed form would give @@w45a@@ to @@w45b@@ times their velocity at $\\epsilon_g = 0.45$ and
-@@w60a@@ to @@w60b@@ times at 0.60, so Table VI excludes that reading in a dense bed; the two readings
+@@w60a@@ to @@w60b@@ times at 0.60, so Table VI excludes that reading in a dense bed. At 0.85 it would be the closer of the two, so the table alone does not decide; eq. (11) does. The two readings
 only meet as $\\epsilon_g \\to 1$.""",
     v45=f"{C3['check3_velocity_bias_pct_eps045']:+.1f}", v70=f"{C3['check3_velocity_bias_pct_eps070']:+.1f}",
     v95=f"{C3['check3_velocity_bias_pct_eps095']:+.1f}", vmin=f"{C3['check3_velocity_ratio_min_eps045']:.2f}",
@@ -2316,8 +2378,7 @@ stated voidage for this reason.
 
 **Sphericity does not enter if Geldart's sizes are true surface/volume diameters.** Ergun written in such a
 $d_{sv}$ is exactly $\\phi_s$-free (`A1.6` demonstrates it) and neither Syamlal-O'Brien nor
-Richardson-Zaki has a shape factor to set. Geldart sized by microscope count, which sees projected
-diameters; what that would change is computed below.
+Richardson-Zaki has a shape factor to set. Geldart sized by microscope count; what changes if the printed size is the volume-equivalent diameter instead is computed below.
 
 The empirical $u_{mf}$ correlation, which is fitted to minimum-fluidisation data rather than derived
 from a drag law, is **@@c4@@ %** on these rows, and it is the one comparison here with **no voidage
@@ -2465,7 +2526,7 @@ def effects4(sub=dia, p=P0, gel=GEL, tab=rz):
 
 def sensitivity_claims(sub=dia, p=P0, gel=GEL, tab=rz, phi=0.90, k1=E["carman_kozeny_fv"]):
     """What besides the voidage moves the headline: the two rows where Geldart's own voidage is the one
-    at minimum fluidisation, a projected diameter (Ergun then takes phi_s d; the two closures without a
+    at minimum fluidisation, a volume-equivalent diameter (Ergun then takes phi_s d; the two closures without a
     shape factor keep d), a size error common to a closure, Carman's viscous constant, and the voidage
     above which Ergun has the smallest absolute mean bias."""
     kw = dict(p=p, gel=gel, tab=tab)
@@ -2591,7 +2652,7 @@ voidage is itself the one at minimum fluidisation, and there Ergun is still **@@
 
 **Two other inputs move it as well.**
 
-- *The size.* If Geldart's microscope sizes are projected diameters, Ergun's equation needs
+- *The size.* If Geldart's printed sizes are volume-equivalent diameters, Ergun's equation needs
   $\\phi_s d$, and at $\\phi_s = 0.9$ its bias falls to @@pr@@ %; the other two closures have no factor to move.
   Sizes @@ce@@ %, @@cs@@ % and @@cr@@ % smaller than printed would erase the mean biases of Ergun,
   Syamlal-O'Brien and Richardson-Zaki.

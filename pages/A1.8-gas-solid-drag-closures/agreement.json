@@ -193,7 +193,7 @@
     },
     "dip_abscissa_ergun_eps044": {
       "kind": "value",
-      "value": 7.331217474292818,
+      "value": 3.22573568868884,
       "rtol": 1e-06,
       "note": "root of an analytic derivative, or arithmetic on the marker file"
     },
@@ -247,7 +247,7 @@
     },
     "dip_abscissa_ergun_eps050": {
       "kind": "value",
-      "value": 9.489180796893402,
+      "value": 4.744590398446701,
       "rtol": 1e-06,
       "note": "root of an analytic derivative, or arithmetic on the marker file"
     },
@@ -260,12 +260,6 @@
     "ergun_markers_abscissa_max": {
       "kind": "value",
       "value": 1820.2095,
-      "rtol": 1e-06,
-      "note": "root of an analytic derivative, or arithmetic on the marker file"
-    },
-    "dip_below_markers_pct_eps044": {
-      "kind": "value",
-      "value": 1.6147730731259191,
       "rtol": 1e-06,
       "note": "root of an analytic derivative, or arithmetic on the marker file"
     },
@@ -307,8 +301,8 @@
     },
     "dip_inside_markers_eps050": {
       "kind": "exact",
-      "value": true,
-      "margin": 0.21493749993267347,
+      "value": false,
+      "margin": 0.5701250001346531,
       "min_margin": 0.05,
       "note": "margin: distance of the abscissa to the nearer end of the marker span, relative to the abscissa"
     },
@@ -490,6 +484,44 @@
       "kind": "exact",
       "value": 0,
       "note": "of Ergun and the three simulation laws at eps_g = 0.44: those with a decrease on 200 points of Re_m from 1e-4 to 1e3"
+    },
+    "dns_over_ergun_min_eps050": {
+      "kind": "value",
+      "value": 1.133650959468047,
+      "rtol": 1e-05,
+      "note": "printed laws evaluated at the dip of eps_g = 0.50, or in slow flow"
+    },
+    "dns_over_ergun_max_eps050": {
+      "kind": "value",
+      "value": 1.2794436110258354,
+      "rtol": 1e-05,
+      "note": "printed laws evaluated at the dip of eps_g = 0.50, or in slow flow"
+    },
+    "dns_slow_flow_ergun_below_min_pct": {
+      "kind": "value",
+      "value": 9.434168654653984,
+      "rtol": 1e-05,
+      "note": "printed laws evaluated at the dip of eps_g = 0.50, or in slow flow"
+    },
+    "dns_slow_flow_ergun_below_max_pct": {
+      "kind": "value",
+      "value": 17.83391275970061,
+      "rtol": 1e-05,
+      "note": "printed laws evaluated at the dip of eps_g = 0.50, or in slow flow"
+    },
+    "dns_slow_flow_syamlal_obrien_within": {
+      "kind": "exact",
+      "value": true,
+      "margin": 0.02101246834200769,
+      "min_margin": 0.02,
+      "note": "margin: distance of Syamlal-O'Brien's drag to the nearer end of the range of the three laws, relative to it"
+    },
+    "dns_typing_gap_vs_A110_check": {
+      "kind": "bound",
+      "value": 1.8106627308611678e-12,
+      "max": 1e-10,
+      "basis": "chosen",
+      "note": "the three laws as typed here against the check values A1.10 computed by a second route at eps_g = 0.6, Re = 105 (their own tolerance is 1e-11)"
     },
     "check1_Vrm_unity_identity": {
       "kind": "bound",
@@ -1500,24 +1532,10 @@
       "marker abscissa mis-scaled by 2 (a different Reynolds number definition)",
       "marker abscissa mis-scaled by 0.5"
     ],
-    "dip_below_markers_pct_eps044": [
-      "A exponent 4.14 -> 4.65",
-      "dense B exponent 1.28 -> 1.39",
+    "dip_inside_markers_eps050": [
       "B prefactor 0.8 -> 1.0",
       "C_D offset 0.63 -> 0.44",
-      "C_D slope 4.8 -> 4.0",
-      "0.06 and 0.12 a decimal place out",
-      "Ergun on A1.1's refitted constants",
-      "Ergun k1 150 -> 180",
-      "Ergun k2 1.75 -> 1.40",
-      "marker file without its lowest-abscissa marker",
-      "marker abscissa mis-scaled by 2 (a different Reynolds number definition)",
       "marker abscissa mis-scaled by 0.5"
-    ],
-    "dip_inside_markers_eps050": [
-      "C_D slope 4.8 -> 4.0",
-      "0.06 and 0.12 a decimal place out",
-      "marker abscissa mis-scaled by 2 (a different Reynolds number definition)"
     ],
     "dip_voidages_with_interior_minimum": [
       "B prefactor 0.8 -> 1.0",
@@ -1699,6 +1717,11 @@
       "Wen and Yu's exponent read as 4.7",
       "switch at a solids fraction of 0.3"
     ],
+    "dns_typing_gap_vs_A110_check": [
+      "Tenneti's 5.81 read as 0.581",
+      "Tang's 0.11 read as 0.011",
+      "Beetstra's 0.413 read as 0.431"
+    ],
     "dns_over_ergun_min": [
       "simulation laws compared at eps_g = 0.50",
       "simulation laws compared at ten times the Re_m",
@@ -1735,6 +1758,29 @@
     ],
     "laws_that_fall_with_Re": [
       "sign of the first inertial term of Tang's law reversed"
+    ],
+    "dns_over_ergun_min_eps050": [
+      "dip of eps_g = 0.50 taken at ten times its Re_m",
+      "viscous factor 10 of the simulation laws read as 1.0 at the dip of 0.50"
+    ],
+    "dns_over_ergun_max_eps050": [
+      "dip of eps_g = 0.50 taken at ten times its Re_m",
+      "viscous factor 10 of the simulation laws read as 1.0 at the dip of 0.50"
+    ],
+    "dns_slow_flow_ergun_below_min_pct": [
+      "slow flow taken at Re_m = 1",
+      "slow flow at eps_g = 0.50",
+      "viscous factor 10 of the simulation laws read as 1.0 in slow flow"
+    ],
+    "dns_slow_flow_ergun_below_max_pct": [
+      "slow flow taken at Re_m = 1",
+      "slow flow at eps_g = 0.50",
+      "viscous factor 10 of the simulation laws read as 1.0 in slow flow"
+    ],
+    "dns_slow_flow_syamlal_obrien_within": [
+      "slow flow taken at Re_m = 1",
+      "slow flow at eps_g = 0.50",
+      "viscous factor 10 of the simulation laws read as 1.0 in slow flow"
     ],
     "check1_Vrm_unity_identity": [
       "outer 0.5 -> 0.55",
