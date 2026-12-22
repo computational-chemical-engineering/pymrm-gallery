@@ -1,16 +1,30 @@
 id: C2.2
 section: C
-title: SMR alternative
 catalog_reference: Numaguchi & Kikuchi (1988)
 priority: P2
 tier: T2
-structures: ''
 status: unclaimed
-reference: {}
+title: "Numaguchi and Kikuchi (1988): a steam-reforming rate law tied to one effectiveness factor"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (400 AND 600 PPI; TEXT LAYER NOT USED). ORIGIN ON DISK,
+  READ IN FULL: CHEM. ENG. SCI. 43(8) (1988) 2295-2301, PAGE = PDF + 2294. PRINTED: EQS 1-14, TABLE 1 (FIVE MEASURED RUNS), TABLE 2
+  (ALL CONSTANTS), DESIGN CASE, ETA 0.05-0.065, 11.9 % EXCESS VOLUME, RATE RATIO 13.5. ONLY AS FIGURES: NN CONSTANTS (FIG 6),
+  ONE T PROFILE (FIG 2), DESIGN RESULTS (FIGS 7-11). NOT PRINTED: PORE DIFFUSIVITY, DENSITIES, FILMS, KP, HEATS, NN EXPONENTS.
+  COMPARISON: XU AND FROMENT 1989 PART I THROUGH PAGE C2.1. NOTHING MISSING. STRUCTURES S2, S3, S8.'
+structures: [S2, S3, S8]
+reference:
+  authors:
+  - Numaguchi, T.
+  - Kikuchi, K.
+  year: 1988
+  title: 'Intrinsic kinetics and design simulation in a complex reaction network; steam-methane reforming'
+  container: Chemical Engineering Science 43(8) 2295-2301
+  doi: 10.1016/0009-2509(88)87118-5
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Numaguchi1988-steam-methane-reforming-kinetics-CES43-2295.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-22'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Authors printed as Toru Numaguchi and Katsutoshi Kikuchi. E in Table 2 is in J/mol (foot prints kJ/g-mol). R_p is a radius
+  (nomenclature: diameter). delta_R = m + beta_R - 1, not m + beta_R. Eq. 5 has a sign conflict with Eqs. 1 and 3. The case file was
+  stale: structures an empty string, no reference block.'
+updated: '2026-12-22'
