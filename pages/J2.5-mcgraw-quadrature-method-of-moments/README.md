@@ -5,7 +5,7 @@ McGraw (1997) closes the moment equations of an aerosol population balance by an
 - **Structures:** `S1` (small ODE initial-value problems in time), `S11` (population balance in the radius coordinate)
 - **Reference:** R. McGraw, Aerosol Sci. Technol. 27(2), 255-265 (1997), doi `10.1080/02786829708965471` (journal page = PDF page + 253). Secondary: D. L. Marchisio and R. O. Fox, J. Aerosol Sci. 36, 43-73 (2005), doi `10.1016/j.jaerosci.2004.07.009`, for the DQMOM form and Section `4.1` only. Gordon (1968), Pruppacher and Klett (1980) and Fox (2003) are cited by the papers, not consulted; the closed forms are the page's own derivations, verified on the page.
 - **Data:** Table 1 of McGraw, transcribed (tier 6); McGraw Figs. 2 and 3 and Marchisio and Fox Fig. 1, DIGITISED (tier 4, figure reads used only to score readings); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
