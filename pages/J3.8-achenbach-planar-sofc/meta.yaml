@@ -33,6 +33,7 @@ origin_not_consulted:
     note: "Not on disk; the paper refers to it for more detailed information."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 116
 datasets:
   - achenbach-1994-tables.csv
