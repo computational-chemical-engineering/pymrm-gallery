@@ -40,7 +40,7 @@ origin_not_consulted:
     note: "Not on disk; the paper quotes its largest deviations of the radial conductivity."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 25
+runtime_seconds: 26
 datasets:
   - martin-nilles-1993-abb9-10-points.csv
   - martin-nilles-1993-abb8-curves.csv
@@ -68,5 +68,5 @@ agreement: >
 caveats: >
   The profiles are digitised. The paper prints no inlet temperature, heat flux, bed length or number of points, nor how its
   standard deviations were computed. The rule for the crossing of the two uncertainties holds for a developed profile, sensors
-  spread evenly over the cross-section, constant wall flux and equal noise. The scatter of Abb. 10a is lack of symmetry, not
+  spread evenly over the cross-section, a known constant wall flux and equal noise. The scatter of Abb. 10a is lack of symmetry, not
   random noise.

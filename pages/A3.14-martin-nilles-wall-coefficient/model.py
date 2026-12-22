@@ -8,7 +8,7 @@ Two routes give theta: ``RadialMarch`` (pymrm operators in r, SDIRK2 in z) and `
 Bessel series). Every study takes a :class:`Config`, so a defect of the break table is a changed field.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 
 import numpy as np
@@ -100,6 +100,14 @@ class Config:
         Factor on GZ in the test of what the inferred inlet temperature absorbs.
     Pr : float
         Prandtl number, CHOSEN for air.
+    held : {'inlet', 'flux'}
+        What the sensitivities take as known besides Tw: Tein, or the wall flux qw.
+    sum_window : float
+        Relative distance from the printed sum of squares in the test of what the sums say on BI_D.
+    power : float
+        Exponent of the free parabola a + b r^power.
+    sigma_scale : float
+        Factor on the printed standard deviations in the shifted sums.
     """
 
     n: int = 80
@@ -129,6 +137,10 @@ class Config:
     fqs_columns: tuple = (1, 2, 3)
     gz_test: float = 4.0
     Pr: float = 0.7
+    held: str = "inlet"
+    sum_window: float = 0.10
+    power: float = 2.0
+    sigma_scale: float = 1.0
 
 
 C0 = Config()
@@ -346,6 +358,9 @@ def fit_both(T, y):
 def log_sensitivities(x, GZ, BD, cfg=C0, e=1e-4):
     """dY/dln GZ and dY/dln BI_D at the sensors (central differences), one column each."""
     up, dn = np.exp(e), np.exp(-e)
+    if cfg.held == "flux":            # Tw - T = q0 (GZ'/GZ) (theta(1) + 2/BI_D - theta)
+        t = lambda G, B: -G / GZ * (theta(1.0, G, cfg)[0] + 2 / B - theta(x, G, cfg))  # noqa: E731
+        return np.c_[t(GZ * up, BD) - t(GZ * dn, BD), t(GZ, BD * up) - t(GZ, BD * dn)] / (2 * e)
     return np.c_[ratio_y(x, GZ * up, BD, cfg) - ratio_y(x, GZ * dn, BD, cfg),
                  ratio_y(x, GZ, BD * up, cfg) - ratio_y(x, GZ, BD * dn, cfg)] / (2 * e)
 
@@ -368,9 +383,10 @@ def shifted_sums(k, x, T, Tein, cfg=C0):
     b = BOX[k]
     G0, B0 = b["GZ"], b["BD"]
     q0 = (b["Tw"] - Tein) / (theta(1.0, G0, cfg)[0] + 2 / B0)          # qw R/Lr at the fit
-    low = B0 * (1 - b["sB"]) if cfg.shift_reading == "C" else B0 / (1 + b["sB"])
+    sG, sB = cfg.sigma_scale * b["sG"], cfg.sigma_scale * b["sB"]
+    low = B0 * (1 - sB) if cfg.shift_reading == "C" else B0 / (1 + sB)
     out = []
-    for G, B in ((G0 * (1 + b["sG"]), B0), (G0, low), (G0 * (1 + b["sG"]), low)):
+    for G, B in ((G0 * (1 + sG), B0), (G0, low), (G0 * (1 + sG), low)):
         deficit = theta(1.0, G, cfg)[0] + 2 / B
         # A, C: Tein and Tw stay, so qw follows; B: qw and Tw stay, and Lr goes as 1/GZ
         q = q0 * G / G0 if cfg.shift_reading == "B" else (b["Tw"] - Tein) / deficit
@@ -543,6 +559,10 @@ def study_fits(cfg, data):
                 out.update({f"shift{i}_{k}": q for i, q in enumerate(v, 1)})
             else:
                 out[f"{name}_{k}"] = v
+    for k in SCORED:
+        b = BOX[k]
+        out[f"ratio_qw_{k}"] = ratio_cov(data["panels"][k][0], b["GZ"], b["BD"] * cfg.bi_factor,
+                                         replace(cfg, held="flux"))
     out.update(_gz_absorbed(cfg, data, out))
     out.update(_drawn_curve(cfg, data))
     return out
@@ -565,7 +585,9 @@ def study_crossing(cfg, data):
     star = 2 / rms_h(x9)
     x = sensor_radii(x9, cfg)
     cr = [crossing(x, G, cfg) for G in cfg.gz_cross]
-    return dict(c5_star=2 / rms_h(x), c5_star_share=8 / (8 + 2 / rms_h(x)),
+    b = BOX["10a"]
+    flip = crossing(sensor_radii(data["panels"]["10a"][0], cfg), b["GZ"], cfg)
+    return dict(c4_flip_10a=flip, c5_star=2 / rms_h(x), c5_star_share=8 / (8 + 2 / rms_h(x)),
                 **{f"c5_cross_{t}": c for t, c in zip("ab", cr)},
                 **{f"c5_dev_{t}": c / star - 1 for t, c in zip("ab", cr)})
 
@@ -576,7 +598,10 @@ def study_scope(cfg, data):
     GZs = np.geomspace(0.1, 5.0, 21)
     cr = np.array([crossing(x, G, cfg) for G in GZs])
     low = one_minimum(lambda t: crossing(x, np.exp(t), cfg), np.log(0.1), np.log(5.0), n_scan=21, xatol=1e-6)
-    return dict(scope=(GZs, cr), c5_low=float(low.fun), c5_low_at=float(np.exp(low.x)), c5_high=cr.max(),
+    qw = replace(cfg, held="flux")
+    crq = np.array([crossing(x, G, qw) for G in GZs])
+    return dict(c5_qw_low=crq.min(), c5_qw_high=crq.max(), c5_qw_10=crossing(x, 10.0, qw),
+                c5_qw_20=crossing(x, 20.0, qw), scope=(GZs, cr), c5_low=float(low.fun), c5_low_at=float(np.exp(low.x)), c5_high=cr.max(),
                 c5_cross_10=crossing(x, 10.0, cfg), c5_cross_20=crossing(x, 20.0, cfg))
 
 
@@ -630,8 +655,10 @@ def study_pe_cross(cfg, data):
     out = {}
     for Dd in (3, 10):
         k = Kinf * f_dd(Dd, cfg.dd_dependent)
-        out[f"c4_Pe_Dd{Dd}"] = one_root(
-            lambda P: ratio_cov(x, graetz(P, Dd, k), bi_d(P, Dd, k, cfg=cfg), cfg) - 1, 1.0, 1e4, n_scan=40)
+        for name, c in (("", cfg), ("qw_", replace(cfg, held="flux"))):
+            out[f"c4_Pe_{name}Dd{Dd}"] = one_root(
+                lambda P: ratio_cov(x, graetz(P, Dd, k), bi_d(P, Dd, k, cfg=c), c) - 1, 1.0, 1e4, n_scan=40)
+        out[f"c4_GZ_Dd{Dd}"] = graetz(out[f"c4_Pe_Dd{Dd}"], Dd, k)
     return out
 
 
@@ -661,6 +688,70 @@ def study_overall(cfg, data):
     return out
 
 
+def study_hennecke(cfg, data):
+    """C8 with the deviations counted relative to the calculated Lr, and the Pe that restores a solution."""
+    Dd = 32.9
+    nu = nu_developed_T(bi_d0(Dd, cfg.b1))
+    rel_lo, rel_hi = 1 / (1 + cfg.e_plus) - 1, 1 / (1 + cfg.e_minus) - 1
+    flip = {e: one_root(lambda B: nu_developed_T(B) / (1 + e) - cfg.nu_T, 1.0, 1e4)
+            for e in (cfg.e_minus, rel_lo)}
+    K = data["Kinf"] * f_dd(Dd, cfg.dd_dependent)
+
+    def pe_back(e):
+        """Smallest Pe at which BI_D has dropped to the limit; 0 when Pe -> 0 already has a solution."""
+        if bi_d0(Dd, cfg.b1) <= flip[e]:
+            return 0.0
+        return find_roots(lambda P: bi_d(P, Dd, K, cfg=cfg) - flip[e], 0.1, 1e3, n_scan=60, log=True)["roots"][0]
+
+    return dict(c8_rel_lo=rel_lo, c8_rel_hi=rel_hi, c8_needed_rel=nu / (1 + rel_lo),
+                c8_Dd_flip_rel=(flip[rel_lo] - cfg.b1) / 1.3,
+                c8_Pe_back=pe_back(cfg.e_minus), c8_Pe_back_rel=pe_back(rel_lo))
+
+
+def study_weak(cfg, data):
+    """What the printed sum of squares says on BI_D, a free parabola, and the fit with qw free."""
+    out = {}
+    for k in SCORED:
+        (x, T), b = data["panels"][k], BOX[k]
+        inlet = lambda BD: fit_inlet(x, T, b["Tw"], ratio_y(x, b["GZ"], BD, cfg))     # noqa: E731
+        r = find_roots(lambda BD: abs(inlet(BD)[1] / b["FQS"][0] - 1) - cfg.sum_window,
+                       1.0, 300.0, n_scan=60, log=True)["roots"]
+        if len(r) != 2:
+            raise RuntimeError(f"{len(r)} ends of the BI_D range in {k}")
+        out[f"bd_lo_{k}"], out[f"bd_hi_{k}"] = r
+        A = np.c_[np.ones_like(x), x**cfg.power]
+        out[f"parabola_{k}"] = float(((A @ np.linalg.lstsq(A, T, rcond=None)[0] - T) ** 2).sum()) / b["FQS"][0]
+        # third parameter Tein, qw free: columns d T/d(ln GZ, ln BI_D, Tein)
+        BD = b["BD"] * cfg.bi_factor
+        y, Tein = ratio_y(x, b["GZ"], BD, cfg), inlet(BD)[0]
+        S = np.c_[(b["Tw"] - Tein) * log_sensitivities(x, b["GZ"], BD, cfg), 1 - y]
+        if k == "9a":       # developed: the GZ column is a multiple of the inlet column
+            g, u = S[:, 0], S[:, 2]
+            out["free3_residual_9a"] = float(np.linalg.norm(g - (g @ u) / (u @ u) * u) / np.linalg.norm(g))
+        else:
+            out[f"ratio_free3_{k}"] = spread(np.linalg.inv(S.T @ S)[:2, :2], cfg)["ratio"]
+    return out
+
+
+def study_readings(cfg, data):
+    """rms of ln(computed/printed) over the shifted sums of the scored panels, per reading."""
+    out, every = {}, {q: [] for q in "ABC"}
+    for k in SCORED:
+        (x, T), b = data["panels"][k], BOX[k]
+        Tein = fit_inlet(x, T, b["Tw"], ratio_y(x, b["GZ"], b["BD"] * cfg.bi_factor, cfg))[0]
+        printed = [b["FQS"][i] for i in cfg.fqs_columns]
+        for q in "ABC":
+            s = shifted_sums(k, x, T, Tein, replace(cfg, shift_reading=q))
+            logs = np.log(np.array(s) / printed)
+            every[q] += list(logs)
+            if k == "9a":
+                out[f"rms9a_read{q}"] = float(np.sqrt(np.mean(logs**2)))
+            if k == "9b" and q == "C":
+                out["shift2C_9b"] = s[1]
+    out.update({f"rms_read{q}": float(np.sqrt(np.mean(np.square(v)))) for q, v in every.items()})
+    return out
+
+
 def study_axial(cfg, data):
     """C9: Eq. 1 with axial conduction at Abb. 9a, Lz = Lr (CHOSEN)."""
     b, Kinf = BOX["9a"], data["Kinf"]
@@ -679,7 +770,8 @@ def study_axial(cfg, data):
 
 STUDIES = dict(model=study_model, limits=study_limits, fits=study_fits, routes=study_routes,
                crossing=study_crossing, scope=study_scope, noise=study_noise, share=study_share,
-               abb8=study_abb8, pe_cross=study_pe_cross, overall=study_overall, axial=study_axial)
+               abb8=study_abb8, pe_cross=study_pe_cross, overall=study_overall, axial=study_axial,
+               hennecke=study_hennecke, weak=study_weak, readings=study_readings)
 
 
 def run(cfg, only, data):

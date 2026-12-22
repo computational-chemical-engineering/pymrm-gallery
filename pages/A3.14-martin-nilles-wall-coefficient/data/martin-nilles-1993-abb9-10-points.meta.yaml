@@ -42,7 +42,7 @@ conditions: >
 wall_temperature: >
   The dash-dot line T_Wand, DIGITISED: 58.913 (9a), 91.254 (9b), 108.6 (10a), 95.0 (10b) degC; the page holds these in
   model.py (BOX). The builder's second reading gives 108.5 (10a) and between 94.2 and 94.8 (10b, where the tick spacing
-  on the scan is uneven); 10b enters no claim.
+  on the scan is uneven); 10b enters no verdict; its values are registered as computed.
 columns:
 - {name: panel, unit: '-', description: 'panel of the figure: 9a, 9b, 10a, 10b'}
 - {name: plane_deg, unit: degree, description: 'measuring plane, 0 (octagons) or 90 (squares)'}

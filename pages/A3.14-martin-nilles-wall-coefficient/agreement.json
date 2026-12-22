@@ -549,6 +549,166 @@
       "value": 0.8799171842650112,
       "rtol": 0.001
     },
+    "ratio_qw_9a": {
+      "kind": "value",
+      "value": 3.852382561355435,
+      "rtol": 0.001
+    },
+    "ratio_qw_9b": {
+      "kind": "value",
+      "value": 1.0302328732637587,
+      "rtol": 0.001
+    },
+    "ratio_qw_10a": {
+      "kind": "value",
+      "value": 0.8156002745067668,
+      "rtol": 0.001
+    },
+    "c4_flip_10a": {
+      "kind": "value",
+      "value": 6.421174223769171,
+      "rtol": 0.001
+    },
+    "c5_qw_low": {
+      "kind": "value",
+      "value": 6.858300513046045,
+      "rtol": 0.001
+    },
+    "c5_qw_high": {
+      "kind": "value",
+      "value": 7.898536976915479,
+      "rtol": 0.001
+    },
+    "c4_Pe_qw_Dd3": {
+      "kind": "value",
+      "value": 75.15641390855588,
+      "rtol": 0.001
+    },
+    "c4_Pe_qw_Dd10": {
+      "kind": "value",
+      "value": 291.5221783152034,
+      "rtol": 0.001
+    },
+    "bd_lo_9a": {
+      "kind": "value",
+      "value": 20.849590571185868,
+      "rtol": 0.001
+    },
+    "bd_lo_9b": {
+      "kind": "value",
+      "value": 7.403478640735807,
+      "rtol": 0.001
+    },
+    "bd_lo_10a": {
+      "kind": "value",
+      "value": 3.362604051097959,
+      "rtol": 0.001
+    },
+    "bd_hi_9a": {
+      "kind": "value",
+      "value": 48.23196631569499,
+      "rtol": 0.001
+    },
+    "bd_hi_9b": {
+      "kind": "value",
+      "value": 8.547872123897479,
+      "rtol": 0.001
+    },
+    "bd_hi_10a": {
+      "kind": "value",
+      "value": 6.727881874538401,
+      "rtol": 0.001
+    },
+    "parabola_9a": {
+      "kind": "value",
+      "value": 1.0063861073891691,
+      "rtol": 0.0001
+    },
+    "parabola_9b": {
+      "kind": "value",
+      "value": 1.0354302817567573,
+      "rtol": 0.0001
+    },
+    "parabola_10a": {
+      "kind": "value",
+      "value": 1.0014904815503483,
+      "rtol": 0.0001
+    },
+    "ratio_free3_9b": {
+      "kind": "value",
+      "value": 0.7887644034030509,
+      "rtol": 0.001
+    },
+    "ratio_free3_10a": {
+      "kind": "value",
+      "value": 0.9979955754023325,
+      "rtol": 0.001
+    },
+    "rms_readA": {
+      "kind": "value",
+      "value": 0.1417805829055105,
+      "rtol": 0.001
+    },
+    "rms_readB": {
+      "kind": "value",
+      "value": 0.48702417269972686,
+      "rtol": 0.001
+    },
+    "rms_readC": {
+      "kind": "value",
+      "value": 0.16811354830067804,
+      "rtol": 0.001
+    },
+    "rms9a_readA": {
+      "kind": "value",
+      "value": 0.11323252871214676,
+      "rtol": 0.001
+    },
+    "rms9a_readB": {
+      "kind": "value",
+      "value": 0.07222020592183821,
+      "rtol": 0.001
+    },
+    "rms9a_readC": {
+      "kind": "value",
+      "value": 0.16497972574725828,
+      "rtol": 0.001
+    },
+    "shift2C_9b": {
+      "kind": "value",
+      "value": 27.80008564826271,
+      "rtol": 0.001
+    },
+    "c8_rel_lo": {
+      "kind": "value",
+      "value": -0.08424908424908428,
+      "rtol": 0.0001
+    },
+    "c8_rel_hi": {
+      "kind": "value",
+      "value": 0.09890109890109877,
+      "rtol": 0.0001
+    },
+    "c8_needed_rel": {
+      "kind": "value",
+      "value": 5.809504916910969,
+      "rtol": 0.0001
+    },
+    "c8_Dd_flip_rel": {
+      "kind": "value",
+      "value": 30.992282458584473,
+      "rtol": 0.0001
+    },
+    "c8_Pe_back": {
+      "kind": "value",
+      "value": 27.632392243892614,
+      "rtol": 0.0001
+    },
+    "c8_Pe_back_rel": {
+      "kind": "value",
+      "value": 13.925915093922677,
+      "rtol": 0.0001
+    },
     "c5_star": {
       "kind": "value",
       "value": 6.858300515268384,
@@ -839,7 +999,14 @@
       "rtol": 0.001
     }
   },
-  "quoted": {},
+  "quoted": {
+    "c5_star": [
+      "6.9"
+    ],
+    "abb6_ratio": [
+      "2"
+    ]
+  },
   "breaks": {
     "c1_order_min": [
       "backward Euler instead of SDIRK2",
@@ -1295,6 +1462,90 @@
     "drawn_rel": [
       "reading: the printed BI_D is BI"
     ],
+    "ratio_qw_9a": [
+      "reading: the printed BI_D is BI",
+      "correlation of GZ and BI set to 0",
+      "slope and intercept exchanged"
+    ],
+    "ratio_qw_9b": [
+      "reading: the printed BI_D is BI",
+      "correlation of GZ and BI set to 0",
+      "slope and intercept exchanged"
+    ],
+    "ratio_qw_10a": [
+      "reading: the printed BI_D is BI",
+      "correlation of GZ and BI set to 0",
+      "slope and intercept exchanged"
+    ],
+    "bd_lo_9a": [
+      "sensitivity: sums within 5 % instead of 10 % of the print"
+    ],
+    "bd_lo_9b": [
+      "sensitivity: sums within 5 % instead of 10 % of the print"
+    ],
+    "bd_lo_10a": [
+      "sensitivity: sums within 5 % instead of 10 % of the print"
+    ],
+    "bd_hi_9a": [
+      "sensitivity: sums within 5 % instead of 10 % of the print"
+    ],
+    "bd_hi_9b": [
+      "sensitivity: sums within 5 % instead of 10 % of the print"
+    ],
+    "bd_hi_10a": [
+      "sensitivity: sums within 5 % instead of 10 % of the print"
+    ],
+    "parabola_9a": [
+      "free parabola a + b r instead of a + b r^2"
+    ],
+    "parabola_9b": [
+      "free parabola a + b r instead of a + b r^2"
+    ],
+    "parabola_10a": [
+      "free parabola a + b r instead of a + b r^2"
+    ],
+    "ratio_free3_9b": [
+      "correlation of GZ and BI set to 0"
+    ],
+    "ratio_free3_10a": [
+      "correlation of GZ and BI set to 0"
+    ],
+    "rms_readA": [
+      "printed sums for BI - sigma and both exchanged",
+      "printed standard deviations read 10 % high"
+    ],
+    "rms_readB": [
+      "printed sums for BI - sigma and both exchanged",
+      "printed standard deviations read 10 % high"
+    ],
+    "rms_readC": [
+      "printed sums for BI - sigma and both exchanged",
+      "printed standard deviations read 10 % high"
+    ],
+    "rms9a_readA": [
+      "printed sums for BI - sigma and both exchanged",
+      "printed standard deviations read 10 % high"
+    ],
+    "rms9a_readB": [
+      "printed sums for BI - sigma and both exchanged",
+      "printed standard deviations read 10 % high"
+    ],
+    "rms9a_readC": [
+      "printed sums for BI - sigma and both exchanged",
+      "printed standard deviations read 10 % high"
+    ],
+    "shift2C_9b": [
+      "printed standard deviations read 10 % high"
+    ],
+    "c4_flip_10a": [
+      "sensor radii spread evenly in r"
+    ],
+    "c5_qw_low": [
+      "sensor radii spread evenly in r"
+    ],
+    "c5_qw_high": [
+      "sensor radii spread evenly in r"
+    ],
     "c5_star": [
       "sensor radii spread evenly in r"
     ],
@@ -1368,6 +1619,28 @@
     ],
     "c10_T_at": [
       "core constants 8 and 5.78 exchanged"
+    ],
+    "c8_rel_lo": [
+      "given Lr 7 % off instead of 9.2 and 9.0 %"
+    ],
+    "c8_rel_hi": [
+      "given Lr 7 % off instead of 9.2 and 9.0 %"
+    ],
+    "c8_needed_rel": [
+      "5 d/D left out of Eq. 11",
+      "given Lr 7 % off instead of 9.2 and 9.0 %"
+    ],
+    "c8_Dd_flip_rel": [
+      "5 d/D left out of Eq. 11",
+      "given Lr 7 % off instead of 9.2 and 9.0 %"
+    ],
+    "c8_Pe_back": [
+      "5 d/D left out of Eq. 11",
+      "given Lr 7 % off instead of 9.2 and 9.0 %"
+    ],
+    "c8_Pe_back_rel": [
+      "5 d/D left out of Eq. 11",
+      "given Lr 7 % off instead of 9.2 and 9.0 %"
     ],
     "c7_joint": [
       "5 d/D left out of Eq. 11",
@@ -1458,6 +1731,12 @@
       "5 d/D left out of Eq. 11",
       "given Lr 7 % off instead of 9.2 and 9.0 %"
     ],
+    "c4_Pe_qw_Dd3": [
+      "f(D/d) = 1 in Eq. 8"
+    ],
+    "c4_Pe_qw_Dd10": [
+      "f(D/d) = 1 in Eq. 8"
+    ],
     "c4_Pe_Dd3": [
       "f(D/d) = 1 in Eq. 8"
     ],
@@ -1466,7 +1745,7 @@
     ]
   },
   "rows": {
-    "defined": 23,
-    "recorded": 23
+    "defined": 26,
+    "recorded": 26
   }
 }
