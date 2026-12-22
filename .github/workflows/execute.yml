@@ -13,6 +13,10 @@ name: execute
 #                on one machine only. Changed pages on PRs, every page weekly;
 #                weekly it also leaves NumPy's SIMD dispatch free, so on an
 #                AVX-512 runner it reports what the NumPy pin hides.
+# locked and latest run every page, each in four parallel parts of about equal
+# time (run_pages.py --part=k/4): in one job they reached GitHub's 6 h limit.
+# Each part checks the agreement files of the pages it ran; the other pages'
+# files are the committed ones there.
 # scripts/run_pages.py pins OPENBLAS_CORETYPE=Haswell, one thread, NumPy's
 # SIMD dispatch (AVX2, NPY_DISABLE_CPU_FEATURES) and OPENBLAS_L2_SIZE=512 unless
 # set. Runners are a mix of AVX2 and AVX-512 machines; without the NumPy pin a run
@@ -106,11 +110,15 @@ jobs:
           exit $status
 
   notebooks:
+    name: notebooks (${{ matrix.job }}${{ matrix.part && format(' {0}/4', matrix.part) || '' }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        job: ["locked", "latest", "portability"]
+        job: ["locked", "latest"]
+        part: [1, 2, 3, 4]
+        include:
+          - {job: "portability", part: 0}     # 0: not split
     # Weekly, portability reports on every page without blocking: pages not yet
     # migrated to Claims are expected to fail there (docs/refresh-plan.md, step 0).
     # On a PR it runs only the changed pages, and there it blocks.
@@ -147,6 +155,8 @@ jobs:
           fi
           if [ "${{ matrix.job }}" = "portability" ] && [ "${{ github.event_name }}" = "pull_request" ]; then
             python scripts/run_pages.py --changed
+          elif [ "${{ matrix.part }}" != "0" ]; then
+            python scripts/run_pages.py --part=${{ matrix.part }}/4
           else
             python scripts/run_pages.py
           fi
@@ -160,7 +170,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: executed-pages-${{ matrix.job }}
+          name: executed-pages-${{ matrix.job }}-${{ matrix.part }}
           path: |
             pages/**/index.ipynb
             pages/**/agreement.json
