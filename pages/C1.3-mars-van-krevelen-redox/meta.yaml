@@ -89,8 +89,9 @@ adds: >
   them are corrected from the paper's own neighbours. What is added is the audit
   and the reproduction. The paper's one complete worked calculation, the
   two-stage SO2 converter catalyst split along the optimum temperature curve, is
-  reproduced end to end from printed inputs alone (Table 3's two rate groups,
-  eq. 8, the converter targets, a printed Table 4 feed pair): converter 1 takes
+  reproduced end to end from printed inputs (Table 3's two rate groups,
+  eq. 8, the converter targets) and an assumed feed (a Table 4 pair; the paper does
+  not state the plant's feed): converter 1 takes
   23.6 <!-- claim: split_converter1_pct_quad --> per cent against the paper's 23, by
   adaptive quadrature and by a pymrm plug-flow solve
   0.08 <!-- claim: split_routes_gap_points --> split-points apart, with nothing
@@ -104,12 +105,14 @@ adds: >
   for first order to equilibrium; the paper starts from SO3 retardation and the
   fit confirms it on these data. The paper gives Boreskov's law for 45 to 60 per
   cent conversion only, and 30 <!-- claim: discrimination_rows_above_boreskov_range -->
-  of the 32 <!-- claim: discrimination_rows --> rows lie above that; with an
-  equilibrium term the law reaches
-  2.18 <!-- claim: discrimination_rms_boreskov_reversible -->. Three printed defects
+  of the 32 <!-- claim: discrimination_rows --> rows lie above that. With an
+  equilibrium term of this page's own construction (the paper gives none for this
+  law) it reaches 2.18 <!-- claim: discrimination_rms_boreskov_reversible --> or
+  1.78 <!-- claim: discrimination_rms_boreskov_eq13_term -->, depending on the form
+  chosen; the MvK form stays best. Three printed defects
   found: eq. (16)'s transposed RHS, the alpha_eq-power mismatch between (13a) and
-  (14), and the 425 C k'-average slip. Separately, Table 4's gas pairs, whose
-  origin the paper does not state, fit pyrite-roaster gas (fitted
+  (14), and the 425 C k'-average slip. Separately, Table 4's gas pairs, for
+  which the paper does not say whether sulphur or pyrite was burnt, fit pyrite-roaster gas (fitted
   nu = 1.386 <!-- claim: table4_nu_bestfit --> against 11/8; sulphur burning
   excluded at 22 <!-- claim: table4_sulphur_over_pyrite --> times the rms). And an
   attribution result: the paper gives the rate constants of the aromatic

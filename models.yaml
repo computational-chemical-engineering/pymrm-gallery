@@ -4084,7 +4084,7 @@ models:
       kcal/mol), and the paper's one complete worked design, the two-stage SO2
       converter catalyst split along the optimum temperature curve: converter 1
       takes 23.6 <!-- claim: split_converter1_pct_quad --> per cent of the catalyst,
-      from printed inputs alone and an assumed feed (the paper states none),
+      from printed inputs and an assumed feed (the paper states none),
       against the printed 23 : 77, by quadrature and a
       pymrm plug-flow solve 0.08 <!-- claim: split_routes_gap_points --> split-points
       apart. Equal-parameter discrimination on the reprinted Neumann data puts
@@ -4096,8 +4096,8 @@ models:
       conversion only, below most of the rows. Three printed defects found and
       proved from the paper's own neighbours: eq. (16)'s sign-inverted RHS, the
       alpha_eq-power mismatch between (13a) and (14), and the 425 C k'-average
-      slip. Separately, Table 4's gas pairs, whose origin the paper does not
-      state, fit pyrite-roaster gas.
+      slip. Separately, Table 4's gas pairs, for which the paper does not say
+      whether sulphur or pyrite was burnt, fit pyrite-roaster gas.
     section: C
     tier: T0
     priority: P1

@@ -272,6 +272,11 @@
       "value": 2.177938569581956,
       "rtol": 0.05
     },
+    "discrimination_rms_boreskov_eq13_term": {
+      "kind": "value",
+      "value": 1.7776191039620677,
+      "rtol": 0.05
+    },
     "discrimination_first_order_over_mvk": {
       "kind": "value",
       "value": 2.8221501771113267,
@@ -671,6 +676,14 @@
       "Table 2: 525 C, V = 300 conversion 90.0 read as 80.0",
       "eq. (8) slope 9880 read as 8880",
       "retardation term -a' dropped from eq. (14) (first-order form)",
+      "alpha_eq forced to exactly 1 (equilibrium machinery removed)",
+      "Boreskov exponent 0.8 read as 0.5"
+    ],
+    "discrimination_rms_boreskov_eq13_term": [
+      "Table 2: 525 C, V = 300 conversion 90.0 read as 80.0",
+      "eq. (8) slope 9880 read as 8880",
+      "retardation term -a' dropped from eq. (14) (first-order form)",
+      "SO2 made trace in Neumann's gas (s fixed at 1e-6)",
       "alpha_eq forced to exactly 1 (equilibrium machinery removed)",
       "Boreskov exponent 0.8 read as 0.5"
     ],

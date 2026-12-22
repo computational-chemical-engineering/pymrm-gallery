@@ -245,7 +245,11 @@ def conversion(y, aeq, law, par=PAR):
 class BoreskovReversible:
     """Boreskov-Sokolova's law with an equilibrium term, integrated at constant p_O2.
 
-    ``d alpha/dt = k ((1 - alpha)/alpha)^0.8 (1 - p_SO3^2 / (K p_SO2^2 p_O2))``. With
+    The law is printed without such a term; both forms here are this page's own
+    construction: ``d alpha/dt = k ((1 - alpha)/alpha)^0.8 (1 - q)`` with
+    ``q = p_SO3^2 / (K p_SO2^2 p_O2)`` (``term="mass_action"``) or, with the driving
+    force of the paper's eq. (13), ``q = (p_SO3/p_SO2) / r_eq`` (``term="eq13"``), where
+    ``r_eq`` is the ratio at equilibrium, ``alpha_eq / (1 - alpha_eq)``. With
     ``alpha = alpha_eq (1 - exp(-x^2))`` the integrand of ``G(alpha) = int d alpha / g``
     is smooth in ``x`` at the inlet and at equilibrium; ``G`` is the antiderivative of
     its cubic spline, inverted by Newton steps from a table look-up. An instance is
@@ -259,9 +263,14 @@ class BoreskovReversible:
         Temperature (K).
     s, w : float
         Feed mole fractions of SO2 and O2.
+    term : str, optional
+        ``"mass_action"`` or ``"eq13"``.
     """
 
-    def __init__(self, aeq, T, s, w, par=PAR, n=801):
+    def __init__(self, aeq, T, s, w, par=PAR, n=801, term="mass_action"):
+        if term not in ("mass_action", "eq13"):
+            raise ValueError(f"unknown equilibrium term {term!r}")
+        self.term = term
         self.aeq, self.s, self.w, self.p = aeq, s, w, par["boreskov_power"]
         self.K = k_eq(T, par)
         self.x = np.linspace(0.0, 4.0, n)      # exp(-16): 1e-7 of alpha_eq short of equilibrium
@@ -275,8 +284,11 @@ class BoreskovReversible:
     def rate(self, alpha):
         """Rate over ``k``: the power law times one minus the approach to equilibrium."""
         s, w = self.s, self.w
-        approach = ((alpha / (1.0 - alpha)) ** 2 * (1.0 - s * alpha / 2.0)
-                    / ((w - s * alpha / 2.0) * self.K))
+        if self.term == "eq13":
+            approach = alpha / (1.0 - alpha) * (1.0 - self.aeq) / self.aeq
+        else:
+            approach = ((alpha / (1.0 - alpha)) ** 2 * (1.0 - s * alpha / 2.0)
+                        / ((w - s * alpha / 2.0) * self.K))
         return ((1.0 - alpha) / alpha) ** self.p * (1.0 - approach)
 
     def _dG_dx(self, x):
