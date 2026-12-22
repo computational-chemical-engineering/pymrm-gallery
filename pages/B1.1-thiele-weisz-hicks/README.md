@@ -8,8 +8,8 @@ unstable one between them. For a sphere without film resistance and with an
 activation energy of 20 R T_s, the three states exist for Thiele moduli from
 0.297 <!-- claim: phi_fold_lower --> to 0.572 <!-- claim: phi_fold_upper --> at
 a Prater number (largest relative temperature rise) beta = 0.6, and eta reaches
-151 <!-- claim: eta_max_beta08 --> at beta = 0.8. Such beta are close to
-the upper limit that Weisz and Hicks give; at the largest value they give for
+151 <!-- claim: eta_max_beta08 --> at beta = 0.8. Such beta are of the
+order of the upper limit that Weisz and Hicks estimate; at the largest value they give for
 gel-type oxide catalysts at 600 K,
 0.023 <!-- claim: beta_max_oxide_600K -->, eta stays at or below 1.**
 
@@ -43,8 +43,8 @@ one:
 | ignited      | 44.450 <!-- claim: eta_ignited --> | 44.450 <!-- claim: eta_ignited_pymrm --> |
 
 Weisz and Hicks drew these curves complete, unstable branch included (their Fig. 2);
-the shooting reference is their method (their Section VI). At this gamma there are at
-most 3 <!-- claim: max_states_gamma20 --> states at one phi; a steeper reaction
+the shooting reference is their method (their Section VI). At this gamma and the beta of
+the diagram (up to 0.8) the largest number of states at one phi is 3 <!-- claim: max_states_gamma20 -->; a steeper reaction
 (gamma = 40, beta = 0.6, phi = 0.28) has 5 <!-- claim: n_states_steep -->.
 
 The branch is traced by `pymrm.continuation` in the centre concentration, with
@@ -86,4 +86,7 @@ effectiveness-factor data exists elsewhere and would make a good companion page.
   surface boundary condition from `{"a":0,"b":1,"d":1}` to a Robin condition". That
   is right for the isothermal pellet; for the non-isothermal one the rate `wh_rate`
   then holds only when the heat and mass Biot numbers are equal, and otherwise the
-  temperature has to be solved as a second field with its own film condition.
+  temperature also depends on the surface concentration and on the ratio of the two Biot
+  numbers (`B1.6`); solving it as a second field with its own film condition covers that.
+- 2026-12-22: stated that at phi = 100 the error grows "because the surface layer is
+  thinner than a cell"; at n_r = 200 the layer, 1/phi, is two cells thick.

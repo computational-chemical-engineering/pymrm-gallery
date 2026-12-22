@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Thiele modulus and the Weisz–Hicks non-isothermal pellet"
-# description: "The effectiveness factor from Thiele's isothermal pellet to Weisz and Hicks' non-isothermal one. With a heat release close to the highest possible, η exceeds 100 and three steady states coexist at one Thiele modulus; at the heat release estimated for gel-type oxide catalysts, η stays at or below 1."
+# description: "The effectiveness factor from Thiele's isothermal pellet to Weisz and Hicks' non-isothermal one. With a heat release near the upper limit that Weisz and Hicks estimate, η exceeds 100 and three steady states coexist at one Thiele modulus; at the heat release estimated for gel-type oxide catalysts at 600 K, η stays at or below 1."
 # categories: [sec:B, struct:S3, struct:S10, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-25
 # ---
@@ -34,9 +34,9 @@
 # one between them. For a sphere without film resistance and with an activation energy of
 # $20\,R_g T_s$, the three states exist for Thiele moduli from 0.297 to 0.572 when complete
 # depletion would heat the centre by a fraction $\beta = 0.6$ of the surface temperature,
-# and η reaches 151 at $\beta = 0.8$. Such $\beta$ are close to the upper limit that Weisz
-# and Hicks give; at the largest value they give for gel-type oxide catalysts at 600 K,
-# about 0.02, η stays at or below 1.**
+# and η reaches 151 at $\beta = 0.8$. Such $\beta$ are of the order of the upper limit
+# that Weisz and Hicks estimate; at the largest value they give for gel-type oxide
+# catalysts at 600 K, about 0.02, η stays at or below 1.**
 #
 # Thiele solved the isothermal pellet in 1939 with a formula still used daily; Weisz and
 # Hicks added the heat of reaction in 1962.
@@ -99,8 +99,8 @@ claims = Claims(PAGE.split("-")[0])
 # temperature, and the two effects fight: depletion lowers the rate, heating
 # raises it. When $\beta$ and $\gamma$ (defined below) are large, heating can win
 # outright: $\eta$ can exceed 1 by orders of magnitude. Worse, over a window of $\phi$ the steady-state equation has **three
-# solutions**: a cold, nearly-unused pellet; an ignited one running far above
-# surface temperature; and an unstable state in between.
+# solutions**: a cold pellet, whose interior stays close to surface conditions; an
+# ignited one running far above surface temperature; and an unstable state in between.
 #
 # That is not a numerical artefact. It is the pellet-scale version of the ignition
 # behaviour that makes fixed-bed reactors run away, and it is why the two papers
@@ -194,11 +194,12 @@ T_OXIDE = 600.0                     # surface temperature of the oxide example [
 BETA_OXIDE = WH_OXIDE_K / T_OXIDE   # its Prater number [-]
 
 display(Markdown(
-    f"The largest $\\beta$ used here, {min(BETAS[-2:])} and {max(BETAS)}, are at the top of what is possible. "
+    f"The largest $\\beta$ used here, {min(BETAS[-2:])} and {max(BETAS)}, are of the order of the upper limit for pellets. "
     "Weisz and Hicks estimate order one as the uppermost limit, for a very exothermic gas "
     "reaction in a poorly conducting, wide-pored solid. For gel-type oxide catalysts they find "
     f"at most ${WH_OXIDE_K:.0f}/T_s$ ($T_s$ in K), about {BETA_OXIDE:.2f} at {T_OXIDE:.0f} K, and expect no "
-    "internal thermal effect. They find multiple solutions for $\\gamma\\beta$ above about "
+    "internal thermal effect. For wide-pored solids, which they call common in catalysis too, "
+    "the thermal conductivity decides, and internal thermal effects can matter. They find multiple solutions for $\\gamma\\beta$ above about "
     f"{WH_GAMMA_BETA:.0f}; the oxide example has $\\gamma\\beta$ = {GAMMA * BETA_OXIDE:.2f}."))
 
 # %% [markdown]
@@ -261,7 +262,7 @@ print(inspect.getsource(model.CentrePinned.__call__))
 # %% [markdown]
 # ## Results
 #
-# ### Isothermal: against Thiele's exact solution
+# ### Isothermal: against the exact solution
 
 # %%
 phi_grid = np.geomspace(0.05, 100.0, 60)
