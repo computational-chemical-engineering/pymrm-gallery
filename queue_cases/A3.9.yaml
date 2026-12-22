@@ -1,39 +1,9 @@
 id: A3.9
 section: A
-title: Billet–Schultes
 catalog_reference: Chem. Eng. Res. Des. (1993, 1999)
 priority: P2
 tier: T1
-structures: ''
 status: unclaimed
-reference:
-  authors: ["Billet, R.", "Schultes, M."]
-  year: 1999
-  title: 'Prediction of Mass Transfer Columns with Dumped and Arranged Packings:
-    Updated Summary of the Calculation Method of Billet and Schultes'
-  container: Trans IChemE, Vol 77, Part A, September 1999, 498-504
-  container_note: >
-    Trans IChemE Part A IS Chemical Engineering Research and Design, so the
-    catalogue's "Chem. Eng. Res. Des." is correct for the 1999 half. ISSN line on
-    page 498 reads "0263-8762/99/$10.00+0.00 / (c) Institution of Chemical
-    Engineers".
-  affiliation: Ruhr-University Bochum, Germany; Raschig GmbH, Ludwigshafen, Germany
-paper:
-  on_disk: Billet1999-mass-transfer-columns-packings-TransIChemE77A-498.pdf
-  open_access: null
-  checked: '2026-08-05'
-  identified_by: >
-    Rendered and read on 2026-08-05. The file has NO TEXT LAYER (RC4-encrypted
-    with copy disabled, and every page is a bilevel scan), so identification was
-    by rasterising page 1 and reading its own masthead and title block. A
-    "Literature-" filename is exactly the shape that produced the A3.5 block -
-    a one-page Citation Classic reminiscence and a companion study. THIS ONE IS
-    THE PAPER, not a literature review of it, and not a summary written by
-    somebody else: the by-line is Billet and Schultes themselves and the subtitle
-    "Updated Summary of the Calculation Method of Billet and Schultes" is the
-    authors describing their own method. Complete, 7 pp, journal pages 498-504.
-blocker: null
-
 text_layer:
   quality: >
     NONE. `pdftotext` returns nothing: the PDF is encrypted (RC4, copy:no) and
@@ -84,13 +54,28 @@ what_is_missing: >
   database (over 3500 measured data, more than 50 test systems, over 70 packings,
   per the Introduction) is NOWHERE in this paper. There are no raw data here,
   only the fitted constants and the aggregate deviations of Table 3.
-
-validation_route: printed tables (Table 2a/2b constants; Table 3 deviations as the agreement target)
-notes: >
-  Strong candidate for a combined A3.9 + A3.10 page: Rocha-Bravo-Fair (A3.10,
-  also unblocked 2026-08-05) covers structured packings and Billet-Schultes
-  covers both dumped and arranged, so the two overlap on arranged packings and
-  can be overlaid on one holdup/pressure-drop axis. That is the A1 "one page,
-  four correlations, one dataset" pattern the catalogue recommends. Decide scope
-  before dispatching two builders.
-updated: '2026-08-05'
+title: Packed-column load limits as one film balance (Billet and Schultes 1999)
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI, NATIVE, NO TEXT LAYER). ORIGIN, ON DISK: TRANS. ICHEME 77 PART A (1999) 498-504
+  [PAGE = PDF + 497]. PRINTED IN FULL: EQS 1-44, TABLES 1, 2A, 2B (69 PACKINGS, 49 WITH ALL SIX CONSTANTS), 3. ONLY AS FIGURES: HTU POINTS (FIG. 2), THREE CALCULATED
+  AND MEASURED EFFICIENCY CURVES (FIG. 3), 136 PRESSURE DROP POINTS (FIG. 4). NOT PRINTED: THE DERIVATION OF EQS 11, 13, 31, 36, G, ALL FLUID PROPERTIES, THE LOADS OF
+  FIG. 2, HOW THE CONSTANTS WERE FITTED. CITED, NOT ON DISK, NOT CONSULTED: THE 1983-1995 PAPERS AND BOOK (REFS 1-12; NONE IS IN CHEM. ENG. RES. DES. 1993, REFS 9, 10
+  ARE CHEM. ENG. TECHNOL. 16). ROCHA 1993 (A3.10) SHARES NO PACKING WITH TABLE 2B: NO OVERLAY.'
+structures: S3+S10
+reference:
+  authors:
+  - Billet, R.
+  - Schultes, M.
+  year: 1999
+  title: 'Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes'
+  container: Transactions of the Institution of Chemical Engineers 77, Part A (Chemical Engineering Research and Design 77(6)) 498-504
+  doi: 10.1205/026387699526520
+paper:
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/Billet1999-mass-transfer-columns-packings-TransIChemE77A-498.pdf
+  open_access: null
+  checked: '2026-12-22'
+blocker: null
+validation_route: turning point of the film balance against eqs 13 and 36; digitised Figs 3 and 4; Table 3 only as a scale
+notes: 'Corrections to this file: the equations run to (44), not 40; C_h enters only the real holdup (eqs 41-44), and eqs 11-13 have no packing constant; the paper does
+  carry measured points (Figs 2-4), so digitising is needed; Table 3 is an average over an unprinted database, not a target; DOI and issue from Crossref, not printed.
+  Table 2a has 57 rows, Table 2b 12. Not a combined page with A3.10. Misprints: ledger M1-M9.'
+updated: '2026-12-22'
