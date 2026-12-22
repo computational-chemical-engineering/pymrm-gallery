@@ -123,7 +123,7 @@ One case at a time throughout; each committed and pushed before the next began.
 
 | Page | Headline |
 |---|---|
-| `B3.3` Bhatia–Perlmutter | Reduces exactly to the two models it claims to subsume (eq. 40 ≡ published `B3.1` at ω→0, 1.1e-16; Petersen parts at X = 0.7423 against the printed "about 75 %"); **the paper's own least-squares integral contradicts its own sentence** — "this match at m = 1" is m = 0.6639, misfitting 5.34× worse at 1 |
+| `B3.3` Bhatia–Perlmutter | Grain-model integral eq. 40 equals published `B3.1` at ω→0 (1.1e-16), but the random pore model only approximates it (0.0131 in X at best); the other findings are in the page's README |
 | `J4.6` Michaelis–Menten / Briggs–Haldane | The two derivations are **exactly degenerate** — algebraically independent of k₂/k₋₁ at fixed (r_m, K_M), proved symbolically — so NO rate-versus-substrate dataset separates them. The discriminating signal lives in an induction layer ~2e-7 min wide; buying it back costs 18× the enzyme, where the QSSA is itself 89× larger than the effect |
 | `J4.1` Monod | **Contois IS Monod** on any constant-yield batch/PFR run (bijective reparameterisation, residual 0). The model ranking is decided by the DATA REDUCTION, not the data: F = 12.27 one way, 1.44 the other, and a bootstrap with a control convicts the reduction |
 | `J4.2` Andrews | Both Summary claims tested, not illustrated: the batch delay is 94 % lag (but only near his own target — 109 % elsewhere), and the continuous claim is proved with eigenvalues plus an exact bistable window he operates inside without saying so. **Eq. (9) as printed returns the root his own paper calls unstable** |
