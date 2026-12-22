@@ -53,12 +53,12 @@ validation:
 
 adds: >
   pymrm supplies one residual and its exact Jacobian (ConvFluxTVD, construct_convflux_upwind, construct_grad, construct_div) that
-  serves the steady state and both limits, and in the upwind cell scheme also the time step, with newton and checks.find_roots. scipy alone reproduces the numbers.
+  serves the steady state and both limits, and in the upwind cell scheme also the time step, with newton and checks.find_roots. A second code (numpy and scipy) reproduces the check values.
 
 agreement: >
   With the printed dispersion the oscillation limit is 172.8 <!-- claim: x1_hopf --> bar against "about 172"; the rounding of the printed
   inputs covers the difference. The seven printed numbers of the linear analysis follow within 1.43 <!-- claim: c8_units --> units of their
-  last digit from the ten-cell scheme with the upstream composition in the rate and chosen constants, an inference. All
+  last digit from the ten-cell scheme with the upstream composition in the rate and three constants picked to reproduce them (R, 0 °C, preheater efficiency), an inference. All
   5 <!-- claim: c9_troughs_inside --> digitised late troughs of Fig. 3 meet the 3 K rule. The values are printed on the page and checked by CI.
 
 caveats: >

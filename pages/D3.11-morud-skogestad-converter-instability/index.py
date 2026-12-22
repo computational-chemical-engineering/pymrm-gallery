@@ -208,8 +208,8 @@ print(f"feed: {D.molar_mass:.4f} kg/kmol, ammonia mass fraction {D.c0:.6f}")
 # ## The data
 #
 # The paper has no table of results. Four of its figures were **digitised**: the extrema of Fig. 3, and points of
-# Figs. 5, 6 and 11. **All four are the authors' own simulations, not measurements.** They show which equations the
-# figures were drawn from; they do not test the model against a plant. The recording of the plant (Fig. 1) is not used.
+# Figs. 5, 6 and 11. **All four are the authors' own simulations, not measurements.** They help to tell which reading of
+# the equations reproduces the figures; they do not test the model against a plant. The recording of the plant (Fig. 1) is not used.
 # The check values come from a second code, not from the page.
 
 # %%
@@ -241,7 +241,7 @@ print({f: len(q) for f, q in zip(("Fig. 3", "Fig. 5", "Fig. 6", "Fig. 11"), (F3,
 #   have no time derivative) gives the matrix whose eigenvalues decide on stability.
 # - **`checks.find_roots`** scans the range of $T_i$ and the page stops unless it finds one root for each limit.
 #
-# The Jacobian is dense because the preheater ties the first cell to the last, and 240 unknowns are cheap. The time
+# The Jacobian is stored as a dense array; 240 unknowns are cheap. The time
 # stepper is the page's own. Boundary conditions, with the outward normal:
 # `{"a": Gamma/u, "b": 1, "d": 1}` at the inlet is $T - (\Gamma/u)\,dT/dz = T_{in}$; `{"a": 1, "b": 0, "d": 0}` at
 # the outlet is $dT/dz = 0$; $c$ leaves with `{"outflow": True}`.
@@ -269,7 +269,7 @@ worst = max(abs(CHECK[n]) / r for n, r in zip(TABLE.name, TABLE.rtol))
 print(f"{len(CHECK)} of {len(TABLE)} check values reproduced, each within its rtol (here worst |deviation|/rtol {worst:.2f})")
 
 # %% [markdown]
-# **What the check table guards.** The rows named `cells`, `up` and `upclose` repeat the cell scheme of the paper, and
+# **What the check table guards.** The rows named `cells`, `up` and `upclose` repeat the cell schemes of R4 and R5, and
 # the `pde` and `gam` rows are computed on the page by collocation or by marching, as in the script that made the table.
 # These rows therefore guard the transcription of the equations. The independent test of the page's finite volumes is
 # their distance to the collocation and marching results, given under Validation.
@@ -285,14 +285,14 @@ MARCH = dict(hopf=CV["gam0_hopf_p"], fold=CV["gam0_fold_p"], omega=CV["gam0_hopf
 MARCH["gap"] = MARCH["hopf"] - MARCH["fold"]
 with timed("activity refit"):
     FIT = {x: M.refit_activity(COL["hopf"], LIM[x, n], n, x) for x, n in ((0.0, 80), (0.5, 40), (1.5, 40))}
-say("**The pressure at which the ignited state of Morud and Skogestad's converter disappears says little about where it starts to "
-    "oscillate: the margin depends on the thermal dispersion, as the model carries it, on purpose or through its grid. With the "
-    "printed inputs and dispersion the state becomes unstable at <<h:.1f>> bar (the paper: about 172) and disappears at <<f:.1f>> bar, "
-    "a margin of <<g:.1f>> bar; at <<m:.2f>> times that dispersion the margin is zero. Without dispersion the margin is <<g0:.1f>> bar, "
-    "and still <<gf:.1f>> bar when the activity is refitted to keep the first limit where it was. The paper's ten cells per bed supply "
-    "the dispersion on purpose; refining them to 80 removes the numerical dispersion of temperature and composition and raises the "
-    "margin from <<c1:.1f>> to <<c8:.1f>> bar. That oscillation comes before extinction, because the inverse response of the beds is fed "
-    "back through the preheater, is the paper's result; the second limit and the margin are this page's.**",
+say("**The pressure at which this converter's ignited (hot) state disappears, that is, goes out as a steady state, says little about where "
+    "it starts to oscillate: the gap between the two depends on how much heat dispersion along the beds the model contains. With the printed "
+    "inputs it starts to oscillate at <<h:.1f>> bar (the paper: \"about 172 bar\") and disappears at <<f:.1f>> bar, a gap of <<g:.1f>> bar "
+    "that closes at <<m:.2f>> times the printed dispersion. Without dispersion the gap is <<g0:.1f>> bar, and still <<gf:.1f>> bar when one "
+    "constant, the catalyst activity, is refitted to keep the oscillation pressure. The paper's ten cells per bed create this dispersion "
+    "numerically, on purpose; with its cell equations as printed, 80 cells reduce it, for composition too, and widen the gap from "
+    "<<c1:.1f>> to <<c8:.1f>> bar. The paper showed that oscillation comes first, because hotter feed at first cools the outlet and the "
+    "preheater feeds this back; the extinction pressure and the size of the gap are computed here.**",
     h=BASE["hopf"], f=BASE["fold"], g=BASE["gap"], m=CV["gam_mult_gap_zero"], g0=MARCH["gap"], gf=FIT[0.0][1]["gap"],
     c1=CELL[10]["gap"], c8=CELL[80]["gap"])
 
@@ -331,7 +331,7 @@ fig.tight_layout()
 plt.show()
 say("At 200 bar the curves cross <<n:d>> times between 200 and 440 °C, at $T_i$ = <<a:.1f>>, <<b:.1f>> and <<c:.1f>> °C; at 170 bar also <<n1:d>> times. The upper "
     "crossing is the operating point. The rms distance to the 13 digitised points of Fig. 5 is <<r:.1f>> K for the resolved model and <<s:.1f>> K for the "
-    "cell scheme of R5; the sidecar gives a reading error of 1 K, more on the steep part. Dividing the rate twice by the catalyst density, as "
+    "ten-cell scheme of R5, which also has the upstream composition in the rate, $R$ = 8.31 and 0 °C = 273 K; the sidecar gives a reading error of 1 K, more on the steep part. Dividing the rate twice by the catalyst density, as "
     "printed, leaves <<t:d>> crossing at each of the two pressures, the cold one.",
     n=len(POINTS[200.0]), n1=len(POINTS[170.0]), a=POINTS[200.0][0], b=POINTS[200.0][1], c=POINTS[200.0][2],
     r=RMS5["resolved"], s=RMS5["cells"], t=len(TWICE[200.0]))
@@ -355,7 +355,7 @@ say("| quantity | finite volumes, 40 cells | collocation | paper |\n|---|---|---
     tf=TF, tfc=CV["pde_hopf_Tf_C_200bar"])
 with timed("stability count"):
     COUNT = M.unstable(FV, BASE)
-say("Between the two limits <<b:d>> eigenvalues (one pair) have a positive real part; at the states scanned above the first limit, up to "
+say("At four states between the two limits <<b:d>> eigenvalues (one pair) have a positive real part; at the states scanned above the first limit, up to "
     "<<p:.0f>> bar, <<a:d>> have. So the first limit is the first crossing on the way down, and the state above it is stable.",
     b=COUNT["between"], a=COUNT["above"], p=COUNT["p_last"])
 assert COUNT["between"] == 2 and COUNT["above"] == 0 and COUNT["p_last"] > 200
@@ -390,7 +390,8 @@ assert abs(CELL[10]["hopf"] - COL["hopf"]) < SUM_H and WIDER > SUM_G + SUM2_G
 # %% [markdown]
 # ### R3. The limits against the dispersion of temperature
 #
-# Here only $\Gamma$ changes, by the same factor in the three beds. The composition is convected without dispersion throughout.
+# Here the model changes only in $\Gamma$, by the same factor in the three beds (80 cells per bed for 0 and 0.1,
+# 40 otherwise). The composition is convected without dispersion throughout.
 
 # %%
 XS = ((0.0, 80), (0.1, 80), (0.5, 40), (1.0, 40), (1.5, 40))
@@ -432,15 +433,15 @@ say("From the printed $\\Gamma$ to none, the first limit rises by <<sh:.1f>> bar
     "The first limit equals the nominal 200 bar at <<m2:.4f>> times the printed $\\Gamma$, and the two limits coincide at <<m0:.3f>> times (both by "
     "collocation).", sh=SHIFT_H, sf=SHIFT_F, q=SHIFT_H / SHIFT_F, m2=CV["gam_mult_hopf_200"], m0=CV["gam_mult_gap_zero"])
 display(Markdown(
-    "**Is this only a matter of the fitted activity?** The factor $f$ was fitted to the plant by the authors, so another $\\Gamma$ "
-    "would have come with another $f$. The table refits $f$ at each $\\Gamma$ so that the first limit stays at "
+    "**Is this only a matter of the fitted activity?** The factor $f$ was fitted to the plant by the authors, so with another $\\Gamma$ "
+    "they might have fitted another $f$. The table refits one constant, $f$, at each $\\Gamma$ so that the first limit stays at "
     f"{COL['hopf']:.2f} bar:\n\n| $\\Gamma$ / printed | $f$ | extinction limit, bar | margin, bar |\n|---|---|---|---|\n" + FITROW +
     f"\n\nThe margin still runs from {FIT[0.0][1]['gap']:.1f} to {FIT[1.5][1]['gap']:.1f} bar, against {BASE['gap']:.1f} bar with the printed "
     "$\\Gamma$ and $f$. With the first limit held, it is the second that moves. What depends on the dispersion in both tables is "
     "the distance between them."))
 with timed("other refits"):
     HOLD = {k: M.refit_constant(k, COL["hopf"], LIM[0.0, 80]) for k in ("dh", "eps")}
-say("The same holds for other constants. Refitted alone to keep the first limit without dispersion, the heat of reaction (<<dh:.3g>> J/kg) or the "
+say("Without dispersion the same holds for two other constants. Refitted alone to keep the first limit without dispersion, the heat of reaction (<<dh:.3g>> J/kg) or the "
     "preheater efficiency (<<eps:.3f>>) gives a margin of <<g1:.1f>> or <<g2:.1f>> bar.",
     dh=HOLD["dh"][0], eps=HOLD["eps"][0], g1=HOLD["dh"][2], g2=HOLD["eps"][2])
 
@@ -453,8 +454,8 @@ say("The same holds for other constants. Refitted alone to keep the first limit 
 # ### R4. The printed scheme when the grid is refined
 #
 # Eqs. 3 and 4 with more cells and still no $\Gamma$. The paper notes that this is "a valid model for cases where the
-# diffusion is neglected and the number of grid points is large" (p. 889). In contrast to R3, refinement removes numerical
-# dispersion from $T$ **and** from $c$.
+# diffusion is neglected and the number of grid points is large" (p. 889). In contrast to R3, refinement reduces numerical
+# dispersion of $T$ **and** of $c$.
 
 # %%
 display(Markdown("| cells per bed | oscillation limit, bar | extinction limit, bar | margin, bar |\n|---|---|---|---|\n" + "\n".join(
@@ -491,7 +492,7 @@ with timed("readings"):
     S470 = score(cells(replace(D, f=4.70), 1.0))
     REFIT = {th: M.refit(th, FIG6) for th in (0.0, 0.5, 1.0)}
 out = "| rate at | λ, 200 bar | λ, 170 bar | g(0) | k*, 172 | k*, 170 | largest miss, units | Fig. 6, K | Fig. 11 |\n|---|---|---|---|---|---|---|---|---|\n"
-out += (f"| **printed** | -0.0017 + 0.0183i | 0.0002 + 0.0148i | 0.218 | 0.629 | 0.591 | | | {FIG11['minimum']:.3f} at {FIG11['time_of_minimum']:.0f} s |\n")
+out += (f"| **paper** | -0.0017 + 0.0183i | 0.0002 + 0.0148i | 0.218 | 0.629 | 0.591 | | | {FIG11['minimum']:.3f} at {FIG11['time_of_minimum']:.0f} s (digitised) |\n")
 for k, q in SCORE.items():
     v = q["val"]
     out += (f"| {k} | {v[0]:.5f} + {v[1]:.5f}i | {v[2]:.5f} + {v[3]:.5f}i | {v[4]:.3f} | {v[5]:.3f} | {v[6]:.3f} | {q['units']:.1f} | "
@@ -550,8 +551,8 @@ say("In the window from 5000 to 7200 s the computed period is <<p:.1f>> s. The p
     p=CYC["period"], pf=CYC["fig_period"], e=100 * CYC["period_rel"], r=100 * T_READ, lo=CYC["low"], hi=CYC["high"], np=CYC["peak"].size,
     n=CYC["trough"].size, pk=CYC["peak"].max(), m=CYC["trough"].max(), na=len(F3), all=ALLDEV)
 say("At 150 bar this scheme is below its own extinction limit of <<f:.1f>> bar, and the scan from 200 to 440 °C finds <<n:d>> steady state there, the cold one at $T_i$ = <<t:.0f>> °C. "
-    "It nevertheless keeps cycling up to the return to 200 bar at 120 min: an oscillation does not need the ignited steady state it grew from. So the "
-    "extinction limit bounds the steady state, not the cycle.", f=CLOSELIM["fold"], n=len(AT150), t=AT150[0])
+    "It nevertheless keeps cycling up to the return to 200 bar at 120 min: in this scheme the oscillation does not need the ignited steady state it grew from, so here the "
+    "extinction limit bounds the steady state, not the cycle. With $c_j$, as Eq. 3 prints it, the cycle goes out.", f=CLOSELIM["fold"], n=len(AT150), t=AT150[0])
 
 # %% [markdown]
 # ## Validation
@@ -585,7 +586,7 @@ say("**Identity.** In a steady state the heat flux minus $(-\\Delta H/C_{pg})$ t
 # %% [markdown]
 # ### Claims and break table
 #
-# Each number is registered with its check. The break table injects one defect or one competing reading at a time and shows which claims fail.
+# The page's results are registered as claims with their checks. The break table injects one defect or one competing reading at a time and shows which claims fail.
 # The windows are CHOSEN; planning values were known when they were set.
 
 # %%
@@ -830,12 +831,12 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # **What the page does not claim.** Whether the plant would have oscillated at 200 bar, or anything else about the plant. That a bed
 # without dispersion is physical. That the paper's 172 bar is a numerical artefact: its cells were chosen to carry $\Gamma$. Which composition the
 # authors' code used. What the resolved model does after its ignited steady state has
-# disappeared: a cycle can survive below the second limit, as R6 shows for the cell scheme, the only one simulated here. Anything about varying the load of a converter.
+# disappeared: a cycle can survive below the second limit, as R6 shows for the cell scheme with $c_{j-1}$ (with $c_j$ it goes out); the resolved model is not simulated. Anything about varying the load of a converter.
 
 # %% [markdown]
 # ## What pymrm adds
 #
-# scipy alone reproduces every number on this page, and the second routes do so for the limits. pymrm supplies one residual with its exact Jacobian,
+# A second code (numpy and scipy) reproduces the check values, and the second routes do so for the limits. pymrm supplies one residual with its exact Jacobian,
 # from `ConvFluxTVD` and the operators, and that Jacobian serves the steady state and both limits, and in the upwind cell scheme
 # also the time step. It also supplies `newton` and `checks.find_roots`. The eigenvalues, the time stepper and the refits are numpy, scipy and the page's own code. Against the paper, the
 # page adds the extinction limit, the margin, and how both depend on the dispersion and on the grid.
@@ -843,13 +844,13 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # ## Reuse
 #
-# - **For a reactor with feed-effluent heat exchange, compute both limits.** `Converter(data, n).limits()` returns them with the period. Put
-#   your flows, volumes, kinetics and efficiency in `Data` and `rate`.
+# - **For a reactor with feed-effluent heat exchange, compute both limits.** `Converter(data, n).limits()` returns them with the angular
+#   frequency `omega` (period $2\pi$/`omega`). Put your flows, volumes, kinetics and efficiency in `Data` and `rate`,
+#   and adapt the $T_i$ search span in `fold` and `limits` (650 to 698 K, set for this converter).
 # - **State the thermal dispersion of a stability calculation**, modelled or numerical, and vary it. If the first limit moves, the dispersion must be known as
 #   well as the kinetics.
 # - **Do not refine a cell model that relies on its own numerical dispersion** without adding the dispersion back as a term.
-# - **More beds or another quench policy:** the bed axis is an ordinary axis of the state; change the lengths of the tuples in `Data` and the
-#   mixing in `Data.mix`.
+# - **Another quench policy:** change `flows` in `Data`. The number of beds is fixed at three in `model.py`.
 # - **Related pages:** `D3.2` (steady design of an ammonia converter), `D2.6` (inverse, "wrong-way" response of a packed bed), `D2.4` (multiplicity and
 #   oscillation in a stirred tank).
 
