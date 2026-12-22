@@ -3572,8 +3572,7 @@ models:
       alone, once the surface grains are 95 % converted. The textbook laws leave a
       gap of a factor 21.6 in time at g = 0.5 in which neither is within 5 %, and a
       shrinking core with one fitted rate constant follows the curve within 2.9 %
-      for dimensionless times from 1 to 5, so a penetration curve alone hardly
-      identifies the model.
+      for dimensionless times from 1 to 5, but misses by 14 % from 0.1 to 2, at g = 0.5.
     section: B
     status: published
     page: pages/B3.2-grain-model/
@@ -3607,8 +3606,9 @@ models:
         Fitted: C0 of Fig. 7, one constant from one point; no check of the march
         contains a fitted constant. The paper prints parameter sets, ranges and
         closed forms but no measurements; every E.P.-time result exists only as
-        figures. C0 is not printed; Fig. 7 implies about 1.66e-5 mol/cm3. No curve is
-        digitised. Validation is the exact closed form evaluated
+        figures. C0 is not printed; Fig. 7 implies about 1.66e-5 mol/cm3 and Fig. 6 about 1.51e-5.
+        No curve is digitised; a few end points of Figs. 9 and 13 are read by eye and
+        compared with a bound that the paper's equations set. Validation is the exact closed form evaluated
         from the paper's own equations, the reduction to the published B3.1, and
         structural/order checks.
     related: [B3.1, B3.4, B1.1, B2.2, J5.4]

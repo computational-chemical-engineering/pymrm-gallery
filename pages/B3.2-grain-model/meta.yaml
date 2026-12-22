@@ -52,8 +52,8 @@ adds: >
   grains are consumed; a 5 % departure map with the textbook law sqrt(6 theta)
   (a factor 21.6 in time at g = 0.5 where neither limit holds) and with the lag
   (3.88); and the comparison with a shrinking core with one fitted rate constant,
-  which follows the exact curve within 2.9 % for theta from 1 to 5 at g = 0.5, so a
-  penetration curve alone hardly identifies the model. The pymrm
+  which follows the exact curve within 2.9 % for theta from 1 to 5 at g = 0.5 but misses by 14 % for theta from 0.1 to 2, so only a
+  penetration curve that starts early identifies the model. The pymrm
   march is validated against the exact law at second order in both axes, and can be
   extended to every generalisation (gas holdup, non-first-order kinetics,
   evolving structure, finite pellet) that kills the closed form; the exposure
@@ -75,9 +75,10 @@ caveats: >
   must not be presented as a validated prediction. The geometry is Part I's
   semi-infinite slab; the finite spherical pellet is Part II (CES 26 (1971)
   1901), unavailable as a readable scan. C0 is not printed; Fig. 7
-  implies about 1.66e-5 mol/cm3, one constant fitted to one point. No curve is
-  digitised, and the end points of Figs. 9 to 19 are not compared with the exact
-  law. The early limit E = 3 theta is reaction with pore diffusion, not kinetic
+  implies about 1.66e-5 mol/cm3 and Fig. 6 about 1.51e-5, one constant fitted to one point. No curve is
+  digitised, and the end points of the other figures are not compared with the exact
+  law, but some end points are: the curves of Figs. 9 and 13 for small grains or a permeable product layer lie 9 to 19 % above the
+  base case where the paper's equations allow 2 %, cause not established. The early limit E = 3 theta is reaction with pore diffusion, not kinetic
   control. GrainModel(nu=2) alone is not a pellet and returns zero conversion.
   The dimensional check uses a chosen, labelled C0 whose value
   cannot affect its verdict. The break table shows what each check is blind

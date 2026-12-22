@@ -14,6 +14,11 @@
       "value": 1.6601049868766403e-05,
       "rtol": 1e-06
     },
+    "fig6_c0": {
+      "kind": "value",
+      "value": 1.5073522514071295e-05,
+      "rtol": 1e-06
+    },
     "numjac_route_gap": {
       "kind": "bound",
       "value": 5.717648576819556e-15,
@@ -138,10 +143,40 @@
       "value": 0.061064544457276715,
       "rtol": 0.001
     },
+    "core_fit_err_early_g05": {
+      "kind": "value",
+      "value": 0.13973834496219295,
+      "rtol": 0.001
+    },
     "core_fit_rate_rise_g05": {
       "kind": "value",
       "value": 6.013777502226692,
       "rtol": 0.001
+    },
+    "allowed_rise": {
+      "kind": "value",
+      "value": 0.020517165235241164,
+      "rtol": 1e-06
+    },
+    "rise_fig9_rs20": {
+      "kind": "value",
+      "value": 0.0897155361050328,
+      "rtol": 1e-06
+    },
+    "rise_fig9_rs10": {
+      "kind": "value",
+      "value": 0.15098468271334786,
+      "rtol": 1e-06
+    },
+    "rise_fig13_d2e3": {
+      "kind": "value",
+      "value": 0.10109890109890096,
+      "rtol": 1e-06
+    },
+    "rise_fig13_d02": {
+      "kind": "value",
+      "value": 0.18681318681318682,
+      "rtol": 1e-06
     },
     "b31_identity_structural": {
       "kind": "bound",
@@ -266,25 +301,19 @@
     "zone_width_cm_fig7base": [
       "0.295"
     ],
-    "window_ratio_textbook_g05": [
-      "21.6"
-    ],
-    "window_ratio_textbook_g500": [
-      "2.37e5"
-    ],
-    "window_ratio_g05": [
-      "3.88"
-    ],
-    "window_ratio_g500": [
-      "5.27e4"
-    ],
     "core_fit_err_g05": [
       "2.9 %"
+    ],
+    "core_fit_err_early_g05": [
+      "14 %"
     ]
   },
   "breaks": {
     "fig7_c0_fitted": [
       "product shell ignored, theta* = 1 (C0_from_onset(..., shell=False))"
+    ],
+    "fig6_c0": [
+      "reaction term of Eq. 33 left out (c0_fig6(..., reaction=False))"
     ],
     "numjac_route_gap": [
       "NumJac route with the sink area xi^3 (GrainModel(..., area_exponent=3))"
@@ -358,8 +387,26 @@
     "core_fit_err_g500": [
       "no surface reaction in the shrinking core, a = 0 (combined_core_fit(..., with_reaction=False))"
     ],
+    "core_fit_err_early_g05": [
+      "no surface reaction in the shrinking core, a = 0 (combined_core_fit(..., with_reaction=False))"
+    ],
     "core_fit_rate_rise_g05": [
       "diffusion coefficient 6.6 instead of 6 in the fitted core (combined_core_fit(..., coeff=6.6))"
+    ],
+    "allowed_rise": [
+      "lag Delta = 1/4 without the shell term (allowed_rise(..., lag_of=lambda g: 0.25))"
+    ],
+    "rise_fig9_rs20": [
+      "base case replaced by the R_s = 0.01 cm curve (printed_rise(..., READ913['fig9'][0.01]))"
+    ],
+    "rise_fig9_rs10": [
+      "base case replaced by the R_s = 0.01 cm curve (printed_rise(..., READ913['fig9'][0.01]))"
+    ],
+    "rise_fig13_d2e3": [
+      "base case replaced by the R_s = 0.01 cm curve (printed_rise(..., READ913['fig9'][0.01]))"
+    ],
+    "rise_fig13_d02": [
+      "base case replaced by the R_s = 0.01 cm curve (printed_rise(..., READ913['fig9'][0.01]))"
     ],
     "b31_identity_structural": [
       "eq. 6 cubic coefficient read as omega (1 - gamma) (yagi_kunii_eq6(..., cubic='misread'))"

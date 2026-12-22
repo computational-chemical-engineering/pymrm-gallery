@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The grain model: a solid made of shrinking cores, and the exact penetration law inside it"
-# description: "Szekely and Evans replaced the shrinking-core model's empirical rate constant with structure: porosity, grain size, two diffusivities and a rate constant that no longer depends on the structure of the solid. The page rebuilds their grain model for a thick slab with pymrm, checks it against a closed penetration formula evaluated by the published method of Del Borghi, Dunn and Bischoff (1976), and shows how long the textbook limits fail and why a penetration curve alone hardly identifies the model."
+# description: "Szekely and Evans replaced the shrinking-core model's empirical rate constant with structure: porosity, grain size, two diffusivities and a rate constant that no longer depends on the structure of the solid. The page rebuilds their grain model for a thick slab with pymrm, checks it against a closed penetration formula evaluated by the published method of Del Borghi, Dunn and Bischoff (1976), and shows how long the textbook limits fail and shows that a penetration curve tells the grain model from a shrinking core only when it starts early."
 # categories: [sec:B, struct:S3, struct:S12, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-05
 # ---
@@ -27,15 +27,15 @@
 # **Catalog ID:** `B3.2` · **Structures:** `S3` (1-D reaction-diffusion BVP) + `S12`
 # (moving boundary) · **Tier:** T0
 #
-# **For a thick slab of porous solid made of equal spherical grains, with a quasi-steady gas, first-order kinetics and
-# a structure that does not change, the extent of reaction follows a closed formula with one group, $g = kR_g/D$, and
-# a pymrm march reproduces it to below 1e-4. The method is published (Del Borghi, Dunn and Bischoff 1976, as cited in
-# Problem 4.2 of Froment, De Wilde and Bischoff 2011); this page evaluates it for Szekely and Evans' grains. Once the
-# grains at the surface are 95 % converted, the reaction zone keeps a constant width, 0.295 cm at the paper's base
-# case. The textbook laws, linear in time at first and a square root of time later, leave a gap in which neither is
-# within 5 %: a factor 21.6 in time at $g$ = 0.5 and 2.37e5 at $g$ = 500, or 3.88 and 5.27e4 when the square-root
-# law is given the time lag of the grain model. A penetration curve alone hardly identifies the model: at $g$ = 0.5 a
-# shrinking core with one fitted rate constant follows it within 2.9 % for dimensionless times from 1 to 5.**
+# **When gas reacts with a thick slab of porous solid made of equal spherical grains, a reaction zone forms at the
+# exposed face and then moves inward. For a quasi-steady gas, first-order kinetics and a structure that does not
+# change, the reacted depth follows a closed formula by a published method (Del Borghi, Dunn and Bischoff 1976, as
+# cited in Problem 4.2 of Froment, De Wilde and Bischoff 2011), and a pymrm march reproduces it to below 1e-4. Once
+# the grains at the surface are 95 % converted the zone keeps a constant width, 0.295 cm at the base case of Szekely
+# and Evans. The textbook law, depth proportional to the square root of time, is within 5 % for only a little more
+# than half of the time plotted in the paper for that case. At $g = kR_g/D$ = 0.5, where reaction is slower than
+# diffusion inside the grains, a shrinking core with one fitted rate constant follows the grain model within 2.9 %
+# for dimensionless times from 1 to 5 but misses by 14 % from 0.1 to 2.**
 #
 # A porous ore pellet is not a solid lump with a sharp reaction front. Szekely and
 # Evans' 1970 paper models it as what it is under the microscope: a packing of
@@ -299,11 +299,13 @@ def brk(row, metric, broken):
 #
 # **What the paper does not print: $C_0$.** Every E.P.-time result is plotted
 # against $t/\rho$, and the bulk gas concentration used in the computations is
-# stated nowhere. Fig. 7 fixes it all the same: its zone of complete reduction starts
+# stated nowhere. Two figures give it indirectly. In Fig. 7 the zone of complete reduction starts
 # where the surface grains are consumed, at $\theta^{\ast} = 1+g/6$, so the start read on
 # the $t/\rho$ axis gives $C_0 = \theta^{\ast} R_g/(k\,(t/\rho))$. That is **one constant
-# fitted to one point** of one figure. It is printed below and used only to place the
-# time axis of Fig. 7. Everything else runs in the model's dimensionless groups, where the
+# fitted to one point**, read to about 2 %. Fig. 6 gives another value, printed below: it draws the shrinking core
+# of Eq. 33 with every constant printed ($k$ = 20 and 2 cm/s, $D'$ = 2.0), and each of its two curves needs a lower
+# $C_0$ than the start of the zone in Fig. 7 does. The difference is larger than the reading error; the cause is not
+# established. The value of Fig. 7 is used below, only to place the time axis of that figure. Everything else runs in the model's dimensionless groups, where the
 # paper's printed parameter sets translate cleanly: the four printed rate
 # constants of the Fig. 19 sweep give, at the base-case $R_g$ and $D$, the four
 # values of $g$ printed below, and the Fig. 7 base case is the largest. Those four
@@ -338,8 +340,20 @@ claims.value("fig7_c0_fitted", C0_FIG7, rtol=1e-6)
 brk("product shell ignored, theta* = 1 (C0_from_onset(..., shell=False))", "fig7_c0_fitted",
     C0_from_onset(FIG7_READ["onset"], FIG7["k"], FIG7["Rg"], SC["g"], shell=False))
 print(f"Fig. 7: complete zone read to start at t/rho = {FIG7_READ['onset']:.0f} s cm3/mol "
-      f"-> C0 = {C0_FIG7:.2e} mol/cm3 (one constant, fitted to one point);")
+      f"-> C0 = {C0_FIG7:.2e} mol/cm3 (one constant, fitted to one point, reading error about 2 %);")
 print(f"with it the time axis of Fig. 7 ends at theta = {THETA_END7:.0f}")
+# Fig. 6 (p. 1098): its shrinking core of Eq. 33 (C0 t/rho = Y^2/(2D') + Y/k, with D' = 2.0 and k = 20 and 2 cm/s,
+# all printed in the caption) read at t/rho = 6396 on the 300 ppi image: Y = 0.529 and 0.180 cm, to about 0.003.
+FIG6_READ = dict(t_over_rho=6396.0, Dp=2.0, Y={20.0: 0.529, 2.0: 0.180}, err=0.003)
+def c0_fig6(k, reaction=True):
+    """C0 that puts Eq. 33's shrinking core at Y(k) at the read time; reaction=False drops the Y/k term."""
+    Y = FIG6_READ["Y"][k]
+    return (Y**2 / (2 * FIG6_READ["Dp"]) + (Y / k if reaction else 0.0)) / FIG6_READ["t_over_rho"]
+C0_FIG6 = c0_fig6(20.0)
+claims.value("fig6_c0", C0_FIG6, rtol=1e-6)
+brk("reaction term of Eq. 33 left out (c0_fig6(..., reaction=False))", "fig6_c0", c0_fig6(20.0, reaction=False))
+print(f"Fig. 6: its two shrinking-core curves imply C0 = {C0_FIG6:.2e} (k = 20) and {c0_fig6(2.0):.2e} (k = 2) mol/cm3, "
+      f"{C0_FIG6 / C0_FIG7 - 1:.1%} against Fig. 7; the cause is not established")
 
 # %% [markdown]
 # ## The data
@@ -352,12 +366,12 @@ print(f"with it the time axis of Fig. 7 ends at theta = {THETA_END7:.0f}")
 # other investigators" is the trend statement quoted above, made against
 # literature it cites, not against tables it prints).
 #
-# No curve is digitised for this page. Three points of Fig. 7 are read by hand: the
-# start of the zone of complete reduction, which fixes the unprinted $C_0$; the end of
-# the time axis; and the distance between the figure's two grain-model curves, which
-# tests the exact law without any $C_0$ (in Results). With the fitted $C_0$ the end
-# points of Figs. 9 to 19 could be compared with the exact law too; that comparison is
-# not made here. The validation rests on the closed form and on the reduction to the
+# No curve is digitised for this page. A few points are read by hand from the page images at 300 ppi, each with
+# its reading error in the code comment. From Fig. 7: the start of the zone of complete reduction, which gives an
+# estimate of the unprinted $C_0$; the end of the time axis; and the distance between the figure's two grain-model
+# curves, which tests the exact law without any $C_0$ (in Results). From Fig. 6: two points of the shrinking-core
+# curves, a second estimate of $C_0$. From Figs. 9 and 13: the end points of some curves, compared in Results with a
+# bound that hardly depends on $C_0$. The validation rests on the closed form and on the reduction to the
 # independently published `B3.1`.
 #
 # This page is provenance **tier 6**, like `B3.1`: the source holds no measurements.
@@ -668,9 +682,6 @@ claims.value("fig7_share_lagged", SHARE["lag"], rtol=1e-6)
 claims.value("fig7_share_textbook", SHARE["textbook"], rtol=1e-6)
 brk(_lab, "fig7_share_lagged", 1 - _d90[500.0][1] / THETA_END7)
 brk(_lab_t, "fig7_share_textbook", 1 - _t90[500.0][1] / THETA_END7)
-for lit, name in (("21.6", "window_ratio_textbook_g05"), ("2.37e5", "window_ratio_textbook_g500"),
-                  ("3.88", "window_ratio_g05"), ("5.27e4", "window_ratio_g500")):
-    claims.says(lit, name)                            # the page's opening
 
 # ------- can a penetration curve tell the grain model from a shrinking core? -------
 FIT = {w: combined_core_fit(0.5, *w) for w in ((0.1, 2.0), (1.0, 5.0), (5.0, 20.0))}
@@ -678,14 +689,17 @@ FIT500 = combined_core_fit(500.0, 4.5, 448.0)
 RATE_RISE = FIT[0.1, 2.0][0] / FIT[5.0, 20.0][0]      # the fitted rate constant is proportional to 1/a
 claims.value("core_fit_err_g05", FIT[1.0, 5.0][1], rtol=1e-3)
 claims.value("core_fit_err_g500", FIT500[1], rtol=1e-3)
+claims.value("core_fit_err_early_g05", FIT[0.1, 2.0][1], rtol=1e-3)
 claims.value("core_fit_rate_rise_g05", RATE_RISE, rtol=1e-3)
 _lab = "no surface reaction in the shrinking core, a = 0 (combined_core_fit(..., with_reaction=False))"
 brk(_lab, "core_fit_err_g05", combined_core_fit(0.5, 1.0, 5.0, with_reaction=False)[1])
 brk(_lab, "core_fit_err_g500", combined_core_fit(500.0, 4.5, 448.0, with_reaction=False)[1])
+brk(_lab, "core_fit_err_early_g05", combined_core_fit(0.5, 0.1, 2.0, with_reaction=False)[1])
 brk("diffusion coefficient 6.6 instead of 6 in the fitted core (combined_core_fit(..., coeff=6.6))",
     "core_fit_rate_rise_g05", combined_core_fit(0.5, 0.1, 2.0, coeff=6.6)[0]
     / combined_core_fit(0.5, 5.0, 20.0, coeff=6.6)[0])
 claims.says("2.9 %", "core_fit_err_g05")
+claims.says("14 %", "core_fit_err_early_g05")
 print("\nShrinking core theta = E^2/6 + a E, its one constant a fitted to the exact curve:")
 for (lo, hi), (a, err) in FIT.items():
     print(f"   g = 0.5, theta {lo:g} to {hi:g}: a = {a:.3f}, largest error {err:.2%}")
@@ -699,13 +713,69 @@ $\Delta$ subtracted, which takes the grain model to know, it is {DEP[0.125][1] /
 short times: on the time axis of the paper's Fig. 7, placed with the fitted $C_0$, the law with the lag is within 5 %
 for {SHARE["lag"]:.0%} of the plotted time and the textbook law for {SHARE["textbook"]:.0%}.
 
-Those windows hold against laws with one resistance. A shrinking core with both resistances and one fitted rate
-constant follows the exact curve within {FIT[1.0, 5.0][1]:.1%} for $\theta$ from 1 to 5 at $g$ = 0.5, and within
-{FIT500[1]:.1%} for $\theta$ from 4.5 to 448 at $g$ = 500, so a penetration curve alone hardly separates the two
-models. The paper finds the same for its pore model (Fig. 6, where the shrinking core is "almost identical"). The
-profiles differ: the shrinking core has no reaction zone. The fitted rate constant is not a constant either: at $g$ =
+Those windows hold against laws with one resistance. A shrinking core with both resistances, the same $D'$ and one
+fitted rate constant follows the exact curve within {FIT[1.0, 5.0][1]:.1%} for $\theta$ from 1 to 5 at $g$ = 0.5, and
+within {FIT500[1]:.1%} for $\theta$ from 4.5 to 448 at $g$ = 500, but it misses by {FIT[0.1, 2.0][1]:.0%} for $\theta$
+from 0.1 to 2. A penetration curve separates the two models clearly only when it starts well before the surface grains
+are consumed. For its pore model at one parameter set the paper reports the shrinking core with $k$ = 20 cm/s "almost
+identical" to E.P. (Fig. 6, p. 1100). The profiles differ: the shrinking core has no reaction zone. The fitted rate constant is not a constant either: at $g$ =
 0.5 it rises by a factor {RATE_RISE:.1f} between a fit on $\theta$ = 0.1 to 2 and one on 5 to 20.
 """))
+
+# %%
+# End points of computed curves, read on the 300 ppi images of Figs. 9 and 13 on 2026-12-22: E.P. in cm at
+# t/rho = 6400 s cm3/mol (the Fig. 9 curve of R_s = 0.0001 cm stops at 4300, read there with the base case),
+# reading error about 0.003 cm. Keys: R_s in cm (Fig. 9, D = 2e-4) and D in cm2/s (Fig. 13, R_s = 0.005).
+READ913 = dict(err=0.003, t=6400.0, t_short=4300.0,
+               fig9={0.01: 0.417, 0.005: 0.457, 0.002: 0.498, 0.001: 0.526},
+               fig13={2.0e-4: 0.455, 2.0e-3: 0.501, 2.0e-1: 0.540},
+               short=dict(tip=0.492, base=0.369))
+
+
+def theta_at(C0_value, t_over_rho):
+    """Dimensionless time k C0 (t/rho) / R_g of the Fig. 7 base case."""
+    return C0_value * FIG7["k"] * t_over_rho / FIG7["Rg"]
+
+
+def allowed_rise(C0_value, t_over_rho, lag_of=lag):
+    """Largest ratio of any curve's E.P. to the base case's, minus 1: E^2 <= 6 theta against E^2 = 6 (theta - Delta)."""
+    th = theta_at(C0_value, t_over_rho)
+    return float(np.sqrt(th / (th - lag_of(SC["g"]))) - 1.0)
+
+
+def printed_rise(value, base):
+    """E.P. of a printed curve over the base case's, minus 1."""
+    return value / base - 1.0
+
+
+A_FIG7 = allowed_rise(C0_FIG7, READ913["t"])
+A_FIG6 = allowed_rise(C0_FIG6, READ913["t"])
+A_SHORT = allowed_rise(C0_FIG7, READ913["t_short"])
+claims.value("allowed_rise", A_FIG7, rtol=1e-6)
+brk("lag Delta = 1/4 without the shell term (allowed_rise(..., lag_of=lambda g: 0.25))", "allowed_rise",
+    allowed_rise(C0_FIG7, READ913["t"], lag_of=lambda g: 0.25))
+RISES = {"rise_fig9_rs20": (READ913["fig9"][0.002], READ913["fig9"][0.005]),
+         "rise_fig9_rs10": (READ913["fig9"][0.001], READ913["fig9"][0.005]),
+         "rise_fig13_d2e3": (READ913["fig13"][2.0e-3], READ913["fig13"][2.0e-4]),
+         "rise_fig13_d02": (READ913["fig13"][2.0e-1], READ913["fig13"][2.0e-4])}
+for _name, (_v, _b) in RISES.items():
+    claims.value(_name, printed_rise(_v, _b), rtol=1e-6)
+    brk("base case replaced by the R_s = 0.01 cm curve (printed_rise(..., READ913['fig9'][0.01]))", _name,
+        printed_rise(_v, READ913["fig9"][0.01]))
+SHORT_RISE = printed_rise(READ913["short"]["tip"], READ913["short"]["base"])
+display(Markdown(rf"""
+**Some printed curves lie above what the paper's own equations allow.** The gas has to diffuse through the solid that
+has already reacted, so for any $k$, $D$, $R_g$ and grain law $E^2 \le 6\theta$. At the end of the time axis the base
+case is within {A_FIG7:.1%} of this bound with the $C_0$ of Fig. 7 and {A_FIG6:.1%} with that of Fig. 6, so smaller
+grains or a more permeable product layer can raise E.P. by that much at most. The printed curves rise by
+{printed_rise(*RISES["rise_fig9_rs20"]):.0%} and {printed_rise(*RISES["rise_fig9_rs10"]):.0%} for $R_s$ = 20 and 10 µm
+(Fig. 9) and by {printed_rise(*RISES["rise_fig13_d2e3"]):.0%} and {printed_rise(*RISES["rise_fig13_d02"]):.0%} for $D$
+= 2e-3 and 0.2 cm²/s (Fig. 13), with a reading error of about {READ913["err"] / READ913["fig9"][0.005]:.1%}. The curve
+of $R_s$ = 1 µm stops at $t/\rho$ = {READ913["t_short"]:.0f} and reads {SHORT_RISE:.0%} above the base case there,
+where at most {A_SHORT:.1%} is allowed. The cause is not established: the paper used 33 grid points and reports
+results insensitive to the mesh and the time step (p. 1106). Do not use these curves to check a grain-model code.
+"""))
+
 
 # %% [markdown]
 # ## Validation
@@ -1028,7 +1098,7 @@ print("rows that do not fail their claim: "
 # kinetics). The transformation and the slab law are published: Problem 4.2 of Froment,
 # De Wilde and Bischoff, *Chemical Reactor Analysis and Design* (3rd ed., 2011), prints
 # the conversion of a slab for any local rate law and refers to Del Borghi, Dunn and
-# Bischoff, *Chem. Eng. Sci.* **31** (1976) 1065-1069 (cited there, not read here). This
+# Bischoff, *Chem. Eng. Sci.* **31**, 1065 (1976) (cited there, not read here). This
 # page evaluates it for the grain law of Eq. 21: the polynomial $X$, the lag $\Delta$ and
 # the zone width $w(g)$.
 #

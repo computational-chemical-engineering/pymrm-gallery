@@ -7,20 +7,22 @@ native 300 ppi; the text layer of this 1970 Pergamon scan is unusable for
 mathematics and captions (mid-dot decimals vanish), so every equation and
 every constant was transcribed from cropped native renders.
 
-For a thick slab of porous solid made of equal spherical grains, with a
+When gas reacts with a thick slab of porous solid made of equal spherical
+grains, a reaction zone forms at the exposed face and then moves inward. For a
 quasi-steady gas, first-order kinetics and a structure that does not change, the
-extent of reaction follows a closed formula with one group, g = kR_g/D, and a
-pymrm march reproduces it to 6.2e-5 <!-- claim: ep_vs_exact_g5_relmax -->. The
-method is published (Del Borghi, Dunn and Bischoff 1976, as cited in Problem 4.2
-of Froment, De Wilde and Bischoff 2011); the page evaluates it for this grain
-law. Once the surface grains are nearly converted, the reaction zone keeps a
-constant width, 0.295 cm <!-- claim: zone_width_cm_fig7base --> at the paper's
-base case. The textbook laws, linear in time at first and a square root of time
-later, leave a gap in which neither is within the tolerance band, a factor 21.6
-<!-- claim: window_ratio_textbook_g05 --> in time at g = 0.5. A penetration curve
-alone hardly identifies the model: a shrinking core with one fitted rate constant
-follows it to 0.029 <!-- claim: core_fit_err_g05 --> (relative) at g = 0.5, for
-dimensionless times from 1 to 5.
+reacted depth follows a closed formula by a published method (Del Borghi, Dunn
+and Bischoff 1976, as cited in Problem 4.2 of Froment, De Wilde and Bischoff
+2011), and a pymrm march reproduces it to below 1e-4
+<!-- claim: ep_vs_exact_g05_relmax --><!-- claim: ep_vs_exact_g5_relmax -->. Once the grains at the surface are 95 %
+converted the zone keeps a constant width, 0.295 cm
+<!-- claim: zone_width_cm_fig7base --> at the base case of Szekely and Evans. The
+textbook law, depth proportional to the square root of time, is within 5 % for
+only a little more than half of the time plotted in the paper for that case, a
+fraction 0.592 <!-- claim: fig7_share_textbook -->. At g = kR_g/D = 0.5, where
+reaction is slower than diffusion inside the grains, a shrinking core with one
+fitted rate constant follows the grain model to 0.029
+<!-- claim: core_fit_err_g05 --> (relative) for dimensionless times from 1 to 5
+but misses by 0.140 <!-- claim: core_fit_err_early_g05 --> from 0.1 to 2.
 
 ## Contents
 
@@ -35,10 +37,13 @@ dimensionless times from 1 to 5.
 
 No `data/` directory: tier 6 by necessity. The paper prints parameter sets
 (figure captions, Table 1, F_T = 2.75) and closed forms, but no measurements;
-every computed result (Figs. 5–19) exists only as figures. No curve is digitised.
-C0, which sets the absolute time axis, is not printed; Fig. 7 implies 1.66e-5
-<!-- claim: fig7_c0_fitted --> mol/cm3, one constant fitted to one point (the
-start of the zone of complete reduction).
+every computed result (Figs. 5–19) exists only as figures. No curve is
+digitised; a few points are read by eye from the 300 ppi images and kept in the
+page source with their reading error. C0, which sets the absolute time axis, is
+not printed. The start of the zone of complete reduction in Fig. 7 implies 1.66e-5
+<!-- claim: fig7_c0_fitted --> mol/cm3 (one constant fitted to one point, read to
+about 2 %); the shrinking-core curve of Fig. 6 with Eq. 33 implies 1.51e-5
+<!-- claim: fig6_c0 -->.
 
 ## What the page establishes
 
@@ -76,7 +81,7 @@ start of the zone of complete reduction).
   base case, from printed constants alone (no C0 enters), once the surface grains
   reach 95 % conversion. The distance between the two grain-model curves of
   Fig. 7 is 0.181 cm <!-- claim: fig7_gap_cm --> by the exact law; the figure
-  reads a fraction 0.034 <!-- claim: fig7_gap_read_excess --> more.
+  reads 0.187 ± 0.003 cm, a fraction 0.034 <!-- claim: fig7_gap_read_excess --> more, cause not established.
 - **Where neither textbook law is within 5 %.** With the textbook law √(6θ),
   which is what a reader without the grain model has, the window spans a factor
   21.6 <!-- claim: window_ratio_textbook_g05 --> in time at g = 0.5 and 2.37e5
@@ -87,12 +92,25 @@ start of the zone of complete reduction).
   the fitted C0, the law with the lag holds for a fraction 0.909
   <!-- claim: fig7_share_lagged --> of the plotted time and the textbook law for
   0.592 <!-- claim: fig7_share_textbook -->.
-- **A penetration curve hardly identifies the model.** A shrinking core with both
-  resistances and one fitted rate constant follows the exact curve to 0.029
-  <!-- claim: core_fit_err_g05 --> for θ from 1 to 5 at g = 0.5. The fitted
+- **Late data do not separate the grain model from a shrinking core.** A
+  shrinking core with both resistances, the same D′ and one fitted rate constant
+  follows the exact curve to 0.029 <!-- claim: core_fit_err_g05 --> (relative) for
+  θ from 1 to 5 at g = 0.5, but only to 0.140
+  <!-- claim: core_fit_err_early_g05 --> for θ from 0.1 to 2. The fitted
   constant is not a constant: it rises by a factor 6.01
   <!-- claim: core_fit_rate_rise_g05 --> between a fit at early times (θ = 0.1 to
   2) and one at late times (5 to 20).
+- **Some printed curves lie above what the paper's own equations allow.** The
+  gas diffuses through solid that has already reacted, so E.P.² cannot exceed
+  2D′C0 t/(ρ(1 − S_g)), whatever k, D and R_g. At the end of the time axis of Figs. 9 and
+  13 the base case is within 0.021 <!-- claim: allowed_rise --> of that bound, so
+  smaller grains or a more permeable product layer can raise E.P. by that
+  fraction at most. The printed curves rise by 0.090
+  <!-- claim: rise_fig9_rs20 --> and 0.151 <!-- claim: rise_fig9_rs10 --> for
+  R_s = 20 and 10 µm (Fig. 9) and by 0.101 <!-- claim: rise_fig13_d2e3 --> and
+  0.187 <!-- claim: rise_fig13_d02 --> for D = 2e-3 and 0.2 cm²/s (Fig. 13), with a
+  reading error much smaller than the rises. The cause is not established. Do not use
+  these curves to check a grain-model code.
 
 ## The checks that can fail, and the one that cannot
 
@@ -147,7 +165,7 @@ page's `model.py`.
   from successive differences at a common time, which every rung lands on,
   the observed order is 2.00 <!-- claim: dimensional_order_observed -->.
 - 2026-12-22: said of the exact penetration law "The closed form is this page's
-  contribution". The method is published: Problem 4.2 of Froment, De Wilde and
+  contribution" (the page claimed no novelty for it). The method is published: Problem 4.2 of Froment, De Wilde and
   Bischoff (3rd ed., 2011) prints the conversion of a slab for any local rate law
   and refers to Del Borghi, Dunn and Bischoff (1976). The page evaluates it for
   the grain law.
@@ -168,4 +186,5 @@ page's `model.py`.
 - 2026-12-22: said "absolute abscissa of Figs. 6-19 cannot be reconstructed from the
   printed text", and that no figure could be used for that reason. The start of the
   zone of complete reduction in Fig. 7 gives C0 = 1.66e-5
-  <!-- claim: fig7_c0_fitted --> mol/cm3, one constant fitted to one point.
+  <!-- claim: fig7_c0_fitted --> mol/cm3, one constant fitted to one point. Fig. 6
+  gives 1.51e-5 <!-- claim: fig6_c0 -->; the two figures do not agree.
