@@ -1,13 +1,15 @@
 # A1.5, Richardson–Zaki
 
-**Richardson and Zaki's law `V_c = V_i ε^n`, with `n` from the Reynolds number and
-`d/D`, reproduces the 58 <!-- claim: n_rows_nonoil --> slopes they measured outside two oils to
-1.2 <!-- claim: corr_nonoil_mean_abs_pct --> % on average, for uniform spheres larger than
-100 µm. That is a fit residual, because the law was fitted to these slopes, and it
-clearly beats a constant `n` only for `1 < Re < 200` (2.1 <!-- claim: eq38_rz_rms_pct --> % against
-15.8 <!-- claim: eq38_null_rms_pct --> % rms). The authors set `V_i` equal to the terminal
-velocity `V_0` in sedimentation and lower it by a wall term `d/D` in fluidisation.
-Their sedimentation tables do not decide between the two: the wall coefficient is
+**Richardson and Zaki's law `V_c = V_i ε^n` gives the settling or fluidising velocity
+`V_c` of uniform spheres at voidage `ε`; with `n` from the Reynolds number and the ratio
+`d/D` of particle to tube diameter it reproduces the 58 <!-- claim: n_rows_nonoil --> slopes `n` they
+measured outside two oils to 1.2 <!-- claim: corr_nonoil_mean_abs_pct --> % on average. That is a fit
+residual, because the law was fitted to these slopes, and it beats a constant `n` by a
+wide margin only for `1 < Re < 200` (2.1 <!-- claim: eq38_rz_rms_pct --> % against
+15.8 <!-- claim: eq38_null_rms_pct --> % rms; 0.95 <!-- claim: eq33_rz_rms_pct --> % against
+3.07 <!-- claim: eq33_null_rms_pct --> % below `Re = 0.2`). The authors set `V_i` equal to the terminal
+velocity `V_0` in sedimentation, and `log V_i = log V_0 - d/D` in fluidisation. Their
+sedimentation tables do not decide between the two: the wall coefficient is
 -0.24 <!-- claim: wall_alpha_sed_tableI --> when the line is forced through the calculated `V_0`,
 and +0.93 <!-- claim: wall_tableI_offset_alpha --> when that `V_0` may be off by a constant factor.
 Use the wall term for fluidised spheres only, because for the paper's six non-spherical
@@ -27,7 +29,7 @@ pymrm conservation law.
 
 - **Structures:** `S1` (the pymrm solve; the correlation itself has no PDE in it)
 - **Data tier:** 2, printed tables of the authors' own laboratory measurements
-- **Nothing here is digitised.** No figure point was read.
+- **Nothing here is digitised.** No coordinate was read off a figure.
 
 ## Source, and which pagination is cited
 
@@ -125,14 +127,14 @@ whatever the wall does, and pooled with Table I they give -0.064 <!-- claim: wal
 too narrow for the evidence. Run 12, the sign-corrupted cell, is a Table II row: on the
 pooled fit it reads -0.436 <!-- claim: wall_alpha_sed_with_run12 --> as printed and -0.067 <!-- claim: wall_alpha_sed_run12_sign_restored --> with the minus sign restored.
 
-**In fluidisation the intercepts lie below `log V_0`, but not provably by `d/D`.** The
+**In fluidisation the intercepts lie below `log V_0` on average, but not provably by `d/D`.** The
 fluidisation α is a refit of the data Fig. 21 was drawn from. Through `log V_0` it is
 2.16 <!-- claim: wall_alpha_flu_dD_below_005 --> below `d/D = 0.05` and 1.03 <!-- claim: wall_alpha_flu_dD_above_005 --> above it (rms 0.0338 <!-- claim: wall_flu_rms_split --> decades). One line
 with an offset of 0.021 <!-- claim: wall_flu_offset_b --> decades and α = 0.85 <!-- claim: wall_flu_offset_alpha --> fits about as well (rms 0.0347 <!-- claim: wall_flu_rms_offset -->), and the
 paper says only that its lines start at "approximately log V_0", so the split is no
 evidence against the linear form. On the `d/D` range the two data sets share the slope is
 steeper, +2.27 <!-- claim: wall_alpha_flu_common_range --> [+1.26 <!-- claim: wall_alpha_flu_common_ci_lo -->, +3.5 <!-- claim: wall_alpha_flu_common_ci_hi -->] through
-`log V_0`, but with an offset (+3.09 <!-- claim: wall_flu_common_offset_alpha -->) its interval starts at +0.94 <!-- claim: wall_flu_common_offset_ci_lo --> and contains 1. Of the 12 <!-- claim: wall_paired_total --> particle/liquid pairs run in both columns,
+`log V_0`, but with an offset (+3.09 <!-- claim: wall_flu_common_offset_alpha -->) its interval starts just below 1 (+0.94 <!-- claim: wall_flu_common_offset_ci_lo --> in this run), so 1 is not clearly excluded. Of the 12 <!-- claim: wall_paired_total --> particle/liquid pairs run in both columns,
 12 <!-- claim: wall_paired_lower --> have the lower intercept in the narrow one, by 0.045 <!-- claim: wall_paired_const --> decades on average, and
 that difference does not grow with `d/D`. On the 6 <!-- claim: wall_paired_resolvable --> pairs with the largest `d/D`
 difference the slope is 0.79 <!-- claim: wall_paired_slope --> [0.47 <!-- claim: wall_paired_ci_lo -->, 1.34 <!-- claim: wall_paired_ci_hi -->], and a constant fits them as well
@@ -155,7 +157,7 @@ direction, but only ×1.5 <!-- claim: brk_n3_own_speed_ratio --> when `n` is cha
 
 - **No experimental validation.** The data are the authors' measurements, but the
   correlation was fitted to them and there is no hold-out set. The only rows the
-  authors exclude, the two oils at high `d/D`, lie beyond the correlation's own `d/D`
+  authors exclude, those in oil R.O. I at high `d/D`, lie beyond the correlation's own `d/D`
   limit. The authors blame small glass spheres flocculating in oil, but 2 <!-- claim: oil_highdD_steel_rows --> of these rows
   are steel ball bearings, out by up to 27.1 <!-- claim: oil_highdD_steel_max_pct --> %, and lead shot in the same oils at
   `d/D ≤ 0.04` fits within 1.7 <!-- claim: oil_lowdD_max_pct --> %. There are 0 <!-- claim: nonoil_highdD_in_eq38_window --> non-oil rows above
@@ -189,15 +191,20 @@ direction, but only ×1.5 <!-- claim: brk_n3_own_speed_ratio --> when `n` is cha
 - 2026-12-22: said that "the *linear form* of eq. (41) does not hold across the range it
   was fitted on". One line with an offset fits the fluidisation rows about as well as two
   coefficients (rms 0.0347 <!-- claim: wall_flu_rms_offset --> against 0.0338 <!-- claim: wall_flu_rms_split --> decades), so the linear form is not
-  rejected. On the shared `d/D` range the interval of α with an offset starts at
-  0.94 <!-- claim: wall_flu_common_offset_ci_lo --> and contains 1.
+  rejected. On the shared `d/D` range the interval of α with an offset starts just below 1
+  (0.94 <!-- claim: wall_flu_common_offset_ci_lo --> in this run), so 1 is not clearly excluded there either.
 - 2026-12-22: gave the paired wall test on "**6** of 10 pairs that can resolve it". There
   are 12 <!-- claim: wall_paired_total --> pairs: two Ballotini sizes in water were left out. A constant describes
   the pairs better than eq. (41).
-- 2026-12-22: the bootstrap grouped the three Ballotini sizes in water as one particle.
+- 2026-12-22: the bootstrap grouped particles of different size as one: three Ballotini sizes in water, three in glycerol-water and two lead shot sizes in oil R.O. I.
   Grouped by size, the row bootstrap of the residual correlations is 0.82 <!-- claim: resid_ci_width_ratio --> times as
   wide as the cluster bootstrap, not "0.75" times, and the fluidisation interval on the shared
   `d/D` range is [+1.26 <!-- claim: wall_alpha_flu_common_ci_lo -->, +3.5 <!-- claim: wall_alpha_flu_common_ci_hi -->], where "+1.20" and "+3.4" were given.
+- 2026-12-22: said the rows the authors excluded were "the two oils at high `d/D`". They are
+  the rows in oil R.O. I; the other oil has one lead shot row, below the limit, which fits.
+- 2026-12-22: said "The extreme printed abscissa ticks read on any figure are `log ε = -0.38` and `-0.02` (Fig. 12)". Fig. 16 has a tick at `log ε = -0.48`.
+- 2026-12-22: the notebook said the wall term of eq. (41) in a column with `d/D = 0.04` is "larger than the worst deviation of the correlation from its own data on this page". That compared a change in velocity with a deviation in `n`; in velocity the two are about equal.
+- 2026-12-22: the code in the notebook's Reuse section built the settling flux on `V_0` also where it had just set `V_i` below `V_0`. It uses `V_i`.
 - 2026-12-22: said the oil rows "are excluded for a reason that is **perfectly confounded** with
   the correlation's own stated `d/D` limit". The tables do speak on it: 2 <!-- claim: oil_highdD_steel_rows --> of the failing
   rows are steel, which glass flocculation does not cover.

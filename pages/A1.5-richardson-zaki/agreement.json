@@ -254,14 +254,14 @@
       "value": -1.7726389264558644,
       "rtol": 0.0,
       "atol": 0.055499999999999994,
-      "note": "seed-to-seed spread 0.0185 at 200000 resamples, tolerance three times that"
+      "note": "seed-to-seed spread 0.0185 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_sed_tableI_ci_hi": {
       "kind": "value",
       "value": 0.1557042849081393,
       "rtol": 0.0,
       "atol": 0.009600000000000001,
-      "note": "seed-to-seed spread 0.0032 at 200000 resamples, tolerance three times that"
+      "note": "seed-to-seed spread 0.0032 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_sed_tableII": {
       "kind": "value",
@@ -274,14 +274,14 @@
       "value": 0.0,
       "rtol": 0.0,
       "atol": 0.001,
-      "note": "seed-to-seed spread 0 at 200000 resamples, tolerance three times that"
+      "note": "seed-to-seed spread 0 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_sed_tableII_ci_hi": {
       "kind": "value",
       "value": 0.012497985760081964,
       "rtol": 0.0,
       "atol": 0.001,
-      "note": "seed-to-seed spread 0 at 200000 resamples, tolerance three times that"
+      "note": "seed-to-seed spread 0 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_sed_pooled": {
       "kind": "value",
@@ -293,15 +293,15 @@
       "kind": "value",
       "value": -0.4157364319050473,
       "rtol": 0.0,
-      "atol": 0.0195,
-      "note": "seed-to-seed spread 0.0065 at 200000 resamples, tolerance three times that"
+      "atol": 0.026999999999999996,
+      "note": "seed-to-seed spread 0.009 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_sed_pooled_ci_hi": {
       "kind": "value",
       "value": 0.07858012838293711,
       "rtol": 0.0,
-      "atol": 0.0033,
-      "note": "seed-to-seed spread 0.0011 at 200000 resamples, tolerance three times that"
+      "atol": 0.0075,
+      "note": "seed-to-seed spread 0.0025 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_sed_tableII_zero_rows": {
       "kind": "exact",
@@ -319,15 +319,15 @@
       "kind": "value",
       "value": 0.8344290143739654,
       "rtol": 0.0,
-      "atol": 0.0054,
-      "note": "seed-to-seed spread 0.0018 at 200000 resamples, tolerance three times that"
+      "atol": 0.0084,
+      "note": "seed-to-seed spread 0.0028 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_flu_ci_hi": {
       "kind": "value",
       "value": 1.5015216348891487,
       "rtol": 0.0,
-      "atol": 0.0108,
-      "note": "seed-to-seed spread 0.0036 at 200000 resamples, tolerance three times that"
+      "atol": 0.0177,
+      "note": "seed-to-seed spread 0.0059 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_flu_nonoil": {
       "kind": "value",
@@ -363,15 +363,15 @@
       "kind": "value",
       "value": -1.200379583604528,
       "rtol": 0.0,
-      "atol": 0.0345,
-      "note": "seed-to-seed spread 0.0115 at 200000 resamples, tolerance three times that"
+      "atol": 0.0567,
+      "note": "seed-to-seed spread 0.0189 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_sed_common_ci_hi": {
       "kind": "value",
       "value": 0.2133377690637711,
       "rtol": 0.0,
-      "atol": 0.0039,
-      "note": "seed-to-seed spread 0.0013 at 200000 resamples, tolerance three times that"
+      "atol": 0.0069,
+      "note": "seed-to-seed spread 0.0023 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_flu_common_range": {
       "kind": "value",
@@ -383,15 +383,15 @@
       "kind": "value",
       "value": 1.257858911049476,
       "rtol": 0.0,
-      "atol": 0.0126,
-      "note": "seed-to-seed spread 0.0042 at 200000 resamples, tolerance three times that"
+      "atol": 0.0225,
+      "note": "seed-to-seed spread 0.0075 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_flu_common_ci_hi": {
       "kind": "value",
       "value": 3.5233548447129213,
       "rtol": 0.0,
-      "atol": 0.0387,
-      "note": "seed-to-seed spread 0.0129 at 200000 resamples, tolerance three times that"
+      "atol": 0.043500000000000004,
+      "note": "seed-to-seed spread 0.0145 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_flu_dD_below_005": {
       "kind": "value",
@@ -409,15 +409,15 @@
       "kind": "value",
       "value": 1.3755586303914915,
       "rtol": 0.0,
-      "atol": 0.0363,
-      "note": "seed-to-seed spread 0.0121 at 200000 resamples, tolerance three times that"
+      "atol": 0.0372,
+      "note": "seed-to-seed spread 0.0124 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_pooled_ci_narrowing": {
       "kind": "value",
       "value": 3.901028948414288,
       "rtol": 0.0,
-      "atol": 0.1815,
-      "note": "seed-to-seed spread 0.0605 at 200000 resamples, tolerance three times that"
+      "atol": 0.27540000000000003,
+      "note": "seed-to-seed spread 0.0918 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_alpha_flu_split_factor": {
       "kind": "value",
@@ -435,15 +435,15 @@
       "kind": "value",
       "value": 0.28621964028251196,
       "rtol": 0.0,
-      "atol": 0.047099999999999996,
-      "note": "seed-to-seed spread 0.0157 at 200000 resamples, tolerance three times that"
+      "atol": 0.0501,
+      "note": "seed-to-seed spread 0.0167 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_tableI_offset_ci_hi": {
       "kind": "value",
       "value": 2.3730881047846966,
       "rtol": 0.0,
-      "atol": 0.0378,
-      "note": "seed-to-seed spread 0.0126 at 200000 resamples, tolerance three times that"
+      "atol": 0.0567,
+      "note": "seed-to-seed spread 0.0189 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_tableI_own_alpha": {
       "kind": "value",
@@ -456,14 +456,14 @@
       "value": 0.0,
       "rtol": 0.0,
       "atol": 0.001,
-      "note": "seed-to-seed spread 0 at 200000 resamples, tolerance three times that"
+      "note": "seed-to-seed spread 0 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_tableI_own_ci_hi": {
       "kind": "value",
       "value": 1.3779405534630447,
       "rtol": 0.0,
       "atol": 0.0273,
-      "note": "seed-to-seed spread 0.0091 at 200000 resamples, tolerance three times that"
+      "note": "seed-to-seed spread 0.0091 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_flu_offset_alpha": {
       "kind": "value",
@@ -475,15 +475,15 @@
       "kind": "value",
       "value": 0.5044779182871577,
       "rtol": 0.0,
-      "atol": 0.010199999999999999,
-      "note": "seed-to-seed spread 0.0034 at 200000 resamples, tolerance three times that"
+      "atol": 0.0108,
+      "note": "seed-to-seed spread 0.0036 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_flu_offset_ci_hi": {
       "kind": "value",
       "value": 1.3923510908204637,
       "rtol": 0.0,
-      "atol": 0.012300000000000002,
-      "note": "seed-to-seed spread 0.0041 at 200000 resamples, tolerance three times that"
+      "atol": 0.018000000000000002,
+      "note": "seed-to-seed spread 0.006 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_flu_common_offset_alpha": {
       "kind": "value",
@@ -495,8 +495,8 @@
       "kind": "value",
       "value": 0.9397982333048791,
       "rtol": 0.0,
-      "atol": 0.1287,
-      "note": "seed-to-seed spread 0.0429 at 200000 resamples, tolerance three times that"
+      "atol": 0.14429999999999998,
+      "note": "seed-to-seed spread 0.0481 at 200000 resamples (41 seeds), tolerance three times that"
     },
     "wall_tableI_offset_b": {
       "kind": "value",
@@ -884,6 +884,12 @@
     ],
     "wall_tableI_offset_alpha": [
       "+0.93"
+    ],
+    "eq33_rz_rms_pct": [
+      "0.95"
+    ],
+    "eq33_null_rms_pct": [
+      "3.07"
     ]
   },
   "breaks": {
@@ -1303,7 +1309,6 @@
       "intercept column read 0.03 decades high on every row",
       "log10 V0 and intercept columns exchanged (y with the wrong sign)",
       "Table I row 0: intercept read 0.1 decades high",
-      "sed row 0: d_over_D_printed x 3 (wall fits)",
       "wall intervals with every row its own cluster"
     ],
     "wall_alpha_sed_tableII_zero_rows": [

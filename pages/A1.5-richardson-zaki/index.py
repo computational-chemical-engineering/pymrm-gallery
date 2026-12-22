@@ -26,16 +26,18 @@
 #
 # **Catalog ID:** `A1.5` · **Structures:** `S1` · **Tier:** T0 · **Data tier:** 2 (printed tables of the authors' own measurements)
 #
-# **Richardson and Zaki's law $V_c = V_i\,\varepsilon^{\,n}$, with $n$ from the
-# Reynolds number and $d/D$, reproduces the 58 slopes they measured outside two oils
-# to 1.2 % on average, for uniform spheres larger than 100 µm. That is a fit residual,
-# because the law was fitted to these slopes, and it clearly beats a constant $n$ only
-# for $1 < Re < 200$ (2.1 % against 15.8 % rms). The authors set $V_i$ equal to the
-# terminal velocity $V_0$ in sedimentation and lower it by a wall term $d/D$ in
-# fluidisation. Their sedimentation tables do not decide between the two: the wall
-# coefficient is -0.24 when the line is forced through the calculated $V_0$, and +0.93
-# when that $V_0$ may be off by a constant factor. Use the wall term for fluidised
-# spheres only, because for the paper's six non-spherical particles it makes $V_i$ worse.**
+# **Richardson and Zaki's law $V_c = V_i\,\varepsilon^{\,n}$ gives the settling or
+# fluidising velocity $V_c$ of uniform spheres at voidage $\varepsilon$; with $n$ from
+# the Reynolds number and the ratio $d/D$ of particle to tube diameter it reproduces the
+# 58 slopes $n$ they measured outside two oils to 1.2 % on average. That is a fit
+# residual, because the law was fitted to these slopes, and it beats a constant $n$ by
+# a wide margin only for $1 < Re < 200$ (2.1 % against 15.8 % rms; 0.95 % against
+# 3.07 % below $Re = 0.2$). The authors set $V_i$ equal to the terminal velocity $V_0$
+# in sedimentation, and $\log V_i = \log V_0 - d/D$ in fluidisation. Their
+# sedimentation tables do not decide between the two: the wall coefficient is -0.24
+# when the line is forced through the calculated $V_0$, and +0.93 when that $V_0$ may
+# be off by a constant factor. Use the wall term for fluidised spheres only, because
+# for the paper's six non-spherical particles it makes $V_i$ worse.**
 #
 # The law is usually quoted as $u/u_t = \varepsilon^{\,n}$. The paper writes
 # $V_c/V_i = \varepsilon^n$ (eq. 29), with $V_i$ the intercept at $\varepsilon = 1$ of
@@ -76,9 +78,9 @@
 # 5. Puts $f(\phi) = V_0\,\phi\,(1-\phi)^n$ into a **pymrm** conservation law and
 #    shows what that solve does and does not test.
 #
-# **What this page does not do.** It does not digitise a single figure. It makes
-# no claim about any curve in Figs. 5-24, and nothing here rests on a coordinate
-# read off a plot.
+# **What this page does not do.** It does not digitise a single figure, and no number
+# here is a coordinate read off a plot. Two figures are described in words: Fig. 16
+# (where the points leave the straight line) and Fig. 20 (whose scale hides a wall term).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -711,9 +713,9 @@ def section2_metrics(A):
 
 A = score_A(build_A(sed, flu))
 keep, oil = A[A.is_oil == 0], A[A.is_oil == 1]
-print(f"{len(A)} comparisons: {len(keep)} in water or glycerol-water, {len(oil)} in the two oils.\n")
+print(f"{len(A)} comparisons: {len(keep)} outside the two oils, {len(oil)} in the two oils.\n")
 summary = []
-for name, g in [(f"all {len(A)}", A), ("water / glycerol-water", keep), ("the two oils", oil)]:
+for name, g in [(f"all {len(A)}", A), ("not in oil", keep), ("the two oils", oil)]:
     summary.append([name, len(g), f"{g.dev.abs().mean():.2f}", f"{rms_pct(g.dev):.2f}",
                     f"{g.dev.abs().max():.2f}"])
 print(pd.DataFrame(summary, columns=["subset", "rows", "mean |dev| %", "rms %", "max |dev| %"]).to_string(index=False))
@@ -914,8 +916,8 @@ def oil_metrics(A, edges=EDGES, dD_limit=0.04):
 
 
 tab = []
-for nm, g in [("water / glycerol-water, d/D <= 0.04", keep[keep.dD <= 0.04]),
-              ("water / glycerol-water, d/D >  0.04", keep[keep.dD >  0.04]),
+for nm, g in [("not in oil, d/D <= 0.04",                keep[keep.dD <= 0.04]),
+              ("not in oil, d/D >  0.04",                keep[keep.dD >  0.04]),
               ("oil, d/D <= 0.04",                    oil[oil.dD <= 0.04]),
               ("oil, d/D >  0.04",                    oil[oil.dD >  0.04])]:
     tab.append([nm, len(g), f"{g.dev.abs().mean():.2f}", f"{g.dev.abs().max():.2f}"])
@@ -939,7 +941,7 @@ claims.value("oil_lowdD_max_pct", Mo["oil_lowdD_max_pct"])
 
 # %%
 display(Markdown(
-    f"In the two oils at $d/D > 0.04$ the correlation is out by a mean "
+    f"In oil R.O. I at $d/D > 0.04$ the correlation is out by a mean "
     f"**{oil[oil.dD > 0.04].dev.abs().mean():.1f} %** and a worst "
     f"**{oil[oil.dD > 0.04].dev.abs().max():.1f} %**, against "
     f"**{oil[oil.dD <= 0.04].dev.abs().mean():.2f} %** for the oil rows *below* "
@@ -951,7 +953,7 @@ display(Markdown(
     f"({' and '.join(f'{v:+.1f} %' for v in hi_steel.dev)}), as far out as the glass rows "
     f"({' and '.join(f'{v:+.1f} %' for v in hi_glass.dev)}), and that glass, "
     f"{flu[flu.is_oil.eq(1) & flu.particle.eq('Glass spheres')].d_cm.max():.2f} cm in diameter, is the largest "
-    f"in the tables. The {int((oil.dD <= 0.04).sum())} rows of lead shot in the same two oils at "
+    f"in the tables. The {int((oil.dD <= 0.04).sum())} rows of lead shot in the two oils at "
     f"$d/D \\le 0.04$ fit within {oil[oil.dD <= 0.04].dev.abs().max():.1f} %. What all "
     f"{len(hi)} failures share is that they lie above the authors' own limit $d/D = 0.04$, "
     f"and that is the simpler reading. It is not proved: there are "
@@ -1330,31 +1332,45 @@ AT = 1e-3     # an absolute floor for alphas that are zero or near it
 
 
 # Seed-to-seed spread of each bootstrap statistic at NBOOT resamples: max minus min over
-# the page seed and 12 other seeds (scratch script, not on the page). The tolerance of
-# each is three times that, with a floor of 1e-3 (Table II's ends do not move at all).
+# the page seed and 40 other seeds of wall_study (a fresh Generator for each, the offset
+# fits on their own seed), rounded up in the fourth decimal. The tolerance of each is
+# three times that, with a floor of 1e-3 (Table II's ends do not move at all). Three
+# entries are set a little wider than the 41-seed range.
 WALL_SPREAD = {
     "wall_alpha_sed_tableI_ci_lo": 0.0185,
     "wall_alpha_sed_tableI_ci_hi": 0.0032,
     "wall_alpha_sed_tableII_ci_lo": 0,
     "wall_alpha_sed_tableII_ci_hi": 0,
-    "wall_alpha_sed_pooled_ci_lo": 0.0065,
-    "wall_alpha_sed_pooled_ci_hi": 0.0011,
-    "wall_alpha_flu_ci_lo": 0.0018,
-    "wall_alpha_flu_ci_hi": 0.0036,
-    "wall_alpha_sed_common_ci_lo": 0.0115,
-    "wall_alpha_sed_common_ci_hi": 0.0013,
-    "wall_alpha_flu_common_ci_lo": 0.0042,
-    "wall_alpha_flu_common_ci_hi": 0.0129,
-    "wall_tableI_ci_width_ratio": 0.0121,
-    "wall_pooled_ci_narrowing": 0.0605,
-    "wall_tableI_offset_ci_lo": 0.0157,
-    "wall_tableI_offset_ci_hi": 0.0126,
+    "wall_alpha_sed_pooled_ci_lo": 0.009,
+    "wall_alpha_sed_pooled_ci_hi": 0.0025,
+    "wall_alpha_flu_ci_lo": 0.0028,
+    "wall_alpha_flu_ci_hi": 0.0059,
+    "wall_alpha_sed_common_ci_lo": 0.0189,
+    "wall_alpha_sed_common_ci_hi": 0.0023,
+    "wall_alpha_flu_common_ci_lo": 0.0075,
+    "wall_alpha_flu_common_ci_hi": 0.0145,
+    "wall_tableI_ci_width_ratio": 0.0124,
+    "wall_pooled_ci_narrowing": 0.0918,
+    "wall_tableI_offset_ci_lo": 0.0167,
+    "wall_tableI_offset_ci_hi": 0.0189,
     "wall_tableI_own_ci_hi": 0.0091,
-    "wall_flu_offset_ci_lo": 0.0034,
-    "wall_flu_offset_ci_hi": 0.0041,
-    "wall_flu_common_offset_ci_lo": 0.0429,
-    "wall_tableI_own_ci_lo": 0.0,
+    "wall_flu_offset_ci_lo": 0.0036,
+    "wall_flu_offset_ci_hi": 0.006,
+    "wall_flu_common_offset_ci_lo": 0.0481,
+    "wall_tableI_own_ci_lo": 0,
 }
+
+
+# How far the lower end of the offset interval on the shared d/D range moves with the
+# random stream: the verdict "starts just below 1" must not hang on one seed.
+SPREAD_SEEDS = 40
+fov_lo_seeds = np.array([offset_fit(f_ov, W["gc"], np.random.default_rng(8000 + i))[3][0]
+                         for i in range(SPREAD_SEEDS)])
+print(f"Resampling noise: the tolerance of each bootstrap end is three times its seed-to-seed spread, "
+      f"measured as the range over this run's seed and {SPREAD_SEEDS} other seeds of the same function at "
+      f"{NBOOT} resamples.")
+print(f"The lower end of the offset interval on the shared d/D range is {off['fov'][3][0]:.3f} in this run "
+      f"and {fov_lo_seeds.min():.3f} to {fov_lo_seeds.max():.3f} over {SPREAD_SEEDS} other seeds.")
 
 
 def wall_claim(k, x):
@@ -1362,7 +1378,7 @@ def wall_claim(k, x):
     noise left at NBOOT draws, three times its measured seed-to-seed spread."""
     if k in WALL_SPREAD:
         claims.value(k, x, rtol=0.0, atol=max(3 * WALL_SPREAD[k], 1e-3),
-                     note=f"seed-to-seed spread {WALL_SPREAD[k]:g} at {NBOOT} resamples, "
+                     note=f"seed-to-seed spread {WALL_SPREAD[k]:g} at {NBOOT} resamples (41 seeds), "
                           "tolerance three times that")
     else:
         claims.value(k, x, atol=AT)
@@ -1445,7 +1461,7 @@ display(Markdown(
     f"lines start at \"approximately $\\log V_0$\", so the split is no evidence against the linear form. "
     f"On the {len(f_ov)} rows in the $d/D$ range the two data sets share the slope is steeper, "
     f"{a_fov:+.2f} $[{ci_fov[0]:+.2f}, {ci_fov[1]:+.2f}]$ through $\\log V_0$, but with an offset its interval, "
-    f"$[{off['fov'][3][0]:+.2f}, {off['fov'][3][1]:+.2f}]$ around {off['fov'][0]:+.2f}, contains 1. A difference "
+    f"$[{off['fov'][3][0]:+.2f}, {off['fov'][3][1]:+.2f}]$ around {off['fov'][0]:+.2f}, only just contains 1. A difference "
     f"between the two columns that does not depend on $d/D$, which the pairs below show, would steepen the "
     f"slope of small particles in this way.\n\n"
     f"And run 12, the intercept printed without its minus sign: it is a **Table "
@@ -1848,8 +1864,8 @@ display(Markdown(
     f"V's $d_s$ column is the one column of the whole paper that is *illegible* "
     f"at 600 dpi in this scan, so this check alone does not say which column is off.\n\n"
     f"**The nominal sizes settle it.** Table V prints the size of every particle. Those sizes "
-    f"reproduce the printed $d_p$ within {mN['nominal_dp_max_pct']:.1f} % and $d_s$ within "
-    f"{mN['nominal_ds_max_pct']:.1f} %, and with the paper's definition they give "
+    f"reproduce the printed $d_p$ within {mN['nominal_dp_max_pct']:.1f} %; the blotted $d_s$ column, "
+    f"read with these sizes as support, agrees within {mN['nominal_ds_max_pct']:.1f} %, and with the paper's definition they give "
     f"$K = {mN['K_nominal_cylinder']:.2f}$ for the 1/8 x 1/4 in. cylinder (printed "
     f"{x[x.particle == 'Steel cylinder'].K_printed.iloc[0]:.2f}), {mN['K_nominal_prism']:.2f} for the "
     f"hexagonal prisms (printed {x[x.particle.str.contains('hexagonal')].K_printed.iloc[0]:.3f}) and "
@@ -1895,9 +1911,12 @@ for k, v in mNW.items():
 # the numbers typed in the opening paragraph of the page
 for lit, name in [("58", "n_rows_nonoil"), ("1.2", "corr_nonoil_mean_abs_pct"), ("2.1", "eq38_rz_rms_pct"),
                   ("15.8", "eq38_null_rms_pct"), ("-0.24", "wall_alpha_sed_tableI"),
-                  ("+0.93", "wall_tableI_offset_alpha")]:
+                  ("+0.93", "wall_tableI_offset_alpha"), ("0.95", "eq33_rz_rms_pct"),
+                  ("3.07", "eq33_null_rms_pct")]:
     claims.says(lit, name)
 _cube = six[six.particle.str.contains("cubes")].iloc[0]
+dY = NW["Y"][:, 1] - NW["Y"][:, 0]     # intercept difference between the columns, no V_0 in it
+dX = NW["X"][:, 1] - NW["X"][:, 0]     # what eq. (41) predicts for it
 cube_calc = 100 * (_cube.V0t_calc_cm_s * 10**-_cube.dp_over_D_244 / 10**_cube.intercept_244 - 1)
 display(Markdown(
     f"**Equation (41) does not hold for these shapes.** For the {len(six)} non-spherical particles of Table V, "
@@ -1909,7 +1928,8 @@ display(Markdown(
     f"{abs(mNW['nonsph_cube_Vi_15_pct']):.0f} % too low in the 1.5 in. column. $V_0$ here is the *measured* "
     f"terminal velocity, and the paper does not say in what tube it was measured, so it may contain a wall "
     f"effect of its own. The calculated value printed beside it gives the same picture: the cubes come out "
-    f"{abs(cube_calc):.0f} % too low in the 2.44 in. column."))
+    f"{abs(cube_calc):.0f} % too low in the 2.44 in. column. Without any $V_0$, the intercepts of the "
+    f"two columns differ by {dY.mean():.3f} decades on average where eq. (41) predicts {dX.mean():.3f}."))
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -2413,10 +2433,10 @@ reader needs before trusting the $0.2 < Re < 1$ branch.
 **The two wall laws tested on the authors' own numbers, with the result that they are
 not decided.** Whether $\alpha$ in $\log V_0 - \log V_i = \alpha(d/D)$ is 0 or 1 in
 sedimentation depends on whether the line is forced through the calculated
-$\log V_0$: Table I gives @@a0@@ through it and @@a1@@ with one free offset, at half
+$\log V_0$: Table I gives @@a0@@ through it and @@a1@@ with one free offset, at about half
 the residual. Table II cannot help, because its intercept column repeats its
 $\log_{10} V_0$ column on all @@n2@@ rows, one of them with its minus sign lost. In
-fluidisation the intercepts do lie below $\log V_0$, but the @@np@@ pairs run in
+fluidisation the intercepts do lie below $\log V_0$ on average, but the @@np@@ pairs run in
 both columns are described better by a constant difference than by one proportional to
 $d/D$. And for the non-spherical particles of Table V eq. (41) makes $V_i$ worse.
 All of these numbers are printed in §3 and §5.
@@ -2455,7 +2475,7 @@ physics, and the page states that rather than banking the round-off.""",
 display(Markdown(fill(r"""**It is not experimentally validated.** The data are the authors' own
 measurements, so the *data tier* is 2, but eqs. (33)-(39) were fitted to these
 very slopes, and the @@mad@@ % is a fit residual. There is no hold-out set. The only
-rows the authors excluded, the two oils at high $d/D$, lie beyond the correlation's
+rows the authors excluded, those in oil R.O. I at high $d/D$, lie beyond the correlation's
 own stated $d/D$ limit, so they cannot serve as one either.
 
 **It says nothing about $\varepsilon$ below about @@emin@@.** Equation
@@ -2481,7 +2501,7 @@ coefficient near 0 or near 1 depending on where the line starts, and Table II's
 authors' statement and is reported as one.
 
 **It does not say that the wall term in fluidisation is $d/D$.** The intercepts lie
-below $\log V_0$, and the two columns differ, but the fit of $\alpha$ is a refit of
+below $\log V_0$ on average, and the two columns differ, but the fit of $\alpha$ is a refit of
 the figure eq. (41) was read off, and the pairs do not show a difference proportional
 to $d/D$. That the effect is "a velocity gradient created in the liquid because of
 the drag exerted by the walls" is the authors' explanation, and nothing in the
@@ -2507,9 +2527,9 @@ solids volume balance; the kinematic-wave treatment of batch sedimentation is
 Kynch's (Trans. Faraday Soc. 48, 1952, 166), named here for orientation and not
 consulted. What is theirs is $F(\phi)$.
 
-**No figure was digitised, and no claim here rests on one.** The only
-figure-derived quantities anywhere on the page are printed axis tick labels,
-quoted as printed text.""", mad=f"{claims['corr_nonoil_mean_abs_pct']:.1f}", nz=n_zero_rows,
+**No figure was digitised, and no number here rests on one.** The figure-derived
+content is one printed axis tick label, quoted as printed text, and two descriptions
+in words, of Figs. 16 and 20.""", mad=f"{claims['corr_nonoil_mean_abs_pct']:.1f}", nz=n_zero_rows,
     emin=f"{10**-0.48:.2f}")))
 
 # %% [markdown]

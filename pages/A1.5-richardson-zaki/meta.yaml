@@ -81,7 +81,7 @@ validation:
     sedimentation fit is therefore made on Table I. On the pooled fit run 12 kept
     as printed gives -0.436 and with the minus sign restored -0.067
   - >
-    in fluidisation the intercepts lie below log V_0. Through log V_0, 29 rows in
+    in fluidisation the intercepts lie below log V_0 on average. Through log V_0, 29 rows in
     17 clusters give alpha = +1.095 [+0.83, +1.50]; with a free offset +0.85
     [+0.50, +1.39]. This is a refit and not independent evidence, because eq. (41)
     was read off Fig. 21 and Fig. 21 was plotted from these intercept columns.
@@ -91,7 +91,7 @@ validation:
     that its lines start at "approximately log V_0", so the split is no evidence
     against the linear form. On the d/D range the two data sets share, 4.08e-3 to
     0.037, alpha is +2.27 [+1.26, +3.52] through log V_0 and +3.09 with a free offset; the
-    second interval starts at 0.94 and contains 1
+    second interval starts just below 1 (0.94 in this run) and only just contains it
   - >
     the paired form of the wall test removes V_0 by subtracting the two columns'
     intercepts. The intercept in the 1.5 in. column is lower on all 12
@@ -157,7 +157,7 @@ validation:
     hexagonal prisms, -45.6 % for the 1/8 x 1/4 in. cylinder. Table V's d_s
     column is the one column of the paper that is ILLEGIBLE at 600 dpi, but the
     nominal sizes in its Shape column settle the matter: they reproduce the
-    printed d_p within 0.1 % and d_s within 1.0 % and give K = 0.387 for the
+    printed d_p within 0.1 %; the blotted d_s column, read with these sizes as support, agrees within 1.0 %, and they give K = 0.387 for the
     1/8 x 1/4 in. cylinder (printed 0.71), 0.486 for the prisms (0.564) and 0.547
     for the 1/4 in. cylinders (0.517). With these K eq. (42) is out by 4.1 % rms
     instead of 1.6 %. Heywood, in the printed discussion (page S99), gives 0.696, the
@@ -243,7 +243,7 @@ adds: >
   THE TWO WALL LAWS TESTED ON THE AUTHORS' OWN NUMBERS, WITH THE RESULT THAT THEY
   ARE NOT DECIDED. Whether alpha is 0 or 1 in sedimentation depends on whether the
   line is forced through the calculated log V_0: Table I gives -0.24 through it and
-  +0.93 with one free offset. In fluidisation the intercepts lie below log V_0, but
+  +0.93 with one free offset. In fluidisation the intercepts lie below log V_0 on average, but
   the 12 pairs run in both columns are described better by a constant difference
   than by one proportional to d/D, and for the non-spherical particles of Table V
   eq. (41) makes V_i worse.
@@ -267,7 +267,7 @@ agreement: >
   NOT EXPERIMENTALLY VALIDATED and does not claim to be. Eqs. (33)-(39) were
   fitted to the very slopes they are compared against, so the 1.20 % mean over 58
   rows is a fit residual. There is no hold-out set in this paper: the only rows
-  the authors exclude, the two oils at high d/D, lie beyond the correlation's own
+  the authors exclude, those in oil R.O. I at high d/D, lie beyond the correlation's own
   stated d/D limit.
 
   The numbers that can fail and do not: Tables VI and VII close to 0.635 % worst on
@@ -338,7 +338,7 @@ caveats: >
   straight line in log-log over whatever range each run covered, and the tables
   record only its slope and intercept. The lowest printed abscissa tick on any of
   those figures is log eps = -0.48 (Fig. 16) - A PRINTED AXIS LABEL, NOT A DIGITISED
-  COORDINATE - and the points of that figure leave the straight line before it. Everything the pymrm section does below that
+  COORDINATE - and the points of that figure leave the straight line before they reach it. Everything the pymrm section does below that
   voidage, which is the whole basal sediment, is outside the correlation's
   measured range and is labelled so.
 
@@ -366,9 +366,8 @@ caveats: >
   1952, 166), named for orientation and not consulted. What is theirs
   is F(phi).
 
-  Nothing is digitised. No figure point was read, and the only figure-derived
-  quantities anywhere on the page are printed axis tick labels, quoted as printed
-  text. The PDF text layer of this pre-1980 scan renders eq. (1) as "F = 317 pVd"
+  Nothing is digitised. No coordinate was read off a figure: the figure-derived
+  content is one printed axis tick label and two descriptions in words, of Figs. 16 and 20. The PDF text layer of this pre-1980 scan renders eq. (1) as "F = 317 pVd"
   and was not used for any number; every value was read visually off 600 dpi
   renders, and every exponent whose glyph was not decisive was settled from
   printed arithmetic in the same row, not by inference.

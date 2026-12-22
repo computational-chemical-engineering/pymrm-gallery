@@ -539,7 +539,7 @@ models:
       -1.77 to +0.16) when the line is forced through the calculated log V_0 and
       +0.93 (+0.29 to +2.37) with one free offset, and Table II's intercept column
       repeats its own log10 V_0 column. In fluidisation the intercepts do lie below
-      log V_0, but the 12 particle/liquid pairs run in two columns are described
+      log V_0 on average, but the 12 particle/liquid pairs run in two columns are described
       better by a constant difference than by one proportional to d/D. The wall term is
       for fluidised spheres only: on the six non-spherical particles of Table V it
       makes V_i worse. Two arithmetic findings on top: the
