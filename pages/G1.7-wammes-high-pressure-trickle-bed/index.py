@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "High-pressure trickle-bed hydrodynamics"
-# description: "Two coupled correlations, a pressure gradient that needs the hold-up and a hold-up that needs the pressure gradient, solved as a pair: 2.9 % mean deviation on the hold-ups and 10 % on the pressure gradients of the experiments they were fitted to, at up to 7.5 MPa."
+# description: "Two coupled correlations, a pressure gradient that needs the hold-up and a hold-up that needs the pressure gradient, solved as a pair: 2.9 % mean deviation on the hold-ups and 10 % on the pressure gradients of the paper's own figures, at up to 6.3 MPa."
 # categories: [sec:G, struct:S3, tier:T1, data:tier4, phase:gas-liquid-solid]
 # date: 2026-07-31
 # ---
@@ -36,9 +36,10 @@
 # 10.4 kg/m³ the measured hold-up rises by 9.2 % and the predicted one by 13.1 %;
 # that is the size of the gas effect, not a test of density against pressure. The
 # comparison covers trickle flow of water or ethanol over packings of about 3 mm at
-# up to 7.5 MPa, and its points belong to the experiments the correlations were
-# fitted to. It therefore checks the printed equations and constants, not how well
-# they predict another bed.**
+# up to 6.3 MPa, with points from the same experiments as the correlations, although
+# 11 of the 20 pressure gradients lie below the gas Reynolds number of 200 at which
+# the printed fitting range of their correlation starts. It therefore checks the
+# printed equations and constants, not how well they predict another bed.**
 #
 # Industrial trickle-bed reactors operate at pressures of up to 20 to 30 MPa; until
 # this work, essentially every published hydrodynamic correlation had been measured at
@@ -134,8 +135,10 @@ R_GAS = 8.314
 # (Wammes, Mechielsen and Westerterp) treats the atmospheric limit; it is needed
 # only for the zero-gas-flow limit, whose exponent the CET text quotes. Eq. (5) and
 # the force balances behind both correlations come from the paper's reference [11],
-# Wammes, Middelkamp, Huisman, de Baas and Westerterp, *AIChE J.* **37** (1991)
-# 1849–1862, [doi:10.1002/aic.690371210](https://doi.org/10.1002/aic.690371210). It
+# printed there as Wammes, Middelkamp and Westerterp, "submitted to AIChE J."; the
+# article that appeared is Wammes, Middelkamp, Huisman, de Baas and Westerterp,
+# *AIChE J.* **37** (1991) 1849–1862,
+# [doi:10.1002/aic.690371210](https://doi.org/10.1002/aic.690371210). It
 # was not consulted here beyond its abstract; it is the place to look for the
 # porosity of the tall bed.
 
@@ -304,8 +307,10 @@ print(f"residual hold-up beta_r = 0.06/eps: {EPS_BR / EPS_C:.3f} (cylinders), "
 # the figure carries no per-point label, so eight rows stay `ambiguous` and the
 # consequence is measured below.
 #
-# These are the same experiments the correlations were fitted to (220 hold-up
-# runs; this is a subset that made it into the figures). So, exactly as on the
+# These points come from the same experiments as the correlations (220 hold-up
+# runs; this is a subset that made it into the figures). For 11 of the 20 Fig. 6
+# points $Re_g$ is below the range printed for the fit of Eq. (8) (check 8), and the
+# paper does not say whether they were used in it. So, exactly as on the
 # `F1.4` page: agreement below tests that the correlations, as printed, describe
 # their own data through our transcription and our closure of the coupled system.
 # It is a reproduction test with experimental data, not independent
@@ -729,7 +734,7 @@ print(f"   Re_g below 200 ({RG6['n_below']} pts, down to {RG6['min']:.1f}): mean
       f"{RG6['n_above']} above 5000 (largest {RG6['max']:.0f})")
 print(f"   the range is read as printed. Applied to the group inside Eq. (8) it would hold "
       f"{RG7_EQ8['inside'].sum()} of the 16")
-print(f"      and {RG6_EQ8['inside'].sum()} of the 20 points instead; the paper does not say more")
+print(f"      and {RG6_EQ8['inside'].sum()} of the 20 points instead; the symbol list (p. 413) defines Re_g on R_h as well")
 print(f"   note: {N_HI} high-density point{'s' if N_HI != 1 else ''} "
       f"sit{'' if N_HI != 1 else 's'} above Eq. 9's fitted "
       f"dP/rho_l gL <= 16 (max {sol6['dP_grav'].max():.1f}); there the co-predicted")
@@ -876,8 +881,8 @@ print("      and it cannot explain the bias: it points the wrong way.")
 # apparatus 52.2 kg/m³ must be nitrogen; 10.4 kg/m³ is either nitrogen or helium, at
 # the pressures printed below. In both cases the pressure changes with the
 # density, so this pair measures the size of the gas effect. It cannot separate
-# density from pressure. That separation is the paper's Fig. 2, where helium at
-# 7.0 MPa and nitrogen at 1.0 MPa share one transition line.
+# density from pressure. The paper separates the two in its Fig. 2, for the
+# trickle-to-pulse transition: helium at 7.0 MPa and nitrogen at 1.0 MPa share one line.
 #
 # The model routes the entire effect through $\Delta P$ in Eq. (9), since $\rho_g$
 # appears nowhere else in it: at higher $\rho_g$ the pressure gradient grows, the
@@ -1003,6 +1008,7 @@ claims.value("holdup_mean_abs_dev", np.abs(dev7).mean())
 claims.value("holdup_bias", dev7.mean())
 claims.value("holdup_worst_abs_dev", np.abs(dev7).max())
 claims.value("pgrad_mean_abs_dev", np.abs(dev6).mean())
+claims.value("fig6_max_n2_pressure_mpa", pgrad.rho_g_kg_m3.max() / N2[0] / 10, note="nitrogen, Table 2")
 claims.value("pgrad_bias", dev6.mean())
 claims.value("pgrad_worst_abs_dev", np.abs(dev6).max())
 claims.value("pgrad_inrange_mean_abs_dev", np.abs(dev6[INR]).mean())
@@ -1122,6 +1128,7 @@ claims.says("21", "as_alt_coupled_rise_min_pct")
 claims.says("41", "as_alt_coupled_rise_max_pct")
 claims.says("2.9 %", "holdup_mean_abs_dev")                  # What pymrm adds
 claims.says("10 %", "pgrad_mean_abs_dev")
+claims.says("6.3", "fig6_max_n2_pressure_mpa")
 claims.says("9.2", "gas_density_shift_meas_pct")
 claims.says("13.1", "gas_density_shift_model_pct")
 claims.says("1.4", "gas_density_overprediction")
@@ -1289,6 +1296,7 @@ brk(ROW, "gas_flip_dpl_change_max", _fm)
 ROW = "N2 density coefficient 1.25 per bar instead of 1.15"
 _t2 = table2_checks(dict(P, n2_density_per_bar=1.25))
 brk(ROW, "gas_side_limit_n2_bar", 18.0 / 1.25)
+brk(ROW, "fig6_max_n2_pressure_mpa", pgrad.rho_g_kg_m3.max() / 1.25 / 10)
 brk(ROW, "table2_n2_density_relerr", _t2["rho_relerr_n2"])
 brk(ROW, "he_n2_density_coeff_ratio", _t2["he_n2_ratio"])
 brk(ROW, "he70_n2_10_equiv_relerr", _t2["equiv_relerr"])

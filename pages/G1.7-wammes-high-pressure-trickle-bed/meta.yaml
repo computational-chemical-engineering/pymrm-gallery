@@ -68,8 +68,9 @@ agreement: >
   not fits - the page keeps the printed 0.39, 3.0 mm and 155 and says so.
 
 caveats: >
-  The measured points are the same experiments the correlations were fitted to,
-  so this is a reproduction test on the correlations' own data - it validates
+  The measured points come from the same experiments as the correlations (11 of the
+  20 pressure gradients lie below the Re_g range printed for the fit of Eq. (8), and
+  the paper does not say whether they were used), so this is a reproduction test on the correlations' own data - it validates
   the transcription, the closure and the printed constants, not the
   correlations' predictive power on new systems. Both figures are digitised
   (tier 4); the maintainer reviewed both numbered overlays on 2026-08-02 and

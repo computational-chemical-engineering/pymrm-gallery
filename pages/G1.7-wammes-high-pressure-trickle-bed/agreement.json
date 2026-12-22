@@ -29,6 +29,12 @@
       "value": 0.10382952368723761,
       "rtol": 0.05
     },
+    "fig6_max_n2_pressure_mpa": {
+      "kind": "value",
+      "value": 6.342521739130435,
+      "rtol": 0.05,
+      "note": "nitrogen, Table 2"
+    },
     "pgrad_bias": {
       "kind": "value",
       "value": 0.10318721216388585,
@@ -533,6 +539,9 @@
     "pgrad_mean_abs_dev": [
       "10 %"
     ],
+    "fig6_max_n2_pressure_mpa": [
+      "6.3"
+    ],
     "gas_density_shift_meas_pct": [
       "9.2"
     ],
@@ -801,6 +810,9 @@
       "He viscosity at 100 bar 0.025 mPa s instead of 0.020"
     ],
     "gas_side_limit_n2_bar": [
+      "N2 density coefficient 1.25 per bar instead of 1.15"
+    ],
+    "fig6_max_n2_pressure_mpa": [
       "N2 density coefficient 1.25 per bar instead of 1.15"
     ],
     "table2_n2_density_relerr": [

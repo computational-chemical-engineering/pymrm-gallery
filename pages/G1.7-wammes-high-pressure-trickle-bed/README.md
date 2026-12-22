@@ -4,10 +4,10 @@ Wammes, W. J. A. and Westerterp, K. R., *Hydrodynamics in a pressurized
 cocurrent gas–liquid trickle-bed reactor*, Chemical Engineering & Technology
 **14**(6) 406–413 (1991), doi:10.1002/ceat.270140608 (open access via the
 University of Twente repository). The atmospheric companion study is Wammes,
-Mechielsen and Westerterp, Chem. Eng. Sci. 46 (1991) 409–417. The force balances
-behind the correlations are from Wammes, Middelkamp, Huisman, de Baas and
-Westerterp, AIChE J. 37 (1991) 1849–1862, doi:10.1002/aic.690371210 (abstract
-only consulted). The CET paper prints the correlations and is the one built here.
+Mechielsen and Westerterp, Chem. Eng. Sci. 46 (1991) 409–417. The paper takes the force
+balances behind the correlations from a manuscript "submitted to AIChE J.", which
+appeared as Wammes, Middelkamp, Huisman, de Baas and Westerterp, AIChE J. 37 (1991)
+1849–1862, doi:10.1002/aic.690371210 (abstract only consulted). The CET paper prints the correlations and is the one built here.
 
 ## Finding
 
@@ -21,10 +21,12 @@ When the gas density falls from `52.2` to `10.4 kg/m³` the measured hold-up ris
 by 9.2 <!-- claim: gas_density_shift_meas_pct --> % and the predicted one by
 13.1 <!-- claim: gas_density_shift_model_pct --> %; that is the size of the gas
 effect, not a test of density against pressure. The comparison covers trickle
-flow of water or ethanol over packings of about `3 mm` at up to `7.5 MPa`, and its
-points belong to the experiments the correlations were fitted to. It therefore
-checks the printed equations and constants, not how well they predict another
-bed.**
+flow of water or ethanol over packings of about `3 mm` at up to
+6.3 <!-- claim: fig6_max_n2_pressure_mpa --> MPa, with points from the same experiments
+as the correlations, although 11 <!-- claim: fig6_n_re_g_below_200 --> of the 20 pressure
+gradients lie below the gas Reynolds number of `200` at which the printed fitting range
+of their correlation starts. It therefore checks the printed equations and constants, not
+how well they predict another bed.**
 
 The page closes the paper's two mutually dependent correlations, pressure
 gradient (Eq. 8, containing the hold-up) and dynamic hold-up (Eq. 9, containing
@@ -112,6 +114,10 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest -q pages/G1.7-wammes-high-p
   not quite the whole of the density effect". The pair shows the size of the gas
   effect on the hold-up. It cannot show whether density or pressure causes it,
   because the pressure changes with the density; that evidence is the paper's
-  Fig. 2. The gap of 3.5 <!-- claim: gas_density_ratio_discrepancy_pct --> % on
+  Fig. 2, for the transition to pulse flow. The gap of 3.5 <!-- claim: gas_density_ratio_discrepancy_pct --> % on
   the ratio is inside the reproducibility of the hold-ups and is no evidence for a
   further density effect.
+- 2026-12-22: said of the measured points "These are the same experiments the
+  correlations were fitted to". They come from the same experiments, but
+  11 <!-- claim: fig6_n_re_g_below_200 --> of the 20 pressure gradients lie below the
+  printed fitting range of Eq. (8), and the paper does not say whether they were used.
