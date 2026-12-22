@@ -28,6 +28,8 @@ rate, rate_second_order
     its Richardson extrapolation in the step.
 lam_eq16, eq15
     The instantaneous-reaction closed form (eqs. 15 and 16).
+e21_decoursey
+    DeCoursey's (1974) explicit approximation to the second-order enhancement factor.
 """
 
 from __future__ import annotations
@@ -42,7 +44,7 @@ from pymrm import (compute_boundary_values, construct_coefficient_matrix,
                    construct_div, construct_grad, newton)
 
 __all__ = ["Element", "TwoSpeciesElement", "age_average", "rate",
-           "rate_second_order", "lam_eq16", "eq15", "stretched_faces"]
+           "rate_second_order", "lam_eq16", "eq15", "e21_decoursey", "stretched_faces"]
 
 
 def stretched_faces(depth, n_x, stretch):
@@ -495,3 +497,28 @@ def eq15(cstar, c0p, D, Dp, s, swap=False):
     """
     lam = lam_eq16(cstar, c0p, D, Dp, swap)
     return cstar * np.sqrt(D * s) / erf(lam), lam
+
+
+def e21_decoursey(M, Ea, q_power=2):
+    """Enhancement factor of DeCoursey (Chem. Eng. Sci. 29, 1867, 1974), Eq. 21.
+
+    ``E = -M/(2(Ea-1)) + sqrt(M^2/(4(Ea-1)^2) + Ea M/(Ea-1) + 1)``, his explicit
+    approximation for a second-order reaction under Danckwerts surface renewal.
+
+    Parameters
+    ----------
+    M : float
+        ``r' c_o' / s``.
+    Ea : float
+        Enhancement factor of the instantaneous reaction, ``1 + c_o'/c*`` for
+        equal diffusivities (Danckwerts' eq. 17).
+    q_power : int, optional
+        Power of ``Ea - 1`` under ``M^2/4``: 2 as printed, 1 is a transcription
+        defect for the break table.
+
+    Returns
+    -------
+    float
+    """
+    q = Ea - 1
+    return -M / (2 * q) + np.sqrt(M**2 / (4 * q**q_power) + Ea * M / q + 1)
