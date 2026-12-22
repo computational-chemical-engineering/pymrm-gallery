@@ -1,0 +1,52 @@
+dataset_id: refit-scores
+title: "One input of the model at a time times a free factor: best score on Table 2, independent route"
+status: complete
+
+source:
+  authors: ["Bunimovich, G. A.", "Vernikovskaya, N. V.", "Strots, V. O.", "Balzhinimaev, B. S.", "Matros, Yu. Sh."]
+  year: 1995
+  title: "SO2 oxidation in a reverse-flow reactor: influence of a vanadium catalyst dynamic properties"
+  container: "Chemical Engineering Science 50(4), 565-580, Table 1 (inputs) and Table 2 (scores)"
+  doi: 10.1016/0009-2509(94)00443-U
+  access: "The equations and constants are those of the paper; the values are computed, not read from it."
+  licence: "computed values (no text, figure or page image reproduced)"
+
+acquisition:
+  method: computed by a second route, not by the page
+  tool: "plan agent's script d310_check_values.py --refit (numpy and scipy: nodes along the gas flow, trapezoidal rule in space, one 5 x 5 Newton solve per node, SDIRK2 in time; no pymrm, no page code), 121 nodes"
+  operator: "Claude Opus 5.6 (assisted), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "121 nodes: the maximum temperature is about 4 K above that of 201 nodes"
+
+columns:
+  - {name: input, unit: "-", description: "input of Table 1 that is multiplied"}
+  - {name: factor, unit: "-", description: "factor on the input, the printed constants otherwise"}
+  - {name: range, unit: "-", description: "first: best factor found between 1/8 and 8; extended: a factor beyond that range; none: no factor"}
+  - {name: rms_X_points, unit: "points", description: "rms gap to Table 2, conversion, seven variants"}
+  - {name: rms_T_K, unit: "K", description: "rms gap to Table 2, maximum temperature, seven variants"}
+  - {name: X1_pct, unit: "%", description: "conversion, variant 1"}
+  - {name: X2_pct, unit: "%", description: "conversion, variant 2"}
+  - {name: X3_pct, unit: "%", description: "conversion, variant 3"}
+  - {name: X4_pct, unit: "%", description: "conversion, variant 4"}
+  - {name: X5_pct, unit: "%", description: "conversion, variant 5"}
+  - {name: X6_pct, unit: "%", description: "conversion, variant 6"}
+  - {name: X7_pct, unit: "%", description: "conversion, variant 7"}
+  - {name: T1_C, unit: "C", description: "maximum temperature, variant 1"}
+  - {name: T2_C, unit: "C", description: "maximum temperature, variant 2"}
+  - {name: T3_C, unit: "C", description: "maximum temperature, variant 3"}
+  - {name: T4_C, unit: "C", description: "maximum temperature, variant 4"}
+  - {name: T5_C, unit: "C", description: "maximum temperature, variant 5"}
+  - {name: T6_C, unit: "C", description: "maximum temperature, variant 6"}
+  - {name: T7_C, unit: "C", description: "maximum temperature, variant 7"}
+
+notes: >
+  In the first range the factor was searched on variants 1, 2 and 5 and scored on all seven. k1, k4, k-1, k-3 and k-4 end at an
+  edge of that range, so the rate constants were evaluated beyond it as well; 24.3 is the factor on one reverse constant that
+  restores the equilibrium constant. On 201 nodes k-1 times 24.3 scores 1.77 points and 18.1 K, times 32 it scores 0.85 and 19.2.
+  In the extended rows of k1, k2, k3, k4 and k-4 some nodes did not converge; those lines are indicative too. k-2 times 24.3 and 40
+  and k2 times 0.025 did not reach a repeating cycle and are left out.
+  The row "all constants at 420 C" reads the printed values at 693.15 K instead of 770 K. In five rows of the first range the cycle did not converge: k4 times 0.125,
+  k-4 times 8, H3 times 5.93, beta0 times 1.65 and CsRhos times 0.449. The temperature profile still changed by 1.8, 1.1, 6.1, 1.5 and 0.49 K
+  from one half-cycle to the next (limit 0.05 K), and some nodes did not converge; those scores are indicative. H3, beta0 and CsRhos have no
+  converged row at their best factor, so they are not ruled out.
+  Pairs of inputs were not refitted.
