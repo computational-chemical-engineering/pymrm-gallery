@@ -36,14 +36,15 @@
 # paper, recovers the electrolyte conductivity the paper does not print, and tests
 # the result against the paper's own simulated curves and stated numbers.
 #
-# **Solved from the printed equations, with a constant conductivity recovered from the
-# paper's own dimensionless groups and nothing fitted, the model follows the paper's four
-# discharge curves with a mean absolute deviation of 25.5 mV. It loses too much voltage on
+# **Solved with a constant conductivity recovered from the paper's own dimensionless
+# groups, with twice the printed concentration term in the potential equation (Eq. 5),
+# which thermodynamics requires for this salt, and with the porosity exponent that the
+# paper's own figures select, the model follows the paper's four discharge curves with a
+# mean absolute deviation of 25.5 mV; no parameter value is fitted. It loses too much voltage on
 # discharge and on charge, and at the same current density about 3 times as much on charge.
 # The cause is not identified: a doubled conductivity (8.5 mV) and a tenfold exchange
 # current density at the lithium (7.7 mV) fit the discharge curves about equally well, and the paper's
-# numbers allow neither. Eq. 5 as the paper prints it, with half the concentration term
-# that thermodynamics requires for this salt, comes closer on discharge and on charge, so
+# printed values exclude both. Eq. 5 as printed comes closer on discharge and on charge, so
 # the published curves may have been computed with it. Those curves are simulations, so
 # none of this is a test against experiment.**
 
@@ -476,9 +477,10 @@ print(f"face fluxes from the operators: i2 = {_i2[0]:.12g}, {_i2[-1]:.3g} A/m2;"
 #
 # Four discharge currents and one charge, from the same initial state the caption
 # specifies: the solid at 1 % of its maximum concentration for discharge, and a
-# uniform utilisation for charge. Nothing here is fitted: the only input that did
+# uniform utilisation for charge. No parameter value is fitted: the only one that did
 # not come off the printed page is $\kappa$, and that came from the paper's own
-# Eq. 28. A discharge march ends below 1.55 V, at $u$ = 0.9995, or where the
+# Eq. 28. The factor in Eq. 5 and the porosity exponent in the salt flux are the
+# choices that *Validation* 4 and 4b test. A discharge march ends below 1.55 V, at $u$ = 0.9995, or where the
 # electrolyte is exhausted: there the potential falls faster than steps 64 times
 # shorter can follow, and the march records the failed solve and the smallest salt
 # concentration instead of raising.
@@ -674,12 +676,13 @@ display(Markdown(
     f"tenfold exchange current density at the lithium to {ALT['alt_i01_x10_mad_mV']:.1f} mV. The "
     f"curves do not separate the two, the charge bias stays at "
     f"{ALT['alt_kappa_x2_charge_bias_mV']:.1f} and {ALT['alt_i01_x10_charge_bias_mV']:.1f} mV, "
-    f"and the paper's numbers allow neither: its two routes to $\\kappa$ differ by only "
+    f"and the paper's printed values exclude both: its two routes to $\\kappa$ differ by only "
     f"{KAP['kappa_route_spread_pct']:.0f} %, and Table II prints $i_{{0,1}}$.\n\n"
     f"The missing $\\kappa(c)$ does not explain the deviation either. The paper places the "
     f"conductivity maximum near the initial concentration, where $\\kappa$ was recovered, so its "
-    f"$\\kappa(c)$ is lower elsewhere and would raise the ohmic loss of this model. The factor in "
-    f"Eq. 5 moves the discharge and charge curves too; *Validation* 4b measures it."))
+    f"$\\kappa(c)$ is lower elsewhere and, with the factor 2 in Eq. 5, would raise the ohmic loss "
+    f"of a model that is already too polarised. With the printed factor, whose crossings come late "
+    f"(*Validation* 4b), it would act in the right direction. Neither is computed here."))
 
 # %% [markdown]
 # ### The porosity optimisation the paper reports as one sentence
@@ -859,12 +862,15 @@ claims.bound("wall_flux_identity_gap", WG, max=1e-10, basis="identity",
 # $t^0_+$ held at its initial value, where the analytical solution is exact apart
 # from the finite separator, shows what is left.
 #
-# The Fig. 4 column is this page's reading of the paper's Figure 4, by eye, to the
-# nearest 5 mol/m³; no CSV holds it.
+# The Fig. 4 column is this page's reading of the paper's Figure 4 at 600 ppi, each
+# curve extended over the width of the axis line, to about 2 mol/m³; no CSV holds it.
+# The model counts as different beyond 5 mol/m³. That count is fragile, so the output
+# also gives it for the readings rounded to the nearest 5 mol/m³ and for all of them
+# shifted by their 2 mol/m³ error.
 
 # %%
 TIMES = [1.0, 2.0, 5.0, 10.0, 20.0]
-FIG4_READ = {1.0: 1020, 2.0: 1045, 5.0: 1075, 10.0: 1110, 20.0: 1150}   # by eye, +-5 mol/m3
+FIG4_READ = {1.0: 1023.5, 2.0: 1044, 5.0: 1074, 10.0: 1113, 20.0: 1155}   # +-2 mol/m3; the test uses 5
 
 
 def short_time(P=P, kappa=KAPPA, refine=16, n_s=48, n_c=96, **kw):
@@ -898,7 +904,7 @@ print(f"{'t/s':>6}{'face':>10}{'1st cell':>10}{'analytic':>10}{'face-ana':>10}"
 for k, t in enumerate(TIMES):
     print(f"{t:>6.0f}{SH['_face'][k]:>10.1f}{SH['_first'][k]:>10.1f}{SH['_ana'][k]:>10.1f}"
           f"{SH['_face'][k] - SH['_ana'][k]:>10.2f}{CTRL['_face'][k] - CTRL['_ana'][k]:>10.2f}"
-          f"{SH['_fig4'][k]:>8d}")
+          f"{SH['_fig4'][k]:>8.0f}")
 print(f"\nmean |face - analytic| over the five times: {SH['short_time_face_dev_mean']:.2f} mol/m3"
       f" (production steps: {SH1['short_time_face_dev_mean']:.2f})")
 print(f"the first cell centre sits {SH['short_time_first_cell_offset_mean']:.1f} mol/m3 below the face"
@@ -909,9 +915,13 @@ print(f"control with constant t0+: largest |face - analytic| up to 10 s "
       f"{abs(CTRL['short_time_face_dev_20s']):.2f}")
 n_fig4 = claims.count("fig4_beyond_reading_count", np.abs(SH["_face"] - SH["_fig4"]), 5.0,
                       min_margin=0.05, note="times at which the model differs from the Fig. 4 "
-                                            "read by more than its 5 mol/m3 resolution")
+                                            "read by more than 5 mol/m3")
 print(f"model against the Fig. 4 read: largest difference {SH['fig4_dev_max']:.1f} mol/m3, "
-      f"beyond the 5 mol/m3 reading at {n_fig4} of {len(TIMES)} times")
+      f"more than 5 mol/m3 at {n_fig4} of {len(TIMES)} times")
+_beyond = lambda read: int(np.sum(np.abs(SH["_face"] - read) > 5.0))
+print(f"that count is {_beyond(5 * np.round(SH['_fig4'] / 5))} with the readings rounded to the nearest 5, and "
+      f"{_beyond(SH['_fig4'] + 2)} or {_beyond(SH['_fig4'] - 2)} with all of them 2 mol/m3 higher or lower; "
+      f"at 1 s the difference is {abs(SH['_face'][0] - SH['_fig4'][0]):.1f}")
 for k in ("short_time_face_dev_mean", "short_time_face_dev_20s",
           "short_time_first_cell_offset_mean", "fig4_dev_max"):
     claims.value(k, SH[k], unit="mol/m3")

@@ -4,16 +4,17 @@ The 1993 pseudo-two-dimensional cell model that every physics-based lithium-ion
 battery model descends from, rebuilt in pymrm from the paper, including the one
 transport property the paper never prints.
 
-**Solved from the printed equations, with a constant conductivity recovered from
-the paper's own dimensionless groups and nothing fitted, the model follows the
-paper's four discharge curves with a mean absolute deviation of 25.5 <!-- claim: discharge_pooled_mad_mV -->
-mV. It loses too much voltage on discharge and on charge, and at the same current
+**Solved with a constant conductivity recovered from the paper's own dimensionless
+groups, with twice the printed concentration term in the potential equation (Eq. 5),
+which thermodynamics requires for this salt, and with the porosity exponent that
+the paper's own figures select, the model follows the paper's four discharge curves
+with a mean absolute deviation of 25.5 <!-- claim: discharge_pooled_mad_mV -->
+mV; no parameter value is fitted. It loses too much voltage on discharge and on charge, and at the same current
 density about 3 <!-- claim: charge_to_discharge_bias_I10 --> times as much on charge. The cause is not
 identified: a doubled conductivity (8.5 <!-- claim: alt_kappa_x2_mad_mV --> mV) and a tenfold
 exchange current density at the lithium (7.7 <!-- claim: alt_i01_x10_mad_mV --> mV) fit the
-discharge curves about equally well, and the paper's numbers allow neither. Eq. 5 as the
-paper prints it, with half the concentration term that thermodynamics requires
-for this salt, comes closer on discharge and on charge, so the published curves
+discharge curves about equally well, and the paper's printed values exclude both.
+Eq. 5 as printed comes closer on discharge and on charge, so the published curves
 may have been computed with it. Those curves are simulations, so none of this is
 a test against experiment.**
 
@@ -93,8 +94,9 @@ It is recovered by inverting the paper's own Eqs. 28 and 29, which contain
 κ_eff = 7.97e-3 <!-- claim: kappa_eff_from_eq28 --> and 6.72e-3 <!-- claim: kappa_eff_from_eq29 --> S/m, 18.7 <!-- claim: kappa_route_spread_pct -->
 % apart, and both put σ/κ at the paper's order of magnitude. What cannot be
 recovered is the *concentration dependence*. The paper places the conductivity
-maximum near the initial concentration, so its κ(*c*) would increase the
-polarisation, not remove the deviation.
+maximum near the initial concentration, so with the factor 2 its κ(*c*) would
+increase the polarisation, not remove the deviation; with the printed factor, whose
+crossings are late, it would act in the right direction. Neither is computed here.
 
 ## The deviation has no identified cause
 
@@ -127,7 +129,8 @@ of the three curves drawn that far.
    against 65.1 <!-- claim: mad_charge_mV --> mV), and a utilisation at a porosity of `0.60` of
    0.966 <!-- claim: nu1_u_at_porosity_060 --> against 0.928 <!-- claim: u_at_porosity_060 -->, where the paper
    states `0.97`. Against it: it puts the `1.9 V` crossings late, by
-   0.026 <!-- claim: nu1_u19_bias --> on average, and the `1.7 V` cutoff at
+   0.026 <!-- claim: nu1_u19_bias --> on average (the factor 2 puts them early by
+   0.023 <!-- claim: u19_shortfall_mean -->), and the `1.7 V` cutoff at
    0.892 <!-- claim: nu1_u_at_cutoff_I10 -->, where the paper states `0.84` and the corrected form
    gives 0.831 <!-- claim: u_at_cutoff_I10 -->. The two bracket the published `1.9 V` crossings at
    every discharge current; on charge both are over-polarised, the printed version
@@ -150,14 +153,18 @@ within the flatness of the maximum, with the loss above the optimum the larger a
   potential", and the constant conductivity as the likely reason. The sign excludes only the
   open-circuit potential. The bias at the same current density is 3.0 <!-- claim: charge_to_discharge_bias_I10 -->
   times as large on charge, which no single series resistance gives, and a κ(*c*)
-  with its maximum near the initial concentration would increase the deviation. No
+  with its maximum near the initial concentration would increase the deviation with
+  the factor 2 in Eq. 5 that the page uses. No
   cause is identified.
 - 2026-12-22: printed the salt flux with the coefficient "\epsilon D_{\rm eff}", as if it
   were Table I's. Table I prints `εD`, and the equation solved on the page has
   `D_eff = Dε^0.5` with no further `ε`. The computed results always had this form.
-- 2026-12-22: took the 10 s curve of Fig. 4 to start at `1100 mol/m³`. It meets the axis
-  at `1110` to `1113 mol/m³`, where the model agrees with it, so the model is beyond
-  the reading at 3 <!-- claim: fig4_beyond_reading_count --> of the five times.
+- 2026-12-22: read the 10 s and 20 s curves of Fig. 4 at the lithium face as `1100` and
+  `1150 mol/m³`. Read at 600 ppi and extended over the axis line they meet it at `1113` and
+  `1155 mol/m³` (error `2`), and the model lies within `5 mol/m³` of both. The count of times
+  beyond `5 mol/m³`, given as 4, is 3 <!-- claim: fig4_beyond_reading_count --> of five, and it is
+  fragile: 2 or 3 for readings that agree within their error. Only the difference at
+  `1 s` is clear of it.
 - 2026-12-22: gave the matrix ohmic drop added to the cell potential as
   "$I\delta_c/2\sigma$". For a uniform reaction, averaged over the electrode, it is
   `Iδ_c/3σ`. The difference is tens of nanovolts at the matrix conductivity of
@@ -171,8 +178,7 @@ within the flatness of the maximum, with the loss above the optimum the larger a
   concentration dependence of `t0+`.
 - 2026-11-04: listed the paper's side of the short-time comparison as "Fig. 4 to ±5",
   a hand read's precision, as if model and figure agreed to it. The model's face
-  value differs from that read by up to 15.7 <!-- claim: fig4_dev_max --> mol/m³,
-  beyond the reading at 3 <!-- claim: fig4_beyond_reading_count --> of the five times.
+  value differs from the figure by up to 12.2 <!-- claim: fig4_dev_max --> mol/m³, at `1 s`.
 - 2026-11-04: said "The porosity optimum is found at 0.60, exactly where the paper
   puts it". That was the largest node of a scan in steps of `0.05`; the maximum,
   refined by a bounded maximisation, is at 0.591 <!-- claim: porosity_optimum -->.

@@ -278,9 +278,9 @@
     "fig4_beyond_reading_count": {
       "kind": "exact",
       "value": 3,
-      "margin": 0.06228022237573896,
+      "margin": 0.13771977762426105,
       "min_margin": 0.05,
-      "note": "times at which the model differs from the Fig. 4 read by more than its 5 mol/m3 resolution"
+      "note": "times at which the model differs from the Fig. 4 read by more than 5 mol/m3"
     },
     "short_time_face_dev_mean": {
       "kind": "value",
@@ -302,7 +302,7 @@
     },
     "fig4_dev_max": {
       "kind": "value",
-      "value": 15.685945113143589,
+      "value": 12.185945113143589,
       "rtol": 0.05,
       "unit": "mol/m3"
     },
