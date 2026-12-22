@@ -3617,9 +3617,10 @@ models:
       digitised yields of a lignite and a bituminous coal. Refits to both coals with very different low-temperature
       yields all lie closer to these yields than the printed set. They agree on the yield at 1e5 K/s, differ by about
       0.099 <!-- claim: c11_mid_spread --> at 1e4 K/s, the lowest rate of the paper, and by more in an extrapolation
-      below it. The consecutive scheme of the printed discussion, with a second yield of 1, fits Fig. 6 somewhat better,
-      but this advantage goes when two long-hold symbols of Fig. 2 are counted. A sphere with radial conduction gives
-      the particle size above which the yield falls.
+      below it. The consecutive scheme of the printed discussion, with four constants fitted on each side and a second
+      yield of 1, fits Fig. 6 somewhat better; this advantage nearly goes when two long-hold symbols of Fig. 2 are
+      counted, but not when both yields are fitted too (six constants each). A sphere with radial conduction gives the
+      particle size above which the yield falls by 0.01.
     section: B
     status: planned
     tier: T1

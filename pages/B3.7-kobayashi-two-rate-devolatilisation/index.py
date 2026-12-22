@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Kobayashi, Howard and Sarofim (1977): two competing rates of coal devolatilization, and what their data fix"
-# description: "Two competing reactions with six printed constants return the calculated curves of the paper. Refits with very different constants describe the measured yields better; they agree on fast heating, differ by 0.10 at the slowest measured rate and by more below it."
+# description: "Two competing reactions with six printed constants and one fitted heating time per curve return the calculated curves of the paper. Four-constant refits with very different constants describe the measured yields better; they agree on fast heating, differ by 0.10 at the paper's lowest rate and by more below it."
 # categories: [sec:B, struct:S1, struct:S4, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -168,7 +168,7 @@ def say(text, **v):
 # (p. 414); coal of +400-325 Tyler mesh (p. 412).
 #
 # **Not printed.** The temperature histories (the paper refers to its Ref. 9, a Ph.D. thesis), the particle size in micrometres,
-# the coal density and conductivity, the measure of fit, and every measured yield as a number.
+# the coal density and conductivity, the measure of fit, and the measured yields as numbers, apart from rounded values in the text.
 #
 # **CHOSEN by the page.**
 #
@@ -177,7 +177,7 @@ def say(text, **v):
 # - Reading of a curve: soft-L1 fit, with a reading error of 0.5 % in weight loss and 0.3 ms in time.
 # - Fits to the symbols: unweighted least squares in $W$, both coals together unless stated, histories kept fixed, variables $\ln k$ at 1700 K and
 #   $E$, with $E$ from 1 to 100 (reaction 1) or 150 kcal/mol (reaction 2); several starts, the best kept.
-# - $\alpha_1$ from 0 to 0.5 with $\alpha_2 = 1$ in the refits; 0.3 and 1 in the consecutive scheme.
+# - $\alpha_1$ from 0 to 0.5 with $\alpha_2 = 1$ in the refits; 0.3 and 1 in the consecutive scheme (in R5 also 0.4, 0.5 and both free).
 # - Linear ramps to 2100 K, then a hold until all coal has reacted. $10^3$ K/s stands for slow heating and lies ten times below the
 #   lowest rate of the paper.
 # - Particle: thermal diffusivity 1 to $3\times10^{-7}$ m²/s; 37 to 44 µm for the mesh cut (usual openings, not printed).
@@ -202,7 +202,7 @@ print(f"time grid of the kinetics: {M.GRID.t.size - 1} steps of {M.GRID.h * 1e3:
 # %% [markdown]
 # ## The data
 #
-# The paper gives its yields as figures only. Fig. 6 (p. 422) was **digitised** (tier 4) from the page scan: the symbols, which are
+# The paper gives its yields as figures, apart from rounded values in the text. Fig. 6 (p. 422) was **digitised** (tier 4) from the page scan: the symbols, which are
 # measurements, and the twelve drawn curves, which are **calculations of the authors** with Eq. 6. Reading error about 0.5 % in
 # weight loss and 0.3 ms. Six symbols are cut by an axis; they are left out of the fits and kept in the bound of R3. Two
 # bituminous symbols (a 1740 K diamond at 7 ms and a 1510 K square at 46 ms) are 1000 K triangles in Fig. 2 (p. 415); they are kept as
@@ -210,8 +210,8 @@ print(f"time grid of the kinetics: {M.GRID.t.size - 1} steps of {M.GRID.h * 1e3:
 # of the lignite in collection (p. 414). The check values come from an independent script, not from the page.
 #
 # Fig. 2 (p. 415) shows more symbols than Fig. 6. Two of them matter here, both lignite at a long hold: about 50 % at 1740 K and
-# 40 % at 1510 K, after 177 and 174 ms. They are read separately, with a larger error (about 2 ms and 1.5 %), and used as a test in R5, not in the
-# fits to Fig. 6. The measured yields also have a systematic error that no fit shows: besides the collection losses, condensed matter collected with the
+# 40 % at 1510 K, after 177 and 174 ms. They are read separately, with a larger error (about 2 ms and 1.5 %), and used only in R5: first as a test of
+# the fits to Fig. 6, then added to them. The measured yields also have a systematic error that no fit shows: besides the collection losses, condensed matter collected with the
 # char may make the bituminous yields too low by "amounts that could exceed 10 percent" (p. 418).
 #
 # One more lignite triangle of Fig. 6 (1260 K, 38 ms), cut by the zero line, is not in the data file.
@@ -268,15 +268,15 @@ T_STUDIES = time.time() - t_
 
 # %%
 MESSAGE = (
-    "**A set of rate constants that fits measured coal yields can still be wrong by <<c11_mid_spread:.2f>> to <<c11_slow_spread:.2f>> of the coal at a slower heating rate. "
-    "With $\\alpha_2 = 1$, refits to both coals at six $\\alpha_1$ from 0 to 0.5 all lie closer to the symbols of Fig. 6 than the printed constants, which do return the "
-    "authors' <<n>> calculated curves. "
-    "Their yields of a ramp to 2100 K agree at $10^5$ K/s (<<c11_fast_min:.3fd>> to <<c11_fast_max:.3fu>>), but differ by <<c11_mid_spread:.2f>> at $10^4$ K/s and by <<c11_slow_spread:.2f>> "
-    "at $10^3$ K/s, an extrapolation ten times below the paper's lowest rate. "
-    "That agreement belongs to this set of fits: the lignite alone gives <<r6_lignite_fast_min:.3fd>> to <<r6_lignite_fast_max:.3fu>>, and the errors the "
-    "paper reports for its yields (2 to 10 % of the coal) are of similar size or larger. "
-    "These data do not decide between competing and consecutive reactions: the latter's advantage on Fig. 6 (rms ratio <<c12_ratio_both:.2f>>) goes with two long-hold "
-    "symbols of Fig. 2 (<<c12_fig2_ratio_a3:.2f>>).**")
+    "**Rate constants that fit the same coal data about equally well can disagree about the yield at slower heating. "
+    "The paper's six constants, for two reactions competing for the coal, return its <<n>> calculated curves with one heating time fitted per curve, "
+    "but refitting four rate constants fits the measurements better for all six first-reaction yields tried, 0 to 0.5 (the second's 1). "
+    "At $10^5$ K/s (ramp to 2100 K) these refits give <<c11_fast_min:.3fd>> to <<c11_fast_max:.3fu>> of the coal (lignite alone: "
+    "<<r6_lignite_fast_min:.3fd>> to <<r6_lignite_fast_max:.3fu>>), but they differ by <<c11_mid_spread:.2f>> at $10^4$ K/s, the paper's lowest rate, "
+    "and by <<c11_slow_spread:.2f>> at $10^3$ K/s, an extrapolation. "
+    "These data do not settle between competing reactions and reactions in series. "
+    "Reactions in series have <<c12_ratio_both:.2f>> of the competing rms error on Fig. 6 and <<c12_fig2_ratio_a3:.2f>> with two long-time points of Fig. 2 "
+    "added (four constants each), but <<c12_fig2_ratio_free:.2f>> with them when both yields are fitted too (six each).**")
 say(MESSAGE, n=len(FIG.keys), **B)
 
 # %% [markdown]
@@ -389,8 +389,8 @@ for h_ in ALLH:
 say("With the recovered histories the pair has <<c9_ratio_both:.2f>> times the rms of the single reaction for both coals together and "
     "<<c9_ratio_lignite:.2f>> times for the lignite. For the bituminous coal it is a tie (<<c9_ratio_bituminous:.3f>>). The abstract claims the better "
     "fit for all conditions together, and there it holds. This compares two printed sets, six constants against three; the authors found the "
-    "single-reaction constants from slopes (p. 418), not from a fit to these symbols. A refitted single reaction (final yield <<r4_single_refit_V:.2f>>) has an rms of "
-    "<<r4_single_refit_both:.3f>>, below the printed pair (<<c9_pair_both:.3f>>); the refitted pair with $\\alpha_1$ = 0.3 has <<r4_pair_refit_both:.3f>>. Per coal the refitted "
+    "single-reaction constants from slopes (p. 418), not from a fit to these symbols. A refitted single reaction (three fitted constants, final yield <<r4_single_refit_V:.2f>>) has an rms of "
+    "<<r4_single_refit_both:.3f>>, below the printed pair (<<c9_pair_both:.3f>>); the refitted pair with $\\alpha_1$ = 0.3 (four) has <<r4_pair_refit_both:.3f>>. Per coal the refitted "
     "single reaction has <<r4_single_refit_lignite:.3f>> (lignite) and <<r4_single_refit_bituminous:.3f>> (bituminous).\n\n"
     "The printed pair stays ahead of the printed single reaction as long as the heating times are longer than <<r4_flip_tau:.2f>> times the recovered ones. With heating times 0.7 times as long, or with a constant "
     "heating rate, the single reaction is closer for both coals together (<<a:.2f>> and <<b:.2f>>).\n\n"
@@ -452,7 +452,7 @@ for q_ in HITS:
     w_ = M.cached_fit(FIG, *q_, (), False, True)
     print(f"  {q_[0]:<8} {q_[2]:.1f}  {q_[3]:<10} {'+'.join(q_[4]):<20} E1 = {f_['pair'].E1 / 1e3:.0f} kcal/mol, rms {f_['rms']:.4f}; "
           f"E from 0.001 to 400 kcal/mol: rms {w_['rms']:.4f}")
-say("**Pooled.** Each refit is closer to the symbols than the printed set: <<c10_ratio_min:.2fd>> to <<c10_ratio_max:.2fu>> of its rms, and with any one "
+say("**Pooled.** Each four-constant refit is closer to the symbols than the printed set: <<c10_ratio_min:.2fd>> to <<c10_ratio_max:.2fu>> of its rms, and with any one "
     "series deleted, for all six values of $\\alpha_1$, the ratio stays below <<c10_deletion_max:.2fu>>. The rms hardly depends on $\\alpha_1$: it is within 5 % of its lowest value "
     "up to $\\alpha_1$ = <<r5_edge_both:.2f>>.\n\n"
     "**Per coal the picture differs.** The bituminous coal has its lowest rms at $\\alpha_1$ = <<r5_best_bituminous:.2f>> and is within 5 % of it from "
@@ -462,19 +462,19 @@ say("**Pooled.** Each refit is closer to the symbols than the printed set: <<c10
     "**Consecutive scheme.** With four fitted constants each, its rms is <<c12_ratio_both:.2f>> of the competing one for both coals, "
     "<<c12_ratio_lignite:.2f>> for the lignite and <<c12_ratio_bituminous:.2f>> for the bituminous coal; over the four exponential and stretched readings of the "
     "histories the ratio runs from <<c12_ratio_min:.2fd>> to <<c12_ratio_max:.2fu>>. Leaving out one furnace temperature at a time, it predicts the left-out symbols better at "
-    "<<r5_left_out_better>> of <<nT>> temperatures. With both yields free it reaches the lowest rms of the fits to both coals with the recovered histories, <<r5_consec6_rms:.4f>>, with a final yield of "
+    "<<r5_left_out_better>> of <<nT>> temperatures. With both yields free (six constants) it reaches the lowest rms of the fits to both coals with the recovered histories, <<r5_consec6_rms:.4f>>, with a final yield of "
     "<<r5_consec6_final:.3f>>. This does not make it the right scheme: its first energy of about <<E:.0f>> kcal/mol (four constants) is a fit value.\n\n"
     "**The long holds of Fig. 2.** The lignite symbols are <<m1:.0f>> % at 1740 K after <<n1:.0f>> ms and <<m2:.0f>> % at 1510 K after <<n2:.0f>> ms. With $\\alpha_2 = 1$ the consecutive "
     "fit to Fig. 6 with the lowest rms ($\\alpha_1$ = 0.3, of 0.3, 0.4 and 0.5) gives <<p1:.0f>> and <<p2:.0f>> % there. With $\\alpha_1$ = 0.5 it passes nearer, <<p3:.0f>> and <<p4:.0f>> %, at an rms of "
-    "<<r5_consec_a5_rms:.4f>> on Fig. 6 that is larger but still not above that of the competing scheme (<<r5_compete_a5_rms:.4f>>). With both yields free it gives <<p5:.0f>> and <<p6:.0f>> %; the competing "
-    "refits give <<q1:.0f>> to <<q2:.0f>> % and <<q3:.0f>> to <<q4:.0f>> %. With the two symbols in the fit the ratio of the rms rises from <<c12_ratio_both:.2f>> to "
+    "<<r5_consec_a5_rms:.4f>> on Fig. 6 that is larger but still not above that of the competing scheme at the same $\\alpha_1$ = 0.5, its highest of the six (<<r5_compete_a5_rms:.4f>>). With both yields free it gives <<p5:.0f>> and <<p6:.0f>> %; the competing "
+    "refits (four constants each, $\\alpha_2$ = 1) give <<q1:.0f>> to <<q2:.0f>> % and <<q3:.0f>> to <<q4:.0f>> %. With the two symbols in the fit the ratio of the rms rises from <<c12_ratio_both:.2f>> to "
     "<<c12_fig2_ratio_a3:.2f>> for both coals and from <<c12_ratio_lignite:.2f>> to <<c12_fig2_ratio_lignite:.2f>> for the lignite; at $\\alpha_1$ = 0.4 and 0.5 it is "
     "<<c12_fig2_ratio_a4:.2f>> and <<c12_fig2_ratio_a5:.2f>> (<<u4:.2f>> and <<u5:.2f>> on Fig. 6 alone). So the two schemes with four constants are then about equal, and these data do not decide between them. "
     "With both yields free, six constants each, the consecutive scheme keeps the lower rms (ratio <<c12_fig2_ratio_free:.2f>>)."
     "\n\n"
     "**Bounds.** <<r5_hits>> of the <<r5_fits>> tabulated fits end on a bound of $E_1$ (listed above). Two of them are consecutive fits with heating "
     "times 1.3 times as long, at 100 kcal/mol. With wider bounds their ratio to the competing scheme falls from <<c12_slow_both:.3f>> to <<c12_slow_wide_both:.3f>> "
-    "(both coals) and from <<c12_slow_lignite:.3f>> to <<c12_slow_wide_lignite:.3f>> (lignite), so the comparison holds either way. "
+    "(both coals) and from <<c12_slow_lignite:.3f>> to <<c12_slow_wide_lignite:.3f>> (lignite): for both coals the consecutive scheme stays closer either way, for the lignite the order turns with the bounds. "
     "One more fit, $\\alpha_1$ = 0.5 with $\\alpha_2$ = 0.65, is outside this count and ends on the upper bound of $E_2$ (150 kcal/mol). It sets the lowest yield at $10^5$ K/s "
     "in R6 (<<r6_other_fast_min:.3f>>); with wider bounds $E_2$ is <<r5_wide_E2:.0f>> and the yield <<r6_wide_fast:.3f>>.\n\n"
     "**No scheme reaches the scatter.** With the recovered histories the lowest rms for both coals is <<r5_best_over_scatter:.1f>> times the replicate standard deviation. "
@@ -532,22 +532,22 @@ say("With the printed constants the yield to 2100 K rises from <<r6_slow:.3f>> a
     "**Limits of the range.** The upper limit 0.5 of $\\alpha_1$ is CHOSEN. Refits stay closer to the symbols than the printed set up to $\\alpha_1$ = <<r5_alpha_tie:.2f>> (on a bound of "
     "$\\ln k_2$ from about <<r5_alpha_bound:.2f>>). The spread at $10^5$ K/s passes 0.04, the limit set for agreement, at $\\alpha_1$ = <<r6_alpha_spread:.2f>>. It also passes it "
     "(<<r6_other_fast_spread:.3f>>) when $\\alpha_2$ may fall to 0.65, and for each coal alone, over the same six values of $\\alpha_1$: <<r6_lignite_fast_min:.3fd>> to "
-    "<<r6_lignite_fast_max:.3fu>> for the lignite, <<r6_bituminous_fast_min:.3fd>> to <<r6_bituminous_fast_max:.3fu>> for the bituminous coal. Lowering the symbols by the printed "
+    "<<r6_lignite_fast_max:.3fu>> for the lignite, <<r6_bituminous_fast_min:.3fd>> to <<r6_bituminous_fast_max:.3fu>> for the bituminous coal. Lowering the symbols by the printed upper limits of the "
     "collection losses (0.02 and 0.05) moves the range to <<r6_loss_fast_min:.3fd>> to <<r6_loss_fast_max:.3fu>>. Between the six values the yield at $10^5$ K/s goes slightly lower, to "
     "<<r6_low_fast:.3f>> at $\\alpha_1$ = <<r6_low_alpha:.2f>>.\n\n"
-    "**No run combines $10^4$ K/s with 2100 K.** The slow runs (<<s1:.1f>> to <<s2:.1f>> $\\times 10^4$ K/s) are those at 1000 to 1510 K; the 2100 K runs heated at <<s3:.1f>> to <<s4:.1f>> "
+    "**In the recovered histories no run combines $10^4$ K/s with 2100 K.** The slow runs (<<s1:.1f>> to <<s2:.1f>> $\\times 10^4$ K/s) are those at 1000 to 1510 K; the 2100 K runs heated at <<s3:.1f>> to <<s4:.1f>> "
     "$\\times 10^5$ K/s.\n\n"
     "**Across schemes.** The consecutive scheme with $\\alpha_2 = 1$ has no final yield below 1. For the same ramp ($10^5$ K/s to 2100 K, $\\alpha_1$ = 0.3) it gives <<r6_hold_10:.2f>> after a hold of "
     "10 ms, <<r6_hold_20:.2f>> after 20 ms and <<r6_hold_50:.2f>> after 50 ms. With both yields free it ends at <<r5_consec6_final:.3f>>.\n\n"
-    "**What separates the schemes.** Long holds. For the consecutive scheme with both yields free, 1260 K and more than <<r6_part_time:.2f>> s would separate it from the competing refit "
+    "**What could separate the schemes.** Long holds, though not from every refit. For the consecutive scheme with both yields free (six constants, against four in each competing refit), 1260 K and more than <<r6_part_time:.2f>> s would separate it from the competing refit "
     "with $\\alpha_1$ = 0.3 by 0.10, but from the refit with $\\alpha_1$ = 0.5 it differs by at most <<r6_part_gap_a5:.3f>> up to 3 s. The symbols of the paper end near 0.2 s.",
     s1=B["c5_rate_min_95"] / 1e4, s2=B["c5_rate_to1510_max_95"] / 1e4, s3=B["c5_rate_2100_min_95"] / 1e5, s4=B["c5_rate_max_95"] / 1e5, h0=min(YH), h1=max(YH), **B)
 
 # %% [markdown]
 # ### R7. Is the particle isothermal?
 #
-# The paper computes one temperature per particle and does not test that. Here the surface follows the recovered history at each furnace
-# temperature (heating times rounded: 2.95, 4.64 and 25.8 ms at 2100, 1740 and 1510 K) and the interior is heated by conduction.
+# The paper computes one temperature per particle and does not test that. Here the surface follows the recovered history of the bituminous
+# coal at three furnace temperatures (heating times rounded: 2.95, 4.64 and 25.8 ms at 2100, 1740 and 1510 K) and the interior is heated by conduction.
 
 # %%
 print("yield of the sphere at 2100 K (finite volumes) against the exact temperature series")
@@ -585,7 +585,7 @@ plt.show()
 
 # %%
 LOSS44 = {T_: M.sphere_series(T_, t_, 0.0) - M.sphere_series(T_, t_, (0.5 * C0.diameter) ** 2 / (C0.a_th * t_)) for T_, t_ in M.SPHERES.items()}
-say("At the size of the paper (44 µm) and $a_{th} = 10^{-7}$ m²/s, $\\Lambda$ = <<c16_Lam:.2f>> at 2100 K. The surface runs up to <<c16_lag_K:.0f>> K ahead of the centre "
+say("At the upper opening taken for the paper's mesh cut (44 µm, not printed) and $a_{th} = 10^{-7}$ m²/s, $\\Lambda$ = <<c16_Lam:.2f>> at 2100 K. The surface runs up to <<c16_lag_K:.0f>> K ahead of the centre "
     "(<<c16_lag_K_Lam1:.0f>> K at $\\Lambda$ = 1), so the particle is not isothermal. Its yield is still that of an isothermal particle: the loss is below 1e-4 (<<l:.1e>>). The interior follows the surface history "
     "with a pure delay once the start has died out (<<d:.3f>> heating times at the centre for $\\Lambda$ = 1), and a delay does not change a final yield.\n\n"
     "At the same size and diffusivity the loss is <<l2:.1e>> at 1740 K and <<l3:.1e>> at 1510 K, where the slower heating makes $\\Lambda$ smaller. "
@@ -604,7 +604,7 @@ say("- **Gauss sums against an ODE solver** (competing and consecutive scheme, 1
     "- **Linear ramps**: the exponential integral with Gauss quadrature against an ODE solver, three ramps: below 1e-9 (here <<v_ramp_gap:.1e>>).\n"
     "- **The bound of R3** on 300 seeded random histories of 60 steps: no loss exceeds it (largest excess below 1e-12; here <<c8_excess:.1e>>). The "
     "stepped loss is exact for these histories.\n"
-    "- **Sphere, order** at $\\Lambda$ = 10 on 10, 20 and 40 cells, against the exact series: <<c14_order_min:.2f>> and <<c14_order_max:.2f>>; from three grids, without "
+    "- **Sphere, order** at $\\Lambda$ = 10 on 10, 20 and 40 cells with 200, 400 and 800 time steps, against the exact series: <<c14_order_min:.2f>> and <<c14_order_max:.2f>>; from three grids, without "
     "a reference: <<c14_self:.2f>>. **Limit:** the gap to the series on 40 cells is <<c15_gap:.1e>>. The series shares the rate constants with the finite "
     "volumes, not the space or time discretisation. **Solver tolerance:** a hundredfold looser Newton tolerance moves the yield by less than 1.7e-8 "
     "(here <<c15_tolerance:.0e>>), a thousandth of that gap.\n"
