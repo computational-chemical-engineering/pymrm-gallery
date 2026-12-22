@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Sieverts-law hydrogen permeation through Pd membranes"
-# description: "Why the exponent is one half, what it buys you, and when it stops mattering. The permeance Itoh quotes is derived rather than quoted, and the same numbers show his membrane was 18x larger than his duty, which is why his measurement cannot see it."
+# description: "Why the exponent is one half, what it buys you, and when it stops mattering. The permeance Itoh quotes is derived rather than quoted, and the same tube, run as a separator on a clean permeate, would be 18x larger than its duty. In his purged reactor the margin is about 7x, still enough that his measured conversion cannot see the permeance."
 # categories: [sec:H, struct:S3, struct:S5, tier:T0, data:tier2, phase:gas]
 # date: 2026-08-01
 # ---
@@ -26,6 +26,17 @@
 #
 # **Catalog ID:** `H1.1` · **Structures:** `S3` (1-D steady BVP: the wall), `S5`
 # (1-D convection with a nonlinear sink: the channel) · **Tier:** T0
+#
+# **A palladium wall passes hydrogen in proportion to the difference of the square
+# roots of the hydrogen pressures, as long as the surface steps are fast and no gas
+# film limits. Against a clean permeate such a wall strips a plug-flow feed
+# completely in a finite length, which a flux linear in the pressure never does.
+# Itoh's tube has 18 times the capacity that a clean-permeate separator with his
+# hydrogen duty would need. His reactor, purged with argon, has less margin: in the
+# model of page `H1.4` its conversion starts to fall when the permeance is divided by
+# about 7, and is 0.68 instead of 0.998 when it is divided by 18. The page derives the
+# permeance he prints, 4.47 × 10⁻⁵ mol/s, from his diffusivity, solubility and wall;
+# it compares nothing with a permeation measurement, because he prints none.**
 #
 # Hydrogen crosses a dense palladium wall in a way nothing else does: it
 # dissociates on the surface, dissolves as *atoms*, diffuses, and recombines on
@@ -43,14 +54,15 @@
 #    prints, the one number in the source anything here can be checked against;
 # 2. shows what the exponent ½ *does*: it makes a permeator strip its feed
 #    completely in a **finite** length against a clean permeate, which an exponent
-#    of 1 never does, and it makes the required driving mole fraction fall as the
-#    *square* of the membrane's spare capacity;
+#    of 1 never does, and with a well-mixed feed side it makes the mole fraction
+#    the membrane holds fall as the *square* of its spare capacity;
 # 3. turns that into a criterion for **when permeation is the limiting
-#    resistance**, and finds Itoh's membrane 18× from being it, which is the
-#    condition that puts `H1.4`'s reactor on its fast-permeation ceiling and
-#    leaves the permeance nothing to move;
-# 4. shows what a departure from ½ means, by putting a finite surface step in
-#    series with the wall and measuring the apparent exponent it produces.
+#    resistance** on a clean permeate, where Itoh's tube has 18× the capacity it
+#    needs, and measures the smaller margin of his purged reactor with the model
+#    of `H1.4`;
+# 4. shows one cause of a departure from ½, by putting a finite surface step on a
+#    nearly empty surface in series with the wall and measuring the apparent
+#    exponent it produces.
 #
 # **Nothing on this page is compared with a permeation measurement, because the
 # source does not print one.** The validation section says exactly what each check
@@ -81,18 +93,37 @@ from gallery_bootstrap import setup
 setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
 
 # %%
+import importlib.util
 import warnings
+from dataclasses import replace
 
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.integrate import quad
 from pymrm import NewtonBreakdown, continuation
-from gallery_utils import load_data, load_meta, cite_data, Claims
+from gallery_utils import load_data, load_meta, load_claims, cite_data, Claims
 from model import (sieverts_c, wall_solve, alpha_from_wall, Permeator, G_half, exact_half,
                    exact_quadrature, exact_lin, q_series, n_apparent, root_log)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
+
+
+def page_module(page):
+    """Import another page's model.py: from the checkout, else from GitHub at GALLERY_REF."""
+    src = next((p / "pages" / page / "model.py" for p in (Path.cwd(), *Path.cwd().parents)
+                if (p / "pages" / page / "model.py").is_file()), None)
+    if src is None:
+        src = _shared / f"{page}-model.py"
+        urllib.request.urlretrieve(
+            "https://raw.githubusercontent.com/computational-chemical-engineering/"
+            f"pymrm-gallery/{GALLERY_REF}/pages/{page}/model.py", src)
+    name = page.split("-")[0].replace(".", "_") + "_model"
+    spec = importlib.util.spec_from_file_location(name, src)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod            # dataclasses look their module up while defining
+    spec.loader.exec_module(mod)
+    return mod
 
 # %% [markdown]
 # ## Background
@@ -123,13 +154,16 @@ claims = Claims(PAGE.split("-")[0])
 # the flux comes out as a difference of square roots. The exponent ½ is therefore
 # not empirical: it is a direct consequence of the molecule splitting in two.
 #
-# The exponent is also the diagnostic. If the *surface* steps are not fast (thin
-# membranes, poisoned or contaminated surfaces, low temperature), then the
-# dissolved concentration is no longer in equilibrium with the gas, and the flux
-# stops following a square root. In the extreme where the surface controls, the
-# flux becomes proportional to the pressure *difference* itself, exponent 1.
-# Anything between the two says the resistances are comparable. Section 5 builds
-# exactly that series model and measures the apparent exponent it produces.
+# The exponent is also a diagnostic, but not a unique one. If the *surface* steps
+# are not fast, the dissolved concentration is no longer in equilibrium with the
+# gas and the flux stops following a square root. On a nearly empty surface the
+# flux then tends to the pressure *difference*, exponent 1; on a nearly full
+# surface, as in desorption control at low temperature, it tends to exponent 0
+# (Ward and Dao 1999, page [`H1.2`](../H1.2-ward-dao-palladium-limiting-step/)). A
+# gas film also raises the exponent above ½ (pages
+# [`H1.3`](../H1.3-pd-membrane-concentration-polarisation/) and
+# [`H1.6`](../H1.6-gallucci-membrane-film-limitation/)). Section 5 builds the
+# nearly-empty-surface case only and measures the apparent exponent it produces.
 
 # %% [markdown]
 # ## The published model
@@ -223,6 +257,12 @@ claims = Claims(PAGE.split("-")[0])
 # through $\ln(r_o/r_i)$, and **the square roots enter only through the boundary
 # conditions**. The exponent lives entirely in steps 2 and 3 of the mechanism; the
 # diffusion step is linear.
+#
+# **Basis.** $Q_H$ is a rate of H₂, so $c$ and $C_0$ must count the dissolved
+# hydrogen as mol H₂ per m³ (two atoms each). Itoh does not state the basis. The
+# data section compares his $C_0$ with an independent solubility, which agrees on
+# the H₂ basis and not on the H basis. **With a solubility in mol H/m³, or
+# in H/Pd converted to it, halve the flux.**
 
 # %% [markdown]
 # ## Parameters and assumptions
@@ -232,7 +272,7 @@ claims = Claims(PAGE.split("-")[0])
 # | $T$ | 473 K | stated |
 # | $P_0$ | 1.013 × 10⁵ Pa | stated, below Eq. 1 |
 # | $D$ (H in Pd, 473 K) | 9.23 × 10⁻¹⁰ m²/s | stated; Itoh cites Nagamoto & Inoue (1985) |
-# | $C_0$ (473 K) | 1280 mol/m³ | stated; Itoh cites **Sieverts & Danz (1936)** |
+# | $C_0$ (473 K) | 1280 mol/m³ | stated; Itoh cites **Sieverts & Danz (1936)**; read as mol H₂ (see Basis, above) |
 # | $l_0$ | 0.14 m | stated ("140 mm long") |
 # | wall thickness | 200 µm | stated |
 # | $r_i,\;r_o$ | 8.5 mm, 8.7 mm | **reconstructed**, see below |
@@ -298,6 +338,15 @@ claims = Claims(PAGE.split("-")[0])
 # Itoh **computed** rather than measured. Every other check below is an internal
 # identity or a closed-form limit. Nothing here is validated against experiment,
 # and the page never says it is.
+#
+# **Borrowed.** One comparison uses Holleck's hydrogen solubility in palladium as
+# Ward and Dao (1999) print it (their Eq. 30 and the site density of their Table 1),
+# loaded from page [`H1.2`](../H1.2-ward-dao-palladium-limiting-step/). That page
+# finds that the two constants of Eq. 30 do not follow from one rounded value of the
+# gas constant, a mismatch in the last printed digits, and that the enthalpy
+# and entropy behind them are printed with the wrong sign; neither matters here,
+# because only the two constants are used, to decide between bases a factor of 2
+# apart.
 
 # %%
 vals = load_data("itoh-1987-permeation.csv", page=PAGE)
@@ -331,6 +380,27 @@ X_MEAS   = S["measured_conversion"]      # the conversion Itoh reports for that 
 RI_OD, RO_OD = RI - DELTA, RO - DELTA    # m, the radii if "17.0 mm" is the outer diameter
 assert N_EXP == 0.5, "this page implements the half-power law that the source states"
 print(f"\nT = {T:.0f} K, P_0 = {P0:.3e} Pa, printed exponent n = {N_EXP}")
+
+# %%
+PAGE_H12 = "H1.2-ward-dao-palladium-limiting-step"
+_wd = load_data("ward-dao-1999-text-values.csv", page=PAGE_H12).set_index("name").value
+_wt = load_data("ward-dao-1999-table1.csv", page=PAGE_H12).set_index("parameter").value
+
+
+def solubility_basis(temp=None):
+    """Holleck's solubility at 1 atm (Ward and Dao, Eq. 30) on both bases, against C_0."""
+    temp = T if temp is None else temp
+    h_pd = 1.0 / (float(_wd["Ks0"]) * np.exp(-float(_wd["KsT"]) / temp))   # H/Pd at 1 atm
+    c_h = h_pd * float(_wt["Nb"]) * 1e6                                    # mol H/m3
+    return dict(h_pd=h_pd, c_h=c_h, c_h2=c_h / 2,
+                dev_h2_pct=(C_0 / (c_h / 2) - 1) * 100, h_over_c0=c_h / C_0)
+
+
+SB = solubility_basis()
+print(f"hydrogen dissolved in Pd at {T:.0f} K and 1 atm, Holleck as printed by Ward and Dao:")
+print(f"  H/Pd = {SB['h_pd']:.4f} = {SB['c_h']:.0f} mol H/m3 = {SB['c_h2']:.0f} mol H2/m3")
+print(f"  Itoh's C_0 = {C_0:.0f} mol/m3 is {SB['dev_h2_pct']:+.1f} % from the H2 value, while the H value")
+print(f"  is {SB['h_over_c0']:.2f}x C_0: C_0 counts H2, as Eq. 1 needs for a rate of H2.")
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -559,13 +629,14 @@ def channel(Pi, beta=None, **kw):
 # achieves complete stripping is therefore $\Pi_\mathrm{crit} = G(1,\beta)$, a
 # number, not a fit.
 #
-# **(b) Spare capacity is worth its square.** In steady operation the membrane
-# must export a duty $q$, so the driving mole fraction settles at
-# $y_H = (q/\alpha_H)^{1/n}$. With $n = \tfrac12$ that is $\Pi^{-2}$; with $n = 1$
-# it is $\Pi^{-1}$. A membrane with 50× spare capacity needs a driving mole
+# **(b) Spare capacity is worth its square when the feed side is well mixed.** The
+# membrane must then export a duty $q$ from one composition, so the driving mole
+# fraction settles at $y_H = (q/\alpha_H)^{1/n}$. With $n = \tfrac12$ that is
+# $\Pi^{-2}$; with $n = 1$ it is $\Pi^{-1}$. (In plug flow the length needed falls
+# only as $1/\Pi$.) A membrane with 50× spare capacity needs a driving mole
 # fraction 2500× smaller under a ½-law and only 50× smaller under a linear law.
-# That is the whole reason a palladium membrane can hold a reactor's hydrogen
-# partial pressure down at the $10^{-4}$ level, **against a clean permeate**. If
+# That is how a palladium membrane can hold the hydrogen mole fraction of a mixed
+# feed side down at the $10^{-4}$ level, **against a clean permeate**. If
 # the permeate is loaded, as in Itoh's own argon-purged reactor, what the reaction
 # side reaches is set by the permeate composition instead, and the driving
 # difference goes to zero rather than to $\Pi^{-2}$. The cell below computes both
@@ -590,12 +661,46 @@ def itoh_numbers(nu_H2=3.0, y_C0=None, n=None):
     q_both = nu_H2 * X_MEAS * UC0 / (UC0 * (1.0 + n_ar) + VA0)
     y_both = q_both / (1.0 + q_both)
     return dict(u_h0=u_h0, beta=beta, Pi=pi, Pi_crit=pi_crit, L_ext=pi_crit / pi,
+                y_in=1.0 / (1.0 + beta),
                 spare=pi / pi_crit, y_req=y_req, y_lin=1.0 / pi, y_both=y_both,
                 both_over_req=y_both / y_req, q_both=q_both,
                 square_example=((1.0 / pi) / (1.0 / (50 * pi))) ** (1.0 / n))
 
 
+H14 = page_module("H1.4-itoh-membrane-dehydrogenation")
+X_EQ_H14 = load_claims("H1.4-itoh-membrane-dehydrogenation")["equilibrium_conversion_stated"]
+DROPS = (1e-3, 1e-2)      # losses of conversion that define the reactor's margin
+
+
+def reactor_conversion(divisor=1.0, k_factor=1.0, feed_factor=1.0):
+    """Conversion of Itoh's purged reactor with ``alpha_H`` divided by ``divisor``.
+
+    ``conversion_ivp`` of page H1.4 at the reported run. ``k_factor`` multiplies
+    the rate constant and ``feed_factor`` the cyclohexane feed.
+    """
+    case = H14.ItohCase.printed(T, P0, YC0, H14.kp_of_xeq(X_EQ_H14, YC0, P0),
+                                alpha_H=ALPHA_H / divisor, r_i=RI, l_0=L0)
+    return H14.conversion_ivp(replace(case, k_rate=k_factor * case.k_rate),
+                              feed_factor * UC0, VA0, rtol=1e-6)
+
+
+def reactor_margin(divisor, feed_factor=1.0):
+    """How far the permeance of that reactor can fall before its conversion does.
+
+    Returns the conversion at the printed permeance, its shift at a third of it,
+    the conversion at ``alpha_H / divisor``, and the divisors at which the
+    conversion is lower by each of ``DROPS``.
+    """
+    x1 = reactor_conversion(feed_factor=feed_factor)
+    # the conversion falls with the permeance, so each root is unique
+    div = {d: root_log(lambda f, d=d: x1 - reactor_conversion(f, feed_factor=feed_factor) - d,
+                       6.0, 8.0, grow=1.5, xtol=1e-5) for d in DROPS}
+    return dict(X=x1, shift_third=abs(x1 - reactor_conversion(3.0, feed_factor=feed_factor)),
+                X_div=reactor_conversion(divisor, feed_factor=feed_factor), div=div)
+
+
 IT = itoh_numbers()
+RM = reactor_margin(IT["spare"])
 BETA, PI_ITOH, PI_CRIT = IT["beta"], IT["Pi"], IT["Pi_crit"]
 EPS_SMALL = 1e-10    # NumJac step of the comparison solve in w (the default is 1e-6)
 print("Itoh's membrane, USED AS A SEPARATOR ON A CLEAN PERMEATE (y' = 0), for the")
@@ -607,7 +712,9 @@ print(f"  permeation capacity ratio  Pi    = alpha_H / u_H0 = {PI_ITOH:.1f}")
 print(f"  critical capacity for L_ext = 1  : Pi_crit = G(1, beta) = {PI_CRIT:.3f}")
 print(f"  -> the hydrogen would be exhausted at L_ext = {IT['L_ext']:.4f} of the tube,")
 print(f"     i.e. the membrane is {IT['spare']:.1f}x larger than the duty needs.")
-print(f"  driving mole fraction that duty needs, n = 1/2 : {IT['y_req']:.3e}")
+print(f"     In plug flow the mole fraction falls from {IT['y_in']:.2f} to 0 over that length.")
+print("  with a WELL-MIXED feed side instead, using the whole tube, one mole")
+print(f"  fraction drives the whole duty:        n = 1/2 : {IT['y_req']:.3e}")
 print(f"                                         n = 1   : {IT['y_lin']:.3e}"
       f"   ({IT['y_lin'] / IT['y_req']:.0f}x larger)")
 print(f"  halving alpha_H moves the n = 1/2 requirement only to "
@@ -619,15 +726,23 @@ print(f"  argon purge v_A0 = {VA0:.2e} mol/s, measured conversion X = {X_MEAS}")
 print("  at the co-current fast-permeation limit both sides carry the SAME H2")
 print(f"  mole fraction  y = q/(1+q),  q = 3 X u_C0/(F_0 + v_A0) = {IT['q_both']:.4e}")
 print(f"  -> y = {IT['y_both']:.3e}, which is {IT['both_over_req']:.0f}x the {IT['y_req']:.2e}")
-print("     the clean-permeate separator would need, and the DRIVING difference")
+print("     the well-mixed clean-permeate separator would hold, and the DRIVING difference")
 print("     tends to zero, because that is what the ceiling means. Nor is the")
 print(f"     hydrogen stripped in {IT['L_ext'] * 100:.1f} % of the length: with y' > 0 there is no")
 print("     finite extinction length at all (check 5b).")
-print(f"  What survives, and it is the useful part: Pi = {PI_ITOH:.1f} vs Pi_crit = {PI_CRIT:.2f}")
-print(f"  means permeation is nowhere near limiting ({IT['spare']:.1f}x spare),")
-print("  which is the condition that puts H1.4's model on its co-current")
-print("  fast-permeation ceiling, and once there the conversion is a function of")
-print("  K_p and the purge split alone, so alpha_H has no observable left to move.")
+print()
+print(f"  How much margin does that reactor have? H1.4's model, alpha_H divided by a factor:")
+print(f"    conversion at the printed alpha_H {RM['X']:.4f}; at a third of it the same to")
+print(f"    below 1e-5 (here {RM['shift_third']:.0e});")
+print("\n".join(f"    lower by {d:g} at alpha_H / {f:.1f}   (rate constant x 100: "
+                f"lower by {reactor_conversion(k_factor=100.0) - reactor_conversion(f, k_factor=100.0):.1g})"
+                for d, f in RM["div"].items()))
+print(f"    {RM['X_div']:.3f} at alpha_H / {IT['spare']:.1f}")
+print(f"  So {IT['spare']:.0f}x is the spare capacity of the clean-permeate separator, not the margin of the")
+print(f"  reactor, which is about {RM['div'][DROPS[0]]:.0f}x; a 100x faster reaction hardly changes it.")
+print("  At the printed alpha_H the reactor is on H1.4's co-current fast-permeation")
+print("  ceiling, where the conversion is a function of K_p and the purge split alone,")
+print("  so alpha_H has no observable left to move.")
 
 # %%
 # --- profiles: the finite extinction of a 1/2-law vs the tail of a 1-law ----
@@ -696,12 +811,12 @@ print("w + beta ln w = 1 - Pi L, whose logarithm sends w -> 0 only as L -> inf."
 # membrane finishes its job in a short entrance region and **nothing downstream is
 # sensitive to $\alpha_H$ at all**.
 #
-# Itoh's membrane sits at $\Pi \approx$ 51 against $\Pi_\mathrm{crit} \approx$ 2.8.
-# That ratio (not the 5.5 % stripping length, which belongs to the clean-permeate
-# separator and not to his loaded reactor) is why page `H1.4` found its measured
-# conversion completely insensitive to the permeance: permeation is 18× from being
-# the limiting resistance, which is the condition that puts that model on its
-# co-current fast-permeation ceiling.
+# Itoh's tube sits at $\Pi \approx$ 51 against $\Pi_\mathrm{crit} \approx$ 2.8, 18×
+# the capacity a clean-permeate separator needs. His reactor is purged, so 18 is not
+# its margin: in `H1.4`'s model (section 3) the conversion drops by 0.001 at
+# $\alpha_H/6.6$, by 0.01 at $\alpha_H/7.5$, and is 0.68 at $\alpha_H/18$. The
+# printed permeance is still far enough from limiting that the measured conversion
+# does not depend on it: the model is on its co-current fast-permeation ceiling.
 #
 # **A numerical note: why the solve is in $s$.** The discrete cell equation
 #
@@ -803,15 +918,15 @@ ax[0].set(xlabel=r"capacity ratio $\Pi = \alpha_H/u_H^0$",
 ax[0].legend(fontsize=8, loc="lower right")
 ax[0].plot([PI_ITOH], [1 - exact_half(1.0, BETA, PI_ITOH)[0]], "k*", ms=13, zorder=5)
 pig = np.logspace(np.log10(PI_CRIT), np.log10(200), 200)
-ax[1].loglog(pig, PI_CRIT / pig, lw=2.2, label=r"$L_{ext}/L$ needed")
+ax[1].loglog(pig, PI_CRIT / pig, lw=2.2, label=r"plug flow: $L_{ext}/L$ needed")
 ax[1].loglog(pig, (1 / pig) ** 2, lw=2.0, color="tab:green",
-             label=r"driving $y_H$, $n=\frac{1}{2}$")
-ax[1].loglog(pig, 1 / pig, ":", color="tab:red", lw=1.8, label=r"driving $y_H$, $n=1$")
+             label=r"mixed feed side: $y_H$ held, $n=\frac{1}{2}$")
+ax[1].loglog(pig, 1 / pig, ":", color="tab:red", lw=1.8, label=r"mixed feed side: $y_H$ held, $n=1$")
 ax[1].plot([PI_ITOH], [PI_CRIT / PI_ITOH], "k*", ms=15, zorder=5)
 ax[1].annotate("Itoh's tube", (PI_ITOH, PI_CRIT / PI_ITOH),
                textcoords="offset points", xytext=(-16, 13), fontsize=9)
 ax[1].set(xlabel=r"capacity ratio $\Pi$", ylabel="fraction of length  /  mole fraction",
-          title="spare capacity is worth its square")
+          title="spare capacity on a clean permeate, $\\Pi > \\Pi_{crit}$")
 ax[1].legend(fontsize=8)
 fig.tight_layout(); plt.show()
 print(f"finite-volume sweep over the WHOLE range, Pi = {SW['pis'][0]:.2f} to {SW['pis'][-1]:.1f}")
@@ -826,13 +941,15 @@ print("  So the fixed grid does place the front; the solve in w with the default
 print("  could not find it.")
 print()
 print(f"Pi_crit = {PI_CRIT:.3f} at beta = {BETA:.3f}, for a clean permeate side.")
-print(f"At Itoh's Pi = {PI_ITOH:.1f} the same tube run as a clean-permeate separator")
-print(f"would need {IT['L_ext'] * 100:.1f} % of its length and a driving mole fraction of")
-print(f"{IT['y_req']:.2e}. His actual reactor loads the permeate and sits on the")
-print(f"fast-permeation ceiling instead, at y = {IT['y_both']:.2e} on BOTH sides. Either")
-print(f"way permeation is {IT['spare']:.0f}x from limiting, so nothing measured at the")
-print("outlet of such a tube constrains alpha_H. That is a property of the")
-print("operating point, not of the measurement technique.")
+print(f"At Itoh's Pi = {PI_ITOH:.1f} the same tube run as a clean-permeate separator has")
+print(f"{IT['spare']:.0f}x the capacity it needs: in plug flow it would strip the hydrogen in {IT['L_ext'] * 100:.1f} %")
+print(f"of its length, the mole fraction falling from {IT['y_in']:.2f} to 0; with a well-mixed feed")
+print(f"side, using the whole tube, it would hold the mole fraction at {IT['y_req']:.2e}.")
+print("His actual reactor loads the permeate and sits on the fast-permeation ceiling")
+print(f"instead, at y = {IT['y_both']:.2e} on BOTH sides, with a margin of about {RM['div'][DROPS[0]]:.0f}x (section 3).")
+print("So the conversion measured at its outlet does not constrain alpha_H, except as a")
+print("lower limit. That is a property of the operating point, not of the measurement")
+print("technique.")
 
 # %% [markdown]
 # #### 4a. The failure mode, measured
@@ -965,7 +1082,7 @@ print("   the underflow tail, a fixed number of CELLS, so it shrinks like h")
 print(f"   (observed order {TL['front_order']:.2f} from 800 to 3200 cells).")
 
 # %% [markdown]
-# ### 5. What a departure from ½ means
+# ### 5. One cause of a departure from ½: a slow step on a nearly empty surface
 #
 # Sieverts' law assumes the surface steps are fast enough to keep the dissolved
 # hydrogen in equilibrium with the gas at each face. Put a **finite** surface step
@@ -985,7 +1102,10 @@ print(f"   (observed order {TL['front_order']:.2f} from 800 to 3200 cells).")
 #
 # The three expressions are the near surface, the wall and the far surface
 # carrying the same flux; the **squares** are the dissociative stoichiometry,
-# which is where the ½ came from in the first place. Both limits are analytic:
+# which is where the ½ came from in the first place. The near and far steps carry no
+# site-blocking factor, so the surface is taken as **nearly empty**; on a well-covered
+# surface the vacant sites limit adsorption and the exponent goes the other way, below
+# ½ (page `H1.2`). Both limits are analytic:
 # $\lambda \to 0$ (fast surface) returns $q = \alpha_H(\sqrt{\pi_1} -
 # \sqrt{\pi_2})$, Eq. 1 exactly; $\lambda \to \infty$ gives $q =
 # \tfrac{a}{2}(\pi_1 - \pi_2)$, linear in pressure. In between there is no power
@@ -995,8 +1115,8 @@ print(f"   (observed order {TL['front_order']:.2f} from 800 to 3200 cells).")
 # Two things this construction is, and is not. It **is** a derivation from the
 # mechanism, with one dimensionless group and no fitted constants. It is **not**
 # in Itoh, who assumes the exponent and never tests it, and it is compared with no
-# measurement here. Read the numbers below as "what a measured exponent would
-# imply", never as a result about real palladium.
+# measurement here. Read the numbers below as "what this one mechanism would
+# produce", never as a result about real palladium.
 
 # %%
 def series_numbers(pi_read=0.5, surface_power=2.0, r_area=None):
@@ -1034,8 +1154,9 @@ print(f"  so lambda = 1 means a surface exchange rate of {SE['flux_per_area']:.2
 print("  and a 10 % shift of the exponent (n_app = 0.55) appears already at")
 print(f"  lambda = {LAM_AT[0.55]:.3g}, i.e. a surface only {1 / LAM_AT[0.55]:.0f}x faster than the wall.")
 print("  Itoh prints no surface kinetics, so his membrane CANNOT be placed on")
-print("  this axis from this source. The chart says what a measured exponent")
-print("  would imply; it says nothing about what palladium does.")
+print("  this axis from this source. The chart gives the exponent of this one")
+print("  mechanism (surface nearly empty, no gas film); a measured exponent does")
+print("  not by itself identify it.")
 
 fig, ax = plt.subplots(figsize=(7.0, 4.2))
 for pi, style in zip((0.5, 0.05), ("-", "--")):
@@ -1043,10 +1164,10 @@ for pi, style in zip((0.5, 0.05), ("-", "--")):
 ax.axhline(0.5, color="0.5", ls=":", lw=1.2)
 ax.axhline(1.0, color="0.5", ls=":", lw=1.2)
 ax.text(25, 0.525, "Sieverts: bulk-diffusion controlled", fontsize=8, color="0.35")
-ax.text(1.5e-4, 0.955, "surface controlled", fontsize=8, color="0.35")
+ax.text(1.5e-4, 0.955, "surface controlled, nearly empty surface", fontsize=8, color="0.35")
 ax.set(xlabel=r"$\lambda = \alpha_H / a$   (wall conductance / surface conductance)",
        ylabel=r"apparent exponent $n_{app}$", ylim=(0.45, 1.05),
-       title="the exponent is a resistance ratio, and it is not a constant")
+       title="surface step on a nearly empty surface:\nthe exponent is not a constant")
 ax.legend(fontsize=8, loc="center right")
 fig.tight_layout(); plt.show()
 print("The two curves differ, and that is the useful part: with a surface step in")
@@ -1054,9 +1175,8 @@ print("series the flux is NOT a power law, so a fitted exponent depends on the")
 print("pressure range it was fitted over. Note also which way thickness pushes:")
 print("alpha_H = 2 pi l D C_0 / ln(r_o/r_i) RISES as the wall thins, while the")
 print("surface conductance a does not, so lambda = alpha_H/a rises and THINNER")
-print("membranes drift toward n = 1. That is the standard reason very thin Pd")
-print("films stop obeying a square root, and it drops out of this construction")
-print("without having been put in.")
+print("membranes drift toward n = 1 when the surface is nearly empty. On a nearly")
+print("full surface they drift below 1/2 instead (page H1.2).")
 
 # %% [markdown]
 # ## Validation
@@ -1201,6 +1321,40 @@ print(f"     (a uniform-D closed form would give {ALPHA_CF:.4e}, "
 GR0 = graded_wall(nu=0)
 print(f"     break test, same graded D with nu=0: {GR0['Q']:.6e} mol/s  ({GR0['dev'] * 100:+.2f} %)")
 print("     - the quadrature reference does move when the assembly is broken.")
+
+
+def layered_wall(d2=0.5, s2=5.0, joint="harmonic", n_r=400):
+    """Two equal layers, the outer with ``d2`` times D and ``s2`` times C_0.
+
+    Relative deviation from the two resistances in series, for two solves: for the
+    dissolved concentration with D(r) as the profile, and for ``sqrt(p/P_0)`` with
+    ``D(r) C_0(r)``. ``joint`` is the mean at the joint, a cell face.
+    """
+    rm = 0.5 * (RI + RO)
+
+    def profile(ratio):
+        at_joint = 2 * ratio / (1 + ratio) if joint == "harmonic" else 0.5 * (1 + ratio)
+        return lambda r: np.where(np.isclose(r, rm, rtol=0, atol=1e-3 * DELTA), at_joint,
+                                  np.where(r < rm, 1.0, ratio))
+    q_ref = (2 * np.pi * L0 * D_PD * C_0
+             / (np.log(rm / RI) + np.log(RO / rm) / (d2 * s2)))
+    q_c = wall_solve(C_0, 0.0, RI, RO, D_PD, L0, n_r=n_r,
+                     D_profile=lambda r: D_PD * profile(d2)(r))[3][0]
+    q_p = wall_solve(1.0, 0.0, RI, RO, D_PD, L0, n_r=n_r,
+                     D_profile=lambda r: D_PD * C_0 * profile(d2 * s2)(r))[3][0]
+    return dict(d_only=q_c / q_ref - 1.0, root_p=q_p / q_ref - 1.0)
+
+
+print()
+print("check 4a - a wall whose solubility changes too")
+print("   Two equal layers (illustrative, no such wall is printed anywhere): the outer")
+print("   one has half the diffusivity and five times the solubility. The dissolved")
+print("   concentration jumps at the joint; sqrt(p/P_0) does not. Reference: the two")
+print("   logarithmic resistances in series, each with its own D C_0.")
+LW = layered_wall()
+print(f"     solved for c with D(r) as the profile            : {LW['d_only'] * 100:+.0f} % off")
+print(f"     solved for sqrt(p/P_0) with D(r) C_0(r) as profile: below 1e-6 (here {LW['root_p']:.0e})")
+print("   So with a varying solubility the second form is the one to use.")
 
 # %%
 def channel_ladder(pi, ns, n=None, ref_pi=None, noise_n=None):
@@ -1388,6 +1542,9 @@ C.value("alpha_H_printed", ALPHA_H, rtol=1e-9, unit="mol/s")
 C.value("D_H_in_Pd", D_PD, rtol=1e-9, unit="m2/s")
 C.value("C_0", C_0, rtol=1e-9, unit="mol/m3")
 C.value("wall_thickness", DELTA, rtol=1e-9, unit="m")
+C.value("C_0_vs_holleck_H2_basis_pct", SB["dev_h2_pct"], rtol=1e-3,
+        note="C_0 against Holleck's solubility at 1 atm counted as H2")
+C.value("holleck_H_basis_over_C_0", SB["h_over_c0"], rtol=1e-4)
 # check 1 and section 1a
 C.value("alpha_H_dev_vs_printed_pct", W["dev_printed"] * 100, rtol=1e-3)
 C.value("alpha_H_od_reading_dev_pct", W["dev_od"] * 100, rtol=1e-3)
@@ -1417,6 +1574,10 @@ C.bound("wall_grid_error_over_noise_n160", WALL_ERR_OVER_NOISE, min=1e3, basis="
         note="the order is fitted to error, not to round-off of the solve")
 C.value("graded_D_fv_vs_quadrature_rel", abs(GR["dev"]), rtol=1e-2)
 C.value("graded_D_uniform_gap_pct", GR["uniform_gap"] * 100, rtol=1e-3)
+C.value("layered_wall_D_only_gap_pct", LW["d_only"] * 100, rtol=1e-3,
+        note="two layers, D ratio 0.5 and solubility ratio 5, solved for c with D(r)")
+C.bound("layered_wall_root_p_rel", abs(LW["root_p"]), max=1e-6, basis="chosen",
+        note="the same wall solved for sqrt(p/P_0) with D C_0; discretisation error at n_r = 400")
 # section 3
 C.value("Pi_itoh", PI_ITOH, rtol=1e-6)
 C.value("Pi_crit", PI_CRIT, rtol=1e-6)
@@ -1426,6 +1587,15 @@ C.value("y_H_required_half_power_clean_permeate", IT["y_req"], rtol=1e-6)
 C.value("y_H_both_sides_itoh_loaded_permeate", IT["y_both"], rtol=1e-6)
 C.value("y_both_over_y_required", IT["both_over_req"], rtol=1e-6)
 C.value("spare_capacity_50x_square", IT["square_example"], rtol=1e-6)
+C.value("separator_inlet_mole_fraction", IT["y_in"], rtol=1e-6)
+# the purged reactor, in H1.4's model
+C.value("reactor_conversion_printed_alpha", RM["X"], rtol=1e-5)
+C.bound("reactor_conversion_shift_alpha_third", RM["shift_third"], max=1e-5, basis="chosen",
+        note="the conversion does not see alpha_H at a third of its printed value")
+C.value("reactor_alpha_divisor_drop_0p001", RM["div"][1e-3], rtol=1e-3)
+C.value("reactor_alpha_divisor_drop_0p01", RM["div"][1e-2], rtol=1e-3)
+C.value("reactor_conversion_alpha_over_spare", RM["X_div"], rtol=1e-4,
+        note="alpha_H divided by Pi/Pi_crit")
 C.value("demo_outlet_half_n1600", W_HALF_OUT, rtol=1e-4)
 C.value("demo_outlet_lin_over_half", W_LIN_OUT / W_HALF_OUT, rtol=1e-4)
 # section 4 and 4a
@@ -1555,6 +1725,14 @@ brk("thick comparison wall at r_o/r_i = 2 instead of 3", "wall_nu0_break_thick_p
 WLf, WNf = wall_ladder(ns=(640, 1280))
 brk("order fitted on 640 to 1280 cells, where the error meets round-off",
     "wall_grid_error_over_noise_n160", WLf[1280] / WNf[1280])
+brk("arithmetic instead of harmonic mean at the joint of the layered wall",
+    "layered_wall_root_p_rel", abs(layered_wall(joint="arithmetic")["root_p"]))
+brk("solubility of the outer layer 10x instead of 5x", "layered_wall_D_only_gap_pct",
+    layered_wall(s2=10.0)["d_only"] * 100)
+row = "Holleck's solubility taken 100 K too high"
+SBt = solubility_basis(temp=T + 100.0)
+brk(row, "C_0_vs_holleck_H2_basis_pct", SBt["dev_h2_pct"])
+brk(row, "holleck_H_basis_over_C_0", SBt["h_over_c0"])
 brk("graded D read as a tripling instead of a doubling", "graded_D_uniform_gap_pct",
     graded_wall(gain=2.0)["uniform_gap"] * 100)
 
@@ -1565,8 +1743,16 @@ for metric, key in [("Pi_itoh", "Pi"), ("L_ext_over_tube_itoh_clean_permeate", "
                     ("y_H_required_half_power_clean_permeate", "y_req"),
                     ("y_H_both_sides_itoh_loaded_permeate", "y_both"),
                     ("y_both_over_y_required", "both_over_req"),
-                    ("Pi_over_Pi_crit_itoh", "spare"), ("Pi_crit", "Pi_crit")]:
+                    ("Pi_over_Pi_crit_itoh", "spare"), ("Pi_crit", "Pi_crit"),
+                    ("separator_inlet_mole_fraction", "y_in")]:
     brk(row, metric, IT1[key])
+row = "cyclohexane feed of the reactor doubled"
+RM2 = reactor_margin(IT["spare"], feed_factor=2.0)
+brk(row, "reactor_conversion_printed_alpha", RM2["X"])
+brk(row, "reactor_conversion_shift_alpha_third", RM2["shift_third"])
+brk(row, "reactor_alpha_divisor_drop_0p001", RM2["div"][1e-3])
+brk(row, "reactor_alpha_divisor_drop_0p01", RM2["div"][1e-2])
+brk(row, "reactor_conversion_alpha_over_spare", RM2["X_div"])
 brk("linear law (n = 1) in the spare-capacity argument", "spare_capacity_50x_square",
     itoh_numbers(n=1.0)["square_example"])
 row = "1-law compared at the same Pi, not at the same inlet flux"
@@ -1698,10 +1884,12 @@ print("\n".join(out))
 # What the solve buys is everything the closed form cannot express, and the page
 # demonstrates one case: **a wall whose diffusivity varies with position**
 # (check 4). Change one argument and the same assembly returns a permeance no
-# $\ln(r_o/r_i)$ can give: the route to composite membranes, Pd-Ag gradients,
-# loading-dependent $D$, or a supported film whose support is a second resistance
-# in series. The reference there is a quadrature of the resistance integral, not
-# the code being tested.
+# $\ln(r_o/r_i)$ can give. The reference there is a quadrature of the resistance
+# integral, not the code being tested. If the solubility also varies (layered Pd and
+# Pd-Ag, composition gradients), the dissolved concentration is not continuous: solve
+# for $\sqrt{p/P_0}$ instead, with boundary values from the gas and $D(r)\,C_0(r)$ as
+# the profile, harmonic mean at a jump (check 4a). A loading-dependent $D$ needs an
+# iteration, and a porous support needs its own resistance, linear in $p$.
 #
 # For the channel, what the solve buys is a **lesson in choosing the unknown,
 # with a number on it**. The finite-volume/Newton form reproduces the exact
@@ -1725,14 +1913,15 @@ print("\n".join(out))
 # The genuinely new quantitative content is the pair of numbers this page puts on
 # the law: $\Pi_\mathrm{crit} = G(1,\beta)$, the capacity ratio below which the
 # membrane is the bottleneck *on a clean permeate side*, and the
-# $y_H \sim \Pi^{-1/n}$ scaling that turns spare capacity into driving force.
-# Neither is in the source. Together they *explain*, rather than restate, `H1.4`'s
-# finding that its measured conversion cannot see $\alpha_H$: at $\Pi \approx$ 51
-# against $\Pi_\mathrm{crit} \approx$ 2.8, permeation is 18× from being the
-# limiting resistance, which is precisely the condition (with equilibrium
-# kinetics) that puts `H1.4`'s model on its co-current fast-permeation ceiling,
-# and on that ceiling the conversion depends on $K_p$ and the purge split alone,
-# so the permeance has no observable left to move.
+# $y_H \sim \Pi^{-1/n}$ scaling that says what spare capacity is worth when the feed
+# side is well mixed. Neither is in the source. They belong to a clean permeate:
+# there Itoh's tube, at $\Pi \approx$ 51 against $\Pi_\mathrm{crit} \approx$ 2.8, has
+# 18× the capacity it needs. For his purged reactor the page measures the margin
+# with `H1.4`'s own model, about 7×. That *explains*, rather than restates, `H1.4`'s
+# finding that its measured conversion cannot see $\alpha_H$: at the printed
+# permeance the model is on its co-current fast-permeation ceiling, where the
+# conversion depends on $K_p$ and the purge split alone, so the permeance has no
+# observable left to move.
 
 # %% [markdown]
 # ## Reuse
@@ -1751,8 +1940,9 @@ print("\n".join(out))
 #
 # The two pieces to change are (i) `sieverts_c`, the map from gas pressure to the
 # concentration at the face, which `wall_solve` takes as its boundary values, and
-# (ii) the driving force in `Permeator.driving` (the exponent `n`, the permeate
-# loading `y_perm`). The operators do not change at all.
+# (ii) the driving force in `Permeator.driving` (the exponent `n`, with the
+# substitution of the third trap below, and the permeate loading `y_perm`). The
+# operators do not change at all.
 #
 # **Three traps this page pays for.**
 #
@@ -1778,20 +1968,24 @@ print("\n".join(out))
 #   differenced slope over `NumJac`'s absolute step `eps_jac` does not follow it
 #   where the variable falls far below that step; a smaller `eps_jac` (1e-10
 #   here) restores convergence. Solve for
-#   $s = \sqrt{w}$ instead: the sink becomes linear near zero, the bound
-#   $s \ge 0$ keeps $w = s^2$ non-negative by construction, and the operators stay
-#   the same, multiplied by $\mathrm{diag}(2s)$ in the Jacobian
-#   (`Permeator.residual_s`). Reach for front tracking (`S12`) only after that.
+#   $s = w^n$ instead ($\sqrt{w}$ here): the sink becomes linear near zero, the bound
+#   $s \ge 0$ keeps $w = s^{1/n}$ non-negative by construction, and the operators stay
+#   the same, multiplied by $\mathrm{diag}(s^{1/n-1}/n)$ in the Jacobian
+#   (`Permeator.residual_s` is the case $n = \tfrac12$). Reach for front tracking (`S12`) only after that.
 #
 # **Related pages.** [`H1.4`](../H1.4-itoh-membrane-dehydrogenation/) is this law
 # inside a reactor, from the same paper; read its validation section for what a
 # reactor measurement can and cannot say about a permeance.
+# [`H1.2`](../H1.2-ward-dao-palladium-limiting-step/) resolves the surface steps and
+# shows which one limits;
+# [`H1.3`](../H1.3-pd-membrane-concentration-polarisation/) and
+# [`H1.6`](../H1.6-gallucci-membrane-film-limitation/) add the gas film.
 # [`H1.7`](../H1.7-solution-diffusion/) is the polymeric counterpart, where the
 # transport step is the same and the sorption step is not.
 #
 # ### Sources
 #
-# - **Read, and the source of every equation and number here:** Itoh, N. (1987),
+# - **Read, and the source of every equation and permeation number here:** Itoh, N. (1987),
 #   "A membrane reactor using palladium", *AIChE Journal* **33**(9) 1576-1578,
 #   [doi:10.1002/aic.690330921](https://doi.org/10.1002/aic.690330921): Eq. 1 and
 #   the constants beneath it.
@@ -1802,6 +1996,10 @@ print("\n".join(out))
 #   (B)* **34**, 158.
 # - **Cited by Itoh for $D = 9.23\times10^{-10}$ m²/s; not consulted here:**
 #   Nagamoto, H. & Inoue, H. (1985), *Chem. Eng. Commun.* **34**, 315.
+# - **Read, for the exponents below ½ and Holleck's solubility:** Ward, T. L. & Dao, T.
+#   (1999), *J. Membr. Sci.* **153**, 211-231,
+#   [doi:10.1016/S0376-7388(98)00256-7](https://doi.org/10.1016/S0376-7388(98)00256-7);
+#   the numbers are loaded from page `H1.2`.
 #
 # The catalog entry for this case also names Caravella et al. (2010) for the
 # empirical pressure exponent. That paper is not on disk and is **not** used
@@ -1818,6 +2016,9 @@ for lit, name in [
     ("2500", "spare_capacity_50x_square"), ("19", "y_both_over_y_required"),
     ("51", "Pi_itoh"), ("2.8", "Pi_crit"), ("5.5 %", "L_ext_over_tube_itoh_clean_permeate"),
     ("1e-9", "alpha_fv_vs_closed_form_rel"), ("below 1e-9", "s_form_vs_march_maxabs"),
+    ("7", "reactor_alpha_divisor_drop_0p001"), ("6.6", "reactor_alpha_divisor_drop_0p001"),
+    ("7.5", "reactor_alpha_divisor_drop_0p01"), ("0.68", "reactor_conversion_alpha_over_spare"),
+    ("0.998", "reactor_conversion_printed_alpha"),
 ]:
     claims.says(lit, name)
 
@@ -1840,6 +2041,8 @@ for lit, name in [
     ("5.5 %", "L_ext_over_tube_itoh_clean_permeate"),
     ("3.8e-4", "y_H_required_half_power_clean_permeate"),
     ("7.2e-3", "y_H_both_sides_itoh_loaded_permeate"), ("19", "y_both_over_y_required"),
+    ("7", "reactor_alpha_divisor_drop_0p001"), ("0.68", "reactor_conversion_alpha_over_spare"),
+    ("0.998", "reactor_conversion_printed_alpha"), ("0.37", "separator_inlet_mole_fraction"),
     ("9", "tail_cells_to_zero"), ("16", "sweep_points_w_form_stalls"),
     ("below 1e-10", "sweep_max_residual"), ("7.2e-7", "wall_grid_rel_err_n5"),
     ("217", "channel_break_ratio_mole_fraction"), ("below 1e-9", "s_form_vs_march_maxabs"), ("1280", "C_0"), ("9.23e-10", "D_H_in_Pd"),

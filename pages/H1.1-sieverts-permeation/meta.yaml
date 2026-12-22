@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 15
+runtime_seconds: 18
 datasets:
   - itoh-1987-permeation.csv
 
@@ -25,6 +25,9 @@ validation:
   - the resolving power of that identity, measured rather than asserted. A wrong `nu` costs 1.16 % against the baseline solve on a wall 2.4 % of the tube radius and 45 % on a wall with r_o/r_i = 3, and a grid of 5 cells costs 7.2e-7; alpha_H also constrains only the ratio r_o/r_i = 1.023522, so the printed 200 um wall is what turns a ratio into a radius (1 % window, r_i = 8.417 to 8.589 mm)
   - the INDEPENDENT geometric witness, re-read on the native 300 dpi bitmap of journal page 1577. Figure 1 prints the dimension values 0.2, 17(phi), 28(phi) and 140 [mm], and the 17(phi) arrowheads terminate on the INNER faces of the two membrane lines, with the wall dimensioned separately as 0.2, giving the bore from the drawing alone, in contradiction to the text's "17.0 mm OD". Printed values are recorded as fact, the arrowhead reading as an interpretation, with a non-blocking follow-up asking the maintainer to confirm it
   - the wall solve against its closed form on a seven-level grid ladder, second order with the finest fitted error at least 1e3 times the solve's round-off, and against a quadrature of the resistance integral for a wall whose D varies with position, where no closed form exists (2.9e-7)
+  - a wall of two layers with different diffusivity and solubility against the two resistances in series. Solved for sqrt(p/P_0) with D C_0 as the profile it agrees below 1e-6; solved for the dissolved concentration with D(r) alone it is -53 % off
+  - the margin of Itoh's purged reactor, computed with the model of page H1.4. The conversion is lower by 0.001 at alpha_H/6.6 and by 0.01 at alpha_H/7.5, and is 0.68 at alpha_H/18
+  - the basis of C_0 (mol H2 per m3, which Itoh does not state) against Holleck's solubility as printed by Ward and Dao (1999), -5.2 % on the H2 basis and a factor 2.11 on the H basis
   - the channel solve against the exact inverted antiderivative G for the half-power law, six-level grid ladder, first order, max deviation 2.4e-4 at n_z = 3200; the extinction-length invariant L + G(w)/Pi = L_ext holds to 1.4e-4 relative at every cell
   - the same ladder ABOVE Pi_crit, at Itoh's own Pi = 51.4, from a marched initial guess. First order, 4.9e-3 at n_z = 3200, every value non-negative (the march leaves 3014 of 3200 cells at exactly zero, the front position plus the float64 underflow width), and the front placed to O(h), so the fixed grid does resolve the extinction point
   - the same channel with a loaded permeate against an independent quadrature reference (2e-4), confirming that the half-power law strips only to the pressure-matched floor beta y'/(1 - y') when the permeate side is not clean
@@ -38,33 +41,38 @@ adds: >
   solve buys is the wall the closed form cannot express, and the page
   demonstrates it: a position-dependent diffusivity, checked against a
   quadrature of the resistance integral, where the uniform-D answer is -30.6 %
-  off. That is the route to composite membranes, Pd-Ag gradients,
-  loading-dependent D, and supported films.
+  off. That is the route to walls with a position-dependent permeability D C_0,
+  solved in sqrt(p/P_0) where the solubility varies too, because the dissolved
+  concentration is then not continuous. A loading-dependent D needs an iteration,
+  and a porous support needs its own resistance, linear in p.
 
   The new quantitative content is two numbers the source does not contain. The
   capacity ratio Pi = alpha_H/u_H0 and its critical value
-  Pi_crit = G(1, beta) = 2.84 separate the membrane-limited regime from the
-  flow-limited one, and the scaling y_H ~ Pi^(-1/n) says what spare capacity is
-  worth: under a half-power law it is worth its SQUARE. Itoh's tube sits at
-  Pi = 51.4 against Pi_crit = 2.84, so permeation is 18x from being the limiting
-  resistance. That is the condition (with equilibrium kinetics) that puts page
-  H1.4's model on its co-current fast-permeation ceiling, and on that ceiling the
-  conversion is a function of K_p and the purge split alone, so the permeance
-  has no observable left to move. That EXPLAINS, rather than restates, H1.4's
-  verified finding that its measured conversion is completely insensitive to
-  alpha_H. Two numbers go with it and they describe DIFFERENT problems: the same
-  membrane run as a SEPARATOR ON A CLEAN PERMEATE against the duty his reaction
-  sets would strip it in 5.5 % of the tube at a driving mole fraction of 3.8e-4,
-  whereas Itoh's actual reactor loads its permeate with an argon purge, so at the
-  ceiling both sides carry the same H2 mole fraction y = 7.2e-3 (19x that
-  3.8e-4), the driving difference tends to zero, and with y' > 0 there is no
-  finite extinction length at all.
+  Pi_crit = G(1, beta) = 2.84 separate, on a clean permeate, the membrane-limited
+  regime from the flow-limited one, and the scaling y_H ~ Pi^(-1/n) says what spare
+  capacity is worth when the feed side is well mixed: under a half-power law it is
+  worth its SQUARE. Itoh's tube sits at Pi = 51.4 against Pi_crit = 2.84, so as a
+  SEPARATOR ON A CLEAN PERMEATE it has 18x the capacity the duty of his reaction
+  needs: in plug flow it would strip the hydrogen in 5.5 % of the tube, the mole
+  fraction falling from 0.37 to 0; with a well-mixed feed side, using the whole
+  tube, it would hold the mole fraction at 3.8e-4. Itoh's actual reactor loads its
+  permeate with an argon purge, and its margin is smaller: in H1.4's model the
+  conversion starts to fall when the permeance is divided by about 7, and is 0.68
+  instead of 0.998 when it is divided by 18. At the printed permeance that model is
+  on its co-current fast-permeation ceiling, where both sides carry the same H2 mole
+  fraction y = 7.2e-3 (19x that 3.8e-4), the driving difference tends to zero, and
+  the conversion is a function of K_p and the purge split alone. That EXPLAINS,
+  rather than restates, H1.4's verified finding that its measured conversion is
+  completely insensitive to alpha_H.
 
   The half-power exponent is also given its two structural consequences: a
   finite extinction length (an exponent of 1 never empties the tube, because the
   logarithm diverges), and, in section 5, the apparent exponent produced when a
-  finite surface step is put in series with the wall, which runs from 1/2 to 1
-  and is not a constant even at fixed lambda.
+  finite step on a nearly empty surface is put in series with the wall, which runs
+  from 1/2 to 1 and is not a constant even at fixed lambda. That is one mechanism
+  only: on a nearly full surface the exponent falls below 1/2 (Ward and Dao 1999,
+  page H1.2), and a gas film also raises it (H1.3, H1.6), so a measured exponent
+  does not by itself identify the surface.
 
 agreement: >
   The single number the source prints, alpha_H = 4.47e-5 mol/s, is reproduced

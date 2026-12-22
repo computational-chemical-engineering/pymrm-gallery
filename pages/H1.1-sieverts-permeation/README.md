@@ -5,6 +5,22 @@ AIChE Journal **33**(9) 1576–1578,
 [doi:10.1002/aic.690330921](https://doi.org/10.1002/aic.690330921): his Eq. 1
 and the constants beneath it.
 
+**A palladium wall passes hydrogen in proportion to the difference of the square
+roots of the hydrogen pressures, as long as the surface steps are fast and no gas
+film limits. Against a clean permeate such a wall strips a plug-flow feed
+completely in a finite length, which a flux linear in the pressure never does.
+Itoh's tube has 18 <!-- claim: Pi_over_Pi_crit_itoh --> times the capacity that a
+clean-permeate separator with his hydrogen duty would need. His reactor, purged
+with argon, has less margin: in the model of page `H1.4` its conversion starts to
+fall when the permeance is divided by about
+7 <!-- claim: reactor_alpha_divisor_drop_0p001 -->, and is
+0.68 <!-- claim: reactor_conversion_alpha_over_spare --> instead of
+0.998 <!-- claim: reactor_conversion_printed_alpha --> when it is divided by
+  18 <!-- claim: Pi_over_Pi_crit_itoh -->.
+The page derives the permeance he prints,
+4.47e-5 <!-- claim: alpha_H_printed --> mol/s, from his diffusivity, solubility and
+wall; it compares nothing with a permeation measurement, because he prints none.**
+
 This is the *closure*, not the reactor. The reactor built on it is
 [`H1.4`](../H1.4-itoh-membrane-dehydrogenation/), from the same paper.
 
@@ -20,7 +36,12 @@ This is the *closure*, not the reactor. The reactor built on it is
   Sieverts & Danz (1936) is cited for exactly one number:
   `C_0 = 1280 <!-- claim: C_0 --> mol/m3`, the solubility of hydrogen in
   palladium at 473 K in equilibrium with 1.013e5 Pa, the amplitude of
-  `c = C_0 sqrt(p/P_0)`.
+  `c = C_0 sqrt(p/P_0)`. Itoh does not state whether it counts H or H2. Eq. 1 is a
+  rate of H2, so it must count mol H2 per m3, and Holleck's solubility at 473 K, as
+  printed by Ward and Dao (1999), agrees: `C_0` is
+  -5.2 <!-- claim: C_0_vs_holleck_H2_basis_pct --> % from its H2 value, while its H
+  value is 2.11 <!-- claim: holleck_H_basis_over_C_0 --> times `C_0`. With a
+  solubility in mol H/m3 or H/Pd, halve the flux.
 - **No permeation measurement is printed.** No flux, no measured permeance, no
   pressure sweep. `alpha_H = 4.47e-5 <!-- claim: alpha_H_printed --> mol/s` is
   *computed* by Itoh from `D` and `C_0`, and it is the only external number this
@@ -61,7 +82,12 @@ needed.
 2. **Internal identities.** The wall solve against its closed form, second order
    over seven grids; against a quadrature of the resistance integral on a wall
    with position-dependent `D`, where no closed form exists
-   (2.9e-7 <!-- claim: graded_D_fv_vs_quadrature_rel -->). The channel solve
+   (2.9e-7 <!-- claim: graded_D_fv_vs_quadrature_rel -->); against two resistances
+   in series on a wall of two layers with different solubility, where the solve must
+   be for `sqrt(p/P_0)` with `D C_0` as the profile (below
+   1e-6 <!-- claim: layered_wall_root_p_rel -->; solving for the dissolved
+   concentration with `D(r)` alone is
+   -53 <!-- claim: layered_wall_D_only_gap_pct --> % off). The channel solve
    against the exact inverted antiderivative `G` of the half-power law, first
    order, 2.4e-4 <!-- claim: channel_fv_vs_exact_maxabs_n3200 --> at
    `n_z = 3200`; the extinction-length invariant `L + G(w)/Pi = L_ext` to
@@ -88,36 +114,48 @@ Two numbers that are not in the source, and one that is:
 
 - `Pi = alpha_H / u_H0`, the membrane's capacity divided by its duty, and
   `Pi_crit = G(1, beta) = 2.84 <!-- claim: Pi_crit -->`, below which permeation
-  is the bottleneck;
-- `y_H ~ Pi^(-1/n)`: under a half-power law spare capacity is worth its
-  **square** (50× capacity gives a
+  is the bottleneck on a clean permeate;
+- `y_H ~ Pi^(-1/n)`: with a well-mixed feed side and a clean permeate, spare
+  capacity under a half-power law is worth its **square** (50× capacity gives a
   2500 <!-- claim: spare_capacity_50x_square -->× lower driving mole fraction);
-- Itoh's own tube at `Pi = 51.4` against `Pi_crit = 2.84`: **permeation is
-  18 <!-- claim: Pi_over_Pi_crit_itoh -->× from being the limiting resistance.**
-  That is the condition (with equilibrium kinetics) that puts `H1.4`'s model on
-  its co-current fast-permeation ceiling, and on that ceiling the conversion is
-  a function of `K_p` and the purge split alone, so the permeance has no
-  observable left to move. That *explains*, rather than restates, `H1.4`'s
-  verified finding.
-  **Two numbers that go with it, and they describe different problems.** The
-  same membrane *run as a separator on a clean permeate* against the duty his
-  reaction sets would strip it in
-  5.5 % <!-- claim: L_ext_over_tube_itoh_clean_permeate --> of the tube at a
-  driving mole fraction of 3.8e-4 <!-- claim: y_H_required_half_power_clean_permeate -->.
-  Itoh's actual reactor does neither: his permeate is **loaded** with an argon
-  purge, so at the ceiling both sides carry the same hydrogen mole fraction,
+  in plug flow the length needed falls only as `1/Pi`;
+- Itoh's own tube at `Pi = 51.4` against `Pi_crit = 2.84`: run as a separator on
+  a clean permeate it has 18 <!-- claim: Pi_over_Pi_crit_itoh -->× the capacity
+  its duty needs. In plug flow it would strip the hydrogen in
+  5.5 % <!-- claim: L_ext_over_tube_itoh_clean_permeate --> of the tube, the mole
+  fraction falling from 0.37 <!-- claim: separator_inlet_mole_fraction --> to 0;
+  with a well-mixed feed side, using the whole tube, it would hold the mole
+  fraction at 3.8e-4 <!-- claim: y_H_required_half_power_clean_permeate -->.
+- Itoh's **reactor** is not that separator, and the ratio 18 <!-- claim: Pi_over_Pi_crit_itoh --> is not its margin. His permeate
+  is **loaded** with an argon purge, so at the ceiling both sides carry the same
+  hydrogen mole fraction,
   `y = 7.2e-3 <!-- claim: y_H_both_sides_itoh_loaded_permeate -->`,
-  19 <!-- claim: y_both_over_y_required -->× that driving fraction; the driving
-  difference tends to zero, and with `y' > 0` there is no finite extinction
-  length at all (check 5b).
+  19 <!-- claim: y_both_over_y_required -->× the value held by the well-mixed
+  separator; the driving difference tends to zero, and with `y' > 0` there is no
+  finite extinction length at all (check 5b). In `H1.4`'s model the conversion is
+  lower by 0.001 when the permeance is divided by
+  6.6 <!-- claim: reactor_alpha_divisor_drop_0p001 -->, by 0.01 when it is divided
+  by 7.5 <!-- claim: reactor_alpha_divisor_drop_0p01 -->, and is
+  0.68 <!-- claim: reactor_conversion_alpha_over_spare --> instead of
+  0.998 <!-- claim: reactor_conversion_printed_alpha --> when it is divided by
+  18 <!-- claim: Pi_over_Pi_crit_itoh -->.
+  At the printed permeance that model is on its co-current fast-permeation
+  ceiling, where the conversion is a function of `K_p` and the purge split alone,
+  so the permeance has no observable left to move. That *explains*, rather than
+  restates, `H1.4`'s verified finding.
 
 The exponent is then given its consequences: a permeator with `n < 1` empties in
 a **finite** length while `n = 1` never does (the logarithm diverges), and a
-finite surface step in series with the wall produces an apparent exponent that
-runs from ½ to 1 and is not even constant at fixed resistance ratio. That
-section is a derivation from the mechanism with one dimensionless group,
-compared with no data, and Itoh's membrane cannot be placed on its axis because
-no surface kinetics are printed.
+finite step on a nearly empty surface in series with the wall produces an apparent
+exponent that runs from ½ to 1 and is not even constant at fixed resistance ratio.
+That is one mechanism only: on a nearly full surface, as in desorption control at
+low temperature, the exponent falls below ½ (Ward and Dao 1999, page
+[`H1.2`](../H1.2-ward-dao-palladium-limiting-step/)), and a gas film raises it
+([`H1.3`](../H1.3-pd-membrane-concentration-polarisation/),
+[`H1.6`](../H1.6-gallucci-membrane-film-limitation/)), so a measured exponent does
+not by itself identify the surface. That section is a derivation from the
+mechanism with one dimensionless group, compared with no data, and Itoh's membrane
+cannot be placed on its axis because no surface kinetics are printed.
 
 ## Files
 
@@ -201,3 +239,24 @@ which Newton cannot reach the solution" is what a later reader needs.
 - 2026-10-30: said that `H1.4` records the same flat-start trap; `H1.4` solves
   from its inlet state with `pymrm.newton` and no marched guess, so the
   cross-reference is removed.
+- 2026-12-22: stated "permeation is 18× from being the limiting resistance". That ratio
+  holds for the same tube run as a separator on a clean permeate; the margin of
+  Itoh's purged reactor is about 7 <!-- claim: reactor_alpha_divisor_drop_0p001 -->×
+  in `H1.4`'s model.
+- 2026-12-22: stated that with slow surface steps the exponent goes to 1 and that
+  "Anything between the two says the resistances are comparable". That holds for a
+  nearly empty surface; on a nearly full surface the exponent falls below ½, and a
+  gas film also raises it.
+- 2026-12-22: stated that the membrane "would strip it in 5.5 % of the tube at a
+  driving mole fraction of 3.8e-4". These are two operations: plug flow needs that
+  length, with the mole fraction falling from
+  0.37 <!-- claim: separator_inlet_mole_fraction --> to 0; a well-mixed feed side
+  holds that mole fraction with the whole tube.
+- 2026-12-22: called a wall solve with a position-dependent `D` "the route to
+  composite membranes, Pd-Ag gradients, loading-dependent $D$, or a supported film".
+  It is right only where the solubility is uniform; with a varying solubility the
+  solve must be for `sqrt(p/P_0)` with `D C_0`, a loading-dependent `D` needs an
+  iteration, and a porous support needs a resistance linear in `p`.
+- 2026-12-22: advised "Solve for $s = \sqrt{w}$ instead" for any sink with an
+  exponent below 1. That makes the sink linear near zero only for the exponent ½;
+  for another exponent `n` it is `s = w^n`.
