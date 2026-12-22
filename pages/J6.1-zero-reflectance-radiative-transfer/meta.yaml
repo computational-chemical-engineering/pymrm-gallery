@@ -4,7 +4,7 @@ id: J6.1
 slug: zero-reflectance-radiative-transfer
 title: "Brucato and Rizzuti (1997): zero reflectance against the radiative transfer equation in a TiO2 slab"
 section: J
-status: planned
+status: published
 tier: T1
 priority: P2
 structures: [S3, S5]

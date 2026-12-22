@@ -5,7 +5,7 @@ In a fuel cell with a saturated membrane, protons drag water to the cathode and 
 - **Structures:** `S3` (steady boundary value problem on a layered domain), `S10` (pressure and potential fixed by constraints on the fluxes)
 - **Reference:** D. M. Bernardi and M. W. Verbrugge, J. Electrochem. Soc. 139(9), 2477-2491 (1992), doi `10.1149/1.2221251` (journal page = PDF page + 2475). The half cell of the same authors, AIChE J. 37(8), 1151-1163 (1991), doi `10.1002/aic.690370805`, is used for one comparison. Ticianelli et al. (1988) and Verbrugge and Hill (1990) are cited by the paper, not consulted. The closed form with layers, the gas moments, the equivalent thickness and the sum for the cell potential are the page's own, verified on the page.
 - **Data:** Figs. 3, 4, 8 and 9, DIGITISED (tier 6): model curves of the paper, not measurements; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

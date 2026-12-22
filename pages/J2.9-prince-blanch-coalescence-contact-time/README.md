@@ -5,7 +5,7 @@ Prince and Blanch (1990) build the coalescence rate of bubbles from three collis
 - **Structures:** `S11` (population balance in the bubble volume)
 - **Reference:** M. J. Prince and H. W. Blanch, AIChE J. 36(10), 1485-1499 (1990), doi `10.1002/aic.690361004` (journal page = PDF page + 1484). The gas hold-up, which the paper does not print, comes from K. Akita and F. Yoshida (1973), doi `10.1021/i260045a015`, Eq. 11 (page `F1.1`). Kirkpatrick and Lockett (1974), Levich (1962), Oolman and Blanch (1986) and Chesters and Hofman (1982) are cited by the paper, not consulted. The closed form for the drainage with attraction, the class scheme and the fits are the page's own, verified on the page.
 - **Data:** Figs. 1, 2 and 5 to 8 and the zero-salt points of Figs. 11, 12 and 14, DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

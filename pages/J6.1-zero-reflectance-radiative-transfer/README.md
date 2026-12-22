@@ -5,7 +5,7 @@ Brucato and Rizzuti (1997) model the light in a slurry of TiO2 as if every photo
 - **Structures:** `S3` (steady boundary-value problem in depth), `S5` (first-order upwind transport per direction)
 - **Reference:** A. Brucato and L. Rizzuti, Ind. Eng. Chem. Res. 36(11), 4740-4747 (1997), doi `10.1021/ie960259j`. Second source: A. E. Cassano and O. M. Alfano, Catal. Today 58, 167-197 (2000), doi `10.1016/S0920-5861(00)00251-0`. Cabrera et al. (1996), the source of the coefficients, is cited by the review and was not consulted. The integral equation, the plateau and the diffusion approximation are the page's own derivations, checked on the page.
 - **Data:** bead sizes and slopes printed (tier 2); the optical coefficients, the transmission points, two drawn lines and two plateau values DIGITISED (tier 4), and the headline rests on them; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

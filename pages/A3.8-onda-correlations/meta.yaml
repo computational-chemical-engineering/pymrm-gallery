@@ -51,7 +51,7 @@ caveats:
   - "The illustrative absorber is a page choice: air and water at 25 C from standard tables, sigma_c/sigma = 0.85, m = 1, G = 2000 kg/(m2 hr) and the 95 % duty. The geometry a_t D_p = 6(1-eps) = 3.4 for spheres is Onda's (page 58) and the only one the article supplies. Every elasticity is printed with f_G and phi, which carry the operating-point dependence."
   - "The L range of Table 1's runs is not printed, so no n is computed for an individual row; the comparison uses only the window, which needs no property data."
   - "The four error bands (+-20 %, +-20 %, +-30 %, +-30 %) are the authors' assessments of their own fits; they are quoted as claims and used only as the scale against which the 1/3 is judged unseen."
-  - "No three-way comparison with Billet-Schultes (A3.9) or Rocha-Bravo-Fair (A3.10): neither source is on disk."
+  - "No three-way comparison with Billet-Schultes (A3.9) or Rocha-Bravo-Fair (A3.10)."
 
 reference:
   authors:

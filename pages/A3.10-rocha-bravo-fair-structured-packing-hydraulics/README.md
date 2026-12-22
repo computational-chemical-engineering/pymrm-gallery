@@ -5,7 +5,7 @@ Rocha, Bravo and Fair (1993) give the liquid holdup and the pressure drop of cor
 - **Structures:** none (algebraic model)
 - **Reference:** J. A. Rocha, J. L. Bravo and J. R. Fair, Ind. Eng. Chem. Res. 32(4), 641-651 (1993), doi `10.1021/ie00016a010` (journal page = PDF page + 640). Part 2 (mass transfer) and the sources of the measurements are cited by the paper, not consulted. The fold condition, the contraction ratio of the substitution, the slope and the elasticity are the page's own derivations, verified on the page.
 - **Data:** Tables II to IV typed from the page images; calculated and measured points of Figs. 7 to 13 DIGITISED (tier 4); independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

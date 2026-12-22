@@ -1592,7 +1592,8 @@ models:
       also tests the printed ranking of the reactors over a wide range of conditions, the effect of
       self-engulfment, and the assumption of an instantaneous first reaction.
     section: A
-    status: planned
+    status: published
+    page: pages/A2.9-baldyga-bourne-engulfment/
     tier: T1
     priority: P2
     structures: [S1]
@@ -2506,8 +2507,7 @@ models:
       geometry taken from the paper is a_t D_p = 6(1-eps) = 3.4 for spheres, page 58.
       The pymrm-versus-closed-form column check is a discretisation check ONLY and is
       labelled as one. The page does NOT compare Onda with Billet-Schultes (A3.9) or
-      Rocha-Bravo-Fair (A3.10) - neither source is on disk - and says that comparison
-      belongs to whichever of those two is built second; A3.6 and A3.7 are stirred
+      Rocha-Bravo-Fair (A3.10): that comparison is not part of this page; A3.6 and A3.7 are stirred
       tanks and nothing transfers.
 
   - id: A3.10
@@ -2521,7 +2521,8 @@ models:
       Pa/m that do not solve it, and the fold load is compared with the measured flood loads. Hydraulics only:
       part 2 (mass transfer) is not used.
     section: A
-    status: planned
+    status: published
+    page: pages/A3.10-rocha-bravo-fair-structured-packing-hydraulics/
     tier: T1
     priority: P2
     structures: []
@@ -7726,6 +7727,36 @@ models:
     data: {tier: 6, method: digitised, status: complete}
     related: [J2.1, J2.4, J2.6]
 
+  - id: J2.8
+    slug: luo-svendsen-breakage-kernel
+    title: "Luo and Svendsen (1996): a breakage kernel with its daughter distribution built in"
+    description: >
+      The Luo-Svendsen breakage kernel for drops and bubbles in isotropic turbulence, rebuilt from the
+      paper with its eddy integral in incomplete gamma functions. The page tests the claim that the
+      daughter size distribution is a result and not an input, finds that digitised Fig. 5 rates average
+      about twice the printed total rate from 4 mm up, that the exact no-eddy-limit rate falls less steeply than the drawn rate for small drops in Fig. 7,
+      and that without an eddy limit the large-bubble distribution tends to a fixed U shape (the smallest first-interval share found in the scan stays well above that of a flat distribution), and
+      measures what the open lower eddy size does to the rate and to a breakage population balance.
+    section: J
+    status: published
+    page: pages/J2.8-luo-svendsen-breakage-kernel/
+    tier: T1
+    priority: P2
+    structures: [S11]
+    phases: [gas-liquid, liquid-liquid]
+    reference:
+      authors: ["Luo, H.", "Svendsen, H. F."]
+      year: 1996
+      container: "AIChE Journal 42(5), 1225-1233"
+      doi: 10.1002/aic.690420505
+    pymrm_api: [newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 1-7 digitised by the planner; the Hesketh data are read second hand from Fig. 4"}
+    note: >
+      Read in full from the page images (300 ppi). Water properties, the lower eddy limit used and the
+      quadrature over the breakage volume fraction are not printed. The table gives available scores for the tested readings
+      on Figs. 1-7. The population balance is the page's own choice.
+    related: [J2.1, J2.4, J2.5, J2.6, J2.7, J2.9]
+
   - id: J2.9
     slug: prince-blanch-coalescence-contact-time
     title: "Prince and Blanch (1990): bubble coalescence and break-up rates, and the contact time behind them"
@@ -7738,18 +7769,9 @@ models:
       the factor on the drainage-to-contact ratio that would remove this depends on the bubble sizes that
       take part, which the paper does not print. A steady population balance in the bubble volume
       shows that the printed mean radii do not decide that factor.
-  - id: J2.8
-    slug: luo-svendsen-breakage-kernel
-    title: "Luo and Svendsen (1996): a breakage kernel with its daughter distribution built in"
-    description: >
-      The Luo-Svendsen breakage kernel for drops and bubbles in isotropic turbulence, rebuilt from the
-      paper with its eddy integral in incomplete gamma functions. The page tests the claim that the
-      daughter size distribution is a result and not an input, finds that digitised Fig. 5 rates average
-      about twice the printed total rate from 4 mm up, that the exact no-eddy-limit rate falls less steeply than the drawn rate for small drops in Fig. 7,
-      and that without an eddy limit the large-bubble distribution tends to a fixed U shape (the smallest first-interval share found in the scan stays well above that of a flat distribution), and
-      measures what the open lower eddy size does to the rate and to a breakage population balance.
     section: J
-    status: planned
+    status: published
+    page: pages/J2.9-prince-blanch-coalescence-contact-time/
     tier: T1
     priority: P2
     structures: [S11]
@@ -7765,20 +7787,7 @@ models:
       Read in full from the page images (300 ppi). Gas hold-up, water properties, the class fractions of
       Fig. 1 and the characteristic length of the contact time are not printed; the hold-up is taken from
       Akita and Yoshida (1973), page F1.1. The salt solutions of the paper are not modelled.
-    related: [J2.1, J2.6, J2.7, F1.1]
-    phases: [gas-liquid, liquid-liquid]
-    reference:
-      authors: ["Luo, H.", "Svendsen, H. F."]
-      year: 1996
-      container: "AIChE Journal 42(5), 1225-1233"
-      doi: 10.1002/aic.690420505
-    pymrm_api: [newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
-    data: {tier: 4, method: digitised, status: partial, note: "Figs. 1-7 digitised by the planner; the Hesketh data are read second hand from Fig. 4"}
-    note: >
-      Read in full from the page images (300 ppi). Water properties, the lower eddy limit used and the
-      quadrature over the breakage volume fraction are not printed. The table gives available scores for the tested readings
-      on Figs. 1-7. The population balance is the page's own choice.
-    related: [J2.1, J2.6, J2.7]
+    related: [F1.1, J2.1, J2.4, J2.5, J2.6, J2.7, J2.8]
 
   - id: J3.4
     slug: doyle-fuller-newman
@@ -7928,16 +7937,6 @@ models:
     data: {tier: 0, method: table, status: complete}
     related: [J3.4, J3.5, J3.2, J3.7, B1.1]
 
-  - id: J3.8
-    slug: achenbach-planar-sofc
-    title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
-    description: >
-      Achenbach's adiabatic planar solid oxide fuel cell with methane reforming in the fuel channel, rebuilt
-      as three coupled temperature fields under one uniform cell voltage. The ohmic resistance, which the paper
-      does not print, is fitted by an Arrhenius curve to resistance estimates from its cross-flow maps; with it the
-      cell is run in co- and counter-flow for comparison with the paper's performance table and isotherms. The scan
-      reports which results hold in every tested case, and freezing the temperature dependence of the resistances
-      (their Arrhenius factors) removes the rebuilt cell's counter-flow lead.
   - id: J3.7
     slug: bernardi-verbrugge-water-flux
     title: "Bernardi and Verbrugge (1992): fuel-cell water flux and the thickness of the catalyst layers"
@@ -7948,24 +7947,10 @@ models:
       the layers move the range of current that needs no external water, shows that the water flux is independent of the rate constants and the oxygen order to a fraction 0.0000093 <!-- claim: c13_change -->
       while both gases are used up inside their layers, and gives the equivalent membrane thickness with which the formula follows the full model to within a fraction 0.0040 <!-- claim: c11_worst --> at the base case.
     section: J
-    status: planned
+    status: published
+    page: pages/J3.7-bernardi-verbrugge-water-flux/
     tier: T1
     priority: P2
-    structures: [S6, S7, S10]
-    phases: [gas-solid]
-    reference:
-      authors: ["Achenbach, E."]
-      year: 1994
-      container: "Journal of Power Sources 49, 333-348"
-      doi: 10.1016/0378-7753(93)01833-4
-    predicts: [cell voltage at a given load, solid temperature extremes and gradients, current density distribution, methane conversion along the cell]
-    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, continuation, checks.observed_orders, checks.check_jacobian]
-    data: {tier: 6, method: digitised, status: complete}
-    note: >
-      Read in full from the page images (300 ppi). Heat transfer coefficients, channel heights, in-plane conductivity
-      and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
-      cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
-    related: [J3.1, J3.6, D3.1, D3.8, C2.1]
     structures: [S3, S10]
     phases: [gas-liquid-solid]
     reference:
@@ -7987,6 +7972,37 @@ models:
       exchange current are fits of the authors. Eq. A-11 is used with one sign corrected. The equation for the
       cell potential is not printed and is the page's own sum.
     related: [J3.6, J3.4, J3.1, J3.17, B1.3]
+
+  - id: J3.8
+    slug: achenbach-planar-sofc
+    title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
+    description: >
+      Achenbach's adiabatic planar solid oxide fuel cell with methane reforming in the fuel channel, rebuilt
+      as three coupled temperature fields under one uniform cell voltage. The ohmic resistance, which the paper
+      does not print, is fitted by an Arrhenius curve to resistance estimates from its cross-flow maps; with it the
+      cell is run in co- and counter-flow for comparison with the paper's performance table and isotherms. The scan
+      reports which results hold in every tested case, and freezing the temperature dependence of the resistances
+      (their Arrhenius factors) removes the rebuilt cell's counter-flow lead.
+    section: J
+    status: published
+    page: pages/J3.8-achenbach-planar-sofc/
+    tier: T1
+    priority: P2
+    structures: [S6, S7, S10]
+    phases: [gas-solid]
+    reference:
+      authors: ["Achenbach, E."]
+      year: 1994
+      container: "Journal of Power Sources 49, 333-348"
+      doi: 10.1016/0378-7753(93)01833-4
+    predicts: [cell voltage at a given load, solid temperature extremes and gradients, current density distribution, methane conversion along the cell]
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, continuation, checks.observed_orders, checks.check_jacobian]
+    data: {tier: 6, method: digitised, status: complete}
+    note: >
+      Read in full from the page images (300 ppi). Heat transfer coefficients, channel heights, in-plane conductivity
+      and the area of the reforming rate are not printed; the page sets the conduction number and the area factor on the
+      cross-flow case, chooses the rest with all of Table 2 in view, and scans them. Stack ends, load change and recycling are not treated.
+    related: [J3.1, J3.6, D3.1, D3.8, C2.1]
 
   - id: J3.17
     slug: chen-lgm50-dfn
@@ -9000,7 +9016,8 @@ models:
       extinction and on the phase function and not on the loading; a transmission line does not
       see that share. The coefficients, and so the plateaus, are digitised.
     section: J
-    status: planned
+    status: published
+    page: pages/J6.1-zero-reflectance-radiative-transfer/
     tier: T1
     priority: P2
     structures: [S3, S5]

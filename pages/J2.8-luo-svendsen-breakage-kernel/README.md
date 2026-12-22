@@ -5,7 +5,7 @@ Luo and Svendsen (1996) derive the rate at which a drop or bubble breaks into an
 - **Structures:** `S11` (population balance in the particle volume)
 - **Reference:** H. Luo and H. F. Svendsen, AIChE J. 42(5), 1225-1233 (1996), doi `10.1002/aic.690420505` (journal page = PDF page + 1224). Hesketh et al. (1991), Laso et al. (1987), Kuboi et al. (1972) and Tennekes and Lumley (1972) are cited by the paper, not consulted. The gamma form, the asymptotes, the large-bubble limit and the balance are the page's own derivations, verified on the page.
 - **Data:** Figs. 1 to 7, DIGITISED (tier 4): model curves of the paper, plus the measured bars of Hesketh et al. in Fig. 4, read second hand; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

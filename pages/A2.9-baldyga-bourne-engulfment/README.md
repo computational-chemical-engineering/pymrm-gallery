@@ -5,7 +5,7 @@ Two unmixed solutions react while they mix. Baldyga and Bourne (1989) let a zone
 - **Structures:** `S1` (initial value problems in the age of a feed part and in the feed)
 - **Reference:** J. Baldyga and J. R. Bourne, The Chemical Engineering Journal 42, 83-92 (Part I, doi `10.1016/0300-9467(89)85002-6`) and 93-101 (Part II, doi `10.1016/0300-9467(89)85003-8`), 1989. The 1984 papers on the engulfment, deformation and diffusion (EDD) model are cited by the paper, not consulted.
 - **Data:** the authors' printed model results, not measurements (tier 6), and independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding

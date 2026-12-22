@@ -5,7 +5,7 @@ Achenbach (1994) simulates an adiabatic planar solid oxide fuel cell with methan
 - **Structures:** `S6` (the cell plane), `S7` (fuel, air and solid temperatures), `S10` (one voltage, shift equilibrium)
 - **Reference:** E. Achenbach, J. Power Sources 49, 333-348 (1994), doi `10.1016/0378-7753(93)01833-4` (journal page = PDF page + 332). Rechenauer and Achenbach (1993) is cited by the paper, not consulted. The ohmic law, the area factor of the reforming rate and the rebuilt cell are the page's own.
 - **Data:** Tables 1 and 2 as printed; contour crossings of Figs. 2 and 3, DIGITISED (tier 6: the paper's simulated results); independent check values; the NIST Shomate rows of page `D3.8`. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
