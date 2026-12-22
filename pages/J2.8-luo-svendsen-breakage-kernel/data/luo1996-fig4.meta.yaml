@@ -1,0 +1,51 @@
+dataset_id: luo1996-fig4
+title: 'Fig. 4 of Luo and Svendsen (1996): breakage fractions, model against the data of Hesketh et al. (1991)'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Luo, H.
+  - Svendsen, H. F.
+  year: 1996
+  title: Theoretical model for drop and bubble breakup in turbulent dispersions
+  container: AIChE Journal 42(5), 1225-1233
+  doi: 10.1002/aic.690420505
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '299 ppi; 1 px = 0.0015 in the fraction'
+  figure: Fig. 4, journal page 1231
+  tool: poppler pdfimages + the planner's script digitise_luo.py (numpy, scipy.ndimage), kept in the build
+    notes (gallery-sweep-notes/j28_data/), not in the repository
+  procedure: Native 299 ppi 1-bit page scan (pdfimages). Axes from straight lines fitted to the four frame sides
+    (skew removed), checked against the printed ticks. Bar height = median top edge over the bar width.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.003 (2 px; 1 px = 0.0015)
+  completeness: all bars; the Hesketh model bars vanish above f_BV 0.35
+conditions: Air-water pipeline flow, 13.3 m2/s3. data_hesketh is MEASURED by Hesketh et al. (1991) and read here
+  second hand from the bars of Luo and Svendsen; bubble sizes and counts not printed. The other columns are models.
+columns:
+- name: f_mid
+  unit: '-'
+  description: midpoint of the interval
+- name: data_hesketh
+  unit: '-'
+  description: measured fraction (Hesketh et al., as drawn)
+- name: model_3mm
+  unit: '-'
+  description: Luo-Svendsen model, 3 mm
+- name: model_6mm
+  unit: '-'
+  description: Luo-Svendsen model, 6 mm
+- name: model_hesketh
+  unit: '-'
+  description: model of Hesketh et al. (1991b), as drawn
+use: 'DIGITISED READING: the measured bars of Hesketh et al. (1991) are second hand; used for one comparison of three laws (R7), never as a validation of the kernel.'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
