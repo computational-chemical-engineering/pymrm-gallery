@@ -57,12 +57,13 @@ adds: >
 
 agreement: >
   With the printed rate law, one type of sites with a front fits the digitised exit curves less well than the two-type
-  model. At the fresh rate that Figs. 2 and 4 of the paper imply, two types with one refitted pair of site constants for both
-  runs fit better than one type, at 413 K in one weighting only slightly better than a front. With the printed site constants
-  one type fits better at 413 K and worse at 346 K. The ratios are printed on the page and checked by CI.
+  model, with a fresh pellet that benzene diffusion slows below the printed rate. At the fresh rate that Figs. 2 and 4 of
+  the paper imply, two types with one refitted pair of site constants for both runs fit better than one type, at 413 K in
+  one weighting only slightly better than a front with a slower fresh pellet. With the printed site constants one type
+  fits better at 413 K and worse at 346 K. The ratios are printed on the page and checked by CI.
 
 caveats: >
   All measurements are digitised from figures, and only two of the five runs have exit curves. The paper prints no catalyst
   density, no hydrogen pressure and no benzene diffusivity: the first matters for the printed shell only, the second is scored
-  in two readings, the third is a scanned ratio. Table 3 and the measured activities disagree on the rate of the fresh
-  catalyst, and the site constants depend on it. The verdict thresholds were set after planning runs had shown the values.
+  in two readings, the third is a scanned ratio. The activities plotted in Fig. 4 imply a fresh rate other than
+  that of Table 3, and the site constants depend on it. The verdict thresholds were set after planning runs had shown the values.

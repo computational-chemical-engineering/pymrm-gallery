@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "A poison front in a catalyst pellet: can it replace a second type of site?"
-# description: "One resolved pellet model holds the uniform and the shell limit of catalyst poisoning. In the stirred reactor of Markoš et al. (1987) a front does not make up for the second type of site, but the constants of the two types depend on the rate on the fresh catalyst, which the paper gives in two different ways."
+# description: "One resolved pellet model holds the uniform and the shell limit of catalyst poisoning. In the stirred reactor of Markoš et al. (1987), at the printed rate constants, a front does not make up for the second type of site, but the constants of the two types depend on the rate on the fresh catalyst, which the paper gives in two different ways."
 # categories: [sec:B, struct:S12, struct:S3, tier:T1, data:tier4]
 # date: 2026-12-22
 # ---
@@ -283,13 +283,14 @@ print(f"scan: {SCAN['solved']} benzene curves solved, {SCAN['points']} combinati
 # %%
 _s = lambda t: sorted(D0[f"shared_ratio_{w}_{t}"] for w in "ab")
 _g, _f = (sorted(D0[f"shared_{k}_{w}"] for w in "ab") for k in ("gamma", "f"))
-say("**With the printed rate law, a poison front inside the pellet cannot replace the second type of site in these runs: with two constants refitted to each run and $D_B/D_J$ from 0.3 to 3, its lowest squared misfit is <<a:.2f>> (413 K) and <<b:.2f>> (346 K) times that of the authors' two-type model. "
-    "But Figs. 2 and 4 of the paper together imply a fresh catalyst at <<fa:.2f>> (413 K) and <<fb:.2f>> (346 K) of the printed rate. "
-    "At that rate, with the printed site constants, one type without a front fits better at 413 K (<<ra:.2f>> times the misfit) and worse at 346 K (<<rb:.2f>> times), the poison rate refitted in both models. "
-    "If the two site constants are refitted too, one pair for both runs, two types fit both runs better: one type then has <<s0:.2f>> to <<s1:.2f>> (413 K) and <<s2:.2f>> to <<s3:.2f>> (346 K) times their misfit, with two constants fewer. "
-    "So the data favour a second type of site, at 413 K in one of the two weightings only by a factor <<h:.2f>> over a front, while its constants depend on the fresh rate, which the paper's own table and figures give differently.**",
+say("**With the printed rate constants, one type of sites with a poison front fits the exit curves of the two runs worse than the authors' two types, left as published. "
+    "At best its squared misfit is <<a:.1f>> (413 K) and <<b:.1f>> (346 K) times theirs, with two constants refitted to each run and a diffusivity ratio from 0.3 to 3; its fresh pellet is slowed by benzene diffusion below the printed rate. "
+    "Figs. 2 and 4 of the paper imply a fresh catalyst at only <<fa:.1f>> (413 K) and <<fb:.1f>> (346 K) of that rate, and there, with the printed site constants, one uniform type already beats the two at 413 K, though not at 346 K. "
+    "With the two site constants refitted to both runs together, two types win again: one uniform type, with two constants fewer, has <<s0:.1f>> to <<s3:.0f>> times their misfit. "
+    "A front with as many constants as they have comes within a factor <<h:.1f>> at 413 K in one of the two weightings, but its fresh pellet runs below the rate of the figures. "
+    "So these exit curves favour a second type of site (Fig. 5 speaks against one uniform type, not against a front), with constants that depend on a fresh rate which the paper's table and figures give differently.**",
     a=min(D0["c12_a_413"], D0["c12_b_413"]), b=min(D0["c12_a_346"], D0["c12_b_346"]), fa=D0["kwfig_413"], fb=D0["kwfig_346"],
-    ra=D0["kwfig_ratio_b_413"], rb=D0["kwfig_ratio_b_346"], s0=_s(413)[0], s1=_s(413)[1], s2=_s(346)[0], s3=_s(346)[1], h=D0["shared_front_ratio_a_413"])
+    s0=_s(413)[0], s3=_s(346)[1], h=D0["shared_front_ratio_a_413"])
 
 # %%
 say("**Who fitted what.** Where the message gives one number per temperature it is for weights b; ranges cover both weightings. The one-site family has two constants per run ($\\phi_J$, Da) and the scanned ratio $\\delta$, all fitted by the page to each run; without a front only Da is left. In the two-type model "
@@ -382,8 +383,8 @@ say("With Table 3, $D_J/(k_SR)$ runs from <<a:.2f>> to <<b:.2f>> over the five r
     "its resistance at the core surface, not a diffusion shell. The printed $k_D$ points the same way: with the printed $D_J$, the largest printed "
     "radius (0.7 mm) and even the density of solid nickel (8900 kg/m³, a CHOSEN upper bound), $\\phi_J$ of runs 1 to 5 is at most <<runs>>, on the uniform side of R1.",
     a=D0["c8_front_min"], b=D0["c8_front_max"], runs=", ".join(f"{np.ceil(1e3 * x) / 1e3:.3f}" for x in src["phi_bound"]))
-say("The runs do not fix $D_J$ either: 100 times lower, it changes $F_b$ of the printed shell by <<a:+.1f>> % (413 K) and <<b:+.1f>> % (346 K). "
-    "This says that the fit is insensitive to $D_J$, not what $D_J$ is.", a=100 * src["dj_changes"][0], b=100 * src["dj_changes"][1])
+say("The runs hardly fix $D_J$ from above either: 100 times lower, it changes $F_b$ of the printed shell by <<a:+.1f>> % (413 K) and <<b:+.1f>> % (346 K). "
+    "This says that the fit is insensitive to $D_J$ around and above the printed value, not what $D_J$ is.", a=100 * src["dj_changes"][0], b=100 * src["dj_changes"][1])
 
 # %% [markdown]
 # ### R4. The source's models rebuilt, and the panels of Fig. 3
@@ -422,12 +423,12 @@ for i in M.RUNS:
         print(f"{M.T[i]:7g} K    {lab:28s} {v[0]:8.4f} {v[1]:13.4f} {v[2]:10.5f} {v[3]:8.5f}")
 
 # %% [markdown]
-# The order is the authors' order: the two-type model is the best of the three printed ones at both temperatures and with both weightings. No model here comes near the reading error of about 0.01.
+# As the authors found, the two-type model is the best of the three printed ones at both temperatures and with both weightings. The other two change places with the weighting: with the weights as printed the shell scores lower than one uniform type, with weights b higher. No model here comes near the reading error of about 0.01.
 #
 # ### R6. One type of sites with a front, in the reactor (DIGITISED)
 #
 # The scan covers $\phi_J$ from 0.5 to 80 and the sharp-front limit, Da up to $10^5$ and $\delta$ from 0.03 to 3. For sharp fronts the misfit has several narrow minima in Da,
-# because the steep end of the breakthrough passes one measured point after another; a scan of about ten values of Da misses them. The page
+# because the steep end of the breakthrough passes one measured point after another; a scan of about ten values of Da can miss them. The page
 # uses 400 values and refines the four lowest minima.
 
 # %%
@@ -474,16 +475,16 @@ say("**Other readings.** (i) If the printed constants of (39) already contain th
     c=min(v for k, v in _hy.items() if k[0] == 0), d=min(v for k, v in _hy.items() if k[0] == 3))
 
 # %% [markdown]
-# **What the verdict rests on.** All ratios so far hold the main reaction ($k_w$, $K$) and the capacity $a_J^*$ at the printed values. The rate on the fresh catalyst decides the verdict,
+# **What the verdict rests on.** Apart from the other readings, all ratios so far hold the main reaction ($k_w$, $K$) and the capacity $a_J^*$ at the printed values. With the printed site constants the rate on the fresh catalyst decides which model scores lower at 413 K,
 # and the paper holds a second source for it.
 
 # %%
 _n = lambda i, k: len(FRESH["factors"][i]) if k == "n" else FRESH["at"][i][k]
-say("**The fresh rate, measured without a deactivation model (DIGITISED).** The activity of Fig. 4 is the measured rate over the fresh rate at the same concentration (eqs. (1), (49)). With the exit benzene of Fig. 2 at the same time it returns the fresh rate: "
+say("**The fresh rate behind the activities of Fig. 4, without a deactivation model (DIGITISED).** The activity of Fig. 4 is the measured rate over the fresh rate at the same concentration (eqs. (1), (49)); the paper says the fresh rate follows from (39) (p. 385). With the exit benzene of Fig. 2 at the same time it returns the fresh rate: "
     "$k_w/k_{w,printed}=(1-u)(1+\\kappa u)/(M\\,u\\,\\Phi)$. The median over the points with $u>0.03$ and $\\Phi>0.05$ (CHOSEN) is <<a:.2f>> at 413 K (<<n:d>> points, <<b:.2f>> to <<c:.2f>>) and <<d:.2f>> at 346 K "
     "(<<m:d>> points, <<e:.2f>> to <<f:.2f>>). The symbol at $t=0$ of Fig. 2b, read as about <<u:.3f>> and not among the scored points, gives <<g:.2f>> without Fig. 4; the printed law puts it at <<h:.3f>>.",
     a=_n(0, "median"), n=_n(0, "n"), b=_n(0, "low"), c=_n(0, "high"), d=_n(3, "median"), m=_n(3, "n"), e=_n(3, "low"), f=_n(3, "high"), u=M.U_FRESH_346, g=_n(3, "t0"), h=D0["fresh_exit_346"])
-say("Table 3 and the measured activities of the paper therefore disagree. The page names no cause.")
+say("Table 3 and the plotted activities of the paper therefore disagree. The page names no cause.")
 print("uniform poisoning, one type over two types; one constant (the poison rate) refitted to each run in both, gamma and f as printed")
 print("temperature   fresh rate over printed    ratio a   ratio b")
 for i in M.RUNS:
@@ -492,7 +493,7 @@ for i in M.RUNS:
             print(f"{M.T[i]:7g} K   {FRESH['at'][i][k]:6.2f}  {lab:17s} {FRESH['ratio'][i, k, 'a']:9.2f} {FRESH['ratio'][i, k, 'b']:9.2f}")
 say("At 413 K one type scores lower over the whole range of the points, with both weightings. At 346 K two types score lower at the median and at the rate of the $t=0$ symbol, but the sign turns inside the range of the data: "
     "at <<a:d>> (weights a) and <<b:d>> (weights b) of the <<n:d>> points the rate is so low that one type scores lower. The size of each ratio depends strongly on the rate. "
-    "A front changes little here: with $\\phi_J$ from 3 to the sharp limit and $\\delta$ = 0.3 and 1, its lowest score is <<c:.2f>> (413 K) and <<d:.2f>> (346 K) times that at $\\phi_J$ = 0.5 with weights b, and <<e:.2f>> and <<f:.2f>> with weights a "
+    "A front, whose fresh pellet is slower still, changes little here: with $\\phi_J$ from 3 to the sharp limit and $\\delta$ = 0.3 and 1, its lowest score is <<c:.2f>> (413 K) and <<d:.2f>> (346 K) times that at $\\phi_J$ = 0.5 with weights b, and <<e:.2f>> and <<f:.2f>> with weights a "
     "(the front has the constant $\\phi_J$ more).",
     a=D0["kwfig_turned_a_346"], b=D0["kwfig_turned_b_346"], n=D0["kwfig_points_346"], c=D0["kwfig_front_b_413"], d=D0["kwfig_front_b_346"], e=D0["kwfig_front_a_413"], f=D0["kwfig_front_a_346"])
 
@@ -508,14 +509,15 @@ for rate, lab in (("median", "median of the figures"), ("top", "highest point, t
 print("gamma, f and Da refitted to each run (3 constants per run), median rate, weights b: one/two "
       f"{D0['refit_fresh_b_413']:.1f} (413 K) and {D0['refit_fresh_b_346']:.1f} (346 K); site constants different for each run, not a physical model")
 say("**Two types with refitted site constants.** The page minimises the sum over the two runs of the misfit over the misfit with the printed $\\gamma$ and $f$. At the fresh rates of the figures two types then score lower than one uniform type in both runs and with both weightings. "
-    "A front has as many constants as the shared two-type fit, and $\\delta$ is scanned on top. Its lowest score is <<a:.2f>> (weights a) and <<b:.2f>> (weights b) times that of two types at 413 K, and <<c:.2f>> and <<d:.2f>> times at 346 K. "
-    "With weights a at 413 K the front is thus nearly as good, and at $\\delta$ = 0.1, outside the physical range, it is better (<<e:.2f>> times). "
+    "A front has as many constants as the shared two-type fit, and $\\delta$ is scanned on top; benzene diffusion slows its fresh pellet below the rate the two types are given. Its lowest score is <<a:.2f>> (weights a) and <<b:.2f>> (weights b) times that of two types at 413 K, and <<c:.2f>> and <<d:.2f>> times at 346 K. "
+    "Only the first is a front: in the other three cases the best member of the family is $\\phi_J$ = 0.5, the uniform end. "
+    "With weights a at 413 K the front is thus nearly as good, though with a slower fresh pellet, and at $\\delta$ = 0.1, outside the physical range, it is better (<<e:.2f>> times). "
     "The site constants depend on the fresh rate: at the printed rate the same fit gives $\\gamma$ = <<g:.2f>> and $f$ = <<f:.2f>> (weights b), at the median rate of the figures <<h:.2f>> and <<k:.2f>>.",
     a=D0["shared_front_ratio_a_413"], b=D0["shared_front_ratio_b_413"], c=D0["shared_front_ratio_a_346"], d=D0["shared_front_ratio_b_346"], e=D0["shared_front_stress_a_413"],
     g=D0["shared_gamma_printed_b"], f=D0["shared_f_printed_b"], h=D0["shared_gamma_b"], k=D0["shared_f_b"])
 
 # %% [markdown]
-# **Sensitivity: constants of the main reaction refitted.** The next table frees them, one or two at a time, for **uniform** poisoning, which is
+# **Sensitivity: constants of the main reaction and the capacity refitted.** The next table frees them, one or two at a time, for **uniform** poisoning, which is
 # the limit $\phi_J\to0$ of the one-site family, and gives the two-type model the same freedom ($\gamma$ and $f$ stay as printed). In every row both models have the poison rate and the listed constants
 # refitted to each run: one, two or three constants on each side.
 
@@ -536,8 +538,8 @@ say("With $k_w$ free, uniform poisoning of one type scores <<a:.2f>> and <<b:.2f
     "at <<fa:.2f>> and <<fb:.2f>> of its printed value: two constants refitted against none. With $k_w$ and the poison rate refitted in both models the ratios are <<c:.2f>> and <<d:.2f>> (weights a: <<ca:.2f>> and <<da:.2f>>).",
     a=D0["free_kw_b_413"], b=D0["free_kw_b_346"], aa=D0["free_kw_a_413"], bb=D0["free_kw_a_346"], fa=D0["free_kw_factor_413"], fb=D0["free_kw_factor_346"],
     c=D0["free_kw_both_b_413"], d=D0["free_kw_both_b_346"], ca=D0["free_kw_both_a_413"], da=D0["free_kw_both_a_346"])
-say("These refitted factors are lower than the fresh rate of the figures, and too low: from Fig. 2 alone they would put the largest activity at <<p:.2f>> (413 K) and <<q:.2f>> (346 K), above 1, and the exit benzene of the fresh catalyst at 346 K at "
-    "<<r:.3f>> against the <<u:.3f>> read at $t=0$. They are a sensitivity test, not an admissible alternative.",
+say("These refitted factors are lower than the fresh rate of the figures. At 346 K the factor is also too low for the data: from Fig. 2 alone it puts the largest activity at <<q:.2f>>, above 1, and the exit benzene of the fresh catalyst at "
+    "<<r:.3f>> against the <<u:.3f>> read at $t=0$. At 413 K the corresponding <<p:.2f>> rests on one point with $u$ below the cut of 0.03, so there only the fresh rate of the figures speaks against it. They are a sensitivity test, not an admissible alternative.",
     p=D0["free_activity_413"], q=D0["free_activity_346"], r=D0["free_exit_346"], u=M.U_FRESH_346)
 
 # %%
@@ -576,7 +578,7 @@ for i, v in F5.items():
 _w = [f"{M.T[i]:g}" for i in sorted(F5, key=lambda i: M.T[i]) if F5[i][2] < F5[i][0]]
 say("**Fig. 5 needs no exit curve and no poison rate.** The rms deviation in $\\Phi_c$ of eq. (28), whose two constants the authors fitted to these points of all runs, is <<a:.2f>> to <<b:.2f>> over the five runs, that of "
     "uniform poisoning of one type ($\\Phi_c=\\Phi$, no constant) <<c:.2f>> to <<d:.2f>>. A sharp front with a first-order reactant and one modulus $\\phi_B$ fitted to each run gives <<e:.2f>> to <<f:.2f>>: "
-    "lower than two types at <<w>> K, not in the other <<n:d>> runs. This front is an approximation, because it has no thickness and the rate law (39) is not first order at the lower temperatures.",
+    "lower than two types at <<w>> K, not in the other <<n:d>> runs. This front is an approximation, because it has no thickness and the rate law (39) is not first order in benzene at any of these temperatures.",
     a=_r(0)["lo"], b=_r(0)["hi"], c=_r(1)["lo"], d=_r(1)["hi"], e=_r(2)["lo"], f=_r(2)["hi"], w=" and ".join(_w), n=len(F5) - len(_w))
 say("One uniform type is worse than two types in <<a:d>> of the <<n:d>> runs with the printed $\\gamma$ and $f$, and in <<b:d>> (weights a) and <<c:d>> (weights b) with the pair refitted to the exit curves, which no point of Fig. 5 entered. "
     "The sharp front, with its own constant for each run, is better than the refitted pair in <<d:d>> and <<e:d>> of them. So Fig. 5 speaks against uniform poisoning of one type, not against a front.",
@@ -587,7 +589,7 @@ _sp = [max(v[1] for v in FRESH_FRONT[i][1.0, "b"]) / min(v[1] for v in FRESH_FRO
 FLAT = M.study_flat(C0, DATA, SCAN)["flat"]
 UNI = M.study_uniform(DATA)
 say("**Where the poison sits.** With $k_w$ as printed and Da refitted at each $\\phi_J$ ($\\delta$ = 1), the best $F_b$ varies by a factor <<a:.3f>> at 413 K and <<b:.3f>> at 346 K over $\\phi_J$ from 0.5 to 80. With $k_w$ at the median "
-    "fresh rate of the figures it varies by <<c:.2f>> and <<d:.2f>> over the values drawn and the sharp limit. The joint misfit hardly tells where the poison sits.",
+    "fresh rate of the figures it varies by <<c:.2f>> and <<d:.2f>> over the values drawn and the sharp limit. At $\\delta$ = 1 the joint misfit hardly tells where the poison sits; at smaller $\\delta$ it tells more.",
     a=FLAT[0], b=FLAT[3], c=_sp[0], d=_sp[1])
 say("The thiophene curve alone, which does not depend on the main reaction, also prefers the uniform end: its best rms deviation is <<a:.4f>> at $\\phi_J$ = 0.5 against at least <<b:.4f>> for $\\phi_J$ from 8 up at 413 K, and "
     "<<c:.4f>> against at least <<d:.4f>> at 346 K (capacity as printed).", a=D0["thio_uniform_413"], b=np.floor(1e4 * D0["thio_sharp_413"]) / 1e4, c=D0["thio_uniform_346"], d=np.floor(1e4 * D0["thio_sharp_346"]) / 1e4)
@@ -733,8 +735,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.0f
 #
 # - **Choose the limit by $\phi_J$.** R1 gives the two edges for a 5 % error in the poisoned fraction of a sphere. Between them solve the $W$ equation; it costs one steady pellet problem per exposure.
 # - **Another feed history:** the pellet part is unchanged, because only the exposure counts. Replace the reactor integral.
-# - **Another main reaction:** change the rate in `Pellet.benzene` and its derivative. The start from $u=0$ relies on a concave rate.
-# - **Fitting such runs:** measure the rate on the fresh catalyst first, because the site constants depend on it. Compare models at an equal number of constants, with one set of site constants for all runs. Scan Da densely when the front is sharp.
+# - **Another main reaction:** change the rate in `Pellet.benzene` and its derivative, and the closed forms of (39) that go with it (`exit_flat`, the activity in `curve_one_site` and `curve_sharp`, `fresh_from_figures`). The start from $u=0$ relies on a concave, increasing rate with a finite slope at zero.
+# - **Fitting such runs:** measure the rate on the fresh catalyst first, because the site constants depend on it. Compare models at an equal number of constants and the same fresh-pellet rate, with one set of site constants for all runs. Scan Da densely when the front is sharp.
 # - **Related pages:** `B3.1` (a sharp front without catalysis), `B1.1` (a pellet with uniform activity), `B2.2` and `B2.3` (deactivation without a pellet interior).
 
 # %%
