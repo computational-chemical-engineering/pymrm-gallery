@@ -42,7 +42,7 @@
 # the Laguerre closure on $\mu_3$ and $\mu_5$ at every time, but on $\mu_1$ only after the first second.
 # A first-order upwind sectional solution needs hundreds of cells to match three nodes on $\mu_1$ and
 # thousands on $\mu_3$. The error falls only algebraically with the number of nodes, and the
-# double-precision PD algorithm fails before ten nodes.** The numbers behind each sentence are computed
+# double-precision PD algorithm fails before ten nodes, by underflow of its products.** The numbers behind each sentence are computed
 # below and listed in the Results summary.
 #
 # The class covered: pure growth in one internal coordinate (the droplet radius), with no aggregation,
@@ -79,6 +79,7 @@ setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the pat
 # quad_vec, expm_multiply).
 import contextlib
 import io
+import math
 import re
 import time
 from dataclasses import replace
@@ -116,7 +117,7 @@ def say(text, **v):
 # surface, volume), and transporting a handful of moments is far cheaper than transporting the whole
 # distribution. The catch is closure: for most growth laws the equation for one moment contains a
 # moment outside the set. For diffusion-controlled droplet growth, $dr/dt = k_2/r$, the equation for
-# $\mu_1$ needs $\mu_{-1}$, which no finite set of the positive moments determines (McGraw, p. 258).
+# $\mu_1$ needs $\mu_{-1}$, "which depends on the entire particle size distribution" (McGraw, p. 258).
 #
 # The classic fix assumes a shape for the distribution: Hulburt and Katz (1964) take the leading term
 # of a Laguerre series (a gamma density) parameterised by $\mu_0$, $\mu_1$, $\mu_2$ (`J2.1` tests that
@@ -281,11 +282,14 @@ say("PD on the printed six-digit moments reproduces <<h:d>> of 11 entries (small
     "<<ha:d>> of 11, and the exact moments rounded to float32 <<hc:d>> of 11. Read as printed, Eq. A5 "
     "gives $a_2$ = <<a2:.6g>> and $b_2$ = <<b2:.5g>> against the printed 8.33343 and 4.7139 "
     "(<<hp:d>> of 11 entries: only $a_1$ and $b_1$, which do not depend on the misprinted index once "
-    "the undefined $P(1,0)$ is taken as 1). Eq. A6, printed on the same page, gives "
+    "the undefined $P(1,0)$ is taken as 1; no choice of $P(1,0)$ from $\\pm 10^{-8}$ to $\\pm 10^{8}$ gives "
+    "more than <<hb:d>> of 11). Under the mean scaling of R8 the same reading scores <<hps:d>> of 11, and "
+    "the corrected index <<hcs:d>> of 11. Eq. A6, printed on the same page, gives "
     "$\\alpha(4) = (\\mu_1\\mu_3 - \\mu_2^2)/(\\mu_1\\mu_2 - \\mu_1^3)$, which is $P(1,5)/[P(1,4)P(1,3)]$: "
     "the denominator index is $n - 1$. The page reads Eq. A5 as a misprint of the index.",
     h=B["t1_hits"], m=B["t1_min_margin_rel"], w=B["t1_w1_margin"], ha=B["t1_hits_exact"],
-    hc=B["t1_hits_f32"], a2=B["t1_a2_a5_printed"], b2=B["t1_b2_a5_printed"], hp=B["t1_hits_a5_printed"])
+    hc=B["t1_hits_f32"], a2=B["t1_a2_a5_printed"], b2=B["t1_b2_a5_printed"], hp=B["t1_hits_a5_printed"],
+    hb=B["t1_a5_p10_best"], hps=B["t1_hits_a5_printed_scaled"], hcs=B["t1_hits_a5_corrected_scaled"])
 
 # %% [markdown]
 # ### R8 (first part). Table 1 is ill-conditioned
@@ -414,10 +418,12 @@ say("QMOM against Laguerre (reading A), both against the exact moments, from 0.0
     "(`find_roots`, <<nc:d>> crossing on [0.05, 20] s); at the QMOM extreme the ratio is <<rq:.3f>>, "
     "and the largest Laguerre $|e_1|$ (<<lm:.4e>> at <<lt:.2f>> s) is <<rm:.3f>> times the largest QMOM "
     "$|e_1|$. McGraw's \"much smaller than the errors encountered with the Laguerre closure method\" "
-    "(p. 260) holds for $\\mu_3$ and $\\mu_5$ at every time and for $\\mu_1$ after the crossing.",
+    "(p. 260) holds for $\\mu_3$ and $\\mu_5$ at every time of the window; on $\\mu_1$ the QMOM error is the "
+    "smaller one after the crossing and 10 times smaller (the CHOSEN reading of \"much smaller\") only "
+    "after t = <<t10:.2f>> s.",
     r3=B["cmp_e3_min_ratio"], t3=B["cmp_e3_min_ratio_t"], r5=B["cmp_e5_min_ratio"], tc=B["cmp_cross_t"],
     nc=B["cmp_n_cross"], rq=B["cmp_ratio_at_qmin"], lm=B["lag_e1_absmax"], lt=B["lag_e1_tmax"],
-    rm=B["cmp_ratio_maxima"])
+    rm=B["cmp_ratio_maxima"], t10=B["cmp_e1_ratio10_t"])
 
 # %% [markdown]
 # ### R5. DQMOM, QMOM and the closed form are one solution
@@ -442,8 +448,11 @@ say("Largest relative gap of DQMOM from QMOM over <<n:d>> times and $k = 1..5$: 
 # $G(\xi) = \xi^r$ with $r = 1, 0, -1$ (MF Eq. 23), $f(\xi; 0) = 1$ on [0, 1] (Eq. 24), $d_{32} =
 # m_3/m_2$. For $r = 1$ and $r = 0$ the law is linear and QMOM is exact; for $r = -1$ it is the
 # diffusion law. They print no numbers, only Fig. 1 (two nodes) and: "The results for $d_{32}$ with
-# $N = 3$ are identical to those shown in Fig. 1." (p. 51). They print the three-node abscissas of the
-# uniform start as 0.1127, 0.5000 and 0.8873 (p. 54).
+# $N = 3$ are identical to those shown in Fig. 1." (p. 51). In the nucleation discussion (Section 4.3,
+# p. 54) they print the three-node abscissas of a uniform distribution on $0 \le \xi \le \varepsilon$ as
+# $0.1127\varepsilon$, $0.5000\varepsilon$ and $0.8873\varepsilon$ (a nucleation-rate distribution, not the
+# start of Section 4.1); the page compares them, at $\varepsilon = 1$, with the nodes of the uniform
+# start of Eq. 24.
 
 # %%
 say("PD on $m_k = 1/(k+1)$ gives the nodes <<x:s>>, which round to the printed values at <<h:d>> of 3 "
@@ -489,35 +498,45 @@ fig.tight_layout()
 plt.show()
 for N in Ns:
     print(f"N = {N}: max |e1| = {B['lad_vals'][N]:.5e} at t = {B['lad_tmax'][N]:.4f} s"
-          + (f", order against the exact reference {B['lad_orders'][N]:.4f}" if N > 1 else ""))
+          + (f", order against the exact reference {B['lad_orders'][N]:.4f}, "
+             f"ln(E_(N-1)/E_N) = {B['lad_ln_ratio'][N]:.4f}" if N > 1 else ""))
 say("The largest $|e_1|$ decreases strictly at <<nd:d>> of <<nt:d>> steps of the ladder. The order "
     "against the exact reference grows from <<o12:.3f>> ($N$ = 1 to 2) to <<o78:.4f>> ($N$ = 7 to 8; window "
-    "[3.50, 3.68], CHOSEN; margins <<ml:.4f>> and <<mu:.4f>>) and is still rising at $N$ = 8: "
-    "pre-asymptotic, and algebraic, not exponential, over this ladder. The self-convergence order from "
+    "[3.50, 3.68], CHOSEN; margins <<ml:.4f>> and <<mu:.4f>>) and is still rising at $N$ = 8 "
+    "(no statement is made about its limit). The convergence is not exponential over this ladder: "
+    "geometric convergence keeps $\\ln(E_{N-1}/E_N)$ constant, and it falls at <<lf:d>> of <<lfs:d>> steps, "
+    "from <<l2:.3f>> ($N$ = 2) to <<l8:.3f>> ($N$ = 8). The self-convergence order from "
     "$N$ = 2, 4, 8 is <<so:.4f>> (the order against the exact reference on the same three levels: "
     "<<eo:.4f>>).",
     nd=B["lad_n_decreasing"], nt=len(Ns) - 1, o12=B["lad_orders"][2], o78=B["lad_order_78"],
     ml=B["lad_order_78"] - 3.50, mu=3.68 - B["lad_order_78"], so=B["lad_self_order"],
-    eo=B["lad_exact_order_248"])
+    eo=B["lad_exact_order_248"], lf=B["lad_ln_falling"], lfs=len(Ns) - 2,
+    l2=B["lad_ln_ratio"][2], l8=B["lad_ln_ratio"][8])
 
 # %% [markdown]
 # ### R8. The PD algorithm in double precision
 #
 # Marchisio and Fox: "The numerical problem of finding roots of high-order polynomials is notoriously
-# ill-conditioned" and "the value of N needed for accurate solutions is small enough to avoid ill
-# conditioning" (p. 45). The page runs PD in double precision on the exact moments of $f_0$, with the
+# ill-conditioned" and "for most applications the value of N needed for accurate solutions is small enough to avoid
+# ill conditioning" (p. 45). The page runs PD in double precision on the exact moments of $f_0$, with the
 # CHOSEN mean scaling, for $N = 1$ to 12, and compares the nodes with `roots_genlaguerre`. PD fails at
-# the first $N$ where an $\alpha(n)$ comes out non-positive or not finite (the rounded moments are no
-# longer those of a distribution) or the node error exceeds $10^{-2}$.
+# the first $N$ where an $\alpha(n)$ comes out non-positive or not finite (the products in $P$ underflow or
+# overflow) or the node error exceeds $10^{-2}$.
 
 # %%
 print("N: largest relative node error (here, this machine)")
 print("  ".join(f"{N}: {errs[N]:.1e}" for N in errs))
+print("N: smallest |P(1,j)| in the PD recursion (mean scaling)")
+print("  ".join(f"{N}: {B['pd_p1min'][N]:.1e}" for N in errs))
 say("Node error at $N = 3$: below $10^{-13}$ (here <<e3:.1e>>); the largest error for $N \\le 8$ is "
-    "below $10^{-9}$ (here <<e8:.1e>>, over the $N$ where PD succeeds). PD fails first at $N$ = <<ff:d>>; without the mean scaling it "
+    "below $10^{-9}$ (here <<e8:.1e>>, over the $N$ where PD succeeds). PD fails at $N$ = <<ff:d>> because "
+    "the products in $P$ underflow ($|P(1,<<j1:d>>)|$ = <<p:.1e>>, $P(1,<<j:d>>) = 0$); the nodes at $N = 8$ "
+    "are still accurate to <<e8:.1e>> and the smallest $|P(1,j)|$ there is <<p8:.1e>>: the exponent range "
+    "of double precision, not the ill-conditioning Marchisio and Fox describe. Without the mean scaling it "
     "fails at a smaller $N$. So for this distribution \"small enough\" means fewer than <<ff:d>> nodes in double "
     "precision, a bound on Marchisio and Fox's remark for this case only.",
-    e3=B["pd_err_N3"], e8=np.nanmax([errs[N] for N in range(1, 9)]), ff=B["pd_first_fail"])
+    e3=B["pd_err_N3"], e8=np.nanmax([errs[N] for N in range(1, 9)]), ff=B["pd_first_fail"],
+    j=B["pd_zero_j"], j1=B["pd_zero_j"] - 1, p=B["pd_p_before_zero"], p8=B["pd_p1min"][8])
 
 # %% [markdown]
 # ### R9. How many first-order upwind cells match three nodes
@@ -586,6 +605,9 @@ def derive(R):
     put("c1_table1_hits", "t1_hits", int)
     put("c1_w1_margin", "t1_w1_margin")
     put("c2_hits_exact", "t1_hits_exact", int)
+    put("c1_a5_printed_hits", "t1_hits_a5_printed", int)
+    put("c1_a5_printed_hits_scaled", "t1_hits_a5_printed_scaled", int)
+    put("c1_a5_p10_best", "t1_a5_p10_best", int)
     put("c2_hits_float32", "t1_hits_f32", int)
     put("c3_shift", "t1_shift")
     put("c3_ratio", "t1_ratio")
@@ -613,6 +635,7 @@ def derive(R):
         D["c13_e3_min_ratio_window"] = D["c13_e3_min_ratio"]
         D["c13_e5_min_ratio"] = float(R["cmp_e5_min_ratio"])
         D["c13_e5_min_ratio_window"] = D["c13_e5_min_ratio"]
+        D["c13_e1_ratio10_t"] = float(R["cmp_e1_ratio10_t"])
         D["c13_n_cross"] = int(R["cmp_n_cross"])
         D["c13_cross_t"] = float(R["cmp_cross_t"])
         D["c13_cross_window"] = D["c13_cross_t"]
@@ -639,10 +662,18 @@ def derive(R):
         D["c18_order_78_window"] = D["c18_order_78"]
         D["c18_self_order"] = float(R["lad_self_order"])
         D["c18_e1max_n8"] = float(R["lad_vals"][8])
+        D["c18_ln_ratio_n2"] = float(R["lad_ln_ratio"][2])
+        D["c18_ln_ratio_n8"] = float(R["lad_ln_ratio"][8])
+        D["c18_ln_falling"] = int(R["lad_ln_falling"])
     if "pd_errs" in R:
         D["c19_err_n3"] = float(R["pd_err_N3"])
         D["c19_err_le8"] = float(np.nanmax([R["pd_errs"][N] for N in range(1, 9)]))   # PD runs that succeed
         D["c19_first_fail"] = int(R["pd_first_fail"])
+        # log10 keeps the tiny products above the regression floor; 5e-324 is the smallest double
+        D["c19_p1min_n8_log10"] = math.log10(max(R["pd_p1min"][8], 5e-324))
+        if R["pd_zero_j"] is not None:
+            D["c19_p1_zero_j"] = int(R["pd_zero_j"])
+            D["c19_p_before_zero_log10"] = math.log10(max(R["pd_p_before_zero"], 5e-324))
     if "fv" in R:
         f = R["fv"]
         D["c20_mu0_max"] = float(R["fv_mu0_max"])
@@ -666,6 +697,9 @@ SPEC = [  # (name, kind, options); kinds: value, bound, exact, structural
                                     min_margin=1e-3, note="of 11 entries, at half a unit; margin in half units")),
     ("c1_w1_margin", "value", V(1e-3)),
     ("c2_hits_exact", "exact", dict(note="exact moments, of 11")),
+    ("c1_a5_printed_hits", "exact", dict(note="Eq. A5 as printed, P(1,0) = 1, no scaling, of 11")),
+    ("c1_a5_printed_hits_scaled", "exact", dict(note="Eq. A5 as printed under the mean scaling, of 11")),
+    ("c1_a5_p10_best", "exact", dict(note="best of 34 choices of P(1,0), Eq. A5 as printed, of 11")),
     ("c2_hits_float32", "exact", dict(note="exact moments rounded to float32, of 11")),
     ("c3_shift", "value", V(1e-6)),
     ("c3_ratio", "bound", dict(min=10.0, basis="chosen", note="ill-conditioned when a node or weight moves more than 10 times the moment rounding")),
@@ -698,6 +732,7 @@ SPEC = [  # (name, kind, options); kinds: value, bound, exact, structural
     ("c13_e3_min_ratio_window", "bound", dict(min=10.0, basis="chosen", note="'much smaller'")),
     ("c13_e5_min_ratio", "value", V(1e-5)),
     ("c13_e5_min_ratio_window", "bound", dict(min=10.0, basis="chosen", note="'much smaller'")),
+    ("c13_e1_ratio10_t", "value", V(1e-6)),
     ("c13_n_cross", "exact", dict(note="crossings of |e1 QMOM| and |e1 Laguerre| on [0.05, 20] s")),
     ("c13_cross_t", "value", V(1e-6)),
     ("c13_cross_window", "bound", dict(min=0.95, max=1.02, basis="chosen", note="crossing near 1 s")),
@@ -715,9 +750,15 @@ SPEC = [  # (name, kind, options); kinds: value, bound, exact, structural
     ("c18_order_78_window", "bound", dict(min=3.50, max=3.68, basis="chosen", note="order against the exact reference, pre-asymptotic")),
     ("c18_self_order", "value", V(1e-3)),
     ("c18_e1max_n8", "value", V(1e-5)),
+    ("c18_ln_ratio_n2", "value", V(1e-4)),
+    ("c18_ln_ratio_n8", "value", V(1e-3)),
+    ("c18_ln_falling", "exact", dict(note="steps N = 3..8 at which ln(E_(N-1)/E_N) falls, of 6")),
     ("c19_err_n3", "bound", dict(max=1e-13, basis="tolerance", note="double-precision PD")),
     ("c19_err_le8", "bound", dict(max=1e-9, basis="tolerance", note="double-precision PD, N <= 8")),
     ("c19_first_fail", "exact", dict(note="first failing N, mean scaling")),
+    ("c19_p1_zero_j", "exact", dict(note="first j with P(1,j) = 0 at the first failing N")),
+    ("c19_p1min_n8_log10", "value", V(1e-6)),
+    ("c19_p_before_zero_log10", "value", V(1e-6)),
     ("c20_mu0_max", "bound", dict(max=1e-12, basis="identity", note="conservative upwind, no outflow loss on [0, 64] um")),
     ("c21_order", "value", V(1e-3)),
     ("c21_order_window", "bound", dict(min=0.97, max=1.03, basis="theory", note="first-order upwind")),
@@ -775,9 +816,11 @@ ROWS = [  # (label, configuration, studies rerun)
     ("DQMOM route only: G evaluated at w xi", replace(C0, dq_g_at_wxi=True), ("dq",)),
     ("DQMOM route only: source rows with (k + 1) for k", replace(C0, dq_src_kplus1=True), ("dq",)),
     ("MF comparison of N = 1 with N = 3", replace(C0, mf_cmp=(1, 3)), ("mf",)),
-    ("Eq. A10 without the square (ladder and PD scan)", replace(C0, a10_square=False), ("lad", "pd")),
+    ("Eq. A5 of the as-printed reading replaced by the corrected index", replace(C0, a5_reading="corrected"), ("tables",)),
+    ("Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)", replace(C0, a10_square=False), ("lad", "pd", "dq")),
     ("PD without the mean scaling", replace(C0, pd_scale=False), ("pd",)),
-    ("sectional domain [0, 20] um, n = 1000, 2000", replace(C0, fv_rmax=20.0, fv_ns=(1000, 2000)), ("fv",)),
+    ("sensitivity: PD scaling length 3 times the mean", replace(C0, pd_scale_by=3.0), ("pd",)),
+    ("sectional domain [0, 20] um, n = 500, 1000", replace(C0, fv_rmax=20.0, fv_ns=(500, 1000)), ("fv",)),
     ("sectional route only: growth constant 1 % low", replace(C0, fv_k2_factor=0.99), ("fv",)),
     ("sectional self-convergence order on the coarse levels 100, 200, 400", replace(C0, fv_self_levels=(100, 200, 400)), ("fv",)),
 ]

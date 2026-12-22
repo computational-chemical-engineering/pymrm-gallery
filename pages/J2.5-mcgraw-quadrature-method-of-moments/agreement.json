@@ -26,6 +26,21 @@
       "value": 2,
       "note": "exact moments, of 11"
     },
+    "c1_a5_printed_hits": {
+      "kind": "exact",
+      "value": 2,
+      "note": "Eq. A5 as printed, P(1,0) = 1, no scaling, of 11"
+    },
+    "c1_a5_printed_hits_scaled": {
+      "kind": "exact",
+      "value": 3,
+      "note": "Eq. A5 as printed under the mean scaling, of 11"
+    },
+    "c1_a5_p10_best": {
+      "kind": "exact",
+      "value": 2,
+      "note": "best of 34 choices of P(1,0), Eq. A5 as printed, of 11"
+    },
     "c2_hits_float32": {
       "kind": "exact",
       "value": 2,
@@ -217,6 +232,11 @@
       "basis": "chosen",
       "note": "'much smaller'"
     },
+    "c13_e1_ratio10_t": {
+      "kind": "value",
+      "value": 8.152141721057705,
+      "rtol": 1e-06
+    },
     "c13_n_cross": {
       "kind": "exact",
       "value": 1,
@@ -322,6 +342,21 @@
       "value": 7.077103743191593e-05,
       "rtol": 1e-05
     },
+    "c18_ln_ratio_n2": {
+      "kind": "value",
+      "value": 1.6925602858160638,
+      "rtol": 0.0001
+    },
+    "c18_ln_ratio_n8": {
+      "kind": "value",
+      "value": 0.47922994651588013,
+      "rtol": 0.001
+    },
+    "c18_ln_falling": {
+      "kind": "exact",
+      "value": 6,
+      "note": "steps N = 3..8 at which ln(E_(N-1)/E_N) falls, of 6"
+    },
     "c19_err_n3": {
       "kind": "bound",
       "value": 7.327471962526033e-15,
@@ -340,6 +375,21 @@
       "kind": "exact",
       "value": 9,
       "note": "first failing N, mean scaling"
+    },
+    "c19_p1_zero_j": {
+      "kind": "exact",
+      "value": 19,
+      "note": "first j with P(1,j) = 0 at the first failing N"
+    },
+    "c19_p1min_n8_log10": {
+      "kind": "value",
+      "value": -132.0813367722386,
+      "rtol": 1e-06
+    },
+    "c19_p_before_zero_log10": {
+      "kind": "value",
+      "value": -213.5799274018711,
+      "rtol": 1e-06
     },
     "c20_mu0_max": {
       "kind": "bound",
@@ -429,6 +479,15 @@
     "c2_hits_exact": [
       "Table 1 readings fed the printed moments"
     ],
+    "c1_a5_printed_hits": [
+      "Eq. A5 of the as-printed reading replaced by the corrected index"
+    ],
+    "c1_a5_printed_hits_scaled": [
+      "Eq. A5 of the as-printed reading replaced by the corrected index"
+    ],
+    "c1_a5_p10_best": [
+      "Eq. A5 of the as-printed reading replaced by the corrected index"
+    ],
     "c2_hits_float32": [
       "Table 1 readings fed the printed moments"
     ],
@@ -452,7 +511,11 @@
     ],
     "c19_first_fail": [
       "Eq. A5 as printed (P(1,n-2)) in Table 1 and the PD scan",
-      "PD without the mean scaling"
+      "PD without the mean scaling",
+      "sensitivity: PD scaling length 3 times the mean"
+    ],
+    "c19_p1min_n8_log10": [
+      "sensitivity: PD scaling length 3 times the mean"
     ],
     "ref_gap": [
       "reference rule with 6 Gauss points per panel"
@@ -544,6 +607,10 @@
       "N = 1 in the main run",
       "mu2 frozen at mu2(0) inside Eq. 10"
     ],
+    "c13_e1_ratio10_t": [
+      "N = 4 in the main run",
+      "mu2 frozen at mu2(0) inside Eq. 10"
+    ],
     "c13_n_cross": [
       "N = 1 in the main run"
     ],
@@ -564,14 +631,14 @@
       "mu2 frozen at mu2(0) inside Eq. 10"
     ],
     "c20_mu0_max": [
-      "sectional domain [0, 20] um, n = 1000, 2000"
+      "sectional domain [0, 20] um, n = 500, 1000"
     ],
     "c21_order": [
-      "sectional domain [0, 20] um, n = 1000, 2000",
+      "sectional domain [0, 20] um, n = 500, 1000",
       "sectional route only: growth constant 1 % low"
     ],
     "c21_order_window": [
-      "sectional domain [0, 20] um, n = 1000, 2000",
+      "sectional domain [0, 20] um, n = 500, 1000",
       "sectional route only: growth constant 1 % low"
     ],
     "c21_self_order": [
@@ -628,18 +695,21 @@
     ],
     "c14_dq_gap": [
       "DQMOM route only: G evaluated at w xi",
-      "DQMOM route only: source rows with (k + 1) for k"
+      "DQMOM route only: source rows with (k + 1) for k",
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
     ],
     "c14_w_drift": [
       "DQMOM route only: source rows with (k + 1) for k"
     ],
     "c15_cf_gap": [
       "DQMOM route only: G evaluated at w xi",
-      "DQMOM route only: source rows with (k + 1) for k"
+      "DQMOM route only: source rows with (k + 1) for k",
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
     ],
     "c15_cf_gap_loose": [
       "DQMOM route only: G evaluated at w xi",
-      "DQMOM route only: source rows with (k + 1) for k"
+      "DQMOM route only: source rows with (k + 1) for k",
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
     ],
     "c16_n2_vs_n3_abs": [
       "MF comparison of N = 1 with N = 3"
@@ -648,24 +718,39 @@
       "MF comparison of N = 1 with N = 3"
     ],
     "c18_n_decreasing": [
-      "Eq. A10 without the square (ladder and PD scan)"
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
     ],
     "c18_order_78": [
-      "Eq. A10 without the square (ladder and PD scan)"
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
     ],
     "c18_order_78_window": [
-      "Eq. A10 without the square (ladder and PD scan)"
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
     ],
     "c18_self_order": [
-      "Eq. A10 without the square (ladder and PD scan)"
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
     ],
     "c18_e1max_n8": [
-      "Eq. A10 without the square (ladder and PD scan)"
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c18_ln_ratio_n2": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c18_ln_ratio_n8": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c18_ln_falling": [
+      "Eq. A10 without the square (ladder, PD scan and the QMOM ODE of R5)"
+    ],
+    "c19_p1_zero_j": [
+      "sensitivity: PD scaling length 3 times the mean"
+    ],
+    "c19_p_before_zero_log10": [
+      "sensitivity: PD scaling length 3 times the mean"
     ]
   },
   "rows": {
-    "defined": 26,
-    "recorded": 26
+    "defined": 28,
+    "recorded": 28
   },
   "rows_nan": {
     "c9_zero_t": [
@@ -676,11 +761,18 @@
       "N = 1 in the main run",
       "N = 2 in the main run"
     ],
+    "c13_e1_ratio10_t": [
+      "N = 1 in the main run",
+      "N = 2 in the main run"
+    ],
     "c13_cross_t": [
       "N = 1 in the main run"
     ],
     "c13_cross_window": [
       "N = 1 in the main run"
+    ],
+    "c19_p1min_n8_log10": [
+      "PD without the mean scaling"
     ]
   }
 }

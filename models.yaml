@@ -7406,7 +7406,7 @@ models:
         Supplies the DQMOM form (Eqs. 11, 18-26, 67-74) and the Section 4.1 power-law growth test;
         prints its results as figures only. Its aggregation-breakage and dispersion cases are not used.
     pymrm_api: [construct_convflux_upwind, construct_div, checks.find_roots, checks.observed_orders]
-    data: {tier: 6, method: table, status: partial, note: "Table 1 transcribed; McGraw Figs. 2-3 and Marchisio-Fox Fig. 1 digitised for reading scores only"}
+    data: {tier: 6, method: table, status: partial, note: "Table 1 transcribed; McGraw Figs. 2-3 and Marchisio-Fox Fig. 1 (computed curves, not experiment) digitised for reading scores only (C10, C11, C17)"}
     note: >
       Read in full from the page images (300 ppi). Eq. A5 misprinted (P(1,n-2) for P(1,n-1)); Table 1
       follows from the printed six-digit moments. The integrator, the start of the QMOM run and the

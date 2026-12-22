@@ -75,6 +75,8 @@ class Config:
     mf_reading_b: str = "normalised"
     ladder: tuple = (1, 2, 3, 4, 5, 6, 7, 8)   # CHOSEN N ladder
     pd_N_max: int = 12          # PD conditioning scan to this N
+    pd_scale_by: float = 1.0    # PD scaling length in units of the mean (CHOSEN 1; sensitivity)
+    a5_reading: str = "printed"  # Eq. A5 of the reading scored as "as printed" (A7)
     fv_rmax: float = 64.0       # um, CHOSEN sectional domain
     fv_ns: tuple = (100, 200, 400, 800, 1600, 3200, 6400)   # CHOSEN sectional ladder
     fv_k2_factor: float = 1.0   # growth constant in the sectional operator only (defect)
@@ -192,28 +194,30 @@ def exact_density(r, t, cfg=C0):
 
 
 # ---------------------------------------------------------------- PD algorithm (App. A)
-def pd(m, N, a5="corrected", scale=True, square=True):
+def pd(m, N, a5="corrected", scale=True, square=True, p10=1.0, scale_by=1.0):
     """Gauss quadrature of N nodes from the moments m[0..2N-1] by the PD algorithm.
 
     Eqs. A1-A3 build P, Eq. A5 the vector alpha (``a5="corrected"``: denominator
-    P(1,n) P(1,n-1); ``"printed"``: P(1,n) P(1,n-2), with P(1,0) taken as 1, which A1-A3 do not
+    P(1,n) P(1,n-1); ``"printed"``: P(1,n) P(1,n-2), with P(1,0) = ``p10``, which A1-A3 do not
     define), Eq. A7 the Jacobi matrix, Eqs. A9-A10 the nodes and weights. ``scale`` divides the
-    moments by mu_0 and by the mean to the power k first (CHOSEN, undone afterwards).
+    moments by mu_0 and by ``scale_by`` times the mean to the power k first (CHOSEN, undone
+    afterwards).
 
     Returns
     -------
     dict
-        ``r`` (ascending), ``w``, ``a``, ``b``, ``alpha`` and ``ok``: False when an alpha(n),
-        n >= 2, is not finite and positive (the moments are not realisable in double
+        ``r`` (ascending), ``w``, ``a``, ``b``, ``alpha``, ``p1`` (|P(1,j)|, j = 1..2N+1) and
+        ``ok``: False when an alpha(n), n >= 2, is not finite and positive (the products in P
+        underflow or overflow, so the moments are no longer those of a distribution in double
         precision); then ``r`` and ``w`` are None.
     """
     m = np.asarray(m, dtype=float)[: 2 * N]
     m0 = m[0]
-    mean = m[1] / m[0] if scale else 1.0
+    mean = scale_by * m[1] / m[0] if scale else 1.0
     mm = m / m0 / mean ** np.arange(2 * N)
     n2 = 2 * N + 1
-    P = np.zeros((n2 + 2, n2 + 2))   # 1-based indices; P[i, 0] = 1 stands for P(1,0)
-    P[1, 0] = 1.0
+    P = np.zeros((n2 + 2, n2 + 2))   # 1-based indices; P[1, 0] = p10 stands for P(1,0)
+    P[1, 0] = p10
     P[1, 1] = 1.0
     for i in range(1, 2 * N + 1):
         P[i, 2] = (-1) ** (i - 1) * mm[i - 1]
@@ -229,7 +233,7 @@ def pd(m, N, a5="corrected", scale=True, square=True):
         a = np.array([alpha[2 * n] + alpha[2 * n - 1] for n in range(1, N + 1)])
         bb = np.array([alpha[2 * n + 1] * alpha[2 * n] for n in range(1, N)])
     out = {"a": a * mean, "b": np.sqrt(np.abs(bb)) * mean, "alpha": alpha, "ok": ok,
-           "r": None, "w": None}
+           "p1": np.abs(P[1, 1:n2 + 1]), "r": None, "w": None}
     if not ok and a5 == "corrected":
         return out
     if np.any(bb <= 0) or not np.all(np.isfinite(bb)):
@@ -497,9 +501,11 @@ def mf_d32_q(r_exp, t, N, cfg=C0):
     return float(np.sum(w * X ** 3) / np.sum(w * X ** 2))
 
 
+_LEG200 = np.polynomial.legendre.leggauss(200)   # smooth integrands on [0, 1]
+
+
 def mf_d32_exact(r_exp, t):
-    s, ws = np.polynomial.legendre.leggauss(200)   # smooth integrands on [0, 1]
-    s, ws = 0.5 * (s + 1.0), 0.5 * ws
+    s, ws = 0.5 * (_LEG200[0] + 1.0), 0.5 * _LEG200[1]
     X = mf_char(r_exp, s, t)
     return float(np.sum(ws * X ** 3) / np.sum(ws * X ** 2))
 
@@ -525,12 +531,12 @@ def _table1_inputs(cfg, mom_printed, exact):
     return mom_in
 
 
-def _score_reading(m, cfg, printed, a5=None):
-    """McGraw's PD (no mean scaling) on the moments ``m``, scored against Table 1.
+def _score_reading(m, cfg, printed, a5=None, scale=False, p10=1.0):
+    """McGraw's PD (no mean scaling unless ``scale``) on the moments ``m``, scored against Table 1.
 
     Returns (hits, margins, entries); when PD gives no nodes only a_n and b_n are scored.
     """
-    res = pd(m, 3, a5 or cfg.a5, False, cfg.a10_square)
+    res = pd(m, 3, a5 or cfg.a5, scale, cfg.a10_square, p10)
     if res["r"] is not None:
         got = table1_entries(res)
         hits, marg = table1_score(got, printed)
@@ -596,8 +602,16 @@ def study_tables(cfg, data, B, CV):
         CV[f"t1_start_e{k}_t0"] = np.sum(wp * rp ** k) / exact[k] - 1.0
     B["t1_start_e"] = {k: CV[f"t1_start_e{k}_t0"] for k in (1, 3, 5)}
     B["table_nodes"] = (rp, wp)
-    hitsP, _, gotP = _score_reading(mom_printed, cfg, printed, a5="printed")   # reading A7
+    a5r = cfg.a5_reading   # reading A7: Eq. A5 as printed
+    hitsP, _, gotP = _score_reading(mom_printed, cfg, printed, a5=a5r)
     B.update(t1_hits_a5_printed=hitsP, t1_a2_a5_printed=gotP["a2"], t1_b2_a5_printed=gotP["b2"])
+    B["t1_hits_a5_printed_scaled"] = _score_reading(mom_printed, cfg, printed, a5=a5r, scale=True)[0]
+    B["t1_hits_a5_corrected_scaled"] = _score_reading(mom_printed, cfg, printed, a5="corrected",
+                                                      scale=True)[0]
+    # P(1,0) is undefined in A1-A3 and enters alpha(2) only: score every choice on a wide grid
+    choices = [s * 10.0 ** k for s in (1.0, -1.0) for k in range(-8, 9)]
+    B["t1_a5_p10_best"] = max(_score_reading(mom_printed, cfg, printed, a5=a5r, p10=p)[0]
+                              for p in choices)
     _mf_nodes_check(cfg, data, B, CV)
 
 
@@ -730,6 +744,9 @@ def study_qmom(cfg, B, CV):
     tl = one_root(deL1, 0.5, T)
     B.update(lag_e1_absmax=abs(eL(tl, 1)), lag_e1_tmax=tl)
     cr = find_roots(lambda t: abs(E.e(t, 1)) - abs(eL(t, 1)), 0.05, T, n_scan=400, xtol=1e-13)
+    r10 = find_roots(lambda t: abs(eL(t, 1)) - 10.0 * abs(E.e(t, 1)), 0.05, T, n_scan=400,
+                     xtol=1e-13)["roots"]   # |e1 Laguerre| = 10 |e1 QMOM|
+    B["cmp_e1_ratio10_t"] = float(r10[0]) if len(r10) == 1 else np.nan
     B["cmp_n_cross"] = len(cr["roots"])
     tc = float(cr["roots"][0]) if cr["roots"] else np.nan
     B.update(cmp_cross_t=tc, cmp_ratio_at_qmin=abs(eL(tmin, 1)) / abs(emin),
@@ -883,6 +900,8 @@ def study_ladder(cfg, B, CV):
     B["lad_orders"] = orders
     B["lad_n_decreasing"] = int(sum(vals[N] < vals[N - 1] for N in Ns[1:]))
     B["lad_order_78"] = orders[Ns[-1]]
+    B["lad_ln_ratio"] = {N: math.log(vals[N - 1] / vals[N]) for N in Ns[1:]}   # constant if geometric
+    B["lad_ln_falling"] = int(sum(B["lad_ln_ratio"][N] < B["lad_ln_ratio"][N - 1] for N in Ns[2:]))
     so = observed_orders(lambda n: vals[n], (2, 4, 8))
     B["lad_self_order"] = float(so["orders"][-1])
     B["lad_exact_order_248"] = math.log(vals[4] / vals[8]) / math.log(2.0)
@@ -897,18 +916,26 @@ def study_ladder(cfg, B, CV):
 
 def study_pd(cfg, B):
     """R8: node error of double-precision PD against roots_genlaguerre, N = 1..pd_N_max."""
-    errs, first_fail = {}, None
+    errs, first_fail, p1min, zero_j, p_before = {}, None, {}, None, None
     for N in range(1, cfg.pd_N_max + 1):
-        q = pd(f0_moments(2 * N - 1, cfg.b), N, cfg.a5, cfg.pd_scale, cfg.a10_square)
+        q = pd(f0_moments(2 * N - 1, cfg.b), N, cfg.a5, cfg.pd_scale, cfg.a10_square,
+               scale_by=cfg.pd_scale_by)
+        p1min[N] = float(np.min(q["p1"]))
         if not q["ok"]:
-            first_fail = N if first_fail is None else first_fail
+            if first_fail is None:
+                first_fail = N
+                zeros = np.flatnonzero(q["p1"] == 0.0)
+                if len(zeros):   # P(1,j) = 0 at the first j (1-based j = index + 1)
+                    zero_j = int(zeros[0]) + 1
+                    p_before = float(q["p1"][zeros[0] - 1])
             errs[N] = np.nan
             continue
         rg, _ = gauss_f0(N, cfg.b)
         errs[N] = float(np.max(np.abs(np.sort(q["r"]) / rg - 1.0)))
         if not errs[N] < 1e-2 and first_fail is None:
             first_fail = N
-    B.update(pd_errs=errs, pd_first_fail=first_fail, pd_err_N3=errs[3])
+    B.update(pd_errs=errs, pd_first_fail=first_fail, pd_err_N3=errs[3], pd_p1min=p1min,
+             pd_zero_j=zero_j, pd_p_before_zero=p_before)
 
 
 def study_fv(cfg, B, cache):

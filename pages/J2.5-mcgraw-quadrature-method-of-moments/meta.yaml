@@ -35,8 +35,9 @@ reference_secondary:
   doi: "10.1016/j.jaerosci.2004.07.009"
   note: >
     Read from the page images (journal page = PDF page + 42): the conditioning remark (p. 45), the accuracy
-    with N (p. 49), Eqs. 18-26 and Section 4.1 (p. 51), Fig. 1 (p. 52), the three-node abscissas of the
-    uniform start (p. 54). Used for the DQMOM form and the power-law test only.
+    with N (p. 49), Eqs. 18-26 and Section 4.1 (p. 51), Fig. 1 (p. 52), the three-node
+    abscissas of a uniform distribution quoted in the nucleation discussion (p. 54). Used for the DQMOM
+    form and the power-law test only.
 
 origin_not_consulted:
   - authors: ["Gordon, R. G."]
@@ -57,7 +58,7 @@ origin_not_consulted:
     note: "Not on disk; cited by Marchisio and Fox for the minimum-norm solution, not used."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 70
+runtime_seconds: 52
 datasets:
   - mcgraw-1997-table1.csv
   - mcgraw-1997-fig3.csv
