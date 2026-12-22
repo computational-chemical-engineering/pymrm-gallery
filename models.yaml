@@ -982,7 +982,8 @@ models:
       inlet that makes the concentration jump across the bed entrance, and a
       zero gradient at the outlet. Both checked against the closed form and
       against a three-section problem that never writes them, both broken on
-      purpose, and the naive c(0) = c_in inlet's error measured across four
+      purpose, and the naive c(0) = c_in inlet's error in the outlet concentration,
+      set in a long bed by kD/u^2 and not by the bed length, measured across four
       decades of Peclet number.
     section: A
     status: published
