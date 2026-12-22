@@ -240,6 +240,13 @@
       "min_margin": 0.05,
       "note": "of 2 nickel CO entries that return without Ceq; margin in half units"
     },
+    "c7_pow_count": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.47009670445281415,
+      "min_margin": 0.05,
+      "note": "of 4 nickel entries that return with (C - Ceq)^n; margin in half units"
+    },
     "c7_H2_with_dev": {
       "kind": "value",
       "value": 0.23378563230002092,
@@ -722,6 +729,11 @@
       "Phi = 2.0 for spherical grains"
     ],
     "c7_CO_without": [
+      "Phi = 2.0 for spherical grains"
+    ],
+    "c7_pow_count": [
+      "d = 1 instead of 1/2",
+      "nickel: maximum conversion 0.9999",
       "Phi = 2.0 for spherical grains"
     ],
     "c7_H2_with_dev": [

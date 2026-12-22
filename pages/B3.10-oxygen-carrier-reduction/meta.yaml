@@ -32,7 +32,7 @@ origin_not_consulted:
     container: "as cited by Abad et al. (2007)"
     note: "Cited by the paper for the copper kinetics and Eq. 14 (16, 17), the effect of total pressure (21) and mass-transfer calculations (30). Not consulted."
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 27
 datasets:
   - abad2007-table1.csv

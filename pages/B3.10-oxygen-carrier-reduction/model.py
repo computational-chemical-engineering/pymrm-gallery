@@ -266,7 +266,7 @@ def uptake_integral(n, ye, y_end, y_start):
     return _gauss(lambda s: np.exp(s) / excess_power(ye, np.exp(s), n), np.log(y_end - ye), np.log(y_start - ye))
 
 
-def inventory(a1, n, x_gas, roc, phi, dh, ye=0.0, two_d=1.0):
+def inventory(a1, n, x_gas, roc, phi, dh, ye=0.0, two_d=1.0, shifted=False):
     """Carrier per MW of a pure fuel in kg/MW, Eq. 14 as the integral of Eq. 16.
 
     Parameters
@@ -279,8 +279,14 @@ def inventory(a1, n, x_gas, roc, phi, dh, ye=0.0, two_d=1.0):
         Oxygen capacity, characteristic reactivity and heat of combustion (kJ/mol).
     ye : float
         Equilibrium mole fraction of the fuel.
+    shifted : bool
+        Driving force (y - ye)^n instead of y^n - ye^n.
     """
-    return two_d * M_O / dh / (roc * phi) * uptake_integral(n, ye, 1 - x_gas, 1.0) / a1
+    if shifted:
+        uptake = uptake_integral(n, 0.0, 1 - x_gas - ye, 1 - ye)
+    else:
+        uptake = uptake_integral(n, ye, 1 - x_gas, 1.0)
+    return two_d * M_O / dh / (roc * phi) * uptake / a1
 
 
 # --- fuel reactor, syngas -------------------------------------------------------------------------------------
@@ -603,6 +609,16 @@ def study_kinetics(cfg, src):
     return r
 
 
+def order_needed(n, printed, half, slip):
+    """Order nearest to ``n`` at which the mean at gas slip ``slip`` rounds to ``printed`` (fractions)."""
+    value = mean_fraction(n, slip)
+    edge = min(max(value, printed - half), printed + half)
+    if edge == value:
+        return n
+    roots = find_roots(lambda m: mean_fraction(m, slip) - edge, 0.05, 4.0, n_scan=64, xtol=1e-12)["roots"]
+    return float(min(roots, key=lambda m: abs(m - n))) if len(roots) else float("nan")
+
+
 def study_mean(cfg, src):
     """R2: the gas slip that each printed mean concentration belongs to, and the ranges of the text."""
     r, rows = {}, []
@@ -612,7 +628,8 @@ def study_mean(cfg, src):
         v, h = float(t) / 100, half_unit(t) / 100
         rows.append(dict(o=o, g=g, n=n, printed=t, slip=slip_of_mean(n, v), lo=slip_of_mean(n, v - h),
                          hi=slip_of_mean(n, v + h), stated=100 * mean_fraction(n, 0.02 if o == "Ni" else 1 - cfg.x_stated),
-                         alt=100 * mean_fraction(n, 0.001)))
+                         alt=100 * mean_fraction(n, 0.001), edge=100 * min((v - h, v + h), key=lambda e: abs(mean_fraction(n, 0.001) - e)),
+                         n_need=order_needed(n, v, h, 0.02 if o == "Ni" else 1 - cfg.x_stated)))
     r["mean_rows"] = rows
     r["c3_count"] = int(sum(q["lo"] <= 1e-3 <= q["hi"] for q in rows))
     r["c3_margin"] = min(min(1e-3 / q["lo"] - 1, q["hi"] / 1e-3 - 1) for q in rows)
@@ -635,14 +652,14 @@ def study_mean(cfg, src):
     return r
 
 
-def _single(cfg, src, o, g, i, x_gas, ye):
+def _single(cfg, src, o, g, i, x_gas, ye, shifted=False):
     """Value and corner window of one single-gas inventory; ``ye`` is (value, half unit) of the equilibrium."""
     dh, roc = {"H2": cfg.dh_h2, "CO": cfg.dh_co}[g], src.carrier[o]["R_OC"]
     n = src.order(o, g)
     phi, h_phi = phi_of(cfg, o)
 
     def m(react, p, y):
-        return inventory(rate_at_unity(react, o, n), n, x_gas, roc, p, dh, y, cfg.two_d)
+        return inventory(rate_at_unity(react, o, n), n, x_gas, roc, p, dh, y, cfg.two_d, shifted)
     c, h = (src.react[o, g][i], phi, ye[0]), (src.h_react[o, g][i], h_phi, ye[1])
     return m(*c), corners(m, c, h)
 
@@ -687,24 +704,31 @@ def study_single(cfg, src):
     return r
 
 
-def study_nickel(cfg, src):
-    """R4: the four single-gas nickel entries with and without the equilibrium term."""
-    r, rows = {}, []
+def _nickel_rows(cfg, src):
+    """The nickel single-gas inventories under the three treatments of the equilibrium term."""
+    rows = []
     for g in GASES:
         x = float(TEXT[f"xmax_{g}"]) if cfg.x_max is None else cfg.x_max
         ye = (1 - x, half_unit(TEXT[f"xmax_{g}"]) if cfg.x_max is None else 0.0)
         for i in (0, 1):
             text = src.inventory["Ni", g, i]
-            for label, e in (("with", ye), ("without", (0.0, 0.0))):
-                v, w = _single(cfg, src, "Ni", g, i, 0.98, e)
+            for label, e, shifted in (("with", ye, False), ("without", (0.0, 0.0), False), ("with_pow", ye, True)):
+                v, w = _single(cfg, src, "Ni", g, i, 0.98, e, shifted)
                 rows.append(dict(g=g, i=i, label=label, printed=text, value=v, lo=w[0], hi=w[1],
                                  dev=v / float(text) - 1, overlap=overlap(w, text)))
-    r["nickel_rows"] = rows
+    return rows
+
+
+def study_nickel(cfg, src):
+    """R4: the four single-gas nickel entries with and without the equilibrium term."""
+    rows = _nickel_rows(cfg, src)
+    r = {"nickel_rows": rows}
     for g in GASES:
         for label in ("with", "without"):
             q = [s for s in rows if s["g"] == g and s["label"] == label]
             r[f"c7_{g}_{label}"], r[f"c7_{g}_{label}_margin"] = tally([s["overlap"] for s in q])
             r[f"c7_{g}_{label}_dev"] = max((s["dev"] for s in q), key=abs)
+    r["c7_pow_count"], r["c7_pow_margin"] = tally([s["overlap"] for s in rows if s["label"] == "with_pow"])
     return r
 
 
@@ -758,6 +782,16 @@ def study_syngas(cfg, src):
     return r
 
 
+def _switch_window(cfg, src, eq):
+    """Corner window of the inventory from which H2 and CO react equally fast on nickel."""
+    centre = [src.react["Ni", g][1] for g in GASES] + [phi_of(cfg, "Ni")[0]] + [float(TEXT[f"xmax_{g}"]) for g in GASES]
+    half = [src.h_react["Ni", g][1] for g in GASES] + [phi_of(cfg, "Ni")[1]] + [half_unit(TEXT[f"xmax_{g}"]) for g in GASES]
+
+    def m(a, b, phi, xh, xc):
+        return syngas_case(cfg, src, "Ni", (a, b), phi, (xh, xc), eq).with_faster()[1]
+    return corners(m, centre, half)
+
+
 def study_nickel_readings(cfg, src):
     """R5: the five printed nickel syngas numbers under four readings of the equilibrium term."""
     r, rows = {}, []
@@ -768,8 +802,10 @@ def study_nickel_readings(cfg, src):
         w = [syngas_window(cfg, src, "Ni", rule, shift, eq) for rule, shift in (("max", False), ("sum", False), ("max", True))]
         texts = (src.syngas["Ni", False], TEXT["ni_added"], src.syngas["Ni", True])
         hits = sum(overlap(a, t) >= 0 for a, t in zip(w, texts)) + (f"{xmax:.3f}" == TEXT["xmax_syngas"])
+        ws = _switch_window(cfg, src, eq)
         rows.append(dict(name=name, total=total, lo=w[0][0], hi=w[0][1], switch=switch, added=c.with_sum(), wgs=c.with_shift("max"), xmax=xmax,
-                         hits=int(hits)))
+                         hits=int(hits), switch_lo=ws[0], switch_hi=ws[1],
+                         hits_switch=int(hits + (overlap(ws, TEXT["ni_switch"]) >= 0))))
     r["reading_rows"] = rows
     for q, key in zip(rows, ("both", "co", "h2", "none")):
         r[f"read_{key}_hits"] = q["hits"]
@@ -938,8 +974,8 @@ def run(cfg, src, only=tuple(STUDIES)):
 
 # --- the rows of data/check_values.csv ------------------------------------------------------------------------
 
-def check_rows(src, b):
-    """The page's value for every row of the check table (``b``: the baseline results)."""
+def _check_inventories(src):
+    """Reactivities and single-gas inventories of the check table."""
     r, tags = {}, ("0.1", "2.0")
     cfg = Config()
     dh = {"H2": cfg.dh_h2, "CO": cfg.dh_co}
@@ -957,19 +993,12 @@ def check_rows(src, b):
                 else:
                     r[name + "_ft"] = inventory(a1, n, 0.995, roc, phi, dh[g])
                     r[name + "_999"] = inventory(a1, n, 0.999, roc, phi, dh[g])
-    r["react_dev_max"], r["react_dev_min"] = b["c1_dev_max"], b["c1_dev_min"]
-    r["rg_eq10_Fe"], r["rg_eq10_Ni"] = b["c1_rg_Fe"], b["c1_rg_Ni"]
-    r["phi_plate"], r["phi_sphere"] = b["c2_phi_plate"], b["c2_phi_sphere"]
-    for n in (0.5, 0.6, 0.8, 1.0):
-        for x in (0.98, 0.995, 0.999):
-            r[f"cbar_n{n}_X{x}"] = 100 * mean_fraction(n, 1 - x)
-        r[f"ratio_I999_I995_n{n}"] = slip_integral(n, 1e-3) / slip_integral(n, 5e-3)
-    for q in b["mean_rows"]:
-        for key, name in (("slip", "slip_from_cbar"), ("lo", "slip_lo"), ("hi", "slip_hi")):
-            r[f"{name}_{q['o']}_{q['g']}"] = q[key]
-    # the table's row for Fe CO is the ratio of the two concentrations, which equals the ratio of rates at order 1
-    r["eq14_printed_cbar_over_ft_FeCO"], r["eq14_printed_cbar_over_ft_CuH2"] = b["c6_eq14_FeCO"], b["c6_eq14_CuH2"]
-    r["K_wgs_from_xmax"], r["Xmax_syngas_Ni"] = b["k_wgs"], b["c10_xmax"]
+    return r
+
+
+def _check_syngas(src):
+    """Syngas inventories of the check table."""
+    r, cfg = {}, Config()
     for route in ("T3", "K"):
         for o in CARRIERS:
             react = None if route == "T3" else tuple(
@@ -983,6 +1012,26 @@ def check_rows(src, b):
                 c = syngas_case(cfg, src, o, react, eq=eq)
                 r[f"{route}_syn_Ni_b{tag}"], r[f"{route}_syn_Ni_switch{tag}"] = c.with_faster()
                 r[f"{route}_syn_Ni_sum{tag}"] = c.with_sum()
+    return r
+
+
+def check_rows(src, b):
+    """The page's value for every row of the check table (``b``: the baseline results)."""
+    r = _check_inventories(src)
+    r["react_dev_max"], r["react_dev_min"] = b["c1_dev_max"], b["c1_dev_min"]
+    r["rg_eq10_Fe"], r["rg_eq10_Ni"] = b["c1_rg_Fe"], b["c1_rg_Ni"]
+    r["phi_plate"], r["phi_sphere"] = b["c2_phi_plate"], b["c2_phi_sphere"]
+    for n in (0.5, 0.6, 0.8, 1.0):
+        for x in (0.98, 0.995, 0.999):
+            r[f"cbar_n{n}_X{x}"] = 100 * mean_fraction(n, 1 - x)
+        r[f"ratio_I999_I995_n{n}"] = slip_integral(n, 1e-3) / slip_integral(n, 5e-3)
+    for q in b["mean_rows"]:
+        for key, name in (("slip", "slip_from_cbar"), ("lo", "slip_lo"), ("hi", "slip_hi")):
+            r[f"{name}_{q['o']}_{q['g']}"] = q[key]
+    # the table's row for Fe CO is the ratio of the two concentrations, which equals the ratio of rates at order 1
+    r["eq14_printed_cbar_over_ft_FeCO"], r["eq14_printed_cbar_over_ft_CuH2"] = b["c6_eq14_FeCO"], b["c6_eq14_CuH2"]
+    r["K_wgs_from_xmax"], r["Xmax_syngas_Ni"] = b["k_wgs"], b["c10_xmax"]
+    r.update(_check_syngas(src))
     for (o, c), v in b["mix"].items():
         r[f"rateratio_{o}_{c}"] = v
     for n, sp in LAWS:

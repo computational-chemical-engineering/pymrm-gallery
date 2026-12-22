@@ -3680,7 +3680,7 @@ models:
       year: 2007
       container: "Energy & Fuels 21(4) 1843-1853"
       doi: 10.1021/ef070025k
-    data: {tier: 2, method: table, status: placeholder}
+    data: {tier: 2, method: table, status: complete}
     related: [B3.1, B3.2, B3.4, B3.5, E2.1]
 
   - id: C1.1

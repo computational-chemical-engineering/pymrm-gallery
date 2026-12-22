@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Oxygen-carrier reduction kinetics and the fuel-reactor inventory (Abad et al. 2007)"
-# description: "The printed grain kinetics of copper and iron oxygen carriers return the paper's carrier amounts at the stated gas conversion 0.995; the last 0.4 % of the fuel costs 6 to 30 % more carrier; the paper's mean concentrations belong to 0.999; a porous particle resolved with pymrm sizes the neglect of pore diffusion."
+# description: "The printed grain kinetics of copper and iron oxygen carriers return the paper's carrier amounts at the stated gas conversion 0.995; in plug flow the step from 0.995 to 0.999 costs 6 to 30 % more of them; the paper's mean concentrations belong to 0.999, an inferred value; a porous particle resolved with pymrm sizes the neglect of pore diffusion."
 # categories: [sec:B, struct:S3, struct:S12, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-22
 # ---
@@ -37,7 +37,7 @@
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
 # published with. Works in a checkout, in CI and on a fresh Colab VM.
 GALLERY_REF = "main"  # replaced by the release tag at publication
-PYMRM = ">=3.4.0,<4"  # equals meta.yaml pymrm_min_version, up to the next major
+PYMRM = ">=3.4.1,<4"  # equals meta.yaml pymrm_min_version, up to the next major
 PAGE = "B3.10-oxygen-carrier-reduction"  # equals the page directory
 
 import os, sys, urllib.request
@@ -251,24 +251,18 @@ assert B["c3_count"] == 6 and B["c4_count"] == 8 and B["c13_gap"] < 1e-6, "stop 
 _P = {(q["o"], q["g"]): q for q in B["particle_rows"]}
 _low = min(B["particle_rows"], key=lambda q: q["lowest"])
 NAME = {"Cu": "copper", "Fe": "iron", "Ni": "nickel"}
-say("**(1) The printed kinetics return the paper's carrier amounts. From the reactivities of Table 3, <<k:d>> of <<N:d>> copper and iron "
-    "inventories of Table 4 come back within the rounding of the printed inputs at the stated gas conversion of 0.995 "
-    "(<<a:+.1f>> to <<b:+.1f>> %).**\n\n"
-    "**(2) The last 0.4 % of the fuel is expensive. Going from a gas conversion of 0.995 to 0.999 costs <<c:.1f>> to <<d:.1f>> % more "
-    "carrier: most for the first-order reaction of CO on iron, least for H₂ on copper, of order 0.6.**\n\n"
-    "**(3) Each printed number has its own conversion. The six mean concentrations of Table 4 and the inventory ranges in the text "
-    "belong to 0.999, the inventories of copper and iron in the table to 0.995. The paper does not print the value 0.999; it is inferred here from "
-    "the printed numbers. A reader who puts the printed mean concentrations into Eq. 14 at 0.995 gets <<e:.1f>> to <<f:.1f>> % more "
-    "carrier than that conversion needs.**\n\n"
-    "**(4) A resolved particle supports the paper's neglect of pore diffusion, with the smallest margin for CO on iron and on copper. With "
-    "cylindrical pores and Knudsen diffusion (CHOSEN), a 5 % effect of size between 90 and 250 µm needs a tortuosity factor of "
-    "<<g:.1f>> (iron) or <<h:.1f>> (copper); with molecular diffusion in series the value for iron is <<i:.1f>>.** The paper gives no "
-    "tortuosity, so these are limits, not a proof that diffusion is negligible; if every unfavourable reading of R6 is taken at once, the lowest limit is "
-    "<<j:.1f>>, for <<jg>> on <<jo>>.\n\n"
-    "For nickel, the CO entries return only with the equilibrium term and the H₂ entries only without it, and one entry, 49 kg/MW for syngas, is not reproduced (R4, R5).",
-    k=B["c4_count"], N=len(B["single_rows"]), a=100 * B["c4_dev_min"], b=100 * B["c4_dev_max"], c=100 * B["c6_cost_min"],
-    d=100 * B["c6_cost_max"], e=100 * (min(B["eq14"].values()) - 1), f=100 * (max(B["eq14"].values()) - 1),
-    g=_P["Fe", "CO"]["t_star"], h=_P["Cu", "CO"]["t_star"], i=_P["Fe", "CO"]["series"], j=_low["lowest"], jg=_low["g"], jo=NAME[_low["o"]])
+say("**From Table 3, <<k:d>> of <<N:d>> copper and iron inventories of Table 4 return within the rounding of the printed inputs at the stated gas "
+    "conversion of 0.995. In the paper's reactor (gas in plug flow, no resistance between bubbles and emulsion), going from 0.995 to 0.999 "
+    "costs these two carriers <<c:.1f>> to <<d:.1f>> % more material, most at first order (CO on iron), least at order 0.6 (H₂ on copper). "
+    "The six mean concentrations of Table 4 and the text's inventory ranges belong to 0.999, inferred here and not printed by the paper; "
+    "in Eq. 14 at 0.995 those means give <<e:.1f>> to <<f:.1f>> % more carrier than that conversion needs. "
+    "The paper prints no tortuosity: with cylindrical pores, Knudsen diffusion (CHOSEN) and no gas film, a 5 % effect of size between 90 and "
+    "250 µm on the time to half conversion needs a tortuosity factor of <<g:.1f>> (CO on iron) or <<h:.1f>> (CO on copper). "
+    "With the three less favourable readings of R6 combined, this factor is <<j:.1f>>, for <<jg>> on <<jo>>**; "
+    "nickel, where not every entry returns, is in R4 and R5.",
+    k=B["c4_count"], N=len(B["single_rows"]), c=100 * B["c6_cost_min"], d=100 * B["c6_cost_max"],
+    e=100 * (min(B["eq14"].values()) - 1), f=100 * (max(B["eq14"].values()) - 1),
+    g=_P["Fe", "CO"]["t_star"], h=_P["Cu", "CO"]["t_star"], j=_low["lowest"], jg=_low["g"], jo=NAME[_low["o"]])
 
 # %% [markdown]
 # ### R1. Reactivities, characteristic reactivity and the mixture tests
@@ -305,11 +299,17 @@ say("All six slip windows contain 0.001 (<<k:d>> of 6), and they share the range
     "does not depend on the reactivities, on $\\Phi$ or on the chosen heats of combustion. The nearest edge is <<e:.2f>> % of the slip away. For nickel, "
     "0.999 lies above the maximum conversion the paper gives (0.993 and 0.989), so a mean with the equilibrium term cannot belong to it; the formula without the term returns them.",
     k=B["c3_count"], a=B["c3_common_lo"], b=B["c3_common_hi"], m=B["c3_slip_max"], z=B["c3_mean_stated_count"], e=100 * B["c3_margin"])
+_near = min(B["mean_rows"], key=lambda q: abs(q["alt"] - q["edge"]))
+_need = min((q for q in B["mean_rows"]), key=lambda q: abs(q["n_need"] - q["n"]))
+say("In units of the printed means the closest is <<g>> on <<o>>, <<a:.2f>> % against an edge of <<b:.2f>> %. The orders are taken as exact; to belong "
+    "to the conversions of note a they would have to differ from the printed ones by at least <<d:.2f>> (<<h>> on <<p>>, <<m:.2f>> instead of <<n:g>>).",
+    g=_near["g"], o=NAME[_near["o"]], a=_near["alt"], b=_near["edge"], d=abs(_need["n_need"] - _need["n"]), h=_need["g"], p=NAME[_need["o"]],
+    m=_need["n_need"], n=_need["n"])
 table(["range in the text (p. 1851), kg/MW", "copper or iron cell it matches", "cell scaled from 0.995 to 0.999", "span of the scaled cell"],
       [[f"{q['end']} ({('0.1', '2.0')[q['i']]} MPa)", f"{NAME[q['o']]}, {q['g']}: {src.inventory[q['o'], q['g'], q['i']]}", f"{q['value']:.1f}",
         f"{q['lo']:.1f} to {q['hi']:.1f}"] for q in B["text_rows"]])
 say("The text quotes inventories \"ranging from 17 to 41 kg MW$^{-1}$ at atmospheric pressure and from 14 to 43 at 2.0 MPa\" (p. 1851). The copper and iron "
-    "cells of Table 4 run from 15 to 34 and from 13 to 38. Scaled to 0.999 with the ratio $I(n, 0.999)/I(n, 0.995)$, the smallest and the largest cell "
+    "cells of Table 4 run from 15 to 34 and from 13 to 38. Scaled to 0.999 with the ratio $I(n, 0.999)/I(n, 0.995)$, the smallest and the largest scaled cell "
     "return all four ends (<<k:d>> of 4). Nickel is left out of this comparison; its H₂ entry at 0.1 MPa, 16 kg/MW, lies outside the quoted range.", k=B["c5_count"])
 
 # %% [markdown]
@@ -322,11 +322,19 @@ table(["carrier, gas", "P, MPa", "printed", "at 0.995", "span", "at 0.999", "spa
 _R = B["single_rows"]
 _f = {g: (max((float(q["printed"]) - 0.5) / q["hi"] for q in _R if q["g"] == g), min((float(q["printed"]) + 0.5) / q["lo"] for q in _R if q["g"] == g)) for g in M.GASES}
 _dh = {"H2": C0.dh_h2, "CO": C0.dh_co}
+_miss = max((q for q in _R if q["alt_overlap"] < 0), key=lambda q: q["alt_overlap"])
+_edge = float(_miss["printed"]) + M.half_unit(_miss["printed"])
+_n = src.order(_miss["o"], _miss["g"])
+# inventory goes as 1/dH and as the slip integral of the order
+assert _miss["alt_lo"] > _edge and _miss["alt_lo"] * M.slip_integral(_n - C0.dn, 1 - C0.x_alt) / M.slip_integral(_n, 1 - C0.x_alt) < _edge
 say("At the conversion of note a, <<k:d>> of <<N:d>> entries return (kg/MW; <<c:d>> corners each), with deviations of <<a:+.1f>> to <<b:+.1f>> %. At 0.999 "
-    "<<k2:d>> of <<N:d>> return, and the values are <<a2:.1f>> to <<b2:.1f>> % above the table. The count of 8 holds for a heat of combustion between <<h1:.0f>> and "
+    "<<k2:d>> of <<N:d>> return, and the values are <<a2:.1f>> to <<b2:.1f>> % above the table. The nearest of these, <<mg>> on <<mo>> at <<mp>> MPa, misses by "
+    "<<gap:.2f>> kg/MW: a heat of combustion of <<dh:.1f>> instead of <<dh0:g>> kJ/mol, or an order <<dn:g>> lower, would return it. The first-order and order 0.8 "
+    "entries carry the distinction between 0.995 and 0.999. The count of 8 holds for a heat of combustion between <<h1:.0f>> and "
     "<<h2:.0f>> kJ/mol for H₂ and between <<c1:.0f>> and <<c2:.0f>> kJ/mol for CO, cell by cell. The value of H₂ with liquid water as product, 285.8 kJ/mol, lies outside.",
     k=B["c4_count"], N=len(_R), c=_R[0]["n"], a=100 * B["c4_dev_min"], b=100 * B["c4_dev_max"], k2=B["c4_count_alt"], a2=100 * B["c4_alt_dev_min"],
-    b2=100 * B["c4_alt_dev_max"], h1=_dh["H2"] / _f["H2"][1], h2=_dh["H2"] / _f["H2"][0], c1=_dh["CO"] / _f["CO"][1], c2=_dh["CO"] / _f["CO"][0])
+    b2=100 * B["c4_alt_dev_max"], mg=_miss["g"], mo=NAME[_miss["o"]], mp=("0.1", "2.0")[_miss["i"]], gap=_miss["alt_lo"] - _edge,
+    dh=_dh[_miss["g"]] * _miss["alt_lo"] / _edge, dh0=_dh[_miss["g"]], dn=C0.dn, h1=_dh["H2"] / _f["H2"][1], h2=_dh["H2"] / _f["H2"][0], c1=_dh["CO"] / _f["CO"][1], c2=_dh["CO"] / _f["CO"][0])
 _o = {k: (a, b) for k, a, b in B["order_rows"]}
 say("**What the exact inputs hide.** Changing the order by ±0.05 at a fixed reactivity at 20 % fuel moves the inventories by <<a:+.1f>> to <<b:+.1f>> % for CO on iron and by "
     "<<c:+.1f>> to <<d:+.1f>> % for H₂ on copper. $R_{OC}$ enters as $1/R_{OC}$: the half unit of the copper value 0.02 alone is "
@@ -371,13 +379,14 @@ plt.show()
 
 # %%
 _N = {(q["g"], q["i"], q["label"]): q for q in B["nickel_rows"]}
-table(["gas", "P, MPa", "printed", "with $C_{eq}$", "span", "without $C_{eq}$", "span"],
-      [[g, ("0.1", "2.0")[i], _N[g, i, "with"]["printed"]] + [t for lab in ("with", "without") for t in
+table(["gas", "P, MPa", "printed", "with $C_{eq}$", "span", "without $C_{eq}$", "span", "with, as $(C-C_{eq})^n$", "span"],
+      [[g, ("0.1", "2.0")[i], _N[g, i, "with"]["printed"]] + [t for lab in ("with", "without", "with_pow") for t in
         (f"{_N[g, i, lab]['value']:.1f}", f"{_N[g, i, lab]['lo']:.1f} to {_N[g, i, lab]['hi']:.1f}")] for g in M.GASES for i in (0, 1)])
-say("Eq. 5 carries the equilibrium term for nickel. With it, <<a:d>> of 2 H₂ entries and <<b:d>> of 2 CO entries return (gas conversion 0.98); without it, <<c:d>> of 2 and "
-    "<<d:d>> of 2. So the H₂ entries go with the calculation without the term and the CO entries with the one that has it. The tightest of these verdicts, H₂ at 2.0 MPa without the term, holds by <<m:.2f>> of a "
-    "half unit. The page records this and does not explain it.",
-    a=B["c7_H2_with"], b=B["c7_CO_with"], c=B["c7_H2_without"], d=B["c7_CO_without"], m=B["c7_H2_without_margin"])
+say("Eq. 5 prints the equilibrium term as $C^n - C_{eq}^n$. In that form <<a:d>> of 2 H₂ entries and <<b:d>> of 2 CO entries return with the term, and "
+    "<<c:d>> of 2 and <<d:d>> of 2 without it. Written as $(C - C_{eq})^n$, which the paper does not print, the term returns <<x:d>> of 4 with one "
+    "treatment for both gases; the same form returns fewer of the syngas numbers of R5 than Eq. 5 does. The page records this and does not "
+    "decide which form was used.",
+    a=B["c7_H2_with"], b=B["c7_CO_with"], c=B["c7_H2_without"], d=B["c7_CO_without"], x=B["c7_pow_count"])
 
 # %% [markdown]
 # ### R5. Syngas at 2.0 MPa
@@ -394,8 +403,14 @@ say("<<k:d>> of the first 6 numbers return (<<c:d>> corners each). The seventh, 
 table(["equilibrium term for", "faster gas (49)", "span", "equal rates from (about 4)", "rates added (36)", "with shift (34)", "maximum conversion (0.988)", "returned"],
       [[q["name"], f"{q['total']:.1f}", f"{q['lo']:.1f} to {q['hi']:.1f}", f"{q['switch']:.1f}", f"{q['added']:.1f}", f"{q['wgs']:.1f}", f"{q['xmax']:.4f}", f"{q['hits']} of 4"]
        for q in B["reading_rows"]])
-say("The table scores four readings of the equilibrium term on nickel (printed values in the heads; the \"about 4\" is not counted). None of the four returns all "
-    "four numbers; the best returns <<m:d>>. The page uses the term for both gases, as Eq. 5 is printed.", m=max(q["hits"] for q in B["reading_rows"]))
+_Q = {q["name"]: q for q in B["reading_rows"]}
+assert _Q["both"]["hits_switch"] == _Q["CO only"]["hits_switch"]
+say("The table scores four readings of the equilibrium term of Eq. 5 on nickel. None of the four returns all four numbers; the best returns "
+    "<<m:d>>. With the term for CO only, <<t>> does return (<<lo:.1f>> to <<hi:.1f>>) and the rates become equal at <<s:.1f>> kg/MW, close to the paper's "
+    "\"about <<u>>\", but <<v>> and <<w>> do not. With the \"about <<u>>\" counted, both readings return <<k:d>> of 5. The page uses the term for "
+    "both gases, as Eq. 5 is printed.",
+    m=max(q["hits"] for q in B["reading_rows"]), t=src.syngas["Ni", False], lo=_Q["CO only"]["lo"], hi=_Q["CO only"]["hi"],
+    s=_Q["CO only"]["switch"], u=M.TEXT["ni_switch"], v=src.syngas["Ni", True], w=M.TEXT["xmax_syngas"], k=_Q["both"]["hits_switch"])
 
 # %% [markdown]
 # ### R6. The porous particle: what would make its size matter
@@ -414,7 +429,8 @@ _two = [[_P[o, "CO"]["t_star"] / (1 + h / src.carrier[o]["R_OC"]) for h in (0.00
 say("The last table changes one reading at a time and then all three. Molecular diffusion uses binary diffusivities in N₂ of 7.8e-5 (H₂) and 2.0e-5 m²/s (CO) at 298 K, scaled with $T^{1.75}$ (CHOSEN "
     "round values, not from the paper); 5 % fuel is the lowest content in the paper's kinetic tests (p. 1845); $\\rho_m$ is the printed molar density of the grains. The order of the six cases depends on these readings: "
     "with all three, <<jg>> on <<jo>> comes out lowest, at <<j:.1f>>. The rounding of $R_{OC}$ alone spreads the chosen values over <<f0:.1f>> to <<f1:.1f>> (CO on iron) and <<c0:.1f>> to <<c1:.1f>> (CO on copper), so these two "
-    "are not ranked against each other. Gas stored in the pores is at most <<s:.1e>> of the oxygen in the solid, which justifies the quasi-steady gas.",
+    "are not ranked against each other. Gas stored in the pores is at most <<s:.1e>> of the oxygen in the solid, which justifies the quasi-steady gas. A gas film is left out; the paper found no effect of gas flow rate or "
+    "sample weight (p. 1847). A film would lower these values.",
     jg=_low["g"], jo=NAME[_low["o"]], j=_low["lowest"], f0=_two[0][0], f1=_two[0][1], c0=_two[1][0], c1=_two[1][1], s=B["r6_storage"])
 
 # %%
@@ -499,6 +515,7 @@ SPEC = [  # (name, kind, options)
     ("r3_order_min", "value", V(1e-4)), ("r3_order_max", "value", V(1e-4)),
     *[(f"c7_{g}_{w}", "exact", dict(margin=B[f"c7_{g}_{w}_margin"], min_margin=0.05, note=f"of 2 nickel {g} entries that return {w} Ceq; margin in half units"))
       for g in M.GASES for w in ("with", "without")],
+    ("c7_pow_count", "exact", dict(margin=B["c7_pow_margin"], min_margin=0.05, note="of 4 nickel entries that return with (C - Ceq)^n; margin in half units")),
     *[(f"c7_{g}_{w}_dev", "value", V(1e-4)) for g in M.GASES for w in ("with", "without")],
     *[(f"syn_{k}", "value", V(1e-6)) for k in ("Cu", "Fe", "Cu_wgs", "Fe_wgs", "Ni_wgs", "Ni_added", "Ni")],
     ("c8_count", "exact", dict(margin=B["c8_margin"], min_margin=0.05, note="of 6 syngas numbers; margin in half units")),
