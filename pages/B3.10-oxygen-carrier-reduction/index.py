@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Oxygen-carrier reduction kinetics and the fuel-reactor inventory (Abad et al. 2007)"
-# description: "The printed grain kinetics of copper and iron oxygen carriers return the paper's carrier amounts at the stated gas conversion 0.995; in plug flow the step from 0.995 to 0.999 costs 6 to 30 % more of them; the paper's mean concentrations belong to 0.999, an inferred value; a porous particle resolved with pymrm sizes the neglect of pore diffusion."
+# description: "The printed reactivities of copper and iron oxygen carriers return the paper's carrier amounts at the stated gas conversion 0.995; in plug flow the step from 0.995 to 0.999 costs 6 to 30 % more of them; the paper's mean concentrations belong to 0.999, an inferred value; a porous particle resolved with pymrm sizes the neglect of pore diffusion."
 # categories: [sec:B, struct:S3, struct:S12, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-12-22
 # ---
@@ -30,7 +30,7 @@
 # fitted shrinking-core grain kinetics, and turned them into the mass of carrier that the fuel reactor of a
 # chemical-looping combustor needs per MW of fuel. This page recomputes the printed reactivities and inventories
 # with the rounding of the printed inputs, shows what the last part of the fuel conversion costs and which gas
-# conversion each printed number belongs to, and resolves the porous carrier particle with pymrm to size the
+# conversion the copper and iron inventories, the mean concentrations and the text ranges belong to, and resolves the porous carrier particle with pymrm to size the
 # neglect of pore diffusion.
 
 # %%
@@ -142,7 +142,7 @@ def table(head, rows):
 # | $d$ | mol O₂ per mol fuel, 1/2 for H₂ and CO | `two_d` $= 2d$ |
 # | $m^*_{OC}$ | carrier per MW of fuel, kg/MW | `inventory`, `Syngas` |
 #
-# **Three steps the paper leaves to the reader, derived here.**
+# **Three steps the paper does not print, derived here.**
 #
 # 1. *Mean concentration.* With the fuel mole fraction $y$, Eq. 16 for one gas gives
 #    $m^* \propto I(n, X_g) = \int_{1-X_g}^{1} y^{-n}\,dy$. Eq. 14 equals this integral when
@@ -157,7 +157,7 @@ def table(head, rows):
 #
 # ### The resolved particle (the page's extension)
 #
-# The paper has no particle model. It states that "particle sizes in the range 90−250 μm did not affect the
+# The paper has no model of diffusion inside the particle. It states that "particle sizes in the range 90−250 μm did not affect the
 # reaction rates" (p. 1847), adds that this agreed with the authors' own calculations of mass transfer (its ref 30, not
 # consulted here), and works with the bulk gas concentration in every grain. The page puts the same
 # grain kinetics into a porous sphere with quasi-steady diffusion in the pores:
@@ -179,16 +179,16 @@ def table(head, rows):
 # - **CHOSEN, start from the printed reactivities.** Inventories use the reactivities of Table 3, not
 #   $k_0$, $E$ and $q$, whose rounding is coarser. The reaction order scales them from 20 % fuel to the bed.
 # - **CHOSEN, equilibrium on nickel:** a constant $y_{eq} = (1-X_{max})\times$ (fuel plus product), from the printed
-#   maximum conversions 0.993 (H₂) and 0.989 (CO). Their ratio also gives the water-gas shift constant, so no
+#   maximum conversions 0.993 (H₂) and 0.989 (CO). The two together also give the water-gas shift constant, so no
 #   equilibrium constant is imported.
 # - **CHOSEN, particle:** 90 and 250 µm are diameters; 1223 K, 0.1 MPa and 20 % fuel at the surface (the paper does not
 #   state the conditions of its size test); cylindrical pores with radius $2\varepsilon/[S_{BET}(1-\varepsilon)\rho_s]$
 #   and Knudsen diffusion; oxygen uptake per volume from the measured $R_{OC}$; no gas film; an effect of 5 % on
-#   $t_{50}$ as the measure. Each reading that could change the result is scored in R6.
+#   $t_{50}$ as the measure. Three of these readings are changed in R6: the diffusion law, the fuel content and the oxygen uptake.
 # - **Rounding.** A printed number *returns* when its half-unit interval overlaps the span of the recomputed value
 #   over all half-unit corners of the inputs. Reactivities, $\Phi$, the maximum conversions, $k_0$, $E$, $r_g$, $L$ and
 #   $q$ are varied. Orders $n$, $R_{OC}$, $\rho_m$, $T$ and the heats of combustion are taken as exact; R3 shows what
-#   that hides.
+#   this hides for the orders, $R_{OC}$ and the heats.
 # - Copper at 1223 K is the paper's extrapolation: its copper kinetics were measured up to 1073 K (p. 1845).
 
 # %% [markdown]
@@ -251,18 +251,14 @@ assert B["c3_count"] == 6 and B["c4_count"] == 8 and B["c13_gap"] < 1e-6, "stop 
 _P = {(q["o"], q["g"]): q for q in B["particle_rows"]}
 _low = min(B["particle_rows"], key=lambda q: q["lowest"])
 NAME = {"Cu": "copper", "Fe": "iron", "Ni": "nickel"}
-say("**From Table 3, <<k:d>> of <<N:d>> copper and iron inventories of Table 4 return within the rounding of the printed inputs at the stated gas "
-    "conversion of 0.995. In the paper's reactor (gas in plug flow, no resistance between bubbles and emulsion), going from 0.995 to 0.999 "
-    "costs these two carriers <<c:.1f>> to <<d:.1f>> % more material, most at first order (CO on iron), least at order 0.6 (H₂ on copper). "
-    "The six mean concentrations of Table 4 and the text's inventory ranges belong to 0.999, inferred here and not printed by the paper; "
-    "in Eq. 14 at 0.995 those means give <<e:.1f>> to <<f:.1f>> % more carrier than that conversion needs. "
-    "The paper prints no tortuosity: with cylindrical pores, Knudsen diffusion (CHOSEN) and no gas film, a 5 % effect of size between 90 and "
-    "250 µm on the time to half conversion needs a tortuosity factor of <<g:.1f>> (CO on iron) or <<h:.1f>> (CO on copper). "
-    "With the three less favourable readings of R6 combined, this factor is <<j:.1f>>, for <<jg>> on <<jo>>**; "
-    "nickel, where not every entry returns, is in R4 and R5.",
+say("**A chemical-looping fuel reactor must hold enough metal oxide, the oxygen carrier, to supply the fuel with oxygen, and the paper states "
+    "how much. For copper and iron, <<k:d>> of its <<N:d>> amounts for H₂ or CO alone follow from its own printed reaction rates at its stated fuel "
+    "conversion of 99.5 %; asking for 99.9 % takes <<c:.1f>> to <<d:.1f>> % more carrier in its idealised reactor. The average gas concentrations "
+    "it prints for these carriers fit 99.9 % instead, which the page infers and the paper does not say. In the page's particle model, 250 µm "
+    "particles take 5 % longer than 90 µm ones to reach half conversion only for a pore tortuosity factor of at least <<g:.1f>>, or <<j:.1f>> "
+    "with two less favourable assumptions together: molecular diffusion added and 5 % fuel. For nickel only part of the printed amounts is reproduced.**",
     k=B["c4_count"], N=len(B["single_rows"]), c=100 * B["c6_cost_min"], d=100 * B["c6_cost_max"],
-    e=100 * (min(B["eq14"].values()) - 1), f=100 * (max(B["eq14"].values()) - 1),
-    g=_P["Fe", "CO"]["t_star"], h=_P["Cu", "CO"]["t_star"], j=_low["lowest"], jg=_low["g"], jo=NAME[_low["o"]])
+    g=_P["Fe", "CO"]["t_star"], j=_low["lowest"])
 
 # %% [markdown]
 # ### R1. Reactivities, characteristic reactivity and the mixture tests
@@ -283,7 +279,7 @@ table(["rate with H₂ over rate with CO", "c1: H₂ faster", "c2: similar", "c3
 _hot = M.study_mixtures(replace(C0, t_mix_cu=1223.0), src)["mix"]
 say("The column heads c1 to c3 give the paper's design of the mixture tests (p. 1845). The printed kinetics reproduce that order for the three carriers. For c4 the paper reports a faster reaction "
     "with H₂ on copper and nickel and about equal rates on iron (p. 1849), in line with the last column. The caption of Fig. 6 gives 1223 K for all "
-    "panels, the text and Table 2 give 1073 K for copper; at 1223 K the copper ratios at c2 and c3 would be <<a:.2f>> and <<b:.2f>>, further from the design.",
+    "panels, the text and Table 2 give 1073 K for copper; at 1223 K the copper ratios at c2 and c3 would be <<a:.2f>> and <<b:.2f>>: at c2 the two rates would no longer be similar.",
     a=_hot["Cu", "c2"], b=_hot["Cu", "c3"])
 
 # %% [markdown]
@@ -309,7 +305,7 @@ table(["range in the text (p. 1851), kg/MW", "copper or iron cell it matches", "
       [[f"{q['end']} ({('0.1', '2.0')[q['i']]} MPa)", f"{NAME[q['o']]}, {q['g']}: {src.inventory[q['o'], q['g'], q['i']]}", f"{q['value']:.1f}",
         f"{q['lo']:.1f} to {q['hi']:.1f}"] for q in B["text_rows"]])
 say("The text quotes inventories \"ranging from 17 to 41 kg MW$^{-1}$ at atmospheric pressure and from 14 to 43 at 2.0 MPa\" (p. 1851). The copper and iron "
-    "cells of Table 4 run from 15 to 34 and from 13 to 38. Scaled to 0.999 with the ratio $I(n, 0.999)/I(n, 0.995)$, the smallest and the largest scaled cell "
+    "cells of Table 4 for one gas run from 15 to 34 and from 13 to 38. Scaled to 0.999 with the ratio $I(n, 0.999)/I(n, 0.995)$, the smallest and the largest scaled cell "
     "return all four ends (<<k:d>> of 4). Nickel is left out of this comparison; its H₂ entry at 0.1 MPa, 16 kg/MW, lies outside the quoted range.", k=B["c5_count"])
 
 # %% [markdown]
@@ -326,10 +322,10 @@ _miss = max((q for q in _R if q["alt_overlap"] < 0), key=lambda q: q["alt_overla
 _edge = float(_miss["printed"]) + M.half_unit(_miss["printed"])
 _n = src.order(_miss["o"], _miss["g"])
 # inventory goes as 1/dH and as the slip integral of the order
-assert _miss["alt_lo"] > _edge and _miss["alt_lo"] * M.slip_integral(_n - C0.dn, 1 - C0.x_alt) / M.slip_integral(_n, 1 - C0.x_alt) < _edge
+assert _miss["alt_lo"] > _edge and _miss["alt_lo"] * M.Y_REF ** -C0.dn * M.slip_integral(_n - C0.dn, 1 - C0.x_alt) / M.slip_integral(_n, 1 - C0.x_alt) < _edge
 say("At the conversion of note a, <<k:d>> of <<N:d>> entries return (kg/MW; <<c:d>> corners each), with deviations of <<a:+.1f>> to <<b:+.1f>> %. At 0.999 "
     "<<k2:d>> of <<N:d>> return, and the values are <<a2:.1f>> to <<b2:.1f>> % above the table. The nearest of these, <<mg>> on <<mo>> at <<mp>> MPa, misses by "
-    "<<gap:.2f>> kg/MW: a heat of combustion of <<dh:.1f>> instead of <<dh0:g>> kJ/mol, or an order <<dn:g>> lower, would return it. The first-order and order 0.8 "
+    "<<gap:.2f>> kg/MW: a heat of combustion of <<dh:.1f>> instead of <<dh0:g>> kJ/mol, or an order <<dn:g>> lower at the same reactivity at 20 % fuel, would return it. The first-order and order 0.8 "
     "entries carry the distinction between 0.995 and 0.999. The count of 8 holds for a heat of combustion between <<h1:.0f>> and "
     "<<h2:.0f>> kJ/mol for H₂ and between <<c1:.0f>> and <<c2:.0f>> kJ/mol for CO, cell by cell. The value of H₂ with liquid water as product, 285.8 kJ/mol, lies outside.",
     k=B["c4_count"], N=len(_R), c=_R[0]["n"], a=100 * B["c4_dev_min"], b=100 * B["c4_dev_max"], k2=B["c4_count_alt"], a2=100 * B["c4_alt_dev_min"],
@@ -384,7 +380,7 @@ table(["gas", "P, MPa", "printed", "with $C_{eq}$", "span", "without $C_{eq}$", 
         (f"{_N[g, i, lab]['value']:.1f}", f"{_N[g, i, lab]['lo']:.1f} to {_N[g, i, lab]['hi']:.1f}")] for g in M.GASES for i in (0, 1)])
 say("Eq. 5 prints the equilibrium term as $C^n - C_{eq}^n$. In that form <<a:d>> of 2 H₂ entries and <<b:d>> of 2 CO entries return with the term, and "
     "<<c:d>> of 2 and <<d:d>> of 2 without it. Written as $(C - C_{eq})^n$, which the paper does not print, the term returns <<x:d>> of 4 with one "
-    "treatment for both gases; the same form returns fewer of the syngas numbers of R5 than Eq. 5 does. The page records this and does not "
+    "treatment for both gases. The page records this and does not "
     "decide which form was used.",
     a=B["c7_H2_with"], b=B["c7_CO_with"], c=B["c7_H2_without"], d=B["c7_CO_without"], x=B["c7_pow_count"])
 
@@ -422,13 +418,13 @@ table(["carrier, gas", "pore radius, nm", "Knudsen $D_K$, m²/s", "critical $\\p
 say("The critical $\\phi^2$ is that of the 250 µm particle at which $t_{50}$ is 5 % longer than at 90 µm. The tortuosity that gives it is smallest for CO on iron and on copper "
     "(at most <<a:.2f>>) and at least <<b:.2f>> for the other four. At a tortuosity factor of 3 the largest size effect is <<c:.2f>> % (threshold 5 %); that verdict turns over at "
     "<<t:.1f>>, the smallest value in the table.", a=B["c15_small_max"], b=B["c15_large_min"], c=100 * B["c16_effect_max"], t=min(q["t_star"] for q in B["particle_rows"]))
-table(["tortuosity for 5 %", "as chosen", "molecular diffusion in series", "5 % fuel at the surface", "uptake from $(1-\\varepsilon)\\rho_m$", "all three"],
+table(["tortuosity for 5 %", "as chosen", "molecular diffusion in series", "5 % fuel at the surface", "uptake from $(1-\\varepsilon)\\rho_m$", "first two together"],
       [[f"{NAME[q['o']]}, {q['g']}", f"{q['t_star']:.1f}", f"{q['series']:.1f}", f"{q['dilute']:.1f}", f"{q['grain']:.1f}" if q["o"] != "Cu" else "same", f"{q['lowest']:.1f}"] for q in B["particle_rows"]])
 # the critical tortuosity goes as 1/R_OC; half unit of the printed R_OC: 0.005
 _two = [[_P[o, "CO"]["t_star"] / (1 + h / src.carrier[o]["R_OC"]) for h in (0.005, -0.005)] for o in ("Fe", "Cu")]
-say("The last table changes one reading at a time and then all three. Molecular diffusion uses binary diffusivities in N₂ of 7.8e-5 (H₂) and 2.0e-5 m²/s (CO) at 298 K, scaled with $T^{1.75}$ (CHOSEN "
-    "round values, not from the paper); 5 % fuel is the lowest content in the paper's kinetic tests (p. 1845); $\\rho_m$ is the printed molar density of the grains. The order of the six cases depends on these readings: "
-    "with all three, <<jg>> on <<jo>> comes out lowest, at <<j:.1f>>. The rounding of $R_{OC}$ alone spreads the chosen values over <<f0:.1f>> to <<f1:.1f>> (CO on iron) and <<c0:.1f>> to <<c1:.1f>> (CO on copper), so these two "
+say("The last table changes one reading at a time and then the first two together. Molecular diffusion uses binary diffusivities in N₂ of 7.8e-5 (H₂) and 2.0e-5 m²/s (CO) at 298 K, scaled with $T^{1.75}$ (CHOSEN "
+    "round values, not from the paper); 5 % fuel is the lowest content in the paper's kinetic tests (p. 1845); $\\rho_m$ is the printed molar density of the grains, so this reading counts all the solid of the iron and nickel carriers as active oxide (Table 1: 60 and 40 wt %), an upper bound on the uptake; it is not applied to copper. The order of the six cases depends on these readings: "
+    "with molecular diffusion and 5 % fuel together, <<jg>> on <<jo>> comes out lowest, at <<j:.1f>>. The rounding of $R_{OC}$ alone spreads the chosen values over <<f0:.1f>> to <<f1:.1f>> (CO on iron) and <<c0:.1f>> to <<c1:.1f>> (CO on copper), so these two "
     "are not ranked against each other. Gas stored in the pores is at most <<s:.1e>> of the oxygen in the solid, which justifies the quasi-steady gas. A gas film is left out; the paper found no effect of gas flow rate or "
     "sample weight (p. 1847). A film would lower these values.",
     jg=_low["g"], jo=NAME[_low["o"]], j=_low["lowest"], f0=_two[0][0], f1=_two[0][1], c0=_two[1][0], c1=_two[1][1], s=B["r6_storage"])
@@ -602,7 +598,7 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are f
 print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
-# **What the page does not claim.** Where the 0.999 came from, or that anything is amiss in the inventories, the mean
+# **What the page does not claim.** Where the 0.999 came from, or that anything is amiss in the copper and iron inventories, the mean
 # concentrations or the text ranges: each belongs to its own conversion. That the kinetics are tested against
 # data: Table 3 against Table 4 is the paper against itself. That the size test contradicts the particle model, or
 # that a carrier has a tortuosity of 3. Why only the faster gas reacts on nickel: the paper calls that behaviour
@@ -626,7 +622,7 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # - **The estimate has no bubble-emulsion resistance** and, for copper, extrapolates the kinetics by 150 K. A bubbling-bed model such as
 #   the one of `E2.1` is the place to add the exchange resistance.
 # - **Another carrier:** add a column to the tables. For the particle, `t50(phi2, n, sphere, size)` and `phi2_star(n, sphere)`
-#   need only the order and the grain shape. `phi2_star` gives the critical $D_e$ without any pore model.
+#   need only the order and the grain shape. `phi2_star` gives the critical $\phi^2$, from which $D_e = R^2 S_0/(\phi^2 C_0)$ follows without any pore model.
 # - **Do not run a plate-grain case past the point where the outer layer is used up** ($\theta = 1$): $g = 1$ then no longer holds.
 # - **Related pages:** `B3.1` (shrinking core), `B3.2` (grain model), `B3.4` (additive reaction times), `B3.5` (loss of capacity over
 #   cycles), `E2.1` (bubbling bed).

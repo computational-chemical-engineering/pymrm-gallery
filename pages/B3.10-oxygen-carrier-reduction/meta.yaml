@@ -43,7 +43,7 @@ datasets:
 
 validation:
   - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; the particle rows come from Chebyshev collocation, most other rows guard the transcription only"
-  - "the reactor inventories against an ODE march of Eqs. 16a and 16b"
+  - "the copper and iron one-gas inventories at 0.1 MPa and the syngas inventories against an ODE march of Eqs. 16a and 16b"
   - "second-order convergence of the particle on three successive grids, and its limit against Chebyshev collocation"
   - "derived small-Thiele slopes of the half-conversion time"
   - "each claim has a break row that moves it"
@@ -56,7 +56,8 @@ adds: >
 agreement: >
   The copper and iron inventories of Table 4 follow from the reactivities of Table 3 at the stated gas conversion within
   the rounding of the printed inputs; the mean concentrations of the same table and the ranges in the text belong to
-  a gas conversion of 0.999, inferred from the printed numbers. One nickel entry is not reproduced. The values are
+  a gas conversion of 0.999, inferred from the printed numbers. Three nickel inventories (H2 at both pressures, syngas without shift) are not
+  reproduced with the equilibrium term as Eq. 5 prints it. The values are
   printed on the page and checked by CI.
 
 caveats: >

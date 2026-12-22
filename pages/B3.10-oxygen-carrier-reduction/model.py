@@ -945,7 +945,7 @@ def study_particle(cfg, src):
         grain = 1.0 if o == "Cu" else cap / ((1 - eps) * src.kin[o, g]["rho"])
         rows.append(dict(o=o, g=g, r_pore=r_pore, d_k=d_k, cap=cap, phi2=phi2, d_star=d_star, t_star=t_star,
                          effect=size_effect_limit(phi2, n, sp, cfg.nu), series=t_star * series, dilute=t_star * dilute,
-                         grain=t_star * grain, lowest=t_star * series * dilute * grain, storage=eps * c0 / cap))
+                         grain=t_star * grain, lowest=t_star * series * dilute, storage=eps * c0 / cap))
         r[f"tstar_{o}_{g}"] = t_star
     r["particle_rows"] = rows
     t = {(q["o"], q["g"]): q["t_star"] for q in rows}
