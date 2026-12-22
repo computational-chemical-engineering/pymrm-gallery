@@ -1,0 +1,40 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (Table VI, the five cases, the steady sheared film, the
+  terminal wave and the 15-node readings)
+status: complete
+source:
+  authors:
+  - Wanner, O.
+  - Gujer, W.
+  year: 1986
+  title: A multispecies biofilm model
+  container: Biotechnology and Bioengineering 28, 314-328
+  doi: 10.1002/bit.260280304
+  access: The equations are those of the paper (Eqs. 22-34, 36-39, Tables II-V, listing pp. 325-326). The closed
+    forms, the terminal wave and the support condition are the page's own derivations. The values are computed from
+    these equations by a second route, not read from the paper, except the rows tab_*, which combine printed numbers.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j410_check_values.py (numpy and scipy: Chebyshev
+    collocation in zeta with solve_ivp Radau, solve_bvp for the terminal wave, finite differences on 15 nodes for
+    the rows fd15_*; no pymrm, no page code), 2026-12-22'
+  date: '2026-12-22'
+  estimated_error: below 1e-6 for the Table VI rows (49 against 65 nodes, two tolerances); the rtol is set by the
+    finite volumes of the page
+conditions: Case 1 at 6 d (rows case1_*), case 4 at 6 d (case4_*), cases 2, 3 and 5 at the times in the row names;
+  zeta = k/7 for the rows *_z<k>.
+notes: '295 rows; the script''s output, unchanged. Rows fd15_* use the same 15-node scheme as the page and rows
+  tab_* only printed numbers: both guard the transcription. Rows fig6_* and break_fig6_* rest on DIGITISED points.
+  Rows break_* come from the same collocation code with one constant changed.'
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name (um, g, m2, d)
+- name: value
+  unit: as named
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

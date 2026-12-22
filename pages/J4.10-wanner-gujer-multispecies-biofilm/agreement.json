@@ -1,0 +1,615 @@
+{
+  "page": "J4.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_gap": {
+      "kind": "bound",
+      "value": 2.796267323457169e-05,
+      "max": 0.0001,
+      "basis": "tolerance",
+      "note": "finite volumes against the closed form at the surface, 6 d"
+    },
+    "c1_rounds": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.00011614590340433751,
+      "min_margin": 5e-05,
+      "note": "of 3 closed-form fractions that round to Table VI"
+    },
+    "c1_f1": {
+      "kind": "value",
+      "value": 0.9310873376786768,
+      "rtol": 1e-06
+    },
+    "c2_columns": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.000964999999999893,
+      "min_margin": 0.0001,
+      "note": "of 16 printed columns that close the COD balance within rounding; identity, tests the digits"
+    },
+    "c2_max_residual": {
+      "kind": "bound",
+      "value": 0.002820000000000107,
+      "max": 0.003785,
+      "basis": "identity",
+      "note": "g/(m2 d); the sum of the four rounding errors"
+    },
+    "c3_case1": {
+      "kind": "bound",
+      "value": 0.0025397915081111105,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "largest deviation over the largest entry of its row, Table VI"
+    },
+    "c3_case4": {
+      "kind": "bound",
+      "value": 0.007833782238517075,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "the same, case 4"
+    },
+    "c3_L1_gap_um": {
+      "kind": "bound",
+      "value": 0.04748405828399882,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "one unit of the last printed digit of L"
+    },
+    "c3_L4_gap_um": {
+      "kind": "bound",
+      "value": 0.03868897372109359,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "one unit of the last printed digit of L"
+    },
+    "c3_L1_um": {
+      "kind": "value",
+      "value": 678.147484058284,
+      "rtol": 0.0001
+    },
+    "c3_L4_um": {
+      "kind": "value",
+      "value": 178.1386889737211,
+      "rtol": 0.0001
+    },
+    "c3_J1": {
+      "kind": "value",
+      "value": 2.4090530156150796,
+      "rtol": 0.0001
+    },
+    "c3_units1": {
+      "kind": "value",
+      "value": 8.423223654298484,
+      "rtol": 0.02
+    },
+    "c3_units4": {
+      "kind": "value",
+      "value": 9.510589395171465,
+      "rtol": 0.02
+    },
+    "c4_converged_off": {
+      "kind": "bound",
+      "value": 0.002946984384920359,
+      "min": 0.002,
+      "basis": "chosen",
+      "note": "g/(m2 d), converged flux against the printed 2.412"
+    },
+    "c4_readings": {
+      "kind": "bound",
+      "value": 0.0004548592530131401,
+      "max": 0.0005,
+      "basis": "tolerance",
+      "note": "half a last digit: two five-point readings on 15 nodes against 2.412"
+    },
+    "c4_units_case1": {
+      "kind": "value",
+      "value": 2.0965212507726774,
+      "rtol": 0.02
+    },
+    "c4_units_case4": {
+      "kind": "value",
+      "value": 5.54338653287223,
+      "rtol": 0.02
+    },
+    "c5_worst": {
+      "kind": "bound",
+      "value": 0.0046702897455017656,
+      "max": 0.005,
+      "basis": "tolerance",
+      "note": "half a last digit of the three 10-day fluxes in Fig. 7"
+    },
+    "c5_organics": {
+      "kind": "value",
+      "value": 1.5398795890842836,
+      "rtol": 0.0001
+    },
+    "c5_ammonium": {
+      "kind": "value",
+      "value": 2.144670289745502,
+      "rtol": 0.0001
+    },
+    "c5_oxygen": {
+      "kind": "value",
+      "value": 10.37840770637648,
+      "rtol": 0.0001
+    },
+    "c6_excess": {
+      "kind": "bound",
+      "value": 0.009562642249492326,
+      "min": -0.01,
+      "max": 0.01,
+      "basis": "theory",
+      "note": "'less than 1%', p. 322"
+    },
+    "c6_L_ss_off_um": {
+      "kind": "bound",
+      "value": 0.5034652568452884,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "steady thickness against 500 um"
+    },
+    "c6_L_ss_um": {
+      "kind": "value",
+      "value": 499.4965347431547,
+      "rtol": 0.0001
+    },
+    "c7_worst": {
+      "kind": "bound",
+      "value": 0.0038569264639372047,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "steady fluxes against Fig. 7 (their reference 11)"
+    },
+    "c8_gap": {
+      "kind": "bound",
+      "value": 9.732190953126718e-08,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "organics at the support against the closed form of Eq. 33"
+    },
+    "c8_S1": {
+      "kind": "value",
+      "value": 1.3505025970630409,
+      "rtol": 0.001
+    },
+    "c8_fmin": {
+      "kind": "bound",
+      "value": 0.00029153659940491514,
+      "min": 1e-06,
+      "basis": "chosen",
+      "note": "smaller active fraction at the support of the steady film; floor set after trial runs"
+    },
+    "c9_support_d": {
+      "kind": "bound",
+      "value": 10757.481229627167,
+      "min": 5000.0,
+      "max": 20000.0,
+      "basis": "chosen",
+      "note": "1/mu_o1 at the support of the steady film"
+    },
+    "c10_margin": {
+      "kind": "bound",
+      "value": 0.10838741799863522,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "misplaced biomass minus the largest relative flux distance at 10 d"
+    },
+    "c11_share_3d": {
+      "kind": "bound",
+      "value": 0.533498197972663,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "relative rate at 3 d over that of a film without gradients"
+    },
+    "c11_rate_3d": {
+      "kind": "value",
+      "value": 0.7682978813902639,
+      "rtol": 0.001
+    },
+    "c11_t95": {
+      "kind": "value",
+      "value": 1.7978052654987466,
+      "rtol": 0.001
+    },
+    "c11_t90": {
+      "kind": "value",
+      "value": 2.0669846154324323,
+      "rtol": 0.001
+    },
+    "c11_t80": {
+      "kind": "value",
+      "value": 2.378064781707749,
+      "rtol": 0.001
+    },
+    "c12_off_um": {
+      "kind": "bound",
+      "value": 83.20133018838186,
+      "min": 50.0,
+      "basis": "chosen",
+      "note": "distance of the autotroph maximum from 350 um"
+    },
+    "c12_depth_um": {
+      "kind": "value",
+      "value": 433.20133018838186,
+      "rtol": 0.001
+    },
+    "c12_gross_um": {
+      "kind": "value",
+      "value": 438.5735868441751,
+      "rtol": 0.001
+    },
+    "c12_printed_peak_um": {
+      "kind": "value",
+      "value": 387.5,
+      "rtol": 0.001
+    },
+    "c13_ratio": {
+      "kind": "bound",
+      "value": 1.813774101806078,
+      "min": 1.5,
+      "basis": "chosen",
+      "note": "rate at 10 d over the terminal rate"
+    },
+    "c13_uL10": {
+      "kind": "value",
+      "value": 118.55850281072136,
+      "rtol": 0.001
+    },
+    "c13_U": {
+      "kind": "value",
+      "value": 65.36563880400868,
+      "rtol": 0.0001
+    },
+    "c13_product_ratio": {
+      "kind": "bound",
+      "value": 1.0504864411649344,
+      "min": 0.9,
+      "max": 1.1,
+      "basis": "chosen",
+      "note": "(rate - U) t at 150 d over 50 d; window set after trial runs"
+    },
+    "c13_product_150": {
+      "kind": "bound",
+      "value": 244.13024925204178,
+      "min": 220.0,
+      "max": 260.0,
+      "basis": "chosen",
+      "note": "(rate - U) t at 150 d, um; window set after trial runs"
+    },
+    "c13_excess_150": {
+      "kind": "bound",
+      "value": 0.024898938108653512,
+      "min": 0.02,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "rate at 150 d over the terminal rate, minus 1; window set after trial runs"
+    },
+    "c14_oxygen": {
+      "kind": "bound",
+      "value": 0.7659944107134871,
+      "max": 0.9,
+      "basis": "chosen",
+      "note": "oxygen flux 0.01 d after the change over before, 'immediate drop'"
+    },
+    "c14_ammonium": {
+      "kind": "bound",
+      "value": 1.0975615542119848,
+      "min": 1.02,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "ammonium flux, 'slight increase'"
+    },
+    "c15_rounded": {
+      "kind": "exact",
+      "value": 56,
+      "margin": 0.000904336985655192,
+      "min_margin": 0.0005,
+      "note": "per cent; flips at a sublayer of about 20.5 um"
+    },
+    "c15_share": {
+      "kind": "value",
+      "value": 55.59043369856552,
+      "rtol": 0.001
+    },
+    "c16_worst_mm": {
+      "kind": "bound",
+      "value": 0.019537760007606875,
+      "max": 0.025,
+      "basis": "chosen",
+      "note": "DIGITISED Fig. 6a-e, 55 points"
+    },
+    "c16_case5_least_mm": {
+      "kind": "bound",
+      "value": 0.00591218410789629,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "DIGITISED: least excess of case 5 from 3 d on; set after trial runs"
+    },
+    "c17_quasi": {
+      "kind": "bound",
+      "value": 7.266019742535601e-05,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "change of L(6 d) with 100 times less storage of substrate"
+    },
+    "c18_order_min": {
+      "kind": "bound",
+      "value": 1.9679755864372745,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "gap order in space, against the collocation"
+    },
+    "c18_order_max": {
+      "kind": "bound",
+      "value": 1.9871051051317128,
+      "min": 1.8,
+      "max": 2.2,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c19_order_min": {
+      "kind": "bound",
+      "value": 2.009674025000385,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "self-convergence order in time, J2 and J3"
+    },
+    "c19_order_max": {
+      "kind": "bound",
+      "value": 2.0210780237328736,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "the same, largest"
+    },
+    "c20_gap1": {
+      "kind": "bound",
+      "value": 0.0006206863979842936,
+      "max": 0.0015,
+      "basis": "tolerance",
+      "note": "Table VI rows against the collocation, case 1"
+    },
+    "c20_gap4": {
+      "kind": "bound",
+      "value": 0.00035771399799333636,
+      "max": 0.0015,
+      "basis": "tolerance",
+      "note": "the same, case 4"
+    },
+    "c21_sum": {
+      "kind": "bound",
+      "value": 3.9745984281580604e-14,
+      "max": 1e-12,
+      "basis": "identity",
+      "note": "sum of the fractions minus 1, all steps of the five cases"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_gap": [
+      "b1 = 0 in the finite volumes only",
+      "b1 = 0 in the closed form only",
+      "upwind face values in the finite volumes only"
+    ],
+    "c1_rounds": [
+      "b1 = 0 in the closed form only"
+    ],
+    "c1_f1": [
+      "b1 = 0 in the closed form only"
+    ],
+    "c2_columns": [
+      "alpha2 = 4.35 instead of 4.57 in the COD balance"
+    ],
+    "c2_max_residual": [
+      "alpha2 = 4.35 instead of 4.57 in the COD balance"
+    ],
+    "c3_case1": [
+      "k1 = 0.09 1/d",
+      "Y1 = 0.42",
+      "K_O = 0.2 g/m3",
+      "diffusivities of water in the film"
+    ],
+    "c3_case4": [
+      "k1 = 0.09 1/d",
+      "Y1 = 0.42",
+      "K_O = 0.2 g/m3",
+      "diffusivities of water in the film"
+    ],
+    "c3_L1_gap_um": [
+      "k1 = 0.09 1/d",
+      "Y1 = 0.42",
+      "K_O = 0.2 g/m3",
+      "diffusivities of water in the film"
+    ],
+    "c3_L4_gap_um": [
+      "k1 = 0.09 1/d",
+      "Y1 = 0.42",
+      "K_O = 0.2 g/m3",
+      "diffusivities of water in the film"
+    ],
+    "c3_L1_um": [
+      "k1 = 0.09 1/d",
+      "Y1 = 0.42",
+      "K_O = 0.2 g/m3",
+      "diffusivities of water in the film"
+    ],
+    "c3_L4_um": [
+      "k1 = 0.09 1/d",
+      "Y1 = 0.42",
+      "K_O = 0.2 g/m3",
+      "diffusivities of water in the film"
+    ],
+    "c3_J1": [
+      "k1 = 0.09 1/d",
+      "Y1 = 0.42",
+      "K_O = 0.2 g/m3",
+      "diffusivities of water in the film"
+    ],
+    "c3_units1": [
+      "k1 = 0.09 1/d",
+      "Y1 = 0.42",
+      "K_O = 0.2 g/m3",
+      "diffusivities of water in the film"
+    ],
+    "c3_units4": [
+      "k1 = 0.09 1/d",
+      "Y1 = 0.42",
+      "K_O = 0.2 g/m3",
+      "diffusivities of water in the film"
+    ],
+    "c4_converged_off": [
+      "score row: a five-point value in place of the converged flux"
+    ],
+    "c4_readings": [
+      "score row: three-point formulas on the 15 nodes"
+    ],
+    "c4_units_case1": [
+      "score row: three-point formulas on the 15 nodes"
+    ],
+    "c4_units_case4": [
+      "score row: three-point formulas on the 15 nodes"
+    ],
+    "c18_order_min": [
+      "upwind face values in the finite volumes only"
+    ],
+    "c18_order_max": [
+      "upwind face values in the finite volumes only"
+    ],
+    "c20_gap1": [
+      "upwind face values in the finite volumes only"
+    ],
+    "c20_gap4": [
+      "upwind face values in the finite volumes only"
+    ],
+    "c19_order_min": [
+      "implicit Euler instead of BDF2"
+    ],
+    "c19_order_max": [
+      "implicit Euler instead of BDF2"
+    ],
+    "c5_worst": [
+      "lambda = 700 1/(m d)"
+    ],
+    "c5_ammonium": [
+      "lambda = 700 1/(m d)"
+    ],
+    "c5_organics": [
+      "lambda = 700 1/(m d)"
+    ],
+    "c5_oxygen": [
+      "lambda = 700 1/(m d)"
+    ],
+    "c6_excess": [
+      "thickness read at 8 d instead of 10 d"
+    ],
+    "c6_L_ss_off_um": [
+      "steady film with lambda = 800"
+    ],
+    "c6_L_ss_um": [
+      "steady film with lambda = 800"
+    ],
+    "c7_worst": [
+      "10-day state taken for the steady state"
+    ],
+    "c8_gap": [
+      "10-day state taken for the steady state"
+    ],
+    "c8_S1": [
+      "10-day state taken for the steady state"
+    ],
+    "c8_fmin": [
+      "film seeded without autotrophs"
+    ],
+    "c9_support_d": [
+      "steady film with lambda = 900"
+    ],
+    "c10_margin": [
+      "distribution compared at the surface only"
+    ],
+    "c11_share_3d": [
+      "diffusivities ten times larger"
+    ],
+    "c11_rate_3d": [
+      "diffusivities ten times larger"
+    ],
+    "c11_t95": [
+      "diffusivities ten times larger"
+    ],
+    "c11_t90": [
+      "diffusivities ten times larger"
+    ],
+    "c11_t80": [
+      "diffusivities ten times larger"
+    ],
+    "c12_off_um": [
+      "bulk oxygen 5 instead of 8 g/m3"
+    ],
+    "c12_depth_um": [
+      "bulk oxygen 5 instead of 8 g/m3"
+    ],
+    "c12_gross_um": [
+      "bulk oxygen 5 instead of 8 g/m3"
+    ],
+    "c12_printed_peak_um": [
+      "score row: printed f2 alone instead of the turnover"
+    ],
+    "c13_ratio": [
+      "b1 = 0 in the march and in the wave"
+    ],
+    "c13_uL10": [
+      "b1 = 0 in the march and in the wave"
+    ],
+    "c13_U": [
+      "b1 = 0 in the march and in the wave"
+    ],
+    "c13_product_ratio": [
+      "K_S1 = 4.9 in the wave only"
+    ],
+    "c13_product_150": [
+      "K_S1 = 4.9 in the wave only"
+    ],
+    "c13_excess_150": [
+      "K_S1 = 4.9 in the wave only"
+    ],
+    "c14_oxygen": [
+      "organics kept in the water after 6 d"
+    ],
+    "c14_ammonium": [
+      "organics kept in the water after 6 d"
+    ],
+    "c15_rounded": [
+      "Q = 1 m3/d",
+      "no sublayer"
+    ],
+    "c15_share": [
+      "Q = 1 m3/d",
+      "no sublayer"
+    ],
+    "c16_worst_mm": [
+      "start from 10 um"
+    ],
+    "c16_case5_least_mm": [
+      "sublayer 100 um in case 5"
+    ],
+    "c17_quasi": [
+      "storage of substrate 100 times larger"
+    ],
+    "c21_sum": [
+      "inactivated biomass that forms no inerts"
+    ]
+  },
+  "rows": {
+    "defined": 30,
+    "recorded": 30
+  }
+}
