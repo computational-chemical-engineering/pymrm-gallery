@@ -58,67 +58,53 @@ validation:
     five rows over half a decade of Re, two of them of disputed branch, cannot
     separate an exponent of -0.03 from a constant in either direction
   - >
-    THE ONE GENUINELY TWO-SIDED TEST ON THE PAGE is the wall coefficient. Both
-    eq. (40) (V_i = V_0) and eq. (41) (log V_0 = log V_i + d/D) are the single
-    statement log V_0 - log V_i = alpha (d/D) with alpha = 0 and alpha = 1, and
-    both sides are printed columns, so alpha can be fitted on each half of the
-    data. THE SEDIMENTATION FIT IS QUOTED ON TABLE I ONLY, 22 rows in 10
-    clusters: alpha = -0.235, cluster bootstrap 95 % CI [-1.776, +0.170] -
-    consistent with eq. (40) and EXCLUDING eq. (41). Fluidisation, 29 rows in 12
-    clusters: alpha = +1.095, CI [+0.830, +1.508] - consistent with eq. (41) and
-    EXCLUDING eq. (40); +1.052 with the oil rows dropped. Each law is falsifiable
-    on the other's data and neither fails where the authors applied it. The rms
-    residual moves the same way: 0.0161 vs 0.0222 decades on Table I, 0.0781 vs
-    0.0379 on fluidisation
+    THE SEDIMENTATION TABLES DO NOT DECIDE BETWEEN THE TWO WALL LAWS. Eq. (40)
+    (V_i = V_0) and eq. (41) (log V_0 = log V_i + d/D) are the single statement
+    log V_0 - log V_i = alpha (d/D) with alpha = 0 and alpha = 1. Forced through
+    the tabulated log V_0, the 22 Table I rows (10 clusters) give alpha =
+    -0.235, cluster bootstrap 95 % CI [-1.77, +0.16]. That V_0 is a Stokes
+    value. With one free offset common to all rows the same rows give
+    +0.93 [+0.29, +2.37], offset -0.020 decades, rms 0.0089 against 0.0158
+    decades; with an offset per particle +0.58 [+0.00, +1.38]. An error of
+    2.3 % in d would produce the offset, which is a possibility and not a finding.
+    Between the tubes of one particle alpha = 1 predicts at most 0.0097
+    decades and the intercepts are printed to 0.01 or 0.005. The authors reason
+    from Fig. 20, on which a wall term of this size does not show
   - >
-    A CHECK THAT CANNOT FAIL, FOUND INSIDE THAT TEST AND REPORTED ON THE PAGE.
-    Table II's "intercept at eps = 1" column IS its printed log10 V_0 column: on
-    all 15 rows, across two and three tube diameters per group, the residual
-    y = log10 V_0 - intercept is 0.0000 or 0.0004 (rms 0.00026 decades) against
-    Table I's -0.030 to +0.010 (rms 0.01611). The one row that differs is run 12,
-    whose 0.45 is the group's -0.457 with the minus sign lost. Those 14 usable
-    rows therefore cannot show a wall effect of ANY size while still narrowing
-    the interval: fitted alone they give alpha = +0.009, CI [+0.000, +0.012].
-    Pooling all 36 sedimentation rows gives -0.064, CI [-0.407, +0.076] - the
-    same verdict on an interval 4.0x narrower than the informative half of the
-    data supports. THE VERDICT SURVIVES, THE PRECISION DOES NOT, and the page
-    quotes the wide Table I interval, prints the pooled one beside it and says
-    why the 14 rows are excluded
+    A CHECK THAT CANNOT FAIL. Table II's "intercept at eps = 1" column IS its
+    printed log10 V_0 column: on all 15 rows, across two and three tube diameters
+    per group, the residual y = log10 V_0 - intercept is 0.0000 or 0.0004. The one
+    row that differs is run 12, whose 0.45 is the group's -0.457 with the minus
+    sign lost. The 14 usable rows cannot show a wall effect of ANY size while
+    still narrowing the interval: fitted alone they give alpha = +0.009, CI
+    [+0.000, +0.012], and pooled with Table I -0.064 [-0.42, +0.08]. The
+    sedimentation fit is therefore made on Table I. On the pooled fit run 12 kept
+    as printed gives -0.436 and with the minus sign restored -0.067
   - >
-    two ways the wall contrast could have been an artefact, both checked, both
-    printed, and one of them stronger than a caveat. (a) The fits are through the
-    origin and the two data sets do not cover the same d/D - fluidisation reaches
-    0.167 where sedimentation stops at 0.037. ON THE COMMON RANGE 4.08e-3 to
-    0.037 THE FLUIDISATION INTERVAL EXCLUDES EQ. (41)'S COEFFICIENT: alpha =
-    +2.267, CI [+1.204, +3.475] on 16 rows, against sedimentation's -0.101, CI
-    [-1.217, +0.212] on the 14 Table I rows there. Nor is alpha constant in d/D,
-    which eq. (41)'s linear form requires: +2.162 (CI [+1.207, +3.305]) below
-    d/D = 0.05 against +1.033 (CI [+0.775, +1.347]) above it, a factor 2.09. So
-    the full-range agreement with 1 is carried by the large particles; the
-    TWO-LAW VERDICT is untouched but THE COEFFICIENT 1 IS NOT SUPPORTED outside
-    the range that produced it. (b) Run 12, whose intercept is printed without
-    its minus sign, is a TABLE II row and so is not in the headline fit under any
-    handling. On the pooled fit: -0.064 excluded, -0.436 kept exactly as printed,
-    -0.067 with the minus sign restored. The -0.372 is what the cell AS PRINTED
-    would do, which is a reason to call it a printing error; no defensible
-    handling of it moves alpha by more than 0.003
+    in fluidisation the intercepts lie below log V_0. Through log V_0, 29 rows in
+    17 clusters give alpha = +1.095 [+0.83, +1.50]; with a free offset +0.85
+    [+0.50, +1.39]. This is a refit and not independent evidence, because eq. (41)
+    was read off Fig. 21 and Fig. 21 was plotted from these intercept columns.
+    Through log V_0 the coefficient is 2.16 below d/D = 0.05 and 1.03 above it (rms
+    0.0338 decades), and one line with an offset of 0.021 decades fits about as
+    well with the same number of parameters (rms 0.0347). The paper says only
+    that its lines start at "approximately log V_0", so the split is no evidence
+    against the linear form. On the d/D range the two data sets share, 4.08e-3 to
+    0.037, alpha is +2.27 [+1.26, +3.52] through log V_0 and +3.09 with a free offset; the
+    second interval starts at 0.94 and contains 1
   - >
-    the fluidisation alpha is NOT independent evidence and the page says so - eq.
-    (41) was read off Fig. 21 and Fig. 21 was plotted from these same intercept
-    columns, so recovering 1 is close to guaranteed. The Table I sedimentation
-    alpha is the informative half: eq. (40) was justified on a different figure
-    (Fig. 20, log V_0 against log V_i, on which a wall term shows as scatter, not
-    slope), and a wall effect of the fluidisation size would have appeared here
-    as alpha ~ 1. It does not
+    the paired form of the wall test removes V_0 by subtracting the two columns'
+    intercepts. The intercept in the 1.5 in. column is lower on all 12
+    particle/liquid pairs, by 0.045 decades on average, but the difference does
+    not grow with d/D: a constant fits the pairs with rms 0.0294 decades, eq. (41)
+    with 0.0446. On the 6 pairs with the largest d/D difference the
+    through-origin slope is 0.79 [0.47, 1.34] and a constant fits as well (rms
+    0.0231 against 0.0236)
   - >
-    the paired form of the wall test, which removes V_0 entirely by subtracting
-    the two columns' intercepts, gives a through-origin slope of 0.79 with CI
-    [0.47, 1.34] on the 6 of 10 pairs that can resolve it - consistent with 1,
-    excluding 0, individual ratios 0.16 to 1.89, so it supports "of order one"
-    and not "one". The other 4 pairs are predicted to differ by 0.010 decades or
-    less, at or below the rounding of the printed intercepts, and CANNOT TEST
-    ANYTHING; including them raises the slope to 0.89 and the page names that as
-    the trap it is
+    eq. (41) does not hold for the six non-spherical particles of Table V. With
+    the printed measured V_0e, log V_0 - log V_i is 0.064 d_p/D, CI
+    [0.050, 0.084]; rms 0.136 decades with eq. (41) and 0.015 without a wall
+    term. Eq. (41) puts V_i of the steel cubes 24 % (2.44 in.) and 32 % (1.5 in.) too low
   - >
     eq. (39) at Re = 500 gives 2.39036 against the separately-stated eq. (34)'s
     2.39, -0.015 %. THIS IS A TRANSCRIPTION CHECK, NOT TWO INDEPENDENT FITS
@@ -149,9 +135,7 @@ validation:
     line the paper displays above them: 4.35/(2.5e-1) = 17.400 and
     4.45/(2.5e-1) = 17.800, both rounded UP by +0.57 % and +1.12 %. Harmless -
     at d/D = 0.04 the two versions of eq. (38) differ by +0.155 % in n - but
-    worth knowing before anyone re-derives them and finds 17.4. Separately, the
-    -0.25 the text quotes as the mean of Table VII is -0.24573 over the 11
-    tabulated values, -1.71 % away
+    worth knowing before anyone re-derives them and finds 17.4
   - >
     eq. (42), n = 2.7 K^0.16, against Table VIII: rms 1.59 % over all seven
     particles against a constant-n null of 7.94 %, a factor 5. BUT SIX OF THE
@@ -163,17 +147,21 @@ validation:
     a cross-table identity settles which column eq. (42) correlates: Table VIII's
     n equals the 2.44 IN. COLUMN slope of Tables V and III on all seven rows to
     the last printed digit (max difference 0.000), and differs from the 1.5 in.
-    slope by up to 0.150. So eq. (42) carries an unremoved eq. (41) wall term at
-    d_p/D ~ 0.11
+    slope by up to 0.150. So eq. (42) is a correlation of the large-column slopes
+    only
   - >
     K recomputed from the paper's own printed d_s, d_p and printed definition
     K = (pi/6)(d_s/d_p)^3 reproduces the printed K to better than 0.1 % for the
     sphere, the cubes and the plates, and FAILS on 4 of the 7 rows (three
     distinct shapes): +2.6 % for the two 1/4 in. cylinder rows, -13.7 % for the
     hexagonal prisms, -45.6 % for the 1/8 x 1/4 in. cylinder. Table V's d_s
-    column is the one column of the paper that is ILLEGIBLE at 600 dpi, so the
-    page attributes the discrepancy to no cell and concludes only that eq. (42)'s
-    abscissa cannot be reconstructed for those points
+    column is the one column of the paper that is ILLEGIBLE at 600 dpi, but the
+    nominal sizes in its Shape column settle the matter: they reproduce the
+    printed d_p within 0.1 % and d_s within 1.0 % and give K = 0.387 for the
+    1/8 x 1/4 in. cylinder (printed 0.71), 0.486 for the prisms (0.564) and 0.547
+    for the 1/4 in. cylinders (0.517). With these K eq. (42) is out by 4.1 % rms
+    instead of 1.6 %. Heywood, in the printed discussion (page S99), gives 0.696, the
+    cube, as the largest value
   - >
     four transcription identities, all built from columns the paper prints side
     by side, certify the reading and locate the printed errors listed in the next entry. d/D x D = d
@@ -205,10 +193,10 @@ validation:
     a residual-structure test on the variables the correlation does not contain.
     Eqs. (33)-(39) hold no fluid property and no density ratio, and the 58 rows
     span mu from 1.00 to 112.9 cP and rho_s/rho from 0.91 to 10.60. Cluster
-    bootstrap over the 23 particle/liquid groups: every correlation between the
+    bootstrap over the 27 particle/liquid groups: every correlation between the
     residual and log mu, log rho, log rho_s, rho_s/rho, log Re and d/D is
-    consistent with zero. A NULL RESULT, reported as one - with 23 clusters the
-    intervals exclude a large omitted-variable effect, not a small one, and the individual-row bootstrap gives intervals 0.75 times as wide on average, understating the uncertainty
+    consistent with zero. A NULL RESULT, reported as one - with 27 clusters the
+    intervals exclude a large omitted-variable effect, not a small one, and the individual-row bootstrap gives intervals 0.82 times as wide on average, understating the uncertainty
   - >
     the pymrm solve integrates F(phi) = phi V_0 (1-phi)^n as a 1-D conservation
     law with one constant construct_div (nu = 0) and an exact Godunov face flux.
@@ -234,7 +222,7 @@ adds: >
   Nothing to the correlation. Equations (33)-(42) are algebra; sections 1 to 5 of
   the page would run with pymrm uninstalled, and the page says so in the pymrm
   section rather than manufacturing a solve. What the reimplementation adds is
-  five things.
+  the following.
 
   THE TABLES, MACHINE-READABLE, WITH THE TRANSCRIPTION CERTIFIED. Richardson and
   Zaki is cited thousands of times a year and what is cited is one line of it.
@@ -252,25 +240,17 @@ adds: >
   deletions). That last statement is not in the paper and
   it is what a reader needs before trusting the 0.2 < Re < 1 branch.
 
-  THE TWO WALL LAWS DECIDED ON THE AUTHORS' OWN NUMBERS, ON THE ROWS THAT COULD
-  HAVE DECIDED OTHERWISE. Fitting the single coefficient alpha separately to the
-  sedimentation and fluidisation tables gives intervals that exclude each other
-  and that pick, in each case, the equation the authors applied there. This is
-  the page's strongest result and its limits are stated: Table II's intercept
-  column reproduces its own log10 V_0 column on all 15 rows, so 14 of the 36
-  sedimentation rows carry a residual of zero to the printed digits and cannot detect a wall
-  effect of any size - the sedimentation fit is quoted on Table I alone, at an
-  interval 4.0x wider than the pooled one and with the same verdict. The
-  fluidisation number is a refit of the data Fig. 21 was drawn from; the
-  sedimentation number is not; the paired form that would remove V_0 altogether
-  can only resolve 6 of 10 pairs; and on the d/D range the two data sets share
-  the fluidisation interval EXCLUDES eq. (41)'s coefficient of 1, with alpha
-  falling from +2.16 below d/D = 0.05 to +1.03 above it. The two-law verdict
-  stands; the coefficient 1 does not hold across its own range.
+  THE TWO WALL LAWS TESTED ON THE AUTHORS' OWN NUMBERS, WITH THE RESULT THAT THEY
+  ARE NOT DECIDED. Whether alpha is 0 or 1 in sedimentation depends on whether the
+  line is forced through the calculated log V_0: Table I gives -0.24 through it and
+  +0.93 with one free offset. In fluidisation the intercepts lie below log V_0, but
+  the 12 pairs run in both columns are described better by a constant difference
+  than by one proportional to d/D, and for the non-spherical particles of Table V
+  eq. (41) makes V_i worse.
 
-  THREE ARITHMETIC FINDINGS, ALL SMALL AND ALL WORTH KNOWING. The 17.5 and 18 are
+  TWO ARITHMETIC FINDINGS, BOTH SMALL AND BOTH WORTH KNOWING. The 17.5 and 18 are
   17.4 and 17.8 rounded up, from the division displayed on the line above them.
-  The mean of Table VII is 0.2457, not the 0.25 the text quotes. And the branch
+  And the branch
   boundary at Re = 200 is discontinuous by up to 14 % in n because eq. (39) drops
   the wall term - which anyone sweeping Re through 200 in a solver will meet, and
   which is invisible at d/D = 0 where the correlation is usually plotted.
@@ -287,18 +267,19 @@ agreement: >
   NOT EXPERIMENTALLY VALIDATED and does not claim to be. Eqs. (33)-(39) were
   fitted to the very slopes they are compared against, so the 1.20 % mean over 58
   rows is a fit residual. There is no hold-out set in this paper: the only rows
-  the authors exclude, the two oils at high d/D, are excluded for a reason that
-  is perfectly confounded with the correlation's own stated d/D limit.
+  the authors exclude, the two oils at high d/D, lie beyond the correlation's own
+  stated d/D limit.
 
-  The numbers that can fail and do not: the wall coefficient alpha, fitted
-  separately on the two halves of the data, comes out -0.235 [-1.776, +0.170] on
-  the 22 Table I rows and +1.095 [+0.830, +1.508] on the 29 fluidisation rows,
-  each excluding the other law; Tables VI and VII close to 0.635 % worst on 11
-  rows; Table VIII's n equals the 2.44 in. slope exactly on all seven rows.
+  The numbers that can fail and do not: Tables VI and VII close to 0.635 % worst on
+  11 rows; Table VIII's n equals the 2.44 in. slope exactly on all seven rows.
+
+  The number that depends on how it is fitted: the wall coefficient alpha on the 22
+  Table I rows is -0.235 [-1.77, +0.16] through log V_0 and +0.93 [+0.29, +2.37]
+  with a free offset, so it decides neither way.
 
   The numbers that LOOK like they can fail and cannot, all labelled on the page:
   the 14 Table II rows inside the sedimentation alpha (their residual is
-  identically zero, so they are excluded from the headline fit); eq. (39) meeting
+  zero to the printed digits, so they are left out of the Table I fit); eq. (39) meeting
   eq. (34) at Re = 500 to -0.015 % (the two share Table VI's last row, so this is
   a transcription check); the eq. (37)-vs-null comparison on five rows (it
   reverses under two of the three sensitivities the page prints and splits under the third); and the solids balance
@@ -306,7 +287,8 @@ agreement: >
 
   The numbers that can fail and do: the transcription identities locate printed
   errors, on named cells; K recomputed from the paper's own
-  printed d_s, d_p and definition misses on 4 of 7 rows, worst -45.6 %; and
+  printed d_s, d_p and definition misses on 4 of 7 rows, worst -45.6 %; eq. (41)
+  misses the non-spherical intercepts of Table V; and
   Stokes' law, which reproduces Table I to 0.67 %, over-predicts Table II by 19 to
   66 % on its settling rows and returns the WRONG SIGN on the three rows where the
   particles rise - which is what a table headed Re > 0.2 should do.
@@ -334,7 +316,7 @@ caveats: >
   intercepts ... agree with those calculated for the terminal falling velocity
   ... so that V_i = V_0" - or the agreement really was that exact cannot be told
   from the document. Either way those rows carry no information about a wall
-  effect, so the headline sedimentation fit is Table I only and the pooled fit is
+  effect, so the sedimentation fit is Table I only and the pooled fit is
   printed beside it. The same question does not arise for Tables III and IV,
   whose intercepts differ from log10 V_0 by up to 0.147 decades.
 
@@ -344,31 +326,32 @@ caveats: >
   disk or was consulted, and nothing on the page separates their contribution
   from the authors' own, because the paper does not.
 
-  The authors' explanation for their own excluded rows CANNOT BE TESTED on this
-  data set. Inside the eq. (38) window every one of the four rows above the
-  stated d/D limit of 4e-2 is an oil row, and there are no non-oil rows there at
-  all, so "the oil flocculated the spheres" and "the correlation was never
-  claimed above d/D = 0.04" predict the same four failures. The paper asserts the
-  first; the page reports that the tables support neither over the other.
+  The authors' explanation for their own excluded rows does not cover them. They
+  blame oil that made "the smaller glass spheres" flocculate, but two of the four
+  rows above d/D = 4e-2 in the eq. (38) window are 1/8 in. steel ball bearings (out
+  by up to 27.1 %), and lead shot in the same oils at d/D <= 0.04 fits within
+  1.7 %. All four lie above the correlation's own d/D limit, which is the simpler
+  reading. There are no non-oil rows there, so an effect of oil at high d/D is not
+  excluded.
 
-  The page says nothing about eps outside roughly 0.42 to 0.96. Eq. (28) is a
+  The page says nothing about eps below about 0.33. Eq. (28) is a
   straight line in log-log over whatever range each run covered, and the tables
-  record only its slope and intercept. The extreme printed abscissa ticks read on
-  any of those figures are log eps = -0.38 and -0.02 (Fig. 12) - PRINTED AXIS
-  LABELS, NOT DIGITISED COORDINATES. Everything the pymrm section does below that
+  record only its slope and intercept. The lowest printed abscissa tick on any of
+  those figures is log eps = -0.48 (Fig. 16) - A PRINTED AXIS LABEL, NOT A DIGITISED
+  COORDINATE - and the points of that figure leave the straight line before it. Everything the pymrm section does below that
   voidage, which is the whole basal sediment, is outside the correlation's
   measured range and is labelled so.
 
   TABLE V'S d_s COLUMN IS ILLEGIBLE at 600 dpi in this scan - the only column of
-  the paper that is. No result on the page depends on it. That is why the K
-  finding is stated as "eq. (42)'s abscissa cannot be reconstructed for those
-  points" rather than as "the printed K is wrong". The recorded d_s values are
+  the paper that is. No result on the page depends on it: the finding about K rests
+  on the nominal sizes and the d_p column. The recorded d_s values are
   the best visual reading and each is corroborated by the printed Re column and
   by the nominal dimensions in inches; both corroborations are in the sidecar.
 
-  The wall verdict is about alpha, not about the mechanism. That the difference
-  is "a velocity gradient created in the liquid because of the drag exerted by
-  the walls" is the authors' explanation and nothing in the tables tests it.
+  Whether sedimentation has a wall term is not decided, and the wall term in
+  fluidisation is not shown to be d/D. That it is "a velocity gradient created in the
+  liquid because of the drag exerted by the walls" is the authors' explanation and
+  nothing in the tables tests it.
 
   Three quantities used are not printed in the paper: water at 20 C (mu = 1 cP,
   rho = 1), used only to re-check Table III's Re column; the two column diameters
@@ -379,8 +362,8 @@ caveats: >
   conservation law, measure only the constant rate of fall of the sludge line,
   and never model what happens when the settled bed grows up to meet the
   interface. The balance is derived on the page from a solids volume balance; the
-  kinematic-wave treatment of batch sedimentation is standard and older than this
-  paper, and no source is cited for it because none was consulted. What is theirs
+  kinematic-wave treatment of batch sedimentation is Kynch's (Trans. Faraday Soc. 48,
+  1952, 166), named for orientation and not consulted. What is theirs
   is F(phi).
 
   Nothing is digitised. No figure point was read, and the only figure-derived
