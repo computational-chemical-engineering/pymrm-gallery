@@ -40,7 +40,7 @@ origin_not_consulted:
     note: "Not on disk; the paper cites it for the reaction scheme and the kinetics, which are taken here from Tables 1, 4 and 5 of part 2."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 180
+runtime_seconds: 199
 datasets:
   - deshmukh2005-fig5-measured.csv
   - deshmukh2005-fig8-model.csv
@@ -55,13 +55,13 @@ validation:
   - "the coupled solve against the same tanks solved one after the other, without pymrm"
   - "first-order convergence to the plug-flow limit computed with solve_ivp, on a stretched grid"
   - "carbon and oxygen balances (identities) and physical bounds in every solve"
-  - "the main result under sixteen readings of the unprinted steps, and without bubbles"
+  - "the main result under sixteen readings of the unprinted steps, at equal bubble size, with other gas properties, and without bubbles"
   - "each claim has a break row that moves it"
 
 adds: >
   The paper solves this model already. pymrm supplies the solver and the checks: the tanks as a first-order upwind operator,
   both phases and many operating conditions in one Newton system. The sweep over the oxygen fraction of the membrane gas, the
-  removal of single causes, the one-phase comparison and the plug-flow limit are additions of the page.
+  removal of single causes, the runs at equal bubble size, the one-phase comparison and the plug-flow limit are additions of the page.
 
 agreement: >
   Nothing is fitted. The computed conversions differ from the paper's drawn curves by a few points, and no reading comes within the
@@ -71,5 +71,6 @@ agreement: >
 
 caveats: >
   A statement about the printed model, not about the reactor: no experiment in the paper separates staging the gas from
-  staging the oxygen. The oxygen fraction of the membrane gas, the gas properties and the particle size are not printed; the
+  staging the oxygen. The main result holds the overall feed fixed; with the distributor gas held instead, the order of nitrogen
+  and air reverses. The oxygen fraction of the membrane gas, the gas properties and the particle size are not printed; the
   velocity is inferred from Fig. 10. Comparisons with figures rest on digitised points.

@@ -5496,10 +5496,11 @@ models:
       methanol to formaldehyde, and model it as two series of tanks, bubbles and emulsion, with a bubble diameter factor fitted
       to the conversions. The page solves the printed balances, kinetics and closures as one coupled system, compares them with
       the paper's drawn curves and measured points (digitised), and separates the effect of the staged gas from that of the
-      smaller bubbles. At fixed total feed and one bubble size the computed effect on the formaldehyde yield depends on the oxygen
-      fraction of the membrane gas, which the paper does not print: it is a gain for staged nitrogen and a loss for staged air
-      at the paper's feed.
-      The loss goes with a shortage of oxygen in the lower emulsion. The authors stage the oxygen for safety.
+      fitted step in the factor. At fixed total feed and one bubble diameter factor the computed effect on the formaldehyde yield depends
+      on the oxygen fraction of the membrane gas, which the paper does not print: it is a gain for staged nitrogen, mostly through
+      the smaller bubbles that the closures give at the lower gas velocity, and a loss for staged air at the paper's feed.
+      The loss goes with a shortage of oxygen in the lower emulsion. With the distributor gas held instead of the total feed the
+      order reverses. The authors stage the oxygen for safety and for yield.
     section: E
     status: planned
     tier: T2

@@ -531,12 +531,280 @@
       "basis": "chosen",
       "note": "points of X over seven splits, x_m 9 %, largest of sixteen readings"
     },
-    "c17_u_ratio": {
+    "c17_corr": {
+      "kind": "value",
+      "value": 29.07139653493018,
+      "rtol": 1e-06,
+      "note": "10 u_mf (room) in units of u_mf at 548 K, printed correlation at both temperatures"
+    },
+    "c17_corr_spread": {
       "kind": "bound",
-      "value": 32.47287094167216,
-      "min": 25.0,
+      "value": 0.06116698703630519,
+      "max": 0.1,
       "basis": "chosen",
-      "note": "10 u_mf (room) over the printed u_mf at 548 K"
+      "note": "its spread over 75, 112.5 and 150 um"
+    },
+    "c17_sieve_min": {
+      "kind": "value",
+      "value": 18.273236425349392,
+      "rtol": 1e-06,
+      "note": "the inferred velocity over u_mf at 548 K, 150 um"
+    },
+    "c17_sieve_max": {
+      "kind": "value",
+      "value": 73.04906593512646,
+      "rtol": 1e-06,
+      "note": "the same, 75 um"
+    },
+    "dg_fuller": {
+      "kind": "value",
+      "value": 4.910073142737667e-05,
+      "rtol": 1e-06,
+      "note": "CH3OH in N2, Fuller, Schettler and Giddings (1966), m2/s"
+    },
+    "gain_75_min": {
+      "kind": "value",
+      "value": -2.4229420075747243,
+      "rtol": 0.0001
+    },
+    "gain_75_max": {
+      "kind": "value",
+      "value": 2.789842044013957,
+      "rtol": 0.0001
+    },
+    "basis_n2_min": {
+      "kind": "value",
+      "value": -27.546265837103746,
+      "rtol": 0.0001,
+      "note": "points of yield, 9 % O2 kept in the distributor gas, total oxygen varies"
+    },
+    "basis_n2_max": {
+      "kind": "value",
+      "value": -16.877380018660293,
+      "rtol": 0.0001,
+      "note": "points of yield, 9 % O2 kept in the distributor gas, total oxygen varies"
+    },
+    "basis_air_min": {
+      "kind": "value",
+      "value": -1.3122786013217813,
+      "rtol": 0.0001,
+      "note": "points of yield, 9 % O2 kept in the distributor gas, total oxygen varies"
+    },
+    "basis_air_max": {
+      "kind": "value",
+      "value": 4.432058827432838,
+      "rtol": 0.0001,
+      "note": "points of yield, 9 % O2 kept in the distributor gas, total oxygen varies"
+    },
+    "db_n2_min": {
+      "kind": "value",
+      "value": 0.5431850256747639,
+      "rtol": 0.0001,
+      "note": "points of yield, bubble diameter alone at u_tot"
+    },
+    "db_n2_max": {
+      "kind": "value",
+      "value": 1.2151942868890653,
+      "rtol": 0.0001,
+      "note": "points of yield, bubble diameter alone at u_tot"
+    },
+    "db_uniform_min": {
+      "kind": "value",
+      "value": -4.50562101212677,
+      "rtol": 0.0001,
+      "note": "points of yield, bubble diameter alone at u_tot"
+    },
+    "db_uniform_max": {
+      "kind": "value",
+      "value": -1.5944250415370065,
+      "rtol": 0.0001,
+      "note": "points of yield, bubble diameter alone at u_tot"
+    },
+    "db_air_min": {
+      "kind": "value",
+      "value": -21.04220719268336,
+      "rtol": 0.0001,
+      "note": "points of yield, bubble diameter alone at u_tot"
+    },
+    "db_air_max": {
+      "kind": "value",
+      "value": -16.760356618767446,
+      "rtol": 0.0001,
+      "note": "points of yield, bubble diameter alone at u_tot"
+    },
+    "utot_uniform_min": {
+      "kind": "value",
+      "value": -4.7246130106920585,
+      "rtol": 0.0001,
+      "note": "points of yield, all bubble closures at u_tot"
+    },
+    "utot_uniform_max": {
+      "kind": "value",
+      "value": -2.240269677695006,
+      "rtol": 0.0001,
+      "note": "points of yield, all bubble closures at u_tot"
+    },
+    "utot_air_min": {
+      "kind": "value",
+      "value": -21.164120854718306,
+      "rtol": 0.0001,
+      "note": "points of yield, all bubble closures at u_tot"
+    },
+    "utot_air_max": {
+      "kind": "value",
+      "value": -16.939683734197075,
+      "rtol": 0.0001,
+      "note": "points of yield, all bubble closures at u_tot"
+    },
+    "n2_bubble_part_min": {
+      "kind": "bound",
+      "value": 0.5674315826013969,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "part of the nitrogen gain that disappears at equal bubble size, smallest of nine conditions and two readings"
+    },
+    "n2_bubble_part_max": {
+      "kind": "value",
+      "value": 0.9157800550695322,
+      "rtol": 0.0001
+    },
+    "db_ratio_n2": {
+      "kind": "value",
+      "value": 0.8994954593519396,
+      "rtol": 0.0001,
+      "note": "mean bubble diameter, nitrogen staged over not staged, test condition"
+    },
+    "db_first_unstaged": {
+      "kind": "value",
+      "value": 13.615989972533473,
+      "rtol": 0.0001,
+      "note": "mm"
+    },
+    "db_first_n2": {
+      "kind": "value",
+      "value": 6.291676470440779,
+      "rtol": 0.0001,
+      "note": "mm"
+    },
+    "xm_even_utot_min": {
+      "kind": "value",
+      "value": 0.010848512476981483,
+      "rtol": 1e-05
+    },
+    "xm_even_utot_max": {
+      "kind": "value",
+      "value": 0.02928399404305042,
+      "rtol": 1e-05
+    },
+    "dg_n2_min": {
+      "kind": "value",
+      "value": 1.242616972732502,
+      "rtol": 0.0001
+    },
+    "dg_n2_max": {
+      "kind": "value",
+      "value": 5.044736318336485,
+      "rtol": 0.0001
+    },
+    "dg_air_min": {
+      "kind": "value",
+      "value": -20.52726118588859,
+      "rtol": 0.0001
+    },
+    "dg_air_max": {
+      "kind": "value",
+      "value": -14.93069461938541,
+      "rtol": 0.0001
+    },
+    "mu_n2_min": {
+      "kind": "value",
+      "value": 1.242804407807685,
+      "rtol": 0.0001
+    },
+    "mu_n2_max": {
+      "kind": "value",
+      "value": 5.078694231141601,
+      "rtol": 0.0001
+    },
+    "mu_air_min": {
+      "kind": "value",
+      "value": -20.637226399741582,
+      "rtol": 0.0001
+    },
+    "mu_air_max": {
+      "kind": "value",
+      "value": -14.914601456552113,
+      "rtol": 0.0001
+    },
+    "tanks_air_one": {
+      "kind": "value",
+      "value": -0.09169558768309383,
+      "rtol": 0.001,
+      "note": "points of yield with air, one emulsion tank"
+    },
+    "tanks_air_min": {
+      "kind": "value",
+      "value": -17.770224401963265,
+      "rtol": 0.0001
+    },
+    "tanks_air_max": {
+      "kind": "value",
+      "value": -15.75139922838974,
+      "rtol": 0.0001,
+      "note": "2 to 20 emulsion tanks"
+    },
+    "o2_first_air_20": {
+      "kind": "value",
+      "value": 0.018422063736829194,
+      "rtol": 0.001
+    },
+    "refit_step_n2": {
+      "kind": "value",
+      "value": 0.07479527686656562,
+      "rtol": 0.001,
+      "note": "DIGITISED"
+    },
+    "refit_step_5": {
+      "kind": "value",
+      "value": 0.028628833916505614,
+      "rtol": 0.001,
+      "note": "DIGITISED"
+    },
+    "refit_step_9_min": {
+      "kind": "value",
+      "value": -0.15309050147807446,
+      "rtol": 0.001,
+      "note": "DIGITISED"
+    },
+    "refit_step_9_max": {
+      "kind": "value",
+      "value": -0.01766830278058218,
+      "rtol": 0.001,
+      "note": "DIGITISED"
+    },
+    "co89_ratio_min": {
+      "kind": "value",
+      "value": 1.4765174170279454,
+      "rtol": 0.0001,
+      "note": "DIGITISED"
+    },
+    "co89_ratio_max": {
+      "kind": "value",
+      "value": 1.7615710631095238,
+      "rtol": 0.0001,
+      "note": "DIGITISED"
+    },
+    "pfr_tanks_5": {
+      "kind": "value",
+      "value": 5.729232218375724,
+      "rtol": 0.001,
+      "note": "DIGITISED"
+    },
+    "pfr_tanks_20": {
+      "kind": "value",
+      "value": 4.992687388977768,
+      "rtol": 0.001,
+      "note": "DIGITISED"
     },
     "c18_atoms": {
       "kind": "bound",
@@ -622,10 +890,10 @@
       "equal cells instead of stretched ones"
     ],
     "c4_n2_min": [
-      "distributor gas kept at 9 % O2 whatever the membranes add"
+      "the other basis: distributor gas kept at 9 % O2"
     ],
     "gain_n2_max": [
-      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "the other basis: distributor gas kept at 9 % O2",
       "feed with 19 % O2 instead of 9 %",
       "no DME formation",
       "competing reading: membrane gas to the bubbles"
@@ -641,98 +909,128 @@
       "competing reading: membrane gas to the bubbles"
     ],
     "gain_air_min": [
-      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "the other basis: distributor gas kept at 9 % O2",
       "feed with 19 % O2 instead of 9 %",
       "no DME formation",
       "competing reading: membrane gas to the bubbles"
     ],
     "c5_air_max": [
-      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "the other basis: distributor gas kept at 9 % O2",
       "feed with 19 % O2 instead of 9 %"
     ],
     "c6_step_max": [
-      "distributor gas kept at 9 % O2 whatever the membranes add"
+      "the other basis: distributor gas kept at 9 % O2"
     ],
     "gain_n2_test": [
-      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "the other basis: distributor gas kept at 9 % O2",
       "feed with 19 % O2 instead of 9 %",
       "no DME formation",
       "competing reading: membrane gas to the bubbles"
     ],
     "gain_air_test": [
-      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "the other basis: distributor gas kept at 9 % O2",
       "feed with 19 % O2 instead of 9 %",
       "no DME formation",
       "competing reading: membrane gas to the bubbles"
     ],
     "c8_co_change": [
-      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "the other basis: distributor gas kept at 9 % O2",
       "competing reading: membrane gas to the bubbles"
     ],
     "c8_dme_rise": [
-      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "the other basis: distributor gas kept at 9 % O2",
       "feed with 19 % O2 instead of 9 %",
       "no DME formation"
     ],
     "c4_worst": [
-      "distributor gas kept at 9 % O2 whatever the membranes add"
+      "the other basis: distributor gas kept at 9 % O2"
     ],
     "c5_worst": [
-      "distributor gas kept at 9 % O2 whatever the membranes add",
+      "the other basis: distributor gas kept at 9 % O2",
       "feed with 19 % O2 instead of 9 %"
     ],
     "c6_worst": [
-      "distributor gas kept at 9 % O2 whatever the membranes add"
+      "the other basis: distributor gas kept at 9 % O2"
     ],
     "fine_step_max": [
-      "distributor gas kept at 9 % O2 whatever the membranes add"
+      "the other basis: distributor gas kept at 9 % O2"
+    ],
+    "gain_75_min": [
+      "the other basis: distributor gas kept at 9 % O2"
+    ],
+    "gain_75_max": [
+      "the other basis: distributor gas kept at 9 % O2"
+    ],
+    "basis_n2_min": [
+      "total oxygen fixed where the other basis lets it vary"
+    ],
+    "basis_n2_max": [
+      "total oxygen fixed where the other basis lets it vary"
+    ],
+    "basis_air_min": [
+      "total oxygen fixed where the other basis lets it vary"
+    ],
+    "basis_air_max": [
+      "total oxygen fixed where the other basis lets it vary"
     ],
     "one_uniform": [
       "no DME formation"
     ],
     "one_air": [
-      "the same defect, one phase, x_m from 5 %",
+      "the other basis, one phase, x_m from 5 %",
       "no DME formation"
     ],
     "one_step_max": [
-      "the same defect, one phase, x_m from 5 %"
+      "the other basis, one phase, x_m from 5 %"
     ],
     "cause_no_dme_min": [
-      "the same defect, causes and profile"
+      "the other basis, causes, profile and number of tanks"
     ],
     "cause_no_dme_max": [
-      "the same defect, causes and profile"
+      "the other basis, causes, profile and number of tanks"
     ],
     "cause_no_order_min": [
-      "the same defect, causes and profile"
+      "the other basis, causes, profile and number of tanks"
     ],
     "cause_no_order_max": [
-      "the same defect, causes and profile"
+      "the other basis, causes, profile and number of tanks"
     ],
     "cause_no_use_min": [
       "half of the oxygen consumed instead of none"
     ],
     "cause_no_use_max": [
-      "the same defect, causes and profile",
+      "the other basis, causes, profile and number of tanks",
       "half of the oxygen consumed instead of none"
     ],
     "o2_first_unstaged": [
       "rates of all five reactions 10 % higher, unstaged feed"
     ],
     "o2_first_air": [
-      "the same defect, causes and profile"
+      "the other basis, causes, profile and number of tanks"
     ],
     "ch3oh_first_air": [
-      "the same defect, causes and profile"
+      "the other basis, causes, profile and number of tanks"
     ],
     "o2_last_air": [
-      "the same defect, causes and profile"
+      "the other basis, causes, profile and number of tanks"
+    ],
+    "tanks_air_one": [
+      "the other basis, causes, profile and number of tanks"
+    ],
+    "tanks_air_min": [
+      "the other basis, causes, profile and number of tanks"
+    ],
+    "tanks_air_max": [
+      "the other basis, causes, profile and number of tanks"
+    ],
+    "o2_first_air_20": [
+      "the other basis, causes, profile and number of tanks"
     ],
     "feeds_step_max": [
-      "the same defect, one other feed"
+      "the other basis, one other feed"
     ],
     "feeds_n2_min": [
-      "the same defect, one other feed"
+      "the other basis, one other feed"
     ],
     "feeds_rich_gain": [
       "feed 20/12 of the 250 C row computed at 275 C (rows that gain somewhere)"
@@ -748,6 +1046,89 @@
     ],
     "xm_even_test": [
       "factor step left in (f 0.8 staged against 0.9 not staged)"
+    ],
+    "db_n2_min": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "db_n2_max": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "db_uniform_min": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "db_uniform_max": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "db_air_min": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "db_air_max": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "utot_uniform_min": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "utot_uniform_max": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "utot_air_min": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "utot_air_max": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "split_utot_total_min": [
+      "the same step left in, equal bubble sizes and gas properties",
+      "sensitivity: D_g 30 % higher"
+    ],
+    "split_utot_total_max": [
+      "the same step left in, equal bubble sizes and gas properties",
+      "sensitivity: D_g 30 % higher"
+    ],
+    "n2_bubble_part_min": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "n2_bubble_part_max": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "dg_n2_min": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "dg_n2_max": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "dg_air_min": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "dg_air_max": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "mu_n2_min": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "mu_n2_max": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "mu_air_min": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "mu_air_max": [
+      "the same step left in, equal bubble sizes and gas properties"
+    ],
+    "db_ratio_n2": [
+      "competing reading: all bubble closures at u_tot, bubble diameters"
+    ],
+    "db_first_unstaged": [
+      "competing reading: all bubble closures at u_tot, bubble diameters"
+    ],
+    "db_first_n2": [
+      "competing reading: all bubble closures at u_tot, bubble diameters"
+    ],
+    "xm_even_utot_min": [
+      "equal bubble sizes not enforced (closures at the local velocity)"
+    ],
+    "xm_even_utot_max": [
+      "equal bubble sizes not enforced (closures at the local velocity)"
     ],
     "one_n2": [
       "no DME formation"
@@ -765,46 +1146,40 @@
       "one phase with 20 % more catalyst"
     ],
     "split_place_min": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "split_place_max": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "split_comp_min": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "split_comp_max": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "split_utot_place_min": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "split_utot_place_max": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "split_utot_comp_min": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "split_utot_comp_max": [
-      "D_g 30 % higher"
-    ],
-    "split_utot_total_min": [
-      "D_g 30 % higher"
-    ],
-    "split_utot_total_max": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "step_X_min": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "step_X_max": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "step_Y_min": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "step_Y_max": [
-      "D_g 30 % higher"
+      "sensitivity: D_g 30 % higher"
     ],
     "feed_share_air": [
       "30 % of the gas staged instead of 40 %"
@@ -857,6 +1232,18 @@
     "refit_step_21": [
       "competing reading in the refit: closures at u_tot"
     ],
+    "refit_step_n2": [
+      "refit with air where 9 %, 5 % and nitrogen are meant"
+    ],
+    "refit_step_5": [
+      "refit with air where 9 %, 5 % and nitrogen are meant"
+    ],
+    "refit_step_9_min": [
+      "refit with air where 9 %, 5 % and nitrogen are meant"
+    ],
+    "refit_step_9_max": [
+      "refit with air where 9 %, 5 % and nitrogen are meant"
+    ],
     "c12_rms": [
       "no water term in the plug-flow kinetics"
     ],
@@ -868,6 +1255,18 @@
     ],
     "c13_ratio_max": [
       "k_CO 0.8 times the printed value"
+    ],
+    "co89_ratio_min": [
+      "k_CO 2.5 times the printed value, Figs. 8 and 9"
+    ],
+    "co89_ratio_max": [
+      "k_CO 2.5 times the printed value, Figs. 8 and 9"
+    ],
+    "pfr_tanks_5": [
+      "water term 1.5 times the printed one, one phase in tanks"
+    ],
+    "pfr_tanks_20": [
+      "water term 1.5 times the printed one, one phase in tanks"
     ],
     "rms_fig8": [
       "competing reading: exponent 0.55 z/D_T"
@@ -916,7 +1315,17 @@
     "c16_spread": [
       "air through the bundles"
     ],
-    "c17_u_ratio": [
+    "c17_corr": [
+      "viscosity of cold gas (1.76e-5 Pa s)"
+    ],
+    "c17_corr_spread": [
+      "particles up to 1 mm, outside the sieve range"
+    ],
+    "c17_sieve_min": [
+      "viscosity of cold gas (1.76e-5 Pa s)",
+      "particles up to 1 mm, outside the sieve range"
+    ],
+    "c17_sieve_max": [
       "viscosity of cold gas (1.76e-5 Pa s)"
     ],
     "c18_atoms": [
@@ -927,10 +1336,13 @@
     ],
     "o2_order_2": [
       "rate constants at 250 C"
+    ],
+    "dg_fuller": [
+      "diffusivity by the 1966 table at 250 C"
     ]
   },
   "rows": {
-    "defined": 36,
-    "recorded": 36
+    "defined": 45,
+    "recorded": 45
   }
 }

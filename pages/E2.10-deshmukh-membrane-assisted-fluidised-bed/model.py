@@ -47,7 +47,7 @@ class Reading:
     growth: str = "SI"           # exponent 0.55 z/(H_mf D_T): "SI", "cm", or "z/D_T"
     bubble_inlet: str = "part 2"  # u_b,0: (1-F) u_tot delta_b0, or "part 1 Table 2": u_br,0 delta_b0
     expansion: str = "SI"        # exponent 0.275/D_T: "SI" or "cm"
-    velocity: str = "local"      # u_0 in the bubble closures: "local" or "total"
+    velocity: str = "local"      # u_0 in the bubble closures: "local", "total", or "d_b total" (diameter alone)
     cap: bool = False            # d_b0 limited to D_T
     membrane: str = "fraction"   # membrane gas split by phase fraction, or all to the "bubbles"
     mole_change: bool = True     # reactions change the gas flow
@@ -142,8 +142,8 @@ class Conditions:
     """Operating conditions; every entry may be an array, one value per case.
 
     ``share`` optionally gives the part of the membrane gas in each of the 20 cells, shape (20, K).
-    ``feed="fixed totals"`` keeps the overall feed; ``"distributor kept"`` is a defect: the
-    distributor gas stays at the overall fractions of O2 whatever the membranes add.
+    ``feed="fixed totals"`` keeps the overall feed; ``"distributor kept"`` is the other basis: the
+    distributor gas stays at the overall fraction of O2 whatever the membranes add.
     """
 
     H: np.ndarray                 # packed height, m
@@ -219,8 +219,9 @@ class Hydrodynamics:
 
     def local(self, z, u0):
         """d_b, u_b, delta_b, K_be and the superficial bubble flow at height z and gas velocity u0."""
-        u = u0 if self.r.velocity == "local" else np.broadcast_to(self.u_tot, np.shape(u0))
-        d = self.d_b(z, u)
+        u_all = np.broadcast_to(self.u_tot, np.shape(u0))
+        u = u_all if self.r.velocity == "total" else u0
+        d = self.d_b(z, u0 if self.r.velocity == "local" else u_all)
         ub = u - self.u_mf + 0.711 * np.sqrt(GRAV * d)
         e = np.exp(-self.decay * z)
         us = (u0 - self.u_mf) * (1 - e) + self.us_b0 * e
@@ -594,7 +595,7 @@ def one_sign_change(values, what):
     return int(np.flatnonzero(np.diff(d))[0]) + 1
 
 
-def sweep(r=BASE, x_m=X_M, F=0.4, f=0.9, f_staged=None, pairs=NINE, xM=0.17, xO=0.09, feed="fixed totals", xm_M=0.0):
+def sweep(r=BASE, x_m=X_M, F=0.4, f=0.9, f_staged=None, pairs=NINE, xM=0.17, xO=0.09, feed="fixed totals", xm_M=0.0, n_e=5):
     """Yield against the oxygen fraction of the membrane gas at fixed total feed.
 
     Returns the unstaged results (one per condition), the staged ones (conditions by ``x_m``) and the
@@ -605,7 +606,7 @@ def sweep(r=BASE, x_m=X_M, F=0.4, f=0.9, f_staged=None, pairs=NINE, xM=0.17, xO=
     c = Conditions(np.r_[H, np.repeat(H, m)], np.r_[N, np.repeat(N, m)], np.r_[np.zeros(k), np.full(k * m, F)],
                    np.r_[np.full(k, f), np.full(k * m, f if f_staged is None else f_staged)],
                    np.r_[np.full(k, xO), np.tile(x_m, k)], np.r_[np.zeros(k), np.full(k * m, xm_M)], xM, xO, feed=feed)
-    q = solve(c, r)
+    q = solve(c, r, n_e=n_e)
     out = {n: (q[n][:k], q[n][k:].reshape(k, m)) for n in ("X", "Y", "SCO", "SD", "SF")}
     out["dY"] = 100 * (out["Y"][1] - out["Y"][0][:, None])
     out["U"], out["chi_min"] = q["U"], q["U"][..., 16].min()
@@ -782,6 +783,43 @@ def refit_step(a, b):
     n = a.x.size
     loo = np.array([b.best(k)[0] - a.best(k)[0] for k in (np.arange(n) != j for j in range(n))])
     return b.best()[0] - a.best()[0], np.sqrt((n - 1) / n * np.sum((loo - loo.mean()) ** 2))
+
+
+def mean_bubble_ratio(r=BASE, H=0.20, N=10, f=0.9):
+    """Mean d_b over the 20 cells with 40 % nitrogen staged over the mean without staging, and d_b in the first cell, m."""
+    c = Conditions(H, N, [0.0, 0.4], f, [0.09, 0.0])
+    h, q = Hydrodynamics(c, r), solve(c, r)
+    d = h.local(q["z"], q["U"][..., :16].sum(-1) * h.u_tot)[0]
+    return float(d[:, 1].mean() / d[:, 0].mean()), d[0]
+
+
+def velocity_ratio(d_p, mu=BASE.mu, mu_room=1.76e-5, rho_room=1.206):
+    """The velocity of 10 u_mf at room temperature in units of u_mf at 548 K, for one particle size.
+
+    First with the printed correlation at both temperatures and the thermal expansion of the gas, then
+    with the velocity inferred from Fig. 10. The gas properties are CHOSEN.
+    """
+    c = Conditions(0.20, 10, 0.0, 0.9)
+    hot = Hydrodynamics(c, replace(BASE, d_p=d_p, mu=mu))
+    room = Hydrodynamics(c, replace(BASE, d_p=d_p, mu=mu_room, rho_g=rho_room))
+    return 10 * BASE.T / 293.15 * room.u_mf / hot.u_mf, float(hot.u_tot[0] / hot.u_mf)
+
+
+def tank_match(fig10, n, factors=()):
+    """The drawn plug-flow curve of Fig. 10a against the printed kinetics in n tanks of one phase: smallest rms, points."""
+    from scipy.optimize import minimize_scalar
+    d = fig10[(fig10.F == 0) & (fig10.f_db == "PFR")]
+    c = Conditions(0.25, d.u_over_umf_room.to_numpy(float), 0.0, 1.0)
+    bed, r = OnePhase(n, c.size), replace(BASE, factors=factors)
+
+    def rms(ln):
+        return 100 * np.sqrt(np.mean((bed.solve(c, np.exp(ln), r)["X"] - d.X.to_numpy()) ** 2))
+    g = np.linspace(-3, 1, 13)
+    j = one_sign_change([rms(v) for v in g], "one-phase tank scale")
+    s = minimize_scalar(rms, bounds=(g[j - 1], g[j + 1]), method="bounded", options=dict(xatol=1e-7))
+    if not s.success:
+        raise RuntimeError(s.message)
+    return float(s.fun)
 
 
 def pfr_match(fig10, factors=()):
