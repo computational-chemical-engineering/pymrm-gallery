@@ -31,7 +31,7 @@ origin_not_consulted: >
   The authors' earlier papers and book, references 1 to 12 of the 1999 paper, are not on disk. The page
   makes no statement about their content, or about how the authors derived Eqs. 11, 13, 31 and 36.
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 12
 datasets:
   - billet-1999-table2-packings.csv
