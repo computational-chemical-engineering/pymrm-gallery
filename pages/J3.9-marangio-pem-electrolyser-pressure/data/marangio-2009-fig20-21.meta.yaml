@@ -1,0 +1,52 @@
+dataset_id: marangio-2009-fig20-21
+title: 'Figs. 20 and 21 of Marangio et al. (2009): fitted D_H+ and i0,cat against pressure and temperature, read
+  in both panels'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Marangio, F.
+  - Santarelli, M.
+  - Cali, M.
+  year: 2009
+  title: Theoretical model and experimental analysis of a high pressure PEM water electrolyser for hydrogen production
+  container: International Journal of Hydrogen Energy 34, 1143-1158
+  doi: 10.1016/j.ijhydene.2008.11.083
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: path vertices; coordinates rounded to about 0.06 pt by the plotting program
+  figure: Figs. 20 and 21, journal page 1156
+  tool: poppler pdftocairo -svg + the script digitise_marangio.py (numpy), kept in the build notes (gallery-p-notes/j39_data/),
+    not in the repository
+  procedure: The plots are line art, so the coordinates of the drawn paths are read from the PDF, no pixels. Axes
+    calibrated on the first and last labelled tick marks. Marker centre = centre of the drawn strokes.
+  operator: planner (Claude Opus 5.6, assisted); sidecar in the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 'about 0.5 mV on voltages and 0.0005 A/cm2 on currents. Check: the 40 C, 70 bar fit drawn in
+    both Figs. 19 and 23 agrees within 0.8 mV; the 55 C, 10 bar fit differs by up to 6 mV between them, more than
+    the reading error.'
+conditions: Stack of 12 cells of 160 cm2, Nafion 110; anode almost atmospheric (p. 1143); voltage per cell.
+notes: 39 rows.
+columns:
+- name: quantity
+  unit: '-'
+  description: D_H (1e-9 m2/s) or i0cat (A/cm2)
+- name: T_C
+  unit: degC
+  description: temperature
+- name: p_cat_bar
+  unit: bar
+  description: cathode pressure
+- name: upper_panel
+  unit: '-'
+  description: value read in the panel against pressure
+- name: lower_panel
+  unit: '-'
+  description: value read in the panel against temperature, nan if absent
+use: 'FITTED parameters of the paper. Not drawn there: 55 C, 10 bar in both figures, and 48 C, 10 bar in Fig. 21.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
