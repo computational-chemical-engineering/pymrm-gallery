@@ -94,16 +94,22 @@ jobs:
           done < "$RUNNER_TEMP/migrated.txt"
           exit $status
 
-      # Warns only until the pilot measures its false-positive rate.
+      # Warns only until the pilot measures its false-positive rate. It runs each
+      # page once (3 h for 150 pages), so a PR checks only the pages it changes;
+      # the weekly run and a manual run check all of them, a push to main none.
       - name: pymrm pitfalls of migrated pages (warning)
+        if: github.event_name != 'push'
         continue-on-error: true
         env:
           GALLERY_OFFLINE: "1"
           MPLBACKEND: Agg
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
         run: |
           status=0
           while read -r page; do
             [ -f "$page/index.py" ] || continue
+            if [ -n "$BASE" ] && git diff --quiet "$BASE...HEAD" -- "$page"; then continue; fi
+            echo "== $page"
             (cd "$page" && python "$RUNNER_TEMP/pymrm-checks/check_model.py" index.py) || status=1
           done < "$RUNNER_TEMP/migrated.txt"
           git checkout -- pages
