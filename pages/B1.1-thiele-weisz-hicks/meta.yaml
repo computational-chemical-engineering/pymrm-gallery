@@ -27,26 +27,31 @@ validation:
   - steady states at the probe modulus, root-found on the reference and solved by Newton on the pellet
   - the library continuation against the page's own warm-start loop
   - Prater bound on the centre temperature rise
-  - 45 claims, each failed by at least one of 53 break rows that re-run its computation
+  - 52 claims, each failed by at least one of 60 break rows that re-run its computation
 
 adds: >
   Nothing for the isothermal case, deliberately - Thiele's formula is exact and
   the value is that it pins the discretisation to 2.2e-4 and confirms second-order
-  convergence. For the non-isothermal case, the entire solution branch: making
-  phi^2 an unknown and pinning the centre concentration turns the multivalued
-  eta(phi) curve single-valued, and pymrm.continuation traces it in one sweep,
-  including the unstable middle branch, which continuation in phi cannot reach.
+  convergence. For the non-isothermal case, the complete curves
+  Weisz and Hicks drew by shooting (their Fig. 2), obtained here from a
+  finite-volume model by making phi^2 an unknown and pinning the centre
+  concentration; pymrm.continuation traces the curve in one sweep, including the
+  unstable middle branch, and the form carries over to problems that cannot be
+  integrated outward from the centre.
 
 agreement: >
   Isothermal 2.2e-4 max relative error for phi <= 30 at n_r = 200; the error
-  grows to 6.5e-3 by phi = 100 where the surface layer is thinner than a cell,
+  grows to 6.5e-3 by phi = 100 where the surface layer is only two cells thick,
   and falls to 1.9e-5 under refinement to n_r = 1600. Non-isothermal
   continuation agrees with the shooting reference to 1.0e-5 median relative
   deviation in eta at equal centre concentration. At beta = 0.6, gamma = 20 the
   fold spans 0.2973 < phi < 0.5719 and phi = 0.4123 has three steady states:
-  reference 1.1731 / 6.2055 / 44.450 (root-found), pymrm 1.1731 / 6.2054 /
+  reference 1.1731 / 6.2055 / 44.450 (root-found), pymrm: 1.1731 / 6.2054 /
   44.450 (Newton at fixed phi).
 
 caveats: >
   Provenance tier 6 - this page is validated against exact and reference
   solutions, NOT against experiment. Neither source paper reports measurements.
+  The multiplicity shown is at beta close to order one, the uppermost limit
+  Weisz and Hicks estimate; at the beta of their gel-type oxide catalysts eta stays
+  at or below one.

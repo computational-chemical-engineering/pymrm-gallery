@@ -20,6 +20,9 @@ acquisition:
     sphere    eta = (3/phi^2)*(phi*coth(phi) - 1)
     on 60 logarithmically spaced phi from 0.05 to 100. phi is built on the
     half-thickness for the slab and on the radius for cylinder and sphere.
+    Thiele (1939) gave the slab (flat plate) and the sphere, as Aris (1957,
+    Chemical Engineering Science 6(6), p. 262) states; the cylinder is the
+    standard closed form for the same equation.
   tool: "numpy / scipy.special.iv"
   operator: "Claude Opus 5 (assisted), reviewed by the gallery maintainers"
   date: 2026-07-25

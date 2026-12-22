@@ -1,9 +1,17 @@
 # B1.1 + B1.5: Thiele modulus and the Weisz-Hicks non-isothermal pellet
 
-How much of a catalyst pellet actually works. Thiele (1939) answered it exactly
-for the isothermal case; Weisz & Hicks (1962) showed that once the pellet can
-heat up, the question has up to three answers at once and the pellet can run
-more than a hundred times faster than its own surface conditions suggest.
+**The effectiveness factor eta compares the rate of a catalyst pellet with the rate
+it would have at surface conditions throughout; in an isothermal pellet with
+first-order kinetics it never exceeds 1. When the reaction heats the pellet
+strongly, eta can pass 100, and the same pellet can have three steady states: cold, ignited, and an
+unstable one between them. For a sphere without film resistance and with an
+activation energy of 20 R T_s, the three states exist for Thiele moduli from
+0.297 <!-- claim: phi_fold_lower --> to 0.572 <!-- claim: phi_fold_upper --> at
+a Prater number (largest relative temperature rise) beta = 0.6, and eta reaches
+151 <!-- claim: eta_max_beta08 --> at beta = 0.8. Such beta are close to
+the upper limit that Weisz and Hicks give; at the largest value they give for
+gel-type oxide catalysts at 600 K,
+0.023 <!-- claim: beta_max_oxide_600K -->, eta stays at or below 1.**
 
 - **Structures:** `S3` (1D steady BVP), `S10` (constrained continuation)
 - **References:** Thiele (1939) I&EC 31(7) 916-920, doi:10.1021/ie50355a027;
@@ -18,7 +26,7 @@ Isothermal eta matches the exact closed form to 2.2e-4 <!-- claim: isothermal_ma
 for phi <= 30 across slab, cylinder and sphere, with second-order convergence
 in all three (the slab's observed 2.96 at phi = 5 is pre-asymptotic: its h^2
 coefficient is small there; at phi = 1 it shows 2.0). At phi = 100 the error grows to 6.5e-3 <!-- claim: isothermal_max_rel_error_all_phi -->
-because the surface layer is thinner than a cell; refining to n_r = 1600 brings
+because the surface layer is only two cells thick; refining to n_r = 1600 brings
 it to 1.9e-5 <!-- claim: isothermal_err_phi100_n1600 -->.
 
 Non-isothermal: at beta = 0.6, gamma = 20 the fold spans
@@ -33,6 +41,11 @@ one:
 | extinguished | 1.1731 <!-- claim: eta_extinguished --> | 1.1731 <!-- claim: eta_extinguished_pymrm --> |
 | unstable     | 6.2055 <!-- claim: eta_unstable --> | 6.2054 <!-- claim: eta_unstable_pymrm --> |
 | ignited      | 44.450 <!-- claim: eta_ignited --> | 44.450 <!-- claim: eta_ignited_pymrm --> |
+
+Weisz and Hicks drew these curves complete, unstable branch included (their Fig. 2);
+the shooting reference is their method (their Section VI). At this gamma there are at
+most 3 <!-- claim: max_states_gamma20 --> states at one phi; a steeper reaction
+(gamma = 40, beta = 0.6, phi = 0.28) has 5 <!-- claim: n_states_steep -->.
 
 The branch is traced by `pymrm.continuation` in the centre concentration, with
 phi^2 as an unknown, so it is single-valued and has no folds in the swept
@@ -65,3 +78,12 @@ effectiveness-factor data exists elsewhere and would make a good companion page.
   order (the slab's 2.96 at phi = 5 is pre-asymptotic).
 - 2026-10-30: stated the upper fold as 0.57179, read off samples; refined, it is
   0.57186.
+- 2026-12-22: stated under "What pymrm adds" that "Weisz and Hicks could report
+  points; the fold between them had to be inferred." They drew the complete S-curves,
+  unstable branch included (their Fig. 2), by choosing the centre value and
+  integrating outward (their Section VI), the method of this page's shooting reference.
+- 2026-12-22: advised under "Reuse", for an external film resistance, to "change the
+  surface boundary condition from `{"a":0,"b":1,"d":1}` to a Robin condition". That
+  is right for the isothermal pellet; for the non-isothermal one the rate `wh_rate`
+  then holds only when the heat and mass Biot numbers are equal, and otherwise the
+  temperature has to be solved as a second field with its own film condition.

@@ -2858,9 +2858,10 @@ models:
     slug: thiele-weisz-hicks
     title: "Thiele modulus and the Weisz–Hicks non-isothermal pellet"
     description: >
-      The effectiveness factor from Thiele's exact isothermal solution to the
-      Weisz–Hicks non-isothermal pellet, where eta exceeds 100 and three steady
-      states coexist at one Thiele modulus.
+      The effectiveness factor from Thiele's isothermal pellet to Weisz and Hicks'
+      non-isothermal one. With a heat release close to the highest possible, eta
+      exceeds 100 and three steady states coexist at one Thiele modulus; at the
+      heat release estimated for gel-type oxide catalysts, eta stays at or below 1.
     section: B
     status: published
     tier: T0
