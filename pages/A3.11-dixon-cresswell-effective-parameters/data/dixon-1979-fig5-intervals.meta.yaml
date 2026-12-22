@@ -1,0 +1,58 @@
+dataset_id: dixon-1979-fig5-intervals
+title: 'Fig. 5 of Dixon and Cresswell (1979): ends of the 95 % confidence intervals drawn at the 22 symbols'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors:
+  - Dixon, A. G.
+  - Cresswell, D. L.
+  year: 1979
+  title: Theoretical prediction of effective heat transfer parameters in packed beds
+  container: AIChE Journal 25(4), 663-676
+  doi: 10.1002/aic.690250413
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no table, figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: read from the page image at 600 ppi (the scan itself is 300 ppi); 1 px = 0.0066 in Pe_R, 1 scan px = 0.013
+  figure: Fig. 5, journal page 669
+  tool: poppler pdftoppm; bar ends read by eye on fivefold enlargements, then moved to the outermost dark pixel of the bar
+  procedure: Pe_R axis from the drawn grid lines Pe_R 0 to 8 (65 segments, one plane in x and Pe_R, rms residual 1.1 px,
+    151.2 px per unit Pe_R). For five symbols one end of the bar runs into the drawn curve of Eq. 24 and does not come
+    out on the other side; that end is left blank and named in hidden_end. All other ends stand clear of the curve or
+    cross it.
+  operator: fixer (Claude Opus 5.6, assisted)
+  date: '2026-12-22'
+  estimated_error: +-0.03 in Pe_R; at the 17 bars with two readable ends the two half widths about the symbol centre of
+    dixon-1979-fig5-symbols.csv differ by 0.05 or less
+  completeness: 17 bars with both ends, 5 bars with one end
+conditions: Tube 70.8 mm, Pr = 0.72; the paper says that the data are given "together with their 95% confidence intervals" (p. 669)
+  and does not say how the intervals were computed.
+columns:
+- name: packing
+  unit: '-'
+  description: ceramic or steel spheres
+- name: dp_mm
+  unit: mm
+  description: particle diameter
+- name: krs_over_kg
+  unit: '-'
+  description: printed conductivity ratio of the curve for this packing
+- name: Re
+  unit: '-'
+  description: Reynolds number on the particle diameter, the symbol's value in dixon-1979-fig5-symbols.csv (the key between the two files, with packing and dp_mm)
+- name: Pe_R_low
+  unit: '-'
+  description: lower end of the bar; blank when hidden by the drawn curve
+- name: Pe_R_high
+  unit: '-'
+  description: upper end of the bar; blank when hidden by the drawn curve
+- name: hidden_end
+  unit: '-'
+  description: none, low or high
+use: 'DIGITISED READING: count of the symbols whose interval holds Eq. 24 or the full two-phase bed'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

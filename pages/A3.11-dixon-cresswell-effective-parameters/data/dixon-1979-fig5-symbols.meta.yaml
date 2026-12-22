@@ -1,0 +1,50 @@
+dataset_id: dixon-1979-fig5-symbols
+title: 'Fig. 5 of Dixon and Cresswell (1979): measured effective radial Peclet numbers, 22 symbols'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not a data table.
+source:
+  authors:
+  - Dixon, A. G.
+  - Cresswell, D. L.
+  year: 1979
+  title: Theoretical prediction of effective heat transfer parameters in packed beds
+  container: AIChE Journal 25(4), 663-676
+  doi: 10.1002/aic.690250413
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no table, figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi; 1 px = 0.013 in Pe_R and 0.66 in Re
+  figure: Fig. 5, journal page 669
+  tool: poppler pdftoppm and symbol centres read on an enlargement
+  procedure: Axes from the drawn grid lines Re 0 to 500 and Pe_R 0 to 7 (least squares, 1.518 px per unit Re, 75.5
+    px per unit Pe_R). Symbol centres read on an enlargement and checked with a cross drawn on every symbol, once
+    by the planner and once by the builder. The 95 % intervals drawn in the figure are not read.
+  operator: planner (Claude Opus 5.6, assisted); checked against the page image and brought to the repository schema
+    by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.03 in Pe_R, +-2 in Re; nine abscissae are also printed in Table 1 and agree within 3
+  completeness: 22 symbols; a second symbol that lies under the square at Re 43.7 is not read
+conditions: Tube 70.8 mm, Pr = 0.72; k_rs/k_g 8.3 (ceramic) and 17.8 (mild steel) as printed at the curves.
+columns:
+- name: packing
+  unit: '-'
+  description: ceramic or steel spheres
+- name: dp_mm
+  unit: mm
+  description: particle diameter
+- name: krs_over_kg
+  unit: '-'
+  description: printed conductivity ratio of the curve for this packing
+- name: Re
+  unit: '-'
+  description: Reynolds number on the particle diameter
+- name: Pe_R
+  unit: '-'
+  description: effective radial Peclet number on the particle diameter
+use: 'DIGITISED READING of measurements: compared with Eqs. 24 and 44 and with the full two-phase bed'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

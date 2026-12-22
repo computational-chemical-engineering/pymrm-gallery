@@ -1,0 +1,41 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (worked cases, one-phase bed, full two-phase bed, deep
+  mode, five runs of Table 1)
+status: complete
+source:
+  authors:
+  - Dixon, A. G.
+  - Cresswell, D. L.
+  year: 1979
+  title: Theoretical prediction of effective heat transfer parameters in packed beds
+  container: AIChE Journal 25(4), 663-676
+  doi: 10.1002/aic.690250413
+  access: 'The equations are those of the paper: Eqs. 1-11, 13-20, 22-37, 42-44, 49, 50 and A1-A36 (pp. 665-675).
+    The deep mode, the closed form for equal Biot numbers, the collocation ladder and the apparent parameters of
+    the full bed are the page''s own, not the paper''s. The values are computed from these equations by a second
+    route, not read from the paper.'
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script a311_check_values.py (numpy and scipy: collocation
+    at Chebyshev extrema in y^2 with exact exponentials in x, scipy least_squares and brentq; no pymrm, no page
+    code), 2026-12-22'
+  date: '2026-12-22'
+  estimated_error: none beyond floating point for the closed-form rows; the field rows at rtol 3e-4, the fits at
+    2e-3 and 5e-4 allow for the grid of the page
+conditions: Case (1) of p. 675 with every printed group; case (2) with N_S = 2.16; Fig. A1 (Bi 2, Pe_R 5, Pe_A 0.4,
+  d_t/d_p 5); Bi_s infinite, 7.95, 3.97 and 2; five runs of Table 1.
+notes: 146 rows; the script's output, unchanged. The full-bed and run rows are met by the finite-volume bed on pymrm
+  (another discretisation); the deep-mode and ladder rows by the page's own collocation, which is the same method
+  and guards the transcription.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; groups based on R unless the name says d_p
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

@@ -1,0 +1,77 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: A3.11
+slug: dixon-cresswell-effective-parameters
+title: "Dixon and Cresswell (1979): which effective parameter carries the contact between solid and wall in a packed bed"
+section: A
+status: planned
+tier: T1
+priority: P2
+structures: [S6, S7]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Dixon, A. G.", "Cresswell, D. L."]
+  year: 1979
+  title: "Theoretical prediction of effective heat transfer parameters in packed beds"
+  container: "AIChE Journal 25(4), 663-676"
+  doi: "10.1002/aic.690250413"
+  note: >
+    Read in full from the page images (journal page = PDF page + 662; the paper starts halfway down the
+    first PDF page): Eqs. 1-12 (p. 665), Eqs. 13-25 (p. 666), Eqs. 26-33 (p. 667), Eqs. 34-38 (p. 668),
+    Eqs. 39-44 and Fig. 5 (p. 669), Eqs. 45-47 (p. 670), Table 1 and Eqs. 48-50 (p. 671), Appendix
+    (pp. 673-676) with two worked cases (p. 675). The deep-bed mode, the closed form for equal Biot
+    numbers and the apparent parameters of the full bed are the page's own. No PDF and no page image is
+    stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Yagi, S.", "Wakao, N."]
+    year: 1959
+    container: "AIChE Journal 5, 79, as cited by Dixon and Cresswell (1979)"
+    note: "Not consulted; its reduction (Eqs. 48-50) and its Nu_fw (Eq. 31) are used as the paper prints them."
+  - authors: ["Olbrich, W. E."]
+    year: 1970
+    container: "Chemeca '70, as cited by Dixon and Cresswell (1979)"
+    note: "Not consulted. The paper credits it with the two-phase model without axial conduction and its exact solution (p. 665) and with the estimate of the solid/wall coefficient (Eq. 34), which is used as the paper prints it."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 61
+datasets:
+  - dixon-1979-table1.csv
+  - dixon-1979-fig5-symbols.csv
+  - dixon-1979-fig5-intervals.csv
+  - dixon-1979-fig5-eq24-curves.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, no pymrm, not the page's code) agrees within its rtol before the first result"
+  - "the finite-volume bed on pymrm against collocation in y^2 with exact exponentials in x: second order against that reference and by itself"
+  - "the slowest mode against a determinant of Bessel functions, and against a closed form when both wall Biot numbers are equal"
+  - "the outlet moved downstream; the direct solve repeated in another elimination order"
+  - "each claim has a break row that moves it"
+
+adds: >
+  The full two-phase field: two coupled temperature fields on a graded two-dimensional grid with a step in
+  the wall temperature, assembled from pymrm operators and solved in one linear solve. It gives the numbers
+  at ten particle diameters and for the runs of Table 1, and it is the independent check on the collocation
+  route (scipy) that gives the deep-bed numbers and the scans. checks.observed_orders and checks.find_roots
+  support the orders and the crossings.
+
+agreement: >
+  The worked cases of p. 675 are reproduced, apart from the perturbation line of case (2). The radial Peclet
+  numbers the paper fitted to its measurements (Fig. 5, digitised) lie with its formulas: they follow Eq. 24 and not
+  the deep full two-phase bed with the same inputs, and the range printed for the measured Biot numbers
+  (p. 671) holds Eq. 36 and none of the page's full-bed values with an infinite solid/wall Biot number. The
+  values are printed on the page and checked by CI.
+
+caveats: >
+  The result is about the two-phase continuum model with the printed inputs, not about real beds. The
+  apparent parameters rest on the page's definition of the fit (CHOSEN, rerun with other weights and depths);
+  the factor on the Biot number depends on the depth. The
+  comparison with Fig. 5 rests on digitised symbols and on one set of correlations with an infinite
+  solid/wall Biot number, which the paper does not measure; it finds the best agreement with these same data
+  there and, without data on the coefficient, recommends that value (p. 670).
