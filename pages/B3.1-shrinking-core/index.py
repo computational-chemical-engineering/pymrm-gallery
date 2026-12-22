@@ -43,7 +43,7 @@
 #
 # Textbooks give three limiting conversion-time laws for this problem, one per
 # controlling resistance. Yagi and Kunii's 1955 paper gives the single equation all
-# three come from, and refers for it to two papers of the authors in Japanese
+# three come from, and refers for it to earlier papers of the authors in two Japanese
 # journals (its refs. 3 and 4). Levenspiel's *Chemical Reaction Engineering*
 # (3rd ed., 1999, Eq. 32a) prints the same result as a sum of the three times and
 # credits Yagi and Kunii.
@@ -179,8 +179,8 @@ def brk(row, metric, broken):
 #
 # $$k_{c1} = \frac{82.06\,T K_c}{12\,P_1} = A\sqrt{T}\,\exp(-44{,}000/RT),$$
 #
-# with $A$ computed below (`kc1_prefactor`). This is the $k_{c1}$ line printed in the
-# paper's Figure 6. No burnout time is quoted, because the paper gives no ash diffusivity,
+# with $A$ computed below (`kc1_prefactor`). This agrees with the $k_{c1}$ line printed
+# in the paper's Figure 6 within the reading of the figure, about 6 K. No burnout time is quoted, because the paper gives no ash diffusivity,
 # and the other curves of Figure 6 are not reproduced. The page stays in $\omega$, $\gamma$
 # and $\theta/\theta_B$, because the regime question is dimensionless.
 #
@@ -684,7 +684,7 @@ plt.show()
 display(Markdown(rf"""
 **The time.** On the {FIN} x {FIN} grid over this six-decade square of $(\omega, \gamma)$, the law of the largest
 resistance, used with its own coefficient, gives the time for complete conversion within 5 % on
-{100*t5[FIN]:.1f} % of the square and within 2 % on {100*t2[FIN]:.1f} %. Elsewhere add the three times.
+{100*t5[FIN]:.0f} % of the square and within 2 % on {100*t2[FIN]:.1f} %. Elsewhere add the three times.
 
 **The shape.** With the total time $\theta_B$ given, some law is within 5 % of the curve on {100*f5[FIN]:.1f} % of the
 square and within 2 % on {100*f2[FIN]:.1f} %. A right shape does not name the resistance. At $\omega$ = {OM_EX:g},
@@ -782,9 +782,11 @@ print("rows that do not fail their claim: "
 # core face that normal points toward the centre, so the reacting condition reads
 # $\mathbb{D}\,\partial C/\partial n + k_c C = 0$ with $d = 0$, structurally
 # identical to the film condition, not opposite to it. Write it with the inward
-# normal and the concentration at the core goes negative while the flow to the core
-# stays positive, on every one of the shell cases here and with a flow that is many times
-# too large on the worst (validation check 4 prints both; the break table keeps the row).
+# normal and the reaction resistance counts as negative. While the reaction holds less
+# than half of the resistance, as in every shell case here, the concentration at the core
+# goes negative and the flow to the core stays positive but too large, many times on the
+# worst case (validation check 4 prints both; the break table keeps the row). Above half,
+# the flow changes sign and the core appears to emit gas.
 #
 # **Reading this paper.** The scan's text layer is not usable for equations: it
 # gives $\theta_B$ as `0B`, drops the exponents in Eq. 6's numerator, and turns

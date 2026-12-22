@@ -31,7 +31,7 @@ content. That is stated on the page rather than papered over.
 
 Textbooks give three limiting conversion–time laws for the shrinking core. This
 paper gives the **single equation all three come from**, Eq. 6, and refers for it to
-two papers of the authors in Japanese journals (its refs. 3 and 4). Levenspiel's
+earlier papers of the authors in two Japanese journals (its refs. 3 and 4). Levenspiel's
 *Chemical Reaction Engineering* (3rd ed., 1999, Eq. 32a) prints the same result as a
 sum of the three times and credits Yagi and Kunii.
 
@@ -77,7 +77,7 @@ Two maps over (ω, γ), six decades in each group. The first is the error of the
 **time**: Eq. 6 is the sum of the three laws, each with the time of its own
 resistance, to round-off, 1.5e-12 <!-- claim: sum_of_times_gap -->. So one law used
 alone is short by one minus the share of its resistance. It is within 5 % on
-42.7 % <!-- claim: frac_time_within_5pct --> of the square and within 2 % on
+43 % <!-- claim: frac_time_within_5pct --> of the square and within 2 % on
 28.9 % <!-- claim: frac_time_within_2pct -->.
 
 The second is the error of the **shape**, with the total time of the three
@@ -104,10 +104,12 @@ a ladder of grids.
 Both shell boundary conditions use the **outward** normal. At the core face that
 normal points toward the centre, so the reacting condition is
 `{"a": D, "b": kc, "d": 0.0}`, structurally the same as the film condition, not
-opposite to it. Write it with the inward normal and the concentration at the core
-goes negative in all six <!-- claim: inward_normal_negative_core_cases --> shell cases,
-while the flow to the core stays positive, up to 15.3
-<!-- claim: inward_normal_flow_ratio_max --> times too large.
+opposite to it. Write it with the inward normal and the reaction resistance counts as
+negative. In all six <!-- claim: inward_normal_negative_core_cases --> shell cases the
+reaction holds less than half of the resistance: the concentration at the core goes
+negative, while the flow to the core stays positive, up to 15.3
+<!-- claim: inward_normal_flow_ratio_max --> times too large. Above half, the flow changes
+sign and the core appears to emit gas.
 
 ## Not computed, deliberately
 
@@ -116,8 +118,8 @@ coefficient does follow from the paper: Parker and Hottel's correlation is given
 the specific combustion rate `K_c`, and the units in the Nomenclature, the ideal gas
 law and the molar mass of carbon turn it into
 `k_c1 = A sqrt(T) exp(-44000/RT)` with *A* = 6.53e7 <!-- claim: kc1_prefactor -->
-cm/(s K^0.5), the `k_c1` line printed in the paper's Figure 6. The other curves of
-that figure are not reproduced. Everything is in ω, γ and θ/θ_B, which is what Eq. 6 needs.
+cm/(s K^0.5), which agrees with the `k_c1` line printed in the paper's Figure 6 within
+the reading of the figure, about 6 K. The other curves of that figure are not reproduced. Everything is in ω, γ and θ/θ_B, which is what Eq. 6 needs.
 
 ## Corrections
 
@@ -136,14 +138,21 @@ that figure are not reproduced. Everything is in ω, γ and θ/θ_B, which is wh
 - 2026-12-22: the page asked "which law may you actually use, and how wrong is it?"
   and answered "some single law is within 5 % on 71 % of the plane and within 2 % on 51 %".
   Those fractions are the error of the curve shape with the total time given. The
-  time that one law predicts from its own coefficient is within 5 % on 42.7 %
+  time that one law predicts from its own coefficient is within 5 % on 43 %
   <!-- claim: frac_time_within_5pct --> and within 2 % on 28.9 %
   <!-- claim: frac_time_within_2pct --> of the plane.
 - 2026-12-22: said "`k_c1` cannot be recovered from the paper". The units in the
   Nomenclature give the conversion: *A* = 6.53e7 <!-- claim: kc1_prefactor --> in
-  `k_c1 = A sqrt(T) exp(-44000/RT)`, which is the line printed in the paper's Figure 6.
+  `k_c1 = A sqrt(T) exp(-44000/RT)`, which agrees with the line printed in the paper's Figure 6.
 - 2026-12-22: said of Eq. 6 that "almost nobody quotes it". Levenspiel's *Chemical
   Reaction Engineering* prints it as a sum of three times and credits Yagi and Kunii.
 - 2026-12-22: said "Eq. 6 IS the integral of eq. 5's three resistances". The rate
   printed in Eq. 5 is a constant mean rate, whose integral is θ/θ_B = 1 - r/R. Eq. 6
   is the integral of the three local resistances, and Eq. 5 is their mean over the core radius.
+- 2026-12-22: said that with the inward normal at the core "the core appears to emit gas".
+  That holds only when the reaction has more than half of the resistance. In the six shell
+  cases of the page the core concentration goes negative and the flow to the core stays positive.
+- 2026-12-22: said that `Shell` "extends directly" to a diffusivity that depends on radius.
+  `Shell` takes a constant diffusivity; the Reuse section names the changes it needs.
+- 2026-12-22: printed the pressure in Parker and Hottel's correlation as P_o. The paper
+  prints P_1, the oxygen pressure.
