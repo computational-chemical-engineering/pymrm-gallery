@@ -1,0 +1,72 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: A3.9
+slug: billet-schultes-packed-column-load-limits
+title: "Billet and Schultes (1999): packed-column load limits as one film balance"
+section: A
+status: published
+tier: T1
+priority: P2
+structures: [S3, S10]
+phases: [gas-liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Billet, R.", "Schultes, M."]
+  year: 1999
+  title: "Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes"
+  container: "Chemical Engineering Research and Design (Trans. IChemE Part A) 77(6) 498-504"
+  doi: "10.1205/026387699526520"
+  note: >
+    Read from the page images (journal page = PDF page + 497): Table 1 and Eqs. 1-16 (p. 499), Eqs. 17-27
+    (p. 500), Table 2a (p. 501), Table 2b and Figs. 3 and 4 (p. 502), Table 3, Eqs. 28-40 and the two
+    conditions on the film (p. 503), Eqs. 41-44 (p. 504). The DOI and the issue number are from Crossref, not
+    printed. The film balance behind Eqs. 11, 13, 31 and 36 is the page's own derivation, checked on the page.
+    No PDF and no page image is stored in the repository.
+
+origin_not_consulted: >
+  The authors' earlier papers and book, references 1 to 12 of the 1999 paper, are not on disk. The page
+  makes no statement about their content, or about how the authors derived Eqs. 11, 13, 31 and 36.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 12
+datasets:
+  - billet-1999-table2-packings.csv
+  - billet-1999-fig3-model-curves.csv
+  - billet-1999-fig3-measured.csv
+  - billet-1999-fig4-markers.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (mpmath, numpy and scipy, not the page's code) agrees within its rtol before the first result; the rows on Table 2 and on the figures check the equation transcription and arithmetic on the shared inputs"
+  - "the turning point of the film on pymrm against Eqs. 13 and 36 in closed form, with second-order convergence by two definitions"
+  - "continuation in the gas load stops just below the turning point on the same grid, without using the turning-point derivative"
+  - "the comparisons in the alternatives tables rerun for the listed input and reference choices"
+  - "each claim has a break row that fails it"
+
+adds: >
+  Little: pymrm solves the film balance, which has a closed form, so it verifies the load equations of
+  the paper and does not extend them. The method itself is printed algebra. The two routes to the
+  flooding velocity, the turning point behind the flooding holdup and the scores on the digitised
+  figures are the page's additions.
+
+agreement: >
+  One laminar film under gas shear returns the four load equations, with a resistance coefficient that
+  does not depend on the holdup. The flooding velocity (Eq. 36) follows from the condition the paper
+  names, zero velocity gradient at the packing, if the gas pressure gradient also acts on the film, and
+  from the turning point of the film with shear alone, the largest gas velocity at which the film still
+  carries the liquid load down (at a resistance coefficient that does not depend on the holdup). Of these
+  two conditions only the turning point gives the flooding holdup (Eq. 13). The paper prints no
+  derivation, so the page does not say which route the authors took. The method run from the printed
+  constants is scored on the digitised markers of Fig. 4 and on the flood ends and calculated curves of
+  Fig. 3. In the scored windows of Fig. 3, the printed Eqs. 6 and 14 to 16 give higher peaks than the drawn curves; three readings come
+  closer, and which formula was meant stays open. The values are printed on the page and checked by CI.
+
+caveats: >
+  The numerical fluid-property inputs for Figs. 3 and 4 are CHOSEN, as are the thresholds, which were set after a planning
+  calculation. Above the loading point Fig. 3 is scored with constants fitted or read below the loading point. The
+  paper does not say whether the markers of Fig. 4 were used to fit the constants. The holdup of Eqs. 11 to 13
+  is theoretical, as the paper says itself.

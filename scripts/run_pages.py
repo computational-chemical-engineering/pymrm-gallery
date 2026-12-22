@@ -26,8 +26,8 @@ from nbclient import NotebookClient
 from nbclient.exceptions import CellExecutionError, DeadKernelError
 
 ROOT = Path(__file__).resolve().parents[1]
-ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
-TIMEOUT = int(ARGS[0]) if ARGS else 1800
+ARGS = [a for a in sys.argv[1:] if not a.startswith("-")]
+TIMEOUT = int(ARGS[0]) if ARGS and ARGS[0].isdigit() else 1800
 
 # The arithmetic is pinned here and not only in CI, so that a local run, the
 # baselines and CI compute the same way (docs/claims-design.md, section 7). The
@@ -141,7 +141,21 @@ def part_arg(argv: list[str]) -> tuple[int, int] | None:
     return int(match[1]), int(match[2])
 
 
+def check_args(argv: list[str]) -> None:
+    """Exit with the usage on ``--help`` and on anything unknown, before a page runs.
+
+    A bare call executes every page for hours, so an unknown word must not fall through to it.
+    """
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        sys.exit(0)
+    unknown = [a for a in argv if a not in ("--changed", "--all") and not a.startswith("--part") and not a.isdigit()]
+    if unknown:
+        sys.exit(f"unknown argument(s): {' '.join(unknown)}\n{__doc__}")
+
+
 def main() -> int:
+    check_args(sys.argv[1:])
     part = part_arg(sys.argv[1:])
     notebooks = sorted((ROOT / "pages").glob("*/index.ipynb"))
     if not notebooks:

@@ -1,0 +1,29 @@
+dataset_id: soares1995-table5
+title: "Table 5 of Soares and Hamielec (1995): fitted sites of the polypropylene sample, as printed"
+status: complete
+source:
+  authors: ["Soares, J. B. P.", "Hamielec, A. E."]
+  year: 1995
+  title: "Deconvolution of chain-length distributions of linear polymers made by multiple-site-type catalysts"
+  container: "Polymer 36(11), 2257-2263"
+  doi: 10.1016/0032-3861(95)95305-K
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored here."
+  licence: "all rights reserved (facts extracted; no table or page image reproduced)"
+acquisition:
+  method: table
+  figure: "Table 5, p. 2262"
+  tool: "page images at 300 ppi (poppler pdftoppm), read by eye twice"
+  operator: "Claude Opus 5.6 (assisted): planner's reading, read again by the builder on the page images"
+  date: 2026-12-22
+  estimated_error: "none beyond the printed rounding"
+notes: >
+  Strings as printed. tau of site 6 is printed as 1.86e-3; the page shows that it must be 1.86e-2.
+columns:
+  - {name: site, unit: "-", description: "site type"}
+  - {name: tau_five, unit: "-", description: "tau, five-site model"}
+  - {name: m_five, unit: "-", description: "mass fraction, five-site model"}
+  - {name: tau_six, unit: "-", description: "tau, six-site model"}
+  - {name: m_six, unit: "-", description: "mass fraction, six-site model"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

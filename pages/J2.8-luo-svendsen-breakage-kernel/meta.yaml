@@ -45,7 +45,7 @@ origin_not_consulted:
     container: "as cited by Luo and Svendsen (1996), 1972a"
     note: "Not on disk; cited by the paper for the measured beta-tilde."
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 38
 datasets:
   - luo1996-fig1.csv

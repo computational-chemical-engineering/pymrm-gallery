@@ -61,3 +61,22 @@ def test_workflow_runs_every_part_once():
     matrix = yaml.safe_load(wf)["jobs"]["notebooks"]["strategy"]["matrix"]
     n = int(re.search(r"--part=\$\{\{ matrix\.part \}\}/(\d+)", wf)[1])
     assert matrix["job"] == ["locked", "latest"] and matrix["part"] == list(range(1, n + 1))
+
+
+@pytest.mark.parametrize("argv", [["--help"], ["-h"], ["--changed", "--help"]])
+def test_help_runs_no_page(rp, argv, capsys):
+    with pytest.raises(SystemExit) as stop:
+        rp.check_args(argv)
+    assert stop.value.code == 0
+    assert "--part=2/4" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("argv", [["--chnaged"], ["pages/A1.1-ergun-pressure-drop"], ["-x"]])
+def test_unknown_argument_stops(rp, argv):
+    with pytest.raises(SystemExit, match="unknown argument"):
+        rp.check_args(argv)
+
+
+@pytest.mark.parametrize("argv", [[], ["--changed"], ["--all"], ["900"], ["--part=2/4"]])
+def test_known_arguments_pass(rp, argv):
+    assert rp.check_args(argv) is None

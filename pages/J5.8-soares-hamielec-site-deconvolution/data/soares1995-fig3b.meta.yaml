@@ -1,0 +1,40 @@
+dataset_id: soares1995-fig3b
+title: 'Fig. 3b of Soares and Hamielec (1995): residuals of the four-site fit to the model distribution'
+status: complete
+source:
+  authors:
+  - Soares, J. B. P.
+  - Hamielec, A. E.
+  year: 1995
+  title: Deconvolution of chain-length distributions of linear polymers made by multiple-site-type catalysts
+  container: Polymer 36(11), 2257-2263
+  doi: 10.1016/0032-3861(95)95305-K
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page image is
+    stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 3b, journal page 2259
+  tool: "poppler pdftoppm (300 ppi, native) + the planner's script digitise_soares.py (numpy, scipy), kept in the private notes folder"
+  resolution: 300 ppi, native 1-bit scan
+  procedure: 'Column by column at the uniform marker spacing: best match of a 15 px square outline, sub-pixel centre; axes
+    from the printed ticks and frame.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.02e-3 (1 px = 0.012e-3); rms against the recomputed residual 0.010e-3
+  completeness: all markers
+conditions: MODEL result of the paper, not a measurement. The marker at 1.95 was read in a hand-set window (it touches its
+  neighbours). Sum of squares 1.814e-4 against 1.80e-4 in Table 2.
+columns:
+- name: log10_r
+  unit: '-'
+  description: log10 of the chain length; the uniform grid 1.5(0.05)5.0, not read from the figure
+- name: residual_1e-3
+  unit: 1e-3
+  description: measured or model w(log r) minus fitted w(log r)
+- name: match
+  unit: '-'
+  description: quality of the marker match (1 = perfect outline)
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

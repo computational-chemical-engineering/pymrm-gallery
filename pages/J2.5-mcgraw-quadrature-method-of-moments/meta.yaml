@@ -57,7 +57,7 @@ origin_not_consulted:
     container: "as cited by Marchisio and Fox (2005), reference list"
     note: "Not on disk; cited by Marchisio and Fox for the minimum-norm solution, not used."
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 52
 datasets:
   - mcgraw-1997-table1.csv

@@ -1,0 +1,41 @@
+dataset_id: mou2025-table3
+title: "Table 3 of Mou et al. (2025): measured and predicted conductivities of powder beds in air and argon"
+status: complete
+source:
+  authors: ["Mou, X.", "Zhou, W.", "Bao, Z.", "Huang, W."]
+  year: 2025
+  title: "Modification and experimental validation of simplified Zehner-Bauer-Schlünder model for estimating effective thermal conductivity of gas-solid metal powder beds"
+  container: "Powder Technology 453, 120604"
+  doi: 10.1016/j.powtec.2024.120604
+  access: >
+    Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this
+    repository.
+  licence: "all rights reserved (facts extracted from a table; no text, figure or page image reproduced)"
+acquisition:
+  method: typed from the page image
+  resolution: "300 ppi page image (pdftoppm); printed digits kept"
+  figure: "Table 3, p. 16"
+  tool: "poppler pdftoppm; no figure digitised"
+  operator: "Claude Opus 5.6 (assisted): typed by the plan agent, every cell compared with the page image by the build agent"
+  date: 2026-12-22
+  estimated_error: "half a unit in the last printed digit"
+conditions: >
+  Atmospheric pressure, 20 to 500 degC.
+notes: >
+  The measurements are those of Refs. 15, 23, 25 and 55 of the paper, read second hand; the table does not say which row is from which paper. A slash in the table is an empty cell here. Two printed cells disagree with their row and are kept as printed: SS 304 at 400 degC, pred_modified_KS 0.278 (0.378 fits its printed error of 5 %), and LaNi5 at porosity 0.669, RE_YK 48 % (the row gives 21 %). No result of the page uses either.
+columns:
+  - {name: material, unit: "-", description: "powder"}
+  - {name: gas, unit: "-", description: "filling gas"}
+  - {name: T_C, unit: "degC", description: "average temperature"}
+  - {name: k_s, unit: "W/m/K", description: "solid conductivity"}
+  - {name: d_p_um, unit: "um", description: "particle diameter"}
+  - {name: eps, unit: "-", description: "bed porosity"}
+  - {name: k_exp, unit: "W/m/K", description: "measured effective conductivity (cited measurement)"}
+  - {name: pred_YK, unit: "W/m/K", description: "predicted by the Yagi-Kunii model"}
+  - {name: pred_modified_KS, unit: "W/m/K", description: "predicted by the Kunii-Smith model modified by Mou et al."}
+  - {name: pred_ZBS, unit: "W/m/K", description: "predicted by the Zehner-Bauer-Schlünder model"}
+  - {name: pred_modified_SZBS, unit: "W/m/K", description: "predicted by the simplified ZBS model with corrected gas conductivity, Eq. 7"}
+  - {name: RE_YK, unit: "%", description: "printed relative error, YK"}
+  - {name: RE_modified_KS, unit: "%", description: "printed relative error, modified_KS"}
+  - {name: RE_ZBS, unit: "%", description: "printed relative error, ZBS"}
+  - {name: RE_modified_SZBS, unit: "%", description: "printed relative error, modified_SZBS"}

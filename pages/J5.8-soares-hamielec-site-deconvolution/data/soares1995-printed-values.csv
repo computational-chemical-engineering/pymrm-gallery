@@ -1,0 +1,12 @@
+name,value,page
+model_nn,1594,2259
+model_nw,6780,2259
+model_nz,15604,2259
+model_nw_over_nn,4.3,2259
+start_tau1,0.00108,2260
+start_tau2,0.00017,2260
+start_m1,0.503,2260
+pp_nn,842,2261
+pp_nw,3921,2261
+pp_nz,9724,2261
+pp_nw_over_nn,4.7,2261

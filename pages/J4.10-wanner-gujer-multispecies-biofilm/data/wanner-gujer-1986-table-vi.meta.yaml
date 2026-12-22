@@ -1,0 +1,73 @@
+dataset_id: wanner-gujer-1986-table-vi
+title: 'Table VI of Wanner and Gujer (1986): output of the program for cases 1 and 4 at 6 d'
+status: complete
+provenance_tier:
+  tier: 6
+  note: Output of the paper's own program (15 nodes, every second node printed), not a measurement.
+source:
+  authors:
+  - Wanner, O.
+  - Gujer, W.
+  year: 1986
+  title: A multispecies biofilm model
+  container: Biotechnology and Bioengineering 28, 314-328
+  doi: 10.1002/bit.260280304
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  table: Table VI, journal page 327
+  tool: read digit by digit from page renderings (400 ppi by the planner, 300 ppi by the builder)
+  resolution: 'last printed digit: 0.1 um in ZET*L, 0.001 in the other rows'
+  operator: planner (Claude Opus 5.6, assisted); all entries read again on the page image by the builder
+  date: '2026-12-22'
+  estimated_error: none beyond the printed rounding (half a unit of the last digit)
+  checks: the three F rows sum to 1 within 0.001 in all 16 columns; the extra column equals RHO*U times F at the
+    surface; alpha1 J1 + alpha2 J2 - J3 + RHO*U is zero within the rounding of its entries in all 16 columns
+conditions: t = 6.000 d; case 1 unrestricted growth, case 4 0.006 d after sloughing. MODEL output, not measurements.
+columns:
+- name: case
+  unit: '-'
+  description: case study, 1 or 4
+- name: row
+  unit: '-'
+  description: printed row label
+- name: z0
+  unit: as the row
+  description: 'value at zeta = 0/7, 0 at the support: ZET*L in um, F as volume fraction, RHO*U in g COD/(m2 d),
+    S in g/m3, J in g/(m2 d), positive towards the bulk liquid'
+- name: z1
+  unit: as the row
+  description: 'value at zeta = 1/7, 0 at the support: ZET*L in um, F as volume fraction, RHO*U in g COD/(m2 d),
+    S in g/m3, J in g/(m2 d), positive towards the bulk liquid'
+- name: z2
+  unit: as the row
+  description: 'value at zeta = 2/7, 0 at the support: ZET*L in um, F as volume fraction, RHO*U in g COD/(m2 d),
+    S in g/m3, J in g/(m2 d), positive towards the bulk liquid'
+- name: z3
+  unit: as the row
+  description: 'value at zeta = 3/7, 0 at the support: ZET*L in um, F as volume fraction, RHO*U in g COD/(m2 d),
+    S in g/m3, J in g/(m2 d), positive towards the bulk liquid'
+- name: z4
+  unit: as the row
+  description: 'value at zeta = 4/7, 0 at the support: ZET*L in um, F as volume fraction, RHO*U in g COD/(m2 d),
+    S in g/m3, J in g/(m2 d), positive towards the bulk liquid'
+- name: z5
+  unit: as the row
+  description: 'value at zeta = 5/7, 0 at the support: ZET*L in um, F as volume fraction, RHO*U in g COD/(m2 d),
+    S in g/m3, J in g/(m2 d), positive towards the bulk liquid'
+- name: z6
+  unit: as the row
+  description: 'value at zeta = 6/7, 0 at the support: ZET*L in um, F as volume fraction, RHO*U in g COD/(m2 d),
+    S in g/m3, J in g/(m2 d), positive towards the bulk liquid'
+- name: z7
+  unit: as the row
+  description: 'value at zeta = 7/7, 0 at the support: ZET*L in um, F as volume fraction, RHO*U in g COD/(m2 d),
+    S in g/m3, J in g/(m2 d), positive towards the bulk liquid'
+- name: extra
+  unit: g COD/(m2 d)
+  description: 'ninth printed column of the F rows: RHO*U times F at the surface'
+notes: S(3) at the support in case 1 is printed as -0.001. The text of Appendix B calls this table "Table V".
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

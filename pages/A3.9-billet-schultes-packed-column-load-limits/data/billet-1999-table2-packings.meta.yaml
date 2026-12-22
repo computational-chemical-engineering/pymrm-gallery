@@ -1,0 +1,46 @@
+dataset_id: billet-1999-table2-packings
+title: "Tables 2a and 2b of Billet and Schultes (1999): geometry and constants of 69 packings"
+status: complete
+provenance_tier:
+  tier: 6
+  note: "Printed constants of the method, fitted by the authors to their database."
+source:
+  authors: ["Billet, R.", "Schultes, M."]
+  year: 1999
+  title: "Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes"
+  container: "Transactions of the Institution of Chemical Engineers 77, Part A, 498-504"
+  doi: 10.1205/026387699526520
+  access: >
+    Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository. The DOI is from Crossref; the paper does not print it.
+  licence: "all rights reserved (facts extracted; no figure or page image is reproduced)"
+acquisition:
+  method: "table"
+  resolution: "three to four printed digits"
+  figure: "Table 2a, journal page 501 (PDF page 4); Table 2b, journal page 502 (PDF page 5)"
+  tool: "typed from the 300 ppi page image"
+  procedure: "Every row read twice against a second crop; every row read again against the image by the builder. A blank cell is blank in the paper."
+  operator: "planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder"
+  date: 2026-12-22
+  estimated_error: "half a unit in the last printed digit"
+  completeness: "all rows: 57 in Table 2a, 12 in Table 2b"
+conditions: >
+  The third Hiflow row (50 mm, 6815 1/m3, a 117.1, void fraction 0.925) is printed in the Metal block; its void fraction, C_S and C_Fl are those of the plastic 50 mm hydr. row, so the page reads it as the plastic ring. Sizes of Raschig Super-Ring and Ralu Flow are type numbers, not mm. The superscripts 6 and 10 on the two NOR PAC 25 rows are not explained in the paper.
+columns:
+  - {name: table, unit: "-", description: "2a (dumped) or 2b (regular)"}
+  - {name: packing, unit: "-", description: "name as printed"}
+  - {name: material, unit: "-", description: "as printed"}
+  - {name: size, unit: "mm", description: "size or type"}
+  - {name: N, unit: "1/m3", description: "packing density"}
+  - {name: a, unit: "m2/m3", description: "specific surface area"}
+  - {name: eps, unit: "-", description: "void fraction"}
+  - {name: C_S, unit: "-", description: "loading constant"}
+  - {name: C_Fl, unit: "-", description: "flooding constant"}
+  - {name: C_h, unit: "-", description: "holdup constant"}
+  - {name: C_P0, unit: "-", description: "pressure drop constant"}
+  - {name: C_L, unit: "-", description: "liquid-side transfer constant"}
+  - {name: C_V, unit: "-", description: "gas-side transfer constant"}
+use: "Input of the printed method."
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

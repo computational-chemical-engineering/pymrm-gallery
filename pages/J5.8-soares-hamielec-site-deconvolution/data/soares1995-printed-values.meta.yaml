@@ -1,0 +1,27 @@
+dataset_id: soares1995-printed-values
+title: "Averages and first guesses printed by Soares and Hamielec (1995)"
+status: complete
+source:
+  authors: ["Soares, J. B. P.", "Hamielec, A. E."]
+  year: 1995
+  title: "Deconvolution of chain-length distributions of linear polymers made by multiple-site-type catalysts"
+  container: "Polymer 36(11), 2257-2263"
+  doi: 10.1016/0032-3861(95)95305-K
+  access: "Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored here."
+  licence: "all rights reserved (facts extracted; no table or page image reproduced)"
+acquisition:
+  method: table
+  figure: "labels of Fig. 1 (p. 2259) and Fig. 6 (p. 2261); text of p. 2260"
+  tool: "page images at 300 ppi (poppler pdftoppm), read by eye twice"
+  operator: "Claude Opus 5.6 (assisted): planner's reading, read again by the builder on the page images"
+  date: 2026-12-22
+  estimated_error: "none beyond the printed rounding"
+notes: >
+  Strings as printed (0.001 08 and 0.000 17 written without the space).
+columns:
+  - {name: name, unit: "-", description: "quantity"}
+  - {name: value, unit: "-", description: "value as printed"}
+  - {name: page, unit: "-", description: "journal page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

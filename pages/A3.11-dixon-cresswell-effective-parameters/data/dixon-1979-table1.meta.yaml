@@ -1,0 +1,65 @@
+dataset_id: dixon-1979-table1
+title: 'Table 1 of Dixon and Cresswell (1979): two reductions of measured temperatures to a wall Biot number, 11
+  runs'
+status: complete
+provenance_tier:
+  tier: 2
+  note: Values printed in a table of the paper.
+source:
+  authors:
+  - Dixon, A. G.
+  - Cresswell, D. L.
+  year: 1979
+  title: Theoretical prediction of effective heat transfer parameters in packed beds
+  container: AIChE Journal 25(4), 663-676
+  doi: 10.1002/aic.690250413
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no table, figure or page image is reproduced)
+acquisition:
+  method: table
+  figure: Table 1, journal page 671
+  tool: typed from a 300 ppi page render
+  operator: planner (Claude Opus 5.6, assisted); checked against the page image and brought to the repository schema
+    by the builder
+  date: '2026-12-22'
+  estimated_error: as printed; half a unit of the last printed digit
+  completeness: all 11 rows and all columns
+conditions: Ceramic balls of 12.7 and 9.5 mm in a 70.8 mm tube, air. The inlet temperature is not printed.
+columns:
+- name: dp_mm
+  unit: mm
+  description: particle diameter
+- name: Re
+  unit: '-'
+  description: Reynolds number on the particle diameter
+- name: bed_depth_mm
+  unit: mm
+  description: heated bed depth
+- name: T_w
+  unit: degC
+  description: wall temperature
+- name: T_bc_L
+  unit: degC
+  description: exit temperature on the axis
+- name: T_b_L
+  unit: degC
+  description: mean exit gas temperature
+- name: ratio
+  unit: '-'
+  description: (T_w - T_b,L)/(T_w - T_bc,L) as printed
+- name: lambda_1
+  unit: '-'
+  description: lambda_1 as printed
+- name: Bi_YW
+  unit: '-'
+  description: wall Biot number by the method of Yagi and Wakao as printed
+- name: Bi_NLLS
+  unit: '-'
+  description: wall Biot number by nonlinear least squares as printed
+notes: The unit of the temperatures is not printed in the table; the text of p. 671 writes 100 degrees C. In the
+  row Re = 429 the printed temperatures give a ratio of 0.777, not the printed 0.793; the printed lambda_1 and Bi
+  (Y/W) belong to 0.793. The row is stored as printed.
+use: recomputation of the ratio, lambda_1 and Bi (Y/W); conditions of the runs; the printed Bi (NLLS)
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

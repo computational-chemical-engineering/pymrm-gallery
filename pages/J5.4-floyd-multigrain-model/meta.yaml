@@ -1,0 +1,81 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: J5.4
+slug: floyd-multigrain-model
+title: "Floyd, Choi, Taylor and Ray (1986): the multigrain model and what growth does to its diffusion resistances"
+section: J
+status: published
+tier: T1
+priority: P2
+structures: [S8, S12, S3]
+phases: [gas-solid, liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Floyd, S.", "Choi, K. Y.", "Taylor, T. W.", "Ray, W. H."]
+  year: 1986
+  title: "Polymerization of olefins through heterogeneous catalysis. III. Polymer particle modelling with an analysis of intraparticle heat and mass transfer effects"
+  container: "Journal of Applied Polymer Science 32, 2935-2960"
+  doi: "10.1002/app.1986.070320108"
+  note: >
+    Read from the page images (journal page = PDF page + 2934): Eqs. 1-4 (p. 2938), 5-9 (p. 2939), Table I
+    (p. 2941), Eqs. 19-21 (p. 2945), 22-25 (p. 2946), 26-28 (pp. 2947-2948), 30 and 31 (p. 2950), 32-36
+    (p. 2951), 37 (p. 2952), 38 and 39 (p. 2953), 40 and 41 (p. 2954), 42 (p. 2955), Figs. 4-12. The growth
+    balance, its slope at the start, the critical moduli, the monomer-flow term and the growing-particle form
+    of the storage (Eq. 1) and film (Eq. 3a) terms are the page's own: the paper prints no growth equation. No
+    PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Weisz, P. B.", "Hicks, J. S."]
+    year: 1962
+    container: "as cited by Floyd et al. (1986), Ref. 42"
+    note: "Cited by the paper for the non-isothermal effectiveness factor; not used here."
+  - authors: ["Aris, R."]
+    year: 1975
+    container: "as cited by Floyd et al. (1986), Ref. 41"
+    note: "Not on disk; cited by the paper for the solutions of Eqs. 32 and 42."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 45
+datasets:
+  - floyd1986-fig4.csv
+  - floyd1986-fig5.csv
+  - floyd1986-fig6.csv
+  - floyd1986-fig7.csv
+  - floyd1986-fig8.csv
+  - floyd1986-fig9.csv
+  - floyd1986-fig10.csv
+  - floyd1986-fig11.csv
+  - floyd1986-fig12.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result; growth, storage, film and temperature rises come from another numerical method"
+  - "the growing particle against literal shells with the exact solution in each shell"
+  - "finite-volume slopes at the start against their closed form"
+  - "both diffusion levels resolved on grids against the product of Eq. 40"
+  - "uniform growth gives back Eq. 38, and a vanishing macro resistance the closed micro growth law"
+  - "each claim has a break row that moves it"
+
+adds: >
+  pymrm solves the macro level of the growing particle, the two resolved levels in one system and the
+  non-isothermal particle with its modulus unknown; SciPy marches the shells. The growth balance, the slope
+  at the start and the limits of the loss are the page's own.
+
+agreement: >
+  The paper's maps follow from its closed forms with one catalyst density near 2 g/cm3 (not printed) and two
+  corrected labels (Figs. 5 and 8), with gamma = 20 in Fig. 7. Its conclusion on temperature holds at its typical points; the criterion
+  delta = 1 allows more than 4 K where the text says less than 2 K. The values are printed on the page and
+  checked by CI.
+
+caveats: >
+  No measurement is used: the digitised curves are the paper's own model curves. The loss of rate during
+  growth needs choices the paper does not print (porosity 0.4 in catalyst and product, a stagnant film,
+  C* 5e-3 mol/L per litre of original particle). At the lowest pore diffusivity of Table I a 60 um particle
+  with k_p C* above 1.6 1/s loses rate (storage and film), more deeply the higher its observed activity; for the
+  particle with a kinetic activity of 4000 g/(g cat h), about 1000 observed without the film, the loss with storage
+  and film is gone above about 4 to 5e-6 cm2/s. The flow that replaces
+  consumed liquid monomer is an estimate. Isothermal growth, constant activity, no break-up.

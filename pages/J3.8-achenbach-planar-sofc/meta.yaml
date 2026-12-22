@@ -32,7 +32,7 @@ origin_not_consulted:
     container: "as cited by Achenbach (1994), reference 15"
     note: "Not on disk; the paper refers to it for more detailed information."
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 modules: [studies.py]
 runtime_seconds: 116
 datasets:

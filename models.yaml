@@ -2510,6 +2510,32 @@ models:
       Rocha-Bravo-Fair (A3.10): that comparison is not part of this page; A3.6 and A3.7 are stirred
       tanks and nothing transfers.
 
+  - id: A3.9
+    slug: billet-schultes-packed-column-load-limits
+    title: "Billet and Schultes (1999): packed-column load limits as one film balance"
+    description: >
+      Loading, flooding, holdup, pressure drop and mass transfer of dumped and arranged packings from closed
+      equations and six packing-specific constant columns in Table 2. A film balance solved with pymrm returns the loading and
+      flooding equations: the flooding velocity follows from the film's turning point and, if the gas
+      pressure gradient also acts on the film, from the condition the paper names; the flooding holdup
+      follows from the turning point. The paper prints no derivation, and the page does not say which
+      route the authors took.
+    section: A
+    status: published
+    page: pages/A3.9-billet-schultes-packed-column-load-limits/
+    tier: T1
+    priority: P2
+    structures: [S3, S10]
+    phases: [gas-liquid]
+    pymrm_api: [construct_grad, construct_div, newton, continuation, checks.find_roots, checks.check_jacobian, checks.observed_orders]
+    reference:
+      authors: ["Billet, R.", "Schultes, M."]
+      year: 1999
+      container: "Chemical Engineering Research and Design (Trans. IChemE Part A) 77(6) 498-504"
+      doi: 10.1205/026387699526520
+    data: {tier: 4, method: digitised}
+    related: [A3.8, A1.1, G1.3, D2.4, A3.10]
+
   - id: A3.10
     slug: rocha-bravo-fair-structured-packing-hydraulics
     title: "Rocha, Bravo and Fair (1993): structured-packing hydraulics and its flooding fold"
@@ -2534,7 +2560,42 @@ models:
       container: "Industrial & Engineering Chemistry Research 32(4) 641-651"
       doi: 10.1021/ie00016a010
     data: {tier: 4, method: digitised}
-    related: [A3.8, A1.1, G1.3, D2.4]
+    related: [A3.8, A1.1, G1.3, D2.4, A3.9]
+
+  - id: A3.11
+    slug: dixon-cresswell-effective-parameters
+    title: "Dixon and Cresswell (1979): which effective parameter carries the contact between solid and wall in a packed bed"
+    description: >
+      The two-phase model of a wall-heated packed bed, with axial and radial conduction in fluid and
+      solid and a wall coefficient for each, solved in full in two dimensions and compared with the
+      one-phase bed whose radial conductivity and wall Biot number Dixon and Cresswell derived from it by
+      matching one-point collocation solutions. The page checks the paper's two worked cases, asks
+      which of the two effective parameters takes up the contact between solid and wall when both models
+      are solved without that approximation, sets both against the radial Peclet numbers the paper fitted to its measurements, and re-derives
+      the reduction of Yagi and Wakao from the printed ratios and sets it against the printed least-squares Biot numbers.
+    section: A
+    status: published
+    page: pages/A3.11-dixon-cresswell-effective-parameters/
+    tier: T1
+    priority: P2
+    structures: [S6, S7]
+    phases: [gas-solid]
+    reference:
+      authors: ["Dixon, A. G.", "Cresswell, D. L."]
+      year: 1979
+      title: "Theoretical prediction of effective heat transfer parameters in packed beds"
+      container: "AIChE Journal 25(4), 663-676"
+      doi: 10.1002/aic.690250413
+    predicts:
+      - fluid and solid temperature fields in a wall-heated packed bed
+      - effective radial conductivity and apparent wall Biot number of a two-phase bed
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, construct_coefficient_matrix, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: partial, note: "Table 1 (11 runs) and two worked cases are printed; 22 radial Peclet numbers and their 95 % intervals are digitised from Figure 5; all other measurements are figures only"}
+    note: >
+      Read in full from the page images (300 ppi). The paper begins halfway down the first PDF page, after
+      the references of another article. The solid/wall coefficient is not measured in the paper; the authors
+      recommend an infinite solid/wall Biot number, and the page varies it.
+    related: [A2.5, A2.6, A3.4, A3.12, A3.15, D1.1]
 
   - id: A3.12
     slug: yagi-kunii-effective-conductivity
@@ -2612,6 +2673,67 @@ models:
     - A2.3
     - B3.1
     - D1.5
+    - A3.13
+    - A3.14
+
+  - id: A3.13
+    slug: zehner-schluender-unit-cell
+    title: "Zehner and Schlünder's bed conductivity against its own unit cell"
+    description: >
+      The Zehner-Schlünder formula for the stagnant conductivity of a packed bed, derived from its
+      printed unit cell and compared with a pymrm solution of heat conduction in that same cell. The
+      formula is the cell with sideways conduction forbidden, a lower bound for that cell. The resolved cell conducts
+      more, and with the same uniform gas conductivity it lies above every one of the
+      measurements printed in the tables of Mou et al., which the formula follows closely. The page also computes what a
+      contact area and the rarefied gas in the narrow gap would do. Radiation is not included.
+    section: A
+    status: published
+    page: pages/A3.13-zehner-schluender-unit-cell/
+    tier: T1
+    priority: P2
+    structures: [S6]
+    phases: [gas-solid]
+    reference:
+      authors: ["Zehner, P.", "Schlünder, E. U."]
+      year: 1970
+      container: "Chemie Ingenieur Technik 42, 933-941"
+      doi: 10.1002/cite.330421408
+    reference_read_from:
+      authors: ["Kandula, M."]
+      year: 2010
+      container: "NASA Kennedy Space Center, KSC-2010-007"
+      note: "Reprints the unit cell, the formula and the porosity condition as its Eqs. 8 to 10. Tables, contact term and gas correction from Mou et al. (2025), Powder Technology 453, 120604, doi 10.1016/j.powtec.2024.120604."
+    pymrm_api: [construct_grad, construct_div, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: partial, note: "Tables 1, 2 and 3 of Mou et al. (2025), typed from the page images; measurements of five earlier papers"}
+    note: >
+      Origin not on disk. The gas conductivity is not printed and is recovered from the printed
+      predictions. Contact fraction and gas correction are those of Mou et al.
+    related: [A3.12, A3.15, D1.1]
+
+  - id: A3.14
+    slug: martin-nilles-wall-coefficient
+    title: "Martin and Nilles (1993): how well a radial profile fixes the wall coefficient of a packed tube"
+    description: >
+      The two-parameter standard model of a packed tube (radial conductivity and wall coefficient)
+      against the fits Martin and Nilles print inside their figures: their sums of squares and
+      standard deviations are recomputed from the digitised profiles, in a developed profile with a known
+      constant wall flux the wall coefficient follows from the intercept and the conductivity from the slope
+      of one straight line, and that sets when each of them is the less certain one. Also the wall share of the total resistance.
+    section: A
+    status: published
+    page: pages/A3.14-martin-nilles-wall-coefficient/
+    tier: T1
+    priority: P2
+    structures: [S6]
+    phases: [gas-solid]
+    reference:
+      authors: ["Martin, H.", "Nilles, M."]
+      year: 1993
+      container: "Chemie Ingenieur Technik 65(12), 1468-1477"
+      doi: 10.1002/cite.330651206
+    pymrm_api: [construct_grad, construct_div, construct_convflux_upwind, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: complete}
+    related: [A3.12, A3.15, D2.5, A3.13]
 
   - id: A3.15
     slug: graetz-nusselt
@@ -2679,7 +2801,7 @@ models:
       constants, and the page inverts the raw temperature and mass columns
       instead. Every reference value used for comparison is one the paper itself
       prints; no modern conductivity is quoted anywhere.
-    related: [A2.3, A2.1, A3.4, I1.3]
+    related: [A2.3, A2.1, A3.4, I1.3, A3.14]
 
   - id: A3.4
     slug: wakao-funazkri
@@ -2939,7 +3061,7 @@ models:
       - apparent activation energy
     pymrm_api: [construct_grad, construct_div, construct_coefficient_matrix, compute_boundary_values, NumJac, newton, find_roots]
     data: {tier: 6, method: analytical, status: complete}
-    related: [B1.1, B1.5, B1.6, B1.7, B1.3, B1.2, D1.4, J4.7]
+    related: [B1.1, B1.5, B1.6, B1.7, B1.3, B1.2, D1.4, J4.7, J5.4]
 
   - id: B1.5
     slug: weisz-hicks
@@ -2993,7 +3115,7 @@ models:
     pymrm_api: [BlockLayout, construct_grad, construct_div, construct_coefficient_matrix,
                 compute_boundary_values, newton, pseudo_transient]
     data: {tier: 6, method: analytical, status: complete}
-    related: [B1.1, B1.5, B1.4, B1.2, D1.4, J4.7]
+    related: [B1.1, B1.5, B1.4, B1.2, D1.4, J4.7, J5.4]
 
   - id: B1.12
     slug: contour-averaged-particle
@@ -3486,7 +3608,7 @@ models:
         axes are unreconstructable; validation is the exact closed form derived
         from the paper's own equations, the reduction to the published B3.1, and
         structural/order checks.
-    related: [B3.1, B3.4, B1.1, B2.2]
+    related: [B3.1, B3.4, B1.1, B2.2, J5.4]
 
   - id: B3.1
     slug: shrinking-core
@@ -4823,7 +4945,7 @@ models:
         The digitised Fig. 4 curves are the authors' computed solutions, not measurements;
         Figs. 1 and 2 compare two correlations and are recomputed, not digitised.
     page: pages/D2.5-vortmeyer-schaefer-equivalence/
-    related: [A2.1, A2.3, A3.12, A2.6, D1.1, D2.1]
+    related: [A2.1, A2.3, A3.12, A2.6, D1.1, D2.1, A3.14]
   - id: D2.6
     slug: mehta-sams-luss-wrong-way
     title: "Mehta, Sams and Luss (1981): wrong-way behaviour of a packed bed"
@@ -8090,7 +8212,7 @@ models:
         activation energies) for the Broussely et al. cells. Single, Latz and Horstmann (2018, ChemSusChem 11 1950,
         doi 10.1002/cssc.201800077) are cited from an arXiv copy for a qualitative point only, as provisional.
     data: {tier: 2, method: table, status: complete}
-    related: [J3.5, J3.4, J3.17, B3.1, B3.2]
+    related: [J3.5, J3.4, J3.17, B3.1, B3.2, J4.10]
 
   - id: J4.1
     slug: monod
@@ -8263,7 +8385,7 @@ models:
       [1973]; Rawlings' mu_m S/(K_s+S+K_1 S^2)) belongs to J4.2 and gets no
       quantitative treatment here; Williams' structured model, eqs. (1.5.2-5) to
       (1.5.2-8) of the same section, is J4.9's.
-    related: [J4.2, J4.6, J4.8, J4.9, J1.1, C1.1, B1.1, J4.7]
+    related: [J4.2, J4.6, J4.8, J4.9, J1.1, C1.1, B1.1, J4.7, J4.10]
 
   - id: J4.2
     slug: andrews-substrate-inhibition
@@ -8457,7 +8579,7 @@ models:
       method: table
       status: complete
     page: pages/J4.3-contois-growth-kinetics/
-    related: [J4.1, J4.2, J4.4, J4.6]
+    related: [J4.1, J4.2, J4.4, J4.6, J4.10]
 
   - id: J4.4
     slug: luedeking-piret
@@ -8762,7 +8884,35 @@ models:
         The abbreviated report in Water Research, not the IWA Scientific and
         Technical Report No. 1 that the catalogue cites; the matrix is the same.
     data: {tier: 6, method: table, status: complete}
-    related: [J4.9, J4.1]
+    related: [J4.9, J4.1, J4.10]
+  - id: J4.10
+    slug: wanner-gujer-multispecies-biofilm
+    title: "Wanner and Gujer (1986): a multispecies biofilm that grows, is sheared and sloughs"
+    description: >
+      The multispecies biofilm model with its example of heterotrophs and autotrophs competing for oxygen and
+      space, rebuilt from the printed equations and program listing on a grid that moves with the film surface.
+      The page returns the printed output of the program with every row within one per cent of its largest entry,
+      traces its surface organics flux error to the 15 nodes, and tests the paper's sentences on the relative growth rate, the depth of the autotrophs, the
+      final rate of thickening and the sheared film against converged solutions.
+    section: J
+    status: published
+    page: pages/J4.10-wanner-gujer-multispecies-biofilm/
+    tier: T1
+    priority: P2
+    structures: [S12, S4, S5]
+    phases: [liquid-solid]
+    predicts: [biofilm thickness, species fractions over depth, substrate fluxes, steady sheared film]
+    reference:
+      authors: ["Wanner, O.", "Gujer, W."]
+      year: 1986
+      container: "Biotechnology and Bioengineering 28, 314-328"
+      doi: 10.1002/bit.260280304
+    pymrm_api: [construct_grad, construct_div, interp_cntr_to_stagg, construct_convflux_upwind, ConvFluxTVD, BlockLayout, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 6, method: table, status: partial, note: "Table VI is the output of the paper's program, not a measurement; Fig. 6a-e digitised by the planner, the organics curve of Fig. 8 digitised"}
+    note: >
+      Read in full from the page images. Every equation, constant and initial value is printed. The difference
+      formula of the original program is not; the readings of it differ in the last digits of the printed table.
+    related: [J4.8, J4.1, J4.3, J3.18]
   - id: J5.1
     slug: ray-free-radical-moments
     title: "Method of moments (free radical)"
@@ -8789,7 +8939,7 @@ models:
         Section V.C read from the page images. It plots calculated styrene distributions in Figs. 14-17; rebuilding the curves from Ray's account would require the missing numerical rate constants and base conditions.
     data: {tier: 0, method: table, status: complete}
     page: pages/J5.1-ray-free-radical-moments/
-    related: [J5.3, J5.6, J5.2, J5.7]
+    related: [J5.3, J5.6, J5.2, J5.7, J5.4, J5.8]
 
   - id: J5.3
     slug: chiu-gel-effect
@@ -8980,6 +9130,38 @@ models:
       - J4.4
       - J4.2
       - C1.1
+      - J5.4
+  - id: J5.4
+    slug: floyd-multigrain-model
+    title: "Floyd, Choi, Taylor and Ray (1986): the multigrain model and what growth does to its diffusion resistances"
+    description: >
+      The multigrain model of olefin polymerisation on a solid catalyst: diffusion through the pores of a
+      growing polymer particle and through the polymer shell round each catalyst fragment. The page tests the
+      paper's criteria and regime maps against its own equations and Table I, computes the temperature rise at
+      its typical operating points, and follows a particle whose shells grow at their own rates. Whether growth
+      reduces the diffusion resistance from the start depends on how the particle grows: at the lowest pore
+      diffusivity of Table I a 60 um propylene slurry particle whose shells grow at their own rates first loses
+      between a quarter and three eighths of its rate if it shows about 1000 g/(g cat h), and about two
+      thirds if it shows 4000 (both by Eq. 42, without the film), the range covering the transport terms kept (quasi-steady, storage, film, an estimated monomer flow). The growth
+      balance is the page's own.
+    section: J
+    status: published
+    page: pages/J5.4-floyd-multigrain-model/
+    tier: T1
+    priority: P2
+    structures: [S8, S12, S3]
+    phases: [gas-solid, liquid-solid]
+    reference:
+      authors: ["Floyd, S.", "Choi, K. Y.", "Taylor, T. W.", "Ray, W. H."]
+      year: 1986
+      container: "Journal of Applied Polymer Science 32, 2935-2960"
+      doi: 10.1002/app.1986.070320108
+    pymrm_api: [construct_grad, construct_div, BlockLayout, NumJac, newton, checks.observed_orders, checks.find_roots, checks.check_jacobian]
+    data: {tier: 4, method: digitised, status: partial, note: "Figs. 4-12 digitised for this page; model curves of the paper, not measurements"}
+    note: >
+      Read in full from the page images (300 ppi). The catalyst density is not printed (2.0 g/cm3 chosen, inside the
+      window the drawn lines imply), and the paper prints no growth equation: the growing-shell balance is the page's own.
+    related: [J5.1, J5.3, J5.6, B1.1, B1.4, B1.6, B3.2]
   - id: J5.6
     slug: smith-ewart-emulsion-polymerisation
     title: "Smith and Ewart (1948): emulsion polymerisation kinetics and particle number"
@@ -9003,7 +9185,35 @@ models:
       doi: 10.1063/1.1746951
     pymrm_api: [construct_convflux_upwind, construct_div, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
-    related: [J5.3, J5.1, J5.2, J2.1, J2.2, J2.6]
+    related: [J5.3, J5.1, J5.2, J2.1, J2.2, J2.6, J5.4, J5.8]
+  - id: J5.8
+    slug: soares-hamielec-site-deconvolution
+    title: "Soares and Hamielec (1995): how many site types a chain-length distribution can show"
+    description: >
+      The deconvolution of a chain-length distribution into most probable distributions, one per
+      catalyst site type, rebuilt from the paper with both of its optimisers and its rules for adding
+      sites. The page recovers the printed sums of squares for two to five sites after correcting two printed masses, shows
+      that the sixth site of the test case is found because the test data carry almost no error, and
+      measures the noise and the spacing between sites at which one more site can be told apart.
+    section: J
+    status: published
+    page: pages/J5.8-soares-hamielec-site-deconvolution/
+    tier: T1
+    priority: P2
+    structures: []
+    phases: [liquid]
+    reference:
+      authors: ["Soares, J. B. P.", "Hamielec, A. E."]
+      year: 1995
+      container: "Polymer 36(11), 2257-2263"
+      doi: 10.1016/0032-3861(95)95305-K
+    pymrm_api: [checks.find_roots]
+    data: {tier: 2, method: table, status: partial, note: "Tables 1 to 6; residuals of Figs. 3b, 4b, 5b, 8b and 9b digitised by the planner and labelled"}
+    note: >
+      Read in full from the page images (300 ppi). The grid, the digits of the data, the weights, the
+      threshold of the stopping rule and the numbers of the measured polypropylene curve are not printed;
+      the readings of the grid, weights and digits are scored against Table 2 and the residual figures. No differential equation, so no structure code.
+    related: [J5.1, J5.3, J5.6, J4.4, A2.4]
   - id: J6.1
     slug: zero-reflectance-radiative-transfer
     title: "Brucato and Rizzuti (1997): zero reflectance against the radiative transfer equation in a TiO2 slab"

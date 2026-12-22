@@ -53,7 +53,7 @@ origin_not_consulted:
     container: "as cited by Prince and Blanch (1990)"
     note: "Cited by the paper for the equivalent radius (spelled Hoffman in its text, Hofman in its reference list)."
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 41
 datasets:
   - prince1990-fig1.csv

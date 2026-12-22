@@ -44,7 +44,7 @@ origin_not_consulted:
     container: "as cited by Bernardi and Verbrugge (1992)"
     note: "Not consulted for this page; cited by the paper for membrane properties."
 
-pymrm_min_version: "3.4.0"
+pymrm_min_version: "3.4.1"
 runtime_seconds: 37
 datasets:
   - bernardi-1992-fig3-model.csv

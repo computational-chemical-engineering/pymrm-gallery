@@ -1,0 +1,38 @@
+dataset_id: martin-nilles-1993-abb10a-drawn
+title: 'Two points of the drawn fit (full line) in Abb. 10a of Martin and Nilles (1993)'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Martin, H.
+  - Nilles, M.
+  year: 1993
+  title: 'Radiale Wärmeleitung in durchströmten Schüttungsrohren'
+  container: Chemie Ingenieur Technik 65(12), 1468-1477
+  doi: 10.1002/cite.330651206
+  language: German
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: '600 ppi render of the 300 ppi page scan; 18 px per K'
+  figure: Abb. 10a, journal page 1472
+  tool: pixel columns of the render, read by the builder
+  procedure: >
+    Middle of the line at r = 0 against the 50 and 70 degC ticks, and the line followed to the frame on both sides
+    (87.7 on the left, 88.0 on the right; mean 87.9), against the 90 degC tick.
+  operator: builder (Claude Opus 5.6, assisted)
+  date: '2026-12-22'
+  estimated_error: '0.1 K at the axis; 0.5 K at the wall, where the line is steep'
+conditions: 20 mm ceramic spheres, Pe 376, D/d 2.33. The line is the authors' fit, not a measurement.
+columns:
+- {name: position, unit: '-', description: 'axis or wall (r = R, bed side)'}
+- {name: r_mm, unit: mm, description: 'radial position'}
+- {name: T_C, unit: degC, description: 'temperature on the drawn line'}
+use: 'DIGITISED READING; used for one comparison of the drawn curve with the printed BI_D of 10a.'
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
