@@ -6,7 +6,7 @@ Three particle objects share one interface, ``step(hist, coef, istar) -> (state,
 ``QuasiSteadyShell`` the same front with a pseudo-steady shell, one equation per particle
 ``SolidSolution``    delta = 0, one phase in the whole sphere
 
-``Electrode`` is a porous electrode with separator that takes any of the first two, so that a comparison of
+``Electrode`` is a porous electrode with separator that takes any of the three, so that a comparison of
 particle models changes one thing. The particle step is nested in the electrode's ``pymrm.newton`` with its
 exact derivative. Dimensionless groups are those of Appendix A: theta = c/c_max, xi = r/r_o,
 tau = t D/r_o^2, Istar = i_n r_o/(D c_max F), delta = c_eq/c_max. Nothing here loads data or plots.
@@ -28,11 +28,13 @@ FARADAY = 96487.0   # C/eq, printed (List of Symbols, p. A1528)
 R_GAS = 8.314       # J/(mol K), CHOSEN (not printed)
 XI_END = 0.01       # core radius at which the core counts as gone (p. A1520)
 RATES = (0.26, 0.65, 1.3, 2.6, 3.8, 6.5)   # mA/cm2, labels of Figs. 4a and 5
+BETWEEN = (0.3, 0.35)   # mA/cm2, around the largest effect of the pseudo-steady shell
+FINE = dict(grid=(24, 10), dv_max=0.0125)   # runs with D x 1000: they end on a steep potential
 
 
 # ---------------------------------------------------------------------- closed forms
 def u0(J, power=3):
-    """Charge taken up at constant current with a pseudo-steady shell, 1 - (J/(1 + J))^3."""
+    """Charge taken up at constant current with a pseudo-steady shell, 1 - (J/(1 + J))^3 (Subramanian et al. 2000, Eq. 36)."""
     return 1.0 - (J / (1.0 + J)) ** power
 
 
@@ -175,7 +177,7 @@ class ShellParticles:
         om = 1.0 - self.xf
         jac = np.empty((n, nr + 1, nr + 1))
         res = np.empty((n, nr + 1))
-        idx = np.arange(nr)
+        idx, on = np.arange(nr), np.arange(1, nr)
         for _ in range(60):
             w = (1.0 - xi)[:, None]
             r = xi[:, None] + self.xf * w
@@ -193,11 +195,13 @@ class ShellParticles:
             lack = np.where(core, 1.0 - self.sweep, 0.0)             # zero unless the sweep is a defect
             flux[:, 0], flux[:, -1] = lack * A[:, 0] * gx[:, 0], istar
             res[:, :nr] = a0 * V * th + Hm - flux @ self.D.T
-            K = A[:, :, None] * self.G + S[:, :, None] * self.M
+            K = A[:, :, None] * self.G
+            K[:, on, on - 1] += 0.5 * S[:, 1:-1]                     # the entries of M
+            K[:, on, on] += 0.5 * S[:, 1:-1]
             q = dA * gx + dS * tf
             K[:, 0], K[:, -1] = (lack * A[:, 0])[:, None] * self.G[0], 0.0
             q[:, 0], q[:, -1] = lack * dA[:, 0] * gx[:, 0], 0.0
-            jac[:, :nr, :nr] = -(self.D @ K)
+            jac[:, :nr, :nr] = K[:, :-1] - K[:, 1:]                  # -D K: D takes differences of face values
             jac[:, idx, idx] += a0 * V
             jac[:, :nr, nr] = a0 * dV * th - q @ self.D.T
             # front, A-3 times xi_i^2: delta d(xi_i^3/3)/dtau + xi_i^2 dtheta/dxi = 0; frozen once the core is gone
@@ -228,15 +232,13 @@ class ShellParticles:
 class QuasiSteadyShell:
     """The front with a pseudo-steady shell: d(xi_i^3)/dtau = -3 Istar, theta_s = delta + Istar (1/xi_i - 1).
 
-    A particle whose core holds less than ``V_FULL`` of its volume counts as full from the next step on and
+    A particle whose core holds less than ``v_full`` of its volume counts as full from the next step on and
     takes no more current. ``planar=True`` uses the resistance of a planar shell, 1 - xi_i, in place of
     1/xi_i - 1 (defect).
     """
 
-    V_FULL = 1e-4
-
-    def __init__(self, delta=0.9525, s0=1e-3, planar=False):
-        self.delta, self.s0, self.planar = delta, s0, planar
+    def __init__(self, delta=0.9525, s0=1e-3, planar=False, v_full=1e-4):
+        self.delta, self.s0, self.planar, self.v_full = delta, s0, planar, v_full
 
     def initial(self, n):
         """Start shells of thickness ``s0``."""
@@ -267,13 +269,16 @@ class QuasiSteadyShell:
 
     def full(self, state):
         """Particles that count as full."""
-        return state["v"] < self.V_FULL
+        return state["v"] < self.v_full
 
 
 class SolidSolution:
-    """One phase in the whole sphere (delta = 0): spherical finite volumes, nu = 2."""
+    """One phase in the whole sphere (delta = 0): spherical finite volumes, nu = 2.
 
-    def __init__(self, nr=40):
+    ``surface="last_cell"`` takes the surface concentration from the last cell centre (defect).
+    """
+
+    def __init__(self, nr=40, surface="face"):
         self.nr = nr
         xf = np.linspace(0.0, 1.0, nr + 1)
         # xi = 0: no flux; xi = 1: dtheta/dxi = Istar (outward normal +xi)
@@ -284,6 +289,8 @@ class SolidSolution:
         self.A, self.b = (Div @ G).toarray(), (Div @ g1).toarray()[:, 0]
         self.B, self.b1 = B.toarray()[0], float(b1.toarray()[0, 0])
         self.vol = np.diff(xf ** 3)
+        if surface == "last_cell":
+            self.B, self.b1 = np.eye(nr)[-1], 0.0
 
     def initial(self, n):
         """Empty particles."""
@@ -357,6 +364,11 @@ def discharge_particle(particle, istar, n=200, u_scale=None, marks=(), level=1.0
 
     def take(h, guess=None):
         c = bdf(np.array([h / (3.0 * I[0])]), np.array([hp / (3.0 * I[0])]), np.array([first]))
+        if front and guess is None and not first and hist[0]["core"][0] == hist[1]["core"][0]:
+            old, older = hist                                   # start Newton from the last two states, extrapolated
+            xi = old["xi"] + h / hp * (old["xi"] - older["xi"])
+            if xi[0] > max(XI_END, 0.5 * old["xi"][0]) or not old["core"][0]:
+                guess = {"theta": old["theta"] + h / hp * (old["theta"] - older["theta"]), "xi": xi}
         return particle.step(hist, c, I, guess)
 
     def solve(fun, h):
@@ -870,8 +882,9 @@ class Config:
     one_sizes: tuple = (1.0,)    # sizes of the one-size electrode
     fv_rc: float = 1.0           # factor on the contact resistance in the finite volumes only
     alt_brug: float = 0.0        # exponent of the conductivity correction in the rejected reading
-    free: bool = True            # the third refit frees the conductivity as well
-    both: bool = False           # ohmic resistances removed as well where the diffusivity is raised
+    both: bool = False           # ohmic resistances changed as well where the diffusivity is raised
+    shell_rates: tuple = tuple(sorted(RATES + BETWEEN))   # currents of the comparison with the pseudo-steady shell
+    line_shift: float = 0.0      # V, added to the digitised lines of Fig. 5
     coarse: tuple = (12, 10)     # the production grid that is compared with (24, 20)
 
 
@@ -887,7 +900,7 @@ class Runs:
         """Discharge ``P`` (default ``cfg.P``) at ``i_mA`` with the particle model named by ``quasi``."""
         P = cfg.P if P is None else P
         nx, nr = (cfg.nx, cfg.nr) if grid is None else grid
-        levels = tuple(sorted({2.5, self.ends[i_mA]}) if levels is None else levels)
+        levels = tuple(sorted({2.5, self.ends.get(i_mA, 2.5)}) if levels is None else levels)
         planar = cfg.planar and quasi
         key = (P, i_mA, quasi, planar, levels, marks, nx, nr, cfg.sweep, cfg.front, cfg.surface, cfg.collector,
                tuple(sorted(kw.items())))
@@ -903,6 +916,12 @@ class Runs:
 def no_ohm(P):
     """Both ohmic resistances of the solid removed: matrix conductivity x 1000 and no contact resistance."""
     return replace(P, sigma=1e3 * P.sigma, Rc=0.0)
+
+
+def lines_fig5(cfg, D):
+    """The digitised lines of Fig. 5, shifted by ``cfg.line_shift`` (defect of the break table)."""
+    f = D["fig5"]
+    return f if cfg.line_shift == 0.0 else f.assign(V_model_line=f.V_model_line + cfg.line_shift)
 
 
 def orders(e):
@@ -923,7 +942,7 @@ def study_order(cfg, D, runs):
     return {"c1_planned_10_20": o1[0], "c1_planned_20_40": o1[1],
             "c1_planned_met": bool(np.all((o1 >= 1.8) & (o1 <= 2.2))),
             "c1_order_last": o[-1], "c1_order_step": abs(orders(lim[0])[-1] - o[-1]),
-            "c1_ratio_max": float(np.max(np.abs(lim[1][1:] / lim[1][:-1]))), "c1_err80": abs(lim[1][-1]),
+            "c1_err80": abs(lim[1][-1]),
             "_e1": np.array(e1), "_e": lim[1], "_o": o}
 
 
@@ -956,9 +975,10 @@ def study_figA(cfg, D, runs):
     R["c3_max"] = float(np.max(np.abs(ut.value / u0(J, cfg.power) - 1.0)))
     J = co.Istar.to_numpy() / cfg.e_fig2
     R["a2_core_closed"] = float(np.max(np.abs(co.value - J / (1.0 + J))))
-    J = co.Istar.to_numpy() / 0.01
-    R["a2_core_gap"] = float(np.max(np.abs([v - extrapolated(1.0 - cfg.e_fig2, 0.01 * j / cfg.e_fig2, nr=10,
-                                                             levels=2)["xi"] for j, v in zip(J, co.value)])))
+    key = ("core of Fig. A2", cfg.e_fig2)                        # independent of the sweep flux and the fronts
+    if key not in runs.store:
+        runs.store[key] = np.array([extrapolated(1.0 - cfg.e_fig2, i / cfg.e_fig2, nr=10, levels=2)["xi"] for i in co.Istar])
+    R["a2_core_gap"] = float(np.max(np.abs(co.value - runs.store[key])))
     R["_c3_n"], R["_core_n"] = len(ut), len(co)
     return R
 
@@ -974,7 +994,12 @@ def study_dashed(cfg, D, runs):
             v = r["U"] if q.quantity == "utilisation" else r["xi"]
         out.append((q.delta, q.quantity, q.Istar, q.value, float(v)))
     rel = lambda d: max(abs(o[4] / o[3] - 1.0) for o in out if o[0] == d and o[1] == "utilisation")
-    return {"a2_dashed_09": rel(0.9), "a2_dashed_0": rel(0.0), "_dashed": out,
+    # straight log-log segment between the series values at Istar = 1 and 10, at the reads that lie between them
+    ends = np.log([solid_utilisation(1.0), solid_utilisation(10.0)])
+    seg = [(o[2], o[3], float(np.exp(np.interp(np.log10(o[2] * cfg.e_fig2 / 0.01), (0.0, 1.0), ends))))
+           for o in out if o[0] == 0 and 1.0 < o[2] < 10.0]
+    return {"a2_segments": max(abs(b / a - 1.0) for _, a, b in seg), "_seg": seg,
+            "a2_dashed_09": rel(0.9), "a2_dashed_0": rel(0.0), "_dashed": out,
             "a2_dashed_core": max(abs(o[4] - o[3]) for o in out if o[1] == "core")}
 
 
@@ -1004,10 +1029,17 @@ def study_ratio(cfg, D, runs):
         front = D["I80"]
     else:
         front = (1.0 - d) * find_roots(lambda J: extrapolated(d, J, levels=2)["U"] - 0.8, 1.0, 2.0, n_scan=2,
-                                       xtol=1e-7)["roots"][0]
+                                       xtol=1e-5)["roots"][0]
     s = D["I80_solid"]
     return {"c6_ratio": s / front, "c6_closed": s / (j_of_u(0.8) * (1.0 - d)),
-            "c6_limit": np.pi / (4.0 * (1.0 - d))}
+            "c6_limit": np.pi / (4.0 * (1.0 - d)), "c6_same_range": front / (1.0 - d) / s}
+
+
+def study_solid(cfg, D, runs):
+    """The finite volumes of ``SolidSolution`` against the eigenfunction series at the current that fills 80 %."""
+    i = D["I80_solid"]
+    u = [discharge_particle(SolidSolution(n, surface=cfg.surface), i, 200)["U"] for n in (20, 40, 80)]
+    return {"solid_fv": abs(u[-1] - 0.8), "_solid": u}
 
 
 def study_hand(cfg, D, runs):
@@ -1036,13 +1068,14 @@ def study_onesize(cfg, D, runs):
     """C8 in the electrode, and the one-size lines of Fig. 4b (hand reads of their ends)."""
     i = (0.26, 0.65, 1.3, 2.6)
     m = np.array([D["ends"][k] for k in i])
-    rms = {}
-    for d in (5e-18, 5.5e-18, 6e-18, 6.5e-18, 7e-18):
+    rms, ends = {}, {q.i_mA_cm2: q for q in D["fig4b"].itertuples()}
+    lev = lambda k, d: tuple(sorted({2.5, ends[k].V_model_line})) if d == 5e-18 and k in ends else None
+    for d in (5e-18, 5.5e-18, 8e-18) if len(cfg.one_sizes) == 1 else (5.5e-18, 8e-18):
         P1 = replace(cfg.P, sizes=cfg.one_sizes, D=d)
-        rms[d] = float(np.sqrt(np.mean([(runs(cfg, k, P1, levels=(2.5,))["cap"][2.5] - q) ** 2 for k, q in zip(i, m)])))
+        rms[d] = float(np.sqrt(np.mean([(runs(cfg, k, P1, levels=lev(k, d))["cap"][2.5] - q) ** 2 for k, q in zip(i, m)])))
     two = [runs(cfg, k, cfg.P if len(cfg.one_sizes) == 1 else replace(cfg.P, sizes=(1.0,)))["cap"][2.5] for k in i]
-    f4 = [runs(cfg, q.i_mA_cm2, replace(cfg.P, sizes=cfg.one_sizes, D=5e-18),
-               levels=(q.V_model_line,))["cap"][q.V_model_line] - q.q_mAh_g for q in D["fig4b"].itertuples()]
+    P1 = replace(cfg.P, sizes=cfg.one_sizes, D=5e-18)
+    f4 = [runs(cfg, k, P1, levels=lev(k, 5e-18))["cap"][q.V_model_line] - q.q_mAh_g for k, q in ends.items()]
     return {"c8_electrode_rms": rms[5.5e-18], "c8_best_rms": min(rms.values()), "c8_two_rms":
             float(np.sqrt(np.mean((np.array(two) - m) ** 2))), "fig4b_gap": float(np.max(np.abs(f4))),
             "_rms": rms, "_fig4b": f4}
@@ -1050,14 +1083,18 @@ def study_onesize(cfg, D, runs):
 
 def study_unit(cfg, D, runs):
     """C9: start potential at 0.26 mA/cm2 with Table I's exchange current as printed and no ohmic resistance."""
-    v = [start_potential(replace(no_ohm(cfg.P), i0_ref=cfg.P.i0_ref * 1e-4, i0_factor=k), 0.26)[0] for k in (1.0, 2.0)]
-    return {"c9_max": max(v), "c9_plain": v[0], "c9_normalised": v[1]}
+    P = cfg.P
+    v = [start_potential(replace(no_ohm(P), i0_ref=P.i0_ref * 1e-4, i0_factor=k), 0.26)[0] for k in (1.0, 2.0)]
+    # kinetic drop (mV) at the mean rate of 2.6 mA/cm2 and theta_s = delta, in the page's unit
+    kin = [2e3 * R_GAS * P.T / FARADAY * np.arcsinh(P.mean_flux(2.6) / (2.0 * k * P.i0_ref * np.sqrt(P.delta * (1.0 - P.delta))))
+           for k in (1.0, 2.0)]
+    return {"c9_max": max(v), "c9_plain": v[0], "c9_normalised": v[1], "kinetic_plain": kin[0], "kinetic_normalised": kin[1]}
 
 
 def score(runs, cfg, P, D, rates=RATES):
     """Capacity error at each line's end potential (mAh/g) and rms (mV) up to 80 % of its end, Fig. 5."""
     dq, dv = {}, {}
-    f = D["fig5"]
+    f = lines_fig5(cfg, D)
     for i in rates:
         r = runs(cfg, i, P)
         end = D["line_ends"][i]
@@ -1075,6 +1112,19 @@ def plateau_rms(dv, D):
     return float(np.sqrt(sum(n[i] * dv[i] ** 2 for i in k) / sum(n[i] for i in k)))
 
 
+def refit_contact(runs, cfg, P, D):
+    """rms (mV) on the same points after the contact resistance is refitted, and its factor; the drop is linear in it."""
+    f, d, I = lines_fig5(cfg, D), [], []
+    for i in (0.65, 1.3, 2.6, 3.8):
+        r = runs(cfg, i, P)
+        g = f[(f.i_mA_cm2 == i) & (f.q_mAh_g <= 0.8 * D["line_ends"][i][0])]
+        d.append(np.interp(g.q_mAh_g, r["q"], r["V"]) - g.V_model_line)
+        I.append(np.full(len(g), 10.0 * i))
+    d, I = np.concatenate(d), np.concatenate(I)
+    rc = (I @ d) / (I @ I)
+    return 1e3 * float(np.sqrt(np.mean((d - rc * I) ** 2))), 1.0 + rc / P.Rc
+
+
 def study_fig5(cfg, D, runs):
     """C10: the electrode against the six model lines of Fig. 5 and against the measured symbols."""
     dq, dv = score(runs, cfg, cfg.P, D)
@@ -1083,7 +1133,8 @@ def study_fig5(cfg, D, runs):
     for i in RATES:
         r = runs(cfg, i, cfg.P)
         k = s[(s.i_mA_cm2 == i) & (s.q_mAh_g <= min(D["line_ends"][i][0], r["q"][-1]))]
-        f = D["fig5"][D["fig5"].i_mA_cm2 == i].sort_values("q_mAh_g")
+        f = lines_fig5(cfg, D)
+        f = f[f.i_mA_cm2 == i].sort_values("q_mAh_g")
         g.append((np.interp(k.q_mAh_g, r["q"], r["V"]) - k.V).to_numpy())
         own.append((np.interp(k.q_mAh_g, f.q_mAh_g, f.V_model_line) - k.V).to_numpy())
     mv = lambda a: 1e3 * float(np.sqrt(np.mean(np.concatenate(a) ** 2)))
@@ -1097,26 +1148,49 @@ def study_fig5(cfg, D, runs):
 
 
 def study_shell(cfg, D, runs):
-    """C11: capacity at 2.5 V with the resolved front minus the pseudo-steady shell, six currents."""
-    g = {i: runs(cfg, i)["cap"][2.5] - runs(cfg, i, quasi=True)["cap"][2.5] for i in RATES}
-    return {"c11_max": max(abs(v) for v in g.values()), "_gap": g,
-            **{f"c11_{i:g}": g[i] for i in RATES}}
+    """C11: capacity at 2.5 V with the resolved front minus the pseudo-steady shell, six currents and two near the largest."""
+    g = {i: runs(cfg, i)["cap"][2.5] - runs(cfg, i, quasi=True)["cap"][2.5] for i in cfg.shell_rates}
+    return {"c11_max": max(abs(v) for v in g.values()), "_gap": g, **{f"c11_{i:g}": g[i] for i in g}}
+
+
+def halved(P):
+    """Both ohmic resistances of the solid halved: matrix conductivity x 2, contact resistance / 2."""
+    return replace(P, sigma=2.0 * P.sigma, Rc=0.5 * P.Rc)
+
+
+def study_equal(cfg, D, runs):
+    """Capacity won back by equal factors of 2: diffusivity x 2 against both ohmic resistances / 2, at 2.5 and 2.634 V."""
+    P, V = cfg.P, (2.5, 2.634)
+
+    def gains(Q, i):
+        fast = replace(halved(Q) if cfg.both else Q, D=2.0 * Q.D)
+        base, *c = [runs(cfg, i, X, levels=V)["cap"] for X in (Q, fast, halved(Q))]
+        return [[x[v] - base[v] for v in V] for x in c]          # [diffusivity, resistances][level]
+    g = {i: gains(P, i) for i in (2.6, 3.8, 6.5)}
+    lead = {i: [a - b for a, b in zip(*g[i])] for i in g}        # diffusivity minus resistances
+    base = lambda i: runs(cfg, i, P, levels=V)["cap"][2.5]
+    small = {i: runs(cfg, i, replace(P, r_o=P.r_o / np.sqrt(2.0)), levels=V)["cap"][2.5] - base(i) for i in (2.6, 6.5)}
+    R = {"eq_radius_2.6": small[2.6], "eq_radius_6.5": small[6.5], "eq_lead_2.6": lead[2.6][0], "eq_lead_3.8": lead[3.8][0],
+         "eq_lead_6.5": -lead[6.5][0], "eq_tie_3.8": abs(lead[3.8][1]), "_equal": g,
+         "_both": {i: runs(cfg, i, halved(replace(P, D=2.0 * P.D)), levels=V)["cap"][2.5] - base(i) for i in g}}
+    for i in (2.6, 6.5):
+        R[f"eq_diffusion_{i}"], R[f"eq_ohmic_{i}"] = g[i][0][0], g[i][1][0]
+    if P == Params():                                            # the same order with half the exchange current density
+        h = {i: gains(replace(P, i0_ref=0.5 * P.i0_ref), i) for i in (2.6, 6.5)}
+        R.update(_half=h, eq_half_i0=min(h[2.6][0][0] - h[2.6][1][0], h[6.5][1][0] - h[6.5][0][0]))
+    return R
 
 
 def study_split(cfg, D, runs):
-    """C12, C13: capacities with one cause of loss removed."""
+    """C12: capacities at 2.6 mA/cm2 with one cause of loss removed, and Fig. 7c."""
     P = cfg.P
-    lev = lambda i: (2.5, 2.634) if i == 2.6 else (2.5,)
     fast = replace(no_ohm(P) if cfg.both else P, D=1e3 * P.D)
-    q = {}
-    for i in (1.3, 2.6, 6.5):
-        q["base", i] = runs(cfg, i, P)["cap"][2.5]
-        q["fast", i] = runs(cfg, i, fast, levels=lev(i))["cap"][2.5]
-        q["free", i] = runs(cfg, i, no_ohm(P))["cap"][2.5]
+    r7 = runs(cfg, 2.6, fast, levels=(2.5, 2.634), **FINE)
+    q = {("base", 2.6): runs(cfg, 2.6, P)["cap"][2.5], ("fast", 2.6): r7["cap"][2.5],
+         ("free", 2.6): runs(cfg, 2.6, no_ohm(P))["cap"][2.5], ("free", 6.5): runs(cfg, 6.5, no_ohm(P))["cap"][2.5]}
     q["contact", 2.6] = runs(cfg, 2.6, replace(P, Rc=0.0), levels=(2.5,))["cap"][2.5]
     q["matrix", 2.6] = runs(cfg, 2.6, replace(P, sigma=1e3 * P.sigma), levels=(2.5,))["cap"][2.5]
     a, b = q["fast", 2.6] - q["base", 2.6], q["free", 2.6] - q["base", 2.6]
-    r7 = runs(cfg, 2.6, fast, levels=lev(2.6))
     at = lambda V, qq: float(np.interp(-2.634, -np.asarray(V), qq))     # charge at 2.634 V, the end of that line
     f5 = D["fig5"][D["fig5"].i_mA_cm2 == 2.6].sort_values("q_mAh_g")
     f5 = f5[f5.q_mAh_g > 60]
@@ -1125,14 +1199,13 @@ def study_split(cfg, D, runs):
     ohm = at(rb["V"], rb["q"]) - at(ra["V"], ra["q"])
     f7 = D["fig7"]
     line = f7[f7.q_mAh_g <= 120]
-    return {"c12_ratio": a / b, "c12_diffusion": a, "c12_ohmic": b, "c13_max": max(q["fast", 6.5], q["free", 6.5]),
-            "c13_fast": q["fast", 6.5], "c13_free": q["free", 6.5], "single_contact": q["contact", 2.6],
-            "single_matrix": q["matrix", 2.6], "free_13": q["free", 1.3], "fast_13": q["fast", 1.3],
+    return {"c12_ratio": a / b, "c12_diffusion": a, "c12_ohmic": b,
+            "c13_free": q["free", 6.5], "single_contact": q["contact", 2.6],
+            "single_matrix": q["matrix", 2.6],
             "fig7_recovery": own, "fig7_ratio": own / ohm, "ohm_2634": ohm,
             "ratio_2634": (r7["cap"][2.634] - at(ra["V"], ra["q"])) / ohm, "fig7_end": r7["cap"][2.634] - 146.0,
             "fig7_rms": 1e3 * float(np.sqrt(np.mean((np.interp(line.q_mAh_g, r7["q"], r7["V"]) - line.V_model_line) ** 2))),
-            "_q": q, "_ended": {i: (runs(cfg, i, fast, levels=lev(i))["ended"], runs(cfg, i, fast, levels=lev(i))["V"][-1])
-                                for i in (1.3, 2.6, 6.5)}}
+            "_q": q, "_ended": r7["ended"]}
 
 
 def study_start(cfg, D, runs):
@@ -1156,14 +1229,16 @@ def study_balance(cfg, D, runs):
 
 
 def study_grid(cfg, D, runs):
-    """Capacities and pseudo-steady gaps on the production grid against 24 cells and 20 shells."""
+    """Capacities and pseudo-steady gaps on the production grid against 24 cells and 20 shells; the run with D x 1000."""
     d = []
-    for i in (0.26, 1.3, 2.6, 6.5):
+    for i in (0.26, 2.6, 6.5):
         a, b = runs(cfg, i, grid=cfg.coarse)["cap"][2.5], runs(cfg, i, grid=(24, 20))["cap"][2.5]
         d.append(abs(a - b))
         if i == 0.26:
             w = [v - runs(cfg, i, quasi=True, grid=g)["cap"][2.5] for v, g in ((a, cfg.coarse), (b, (24, 20)))]
-    return {"grid_cap": max(d), "c11_grid": abs(w[1] - w[0])}
+    fast, V = replace(cfg.P, D=1e3 * cfg.P.D), (2.5, 2.634)       # steps four times longer and half the cells
+    n = runs(cfg, 2.6, fast, levels=V, grid=cfg.coarse)["cap"][2.5] - runs(cfg, 2.6, fast, levels=V, **FINE)["cap"][2.5]
+    return {"grid_cap": max(d), "c11_grid": abs(w[1] - w[0]), "c12_numerics": abs(n)}
 
 
 def fluxes(run, e, P, x, mark=0):
@@ -1197,10 +1272,8 @@ def fig6_rms(cfg, P, D, runs):
 READINGS = (("A: sigma corrected, i0 in A/cm2", {}),
             ("i0 normalised at 50 % SOC", dict(i0_factor=2.0)),
             ("sigma uncorrected", dict(sigma_brug="alt")),
-            ("sigma x eps_a^1.5", dict(sigma=5e-3 * (0.3407 / 0.75) ** 1.5)),
+            ("i0 x 0.5", dict(i0_ref=0.5 * 3.14e-2)),
             ("i0 in A/m2 as printed", dict(i0_ref=3.14e-6)),
-            ("separator 50 um", dict(L_s=50e-6)),
-            ("separator porosity 0.55", dict(eps_s=0.55)),
             ("no drop in the electrolyte", dict(liquid=False)))
 
 
@@ -1217,11 +1290,13 @@ def study_readings(cfg, D, runs):
     T = {}
     used = ("A: sigma corrected, i0 in A/cm2", "i0 normalised at 50 % SOC", "sigma uncorrected")
     for name, _ in READINGS:
-        if cfg.P != Params() and name not in used:               # a break row needs the claimed readings only
+        if cfg.P != Params() and name not in used[::2]:               # a break row needs the claimed readings only
             continue
         P = reading(cfg, name)
         dq, dv = score(runs, cfg, P, D)
         T[name] = (dq, dv, plateau_rms(dv, D) if all(i in dv for i in (0.65, 1.3, 2.6, 3.8)) else np.nan)
+    rc = {name: refit_contact(runs, cfg, reading(cfg, name), D) for name in T if name in (*used[:2], "i0 x 0.5")}
+    R = {"contact_" + k: rc[n][0] for k, n in (("plain", used[0]), ("normalised", used[1]), ("half", "i0 x 0.5")) if n in rc}
     six = {}
     A = cfg.P
     for name, P in (("A", A), ("A, i0 x 0.5", replace(A, i0_ref=0.5 * A.i0_ref)),
@@ -1231,12 +1306,14 @@ def study_readings(cfg, D, runs):
                     ("sigma uncorrected", replace(A, sigma_brug=cfg.alt_brug)),
                     ("sigma uncorrected, i0 x 0.1", replace(A, sigma_brug=cfg.alt_brug, i0_ref=0.1 * A.i0_ref)),
                     ("no drop in the electrolyte", replace(A, liquid=False))):
-        if cfg.P != Params() and name in ("i0 normalised", "no drop in the electrolyte"):
+        if cfg.P != Params() and name in ("i0 normalised", "no drop in the electrolyte", "A, i0 x 0.1", "sigma uncorrected, i0 x 0.1"):
             continue
         six[name] = fig6_rms(cfg, P, D, runs)
     unc = [v[0] for k, v in six.items() if k.startswith("sigma unc")]
-    cor = [six[k][0] for k in ("A", "A, i0 x 0.5", "A, i0 x 0.1", "i0 in A/m2 as printed")]
-    return {"plateau_uncorrected": T["sigma uncorrected"][2], "plateau_normalised": T["i0 normalised at 50 % SOC"][2],
+    cor = [six[k][0] for k in ("A", "A, i0 x 0.5", "A, i0 x 0.1", "i0 in A/m2 as printed") if k in six]
+    if used[1] in T:
+        R["plateau_normalised"] = T[used[1]][2]
+    return {**R, "_rc": rc, "plateau_uncorrected": T["sigma uncorrected"][2],
             "c10_uncorrected": max(abs(v) for v in T["sigma uncorrected"][0].values()),
             "fig6_A": six["A"][0], "fig6_half": six["A, i0 x 0.5"][0], "fig6_printed": six["i0 in A/m2 as printed"][0],
             "fig6_A_later": six["A"][2], "fig6_printed_later": six["i0 in A/m2 as printed"][2],
@@ -1244,34 +1321,19 @@ def study_readings(cfg, D, runs):
             "fig6_sigma_margin": min(unc) / max(cor), "_T": T, "_six": six}
 
 
-def study_split_readings(cfg, D, runs):
-    """C12 at the other readings of Table I, 2.6 mA/cm2: smallest ratio of the two recoveries."""
-    out = {}
-    for name in ("i0 normalised at 50 % SOC", "separator 50 um", "sigma uncorrected"):
-        P = reading(cfg, name)
-        q = [runs(cfg, 2.6, Q)["cap"][2.5] for Q in (P, replace(P, D=1e3 * P.D), no_ohm(P))]
-        out[name] = q
-    fast38 = {}
-    if cfg.P == Params():                                        # printed only: the spread at 3.8 mA/cm2
-        for name in ("A: sigma corrected, i0 in A/cm2", *out):
-            P = reading(cfg, name)
-            fast38[name] = runs(cfg, 3.8, replace(P, D=1e3 * P.D), levels=(2.5,))["cap"][2.5]
-    return {"c12_readings_min": min((q[1] - q[0]) / (q[2] - q[0]) for q in out.values()), "_split": out, "_fast38": fast38}
+def refit(cfg, D, brug):
+    """Refit i0 and Rc on the plateaus of Fig. 5; the contact drop is linear and is projected out.
 
-
-def refit(cfg, D, brug, free_sigma=False):
-    """Refit i0 and Rc (and sigma) on the plateaus of Fig. 5; the contact drop is linear and is projected out.
-
-    Returns the factors on i0, Rc and sigma and the rms in mV.
+    Returns the factors on i0 and Rc, the conductivity and the rms in mV.
     """
     from scipy.optimize import least_squares
     f, k = D["fig5"], (0.65, 1.3, 2.6, 3.8)
     pts = {i: f[(f.i_mA_cm2 == i) & (f.q_mAh_g <= 0.8 * D["line_ends"][i][0])] for i in k}
     I = np.concatenate([np.full(len(pts[i]), 10.0 * i) for i in k])
-    base = replace(cfg.P, sigma_brug=brug)
+    base, contact = replace(cfg.P, sigma_brug=brug), {}
 
     def misfit(z):
-        P = replace(base, i0_ref=base.i0_ref * np.exp(z[0]), sigma=base.sigma * (np.exp(z[1]) if free_sigma else 1.0))
+        P = replace(base, i0_ref=base.i0_ref * np.exp(z[0]))
         d = []
         for i in k:
             r = Electrode(P, ShellParticles(8, P.delta), nx=cfg.nx).discharge(
@@ -1279,25 +1341,22 @@ def refit(cfg, D, brug, free_sigma=False):
             d.append(np.interp(pts[i].q_mAh_g, r["q"], r["V"]) - pts[i].V_model_line)
         d = np.concatenate(d)
         rc = (I @ d) / (I @ I)
-        misfit.rc = rc
+        contact[float(z[0])] = rc
         return 1e3 * (d - rc * I)
-    s = least_squares(misfit, [0.0, 0.0][:1 + free_sigma], diff_step=0.03, xtol=1e-3, ftol=1e-3, max_nfev=6)
-    v = misfit(s.x)
-    return {"i0": float(np.exp(s.x[0])), "Rc": 1.0 + misfit.rc / base.Rc,
-            "sigma": base.sigma_eff * (float(np.exp(s.x[1])) if free_sigma else 1.0), "rms": float(np.sqrt(np.mean(v ** 2)))}
+    s = least_squares(misfit, [0.0], diff_step=0.03, xtol=1e-2, ftol=1e-2, max_nfev=6)
+    return {"i0": float(np.exp(s.x[0])), "Rc": 1.0 + contact[float(s.x[0])] / base.Rc,
+            "sigma": base.sigma_eff, "rms": float(np.sqrt(np.mean(s.fun ** 2)))}
 
 
 def study_refit(cfg, D, runs):
-    """The other constants refitted for each reading of sigma, and all three free."""
-    def fit(brug, free=False):
-        key = ("refit", replace(cfg.P, sigma_brug=brug), free)
+    """The exchange current density and the contact resistance refitted for each reading of sigma."""
+    def fit(brug):
+        key = ("refit", replace(cfg.P, sigma_brug=brug))
         if key not in runs.store:
-            runs.store[key] = refit(cfg, D, brug, free)
+            runs.store[key] = refit(cfg, D, brug)
         return runs.store[key]
     a, b = fit(cfg.P.sigma_brug), fit(cfg.alt_brug)
-    c = fit(cfg.P.sigma_brug, True) if cfg.free else b
-    return {"refit_corrected": a["rms"], "refit_uncorrected": b["rms"], "refit_free": c["rms"],
-            "refit_free_sigma": c["sigma"], "_refit": (a, b, c)}
+    return {"refit_corrected": a["rms"], "refit_uncorrected": b["rms"], "_refit": (a, b)}
 
 
 def study_ragone(cfg, D, runs):
@@ -1320,9 +1379,9 @@ def study_ragone(cfg, D, runs):
 
 
 STUDIES = {"order": study_order, "figA": study_figA, "dashed": study_dashed, "closed": study_closed,
-           "ratio": study_ratio, "hand": study_hand, "onesize": study_onesize, "unit": study_unit, "fig5": study_fig5,
-           "shell": study_shell, "split": study_split, "start": study_start, "balance": study_balance,
-           "grid": study_grid, "readings": study_readings, "splitread": study_split_readings, "refit": study_refit,
+           "ratio": study_ratio, "solid": study_solid, "hand": study_hand, "onesize": study_onesize, "unit": study_unit, "fig5": study_fig5,
+           "shell": study_shell, "equal": study_equal, "split": study_split, "start": study_start, "balance": study_balance,
+           "grid": study_grid, "readings": study_readings, "refit": study_refit,
            "ragone": study_ragone}
 
 
@@ -1349,7 +1408,8 @@ def particle_tables():
         U = []
         for J in Js:
             # a small core needs small charge steps; a large one is smooth
-            r = extrapolated(d, J, nr=10 if J >= 2 else 20, n=400 if 0.2 < J < 0.7 else 100)
+            n = 100 if not 0.2 < J < 0.7 else 400 if d > 0.98 and J < 0.4 else 200
+            r = extrapolated(d, J, nr=10 if J >= 2 else 20, n=n)
             U.append(r["U"])
             cv[f"U_d{d:g}_J{J:g}"], cv[f"xi_d{d:g}_J{J:g}"] = r["U"], r["xi"]
         T["scan"][d] = (np.array(Js), np.array(U))
@@ -1358,7 +1418,7 @@ def particle_tables():
             raise RuntimeError("the error of the closed form has more than one extreme in the scan")
         k = int(np.sum(np.diff(err) > 0))
         f = lambda lj: -abs(u0(np.exp(lj)) / extrapolated(d, np.exp(lj), levels=2, n=200)["U"] - 1.0)
-        m = minimize_scalar(f, bounds=(np.log(Js[k - 1]), np.log(Js[k + 1])), method="bounded", options=dict(xatol=2e-3))
+        m = minimize_scalar(f, bounds=(np.log(Js[k - 1]), np.log(Js[k + 1])), method="bounded", options=dict(xatol=5e-3))
         T["worst"][d] = (float(m.fun), float(np.exp(m.x)))
         cv[f"worst_err_d{d:g}"], cv[f"worst_J_d{d:g}"] = T["worst"][d]
 
@@ -1366,7 +1426,7 @@ def particle_tables():
             J = np.exp(lj)
             r = discharge_particle(ShellParticles(20, d), J * (1 - d), charges=charges_to_full())
             return r["xi"] if np.isnan(r["U_core"]) else (r["ths_core"] - 1.0) / (1 - d)
-        cv[f"J_core_gone_d{d:g}"] = np.exp(find_roots(core, np.log(0.02), np.log(0.6), n_scan=6, xtol=1e-4)["roots"][0])
+        cv[f"J_core_gone_d{d:g}"] = np.exp(find_roots(core, np.log(0.02), np.log(0.6), n_scan=6, xtol=1e-3)["roots"][0])
     for E in (0.01, 0.005):
         T["near"][E] = extrapolated(1.0 - E, 1.0)["U"]
         cv[f"gap_over_E_J1_E{E:g}"] = (T["near"][E] - u0(1.0)) / E

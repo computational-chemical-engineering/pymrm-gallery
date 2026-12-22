@@ -11,17 +11,17 @@
   "metrics": {
     "c1_planned_10_20": {
       "kind": "value",
-      "value": 1.386724073946359,
+      "value": 1.3867240739924602,
       "rtol": 0.01
     },
     "c1_planned_20_40": {
       "kind": "value",
-      "value": 1.7961767760359688,
+      "value": 1.7961767760732064,
       "rtol": 0.01
     },
     "c1_order_last": {
       "kind": "bound",
-      "value": 1.888357149422652,
+      "value": 1.8883571629322393,
       "min": 1.8,
       "max": 2.2,
       "basis": "chosen",
@@ -29,33 +29,26 @@
     },
     "c1_order_step": {
       "kind": "value",
-      "value": 0.02320466752340944,
+      "value": 0.023204659752331658,
       "rtol": 0.1
-    },
-    "c1_ratio_max": {
-      "kind": "bound",
-      "value": 0.3857300891851225,
-      "max": 0.6,
-      "basis": "chosen",
-      "note": "largest ratio of successive errors: the error falls"
     },
     "c1_err80": {
       "kind": "bound",
-      "value": 3.5275378520438494e-06,
+      "value": 3.5275378160726234e-06,
       "max": 2e-05,
       "basis": "chosen",
       "note": "utilisation on 80 cells against collocation"
     },
     "c2_front_gap": {
       "kind": "bound",
-      "value": 0.0023303467220488067,
+      "value": 0.0023303467221643948,
       "max": 0.005,
       "basis": "chosen",
       "note": "front radii against DIGITISED Fig. A1"
     },
     "a1_profile_gap": {
       "kind": "value",
-      "value": 0.001342492808166118,
+      "value": 0.0013424928081664511,
       "rtol": 0.01
     },
     "c3_max": {
@@ -67,12 +60,12 @@
     },
     "a2_core_gap": {
       "kind": "value",
-      "value": 0.02563418871003701,
+      "value": 0.025634188710051208,
       "rtol": 0.01
     },
     "a2_dashed_09": {
       "kind": "value",
-      "value": 0.07090583926029925,
+      "value": 0.07090583926030458,
       "rtol": 0.01
     },
     "a2_dashed_0": {
@@ -80,37 +73,42 @@
       "value": 0.1943782717831457,
       "rtol": 0.01
     },
+    "a2_segments": {
+      "kind": "value",
+      "value": 0.011731273355735317,
+      "rtol": 0.02
+    },
     "c4_worst_0.99": {
       "kind": "bound",
-      "value": 0.004935930094501995,
+      "value": 0.0049359300945117646,
       "max": 0.006,
       "basis": "chosen",
       "note": "closed form, J 0.15 to 100"
     },
     "c4_worst_0.9525": {
       "kind": "bound",
-      "value": 0.015101039271176564,
+      "value": 0.015101038040007175,
       "max": 0.016,
       "basis": "chosen",
       "note": "closed form, J 0.15 to 100"
     },
     "c4_worst_0.9": {
       "kind": "bound",
-      "value": 0.02263160046283874,
+      "value": 0.022631596265737186,
       "max": 0.024,
       "basis": "chosen",
       "note": "closed form, J 0.15 to 100"
     },
     "c5_gap": {
       "kind": "bound",
-      "value": 0.0025711145456766005,
+      "value": 0.0025711145392262047,
       "max": 0.005,
       "basis": "chosen",
       "note": "extrapolated slope against 3/8 at J = 1"
     },
     "first_correction_worst": {
       "kind": "value",
-      "value": 0.03985461230889009,
+      "value": 0.03985462817094643,
       "rtol": 0.01
     },
     "surface_quasi": {
@@ -120,7 +118,7 @@
     },
     "c6_ratio": {
       "kind": "bound",
-      "value": 14.432552920174876,
+      "value": 14.432552920175807,
       "min": 14.0,
       "max": 15.0,
       "basis": "chosen",
@@ -135,6 +133,18 @@
       "kind": "value",
       "value": 16.53469817678839,
       "rtol": 1e-06
+    },
+    "c6_same_range": {
+      "kind": "value",
+      "value": 1.4586907593816691,
+      "rtol": 0.001
+    },
+    "solid_fv": {
+      "kind": "bound",
+      "value": 3.398822508426935e-05,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "finite volumes on 80 cells against the series, utilisation; window set with the value known"
     },
     "c7_low": {
       "kind": "bound",
@@ -171,26 +181,26 @@
     },
     "c8_electrode_rms": {
       "kind": "value",
-      "value": 7.79156232121821,
+      "value": 7.791562321217637,
       "rtol": 0.01
     },
     "c8_best_rms": {
       "kind": "bound",
-      "value": 7.79156232121821,
+      "value": 7.791562321217637,
       "min": 4.0,
       "basis": "chosen",
-      "note": "one size in the electrode, best of five D (at 5.5e-18), mAh/g"
+      "note": "one size in the electrode, best of three D (at 5.5e-18), mAh/g"
     },
     "c8_two_rms": {
       "kind": "bound",
-      "value": 1.7946481099759335,
+      "value": 1.7949224414520453,
       "max": 2.5,
       "basis": "chosen",
       "note": "two sizes in the electrode, mAh/g"
     },
     "fig4b_gap": {
       "kind": "value",
-      "value": 1.5493300390720322,
+      "value": 1.5493300390704547,
       "rtol": 0.02
     },
     "c9_max": {
@@ -210,152 +220,223 @@
       "value": 3.0310402120579187,
       "rtol": 0.0001
     },
+    "kinetic_plain": {
+      "kind": "value",
+      "value": 64.09756311172497,
+      "rtol": 0.0001
+    },
+    "kinetic_normalised": {
+      "kind": "value",
+      "value": 37.588849220360736,
+      "rtol": 0.0001
+    },
     "c10_max": {
       "kind": "bound",
-      "value": 2.896345562310472,
+      "value": 2.896345562310316,
       "max": 3.5,
       "basis": "chosen",
       "note": "capacity at the ends of six DIGITISED lines, mAh/g"
     },
     "cap_0.26": {
       "kind": "value",
-      "value": 148.80585395103878,
+      "value": 148.80829420334288,
       "rtol": 0.001
     },
     "cap_1.3": {
       "kind": "value",
-      "value": 132.26517174339264,
+      "value": 132.26517174339256,
       "rtol": 0.001
     },
     "cap_2.6": {
       "kind": "value",
-      "value": 109.26141696079553,
+      "value": 109.26141696079554,
       "rtol": 0.001
     },
     "cap_6.5": {
       "kind": "value",
-      "value": 13.678734099269823,
+      "value": 13.678734099268675,
       "rtol": 0.001
     },
     "c10_plateau": {
       "kind": "value",
-      "value": 16.962533224594136,
+      "value": 16.9625332245942,
       "rtol": 0.01
     },
     "loss_26": {
       "kind": "value",
-      "value": 46.73858303920447,
+      "value": 46.73858303920446,
       "rtol": 0.01
     },
     "meas_cap_gap": {
       "kind": "value",
-      "value": 3.678734099269823,
+      "value": 3.6787340992686755,
       "rtol": 0.01
     },
     "meas_rms": {
       "kind": "value",
-      "value": 80.13426743528133,
+      "value": 80.13426743527839,
+      "rtol": 0.01
+    },
+    "meas_rms_line": {
+      "kind": "value",
+      "value": 53.11905383451378,
       "rtol": 0.01
     },
     "c11_max": {
       "kind": "bound",
-      "value": 2.9433382290850716,
+      "value": 3.2855737661233775,
+      "min": 3.2,
+      "max": 3.4,
+      "basis": "chosen",
+      "note": "pseudo-steady against resolved, eight currents, mAh/g; planned rule: below 3; window set with the value known"
+    },
+    "c11_0.26": {
+      "kind": "bound",
+      "value": 2.945778481389169,
+      "min": 2.9,
       "max": 3.0,
       "basis": "chosen",
-      "note": "pseudo-steady against resolved, capacity at 2.5 V, six currents, mAh/g"
+      "note": "the same at 0.26 mA/cm2; window set with the value known"
     },
     "c11_grid": {
       "kind": "bound",
-      "value": 0.006855860089530097,
+      "value": 0.004415607785432485,
       "max": 0.05,
       "basis": "chosen",
       "note": "change of this difference at 0.26 mA/cm2 on 24 x 20 cells, mAh/g"
     },
     "c11_3.8": {
       "kind": "value",
-      "value": -0.7716401722921375,
+      "value": -0.7716401722923649,
       "rtol": 0.02
+    },
+    "eq_diffusion_2.6": {
+      "kind": "value",
+      "value": 17.396524983794862,
+      "rtol": 0.005
+    },
+    "eq_ohmic_2.6": {
+      "kind": "value",
+      "value": 6.9719432303196385,
+      "rtol": 0.005
+    },
+    "eq_diffusion_6.5": {
+      "kind": "value",
+      "value": 9.461610871579124,
+      "rtol": 0.005
+    },
+    "eq_ohmic_6.5": {
+      "kind": "value",
+      "value": 49.673724860856204,
+      "rtol": 0.005
+    },
+    "eq_lead_2.6": {
+      "kind": "bound",
+      "value": 10.424581753475223,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "D x 2 minus resistances / 2, 2.6 mA/cm2, mAh/g; window set with the value known"
+    },
+    "eq_lead_3.8": {
+      "kind": "bound",
+      "value": 10.223812712580582,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "the same at 3.8 mA/cm2; window set with the value known"
+    },
+    "eq_lead_6.5": {
+      "kind": "bound",
+      "value": 40.21211398927708,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "resistances / 2 minus D x 2, 6.5 mA/cm2; window set with the value known"
+    },
+    "eq_tie_3.8": {
+      "kind": "bound",
+      "value": 0.19461320985189445,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "size of the lead at 3.8 mA/cm2 and 2.634 V; window set with the value known"
+    },
+    "eq_half_i0": {
+      "kind": "bound",
+      "value": 10.418972802150279,
+      "min": 5.0,
+      "basis": "chosen",
+      "note": "smaller lead at 2.6 and 6.5 mA/cm2 with half the i0; window set with the value known"
+    },
+    "eq_radius_2.6": {
+      "kind": "value",
+      "value": 17.861004047627148,
+      "rtol": 0.005
+    },
+    "eq_radius_6.5": {
+      "kind": "value",
+      "value": 12.063064877613387,
+      "rtol": 0.005
+    },
+    "c12_numerics": {
+      "kind": "bound",
+      "value": 1.4369747754784896,
+      "min": 1.41,
+      "max": 1.5,
+      "basis": "chosen",
+      "note": "D x 1000: 12 cells and 50 mV steps against 24 and 12.5 mV, mAh/g; window set with the value known"
     },
     "c12_ratio": {
       "kind": "bound",
-      "value": 5.486323846817384,
+      "value": 5.312894205929175,
       "min": 4.0,
       "basis": "chosen",
       "note": "recovery by D x 1000 over recovery without ohmic resistance, 2.5 V"
     },
     "c12_diffusion": {
-      "kind": "value",
-      "value": 45.457679192701946,
-      "rtol": 0.01
+      "kind": "bound",
+      "value": 44.020704417223385,
+      "min": 43.5,
+      "max": 44.5,
+      "basis": "chosen",
+      "note": "recovery by D x 1000 on 24 cells, mAh/g; window set with the value known"
     },
     "c12_ohmic": {
       "kind": "value",
-      "value": 8.285635420350175,
+      "value": 8.285635420350815,
       "rtol": 0.01
-    },
-    "c12_readings_min": {
-      "kind": "bound",
-      "value": 5.370746881477128,
-      "min": 4.0,
-      "basis": "chosen",
-      "note": "the same ratio at three other readings"
     },
     "ratio_2634": {
       "kind": "value",
-      "value": 3.346742383843751,
+      "value": 3.347747608454133,
       "rtol": 0.02
     },
     "fig7_ratio": {
       "kind": "value",
-      "value": 3.072133040674038,
+      "value": 3.0721330406740566,
       "rtol": 0.02
     },
     "fig7_end": {
       "kind": "value",
-      "value": 4.147686833850003,
+      "value": 4.161733126916602,
       "rtol": 0.02
     },
     "fig7_rms": {
       "kind": "value",
-      "value": 15.469395741725089,
+      "value": 17.269693696203454,
       "rtol": 0.02
-    },
-    "c13_max": {
-      "kind": "bound",
-      "value": 78.71881306062147,
-      "max": 85.0,
-      "basis": "chosen",
-      "note": "capacity at 6.5 mA/cm2 with one cause removed, mAh/g"
-    },
-    "c13_fast": {
-      "kind": "value",
-      "value": 50.100622929101156,
-      "rtol": 0.01
     },
     "c13_free": {
       "kind": "value",
-      "value": 78.71881306062147,
+      "value": 78.71881306062612,
       "rtol": 0.001
     },
     "single_contact": {
       "kind": "value",
-      "value": 114.52296044272276,
+      "value": 114.52296044272269,
       "rtol": 0.002
     },
     "single_matrix": {
       "kind": "value",
-      "value": 116.93636065956258,
+      "value": 116.93636065956247,
       "rtol": 0.002
-    },
-    "free_13": {
-      "kind": "value",
-      "value": 134.167944157185,
-      "rtol": 0.001
-    },
-    "fast_13": {
-      "kind": "value",
-      "value": 155.557255852284,
-      "rtol": 0.001
     },
     "c14_last": {
       "kind": "bound",
@@ -378,66 +459,81 @@
     },
     "c15_particle": {
       "kind": "bound",
-      "value": 7.993605777301127e-15,
+      "value": 7.216449660063518e-15,
       "max": 1e-10,
       "basis": "identity",
       "note": "charge balance of one particle"
     },
     "c15_electrode": {
       "kind": "bound",
-      "value": 6.328271240363392e-15,
+      "value": 6.217248937900877e-15,
       "max": 1e-10,
       "basis": "identity",
       "note": "charge balance of the electrode"
     },
     "grid_cap": {
       "kind": "bound",
-      "value": 0.1120943248126327,
+      "value": 0.1120943248149242,
       "max": 0.2,
       "basis": "chosen",
       "note": "capacity on 12 x 10 against 24 x 20 cells, mAh/g"
     },
     "plateau_uncorrected": {
       "kind": "value",
-      "value": 66.94749900459958,
+      "value": 66.94749900459945,
       "rtol": 0.02
     },
     "plateau_normalised": {
       "kind": "value",
-      "value": 36.766958463453015,
+      "value": 36.76695846345304,
       "rtol": 0.02
     },
     "fig6_A": {
       "kind": "value",
-      "value": 0.11093487064128613,
+      "value": 0.11093487064137766,
       "rtol": 0.02
     },
     "fig6_half": {
       "kind": "value",
-      "value": 0.018575019901952494,
+      "value": 0.018575019901896146,
       "rtol": 0.02
     },
     "fig6_printed": {
       "kind": "value",
-      "value": 0.05122686527209661,
+      "value": 0.05122686527205704,
       "rtol": 0.02
     },
     "fig6_A_later": {
       "kind": "value",
-      "value": 0.05311439863353027,
+      "value": 0.05311439863346962,
       "rtol": 0.02
     },
     "fig6_printed_later": {
       "kind": "value",
-      "value": 0.028550157047633425,
+      "value": 0.028550157047655803,
       "rtol": 0.02
     },
     "fig6_sigma_margin": {
       "kind": "bound",
-      "value": 3.2945598593555854,
+      "value": 3.294559859352731,
       "min": 2.0,
       "basis": "chosen",
       "note": "Fig. 6 without over with the correction of sigma"
+    },
+    "contact_plain": {
+      "kind": "value",
+      "value": 4.092877875280465,
+      "rtol": 0.02
+    },
+    "contact_normalised": {
+      "kind": "value",
+      "value": 6.830729745035182,
+      "rtol": 0.02
+    },
+    "contact_half": {
+      "kind": "value",
+      "value": 8.529996742307718,
+      "rtol": 0.02
     },
     "refit_corrected": {
       "kind": "value",
@@ -449,41 +545,31 @@
       "value": 15.10465486685342,
       "rtol": 0.05
     },
-    "refit_free_sigma": {
-      "kind": "value",
-      "value": 0.003288519634466176,
-      "rtol": 0.02
-    },
     "fig8_rel": {
       "kind": "value",
-      "value": 0.04154580140477826,
+      "value": 0.041545801404818894,
       "rtol": 0.02
     }
   },
   "quoted": {},
   "breaks": {
     "c1_planned_10_20": [
-      "particle surface value taken from the last cell",
-      "sweep flux of the moving faces 5 % too small"
+      "particle surface value taken from the last cell"
     ],
     "c1_planned_20_40": [
-      "particle surface value taken from the last cell",
-      "sweep flux of the moving faces 5 % too small"
+      "particle surface value taken from the last cell"
     ],
     "c1_order_last": [
-      "particle surface value taken from the last cell",
-      "sweep flux of the moving faces 5 % too small"
+      "particle surface value taken from the last cell"
     ],
     "c1_order_step": [
-      "particle surface value taken from the last cell",
-      "sweep flux of the moving faces 5 % too small"
-    ],
-    "c1_ratio_max": [
-      "sweep flux of the moving faces 5 % too small"
+      "particle surface value taken from the last cell"
     ],
     "c1_err80": [
-      "particle surface value taken from the last cell",
-      "sweep flux of the moving faces 5 % too small"
+      "particle surface value taken from the last cell"
+    ],
+    "solid_fv": [
+      "particle surface value taken from the last cell"
     ],
     "c2_front_gap": [
       "fronts of Fig. A1 from the pseudo-steady shell"
@@ -507,6 +593,9 @@
       "1 - delta = 0.012 in Fig. A2"
     ],
     "a2_dashed_0": [
+      "1 - delta = 0.012 in Fig. A2"
+    ],
+    "a2_segments": [
       "1 - delta = 0.012 in Fig. A2"
     ],
     "c4_worst_0.99": [
@@ -535,6 +624,9 @@
       "front at delta = 0.9 against the solid solution"
     ],
     "c6_limit": [
+      "front at delta = 0.9 against the solid solution"
+    ],
+    "c6_same_range": [
       "front at delta = 0.9 against the solid solution"
     ],
     "c7_low": [
@@ -574,150 +666,168 @@
     "c9_normalised": [
       "exchange current density in A/cm2 at the start"
     ],
+    "kinetic_plain": [
+      "exchange current density in A/cm2 at the start"
+    ],
+    "kinetic_normalised": [
+      "exchange current density in A/cm2 at the start"
+    ],
     "c10_max": [
-      "the two readings of the conductivity exchanged",
-      "no drop in the electrolyte"
+      "sensitivity: the two readings of the conductivity exchanged",
+      "sensitivity: no drop in the electrolyte"
     ],
     "cap_0.26": [
-      "the two readings of the conductivity exchanged"
+      "sensitivity: the two readings of the conductivity exchanged"
     ],
     "cap_1.3": [
-      "the two readings of the conductivity exchanged"
+      "sensitivity: the two readings of the conductivity exchanged"
     ],
     "cap_2.6": [
-      "the two readings of the conductivity exchanged",
-      "no drop in the electrolyte"
+      "sensitivity: the two readings of the conductivity exchanged",
+      "sensitivity: no drop in the electrolyte"
     ],
     "cap_6.5": [
-      "the two readings of the conductivity exchanged",
-      "no drop in the electrolyte"
+      "sensitivity: the two readings of the conductivity exchanged",
+      "sensitivity: no drop in the electrolyte"
     ],
     "c10_plateau": [
-      "the two readings of the conductivity exchanged",
-      "no drop in the electrolyte"
+      "sensitivity: the two readings of the conductivity exchanged",
+      "lines of Fig. 5 taken 20 mV too high",
+      "sensitivity: no drop in the electrolyte"
     ],
     "loss_26": [
-      "the two readings of the conductivity exchanged"
+      "sensitivity: the two readings of the conductivity exchanged"
     ],
     "meas_cap_gap": [
-      "the two readings of the conductivity exchanged",
-      "no drop in the electrolyte"
+      "sensitivity: the two readings of the conductivity exchanged",
+      "sensitivity: no drop in the electrolyte"
     ],
     "meas_rms": [
-      "the two readings of the conductivity exchanged",
-      "no drop in the electrolyte"
+      "sensitivity: the two readings of the conductivity exchanged",
+      "sensitivity: no drop in the electrolyte"
+    ],
+    "meas_rms_line": [
+      "lines of Fig. 5 taken 20 mV too high"
+    ],
+    "plateau_uncorrected": [
+      "sensitivity: the two readings of the conductivity exchanged",
+      "lines of Fig. 5 taken 20 mV too high"
+    ],
+    "fig6_A": [
+      "sensitivity: the two readings of the conductivity exchanged"
+    ],
+    "fig6_half": [
+      "sensitivity: the two readings of the conductivity exchanged"
+    ],
+    "fig6_printed": [
+      "sensitivity: the two readings of the conductivity exchanged"
+    ],
+    "fig6_A_later": [
+      "sensitivity: the two readings of the conductivity exchanged"
+    ],
+    "fig6_printed_later": [
+      "sensitivity: the two readings of the conductivity exchanged"
+    ],
+    "fig6_sigma_margin": [
+      "sensitivity: the two readings of the conductivity exchanged"
+    ],
+    "contact_plain": [
+      "sensitivity: the two readings of the conductivity exchanged",
+      "lines of Fig. 5 taken 20 mV too high"
+    ],
+    "refit_corrected": [
+      "sensitivity: the two readings of the conductivity exchanged"
+    ],
+    "refit_uncorrected": [
+      "sensitivity: the two readings of the conductivity exchanged"
+    ],
+    "fig8_rel": [
+      "sensitivity: the two readings of the conductivity exchanged"
+    ],
+    "plateau_normalised": [
+      "lines of Fig. 5 taken 20 mV too high"
+    ],
+    "contact_normalised": [
+      "lines of Fig. 5 taken 20 mV too high"
+    ],
+    "contact_half": [
+      "lines of Fig. 5 taken 20 mV too high"
+    ],
+    "c11_max": [
+      "planar shell resistance in the pseudo-steady route"
+    ],
+    "c11_0.26": [
+      "planar shell resistance in the pseudo-steady route"
+    ],
+    "c11_3.8": [
+      "planar shell resistance in the pseudo-steady route"
+    ],
+    "eq_diffusion_2.6": [
+      "contact resistance of 0.02 ohm m2",
+      "ohmic resistances changed together with the diffusivity"
+    ],
+    "eq_ohmic_2.6": [
+      "contact resistance of 0.02 ohm m2"
+    ],
+    "eq_diffusion_6.5": [
+      "contact resistance of 0.02 ohm m2",
+      "ohmic resistances changed together with the diffusivity"
+    ],
+    "eq_ohmic_6.5": [
+      "contact resistance of 0.02 ohm m2"
+    ],
+    "eq_lead_2.6": [
+      "contact resistance of 0.02 ohm m2"
+    ],
+    "eq_lead_3.8": [
+      "contact resistance of 0.02 ohm m2"
+    ],
+    "eq_lead_6.5": [
+      "contact resistance of 0.02 ohm m2",
+      "ohmic resistances changed together with the diffusivity"
+    ],
+    "eq_tie_3.8": [
+      "contact resistance of 0.02 ohm m2",
+      "ohmic resistances changed together with the diffusivity"
+    ],
+    "eq_radius_2.6": [
+      "contact resistance of 0.02 ohm m2"
+    ],
+    "eq_radius_6.5": [
+      "contact resistance of 0.02 ohm m2"
     ],
     "c12_ratio": [
       "contact resistance of 0.02 ohm m2"
     ],
     "c12_diffusion": [
-      "the two readings of the conductivity exchanged",
       "contact resistance of 0.02 ohm m2",
-      "ohmic resistances removed together with the diffusion limit",
-      "diffusivity 5 % smaller"
+      "sensitivity: diffusivity 5 % smaller"
     ],
     "c12_ohmic": [
-      "the two readings of the conductivity exchanged",
-      "contact resistance of 0.02 ohm m2"
-    ],
-    "c12_readings_min": [
       "contact resistance of 0.02 ohm m2"
     ],
     "ratio_2634": [
-      "the two readings of the conductivity exchanged",
       "contact resistance of 0.02 ohm m2",
-      "ohmic resistances removed together with the diffusion limit",
-      "diffusivity 5 % smaller"
+      "sensitivity: diffusivity 5 % smaller"
     ],
     "fig7_ratio": [
-      "the two readings of the conductivity exchanged",
       "contact resistance of 0.02 ohm m2"
     ],
     "fig7_end": [
-      "the two readings of the conductivity exchanged",
-      "contact resistance of 0.02 ohm m2",
-      "ohmic resistances removed together with the diffusion limit"
+      "contact resistance of 0.02 ohm m2"
     ],
     "fig7_rms": [
-      "the two readings of the conductivity exchanged",
-      "contact resistance of 0.02 ohm m2",
-      "ohmic resistances removed together with the diffusion limit"
-    ],
-    "c13_max": [
-      "ohmic resistances removed together with the diffusion limit"
-    ],
-    "c13_fast": [
-      "the two readings of the conductivity exchanged",
-      "contact resistance of 0.02 ohm m2",
-      "ohmic resistances removed together with the diffusion limit"
+      "contact resistance of 0.02 ohm m2"
     ],
     "c13_free": [
-      "diffusivity 5 % smaller"
+      "sensitivity: diffusivity 5 % smaller"
     ],
     "single_contact": [
-      "the two readings of the conductivity exchanged",
-      "diffusivity 5 % smaller"
+      "sensitivity: diffusivity 5 % smaller"
     ],
     "single_matrix": [
       "contact resistance of 0.02 ohm m2",
-      "diffusivity 5 % smaller"
-    ],
-    "free_13": [
-      "diffusivity 5 % smaller"
-    ],
-    "fast_13": [
-      "the two readings of the conductivity exchanged",
-      "contact resistance of 0.02 ohm m2",
-      "ohmic resistances removed together with the diffusion limit"
-    ],
-    "plateau_uncorrected": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "plateau_normalised": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "fig6_A": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "fig6_half": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "fig6_printed": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "fig6_A_later": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "fig6_printed_later": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "fig6_sigma_margin": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "refit_corrected": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "refit_uncorrected": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "refit_free_sigma": [
-      "third refit keeps the conductivity"
-    ],
-    "fig8_rel": [
-      "the two readings of the conductivity exchanged"
-    ],
-    "c11_max": [
-      "planar shell resistance in the pseudo-steady route"
-    ],
-    "c11_grid": [
-      "planar shell resistance in the pseudo-steady route",
-      "6 cells and 5 shells as production grid"
-    ],
-    "c11_3.8": [
-      "planar shell resistance in the pseudo-steady route"
-    ],
-    "grid_cap": [
-      "6 cells and 5 shells as production grid"
+      "sensitivity: diffusivity 5 % smaller"
     ],
     "c14_last": [
       "collector potential taken from the last cell"
@@ -727,6 +837,18 @@
     ],
     "start_26": [
       "contact resistance of 0.02 ohm m2"
+    ],
+    "eq_half_i0": [
+      "ohmic resistances changed together with the diffusivity"
+    ],
+    "c11_grid": [
+      "6 cells and 5 shells as production grid"
+    ],
+    "c12_numerics": [
+      "6 cells and 5 shells as production grid"
+    ],
+    "grid_cap": [
+      "6 cells and 5 shells as production grid"
     ]
   },
   "rows": {

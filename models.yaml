@@ -7751,14 +7751,14 @@ models:
 
   - id: J3.31
     slug: lifepo4-shrinking-core-electrode
-    title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and what its moving front costs"
+    title: "Srinivasan and Newman (2004): a LiFePO4 electrode with a shrinking core, and which loss to reduce first"
     description: >
-      The porous LiFePO4 electrode with a moving phase boundary in every particle, rebuilt from the paper. The page shows
-      that the dimensionless current and the phase boundary act as one group, gives a closed form for the charge a
-      particle takes up at constant current, measures what the pseudo-steady shell changes in the whole electrode at the
-      paper's six currents, compares the front with a solid solution of equal diffusivity, and separates the capacity
-      lost to the front from the capacity lost to the ohmic resistances. It also reads the unit of the exchange current
-      density and the correction of the matrix conductivity from the paper's own figures.
+      The porous LiFePO4 electrode with a moving phase boundary in every particle, rebuilt from the paper. The page compares
+      what a faster diffusion and a smaller ohmic resistance each win back, by equal factors at three currents, and shows
+      where the order reverses. It checks the known closed form for one particle with a pseudo-steady shell against the
+      resolved front, measures what this shell changes in the capacity of the whole electrode, and compares the front with a
+      solid solution of equal diffusivity. It also reads the unit of the exchange current density and the correction of the
+      matrix conductivity from the paper's own figures.
     section: J
     status: planned
     tier: T1
@@ -7773,7 +7773,7 @@ models:
     predicts:
       - utilisation and core radius of a particle with a moving phase boundary at constant current
       - discharge curves and capacity of the electrode at six currents, with the resolved front and the pseudo-steady shell
-      - capacity recovered when the diffusion limit or the ohmic resistances are removed
+      - capacity won back when the diffusivity is doubled or the ohmic resistances are halved
     pymrm_api: [construct_grad, construct_div, construct_boundary_value_matrices, BlockLayout, newton, checks.find_roots, checks.check_jacobian]
     data: {tier: 4, method: digitised, status: partial, note: "model lines of Figs. A1, A2, 4b, 5, 6, 7c and 8 and measured points of Fig. 5, digitised"}
     note: >

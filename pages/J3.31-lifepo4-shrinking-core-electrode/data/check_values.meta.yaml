@@ -8,7 +8,8 @@ source:
   container: "Journal of The Electrochemical Society 151(10), A1517-A1529"
   doi: 10.1149/1.1785012
   access: >
-    The equations are Eqs. 2-11 and A-1 to A-4 of the paper; the closed forms are the page's own. The values are
+    The equations are Eqs. 2-11 and A-1 to A-4 of the paper; the closed form for the pseudo-steady shell is that of
+    Subramanian, Ploehn and White (2000), its first correction is the page's own. The values are
     computed from these equations by a second route, not read from the paper.
   licence: "computed values (no text, figure or page image reproduced)"
 acquisition:
