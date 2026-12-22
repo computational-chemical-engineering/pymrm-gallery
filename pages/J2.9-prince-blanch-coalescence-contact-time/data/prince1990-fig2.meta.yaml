@@ -1,0 +1,31 @@
+dataset_id: prince1990-fig2
+title: 'Fig. 2 of Prince and Blanch (1990): projected bubble size distribution'
+status: complete
+source:
+  authors:
+  - Prince, M. J.
+  - Blanch, H. W.
+  year: 1990
+  title: Bubble coalescence and break-up in air-sparged bubble columns
+  container: AIChE Journal 36(10), 1485-1499
+  doi: 10.1002/aic.690361004
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 2, journal page 1491 (PDF page 7)
+  tool: poppler pdftoppm 300 ppi (native 1-bit scan) + digitise_prince.py (numpy, pillow)
+  procedure: 'Axes from straight lines through the printed tick marks. Centre of the top line of each bar.'
+  resolution: 'native 300 ppi scan; see estimated_error'
+  operator: 'Claude Opus 5.6 (assisted), plan agent; the script digitise_prince.py is kept outside the repository'
+  date: '2026-12-22'
+  estimated_error: '+-0.001 (2 px)'
+  completeness: 'all eight bars; they sum to 1.000'
+conditions: 'MODEL (Monte Carlo) result with the same parameters as Fig. 1 (p. 1491).'
+columns:
+- name: V_cm3
+  unit: cm3
+  description: 'class centre'
+- name: fraction
+  unit: '-'
+  description: 'number fraction'
