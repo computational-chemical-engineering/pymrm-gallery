@@ -1,0 +1,54 @@
+dataset_id: stansch1997-fig4
+title: 'Fig. 4 of Stansch et al. (1997): products of ethylene and steam without oxygen'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Stansch, Z.
+  - Mleczko, L.
+  - Baerns, M.
+  year: 1997
+  title: Comprehensive Kinetics of Oxidative Coupling of Methane over the La2O3/CaO Catalyst
+  container: Industrial & Engineering Chemistry Research 36(7), 2568-2579
+  doi: 10.1021/ie960562k
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: native 300 ppi bitmap of the figure
+  figure: Fig. 4, journal page 2571 (PDF page 4)
+  tool: poppler pdfimages + the planner's digitise script (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/c215_data/),
+    not in the repository
+  procedure: Bar edges against the axis (157.9 px per %), rounded to 0.1 %.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 0.05 %
+  completeness: 5 rows. Stacked bars, order from the bottom C2H6, C3H6, CO2, CO (hatching against the legend). No
+    bar at 800 C, 500 kg s/m3. The carbon basis of the yields (axis X_C) is not printed.
+conditions: 6.8 % C2H4, 25 % H2O, 68.2 % CH4.
+columns:
+- name: contact_time_kg_s_m3
+  unit: kg s/m3
+  description: contact time
+- name: T_C
+  unit: C
+  description: temperature
+- name: Y_C2H6_pct
+  unit: '%'
+  description: yield of C2H6
+- name: Y_C3H6_pct
+  unit: '%'
+  description: yield of C3H6
+- name: Y_CO2_pct
+  unit: '%'
+  description: yield of CO2
+- name: Y_CO_pct
+  unit: '%'
+  description: yield of CO
+use: 'DIGITISED READING: test of steam reforming, step 8 (R5). The constants of the rate set were fitted by the
+  authors to these runs.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

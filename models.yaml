@@ -4499,6 +4499,34 @@ models:
     page: pages/C2.13-voltz-co-propylene-oxidation/
     related: [I1.2, C1.1, C2.1, C2.10]
 
+  - id: C2.15
+    slug: stansch-oxidative-coupling-methane
+    title: "Stansch, Mleczko and Baerns (1997): what limits the C2 yield in oxidative coupling of methane, and which printed rates to use"
+    description: >
+      The ten-step kinetics of oxidative coupling of methane over La2O3/CaO in a nine-species plug flow
+      where oxygen runs out at a finite contact time. In this rate set the C2 yield is capped mostly by the
+      direct oxidation of methane below about 814 degrees C and by the oxidation of ethane and ethylene
+      above it. Three of the five rate ratios that the paper quotes at one complete state do not follow from
+      its Table 3 as printed; the measured runs side with the table, which gives the ethane at 830 degrees C
+      within the paper's own average error but the ethylene 41 % too low.
+    section: C
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S2]
+    phases: [gas-solid]
+    reference:
+      authors: ["Stansch, Z.", "Mleczko, L.", "Baerns, M."]
+      year: 1997
+      container: "Industrial & Engineering Chemistry Research 36(7), 2568-2579"
+      doi: 10.1021/ie960562k
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, observed_orders, find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Table 3 and the ratios typed from the page images; Figs. 2 to 7 (Fig. 5 at 700 C only) and part of 9c digitised; the 135 runs are not tabulated"}
+    note: >
+      Tables and equations read from the page images. The exponent of the CO2 term in Eq. 13, the total pressure, the
+      temperature profiles and the gas volume of the runs are not printed; the page's choices are labelled.
+    related: [C2.11, C2.13, C2.10, C2.8, D3.5, D3.8]
+
   - id: C2.8
     slug: sundaram-froment-thermal-cracking
     title: "Sundaram and Froment (1977): steam cracking, does the superposed mixture scheme follow from the single-feed fits?"

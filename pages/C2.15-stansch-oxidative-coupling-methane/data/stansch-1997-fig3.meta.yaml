@@ -1,0 +1,48 @@
+dataset_id: stansch1997-fig3
+title: 'Fig. 3 of Stansch et al. (1997): conversion of ethane without oxygen'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Stansch, Z.
+  - Mleczko, L.
+  - Baerns, M.
+  year: 1997
+  title: Comprehensive Kinetics of Oxidative Coupling of Methane over the La2O3/CaO Catalyst
+  container: Industrial & Engineering Chemistry Research 36(7), 2568-2579
+  doi: 10.1021/ie960562k
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: native 300 ppi bitmap of the figure
+  figure: Fig. 3, journal page 2571 (PDF page 4)
+  tool: poppler pdfimages + the planner's digitise script (numpy, scipy.ndimage), kept in the build notes (gallery-p-notes/c215_data/),
+    not in the repository
+  procedure: Marker centres from a morphological opening and connected components, scale from the tick marks, both
+    by script; series assigned by eye.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 0.5 %
+  completeness: 12 rows. The run depends on the gas volume, which is not printed, so it is shown and not scored.
+conditions: 5 % C2H6, 20 % H2O, rest N2, 1000 kg s/m3; gas volume of the bed not printed.
+columns:
+- name: quantity
+  unit: '-'
+  description: ethane conversion or ethylene yield
+- name: bed
+  unit: '-'
+  description: gas phase (quartz) or catalytic
+- name: T_C
+  unit: C
+  description: temperature
+- name: value_pct
+  unit: '%'
+  description: reading
+use: 'DIGITISED READING: context for the gas-phase step 7. The constants of the rate set were fitted by the authors
+  to these runs.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
