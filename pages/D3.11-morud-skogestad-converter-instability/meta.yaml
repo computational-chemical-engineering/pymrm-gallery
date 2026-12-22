@@ -36,7 +36,7 @@ origin_not_consulted:
     note: "Not consulted; the steady-state criterion is described as the paper describes it."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 108
+runtime_seconds: 112
 datasets:
   - morud1998-fig3-extrema.csv
   - morud1998-fig5.csv
@@ -53,13 +53,13 @@ validation:
 
 adds: >
   pymrm supplies one residual and its exact Jacobian (ConvFluxTVD, construct_convflux_upwind, construct_grad, construct_div) that
-  serves the steady state, both limits and the time step, with newton and checks.find_roots. scipy alone reproduces the numbers.
+  serves the steady state and both limits, and in the upwind cell scheme also the time step, with newton and checks.find_roots. scipy alone reproduces the numbers.
 
 agreement: >
-  With the printed dispersion the oscillation limit rounds to 173 bar against "about 172"; the rounding of the printed inputs alone covers more than
-  that difference. The seven printed numbers of the linear analysis follow within 1.5 units of their last digit from the ten-cell scheme
-  with the upstream composition in the rate, an inference. Two of five digitised troughs of Fig. 3 meet the 3 K window; the troughs are
-  known to be read too high. The values are printed on the page and checked by CI.
+  With the printed dispersion the oscillation limit is 172.8 <!-- claim: x1_hopf --> bar against "about 172"; the rounding of the printed
+  inputs covers the difference. The seven printed numbers of the linear analysis follow within 1.43 <!-- claim: c8_units --> units of their
+  last digit from the ten-cell scheme with the upstream composition in the rate and chosen constants, an inference. All
+  5 <!-- claim: c9_troughs_inside --> digitised late troughs of Fig. 3 meet the 3 K rule. The values are printed on the page and checked by CI.
 
 caveats: >
   The paper prints no boundary conditions, no conversion from mass fraction to partial pressure and no gas constant: each is CHOSEN.

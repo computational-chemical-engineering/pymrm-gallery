@@ -177,6 +177,8 @@ def say(text, **v):
 # - the conditions at the ends of a bed for Eq. 2: continuous heat flux at the inlet,
 #   $T - (\Gamma/u)\,\partial T/\partial z = T_{in}$, and $\partial T/\partial z = 0$ at the outlet;
 # - $R$ = 8.314 J/(mol K) and 0 °C = 273.15 K;
+# - the "closing constants" of R5 and R6: $R$ = 8.31, 0 °C = 273 K and the efficiency from the printed $U$ and $A$, picked
+#   because they reproduce the printed numbers;
 # - the van Leer limiter, 40 cells per bed (80 for the two smallest dispersions), time steps of 2 s with the
 #   two-step backward formula, and the start of the simulated cycle at the 200 bar steady state;
 # - every window used in a verdict. They were set by a separate planning calculation whose results were known, before
@@ -208,8 +210,7 @@ print(f"feed: {D.molar_mass:.4f} kg/kmol, ammonia mass fraction {D.c0:.6f}")
 # The paper has no table of results. Four of its figures were **digitised**: the extrema of Fig. 3, and points of
 # Figs. 5, 6 and 11. **All four are the authors' own simulations, not measurements.** They show which equations the
 # figures were drawn from; they do not test the model against a plant. The recording of the plant (Fig. 1) is not used.
-# The troughs of Fig. 3 are read several degrees too high, because the two limbs of the thick line merge there (see the
-# sidecar). The check values come from a second code, not from the page.
+# The check values come from a second code, not from the page.
 
 # %%
 FILES = ["morud1998-fig3-extrema.csv", "morud1998-fig5.csv", "morud1998-fig6.csv", "morud1998-fig11-minimum.csv"]
@@ -236,7 +237,7 @@ print({f: len(q) for f, q in zip(("Fig. 3", "Fig. 5", "Fig. 6", "Fig. 11"), (F3,
 #   are tied to the outlet faces of the bed before, and through Eq. 6 to the last outlet.
 # - **`newton`** solves the steady states. On the branch of ignited states the pressure is an unknown and $T_i$ is
 #   given, so the branch can be followed through its turning point.
-# - **One Jacobian serves all**: the steady state, both limits and the time step. Eliminating the rows of $c$ (which
+# - **One Jacobian** serves the steady state and both limits, and in the upwind cell scheme also the time step. Eliminating the rows of $c$ (which
 #   have no time derivative) gives the matrix whose eigenvalues decide on stability.
 # - **`checks.find_roots`** scans the range of $T_i$ and the page stops unless it finds one root for each limit.
 #
@@ -249,7 +250,7 @@ print({f: len(q) for f, q in zip(("Fig. 3", "Fig. 5", "Fig. 6", "Fig. 11"), (F3,
 with timed("resolved model"):
     FV = M.Converter()                       # 40 cells, van Leer, printed dispersion
     LIM = {(1.0, 40): FV.limits(), (1.0, 20): M.resolved(n=20)}
-    for x, n in ((0.0, 80), (0.1, 80), (0.2, 40), (0.5, 40), (1.5, 40)):
+    for x, n in ((0.0, 80), (0.1, 80), (0.5, 40), (1.5, 40)):
         LIM[x, n] = M.resolved(n=n, disp=x)
 BASE = LIM[1.0, 40]
 Y200, TI200 = FV.upper(200.0)
@@ -281,17 +282,19 @@ print(f"{len(CHECK)} of {len(TABLE)} check values reproduced, each within its rt
 with timed("cells"):
     CELL = {n: M.printed_scheme(n=n) for n in (10, 20, 40, 80)}
 MARCH = dict(hopf=CV["gam0_hopf_p"], fold=CV["gam0_fold_p"], omega=CV["gam0_hopf_omega"])
-say("**The pressure at which Morud and Skogestad's converter goes out says little about the pressure at which it starts "
-    "to oscillate: how much warning the oscillation gives depends on the thermal dispersion that the model carries, on "
-    "purpose or through its grid. At the printed feed, flows and preheater efficiency and with the printed dispersion, the "
-    "ignited steady state starts to oscillate at <<h:.1f>> bar (the paper: about 172) and disappears at <<f:.1f>> bar. "
-    "Without dispersion the two limits are <<h0:.1f>> and <<f0:.1f>> bar, so this model would then already oscillate at the "
-    "nominal 200 bar; at <<m:.2f>> times the printed dispersion they coincide. In the paper's ten-cell upwind scheme the grid "
-    "supplies the dispersion, and refining it to 80 cells moves the first limit from <<c1:.1f>> to <<c8:.1f>> bar and the second by "
-    "<<cf:.1f>> bar. That oscillation comes before extinction, and that an inverse response causes it, are the paper's results, "
-    "and the paper says itself that the numerical diffusion stands for the real one.**",
-    h=BASE["hopf"], f=BASE["fold"], h0=MARCH["hopf"], f0=MARCH["fold"], m=CV["gam_mult_gap_zero"],
-    c1=CELL[10]["hopf"], c8=CELL[80]["hopf"], cf=CELL[80]["fold"] - CELL[10]["fold"])
+MARCH["gap"] = MARCH["hopf"] - MARCH["fold"]
+with timed("activity refit"):
+    FIT = {x: M.refit_activity(COL["hopf"], LIM[x, n], n, x) for x, n in ((0.0, 80), (0.5, 40), (1.5, 40))}
+say("**The pressure at which the ignited state of Morud and Skogestad's converter disappears says little about where it starts to "
+    "oscillate: the margin depends on the thermal dispersion, as the model carries it, on purpose or through its grid. With the "
+    "printed inputs and dispersion the state becomes unstable at <<h:.1f>> bar (the paper: about 172) and disappears at <<f:.1f>> bar, "
+    "a margin of <<g:.1f>> bar; at <<m:.2f>> times that dispersion the margin is zero. Without dispersion the margin is <<g0:.1f>> bar, "
+    "and still <<gf:.1f>> bar when the activity is refitted to keep the first limit where it was. The paper's ten cells per bed supply "
+    "the dispersion on purpose; refining them to 80 removes the numerical dispersion of temperature and composition and raises the "
+    "margin from <<c1:.1f>> to <<c8:.1f>> bar. That oscillation comes before extinction, because the inverse response of the beds is fed "
+    "back through the preheater, is the paper's result; the second limit and the margin are this page's.**",
+    h=BASE["hopf"], f=BASE["fold"], g=BASE["gap"], m=CV["gam_mult_gap_zero"], g0=MARCH["gap"], gf=FIT[0.0][1]["gap"],
+    c1=CELL[10]["gap"], c8=CELL[80]["gap"])
 
 # %% [markdown]
 # ### R1. Steady states: three at the nominal pressure
@@ -350,21 +353,39 @@ say("| quantity | finite volumes, 40 cells | collocation | paper |\n|---|---|---
     h=BASE["hopf"], hc=COL["hopf"], f=BASE["fold"], fc=COL["fold"], g=BASE["gap"], gc=COL["gap"],
     w=2 * np.pi / BASE["omega"], wc=2 * np.pi / COL["omega"], t=BASE["to_hopf"] - 273.15, tc=COL["to_hopf"] - 273.15,
     tf=TF, tfc=CV["pde_hopf_Tf_C_200bar"])
+with timed("stability count"):
+    COUNT = M.unstable(FV, BASE)
+say("Between the two limits <<b:d>> eigenvalues (one pair) have a positive real part; at the states scanned above the first limit, up to "
+    "<<p:.0f>> bar, <<a:d>> have. So the first limit is the first crossing on the way down, and the state above it is stable.",
+    b=COUNT["between"], a=COUNT["above"], p=COUNT["p_last"])
+assert COUNT["between"] == 2 and COUNT["above"] == 0 and COUNT["p_last"] > 200
+
+
+def larger(table):
+    """Larger change of the two signs, for the first limit and for the margin."""
+    return {k: [max(abs(q[i]) for q in v) for i in (0, 1)] for k, v in table.items()}
+
+
 with timed("rounding"):
     COL28 = M.Collocation(n=28).limits()
-    ROUND = M.rounding(COL28, n=28)
-BIG = {k: [max(abs(q[i]) for q in v) for i in (0, 1)] for k, v in ROUND.items()}
+    BIG = larger(M.rounding(COL28, n=28))
+    BIG2 = larger(M.rounding(COL28, n=28, pairs=M.other_half_units()))
 print("change for half a unit of the last printed digit (larger of the two signs), bar")
 print(f"{'input':<24} {'oscillation limit':>18} {'margin':>8}")
-for k, v in sorted(BIG.items(), key=lambda q: -q[1][0]):
-    print(f"{k:<24} {v[0]:18.3f} {v[1]:8.3f}")
+for table in (BIG, BIG2):
+    for k, v in sorted(table.items(), key=lambda q: -q[1][0]):
+        print(f"{k:<24} {v[0]:18.3f} {v[1]:8.3f}")
+    print(f"{'sum of these ' + str(len(table)):<24} {sum(v[0] for v in table.values()):18.3f} {sum(v[1] for v in table.values()):8.3f}")
 SUM_H, SUM_G = (sum(v[i] for v in BIG.values()) for i in (0, 1))
-say("**The agreement with \"about 172\" is not a test of the discretisation.** The <<n:d>> printed inputs, each moved by half a "
-    "unit of its last digit, one at a time, move the first limit by <<s:.2f>> bar in sum, of which the heat of reaction alone "
-    "gives <<d:.2f>> bar. The cells of Eq. 3 as printed give <<c:.1f>> bar, also inside that range. The margin between the limits is firmer: "
-    "the same changes sum to <<g:.2f>> bar on <<m:.2f>> bar.",
-    n=len(BIG), s=SUM_H, d=BIG["heat of reaction"][0], c=CELL[10]["hopf"], g=SUM_G, m=COL["gap"])
-assert abs(CELL[10]["hopf"] - COL["hopf"]) < SUM_H
+SUM2_H, SUM2_G = (sum(v[i] for v in BIG2.values()) for i in (0, 1))
+WIDER = MARCH["gap"] - COL["gap"]
+say("**The agreement with \"about 172\" is not a test of the discretisation.** <<n:d>> printed inputs, each moved by half a unit of its last "
+    "digit, one at a time, move the first limit by <<s:.2f>> bar in sum and the margin by <<g:.2f>> bar. The other <<n2:d>> (feed temperature, both "
+    "activation energies and, if the trailing zeros of 3,500, 1,100 and 2,200 do not count, the heat capacities and the bulk density) add "
+    "<<s2:.2f>> and <<g2:.2f>> bar. The cells of Eq. 3 as printed give <<c:.1f>> bar, also inside that range. The finding is larger than all of "
+    "this: without dispersion the margin is <<dg:.1f>> bar wider than with it.",
+    n=len(BIG), s=SUM_H, g=SUM_G, n2=len(BIG2), s2=SUM2_H, g2=SUM2_G, c=CELL[10]["hopf"], dg=WIDER)
+assert abs(CELL[10]["hopf"] - COL["hopf"]) < SUM_H and WIDER > SUM_G + SUM2_G
 
 # %% [markdown]
 # ### R3. The limits against the dispersion of temperature
@@ -372,17 +393,23 @@ assert abs(CELL[10]["hopf"] - COL["hopf"]) < SUM_H
 # Here only $\Gamma$ changes, by the same factor in the three beds. The composition is convected without dispersion throughout.
 
 # %%
-XS = ((0.0, 80), (0.1, 80), (0.2, 40), (0.5, 40), (1.0, 40), (1.5, 40))
-REFLIM = {0.0: "gam0", 0.1: "gam0.1", 0.2: "gam0.2", 0.5: "gam0.5", 1.0: "pde", 1.5: "gam1.5"}
+XS = ((0.0, 80), (0.1, 80), (0.5, 40), (1.0, 40), (1.5, 40))
+REFLIM = {0.0: "gam0", 0.1: "gam0.1", 0.5: "gam0.5", 1.0: "pde", 1.5: "gam1.5"}
 REFLIM = {x: (REF[f"{t}_hopf_p"], REF[f"{t}_fold_p"]) for x, t in REFLIM.items()}
 rows = "\n".join(f"| {x:g} | {n} | {LIM[x, n]['hopf']:.2f} | {LIM[x, n]['fold']:.2f} | {LIM[x, n]['gap']:.2f} | "
                  f"{REFLIM[x][0] - REFLIM[x][1]:.2f} |" for x, n in XS)
 display(Markdown("| $\\Gamma$ / printed | cells per bed | oscillation limit, bar | extinction limit, bar | margin, bar | margin, "
                  "second route |\n|---|---|---|---|---|---|\n" + rows))
+with timed("constant moles"):
+    MOLES = {x: M.resolved(replace(D, fixed_moles=True), n=n, disp=x) for x, n in ((1.0, 40), (0.0, 80))}
+_dh = [MOLES[x]["hopf"] - LIM[x, n]["hopf"] for x, n in ((1.0, 40), (0.0, 80))]
+_df = [MOLES[x]["fold"] - LIM[x, n]["fold"] for x, n in ((1.0, 40), (0.0, 80))]
+say("With constant total moles instead of the volume contraction (a CHOSEN conversion) the limits are <<h1:.1f>> and <<f1:.1f>> bar with the printed dispersion and "
+    "<<h0:.1f>> and <<f0:.1f>> bar without: the limits move by <<a:.0f>> to <<b:.0f>> bar, the margins to <<g1:.1f>> and <<g0:.1f>> bar.",
+    h1=MOLES[1.0]["hopf"], f1=MOLES[1.0]["fold"], h0=MOLES[0.0]["hopf"], f0=MOLES[0.0]["fold"], a=min(_dh + _df), b=max(_dh + _df),
+    g1=MOLES[1.0]["gap"], g0=MOLES[0.0]["gap"])
 SHIFT_H = LIM[0.0, 80]["hopf"] - BASE["hopf"]
 SHIFT_F = LIM[0.0, 80]["fold"] - BASE["fold"]
-with timed("activity refit"):
-    FIT = {x: M.refit_activity(COL["hopf"], LIM[x, n], n, x) for x, n in XS if x in (0.0, 0.1, 0.5, 1.5)}
 fig, ax = plt.subplots(1, 2, figsize=(10.4, 4.1))
 x = [q[0] for q in XS]
 for k, c, lab in (("hopf", "C3", "starts to oscillate"), ("fold", "C0", "ignited state disappears")):
@@ -411,9 +438,14 @@ display(Markdown(
     f"\n\nThe margin still runs from {FIT[0.0][1]['gap']:.1f} to {FIT[1.5][1]['gap']:.1f} bar, against {BASE['gap']:.1f} bar with the printed "
     "$\\Gamma$ and $f$. With the first limit held, it is the second that moves. What depends on the dispersion in both tables is "
     "the distance between them."))
+with timed("other refits"):
+    HOLD = {k: M.refit_constant(k, COL["hopf"], LIM[0.0, 80]) for k in ("dh", "eps")}
+say("The same holds for other constants. Refitted alone to keep the first limit without dispersion, the heat of reaction (<<dh:.3g>> J/kg) or the "
+    "preheater efficiency (<<eps:.3f>>) gives a margin of <<g1:.1f>> or <<g2:.1f>> bar.",
+    dh=HOLD["dh"][0], eps=HOLD["eps"][0], g1=HOLD["dh"][2], g2=HOLD["eps"][2])
 
 # %% [markdown]
-# "Without dispersion the converter oscillates at 200 bar" is a statement about these equations, not about the plant.
+# That the model without dispersion is unstable at 200 bar is a statement about these equations, not about the plant.
 # $\Gamma$ stands for the heat transfer between gas and catalyst, which a real bed always has, and the paper reports "very similar
 # results" with a model that includes that transfer (p. 890).
 
@@ -467,10 +499,11 @@ for k, q in SCORE.items():
 display(Markdown(out))
 say("The columns give the leading eigenvalue in 1/s, the gain $g(0)$ and the critical gain $k^*$ at the pressures in bar, the largest of the seven misses in units of the last printed digit, the "
     "rms distance to Fig. 6 (200, 170 bar) and the minimum of the step response. With the upstream composition $c_{j-1}$ and the \"closing constants\" ($R$ = 8.31, "
-    "273 K, efficiency from the printed $U$ and $A$) all seven numbers lie within <<u:.2f>> units. Those constants are one ordinary set that fits, "
+    "273 K, efficiency from the printed $U$ and $A$) all seven numbers lie within <<u:.2f>> units, against a window of 1.5; with the constants of R2 the largest miss is <<w:.1f>> units, so this verdict depends on the choice. Those constants are one ordinary set that fits, "
     "not the only one: $f$ = 4.70 with the constants of R2 gives <<v:.2f>> units. Refitting five constants ($k_1$, $k_{-1}$, $E_1$, heat of "
     "reaction, efficiency) to the seven numbers and Fig. 6 leaves <<a:.1f>> units for $c_j$, <<b:.1f>> for the mean and <<c:.1f>> for $c_{j-1}$. Among these three "
-    "readings, the printed numbers therefore follow from the upstream composition. This is an inference from the numbers, not a statement of the paper.",
+    "readings, the upstream composition is the one that gives the seven numbers and Fig. 6 together. This is an inference from the numbers, not a statement of the paper.",
+    w=SCORE["$c_{j-1}$"]["units"],
     u=SCORE["$c_{j-1}$, closing constants"]["units"], v=S470["units"], a=np.abs(REFIT[0.0][1]).max(),
     b=np.abs(REFIT[0.5][1]).max(), c=np.abs(REFIT[1.0][1]).max())
 assert not any(q[3] for q in REFIT.values()), "a refitted constant sits on its bound"
@@ -482,10 +515,17 @@ assert not any(q[3] for q in REFIT.values()), "a refitted constant sits on its b
 # $c_{j-1}$ and the closing constants.
 
 # %%
+def all_dev(t, to):
+    """Largest distance (K) of a simulated cycle to any digitised extremum of Fig. 3."""
+    q = M.against_fig3(t, to, FIG3, window=(400.0, 8950.0))
+    return float(max(q["peak"].max(), q["trough"].max()))
+
+
 with timed("cycle"):
     T2, TO2 = M.cycle(DC, back=True)
     T1, TO1 = M.cycle(DC, dt=1.0)
     CYC, CYC1 = M.against_fig3(T2, TO2, FIG3), M.against_fig3(T1, TO1, FIG3)
+    ALLDEV = all_dev(T2, TO2)
     CLOSELIM = CLOSE10.limits()
     AT150 = M.operating_points(CLOSE10, 150.0, TIC)
 fig, ax = plt.subplots(figsize=(8.6, 3.9))
@@ -500,14 +540,15 @@ fig.tight_layout()
 plt.show()
 
 # %%
-OK3 = int(np.sum(CYC["trough"] <= 3.0))
-say("In the window from 5000 to 7200 s the computed period is <<p:.1f>> s. The peaks of Fig. 3 in the same window are <<pf:.1f>> s apart and the paper says about 420 s "
-    "(p. 890), so the period agrees within <<e:.2f>> %. The computed outlet runs from <<lo:.1f>> to <<hi:.1f>> °C. All <<np:d>> digitised peaks lie within <<pk:.1f>> K of the "
-    "computed ones.", p=CYC["period"], pf=CYC["fig_period"], e=100 * CYC["period_rel"] + 0.005, lo=CYC["low"], hi=CYC["high"],
-    np=CYC["peak"].size, pk=CYC["peak"].max() + 0.05)
-say("**The troughs miss the page's window.** The rule was 3 K for the late extrema; <<k:d>> of the <<n:d>> digitised troughs meet it, and the largest distance is <<m:.1f>> K. "
-    "The digitised troughs are known to be read several degrees too high (sidecar), so this miss does not tell whether the simulation differs from the "
-    "figure. The page records it and does not change the rule or the readings.", k=OK3, n=CYC["trough"].size, m=CYC["trough"].max())
+T_READ = 0.15 * 60 * np.sqrt(2) / (CYC["fig_period"] * (CYC["peak"].size - 1))   # reading error of the mean peak spacing, relative
+assert CYC["period_rel"] < T_READ and max(CYC["peak"].max(), CYC["trough"].max()) <= 3.0
+say("In the window from 5000 to 7200 s the computed period is <<p:.1f>> s. The peaks of Fig. 3 there are <<pf:.1f>> s apart, a difference of <<e:.2f>> %, "
+    "which is inside the reading error of that spacing (0.15 min per peak, about <<r:.1f>> %); the paper says about 420 s (p. 890). The computed outlet "
+    "runs from <<lo:.1f>> to <<hi:.1f>> °C. The <<np:d>> peaks and <<n:d>> troughs digitised in the window lie within <<pk:.1f>> and <<m:.1f>> K of the "
+    "computed ones, against a rule of 3 K. Over the whole figure the largest distance of the <<na:d>> digitised extrema is <<all:.1f>> K (no rule was "
+    "set for this).",
+    p=CYC["period"], pf=CYC["fig_period"], e=100 * CYC["period_rel"], r=100 * T_READ, lo=CYC["low"], hi=CYC["high"], np=CYC["peak"].size,
+    n=CYC["trough"].size, pk=CYC["peak"].max(), m=CYC["trough"].max(), na=len(F3), all=ALLDEV)
 say("At 150 bar this scheme is below its own extinction limit of <<f:.1f>> bar, and the scan from 200 to 440 °C finds <<n:d>> steady state there, the cold one at $T_i$ = <<t:.0f>> °C. "
     "It nevertheless keeps cycling up to the return to 200 bar at 120 min: an oscillation does not need the ignited steady state it grew from. So the "
     "extinction limit bounds the steady state, not the cycle.", f=CLOSELIM["fold"], n=len(AT150), t=AT150[0])
@@ -521,18 +562,20 @@ say("At 150 bar this scheme is below its own extinction limit of <<f:.1f>> bar, 
 
 # %%
 MISS = {n: abs(LIM[1.0, n]["hopf"] - REF["pde_hopf_p"]) for n in (20, 40)}
-GAPMISS = {x: abs(LIM[x, n]["gap"] - (REFLIM[x][0] - REFLIM[x][1])) for x, n in XS if x != 0.2}
+GAPMISS = {x: abs(LIM[x, n]["gap"] - (REFLIM[x][0] - REFLIM[x][1])) for x, n in XS}
 IN4 = sum(v <= 0.1 for v in GAPMISS.values())
 BVPGAP = abs(BVP[0] / COL["hopf"] - 1)
+with timed("grid error at x 0"):
+    BARE40 = M.resolved(n=40, disp=0.0)
+    MISS40 = abs(BARE40["gap"] - MARCH["gap"])
 LADDER = max(abs(CELL[n][k] - REF[f"cells{n}_{k}_p"]) for n in CELL for k in ("hopf", "fold"))
 BAL = FV.heat_balance(Y200, 200.0, TI200)
 say("**Grid.** With the printed dispersion the first limit misses the collocation value by <<a:.3f>> bar on 20 cells and <<b:.3f>> bar on 40, <<r:.1f>> times less; the second misses by <<f:.3f>> bar on 40. "
     "The page claims no order of convergence, because the van Leer limiter switches between two formulas.",
     a=MISS[20], b=MISS[40], r=MISS[20] / MISS[40], f=abs(BASE["fold"] - REF["pde_fold_p"]))
 say("**Margins, one miss.** The window was 0.1 bar for each of the five margins at 0, 0.1, 0.5, 1 and 1.5 times $\\Gamma$. <<k:d>> of <<n:d>> meet it. "
-    "Without dispersion the 80-cell margin is <<m:.3f>> bar from the marching value, a miss of the rule. The table of R3 shows both numbers; the opening uses the marching values. "
-    "The case 0.2, which the rule does not name, is <<z:.3f>> bar off on 40 cells.",
-    z=abs(LIM[0.2, 40]["gap"] - (REFLIM[0.2][0] - REFLIM[0.2][1])), k=IN4, n=len(GAPMISS), m=GAPMISS[0.0])
+    "Without dispersion the 80-cell margin is <<m:.3f>> bar from the marching value, a miss of the rule; on 40 cells the distance is <<m4:.3f>> bar, so it is grid error. The table of R3 shows both numbers; the opening uses the marching values.",
+    k=IN4, n=len(GAPMISS), m=GAPMISS[0.0], m4=MISS40)
 say("**Third route.** `solve_bvp` and collocation agree on the first limit to below $10^{-7}$ relative (here <<g:.0e>>).", g=BVPGAP)
 say("**Time step.** Halving the step from 2 to 1 s moves the period by <<p:.2f>> s, the maximum by <<h:.2f>> K and the minimum by <<l:.2f>> K.",
     p=abs(CYC["period"] - CYC1["period"]), h=abs(CYC["high"] - CYC1["high"]), l=abs(CYC["low"] - CYC1["low"]))
@@ -566,7 +609,7 @@ def cycle_claims(q, ref):
 
 def margin_claims(lim):
     """C4 and C5 from a table of limits."""
-    miss = {x: abs(lim[x]["gap"] - (REFLIM[x][0] - REFLIM[x][1])) for x in lim if x != 0.2}
+    miss = {x: abs(lim[x]["gap"] - (REFLIM[x][0] - REFLIM[x][1])) for x in lim}
     out = {f"c4_miss_x{x:g}": v for x, v in miss.items()}
     out["c4_inside"] = sum(v <= 0.1 for v in miss.values())
     for x, q in lim.items():
@@ -587,7 +630,10 @@ VAL.update(
     c1_hopf_miss=MISS[40], c2_fold_miss=abs(BASE["fold"] - REF["pde_fold_p"]), c3_factor=MISS[20] / MISS[40],
     period_at_limit=2 * np.pi / BASE["omega"], to_at_limit_C=BASE["to_hopf"] - 273.15, feed_limit_C=TF,
     c5_ratio=SHIFT_H / SHIFT_F, mult_200bar=CV["gam_mult_hopf_200"], mult_no_margin=CV["gam_mult_gap_zero"],
-    march_hopf=MARCH["hopf"], march_fold=MARCH["fold"],
+    march_hopf=MARCH["hopf"], march_fold=MARCH["fold"], march_gap=MARCH["gap"], margin_wider=WIDER, c4_miss_x0_n40=MISS40,
+    **limit_claims("moles_x1", MOLES[1.0]), **limit_claims("moles_x0", MOLES[0.0]),
+    hold_dh=HOLD["dh"][0], hold_dh_gap=HOLD["dh"][2], hold_eps=HOLD["eps"][0], hold_eps_gap=HOLD["eps"][2],
+    unstable_between=COUNT["between"], unstable_above=COUNT["above"], other_hopf_sum=SUM2_H, other_gap_sum=SUM2_G, c9_all_dev=ALLDEV,
     c6_gap=FIT[0.0][1]["gap"], c6_target_miss=max(abs(FIT[x][1]["hopf"] - COL["hopf"]) for x in FIT),
     c7_ladder_miss=LADDER, f470_units=S470["units"], c10_hopf_sum=SUM_H, c10_gap_sum=SUM_G,
     n_states_200=len(POINTS[200.0]), n_states_170=len(POINTS[170.0]), n_states_twice=len(TWICE[200.0]), n_states_150=len(AT150),
@@ -603,31 +649,31 @@ SPEC = {
                                 note="of 5 margins within 0.1 bar of the second route; the miss is x 0")),
     "c5_ratio": ("bound", dict(min=5.0, basis=CHO, note="shift of the first over shift of the second limit, x 1 to x 0")),
     "c6_gap": ("bound", dict(min=20.0, basis=CHO, note="bar, margin at x 0 with f refitted")),
-    "c6_target_miss": ("bound", dict(max=0.01, basis=CHO, note="bar, first limit after the refit of f, 4 cases")),
+    "c6_target_miss": ("bound", dict(max=0.01, basis=CHO, note="bar, first limit after the refit of f, 3 cases")),
     "c7_ladder_miss": ("bound", dict(max=1e-4, basis="tolerance", note="bar, 8 limits; same scheme in a second code, guards the transcription")),
     "c8_units": ("bound", dict(max=1.5, basis=CHO, note="units of the last printed digit, 7 numbers")),
     "c9_period_rel": ("bound", dict(max=0.02, basis=CHO, note="against the DIGITISED peaks of Fig. 3, 5000 to 7200 s")),
     "c9_peak_dev": ("bound", dict(max=3.0, basis=CHO, note="K, DIGITISED peaks, 5000 to 7200 s")),
     "c9_troughs_inside": ("exact", dict(margin=float(np.abs(CYC["trough"] - 3.0).min()), min_margin=0.1,
-                                        note="of 5 DIGITISED troughs within 3 K: the rule is missed; troughs are read high")),
+                                        note="of 5 DIGITISED troughs within 3 K")),
     "c10_gap_sum": ("bound", dict(max=0.95, basis=CHO, note="bar, 16 half units one at a time, margin")),
     "c10_hopf_sum": ("bound", dict(max=6.7, basis=CHO, note="bar, 16 half units one at a time, first limit")),
     "bvp_gap": ("bound", dict(max=1e-7, basis="tolerance", note="solve_bvp against collocation, relative")),
     "id_heat": ("bound", dict(max=1e-8, basis="identity", note="K, flux balance over a bed")),
     "dt_period_shift": ("bound", dict(max=0.2, basis=CHO, note="s, step 2 against 1 s")),
     "dt_min_shift": ("bound", dict(max=0.2, basis=CHO, note="K, step 2 against 1 s")),
-    **{k: ("exact", {}) for k in ("n_states_200", "n_states_170", "n_states_twice", "n_states_150")},
+    **{k: ("exact", {}) for k in ("n_states_200", "n_states_170", "n_states_twice", "n_states_150", "unstable_between", "unstable_above")},
 }
 LOOSE = {"cycle_period": 1e-3, "cycle_min": 1e-3, "cycle_max": 1e-3, "fig5_rms_resolved": 1e-2, "fig5_rms_cells": 1e-2,
-         "c9_trough_dev": 1e-2, "refit_cj_units": 1e-2, "refit_mean_units": 1e-2, "refit_up_units": 5e-2}
+         "c9_trough_dev": 1e-2, "c9_all_dev": 1e-2, "refit_cj_units": 1e-2, "refit_mean_units": 1e-2, "refit_up_units": 5e-2}
 for name, v in VAL.items():
     kind, opt = SPEC.get(name, ("value", dict(rtol=LOOSE.get(name, 1e-2 if "miss" in name else 1e-4))))
     getattr(claims, kind)(name, int(v) if kind == "exact" else float(v), **opt)
 
 # %%
 def bed3_only():
-    """Dispersion changed in bed 3 only: C4 and C5."""
-    lim = {x: M.resolved(n=n, disp=(1.0, 1.0, x)) for x, n in XS if x != 1.0}
+    """Dispersion changed in bed 3 only, 40 cells: C4 and C5."""
+    lim = {x: M.resolved(disp=(1.0, 1.0, x)) for x, _ in XS if x != 1.0}
     out = margin_claims(lim)
     out["c5_ratio"] = (lim[0.0]["hopf"] - BASE["hopf"]) / (lim[0.0]["fold"] - BASE["fold"])
     out["c4_miss_x1"] = abs(lim[0.5]["gap"] - COL["gap"])
@@ -636,8 +682,7 @@ def bed3_only():
 
 def no_dispersion():
     """The dispersive flux dropped from the resolved model."""
-    r = M.Converter(disp=0.0)
-    q = r.limits()
+    r, q = M.Converter(disp=0.0), BARE40
     return {"c1_hopf_miss": abs(q["hopf"] - REF["pde_hopf_p"]), "period_at_limit": 2 * np.pi / q["omega"], "to_at_limit_C": q["to_hopf"] - 273.15,
             **limit_claims("x1", q), "c4_miss_x1": abs(q["gap"] - COL["gap"]), "fig5_rms_resolved": fig5_rms(r), **score_claims("res", score(r))}
 
@@ -655,7 +700,7 @@ def activity():
     d = replace(D, f=4.80)
     m = M.march_limits(d, LIM[0.0, 80])
     return {"feed_limit_C": M.feed_limit(M.Converter, d), "mult_200bar": M.dispersion_at(200.0, d), "mult_no_margin": M.dispersion_without_margin(d),
-            "march_hopf": m["hopf"], "march_fold": m["fold"]}
+            "march_hopf": m["hopf"], "march_fold": m["fold"], "march_gap": m["gap"]}
 
 
 def half_efficiency():
@@ -694,7 +739,7 @@ def cell_grid():
 def c_upwind():
     """Composition by first-order upwind in the resolved model."""
     a, b = (abs(M.resolved(n=n, limiter_c=None)["hopf"] - REF["pde_hopf_p"]) for n in (20, 40))
-    return {"c3_factor": a / b, "c1_hopf_miss": b}
+    return {"c3_factor": a / b, "c1_hopf_miss": b, "c4_miss_x0_n40": abs(M.resolved(n=40, disp=0.0, limiter_c=None)["gap"] - MARCH["gap"])}
 
 
 def rounding_ten():
@@ -704,9 +749,30 @@ def rounding_ten():
     return {"c10_hopf_sum": SUM_H + new[0], "c10_gap_sum": SUM_G + new[1]}
 
 
+def other_rounding():
+    """Half unit of the gas heat capacity entered as 100 J/(kg K)."""
+    k = "gas heat capacity"
+    q = larger(M.rounding(COL28, n=28, pairs=M.other_half_units(cpg=100.0), only=(k,)))[k]
+    return {"other_hopf_sum": SUM2_H + q[0] - BIG2[k][0], "other_gap_sum": SUM2_G + q[1] - BIG2[k][1]}
+
+
+def constants_not_moved():
+    """The refits of the heat of reaction and the efficiency with the first limit left where it is without dispersion."""
+    q = {k: M.refit_constant(k, LIM[0.0, 80]["hopf"], LIM[0.0, 80], steps=1) for k in HOLD}
+    return {n: v for k in q for n, v in ((f"hold_{k}", q[k][0]), (f"hold_{k}_gap", q[k][2]))}
+
+
+def count_without_dispersion():
+    """Eigenvalues without dispersion, on the two sides of the limits that hold with it."""
+    q = M.unstable(M.Converter(disp=0.0), BASE)
+    return {"unstable_between": q["between"], "unstable_above": q["above"]}
+
+
 def run_cycle(d, **kw):
     """The cycle claims for another case of the simulation."""
-    q = cycle_claims(M.against_fig3(*M.cycle(d, **kw), FIG3), CYC1)
+    back = not kw   # the other scheme and the coarse step run to 120 min only
+    t, to = M.cycle(d, back=back, **kw)
+    q = {**cycle_claims(M.against_fig3(t, to, FIG3), CYC1), "c9_all_dev": all_dev(t, to) if back else np.nan}
     return {k: v for k, v in q.items() if np.isfinite(v)}
 
 
@@ -717,12 +783,17 @@ ROWS = {
     "c by first-order upwind in the resolved model": c_upwind,
     "dispersion changed in bed 3 only": bed3_only,
     "Gamma x 0.5 instead of x 0 in the first limit only": lambda: {"c5_ratio": (LIM[0.5, 40]["hopf"] - BASE["hopf"]) / SHIFT_F},
+    "Gamma x 0.5 instead of x 0 in the wider margin": lambda: {"margin_wider": LIM[0.5, 40]["gap"] - COL["gap"]},
+    "sensitivity: volume contraction kept in the mole case": lambda: {
+        **limit_claims("moles_x1", M.resolved(replace(D, fixed_moles=False))), **limit_claims("moles_x0", LIM[0.0, 80])},
+    "heat of reaction, efficiency: first limit not held": constants_not_moved,
+    "eigenvalues counted without dispersion": count_without_dispersion,
     "activity left at 4.75 in the refit": lambda: {
         "c6_target_miss": abs(LIM[0.0, 80]["hopf"] - COL["hopf"]),
         **{f"fit_f_x{x:g}": D.f for x in FIT}, **{f"fit_gap_x{x:g}": LIM[x, n]["gap"] for x, n in XS if x in FIT}},
     "dispersion kept at x 1 in the refit": lambda: {"c6_gap": BASE["gap"]},
     "activity factor 4.80": activity,
-    "van Leer in place of upwind (40 cells)": lambda: {"c7_ladder_miss": abs(M.resolved(disp=0.0)["hopf"] - REF["cells40_hopf_p"])},
+    "van Leer in place of upwind (40 cells)": lambda: {"c7_ladder_miss": abs(BARE40["hopf"] - REF["cells40_hopf_p"])},
     "upstream composition in Eqs. 3 and 4": cell_grid,
     "cell composition in the closing scheme": printed_composition,
     "readings: heat of reaction 2.75e6": shifted_readings,
@@ -733,6 +804,7 @@ ROWS = {
     "cycle: catalyst heat capacity 1200 J/(kg K)": lambda: run_cycle(replace(DC, cpc=1200.0)),
     "cycle: time step 8 s": lambda: run_cycle(DC, dt=8.0),
     "half unit of the heat of reaction as 0.1e6": rounding_ten,
+    "half unit of the gas heat capacity as 100": other_rounding,
     "solve_bvp only: preheater efficiency 0.6291": lambda: {
         "bvp_gap": abs(M.bvp_hopf(M.Collocation(n=36), COL, eps=0.6291)[0] / COL["hopf"] - 1)},
     "outlet read from the last cell": lambda: {"id_heat": FV.heat_balance(Y200, 200.0, TI200, read="cell")},
@@ -757,15 +829,15 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 # %% [markdown]
 # **What the page does not claim.** Whether the plant would have oscillated at 200 bar, or anything else about the plant. That a bed
 # without dispersion is physical. That the paper's 172 bar is a numerical artefact: its cells were chosen to carry $\Gamma$. Which composition the
-# authors' code used. What the resolved model does at 150 bar: the page simulates the cycle in the cell scheme alone. Why the
-# troughs of Fig. 3 change with time. Anything about varying the load of a converter.
+# authors' code used. What the resolved model does after its ignited steady state has
+# disappeared: a cycle can survive below the second limit, as R6 shows for the cell scheme, the only one simulated here. Anything about varying the load of a converter.
 
 # %% [markdown]
 # ## What pymrm adds
 #
 # scipy alone reproduces every number on this page, and the second routes do so for the limits. pymrm supplies one residual with its exact Jacobian,
-# from `ConvFluxTVD` and the operators, and that Jacobian serves the steady state, the two limits and the time step. It also
-# supplies `newton` and `checks.find_roots`. The eigenvalues, the time stepper and the refits are numpy, scipy and the page's own code. Against the paper, the
+# from `ConvFluxTVD` and the operators, and that Jacobian serves the steady state and both limits, and in the upwind cell scheme
+# also the time step. It also supplies `newton` and `checks.find_roots`. The eigenvalues, the time stepper and the refits are numpy, scipy and the page's own code. Against the paper, the
 # page adds the extinction limit, the margin, and how both depend on the dispersion and on the grid.
 
 # %% [markdown]

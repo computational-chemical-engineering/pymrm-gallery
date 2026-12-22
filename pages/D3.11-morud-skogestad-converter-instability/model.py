@@ -47,6 +47,7 @@ class Data:
     tf_c: float = 250.0  # deg C, feed
     gas_r: float = 8.314  # J/(mol K), CHOSEN
     zero_c: float = 273.15  # K, CHOSEN
+    fixed_moles: bool = False  # True: total moles constant, the volume contraction left out
 
     @property
     def tf(self):
@@ -129,13 +130,14 @@ def rate(temp, c, p, d):
     n1, n2, n3 = d.feed[0] / mol + x, d.feed[1] / mol - x / 2, d.feed[2] / mol - 1.5 * x
     if np.min(n1) <= 0 or np.min(n3) <= 0 or np.min(temp) <= 0:
         raise FloatingPointError("composition outside the physical range")  # newton shortens its step
-    s = n1 + n2 + n3
+    s = 1 / mol if d.fixed_moles else n1 + n2 + n3
+    v = 0.0 if d.fixed_moles else 1.0  # -ds/dx
     unit = d.f * 34.0 / (d.rho * 3600.0)
     q, h = p / s, np.sqrt(n3)
     fwd = unit * d.k1 * np.exp(-d.e1 / (d.gas_r * temp)) * q * np.sqrt(q) * n2 * n3 * h / n1
     rev = unit * d.k2 * np.exp(-d.e2 / (d.gas_r * temp)) / np.sqrt(q) * n1 / (n3 * h)
     dt = (fwd * d.e1 - rev * d.e2) / (d.gas_r * temp**2)
-    dc = (fwd * (1.5 / s - 0.5 / n2 - 2.25 / n3 - 1 / n1) - rev * (1 / n1 + 2.25 / n3 - 0.5 / s)) / 17.0
+    dc = (fwd * (1.5 * v / s - 0.5 / n2 - 2.25 / n3 - 1 / n1) - rev * (1 / n1 + 2.25 / n3 - 0.5 * v / s)) / 17.0
     return fwd - rev, dt, dc, (1.5 * fwd + 0.5 * rev) / p
 
 
@@ -469,6 +471,8 @@ class Converter(OpenReactor):
     def simulate(self, y, schedule, dt=2.0):
         """March in time with the two-step backward formula; the composition stays algebraic.
 
+        Used and tested with first-order upwind; with the van Leer limiter newton can fail.
+
         Parameters
         ----------
         y : numpy.ndarray
@@ -730,6 +734,59 @@ def refit_activity(target, start, n, disp, d=Data(), steps=8):
     raise SolveError("activity not found")
 
 
+def refit_constant(name, target, start, d=Data(), steps=3):
+    """One constant of ``Data`` that holds the first limit at ``target`` bar without dispersion.
+
+    ``start`` is the finite-volume result without dispersion, used as first guess; the target is
+    approached from its first limit in ``steps`` continuation points.
+
+    Returns
+    -------
+    tuple
+        The constant, the second limit and the margin (bar).
+    """
+    base = getattr(d, name)
+
+    def loop(ti, p, s, scale):
+        e = replace(d, **{name: base * scale})
+        to, g = march(ti * 100, p, s, e)
+        return (e.eps * to + (1 - e.eps) * e.tf - ti * 100) / 10, e.eps * g - 1
+
+    def osc(q, p):
+        r, g = loop(q[0], p, 1j * q[1] / 100, q[2])
+        return [r, g.real, g.imag]
+
+    def ext(q, scale):
+        r, g = loop(q[0], q[1] * 100, 0.0, scale)
+        return [r, g.real]
+    x = [start["ti_hopf"] / 100, start["omega"] * 100, 1.0]
+    u = [start["ti_fold"] / 100, start["fold"] / 100]
+    for p in np.linspace(start["hopf"], target, steps):
+        x, _, _, msg = fsolve(osc, x, args=(p,), xtol=1e-11, full_output=True)
+        u, _, _, msg2 = fsolve(ext, u, args=(x[2],), xtol=1e-11, full_output=True)
+        if max(np.abs(osc(x, p)).max(), np.abs(ext(u, x[2])).max()) > 1e-7:
+            raise SolveError(msg + msg2)
+    return float(base * x[2]), float(u[1] * 100), float(target - u[1] * 100)
+
+
+def unstable(reactor, lim, p_max=300.0):
+    """Largest number of eigenvalues with a positive real part on the upper branch.
+
+    ``lim`` holds the two limits that divide the branch. Returns a dictionary with the count
+    ``between`` them, the count ``above`` the first one, and ``p_last``, the highest pressure
+    (bar, at most ``p_max``) of the states scanned.
+    """
+    count = {"between": 0, "above": 0, "p_last": 0.0}
+    for ti in np.r_[np.linspace(lim["ti_fold"], lim["ti_hopf"], 6)[1:-1], np.linspace(lim["ti_hopf"] + 0.2, 720.0, 25)]:
+        y, p = reactor.branch(ti)
+        if p > p_max:
+            break
+        n = int(np.sum(np.linalg.eigvals(reactor.reduced(y, p)[0]).real > 0))
+        key = "between" if ti < lim["ti_hopf"] else "above"
+        count[key], count["p_last"] = max(count[key], n), p
+    return count
+
+
 def half_units(d=Data(), dh=0.05e6):
     """The printed inputs moved by half a unit of their last digit: ``name -> (data up, data down)``."""
     def scalar(name, h):
@@ -750,14 +807,21 @@ def half_units(d=Data(), dh=0.05e6):
     return out
 
 
-def rounding(base, d=Data(), n=20, dh=0.05e6, only=None):
+def other_half_units(d=Data(), cpg=50.0):
+    """As :func:`half_units` for the other six inputs; 3500, 1100, 2200 and 87090 end in zeros that do not count."""
+    half = {"feed temperature": ("tf_c", 0.5), "E1": ("e1", 5.0), "E-1": ("e2", 0.5),
+            "gas heat capacity": ("cpg", cpg), "catalyst heat capacity": ("cpc", 50.0), "bulk density": ("rho", 50.0)}
+    return {k: tuple(replace(d, **{name: getattr(d, name) + s * h}) for s in (1, -1)) for k, (name, h) in half.items()}
+
+
+def rounding(base, d=Data(), n=20, dh=0.05e6, only=None, pairs=None):
     """Change of the first limit and of the margin for each half unit, by collocation.
 
     ``base`` holds the limits for the printed inputs on the same nodes; ``only`` restricts
-    the inputs to the names it lists.
+    the inputs to the names it lists. ``pairs`` replaces the inputs of :func:`half_units`.
     """
     out = {}
-    for name, pair in half_units(d, dh).items():
+    for name, pair in (half_units(d, dh) if pairs is None else pairs).items():
         if only and name not in only:
             continue
         res = [Collocation(q, n).limits(base) for q in pair]

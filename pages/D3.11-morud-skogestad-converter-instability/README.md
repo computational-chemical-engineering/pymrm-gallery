@@ -4,12 +4,12 @@ Morud and Skogestad (1998) explain the temperature oscillations of an industrial
 
 ## Finding
 
-- With the printed dispersion the ignited state starts to oscillate at 172.8 <!-- claim: x1_hopf --> bar (the paper: "about 172 bar", p. 891) and disappears at 163.4 <!-- claim: x1_fold --> bar. Without dispersion the two limits are 204.9 <!-- claim: march_hopf --> and 167.7 <!-- claim: march_fold --> bar; at 2.08 <!-- claim: mult_no_margin --> times the printed dispersion they coincide. These hold at the printed feed, flows and preheater efficiency.
-- In the paper's ten-cell upwind scheme the grid supplies the dispersion, as the paper says. Refined to 80 cells without adding it back, the first limit moves from 175.2 <!-- claim: cells10_hopf --> to 197.9 <!-- claim: cells80_hopf --> bar.
-- With the activity factor refitted to hold the first limit, the margin without dispersion is still 28.3 <!-- claim: fit_gap_x0 --> bar, against 9.4 <!-- claim: x1_gap --> bar with the printed values.
-- Side result, an inference: the seven printed numbers of the linear analysis follow from the rate at the upstream composition, not from Eq. 3 as printed.
+- With the printed dispersion the ignited state becomes unstable at 172.8 <!-- claim: x1_hopf --> bar (the paper: "about 172 bar", p. 891) and disappears at 163.4 <!-- claim: x1_fold --> bar, a margin of 9.4 <!-- claim: x1_gap --> bar. Without dispersion the two limits are 204.9 <!-- claim: march_hopf --> and 167.7 <!-- claim: march_fold --> bar; at 2.08 <!-- claim: mult_no_margin --> times the printed dispersion they coincide. These hold at the printed feed, flows, activity and preheater efficiency.
+- Which limit moves depends on what is held fixed. With the activity factor refitted to hold the first limit, the second one moves, and the margin without dispersion is still 28.3 <!-- claim: fit_gap_x0 --> bar.
+- In the paper's ten-cell upwind scheme the grid supplies the dispersion, on purpose. Refining to 80 cells removes the numerical dispersion of temperature and of composition, and the first limit moves from 175.2 <!-- claim: cells10_hopf --> to 197.9 <!-- claim: cells80_hopf --> bar.
+- Side result, an inference: of three readings of the cell rate, the composition of the upstream cell is the one that gives the seven printed linear numbers and Fig. 6 together once five constants are refitted. Eq. 3 prints the cell's own.
 - Misprints: the catalyst density divides the rate twice (Eq. 7 and the line below Eq. 9, p. 890), and with both divisions one steady state is left, the cold one; the unit of the dispersion coefficient in the symbol list (p. 889); the images of Figs. 9 and 10 are exchanged (p. 893).
-- Two windows are missed and recorded: the margin without dispersion on 80 cells, 0.114 <!-- claim: c4_miss_x0 --> bar from the second route against a window of a tenth of a bar, and the late troughs of Fig. 3, of which 2 <!-- claim: c9_troughs_inside --> of the five digitised ones meet the window of three kelvin. The digitised troughs are read too high (sidecar).
+- One window is missed and recorded: the margin without dispersion on 80 cells is 0.114 <!-- claim: c4_miss_x0 --> bar from the second route, against a window of a tenth of a bar. It is grid error: 0.441 <!-- claim: c4_miss_x0_n40 --> bar on 40 cells.
 
 ## Record
 

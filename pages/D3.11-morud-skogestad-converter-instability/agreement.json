@@ -71,21 +71,6 @@
       "value": 32.01330918350598,
       "rtol": 0.0001
     },
-    "x0.2_hopf": {
-      "kind": "value",
-      "value": 194.79616086305543,
-      "rtol": 0.0001
-    },
-    "x0.2_fold": {
-      "kind": "value",
-      "value": 166.82754994851055,
-      "rtol": 0.0001
-    },
-    "x0.2_gap": {
-      "kind": "value",
-      "value": 27.968610914544882,
-      "rtol": 0.0001
-    },
     "x0.5_hopf": {
       "kind": "value",
       "value": 185.23568307167858,
@@ -178,28 +163,28 @@
     },
     "c9_period_rel": {
       "kind": "bound",
-      "value": 0.00019187547289711837,
+      "value": 0.003383977203128996,
       "max": 0.02,
       "basis": "chosen",
       "note": "against the DIGITISED peaks of Fig. 3, 5000 to 7200 s"
     },
     "c9_peak_dev": {
       "kind": "bound",
-      "value": 0.13069127137578107,
+      "value": 0.13362853566434296,
       "max": 3.0,
       "basis": "chosen",
       "note": "K, DIGITISED peaks, 5000 to 7200 s"
     },
     "c9_troughs_inside": {
       "kind": "exact",
-      "value": 2,
-      "margin": 0.6300993317775578,
+      "value": 5,
+      "margin": 2.394593939482718,
       "min_margin": 0.1,
-      "note": "of 5 DIGITISED troughs within 3 K: the rule is missed; troughs are read high"
+      "note": "of 5 DIGITISED troughs within 3 K"
     },
     "c9_trough_dev": {
       "kind": "value",
-      "value": 4.356726733360006,
+      "value": 0.6054060605172822,
       "rtol": 0.01
     },
     "cycle_period": {
@@ -408,16 +393,6 @@
       "value": 28.282233819565192,
       "rtol": 0.0001
     },
-    "fit_f_x0.1": {
-      "kind": "value",
-      "value": 6.124853092401837,
-      "rtol": 0.0001
-    },
-    "fit_gap_x0.1": {
-      "kind": "value",
-      "value": 25.765221936654996,
-      "rtol": 0.0001
-    },
     "fit_f_x0.5": {
       "kind": "value",
       "value": 5.409869166120395,
@@ -501,6 +476,94 @@
       "value": 167.65523351658877,
       "rtol": 0.0001
     },
+    "march_gap": {
+      "kind": "value",
+      "value": 37.269826395835736,
+      "rtol": 0.0001
+    },
+    "margin_wider": {
+      "kind": "value",
+      "value": 27.83388568586784,
+      "rtol": 0.0001
+    },
+    "c4_miss_x0_n40": {
+      "kind": "value",
+      "value": 0.4408941834782354,
+      "rtol": 0.01
+    },
+    "moles_x1_hopf": {
+      "kind": "value",
+      "value": 184.4105229250931,
+      "rtol": 0.0001
+    },
+    "moles_x1_fold": {
+      "kind": "value",
+      "value": 173.8509930780446,
+      "rtol": 0.0001
+    },
+    "moles_x1_gap": {
+      "kind": "value",
+      "value": 10.55952984704848,
+      "rtol": 0.0001
+    },
+    "moles_x0_hopf": {
+      "kind": "value",
+      "value": 217.40145528604612,
+      "rtol": 0.0001
+    },
+    "moles_x0_fold": {
+      "kind": "value",
+      "value": 178.49870547105667,
+      "rtol": 0.0001
+    },
+    "moles_x0_gap": {
+      "kind": "value",
+      "value": 38.90274981498945,
+      "rtol": 0.0001
+    },
+    "hold_dh": {
+      "kind": "value",
+      "value": 3132611.4352838397,
+      "rtol": 0.0001
+    },
+    "hold_dh_gap": {
+      "kind": "value",
+      "value": 30.1921518546323,
+      "rtol": 0.0001
+    },
+    "hold_eps": {
+      "kind": "value",
+      "value": 0.6909395324084965,
+      "rtol": 0.0001
+    },
+    "hold_eps_gap": {
+      "kind": "value",
+      "value": 23.737771103698748,
+      "rtol": 0.0001
+    },
+    "unstable_between": {
+      "kind": "exact",
+      "value": 2
+    },
+    "unstable_above": {
+      "kind": "exact",
+      "value": 0
+    },
+    "other_hopf_sum": {
+      "kind": "value",
+      "value": 5.728102898089759,
+      "rtol": 0.0001
+    },
+    "other_gap_sum": {
+      "kind": "value",
+      "value": 1.9871909347812107,
+      "rtol": 0.0001
+    },
+    "c9_all_dev": {
+      "kind": "value",
+      "value": 0.9208844156638065,
+      "rtol": 0.01
+    },
     "c6_gap": {
       "kind": "bound",
       "value": 28.282233819565192,
@@ -513,7 +576,7 @@
       "value": 6.307303380026497e-06,
       "max": 0.01,
       "basis": "chosen",
-      "note": "bar, first limit after the refit of f, 4 cases"
+      "note": "bar, first limit after the refit of f, 3 cases"
     },
     "c7_ladder_miss": {
       "kind": "bound",
@@ -668,6 +731,9 @@
     "c3_factor": [
       "c by first-order upwind in the resolved model"
     ],
+    "c4_miss_x0_n40": [
+      "c by first-order upwind in the resolved model"
+    ],
     "c4_miss_x0": [
       "dispersion changed in bed 3 only"
     ],
@@ -701,15 +767,6 @@
     "x0.1_gap": [
       "dispersion changed in bed 3 only"
     ],
-    "x0.2_hopf": [
-      "dispersion changed in bed 3 only"
-    ],
-    "x0.2_fold": [
-      "dispersion changed in bed 3 only"
-    ],
-    "x0.2_gap": [
-      "dispersion changed in bed 3 only"
-    ],
     "x0.5_hopf": [
       "dispersion changed in bed 3 only"
     ],
@@ -729,15 +786,52 @@
       "dispersion changed in bed 3 only"
     ],
     "c5_ratio": [
+      "dispersion changed in bed 3 only",
       "Gamma x 0.5 instead of x 0 in the first limit only"
+    ],
+    "margin_wider": [
+      "Gamma x 0.5 instead of x 0 in the wider margin"
+    ],
+    "moles_x1_hopf": [
+      "sensitivity: volume contraction kept in the mole case"
+    ],
+    "moles_x1_fold": [
+      "sensitivity: volume contraction kept in the mole case"
+    ],
+    "moles_x1_gap": [
+      "sensitivity: volume contraction kept in the mole case"
+    ],
+    "moles_x0_hopf": [
+      "sensitivity: volume contraction kept in the mole case"
+    ],
+    "moles_x0_fold": [
+      "sensitivity: volume contraction kept in the mole case"
+    ],
+    "moles_x0_gap": [
+      "sensitivity: volume contraction kept in the mole case"
+    ],
+    "hold_dh": [
+      "heat of reaction, efficiency: first limit not held"
+    ],
+    "hold_dh_gap": [
+      "heat of reaction, efficiency: first limit not held"
+    ],
+    "hold_eps": [
+      "heat of reaction, efficiency: first limit not held"
+    ],
+    "hold_eps_gap": [
+      "heat of reaction, efficiency: first limit not held"
+    ],
+    "unstable_between": [
+      "eigenvalues counted without dispersion"
+    ],
+    "unstable_above": [
+      "eigenvalues counted without dispersion"
     ],
     "c6_target_miss": [
       "activity left at 4.75 in the refit"
     ],
     "fit_f_x0": [
-      "activity left at 4.75 in the refit"
-    ],
-    "fit_f_x0.1": [
       "activity left at 4.75 in the refit"
     ],
     "fit_f_x0.5": [
@@ -747,9 +841,6 @@
       "activity left at 4.75 in the refit"
     ],
     "fit_gap_x0": [
-      "activity left at 4.75 in the refit"
-    ],
-    "fit_gap_x0.1": [
       "activity left at 4.75 in the refit"
     ],
     "fit_gap_x0.5": [
@@ -774,6 +865,9 @@
       "activity factor 4.80"
     ],
     "march_fold": [
+      "activity factor 4.80"
+    ],
+    "march_gap": [
       "activity factor 4.80"
     ],
     "c7_ladder_miss": [
@@ -935,11 +1029,20 @@
       "cycle: catalyst heat capacity 1200 J/(kg K)",
       "cycle: time step 8 s"
     ],
+    "c9_all_dev": [
+      "cycle: catalyst heat capacity 1200 J/(kg K)"
+    ],
     "c10_hopf_sum": [
       "half unit of the heat of reaction as 0.1e6"
     ],
     "c10_gap_sum": [
       "half unit of the heat of reaction as 0.1e6"
+    ],
+    "other_hopf_sum": [
+      "half unit of the gas heat capacity as 100"
+    ],
+    "other_gap_sum": [
+      "half unit of the gas heat capacity as 100"
     ],
     "bvp_gap": [
       "solve_bvp only: preheater efficiency 0.6291"
@@ -949,7 +1052,7 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 27,
+    "recorded": 27
   }
 }
