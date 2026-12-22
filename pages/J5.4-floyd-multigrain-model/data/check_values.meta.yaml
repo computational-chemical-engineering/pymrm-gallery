@@ -1,0 +1,30 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (Table I bounds, map lines, Eqs. 32 and 37, both levels, slopes at t = 0 and the growing particle with storage and film)"
+status: complete
+source:
+  authors: ["Floyd, S.", "Choi, K. Y.", "Taylor, T. W.", "Ray, W. H."]
+  year: 1986
+  title: "Polymerization of olefins through heterogeneous catalysis. III. Polymer particle modelling with an analysis of intraparticle heat and mass transfer effects"
+  container: "Journal of Applied Polymer Science 32, 2935-2960"
+  doi: 10.1002/app.1986.070320108
+  access: >
+    The equations are those of the paper: Eqs. 19-28 (pp. 2945-2948), 30-36 (pp. 2950-2951), 37-39
+    (pp. 2952-2953), 40-42 (pp. 2954-2955), with Table I (p. 2941). The growth balance, its slope at t = 0,
+    the critical moduli and the storage and film terms are the page's own, not the paper's. The values are
+    computed from these equations by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script j54_check_values.py (numpy and scipy: shooting from the particle centre, Chebyshev collocation in m^(2/3) with LSODA for the growing shells, exact sinh shells, quad, brentq and minimize_scalar; no pymrm, no page code), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "none beyond floating point for the closed-form and shooting rows; the rtol of the other rows also covers the finite-volume error of the page on 200 cells"
+conditions: >
+  Test particle A60: propylene slurry, 343 K, 4 mol/L, 60 um, D_l 1e-6 cm2/s, k_p C* 13.2 1/s per litre of
+  original particle, porosity 0.4 (CHOSEN); a60 with a tenth of k_p C*; film Bi 80 (Sh = 2, CHOSEN); catalyst
+  density 2.0 g/cm3 (CHOSEN) in the rows built on an observed rate.
+notes: "254 rows; the script's output, unchanged."
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name and the equations"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}
