@@ -14,10 +14,10 @@ acquisition:
   method: digitised
   resolution: '300 ppi; 1 px = 0.0072 decades in the ordinate'
   figure: Fig. 7, journal page 2952
-  tool: poppler pdftoppm + the planner's script digitise_floyd.py (numpy, Pillow), kept in the build notes, not in the repository
+  tool: poppler pdftoppm + the page's script digitise_floyd.py (numpy, Pillow), kept in the build notes, not in the repository
   procedure: '300 ppi 1-bit page scan. Axes from straight lines fitted to the four frame sides (skew removed). Curves followed from
     eye-read seed points, no model value used; value = median of a local linear fit to the centres of the dark runs in each of 25 abscissa bins.'
-  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  operator: assisted extraction (Claude Opus 5.6); sidecar brought to the repository schema for the gallery
   date: '2026-12-22'
   estimated_error: '+-0.014 decades in the ordinate (2 px; 1 px = 0.0072 decades)'
   completeness: '150 points on 6 curves'

@@ -134,7 +134,7 @@
     },
     "c6_rms_A_b02": {
       "kind": "bound",
-      "value": 0.656416525496708,
+      "value": 0.8425430633164643,
       "min": 0.3,
       "basis": "chosen",
       "note": "decades, DIGITISED Fig. 8, abscissa as labelled"
@@ -224,6 +224,14 @@
       "basis": "chosen",
       "note": "K at W = 1, beta 0.2"
     },
+    "c9_rise_W13": {
+      "kind": "bound",
+      "value": 4.011077975898778,
+      "min": 2.0,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "K at W = 1/3, beta 0.2"
+    },
     "c10_max_small": {
       "kind": "bound",
       "value": 0.8763085771699181,
@@ -236,14 +244,14 @@
       "value": 2.21889969335209,
       "max": 2.5,
       "basis": "chosen",
-      "note": "K, low activity, three densities"
+      "note": "K, observed 400, three densities"
     },
     "c10_min_high": {
       "kind": "bound",
       "value": 4.0275442769080865,
       "min": 2.5,
       "basis": "chosen",
-      "note": "K, high activity, 60 and 100 um, three densities"
+      "note": "K, observed 4000, 60 and 100 um, three densities"
     },
     "c10_line_lo": {
       "kind": "value",
@@ -349,6 +357,31 @@
     "c13_flip_um": {
       "kind": "value",
       "value": 78.95902843370247,
+      "rtol": 1e-06
+    },
+    "c13_kC_gas": {
+      "kind": "value",
+      "value": 534.4629859142174,
+      "rtol": 1e-06
+    },
+    "c13_kC_slurry": {
+      "kind": "value",
+      "value": 1838.3483373098052,
+      "rtol": 1e-06
+    },
+    "c13_400_eta_s": {
+      "kind": "value",
+      "value": 0.42857142857142855,
+      "rtol": 1e-09
+    },
+    "c13_400_gas_eta_l": {
+      "kind": "value",
+      "value": 0.6996236594513524,
+      "rtol": 1e-06
+    },
+    "c13_400_slurry_eta_l": {
+      "kind": "value",
+      "value": 0.07443181713815289,
       "rtol": 1e-06
     },
     "c14_order_min": {
@@ -522,6 +555,51 @@
       "value": 7.2295149505642105,
       "rtol": 0.001
     },
+    "c17_obs": {
+      "kind": "value",
+      "value": 999.7121827341356,
+      "rtol": 0.0001
+    },
+    "o4_min": {
+      "kind": "value",
+      "value": 0.9638473261764708,
+      "rtol": 0.0001
+    },
+    "o4_back": {
+      "kind": "value",
+      "value": 10.727421873177597,
+      "rtol": 0.001
+    },
+    "o4f_min": {
+      "kind": "value",
+      "value": 0.9901927241899413,
+      "rtol": 0.0001
+    },
+    "o4f_back": {
+      "kind": "value",
+      "value": 4.3813407833783815,
+      "rtol": 0.001
+    },
+    "o40_min": {
+      "kind": "value",
+      "value": 0.30782463677545224,
+      "rtol": 0.0001
+    },
+    "o40_back": {
+      "kind": "value",
+      "value": 2992.829380885192,
+      "rtol": 0.001
+    },
+    "o40f_min": {
+      "kind": "value",
+      "value": 0.3308094545072912,
+      "rtol": 0.0001
+    },
+    "o40f_back": {
+      "kind": "value",
+      "value": 2136.703675268783,
+      "rtol": 0.001
+    },
     "c18_over_limit": {
       "kind": "bound",
       "value": 1.346329843712848,
@@ -544,14 +622,14 @@
       "value": 0.6650737280852538,
       "max": 1.0,
       "basis": "chosen",
-      "note": "yield ratio over initial ratio, low activity"
+      "note": "yield ratio over initial ratio, kinetic 400"
     },
     "c19_high": {
       "kind": "bound",
       "value": 1.8584264203851077,
       "min": 1.0,
       "basis": "chosen",
-      "note": "yield ratio over initial ratio, high activity"
+      "note": "yield ratio over initial ratio, kinetic 4000"
     },
     "c19_initial_low": {
       "kind": "value",
@@ -611,14 +689,14 @@
       "value": 1.0013146851351888,
       "min": 1.0,
       "basis": "chosen",
-      "note": "low activity, storage, tau 0.01 to 251"
+      "note": "kinetic 400, storage, tau 0.01 to 251"
     },
     "c21_low_film": {
       "kind": "bound",
       "value": 1.0019707142137155,
       "min": 1.0,
       "basis": "chosen",
-      "note": "low activity, storage and film, tau 0.01 to 251"
+      "note": "kinetic 400, storage and film, tau 0.01 to 251"
     },
     "film_min": {
       "kind": "value",
@@ -875,20 +953,23 @@
     "c9_rise_W1": [
       "beta = 0.02"
     ],
+    "c9_rise_W13": [
+      "beta = 0.02"
+    ],
     "c10_max_small": [
       "60 um in place of the 20 um points"
     ],
     "c10_max_low": [
-      "low-activity points at 4000 g/(g cat h)"
+      "observed-400 points at 4000 g/(g cat h)"
     ],
     "c10_min_high": [
-      "high-activity points at 400 g/(g cat h)"
+      "observed-4000 points at 400 g/(g cat h)"
     ],
     "c10_line_lo": [
-      "low-activity points at 4000 g/(g cat h)"
+      "observed-400 points at 4000 g/(g cat h)"
     ],
     "c10_line_hi": [
-      "low-activity points at 4000 g/(g cat h)"
+      "observed-400 points at 4000 g/(g cat h)"
     ],
     "c11_rise_1e4": [
       "point 2 at Phi_g = 1 for both diffusivities"
@@ -938,6 +1019,25 @@
       "corner with 100 um particles"
     ],
     "c13_flip_um": [
+      "corner with crystallites of 0.01 um"
+    ],
+    "c13_kC_gas": [
+      "corner with 100 um particles",
+      "corner with crystallites of 0.01 um"
+    ],
+    "c13_kC_slurry": [
+      "corner with 100 um particles",
+      "corner with crystallites of 0.01 um"
+    ],
+    "c13_400_eta_s": [
+      "corner with crystallites of 0.01 um"
+    ],
+    "c13_400_gas_eta_l": [
+      "corner with 100 um particles",
+      "corner with crystallites of 0.01 um"
+    ],
+    "c13_400_slurry_eta_l": [
+      "corner with 100 um particles",
       "corner with crystallites of 0.01 um"
     ],
     "c14_order_min": [
@@ -1020,13 +1120,16 @@
       "limits with twice the storage number"
     ],
     "c17_min": [
-      "low activity in place of A60 (quasi-steady)"
+      "kinetic 400 in place of A60 (quasi-steady)"
     ],
     "c17_back": [
-      "low activity in place of A60 (quasi-steady)"
+      "kinetic 400 in place of A60 (quasi-steady)"
     ],
     "c17_t_min": [
-      "low activity in place of A60 (quasi-steady)"
+      "kinetic 400 in place of A60 (quasi-steady)"
+    ],
+    "c17_obs": [
+      "kinetic 400 in place of A60 (quasi-steady)"
     ],
     "beyond_min": [
       "q = 0.4 among the points beyond the limits"
@@ -1041,25 +1144,25 @@
       "point 4 against the limit with twice the storage"
     ],
     "c19_low": [
-      "size effect with high activity for low"
+      "size effect with kinetic 4000 for 400"
     ],
     "c19_high": [
       "size effect with uniform growth",
-      "size effect with low activity for high"
+      "size effect with kinetic 400 for 4000"
     ],
     "c19_initial_low": [
-      "size effect with high activity for low"
+      "size effect with kinetic 4000 for 400"
     ],
     "c19_yield_low": [
       "size effect with uniform growth",
-      "size effect with high activity for low"
+      "size effect with kinetic 4000 for 400"
     ],
     "c19_initial_high": [
-      "size effect with low activity for high"
+      "size effect with kinetic 400 for 4000"
     ],
     "c19_yield_high": [
       "size effect with uniform growth",
-      "size effect with low activity for high"
+      "size effect with kinetic 400 for 4000"
     ],
     "c20_a_crit": [
       "solid catalyst with porous product (a times 0.6)",
@@ -1081,40 +1184,40 @@
       "ten times the storage number"
     ],
     "c21_low": [
-      "low activity without storage"
+      "kinetic 400 without storage"
     ],
     "c21_low_film": [
-      "low activity without storage"
+      "kinetic 400 without storage"
     ],
     "film_min": [
-      "film ten times thicker (Bi 8)"
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"
     ],
     "c22_min": [
-      "film ten times thicker (Bi 8)"
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"
     ],
     "c22_back": [
-      "film ten times thicker (Bi 8)"
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"
     ],
     "c25_min": [
-      "film ten times thicker (Bi 8)",
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)",
       "D_l = 5e-6 with the monomer flow"
     ],
     "c25_back": [
       "half the monomer flow"
     ],
     "c25_E0": [
-      "film ten times thicker (Bi 8)",
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)",
       "D_l = 5e-6 with the monomer flow",
       "half the monomer flow"
     ],
     "c23_q04": [
-      "D_l as g^q at low activity"
+      "D_l as g^q at kinetic 400"
     ],
     "c23_q05": [
       "D_l as g^q without storage and film"
     ],
     "c23_q_flip": [
-      "D_l as g^q at low activity"
+      "D_l as g^q at kinetic 400"
     ],
     "c24_Dl4": [
       "D_l range with 30 um particles"
@@ -1127,28 +1230,52 @@
       "half the monomer flow"
     ],
     "bqs_min": [
-      "C* per litre of original particle in the basis runs"
+      "sensitivity: C* per litre of original particle in the basis runs"
     ],
     "bsf_min": [
-      "C* per litre of original particle in the basis runs"
+      "sensitivity: C* per litre of original particle in the basis runs"
     ],
     "bsf_back": [
-      "C* per litre of original particle in the basis runs"
+      "sensitivity: C* per litre of original particle in the basis runs"
     ],
     "low_min": [
-      "low activity at twice the modulus; 60 um for 100 um"
+      "kinetic 400 at twice the modulus; 60 um for 100 um"
     ],
     "big_min": [
-      "low activity at twice the modulus; 60 um for 100 um"
+      "kinetic 400 at twice the modulus; 60 um for 100 um"
     ],
     "big_back": [
-      "low activity at twice the modulus; 60 um for 100 um"
+      "kinetic 400 at twice the modulus; 60 um for 100 um"
     ],
     "por_min": [
-      "porosity 0.3 in place of 0.2"
+      "sensitivity: porosity 0.3 in place of 0.2"
     ],
     "por_back": [
-      "porosity 0.3 in place of 0.2"
+      "sensitivity: porosity 0.3 in place of 0.2"
+    ],
+    "o4_min": [
+      "point 4 observed at 500 g/(g cat h) in place of 400"
+    ],
+    "o4_back": [
+      "point 4 observed at 500 g/(g cat h) in place of 400"
+    ],
+    "o4f_min": [
+      "point 4 observed at 500 g/(g cat h) in place of 400"
+    ],
+    "o4f_back": [
+      "point 4 observed at 500 g/(g cat h) in place of 400"
+    ],
+    "o40_min": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
+    "o40_back": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
+    "o40f_min": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
+    ],
+    "o40f_back": [
+      "high activity observed at 3000 g/(g cat h) in place of 4000"
     ],
     "lim_uniform_gap": [
       "Eq. 38 with Phi_g^3 left in"
@@ -1158,13 +1285,13 @@
     ]
   },
   "rows": {
-    "defined": 58,
-    "recorded": 58
+    "defined": 60,
+    "recorded": 60
   },
   "rows_nan": {
     "c25_back": [
       "D_l = 5e-6 with the monomer flow",
-      "film ten times thicker (Bi 8)"
+      "sensitivity: film ten times thicker (Bi 8, Sh 0.2)"
     ]
   }
 }

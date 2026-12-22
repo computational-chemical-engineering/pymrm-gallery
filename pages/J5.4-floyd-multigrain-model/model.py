@@ -113,6 +113,19 @@ def observable(Rob, dc_um, D_phi, sys, rho_c):
     return rho_c * Rob * (dc_um * 0.5e-4) ** 2 / (3.6 * sys.M * sys.MW * D_phi)
 
 
+def kinetic_activity(kC, rho_c=2.0, sys=None):
+    """Kinetic activity in g/(g cat h) of a rate constant ``k_p C*`` (1/s): the rate with no resistance."""
+    sys = TABLE1["PPs"] if sys is None else sys
+    return 3.6 * sys.M * sys.MW * kC / rho_c
+
+
+def observed_particle(Rob, dc_um=60.0, D=1e-6, rho_c=2.0, sys=None):
+    """``a02`` and ``kC`` of the particle that shows ``Rob`` g/(g cat h): Eqs. 41 and 42, no film."""
+    sys = TABLE1["PPs"] if sys is None else sys
+    a02 = x_of_W(observable(Rob, dc_um, D, sys, rho_c))
+    return dict(a02=a02, kC=a02 * D / (dc_um * 0.5e-4) ** 2)
+
+
 # ------------------------------------------------------------- shooting (second route)
 def _shoot(f, y0, stop):
     """Integrate y'' + 2 y'/x = f(y) from the centre value to ``y = stop``: (x, y')."""
@@ -691,9 +704,12 @@ def fig8_curve(beta, gamma):
             a = np.logspace(-2, 3, 400)
             _CACHE[key] = a, eta_l(a * a)
         else:
-            # centre values down to exp(-340): the reading alpha/3 needs alpha_l up to 300
             z = np.concatenate([np.linspace(-8.0, 10.0, 110), np.geomspace(10.5, 340.0, 50)])
-            _CACHE[key] = tuple(np.array([pellet_shot(_centre(x), beta, gamma)[:2] for x in z]).T)
+            al, et = np.array([pellet_shot(_centre(x), beta, gamma)[:2] for x in z]).T
+            # the shooting stops below the largest alpha_l the reading alpha/3 needs; beyond it
+            # the particle reacts in a thin outer layer, so eta_l is proportional to 1/alpha_l
+            far = np.geomspace(1.05 * al[-1], 1e3, 60)
+            _CACHE[key] = np.r_[al, far], np.r_[et, et[-1] * al[-1] / far]
     return _CACHE[key]
 
 
@@ -718,27 +734,30 @@ def implied_densities(data, law=eta_l, fig5_rc=0.01, fig6_eta=0.95):
     return out
 
 
-def study_maps(data, fig4_scale=1.0, law=eta_l, fig5_rc=0.01, fig6_eta=0.95,
-               fig5_line=("fig5", "eta_s=0.95"), gamma8=20.0, reading_W="W",
-               reading_A="alpha/3", phi_far=np.inf, fig7_factor=1.0):
-    """C3 to C6: the drawn curves against the equations (all figures DIGITISED)."""
-    out, r = {}, []
+def _maps_fig4(data, fig4_scale, phi_far):
+    r = []
     for curve, d in data["fig4"].groupby("curve"):
         phi = np.inf if "inf" in curve else float(curve.split("=")[1])
         r += list(np.log10(d.iloc[:, 2] / eta_s(phi, (fig4_scale * d.iloc[:, 1]) ** 2)))
-    out["c3_fig4_rms"] = _dec_rms(r)
-    out["c3_phi_ratio"] = eta_s(2.0, 100.0) / eta_s(phi_far, 100.0)
+    return {"c3_fig4_rms": _dec_rms(r), "c3_phi_ratio": eta_s(2.0, 100.0) / eta_s(phi_far, 100.0)}
+
+
+def _maps_density(data, law, fig5_rc, fig6_eta, fig5_line):
     rho = implied_densities(data, law, fig5_rc, fig6_eta)
     v = np.array([x for (f, _), x in rho.items() if f != "fig5"])
     v5 = np.array([x for (f, _), x in rho.items() if f == "fig5"])
-    out.update(c4_count=len(v), c4_min=v.min(), c4_max=v.max(), c4_spread=v.max() / v.min(),
-               c5_rho_caption=v5.mean() * (0.01 / 0.05) ** 2, c5_rho_001=v5.mean())
 
     def level(fig, curve):
         d = data[fig][data[fig].curve == curve]
         return np.mean(np.log10(d.iloc[:, 2].to_numpy() / d.iloc[:, 1].to_numpy()))
-    out["c5_over_005"] = 10 ** (level(*fig5_line) - level("fig6", "r_c=0.05um"))
-    out["c5_over_001"] = 10 ** (level(*fig5_line) - level("fig6", "r_c=0.01um"))
+    return {"c4_count": len(v), "c4_min": v.min(), "c4_max": v.max(), "c4_spread": v.max() / v.min(),
+            "c5_rho_caption": v5.mean() * (0.01 / 0.05) ** 2, "c5_rho_001": v5.mean(),
+            "c5_over_005": 10 ** (level(*fig5_line) - level("fig6", "r_c=0.05um")),
+            "c5_over_001": 10 ** (level(*fig5_line) - level("fig6", "r_c=0.01um"))}
+
+
+def _maps_fig7(data, fig7_factor):
+    out = {}
     for lab, gam in (("table", None), ("20", 20.0)):
         w = []
         for curve, d in data["fig7"].groupby("curve"):
@@ -746,15 +765,32 @@ def study_maps(data, fig4_scale=1.0, law=eta_l, fig5_rc=0.01, fig6_eta=0.95,
             dc2 = 14400.0 * s.ke * s.T * s.MW * float(curve.split("=")[1]) / (s.dH * (gam or s.gamma) * d.iloc[:, 1])
             w.append(10 ** np.mean(np.log10(fig7_factor * dc2 / (d.iloc[:, 2] * 1e-4) ** 2)))
         out[f"fig7_rho_{lab}_min"], out[f"fig7_rho_{lab}_max"] = min(w), max(w)
+    return out
+
+
+def _maps_fig8(data, gamma8, reading_W, reading_A):
     abscissa = {"W": lambda a, e: a * a * e, "alpha/3": lambda a, e: a / 3, "alpha^2/9": lambda a, e: a * a / 9}
+    out = {}
     for lab, beta in (("b0", 0.0), ("b02", 0.2)):
         d = data["fig8"][data["fig8"].curve == ("beta=0" if beta == 0 else "beta=0.2")]
         al, et = fig8_curve(beta, gamma8)
         for key, reading in (("W", reading_W), ("A", reading_A)):
             X = np.log10(abscissa[reading](al, et))
             f = PchipInterpolator(X, np.log10(et), extrapolate=False)
-            out[f"c6_rms_{key}_{lab}"] = _dec_rms(np.log10(d.iloc[:, 2]) - f(np.log10(d.iloc[:, 1])))
+            r = np.log10(d.iloc[:, 2].to_numpy()) - f(np.log10(d.iloc[:, 1].to_numpy()))
+            if np.isnan(r).any():
+                raise RuntimeError(f"Fig. 8, beta = {beta}: {np.isnan(r).sum()} nodes outside the curve read as {reading}")
+            out[f"c6_rms_{key}_{lab}"] = _dec_rms(r)
+            out[f"c6_nodes_{lab}"] = len(r)
     return out
+
+
+def study_maps(data, fig4_scale=1.0, law=eta_l, fig5_rc=0.01, fig6_eta=0.95,
+               fig5_line=("fig5", "eta_s=0.95"), gamma8=20.0, reading_W="W",
+               reading_A="alpha/3", phi_far=np.inf, fig7_factor=1.0):
+    """C3 to C6: the drawn curves against the equations (all figures DIGITISED)."""
+    return {**_maps_fig4(data, fig4_scale, phi_far), **_maps_density(data, law, fig5_rc, fig6_eta, fig5_line),
+            **_maps_fig7(data, fig7_factor), **_maps_fig8(data, gamma8, reading_W, reading_A)}
 
 
 def study_heat(delta=1.0, n=200):
@@ -777,10 +813,12 @@ def study_heat_limit(target=2.0):
 
 
 def study_criterion(beta=0.2, gamma=20.0, T=343.0, n=200):
-    """C9: the rise at alpha_l = 1 and at W = 1."""
+    """C9: the rise at alpha_l = 1, at W = 1 and at W = 1/3 (alpha_l = 1 as Fig. 8 is labelled)."""
     p = Pellet(n)
     r, w = p.reaction(beta, gamma, alpha=1.0), p.reaction(beta, gamma, W=1.0)
-    return {"c9_rise_alpha1": beta * T * r["drop"], "c9_rise_W1": beta * T * w["drop"], "c9_eta_alpha1": r["eta"]}
+    w3 = p.reaction(beta, gamma, W=1.0 / 3.0)
+    return {"c9_rise_alpha1": beta * T * r["drop"], "c9_rise_W1": beta * T * w["drop"],
+            "c9_rise_W13": beta * T * w3["drop"], "c9_eta_alpha1": r["eta"]}
 
 
 def rises(Rob, dc_um, rho=2.0, systems=("PPg", "PEg"), n=200):
@@ -829,6 +867,9 @@ def corner(sys, rho, dc_um=60.0, rc_um=0.1, Phi=1.0, D_l=None, D_s=1e-8, meq=1.0
     return es, eta_l(x_of_W(observable(4000.0, dc_um, (D_l or sys.D_l[0]) * Phi, sys, rho)))
 
 
+KC_TABLE_MAX = 400.0   # 1/s, upper end of k_p C* of Table I (transcribed)
+
+
 def study_corner(dc_um=60.0, rc_um=0.1, D_gas=1e-4):
     """C13: ethylene gas (D) and slurry (C) at the worst corner of Table I."""
     gas, slu, D, C = [], [], TABLE1["PEg"], TABLE1["PEs"]
@@ -840,7 +881,17 @@ def study_corner(dc_um=60.0, rc_um=0.1, D_gas=1e-4):
     es, el = corner(D, 2.0, dc_um, rc_um, D_l=D_gas, meq=0.5)
     cs, cl = corner(C, 2.0, dc_um, rc_um)
     W = (lambda x: x * eta_l(x))(x_of_eta(es))
-    return {"c13_gas_margin": min(gas), "c13_slurry_max": max(slu), "c13_gas_eta_s": es, "c13_gas_eta_l": el, "c13_slurry_eta_s": cs,
+    # k_p C* that the observed rate needs: alpha_l^2 = R_c^2 eta_s k_p C* (M_eq/M_b)/D_l
+    R2 = (dc_um * 0.5e-4) ** 2
+    kC = {lab: x_of_W(observable(4000.0, dc_um, D_l, sy, 2.0)) * D_l / (R2 * e * meq)
+          for lab, sy, D_l, meq, e in (("gas", D, D_gas, 0.5, es), ("slurry", C, C.D_l[0], 1.0, cs))}
+    # both factors at the upper end of Table I's k_p C*, with D_s at its lower end
+    e400 = eta_s(np.inf, (rc_um * 1e-4) ** 2 * KC_TABLE_MAX / (3.0 * 1e-8))
+    l400 = {lab: eta_l(R2 * e400 * KC_TABLE_MAX * meq / D_l)
+            for lab, D_l, meq in (("gas", D_gas, 0.5), ("slurry", C.D_l[0], 1.0))}
+    return {"c13_kC_gas": kC["gas"], "c13_kC_slurry": kC["slurry"], "c13_400_eta_s": e400,
+            "c13_400_gas_eta_l": l400["gas"], "c13_400_slurry_eta_l": l400["slurry"],
+            "c13_gas_margin": min(gas), "c13_slurry_max": max(slu), "c13_gas_eta_s": es, "c13_gas_eta_l": el, "c13_slurry_eta_s": cs,
             "c13_slurry_eta_l": cl, "c13_flip_um": dc_um * np.sqrt(W / observable(4000.0, dc_um, D_gas, D, 2.0))}
 
 
@@ -912,7 +963,9 @@ def study_loss(tag, a02=A60, kC=13.2, s=0.0, Bi=None, q=0.0, phi_m=0.0, T=1000.0
     """C17, C21, C22, C25: depth and length of the loss of one particle, times in seconds."""
     k = k_growth(kC)
     m, t, b = loss_of(T=T, start=start, a02=a02, s=s, Bi=Bi, q=q, phi_m=phi_m)
-    return {f"{tag}_min": m, f"{tag}_t_min": t / k, f"{tag}_back": b / k, f"{tag}_E0": run(T, start, a02=a02, s=s, Bi=Bi, q=q, phi_m=phi_m)[0]}
+    E0 = run(T, start, a02=a02, s=s, Bi=Bi, q=q, phi_m=phi_m)[0]
+    return {f"{tag}_min": m, f"{tag}_t_min": t / k, f"{tag}_back": b / k, f"{tag}_E0": E0,
+            f"{tag}_obs": kinetic_activity(kC) * E0}                      # observed activity at the start
 
 
 def study_point4(D=1e-6, s=None):
