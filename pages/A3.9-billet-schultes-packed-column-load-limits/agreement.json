@@ -23,6 +23,21 @@
       "basis": "tolerance",
       "note": "turning point against Eqs. 13 and 36, six values, Richardson (80, 160)"
     },
+    "c2_psi_H_test": {
+      "kind": "value",
+      "value": 0.5834340704898863,
+      "rtol": 1e-06
+    },
+    "c2_psi_H_1e-4": {
+      "kind": "value",
+      "value": 0.5848916230085095,
+      "rtol": 1e-06
+    },
+    "c2_psi_H_1e-3": {
+      "kind": "value",
+      "value": 0.5976687224253622,
+      "rtol": 1e-06
+    },
     "c3_order_min": {
       "kind": "bound",
       "value": 1.9995787144832204,
@@ -145,6 +160,28 @@
       "min_margin": 1e-06,
       "note": "of 65 packings within 0.65 to 0.75, least over six FP"
     },
+    "c8_load_4": {
+      "kind": "value",
+      "value": 0.6623892671738534,
+      "rtol": 1e-06
+    },
+    "c8_load_40": {
+      "kind": "value",
+      "value": 0.6322418485870609,
+      "rtol": 1e-06
+    },
+    "c8_load_144": {
+      "kind": "value",
+      "value": 0.34341872119952704,
+      "rtol": 1e-06
+    },
+    "c8_above_80": {
+      "kind": "exact",
+      "value": 58,
+      "margin": 0.04572196362064396,
+      "min_margin": 0.0001,
+      "note": "of 65 packings with the loading point above FP 0.4 at 80 m3/(m2 h)"
+    },
     "c9_low": {
       "kind": "bound",
       "value": 0.1510931628683148,
@@ -236,6 +273,12 @@
       "basis": "chosen",
       "note": "DIGITISED: the same at 90.5 to 135.8 m3/(m2 h), smallest"
     },
+    "c13_line": {
+      "kind": "value",
+      "value": 0.0279529270011718,
+      "rtol": 0.001,
+      "note": "DIGITISED: gas load at 700 Pa/m, 45.3 m3/(m2 h), against the drawn line"
+    },
     "c13_flip": {
       "kind": "value",
       "value": 514.0185896117666,
@@ -305,6 +348,71 @@
       "value": 1.092189724753935,
       "rtol": 0.001
     },
+    "c15_window_a": {
+      "kind": "value",
+      "value": 1.7195375494665248,
+      "rtol": 0.001
+    },
+    "c15_window_b": {
+      "kind": "value",
+      "value": 1.732927086090429,
+      "rtol": 0.001
+    },
+    "c15_window_c": {
+      "kind": "value",
+      "value": 1.5865354217509369,
+      "rtol": 0.001
+    },
+    "c15_window_moved_a": {
+      "kind": "value",
+      "value": 1.1580412758476912,
+      "rtol": 0.001
+    },
+    "c15_window_moved_b": {
+      "kind": "value",
+      "value": 1.02335016019503,
+      "rtol": 0.001
+    },
+    "c15_window_moved_c": {
+      "kind": "value",
+      "value": 1.0240764314400517,
+      "rtol": 0.001
+    },
+    "c15_window_rival_a": {
+      "kind": "value",
+      "value": 1.2185114457845931,
+      "rtol": 0.001
+    },
+    "c15_window_rival_b": {
+      "kind": "value",
+      "value": 1.2240693707865662,
+      "rtol": 0.001
+    },
+    "c15_window_rival_c": {
+      "kind": "value",
+      "value": 1.1268991020182542,
+      "rtol": 0.001
+    },
+    "c15_window_own_a": {
+      "kind": "value",
+      "value": 1.0392191240615114,
+      "rtol": 0.001
+    },
+    "c15_window_own_b": {
+      "kind": "value",
+      "value": 0.89492843272501,
+      "rtol": 0.001
+    },
+    "c15_window_own_c": {
+      "kind": "value",
+      "value": 0.8525653768786068,
+      "rtol": 0.001
+    },
+    "c15_lump_min": {
+      "kind": "value",
+      "value": 1.409759414842687,
+      "rtol": 0.001
+    },
     "c16_min": {
       "kind": "bound",
       "value": 0.9962838331031258,
@@ -359,6 +467,26 @@
       "value": 0.11400374647653384,
       "rtol": 0.001
     },
+    "c17_rms_own": {
+      "kind": "value",
+      "value": 0.0992408055829914,
+      "rtol": 0.001
+    },
+    "c17_whole_moved": {
+      "kind": "value",
+      "value": 0.26420371344880345,
+      "rtol": 0.001
+    },
+    "c17_whole_rival": {
+      "kind": "value",
+      "value": 0.25380737418613286,
+      "rtol": 0.001
+    },
+    "c17_whole_own": {
+      "kind": "value",
+      "value": 0.11651554468331154,
+      "rtol": 0.001
+    },
     "c18_dev": {
       "kind": "bound",
       "value": 0.08105877802196937,
@@ -377,6 +505,18 @@
     "c2_gap": [
       "gas pressure gradient on the film",
       "slip length of half a cell at the wall"
+    ],
+    "c2_psi_H_test": [
+      "gas pressure gradient on the film",
+      "(1 - H)^1.5 of Eq. 29 left out of the film's resistance"
+    ],
+    "c2_psi_H_1e-4": [
+      "gas pressure gradient on the film",
+      "(1 - H)^1.5 of Eq. 29 left out of the film's resistance"
+    ],
+    "c2_psi_H_1e-3": [
+      "gas pressure gradient on the film",
+      "(1 - H)^1.5 of Eq. 29 left out of the film's resistance"
     ],
     "c3_order_min": [
       "slip length of half a cell at the wall"
@@ -439,6 +579,19 @@
     "c8_inside_least": [
       "exponent -0.194 for -0.326 at loading"
     ],
+    "c8_load_4": [
+      "exponent -0.194 for -0.326 at loading"
+    ],
+    "c8_load_40": [
+      "viscosity powers of Eqs. 35 and 40 dropped",
+      "exponent -0.194 for -0.326 at loading"
+    ],
+    "c8_load_144": [
+      "viscosity powers of Eqs. 35 and 40 dropped"
+    ],
+    "c8_above_80": [
+      "viscosity powers of Eqs. 35 and 40 dropped"
+    ],
     "c9_low": [
       "C_S regressed in place of C_Fl"
     ],
@@ -485,6 +638,12 @@
     "c13_out": [
       "exponent 6 for 13 in Eqs. 12 and 14"
     ],
+    "c13_line": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "exponent -0.326 for -0.194 at flooding",
+      "10000 for 13300 in the Froude factor of Eq. 29",
+      "no wall factor"
+    ],
     "c14_dev": [
       "exponent -0.326 for -0.194 at flooding"
     ],
@@ -524,15 +683,72 @@
     ],
     "c15_rival_a": [
       "exponent 6 for 13 in Eqs. 12 and 14",
-      "rival coefficient 8 for 7"
+      "sensitivity: rival coefficient 8 for the CHOSEN 7"
     ],
     "c15_rival_b": [
       "exponent 6 for 13 in Eqs. 12 and 14",
-      "rival coefficient 8 for 7"
+      "sensitivity: rival coefficient 8 for the CHOSEN 7"
     ],
     "c15_rival_c": [
       "exponent 6 for 13 in Eqs. 12 and 14",
-      "rival coefficient 8 for 7"
+      "sensitivity: rival coefficient 8 for the CHOSEN 7"
+    ],
+    "c15_window_a": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_window_b": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_window_c": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_window_moved_a": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_window_moved_b": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_window_moved_c": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_window_rival_a": [
+      "sensitivity: rival coefficient 8 for the CHOSEN 7"
+    ],
+    "c15_window_rival_b": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "sensitivity: rival coefficient 8 for the CHOSEN 7"
+    ],
+    "c15_window_rival_c": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "sensitivity: rival coefficient 8 for the CHOSEN 7"
+    ],
+    "c15_window_own_a": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_window_own_b": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_window_own_c": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "reading: bracket of Eq. 16 on beta_L itself",
+      "coefficient 6 for 10.5 in Eq. 15"
+    ],
+    "c15_lump_min": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "coefficient 6 for 10.5 in Eq. 15"
     ],
     "c16_min": [
       "coefficient 6 for 10.5 in Eq. 15"
@@ -562,7 +778,24 @@
     ],
     "c17_rms_rival": [
       "exponent 6 for 13 in Eqs. 12 and 14",
-      "rival coefficient 8 for 7",
+      "sensitivity: rival coefficient 8 for the CHOSEN 7",
+      "drawn curves replaced by curves computed as printed"
+    ],
+    "c17_rms_own": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "drawn curves replaced by curves computed as printed"
+    ],
+    "c17_whole_moved": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "drawn curves replaced by curves computed as printed"
+    ],
+    "c17_whole_rival": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
+      "sensitivity: rival coefficient 8 for the CHOSEN 7",
+      "drawn curves replaced by curves computed as printed"
+    ],
+    "c17_whole_own": [
+      "exponent 6 for 13 in Eqs. 12 and 14",
       "drawn curves replaced by curves computed as printed"
     ],
     "c18_dev": [
@@ -580,7 +813,7 @@
     ]
   },
   "rows": {
-    "defined": 24,
-    "recorded": 24
+    "defined": 25,
+    "recorded": 25
   }
 }

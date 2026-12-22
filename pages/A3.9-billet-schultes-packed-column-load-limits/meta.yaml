@@ -32,7 +32,7 @@ origin_not_consulted: >
   makes no statement about their content, or about how the authors derived Eqs. 11, 13, 31 and 36.
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 9
+runtime_seconds: 13
 datasets:
   - billet-1999-table2-packings.csv
   - billet-1999-fig3-model-curves.csv
@@ -54,16 +54,16 @@ adds: >
   figures are the page's additions.
 
 agreement: >
-  One laminar film with gas shear returns the four load equations. The flooding velocity (Eq. 36)
-  follows from the condition the paper names, zero velocity gradient at the packing, if the gas pressure
-  gradient also acts on the film; it also follows from the turning point of the film with shear alone,
-  the largest gas velocity at which the film still carries the liquid load down. The flooding holdup
-  (Eq. 13) follows from the turning point; of the two conditions tested it is the only one that gives
-  it, because a film without a gradient at the packing carries no liquid down, with or without the gas
-  pressure gradient. The paper does not print its derivation, so the page does not say which route the
-  authors took. The method run from the printed constants is scored on the digitised markers of Fig. 4
-  and on the flood ends and calculated curves of Fig. 3; the values are printed on the page and checked
-  by CI.
+  One laminar film under gas shear returns the four load equations, with a resistance coefficient that
+  does not depend on the holdup. The flooding velocity (Eq. 36) follows from the condition the paper
+  names, zero velocity gradient at the packing, if the gas pressure gradient also acts on the film, and
+  from the turning point of the film with shear alone, the largest gas velocity at which the film still
+  carries the liquid load down (at a resistance coefficient that does not depend on the holdup). Of these
+  two conditions only the turning point gives the flooding holdup (Eq. 13). The paper prints no
+  derivation, so the page does not say which route the authors took. The method run from the printed
+  constants is scored on the digitised markers of Fig. 4 and on the flood ends and calculated curves of
+  Fig. 3. Near flooding the printed Eqs. 6 and 14 to 16 lie above the drawn curves; three readings come
+  closer, and which formula was meant stays open. The values are printed on the page and checked by CI.
 
 caveats: >
   The paper prints no fluid properties: they are CHOSEN, as are the thresholds, which were set after a planning

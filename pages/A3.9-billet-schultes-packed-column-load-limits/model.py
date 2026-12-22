@@ -26,6 +26,8 @@ TABLE1_LOADS = (4.88, 144.0)      # Table 1, loading and flooding, m3/(m2 h)
 PRESSURE_DROP_TOP = 60.1          # Table 1, pressure drop, largest liquid load, m3/(m2 h)
 FLOOD_END = {"a": 3.205, "b": 3.42, "c": 4.06}   # DIGITISED ends of the curves of Fig. 3, Pa^0.5
 PLATEAU = 3.00                    # DIGITISED level of panel b below loading, 1/m
+LINE_45 = 3.356                   # DIGITISED: F_V of the drawn line of Fig. 4 for 45.3 m3/(m2 h) at 700 Pa/m, Pa^0.5
+TAIL_READ = 0.02                  # difference in F_V between two readings of the tail of panel b of Fig. 3, Pa^0.5
 
 
 # ---------------------------------------------------------------- inputs
@@ -119,6 +121,7 @@ class Config:
     jac_shear: float = 1.0       # weight of d(shear)/dH in the Jacobian
     beta_dropped: float = 1.0    # beta of the film with the gas pressure gradient on it (C6)
     beta_wall: float = 1.0       # beta of the film without wall gradient that is compared with Eq. 36
+    psi_powers: tuple = (1.5, 0.3)   # powers of 1 - H and of H in the resistance coefficient of Eq. 29
     nu_top: float = 0.0          # another liquid viscosity in the scan of W, m2/s (0: water)
     # printed algebra
     g: float = 9.81
@@ -142,6 +145,8 @@ class Config:
     organic: Fluids = field(default_factory=chlorobenzene_ethylbenzene)
     ring_b: float = 117.1        # a of the 50 mm plastic Hiflow row used in panel b
     window: float = 0.97         # largest F_V scored, over the drawn flood end
+    point_refs: bool = False     # panel a: loading and flooding references at the liquid load of each point
+    full_room: bool = False      # panel a: (eps - h_L,S)^(1/2) of Eq. 8 varies with the load, not in the lump
     synthetic: bool = False      # Fig. 3 curves replaced by curves computed as printed
 
 
@@ -225,9 +230,14 @@ class Film:
         e = 1.0 - H
         return H**2 * (1 - self.beta * k / e**3) * self.u_weight - k * H / e**2 * self.u_shear
 
-    def fold(self, W):
-        """Turning point ``(H, k)``: the one root of ``dk/dH`` between the film without gas and H = 0.95."""
-        r = checks.find_roots(lambda H: self.slope(H, W), (3 * W) ** (1 / 3) * 1.001, 0.95,
+    def fold(self, W, powers=(0.0, 0.0)):
+        """Turning point ``(H, k)``: the one root between the film without gas and H = 0.95.
+
+        The root is that of ``d(k/f)/dH`` with ``f = (1 - H)^p H^m`` the part of the resistance coefficient
+        that depends on the holdup; ``powers = (p, m)``, and ``(0, 0)`` is ``dk/dH = 0``.
+        """
+        p, m = powers
+        r = checks.find_roots(lambda H: self.slope(H, W) - self.gas_load(H, W) * (m / H - p / (1 - H)), (3 * W) ** (1 / 3) * 1.001, 0.95,
                               n_scan=200, xtol=1e-14)
         if len(r["roots"]) != 1 or r["failed"]:
             raise RuntimeError(f"turning point: {r['message']}")
@@ -302,6 +312,7 @@ def study_film(cfg, ctx):
         exact.append(np.log2(np.abs(e[:-1] / e[1:])))
         gaps.append(richardson(v)[:2] / ref - 1)
         out["folds"][tag] = dict(W=W, H=ref[0], k=eq36(H), v=v, gap=gaps[-1], limit=richardson(v))
+        out[f"c2_psi_H_{tag}"] = richardson(np.array([Film(n, cfg.beta).fold(W, cfg.psi_powers)[0] for n in (80, 160)]))
     out["c2_gap"] = float(np.abs(gaps).max())
     out["c3_order_min"], out["c3_order_max"] = float(np.min(selfs)), float(np.max(selfs))
     out["c3_exact_min"], out["c3_exact_max"] = float(np.min(exact)), float(np.max(exact))
@@ -494,6 +505,20 @@ def study_jump(cfg, ctx):
     return dict(c7_jump_S=jS, c7_jump_Fl=jF, c7_jump=max(abs(jS), abs(jF)))
 
 
+FRACTION_LOADS = (4.88, 10, 20, 40, 80, 144)     # m3/(m2 h), over the range of Table 1
+
+
+def fraction_at_load(cfg, ctx):
+    """C8 at one liquid load: medians of u_V,S/u_V,Fl, and the packings whose loading point has FP > 0.4."""
+    cols = [Column(p, cfg.aw, cfg) for p in ctx.loaded]
+    uS, uF = (np.array([[getattr(c, f)(q / HOUR) for c in cols] for q in FRACTION_LOADS]) for f in ("u_S", "u_Fl"))
+    FP = np.array(FRACTION_LOADS)[:, None] / HOUR * cfg.aw.root / uS
+    med = np.median(uS / uF, axis=1)
+    return dict(c8_load_medians=med, c8_load_above=(FP > 0.4).sum(axis=1), c8_load_4=med[0], c8_load_40=med[3],
+                c8_load_144=med[-1], c8_above_80=int((FP[4] > 0.4).sum()),
+                c8_above_margin=float(np.abs(FP[4] / 0.4 - 1).min()))
+
+
 def study_fraction(cfg, ctx):
     """C8: loading over flooding velocity at one mass ratio, all packings with both constants."""
     pairs = np.array([[Column(p, cfg.aw, cfg).at_ratio(FP) for p in ctx.loaded] for FP in FPS])
@@ -502,7 +527,7 @@ def study_fraction(cfg, ctx):
     inside = ((r >= 0.65) & (r <= 0.75)).sum(axis=1)
     return dict(c8_all=r, c8_medians=med, c8_med_min=med.min(), c8_med_max=med.max(), c8_inside=inside,
                 c8_inside_least=int(inside.min()), c8_margin=float(np.min([abs(r - 0.65), abs(r - 0.75)])),
-                c8_low=r.min(), c8_high=r.max())
+                c8_low=r.min(), c8_high=r.max(), **fraction_at_load(cfg, ctx))
 
 
 def slope_fit(y, x):
@@ -582,7 +607,9 @@ def study_fig4(cfg, ctx):
             for k, test in (("dry", lambda q: q == 0), ("in", lambda q: 0 < q <= PRESSURE_DROP_TOP),
                             ("out", lambda q: q > PRESSURE_DROP_TOP))}
     return dict(c12_dry=mean["dry"], c12_in=mean["in"], c12_out=mean["out"], c12_ratio=mean["out"] / mean["in"],
-                fig4_dev=dev, fig4_load=load, c13_in=max(abs(load[q]) for q in (22.6, 34.0, 45.3)),
+                fig4_dev=dev, fig4_load=load, c13_line=_load_at(col, 45.3 / HOUR, 700.0) / LINE_45 - 1,
+                fig4_last={q: r.FV_sqrtPa.max() / (col.u_Fl(q / HOUR) * col.F) for q, r in ctx.fig4.groupby("uL_m3_m2_h") if q},
+                c13_in=max(abs(load[q]) for q in (22.6, 34.0, 45.3)),
                 c13_out=min(load[q] for q in (90.5, 113.2, 135.8)))
 
 
@@ -616,7 +643,9 @@ class Panel:
     Panel a has a liquid load proportional to the gas load (molar ratio 1), panels b and c a constant one.
     ``HTU_OV = c_V G_V(F) + c_L G_L(F)`` in a and c, with two lumps fitted to the drawn curve below loading;
     ``NTU_L/H = 3.00 A B^q`` in b, with the plateau read from the drawn curve.
-    ``B`` is the bracket of Eq. 16 and ``q`` its power in ``beta_L`` (1/2 as printed).
+    ``B`` is the bracket of Eq. 16 and ``q`` its power in ``beta_L`` (1/2 as printed). ``own=True`` takes the
+    holdup of Eq. 12 in the liquid velocity of Eq. 16, as Eq. 7 defines it, in place of that of Eq. 11.
+    The gas lump of panel a contains ``(eps - h_L,S)^(1/2)`` of Eq. 8 as a constant.
     """
 
     def __init__(self, key, cfg, ctx, area_at_loading=False):
@@ -626,6 +655,8 @@ class Panel:
                                  "c": ("Hiflow-ring", 92.3, cfg.aw, 10 / HOUR)}[key]
         self.col = col = Column(pick(ctx.rows, name, a), fluids, cfg)
         self.load, self.n13 = load, cfg.n13
+        self.point_refs = cfg.point_refs and not load
+        self.full_room = cfg.full_room and not load
         # panel a: molar L/V = 1 and nearly equal molar masses, so mass L/V = 1 and FP = sqrt(rhoV/rhoL)
         ends = (col.u_S(load), col.u_Fl(load)) if load else col.at_ratio(1 / fluids.root)
         self.F_S, self.F_Fl = (u * col.F for u in ends)
@@ -646,42 +677,48 @@ class Panel:
         return np.full_like(F, self.load) if self.load else F * self.col.F / self.col.f.rhoL
 
     def terms(self, F):
-        """``(x, low, base, top, room, B)``: Eq. 14 and Eq. 12 terms and the bracket of Eq. 16 at F."""
+        """``(x, low, base, top, room, B, thin)``: terms of Eqs. 14 and 12, bracket of Eq. 16, h_L,S/h_L at F."""
         col = self.col
         uL, uL_end = self.liquid(F), self.load or self.F_Fl * col.F / col.f.rhoL
-        x = (F / self.F_Fl) ** self.n13
+        F_S, F_Fl, h_end = self.F_S, self.F_Fl, None
+        if self.point_refs:
+            uL_end = uL
+            F_S, F_Fl = (np.array([f(u) * col.F for u in uL]) for f in (col.u_S, col.u_Fl))
+            h_end = np.array([col.h_Fl(u) for u in uL])
+        x = (F / F_Fl) ** self.n13
         base = np.array([col.area(u)[0] for u in uL])
         low = base
         if self.area_at_loading and not self.load:
             low = np.where(F > self.F_S, col.area(self.F_S * col.F / col.f.rhoL)[0], base)
         top = col.area(uL_end)[1] / col.cfg.c15
         h0 = np.array([col.h_S(u) for u in uL])
-        h = h0 + (col.h_Fl(uL_end) - h0) * x
-        z = np.clip((F - self.F_S) / (self.F_Fl - self.F_S), 0, None)
-        return x, low, base, top, (col.eps - h) / (col.eps - h0), 1 - z**2
+        h = h0 + ((col.h_Fl(uL_end) if h_end is None else h_end) - h0) * x
+        z = np.clip((F - F_S) / (F_Fl - F_S), 0, None)
+        room = (col.eps - h) / (1.0 if self.full_room else col.eps - h0)
+        return x, low, base, top, room, 1 - z**2, h0 / h
 
-    def basis(self, F, terms, q, c15, q_gas=0.0):
+    def basis(self, F, terms, q, c15, q_gas=0.0, own=False):
         """Panel b: the enhancement A B^q. Panels a and c: the two columns of HTU_OV, without the lumps."""
-        x, low, base, top, room, B = terms
+        x, low, base, top, room, B, thin = terms
         A = (low + (top * c15 - low) * x) / base
+        slow = B**q * thin**0.5 if own else B**q
         if self.key == "b":
-            return A * B**q
+            return A * slow
         gas, liquid = (F**0.25, F) if self.load else (F**-0.15, F ** (4 / 15))
-        return np.stack([gas * room**0.5 / A / B**q_gas, liquid / A / B**q], axis=1)
+        return np.stack([gas * room**0.5 / A / B**q_gas, liquid / A / slow], axis=1)
 
     def fit(self, X):
         """The two lumps: non-negative least squares on the relative deviation of HTU below loading."""
         return nnls(X[self.low] * self.y[self.low][:, None], np.ones(int(self.low.sum())))[0]
 
-    def curve(self, F, q, c15, q_gas=0.0, lumps=None):
+    def curve(self, F, q, c15, q_gas=0.0, lumps=None, own=False):
         """Calculated transfer units per height at the gas loads F, 1/m."""
         terms = self.cache if F is self.F and hasattr(self, "cache") else self.terms(F)
-        X = self.basis(F, terms, q, c15, q_gas)
+        X = self.basis(F, terms, q, c15, q_gas, own)
         if self.key == "b":
             return PLATEAU * X
         if lumps is None:
-            own = self.basis(self.F, self.cache, q, c15, q_gas)
-            lumps = self.fit(own)
+            lumps = self.fit(self.basis(self.F, self.cache, q, c15, q_gas, own))
         return 1 / (X @ lumps)
 
     def sumsq(self, q, c15, **kw):
@@ -698,13 +735,17 @@ class Panel:
                     peak=float(z[up].max() / self.y[up].max()), d80=float(np.abs(z / self.y - 1)[near].max()),
                     n=int(up.sum()))
 
-    def peak(self, q, c15, top=None):
+    def window_ratio(self, end, q, c15, **kw):
+        """Largest calculated value from loading to ``end`` (or flooding) over the largest drawn one there."""
+        return self.peak(q, c15, min(end, self.F_Fl * (1 - 1e-9)), **kw)[1] / self.y[~self.low].max()
+
+    def peak(self, q, c15, top=None, **kw):
         """Largest calculated value from loading to ``top`` (default: the scored window), ``(F, value)``.
 
         A scan of 81 loads, then a bounded search between the neighbours of the best one.
         """
         def lowered(f):
-            return -float(self.curve(np.array([f]), q, c15)[0])
+            return -float(self.curve(np.array([f]), q, c15, **kw)[0])
         x = np.linspace(self.F_S, top or self.F.max(), 81)
         i = int(np.argmin([lowered(f) for f in x]))
         r = minimize_scalar(lowered, bounds=(x[max(i - 1, 0)], x[min(i + 1, 80)]), method="bounded",
@@ -753,14 +794,20 @@ def study_fig3(cfg, ctx):
         printed, moved = p.score(cfg.q_printed, cfg.c15), p.score(1.0, cfg.c15)
         rival = p.score(0.5, cfg.c_rival)
         q, rms = best_power(p, cfg.c15)
-        Fp, top = p.peak(cfg.q_printed, cfg.c15)
+        own = p.score(cfg.q_printed, cfg.c15, own=True)
+        end = min(cfg.window * FLOOD_END[k], p.F_Fl * (1 - 1e-9))
+        Fp, top = p.peak(cfg.q_printed, cfg.c15, end)
         full = p.peak(cfg.q_printed, cfg.c15, p.F_Fl * (1 - 1e-9))
-        out["panels"][k] = dict(panel=p, printed=printed, moved=moved, rival=rival, best=q, best_rms=rms,
+        out["panels"][k] = dict(panel=p, printed=printed, moved=moved, rival=rival, own=own, best=q, best_rms=rms,
                                 peak_at=Fp, peak_ratio=top / p.y[~p.low].max(), full_at=full[0],
-                                full_ratio=full[1] / p.y[~p.low].max(), window_end=p.F.max(),
+                                full_ratio=full[1] / p.y[~p.low].max(), window_end=end, last=p.F.max() / FLOOD_END[k],
                                 drawn_at=p.F[~p.low][np.argmax(p.y[~p.low])])
         out[f"c15_peak_{k}"], out[f"c15_moved_{k}"] = printed["peak"], moved["peak"]
         out[f"c15_rival_{k}"], out[f"c16_best_{k}"] = rival["peak"], q
+        out[f"c15_window_{k}"] = out["panels"][k]["peak_ratio"]
+        out[f"c15_window_moved_{k}"] = p.window_ratio(end, 1.0, cfg.c15)
+        out[f"c15_window_rival_{k}"] = p.window_ratio(end, 0.5, cfg.c_rival)
+        out[f"c15_window_own_{k}"] = p.window_ratio(end, cfg.q_printed, cfg.c15, own=True)
     P = out["panels"].values()
     out["c15_peak_min"] = min(d["printed"]["peak"] for d in P)
     out["c16_min"], out["c16_max"] = min(d["best"] for d in P), max(d["best"] for d in P)
@@ -768,9 +815,32 @@ def study_fig3(cfg, ctx):
     return out
 
 
-def pooled(panels, c15, q):
-    """rms ln deviation above loading over the three panels together."""
-    z = [p.sumsq(q, c15) for p in panels]
+LUMP_SCALES = (0.8, 1.0, 1.25)
+
+
+def study_lumps(cfg, ctx):
+    """Panels a and c with the liquid-side lump at a multiple of its fitted value and the gas-side lump refitted."""
+    out = dict(lumps={}, lump_share={})
+    for k in "ac":
+        p = Panel(k, cfg, ctx)
+        X, y = p.basis(p.F, p.cache, cfg.q_printed, cfg.c15)[p.low], p.y[p.low]
+        fit = p.fit(p.basis(p.F, p.cache, cfg.q_printed, cfg.c15))
+        share = X[:, 1] * fit[1] / (X @ fit)
+        out["lump_share"][k] = share.min(), share.max()
+        for s in LUMP_SCALES:
+            gas, rest = X[:, 0] * y, 1 - s * fit[1] * X[:, 1] * y
+            lumps = np.array([gas @ rest / (gas @ gas), s * fit[1]])
+            low = np.mean(((X @ lumps) * y - 1) ** 2) ** 0.5
+            end = cfg.window * FLOOD_END[k]
+            out["lumps"][k, s] = (low, p.window_ratio(end, cfg.q_printed, cfg.c15, lumps=lumps),
+                                  p.window_ratio(end, 1.0, cfg.c15, lumps=lumps))
+    out["c15_lump_min"] = min(v[1] for v in out["lumps"].values())
+    return out
+
+
+def pooled(panels, c15, q, **kw):
+    """rms ln deviation above loading over the panels together."""
+    z = [p.sumsq(q, c15, **kw) for p in panels]
     return (sum(s for s, _ in z) / sum(n for _, n in z)) ** 0.5
 
 
@@ -784,14 +854,23 @@ def fit_two(panels):
 
 
 WINDOWS = (0.95, 0.97, 0.99)
+WHOLE = 1.001                     # every digitised point of the drawn curves
+FORMS = ("printed", "moved", "rival", "own")
+
+
+def form_scores(cfg, panels):
+    """rms ln deviation of the printed form and the three readings: pooled, then in panels a, b and c."""
+    forms = dict(printed=(10.5, 0.5, False), moved=(10.5, 1.0, False), rival=(cfg.c_rival, 0.5, False), own=(10.5, 0.5, True))
+    return {f: [pooled(ps, c, q, own=own) for ps in (panels, *([p] for p in panels))] for f, (c, q, own) in forms.items()}
 
 
 def study_fit(cfg, ctx):
     """C17: both free constants fitted over the three panels, in three windows, with the rivals beside them."""
-    out = dict(windows={})
+    out = dict(windows={}, forms={WHOLE: form_scores(cfg, [Panel(k, replace(cfg, window=WHOLE), ctx) for k in "abc"])})
     for top in WINDOWS:
         panels = [Panel(k, replace(cfg, window=top), ctx) for k in "abc"]
         c, q, rms = fit_two(panels)
+        out["forms"][top] = form_scores(cfg, panels)
         rc, rrms = bounded_min(lambda v: pooled(panels, v, 0.5), 2.0, 15.0)
         out["windows"][top] = dict(c15=c, q=q, rms=rms, printed=pooled(panels, 10.5, 0.5),
                                    moved=pooled(panels, 10.5, 1.0), rival=pooled(panels, cfg.c_rival, 0.5),
@@ -802,6 +881,9 @@ def study_fit(cfg, ctx):
     mid = out["windows"][0.97]
     for k in ("printed", "moved", "rival"):
         out[f"c17_rms_{k}"] = mid[k]
+    out["c17_rms_own"] = out["forms"][0.97]["own"][0]
+    for k in FORMS[1:]:
+        out[f"c17_whole_{k}"] = out["forms"][WHOLE][k][0]
     out["c17_rival_drift"] = out["windows"][0.99]["rival_best"] / out["windows"][0.95]["rival_best"] - 1
     return out
 
@@ -814,7 +896,8 @@ def measured_scores(cfg, ctx, measured):
         m = measured[(measured.panel == k) & (measured.FV_sqrtPa > 0.8 * p.F_Fl)
                      & (measured.FV_sqrtPa < 0.97 * FLOOD_END[k])]
         F, y = m.FV_sqrtPa.to_numpy(), m.NTU_per_m.to_numpy()
-        out[k] = (len(m), *(float(np.mean(np.log(p.curve(F, q, 10.5) / y) ** 2) ** 0.5) for q in (0.5, 1.0)))
+        out[k] = (len(m), *(float(np.mean(np.log(p.curve(F, q, 10.5, own=own) / y) ** 2) ** 0.5)
+                            for q, own in ((0.5, False), (1.0, False), (0.5, True))))
     return out
 
 
@@ -859,6 +942,7 @@ class Context:
 STUDIES = {"film": study_film, "continuation": study_continuation, "dropped": study_dropped_term,
            "jump": study_jump, "fraction": study_fraction, "trend": study_trend, "step": study_step,
            "flood_dp": study_flood_dp, "fig4": study_fig4, "flip": study_flip, "ends": study_ends, "fig3": study_fig3,
+           "lumps": study_lumps,
            "fit": study_fit}
 
 

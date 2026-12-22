@@ -2481,16 +2481,17 @@ models:
     description: >
       Loading, flooding, holdup, pressure drop and mass transfer of dumped and arranged packings from closed
       equations and six constants per packing. A film balance solved with pymrm returns the loading and
-      flooding equations; the flooding velocity follows from the condition the paper names as well as
-      from the film's turning point, the flooding holdup from the turning point. The method is then run
-      from the printed constants against the paper's own pressure drop and efficiency figures.
+      flooding equations: the flooding velocity follows from the film's turning point and, if the gas
+      pressure gradient also acts on the film, from the condition the paper names; the flooding holdup
+      follows from the turning point. The paper prints no derivation, and the page does not say which
+      route the authors took.
     section: A
     status: planned
     tier: T1
     priority: P2
     structures: [S3, S10]
     phases: [gas-liquid]
-    pymrm_api: [construct_grad, construct_div, newton, continuation, checks.find_roots, checks.observed_orders]
+    pymrm_api: [construct_grad, construct_div, newton, continuation, checks.find_roots, checks.check_jacobian, checks.observed_orders]
     reference:
       authors: ["Billet, R.", "Schultes, M."]
       year: 1999
