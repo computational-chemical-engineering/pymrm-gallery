@@ -1,16 +1,27 @@
 id: J3.8
 section: J
-title: SOFC electrochemical model
 catalog_reference: Achenbach (1994); Costamagna
 priority: P2
 tier: T1
-structures: S6+S10
 status: unclaimed
-reference: {}
+title: "Achenbach (1994): a planar solid oxide fuel cell with internal reforming in cross-, co- and counter-flow"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, READ IN FULL (J POWER SOURCES 49,
+  333-348, PAGE = PDF + 332). EQUATIONS 1-21, KINETIC CONSTANTS, CELL SIZE, LOAD AND TABLES 1-2 PRINTED. NOT PRINTED: OHMIC RESISTANCE,
+  HEAT TRANSFER COEFFICIENTS, CHANNEL HEIGHTS, IN-PLANE CONDUCTIVITY, AREA OF THE REFORMING RATE, GRID, THERMODYNAMIC DATA (LEDGER X1-X8;
+  REF. 15, REP. JUEL-2752, NOT ON DISK, OPTIONAL). OHMIC LAW AND REFORMING AREA READ OFF FIGS. 2 AND 3(A) (DIGITISED).'
+structures: [S6, S7, S10]
+reference:
+  authors:
+  - Achenbach, E.
+  year: 1994
+  title: 'Three-dimensional and time-dependent simulation of a planar solid oxide fuel cell stack'
+  container: Journal of Power Sources 49, 333-348
+  doi: 10.1016/0378-7753(93)01833-4
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Achenbach1994-3D-transient-planar-SOFC-stack-JPS49-333.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-22'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Catalogue "Costamagna" names no paper and is dropped. Table 1 air outlet 10.64 mol/h, cross-flow air outlet 1276 K and Table 2
+  co-flow gradient 5.08 do not fit the rest of the paper (ledger M4-M6). The case file was stale: reference empty, structures a string.'
+updated: '2026-12-22'
