@@ -1,0 +1,31 @@
+dataset_id: rocha-1993-table2-packings
+title: "Packing dimensions of the air/water data (Table II)"
+status: complete
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: table
+  table: "Table II, journal page 643"
+  resolution: "typed from the page image at 300 ppi, digit by digit"
+  operator: builder (Claude Opus 5.6, assisted)
+  date: 2026-12-22
+  estimated_error: "half a unit of the last printed digit"
+conditions: >
+  Air/water at atmospheric pressure.
+notes: >
+  Only S and the void fraction are typed. The upper bounds of U_LS printed in the same table, 0.340 and 0.204 m/s, are ten times the loads of the figures and are not used.
+columns:
+  - {name: packing, unit: "-", description: "packing"}
+  - {name: data_source, unit: "-", description: "source of the measurements, as cited by the paper"}
+  - {name: S_m, unit: "m", description: "side dimension of the corrugation"}
+  - {name: void_fraction, unit: "-", description: "void fraction"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

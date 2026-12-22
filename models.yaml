@@ -2475,6 +2475,30 @@ models:
       belongs to whichever of those two is built second; A3.6 and A3.7 are stirred
       tanks and nothing transfers.
 
+  - id: A3.10
+    slug: rocha-bravo-fair-structured-packing-hydraulics
+    title: "Rocha, Bravo and Fair (1993): structured-packing hydraulics and its flooding fold"
+    description: >
+      Holdup and pressure drop of corrugated structured packings as one implicit equation. It has two roots up
+      to a fold and none beyond, and the fold comes at a lower pressure drop than the flooding value the model is
+      given. The paper's own calculated points are put back into the equation, including those near 1000 and 2000
+      Pa/m that do not solve it, and the fold load is compared with the measured flood loads. Hydraulics only:
+      part 2 (mass transfer) is not used.
+    section: A
+    status: planned
+    tier: T1
+    priority: P2
+    structures: []
+    phases: [gas-liquid]
+    pymrm_api: [newton, continuation, checks.find_roots]
+    reference:
+      authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+      year: 1993
+      container: "Industrial & Engineering Chemistry Research 32(4) 641-651"
+      doi: 10.1021/ie00016a010
+    data: {tier: 4, method: digitised}
+    related: [A3.8, A1.1, G1.3, D2.4]
+
   - id: A3.12
     slug: yagi-kunii-effective-conductivity
     title: Yagi–Kunii effective thermal conductivity

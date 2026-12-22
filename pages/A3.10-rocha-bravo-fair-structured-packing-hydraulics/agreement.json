@@ -1,0 +1,1124 @@
+{
+  "page": "A3.10",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "test_lower": {
+      "kind": "value",
+      "value": 340.9166038279305,
+      "rtol": 1e-06
+    },
+    "test_upper": {
+      "kind": "value",
+      "value": 1000.5585227164082,
+      "rtol": 1e-06
+    },
+    "test_lower_holdup": {
+      "kind": "value",
+      "value": 0.04576597598477209,
+      "rtol": 1e-06
+    },
+    "test_upper_holdup": {
+      "kind": "value",
+      "value": 0.13895363988510212,
+      "rtol": 1e-06
+    },
+    "c1_rms": {
+      "kind": "bound",
+      "value": 0.031710778928649576,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "rms ln(read/eq. 30), 161 DIGITISED points of Figs. 7 and 8"
+    },
+    "c1_mean": {
+      "kind": "value",
+      "value": -0.01914482147320101,
+      "rtol": 0.0001
+    },
+    "c1_no_root": {
+      "kind": "exact",
+      "value": 0,
+      "note": "regular points of Figs. 7 and 8 beyond the fold"
+    },
+    "c2_min": {
+      "kind": "bound",
+      "value": 45.39530829447857,
+      "min": 43.0,
+      "max": 47.0,
+      "basis": "chosen",
+      "note": "smallest of five fitted angles, DIGITISED"
+    },
+    "c2_max": {
+      "kind": "bound",
+      "value": 46.05405797780467,
+      "min": 43.0,
+      "max": 47.0,
+      "basis": "chosen",
+      "note": "largest of five fitted angles, DIGITISED"
+    },
+    "c2_figs78": {
+      "kind": "value",
+      "value": 45.41895418351417,
+      "rtol": 0.0001
+    },
+    "c2_bx": {
+      "kind": "value",
+      "value": 46.05405797780467,
+      "rtol": 0.0001
+    },
+    "c3_gap_dP": {
+      "kind": "bound",
+      "value": 8.881784197001252e-16,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "closed form against the derivative route, 15 cases"
+    },
+    "c3_gap_Fs": {
+      "kind": "bound",
+      "value": 6.661338147750939e-16,
+      "max": 1e-08,
+      "basis": "tolerance",
+      "note": "the same for the gas load"
+    },
+    "c4_worst": {
+      "kind": "bound",
+      "value": 859.6040005602329,
+      "max": 900.0,
+      "basis": "chosen",
+      "note": "largest fold pressure drop, Pa/m, 36 cases and the bound; 900 is printed (p. 643)"
+    },
+    "c4_aw_min": {
+      "kind": "value",
+      "value": 541.620356452768,
+      "rtol": 1e-06
+    },
+    "c4_aw_max": {
+      "kind": "value",
+      "value": 822.1254147938107,
+      "rtol": 1e-06
+    },
+    "c4_di_min": {
+      "kind": "value",
+      "value": 626.5624503637445,
+      "rtol": 1e-06
+    },
+    "c4_di_max": {
+      "kind": "value",
+      "value": 744.8830315191091,
+      "rtol": 1e-06
+    },
+    "c4_bound": {
+      "kind": "value",
+      "value": 859.6040005602329,
+      "rtol": 1e-06
+    },
+    "c4_flip_input": {
+      "kind": "value",
+      "value": 1122.091573134694,
+      "rtol": 1e-06
+    },
+    "c4_flip_load": {
+      "kind": "value",
+      "value": 0.0022605958504360456,
+      "rtol": 1e-06
+    },
+    "id_largest_X": {
+      "kind": "bound",
+      "value": 0.999824994190357,
+      "max": 1.0,
+      "basis": "identity",
+      "structural": true,
+      "note": "X_f < 1 for every c > 0: no defect of a constant can move it"
+    },
+    "c5_hits": {
+      "kind": "exact",
+      "value": 16,
+      "margin": 0.0042279217428866644,
+      "min_margin": 0.0001,
+      "note": "of 16 series, water at 20 C; DIGITISED on the F_s grid"
+    },
+    "c5_scale_lo": {
+      "kind": "value",
+      "value": 0.9957720782571133,
+      "rtol": 1e-06
+    },
+    "c5_scale_hi": {
+      "kind": "value",
+      "value": 1.0046692368030512,
+      "rtol": 1e-06
+    },
+    "flag_excess_min": {
+      "kind": "bound",
+      "value": 1.8831000881159847,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "1 would be a solution of eq. 30 at 1000 Pa/m"
+    },
+    "flag_excess_lowest_read": {
+      "kind": "bound",
+      "value": 1.3199065633847122,
+      "min": 1.0,
+      "basis": "theory",
+      "note": "the same at the lowest DIGITISED read"
+    },
+    "flag_excess_value": {
+      "kind": "value",
+      "value": 1.8831000881159847,
+      "rtol": 1e-06
+    },
+    "flag_excess_lowest_read_value": {
+      "kind": "value",
+      "value": 1.3199065633847122,
+      "rtol": 1e-06
+    },
+    "c6_spread": {
+      "kind": "bound",
+      "value": 0.017742052335187476,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "spread of six flagged holdups over h0, DIGITISED Fig. 9"
+    },
+    "c6_min": {
+      "kind": "value",
+      "value": 4.502346721156824,
+      "rtol": 1e-06
+    },
+    "c6_max": {
+      "kind": "value",
+      "value": 4.583086019526665,
+      "rtol": 1e-06
+    },
+    "c6_implied_dP": {
+      "kind": "value",
+      "value": 1014.1237164777003,
+      "rtol": 1e-06
+    },
+    "c6_fold_multiple_min": {
+      "kind": "value",
+      "value": 1.3734352798260097,
+      "rtol": 1e-06
+    },
+    "c6_fold_multiple_max": {
+      "kind": "value",
+      "value": 1.7118568604896085,
+      "rtol": 1e-06
+    },
+    "c7_rms": {
+      "kind": "bound",
+      "value": 0.028235803436109812,
+      "max": 0.05,
+      "basis": "chosen",
+      "note": "rms ln(read/eq. 24), DIGITISED Fig. 9"
+    },
+    "c8_gap_aw": {
+      "kind": "bound",
+      "value": 5.768718835952313e-13,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "newton on the pair against the scan"
+    },
+    "c8_gap_distillation": {
+      "kind": "bound",
+      "value": 4.440892098500626e-16,
+      "max": 1e-09,
+      "basis": "tolerance",
+      "note": "the same, Gempak 2A, 1.63 bar, F_s = 2"
+    },
+    "c9_short_f2": {
+      "kind": "bound",
+      "value": 2.77415678440196e-06,
+      "min": 0.0,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "continuation stop below the fold, Flexipac 2, 0.007 m/s"
+    },
+    "c9_short_f4": {
+      "kind": "bound",
+      "value": 1.692322656299261e-05,
+      "min": 0.0,
+      "max": 0.001,
+      "basis": "tolerance",
+      "note": "the same, Flexipac 4, 0.021 m/s"
+    },
+    "c10_gap": {
+      "kind": "bound",
+      "value": 1.5555567716152296e-06,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "contraction ratio, closed form against iterates"
+    },
+    "c10_ratio": {
+      "kind": "value",
+      "value": 0.22246994728734087,
+      "rtol": 0.0001
+    },
+    "c10_gprime": {
+      "kind": "value",
+      "value": 0.22247029335197385,
+      "rtol": 1e-06
+    },
+    "c10_count_050": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.7969033272157002,
+      "min_margin": 0.0001,
+      "note": "iterations to a relative step of 1e-6"
+    },
+    "c10_count_090": {
+      "kind": "exact",
+      "value": 10,
+      "margin": 0.2818762400372663,
+      "min_margin": 0.0001,
+      "note": "iterations to a relative step of 1e-6"
+    },
+    "c10_count_099": {
+      "kind": "exact",
+      "value": 24,
+      "margin": 0.03523011747882343,
+      "min_margin": 0.0001,
+      "note": "iterations to a relative step of 1e-6"
+    },
+    "c10_count_0999": {
+      "kind": "exact",
+      "value": 57,
+      "margin": 0.005089977305618776,
+      "min_margin": 0.0001,
+      "note": "iterations to a relative step of 1e-6"
+    },
+    "c10_leaves": {
+      "kind": "exact",
+      "value": 36,
+      "note": "of 36 runs beyond the fold"
+    },
+    "c11_min_step": {
+      "kind": "bound",
+      "value": 0.0012115855770016282,
+      "min": 0.0,
+      "basis": "theory",
+      "note": "smallest increase of the log-log slope, 24 curves"
+    },
+    "c11_min_step_value": {
+      "kind": "value",
+      "value": 0.0012115855770016282,
+      "rtol": 0.001
+    },
+    "c11_slope_gap": {
+      "kind": "bound",
+      "value": 1.0793936855435504e-07,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "finite differences against the closed form"
+    },
+    "c12_min": {
+      "kind": "bound",
+      "value": 0.5025565265166363,
+      "min": 0.5,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "0.5 is the inertial limit, an identity"
+    },
+    "c12_max": {
+      "kind": "bound",
+      "value": 0.5900508386651252,
+      "min": 0.5,
+      "max": 0.6,
+      "basis": "chosen",
+      "note": "largest of 24 cases"
+    },
+    "c12_min_value": {
+      "kind": "value",
+      "value": 0.5025565265166363,
+      "rtol": 1e-06
+    },
+    "c12_max_value": {
+      "kind": "value",
+      "value": 0.5900508386651252,
+      "rtol": 1e-06
+    },
+    "c12_gap": {
+      "kind": "bound",
+      "value": 5.62001556403402e-11,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "closed form against a central difference"
+    },
+    "c12_900_min": {
+      "kind": "value",
+      "value": -0.07421538810484685,
+      "rtol": 1e-06
+    },
+    "c12_900_max": {
+      "kind": "value",
+      "value": -0.06327927776499542,
+      "rtol": 1e-06
+    },
+    "c12_1200_min": {
+      "kind": "value",
+      "value": 0.0824229318153602,
+      "rtol": 1e-06
+    },
+    "c12_1200_max": {
+      "kind": "value",
+      "value": 0.09689177757326228,
+      "rtol": 1e-06
+    },
+    "c13_within": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.016936858671137173,
+      "min_margin": 0.0001,
+      "note": "of 11 DIGITISED measured series, 20 C"
+    },
+    "c13_both": {
+      "kind": "exact",
+      "value": 5,
+      "note": "of 11, within 10 % of both markers"
+    },
+    "c13_neither": {
+      "kind": "exact",
+      "value": 2,
+      "note": "of 11, within 10 % of neither marker"
+    },
+    "c13_min": {
+      "kind": "value",
+      "value": 0.9169368586711372,
+      "rtol": 1e-06
+    },
+    "c13_max": {
+      "kind": "value",
+      "value": 1.242202426226244,
+      "rtol": 1e-06
+    },
+    "c13_mean": {
+      "kind": "value",
+      "value": 1.0381122919020147,
+      "rtol": 1e-06
+    },
+    "c14_min": {
+      "kind": "bound",
+      "value": 0.15148388782326305,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "smallest static share of eq. 16, eight packings, 0.007 m/s"
+    },
+    "c14_min_value": {
+      "kind": "value",
+      "value": 0.15148388782326305,
+      "rtol": 1e-06
+    },
+    "c14_max": {
+      "kind": "value",
+      "value": 0.324026129104677,
+      "rtol": 1e-06
+    },
+    "c14_ratio_min": {
+      "kind": "value",
+      "value": 0.8313948505668125,
+      "rtol": 1e-06
+    },
+    "c14_ratio_max": {
+      "kind": "value",
+      "value": 0.9178023672369634,
+      "rtol": 1e-06
+    },
+    "c15_meet": {
+      "kind": "value",
+      "value": 0.0453031519885617,
+      "rtol": 1e-06
+    },
+    "c15_cos": {
+      "kind": "value",
+      "value": 0.6180108121411656,
+      "rtol": 1e-06
+    },
+    "c15_jump": {
+      "kind": "value",
+      "value": 1.8951246226416503,
+      "rtol": 1e-06
+    },
+    "c15_jump_045": {
+      "kind": "value",
+      "value": 0.9591131905722287,
+      "rtol": 1e-06
+    },
+    "dist_rms": {
+      "kind": "value",
+      "value": 0.04132149524764185,
+      "rtol": 0.0001
+    },
+    "dist_worst": {
+      "kind": "value",
+      "value": 1.1329914885034036,
+      "rtol": 1e-06
+    },
+    "dist_cells": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.0008881920274774746,
+      "min_margin": 0.0001,
+      "note": "of 12, DIGITISED"
+    },
+    "dist_beyond": {
+      "kind": "exact",
+      "value": 7,
+      "margin": 0.0008881920274774746,
+      "min_margin": 0.0001,
+      "note": "DIGITISED regular points beyond the fold"
+    },
+    "dist_beyond_1pct": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.003122823098092198,
+      "min_margin": 0.0001,
+      "note": "the same by more than 1 % in F_s"
+    },
+    "vis_min": {
+      "kind": "value",
+      "value": 0.33739108869340556,
+      "rtol": 1e-06
+    },
+    "vis_max": {
+      "kind": "value",
+      "value": 4.436361495756899,
+      "rtol": 1e-06
+    },
+    "alt_15C_c5_hits": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.0024711802147325823,
+      "min_margin": 0.0001,
+      "note": "of 16"
+    },
+    "alt_25C_c5_hits": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.002340636177069033,
+      "min_margin": 0.0001,
+      "note": "of 16"
+    },
+    "alt_60deg_c5_hits": {
+      "kind": "exact",
+      "value": 0,
+      "margin": 0.16673919897616885,
+      "min_margin": 0.0001,
+      "note": "of 16"
+    },
+    "alt_table2_loads_c5_hits": {
+      "kind": "exact",
+      "value": 11,
+      "margin": 0.002015618382828377,
+      "min_margin": 0.0001,
+      "note": "of 16"
+    },
+    "alt_900_c5_hits": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.004466792314427259,
+      "min_margin": 0.0001,
+      "note": "of 16"
+    },
+    "alt_1100_c5_hits": {
+      "kind": "exact",
+      "value": 5,
+      "margin": 0.00653586251620375,
+      "min_margin": 0.0001,
+      "note": "of 16"
+    },
+    "alt_1200_c5_hits": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.011661672579172722,
+      "min_margin": 0.0001,
+      "note": "of 16"
+    },
+    "alt_15C_c13_within": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.01594155893182911,
+      "min_margin": 0.0001,
+      "note": "of 11"
+    },
+    "alt_25C_c13_within": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.0033578392915175337,
+      "min_margin": 0.0001,
+      "note": "of 11"
+    },
+    "alt_900_dist_cells": {
+      "kind": "exact",
+      "value": 3,
+      "margin": 0.0032953425463883024,
+      "min_margin": 0.0001,
+      "note": "DIGITISED"
+    },
+    "alt_900_dist_beyond": {
+      "kind": "exact",
+      "value": 12,
+      "margin": 0.0032953425463883024,
+      "min_margin": 0.0001,
+      "note": "DIGITISED"
+    },
+    "alt_1100_dist_cells": {
+      "kind": "exact",
+      "value": 8,
+      "margin": 0.0011847065630152809,
+      "min_margin": 0.0001,
+      "note": "DIGITISED"
+    },
+    "alt_1100_dist_beyond": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.0011847065630152809,
+      "min_margin": 0.0001,
+      "note": "DIGITISED"
+    },
+    "alt_1200_dist_cells": {
+      "kind": "exact",
+      "value": 9,
+      "margin": 0.0033775231125213745,
+      "min_margin": 0.0001,
+      "note": "DIGITISED"
+    },
+    "alt_1200_dist_beyond": {
+      "kind": "exact",
+      "value": 1,
+      "margin": 0.0033775231125213745,
+      "min_margin": 0.0001,
+      "note": "DIGITISED"
+    },
+    "alt_15C_flag_excess_min": {
+      "kind": "value",
+      "value": 2.0649011559419934,
+      "rtol": 1e-06
+    },
+    "alt_25C_flag_excess_min": {
+      "kind": "value",
+      "value": 1.745182766361011,
+      "rtol": 1e-06
+    },
+    "alt_15C_c5_worst_miss": {
+      "kind": "value",
+      "value": 0.0349100067516146,
+      "rtol": 1e-06
+    },
+    "alt_25C_c5_worst_miss": {
+      "kind": "value",
+      "value": 0.028694496860449892,
+      "rtol": 1e-06
+    },
+    "alt_15C_c4_aw_max": {
+      "kind": "value",
+      "value": 814.7232346973507,
+      "rtol": 1e-06
+    },
+    "alt_25C_c4_aw_max": {
+      "kind": "value",
+      "value": 828.4930324695247,
+      "rtol": 1e-06
+    },
+    "alt_60deg_c4_aw_max": {
+      "kind": "value",
+      "value": 837.0415217179616,
+      "rtol": 1e-06
+    },
+    "alt_1200_c4_aw_max": {
+      "kind": "value",
+      "value": 962.488290490315,
+      "rtol": 1e-06
+    },
+    "alt_1200_c4_aw_min": {
+      "kind": "value",
+      "value": 634.0921246276308,
+      "rtol": 1e-06
+    },
+    "alt_15C_c1_rms": {
+      "kind": "value",
+      "value": 0.07484992791412028,
+      "rtol": 0.0001
+    },
+    "alt_25C_c1_rms": {
+      "kind": "value",
+      "value": 0.03343767193516535,
+      "rtol": 0.0001
+    },
+    "alt_60deg_c1_rms": {
+      "kind": "value",
+      "value": 0.4628407213177422,
+      "rtol": 0.0001
+    },
+    "alt_table2_loads_c1_rms": {
+      "kind": "value",
+      "value": 0.023694711904300197,
+      "rtol": 0.0001
+    },
+    "alt_15C_c1_no_root": {
+      "kind": "exact",
+      "value": 4,
+      "note": "of 161"
+    },
+    "alt_15C_angle": {
+      "kind": "value",
+      "value": 46.561098867662594,
+      "rtol": 0.0001
+    },
+    "alt_25C_angle": {
+      "kind": "value",
+      "value": 44.56617414305664,
+      "rtol": 0.0001
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "test_lower": [
+      "exponent 4 for 5 in eq. 20",
+      "flooding input 1200 Pa/m"
+    ],
+    "test_upper": [
+      "exponent 4 for 5 in eq. 20",
+      "flooding input 1200 Pa/m"
+    ],
+    "test_lower_holdup": [
+      "exponent 4 for 5 in eq. 20",
+      "flooding input 1200 Pa/m"
+    ],
+    "test_upper_holdup": [
+      "exponent 4 for 5 in eq. 20",
+      "flooding input 1200 Pa/m"
+    ],
+    "c1_rms": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "60 deg for every packing",
+      "friction constant 0.177 x 1.5"
+    ],
+    "c1_mean": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "60 deg for every packing",
+      "friction constant 0.177 x 1.5"
+    ],
+    "c1_no_root": [
+      "water at 15 C",
+      "friction constant 0.177 x 1.5"
+    ],
+    "c4_worst": [
+      "liquid loads divided by 10",
+      "flooding input 1200 Pa/m"
+    ],
+    "c4_aw_min": [
+      "exponent 4 for 5 in eq. 20",
+      "liquid loads divided by 10",
+      "flooding input 1200 Pa/m"
+    ],
+    "c4_aw_max": [
+      "exponent 4 for 5 in eq. 20",
+      "liquid loads divided by 10",
+      "flooding input 1200 Pa/m"
+    ],
+    "c4_di_min": [
+      "exponent 4 for 5 in eq. 20",
+      "flooding input 1200 Pa/m"
+    ],
+    "c4_di_max": [
+      "exponent 4 for 5 in eq. 20",
+      "flooding input 1200 Pa/m"
+    ],
+    "c4_bound": [
+      "exponent 4 for 5 in eq. 20",
+      "liquid loads divided by 10",
+      "flooding input 1200 Pa/m"
+    ],
+    "c4_flip_input": [
+      "exponent 4 for 5 in eq. 20",
+      "liquid loads divided by 10"
+    ],
+    "c4_flip_load": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "c5_hits": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "60 deg for every packing",
+      "Fig. 9 series at its legend load 0.035 m/s",
+      "root counts and starts at 0.95 of the stated loads"
+    ],
+    "c5_scale_lo": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "60 deg for every packing",
+      "Fig. 9 series at its legend load 0.035 m/s"
+    ],
+    "c5_scale_hi": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "60 deg for every packing"
+    ],
+    "c6_spread": [
+      "Fig. 9 series at its legend load 0.035 m/s"
+    ],
+    "c6_min": [
+      "water at 15 C",
+      "Fig. 9 series at its legend load 0.035 m/s"
+    ],
+    "c6_max": [
+      "water at 15 C"
+    ],
+    "c6_implied_dP": [
+      "water at 15 C",
+      "Fig. 9 series at its legend load 0.035 m/s"
+    ],
+    "c6_fold_multiple_min": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "Fig. 9 series at its legend load 0.035 m/s"
+    ],
+    "c6_fold_multiple_max": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C"
+    ],
+    "c7_rms": [
+      "water at 15 C",
+      "Fig. 9 series at its legend load 0.035 m/s"
+    ],
+    "c8_gap_aw": [
+      "density factor dropped in the newton pair only"
+    ],
+    "c8_gap_distillation": [
+      "density factor dropped in the newton pair only"
+    ],
+    "c12_min": [
+      "gas viscosity x 100"
+    ],
+    "c12_max": [
+      "gas viscosity x 100"
+    ],
+    "c12_min_value": [
+      "exponent 4 for 5 in eq. 20",
+      "gas viscosity x 100",
+      "viscous term dropped in the closed-form elasticity only"
+    ],
+    "c12_max_value": [
+      "exponent 4 for 5 in eq. 20",
+      "gas viscosity x 100",
+      "viscous term dropped in the closed-form elasticity only"
+    ],
+    "c12_gap": [
+      "viscous term dropped in the closed-form elasticity only"
+    ],
+    "c12_900_min": [
+      "exponent 4 for 5 in eq. 20",
+      "gas viscosity x 100"
+    ],
+    "c12_900_max": [
+      "exponent 4 for 5 in eq. 20",
+      "gas viscosity x 100"
+    ],
+    "c12_1200_min": [
+      "exponent 4 for 5 in eq. 20",
+      "gas viscosity x 100"
+    ],
+    "c12_1200_max": [
+      "exponent 4 for 5 in eq. 20",
+      "gas viscosity x 100"
+    ],
+    "c13_within": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m",
+      "band of 5 % instead of 10 % for flood loads"
+    ],
+    "c13_both": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m",
+      "band of 5 % instead of 10 % for flood loads"
+    ],
+    "c13_neither": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m",
+      "band of 5 % instead of 10 % for flood loads"
+    ],
+    "c13_min": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "c13_max": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "c13_mean": [
+      "exponent 4 for 5 in eq. 20",
+      "K2 without its size term",
+      "water at 15 C",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "dist_rms": [
+      "exponent 4 for 5 in eq. 20",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "dist_worst": [
+      "exponent 4 for 5 in eq. 20",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "dist_cells": [
+      "exponent 4 for 5 in eq. 20",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "dist_beyond": [
+      "exponent 4 for 5 in eq. 20",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "dist_beyond_1pct": [
+      "exponent 4 for 5 in eq. 20",
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "vis_min": [
+      "exponent 4 for 5 in eq. 20",
+      "60 deg for every packing"
+    ],
+    "vis_max": [
+      "exponent 4 for 5 in eq. 20",
+      "60 deg for every packing"
+    ],
+    "alt_15C_c5_hits": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_25C_c5_hits": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_60deg_c5_hits": [
+      "alternative angle 45 deg instead of 60 deg"
+    ],
+    "alt_table2_loads_c5_hits": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_900_c5_hits": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_1100_c5_hits": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_1200_c5_hits": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_15C_c13_within": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_25C_c13_within": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_900_dist_cells": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_900_dist_beyond": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_1100_dist_cells": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_1100_dist_beyond": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_1200_dist_cells": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_1200_dist_beyond": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_15C_flag_excess_min": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_25C_flag_excess_min": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_15C_c5_worst_miss": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_25C_c5_worst_miss": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_15C_c4_aw_max": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_25C_c4_aw_max": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_60deg_c4_aw_max": [
+      "exponent 4 for 5 in eq. 20",
+      "alternative angle 45 deg instead of 60 deg"
+    ],
+    "alt_1200_c4_aw_max": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_1200_c4_aw_min": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_15C_c1_rms": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_25C_c1_rms": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_60deg_c1_rms": [
+      "exponent 4 for 5 in eq. 20",
+      "alternative angle 45 deg instead of 60 deg"
+    ],
+    "alt_table2_loads_c1_rms": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_15C_c1_no_root": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_15C_angle": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "alt_25C_angle": [
+      "exponent 4 for 5 in eq. 20"
+    ],
+    "flag_excess_min": [
+      "flooding input 1200 Pa/m"
+    ],
+    "flag_excess_lowest_read": [
+      "60 deg for every packing",
+      "flooding input 1200 Pa/m"
+    ],
+    "flag_excess_value": [
+      "water at 15 C",
+      "60 deg for every packing",
+      "friction constant 0.177 x 1.5",
+      "flooding input 1200 Pa/m"
+    ],
+    "flag_excess_lowest_read_value": [
+      "water at 15 C",
+      "60 deg for every packing",
+      "friction constant 0.177 x 1.5",
+      "flooding input 1200 Pa/m"
+    ],
+    "c10_gap": [
+      "contraction ratio without its factor 1/(1 - cy)"
+    ],
+    "c10_ratio": [
+      "60 deg for every packing",
+      "liquid loads divided by 10"
+    ],
+    "c10_gprime": [
+      "60 deg for every packing",
+      "liquid loads divided by 10",
+      "contraction ratio without its factor 1/(1 - cy)"
+    ],
+    "c10_count_050": [
+      "liquid loads divided by 10"
+    ],
+    "c10_count_090": [
+      "60 deg for every packing",
+      "liquid loads divided by 10"
+    ],
+    "c10_count_099": [
+      "60 deg for every packing",
+      "liquid loads divided by 10"
+    ],
+    "c10_count_0999": [
+      "60 deg for every packing",
+      "liquid loads divided by 10"
+    ],
+    "c10_leaves": [
+      "root counts and starts at 0.95 of the stated loads"
+    ],
+    "c2_min": [
+      "friction constant 0.177 x 1.5"
+    ],
+    "c2_max": [
+      "friction constant 0.177 x 1.5"
+    ],
+    "c2_figs78": [
+      "friction constant 0.177 x 1.5"
+    ],
+    "c2_bx": [
+      "friction constant 0.177 x 1.5"
+    ],
+    "c3_gap_dP": [
+      "exponent 4 in the derivative route only"
+    ],
+    "c3_gap_Fs": [
+      "exponent 4 in the derivative route only"
+    ],
+    "c11_min_step": [
+      "effective gravity floored at half its value"
+    ],
+    "c11_min_step_value": [
+      "liquid loads divided by 10",
+      "effective gravity floored at half its value"
+    ],
+    "c11_slope_gap": [
+      "effective gravity floored at half its value",
+      "exponent 4 in the closed-form slope only"
+    ],
+    "c9_short_f2": [
+      "reference fold with exponent 4 in the continuation check only"
+    ],
+    "c9_short_f4": [
+      "reference fold with exponent 4 in the continuation check only"
+    ],
+    "c14_min": [
+      "F_s' divided by 10"
+    ],
+    "c14_min_value": [
+      "F_s' divided by 10"
+    ],
+    "c14_max": [
+      "F_s' divided by 10"
+    ],
+    "c14_ratio_min": [
+      "F_s' divided by 10"
+    ],
+    "c14_ratio_max": [
+      "F_s' divided by 10"
+    ],
+    "c15_meet": [
+      "prefactor 7.589 in eq. 28 (branches meet at 0.055)"
+    ],
+    "c15_cos": [
+      "prefactor 7.589 in eq. 28 (branches meet at 0.055)"
+    ],
+    "c15_jump": [
+      "prefactor 7.589 in eq. 28 (branches meet at 0.055)"
+    ],
+    "c15_jump_045": [
+      "prefactor 7.589 in eq. 28 (branches meet at 0.055)"
+    ]
+  },
+  "rows": {
+    "defined": 21,
+    "recorded": 21
+  }
+}

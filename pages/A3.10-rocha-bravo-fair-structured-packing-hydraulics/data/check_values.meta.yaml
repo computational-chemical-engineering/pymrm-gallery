@@ -1,0 +1,29 @@
+dataset_id: check-values
+title: "Independent check values for the page's functions (test condition, folds, sensitivities, eq. 16, eqs. 27 and 28, statistics of the digitised files)"
+status: complete
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: >
+    The equations are those of the paper: eqs. 10, 11, 15, 16 (pp. 642, 643) and 20 to 30 (pp. 646-648). The fold, the
+    contraction rate and the elasticity are not in the paper. The values are computed by a second route, not read from the paper.
+  licence: "computed values (no text, figure or page image reproduced)"
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: "12 significant digits; each row's rtol is the agreement the page must reach"
+  operator: "Claude Opus 5.6 (assisted): the plan agent's script a310_check_values.py (mpmath at 30 digits, no pymrm, no page code: dimensional equations, roots by bisection and secant, fold as the zero of a numerical derivative), 2026-12-22"
+  date: 2026-12-22
+  estimated_error: "none beyond floating point, except the elasticity row (finite difference, rtol 1e-7)"
+conditions: >
+  Corrugation angle 45 degrees and air/water at 20 C (both CHOSEN), 0.007, 0.014, 0.021 and 0.035 m/s; cyclohexane/n-heptane at the
+  conditions of Table III, total reflux; flooding input 1025 Pa/m unless the row name says otherwise.
+notes: >
+  116 rows; the script's output, unchanged. The root and fold rows are an independent route. The coefficient rows and those of eqs. 16, 27 and 28
+  evaluate the same formulas again. The DIG_ rows are statistics of the digitised files of this folder and guard their handling only.
+columns:
+  - {name: name, unit: "-", description: "quantity; units as in the row name"}
+  - {name: value, unit: "-", description: "value computed by the second route"}
+  - {name: rtol, unit: "-", description: "relative tolerance the page must meet"}

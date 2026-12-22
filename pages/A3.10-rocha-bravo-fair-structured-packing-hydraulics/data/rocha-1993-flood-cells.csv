@@ -1,0 +1,17 @@
+figure,packing,U_LS_legend_m_s,U_LS_used_m_s,F_s_last_regular,F_s_first_flagged
+7,Flexipac 1,0.007,0.007,2.6,2.8
+7,Flexipac 1,0.021,0.021,1.8,2.0
+7,Flexipac 2,0.007,0.007,4.0,4.2
+7,Flexipac 2,0.021,0.021,2.8,3.0
+7,Flexipac 3,0.007,0.007,5.8,6.0
+7,Flexipac 3,0.021,0.021,3.8,4.0
+7,Flexipac 4,0.007,0.007,7.5,8.0
+7,Flexipac 4,0.021,0.021,4.5,5.0
+8,Gempak 1A,0.007,0.007,5.8,6.0
+8,Gempak 1A,0.021,0.021,3.8,4.0
+8,Gempak 2A,0.007,0.007,4.0,4.2
+8,Gempak 2A,0.021,0.021,2.8,3.0
+8,Gempak 4A,0.007,0.007,2.6,2.8
+8,Gempak 4A,0.021,0.021,1.8,2.0
+9,Flexipac 2,0.035,0.035,2.2,2.4
+9,Gempak 4A,0.035,0.014,2.0,2.2

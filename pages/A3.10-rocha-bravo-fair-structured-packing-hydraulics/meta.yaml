@@ -1,0 +1,80 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: A3.10
+slug: rocha-bravo-fair-structured-packing-hydraulics
+title: "Rocha, Bravo and Fair (1993): structured-packing hydraulics and its flooding fold"
+section: A
+status: planned
+tier: T1
+priority: P2
+structures: []
+phases: [gas-liquid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4) 641-651"
+  doi: 10.1021/ie00016a010
+  note: >
+    Read from the page images (journal page = PDF page + 640): eqs. 5 to 11 (p. 642), Tables I and II, eqs. 13 to 16
+    and the flooding pressure drop (p. 643), eqs. 17 to 19 (p. 644), eqs. 20 and 21 (p. 646), eqs. 22 to 29 and
+    Fig. 7 (p. 647), eq. 30, Figs. 8 and 9 and Tables III and IV (p. 648), Figs. 10 to 13 (pp. 649, 650), the
+    groups (p. 651). The fold condition, the contraction ratio, the slope and the elasticity are the page's own. No
+    PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+    container: "part 2 (mass transfer), announced on p. 651"
+    note: "Not on disk; nothing of it is used or stated."
+  - authors: ["McNulty, K.", "Hsieh, C. L."]
+    year: 1982
+    container: "as cited by Rocha, Bravo and Fair (1993)"
+    note: "Not on disk; origin of the Flexipac air/water data, read second hand from the figures."
+  - authors: ["Chen, G. K.", "Kitterman, L.", "Shieh, J. H."]
+    year: 1982
+    container: "as cited by Rocha, Bravo and Fair (1993), 1982 and 1983"
+    note: "Not on disk; origin of the Gempak air/water data."
+  - authors: ["Shi, M. G.", "Mersmann, A."]
+    year: 1985
+    container: "as cited by Rocha, Bravo and Fair (1993)"
+    note: "Not on disk; origin of the form of the correction factors of eqs. 15 and 18."
+
+pymrm_min_version: "3.4.0"
+runtime_seconds: 23
+datasets:
+  - rocha-1993-table2-packings.csv
+  - rocha-1993-table3-conditions.csv
+  - rocha-1993-table4-packings.csv
+  - rocha-1993-figs7-8-calculated.csv
+  - rocha-1993-fig9-calculated.csv
+  - rocha-1993-flood-cells.csv
+  - rocha-1993-figs10-13-srp2.csv
+  - rocha-1993-figs10-13-measured-visible.csv
+  - rocha-1993-measured-flood-brackets.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table agrees within its rtol before the first result; its root and fold rows come from the dimensional equations at high precision, without the page's reduced variable"
+  - "the closed-form fold against the zero of the derivative of the dimensional eq. 30"
+  - "newton on the pair of holdup and pressure drop against the root scan of eq. 30; the end of the continuation against the fold"
+  - "contraction ratio, slope and elasticity in closed form against iterates and finite differences"
+  - "each claim except one identity has a break row that moves it"
+
+adds: >
+  Little: the model is two algebraic equations and SciPy would do. pymrm supplies checks.find_roots, which returns both
+  roots or reports that there is none, newton for the pair, and continuation, which stops at the fold and says so.
+
+agreement: >
+  With an angle of 45 degrees and water at 20 C (both CHOSEN; the paper prints neither), eq. 30 reproduces the level of the paper's own
+  digitised calculated points in Figs. 7 to 9 about as well as they can be read. Near flooding in Figs. 10 to 13
+  it does not reproduce all of them: some regular points lie beyond the fold. The values are printed on the page and checked by CI.
+
+caveats: >
+  Every holdup and pressure drop of the paper is in a figure, so the comparisons rest on digitised points. The counts of flood loads
+  depend on the unprinted water temperature, and the page prints them at three temperatures. The constants were fitted to the air/water
+  measurements. Hydraulics only; part 2 (mass transfer) is not used.

@@ -1,0 +1,45 @@
+dataset_id: rocha-1993-measured-flood-brackets
+title: "Pairs of measured markers that bracket 1025 Pa/m, Figs. 7 and 10 to 13"
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors: ["Rocha, J. A.", "Bravo, J. L.", "Fair, J. R."]
+  year: 1993
+  title: "Distillation columns containing structured packings: a comprehensive model for their performance. 1. Hydraulic models"
+  container: "Industrial & Engineering Chemistry Research 32(4), 641-651"
+  doi: 10.1021/ie00016a010
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: "300 ppi bilevel scan; 1 px is about 1 % in either coordinate"
+  figure: "Figures 7 (p. 647), 10, 11 (p. 649), 12 and 13 (p. 650), measured markers"
+  tool: >
+    poppler pdftoppm and the planner's script digitise_figs7_13.py (numpy, scipy.ndimage), kept in the build notes
+    (gallery-sweep-notes/a310_data/), not in the repository
+  procedure: >
+    Page scan at its native 300 ppi (pdftoppm); ink is grey below 128. Each panel frame is located from its longest
+    dark rows and columns at both ends of every side and mapped bilinearly to the log-log axes (frame = axis limits). Filled circles as in rocha-1993-figs10-13-measured-visible.csv; open circles and triangles of Figs. 7 and 8 by template matching (score at least 0.64 of 1). For each series that crosses 1025 Pa/m between two visible markers: the highest point below and the lowest above.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: 2026-12-22
+  estimated_error: "about 1 % in F_s per marker; the markers of a pair lie up to 17 % apart in F_s"
+  completeness: "the 11 series that cross 1025 Pa/m between two visible markers; no series of Fig. 8 or Fig. 10 does"
+conditions: >
+  Air/water at atmospheric pressure, or cyclohexane/n-heptane at total reflux (U_LS = total reflux). MEASURED.
+columns:
+  - {name: figure, unit: "-", description: "figure number"}
+  - {name: packing, unit: "-", description: "packing as named in the figure"}
+  - {name: U_LS_m_s, unit: "m/s", description: "liquid load, or total reflux"}
+  - {name: pressure_bar, unit: "bar", description: "column pressure, or atmospheric"}
+  - {name: F_s_below, unit: "(m/s)(kg/m3)^0.5", description: "marker below 1025 Pa/m"}
+  - {name: dPdZ_below_Pa_m, unit: "Pa/m", description: "its pressure drop"}
+  - {name: F_s_above, unit: "(m/s)(kg/m3)^0.5", description: "marker above 1025 Pa/m"}
+  - {name: dPdZ_above_Pa_m, unit: "Pa/m", description: "its pressure drop"}
+use: >
+  Measured gas load at 1025 Pa/m by log-log interpolation, against the fold load (R5).
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
