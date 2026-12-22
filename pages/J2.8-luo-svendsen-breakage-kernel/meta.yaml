@@ -46,7 +46,7 @@ origin_not_consulted:
     note: "Not on disk; cited by the paper for the measured beta-tilde."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 37
+runtime_seconds: 38
 datasets:
   - luo1996-fig1.csv
   - luo1996-fig2.csv
@@ -71,7 +71,7 @@ adds: >
 
 agreement: >
   Eq. 29 redraws the daughter distributions of Figs. 1 and 2 with water at 25 C (CHOSEN; the paper prints no water properties) and no fitted constant.
-  The rates drawn in Fig. 5 are twice Eq. 28. The values are printed on the page and checked by CI.
+  The digitised rates in Fig. 5 average about twice Eq. 28 from 4 mm up. The values are printed on the page and checked by CI.
 
 caveats: >
   The paper prints no water properties, no value of the lower eddy limit used, no formula for lambda_d and
