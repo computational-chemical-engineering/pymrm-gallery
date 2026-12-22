@@ -1,0 +1,41 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (zero-reflectance arithmetic, radiative transfer in the
+  slab, plateaus, limits)
+status: complete
+source:
+  authors:
+  - Brucato, A.
+  - Rizzuti, L.
+  year: 1997
+  title: Simplified modeling of radiant fields in heterogeneous photoreactors. 1. Case of zero reflectance
+  container: Industrial & Engineering Chemistry Research 36, 4740-4747
+  doi: 10.1021/ie960259j
+  access: The equations are Eqs. 5-17 of this paper and Eqs. 32, 33a, 33b, 13 of Cassano and Alfano, Catal. Today
+    58 (2000) 167-197, doi 10.1016/S0920-5861(00)00251-0. The integral equation, the half-space integral and the
+    diffusion approximation are the page's own derivations. The values are computed by a second route, not read
+    from the papers.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j61_check_values.py (numpy and scipy: integral
+    equation for the incident radiation by product integration on graded panels, half-space plateau by the H-function
+    integral, closed forms; no pymrm, no page code), 2026-12-22'
+  date: '2026-12-22'
+  estimated_error: 1e-9 for the integral-equation rows (two grids); floating point for the closed forms. The rows
+    zrm_*, mix_*, glass_*, share_*, beta_ratio_* and kappa_crossing_* repeat the page's own arithmetic and guard
+    the transcription only.
+conditions: P25 at marker 9 of Fig. 9 of Cassano and Alfano (kappa* 2410, sigma* 56650 cm2/g, DIGITISED), 1.2 cm,
+  0.1, 0.25 and 0.5 g/L, diffuse light and a beam; plateaus of 17 powder-marker pairs; exact limits at optical thickness
+  1 and 5.
+notes: 152 rows; the script's output, unchanged.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name and the equations
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet

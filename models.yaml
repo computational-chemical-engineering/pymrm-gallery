@@ -8988,6 +8988,48 @@ models:
     pymrm_api: [construct_convflux_upwind, construct_div, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 0, method: table, status: complete}
     related: [J5.3, J5.1, J5.2, J2.1, J2.2, J2.6]
+  - id: J6.1
+    slug: zero-reflectance-radiative-transfer
+    title: "Brucato and Rizzuti (1997): zero reflectance against the radiative transfer equation in a TiO2 slab"
+    description: >
+      The zero-reflectance model of a photocatalytic slurry, in which every photon that meets a
+      particle is absorbed, tested on its own transmission data and against the radiative transfer
+      equation with the absorption and scattering coefficients that Cassano and Alfano (2000) report
+      for three TiO2 powders. Discrete ordinates in pymrm give the local rate of photon absorption
+      and the plateau of the absorbed fraction, which depends on the absorption share of the
+      extinction and on the phase function and not on the loading; a transmission line does not
+      see that share. The coefficients, and so the plateaus, are digitised.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S3, S5]
+    # note: the catalogue line (docs/catalog-C-adjacent.md) says S6 and six-flux; the model is one
+    # dimensional in space with a direction axis that has no derivative (S3, S5 operators), and the
+    # six-flux paper (Brucato et al. 2006) was not available.
+    phases: [liquid-solid]
+    reference:
+      authors: ["Brucato, A.", "Rizzuti, L."]
+      year: 1997
+      container: "Industrial & Engineering Chemistry Research 36(11), 4740-4747"
+      doi: 10.1021/ie960259j
+    reference_secondary:
+      authors: ["Cassano, A. E.", "Alfano, O. M."]
+      year: 2000
+      container: "Catalysis Today 58, 167-197"
+      doi: 10.1016/S0920-5861(00)00251-0
+      note: >
+        Source of the radiative transfer equation (Eqs. 32, 33) and the review in which the coefficients of Fig. 9 are read; Fig. 9 is reproduced there from Cabrera et al. (1996), not consulted.
+    pymrm_api: [construct_convflux_upwind, construct_div, construct_grad, construct_coefficient_matrix,
+                checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: partial, note: "bead sizes and slopes printed; the optical coefficients and the transmission points are digitised (tier 4), and the headline rests on them"}
+    note: >
+      Read from the page images (300 ppi). The wavelengths of the markers of Fig. 9, the detector
+      angle of the transmission test and the lamp spectrum are not printed; verdicts are stated per
+      marker or hold under every reading. The plateaus are for isotropic scattering; the
+      coefficients were fitted together with a phase function, so the lines with another one are
+      sensitivities at fixed coefficients.
+    related: [B1.1, B1.6, H1.1]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"

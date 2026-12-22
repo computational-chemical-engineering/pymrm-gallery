@@ -1,18 +1,38 @@
 id: J6.1
 section: J
-title: Photoreactor LVRPA / six-flux
 catalog_reference: Cassano & Alfano, Catal. Today 58 (2000); Brucato & Rizzuti
 priority: P2
 tier: T1
-structures: S6
 status: unclaimed
-reference: {}
+title: "Brucato and Rizzuti (1997): zero reflectance against the radiative transfer equation in a TiO2 slab"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN: BRUCATO AND RIZZUTI 1997 (IECR 36, 4740-4747,
+  PAGE = PDF + 4739), READ IN FULL. SECOND SOURCE: CASSANO AND ALFANO 2000 (CATAL. TODAY 58, 167-197, PAGE = PDF + 166) FOR THE RTE (EQS. 32, 33)
+  AND THE COEFFICIENTS OF FIG. 9, DIGITISED FROM THE 1000 PPI IMAGE. NOT PRINTED: LAMP SPECTRUM, GLASS OPTICS, DETECTOR ANGLE, KAPPA* AND SIGMA* AS
+  NUMBERS. THE SIX-FLUX PAPER (BRUCATO ET AL. 2006) IS NOT ON DISK AND NOT NEEDED UNDER THE NARROWER TITLE.'
+structures: [S3, S5]
+reference:
+  authors:
+  - Brucato, A.
+  - Rizzuti, L.
+  year: 1997
+  title: 'Simplified modeling of radiant fields in heterogeneous photoreactors. 1. Case of zero reflectance'
+  container: Industrial & Engineering Chemistry Research 36(11) 4740-4747
+  doi: 10.1021/ie960259j
+reference_secondary:
+  authors:
+  - Cassano, A. E.
+  - Alfano, O. M.
+  year: 2000
+  title: Reaction engineering of suspended solid heterogeneous photocatalytic reactors
+  container: Catalysis Today 58 167-197
+  doi: 10.1016/S0920-5861(00)00251-0
 paper:
   on_disk:
   - /home/eajfpeters/papers/pymrm-gallery/Brucato1997-radiant-fields-heterogeneous-photoreactors-IECR36-4740.pdf
   - /home/eajfpeters/papers/pymrm-gallery/Cassano2000-photocatalytic-reactor-engineering-CatalToday58-167.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-22'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'Catalogue code S6 corrected to S3, S5. Six-flux dropped from the title. Misprints: BR Eq. 5 (beta for gamma), Eq. 17 (double minus), P25 line
+  of Fig. 3 drawn at -32.5 for a printed -35; CA p. 183 (5.2 cm is a diameter), Eq. 44 (2 pi missing). Figures of CA are 1000 ppi, not 200 (inventory).'
+updated: '2026-12-22'
