@@ -1,0 +1,1079 @@
+{
+  "page": "J5.8",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "t1_nn": {
+      "kind": "value",
+      "value": 1612.9032258064517,
+      "rtol": 0.005
+    },
+    "t1_nw": {
+      "kind": "value",
+      "value": 7380.0,
+      "rtol": 0.01
+    },
+    "t1_nz": {
+      "kind": "value",
+      "value": 17750.135501355013,
+      "rtol": 0.01
+    },
+    "c1_nn": {
+      "kind": "value",
+      "value": 1593.6254980079682,
+      "rtol": 0.005
+    },
+    "c1_nw": {
+      "kind": "value",
+      "value": 6780.0,
+      "rtol": 0.01
+    },
+    "c1_nz": {
+      "kind": "value",
+      "value": 15604.129793510325,
+      "rtol": 0.01
+    },
+    "c1_rounding": {
+      "kind": "exact",
+      "value": 3
+    },
+    "c1_peak1": {
+      "kind": "value",
+      "value": 0.06232420114735028,
+      "rtol": 0.01
+    },
+    "c1_peak3": {
+      "kind": "value",
+      "value": 0.37394520688410166,
+      "rtol": 0.01
+    },
+    "c2_nw_min": {
+      "kind": "bound",
+      "value": 6989.552205423848,
+      "min": 6780.5,
+      "basis": "chosen",
+      "note": "the printed 6780 plus half a unit"
+    },
+    "c3_count": {
+      "kind": "exact",
+      "value": 1
+    },
+    "c3_total": {
+      "kind": "exact",
+      "value": 1916
+    },
+    "c4_tau1": {
+      "kind": "value",
+      "value": 0.001079398728461384,
+      "rtol": 0.01
+    },
+    "c4_tau2": {
+      "kind": "value",
+      "value": 0.00016999573892159247,
+      "rtol": 0.01
+    },
+    "c4_m1": {
+      "kind": "value",
+      "value": 0.5029198699417089,
+      "rtol": 0.01
+    },
+    "c4_rounding": {
+      "kind": "exact",
+      "value": 3
+    },
+    "rule_start": {
+      "kind": "value",
+      "value": 0.0006273525721455458,
+      "rtol": 0.01
+    },
+    "c5_ssr2": {
+      "kind": "value",
+      "value": 0.1401098846764123,
+      "rtol": 0.01
+    },
+    "c5_ssr3": {
+      "kind": "value",
+      "value": 0.006767261481074547,
+      "rtol": 0.01
+    },
+    "c5_ssr4": {
+      "kind": "value",
+      "value": 0.00018050123441327342,
+      "rtol": 0.01
+    },
+    "c5_ssr5": {
+      "kind": "value",
+      "value": 1.2239799257071569e-06,
+      "rtol": 0.01
+    },
+    "c5_max_units": {
+      "kind": "bound",
+      "value": 0.7261481074546243,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "one unit of the last printed digit"
+    },
+    "c6_gap_2to5": {
+      "kind": "bound",
+      "value": 1.525446435834965e-13,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "c6_gap_6": {
+      "kind": "bound",
+      "value": 8.246292537705813e-12,
+      "max": 0.001,
+      "basis": "tolerance"
+    },
+    "c6_over_min": {
+      "kind": "bound",
+      "value": 1.000000000000063,
+      "max": 1.000001,
+      "basis": "tolerance"
+    },
+    "r2_score": {
+      "kind": "bound",
+      "value": 0.0032622341862840187,
+      "max": 0.01,
+      "basis": "chosen",
+      "note": "a reading that reproduces Table 2; rounding alone allows 0.0041"
+    },
+    "r2_exact": {
+      "kind": "value",
+      "value": 0.004737652212554178,
+      "rtol": 0.05
+    },
+    "r2_wide": {
+      "kind": "value",
+      "value": 0.011127112178965781,
+      "rtol": 0.05
+    },
+    "r2_rejected": {
+      "kind": "value",
+      "value": 0.21436193160375916,
+      "rtol": 0.05
+    },
+    "c8_rms_3b": {
+      "kind": "bound",
+      "value": 0.009822929146988532,
+      "max": 0.03,
+      "basis": "chosen",
+      "note": "about the reading error, 0.02"
+    },
+    "c8_rms_4b": {
+      "kind": "bound",
+      "value": 0.0018170777389159988,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "about the reading error, 0.002 to 0.01"
+    },
+    "c8_corr_5b": {
+      "kind": "bound",
+      "value": 0.6978981801143246,
+      "min": 0.5,
+      "basis": "chosen",
+      "note": "correlation of drawn and recomputed rounding residuals"
+    },
+    "c7_ssr6": {
+      "kind": "value",
+      "value": 1.9977332332154978e-10,
+      "rtol": 0.01
+    },
+    "c7_ratio": {
+      "kind": "bound",
+      "value": 0.9335202024371484,
+      "min": 0.8,
+      "max": 1.2,
+      "basis": "chosen",
+      "note": "within 20 % of the printed floor"
+    },
+    "c7_four": {
+      "kind": "value",
+      "value": 2.709715536520465e-08,
+      "rtol": 0.01
+    },
+    "c7_six": {
+      "kind": "value",
+      "value": 2.8599457528561094e-12,
+      "rtol": 0.01
+    },
+    "c7_four_ratio": {
+      "kind": "value",
+      "value": 126.622221332732,
+      "rtol": 0.01
+    },
+    "c7_six_ratio": {
+      "kind": "value",
+      "value": 0.01336423248998182,
+      "rtol": 0.01
+    },
+    "c7_coarse_margin": {
+      "kind": "value",
+      "value": 46.54106713789157,
+      "rtol": 0.01
+    },
+    "c7_seven_over_six": {
+      "kind": "bound",
+      "value": 0.8933679662872359,
+      "max": 1.0,
+      "basis": "theory"
+    },
+    "c9_more": {
+      "kind": "exact",
+      "value": 7
+    },
+    "c9_total": {
+      "kind": "exact",
+      "value": 10
+    },
+    "c10_low": {
+      "kind": "bound",
+      "value": 1.0,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "LM needs no more steps than GP, 2 to 5 sites"
+    },
+    "c10_six": {
+      "kind": "bound",
+      "value": 6.606060606060606,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "LM needs over three times the steps of GP, six sites, both data sets"
+    },
+    "c11_gap": {
+      "kind": "bound",
+      "value": 5.551115123125783e-16,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "c11_ratio": {
+      "kind": "bound",
+      "value": 16.252429990930256,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "a clearly wrong optimum"
+    },
+    "c11_tau3": {
+      "kind": "value",
+      "value": 0.2677667002412091,
+      "rtol": 0.01
+    },
+    "c12_gp": {
+      "kind": "bound",
+      "value": 0.9999999999999993,
+      "max": 1.001,
+      "basis": "chosen",
+      "note": "the lowest fit"
+    },
+    "c12_lm": {
+      "kind": "bound",
+      "value": 16.252429990930267,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "a clearly wrong optimum"
+    },
+    "v_minpack": {
+      "kind": "bound",
+      "value": 3.4990368380505288e-09,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "c13_sigma": {
+      "kind": "value",
+      "value": 0.0020526770681399,
+      "rtol": 0.01
+    },
+    "c13_sigma_share": {
+      "kind": "value",
+      "value": 0.00265141774070346,
+      "rtol": 0.01
+    },
+    "c13_dprime": {
+      "kind": "value",
+      "value": 0.5393685549535789,
+      "rtol": 0.01
+    },
+    "c13_power": {
+      "kind": "value",
+      "value": 0.13447472966313456,
+      "rtol": 0.01
+    },
+    "c13_power_71": {
+      "kind": "value",
+      "value": 0.11468295710526993,
+      "rtol": 0.01
+    },
+    "c13_power_tail": {
+      "kind": "value",
+      "value": 0.22214960004499795,
+      "rtol": 0.01
+    },
+    "c13_power_corr": {
+      "kind": "value",
+      "value": 0.16386895931360085,
+      "rtol": 0.01
+    },
+    "c13_power_97": {
+      "kind": "value",
+      "value": 0.33153085747910566,
+      "rtol": 0.01
+    },
+    "c13_power_max": {
+      "kind": "bound",
+      "value": 0.22214960004499795,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "largest detection rate over the error levels and correlations tried"
+    },
+    "c13_lag1_8b": {
+      "kind": "value",
+      "value": 0.6657975198917766,
+      "rtol": 0.01
+    },
+    "c13_lag1_9b": {
+      "kind": "value",
+      "value": 0.5787234521989743,
+      "rtol": 0.01
+    },
+    "c13_share_95": {
+      "kind": "value",
+      "value": 0.00043471690488107483,
+      "rtol": 0.01
+    },
+    "c13_share_50": {
+      "kind": "value",
+      "value": 0.0008694338097621497,
+      "rtol": 0.01
+    },
+    "c13_share_25": {
+      "kind": "value",
+      "value": 0.001473768129295281,
+      "rtol": 0.01
+    },
+    "c14_dprime": {
+      "kind": "value",
+      "value": 6.546556067209366,
+      "rtol": 0.01
+    },
+    "c14_power": {
+      "kind": "bound",
+      "value": 0.9999995249516358,
+      "min": 0.999,
+      "basis": "chosen",
+      "note": "detected in practically every case"
+    },
+    "c15_mass1": {
+      "kind": "bound",
+      "value": 7.123825420369456,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "standard error over three times the mass"
+    },
+    "c15_tau2": {
+      "kind": "value",
+      "value": 1.526356300194613,
+      "rtol": 0.01
+    },
+    "c16_f_six": {
+      "kind": "bound",
+      "value": 2.0,
+      "max": 13.0,
+      "basis": "chosen",
+      "note": "about four standard deviations above the rate seen in other seed families"
+    },
+    "c16_f_five": {
+      "kind": "bound",
+      "value": 0.0,
+      "max": 13.0,
+      "basis": "chosen",
+      "note": "as for the six-site copies"
+    },
+    "c16_ratio": {
+      "kind": "exact",
+      "value": 0
+    },
+    "c16_f_stop5": {
+      "kind": "value",
+      "value": 98.0,
+      "rtol": 0.0,
+      "atol": 3.0,
+      "note": "100 seeds [7, k]; a fit on a flat valley may end differently on another machine"
+    },
+    "c16_ratio_stop5": {
+      "kind": "value",
+      "value": 94.0,
+      "rtol": 0.0,
+      "atol": 3.0,
+      "note": "100 seeds [7, k]; a fit on a flat valley may end differently on another machine"
+    },
+    "c16_strict_stop4": {
+      "kind": "value",
+      "value": 100.0,
+      "rtol": 0.0,
+      "atol": 3.0,
+      "note": "100 seeds [7, k]; a fit on a flat valley may end differently on another machine"
+    },
+    "loose": {
+      "kind": "value",
+      "value": 0.732421875,
+      "rtol": 0.01
+    },
+    "strict": {
+      "kind": "value",
+      "value": 0.10078740157480313,
+      "rtol": 0.01
+    },
+    "c17_q2": {
+      "kind": "value",
+      "value": 1.0869750152653692,
+      "rtol": 0.005
+    },
+    "c17_q3": {
+      "kind": "value",
+      "value": 1.4539228225909855,
+      "rtol": 0.005
+    },
+    "c17_q4": {
+      "kind": "value",
+      "value": 1.770716348464823,
+      "rtol": 0.005
+    },
+    "c17_q5": {
+      "kind": "value",
+      "value": 1.9877129283615433,
+      "rtol": 0.005
+    },
+    "c17_q6": {
+      "kind": "value",
+      "value": 2.1375824468128863,
+      "rtol": 0.005
+    },
+    "paper_ratio": {
+      "kind": "value",
+      "value": 1.9036539387158786,
+      "rtol": 0.01
+    },
+    "c17_verdict": {
+      "kind": "bound",
+      "value": 2.1375824468128863,
+      "min": 2.05,
+      "max": 2.25,
+      "basis": "chosen",
+      "note": "window set before the run"
+    },
+    "c17_over_paper": {
+      "kind": "bound",
+      "value": 0.23392850809700771,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "needed ratio minus the test catalyst's"
+    },
+    "c17_least_step": {
+      "kind": "bound",
+      "value": 0.149869518451343,
+      "min": 0.0,
+      "basis": "chosen",
+      "note": "the needed ratio rises with the number of sites"
+    },
+    "c17_low": {
+      "kind": "value",
+      "value": 2.1358626820663384,
+      "rtol": 0.005
+    },
+    "c17_high": {
+      "kind": "value",
+      "value": 2.1758064146079397,
+      "rtol": 0.005
+    },
+    "c17_paper_masses": {
+      "kind": "value",
+      "value": 2.0888906831292067,
+      "rtol": 0.005
+    },
+    "c17_flip_share": {
+      "kind": "value",
+      "value": 0.0008091744262356038,
+      "rtol": 0.01
+    },
+    "c18_pair": {
+      "kind": "value",
+      "value": 0.9443933738623087,
+      "rtol": 0.001
+    },
+    "c18_gap": {
+      "kind": "bound",
+      "value": 2.784057442650756e-05,
+      "max": 0.0001,
+      "basis": "theory"
+    },
+    "c19_printed_over": {
+      "kind": "bound",
+      "value": 5.209317379648592,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "above what Table 4 allows"
+    },
+    "c19_corrected_over": {
+      "kind": "bound",
+      "value": 0.11921456364165962,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "within what Table 4 allows"
+    },
+    "c19_box_over": {
+      "kind": "bound",
+      "value": 3.419722863595403,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "least value found inside the rounding of Table 5"
+    },
+    "c19_nn_printed": {
+      "kind": "value",
+      "value": 901.9409769824664,
+      "rtol": 0.01
+    },
+    "c19_nn_corrected": {
+      "kind": "value",
+      "value": 744.5572862376032,
+      "rtol": 0.01
+    },
+    "c20_dev2": {
+      "kind": "value",
+      "value": -0.005369511491144507,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c20_dev3": {
+      "kind": "value",
+      "value": -0.0072934132846568245,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c20_dev4": {
+      "kind": "value",
+      "value": -0.007727703936687758,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c20_dev5": {
+      "kind": "value",
+      "value": 0.003225327436926939,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c20_dev6": {
+      "kind": "value",
+      "value": 0.0038787312637185156,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c20_dev7": {
+      "kind": "value",
+      "value": 0.0012088410210004952,
+      "rtol": 0.0,
+      "atol": 0.002
+    },
+    "c20_max": {
+      "kind": "bound",
+      "value": 0.007727703936687758,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "within 2 % of Table 4"
+    },
+    "c20_seven_gain": {
+      "kind": "bound",
+      "value": 4.440892098500626e-15,
+      "max": 1e-06,
+      "basis": "tolerance"
+    },
+    "c20_seven_split": {
+      "kind": "bound",
+      "value": 3.679968416658852e-07,
+      "max": 0.02,
+      "basis": "chosen",
+      "note": "two of the seven sites coincide"
+    },
+    "c20_free_mass": {
+      "kind": "bound",
+      "value": -1918213.897878601,
+      "max": -1.0,
+      "basis": "chosen",
+      "note": "a mass that has no physical meaning"
+    },
+    "c20_free_ssr": {
+      "kind": "bound",
+      "value": 0.9612693232080246,
+      "max": 0.999,
+      "basis": "chosen",
+      "note": "lower than with six sites"
+    },
+    "c21_sites_8b": {
+      "kind": "exact",
+      "value": 6
+    },
+    "c21_sites_9b": {
+      "kind": "exact",
+      "value": 6
+    },
+    "c21_cert_8b": {
+      "kind": "bound",
+      "value": 3.1502578323738817e-15,
+      "max": 1e-09,
+      "basis": "tolerance"
+    },
+    "c21_cert_9b": {
+      "kind": "bound",
+      "value": 4.354155924701786e-15,
+      "max": 1e-09,
+      "basis": "tolerance"
+    },
+    "c21_tau6_8b": {
+      "kind": "value",
+      "value": 0.018602189465978934,
+      "rtol": 0.01
+    },
+    "c21_same_curve": {
+      "kind": "value",
+      "value": 0.00196861352197919,
+      "rtol": 0.05
+    },
+    "c13_pp_white": {
+      "kind": "value",
+      "value": 5.546816921104039,
+      "rtol": 0.01
+    },
+    "c13_pp_least": {
+      "kind": "value",
+      "value": 3.4931876271804705,
+      "rtol": 0.01
+    },
+    "v_pp_averages": {
+      "kind": "bound",
+      "value": 0.004633174385288763,
+      "max": 0.005,
+      "basis": "chosen",
+      "note": "half a per cent of the averages of Fig. 6"
+    },
+    "v_start_closure": {
+      "kind": "bound",
+      "value": 2.220446049250313e-16,
+      "max": 1e-10,
+      "basis": "identity"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "c1_peak1": [
+      "masses of Table 1 as printed"
+    ],
+    "c1_peak3": [
+      "masses of Table 1 as printed"
+    ],
+    "c1_nn": [
+      "masses of Table 1 as printed"
+    ],
+    "c1_nw": [
+      "masses of Table 1 as printed"
+    ],
+    "c1_nz": [
+      "masses of Table 1 as printed"
+    ],
+    "c1_rounding": [
+      "masses of Table 1 as printed"
+    ],
+    "c4_tau1": [
+      "masses of Table 1 as printed"
+    ],
+    "c4_tau2": [
+      "masses of Table 1 as printed"
+    ],
+    "c4_m1": [
+      "masses of Table 1 as printed"
+    ],
+    "c4_rounding": [
+      "masses of Table 1 as printed"
+    ],
+    "t1_nn": [
+      "masses as computed with, taken for Table 1 as printed"
+    ],
+    "t1_nw": [
+      "masses as computed with, taken for Table 1 as printed"
+    ],
+    "t1_nz": [
+      "masses as computed with, taken for Table 1 as printed"
+    ],
+    "c2_nw_min": [
+      "rounding box of Table 1 twice as wide"
+    ],
+    "c3_count": [
+      "averages known to 0.1 % only"
+    ],
+    "c3_total": [
+      "averages known to 0.1 % only"
+    ],
+    "v_start_closure": [
+      "start: mass average taken without its factor 1/2"
+    ],
+    "rule_start": [
+      "new site at the reciprocal of the mass average"
+    ],
+    "c5_ssr2": [
+      "Table 2 with the masses of Table 1 as printed"
+    ],
+    "c5_ssr3": [
+      "Table 2 with the masses of Table 1 as printed"
+    ],
+    "c5_ssr4": [
+      "Table 2 with the masses of Table 1 as printed"
+    ],
+    "c5_ssr5": [
+      "Table 2 with the masses of Table 1 as printed"
+    ],
+    "c5_max_units": [
+      "Table 2 with the masses of Table 1 as printed"
+    ],
+    "c6_gap_6": [
+      "six-site LM fit stopped after 100 trial steps"
+    ],
+    "c6_gap_2to5": [
+      "LM stopped after 3 trial steps, GP too"
+    ],
+    "v_minpack": [
+      "both loops stopped after 3 trial steps, MINPACK not"
+    ],
+    "r2_score": [
+      "reading: masses as printed in Table 1",
+      "reading: sum m not imposed",
+      "reading: step 0.1 in log r",
+      "reading: step 0.025 in log r",
+      "reading: ordinate w(ln r)",
+      "reading: ordinate w(r) of Eq. 1"
+    ],
+    "r2_exact": [
+      "reading: masses as printed in Table 1",
+      "reading: sum m not imposed",
+      "reading: step 0.1 in log r",
+      "reading: step 0.025 in log r",
+      "reading: ordinate w(ln r)",
+      "reading: ordinate w(r) of Eq. 1"
+    ],
+    "r2_wide": [
+      "reading: masses as printed in Table 1",
+      "reading: sum m not imposed",
+      "reading: step 0.1 in log r",
+      "reading: step 0.025 in log r",
+      "reading: ordinate w(ln r)",
+      "reading: ordinate w(r) of Eq. 1"
+    ],
+    "r2_rejected": [
+      "rejected readings: the wider grid among them"
+    ],
+    "c8_rms_3b": [
+      "residuals with the masses of Table 1 as printed"
+    ],
+    "c8_rms_4b": [
+      "residuals with the masses of Table 1 as printed",
+      "residuals from four-digit data"
+    ],
+    "c8_corr_5b": [
+      "residuals with the masses of Table 1 as printed",
+      "residuals from four-digit data"
+    ],
+    "c7_ssr6": [
+      "floor from four-digit data",
+      "floor from six-digit data"
+    ],
+    "c7_ratio": [
+      "floor from four-digit data",
+      "floor from six-digit data"
+    ],
+    "c7_four": [
+      "floor of four-digit data computed with five digits"
+    ],
+    "c7_four_ratio": [
+      "floor of four-digit data computed with five digits"
+    ],
+    "c7_six": [
+      "floor of six-digit data computed with five digits"
+    ],
+    "c7_six_ratio": [
+      "floor of six-digit data computed with five digits"
+    ],
+    "c7_coarse_margin": [
+      "three digits instead of four"
+    ],
+    "c7_seven_over_six": [
+      "seven sites on five-digit data, six on six-digit data"
+    ],
+    "c9_more": [
+      "iterations of the six-site rows only"
+    ],
+    "c9_total": [
+      "iterations of the six-site rows only"
+    ],
+    "c10_low": [
+      "LM started with damping 1000, GP unchanged"
+    ],
+    "c10_six": [
+      "six sites started at 1.001 times the true tau"
+    ],
+    "c11_gap": [
+      "third site started at 0.3"
+    ],
+    "c11_ratio": [
+      "third site started at the place of rule (iii)",
+      "third site started at 0.3"
+    ],
+    "c11_tau3": [
+      "third site started at the place of rule (iii)",
+      "third site started at 0.3"
+    ],
+    "c12_gp": [
+      "third site started at 0.05"
+    ],
+    "c12_lm": [
+      "third site started at the place of rule (iii)"
+    ],
+    "c6_over_min": [
+      "third site started at 0.05",
+      "third site started at 0.3"
+    ],
+    "c13_dprime": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_power": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_power_71": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_power_tail": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_power_corr": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_power_97": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_power_max": [
+      "error level 3.366e-4",
+      "error level 2.881e-4"
+    ],
+    "c14_dprime": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c14_power": [
+      "error level 8.17e-3"
+    ],
+    "c15_mass1": [
+      "error level 3.366e-4",
+      "error level 2.881e-4"
+    ],
+    "c15_tau2": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_sigma_share": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_sigma": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_lag1_8b": [
+      "residual correlation taken at lag 5"
+    ],
+    "c13_lag1_9b": [
+      "residual correlation taken at lag 5"
+    ],
+    "c13_share_95": [
+      "flip levels computed for the fifth site"
+    ],
+    "c13_share_50": [
+      "flip levels computed for the fifth site"
+    ],
+    "c13_share_25": [
+      "flip levels computed for the fifth site"
+    ],
+    "c16_f_six": [
+      "simulation at error 1.7e-4, 40 seeds",
+      "F test at 50 % false alarms"
+    ],
+    "c16_f_five": [
+      "F test at 50 % false alarms"
+    ],
+    "c16_ratio": [
+      "simulation at error 1.7e-4, 40 seeds",
+      "ratio rule: any improvement accepted"
+    ],
+    "c16_f_stop5": [
+      "simulation at error 1.7e-4, 40 seeds",
+      "F test at 50 % false alarms"
+    ],
+    "c16_ratio_stop5": [
+      "simulation at error 1.7e-4, 40 seeds",
+      "ratio rule: any improvement accepted"
+    ],
+    "c16_strict_stop4": [
+      "simulation at error 1.7e-4, 40 seeds"
+    ],
+    "loose": [
+      "rule levels read one row lower in Table 4"
+    ],
+    "strict": [
+      "rule levels read one row lower in Table 4"
+    ],
+    "c17_q2": [
+      "spacing at a tenth of the error"
+    ],
+    "c17_q3": [
+      "spacing at a tenth of the error"
+    ],
+    "c17_q4": [
+      "spacing at a tenth of the error"
+    ],
+    "c17_q5": [
+      "spacing at a tenth of the error"
+    ],
+    "c17_q6": [
+      "spacing at a tenth of the error"
+    ],
+    "c17_verdict": [
+      "spacing at a tenth of the error"
+    ],
+    "c17_over_paper": [
+      "spacing at a tenth of the error"
+    ],
+    "c17_low": [
+      "spacing at a tenth of the error"
+    ],
+    "c17_high": [
+      "spacing at a tenth of the error"
+    ],
+    "c17_paper_masses": [
+      "spacing at a tenth of the error"
+    ],
+    "c17_least_step": [
+      "six-site chain alone at a tenth of the error"
+    ],
+    "paper_ratio": [
+      "mean ratio taken over six steps instead of five"
+    ],
+    "c17_flip_share": [
+      "mean ratio taken over six steps instead of five"
+    ],
+    "c18_pair": [
+      "pair fitted on every second point"
+    ],
+    "c18_gap": [
+      "pair fitted on every second point"
+    ],
+    "c19_box_over": [
+      "Table 5: the two values of tau(6) exchanged"
+    ],
+    "c19_nn_printed": [
+      "Table 5: the two values of tau(6) exchanged"
+    ],
+    "c19_nn_corrected": [
+      "Table 5: the two values of tau(6) exchanged"
+    ],
+    "c19_printed_over": [
+      "Table 5: the two values of tau(6) exchanged"
+    ],
+    "c19_corrected_over": [
+      "Table 5: the two values of tau(6) exchanged"
+    ],
+    "c20_dev3": [
+      "residuals of Figs. 8b and 9b with the sign reversed, to five sites",
+      "Table 4 from the curve rebuilt with Fig. 9b"
+    ],
+    "c20_dev4": [
+      "residuals of Figs. 8b and 9b with the sign reversed, to five sites",
+      "Table 4 from the curve rebuilt with Fig. 9b"
+    ],
+    "c20_dev5": [
+      "residuals of Figs. 8b and 9b with the sign reversed, to five sites",
+      "Table 4 from the curve rebuilt with Fig. 9b"
+    ],
+    "c20_max": [
+      "residuals of Figs. 8b and 9b with the sign reversed, to five sites"
+    ],
+    "v_pp_averages": [
+      "residuals of Figs. 8b and 9b with the sign reversed, to five sites"
+    ],
+    "c21_same_curve": [
+      "residuals of Figs. 8b and 9b with the sign reversed, to five sites"
+    ],
+    "c20_dev2": [
+      "Table 4 from the curve rebuilt with Fig. 9b"
+    ],
+    "c20_dev6": [
+      "Table 4 from the curve rebuilt with Fig. 9b"
+    ],
+    "c20_dev7": [
+      "Table 4 from the curve rebuilt with Fig. 9b"
+    ],
+    "c21_sites_8b": [
+      "five-site fit put in place of the convex optimum"
+    ],
+    "c21_sites_9b": [
+      "five-site fit put in place of the convex optimum"
+    ],
+    "c21_cert_8b": [
+      "five-site fit put in place of the convex optimum"
+    ],
+    "c21_cert_9b": [
+      "five-site fit put in place of the convex optimum"
+    ],
+    "c21_tau6_8b": [
+      "five-site fit put in place of the convex optimum"
+    ],
+    "c20_seven_gain": [
+      "the sixth site judged instead of the seventh"
+    ],
+    "c20_seven_split": [
+      "the sixth site judged instead of the seventh"
+    ],
+    "c20_free_mass": [
+      "free masses with six sites instead of seven"
+    ],
+    "c20_free_ssr": [
+      "free masses with six sites instead of seven"
+    ],
+    "c13_pp_white": [
+      "polypropylene sites at twice the error"
+    ],
+    "c13_pp_least": [
+      "polypropylene sites at twice the error"
+    ]
+  },
+  "rows": {
+    "defined": 51,
+    "recorded": 51
+  }
+}
