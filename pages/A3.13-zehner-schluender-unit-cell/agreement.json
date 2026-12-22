@@ -1,0 +1,782 @@
+{
+  "page": "A3.13",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "c1_strip_gap": {
+      "kind": "bound",
+      "value": 1.554312234475219e-14,
+      "max": 1e-10,
+      "basis": "tolerance"
+    },
+    "c2_porosity_gap": {
+      "kind": "bound",
+      "value": 1.1102230246251565e-16,
+      "max": 1e-10,
+      "basis": "tolerance"
+    },
+    "c3_gap_k100": {
+      "kind": "bound",
+      "value": 4.980583089730928e-06,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c3_gap_k1000": {
+      "kind": "bound",
+      "value": 7.891448366770248e-06,
+      "max": 0.0001,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c4_order_k10": {
+      "kind": "bound",
+      "value": 2.0765435713533846,
+      "min": 1.9,
+      "max": 2.15,
+      "basis": "theory"
+    },
+    "c5_limit_gap_k10": {
+      "kind": "bound",
+      "value": 2.4654601666895815e-06,
+      "max": 2e-05,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c4_order_k100": {
+      "kind": "bound",
+      "value": 2.032948340521923,
+      "min": 1.9,
+      "max": 2.15,
+      "basis": "theory"
+    },
+    "c5_limit_gap_k100": {
+      "kind": "bound",
+      "value": 4.157737873988765e-07,
+      "max": 2e-05,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c4_order_k1000": {
+      "kind": "bound",
+      "value": 1.9537226201938993,
+      "min": 1.9,
+      "max": 2.15,
+      "basis": "theory"
+    },
+    "c5_limit_gap_k1000": {
+      "kind": "bound",
+      "value": 1.6570648980751557e-06,
+      "max": 2e-05,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c4_roundoff_margin": {
+      "kind": "bound",
+      "value": 2722275.2646152433,
+      "min": 1000.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN after the first run"
+    },
+    "c4_flux_spread": {
+      "kind": "bound",
+      "value": 4.295885010933341e-11,
+      "max": 1e-08,
+      "basis": "identity"
+    },
+    "c4_antisymmetry": {
+      "kind": "bound",
+      "value": 1.7544543595704454e-10,
+      "max": 1e-08,
+      "basis": "identity"
+    },
+    "c6_bracket_width": {
+      "kind": "bound",
+      "value": 4.025699896548218e-06,
+      "min": 0.0,
+      "max": 0.001,
+      "basis": "chosen",
+      "note": "threshold CHOSEN after the first run"
+    },
+    "c6_fem_lower_excess": {
+      "kind": "bound",
+      "value": 0.045252164484913315,
+      "min": 0.04,
+      "basis": "chosen",
+      "note": "the c6 threshold applied to the lower bound"
+    },
+    "c6_min_excess": {
+      "kind": "bound",
+      "value": 0.04512473785563342,
+      "min": 0.04,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c6_over_upper": {
+      "kind": "bound",
+      "value": 0.961750391077746,
+      "max": 1.0,
+      "basis": "theory"
+    },
+    "c7_ratio_k10": {
+      "kind": "bound",
+      "value": 1.1666055474987216,
+      "min": 1.1,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c7_ratio_k100": {
+      "kind": "bound",
+      "value": 1.4450171168055117,
+      "min": 1.4,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c7_ratio_k1000": {
+      "kind": "bound",
+      "value": 1.64486042809527,
+      "min": 1.6,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c7_excess_k100": {
+      "kind": "value",
+      "value": 0.4450171168055117,
+      "rtol": 0.01
+    },
+    "c7_cell_k10": {
+      "kind": "value",
+      "value": 4.296620945472427,
+      "rtol": 0.001
+    },
+    "c7_cell_k100": {
+      "kind": "value",
+      "value": 13.10565916656563,
+      "rtol": 0.001
+    },
+    "c7_cell_k1000": {
+      "kind": "value",
+      "value": 26.097282995688023,
+      "rtol": 0.001
+    },
+    "c8_slope_cell": {
+      "kind": "bound",
+      "value": 3.964912088770531,
+      "min": 3.8,
+      "max": 4.05,
+      "basis": "theory"
+    },
+    "c8_slope_formula": {
+      "kind": "bound",
+      "value": 1.9790568148700358,
+      "min": 1.9,
+      "max": 2.05,
+      "basis": "theory"
+    },
+    "c9_mape_all": {
+      "kind": "bound",
+      "value": 0.06277141732433707,
+      "max": 0.07,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c9_mape_T2": {
+      "kind": "value",
+      "value": 0.06751814821574385,
+      "rtol": 0.01
+    },
+    "c9_mape_T3": {
+      "kind": "value",
+      "value": 0.05910348890825003,
+      "rtol": 0.01
+    },
+    "c21_err_max": {
+      "kind": "value",
+      "value": 0.19354838709677424,
+      "rtol": 0.01
+    },
+    "c9_identity_gap": {
+      "kind": "bound",
+      "value": 2.531308496145357e-14,
+      "max": 1e-08,
+      "basis": "identity"
+    },
+    "c10_excess_min": {
+      "kind": "bound",
+      "value": 0.2079076284031096,
+      "min": 0.1,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c10_excess_max": {
+      "kind": "value",
+      "value": 0.7865078632659466,
+      "rtol": 0.01
+    },
+    "c10_excess_mean": {
+      "kind": "value",
+      "value": 0.4763764201673435,
+      "rtol": 0.01
+    },
+    "c10_rows_above": {
+      "kind": "exact",
+      "value": 39,
+      "margin": 0.2079076284031096,
+      "min_margin": 0.05
+    },
+    "c10_ratio_min": {
+      "kind": "value",
+      "value": 1.4288399007526187,
+      "rtol": 0.01
+    },
+    "c10_ratio_max": {
+      "kind": "value",
+      "value": 1.6460138409081952,
+      "rtol": 0.01
+    },
+    "c10_factor_min": {
+      "kind": "value",
+      "value": 0.47441937526683425,
+      "rtol": 0.01
+    },
+    "c10_factor_max": {
+      "kind": "value",
+      "value": 0.7913104954033363,
+      "rtol": 0.01
+    },
+    "c11_gain_k100": {
+      "kind": "bound",
+      "value": 3.7741676873858205,
+      "min": 3.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c11_gain_k500": {
+      "kind": "bound",
+      "value": 14.917821234544423,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c11_gain_k1000": {
+      "kind": "bound",
+      "value": 19.591556949849092,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c12_jump_k100": {
+      "kind": "bound",
+      "value": 0.006831150832148903,
+      "min": 0.0065,
+      "max": 0.0072,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c12_jump_k500": {
+      "kind": "bound",
+      "value": 0.0018680824718203504,
+      "min": 0.00178,
+      "max": 0.00196,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c12_jump_k1000": {
+      "kind": "bound",
+      "value": 0.0010169496136274135,
+      "min": 0.00097,
+      "max": 0.00107,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c13_jump_min": {
+      "kind": "value",
+      "value": 0.012993948973474665,
+      "rtol": 0.01
+    },
+    "c13_margin": {
+      "kind": "bound",
+      "value": 1.4200780125900772,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "beyond the crossing, threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c22_he_shift": {
+      "kind": "value",
+      "value": 0.029999999999999805,
+      "rtol": 0.01
+    },
+    "c22_he_share": {
+      "kind": "value",
+      "value": 0.023999999999999844,
+      "rtol": 0.01
+    },
+    "c14_worst_corner": {
+      "kind": "bound",
+      "value": 0.28323699421965354,
+      "max": 0.3333333333333333,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c14_rise_min": {
+      "kind": "value",
+      "value": 0.14285714285714285,
+      "rtol": 0.01
+    },
+    "c14_rise_max": {
+      "kind": "value",
+      "value": 0.27586206896551757,
+      "rtol": 0.01
+    },
+    "c15_pairs": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.0027032781004641317,
+      "min_margin": 1e-06
+    },
+    "c16_outside": {
+      "kind": "exact",
+      "value": 2,
+      "margin": 0.09536185525787921,
+      "min_margin": 1e-06
+    },
+    "c16_cells": {
+      "kind": "exact",
+      "value": 162
+    },
+    "c17_fit_low": {
+      "kind": "bound",
+      "value": -0.042957202463834276,
+      "min": -0.05,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c17_fit_high": {
+      "kind": "bound",
+      "value": -0.024533730504021745,
+      "max": -0.02,
+      "basis": "chosen",
+      "note": "threshold CHOSEN before the page was run, with the plan's values known"
+    },
+    "c18_order_k100": {
+      "kind": "value",
+      "value": 0.9021856593003446,
+      "rtol": 0.03
+    },
+    "c18_error_k100": {
+      "kind": "value",
+      "value": 0.011241855725810712,
+      "rtol": 0.03
+    },
+    "c18_order_k1000": {
+      "kind": "value",
+      "value": 0.9042222126045361,
+      "rtol": 0.03
+    },
+    "c18_error_k1000": {
+      "kind": "value",
+      "value": 0.017757832383703764,
+      "rtol": 0.03
+    },
+    "c18_error_ignoring": {
+      "kind": "value",
+      "value": 1.1642233017546717,
+      "rtol": 0.03
+    },
+    "c9_mape_default": {
+      "kind": "value",
+      "value": 0.07457339461285555,
+      "rtol": 0.01
+    },
+    "c21_fitB_min": {
+      "kind": "value",
+      "value": 0.18673921751434563,
+      "rtol": 0.01
+    },
+    "c21_fitB_rows": {
+      "kind": "exact",
+      "value": 39,
+      "margin": 0.18673921751434563,
+      "min_margin": 0.05
+    },
+    "c21_kg_N2_low": {
+      "kind": "value",
+      "value": 0.024261933616676147,
+      "rtol": 0.01
+    },
+    "c21_kg_N2_high": {
+      "kind": "value",
+      "value": 0.025984233386319954,
+      "rtol": 0.01
+    },
+    "c21_kg_Ar_low": {
+      "kind": "value",
+      "value": 0.014579907884013497,
+      "rtol": 0.01
+    },
+    "c21_kg_Ar_high": {
+      "kind": "value",
+      "value": 0.01848125941542853,
+      "rtol": 0.01
+    },
+    "c21_kg_He_low": {
+      "kind": "value",
+      "value": 0.145351827049282,
+      "rtol": 0.01
+    },
+    "c21_kg_He_high": {
+      "kind": "value",
+      "value": 0.15492201001250205,
+      "rtol": 0.01
+    },
+    "c20_gap_low": {
+      "kind": "value",
+      "value": 0.1453635554301902,
+      "rtol": 0.01
+    },
+    "c20_gap_high": {
+      "kind": "value",
+      "value": 0.48288913917120546,
+      "rtol": 0.01
+    },
+    "c19_sphere_eq_k100": {
+      "kind": "value",
+      "value": 0.0979879820520404,
+      "rtol": 0.01
+    },
+    "c19_sphere_eq_k1000": {
+      "kind": "value",
+      "value": 0.13249051111884746,
+      "rtol": 0.01
+    },
+    "c19_sphere_eq_rows_min": {
+      "kind": "value",
+      "value": -0.08627084673859386,
+      "rtol": 0.01
+    },
+    "c19_sphere_eq_rows_max": {
+      "kind": "value",
+      "value": 0.6669545223158901,
+      "rtol": 0.01
+    },
+    "c19_sphere_eq_rows_mean": {
+      "kind": "value",
+      "value": 0.23330027600154432,
+      "rtol": 0.01
+    },
+    "c19_sphere_eq_rows_above": {
+      "kind": "exact",
+      "value": 30
+    },
+    "c19_sphere_eq_rows_n": {
+      "kind": "exact",
+      "value": 36
+    },
+    "c15_ms_low": {
+      "kind": "value",
+      "value": 341.53540689531667,
+      "rtol": 0.01
+    },
+    "c15_ms_high": {
+      "kind": "value",
+      "value": 521.6032266876518,
+      "rtol": 0.01
+    }
+  },
+  "quoted": {
+    "c7_excess_k100": [
+      "44.5 %"
+    ],
+    "c10_excess_min": [
+      "21 %"
+    ],
+    "c10_excess_max": [
+      "79 %"
+    ],
+    "c10_rows_above": [
+      "39"
+    ],
+    "c9_mape_all": [
+      "6.3 %"
+    ],
+    "c9_mape_default": [
+      "7.5 %"
+    ],
+    "c19_sphere_eq_k100": [
+      "9.8 %"
+    ]
+  },
+  "breaks": {
+    "c1_strip_gap": [
+      "a sphere (B = 1) in the strip integral"
+    ],
+    "c2_porosity_gap": [
+      "the square of Eq. 9b dropped"
+    ],
+    "c3_gap_k100": [
+      "sideways conduction left on in the comparison with the formula"
+    ],
+    "c3_gap_k1000": [
+      "sideways conduction left on in the comparison with the formula"
+    ],
+    "c4_order_k10": [
+      "harmonic mean of cell-centre values"
+    ],
+    "c5_limit_gap_k10": [
+      "harmonic mean of cell-centre values",
+      "a jump length of 1e-4 in the pymrm route only"
+    ],
+    "c4_order_k100": [
+      "harmonic mean of cell-centre values"
+    ],
+    "c5_limit_gap_k100": [
+      "harmonic mean of cell-centre values",
+      "a jump length of 1e-4 in the pymrm route only"
+    ],
+    "c4_order_k1000": [
+      "harmonic mean of cell-centre values"
+    ],
+    "c5_limit_gap_k1000": [
+      "harmonic mean of cell-centre values",
+      "a jump length of 1e-4 in the pymrm route only"
+    ],
+    "c4_roundoff_margin": [
+      "linear system solved in single precision"
+    ],
+    "c4_flux_spread": [
+      "linear system solved in single precision"
+    ],
+    "c4_antisymmetry": [
+      "linear system solved in single precision"
+    ],
+    "c6_bracket_width": [
+      "solid conductivity 20 % low in the stream-function route only"
+    ],
+    "c6_fem_lower_excess": [
+      "solid conductivity 20 % low in the stream-function route only"
+    ],
+    "c6_min_excess": [
+      "a gas film resistance (j = 0.01) in the cell"
+    ],
+    "c6_over_upper": [
+      "inner cylinder weighted with 1 - eps in the upper bound"
+    ],
+    "c7_ratio_k10": [
+      "no sideways conduction in the cell"
+    ],
+    "c7_ratio_k100": [
+      "no sideways conduction in the cell"
+    ],
+    "c7_ratio_k1000": [
+      "no sideways conduction in the cell"
+    ],
+    "c7_excess_k100": [
+      "no sideways conduction in the cell"
+    ],
+    "c7_cell_k10": [
+      "no sideways conduction in the cell"
+    ],
+    "c7_cell_k100": [
+      "no sideways conduction in the cell"
+    ],
+    "c7_cell_k1000": [
+      "no sideways conduction in the cell"
+    ],
+    "c8_slope_cell": [
+      "no sideways conduction in the cell"
+    ],
+    "c8_slope_formula": [
+      "inner cylinder weighted with 1 - eps in the formula"
+    ],
+    "c10_excess_min": [
+      "no sideways conduction in the cell",
+      "k_g* 40 % lower in the cell"
+    ],
+    "c10_excess_max": [
+      "no sideways conduction in the cell",
+      "k_g* 40 % lower in the cell"
+    ],
+    "c10_excess_mean": [
+      "no sideways conduction in the cell",
+      "k_g* 40 % lower in the cell"
+    ],
+    "c10_rows_above": [
+      "no sideways conduction in the cell",
+      "k_g* 40 % lower in the cell"
+    ],
+    "c10_ratio_min": [
+      "no sideways conduction in the cell",
+      "k_g* 40 % lower in the cell"
+    ],
+    "c10_ratio_max": [
+      "no sideways conduction in the cell",
+      "k_g* 40 % lower in the cell"
+    ],
+    "c10_factor_min": [
+      "no sideways conduction in the cell"
+    ],
+    "c10_factor_max": [
+      "no sideways conduction in the cell"
+    ],
+    "c9_mape_all": [
+      "the ZBS column scored instead of Eq. 7",
+      "the Yagi-Kunii column scored instead of Eq. 7"
+    ],
+    "c9_mape_T2": [
+      "the Yagi-Kunii column scored instead of Eq. 7"
+    ],
+    "c9_mape_T3": [
+      "the ZBS column scored instead of Eq. 7",
+      "the Yagi-Kunii column scored instead of Eq. 7"
+    ],
+    "c21_err_max": [
+      "the ZBS column scored instead of Eq. 7",
+      "the Yagi-Kunii column scored instead of Eq. 7"
+    ],
+    "c22_he_shift": [
+      "the ZBS column scored instead of Eq. 7"
+    ],
+    "c22_he_share": [
+      "the ZBS column scored instead of Eq. 7"
+    ],
+    "c14_worst_corner": [
+      "the ZBS column scored instead of Eq. 7"
+    ],
+    "c14_rise_min": [
+      "the ZBS column scored instead of Eq. 7"
+    ],
+    "c14_rise_max": [
+      "the ZBS column scored instead of Eq. 7"
+    ],
+    "c9_mape_default": [
+      "the ZBS column scored instead of Eq. 7"
+    ],
+    "c9_identity_gap": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c21_kg_N2_low": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c21_kg_N2_high": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c21_kg_Ar_low": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c21_kg_Ar_high": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c21_kg_He_low": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c21_kg_He_high": [
+      "contact term dropped when the prediction is recomputed"
+    ],
+    "c21_fitB_min": [
+      "k_g* 40 % lower in the cell"
+    ],
+    "c21_fitB_rows": [
+      "k_g* 40 % lower in the cell"
+    ],
+    "c11_gain_k100": [
+      "disc radius delta instead of sqrt(delta)"
+    ],
+    "c11_gain_k500": [
+      "disc radius delta instead of sqrt(delta)"
+    ],
+    "c11_gain_k1000": [
+      "disc radius delta instead of sqrt(delta)"
+    ],
+    "c12_jump_k100": [
+      "jump length per particle radius"
+    ],
+    "c12_jump_k500": [
+      "jump length per particle radius"
+    ],
+    "c12_jump_k1000": [
+      "jump length per particle radius"
+    ],
+    "c13_jump_min": [
+      "full accommodation (alpha = 1)"
+    ],
+    "c13_margin": [
+      "full accommodation (alpha = 1)"
+    ],
+    "c15_pairs": [
+      "sensitivity: mean atomic mass as M_s",
+      "no gas correction in the pair test"
+    ],
+    "c20_gap_low": [
+      "sensitivity: mean atomic mass as M_s"
+    ],
+    "c20_gap_high": [
+      "sensitivity: mean atomic mass as M_s"
+    ],
+    "c16_outside": [
+      "0.278 read as 0.378"
+    ],
+    "c16_cells": [
+      "the MS column left out of the audit"
+    ],
+    "c17_fit_low": [
+      "exponent 1 instead of 10/9 in the fit of B"
+    ],
+    "c17_fit_high": [
+      "exponent 1 instead of 10/9 in the fit of B"
+    ],
+    "c18_order_k100": [
+      "segment resistance where the harmonic mean is measured"
+    ],
+    "c18_error_k100": [
+      "segment resistance where the harmonic mean is measured"
+    ],
+    "c18_order_k1000": [
+      "segment resistance where the harmonic mean is measured"
+    ],
+    "c18_error_k1000": [
+      "segment resistance where the harmonic mean is measured"
+    ],
+    "c18_error_ignoring": [
+      "segment resistance where the harmonic mean is measured"
+    ],
+    "c19_sphere_eq_k100": [
+      "sensitivity: exact B in place of B = 1"
+    ],
+    "c19_sphere_eq_k1000": [
+      "sensitivity: exact B in place of B = 1"
+    ],
+    "c19_sphere_eq_rows_min": [
+      "sensitivity: exact B in place of B = 1",
+      "sensitivity: sphere rows above porosity 0.40 only"
+    ],
+    "c19_sphere_eq_rows_max": [
+      "sensitivity: exact B in place of B = 1"
+    ],
+    "c19_sphere_eq_rows_mean": [
+      "sensitivity: exact B in place of B = 1",
+      "sensitivity: sphere rows above porosity 0.40 only"
+    ],
+    "c19_sphere_eq_rows_above": [
+      "sensitivity: exact B in place of B = 1"
+    ],
+    "c19_sphere_eq_rows_n": [
+      "sensitivity: sphere rows above porosity 0.40 only"
+    ],
+    "c15_ms_low": [
+      "sensitivity: HWT 5800 molar mass window 200 to 610 g/mol"
+    ],
+    "c15_ms_high": [
+      "sensitivity: HWT 5800 molar mass window 56 to 150 g/mol"
+    ]
+  },
+  "rows": {
+    "defined": 28,
+    "recorded": 28
+  }
+}
