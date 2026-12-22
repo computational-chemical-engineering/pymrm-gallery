@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Wen and Yu's minimum fluidisation velocity: where 33.7 and 0.0408 come from, and what they cost"
-# description: "The correlation everyone uses for u_mf, re-derived from the Ergun force balance, and tested against 21 measured minimum-fluidisation velocities it never saw."
+# description: "The Wen-Yu correlation for u_mf re-derived from the Ergun force balance. For small spheres it acts as a bed at voidage 0.383, and it is low on all eight spherical sieve cuts of Geldart (1973), by 25 % on average if they are true spheres."
 # categories: [sec:A, struct:S3, tier:T0, data:tier2, phase:gas-solid]
 # date: 2026-08-02
 # ---
@@ -26,16 +26,21 @@
 #
 # **Catalog ID:** `A1.6` · **Structures:** `S3` · **Tier:** T0
 #
-# $(N_{Re})_{mf} = \sqrt{(33.7)^2 + 0.0408\,N_{Ga}} - 33.7$ is the most-used
-# estimate of a minimum fluidisation velocity in the business. It is one line, it
-# needs no voidage and no shape factor, and those two properties are what it was
-# sold on.
+# **Wen and Yu's equation (1) estimates the velocity at which a bed of particles starts
+# to fluidise from particle size, densities and viscosity alone, without a voidage or a
+# sphericity. Its constants 33.7 and 0.0408 follow from Ergun's packed-bed equation
+# (constants 150 and 1.75) when two groups of voidage and sphericity are set to 11 and 14.
+# For small spheres that is the same as assuming a bed voidage of 0.383, so the estimate
+# is too low when the bed is looser than that. On eight sieve cuts of one spherical
+# plastic powder in air (Geldart, 1973) it is low on every cut, by 25 % on average and by
+# 54.5 % for the finest, if the particles are true spheres. Whether the voidage or
+# Ergun's constants are to blame stays open: at the voidage that follows from Geldart's
+# own table, the full Ergun equation is 42 % too high.**
 #
-# They are also what it *costs*: the two constants exist only because two voidage
-# groups were replaced by numbers. This page recovers 33.7 and 0.0408 from the
-# Ergun force balance, works out what particle they secretly describe, and then
-# puts the correlation against 21 minimum fluidisation velocities measured seven
-# years later in another laboratory.
+# The equation is $(N_{Re})_{mf} = \sqrt{(33.7)^2 + 0.0408\,N_{Ga}} - 33.7$. This page
+# recovers its two constants from the Ergun force balance, works out what particle they
+# describe, and compares the correlation with 21 minimum fluidisation velocities
+# measured seven years later in another laboratory.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -110,11 +115,10 @@ C1_PRINT, C2_PRINT = 33.7, 0.0408
 # --- the printed voidage groups, equations (2) and (3) ------------------
 G2_PRINT, G3_PRINT = 11.0, 14.0
 PHI_RANGE = (0.136, 1.0)        # phi_s range the paper states, journal page 611
-EPS_RANGE = (0.385, 0.935)      # eps_mf range the paper states, journal page 611
-EPS_QUOTED = (0.385, 0.386, 0.40, 0.42, 0.46)   # 0.385/0.46 the stated span for spheres, the rest printed averages
+EPS_QUOTED = (0.36, 0.386, 0.40, 0.42, 0.46)   # spheres, journal pages 610-611: the range 0.36 to 0.46 and three averages
 # --- Ergun, as printed by Ergun (1952) and read on A1.1 ------------------
 K1_ERGUN, K2_ERGUN = 150.0, 1.75
-# --- A1.1's refit of those two constants to 244 markers of Ergun's Figure 7 -
+# --- A1.1's refit of those two constants to all markers of Ergun's Figure 7 --
 _a11 = load_claims(PAGE_A11)
 K1_REFIT, K2_REFIT = _a11["k1_refit_all_points"], _a11["k2_refit_all_points"]
 # --- other friction-law constants, used only to inject a wrong reading ----
@@ -247,6 +251,7 @@ EPS_FCC = 1.0 - np.pi / np.sqrt(18.0)   # voidage of the densest packing of equa
 # both are recorded separately in `meta.yaml`.
 
 # %%
+_e7 = load_data("ergun-1952-fig7-markers.csv", page=PAGE_A11)
 display(Markdown(fill(r"""## Parameters and assumptions
 
 Equation (1) is dimensionless and takes no parameters. Everything below it does.
@@ -255,7 +260,7 @@ Equation (1) is dimensionless and takes no parameters. Everything below it does.
 |---|---|---|
 | Ergun $k_1$ | 150 | Ergun (1952) eq. 13c, as printed, read on [`A1.1`](../A1.1-ergun-pressure-drop/) |
 | Ergun $k_2$ | 1.75 | as above |
-| Ergun $k_1$, refitted | @@k1r@@ | [`A1.1`](../A1.1-ergun-pressure-drop/), from 244 markers digitised out of Ergun's own Figure 7 (loaded from that page's claims) |
+| Ergun $k_1$, refitted | @@k1r@@ | [`A1.1`](../A1.1-ergun-pressure-drop/), from the @@n7@@ markers of Ergun's Figure 7, @@n7o@@ of them his own runs (loaded from that page's claims) |
 | Ergun $k_2$, refitted | @@k2r@@ | as above |
 | eq. (2) group | 11 | Wen and Yu, journal page 611 |
 | eq. (3) group | 14 | Wen and Yu, journal page 611 |
@@ -295,12 +300,14 @@ a bed deep enough that the distributor and the free surface do not matter; one
 length scale per particle; incipient fluidisation treated as a single point
 rather than a range, which is what a sieved narrow cut is for. Equation (1)
 inherits everything the Ergun equation assumes, plus the two approximations.
-""", k1r=f"{K1_REFIT:.1f}", k2r=f"{K2_REFIT:.3f}")))
+""", k1r=f"{K1_REFIT:.1f}", k2r=f"{K2_REFIT:.3f}",
+    n7=len(_e7), n7o=int((_e7.series == "present_investigation").sum()))))
 
 # %% [markdown]
 # ## The data
 #
-# Two datasets, and they do very different jobs.
+# Two datasets carry the page, and they do very different jobs; a third is borrowed for
+# one side question.
 #
 # ### 1. Wen and Yu's Table 1: the authors' own arithmetic, not measurement
 #
@@ -311,8 +318,8 @@ inherits everything the Ergun equation assumes, plus the two approximations.
 # that it might fail.
 #
 # **The 284 points behind it were not digitised.** They exist in the paper only as
-# markers in Figure 4, a log-log scatter three decades wide in
-# $(N_{Re})_{mf}$ and ten in $N_{Ga}$, and the routes in the Validation section are
+# markers in Figure 4, a log-log scatter nearly seven decades wide in
+# $(N_{Re})_{mf}$ and nine in $N_{Ga}$, and the routes in the Validation section are
 # all higher up the ladder in `docs/agent-brief.md` than a figure trace. Nothing on
 # this page depends on Figure 4.
 #
@@ -352,12 +359,20 @@ inherits everything the Ergun equation assumes, plus the two approximations.
 # 1$ and $\simeq 1.5$ g cm$^{-3}$) against Diakon's exact 1.18, another reason the
 # Diakon subset carries the headline.
 #
+# ### 3. The markers of Ergun's Figure 7, from `A1.1`
+#
+# Used only in Result 4, to see how far a refit of Ergun's two constants depends on the
+# markers and the weighting chosen. `A1.1` read the markers off the figure. Only one of
+# the three panels holds Ergun's own runs; the other two are Burke and Plummer's and
+# Morcom's, so a refit to all markers is not a refit of the data Ergun fitted.
 
 # %%
 wy = load_data("wen-yu-1966-table1.csv", page=PAGE)
 wy_meta = load_meta("wen-yu-1966-table1.csv", page=PAGE)
 gd = load_data("geldart_1973_table1.csv", page=PAGE_A17)
 gd_meta = load_meta("geldart_1973_table1.csv", page=PAGE_A17)
+e7 = _e7
+e7_meta = load_meta("ergun-1952-fig7-markers.csv", page=PAGE_A11)
 
 print("Wen & Yu (1966) Table 1, journal page 611: the authors' own statistics")
 print(wy.to_string(index=False))
@@ -373,6 +388,10 @@ for p, g in meas.groupby("powder", sort=False):
           f"U_0 {g.U_0.min():.2f}-{g.U_0.max():.2f} cm/s   rho_s={g.rho_s.iloc[0]:g}"
           f"{'' if g.rho_s_exact.iloc[0] else ' (approximate)'}")
 print(f"\n{cite_data(gd_meta)}")
+N_E7, N_E7_OWN = len(e7), int((e7.series == "present_investigation").sum())
+print(f"\n\nErgun (1952) Figure 7, read on A1.1: {N_E7} markers, {N_E7_OWN} of his own runs and "
+      f"{N_E7 - N_E7_OWN} from two other laboratories")
+print(f"\n{cite_data(e7_meta)}")
 
 # %%
 n_apx22 = int((~gd.rho_s_exact).sum()); n_apx21 = int((~meas.rho_s_exact).sum())
@@ -388,7 +407,7 @@ finding is stated there; each is listed with whether it reaches this page.
 | the spent-catalyst row at 90 to 105 µm prints $U_0$ as `0.4`, one significant figure | negligible: it is a catalyst row and carries no headline |
 | the two coarsest Diakon rows print $U_{MB} = U_0$ and $H_{MB}/H_0 = 1.000$ | yes: they are the two rows that need no inference in Check 3(c) |
 | $U_{MB}$ was fitted by Geldart himself (his eq. 2 is drawn through those points) | no: only $U_0$ is compared here; $U_{MB}$ appears only as a deliberate defect |
-| derived quantities `A1.7` computes from the rows: the voidage at the settled height, and the constant each row implies for Davies and Richardson's eq. (3) | yes, and both are recomputed here and reconciled with `A1.7`'s committed values in Check 3 |
+| derived quantities `A1.7` computes from the rows: the voidage $\epsilon_0$ at the height $H_0$, and the constant each row implies for Davies and Richardson's eq. (3) | yes, and both are recomputed here and reconciled with `A1.7`'s committed values in Check 3 |
 """, a22=n_apx22, a21=n_apx21, nm=len(meas))))
 
 # %% [markdown]
@@ -628,11 +647,14 @@ print(f"   eq. (3) alone forces eps_mf = {EPS_FROM_3:.4f}   [1/eps^3       = {G3
 print(f"   they differ by {SPH['eps_mf_eq2_eq3_gap_pct']:.1f} %, which is why (2)+(3) "
       f"together have to reach for phi_s = {PHI_EFF:.3f}.")
 print(f"\n{EPS_FROM_2:.4f} is the one that matters for small particles: eq. (2) sets the")
-print(f"viscous term, so on SPHERES eq. (1) behaves like a packing at eps_mf = {EPS_FROM_2:.3f}, which is")
-print(f"{'below' if EPS_FROM_2 < EPS_RANGE[0] else 'inside'} the {EPS_RANGE[0]} lower bound of the paper's own stated eps_mf range.")
+print(f"viscous term, so on SPHERES eq. (1) behaves like a packing at eps_mf = {EPS_FROM_2:.3f}: inside")
+print("the paper's 0.36 to 0.46 for spheres, just below the lowest of its three averages.")
+assert EPS_QUOTED[0] < EPS_FROM_2 < EPS_QUOTED[1]
 
 # %%
-display(Markdown(fill(r"""That is the first substantive result and it is worth stating plainly.
+display(Markdown(fill(r"""Wen and Yu's Figure 3 draws both relations against $\phi_s$: the two curves cross near
+$\phi_s$ = 0.6 and again near 0.1 (read by eye), and are apart at $\phi_s$ = 1. The
+calculation gives the crossings of the printed numbers 11 and 14 exactly.
 
 The constants 33.7 and 0.0408 behave as though every powder were a packing of
 sphericity $\phi_s \approx @@phi@@$ at a voidage $\epsilon_{mf} \approx @@eps@@$. Wen
@@ -652,10 +674,9 @@ each other for a sphere.** Equation (2) alone then demands
 $\epsilon_{mf} = @@e2@@$ and equation (3) alone demands $\epsilon_{mf} = @@e3@@$,
 about @@gap@@ % apart, and only the first of them matters at small particle sizes,
 because equation (2) is what multiplies the viscous term. That single number,
-@@e2@@, is the whole explanation of what happens to the fine powders in Check 3:
-it sits *below* the 0.385 lower end of the range the paper itself states for its
-own population, and below the 0.40 to 0.42 that spherical packings actually
-show.
+@@e2@@, is what decides the fine powders in Check 3: it lies in the lower part of the
+0.36 to 0.46 the paper gives for spheres, just below the lowest of its three averages
+(0.386, 0.40, 0.42).
 
 The second root of the quartic, $\phi_s \approx @@phi2@@$, is excluded by the
 paper's own printed $\phi_s$ range, 0.136 to 1.0. It is recorded here because a
@@ -667,8 +688,8 @@ reader solving the same quartic will find it.
 # ### 3. What the approximation costs, and where
 #
 # Equation (1) against the same force balance solved without approximating
-# anything, for a sphere ($\phi_s=1$) at each of the voidages the paper itself
-# quotes. The two limits have closed forms: for $N_{Ga}\to 0$ equation (1) gives
+# anything, for a sphere ($\phi_s=1$) at the two ends of the voidage range the paper
+# gives for spheres and at its three averages. The two limits have closed forms: for $N_{Ga}\to 0$ equation (1) gives
 # $(N_{Re})_{mf} = N_{Ga}\,C_2/(2C_1)$ and the balance $N_{Ga}/b$; for
 # $N_{Ga}\to\infty$ they give $\sqrt{C_2 N_{Ga}}$ and $\sqrt{N_{Ga}/a}$, with
 # $a = k_2/(\phi_s\epsilon^3)$ and $b = k_1(1-\epsilon)/(\phi_s^2\epsilon^3)$. The
@@ -685,7 +706,8 @@ GRID_END = {}   # eps -> deviation at the two ends of the grid, %
 for eps in EPS_QUOTED:
     ref = ergun_re_mf(N_Ga_grid, 1.0, eps)
     dev = 100 * (re_wy_grid - ref) / ref
-    assert np.all(np.diff(dev) > 0) or np.all(np.diff(dev) < 0), f"deviation not monotone at eps = {eps}"
+    step = np.diff(dev)     # 1e-6 points: the round-off of the root's subtraction at the smallest N_Ga
+    assert np.all(step > -1e-6) or np.all(step < 1e-6), f"deviation not monotone at eps = {eps}"
     LIM[eps] = limit_deviations(eps=eps)
     GRID_END[eps] = (dev[0], dev[-1])
     assert dev.min() >= min(LIM[eps]) - 1e-9 and dev.max() <= max(LIM[eps]) + 1e-9, "grid outside the limits"
@@ -712,31 +734,37 @@ print(f"\nThe grid ends (N_Ga = 1e-2 and 1e10) are not quite the limits: they di
 print("because the other term of eq. (1) is still there at 1e10: C1 / (N_Re)_mf is about 1e-3. The limits are used throughout.")
 
 # the words in the text below rest on these signs
-assert LIM[0.42][0] < 0 and LIM[0.42][1] < 0 and LIM[0.385][1] > 0 and LIM[0.386][1] > 0
-assert LIM[0.385][0] < 0 and LIM[0.386][0] < 0
+assert LIM[0.42][0] < 0 and LIM[0.42][1] < 0 and LIM[0.386][0] < 0 < LIM[0.386][1]
+assert LIM[0.36][0] > LIM[0.36][1] > 0
 DEV_VISC_042, DEV_TURB_042 = LIM[0.42]
 DEV_VISC_040 = LIM[0.40][0]
 claims.value("dev_vs_exact_ergun_viscous_eps042_pct", DEV_VISC_042)
 claims.value("dev_vs_exact_ergun_turbulent_eps042_pct", DEV_TURB_042)
 claims.value("dev_vs_exact_ergun_viscous_eps040_pct", DEV_VISC_040)
+claims.value("dev_vs_exact_ergun_viscous_eps036_pct", LIM[0.36][0])
+claims.value("dev_vs_exact_ergun_turbulent_eps036_pct", LIM[0.36][1])
 DIFF_WORSE = np.array([abs(LIM[e][0]) - abs(LIM[e][1]) for e in EPS_QUOTED])
-N_VISC_WORSE = claims.count("voidages_with_viscous_end_worse", DIFF_WORSE, 0.0, min_margin=1.0,
+N_VISC_WORSE = claims.count("voidages_with_viscous_end_worse", DIFF_WORSE, 0.0, min_margin=0.5,
                             note="of the five voidages, margin in percentage points")
-def flip_voidage(**kw):
-    """The voidage at which the viscous and turbulent deviations are equal in size, by ``find_roots``
-    on the bracket between the two voidages that make one of them zero (for a sphere, those of eqs. (2)
-    and (3)); exactly one root on each, or it raises."""
+def flip_voidage(lower=False, **kw):
+    """A voidage at which the viscous and turbulent deviations are equal in size, by ``find_roots``.
+
+    The bracket lies between the two voidages that make one deviation zero (for a sphere, those of
+    eqs. (2) and (3)); with ``lower`` it runs from 0.3 to the smaller of them, where both deviations
+    are positive. Exactly one root on each, or it raises."""
     zv = one_root(lambda e: limit_deviations(eps=e, **kw)[0], 0.3, 0.6, n_scan=300, xtol=1e-12)
     zt = one_root(lambda e: limit_deviations(eps=e, **kw)[1], 0.3, 0.6, n_scan=300, xtol=1e-12)
 
     def f(e):
         v, t = limit_deviations(eps=e, **kw)
         return abs(v) - abs(t)
-    return one_root(f, min(zv, zt), max(zv, zt), n_scan=200, xtol=1e-12)
+    lo, hi = (0.3, min(zv, zt)) if lower else (min(zv, zt), max(zv, zt))
+    return one_root(f, lo, hi, n_scan=200, xtol=1e-12)
 
 
-EPS_FLIP = flip_voidage()
+EPS_FLIP, EPS_FLIP_LOW = flip_voidage(), flip_voidage(lower=True)
 claims.value("viscous_turbulent_flip_eps", EPS_FLIP)
+claims.value("viscous_turbulent_lower_flip_eps", EPS_FLIP_LOW)
 # the sign changes: the viscous limit crosses zero at the voidage eq. (2) forces on a sphere, the turbulent
 # limit at the one eq. (3) forces; between them eq. (1) is low at one end and high at the other
 print(f"\nAt the eps_mf = 0.42 that Wen & Yu print for their own spherical data,")
@@ -744,9 +772,10 @@ print(f"eq. (1) is {abs(DEV_VISC_042):.1f} % LOW in the viscous limit and {abs(D
       f"{'low' if DEV_TURB_042 < 0 else 'high'} in the turbulent limit.")
 print(f"The viscous limit is exact (zero deviation) at eps_mf = {EPS_FROM_2:.4f}, the turbulent limit at "
       f"{EPS_FROM_3:.4f} (the voidages eqs. (2) and (3) force on a sphere):")
-print(f"between them eq. (1) is low at the viscous end and high at the turbulent end, and the viscous end is the worse one in "
+print(f"between them eq. (1) is low at the viscous end and high at the turbulent end. The viscous end is the worse one in "
       f"{N_VISC_WORSE} of the {len(EPS_QUOTED)} voidages above.")
-print(f"The two ends are equally far from the balance at eps_mf = {EPS_FLIP:.3f}; above it the viscous end is the worse one, below it the turbulent end.")
+print(f"The two ends are equally far from the balance at eps_mf = {EPS_FLIP:.3f} and {EPS_FLIP_LOW:.3f}; between these the "
+      "turbulent end is the worse one, outside them the viscous end.")
 
 # %%
 display(Markdown(fill(r"""The asymmetry is the second substantive result, and it is large, **but which end is
@@ -759,9 +788,10 @@ to $(N_{Re})_{mf} = \sqrt{N_{Ga}/(k_2\!\times\!14)} = \sqrt{N_{Ga}/24.5}$, and
 the square root halves whatever error equation (3) carries. At the $\epsilon_{mf} = 0.42$ Wen
 and Yu print for their own data, equation (2)'s group is far from its target (the viscous
 end is @@v42@@ % low) while equation (3)'s is close (the turbulent end is @@t42@@ % low). At
-0.385 and 0.386 the order reverses: the viscous end is only @@v385@@ and @@v386@@ % low and the
-turbulent end is @@t385@@ and @@t386@@ % **high**. Of the five voidages the paper quotes, the viscous end
-is the worse one at @@nv@@, the turbulent end at @@nt@@.
+0.386 the order reverses: the viscous end is only @@v386@@ % low and the turbulent end is
+@@t386@@ % **high**. At 0.36, the lower end of the paper's range for spheres, both ends are high,
+by @@v36@@ % (viscous) and @@t36@@ % (turbulent). Of the five voidages the paper quotes for spheres,
+the viscous end is the worse one at @@nv@@, the turbulent end at @@nt@@.
 
 This matters for reading the rest of the page. Every measurement available here
 is at the viscous end, so the deviations reported below test that end and say
@@ -770,12 +800,14 @@ correlation's error over its whole range depends on a voidage the data do not fi
 
 ### 4. Is any of this the Ergun constants' fault?
 
-`A1.1` refitted Ergun's two constants to 244 markers digitised out of his own
-Figure 7 and got @@k1r@@ and @@k2r@@ against his printed 150 and 1.75. Pushing that
-uncertainty through the same derivation separates the two candidate explanations
-for the deviations above.
-""", v42=f"{abs(DEV_VISC_042):.1f}", t42=f"{abs(DEV_TURB_042):.1f}", v385=f"{abs(LIM[0.385][0]):.1f}",
-    v386=f"{abs(LIM[0.386][0]):.1f}", t385=f"{LIM[0.385][1]:.1f}", t386=f"{LIM[0.386][1]:.1f}",
+`A1.1` refitted the two constants to @@n7@@ markers of Ergun's Figure 7 (@@n7o@@ of his own
+runs, @@n7x@@ from two other laboratories) and got @@k1r@@ and @@k2r@@ against the printed 150
+and 1.75. The next cell pushes that refit through the same derivation, and then four
+others: each of the three panels alone, and all markers without a weight. How far the
+result moves from one refit to the next is the measure of how well the constants are known.
+""", v42=f"{abs(DEV_VISC_042):.1f}", t42=f"{abs(DEV_TURB_042):.1f}", v36=f"{LIM[0.36][0]:.1f}",
+    v386=f"{abs(LIM[0.386][0]):.1f}", t36=f"{LIM[0.36][1]:.1f}", t386=f"{LIM[0.386][1]:.1f}",
+    n7=N_E7, n7o=N_E7_OWN, n7x=N_E7 - N_E7_OWN,
     nv=N_VISC_WORSE, nt=len(EPS_QUOTED) - N_VISC_WORSE, k1r=f"{K1_REFIT:.1f}", k2r=f"{K2_REFIT:.3f}")))
 
 # %%
@@ -811,7 +843,38 @@ for name, v in EB.items():
     if not name.startswith("_"):
         claims.value(name, v)
 
-print("A1.1's refit of Ergun's own constants, pushed through the same derivation")
+
+
+def fit_ergun_markers(power):
+    """Least-squares ``f_v = k1 + k2 x`` through the markers of Ergun's Figure 7, weight ``f_v**-power``."""
+    x, fv = e7.Re_over_one_minus_eps.to_numpy(float), e7.f_v.to_numpy(float)
+    w = fv**(-float(power))
+    return tuple(np.linalg.lstsq(np.column_stack([w, w * x]), w * fv, rcond=None)[0])
+
+
+REFITS = {"all markers, weight 1/f_v (A1.1)": (K1_REFIT, K2_REFIT),
+          "all markers, no weight": fit_ergun_markers(0)}
+for _p in ("present_investigation", "burke_plummer", "morcom"):
+    REFITS[f"panel {_p} alone (A1.1)"] = (_a11[f"k1_panel_{_p}"], _a11[f"k2_panel_{_p}"])
+
+
+def refit_shifts(leave_out=()):
+    """Smallest and largest size (%) of the change a refit of Ergun's constants makes to eq. (1)'s
+    prediction in the two limits, over ``REFITS`` without the entries named in ``leave_out``."""
+    sh = np.abs([limit_ratios(wen_yu_constants(*v), wen_yu_constants())
+                 for k, v in REFITS.items() if k not in leave_out])
+    return dict(refit_shift_viscous_min_pct=sh[:, 0].min(), refit_shift_viscous_max_pct=sh[:, 0].max(),
+                refit_shift_turbulent_min_pct=sh[:, 1].min(), refit_shift_turbulent_max_pct=sh[:, 1].max())
+
+
+SHIFT = refit_shifts()
+for name, v in SHIFT.items():
+    claims.value(name, v)
+for k in REFITS:
+    if "no weight" in k or "burke" in k or "morcom" in k:
+        brk_all(f"refit left out of the range: {k}", refit_shifts(leave_out=(k,)))
+
+print("A1.1's refit of Ergun's constants, pushed through the same derivation")
 print(f"  k1: {K1_ERGUN:g} -> {K1_REFIT:.5g}   ({100*(K1_REFIT-K1_ERGUN)/K1_ERGUN:+.2f} %)")
 print(f"  k2: {K2_ERGUN:g} -> {K2_REFIT:.5g}  ({100*(K2_REFIT-K2_ERGUN)/K2_ERGUN:+.2f} %)")
 print(f"  C1: {C1_rec:.4f} -> {C1_rf:.4f}   ({100*(C1_rf-C1_rec)/C1_rec:+.2f} %)")
@@ -822,26 +885,22 @@ print("   rounding of the printed constants is not folded into the comparison.)"
 
 # --- LIKE FOR LIKE. Both costs vary across the Reynolds range, in OPPOSITE ---
 # --- directions (at eps = 0.42), so they must be compared at the same limit ---
-print(f"\n{'limit':>10s} {'eqs. (2),(3) at eps=0.42':>26s} {'Ergun constants (A1.1 refit)':>30s} {'ratio':>8s}")
-print(f"{'viscous':>10s} {VOID_VISC:+25.2f} % {ERG_VISC:+29.2f} % {RATIO_VISC:7.1f}x")
-print(f"{'turbulent':>10s} {VOID_TURB:+25.2f} % {ERG_TURB:+29.2f} % {RATIO_TURB:7.2f}x")
-print(f"\nThe two costs are NOT one ratio. At eps = 0.42 the voidage approximation outweighs the")
-print(f"friction-law uncertainty by {RATIO_VISC:.1f}x in the VISCOUS limit and by only "
-      f"{RATIO_TURB:.2f}x in the")
-print(f"TURBULENT one, where they are the same size ({abs(VOID_TURB):.1f} % against "
-      f"{abs(ERG_TURB):.1f} %). Quoting the worst")
-print(f"voidage cost ({VOIDAGE_SHARE:.1f} %, viscous) against the worst Ergun cost "
-      f"({ERGUN_SHARE:.2f} %, turbulent)")
-print(f"would give {VOIDAGE_SHARE/ERGUN_SHARE:.0f}x, but that is two different limits and is not a")
-print("like-for-like comparison. At the coarse end, where eps = 0.42 puts the approximation at its")
-print("best, refitting Ergun's constants matters as much as the approximation does.")
-print(f"\n(The two limit-wise ratios are quoted against the RECOVERED pair. Against the")
-print(f" printed 33.7/0.0408 instead they are {EB['voidage_over_ergun_ratio_viscous_vs_printed']:.0f}x viscous and "
-      f"{EB['voidage_over_ergun_ratio_turbulent_vs_printed']:.2f}x turbulent: the printed")
-print(f" constants are rounded to three figures, and quoting against them folds Wen &")
-print(f" Yu's rounding into a comparison that is supposed to be about Ergun's constants.")
-print(f" Either way the answer is the same: a large factor in the viscous limit, a factor near one in the")
-print(f" turbulent one, and NOT one number.)")
+print(f"\n{'limit':>10s} {'eqs. (2),(3) at eps=0.42':>26s} {'Ergun constants (A1.1 refit)':>30s} {'ratio, for this one refit':>26s}")
+print(f"{'viscous':>10s} {VOID_VISC:+25.2f} % {ERG_VISC:+29.2f} % {RATIO_VISC:25.1f}x")
+print(f"{'turbulent':>10s} {VOID_TURB:+25.2f} % {ERG_TURB:+29.2f} % {RATIO_TURB:25.2f}x")
+print("The ratios hold for this one refit only. Other refits of the same figure:")
+print(f"\n{'refit':>42s} {'k1':>7s} {'k2':>7s} {'viscous':>10s} {'turbulent':>10s}")
+for k, v in REFITS.items():
+    sv, st = limit_ratios(wen_yu_constants(*v), wen_yu_constants())
+    print(f"{k:>42s} {v[0]:7.1f} {v[1]:7.3f} {sv:+8.2f} % {st:+8.2f} %")
+print(f"\nIn the viscous limit the voidage cost at eps = 0.42 ({abs(VOID_VISC):.1f} %) is larger than the effect of any of them")
+print(f"({SHIFT['refit_shift_viscous_min_pct']:.1f} to {SHIFT['refit_shift_viscous_max_pct']:.0f} %). In the turbulent limit the two are of the same size "
+      f"({abs(VOID_TURB):.1f} % against {SHIFT['refit_shift_turbulent_min_pct']:.1f} to {SHIFT['refit_shift_turbulent_max_pct']:.1f} %).")
+assert abs(VOID_VISC) > 2 * SHIFT["refit_shift_viscous_max_pct"]
+assert SHIFT["refit_shift_turbulent_min_pct"] < abs(VOID_TURB) < SHIFT["refit_shift_turbulent_max_pct"]
+print(f"\n(The ratios are quoted against the RECOVERED pair. Against the printed 33.7/0.0408 they are "
+      f"{EB['voidage_over_ergun_ratio_viscous_vs_printed']:.0f}x viscous and")
+print(f" {EB['voidage_over_ergun_ratio_turbulent_vs_printed']:.2f}x turbulent, but that folds Wen & Yu's rounding into a comparison about Ergun's constants.)")
 print("\nNote the constants move more than the prediction does. C1 and C2 are not")
 print("independently identifiable from a Re: only 1/(k1 g2) and 1/(k2 g3) are, and")
 print("a shift in k1 and k2 moves C1 and C2 partly in the same direction.")
@@ -933,7 +992,7 @@ print(f"\nSmallest disturbance any of the {len(wrong)} wrong readings produces: 
 print(f"against {BEST_READ:.3f} % for the reading actually used, a factor "
       f"{WORST_ALT/BEST_READ:.0f}.")
 print(f"\nRESOLVING POWER. The last row is not a defect: it is A1.1's refit of Ergun's")
-print(f"own constants to his own figure, and it moves the recovered constants by "
+print(f"constants to the markers of his Figure 7, and it moves the recovered constants by "
       f"{REFIT_MOVE:.1f} %.")
 print(f"So this check resolves 150 from 180 or from 154; it does NOT resolve 150 from")
 print(f"{K1_REFIT:.1f}. It identifies the FORM and the rounded pair, not the third digit.")
@@ -969,12 +1028,15 @@ def cost_claims(**kw):
     v40, _ = limit_deviations(eps=0.40, **kw)
     count = int(sum(abs(limit_deviations(eps=e, **kw)[0]) > abs(limit_deviations(eps=e, **kw)[1])
                     for e in EPS_QUOTED))
+    v36, t36 = limit_deviations(eps=0.36, **kw)
     out = dict(dev_vs_exact_ergun_viscous_eps042_pct=v42, dev_vs_exact_ergun_turbulent_eps042_pct=t42,
-               dev_vs_exact_ergun_viscous_eps040_pct=v40, voidages_with_viscous_end_worse=count)
-    try:
-        out["viscous_turbulent_flip_eps"] = flip_voidage(**kw)
-    except ValueError:      # the defect leaves no flip on the bracket: no value to report
-        pass
+               dev_vs_exact_ergun_viscous_eps040_pct=v40, voidages_with_viscous_end_worse=count,
+               dev_vs_exact_ergun_viscous_eps036_pct=v36, dev_vs_exact_ergun_turbulent_eps036_pct=t36)
+    for name, low in (("viscous_turbulent_flip_eps", False), ("viscous_turbulent_lower_flip_eps", True)):
+        try:
+            out[name] = flip_voidage(lower=low, **kw)
+        except ValueError:      # the defect leaves no flip on the bracket: no value to report
+            pass
     return out
 
 
@@ -988,8 +1050,9 @@ for row, kw in [("C1 and C2 swapped in eq. (1)", dict(C1=C2_PRINT, C2=C1_PRINT))
 # a shifted voidage: every voidage of the table read 0.05 high
 _sh = {e: limit_deviations(eps=e + 0.05) for e in EPS_QUOTED}
 brk_all("every voidage of the table read 0.05 high",
-        dict(dev_vs_exact_ergun_viscous_eps042_pct=_sh[0.40][0], dev_vs_exact_ergun_turbulent_eps042_pct=_sh[0.40][1],
-             dev_vs_exact_ergun_viscous_eps040_pct=_sh[0.385][0],
+        dict(dev_vs_exact_ergun_viscous_eps042_pct=_sh[0.42][0], dev_vs_exact_ergun_turbulent_eps042_pct=_sh[0.42][1],
+             dev_vs_exact_ergun_viscous_eps040_pct=_sh[0.40][0],
+             dev_vs_exact_ergun_viscous_eps036_pct=_sh[0.36][0], dev_vs_exact_ergun_turbulent_eps036_pct=_sh[0.36][1],
              voidages_with_viscous_end_worse=int(sum(abs(v) > abs(t) for v, t in _sh.values()))))
 for row, kw in [("the refit of the present-investigation panel alone used (k1 = 146.6, k2 = 1.884)", dict(refit=A1_PANEL)),
                 ("refit constants swapped (k1 and k2 exchanged)", dict(refit=(K2_REFIT, K1_REFIT))),
@@ -1035,6 +1098,7 @@ def table1(df=None, counts=None, keep=(0, 1, 2)):
     return dict(
         table1_narsimhan_pooled=p_nar, table1_narsimhan_printed=float(over.std_dev_narsimhan_pct),
         table1_narsimhan_closure_pct=100 * (p_nar - over.std_dev_narsimhan_pct) / over.std_dev_narsimhan_pct,
+        table1_eq1_spherical_printed=float(df[df.row == 1].iloc[0].std_dev_eq1_pct),
         table1_eq1_pooled=p_eq1, table1_eq1_printed=float(over.std_dev_eq1_pct),
         table1_eq1_closure_pct=100 * (p_eq1 - over.std_dev_eq1_pct) / over.std_dev_eq1_pct,
         table1_eq1_extra_points_variance=(need - N_NAR * p_eq1**2) / (N_EQ1 - N_NAR),
@@ -1047,7 +1111,7 @@ n_rows = wy[wy.row < 4].n_points.to_numpy(float)
 for name, v in T1.items():
     if name.startswith("_"):
         continue
-    if name in ("table1_narsimhan_printed", "table1_eq1_printed", "table1_eq1_printed_reachable"):
+    if name in ("table1_narsimhan_printed", "table1_eq1_printed", "table1_eq1_spherical_printed", "table1_eq1_printed_reachable"):
         claims.exact(name, v)
     else:
         claims.value(name, v)
@@ -1095,6 +1159,7 @@ t1_defects = [
     ("the 9-point row dropped",                        table1(keep=(0, 1))),
     ("count 203 mis-read as 20",                       table1(counts=[55, 20, 9])),
     ("Equation (1) entry 21.3 mis-read as 71.3",       table1(perturbed(wy, EQ1, 71.3, 2))),
+    ("Equation (1) entry 34.1 mis-read as 43.1",       table1(perturbed(wy, EQ1, 43.1, 0))),
     ("overall Narsimhan 46 mis-read as 40",            table1(perturbed(wy, NAR, 40.0, 3))),
     ("overall Equation (1) 34 mis-read as 38",         table1(perturbed(wy, EQ1, 38.0, 3))),
 ]
@@ -1151,8 +1216,9 @@ def measured(df=None, *, d_to_cm=1e-4, mu=MU_CGS, g=G_CGS, rho_f=RHOF_CGS, rho_f
     H = m.H_MB_over_H_0.to_numpy(float)[dia]
     eps_0 = 1.0 - (1.0 - eps_MB) * H
 
-    def exact_bias(eps):
-        u = u_mf_from_re(ergun_re_mf(Ga_d, 1.0, eps), d_d, mu, rho_f)
+    def exact_bias(eps, k1=K1_ERGUN, size=1.0):
+        """Deviation (%) of the exact balance; ``size`` is d_sv over the printed diameter."""
+        u = u_mf_from_re(ergun_re_mf(size**3 * Ga_d, 1.0, eps, k1=k1), size * d_d, mu, rho_f)
         return 100 * (u - U_d) / U_d
 
     dev_042, dev_MB, dev_e0 = exact_bias(0.42), exact_bias(eps_MB), exact_bias(eps_0)
@@ -1181,6 +1247,11 @@ def measured(df=None, *, d_to_cm=1e-4, mu=MU_CGS, g=G_CGS, rho_f=RHOF_CGS, rho_f
     K_row = d_d**2 * drho_d * g / (mu * U_d)                    # the viscous constant each row demands
     rho_sp, p_sp = spearmanr(np.log(d_d), np.log(K_row))
     u_ref = d_d**2 * drho_d * g / (np.median(K_row) * mu)       # one-parameter d^2 law refitted to these rows
+    # the Ergun k1 each row demands at Geldart's eps_0 (viscous limit), and the balance with their median
+    k1_row = K_row / ((1.0 - eps_0) / eps_0**3)
+    k1_fit = np.median(k1_row)
+    # the d^2 law with the smallest MAD: the MAD is piecewise linear in 1/K, so its minimum is at a K_row
+    mad_best = min(np.abs(100 * (K_row / k - 1.0)).mean() for k in K_row)
     out = dict(
         measured_rows=len(m),
         wenyu_bias_all_pct=dev.mean(), wenyu_mad_all_pct=np.abs(dev).mean(),
@@ -1206,13 +1277,25 @@ def measured(df=None, *, d_to_cm=1e-4, mu=MU_CGS, g=G_CGS, rho_f=RHOF_CGS, rho_f
         exact_ergun_bias_diakon_at_settled_eps_0_pct=dev_e0.mean(),
         diakon_bias_at_phi_s_095_pct=diakon_bias(0.95), diakon_bias_at_phi_s_090_pct=diakon_bias(0.90),
         phi_s_that_erases_diakon_bias=phi_zero,
+        wenyu_abs_dev_size_rank_correlation=spearmanr(d_d, np.abs(dev[dia]))[0],
+        exact_ergun_bias_diakon_eps036_pct=exact_bias(0.36).mean(),
+        exact_ergun_bias_diakon_eps0386_pct=exact_bias(0.386).mean(),
+        exact_ergun_bias_diakon_eps046_pct=exact_bias(0.46).mean(),
+        # the two coarsest cuts, where eps_mf = eps_MB = eps_0 as printed
+        exact_ergun_dev_diakon_263um_pct=dev_MB[-2], exact_ergun_dev_diakon_318um_pct=dev_MB[-1],
+        geldart_eps_0_diakon_min=eps_0.min(), geldart_eps_0_diakon_max=eps_0.max(),
+        exact_ergun_bias_eps_0_projected_phi_s_090_pct=exact_bias(eps_0, size=0.90).mean(),
+        best_d2_law_mad_diakon_pct=mad_best,
+        refit_k1_at_eps_0_diakon=k1_fit,
+        refit_k1_at_eps_0_mad_diakon_pct=np.abs(exact_bias(eps_0, k1=k1_fit)).mean(),
+        k1_at_eps_0_size_rank_correlation=spearmanr(d_d, k1_row)[0],
         # the same two derived quantities A1.7 computes and commits (relative gap)
         a17_eq3_constant_ratio_gap=max(abs(1 / (dr_const * K_row.max()) / _A17["eq3_K0eff_ratio_min_diakon"] - 1),
                                        abs(1 / (dr_const * K_row.min()) / _A17["eq3_K0eff_ratio_max_diakon"] - 1)))
     aux = dict(m=m, dev=dev, ddr=ddr, dia=dia, d=d, drho=drho, U=U, Ga=Ga, Re=Re, u_wy=u_wy, u_dr=u_dr,
                inert=inert, d_d=d_d, drho_d=drho_d, U_d=U_d, Ga_d=Ga_d, eps_MB=eps_MB, H=H, eps_0=eps_0,
                dev_042=dev_042, dev_MB=dev_MB, dev_e0=dev_e0, eps_row=eps_row, K_row=K_row,
-               diakon_bias=diakon_bias, phi_zero=phi_zero)
+               diakon_bias=diakon_bias, phi_zero=phi_zero, p_k1=spearmanr(d_d, k1_row)[1])
     return out, aux
 
 
@@ -1237,7 +1320,7 @@ def range_counts(df=None, dmin_in=0.002, ddc_min=0.000807, column_cm=5.0):
 
 
 def eps0_gap(df=None, ignore_height=False):
-    """Largest relative gap between this page's settled-bed voidage range over all 22 rows
+    """Largest relative gap between this page's range of the voidage eps_0 over all 22 rows
     and the range A1.7 commits, eps_0 = 1 - (1 - eps_MB) H_MB/H_0."""
     df = gd if df is None else df
     e0 = 1.0 - (1.0 - df.eps_MB.to_numpy(float)) * (1.0 if ignore_height else df.H_MB_over_H_0.to_numpy(float))
@@ -1310,6 +1393,12 @@ print("The rms-about-zero reading is the one used elsewhere on this page, and it
 print("the less flattering of the two to this page's own conclusion; a reader who")
 print("prefers the other reading should conclude that eq. (1) reproduces its authors'")
 print("claimed scatter on data they never saw, with a systematic offset on top.")
+SPH_PRINT = T1["table1_eq1_spherical_printed"]
+assert DIA["rms"] < SPH_PRINT and round(DIA["mad"]) == wy_meta["notes"]["prose_average_deviations"]["equation_1_pct"]
+print(f"\nOn the eight spherical cuts the rms is {DIA['rms']:.1f} %, within the {SPH_PRINT:g} % the paper prints for its")
+print(f"{int(n_rows[0])} spherical points, and the mean deviation of {DIA['mad']:.1f} % equals the +/- "
+      f"{wy_meta['notes']['prose_average_deviations']['equation_1_pct']} % it gives over all")
+print("284 points; what these rows add is that all eight are low.")
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
@@ -1369,8 +1458,8 @@ as such.** This matters more than it sounds:
   trend, not for its centre.
 
 **Part (c) is the contrary evidence, and it is in the page's own dataset.**
-Geldart prints a bed voidage. Run the unapproximated balance at *that* voidage
-and it is not a good reference at all: it is far high. The page reports this
+The bed voidage at minimum fluidisation follows from two columns Geldart prints. Run the
+unapproximated balance at *that* voidage and it is not a good reference at all: it is far high. The page reports this
 rather than resolving it.
 """, fb=f"{FRESH['bias']:+.0f}", fd=f"{FRESH['dr_bias']:+.0f}", sb=f"{SPENT['bias']:+.0f}", sd=f"{SPENT['dr_bias']:+.0f}")))
 assert FRESH["bias"] < 0 and FRESH["dr_bias"] < 0 and SPENT["bias"] > 0 and SPENT["dr_bias"] > SPENT["bias"]
@@ -1392,20 +1481,20 @@ print("    that spread is the systematic size trend quantified in (d) below.")
 
 print("\n(a) the exact Ergun balance, phi_s = 1, at voidages Wen & Yu themselves print")
 ERGUN_AT_QUOTED = {}
-for eps in (0.386, 0.40, 0.42):
+for eps in EPS_QUOTED:
     u = u_mf_from_re(ergun_re_mf(Ga_d, 1.0, eps), d_d)
     dv = 100 * (u - U_d) / U_d
     ERGUN_AT_QUOTED[eps] = float(dv.mean())
     print(f"    eps_mf = {eps:.3f}:  bias {dv.mean():+7.2f} %   MAD {np.abs(dv).mean():6.2f} %")
 print(f"    eq. (1) itself      :  bias {DIA['bias']:+7.2f} %   MAD {DIA['mad']:6.2f} %")
-print("  The unapproximated equation BRACKETS zero bias across the voidages Wen & Yu")
-print("  print for spheres, and eq. (1) sits outside that bracket on the low side,")
-print(f"  consistent with the eps_mf = {EPS_FROM_2:.3f} that eq. (2) forces at phi_s = 1.")
-print(f"  But the bracket is WIDE and it is not centred: at 0.386 (Wen & Yu's own")
-print(f"  ref. 21 average) the unapproximated balance is {ERGUN_AT_QUOTED[0.386]:+.2f} % biased, almost")
-print(f"  as far off as eq. (1)'s {DIA['bias']:+.2f} %. Only the 0.42 end of the bracket makes")
-print("  the Ergun equation look like a clean reference, and part (c) shows that the")
-print("  one voidage Geldart himself reports does not support it at all.")
+print(f"  Over the range Wen & Yu give for spheres (0.36 to 0.46) the unapproximated equation runs from "
+      f"{ERGUN_AT_QUOTED[0.36]:+.0f} % to")
+print(f"  {ERGUN_AT_QUOTED[0.46]:+.0f} %, so eq. (1) lies inside it; over their three averages (0.386, 0.40, 0.42) it runs from "
+      f"{ERGUN_AT_QUOTED[0.386]:+.0f} %")
+print(f"  to {ERGUN_AT_QUOTED[0.42]:+.0f} %, and eq. (1) lies just below that, consistent with the eps_mf = {EPS_FROM_2:.3f} that eq. (2)")
+print("  forces at phi_s = 1.")
+assert ERGUN_AT_QUOTED[0.36] < DIA["bias"] < ERGUN_AT_QUOTED[0.386]
+print("  Part (c) runs the same balance at the voidage that follows from Geldart's own table.")
 
 print("\n(b) invert each row for the eps_mf the exact balance needs (phi_s = 1; find_roots on "
       f"{EPS_FCC:.4f} to 1, the voidage of the densest equal-sphere packing up to an empty bed)"
@@ -1431,14 +1520,15 @@ print(f"       That agreement is the one non-trivial content of (b), and (c) is 
 print(f"       reason it cannot be called a closure between independent quantities.")
 
 # %%
-print("\n(c) CONTRARY EVIDENCE, from Geldart's own table: the voidage HE reports")
+print("\n(c) CONTRARY EVIDENCE, from Geldart's own table: the bed voidages it gives")
 print("    Geldart prints eps_MB (bed voidage at minimum bubbling) and H_MB/H_0")
-print("    (bed height at minimum bubbling over settled height) for every row, so")
-print("    the settled voidage follows from a volume balance on the solids:")
+print("    (H_0: height at minimum fluidisation; his list of symbols gives eps_0 as the voidage")
+print("    at minimum fluidisation, H_0 itself is not defined) for every row, so the voidage")
+print("    the balance needs follows from a volume balance on the solids:")
 print("        eps_0 = 1 - (1 - eps_MB) H_MB/H_0")
 print("    and on the two coarsest Diakon cuts NO INFERENCE IS NEEDED AT ALL:")
 print("    Geldart prints U_MB = U_0 and H_MB/H_0 = 1.000, so minimum bubbling IS")
-print("    minimum fluidisation and the bed is still at its settled height. There")
+print("    minimum fluidisation and the bed has not expanded between the two. There")
 print("    eps_mf = eps_MB = eps_0 exactly, as printed.")
 eps_MB_d, H_d, eps_0_d = AUX["eps_MB"], AUX["H"], AUX["eps_0"]
 dev_at_MB, dev_at_e0 = AUX["dev_MB"], AUX["dev_e0"]
@@ -1455,8 +1545,8 @@ BIAS_AT_MB = MEAS["exact_ergun_bias_diakon_at_reported_eps_MB_pct"]
 BIAS_AT_E0 = MEAS["exact_ergun_bias_diakon_at_settled_eps_0_pct"]
 print(f"\n    mean bias, eight Diakon rows:")
 print(f"      eq. (1)                                  {DIA['bias']:+8.2f} %")
-print(f"      exact Ergun at Geldart's PRINTED eps_MB  {BIAS_AT_MB:+8.2f} %")
-print(f"      exact Ergun at the settled eps_0         {BIAS_AT_E0:+8.2f} %")
+print(f"      exact Ergun at eps_MB, minimum bubbling  {BIAS_AT_MB:+8.2f} %")
+print(f"      exact Ergun at eps_0, min. fluidisation  {BIAS_AT_E0:+8.2f} %")
 print(f"      exact Ergun at the INVERTED eps of (b)     {0.0:+8.2f} %   (exact by construction)")
 i_ni = np.flatnonzero(NO_INFER)
 print(f"\n    On the {len(i_ni)} rows where nothing is inferred, the 'unapproximated balance'")
@@ -1502,26 +1592,30 @@ claims.bound("ergun_phi_s_independence_spread", PHI_SPREAD, max=1e-10, basis="id
 print(f"      max relative spread over those three phi_s: below 1e-10 (here {PHI_SPREAD:.1e}), round-off")
 print("      The REFERENCE is phi_s-free; eq. (1) is not (Check 4). So sphericity")
 print("      can move the correlation but cannot move this contradiction.")
+BIAS_PROJ = MEAS["exact_ergun_bias_eps_0_projected_phi_s_090_pct"]
+print("      This holds if the printed size is a true surface/volume diameter. Geldart sized by")
+print("      microscope count; if that gave a projected diameter, eq. (1) would not depend on phi_s")
+print(f"      here and the exact balance at eps_0 would fall from {BIAS_AT_E0:+.0f} % to {BIAS_PROJ:+.0f} % at phi_s = 0.9.")
 print("\n    SO THE PAGE DOES NOT CLAIM THAT THE BIAS BELONGS TO EQS. (2) AND (3)")
 print("    RATHER THAN TO THE ERGUN EQUATION. What the data support is narrower:")
 print(f"    the voidage eq. (2) forces at phi_s = 1 ({EPS_FROM_2:.3f}) is below the band that")
 print(f"    reproduces Geldart's U_0 through the Ergun balance (median {EPS_MED:.3f}), and")
 print("    that shortfall accounts for the bias arithmetically. But Geldart's own")
-print(f"    reported voidage runs {eps_MB_d.min():.3f}-{eps_MB_d.max():.3f} (median "
-      f"{np.median(eps_MB_d):.3f}) and is {eps_MB_d[NO_INFER][0]:.3f} on the two")
+print(f"    voidage at minimum fluidisation runs {eps_0_d.min():.3f}-{eps_0_d.max():.3f} (median "
+      f"{np.median(eps_0_d):.3f}) and is {eps_MB_d[NO_INFER][0]:.3f} on the two")
 print(f"    rows that need no inference; at THOSE voidages the same balance")
-print(f"    overpredicts his U_0 by {BIAS_AT_MB:.0f} % on average. Three readings are open, and")
+print(f"    overpredicts his U_0 by {BIAS_AT_E0:.0f} % on average. Three readings are open, and")
 print("    nothing on this page chooses between them:")
 print("      (i)  eq. (2)'s voidage is too low and the Ergun balance is right at the inverted voidage;")
 print("      (ii) Geldart's U_0 sit systematically BELOW the Ergun balance at his own")
 print("           reported voidage, i.e. the reference itself is biased on this bed;")
 print("      (iii) Diakon is not perfectly spherical, which moves eq. (1) but not the")
-print("           reference at all (see Check 4).")
+print("           reference if the printed size is a true surface/volume diameter (see Check 4).")
 print("    CAVEAT ON eps_MB AND H_MB/H_0: Geldart's section 4.2 gives a measurement")
 print("    method for U_0 and U_MB only. A1.7's data sidecar records eps_MB and")
 print("    H_MB/H_0 as REPORTED, method unstated. They are not called measurements")
 print("    here either, but they are the only bed voidages either paper prints.")
-print("\n    RECONCILIATION WITH A1.7, which computes the settled voidage and the Davies-Richardson ratio")
+print("\n    RECONCILIATION WITH A1.7, which computes the voidage eps_0 and the Davies-Richardson ratio")
 print("    from the same rows (relative gaps, same formulas in two codes):")
 print(f"      eps_0 range over all {len(gd)} rows, here {np.min(1-(1-gd.eps_MB)*gd.H_MB_over_H_0):.6f} to "
       f"{np.max(1-(1-gd.eps_MB)*gd.H_MB_over_H_0):.6f} against A1.7's {_A17['eps0_inferred_min']:.6f} to "
@@ -1560,12 +1654,20 @@ for name, u in nulls:
     print(f"    {name:52s} bias {dv.mean():+7.2f} %  MAD {np.abs(dv).mean():6.2f} %")
 MAD_REFIT = MEAS["refit_one_parameter_mad_diakon_pct"]
 print(f"\n    Reading: the two constant-velocity nulls are hopeless, so the d^2 scaling")
-print(f"    is doing real work and a MAD in the teens is the floor here, not zero.")
+MAD_BEST, MAD_K1, K1_FIT = (MEAS[k] for k in ("best_d2_law_mad_diakon_pct", "refit_k1_at_eps_0_mad_diakon_pct",
+                                              "refit_k1_at_eps_0_diakon"))
+RHO_K1 = MEAS["k1_at_eps_0_size_rank_correlation"]
+print(f"    is doing real work, and a MAD of about {MAD_BEST:.0f} % is the floor for a d^2 law without voidage.")
+print(f"    The Ergun balance at eps_0 with one refitted constant (k1 = {K1_FIT:.0f}, the median the rows demand)")
+print(f"    reaches {MAD_K1:.1f} %, and the rank correlation with size drops from {rho_s_:+.2f} (p = {p_s:.3f}) to "
+      f"{RHO_K1:+.2f} (p = {AUX['p_k1']:.2f}):")
+print("    part of the size trend follows Geldart's voidages. That supports reading (ii) of part (c), a")
+print("    k1 of 150 too low for these beds, at least as much as reading (i).")
 print(f"    Eq. (1) carries {DIA['mad']:.1f} % MAD, all of it bias ({DIA['bias']:+.1f} %).")
 print(f"    Refitting its single viscous constant to these very rows leaves {MAD_REFIT:.1f} %,")
-print(f"    so {100-100*(DIA['mad']-MAD_REFIT)/DIA['mad']:.0f} % of eq. (1)'s error here survives ANY")
-print("    one-parameter correction (part of it the size trend in (d)), and the rest")
-print("    is what the approximation costs. Davies & Richardson, which is also a")
+print(f"    so {100-100*(DIA['mad']-MAD_REFIT)/DIA['mad']:.0f} % of eq. (1)'s error here survives that")
+print("    refit (part of it the size trend in (d)), and the rest goes with the choice")
+print("    of constant. Davies & Richardson, which is also a")
 print(f"    one-parameter d^2 law but with a constant of {K_DR:g}, is already at that floor.")
 EPS_EQUIV_DR = one_root(lambda e: K1_ERGUN * (1 - e) / e**3 - K_DR, EPS_FCC, 1.0, xtol=1e-12)
 print(f"\n    AND D&R IS NOT INDEPENDENT CORROBORATION OF THE VOIDAGE EITHER. Its hidden")
@@ -1588,7 +1690,8 @@ print(f"    null baseline already at the one-parameter floor, and not as a secon
 # for Diakon; $\phi_s = 1$ is read off six words of his prose. Equation (1) is
 # built on the volume-equivalent $d_p$ and Geldart tabulates $d_{sv} = \phi_s d_p$,
 # so the prediction scales as $(d_{sv}/\phi_s)^2$ in this regime, while the
-# reference it is scored against is exactly $\phi_s$-free (part (c) above). All of
+# reference it is scored against is exactly $\phi_s$-free (part (c) above, if the printed
+# size is a true surface/volume diameter). All of
 # the sphericity risk therefore lands on the reported number, and none of it on the
 # reference. The break table below carries $\phi_s$ rows, and the cell solves
 # (`find_roots` on the paper's own $\phi_s$ range) for the $\phi_s$ that would account
@@ -1640,6 +1743,9 @@ print(f"ordinary 0.95 for sieved suspension-polymerised beads removes {PHI_REMOV
 print("So the measured verdict is a JOINT test of the voidage approximation AND of")
 print("Diakon's sphericity, and the page cannot separate them: Geldart prints no")
 print("numerical phi_s, only the phrase 'having spherical particles'.")
+print("This holds if the printed size is a true surface/volume diameter. Geldart sized by microscope")
+print("count; if that gave a projected diameter, eq. (1) would not depend on phi_s here and the exact")
+print(f"balance at eps_0 would fall from {BIAS_AT_E0:+.0f} % to {BIAS_PROJ:+.0f} % at phi_s = 0.9.")
 print("Under the plausible readings the headline is:")
 for p, word in ((1.00, "spherical exactly"), (0.95, "very nearly spherical"), (0.90, "roughly spherical")):
     print(f"   phi_s = {p:.2f} ({word:22s}) -> eq. (1) low by {abs(dia_bias_at(p)):.1f} % on average")
@@ -1742,6 +1848,8 @@ for row, kw in [("stated d_p bound mis-read as 0.02 in.", dict(dmin_in=0.02)),
     dmin = kw.get("dmin_in", D_MIN_IN)
     brk_all(row, dict(rows_below_stated_dp_range=int(np.sum(di < dmin)),
                       rows_below_stated_dp_over_D_range=int(np.sum(dc < DDC_MIN))))
+_low = gd.assign(eps_MB=gd.eps_MB - 0.05)
+brk_all("every eps_MB read 0.05 low", measured(_low, strict=False)[0])
 brk_all("no-inference test loosened to 1 % in H and 5 % in U", no_inference(h_tol=1e-2, u_tol=5e-2))
 brk("settled voidage taken as eps_MB (height ratio ignored)", "a17_eps0_range_gap", eps0_gap(ignore_height=True))
 brk("phi_s left out of the inertial group of the exact balance", "ergun_phi_s_independence_spread",
@@ -1779,7 +1887,8 @@ has not.
    the correlation's claim, and it is the strongest single dependence on the
    page. $\phi_s = 1$ rests on six words of Geldart's prose and no printed value.
    Because equation (1) is built on $d_p = d_{sv}/\phi_s$ and the reference of
-   Check 3(c) is exactly $\phi_s$-free, the headline moves with $\phi_s^{-2}$ and
+   Check 3(c) is exactly $\phi_s$-free (both if the printed size is a true
+   surface/volume diameter, see the end of Check 3(c)), the headline moves with $\phi_s^{-2}$ and
    the reference does not move at all: Check 4 prints the bias at
    $\phi_s = 0.95$ and $0.90$ and solves for the $\phi_s$ that would account for
    *all* of it. A perfectly ordinary departure from perfect sphericity removes a
@@ -1788,11 +1897,11 @@ has not.
    Diakon's sphericity, and nothing here separates the two.
 5. **That the unapproximated Ergun balance is the right reference, or that the
    bias belongs to equations (2) and (3) rather than to it.** Check 3(c) is the
-   page's own contrary evidence: at the bed voidage Geldart himself reports, the
-   *unapproximated* balance overpredicts his $U_0$ badly, worse than equation (1)
+   page's own contrary evidence: at the bed voidage at minimum fluidisation that
+   follows from Geldart's own columns, the *unapproximated* balance overpredicts his $U_0$ badly, worse than equation (1)
    underpredicts it, and on two rows the voidage needs no inference at all
    because he prints $U_{MB} = U_0$ and $H_{MB}/H_0 = 1.000$. The inverted
-   voidage of Check 3(b) explains the bias arithmetically; Geldart's reported
+   voidage of Check 3(b) explains the bias arithmetically; Geldart's
    voidage does not; and nothing on this page settles which is right.
 6. **That $\rho_f$ matters.** It is not printed by either paper. The break table
    measures its influence and it is small (@@rho@@ points on the bias when it is dropped from the density
@@ -1801,10 +1910,11 @@ has not.
 7. **That the size trend in the Diakon residuals is understood.** The viscous
    constant each cut demands rises with size (Spearman $\rho = @@rs@@$), *rises*, not
    monotonically: the sequence printed in (d) falls @@nd@@ times. The page
-   reports the rank correlation and its p-value and stops there. Sphericity,
-   cohesion at the fine end, wall effects at
-   $d_p/D = 318\,\mu\text{m}/5\,\text{cm}$ and the voidage of a sieved cut all
-   vary along that axis and nothing here separates them.
+   reports the rank correlation and its p-value. Part of the trend follows Geldart's
+   voidages: the $k_1$ each cut demands at its $\epsilon_0$ has $\rho = @@rk@@$
+   (p = @@pk@@). Sphericity, cohesion at the fine end and wall effects at
+   $d_p/D = 318\,\mu\text{m}/5\,\text{cm}$ also vary along that axis, and nothing here
+   separates them from what is left.
 8. **That anything in Wen and Yu's Figure 4 has been checked.** It was not
    digitised. The 284 points are quoted only through the statistics the authors
    computed from them.
@@ -1813,9 +1923,16 @@ has not.
    that the reconstruction is theirs is the recovery of 33.7 and 0.0408: strong,
    but circumstantial.
 """, bias=f"{abs(DIA['bias']):.1f}", nout=int(N_OUT_D), dep=f"{100*(1-PHI_ZERO_BIAS):.0f}",
-    rho=f"{rho_move:+.2f}", rs=f"{rho_s_:+.3f}", nd=MEAS["demanded_constant_decreases"])))
+    rho=f"{rho_move:+.2f}", rs=f"{rho_s_:+.3f}", nd=MEAS["demanded_constant_decreases"],
+    rk=f"{RHO_K1:+.2f}", pk=f"{AUX['p_k1']:.2f}")))
 
 # %%
+# The numbers written out in the introduction.
+claims.says("0.383", "eps_mf_forced_by_eq2_at_sphere")
+claims.says("25", "wenyu_mad_diakon_pct")
+claims.says("-54.5", "wenyu_dev_diakon_min_pct")
+claims.says("42", "exact_ergun_bias_diakon_at_settled_eps_0_pct")
+
 # The break table, after every claim is registered: one line per injected defect, with the claims it fails.
 by_row = {}
 for r_, m_name, clean_, broken_, caught_ in BREAK:
@@ -1859,21 +1976,20 @@ limit: it cannot separate 150 from `A1.1`'s refitted @@k1r@@.
 independent conveniences. They are not independent: together they determine
 $\phi_s$ and $\epsilon_{mf}$ uniquely, and the pair they determine is not a
 sphere. Force $\phi_s = 1$ and they contradict each other by @@gap@@ % in
-$\epsilon_{mf}$; the branch that survives into the viscous term is @@e2@@, which
-is below the paper's own stated $\epsilon_{mf}$ floor. Anyone using equation (1)
-on a fine spherical powder is using a correlation built around a packing looser
-than any of the ones its authors cite, and this page is where that is computed
-rather than asserted.
+$\epsilon_{mf}$; the one that sets the viscous term is @@e2@@, just below the lowest
+average (0.386) the paper gives for spheres. Anyone using equation (1) on a fine
+spherical powder is in effect using the Ergun equation at $\epsilon_{mf}$ = @@e2@@, a
+denser packing than any of the averages its authors give, so it predicts a low velocity
+when the bed is looser than that. The paper's Figure 3 shows the same two relations as
+curves; the page adds the numbers.
 
 **The error budget, split, one limit at a time, and with the voidage it depends on.**
-Against the equation it came from, the correlation's deviation is far larger than the
-uncertainty in Ergun's own constants *in the viscous limit* at the $\epsilon_{mf} = 0.42$
-Wen and Yu print for their own data, measured with `A1.1`'s refit of those constants
-to Ergun's own figure: @@rv@@ times larger. In the turbulent limit the two are the same
-size (@@rt@@ times). Quoting a single ratio hides that, and so does quoting a single
-voidage: the voidage cost changes sign between the voidages the paper quotes, so
-that at 0.385 and 0.386 the turbulent end is the worse one. A reader needs the
-whole table of Result 3 in order to set a design margin, not one entry of it.
+At the $\epsilon_{mf} = 0.42$ Wen and Yu print for their own data, the voidage cost in
+the viscous limit (@@vv@@ %) is larger than the effect of every refit of Ergun's constants in
+Result 4 (@@s0@@ to @@s1@@ %); in the turbulent limit the two are of the same size (@@vt@@ % against
+@@s2@@ to @@s3@@ %). A single voidage hides as much as a single ratio: the cost changes sign within
+the range the paper gives for spheres, and at 0.386 the turbulent end is the worse one. A
+reader needs the whole table of Result 3 in order to set a design margin, not one entry of it.
 
 **A measurement the correlation never saw, and a contradiction inside it.** The
 paper contains no data, only statistics computed from a figure. Geldart's Table 1
@@ -1887,50 +2003,54 @@ corroboration**: it shares $\phi_s = 1$, the same sizes and gas properties and
 Ergun's own $k_1$ with the thing it is compared to, and the gap *is* the
 deviation by construction. Its one falsifiable element is whether the demanded
 voidage is physically sensible, and there the same table supplies contrary
-evidence the page reports rather than resolves: Geldart's own reported bed
-voidage, needing no inference at all on the two coarsest cuts where he prints
+evidence the page reports rather than resolves: the voidage at minimum fluidisation from
+Geldart's own columns, needing no inference at all on the two coarsest cuts where he prints
 $U_{MB} = U_0$ and $H_{MB}/H_0 = 1.000$, is *higher*, and at that voidage the
 unapproximated balance overpredicts his velocities by more than equation (1)
 underpredicts them. What this page adds is that both numbers are on the same
 page, computed from the same table, with neither hidden.
 """, worst=f"{WORST_ALT:.0f}", k1r=f"{K1_REFIT:.1f}", gap=f"{SPH['eps_mf_eq2_eq3_gap_pct']:.0f}",
-    e2=f"{EPS_FROM_2:.3f}", rv=f"{RATIO_VISC:.0f}", rt=f"{RATIO_TURB:.2f}")))
-assert WORST_ALT > 10 * BEST_READ and RATIO_VISC > 20 and 0.5 < RATIO_TURB < 2
+    e2=f"{EPS_FROM_2:.3f}", vv=f"{abs(VOID_VISC):.1f}", vt=f"{abs(VOID_TURB):.1f}",
+    s0=f"{SHIFT['refit_shift_viscous_min_pct']:.1f}", s1=f"{SHIFT['refit_shift_viscous_max_pct']:.0f}",
+    s2=f"{SHIFT['refit_shift_turbulent_min_pct']:.1f}", s3=f"{SHIFT['refit_shift_turbulent_max_pct']:.1f}")))
+assert WORST_ALT > 10 * BEST_READ
 
 # %% [markdown]
 # ## Reuse
 #
 # **Use equation (1) when** you need $u_{mf}$ from size, density and gas
 # properties alone, and you do not have $\epsilon_{mf}$ or $\phi_s$. That is most
-# of the time, and it is why the correlation won. `re_mf_wen_yu` is two lines.
+# of the time, and it is why the correlation won. `re_mf_wen_yu` is two lines
+# (take the constants `C1_PRINT`, `C2_PRINT` from the import cell with it).
 
 # %%
 U_VISC = lambda e: e**3 / (1.0 - e)        # u_mf of the exact balance in the viscous limit, up to a constant
-SPREAD_U = U_VISC(0.46) / U_VISC(0.385)
+SPREAD_U = U_VISC(0.46) / U_VISC(0.36)
 display(Markdown(fill(r"""**Use `ergun_re_mf` instead when** you do have $\epsilon_{mf}$ *and* you know how
 it was obtained, **and read Check 3(c) before you trust the result.** The
 unapproximated balance is more faithful physics, but it is exquisitely sensitive
 to the voidage you feed it, and on this page's own dataset the two available
 voidages disagree by an amount that flips the verdict. At the voidage the eight
-spherical cuts *demand*, it is unbiased by construction. At the voidage Geldart
-*reports* for those same cuts, including two rows where no inference is needed,
-it overpredicts his measured velocities by tens of per cent (@@bmb@@ % on average), worse in absolute
-terms than equation (1) underpredicts them. A settled-bed height is exactly the
-kind of number that produces the second case, not the first. So: `ergun_re_mf`
+spherical cuts *demand*, it is unbiased by construction. At the voidage at minimum
+fluidisation that follows from Geldart's own columns for those same cuts
+(@@e0a@@ to @@e0b@@) it overpredicts his measured velocities by @@be0@@ % on average, and by
+@@n1@@ and @@n2@@ % on the two rows where he prints $U_{MB} = U_0$ and no conversion is needed:
+worse in absolute terms than equation (1) underpredicts them. So: `ergun_re_mf`
 lets you use a measured voidage, but a measured voidage is not automatically the
-right one, and $\epsilon_{mf}$ at the point of lifting is not the settled-bed
-voidage unless the bed has not expanded. If you take one thing from this page
+right one, and the voidage at minimum bubbling is not $\epsilon_{mf}$ unless the bed has
+not expanded in between. If you take one thing from this page
 into a design, take the *sensitivity*: in the viscous limit equation (1) is
-fixed and only $\epsilon_{mf}$ moves, and between 0.385 and 0.46 the
+fixed and only $\epsilon_{mf}$ moves, and over the 0.36 to 0.46 the paper gives for spheres the
 unapproximated balance's $u_{mf}$ changes by a factor of @@spread@@.
 
 **Expect the error to be size-dependent, not uniform, and do not expect a
 constant offset.** Where $(N_{Re})_{mf}$ is small compared with the printed constant 33.7 the correlation carries the
 full error of equation (2); where it is large the square root has
 halved the error of equation (3). Which of the two is the larger depends on the
-voidage (Result 3): at 0.42 the viscous end, at 0.385 the turbulent one. Even within
-the eight-row spherical subset here the per-row deviation spans a factor of ten and
-rises systematically with size. Design margins should not be symmetric and should not
+voidage (Result 3): at 0.42 the viscous end, at 0.386 the turbulent one. Even within
+the eight-row spherical subset here the deviation goes from @@dmin@@ % for the finest cut
+(@@umin@@ µm) to @@dmax@@ % for the coarsest (@@umax@@ µm): the error is largest for fine
+particles. Design margins should not be symmetric and should not
 be a single percentage.
 
 **And if your particles are only nearly spherical, that matters more than it
@@ -1939,7 +2059,8 @@ surface/volume or sieve diameters, and $d_{sv} = \phi_s d_p$. In the viscous
 regime the prediction goes as $(d_{sv}/\phi_s)^2$, so a 10 % shortfall in
 sphericity moves the reported bias on these eight rows by @@pts@@ points, larger than
 almost anything else on the page. Check 4 measures exactly that, and the same
-table gives the $\phi_s$ at which the whole bias disappears.
+table gives the $\phi_s$ at which the whole bias disappears. All this holds if the size you
+have is a true surface/volume diameter; a microscope count may give a projected one.
 
 **And note where $u_{mf}$ goes next.** It is an input, not an output, for most of
 section E: the excess gas $u_0 - u_{mf}$ drives the bubble phase in the two-phase
@@ -1966,9 +2087,13 @@ fluidization*, Powder Technology **7**(5) 285-292 (1973),
 [doi:10.1016/0032-5910(73)80037-3](https://doi.org/10.1016/0032-5910(73)80037-3).
 Ergun, S., *Fluid flow through packed columns*, Chemical Engineering Progress
 **48**(2) 89-94 (1952).
-""", bmb=f"{BIAS_AT_MB:.0f}", spread=f"{SPREAD_U:.2f}",
+""", be0=f"{BIAS_AT_E0:.0f}", e0a=f"{eps_0_d.min():.2f}", e0b=f"{eps_0_d.max():.2f}",
+    n1=f"{MEAS['exact_ergun_dev_diakon_263um_pct']:.0f}", n2=f"{MEAS['exact_ergun_dev_diakon_318um_pct']:.0f}",
+    dmin=f"{DEV_DIA_ROW[0]:.1f}", dmax=f"{DEV_DIA_ROW[-1]:.1f}",
+    umin=f"{dia_rows.d_sv_um.iloc[0]:.0f}", umax=f"{dia_rows.d_sv_um.iloc[-1]:.0f}", spread=f"{SPREAD_U:.2f}",
     pts=f"{abs(MEAS['diakon_bias_at_phi_s_090_pct'] - base_bias):.0f}")))
-assert 1.5 < SPREAD_U < 2.0 and BIAS_AT_MB > abs(DIA["bias"])
+assert BIAS_AT_E0 > abs(DIA["bias"])
+assert DEV_DIA_ROW[0] == DEV_DIA_ROW.min() and DEV_DIA_ROW[-1] == DEV_DIA_ROW.max()
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

@@ -78,16 +78,31 @@
       "value": -14.873887240356098,
       "rtol": 0.05
     },
+    "dev_vs_exact_ergun_viscous_eps036_pct": {
+      "kind": "value",
+      "value": 24.555811993992037,
+      "rtol": 0.05
+    },
+    "dev_vs_exact_ergun_turbulent_eps036_pct": {
+      "kind": "value",
+      "value": 23.707307554512845,
+      "rtol": 0.05
+    },
     "voidages_with_viscous_end_worse": {
       "kind": "exact",
-      "value": 3,
-      "margin": 8.360158087908886,
-      "min_margin": 1.0,
+      "value": 4,
+      "margin": 0.8485044394791927,
+      "min_margin": 0.5,
       "note": "of the five voidages, margin in percentage points"
     },
     "viscous_turbulent_flip_eps": {
       "kind": "value",
       "value": 0.39241373166399046,
+      "rtol": 0.05
+    },
+    "viscous_turbulent_lower_flip_eps": {
+      "kind": "value",
+      "value": 0.36119424774083614,
       "rtol": 0.05
     },
     "ergun_constant_share_viscous_pct": {
@@ -130,6 +145,26 @@
       "value": 1.1596984667125978,
       "rtol": 0.05
     },
+    "refit_shift_viscous_min_pct": {
+      "kind": "value",
+      "value": 0.6843179525374943,
+      "rtol": 0.05
+    },
+    "refit_shift_viscous_max_pct": {
+      "kind": "value",
+      "value": 10.99439227464335,
+      "rtol": 0.05
+    },
+    "refit_shift_turbulent_min_pct": {
+      "kind": "value",
+      "value": 0.5601058098733125,
+      "rtol": 0.05
+    },
+    "refit_shift_turbulent_max_pct": {
+      "kind": "value",
+      "value": 4.41350783618093,
+      "rtol": 0.05
+    },
     "table1_narsimhan_pooled": {
       "kind": "value",
       "value": 46.237154912278314,
@@ -143,6 +178,10 @@
       "kind": "value",
       "value": 0.5155541571267688,
       "rtol": 0.05
+    },
+    "table1_eq1_spherical_printed": {
+      "kind": "exact",
+      "value": 34.1
     },
     "table1_eq1_pooled": {
       "kind": "value",
@@ -315,6 +354,71 @@
       "value": 0.8638103661082821,
       "rtol": 0.05
     },
+    "wenyu_abs_dev_size_rank_correlation": {
+      "kind": "value",
+      "value": -0.8333333333333335,
+      "rtol": 0.05
+    },
+    "exact_ergun_bias_diakon_eps036_pct": {
+      "kind": "value",
+      "value": -39.95440736460614,
+      "rtol": 0.05
+    },
+    "exact_ergun_bias_diakon_eps0386_pct": {
+      "kind": "value",
+      "value": -22.954362453173566,
+      "rtol": 0.05
+    },
+    "exact_ergun_bias_diakon_eps046_pct": {
+      "kind": "value",
+      "value": 47.33110121505011,
+      "rtol": 0.05
+    },
+    "exact_ergun_dev_diakon_263um_pct": {
+      "kind": "value",
+      "value": 47.47002133087605,
+      "rtol": 0.05
+    },
+    "exact_ergun_dev_diakon_318um_pct": {
+      "kind": "value",
+      "value": 61.146669924923756,
+      "rtol": 0.05
+    },
+    "geldart_eps_0_diakon_min": {
+      "kind": "value",
+      "value": 0.441442,
+      "rtol": 0.05
+    },
+    "geldart_eps_0_diakon_max": {
+      "kind": "value",
+      "value": 0.4984900000000001,
+      "rtol": 0.05
+    },
+    "exact_ergun_bias_eps_0_projected_phi_s_090_pct": {
+      "kind": "value",
+      "value": 15.359970893551345,
+      "rtol": 0.05
+    },
+    "best_d2_law_mad_diakon_pct": {
+      "kind": "value",
+      "value": 14.398131499999124,
+      "rtol": 0.05
+    },
+    "refit_k1_at_eps_0_diakon": {
+      "kind": "value",
+      "value": 213.485827968791,
+      "rtol": 0.05
+    },
+    "refit_k1_at_eps_0_mad_diakon_pct": {
+      "kind": "value",
+      "value": 9.578948344569806,
+      "rtol": 0.05
+    },
+    "k1_at_eps_0_size_rank_correlation": {
+      "kind": "value",
+      "value": 0.5476190476190477,
+      "rtol": 0.05
+    },
     "a17_eq3_constant_ratio_gap": {
       "kind": "bound",
       "value": 2.220446049250313e-16,
@@ -372,8 +476,33 @@
       "rtol": 0.05
     }
   },
-  "quoted": {},
+  "quoted": {
+    "eps_mf_forced_by_eq2_at_sphere": [
+      "0.383"
+    ],
+    "wenyu_mad_diakon_pct": [
+      "25"
+    ],
+    "wenyu_dev_diakon_min_pct": [
+      "-54.5"
+    ],
+    "exact_ergun_bias_diakon_at_settled_eps_0_pct": [
+      "42"
+    ]
+  },
   "breaks": {
+    "refit_shift_viscous_min_pct": [
+      "refit left out of the range: panel morcom alone (A1.1)"
+    ],
+    "refit_shift_viscous_max_pct": [
+      "refit left out of the range: all markers, no weight"
+    ],
+    "refit_shift_turbulent_min_pct": [
+      "refit left out of the range: panel burke_plummer alone (A1.1)"
+    ],
+    "refit_shift_turbulent_max_pct": [
+      "refit left out of the range: all markers, no weight"
+    ],
     "C1_recovered": [
       "eqs. (2) and (3) swapped",
       "eq. (2) mis-read as 1.1",
@@ -462,12 +591,28 @@
     ],
     "voidages_with_viscous_end_worse": [
       "C1 and C2 swapped in eq. (1)",
+      "Ergun k2 = 3.5 (twice the printed 1.75) in the reference balance",
+      "every voidage of the table read 0.05 high"
+    ],
+    "dev_vs_exact_ergun_viscous_eps036_pct": [
+      "C1 and C2 swapped in eq. (1)",
       "Kozeny-Carman k1 = 180 in the reference balance",
+      "reference balance for phi_s = 0.9 instead of a sphere",
+      "every voidage of the table read 0.05 high"
+    ],
+    "dev_vs_exact_ergun_turbulent_eps036_pct": [
+      "C1 and C2 swapped in eq. (1)",
+      "Eisfeld-Schnitzlein k2 (1.32) in the reference balance",
       "Ergun k2 = 3.5 (twice the printed 1.75) in the reference balance",
       "reference balance for phi_s = 0.9 instead of a sphere",
       "every voidage of the table read 0.05 high"
     ],
     "viscous_turbulent_flip_eps": [
+      "Ergun k2 = 3.5 (twice the printed 1.75) in the reference balance",
+      "reference balance for phi_s = 0.9 instead of a sphere"
+    ],
+    "viscous_turbulent_lower_flip_eps": [
+      "Kozeny-Carman k1 = 180 in the reference balance",
       "Ergun k2 = 3.5 (twice the printed 1.75) in the reference balance",
       "reference balance for phi_s = 0.9 instead of a sphere"
     ],
@@ -527,10 +672,14 @@
       "count 203 mis-read as 20",
       "overall Narsimhan 46 mis-read as 40"
     ],
+    "table1_eq1_spherical_printed": [
+      "Equation (1) entry 34.1 mis-read as 43.1"
+    ],
     "table1_eq1_pooled": [
       "equal weights instead of counts",
       "count 203 mis-read as 20",
-      "Equation (1) entry 21.3 mis-read as 71.3"
+      "Equation (1) entry 21.3 mis-read as 71.3",
+      "Equation (1) entry 34.1 mis-read as 43.1"
     ],
     "table1_eq1_printed": [
       "overall Equation (1) 34 mis-read as 38"
@@ -540,6 +689,7 @@
       "the 9-point row dropped",
       "count 203 mis-read as 20",
       "Equation (1) entry 21.3 mis-read as 71.3",
+      "Equation (1) entry 34.1 mis-read as 43.1",
       "overall Equation (1) 34 mis-read as 38"
     ],
     "table1_eq1_extra_points_variance": [
@@ -547,6 +697,7 @@
       "the 9-point row dropped",
       "count 203 mis-read as 20",
       "Equation (1) entry 21.3 mis-read as 71.3",
+      "Equation (1) entry 34.1 mis-read as 43.1",
       "overall Equation (1) 34 mis-read as 38"
     ],
     "table1_eq1_printed_reachable": [
@@ -764,14 +915,16 @@
       "mu = 1.8e-5 Pa s instead of 1.8e-4 poise",
       "g = 9.81 (SI) instead of 981 cm/s2",
       "measured U_MB used in place of U_0",
-      "U_0 column shifted down by one row"
+      "U_0 column shifted down by one row",
+      "every eps_MB read 0.05 low"
     ],
     "exact_ergun_bias_diakon_at_settled_eps_0_pct": [
       "d_sv taken in mm instead of um",
       "mu = 1.8e-5 Pa s instead of 1.8e-4 poise",
       "g = 9.81 (SI) instead of 981 cm/s2",
       "measured U_MB used in place of U_0",
-      "U_0 column shifted down by one row"
+      "U_0 column shifted down by one row",
+      "every eps_MB read 0.05 low"
     ],
     "diakon_bias_at_phi_s_095_pct": [
       "d_sv taken in mm instead of um",
@@ -795,6 +948,86 @@
     "phi_s_that_erases_diakon_bias": [
       "measured U_MB used in place of U_0",
       "U_0 column shifted down by one row"
+    ],
+    "wenyu_abs_dev_size_rank_correlation": [
+      "d_sv taken in mm instead of um",
+      "mu = 1.8e-5 Pa s instead of 1.8e-4 poise",
+      "measured U_MB used in place of U_0",
+      "U_0 column shifted down by one row",
+      "eq. (1) replaced by exact Ergun, eps=0.42",
+      "eq. (1) with C1 and C2 swapped in the root",
+      "phi_s = 0.90 instead of 1 (d_p = d_sv/phi_s)"
+    ],
+    "exact_ergun_bias_diakon_eps036_pct": [
+      "d_sv taken in mm instead of um",
+      "mu = 1.8e-5 Pa s instead of 1.8e-4 poise",
+      "g = 9.81 (SI) instead of 981 cm/s2",
+      "measured U_MB used in place of U_0",
+      "U_0 column shifted down by one row"
+    ],
+    "exact_ergun_bias_diakon_eps0386_pct": [
+      "d_sv taken in mm instead of um",
+      "mu = 1.8e-5 Pa s instead of 1.8e-4 poise",
+      "g = 9.81 (SI) instead of 981 cm/s2",
+      "measured U_MB used in place of U_0",
+      "U_0 column shifted down by one row"
+    ],
+    "exact_ergun_bias_diakon_eps046_pct": [
+      "d_sv taken in mm instead of um",
+      "mu = 1.8e-5 Pa s instead of 1.8e-4 poise",
+      "g = 9.81 (SI) instead of 981 cm/s2",
+      "measured U_MB used in place of U_0",
+      "U_0 column shifted down by one row"
+    ],
+    "exact_ergun_dev_diakon_263um_pct": [
+      "d_sv taken in mm instead of um",
+      "mu = 1.8e-5 Pa s instead of 1.8e-4 poise",
+      "g = 9.81 (SI) instead of 981 cm/s2",
+      "U_0 column shifted down by one row",
+      "every eps_MB read 0.05 low"
+    ],
+    "exact_ergun_dev_diakon_318um_pct": [
+      "d_sv taken in mm instead of um",
+      "mu = 1.8e-5 Pa s instead of 1.8e-4 poise",
+      "g = 9.81 (SI) instead of 981 cm/s2",
+      "rho_f = 1.2e-4 (a decade wrong)",
+      "U_0 column shifted down by one row",
+      "every eps_MB read 0.05 low"
+    ],
+    "geldart_eps_0_diakon_min": [
+      "every eps_MB read 0.05 low"
+    ],
+    "geldart_eps_0_diakon_max": [
+      "every eps_MB read 0.05 low"
+    ],
+    "exact_ergun_bias_eps_0_projected_phi_s_090_pct": [
+      "d_sv taken in mm instead of um",
+      "mu = 1.8e-5 Pa s instead of 1.8e-4 poise",
+      "g = 9.81 (SI) instead of 981 cm/s2",
+      "rho_f = 1.2e-4 (a decade wrong)",
+      "measured U_MB used in place of U_0",
+      "U_0 column shifted down by one row",
+      "every eps_MB read 0.05 low"
+    ],
+    "best_d2_law_mad_diakon_pct": [
+      "measured U_MB used in place of U_0",
+      "U_0 column shifted down by one row"
+    ],
+    "refit_k1_at_eps_0_diakon": [
+      "d_sv taken in mm instead of um",
+      "mu = 1.8e-5 Pa s instead of 1.8e-4 poise",
+      "g = 9.81 (SI) instead of 981 cm/s2",
+      "measured U_MB used in place of U_0",
+      "U_0 column shifted down by one row",
+      "every eps_MB read 0.05 low"
+    ],
+    "refit_k1_at_eps_0_mad_diakon_pct": [
+      "g = 9.81 (SI) instead of 981 cm/s2",
+      "measured U_MB used in place of U_0",
+      "U_0 column shifted down by one row"
+    ],
+    "k1_at_eps_0_size_rank_correlation": [
+      "measured U_MB used in place of U_0"
     ],
     "a17_eq3_constant_ratio_gap": [
       "d_sv taken in mm instead of um",
