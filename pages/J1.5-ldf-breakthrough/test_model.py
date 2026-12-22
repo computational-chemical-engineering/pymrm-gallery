@@ -12,7 +12,8 @@ sys.path.insert(0, str(HERE.parents[1] / "shared"))
 
 from gallery_utils import load_claims  # noqa: E402
 from model import (Particle, crank_profile, crank_series, k_effective,  # noqa: E402
-                   k_effective_crossing, ldf_constant, ldf_error_extremes)
+                   k_effective_crossing, ldf_constant, ldf_error_extremes,
+                   ramp_k_effective)
 
 PAGE = HERE.name
 
@@ -56,3 +57,11 @@ def test_stored_claim_reproduced():
     stored = load_claims(PAGE)
     got = k_effective_crossing(15.0)
     assert abs(got / stored["k_eff_equals_15_tau"] - 1) <= 0.05
+
+
+def test_linear_rise_gives_fifteen():
+    """A linearly rising surface: the sphere and the series both settle at 15."""
+    assert ramp_k_effective(1.0)[0] == pytest.approx(15.0, rel=1e-4)
+    p = Particle(n_r=100)
+    m = p.march([0.99, 1.0], 0.01, surface=lambda t: t)["mean"]
+    assert (m[1] - m[0]) / 0.01 / (1.0 - m[1]) == pytest.approx(15.0, rel=1e-3)
