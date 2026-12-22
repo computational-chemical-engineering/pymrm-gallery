@@ -21,22 +21,26 @@ datasets: []
 validation:
   - eq. (6) is exactly 0 at r/R = 1 and exactly 1 at r/R = 0 for any (omega, gamma), which only holds for the printed coefficients
   - eq. (6) reproduces all three classical conversion-time laws in their respective limits; each gap is proportional to its small parameter and is 8.2e-10, 2.3e-8 and 3.8e-10 at the page's limit parameters
-  - eq. (6) is shown to BE the integral of eq. (5)'s three resistances, agreeing to 6.9e-16 over twelve decades of k_c/k_f, which recovers the factor 3 on the film term and the 12 in k_d1 independently (dropping either moves the gap to 6e-2 or more)
+  - eq. (6) is shown to BE the integral of the three local resistances in series, whose mean over the core radius is eq. (5), agreeing to 6.9e-16 over twelve decades of k_c/k_f, which recovers the factor 3 on the film term and the 12 in k_d1 independently (dropping either moves the gap to 6e-2 or more)
   - the pymrm spherical shell solve, with the flow read as the discrete gradient on the core face by compute_boundary_values, reproduces the analytic series resistance to 2.1e-6 on 400 cells over six cases, observed orders 1.9 to 2.0 on the finest triple of a 25 to 400 cell ladder, and conserves the flow to round-off (3.3e-12), the finest ladder difference at least 1e3 times that round-off
-  - a break table of one injected defect per row (cubic coefficient, film factor, k_d1 coefficient, limit parameters, geometry index, normal of the core condition, film resistance, read radius of the flow, surface value of the film flow, laws of the map, grid ladder); every claim is failed by at least one row
+  - eq. (6) equals the sum of the three laws, each with the time of its own resistance, and the error of one law read off the curves equals one minus its share, both to round-off
+  - a break table of one injected defect per row (cubic coefficient, film factor, k_d1 coefficient, limit parameters, geometry index, normal of the core condition, film resistance, read radius of the flow, surface value of the film flow, laws of the map, ash resistance of the time map, molar mass in k_c1, grid ladder); every claim is failed by at least one row
 
 adds: >
-  Textbooks give the three limiting conversion-time laws and leave the reader to
-  pick one. That choice has a quantitative answer, and this page maps it: for
-  every (omega, gamma) the full eq. (6) is compared with the closest
-  single-resistance law, on a ladder of grids. Over six decades in each group, some
-  single law is within 5 % on 71 % of the plane and within 2 % on 51 %, and the
-  worst error on the grid is 20 %; the worst case lies on a crest in gamma near 0.855,
-  where the film and reaction laws tie, and rises with omega to about 20.49 % in the
-  limit omega to infinity, where the reaction resistance is under 0.1 % of the total
-  and only film and ash layer matter. The map is derived from eq. (6) and does not appear in
-  the paper. The pymrm part is the ash shell, solved with a Robin condition on each
-  face and its flow read on the face the solve conserves.
+  Two maps over (omega, gamma), six decades in each group. The first is the error
+  of the time: eq. (6) is the sum of the three textbook laws, each with the time of
+  its own resistance, so one law used alone with its own coefficient is short by one
+  minus the share of its resistance. It is within 5 % on 43 % of the square and
+  within 2 % on 29 %. The second is the error of the curve shape, with the total time
+  of the three resistances given: some single law is within 5 % on 71 % of the
+  square and within 2 % on 51 %, and the worst error on the grid is 20 %; the worst case
+  lies on a crest in gamma near 0.855, where the film and reaction laws tie, and rises
+  with omega to about 20.49 % in the limit omega to infinity, where the reaction
+  resistance is under 0.1 % of the total and only film and ash layer matter. The
+  fractions depend on the decades chosen. The maps are derived from eq. (6) and do not
+  appear in the paper; Levenspiel's textbook prints eq. (6) as a sum of three times and
+  credits the paper. The pymrm part is the ash shell, solved with a Robin condition on
+  each face and its flow read on the face the solve conserves.
 
 agreement: >
   Not applicable in the experimental sense; this is a tier 6 analytic page. The
@@ -51,10 +55,9 @@ agreement: >
 caveats: >
   No experimental comparison, by construction: the source paper's measurements are
   of fluidised-bed elutriation and particle size distributions, which belong to a
-  different model. k_c1 cannot be recovered from the paper as printed - Parker and
-  Hottel's correlation is given for the specific combustion rate K_c and the unit
-  conversion to k_c1 is not stated - so no absolute burnout times are quoted and
-  the paper's Figure 6 is not reproduced. The regime map is a statement about
-  eq. (6), not about any particular particle. Constant outer radius is assumed
+  different model. No burnout time is quoted, because the paper gives no ash
+  diffusivity; k_c1 follows from the paper's eq. (1) and the units in its
+  Nomenclature, and of the paper's Figure 6 only the k_c1 line is computed. The maps
+  are a statement about eq. (6), not about any particular particle. Constant outer radius is assumed
   throughout; a solid that sheds its ash is a different problem. The quasi-steady
   assumption behind both eq. (6) and the shell solve is argued rather than tested.

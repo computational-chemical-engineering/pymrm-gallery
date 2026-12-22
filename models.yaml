@@ -3695,8 +3695,9 @@ models:
     title: "Shrinking-core model for non-catalytic gas–solid reaction"
     description: >
       Yagi and Kunii's one equation contains all three classical regimes. The
-      page reads it off the 1955 page, derives it independently, and then maps
-      where the textbook simplifications may actually be used.
+      page reads it off the 1955 print, confirms it by integrating the moving
+      boundary, and maps where one textbook law gives the conversion time, and
+      where it gives only the shape of the curve.
     section: B
     status: published
     page: pages/B3.1-shrinking-core/
