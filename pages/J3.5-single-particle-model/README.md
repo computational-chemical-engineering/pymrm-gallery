@@ -130,7 +130,7 @@ not be assumed on another cell. The cause is not known.
   low-current limit on the page's cell; the cause of the difference is not known.
 - 2026-12-22: gave as the reason that the exchange-current average is not resolved that it "is
   indistinguishable from its value at". The average does differ. The term is unresolved because the
-  kinetics are fast: the whole cathode overpotential is at most 1.50 <!-- claim: cathode_eta_I1_uV --> µV at I = 1.
+  kinetics are fast: the whole cathode overpotential is 1.50 <!-- claim: cathode_eta_I1_uV --> µV at I = 1.
 - 2026-12-22: said J3.1 "derives the same $\alpha$ condition". J3.1 derives α_a + α_c = 1;
   `bv_invert` needs α_a = α_c.
 - 2026-11-08: said "The bottom of the sweep (I = 0.25 A/m²) is set by the DFN
