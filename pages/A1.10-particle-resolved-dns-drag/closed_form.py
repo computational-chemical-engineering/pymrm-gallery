@@ -130,7 +130,7 @@ def f43_tenneti(phi, Re, convert=True):
 
 
 # The printed constants of Richardson and Zaki's eqs. 33 to 36 (reprint p. S94): index 4.65 below Re_t = 0.2 (eq. 33),
-# 4.35 Re_t^-0.03 up to 1 (eq. 34), 4.45 Re_t^-0.1 up to 500 (eq. 35), 2.39 above (eq. 36).
+# 4.35 Re_t^-0.03 up to 1 (eq. 35), 4.45 Re_t^-0.1 up to 500 (eq. 36), 2.39 above (eq. 34).
 RZ_CONSTS = dict(n_viscous=4.65, c_mid=4.35, e_mid=-0.03, c_high=4.45, e_high=-0.1, n_turb=2.39)
 
 
@@ -144,7 +144,7 @@ def n_rz(Re_t, reading="n", consts=RZ_CONSTS):
     reading : str
         ``"n"`` (the index of V_c/V_i = eps^n) or ``"n+1"`` (a deliberately wrong reading, used by a break row).
     consts : dict
-        The six printed constants (``RZ_CONSTS``): 4.65 of eq. 33, 4.35 and -0.03 of eq. 34, 4.45 and -0.1 of eq. 35, 2.39 of eq. 36.
+        The six printed constants (``RZ_CONSTS``): 4.65 of eq. 33, 4.35 and -0.03 of eq. 35, 4.45 and -0.1 of eq. 36, 2.39 of eq. 34.
     """
     if Re_t < 0.2:
         n = consts["n_viscous"]

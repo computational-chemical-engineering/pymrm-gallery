@@ -188,9 +188,9 @@ def compute(t2, t3, **defect):
     dev = np.array([abs(f - float(cf.f21_tang(p, Re))) / f for (Re, p), (f, s) in TF.items()])
     M["r3_eq21_mean_dev"] = float(dev.mean()); M["r3_eq21_max_dev"] = float(dev.max())
     L = {"eq21": cf.f21_tang, "eq17": cf.f17, None: lambda p, R: 1.0}
-    cnt = {}; ratios = {}; zcorner = {}; agree_cells = []; zmargin = np.inf
+    cnt = {}; ratios = {}; zcorner = {}; agree_cells = []; zmargin = np.inf; dis_up = {}
     for ReB, ReT_s in PAIRS.items():
-        ReT = float(ReT_s); agr = dis = und = 0
+        ReT = float(ReT_s); agr = dis = und = up = 0
         for (Re_k, p_k) in keys:
             if Re_k != ReB:
                 continue
@@ -213,16 +213,18 @@ def compute(t2, t3, **defect):
             zmargin = min(zmargin, abs(z21 - K_SIGMA), abs(z17 - K_SIGMA))
             if z21 > K_SIGMA and z17 > K_SIGMA:
                 dis += 1
+                up += int(out[0] > 1 and out[2] > 1)      # Beetstra above Tang under both rescalings
             elif z21 <= K_SIGMA and z17 <= K_SIGMA:
                 agr += 1; agree_cells.append((ReB, p_k))
             else:
                 und += 1
-        cnt[ReT_s] = (agr, dis, und)
+        cnt[ReT_s] = (agr, dis, und); dis_up[ReT_s] = up
     raw["ratios"] = ratios
     for k, (a, dd, u) in cnt.items():
         M[f"r3_pairs{k}_agree"] = a; M[f"r3_pairs{k}_disagree"] = dd; M[f"r3_pairs{k}_undecided"] = u
         M[f"r3_pairs{k}_total"] = a + dd + u
     M["r3_z_margin"] = float(zmargin)
+    M["r3_pairs_above200_up"] = dis_up["200"] + dis_up["1000"]
     M["r3_pairs_all_total"] = sum(sum(v) for v in cnt.values()); M["r3_pairs_all_undecided"] = sum(v[2] for v in cnt.values())
     M["r3_spread_holds"] = int(cnt["200"][1] == 6 and cnt["1000"][1] == 8 and cnt["200"][0] + cnt["200"][2] + cnt["200"][1] == 6
                                and cnt["1000"][0] + cnt["1000"][1] + cnt["1000"][2] == 8 and cnt["100"][0] >= 3)
