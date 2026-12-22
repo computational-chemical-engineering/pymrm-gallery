@@ -3200,7 +3200,9 @@ models:
       -0.116 <!-- claim: m_cat_tableI_worst_block --> to
       +0.034 <!-- claim: m_cat_group_max -->, closer to 0 than to the throughput
       hypothesis' +1 by a factor of 9.6 <!-- claim: m_cat_closer_to_zero_ratio_min -->
-      in the least favourable group, pooled to
+      in the least favourable group and closer to 0 than to the paper's own time
+      exponent (the value if the deposit followed the oil passed as a power) by
+      4.8 <!-- claim: m_cat_closer_to_zero_than_n_ratio_min -->, pooled to
       -0.042 <!-- claim: m_cat_tableII_pooled --> +-
       0.029 <!-- claim: m_cat_tableII_pooled_se --> on Table II and
       -0.050 <!-- claim: m_cat_tableI_pooled --> +-
@@ -3213,7 +3215,8 @@ models:
       (so the claim gets one test per table, not two; the linkage identity doubles
       as a per-row transcription guard and surfaces a cross-block drift of
       7.9 <!-- claim: WU_block_drift_natural_pct --> % and
-      8.7 <!-- claim: WU_block_drift_synthetic_pct --> %, reported not resolved),
+      8.7 <!-- claim: WU_block_drift_synthetic_pct --> %, for which a coked-catalyst basis
+      of the per cent is a candidate cause),
       re-derives the printed conversion-feed-rate-time equation exactly by a
       symbolic and a root-found route (95.7145 <!-- claim: eq5_coeff_symbolic --> /
       0.34130 <!-- claim: eq5_expU_symbolic --> /
@@ -3228,10 +3231,11 @@ models:
        standard errors from it on its four block means), settles a
       factor-2 defect in the printed nomenclature (K = A^2 where the paper's own
       eq. 8 requires A^2/2; consequence-free, reported not repaired), and
-      demonstrates from the paper's own two campaigns that A is local (factor
-      1.82 <!-- claim: A_campaign_gap_ratio --> between units at identical nominal
-      conditions) while n is the portable part (0.38 <!-- claim: n_printed_min -->-0.53 <!-- claim: n_printed_max -->
-      across modes and feeds - exactly the range Froment & Bischoff quote,
+      shows that the deposits of the paper's own two fixed-bed campaigns differ by a
+      factor 1.82 <!-- claim: A_campaign_gap_ratio --> at identical nominal conditions,
+      which one residence time cannot assign to A or n, so both constants must
+      be fitted on the unit in hand; the four printed exponents lie in 0.38 <!-- claim: n_printed_min -->-0.53 <!-- claim: n_printed_max -->
+      (exactly the range Froment & Bischoff quote,
       reconciled against B2.2's transcription). Deliberately scoped to printed
       tables and printed equations: no figure digitised, so the time exponent n is
       transcribed, never tested.
