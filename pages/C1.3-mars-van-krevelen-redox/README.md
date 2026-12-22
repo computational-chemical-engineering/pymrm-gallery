@@ -1,26 +1,42 @@
 # C1.3: Mars-van Krevelen redox kinetics
 
-The 1954 origin of redox (Mars-van Krevelen) kinetics, read from a scan of the
-paper itself. Every numeric on this page comes off cropped renders at the scan's
+**The paper derives the two-step (redox) rate law for the oxidation of aromatics
+over vanadium oxide, but gives the aromatic rate constants in figures only; its
+tables all belong to the oxidation of SO₂. From its printed numbers its worked
+converter design reproduces to within one split-point: with every conversion at
+its optimum temperature, the converter that takes SO₂ to 81 % needs
+23.6 <!-- claim: split_converter1_pct_quad --> % of the catalyst that reaches 97 %
+(the paper: 23 : 77). The feed is assumed, because the paper does not state it; the
+split changes by 1.26 <!-- claim: feed_split_range_points --> split-points over the
+printed feeds that can reach 97 %. On the SO₂ conversions that the paper reprints
+from Neumann, the integrated rate law, with its retardation by SO₃, fits better
+than a first-order form without retardation and than Boreskov's power law, which
+the paper gives for 45 to 60 % conversion only. A good fit supports the rate law
+and does not prove the mechanism.**
+
+Read from a scan of the paper itself. Every numeric on this page comes off cropped renders at the scan's
 **native 300 ppi**; the text layer was used for nothing.
 
 - **Structures:** `S1` (1D steady plug flow)
 - **Reference:** Mars & van Krevelen (1954), Chem. Eng. Sci. Special Supplement 3, 41-59, doi:10.1016/S0009-2509(54)80005-4
 - **Runtime:** about 45 s
 - **Files:** `index.py` (the page, paired with `index.ipynb`), `model.py`
-  (eq. (8) and `alpha_eq`, the eq. (14) fits, the three discrimination laws,
+  (eq. (8) and `alpha_eq`, the eq. (14) fits, the four discrimination laws,
   `OptimumCurve`, `split_quad` and the pymrm `OptimumProfileConverter`),
   `test_model.py`
 
 ## What the page establishes
 
-1. **What the paper prints, and what it does not.** Every number in the paper
+1. **What the paper prints, and what it does not.** Every table in the paper
    is in the SO₂ application. For the aromatic oxidations the mechanism is
-   named for, the paper prints *figures only*: no rate table and no numeric
-   k₁, k₂ or β for any aromatic at any temperature. The authors also disclaim
-   mechanistic proof in the printed discussion ("agreement between a kinetic
-   formula and experimental data is not a proof of the correctness of the
-   assumed reaction mechanism", their reply to J. M. Smith).
+   named for, the results are *figures only*: no rate table and no printed
+   value of k₁, k₂ or β. The constants can be read from those figures (k₂ for
+   naphthalene in Fig. 9, k₁ and k₂ from the straight lines of Figs. 6, 8 and
+   10), without units; this page does not read them. In the printed discussion
+   the authors reply to J. M. Smith that "agreement between a kinetic formula
+   and experimental data is not a proof of the correctness of the assumed
+   reaction mechanism", and that the agreement "makes it superfluous to consider
+   other mechanisms and may be held to support the assumed mechanism".
 2. **The worked design reproduces.** The paper's two-stage SO₂ converter
    catalyst split along the optimum temperature curve, computed from printed
    inputs alone: converter 1 takes **23.6 <!-- claim: split_converter1_pct_quad --> %** of
@@ -34,15 +50,21 @@ paper itself. Every numeric on this page comes off cropped renders at the scan's
    22.6 <!-- claim: vantHoff_dH_kcal_per_mol_SO3 --> against the printed 23 kcal/mol;
    both k′ tables reproduced (held-out 475-550 °C blocks:
    3.80 % <!-- claim: neumann_test_mean_dev --> mean).
-4. **The rate law earns its shape.** Equal-parameter discrimination on the
+4. **The integrated rate law fits the reprinted data best of the forms compared.** Equal-parameter discrimination on the
    reprinted Neumann data, as the mean of the nine per-block rms: MvK 1.01 <!-- claim: discrimination_rms_mvk -->
    conversion points against 2.47 <!-- claim: discrimination_rms_boreskov -->
    (Boreskov's `(p_SO2/p_SO3)^0.8` law) and 2.85 <!-- claim: discrimination_rms_first_order -->
-   (first order to equilibrium, MvK without its retardation term).
-5. **Four printed defects**, all proved from the paper's own neighbouring
+   (first order to equilibrium, MvK without its retardation term). The paper gives
+   Boreskov's law for conversions between 45 and 60 % only, and
+   30 <!-- claim: discrimination_rows_above_boreskov_range --> of the
+   32 <!-- claim: discrimination_rows --> rows lie above that; with an equilibrium term
+   added the law reaches 2.18 <!-- claim: discrimination_rms_boreskov_reversible -->.
+   The paper starts from SO₃ retardation; the fit confirms it on these data.
+5. **Three printed defects**, all proved from the paper's own neighbouring
    equations or columns: eq. (16)'s sign-inverted RHS; the α_eq-power
-   mismatch between (13a) and (14); the 425 °C k′-average slip; Table 4's
-   compositions identified as pyrite-roaster gas (ν = 1.386 <!-- claim: table4_nu_bestfit -->
+   mismatch between (13a) and (14); and the 425 °C k′-average slip. Separately,
+   Table 4's gas pairs, whose origin the paper does not state, fit
+   pyrite-roaster gas (ν = 1.386 <!-- claim: table4_nu_bestfit -->
    fitted against 11/8).
 6. **The one bracketed k′ is not explained by eq. (14).** Its row sits at
    α′ = 0.968 <!-- claim: bracketed_row_alpha_prime -->, but
@@ -70,6 +92,16 @@ curve is recomputed from the model, not traced.
 
 ## Corrections
 
+- 2026-12-22: said "Every number in the paper is in the SO₂ application", that the
+  aromatic-side constants "are not in the paper at all" and that anyone quoting
+  such constants "is quoting a later fit, not this paper". Every *table* is in the
+  SO₂ application. The paper gives the aromatic rate constants in figures with
+  numbered axes: k₂ for naphthalene in Fig. 9, and k₁ and k₂ as the intercept and
+  slope of the lines in Figs. 6, 8 and 10.
+- 2026-12-22: said "`OptimumCurve` builds the optimum temperature curve for any rate
+  whose temperature derivative is known". The class takes no rate: it is written for
+  A(T)(1 − α′)/α′^p with eq. (8) as equilibrium, and another rate needs a subclass
+  that overrides `rate` and `dlnr_dT`.
 - 2026-11-03: said "2.85 for first-order-to-equilibrium and 3.80 for Boreskov's
   0.8-power law" and "the latter failing worst in the 525-550 C blocks". The
   Boreskov fits of those two blocks ended on the upper end of a bounded search

@@ -2,7 +2,7 @@
   "page": "C1.3",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -267,6 +267,11 @@
       "value": 2.4732944816584035,
       "rtol": 0.05
     },
+    "discrimination_rms_boreskov_reversible": {
+      "kind": "value",
+      "value": 2.177938569581956,
+      "rtol": 0.05
+    },
     "discrimination_first_order_over_mvk": {
       "kind": "value",
       "value": 2.8221501771113267,
@@ -283,6 +288,13 @@
       "margin": 0.04371805311218429,
       "min_margin": 0.01,
       "note": "block with the largest Boreskov rms; margin: relative gap to the runner-up"
+    },
+    "discrimination_rows_above_boreskov_range": {
+      "kind": "exact",
+      "value": 30,
+      "margin": 0.016666666666666666,
+      "min_margin": 0.01,
+      "note": "unbracketed conversions above the 60 % up to which the paper gives Boreskov's law; margin relative to 60 %"
     },
     "discrimination_fits_at_window_edge": {
       "kind": "exact",
@@ -655,6 +667,13 @@
       "alpha_eq forced to exactly 1 (equilibrium machinery removed)",
       "Boreskov exponent 0.8 read as 0.5"
     ],
+    "discrimination_rms_boreskov_reversible": [
+      "Table 2: 525 C, V = 300 conversion 90.0 read as 80.0",
+      "eq. (8) slope 9880 read as 8880",
+      "retardation term -a' dropped from eq. (14) (first-order form)",
+      "alpha_eq forced to exactly 1 (equilibrium machinery removed)",
+      "Boreskov exponent 0.8 read as 0.5"
+    ],
     "discrimination_first_order_over_mvk": [
       "Table 2: 525 C, V = 300 conversion 90.0 read as 80.0",
       "eq. (8) slope 9880 read as 8880",
@@ -802,6 +821,9 @@
     "discrimination_fits_with_several_stationary_points": [
       "alpha_eq forced to exactly 1 (equilibrium machinery removed)"
     ],
+    "discrimination_rows_above_boreskov_range": [
+      "Boreskov's range read as 45 to 80 %"
+    ],
     "Eapp_kcal_per_mol": [
       "Table 3 '400' read as 300",
       "Table 3 '445 C' read as 455 C",
@@ -868,6 +890,11 @@
     ]
   },
   "rows_nan": {
+    "table2_max_sensitivity_pct": [
+      "Table 2: 325 C, V = 300 k' 0.120 read as 0.102",
+      "eq. (8) slope 9880 read as 8880",
+      "retardation term -a' dropped from eq. (14) (first-order form)"
+    ],
     "neumann_test_mean_dev": [
       "eq. (8) slope 9880 read as 8880",
       "retardation term -a' dropped from eq. (14) (first-order form)"
@@ -894,11 +921,6 @@
       "retardation term -a' dropped from eq. (14) (first-order form)"
     ],
     "bracketed_row_sensitivity_pct": [
-      "eq. (8) slope 9880 read as 8880",
-      "retardation term -a' dropped from eq. (14) (first-order form)"
-    ],
-    "table2_max_sensitivity_pct": [
-      "Table 2: 325 C, V = 300 k' 0.120 read as 0.102",
       "eq. (8) slope 9880 read as 8880",
       "retardation term -a' dropped from eq. (14) (first-order form)"
     ],

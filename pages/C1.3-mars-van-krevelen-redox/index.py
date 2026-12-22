@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Mars-van Krevelen: the redox rate law, read from the paper that derived it"
-# description: "The 1954 origin of redox (Mars-van Krevelen) kinetics prints no rate constant for any aromatic oxidation; its printed numbers are all in the SO2 application. This page transcribes those tables at native resolution, reproduces the authors' own k' columns and their 23:77 converter catalyst split from printed inputs alone, ranks their integrated rate form against two period competitors on the data they reprinted, and proves two printed equations wrong from the paper's own neighbouring equations."
+# description: "The 1954 paper behind redox (Mars-van Krevelen) kinetics gives the rate constants of the aromatic oxidations in figures only; its tables are all in the SO2 application. From its printed numbers the page recomputes the authors' k' columns and their converter catalyst split, 23:77, to within one split-point for an assumed feed. On the SO2 conversions reprinted from Neumann, the integrated rate law with SO3 retardation fits better than a first-order form without it and than Boreskov's power law, which the paper gives for 45 to 60 % conversion only. Two printed equations are contradicted by the paper's own neighbouring equations."
 # categories: [sec:C, struct:S1, tier:T0, data:tier2, phase:gas-solid]
 # date: 2026-08-05
 # ---
@@ -30,15 +30,24 @@
 #
 # $$\dot n_R=\frac{1}{\dfrac{1}{k_1\,p_R}+\dfrac{\beta}{k_2\,p_{\mathrm{O}_2}^{\,n}}}$$
 #
-# cites Mars and van Krevelen (1954). This page is about what that paper actually
-# contains, which turns out to be different from what is usually attributed to
-# it, and about the one complete worked calculation it prints: the design of a
-# two-stage SO$_2$ converter from the redox rate law, ending in a catalyst split
-# the authors state as **23 : 77** against an actual plant's 27 : 73. That
-# calculation is reproduced here end to end from printed inputs alone, twice
-# (adaptive quadrature and a pymrm plug-flow solve), and every printed
-# intermediate on the way (two k$'$ tables, an activation energy, an equilibrium
-# correlation, a gas-composition table) is recomputed and reconciled.
+# cites Mars and van Krevelen (1954).
+#
+# **The paper derives this two-step (redox) rate law for the oxidation of aromatics
+# over vanadium oxide, but gives the aromatic rate constants in figures only; its
+# tables all belong to the oxidation of SO$_2$. From its printed numbers its worked converter
+# design reproduces to within one split-point: with every conversion at its optimum
+# temperature, the converter that takes SO$_2$ to 81 % needs a little less than a quarter
+# of the catalyst that reaches 97 % (the paper: 23 : 77). The feed is assumed, because the
+# paper does not state it; the split changes little over the other printed feeds that can
+# reach 97 %. On the SO$_2$ conversions that the paper reprints from Neumann, the integrated
+# rate law, with its retardation by SO$_3$, fits better than a first-order form without
+# retardation and than Boreskov's power law, which the paper gives for 45 to 60 %
+# conversion only. A good fit supports the rate law and does not prove the mechanism.**
+#
+# The converter calculation is done twice, by adaptive quadrature and by a pymrm
+# plug-flow solve. Every printed intermediate on the way (two k$'$ tables, an
+# activation energy, an equilibrium correlation, a gas-composition table) is
+# recomputed and compared. The numbers are in the Results.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -76,8 +85,8 @@ from IPython.display import Markdown, display
 from scipy.integrate import IntegrationWarning, quad
 from pymrm.checks import observed_orders
 from gallery_utils import Claims, cite_data, load_data, load_meta
-from model import (CAL, PAR, R_GAS, OptimumCurve, OptimumProfileConverter, alpha_eq,
-                   f14, fit_block, fit_kuster, fit_neumann, fit_nu, kprime_pred,
+from model import (CAL, PAR, R_GAS, BoreskovReversible, OptimumCurve, OptimumProfileConverter,
+                   alpha_eq, f14, fit_block, fit_kuster, fit_neumann, fit_nu, kprime_pred,
                    oxygen_from_so2, split_quad)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -120,9 +129,9 @@ def brk_all(row, out, names=None):
 #    exothermic that no fixed bed holds a uniform temperature. Both partial
 #    pressures influence the rate; the two-step redox scheme is proposed and the
 #    composite rate law derived (their eqs. 1-7).
-# 2. **SO$_2$ oxidation**: the same formalism applied to three literature data
-#    sets (Küster 1904, Neumann 1928, Krichevskaya 1947), with the equilibrium
-#    term added and internal diffusion analysed (eqs. 8-16).
+# 2. **SO$_2$ oxidation**: the same formalism applied to four literature data
+#    sets (Küster 1904, Neumann 1928, Krichevskaya 1947, Calderbank 1952), with the
+#    equilibrium term added and internal diffusion analysed (eqs. 8-16).
 # 3. **A technical converter examined**: rate constants derived from plant data
 #    (their Table 3), the optimum temperature curve computed, and the catalyst
 #    split between the two converters calculated and compared with practice.
@@ -130,14 +139,17 @@ def brk_all(row, out, names=None):
 # ### What the paper prints, and what it does not
 #
 # This matters, because the paper is cited far more often than read. **Every
-# number the paper prints is in the SO$_2$ part.** For the aromatic oxidations,
-# the ones the mechanism is named for, the paper prints *figures only* (its
-# Figs. 2-10): no table of rates, and no numeric value of $k_1$, $k_2$ or
-# $\beta$ for any aromatic, at any temperature. The only aromatic-side numbers in
-# prose are the activation energy of the re-oxidation step, **22 kcal/mol**, and
-# the catalyst compositions in two footnotes. Anyone quoting "the Mars-van
-# Krevelen constants" for benzene oxidation is quoting a later fit, not this
-# paper.
+# table in the paper is in the SO$_2$ part.** For the aromatic oxidations, the
+# ones the mechanism is named for, the results are *figures only* (its
+# Figs. 2-10): no table of rates, and no printed value of $k_1$, $k_2$ or
+# $\beta$. The constants can be read from those figures. Fig. 9 plots $k_2$ for
+# naphthalene on a numbered axis, and in Figs. 6, 8 and 10 the intercept and the
+# slope of the straight lines give $k_1$ and $k_2$, for benzene at 337 and
+# 377 °C among others; the axes carry no units. (Fig. 7, for anthracene, shows no
+# ordinate numerals in the scan read here, so only its intercept can be read.)
+# In prose the aromatic part gives the activation energy of the re-oxidation
+# step, **22 kcal/mol**, the ranges of the partial pressures and the catalyst
+# compositions. This page reads no constant from the figures.
 #
 # Two more things commonly attributed to the paper deserve care:
 #
@@ -146,16 +158,16 @@ def brk_all(row, out, names=None):
 #   structure (their Fig. 5, after Byström et al.) and support the redox picture
 #   with colour changes and tetravalent-vanadium analyses from the literature.
 #   The rate-law derivation itself needs only a surface fraction $\theta$ covered
-#   by oxygen; no isotope evidence exists in 1954.
+#   by oxygen.
 # - **The authors themselves disclaim mechanistic proof.** In the printed
 #   discussion, J. M. Smith observes that an adsorption-based three-step mechanism
 #   "leads to a kinetic equation similar to the one proposed", and the authors
 #   reply: *"Naturally, agreement between a kinetic formula and experimental data
 #   is not a proof of the correctness of the assumed reaction mechanism."* The
-#   same reply continues that agreement *"may be held to support the assumed
-#   mechanism"*: the disclaimer is about proof, not support. The famous rate form
-#   is kinetically indistinguishable from other two-step steady-state schemes,
-#   and the origin paper says so on its own last pages.
+#   same reply continues that the agreement *"makes it superfluous to consider
+#   other mechanisms and may be held to support the assumed mechanism"*: the
+#   disclaimer is about proof, and the authors did not take up Smith's point that
+#   another mechanism gives a similar equation.
 #
 # ### Why the SO₂ part carries the page
 #
@@ -369,9 +381,9 @@ print({k: v for k, v in PAR.items()})
 # and the optimum-temperature curve (Fig. 16) are all figure-only. No figure is
 # digitised and no number on this page is read from one. The cost is stated
 # where it bites: the famous rate law's own quantitative fit to the aromatic
-# data is untested here because *the paper prints no table to test it against*,
-# the strongest attribution finding on this page. What remains testable is
-# everything the paper prints as numbers, which is the whole SO$_2$ application.
+# data is untested here, because *the paper prints no table to test it against*
+# and this page digitises no figure. What remains testable is what the paper
+# prints in its tables, all of it in the SO$_2$ application.
 
 # %%
 NAMES = ["mars-vankrevelen-1954-table1-kuster", "mars-vankrevelen-1954-table2-neumann",
@@ -631,6 +643,9 @@ print(f"\nexact integral of (13a) (alpha_eq^2), refitted: s = "
       f"{NEU['neumann_fitted_SO2_pct_power2']:.2f} % SO2; TEST mean |dev| = "
       f"{NEU['neumann_test_mean_dev_power2'] * 100:.2f} %, max = "
       f"{NEU['neumann_test_max_dev_power2'] * 100:.2f} %")
+print(f"The held-out rows lie closer to the exact integral (second power): mean |dev| "
+      f"{NEU['neumann_test_mean_dev_power2'] * 100:.2f} % against "
+      f"{NEU['neumann_test_mean_dev'] * 100:.2f} % for eq. (14) as printed, each with its own fitted s.")
 print(f"The stray factor alpha_eq runs from {NEU['alpha_eq_325C_fitted_gas']:.4f} (325 C) to "
       f"{NEU['alpha_eq_550C_fitted_gas']:.4f} (550 C) over Table 2.")
 
@@ -709,8 +724,8 @@ print("FIT ONLY: with temperature and composition unprinted, both parameters are
 # The honest question for any composite rate law of this flexibility. Within a
 # temperature block Neumann varied only the gas velocity, so composition
 # dependence is invisible; what the data *can* test is the **shape of
-# $\alpha(V_s)$**, exactly where the MvK form differs from its period rivals.
-# Three one-parameter-per-block laws, fitted per block by least squares in
+# $\alpha(V_s)$**, exactly where the MvK form differs from the alternatives below.
+# Four one-parameter-per-block laws, fitted per block by least squares in
 # conversion, with $\alpha_{\mathrm{eq}}$ from the fitted Neumann gas:
 #
 # - **MvK integrated, eq. (14)**: $\alpha_{\mathrm{eq}}\{\ln\frac{1}{1-\alpha'}-\alpha'\}=k/V_s$,
@@ -723,7 +738,17 @@ print("FIT ONLY: with temperature and composition unprinted, both parameters are
 #   (p_{\mathrm{SO}_2}/p_{\mathrm{SO}_3})^{0.8}$, with $p_{\mathrm{O}_2}$
 #   constant within a block, integrated in closed form (an incomplete beta
 #   function) and capped at $\alpha_{\mathrm{eq}}$, since the law has no
-#   equilibrium term.
+#   equilibrium term;
+# - **the same power law with an equilibrium term**, multiplied by
+#   $1 - p_{\mathrm{SO}_3}^2/(K\,p_{\mathrm{SO}_2}^2\,p_{\mathrm{O}_2})$: not in the
+#   paper, added here to measure how much of the misfit that missing term causes.
+#
+# The paper gives Boreskov's law for conversions between 45 and 60 % only (journal
+# page 51). Nearly all rows of Table 2 lie above that (counted below), so the
+# comparison tests its extrapolation. Nor is SO$_3$ retardation a new finding here;
+# the paper starts from it: *"All the kinetic formulae given for this process in
+# literature show that the reaction product SO$_3$ strongly reduces the reaction
+# rate"* (journal page 49).
 #
 # Each $k$ is the root of the analytic derivative of the block's sum of squares,
 # found on a logarithmic scan from a hundredth of the block's smallest velocity
@@ -734,11 +759,12 @@ print("FIT ONLY: with temperature and composition unprinted, both parameters are
 
 # %%
 LAWS = (("mvk", "MvK eq (14)"), ("first_order", "first order to equilibrium"),
-        ("boreskov", "Boreskov 0.8 power law"))
+        ("boreskov", "Boreskov 0.8 power law"),
+        ("boreskov_reversible", "same, equilibrium term added"))
 
 
 def disc_section(t2, s, par=PAR, mvk_law="mvk", aeq_one=False, k_max=None):
-    """Per-block rms (conversion points) of the three laws; ``mvk_law`` replaces the MvK form."""
+    """Per-block rms (conversion points) of the four laws; ``mvk_law`` replaces the MvK form."""
     w = par["x_o2_air"] * (1.0 - s)
     per, edge, multi = {}, [], []
     for law, _ in LAWS:
@@ -746,13 +772,19 @@ def disc_section(t2, s, par=PAR, mvk_law="mvk", aeq_one=False, k_max=None):
         per[law] = []
         for T, blk in t2.groupby("temperature_C"):
             aeq = 1.0 if aeq_one else alpha_eq(T + 273.15, s, w, par)
+            if law == "boreskov_reversible":     # without equilibrium it is the plain law
+                use = "boreskov" if aeq_one else BoreskovReversible(aeq, T + 273.15, s, w, par)
             f = fit_block(blk[blk.bracketed == 0], aeq, use, par, k_max)
             per[law].append(f["rms"])
             edge.append(f["at_edge"])
             multi.append(f["n_stationary"] > 1)
     out = {"discrimination_rms_mvk": float(np.mean(per["mvk"])),
            "discrimination_rms_first_order": float(np.mean(per["first_order"])),
-           "discrimination_rms_boreskov": float(np.mean(per["boreskov"]))}
+           "discrimination_rms_boreskov": float(np.mean(per["boreskov"])),
+           "discrimination_rms_boreskov_reversible": float(np.mean(per["boreskov_reversible"]))}
+    cv = t2.conversion_pct[t2.bracketed == 0]
+    out["discrimination_rows_above_boreskov_range"] = int((cv > par["boreskov_max"]).sum())
+    out["_margin_range"] = float(np.min(np.abs(cv - par["boreskov_max"])) / par["boreskov_max"])
     out["discrimination_first_order_over_mvk"] = (out["discrimination_rms_first_order"]
                                                   / out["discrimination_rms_mvk"])
     out["discrimination_boreskov_over_mvk"] = (out["discrimination_rms_boreskov"]
@@ -773,12 +805,17 @@ for law, lab in LAWS:
     print(f"{lab:28s}: per-block rms = {np.round(DISC['_per'][law], 2).tolist()} "
           f"(conversion points), mean {np.mean(DISC['_per'][law]):.2f}")
 for k in ("discrimination_rms_mvk", "discrimination_rms_first_order",
-          "discrimination_rms_boreskov", "discrimination_first_order_over_mvk",
+          "discrimination_rms_boreskov", "discrimination_rms_boreskov_reversible",
+          "discrimination_first_order_over_mvk",
           "discrimination_boreskov_over_mvk"):
     claims.value(k, DISC[k])
 claims.exact("discrimination_boreskov_worst_block_C", DISC["discrimination_boreskov_worst_block_C"],
              margin=DISC["_margin_worst"], min_margin=0.01,
              note="block with the largest Boreskov rms; margin: relative gap to the runner-up")
+claims.exact("discrimination_rows_above_boreskov_range",
+             DISC["discrimination_rows_above_boreskov_range"], margin=DISC["_margin_range"],
+             min_margin=0.01, note="unbracketed conversions above the 60 % up to which the paper "
+                                   "gives Boreskov's law; margin relative to 60 %")
 claims.exact("discrimination_fits_at_window_edge", DISC["discrimination_fits_at_window_edge"],
              note="fits whose sum of squares still falls at the end of the k window")
 claims.exact("discrimination_fits_with_several_stationary_points",
@@ -790,10 +827,15 @@ display(Markdown(
     f"{DISC['discrimination_rms_boreskov']:.2f} (a factor "
     f"{DISC['discrimination_boreskov_over_mvk']:.1f}) and first order to equilibrium, the same "
     f"law without the retardation term, at {DISC['discrimination_rms_first_order']:.2f} (a factor "
-    f"{DISC['discrimination_first_order_over_mvk']:.1f}). The retardation term earns its place. "
+    f"{DISC['discrimination_first_order_over_mvk']:.1f}). The paper starts from SO$_3$ "
+    "retardation, and the fit confirms it on these data. "
+    f"{DISC['discrimination_rows_above_boreskov_range']} of the {claims['discrimination_rows']} rows "
+    "lie above the 45 to 60 % conversion for which the paper gives Boreskov's law, so its misfit "
+    "is that of an extrapolation, and part of it is the missing equilibrium term: with that term "
+    f"the rms is {DISC['discrimination_rms_boreskov_reversible']:.2f}, still above the MvK form. "
     f"Boreskov's law fails worst in the {DISC['discrimination_boreskov_worst_block_C']} °C block. "
     f"{DISC['discrimination_fits_at_window_edge']} of the "
-    f"{3 * len(DISC['_temps'])} fits ends at the edge of its window and "
+    f"{len(LAWS) * len(DISC['_temps'])} fits ends at the edge of its window and "
     f"{DISC['discrimination_fits_with_several_stationary_points']} has more than one stationary "
     "point: every rate constant is the one interior minimum of its block's sum of squares."))
 
@@ -1079,24 +1121,28 @@ display(Markdown(f"""Read against the paper:
    by two integration routes {GAP:.2f} split-points apart on {N_PAGE} cells. Nothing was
    fitted anywhere in that chain. The actual plant's 27 : 73 then sits
    {DES['plant_minus_split_points']:.1f} points from the optimum, which is the paper's own
-   point: "the distribution of the catalyst is rather impervious to the temperature
-   distribution."
+   point: "Of course, the significance of this agreement should not be overestimated. It may
+   be concluded, however, that the distribution of the catalyst is rather impervious to the
+   temperature distribution."
 2. **The printed intermediates hold up.** E$_{{\\mathrm{{app}}}}$ =
    {DES['Eapp_kcal_per_mol']:.2f} kcal/mol against "about 9"; the van 't Hoff slope of
    eq. (8) gives {VH['vantHoff_dH_kcal_per_mol_SO3']:.1f} kcal/mol against the printed 23; the
    k$'$ columns of both tables are reproduced to a few per cent, with the held-out
    475-550 °C blocks at {NEU['neumann_test_mean_dev'] * 100:.1f} % mean using eq. (14)
    exactly as printed.
-3. **The rate law earns its shape on the reprinted data.** Equal-parameter
+3. **The integrated rate law fits the reprinted data best of the forms compared.** Equal-parameter
    discrimination puts eq. (14) at {DISC['discrimination_rms_mvk']:.2f} conversion-points
    rms against {DISC['discrimination_rms_boreskov']:.2f} for Boreskov's 0.8-power law and
-   {DISC['discrimination_rms_first_order']:.2f} for first order to equilibrium: the
-   retardation term is doing measurable work.
-4. **Four printed defects found**, all provable from the paper itself: eq. (16)'s
+   {DISC['discrimination_rms_first_order']:.2f} for first order to equilibrium.
+   {DISC['discrimination_rows_above_boreskov_range']} of the {claims['discrimination_rows']} rows
+   lie above the conversions for which the paper gives Boreskov's law; with an equilibrium term
+   that law reaches {DISC['discrimination_rms_boreskov_reversible']:.2f}. The paper starts from
+   SO$_3$ retardation; the fit confirms it on these data.
+4. **Three printed defects found**, all provable from the paper itself: eq. (16)'s
    sign-inverted RHS; the $\\alpha_{{\\mathrm{{eq}}}}$-power mismatch between (13a) and
-   (14); the 425 °C k$'$ average (0.315 printed, {float(KAVG['_425'][1]):.3f} computed, and
-   0.315 is the mean of the block's first three rows); and Table 4's unstated
-   stoichiometry settled as pyrite-roaster gas ($\\nu$ = {T4['table4_nu_bestfit']:.3f} fitted
+   (14); and the 425 °C k$'$ average (0.315 printed, {float(KAVG['_425'][1]):.3f} computed, and
+   0.315 is the mean of the block's first three rows). Separately, Table 4's gas pairs, whose
+   origin the paper does not state, fit pyrite-roaster gas ($\\nu$ = {T4['table4_nu_bestfit']:.3f} fitted
    against 11/8 = 1.375, with sulphur burning excluded at {T4['table4_sulphur_over_pyrite']:.0f}
    times the rms).
 5. **The one bracketed k$'$ is an outlier, not the row eq. (14) amplifies most**:
@@ -1201,6 +1247,7 @@ neu_disc(_lab, aeq_one=True)
 brk_all(_lab, kuster_section(t1, aeq_one=True))
 _d = disc_section(t2, s_fit, P(boreskov_power=0.5))
 brk_all("Boreskov exponent 0.8 read as 0.5", _d)
+brk_all("Boreskov's range read as 45 to 80 %", disc_section(t2, s_fit, P(boreskov_max=80.0)))
 brk_all("rate-constant window ending at k = 3000", disc_section(t2, s_fit, k_max=3000.0))
 design_row("Table 3 '400' read as 300", slip(t3, "kstar_group_atm_per_hr", 300.0,
                                              temperature_C=570), pymrm=True)
@@ -1282,11 +1329,10 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 #
 # Beyond reproduction, the page contributes the audit: the two printed-equation
 # defects proved from neighbouring equations, the 425 °C average slip, the
-# pyrite-gas identification, the equal-parameter discrimination showing the
-# retardation term measurably earns its place in the reprinted data, the
-# bracketed k$'$ shown to be an outlier rather than an amplified row, and the
-# demonstration that the famous aromatic-side constants are not in the paper at
-# all.
+# pyrite-gas identification, the equal-parameter discrimination that confirms the
+# SO$_3$ retardation on the reprinted data, the bracketed k$'$ shown to be an outlier
+# rather than an amplified row, and the finding that the paper gives the
+# aromatic-side constants in figures only, with no table and no printed value.
 
 # %% [markdown]
 # ## Reuse
@@ -1303,10 +1349,11 @@ print(f"\n{len(BREAK)} rows; {len(_caught)} of {len(claims.metrics)} claims are 
 # - **The converter class** `OptimumProfileConverter` is the `C2.1` plug-flow
 #   pattern with a single conversion field; substitute any $r(\alpha)$, or promote
 #   $T$ to a second field for adiabatic staging. `OptimumCurve` builds the
-#   optimum temperature curve for any rate whose temperature derivative is known.
+#   optimum temperature curve for the rate $A(T)(1-\alpha')/\alpha'^p$ with eq. (8) as
+#   equilibrium; for another rate, subclass it and override `rate` and `dlnr_dT`.
 # - **Citing this paper**: it supports the two-step redox *rate form*, the SO$_2$
-#   application, and the converter design method. It does **not** supply rate
-#   constants for aromatic oxidations (figures only), and it explicitly
+#   application, and the converter design method. It gives the rate constants of the
+#   aromatic oxidations in figures only, without units on the axes, and it explicitly
 #   disclaims mechanistic proof; quote the authors' own reply to J. M. Smith
 #   when tempted to write "the MvK mechanism was demonstrated in 1954".
 # - Related pages: `C2.1` (LHHW-family kinetics in the same plug-flow pattern),

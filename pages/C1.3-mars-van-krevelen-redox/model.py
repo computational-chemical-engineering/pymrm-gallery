@@ -19,10 +19,11 @@ f14
 fit_neumann, fit_kuster
     The scale (and SO2 fraction, or alpha_eq) that reproduce the authors' k'
     columns, scanned over the whole physical window and refined.
-conversion, fit_block
-    Conversion against ``k/V`` for the three equal-parameter rate laws, and
-    the one rate constant per temperature block from a root of the analytic
-    derivative of the sum of squares.
+conversion, BoreskovReversible, fit_block
+    Conversion against ``k/V`` for the equal-parameter rate laws (Boreskov's
+    law also with an equilibrium term), and the one rate constant per
+    temperature block from a root of the analytic derivative of the sum of
+    squares.
 oxygen_from_so2, fit_nu
     Burner-gas O2 from SO2 for a stoichiometry ``nu`` (linear in ``nu``), and
     the closed-form least-squares ``nu``.
@@ -51,7 +52,7 @@ from pymrm import (NumJac, compute_boundary_values, construct_convflux_upwind,
 from pymrm.checks import find_roots, residual_check
 
 __all__ = ["R_GAS", "CAL", "PAR", "k_eq", "alpha_eq", "f14", "kprime_pred", "fit_neumann",
-           "fit_kuster", "conversion", "fit_block", "oxygen_from_so2", "fit_nu",
+           "fit_kuster", "conversion", "BoreskovReversible", "fit_block", "oxygen_from_so2", "fit_nu",
            "OptimumCurve", "split_quad", "OptimumProfileConverter", "one_root"]
 
 R_GAS = 8.314     # J/(mol K)
@@ -69,6 +70,7 @@ PAR = {
     "T_hi": 1400.0,
     "T_cap": None,         # K, an optional ceiling on the optimum curve
     "boreskov_power": 0.8,  # Boreskov-Sokolova (p_SO2 / p_SO3)^0.8, journal page 51
+    "boreskov_max": 60.0,   # %, upper end of the conversions the paper gives that law for
 }
 
 
@@ -207,7 +209,7 @@ def fit_kuster(rows, power=1, retard=True, aeq_one=False, n_scan=400):
 def conversion(y, aeq, law, par=PAR):
     """Conversion and its derivative in ``y = k/V`` for one of three rate laws.
 
-    ``law``: ``"mvk"`` eq. (14) as printed, ``aeq {ln 1/(1-a') - a'} = y``
+    ``law``: a callable ``law(y)`` that returns both, or ``"mvk"`` eq. (14) as printed, ``aeq {ln 1/(1-a') - a'} = y``
     (closed form through the Lambert W function); ``"first_order"``,
     ``aeq ln 1/(1-a') = y``; ``"boreskov"``, ``d alpha/dt = k ((1-alpha)/alpha)^0.8``
     (an incomplete beta function), capped at alpha_eq since the law has no
@@ -219,6 +221,8 @@ def conversion(y, aeq, law, par=PAR):
         ``alpha`` and ``d alpha / d y``.
     """
     y = np.asarray(y, dtype=float)
+    if callable(law):
+        return law(y)
     if law == "mvk":
         # 1 - a' = q with q - ln q = 1 + y/aeq, so -q = W0(-exp(-1 - y/aeq))
         q = -np.real(lambertw(-np.exp(-1.0 - y / aeq), 0))
@@ -238,13 +242,66 @@ def conversion(y, aeq, law, par=PAR):
     raise ValueError(f"unknown rate law {law!r}")
 
 
+class BoreskovReversible:
+    """Boreskov-Sokolova's law with an equilibrium term, integrated at constant p_O2.
+
+    ``d alpha/dt = k ((1 - alpha)/alpha)^0.8 (1 - p_SO3^2 / (K p_SO2^2 p_O2))``. With
+    ``alpha = alpha_eq (1 - exp(-x^2))`` the integrand of ``G(alpha) = int d alpha / g``
+    is smooth in ``x`` at the inlet and at equilibrium; ``G`` is the antiderivative of
+    its cubic spline, inverted by Newton steps from a table look-up. An instance is
+    a ``law`` of :func:`conversion` and :func:`fit_block`.
+
+    Parameters
+    ----------
+    aeq : float
+        Equilibrium conversion of the feed at ``T``.
+    T : float
+        Temperature (K).
+    s, w : float
+        Feed mole fractions of SO2 and O2.
+    """
+
+    def __init__(self, aeq, T, s, w, par=PAR, n=801):
+        self.aeq, self.s, self.w, self.p = aeq, s, w, par["boreskov_power"]
+        self.K = k_eq(T, par)
+        self.x = np.linspace(0.0, 4.0, n)      # exp(-16): 1e-7 of alpha_eq short of equilibrium
+        slope = np.zeros(n)
+        slope[1:] = self._dG_dx(self.x[1:])
+        self.dG = CubicSpline(self.x, slope)
+        self.G = self.dG.antiderivative()
+        self.G_nodes = self.G(self.x)
+        self.y_max = float(self.G_nodes[-1])    # k/V beyond which alpha is alpha_eq
+
+    def rate(self, alpha):
+        """Rate over ``k``: the power law times one minus the approach to equilibrium."""
+        s, w = self.s, self.w
+        approach = ((alpha / (1.0 - alpha)) ** 2 * (1.0 - s * alpha / 2.0)
+                    / ((w - s * alpha / 2.0) * self.K))
+        return ((1.0 - alpha) / alpha) ** self.p * (1.0 - approach)
+
+    def _dG_dx(self, x):
+        alpha = -self.aeq * np.expm1(-x * x)
+        return 2.0 * x * self.aeq * np.exp(-x * x) / self.rate(alpha)
+
+    def __call__(self, y):
+        """Conversion and ``d alpha / d y`` at ``y = k/V``; alpha_eq beyond the table."""
+        y = np.asarray(y, dtype=float)
+        x = np.interp(y, self.G_nodes, self.x)
+        inside = y < self.G_nodes[-1]
+        for _ in range(4):
+            x = np.where(inside, np.clip(x - (self.G(x) - y) / np.maximum(self.dG(x), 1e-300),
+                                         1e-6, self.x[-1]), x)
+        alpha = -self.aeq * np.expm1(-x * x)
+        return np.where(inside, alpha, self.aeq), np.where(inside, self.rate(alpha), 0.0)
+
+
 def fit_block(rows, aeq, law, par=PAR, k_max=None):
     """One rate constant ``k`` for a temperature block, least squares in conversion points.
 
     ``k`` is the root of the analytic derivative of the sum of squares, on a
     logarithmic scan from a hundredth of the smallest to thirty times the
-    largest velocity (for Boreskov's law, up to where every row is capped), or
-    up to ``k_max``.
+    largest velocity (for both forms of Boreskov's law, up to where every row
+    is at alpha_eq), or up to ``k_max``.
 
     Returns
     -------
@@ -267,6 +324,8 @@ def fit_block(rows, aeq, law, par=PAR, k_max=None):
     if law == "boreskov":
         p = par["boreskov_power"]
         hi = min(hi, V.max() * beta_fn(1 + p, 1 - p) * betainc(1 + p, 1 - p, aeq) * (1 - 1e-9))
+    elif callable(law):
+        hi = min(hi, V.max() * law.y_max * (1 - 1e-9))
     if k_max is not None:
         hi = min(hi, k_max)
     if dsse(hi) < 0.0:
