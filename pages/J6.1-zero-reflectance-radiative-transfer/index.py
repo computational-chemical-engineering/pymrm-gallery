@@ -94,7 +94,7 @@ def say(text):
 # ## Background
 #
 # A photocatalytic reaction starts when a TiO2 particle absorbs a photon, so the local volumetric rate of energy
-# absorption (LVREA; the later literature also writes LVRPA, for photons) is the source term of every rate
+# absorption (LVREA, as both papers write it) is the source term of the rate
 # equation. In clear liquids it follows from Lambert-Beer. In a slurry a photon that meets a particle can also be
 # scattered: "When scattering is present the well-known Lambert–Beer equation does not apply" (CA p. 173).
 #
@@ -218,7 +218,7 @@ for m in (8, 9, 10):
 # The bead sizes and slopes of BR are printed (tier 2). Four sets are DIGITISED (tier 4), each with a provenance sidecar that gives its
 # reading error (printed below for Fig. 9): CA's coefficients (Fig. 9), BR's transmission points for TiO2 (Fig. 3) and glass beads
 # (Figs. 4 and 6, drawn for context), and two plateau values of CA's Fig. 27. A fifth file holds two points on each of two lines drawn in
-# BR's Fig. 3. **R1 and R2 below use printed numbers; R3 to R7 rest on digitised points.** CA reproduce Fig. 9 from Cabrera et al. (1996), which was
+# BR's Fig. 3. **R1 and R2 below use printed numbers, except the slopes read from the lines of BR's Fig. 3 in the last paragraph of R1; R3 to R7 rest on digitised points.** CA reproduce Fig. 9 from Cabrera et al. (1996), which was
 # not consulted.
 #
 # The check values are computed by an independent script (the integral equation above and an integral for the plateau), not by the page.
@@ -281,8 +281,8 @@ assert B["c15_roots_m8"] == B["c15_roots_m9"] == 1, "stop rule: one crossing exp
 say("**A straight transmission line fixes the extinction coefficient; it does not fix the absorbed fraction.** With the absorption and scattering "
     "coefficients that Cassano and Alfano draw for P25 (DIGITISED) and the isotropic scattering they select, a thick slab without reflecting walls "
     "absorbs <<p25_m9_diff:.0%>> to <<p25_m8_diff:.0%>> of diffuse light and <<p25_m9_col:.0%>> to <<p25_m8_col:.0%>> of a beam at markers 8 and 9 of their "
-    "Fig. 9, the two around the lamp peak; the zero-reflectance model says all of it. This range belongs to CA's coefficients, which were obtained together with "
-    "isotropic scattering; refitted to the same two measurements with a forward-peaked phase function (mean cosine 0.5, nobody's data) it would be "
+    "Fig. 9, the two around the lamp peak; the zero-reflectance model says all of it. This range belongs to CA's coefficients. Their procedure fits the scattering coefficient with an assumed phase function and ends with the isotropic one as the best "
+    "(pp. 177, 178); the caption of Fig. 9 does not name the one behind its values. Refitted so that the extinction and the calculated forward light through a cell are kept, with a forward-peaked phase function (mean cosine 0.5, nobody's data) it would be "
     "<<refit_lo:.0%>> to <<refit_hi:.0%>>. In this model a higher loading brings the slab closer to the plateau; "
     "it does not raise the plateau, whose height is set by the absorption share of the extinction and by the phase function. "
     "Over <<#pairs:d>> powder-marker pairs the highest plateau is <<c10_max:.0%>>, for isotropic scattering.\n\n"
@@ -329,7 +329,7 @@ say("**Against the forward-peaked line with the coefficients kept, a refit moves
     "| optical thickness of the cell | mean cosine 0.5: smallest to largest | Eq. 14: smallest to largest |\n|---|---|---|\n"
     + "".join(_cell.format(t=t, j=j, e=_eq14(j)) for j, t in enumerate(C0.refit_cells, 1)) +
     "\nEq. 14 sends less light forward than isotropic scattering. In a cell thinner than <<refit_eq14_from_m8:.2f>> (marker 8) or <<refit_eq14_from_m9:.2f>> (marker 9) even a powder that absorbs nothing "
-    "would pass less light than the measurement, so no $\\kappa^* \\ge 0$ exists there. What survives every case is the first sentence of the message: a transmission line fixes the extinction coefficient, not the absorbed fraction.")
+    "would pass less light than the measurement, so no $\\kappa^* \\ge 0$ exists there. What survives every case that has a solution is the first sentence of the message: a transmission line fixes the extinction coefficient, not the absorbed fraction.")
 
 # %% [markdown]
 # ### R1. The zero-reflectance arithmetic
@@ -436,7 +436,7 @@ for a in ax:
 plt.tight_layout(); plt.show()
 
 # %% [markdown]
-# ### R4. The plateau of every powder-marker pair, and why Aldrich beats P25
+# ### R4. The plateau of the powder-marker pairs, and what separates Aldrich and P25
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.7), sharey=True)
@@ -467,7 +467,7 @@ say("With isotropic scattering the highest plateau is <<c10_diff:.3f>> (diffuse)
 # %%
 say("**Neither $\\beta$ nor $\\kappa$ belongs in the exponential.** Deep in the slab the light decays as $e^{-kx}$. Over the <<#pairs:d>> pairs $k$ is at most <<c13_k:.2f>> $\\beta$, and $\\kappa$ is at most "
     "<<c13_share_over_k:.2f>> $k$. Putting $\\kappa$ in the exponential, $A = 1-e^{-\\kappa L}$, errs both ways for a beam on P25 at marker 9: <<c14_low:+.0%>> at 0.1 g/L "
-    "and <<c14_high:+.0%>> at 0.5 g/L. It leaves out the longer path of scattered light, which makes it too low, and the reflected light, which makes it too high.\n\n"
+    "and <<c14_high:+.0%>> at 0.5 g/L. It leaves out the longer path of scattered light, which would make it too low, and the reflected light, which would make it too high.\n\n"
     "**\"4.6\".** BR's critical loading makes the slab 4.6 extinction lengths thick, for 1 % loss at the rear. With CA's scattering a beam loses <<c11_m8:.0%>> (marker 8) and <<c11_m9:.0%>> (marker 9) there. "
     "A 1 % rear loss needs $t_0$ = <<tau1_m8:.1f>> and <<tau1_m9:.1f>>, which is <<c12_m8:.2f>> and <<c12_m9:.2f>> times ln 100. That is the light in all forward directions; the unscattered beam itself is down to 1 % at 4.6.\n\n"
     "**The ZRM bounds the total, not the local rate.** A photon must meet a particle before it is absorbed, so at equal extinction the ZRM cannot give less total absorption than the RTE; "
@@ -525,7 +525,7 @@ plt.tight_layout(); plt.show()
 say("**The two P25 suspensions differ, on the numbers drawn and printed.** If BR's detector saw a narrow beam, as they describe, their slope of -35 m³/kg is an extinction coefficient of <<beta_br:.0f>> cm²/g. "
     "CA's $\\beta^*$ of P25 at 366 nm is <<c19_A:.1f>>, <<c19_B:.1f>> or <<c19_C:.1f>> times that (readings A, B, C). BR do not print the detector's acceptance angle, so take the other extreme: a detector that collects the whole forward "
     "hemisphere, and no absorption at all. With isotropic scattering, BR's <<c18_points:d>> points with $C \\ge 0.02$ kg/m³ then allow $\\sigma^*$ up to <<c18_sigma:.0f>> cm²/g, "
-    "<<c18_ratio:.2f>> of CA's " + f"{B['c18_ref']:.0f}" + " at marker 11 (<<c18_corner:.2f>> with every reading error pushed the other way); with CA's Eq. 14 it is <<alt_c18_ratio:.2f>>, with the forward-peaked function (CHOSEN, mean cosine 0.5) <<fwd_c18_ratio:.2f>>. "
+    "<<c18_ratio:.2f>> of CA's " + f"{B['c18_ref']:.0f}" + " at marker 11 in reading A (<<c18_corner:.2f>> with every reading error pushed the other way); with CA's Eq. 14 it is <<alt_c18_ratio:.2f>>, with the forward-peaked function (CHOSEN, mean cosine 0.5) <<fwd_c18_ratio:.2f>>. "
     "The bound needs scattering that is not strongly forward: the ratio passes 0.5 at a mean cosine of <<c18_flip_half:.2f>> and 1 at <<c18_flip_one:.2f>> (<<c18_flip_one_corner:.2f>> with the reading errors). "
     "The hemisphere reading also needs a $\\sigma^*$ that rises from <<c18_sigma:.0f>> to <<c18_sigma_max:.0f>> cm²/g over the points, while a narrow beam needs nearly one coefficient: "
     "$-\\ln(G_L/G_0)/C$ is <<narrow_min:.0f>> to <<narrow_max:.0f>> m³/kg over the same points. The page names no cause for the difference.\n\n"
@@ -547,7 +547,7 @@ for c, rules in M.VERDICTS.items():
 FAILED = ", ".join(c for c, h in B["fwd_verdicts"].items() if not h)
 say("With CA's Eq. 14, <<alt_held:d>> of <<#verdicts:d>> verdicts that depend on scattering hold. With the CHOSEN forward-peaked function <<fwd_held:d>> of <<#verdicts:d>> hold; it fails " + FAILED + ". The two limits on the "
     "plateau are the fragile ones: the headline cases reach <<#limit:.2f>> at a mean cosine of <<c9_flip:.2f>>, and the highest of the <<#pairs:d>> pairs reaches 0.75 at <<c10_flip:.2f>>. "
-    "So, with the coefficients of Fig. 9 kept, the ranges of the message need nearly isotropic or backward scattering; the statement that a transmission line does not fix the absorbed fraction does not.")
+    "So, with the coefficients of Fig. 9 kept, the ranges of the message need nearly isotropic or backward scattering in the forward-peaked family tried; the statement that a transmission line does not fix the absorbed fraction does not.")
 
 # %% [markdown]
 # ## Validation
@@ -568,7 +568,7 @@ say("- **Depth.** The extrapolated finite volumes agree with the modes in $A$ an
     "expected of upwind transport; against the modes it is <<c6_exact_min:.3f>> to <<c6_exact_max:.3f>>. The transmission at 0.5 g/L is not yet asymptotic on these grids (order <<order_T_last:.2f>>), so it is taken from the modes.\n"
     "- **Directions.** 8 against 16 per half range changes $A$ and $R$ by less than 1e-5 (here " + f"{B['c7_gap']:.1e}" + ").\n"
     "- **No scattering.** The finite volumes return $1-e^{-t_0}$ and $1-2E_3(t_0)$ to better than 1e-6 (here " + f"{B['c8_gap']:.1e}" + ") at $t_0$ = 1 and 5: the ZRM is the limit of the RTE for black particles.\n"
-    "- **Independent route.** The check table: integral equation, no directions, no pymrm; it includes the slab, the plateaus, the 1 % thickness, the crossing and the limit without absorption.\n"
+    "- **Independent route.** The check table: integral equation, no directions, no pymrm; it includes the slab, the plateaus, the 1 % thickness, the crossing of the local rates and the limit without absorption.\n"
     "- **Limit without absorption.** Extrapolating to zero share, instead of using the share of $10^{-8}$ itself, removes a relative gap of <<limit_gap:.1e>> from the check value that is most sensitive to it.\n"
     "- **Decay constant.** The eigenvalue and the root of the transcendental equation agree to better than 1e-9 over the <<#pairs:d>> pairs.\n"
     "- **Other phase functions.** The modes with Eq. 14 and with the forward-peaked function against photon tracking, which uses neither directions nor an averaged phase function: the largest deviation in <<#tracked:d>> cases is below 4 standard errors (here "
@@ -579,7 +579,7 @@ say("- **Depth.** The extrapolated finite volumes agree with the modes in $A$ an
 # %% [markdown]
 # ### Claims and the break table
 #
-# Every number above is registered, each with a defect or a competing reading that makes its own check fail.
+# Every number above is registered, each but the photon balance (an identity) with a defect or a competing reading that makes its own check fail.
 
 # %%
 CH = "chosen"

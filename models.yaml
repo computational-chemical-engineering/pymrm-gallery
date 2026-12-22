@@ -8692,7 +8692,7 @@ models:
       container: "Catalysis Today 58, 167-197"
       doi: 10.1016/S0920-5861(00)00251-0
       note: >
-        Source of the radiative transfer equation (Eqs. 32, 33) and of the coefficients of Fig. 9.
+        Source of the radiative transfer equation (Eqs. 32, 33) and the review in which the coefficients of Fig. 9 are read; Fig. 9 is reproduced there from Cabrera et al. (1996), not consulted.
     pymrm_api: [construct_convflux_upwind, construct_div, construct_grad, construct_coefficient_matrix,
                 checks.observed_orders, checks.find_roots]
     data: {tier: 2, method: table, status: partial, note: "bead sizes and slopes printed; the optical coefficients and the transmission points are digitised (tier 4), and the headline rests on them"}
