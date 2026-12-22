@@ -1,0 +1,848 @@
+{
+  "page": "C2.2",
+  "format": 2,
+  "env": {
+    "pymrm": "3.4.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "openblas_coretype": "Haswell",
+    "threads": "1"
+  },
+  "metrics": {
+    "fig5_RF_max_rel_dev": {
+      "kind": "bound",
+      "value": 0.03834092855076621,
+      "max": 0.08,
+      "basis": "chosen",
+      "note": "C1: Table 2 against DIGITISED Fig. 5, k > 400"
+    },
+    "fig5_SF_max_rel_dev": {
+      "kind": "bound",
+      "value": 0.056030813797001144,
+      "max": 0.08,
+      "basis": "chosen",
+      "note": "C1: the same for the shift"
+    },
+    "ER_NN_over_YY": {
+      "kind": "bound",
+      "value": 0.48597734517525526,
+      "min": 0.45,
+      "max": 0.55,
+      "basis": "chosen",
+      "note": "C2: 'approximately half', DIGITISED Fig. 6"
+    },
+    "ES_NN_over_YY": {
+      "kind": "bound",
+      "value": 0.4879071805895639,
+      "min": 0.45,
+      "max": 0.55,
+      "basis": "chosen",
+      "note": "C2: the same for the shift"
+    },
+    "fig3_abscissa_max_gap_pct": {
+      "kind": "bound",
+      "value": 0.6619999999999955,
+      "max": 1.0,
+      "basis": "chosen",
+      "note": "C3: DIGITISED Fig. 3 against Table 1 completed, % absolute"
+    },
+    "c4_min": {
+      "kind": "bound",
+      "value": 14.357184869954153,
+      "min": 10.0,
+      "basis": "chosen",
+      "note": "C4: approach to RF equilibrium, runs 2 to 5, lowest corner, K"
+    },
+    "c4_max": {
+      "kind": "bound",
+      "value": 23.43316609879662,
+      "max": 25.0,
+      "basis": "chosen",
+      "note": "C4: the same, highest corner, K"
+    },
+    "c4_run1": {
+      "kind": "bound",
+      "value": 292.64451769157324,
+      "min": 280.0,
+      "basis": "chosen",
+      "note": "C4: run 1, lowest corner, K"
+    },
+    "c5_min": {
+      "kind": "bound",
+      "value": 0.8715955823546537,
+      "min": 0.85,
+      "basis": "chosen",
+      "note": "C5: Q/K of the shift, runs 2 to 5, lowest corner"
+    },
+    "c5_max": {
+      "kind": "bound",
+      "value": 1.2283015051090111,
+      "max": 1.25,
+      "basis": "chosen",
+      "note": "C5: the same, highest corner"
+    },
+    "c5_run1": {
+      "kind": "bound",
+      "value": 0.07435394258287752,
+      "max": 0.1,
+      "basis": "chosen",
+      "note": "C5: run 1, highest corner"
+    },
+    "c5_run2_min": {
+      "kind": "bound",
+      "value": 1.1945637723484772,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "run 2 past shift equilibrium in every corner"
+    },
+    "eta_from_13p5": {
+      "kind": "bound",
+      "value": 0.056229201996626635,
+      "min": 0.05,
+      "max": 0.065,
+      "basis": "chosen",
+      "note": "C6: the range of the abstract; DIGITISED Fig. 6"
+    },
+    "c7_YY_rms": {
+      "kind": "bound",
+      "value": 0.1102473606405092,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "C7: constant eta 0.054 on DIGITISED Fig. 11, % CH4"
+    },
+    "fig11_NN_rms_pct": {
+      "kind": "bound",
+      "value": 0.10419401557917171,
+      "max": 0.2,
+      "basis": "chosen",
+      "note": "C7: NN on DIGITISED Fig. 11, % CH4"
+    },
+    "fig11_best_eta": {
+      "kind": "value",
+      "value": 0.05157173583479795,
+      "rtol": 0.001
+    },
+    "dTap_2bar_rms_K": {
+      "kind": "bound",
+      "value": 1.2473310142073395,
+      "max": 2.5,
+      "basis": "chosen",
+      "note": "C8: DIGITISED Figs. 7 to 10, 2 bar, SVo >= 5,000, K"
+    },
+    "dTap_2bar_max_K": {
+      "kind": "bound",
+      "value": 3.2872241932289086,
+      "max": 5.0,
+      "basis": "chosen",
+      "note": "C8: the same, largest, K"
+    },
+    "dTap_2bar_eta_min": {
+      "kind": "bound",
+      "value": 0.05210144365469267,
+      "min": 0.05,
+      "basis": "chosen",
+      "note": "C8: eta needed per point, lowest"
+    },
+    "dTap_2bar_eta_max": {
+      "kind": "bound",
+      "value": 0.05497043112302577,
+      "max": 0.058,
+      "basis": "chosen",
+      "note": "C8: eta needed per point, highest"
+    },
+    "excess_volume_pct_eta0.054": {
+      "kind": "bound",
+      "value": 12.178026722889323,
+      "min": 10.9,
+      "max": 12.9,
+      "basis": "chosen",
+      "note": "C9: printed 11.9 %, within 1.0"
+    },
+    "eta_for_11p9_pct": {
+      "kind": "value",
+      "value": 0.05303663225943699,
+      "rtol": 0.001
+    },
+    "c10_min": {
+      "kind": "bound",
+      "value": 10.0251475326156,
+      "min": 8.0,
+      "basis": "chosen",
+      "note": "C10: eta at the inlet over eta at the outlet, smallest of Lam 20, 500 and T^0.5, T^1.75"
+    },
+    "c10_max": {
+      "kind": "value",
+      "value": 36.44343944489661,
+      "rtol": 0.001
+    },
+    "c11_min": {
+      "kind": "bound",
+      "value": 0.5235771698808587,
+      "min": 0.4,
+      "basis": "chosen",
+      "note": "C11: pellet to the YY curve, best Lam, smallest of three sets, % CH4"
+    },
+    "c12_max": {
+      "kind": "bound",
+      "value": 0.19290984399218142,
+      "max": 0.25,
+      "basis": "chosen",
+      "note": "C12: pellet to the NN curve, best Lam, largest of three sets, % CH4"
+    },
+    "family_best_ED_kJ": {
+      "kind": "bound",
+      "value": 96.68066960081181,
+      "min": 80.0,
+      "max": 115.0,
+      "basis": "chosen",
+      "note": "C13: E_D whose pellet gives the YY curve, kJ/mol; E_R is 106.87"
+    },
+    "family_best_rms_YY": {
+      "kind": "value",
+      "value": 0.0673375772433545,
+      "rtol": 0.001
+    },
+    "family_ED_equal_ends_kJ": {
+      "kind": "value",
+      "value": 101.30194613580365,
+      "rtol": 0.001
+    },
+    "c14_at20": {
+      "kind": "bound",
+      "value": -12.561427196876613,
+      "max": 0.0,
+      "basis": "chosen",
+      "note": "C14: extra volume at Lam 20, both T powers, %"
+    },
+    "c14_at500": {
+      "kind": "bound",
+      "value": 19.822984453432333,
+      "min": 15.0,
+      "basis": "chosen",
+      "note": "C14: extra volume at Lam 500, both T powers, %"
+    },
+    "c14_roots": {
+      "kind": "exact",
+      "value": 1,
+      "note": "C14: changes of sign for Lam from 20 to 500 1/h, each T power"
+    },
+    "run1_CO2_all_pellet_min": {
+      "kind": "bound",
+      "value": 3.0357030107664955,
+      "min": 2.2,
+      "basis": "chosen",
+      "note": "C15: one run, one CO2 analysis (1.10 %); 7 shapes, 3 sets"
+    },
+    "run1_CO2_all_const_max": {
+      "kind": "bound",
+      "value": 1.2885311344524184,
+      "max": 1.4,
+      "basis": "chosen",
+      "note": "C15: the same with a constant eta, 7 shapes"
+    },
+    "c16_max": {
+      "kind": "bound",
+      "value": 0.3811601375979355,
+      "max": 0.4,
+      "basis": "chosen",
+      "note": "C16: refit of Table 1 at imposed E_R, worst of 12, %"
+    },
+    "xf_mean_E_gap_intrinsic": {
+      "kind": "bound",
+      "value": 59.582100164576865,
+      "min": 40.0,
+      "basis": "chosen",
+      "note": "C17: kJ/mol, 24 conditions"
+    },
+    "c17_in_pellet": {
+      "kind": "bound",
+      "value": 5.118722210929534,
+      "max": 8.0,
+      "basis": "chosen",
+      "note": "C17: mean and central gap at Lam 100 and 25, largest, kJ/mol"
+    },
+    "c18_order_min": {
+      "kind": "bound",
+      "value": 1.995321393356952,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "C18: three grids, 40 to 320 cells"
+    },
+    "c18_order_max": {
+      "kind": "bound",
+      "value": 1.9997805498352896,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "C18: the same, largest"
+    },
+    "c18_exact_min": {
+      "kind": "bound",
+      "value": 1.9961379371369419,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "C18: against collocation"
+    },
+    "c18_exact_max": {
+      "kind": "bound",
+      "value": 2.000027567305334,
+      "min": 1.9,
+      "max": 2.1,
+      "basis": "theory",
+      "note": "C18: the same, largest"
+    },
+    "c18_finest_diff": {
+      "kind": "bound",
+      "value": 4.81439472294759e-06,
+      "min": 1e-09,
+      "basis": "tolerance",
+      "note": "round-off companion: smallest difference of eta on 160 and 320 cells; newton tol 1e-11"
+    },
+    "c18_rich_gap": {
+      "kind": "bound",
+      "value": 1.426232797419047e-07,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "C18: Richardson limit against collocation, relative"
+    },
+    "c18_first_gap": {
+      "kind": "bound",
+      "value": 6.304197519568788e-08,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "Richardson limit against the closed form of the first-order sphere"
+    },
+    "c19_gap": {
+      "kind": "bound",
+      "value": 0.0006354530925616331,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "C19: outlet CH4, FV pellets against collocation pellets, Lam 20, 66, 500, %"
+    },
+    "radau_const_gap": {
+      "kind": "bound",
+      "value": 2.385935315984966e-08,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "Radau against LSODA, constant eta, % CH4"
+    },
+    "radau_gap": {
+      "kind": "bound",
+      "value": 4.986192148059843e-07,
+      "max": 1e-05,
+      "basis": "tolerance",
+      "note": "Radau against LSODA, three beds with pellets, % CH4"
+    },
+    "alt_count": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.31287890130168605,
+      "min_margin": 0.05,
+      "note": "alternatives, of 6, in which the pellet headline holds"
+    },
+    "dTap_SV3200_minus_fig_K": {
+      "kind": "value",
+      "value": 419.1238689333867,
+      "rtol": 0.002
+    },
+    "dTap_SV3500_minus_fig_K": {
+      "kind": "value",
+      "value": 115.76727240829155,
+      "rtol": 0.002
+    },
+    "dTap_SV4000_minus_fig_K": {
+      "kind": "value",
+      "value": 11.674861054805831,
+      "rtol": 0.002
+    },
+    "dTap_SV4500_minus_fig_K": {
+      "kind": "value",
+      "value": 5.535659693084554,
+      "rtol": 0.002
+    },
+    "dTap_4bar_mean_gap_K": {
+      "kind": "value",
+      "value": 3.914603542522977,
+      "rtol": 0.002
+    },
+    "dTap_7bar_mean_gap_K": {
+      "kind": "value",
+      "value": 5.748057196389942,
+      "rtol": 0.002
+    },
+    "dTap_11bar_mean_gap_K": {
+      "kind": "value",
+      "value": 7.320347979040752,
+      "rtol": 0.002
+    },
+    "dTap_4bar_eta_mean": {
+      "kind": "value",
+      "value": 0.05174851090706284,
+      "rtol": 0.002
+    },
+    "dTap_7bar_eta_mean": {
+      "kind": "value",
+      "value": 0.050658273281932675,
+      "rtol": 0.002
+    },
+    "dTap_11bar_eta_mean": {
+      "kind": "value",
+      "value": 0.049448166966980775,
+      "rtol": 0.002
+    },
+    "pellet_equal_m0.5_best_rms_NN": {
+      "kind": "value",
+      "value": 0.13073926058545543,
+      "rtol": 0.001
+    },
+    "pellet_equal_m0.5_best_rms_YY": {
+      "kind": "value",
+      "value": 0.6143050234346162,
+      "rtol": 0.001
+    },
+    "pellet_knudsen_m0.5_best_rms_NN": {
+      "kind": "value",
+      "value": 0.09412220536017961,
+      "rtol": 0.001
+    },
+    "pellet_knudsen_m0.5_best_rms_YY": {
+      "kind": "value",
+      "value": 0.6678139714082235,
+      "rtol": 0.001
+    },
+    "pellet_equal_m1.75_best_rms_NN": {
+      "kind": "value",
+      "value": 0.19290984399218142,
+      "rtol": 0.001
+    },
+    "pellet_equal_m1.75_best_rms_YY": {
+      "kind": "value",
+      "value": 0.5235771698808587,
+      "rtol": 0.001
+    },
+    "pellet_equal_m0.5_best_Lam_NN": {
+      "kind": "value",
+      "value": 65.78944049093954,
+      "rtol": 0.001
+    },
+    "pellet_L66_eta_in": {
+      "kind": "value",
+      "value": 0.3943204493233182,
+      "rtol": 0.001
+    },
+    "pellet_L66_eta_mid": {
+      "kind": "value",
+      "value": 0.06444363724058899,
+      "rtol": 0.001
+    },
+    "pellet_L66_eta_out": {
+      "kind": "value",
+      "value": 0.015455057679623678,
+      "rtol": 0.001
+    },
+    "overdesign_pct_L20_m0.5": {
+      "kind": "value",
+      "value": -15.368472064298,
+      "rtol": 0.001
+    },
+    "overdesign_pct_L500_m0.5": {
+      "kind": "value",
+      "value": 19.822984453432333,
+      "rtol": 0.001
+    },
+    "overdesign_pct_L20_m1.75": {
+      "kind": "value",
+      "value": -12.561427196876613,
+      "rtol": 0.001
+    },
+    "overdesign_pct_L500_m1.75": {
+      "kind": "value",
+      "value": 20.91742063492326,
+      "rtol": 0.001
+    },
+    "overdesign_zero_Lam_m0.5": {
+      "kind": "value",
+      "value": 79.78746060736715,
+      "rtol": 0.001
+    },
+    "overdesign_zero_Lam_m1.75": {
+      "kind": "value",
+      "value": 66.01577246267034,
+      "rtol": 0.001
+    },
+    "Lam_for_11p9_m0.5": {
+      "kind": "value",
+      "value": 238.3655108382134,
+      "rtol": 0.001
+    },
+    "Lam_for_11p9_m1.75": {
+      "kind": "value",
+      "value": 207.91107856294423,
+      "rtol": 0.001
+    },
+    "run1_CO2_all_pellet_max": {
+      "kind": "value",
+      "value": 3.708613481751127,
+      "rtol": 0.001
+    },
+    "run1_CO2_all_const_min": {
+      "kind": "value",
+      "value": 1.1241341029070968,
+      "rtol": 0.001
+    },
+    "c16_min": {
+      "kind": "value",
+      "value": 0.17476633600224842,
+      "rtol": 0.001
+    },
+    "table1_rms_const_eta0.054_fig2": {
+      "kind": "value",
+      "value": 0.3791512336253002,
+      "rtol": 0.001
+    },
+    "table1_rms_const_eta0.054_z^1": {
+      "kind": "value",
+      "value": 1.4830222334121699,
+      "rtol": 0.001
+    },
+    "xf_E_NK_L100": {
+      "kind": "value",
+      "value": 136.98101669821014,
+      "rtol": 0.001
+    },
+    "xf_E_XF_L100": {
+      "kind": "value",
+      "value": 134.1073604269293,
+      "rtol": 0.001
+    },
+    "xf_mean_E_gap_L100": {
+      "kind": "value",
+      "value": 5.118722210929534,
+      "rtol": 0.001
+    },
+    "xf_E_XF_intrinsic": {
+      "kind": "value",
+      "value": 176.70854533906672,
+      "rtol": 0.001
+    },
+    "xf_H2order_XF_intrinsic": {
+      "kind": "value",
+      "value": -1.8983960689579311,
+      "rtol": 0.001
+    },
+    "flux_identity": {
+      "kind": "bound",
+      "value": 4.1744385725905886e-14,
+      "max": 1e-10,
+      "basis": "identity",
+      "structural": true,
+      "note": "volume average of the source against the face flux; equal by construction, no input moves it"
+    }
+  },
+  "quoted": {},
+  "breaks": {
+    "ER_NN_over_YY": [
+      "the two curves of Fig. 6 exchanged"
+    ],
+    "ES_NN_over_YY": [
+      "E_S 45,531 (digits of 54,531 exchanged)",
+      "the two curves of Fig. 6 exchanged"
+    ],
+    "fig5_RF_max_rel_dev": [
+      "E_R 108,670 (digits of 106,870 exchanged)"
+    ],
+    "fig5_SF_max_rel_dev": [
+      "E_S 45,531 (digits of 54,531 exchanged)"
+    ],
+    "eta_from_13p5": [
+      "E_R 108,670 (digits of 106,870 exchanged)",
+      "the two curves of Fig. 6 exchanged",
+      "steam exponent of NN 0"
+    ],
+    "fig3_abscissa_max_gap_pct": [
+      "H2/CH4 of 0.2 in the feed of Table 1",
+      "Table 1 read as dry %",
+      "CH4 and CO2 columns of Table 1 exchanged"
+    ],
+    "c4_min": [
+      "Table 1 read as dry %",
+      "CH4 and CO2 columns of Table 1 exchanged",
+      "outlet temperatures of Table 1 lower by 60 K"
+    ],
+    "c4_max": [
+      "CH4 and CO2 columns of Table 1 exchanged"
+    ],
+    "c4_run1": [
+      "Table 1 read as dry %",
+      "CH4 and CO2 columns of Table 1 exchanged",
+      "outlet temperatures of Table 1 lower by 60 K"
+    ],
+    "c5_min": [
+      "Table 1 read as dry %",
+      "CH4 and CO2 columns of Table 1 exchanged",
+      "outlet temperatures of Table 1 lower by 60 K"
+    ],
+    "c5_max": [
+      "H2/CH4 of 0.2 in the feed of Table 1",
+      "CH4 and CO2 columns of Table 1 exchanged"
+    ],
+    "c5_run1": [
+      "CH4 and CO2 columns of Table 1 exchanged"
+    ],
+    "c5_run2_min": [
+      "outlet temperatures of Table 1 lower by 60 K"
+    ],
+    "fig11_NN_rms_pct": [
+      "steam exponent of NN 0",
+      "V_N 24.055 (20 C)"
+    ],
+    "c7_YY_rms": [
+      "no effectiveness factor on Fig. 11",
+      "V_N 24.055 (20 C)"
+    ],
+    "fig11_best_eta": [
+      "V_N 24.055 (20 C)"
+    ],
+    "dTap_2bar_rms_K": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low",
+      "design curves with the pellet, Lam 66"
+    ],
+    "dTap_2bar_max_K": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low",
+      "design curves with the pellet, Lam 66"
+    ],
+    "dTap_SV3200_minus_fig_K": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
+    "dTap_SV3500_minus_fig_K": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
+    "dTap_SV4000_minus_fig_K": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
+    "dTap_SV4500_minus_fig_K": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
+    "dTap_2bar_eta_min": [
+      "V_N 24.055 (20 C)"
+    ],
+    "dTap_2bar_eta_max": [
+      "heat flux 3 % low"
+    ],
+    "dTap_4bar_mean_gap_K": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
+    "dTap_4bar_eta_mean": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
+    "dTap_7bar_mean_gap_K": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
+    "dTap_7bar_eta_mean": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
+    "dTap_11bar_mean_gap_K": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
+    "dTap_11bar_eta_mean": [
+      "V_N 24.055 (20 C)",
+      "heat flux 3 % low"
+    ],
+    "excess_volume_pct_eta0.054": [
+      "V_N 24.055 (20 C)",
+      "flux held at its outlet value beyond the outlet"
+    ],
+    "eta_for_11p9_pct": [
+      "V_N 24.055 (20 C)"
+    ],
+    "c16_max": [
+      "synthetic outlets at ten times the space velocity"
+    ],
+    "c16_min": [
+      "V_N 24.055 (20 C)",
+      "synthetic outlets at ten times the space velocity"
+    ],
+    "table1_rms_const_eta0.054_fig2": [
+      "V_N 24.055 (20 C)"
+    ],
+    "table1_rms_const_eta0.054_z^1": [
+      "V_N 24.055 (20 C)"
+    ],
+    "c10_min": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "c10_max": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_equal_m0.5_best_rms_YY": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_equal_m0.5_best_rms_NN": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_equal_m0.5_best_Lam_NN": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_knudsen_m0.5_best_rms_YY": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_knudsen_m0.5_best_rms_NN": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_equal_m1.75_best_rms_YY": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_equal_m1.75_best_rms_NN": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "c11_min": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "c12_max": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_L66_eta_in": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_L66_eta_mid": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "pellet_L66_eta_out": [
+      "diffusivity with E_D = 100 kJ/mol"
+    ],
+    "family_best_ED_kJ": [
+      "E_R halved in the pellet, k_R(1000 K) kept"
+    ],
+    "family_best_rms_YY": [
+      "E_R halved in the pellet, k_R(1000 K) kept"
+    ],
+    "family_ED_equal_ends_kJ": [
+      "E_R halved in the pellet, k_R(1000 K) kept"
+    ],
+    "overdesign_pct_L20_m0.5": [
+      "k_R0 ten times larger in the pellet",
+      "k_R0 ten times smaller in the pellet",
+      "k_R0 10 % larger in the pellet"
+    ],
+    "overdesign_pct_L500_m0.5": [
+      "k_R0 ten times larger in the pellet",
+      "k_R0 ten times smaller in the pellet",
+      "k_R0 10 % larger in the pellet"
+    ],
+    "c14_at20": [
+      "k_R0 ten times larger in the pellet"
+    ],
+    "c14_at500": [
+      "k_R0 ten times smaller in the pellet"
+    ],
+    "c14_roots": [
+      "k_R0 ten times larger in the pellet",
+      "k_R0 ten times smaller in the pellet"
+    ],
+    "overdesign_zero_Lam_m0.5": [
+      "k_R0 10 % larger in the pellet"
+    ],
+    "Lam_for_11p9_m0.5": [
+      "k_R0 10 % larger in the pellet"
+    ],
+    "overdesign_pct_L20_m1.75": [
+      "k_R0 10 % larger in the pellet"
+    ],
+    "overdesign_pct_L500_m1.75": [
+      "k_R0 10 % larger in the pellet"
+    ],
+    "overdesign_zero_Lam_m1.75": [
+      "k_R0 10 % larger in the pellet"
+    ],
+    "Lam_for_11p9_m1.75": [
+      "k_R0 10 % larger in the pellet"
+    ],
+    "run1_CO2_all_pellet_min": [
+      "k_S0 ten times smaller, run 1 with the pellet"
+    ],
+    "run1_CO2_all_pellet_max": [
+      "k_S0 ten times smaller, run 1 with the pellet"
+    ],
+    "run1_CO2_all_const_min": [
+      "k_S0 five times larger, run 1 with constant eta"
+    ],
+    "run1_CO2_all_const_max": [
+      "k_S0 five times larger, run 1 with constant eta"
+    ],
+    "xf_E_XF_intrinsic": [
+      "Xu and Froment: 'intrinsic' taken in a pellet, Lam 100"
+    ],
+    "xf_H2order_XF_intrinsic": [
+      "Xu and Froment: 'intrinsic' taken in a pellet, Lam 100"
+    ],
+    "xf_mean_E_gap_intrinsic": [
+      "Xu and Froment: 'intrinsic' taken in a pellet, Lam 100"
+    ],
+    "xf_E_NK_L100": [
+      "Xu and Froment: pellets with Lam 29,000 instead of 100"
+    ],
+    "xf_E_XF_L100": [
+      "Xu and Froment: pellets with Lam 29,000 instead of 100"
+    ],
+    "xf_mean_E_gap_L100": [
+      "Xu and Froment: pellets with Lam 29,000 instead of 100"
+    ],
+    "c17_in_pellet": [
+      "Xu and Froment: pellets with Lam 29,000 instead of 100"
+    ],
+    "c18_order_min": [
+      "one-sided surface gradient"
+    ],
+    "c18_order_max": [
+      "one-sided surface gradient"
+    ],
+    "c18_exact_min": [
+      "one-sided surface gradient",
+      "slab operator (nu = 0) for the sphere"
+    ],
+    "c18_exact_max": [
+      "one-sided surface gradient",
+      "slab operator (nu = 0) for the sphere"
+    ],
+    "c18_rich_gap": [
+      "one-sided surface gradient",
+      "slab operator (nu = 0) for the sphere"
+    ],
+    "c18_first_gap": [
+      "one-sided surface gradient",
+      "slab operator (nu = 0) for the sphere"
+    ],
+    "c18_finest_diff": [
+      "round-off companion read on two equal grids"
+    ],
+    "c19_gap": [
+      "beds with 20 cells, no extrapolation"
+    ],
+    "radau_gap": [
+      "rate or Lam 1 % high in the Radau route only"
+    ],
+    "radau_const_gap": [
+      "rate or Lam 1 % high in the Radau route only"
+    ],
+    "alt_count": [
+      "E_D = 100 kJ/mol in the alternative 'K of page C2.1'"
+    ]
+  },
+  "rows": {
+    "defined": 29,
+    "recorded": 29
+  }
+}

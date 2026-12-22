@@ -4053,6 +4053,36 @@ models:
     page: pages/C2.1-xu-froment-smr/
     related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4]
 
+  - id: C2.2
+    slug: numaguchi-kikuchi-smr-effectiveness
+    title: "Numaguchi and Kikuchi (1988): a steam-reforming rate law tied to one effectiveness factor"
+    description: >
+      The Numaguchi-Kikuchi rate law for steam reforming and shift, rebuilt from its printed constants and
+      tested as an intrinsic law. One constant effectiveness factor redraws the design curves of the paper at
+      2 bar from a space velocity of 5,000 1/h up; its pellet equation, solved in full (isothermal, no film), gives
+      a factor that falls about tenfold or more along the bed and turns the intrinsic curve into the apparent
+      one. The five measured outlets leave the activation energy open, and the law is compared with Xu and
+      Froment with and without pore diffusion.
+    section: C
+    status: planned
+    tier: T2
+    priority: P2
+    structures: [S2, S3, S8]
+    phases: [gas-solid]
+    reference:
+      authors: ["Numaguchi, T.", "Kikuchi, K."]
+      year: 1988
+      container: "Chemical Engineering Science 43(8), 2295-2301"
+      doi: 10.1016/0009-2509(88)87118-5
+    predicts: [reaction rate, conversion, effectiveness factor, approach to equilibrium]
+    pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.observed_orders, checks.find_roots]
+    data: {tier: 4, method: digitised, status: partial, note: "Tables 1 and 2 are printed; Figs. 2, 3 and 5 to 11 digitised by the planner"}
+    note: >
+      Read in full from the page images; the text layer is scrambled. The pore diffusivity, the bed density, the
+      equilibrium constants and the constants of the apparent law are not printed as numbers. The five
+      measured outlets of Table 1 are the only printed measurements used.
+    related: [C2.1, D3.1, C2.5, B1.1, D3.8]
+
   - id: C2.3
     slug: dyson-simon-ammonia
     title: "Ammonia synthesis"

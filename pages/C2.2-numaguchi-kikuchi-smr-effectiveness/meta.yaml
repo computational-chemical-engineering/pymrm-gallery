@@ -1,0 +1,65 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: C2.2
+slug: numaguchi-kikuchi-smr-effectiveness
+title: "Numaguchi and Kikuchi (1988): a steam-reforming rate law tied to one effectiveness factor"
+section: C
+status: planned
+tier: T2
+priority: P2
+structures: [S2, S3, S8]
+phases: [gas-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Numaguchi, T.", "Kikuchi, K."]
+  year: 1988
+  title: "Intrinsic kinetics and design simulation in a complex reaction network; steam-methane reforming"
+  container: "Chemical Engineering Science 43(8), 2295-2301"
+  doi: "10.1016/0009-2509(88)87118-5"
+  note: >
+    Read from the page images (journal page = PDF page + 2294): Table 1 and Fig. 2 (p. 2296), Eqs. 1 to 10
+    (p. 2297), Eqs. 11 to 14, Table 2 and Fig. 3 (p. 2298), Figs. 5 and 6 and the design case (p. 2299),
+    Figs. 7 to 11 (p. 2300). The equilibrium constants, the diffusivity group and the statement that a constant
+    factor needs a diffusivity with the activation energy of the reaction are the page's own. No PDF and no page
+    image is stored in the repository.
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 175
+datasets:
+  - numaguchi1988-fig2.csv
+  - numaguchi1988-fig3.csv
+  - numaguchi1988-fig5.csv
+  - numaguchi1988-fig6.csv
+  - numaguchi1988-fig7.csv
+  - numaguchi1988-fig8.csv
+  - numaguchi1988-fig9.csv
+  - numaguchi1988-fig10.csv
+  - numaguchi1988-fig11.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first claim; pellet rows come from collocation, rows of beds with a constant factor from the same integrator"
+  - "the pellet: second order from three grids and against collocation, and the closed form of the first-order sphere"
+  - "beds with nested pymrm pellets against beds with collocation pellets at three diffusivities"
+  - "Radau against LSODA, with a constant factor and with pellets"
+  - "each claim that is not an identity has a break row that fails it"
+
+adds: >
+  pymrm solves the pellet equation of the paper in full, in batches nested in the bed. The results with a
+  constant effectiveness factor and the refits of the five runs need only scipy.
+
+agreement: >
+  One constant effectiveness factor, fitted, redraws the 2-bar design curves from a space velocity of 5,000 1/h
+  upward; below that and above 2 bar the misses are recorded. With the pellet solved in full the intrinsic law
+  comes close to the drawn apparent curve and not to the drawn intrinsic one. The values are printed on the page
+  and checked by CI.
+
+caveats: >
+  The paper prints no pore diffusivity, density, equilibrium constant or apparent constants, so the page scans the
+  diffusivity and lists its choices. The design figures are the authors' simulations, digitised. The pellet is
+  isothermal and has no film. The only measurements are five outlets, four of them near equilibrium. The constants
+  of Xu and Froment are borrowed from C2.1 and the thermochemistry from D3.8.

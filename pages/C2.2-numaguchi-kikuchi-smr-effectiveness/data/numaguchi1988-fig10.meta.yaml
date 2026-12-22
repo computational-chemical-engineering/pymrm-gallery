@@ -1,0 +1,41 @@
+dataset_id: numaguchi1988-fig10
+title: Numaguchi and Kikuchi (1988), Fig. 10, approach temperature difference against space velocity, 2 bar
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED curve of the authors' own simulation or regression, not a measurement.
+source:
+  authors:
+  - Numaguchi, T.
+  - Kikuchi, K.
+  year: 1988
+  title: Intrinsic kinetics and design simulation in a complex reaction network; steam-methane reforming
+  container: Chemical Engineering Science 43(8), 2295-2301
+  doi: 10.1016/0009-2509(88)87118-5
+  access: Publisher PDF held outside the repository, lawful access. No PDF and no page image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 10, journal page 2300
+  resolution: rendered at 600 ppi from a native 300 ppi bilevel scan
+  tool: poppler pdftoppm and the planner's script digitise_numaguchi.py (numpy), kept in the build notes (gallery-sweep-notes/c22_data/),
+    not in the repository
+  procedure: 'The four frame lines are fitted through their dark pixels and mapped bilinearly, so that the skew
+    of the scan drops out; a curve is the centre of the dark run nearest a guide polyline in five neighbouring pixel
+    columns (circles of Fig. 3: centres read by eye on enlarged crops). Overlays checked by eye. 12 points.'
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: 15 1/h and 0.8 K
+  completeness: 12 points
+columns:
+- name: series
+  unit: '-'
+  description: curve or subset
+- name: SV_1_h
+  unit: 1/h
+  description: space velocity SVo (N.T.P.)
+- name: dTap_K
+  unit: K
+  description: approach temperature with NN minus that with YY
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure or page image is reproduced.
