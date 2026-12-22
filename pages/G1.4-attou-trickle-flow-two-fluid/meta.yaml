@@ -41,6 +41,7 @@ origin_not_consulted:
     note: "Not consulted; their data enter only as A99's figures draw them, and only Figs 3, 4, 5 and 9 are digitised."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 60
 datasets:
   - attou-1999-fig3-curves.csv

@@ -27,6 +27,7 @@ reference:
     doi: 10.1002/aic.690350706
 
 pymrm_min_version: "3.4.0"
+modules: [closed_forms.py]
 runtime_seconds: 202
 datasets:
   - jess-kern-2009-table1.csv

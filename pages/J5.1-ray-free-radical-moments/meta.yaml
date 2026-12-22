@@ -27,6 +27,7 @@ reference:
     No PDF and no page image is stored in the repository.
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 15
 datasets:
   - ray-1972-printed.csv

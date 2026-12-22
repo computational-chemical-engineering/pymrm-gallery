@@ -23,6 +23,7 @@ reference:
     doi: 10.1002/aic.690420515
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 85
 datasets:
   - korsten-1996-printed-tables.csv

@@ -40,6 +40,7 @@ origin_not_consulted:
     note: "Cited by Chen et al. for literature activation energies and exchange currents; the page is isothermal and uses none of their numbers."
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py, studies.py]
 runtime_seconds: 247
 datasets:
   - chen-2020-table6.csv

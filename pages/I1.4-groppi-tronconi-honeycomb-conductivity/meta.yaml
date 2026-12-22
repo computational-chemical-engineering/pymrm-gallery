@@ -33,6 +33,7 @@ origin_not_consulted:
     note: "Each is cited by the paper, not consulted. The discrete model (Tronconi et al.) is not rebuilt; no number of the page needs these works."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 150
 datasets:
   - groppi-tronconi-1996-table1.csv

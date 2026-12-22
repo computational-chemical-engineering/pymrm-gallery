@@ -45,6 +45,7 @@ origin_not_consulted:
     note: "Cited by the paper, not consulted."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 4
 datasets:
   - bouwmeester-1994-table1.csv

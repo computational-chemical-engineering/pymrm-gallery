@@ -34,6 +34,7 @@ reference_read_from:
     The second printed route for a single solute. The section gives no shock-path or decay formula for a finite pulse and no worked numerical example of equilibrium theory; chapter 9 was not consulted.
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py, studies.py]
 runtime_seconds: 300
 datasets:
   - rhee1970-examples.csv

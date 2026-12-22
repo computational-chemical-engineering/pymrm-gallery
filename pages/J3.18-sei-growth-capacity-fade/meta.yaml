@@ -41,6 +41,7 @@ origin_not_consulted:
     note: "Not consulted; their numbers enter only as Pinson and Bazant or Ploehn et al. print them."
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py, studies.py]
 runtime_seconds: 150
 datasets:
   - pinson-2013-printed.csv

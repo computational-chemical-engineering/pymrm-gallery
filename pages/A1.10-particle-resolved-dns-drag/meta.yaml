@@ -67,6 +67,7 @@ origin_not_consulted:
     note: "Not on disk. Used only as Beetstra describes it on p. 492 (eq. 4, beta = 3.7, Schiller and Naumann)."
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py, studies.py]
 runtime_seconds: 5
 datasets:
   - beetstra-2007-table2.csv

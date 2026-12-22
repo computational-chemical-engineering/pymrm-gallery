@@ -47,6 +47,7 @@ origin_not_consulted:
     note: "Not consulted; correlations and data enter only as the papers print or cite them."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 89
 datasets:
   - pugsley-berruti-1996-printed-cases.csv

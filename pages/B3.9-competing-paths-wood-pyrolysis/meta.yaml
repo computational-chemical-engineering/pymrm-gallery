@@ -48,6 +48,7 @@ origin_not_consulted:
     note: "Table 1 sets with a global constant only; no path constants, nothing about their selectivity is claimed. Not consulted."
 
 pymrm_min_version: "3.4.0"
+modules: [closed_form.py]
 runtime_seconds: 160
 datasets:
   - diblasi-2008-table1.csv

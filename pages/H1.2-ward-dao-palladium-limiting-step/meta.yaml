@@ -36,6 +36,7 @@ origin_not_consulted:
     note: "Not consulted and not used; the page claims nothing about them."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 23
 datasets:
   - ward-dao-1999-table1.csv

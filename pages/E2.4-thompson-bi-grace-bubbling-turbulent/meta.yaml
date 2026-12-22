@@ -32,6 +32,7 @@ origin_not_consulted:
     note: "Not consulted; the data and the correlations enter only as Thompson et al. print or cite them."
 
 pymrm_min_version: "3.4.0"
+modules: [studies.py]
 runtime_seconds: 116
 datasets:
   - thompson-bi-grace-1999-printed-tables.csv
