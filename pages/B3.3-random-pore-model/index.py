@@ -16,20 +16,33 @@
 
 # %% [markdown]
 # ---
-# title: "The random pore model, 1980: eight figures, no table, and what the printed numbers still decide"
-# description: "Bhatia and Perlmutter build the reacting solid out of randomly overlapping cylindrical pores, and one group psi = 4 pi L_o (1 - eps_o)/S_o^2 decides whether the reaction rate rises before it falls. The paper has no table and its only comparison with experiment is a figure this page does not digitise, so the page holds the paper to what it prints: the derivation chain symbolically, the printed structural claims as numbers, the two reductions the abstract claims (to the published B3.1 and to Petersen 1957), and three printed defects."
+# title: "The random pore model (Bhatia and Perlmutter, 1980): a solid speeds up first only if psi exceeds 2, and peaks before 40 % conversion"
+# description: "Under kinetic control, in a particle much larger than its pores, the random pore model gives a reaction rate that rises before it falls if and only if psi = 4 pi L_o (1 - eps_o)/S_o^2 exceeds 2, and the maximum always comes before 39.35 % conversion. The page checks the derivation and the printed claims, measures how closely the grain model and Petersen's (1957) model follow it, and reports two printed defects. The paper has no table and its one plotted comparison with experiment is not digitised, so nothing here shows that the model describes a real solid."
 # categories: [sec:B, struct:S1, struct:S3, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-13
 # ---
 #
-# # The random pore model, 1980: eight figures, no table, and what the printed numbers still decide
+# # The random pore model (Bhatia and Perlmutter, 1980): a solid speeds up first only if psi exceeds 2, and peaks before 40 % conversion
 #
 # **Catalog ID:** `B3.3` · **Structures:** `S1` (pointwise algebra), `S3`
 # (nested-scale structure-reaction coupling) · **Tier:** T0
 #
-# Every gas-solid reaction model before this one had to *choose* whether the
-# reaction rate falls monotonically. Grain models and order-of-reaction models
-# say it must; the char-gasification literature kept reporting that it does not.
+# **In the random pore model a porous solid that reacts under kinetic control, in a
+# particle much larger than its pores, speeds up before it slows down if and only if
+# its pore structure parameter $\psi$, defined below, exceeds 2. The fastest rate
+# always comes before 39.35 % conversion, whatever the pore structure. The
+# spherical-grain model imitates it best at $\psi = 1.03$, to within 0.0131 in
+# conversion, and Petersen's (1957) model of equal pores stays within 0.0218 of it up
+# to 75 % conversion on the one parameter set the paper compares. These are
+# properties of the model and not evidence about a real solid: no measured curve is
+# used, and one of the three measured maxima that the paper quotes in prose, at about
+# 40 to 50 % conversion, is out of the model's reach.**
+#
+# Grain models and order-of-reaction models say that the reaction rate must fall
+# monotonically; the char-gasification literature kept reporting that it does not.
+# Petersen's (1957) uniform-pore model can already give either behaviour, decided by
+# the initial porosity alone (eq. 34), but it ignores the pore size distribution and
+# new wall intersections.
 # Bhatia and Perlmutter stop describing the solid and describe its **pores**: a
 # set of cylindrical surfaces of arbitrary size distribution $f(r)$ that grow at
 # the chemical rate and **overlap each other** as they grow. Growth adds
@@ -38,15 +51,22 @@
 # $$\psi \;=\; \frac{4\pi L_o (1-\epsilon_o)}{S_o^{2}},$$
 #
 # and under kinetic control the whole model is two closed forms in it, eqs. (31)
-# and (32) below. A rate maximum exists if and only if $\psi \ge 2$, and where it
-# sits is eq. (33).
+# and (32) below. For a particle much larger than its pores ($\sigma \to \infty$) the
+# rate has a maximum if and only if $\psi > 2$, at the conversion of eq. (33); at finite
+# $\sigma$ the threshold is $\psi > 2 + 12/\sigma + 12/\sigma^2$, because the external
+# surface shrinks.
 #
 # **What this page can and cannot check.** The paper carries eight figures and
-# no table (the data section gives the search). Its only comparison with
+# no table (the data section gives the search). Its only plotted comparison with
 # experiment is Figure 8, the char data of Hashimoto et al. (1979), which is not
 # on disk here. That figure is **not digitised**: no curve, point or axis
 # coordinate is read from it or from any other figure, so **this page does not
-# establish that the random pore model describes any real system.** It
+# establish that the random pore model describes any real system.** In prose
+# (pp. 382-383) the paper also sets eq. (33) beside three measured maxima: about
+# 34.5 % conversion (Walker and Raats 1956), which eq. (33) gives at
+# $\psi = 13.0$; below 40 % (Dutta et al. 1977; Dutta and Wen 1977); and about 40 to
+# 50 % (Kawahata and Walker 1962), which is above the 39.35 % that eq. (33) can reach
+# for any $\psi$. The paper attributes the last to a large closed pore volume. The page
 # establishes what the model *is*, and holds the paper to the numbers it prints
 # in prose and in figure-frame captions:
 #
@@ -55,15 +75,17 @@
 # 2. **The printed structural claims, as numbers**: the best-fit grain shape
 #    factor of Figure 6, the bound on $X_M$, the particle-size claims of
 #    Figure 2.
-# 3. **The two special-case reductions the abstract claims**: eq. (40) against
-#    the published `B3.1`, and the approach to Petersen (1957) behind the
-#    printed "good agreement up to about 75 % conversion".
-# 4. **Three printed defects**, reported and not repaired, and one thing the
+# 3. **Two comparisons with earlier models**: the grain model's integral, eq. (40),
+#    is the published `B3.1` at reaction control (this checks the reprint, not the
+#    random pore model, which only approximates it: at best to 0.0131 in $X$), and
+#    the approach to Petersen (1957) behind the printed "good agreement up to about
+#    75 % conversion".
+# 4. **Two printed defects**, reported and not repaired, and one thing the
 #    paper's own numbers say that it does not: Figure 7's curve C asks for a
 #    Petersen structure that cannot exist.
 #
-# **Nothing on this page is a fit to data and nothing on it is experimental.**
-# The one least-squares operation is the paper's own integral $I$, fitted
+# **Nothing on this page is a fit to data**, and the only experimental numbers on it
+# are the ones the paper prints in prose. The one least-squares operation is the paper's own integral $I$, fitted
 # between two *models*.
 
 # %%
@@ -160,7 +182,9 @@ def brk(row, metric, broken):
 #
 # with $s = k_sC^nt/r_{po}$. Petersen "makes no provision for further pore wall
 # intersections and neglects the distribution of pore sizes", the two things
-# this paper puts back.
+# this paper puts back. Hashimoto and Silveston (1973) had already treated both
+# with a population balance, at the price of two parameters fitted to the
+# conversion data (p. 380).
 #
 # ### The move
 #
@@ -178,14 +202,15 @@ def brk(row, metric, broken):
 # ### Where this page's siblings sit
 #
 # `B3.1` is Yagi and Kunii's shrinking core; the validation shows that
-# Bhatia's eq. (40) *is* that equation in its reaction-control limit. `B3.2` is
+# the grain model's integral, eq. (40), *is* that equation in its reaction-control
+# limit. `B3.2` is
 # Szekely and Evans' grain model with intergrain diffusion, whose local law is
 # eq. (2) here at $m = 2/3$, embedded in a diffusion field that this paper's
 # kinetic-control assumption removes. Neither has a dataset, so no cross-page
 # CSV is loaded; the one number borrowed is `B3.1`'s committed claim for the
 # reaction-control limit, loaded with `load_claims` and reconciled in the
-# validation. Part II of this paper (non-isothermal operation and diffusion
-# control) is **not on disk**, is not consulted, and nothing here depends on it.
+# validation. Part II of this paper ("Diffusion and transport effects",
+# AIChE J. 27, 1981) is **not on disk**, is not consulted, and nothing here depends on it.
 
 # %% [markdown]
 # ## The published model
@@ -380,7 +405,7 @@ print(f"\n{len(ZERO)} symbolic identities, all exactly zero.")
 # %% [markdown]
 # ## The data
 #
-# **There are no measurements, and that is this page's central scope fact.**
+# **There are no measured curves, and that is this page's central scope fact.**
 # All eight pages were rendered at their native 300 ppi and read column-block by
 # column-block; the text layer was used as a search index only.
 #
@@ -392,7 +417,7 @@ print(f"\n{len(ZERO)} symbolic identities, all exactly zero.")
 #   Second, independent search: the text layer grepped for `table` returns two
 #   lines, inside "suitable" (p. 385) and a scan-garbled "surfaces" (p. 380),
 #   never a caption or a cross-reference.
-# - **The one comparison with experiment is Figure 8**, the CS and VC char data
+# - **The one plotted comparison with experiment is Figure 8**, the CS and VC char data
 #   of Hashimoto et al. (1979), a paper not on disk here. It is **not
 #   digitised**: no point, curve or axis coordinate is taken from it or from any
 #   other figure.
@@ -401,6 +426,10 @@ print(f"\n{len(ZERO)} symbolic identities, all exactly zero.")
 #   520 m²/cm³ for both VC and CS chars. The two slopes give $\psi = 6.9$ and
 #   $\psi = 13.7$ for the VC and CS chars, respectively." Those three numbers are
 #   transcribed from the sentence; nothing else from Figure 8 is used.
+# - **Three measured maxima are quoted in prose** (pp. 382-383), without curves:
+#   Walker and Raats (1956), Kawahata and Walker (1962), and Dutta et al. (1977) with
+#   Dutta and Wen (1977). They are transcribed, and the results section sets them
+#   beside eq. (33).
 # - **Figure-frame captions are used for parameter sets only** (Fig. 4's and
 #   Fig. 7's inputs, typeset text stating what was computed), and both sets are
 #   also printed in the p. 384 running text.
@@ -427,7 +456,8 @@ print("and the psi = 2 threshold (pp. 382 and 384) each agree with their second 
 print("\nPRINTED DEFECT 1 (bibliographic). P. 380: 'A variation of the spherical grain model has also")
 print("been suggested by Park and Levenspiel (1976)' [sic]. The LITERATURE CITED reads: 'Park, J. Y., and")
 print("O. Levenspiel, \"The Crackling Core Model for the Reaction of Solid Particles,\" Chem. Eng. Sci., 30,")
-print("1207 (1975).' It is the paper's only Park reference; which year is right cannot be settled here.")
+print("1207 (1975).' It is the paper's only Park reference. Volume 30 of that journal is 1975,")
+print("so the text's 1976 is the slip.")
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -503,11 +533,43 @@ def psi_xm_reaches(level, denom=2.0):
     return unique_root(lambda pv: XM_eq33(pv, denom) - level, 2.0, 1e7, n_scan=64, log=True, xtol=1e-9)
 
 
+claims.value("XM_sup", xm_sup(), rtol=1e-6)
+claims.says("39.35 %", "XM_sup")
 claims.value("XM_sup_vs_printed_rel", abs(xm_sup() - P["XM_sup"]) / P["XM_sup"], rtol=1e-3)
 claims.value("XM_exceeds_printed_psi", psi_xm_reaches(P["XM_sup"]), rtol=1e-4)
+# the measured maxima quoted in prose, pp. 382-383
+claims.value("walker_raats_psi", psi_xm_reaches(P["walker_raats_XM"]), rtol=1e-6)
+claims.says("13.0", "walker_raats_psi")
+claims.value("kawahata_lo_minus_XM_sup", P["kawahata_XM_lo"] - xm_sup(), rtol=1e-4)
 for lab, d in (("eq. (33) as (2-psi)/psi (XM_eq33(..., denom=1))", 1.0),):
     brk(lab, "XM_sup_vs_printed_rel", abs(xm_sup(d) - P["XM_sup"]) / P["XM_sup"])
     brk(lab, "XM_exceeds_printed_psi", psi_xm_reaches(P["XM_sup"], d))
+    brk(lab, "XM_sup", xm_sup(d))
+    brk(lab, "walker_raats_psi", psi_xm_reaches(P["walker_raats_XM"], d))
+    brk(lab, "kawahata_lo_minus_XM_sup", P["kawahata_XM_lo"] - xm_sup(d))
+
+
+def psi_onset(sigma, quarter=4.0, h=1e-3):
+    """psi above which the rate dX/dtau of eq. (32) rises at tau = 0 (central second difference of X)."""
+    return unique_root(lambda pv: float(X_of_tau(h, pv, sigma, quarter) - 2 * X_of_tau(0.0, pv, sigma, quarter)
+                                        + X_of_tau(-h, pv, sigma, quarter)) / h**2, 1e-2, 1e4, log=True)
+
+
+def onset_numbers(quarter=4.0):
+    """The onset at four particle sizes, and its largest distance from 2 + 12/sigma + 12/sigma^2."""
+    v = {sg: psi_onset(sg, quarter) for sg in (np.inf, 100.0, 10.0, 1.0)}
+    return v, max(abs(x / (2 + 12 / sg + 12 / sg**2) - 1) for sg, x in v.items())
+
+
+ONSET, ONSET_REL = onset_numbers()
+_on2, _on2_rel = onset_numbers(quarter=2.0)
+for sg, tag in ((np.inf, "inf"), (100.0, "100"), (10.0, "10")):
+    claims.value(f"rate_max_onset_psi_sigma_{tag}", ONSET[sg], rtol=1e-5)
+    brk("eq. (32) with psi tau/2 for psi tau/4 (psi_onset(..., quarter=2))",
+        f"rate_max_onset_psi_sigma_{tag}", _on2[sg])
+claims.bound("rate_max_onset_formula_rel", ONSET_REL, max=1e-5, basis="theory",
+             note="central second difference with step 1e-3 against 2 + 12/sigma + 12/sigma^2, error of order step^2")
+brk("eq. (32) with psi tau/2 for psi tau/4 (psi_onset(..., quarter=2))", "rate_max_onset_formula_rel", _on2_rel)
 print(f"eq. (33) as psi -> infinity: X_M -> 1 - exp(-1/2) = {xm_sup():.7f}   (printed: X_M < {P['XM_sup']})")
 print(f"   so the printed bound is a truncation: X_M exceeds {P['XM_sup']} for psi above "
       f"{claims['XM_exceeds_printed_psi']:.0f}.")
@@ -515,9 +577,25 @@ print(f"eq. (33) at the printed threshold psi = {P['XM_psi_min']:.0f}: X_M = {XM
       "so the maximum is born at the particle's start.")
 for e_ in (P["fig4_eps_o"], P["fig7_eps_o"]):
     print(f"Petersen's eq. (34) at eps_o = {e_}: X_M = {(1 - 2 * e_) / (2 * (1 - e_)):.6f}")
+display(Markdown(rf"""
+**When the rate has a maximum.** Differentiating eq. (32) twice at $\tau = 0$ gives
+the condition $\psi > 2 + 12/\sigma + 12/\sigma^2$: the rate rises at the start only above
+it. The second derivative divided by $1-X$ falls throughout the reaction, so a rate that
+does not rise at the start never rises. A numerical second difference of eq. (32) puts the
+threshold at $\psi$ = {ONSET[np.inf]:.4f} for $\sigma\to\infty$, {ONSET[100.0]:.4f} at
+$\sigma$ = 100, {ONSET[10.0]:.4f} at $\sigma$ = 10 and {ONSET[1.0]:.3f} at $\sigma$ = 1.
+
+**Against the maxima the paper quotes in prose** (pp. 382-383). Eq. (33) gives Walker and
+Raats' {100*P['walker_raats_XM']:.1f} % conversion at $\psi$ = {claims['walker_raats_psi']:.3f}. It is compatible with
+the maxima below $X$ = {P['dutta_XM_max']} of Dutta et al. and Dutta and Wen. Kawahata and Walker's
+range, about {100*P['kawahata_XM_lo']:.0f} to {100*P['kawahata_XM_hi']:.0f} %, starts
+{100*claims['kawahata_lo_minus_XM_sup']:.2f} percentage points above the {100*xm_sup():.2f} % that
+eq. (33) approaches as $\psi\to\infty$, so no $\psi$ reaches it; the paper attributes this to a closed
+pore volume over {100*P['kawahata_closed_pore']:.0f} % of the open one, which the model does not have.
+"""))
 
 # %% [markdown]
-# ### The Petersen reduction, and a parameter set that is not merely over-determined
+# ### Petersen's model, and a parameter set that is not merely over-determined
 #
 # The paper claims the Fig. 4 set "satisf[ies] Equations (3) and (4)" and
 # "give[s] $\psi = 5$", and that curve C's set is "no longer consistent with
@@ -588,7 +666,7 @@ the printed 5 ({100*claims['psi_fig4_vs_printed_rel']:.2f} %). Curves A and B's 
 Petersen structure of length {P['fig7_C_Lo']:.3g} cm/cm³ can have is
 {CC['Smax']:.1f} cm²/cm³, and curve C asks for {P['fig7_C_So']:.0f}, a factor
 {claims['curveC_So_over_Smax']:.3f} beyond it: eq. (3) has no root for that pair,
-which is why a parameter had to be freed. The same arithmetic reconstructs the
+so no choice of porosity could have rescued it. The same arithmetic reconstructs the
 length of curve D, which the paper says "is internally calculated via Equations
 (3) and (4)" and never prints: fixing $\epsilon_o$ = {P['fig7_eps_o']} and
 $S_o$ = {P['fig7_C_So']:.0f} gives $L$ = {L_D:.4e} cm/cm³, {claims['curveD_L_over_LAB']:.3f}
@@ -606,12 +684,13 @@ for e_ in (P["fig4_eps_o"], P["fig7_eps_o"]):
         print(f"   the other root G = {g:.6f} puts complete gasification at s = 2G/3 - 1 = {2*g/3-1:+.6f} < 0")
 
 # %% [markdown]
-# ### The 75 % claim, to three digits
+# ### The 75 % claim, measured
 #
 # "Curves A and B are in good agreement up to about 75 % conversion and
 # diverge thereafter" (p. 384), and in the CONCLUSIONS, "some deviation ... is
 # found at high conversions (above about 75 %)". Both models are closed forms of
-# printed parameters, so the claim is a number.
+# printed parameters, so the claim can be
+# measured once a tolerance is chosen; the paper gives none, and this page takes 0.02 in $X$.
 #
 # **Which Petersen structure is curve B?** A Petersen solid has two degrees of
 # freedom $(r_p, L)$, and the caption prints three numbers, so a convention has
@@ -656,6 +735,11 @@ V = fig7_claims(FA, CA)
 assert V["max_upto"] == abs(FA.dAB(CA["kt_upto"])), "the largest gap up to X = 0.75 is at X = 0.75 itself"
 claims.value("fig7_max_dX_upto_75", V["max_upto"], rtol=1e-3)
 claims.value("fig7_X_at_two_points", V["X_part"], rtol=1e-4)
+claims.says("0.0218", "fig7_max_dX_upto_75")
+GAPS = {0.015: "0015", 0.03: "0030", 0.05: "0050"}   # other tolerances than 0.02
+PART = {g: FA.compare(gap=g)["X_part"] for g in GAPS}
+for g, tag in GAPS.items():
+    claims.value(f"fig7_X_part_gap_{tag}", PART[g], rtol=1e-4)
 claims.value("fig7_early_cross_X", V["early"], rtol=1e-3)
 claims.value("fig7_second_cross_X", V["second"], rtol=1e-3)
 claims.value("fig7_lead_max", V["lead"], rtol=1e-3)
@@ -675,6 +759,8 @@ for lab, kw in ((f"the middle root of eq. (7), G = {G_WRONG:.4f} (Fig7(..., G=..
                     ("early", "fig7_early_cross_X"), ("second", "fig7_second_cross_X"),
                     ("lead", "fig7_lead_max"), ("trail", "fig7_trail_max")):
         brk(lab, name, Vb[k])
+    for g, tag in GAPS.items():
+        brk(lab, f"fig7_X_part_gap_{tag}", fb.compare(gap=g)["X_part"])
     if "G" in kw:
         brk(lab, "fig7_rate0_excess", (RATE0_A - fb.ddAB(0.0)) / RATE0_A - 1)
     for pr, tag in (("eps_S", "eps_S"), ("S_L", "S_L")):
@@ -727,26 +813,28 @@ display(Markdown(rf"""
 Curve A has $\psi$ = {FA.psi:.4f}, so it has a rate maximum (at $X_M$ = {XM_eq33(FA.psi):.4f}).
 **Up to $X$ = {P['fig7_agreement_X']} the two curves differ by at most
 {claims['fig7_max_dX_upto_75']:.4f} in conversion** (at $X$ = 0.75 itself, where the
-gap is still growing), and **they first part by 0.02 at $X$ = {V['X_part']:.4f}**: the
-printed "about 75 %", to three digits. The two curves cross twice. Petersen's
+gap is still growing). They part by 0.02, a threshold this page chooses, at
+$X$ = {V['X_part']:.4f} ({PART[0.015]:.3f} for 0.015, {PART[0.03]:.3f} for 0.03, {PART[0.05]:.3f} for 0.05).
+The paper gives no threshold, so "about 75 %" is consistent with a tolerance of about 0.02
+in $X$, no more. The two curves cross twice. Petersen's
 initial rate is {100*claims['fig7_rate0_excess']:.2f} % the faster, so curve A trails
 curve B up to $X$ = {V['early']:.4f} (by at most {abs(d_ext[0]):.1e} in $X$) before
 overtaking; the second crossing is at $X$ = {V['second']:.4f}. Curve A leads by at most
 {V['lead']:.4f} before it and trails by at most {V['trail']:.4f} after it, at
 $X$ = {X_ext[2]:.4f}.
 
-**The third digit is the paper's convention.** Fixing curve B by $(\epsilon_o, S_o)$
+**The choice of curve B matters less than the threshold.** Fixing curve B by $(\epsilon_o, S_o)$
 instead (the pairing p. 384 assigns to curve D; it implies $L$ =
 {FIG7['eps_S'].L_B:.4e} cm/cm³) gives a largest gap of
 {claims['fig7_max_dX_eps_S']:.4f} and a parting conversion of
 {claims['fig7_X_part_eps_S']:.4f}; fixing it by $(S_o, L_o)$, which keeps both printed
 measurements and takes the porosity {FIG7['S_L'].eps_B:.4f} of the previous section,
 gives {claims['fig7_max_dX_S_L']:.4f} and {claims['fig7_X_part_S_L']:.4f}. The parting
-conversion therefore moves in the second digit across the three readings; all
-round to "about 75 %", and only the paper's own convention earns the three-digit
-statement.
+conversion moves by {max(V['X_part'], claims['fig7_X_part_eps_S'], claims['fig7_X_part_S_L']) - min(V['X_part'], claims['fig7_X_part_eps_S'], claims['fig7_X_part_S_L']):.3f} across the three readings, and by {PART[0.03] - PART[0.015]:.3f} between
+the thresholds 0.015 and 0.03.
 
-**The surfaces part far earlier than the conversions.** On the Fig. 4 set the
+**The surfaces part far earlier than the conversions**, as the paper says of its
+Figure 4: "the agreement is, in general, only fair" (p. 384). On the Fig. 4 set the
 random pore surface is {100*SURF['surf_dev_f4_25']:+.2f} % against Petersen's at
 $X$ = 0.25 and {100*SURF['surf_dev_f4_75']:+.2f} % at $X$ = 0.75; on curves A and B's set
 {100*SURF['surf_dev_AB_25']:+.2f} % and {100*SURF['surf_dev_AB_75']:+.2f} %.
@@ -925,7 +1013,7 @@ about the square root of that.
 **How good is the best $m$?** Its normalised misfit is
 {100*NRMS[2.0]:.2f} % at $\psi$ = 2, reaching 8 % at $\psi$ = {claims['nrms_8pct_psi']:.4f}, and rises with $\psi$, to {100*NRMS[5.0]:.1f} % at
 $\psi$ = 5 and {100*NRMS[10.0]:.1f} % at $\psi$ = 10, because no order-of-reaction model
-can produce a rate maximum. The abstract's "not consistent with the assumption of
+can produce a rate maximum. The statement in CONCLUSIONS AND SIGNIFICANCE (p. 379), "not consistent with the assumption of
 flat plate grains ($m = 0$) for any pore structure" holds as a claim about fit
 quality: at $\psi$ = 2, $m$ = 0 misfits by {100*claims['nrms_m0_psi2']:.1f} %. The
 unconstrained optimum does pass through $m$ = 0, at exactly one value,
@@ -942,9 +1030,9 @@ for m_, lab in ((P["grain_m_flatplate"], "flat plates"), (P["grain_m_cylinder"],
 print(f"   the m -> 1 branch is continuous: |X(m = 1) - X(m = 1 - 1e-9)| below 1e-7 (here {BRANCH:.1e})")
 
 # %% [markdown]
-# ### The printed defects
+# ### The printed defects, and a worked example that holds
 #
-# Three, each proved from the paper's own content and none repaired. Defect 1
+# Two defects, each proved from the paper's own content and none repaired. Defect 1
 # (Park and Levenspiel, 1976 in the text against 1975 in the reference list) is
 # in the data section.
 #
@@ -958,13 +1046,12 @@ print(f"   the m -> 1 branch is continuous: |X(m = 1) - X(m = 1 - 1e-9)| below 1
 # Whether the slip is "$m = 1$" for "$\psi = 1$" or for "$m = 2/3$" cannot be
 # decided from the document, so neither repair is asserted.
 #
-# **Defect 3: the optimal-porosity worked example (p. 383).** *"If, for
+# **The optimal-porosity worked example (p. 383)** is not one of them. *"If, for
 # example, a final $\epsilon = 0.3$ is sought for a solid where
 # $(S_o^2/2\pi L_o) = 0.67$, the initial $\epsilon_o$ should be 0.1 to maximize
-# the final surface area."* The printed 0.1 is not a root of the paper's own
-# eq. (35). The optimum is flat, so the surface it costs is small, which is
-# presumably where a one-figure answer came from; it is reported because eq.
-# (35) is an equation. Two typographical slips are recorded without comment:
+# the final surface area."* The cell below puts both printed numbers into eq. (35).
+# The pair is consistent at its printed precision.
+# Two typographical slips are recorded without comment:
 # "not clearly indentified" [*sic*, p. 382] and "This research was support by"
 # [*sic*, p. 385]; the NOTATION list spells "stoichimetric" [*sic*] for $p, q$.
 
@@ -987,6 +1074,17 @@ def eq35_numbers(Ghat_root=GHAT, Ghat_direct=GHAT):
                 resid=abs(stat35(P["opt_eps_o"], EPS_F, Ghat_root)),
                 deficit=1 - S_of_eps_o(P["opt_eps_o"], EPS_F, Ghat_root) / S_of_eps_o(root, EPS_F, Ghat_root))
 
+
+def eq35_group(e0, ef=EPS_F):
+    """S_o^2/(2 pi L_o) that eq. (35) pairs with the initial porosity ``e0``."""
+    return (1 - e0) * (1 + np.log((1 - ef) / (1 - e0)))
+
+
+claims.value("eq35_group_at_printed", eq35_group(P["opt_eps_o"]), rtol=1e-6)
+brk("the final porosity 0.3 read as 0.4 (eq35_group(..., ef=0.4))", "eq35_group_at_printed",
+    eq35_group(P["opt_eps_o"], ef=0.4))
+ROOT_LO, ROOT_HI = (float(eps_o_opt_block(EPS_F, GHAT + d)[0]) for d in (-0.005, 0.005))
+assert round(ROOT_LO, 1) == round(ROOT_HI, 1) == P["opt_eps_o"] and round(eq35_group(P["opt_eps_o"]), 2) == GHAT
 
 E35 = eq35_numbers()
 assert len(E35["all"]) == 2 and abs(E35["all"][0] - E35["root"]) < 1e-12
@@ -1024,10 +1122,12 @@ misfits by {100*claims['nrms_m1_at_psi1']:.2f} %, a factor
 {claims['m1_penalty_at_psi1']:.2f} worse than the optimum. $m$ = 1 is the exact optimum,
 but at $\psi$ = 0.
 
-**Defect 3 in numbers.** Eq. (35) at $\epsilon$ = {EPS_F} and $S_o^2/2\pi L_o$ = {GHAT}
-has its root at $\epsilon_o$ = {E35['root']:.7f} by the pymrm block solve, and the direct
-maximisation of eq. (27) agrees to below 1e-7 (here {E35['two_routes']:.1e}). At the
-printed 0.1 the residual is {claims['eq35_residual_at_printed']:.3e}, and the surface is
+**The worked example is consistent at its printed precision.** Eq. (35) at $\epsilon$ = {EPS_F} and
+$\epsilon_o$ = {P['opt_eps_o']} gives $S_o^2/2\pi L_o$ = {claims['eq35_group_at_printed']:.4f}, printed {GHAT}. Any group that
+rounds to {GHAT} has its root between {ROOT_LO:.3f} and {ROOT_HI:.3f}, all 0.1 to one decimal. At exactly {GHAT}
+the root is $\epsilon_o$ = {E35['root']:.7f} by the pymrm block solve, and the direct
+maximisation of eq. (27) agrees to below 1e-7 (here {E35['two_routes']:.1e}). The
+optimum is flat: at 0.1 the residual is {claims['eq35_residual_at_printed']:.3e}, and the surface is
 {claims['eq35_S_deficit_at_printed']:.2e} of the maximum below it. Inequality (36)'s
 window at $\epsilon$ = 0.3 is [{1+np.log(1-EPS_F):.4f}, {1-EPS_F:.1f}], so the printed
 "$\le$ 0.64 violates (36)" is the rounded-down lower bound, consistent. Eq. (35) has a
@@ -1101,7 +1201,7 @@ whether the chars met it cannot be checked from this paper.
 # %% [markdown]
 # ## Validation
 #
-# Nothing here is validated against data: there is none. What is validated is
+# Nothing here is validated against a measured curve: the paper prints none as numbers. What is validated is
 # that the page computes the paper's equations correctly, by routes that share
 # no code, and that every number it reports moves when a defect is injected.
 #
@@ -1387,12 +1487,17 @@ real work.
 """))
 
 # %% [markdown]
-# ### The reduction to the published `B3.1`
+# ### The grain model's integral, the published `B3.1`, and the model's exact limits
 #
-# The abstract's first special case is the grain model, and its integrated form
+# The paper compares its model with the grain model, whose integrated form
 # at $m = 2/3$ is eq. (40), $X = 1-(1-\tau/3)^3$: the reaction-control shrinking
 # core, the published `B3.1`'s Yagi-Kunii eq. (6) in its $\omega\to0$ limit,
-# transcribed there from a 1955 Combustion Symposium scan.
+# transcribed there from a 1955 Combustion Symposium scan. The identity checks the
+# reprint of the grain model; no random pore equation enters it. The random pore
+# model does not reduce to eq. (40) for any $\psi$: the last part of the cell below
+# finds the $\psi$ that brings eq. (32) closest and measures what is left. Its exact
+# limits are the volume reaction model ($\psi = 0$, $\sigma\to\infty$) and, for
+# $\sigma\to0$, the shrinking particle $X = 1-(1-\tau/\sigma)^3$.
 #
 # **Reading `B3.1` before using it** (it has no `data/` directory, so what
 # travels is its findings):
@@ -1443,15 +1548,63 @@ brk("B3.1's eq. (6): the numerator's gamma coefficient doubled (yagi_kunii_eq6(.
     "b31_eq40_identity", b31_identity(gamma_coef=2.0))
 brk("B3.1's eq. (6) numerator: gamma x read as gamma x^2 (yagi_kunii_eq6(..., x_power=2))",
     "b31_published_reconcile", abs(b31_reaction_limit(x_power=2.0) - B31_COMMITTED) / B31_COMMITTED)
-print("Bhatia eq. (40) against Yagi-Kunii eq. (6) at omega = 0, over gamma from 1e-6 to 1e12:")
+print("Grain model, eq. (40), against Yagi-Kunii eq. (6) at omega = 0, over gamma from 1e-6 to 1e12:")
 print(f"   max |diff| below 1e-15 (here {claims['b31_eq40_identity']:.1e}); the gamma range cannot fail, gamma cancels.")
 print(f"B3.1's committed eq6_to_reaction_limit = {B31_COMMITTED:.6e}; recomputed here on B3.1's grid "
       f"{b31_reaction_limit():.6e},")
 print(f"   relative difference below 1e-5 (here {claims['b31_published_reconcile']:.1e}): the 3.85e-10 is B3.1's "
       "omega = 1e-9, not a transcription difference.")
 
+
+def rpm_vs_grain(m_=2 / 3, quarter=4.0):
+    """psi that minimises the largest |eq. (32) - grain model| at sigma -> infinity, and that largest gap.
+
+    X rises with psi, so the largest lead rises and the largest lag falls with it: the
+    minimum is where they are equal. Both sit at roots of the analytic d(gap)/d(tau) or
+    at the grain model's burnout.
+    """
+    end = 1 / (1 - m_)
+
+    def gaps(pv):
+        def slope(t):
+            return (float(1 - X_of_tau(t, pv, quarter=quarter)) * (1 + 2 * pv * t / quarter)
+                    - (1 - (1 - m_) * t)**(m_ / (1 - m_)))
+        at = [*find_roots(slope, 1e-6, end * (1 - 1e-9), n_scan=64)["roots"], end]
+        d = [float(X_of_tau(t, pv, quarter=quarter) - X_grain(t, m_)) for t in at]
+        return max(max(d), 0.0), max(-min(d), 0.0)
+    best = unique_root(lambda pv: gaps(pv)[0] - gaps(pv)[1], 0.05, 6.0, n_scan=24, xtol=1e-12)
+    return best, gaps(best)[0]
+
+
+def small_sigma_gap(sigma, pv):
+    """Largest |eq. (32) - (1 - (1 - tau/sigma)^3)| over 0 < tau < sigma, at the root of its derivative."""
+    def slope(t):
+        e = np.exp(-t * (1 + pv * t / 4))
+        return (1 - t / sigma) * e * (1 + pv * t / 2) - 3 * (1 - e) / sigma
+    t = unique_root(slope, 1e-6 * sigma, sigma * (1 - 1e-9), n_scan=64)
+    return float(abs(X_of_tau(t, pv, sigma) - (1 - (1 - t / sigma)**3)))
+
+
+PSI_G, GAP_G = rpm_vs_grain()
+claims.value("rpm_vs_grain_best_psi", PSI_G, rtol=1e-6)
+claims.value("rpm_vs_grain_min_max_dX", GAP_G, rtol=1e-6)
+claims.says("1.03", "rpm_vs_grain_best_psi")
+claims.says("0.0131", "rpm_vs_grain_min_max_dX")
+_g12 = rpm_vs_grain(m_=0.5)
+brk("grains read as cylinders, m = 1/2 (rpm_vs_grain(m_=0.5))", "rpm_vs_grain_best_psi", _g12[0])
+brk("grains read as cylinders, m = 1/2 (rpm_vs_grain(m_=0.5))", "rpm_vs_grain_min_max_dX", _g12[1])
+SMALL = {pv: small_sigma_gap(0.01, pv) for pv in (0.0, 1.0, 2.0, 10.0, 100.0)}
+claims.value("small_sigma_shrinking_max_dX", max(SMALL.values()), rtol=1e-5)
+brk("sigma read as 0.1 instead of 0.01 (small_sigma_gap(0.1, ...))", "small_sigma_shrinking_max_dX",
+    max(small_sigma_gap(0.1, pv) for pv in SMALL))
+print(f"random pore model against eq. (40), sigma -> infinity: closest at psi = {PSI_G:.4f}, where the largest "
+      f"|dX| is still {GAP_G:.4f};")
+print("   eq. (40) ends at tau = 3, while eq. (32) has no finite burnout at sigma -> infinity.")
+print(f"random pore model at sigma = 0.01 against the shrinking particle 1 - (1 - tau/sigma)^3: "
+      f"largest |dX| {max(SMALL.values()):.2e} over psi = 0 to 100.")
+
 fig, ax = plt.subplots(figsize=(5.4, 3.3))
-ax.plot(Xid, 3 * tau_over_3, lw=2.4, label=r"Bhatia eq. (40): $\tau = 3[1-(1-X)^{1/3}]$")
+ax.plot(Xid, 3 * tau_over_3, lw=2.4, label=r"grain model, eq. (40): $\tau = 3[1-(1-X)^{1/3}]$")
 ax.plot(Xid[::40], 3 * yagi_kunii_eq6((1 - Xid[::40])**(1 / 3), 0.0, 1.0), "o", ms=4, label=r"B3.1 eq. (6), $\omega\to0$")
 ax.set(xlabel="conversion $X$", ylabel=r"$\tau$"); ax.legend(fontsize=8)
 fig.tight_layout(); plt.show()
@@ -1565,8 +1718,8 @@ print(f" 3. eq. (20)'s exponent halved: Avrami's law then stays below Petersen's
 # ## Reuse
 #
 # **Use this page for** the random pore model itself: `X_of_tau` (eq. 32),
-# `SS0_of_X` (eq. 31), `XM_eq33` and `psi_of` are the whole kinetic-control
-# model, and `rate37` drops into any solid-conversion source term where the
+# `SS0_of_X` (eq. 31), `XM_eq33` and `psi_of` are the kinetic-control
+# model within the ranges of the first trap, and `rate37` drops into any solid-conversion source term where the
 # surface evolves. `m_star(psi)` gives the grain shape factor equivalent to a
 # pore structure, and `I_nrms(psi, m)` says how badly that equivalence misfits:
 # check it before adopting an order-of-reaction model for a porous solid.
@@ -1575,6 +1728,10 @@ print(f" 3. eq. (20)'s exponent halved: Avrami's law then stays below Petersen's
 #
 # **The traps:**
 #
+# - **The closed forms do not stop at burnout.** Use `X_of_tau` for
+#   $\tau \le \sigma$ and `X_petersen` for $s \le 2G/3 - 1$, and set $X = 1$ beyond;
+#   `XM_eq33` has a meaning only for $\psi \ge 2$, and `SS0_of_X` only for $X < 1$.
+#   `SS0_of_X`, `XM_eq33` and `rate37` are the $\sigma \to \infty$ forms.
 # - **Eq. (7) has three real roots and the paper does not say which.** Only
 #   $G = 3/(2u_o)$, the largest, is consistent with eqs. (3), (4) and (6). The
 #   middle root puts complete gasification at a negative time and wrecks the
@@ -1591,8 +1748,9 @@ print(f" 3. eq. (20)'s exponent halved: Avrami's law then stays below Petersen's
 # - **$I$ in closed form loses digits to cancellation** when the misfit is
 #   small; for a small misfit integrate it directly.
 #
-# **Do not use this page as evidence about any real solid.** Its only
-# experimental content is a figure it deliberately does not touch. The three
+# **Do not use this page as evidence about any real solid.** The paper's one
+# plotted comparison with experiment is not digitised, and its three maxima quoted in
+# prose test only where a maximum may lie. The three
 # char numbers are transcribed prose, and everything derived from them is a
 # prediction of the model at those parameters. Anyone with the Hashimoto et al.
 # (1979) tables can build the comparison this page leaves open. **Do not

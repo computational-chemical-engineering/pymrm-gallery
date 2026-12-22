@@ -2,7 +2,7 @@
   "page": "B3.3",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -15,6 +15,11 @@
       "structural": true,
       "note": "a count of sympy identities; it verifies the paper's algebra, and no numerical defect can move it"
     },
+    "XM_sup": {
+      "kind": "value",
+      "value": 0.3934693402873666,
+      "rtol": 1e-06
+    },
     "XM_sup_vs_printed_rel": {
       "kind": "value",
       "value": 0.0011942500950803047,
@@ -24,6 +29,38 @@
       "kind": "value",
       "value": 1292.8046364983272,
       "rtol": 0.0001
+    },
+    "walker_raats_psi": {
+      "kind": "value",
+      "value": 13.007291412923605,
+      "rtol": 1e-06
+    },
+    "kawahata_lo_minus_XM_sup": {
+      "kind": "value",
+      "value": 0.0065306597126334465,
+      "rtol": 0.0001
+    },
+    "rate_max_onset_psi_sigma_inf": {
+      "kind": "value",
+      "value": 1.9999996664328685,
+      "rtol": 1e-05
+    },
+    "rate_max_onset_psi_sigma_100": {
+      "kind": "value",
+      "value": 2.121199625567566,
+      "rtol": 1e-05
+    },
+    "rate_max_onset_psi_sigma_10": {
+      "kind": "value",
+      "value": 3.319999052470521,
+      "rtol": 1e-05
+    },
+    "rate_max_onset_formula_rel": {
+      "kind": "bound",
+      "value": 2.7820578478721103e-06,
+      "max": 1e-05,
+      "basis": "theory",
+      "note": "central second difference with step 1e-3 against 2 + 12/sigma + 12/sigma^2, error of order step^2"
     },
     "psi_fig4_vs_printed_rel": {
       "kind": "value",
@@ -70,6 +107,21 @@
     "fig7_X_at_two_points": {
       "kind": "value",
       "value": 0.7423246049774173,
+      "rtol": 0.0001
+    },
+    "fig7_X_part_gap_0015": {
+      "kind": "value",
+      "value": 0.7189880678949274,
+      "rtol": 0.0001
+    },
+    "fig7_X_part_gap_0030": {
+      "kind": "value",
+      "value": 0.7832003104849261,
+      "rtol": 0.0001
+    },
+    "fig7_X_part_gap_0050": {
+      "kind": "value",
+      "value": 0.8536838835332485,
       "rtol": 0.0001
     },
     "fig7_early_cross_X": {
@@ -232,6 +284,11 @@
       "kind": "value",
       "value": 5.3361466547432,
       "rtol": 0.0001
+    },
+    "eq35_group_at_printed": {
+      "kind": "value",
+      "value": 0.6738170145471845,
+      "rtol": 1e-06
     },
     "eq35_root_eps_o": {
       "kind": "value",
@@ -414,6 +471,21 @@
       "basis": "tolerance",
       "note": "round-off of a 4e-10 difference evaluated by two codes, eps/4e-10 = 6e-7"
     },
+    "rpm_vs_grain_best_psi": {
+      "kind": "value",
+      "value": 1.0268026087380184,
+      "rtol": 1e-06
+    },
+    "rpm_vs_grain_min_max_dX": {
+      "kind": "value",
+      "value": 0.013116002365457735,
+      "rtol": 1e-06
+    },
+    "small_sigma_shrinking_max_dX": {
+      "kind": "value",
+      "value": 0.0011205255901372002,
+      "rtol": 1e-05
+    },
     "reference_csv_max_rel": {
       "kind": "bound",
       "value": 4.55177482464709e-12,
@@ -422,13 +494,50 @@
       "note": "the table is printed to 12 significant figures"
     }
   },
-  "quoted": {},
+  "quoted": {
+    "XM_sup": [
+      "39.35 %"
+    ],
+    "walker_raats_psi": [
+      "13.0"
+    ],
+    "fig7_max_dX_upto_75": [
+      "0.0218"
+    ],
+    "rpm_vs_grain_best_psi": [
+      "1.03"
+    ],
+    "rpm_vs_grain_min_max_dX": [
+      "0.0131"
+    ]
+  },
   "breaks": {
     "XM_sup_vs_printed_rel": [
       "eq. (33) as (2-psi)/psi (XM_eq33(..., denom=1))"
     ],
     "XM_exceeds_printed_psi": [
       "eq. (33) as (2-psi)/psi (XM_eq33(..., denom=1))"
+    ],
+    "XM_sup": [
+      "eq. (33) as (2-psi)/psi (XM_eq33(..., denom=1))"
+    ],
+    "walker_raats_psi": [
+      "eq. (33) as (2-psi)/psi (XM_eq33(..., denom=1))"
+    ],
+    "kawahata_lo_minus_XM_sup": [
+      "eq. (33) as (2-psi)/psi (XM_eq33(..., denom=1))"
+    ],
+    "rate_max_onset_psi_sigma_inf": [
+      "eq. (32) with psi tau/2 for psi tau/4 (psi_onset(..., quarter=2))"
+    ],
+    "rate_max_onset_psi_sigma_100": [
+      "eq. (32) with psi tau/2 for psi tau/4 (psi_onset(..., quarter=2))"
+    ],
+    "rate_max_onset_psi_sigma_10": [
+      "eq. (32) with psi tau/2 for psi tau/4 (psi_onset(..., quarter=2))"
+    ],
+    "rate_max_onset_formula_rel": [
+      "eq. (32) with psi tau/2 for psi tau/4 (psi_onset(..., quarter=2))"
     ],
     "psi_fig4_vs_printed_rel": [
       "psi with (1 - eps_o) dropped (psi_of(..., keep_porosity=False))",
@@ -471,6 +580,18 @@
       "eq. (32) with psi tau/2 for psi tau/4 (Fig7(..., quarter=2))"
     ],
     "fig7_trail_max": [
+      "eq. (32) with psi tau/2 for psi tau/4 (Fig7(..., quarter=2))"
+    ],
+    "fig7_X_part_gap_0015": [
+      "the middle root of eq. (7), G = 1.0517 (Fig7(..., G=...))",
+      "eq. (32) with psi tau/2 for psi tau/4 (Fig7(..., quarter=2))"
+    ],
+    "fig7_X_part_gap_0030": [
+      "the middle root of eq. (7), G = 1.0517 (Fig7(..., G=...))",
+      "eq. (32) with psi tau/2 for psi tau/4 (Fig7(..., quarter=2))"
+    ],
+    "fig7_X_part_gap_0050": [
+      "the middle root of eq. (7), G = 1.0517 (Fig7(..., G=...))",
       "eq. (32) with psi tau/2 for psi tau/4 (Fig7(..., quarter=2))"
     ],
     "fig7_rate0_excess": [
@@ -553,6 +674,9 @@
     ],
     "m1_penalty_at_psi1": [
       "I with the (1-X)^1 factor dropped (m_star(..., p=0))"
+    ],
+    "eq35_group_at_printed": [
+      "the final porosity 0.3 read as 0.4 (eq35_group(..., ef=0.4))"
     ],
     "eq35_root_eps_o": [
       "the printed group 0.67 read as 0.68 (eps_o_opt_block(..., 0.68))",
@@ -648,6 +772,15 @@
     ],
     "b31_published_reconcile": [
       "B3.1's eq. (6) numerator: gamma x read as gamma x^2 (yagi_kunii_eq6(..., x_power=2))"
+    ],
+    "rpm_vs_grain_best_psi": [
+      "grains read as cylinders, m = 1/2 (rpm_vs_grain(m_=0.5))"
+    ],
+    "rpm_vs_grain_min_max_dX": [
+      "grains read as cylinders, m = 1/2 (rpm_vs_grain(m_=0.5))"
+    ],
+    "small_sigma_shrinking_max_dX": [
+      "sigma read as 0.1 instead of 0.01 (small_sigma_gap(0.1, ...))"
     ],
     "reference_csv_max_rel": [
       "eq. (32) with psi tau/2 for psi tau/4 (X_of_tau(..., quarter=2))"

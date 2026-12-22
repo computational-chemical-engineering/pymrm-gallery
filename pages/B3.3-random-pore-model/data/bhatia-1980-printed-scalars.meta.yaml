@@ -29,13 +29,14 @@ conditions: >
   (p. 385) and a scan-garbled "surfaces" (p. 380) - never as a caption or a
   cross-reference.
 
-  CONSEQUENCE, STATED PLAINLY: the paper's only comparison with experiment is
+  CONSEQUENCE, STATED PLAINLY: the paper's only plotted comparison with experiment is
   FIGURE 8 (p. 384), a scatter of [S/(1-X)]^2 against ln[1/(1-X)] for the CS
   and VC chars of Hashimoto et al. (1979). It is NOT digitised here, and no
   point, curve or axis coordinate is taken from it or from any other figure.
   The three numbers page B3.3 uses from that comparison - S_o = 520 m2/cm3 and
   psi = 6.9, 13.7 - are printed in PROSE on p. 385 and are transcribed from the
-  prose. Page B3.3 therefore does NOT establish the empirical adequacy of the
+  prose. Pages 382-383 also compare eq. (33) in prose with three measured maxima
+  (walker_raats_XM, kawahata_XM_lo and _hi, dutta_XM_max). Page B3.3 therefore does NOT establish the empirical adequacy of the
   random pore model and says so repeatedly.
 
 acquisition:
