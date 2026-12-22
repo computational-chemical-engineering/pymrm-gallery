@@ -33,8 +33,9 @@
 #
 # **The method returns the paper's sums of squares for two to five sites from the paper's own first guesses, with either
 # optimiser, once two masses of Table 1 are corrected. The sixth site is found because the test data carry almost no
-# error. With random errors as large as those left in the paper's own polypropylene fit, even the best possible test
-# would mostly miss it.** The numbers and the conditions behind this statement are under "The answer" at the end of the
+# error. With independent random errors as large as those left in the paper's own polypropylene fit, on the 71 points at
+# which this page samples the curve, even the best possible test would mostly miss it; more independent points or smaller
+# errors bring it back.** The numbers and the conditions behind this statement are under "The answer" at the end of the
 # results.
 
 # %%
@@ -165,7 +166,7 @@ def table(rows):
 #   the smaller $s$ is $(s_2 - b)/(s_2 - s_1)$.
 # - **Why both methods share their stationary points.** At $m = \hat m(\tau)$ the derivative of the sum of squares $F(\tau, m)$ with respect
 #   to $m$ is zero, so $dr_2/d\tau = \partial F/\partial\tau$. A stationary point of one is a stationary point of the other (for $A$ of
-#   full rank). Two methods that agree have found a common stationary point, which need not be the lowest.
+#   full rank and masses inside the range of Eq. 7). Two methods that agree have found a common stationary point, which need not be the lowest.
 # - **The best possible test.** Let $W_5$ and $W_6$ be two known curves and let the errors be independent and Gaussian with a known
 #   size $\sigma$, constant in $\log r$. By the Neyman-Pearson lemma no test with 5 % false alarms detects the
 #   second curve more often than $\Phi(d' - 1.645)$, with $d' = |W_6 - W_5|/\sigma$. A detection rate of 95 % needs $d' = 3.29$.
@@ -627,11 +628,11 @@ def units_off(ssr):
     return {n: abs(s - TABLE2[n]) / unit(text[n]) for n, s in ssr.items()}
 
 
-def study_table2(w=None, cap=5000, itmax=5000):
+def study_table2(w=None, cap=5000, itmax=5000, gp_itmax=None):
     """R2: both optimisers along the printed rules, on five-digit data; ``cap`` stops the six-site LM fit early."""
     w = significant(W_TEST) if w is None else w
     start = two_site_start(*MODEL_AVERAGES)
-    lm, gp = (grow(k, w, start, 5, itmax=itmax) for k in ("LM", "GP"))
+    lm, gp = (grow(k, w, start, 5, itmax=n) for k, n in (("LM", itmax), ("GP", gp_itmax or itmax)))
     lm[6] = optimise("LM", w, *add_site(lm[5]["tau"], lm[5]["m"]), itmax=cap)
     gp[6] = optimise("GP", w, *add_site(gp[5]["tau"], gp[5]["m"]))
     low = ladder(w, 5)
@@ -657,7 +658,7 @@ def readings():
         "log r from 1.0": score(*grid(1.0, 5.0, 0.05)),
         "log r to 5.25": score(*grid(1.5, 5.25, 0.05)),
         "masses as printed in Table 1": score(distribution(TAU, M_PRINTED)),
-        "sum m not imposed": score(W_TEST, closed=False),
+        "sum m not imposed (a test of Eq. 3)": score(W_TEST, closed=False),
         "step 0.1 in log r": score(*grid(1.5, 5.0, 0.1)),
         "step 0.025 in log r": score(*grid(1.5, 5.0, 0.025)),
         "ordinate w(ln r)": score(W_TEST, scale=LN10**-2),
@@ -736,26 +737,65 @@ def correlated_distance(d, sigma, rho, step=0.05, spacing_pp=None):
     return float(np.sqrt(d @ solve_toeplitz(a ** np.arange(len(d)), d))) / sigma
 
 
-def study_noise_bound(sigma=SIGMA, lag=1):
+def study_noise_bound(sigma=SIGMA, lag=1, rho_combo=0.9, halved=True):
     """R5: d' and detection rate of the best test, five and four sites against six; the error levels tried."""
     d5, d4 = (float(np.linalg.norm(CLOSEST[n])) for n in (5, 4))
     scale = sigma / SIGMA
     e9 = 1e-3 * FIG["9b"][:, 1]
     cuts = [np.sqrt(np.mean(e9[k:] ** 2)) for k in range(51)]  # every cut that keeps half of the markers or more
-    others = {"71 points": np.sqrt(TABLE4[6] / (71 - 11)), "smallest after leaving out the tail": min(cuts)}
+    scatter = np.sqrt(np.mean(np.diff(e9) ** 2) / (2.0 if halved else 1.0))  # point-to-point scatter of Fig. 9b
+    others = {"71 points": np.sqrt(TABLE4[6] / (71 - 11)), "smallest after leaving out the tail": min(cuts),
+              "point scatter": scatter}
     powers = {k: power(d5, scale * s) for k, s in others.items()}
     rho = np.linspace(0.0, 0.9, 91)
     d_rho = np.array([correlated_distance(CLOSEST[5], sigma, x) for x in rho])
     se_tau, se_m = standard_errors(TAU, M_USED)
     tail = {k: float(FIG[k][lag:, 1] @ FIG[k][:-lag, 1] / (FIG[k][:, 1] @ FIG[k][:, 1])) for k in ("8b", "9b")}
     return dict(c13_dprime=d5 / sigma, c13_power=power(d5, sigma), c13_power_71=powers["71 points"],
-                c13_power_tail=powers["smallest after leaving out the tail"],
+                c13_power_tail=powers["smallest after leaving out the tail"], c13_scatter=scatter,
+                c13_power_scatter=powers["point scatter"], c13_levels_low=min(powers.values()),
+                c13_levels_high=max(powers.values()),
+                c13_power_tail_corr=float(norm.cdf(correlated_distance(CLOSEST[5], scale * min(cuts), rho_combo) - Z95)),
                 c13_power_corr=float(norm.cdf(d_rho - Z95).max()),
                 c13_power_97=float(norm.cdf(correlated_distance(CLOSEST[5], sigma, 0.97) - Z95)),
                 c13_power_max=max([power(d5, sigma), *powers.values(), *norm.cdf(d_rho - Z95)]),
                 c14_dprime=d4 / sigma, c14_power=power(d4, sigma), c15_mass1=se_m[0] * sigma / M_USED[0],
                 c15_tau2=se_tau[1] * sigma, c13_lag1_8b=tail["8b"], c13_lag1_9b=tail["9b"],
                 c13_sigma_share=sigma / W_TEST.max())
+
+
+def study_points(counts=(100, 230, 701), sigma=SIGMA):
+    """R5: d' and detection rate with other numbers of independent points on log r = 1.5 to 5, at the same error per point.
+
+    Each count is refitted on its own grid; the square-root law scales d' of the 71-point grid by sqrt(count/71)."""
+    d71 = float(np.linalg.norm(CLOSEST[5]))
+    out = {}
+    for label, n in zip((100, 230, 701), counts):
+        r = 10.0 ** np.linspace(1.5, 5.0, n)
+        w = distribution(TAU, M_USED, r)
+        d = np.sqrt(best(w, [_exact[5][1]], r)[0])
+        out[f"c13_power_n{label}"] = power(d, sigma)
+        out[f"c13_sqrt_n{label}"] = power(d71 * np.sqrt(n / len(R)), sigma)
+    return out
+
+
+def study_f_table4(step=(5, 6), counts=(len(R), len(R_PP)), level=0.05):
+    """R5: the F test of the simulation applied to the step of Table 4 (polypropylene) from step[0] to step[1] sites."""
+    old, new = (TABLE4[n] for n in step)
+    out = {}
+    for label, n in zip((71, 100), counts):
+        free = n - (2 * step[1] - 1)
+        out[f"v_ft_f{label}"] = 0.5 * (old - new) / (new / free)
+        out[f"v_ft_fc{label}"] = float(f_distribution.ppf(1.0 - level, 2, free))
+    out["v_ft_margin"] = min(out[f"v_ft_f{n}"] / out[f"v_ft_fc{n}"] for n in (71, 100))
+    return out
+
+
+def study_table3(sites="3"):
+    """R4: iterations of the two methods in one row of Table 3."""
+    row = T36[T36.sites.astype(str) == sites].astype(int).iloc[0]
+    return dict(c9_lm3=int(row.model_lm_iter), c9_gp3=int(row.model_gp_iter),
+                c9_lm_over_gp3=row.model_lm_iter / row.model_gp_iter)
 
 
 def study_flips(d5=None):
@@ -894,10 +934,10 @@ def study_pp(sign=1.0, n_convex=None, source="8b", n_max=7):
     return out, lm
 
 
-def study_pp_free(n=7):
-    """R7: n sites by Golub-Pereyra without a sign condition on the masses, against its six-site fit."""
+def study_pp_free(n=7, base=6):
+    """R7: n sites by Golub-Pereyra without a sign condition on the masses, against its fit with ``base`` sites."""
     gp = grow("GP", pp_curve(), two_site_start(*PP_AVERAGES), 7, R_PP, itmax=3000)
-    return dict(c20_free_mass=float(gp[n]["m"].min()), c20_free_ssr=gp[n]["ssr"] / gp[6]["ssr"])
+    return dict(c20_free_mass=float(gp[n]["m"].min()), c20_free_ssr=gp[n]["ssr"] / gp[base]["ssr"])
 
 
 def study_pp_distance(sigma=SIGMA):
@@ -934,8 +974,8 @@ Fig. 1 prints averages of 1594, 6780 and 15604 (p. 2259). The sites of Table 1 a
 
 These masses are inferred from the printed averages. Of all sets of six positive two-decimal masses that sum to 1, with the $\\tau$ of Table 1,
 <<c3_count>> gives the three printed averages. (If the averages were known to 1 % only, <<c3_total>> sets would pass.) The
-drawn site curves of Fig. 1 agree: the lowest one peaks near 0.06, and a mass of 0.05 gives <<c1_peak1:.4f>>; the highest
-peaks near 0.37, and a mass of 0.30 gives <<c1_peak3:.4f>>.
+drawn site curves of Fig. 1 agree: the lowest one peaks near 0.06 (read by eye), and a mass of 0.05 gives <<c1_peak1:.4f>>; the highest
+peaks near 0.37 (read by eye), and a mass of 0.30 gives <<c1_peak3:.4f>>.
 
 The printed first guesses (p. 2260: 0.00108, 0.00017 and 0.503) follow from the printed averages through the closed-form start, which gives
 <<c4_tau1:.6f>>, <<c4_tau2:.6f>> and <<c4_m1:.4f>>; <<c4_rounding>> of 3 round to the printed ones. From here on, "Table 1" means
@@ -964,7 +1004,7 @@ From the printed first guesses and the rule for adding a site, both optimisers r
 sites. The largest difference is <<c5_max_units:.2f>> of one unit in the last printed digit, and the two methods agree with each other and with
 the lowest of many starts to better than 1e-6.
 
-The paper does not print the grid, the ordinate, the weights or whether the masses are forced to sum to 1. The second table scores each reading by its largest
+The paper does not print the grid, the ordinate or the weights. Eqs. 3 and 4 (p. 2258) print the sum of the masses, so the reading without it tests Eq. 3. The second table scores each reading by its largest
 relative gap to Table 2. The reading used here has <<r2_score:.4f>>. A wider grid (up to <<r2_wide:.3f>>) or exact
 data (<<r2_exact:.4f>>) are not clearly separated by Table 2. The other six are off by <<r2_rejected:.2f>> or more, the masses as printed in Table 1 among them.
 
@@ -1003,7 +1043,7 @@ With exact data six sites would fit perfectly. Table 2 prints 2.14e-10, and the 
 round-off errors when generating and fitting the model distribution" (p. 2260). Data rounded to five significant digits leave <<c7_ssr6:.3e>>, which is <<c7_ratio:.3f>> times the
 printed value. Four digits leave <<c7_four:.2e>>, <<c7_four_ratio:.0f>> times the printed value, and six digits <<c7_six:.2e>>, <<c7_six_ratio:.3f>> times. The recomputed
 five-digit residuals also correlate with those drawn in Fig. 5b (<<c8_corr_5b:.3f>>, DIGITISED); not every marker is explained. This
-reproduces the floor. It does not show which arithmetic the authors used.
+reproduces the floor.
 
 The sixth site does not need five digits. With four, five sites still leave <<c7_coarse_margin:.0f>> times the SSR of six. What the test
 case needs is data with almost no error, and R5 puts a number on "almost".
@@ -1028,10 +1068,11 @@ print("page's loops, trial steps LM/GP to within 1 % of the final SSR, five-digi
       + "; ".join(f"{n} sites {STEPS['five digits'][n][0]}/{STEPS['five digits'][n][1]}" for n in range(2, 6)))
 print(f"six sites (here {STEPS['five digits'][6][0]}/{STEPS['five digits'][6][1]}; with exact data {STEPS['exact'][6][0]}/{STEPS['exact'][6][1]})")
 B["rule_start"] = 1.0 / MODEL_AVERAGES[0]
+B.update(study_table3())
 say("""
 **Iterations.** The paper says that Golub-Pereyra "requires fewer iterations" (p. 2261). That holds for the printed totals. Row by row, it needs *more*
-iterations in <<c9_more>> of the <<c9_total>> rows of Tables 3 and 6; the six-site rows decide the totals. The page's own loops show the same split: for two to five
-sites LM needs at most <<c10_low:.2f>> times the steps of GP, for six sites more than three times as many. The counts themselves are
+iterations in <<c9_more>> of the <<c9_total>> rows of Tables 3 and 6; the six-site rows decide the totals. The page's own loops need at most <<c10_low:.2f>> times as many steps with LM as with GP for two to five
+sites, and more than three times as many for six. At three sites this differs from the paper: Table 3 has LM slower (<<c9_lm3:.0f>> against <<c9_gp3:.0f>>), the page's loop does not. The counts themselves are
 not reproduced: the paper prints neither its convergence criterion nor what it counts as an iteration.
 
 **Agreement.** The paper is careful here. It says that a formal proof of uniqueness is not possible, and calls the agreement of two
@@ -1051,23 +1092,33 @@ These starts are the page's, chosen to show the effect; the paper's own rule doe
 
 # %%
 B.update(study_noise_bound())
+B.update(study_points())
+B.update(study_f_table4())
 B.update(study_flips())
 B["c13_sigma"] = SIGMA
 B.update(study_simulation())
+B.update(c16_least_stop=min(B[k] for k in ("c16_f_stop5", "c16_ratio_stop5", "c16_strict_stop4")))
 B.update(loose=LOOSE, strict=STRICT)
 say("""
 **The bound.** The polypropylene fit with six sites leaves a sum of squares of 3.75e-4 (Table 4). With 100 points and 11 parameters that is an error of
 $\\sigma$ = <<c13_sigma:.3e>> per point, <<c13_sigma_share:.3%>> of the peak of the test curve. This level comes from another sample's fit residual, not from
 the test case. Put on the test curve, it leaves the six-site curve only $d'$ = <<c13_dprime:.3f>> away from the best five-site curve. **The best possible test, one that knows both curves and the
 error level, then detects the sixth site in <<c13_power:.1%>> of cases at 5 % false alarms.** This holds for independent Gaussian errors of constant size in
-$\\log r$. A method that has to fit the sites and estimate the error cannot do better at the same rate of false alarms.
+$\\log r$ on the 71 points of this page's grid. A method that has to fit the sites and estimate the error cannot do better at the same rate of false alarms.
 
-| | detection of the sixth site |
+| on 71 points unless a row says otherwise | detection of the sixth site |
 |---|---|
-| error level from 100 points | <<c13_power:.3f>> |
-| from 71 points | <<c13_power_71:.3f>> |
+| error level estimated from the polypropylene fit with 100 points | <<c13_power:.3f>> |
+| the same estimate with 71 points | <<c13_power_71:.3f>> |
+| point-to-point scatter of the residuals of Fig. 9b (<<c13_scatter:.2e>>, DIGITISED) | <<c13_power_scatter:.3f>> |
 | from the residuals of Fig. 9b with the short-chain tail left out (the smallest rms over every cut that keeps at least half of the markers) | <<c13_power_tail:.3f>> |
 | neighbouring residuals correlated, lag-1 correlation 0 to 0.9 (largest) | <<c13_power_corr:.3f>> |
+| tail left out and lag-1 correlation 0.9 together | <<c13_power_tail_corr:.3f>> |
+| 100 independent points, same error per point, refitted on that grid (square-root law: <<c13_sqrt_n100:.3f>>) | <<c13_power_n100:.3f>> |
+| 230 independent points (square-root law: <<c13_sqrt_n230:.3f>>) | <<c13_power_n230:.3f>> |
+| 701 independent points (square-root law: <<c13_sqrt_n701:.3f>>) | <<c13_power_n701:.3f>> |
+
+The levels and correlations varied one at a time on 71 points give at most <<c13_power_max:.3f>>. The square-root law lets $d'$ grow with the square root of the number of points.
 
 The correlated case matters because the paper's own residuals are correlated: the lag-1 correlation is <<c13_lag1_8b:.2f>> in Fig. 8b and <<c13_lag1_9b:.2f>> in Fig. 9b (DIGITISED).
 At a lag-1 correlation of 0.97 the detection rate would be <<c13_power_97:.2f>>, so the figure is not a bound for errors that are correlated more strongly than these.
@@ -1088,8 +1139,11 @@ whether the SSR improves "significantly" and prints no threshold, so two reading
 | SSR must fall below <<loose:.3f>> times (the step from five to six sites that the paper refuses in Table 4) | five sites in (here <<c16_ratio_stop5>>) of 100, six in none | six in none |
 | SSR must fall to <<strict:.3f>> times (the step from four to five sites that it accepts) | four sites in (here <<c16_strict_stop4>>) of 100 | |
 
-So with these chosen readings the rule stops at five sites on nearly all copies, and at four if read strictly. The simulated detection rate stays below the
+So with these chosen readings the rule stops at five sites on at least nine in ten copies of the six-site curve, and at four on at least as many if read strictly. The simulated detection rate stays below the
 bound.
+
+The F test is the page's reading, not the paper's practice. On Table 4 the F test would accept the sixth polypropylene site (F = <<v_ft_f71:.1f>> against a critical <<v_ft_fc71:.2f>> with 71 points,
+<<v_ft_f100:.1f>> against <<v_ft_fc100:.2f>> with the 100 drawn markers), which the paper calls not significant (p. 2261: adding it "does not significantly improve the fit or the residual correlations").
 """)
 
 # %% [markdown]
@@ -1157,10 +1211,10 @@ it below <<c19_box_over:.2f>> times. With 1.86e-2 it is <<c19_corrected_over:.3f
 **Why the seventh site changes nothing.** The convex optimum over all positive mixtures with $\\tau$ in the chosen range has <<c21_sites_8b>> sites on the curve rebuilt from Fig. 8b and <<c21_sites_9b>> on the one from
 Fig. 9b, and its certificate $D$ is zero to rounding (below 1e-9). No mixture of positive sites in that range, whatever their number, fits these curves better than six. In LM the seventh site falls on an existing one and the sum
 of squares stays the same. A seven-site model contains the six-site one, so its
-minimum cannot be higher: the printed 3.76e-4 for seven sites, against 3.75e-4 for six, is not a minimum. All this holds for positive masses. Golub-Pereyra has no such condition: with seven sites the page's loop
+minimum cannot be higher: the printed 3.76e-4 for seven sites, against 3.75e-4 for six, is not the lowest value. All this holds for positive masses. Golub-Pereyra has no such condition: with seven sites the page's loop
 runs to masses of opposite sign (the most negative (here <<c20_free_mass:.1e>>)) for a sum of squares only a few per cent lower.
 
-This does not count the catalyst's sites. The number of sites of a convex optimum describes this curve with its errors, not the catalyst. The paper itself concludes "five or, less likely, six" site types and puts
+The number of sites of a convex optimum describes this curve with its errors, not the catalyst. The paper itself concludes "five or, less likely, six" site types and puts
 the correlated residuals in the short-chain tail down to noise or peak broadening (p. 2261). The bound of R5 is about the test catalyst, not about this sample: the six-site set of Table 5 lies
 $d'$ = <<c13_pp_white:.1f>> from its best five sites for independent errors, and at least <<c13_pp_least:.1f>> for lag-1 correlations from 0 to 0.9, so its sixth site would stand out *if* the residuals were random errors.
 """)
@@ -1192,12 +1246,15 @@ plt.show()
 say("""
 **The method reproduces Table 2 for two to five sites: from the printed first guesses and rules both optimisers end within one unit of its last digit, once two masses of Table 1 are corrected. The
 sixth site is found because the test data carry almost no error; data exact to five digits reproduce the printed floor. With random errors as large as those left in the paper's own polypropylene fit
-(<<c13_sigma_share:.2%>> of the peak), even the best possible test sees this sixth site in <<c13_power:.0%>> of cases, and it takes errors of <<c13_share_95:.4%>> of the peak or less to see it in 95 %. In simulated data
-the paper's rule, in the readings chosen here, stops at five sites on nearly all copies (at four if read strictly). Six equal sites need a factor of about <<c17_q6:.1f>> between neighbouring $\\tau$ to be told from five at that error; the test catalyst has
+(<<c13_sigma_share:.2%>> of the peak), independent from point to point on the 71 points of this page's grid, even the best possible test sees this sixth site in <<c13_power:.0%>> of cases, and it takes errors of <<c13_share_95:.4%>> of the peak or less to see it in 95 %. In simulated data
+the paper's rule, in the readings chosen here, stops at five sites on at least nine in ten copies (at four if read strictly). Six equal sites need a factor of about <<c17_q6:.1f>> between neighbouring $\\tau$ to be told from five at that error; the test catalyst has
 <<paper_ratio:.1f>> on average.**
 
-The <<c13_power:.0%>> is a bound for a known error level, two known curves, independent Gaussian errors of constant size in $\\log r$ and 5 % false alarms. It is a statement about this
-catalyst at this error, and both conditions turn it: wider spacing (R6) or smaller errors (R5) show the site.
+The <<c13_power:.0%>> is a bound for a known error level, two known curves, independent Gaussian errors of constant size in $\\log r$, 71 points and 5 % false alarms.
+The rate is for the 71 points of this page's grid (CHOSEN: $\\log r = 1.5\\,(0.05)\\,5.0$, as many as the markers drawn in Figs. 3b, 4b and 5b, p. 2259 and p. 2260). At the same error per point the independent errors give
+<<c13_power_n100:.0%>> of cases for 100 points, <<c13_power_n230:.0%>> for 230 and <<c13_power_n701:.0%>> for 701. The other error levels tried on 71 points give <<c13_levels_low:.0%>> to <<c13_levels_high:.0%>>, and a lag-1
+correlation of 0.97 gives <<c13_power_97:.0%>>. It is a statement about this
+catalyst at this error: wider spacing (R6), smaller errors or more independent points (R5) show the site.
 """)
 
 # %% [markdown]
@@ -1245,14 +1302,18 @@ SPEC = {
     "c7_four_ratio": V(), "c7_six_ratio": V(), "c7_coarse_margin": V(),
     "c7_seven_over_six": between(None, 1.0, None, "theory"),
     # R4
-    "c9_more": E0, "c9_total": E0, "c10_low": between(None, 1.0, "LM needs no more steps than GP, 2 to 5 sites"),
+    "c9_more": E0, "c9_total": E0, "c9_lm3": E0, "c9_gp3": E0, "c9_lm_over_gp3": between(1.0, None, "Table 3 has LM slower at three sites"), "c10_low": between(None, 1.0, "LM needs no more steps than GP, 2 to 5 sites"),
     "c10_six": between(3.0, None, "LM needs over three times the steps of GP, six sites, both data sets"),
     "c11_gap": between(None, 1e-6, None, "tolerance"), "c11_ratio": between(10.0, None, "a clearly wrong optimum"), "c11_tau3": V(),
     "c12_gp": between(None, 1.001, "the lowest fit"), "c12_lm": between(10.0, None, "a clearly wrong optimum"),
     "v_minpack": between(None, 1e-6, None, "tolerance"),
     # R5
     "c13_sigma": V(), "c13_sigma_share": V(), "c13_dprime": V(), "c13_power": V(), "c13_power_71": V(), "c13_power_tail": V(),
-    "c13_power_corr": V(), "c13_power_97": V(), "c13_power_max": between(None, 0.25, "largest detection rate over the error levels and correlations tried"),
+    "c13_power_corr": V(), "c13_power_97": V(), "c13_power_max": between(None, 0.25, "largest detection rate over the error levels and correlations varied one at a time at 71 points"),
+    "c13_scatter": V(), "c13_power_scatter": V(), "c13_levels_low": V(), "c13_levels_high": V(), "c13_power_tail_corr": V(),
+    **{f"c13_{k}_n{n}": V() for k in ("power", "sqrt") for n in (100, 230, 701)},
+    "v_ft_f71": V(), "v_ft_fc71": V(), "v_ft_f100": V(), "v_ft_fc100": V(), "v_ft_margin": between(1.0, None, "the F test accepts the sixth site at both point counts"),
+    "c16_least_stop": between(90, None, "at least nine copies in ten, in each reading"),
     "c13_lag1_8b": V(), "c13_lag1_9b": V(), "c13_share_95": V(), "c13_share_50": V(), "c13_share_25": V(),
     "c14_dprime": V(), "c14_power": between(0.999, None, "detected in practically every case"),
     "c15_mass1": between(3.0, None, "standard error over three times the mass"), "c15_tau2": V(),
@@ -1270,7 +1331,7 @@ SPEC = {
     "c19_box_over": between(1.0, None, "least value found inside the rounding of Table 5"), "c19_nn_printed": V(), "c19_nn_corrected": V(),
     **{f"c20_dev{n}": V(0.0, atol=2e-3) for n in range(2, 8)}, "c20_max": between(None, 0.02, "within 2 % of Table 4"),
     "c20_seven_gain": between(None, 1e-6, None, "tolerance"), "c20_seven_split": between(None, 0.02, "two of the seven sites coincide"),
-    "c20_free_mass": between(None, -1.0, "a mass that has no physical meaning"), "c20_free_ssr": between(None, 0.999, "lower than with six sites"),
+    "c20_free_mass": between(None, -1.0, "a mass that has no physical meaning"), "c20_free_ssr": between(0.9, 0.999, "lower than with six sites, by a few per cent only"),
     "c21_sites_8b": E0, "c21_sites_9b": E0, "c21_cert_8b": between(None, 1e-9, None, "tolerance"), "c21_cert_9b": between(None, 1e-9, None, "tolerance"),
     "c21_tau6_8b": V(), "c21_same_curve": V(0.05), "c13_pp_white": V(), "c13_pp_least": V(),
     "v_pp_averages": between(None, 0.005, "half a per cent of the averages of Fig. 6"), "v_start_closure": between(None, 1e-10, None, "identity"),
@@ -1317,7 +1378,7 @@ ROWS = {
     "Table 2 with the masses of Table 1 as printed": lambda: pick(
         study_table2(significant(distribution(TAU, M_PRINTED)))[0], "c5_ssr2", "c5_ssr3", "c5_ssr4", "c5_ssr5", "c5_max_units"),
     "six-site LM fit stopped after 100 trial steps": lambda: pick(study_table2(cap=100)[0], "c6_gap_6"),
-    "LM stopped after 3 trial steps, GP too": lambda: pick(study_table2(itmax=3)[0], "c6_gap_2to5"),
+    "LM stopped after 3 trial steps, GP not": lambda: pick(study_table2(itmax=3, gp_itmax=5000)[0], "c6_gap_2to5"),
     "both loops stopped after 3 trial steps, MINPACK not": lambda: dict(v_minpack=study_start(0.05, 3)["minpack"]),
     **{f"reading: {k}": (lambda s=SCORES[k]: dict(r2_score=s, r2_exact=s, r2_wide=s)) for k in _names[4:]},
     "rejected readings: the wider grid among them": lambda: dict(r2_rejected=B["r2_wide"]),
@@ -1359,6 +1420,15 @@ ROWS = {
     "the sixth site judged instead of the seventh": lambda: last_site(PP_LM, 6),
     "free masses with six sites instead of seven": lambda: study_pp_free(6),
     "polypropylene sites at twice the error": lambda: study_pp_distance(2 * SIGMA),
+    "refined grids with the 71 points of the page's grid, the count not applied": lambda: study_points((71, 71, 71)),
+    "point scatter: variance of the differences not halved": lambda: pick(
+        study_noise_bound(halved=False), "c13_scatter", "c13_power_scatter"),
+    "tail-cut error taken without its correlation of 0.9": lambda: pick(study_noise_bound(rho_combo=0.0), "c13_power_tail_corr"),
+    "F test of Table 4 on the step from six to seven sites": lambda: study_f_table4((6, 7)),
+    "F test of Table 4 at 50 % false alarms": lambda: study_f_table4(level=0.5),
+    "Table 3 read at two sites instead of three": lambda: study_table3("2"),
+    "least stop count taken with the F test at 50 % false alarms": lambda: dict(c16_least_stop=study_simulation(level=0.5)["c16_f_stop5"]),
+    "free seven-site sum of squares over the four-site one": lambda: pick(study_pp_free(base=4), "c20_free_ssr"),
 }
 claims.define_rows(list(ROWS))
 CAUGHT = {}
@@ -1409,7 +1479,7 @@ print(f"run time (here {time.time() - T_START:.0f} s)")
 # doi 10.1016/0032-3861(95)95305-K. Read from the page images.
 #
 # Cited by the paper and not consulted: Flory (1953) for the most probable distribution, Golub and Pereyra (1973) for the variable projection, Press et al. (1992) for the Marquardt routine, Bates and Watts (1988) for
-# conditionally linear parameters, Vickroy et al. (1993) for the first use of the approach.
+# conditionally linear parameters, Vickroy et al. (1993), who suggested the approach (p. 2257).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

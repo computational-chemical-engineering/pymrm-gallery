@@ -48,7 +48,7 @@ origin_not_consulted:
     note: "Cited by the paper for the most probable distribution."
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 95
+runtime_seconds: 98
 datasets:
   - soares1995-table1.csv
   - soares1995-tables2-4.csv
@@ -85,5 +85,5 @@ agreement: >
 caveats: >
   The grid, the digits of the data, the weights, the stopping rule and the measured polypropylene curve are not printed; the
   readings are scored against Table 2 and the residual figures. The detection rate is a bound for two known curves, a known
-  error level and independent Gaussian errors of constant size in log r, and the error level comes from the residuals of the
+  error level and independent Gaussian errors of constant size in log r on the 71 points of the page's grid, and the error level comes from the residuals of the
   polypropylene fit, not from the test case. The polypropylene results rest on digitised residuals.

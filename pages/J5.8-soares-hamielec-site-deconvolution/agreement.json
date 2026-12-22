@@ -232,6 +232,21 @@
       "kind": "exact",
       "value": 10
     },
+    "c9_lm3": {
+      "kind": "exact",
+      "value": 27
+    },
+    "c9_gp3": {
+      "kind": "exact",
+      "value": 16
+    },
+    "c9_lm_over_gp3": {
+      "kind": "bound",
+      "value": 1.6875,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "Table 3 has LM slower at three sites"
+    },
     "c10_low": {
       "kind": "bound",
       "value": 1.0,
@@ -326,10 +341,99 @@
     },
     "c13_power_max": {
       "kind": "bound",
-      "value": 0.22214960004499795,
+      "value": 0.24074544140339854,
       "max": 0.25,
       "basis": "chosen",
-      "note": "largest detection rate over the error levels and correlations tried"
+      "note": "largest detection rate over the error levels and correlations varied one at a time at 71 points"
+    },
+    "c13_scatter": {
+      "kind": "value",
+      "value": 0.001176633266544591,
+      "rtol": 0.01
+    },
+    "c13_power_scatter": {
+      "kind": "value",
+      "value": 0.24074544140339854,
+      "rtol": 0.01
+    },
+    "c13_levels_low": {
+      "kind": "value",
+      "value": 0.11468295710526993,
+      "rtol": 0.01
+    },
+    "c13_levels_high": {
+      "kind": "value",
+      "value": 0.24074544140339854,
+      "rtol": 0.01
+    },
+    "c13_power_tail_corr": {
+      "kind": "value",
+      "value": 0.28839129982446243,
+      "rtol": 0.01
+    },
+    "c13_power_n100": {
+      "kind": "value",
+      "value": 0.15766004387104937,
+      "rtol": 0.01
+    },
+    "c13_power_n230": {
+      "kind": "value",
+      "value": 0.2507411998905795,
+      "rtol": 0.01
+    },
+    "c13_power_n701": {
+      "kind": "value",
+      "value": 0.5214934048857477,
+      "rtol": 0.01
+    },
+    "c13_sqrt_n100": {
+      "kind": "value",
+      "value": 0.15751080963864078,
+      "rtol": 0.01
+    },
+    "c13_sqrt_n230": {
+      "kind": "value",
+      "value": 0.2501319307827393,
+      "rtol": 0.01
+    },
+    "c13_sqrt_n701": {
+      "kind": "value",
+      "value": 0.5199127782921168,
+      "rtol": 0.01
+    },
+    "v_ft_f71": {
+      "kind": "value",
+      "value": 10.959999999999997,
+      "rtol": 0.01
+    },
+    "v_ft_fc71": {
+      "kind": "value",
+      "value": 3.150411310582728,
+      "rtol": 0.01
+    },
+    "v_ft_f100": {
+      "kind": "value",
+      "value": 16.257333333333328,
+      "rtol": 0.01
+    },
+    "v_ft_fc100": {
+      "kind": "value",
+      "value": 3.098869718424344,
+      "rtol": 0.01
+    },
+    "v_ft_margin": {
+      "kind": "bound",
+      "value": 3.4789108213215303,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "the F test accepts the sixth site at both point counts"
+    },
+    "c16_least_stop": {
+      "kind": "bound",
+      "value": 94.0,
+      "min": 90.0,
+      "basis": "chosen",
+      "note": "at least nine copies in ten, in each reading"
     },
     "c13_lag1_8b": {
       "kind": "value",
@@ -609,9 +713,10 @@
     "c20_free_ssr": {
       "kind": "bound",
       "value": 0.9612693232080246,
+      "min": 0.9,
       "max": 0.999,
       "basis": "chosen",
-      "note": "lower than with six sites"
+      "note": "lower than with six sites, by a few per cent only"
     },
     "c21_sites_8b": {
       "kind": "exact",
@@ -742,14 +847,14 @@
       "six-site LM fit stopped after 100 trial steps"
     ],
     "c6_gap_2to5": [
-      "LM stopped after 3 trial steps, GP too"
+      "LM stopped after 3 trial steps, GP not"
     ],
     "v_minpack": [
       "both loops stopped after 3 trial steps, MINPACK not"
     ],
     "r2_score": [
       "reading: masses as printed in Table 1",
-      "reading: sum m not imposed",
+      "reading: sum m not imposed (a test of Eq. 3)",
       "reading: step 0.1 in log r",
       "reading: step 0.025 in log r",
       "reading: ordinate w(ln r)",
@@ -757,7 +862,7 @@
     ],
     "r2_exact": [
       "reading: masses as printed in Table 1",
-      "reading: sum m not imposed",
+      "reading: sum m not imposed (a test of Eq. 3)",
       "reading: step 0.1 in log r",
       "reading: step 0.025 in log r",
       "reading: ordinate w(ln r)",
@@ -765,7 +870,7 @@
     ],
     "r2_wide": [
       "reading: masses as printed in Table 1",
-      "reading: sum m not imposed",
+      "reading: sum m not imposed (a test of Eq. 3)",
       "reading: step 0.1 in log r",
       "reading: step 0.025 in log r",
       "reading: ordinate w(ln r)",
@@ -863,6 +968,31 @@
       "error level 3.366e-4",
       "error level 8.17e-3",
       "error level 2.881e-4"
+    ],
+    "c13_scatter": [
+      "point scatter: variance of the differences not halved"
+    ],
+    "c13_power_scatter": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4",
+      "point scatter: variance of the differences not halved"
+    ],
+    "c13_levels_low": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_levels_high": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4"
+    ],
+    "c13_power_tail_corr": [
+      "error level 3.366e-4",
+      "error level 8.17e-3",
+      "error level 2.881e-4",
+      "tail-cut error taken without its correlation of 0.9"
     ],
     "c13_power_corr": [
       "error level 3.366e-4",
@@ -1063,17 +1193,63 @@
       "free masses with six sites instead of seven"
     ],
     "c20_free_ssr": [
-      "free masses with six sites instead of seven"
+      "free masses with six sites instead of seven",
+      "free seven-site sum of squares over the four-site one"
     ],
     "c13_pp_white": [
       "polypropylene sites at twice the error"
     ],
     "c13_pp_least": [
       "polypropylene sites at twice the error"
+    ],
+    "c13_power_n100": [
+      "refined grids with the 71 points of the page's grid, the count not applied"
+    ],
+    "c13_sqrt_n100": [
+      "refined grids with the 71 points of the page's grid, the count not applied"
+    ],
+    "c13_power_n230": [
+      "refined grids with the 71 points of the page's grid, the count not applied"
+    ],
+    "c13_sqrt_n230": [
+      "refined grids with the 71 points of the page's grid, the count not applied"
+    ],
+    "c13_power_n701": [
+      "refined grids with the 71 points of the page's grid, the count not applied"
+    ],
+    "c13_sqrt_n701": [
+      "refined grids with the 71 points of the page's grid, the count not applied"
+    ],
+    "v_ft_f71": [
+      "F test of Table 4 on the step from six to seven sites"
+    ],
+    "v_ft_fc71": [
+      "F test of Table 4 at 50 % false alarms"
+    ],
+    "v_ft_f100": [
+      "F test of Table 4 on the step from six to seven sites"
+    ],
+    "v_ft_fc100": [
+      "F test of Table 4 at 50 % false alarms"
+    ],
+    "v_ft_margin": [
+      "F test of Table 4 on the step from six to seven sites"
+    ],
+    "c9_lm3": [
+      "Table 3 read at two sites instead of three"
+    ],
+    "c9_gp3": [
+      "Table 3 read at two sites instead of three"
+    ],
+    "c9_lm_over_gp3": [
+      "Table 3 read at two sites instead of three"
+    ],
+    "c16_least_stop": [
+      "least stop count taken with the F test at 50 % false alarms"
     ]
   },
   "rows": {
-    "defined": 51,
-    "recorded": 51
+    "defined": 59,
+    "recorded": 59
   }
 }
