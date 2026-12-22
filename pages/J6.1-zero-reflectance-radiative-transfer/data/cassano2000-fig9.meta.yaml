@@ -1,0 +1,60 @@
+dataset_id: cassano2000-fig9
+title: 'Fig. 9 of Cassano and Alfano (2000): specific absorption and scattering coefficients of three TiO2 powders'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Cassano, A. E.
+  - Alfano, O. M.
+  year: 2000
+  title: Reaction engineering of suspended solid heterogeneous photocatalytic reactors
+  container: Catalysis Today 58, 167-197
+  doi: 10.1016/S0920-5861(00)00251-0
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  figure: Fig. 9, journal page 179 (PDF page 13), both panels
+  tool: poppler pdfimages/pdftoppm + digitise_j61.py (numpy, scipy.ndimage, PIL) (the planner's script, kept in
+    the build notes gallery-sweep-notes/j61_data/, not in the repository)
+  procedure: Embedded 1-bit image at 1000 ppi. Marker centres by matching a filled marker template near an eye-read
+    first guess, checked on an overlay. Ordinates linear between the frame lines (0 and full scale). Values rounded
+    to 10 cm2/g.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: sigma* +-300 cm2/g, kappa* +-45 cm2/g (3 px marker reading plus up to 9 px tick jitter); wavelength
+    +-0.6 nm on the drawn axis
+  completeness: 'All 14 markers of each brand in the upper panel. Lower panel: markers 1-10; P25 markers 11-14 lie
+    on the axis (0, reading error 30 cm2/g); Aldrich and Hombikat markers 11-14 are hidden behind them (nan).'
+  resolution: embedded 1-bit image, 1000 ppi; values rounded to 10 cm2/g
+conditions: Reproduced by the review from its ref. 11 (Cabrera et al. 1996); water suspensions; phase function isotropic
+  (p. 193). The 14 markers are evenly spaced, 9.33 nm apart on the drawn axis, which does not match a 10 nm grid;
+  the text gives 290 to 410 nm. The two 10 nm readings are the page's own, not the paper's.
+columns:
+- name: brand
+  unit: '-'
+  description: label in the figure; P25 is labelled Degussa
+- name: marker
+  unit: '-'
+  description: 1 to 14 from the left
+- name: lambda_drawn_nm
+  unit: nm
+  description: abscissa on the drawn axis (reading A)
+- name: lambda_275_405_nm
+  unit: nm
+  description: 10 nm grid 275 to 405 (reading B, CHOSEN alternative)
+- name: lambda_280_410_nm
+  unit: nm
+  description: 10 nm grid 280 to 410 (reading C, CHOSEN alternative)
+- name: kappa_star_cm2_g
+  unit: cm2/g
+  description: specific absorption coefficient
+- name: sigma_star_cm2_g
+  unit: cm2/g
+  description: specific scattering coefficient
+use: The coefficients behind R3 to R7 and the headline of the page.
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.
