@@ -1,0 +1,39 @@
+dataset_id: wakao-smith-1962-table1
+title: "Table 1 of Wakao and Smith (1962): the five Boehmite pellets"
+status: complete
+provenance_tier:
+  tier: 2
+  note: "numbers printed in tables of the paper"
+source:
+  authors: ["Wakao, N.", "Smith, J. M."]
+  year: 1962
+  title: "Diffusion in catalyst pellets"
+  container: "Chemical Engineering Science 17, 825-834"
+  doi: 10.1016/0009-2509(62)87015-8
+  access: "publisher PDF held outside the repository, lawful access; the doi is not printed in the paper"
+  licence: "all rights reserved (facts extracted; no figure, table image or page image reproduced)"
+acquisition:
+  method: table
+  figure: "Table 1, journal page 828"
+  resolution: "300 ppi render of the scanned page, read by eye; no text layer used"
+  tool: "poppler pdftoppm"
+  procedure: >
+    Printed numbers transcribed character by character by the plan agent on an enlarged page image and read
+    again on the page image by the build agent. No value was corrected.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: "none beyond the printed rounding (half a unit in the last place)"
+conditions: "Pellets 1 in. in diameter. Porosities and radii interpolated (E: extrapolated) by the authors from six other pellets of the same powder; boundary between pore classes about 100 Angstrom."
+columns:
+  - {name: pellet, unit: "-", description: "A to E"}
+  - {name: L_mm, unit: mm, description: thickness}
+  - {name: Vt_cm3_g, unit: cm3/g, description: "total pore volume per gram of Al2O3 after ignition"}
+  - {name: rho_g_cm3, unit: g/cm3, description: "Density, Total (as printed)"}
+  - {name: eps_t, unit: "-", description: total void fraction}
+  - {name: eps_i, unit: "-", description: micropore void fraction}
+  - {name: a_i_A, unit: Angstrom, description: mean micropore radius}
+  - {name: eps_a, unit: "-", description: macropore void fraction}
+  - {name: a_a_A, unit: Angstrom, description: mean macropore radius}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). No table image or page image is reproduced.
