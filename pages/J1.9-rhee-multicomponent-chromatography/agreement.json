@@ -240,6 +240,11 @@
       "value": -0.08382011340699691,
       "rtol": 1e-05
     },
+    "r3_x_gamma_rounded_up": {
+      "kind": "value",
+      "value": 4.7,
+      "rtol": 1e-06
+    },
     "r2_up_shock_order": {
       "kind": "bound",
       "value": 0.9677619967649753,
@@ -462,6 +467,9 @@
     "r3_x_gamma_minus_printed": [
       "-0.0838"
     ],
+    "r3_x_gamma_rounded_up": [
+      "4.7"
+    ],
     "r3_verdict_a_margin": [
       "0.0338"
     ],
@@ -641,6 +649,11 @@
       "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)"
     ],
     "r3_x_gamma_minus_printed": [
+      "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
+      "pulse length tau0 = 3.06",
+      "pulse length tau0 = 3.6"
+    ],
+    "r3_x_gamma_rounded_up": [
       "omega_(m)* in place of omega*_(m) in (9.16), (9.21) to (9.24)",
       "pulse length tau0 = 3.06",
       "pulse length tau0 = 3.6"

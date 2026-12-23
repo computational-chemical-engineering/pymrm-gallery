@@ -122,7 +122,12 @@ class Chromatogram:
         return -(self.div @ flux).reshape(self.shape)
 
     def initial(self, c_init):
-        c0 = np.tile(np.asarray(c_init, float), (self.n, 1))
+        """Total concentration f of the initial bed: ``c_init`` is one uniform state (M,) or a bed profile (n, M)."""
+        c0 = np.asarray(c_init, float)
+        if c0.shape == (self.m,):
+            c0 = np.tile(c0, (self.n, 1))
+        elif c0.shape != self.shape:
+            raise ValueError(f"c_init must have shape ({self.m},) or {self.shape}, not {c0.shape}")
         return f_of_c(c0, self.K, self.eps, self.ncap)
 
     def _tendency(self, f, cin):
@@ -158,7 +163,8 @@ class Chromatogram:
 
     def run(self, cin, c_init, snaps):
         """March to each snapshot time; ``cin(tau, side)`` is the inlet concentration vector (``side`` = +1 for a step that
-        starts at ``tau``, -1 for a step that ends there, so that a switch on a step boundary is exact).
+        starts at ``tau``, -1 for a step that ends there, so that a switch on a step boundary is exact). ``c_init`` is one
+        uniform state (M,) or a bed profile (n, M), such as the result of an earlier run; ``tau`` starts at 0 in every run.
 
         Returns ``{tau: c (n, M)}``. ``self.balance[tau]`` holds, per species, inventory change minus inflow integral plus outflow
         integral (both integrals accumulated with the stage weights of the scheme), and ``self.last["resid"]`` the inversion
