@@ -51,7 +51,7 @@ validation:
 
 adds: >
   pymrm returns the repeating cycle and the purge ratio at a set breakthrough from one newton solve with an exact Jacobian and
-  bounds. The scaling of the purge with b(Td)/b(Ta) and the floor are pencil and paper. The book prints the same ratio as the limit of a
+  bounds. The scaling of the purge with b(Td)/b(Ta) and the floor are pencil and paper. The book prints the same ratio, in mole fractions, as the limit of a
   countercurrent unit with straight equilibrium lines (Eq. 12.24); the page carries it over to the cyclic bed with a Langmuir isotherm and adds
   the leak.
 

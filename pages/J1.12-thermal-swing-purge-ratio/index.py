@@ -29,9 +29,9 @@
 # **In the two-bed model printed in Ruthven's book (1984), heating the purge gas lowers the purge volume that just prevents
 # breakthrough in proportion to the adsorption affinity, $b(T_d)/b(T_a)$, at every bed length and cycle time.** This needs a
 # Langmuir isotherm with the same capacity at both temperatures, one linear rate constant, a clean countercurrent purge,
-# isothermal steps and negligible gas hold-up, and it leaves out the heat that the purge must bring. For any rate law that
-# drives the bed towards equilibrium, the mass balance makes the same ratio, times the fraction of the feed that is held back,
-# a floor for the purge. **The three hot-purge curves that the book draws from J. Chao's data go below this floor, by up to
+# isothermal steps and negligible gas hold-up, and it leaves out the heat that the purge must bring. With the other
+# conditions kept, the mass balance makes the same ratio, times the fraction of the feed that is held back, a floor for the
+# purge under any rate law that drives the bed towards equilibrium. **The three hot-purge curves that the book draws from J. Chao's data go below this floor, by up to
 # 1.3 <!-- claim: c5_factor_a -->, 2.8 <!-- claim: c5_factor_b --> and 1.9 <!-- claim: c5_factor_c --> times (digitised from Fig. 11.8);
 # the first lies within the rounding of its labels.** The book's isothermal curves do not follow the printed equations either,
 # and the cause is not established.
@@ -543,11 +543,11 @@ say("**The best bed length.** The book's objective is the useful load per unit o
 # $$\frac{v_d}{v_a}\ \ge\ \frac{b(T_d)}{b(T_a)}\,(1-\text{leak}).$$
 #
 # It needs one $q_s$ at both temperatures, a clean purge, the isotherm at $T_d$, a loading nowhere above $q_0^a$, no part of the bed hotter than $T_d$, and equal step times. It does not need $\xi_a$, $\tau_c$, $k$ or
-# the rate law. If $q_s$ falls by a factor $\sigma=q_s(T_d)/q_s(T_a)$, replace $B$ by $B(\sigma-\lambda_a)/(1-\lambda_a)$: the floor is lower.
+# the rate law. If $q_s$ falls by a factor $\sigma=q_s(T_d)/q_s(T_a)$, replace $B$ by $B(\sigma-\lambda_a)/(1-\lambda_a)$ (for $\sigma>\lambda_a$; otherwise there is no such floor): the floor is lower.
 #
 # The book has the ingredients: for the isothermal case "the volume of purge always exceeds the volume of feed"
 # (p. 387), and for the countercurrent analogue the purge effluent "has an upper limit" where "operating and equilibrium lines intersect" (p. 388).
-# For straight equilibrium lines it also prints the limit, $(y_E/y_F)_{max}=K_{ads}/K_{des}$ at infinite reflux (Eq. 12.24, p. 389), and for
+# For straight equilibrium lines it also prints the limit, $(y_E/y_F)_{max}=K_{ads}/K_{des}$ at infinite reflux (Eq. 12.24, p. 389, in mole fractions: the inverse of the molar form under Reuse), and for
 # adiabatic driers it estimates the purge per unit feed from the slope of an operating line (p. 353). This page carries that ratio over to
 # the cyclic bed with a Langmuir isotherm, and adds the leak. The boundary in `J1.11` is the pressure-swing counterpart, by actual volume.
 
@@ -636,7 +636,7 @@ say("**The criterion.** None of six values of $\\phi$ from <<c0:g>> to <<c1:g>> 
     **{f"n{i}": 100 * (1 - 1 / A["c5_factor_" + t]) for i, t in enumerate(TAG)})
 say("**The savings at the best bed length.** From $\\gamma=1$ the maximum of Fig. 11.8, the useful load per unit of purge, rises <<a:.1f>>, <<b:.0f>> and <<c:.1f>> times (parabola through the digitised points within 15 % of the top; "
     "<<ra:.2f>>, <<rb:.1f>> and <<rc:.2f>> from the highest points themselves), where the printed equations give $1/B$ = <<ia:.2f>>, <<ib:.0f>> and <<ic:.2f>>. Each gain exceeds $B^{-1.5}$, midway between the first power and the square. "
-    "The curves are below the floor there too: at its own best length the drawn $v_d/v_a$ is <<oa:.2f>>, <<ob:.2f>> and <<oc:.2f>> times $B$.",
+    "The curves are below the floor there too: at its own best length the drawn $v_d/v_a$ is <<oa:.2f>>, <<ob:.2f>> and <<oc:.2f>> times $B$. For the first, half a unit in one of its labels is enough to lift it over the floor.",
     a=A["gain_a"], b=A["gain_b"], c=A["gain_c"], ra=A["gain_raw_a"], rb=A["gain_raw_b"], rc=A["gain_raw_c"],
     ia=A["model_gain_a"], ib=A["model_gain_b"], ic=A["model_gain_c"], oa=A["best_over_B_a"], ob=A["best_over_B_b"], oc=A["best_over_B_c"])
 
@@ -799,7 +799,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 # an exact Jacobian, and the checks. What this adds to the book is one solve that returns the repeating cycle and the purge ratio together.
 
 # %%
-say("No cycling is needed. Route 2, started from an empty bed, needs <<s>> cycles at $\\xi_a=15$ and <<l>> at $\\xi_a=40$ ($\\lambda_a=0.8$, $\\tau_c=7.5$). "
+say("No cycling is needed. Route 2, started from an empty bed, needs <<s>> cycles at $\\xi_a=15$ and <<l>> at $\\xi_a=40$ ($\\lambda_a=0.8$, $\\tau_c=7.5$) until the profile returns within 1e-10; "
+    "a looser tolerance needs far fewer (the book counts about six for Fig. 11.6, p. 350, at $v_d/v_a=2$). "
     "These are counts of cycles, not computing times.", s=A["cycles_short"], l=A["cycles_long"])
 
 # %% [markdown]
