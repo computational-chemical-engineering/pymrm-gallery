@@ -467,7 +467,7 @@ class Reading:
 
     table: str = "time"          # residence-time rule behind Table 2, or None to leave it out
     figure: str = "holdup"       # residence-time rule behind Fig. 10, or None
-    own: bool = False            # Fig. 10 gets its own S and activation energy
+    own: tuple = ()              # constants that Fig. 10 has for itself: (0, 1) S and Ea, (2, 3) vapour pressure
     points: tuple = (0, 1, 2, 3)  # points of Table 2 that are fitted
     edge: bool = True            # keep the vertices at 1 bar, read by eye
     fixed: tuple = ()            # ((index, value), ...) constants that are held
@@ -510,7 +510,8 @@ class JointModel:
             x, X, _ = tanks(g, r.N, r.table, r.inlet)
             out.insert(0, np.concatenate([x - d.liquid[i], X - d.overall[i]], -1))
         if r.figure:
-            v = np.concatenate([u[10:12], u[2:10]]) if r.own else u
+            v = u.copy()
+            v[list(r.own)] = u[10:]
             out.insert(0, self.flow(v, self.fig[0], self.fig[1], r.figure) - self.fig[2])
         return out
 
@@ -538,9 +539,9 @@ def fit_reading(d, reading, starts=ALL_STARTS):
     """
     m = JointModel(d, reading)
     fixed = dict(reading.fixed)
-    size = 12 if reading.own else 10
+    size = 10 + len(reading.own)
     free = [i for i in range(size) if i not in fixed]
-    pick = np.array([*range(10), 0, 1])[:size][free]      # constants 10, 11 are S and b of Fig. 10
+    pick = np.array([*range(10), *reading.own])[free]      # constants from 10 on are those of Fig. 10
     lo, hi, sc = LOW[pick], HIGH[pick], SCALE[pick]
 
     def full(v):
@@ -560,7 +561,9 @@ def fit_reading(d, reading, starts=ALL_STARTS):
 
     runs = []
     for s in starts:
-        u0 = np.concatenate([s, start_equilibrium(d), [s[0] * 1.1, s[1]]])[:size]
+        base = np.concatenate([s, start_equilibrium(d)])
+        own = list(reading.own)
+        u0 = np.concatenate([base, base[own] * np.where(np.array(own, int) == 0, 1.1, 1.0)])
         runs.append(least_squares(lambda v: m.weighted(full(v)), u0[free], jac, bounds=(lo, hi), x_scale=sc,
                                   max_nfev=200, xtol=1e-11, ftol=1e-11, gtol=1e-9))
     best = min(runs, key=lambda q: q.cost)
@@ -887,7 +890,8 @@ def study_limit(c, d):
                 n6_limit_gap=abs(contact_plug(Group(50.0, K, Xe, c.contact_volatility), "holdup") - Xe),
                 contact_time=touch["time"], contact_holdup=touch["holdup"],
                 contact_gain_time=touch["time"] / X - 1, contact_gain_holdup=touch["holdup"] / X - 1,
-                a_least=span.min(), a_most=span.max(), double_ten=tanks_equal(2 * D10, e10, Xe)[1], partial_Xe=odds / (1 + odds),
+                a_least=span.min(), a_most=span.max(), eps_ten=e10, c9_limit_ten=released(Xe, e10), dry_ten=1 / e10,
+                double_ten=tanks_equal(2 * D10, e10, Xe)[1], partial_Xe=odds / (1 + odds),
                 partial_limit=released(odds / (1 + odds), eps))
 
 
@@ -962,11 +966,19 @@ def lead(fits, pairing=("time", "holdup")):
 
 def study_joint(c, d):
     """N2: misfit of the four pairings, with one set of constants and with Fig. 10 on its own S and Ea."""
-    shared, own = pairings(d, edge=c.edge), pairings(d, edge=c.edge, own=True)
+    shared, own = pairings(d, edge=c.edge), pairings(d, edge=c.edge, own=(0, 1))
+    pv = {h: cached_fit(d, Reading("time", h, own=(2, 3), edge=c.edge)) for h in RULES}
+    v = pv["time"]["u"][:10].copy()
+    v[2:4] = pv["time"]["u"][10:]
     best = shared[c.pairing]
     alone = {h: cached_fit(d, Reading(None, h, edge=c.edge))["fig_rms"] for h in RULES}
     out = dict(n2_lead_shared=lead(shared, c.pairing), n2_lead_own=lead(own, c.pairing),
-               feed_volume=cached_fit(d, Reading("feedvolume", c.pairing[1], edge=c.edge, own=True))["cost"],
+               feed_volume=cached_fit(d, Reading("feedvolume", c.pairing[1], edge=c.edge, own=(0, 1)))["cost"],
+               feed_volume_shared=min(cached_fit(d, Reading("feedvolume", h, edge=c.edge))["cost"] for h in RULES),
+               n2_cost_pv=pv["holdup"]["cost"], n2_cost_pv_tt=pv["time"]["cost"], n2_lead_pv=pv["time"]["cost"] / pv["holdup"]["cost"],
+               pv_tt_fig=pv["time"]["fig_rms"], pv_tt_tab=pv["time"]["tab_rms"], pv_tt_ratio=pv["time"]["u"][10] / pv["time"]["u"][2],
+               pv_tt_a=pv["time"]["u"][4], pv_tt_mesh=optimum(pv["time"]["model"], v, 280.0, "time")["mesh_p"],
+               pv_costs={h: pv[h]["costs"] for h in RULES},
                feed_volume_rms=min(table_fit(d, "feedvolume", i)[0] for i in (False, True)),
                Xe310=equilibrium(best["u"][5:10], 583.15, np.array(FIG5_P)), n2_cost=best["cost"], n2_cost_own=own[c.pairing]["cost"], n2_fig_rms=best["fig_rms"],
                n2_tab_rms=best["tab_rms"], n2_fig_max=best["fig_max"], n2_a=best["u"][4], n2_S=best["u"][0],
@@ -988,7 +1000,7 @@ def study_variants(c, d):
     for name, kw in VARIANTS.items():
         starts = ALL_STARTS if "points" in kw else ALL_STARTS[:1]
         for own in (False, True):
-            out[name, own] = pairings(d, starts, own=own, **kw)
+            out[name, own] = pairings(d, starts, own=(0, 1) * own, **kw)
     leads = {k: lead(f, c.pairing) for k, f in out.items()}
     return dict(variant_leads=leads, variant_fits=out, variant_least=min(leads.values()),
                 variant_wins=sum(v > 1 for v in leads.values()), variant_three=sum(v > 3 for v in leads.values()),
@@ -997,6 +1009,32 @@ def study_variants(c, d):
 
 
 MESH = np.arange(1.0, 4.01, 0.5)           # pressures of the mesh of Fig. 10, bar
+
+
+def liquid_in_bed(m, u, T, p, feed=10.0):
+    """Liquid hold-up of the ten tanks under a fixed residence time, relative to that of the feed.
+
+    Parameters
+    ----------
+    m : JointModel
+        Model that turns the constants into dimensionless groups.
+    u : array_like
+        Constants of a joint fit.
+    T, p : float
+        Temperature (K) and pressure (bar).
+    feed : float, optional
+        Liquid feed, mL/min.
+
+    Returns
+    -------
+    float
+        Mean over the tanks of the liquid flow that sets the hold-up of a tank (its inflow), feed = 1.
+    """
+    g = m.group(u, np.array([T]), np.array([p]), feed)
+    g = Group(*(float(np.ravel(v)[0]) for v in (g.Da, g.K, g.Xe, g.a)))
+    N = m.r.N
+    into = [1.0] + [float(tanks(replace(g, Da=g.Da * k / N), k, "time")[2]) for k in range(1, N)]
+    return float(np.mean(into))
 
 
 def optimum(m, u, T, hold, evaporation=True):
@@ -1012,7 +1050,7 @@ def optimum(m, u, T, hold, evaporation=True):
 def optimum_by_fit(d, evaporation=True):
     """Best pressure and flow at 1 bar, 280 C, when the constants come from other fits."""
     out = {}
-    sources = {"joint fit": Reading(), "joint fit, own S and Ea": Reading(own=True), "P0/P18 = 1": Reading(fixed=((4, 1.0),)),
+    sources = {"joint fit": Reading(), "joint fit, own S and Ea": Reading(own=(0, 1)), "P0/P18 = 1": Reading(fixed=((4, 1.0),)),
                "P0/P18 = 0.7": Reading(fixed=((4, 0.7),)), "without the 1 bar vertices": Reading(edge=False),
                "Fig. 10 alone, fixed time": Reading(None, "time"), "Fig. 10 alone, hold-up": Reading(None, "holdup")}
     for name, r in sources.items():

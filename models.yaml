@@ -5402,9 +5402,9 @@ models:
       A cuboid fixed bed releases hydrogen from the liquid carrier perhydro-dibenzyltoluene, modelled by the
       authors as ten stirred tanks in which carrier evaporates with the hydrogen. The printed equations leave open
       whether the residence time of a tank is fixed by the feed or follows the liquid that evaporation leaves. The
-      page shows that Table 2 of the paper coincides with the first rule and its Fig. 10 with the second, what the
-      choice does to the release and to the best pressure, and how evaporation limits the release through one
-      number, 9 Pv/(p - Pv).
+      page shows what the choice does to the release and to the best pressure, tests whether it can explain the
+      difference between Table 2 and Fig. 10 of the paper (it can for points 1 to 4 of the table, but not
+      uniquely), and shows how evaporation limits the release through one number, 9 Pv/(p - Pv).
     section: D
     status: planned
     tier: T1
@@ -5422,6 +5422,7 @@ models:
       Catalogue origin: Fikrt et al., Applied Energy 194, 1-8 (2017), doi 10.1016/j.apenergy.2017.02.070, which prints no
       kinetics or reactor equations. Table 2 is output of the authors' model; the measured flows are read from the vector
       paths of Fig. 9. Vapour pressures, equilibrium correlation and density are cited by the paper and not printed.
+      Fig. 10 is digitised from a raster.
     related: [D3.9, D3.11, D1.1, D3.8, H1.4]
 
   # ---------------------------------------------------------------- section E

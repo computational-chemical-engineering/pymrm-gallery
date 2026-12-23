@@ -21,14 +21,14 @@ reference:
   container: "Energy Technology 12, 2300813"
   doi: "10.1002/ente.202300813"
   note: >
-    Read from the page images: Eqs. 1 to 3 and the rate constants (p. 3), Fig. 4 and Table 1 (p. 4),
-    Fig. 5, Eq. 5 and the evaporation text (p. 5), Eqs. 6 to 9, the bed data and Table 2 (p. 6), Figs. 9
-    and 10 (p. 7). The relation between the two degrees of dehydrogenation, its limit, the form per mole
+    Read from the page images: Eqs. 1 to 3 and the rate constants (p. 3), Figs. 4 and 5 (p. 4),
+    Table 1, Eq. 5 and the evaporation text (p. 5), Eqs. 6 to 9 and the bed data (p. 6), Table 2 and
+    Figs. 9 and 10 (p. 7). The relation between the two degrees of dehydrogenation, its limit, the form per mole
     of feed and the comparison of the two residence-time rules are the page's own. No PDF and no page
     image is stored in the repository.
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 75
+runtime_seconds: 79
 datasets:
   - geisselbrecht2024-table1.csv
   - geisselbrecht2024-table2.csv
@@ -55,8 +55,8 @@ adds: >
 agreement: >
   With one set of ten fitted constants, points 1 to 4 of Table 2 coincide with a residence time fixed by the
   feed and Fig. 10 with a constant liquid hold-up; the next best pairing has about eight times the misfit.
-  Point 5 of Table 2 is not reproduced, and with point 5 added and separate rate constants for Fig. 10 the
-  pairing no longer stands out. The values are printed on the page and checked by CI.
+  This is not the only explanation: a fixed time in both outputs with a second vapour pressure for Fig. 10
+  has less than twice the misfit, and point 5 of Table 2 is not reproduced. The values are printed on the page and checked by CI.
 
 caveats: >
   Vapour pressures, equilibrium correlation, density and the residence-time rule are not printed in the paper;

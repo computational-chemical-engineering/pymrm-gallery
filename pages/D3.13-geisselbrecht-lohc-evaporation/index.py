@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Geisselbrecht et al. (2024): carrier evaporation, liquid residence time and hydrogen release from perhydro-dibenzyltoluene"
-# description: "A fixed bed releases hydrogen from a liquid carrier that evaporates with the hydrogen. One unprinted line, whether the residence time of a tank follows the liquid that is left, changes the release and the best pressure; Table 2 and Fig. 10 of the paper coincide with different answers."
+# description: "A fixed bed releases hydrogen from a liquid carrier that evaporates with the hydrogen. One unprinted line, whether the residence time of a tank follows the liquid that is left, changes the release by 13 % at 280 °C and 1 bar and moves the best pressure; it can explain why two model outputs of the paper differ there, but not uniquely."
 # categories: [sec:D, struct:S2, struct:S3, tier:T1, data:tier2]
 # date: 2026-12-23
 # ---
@@ -31,12 +31,16 @@
 # bed as ten stirred tanks in series.
 #
 # **The printed model leaves one line open: is the residence time of a tank (Eq. 6) fixed by the feed, or computed
-# again from the liquid that evaporation leaves? The paper contains outputs of both kinds: with one set of constants, points 1 to 4 of
-# Table 2 and the best pressure in the text for 280 °C coincide with the first rule, and the surface of Fig. 10 with the
-# second. At 280 °C and 1 bar, the second rule gives 13 % more hydrogen with the same constants, and its best pressure is 1.0 bar, the edge
-# of the range, instead of 1.4 bar. So a design calculation for such a bed has to say which rule it uses, and the liquid hold-up is worth measuring.
-# Evaporation also limits the release: in plug flow with equally volatile carriers it cannot pass 0.55 at 306 °C and 2 bar if the vapour leaves the
-# liquid for good, while the limit is the equilibrium, 0.84, if the vapour stays in contact with the liquid.**
+# again from the liquid that evaporation leaves? The choice matters: with the same constants the second rule releases 13 % more hydrogen
+# at 280 °C and 1 bar, and its best pressure is 1.0 bar, the edge of the range, instead of 1.4 bar. The paper prints two model values for that
+# condition, 2.05 Nl/min in Fig. 9 and about 2.34 in Fig. 10, and the two rules can explain the difference: with one set of constants the first
+# fits points 1 to 4 of Table 2 and the second fits Fig. 10. That is not the only explanation, because a fixed time in both outputs with half the
+# vapour pressure at 280 °C behind Fig. 10 fits nearly as well. Evaporation also limits the release: in plug flow with equally volatile carriers
+# it cannot pass 0.52 to 0.55 at 306 °C and 2 bar if the vapour leaves the liquid for good, against 0.80 to 0.84 if the vapour stays in contact
+# with the liquid.**
+#
+# So a design calculation for such a bed has to say which rule it uses. Point 5 of Table 2 fits neither rule: with it included, and with separate
+# rate constants for Fig. 10, the pairing leads the next best one by a factor of only 1.03 in misfit.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -267,7 +271,7 @@ say(f"**The surface falls from 1 bar.** The text says that \"the optimal reactio
 say("So something in the calculation differs between the two outputs. The next result asks whether the open residence-time rule can be that difference.")
 
 # %% [markdown]
-# ### R2. Which rule each output coincides with
+# ### R2. Which rule each output can go with
 #
 # **Table 2 alone.** Points 1 and 3 have the same temperature and feed, points 1 to 4 span 260 to 291 °C. Under each rule every point needs one value of $S$; with the right rule it should be the same value.
 # The second test fits four constants (the vapour pressure at 280 °C, its temperature slope, $S$ and $P_0/P_{18}$) to the eight conversions of points 1 to 4.
@@ -309,8 +313,8 @@ _u = _f["u"]
 print(f"constants of the best pairing: S {_u[0]:.3f}, Ea {P.Ea / 1e3 + _u[1]:.1f} kJ/mol, P18(280 C) {_u[2]:.4f} bar, slope {_u[3]:.1f} kJ/mol, P0/P18 {_u[4]:.2f}")
 
 # %%
-say(f"**One set of constants serves both outputs if Table 2 has a fixed time and Fig. 10 a constant hold-up.** The misfit is {B['n2_cost']:.0f}; the next best pairing has {B['n2_lead_shared']:.1f} times that, "
-    f"and {B['n2_lead_own']:.1f} times when Fig. 10 may have its own $S$ and activation energy. The largest residual on Fig. 10 is {B['n2_fig_max']:.3f} Nl/min, four or more times the reading error, at 310 °C and 1 bar, where the bed runs almost dry.")
+say(f"**One set of constants serves Fig. 10 and points 1 to 4 of Table 2 if the table has a fixed time and Fig. 10 a constant hold-up.** The misfit is {B['n2_cost']:.0f}; the next best pairing has {B['n2_lead_shared']:.1f} times that, "
+    f"and {B['n2_lead_own']:.1f} times when Fig. 10 may have its own $S$ and activation energy. The largest residual on Fig. 10 is {B['n2_fig_max']:.3f} Nl/min, about {B['n2_fig_max'] / 0.02:.0f} to {B['n2_fig_max'] / 0.01:.0f} times the reading error, at 310 °C and 1 bar, where the bed runs almost dry.")
 print("one more change to the fit                 misfit of the best pairing (time / hold-up) and the next best pairing over it")
 print(f"{'':<34}{'one set of constants':>24}{'own S, Ea for Fig. 10':>26}")
 for _n in M.VARIANTS:
@@ -320,8 +324,9 @@ say(f"**How far this carries.** The ranking holds in {B['variant_wins']} of {len
     f"own constants for Fig. 10 it is {B['variant_leads']['P0/P18 = 1', True]:.1f}. With point 5 added and own constants for Fig. 10 it is {B['variant_leads']['point 5 added, 306 C', True]:.2f}: no pairing fits point 5, and a constant hold-up in both outputs is then as good. "
     f"The third reading of Table 2 above, paired with a constant hold-up for Fig. 10 on its own constants, gives a misfit of {B['feed_volume']:.0f} against {B['n2_cost_own']:.0f}.")
 say(f"Fig. 10 on its own is less decisive than the pair. With all ten constants free for it, the rms is {B['alone_holdup']:.4f} Nl/min for the hold-up rule and {B['alone_time']:.4f} for the fixed time, and the reading error is 0.01 to 0.02. "
-    "The conclusion is about one model family. Another equilibrium or another vapour pressure behind only one of the outputs, or the dissolved hydrogen, was not excluded beyond these variants. "
-    "The page can say that the outputs coincide with the two rules; it cannot say what the authors' program did.")
+    f"**This is not the only explanation.** If Fig. 10 may have its own vapour pressure (two constants), a fixed time in both outputs has a misfit of {B['n2_cost_pv_tt']:.0f} against {B['n2_cost_pv']:.0f} for the pairing, {B['n2_lead_pv']:.1f} times as much, with rms {B['pv_tt_fig']:.4f} Nl/min on Fig. 10 and {B['pv_tt_tab']:.4f} on Table 2. It needs {B['pv_tt_ratio']:.2f} times the vapour pressure of Table 2 at 280 °C, and its best mesh pressure for Fig. 10 at 280 °C is {B['pv_tt_mesh']:.1f} bar. "
+    f"With one set of constants, the third reading of Table 2 has a misfit of {B['feed_volume_shared']:.0f}, {B['feed_volume_shared'] / B['n2_cost']:.1f} times that of the pairing. The pairing is the only one of these that needs no second value of any constant. Dissolved hydrogen was not tested. "
+    "The page can say that the two rules can explain the difference; it cannot say what the authors' program did.")
 
 # %% [markdown]
 # **The equilibrium at 310 °C** is fitted at 3 and 4 bar, where Table 2 has no point. Fig. 5 of the paper could have supplied it, but it is not the equilibrium behind the other outputs.
@@ -329,9 +334,11 @@ say(f"Fig. 10 on its own is less decisive than the pair. With all ten constants 
 # %%
 print("equilibrium DoDH at 310 C        1 bar    2 bar    3 bar    4 bar")
 print("joint fit                    " + "".join(f"{v:9.3f}" for v in B["Xe310"]))
-print("end of the curves of Fig. 5  " + "".join(f"{f['Xe']:9.3f}" for f in ROUTE.fig5.values()))
+print("limit of the curves of Fig. 5 (fit)".ljust(29) + "".join(f"{f['Xe']:9.3f}" for f in ROUTE.fig5.values()))
+_last = D.fig5[D.fig5[:, 0] == 2]
+_t_last, _x_last = _last[np.argmax(_last[:, 1]), 1:]
 _vh = M.vant_hoff(D)
-say(f"Table 2 gives {D.equilibrium[4]:.3f} at 306 °C and 2 bar, and its 2 bar values extrapolate to {_vh:.3f} at 310 °C. The 2 bar curve of Fig. 5 ends at {ROUTE.fig5[2]['Xe']:.3f}, below the value at 306 °C, although the reaction is endothermic. "
+say(f"Table 2 gives {D.equilibrium[4]:.3f} at 306 °C and 2 bar, and its 2 bar values extrapolate to {_vh:.3f} at 310 °C. The 2 bar curve of Fig. 5 tends to {ROUTE.fig5[2]['Xe']:.3f} (first-order fit; its last point, at {_t_last:.0f} min, is {_x_last:.3f}), below the value at 306 °C, although the reaction is endothermic. "
     "The page shows this as a conflict and does not use Fig. 5 for its results.")
 
 # %% [markdown]
@@ -387,12 +394,16 @@ print(f"  {'paper, Fig. 9 modelled':<26}" + "".join(f"{100 * v:8.1f} %" for v in
 print("rms deviation                  as fitted   S free   S and Ea free")
 for _h in M.RULES:
     print(f"  {LABEL[_h]:<26}" + "".join(f"{100 * B[f'n5_{_h}_{k}']:9.1f} %" for k in (0, 1, 2)))
+_t1 = M.run(replace(M.C0, table1_flow=True), ("flows",), D, RAW["fig10-greys"])["n5_ratio_0"]
+assert _t1 < 1
 say(f"**The hold-up rule lies closer to the measurements:** rms {100 * B['n5_holdup_0']:.1f} % against {100 * B['n5_time_0']:.1f} % with the same constants (the paper's own model values: {100 * B['n5_paper']:.1f} %). The lead is a factor of {B['n5_ratio_0']:.2f}, "
     f"{B['n5_ratio_1']:.2f} with $S$ free and {B['n5_ratio_2']:.2f} with $S$ and $E_a$ free (threshold 1.5), and with the joint constants it survives the deletion of any one point ({B['n5_deletions']} of 5, smallest factor {B['n5_deletion_least']:.2f}). "
-    "**This is not decisive alone:** there are five points, no printed error, and the flow of Table 1 shows that activity changes by more than the difference between the rules.")
-say(f"**Physics points both ways.** Of the {P.phi * P.void_volume():.0f} cm³ of liquid, up to {P.v_pore * P.m_cat * 1e3:.0f} cm³ can sit in the catalyst pores, which do not drain when the flow falls; that favours a constant hold-up, and then the rate of a gram of catalyst does not depend on the liquid flow. "
-    f"But the tracer time of Table 1 falls from {D.table1[0, 1]:.1f} min at 280 °C to {D.table1[1, 1]:.1f} min at 310 °C, and a constant liquid volume with a smaller liquid flow should make it longer. The paper attributes the fall to evaporation, because "
-    "vapour passes the bed much faster than liquid (p. 5), and its tracer boils at a lower temperature than H18-DBT (335 against 370 °C, p. 4), so the tracer time is not a pure liquid time. A measurement of the liquid hold-up at 280 and 310 °C would settle it.")
+    f"**This is not decisive alone:** there are five points and no printed error, and with the flow of Table 1 for point 3 (same condition, after several hours on stream) the factor is {_t1:.2f}, so the order reverses.")
+_hr = M.liquid_in_bed(_q, _u, 310 + M.T0, 2.0) / M.liquid_in_bed(_q, _u, 280 + M.T0, 2.0)
+say(f"**Physics points both ways.** Of the {P.phi * P.void_volume():.0f} cm³ of liquid, up to {P.v_pore * P.m_cat * 1e3:.0f} cm³ can sit in the catalyst pores, which need not drain when the flow falls; that favours a constant hold-up, and then the rate of a gram of catalyst does not depend on the liquid flow. "
+    f"But the tracer time of Table 1 falls from {D.table1[0, 1]:.1f} min at 280 °C to {D.table1[1, 1]:.1f} min at 310 °C, and a constant liquid volume with a smaller liquid flow should make it longer. The paper names two causes, entrainment by the gas and evaporation, and calls evaporation the more likely one, because "
+    "vapour passes the bed much faster than liquid (p. 5). Its tracer boils at a lower temperature than H18-DBT (335 against 370 °C, p. 4), so the tracer time is not a pure liquid time. "
+    f"A measurement of the liquid hold-up at 280 and 310 °C would show which rule the bed follows better: with the joint constants the fixed time makes the hold-up at 310 °C and 2 bar {_hr:.2f} times that at 280 °C, the other rule leaves it equal. It would not show which rule either output used.")
 
 # %% [markdown]
 # ### R5. How evaporation limits the release
@@ -406,7 +417,7 @@ _w1, _w3 = B["pair_windows"][0], B["pair_windows"][2]
 say(f"**Table 2 contains its vapour pressure.** Points 1 and 3 are both at 280 °C, at 1 and 2 bar. Read as plug flow with equal volatility, their pairs of liquid and overall DoDH return {B['pair'][0]:.4f} and {B['pair'][1]:.4f} bar, a ratio of {B['c2_ratio']:.4f}, "
     f"and the windows left by the rounding of the table overlap ({_w1[0]:.4f} to {_w1[1]:.4f} and {_w3[0]:.4f} to {_w3[1]:.4f} bar). Letting $P_0/P_{{18}}$ vary, the pair allows {B['c5_low']:.3f} to {B['c5_high']:.3f}. So equal volatility is allowed, and so is the 0.70 that Fig. 10 alone "
     f"prefers (inside by {B['c5_070_margin']:.3f}); a non-volatile H0-DBT is not (the windows are then apart by a factor of {B['c5_excluded']:.3f}).")
-say(f"**Why the liquid DoDH exceeds the overall one.** The paper's reason is that \"H18–DBT has a higher vapor pressure than H0–DBT\" (p. 6). Its Fig. 10 supports that: the joint fit has $P_0/P_{{18}}$ = {B['n2_a']:.2f}. But most of the difference would be there with equal volatility: at 0.67 instead of 1, "
+say(f"**Why the liquid DoDH exceeds the overall one.** The paper's reason is that \"H18–DBT has a higher vapor pressure than H0–DBT\" (p. 6). With the pairing of R2, the joint fit agrees: $P_0/P_{{18}}$ = {B['n2_a']:.2f} (with a fixed time in both outputs and a second vapour pressure it is {B['pv_tt_a']:.2f}). But most of the difference would be there with equal volatility: at 0.67 instead of 1, "
     f"with the pressure of H18-DBT held, it is {B['diff_pt5']:.3f} instead of {D.liquid[4] - D.overall[4]:.3f} at point 5 and {B['diff_pt1']:.3f} instead of {D.liquid[0] - D.overall[0]:.3f} at point 1. "
     "Each mole of carrier that evaporates early takes its unreleased hydrogen along, whatever the ratio.")
 
@@ -429,8 +440,9 @@ plt.show()
 # %%
 _K5 = B["K5"]
 say(f"**The limit at 306 °C and 2 bar.** Point 5 has $\\epsilon$ = {B['c9_eps']:.3f}. If the vapour leaves for good, plug flow cannot release more than {B['c9_limit']:.3f} of the hydrogen, {B['c9_ratio']:.3f} of the equilibrium {D.equilibrium[4]:.3f}; Table 2 has {D.overall[4]:.3f}. "
+    f"This $\\epsilon$ reads Table 2 as plug flow. The table is output of ten tanks, and read that way it gives $\\epsilon$ = {B['eps_ten']:.3f} and a limit of {B['c9_limit_ten']:.3f}. So the limit lies between {B['c9_limit_ten']:.2f} (read as ten tanks) and {B['c9_limit']:.2f} (read as plug flow). "
     f"A march with Da = 50 reaches the limit within 1e-9 under both rules (here {B['c9_gap']:.0e}). With the pressure of H18-DBT held, $P_0/P_{{18}}$ from 0 to 2 moves it between {B['a_least']:.3f} and {B['a_most']:.3f}.")
-say(f"**Conditions.** (1) *The vapour leaves.* If it stays in contact with the liquid, the limit is the equilibrium, {D.equilibrium[4]:.3f}, and the catalyst of point 5 would release {B['contact_time']:.3f} (fixed time) or {B['contact_holdup']:.3f} (hold-up) in plug flow, {100 * B['contact_gain_time']:.0f} to {100 * B['contact_gain_holdup']:.0f} % more. "
+say(f"**Conditions.** (1) *The vapour leaves.* If it stays in contact with the liquid, the limit is the equilibrium, {D.equilibrium[4]:.3f}, as long as $\\epsilon x_e < 1$. Here $\\epsilon x_e$ is {B['c9_eps'] * D.equilibrium[4]:.2f}, so {100 * B['c9_eps'] * D.equilibrium[4]:.0f} % of the carrier is vapour at that limit; with the $\\epsilon$ of ten tanks the last liquid is gone at $1/\\epsilon$ = {B['dry_ten']:.3f}. At the $\\epsilon$ of plug flow, the catalyst of point 5 would release {B['contact_time']:.3f} (fixed time) or {B['contact_holdup']:.3f} (hold-up) in plug flow, {100 * B['contact_gain_time']:.0f} to {100 * B['contact_gain_holdup']:.0f} % more. "
     f"Doubling the catalyst of the ten tanks gives {100 * (B['double_ten'] / D.overall[4] - 1):.0f} % more. The paper suggests condensing the vapour between beds (pp. 7 and 8), without a number. "
     f"(2) *Plug flow.* Ten tanks with twice the catalyst release {B['double_ten']:.3f}, above the plug-flow limit, because a mixed tank has $X = x$. (3) *Equilibrium at the total pressure*, as in the paper. With the hydrogen partial pressure $p - P_v$ instead, and the pressure exponent of the printed pair at 280 °C, the equilibrium "
     f"rises to {B['partial_Xe']:.3f} and the limit to {B['partial_limit']:.3f}. (4) Equal volatility and activity, no dissolved hydrogen, one lumped reaction, uniform temperature and pressure.")
@@ -473,8 +485,13 @@ assert _bal < 1e-10
 say(f"**Results.** Ten cells reproduce ten tanks below 1e-10 (here {B['c12_gap']:.0e}). The orders of $x$ against the exact value run from {B['c13_order_min']:.3f} to {B['c13_order_max']:.3f}, inside the window. The error of $x$ on 800 cells is {B['c13_err_time']:.1e} for the fixed time, inside its window of 5e-4, and "
     f"**{B['c13_err_holdup']:.1e} for the hold-up rule, a miss**: the window was set from the first rule, and the second has twice the error. The extrapolated ladders agree with the closed form within 1e-7 for both rules (here {B['c13_limit_gap']:.0e}). "
     f"The orders of $X$ under the fixed time lie above one on these grids and fall towards one. The dispersion limits agree with collocation within 1e-6 (here {B['c14_gap']:.0e}). The balance closes below 1e-10 (here {_bal:.0e}).")
+REVIEW = (113.2, 902.7, 1491.2, 1969.5)   # misfits of the separate program
+PAIRS = (("time", "holdup"), ("time", "time"), ("holdup", "holdup"), ("holdup", "time"))
+assert max(abs(B["shared"][k]["cost"] - v) for k, v in zip(PAIRS, REVIEW)) < 0.1
 say(f"**What the check table tests.** Its {len(_tab)} rows come from a script without pymrm. The eight dispersion rows (TC_Pe) were computed there by collocation and are compared here with finite volumes, so they are independent. All other rows use the same closed forms, marches, "
-    "tank recursion and kind of fit as the page, so they guard the transcription only. The joint fit has no row. The independent comparisons on this page are the closed form against the marches (R5), the finite volumes against the closed form, and the finite volumes against collocation.")
+    "tank recursion and kind of fit as the page, so they guard the transcription only. "
+    f"The joint fit has no row; a separate program written for the review, with its own tank solver (bisection), gave the misfits {', '.join(f'{v:.1f}' for v in REVIEW)} for the four pairings with one set of constants, and the page differs from them by less than 0.1 (here {max(abs(B['shared'][k]['cost'] - v) for k, v in zip(PAIRS, REVIEW)):.2f}). "
+    "The independent comparisons on this page are the closed form against the marches (R5), the finite volumes against the closed form, and the finite volumes against collocation.")
 
 # %% [markdown]
 # ### Claims and break table
@@ -503,6 +520,8 @@ SPEC = [  # (name, kind, options)
     ("n2_cost_own", "value", V(1e-3)), ("n2_cost_own_tt", "value", V(1e-3)), ("n2_cost_own_hh", "value", V(1e-3)), ("n2_cost_own_ht", "value", V(1e-3)),
     ("n2_fig_rms", "value", V(1e-3)), ("n2_tab_rms", "value", V(1e-2)), ("n2_fig_max", "value", V(1e-2)),
     ("n2_S", "value", V(1e-3)), ("n2_a", "value", V(1e-2)),
+    ("n2_cost_pv", "value", V(1e-2)), ("n2_cost_pv_tt", "value", V(1e-2)), ("n2_lead_pv", "value", V(1e-2)), ("pv_tt_ratio", "value", V(1e-2)),
+    ("feed_volume_shared", "value", V(1e-2)),
     ("alone_time", "value", V(1e-3)), ("alone_holdup", "value", V(1e-3)),
     ("feed_volume", "value", V(1e-2)),
     ("variant_wins", "exact", dict(margin=B["variant_wins_margin"], min_margin=0.01, note="of 14 variants in which the claimed pairing leads; margin on the lead")),
@@ -533,6 +552,7 @@ SPEC = [  # (name, kind, options)
     ("diff_pt5", "value", V(1e-6)), ("diff_pt1", "value", V(1e-6)),
     ("c9_ratio", "bound", dict(min=0.63, max=0.66, basis=CH, note="plug-flow limit over equilibrium, point 5")),
     ("c9_limit", "value", V(1e-8)),
+    ("c9_limit_ten", "value", V(1e-6)), ("dry_ten", "value", V(1e-6)),
     ("c9_gap", "bound", dict(max=1e-9, basis="tolerance", note="march with Da = 50 against the limit, both rules")),
     ("a_least", "value", V(1e-6)), ("a_most", "value", V(1e-6)),
     ("n6_gap", "bound", dict(max=1e-9, basis="identity", note="X = x when all vapour stays with the liquid, equal volatility")),
@@ -559,6 +579,9 @@ claims.says("13 %", "n4_excess")
 claims.says("1.0", "n3_p_holdup")
 claims.says("1.4", "n3_p_time")
 claims.says("0.55", "c9_limit")
+claims.says("0.52", "c9_limit_ten")
+claims.says("0.80", "dry_ten")
+claims.says("1.03", "variant_least")
 print(f"{len(SPEC)} claims registered")
 
 # %%
@@ -571,7 +594,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("Table 2: fixed time in the place of the constant hold-up", replace(C, holdup_rule="time"), ("table",)),
     ("printed k0 and Ea instead of the line drawn in Fig. 4", replace(C, printed_k=True), ("table",)),
     ("the two rules exchanged between Table 2 and Fig. 10", replace(C, pairing=("holdup", "time")), ("joint", "variants")),
-    ("joint fit without the vertices at 1 bar (read by eye)", replace(C, edge=False), ("joint",)),
+    ("sensitivity: joint fit without the vertices at 1 bar (read by eye)", replace(C, edge=False), ("joint",)),
     ("no evaporation", replace(C, evaporation=False), ("optimum", "flows")),
     ("best pressure at 290 C instead of 280 C", replace(C, optimum_T=290.0), ("optimum",)),
     ("flow of Table 1 (1.5 Nl/min) for point 3", replace(C, table1_flow=True), ("flows",)),
@@ -583,7 +606,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("P0/P18 = 0.30 instead of 0.67 in the difference", replace(C, unequal=0.30), ("relation",)),
     ("one stirred tank at the limit instead of plug flow", replace(C, tanks_at_limit=1), ("limit",)),
     ("vapour in contact, P0/P18 = 0.7", replace(C, contact_volatility=0.7), ("limit",)),
-    ("limit at point 1 instead of point 5", replace(C, limit_point=0), ("limit",)),
+    ("sensitivity: limit at point 1 instead of point 5", replace(C, limit_point=0), ("limit",)),
     ("11 cells for ten tanks", replace(C, cells=11), ("mixing",)),
     ("zero-gradient outlet instead of outflow", replace(C, zero_gradient=True), ("mixing",)),
     ("closed form of the other rule as reference", replace(C, other_rule=True), ("mixing",)),
@@ -609,7 +632,7 @@ print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(SPEC)} claims are failed by a
 print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
 
 # %%
-_a, _b = BROKEN["joint fit without the vertices at 1 bar (read by eye)"], BROKEN["flow of Table 1 (1.5 Nl/min) for point 3"]
+_a, _b = BROKEN["sensitivity: joint fit without the vertices at 1 bar (read by eye)"], BROKEN["flow of Table 1 (1.5 Nl/min) for point 3"]
 say(f"**The least supported inputs switched off.** Without the vertices at 1 bar, which were read by eye, the lead of the pairing is {_a['n2_lead_shared']:.1f} and {_a['n2_lead_own']:.1f} instead of {B['n2_lead_shared']:.1f} and {B['n2_lead_own']:.1f}. "
     f"With the tracer-run flow of Table 1 for point 3, the lead of the hold-up rule on the measured flows falls from {B['n5_ratio_0']:.2f} to {_b['n5_ratio_0']:.2f}, one more reason to call those flows not decisive.")
 
@@ -630,7 +653,7 @@ say(f"**The least supported inputs switched off.** Without the vertices at 1 bar
 #
 # - **Compute $\epsilon = 9P_v/(p-P_v)$ first**, with the vapour pressure of the hydrogen-rich carrier at the bed temperature (replace 9 by the H₂ per molecule of another carrier, `NU` in `model.py`).
 # - **State the residence-time rule.** `tanks(Group(Da, K, Xe, a), N, hold)` takes both; run both if the liquid hold-up was not measured.
-# - **Ask where the vapour goes.** With a free gas space use the limit $(1-e^{-\epsilon x_e})/\epsilon$. If gas and liquid stay together and in equilibrium, the limit is $x_e$.
+# - **Ask where the vapour goes.** With a free gas space use the limit $(1-e^{-\epsilon x_e})/\epsilon$. If gas and liquid stay together and in equilibrium, the limit is $x_e$, or $1/\epsilon$ if that is smaller, because then the last liquid evaporates first.
 # - **Related pages:** `D3.9` (film resistances of a trickle bed), `D3.11` (a converter with several beds), `D1.1` (fixed-bed models compared), `D3.8`, `H1.4`.
 #
 # The advice was run before it was written, also at the edges:

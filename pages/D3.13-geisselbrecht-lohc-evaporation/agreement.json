@@ -167,6 +167,31 @@
       "value": 0.8479823712041629,
       "rtol": 0.01
     },
+    "n2_cost_pv": {
+      "kind": "value",
+      "value": 111.65445106459146,
+      "rtol": 0.01
+    },
+    "n2_cost_pv_tt": {
+      "kind": "value",
+      "value": 203.7278815783901,
+      "rtol": 0.01
+    },
+    "n2_lead_pv": {
+      "kind": "value",
+      "value": 1.8246283926516704,
+      "rtol": 0.01
+    },
+    "pv_tt_ratio": {
+      "kind": "value",
+      "value": 0.49996981575758054,
+      "rtol": 0.01
+    },
+    "feed_volume_shared": {
+      "kind": "value",
+      "value": 365.5386818993615,
+      "rtol": 0.01
+    },
     "alone_time": {
       "kind": "value",
       "value": 0.020163252093908127,
@@ -411,6 +436,16 @@
       "value": 0.5451722177473594,
       "rtol": 1e-08
     },
+    "c9_limit_ten": {
+      "kind": "value",
+      "value": 0.5202173754647799,
+      "rtol": 1e-06
+    },
+    "dry_ten": {
+      "kind": "value",
+      "value": 0.7981287732774367,
+      "rtol": 1e-06
+    },
     "c9_gap": {
       "kind": "bound",
       "value": 1.191269305422793e-13,
@@ -566,6 +601,15 @@
     ],
     "c9_limit": [
       "0.55"
+    ],
+    "c9_limit_ten": [
+      "0.52"
+    ],
+    "dry_ten": [
+      "0.80"
+    ],
+    "variant_least": [
+      "1.03"
     ]
   },
   "breaks": {
@@ -616,58 +660,73 @@
     ],
     "n2_cost": [
       "the two rules exchanged between Table 2 and Fig. 10",
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_cost_tt": [
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_cost_hh": [
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_cost_ht": [
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_cost_own": [
       "the two rules exchanged between Table 2 and Fig. 10",
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_cost_own_tt": [
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_cost_own_hh": [
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_cost_own_ht": [
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_fig_rms": [
       "the two rules exchanged between Table 2 and Fig. 10",
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_tab_rms": [
       "the two rules exchanged between Table 2 and Fig. 10",
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_fig_max": [
       "the two rules exchanged between Table 2 and Fig. 10",
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "n2_S": [
       "the two rules exchanged between Table 2 and Fig. 10"
     ],
     "n2_a": [
       "the two rules exchanged between Table 2 and Fig. 10",
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_pv": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_cost_pv_tt": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "n2_lead_pv": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "pv_tt_ratio": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
+    ],
+    "feed_volume_shared": [
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "alone_time": [
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "alone_holdup": [
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "feed_volume": [
       "the two rules exchanged between Table 2 and Fig. 10",
-      "joint fit without the vertices at 1 bar (read by eye)"
+      "sensitivity: joint fit without the vertices at 1 bar (read by eye)"
     ],
     "variant_wins": [
       "the two rules exchanged between Table 2 and Fig. 10"
@@ -793,19 +852,25 @@
       "P0/P18 = 0.30 instead of 0.67 in the difference"
     ],
     "c9_ratio": [
-      "limit at point 1 instead of point 5"
+      "sensitivity: limit at point 1 instead of point 5"
     ],
     "c9_limit": [
-      "limit at point 1 instead of point 5"
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "c9_limit_ten": [
+      "sensitivity: limit at point 1 instead of point 5"
+    ],
+    "dry_ten": [
+      "sensitivity: limit at point 1 instead of point 5"
     ],
     "c9_gap": [
       "one stirred tank at the limit instead of plug flow"
     ],
     "a_least": [
-      "limit at point 1 instead of point 5"
+      "sensitivity: limit at point 1 instead of point 5"
     ],
     "a_most": [
-      "limit at point 1 instead of point 5"
+      "sensitivity: limit at point 1 instead of point 5"
     ],
     "n6_gap": [
       "vapour in contact, P0/P18 = 0.7"
@@ -814,19 +879,19 @@
       "vapour in contact, P0/P18 = 0.7"
     ],
     "contact_time": [
-      "limit at point 1 instead of point 5"
+      "sensitivity: limit at point 1 instead of point 5"
     ],
     "contact_holdup": [
-      "limit at point 1 instead of point 5"
+      "sensitivity: limit at point 1 instead of point 5"
     ],
     "double_ten": [
-      "limit at point 1 instead of point 5"
+      "sensitivity: limit at point 1 instead of point 5"
     ],
     "partial_Xe": [
-      "limit at point 1 instead of point 5"
+      "sensitivity: limit at point 1 instead of point 5"
     ],
     "partial_limit": [
-      "limit at point 1 instead of point 5"
+      "sensitivity: limit at point 1 instead of point 5"
     ],
     "c12_gap": [
       "11 cells for ten tanks",
