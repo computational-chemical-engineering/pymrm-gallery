@@ -42,7 +42,7 @@ t2_C4H10_centre,1900,cal/mol,p.315 text,E1-EL for butane over the two substances
 t2_C4H10_half,30,cal/mol,p.315 text,half-width for butane over Table II
 t1_vm_vs_B_tolerance,10,%,p.315 text,"""the two seldom differing by as much as 10%"" (v_m against point B, twelve isotherms)"
 single_point_error,5,%,p.315 text,error of the single-point slope-to-origin estimate of 1/v_m for nitrogen at -183
-single_point_x,0.3333333333,p/p0,p.315 text,"the relative pressure at which the 760-mm point sits (""v_m is 2/3 of the volume adsorbed when p/p0 = 1/3"")"
+single_point_x,0.3333333333,p/p0,p.315 text,"the relative pressure the paper takes as its example for the single-point rule (""v_m is 2/3 of the volume adsorbed when p/p0 = 1/3"")"
 curve4_slope_error,3,%,p.315 text,change in the Fig. 1 curve-4 slope if the highest point is joined to the origin
 t3_solid_mean,440,m2/g,p.315 text,average surface from the seven silica-gel isotherms on solid-like packing
 t3_solid_maxdev,15,%,p.315 text,maximum deviation from that average
