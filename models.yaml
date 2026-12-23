@@ -10345,7 +10345,8 @@ models:
       from conversions at six concentrations. The page recovers the path of the paper from its printed table,
       gives it a confidence interval, and refits the same table with the spread of the chords of a circle:
       the fit is as good and the flux is 5 % higher. A pymrm model of the channel cross-section, with laminar
-      flow, diffusion and light absorbed along each ray, shows that slow mixing moves the path by about 1 %
+      flow, diffusion and light absorbed along each ray, shows that slow mixing in a straight channel, at the
+      diffusivity assumed in the supplement, moves the path by about 1 %
       and the fitted flux hardly at all. For one run at an absorbance over the diameter of 3.2 <!-- claim: c8_A_run --> or more and
       a conversion of 28 <!-- claim: x_run_pct --> % or less (33 to 330 s with the light of the paper's table), the two fitted light models
       differ by about 2 % or less in flux.
