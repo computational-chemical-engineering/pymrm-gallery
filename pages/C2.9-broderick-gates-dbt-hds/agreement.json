@@ -259,6 +259,16 @@
       "value": 2.4880923002334,
       "rtol": 0.001
     },
+    "R1_printed_over_condF_min": {
+      "kind": "value",
+      "value": 0.9985702434532268,
+      "rtol": 0.001
+    },
+    "R1_printed_over_condF_max": {
+      "kind": "value",
+      "value": 1.5073395693722034,
+      "rtol": 0.001
+    },
     "R1_refit_halfunits_max": {
       "kind": "value",
       "value": 13.148372841997176,
@@ -417,6 +427,70 @@
       "value": 0.5633251360837163,
       "rtol": 0.0001
     },
+    "R3_r3_over_rHDS_top_548": {
+      "kind": "value",
+      "value": 0.3004580302513289,
+      "rtol": 0.0001
+    },
+    "R3_r5_over_rHDS_top_548": {
+      "kind": "value",
+      "value": 0.6673118410208534,
+      "rtol": 0.0001
+    },
+    "R3_S37_over_Smeas_0p012_548": {
+      "kind": "value",
+      "value": 0.7998703238151447,
+      "rtol": 0.0001
+    },
+    "R3_dSdC_first_548": {
+      "kind": "value",
+      "value": 84.34384834266118,
+      "rtol": 0.0001
+    },
+    "R3_dSdC_last_548": {
+      "kind": "value",
+      "value": 28.494245876101818,
+      "rtol": 0.0001
+    },
+    "R3_rel_S37_over_Smeas_top_548": {
+      "kind": "value",
+      "value": 1.2215008774949065,
+      "rtol": 0.001
+    },
+    "R3_rel_S37_over_Smeas_low_548": {
+      "kind": "value",
+      "value": 2.4407842383124283,
+      "rtol": 0.001
+    },
+    "R3_rel_S37_top_over_low_548": {
+      "kind": "value",
+      "value": 3.4516321994925185,
+      "rtol": 0.001
+    },
+    "R3_chi2_max_548": {
+      "kind": "value",
+      "value": 29.057941539576362,
+      "rtol": 0.001,
+      "note": "printed rate bounds as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
+    "R3_chi2_max_10pct_548": {
+      "kind": "value",
+      "value": 2.5800354637693874,
+      "rtol": 0.001,
+      "note": "the paper's +-10 % per rate as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
+    "R3_chi2_nomax_548": {
+      "kind": "value",
+      "value": 27.812679779792962,
+      "rtol": 0.001,
+      "note": "printed rate bounds as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
+    "R3_chi2_nomax_10pct_548": {
+      "kind": "value",
+      "value": 2.4885506553093024,
+      "rtol": 0.001,
+      "note": "the paper's +-10 % per rate as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
     "R3_S37_over_Smeas_top_573": {
       "kind": "value",
       "value": 3.064437182192634,
@@ -472,6 +546,70 @@
       "value": 0.6329385515383105,
       "rtol": 0.0001
     },
+    "R3_r3_over_rHDS_top_573": {
+      "kind": "value",
+      "value": 0.3147489645794902,
+      "rtol": 0.0001
+    },
+    "R3_r5_over_rHDS_top_573": {
+      "kind": "value",
+      "value": 0.6823098214814143,
+      "rtol": 0.0001
+    },
+    "R3_S37_over_Smeas_0p012_573": {
+      "kind": "value",
+      "value": 0.8045170154914276,
+      "rtol": 0.0001
+    },
+    "R3_dSdC_first_573": {
+      "kind": "value",
+      "value": 54.945997151942834,
+      "rtol": 0.0001
+    },
+    "R3_dSdC_last_573": {
+      "kind": "value",
+      "value": 14.115886630359308,
+      "rtol": 0.0001
+    },
+    "R3_rel_S37_over_Smeas_top_573": {
+      "kind": "value",
+      "value": 1.2472160418051932,
+      "rtol": 0.001
+    },
+    "R3_rel_S37_over_Smeas_low_573": {
+      "kind": "value",
+      "value": 2.3746441185109237,
+      "rtol": 0.001
+    },
+    "R3_rel_S37_top_over_low_573": {
+      "kind": "value",
+      "value": 3.421252319464063,
+      "rtol": 0.001
+    },
+    "R3_chi2_max_573": {
+      "kind": "value",
+      "value": 1.6968200195308838,
+      "rtol": 0.001,
+      "note": "printed rate bounds as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
+    "R3_chi2_max_10pct_573": {
+      "kind": "value",
+      "value": 0.08917327029636671,
+      "rtol": 0.001,
+      "note": "the paper's +-10 % per rate as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
+    "R3_chi2_nomax_573": {
+      "kind": "value",
+      "value": 0.6038204723170233,
+      "rtol": 0.001,
+      "note": "printed rate bounds as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
+    "R3_chi2_nomax_10pct_573": {
+      "kind": "value",
+      "value": 0.026265915002617882,
+      "rtol": 0.001,
+      "note": "the paper's +-10 % per rate as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
     "R3_S37_over_Smeas_top_598": {
       "kind": "value",
       "value": 2.5560985321092495,
@@ -525,6 +663,155 @@
     "R3_share_of_ssr_top2_eq3_598": {
       "kind": "value",
       "value": 0.662275330732309,
+      "rtol": 0.0001
+    },
+    "R3_r3_over_rHDS_top_598": {
+      "kind": "value",
+      "value": 0.36567939230080543,
+      "rtol": 0.0001
+    },
+    "R3_r5_over_rHDS_top_598": {
+      "kind": "value",
+      "value": 0.7226500090659685,
+      "rtol": 0.0001
+    },
+    "R3_S37_over_Smeas_0p012_598": {
+      "kind": "value",
+      "value": 0.8315950271381541,
+      "rtol": 0.0001
+    },
+    "R3_dSdC_first_598": {
+      "kind": "value",
+      "value": 33.034955712219805,
+      "rtol": 0.0001
+    },
+    "R3_dSdC_last_598": {
+      "kind": "value",
+      "value": 8.131420481556475,
+      "rtol": 0.0001
+    },
+    "R3_rel_S37_over_Smeas_top_598": {
+      "kind": "value",
+      "value": 1.2602472775758267,
+      "rtol": 0.001
+    },
+    "R3_rel_S37_over_Smeas_low_598": {
+      "kind": "value",
+      "value": 1.9395614970147756,
+      "rtol": 0.001
+    },
+    "R3_rel_S37_top_over_low_598": {
+      "kind": "value",
+      "value": 3.6235918305142576,
+      "rtol": 0.001
+    },
+    "R3_chi2_max_598": {
+      "kind": "value",
+      "value": 0.030276602343995644,
+      "rtol": 0.001,
+      "note": "printed rate bounds as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
+    "R3_chi2_max_10pct_598": {
+      "kind": "value",
+      "value": 0.001297189896889313,
+      "rtol": 0.001,
+      "note": "the paper's +-10 % per rate as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
+    "R3_chi2_nomax_598": {
+      "kind": "value",
+      "value": 1.3747082550243341,
+      "rtol": 0.001,
+      "note": "printed rate bounds as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
+    "R3_chi2_nomax_10pct_598": {
+      "kind": "value",
+      "value": 0.07802353736232343,
+      "rtol": 0.001,
+      "note": "the paper's +-10 % per rate as 95 %, 5 rows, 3 constants, 2 degrees of freedom"
+    },
+    "R3_Smeas_548_over_598_low": {
+      "kind": "value",
+      "value": 2.052554261902159,
+      "rtol": 0.0001
+    },
+    "R3_S37_548_over_598_low": {
+      "kind": "value",
+      "value": 1.8583761085219073,
+      "rtol": 0.0001
+    },
+    "R3_Smeas_548_over_598_0p012": {
+      "kind": "value",
+      "value": 2.4260275806667564,
+      "rtol": 0.0001
+    },
+    "R3_S37_548_over_598_0p012": {
+      "kind": "value",
+      "value": 2.3334765158594566,
+      "rtol": 0.0001
+    },
+    "R3_Smeas_548_over_598_0p02": {
+      "kind": "value",
+      "value": 2.737000547345375,
+      "rtol": 0.0001
+    },
+    "R3_S37_548_over_598_0p02": {
+      "kind": "value",
+      "value": 2.6645422807201222,
+      "rtol": 0.0001
+    },
+    "R3_Smeas_548_over_598_0p04": {
+      "kind": "value",
+      "value": 2.2975735073507355,
+      "rtol": 0.0001
+    },
+    "R3_S37_548_over_598_0p04": {
+      "kind": "value",
+      "value": 2.9549293716150338,
+      "rtol": 0.0001
+    },
+    "R3_Smeas_548_over_598_top": {
+      "kind": "value",
+      "value": 2.5384447048669694,
+      "rtol": 0.0001
+    },
+    "R3_S37_548_over_598_top": {
+      "kind": "value",
+      "value": 3.1903504099800175,
+      "rtol": 0.0001
+    },
+    "R3_corner_r5_over_r3_573": {
+      "kind": "value",
+      "value": 1.9047264855149935,
+      "rtol": 0.0001
+    },
+    "R3_r3_over_rHDS_series_min": {
+      "kind": "value",
+      "value": 0.3004580302513289,
+      "rtol": 0.0001
+    },
+    "R3_r3_over_rHDS_series_max": {
+      "kind": "value",
+      "value": 1.2301954838988844,
+      "rtol": 0.0001
+    },
+    "R3_r5_over_rHDS_series_min": {
+      "kind": "value",
+      "value": 0.6673118410208534,
+      "rtol": 0.0001
+    },
+    "R3_r5_over_rHDS_series_max": {
+      "kind": "value",
+      "value": 1.114767474190115,
+      "rtol": 0.0001
+    },
+    "R4_S37_step_548_573_below_meas": {
+      "kind": "value",
+      "value": 0.08613058962912845,
+      "rtol": 0.0001
+    },
+    "R4_S37_step_573_598_above_meas": {
+      "kind": "value",
+      "value": 0.06527955273213193,
       "rtol": 0.0001
     },
     "R3_count_outside_band_S37_of50": {
@@ -708,6 +995,21 @@
     "R5_top_S37_over_Sinlet_min": {
       "kind": "value",
       "value": 2.57762422087057,
+      "rtol": 1e-05
+    },
+    "R5_low_S_bias_min_eq5": {
+      "kind": "value",
+      "value": 0.2642637320852925,
+      "rtol": 1e-05
+    },
+    "R5_low_S_bias_max_eq5": {
+      "kind": "value",
+      "value": 0.4837953022620831,
+      "rtol": 1e-05
+    },
+    "R5_top_S_bias_max_eq5": {
+      "kind": "value",
+      "value": 0.015158615890166649,
       "rtol": 1e-05
     },
     "R5_X_bias_eq_band_548": {
@@ -943,6 +1245,7 @@
       "eq 10 read literally, \"1 x\"",
       "Table 6 phi_min heading read as 1e16",
       "eq 3 adsorption group to the power 1",
+      "eq 5 with the first power on K_H2S C_H2S",
       "Table 3 row 17 r_HYD 40.8 read as 48.0"
     ],
     "R1_ssr_over_phi_min": [
@@ -953,6 +1256,7 @@
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
       "eq 10 read literally, \"1 x\"",
       "eq 3 adsorption group to the power 1",
+      "eq 5 with the first power on K_H2S C_H2S",
       "Table 3 row 17 r_HYD 40.8 read as 48.0"
     ],
     "R1_break_asprinted_eq3_598": [
@@ -972,11 +1276,13 @@
       "eq 10 read literally, \"1 x\"",
       "Table 6 phi_min heading read as 1e16",
       "eq 3 adsorption group to the power 1",
+      "eq 5 with the first power on K_H2S C_H2S",
       "Table 3 row 17 r_HYD 40.8 read as 48.0"
     ],
     "R1_band_sd_rel_median": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
       "eq 10 read literally, \"1 x\"",
+      "eq 5 with the first power on K_H2S C_H2S",
       "rounding band of a full printed unit",
       "Table 3 row 17 r_HYD 40.8 read as 48.0"
     ],
@@ -985,11 +1291,13 @@
       "eq 10 read literally, \"1 x\"",
       "Table 6 phi_min heading read as 1e16",
       "eq 3 adsorption group to the power 1",
+      "eq 5 with the first power on K_H2S C_H2S",
       "Table 3 row 17 r_HYD 40.8 read as 48.0"
     ],
     "R1_refit_excess_in_band_sd_max": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
       "refits weighted by 1/ci^2 of the printed rate bounds",
+      "eq 5 with the first power on K_H2S C_H2S",
       "rounding band of a full printed unit",
       "Table 3 row 17 r_HYD 40.8 read as 48.0"
     ],
@@ -1029,6 +1337,7 @@
     "R1_refit_ssr_over_phi_max": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
       "refits weighted by 1/ci^2 of the printed rate bounds",
+      "eq 5 with the first power on K_H2S C_H2S",
       "Table 3 row 17 r_HYD 40.8 read as 48.0"
     ],
     "R1_eq3_573_corr_k_KH2": [
@@ -1073,30 +1382,49 @@
       "refits weighted by 1/ci^2 of the printed rate bounds",
       "s^2 = SSR/N instead of SSR/(N - p)",
       "eq 3 adsorption group to the power 1",
+      "eq 5 with the first power on K_H2S C_H2S",
       "90 % refit intervals"
     ],
     "R1_printed_over_cond_min": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
       "refits weighted by 1/ci^2 of the printed rate bounds",
       "s^2 = SSR/N instead of SSR/(N - p)",
+      "eq 5 with the first power on K_H2S C_H2S",
       "90 % refit intervals",
       "Table 3 row 17 r_HYD 40.8 read as 48.0"
     ],
     "R1_printed_over_cond_max": [
       "refits weighted by 1/ci^2 of the printed rate bounds",
       "s^2 = SSR/N instead of SSR/(N - p)",
+      "eq 5 with the first power on K_H2S C_H2S",
+      "90 % refit intervals"
+    ],
+    "R1_printed_over_condF_min": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "eq 5 with the first power on K_H2S C_H2S",
+      "90 % refit intervals",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R1_printed_over_condF_max": [
+      "refits weighted by 1/ci^2 of the printed rate bounds",
+      "s^2 = SSR/N instead of SSR/(N - p)",
+      "eq 5 with the first power on K_H2S C_H2S",
       "90 % refit intervals"
     ],
     "R1_refit_halfunits_max": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
       "refits weighted by 1/ci^2 of the printed rate bounds",
       "eq 3 adsorption group to the power 1",
+      "eq 5 with the first power on K_H2S C_H2S",
       "Table 3 row 17 r_HYD 40.8 read as 48.0"
     ],
     "R1_refit_n_round_to_print": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
       "refits weighted by 1/ci^2 of the printed rate bounds",
-      "eq 3 adsorption group to the power 1"
+      "eq 3 adsorption group to the power 1",
+      "eq 5 with the first power on K_H2S C_H2S"
     ],
     "R1_refit_band_spread_rel_max": [
       "eq 3 adsorption group to the power 1",
@@ -1172,7 +1500,8 @@
       "eq 3 adsorption group to the power 1"
     ],
     "R3_S57_over_Smeas_top_548": [
-      "S as in the abstract, r_HDS/r_HYD"
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 5 with the first power on K_H2S C_H2S"
     ],
     "R3_Smeas_top_over_low_548": [
       "S as in the abstract, r_HDS/r_HYD"
@@ -1205,6 +1534,50 @@
     "R3_share_of_ssr_top2_eq3_548": [
       "eq 3 adsorption group to the power 1"
     ],
+    "R3_r3_over_rHDS_top_548": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_r5_over_rHDS_top_548": [
+      "eq 5 with the first power on K_H2S C_H2S"
+    ],
+    "R3_S37_over_Smeas_0p012_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_dSdC_first_548": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_dSdC_last_548": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_rel_S37_over_Smeas_top_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_rel_S37_over_Smeas_low_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_rel_S37_top_over_low_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_chi2_max_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "printed rate bounds read as one standard deviation"
+    ],
+    "R3_chi2_max_10pct_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "the paper's +-10 % per rate read as one standard deviation"
+    ],
+    "R3_chi2_nomax_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "printed rate bounds read as one standard deviation"
+    ],
+    "R3_chi2_nomax_10pct_548": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "the paper's +-10 % per rate read as one standard deviation"
+    ],
     "R3_S37_over_Smeas_top_573": [
       "S as in the abstract, r_HDS/r_HYD",
       "eq 3 adsorption group to the power 1",
@@ -1212,6 +1585,7 @@
     ],
     "R3_S57_over_Smeas_top_573": [
       "S as in the abstract, r_HDS/r_HYD",
+      "eq 5 with the first power on K_H2S C_H2S",
       "Table 3 row 17 r_HYD 40.8 read as 48.0"
     ],
     "R3_Smeas_top_over_low_573": [
@@ -1250,12 +1624,63 @@
     "R3_share_of_ssr_top2_eq3_573": [
       "eq 3 adsorption group to the power 1"
     ],
+    "R3_r3_over_rHDS_top_573": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_r5_over_rHDS_top_573": [
+      "eq 5 with the first power on K_H2S C_H2S"
+    ],
+    "R3_S37_over_Smeas_0p012_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_dSdC_first_573": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_dSdC_last_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R3_rel_S37_over_Smeas_top_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0"
+    ],
+    "R3_rel_S37_over_Smeas_low_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_rel_S37_top_over_low_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_chi2_max_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0",
+      "printed rate bounds read as one standard deviation"
+    ],
+    "R3_chi2_max_10pct_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0",
+      "the paper's +-10 % per rate read as one standard deviation"
+    ],
+    "R3_chi2_nomax_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0",
+      "printed rate bounds read as one standard deviation"
+    ],
+    "R3_chi2_nomax_10pct_573": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "Table 3 row 17 r_HYD 40.8 read as 48.0",
+      "the paper's +-10 % per rate read as one standard deviation"
+    ],
     "R3_S37_over_Smeas_top_598": [
       "S as in the abstract, r_HDS/r_HYD",
       "eq 3 adsorption group to the power 1"
     ],
     "R3_S57_over_Smeas_top_598": [
-      "S as in the abstract, r_HDS/r_HYD"
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 5 with the first power on K_H2S C_H2S"
     ],
     "R3_Smeas_top_over_low_598": [
       "S as in the abstract, r_HDS/r_HYD"
@@ -1289,6 +1714,112 @@
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
       "eq 3 adsorption group to the power 1"
     ],
+    "R3_r3_over_rHDS_top_598": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_r5_over_rHDS_top_598": [
+      "eq 5 with the first power on K_H2S C_H2S"
+    ],
+    "R3_S37_over_Smeas_0p012_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_dSdC_first_598": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_dSdC_last_598": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_rel_S37_over_Smeas_top_598": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_rel_S37_over_Smeas_low_598": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_rel_S37_top_over_low_598": [
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_chi2_max_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "printed rate bounds read as one standard deviation"
+    ],
+    "R3_chi2_max_10pct_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "the paper's +-10 % per rate read as one standard deviation"
+    ],
+    "R3_chi2_nomax_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "printed rate bounds read as one standard deviation"
+    ],
+    "R3_chi2_nomax_10pct_598": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "the paper's +-10 % per rate read as one standard deviation"
+    ],
+    "R3_Smeas_548_over_598_low": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_S37_548_over_598_low": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_Smeas_548_over_598_0p012": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_S37_548_over_598_0p012": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_Smeas_548_over_598_0p02": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_S37_548_over_598_0p02": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_Smeas_548_over_598_0p04": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_S37_548_over_598_0p04": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_Smeas_548_over_598_top": [
+      "S as in the abstract, r_HDS/r_HYD"
+    ],
+    "R3_S37_548_over_598_top": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_corner_r5_over_r3_573": [
+      "eq 3 adsorption group to the power 1",
+      "eq 5 with the first power on K_H2S C_H2S"
+    ],
+    "R3_r3_over_rHDS_series_min": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_r3_over_rHDS_series_max": [
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R3_r5_over_rHDS_series_min": [
+      "eq 5 with the first power on K_H2S C_H2S"
+    ],
+    "R3_r5_over_rHDS_series_max": [
+      "eq 5 with the first power on K_H2S C_H2S"
+    ],
+    "R4_S37_step_548_573_below_meas": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
+    "R4_S37_step_573_598_above_meas": [
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 3 adsorption group to the power 1"
+    ],
     "R3_count_outside_band_S37_of50": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
       "eq 3 adsorption group to the power 1",
@@ -1296,6 +1827,7 @@
     ],
     "R3_count_outside_band_S57_of50": [
       "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 5 with the first power on K_H2S C_H2S",
       "printed rate bounds read as one standard deviation"
     ],
     "R3_count_outside_10pct_S37": [
@@ -1303,14 +1835,16 @@
       "eq 3 adsorption group to the power 1"
     ],
     "R3_count_outside_10pct_S57": [
-      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)"
+      "Table 4 rows 9 and 10 as printed (C_DBT 0.153, 0.617)",
+      "eq 5 with the first power on K_H2S C_H2S"
     ],
     "R3_S37_0p2_over_0p0682_573": [
       "S as in the abstract, r_HDS/r_HYD",
       "eq 3 adsorption group to the power 1"
     ],
     "R3_S57_0p2_over_0p0682_573": [
-      "S as in the abstract, r_HDS/r_HYD"
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 5 with the first power on K_H2S C_H2S"
     ],
     "R4_Smeas_std_548": [
       "S as in the abstract, r_HDS/r_HYD"
@@ -1339,7 +1873,8 @@
       "eq 3 adsorption group to the power 1"
     ],
     "R4_S57_548_over_598": [
-      "S as in the abstract, r_HDS/r_HYD"
+      "S as in the abstract, r_HDS/r_HYD",
+      "eq 5 with the first power on K_H2S C_H2S"
     ],
     "R4_Ssummary_548_over_598": [
       "S as in the abstract, r_HDS/r_HYD",
@@ -1414,6 +1949,20 @@
     "R5_top_S37_over_Sinlet_min": [
       "S as in the abstract, r_HDS/r_HYD",
       "eq 3 adsorption group to the power 1",
+      "no H2S released in the bed"
+    ],
+    "R5_low_S_bias_min_eq5": [
+      "eq 5 with the first power on K_H2S C_H2S",
+      "no H2S released in the bed",
+      "implicit Euler march"
+    ],
+    "R5_low_S_bias_max_eq5": [
+      "eq 5 with the first power on K_H2S C_H2S",
+      "no H2S released in the bed",
+      "implicit Euler march"
+    ],
+    "R5_top_S_bias_max_eq5": [
+      "eq 5 with the first power on K_H2S C_H2S",
       "no H2S released in the bed"
     ],
     "R5_X_bias_eq_band_548": [
@@ -1563,6 +2112,7 @@
       "s^2 = SSR/N instead of SSR/(N - p)",
       "S as in the abstract, r_HDS/r_HYD",
       "eq 3 adsorption group to the power 1",
+      "eq 5 with the first power on K_H2S C_H2S",
       "no H2S released in the bed",
       "Summary E of k' at its upper half-unit",
       "slopes to energies with R in J/(mol K)",
@@ -1581,7 +2131,7 @@
     ]
   },
   "rows": {
-    "defined": 27,
-    "recorded": 27
+    "defined": 28,
+    "recorded": 28
   }
 }

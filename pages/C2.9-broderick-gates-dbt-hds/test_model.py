@@ -55,3 +55,11 @@ def test_stored_claim_reproduced():
         ({"k": 215e-6, "KD": 8.2, "KH": 2.9, "KS": 58.0}, {"k": 20.9e-6, "KD": 6.61},
          (0.0311, 0.189, 0.0192)))]
     assert np.isclose(S[0] / S[1], x0, rtol=1e-4)
+
+
+def test_march_refuses_feed_without_enough_hydrogen():
+    """A feed with C_H2 below 5 X C_DBT (case b) raises an error that names the hydrogen."""
+    import pytest
+    pf = PlugFlowCheck(P3_573, P7_573, 0.129, 0.0756, 0.0682, nH=5.0, fS=1.0)
+    with pytest.raises(ValueError, match="hydrogen"):
+        pf.march(0.14, 16)
