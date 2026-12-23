@@ -26,7 +26,7 @@
 #
 # **Catalog ID:** `C2.14` · **Structures:** `S2`, `S7`, `S11` · **Tier:** T1
 #
-# **Coked methanol-to-olefins catalyst turns a larger share of the methanol into ethene, so Bos, Tromp and Akse (1995) proposed to pass the catalyst of a fluidised bed through two mixed stages in series. Their formula gives the whole bed the coke of the catalyst that leaves the second stage; at a residence time of 30 min that catalyst would carry away more than twice the coke that the gas lays down. With a coke balance that closes, two equal stages raise the ethene selectivity at that residence time by 0.9 percentage point, where the formula gives 6.0, if the methanol meets the older catalyst first, and lower it if the gas is split or meets the fresh catalyst first. At equal mean coke in the bed, the comparison the paper draws, the first of these gas paths gains about 2 points. All of this is calculated with the paper's rate constants at 99 % methanol conversion (below about 95 % the 0.9 point is gone); no staged bed was measured.**
+# **Coked methanol-to-olefins catalyst turns a larger share of the methanol into ethene, so Bos, Tromp and Akse (1995) proposed to pass the catalyst of a fluidised bed through two mixed stages in series. Their formula gives the whole bed the coke of the catalyst that leaves the second stage; at a residence time of 30 min that catalyst would carry away more than twice the coke that the gas lays down. With a coke balance that closes, two equal stages raise the ethene selectivity over that of one stage with the same residence time by 0.9 percentage point if the methanol meets the older catalyst first (the formula gives 6.0), and lower it if the gas is split or meets the fresh catalyst first. At equal mean coke in the bed, the basis the paper names for its Fig. 8, the first of these gas paths gains about 2 points. All of this is calculated with the paper's rate constants at 99 % methanol conversion; no staged bed was measured.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -162,7 +162,7 @@ def table(head, rows):
 # with fresh catalyst entering stage 1 at $c = 0$, and the gas in plug flow through the averaged constants of each stage. A population
 # balance of this kind for the coke content in methanol-to-olefins beds is given by Li et al. (2019): Eq. 10
 # (p. 1151) for a mixed bed, with its solution for any coke distribution of the inflow in Eq. 11, and two connected
-# beds in Eqs. 38 to 42 (p. 1155), and they give the limit without back mixing between the two beds (p. 1156), which is
+# beds in Eqs. 38 to 42 (p. 1155), and they name the limit without back mixing between the two beds (p. 1156), which is
 # two stages in series. They note (p. 1150) that averaging over ages gives the same result
 # for a steady mixed bed fed with catalyst of one coke content.
 #
@@ -333,7 +333,8 @@ table(["reading of the two-stage curve / coke on the axis", "ethene and coke at 
        "ethene at the drawn coke, no times used, 10 values: rms (largest)"], _rows)
 say("""With four constants freed, Eq. 38 for the whole bed, with the coke of the leaving catalyst on the axis, redraws Fig. 8 with rms <<a:.2f>> with
 the times and <<b:.2f>> without, against <<c:.2f>> and <<d:.2f>> for the best other reading, which gives each stage its own ages at one mean methanol
-pressure. The figure therefore favours Eq. 38 but does not decide alone; the text of p. 3815 does. These fits only rank readings; the constants they
+pressure. The figure therefore favours Eq. 38 for the whole bed but does not decide alone; the wording of p. 3815, one set of rate constants
+"for a two-stage fluidized-bed", points the same way. These fits only rank readings; the constants they
 return are not meant for use.
 
 Two observations need no fit. They take the two-stage markers at 1, 5, 15, 30 and 60 min in total. At equal residence time every bed here that counts both stages
@@ -377,9 +378,9 @@ gain is left: <<e:.1f>> of <<f:.1f>> points. The split bed gains too, with more 
 
 What is held equal decides the number. At 30 min the bed with the older catalyst first gains <<b0:+.2f>> points over a single stage with the same residence time, <<b1:+.2f>> over one with
 the same mean coke, <<b2:+.2f>> over one with the same amount of catalyst, and <<b3:+.2f>> against one whose leaving catalyst has the same coke.
-Mean coke is that of the whole bed. Against one stage whose leaving catalyst has the same coke, the same bed loses <<lc:.2f>> points at 30 min.""",
+For the closed beds mean coke is that of the whole bed; for the formula it is the coke of the leaving catalyst, which the formula gives to the whole bed.""",
     a=B["c12_counter_low"], b=B["c12_counter_top"], at=B["c12_counter_top_at"], c=B["c12_formula_low"], d=B["c12_formula_high"], x=B["c12_cross"],
-    e=_ct["counter"][2][0], f=_ct["eq38"][2][0], b0=B["c9_gain_30"], b1=B["c12_bed_coke"], b2=B["c12_size"], b3=B["c12_leaving_coke"], lc=-B["c12_leaving_coke"])
+    e=_ct["counter"][2][0], f=_ct["eq38"][2][0], b0=B["c9_gain_30"], b1=B["c12_bed_coke"], b2=B["c12_size"], b3=B["c12_leaving_coke"])
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
@@ -410,7 +411,7 @@ plt.show()
 _a7, _k7 = C0.kin.a[6], C0.kin.k[6]
 _inlet = [np.log1p(_a7 * 100 * C0.kin.f * _k7 * 0.6 * t) / _a7 for t in (0.4, 2.0)]    # coke at the inlet, P* = 0.6 bar, t in h
 say("""Fig. 4A of the paper draws a flat plateau at 19 wt% coke from 0.4 to 2 h. Table 2 without a ceiling gives <<a:.1f>> wt% at the inlet at 0.4 h
-and <<b:.1f>> at 2 h (with $P^*$ = 0.6 bar), so no plateau. The paper's text mentions no coke ceiling.""", a=_inlet[0], b=_inlet[1])
+and <<b:.1f>> at 2 h (with $P^*$ = 0.6 bar, assumed), so no plateau. The paper's text mentions no coke ceiling.""", a=_inlet[0], b=_inlet[1])
 
 # %%
 _fit = {n: M.run(replace(C0, kin=k), ("drawn",), DATA) for n, k in M.constant_sets(C0.kin).items()}
@@ -425,7 +426,7 @@ table(["methanol conversion, 30 min, older catalyst first", *[f"{100 * z:g} %" f
 _z = B["zero_conversion"]
 table(["total residence time, min", *[f"{t:g}" for t in T]], [["conversion where the gain at equal time vanishes, %", *[f"{100 * _z[t][0]:.1f}" for t in M.TIMES]]])
 say("""At equal residence time the closed bed gains <<a:.2f>> to <<b:.2f>> points over the four sets, at most <<c:.0%>> of what the formula gives with the same
-constants. At equal mean coke the size of the loss is not robust: with the ceiling at 60 min the closed bed gains more than the formula. The set with a
+constants. At equal mean coke the shortfall against Eq. 38 is not robust: with the ceiling at 60 min the closed bed gains more than the formula. The set with a
 ceiling gains <<l:.1f>> to <<u:.1f>> points at equal mean coke at 30 and 60 min.
 
 The rate constant of coking from methanol, $k_{70}$, is printed as 30 with a standard deviation of 42 (Table 2). With 30 plus 42 the closed bed with the
@@ -569,11 +570,11 @@ SPEC = [  # (name, kind, options)
     ("c24_split_share", "value", R), ("c24_split_gain", "value", V),
     ("r1_conv90", "value", V), ("r1_conv90_coke", "value", V), ("r2_pressure", "value", V),
     ("r3_small_first", "bound", dict(min=0.0, basis=CH, note="fresh first, first stage 0.5 and 1 %, 30 and 60 min")),
-    ("r4_three_30", "value", R), ("r4_three_1", "bound", dict(max=0.05, min=-0.05, basis=CH, note="three stages, older first, 1 min")),
+    ("contact_factor", "value", R), ("r4_three_30", "value", R), ("r4_three_1", "bound", dict(max=0.05, min=-0.05, basis=CH, note="three stages, older first, 1 min")),
 ]
 for name, kind, opt in SPEC:
     getattr(claims, kind)(name, int(B[name]) if kind == "exact" else float(B[name]), **opt)
-for _lit, _nm in (("0.9", "c9_gain_30"), ("6.0", "c9_formula_30"), ("2", "c12_bed_coke"), ("95 %", "c19_conversion"), ("8.9", "k1_activity")):
+for _lit, _nm in (("0.9", "c9_gain_30"), ("6.0", "c9_formula_30"), ("2", "c12_bed_coke"), ("8.9", "k1_activity")):
     claims.says(_lit, _nm)
 
 # %%
@@ -634,7 +635,8 @@ print(f"run time (here {time.time() - T_START:.0f} s; " + ", ".join(f"{k} {v:.1f
 #
 # **Differences between the paper's text, equations and figures.**
 #
-# - Reactions 10 and 11: the text of p. 3810 numbers butenes from propene as 10 and coke as 11; Fig. 2, Eq. 23 and Table 2 have them the other way round. The page follows Table 2.
+# - Reactions 10 and 11: the text of p. 3810 numbers butenes from propene as 10 and coke as 11; Fig. 2, Eq. 23 and p. 3814 (coking
+#   from propene is "reaction 10") have them the other way round. The page follows Table 2.
 # - Eqs. 9 and 23 count rates in kg methanol and Eq. 24 (p. 3813) in kg CH2; Eq. 22 (p. 3812) is complete only on the second
 #   basis. Eq. 32 (p. 3814) lacks the factors 100 and 14/32 of Eq. 23.
 # - The loss of activity at 10 wt% coke is given as a factor of roughly 7 (p. 3811); Table 2 gives 8.9.
@@ -660,7 +662,7 @@ check (the `balance` entry of every bed here) finds the error of Eq. 38, but is 
 it loses the order of contact: <<av:+.2f>> point at 30 min and equal time instead of <<g30:+.2f>>.
 - **State the basis with every gain from staging.** At 30 min one and the same bed gains between <<lo:.1f>> and <<hi:+.1f>> points, depending on what is held equal (R5).
 - **For more or unequal stages use `StagedBed(kin, tc_min, parts=(1/3, 1/3, 1/3), order="counter").solve()`.** The solve starts itself from a first-order
-upwind solution. The helper `staged_bed` knows one stage or two equal stages only. Three equal stages with the older catalyst first gain
+upwind solution. If it stops with an error, change `n_coke` (100 to 800); for two stages `closed_bed(kin, path, tc_min, phi=...)` needs no grid. The helper `staged_bed` knows one stage or two equal stages only. Three equal stages with the older catalyst first gain
 <<g:.2f>> points at 30 min and equal time, but nothing worth having at 1 min (between -0.05 and 0.05 point). More stages do not always mean more ethene: compute the case.
 - **Another catalyst:** change `Kinetics`. Both routes need $\\alpha_{10} = \\alpha_7$ and stop otherwise; a coke ceiling works in the dose route only.
 `StagedBed` loses coke above `c_max` (30 wt%); if `balance` is below 1, raise `c_max`.

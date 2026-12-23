@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -492,6 +492,11 @@
       "basis": "chosen",
       "note": "fresh first, first stage 0.5 and 1 %, 30 and 60 min"
     },
+    "contact_factor": {
+      "kind": "value",
+      "value": 5.360947063574684,
+      "rtol": 0.001
+    },
     "r4_three_30": {
       "kind": "value",
       "value": 1.1579990070971604,
@@ -515,9 +520,6 @@
     ],
     "c12_bed_coke": [
       "2"
-    ],
-    "c19_conversion": [
-      "95 %"
     ],
     "k1_activity": [
       "8.9"
@@ -631,6 +633,9 @@
       "sensitivity: gas path reversed in both two-stage beds"
     ],
     "c12_cross": [
+      "P* = 1.4 bar in the reactors"
+    ],
+    "contact_factor": [
       "P* = 1.4 bar in the reactors"
     ],
     "c4_ratio_min": [
