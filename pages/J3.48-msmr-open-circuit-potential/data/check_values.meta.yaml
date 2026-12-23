@@ -1,0 +1,42 @@
+dataset_id: check-values
+title: Independent check values for the page's functions (isotherm, thermodynamic factor, potential steps on a sphere)
+status: complete
+source:
+  authors:
+  - Verbrugge, M.
+  - Baker, D.
+  - Koch, B.
+  - Xiao, X.
+  - Gu, W.
+  year: 2017
+  title: 'Thermodynamic Model for Substitutional Materials: Application to Lithiated Graphite, Spinel Manganese
+    Oxide, Iron Phosphate, and Layered Nickel-Manganese-Cobalt Oxide'
+  container: Journal of The Electrochemical Society 164(11), E3243-E3253
+  doi: 10.1149/2.0341708jes
+  access: The equations are those of the paper (Eqs. 3, 9-12, 22, 28, 29 and Table I); the sphere, the flux law
+    and the readings are the page's own. The values are computed from these equations by a second route, not read
+    from the paper.
+  licence: computed values (no text, figure or page image reproduced)
+acquisition:
+  method: computed by a second route, not by the page
+  resolution: 12 significant digits; each row's rtol is the agreement the page must reach
+  operator: 'Claude Opus 5.6 (assisted): the plan agent''s script j348_check_values.py (numpy and scipy: Gauss-Lobatto
+    spectral elements with Radau for the particle, a similarity solution for the half space, bounded searches for
+    the extremes; no pymrm, no page code), 2026-12-22'
+  date: '2026-12-22'
+  estimated_error: 'particle rows: 5e-5 between two polynomial orders with a tenfold tighter tolerance; closed-form
+    rows: floating point'
+conditions: Table I graphite at 298 K; steps centred on 0.08843 V and the 10 mV staircase from 0.25 to 0.05 V.
+columns:
+- name: name
+  unit: '-'
+  description: quantity; units as in the row name
+- name: value
+  unit: '-'
+  description: value computed by the second route
+- name: rtol
+  unit: '-'
+  description: relative tolerance the page must meet
+use: Asserted before the first result.
+notes: 160 rows; the script's output, unchanged. The closed-form rows use the page's own formulas and guard the
+  transcription only; the particle rows are an independent discretisation of the same equations.

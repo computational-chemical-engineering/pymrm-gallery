@@ -1,0 +1,47 @@
+dataset_id: verbrugge-2017-fig10-lfp
+title: 'Fig. 10: iron phosphate potentials at x = 0.1 to 0.9'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Verbrugge, M.
+  - Baker, D.
+  - Koch, B.
+  - Xiao, X.
+  - Gu, W.
+  year: 2017
+  title: 'Thermodynamic Model for Substitutional Materials: Application to Lithiated Graphite, Spinel Manganese
+    Oxide, Iron Phosphate, and Layered Nickel-Manganese-Cobalt Oxide'
+  container: Journal of The Electrochemical Society 164(11), E3243-E3253
+  doi: 10.1149/2.0341708jes
+  access: Publisher PDF held outside the repository; open access. No PDF and no page image is stored in this repository.
+  licence: CC BY-NC-ND 4.0 (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi JPEG; 1 px = 0.16 mV
+  figure: Fig. 10, p. E3251
+  tool: poppler pdfimages -j and the planner's script j348_digitise.py (numpy, Pillow, scipy.ndimage), kept in the
+    build notes (gallery-p-notes/j348_data/), not in the repository
+  procedure: Native 300 ppi JPEG. Thick curves read on four columns beside each gridline; axis rows 10.5 (3.48 V)
+    and 630 (3.38 V), columns 116.5 (x = 0) and 1001.5 (x = 1).
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.3 mV (1 px = 0.16 mV)
+  completeness: 7 x values; the middle curve is the model line and the averaged data, which overlap
+conditions: Oxidation and reduction at low rate; middle curve model and average of the two.
+columns:
+- name: x
+  unit: '-'
+  description: occupancy
+- name: U_oxidation_V
+  unit: V
+  description: delithiation curve
+- name: U_reduction_V
+  unit: V
+  description: lithiation curve
+- name: U_model_and_average_V
+  unit: V
+  description: model line and averaged data
+use: 'DIGITISED: checks the redrawn model line and the size of the variation over the plateau (C3).'
