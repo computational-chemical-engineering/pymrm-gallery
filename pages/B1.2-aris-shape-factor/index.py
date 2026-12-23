@@ -28,14 +28,15 @@
 # (multi-dimensional / non-standard geometry) · **Tier:** T0
 #
 # **For a first-order, isothermal reaction in a pellet without external film
-# resistance, take particle volume over external surface area as the length and
-# read the effectiveness factor off the flat-plate curve. For the fourteen shapes
+# resistance, take particle volume over external surface area as the length in the
+# Thiele modulus and read the effectiveness factor off the flat-plate curve. For the fourteen shapes
 # computed here the result is never too low and up to 0.1165 too high, worst near
 # a modulus of 1. The lowest of the fourteen is the cube, not the sphere: at the
 # same modulus it lies up to 3.9 % below the sphere, while a circular cylinder two
 # diameters long lies up to 0.95 % below it. This is not a bound for every pellet:
-# five plates of very different thickness, joined into one particle, fall 0.164
-# below the plate curve.**
+# five plates of very different thickness, joined into one wide particle, fall 0.164
+# below the plate curve at a modulus of 1.32, and a layer on the wall of a hole,
+# reached only from inside the hole, lies above it.**
 #
 # Thiele solved the catalyst pellet for a slab and for a sphere and got two
 # different curves. Aris (1957) showed that they are nearly the same curve drawn
@@ -141,9 +142,9 @@ def eta_both(pel, lam, key=None):
 # declined: what happens for shapes that have no closed form. Corners, edges,
 # hollow interiors, finite aspect ratios.
 #
-# **Later work on the same question, not consulted here.** Luss and Amundson,
+# **Later work on the same question, not read in full here.** Luss and Amundson,
 # "On a conjecture of Aris: Proof and remarks" (*AIChE J.* **13**, 759-763, 1967,
-# doi:10.1002/aic.690130431), take up his statement on the sphere at given volume.
+# doi:10.1002/aic.690130431), prove his statement on the sphere at given volume, according to their abstract; the paper itself was not read.
 # Rester and Aris (*Chem. Eng. Sci.* **24**, 793-795, 1969,
 # doi:10.1016/0009-2509(69)80070-9) treat the effect of shape on the effectiveness
 # factor. This page computes its shapes independently, has not been compared with
@@ -851,8 +852,8 @@ plt.show()
 
 # %%
 display(Markdown(
-    f"The collapse is real: over nearly three decades of $\\Lambda$ every shape sits "
-    f"inside a band that never exceeds {band_all:.3f} in $\\eta$ and closes to nothing "
+    f"The collapse is real: over nearly three decades of $\\Lambda$ every shape computed here sits "
+    f"inside a band that never exceeds {band_all:.4f} in $\\eta$ and closes to nothing "
     f"at both ends. Its upper edge is the flat plate at every swept modulus and its lower "
     f"edge the cube at {N_CUBE_LOW} of the {len(Lams)}. But two things about it are not what the paper's three "
     f"shapes suggest.\n\n"
@@ -921,8 +922,8 @@ print(f"\nAt equal v_p/s_x = a/3 and Lambda = 1: {claims['order_at_va_a3_Lambda1
 # - **At equal volume** the sphere is the worst case of the five shapes computed
 #   above. It has the least surface per unit volume and therefore the largest
 #   $\Lambda$. Aris states this for all particles; the Leva shape factor alone does
-#   not prove it (the title of Luss and Amundson, 1967, announces a proof; that
-#   paper was not consulted).
+#   not prove it. Luss and Amundson (1967) do, according to their abstract (paper not
+#   read).
 # - **At equal $\Lambda$**, that is after the collapse has already been applied,
 #   the sphere is the *best* of the three shapes that share $v_p/s_x = a/3$. The
 #   cube has corners and edges, the finite cylinder edges only, the sphere neither,
@@ -1150,13 +1151,14 @@ def eta_without(i, curve=eta_plate):
     return float(np.sum(np.delete(f_i * curve(Lam_i), i)))
 
 
+claims.value("stepped_plate_modulus", Lam_bar)
 claims.value("stepped_plate_below_plate_curve", stepped_plate_gap())
 I_OMIT = int(np.flatnonzero(Lam_i == 2.0)[0])
 claims.value("mixture_eta_eq19_without_Lambda2", eta_without(I_OMIT), rtol=1e-3)
 print(f"eq. 20, mean modulus  : {Lam_bar:.4f}   (printed {PRINTED['mean_modulus'][0, 0]})")
 print(f"eta at that mean      : {eta_from_mean:.4f}   (printed {PRINTED['eta_at_mean_modulus'][0, 0]})")
-print(f"eq. 19, averaging eta : {eta_correct:.4f}   (printed "
-      + ", ".join(f"{v} in the {pr} printing" for v, pr in PRINTED["eta_mixture"]) + ")")
+print(f"eq. 19, averaging eta : {eta_correct:.4f}   (read as "
+      + ", ".join(f"{v} in the text layer of the {pr} printing" for v, pr in PRINTED["eta_mixture"]) + ")")
 print("eq. 19 with one term left out: "
       + ", ".join(f"without Lambda = {L:g}: {eta_without(i):.4f}" for i, L in enumerate(Lam_i)))
 print(f"the five plates as one stepped particle: eta {eta_correct:.4f} at Lambda = {Lam_bar:.4f}, "
@@ -1165,17 +1167,17 @@ print(f"the five plates as one stepped particle: eta {eta_correct:.4f} at Lambda
 # %% [markdown]
 # The first two reproduce the printed values to their last digit, which pins down
 # both the formula and the fact that the example uses the flat-plate curve. The
-# third does not. The 1995 reading is what eq. 19 gives when the $\Lambda = 2$ term
-# is left out of the sum, as the line above shows, so it is probably the printed
-# number and a slip; the reading of the 1957 text layer is not obtained by leaving
-# out any one term. The page image has not been seen, so both readings stay as they
-# are in the data. The point of the example, that taking the mean size first
+# third does not. The text layer of the 1995 reprint reads 0.397 and that of the
+# 1957 scan 0.897; the 1957 layer reads 3 as 8 elsewhere (0.432 as 482 in Table 1),
+# so the printed number is probably 0.397. A possible cause is a term left out of the
+# sum: without $\Lambda = 2$ it gives 0.397, as the line above shows. No page image
+# of the example has been seen, so both readings stay in the data. The point of the example, that taking the mean size first
 # overstates $\eta$, holds against eq. 19 whatever the third printed number is.
 #
 # **The same numbers are a counterexample to the collapse.** Join the five plates,
 # equal volumes side by side, into one plate that is wide compared with its steps.
-# Volume over surface is then exactly the harmonic mean of eq. 20 and the
-# effectiveness factor exactly eq. 19, so this single particle lies as far below the
+# In the limit of a plate much wider than its steps, volume over surface is the
+# harmonic mean of eq. 20 and the effectiveness factor is eq. 19, so this single particle lies as far below the
 # plate curve as the mixture does, further than the widest point of the band.
 
 # %% [markdown]
@@ -1536,6 +1538,7 @@ brk("mean modulus as the arithmetic mean of the sizes", "mixture_mean_modulus_de
     abs(_m[0] - PRINTED["mean_modulus"][0, 0]))
 brk("mean modulus as the arithmetic mean of the sizes", "mixture_eta_at_mean_dev",
     abs(_m[1] - PRINTED["eta_at_mean_modulus"][0, 0]))
+brk("mean modulus as the arithmetic mean of the sizes", "stepped_plate_modulus", _m[0])
 brk("mean modulus as the arithmetic mean of the sizes", "stepped_plate_below_plate_curve",
     stepped_plate_gap(mean=lambda f, L: float(np.sum(f * L))))
 brk("eq. 19 averaged on the sphere curve", "mixture_eta_eq19", mixture(curve=eta_sphere)[2])
@@ -1547,6 +1550,7 @@ brk("eq. 19 averaged on the sphere curve", "mixture_eta_eq19_without_Lambda2",
 claims.says("0.1165", "band_all_shapes")
 claims.says("3.9", "cube_below_sphere_max_pct")
 claims.says("0.95", "cyl_LD2_below_sphere_max_pct")
+claims.says("1.32", "stepped_plate_modulus")
 claims.says("0.164", "stepped_plate_below_plate_curve");
 
 # %%

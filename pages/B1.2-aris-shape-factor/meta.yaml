@@ -43,7 +43,7 @@ validation:
   - eqs. 19-20 reproduce his worked mixture example (mean modulus and eta at the mean)
   - eta from the surface flux (compute_boundary_values) equals the volume average to the solve residual; it is the same sum, not a second route
   - circular cylinders with all faces exposed, on the closed-form axial sum of case (iv), lie at most 2.6% (length/diameter 1), 0.95% (2) and 0.055% (3) below the sphere curve at equal Lambda, and above it at 4 and 6
-  - two pellets outside the band, a stepped plate built from the mixture example (0.164 below the plate curve, eqs. 19-20) and a layer on the wall of a hole (0.046 above it, closed form, pymrm to 6.9e-7)
+  - two pellets outside the band, a stepped plate built from the mixture example (0.164 below the plate curve at Lambda = 1.32, their harmonic mean, eqs. 19-20) and a layer on the wall of a hole (outer/inner radius 1.5: 0.046 above it, more for a thicker layer; closed form, pymrm to 6.9e-7)
   - every claim is failed by at least one row of a break table that injects one defect
 
 adds: >
@@ -60,12 +60,12 @@ adds: >
   the plate (closed form) and the cube (eigenfunction series, checked by the 3-D
   solve at Lambda = 1 and 20). That band holds for these fourteen shapes and is no
   bound for every pellet: a stepped plate of very uneven thickness falls 0.164
-  below the plate curve. The sphere, which Table 1 makes look like the extreme
+  below the plate curve at a modulus of 1.32. The sphere, which Table 1 makes look like the extreme
   case, is not the floor: at the same v_p/s_x = a/3 the cube lies up to 0.026
   below it, with the cylinder of length 2a between them. For round extrudates of
   two to six diameters the sphere curve is a floor to within 0.95%. Rester and
-  Aris (1969, doi:10.1016/0009-2509(69)80070-9, not consulted) treat the same
-  question; no claim of novelty is made for the shapes computed here. The 2-D solve also
+  Aris (1969, doi:10.1016/0009-2509(69)80070-9, not consulted) treat the effect of shape on the
+  effectiveness factor; no claim of novelty is made for the shapes computed here. The 2-D solve also
   settles the factor-of-two ambiguity in his case (iv) series, which the paper
   cannot settle because it never evaluates it.
 
@@ -87,10 +87,10 @@ caveats: >
   the paper's own algebra. The two cylinder-column entries at Lambda >= 5 are
   reported as a discrepancy rather than corrected; they cannot be a different
   definition of Lambda, since no single factor fits both rows. The third number
-  in the section 4 mixture example is left as printed: the two printings give
-  0.397 and 0.897 and eq. 19 gives 0.4936. Leaving the Lambda = 2 term out of eq.
-  19 gives 0.3972, so 0.397 is probably the printed number and a slip; no single
-  omission gives 0.897. The cube's
+  in the section 4 mixture example is not reproduced: eq. 19 gives 0.4936, the text
+  layer of the 1995 reprint reads 0.397 and that of the 1957 scan 0.897. The 1957
+  layer reads 3 as 8 elsewhere, so 0.397 is probably the printed number; leaving the
+  Lambda = 2 term out gives 0.3972, a possible cause. The cube's
   curve in the sweep is its eigenfunction series at every Lambda, not a pymrm
   solve; the O(1/lambda) reacting layer is not resolved by uniform 24^3 or 32^3
   grids (they differ by 11% at Lambda = 20), and the series is checked against
@@ -105,9 +105,9 @@ blocker:
     independent printings and by the paper's own equations, but a maintainer with
     the full PDF should confirm (a) Table 1's cylinder column at Lambda = 5 and
     10, printed 0.197 and 0.100 against 0.1897 and 0.0975 from eq. 16, and
-    (b) the section 4 mixture example's third number, printed 0.397 in the 1995
-    reprint and 0.897 in the 1957 scan against 0.4936 recomputed (0.3972 with
-    the Lambda = 2 term left out, which points to 0.397 as the printed number).
+    (b) the section 4 mixture example's third number, 0.397 in the text layer of
+    the 1995 reprint and 0.897 in that of the 1957 scan (probably 0.397 misread),
+    against 0.4936 recomputed.
   retried: >
     2026-08-02. The 1957 PDF at ~/papers/pymrm-gallery/Aris1957-shape-generalised-modulus-CES6-262-PREVIEW1P.pdf
     is the same one-page preview (page 262, 1 page, 91905 bytes, identical in

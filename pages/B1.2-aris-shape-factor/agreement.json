@@ -297,6 +297,11 @@
       "value": 0.49356482019079617,
       "rtol": 0.05
     },
+    "stepped_plate_modulus": {
+      "kind": "value",
+      "value": 1.3157894736842104,
+      "rtol": 0.05
+    },
     "stepped_plate_below_plate_curve": {
       "kind": "value",
       "value": 0.16439226150463915,
@@ -403,6 +408,9 @@
     ],
     "cyl_LD2_below_sphere_max_pct": [
       "0.95"
+    ],
+    "stepped_plate_modulus": [
+      "1.32"
     ],
     "stepped_plate_below_plate_curve": [
       "0.164"
@@ -606,6 +614,9 @@
       "mean modulus as the arithmetic mean of the sizes"
     ],
     "mixture_eta_at_mean_dev": [
+      "mean modulus as the arithmetic mean of the sizes"
+    ],
+    "stepped_plate_modulus": [
       "mean modulus as the arithmetic mean of the sizes"
     ],
     "stepped_plate_below_plate_curve": [
