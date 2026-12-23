@@ -1911,3 +1911,11 @@
   metric: blackman_Nstar_shortfall
   date: 2026-12-23
   reason: "claim and its break entry removed: it supported the statement that one run is within 30 % of enough for Blackman, which rested on reading N* as a half-power point. The computed powers (power_at_Nstar, power_one_run_*, Nhalf_*) replace it; Nstar_blackman stays, with the same break row."
+- page: F3.2
+  metric: depletion_falls_steps
+  date: 2026-12-23
+  reason: "removed: it only served the argument that both assumption measures are monotone in gamma and so cannot explain the error, which was wrong; replaced by the identity and the mean of beta - beta(0)"
+- page: F3.2
+  metric: constancy_rises_steps
+  date: 2026-12-23
+  reason: "removed with the same argument: the ratio beta_w/beta(0) grows without bound only because beta(0) goes to zero; replaced by the claims on beta - beta(0) (beta_excess_*, vkh_error_identity_max_abs_diff)"
