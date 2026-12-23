@@ -1,0 +1,58 @@
+dataset_id: edwards-richardson-1968-fig10-sinclair-potter
+title: Sinclair and Potter's Peclet curve as drawn in Figure 10
+status: complete
+
+source:
+  authors:
+    - "Edwards, M. F."
+    - "Richardson, J. F."
+  year: 1968
+  container: "Chemical Engineering Science 23(2) 109-123"
+  doi: 10.1016/0009-2509(68)87056-3
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; figure image not reproduced)"
+
+conditions:
+  system: "air through beds of ballotini, frequency response (text, p. 116)"
+  note: >
+    The line labelled SP in the authors' comparison of gas data. Sinclair and
+    Potter's paper itself was not read; this is their result as Edwards and
+    Richardson drew it.
+
+acquisition:
+  method: digitised
+  figure: "Figure 10, journal page 117"
+  tool: "poppler pdftoppm at 600 dpi + scipy.ndimage"
+  procedure: >
+    Axes calibrated by least squares on six Reynolds decades (245.4 px per decade,
+    residual at most 2.4 px) and three Peclet decades (245.0 px per decade,
+    residual at most 0.7 px). The line was followed column by column from its lower
+    end to Re = 5 and sampled there; the last row is its upper end. Between Re = 5
+    and the upper end it crosses other lines and was not sampled.
+  operator: "Claude Opus 5.6 (assisted)"
+  date: 2026-12-22
+  estimated_error: "about 4 % in Re and 4 % in Pe (4 px)"
+
+review:
+  reviewed_by: "not yet reviewed by the maintainer"
+  status: pending
+  note: "NON-BLOCKING. The page prints the reading error beside what it takes from this file."
+
+validation:
+  internal_consistency: >
+    The text (p. 116) prints Pe from 0.77 to 2.49 over Re of 0.1 to 20. The drawn
+    line runs from Re = 1.12, Pe = 0.72 to Re = 23.5, Pe = 2.52: the Peclet numbers
+    agree to 7 % and 1 %, the lower Reynolds number does not (0.1 against 1.1). This
+    file follows the line.
+
+columns:
+  - name: reynolds
+    unit: dimensionless
+  - name: peclet
+    unit: dimensionless
+  - name: pixel_x
+    unit: px
+    description: "position in a crop of the 600 dpi page render, for audit"
+  - name: pixel_y
+    unit: px
+    description: "position in a crop of the 600 dpi page render, for audit"

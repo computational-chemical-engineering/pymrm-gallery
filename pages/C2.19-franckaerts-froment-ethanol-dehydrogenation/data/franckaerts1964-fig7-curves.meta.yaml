@@ -1,0 +1,46 @@
+dataset_id: franckaerts1964-fig7-curves
+title: 'Fig. 7 of Franckaerts and Froment (1964): the three curves calculated by the authors from Table 2'
+status: complete
+provenance_tier:
+  tier: 4
+  note: DIGITISED figure reads, not data tables.
+source:
+  authors:
+  - Franckaerts, J.
+  - Froment, G. F.
+  year: 1964
+  title: Kinetic study of the dehydrogenation of ethanol
+  container: Chemical Engineering Science 19, 807-818
+  doi: 10.1016/0009-2509(64)85092-2
+  access: Publisher PDF held outside the repository (~/papers/pymrm-gallery/), lawful access. No PDF and no page
+    image is stored in this repository.
+  licence: all rights reserved (facts extracted; no figure or page image is reproduced)
+acquisition:
+  method: digitised
+  resolution: 300 ppi (native bilevel scan)
+  figure: Fig. 7, journal page 816
+  tool: poppler pdftoppm + the planner's script digitise_franckaerts.py (numpy, Pillow), kept in the build notes
+    (gallery-p-notes/c219_data/), not in the repository
+  procedure: Native 300 ppi bilevel scan rendered at 300 ppi. Curve ordinates read by hand on 8x to 9x enlargements
+    with a 5 px grid; frame skew removed bilinearly.
+  operator: planner (Claude Opus 5.6, assisted); sidecar brought to the repository schema by the builder
+  date: '2026-12-22'
+  estimated_error: +-0.002 in x_A
+  completeness: 21 points; MODEL curves of the paper, not measurements
+conditions: Cu-Co-Cr2O3 catalyst on asbestos, 225 to 285 C, 1 to 10 atm; pure feed is ethanol with 13.5 mole % water.
+columns:
+- name: T_C
+  unit: deg C
+  description: temperature
+- name: p_t_atm
+  unit: atm
+  description: total pressure
+- name: W_FA0_g_h_mol
+  unit: g h/mol
+  description: catalyst weight (unreduced) over ethanol feed rate
+- name: x_A
+  unit: '-'
+  description: ethanol conversion
+use: 'DIGITISED. MODEL curves of the paper: check of the reading of eq. (5), Table 2 and Fig. 2.'
+redistribution_basis: Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific
+  research is covered by Art. 15n Auteurswet (DSM Art. 3). No figure, table image or page image is reproduced.

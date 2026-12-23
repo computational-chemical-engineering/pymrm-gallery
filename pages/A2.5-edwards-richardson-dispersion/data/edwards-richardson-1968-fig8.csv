@@ -1,0 +1,22 @@
+# Edwards & Richardson (1968) Chem. Eng. Sci. 23(2) 109-123, Figure 8, p. 116.
+# Axial dispersion coefficient against Reynolds number for the three fine materials.
+# Digitised marker positions; see the .meta.yaml sidecar.
+material,reynolds,D_L_cm2_s,pixel_x,pixel_y
+diakon,0.005807,0.1314,697.5,923.9
+diakon,0.01874,0.2375,959.2,789.7
+diakon,0.02743,0.3121,1044.2,727.8
+diakon,0.02798,0.2776,1048.6,754.4
+diakon,0.04162,0.4321,1137.4,654.1
+diakon,0.05379,0.5942,1194.7,581.9
+sand,0.006289,0.1442,715.3,902.9
+sand,0.01143,0.1484,848.7,896.4
+sand,0.03313,0.159,1086.4,880.7
+sand,0.07154,0.2186,1258.3,808.5
+sand,0.1232,0.5182,1379.6,612.9
+sand,0.1325,0.4475,1396.0,646.1
+sand,0.1432,0.4475,1413.5,646.1
+glass beads,0.01769,0.1425,946.2,905.6
+glass beads,0.03475,0.139,1097.1,911.2
+glass beads,0.04462,0.2247,1152.9,802.3
+glass beads,0.05841,0.3228,1213.0,720.2
+glass beads,0.07201,0.5118,1259.8,615.7

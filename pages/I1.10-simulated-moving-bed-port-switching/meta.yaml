@@ -1,0 +1,76 @@
+# Page metadata. Validated against models.yaml by scripts/check_metadata.py.
+# models.yaml is canonical; this file must not contradict it.
+id: I1.10
+slug: simulated-moving-bed-port-switching
+title: "Simulated against true moving bed: the cost of port switching, counted in tanks"
+section: I
+status: published
+tier: T1
+priority: P2
+structures: [S4, S5, S7]
+phases: [liquid-solid]
+
+authors:
+  - name: "PyMRM Gallery contributors"
+    orcid: null
+
+reference:
+  authors: ["Mazzotti, M.", "Storti, G.", "Morbidelli, M."]
+  year: 1997
+  title: "Optimal operation of simulated moving bed units for nonlinear chromatographic separations"
+  container: "Journal of Chromatography A 769, 3-24"
+  doi: "10.1016/S0021-9673(97)00048-4"
+  note: >
+    Read from the page images (journal page = PDF page + 2): Eqs. 1-3 (p. 5), Eq. 7 (p. 6), Eqs. 8 and 9 (p. 7),
+    Eqs. 16, 18 and 20 (p. 8), Eq. 30 (p. 9), Eqs. 32 and 35 (p. 10), Eqs. 43-46 (pp. 12-13), the robustness
+    remarks (pp. 13-14), the two units, Eqs. 49 and 50 and Tables 1 and 2 (pp. 20-22). The switched ring, the
+    moving bed with dispersion, the stage cascade and the closed purities outside the region are the page's own. Quoted beside it:
+    Broughton and Gerhold, US Patent 2,985,589 (1961), cols. 4 and 16, and Ruthven, Principles of Adsorption and
+    Adsorption Processes (1984), p. 400. No PDF and no page image is stored in the repository.
+
+origin_not_consulted:
+  - authors: ["Küsters, E.", "Gerber, G.", "Antia, F. D."]
+    year: 1995
+    container: "Chromatographia 40, 387"
+    note: "Not on disk; the 1997 paper takes the three epoxide runs of Table 1 from it."
+  - authors: ["Charton, F.", "Nicoud, R.-M."]
+    year: 1995
+    container: "Journal of Chromatography A 702, 97"
+    note: "Not on disk; the 1997 paper takes run X of Table 2 from it."
+
+pymrm_min_version: "3.4.1"
+runtime_seconds: 166
+datasets:
+  - mazzotti-1997-table1.csv
+  - mazzotti-1997-table2.csv
+  - check_values.csv
+
+validation:
+  - "every row of the check table (numpy and scipy, not the page's code) agrees within its rtol before the first result: explicit marches of the ring, solve_bvp for the moving bed"
+  - "the closed equilibrium purities as the limit of the moving bed up to 960 tanks per section, and of the ring for run 2"
+  - "order of the ring's purities in the time step, and the extrapolated values against the explicit march"
+  - "overall balance of both components for every ring and moving bed; exact Jacobians against central differences"
+  - "each claim has a break row that fails it"
+
+adds: >
+  The switched ring at cyclic steady state, the moving bed with dispersion and the stage cascade; the paper solves none of them.
+  pymrm supplies
+  construct_convflux_upwind (outflow outlet, inlet through shapes_d, which closes the ring), construct_grad and
+  construct_div, newton for four systems (time stage, cyclic state, moving bed, cascade) and the checks. The time stepper, the
+  sensitivity of the march and the shift of the ports are the page's own code.
+
+agreement: >
+  At three columns per section and 20 tanks per column (CHOSEN) the port jumps lower seven of the eight product purities as
+  much as removing 13 <!-- claim: loss_least_NP20 --> to 19 <!-- claim: loss_most_NP20 --> % of the tanks would, counted
+  against a ring whose ports jump one tank at a time; the eighth rises by 0.052 <!-- claim: gain_run3_PR --> point. The closed purities
+  lie at most 0.029 <!-- claim: c4_gap960 --> point from the moving bed at 960 tanks. The window for 15 tanks per column
+  is missed: 7 <!-- claim: c6_inside --> of the eight shares lie in it and one purity has no equivalent.
+
+caveats: >
+  The paper prints no plate count, no extra-column volume and no layout of the second unit, and does not say how the
+  products were sampled; the flow rates follow from Eq. 7 with the printed ratios, column volumes and switch times.
+  Tanks in series, their number and the reference of the tank count are CHOSEN; with
+  the Fickian moving bed as reference the shares at 20 tanks per column are 84.0 <!-- claim: alt_min_NP20 --> to
+  89.3 <!-- claim: alt_max_NP20 --> %, and a cascade of equilibrium stages needs 62 <!-- claim: stage_least --> to
+  104 <!-- claim: stage_most --> stages per section to match 60 tanks. The page
+  names no cause for the purities of run X or for the distance between theory and print in runs 2 and 3.

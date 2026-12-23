@@ -208,7 +208,7 @@ solve, and overlaying them shows exactly where each asymptote fails.
 | H1.12 | Ammonia synthesis membrane reactor | This suite's `ammonia_synthesis_reactor` project | 2D axisymmetric, coupled p–T–c | S6+S7+S10 | T3 | *deferred* |
 | H1.13 | RO/NF concentration polarisation + film theory | — | Flux decline, rejection | S3 | T1 | P2 |
 | H1.14 | Electrodialysis / ion-exchange membrane | Ortiz et al., *Journal of Membrane Science* 252 (2005) | Nernst–Planck with electroneutrality | S10 | T2 | P3 |
-| H1.15 | Ammonia decomposition in a Pd-Ag membrane reactor | Cechetto et al., *Fuel Processing Technology* 216 (2021) | NH3 conversion and H2 recovery | S2+S7 | T3 | P1 |
+| H1.15 | Ammonia decomposition in a Pd-Ag membrane reactor | Cechetto et al., *Fuel Processing Technology* 216 (2021) | experimental; H2 recovery against the pressure-ratio limit | S2+S3 | T3 | P1 |
 
 **Gallery angle for H.** H1.12 is in-house work but **not yet published**, so it
 is deferred under the published-work-only policy

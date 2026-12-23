@@ -1262,13 +1262,15 @@ models:
     slug: edwards-richardson-dispersion
     title: "Where the axial dispersion coefficient comes from: Edwards & Richardson's packed bed"
     description: >
-      The experimental side of axial dispersion: a pulse of argon in air, two
-      response curves, and the two-point moment method that turns them into D_L.
-      The whole measurement is simulated in pymrm and inverted with the paper's own
-      equations, which shows how much of a fitted dispersion coefficient can be the
-      grid; the correlation is tested against 55 points digitised from Figure 9,
-      against the null that has no radial-mixing term, and against the paper's own
-      fine-particle failure.
+      Gas spreads along a packed bed by molecular diffusion at low Reynolds number
+      and by mixing in the pores at high. Edwards and Richardson's correlation for
+      argon in air follows the 55 points read from their figure to 11.75 % on average
+      for beads of 0.0377 to 0.60 cm; for finer particles it holds only at very low
+      Reynolds number, and another laboratory's curve for air gives a dispersion
+      coefficient 2 to 3 times larger at Re of 1 to 4. The
+      pulse experiment is simulated in pymrm and inverted with the paper's two-point
+      moment method, which shows how much of a fitted dispersion coefficient can be
+      the grid.
     section: A
     status: published
     page: pages/A2.5-edwards-richardson-dispersion/
@@ -1432,17 +1434,26 @@ models:
     title: "Zwietering's micromixing bounds: what a residence-time distribution cannot tell you"
     description: >
       Complete segregation and maximum mixedness are the two extremes of micromixing
-      compatible with a given residence-time distribution, so for any reaction order
-      other than one they bracket the achievable conversion. The page reproduces all
-      44 conversions and all 8 degrees of segregation Zwietering printed, with zero
-      fitted parameters, and then asks the question the bounds exist to answer: how
-      wide is the bracket? It is wide, and it widens with reaction rate: a factor
-      2.12 between the two bounds at kc0*tau = 50 for a two-tank RTD, with both of
-      Zwietering's intermediate reactors sitting well inside it. His eq. (31) is
-      recast as a conservative convection-reaction problem in the life-expectation
-      coordinate, solved with van Leer fluxes and their exact Jacobian by Newton,
-      which makes the backward integration an ordinary pymrm boundary-value
-      problem, and it is checked against a gridless integration to 8.6e-07, the
+      compatible with a given residence-time distribution, and for a power-law rate of
+      any order other than one Zwietering states that the conversion lies between them.
+      For a rate whose curvature changes sign it need not: with strong inhibition by the
+      reactant, two ideally mixed tanks convert 66.6 <!-- claim: inhibited_conversion_two_tanks --> %
+      where the two states give 49.5 <!-- claim: inhibited_conversion_segregation --> % and
+      62.3 <!-- claim: inhibited_conversion_max_mixedness --> %. The page compares all
+      44 <!-- claim: n_printed_conversions --> conversions and all 8 <!-- claim: n_printed_J --> degrees of
+      segregation Zwietering printed with computed values, with zero fitted parameters:
+      40 <!-- claim: tables_within_0p001_interchanged --> conversions agree within 0.001 and
+      7 <!-- claim: J_reproduced_within_1e-4 --> degrees of segregation within 1e-4, two of which are
+      1 by definition. It then measures how wide the bracket is for second order and a
+      two-tank RTD: the gap in conversion is largest near
+      kc0*tau = 10 <!-- claim: bracket_gap_peak_K_n2 -->, 5.4 <!-- claim: bracket_gap_peak_points_n2 --> points,
+      and falls to 4.0 <!-- claim: bracket_gap_K50_points_n2 --> points at kc0*tau = 50, while the
+      ratio of the two exit concentrations keeps growing, to
+      2.12 <!-- claim: bracket_max_ratio_hi_over_lo --> at kc0*tau = 50. Both of
+      Zwietering's intermediate reactors sit well inside the bracket. The slice balance
+      behind his eq. (31) is solved in the life-expectation
+      coordinate as a pymrm boundary-value problem, with van Leer fluxes and their
+      exact Jacobian by Newton, and it is checked against a gridless integration to 8.6e-07 <!-- claim: mm_pymrm_vs_dop853_max -->, the
       grid error. On the way, the conversion bodies of his Tables 1 and
       2 turn out to be interchanged with respect to their captions, proved from three
       closed forms he printed himself.
@@ -1479,11 +1490,6 @@ models:
       title: "The degree of mixing in continuous flow systems"
       container: "Chemical Engineering Science 11(1) 1-15"
       doi: 10.1016/0009-2509(59)80068-3
-      note: >
-        PAGE RANGE. Universally cited as 11, 1-11; it is 1-15. The last page carries
-        the printed folio 15 and holds eqs. (II, 11) and (II, 12) and the reference
-        list, and the printed folios run 1 to 15 without a gap. Verified on 300 dpi
-        renders of the first and last pages, not from metadata.
     data:
       tier: 6
       method: "transcribed from 300 dpi page renders of Tables 1 and 2 (journal page 11); no figure digitised, because the paper contains no data figure"
@@ -1497,8 +1503,10 @@ models:
       - A2.9
     note: >
       Nothing is fitted anywhere on this page. The model takes one dimensionless
-      group, K = kc0*tau, straight from Zwietering's own column heading, so all 52
-      printed numbers are held-out predictions from two integers.
+      group, K = kc0*tau, straight from Zwietering's own column heading, and the number
+      of tanks. The 44 <!-- claim: n_printed_conversions --> printed conversions and six of the
+      8 <!-- claim: n_printed_J --> printed degrees of segregation are held-out tests; the other
+      two are 1 by definition.
 
       THE PRINTED DEFECT. The conversion bodies of Tables 1 and 2 are interchanged
       with respect to their captions. This is established from the paper's own printed
@@ -1508,59 +1516,66 @@ models:
       three vessels. Eq. (38) (derived from eq. 32, the two-vessel frequency function)
       and eqs. (39)+(40) land on Table 2's other two algebraic rows the same way.
       Scored across all 44 values, the interchanged reading gives a worst deviation of
-      4.5e-03 with 40 of 44 inside 0.001; the caption reading gives 3.5e-02 with 0 of
-      44 inside 0.001. The physical ordering agrees (three tanks are the narrower RTD
+      4.5e-03 <!-- claim: tables_max_dev_interchanged --> with 40 <!-- claim: tables_within_0p001_interchanged --> of 44
+      inside 0.001; the caption reading gives 3.5e-02 <!-- claim: tables_max_dev_as_captioned --> with
+      0 <!-- claim: tables_within_0p001_as_captioned --> of 44 inside 0.001. The physical ordering agrees (three tanks are the narrower RTD
       and must convert more for a second-order reaction, and Table 1 prints the
-      smaller value in all 22 paired cells), and the J column does NOT move with the
+      smaller value in all 22 <!-- claim: printed_table1_below_table2 --> paired cells), and the J column does NOT move with the
       body, which is what makes this an interchange rather than a relabelling. The
       page scores both readings and says what it cannot know.
 
-      A SECOND, SMALLER DEFECT, unresolved. Seven of the eight printed J values
-      reproduce, four of them as exact rationals. The eighth, maximum mixedness with
-      a three-tank RTD, computes to 0.080296 against the printed 0.0831. The two-tank
+      A SECOND, SMALLER DEFECT, unresolved. 7 <!-- claim: J_reproduced_within_1e-4 --> of the
+      8 <!-- claim: n_printed_J --> printed J values reproduce within 1e-4, two of them 1 by definition
+      and four as exact rationals. The eighth, maximum mixedness with
+      a three-tank RTD, computes to 0.080296 <!-- claim: J_mm_3tank_computed --> against the printed 0.0831. The two-tank
       companion meets its closed form (2e E1(1) - 1)/7 and Appendix I's variance
       identity closes, so the printed value is probably a slip, but the page does not
       adjust either number.
 
-      ZWIETERING'S OWN INTEGRATION ERROR is measurable and is measured. Every
+      THE DEVIATION OF ZWIETERING'S STEPWISE INTEGRATION is measured. Every
       algebraic row in both tables is inside one unit of his last decimal (0.001),
-      though four algebraic cells miss by more than half a unit. The only row outside
-      0.001 is the maximum-mixedness row for the two-tank RTD, the one case he
-      had to integrate eq. (31) by hand, which carries a +1.10 % bias with all four
-      printed deviations of one sign. His three-tank maximum-mixedness row is exact to
-      the printed precision.
+      though 4 <!-- claim: tables_algebraic_cells_outside_half_unit --> algebraic cells miss by more
+      than half a unit. The only row outside 0.001 is the maximum-mixedness row for the
+      two-tank RTD, which carries a +1.10 % <!-- claim: mm_2tank_mean_bias --> bias with all
+      4 <!-- claim: mm_2tank_deviations_positive --> printed deviations of one sign; the cause is not
+      established. His three-tank maximum-mixedness row is exact to the printed
+      precision.
 
-      THE HEADLINE IS A WIDTH, NOT AN AGREEMENT. Over the twelve tabulated cases the
-      maximum-mixedness exit concentration runs from 1.12x to 2.12x the segregated
-      one, and the relative bracket WIDENS with K rather than closing: 13 % at K = 3,
-      112 % at K = 50 for two tanks. The bounds are not decoration: Zwietering's two
-      intermediate reactors occupy mu = 0.23 to 0.85 of the band and come no closer
-      than 0.15 of the bracket width to either edge, so a maximum-mixedness solve
-      wrong by more than that in the wrong direction would put a real reactor outside
-      its own bounds. The bracket closes only in the two places the theory says it
-      must: at reaction order one (to below 1e-12; the two routes share the RTD
-      functions, so the anchor is the exact closed-form value, not route independence)
-      and in the plug-flow limit (4.0 % of the segregated value at 300 tanks).
+      THE HEADLINE IS A WIDTH, NOT AN AGREEMENT. For two tanks the maximum-mixedness exit
+      concentration exceeds the segregated one by 13 % <!-- claim: filled_dash_width_K3_2tank --> at
+      K = 3 and by 112 % <!-- claim: bracket_max_relative_width --> at K = 50, while the gap in
+      conversion passes a maximum near K = 10 <!-- claim: bracket_gap_peak_K_n2 -->. Zwietering's two
+      intermediate reactors lie between mu = 0.23 <!-- claim: bracket_mu_min --> and
+      0.85 <!-- claim: bracket_mu_max --> of the band, and the closest either comes to an edge is
+      0.15 <!-- claim: bracket_min_margin_of_interior --> of the bracket width, so a
+      maximum-mixedness solve wrong by more than that in the wrong direction would put one
+      of them outside. Whether a real vessel can reach either edge is not tested. For
+      power-law rates the bracket closes at reaction order one (to below
+      1e-12 <!-- claim: limit_first_order_bracket_width -->; the two routes share the RTD functions,
+      so the anchor is the exact closed-form value, not route independence) and in the
+      plug-flow limit (4.0 % <!-- claim: limit_plugflow_rel_width_n300 --> of the segregated value at
+      300 tanks, K = 30).
 
       THE SOLVE. Van Leer face fluxes with their exact Jacobian (ConvFluxTVD) and
       newton with monotone damping converge in a handful of iterations; van Leer
-      deferred correction reaches the same discrete solution to below 1e-11 in tens
+      deferred correction reaches the same discrete solution to below 1e-11 <!-- claim: mm_deferred_vs_newton_max --> in tens
       of sweeps and is kept as a second solver route. The discrete balance closes to
-      below 1e-12 with the exit read on the face. For this scalar equation the
+      below 1e-12 <!-- claim: mm_balance_gap_face --> with the exit read on the face. For this scalar equation the
       gridless DOP853 route at a loose tolerance is as fast and more accurate; the
       finite-volume form is there for the closed balance and the reusable operator
       stack, not for speed.
 
       TWO REFINEMENT AXES, both reported, with the ladder printed. Grid at observed
-      order 2.00 with van Leer and 1.00 with bare upwind, every rung of one sign;
-      domain truncation decaying at 8.44 per unit of X at K = 10; over all printed
-      cases the difference is 3.5e-10 at X = 4 and below 1e-13, the DOP853
+      order 2.00 <!-- claim: mm_grid_order_vanleer --> with van Leer and 1.00 <!-- claim: mm_grid_order_upwind --> with bare upwind, every rung of one sign;
+      domain truncation decaying at 8.44 <!-- claim: mm_truncation_decay_rate --> per unit of X at K = 10; over all printed
+      cases the difference is 3.5e-10 <!-- claim: mm_truncation_error_at_X4_all_cases --> at X = 4 and below 1e-13 <!-- claim: mm_truncation_error_at_X6_all_cases -->, the DOP853
       tolerance floor, at the production X = 6. The
       truncation decay is predicted from the linearisation rather than merely fitted
-      and lands within 8 %.
+      and differs from it by 8 % <!-- claim: mm_truncation_model_max_rel_err --> at most.
 
       WHAT THE PAGE SAYS IT CANNOT DO. The far-field boundary condition is untested:
-      replacing the root by gamma = 1 moves nothing at the production domain length,
+      replacing the root by gamma = 1 moves the answer by below
+      1e-12 <!-- claim: break_farfield_root_shift --> at the production domain length,
       and the page measures that rather than claiming the condition as a check.
 
       A2.4 (tanks in series) loads none of this page's data and contradicts none of
@@ -1569,7 +1584,7 @@ models:
       dispersion datasets on A2.3, A2.5 and A2.6 concern measured rather than
       analytic RTDs. The one sibling finding that transfers is A2.6's outlet-face
       trap, which is live here (reading the first cell centre of a uniform 800-cell
-      grid moves the exit by 4.7e-04, 15 times that grid's face error) and is
+      grid moves the exit by 4.7e-04 <!-- claim: break_exit_cell_uniform_grid -->) and is
       measured on the page rather than assumed away.
 
   - id: A2.9
@@ -1636,7 +1651,7 @@ models:
     note: >
       Strong "pymrm improves the original" candidate: solve the real 2D problem
       and show where the 1D effective coefficient breaks down at short times.
-    related: [A2.1, A2.5]
+    related: [A2.1, A2.5, J6.9]
 
   - id: A3.1
     slug: whitman-two-film
@@ -3415,7 +3430,7 @@ models:
 
   - id: B2.3
     slug: levenspiel-deactivation-classes
-    title: "Levenspiel's four deactivation classes: which reactor can tell them apart"
+    title: "Levenspiel's four deactivation classes: what one run hides and a second run shows"
     description: >
       Levenspiel (1972) sets out the four broad classes of catalyst deactivation -
       parallel, series, side-by-side, independent - as nth-order kinetics with
@@ -3429,10 +3444,25 @@ models:
       four printed branches d = 0, 1, 2, 3 - and then measures the question the
       paper poses, by solving all four classes in all four of its batch-solids
       contactings and fitting every class to every other class's response (64
-      fits, all parameters free). The answer is harder than the taxonomy suggests.
+      fits, all parameters free). ONE run at ONE flow rate hardly shows the class;
+      a second run at half the flow rate does, with the reaction order known: one set of constants for both runs
+      then leaves at least 1.69e-2 <!-- claim: two_runs_smallest --> RMS in
+      conversion between parallel and series in the batch, the bed and the
+      constant-flow mixed reactor, and independent decay, the n' = 0 member of
+      both, fits no better. In a batch an unknown reaction order undoes this
+      (3.2e-3 <!-- claim: two_runs_batch_free_n --> RMS for a reaction of order
+      0.5 with series decay against first-order reaction with parallel decay),
+      because both runs start at the same feed. Side-by-side keeps its parallel
+      twin in the batch and the bed at every flow rate, and in the mixed reactor
+      to 2.1e-4 <!-- claim: two_runs_mixed_sbs_vs_par --> RMS; another feed
+      separates them, with another poison content (up to
+      0.32 <!-- claim: sbs_twin_double_poison_plug --> in conversion in the bed
+      when it is doubled) or another reactant content at the same poison content
+      (0.46 <!-- claim: sbs_twin_double_reactant_plug --> in the bed when it is
+      doubled). The rest is about one run.
       ALL FOUR DEVICES ARE EXACTLY DEGENERATE SOMEWHERE, by five identity families
       the paper does not state: in any well-mixed fluid at constant flow the
-      performance relation makes C_R = kappa C_A^n a at every instant, so series
+      performance relation makes C_R = kappa C_A^n a at every instant, so in one run series
       deactivation of order (n', d) IS parallel deactivation of order
       (n n', d + n') for any n (below 1e-8 over nine order combinations at
       integrator rtol 1e-9, below 1e-11 at rtol 1e-13: the residual is the
@@ -3450,15 +3480,21 @@ models:
       against 1.2e-1 and 3.5e-1 in the two well-mixed devices where it correctly
       fails. So the bed is NOT the only device free of exact degeneracy; what it
       and the batch keep is a distinction between parallel, series and
-      independent, and what the bed alone has is a spatial coordinate. Then the
-      negative half: at a 0.2-percentage-point conversion
-      resolution, ONE of the twelve class pairs is separable in ONE of the four
-      devices (plug flow, parallel vs independent, 2.20e-3); parallel vs series in
-      a bed is 8.07e-4. Each of the 64 entries is min(multistart fit, identity
+      independent (the batch loses parallel against independent at kappa = lambda,
+      where a = c), and what the bed alone has is a spatial coordinate. At
+      kappa = 1.5, lambda = 3 and above a systematic error of 0.2 percentage points
+      in conversion, ONE of the twelve (truth, candidate) pairs is separable in ONE
+      of the four devices (plug flow, parallel vs independent,
+      2.20e-3 <!-- claim: sep_plug_par_vs_ind -->); parallel vs series in a bed is
+      8.07e-4 <!-- claim: sep_plug_par_vs_ser -->, and 2.2e-3
+      <!-- claim: one_run_plug_par_vs_ser_k1.5_l6 --> in a run twice as long.
+      Independent random errors of that size average out over the 41 readings, so
+      they hide less. Each of the 64 entries is min(multistart fit, identity
       twin) - 44 have a twin, and on one of those the fit alone stops more than
       1e-6 short of a minimum that is exactly zero, by 1.31e-3 (a wrong basin),
-      in the safe direction and changing no verdict. What does discriminate is not
-      the effluent but the activity PROFILE, and both bed inlet values are EXACT:
+      in the safe direction and changing no verdict. Within one run the best
+      discriminator is not the effluent but the activity PROFILE (it singles out
+      series; parallel and side-by-side share one profile at n = n' = d = 1), and both bed inlet values are EXACT:
       at the feed face C_R = 0, so the series inlet never decays at all (a = 1
       identically) while the parallel inlet is exp(-lambda theta) = 0.049787; the
       finite-volume first cell centre approaches each at first order, so the
@@ -3471,26 +3507,30 @@ models:
       "the coke profile names the mechanism" reached from the other direction. The
       recommended device is then priced: it gives d cleanly whatever n' is, but
       naming the class needs a SET of runs spanning 0.204 in C_A/C_A0 at 5 %
-      precision on k'_d (0.111 at 2 %), root-found - and that 0.204 is an ORDER,
+      precision on k'_d (0.111 at 2 %), root-found (two runs at the same C_A
+      with another feed C_A0 single out series only: k'_d changes there and not
+      for parallel or independent decay) - and that 0.204 is an ORDER,
       not a design constant: swept over the two unprinted choices it hides (where
       the level set starts, how many levels) it ranges 0.073 to 0.382. Its
       one-knob/two-constraint
       problem with a consumed poison has an exact blind spot at d = 1 (consumption
       ~ a^(d-1), so the recovered order is unbiased to below 1e-7 for any sigma) while
-      at d = 2 it biases the order by -30.8 % - though holding C_A rather than
-      C_P is the inverse of the paper's own instruction for eq. (6), and under
-      that instruction (sigma = 0) the order comes back unbiased to 5.4e-9. The
+      at d = 2 it biases the order by -30.8 %. The paper's own instruction for eq. (6)
+      is to hold C_P; C_A then drifts and the Fig.-6 plot of tau' returns 2 - 1/d
+      (1.500 <!-- claim: constP_tau_recovered_d2 --> for d = 2), while the activity
+      computed from the reactor balance and the measured C_A returns d. The
       pymrm bed (ConvFluxTVD, one newton solve per fluid profile, outlet on the
       extrapolated face) meets an independent quadrature at second order in
       space and in time, each axis refined with the other's error cancelled
       (1.6e-6 in conversion at production settings), and with the fluid accumulation term
       retained it prices the pseudo-steady assumption the paper states on p. 269:
       first order in eps (slope 1.000), crossing the stated resolution at eps* = 4.3e-3, i.e.
-      about four minutes of run for a 1 s fluid residence time - which is where
-      the paper draws the line in words. One printed defect, reported not
+      about four minutes of run for a 1 s fluid residence time, of the
+      same order as the paper's rule in words. One printed defect, reported not
       repaired: eq. (24) prints 1/k_d where the paper's own eq. (21) requires 1/k,
       the residual being exactly ln(k_d/k) and the printed argument dimensionally
-      impossible.
+      impossible; Levenspiel's own textbook has the corrected form (Chemical
+      Reaction Engineering, 3rd ed., 1999, eq. 31, p. 482).
     section: B
     status: published
     page: pages/B2.3-levenspiel-deactivation-classes/
@@ -3505,13 +3545,13 @@ models:
       - conversion history X_A(t) of a deactivating batch of solids under each of
         the four printed rate forms (parallel, series, side-by-side, independent)
         in four batch-solids contactings
-      - the activity profile a(s, t) down a plug-flow bed - descending for
-        parallel decay, ascending for series decay - and its gradient contrast
+      - the activity profile a(s, t) down a plug-flow bed - ascending for
+        parallel decay, descending for series decay - and its gradient contrast
       - the weight-time history tau'(t) of the mixed-flow reactor whose flow rate
         is lowered to hold C_A constant, and the straight lines of eqs. (28)-(32)
         it produces at d = 0, 1, 2, 3 and for general d
-      - the conversion resolution an experiment needs to distinguish any pair of
-        the four classes, per contacting
+      - the RMS misfit in conversion that remains when one class is fitted to
+        another, per contacting, for one run and for two runs at different flow rates
       - the span of held concentration a set of constant-C_A runs needs before the
         class can be assigned at a stated precision on k'_d
       - the bias in the recovered deactivation order when the poison of eq. (6) is
@@ -3535,8 +3575,8 @@ models:
       note: >
         LEVENSPIEL THE AUTHOR, NOT LEVENSPIEL THE BOOK. "Chemical Reaction
         Engineering" is a different work, cited by this paper as its own ref. 3
-        (2nd Ed., Chap. 15); it remains outstanding as a textbook-canonical source
-        and is what A2.4 is catalogued to. This page does not close that.
+        (2nd Ed., Chap. 15). The 3rd edition (1999) is used for one comparison only:
+        its eq. (31), p. 482, is the corrected form of eq. (24).
         Identity read from the document's own first page (running head "JOURNAL OF
         CATALYSIS 25, 265-272 (1972)", display title, by-line "OCTAVE LEVENSPIEL",
         Oregon State affiliation, "Received September 28, 1971", abstract).
@@ -4317,7 +4357,7 @@ models:
       European thousands separators (G = "4.684", dH3 = "-1.090"), resolved from
       the paper's own numbers on the page.
     page: pages/C2.10-o-xylene-phthalic-anhydride/
-    related: [D1.1, D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1]
+    related: [D1.1, D2.2, D2.1, C2.1, A2.3, A3.15, A3.12, B1.1, C2.19]
 
   - id: C1.5
     slug: power-law-arrhenius
@@ -4392,7 +4432,7 @@ models:
       correlation whose van 't Hoff slopes are checked against the paper's own
       Table 7.
     page: pages/C2.1-xu-froment-smr/
-    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4]
+    related: [C2.2, C2.6, D3.1, B1.11, B1.1, D1.4, C2.19]
 
   - id: C2.2
     slug: numaguchi-kikuchi-smr-effectiveness
@@ -4675,7 +4715,7 @@ models:
       ratios are scipy; pymrm marches the plug-flow check of the differential
       method. No reactor design (see D3.9).
     page: pages/C2.9-broderick-gates-dbt-hds/
-    related: [C2.1, C2.11, C2.7, C2.10, D3.9]
+    related: [C2.1, C2.11, C2.7, C2.10, D3.9, C2.19]
   - id: C2.4
     slug: graaf-methanol-synthesis
     title: "Methanol synthesis"
@@ -4741,7 +4781,38 @@ models:
       Heats and heat capacities are not printed; the page reads them from the
       NIST WebBook and tests the alternatives.
     page: pages/C2.5-vandenbussche-froment-methanol-co2-route/
-    related: [C2.1, C2.10, C1.1]
+    related: [C2.1, C2.10, C1.1, C2.19]
+
+  - id: C2.19
+    slug: franckaerts-froment-ethanol-dehydrogenation
+    title: "Franckaerts and Froment (1964): ethanol dehydrogenation, and the gas constant the paper does not print"
+    description: >
+      The dual-site rate equation of Franckaerts and Froment for ethanol dehydrogenation to acetaldehyde over a
+      copper-cobalt-chromia catalyst, with its Arrhenius equations tested against the paper's own tables and Fig. 6.
+      The printed lines agree with a gas constant of 2.00 cal/(mol K), which the paper does not state. With it the mean
+      deviation of the initial rates is 7.1 to 8.1 % for the azeotropic feed, against 15.8 % in print; the cause of the
+      difference is not established.
+      A plug-flow reactor recalculates 29 printed conversions, and the constants are restated free of the gas constant.
+    section: C
+    status: published
+    page: pages/C2.19-franckaerts-froment-ethanol-dehydrogenation/
+    tier: T2
+    priority: P1
+    structures: [S2]
+    phases: [gas-solid]
+    predicts: [reaction rate, conversion, approach to equilibrium]
+    pymrm_api: [construct_convflux_upwind, construct_div, NumJac, newton, checks.observed_orders, checks.find_roots]
+    reference:
+      authors: ["Franckaerts, J.", "Froment, G. F."]
+      year: 1964
+      container: "Chemical Engineering Science 19, 807-818"
+      doi: 10.1016/0009-2509(64)85092-2
+    data: {tier: 2, method: table, status: partial, note: "Tables 1, 2, 4, 5, 6, the Arrhenius lines and 29 conversions are printed; Figs. 2 to 7 digitised by the planner"}
+    note: >
+      Read in full from the page images. The initial rates and most conversions are only plotted;
+      29 conversions at 275 C and one equilibrium constant are printed in Froment, De Wilde and Bischoff (2011); the paper's own data tables are in a 1963 Ghent thesis that is not on disk. The regressions are scipy;
+      pymrm marches the plug-flow reactor. No pellet data (see B1.11).
+    related: [C1.1, C2.1, C2.5, C2.9, C2.10]
 
   - id: C2.26
     slug: girisuta-cellulose-levulinic-acid
@@ -5370,9 +5441,9 @@ models:
       outlets: they are close to reforming equilibrium with C2.1's correlation (7 <!-- claim: r2_n_smr_corner_has_1 --> of 8 within rounding), fit a common shift
       intercept, and carry less enthalpy than the stated 808 K feed. The calculated adiabatic equilibrium of feed 1
       lies 84.4 <!-- claim: r4_gap_VDR1 --> to 121.4 <!-- claim: r4_gap_BV1 --> K above its printed outlets. In the page's model with Xu-Froment kinetics and a
-      chosen combustion rate, the peak and residual oxygen vary with the combustion rate, and the Radau runs that
-      nearly exhaust oxygen end within the stated tolerance of the adiabatic equilibrium temperature at the model
-      pressure.
+      chosen combustion rate, the peak and residual oxygen vary with the combustion rate, none of the tested rate
+      factors gives both the printed VDR peak and the printed BV outlet, and the Radau runs that nearly exhaust oxygen
+      end within the stated tolerance of the adiabatic equilibrium temperature at the model pressure.
     section: D
     status: published
     tier: T1
@@ -6307,20 +6378,20 @@ models:
     related: [F1.4, F2.2, C2.7, F3.1]
   - id: F2.4
     slug: krishna-sie-slurry-ft-dense-phase-mixing
-    title: "Krishna and Sie (2000): at the printed 10 m2/s and 0.35 m/s, the syngas conversion of a 7 m Fischer-Tropsch slurry column is closer to plug flow than to well mixed"
+    title: "Krishna and Sie (2000): in a two-phase dispersion model at the printed 10 m2/s, the syngas conversion of the 7 m Fischer-Tropsch slurry column at 0.35 m/s is closer to plug flow than to well mixed"
     description: >
-      Krishna and Sie justify the well-mixed slurry of their Fischer-Tropsch bubble column model by a liquid
-      dispersion coefficient printed as "10 m2/s" for the 7 m reactor. Their correlations reproduce that number, but
-      with the large bubbles in plug flow and the dense phase dispersed at that value, in a two-phase model chosen by
-      the page, the syngas conversion at the velocity of that estimate lies closer to the plug-flow limit than to the
-      well-mixed one, and the dissolved CO at the top is about half (two thirds, A) its value at the bottom. The page
-      tests two effects of the dispersion coefficients. At the test condition the CO coefficient is a fifth to a
-      third of the liquid dispersion coefficient. Removing the solubility factor changes the verdict under reading B,
-      and equalising the two species' coefficients at their mean raises psi under both readings. The dispersed
-      conversion is halfway between the two limits at more than twice the Eq. 16 dispersion coefficient under both
-      readings. At low velocity on the lowest solids-fraction curve of Fig. 18, the model finds dispersed
-      conversions nearer the well-mixed limit. pymrm solves the two-phase dispersed
-      reactor; the hydrodynamic and dispersion correlations are evaluated in numpy.
+      Krishna and Sie take the slurry of their 7 m Fischer-Tropsch bubble column as well mixed from a liquid
+      dispersion coefficient of 10 m2/s, which their correlations reproduce. In a two-phase model chosen by the page
+      (large bubbles in plug flow, the dense phase dispersed at that value) the syngas conversion at 0.35 m/s lies
+      closer to the plug-flow limit than to the well-mixed one, for the four solids fractions of Fig. 18. The page
+      uses their rate, moles of CO; it was measured as moles of H2 plus CO, a third of that activity. With the
+      measured rate the verdict stays, but at 30 vol% solids the conversion falls from 0.73 <!-- claim: X_D_B --> to
+      0.27 <!-- claim: X_D_meas_B --> and the well-mixed assumption costs 0.4 <!-- claim: cost_points_meas_B --> point
+      of conversion instead of 5.6 <!-- claim: cost_points_B --> (these numbers leave out the paper's gas-density correction of the
+      large-bubble rise velocity; with it the conversion falls from 0.54 <!-- claim: X_D_A --> to 0.19 <!-- claim: X_D_meas_A -->
+      and the cost is 0.2 <!-- claim: cost_points_meas_A --> point instead of 2.6 <!-- claim: cost_points_A -->). Near the lowest velocities of Fig. 18 the verdict
+      reverses for some solids fractions with either rate. pymrm solves the dispersed reactor; the correlations are
+      evaluated in numpy.
     section: F
     status: published
     page: pages/F2.4-krishna-sie-slurry-ft-dense-phase-mixing/
@@ -6340,11 +6411,13 @@ models:
       doi: 10.1016/S0378-3820(99)00128-9
     data: {tier: 6, method: stated, status: complete}
     note: >
-      Equations, Table 1 and the stated numbers read from the page images; Fig. 18 digitised only to score two
-      readings of the rise velocity at pressure (the data stay stated; the digitised reads enter no headline
+      Equations, Table 1 and the stated numbers read from the page images; Fig. 18 digitised only to score the
+      readings of the large bubbles at pressure (the data stay stated; the digitised reads enter no headline
       verdict). Sie and Krishna, Applied Catalysis A 186 (1999) 55-70, doi 10.1016/S0926-860X(99)00164-7, supplies
-      the second dispersion estimate. Maretto and Krishna (1999), whose results the paper reports, and the
-      correlations' original sources are cited as the paper cites them, not consulted. The catalogue's "Chem. Eng.
+      the second dispersion estimate. Maretto and Krishna, Catalysis Today 52 (1999) 279-289, whose
+      results the paper reports, supply a third holdup relation; Yates and Satterfield, Energy & Fuels 5 (1991)
+      168-173, the basis of the measured rate. The correlations' original sources are cited as the paper cites them,
+      not consulted. The catalogue's "Chem. Eng.
       Sci. 55 (2000)" matches neither document.
     related: [F2.3, F2.1, F2.2, F1.4, C2.7, D3.7]
 
@@ -6985,7 +7058,7 @@ models:
       container: "AIChE Journal 33(9) 1576–1578"
       doi: 10.1002/aic.690330921
     data: {tier: 2, method: stated in text, status: complete}
-    related: [H1.1, H1.5, H1.7, F2.3, D2.2]
+    related: [H1.1, H1.5, H1.7, H1.15, F2.3, D2.2]
 
   - id: H1.5
     slug: tsotsis-packed-bed-membrane-reactor
@@ -7044,7 +7117,7 @@ models:
       container: "Chemical Engineering Science 92, 40-66"
       doi: 10.1016/j.ces.2013.01.008
     data: {tier: 4, method: digitised, status: complete}
-    related: [H1.1, H1.3, H1.4, H1.7, D1.1]
+    related: [H1.1, H1.3, H1.4, H1.7, H1.15, D1.1]
 
   - id: H1.7
     slug: solution-diffusion
@@ -7284,6 +7357,37 @@ models:
       doi: 10.1016/0167-2738(94)90145-7
     data: {tier: 2, method: table}
     related: [H1.1, H1.7, B1.1, J3.4]
+
+  - id: H1.15
+    slug: cechetto-ammonia-membrane-reactor
+    title: "Cechetto et al. (2021): hydrogen recovery from ammonia in a Pd-Ag membrane reactor, against the limit set by the pressure ratio"
+    description: >
+      Measured conversions and recoveries of an ammonia-cracking membrane reactor, turned into the hydrogen
+      pressure of the leaving gas and compared with the recovery at which that pressure meets the permeate.
+      At 450 C and the lowest feed flow, doubling the feed pressure gained more than any better membrane or
+      catalyst could have added at the lower pressure. At 5 bar and twice the feed flow little or nothing of
+      this advantage is left in the page's own packed-bed models, fitted to ten runs with several
+      rate and permeation laws; the paper has no reactor model.
+    section: H
+    status: published
+    page: pages/H1.15-cechetto-ammonia-membrane-reactor/
+    tier: T3
+    priority: P1
+    structures: [S2, S3]
+    phases: [gas-solid]
+    reference:
+      authors: ["Cechetto, V.", "Di Felice, L.", "Medrano, J. A.", "Makhloufi, C.", "Zuniga, J.", "Gallucci, F."]
+      year: 2021
+      container: "Fuel Processing Technology 216, 106772"
+      doi: 10.1016/j.fuproc.2021.106772
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, NumJac, newton, checks.observed_orders]
+    data: {tier: 2, method: table, status: complete}
+    note: >
+      The paper is experimental and prints no reactor model and no rate law: those are the page's own, fitted
+      and scored. Of the membrane it prints permeances only. The permeate is pure hydrogen at one fixed
+      pressure, so there is no
+      second domain (no S7).
+    related: [H1.1, H1.3, H1.4, H1.6, C2.3]
 
   - id: I1.2
     slug: catalytic-converter-lightoff
@@ -8006,7 +8110,7 @@ models:
           Separation Science and Technology 27, 1889 (1992)"
         note: "Not on disk; the paper takes the six SMB pilot-plant runs of Table 3 from it. Table 3 is used as the 1993 paper prints it."
     data: {tier: 2, method: table}
-    related: [J1.9, J1.11, J1.10, A2.4, J1.1]
+    related: [J1.9, J1.11, J1.10, A2.4, J1.1, I1.10]
 
   - id: J2.1
     slug: hulburt-katz-population-balance
@@ -9774,7 +9878,38 @@ models:
       marker or hold under every reading. The plateaus are for isotropic scattering; the
       coefficients were fitted together with a phase function, so the lines with another one are
       sensitivities at fixed coefficients.
-    related: [B1.1, B1.6, H1.1]
+    related: [B1.1, B1.6, H1.1, J6.9]
+  - id: J6.9
+    slug: roibu-actinometry-photon-flux
+    title: "Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix"
+    description: >
+      A visible-light actinometer in a round microchannel gives the photon flux and the optical path length
+      from conversions at six concentrations. The page recovers the path of the paper from its printed table,
+      gives it a confidence interval, and refits the same table with the spread of the chords of a circle:
+      the fit is as good and the flux is 5 % higher. A pymrm model of the channel cross-section, with laminar
+      flow, diffusion and light absorbed along each ray, shows that slow mixing moves the path by about 1 %
+      and the fitted flux hardly at all. For one run at an absorbance over the diameter of 3.2 <!-- claim: c8_A_run --> or more and
+      a conversion of 28 <!-- claim: x_run_pct --> % or less (33 to 330 s with the light of the paper's table), the two fitted light models
+      differ by about 2 % or less in flux.
+    section: J
+    status: published
+    page: pages/J6.9-roibu-actinometry-photon-flux/
+    tier: T2
+    priority: P1
+    structures: [S2, S6]
+    phases: [liquid]
+    reference:
+      authors: ["Roibu, A.", "Fransen, S.", "Leblebici, M. E.", "Meir, G.", "Van Gerven, T.", "Kuhn, S."]
+      year: 2018
+      container: "Scientific Reports 8, 5421"
+      doi: 10.1038/s41598-018-23735-2
+    pymrm_api: [construct_grad, construct_div, newton, checks.check_jacobian, checks.observed_orders, checks.find_roots]
+    data: {tier: 2, method: table, status: complete, note: "Tables 2 and 3 printed; spectra, conversions, S and calibration points digitised for checks"}
+    note: >
+      Read from the page images (300 ppi). The average absorption coefficient, the error of the path length
+      and the norm of the fit are not printed; the supplement gives an assumed diffusivity of 1e-5 cm2/s and the path of
+      the flow cell (0.0730 cm). The light models and the straight laminar channel are the page's own choices.
+    related: [J6.1, A2.3]
   - id: I1.9
     slug: sorption-enhanced-reforming
     title: "Hufton, Mayorga and Sircar (1999): the equilibrium limit of sorption-enhanced steam reforming"
@@ -9803,6 +9938,51 @@ models:
     data: {tier: 6, method: table, status: complete}
     page: pages/I1.9-sorption-enhanced-reforming/
     related: [C2.1, I1.2, I1.3, D2.6]
+  - id: I1.10
+    slug: simulated-moving-bed-port-switching
+    title: "Simulated against true moving bed: the cost of port switching, counted in tanks"
+    description: >
+      Mazzotti, Storti and Morbidelli's 1997 design theory treats a simulated moving bed as the equivalent true moving bed.
+      This page solves the switched bed itself, fixed columns in a ring whose ports jump one column per switch, at cyclic
+      steady state, and counts what the jumps cost in mixed tanks: how many tanks per section a ring with one-tank port jumps
+      needs for the same purities, for the paper's four printed runs and for one to ten columns per section. A second part sets this cost
+      beside the distance between the equilibrium theory and the printed purities, and says what the four runs can and
+      cannot decide.
+    section: I
+    status: published
+    page: pages/I1.10-simulated-moving-bed-port-switching/
+    tier: T1
+    priority: P2
+    structures: [S4, S5, S7]
+    # note: the catalogue line (docs/catalog-B-reactors.md, I1 table) says "reactive" and S5+S7; none of the sources
+    # prints a reactive case, and the switched bed is a periodic transient, which adds S4.
+    phases: [liquid-solid]
+    predicts:
+      - extract and raffinate purity of a switched four-section unit at cyclic steady state, against a ring
+        with one-tank port jumps and a moving bed with Fickian dispersion
+      - the cost of switching as a share of the tanks, against tanks per column and columns per section
+      - equilibrium purities outside the complete-separation region for a Langmuir isotherm with an inert desorbent
+      - the swing of the product concentrations within one switch period
+    pymrm_api: [construct_convflux_upwind, construct_grad, construct_div, newton, checks.check_jacobian, checks.observed_orders]
+    reference:
+      authors: ["Mazzotti, M.", "Storti, G.", "Morbidelli, M."]
+      year: 1997
+      container: "Journal of Chromatography A 769, 3-24"
+      doi: 10.1016/S0021-9673(97)00048-4
+    origin_not_consulted:
+      - authors: ["Küsters, E.", "Gerber, G.", "Antia, F. D."]
+        container: "Chromatographia 40, 387 (1995)"
+        note: "Not on disk; the 1997 paper takes the three epoxide runs of Table 1 from it."
+      - authors: ["Charton, F.", "Nicoud, R.-M."]
+        container: "Journal of Chromatography A 702, 97 (1995)"
+        note: "Not on disk; the 1997 paper takes run X of Table 2 from it."
+    data: {tier: 2, method: table}
+    note: >
+      The process is Broughton and Gerhold's (US Patent 2,985,589, 1961), which is quoted but prints no isotherm
+      to model. Plate counts, extra-column volume and the layout of the second unit are not printed; the flow rates
+      follow from Eq. 7 with the printed ratios, column volumes and switch times. The page varies the plate count and a
+      common shift and compares three layouts. Mixed tanks stand for plates and are CHOSEN.
+    related: [J1.13, J1.9, J1.11, I1.7, J1.10, A2.4]
 
   - id: H1.3
     slug: pd-membrane-concentration-polarisation
