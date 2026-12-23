@@ -7,6 +7,9 @@ source:
   doi: 10.1016/0009-2509(56)80003-1
   access: institutional subscription (lawful access; Elsevier PII 0009250956800031)
   licence: all rights reserved (tabulated facts extracted; no page image reproduced)
+  note: >
+    The paper says (p. 273) that these results were obtained by Keulemans, its ref. [15], a book on
+    gas-liquid partition chromatography then to be published by Reinhold. That book was not consulted.
 acquisition:
   method: table
   figure: "Table 4, journal p. 286, read from 2x digit-scale crops of a 300 ppi render"

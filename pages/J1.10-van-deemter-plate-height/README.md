@@ -11,8 +11,9 @@ wrote $H = A + B/u + Cu$, with $u$ the velocity of the carrier, as the sum of
 three causes: irregular flow through the packing ($A$), molecular diffusion along
 the column ($B/u$) and slow exchange with the material ($Cu$). This page repeats
 their steps from the Gaussian band to the formula, and also solves the material
-balance of the column numerically without using the formula. **Within the paper's
-linear model the derivation holds, but the constants are uncertain: for the
+balance of the column numerically without using the formula. **If the
+exchange rate is proportional to the distance from equilibrium, as the paper
+assumes, the derivation holds, but the constants are uncertain: for the
 gas-liquid columns they rest on 36 <!-- claim: table4_n_plate_heights --> plate heights, and the two fits to one column
 give a different $A$ (0.3 and 0.8 mm) where the theory requires the same.**
 
@@ -167,7 +168,7 @@ of the nine conditions of Table 3, the groups are
 2.4e-3 <!-- claim: group1_at_recovered_column --> and
 3.4e-3 <!-- claim: group2_at_recovered_column -->, comfortably "$\ll 1$", and the
 elution curve is still skewed by 0.14 <!-- claim: skewness_at_recovered_column -->;
-over the nine conditions, with the paper's $\lambda$ for each mesh size, it runs from 0.11 <!-- claim: skewness_table3_min -->
+over the nine conditions, with the paper's $\lambda$ (that of the nearest mesh size where it gives none), it runs from 0.11 <!-- claim: skewness_table3_min -->
 to 0.56 <!-- claim: skewness_table3_max -->.
 Reaching a skewness of 0.05 needs a column 8.2 <!-- claim: z_for_skewness_over_column -->
 times longer (in closed form, and checked by a root find).
@@ -191,7 +192,14 @@ has no such problem: it is grid-limited and barely moves with $\Delta t$.
   slope ratio of 1.4 <!-- claim: celite_slope_ratio_free --> ± 0.4
   <!-- claim: celite_slope_ratio_free_se --> and eddy terms
   0.6 <!-- claim: celite_A_gap_mm --> ± 0.5 <!-- claim: celite_A_gap_se_mm --> mm apart
-  (one standard error).
+  (one standard error, unweighted). The source is not consistent on two of the
+  n-butane points: at `3.4` and `3.5` mm/s Table 4 and Fig. 11 have `2.7` mm, and
+  Fig. 12 has about `3.4` and `3.5` mm. The page uses Table 4.
+- **Nothing about the transfer coefficients, eqs. (44) and (50).** They are used as
+  printed, with the factors $\pi^2$ for a sphere and $\pi^2/4$ for a film. For the
+  plate height, diffusion in a sphere or a film gives `15` and `3` instead (`J1.5`).
+  With those, the same slopes give a $D_{II}$ that is $\pi^2/15$ = `0.66` times and a
+  $d_f$ that is $\sqrt{12/\pi^2}$ = `1.10` times the paper's value.
 - **Nothing about whether the eddy term differs between the two columns.** The free
   $A$ of Sterchamol lies 2.4 <!-- claim: sterchamol_A_below_celite_t --> standard
   errors below the 0.3 mm of eq. (54), but the free $A$ of the Celite rows is too
@@ -236,3 +244,4 @@ data/          four tables + the printed scalars, each with a provenance sidecar
 - 2026-12-23: said that eq. (53) can be evaluated from printed quantities, each constant being a product of them. The paper finds $\gamma D_I$, $\lambda$ and $d_f$ from the fitted constants.
 - 2026-12-23: said that the difference of two stations cancels every exit effect. It cancels only what happens before the first station; the second station must be well upstream of the outlet.
 - 2026-12-23: the reuse advice offered `Column` for Rosen's breakthrough (`J1.7`), which is diffusion in spheres, and for a simulated-moving-bed section, which does not start empty; and it put capillary columns three orders of magnitude from "these columns" with ranges that mixed in the ion-exclusion column.
+- 2026-12-23: said that the paper states that its constants were read off graphs (it does not say how they were found), that it gives nothing on $D_I$ of the ion-exclusion system (it says about 10 times $D_{II}$), that the appendix restates the same two conditions (it has three), and that Table 3's second determination cannot be reproduced because of eq. (21) (only the printed equation is wrong, Fig. 4 is right); and printed $D_{II}$ as `1.34e-10` for `1.35e-10`.

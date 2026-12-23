@@ -8230,7 +8230,8 @@ models:
     slug: van-deemter-plate-height
     title: "The van Deemter equation: the derivation holds, the constants are uncertain"
     description: >
-      The 1956 paper behind H = A + B/u + Cu, step by step. Within its linear model the derivation holds,
+      The 1956 paper behind H = A + B/u + Cu, step by step. With the linear exchange rate that it
+      assumes, the derivation holds,
       also when pymrm solves the column without using the formula. The constants of the gas-liquid columns
       are uncertain: they rest on 36 plate heights, and the two fits to one column give a different A where
       the theory requires the same. The page also corrects one misprinted denominator, in eq. (21).

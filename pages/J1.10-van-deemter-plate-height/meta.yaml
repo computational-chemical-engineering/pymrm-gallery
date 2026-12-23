@@ -74,7 +74,7 @@ data:
 fit_or_test: >
   MIXED, AND LABELLED THROUGHOUT. Eqs. (54) and (55), the three-term formulae
   this case is named for, were FITTED BY THE AUTHORS to the Table 4 points they
-  are compared against, and the paper says so ("the values of the constants in
+  are compared against, and the paper calls those of (54) uncertain ("the values of the constants in
   (54) are highly uncertain, owing to the relatively small number of
   experimental data that were available"). Every residual against Table 4 on
   this page is therefore a goodness of fit, is called one, and is reported beside
@@ -141,8 +141,8 @@ printed_defects_found:
       prints. THIS IS A ROUNDING, NOT AN ERROR: the sentence is an
       order-of-magnitude claim quoted to one significant figure with "about",
       and the conclusion it carries (both columns are far from that regime)
-      holds on either number. The one printed defect that would change a
-      number on this page is eq. (21) above.
+      holds on either number. The one printed defect in an equation that
+      would change a number on this page is eq. (21) above.
 
 velocity_convention: >
   The paper's List of Symbols (p. 288) defines u as the INTERSTITIAL velocity and

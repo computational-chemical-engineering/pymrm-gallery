@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The van Deemter equation: the derivation holds, the constants are uncertain"
-# description: "The 1956 paper behind H = A + B/u + Cu, step by step: the derivation holds, also in a numerical solution of the column, but the constants rest on 36 plate heights, and two fits to one column disagree on A."
+# description: "The 1956 paper behind H = A + B/u + Cu, step by step: with the paper's linear exchange rate the derivation holds, also in a numerical solution of the column, but the constants rest on 36 plate heights, and two fits to one column disagree on A."
 # categories: [sec:J, struct:S4, tier:T0, data:tier6, phase:gas-liquid, phase:liquid-solid]
 # date: 2026-08-09
 # ---
@@ -33,8 +33,9 @@
 # three causes: irregular flow through the packing ($A$), molecular diffusion along
 # the column ($B/u$) and slow exchange with the material ($Cu$). This page repeats
 # their steps from the Gaussian band to the formula, and also solves the material
-# balance of the column numerically without using the formula. **Within the paper's
-# linear model the derivation holds, but the constants are uncertain: for the
+# balance of the column numerically without using the formula. **If the
+# exchange rate is proportional to the distance from equilibrium, as the paper
+# assumes, the derivation holds, but the constants are uncertain: for the
 # gas-liquid columns they rest on 36 plate heights, and the two fits to one column
 # give a different $A$ (0.3 and 0.8 mm) where the theory requires the same.**
 
@@ -742,6 +743,9 @@ EQ56_DEV = float(abs(dev(R56["Celite,     d_f from eq (53)"], P["ratio56_celite"
 # paper gives "about 1.5" against 1.6 and calls the agreement good. Twelve points per
 # gas decide neither: free fits give eddy terms 0.6 ± 0.5 mm apart and a slope ratio of
 # 1.4 ± 0.4 (one standard error, the errors of the two gases taken as independent).
+# These are unweighted fits, and the source is not consistent on two of the n-butane
+# points: at 3.4 and 3.5 mm s⁻¹ Table 4 and Fig. 11 have 2.7 mm, and Fig. 12 (p. 284)
+# has about 3.4 and 3.5 mm. This page uses Table 4.
 
 # %%
 shape = lambda x: x / (1 + x) ** 2
@@ -833,7 +837,7 @@ LAMBDA_CELITE = float(P["two_lambda_dp"] / (2 * P["celite_dp"] * 1e-3))
 #
 # One pair of constants does not describe all particle sizes: the runs with varying
 # particle size "seem to follow a completely different curve", which the paper
-# explains by letting $\lambda$ vary with the particle diameter (p. 282).
+# says might be explained by letting $\lambda$ vary with the particle diameter (p. 282).
 #
 # Fig. 9 plots $H/d_p$ against $u F_I d_p$, that is, against **superficial**
 # velocity times particle diameter, since $u$ there is interstitial. For the
@@ -1175,8 +1179,8 @@ print(f"   which brackets the printed {sw_row.n_plates_lo:.0f}-{sw_row.n_plates_
 # ### Conditions
 #
 # The ion-exclusion column, because it is the one whose $F_I$, $F_{II}$ and $K$ are
-# printed. Everything else is printed too, except two quantities the paper itself
-# declares immaterial; their contribution is measured rather than assumed.
+# printed. Everything else is printed too, except $d_p$, which is recovered from
+# Table 3, and two quantities the paper itself declares immaterial; their contribution is measured rather than assumed.
 
 # %%
 DP = DP_50_100                                  # recovered from Table 3, an INFERENCE
@@ -1621,7 +1625,7 @@ def table3_skewness(lam_of):
 
 SKEW_T3 = table3_skewness(LAM_MESH)
 SKEW_MIN, SKEW_MAX = min(s for *_, s in SKEW_T3), max(s for *_, s in SKEW_T3)
-print(f"   The {len(SKEW_T3)} conditions of Table 3, with the paper's lambda for each mesh size:")
+print(f"   The {len(SKEW_T3)} conditions of Table 3, with the paper's lambda (that of the nearest mesh size where it gives none):")
 for mesh, v, s in SKEW_T3:
     print(f"   {mesh:>10} mesh, {v:.3f} mm/s: skewness {s:.2f}")
 
@@ -2240,9 +2244,10 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #
 # **What this page establishes.**
 #
-# * The chain (34) → (38) → (49) → (52)/(53) is exact, all four steps, and an
-#   entirely separate route, the Laplace-transform cumulants of eqs. (29)/(30),
-#   reproduces eq. (38) symbolically as well. The 1956 algebra is sound.
+# * The chain (34) → (38) → (49) → (52)/(53) is exact in its three steps, with the
+#   transfer coefficients (44) and (50) inserted as the paper gives them. A separate
+#   route, the Laplace-transform cumulants of eqs. (29)/(30), reproduces eq. (38)
+#   symbolically as well.
 # * Solving eqs. (29)/(30) with pymrm and taking moments reproduces eq. (38) to
 #   $4\times10^{-5}$, with the bare-upwind numerical dispersion coming out at
 #   0.99999 of the predicted $h$.
@@ -2260,7 +2265,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   sufficient conditions fall as $z^{-1}$, so satisfying them "$\ll 1$" is weaker
 #   than it looks: for the 50-100 mesh packing at 0.091 mm s⁻¹, one of the nine
 #   conditions of Table 3, the groups are 2.4e-3 and 3.4e-3 and the skewness is still
-#   0.14. Over the nine conditions, with the paper's $\lambda$ for each mesh size, the
+#   0.14. Over the nine conditions, with the paper's $\lambda$ (that of the nearest mesh size where it gives none), the
 #   skewness runs from 0.11 to 0.56.
 #
 # **What it cannot conclude.**
@@ -2270,6 +2275,12 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   do not need the film thickness: the slope ratio, which the paper's fit passes (1.6
 #   against 1.448), and an equal eddy term for both gases, which it fails (0.3 against
 #   0.8 mm). Free fits have errors too large to decide either (section 4).
+# * **Nothing about the transfer coefficients, eqs. (44) and (50).** They are used as
+#   printed, with the factors $\pi^2$ for a sphere and $\pi^2/4$ for a film. For the
+#   plate height, diffusion in a sphere or a film gives 15 and 3 instead
+#   ([`J1.5`](../J1.5-ldf-breakthrough/)). With those, the same slopes give a $D_{II}$
+#   that is $\pi^2/15$ = 0.66 times and a $d_f$ that is $\sqrt{12/\pi^2}$ = 1.10 times the
+#   paper's value.
 # * **Nothing about $\gamma$ or $d_f$ as physical quantities.** They are the
 #   paper's own inversions, redone, and the velocity-convention ambiguity of
 #   section 5 cannot be closed from what is printed: under the interstitial
