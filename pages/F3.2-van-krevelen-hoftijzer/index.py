@@ -672,7 +672,7 @@ def block_excess(film=None, **kw):
     f_col = f_a_bvp(G_STAR, Q_STAR)[0]
     return {"beta_excess_at_gamma_0p5": excess(G_LO),
             "beta_excess_max": x_top,
-            "gamma_at_beta_excess_max": g_top,
+            "gamma_at_beta_excess_max": round(g_top, 2),   # a flat maximum: its place is known to about 1e-4
             "beta_excess_at_gamma_100": excess(G_X),
             "vkh_error_identity_max_abs_diff": float(np.abs(np.diff(sides)).max()),
             "vkh_worst_error_vs_collocation_pct": abs(
@@ -707,7 +707,7 @@ print(f"\nmean excess: {X['beta_excess_at_gamma_0p5']:.4f} at gamma = {G_LO:g},"
 print("\nthe identity F_A - T(F_A) = gamma^2 int (beta - beta(0)) alpha h dxi on that curve")
 print(f'{"gamma":>10}{"F_A - T(F_A)":>16}{"integral":>14}')
 for g, (lhs, rhs) in zip(GAMMA_ID, X["_sides"]):
-    print(f"{g:10.4f}{lhs:16.6f}{rhs:14.6f}")
+    print(f"{g:10.4f}{lhs:16.4f}{rhs:14.4f}")
 print(f"  largest difference of the two sides: below 1e-6"
       f" (here {X['vkh_error_identity_max_abs_diff']:.1e})")
 print(f"the worst error itself by collocation instead of pymrm: the same within 1e-5"
