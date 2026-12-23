@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Andrews' inhibition function: the two claims in his Summary, tested"
-# description: "Andrews (1968) puts Haldane's enzyme-inhibition function into a batch and a chemostat balance and states, in one sentence of his Summary, that in batch culture the primary effect of substrate inhibition is an increase in the lag time while in continuous culture it may result in process instability. The page tests both with his own printed constants, digitises nothing, reproduces his two stated batch times from a closed form and his six stated continuous-culture outcomes, proves the chemostat bistable from the sign of a Jacobian, root-finds the thresholds he does not print, and adds two results he did not have: a seeded feed that removes the fold, and a plug-flow fermenter, solved with pymrm, that has no bistability at all."
+# description: "Andrews (1968) puts Haldane's inhibition function into a batch and a chemostat balance. At his constants inhibition delays the batch 5.26-fold, a lag or a slower exponential phase depending on the definition, and leaves the chemostat with a sterile feed with two stable states, operation and washout, between 1.24 and 3.51 h of residence time. The page also computes the feed biomass that removes the second state, and a pymrm plug-flow fermenter with a seeded feed."
 # categories: [sec:J, struct:S1, tier:T0, data:tier1, phase:liquid]
 # date: 2026-08-14
 # ---
@@ -26,43 +26,37 @@
 #
 # **Catalog ID:** `J4.2` · **Structures:** `S1` · **Tier:** T0
 #
+# Substrate that feeds microorganisms can also inhibit their growth. **In Andrews'
+# model (1968) such inhibition only delays a batch culture, but it can make a
+# chemostat with a sterile feed wash out for good.** At his constants the batch takes
+# 5.26 times as long to reach 5 g/l of biomass as without inhibition; the tangent to
+# `ln X` at the peak growth rate calls 94 % of that delay lag, the tangent at the start
+# calls none of it lag, and the specific growth rate stays within a tenth of its
+# starting value for 76 % of the run. At his feed the chemostat has two stable states, operation
+# and washout, at residence times between 1.24 and 3.51 h, and Andrews' 3 h lies inside
+# that window. A start-up at 3 h, from a reactor without substrate, fails with less
+# than 0.184 g/l of biomass.
+#
 # ## Background
 #
-# The source is on disk and was read in full, at its native resolution:
+# The source was read in full, at its native resolution of 300 ppi:
 #
 # > **Andrews, J. F.**, *A Mathematical Model for the Continuous Culture of
 # > Microorganisms Utilizing Inhibitory Substrates*, **Biotechnology and
 # > Bioengineering 10**(6), 707-723 (1968), doi:`10.1002/bit.260100602`.
 #
-# Identity confirmed from the document's own first page: the masthead
-# *"BIOTECHNOLOGY AND BIOENGINEERING / VOL. X, PAGES 707-723 (1968)"*, the title,
-# the by-line *"JOHN F. ANDREWS, Environmental Systems Engineering, Clemson
-# University, Clemson, South Carolina 29631"* and the Summary, read on a 300 ppi
-# render. `pdfimages -list` reports every page of the file as CCITT-G4 bilevel at
-# 300 ppi native, so rendering higher would be interpolation. All seventeen pages
-# were read at that resolution and every numeral quoted here was re-read on a crop
-# enlarged to digit scale.
+# **The paper prints no table.** It prints **ten figures**, and **every parameter
+# set is typeset inside a figure legend**. Reading a typeset legend is
+# transcription, not digitising.
 #
-# **The paper prints no table.** A case-insensitive search of the extracted text
-# layer for `table` finds the word only inside *"unstable"*. There is no ruled
-# block, no column head and no `Table N` caption anywhere. What the paper prints is
-# **ten figures**, and **every parameter set is typeset inside a figure legend**.
-# Reading a typeset legend is transcription, not digitising.
-#
-# **Nothing on this page is digitised.** No curve was traced, no marker detected,
-# no axis calibrated. The page therefore **does not establish empirical adequacy
-# against Andrews' plotted results**: where he prints a number in running text it
-# is reproduced, and where a claim lives only in a plotted curve it is out of
-# scope and is left there.
-#
-# Two things read *inside* figures are on the transcription side of that line, and
-# both are named where they are used. Fig. 7 carries a typeset **annotation**,
-# `S_i ADDED IN INCREMENTS OF 2.0 GM/L`, which is text; it settles a sentence of
-# Andrews' running prose and it is in the CSV. And section 6 notes that both of
-# Fig. 9's $S_1$ curves **start at the origin**, which corroborates an initial
-# condition Andrews never prints. No axis was calibrated, no point was extracted,
-# **no number on this page comes from it**, and the effect of the assumption it
-# corroborates is reported anyway.
+# **Nothing on this page is digitised.** No curve was traced and no axis
+# calibrated, so the page **does not establish empirical adequacy against Andrews'
+# plotted results**. Four things are read by eye *inside* figures, and each is named
+# where it is used: Fig. 7's typeset **annotation**,
+# `S_i ADDED IN INCREMENTS OF 2.0 GM/L`, which is text and is in the CSV; the hour
+# at which the $K_i$ = 2 g/l curve of Figs. 5 to 7 reaches the top of the plot; and
+# the points where the curves of Figs. 9 and 10 start. None of them enters a
+# computation.
 #
 # ### The one sentence this page is about
 #
@@ -86,7 +80,9 @@
 # assuming that there is no lag phase, organism death, endogenous respiration,
 # substrate used for maintenance energy, or inhibition by products."* Whatever lag
 # appears is produced by the kinetics, and can be measured against a
-# no-inhibition control.
+# no-inhibition control. How much of the delay is *lag* depends on the definition,
+# and the paper gives none: its "lag" is the flat start of a linear plot of $X$
+# (Fig. 5).
 #
 # **The continuous claim is analytic and needs no figure.** It is a statement about
 # how many steady states the chemostat has and which of them are stable, and both
@@ -102,20 +98,13 @@
 # | `froment_inhibition` | `r = r_m C_A / (K_S + C_A + C_A^2/K_i)` | *"OUT OF SCOPE - belongs to J4.2 (Andrews/Haldane); transcribed only so the scope boundary is checkable"* |
 # | `rawlings_substrate_inhibition` | `mu = mu_m S / (K_s + S + K_1 S^2)` | *"OUT OF SCOPE - J4.2"* |
 #
-# This page **loads that CSV** rather than retyping either row, proves that both
-# are the same function as Andrews' eq. (1), and prints every quantity it shares
-# with J4.1 from J4.1's own rows. What J4.1 established about those rows, and
-# whether it affects this page, is in *The data*.
+# This page **loads that CSV** rather than retyping either row and proves that both
+# are the same function as Andrews' eq. (1). What J4.1 established about the rows is
+# in *The data*.
 #
-# J4.1 recorded that Rawlings & Ekerdt cite their five growth laws to two
-# textbooks, *"not to Blackman, Tessier, Moser or Contois personally, and nothing
-# here is attributed to those four"*. Andrews' reference list carries the primary citations for
-# three of those four: Moser (Carnegie Inst. of Washington, 1958), **Teissier**
-# (*Ann. Physiol. Physicochim. Biol.* **12**, 527, 1936; Rawlings spells the law
-# "Tessier", and neither spelling is repaired here) and Contois (*J. Gen.
-# Microbiol.* **21**, 40, 1959). They are transcribed into this page's CSV for
-# whoever builds those cases; **none of them is on disk and none was consulted**,
-# and nothing on this page is attributed to any of them.
+# Andrews' reference list also carries the primary citations for Moser (1958),
+# Teissier (1936) and Contois (1959), whose laws J4.1 has from textbooks. They are
+# transcribed into this page's CSV; **none of them was consulted**.
 #
 # ### What is *not* claimed here
 #
@@ -123,15 +112,12 @@
 #   *"The solutions presented in this paper were obtained using PACTOLUS on the
 #   IBM 360 computer."* Reproducing them is **reproduction**, not validation, and
 #   the two stated times he quotes were read off his own plotted curves (*"It can
-#   be seen that only 12.5 hr are required..."*), so they carry his reading
-#   precision, not his solver's.
-# - **The paper contains no experimental data.** The only measurements it refers
-#   to are other people's, in prose and without numbers. So this page fits
-#   nothing, and no number on it is a goodness of fit.
+#   be seen that only 12.5 hr are required..."*), so they are his plotted output,
+#   rounded.
 # - **Haldane (1930), Dixon & Webb (1964), Monod (1942), Moser (1958), Teissier
 #   (1936), Contois (1959), Koga & Humphrey (1967) and Brennan's PACTOLUS report
-#   are cited by Andrews and are not on disk.** None was consulted. Nothing is
-#   attributed to any of them beyond what Andrews prints.
+#   are cited by Andrews and none was consulted.** Nothing is attributed to any of
+#   them beyond what Andrews prints.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -205,9 +191,8 @@ def pct(x, d=4):
 #
 # $$\mu = \hat\mu\left[\frac{S}{S^2/K_i + S + K_s}\right] \tag{6}$$
 #
-# These are the same function. They are **not** the same numerically at $S = 0$,
-# which is where every batch and every startup simulation in the paper begins, and
-# eq. (6) is the one that is finite there.
+# These are the same function. Eq. (1) divides by $S$ and eq. (6) does not, which
+# matters at $S = 0$, where the start-up run of Fig. 9 begins.
 #
 # **The maximum attainable rate and where it sits**, eqs. (2) and (3), book p. 709,
 # obtained by Andrews *"by setting the first derivative of eq. (1) equal to zero"*:
@@ -258,14 +243,9 @@ def pct(x, d=4):
 # page writes $X_1 = Y(S_0 - S_1)$. The text layer of this scan turns `X_1` into
 # `XI`, so the text layer could never have shown it.
 #
-# **One nuance on that defect.** On book p. 719 Andrews writes *"two different
-# values of initial organism concentration $(X_1)$"* and three lines later *"The
-# process fails when $X_i = 0.10$ g/l"*: both symbols for the inoculum, on one
-# page, read at digit scale (the first subscript an upright `1`, the second a
-# dotted italic `i`). The quantity eq. (10) defines is the *effluent*
-# concentration whatever he calls the inoculum, so the finding stands, but it
-# rests on the symbol list and eq. (7), not on a convention the paper keeps
-# perfectly.
+# **One nuance on that defect.** The paper does not keep the convention perfectly:
+# p. 719 uses both $X_1$ and $X_i$ for the inoculum, and Fig. 10 labels its reactor
+# curves $X_i$ and $S_i$. The finding rests on the symbol list and eq. (7).
 #
 # **eq. (11) is exactly $1/\hat\mu_m$.** Not stated in the paper. It is the
 # residence time at which the discriminant of eq. (9) vanishes and the two steady
@@ -285,8 +265,8 @@ def pct(x, d=4):
 # so the definitions are exact only as $K_s/K_i \to 0$, and they have **no
 # solution at all** unless $K_i \ge 4K_s$, which is exactly the condition under
 # which his own eq. (2) gives $\hat\mu_m \ge \hat\mu/2$. How far out they are
-# depends on which of his three printed $K_i$ you take, and the parameter cell
-# below prints all three. This is **not** filed as a printed defect: it is an
+# depends on $K_i$, and the parameter cell below prints it for the $K_i$ of
+# Figs. 6-10, 4 and 1. This is **not** filed as a printed defect: it is an
 # approximation, not a misprint, and the nearest thing in the paper to a
 # qualification is on the same page, *"even when $K_s$ and $K_i$ are well
 # separated there is a considerable reduction in the maximum specific growth rate
@@ -314,65 +294,52 @@ for _k in ("eq1", "eq6", "eq2", "eq3", "eq9", "eq10", "eq11"):
 #
 # **Every constant used on this page is printed by Andrews, in a typeset figure
 # legend or in running text.** Nothing is fitted, nothing is inferred, nothing is
-# read off a curve. The legends were read at digit scale on 300 ppi crops; three
-# of the pages carrying them (Figs. 4, 7, 9) are landscape in the file and
-# `pdftoppm` returns them rotated, so those crops were rotated back before
-# reading. The cell below holds them in one dictionary `P0` that every function
+# read off a curve. The cell below holds them in one dictionary `P0` that every function
 # takes, and prints them with the legends they come from.
 #
 # **The `GM/L` on the yield in two legends (Figs. 4 and 7) is a printed defect,
 # reported and not repaired.** $Y$ is defined on book p. 711 as *"yield
 # coefficient, mass organisms produced/mass substrate utilized"*, i.e.
-# dimensionless, and eq. (5) requires it so: $dS/dt$ and $dX/dt$ have the same
-# units, so $Y$ cannot carry any. The constraint that decides it is that printed
-# definition together with the dimensions of eq. (5), not the count of legends
-# that print `GM/GM`. **The numeral is not in question, only the unit.**
+# dimensionless, and eq. (5) requires it so. **The numeral is not in question, only
+# the unit.**
 #
 # **$X_0 = 0$ throughout, and that is this page's assumption, not Andrews'.** He
 # defines $X_0$ in eq. (7) and never gives it a value: a full-text search of the
 # extracted layer for `X0`, `X 0` and `influent`, plus a read of all seventeen
 # renders, finds no numeral for it and no legend carrying it. Sterile feed is the
-# only reading under which his Fig. 8-10 experiments make sense, because washout
-# is impossible when $X_0 > 0$. Section 7 computes what a non-zero $X_0$ does,
-# labelled as an extension.
+# simplest reading of his Fig. 8-10 experiments, in which the organisms wash out;
+# a small enough seed gives the same outcomes. Section 7 computes what a non-zero
+# $X_0$ does, labelled as an extension.
 #
 # **Two initial conditions are not printed either**, and the page says which
-# assumption it makes and how much the answer depends on it:
+# assumption it makes:
 #
 # - **Fig. 9's $S_1(0)$.** Andrews says only that *"at time 0+ the reactor is
 #   abruptly converted from a batch reactor to a continuous-flow reactor"*. The
 #   page takes $S_1(0) = 0$, a batch that has finished, and reports the
 #   threshold's sensitivity over a sampled range of $S_1(0)$.
 # - **Fig. 10's initial state.** The page takes the stable steady state at
-#   Andrews' $S_0$ and $\theta$, the only state from which *"during
-#   continuous-flow operation"* makes sense.
+#   Andrews' $S_0$ and $\theta$, and does not vary it. His curves start there, at
+#   $X$ = 2.5 g/l and $S$ close to 0.
 #
 # **One sentence with three literal readings, settled by Andrews' own figure.**
 # Book p. 715 describes the acclimation procedure as *"a substrate concentration
 # of 2.0 g/l with the substrate concentration being increased in 2.0 g/l steps
-# after reduction in each case to 0.02 g/l"*. In isolation that supports three
-# readings: **reset** the substrate to 2.0 each cycle, **increment** it by 2.0
-# from the 0.02 g/l left at the end of the previous cycle, or step the *initial*
-# concentration up a **ladder** 2.0, 4.0, 6.0 g/l. They are not equivalent, and
-# section 2 prices all three. The typeset annotation inside Fig. 7, the figure
-# the p. 715 sentence is about, reads
+# after reduction in each case to 0.02 g/l"*: **reset** the substrate to 2.0 each
+# cycle, **increment** it by 2.0 from the 0.02 g/l left, or step the *initial*
+# concentration up a **ladder** 2.0, 4.0, 6.0 g/l. The annotation inside Fig. 7 reads
 #
 # > `REPEATED ORGANISM SEPARATION & DILUTION. S_i ADDED IN INCREMENTS OF 2.0 GM/L`
 #
-# read at digit scale on a 300 ppi crop of the rotated landscape page and
-# transcribed into `data/andrews1968-printed-model.csv` as `fig7_annotation`.
-# *Added in increments of 2.0* is the increment reading: each cycle adds 2.0 g/l
-# of substrate to what is left. The ladder reading would add 2.0, then 4.0, then
-# 6.0, not *increments of 2.0*, and is excluded. **The increment reading is the
-# one reported**; the reset reading is kept and priced as the near neighbour it
-# is, and the ladder reading is reported as the one the annotation rules out.
+# (CSV row `fig7_annotation`), which is the increment reading. **That is the one
+# reported**; section 2 prices the other two.
 
 # %%
 # ------------------------------------------------- Andrews' printed constants
 P0 = dict(
     muh=1.0,      # muhat, HR^-1     Figs. 1, 4-10 legends
     Ks=0.03,      # K_s,   GM/L      Figs. 1, 4-10 legends
-    Ki=2.0,       # K_i,   GM/L      Figs. 6-10 legends
+    Ki=2.0,       # K_i,   GM/L      Figs. 6-10 legends (a curve of 1, 4, 5)
     Y=0.5,        # Y,     GM/GM     Figs. 5, 6, 8, 9, 10 legends (GM/L in 4 and 7)
     theta=3.0,    # theta, HRS       Figs. 8, 9, 10 legends
     S0=5.0,       # S_0,   GM/L      Figs. 8, 9, 10 legends
@@ -384,7 +351,7 @@ MU_HAT, K_S, K_I, YIELD = P0["muh"], P0["Ks"], P0["Ki"], P0["Y"]
 THETA, S_FEED, S_INIT, X_INIT = P0["theta"], P0["S0"], P0["Si"], P0["Xi"]
 X_TARGET = 5.0                  # g/l, the biomass of Andrews' p. 715 sentence
 T_DIRECT_PRINTED, T_SEED_PRINTED = 36.0, 12.5   # hr, p. 715, his readings of Fig. 7
-KI_FIG4, KI_FIG1 = 1.0, 0.50    # GM/L, the other two K_i he prints (Figs. 4, 1)
+KI_FIG4, KI_FIG1 = 1.0, 0.50    # GM/L, two smaller K_i he prints (Figs. 4, 1)
 
 
 def with_(**kw):
@@ -394,7 +361,7 @@ def with_(**kw):
 
 _rows = [("$\\hat\\mu$", MU_HAT, "HR$^{-1}$", "Figs. 1, 4-10"),
          ("$K_s$", K_S, "GM/L", "Figs. 1, 4-10"),
-         ("$K_i$", K_I, "GM/L", "Figs. 6-10 (also {:g} in Fig. 4, {:.2f} in Fig. 1)"
+         ("$K_i$", K_I, "GM/L", "Figs. 6-10, and a curve of 1, 4, 5 (also {:g} in Fig. 4, {:.2f} in Fig. 1)"
           .format(KI_FIG4, KI_FIG1)),
          ("$Y$", YIELD, "GM/GM (GM/L in Figs. 4, 7)", "Figs. 4-10"),
          ("$\\theta$", THETA, "HRS", "Figs. 8, 9, 10"),
@@ -488,15 +455,15 @@ display(Markdown(
     f"both agree with the root of the analytic $d\\mu/dS$ to within "
     f"{max(INH['eq2_vs_rootfound_max_rel'], INH['eq3_vs_rootfound_argmax_rel']):.0e} relative "
     f"(bound 1e-12), and eq. (11) gives $\\theta_w$ = {THETA_W:.6f} h, equal to $1/\\hat\\mu_m$. "
-    "The half-rate roots of eq. (1) at Andrews' three printed $K_i$:\n\n"
+    "The half-rate roots of eq. (1) at the $K_i$ of his Figs. 6-10, 4 and 1:\n\n"
     "| $K_i$ (g/l) | where | low root (g/l) | high root (g/l) | low vs $K_s$ | high vs $K_i$ |\n"
     "|---|---|---|---|---|---|\n" + _tab +
-    f"\n\nThe approximation is mildest at the $K_i$ this page uses; at his Fig. 1 the "
+    f"\n\nThe approximation is better at larger $K_i$ (his Fig. 5 goes to 10 g/l); at his Fig. 1 the "
     f"$K_s$ error is {INH['Ks_definition_rel_error_Ki0p5']/INH['Ks_definition_rel_error']:.1f} "
-    f"times larger, so quoting only the mildest row would understate it. The definitions "
+    f"times larger than at the $K_i$ this page uses. The definitions "
     f"have a solution only for $K_i \\ge 4K_s$ = {INH['Ki_min_for_half_rate_defs_g_per_l']:g} g/l."))
 
-# eq. (1) at S = 0 is the reason Andrews rewrote it as eq. (6)
+# eq. (1) divides by S, eq. (6) does not
 _Sg = np.geomspace(1e-6, 100, 4001)
 print(f"eq.(1) at S=0 : {float(mu_eq1(0.0, P0))!r}      eq.(6) at S=0 : {float(mu(0.0, P0))!r}")
 print(f"eq.(1) vs eq.(6), max |rel| over S in [1e-6, 100]: "
@@ -505,13 +472,11 @@ print(f"eq.(1) vs eq.(6), max |rel| over S in [1e-6, 100]: "
 # %% [markdown]
 # ## The data
 #
-# **There are no data.** Andrews reports no measurement of any kind; the only
-# experimental work he refers to is other people's, in prose and without numbers
-# (Boon and Laudelout on *Nitrobacter winogradskyi*, p. 708). So this page fits
-# nothing and no number on it is a goodness of fit. What it has instead is
-# **Andrews' own printed constants, his two stated numerical results and the six
-# stated outcomes of his three continuous-culture experiments**, and the question
-# is whether those stated results follow from his stated model.
+# **There are no measurements.** The only experimental work Andrews refers to is
+# other people's, in prose and without numbers (Boon and Laudelout on *Nitrobacter
+# winogradskyi*, p. 708). The page uses **his printed constants, his two stated
+# batch times and the six outcomes of his Figs. 8 to 10**, and asks whether those
+# results follow from his stated model.
 #
 # `data/andrews1968-printed-model.csv` is the transcription: every equation, every
 # figure-legend parameter set and every claim this page uses, verbatim, with the
@@ -530,11 +495,9 @@ print(f"eq.(1) vs eq.(6), max |rel| over S in [1e-6, 100]: "
 # | J4.1's finding | affects this page? |
 # |---|---|
 # | `froment_inhibition` and `rawlings_substrate_inhibition` are flagged **"OUT OF SCOPE"** for J4.2, transcribed only so the scope boundary is checkable, and J4.1 does not evaluate them | **Yes, directly**: they are the two rows this page picks up. It evaluates them and proves both equal Andrews' eq. (1). |
-# | Froment's born-digital text layer loses operators in equations to Private-Use-Area glyphs (`U+F02D`, `U+F03D`, `U+F02B`), so J4.1 read its equations on renders | **No** for Andrews, a bilevel scan read on renders; it is why `froment_inhibition` can be trusted. |
 # | `froment_rm_definition`: *"r_m is the maximum specific rate of biomass growth"* | **Yes, and it is a trap.** That definition belongs to Froment's Monod eq. (1.5.2-1). Carried across to his inhibition eq. (1.5.2-4) it is false: the maximum of that function is $r_m/(1 + 2\sqrt{K_S/K_i})$, Andrews' eq. (2). The cell below quantifies the gap. |
 # | `froment_asymptote` says the inhibition form *"exhibits a maximum"* and is flagged *"the quantitative treatment is J4.2's"* | **Yes**: Froment states the maximum exists and prints no formula for it. Andrews' eq. (2) is that formula. |
 # | `rawlings_steady_states` and `rawlings_Dc` are Rawlings & Ekerdt's Monod chemostat, reproduced on J4.1 | **Yes**: section 5 evaluates both at Andrews' constants, from the rows, as the Monod comparison. |
-# | J4.1's Levenspiel batch table has a flagged row 4 and a printed-cell defect | **No**: this page uses none of Levenspiel's rows. |
 #
 # **Nothing that is a row in either CSV is retyped on this page**: every
 # borrowed equation is printed from the row it is in.
@@ -603,8 +566,8 @@ display(Markdown(
 #    + `construct_div` (`nu=0`, Cartesian) + `NumJac((n, 2))` + `newton`, assembled
 #    once. The inlet is a Dirichlet feed; the outlet is convection only, so it is
 #    `{"outflow": True}` (the face carries the last cell's value), and the outlet is
-#    read with `compute_boundary_values` under the same bc. It answers a question
-#    Andrews raises and does not settle.
+#    read with `compute_boundary_values` under the same bc. It is the spatial
+#    counterpart of route 1.
 #
 # Every `newton` call uses a step tolerance of `NEWTON_TOL` with
 # `stagnation=True` and raises unless it reports success; every root on the page
@@ -632,13 +595,13 @@ print("PlugFlowFermenter  : construct_convflux_upwind + construct_div(nu=0)"
 # %% [markdown]
 # ## Results
 #
-# ### 1. The batch claim: it is a lag, and here is how much of one
+# ### 1. The batch claim: a delay, and how much of it is lag
 #
 # Andrews' model has **no lag phase in it**. Any lag is produced by the kinetics,
 # so the claim can be tested against a no-inhibition control run at the same
 # $\hat\mu$, $K_s$, $Y$, $S_i$ and $X_i$ (the control is $K_i = 10^{12}$ g/l).
 #
-# The lag is defined the standard way and **computed in closed form, not sampled**:
+# One standard measure of lag is used, **computed in closed form, not sampled**:
 # the specific growth rate along a batch run is $\mu(S(t))$, its maximum over the
 # run is $\hat\mu_m$ (eq. 2) reached where $S = S_m$ (eq. 3), and the lag is the
 # intercept of the tangent to $\ln X$ at that point,
@@ -648,16 +611,33 @@ print("PlugFlowFermenter  : construct_convflux_upwind + construct_div(nu=0)"
 # with $t(S_m)$ from the closed form. Total time then splits exactly into
 # $t_f = \lambda + \hat\mu_m^{-1}\ln(X_f/X_i) + R$, where $R$ is the deceleration
 # after the peak. Under Monod the trajectory starts at its steepest point, so
-# **$\lambda = 0$ identically**, which is the content of Andrews' claim: inhibition
-# creates a lag where there was none. The split is piecewise in $K_i$ (the
+# **$\lambda = 0$ identically** by this definition. The split is piecewise in $K_i$ (the
 # steepest point is the start of the run once $S_m \ge S_i$, i.e. for
 # $K_i \ge S_i^2/K_s$), and both branches are evaluated below.
 #
-# Two things about that split invite a misreading, and the cell states both: the
-# peak rate is not the culture's rate, and the lag share is a partition only near
-# Andrews' own target biomass.
+# The tangent at the *start* of the run is an equally exact line, and by it the lag
+# is zero for every $K_i$. The cell prints both, how long the growth rate stays near
+# its starting value, and two limits of the peak-rate split: the peak rate is not
+# the culture's rate, and the share is a partition only near Andrews' own target
+# biomass.
 
 # %%
+def near_start_rate(P, band=0.10):
+    """The specific growth rate at t = 0 and the share of the run it stays within the band.
+
+    Under inhibition mu leaves the band upwards, on the falling limb; otherwise
+    downwards, on the rising limb.
+    """
+    m0, a = float(mu(P["Si"], P)), P["Si"] + P["Xi"]/P["Y"]
+    Sm = np.sqrt(P["Ks"]*P["Ki"])
+    up = Sm < P["Si"] and float(mu(Sm, P)) > (1 + band)*m0
+    lo, hi, level = (Sm, P["Si"], (1 + band)*m0) if up else (1e-14, min(Sm, P["Si"]), (1 - band)*m0)
+    S_out = one_root(lambda s: float(mu(s, P)) - level, lo, hi, "end of the start-rate band")
+    t_out = t_batch(P["Xi"], P["Y"]*(a - S_out), P["Si"], P)
+    return dict(batch_start_growth_rate_per_h=m0, t_near_start=t_out,
+                batch_near_start_rate_fraction=t_out/t_batch(P["Xi"], X_TARGET, P["Si"], P))
+
+
 def batch_study(P, tangent="peak"):
     """The batch claim at the constants P: lag split, and what the peak rate does not say.
 
@@ -682,7 +662,9 @@ def batch_study(P, tangent="peak"):
                peak_growth_rate_drop_rel=run["mu_max"]/base["mu_max"] - 1,
                batch_realised_mean_growth_drop_rel=mean_run/mean_base - 1,
                branch_switch_Ki_g_per_l=P["Si"]**2/P["Ks"],
-               peak_time_fraction=peak["t_peak"]/peak["t_f"])
+               peak_time_fraction=peak["t_peak"]/peak["t_f"],
+               start_share=lag_share(P, tangent="start"))
+    out.update(near_start_rate(P))
     # how long the run spends above half its peak rate: the substrates where
     # mu = mu_max/2 on the trajectory S in (0, S_i], then the closed form between them
     a = P["Si"] + P["Xi"]/P["Y"]
@@ -728,8 +710,10 @@ for _k in ("lag_share_of_delay_Ki2", "lag_expo_share_Ki2", "lag_share_of_delay_K
            "lag_share_of_delay_Ki10", "lag_share_of_delay_at_Xf1",
            "lag_share_of_delay_at_Xf0p5", "peak_growth_rate_drop_rel",
            "batch_realised_mean_growth_drop_rel", "peak_time_fraction",
-           "above_half_peak_fraction", "lag_biomass_fold_rise"):
+           "above_half_peak_fraction", "lag_biomass_fold_rise",
+           "batch_near_start_rate_fraction"):
     claims.value(_k, BAT[_k])
+claims.value("batch_start_growth_rate_per_h", BAT["batch_start_growth_rate_per_h"], unit="1/h")
 claims.value("branch_switch_Ki_g_per_l", KI_SWITCH, unit="g/l")
 claims.exact("lag_share_monotone_in_Ki",
              bool(BAT["lag_share_of_delay_Ki10"] < BAT["lag_share_of_delay_Ki5"]
@@ -742,14 +726,25 @@ display(Markdown(
     f"$X_i$ = {X_INIT:g} g/l, the time to reach {X_TARGET:g} g/l of biomass goes from "
     f"{_b['t_f']:.6f} h to {_r['t_f']:.6f} h, a factor of "
     f"**{BAT['batch_time_ratio_vs_no_inhibition']:.4f}**. Of that {BAT['dtf']:.6f} h increase, "
-    f"**{100*BAT['lag_share_of_delay_Ki2']:.2f} % is lag**, "
+    f"**{100*BAT['lag_share_of_delay_Ki2']:.2f} % is lag by the tangent at the peak rate**, "
     f"{100*BAT['lag_expo_share_Ki2']:.2f} % is the slower exponential phase and "
-    f"{100*BAT['lag_tail_share_Ki2']:.2f} % is the tail. Andrews' word *primary* is right, "
+    f"{100*BAT['lag_tail_share_Ki2']:.2f} % is the tail. By this definition Andrews' word "
+    f"*primary* is right, "
     f"and the share is monotone in inhibition strength: "
     f"{100*BAT['lag_share_of_delay_Ki10']:.2f} % at $K_i$ = 10, "
     f"{100*BAT['lag_share_of_delay_Ki5']:.2f} % at 5, "
     f"{100*BAT['lag_share_of_delay_Ki2']:.2f} % at {K_I:g}. The branch switch is at "
     f"$K_i = S_i^2/K_s$ = {KI_SWITCH:.4f} g/l.\n\n"
+    f"**By the tangent at the start there is no lag at all**: the exponential phase then takes "
+    f"{100*BAT['start_share']['expo']:.2f} % of the increase and the tail "
+    f"{100*BAT['start_share']['tail']:.2f} %. The culture grows from $t = 0$, at "
+    f"{BAT['batch_start_growth_rate_per_h']:.4f} h$^{{-1}}$ against "
+    f"{BAT['base']['mu_max']:.4f} without inhibition, and stays within 10 % of that rate for "
+    f"{BAT['t_near_start']:.2f} h, **{100*BAT['batch_near_start_rate_fraction']:.1f} % of the run**: "
+    f"a flat start on a linear plot of $X$, close to a straight line on a plot of $\\ln X$. "
+    f"A larger inoculum shortens the peak-tangent lag, as Andrews says of his Fig. 6: "
+    + ", ".join(f"{lag_split(with_(Xi=x))['lag']:.1f} h at $X_i$ = {x:g}" for x in (0.005, 0.025, 0.125))
+    + " g/l.\n\n"
     f"**The peak rate is not the culture's rate.** The peak specific growth rate falls only "
     f"from {_b['mu_max']:.6f} to {_r['mu_max']:.6f} h$^{{-1}}$, "
     f"**{pct(BAT['peak_growth_rate_drop_rel'], 2)}**, but the run barely visits the peak: it "
@@ -780,8 +775,11 @@ display(Markdown(
 # > if the original innoculum was exposed to the full 10 g/l of substrate at the
 # > beginning."*
 #
-# *"It can be seen"* means he read both off his own Fig. 7, so they carry his
-# reading precision, and reproducing them is reproduction rather than validation.
+# *"It can be seen"* means he read both off his own Fig. 7: they are his plotted
+# output, rounded, and reproducing them is reproduction rather than validation. His
+# $K_i$ = 2 g/l curve in Figs. 5 to 7 itself reaches the top of the plot, 5 g/l, at
+# about 36 h, so most of the difference from the closed form is in the curve, not in
+# the reading; its cause is not established.
 # The direct case is $X$ from $X_i$ to the target at $S_i$; the acclimation
 # procedure starts at 2.0 g/l of substrate, runs down to 0.02 g/l, adds more and
 # repeats, under each of the three readings of the sentence.
@@ -865,9 +863,12 @@ display(Markdown(
 # so $\det J$ has the sign of $\mu'(S^*)$ **exactly**. The lower root sits on the
 # rising limb, $\mu' > 0$, so $\det > 0$ and $\operatorname{tr} < 0$: stable. The
 # upper root sits on the falling limb, $\mu' < 0$, so $\det < 0$: a saddle,
-# whatever the constants. That is Andrews' *"the higher substrate concentration can
-# represent an unstable situation in continuous culture"*, with "can" replaced by
-# "must".
+# whatever the constants. That is Andrews' statement on p. 713 that the higher
+# substrate concentration represents *"an unstable situation in continuous
+# culture"*, which he demonstrates by simulation in Fig. 8. The argument is a
+# textbook one: Rawlings & Ekerdt set it as Exercise 10.9 (pp. 615-616), with the
+# same Jacobian as a hint, and refer to Yano and Koga (*Biotechnol. Bioeng.* **11**,
+# 139, 1969), which was not consulted here.
 #
 # **And washout is stable.** Its eigenvalues are $\mu(S_0) - 1/\theta$ and
 # $-1/\theta$. So the reactor is **bistable**: two attractors separated by the
@@ -883,10 +884,15 @@ display(Markdown(
 #   steady state at all: eq. (9)'s discriminant is negative. This is Andrews'
 #   eq. (11), and it contains no $S_0$.
 # - **The transcritical crossing.** Washout is stable exactly when
-#   $\mu(S_0) < 1/\theta$, i.e. $\theta < 1/\mu(S_0)$. Above that the upper root
+#   $\mu(S_0) < 1/\theta$, i.e. $\theta < 1/\mu(S_0)$. Above that, for a feed with
+#   $S_0 > S_m$, the upper root
 #   exceeds $S_0$, is no longer reachable, and washout turns unstable. Andrews does
 #   not print this condition. It is the same equation $\mu(S) = 1/\theta$ that gives
 #   eq. (9), evaluated at the feed instead of at the peak.
+#
+# Between the two the chemostat is bistable if $S_0 > S_m$. For a more dilute feed
+# both roots lie above the feed there, only washout exists, and the second
+# condition alone decides.
 #
 # Those two conditions unify Andrews with J4.1. Under Monod, $\mu$ is monotone, so
 # the fold never happens and only the transcritical condition survives,
@@ -1045,9 +1051,11 @@ display(Markdown(
     "invisible in the steady state and decisive in the dynamics."))
 
 # %% [markdown]
-# ### 6. All six of Andrews' stated continuous-culture outcomes, and the thresholds he does not print
+# ### 6. The six outcomes of Andrews' Figs. 8 to 10, and the thresholds he does not print
 #
 # Three separate experiments, each with two stated outcomes, all on book p. 719.
+# (Its remarks on ramped start-up and on the critical step at shorter residence
+# times are not tested here.)
 # Every threshold below is **root-found** with `one_root` over the physical range,
 # never swept, and the trajectory classifier `fate` is **event-based**: it
 # terminates on reaching the operating state or on biomass falling through
@@ -1065,7 +1073,7 @@ display(Markdown(
 # sharing nothing but the right-hand side**: a root-find on the outcome of the
 # initial-value problem, and a backward integration of the saddle's stable
 # manifold down to $S = 0$. Its dependence on the $S_1(0)$ Andrews never prints is
-# reported over the whole sampled range, not a flattering part of it. The
+# reported over the whole sampled range. The
 # assumption $S_1(0) = 0$ is **corroborated by Andrews' own Fig. 9**: on a 300 ppi
 # crop of the rotated landscape page, both of his $S_1$ curves emanate from the
 # origin, while the two $X_1$ curves start at their labelled inocula.
@@ -1199,22 +1207,21 @@ claims.value("andrews_step_margin_rel", STEP_TO/S0_STEP_CRIT - 1)
 claims.value("andrews_ramp_margin_rel", RAMP_T/RAMP_CRIT - 1)
 
 display(Markdown(
-    f"**All six stated outcomes reproduce: {OUT['all_six_stated_outcomes_ok']}.** "
+    f"**The six outcomes of Figs. 8 to 10 reproduce: {OUT['all_six_stated_outcomes_ok']}.** "
     f"The critical inoculum is **{X_CRIT:.7f} g/l**, between his two inocula; route A and "
     f"route B agree to {THR['critical_inoculum_two_routes_rel']:.0e} relative (bound 1e-9). Over "
     f"$S_1(0)$ from {min(S1_SAMPLE):g} to {max(S1_SAMPLE):g} g/l the threshold runs "
     f"{min(THR['sens'].values()):.7f} to {max(THR['sens'].values()):.7f} g/l, a "
     f"**{100*THR['critical_inoculum_S1_init_sensitivity_rel']:.4f} %** spread; over the "
     f"narrower range up to {max(NARROW):g} g/l it would be only "
-    f"{100*THR['critical_inoculum_S1_init_sensitivity_narrow_rel']:.4f} %, and quoting that "
-    f"would be choosing the flattering window.\n\nThe critical step is $S_0$ = "
+    f"{100*THR['critical_inoculum_S1_init_sensitivity_narrow_rel']:.4f} %.\n\nThe critical step is $S_0$ = "
     f"**{S0_STEP_CRIT:.5f} g/l** (two routes within {STEP_TWO_ROUTES:.0e}), so his "
     f"{STEP_TO:g} clears it by {100*(STEP_TO/S0_STEP_CRIT - 1):.1f} %; the critical ramp duration "
     f"is **{RAMP_CRIT:.7f} h**, so **his {RAMP_T:g} hr ramp clears it by only "
     f"{100*(RAMP_T/RAMP_CRIT - 1):.2f} %**."))
 
 # %% [markdown]
-# ### 7. Two extensions: plug flow, and a seeded feed
+# ### 7. Two extensions: plug flow with a seeded feed, and a seeded chemostat
 #
 # Andrews' Discussion, book p. 723: *"Operational changes currently being
 # investigated are (1) organism separation and recycle, (2) multistage operation
@@ -1222,17 +1229,18 @@ display(Markdown(
 # separation in a fixed-film reactor. The general effect of these modifications
 # should be to increase process stability."*
 #
-# The infinite-stage limit of (2) is plug flow, solved here with the pymrm
-# plug-flow fermenter. It is the batch problem in space, so its outlet biomass is
-# a strictly increasing function of $\tau$ for every $X_{\text{feed}} > 0$ (the
-# batch time is strictly increasing in $X_f$ on $(X_i,\, Y a)$, so its inverse
-# exists and is increasing). It is the limit of Andrews' item (2), not item (2): a
-# finite cascade with separate substrate supply is not solved here, and his items
-# (1) and (3) are recycle problems and are untouched.
+# None of these three is solved here. The plug-flow fermenter below takes all its
+# substrate at the inlet, so it is not the limit of (2), where every reactor has its
+# own supply. It is the batch problem in space: for every $X_{\text{feed}} > 0$ the
+# outlet biomass is a strictly increasing function of $\tau$ (the batch time is
+# strictly increasing in $X_f$ on $(X_i,\, Y a)$, so its inverse exists and is
+# increasing), and with a sterile feed it is zero. The chemostat with the same
+# seeded feed is printed beside it.
 #
 # The second extension is this page's too. Andrews defines $X_0$ in eq. (7) and
-# never gives it a value. Seed the feed and washout stops being a steady state, so
-# the fold that creates the bistability must disappear at some finite $X_0$. It is
+# never gives it a value. With any seed the exact washout state is gone, but a
+# low-growth state takes its place, and the hysteresis ends only at the finite $X_0$
+# where that state and the saddle merge. This $X_0$ is
 # found two ways. Counting the steady states on a scan of
 # $G(S) = (S_0 - S)(1 - \theta\mu) - \theta\mu X_0/Y$ and root-finding where the
 # count drops is **grid-limited**: the scan sees the two merging roots only while
@@ -1242,7 +1250,7 @@ display(Markdown(
 # one reported**; the counting route is shown converging onto it.
 
 # %%
-# the plug-flow reactor has no washout: monotone in tau, for a seeded feed
+# plug flow with a seeded feed: one outlet per tau, increasing in tau
 X_PFR = 0.10                         # g/l, feed biomass of the plug-flow comparison
 TAUS = np.array([0.5, 1.0, 2.0, 3.0, 6.0, 12.0, 24.0])
 # 200 cells per hour of residence time, from the batch trajectory as initial guess
@@ -1259,8 +1267,24 @@ for t, o in zip(TAUS, PFR_SWEEP):
     print(f"  tau {t:5.1f} h   outlet S {o[0]:12.8f}   X {o[1]:.8f}")
 print(f"  outlet X increasing in tau before saturation: {PFR_MONOTONE};"
       f" asymptote Y S_f + X_f = {PFR_X_MAX:.4f} g/l")
-print(f"  the CSTR at theta = {THETA:g} h from the same seed:"
-      f" {'recovers' if fate(X_PFR, 0.0, S_FEED, P0) > 0 else 'washes out'}")
+
+
+def same_feed_study(P, X0f=X_PFR, theta2=2.0):
+    """The chemostat at the feed of the plug-flow fermenter, at P's theta and at theta2."""
+    s = seeded_steady_states(X0f, P)
+    s2 = seeded_steady_states(X0f, dict(P, theta=theta2))
+    return dict(states=s, X=[P["Y"]*(P["S0"] - v) + X0f for v in s],
+                chemostat_same_feed_X_g_per_l=P["Y"]*(P["S0"] - s[0]) + X0f,
+                chemostat_same_feed_states_at_2h=len(s2))
+
+
+SAME = same_feed_study(P0)
+if len(SAME["states"]) != 1:
+    raise RuntimeError("the seeded chemostat at Andrews' theta has more than one steady state")
+print(f"  the chemostat with the same feed: {len(SAME['states'])} steady state at {THETA:g} h, X"
+      f" {SAME['X'][0]:.6f} g/l; {SAME['chemostat_same_feed_states_at_2h']} steady states at 2 h")
+claims.value("chemostat_same_feed_X_g_per_l", SAME["chemostat_same_feed_X_g_per_l"], unit="g/l")
+claims.exact("chemostat_same_feed_states_at_2h", SAME["chemostat_same_feed_states_at_2h"])
 
 # what a non-sterile feed does: this page's extension, not Andrews'
 print("\nnon-sterile feed:")
@@ -1292,17 +1316,39 @@ for n, v in FOLD_LADDER.items():
 if not (FOLD_LADDER[1501] > FOLD_LADDER[6001] > FOLD_LADDER[96001]):
     raise RuntimeError("the counting route does not converge onto the double root")
 
+
+
+def seed_study(P, feeds=(10.0, 20.0)):
+    """The seed that ends the hysteresis at richer feeds, and its share of the operating biomass."""
+    out = {}
+    for S0 in feeds:
+        Q = dict(P, S0=S0)
+        x = fold_point(Q)[1]
+        out[f"feed_seed_at_S0_{S0:g}_g_per_l"] = x
+        out[f"feed_seed_share_at_S0_{S0:g}"] = x/(P["Y"]*(S0 - steady_states(Q)[0]))
+    return out
+
+
+SEED = seed_study(P0)
+for _k, _v in SEED.items():
+    claims.value(_k, _v, unit="g/l" if _k.endswith("g_per_l") else None)
 for _k in ("feed_seed_fold_S_g_per_l", "feed_seed_removing_hysteresis_g_per_l",
            "feed_seed_share_of_operating_biomass", "feed_seed_fold_two_routes_rel"):
     claims.value(_k, FOLD[_k])
 display(Markdown(
-    f"**A plug-flow fermenter with the same Haldane kinetics has no bistability**: over "
-    f"{len(TAUS)} residence times from {TAUS[0]:g} to {TAUS[-1]:g} h its outlet biomass "
-    f"increases with $\\tau$, while the chemostat washes out below {X_CRIT:.7f} g/l of "
-    f"inoculum. The reactor that washes out and the reactor that cannot differ only in their "
-    f"mixing.\n\nSeeding the feed removes the fold at **{FOLD['feed_seed_removing_hysteresis_g_per_l']:.7f} "
+    f"**The plug-flow fermenter with this feed has one steady state at each residence time**: "
+    f"over {len(TAUS)} residence times from {TAUS[0]:g} to {TAUS[-1]:g} h its outlet biomass "
+    f"increases with $\\tau$. At the same feed and {THETA:g} h the chemostat has one steady "
+    f"state too, with {SAME['X'][0]:.3f} g/l of biomass against "
+    f"{PFR_SWEEP[TAUS == THETA, 1][0]:.3f} g/l for plug flow; at 2 h it has "
+    f"{SAME['chemostat_same_feed_states_at_2h']}.\n\n"
+    f"Seeding the chemostat's feed removes the fold at $S_0$ = {S_FEED:g} g/l and "
+    f"{THETA:g} h with **{FOLD['feed_seed_removing_hysteresis_g_per_l']:.7f} "
     f"g/l**, **{100*FOLD['feed_seed_share_of_operating_biomass']:.4f} %** of the operating "
-    f"biomass. Refining the counting route's scan drives it onto the double-root value, "
+    f"biomass. A richer feed needs far more: {SEED['feed_seed_at_S0_10_g_per_l']:.3f} g/l "
+    f"({100*SEED['feed_seed_share_at_S0_10']:.0f} %) at 10 g/l and "
+    f"{SEED['feed_seed_at_S0_20_g_per_l']:.2f} g/l "
+    f"({100*SEED['feed_seed_share_at_S0_20']:.0f} %) at 20 g/l, the end of his Fig. 10 step. Refining the counting route's scan drives it onto the double-root value, "
     + ", ".join(f"{v:.1e} at {n} points" for n, v in FOLD_LADDER.items()) + "."))
 
 # %%
@@ -1343,7 +1389,7 @@ ax[1].set_xlim(0, 40)
 ax[1].set_ylim(X_INIT*0.7, 8)
 ax[1].set_xlabel("time, h")
 ax[1].set_ylabel("biomass $X$, g/l")
-ax[1].set_title(f"batch: {BAT['lag_share_of_delay_Ki2']:.1%} of the delay is lag", fontsize=9.5)
+ax[1].set_title(f"batch: {BAT['lag_share_of_delay_Ki2']:.1%} of the delay is lag (peak tangent)", fontsize=9.5)
 ax[1].legend(fontsize=7, loc="lower right")
 
 th = np.linspace(THETA_W*1.0000001, 6.0, 1200)
@@ -1399,20 +1445,15 @@ plt.show()
 # %% [markdown]
 # ## Validation
 #
-# **Ranking.** There is no worked example with printed intermediates and there are
-# no measurements. The two highest available routes are used, and the fourth is
-# refused:
+# There is no worked example with printed intermediates and there are no
+# measurements. What is used is:
 #
 # 1. **Internal identities the paper must satisfy**: eqs. (2), (3), (6) and (11)
 #    re-derived from eq. (1) in sympy with residual exactly zero, eq. (9) checked
 #    against an independent root-find, and the stability of every steady state
-#    established from the sign of $\det J$ rather than from a picture.
+#    from the sign of $\det J$.
 # 2. **Stated numerical results in the text**: the two times of book p. 715, and
-#    the six stated outcomes of the three experiments on book p. 719.
-# 3. **A digitised figure: refused.** Nothing on this page is traced, so **this
-#    page does not establish empirical adequacy against Andrews' plotted
-#    results**. Any claim that lives only in the shape of one of his curves is out
-#    of scope.
+#    the six outcomes of Figs. 8 to 10 stated on book p. 719.
 #
 # **Reproduction, not validation.** Everything in category 2 is Andrews' own
 # PACTOLUS output. Matching it says the equations were transcribed and integrated
@@ -1431,12 +1472,9 @@ plt.show()
 # | chemostat transient | pymrm backward Euler + Richardson | LSODA | discretisation error |
 # | plug-flow outlet | pymrm steady solve + Richardson | batch IVP at $t = \tau$ | discretisation error |
 #
-# **Four of those are second computations and two are transcription checks.**
-# eq. (9) *is* the quadratic the root-find solves, and $1/\mu(S_0)$ *is* eq. (9)
-# evaluated at $S_+ = S_0$, so those two agree to round-off by construction and the
-# only defect they can catch is a mis-transcribed equation; the break table injects
-# exactly that defect into each. The agreements are claims, printed with their
-# bounds in the cells above.
+# **Four of those are second computations and two are transcription checks**, which
+# agree to round-off by construction and can only catch a mis-transcribed equation;
+# the break table injects that defect into each.
 #
 # The last two rows are the refinement studies below. **Both axes that carry error
 # are refined**, the time step of the marcher and the grid of the plug-flow solve,
@@ -1583,11 +1621,9 @@ display(Markdown(
 # cells, which the yield-coupled source enforces in every cell whatever the grid
 # or the kinetics.
 #
-# **Four rows are transcription errors rather than physics errors.** Four claims,
-# eq. (2) and eq. (3) against their root-found values, eq. (9) against its root
-# and the transcritical residence time by its two routes, are zero by algebra
-# when the transcription is right, so mis-transcribing the equation is the only
-# thing that can move them; each has a row that mis-transcribes one term.
+# **Four rows mis-transcribe an equation.** The claims they target (eqs. (2) and (3)
+# against their root-found values, eq. (9) against its root, the transcritical
+# residence time by two routes) are zero by algebra when the transcription is right.
 
 # %%
 _MEMO = {}
@@ -1609,7 +1645,7 @@ def memo(tag, fn):
 def study(name, P=P0, **kw):
     fn = dict(inh=inhibition_study, bat=batch_study, tim=times_study, chem=chemostat_study,
               thr=threshold_study, six=six_outcomes, fold=fold_study, mar=march_study,
-              pfr=pfr_study, t6=tau6_study)[name]
+              pfr=pfr_study, t6=tau6_study, same=same_feed_study, seed=seed_study)[name]
     return memo((name, _key(P), tuple(sorted(kw.items()))), lambda: fn(P, **kw))
 
 
@@ -1659,7 +1695,9 @@ ROWS = [
         **take("inh", INH_K, PM), **take("tim", TIM_K, PM),
         **take("bat", ["batch_time_ratio_vs_no_inhibition", "lag_hours_at_Ki2", "peak_growth_rate_drop_rel",
                        "batch_realised_mean_growth_drop_rel", "peak_time_fraction",
-                       "lag_biomass_fold_rise"], PM),
+                       "lag_biomass_fold_rise", "batch_start_growth_rate_per_h",
+                       "batch_near_start_rate_fraction"], PM),
+        **take("same", ["chemostat_same_feed_states_at_2h"], PM),
         **take("chem", CHEM_K, PM), **take("fold", FOLD_K, PM),
         "critical_inoculum_g_per_l": thresholds(PM)["critical_inoculum_g_per_l"],
         "all_six_stated_outcomes_ok": lambda: study("six", PM)["all_six_stated_outcomes_ok"]}),
@@ -1674,6 +1712,7 @@ ROWS = [
         **take("chem", ["steady_X_lower_g_per_l", "steady_X_upper_g_per_l",
                         "lower_node_fast_eigenvalue_per_h"], PY4),
         "critical_inoculum_g_per_l": thresholds(PY4)["critical_inoculum_g_per_l"],
+        **take("same", ["chemostat_same_feed_X_g_per_l"], PY4),
         **take("fold", ["feed_seed_removing_hysteresis_g_per_l"], PY4)}),
     ("operate at eq. (9)'s printed root", take(
         "chem", ["steady_S_lower_g_per_l", "steady_X_lower_g_per_l", "lower_node_fast_eigenvalue_per_h",
@@ -1686,7 +1725,7 @@ ROWS = [
         **take("chem", ["steady_state_kinds", "andrews_theta_inside_bistable_window",
                         "saddle_positive_eigenvalue_per_h", "steady_S_lower_g_per_l"], PT4),
         "critical_inoculum_g_per_l": thresholds(PT4)["critical_inoculum_g_per_l"],
-        **take("fold", ["feed_seed_removing_hysteresis_g_per_l"], PT4)}),
+        **take("fold", ["feed_seed_removing_hysteresis_g_per_l"], PT4), **take("seed", SEED, PT4)}),
     (f"theta {THETA:g} -> 1.2 h (below theta_w)", {
         **take("six", ["all_six_stated_outcomes_ok", "fig8_direction_ok"], PT12),
         **take("chem", ["steady_S_lower_g_per_l", "andrews_theta_inside_bistable_window"], PT12)}),
@@ -1782,24 +1821,20 @@ print(f"claims no row fails: {missing or 'none'}")
 # %% [markdown]
 # ## What pymrm adds
 #
-# **Not much to the 0-D physics, and something real to the question Andrews leaves
-# open.**
+# **Little to the 0-D physics, and one spatial comparison.**
 #
 # The batch and chemostat balances are two ODEs. pymrm's `NumJac` + `newton`
 # solves them, at first order in the step, and gets the same answer as LSODA;
-# that is a demonstration that the pymrm route is correct, not an improvement on
-# Andrews. The useful piece on the batch side is the closed form, which owes
-# nothing to pymrm either, and the thresholds come from `pymrm.checks.find_roots`
-# scans that refuse a range without exactly one root.
+# that shows the pymrm route is correct, not an improvement on Andrews. The batch
+# closed form owes nothing to pymrm.
 #
 # What pymrm does add is the **spatial** comparison of section 7:
 # `construct_convflux_upwind` + `construct_div` + `NumJac` + `newton`, with an
-# `{"outflow": True}` outlet read through `compute_boundary_values`, solve the
-# plug-flow limit of the *"multistage operation with separate substrate supply"*
-# that Andrews' Discussion lists as work in progress, and that reactor has no
-# bistability. This confirms his prediction **in that limit only**; a finite
-# cascade is not solved here and his other two modifications are untouched. The
-# seeded-feed result is likewise this page's, not Andrews', and needs no pymrm.
+# `{"outflow": True}` outlet read through `compute_boundary_values`, solve a
+# plug-flow fermenter with a seeded feed, which has one steady state at each
+# residence time. It does not test Andrews' prediction for multistage operation,
+# which has a separate substrate supply to each reactor. The seeded chemostat feed is
+# likewise this page's, not Andrews', and needs no pymrm.
 
 # %% [markdown]
 # ### Claims and the prose
@@ -1811,8 +1846,10 @@ print(f"claims no row fails: {missing or 'none'}")
 # bounds.
 
 # %%
-SAYS = {   # README.md, meta.yaml and the models.yaml entry, literal for literal
-    "batch_time_ratio_vs_no_inhibition": ["5.2564"], "lag_share_of_delay_Ki2": ["94.40 %"],
+SAYS = {   # this notebook, README.md, meta.yaml and the models.yaml entry, literal for literal
+    "batch_time_ratio_vs_no_inhibition": ["5.2564", "5.26"],
+    "lag_share_of_delay_Ki2": ["94.40 %", "94 %"],
+    "batch_near_start_rate_fraction": ["75.9 %", "76 %"], "batch_start_growth_rate_per_h": ["0.1666"],
     "lag_expo_share_Ki2": ["5.65 %"], "lag_share_of_delay_Ki10": ["87.78 %"],
     "lag_share_of_delay_Ki5": ["91.25 %"], "peak_growth_rate_drop_rel": ["-19.43 %"],
     "peak_time_fraction": ["99.904 %"], "above_half_peak_fraction": ["1.7490 %"],
@@ -1827,16 +1864,21 @@ SAYS = {   # README.md, meta.yaml and the models.yaml entry, literal for literal
     "saddle_positive_eigenvalue_per_h": ["+0.0561790"],
     "washout_eigenvalue_haldane_per_h": ["-0.0481080"],
     "monod_vs_haldane_S_shift_rel": ["0.3778 %"], "monod_vs_haldane_X_shift_rel": ["-0.0011 %"],
-    "washout_eigenvalue_monod_per_h": ["+0.660702"], "theta_washout_h": ["1.244949"],
-    "theta_transcritical_h": ["3.506000"], "critical_inoculum_g_per_l": ["0.1842466"],
+    "washout_eigenvalue_monod_per_h": ["+0.660702"], "theta_washout_h": ["1.244949", "1.24"],
+    "theta_transcritical_h": ["3.506000", "3.51"],
+    "critical_inoculum_g_per_l": ["0.1842466", "0.184"],
     "critical_inoculum_S1_init_sensitivity_rel": ["5.2120 %"],
     "critical_inoculum_S1_init_sensitivity_narrow_rel": ["0.4071 %"],
     "critical_step_S0_g_per_l": ["17.28760"], "critical_ramp_duration_h": ["0.8720668"],
     "andrews_ramp_margin_rel": ["14.67 %"], "critical_inoculum_two_routes_rel": ["below 1e-9"],
     "critical_step_two_routes_rel": ["below 1e-9"],
-    "feed_seed_removing_hysteresis_g_per_l": ["0.0213935"],
-    "feed_seed_share_of_operating_biomass": ["0.8583 %"],
+    "feed_seed_removing_hysteresis_g_per_l": ["0.0213935", "0.0214"],
+    "feed_seed_share_of_operating_biomass": ["0.8583 %", "0.86 %"],
     "feed_seed_fold_two_routes_rel": ["1.2e-9"],
+    "feed_seed_at_S0_10_g_per_l": ["0.752"], "feed_seed_share_at_S0_10": ["15 %"],
+    "feed_seed_at_S0_20_g_per_l": ["5.34"], "feed_seed_share_at_S0_20": ["53 %"],
+    "chemostat_same_feed_X_g_per_l": ["2.593"], "chemostat_same_feed_states_at_2h": ["3"],
+    "pfr_outlet_X_at_tau3_ncell800_g_per_l": ["0.239"],
     "pymrm_march_time_step_order": ["at least 0.95", "at most 1.05"],
     "pfr_outlet_grid_order": ["at least 0.95", "at most 1.05"],
     "pfr_outlet_X_at_tau6_richardson_g_per_l": ["0.6076461"],
@@ -1858,7 +1900,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **Read $K_s$ and $K_i$ as the constants of eq. (1), not as the half-rate
 # concentrations they are named for.** They coincide only as $K_s/K_i \to 0$, and
 # how far out they are depends on the constants (the table in *Parameters*): quote
-# the error at *your* $K_i$, not at the mildest one. The naming has no meaning at
+# the error at *your* $K_i$. The naming has no meaning at
 # all unless $K_i \ge 4K_s$. If you are fitting the function, fit $\hat\mu$, $K_s$,
 # $K_i$; if you are reporting it, report $\hat\mu_m$ and $S_m$ from eqs. (2)-(3)
 # as well, because $\hat\mu$ alone is not a rate anything ever achieves.
@@ -1869,13 +1911,15 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # $r_m/(1 + 2\sqrt{K_S/K_i})$.
 #
 # **Use eq. (6)'s form, $\hat\mu S/(S^2/K_i + S + K_s)$, not eq. (1)'s.** They are
-# the same function, but eq. (1) is $0/0$-shaped at $S = 0$ and every batch and
-# startup calculation goes there.
+# the same function, but eq. (1) divides by $S$: at $S = 0$ plain Python raises an
+# error and numpy warns. The start-up run of Fig. 9 begins there.
 #
 # **A chemostat on an inhibitory substrate has two washout conditions.** Andrews'
 # eq. (11), $\theta_w = \hat\mu_m^{-1}$, is the fold, and it has no $S_0$ in it. The
 # other, washout stable whenever $\mu(S_0) < 1/\theta$, depends on the feed, and it
-# is the one that produces bistability. Check both. Under Monod only the second
+# is the one that produces bistability. Check both. Between the two residence times
+# the chemostat is bistable if $S_0 > S_m$; for a more dilute feed only washout
+# exists there, and the second condition alone decides. Under Monod only the second
 # survives, as the $D_c = \mu_m S_f/(K_S + S_f)$ that J4.1 loads from Rawlings &
 # Ekerdt.
 #
@@ -1885,15 +1929,21 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #
 # **Root-find the thresholds; do not sweep for them**, on event-terminated
 # integrations, and compute the important ones a second way, as `model.fate` and
-# `model.separatrix_X_at` do here. A swept crossing would hide how narrowly
+# `model.separatrix_X_at` do here. A coarse sweep would hide how narrowly
 # Andrews' ramp clears the critical one.
 #
-# **Seed the feed if you can.** A small feed biomass removes the hysteresis
-# entirely (section 7), because washout stops being a steady state; this is this
-# page's extension, not Andrews'.
+# **Seeding the feed can remove the hysteresis, but compute the seed for your own
+# feed.** At $\theta$ = 3 h and Andrews' constants it takes 0.0214 g/l (0.86 % of the
+# operating biomass) at $S_0$ = 5 g/l, 0.752 g/l (15 %) at 10 g/l and 5.34 g/l (53 %)
+# at 20 g/l. With less, a state with little growth takes the place of washout and the
+# hysteresis stays. `model.fold_point` gives the value; this is this page's
+# extension, not Andrews'.
 #
-# **And the batch lesson.** Inhibition on a batch culture shows up as lag, not as a
-# slower exponential phase, but do not report the peak slope as the growth rate,
-# and quote the target biomass with any lag share. Related pages: `J4.1` (Monod,
-# the rows this page borrows), and the plug-flow limit here is the batch problem of
-# section 1 in space.
+# **And the batch lesson.** Inhibition delays the batch because the culture grows
+# slowly from the start, not because it waits: at Andrews' constants the specific
+# growth rate stays within 10 % of its initial 0.1666 h$^{-1}$ for the first 76 % of
+# the run. The tangent at the peak rate reports most of the delay as lag, the tangent
+# at the start reports none, so state the definition and the target biomass with any
+# lag you quote, and do not report the peak slope as the growth rate. Related pages:
+# `J4.1` (Monod, the rows this page borrows); the plug-flow fermenter here is the
+# batch problem of section 1 in space.

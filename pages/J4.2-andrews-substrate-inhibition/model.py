@@ -93,8 +93,8 @@ def mu(S, P):
     Returns
     -------
     numpy.ndarray
-        Specific growth rate, 1/h. Algebraically eq. (1), and finite at
-        ``S = 0``.
+        Specific growth rate, 1/h. Algebraically eq. (1), without its
+        division by ``S``.
     """
     S = np.asarray(S, float)
     return P["muh"] * S / (S * S / P["Ki"] + S + P["Ks"])
@@ -113,7 +113,7 @@ def mu_eq1(S, P):
     Returns
     -------
     numpy.ndarray
-        Specific growth rate, 1/h; ``0/0``-shaped at ``S = 0``.
+        Specific growth rate, 1/h; divides by ``S``, limit 0 at ``S = 0``.
     """
     S = np.asarray(S, float)
     with np.errstate(divide="ignore"):
@@ -366,8 +366,9 @@ def steady_states(P, S0=None):
     Returns
     -------
     list of float
-        ``[]`` past the fold, ``[S_low]`` when the upper root lies above the
-        feed, else ``[S_low, S_high]``.
+        ``[]`` past the fold or when both roots lie above the feed (negative
+        biomass), ``[S_low]`` when only the upper root does, else
+        ``[S_low, S_high]``.
     """
     S0 = P["S0"] if S0 is None else S0
     Sm = np.sqrt(P["Ks"] * P["Ki"])
@@ -375,6 +376,8 @@ def steady_states(P, S0=None):
     if f(Sm) <= 0:
         return []
     lo = one_root(f, 1e-14, Sm, "lower steady state", xtol=1e-17)
+    if lo >= S0:
+        return []
     hi_cap = max(S0, Sm * (1 + 1e-12))
     if f(hi_cap) > 0:
         return [lo]
@@ -431,7 +434,7 @@ def fate(X0_, S0_ini, S0_feed, P, tend=800.0, rtol=1e-12, event=True):
     """
     ss = steady_states(P, S0_feed if not callable(S0_feed) else S0_feed(tend))
     if not ss:
-        return -1                     # past the fold: washout is the only state
+        return -1                     # washout is the only state
     s_lo = ss[0]
     th, Y = P["theta"], P["Y"]
 
