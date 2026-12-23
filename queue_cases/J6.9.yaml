@@ -1,11 +1,15 @@
 id: J6.9
 section: J
-title: Photon flux in flow photomicroreactors by actinometry
 catalog_reference: Roibu et al., Scientific Reports 8 (2018)
 priority: P1
 tier: T2
-structures: S2+S6
 status: unclaimed
+title: 'Roibu et al. (2018): photon flux by actinometry in a flow microreactor, and what a flat flux does not fix'
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI). ORIGIN ON DISK, PAGES 1-9 READ (PAGE = PDF PAGE).
+  EQUATIONS 1-14, GEOMETRY, FLOW RANGE AND TABLES 2-3 PRINTED; SPECTRA, CONVERSIONS AND S ONLY IN FIGS. 2, 4, 5 (DIGITISED BY THE
+  PLANNER). NOT PRINTED: EPS_AVG, PHI_AVG, ERROR OF THE PATH, NORM OF THE FIT (LEDGER). SUPPLEMENT ON DISK,
+  READ 2026-12-22 (D = 1E-5 CM2/S ASSUMED, FLOW CELL PATH 0.0730 CM). AILLET 2014, 2015 NOT NEEDED FOR ANY NUMBER.'
+structures: [S2, S6]
 reference:
   authors:
   - Roibu, A.
@@ -15,17 +19,15 @@ reference:
   - Van Gerven, T.
   - Kuhn, S.
   year: 2018
-  title: An accessible visible-light actinometer for the determination of photon flux
-    and optical pathlength in flow photo microreactors
-  container: Scientific Reports 8 5421
+  title: An accessible visible-light actinometer for the determination of photon flux and optical pathlength in flow photo microreactors
+  container: Scientific Reports 8, 5421
   doi: 10.1038/s41598-018-23735-2
 paper:
-  on_disk: Roibu2018-accessible-visible-light-actinometer-determination-SciRep8-5421.pdf
+  on_disk: [Roibu2018-accessible-visible-light-actinometer-determination-SciRep8-5421.pdf, Roibu2018-accessible-visible-light-actinometer-SI-SciRep8-5421.pdf]
   open_access: true
-  checked: '2026-12-13'
-  identified_by: >
-    Title pages verified on 2026-12-13 (title, first author, journal); see docs/papers-inventory.yaml.
+  checked: '2026-12-22'
 blocker: null
-notes: 'Catalogue extension 2026-12-13. Data availability judged from abstracts: confirm
-  the paper prints its equations and data before building.'
-updated: '2026-12-13'
+notes: 'Tables 2 and 3 are one data set evaluated at two path lengths. Table 3 repeats the eps_avg c l column of Table 2. The flux at
+  8.1 mA (p. 8) is 2.37e-7, not e-8; the caption of Fig. 4d has the wrong concentration. The catalogue asks for a fit to conversion
+  data: conversions are in figures only, so the fit uses Table 2. The case file held structures as a string.'
+updated: '2026-12-23'
