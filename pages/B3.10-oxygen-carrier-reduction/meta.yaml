@@ -58,9 +58,9 @@ adds: >
 agreement: >
   The copper and iron inventories of Table 4 follow from the reactivities of Table 3 at the stated gas conversion within
   the rounding of the printed inputs; the mean concentrations of the same table and the ranges in the text belong to
-  a gas conversion of 0.999, inferred from the printed numbers. Three nickel inventories (H2 at both pressures, syngas without shift) return
-  only if the equilibrium term of Eq. 5 is also put in the reactivity of Table 3 at 20 % fuel; then the syngas inventory
-  with shift does not return. The values are
+  a gas conversion of 0.999, inferred from the printed numbers. With the equilibrium term as Eq. 5 prints it, used in the bed only, three nickel inventories
+  (H2 at both pressures, syngas without shift) do not return. With the term also in the reactivity of Table 3 at 20 % fuel
+  they return, but the syngas inventory with shift does not. The values are
   printed on the page and checked by CI.
 
 caveats: >

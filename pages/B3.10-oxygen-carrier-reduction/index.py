@@ -105,7 +105,7 @@ def table(head, rows):
 # supplied; the reaction rate sets the amount held, the solids inventory in kg per MW of fuel, which therefore
 # follows from the reduction kinetics. Abad et al. measured the kinetics by thermogravimetry on two carriers supported on
 # alumina, Fe60Al-FG and Ni40Al-FG (freeze granulated); the constants of the third, Cu10Al-I (impregnated), are from an
-# another work (its ref 16), as are the reactivities at 2.0 MPa (its ref 21). They give the inventories for H₂, for CO and for a syngas.
+# work of the same authors that the paper cites (its ref 16), and the reactivities at 2.0 MPa from another (its ref 21). They give the inventories for H₂, for CO and for a syngas.
 #
 # The paper calls its reactor estimate preliminary (pp. 1850 and 1853) and says that "higher solids inventories
 # would be necessary" (p. 1852) where the gas exchange between bubbles and emulsion resists. Nothing on this
@@ -151,8 +151,8 @@ def table(head, rows):
 #    reaction order of the reacting gas" (p. 1850).
 # 2. *Characteristic reactivity.* $\Phi = \Delta X_r/\theta$, where $\theta$ is the mean residence time over $\tau$
 #    at which perfectly mixed solids reach the mean conversion $\Delta X_r = 0.3$: $\theta(1-e^{-1/\theta})$ for
-#    plates and $3\theta - 6\theta^2 + 6\theta^3(1-e^{-1/\theta})$ for spheres. Adánez et al. (2012, Table 12) print the same
-#    formulas, and credit the characteristic reactivity to Abad et al. (2007, Chem. Eng. Sci. 62, 533; ref 17 of the paper).
+#    plates and $3\theta - 6\theta^2 + 6\theta^3(1-e^{-1/\theta})$ for spheres. Adánez et al. (2012, Table 12) print these formulas for any inlet
+#    conversion of the solids (at zero they are the ones above), and credit the characteristic reactivity to Abad et al. (2007, Chem. Eng. Sci. 62, 533; ref 17 of the paper).
 # 3. *The nickel mixture rule.* H₂ reacts alone until its rate has fallen to that of CO; from there both react
 #    "with the same reactivity, corresponding to any of them" (p. 1851), read here as a total uptake equal to that
 #    common rate.
@@ -254,11 +254,12 @@ assert B["c3_count"] == 6 and B["c4_count"] == 8 and B["c13_gap"] < 1e-6, "stop 
 _P = {(q["o"], q["g"]): q for q in B["particle_rows"]}
 _low = min(B["particle_rows"], key=lambda q: q["lowest"])
 NAME = {"Cu": "copper", "Fe": "iron", "Ni": "nickel"}
-say("**The copper and iron oxygen-carrier amounts that Abad et al. (2007) give for a chemical-looping fuel reactor follow from their own reaction rates, "
-    "<<k:d>> of <<N:d>> for hydrogen or carbon monoxide alone, at 99.5 % conversion of the fuel and 30 % conversion of the carrier.** "
-    "Asking for 99.9 % of the fuel takes <<c:.1f>> to <<d:.1f>> % more carrier in the paper's idealised reactor. The average gas concentrations it "
-    "prints fit 99.9 % instead, which it does not say. In the page's particle model, 250 µm particles take 5 % longer than 90 µm ones to reach half conversion "
-    "only for a pore tortuosity factor of about <<g:.1f>> or more, or <<j:.1f>> with three unfavourable assumptions. "
+say("**Abad et al. (2007) give copper and iron oxygen-carrier amounts for a chemical-looping fuel reactor; they follow from the reaction rates printed in the same paper, "
+    "<<k:d>> of <<N:d>> for H₂ or CO alone, at 99.5 % fuel and 30 % carrier conversion.** "
+    "Asking for 99.9 % fuel takes <<c:.1f>> to <<d:.1f>> % more carrier. "
+    "In the page's particle model, going from 90 to 250 µm, which the paper found to have no effect (p. 1847), lengthens "
+    "the time to half conversion by less than 5 % while the pore tortuosity factor is below about <<g:.1f>>, or <<j:.1f>> with molecular diffusion, "
+    "5 % fuel and the rounded oxygen capacity taken unfavourably. "
     "For nickel only part of the printed amounts returns.",
     k=B["c4_count"], N=len(B["single_rows"]), c=100 * B["c6_cost_min"], d=100 * B["c6_cost_max"],
     g=_P["Fe", "CO"]["t_star"], j=B["r6_lowest_all"])
@@ -387,10 +388,10 @@ say("Eq. 5 prints the equilibrium term as $C^n - C_{eq}^n$. In that form <<a:d>>
     "decide which form was used. Here the term acts in the bed only; the reactivity of Table 3 at 20 % fuel is scaled with $C^n$. "
     "With the term in both places (last two columns) <<y:d>> of 4 entries return (<<h1:.1f>>, <<h2:.1f>>, <<c1:.1f>> and <<c2:.1f>> kg/MW), but the printed $k_0$, $E$ and $n$ "
     "then give <<rb:.3f>> 1/s for the H₂ reactivity of Table 3 at 0.1 MPa, against <<rp>> printed and <<rf:.3f>> without the term. "
-    "The page keeps the term in the bed only because the printed constants then come closer to the printed reactivity.",
+    "The page keeps the term in the bed only because of H₂: at 0.1 MPa its reactivity without the term is closer to the printed one. For CO at 0.1 MPa the constants give <<cf:.4f>> without and <<cb:.4f>> with the term, and the printed <<cp>> lies between them.",
     a=B["c7_H2_with"], b=B["c7_CO_with"], c=B["c7_H2_without"], d=B["c7_CO_without"], x=B["c7_pow_count"], y=B["c7_both_count"],
     h1=B["nib_H2_0.1"], h2=B["nib_H2_2.0"], c1=B["nib_CO_0.1"], c2=B["nib_CO_2.0"], rb=B["c7_react_H2_both"], rf=B["c7_react_H2_free"],
-    rp=src.react_text["Ni", "H2"][0])
+    rp=src.react_text["Ni", "H2"][0], cf=B["c7_react_CO_free"], cb=B["c7_react_CO_both"], cp=src.react_text["Ni", "CO"][0])
 
 # %% [markdown]
 # ### R5. Syngas at 2.0 MPa
@@ -639,22 +640,33 @@ print(f"run time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f
 #
 # - **Size a fuel reactor for the conversion you need.** For a feed of pure H₂ or CO, `inventory(a1, n, x_gas, roc, phi, dh)` integrates
 #   the balance directly, so no mean concentration is needed. `a1` is $1/\tau$ in pure fuel (`rate_at_unity`), not the printed reactivity.
-#   Set `phi` with `characteristic_reactivity(sphere, dx=...)` for your own solid conversion: it follows from the circulation rate, which
-#   the oxygen balance fixes and this page does not treat. If you use Eq. 14 with a tabulated mean, check which conversion the mean belongs
+#   Set `phi` with `characteristic_reactivity(sphere, dx=...)` for your own solid conversion: it follows from the circulation rate by the oxygen
+#   balance (Adánez et al. 2012, Eq. 4), which this page does not treat. The function assumes a fully oxidised feed. If you use Eq. 14 with a tabulated mean, check which conversion the mean belongs
 #   to (`slip_of_mean`).
-# - **The estimate has no bubble-emulsion resistance** and, for copper, extrapolates the kinetics by 150 K. A bubbling-bed model such as
+# - **The estimate has no bubble-emulsion resistance** and, for copper, extrapolates the kinetics by 150 K. Adánez et al. (2012, p. 264) put its effect on the inventory at a factor of 2 to 10. A bubbling-bed model such as
 #   the one of `E2.1` is the place to add the exchange resistance; `E2.1` treats a first-order reaction on a catalyst, so the grain orders
 #   of this page and the solid conversion have to be put in.
 # - **Another carrier:** the tables hold only the paper's three carriers, and a new column is ignored, so call the functions directly.
 #   `a1 = rate_at_unity(react, "Fe", n)` takes a reactivity at 20 % fuel and 30 % solid conversion for spherical grains (`"Cu"` for
 #   plates); `phi = characteristic_reactivity(sphere, dx=...)` takes the solid conversion of your reactor and raises an error outside the range
-#   of its root search; then call `inventory`. For the particle, `t50(phi2, n, sphere, size)` needs $\phi^2$, the order and the grain
+#   of its root search (printed below the list); then call `inventory`. For the particle, `t50(phi2, n, sphere, size)` needs $\phi^2$, the order and the grain
 #   shape. `phi2_star(n, sphere)[2]` is the critical $\phi^2$ of a 250 µm particle against a 90 µm one at an effect of 5 %, and
-#   $D_e = R^2 S_0/(\phi^2 C_0)$ follows with R = 125 µm. For other sizes take the ratio of two `t50` values.
+#   $D_e = R^2 S_0/(\phi^2 C_0)$ follows with R = 125 µm. `size` in `t50` is the number of grid cells, not the particle size (40 is enough); the particle size
+#   enters through $\phi^2 \propto R^2$. For diameters $d_1 < d_2$ the size effect is
+#   `t50(phi2, n, sphere, 40) / t50(phi2*(d1/d2)**2, n, sphere, 40) - 1`, with `phi2` that of $d_2$.
 # - **Do not run either grain shape past the point where the outer grains are used up** ($\theta = 1$, so check that the returned
 #   $t_{50}/\tau$ is below 1): the uptake $g$ is then wrong, and the code gives no message.
 # - **Related pages:** `B3.1` (shrinking core), `B3.2` (grain model), `B3.4` (additive reaction times), `B3.5` (loss of capacity over
 #   cycles), `E2.1` (bubbling bed).
+
+# %%
+def _dx_range(sphere):
+    # mean conversion of perfectly mixed solids at theta = 0.05 and 1, the ends of the root search of characteristic_reactivity
+    f = lambda a: 3 * a - 6 * a**2 + 6 * a**3 * -np.expm1(-1 / a) if sphere else a * -np.expm1(-1 / a)
+    return f(0.05), f(1.0)
+_s, _p = _dx_range(True), _dx_range(False)
+say("`characteristic_reactivity(sphere, dx=...)` accepts `dx` from <<a:.2f>> to <<b:.2f>> for spheres and from <<c:.2f>> to <<d:.2f>> for plates.",
+    a=_s[0], b=_s[1], c=_p[0], d=_p[1])
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
