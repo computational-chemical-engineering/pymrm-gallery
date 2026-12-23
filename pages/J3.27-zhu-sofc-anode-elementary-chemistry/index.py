@@ -32,13 +32,13 @@
 # water-gas shift are so fast that the gas is in chemical equilibrium everywhere in the anode ("equilibrium" below).
 #
 # **In the solid-oxide fuel cell of Zhu et al. (2005), which turns methane into hydrogen inside its nickel anode, the
-# total current says little about how fast that reaction is, because the fuel is almost used up (feed 66 % H₂, 22 %
-# CO, 12 % CH₄; 800 °C, 0.5 V, 5 cm channel).** Their printed efficiency of 39.2 % means that 95 % to 96 % of the
+# total current would hardly change if that reaction were infinitely fast, because the fuel is almost used up (feed
+# 66 % H₂, 22 % CO, 12 % CH₄; 800 °C, 0.5 V, 5 cm channel).** Their printed efficiency of 39.2 % means that 95 % to 96 % of the
 # charge the fuel can give has become current, so at the same feed and voltage a faster reaction can add at most 5.4
 # %. The authors themselves find the cell performance integrated over the entire channel "quite similar" for 42
 # elementary reaction steps on the nickel and for a gas that is at chemical equilibrium everywhere in the anode, with
-# more current upstream and less downstream at equilibrium. This page adds the size of the difference: summed from the
-# inlet it is largest at 2.4 cm, where equilibrium has delivered 1.10 times the current of the 42 steps, on the curves
+# more current upstream and less downstream at equilibrium. This page adds the size of the difference: the ratio of the
+# currents summed from the inlet is largest at 2.4 cm, where equilibrium has delivered 1.10 times the current of the 42 steps, on the curves
 # of the paper's Fig. 8 and in this page's model (1.07 with twice the printed nickel area, 1.16 with half of it).
 
 # %%
@@ -697,15 +697,23 @@ def halfway(d_scale=1.0):
             for k, (x, v, _) in MEASURED_HALF.items()}
 
 
-def measured_misses(ends, half):
-    """Largest distance from the measured ends (85 % H2 and less); smallest and largest from all halfway points."""
-    h = [abs(half[k] - p[2]) for k, p in MEASURED_HALF.items()]
-    return dict(c13_end=max(abs(ends[k] - MEASURED_ENDS[k][2]) for k in DILUTED), c13_half_low=min(h), c13_half_high=max(h))
+def measured_misses(ends, half, fuller_ends, fuller_half):
+    """Distances from the measured points of Fig. 4: the lower diffusivities (first two arguments) and the Fuller values.
+
+    ``c13_n_lower`` counts the points, of six ends and six halfway points, at which the lower diffusivities are closer.
+    """
+    def miss(model, points):
+        return np.array([abs(model[k] - p[2]) for k, p in points.items()])
+    h, hf = miss(half, MEASURED_HALF), miss(fuller_half, MEASURED_HALF)
+    closer = np.concatenate([miss(ends, MEASURED_ENDS) < miss(fuller_ends, MEASURED_ENDS), h < hf])
+    return dict(c13_end=max(abs(ends[k] - MEASURED_ENDS[k][2]) for k in DILUTED), c13_half_low=h.min(), c13_half_high=h.max(),
+                c13_fuller_low=hf.min(), c13_fuller_high=hf.max(), c13_n_lower=int(closer.sum()))
 
 
 B.update(refitted_ends(fit3[2]))
 half_fuller, half_low = halfway(), halfway(fit3[2])
-B.update(measured_misses({k: B[f"c13_{k}"] for k in MEASURED_ENDS}, half_low))
+B.update(measured_misses({k: B[f"c13_{k}"] for k in MEASURED_ENDS}, half_low,
+                         {k: B[f"r2_{k}"] for k in MEASURED_ENDS}, half_fuller))
 CASES["refitted diffusivities"] = M.channel_case(make_cell, DATA, d_scale=fit3[2])
 B["c13_both"] = CASES["refitted diffusivities"]["peak"]
 B["c13_both_exit"], B["c13_both_u"] = (CASES["refitted diffusivities"][k] for k in ("exit", "util"))
@@ -716,8 +724,8 @@ say("**Can other constants hide the difference?** Fitted to the kinetic current 
     "figure 0.02), so the two exchange constants cannot do it. The constant $i^*_{H_2}$ grows to more than 100 "
     "times its value (here <<h:.0f>>) and is not determined: the anode overpotential no longer matters there.\n\n"
     "**With the diffusivities free as well they can. The computed curves of the paper's Fig. 4 exclude that refit; the measured "
-    "curves of the same figure do not exclude the lower diffusivities, but their halfway points do not agree with them "
-    "either.** With both exchange "
+    "ones agree with neither set of diffusivities and lie closer to the lower ones at <<n9:d>> of the 12 points "
+    "compared.** With both exchange "
     "constants refitted as well ($i^*_{H_2}$ more than 100 times its value, $i^*_{O_2}$ <<o3:.2f>> times) and "
     "diffusivities <<d:.2f>> times the Fuller values the equilibrium case follows the kinetic current to <<t:.3f>> A/cm², within the "
     "reading error, and the excess is gone (largest ratio <<p3:.3f>>, exit <<e3:.3f>>). With these constants the computed "
@@ -735,12 +743,12 @@ say("**Can other constants hide the difference?** Fitted to the kinetic current 
                 for k, (_, v, i) in MEASURED_ENDS.items())
     + "\n\nFor 85 % H₂ and less the lower diffusivities come close to the measured ends (largest distance <<me:.2f>> A/cm²), "
     "and the Fuller values are too high (smallest excess <<fe:.2f>>); for 100 % H₂ the Fuller value is the closer one. Halfway the lower diffusivities miss "
-    "every curve, by <<h0:.2f>> to <<h1:.2f>>. A measured current profile alone therefore identifies the reforming "
+    "every curve, by <<h0:.2f>> to <<h1:.2f>>, and the Fuller values miss by <<g0:.2f>> to <<g1:.2f>>. A measured current profile alone therefore identifies the reforming "
     "model only when the diffusivities are known independently.",
     b=B["c13_before"], a=B["c13_after"], h=fit2[0], o3=fit3[1], d=fit3[2], t=B["c13_three"], p3=B["c13_peak3"], e3=B["c13_exit3"],
     m=B["c13_ch4"], f25=B["c13_f25"], f50=B["c13_f50"], d25=drawn4[0], d50=drawn4[1], both=B["c13_both"],
     be=B["c13_both_exit"], bu=B["c13_both_u"], me=B["c13_end"], fe=B["r2_end_low"], h0=B["c13_half_low"],
-    h1=B["c13_half_high"])
+    h1=B["c13_half_high"], g0=B["c13_fuller_low"], g1=B["c13_fuller_high"], n9=B["c13_n_lower"])
 
 # %% [markdown]
 # ### R5: why the kinetics count, and where
@@ -1007,6 +1015,9 @@ SPEC = [  # (claim, kind, options)
     ("c13_end", "value", dict(rtol=0.1, unit="A/cm2", note="measured ends, 85 % H2 and less, refitted diffusivities only")),
     ("c13_half_low", "value", dict(rtol=0.1, unit="A/cm2", note="smallest miss at the measured halfway points, same")),
     ("c13_half_high", "value", dict(rtol=0.05, unit="A/cm2", note="largest miss at the measured halfway points, same")),
+    ("c13_fuller_low", "value", dict(rtol=0.2, unit="A/cm2", note="smallest miss at the measured halfway points, Fuller values")),
+    ("c13_fuller_high", "value", dict(rtol=0.05, unit="A/cm2", note="largest miss at the measured halfway points, Fuller values")),
+    ("c13_n_lower", "value", dict(rtol=0.01, note="of 12 measured points, those closer to the lower diffusivities")),
     ("r2_end_low", "value", dict(rtol=0.05, unit="A/cm2", note="Fuller minus measured ends, 85 % H2 and less, smallest")),
     ("f4_low", "value", dict(rtol=0.01, note="Fig. 4, 50 % H2: computed over measured current, smallest")),
     ("f4_high", "value", dict(rtol=0.01, note="Fig. 4, 50 % H2: computed over measured current, largest")),
@@ -1184,7 +1195,8 @@ def swapped_diffusivities():
     low["r2_end_low"] = min(low[f"r2_{k}"] - MEASURED_ENDS[k][2] for k in DILUTED)
     c = make_cell(d_scale=fit3[2])
     curve = panel_ratio(lambda v: float(M.limit_anode(c, np.array([[0.5, 0, 0.5, 0, 0]]), v, "none")[0][0]))[0]
-    return dict(**measured_misses({k: B[f"r2_{k}"] for k in MEASURED_ENDS}, half_fuller), **curve, **low)
+    return dict(**measured_misses({k: B[f"r2_{k}"] for k in MEASURED_ENDS}, half_fuller,
+                                  {k: B[f"c13_{k}"] for k in MEASURED_ENDS}, half_low), **curve, **low)
 
 
 def nist_in_own():
@@ -1287,9 +1299,9 @@ TIMES["break table"] = time.time() - _t
 print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
 # %%
-# The numbers of the opening paragraph, checked against the claims.
+# The numbers of the opening paragraph and of Reuse, checked against the claims.
 for literal, name in (("1.10", "c8_peak"), ("2.4", "c8_x"), ("1.10", "c9_peak"), ("95 %", "u_low"), ("96 %", "u_high"),
-                      ("at most 5.4 %", "c10_high"), ("1.07", "as_twice_peak"), ("1.16", "as_half_peak")):
+                      ("at most 5.4 %", "c10_high"), ("1.07", "as_twice_peak"), ("1.16", "as_half_peak"), ("73 %", "c8_u")):
     claims.says(literal, name)
 assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "at most" holds after rounding
 
@@ -1302,7 +1314,7 @@ assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "at most" holds aft
 # order of the totals depends on the constants.
 # That a measured current alone would identify the reforming kinetics: a refit of the exchange constants and
 # diffusivities can hide the difference in the current; for the paper's model the methane along the channel and the
-# computed curves of Fig. 4 still show it; the measured curves of Fig. 4 do not exclude the lower diffusivities.
+# computed curves of Fig. 4 still show it; the measured curves of Fig. 4 agree with neither set of diffusivities.
 # That a 5 cm cell is typical. Anything about coke or nickel oxide.
 
 # %% [markdown]
@@ -1321,13 +1333,15 @@ assert 0 < B["c10_low"] and B["c10_high"] < 0.054          # "at most" holds aft
 # %% [markdown]
 # ## Reuse
 #
-# - **Another feed, voltage or length:** set `model.FEED` (keep some H₂ or CO in it: the cold start fails on CH₄ and
-#   steam alone), then `stream = FuelStream(cell)` and
+# - **Another feed, voltage or length:** set `model.FEED` (five fractions that add up to 1; keep some H₂ or CO in
+#   it: the cold start fails on CH₄ and steam alone), then `stream = FuelStream(cell)` and
 #   `KineticChannel(AnodeFV(cell, SurfaceMechanism(), n), stream, e_cell, length)`.
 #   Before comparing two reforming models, compute the share of the fuel charge that each uses. When both use above
 #   about 95 %, the total current cannot tell them apart by more than about 5 %; compare a shorter channel or a higher
-#   flow, and measure the methane along the channel as well as the current. The excess was largest with roughly 40 to 80 % of
-#   the charge used, for four feeds tried at 0.5 V outside the page; a very short channel shows less again.
+#   flow, and measure the methane along the channel as well as the current. With the paper's feed, which
+#   is close to equilibrium, the excess is largest where 73 % of the charge is used, and small in a very short channel. A
+#   steam-rich feed far from equilibrium (10 % H₂, 25 % CH₄, 60 % H₂O, 3 % CO₂, 2 % CO; tried outside the page) has its
+#   largest excess at the inlet. Look at the ratio along the whole channel.
 # - **Another mechanism:** `SurfaceMechanism` is written for the 13 surface species of Table I and leaves out steps 3 and 4
 #   (the O₂ steps) by number. Another table needs its own `SURFACE`, `REACTIONS`, `LOOPS` and `table_equilibrium`, that
 #   exclusion changed and the array size 13 replaced. Check the loops and the implied equilibrium constants against

@@ -700,7 +700,7 @@ def equilibrate(b, ln_k):
         step = -np.linalg.solve(jac, res[..., None])[..., 0]
         size = np.abs(step).max(1, keepdims=True)
         ln_n = ln_n + step * np.minimum(1.0, 1.0 / np.maximum(size, 1e-300))
-        if size.max() < 1e-9:                                      # the error after this step is its square
+        if size.max() < 1e-8:                                      # the error after this step is its square
             n = np.exp(ln_n)
             return n / n.sum(1, keepdims=True)
     raise RuntimeError("equilibrium did not converge")

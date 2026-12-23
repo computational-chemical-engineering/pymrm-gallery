@@ -61,6 +61,6 @@ caveats: >
   Binary diffusivities, viscosity, thermochemistry and the sticking factor are not printed and are CHOSEN. The largest
   excess of equilibrium over the kinetics depends on the catalyst area, and a refit of the exchange constants and of
   the diffusivities (0.52 <!-- claim: c13_d --> times) hides it in the current. The computed curves of Fig. 4
-  exclude that refit for the paper's model; the curves measured by Jiang and Virkar in the same figure do not exclude the
-  lower diffusivities, but their halfway points do not agree with them either. The authors fitted the exchange and
+  exclude that refit for the paper's model; the points measured by Jiang and Virkar in the same figure agree with neither set of
+  diffusivities and lie closer to the lower ones. The authors fitted the exchange and
   leakage constants to measured cell performance. Coke and nickel oxide are outside the model.

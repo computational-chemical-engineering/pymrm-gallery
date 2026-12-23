@@ -37,7 +37,7 @@ acquisition:
 conditions: 800 C, 1 atm, H2 and H2O only, button cell without fuel depletion. The legend of the upper panel gives the steam
   content; h2_pct is 100 minus that.
 use: Compared with the page's cell (R2, R4); no constant of the page is fitted to it. The authors adjusted both exchange
-  constants and the leakage constants to these measurements.
+  constants to these measurements (pp. A2434, A2436) and the leakage constants to measured cell performance (p. A2435).
 columns:
 - name: panel
   unit: '-'

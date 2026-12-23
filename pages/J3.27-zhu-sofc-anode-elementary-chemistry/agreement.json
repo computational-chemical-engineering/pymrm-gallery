@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -112,13 +112,13 @@
     },
     "c8_x": {
       "kind": "value",
-      "value": 2.372230166756135,
+      "value": 2.372230166760155,
       "rtol": 0.01,
       "unit": "cm"
     },
     "c8_u": {
       "kind": "value",
-      "value": 0.7267079329131697,
+      "value": 0.7267079329139235,
       "rtol": 0.005
     },
     "c9_235": {
@@ -309,6 +309,26 @@
       "rtol": 0.05,
       "unit": "A/cm2",
       "note": "largest miss at the measured halfway points, same"
+    },
+    "c13_fuller_low": {
+      "kind": "value",
+      "value": 0.04243701321034932,
+      "rtol": 0.2,
+      "unit": "A/cm2",
+      "note": "smallest miss at the measured halfway points, Fuller values"
+    },
+    "c13_fuller_high": {
+      "kind": "value",
+      "value": 0.5482089734168207,
+      "rtol": 0.05,
+      "unit": "A/cm2",
+      "note": "largest miss at the measured halfway points, Fuller values"
+    },
+    "c13_n_lower": {
+      "kind": "value",
+      "value": 9.0,
+      "rtol": 0.01,
+      "note": "of 12 measured points, those closer to the lower diffusivities"
     },
     "r2_end_low": {
       "kind": "value",
@@ -783,6 +803,9 @@
     ],
     "as_half_peak": [
       "1.16"
+    ],
+    "c8_u": [
+      "73 %"
     ]
   },
   "breaks": {
@@ -1056,6 +1079,15 @@
       "Fuller and refitted diffusivities exchanged in Fig. 4"
     ],
     "c13_half_high": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4"
+    ],
+    "c13_fuller_low": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4"
+    ],
+    "c13_fuller_high": [
+      "Fuller and refitted diffusivities exchanged in Fig. 4"
+    ],
+    "c13_n_lower": [
       "Fuller and refitted diffusivities exchanged in Fig. 4"
     ],
     "f4_low": [
