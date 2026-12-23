@@ -42,10 +42,10 @@
 # axial dispersion (Péclet number 1.5) changes it by only +0.17 %.** Plug flow puts this
 # threshold at 0.0180 atm of hydrocarbon for the oxidation reactor that Froment, De Wilde
 # & Bischoff (2011) design in chapter 11; the chapter reports no experiment, so all of
-# this is computed. Diffusion inside the particles works against the film, by an amount
-# set by an effective diffusivity that the book does not print: with both included, the
-# threshold is shifted by +16 % from plug flow at an assumed 10⁻⁶ m²/s and by -2.6 % at
-# 10⁻⁵ m²/s. In the two-dimensional model the temperature compared with 415 °C is the
+# this is computed. The book prints neither the film coefficients, taken here from a
+# correlation, nor the effective diffusivity in the particle. Diffusion inside the
+# particles works against the film, and the assumed diffusivity decides whether the two
+# together raise or lower the threshold of plug flow. In the two-dimensional model the temperature compared with 415 °C is the
 # radial mean, and its wall coefficient is tied to that of the plug-flow model by the
 # book's Eq. (11.7.4-1).
 #
@@ -379,10 +379,10 @@ C210_U_WORST = max(abs(C210_C[k]) for k in ("u_ref_identity_rel", "u_lam075_iden
 #    the same oxygen pressure in atm, unconverted - where 11.5.2 prints 0.211 bar,
 #    and the audit cell below shows 0.211 is 0.208 converted.
 #
-# The sensitivity sentence itself does not decide the unit. With everything converted
-# to bar, the rate constant included, it holds just as it does in atm; bar pressures put
-# into the unconverted rate constant move the design point hundreds of kelvin above the
-# stated ceiling. *Validation* computes all three: convert all or nothing.
+# The sensitivity sentence itself does not decide the unit. With the printed
+# bar pressures (1 bar in total) and the rate constant converted, it holds just as it does
+# in atm; bar pressures put into the unconverted rate constant move the design point
+# hundreds of kelvin above the stated ceiling. *Validation* computes all three.
 #
 # So **every pressure this page reports is in atm**, including $p_{A0}^*$, the
 # figure axes and section 11.7.3's 0.00924 - which book page 574 prints as a
@@ -1192,7 +1192,7 @@ print(f"\nSo, on the book's own constants with R_t = {R_T} m, IN ATM:"
       f"\nThe threshold lies between the {P0_BOOK} the book calls safe and the {_p0_plus:.4f} it"
       f" does not, which\nis all the sentence says.")
 
-# ---- the sentence in atm, with bar pressures only, and with everything in bar ----
+# ---- the sentence in atm, and with the bar pressures, k unconverted and converted ----
 UNIT_ATM = unit_reading(P["p_B0"], P["p_t"])
 UNIT_BAR = unit_reading(bk("oxygen_pressure"), bk("total_pressure"))
 P0_STAR_BAR_DEV = UNIT_BAR["p0_star"] / P0_BOOK - 1.0
@@ -1206,7 +1206,7 @@ UNITS = pd.DataFrame([
                  f" {bk('total_pressure'):.0f}; rate constant not converted",
          p0_star=UNIT_BAR["p0_star"], vs_printed_0018=P0_STAR_BAR_DEV,
          T_hot_at_0018_C=T_0018_BAR_C),
-    dict(reading="all in bar: the same pressures, rate constant converted too",
+    dict(reading="bar pressures as printed, rate constant converted",
          p0_star=UNIT_CONV["p0_star"], vs_printed_0018=UNIT_CONV["p0_star"] / P0_BOOK - 1.0,
          T_hot_at_0018_C=UNIT_CONV["T_at_book_p0"] - 273.15),
 ])
@@ -1215,12 +1215,13 @@ show(UNITS.style.set_uuid("d11units").hide(axis="index").format(
 print(f"All three rows are the same grid-free Radau solve, so the differences carry no"
       f"\ndiscretisation. THE SENTENCE DOES NOT DECIDE THE UNIT: the threshold is"
       f" {UNIT_ATM['p0_star']:.6f} atm with\neverything in atm and {UNIT_CONV['p0_star']:.5f} bar"
-      f" with everything in bar, and in both cases {P0_BOOK} is\nsafe and"
+      f" with the printed\nbar pressures and a converted rate constant, and in both cases {P0_BOOK} is\nsafe and"
       f" {P0_BOOK + bk('runaway_p0_increment'):.4f} is not (in bar the hot spots are"
       f" {UNIT_CONV['T_at_book_p0']-273.15:.0f} and {UNIT_CONV['T_above']-273.15:.0f} C)."
-      f"\nBar pressures with the unconverted rate constant put the design point at"
-      f" {T_0018_BAR_C:.0f} C,\n{T_0018_BAR_C-(T_PERM-273.15):.0f} K above the ceiling: convert"
-      f" all or nothing. This page is in atm because the\nrate constant is printed for atm"
+      f"\nThe atm threshold itself is {1.01325 * UNIT_ATM['p0_star']:.5f} bar: the printed 1 bar"
+      f" is not 1 atm.\nBar pressures with the unconverted rate constant put the design point at"
+      f" {T_0018_BAR_C:.0f} C,\n{T_0018_BAR_C-(T_PERM-273.15):.0f} K above the ceiling."
+      f" This page is in atm because the\nrate constant is printed for atm"
       f" and Fig. 11.5.2-1's ordinate label reads"
       f" '{bk('fig1152_1_ordinate_unit','as_printed')}'.")
 
@@ -1326,8 +1327,8 @@ assert np.isfinite(_T5_COARSE) and _T5_COARSE - 273.15 > 900.0, (
     "rung 5 at 0.018 atm on (600, 10) does not end above 900 C as the text says")
 print(f"\nAnd rung 5 at p_A0 = {P0_BOOK} atm, past its own threshold: on the coarser (600, 10)"
       f"\ngrid the cold-started solve ends above 900 C (asserted; here {_T5_COARSE-273.15:.0f} C)."
-      f" Its temperature is not\na result: the next block shows that such a state can be a"
-      f" root of the discrete equations only,\nand on the (1200, 20) grid round-off decides"
+      f" Its temperature is not\nrefined on the grid and is not a result,"
+      f" and on the (1200, 20) grid round-off decides"
       f" whether the solve converges at all.")
 
 # ---- MORE THAN ONE ROOT: rung 1 from guesses that have already ignited ------------
@@ -3428,8 +3429,6 @@ SAYS = {
     "shift_rung5_fine_pct": ["-8.8"],
     "shift_rung2_pct": ["0.17"],
     "rung1_p0_star_extrapolated": ["0.0180"],
-    "shift_rung4_pct": ["16"],
-    "shift_rung4_high_De_pct": ["-2.6"],
     "extra_root_hottest_C": ["1042"],           # Reuse
     "extra_root_coolest_C": ["828"],
 }

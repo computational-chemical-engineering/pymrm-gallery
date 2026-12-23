@@ -7,11 +7,11 @@ radial coordinate by -8.8 <!-- claim: shift_rung5_fine_pct --> %, while axial
 dispersion (Péclet number 1.5) changes it by only +0.17 <!-- claim: shift_rung2_pct --> %.**
 Plug flow puts this threshold at 0.0180 <!-- claim: rung1_p0_star_extrapolated --> atm of
 hydrocarbon for the oxidation reactor that Froment, De Wilde & Bischoff (2011) design in
-chapter 11; the chapter reports no experiment, so all of this is computed. Diffusion
-inside the particles works against the film, by an amount set by an effective diffusivity
-that the book does not print: with both included, the threshold is shifted by
-+16 <!-- claim: shift_rung4_pct --> % from plug flow at an assumed 10⁻⁶ m²/s and by
--2.6 <!-- claim: shift_rung4_high_De_pct --> % at 10⁻⁵ m²/s. In the two-dimensional model
+chapter 11; the chapter reports no experiment, so all of this is computed. The book
+prints neither the film coefficients, taken here from a correlation, nor the effective
+diffusivity in the particle. Diffusion inside the particles works against the film, and the
+assumed diffusivity decides whether the two together raise or lower the threshold of plug
+flow. In the two-dimensional model
 the temperature compared with 415 °C is the radial mean, and its wall coefficient is tied
 to that of the plug-flow model by the book's Eq. (11.7.4-1).
 
@@ -31,11 +31,13 @@ to -10.5 <!-- claim: shift_rung5_axis_pct --> %; at its threshold the axis is at
 > its own Fig. 11.5.2-1 labels the ordinate *"p₀, atm"*; and Example 11.5.3.A in the same
 > chapter uses 0.208 where 11.5.2 prints 0.211 bar, which the notebook's audit shows is
 > the same number converted. The sentence itself does not decide the unit. In atm
-> the threshold is 0.018005 <!-- claim: rung1_p0_star_extrapolated --> atm; with everything
-> converted to bar, the rate constant included, it is
-> 0.01818 <!-- claim: p0_star_all_in_bar --> bar, and in both cases 0.018 is safe and
-> 0.0182 is not. Bar pressures put into the unconverted rate constant give
-> 627 <!-- claim: T_hot_0018_bar_reading_C --> °C at 0.018: convert all or nothing.
+> the threshold is 0.018005 <!-- claim: rung1_p0_star_extrapolated --> atm. With the total
+> pressure of 1 bar and the oxygen pressure of 0.211 bar that the section prints, and the
+> rate constant converted to bar, it is 0.01818 <!-- claim: p0_star_all_in_bar --> bar.
+> In both cases 0.018 is safe and 0.0182 is not. The second case is not the first in other
+> units: 1 bar is 1.3 % less than 1 atm, and the atm threshold itself is 0.01824 bar, above
+> 0.0182. Bar pressures put into the unconverted rate constant give
+> 627 <!-- claim: T_hot_0018_bar_reading_C --> °C at 0.018.
 
 - **Structures:** `S2` `S4` `S6` `S7` `S8`, the widest of any page in the gallery
 - **Covers:** `D1.1` (owning), `D1.2`, `D1.3`, `D1.4`, `D1.5`
@@ -105,22 +107,21 @@ made at section 11.7.3's own printed inlet composition (0.00924, a *mole fractio
 hot spot at 0.018 atm for those two rungs, only "past threshold": that would be a
 cold-started fixed-inlet solve above a threshold, whose answer (ignited state, or no
 convergence) is decided by round-off and differs between BLAS kernels. On the coarser
-(600, 10) grid rung 5's solve there ends above 900 °C on every kernel tried, but its
-temperature is not a result: the discrete equations have roots that are not steady states
-(see *Reuse*).
+(600, 10) grid rung 5's solve there ends above 900 °C on every kernel tried; that temperature is not
+refined on the grid and is not a result.
 
 **3. Section 11.5.2's sensitivity sentence holds.** The threshold,
 0.018005 <!-- claim: rung1_p0_star_extrapolated --> atm, lies between the 0.018 the book
 calls safe and the 0.0182 it does not. The tube radius is 0.0125 m, as Van Welsenaere &
 Froment print it and as Example 11.5.3.A uses it, not the 0.0127 m of the printed 2.54 cm;
 in atm, 0.0127 m would put the hot spot at 0.018 at 662 °C (computed in the notebook).
-Above 0.018 this model runs hotter than the book's own curves:
-908 <!-- claim: rung1_T_hot_0182_K --> K against about 718 K, read from Fig. 11.5.2-2, at
-0.0182 atm. An inlet 0.4 % lower (offset -0.39 <!-- claim: fig_inlet_offset_pct --> % at
-most, over four curves) would remove the difference. The cause is the wall temperature:
-Van Welsenaere & Froment print 625 K, and 352 °C is 625.15 K. At 625 K the same constants give
-719 <!-- claim: rung1_T_hot_0182_625K_K --> K, and all four maxima lie within
-2 <!-- claim: fig_peaks_625K_worst_dev_K --> K of the curves, which were read to about 1 K.
+At 352 °C this model runs hotter than Fig. 11.5.2-2, which the book takes from the 1970 paper:
+908 <!-- claim: rung1_T_hot_0182_K --> K against about 718 K, read from the figure, at 0.0182 atm. An inlet 0.4 % lower (offset -0.39 <!-- claim: fig_inlet_offset_pct --> % at
+most, over four curves) would remove the difference. The cause is the wall temperature: the 1970 paper
+draws these curves for 625 K (its Fig. 4), and 352 °C is 625.15 K. At 625 K the same constants give
+719 <!-- claim: rung1_T_hot_0182_625K_K --> K, and all four maxima differ
+from the curves by at most 2 <!-- claim: fig_peaks_625K_worst_dev_K --> K, with the curves
+read to about 1 K.
 
 **4. The heat criterion the chapter gives for a reactor with a hot spot cannot be
 evaluated as printed.** (11.6-3), for rates that fall along the bed, does not apply here,
@@ -145,8 +146,9 @@ tested.
 with the bulk density (p. 588); Mears (1971; the family is published `B1.7`'s) defines the
 rate per unit particle volume. In his form it passes by a factor
 1.91 <!-- claim: mears_margin_particle_volume --> at 0.00924 atm and 362 °C, where the
-film difference is 0.85 <!-- claim: film_dT_at_startup_K --> K, and fails at rung 3's own
-threshold (0.0172 atm, 352 °C, 3.31 <!-- claim: film_dT_at_hotspot_K --> K): there the
+largest film difference is 0.85 <!-- claim: film_dT_at_startup_K --> K, and fails at rung 3's own
+threshold (0.0172 atm, 352 °C, largest film difference
+3.31 <!-- claim: film_dT_at_hotspot_K --> K): there the
 margin is 0.55 <!-- claim: mears_margin_particle_volume_at_threshold --> and the rate at
 the hot spot is 7.3 <!-- claim: film_rate_excess_at_threshold_pct --> % above the rate at
 gas conditions. In the book's form the two margins are 3.79 <!-- claim: mears_margin -->
@@ -444,9 +446,10 @@ range into a number**; the two are printed side by side.
 - **Do not retype a constant from a textbook restatement of a paper.** Most of this page's
   design-case defects were found by loading `D2.2`'s and `C2.10`'s CSVs and printing them
   beside the book's, including the unit slip and the transplanted Q.
-- **State which unit system a reproduction is in, and convert all of it.** The sensitivity
-  sentence holds in atm and in bar when the rate constant is converted with the pressures;
-  converting only one of them moves the design point 212 K above the ceiling.
+- **State which unit system a reproduction is in, and convert the rate constant with the
+  pressures.** The sensitivity sentence holds in atm, and in bar with the printed total
+  pressure of 1 bar and a converted rate constant; bar pressures in the unconverted rate
+  constant put the design point 212 K above the ceiling.
 
 ## Regenerating
 
@@ -502,13 +505,14 @@ GALLERY_OFFLINE=1 PYTHONPATH=shared python -m pytest pages/D1.1-froment-fixed-be
   the upper part of the curves; the next sentence says there is no doubt about the lower
   part, where the sensitivity sets in.
 - 2026-12-23: the sensitivity sentence was said to fail by -1.105 % when read in bar. That
-  mixed bar pressures with a rate constant for atm; with both in bar it holds.
+  mixed bar pressures with a rate constant for atm; with the rate constant converted and
+  the printed total pressure of 1 bar it holds (threshold 0.01818 bar).
 - 2026-12-23: R_t = 0.0125 m was said to be fixed by eq. (11.7.4-1) and to reproduce the
   chapter's figures. The equation does not exclude 0.0127 m, and rung 1 runs hotter than
   Fig. 11.5.2-2 (908 K against about 718 K at 0.0182 atm), because the figure holds for a wall
   at 625 K, not 625.15 K. The radius is the 1970 paper's.
 - 2026-12-23: the page did not say that rung 5's 415 °C is the radial mean. The axis is then
   at 452 °C; with the axis at 415 °C the shift is -10.5 %.
-- 2026-12-23: the page said several steady states exist near a runaway threshold, and that
-  rung 5 has one at 0.018 atm above 900 °C. For plug flow the extra states are roots of the
-  discrete equations only: the ODE has one solution.
+- 2026-12-23: the page said that several steady states exist near a runaway threshold. For
+  plug flow that is wrong: the extra states are roots of the discrete equations only, and
+  the ODE has one solution.

@@ -4876,9 +4876,9 @@ models:
       tube radius is the 0.0125 m of the 1970 paper, not half the printed 2.54 cm. Every
       pressure the page reports is in ATM, a stated reading: section 11.5.2 labels its
       pressures bar while restating Van Welsenaere & Froment's atm rate constant unchanged,
-      and its own Fig. 11.5.2-1 labels the ordinate "p0, atm". With all pressures and the
-      rate constant in one unit, atm or bar, the chapter's sensitivity sentence holds; bar
-      pressures with the unconverted rate constant put the design point 212 K above the
+      and its own Fig. 11.5.2-1 labels the ordinate "p0, atm". The chapter's
+      sensitivity sentence holds in atm, and in bar with its printed total pressure of 1 bar
+      and a converted rate constant; bar pressures with the unconverted rate constant put the design point 212 K above the
       ceiling. The heat criterion that section 11.6 prints for a reactor with a hot spot
       cannot be evaluated as printed, because it is dimensionally inhomogeneous; section
       12.7.2, 148 pages later, says the criteria are not general and supplies alternates

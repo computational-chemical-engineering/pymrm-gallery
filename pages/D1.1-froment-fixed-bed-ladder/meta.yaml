@@ -38,13 +38,6 @@ reference:
     works each model on printed data, not merely mentions it.
 
 origin_not_consulted:
-  - authors: ["Van Welsenaere, R. J.", "Froment, G. F."]
-    year: 1970
-    container: "Chemical Engineering Science 25(10) 1503-1516"
-    role: >
-      The origin of section 11.5.2's parameter set and of Example 11.5.3.A. NOT
-      re-read here: its printed values are loaded from published D2.2's CSVs,
-      which is how the atm-to-bar audit was done.
   - authors: ["Froment, G. F."]
     year: 1967
     container: "Industrial & Engineering Chemistry 59(2) 18-27"
@@ -70,6 +63,20 @@ origin_not_consulted:
       re-read.
 
 other_sources_used:
+  - authors: ["Van Welsenaere, R. J.", "Froment, G. F."]
+    year: 1970
+    container: "Chemical Engineering Science 25(10) 1503-1516"
+    role: >
+      The origin of section 11.5.2's parameter set and of Example 11.5.3.A. Its
+      parameters and worked examples are loaded from D2.2's CSVs, which is how the
+      atm-to-bar audit was done. Read here directly (pp. 1504-1505): the wall
+      temperature of 625 K printed in its Figs. 3 and 4.
+  - authors: ["Mears, D. E."]
+    year: 1971
+    container: "Industrial & Engineering Chemistry Process Design and Development 10(4) 541-547"
+    role: >
+      Read directly (p. 542) for the definition of the rate, per unit particle
+      volume, in the interphase criterion.
   - page: D2.2-van-welsenaere-froment-runaway
     role: >
       Both CSVs loaded. Supplies Van Welsenaere & Froment's 12 printed parameters
@@ -152,7 +159,8 @@ units_the_page_is_in:
     0.211 IS 0.208 converted.
   what_this_decides: >
     The sensitivity sentence does not decide the unit. In atm the threshold is
-    0.018005 atm; with all pressures and the rate constant in bar it is 0.01818 bar
+    0.018005 atm; with the printed bar pressures (1 bar in total)
+    and the rate constant converted it is 0.01818 bar
     (claim p0_star_all_in_bar); in both, 0.018 is safe and 0.0182 is not. Bar
     pressures put into the unconverted rate constant put the hot spot at 0.018 at
     627.3 C, 212 K above the ceiling (claims p0_star_bar_reading_dev and
