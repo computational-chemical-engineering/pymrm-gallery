@@ -1279,6 +1279,26 @@
       "value": 0.31724994904091786,
       "rtol": 0.05
     },
+    "sbs_twin_double_reactant_batch": {
+      "kind": "value",
+      "value": 0.3010056846277125,
+      "rtol": 0.05
+    },
+    "sbs_twin_double_reactant_plug": {
+      "kind": "value",
+      "value": 0.46026410497949655,
+      "rtol": 0.05
+    },
+    "two_runs_batch_free_n": {
+      "kind": "value",
+      "value": 0.003161379096072742,
+      "rtol": 0.05
+    },
+    "two_runs_mixed_sbs_vs_par": {
+      "kind": "value",
+      "value": 0.00021367689289003618,
+      "rtol": 0.05
+    },
     "constC_feed_ratio_series": {
       "kind": "value",
       "value": 1.333333333333333,
@@ -1636,7 +1656,7 @@
       "0.0022"
     ],
     "two_runs_smallest": [
-      "0.017"
+      "at least 0.016"
     ],
     "two_runs_mixed_ser_vs_par": [
       "2.6e-2"
@@ -1655,6 +1675,18 @@
     ],
     "sbs_twin_double_poison_batch": [
       "0.21"
+    ],
+    "sbs_twin_double_reactant_plug": [
+      "0.46"
+    ],
+    "sbs_twin_double_reactant_batch": [
+      "0.30"
+    ],
+    "two_runs_batch_free_n": [
+      "3.2e-3"
+    ],
+    "two_runs_mixed_sbs_vs_par": [
+      "2.1e-4"
     ],
     "constP_tau_recovered_d2": [
       "1.5"
@@ -1921,11 +1953,23 @@
     "sbs_twin_double_poison_batch": [
       "poison feed raised by 10 %, not doubled"
     ],
+    "sbs_twin_double_reactant_batch": [
+      "reactant raised by 10 %, not doubled"
+    ],
     "sbs_twin_half_flow_plug": [
       "sigma not scaled with the space time"
     ],
     "sbs_twin_double_poison_plug": [
       "poison feed raised by 10 %, not doubled"
+    ],
+    "sbs_twin_double_reactant_plug": [
+      "reactant raised by 10 %, not doubled"
+    ],
+    "two_runs_batch_free_n": [
+      "the reaction order held at 1 (the first-order entry)"
+    ],
+    "two_runs_mixed_sbs_vs_par": [
+      "the relabelled parallel set (n' = 1.6) not refitted"
     ],
     "constC_feed_ratio_series": [
       "the feed not changed"

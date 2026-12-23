@@ -3404,14 +3404,21 @@ models:
       paper poses, by solving all four classes in all four of its batch-solids
       contactings and fitting every class to every other class's response (64
       fits, all parameters free). ONE run at ONE flow rate hardly shows the class;
-      a second run at half the flow rate does: one set of constants for both runs
+      a second run at half the flow rate does, with the reaction order known: one set of constants for both runs
       then leaves at least 1.69e-2 <!-- claim: two_runs_smallest --> RMS in
       conversion between parallel and series in the batch, the bed and the
       constant-flow mixed reactor, and independent decay, the n' = 0 member of
-      both, fits no better. Side-by-side keeps its parallel twin in the batch and
-      the bed at every flow rate; there only another poison content of the feed
-      separates them (up to 0.32 <!-- claim: sbs_twin_double_poison_plug --> in
-      conversion in the bed when it is doubled). The rest is about one run.
+      both, fits no better. In a batch an unknown reaction order undoes this
+      (3.2e-3 <!-- claim: two_runs_batch_free_n --> RMS for a reaction of order
+      0.5 with series decay against first-order reaction with parallel decay),
+      because both runs start at the same feed. Side-by-side keeps its parallel
+      twin in the batch and the bed at every flow rate, and in the mixed reactor
+      to 2.1e-4 <!-- claim: two_runs_mixed_sbs_vs_par --> RMS; another feed
+      separates them, with another poison content (up to
+      0.32 <!-- claim: sbs_twin_double_poison_plug --> in conversion in the bed
+      when it is doubled) or another reactant content at the same poison content
+      (0.46 <!-- claim: sbs_twin_double_reactant_plug --> in the bed when it is
+      doubled). The rest is about one run.
       ALL FOUR DEVICES ARE EXACTLY DEGENERATE SOMEWHERE, by five identity families
       the paper does not state: in any well-mixed fluid at constant flow the
       performance relation makes C_R = kappa C_A^n a at every instant, so in one run series
@@ -3458,9 +3465,10 @@ models:
       (+0.1404 vs -0.8229) that one spent-catalyst assay reads off, which is B2.2's
       "the coke profile names the mechanism" reached from the other direction. The
       recommended device is then priced: it gives d cleanly whatever n' is, but
-      naming the class needs either two runs at the same C_A with another feed C_A0
-      (k'_d changes for series and not for parallel) or a SET of runs spanning 0.204 in C_A/C_A0 at 5 %
-      precision on k'_d (0.111 at 2 %), root-found - and that 0.204 is an ORDER,
+      naming the class needs a SET of runs spanning 0.204 in C_A/C_A0 at 5 %
+      precision on k'_d (0.111 at 2 %), root-found (two runs at the same C_A
+      with another feed C_A0 single out series only: k'_d changes there and not
+      for parallel or independent decay) - and that 0.204 is an ORDER,
       not a design constant: swept over the two unprinted choices it hides (where
       the level set starts, how many levels) it ranges 0.073 to 0.382. Its
       one-knob/two-constraint
