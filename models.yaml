@@ -8070,6 +8070,47 @@ models:
         prints no isotherm, so none of its figures is rebuilt; the page tests its purge rule.
     related: [J1.9, J1.10, J1.5]
 
+  - id: J1.12
+    slug: thermal-swing-purge-ratio
+    title: "Purge of a thermal-swing adsorber: what the temperature does in Ruthven's two-bed model"
+    description: >
+      The two-bed thermal-swing cycle of Ruthven's 1984 book (Langmuir isotherm, linear rate, clean countercurrent
+      purge; after Chao's 1981 thesis), solved in pymrm as one periodic space-time problem that returns the cyclic
+      steady state and the purge ratio together. In the printed model a temperature swing multiplies the purge ratio by
+      b(Td)/b(Ta) and leaves the best bed length where it was. With that isotherm (one capacity at both temperatures)
+      the same ratio, times the fraction of the feed held back, is a floor for any rate law, set by the mass balance. The three
+      thermal-swing curves that the book draws from Chao's data go below this floor, one of them within the rounding of its labels;
+      the cause is not established.
+    section: J
+    status: planned
+    tier: T1
+    priority: P2
+    structures: [S4, S7]
+    phases: [gas-solid]
+    reference:
+      authors: ["Ruthven, D. M."]
+      year: 1984
+      container: "Principles of Adsorption and Adsorption Processes, Wiley-Interscience, New York, section 11.2,
+        pp. 342-352, ISBN 0-471-86606-7"
+      doi: null
+    origin_not_consulted:
+      - authors: ["Chao, J."]
+        year: 1981
+        container: "Ph.D. thesis, University of New Brunswick, Fredericton, N. B., Canada"
+        note: >
+          Not on disk. The book prints "the modified version of Chao's analysis" with a linearized rate expression (eqs. 11.1-11.4,
+          pp. 347-348) and draws Figs. 11.6-11.8 from data presented by Chao.
+    pymrm_api: [newton, construct_convflux_upwind, construct_div, checks.check_jacobian, checks.observed_orders]
+    data:
+      tier: 6
+      method: digitised
+      status: partial
+      note: "Figs. 11.6-11.8 digitised by the planner; they are simulated curves, not measurements"
+    note: >
+      The breakthrough concentration, the rate expression behind the drawn curves and the grids are not printed; the similarity
+      and the floor need none of them.
+    related: [J1.11, J1.9, J1.5, J1.1, I1.7]
+
   - id: J1.13
     slug: smb-triangle-theory
     title: "The SMB triangle: where equilibrium theory puts complete separation, and the purities just outside it"

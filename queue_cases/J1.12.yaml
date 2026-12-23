@@ -1,22 +1,27 @@
 id: J1.12
 section: J
-title: TSA / VSA / VPSA cycles
 catalog_reference: Ruthven; Sircar
 priority: P2
 tier: T1
-structures: S4+S7
 status: needs-paper
-reference: {}
+title: "Purge of a thermal-swing adsorber: what the temperature does in Ruthven's two-bed model"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI, FIGURES 600 PPI). MODEL OF J. CHAO (PH.D. THESIS, UNB
+  1981, NOT ON DISK, NOT READ) AS MODIFIED AND REPRINTED BY RUTHVEN 1984, SECTION 11.2, PP. 347-351 (BOOK PAGE = PDF PAGE - 30). EQS.
+  11.1-11.4, GROUPS AND CONDITIONS PRINTED IN FULL; ALL RESULTS ARE FIGURES 11.6-11.8, DIGITISED BY THE PLANNER. NOT PRINTED: BREAKTHROUGH
+  CONCENTRATION, CHAO''S RATE EXPRESSION, GRIDS (LEDGER X1-X8). NO VSA/VPSA AND NO SIRCAR MATERIAL: TITLE NARROWED TO THERMAL SWING.'
+structures: [S4, S7]
+reference:
+  authors:
+  - Ruthven, D. M.
+  year: 1984
+  title: Principles of Adsorption and Adsorption Processes
+  container: 'Wiley-Interscience, New York, section 11.2, pp. 342-352, ISBN 0-471-86606-7'
+  doi: null
 paper:
-  on_disk: null
+  on_disk: /home/eajfpeters/papers/pymrm-gallery/BOOK-Ruthven-1984-principles-of-adsorption-and-adsorption-processes-1ed.pdf
   open_access: null
-  checked: '2026-07-31'
-blocker:
-  kind: paper
-  question: ''
-  detail: Not in ~/papers/pymrm-gallery/ and no open-access copy found via Unpaywall.
-    CrossRef could not resolve a DOI confidently from the catalogue citation either,
-    so the citation below is as the catalogue records it.
-  artifacts: []
-notes: null
-updated: '2026-07-31'
+  checked: '2026-12-22'
+blocker: null
+notes: 'Text p. 351 inverts the velocity ratio in (1/xi_a)(va/vd) = 1/xi_d; caption of Fig. 11.8 prints lambda_d for lambda_a. The gamma < 1
+  curves of Figs. 11.7-11.8, drawn from Chao''s data (thesis 1981, not on disk), lie below the mass-balance floor of the printed equations. J1.26 is a separate case.'
+updated: '2026-12-23'
