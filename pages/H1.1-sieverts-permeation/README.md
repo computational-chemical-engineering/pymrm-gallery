@@ -9,14 +9,16 @@ and the constants beneath it.
 roots of the hydrogen pressures, as long as the surface steps are fast and no gas
 film limits. Against a clean permeate such a wall strips a plug-flow feed
 completely in a finite length, which a flux linear in the pressure never does.
-Itoh's tube has 18 <!-- claim: Pi_over_Pi_crit_itoh --> times the capacity that a
-clean-permeate separator with his hydrogen duty would need. His reactor, purged
-with argon, has less margin: in the model of page `H1.4` its conversion starts to
-fall when the permeance is divided by about
+At the feed and purge of the run he reports in the text, Itoh's tube has
+18 <!-- claim: Pi_over_Pi_crit_itoh --> times the capacity that a
+clean-permeate separator with his hydrogen duty would need. In that run his
+reactor, purged with argon, has less margin: in the model of page `H1.4` its
+conversion starts to fall when the permeance is divided by about
 7 <!-- claim: reactor_alpha_divisor_drop_0p001 -->, and is
 0.68 <!-- claim: reactor_conversion_alpha_over_spare --> instead of
 0.998 <!-- claim: reactor_conversion_printed_alpha --> when it is divided by
-  18 <!-- claim: Pi_over_Pi_crit_itoh -->.
+18 <!-- claim: Pi_over_Pi_crit_itoh -->, and at the two larger feeds of his
+Figure 4 almost none is left.
 The page derives the permeance he prints,
 4.47e-5 <!-- claim: alpha_H_printed --> mol/s, from his diffusivity, solubility and
 wall; it compares nothing with a permeation measurement, because he prints none.**
@@ -41,7 +43,7 @@ This is the *closure*, not the reactor. The reactor built on it is
   printed by Ward and Dao (1999), agrees: `C_0` is
   -5.2 <!-- claim: C_0_vs_holleck_H2_basis_pct --> % from its H2 value, while its H
   value is 2.11 <!-- claim: holleck_H_basis_over_C_0 --> times `C_0`. With a
-  solubility in mol H/m3 or H/Pd, halve the flux.
+  solubility in mol H/m3, or in H/Pd converted to it, halve the flux.
 - **No permeation measurement is printed.** No flux, no measured permeance, no
   pressure sweep. `alpha_H = 4.47e-5 <!-- claim: alpha_H_printed --> mol/s` is
   *computed* by Itoh from `D` and `C_0`, and it is the only external number this
@@ -126,7 +128,7 @@ Two numbers that are not in the source, and one that is:
   fraction falling from 0.37 <!-- claim: separator_inlet_mole_fraction --> to 0;
   with a well-mixed feed side, using the whole tube, it would hold the mole
   fraction at 3.8e-4 <!-- claim: y_H_required_half_power_clean_permeate -->.
-- Itoh's **reactor** is not that separator, and the ratio 18 <!-- claim: Pi_over_Pi_crit_itoh --> is not its margin. His permeate
+- Itoh's **reactor**, in the run he reports, is not that separator, and the ratio 18 <!-- claim: Pi_over_Pi_crit_itoh --> is not its margin. His permeate
   is **loaded** with an argon purge, so at the ceiling both sides carry the same
   hydrogen mole fraction,
   `y = 7.2e-3 <!-- claim: y_H_both_sides_itoh_loaded_permeate -->`,
@@ -142,17 +144,20 @@ Two numbers that are not in the source, and one that is:
   At the printed permeance that model is on its co-current fast-permeation
   ceiling, where the conversion is a function of `K_p` and the purge split alone,
   so the permeance has no observable left to move. That *explains*, rather than
-  restates, `H1.4`'s verified finding.
+  restates, `H1.4`'s verified finding. At the two larger feeds of his Figure 4
+  (same purge) the same model has almost no margin, 1.25 <!-- claim: reactor_margin_fig4_feed_0p80 -->×
+  and 1.01 <!-- claim: reactor_margin_fig4_feed_1p64 -->×, so there the conversion
+  does depend on the permeance.
 
 The exponent is then given its consequences: a permeator with `n < 1` empties in
 a **finite** length while `n = 1` never does (the logarithm diverges), and a
 finite step on a nearly empty surface in series with the wall produces an apparent
 exponent that runs from ½ to 1 and is not even constant at fixed resistance ratio.
 That is one mechanism only: on a nearly full surface, as in desorption control at
-low temperature, the exponent falls below ½ (Ward and Dao 1999, page
-[`H1.2`](../H1.2-ward-dao-palladium-limiting-step/)), and a gas film raises it
-([`H1.3`](../H1.3-pd-membrane-concentration-polarisation/),
-[`H1.6`](../H1.6-gallucci-membrane-film-limitation/)), so a measured exponent does
+low temperature, the exponent falls below ½, and a gas film raises it (both in
+Ward and Dao 1999, page [`H1.2`](../H1.2-ward-dao-palladium-limiting-step/);
+[`H1.3`](../H1.3-pd-membrane-concentration-polarisation/) and
+[`H1.6`](../H1.6-gallucci-membrane-film-limitation/) treat the film itself), so a measured exponent does
 not by itself identify the surface. That section is a derivation from the
 mechanism with one dimensionless group, compared with no data, and Itoh's membrane
 cannot be placed on its axis because no surface kinetics are printed.
@@ -241,7 +246,7 @@ which Newton cannot reach the solution" is what a later reader needs.
   cross-reference is removed.
 - 2026-12-22: stated "permeation is 18× from being the limiting resistance". That ratio
   holds for the same tube run as a separator on a clean permeate; the margin of
-  Itoh's purged reactor is about 7 <!-- claim: reactor_alpha_divisor_drop_0p001 -->×
+  Itoh's purged reactor in the run he reports is about 7 <!-- claim: reactor_alpha_divisor_drop_0p001 -->×
   in `H1.4`'s model.
 - 2026-12-22: stated that with slow surface steps the exponent goes to 1 and that
   "Anything between the two says the resistances are comparable". That holds for a
@@ -256,7 +261,7 @@ which Newton cannot reach the solution" is what a later reader needs.
   composite membranes, Pd-Ag gradients, loading-dependent $D$, or a supported film".
   It is right only where the solubility is uniform; with a varying solubility the
   solve must be for `sqrt(p/P_0)` with `D C_0`, a loading-dependent `D` needs an
-  iteration, and a porous support needs a resistance linear in `p`.
+  iteration, and a porous support needs a resistance written in `p` and not in `sqrt(p)`.
 - 2026-12-22: advised "Solve for $s = \sqrt{w}$ instead" for any sink with an
   exponent below 1. That makes the sink linear near zero only for the exponent ½;
   for another exponent `n` it is `s = w^n`.

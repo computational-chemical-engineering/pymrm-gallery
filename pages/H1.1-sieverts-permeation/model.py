@@ -4,8 +4,9 @@ Model code of gallery page H1.1. Two separate single-field models, because they
 answer different questions:
 
 * the palladium WALL, steady radial diffusion of dissolved atomic hydrogen
-  (counted as mol H2, two atoms each) across a cylindrical shell with Sieverts equilibrium at both faces; its throughput at
-  unit driving force is the permeance ``alpha_H`` of Eq. 1;
+  (counted as mol H2, two atoms each) across a cylindrical shell with Sieverts
+  equilibrium at both faces; its throughput at unit driving force is the
+  permeance ``alpha_H`` of Eq. 1;
 * a membrane CHANNEL, isothermal plug flow of hydrogen in an inert, hydrogen
   removed through the wall by an ``n``-power law against a permeate side at a
   fixed hydrogen mole fraction.

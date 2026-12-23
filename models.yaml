@@ -6527,9 +6527,9 @@ models:
       it is usually quoted without: a permeator empties in a FINITE length (on a
       clean permeate side), where an exponent of 1 never does, and with a well-mixed
       feed side spare membrane capacity is worth its square. Those numbers give
-      Itoh's tube 18x the capacity it would need on a clean permeate; in the purged
-      reactor of H1.4 the margin is about 7x, so its conversion does not depend on
-      the permeance.
+      Itoh's tube, at the feed of his reported run, 18x the capacity it would need on a clean
+      permeate; in the purged reactor of H1.4 the margin at that run is about 7x, so
+      the reported conversion does not depend on the permeance.
     section: H
     status: published
     page: pages/H1.1-sieverts-permeation/

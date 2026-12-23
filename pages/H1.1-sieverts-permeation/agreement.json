@@ -239,6 +239,18 @@
       "value": 7.531871126140046,
       "rtol": 0.001
     },
+    "reactor_margin_fig4_feed_0p80": {
+      "kind": "value",
+      "value": 1.2544453232660653,
+      "rtol": 0.001,
+      "note": "u_C0 0.80e-6 mol/s, the purge of the reported run"
+    },
+    "reactor_margin_fig4_feed_1p64": {
+      "kind": "value",
+      "value": 1.0066395450261107,
+      "rtol": 0.001,
+      "note": "u_C0 1.64e-6 mol/s, the purge of the reported run"
+    },
     "reactor_conversion_alpha_over_spare": {
       "kind": "value",
       "value": 0.675724709692453,
@@ -574,6 +586,14 @@
       "0.998",
       "0.998"
     ],
+    "reactor_margin_fig4_feed_0p80": [
+      "1.25",
+      "1.25"
+    ],
+    "reactor_margin_fig4_feed_1p64": [
+      "1.01",
+      "1.01"
+    ],
     "alpha_H_printed": [
       "4.47e-5"
     ],
@@ -791,6 +811,12 @@
     ],
     "reactor_conversion_alpha_over_spare": [
       "cyclohexane feed of the reactor doubled"
+    ],
+    "reactor_margin_fig4_feed_0p80": [
+      "cyclohexane feed of the reactor halved"
+    ],
+    "reactor_margin_fig4_feed_1p64": [
+      "cyclohexane feed of the reactor halved"
     ],
     "spare_capacity_50x_square": [
       "linear law (n = 1) in the spare-capacity argument"

@@ -26,7 +26,8 @@ validation:
   - the INDEPENDENT geometric witness, re-read on the native 300 dpi bitmap of journal page 1577. Figure 1 prints the dimension values 0.2, 17(phi), 28(phi) and 140 [mm], and the 17(phi) arrowheads terminate on the INNER faces of the two membrane lines, with the wall dimensioned separately as 0.2, giving the bore from the drawing alone, in contradiction to the text's "17.0 mm OD". Printed values are recorded as fact, the arrowhead reading as an interpretation, with a non-blocking follow-up asking the maintainer to confirm it
   - the wall solve against its closed form on a seven-level grid ladder, second order with the finest fitted error at least 1e3 times the solve's round-off, and against a quadrature of the resistance integral for a wall whose D varies with position, where no closed form exists (2.9e-7)
   - a wall of two layers with different diffusivity and solubility against the two resistances in series. Solved for sqrt(p/P_0) with D C_0 as the profile it agrees below 1e-6; solved for the dissolved concentration with D(r) alone it is -53 % off
-  - the margin of Itoh's purged reactor, computed with the model of page H1.4. The conversion is lower by 0.001 at alpha_H/6.6 and by 0.01 at alpha_H/7.5, and is 0.68 at alpha_H/18
+  - the margin of Itoh's purged reactor at the feed and purge of the reported run, computed with the model of page H1.4. The conversion is lower by 0.001 at alpha_H/6.6 and by 0.01 at alpha_H/7.5, and is 0.68 at alpha_H/18
+  - the same margin at the two larger feeds of Itoh's Figure 4 (cyclohexane feeds 0.80e-6 and 1.64e-6 mol/s, same purge): 1.25 and 1.01 times, so there the conversion does depend on the permeance
   - the basis of C_0 (mol H2 per m3, which Itoh does not state) against Holleck's solubility as printed by Ward and Dao (1999), -5.2 % on the H2 basis and a factor 2.11 on the H basis
   - the channel solve against the exact inverted antiderivative G for the half-power law, six-level grid ladder, first order, max deviation 2.4e-4 at n_z = 3200; the extinction-length invariant L + G(w)/Pi = L_ext holds to 1.4e-4 relative at every cell
   - the same ladder ABOVE Pi_crit, at Itoh's own Pi = 51.4, from a marched initial guess. First order, 4.9e-3 at n_z = 3200, every value non-negative (the march leaves 3014 of 3200 cells at exactly zero, the front position plus the float64 underflow width), and the front placed to O(h), so the fixed grid does resolve the extinction point
@@ -44,7 +45,7 @@ adds: >
   off. That is the route to walls with a position-dependent permeability D C_0,
   solved in sqrt(p/P_0) where the solubility varies too, because the dissolved
   concentration is then not continuous. A loading-dependent D needs an iteration,
-  and a porous support needs its own resistance, linear in p.
+  and a porous support needs its own resistance, written in p and not in sqrt(p).
 
   The new quantitative content is two numbers the source does not contain. The
   capacity ratio Pi = alpha_H/u_H0 and its critical value
@@ -55,8 +56,8 @@ adds: >
   SEPARATOR ON A CLEAN PERMEATE it has 18x the capacity the duty of his reaction
   needs: in plug flow it would strip the hydrogen in 5.5 % of the tube, the mole
   fraction falling from 0.37 to 0; with a well-mixed feed side, using the whole
-  tube, it would hold the mole fraction at 3.8e-4. Itoh's actual reactor loads its
-  permeate with an argon purge, and its margin is smaller: in H1.4's model the
+  tube, it would hold the mole fraction at 3.8e-4. In the reported run Itoh's actual
+  reactor loads its permeate with an argon purge, and its margin is smaller: in H1.4's model the
   conversion starts to fall when the permeance is divided by about 7, and is 0.68
   instead of 0.998 when it is divided by 18. At the printed permeance that model is
   on its co-current fast-permeation ceiling, where both sides carry the same H2 mole
@@ -70,8 +71,8 @@ adds: >
   logarithm diverges), and, in section 5, the apparent exponent produced when a
   finite step on a nearly empty surface is put in series with the wall, which runs
   from 1/2 to 1 and is not a constant even at fixed lambda. That is one mechanism
-  only: on a nearly full surface the exponent falls below 1/2 (Ward and Dao 1999,
-  page H1.2), and a gas film also raises it (H1.3, H1.6), so a measured exponent
+  only: on a nearly full surface the exponent falls below 1/2, and a gas film raises it
+  (both Ward and Dao 1999, page H1.2), so a measured exponent
   does not by itself identify the surface.
 
 agreement: >
