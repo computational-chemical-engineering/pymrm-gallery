@@ -1,0 +1,55 @@
+dataset_id: voltz-1973-fig13-750F
+title: Measured CO conversion against space velocity at 750 degF (Figure 13, curve C)
+status: complete
+
+source:
+  authors:
+    - "Voltz, S. E."
+    - "Morgan, C. R."
+    - "Liederman, D."
+    - "Jacob, S. M."
+  year: 1973
+  container: "Industrial & Engineering Chemistry Product Research and Development 12(4) 294-301"
+  doi: 10.1021/i360048a006
+  access: "institutional subscription, TU Eindhoven (lawful access)"
+  licence: "all rights reserved (facts extracted; no page image reproduced)"
+
+conditions:
+  temperature_F: 750
+  catalyst: "pelleted Pt/alumina, as for Table I"
+  reactor: "integral fixed bed in a salt bath, synthetic gas with 10 % H2O"
+  inlet: "0.7 % CO, 100 ppm C3H6, 3 % O2, 100 ppm NO"
+
+provenance_tier:
+  tier: 4
+  note: >
+    Experimental markers. The paper says that mass transfer becomes rate
+    controlling above 700 degF (journal p. 298), so these runs are outside the
+    range of the kinetic study.
+
+acquisition:
+  method: digitised
+  figure: "Figure 13 (CO conversion, effect of temperature, journal page 297), curve C"
+  tool: "poppler pdftoppm at 300 dpi, enlarged crop; axes calibrated on the printed ticks (100 and 80 % on the ordinate, 0, 5, 10, 15 on the abscissa)"
+  procedure: >
+    The three circle centres of curve C read against the printed ticks. The
+    space velocities fall on 10, 13 and 16.
+  operator: "Claude Sonnet 5.5 (assisted), reviewed by the gallery maintainers"
+  date: 2026-12-23
+  estimated_error: >
+    About +/- 1 percentage point in conversion and +/- 0.3 in space velocity.
+
+columns:
+  - {name: figure, unit: "-", description: "13"}
+  - {name: species, unit: "-", description: "CO"}
+  - {name: curve, unit: "-", description: "curve C (750 F)"}
+  - {name: temperature_F, unit: "degF", description: "salt-bath temperature"}
+  - {name: space_velocity, unit: "L/(min g cat)", description: "space velocity as on the axis"}
+  - {name: conversion_pct, unit: "%", description: "measured conversion"}
+
+redistribution_basis: >
+  Numerical values are facts and are not protected by copyright (Feist
+  Publications v. Rural Telephone, 1991). Extraction for scientific research by
+  a research organisation with lawful access is covered by Art. 15n Auteurswet
+  (implementing DSM Directive (EU) 2019/790 Art. 3). The original figure and
+  table images are NOT reproduced.

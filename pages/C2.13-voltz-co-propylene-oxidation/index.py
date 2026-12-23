@@ -16,24 +16,29 @@
 
 # %% [markdown]
 # ---
-# title: "Three-way catalyst: Voltz CO and propylene oxidation kinetics (Voltz et al., 1973)"
-# description: "The self-inhibited Langmuir-Hinshelwood rates behind most catalytic-converter models, their rate maximum in CO, and their integral reactor rebuilt against the paper's own curves and data."
+# title: "CO and propylene oxidation on a platinum catalyst: the rate law of Voltz et al. (1973)"
+# description: "The self-inhibited Langmuir-Hinshelwood rates of CO and propylene on platinum, their rate maximum in CO, and their integral reactor rebuilt against the paper's own curves and data."
 # categories: [sec:C, struct:S1, struct:S2, tier:T0, data:tier4]
 # date: 2026-11-19
 # ---
 #
-# # Three-way catalyst: Voltz CO and propylene oxidation kinetics
+# # CO and propylene oxidation on a platinum catalyst: the rate law of Voltz et al.
 #
 # **Catalog ID:** `C2.13` · **Structures:** `S1`, `S2` · **Tier:** T0
 #
-# Voltz, Morgan, Liederman and Jacob (1973) measured CO and propylene oxidation
-# on a pelleted platinum-alumina catalyst in an isothermal integral reactor and
-# fitted rate equations in which CO, propylene and NO inhibit both oxidations.
-# Their Table I is still the kinetics of most catalytic-converter models (the
-# monolith of `I1.2` uses it with recalibrated rate constants). This page
-# transcribes the rate law, locates its rate maximum in CO, rebuilds the
-# integral reactor of their eq 1 with pymrm, and tests it against the paper's
-# own calculated curves and measurements of Figures 19 and 20.
+# **The rate law of Voltz, Morgan, Liederman and Jacob (1973) for CO and
+# propylene oxidation on platinum takes propylene in ppm as C6, which is half the
+# propylene ppm; read as plain ppm, it no longer follows the authors' own
+# calculated curves.** The authors measured both oxidations on a fresh pelleted
+# platinum-alumina catalyst in a reactor close to isothermal, and in their rate
+# equations CO, propylene and NO inhibit both reactions. This page rebuilds that
+# reactor with pymrm and compares it with the calculated lines and the
+# measurements of Figures 19 and 20 at 550 °F: with C6 the space-time factor
+# inferred from the lines scatters by 0.047 dex (11 % in space velocity), with
+# plain ppm by 0.143 dex. The scatter that is left is about ten times the reading
+# error, so the page comes close to the authors' calculation but does not
+# reproduce it. Against the measurements the root-mean-square miss is 6.3
+# percentage points for CO and 13.3 for propylene.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -60,6 +65,7 @@ from gallery_bootstrap import setup
 setup(PAGE, PYMRM, GALLERY_REF);  # the semicolon stops the cell echoing the path
 
 # %%
+import re
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -82,8 +88,8 @@ def show(styler, uuid):
 # %% [markdown]
 # ## Background
 #
-# A car's exhaust converter has to burn CO and unburnt hydrocarbons in a few
-# milliseconds of contact with platinum, starting from a cold engine. The
+# A car's exhaust converter has to burn CO and unburnt hydrocarbons over
+# platinum, starting from a cold engine. The
 # chemistry that sets its warm-up is unusual: CO adsorbs so strongly on
 # platinum that it blocks the oxygen it needs, so over most conditions adding
 # CO *slows* the CO oxidation. A rate that falls with its own reactant gives a
@@ -95,7 +101,9 @@ def show(styler, uuid):
 # experiments at 400 to 700 °F with synthetic gas (CO, propylene, O2, NO, CO2,
 # 10 % water) and engine exhaust, and fitted Langmuir-Hinshelwood forms by
 # integrating the integral-reactor design equation through the bed for every run
-# and minimising the squared conversion errors by pattern search.
+# and minimising the squared conversion errors by pattern search. Oh and
+# Cavendish (1982) used this rate law, with recalibrated rate constants, in their
+# monolith converter model (`I1.2`).
 
 # %% [markdown]
 # ## The published model
@@ -145,7 +153,8 @@ def show(styler, uuid):
 # takes. Assumptions, each stated where the paper is silent:
 #
 # - the bed is isothermal at the salt-bath temperature (the paper's bed
-#   thermocouples showed this except at the highest CO and propylene together);
+#   thermocouples showed this except at the highest CO and propylene together,
+#   which among the feeds of Figures 19 and 20 is curve A);
 # - O2 is consumed by the stoichiometry CO + ½ O2 and C3H6 + 9/2 O2 (eq 1 is
 #   written per reactant; whether the authors depleted O2 is not stated, so the
 #   scatter of $a$ is also computed without depletion, below);
@@ -173,14 +182,17 @@ print(cite_data(load_meta("voltz-1973-table1.csv", page=PAGE)))
 # %% [markdown]
 # ## The data
 #
-# Three datasets from this paper, each with a provenance sidecar, regenerated
-# by `extract_figures.py` from a local copy of the PDF:
+# Four datasets from this paper, each with a provenance sidecar. All but the
+# Figure 13 readings are regenerated by `extract_figures.py` from a local copy
+# of the PDF:
 #
 # - `voltz-1973-fig19-fig20.csv`: the measured conversions (markers) of
 #   Figures 19 (CO) and 20 (propylene) at 550 °F for the seven synthetic-gas
 #   compositions A to G of `voltz-1973-fig19-fig20-conditions.csv`. Table I was
-#   fitted to these runs among others, so agreement with them is reproduction
-#   of the fit, not validation.
+#   fitted to these runs among others, so this comparison is not a validation.
+# - `voltz-1973-fig13-750F.csv`: three markers of Figure 13 (CO conversion at
+#   750 °F, 0.7 % CO, 100 ppm propylene, 3 % O2, 100 ppm NO), read on a 300 ppi
+#   render, used under Reuse to show where the rate law stops being applicable.
 # - `voltz-1973-calculated-lines.csv`: where the authors' own calculated lines
 #   cross 50 % (Figure 19) or 40 % (Figure 20) conversion, 13 points. They test
 #   whether this page computes what the authors computed.
@@ -198,6 +210,10 @@ print(cite_data(load_meta("voltz-1973-table1.csv", page=PAGE)))
 obs = load_data("voltz-1973-fig19-fig20.csv", page=PAGE)
 lines = load_data("voltz-1973-calculated-lines.csv", page=PAGE)
 oc = load_data("oh-cavendish-1982-parameters.csv", page=I12).set_index("symbol")
+fig13 = load_data("voltz-1973-fig13-750F.csv", page=PAGE)
+# reading error of the calculated lines, in % of space velocity, from their sidecar
+READ_ERR_PCT = float(re.search(r"[0-9.]+", load_meta(
+    "voltz-1973-calculated-lines.csv", page=PAGE)["acquisition"]["estimated_error"]).group())
 print(cite_data(load_meta("voltz-1973-fig19-fig20.csv", page=PAGE)))
 print(f"{len(obs)} markers ({(obs.figure == 19).sum()} CO, {(obs.figure == 20).sum()} "
       f"propylene); {len(lines)} calculated-line points")
@@ -273,6 +289,13 @@ def study(par=PAR, hc_basis=2.0, o2_consumed=True, n=N_CELLS, power=2,
     worst = lines.iloc[order[-1]]
     m["largest_dev_point"] = f"{worst.figure}{worst.curve}"
     m["largest_dev_margin_dex"] = dev[order[-1]] - dev[order[-2]]
+    m["a_spread_pct"] = 100.0 * (10 ** m["a_spread_dex"] - 1.0)   # space velocity, percent
+    # conversion this reactor gives where the authors' line at that point reads its level
+    rx_w = IntegralReactor(par, T_FIG, COND[worst.curve], hc_basis=hc_basis,
+                           o2_consumed=o2_consumed, n=n)
+    m["largest_dev_line_pct"] = float(worst.conversion_pct)
+    m["conv_at_largest_dev_pct"] = float(
+        rx_w.solve(m["a_fit"] / worst.space_velocity)[0 if worst.figure == 19 else 1])
     m["a_fit_over_a_0C"] = m["a_fit"] / A_ZERO_C
     other = np.log10(a_per_point(par, 3.0 - hc_basis, o2_consumed, n))  # the other basis
     m["a_spread_other_basis_dex"] = other.std()
@@ -365,12 +388,14 @@ ax.set_title("Eq 2 at 100 ppm propylene, 3 % O$_2$, no NO")
 ax.legend()
 plt.show()
 display(Markdown(
-    f"The rate peaks at {base['co_max_400F']:.3f} % CO at 400 °F, "
+    f"The fitted law peaks at {base['co_max_400F']:.3f} % CO at 400 °F, "
     f"{base['co_max_550F']:.3f} % at 550 °F and {base['co_max_700F']:.3f} % at 700 °F "
     f"(100 ppm propylene). {claims['feeds_above_max']} of the {len(COND)} feeds of "
     "Figures 19 and 20 start above the maximum at their own propylene (by a factor "
     f"{min(base['feed_over_max']):.2f} at least), so at the inlet of every run CO "
-    "inhibits its own oxidation. The maximum moves to higher CO with temperature "
+    "inhibits its own oxidation, as the paper measured (Figures 4 and 11). The "
+    "maximum at 550 °F is below the CO of every one of these feeds, so it is reached only "
+    "inside the bed. The maximum moves to higher CO with temperature "
     "because $k_{a_1}$ has a negative activation energy: the inhibition weakens as "
     "the catalyst warms."))
 
@@ -395,7 +420,9 @@ display(Markdown(
     f"{base['a_spread_other_basis_dex'] / base['a_spread_dex']:.1f} times more. The C6 "
     "basis is the one the paper's text defines and the one its curves follow. The "
     f"largest remaining deviation is point {base['largest_dev_point']} (figure and "
-    f"curve), {base['largest_dev_margin_dex']:.3f} dex ahead of the next."))
+    f"curve), {base['largest_dev_margin_dex']:.3f} dex ahead of the next. There the "
+    f"authors' line reads {base['largest_dev_line_pct']:.0f} % conversion and this reactor "
+    f"gives {base['conv_at_largest_dev_pct']:.0f} %."))
 display(Markdown(
     f"Without O2 depletion the 13 values scatter by {base['a_spread_no_o2_dex']:.3f} dex "
     f"and $a$ = {base['a_fit_no_o2']:.4f}: the calculated lines do not decide whether "
@@ -428,23 +455,29 @@ display(Markdown(
     f"model misses the CO markers by {base['rms_fig19_pp']:.1f} percentage points "
     f"(root mean square, mean {base['bias_fig19_pp']:+.1f}) and the propylene markers "
     f"by {base['rms_fig20_pp']:.1f} (mean {base['bias_fig20_pp']:+.1f}). The value of "
-    f"$a$ is {base['a_fit_over_a_0C']:.2f} times $a_0$ (the value with $F$ at 550 °F, "
-    "the space velocity in litres at 0 °C and the stated bulk density): the paper's basis for the gas volume and the catalyst "
-    "volume is not recoverable from its text, and no basis it states reproduces its "
-    "curves without this factor."))
+    f"$a$ is {base['a_fit_over_a_0C']:.2f} times $a_0$. In $a_0$ the catalyst volume is "
+    "the bulk volume of 1 g, $F$ is at 550 °F and the litre is at 0 °C. The paper calls $V$ the "
+    "volume of catalyst and gives neither the pellet density nor the temperature of the litre. "
+    "If $V$ is the volume of the pellets alone and the other choices in $a_0$ are the paper's, "
+    f"{base['a_fit_over_a_0C']:.2f} is the solid fraction of the bed, a voidage of "
+    f"{1 - base['a_fit_over_a_0C']:.2f}. The paper does not say which volume it used."))
 display(Markdown(
     f"The mean misses are {base['bias_fig19_pp']:+.2f} ± {base['bias_se_fig19_pp']:.2f} "
     f"(CO) and {base['bias_fig20_pp']:+.2f} ± {base['bias_se_fig20_pp']:.2f} "
     "(propylene) percentage points: the mean of the seven curve means ± the standard error over curves. Figure 20 curve A dominates the "
     f"propylene miss (root mean square {base['rms_20A_pp']:.1f}, mean "
     f"{base['bias_20A_pp']:+.1f}), while the model matches the authors' own line for that "
-    f"curve to {base['dev_20A_dex']:+.3f} dex in $a$: that miss is the paper's own."))
+    f"curve to {base['dev_20A_dex']:+.3f} dex in $a$: that miss is the paper's own. Curve A "
+    "is also the feed with the highest CO and propylene together, where the paper saw a "
+    "temperature rise in the bed. That does not explain the miss: a warmer bed would convert "
+    "more, and the model already converts more than the markers (positive mean miss)."))
 
 # %% [markdown]
 # ## Validation
 #
-# - **The authors' calculation reproduced:** the spread of $a$ over the 13
-#   calculated-line points, above.
+# - **Comparison with the authors' calculated lines:** the spread of $a$ over the
+#   13 calculated-line points and the conversion at the point of largest gap,
+#   printed below.
 # - **Oh and Cavendish's constants:** `I1.2`'s statement that the adsorption
 #   constants and activation energies are Voltz's, unit-converted at face value, is checked
 #   (mol % to mole fraction is a factor 100, ppm to mole fraction $10^6$, °R to
@@ -456,6 +489,15 @@ display(Markdown(
 #   order of the outlet conversion of curve A on a ladder of grids.
 
 # %%
+display(Markdown(
+    f"**Comparison with the authors' calculated lines:** on the C6 basis $a$ scatters by "
+    f"{base['a_spread_dex']:.3f} dex over the 13 points, about {base['a_spread_pct']:.0f} % in "
+    f"space velocity. The points were read to about {READ_ERR_PCT:.0f} % (sidecar of "
+    "`voltz-1973-calculated-lines.csv`), so this reactor comes close to the authors' "
+    "calculation but does not reproduce it. The largest gap is point "
+    f"{base['largest_dev_point']}: where the authors' line reads "
+    f"{base['largest_dev_line_pct']:.0f} % conversion, this reactor gives "
+    f"{base['conv_at_largest_dev_pct']:.0f} %. The cause is not established."))
 display(Markdown(
     f"Oh and Cavendish's adsorption pre-exponentials agree with Voltz's converted ones "
     f"to a relative {base['oc_K_pre_max_relgap']:.1e} at worst, and their activation "
@@ -488,6 +530,8 @@ claims.exact("largest_dev_point", base["largest_dev_point"],
 claims.value("a_spread_dex", base["a_spread_dex"], unit="dex")
 claims.value("a_spread_other_basis_dex", base["a_spread_other_basis_dex"], unit="dex")
 claims.value("a_fit_over_a_0C", base["a_fit_over_a_0C"])
+claims.value("a_spread_pct", base["a_spread_pct"], unit="% in space velocity")
+claims.value("conv_at_largest_dev_pct", base["conv_at_largest_dev_pct"], unit="%")
 claims.value("a_spread_no_o2_dex", base["a_spread_no_o2_dex"], unit="dex")
 claims.value("a_fit_no_o2", base["a_fit_no_o2"], unit="s L/(min g)")
 claims.value("dev_20A_dex", base["dev_20A_dex"], atol=0.01, unit="dex")
@@ -575,7 +619,9 @@ print(f"detected by failure: exponent 1 with k_a3 = 0 leaves d ln r/dCO > 0 (fac
 # conversion) and the observed order. With it the page shows two things the
 # paper does not state: the propylene ppm of its feeds enter the rates halved,
 # as its "ppm of propylene (as C6 FID)" implies, and the space velocities of the
-# figures relate to $V/F$ by a factor no stated basis explains. A `solve_ivp` march computes the same reactor; the pymrm form
+# figures correspond to a $V/F$ below that of the bulk bed volume (the factor is
+# printed under Results; a voidage would give it if the paper's $V$ is the pellets
+# alone). A `solve_ivp` march computes the same reactor; the pymrm form
 # is what carries over to the dispersed, non-isothermal and monolith models
 # that reuse these kinetics (`I1.2`).
 
@@ -587,16 +633,77 @@ print(f"detected by failure: exponent 1 with k_a3 = 0 leaves d ln r/dCO > 0 (fac
 #   ppm as C6, half the propylene ppm; using propylene ppm directly overstates
 #   its inhibition and spreads the reconstruction of the paper's own curves
 #   (the table above).
-# - **Space velocity.** Before comparing with the paper's figures, fix $a$ from
-#   its calculated curves as above; the stated bulk density with $F$ at 550 °F and the space velocity in litres at
-#   0 °C do not reproduce them.
-# - **Rate constants per platinum area** for a monolith: `I1.2` (Oh and
-#   Cavendish), whose adsorption constants are these converted with propylene ppm at face
-#   value; on the C6 basis found here, $K_2$ and $K_3$ for propylene mole
-#   fractions are half and a quarter of theirs.
+
+# %%
+oc_all = oc.reset_index()
+
+
+def oc_feed(case):
+    """Inlet mole fractions of CO, propylene and NO of a case of Oh and Cavendish's Table I."""
+    f = oc_all[oc_all.case == case].set_index("symbol").value
+    return f["y_CO_in"], f["y_C3H6_in"], f["y_NO_in"]
+
+
+def oc_denominator(T, co, hc, no, s2=1.0, s3=1.0):
+    """G of Oh and Cavendish's eq 4 divided by T, with K2 and K3 scaled by s2 and s3."""
+    K = {k: oc.loc[k + "_A", "value"] * np.exp(-oc.loc[k + "_dH_over_R", "value"] / T)
+         for k in ("K1", "K2", "K3", "K4")}
+    return ((1 + K["K1"] * co + s2 * K["K2"] * hc) ** 2
+            * (1 + s3 * K["K3"] * co ** 2 * hc ** 2) * (1 + K["K4"] * no ** 0.7))
+
+
+# CO rate with Oh and Cavendish's K2 halved and K3 quartered and k1 kept, over their rate
+mix1 = oc_denominator(600.0, *oc_feed("case 1")) / oc_denominator(600.0, *oc_feed("case 1"), .5, .25)
+mix2 = oc_denominator(600.0, *oc_feed("case 2")) / oc_denominator(600.0, *oc_feed("case 2"), .5, .25)
+# Figure 13, 750 degF, curve C: the rate law with a from the lines, against the markers
+inlet13 = COND["D"]     # 0.7 % CO, 100 ppm propylene, 3 % O2, 100 ppm NO, as in Figure 13
+model13 = [march(PAR, float(fig13.temperature_F.iloc[0]), inlet13, base["a_fit"] / sv)[0]
+           for sv in fig13.space_velocity]
+print("Figure 13, 750 degF: space velocity", fig13.space_velocity.tolist(),
+      "measured", fig13.conversion_pct.tolist(), "model", [round(v, 1) for v in model13])
+display(Markdown(
+    "- **Space velocity.** Before comparing with the paper's figures, fix $a$ from its "
+    "calculated curves as above; $a_0$ (the bulk volume of 1 g, $F$ at 550 °F, the litre at "
+    "0 °C) does not reproduce them. The space velocities of the figures correspond to "
+    f"{base['a_fit_over_a_0C']:.2f} times the $V/F$ of the bulk bed volume, which a voidage of "
+    f"{1 - base['a_fit_over_a_0C']:.2f} would give if the paper's $V$ is the pellets alone. In a "
+    "packed-bed model with rates per bulk volume, multiply the Table I rates by "
+    f"{base['a_fit_over_a_0C']:.2f}, a factor inferred from the authors' curves and not stated "
+    f"in the paper; without it conversion is reached {1 / base['a_fit_over_a_0C']:.1f} times too fast.\n"
+    "- **Rate constants per platinum area** for a monolith: `I1.2` (Oh and Cavendish), "
+    "whose adsorption constants are these converted with propylene ppm at face value; on the "
+    "C6 basis found here, $K_2$ and $K_3$ for propylene mole fractions are half and a quarter "
+    "of theirs. Do not put these values into Oh and Cavendish's set: they fitted $k_1$ and "
+    "$k_2$ with their own $K_2$ and $K_3$ (their p. 30). With $k_1$ kept, the change raises the "
+    f"CO rate {mix1:.1f} times at the case 1 feed of `I1.2` at 600 K and {mix2:.1f} times at the "
+    "case 2 feed. Use their set as printed, or refit $k_1$ and $k_2$.\n"
+    "- **Range.** The paper reports kinetics between 400 and 700 °F (its Conclusions, p. 301) "
+    "and says that mass transfer becomes rate controlling above 700 °F (p. 298). Do not use "
+    f"the rate law alone there: at {fig13.temperature_F.iloc[0]:.0f} °F and "
+    f"{fig13.space_velocity.iloc[0]:.0f} L/(min g), with {inlet13[0]} % CO, {inlet13[1]:.0f} ppm "
+    f"propylene, {inlet13[2]} % O$_2$ and {inlet13[3]:.0f} ppm NO, it gives {model13[0]:.0f} % CO "
+    f"conversion where the paper measured {fig13.conversion_pct.iloc[0]:.1f} % (Figure 13, read "
+    f"to about 1 percentage point). This page compares the rate law with data at "
+    f"{T_FIG:.0f} °F only."))
+
+# %% [markdown]
+# - **Catalyst state.** Table I is for the fresh pelleted catalyst. For other states
+#   the paper changes only the two rate frequency factors: 0.35 (CO) and 0.23
+#   (propylene) times Table I after 5,000 equivalent miles of aging in unleaded fuel
+#   exhaust, 0.12 and 0.11 after 20,000 (Table II, p. 300; data at 550 °F), and 3.5
+#   times Table I for a fresh Engelhard PTX platinum monolith, a factor estimated from
+#   limited data on crushed pieces and supported by preliminary data on whole monoliths
+#   (p. 301).
 # - Related pages: `I1.2` (converter light-off with these kinetics), `C1.1`
 #   (the Hougen-Watson formalism these forms come from), `C2.1` and `C2.10`
 #   (other LHHW kinetics in integral reactors).
+
+# %%
+for _lit, _name in (("0.047", "a_spread_dex"), ("0.143", "a_spread_other_basis_dex"),
+                    ("11", "a_spread_pct"), ("6.3", "rms_fig19_pp"), ("13.3", "rms_fig20_pp")):
+    claims.says(_lit, _name)     # the numbers of the opening
+if not 8.0 <= base["a_spread_pct"] / READ_ERR_PCT <= 12.0:
+    raise ValueError("the opening says the scatter is about ten times the reading error")
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
