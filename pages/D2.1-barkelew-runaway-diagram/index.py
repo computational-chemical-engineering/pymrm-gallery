@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Barkelew's runaway diagram"
-# description: "The 1959 chart that collapses the runaway boundary of a cooled tubular reactor onto two dimensionless groups - rebuilt from the paper that reprints it, and tested where a similarity reduction is supposed to fail."
+# description: "Barkelew's 1959 chart puts the runaway boundary of a cooled tubular reactor on two dimensionless groups. The page rebuilds it from a paper that reprints it, computes the critical point on each curve, and compares the critical inlet pressure with a criterion that keeps the Arrhenius law."
 # categories: [sec:D, struct:S2, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-08-01
 # ---
@@ -27,11 +27,15 @@
 # **Catalog ID:** `D2.1` · **Structures:** `S2` (plug flow with reaction) · **Tier:** T0
 #
 # A cooled tubular reactor runs away when the heat it makes outruns the heat the
-# wall can take. Barkelew integrated that problem a great many times and found
-# that the boundary between safe and unsafe operation collapses onto **two
-# dimensionless groups**, so that one chart covers every first-order exothermic
-# reaction. This page rebuilds the chart, and then asks the question a collapse
-# always invites: how well does it actually collapse?
+# wall can take. For plug flow, one first-order reaction, a feed at the constant
+# wall temperature and a rate that rises exponentially with temperature, the
+# balances contain only two dimensionless groups, $N$ (cooling) and $S$ (adiabatic
+# temperature rise). **Under these conditions one chart holds the runaway boundary
+# of every tube, and for the base case computed here, at wall temperatures of 600
+# to 700 K, its critical inlet pressure is within 4.1 % of a criterion that keeps
+# the Arrhenius law.** The chart is Barkelew's (1959); this page rebuilds it from a
+# paper that reprints it, Van Welsenaere and Froment (1970), which also supplies the
+# base case and the criterion.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -91,13 +95,14 @@ claims = Claims(PAGE.split("-")[0])
 # large parameter range and *correlated* the results, choosing groups in which
 # the whole family of solutions falls onto one picture. There is no formula at
 # the end of it; there is a chart, and using it takes trial and error. What it
-# buys is generality: the same four curves serve any tube, any coolant
-# temperature, any first-order exothermic chemistry.
+# buys is generality: the same curves serve any tube, wall temperature and
+# first-order exothermic reaction, as long as the feed enters at the wall
+# temperature and the rate rises exponentially with temperature.
 #
 # That difference, an explicit criterion against a similarity reduction, is why
-# this is a separate page and not a section of `D2.2`. A collapse is a claim that
-# a two-parameter family really is two-parameter, and claims like that are
-# testable, including where they fail. `D2.2` has no such claim to test.
+# this is a separate page and not a section of `D2.2`. The reduction to two groups
+# is exact for the exponential rate law. What can be tested is how much that rate
+# law costs, and how constant the hot spot at the critical point is.
 #
 # **Terminology, as both papers are careful about it.** With gas and solid at the
 # same temperature the ideal tubular reactor is an initial-value problem along
@@ -115,20 +120,21 @@ claims = Claims(PAGE.split("-")[0])
 # ### Where this comes from, and where it does not
 #
 # **Barkelew's paper was not consulted.** *Chem. Engng Prog. Symp. Ser.* 55 (1959)
-# 37 is pre-DOI, is not on disk, and has no open-access route. Everything on this
-# page is read from **Van Welsenaere & Froment (1970)**, whose Section 5 is
+# 37 is pre-DOI, is not on disk, and has no open-access route. The page is built
+# from **Van Welsenaere & Froment (1970)**, whose Section 5 is
 # explicitly a comparison with Barkelew: it reprints his diagram as their Fig. 9,
 # says what his axes mean, states the one numerical property of his critical
-# locus, and applies their own criterion in his notation. That is the reprint
+# locus, and applies their own criterion in his notation. The definition of his
+# dimensionless temperature is read from **Froment (1967)**, *Ind. Engng Chem.*
+# 59(2) 18, reference 3 of that paper. That is the reprint
 # route this repository uses for `F1.3` and `B1.6`, and the distinction is kept in
 # the metadata: `reference` is Barkelew, `reference_read_from` is Van Welsenaere &
 # Froment.
 #
 # The consequence matters for reading this page. **Everything below is Barkelew's
-# method as Van Welsenaere and Froment describe and use it.** Where his own paper
-# would have given definitions, theirs gives sentences, and the reconstruction of
-# his groups from those sentences is set out explicitly so that it can be checked
-# rather than believed.
+# method as Van Welsenaere and Froment describe and use it.** Their paper gives his
+# groups in sentences, not in formulas, so the step from those sentences to the
+# formulas is set out explicitly and can be checked.
 #
 # ### The reactor
 #
@@ -171,14 +177,13 @@ claims = Claims(PAGE.split("-")[0])
 # diagram.
 
 # %% [markdown]
-# ### What is forced by the printed text, and what is not
+# ### Where the definitions come from
 #
-# Section 5 gives $\tau$ a name and uses it, but never writes it down, so the
-# boxed definition is a **reconstruction**. Most of it is forced by what is
-# printed. One step is not, and the page says which is which rather than calling
-# the whole thing pinned.
+# Section 5 names $\tau$ but does not define it. Most of the definition follows
+# from what Section 5 prints; the linearisation temperature does not, and is taken
+# from Froment (1967, p. 19).
 #
-# **Forced: the shape of the reduced system, and the reference temperature.**
+# **From Section 5: the shape of the reduced system, and the reference temperature.**
 # The two sentences Section 5 gives in words are
 #
 # > *"$N/S$ is the ratio of the rate of heat transfer per unit volume at $\tau = 1$
@@ -195,23 +200,30 @@ claims = Claims(PAGE.split("-")[0])
 # $\tau$ is $S$ itself, and their own Eq. 32 turns that into
 # $S = a(\Delta T)_{ad}/T_w^2$.
 #
-# **Forced too, by a third printed statement, is that the exponent is $\tau$ and
-# not a multiple of it.** Section 5 states that their own first criterion becomes
+# **Also from Section 5: the exponent is $\tau$ and not a multiple of it.** The
+# paper states that its own first criterion becomes
 # $\tau_m = 1$ in these variables. With a rate $\propto \mathrm{e}^{\lambda\tau}$
 # the maxima curve is $y \propto \tau\,\mathrm{e}^{-\lambda\tau}$ and its peak
 # sits at $\tau = 1/\lambda$, so their printed $\tau_m = 1$ forces $\lambda = 1$.
 #
-# **Not forced: the temperature at which the exponent is linearised.** Nothing in
-# the paper says it. $a(T-T_w)/T_w^2$ is the tangent to $\ln k$ at the wall, but
-# the tangent at their own critical hot spot, $a(T-T_w)/T_M^2$, and the chord
-# between the two, $a(T-T_w)/(T_w T_M)$, satisfy every sentence quoted above
+# **From Froment (1967): the temperature at which the exponent is linearised.**
+# Section 5 does not say it. $a(T-T_w)/T_w^2$ is the tangent to $\ln k$ at the wall,
+# but the tangent at their own critical hot spot, $a(T-T_w)/T_M^2$, and the chord
+# between the two, $a(T-T_w)/(T_w T_M)$, satisfy the sentences quoted above
 # equally well: all three vanish at $T_w$, all three are linear in $T - T_w$, and
-# each comes with its own consistent $k_w$. That is a Frank–Kamenetskii
-# convention, not a constraint from the paper.
+# each comes with its own consistent $k_w$. Froment's description of the same
+# diagram settles it:
 #
-# It is, however, **testable**, and this page tests it twice: once as a
-# deliberate defect in the break table, and once against the blow-up positions of
-# their Fig. 10. The wall tangent wins both times.
+# > *"$N/S$ is the ratio of the rate of heat transfer per unit volume at $\tau = 1$,
+# > where $\tau = (E/RT_s^2)(T - T_s)$ to the rate of heat generation per unit volume
+# > at $\tau = 0$ and zero conversion"*
+#
+# with $T_s$ the coolant temperature. That is the boxed definition. Froment, De Wilde
+# and Bischoff (2011, p. 513) print the same form about a reference temperature $T_r$.
+#
+# The choice also has consequences that can be computed, and this page does so
+# twice: once as a deliberate defect in the break table, and once against the
+# blow-up positions of their Fig. 10. The wall tangent fits best both times.
 #
 # Substituting and rescaling the contact time by $\zeta = A k_w z$ leaves **two
 # parameters and nothing else**:
@@ -251,8 +263,10 @@ claims = Claims(PAGE.split("-")[0])
 # > *"It was observed that for all $S$-values $\tau_m$ at the point of tangency was
 # > very close to $1{\cdot}275$."*
 #
-# That is the claim this page is built to test, and it is a **similarity claim**:
-# a statement that one number characterises the critical condition for every $S$.
+# This page computes $\tau_m$ at the tangency for each $S$. It is a statement about
+# the ordinate of the critical point, not about the reduction to two groups: with
+# the exponential rate law the critical $N/S$ is one function of $S$ whether or not
+# $\tau_m$ is constant along it.
 #
 # ### Where the two papers meet
 #
@@ -283,13 +297,16 @@ claims = Claims(PAGE.split("-")[0])
 # compared with `D2.2`. For that the base case of their Section 1 is used
 # unchanged (loaded in the next section).
 #
-# **Assumptions carried, all of them the papers'.** Plug flow; no axial
-# dispersion of heat or mass; constant wall temperature; constant physical
+# **Assumptions carried, all of them the paper's.** Plug flow; no axial
+# dispersion of heat or mass; constant wall temperature; feed at the wall
+# temperature; constant physical
 # properties; one irreversible reaction, first order in the limiting reactant with
 # the second reactant in large excess; gas and solid at the same temperature. On
 # top of these, Barkelew's own: the Arrhenius factor replaced by an exponential in
-# $\tau$, which is accurate near $T_w$ and increasingly wrong above it, and
-# wrong in the unsafe direction, as the results below show.
+# $\tau$, which is accurate near $T_w$ and overestimates the rate increasingly
+# above it. On its own this error is on the safe side: it predicts runaway too
+# early, by 5.05 % in the critical inlet pressure of the base case at 600 K and by
+# 7.70 % at 700 K (computed below).
 #
 # **One trap in getting the numbers out**, inherited from `D2.2`. This is a 1970
 # scan and the Elsevier full-text API returns the publisher's OCR of it, which
@@ -321,8 +338,9 @@ print(f"tangency: Richardson pair (h, h/2) with h = {H_TAN}; quadrature capped a
 #
 # **These are not measurements.** Barkelew's chart correlates his own numerical
 # integrations; Van Welsenaere and Froment's numbers are their own closed-form
-# extrapolations and Runge–Kutta runs. Neither paper contains an experiment, so
-# this page is provenance tier 6, validated against a published reference
+# extrapolations and Runge–Kutta runs. Their paper contains no experiment
+# (Barkelew's was not read), so this page is provenance tier 6, validated against a
+# published reference
 # solution in the same sense as [`B1.1`](../B1.1-thiele-weisz-hicks/) and
 # [`D2.2`](../D2.2-van-welsenaere-froment-runaway/), and not against experiment.
 #
@@ -331,7 +349,7 @@ print(f"tangency: Richardson pair (h, h/2) with h = {H_TAN}; quadrature capped a
 # at the tangency points and the circles at $\tau_m/S = 1/S$) were deliberately
 # not measured: that would be a figure digitisation, and the printed 1.275 makes
 # it unnecessary. Four positions *were* measured off Fig. 10, for the one question
-# nothing printed can settle; they are quarantined in their own cell near the end
+# that Section 5 leaves open; they are quarantined in their own cell near the end
 # of the page, they are not in either CSV, and they are awaiting a maintainer's
 # visual review.
 
@@ -447,7 +465,7 @@ def peak_position(S):
 
 
 ZETA_PEAK = {S: peak_position(S) for S in (S_PRINTED[0], S_PRINTED[-1])}
-print("the four curves Barkelew's diagram is drawn with:", S_PRINTED)
+print("the four S-curves of their Fig. 9:", S_PRINTED)
 print("pymrm hot spot position at the tangency: "
       + ", ".join(f"zeta = {z:.3f} at S = {S:.0f}" for S, z in ZETA_PEAK.items()))
 
@@ -505,10 +523,10 @@ print("tau_m at the envelope tangency, against the step size h in ln S\n"
       + "\nthe two Richardson estimates differ by below 1e-4 % of the value "
       + f"(here {RICH_GAP:.1e} %),"
       + "\nso the extrapolated tangency is converged well past the four figures quoted."
-      + f"\n\nmean |dev| from {TAU_STATED} over the four S-curves Barkelew drew:"
+      + f"\n\nmean |dev| from {TAU_STATED} over the four S-curves of their Fig. 9:"
       + f"\n  at h = 0.04 (a plausible fixed choice) : {MAD_H004:.3f} %"
       + f"\n  extrapolated to h -> 0                 : {MAD_CONV:.3f} %"
-      + f"\nthe fall in tau_m from S = {S_PRINTED[0]:.0f} to S = 200, this page's main result:"
+      + f"\nthe fall in tau_m from S = {S_PRINTED[0]:.0f} to S = 200:"
       + f"\n  at h = 0.04                            : {DRIFT_H004:+.3f} %"
       + f"\n  extrapolated to h -> 0                 : {DRIFT_CONV:+.3f} %"
       + f"\n  so a fixed h = 0.04 INFLATES the drift by {INFLATION:.3f} points, "
@@ -525,10 +543,10 @@ print("tau_m at the envelope tangency, against the step size h in ln S\n"
 # as the exactly defined mathematical object it is, not as an artefact of a step
 # size nobody varied.
 #
-# And the bias is **not** neutral with respect to what this page concludes. It
+# And the bias is **not** neutral with respect to the drift of $\tau_m$ with $S$. It
 # grows monotonically with $S$, from 0.09 % at $S = 4$ to 0.66 % at $S = 200$,
-# which is the *same direction* as the drift in $\tau_m$ that is this page's main
-# new result. An unconverged step would therefore have inflated the conclusion:
+# which is the *same direction* as the drift. An unconverged step would
+# therefore have inflated it:
 # at $h = 0.04$ the fall from $S = 4$ to $S = 200$ reads 0.5 percentage points
 # steeper than it is, 5 % of the drift. The drift survives convergence, but a page
 # that had not checked would not have known that.
@@ -593,15 +611,16 @@ print(f"largest tau_m drawn on the diagram: {TAU_DRAWN_MAX:.2f}")
 
 
 # %% [markdown]
-# ### Does it collapse?
+# ### Is $\tau_m$ at the critical point one number?
 #
-# The whole value of the chart is that the tangency points share one $\tau_m$. The
-# paper says 1.275, for all $S$. Here is $\tau_m$ at the tangency over
-# $S = 3$ to 200 instead of the 4 to 32 Barkelew drew, at the converged step
-# size.
+# The paper says that $\tau_m$ at the tangency is very close to 1.275 for all $S$.
+# Here is $\tau_m$ at the tangency over $S = 3$ to 200, a wider range than the 4 to
+# 32 of their Fig. 9, at the converged step size. The last lines show what it would
+# cost to use 1.275 at every $S$ instead of the tangency itself: the change of the
+# critical $N/S$, at the 13 values of $S$ of the table and at 12 values between them.
 
 # %%
-def collapse_table(tan_u, tan_t, one_u, stated=TAU_STATED):
+def tangency_table(tan_u, tan_t, one_u, stated=TAU_STATED):
     tab = pd.DataFrame({
         "S": S_WIDE,
         "(N/S) tangency": [tan_u[S] for S in S_WIDE],
@@ -610,12 +629,12 @@ def collapse_table(tan_u, tan_t, one_u, stated=TAU_STATED):
         "(N/S) at tau_m=1": [one_u[S] for S in S_WIDE],
         "gap to the right %": [(one_u[S] - tan_u[S]) / tan_u[S] * 100 for S in S_WIDE],
     })
-    tab["drawn by Barkelew"] = ["yes" if S in S_PRINTED else "" for S in S_WIDE]
+    tab["in Fig. 9"] = ["yes" if S in S_PRINTED else "" for S in S_WIDE]
     return tab
 
 
-TAB = collapse_table(TAN_U, TAN_T, ONE_U)
-drawn = TAB[TAB["drawn by Barkelew"] == "yes"]
+TAB = tangency_table(TAN_U, TAN_T, ONE_U)
+drawn = TAB[TAB["in Fig. 9"] == "yes"]
 MAD_DRAWN = drawn["dev from 1.275 %"].abs().mean()
 MAD_WIDE = TAB["dev from 1.275 %"].abs().mean()
 PEAK_S = float(TAB.S[TAB["tau_m tangency"].idxmax()])
@@ -623,35 +642,53 @@ _t = TAB["tau_m tangency"].values
 PEAK_MARGIN = float(np.min(_t.max() - np.delete(_t, np.argmax(_t))) / _t.max())
 DROP_4_32 = TAN_T[S_PRINTED[0]] - TAN_T[S_PRINTED[-1]]
 GAPS = TAB["gap to the right %"].values
+
+# the critical N/S when one hot spot is used for every S, against the tangency;
+# searched between the S values of the table too
+S_BETWEEN = [float(np.sqrt(lo * hi)) for lo, hi in zip(S_WIDE[:-1], S_WIDE[1:])]
+
+
+def one_level_change(level, Ss=tuple(sorted(S_WIDE + S_BETWEEN))):
+    """Change of the critical N/S (%) when it is read at tau_m = level."""
+    return {S: (u_at_tau(S, level) / tangency(S)[0] - 1.0) * 100 for S in Ss}
+
+
+ONE_LEVEL = one_level_change(TAU_STATED)
+S_WORST = max(ONE_LEVEL, key=lambda S: abs(ONE_LEVEL[S]))
+NS_CHANGE_MAX = abs(ONE_LEVEL[S_WORST])
 print(TAB.to_string(index=False, float_format=lambda v: f"{v:8.4f}")
-      + f"\n\nover the four S-curves Barkelew drew : mean |dev| {MAD_DRAWN:.3f} %, "
+      + f"\n\nover the four S-curves of Fig. 9 : mean |dev| {MAD_DRAWN:.3f} %, "
       + f"tau_m from {drawn['tau_m tangency'].min():.4f} to {drawn['tau_m tangency'].max():.4f}"
-      + f"\nover S = {min(S_WIDE):.0f} to {max(S_WIDE):.0f}          : mean |dev| {MAD_WIDE:.3f} %, "
+      + f"\nover S = {min(S_WIDE):.0f} to {max(S_WIDE):.0f}             : mean |dev| {MAD_WIDE:.3f} %, "
       + f"tau_m from {TAB['tau_m tangency'].min():.4f} to {TAB['tau_m tangency'].max():.4f}"
       + f"\nlargest tau_m at S = {PEAK_S:.0f}; it falls by {DROP_4_32:.4f} from S = 4 to S = 32"
       + f"\nthe gap is positive for {int((GAPS > 0).sum())} of the {len(TAB)} values of S"
-      + f"   (range {GAPS.min():.1f} to {GAPS.max():.1f} %)")
+      + f"   (range {GAPS.min():.1f} to {GAPS.max():.1f} %)"
+      + f"\n\ncritical N/S read at tau_m = {TAU_STATED} for every S, against the tangency, %:\n  "
+      + ", ".join(f"S = {S:.0f}: {ONE_LEVEL[S]:+.2f}" for S in S_WIDE)
+      + f"\n  largest change over {len(ONE_LEVEL)} values of S: {NS_CHANGE_MAX:.2f} % at S = {S_WORST:.0f}")
 
 # %% [markdown]
-# $\tau_m$ at the tangency is not a constant. It is largest at
-# $S = 4$, at the very left edge of the range Barkelew drew, and falls
-# monotonically thereafter, so 1.275 is a good summary of his four curves and a
-# steadily worse one outside them. The panel below shows the drift, and shows how
-# far outside his range it has to be pushed before the collapse stops being
-# usable.
+# $\tau_m$ at the tangency is not a constant. Of the values in the table it is
+# largest at $S = 4$, the smallest $S$ of their Fig. 9, and it falls monotonically
+# above that, by 0.06 up to $S = 32$. So 1.275 is a good summary of the four curves
+# of Fig. 9 and a less good one at larger $S$. That does not contradict the paper,
+# which says *"very close to"*; the computation gives the size and the direction of
+# the difference.
 #
-# This is not a contradiction of anything the paper asserts. Section 5 says *"very
-# close to"*, which already declines to claim a constant, and the crosses printed
-# on their Fig. 9 could not have resolved a change of 0.06 in $\tau_m$ across
-# $S = 4$–32 anyway. What the computation supplies is the size of "very close to",
-# and the fact that it has a sign and a direction.
+# This is not a failure of the two groups: the critical $N/S$ is a single function
+# of $S$ at every $S$. It also matters little for the boundary. With
+# $\tau_m = 1.275$ in place of the tangency the critical $N/S$ changes by 1.1 %
+# at $S = 3$ and by less at the other values of $S$ up to 200 tried here. The two
+# groups are no longer enough when the Arrhenius law is kept: that adds a third
+# one, whose effect is computed under Validation.
 #
-# The second statement in Section 5 survives intact: the point $\tau_m/S = 1/S$
+# The second statement in Section 5 holds as well: the point $\tau_m/S = 1/S$
 # lies to the right of the tangency for **every** $S$ tested, so Van Welsenaere
-# and Froment's first criterion is more conservative than Barkelew's everywhere,
-# not merely on the four curves they could see. The size of that margin is not in
-# either paper: it shrinks from 24 % of $N/S$ at $S = 4$ to 1.2 % at
-# $S = 200$.
+# and Froment's first criterion is more conservative than Barkelew's over the whole
+# range computed here. Section 5 calls the margin *"a bit"*; the crosses and circles
+# of their Fig. 9 show it shrinking with $S$. Computed, it falls from 24 % of $N/S$
+# at $S = 4$ to 1.2 % at $S = 200$.
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.2))
@@ -659,9 +696,9 @@ ax = axes[0]
 ax.semilogx(TAB.S, TAB["tau_m tangency"], "o-", color="k", lw=1.6, ms=5)
 ax.axhline(TAU_STATED, color="tab:red", ls="--", lw=1.4, label=f"their stated {TAU_STATED}")
 ax.axvspan(min(S_PRINTED), max(S_PRINTED), color="tab:blue", alpha=0.10,
-           label="the range Barkelew drew")
+           label="the range of their Fig. 9")
 ax.set(xlabel="$S$", ylabel=r"$\tau_m$ at the tangency",
-       title="the collapse, and where it drifts")
+       title=r"Is $\tau_m$ at the critical point one number?")
 ax.legend(fontsize=8)
 
 ax = axes[1]
@@ -677,9 +714,9 @@ plt.show()
 # %% [markdown]
 # ### What the two criteria predict for a real tube
 #
-# $N$ depends only on the wall temperature and the tube radius; $S$ carries the
-# inlet pressure. So Barkelew's criterion, read backwards, gives a critical inlet
-# pressure for any $T_w$, which is what the circled crosses on their Fig. 8 are.
+# For this catalyst and heat-transfer coefficient $N$ depends only on the wall
+# temperature and the tube radius; $S$ carries the inlet pressure. So Barkelew's
+# criterion, read backwards, gives a critical inlet pressure for any $T_w$, which is what the circled crosses on their Fig. 8 are.
 # The comparison below recomputes both sides: Barkelew's tangency locus with his
 # exponential rate law, against Van Welsenaere and Froment's first criterion
 # back-integrated with the **true** Arrhenius law, the quantity their Example 1
@@ -795,7 +832,7 @@ print(CMP[CMP.Tw.isin([600., 625., 650., 675., 700.])].to_string(
 #
 # The second factor is the ratio of the critical $S$ at the tangency to the
 # critical $S$ at $\tau_m = 1$ at the same $N$: a **purely dimensionless**
-# quantity, so it does not inherit the reconstruction at all. Only the first
+# quantity, so it does not depend on how $\tau$ is linearised. Only the first
 # factor does.
 
 # %%
@@ -876,9 +913,11 @@ plt.show()
 # more than the total discrepancy; the tangency criterion sits above $\tau_m = 1$
 # and pushes the other way by a growing amount. The two have opposite sign at
 # every wall temperature and the total is smaller in magnitude than either
-# component at all of them. That is the honest reading of *"agree extremely
-# well"*: the agreement is better than either approximation taken alone, and it is
-# better for a reason neither paper states.
+# component at all of them. So for this tube the *"agree extremely well"* of the
+# paper is better than either approximation taken alone. Section 5 states both
+# directions: the modified rate equation runs away earlier, and the paper's first
+# criterion is *"slightly more conservative than Barkelew's"*. The page adds their
+# sizes and shows that they partly cancel here.
 #
 # ### How much earlier the simplified rate law runs away
 #
@@ -960,20 +999,20 @@ print(f3.to_string(index=False, float_format=lambda v: f"{v:9.4f}")
       + f"\nWith the true rate law {N_TRUE} of the four cases reach {T_TOP:.0f} K inside the tube;"
       + f"\nwith Barkelew's exponential {N_EXP} of the same four reach the top of the paper's"
       + "\ntemperature axis before the end of the tube, which is what their Fig. 10 shows,"
-      + "\nand why his chart is conservative.")
+      + "\nso the exponential rate law on its own is on the safe side.")
 
 # %% [markdown]
-# ### The one printed object that can discriminate the reconstruction
+# ### A check of the dimensionless temperature on Fig. 10
 #
 # Everything checked so far lives either inside the reduced system, which
 # contains no reference temperature at all, or compares two criteria against each
-# other. None of it can settle the one step of the reconstruction that the paper
-# does not print: the temperature at which the exponent is linearised.
-#
-# Their **Fig. 10** can, because it is drawn with the simplified rate law, and the
+# other. Their **Fig. 10** tests the temperature at which the exponent is
+# linearised, because it is drawn with the simplified rate law, and the
 # position at which each curve leaves the top of the printed 800 K axis depends on
 # that choice directly. The previous cell already computed those four positions.
-# Comparing them is the decisive test, and it is the only one available.
+# Comparing them is a test that is independent of the definition. The definition
+# itself is printed in Froment (1967, p. 19) for Barkelew's diagram:
+# $\tau = (E/RT_s^2)(T-T_s)$ with $T_s$ the coolant temperature.
 #
 # > **Review status: not yet page evidence.** The four positions on the printed
 # > figure are *curve positions read off a scan*, not values the paper prints, so
@@ -983,8 +1022,7 @@ print(f3.to_string(index=False, float_format=lambda v: f"{v:9.4f}")
 # > for that review; they are **not** in either committed CSV and nothing else on
 # > this page depends on them. The case file carries a non-blocking follow-up
 # > asking for the review. Until it happens, read the next table as an indication.
-# > The reconstruction stands on the printed sentences either way; this only
-# > makes it decisive rather than merely consistent.
+# > The definition of $\tau$ stands on the printed sentences either way.
 
 # %%
 # ---------------------------------------------------------------------------
@@ -1024,7 +1062,7 @@ def fig10_table(case=CASE, p0=P0_FIG, rtol=1e-10):
 
 def fig10_summary(fig10, hottest, devs):
     names = list(devs.columns[1:])
-    page, alt = names[0], names[1:3]          # the wall tangent; the two permitted others
+    page, alt = names[0], names[1:3]          # the wall tangent; the two alternatives
     d_page = devs[page].abs().values
     alt_d = np.concatenate([devs[nm].abs().dropna().values for nm in alt])
     n_run = {nm: int(fig10[nm].notna().sum()) for nm in names}
@@ -1075,9 +1113,10 @@ print("\n".join(lines))
 
 # %% [markdown]
 # The wall tangent reproduces all four printed positions,
-# three of them to under one percent and the fourth to 2.4 %. Every alternative
-# that the printed sentences permit fails *qualitatively*, not marginally.
-# Linearising at $T_M$, or on the chord from $T_w$ to $T_M$, weakens the
+# three of them to under one percent and the fourth to 2.4 %. The two
+# alternatives tried that the sentences of Section 5 leave open fail
+# *qualitatively*, not marginally. Linearising at $T_M$, or on the chord from $T_w$
+# to $T_M$, weakens the
 # temperature dependence enough that most of the four cases never reach 800 K at
 # all inside the printed 1 m of tube (three of four for the $T_M$ tangent, two of
 # four for the chord), and the ones that do run away are off by 29 to 59 %.
@@ -1086,9 +1125,9 @@ print("\n".join(lines))
 # them reach it within the first 0.3 mm of tube, against 0.4 to 0.8 m in the
 # figure.
 #
-# So the reconstruction is not merely consistent with the printed text: subject
-# to the maintainer's review of those four positions, it is the only member of its
-# family that reproduces the paper's own figure.
+# So, subject to the maintainer's review of those four positions, the figure agrees
+# with the printed definition: of the linearisations tried here, only the tangent at
+# the wall temperature reproduces it.
 
 # %% [markdown]
 # ## Validation
@@ -1103,7 +1142,7 @@ print("\n".join(lines))
 #
 # | # | check | what it tests | what it cannot see |
 # |---|---|---|---|
-# | 1 | $\tau_m$ at the envelope tangency against their 1.275 | the exponential temperature dependence, and the choice of $N/S$ and $\tau_m/S$ as the collapsing groups | the dimensional definitions of $N$ and $S$ (the reduced system does not contain them) and, as measured below, all but a little of the reaction order |
+# | 1 | $\tau_m$ at the envelope tangency against their 1.275 | the exponential temperature dependence and the form of the reduced system | the dimensional definitions of $N$ and $S$ (the reduced system does not contain them) and, as measured below, all but a little of the reaction order |
 # | 2 | the $\tau_m = 1$ point lies right of the tangency, every $S$ | the sign and ordering claim of Section 5 | magnitude; it is a sign test |
 # | 3 | Barkelew's critical $p^0$ against the criterion 1 back-integration | the dimensional group definitions and the reference temperature | **nothing about $B$**: it is invariant under any rescaling of $B$ down to floating point, structurally and not by luck, hence blind to $(-\Delta H)$, $\rho_b$ and $p_B^0$, measured below. It is also nearly blind to $C$, including the $c_p\rho_g$ trap, which check 5 catches instead |
 # | 4 | pymrm against the phase-plane quadrature | the operator assembly, the discretisation, **and the reduced model as the finite-volume route transcribes it**: the two routes do *not* share a `reaction` function, and a defect in `BarkelewTube.reaction` alone makes the pymrm solve fail, measured below | a defect written identically into *both* transcriptions, and everything dimensional: it lives entirely inside the reduced system |
@@ -1161,7 +1200,7 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 
 def check1(tm=None, Ss=S_PRINTED):
     """mean |dev| of tau_m at the tangency from their 1.275 over the four
-    S-curves Barkelew drew; None when the envelope ceases to exist."""
+    S-curves of Fig. 9; None when the envelope ceases to exist."""
     d = []
     for S in Ss:
         _, t = tangency(S, tm)
@@ -1269,8 +1308,8 @@ print("a row that CANNOT fail, printed so it is not mistaken for evidence\n"
       + f"\n  p0 is multiplied by exactly 1/T_w ~ 1/{CMP.Tw.mean():.0f}, so the deviation is "
       + f"forced to be about {100 * (1 - 1 / CMP.Tw.mean()):.2f} %"
       + "\n  whatever the model, the groups or the criterion happen to be. This row"
-      + "\n  is a units check on one factor; it tests nothing about the reconstruction."
-      + "\n  The row that DOES test the reconstruction is the T_M linearisation above,"
+      + "\n  is a units check on one factor; it tests nothing about the definition of tau."
+      + "\n  The row that DOES test the definition is the T_M linearisation above,"
       + f"\n  {BASE3:.3f} % -> {C3_TM:.3f} %, and the Fig. 10 comparison earlier on the page.")
 
 # %%
@@ -1388,7 +1427,9 @@ def order_study(orders=(0.5, 1.0, 2.0), expo=np.exp):
         ts.append([n] + [t for _, t in tg])
         us.append([n] + [u for u, _ in tg])
     tv, uv = np.array(ts)[:, 1:], np.array(us)[:, 1:]
-    return ts, us, dict(tmin=tv.min(), tmax=tv.max(),
+    vs_first = (uv / uv[orders.index(1.0)] - 1.0) * 100      # N/S needed against order 1, %
+    return ts, us, dict(half_S4=vs_first[0, 0], half_S32=vs_first[0, -1], two_S4=vs_first[-1, 0],
+                        tmin=tv.min(), tmax=tv.max(),
                         spread=100 * (tv.max() - tv.min()) / tv.min(),
                         u_lo=uv[-1, 0], u_hi=uv[0, 0], factor=uv[0, 0] / uv[-1, 0])
 
@@ -1404,10 +1445,35 @@ print("tau_m at the tangency (the ordinate of Barkelew's critical point)\n"
       + "than the spread with"
       + f"\nS alone. The abscissa is a different matter: at S = 4 it moves from "
       + f"{ORD['u_lo']:.3f} to {ORD['u_hi']:.3f},"
-      + f"\na factor of {ORD['factor']:.2f}. So their 1.275 characterises the exponential"
+      + f"\na factor of {ORD['factor']:.2f}. Against the first-order chart, order one half needs"
+      + f"\n{ORD['half_S4']:+.1f} % in N/S at S = 4 and {ORD['half_S32']:+.1f} % at S = 32, and second order "
+      + f"{ORD['two_S4']:+.1f} %"
+      + "\nat S = 4. So their 1.275 characterises the exponential"
       + "\ntemperature dependence and says almost nothing about the reaction order,"
       + "\nwhile the chart itself is order-specific. Check 1 should be read that way"
       + "\nand no further.")
+
+
+# %%
+# The third group: exp(tau) replaced by the Arrhenius factor, exp(tau/(1 + tau/gamma))
+# with gamma = a/T_w. Then N and S alone no longer fix the boundary.
+GAMMA_625 = CASE.a / 625.0
+
+
+def arrhenius_ns(gamma, Ss=S_PRINTED):
+    """Critical N/S with the Arrhenius factor at gamma, and its change (%) from the chart."""
+    tm_g = lambda N, S, **kw: tau_max_phase(N, S, expo=lambda t: np.exp(t / (1.0 + t / gamma)))
+    u = {S: tangency(S, tm_g)[0] for S in Ss}
+    return u, {S: (u[S] / tangency(S)[0] - 1.0) * 100 for S in Ss}
+
+
+ARR_U, ARR_D = arrhenius_ns(GAMMA_625)
+print(f"critical N/S with the Arrhenius law kept, gamma = a/T_w = {GAMMA_625:.2f} "
+      "(the base case at 625 K)\n"
+      + pd.DataFrame({"S": S_PRINTED, "chart (exponential)": [TAN_U[S] for S in S_PRINTED],
+                      "Arrhenius": [ARR_U[S] for S in S_PRINTED],
+                      "change %": [ARR_D[S] for S in S_PRINTED]}).to_string(
+          index=False, float_format=lambda v: f"{v:8.4f}"))
 
 # %% [markdown]
 # ### Claims
@@ -1429,6 +1495,8 @@ claims.value("tau_m_tangency_mad_pct_wide", MAD_WIDE, rtol=1e-4, unit="%")
 claims.exact("tau_m_tangency_peak_S", PEAK_S, margin=PEAK_MARGIN, min_margin=1e-5,
              note="argmax over S_WIDE; margin: relative lead over the next largest")
 claims.value("tau_m_drop_S4_S32", DROP_4_32, rtol=1e-4)
+claims.value("ns_change_tau1275_max_pct", NS_CHANGE_MAX, rtol=1e-4, unit="%",
+             note="critical N/S read at tau_m = 1.275 against the tangency, 25 values of S, 3 to 200")
 claims.value("gap_right_S4_pct", GAPS[S_WIDE.index(4.0)], rtol=1e-4, unit="%")
 claims.value("gap_right_S200_pct", GAPS[-1], rtol=1e-4, unit="%")
 claims.count("gap_right_positive_count", GAPS, 0.0, min_margin=0.1, relative=False,
@@ -1529,8 +1597,16 @@ claims.value("order_tau_min", ORD["tmin"], rtol=1e-4)
 claims.value("order_tau_max", ORD["tmax"], rtol=1e-4)
 claims.value("order_spread_pct", ORD["spread"], rtol=1e-4, unit="%")
 claims.value("order_abscissa_factor_S4", ORD["factor"], rtol=1e-4)
+claims.value("order_half_vs_first_ns_S4_pct", ORD["half_S4"], rtol=1e-4, unit="%")
+claims.value("order_half_vs_first_ns_S32_pct", ORD["half_S32"], rtol=1e-4, unit="%")
+claims.value("order_two_vs_first_ns_S4_pct", ORD["two_S4"], rtol=1e-4, unit="%")
+claims.value("arrhenius_vs_exp_ns_S4_pct", ARR_D[4.0], rtol=1e-4, unit="%",
+             note="critical N/S at S = 4 with gamma = a/T_w at 625 K against the exponential law")
 
 # prose
+claims.says("4.1", "barkelew_vs_vwf_worst_dev_pct")     # opening
+claims.says("-5.05", "rate_law_alone_dev_pct_600K")     # assumptions
+claims.says("-7.70", "rate_law_alone_dev_pct_700K")
 claims.says("0.5", "zeta_peak_S4")                      # PyMRM implementation
 claims.says("0.1", "zeta_peak_S32")
 claims.says("below 13", "tau_drawn_max")
@@ -1538,8 +1614,9 @@ claims.says("0.09", "bias_h004_S4_pct")                 # Results, step size
 claims.says("0.66", "bias_h004_S200_pct")
 claims.says("0.5", "drift_inflation_points")
 claims.says("5", "drift_inflation_pct")
-claims.says("4", "tau_m_tangency_peak_S")               # Does it collapse?
+claims.says("4", "tau_m_tangency_peak_S")               # Is tau_m one number?
 claims.says("0.06", "tau_m_drop_S4_S32")
+claims.says("1.1", "ns_change_tau1275_max_pct")
 claims.says("24", "gap_right_S4_pct")
 claims.says("1.2", "gap_right_S200_pct")
 claims.says("3", "fig10_page_n_under_1pct")             # Fig. 10
@@ -1552,6 +1629,10 @@ claims.says("0.3", "fig10_square_z_max_mm")
 claims.says("1.767", "barkelew_vs_vwf_mean_dev_pct")    # Read the tables
 claims.says("7.210", "check3_TM_pct")
 claims.says("99.8", "square_dropped_pct")
+claims.says("37", "order_half_vs_first_ns_S4_pct")      # Reuse
+claims.says("8.5", "order_half_vs_first_ns_S32_pct")
+claims.says("-39", "order_two_vs_first_ns_S4_pct")
+claims.says("-14", "arrhenius_vs_exp_ns_S4_pct")
 print(f"{len(claims.metrics)} claims registered, {sum(len(v) for v in claims.quoted.values())} "
       "prose literals checked")
 
@@ -1600,6 +1681,8 @@ brk("one-sided difference (S, S e^h) instead of centred", "tangency_truncation_o
                      {S: CONV[S] for S in (4.0, 200.0)}))
 brk("second Richardson pair (0.02, 0.01) instead of (0.005, 0.0025)", "richardson_pair_gap_pct",
     max(abs((4 * RAW[S][0.01] - RAW[S][0.02]) / 3 - RICH1[S]) / CONV[S] * 100 for S in RAW))
+brk("one hot spot tau_m = 1.3 instead of 1.275 for every S", "ns_change_tau1275_max_pct",
+    max(abs(v) for v in one_level_change(1.3).values()))
 brk("the stated 1.275 read as 1.257", "tau_m_tangency_mad_pct_wide",
     float(np.mean([abs(TAN_T[S] - 1.257) / 1.257 * 100 for S in S_WIDE])))
 
@@ -1755,8 +1838,13 @@ brk("Fig. 9 ordinate limit read as 0.5", "tau_drawn_max",
 LAM = "exponent 1.1 tau instead of tau"
 _, _, ORD_L = order_study(expo=lambda t: np.exp(1.1 * t))
 for metric, key in (("order_tau_min", "tmin"), ("order_tau_max", "tmax"),
-                    ("order_spread_pct", "spread"), ("order_abscissa_factor_S4", "factor")):
+                    ("order_spread_pct", "spread"), ("order_abscissa_factor_S4", "factor"),
+                    ("order_half_vs_first_ns_S4_pct", "half_S4"),
+                    ("order_half_vs_first_ns_S32_pct", "half_S32"),
+                    ("order_two_vs_first_ns_S4_pct", "two_S4")):
     brk(LAM, metric, ORD_L[key])
+brk("gamma taken at T_w = 700 K instead of 625 K", "arrhenius_vs_exp_ns_S4_pct",
+    arrhenius_ns(CASE.a / 700.0, Ss=[4.0])[1][4.0])
 
 print(pd.DataFrame(BREAK).to_string(index=False, formatters={
     "clean": lambda v: f"{v:.5g}" if isinstance(v, float) else str(v),
@@ -1765,32 +1853,26 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # %% [markdown]
 # ## What pymrm adds
 #
-# **The envelope is computed rather than drawn.** Barkelew's construction is a
-# tangency between a curve and the envelope of a family, and in 1959 both had to
-# be drawn and the tangency judged by eye, which is why Section 5 can only report
-# that $\tau_m$ there was *"very close to"* one number, and why the crosses on
-# their Fig. 9 sit where a draughtsman put them. Solving the reduced system on
-# demand makes the envelope the *locus of tangency points* (one bracketed root
-# per $S$, at a step size extrapolated until the answer no longer depends on it),
-# so the tangency $\tau_m$ becomes a quantity with a value at every $S$ rather
-# than a constant asserted for four of them. That is what makes the drift visible
-# at all, and the step-size study is what makes the drift trustworthy: the naive
-# fixed step biases it in exactly the direction that would have flattered the
-# conclusion.
+# **The tangency has a value at every $S$.** Section 5 reports that $\tau_m$ at the
+# tangency was *"very close to"* 1.275 and gives no values per curve. Here the
+# envelope is computed as the locus of tangency points (one bracketed root per $S$,
+# at a step size extrapolated until the answer no longer depends on it), so
+# $\tau_m$ has a value at every $S$ and its drift can be read. The step-size study is
+# what makes the drift trustworthy: a naive fixed step exaggerates it.
 #
 # **The two criteria can be put in one picture in dimensional variables, and then
 # taken apart.** Section 5's comparison is qualitative in the text and graphical
 # in Fig. 8, and mixes rate laws: Barkelew's values use his exponential, theirs
 # use the true Arrhenius factor. Computing the intermediate case (their criterion,
 # his rate law) factorises the difference exactly into a rate-law part and a
-# criterion part, and the answer is that they have opposite signs at every wall
-# temperature and partly cancel. Neither paper states that, and it is why "agree
-# extremely well" is true.
+# criterion part. Section 5 states the direction of each; the page adds their sizes
+# and shows that they partly cancel for this tube.
 #
-# **And the range is no longer set by what fits on a sheet of paper.** Barkelew
-# drew four curves, $S = 4$ to 32; the collapse is tested here from $S = 3$ to
-# 200 at no extra cost, which is where a similarity reduction is supposed to be
-# interrogated.
+# **The range is wider than that of Fig. 9.** Their reprint shows four curves,
+# $S = 4$ to 32. Froment (1967, Fig. 1) reprints Barkelew's diagram with $S = 2$ and
+# 64 as well, and Froment, De Wilde and Bischoff (2011, Fig. 11.5.3-1) plot his
+# critical line up to $S$ of about 100. The tangency is computed here from $S = 3$
+# to 200.
 #
 # **The pymrm reactor is the cross-check, not the workhorse.** The diagram is
 # drawn by quadrature, which is cheaper and more accurate for a two-equation
@@ -1799,32 +1881,46 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # converges under refinement onto the marched hot spots of their Fig. 3.
 #
 # **What this page does not add.** It does not improve on either method. Both are
-# cheap; the reactor here is a two-equation ODE and the full sweep takes seconds.
-# Nothing here is validated against a measurement, and neither source paper
-# contains one.
+# cheap; the reactor here is a two-equation ODE.
+# Nothing here is validated against a measurement, and Van Welsenaere and Froment's
+# paper contains none (Barkelew's was not read).
 
 # %% [markdown]
 # ## Reuse
 #
-# The dimensionless system is the *generic* first-order exothermic tube, so the
-# diagram is reusable as it stands: compute $N = C/(A k_w)$ and
-# $S = a(\Delta T)_{ad}/T_w^2$ for the tube in hand (`n_group`, `s_group` in
-# `model.py`) and read the critical $S$ off the tangency locus. Nothing in
-# `BarkelewTube` or `tau_max_phase` is specific to this chemistry.
+# The diagram holds for one first-order reaction in plug flow with the feed at the
+# wall temperature. For such a tube compute $N = C/(A k_w)$ and
+# $S = a(\Delta T)_{ad}/T_w^2$ (`n_group`, `s_group` in `model.py`) and read the
+# critical $S$ off the tangency locus. Nothing in `BarkelewTube` or `tau_max_phase`
+# is specific to this chemistry. A feed hotter than the wall needs more cooling than
+# the chart gives; Morbidelli and Varma (1982, Fig. 3) give critical curves for other
+# feed temperatures.
 #
 # Three ways to extend it:
 #
 # - **A different reaction order.** In the quadrature route this is the `order`
 #   argument of `tau_max_phase`, which the validation section already uses for
-#   $n = \tfrac12, 1, 2$: the tangency $\tau_m$ barely moves, so the chart is far
-#   more general than "first order" suggests, though the *position* of the
-#   tangency in $N/S$ does shift. To cross-check it with pymrm, change
-#   `BarkelewTube.reaction` to $y^n \mathrm{e}^{\tau}$ in the same way; the rest of
-#   the machinery is untouched.
+#   $n = \tfrac12, 1, 2$. The tangency $\tau_m$ barely moves, but the chart does not
+#   carry over: at $S = 4$ a reaction of order one half needs 37 % more cooling
+#   ($N/S$) than the first-order chart gives, still 8.5 % more at $S = 32$, and a
+#   second-order reaction needs 39 % less at $S = 4$. For order one half the
+#   first-order chart is therefore on the unsafe side, so compute the tangency locus
+#   for the order in hand, with the inlet rate in both groups: for order $n$,
+#   $N = C/[A k_w (p^0)^{n-1}]$, which then depends on the inlet pressure. Morbidelli
+#   and Varma (1982, Fig. 2) give critical curves for orders 0 to 3. To cross-check
+#   with pymrm, change `BarkelewTube.reaction` to $\max(y,0)^n \mathrm{e}^{\tau}$. For
+#   $n < 1$ the reactant runs out at a finite length and Newton can fail on a domain
+#   that reaches beyond it: solve `BarkelewTube` directly with `zeta_end` at 1.1 to 1.5
+#   times the hot-spot position instead of calling `tau_max_pymrm`, whose locating
+#   solve starts on a domain of 1.
 # - **Keep the true Arrhenius factor.** Replace $\mathrm{e}^{\tau}$ by
 #   $\exp[\tau/(1+\tau/\gamma)]$ with $\gamma = a/T_w$ in both routes and the
-#   family gains a third parameter. The collapse then holds only asymptotically
-#   as $\gamma \to \infty$, and the machinery here measures how fast.
+#   family gains a third parameter. The two groups are then enough only in the limit
+#   $\gamma \to \infty$: at $S = 4$ and the $\gamma$ of the base case at 625 K the
+#   critical $N/S$ is 14 % lower than on the chart. Morbidelli and Varma (1982, Fig. 2)
+#   give the critical curves for $\gamma = 20$, 100 and $\infty$;
+#   [`D2.3`](../D2.3-morbidelli-varma-generalised-sensitivity/) treats their
+#   generalized criterion.
 # - **Add axial dispersion.** Build a `construct_grad`/`construct_div` diffusion
 #   operator, add it to `jac_const`, and change the inlet to a Danckwerts
 #   condition, $v x - D\,\mathrm{d}x/\mathrm{d}\zeta = v x_{in}$, i.e.

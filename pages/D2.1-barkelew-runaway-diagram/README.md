@@ -1,8 +1,16 @@
 # D2.1: Barkelew's runaway diagram
 
-The 1959 chart that collapses the runaway boundary of a cooled tubular reactor
-onto two dimensionless groups, rebuilt from the paper that reprints it, and
-tested where a similarity reduction is supposed to fail.
+A cooled tubular reactor runs away when the heat it makes outruns the heat the
+wall can take. For plug flow, one first-order reaction, a feed at the constant
+wall temperature and a rate that rises exponentially with temperature, the
+balances contain only two dimensionless groups, *N* (cooling) and *S* (adiabatic
+temperature rise). **Under these conditions one chart holds the runaway boundary
+of every tube, and for the base case computed here, at wall temperatures of 600
+to 700 K, its critical inlet pressure is within
+4.1 <!-- claim: barkelew_vs_vwf_worst_dev_pct --> % of a criterion that keeps
+the Arrhenius law.** The chart is Barkelew's (1959); this page rebuilds it from a
+paper that reprints it, Van Welsenaere and Froment (1970), which also supplies the
+base case and the criterion.
 
 - **Structures:** `S2` (plug flow with reaction)
 - **Reference (the origin of the result, NOT consulted):** Barkelew (1959),
@@ -10,7 +18,11 @@ tested where a similarity reduction is supposed to fail.
 - **Read from:** Van Welsenaere & Froment (1970), Chem Eng Sci 25(10) 1503–1516,
   doi:10.1016/0009-2509(70)85073-4; their §5 is a comparison with Barkelew and
   reprints his diagram as their Fig. 9
-- **Runtime:** about 3.5 min
+- **Also read:** Froment (1967), Ind. Engng Chem. 59(2) 18, p. 19 and 20 (reference 3
+  of that paper): the definition of τ and another reprint of the diagram; Froment, De
+  Wilde & Bischoff (2011), *Chemical Reactor Analysis and Design*, 3rd ed., p. 513 and
+  514; Morbidelli & Varma (1982), AIChE J. 28(5) 705, Figs. 2 to 5
+- **Runtime:** about 4 min
 - **Source:** `index.py` (paired with `index.ipynb`); model code in `model.py`
   (`Case`, the groups `n_group` and `s_group`, the quadrature `tau_max_phase`,
   the pymrm reduced tube `BarkelewTube` and `tau_max_pymrm`, the tangency
@@ -20,30 +32,29 @@ tested where a similarity reduction is supposed to fail.
 ## The reprint route, and what it does and does not licence
 
 Barkelew's paper is pre-DOI, is not on disk and has no open-access route. It was
-**not** consulted. Everything on this page comes from Van Welsenaere & Froment's
+**not** consulted. The page is built from Van Welsenaere & Froment's
 Section 5, which names his method, reproduces his diagram, says what his axes
 mean, states the one numerical property of his critical locus, and applies its
 own criterion in his notation. That satisfies the `AGENTS.md` test: the reprint
 both *names* and *uses* the result.
 
-What it does not supply is a definition. Their notation list gives "*N*
-dimensionless group defined by Barkelew" and nothing more, so **the
-dimensionless temperature is a reconstruction**, labelled as such on the page.
-Most of it is forced by print, and one step of it is not:
+What Section 5 does not supply is a formula for τ. Their notation list gives "*N*
+dimensionless group defined by Barkelew" and nothing more. Most of the definition
+follows from what Section 5 prints, and the rest is printed in Froment (1967):
 
-- **Forced.** The *N/S* sentence fixes the cooling term as *Nτ* and the
+- **From Section 5.** The *N/S* sentence fixes the cooling term as *Nτ* and the
   generation as *S y* e^τ, hence τ ∝ (T − T_w) with τ(T_w) = 0. The *S*
   sentence, the one that names the wall temperature, by feeding the reactants
   at it, plus their Eq. 32 gives S = a(ΔT)_ad/T_w². And their own printed
   τ_m = 1 for criterion 1 forces the exponent to be τ itself and not a multiple
   of it, because the maxima curve y ∝ τ e^(−λτ) peaks at 1/λ.
-- **Not forced.** The temperature at which the Arrhenius exponent is
-  linearised. a(T−T_w)/T_w² is the tangent at the wall, but the tangent at T_M
-  and the chord from T_w to T_M satisfy every printed sentence equally. That is
-  a Frank–Kamenetskii convention, not a constraint from the paper, so the page
-  says so rather than calling the whole definition pinned.
+- **From Froment (1967, p. 19).** The temperature at which the Arrhenius exponent
+  is linearised. a(T−T_w)/T_w² is the tangent at the wall, but the tangent at T_M
+  and the chord from T_w to T_M satisfy the sentences of Section 5 equally. Froment
+  prints τ = (E/RT_s²)(T − T_s), with T_s the coolant temperature, for the same
+  diagram: the tangent at the wall.
 
-The unforced step is nevertheless **testable**, and the page tests it twice: as
+The page also computes what that choice does, twice: as
 a deliberate defect in the break table (1.767 <!-- claim: barkelew_vs_vwf_mean_dev_pct --> %
 → 7.210 <!-- claim: check3_TM_pct --> %), and against the
 blow-up positions of their Fig. 10 (see below).
@@ -55,19 +66,23 @@ blow-up positions of their Fig. 10 (see below).
 1.2547 <!-- claim: tau_m_tangency_S16 -->, 1.2293 <!-- claim: tau_m_tangency_S32 -->
 at S = 4, 8, 16, 32, mean deviation
 **1.575 <!-- claim: tau_m_tangency_mad_pct_drawn --> %** over the four curves
-Barkelew drew, **3.512 <!-- claim: tau_m_tangency_mad_pct_wide --> %** over S = 3
+of their Fig. 9, **3.512 <!-- claim: tau_m_tangency_mad_pct_wide --> %** over S = 3
 to 200, where it falls to 1.1622 <!-- claim: tau_m_tangency_S200 -->.
-Nothing was fitted and 1.275 enters no computation.
+Nothing was fitted, and 1.275 does not enter the computation of the tangency. The
+drift is no failure of the two groups: with the exponential rate law the critical
+*N/S* is one function of *S* at every *S*. Reading it at τ_m = 1.275 instead of at
+the tangency changes it by 1.1 <!-- claim: ns_change_tau1275_max_pct --> % at S = 3
+and by less at the other 24 values of S up to 200 tried.
 
 **The tangency is converged, not merely computed.** The envelope is located from
 a difference in ln S over a step h, which carries an O(h²) truncation error; the
 page Richardson-extrapolates the pair (0.01, 0.005) and a second pair
 (0.005, 0.0025) confirms it to below 1e-4 <!-- claim: richardson_pair_gap_pct --> %.
 This matters for the conclusion, not just the digits: the bias grows with S, in
-the *same* direction as the drift the page reports, so a plausible fixed h = 0.04
+the *same* direction as the drift, so a plausible fixed h = 0.04
 would have read the fall from S = 4 to S = 200 as
 -10.277 <!-- claim: drift_h004_pct --> % instead of
--9.764 <!-- claim: drift_converged_pct --> %, inflating the page's own result by
+-9.764 <!-- claim: drift_converged_pct --> %, inflating the drift by
 5 <!-- claim: drift_inflation_pct --> %.
 
 **Barkelew's criterion against Van Welsenaere & Froment's.** Their critical
@@ -90,9 +105,9 @@ Computing the intermediate case separates them exactly:
 
 Opposite signs at all 21 <!-- claim: decomposition_opposite_sign_count --> wall
 temperatures, and the total smaller in magnitude than both components at all
-21 <!-- claim: decomposition_total_smaller_count --> of them. The two errors partly cancel, which is why
-the methods agree better than either approximation does alone. Neither paper
-says this.
+21 <!-- claim: decomposition_total_smaller_count --> of them. The two errors partly cancel, so for
+this tube the methods agree better than either approximation does alone. Section 5
+states both directions; the page adds the sizes and the partial cancellation.
 
 **pymrm against an independent route.** The finite-volume reactor and an
 adaptive phase-plane quadrature that never forms a grid, and that transcribes
@@ -107,36 +122,37 @@ below 0.05 <!-- claim: tube_richardson_vs_march_K --> K from it.
 ## Provenance: tier 6, not experimental
 
 Barkelew's chart correlates his own numerical integrations; every Van Welsenaere
-& Froment number is likewise their own computed value. Neither paper contains an
-experiment. **No figure was digitised into the committed data**: the only
+& Froment number is likewise their own computed value. Their paper contains no
+experiment (Barkelew's was not read). **No figure was digitised into the committed data**: the only
 values in the CSVs from Figs. 9 and 10 are labels printed inside them.
 
 One measurement was taken off a curve, and it is quarantined. The four positions
-at which the Fig. 10 profiles leave the printed 800 K axis are the only printed
-object that can discriminate the unforced step of the reconstruction. They were
+at which the Fig. 10 profiles leave the printed 800 K axis test the linearisation
+temperature independently of the printed definition. They were
 measured by `queue_cases/D2.1/review/extract_figure10.py` (0.4082, 0.4725,
 0.5448, 0.7555 m), the page computes 0.4090, 0.4613, 0.5398, 0.7511 m (0.2 to
-2.4 <!-- claim: fig10_page_worst_dev_pct --> %), and every alternative
-linearisation fails qualitatively: the T_M tangent never reaches 800 K in
+2.4 <!-- claim: fig10_page_worst_dev_pct --> %), and the
+alternatives tried fail qualitatively: the T_M tangent never reaches 800 K in
 3 <!-- claim: fig10_TM_tangent_no_runaway --> of the four cases, the chord in
-2 <!-- claim: fig10_chord_no_runaway -->, and dropping the square (not a permitted
-reading) ignites every case at the inlet, within
+2 <!-- claim: fig10_chord_no_runaway -->, and dropping the square (a deliberate
+defect) ignites every case at the inlet, within
 0.27 <!-- claim: fig10_square_z_max_mm --> mm. **This is awaiting the maintainer's visual
 review** of the numbered overlay in `review/`; until then the page presents it
 as an indication, the case file carries a non-blocking follow-up, and nothing
-else on the page depends on it. The reconstruction stands on the printed
+else on the page depends on it. The definition of τ stands on the printed
 sentences either way.
 
 ## What the page adds
 
-Barkelew's criterion is a tangency between a curve and the envelope of a family,
-which in 1959 had to be drawn and judged by eye. Computed instead, and
-extrapolated to zero step size, the tangency hot spot becomes a quantity with a
-value at every S, and the collapse is seen to drift monotonically downward past
-S ≈ 4, so 1.275 is a good summary of his four curves and a steadily worse one
-outside them. The page also separates the two approximations §5's comparison
-mixes, his tangency criterion and his exponential rate law, and finds their
-errors partly cancel.
+Section 5 reports that τ_m at the tangency was "very close to" 1.275 and gives no
+values per curve. Here the envelope is computed as the locus of tangency points and
+extrapolated to zero step size, so τ_m has a value at every S: it falls above S ≈ 4,
+and 1.275 is a good summary of the four curves of Fig. 9 and a less good one at
+larger S. Froment (1967, Fig. 1) reprints the diagram with S = 2 and 64 as well; the
+page covers S = 3 to 200. The page also separates the two approximations §5's
+comparison mixes, the tangency criterion and the exponential rate law. Section 5
+states the direction of each; the page adds their sizes and shows that they partly
+cancel for the base case.
 
 ## What the checks cannot see: measured, not asserted
 
@@ -156,7 +172,9 @@ headline number:
    so their 1.275 characterises the exponential temperature dependence and
    almost nothing else. The abscissa of the tangency does move, by a factor
    2.24 <!-- claim: order_abscissa_factor_S4 --> at S = 4, so the chart itself is
-   order-specific even though that one number is not.
+   order-specific even though that one number is not: at S = 4 order one half needs
+   37 <!-- claim: order_half_vs_first_ns_S4_pct --> % more *N/S* than the first-order
+   chart gives.
 3. **The critical-pressure check does not move at all under a rescaling of B.**
    That is structural: p⁰ ∝ 1/B on both sides, so it says nothing whatever about
    (−ΔH), ρ_b or p_B⁰. It is also nearly blind to C: the c_p × ρ_g trap below
@@ -169,7 +187,7 @@ headline number:
    τ = a(T−T_w)/T_w² multiplies p⁰ by exactly 1/T_w and nothing else, so its
    99.8 <!-- claim: square_dropped_pct --> % is arithmetic: the page reproduces the same number from the
    baseline table without re-running an ODE. It tests nothing about the
-   reconstruction.
+   definition of τ.
 
 The check on the pymrm route, by contrast, has more power than a reader might
 assume: the two routes do **not** share a `reaction` function, and injecting a
@@ -212,6 +230,26 @@ direction that depends on the wall temperature.
 
 ## Corrections
 
+- 2026-12-23: stated that the exponential rate law is wrong in the unsafe direction.
+  It overestimates the rate above T_w, so on its own it predicts runaway too early:
+  the critical inlet pressure is -5.05 <!-- claim: rate_law_alone_dev_pct_600K --> %
+  off at 600 K and -7.70 <!-- claim: rate_law_alone_dev_pct_700K --> % at 700 K, on the
+  safe side.
+- 2026-12-23: presented the drift of τ_m with S as a limit of the collapse onto two
+  groups. The reduction to N and S is exact for the exponential rate law at every S;
+  only the ordinate of the critical point drifts, and the critical N/S changes by
+  1.1 <!-- claim: ns_change_tau1275_max_pct --> % at S = 3, and by less up to S = 200,
+  when 1.275 is used throughout.
+  The two groups fail when the Arrhenius law is kept.
+- 2026-12-23: the Reuse advice called the chart far more general than first order.
+  Only τ_m barely moves with the order; at S = 4 the critical N/S is
+  37 <!-- claim: order_half_vs_first_ns_S4_pct --> % higher for order one half and
+  changes by -39 <!-- claim: order_two_vs_first_ns_S4_pct --> % for second order.
+- 2026-12-23: stated that Barkelew drew four curves, S = 4 to 32. Those are the curves
+  of Van Welsenaere & Froment's Fig. 9; Froment (1967, Fig. 1) shows six, S = 2 to 64.
+- 2026-12-23: stated that nothing printed settles the linearisation temperature in τ.
+  Froment (1967, p. 19), reference 3 of the paper, prints τ = (E/RT_s²)(T − T_s) with
+  T_s the coolant temperature, which is the definition used here.
 - 2026-10-30: stated that dropping the square from τ makes the exponent so steep
   that nothing runs away, the hottest of the four Fig. 10 cases 1.5 K above the
   wall; that was a march in z' stopping on a step below floating-point spacing.
