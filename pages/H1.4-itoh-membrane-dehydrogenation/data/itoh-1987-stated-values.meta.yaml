@@ -65,9 +65,10 @@ acquisition:
     economical diagnosis is that only the exponential argument is corrupted -
     the printed prefactor is within a factor 54 of exp(dS/R) = 9.0e33 Pa^3, and
     the slope that makes it reproduce the paper's own x_eq is -26,480 K, within
-    7 % of the van 't Hoff slope -24,810 K. That is a diagnosis only; the page
-    uses the reconstruction from x_eq, which assumes nothing about the origin
-    of the printed line. The Arrhenius form of K_P is never needed: the model
+    7 % of the van 't Hoff slope -24,810 K. Itoh, Shindo, Haraya and Hakuta, J. Chem.
+    Eng. Japan 21(4) 399 (1988), Eq. 8, print the same prefactor with the
+    argument -26490/T (2.33e11 Pa^3 at 473 K, 1.2 % below the reconstruction),
+    which confirms it. The page uses the reconstruction from x_eq. The Arrhenius form of K_P is never needed: the model
     is isothermal at 473 K.
   operator: "Claude Fable 5 (builder agent)"
   date: 2026-07-31
@@ -103,9 +104,9 @@ validation:
     factor 33 or k*V_r over a factor 100 does not change it at all, and K_p may
     be divided by 3 or multiplied by 10 with the deviation staying inside
     0.3 %. On the quantity that does vary, 1 - X, the model is 45 % low
-    (0.00166 against 0.0030). The measurement therefore tests the
-    equilibrium-plus-permeation description and neither the kinetics nor the
-    permeance.
+    (0.00166 against 0.0030). The measurement therefore sets lower
+    limits on the kinetics and the permeance (0.1 times alpha_H gives 0.911,
+    0.03 times k*V_r gives 0.75) and no upper ones.
 
 review:
   reviewed_by: null
