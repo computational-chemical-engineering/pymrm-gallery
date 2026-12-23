@@ -1459,3 +1459,87 @@
   metric: crossover_R_t
   date: 2026-12-23
   reason: "the tube radius at which the rung-5 shift is 1 % was found with rung 1's wall coefficient held at its 12.5 mm value; with the coefficient of eq. (11.7.4-1) at each radius there is no such radius between 12.5 and 7.5 mm. Replaced by shift_rung5_R10mm_pct and shift_rung5_R7p5mm_pct; its break row 'tube-radius crossover read as 2 %, not 1 %' goes with it"
+- page: D3.7
+  metric: c_DJK_over_DPost_500K
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; replaced by c_DJK_bed_over_DPost (1.12 instead of 2.0785)"
+- page: D3.7
+  metric: c_scale_post_224
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; replaced by c_scale_pellet_224, both diffusivities per volume of pellet"
+- page: D3.7
+  metric: r3_247_minus_TC2D_tangent_K
+  date: 2026-12-23
+  reason: "the steep line was a chord across the bend of the 2-D curve; replaced by r3_TC2D_tangent_minus_247_K with a line of Fig. 8's slope that touches the curve (the printed 247 C lies below, not above)"
+- page: D3.7
+  metric: r3_TC1D_tangent_C
+  date: 2026-12-23
+  reason: "the steep line is now of Fig. 8's slope and touches the 1-D curve, instead of the chord between the 350 and 400 C crossings; the value moves from 251.38 to 251.48"
+- page: D3.7
+  metric: r3_TC2D_tangent_C
+  date: 2026-12-23
+  reason: "the steep line is now of Fig. 8's slope and touches the 2-D curve, instead of a chord across its bend; the value moves from 246.56 to 248.01"
+- page: D3.7
+  metric: r3_gap_tangent_K
+  date: 2026-12-23
+  reason: "follows from the corrected steep line on both curves; the value moves from 4.82 to 3.47"
+- page: D3.7
+  metric: r5_margin_gain_over_gap
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; the gain of 3.17 gaps was an artefact of the basis, r5_pellet_margin_shift_K gives the shift (0.7 K)"
+- page: D3.7
+  metric: r5_post_TC2D_C
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; replaced by r5_pellet_TC2D_C, a constant factor with both diffusivities per volume of pellet"
+- page: D3.7
+  metric: r5_const_TC2D_C
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; replaced by r5_pellet_TC2D_C, the same constant-factor run on the right basis"
+- page: D3.7
+  metric: r5_D136_TC2D_C
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; the run with the refitted D had the same fault and is dropped; the refit itself stays as r5_D_fit"
+- page: D3.7
+  metric: r5_post_Tx_C
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; replaced by r5_pellet_Tx_C, a constant factor with both diffusivities per volume of pellet"
+- page: D3.7
+  metric: r5_const_Tx_C
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; replaced by r5_pellet_Tx_C, the same constant-factor run on the right basis"
+- page: D3.7
+  metric: r5_D136_Tx_C
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; the run with the refitted D had the same fault and is dropped; the refit itself stays as r5_D_fit"
+- page: D3.7
+  metric: r5_post_margin_K
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; replaced by r5_pellet_margin_K, a constant factor with both diffusivities per volume of pellet"
+- page: D3.7
+  metric: r5_const_margin_K
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; replaced by r5_pellet_margin_K, the same constant-factor run on the right basis"
+- page: D3.7
+  metric: r5_D136_margin_K
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; the run with the refitted D had the same fault and is dropped; the refit itself stays as r5_D_fit"
+- page: D3.7
+  metric: r5_post_Tmax_224_C
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; the operating-point value of that run is dropped, r5_pellet_margin_shift_K carries the result"
+- page: D3.7
+  metric: r5_post_XCO_224
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; the operating-point value of that run is dropped, r5_pellet_margin_shift_K carries the result"
+- page: D3.7
+  metric: r5_split_const_K
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; the split of its margin gain is dropped, since Post's eq 9 has the same factor RT and only a constant factor is compared"
+- page: D3.7
+  metric: r5_split_Tdep_K
+  date: 2026-12-23
+  reason: "the pellet comparison divided a diffusivity per volume of pellet by one per volume of catalyst bed; the split of its margin gain is dropped, since Post's eq 9 has the same factor RT and only a constant factor is compared"
+- page: D3.7
+  metric: v5_max_ratio
+  date: 2026-12-23
+  reason: "break row replaced: 's(T) = 1 in R5' injected the pellet factor that was on the wrong volume basis; 'pellet factor 1 in R5' injects the same defect on the right basis and moves the claim"
