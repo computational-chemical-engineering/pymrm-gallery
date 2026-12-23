@@ -1,16 +1,29 @@
 id: J3.11
 section: J
-title: CO2 electroreduction cell
 catalog_reference: Weng, Bell & Weber, PCCP 20 (2018)
-priority: P1
 tier: T3
-structures: S3+S10
 status: unclaimed
-reference: {}
+title: "Weng, Bell and Weber (2018): what turns the CO current in planar and gas-diffusion electrodes for CO2 reduction"
+source_decision: 'DECIDED BY THE PLANNER 2026-12-22 FROM THE PAGE IMAGES (300 PPI), CHECKED 2026-12-23. ORIGIN ON DISK, READ IN FULL
+  (PAGE = PDF + 16972). TABLE 1 AND EQS. 1-35 PRINT THE MODEL; ALL RESULTS ARE FIGURES, DIGITISED BY THE PLANNER. NOT PRINTED: HENRY
+  CONSTANT, K_W, SATURATION CURVE, FLUID PROPERTIES, RHE CONVERSION, PLANAR ELECTROLYTE AND LAYER (LEDGER X1-X13). ESI NOT ON DISK, NOT NEEDED.'
+priority: P2
+structures: [S3, S10, S7]
+reference:
+  authors:
+  - Weng, L.-C.
+  - Bell, A. T.
+  - Weber, A. Z.
+  year: 2018
+  title: 'Modeling gas-diffusion electrodes for CO2 reduction'
+  container: Physical Chemistry Chemical Physics 20, 16973-16984
+  doi: 10.1039/c8cp01319e
 paper:
   on_disk: /home/eajfpeters/papers/pymrm-gallery/Weng2018-gas-diffusion-electrodes-CO2-reduction-PCCP20-16973.pdf
   open_access: null
-  checked: '2026-07-31'
+  checked: '2026-12-23'
 blocker: null
-notes: null
-updated: '2026-11-19'
+notes: 'The drawn curves coincide with the model at 298.15 K and one electrolyte-side coefficient near 5.0e-5 m/s for all species; Table 1 prints
+  293.15 K and Eq. 34 gives 1.5e-6 to 6.9e-6. Eq. 19 has a sign misprint, the caption of Fig. 5 swaps panels b and c. Saturation-curve case
+  (Figs. 7, 8) not buildable. The case file had an empty reference and structures as a string.'
+updated: '2026-12-23'
