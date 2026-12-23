@@ -30,7 +30,8 @@
 # intermediate strength, by moving the ports of a ring of columns so that the solid appears to move against the
 # fluid. Storti, Mazzotti, Morbidelli and Carra (1993) treat the equivalent true countercurrent unit with
 # equilibrium theory (no mass-transfer resistance, no axial mixing) and a constant-selectivity isotherm, and find the
-# region of the flow rate ratios $m_2$ and $m_3$ of the two central sections in which both products are pure.
+# region of the flow rate ratios $m_2$ and $m_3$ of the two central sections in which both products are pure,
+# provided the two outer sections regenerate the solid and the desorbent.
 # **Where an operating point leaves that region across one of its two curved edges, one product stays pure, as the
 # paper says, and a flux balance over one section gives the purity of the other: 80.9, 84.7 and 99.6 % for the
 # paper's runs G, C and J, where its Table 3 prints 81.0, 84.6 and 99.4 % as calculated.** Each difference is within
@@ -176,7 +177,8 @@ def say(text, **v):
 # $m_3 - K_B/K_D$: for $m_3 < K_B/K_D$ the flux $f_B$ falls from $y = 0$ on, so $y^{\ast}$ is negative, no B moves up and all
 # of it leaves with the extract, which then has the A to B ratio of the feed. For $m_2 > K_A/K_D$, in the same way, no
 # A moves down in section 2 and the raffinate has the ratio of the feed. $g^{\ast}$ and $h^{\ast}$ do not hold there, and
-# `model.et_purities` raises (R4 shows one point beyond each limit).
+# `model.et_purities` raises (R4 shows one point beyond each limit). For linear isotherms Mazzotti, Storti and
+# Morbidelli (1997, J. Chromatogr. A 769, p. 7) give the limits $m_2 < H_A$ and $m_3 > H_B$ in the same way.
 #
 # | symbol | code | meaning |
 # |---|---|---|
@@ -386,10 +388,10 @@ say("F and H are inside at every rounding corner, G, C and B outside at every co
     "individually to their rounding endpoints, <<nf>> flips J (<<names>>). With the other rounded inputs fixed at "
     "their printed values, J is inside on the low side of the $y_A^F$ threshold near <<yf:.4f>> (rounding range "
     "<<lo:.3f>> to <<hi:.3f>>), so the printed inputs alone leave it undecided.\n\nThe "
-    "printed calculated raffinate purity places it. Inside the region equilibrium theory gives 100 %, and Table 3 "
-    "prints <<pr:.1f>> %. In <<n>> random input sets inside the rounding box of run J (uniform, seed 2, CHOSEN), "
-    "<<nin>> lie inside the region and <<nm>> give a purity that rounds to <<pr:.1f>> %; of these, <<nmi>> lie "
-    "inside, and their largest $e_{62}$ is <<em:+.4f>> (outside is negative). So the paper's own calculation has run J outside, as "
+    "printed calculated raffinate purity places it. Inside the region equilibrium theory gives 100 %, so the "
+    "<<pr:.1f>> % of Table 3 can only come from a point outside. The rounding box of run J contains such points: of "
+    "<<n>> random input sets (uniform, seed 2, CHOSEN), <<nin>> lie inside the region and <<nm>> give a purity that "
+    "rounds to <<pr:.1f>> %, with a largest $e_{62}$ of <<em:+.4f>> (outside is negative). So the paper's own calculation has run J outside, as "
     "it says.\n\n\"Line WA\" (p. 485) and \"line WB\" "
     "(pp. 481, 485) are read as the whole upper and left boundaries (straight segment plus curve): \"above line WA\" "
     "(p. 485) holds for C and J, which lie right of Q ($m_2$ <<qC:.3f>> and <<qJ:.3f>> "
@@ -398,7 +400,7 @@ say("F and H are inside at every rounding corner, G, C and B outside at every co
     names=", ".join(f"${n}$" for n in B["c4_J_flip_names"]), yf=B["c4_J_yA_flip"], lo=C0.yA_feed - M.HALF[2],
     hi=C0.yA_feed + M.HALF[2], qC=runs["C"][1], qJ=runs["J"][1],
     q=M.vertices(P14)["Q"][0], g3=runs["G"][2], r3=M.vertices(P14)["R"][1], pr=JM["printed"], n=JM["n"], nin=JM["n_in"], nm=JM["n_match"],
-    nmi=JM["n_inside"], em=JM["e62_max"])
+    em=JM["e62_max"])
 
 # %% [markdown]
 # ### R4: the purities outside the region, three routes
@@ -652,7 +654,7 @@ SPEC = [  # (claim name, kind, options)
     ("c4_J_e62", "value", dict(rtol=1e-6, note="run J, e62 at the printed inputs")),
     ("c4_J_yA_flip", "value", dict(rtol=1e-6, note="run J is inside for y_A^F below this root, other inputs printed")),
     ("c4_J_match_inside", "exact", dict(margin="c4_J_match_margin", min_margin=1e-3,
-                                        note="random input sets of run J that give its printed purity and lie inside")),
+                                        note="zero by construction: inside gives 100 %, so no input set there gives 99.4 %")),
     ("c4_J_match_e62", "bound", dict(max=0.0, basis="theory",
                                      note="largest e62 of the sets that give run J's printed purity: outside")),
     ("c4_J_n_flip_inputs", "exact", dict(note="rounded inputs that flip run J on their own")),
@@ -813,9 +815,9 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 #
 # - `model.StagedTMB(N, (K_A, K_B, K_D))` with `.solve(m, y_F, z0)`: a four-section true moving bed for any
 #   stoichiometric isotherm whose `theta` and Jacobian you supply in `model.theta`, with all $m_j > 0$ (the fluid
-#   operator is upwind for unit velocity scaled by $m_j$; `solve` raises otherwise). Start on 20 stages from
-#   `z0 = tmb.initial(y_F)` with `bounds=(0, 1)`, then double $N$ and start each finer solve from
-#   `tmb.refine_from(z, N_coarse)`: a cold start without bounds, or directly on many stages, can fail to converge.
+#   operator is upwind for unit velocity scaled by $m_j$; `solve` raises otherwise). Start on 20 stages with
+#   `s = tmb.solve(m, y_F, tmb.initial(y_F), bounds=(0, 1))`, then build `fine = StagedTMB(2 * N, K)`, solve it from
+#   `fine.refine_from(s["z"], N)` with the same bounds, and so on: a cold start without bounds, or directly on many stages, can fail to converge.
 #   Replace the node rows for other port layouts.
 # - `model.conds`, `model.explicit_inside`, `model.vertices`: the implicit and explicit region of any
 #   constant-selectivity system with a desorbent of intermediate strength.

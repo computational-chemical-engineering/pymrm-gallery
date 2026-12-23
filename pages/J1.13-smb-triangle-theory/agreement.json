@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -143,7 +143,7 @@
       "value": 0,
       "margin": 0.00318610802716357,
       "min_margin": 0.001,
-      "note": "random input sets of run J that give its printed purity and lie inside"
+      "note": "zero by construction: inside gives 100 %, so no input set there gives 99.4 %"
     },
     "c4_J_match_e62": {
       "kind": "bound",

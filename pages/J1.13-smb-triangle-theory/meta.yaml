@@ -54,7 +54,7 @@ validation:
   - "the paper's optimum W for m3 - m2 against the grid maximum, which stays below W, and a bounded search along the implicit boundary"
   - "the staged true moving bed against the page's closed forms: a stage ladder with the order of the error, self-convergence orders, Richardson extrapolation and a round-off companion, windows fixed before the run; run B N-independent"
   - "a third route (equilibrium-dispersive, solve_bvp) for runs G, C and B"
-  - "one point beyond each limit of the closed forms (m3 < K_B/K_D, m2 > K_A/K_D): the staged purity is the feed composition and the page's function raises"
+  - "one point beyond each limit of the closed forms (m3 < K_B/K_D, m2 > K_A/K_D): the staged purity is the feed's share of A (of B) and the page's function raises"
   - "overall A and B balance of every staged ladder solve; check_jacobian on the analytic Jacobian"
   - "each non-structural claim has a break row that moves it"
 

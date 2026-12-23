@@ -45,7 +45,7 @@ def test_closed_form_and_staged_route():
 
 
 def test_closed_form_limits():
-    """Beyond m3 = K_B/K_D and m2 = K_A/K_D et_purities raises; the staged product there has the feed composition."""
+    """Beyond m3 = K_B/K_D and m2 = K_A/K_D et_purities raises; the staged product there has the feed's A to B ratio."""
     m4low = -0.21 / (1490 * 0.135 / 7 * (1 - 0.21))
     tmb = M.StagedTMB(100, P14[:3])
     for (m2, m3), key, feed in (((0.30, 0.50), "PE", 49.0), ((1.45, 1.55), "PR", 51.0)):
