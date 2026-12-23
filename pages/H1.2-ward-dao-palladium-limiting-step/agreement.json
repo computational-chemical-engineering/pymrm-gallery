@@ -76,6 +76,11 @@
       "value": 10.153950868791439,
       "rtol": 1e-06
     },
+    "c31_M2_Ns_formula": {
+      "kind": "value",
+      "value": 10.272065046160685,
+      "rtol": 1e-06
+    },
     "gamma_373": {
       "kind": "value",
       "value": 1.6166754065877798,
@@ -152,6 +157,11 @@
     "tstar_100um": {
       "kind": "value",
       "value": 409.7774168826149,
+      "rtol": 1e-06
+    },
+    "tstar_1um_Ed12": {
+      "kind": "value",
+      "value": 654.9920591664085,
       "rtol": 1e-06
     },
     "tstar_minus_525": {
@@ -392,32 +402,63 @@
       "value": 0.015998724178399648,
       "rtol": 1e-06
     },
-    "fig10b_read_max": {
-      "kind": "exact",
-      "value": 1.0088,
-      "structural": true,
-      "note": "largest kept read of the file: a symbol on the top frame line"
+    "fig5a_score_Tdig": {
+      "kind": "value",
+      "value": 0.013473780792523371,
+      "rtol": 1e-06
     },
-    "fig10b_n_above_one": {
-      "kind": "exact",
-      "value": 5,
-      "structural": true,
-      "note": "kept reads of the file above full coverage"
+    "fig5b_score_Tdig": {
+      "kind": "value",
+      "value": 0.005939424922101644,
+      "rtol": 1e-06
     },
-    "fig10b_score_le_one": {
+    "fig10b_n_within": {
+      "kind": "exact",
+      "value": 30
+    },
+    "fig10b_n_miss": {
+      "kind": "exact",
+      "value": 4
+    },
+    "fig10b_rest_max": {
       "kind": "value",
       "value": 0.0021765587936184855,
       "rtol": 1e-06
     },
-    "fig10b_score_all_points": {
+    "fig10b_dev_10um_473": {
       "kind": "value",
-      "value": 0.010435971513404918,
+      "value": 0.03511476401090485,
       "rtol": 1e-06
     },
-    "fig10b_score_Tdig": {
+    "fig10b_dev_100um_420": {
       "kind": "value",
-      "value": 0.013008628002464606,
+      "value": 0.13138125752545637,
       "rtol": 1e-06
+    },
+    "fig10b_dev_100um_450": {
+      "kind": "value",
+      "value": 0.17041072971105609,
+      "rtol": 1e-06
+    },
+    "fig10b_dev_100um_473": {
+      "kind": "value",
+      "value": 0.11775850510990776,
+      "rtol": 1e-06
+    },
+    "fig10b_P2_min": {
+      "kind": "value",
+      "value": 8.72545187407553e-07,
+      "rtol": 1e-05
+    },
+    "fig10b_P2_max": {
+      "kind": "value",
+      "value": 1.8193985778237723e-06,
+      "rtol": 1e-05
+    },
+    "fig10b_P2_dJ": {
+      "kind": "value",
+      "value": 0.000821891063282898,
+      "rtol": 1e-05
     },
     "ratio_min": {
       "kind": "value",
@@ -503,7 +544,7 @@
       "value": 0.9120286193429195,
       "min": 0.9,
       "basis": "chosen",
-      "note": "extension: toward 1"
+      "note": "toward 1, the limit stated on p. 228"
     },
     "n_673_P1e-6": {
       "kind": "value",
@@ -627,16 +668,9 @@
       "value": 0.004290264729805537,
       "rtol": 1e-06
     },
-    "fig10b_score": {
-      "kind": "bound",
-      "value": 0.009057107722208024,
-      "max": 0.01,
-      "basis": "chosen",
-      "note": "C8 threshold"
-    },
     "fig10b_n": {
       "kind": "exact",
-      "value": 32,
+      "value": 34,
       "structural": true,
       "note": "points of the file with ncc >= 0.4"
     },
@@ -663,11 +697,6 @@
     "fig7_margin": {
       "kind": "value",
       "value": 0.002446480491585874,
-      "rtol": 1e-06
-    },
-    "fig10b_margin": {
-      "kind": "value",
-      "value": 0.0009428922777919759,
       "rtol": 1e-06
     },
     "ratio_min_U": {
@@ -854,6 +883,9 @@
       "Eq. (3) without the 2 pi (reading L only on the figures)",
       "Ns from the p. 215 formula (reading L only on the figures)"
     ],
+    "c31_M2_Ns_formula": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)"
+    ],
     "gamma_373": [
       "Eq. (3) without the 2 pi (reading L only on the figures)",
       "Gamma times 1e6 (a pressure-unit slip)"
@@ -908,6 +940,11 @@
       "Ns from the p. 215 formula (reading L only on the figures)",
       "D0 of Table 1 one per cent high in the T* window",
       "Ed = 12 for 10 kcal/mol"
+    ],
+    "tstar_1um_Ed12": [
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "D0 of Table 1 one per cent high in the T* window",
+      "second Ed of the map 11 for 12 kcal/mol"
     ],
     "tstar_minus_525": [
       "Ns from the p. 215 formula (reading L only on the figures)",
@@ -1051,19 +1088,53 @@
       "Eq. (31) without its T^-0.25, every reading",
       "reading U for the coupled model"
     ],
-    "fig10b_score_le_one": [
+    "fig5a_score_Tdig": [
       "Eq. (3) without the 2 pi (reading L only on the figures)",
       "Ns from the p. 215 formula (reading L only on the figures)",
       "Eq. (31) without its T^-0.25, every reading",
       "reading U for the coupled model"
     ],
-    "fig10b_score_all_points": [
+    "fig5b_score_Tdig": [
       "Eq. (3) without the 2 pi (reading L only on the figures)",
       "Ns from the p. 215 formula (reading L only on the figures)",
       "Eq. (31) without its T^-0.25, every reading",
       "reading U for the coupled model"
     ],
-    "fig10b_score_Tdig": [
+    "fig10b_n_within": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_n_miss": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_rest_max": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_dev_10um_473": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_dev_100um_420": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_dev_100um_450": [
+      "Eq. (3) without the 2 pi (reading L only on the figures)",
+      "Ns from the p. 215 formula (reading L only on the figures)",
+      "Eq. (31) without its T^-0.25, every reading",
+      "reading U for the coupled model"
+    ],
+    "fig10b_dev_100um_473": [
       "Eq. (3) without the 2 pi (reading L only on the figures)",
       "Ns from the p. 215 formula (reading L only on the figures)",
       "Eq. (31) without its T^-0.25, every reading",
@@ -1107,11 +1178,6 @@
     "fig9b_score": [
       "Eq. (3) without the 2 pi (reading L only on the figures)"
     ],
-    "fig10b_score": [
-      "Eq. (3) without the 2 pi (reading L only on the figures)",
-      "Eq. (31) without its T^-0.25, every reading",
-      "reading U for the coupled model"
-    ],
     "fig5a_margin": [
       "Eq. (3) without the 2 pi (reading L only on the figures)",
       "Ns from the p. 215 formula (reading L only on the figures)",
@@ -1130,11 +1196,14 @@
       "Eq. (31) without its T^-0.25, every reading",
       "reading U for the coupled model"
     ],
-    "fig10b_margin": [
-      "Eq. (3) without the 2 pi (reading L only on the figures)",
-      "Ns from the p. 215 formula (reading L only on the figures)",
-      "Eq. (31) without its T^-0.25, every reading",
-      "reading U for the coupled model"
+    "fig10b_P2_min": [
+      "Ns from the p. 215 formula (reading L only on the figures)"
+    ],
+    "fig10b_P2_max": [
+      "Ns from the p. 215 formula (reading L only on the figures)"
+    ],
+    "fig10b_P2_dJ": [
+      "Ns from the p. 215 formula (reading L only on the figures)"
     ],
     "R_flip_Tstar_window": [
       "D0 of Table 1 one per cent high in the T* window"

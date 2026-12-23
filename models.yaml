@@ -7288,13 +7288,15 @@ models:
     slug: ward-dao-palladium-limiting-step
     title: "Which step limits hydrogen permeation through palladium (Ward and Dao 1999)"
     description: >
-      Seven permeation steps in series, with rate laws and parameters from the
-      printed model. Of three readings of Eq. (31) tested, only nu0 taken at
-      each surface's own coverage meets all five figure thresholds with Table
-      1's Ns, nominal temperatures and the ncc cutoff. The diffusion and
-      desorption limits cross at 528.4 <!-- claim: tstar_1um --> K for a
-      one-micrometre membrane, and the apparent pressure exponent can fall
-      below or rise above one half.
+      Seven permeation steps in series, with the rate laws and parameters of the
+      printed model. Eq. (31) taken at each surface's own coverage, as the paper
+      says it was, reproduces the fluxes of Figs. 5a, 5b and 7; two other readings
+      miss them by 22 <!-- claim: rejected_min_factor --> times the chosen tolerance or
+      more. At P1 = 1 atm and P2 = 0 the diffusion and desorption limits cross at
+      528.4 <!-- claim: tstar_1um --> K for one micrometre with the paper's Ed of
+      10 kcal/mol H, chosen there to agree better with permeation data; with its
+      first value, 12, they cross at 655 <!-- claim: tstar_1um_Ed12 --> K. The
+      apparent pressure exponent can fall below or rise above one half.
     section: H
     status: published
     page: pages/H1.2-ward-dao-palladium-limiting-step/

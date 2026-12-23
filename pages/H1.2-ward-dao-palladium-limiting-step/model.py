@@ -41,6 +41,16 @@ class Params:
     """Printed parameters (Table 1, pp. 213-217) and the page's CHOSEN constants, in the paper's units.
 
     Every field a break row may change is here, so a defect enters everywhere the parameter enters.
+
+    ``Ed``, ``EB``, ``Ediff`` and ``D0`` can be changed alone. ``C31`` and ``dEA`` are not free: Eqs. (23) and (30)
+    tie them to the other constants so that a thick membrane gives the Sieverts flux. After a change of ``k0``,
+    ``Ns``, ``S0``, ``M`` or ``Ks0`` also set
+
+        C31 = Ks0 * (S0 * ATM)**0.5 / (k0**0.5 * Ns * (2 * pi * M * R_ERG)**0.25)
+
+    (10.128 for the default values; the paper prints 10.154), and after a change of ``KsT`` set
+
+        dEA = -R_CAL * KsT.
     """
 
     Nb: float = 0.113            # mol Pd/cm3, Table 1
@@ -51,11 +61,11 @@ class Params:
     EB: float = 5300.0           # cal/mol, Table 1
     Ediff: float = 5300.0        # cal/mol, Table 1
     Ed: float = 10000.0          # cal/mol, Table 1 (10 used, p. 220)
-    dEA: float = -2000.0         # EA = Ed + EB + dEA (Eq. 15 with dE_ab: EA = 13.3 at Ed = 10, p. 216)
+    dEA: float = -2000.0         # -R KsT; EA = Ed + EB + dEA (Eq. 15 with dE_ab: EA = 13.3 at Ed = 10, p. 216)
     S0: float = 1.0              # p. 214
     K: float = 0.05              # precursor constant, p. 214
     w: float = 500.0             # cal/mol, p. 214; w/kT read as w/(RT)
-    C31: float = 10.154          # Eq. (31) constant as printed (CHOSEN)
+    C31: float = 10.154          # Eq. (31) constant as printed (CHOSEN); depends on k0, Ns, S0, M, Ks0 (above)
     c31_texp: float = 0.25       # Eq. (31) temperature exponent
     Ks0: float = 351.6           # atm^0.5, Eq. (30)
     KsT: float = 1007.0          # K, Eq. (30)
@@ -316,7 +326,7 @@ def fit_loglog(P, J):
 
 
 class MembraneFV:
-    """Route B: the steady seven-step model as one Newton system (pymrm).
+    """Route B: the steady model without its two gas films (five of the seven steps) as one Newton system (pymrm).
 
     Unknowns ``u = [phi1, x_w1, x_1 .. x_n, x_w2, phi2]`` with phi = ln(theta / (1 - theta)) and x = X Ks(T)
     (order one): the upstream coverage, the subsurface value at x = 0 (wall unknown), ``n`` cells of a uniform grid
