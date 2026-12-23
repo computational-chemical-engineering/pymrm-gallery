@@ -6801,25 +6801,27 @@ models:
     slug: van-krevelen-hoftijzer
     title: "Van Krevelen–Hoftijzer: the chart replaced by a solve, and the assumption behind it measured"
     description: >
-      The enhancement factor for a second-order gas-liquid reaction is an implicit
-      relation that textbooks hand over as a chart. The page solves the two film
-      equations with pymrm and prices the Van Krevelen-Hoftijzer approximation
-      against a Richardson-extrapolated reference over the whole printed chart:
-      the worst error is -2.7955 <!-- claim: vkh_worst_rel_error_pct --> % at
-      gamma = 4.728 <!-- claim: vkh_worst_gamma -->, q = 1.522 <!-- claim: vkh_worst_q -->,
-      root-found in both directions, inside the "within 10 percent" Froment, De
-      Wilde & Bischoff print for it. The assumption they state, in both of their
-      wordings (weak depletion of B at the interface, constancy of B close to it),
-      does not order the error: at the worst point beta(0) is
-      0.1647 <!-- claim: beta_interface_at_worst --> and the rate-weighted mean of
-      beta is 2.115 <!-- claim: beta_constancy_at_worst --> times beta(0), while
-      where B is gone the approximation is exact to
-      -0.00037 <!-- claim: vkh_error_at_full_depletion_pct --> %. Levenspiel's
-      instantaneous correction E_i^2(E_i-1)/M_H^2 is the large-gamma asymptote
-      of the approximation only when E_i is large too, never of the equations: the film's deficit is q beta(0),
-      exponentially small, so at M_H = 800 the printed correction is
-      44.24 <!-- claim: lev_inst_overstatement_factor --> times too large. F3.1's
-      stored VKH error is loaded and reconciled, not retyped. Data tier 6: both
+      Textbooks give the enhancement factor of a second-order gas-liquid reaction as
+      a chart that goes back to Van Krevelen and Hoftijzer, who used an approximate formula.
+      The page solves the two film equations with pymrm over the whole chart: the
+      formula is never above the numerical solution and at most
+      2.80 <!-- claim: vkh_worst_shortfall_pct --> % below it, at gamma =
+      4.728 <!-- claim: vkh_worst_gamma -->, q = 1.522 <!-- claim: vkh_worst_q -->, inside
+      the "within 10 percent" Froment, De Wilde & Bischoff print and in line with the
+      maximum below 3 % that DeCoursey (1974) quotes from de Santiago and Farina. Weak
+      depletion of B at the interface (their p. 335) is sufficient for a small error but
+      not necessary: at the worst point beta(0) is
+      0.1647 <!-- claim: beta_interface_at_worst -->, and at gamma = 1000 on the same
+      curve, where B at the interface is gone, the error is
+      -0.00037 <!-- claim: vkh_error_at_full_depletion_pct --> %. Constancy of B close to
+      the interface (p. 340) is the approximation itself: the whole error comes from beta
+      being larger than beta(0) deeper in the film. Levenspiel's instantaneous correction
+      E_i^2(E_i-1)/M_H^2 is the large-gamma asymptote of the approximation only when E_i
+      is large too, never of the equations. At E_i = 20 it helps at the edge of its range
+      (M_H = 100: error -0.85 <!-- claim: lev_inst_err_pct_M100 --> % instead of
+      3.07 <!-- claim: E_eq_Ei_err_pct_M100 --> %) and hurts at M_H = 300 and above; at M_H = 800
+      it is 44.24 <!-- claim: lev_inst_overstatement_factor --> times the true deficit, but
+      only 0.06 <!-- claim: lev_inst_correction_pct_of_Ei_M800 --> % of E_i. Data tier 6: both
       sides of every comparison are equations.
     section: F
     status: published
@@ -6840,9 +6842,8 @@ models:
         where it is half gone, nearly gone and gone
       - the asymptotic deficit E_i - E on the instantaneous branch, for the
         approximation and for the equations separately
-      - the constancy of B over the reaction zone, as a rate-weighted mean of beta
-        divided by its interfacial value, the book's second wording of the same
-        assumption
+      - how far beta rises above its interfacial value where A is present, which is
+        the whole cause of the error of the approximation
     pymrm_api: [construct_grad, construct_div, NumJac, newton, compute_boundary_values,
                 find_roots, observed_orders]
     reference:
@@ -6879,8 +6880,10 @@ models:
         Levenspiel, O. (1999), "Chemical Reaction Engineering", 3rd edn, ISBN
         0-471-25424-X, Ch. 23, Fig. 23.4 and its annotation boxes (book p. 530) and
         the chapter reference list (book p. 537), used to check Froment's constants
-        independently and to reconcile the two notations. No CSV is borrowed from
-        another page; F3.1's agreement.json is loaded.
+        independently and to reconcile the two notations. DeCoursey (1974), Chemical
+        Engineering Science 29, 1867-1872, p. 1867, quotes de Santiago and Farina
+        (1970) for a maximum error below 3 per cent. No CSV is borrowed from another
+        page; F3.1's agreement.json is loaded.
     data: {tier: 6, method: analytical, status: complete}
     related: [F3.1, F3.3, F3.5, B1.1, A3.2]
 

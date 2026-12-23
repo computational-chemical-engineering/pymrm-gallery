@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Van Krevelen-Hoftijzer: the chart replaced by a solve, and the assumption behind it measured"
-# description: "The enhancement factor for a second-order gas-liquid reaction is an implicit relation that textbooks hand over as a chart. Solving the film equations instead prices the approximation everywhere on that chart, tests the assumption stated for it in both of the wordings Froment, De Wilde and Bischoff print, and shows that one of Levenspiel's printed expansions expands the approximation rather than the equations it approximates."
+# description: "Textbooks give the enhancement factor of a second-order gas-liquid reaction as a chart. Solving the film equations over that whole chart puts the Van Krevelen-Hoftijzer formula behind it at most 2.80 % below the numerical solution, in line with the maximum below 3 % that DeCoursey (1974) quotes, traces the whole error to freezing the liquid reactant at its interface value, and shows that one of Levenspiel's printed corrections expands the formula rather than the film equations."
 # categories: [sec:F, struct:S3, tier:T0, data:tier6, phase:gas-liquid]
 # date: 2026-08-14
 # ---
@@ -26,10 +26,16 @@
 #
 # **Catalog ID:** `F3.2` · **Structures:** `S3` (1-D steady BVP) · **Tier:** T0
 #
-# The two film equations of a second-order gas-liquid reaction are solved with
-# pymrm and the Van Krevelen-Hoftijzer enhancement factor is priced against
-# them over the whole printed chart, together with the assumption it is said to
-# rest on and Levenspiel's three printed expansions of it.
+# When a gas dissolves into a liquid that reacts with it, the reaction multiplies
+# the absorption rate by a number called the enhancement factor. Textbooks give
+# this factor as a chart that goes back to Van Krevelen and Hoftijzer, who used an
+# approximate formula. **For a stagnant liquid film, an irreversible reaction that is
+# first order in each reactant, and no dissolved gas left in the bulk liquid, the
+# formula is never above the numerical solution and at most 2.80 % below it, over
+# the whole range of the chart.** The largest error occurs at a Hatta number
+# (reaction against diffusion in the film) of 4.73, when an infinitely fast
+# reaction would enhance the absorption 2.5 times. This agrees with the maximum
+# below 3 % that DeCoursey (1974) quotes from de Santiago and Farina.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -84,13 +90,13 @@ claims = Claims(PAGE.split("-")[0])
 # A gas $A$ dissolving into a liquid that holds a reactant $B$ is absorbed faster
 # than it would be by dissolution alone. The ratio is the **enhancement factor**,
 # and for a genuinely second-order reaction it has no closed form: the two film
-# equations are coupled and nonlinear, and every design chart in the field
-# descends from one approximate solution of them.
+# equations are coupled and nonlinear, and the design charts in the two books
+# read here go back to Van Krevelen and Hoftijzer. Froment (p. 340) says that they
+# plotted the approximate solution (6.3.5-1); Levenspiel's caption says *"modified from
+# the numerical solution of"* the same authors.
 #
-# That approximation is **Van Krevelen and Hoftijzer's (1948)**. This page does
-# two things with it that a chart cannot: it *solves* the implicit relation
-# instead of reading it off, and it *measures the assumption* the approximation
-# is built on.
+# This page solves the implicit relation and the film equations side by side, and traces
+# the difference between them to the assumption the approximation is built on.
 #
 # ### The source situation, stated plainly
 #
@@ -119,29 +125,9 @@ claims = Claims(PAGE.split("-")[0])
 # check Froment's constants independently and to reconcile the two notations.
 # Nothing on this page adjudicates between the books.
 #
-# ### Every equation was read on a render, and here is why that matters
-#
-# The Froment file is born-digital and its prose extracts cleanly, **but its
-# equations do not survive extraction and the failure is silent**. Every
-# Symbol-font operator becomes an unmappable Private-Use-Area glyph - `U+F02D`
-# for minus, `U+F03D` for equals, `U+F02B` for plus - which renders as nothing.
-# The extraction of the central equation of this page, (6.3.5-1), reads exactly
-#
-# ```
-#   '    1   FA   1
-#
-# b D A C Ai
-# a DB C Bb
-# ```
-#
-# Seven characters have gone: `U+F067` (the leading $\gamma$), `U+F03D` (the
-# equals), `U+F067` again, `U+F02D` (a minus), `U+F028` (an opening bracket),
-# `U+F02D` (the second minus) and `U+F029`. The square root sign has no character
-# at all - it is drawn, not typeset - and the fraction bar is a line. What is left
-# looks like a complete equation and contains no operator whatsoever. Every
-# equation and every numeral used here was read on a 300 ppi render (Levenspiel:
-# 600 ppi, his file's native resolution), cropped and enlarged.
-#
+# The operators of Froment's equations are lost under text extraction, so every
+# equation and numeral used here was read on a page image, at 300 ppi (Levenspiel:
+# 600 ppi, his file's native resolution).
 
 # %% [markdown]
 # ## The published model
@@ -204,8 +190,8 @@ claims = Claims(PAGE.split("-")[0])
 # claim this page measures: *"This approximate solution is valid to within 10
 # percent of the numerical solution."*
 #
-# And the sentence three sections earlier, book p. 335, is the assumption this
-# page tests: the intermediate curves *"were calculated by Van Krevelen and
+# And a sentence of section 6.3.3, book p. 335, is the assumption this
+# page examines: the intermediate curves *"were calculated by Van Krevelen and
 # Hoftijzer [1948] under the assumption that B is only weakly depleted near the
 # interface. For moderately fast reactions, this assumption was reasonably
 # confirmed by more rigorous computations."*
@@ -259,17 +245,16 @@ claims = Claims(PAGE.split("-")[0])
 # transcribed. The $q$ range comes from the printed **curve labels** - $q$ is
 # what those labels are - so its upper end is the largest of them, and its lower
 # end goes one decade below the smallest, because $q$ is a physical ratio and not
-# a drawn curve. The two ends happen to coincide numerically with the $\gamma$
-# axis; they are looked up from different rows all the same. The worst point
-# turns out to lie in the interior of both, so widening the domain cannot move
-# it.
+# a drawn curve. The worst point lies in the interior of both, and a coarser scan
+# of a wider domain, printed in section 2, finds no larger error.
 #
 # **Where this page stops, and what `F3.1` owns.** `F3.1` owns the Hatta number
 # and the regime map, and it already reports a maximum Van Krevelen-Hoftijzer
 # error over the three $E_i$ values it sweeps. That number is
 # loaded from `F3.1`'s own `agreement.json` in the Validation section, recomputed
 # under this page's definitions, and reconciled - not retyped. This page does not
-# restate the regime picture, and it does not touch DeCoursey, which is `F3.3`.
+# restate the regime picture, and it does not test DeCoursey's own formula, which
+# is `F3.3`.
 #
 
 # %% [markdown]
@@ -337,24 +322,20 @@ print(f"  q's range comes from those labels, not from the gamma axis: the larges
       f" printed label is {max(LABELS):g}"
       f"\n  and the search goes one decade below the smallest, {min(LABELS):g}, because"
       f" q is a physical ratio")
-print(f"  and not a drawn curve.  The worst point turns out to be interior in both"
-      f" directions, so"
-      f"\n  widening the domain cannot move it.")
+print("  and not a drawn curve.")
 
 # %% [markdown]
 # ### One printed defect, reported and not repaired
 #
-# Levenspiel spells the first author **"van Krevelens"**, with a terminal *s*, in
-# both places he names him. It is settled against another document rather than
-# against memory: Froment cites the same paper - same journal, same volume 67,
+# Levenspiel spells the first author **"van Krevelens"**, with a terminal *s*, at
+# every place found (pp. 530, 537, 558, 562 and the index). It is settled against
+# another document rather than against memory: Froment cites the same paper - same journal, same volume 67,
 # same page 563 - and spells it *Van Krevelen*.
 #
-# This is a defect in the cross-check source, not in the E1.1 target, and it
-# changes nothing computed here. The two books' *citations* do not conflict:
-# Froment cites the 1948 *Rec. Trav. Chim.* paper, Levenspiel's chart caption
-# credits a 1954 *Trans. I. Chem. E.* paper, and Levenspiel's own reference list
-# carries **both**. Those are two publications, not a discrepancy. Neither is on
-# disk.
+# This is a defect in the cross-check source, not in Froment's book, and changes
+# nothing computed here. Froment cites the 1948 *Rec. Trav. Chim.* paper,
+# Levenspiel's chart caption a 1954 *Trans. I. Chem. E.* paper, and Levenspiel's
+# reference list both; neither is on disk.
 #
 
 # %%
@@ -364,10 +345,6 @@ for k in ("froment_surname_in_text", "froment_surname_in_reflist",
 
 FROMENT_SPELLING = "Van Krevelen"
 LEV_SPELLING = "van Krevelens"
-SPELLING_DIFFERS = (FROMENT_SPELLING.lower() not in
-                    [quoted("levenspiel_surname_in_caption").split()[i] + " " +
-                     quoted("levenspiel_surname_in_caption").split()[i + 1]
-                     for i in range(len(quoted("levenspiel_surname_in_caption").split()) - 1)])
 IN_FROMENT = sum(FROMENT_SPELLING in quoted(k)
                  for k in ("froment_surname_in_text", "froment_surname_in_reflist"))
 IN_LEV = sum(LEV_SPELLING in quoted(k)
@@ -379,7 +356,7 @@ print(f"both reference lists carry volume 67, page 563, year 1948: {SAME_PAPER}"
 if not (IN_FROMENT == 2 and IN_LEV == 2 and SAME_PAPER):
     raise ValueError("the transcribed citation rows no longer show one paper, two spellings")
 print("-> one paper, two spellings.  This page uses the spelling without the s,"
-      "\n   which is the one the E1.1 target and the catalogue use.")
+      "\n   which is the one Froment and the catalogue use.")
 
 # %% [markdown]
 # ## PyMRM implementation
@@ -393,7 +370,7 @@ print("-> one paper, two spellings.  This page uses the spelling without the s,"
 #    claim is made against.
 # 2. **The same equations by collocation.** `scipy.integrate.solve_bvp`, adaptive
 #    mesh, fourth order, sharing no assembly, no Jacobian and no mesh with (1).
-#    Every headline that depends on the film solution is computed both ways.
+#    The two are compared at 20 points of the chart and at the worst point.
 # 3. **The implicit relation**, solved twice: for $F_A$ by Brent, and again for
 #    $\gamma'$ with $F_A$ eliminated - a different unknown and a different
 #    residual for the same pair of printed equations.
@@ -506,10 +483,10 @@ for L, a, b, r in zip(LABELS, PLATEAU_FR, PLATEAU_LEV, LABEL_RATIO):
 print(f"\nworst at the smallest label: {CHART_LABEL_MAX_RATIO:.4g}x"
       f"   ({100 * (CHART_LABEL_MAX_RATIO - 1):.4g} %);"
       f" least at the largest: {LABEL_RATIO.min():.4f}")
-print(f"the same abscissa is drawn over different ranges: Froment"
-      f" {printed('froment_gamma_axis_lo'):g} to {printed('froment_gamma_axis_hi'):g},"
-      f" Levenspiel {printed('lev_MH_axis_lo'):g} to {printed('lev_MH_axis_hi'):g}"
-      f"\n(this page searches Froment's, the narrower one)")
+print(f"the left end of the abscissa is labelled {printed('froment_gamma_axis_lo'):g} in"
+      f" Froment and {printed('lev_MH_axis_lo'):g} in Levenspiel; Froment's label stands a"
+      f"\nfull decade below 1, so it is probably a misprint of 0.1"
+      f" (this page searches from {printed('froment_gamma_axis_lo'):g})")
 # the computed curve must actually reach the plateau its label implies
 PLATEAU_ERR = max(abs(f_a_vkh(1e6, float(L)) / (1.0 + L) - 1) for L in LABELS)
 print(f"computed VKH curves reach 1 + q at gamma = 1e6 to {PLATEAU_ERR:.2e} relative")
@@ -536,8 +513,6 @@ def err_pct(g, q, film=None, vkh=None, **kw):
 
 
 N_SCAN, N_SCAN_Q, H_LN = 13, 9, 1e-3   # extremum scans in gamma and q, and the step in ln
-G_MONO, N_MONO = 100.0, 21             # the line on which monotonicity is counted
-D_MONO = 1e-6                          # a step counts when its ln changes by more than this
 BETA_END_MAX = 1e-12                   # |beta(0)| at the axis end is below this
 
 
@@ -566,6 +541,8 @@ def block_worst(film=None, vkh=None, rootfind=True, n_scan=N_SCAN, labels=None,
     g_star, e_star, ok_g = argext_log(lambda g: eps(g, q_star), G_LO, G_HI,
                                       n_scan, h=h, rootfind=rootfind)
     out = {"vkh_worst_rel_error_pct": e_star,
+           "vkh_worst_shortfall_pct": abs(e_star),
+           "vkh_worst_ceiling": 1.0 + q_star,
            "vkh_worst_gamma": g_star,
            "vkh_worst_q": q_star,
            "froment_10pct_claim_margin":
@@ -598,15 +575,6 @@ def block_worst(film=None, vkh=None, rootfind=True, n_scan=N_SCAN, labels=None,
                 "_beta_constancy_at_half":
                     at(g_half, lambda g: film.beta_constancy(g, q_star, **kw)),
                 "beta_interface_at_axis_end": abs(beta_at(G_HI))})
-    # monotonicity of both assumption measures along the worst curve, on the
-    # decade where beta(0) is still resolved: successive differences in ln
-    gl = np.geomspace(G_LO, G_MONO, N_MONO)
-    with np.errstate(invalid="ignore", divide="ignore"):
-        d_b = np.diff(np.log([beta_at(g) for g in gl]))
-        d_c = np.diff(np.log([film.beta_constancy(g, q_star, **kw) for g in gl]))
-    out.update({"depletion_falls_steps": int(np.sum(d_b < -D_MONO)),
-                "constancy_rises_steps": int(np.sum(d_c > D_MONO)),
-                "_dlog_beta0": d_b, "_dlog_constancy": d_c})
     return out
 
 
@@ -625,46 +593,58 @@ print(f"\nVKH is an UNDER-estimate everywhere it was evaluated:"
 for q in (0.05, 0.1, 0.5, Q_STAR, 5.0, 50.0, 500.0):
     e = argext_log(lambda g: err_pct(g, q), G_LO, G_HI, 13)[1]
     print(f"   q = {q:8.4f}   worst over gamma {e:+8.4f} %")
+G_WIDE, Q_WIDE = np.geomspace(0.1, 1000.0, 17), np.geomspace(0.01, 1e4, 13)
+E_WIDE = max(abs(err_pct(g, q, film=FILM_C)) for g in G_WIDE for q in Q_WIDE)
+print(f"a scan of gamma = {G_WIDE[0]:g} to {G_WIDE[-1]:g}, q = {Q_WIDE[0]:g} to {Q_WIDE[-1]:g}"
+      f" ({G_WIDE.size} x {Q_WIDE.size} points, one n_x = {FILM_C.n_x} grid) finds"
+      f"\n  no larger error: its largest is {E_WIDE:.2f} %")
 
 # %% [markdown]
-# ### 3. The assumption, measured - in both of the book's wordings
+# ### 3. The assumption, in both of the book's wordings
 #
-# **The book states the assumption twice, and the two statements are not the same
-# test.** Book p. 335, beside the chart, says the intermediate curves *"were
+# **The book states the assumption twice, and the two statements are not the
+# same.** Book p. 335, beside the chart, says the intermediate curves *"were
 # calculated by Van Krevelen and Hoftijzer [1948] under the assumption that B is
 # only weakly depleted near the interface"* - and adds, in the same breath,
 # *"For moderately fast reactions, this assumption was reasonably confirmed by
-# more rigorous computations."* Book p. 340, five lines above (6.3.5-1) itself,
+# more rigorous computations."* Book p. 340, just above (6.3.5-1) itself,
 # says they proceeded *"by assuming that the concentration of B remains
 # approximately constant close to the interface"*.
 #
-# The first wording is about the **level** of depletion at the interface, which
-# $\beta(0)$ measures exactly. The second is about the **constancy** of $\beta$
-# over the zone where the reaction happens, which $\beta(0)$ does not measure at
-# all: it is measured here by the rate-weighted mean
-# $\bar\beta = \int \alpha\beta\cdot\beta\,\mathrm{d}\xi \big/
-# \int \alpha\beta\,\mathrm{d}\xi$ divided by $\beta(0)$, which is 1 when
-# $\beta$ is constant where it matters. Both are printed below, so the finding
-# does not depend on which wording is tested.
+# **What each wording explains.** The approximation is the film equation for $A$
+# with $\beta(\xi)$ replaced by its interface value $\beta(0)$. So the second
+# wording, $B$ constant close to the interface, is the approximation itself, and
+# its whole error comes from $\beta$ being larger than $\beta(0)$ deeper in the
+# film. With $h$ the profile of $A$ when $\beta$ is frozen at $\beta(0)$, and
+# $T(F_A) = -h'(0)$ its enhancement factor, the film equations give exactly
 #
-# **Neither survives as an explanation of the error.** At the worst point $B$ at
-# the interface is already down to a sixth of its bulk value and $\bar\beta$ is
-# twice $\beta(0)$ - neither wording is nearly satisfied there - and yet as
-# $\gamma$ grows further, with $B$ consumed *completely* and $\bar\beta/\beta(0)$
-# running away without bound, the approximation becomes **exact**. The error
-# vanishes at both ends and peaks in between, and the two assumption measures are
-# monotone in $\gamma$, so no monotone function of either can order it.
+# $$
+# F_A - T(F_A) = \gamma^2 \int_0^1 \left(\beta - \beta(0)\right)\alpha\,h\,\mathrm{d}\xi ,
+# $$
 #
-# The reason is visible in the profiles: at large $\gamma$ the reaction collapses
-# onto a plane and $F_A \to 1 + q$, a limit the approximation reproduces by
-# construction whatever it assumed on the way there. Note also what the page is
-# *not* saying: Froment's own claim on p. 335 is qualified to *moderately fast*
-# reactions, and the worst point found above sits inside that band - between his
-# printed $\gamma > 3$ line and the instantaneous ones - and still errs by less
-# than the 10 percent he prints. Measured, his qualified sentence stands. What
-# fails is the unqualified reading of it, that weak depletion is *why* the
-# approximation works.
+# because $(\alpha' h - \alpha h')' = \gamma^2(\beta - \beta(0))\,\alpha h$. The
+# first integral $q\,\beta(0) = 1 + q - F_A$ makes $T$ a function of $F_A$ alone,
+# and (6.3.5-1) is $F_A = T(F_A)$. The difference $F_A - T(F_A)$ is not yet the
+# error: the error is of the size of this difference divided by $1 - T'(F_A)$, and
+# $-T'$ grows as $\gamma^2$ at large $\gamma$, so there the error vanishes although
+# the difference does not.
 #
+# The first wording, weak depletion, is sufficient but not necessary: the error is
+# small while $\beta(0)$ is close to 1, and it is small again when $B$ at the
+# interface is gone. In that limit there is no $B$ left near the interface, so $B$
+# is again constant there, at zero, and $F_A$ goes to $1 + q$ in both the film and
+# the approximation. Two measures of the constancy are printed below: the mean of
+# $\beta - \beta(0)$ weighted with $\alpha$, which is small at both ends, and the
+# rate-weighted mean of $\beta$ divided by $\beta(0)$, which grows without bound
+# only because $\beta(0)$ goes to zero. The first peaks near the worst point on
+# this curve, but it does not order the error on every curve: the identity weights
+# it with $h$ and $\gamma^2$ as well.
+#
+# Froment adds on p. 335 that weak depletion was reasonably confirmed for
+# *moderately fast* reactions, his name for the curves between the
+# pseudo-first-order line and the instantaneous ones. The worst point lies on
+# such a curve, and there $\beta(0)$ is 0.16: the depletion is not weak, and the
+# formula is still within 2.80 % of the film solution.
 
 # %%
 # the two wordings, printed from the CSV rather than retyped here
@@ -676,8 +656,34 @@ for k, words in (("froment_assumption_p335", "weakly depleted"),
     if words not in quoted(k):
         raise ValueError(f"{k} no longer contains {words!r}")
 
+G_X = 100.0                          # where beta(0) is still resolved
+GAMMA_ID = (G_LO, 1.0, 2.0, 3.0, G_STAR, 7.0, 10.0, 20.0, 50.0, G_X)
+
+
+def block_excess(film=None, **kw):
+    """The cause of the error on the worst curve: how far beta exceeds beta(0)."""
+    film = REF if film is None else film
+
+    def excess(g):
+        return film.beta_excess(g, Q_STAR, **kw)[0]
+
+    g_top, x_top, _ = argext_log(excess, G_LO, G_X, N_SCAN, h=H_LN)
+    sides = np.array([film.beta_excess(g, Q_STAR, **kw)[1:] for g in GAMMA_ID])
+    f_col = f_a_bvp(G_STAR, Q_STAR)[0]
+    return {"beta_excess_at_gamma_0p5": excess(G_LO),
+            "beta_excess_max": x_top,
+            "gamma_at_beta_excess_max": round(g_top, 2),   # a flat maximum: its place is known to about 1e-4
+            "beta_excess_at_gamma_100": excess(G_X),
+            "vkh_error_identity_max_abs_diff": float(np.abs(np.diff(sides)).max()),
+            "vkh_worst_error_vs_collocation_pct": abs(
+                err_pct(G_STAR, Q_STAR, film=film, **kw)
+                - 100.0 * (f_a_vkh(G_STAR, Q_STAR) / f_col - 1.0)),
+            "_sides": sides}
+
+
+X = block_excess()
 print(f"at q = {Q_STAR:.4f}, the worst curve of the whole chart:")
-print(f'{"":26s}{"gamma":>10}{"beta(0)":>12}{"beta_w/beta(0)":>16}'
+print(f'{"":26s}{"gamma":>10}{"beta(0)":>12}{"mean excess":>13}{"beta_w/beta(0)":>16}'
       f'{"F_A film":>12}{"VKH error":>12}')
 rows = [("B half gone", W["gamma_at_half_depletion"], 0.5,
          W["_beta_constancy_at_half"], W["vkh_error_at_half_depletion_pct"]),
@@ -690,48 +696,22 @@ rows = [("B half gone", W["gamma_at_half_depletion"], 0.5,
          None, W["vkh_error_at_full_depletion_pct"])]
 for name, g, b, c, e in rows:
     print(f"  {name:24s}{g:10.4f}{(f'< {BETA_END_MAX:g}' if b is None else f'{b:.4e}'):>12}"
+          f"{REF.beta_excess(g, Q_STAR)[0]:13.2e}"
           f"{('-' if c is None else f'{c:.4g}'):>16}"
           f"{REF.f_a(g, Q_STAR)[0]:12.4f}{e:+11.4f} %")
-print(f"\n  on {N_MONO} log-spaced gamma from {G_LO:g} to {G_MONO:g} along this curve,"
-      f" p.335's test, beta(0), falls")
-print(f"  on {W['depletion_falls_steps']} of the {N_MONO - 1} steps, and p.340's test,"
-      f" beta_w/beta(0), rises on {W['constancy_rises_steps']}:")
-print(f"  both are monotone, and the error is not: it peaks at gamma = {G_STAR:.4f}.")
-print(f"  beta(0) at the axis end is numerically zero, of magnitude below"
-      f" {BETA_END_MAX:g}, far below anything this")
-print(f"  discretisation resolves and with a sign set by round-off, so the constancy"
-      f" ratio, which divides by")
-print(f"  it, is left out of that row rather than printed as a number.")
-G_MID = 100.0
-B_MID = REF.f_a(G_MID, Q_STAR)[1]
-C_MID = REF.beta_constancy(G_MID, Q_STAR)
-E_MID = err_pct(G_MID, Q_STAR)
-print(f"\n  One decade lower, where beta(0) is still meaningful:  at gamma ="
-      f" {G_MID:g}, beta(0) = {B_MID:.3e}")
-print(f"  and beta_w/beta(0) = {C_MID:.4g}, so p.340's constancy assumption is out by"
-      f" {np.log10(C_MID):.0f} orders of")
-print(f"  magnitude - and the error there is {E_MID:+.4f} %,"
-      f" {abs(W['vkh_worst_rel_error_pct'] / E_MID):.0f} times SMALLER"
-      f" than at the worst point.")
-# The constancy ratio is EXTRAPOLATED like everything else, and it has to be:
-# a ratio of two integrals of the same profile does NOT cancel the grid once
-# beta is a thin exponential.  Both gaps are measured here, not asserted.
-C_FINE_STAR = FILM.beta_constancy(G_STAR, Q_STAR)
-C_FINE_MID = FILM.beta_constancy(G_MID, Q_STAR)
-print(f"\n  the constancy ratio is Richardson-extrapolated on the same two grids"
-      f" as F_A, and needs to be:")
-print(f"    at the worst point the fine n_x = {FILM.n_x} grid alone gives"
-      f" {C_FINE_STAR:.4g} against {W['beta_constancy_at_worst']:.4g}"
-      f"   ({abs(C_FINE_STAR / W['beta_constancy_at_worst'] - 1):.1e})")
-print(f"    at gamma = {G_MID:g} it gives"
-      f" {C_FINE_MID:.3g} against {C_MID:.3g}"
-      f"   ({abs(C_FINE_MID / C_MID - 1):.1e})")
-print(f"  so the grid all but cancels where the headline lives and does NOT at the"
-      f" top of the range: the")
-print(f"  one-grid shortcut on this diagnostic would cost"
-      f" {abs(C_FINE_MID / C_MID - 1) / abs(C_FINE_STAR / W['beta_constancy_at_worst'] - 1):.0e}"
-      f" times more at gamma = {G_MID:g}")
-print(f"  than at the point it would be justified on, which is why it is not taken.")
+print(f"  (mean excess: beta - beta(0) weighted with alpha; at the axis end beta(0) is"
+      f" below {BETA_END_MAX:g},\n   solver noise, so the ratio that divides by it is left out)")
+print(f"\nmean excess: {X['beta_excess_at_gamma_0p5']:.4f} at gamma = {G_LO:g},"
+      f" {X['beta_excess_max']:.4f} at its maximum (gamma = {X['gamma_at_beta_excess_max']:.2f}),"
+      f" {X['beta_excess_at_gamma_100']:.5f} at gamma = {G_X:g}")
+print("\nthe identity F_A - T(F_A) = gamma^2 int (beta - beta(0)) alpha h dxi on that curve")
+print(f'{"gamma":>10}{"F_A - T(F_A)":>16}{"integral":>14}')
+for g, (lhs, rhs) in zip(GAMMA_ID, X["_sides"]):
+    print(f"{g:10.4f}{lhs:16.4f}{rhs:14.4f}")
+print(f"  largest difference of the two sides: below 1e-6"
+      f" (here {X['vkh_error_identity_max_abs_diff']:.1e})")
+print(f"the worst error itself by collocation instead of pymrm: the same within 1e-5"
+      f" percentage points\n  (here {X['vkh_worst_error_vs_collocation_pct']:.0e})")
 print(f"\nthe two depletion thresholds are ROOT-FOUND on beta(0), not sampled:"
       f"\n  beta(0) = 0.5  at gamma = {W['gamma_at_half_depletion']:.4f}"
       f"   (residual below 1e-9: {abs(REF.f_a(W['gamma_at_half_depletion'], Q_STAR)[1] - 0.5) < 1e-9})"
@@ -823,7 +803,8 @@ plt.show()
 #
 # - **Small $M_H$:** $E \cong 1 + M_H^2/3$. This is the Taylor series of
 #   $\gamma/\tanh\gamma$, so the constant 3 checks Froment's (6.3.2-11)
-#   directly. It is good to 1 % up to a root-found $M_H$ reported below.
+#   directly. How far it is good to 1 % depends on $q$: the root-found limits at
+#   three values of $q$ are printed below.
 # - **Pseudo-first-order branch,** declared for $E_i > 5M_H$:
 #   $E = M_H\left(1 - (M_H-1)/2E_i\right)$. Expanding Froment's (6.3.5-1) in the
 #   same limit gives the same expression with $E_i - 1$ where Levenspiel prints
@@ -839,15 +820,20 @@ plt.show()
 #   when $\tanh x \to 1$, that is for large $E_i$ too. The film's own deficit,
 #   on the other hand, is fixed by
 #   the first integral of the two film equations, $q\,\beta(0) = 1 + q - F_A$: it
-#   equals $q\,\beta(0)$ identically, and $\beta(0)$ is the interfacial value of
-#   a reaction layer whose thickness goes as $1/\gamma$, so it is exponentially
-#   small and can follow no power law at all. The measured local exponent
-#   steepens over successive octaves, and the printed correction runs further and
-#   further above the truth.
-#
+#   equals $q\,\beta(0)$ identically, and $\beta(0)$ is what is left of $B$ after
+#   it has diffused from the reaction zone through the liquid rich in $A$ to the
+#   interface. There $\beta$ falls off over a length of order $\sqrt{q}/\gamma$, so
+#   $\beta(0)$ is exponentially small in $\gamma$ and follows no power law. At
+#   $E_i = 20$ the printed correction therefore helps at the edge of its declared
+#   range and hurts further in, where it is many times the true deficit but also a
+#   very small part of $E$.
 
 # %%
 DEFICIT_M = (50.0, 100.0, 200.0, 400.0, 800.0)
+M_LO = printed("lev_MH_axis_lo")
+SMALL_M_Q = {"lev_small_M_1pct_threshold": (4.0, G_LO),      # claim: q, start of the scan
+             "lev_small_M_1pct_threshold_q1": (1.0, M_LO),
+             "lev_small_M_1pct_threshold_q1000": (Q_HI, M_LO)}
 
 
 def block_lev(film=None, vkh=None, small_coeff=None, pfo_denom=None,
@@ -862,11 +848,11 @@ def block_lev(film=None, vkh=None, small_coeff=None, pfo_denom=None,
     cp = printed("lev_inst_correction_power") if inst_power is None else inst_power
     out = {}
 
-    # (a) the small-M_H expansion, 1 % threshold ROOT-FOUND
-    q_a = 4.0
-    out["lev_small_M_1pct_threshold"] = unique_root_log(
-        lambda m: abs((1.0 + m**2 / c3) / film.f_a(m, q_a, **kw)[0] - 1) - 0.01,
-        G_LO, G_HI, N_SCAN)
+    # (a) the small-M_H expansion, 1 % threshold ROOT-FOUND; it depends on q
+    for name, (q_a, m_lo) in SMALL_M_Q.items():
+        out[name] = unique_root_log(
+            lambda m, q=q_a: abs((1.0 + m**2 / c3) / film.f_a(m, q, **kw)[0] - 1) - 0.01,
+            m_lo, G_HI, N_SCAN)
 
     # (b) the pseudo-first-order branch, AT the boundary E_i = 5 M_H it declares
     m_b = 10.0
@@ -893,6 +879,12 @@ def block_lev(film=None, vkh=None, small_coeff=None, pfo_denom=None,
     out["lev_inst_asymptote_ratio_vkh"] = (Ei_c - vkh(400.0, q_c)) / pred(400.0)
     out["lev_inst_asymptote_ratio_num"] = dnum(400.0) / pred(400.0)
     out["lev_inst_overstatement_factor"] = pred(800.0) / dnum(800.0)
+    # is the correction better than leaving it out?  At the edge M_H = 5 E_i and beyond
+    for m in (100.0, 300.0):
+        f_m = fd.f_a(m, q_c, **kw)[0]
+        out[f"E_eq_Ei_err_pct_M{m:.0f}"] = 100.0 * (Ei_c / f_m - 1.0)
+        out[f"lev_inst_err_pct_M{m:.0f}"] = 100.0 * ((Ei_c - pred(m)) / f_m - 1.0)
+    out["lev_inst_correction_pct_of_Ei_M800"] = 100.0 * pred(800.0) / Ei_c
     # the VKH deficit against q(1+q)^2/gamma^2 at the axis end of the worst curve,
     # where q is far from large E_i: the limit is q x^2/gamma^2 with
     # x = (1 + q) tanh x, so the ratio stays below one
@@ -929,7 +921,9 @@ def block_lev(film=None, vkh=None, small_coeff=None, pfo_denom=None,
 
 L = block_lev()
 print(f"(a) 1 + M_H^2/{printed('lev_small_M_coeff'):g} stays within 1 % of the film"
-      f" solve up to M_H = {L['lev_small_M_1pct_threshold']:.4f}  (root-found)")
+      f" solve up to (root-found)")
+for name, (q_a, _) in sorted(SMALL_M_Q.items(), key=lambda kv: kv[1]):
+    print(f"      M_H = {L[name]:.4f} at q = {q_a:g}")
 _m, _Ei = 10.0, printed("lev_pfo_threshold") * 10.0
 print(f"\n(b) at the declared boundary E_i = {printed('lev_pfo_threshold'):g} M_H,"
       f" with M_H = {_m:g} and E_i = {_Ei:g}:")
@@ -968,8 +962,8 @@ print(f"\n  WHY there can be no power law, exactly.  Subtracting the two film"
       f"\n  (beta - alpha/q)'' = 0, and the four boundary conditions close it:"
       f" q beta(0) = 1 + q - F_A"
       f"\n  identically, so the film deficit E_i - E IS q beta(0) - and beta(0) is"
-      f" the interfacial"
-      f"\n  value of a WKB-thin reaction layer, exponentially small in M_H."
+      f" what is left of B"
+      f"\n  after crossing the liquid rich in A, exponentially small in M_H."
       f"  At M_H = 800 the film"
       f"\n  solve gives beta(0) = {L['_beta0_at_deficit']:.4e}, so"
       f" q beta(0) = {19.0 * L['_beta0_at_deficit']:.4e} against the deficit"
@@ -985,14 +979,13 @@ print(f"  The VKH deficit, by contrast, is a power law exactly: putting"
       f"\n  APPROXIMATION, not of the equations - which is why it tracks VKH to"
       f" {L['lev_inst_asymptote_ratio_vkh']:.4f} and the film"
       f"\n  solve to only {L['lev_inst_asymptote_ratio_num']:.4f}.")
-print(f"  And {L['lev_inst_overstatement_factor']:.0f}x too big is that factor of a"
-      f" small correction: at M_H = 800 the"
-      f" uncorrected E = E_i is already"
-      f"\n  within {100 * L['_three'][0] / 20.0:.5f} % of the film solve, so"
-      f" Levenspiel's correction is there WORSE than"
-      f"\n  leaving it out - it moves E away from the truth by"
-      f" {100 * (20.0**2 * 19.0 / 800.0**2 - L['_three'][0]) / 20.0:.5f} percentage"
-      f" points.")
+print("\n  does the printed correction help?  Error against the film solve at E_i = 20:")
+print(f'{"M_H":>8}{"E = E_i":>12}{"corrected":>12}')
+for m in (100, 300):
+    print(f"{m:8d}{L[f'E_eq_Ei_err_pct_M{m}']:+10.3f} %{L[f'lev_inst_err_pct_M{m}']:+10.3f} %")
+print(f"  it helps at the edge of its range, M_H = 5 E_i, and hurts at M_H = 300 and above;"
+      f"\n  at M_H = 800 it is {L['lev_inst_overstatement_factor']:.0f} times the true deficit,"
+      f" but only {L['lev_inst_correction_pct_of_Ei_M800']:.2f} % of E_i.")
 
 fig, ax = plt.subplots(figsize=(6.0, 4.2))
 MM = np.geomspace(30.0, 1000.0, 30)
@@ -1141,28 +1134,15 @@ print(f"   gamma -> inf gives 1 + q, rel            : "
 
 
 # %% [markdown]
-# ### 5. Reconciling with `F3.1`, which owns Hatta
+# ### Reconciling with `F3.1`, which owns Hatta
 #
-# `F3.1` reports a maximum Van Krevelen-Hoftijzer error of its own. That is a
-# different number from this page's headline and it should be: `F3.1` sweeps
-# three fixed $E_i$ values on a fixed $\mathrm{Ha}$ grid and takes the largest
-# sampled value, while this page lets $q$ vary continuously and root-finds the
-# extremum. How much of the gap is *root-finding* and how much is *letting $q$
-# move* is measured below rather than asserted.
-#
-# The reconciliation is done by **loading `F3.1`'s own `agreement.json` and
-# recomputing its definition here**, not by retyping its number. The residual
-# that survives is then *attributed by measurement* rather than left to be
-# guessed at, and it belongs to `F3.1`, not to this page: running the same
-# recomputation **cold on `F3.1`'s own grid** - uniform, $n_x = 400$ - lands on
-# `F3.1`'s stored number, so the residual is that grid's discretisation error and
-# the warm start contributes nothing to it. That cold run is also what settles
-# the half of the sentence a reader would otherwise have to take on trust: this
-# is **not** a warm-start-versus-cold-start difference, which is the first thing
-# `F3.1`'s continued sweep suggests. This page's extrapolated reference is the
-# accurate side of the residual, and a single graded grid, without the
-# extrapolation, is on the wrong side of it by two orders of magnitude more.
-#
+# `F3.1` reports a maximum Van Krevelen-Hoftijzer error of its own, the largest
+# sampled value over three fixed $E_i$ on a fixed $\mathrm{Ha}$ grid. This page
+# lets $q$ vary continuously and root-finds the extremum, so its number is larger.
+# `F3.1`'s stored number is loaded and its definition recomputed here, on this
+# page's reference and cold on `F3.1`'s own uniform grid: the second lands on the
+# stored number, so the small residual of the first is that grid's discretisation
+# error.
 
 # %%
 F31_GRID = (400, 0.0)       # F3.1's own film grid: uniform, 400 cells
@@ -1229,73 +1209,23 @@ F31 = load_claims("F3.1-hatta-regimes")
 
 F = block_f31()
 V_F31GRID = f31_definition(graded_film(*F31_GRID))     # cold, on F3.1's own grid
-V_PLAIN = f31_definition(FILM)                          # one graded grid, no extrapolation
-print("what F3.1 states about the rows this page overlaps with, and whether it bites")
-print("  * its VKH error is a max over E_i in {5, 20, 100} on 55 Ha points, warm")
-print("    started along each E_i, so it is a SAMPLED max on a continued sweep.")
-print("    Affects this page: the definitions differ, so the numbers must differ.")
-print("  * its first-order solve matches Ha/tanh(Ha) over 0.02 <= Ha <= 200 at")
-print("    n_x = 400 UNIFORM, with the error 'concentrated at high Ha where the")
-print("    reaction layer is thinner than a cell'.  Affects this page directly:")
-print("    it is the reason this page grades its grid at all, and the same check")
-print("    is run here on three grids so that grading and refinement are separated")
-print("    instead of being credited to grading together.")
 F31_PFO_REPRO_MAX, F31_COLD_REPRO_MAX = 1e-12, 1e-9   # the bounds of the two claims
-print(f"\n  F3.1 agreement.json  first_order_max_rel_error ="
-      f" {F31['first_order_max_rel_error']:.4e}  (uniform, n_x = {F31_GRID[0]})")
-print(f"  the same check run here on a uniform n_x = {max(FILM.n_x // 2, 8)} grid ="
-      f" {F['pfo_max_rel_error_uniform_half_n']:.4e}"
-      f"  -> F3.1 reproduced to below {F31_PFO_REPRO_MAX:g}")
-print(f"  decomposing the {F['f31_first_order_error_ratio']:.1f}x, which is not all grading:")
-print(f"    uniform n_x = {max(FILM.n_x // 2, 8)} -> uniform n_x = {FILM.n_x}"
-      f"   (refinement, no grading) "
-      f" {F['refinement_worth_ratio']:8.2f}x")
-print(f"    uniform n_x = {FILM.n_x} -> graded n_x = {FILM.n_x}"
-      f"     (grading, same n_x)   "
-      f" {F['grading_worth_ratio']:8.2f}x")
-print(f"    product                                              "
-      f" {F['f31_first_order_error_ratio']:8.1f}x")
-print(f"  so grading is worth {F['grading_worth_ratio']:.0f}x on this check, not"
-      f" {F['f31_first_order_error_ratio']:.0f}x, and it is worth it here because")
-print(f"  the check runs to Ha = 200, where the reaction layer is thinner than a"
-      f" uniform cell.")
-print(f"  At the moderate gamma this page's headline lives at, the same grading"
-      f" costs a factor of more than {GRADING_COST_MIN:g} (Validation,"
-      f" check 4), which is why the")
-print(f"  baseline is an extrapolation of two graded grids rather than either grid"
-      f" on its own.")
-print(f"\nF3.1 agreement.json  vkh_max_error_pct  = "
+print(f"F3.1's stored vkh_max_error_pct (E_i = 5, 20, 100, sampled) : "
       f"{F31['vkh_max_error_pct']:.6f}")
-print(f"recomputed here, same definition, cold  = "
+print(f"  the same definition on this page's reference             : "
       f"{F['f31_definition_vkh_max_error_pct']:.6f}"
       f"   (relative {F['f31_stored_vs_recomputed_rel']:.2e})")
-print(f"  the same recomputation, run cold on F3.1's own grid (uniform,"
-      f" n_x = {F31_GRID[0]}) = {V_F31GRID:.6f}")
-print(f"      -> reproduces F3.1's stored value to below {F31_COLD_REPRO_MAX:g}"
-      f" relative.")
-print(f"  -> so the residual is F3.1's own grid error, not this page's numerics,"
-      f" and the warm start")
-print(f"     contributes nothing to it: cold on that grid lands on the warm-started"
-      f" stored number.")
-print(f"     This page's extrapolated reference is the accurate side of it, agreeing"
-      f" with scipy's")
-print(f"     collocation to below 1e-7 over 20 points of the chart.  A single"
-      f" n_x = {FILM.n_x} graded grid")
-print(f"     without the extrapolation lands {V_PLAIN - F31['vkh_max_error_pct']:+.6f}"
-      f" away, {abs(V_PLAIN / F31['vkh_max_error_pct'] - 1) / F['f31_stored_vs_recomputed_rel']:.0f}"
-      f" times the residual left here.")
-print(f"\nthis page's root-found worst over the chart = "
+print(f"  the same, cold, on F3.1's grid (uniform, n_x = {F31_GRID[0]})    : {V_F31GRID:.6f}"
+      f"   (stored value to below {F31_COLD_REPRO_MAX:g})")
+print(f"  the same three E_i with gamma root-found                 : "
+      f"{F['f31_definition_rootfound_pct']:.6f}")
+print(f"this page's worst, with q varied too                       : "
       f"{abs(W['vkh_worst_rel_error_pct']):.6f}")
-print(f"  the same three E_i, gamma root-found instead of sampled ="
-      f" {F['f31_definition_rootfound_pct']:.6f}")
-print(f"  -> of the"
-      f" {abs(W['vkh_worst_rel_error_pct']) - F['f31_definition_vkh_max_error_pct']:.4f}"
-      f" extra points in this page's headline,"
-      f" {F['f31_definition_rootfound_pct'] - F['f31_definition_vkh_max_error_pct']:.4f}"
-      f" come from root-finding gamma")
-print(f"     and"
-      f" {abs(W['vkh_worst_rel_error_pct']) - F['f31_definition_rootfound_pct']:.4f}"
-      f" from letting q move off {{4, 19, 99}}.  It is almost all q.")
+print(f"\nF3.1's pseudo-first-order check to Ha = 200, stored {F31['first_order_max_rel_error']:.4e},"
+      f" reproduced to below {F31_PFO_REPRO_MAX:g};")
+print(f"this page's graded grid is {F['f31_first_order_error_ratio']:.1f}x tighter there:"
+      f" {F['refinement_worth_ratio']:.2f}x from 400 to {FILM.n_x} cells,"
+      f" {F['grading_worth_ratio']:.1f}x from grading.")
 
 # %% [markdown]
 # ### Claims
@@ -1305,9 +1235,7 @@ print(f"     and"
 # and two-method gaps, the first integral, the two limits of (6.3.5-1), the grid
 # order and its round-off companion, the reproductions of `F3.1`'s committed
 # numbers (made on another machine) and the depletion at the axis end are bounds
-# with their basis. Statements over a set (VKH below the film solve on the whole
-# map, both assumption measures monotone along the worst curve) are counts with
-# their margin.
+# with their basis.
 
 # %%
 def block_chart(labels=None, froment_as_ei=False):
@@ -1318,14 +1246,74 @@ def block_chart(labels=None, froment_as_ei=False):
                                                         for a, L in zip(fr, labels)))}
 
 
+def block_reuse(divide=True, plain=False, n_x=(400, 800), bvp_tol=1e-10):
+    """Two recipes of the Reuse table, each against a second route.
+
+    ``divide=False`` reads the returned flux as the enhancement factor and
+    ``plain=True`` leaves both boundary conditions of the chart in place.
+    """
+    def flux(g, q, **bc):
+        films = [Film(n_x=n, stretch=8.0, **({} if plain else bc)) for n in n_x]
+        return Extrapolated(*films).f_a(g, q)[0]
+
+    def bulk(g, q, a_b):                 # dissolved gas in the bulk, a_b = C_Ab/C_Ai
+        n = flux(g, q, alpha_bulk=a_b)
+        return n, n / (1.0 - a_b) if divide else n
+
+    def gas(g, q, bi):                   # gas-side resistance, Bi = k_G H/k_L
+        n = flux(g, q, biot=bi)
+        a_0 = 1.0 if plain else 1.0 - n / bi             # alpha at the interface
+        return n, n / a_0 if divide else n, a_0
+
+    d_bulk = [abs(bulk(g, q, a)[1] * (1.0 - a)
+                  / f_a_bvp(g, q, tol=bvp_tol, alpha_bulk=a)[0] - 1.0)
+              for g, q, a in ((0.05, 4.0, 0.3), (1.0, 50.0, 0.3), (3.0, 4.0, 0.5),
+                              (100.0, 4.0, 0.3))]
+    # the factor N/alpha(0) against the chart's own film at q/alpha(0)
+    d_gas = []
+    for g, q, bi in ((0.5, 4.0, 0.1), (3.0, 2.0, 2.0), (10.0, 4.0, 5.0), (10.0, 4.0, 50.0),
+                     (100.0, 4.0, 5.0)):
+        _, e, a_0 = gas(g, q, bi)
+        d_gas.append(abs(e / REF.f_a(g, q / a_0)[0] - 1.0))
+    n_b, e_b = bulk(0.05, 4.0, 0.3)
+    n_g, e_g, _ = gas(10.0, 4.0, 5.0)
+    lumped = 1.0 / (1.0 / 5.0 + np.tanh(10.0) / 10.0)     # (6.3.2-12) with (6.3.2-11)
+    return {"reuse_bulk_flux": n_b, "reuse_bulk_enhancement": e_b,
+            "reuse_bulk_max_rel_diff": float(max(d_bulk)),
+            "reuse_gas_flux": n_g, "reuse_gas_enhancement": e_g,
+            "reuse_gas_max_rel_diff": float(max(d_gas)),
+            "froment_lumped_flux_excess_pct": 100.0 * (lumped / n_g - 1.0)}
+
+
+U = block_reuse()
+print("the two boundary-condition recipes of the Reuse table")
+print(f"  C_Ab = 0.3 C_Ai, gamma = 0.05, q = 4: returned {U['reuse_bulk_flux']:.4f},"
+      f" divided by 1 - C_Ab/C_Ai {U['reuse_bulk_enhancement']:.4f}")
+print(f"  gas-side resistance Bi = 5, gamma = 10, q = 4: returned {U['reuse_gas_flux']:.4f},"
+      f" divided by alpha(0) {U['reuse_gas_enhancement']:.4f}")
+print(f"  (6.3.2-12) with the pseudo-first-order F_A gives a flux"
+      f" {U['froment_lumped_flux_excess_pct']:.1f} % higher there")
+
 C = block_chart()
-BASE = {block_worst: W, block_lev: L, block_routes: R, block_f31: F, block_chart: C}                           # each study's baseline result
+BASE = {block_worst: W, block_excess: X, block_lev: L, block_routes: R, block_f31: F,
+        block_reuse: U, block_chart: C}                    # each study's baseline result
 ALL = {k: v for s in BASE.values() for k, v in s.items() if not k.startswith("_")}
 BOUNDS = {
     "inst_deficit_routes_max_rel_diff": dict(min=0.0, max=1e-3, basis="chosen",
         note="two methods on the M_H = 800 deficit E_i - F_A, about 1.3e-5 of F_A, so "
              "round-off in F_A is amplified; measured 8.4e-5 to 9.0e-5 across BLAS "
              "kernels, far below the overstatement factor it supports"),
+    "vkh_error_identity_max_abs_diff": dict(max=1e-6, basis="chosen",
+        note="two sides of the identity of section 3 at ten gamma from 0.5 to 100 on the "
+             "worst curve, where they reach 1.5; measured 2.9e-7, the extrapolated grid"),
+    "vkh_worst_error_vs_collocation_pct": dict(max=1e-5, basis="chosen",
+        note="the worst error, in percentage points, with the reference replaced by "
+             "collocation at tol 1e-10"),
+    "reuse_bulk_max_rel_diff": dict(max=1e-6, basis="chosen",
+        note="film with dissolved gas in the bulk against collocation, four points"),
+    "reuse_gas_max_rel_diff": dict(max=1e-6, basis="chosen",
+        note="N/alpha(0) of the film with a gas-side resistance against the saturated "
+             "film at q/alpha(0), five points"),
     "fv_vs_bvp_max_rel_diff": dict(max=1e-5, basis="chosen",
         note="one graded n_x = 800 solve against collocation at tol 1e-10 over 20 "
              "chart points, set by its second-order discretisation"),
@@ -1385,14 +1373,8 @@ BOUNDS = {
 for k, v in ALL.items():
     if k in BOUNDS:
         claims.bound(k, v, **BOUNDS[k])
-    elif k == "depletion_falls_steps":
-        claims.count(k, W["_dlog_beta0"], -D_MONO, min_margin=1e-3, above=False,
-                     relative=False, note="steps of ln beta(0), gamma = 0.5 to 100 on "
-                     "the worst curve, falling by more than 1e-6")
-    elif k == "constancy_rises_steps":
-        claims.count(k, W["_dlog_constancy"], D_MONO, min_margin=1e-3, above=True,
-                     relative=False, note="steps of the ln constancy ratio, gamma = 0.5 "
-                     "to 100 on the worst curve, rising by more than 1e-6")
+    elif k == "vkh_worst_shortfall_pct":
+        claims.value(k, v, rtol=1e-3, note="quoted as at most 2.80 %, so held to 0.1 %")
     else:
         claims.value(k, v)
 if not W["_root_found"]:
@@ -1461,16 +1443,17 @@ ROWS = [
     ("(6.3.5-1) transcribed as F_A where it prints (F_A - 1)", vkh_row(v_offset)),
     ("q read as E_i in (6.3.5-1) - the two books' groups swapped", vkh_row(v_denom)),
     ("the depletion of B dropped from the FILM model (beta = 1 identically)",
-     [(block_worst, dict(frozen_b=True), None), (block_lev, dict(frozen_b=True), None),
+     [(block_worst, dict(frozen_b=True), None), (block_excess, dict(frozen_b=True), None),
+      (block_lev, dict(frozen_b=True), None),
       (block_f31, dict(frozen_b=True), None), (block_routes, dict(frozen_b=True), None)]),
     ("film solved on 100 cells instead of 800",
-     [(block_worst, dict(film=F_100), None),
+     [(block_worst, dict(film=F_100), None), (block_excess, dict(film=F_100), None),
       (block_lev, dict(film=F_100, deficit_film=F_100), None),
       (block_f31, dict(film=F_100), None),
       (block_routes, dict(film=F_100, n_grid=(25, 50, 100, 200)), None)]),
     (f"the reference taken as one graded solve at n_x = {FILM.n_x}"
      " instead of extrapolated",
-     [(block_worst, dict(film=FILM), None),
+     [(block_worst, dict(film=FILM), None), (block_excess, dict(film=FILM), None),
       (block_lev, dict(film=FILM, deficit_film=FILM), None),
       (block_f31, dict(film=FILM), None), (block_routes, dict(ref=FILM), None)]),
     ("uniform grid instead of graded, at the same n_x",
@@ -1500,6 +1483,10 @@ ROWS = [
       (block_worst, dict(labels=LAB_CUT), None)]),
     ("the implicit relation solved to xtol = 1e-4",
      [(block_routes, dict(vkh=v_loose), vkh_keys)]),
+    ("reuse: the returned flux read as the enhancement factor",
+     [(block_reuse, dict(divide=False), None)]),
+    ("reuse: the boundary conditions of the chart left in place",
+     [(block_reuse, dict(plain=True), None)]),
     ("Newton stopped at an update of 1e-4",
      [(block_routes, dict(newton_tol=1e-4), None)]),
     ("collocation tolerance loosened to 1e-4",
@@ -1554,9 +1541,29 @@ SAYS = {
     'vkh_error_at_99pct_depletion_pct': ['-1.5035'],
     'beta_interface_at_axis_end': ['at most 1e-12'],
     'vkh_error_at_full_depletion_pct': ['-0.00037'],
-    'depletion_falls_steps': ['20'],
-    'constancy_rises_steps': ['20'],
     'lev_small_M_1pct_threshold': ['0.7231'],
+    'vkh_worst_shortfall_pct': ['2.80'],
+    'vkh_worst_ceiling': ['2.5'],
+    'beta_excess_at_gamma_0p5': ['0.010'],
+    'beta_excess_max': ['0.11'],
+    'gamma_at_beta_excess_max': ['4.1'],
+    'beta_excess_at_gamma_100': ['0.0012'],
+    'vkh_error_identity_max_abs_diff': ['at most 1e-6'],
+    'vkh_worst_error_vs_collocation_pct': ['at most 1e-5'],
+    'lev_small_M_1pct_threshold_q1': ['0.57'],
+    'lev_small_M_1pct_threshold_q1000': ['0.88'],
+    'E_eq_Ei_err_pct_M100': ['3.07'],
+    'lev_inst_err_pct_M100': ['-0.85'],
+    'E_eq_Ei_err_pct_M300': ['0.16'],
+    'lev_inst_err_pct_M300': ['-0.26'],
+    'lev_inst_correction_pct_of_Ei_M800': ['0.06'],
+    'reuse_bulk_flux': ['0.701'],
+    'reuse_bulk_enhancement': ['1.001'],
+    'reuse_bulk_max_rel_diff': ['at most 1e-6'],
+    'reuse_gas_flux': ['2.822'],
+    'reuse_gas_enhancement': ['6.480'],
+    'reuse_gas_max_rel_diff': ['at most 1e-6'],
+    'froment_lumped_flux_excess_pct': ['18'],
     'lev_pfo_expansion_err_pct': ['-0.5366'],
     'uncorrected_E_eq_M_err_pct': ['9.3004'],
     'vkh_form_pfo_expansion_err_pct': ['-0.7374'],
@@ -1605,23 +1612,26 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # one unknown and a bisection solves it; nothing in this repository is needed for
 # that, and the page says so.
 #
-# **The thing the chart cannot give you: the reference solution.** The whole
-# point of an approximate enhancement factor is that the film equations are
-# coupled and nonlinear, so a designer has an approximation and no way to price
-# it. pymrm solves them in a few lines: two fields, per-species boundary
-# conditions in one pair of dictionaries, a graded grid because the reaction
-# layer is thin (`construct_grad` and `construct_div` take arbitrary face
-# positions), `newton` with `NumJac` on the pointwise product and a lower bound
-# of zero, `compute_boundary_values` for $\beta(0)$; `pymrm.checks` supplies the
-# root scans and the refinement ladder. With the reference in hand, three printed
-# statements become measurements, each printed above and registered as a claim:
+# **The reference solution.** The film equations are coupled and nonlinear and
+# have to be solved numerically. That the approximation is close to their solution
+# was known: DeCoursey (1974, p. 1867) quotes de Santiago and Farina (1970) for a
+# maximum error below 3 %, and Froment *et al.* (p. 340) print "within 10
+# percent". The sources read here do not give the place and the exact size of the
+# largest error, or its cause. This page does: -2.80 % at $\gamma$ = 4.73,
+# $q$ = 1.52. De Santiago and Farina (1970) was not read. pymrm solves the film in a few
+# lines: two fields, per-species boundary conditions in one pair of dictionaries,
+# a graded grid because the reaction layer is thin (`construct_grad` and
+# `construct_div` take arbitrary face positions), `newton` with `NumJac` on the
+# pointwise product and a lower bound of zero, `compute_boundary_values` for
+# $\beta(0)$; `pymrm.checks` supplies the root scans and the refinement ladder.
+# With the reference in hand:
 #
-# - the accuracy claim, checked against the printed 10 percent over the chart's
-#   whole printed domain, at a point found by root-finding;
-# - the stated assumption, in **both** of the book's wordings, neither of which
-#   orders the error: the approximation is worst where $B$ is partly depleted
-#   and exact where $B$ is gone and the constancy assumption is violated by
-#   orders of magnitude;
+# - the printed 10 percent is checked over the chart's whole printed domain, at a
+#   point found by root-finding;
+# - weak depletion of $B$ at the interface (book p. 335) turns out to be
+#   sufficient for a small error but not necessary, and constancy of $B$ close to
+#   the interface (book p. 340) to be the approximation itself: the whole error
+#   comes from $\beta$ being larger than $\beta(0)$ deeper in the film;
 # - one of Levenspiel's asymptotic corrections, shown to expand the
 #   approximation rather than the equations: the film's first integral makes the
 #   deficit $q\,\beta(0)$, exponentially small, while $E_i^2(E_i-1)/M_H^2$ is
@@ -1630,7 +1640,7 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # **And the grid is measured in both directions.** On `F3.1`'s own first-order
 # check, over its own $\mathrm{Ha}$ range, the factor this page's grid gains on
 # `F3.1`'s stored number is split into grading at the same $n_x$ and refinement
-# (Validation, section 5). At the moderate $\gamma$ of the headline the same
+# (the reconciliation above). At the moderate $\gamma$ of the headline the same
 # grading is a liability, which is why the baseline is a Richardson
 # extrapolation of two graded grids rather than either grid alone; the break
 # table's "reference taken as one graded solve" row is that defect.
@@ -1647,12 +1657,12 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #
 # | Change | Where |
 # |---|---|
-# | A different reaction order | change `rate` in `Film.solve`; Froment book p. 341 prints Hikita and Asai's $m,n$ form |
-# | Reaction in the bulk, $C_{Ab} > 0$ | change `d` in the right-hand boundary dictionary; Froment's (6.3.2-10) is the pseudo-first-order version |
-# | Gas-side resistance | make the interface a Robin condition; Froment's (6.3.2-12) is the lumped result |
+# | A different reaction order | change `rate` in `Film.solve`, with $\gamma^2 = k\,C_{Ai}^{m-1}C_{Bb}^{n}D_A/k_L^2$; Froment book p. 341 prints Hikita and Asai's $m,n$ form of the approximation, which replaces `f_a_vkh` (use the first form he prints for $\gamma''$, with $C_{Bi} = C_{Bb}(1 - (F_A - 1)/q)$). Tested for orders 1 and 2; with an order of 0.5 in either reactant Newton stopped at some points |
+# | Reaction in the bulk, $C_{Ab} > 0$ | `Film(alpha_bulk=a_b)` with $a_b = C_{Ab}/C_{Ai}$, and divide the returned number by $1 - a_b$ to get the enhancement factor; Froment's (6.3.2-10) is the undivided number for a pseudo-first-order reaction |
+# | Gas-side resistance | scale $\alpha$ and $q$ with $C^* = p_{Ab}/H$ and use `Film(biot=Bi)`, $\mathrm{Bi} = k_G H/k_L$. The returned number $N$ is the flux over $k_L C^*$, $\alpha(0) = 1 - N/\mathrm{Bi}$, and the enhancement factor is $N/\alpha(0)$. Froment's (6.3.2-12), with the $F_A$ of (6.3.2-11) he puts in it, is this result only for a pseudo-first-order reaction. With dissolved gas in the bulk as well, `alpha_bulk` is $C_{Ab}/C^*$ and the factor is $N/(\alpha(0) - C_{Ab}/C^*)$ |
 # | Reversible reaction | add the product as a third field; the `NumJac` shape becomes `(n_x, 3)` |
-# | Surface renewal instead of a film | replace the steady BVP with a transient penetration solve (`S4`) - that is `A3.2`/`A3.3` |
-# | A column, not a film | this is the local closure inside `F2.1`/`F3.5` |
+# | Surface renewal instead of a film | `F3.3` solves the second-order reaction with surface renewal; `A3.2` and `A3.3` are the penetration and renewal models themselves |
+# | A reactor, not a film | `F2.6` couples a reacting film, with the liquid reactant in excess, to a stirred tank; `A3.8` has a counter-current absorber without reaction |
 #
 # **Related pages:** `F3.1` Hatta number and the regimes (owns Hatta, and the
 # VKH error reconciled above) · `F3.3` DeCoursey · `F3.5` CO2-amine absorption ·
@@ -1666,14 +1676,8 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # (1948). *Kinetics of gas-liquid reactions. Part I. General theory.* Recueil des
 # Travaux Chimiques des Pays-Bas **67**(7), 563-586.
 # [doi:10.1002/recl.19480670708](https://doi.org/10.1002/recl.19480670708). Not
-# on disk; not read. **Where the extra bibliographic detail comes from:** both
-# books on disk print only "67, 563 (1948)". The issue number, the end page 586
-# and the DOI are a **Crossref record lookup** (the DOI resolved through
-# `api.crossref.org`, which returns volume 67, issue 7, pages 563-586, both
-# authors and the 1948 date), not a reading of the article - on a page whose
-# first section is about not writing anything it did not read, that distinction
-# is worth making explicit. Crossref also gives the author's name a third
-# capitalisation, "D. W. van Krevelen"; see the printed-defect section.
+# on disk; not read. Both books print only "67, 563 (1948)"; the issue number, the
+# end page and the DOI are a Crossref record lookup.
 #
 # **Read, and the source of every equation here.** Froment, G. F., De Wilde, J.
 # and Bischoff, K. B. (2011). *Chemical Reactor Analysis and Design*, 3rd
@@ -1685,6 +1689,13 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # *Chemical Reaction Engineering*, 3rd edition. John Wiley & Sons. ISBN
 # 0-471-25424-X. Chapter 23, Fig. 23.4 and its annotation boxes (book p. 530);
 # chapter reference list (book p. 537).
+#
+# **Read for the known size of the error.** DeCoursey, W. J. (1974). *Absorption
+# with chemical reaction: development of a new relation for the Danckwerts model.*
+# Chemical Engineering Science **29**, 1867-1872.
+# [doi:10.1016/0009-2509(74)85003-7](https://doi.org/10.1016/0009-2509(74)85003-7).
+# Page 1867 quotes de Santiago, M. and Farina, I. H. (1970), Chemical Engineering
+# Science **25**, 744, which was not read.
 #
 # **Named in the sources, not evaluated here.** Porter, K. E. (1966). *Trans.
 # Inst. Chem. Eng.* **44**, T25. Kishinevskii, M. Kh. *et al.* (1971). Alper, E.
