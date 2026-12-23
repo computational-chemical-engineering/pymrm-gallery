@@ -3214,8 +3214,9 @@ models:
       First-order reaction and diffusion in a square nanoporous pellet crossed by a network of straight large
       pores, rebuilt from the paper with uniform, self-similar and optimised pore widths. The paper finds that
       the best fractal-like network has virtually the effectiveness factor of the optimum. The page shows that
-      near the best yield the catalyst content is almost free, so that an equal effectiveness factor does not
-      show an equally good network, and compares the networks at equal catalyst content.
+      an equal effectiveness factor does not show an equally good network, because the networks can hold
+      different amounts of catalyst, computes how flat, under strong diffusion limitation, the best yield is in
+      that amount, and compares the networks at equal catalyst content.
     section: B
     status: planned
     tier: T2

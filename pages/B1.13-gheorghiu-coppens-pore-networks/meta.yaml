@@ -32,7 +32,7 @@ also_read:
     container: "Industrial & Engineering Chemistry Research 46(12), 4245-4256"
     doi: "10.1021/ie061444s"
     note: >
-      Read from the page images (journal page = PDF page + 4244), for the comparison with later work. Its
+      Read from the page images (journal page = PDF page + 4244), for the comparison with later work; the statements here come from pp. 4246, 4247, 4248, 4249 and 4252. Its
       effectiveness factor divides by the volume of the whole pellet (Eq. 1, p. 4246), not by that of the catalyst.
 
 origin_not_consulted:
@@ -48,7 +48,7 @@ origin_not_consulted:
     note: "Not read; nothing on the page is taken from it."
 
 pymrm_min_version: "3.4.1"
-runtime_seconds: 150
+runtime_seconds: 153
 datasets:
   - gc2004-fig1.csv
   - gc2004-fig4.csv
@@ -63,20 +63,20 @@ validation:
   - "homogeneous square and infinitely fast pores against the closed series"
   - "observed order of the yield on three grids, and the Richardson limit against the finite elements"
   - "adjoint gradient against central differences of the full solve; flux through the sides equals the reaction (identity)"
-  - "each claim has a break row that moves it"
+  - "each claim except one identity has a break row that moves it"
 
 adds: >
-  How much catalyst the shallow optimum of the paper is worth, the yield against the catalyst content, and the
-  comparison of networks at equal catalyst content. pymrm supplies the gradient and divergence matrices on a grid
+  How much catalyst the shallow optimum of the paper is worth for these networks, the best yield at each catalyst content, and the
+  comparison of the best network with the self-similar one at equal catalyst content. pymrm supplies the gradient and divergence matrices on a grid
   with a face on every pore wall, checks.find_roots and checks.observed_orders; the series face diffusivity, the
   adjoint and the optimiser are NumPy and SciPy.
 
 agreement: >
   With half the pellet side as length the model redraws Figs. 4 and 5 up to a modulus of 100; Fig. 6 follows with half
-  the side in Eq. 4 only. The printed gains come out as printed. The self-similar point of Fig. 5 at a modulus of 316
+  the side in Eq. 4 only. The printed gains in yield of self-similar over uniform networks come out as printed; the ~15% for the best network comes out at 1.127 <!-- claim: gap_mol --> times over the self-similar and 1.156 <!-- claim: c7_over_uni --> times over the uniform network. The self-similar point of Fig. 5 at a modulus of 316
   is missed. The values are printed on the page and checked by CI.
 
 caveats: >
   The length, the similarity ratio, the diffusivity where pores cross and the pore number of Fig. 5 are not printed;
-  each is CHOSEN and scored on digitised curves. "Best network" is the best of the starts that were run. All
+  each is CHOSEN and scored on digitised curves. "Best network" is the best of the starts that were run (one start with 31 pores and on the full side). All
   comparisons hold at a fixed number of pores, in two dimensions, for a first-order isothermal reaction.

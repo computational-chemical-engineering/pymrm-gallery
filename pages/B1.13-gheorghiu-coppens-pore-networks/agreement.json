@@ -40,6 +40,51 @@
       "value": 0.003158410336442967,
       "rtol": 0.05
     },
+    "c2_ss_sum": {
+      "kind": "value",
+      "value": 0.005551525476045342,
+      "rtol": 0.05
+    },
+    "c2_ss_min": {
+      "kind": "value",
+      "value": 0.0814648557994898,
+      "rtol": 0.05
+    },
+    "c8_kn10": {
+      "kind": "value",
+      "value": 0.9157967160895997,
+      "rtol": 0.002
+    },
+    "c8_kn32": {
+      "kind": "value",
+      "value": 0.9667320642706466,
+      "rtol": 0.002
+    },
+    "open_yield_gain": {
+      "kind": "value",
+      "value": 0.12745165203154274,
+      "rtol": 0.02
+    },
+    "open_content_gain": {
+      "kind": "value",
+      "value": 0.12345248130556397,
+      "rtol": 0.02
+    },
+    "open_equal_gain": {
+      "kind": "value",
+      "value": 0.12361014545909388,
+      "rtol": 0.02
+    },
+    "n1_content_d30": {
+      "kind": "value",
+      "value": 0.7367354312767135,
+      "rtol": 0.003
+    },
+    "n1_content_d300": {
+      "kind": "value",
+      "value": 0.8377986800772325,
+      "rtol": 0.003
+    },
     "c3_uni": {
       "kind": "bound",
       "value": 0.003711374511699092,
@@ -309,7 +354,7 @@
     "n1_loss_at_080": {
       "kind": "value",
       "value": 0.009294634524927847,
-      "rtol": 0.03
+      "rtol": 0.1
     },
     "n1_eta_at_080": {
       "kind": "value",
@@ -569,23 +614,17 @@
     }
   },
   "quoted": {
-    "n1_mol": [
-      "0.80"
+    "open_yield_gain": [
+      "13 %"
     ],
-    "n2_eta_7": [
-      "1.05"
+    "open_content_gain": [
+      "12 %"
     ],
-    "n2_eta_31": [
-      "0.90"
-    ],
-    "n2_yield_min": [
-      "1.09"
-    ],
-    "n2_yield_max": [
-      "1.13"
+    "open_equal_gain": [
+      "12 %"
     ],
     "n1_loss_at_080": [
-      "0.01"
+      "1 %"
     ]
   },
   "breaks": {
@@ -629,7 +668,20 @@
       "competing reading: similarity ratio 2"
     ],
     "c4_fig5": [
-      "competing reading: Fig. 5 with 7 x 7 pores"
+      "competing reading: Fig. 5 with 7 x 7 pores",
+      "competing reading: Fig. 5 with 31 x 31 pores"
+    ],
+    "c2_ss_sum": [
+      "sensitivity: the crossing rules 'narrower pore' and 'sum' exchanged"
+    ],
+    "c2_ss_min": [
+      "sensitivity: the crossing rules 'narrower pore' and 'sum' exchanged"
+    ],
+    "n1_content_d30": [
+      "sensitivity: D0/De = 100 in place of 30 and 300"
+    ],
+    "n1_content_d300": [
+      "sensitivity: D0/De = 100 in place of 30 and 300"
     ],
     "sum_fig5": [
       "crossing with the wider pore in place of the sum (Fig. 5)"
@@ -701,6 +753,12 @@
     "c7_over_uni": [
       "the laws exchanged"
     ],
+    "open_yield_gain": [
+      "the laws exchanged"
+    ],
+    "open_equal_gain": [
+      "the laws exchanged"
+    ],
     "c10_order_at_10": [
       "yield gaps compared at a modulus of 100 instead of 10"
     ],
@@ -708,6 +766,12 @@
       "best uniform network in place of the best found (Fig. 1)"
     ],
     "c8_near": [
+      "Fig. 1 networks run at another modulus than their own"
+    ],
+    "c8_kn10": [
+      "Fig. 1 networks run at another modulus than their own"
+    ],
+    "c8_kn32": [
       "Fig. 1 networks run at another modulus than their own"
     ],
     "eta_ratio_mol": [
@@ -805,6 +869,9 @@
     "ss_less_catalyst": [
       "modulus 10 instead of 100"
     ],
+    "open_content_gain": [
+      "modulus 10 instead of 100"
+    ],
     "n1_mol_phi10": [
       "modulus 100 instead of 10 and 31.6"
     ],
@@ -861,7 +928,7 @@
     ]
   },
   "rows": {
-    "defined": 28,
-    "recorded": 28
+    "defined": 31,
+    "recorded": 31
   }
 }

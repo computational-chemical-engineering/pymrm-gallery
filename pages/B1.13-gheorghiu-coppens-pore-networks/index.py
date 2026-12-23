@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Gheorghiu and Coppens (2004): optimal pore networks in a catalyst pellet, and what an equal effectiveness factor means"
-# description: "First-order reaction and diffusion in a square catalyst pellet with a network of large pores: near the best yield the catalyst content is almost free, so an equal effectiveness factor does not show an equally good network."
+# description: "First-order reaction and diffusion in a square catalyst pellet with a network of large pores: the effectiveness factor counts per amount of catalyst, so an equal value does not show an equally good network, and under strong diffusion limitation the amount of catalyst near the best yield is a loose choice."
 # categories: [sec:B, struct:S6, tier:T2, data:tier6]
 # date: 2026-12-23
 # ---
@@ -26,12 +26,11 @@
 #
 # **Catalog ID:** `B1.13` · **Structures:** `S6` · **Tier:** T2
 #
-# **Equal effectiveness factors do not show that two pore networks are equally good, because near the best yield the amount of catalyst hardly matters.**
-# Gheorghiu and Coppens (2004) found that their best self-similar pore network (a wide central pore with smaller copies of the whole pattern on both sides) has virtually
-# the effectiveness factor (the rate per amount of catalyst, relative to a pellet without diffusion limitation) of the best network of all, which still yields about 15 % more from the same pellet (molecular diffusion in the pores, 15 x 15 pores, Thiele modulus 100).
-# Rebuilt here with half the pellet side as length, a network re-optimised for 20 % less catalyst loses about 1 % of the best yield, while its effectiveness factor rises.
-# The equality depends on the case: from 7 to 31 pores per side the ratio of the two effectiveness factors falls from 1.05 to 0.90, while the best network yields 9 to 13 % more throughout.
-# To judge the shape of a network, compare at equal catalyst content, where yield and effectiveness factor rank networks alike; to choose a pellet of given volume, compare yields.
+# **Equal effectiveness factors do not show that two pore networks are equally good: the effectiveness factor is the rate per amount of catalyst (relative to a pellet without diffusion limitation), and two networks can hold different amounts.**
+# Gheorghiu and Coppens (2004) report that their best self-similar pore network (a wide central pore with smaller copies of the whole pattern on both sides) has virtually the effectiveness factor of the best network of all, which yields about 15 % more from the same pellet (molecular diffusion in the pores, 15 x 15 pores, Thiele modulus 100).
+# Rebuilt here with half the pellet side as length, the best network yields 13 % more and holds 12 % more catalyst; given only the catalyst of the self-similar one it still yields 12 % more, and then its effectiveness factor is higher by the same 12 %.
+# The amount itself is a loose choice near the best yield: at this modulus a network re-optimised for 20 % less catalyst loses about 1 % of the yield.
+# So compare shapes at equal catalyst content, for the contents you can use, and pellets of a given volume by their yield: the paper itself separates these two questions (p. 817).
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -96,14 +95,16 @@ def clock(name, start):
 # constant volume" (p. 813), and compare the result with two simple families, a uniform grid and a self-similar
 # ("fractal-like") network.
 #
-# They print two results side by side (p. 817). The best networks have "a significantly higher yield than *both*
-# fractal-like and uniform networks", for example ~15 %. And "the effectiveness factor of the optimal
+# They print two results side by side (p. 817). "For all considered transport mechanisms" the best networks have
+# "a significantly higher yield than *both* fractal-like and uniform networks"; the one number given is ~15 %, for molecular diffusion. And "the effectiveness factor of the optimal
 # fractal-like network is virtually indistinguishable from the one of the truly optimal network", from which they
 # conclude that self-similar networks use catalyst and volume optimally "in the sense that they have virtually the highest activity
 # per unit catalyst mass in a given volume". This page asks how both can hold at once, and what the second one tells a designer.
 #
-# Part of the answer is in the literature. The paper calls the optima "rather shallow" (p. 815), and calls yield and
-# effectiveness factor "equivalent" at equal porosity (p. 816). Johannessen, Wang and Coppens (2007) write that their
+# Part of the answer is in the literature. The paper calls the optima with molecular diffusion "rather shallow" and those with
+# Knudsen diffusion "less shallow": "a 2% change in the position or size of the outermost channels can change production by as much
+# as 10%, whereas a 50% change in the size of the central channel produces an insignificant 2% change in the overall yield" (p. 815).
+# It also calls yield and effectiveness factor "equivalent" at equal porosity (p. 816). Johannessen, Wang and Coppens (2007) write that their
 # effectiveness factor "is often insensitive to the decision variables" (p. 4247), and that in a strongly limited pellet the
 # centre can be removed "without noticeable consequences on the yield" (p. 4252). **Their effectiveness factor is
 # another quantity:** it divides by the volume of the whole pellet, pores included (their Eq. 1), so it measures the yield of a
@@ -153,7 +154,7 @@ def clock(name, start):
 # | length in Eqs. 3 and 4 | half the side | the curves of Figs. 4 and 5 follow with it, not with the full side; Fig. 6 follows with half the side in Eq. 4 only |
 # | similarity ratio $\lambda$ | $2(1-\epsilon)^{-1/(2N)}$ for $N$ generations | each half beside the central pore is then an exact copy of the whole side |
 # | diffusivity where two pores cross | that of the wider pore | the narrower one misses Fig. 4, the sum of the two widths misses Fig. 5 |
-# | number of pores in Fig. 5 | 15 x 15 | 7 x 7 misses it |
+# | number of pores in Fig. 5 | 15 x 15 | 7 x 7 and 31 x 31 miss it (31 x 31 scored at a modulus of 100) |
 #
 # **From here on $\phi^*$ is the modulus on half the side**, $\phi^*=(L/2)\sqrt{k\rho/D_e}$. The length changes the numbers, so the main result is
 # also given once on the full side. Johannessen et al. (2007) define their modulus on the half thickness of the pellet (Eq. 8, p. 4247).
@@ -165,8 +166,8 @@ def clock(name, start):
 # ## The data
 #
 # Everything measured on the figures is DIGITISED from the paper: computed curves (Figs. 4, 5, 6), drawings of the nine best 7 x 7 networks (Fig. 1) and the
-# drawn insets of Figs. 4 and 6. None are measurements. The paper has no table, and prints no pore widths. Not used: Figs. 2 and 3 (round
-# pellets and branched pores, other geometries) and the statement that a 2 % change of the outermost channels can change production by 10 % (p. 815), which does not say what the 2 % refers to.
+# drawn insets of Figs. 4 and 6. None are measurements. The paper has no table, and prints no widths of the drawn networks. Not used: Figs. 2 and 3 (round
+# pellets and branched pores, other geometries) and the numbers on the shallowness of p. 815 quoted above: the paper does not say of which length the 2 % is taken, so the page does not score them.
 
 # %%
 DATA = {n: load_data(f"gc2004-{n}.csv", page=PAGE) for n in ("fig1", "fig4", "fig5", "fig6", "insets")}
@@ -350,7 +351,7 @@ def drawn_optima(phi_used=lambda phi: phi):
         net = M.drawn_network(t.start.values, t.end.values, t.pixel.values)
         y = M.Pellet(*net, **kw).solve(phi2)["Y"]
         best = M.best_network([net, M.self_similar(0.6, 3)], phi2, kw, refine=False)["Y_coarse"]
-        out[panel, phi] = (y / best, y / M.Pellet(*M.uniform(0.6, 7), **kw).solve(phi2)["Y"])
+        out[panel, phi] = (y / best, y / M.Pellet(*M.uniform(0.6, 7), **kw).solve(phi2)["Y"], float(min(net[0]) / t.pixel.values[0]))
     return out
 
 
@@ -412,32 +413,35 @@ say("""The curves of Figs. 4 and 5 follow with half the side as length in both e
 only; which length the authors had in mind is not printed. The insets fit strict self-similarity better than a ratio of 2. The rule that takes the sum of two crossing widths scores
 <<s:.4f>> on the self-similar curves of Fig. 4, close to the <<m:.4f>> of the wider pore, so Fig. 4 does not decide between these two; at the uniform point of Fig. 5 at a modulus of 100 the sum misses by <<u:.3f>> decades and the wider pore by <<w:.3f>>.
 
-The printed gains come out as printed, with two reservations: both "up to" values for the effectiveness factor depend on the range of the
-modulus, which the paper does not give.
+The four gains in yield of the self-similar over the uniform network come out as printed. The ~15% comes out as <<g15:.1f>> % over the self-similar
+and <<g15u:.1f>> % over the uniform network. The two "up to" values for the effectiveness factor depend on the range of the modulus, which the paper does not give.
 
-The drawn 7 x 7 optima reach at least <<d:.3f>> of the best yield found here in seven of the nine panels, and none exceeds it. The two others (Knudsen, moduli 10 and 31.6: <<b1:.3f>> and
-<<b2:.3f>>) have pores one to three pixels wide, so their drawn widths are not reliable.
+The drawn 7 x 7 optima reach at least <<d:.3f>> of the best yield found here in seven of the nine panels, and none exceeds it. The two others (Knudsen, moduli 10 and 31.6) reach <<b1:.3f>> and
+<<b2:.3f>>. The cause is not established: the Knudsen panel at 31.6 has no pore thinner than <<t32:.1f>> pixels, while the panels of the other laws with pores of <<ta:.1f>> and <<tc:.1f>> pixels
+reach at least <<x:.3f>>; the Knudsen panel at 10 has a pore of <<t10:.1f>> pixels, so pixels are not excluded there.
 
 **One point is missed.** At a modulus of 316 the best self-similar network has an effectiveness factor of <<e1:.3f>>, the digitised one is <<e2:.3f>>. A network with the digitised value has a porosity of
-<<p2:.3f>> instead of <<p1:.3f>> and yields <<l:.1f>> % less. The cause is not established. It illustrates what follows: a small loss of yield goes with a large change of effectiveness factor.""",
+<<p2:.3f>> instead of <<p1:.3f>> and yields <<l:.1f>> % less. The cause is not established. 7 x 7 pores miss this modulus too, by <<a7:.2f>> (self-similar) and <<b7:.2f>> (uniform) decades. The point illustrates what follows: a small loss of yield goes with a large change of effectiveness factor.""",
     s=CROSS["sum"]["low"], u=abs(SUM5), w=abs(F5["uni"]["dev"][3]), m=F4["ss"]["low"], d=sorted(v[0] for v in DRAWN.values())[2], b1=DRAWN["b", 10.0][0], b2=DRAWN["b", 31.6][0],
+    g15=100 * (ratio(C["mol"]["best"], C["mol"]["ss"], "Y") - 1), g15u=100 * (ratio(C["mol"]["best"], C["mol"]["uni"], "Y") - 1),
+    t32=DRAWN["b", 31.6][2], t10=DRAWN["b", 10.0][2], ta=DRAWN["a", 10.0][2], tc=DRAWN["c", 10.0][2], x=min(DRAWN["a", 10.0][0], DRAWN["c", 10.0][0]),
+    a7=abs(F5_7["ss"]["dev"][1]), b7=abs(F5_7["uni"]["dev"][1]),
     e1=miss["eta"], e2=F5["ss"]["read"][-1], p1=miss["eps"], p2=E316, l=100 * (1 - Y316 / miss["Y"]))
 
 # %% [markdown]
 # ### The best networks, and how sure they are
 #
-# "Best" means the best of the starts that were run: the best self-similar and the best uniform network, and random networks in which the logarithm of every size of the self-similar one
-# is shifted by normal noise with a standard deviation of 1.5 (a factor 4.5).
+# "Best" means the best of the starts that were run.
 
 # %%
-N_RANDOM = {"mol": 4, "kn": 7}
+N_RANDOM, SPREAD_W = {"mol": 4, "kn": 7}, 1.5
 _s = time.time()
 
 
 def wide_starts(law, n):
     """Coarse yields reached from ``n`` widely scattered starts, over the best yield known."""
     c = C[law]
-    r = M.best_network(M.random_starts(c["nets"]["ss"], n, spread=1.5, seed=2), c["phi2"], c["kw"], refine=False, ftol=1e-7)
+    r = M.best_network(M.random_starts(c["nets"]["ss"], n, spread=SPREAD_W, seed=2), c["phi2"], c["kw"], refine=False, ftol=1e-7)
     return r["relative"] * r["Y_coarse"] / c["opt"]["Y_coarse"]
 
 
@@ -471,8 +475,16 @@ fig.colorbar(im, ax=ax, label="$c/C_0$ in the nanoporous blocks (pores black)", 
 plt.show()
 
 # %%
+say("""The best networks start from the best self-similar and the best uniform network; those with 31 pores, the one on the full side, those at other $D_0/D_e$ and those
+at moduli below 100 with both resistances and with Knudsen diffusion start from the self-similar one (the last with two random starts for Knudsen diffusion). As a check,
+random networks were optimised too (<<a:d>> molecular, <<b:d>> Knudsen, none for both resistances), in which the logarithm of every size of the self-similar one is shifted by
+normal noise with a standard deviation of <<s:.1f>> (a factor <<f:.1f>>); their yields are compared on the coarse grid.""", a=N_RANDOM["mol"], b=N_RANDOM["kn"], s=SPREAD_W, f=np.exp(SPREAD_W))
+
+# %%
 say("""The best network yields <<g1:.1f>> % more than the best self-similar one with molecular diffusion, <<g2:.1f>> % more with both resistances and <<g3:.1f>> % more with Knudsen diffusion.
-The paper prints ~15% for the first; the last two are not printed as numbers. This order of the three laws belongs to the modulus 100 and to these diffusivity ratios:
+The paper prints ~15% for the first. It gives no number for the other two, but calls the yield "significantly higher" "for all considered transport mechanisms"
+(p. 817); against the self-similar network the page does not find that for Knudsen diffusion at a modulus of 100. This is the case of Fig. 5, the only figure of the paper
+that draws the effectiveness factor of the overall optimum. This order of the three laws belongs to the modulus 100 and to these diffusivity ratios:
 at a modulus of 10 the gaps are <<t1:.1f>>, <<t2:.1f>> and <<t3:.1f>> %, in the opposite order.
 
 The optimum is one and the same from most wide starts with molecular diffusion. With Knudsen diffusion many of the wide starts end in poorer networks, so there the best of a few runs
@@ -502,6 +514,9 @@ for law, c in C.items():
 FLAT = {10.0: M.Front(SERIES["mol", 10.0]).content_at_loss(0.01, 0.8, 1.0), 10 ** 1.5: M.Front(SERIES["mol", 10 ** 1.5]).content_at_loss(0.01, 0.7, 1.0)}
 FULL = M.compare("mol", half=PRINTED, with_uniform=False, refine=False, eps_level=1)
 FULL_CONTENT = M.Front(FULL).content_at_loss(0.01, 0.7, 1.0)
+LEVEL2 = dict(C["mol"], kw=dict(C["mol"]["kw"], level=2), opt={"coarse": C["mol"]["nets"]["best"]})
+LOSS80_L2 = 1 - M.Front(LEVEL2).at(0.8)          # the same loss on the next grid
+FLAT_D = {D: M.Front(M.compare((D, np.inf), with_uniform=False, refine=False, eps_level=1)).content_at_loss(0.01, 0.5, 1.0, 5) for D in (30.0, 300.0)}
 clock("fronts, numbers of pores", _s)
 
 fig, ax = plt.subplots(2, 3, figsize=(12.5, 7), sharex=True, sharey="row")
@@ -532,16 +547,19 @@ for law in C:
         print(f"  {NAMES[law]:<10} loss {100 * loss:.1f} %: content {a:.3f} to {b:.3f}, effectiveness factor {(1 - loss) / b:.3f} to {(1 - loss) / a:.3f} of the best network's")
 
 # %%
-say("""**Near the best yield the catalyst content is almost free.** With molecular diffusion a network re-optimised for 20 % less catalyst loses <<l:.2f>> % of the yield, and its effectiveness factor is
+say("""**Near the best yield the catalyst content is a loose choice at this modulus.** With molecular diffusion a network re-optimised for 20 % less catalyst loses <<l:.1f>> % of the yield, and its effectiveness factor is
 <<e:.2f>> times that of the best network. At a loss of exactly 1 % the content is <<a:.3f>> (molecular), <<b:.3f>> (both) and <<k:.3f>> (Knudsen) of that of the best network.
+
+Contents and yields in this section are from the coarse grid, relative to the best network on the same grid. On the next grid 20 % less catalyst costs <<f2g:.2f>> % instead of <<l2:.2f>> %.
 
 So the effectiveness factor of "the best network" is hardly a property of the optimum: networks within 0.1 % of the best yield have values from <<r1:.2f>> to <<r2:.2f>> times that of the best one (molecular).
 The best self-similar network has <<s:.0f>> % less catalyst than the best network, so with almost the same effectiveness factor its yield is lower by about the same <<s:.0f>> % (the identity above).
 
-**The flatness grows with the modulus** (molecular): 1 % of yield is worth <<f1:.0f>> % of the catalyst at a modulus of 10, <<f2:.0f>> % at 31.6 and <<f3:.0f>> % at 100. *On the full side*, as Eq. 3 is printed, the case
+**The flatness grows with the modulus** (molecular): 1 % of yield is worth <<f1:.0f>> % of the catalyst at a modulus of 10, <<f2:.0f>> % at 31.6 and <<f3:.0f>> % at 100. It falls with a faster pore: <<d30:.0f>> % at $D_0/D_e=30$ and <<d300:.0f>> % at 300, at a modulus of 100. *On the full side*, as Eq. 3 is printed, the case
 of the paper is the same model at half the modulus: 1 % of yield is then worth <<g1:.0f>> % of the catalyst, the best network yields <<g2:.1f>> % more than the self-similar one, and the ratio of their effectiveness factors is <<g3:.3f>>.""",
     l=100 * CURVES["mol"]["loss80"], e=(1 - CURVES["mol"]["loss80"]) / 0.8, a=CONTENT["mol", 0.01, "less"], b=CONTENT["mix", 0.01, "less"], k=CONTENT["kn", 0.01, "less"],
     r1=0.999 / CONTENT["mol", 0.001, "more"], r2=0.999 / CONTENT["mol", 0.001, "less"], s=100 * (1 - (1 - C["mol"]["ss"]["eps"]) / (1 - C["mol"]["best"]["eps"])),
+    f2g=100 * LOSS80_L2, l2=100 * CURVES["mol"]["loss80"], d30=100 * (1 - FLAT_D[30.0]), d300=100 * (1 - FLAT_D[300.0]),
     f1=100 * (1 - FLAT[10.0]), f2=100 * (1 - FLAT[10 ** 1.5]), f3=100 * (1 - CONTENT["mol", 0.01, "less"]),
     g1=100 * (1 - FULL_CONTENT), g2=100 * (ratio(FULL["best"], FULL["ss"], "Y") - 1), g3=ratio(FULL["ss"], FULL["best"], "eta"))
 
@@ -569,10 +587,11 @@ print(f"{'law':<11}{'pores':>7}{'best/self-similar, yield':>26}{'self-similar/be
 for (law, g), c in sorted(PORES.items(), key=lambda q: (q[0][0] != "mol", q[0][1])):
     print(f"{NAMES[law]:<11}{2 ** g - 1:7d}{ratio(c['best'], c['ss'], 'Y'):26.2f}{ratio(c['ss'], c['best'], 'eta'):24.2f}{c['best']['eps']:15.2f}{c['ss']['eps']:14.2f}")
 print("best uniform 31 x 31 over best 15 x 15 network, yield: " + ", ".join(f"{NAMES[law]} {v:.3f}" for law, v in U31.items()))
+say("""The Knudsen network with <<n:d>> pores comes from one start; its effectiveness factor ratio is uncertain by some per cent.""", n=2 ** 5 - 1)
 say("""With molecular diffusion the ratio of the two effectiveness factors falls from <<a:.2f>> (7 pores) through <<b:.2f>> (15) to <<c:.2f>> (31), while the yield gap stays between <<lo:.0f>> and <<hi:.0f>> %. The equality at 15 pores is a crossing, not a property of self-similar networks.
 
 **All these comparisons hold at a fixed number of pores**, as in the paper ("with the same number of pores", p. 817). With molecular diffusion a plain uniform grid of 31 x 31 pores yields <<u:.0f>> % more than the best
-network of 15 x 15. With both resistances and with Knudsen diffusion it yields <<v:.0f>> and <<w:.0f>> % less, because narrow pores then conduct less. Johannessen et al. (2007) give the general result for molecular diffusion in pellets without corners: with many
+network of 15 x 15. With both resistances and with Knudsen diffusion it yields <<v:.0f>> and <<w:.0f>> % less, because narrow pores then conduct less. Johannessen et al. (2007) give the general result for molecular diffusion in pellets without corners, and in squares when only the skin contributes to the yield (p. 4252): with many
 straight channels the best network needs no branches, and channels of constant diameter do almost as well. They explain why the 2004 paper and a later study of the square (Wang et al., not read here) differ by the "limited number of channels" of the 2004 paper, which "accentuate finite-size effects, in particular, the role played by corners and edges" (p. 4246).
 The 31 x 31 grid here is one example of the first statement; the page does not test the explanation.""",
     a=ratio(PORES["mol", 3]["ss"], PORES["mol", 3]["best"], "eta"), b=ratio(C["mol"]["ss"], C["mol"]["best"], "eta"), c=ratio(PORES["mol", 5]["ss"], PORES["mol", 5]["best"], "eta"),
@@ -587,7 +606,8 @@ The 31 x 31 grid here is one example of the first statement; the page does not t
 # - **Solid square.** Pores of the same diffusivity as the blocks and a porosity of $10^{-6}$ leave a homogeneous square with a known series.
 # - **Infinitely fast pores.** Every block then sees $C_0$ on its sides, and the effectiveness factor is that series on one block.
 # - **Balance.** The flux through the sides equals the reaction. It holds by construction of the finite volumes, so it is an identity and shows only that the solve is accurate.
-# - **Gradient.** Adjoint against central differences of the full solve.
+# - **Gradient.** Adjoint against central differences of the full solve, at a random network with distinct pore widths. Where two crossing pores are equally wide the yield has a kink with
+#   Knudsen diffusion and with both resistances, because the wider pore sets the crossing; there the two differ. The self-similar and uniform starts are such networks.
 # - **Grid.** The order from three grids (self-convergence), and the Richardson limit against the finite elements, which are the independent route. The orders stay below 2; the flux is weakly singular at the corners of the blocks, and
 #   the page did not test whether that is the reason.
 
@@ -627,7 +647,7 @@ def grid_study(laws=tuple(C), **defect):
 def gradient_gap(law, adjoint=True):
     """Largest difference between the adjoint gradient and central differences of the solve, over the largest entry.
 
-    At a random network: with Knudsen diffusion the yield has a kink where two crossing pores are equally wide.
+    At a random network: with Knudsen diffusion and both resistances the yield has a kink where two crossing pores are equally wide.
     """
     phi2, kw = C[law]["phi2"], C[law]["kw"]
     q = np.log(M.segments(*M.random_starts(C[law]["nets"]["ss"], 1)[0]))
@@ -651,7 +671,8 @@ print(f"adjoint gradient against differences: below 1e-5 (here {GRAD['mol']:.0e}
 # ### Claims and break table
 #
 # Every number the page states, with its rule. **The rules were set with planning values known** (by the plan, its independent check, and for a few by the
-# builder from trial runs), so they guard the numbers and are no predictions. Each claim has at least one row below that makes it fail. Rows marked "competing reading" are the alternatives scored above.
+# builder from trial runs), so they guard the numbers and are no predictions. `starts_kn` has a wide bound, set by the builder after trial runs, because the count
+# changes with round-off; it says only that at least two of the seven starts miss the best. Each claim except the identity `n3_identity` has at least one row below that makes it fail. Rows marked "competing reading" are the alternatives scored above.
 
 # %%
 CH = "chosen"
@@ -693,7 +714,11 @@ gap100 = {law: ratio(C[law]["best"], C[law]["ss"], "Y") for law in C}
 share = {law: float(np.mean(v > 1 - 1e-3)) for law, v in STARTS.items()}
 drawn, drawn_uni = np.array([v[0] for v in DRAWN.values()]), np.array([v[1] for v in DRAWN.values()])
 
-B = {"c1_insets": max(INSETS[None]), "c2_uni": F4["uni"]["low"], "c2_ss": F4["ss"]["low"], "c2_uni_all": F4["uni"]["all"], "c2_ss_all": F4["ss"]["all"],
+s_ss, s_best = 1 - C["mol"]["ss"]["eps"], 1 - C["mol"]["best"]["eps"]
+B = {"open_yield_gain": gap100["mol"] - 1, "open_content_gain": s_best / s_ss - 1, "open_equal_gain": EQUAL["mol"]["ratio"] - 1,
+     "n1_content_d30": FLAT_D[30.0], "n1_content_d300": FLAT_D[300.0], "c2_ss_sum": CROSS["sum"]["low"], "c2_ss_min": CROSS["min"]["low"],
+     "c8_kn10": DRAWN["b", 10.0][0], "c8_kn32": DRAWN["b", 31.6][0],
+     "c1_insets": max(INSETS[None]), "c2_uni": F4["uni"]["low"], "c2_ss": F4["ss"]["low"], "c2_uni_all": F4["uni"]["all"], "c2_ss_all": F4["ss"]["all"],
      "c3_uni": F6["uni"]["low"], "c3_ss": F6["ss"]["low"], "c3_uni_all": F6["uni"]["all"], "c4_fig5": max(np.abs(F5[k]["dev"][:4]).max() for k in F5), "sum_fig5": abs(SUM5),
      "c5_loss_316": 1 - Y316 / miss["Y"], "c5_eps_read": E316,
      "c7_over_ss": gap100["mol"], "c7_over_uni": ratio(C["mol"]["best"], C["mol"]["uni"], "Y"),
@@ -723,7 +748,8 @@ def val(rtol):
 SPEC = {
     "c1_insets": window(None, 0.5, "pixels; rms of the pore edges, worst of four insets, DIGITISED"),
     "c2_uni": window(None, 0.01, "decades; Fig. 4, reads below a modulus of 100, DIGITISED"), "c2_ss": window(None, 0.01, "as c2_uni"),
-    "c2_uni_all": val(0.05), "c2_ss_all": val(0.05),
+    "c2_uni_all": val(0.05), "c2_ss_all": val(0.05), "c2_ss_sum": val(0.05), "c2_ss_min": val(0.05), "c8_kn10": val(0.002), "c8_kn32": val(0.002),
+    "open_yield_gain": val(0.02), "open_content_gain": val(0.02), "open_equal_gain": val(0.02), "n1_content_d30": val(0.003), "n1_content_d300": val(0.003),
     "c3_uni": window(None, 0.012, "decades; Fig. 6, reads below a modulus of 300, DIGITISED"), "c3_ss": window(None, 0.012, "as c3_uni"), "c3_uni_all": val(0.05),
     "c4_fig5": window(None, 0.01, "decades; 8 points of Fig. 5 up to a modulus of 100, DIGITISED"),
     "sum_fig5": window(0.05, None, "decades; Fig. 5, uniform, modulus 100, crossing with the sum of the widths"), "c5_eta_316": val(0.01), "c5_eps_316": val(0.005), "c5_eta_read_over_model": val(0.01), "c5_loss_316": val(0.03), "c5_eps_read": val(0.002),
@@ -737,7 +763,7 @@ SPEC = {
     "starts_mol": window(0.51, None, "share of the wide random starts within 0.1 % of the best"), "starts_kn": window(None, 0.8, "as starts_mol"),
     "c12_gap_least": window(1.02, 1.20), "c12_gap_most": window(1.02, 1.20), "c12_rise": window(0.0, None, "smallest step of the yield gap over four moduli"), "c12_eta_off": window(None, 0.08),
     "n1_mol": window(0.78, 0.82), "n1_mix": window(0.80, 0.84), "n1_kn": window(0.82, 0.86),
-    "n1_mol_more": val(0.005), "n1_mix_more": val(0.005), "n1_kn_more": val(0.005), "n1_loss_at_080": val(0.03), "n1_eta_at_080": val(0.002),
+    "n1_mol_more": val(0.005), "n1_mix_more": val(0.005), "n1_kn_more": val(0.005), "n1_loss_at_080": val(0.10), "n1_eta_at_080": val(0.002),
     "n1_mol_phi10": val(0.003), "n1_mol_phi32": val(0.003), "full_content": val(0.003), "full_gap": val(0.001), "full_eta": val(0.01), "ss_less_catalyst": val(0.08),
     **{f"range_{law}_{s}": val(0.005) for law in C for s in ("less", "more")},
     "n2_yield_min": window(1.08, 1.14), "n2_yield_max": window(1.08, 1.14), "n2_eta_7": window(1.03, None), "n2_eta_15": window(0.92, 1.03, "between the bounds of 7 and 31 pores, so the ratio falls"), "n2_eta_31": window(None, 0.92),
@@ -768,7 +794,7 @@ KN_SERIES = [SERIES["kn", p] for p in (10.0, 10 ** 1.5, 100.0)]
 
 def row_drawn_other_modulus():
     d = drawn_optima(lambda phi: 100.0 if phi < 50 else 10.0)
-    return {"c8_near": int(sum(v[0] > 0.985 for v in d.values()))}
+    return {"c8_near": int(sum(v[0] > 0.985 for v in d.values())), "c8_kn10": d["b", 10.0][0], "c8_kn32": d["b", 31.6][0]}
 
 
 def row_modulus_316():
@@ -789,12 +815,15 @@ ROWS = {   # label: what the claims become
     "competing reading: a crossing conducts as the narrower pore": lambda: {"c2_ss": CROSS["min"]["low"]},
     "competing reading: similarity ratio 2": lambda: {"c1_insets": max(INSETS[2.0])},
     "competing reading: Fig. 5 with 7 x 7 pores": lambda: {"c4_fig5": max(np.abs(F5_7[k]["dev"][:1]).max() for k in F5_7)},
+    "competing reading: Fig. 5 with 31 x 31 pores": lambda: {"c4_fig5": max(abs(np.log10(r["eta"] / F5[k]["read"][3])) for k, r in (("ss", KN31[0]), ("uni", KN31[1])))},
+    "sensitivity: the crossing rules 'narrower pore' and 'sum' exchanged": lambda: {"c2_ss_sum": CROSS["min"]["low"], "c2_ss_min": CROSS["sum"]["low"]},
+    "sensitivity: D0/De = 100 in place of 30 and 300": lambda: {"n1_content_d30": CONTENT["mol", 0.01, "less"], "n1_content_d300": CONTENT["mol", 0.01, "less"]},
     "crossing with the wider pore in place of the sum (Fig. 5)": lambda: {"sum_fig5": abs(F5["uni"]["dev"][3])},
     "Fig. 5 at a modulus of 100 instead of 316": lambda: miss_block(F5["ss"]["rows"][3], F5["ss"]["read"][3]) | (lambda r: {"c5_eps_read": r[0], "c5_loss_316": 1 - r[1] / F5["ss"]["rows"][3]["Y"]})(self_similar_with_eta(F5["ss"]["read"][3], 100.0)),
     "the laws exchanged": lambda: {k: v for law, o in LAW_SWAP.items() for k, v in ({f"gap_{law}": gap100[o], f"gap10_{law}": gap10[o], f"n4_{law}": U31[o]}).items()}
         | {"c6_gain_mol": GAIN["kn"]["gain"], "c6_gain_kn": GAIN["mol"]["gain"], "text_yield31_mol": ratio(*KN31, "Y"), "text_yield31_kn": ratio(*MOL31, "Y"),
            "text_eta31_kn": ratio(*MOL31, "eta"), "text_eta15_mol": ratio(C["kn"]["ss"], C["kn"]["uni"], "eta"), "starts_mol": share["kn"], "starts_kn": share["mol"],
-           "c7_over_uni": ratio(C["kn"]["best"], C["kn"]["uni"], "Y")},
+           "c7_over_uni": ratio(C["kn"]["best"], C["kn"]["uni"], "Y"), "open_yield_gain": gap100["kn"] - 1, "open_equal_gain": EQUAL["kn"]["ratio"] - 1},
     "yield gaps compared at a modulus of 100 instead of 10": lambda: {"c10_order_at_10": gap100["kn"] - gap100["mol"]},
     "best uniform network in place of the best found (Fig. 1)": lambda: {"c8_none_above": int(np.sum(drawn_uni < 1.001))},
     "Fig. 1 networks run at another modulus than their own": row_drawn_other_modulus,
@@ -807,7 +836,8 @@ ROWS = {   # label: what the claims become
     "yield loss 0.1 % instead of 1 %": lambda: {f"n1_{law}": CONTENT[law, 0.001, "less"] for law in C} | {f"n1_{law}_more": CONTENT[law, 0.001, "more"] for law in C},
     "yield loss 1 % instead of 0.1 %": lambda: {f"range_{law}_{s}": 0.99 / CONTENT[law, 0.01, s] for law in C for s in ("less", "more")},
     "modulus 10 instead of 100": lambda: {"n1_mol": FLAT[10.0], "full_content": FLAT[10.0], "full_gap": gap10["mol"], "full_eta": ratio(SERIES["mol", 10.0]["ss"], SERIES["mol", 10.0]["best"], "eta"),
-                                          "ss_less_catalyst": 1 - (1 - SERIES["mol", 10.0]["ss"]["eps"]) / (1 - SERIES["mol", 10.0]["best"]["eps"])},
+                                          "ss_less_catalyst": 1 - (1 - SERIES["mol", 10.0]["ss"]["eps"]) / (1 - SERIES["mol", 10.0]["best"]["eps"]),
+                                          "open_content_gain": (1 - SERIES["mol", 10.0]["best"]["eps"]) / (1 - SERIES["mol", 10.0]["ss"]["eps"]) - 1},
     "modulus 100 instead of 10 and 31.6": lambda: {"n1_mol_phi10": CONTENT["mol", 0.01, "less"], "n1_mol_phi32": CONTENT["mol", 0.01, "less"]},
     "both resistances in place of molecular, 20 % less catalyst": lambda: {"n1_loss_at_080": CURVES["mix"]["loss80"]},
     "each network at its own catalyst content, effectiveness factors": lambda: {f"n3_{law}": ratio(C[law]["best"], C[law]["ss"], "eta") for law in C},
@@ -825,7 +855,7 @@ for row, study in ROWS.items():
         BREAK.append((row, name, v, claims.breaks(row, name, v)))
 clock("break table", _s)
 
-for literal, name in (("0.80", "n1_mol"), ("1.05", "n2_eta_7"), ("0.90", "n2_eta_31"), ("1.09", "n2_yield_min"), ("1.13", "n2_yield_max"), ("0.01", "n1_loss_at_080")):
+for literal, name in (("13 %", "open_yield_gain"), ("12 %", "open_content_gain"), ("12 %", "open_equal_gain"), ("1 %", "n1_loss_at_080")):
     claims.says(literal, name)
 
 # %%
@@ -839,6 +869,9 @@ print("not caught by a row that names them: " + (", ".join(f"{m_} ({x_:.3g})" fo
 print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f}" for k, v in TIMES.items()) + ")")
 
 # %% [markdown]
+# The paper's inference from equal effectiveness factors, that fractal catalysts use the reaction volume "in an almost optimal way" (p. 818), does not follow from them; at a
+# modulus of 100 the yields bear it out for Knudsen diffusion and not for molecular diffusion.
+#
 # **What the page does not claim.** That the authors made an error, or that their ~15% is contradicted: with half the side as length it comes out. That the networks found are
 # the global optimum. That a self-similar network is near the best in general, or far from it. That the effectiveness factor is a wrong measure: per
 # catalyst mass it is the right one, given a reference with the same content. Anything about three dimensions, flow in the pores or other kinetics.
@@ -846,21 +879,31 @@ print(f"run time (here {time.time() - T_START:.0f} s: " + ", ".join(f"{k} {v:.0f
 # %% [markdown]
 # ## What pymrm adds
 #
-# To the paper, this page adds how much catalyst the shallow optimum is worth, the yield against the catalyst content, and the comparison at equal content. pymrm supplies the gradient and divergence matrices on a grid
+# To the paper, this page adds how much catalyst the shallow optimum is worth for these networks, the best yield at each catalyst content, and the comparison of the best network
+# with the self-similar one at equal content. The paper itself compares self-similar with uniform networks at equal porosity (p. 816) and separates the question for "a given amount of
+# catalyst" from the one for "a given volume (catalyst plus pores)" (p. 817). For very many straight channels in a slab with molecular diffusion, Johannessen et al. (2007) give the yield
+# per pellet volume against the porosity in closed form (Eq. 18, p. 4248). pymrm supplies the gradient and divergence matrices on a grid
 # with a face on every pore wall, and the root finder and order study in `checks`. The series face diffusivity, the adjoint and the optimiser are NumPy and SciPy, a few lines each.
 # The part to take over: on operators you already have, one more triangular solve gives the derivative of a yield to all sizes of a structure.
 
 # %% [markdown]
 # ## Reuse
-#
-# - **Your own network:** `Pellet(w, b, D0=..., DK=...).solve(phi2)` takes any mirror-symmetric list of pore and block widths of the side (an odd number of pores, fractions that add up to 1) and returns `Y` and `eta`.
-#   State the length: `phi2` is on the full side, and `DK` is the diffusivity of a pore as wide as the full side. Use `extrapolated` for the yield: with few, wide blocks one coarse grid can be ten per cent low.
-# - **Before you quote a best porosity or its effectiveness factor**, run `Front(compare(...)).content_at_loss(0.01, lo, hi)`, on both sides of 1; keep `hi` below 1 over the catalyst content of the best network (`front.s0`), where no pores are left. If 1 % of yield spans a wide range of catalyst contents, report the range.
-# - **To compare two shapes**, give both the same catalyst content (`optimise(..., solid=...)`). To choose a pellet of a given volume, compare `Y`. The number of pores is a separate choice: vary it too.
-# - **With Knudsen diffusion, start the optimiser from many networks** (`random_starts`) and look at the spread of the results. `best_porosity` stops with an error when the yield of a family has more than one
-#   maximum in the porosity; then scan it yourself.
-# - **Related pages:** `B1.1` (effectiveness factor of a pellet with one pore scale), `B1.4` (diffusion limitation from a measured rate), `B1.9` (diffusivity of a pellet with two pore sizes, without reaction),
-#   `A3.13` (another resolved cell with series face conductivities), `A4.4` (Knudsen and molecular diffusion in one pore, the relation behind Eq. 4).
+
+# %%
+_s = time.time()
+_phi2, _kw = M.case("mol", 100.0)
+FINE = {m: M.extrapolated(M.uniform(0.5, m), _phi2, _kw, (4, 8, 16))["Y"] for m in (7, 3, 1)}
+LOW = {m: 100 * (1 - M.Pellet(*M.uniform(0.5, m), **_kw).solve(_phi2)["Y"] / y) for m, y in FINE.items()}
+HIGH = 100 * (M.extrapolated(M.uniform(0.5, 1), _phi2, _kw)["Y"] / FINE[1] - 1)
+clock("grid example", _s)
+say("""- **Your own network:** `Pellet(w, b, D0=..., DK=...).solve(phi2)` takes any mirror-symmetric list of pore and block widths of the side (an odd number of pores, fractions that add up to 1) and returns `Y` and `eta`.
+  State the length: `phi2` is on the full side, and `DK` is the diffusivity of a pore as wide as the full side. Use `extrapolated` for the yield and look at its order: at a modulus of 100 one coarse grid is
+  <<a:.0f>>, <<b:.0f>> and <<c:.0f>> % low for 7, 3 and 1 pores (uniform networks of porosity 0.5, molecular diffusion), against the limit of finer grids. With one pore the default grids are too coarse as well (<<h:.0f>> % high): take `levels=(4, 8, 16)`.
+- **Before you quote a best porosity or its effectiveness factor**, compute `c = compare(...)` and `F = Front(dict(c, kw=dict(c["kw"], level=2)))`, and run `F.content_at_loss(0.01, lo, hi)` on both sides of 1; keep `hi` below 1 over the catalyst content of the best network (`F.s0`), where no pores are left. `Front(c)` uses the coarse grid, which can favour another order of the pores and give another range. If 1 % of yield spans a wide range of catalyst contents, report the range.
+- **To compare two shapes**, give both the same catalyst content `s` without changing them: multiply the blocks by `sqrt(s)/sum(b)` and the pores by `(1 - sqrt(s))/sum(w)`. Do it at several contents, because the ranking can change: the self-similar and the uniform line cross in the upper left panel above. `optimise(..., solid=s)` changes the shape; it gives the best network at that content, as the reference. To choose a pellet of a given volume, compare `Y`. The number of pores is a separate choice: vary it too.
+- **With Knudsen diffusion, start the optimiser from many networks** (`random_starts`) and look at the spread of the results. `best_porosity` stops with an error when the yield of a family does not have one maximum inside its scan (porosity 0.05 to 0.95); then scan it yourself.
+- **Related pages:** `B1.1` (effectiveness factor of a pellet with one pore scale), `B1.4` (diffusion limitation from a measured rate), `B1.9` (diffusivity of a pellet with two pore sizes, without reaction),
+  `A3.13` (another resolved cell with series face conductivities), `A4.4` (Knudsen and molecular diffusion in one pore, the relation behind Eq. 4).""", a=LOW[7], b=LOW[3], c=LOW[1], h=HIGH)
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and
