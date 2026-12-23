@@ -57,27 +57,33 @@ agreement: >
   The regression chain from Tables 2-4 to Tables 5-6 is intact once Table 4 rows 9 and 10
   read 0.0153 and 0.0617 (as printed, eq 3 and eq 7 at 598 K give
   13.4 <!-- claim: R1_break_asprinted_eq3_598 --> and
-  618 <!-- claim: R1_break_asprinted_eq7_598 --> times phi_min). The temperature effect is
-  carried by the models: S(548)/S(598) is 2.737 <!-- claim: R4_Smeas_548_over_598 --> measured
-  against 2.665 <!-- claim: R4_S37_548_over_598 --> from eqs 3/7
+  618 <!-- claim: R1_break_asprinted_eq7_598 --> times phi_min). At the standard
+  H2S concentration (0.02 kmol/m3) eqs 3/7 follow the temperature effect: S(548)/S(598) is
+  2.737 <!-- claim: R4_Smeas_548_over_598 --> measured against
+  2.665 <!-- claim: R4_S37_548_over_598 --> from eqs 3/7
   (1.04 <!-- claim: R4_S37_ratio_gap_sigmas --> standard deviations of the measured ratio, from the printed rate bounds, apart) and
   2.580 <!-- claim: R4_Ssummary_548_over_598 --> from the Summary
-  (2.29 <!-- claim: R4_Ssummary_ratio_gap_sigmas --> standard deviations of the measured ratio, from the printed rate bounds, apart). The H2S effect is
-  overstated: at the highest H2S eqs 3/7 give 3.21 <!-- claim: R3_S37_over_Smeas_top_548 -->,
+  (2.29 <!-- claim: R4_Ssummary_ratio_gap_sigmas --> standard deviations of the measured ratio, from the printed rate bounds, apart).
+  At the two highest H2S levels they overstate it (2.95 <!-- claim: R3_S37_548_over_598_0p04 --> against
+  2.30 <!-- claim: R3_Smeas_548_over_598_0p04 --> near 0.04, 3.19 <!-- claim: R3_S37_548_over_598_top -->
+  against 2.54 <!-- claim: R3_Smeas_548_over_598_top --> near 0.07 kmol/m3). At the highest H2S
+  eqs 3/7 with the constants of Tables 5-6, from an unweighted fit, give
+  3.21 <!-- claim: R3_S37_over_Smeas_top_548 -->,
   3.06 <!-- claim: R3_S37_over_Smeas_top_573 --> and
-  2.56 <!-- claim: R3_S37_over_Smeas_top_598 --> times the measured S and lie outside the
+  2.56 <!-- claim: R3_S37_over_Smeas_top_598 --> times the measured S; over all rows they lie outside the
   95 % band at 35 <!-- claim: R3_count_outside_band_S37_of50 --> of
   50 <!-- claim: R3_n_rows --> rows (13 <!-- claim: R3_count_outside_10pct_S37 --> of 50 against
   the paper's reproducibility per rate). S still rises between the two highest-H2S rows (local log slope
   0.416 <!-- claim: R3_local_logslope_meas_573 --> at 573 K, standard deviation
   0.052 <!-- claim: R3_local_logslope_sigma_573 --> from the printed rate bounds,
-  0.199 <!-- claim: R3_local_logslope_sigma10_573 --> from the paper's reproducibility per rate): on the printed
-  rate bounds the data do not show the approach to a constant maximum (1.8 <!-- claim: R3_logslope_meas_sigmas10_from_0_598 --> standard deviations above slope 0 at 598 K on
-  the paper's reproducibility per rate, where a flat S lies inside the 95 % band), and they
-  do not exclude one beyond the data.
+  0.199 <!-- claim: R3_local_logslope_sigma10_573 --> from the paper's reproducibility per rate): the data neither
+  show nor exclude a constant maximum, because curves with and without one both fit the H2S series
+  at 573 and 598 K (chi-square 1.7 <!-- claim: R3_chi2_max_573 --> and
+  0.6 <!-- claim: R3_chi2_nomax_573 --> at 573 K, 2 degrees of freedom).
 
 caveats: >
   The printed rate bounds are read as 95 % normal half-widths (their degrees of freedom are
   not printed) and the tabulated concentrations as feed values. The page could not identify the
-  statistic of the printed parameter bounds. The page does not decide which hydrogenolysis form
-  or adsorption mechanism is right, nor whether the selectivity has a maximum beyond the data.
+  statistic of the printed parameter bounds. The data fit eqs 5 and 6 better than eq 3; the
+  page does not decide which of these two forms, or which adsorption mechanism, is right,
+  nor whether the selectivity has a maximum beyond the data.

@@ -24,7 +24,7 @@ NAMES = {1: ("k", "KD", "KS"), 2: ("k", "KD", "KH", "KS"), 3: ("k", "KD", "KH", 
 
 
 # codehealth: allow params -- rate-law inputs (constants, three concentrations, options)
-def rate(eq, p, CD, CH, CS, *, plus10=True, power3=2.0):
+def rate(eq, p, CD, CH, CS, *, plus10=True, power3=2.0, half5=True):
     """Rate of eq ``eq`` (1-6 HDS, 7-10 HYD) with constants ``p`` (dict, SI units).
 
     Parameters
@@ -40,6 +40,8 @@ def rate(eq, p, CD, CH, CS, *, plus10=True, power3=2.0):
         Eq 10 with ``1 +`` (True, the reading of the page) or the printed ``1 x``.
     power3 : float
         Exponent of the adsorption group of eq 3 (2 in the paper).
+    half5 : bool
+        Eq 5 with the printed half power on K_H2S C_H2S (True) or with the first power.
 
     Returns
     -------
@@ -48,11 +50,12 @@ def rate(eq, p, CD, CH, CS, *, plus10=True, power3=2.0):
     """
     D_, H_, S_ = p["KD"] * CD, p.get("KH", 0.0) * CH, p.get("KS", 0.0) * CS
     lead10 = (1 + np.sqrt(D_)) if plus10 else (1 * np.sqrt(D_))
+    h2s5 = np.sqrt(S_) if half5 else S_
     den = {1: lambda: (1 + D_ + S_) ** 2,
            2: lambda: (1 + D_ + S_ + H_) ** 2,
            3: lambda: (1 + D_ + S_) ** power3 * (1 + H_),
            4: lambda: (1 + D_ + S_) ** 2 * (1 + np.sqrt(H_)) ** 2,
-           5: lambda: (1 + D_ + np.sqrt(S_)) ** 2 * (1 + H_),
+           5: lambda: (1 + D_ + h2s5) ** 2 * (1 + H_),
            6: lambda: (1 + D_ + H_) ** 2 * (1 + np.sqrt(S_)) ** 2,
            7: lambda: 1 + D_,
            8: lambda: (1 + D_) * (1 + H_),
@@ -151,6 +154,29 @@ def intervals(J, ssr_value, N, *, s2_dof=True, level=0.95):
             "corr": cov / np.outer(sd, sd), "t": float(t), "dof": dof}
 
 
+def h2s_series_fit(C, S, sig, maximum):
+    """Fit a three-constant curve to the selectivity against the H2S concentration.
+
+    ``S0 + (Smax - S0) C/(C + K)`` (``maximum`` True) or ``S0 + a ln(1 + C/K)`` (False), by
+    least squares on ln S weighted by ``1/sig``, all constants (and Smax - S0) >= 0.
+
+    Returns
+    -------
+    dict
+        ``chi2`` at the optimum and ``p`` = (S0, Smax - S0 or a, K).
+    """
+    def curve(p):
+        g = C / (C + p[2]) if maximum else np.log1p(C / p[2])
+        return p[0] + p[1] * g
+
+    def fun(x):
+        return np.log(curve(x * sc) / S) / sig
+
+    sc = np.array([0.5 * S.min(), S.max(), 0.03])
+    sol = least_squares(fun, np.ones(3), bounds=(1e-12, 1e4), xtol=1e-12, ftol=1e-12, gtol=1e-12)
+    return {"chi2": float(2 * sol.cost), "p": sol.x * sc}
+
+
 def line_fit(x, y):
     """Least-squares line y = a + b x with standard errors; returns b, a, se_b, se_a, dof."""
     x, y = np.asarray(x, float), np.asarray(y, float)
@@ -221,7 +247,7 @@ class PlugFlowCheck:
         Constants of eqs 3 and 7 (values may be arrays over rows).
     CD0, CH0, CS0 : array
         Feed concentrations (kmol/m3), one per row.
-    nH, fS : float
+    nH, fS : float or array
         H2 used and H2S released per HYD event: (2, 0) case a, (5, 1) case b.
     h2s_bed : bool
         False removes H2S production in the bed (a break row).
@@ -315,3 +341,17 @@ class PlugFlowCheck:
         qbp, qhy = Y[:, 2] * self.CD0, Y[:, 3] * self.CD0
         return {"HDS": qbp / s / self.r3in, "HYD": qhy / s / self.r7in,
                 "S": (qhy / qbp) / (self.r7in / self.r3in)}
+
+
+class PlugFlowCheckEq5(PlugFlowCheck):
+    """``PlugFlowCheck`` with eq 5 in place of eq 3; ``p3`` holds the constants of eq 5."""
+
+    # codehealth: allow params -- passes the arguments of PlugFlowCheck through
+    def __init__(self, *args, half5=True, **kwargs):
+        self.half5 = half5
+        super().__init__(*args, **kwargs)
+
+    def _rates(self, X, CH, CS):
+        CD = self.CD0 * (1 - X)
+        return (rate(5, self.p3, CD, CH, CS, half5=self.half5),
+                rate(7, self.p7, CD, CH, 0.0))
