@@ -1759,3 +1759,11 @@
   metric: r3_ratio_T450
   date: 2026-12-23
   reason: "the old README stated the same ratio, 1.10, at 450 C; the new text gives the gap within ten cycles and its split into k and X_r instead, and the ratio is still computed and printed in R3"
+- page: J5.3
+  metric: theta_t_decades_per_unit_onset
+  date: 2026-12-23
+  reason: "claim removed with its break rows: it was the inverse of onset_per_decade_theta_t (kept, unchanged) and existed only for the comparison with a critical conversion that moves the onset 'one for one', which is not true of the onset this page constructs (0.2552 to 0.2559 for a switch at 0.05 to 0.40)"
+- page: J5.3
+  metric: switch_logkt_jump
+  date: 2026-12-23
+  reason: "claim kept, unchanged in value and tolerance; the README no longer states the size of the jump (0.760194 of a decade), which the corrected curvature argument does not use"
