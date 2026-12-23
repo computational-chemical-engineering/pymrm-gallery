@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The gel effect without a switch: Chiu, Carratt and Soong's diffusion-controlled termination"
-# description: "Chiu, Carratt & Soong (1983) describe the gel effect with one equation for the termination constant, so that no critical conversion has to be chosen. With the printed tables at the higher initiator loading the model gives onsets of 0.26, 0.35 and 0.44 at 50, 70 and 90 °C, within 0.01 of the values the paper reads on its own curves; this checks the transcription and the code, not the model against measurements."
+# description: "Chiu, Carratt & Soong (1983) describe the gel effect with one equation for the termination constant, so that no critical conversion has to be chosen. With the printed tables for methyl methacrylate at the higher initiator loading the model gives onsets of 0.26, 0.35 and 0.44 at 50, 70 and 90 °C, within 0.01 of the approximate values the paper reads on its own curves; this checks the transcription and the code, not the model against measurements."
 # categories: [sec:J, struct:S1, tier:T0, data:tier6, phase:liquid]
 # date: 2026-08-14
 # ---
@@ -29,11 +29,11 @@
 # Chiu, Carratt and Soong (1983) describe the gel effect, the acceleration of a
 # radical polymerisation once diffusion slows termination, with one equation for the
 # termination constant: a reaction and a diffusion resistance in series, so that no
-# critical conversion has to be chosen. **Run with the printed tables at the higher
-# initiator loading, the model gives onsets of the gel effect at conversions of 0.26,
-# 0.35 and 0.44 at 50, 70 and 90 °C, within 0.01 of the values the paper reads
-# *"around"* on its own curves; at the lower loading the same construction misses them
-# by up to 0.03.** The authors call the construction *"a qualitative impression"* of
+# critical conversion has to be chosen. **Run with the printed tables for
+# methyl methacrylate at the higher of the two initiator loadings, the model gives
+# onsets of the gel effect at conversions of 0.26, 0.35 and 0.44 at 50, 70 and 90 °C,
+# within 0.01 of the approximate values (*"around"*) that the paper reads on its own
+# curves; at the lower loading the same construction misses them by up to 0.03.** The authors call the construction *"a qualitative impression"* of
 # the onset, and seven ways to draw its line spread the answer by up to 0.09. This
 # checks the transcription and the code, not the model against measurements, which the
 # paper gives only in figures.
@@ -602,6 +602,10 @@ for c, cv in CURVES.items():
     _six = [o["x_onset"], o["alt_window_1_3"], o["alt_flattest"],
             o["alt_decade3"], o["alt_plateau_L0"], o["alt_window_3_5"]]
     o["band_six_readings"] = float(max(_six) - min(_six))
+    # the band with the steepest-slope tangent, on this window and the longer one
+    o["band_with_steepest"], o["band_with_steepest_long"] = (
+        float(max(_alts + [s]) - min(_alts + [s]))
+        for s in (o["alt_steepest"], o["steepest_long"]["x_onset"]))
     ONSET[c] = o
 
 _st = TS.set_index("key")
@@ -624,6 +628,7 @@ ONSET_MAX_ABS_DEV = float(max(abs(v) for v in ONSET_DEV.values()))
 ONSET_DEV_OTHER_MAX = float(max(abs(v) for v in ONSET_DEV_OTHER.values()))
 ONSET_MAX_BAND = float(max(ONSET[c]["band"] for c in CONDITIONS))
 ONSET_BAND_SIX = float(max(ONSET[c]["band_six_readings"] for c in CONDITIONS))
+ONSET_BAND_STEEPEST = float(max(ONSET[c]["band_with_steepest"] for c in CONDITIONS))
 ONSET_I0_SHIFT = {TC: abs(ONSET[(TC, I0_HEADLINE)]["x_onset"]
                           - ONSET[(TC, I0_OTHER)]["x_onset"])
                   for TC in (50, 70, 90)}
@@ -669,8 +674,9 @@ print(f"\nTHE BAND IS A SPREAD OVER {len(ONSET_READINGS)} READINGS, NOT A BOUND 
       f" bend.  On a window up to x = {X_HI_LONG:g} the point moves to\n  x ="
       f" {min(_xl):.2f} to {max(_xl):.2f} and gives {min(_ol):.2f} to {max(_ol):.2f}.")
 print(f"  The far end of the 4-6-decade window reaches that region too (k_p"
-      f" {min(W46_KP):.4f} to {max(W46_KP):.4f} of k_p0);\n  it stays in, because"
-      f" without it the band would narrow to {ONSET_BAND_SIX:.5f}.")
+      f" {min(W46_KP):.4f} to {max(W46_KP):.4f} of k_p0);\n  it stays in."
+      f"  The choice matters: without that window the band would be {ONSET_BAND_SIX:.5f},"
+      f"\n  and with the steepest-slope tangent {ONSET_BAND_STEEPEST:.5f}.")
 check(STEEPEST_KP_MAX < 0.05 and all(
     ONSET[c]["steepest_long"]["refined"] == "root" for c in CONDITIONS),
       "the stated reason for leaving the steepest-slope tangent out no longer holds")
@@ -1037,7 +1043,7 @@ for TC in (50, 70, 90):
     print(f"{TC:4d} {CONCAVE[(TC, 0.0258)]['x_up_from']:11.5f} "
           + " ".join(f"{'from 0.02 on' if v is None else format(v, '.5f'):>14}"
                      for v in HELD[TC]))
-print("  -> monomer consumption, the cause the paper names, makes most of it; initiator"
+print("  -> monomer consumption, the cause the paper names for a switched curve, makes most of it; initiator"
       "\n     decay adds a smaller part, largest at 90 degC.")
 check(HELD[50][1] is None and HELD[70][1] is None
       and HELD[90][1] < HELD[90][0] < CONCAVE[(90, 0.0258)]["x_up_from"])
@@ -1053,6 +1059,21 @@ SWITCH_D2_MAX_PRE = float(np.max(_d2_sw[_pre]))
 SWITCH_FRAC_CONCAVE_DOWN = float(np.mean(_d2_sw[_pre] < 0))
 _post = (_xs_sw > X_CRIT + 0.01) & (_xs_sw < 0.6)
 SWITCH_D2_MIN_POST = float(np.min(_d2_sw[_post]))
+
+
+# The same at 90 degC, switched at the onset found above.
+def switch_90(x_c):
+    """Largest d2x/dt2 at 90 degC over 0.05 < x < x_c - 0.01: switched curve, published curve."""
+    out = []
+    for m in (Chiu(90, 0.0258, switch_xc=x_c), MODELS[(90, 0.0258)]):
+        cs, tg, d2, _ = concavity(m, T_END[90])
+        x = cs(tg)
+        out.append(float(np.max(d2[(x > 0.05) & (x < x_c - 0.01)])))
+    return out
+
+
+X_CRIT_90 = 0.44
+SWITCH90_D2_MAX_PRE, PUBLISHED90_D2_MAX_PRE = switch_90(X_CRIT_90)
 # the gap between k_t^0 and the published k_t at x_c.
 # BOTH FACTORS ARE EVALUATED AT x_c EXACTLY.  lambda_0 is taken from the dense
 # BDF solution at the ROOT of x(t) = x_c, not at the nearest point of the
@@ -1088,9 +1109,12 @@ print(f"\nIN THE PUBLISHED MODEL the conversion curve is concave DOWN below"
       f" 90 degC (monomer depletion, before diffusion limitation\ntakes over), and"
       f" concave UP from there to the sharp rise.  Every onset sits inside the"
       f"\nconcave-up window, by at least {CONCAVE_ONSET_MARGIN:.5f} in x.  At 90 degC"
-      f" the published curve is thus concave\ndown over the whole pre-switch portion"
-      f" too, and the sign of the curvature does not tell the\ntwo models apart there.")
+      f" the sign of the curvature thus does\nnot show a switch before x ="
+      f" {CONCAVE_LOW_MAX:.5f}.  It does show one at the onset, x_c = {X_CRIT_90:g}: the"
+      f" largest\nd2x/dt2 before the switch is {SWITCH90_D2_MAX_PRE:.3e} on the switched"
+      f" curve and {PUBLISHED90_D2_MAX_PRE:+.3e} on\nthe published one.")
 check(SWITCH_D2_MAX_PRE < 0 < CONCAVE_ONSET_MARGIN)
+check(SWITCH90_D2_MAX_PRE < 0 < PUBLISHED90_D2_MAX_PRE)
 
 # %%
 # ---- "only a small number of adjustable parameters" (book p. 349) -----------
@@ -1668,6 +1692,7 @@ METRICS = {
     "onset_dev_other_loading_max": ONSET_DEV_OTHER_MAX,
     "onset_definition_band_max": ONSET_MAX_BAND,
     "steepest_kp_ratio_max": STEEPEST_KP_MAX,
+    "onset_band_with_steepest_max": ONSET_BAND_STEEPEST,
     "onset_two_route_max_rel": ONSET_TWO_ROUTE_MAX,
     "onset_resample_floor_max_rel": ONSET_RESAMPLE_FLOOR,
     "onset_i0_shift_max": ONSET_I0_MAX,
@@ -1700,6 +1725,7 @@ METRICS = {
     "concave_up_90C_monomer_held": HELD[90][1],
     "concave_onset_margin_min": CONCAVE_ONSET_MARGIN,
     "switch_d2x_max_pre": SWITCH_D2_MAX_PRE,
+    "switch_d2x_max_pre_90C": SWITCH90_D2_MAX_PRE,
     "switch_logkt_jump": SWITCH_LOGKT_JUMP,
     # --- parameter compression
     "compress_theta_t_max_rel": TH_T_SHARED_MAXREL,
@@ -2094,6 +2120,8 @@ def _method_rows():
                     1.0/(1.0/m.kt0 + m.theta_t*P/g)))}
     add("the counterfactual switched at x_c = 0.45 instead of 0.30", _switch_other_xc,
         ('switch_d2x_max_pre', 'switch_logkt_jump'))
+    add("the 90 degC counterfactual switched at x_c = 0.60 instead of 0.44",
+        lambda: {"switch_d2x_max_pre_90C": switch_90(0.60)[0]}, ('switch_d2x_max_pre_90C',))
 
     def _moment_break():
         return {"moment_identity_max_rel": moment_identity(ktc=0.0,
@@ -2344,6 +2372,10 @@ def _method_rows():
             0.80, cv["x"], cv["kp"])/MODELS[c].kp0 for c, cv in CURVES.items()))}
     add("k_p/k_p0 read at x = 0.80 instead of at the steepest tangent", _kp_ratio_080,
         ('steepest_kp_ratio_max',))
+    add("the steepest-slope tangent taken on the window up to x = 0.98",
+        lambda: {"onset_band_with_steepest_max": float(max(
+            ONSET[c]["band_with_steepest_long"] for c in CONDITIONS))},
+        ('onset_band_with_steepest_max',))
 
     def _concave_kp0():
         """concavity recomputed on a 2 % larger k_p0."""
@@ -2720,6 +2752,7 @@ SAYS = {
     "switch_d2x_max_pre": ["-1.391e-06"], "concave_up_50C": ["0.0841"],
     "concave_up_90C_initiator_held": ["0.2607"],
     "concave_up_90C_monomer_held": ["0.0375"], "steepest_kp_ratio_max": ["0.0485"],
+    "onset_band_with_steepest_max": ["0.22"], "switch_d2x_max_pre_90C": ["-8.5e-04"],
     "compress_theta_t_max_rel": ["0.188281", "18.8281 %"],
     "compress_theta_p_max_rel": ["0.083695", "8.3695 %"], "compress_A_max_rel": ["0.000882", "0.0882 %"],
     "n_named_params": ["4"], "n_fitted_distinct": ["13"], "n_conditions": ["6"],
@@ -2788,8 +2821,9 @@ glass-effect region, where `k_p` is at most {M['steepest_kp_ratio_max']:.4f} of 
 initial value, and not on the slope behind the bend; on a window up to
 `x = {X_HI_LONG:g}` it moves to `x = {min(_xl):.2f}` to {max(_xl):.2f} and gives
 {min(_ol):.2f} to {max(_ol):.2f}. The far end of the 4-6-decade window reaches that
-region too; that reading is kept, because leaving it out would narrow the band to
-{ONSET_BAND_SIX:.5f}.
+region too; that reading is kept. The choice matters: without that window the band would be
+{ONSET_BAND_SIX:.5f}, and with the steepest-slope tangent it would be
+{M['onset_band_with_steepest_max']:.2f}.
 
 **Two arithmetic floors, neither of which is what limits the number.** The
 resampling grid moves the onsets by **{M['onset_resample_floor_max_rel']:.3e}**
@@ -2844,15 +2878,19 @@ the fitted `theta_t` at 50 °C moves the reconstructed onset from {_pert[0]:.5f}
 {_pert[1]:.5f}, or **{M['onset_per_decade_theta_t']:.5f} per decade**. What the model
 removes is the switch, not the fitted parameter.
 
-**The curvature argument of p. 353 holds at 50 °C and does not decide at 90 °C.**
+**The curvature argument of p. 353 holds at 50 °C; at 90 °C it holds only for a
+switch later than about x = 0.31.**
 Switched on at `x_c = {X_CRIT:g}`, the same model has a conversion curve at 50 °C
 that is concave down over {100*SWITCH_FRAC_CONCAVE_DOWN:.0f} % of its pre-switch
 portion (largest `d2x/dt2` there {M['switch_d2x_max_pre']:.3e}), while the published
 model turns concave up at `x = {M['concave_up_50C']:.4f}`. At 90 °C the published
-curve is concave down up to `x = {M['concave_up_lower_x_max']:.5f}` too. Every onset
-lies in the concave-up part, the smallest margin {M['concave_onset_margin_min']:.3f}.
+curve is concave down up to `x = {M['concave_up_lower_x_max']:.5f}` too, so the sign
+of the curvature does not show a switch before that conversion. It does show a switch
+at the onset, `x_c = {X_CRIT_90:g}`: that curve is concave down up to the switch
+(largest `d2x/dt2` {M['switch_d2x_max_pre_90C']:.1e}), where the published one is
+already concave up. Every onset lies in the concave-up part, the smallest margin {M['concave_onset_margin_min']:.3f}.
 Before that part the published curve is concave down mainly because monomer is consumed, the
-cause the paper names on p. 353; initiator decay adds a smaller part. At 90 °C, where
+cause the paper names on p. 353 for a curve with a switch; initiator decay adds a smaller part. At 90 °C, where
 that part is largest, the concave-up part starts at
 {M['concave_up_90C_initiator_held']:.4f} with the initiator held constant and at
 {M['concave_up_90C_monomer_held']:.4f} with the factor `(1-x)` of eq. 11 set to 1.
@@ -3039,8 +3077,9 @@ these, if the metric is wired to the quantity you claim it came from.
 `k_d` Table I gives (the paper does not name it) at three temperatures and two
 initiator loadings, and they were chosen for the best fit of experimental data; the
 paper does not say whether the molecular weights were part of that fit. The authors
-report that the model misses the molecular weights *"around the region of rapid
-polymerization"*, `Mw` more than `Mn` (p. 353). The parameters are not transferable
+say that the molecular weights *"compare favorably"* with the experiments, but report
+discrepancies *"around the region of rapid polymerization"*, larger for `Mw` than for
+`Mn` (p. 353). The parameters are not transferable
 to another monomer, another initiator, or another temperature range without
 refitting, and interpolation is less accurate than the
 {100*M['compress_theta_t_max_rel']:.4f} % scatter of `theta_t` about its own

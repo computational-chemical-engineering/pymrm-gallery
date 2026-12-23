@@ -3,10 +3,10 @@
 Chiu, Carratt and Soong (1983) describe the gel effect, the acceleration of a
 radical polymerisation once diffusion slows termination, with one equation for the
 termination constant: a reaction and a diffusion resistance in series, so that no
-critical conversion has to be chosen. **Run with the printed tables at the higher
-initiator loading, the model gives onsets of the gel effect at conversions of 0.26 <!-- claim: onset_x_50C -->,
-0.35 <!-- claim: onset_x_70C --> and 0.44 <!-- claim: onset_x_90C --> at 50, 70 and 90 °C, within 0.01 <!-- claim: onset_max_abs_dev --> of the values the paper reads
-*"around"* on its own curves; at the lower loading the same construction misses them
+critical conversion has to be chosen. **Run with the printed tables for methyl
+methacrylate at the higher of the two initiator loadings, the model gives onsets of the gel effect at conversions of 0.26 <!-- claim: onset_x_50C -->,
+0.35 <!-- claim: onset_x_70C --> and 0.44 <!-- claim: onset_x_90C --> at 50, 70 and 90 °C, within 0.01 <!-- claim: onset_max_abs_dev --> of the approximate
+values (*"around"*) that the paper reads on its own curves; at the lower loading the same construction misses them
 by up to 0.03 <!-- claim: onset_dev_other_loading_max -->.** The authors call the construction *"a qualitative impression"* of
 the onset, and seven ways to draw its line spread the answer by up to 0.09 <!-- claim: onset_definition_band_max -->. This
 checks the transcription and the code, not the model against measurements, which the
@@ -47,7 +47,8 @@ relative, a number that prices the attracting manifold `lambda_0(x)`, not the
 accuracy of either integration. The notebook prints the one reading the band
 does not cover, the steepest-slope tangent. It is left out because its tangent point
 lies in the glass-effect region, where `k_p` has fallen to 0.0485 <!-- claim: steepest_kp_ratio_max --> of its initial
-value or less, and not on the slope behind the bend.
+value or less, and not on the slope behind the bend. With it the spread would be
+0.22 <!-- claim: onset_band_with_steepest_max -->.
 
 **The paper's own correlations, recomputed from its own Table II.** Least-squares
 lines through Table II's values give 34.908161 <!-- claim: dE_theta_t_0258_kcal --> and
@@ -78,13 +79,17 @@ still has a parameter that sets where the gel effect appears: halving and doubli
 the fitted `theta_t` at 50 °C moves the reconstructed onset by -0.21735 <!-- claim: onset_per_decade_theta_t --> per
 decade. What the model removes is the switch, not the fitted parameter.
 
-**The curvature argument of p. 353 holds at 50 °C and does not decide at 90 °C.** At
+**The curvature argument of p. 353 holds at 50 °C; at 90 °C it holds only for a switch
+later than about `x = 0.31`.** At
 50 °C the same model with a switch at `x = 0.3` has a conversion curve that is concave
 down up to the switch (largest second derivative -1.391e-06 <!-- claim: switch_d2x_max_pre -->), while the published
 model turns concave up at `x =` 0.0841 <!-- claim: concave_up_50C -->. At 90 °C the published curve is concave
-down up to `x =` 0.30643 <!-- claim: concave_up_lower_x_max --> too. Every onset lies in the concave-up part, the smallest
+down up to `x =` 0.30643 <!-- claim: concave_up_lower_x_max --> too, so the sign of the curvature does
+not show a switch before that conversion. It does show a switch at the onset, `x = 0.44`: that
+curve is concave down up to the switch (largest second derivative -8.5e-04 <!-- claim: switch_d2x_max_pre_90C -->), where the
+published one is already concave up. Every onset lies in the concave-up part, the smallest
 margin 0.129 <!-- claim: concave_onset_margin_min -->. Before that part the published curve is concave down mainly because
-monomer is consumed, the cause the paper names on p. 353; initiator decay adds a
+monomer is consumed, the cause the paper names on p. 353 for a curve with a switch; initiator decay adds a
 smaller part. At 90 °C the concave-up part starts at 0.2607 <!-- claim: concave_up_90C_initiator_held --> with the initiator held
 constant and at 0.0375 <!-- claim: concave_up_90C_monomer_held --> with the factor `(1-x)` of eq. 11 set to 1.
 
@@ -147,7 +152,10 @@ here was read on a page whose running head names *this* article.
 - 2026-11-19: meta.yaml called the seed of the moment-identity population "the volume and first page of the article". It is the year and the first page; the volume is 16.
 - 2026-11-19: the Reuse section said "Three things on this page" generalise and then listed four. It now says four.
 - 2026-11-19: the break table labelled the coarse shell row "BVP refined only to n = 80 instead of n = 640". The baseline ladder ends at n = 1280.
-- 2026-12-23: the page put the first concave-down part of the published curve down to "initiator depletion". It is mainly monomer consumption, the cause the paper names on p. 353; initiator decay adds a smaller part.
+- 2026-12-23: the page put the first concave-down part of the published curve down to "initiator depletion". It is mainly monomer consumption, the cause the paper names on p. 353 for a curve with a switch; initiator decay adds a smaller part.
 - 2026-12-23: the page said that "a prescribed critical conversion moves it one for one by construction". That is not true of the onset this page constructs: behind its switch the page's switched variant follows the published curve, so the constructed onset hardly moves with the switch. The comparison and its claim are removed.
 - 2026-12-23: the Reuse section called eq. 26 "the same algebra as a Thiele-modulus effectiveness factor". It is the algebra of resistances in series; in a pellet diffusion and reaction run side by side, and at a large Thiele modulus the series form gives a much too low effectiveness factor.
 - 2026-12-23: the page said that the marcher takes a temperature history "without modification". It does not: `march` evaluates the source at `t = 0` and `Chiu` fixes the constants at one temperature.
+- 2026-12-23: the page said that the variant with a switch "settles the paper's own argument" of p. 353. It was run at 50 °C only; at 90 °C the published curve is concave down up to `x = 0.31` too, and only a later switch shows in the curvature.
+- 2026-12-23: the Reuse section said "PMMA with AIBN". The paper does not name the initiator.
+- 2026-12-23: the page left out the steepest-slope tangent because its tangent point lies at the edge of the page's conversion window. On a longer window the steepest point lies inside the curve; the reading is left out because it lies in the glass-effect region.

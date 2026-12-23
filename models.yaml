@@ -9770,11 +9770,12 @@ models:
       Chiu, Carratt & Soong (1983) describe the Trommsdorff-Norrish gel effect with one
       equation for the termination constant, 1/k_t = 1/k_t0 + theta_t P/f(x), a reaction
       and a diffusion resistance in series, so that no critical conversion has to be
-      chosen.  With the printed tables at the higher initiator loading the model gives
+      chosen.  With the printed tables for methyl methacrylate at the higher initiator
+      loading the model gives
       onsets of 0.26 <!-- claim: onset_x_50C -->, 0.35 <!-- claim: onset_x_70C --> and
       0.44 <!-- claim: onset_x_90C --> at 50, 70 and 90 degC, within
-      0.01 <!-- claim: onset_max_abs_dev --> of the values the paper reads on its own
-      curves.  This checks the transcription and the code, not the model against
+      0.01 <!-- claim: onset_max_abs_dev --> of the approximate values the paper
+      reads on its own curves.  This checks the transcription and the code, not the model against
       measurements: THE COMPARISON WITH EXPERIMENT LIVES ONLY IN FIGURES 3-9, whose
       markers are Marten & Hamielec's data, and nothing is digitised.  Table II's
       parameters are fitted numbers by the table's own title (B is fixed at 0.03).
@@ -9815,9 +9816,9 @@ models:
       32 carry no branch, but the fitted theta_t still sets the onset
       (-0.21735 <!-- claim: onset_per_decade_theta_t --> per decade at 50 degC).  The
       paper's curvature argument against a switch holds at 50 degC, where the published
-      curve turns concave up at x = 0.0841 <!-- claim: concave_up_50C -->, and does not
-      decide at 90 degC, where it is concave down up to
-      0.30643 <!-- claim: concave_up_lower_x_max -->.
+      curve turns concave up at x = 0.0841 <!-- claim: concave_up_50C -->, and at 90 degC
+      only for a switch later than x = 0.30643 <!-- claim: concave_up_lower_x_max -->, up
+      to where the published curve is concave down too.
       THE QUASI-STEADY-STATE ASSUMPTION IS MEASURED AT EVERY CONDITION: its "more than
       a factor of 2" is 3.5176 <!-- claim: qssa_lam0_ratio_50C --> at the condition the
       paper plots and holds at 3 <!-- claim: qssa_n_above_2 --> of the six.

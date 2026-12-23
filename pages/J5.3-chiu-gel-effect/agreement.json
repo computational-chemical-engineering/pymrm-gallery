@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -57,6 +57,11 @@
     "steepest_kp_ratio_max": {
       "kind": "value",
       "value": 0.048539108874645534,
+      "rtol": 0.05
+    },
+    "onset_band_with_steepest_max": {
+      "kind": "value",
+      "value": 0.22360376049415204,
       "rtol": 0.05
     },
     "onset_two_route_max_rel": {
@@ -202,6 +207,11 @@
     "switch_d2x_max_pre": {
       "kind": "value",
       "value": -1.3914687586303442e-06,
+      "rtol": 0.05
+    },
+    "switch_d2x_max_pre_90C": {
+      "kind": "value",
+      "value": -0.000850305061293644,
       "rtol": 0.05
     },
     "switch_logkt_jump": {
@@ -557,6 +567,12 @@
     "steepest_kp_ratio_max": [
       "0.0485"
     ],
+    "onset_band_with_steepest_max": [
+      "0.22"
+    ],
+    "switch_d2x_max_pre_90C": [
+      "-8.5e-04"
+    ],
     "compress_theta_t_max_rel": [
       "0.188281",
       "18.8281 %"
@@ -872,6 +888,9 @@
     "switch_logkt_jump": [
       "the counterfactual switched at x_c = 0.45 instead of 0.30"
     ],
+    "switch_d2x_max_pre_90C": [
+      "the 90 degC counterfactual switched at x_c = 0.60 instead of 0.44"
+    ],
     "moment_identity_max_rel": [
       "one sign flipped in eq. 13, in eq. 17, and in eq. 12"
     ],
@@ -963,6 +982,9 @@
     "steepest_kp_ratio_max": [
       "k_p/k_p0 read at x = 0.80 instead of at the steepest tangent"
     ],
+    "onset_band_with_steepest_max": [
+      "the steepest-slope tangent taken on the window up to x = 0.98"
+    ],
     "onset_definition_band_max": [
       "definition band formed without the 3-5 and 4-6 decade windows",
       "definition band formed without the 4-6 decade window"
@@ -975,8 +997,8 @@
     ]
   },
   "rows": {
-    "defined": 57,
-    "recorded": 57
+    "defined": 59,
+    "recorded": 59
   },
   "rows_nan": {
     "A_exponent_implied": [
