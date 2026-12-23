@@ -64,7 +64,9 @@ class DFN:
         Parameters (``closed_form.parameters``): geometry, porosities, Bruggeman
         exponents ``b_n``, ``b_s``, ``b_p``, ``Dsn``, ``Dsp``, ``cmax_n``, ``cmax_p``,
         ``xn100``, ``xp100``, ``m_n``, ``m_p``, ``sig_n``, ``sig_p``, ``tplus``, ``ce0``,
-        ``T``, ``I1C`` (A/m2), ``bv_factor``, the OCP and electrolyte coefficients.
+        ``T``, ``I1C`` (A/m2), ``bv_factor``, the material functions ``ocp_n(x, Un_coef)``,
+        ``ocp_p(x, Up_coef)`` (V), ``d_e(c, P)`` (m2/s) and ``sigma_e(c, P)`` (S/m) with ``c`` in
+        mol/m3, and their coefficients.
     f : int, optional
         Grid factor: 10 f cells in each region and 5 f shells per particle; f = 2 is
         the paper's grid (20/20/20 and 10).
@@ -145,13 +147,13 @@ class DFN:
         return Y[:, 0] * self.P["ce0"], Y[:, 1], Y[:, 2], Y[:, 3], Y[:, 4:]
 
     def ocp(self, x):
-        """U_k at stoichiometry ``x`` per cell (eq. 9 in the negative, eq. 8 in the positive)."""
-        return np.where(self.neg, ocp_n(x, self.P["Un_coef"]), ocp_p(x, self.P["Up_coef"]))
+        """U_k at stoichiometry ``x`` per cell (``P["ocp_n"]`` in the negative, ``P["ocp_p"]`` in the positive)."""
+        return np.where(self.neg, self.P["ocp_n"](x, self.P["Un_coef"]), self.P["ocp_p"](x, self.P["Up_coef"]))
 
     def initial(self):
         """Uniform c_e0 and 100 % SOC stoichiometries; potentials at rest with phi_s,n = 0."""
         P = self.P
-        Un, Up = ocp_n(P["xn100"], P["Un_coef"]), ocp_p(P["xp100"], P["Up_coef"])
+        Un, Up = P["ocp_n"](P["xn100"], P["Un_coef"]), P["ocp_p"](P["xp100"], P["Up_coef"])
         Y = np.zeros((self.nx, self.m))
         Y[:, 0] = 1.0
         Y[:, 1] = -Un
@@ -190,11 +192,11 @@ class DFN:
         w = self.dx
         Kd = np.zeros(nx + 1)
         Kk = np.zeros(nx + 1)
-        Kd[1:-1] = _harmonic(w, self.epsb * d_e(ce, P))
-        Kk[1:-1] = _harmonic(w, self.epsb * sigma_e(ce, P))
+        Kd[1:-1] = _harmonic(w, self.epsb * P["d_e"](ce, P))
+        Kk[1:-1] = _harmonic(w, self.epsb * P["sigma_e"](ce, P))
         N = -Kd * (self.Gx @ ce)
         if self.ce_right == "dirichlet":        # defect: c_e = c_e0 at x = L
-            Kd_L = self.epsb[-1] * d_e(ce[-1], P)
+            Kd_L = self.epsb[-1] * P["d_e"](ce[-1], P)
             N[-1] = -Kd_L * (P["ce0"] - ce[-1]) / (0.5 * w[-1])
         psi = phe - self.beta * np.log(ce)
         ie = -Kk * (self.Gx @ psi)

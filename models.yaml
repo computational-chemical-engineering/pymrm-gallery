@@ -9100,13 +9100,14 @@ models:
     slug: chen-lgm50-dfn
     title: "DFN with a measured parameter set, LG M50 (Chen et al.): what the tuned parameters do"
     description: >
-      Chen et al. (2020) measure the parameters of a commercial 21700 cell (LG M50), tune eight of them to improve the
-      agreement of a Doyle-Fuller-Newman model with discharges at C/2, 1C and 1.5C, and print the set. The page builds the full
-      P2D cell from the printed equations and numbers in pymrm, with solid diffusion in every particle, and tests what
-      the paper says about its own model: that the measured Bruggeman exponents deplete the electrolyte within minutes
-      at 1C, and that the negative-electrode diffusivity is the more sensitive one. It shows that the tuned stoichiometric
-      capacity window is close to the rated capacity and that, in the model, the per-rate diffusivity changes the fully
-      relaxed voltage only through the discharged charge, since that voltage is the open-circuit voltage at that charge.
+      Chen et al. (2020) measured most of the parameters of a commercial 21700 cell (LG M50) and changed eight of them
+      to improve the agreement of a Doyle-Fuller-Newman model with discharges at C/2, 1C and 1.5C. The page
+      solves the model from the printed equations and numbers in pymrm, with solid diffusion in every
+      particle. With the measured Bruggeman exponents put back, the smallest electrolyte concentration falls
+      to 1 % of its initial value within five minutes at 1C, which supports one of the paper's reasons for
+      replacing them, and the negative-electrode diffusivity is the more sensitive one at all three rates. The tuned
+      stoichiometric capacity window is close to the rated capacity, and in the model the per-rate diffusivity
+      changes the fully relaxed voltage only through the discharged charge.
     section: J
     status: published
     page: pages/J3.17-chen-lgm50-dfn/
@@ -9139,6 +9140,8 @@ models:
       23-25, was not consulted: the page uses the fits as Chen et al. print them. Ecker et al. (2015) and
       Schmalstieg et al. (2018), cited by Chen et al. for literature activation energies and exchange currents,
       were not consulted either: the page is isothermal and uses none of their numbers.
+      Chen et al. credit the model to Newman and his collaborators: Newman and Tiedemann (1975), Doyle, Fuller and
+      Newman (1993) and Fuller, Doyle and Newman (1994), their refs. 16, 8 and 9, not consulted.
     data: {tier: 2, method: table, status: complete}
     related: [J3.4, J3.5, J3.1, D1.4, J1.7, J3.10, J3.48]
 
