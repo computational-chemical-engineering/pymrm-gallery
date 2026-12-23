@@ -1049,12 +1049,21 @@ def study_fresh(cfg, data):
     return dict(factors=fac, at=at, ratio=out, turned=turned, below=below)
 
 
-def study_fresh_front(data, fresh):
-    """The resolved pellet at the median fresh rate of the figures: profiles over phi_J, for delta 0.1, 0.3 and 1."""
+def study_fresh_front(data, fresh, n_fine=384, fine=(0.5, 3.0, np.inf)):
+    """The resolved pellet at the median fresh rate of the figures: profiles over phi_J, for delta 0.1, 0.3 and 1.
+
+    The fresh pellet of the figures is slower than the printed one, so the best Da of the uniform end lies at the end of
+    the scan and the end of the breakthrough is steep: ``n_fine`` exposures for the values of phi_J in ``fine`` (the
+    uniform end, 3 and the sharp limit, where the ratios of the page move by several per cent with fewer), the default
+    ``C0.n_exposures`` for the others.
+    """
+    phis = (0.5, 3.0, 8.0, 20.0, np.inf)
     out = {}
     for i in RUNS:
-        cfg = replace(C0, kw_factor=float(fresh["at"][i]["median"]))
-        out[i] = scan(i, data["obs"][i], (0.1, 0.3, 1.0), cfg, (0.5, 3.0, 8.0, 20.0, np.inf), 12)["profile"]
+        kw = float(fresh["at"][i]["median"])
+        parts = [scan(i, data["obs"][i], (0.1, 0.3, 1.0), replace(C0, kw_factor=kw, n_exposures=n if n else C0.n_exposures), group, 12)["profile"]
+                 for n, group in ((n_fine, tuple(p for p in phis if p in fine)), (None, tuple(p for p in phis if p not in fine))) if group]
+        out[i] = {key: sum((p[key] for p in parts), []) for key in parts[0]}
     return out
 
 
@@ -1216,16 +1225,18 @@ def matched_ratios(matched, shared, i, w):
 READING = (0.7, 0.004)  # min and ordinate: the reading errors of the sidecars of Figs. 2 and 3
 
 
-def study_reading(data, fresh, scale=1.0, draws=16, seed=3):
+def study_reading(data, fresh, scale=1.0, draws=16, seed=3, refit=True):
     """The front over the shared two-type fit at 413 K (weights a) when every point is moved by a random reading error.
 
     Normal errors with the standard deviations ``READING`` times ``scale``; the fresh rate stays at the median of the
-    figures. Both models are refitted to each draw, the two-type law from one start near its fit to the points themselves.
+    figures. Both models are refitted to each draw, the two-type law from one start near its fit to the points themselves
+    (with ``refit=False`` it keeps the printed gamma and f).
 
     Returns
     -------
     ndarray
-        One ratio per draw.
+        Shape (draws, 2): per draw the lowest score of the front and the score of one uniform type, each over the score of
+        the two types.
     """
     kw = {i: float(fresh["at"][i]["median"]) for i in RUNS}
     cfg = replace(C0, kw_factor=kw[0])
@@ -1240,7 +1251,9 @@ def study_reading(data, fresh, scale=1.0, draws=16, seed=3):
     out = []
     for _ in range(draws):
         obs = {i: tuple(o + scale * np.vstack([rng.normal(0, e, o.shape[1]) for e in READING]) for o in data["obs"][i]) for i in RUNS}
-        out.append(min(lowest(fam, d, obs[0]) for fam in family for d in (0.3, 1.0)) / refit_shared(kw, obs, "a", starts=((0.86, 0.05),))[2][0])
+        two = refit_shared(kw, obs, "a", refit, starts=((0.86, 0.05),))[2][0]
+        front = min(lowest(fam, d, obs[0]) for fam in family for d in (0.3, 1.0))
+        out.append((front / two, refit_rate(0, 1.0, 1.0, kw[0], obs[0], "a") / two))
     return np.array(out)
 
 
@@ -1442,8 +1455,8 @@ def claims_from(cfg, only, data, check, base):
                 D[f"shared_front_ratio_{w}_{int(T[i])}"] = front_over_shared(base["fresh_front"], r, i, w, (0.3, 1.0))
                 D[f"shared_front_stress_{w}_{int(T[i])}"] = front_over_shared(base["fresh_front"], r, i, w, (0.1,))
     if "reading" in only:
-        r = base["reading"] if cfg == C0 else study_reading(data, base["fresh"], cfg.reading_scale, draws=4)
-        D |= {"reading_low_413": float(r.min()), "reading_high_413": float(r.max())}
+        r = base["reading"] if cfg == C0 else study_reading(data, base["fresh"], cfg.reading_scale, draws=4, refit=cfg.shared_refit)
+        D |= {"reading_low_413": float(r[:, 0].min()), "reading_high_413": float(r[:, 0].max()), "reading_uniform_low_413": float(r[:, 1].min())}
     if "curve1" in only:
         for i, v in study_curve1(cfg, data).items():
             t = int(T[i])

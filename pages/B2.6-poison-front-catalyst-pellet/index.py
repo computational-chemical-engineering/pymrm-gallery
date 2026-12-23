@@ -26,11 +26,10 @@
 #
 # **Catalog ID:** `B2.6` · **Structures:** `S12`, `S3` · **Tier:** T1
 #
-# **Two types of site fit the exit curves of two poisoning runs on nickel better than a poison front in pellets with one type.**
-# The runs are the benzene hydrogenation of Markoš, Brunovská and Ilavský (1987), poisoned by thiophene.
-# With the printed rate constants the front, refitted to each run, has at best 4.5 (413 K) and 2.7 (346 K) times the squared misfit of two types with the paper's constants.
-# The paper's figures imply a fresh catalyst at 0.5 and 0.7 of that rate; there two types, refitted, beat uniform poisoning of one type.
-# With as many constants, a front does about as well only at 413 K, in one of two weightings, with a fresh pellet slower than that.
+# **Two types of site fit the exit curves of two poisoning runs of benzene hydrogenation on nickel better than a poison front in pellets with one type.**
+# At the printed constants the front, refitted to each run, has at best 4.5 (413 K) and 2.7 (346 K) times the squared misfit of two types.
+# The paper's figures imply a fresh catalyst at 0.5 and 0.7 of that rate; there two types with refitted site constants fit better than one uniform type, but with the paper's constants one type fits better at 413 K.
+# A front with as many constants does about as well only at 413 K, in one weighting, with a fresh pellet slower than the figures imply.
 #
 # **Where the question comes from.** Markoš, Brunovská and Ilavský fitted three models to the hydrogenation of benzene on nickel poisoned by
 # thiophene: uniform poisoning, a poisoned shell, and uniform poisoning of two types of sites. They kept the
@@ -431,7 +430,7 @@ for i in M.RUNS:
     print(f"{M.T[i]:7g} K {C1[i]['n']:8d} {C1[i]['drawn']:47.3f} {C1[i]['table3']:24.3f}")
 say("**The curve the authors drew.** The two-type curves of this page are computed from Table 3. The authors' own curve 1 in Fig. 2 (DIGITISED) lies closer to the measured benzene at both temperatures. "
     "At 346 K it runs up to <<a:.2f>> above the curve from Table 3, and a factor <<b:.2f>> on the printed $k_w$ reproduces it (rms <<c:.3f>>); at 413 K no factor on $k_w$ brings the two closer than an rms of <<d:.3f>>. "
-    "So the curves drawn in the paper, like its activities (R6), do not follow from Table 3 as this page reads it. Which constants the authors plotted is not established.",
+    "So curve 1 of Fig. 2, like the activities of Fig. 4 (R6), does not follow from Table 3 as this page reads it, while the curves of Fig. 6 do. Which constants the authors plotted is not established.",
     a=D0["curve1_above_346"], b=D0["curve1_factor_346"], c=D0["curve1_left_346"], d=D0["curve1_left_413"])
 
 # %% [markdown]
@@ -524,8 +523,8 @@ for w, b in FRESH["below"].items():
     _first[w] = FRESH["factors"]["time", 3][k]
 say("At 413 K one type scores lower over the whole range of the points, with both weightings. At 346 K two types score lower at the median and at the rate of the $t=0$ symbol. But the factor falls along the run, from <<hi:.2f>> to <<lo:.2f>>, where one fresh rate would give a constant, "
     "and at the last <<a:d>> (weights a, from <<ta:.0f>> min) and <<b:d>> (weights b, from <<tb:.0f>> min) of the <<n:d>> points the rate is so low that one type scores lower. The size of each ratio depends strongly on the rate. "
-    "A front, whose fresh pellet is slower still, changes little here: with $\\phi_J$ from 3 to the sharp limit and $\\delta$ = 0.3 and 1, its lowest score is <<c:.2f>> (413 K) and <<d:.2f>> (346 K) times that at $\\phi_J$ = 0.5 with weights b, and <<e:.2f>> and <<f:.2f>> with weights a "
-    "(the front has the constant $\\phi_J$ more).",
+    "A front, whose fresh pellet is slower still, lowers the misfit in one case only: with $\\phi_J$ from 3 to the sharp limit and $\\delta$ = 0.3 and 1, its lowest score at 413 K with weights a is <<e:.2f>> times that at $\\phi_J$ = 0.5. "
+    "It is <<f:.2f>> times at 346 K with weights a, and <<c:.2f>> (413 K) and <<d:.2f>> (346 K) times with weights b (the front has the constant $\\phi_J$ more).",
     hi=D0["kwfig_high_346"], lo=D0["kwfig_low_346"], ta=_first["a"], tb=_first["b"], a=D0["kwfig_turned_a_346"], b=D0["kwfig_turned_b_346"], n=D0["kwfig_points_346"], c=D0["kwfig_front_b_413"], d=D0["kwfig_front_b_346"], e=D0["kwfig_front_a_413"], f=D0["kwfig_front_a_346"])
 
 # %%
@@ -541,7 +540,7 @@ print("gamma, f and Da refitted to each run (3 constants per run), median rate, 
       f"{D0['refit_fresh_b_413']:.1f} (413 K) and {D0['refit_fresh_b_346']:.1f} (346 K); site constants different for each run, not a physical model")
 say("**Two types with refitted site constants.** The page minimises the sum over the two runs of the misfit over the misfit with the printed $\\gamma$ and $f$. At the fresh rates of the figures two types then score lower than one uniform type in both runs and with both weightings. "
     "A front has as many constants as the shared two-type fit, and $\\delta$ is scanned on top; benzene diffusion slows its fresh pellet below the rate the two types are given. Its lowest score is <<a:.2f>> (weights a) and <<b:.2f>> (weights b) times that of two types at 413 K, and <<c:.2f>> and <<d:.2f>> times at 346 K. "
-    "Only the first is a front: in the other three cases the best member of the family is $\\phi_J$ = 0.5, the uniform end. "
+    "Only the first is a front: with weights b the best member of the family is $\\phi_J$ = 0.5, the uniform end, and at 346 K with weights a the misfit hardly depends on $\\phi_J$. "
     "With weights a at 413 K the front is as good within the reading error, though with a slower fresh pellet (next paragraph), and at $\\delta$ = 0.1, outside the physical range, it is better (<<e:.2f>> times). "
     "The site constants depend on the fresh rate: at the printed rate the same fit gives $\\gamma$ = <<g:.2f>> and $f$ = <<f:.2f>> (weights b), at the median rate of the figures <<h:.2f>> and <<k:.2f>>.",
     a=D0["shared_front_ratio_a_413"], b=D0["shared_front_ratio_b_413"], c=D0["shared_front_ratio_a_346"], d=D0["shared_front_ratio_b_346"], e=D0["shared_front_stress_a_413"],
@@ -557,7 +556,8 @@ say("**The front at the same fresh rate.** Here the intrinsic rate is raised unt
     "(<<s:.2f>> for the sharp limit), against <<u:.2f>> for one uniform type. In the other three cases it is <<b:.2f>> (413 K, weights b), <<c:.2f>> and <<d:.2f>> (346 K, weights a and b).",
     a=D0["matched_a_413"], s=D0["matched_sharp_a_413"], u=D0["shared_ratio_a_413"], b=D0["matched_b_413"], c=D0["matched_a_346"], d=D0["matched_b_346"])
 say("**Reading errors.** With every point of both runs moved at random by the reading errors of Figs. 2 and 3 (standard deviations <<x:g>> min and <<y:g>>; <<n:d>> draws, fixed seed, fresh rate held), the factor <<h:.2f>> of the front with the slower fresh pellet lies between <<l:.2f>> and <<m:.2f>>. "
-    "The points do not tell on which side of 1 it is.", x=M.READING[0], y=M.READING[1], n=len(READING), h=D0["shared_front_ratio_a_413"], l=D0["reading_low_413"], m=D0["reading_high_413"])
+    "The points do not tell on which side of 1 it is. The same draws leave one uniform type above two types: its lowest ratio over the draws is <<u:.2f>>.",
+    x=M.READING[0], y=M.READING[1], n=len(READING), h=D0["shared_front_ratio_a_413"], l=D0["reading_low_413"], m=D0["reading_high_413"], u=D0["reading_uniform_low_413"])
 
 # %% [markdown]
 # **Sensitivity: constants of the main reaction and the capacity refitted.** The next table frees them, one or two at a time, for **uniform** poisoning, which is
@@ -713,7 +713,8 @@ SPEC += [(k, "bound", dict(min=1.0, basis=CH, note="one type over two types with
          for k in D0 if re.match(r"shared_(front_)?ratio_[ab]_", k)]
 SPEC += [("edge_uniform_max", "bound", dict(max=0.05, basis=CH, note="activity error of the uniform law at phi_J = 1.8, phi_B 1 to 50, first order"))]
 SPEC += [(k, "value", V(1e-3)) for k in D0 if k.startswith(("edge_shell_", "phi_low_dj_", "curve1_"))]
-SPEC += [(k, "value", V(1e-2)) for k in D0 if k.startswith("reading_")]
+SPEC += [("reading_uniform_low_413", "bound", dict(min=1.0, basis=CH, note="one uniform type over two types (shared site constants, weights a, 413 K), lowest over the reading-error draws"))]
+SPEC += [(k, "value", V(1e-2)) for k in D0 if k.startswith("reading_") and k != "reading_uniform_low_413"]
 SPEC += [(k, "value", V(2e-3)) for k in D0 if re.match(r"kwfig_|fig5_|shared_|matched_", k) and k not in {n for n, _, _ in SPEC}]
 assert sorted(n for n, _, _ in SPEC) == sorted(D0), set(D0) ^ {n for n, _, _ in SPEC}
 for name, kind, opt in SPEC:
@@ -745,7 +746,7 @@ ROWS = [  # (label, configuration, studies rerun)
     ("free fraction instead of the activity of Fig. 4 in the fresh rate", R(fig4_quantity="Phi_c"), ("fresh",)),
     ("adsorption term left out of the fresh rate from Figs. 2 and 4", R(fig4_kappa=0.0), ("fresh",)),
     ("sensitivity: fresh rate as printed instead of from Figs. 2 and 4", R(fresh_as_printed=True), ("fresh",)),
-    ("sensitivity: printed gamma and f kept instead of the shared refit", R(shared_refit=False), ("shared",)),
+    ("sensitivity: printed gamma and f kept instead of the shared refit", R(shared_refit=False), ("shared", "reading")),
     ("the same, and two types at the rate of the lowest point", R(shared_refit=False, shared_at_low=True), ("shared",)),
     ("intrinsic rate of the front not raised, so its fresh pellet is slower than the figures", R(matched_rate=False), ("shared",)),
     ("sensitivity: reading errors doubled, 4 draws", R(reading_scale=2.0), ("reading",)),

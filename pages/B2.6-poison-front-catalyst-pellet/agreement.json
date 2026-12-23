@@ -551,14 +551,14 @@
     },
     "kwfig_front_b_413": {
       "kind": "bound",
-      "value": 1.063624271777643,
+      "value": 1.0631506580937375,
       "min": 1.0,
       "basis": "chosen",
       "note": "phi_J from 3 up over phi_J = 0.5, F_b at the median fresh rate"
     },
     "kwfig_front_b_346": {
       "kind": "bound",
-      "value": 1.0705294890440962,
+      "value": 1.0705156029607,
       "min": 1.0,
       "basis": "chosen",
       "note": "phi_J from 3 up over phi_J = 0.5, F_b at the median fresh rate"
@@ -629,14 +629,14 @@
     },
     "shared_front_ratio_a_413": {
       "kind": "bound",
-      "value": 1.0818712349158566,
+      "value": 1.084391234226527,
       "min": 1.0,
       "basis": "chosen",
       "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
     },
     "shared_front_ratio_a_346": {
       "kind": "bound",
-      "value": 5.1544542719092385,
+      "value": 5.197047575031282,
       "min": 1.0,
       "basis": "chosen",
       "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
@@ -657,14 +657,14 @@
     },
     "shared_front_ratio_b_413": {
       "kind": "bound",
-      "value": 2.3224817996189757,
+      "value": 2.3275392905166354,
       "min": 1.0,
       "basis": "chosen",
       "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
     },
     "shared_front_ratio_b_346": {
       "kind": "bound",
-      "value": 3.945041083305649,
+      "value": 3.9471321081513913,
       "min": 1.0,
       "basis": "chosen",
       "note": "one type over two types with one refitted gamma and f for both runs, median fresh rate; DIGITISED points"
@@ -735,6 +735,13 @@
       "kind": "value",
       "value": 0.26965117194342036,
       "rtol": 0.001
+    },
+    "reading_uniform_low_413": {
+      "kind": "bound",
+      "value": 1.1401251927649045,
+      "min": 1.0,
+      "basis": "chosen",
+      "note": "one uniform type over two types (shared site constants, weights a, 413 K), lowest over the reading-error draws"
     },
     "reading_low_413": {
       "kind": "value",
@@ -853,12 +860,12 @@
     },
     "kwfig_front_a_413": {
       "kind": "value",
-      "value": 0.8467584274979495,
+      "value": 0.7828618629916415,
       "rtol": 0.002
     },
     "kwfig_front_a_346": {
       "kind": "value",
-      "value": 1.0036379823253982,
+      "value": 0.9997673462611054,
       "rtol": 0.002
     },
     "matched_a_413": {
@@ -908,12 +915,12 @@
     },
     "shared_front_stress_a_413": {
       "kind": "value",
-      "value": 0.8517858906752083,
+      "value": 0.8560454669779017,
       "rtol": 0.002
     },
     "shared_front_stress_a_346": {
       "kind": "value",
-      "value": 5.1544568748625075,
+      "value": 5.197197473294941,
       "rtol": 0.002
     },
     "shared_ratio_top_b_413": {
@@ -948,12 +955,12 @@
     },
     "shared_front_stress_b_413": {
       "kind": "value",
-      "value": 2.3167375475862086,
+      "value": 2.321717377012655,
       "rtol": 0.002
     },
     "shared_front_stress_b_346": {
       "kind": "value",
-      "value": 3.9468523216415106,
+      "value": 3.948956601965037,
       "rtol": 0.002
     },
     "fig5_two_run1": {
@@ -1665,6 +1672,18 @@
     "shared_front_ratio_b_346": [
       "the same, and two types at the rate of the lowest point"
     ],
+    "reading_uniform_low_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "sensitivity: reading errors doubled, 4 draws"
+    ],
+    "reading_low_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "sensitivity: reading errors doubled, 4 draws"
+    ],
+    "reading_high_413": [
+      "sensitivity: printed gamma and f kept instead of the shared refit",
+      "sensitivity: reading errors doubled, 4 draws"
+    ],
     "matched_a_413": [
       "sensitivity: printed gamma and f kept instead of the shared refit",
       "the same, and two types at the rate of the lowest point",
@@ -1677,8 +1696,7 @@
     ],
     "matched_a_346": [
       "sensitivity: printed gamma and f kept instead of the shared refit",
-      "the same, and two types at the rate of the lowest point",
-      "intrinsic rate of the front not raised, so its fresh pellet is slower than the figures"
+      "the same, and two types at the rate of the lowest point"
     ],
     "matched_b_346": [
       "sensitivity: printed gamma and f kept instead of the shared refit",
@@ -1745,12 +1763,6 @@
     "shared_front_stress_b_346": [
       "sensitivity: printed gamma and f kept instead of the shared refit",
       "the same, and two types at the rate of the lowest point"
-    ],
-    "reading_low_413": [
-      "sensitivity: reading errors doubled, 4 draws"
-    ],
-    "reading_high_413": [
-      "sensitivity: reading errors doubled, 4 draws"
     ],
     "edge_uniform_max": [
       "sensitivity: activity of the limit laws at twice the edge moduli"
