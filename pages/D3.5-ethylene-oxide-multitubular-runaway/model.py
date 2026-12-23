@@ -1,6 +1,7 @@
-"""Borman and Westerterp (1995) model III kinetics in a wall-cooled plug-flow tube.
+"""Borman and Westerterp (1995) kinetics in a wall-cooled plug-flow tube.
 
-The rate law of model III (Table 5, caption form, constants of Table 6; the same reading as
+Model III (:class:`Kinetics`) and, for comparison, models I and II of the same table
+(:class:`KineticsI_II`). The rate law of model III (Table 5, caption form, constants of Table 6; the same reading as
 gallery page C2.11), the heat release of epoxidation and combustion, the inlet of ethene in dry
 air, and a steady 1-D pseudo-homogeneous tube solved as one sparse Newton system with pymrm:
 first-order upwind convection with unit velocity in the space time ``w = W/m_dot`` (kg_cat s per
@@ -31,29 +32,33 @@ M_AIR = 28.9647e-3               # kg/mol, dry air
 Y_O2_AIR = 0.20946               # O2 mole fraction of dry air
 
 
-def table6_model3(table6):
-    """The model III constants of Table 6 as floats.
+def table6_model3(table6, model="III"):
+    """The constants of one model of Table 6 as floats (model III unless named).
 
     Parameters
     ----------
     table6 : pandas.DataFrame
         Columns ``model``, ``reaction``, ``parameter``, ``value`` (C2.11's CSV).
+    model : str
+        ``"I"``, ``"II"`` or ``"III"``.
 
     Returns
     -------
     dict
         ``{"r1": p, "r2": p}``; each ``p`` has ``k_inf``, ``T_act``, ``K`` (``{j: K_j at
         476 K}``) and ``pair`` (``{j: (K_inf, T_ads)}`` where Table 6 prints a temperature
-        dependence).
+        dependence). Model I also has ``n``, the exponent of the oxygen pressure.
     """
     out = {}
     for rx in ("r1", "r2"):
-        rows = table6[(table6.model == "III") & (table6.reaction == rx)]
+        rows = table6[(table6.model == model) & (table6.reaction == rx)]
         v = dict(zip(rows.parameter, rows.value.astype(float)))
         out[rx] = {"k_inf": v["k_inf"], "T_act": v["T_act"],
                    "K": {j: v[f"K_{j}"] for j in SPECIES[:5] if f"K_{j}" in v},
                    "pair": {j: (v[f"K_{j}_inf"], v[f"T_ads_{j}"]) for j in SPECIES[:5]
                             if f"K_{j}_inf" in v}}
+        if "n" in v:
+            out[rx]["n"] = v["n"]
     return out
 
 
@@ -174,6 +179,35 @@ class Kinetics:
         """Differential selectivity ``r1/(r1 + r2/2)``."""
         r1, r2 = self.rates(T, n)
         return r1 / (r1 + self.nu * r2)
+
+
+class KineticsI_II(Kinetics):
+    """Models I and II of Table 5 with the constants of Table 6: only ``rates`` differs.
+
+    Model I: ``k_r K_E P_E P_O^n / D``; model II: ``k_r K_O K_E P_E P_O / (D + K_O P_O)^2``;
+    ``D = 1 + K_E P_E + K_C P_C + K_EO P_EO + K_W P_W``. ``par`` comes from
+    ``table6_model3(table6, model)``; the presence of ``n`` marks model I. ``dheat_dT`` of the
+    parent is model III's and is not defined here.
+    """
+
+    def rates(self, T, n):
+        """``(r1, r2)`` in mol/(kg_cat s), activity and factor applied."""
+        P = self.pressures(n)
+        r1 = self.a * self._rate(self.par["r1"], T, P)
+        return r1, self.a * self.F * self._rate(self.par["r2"], T, P)
+
+    def _rate(self, p, T, P):
+        K = adsorption(p, T, self.inhibition)
+        D = (1.0 + K["E"] * P[..., 0] + K["C"] * P[..., 2] + K["EO"] * P[..., 3]
+             + K["W"] * P[..., 4])
+        num = p["k_inf"] * np.exp(-p["T_act"] / T) * K["E"] * P[..., 0]
+        if "n" in p:                    # the floor keeps P_O^n finite for a trial state at P_O = 0
+            return num * np.maximum(P[..., 1], 1e-30) ** p["n"] / D
+        return num * K["O"] * P[..., 1] / (D + K["O"] * P[..., 1]) ** 2
+
+    def dheat_dT(self, T, n):
+        """Not defined for models I and II."""
+        raise NotImplementedError("dheat_dT is written for model III")
 
 
 class CooledTube:

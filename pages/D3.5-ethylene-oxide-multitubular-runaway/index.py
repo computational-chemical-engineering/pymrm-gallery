@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Ethylene oxide in a wall-cooled tube: can the kinetics' own window run away? (Borman and Westerterp, 1995)"
-# description: "Model III kinetics of ethene oxidation over silver in a 1-D wall-cooled tube, tested for parametric sensitivity by Morbidelli and Varma's generalized criterion: with Table 6 as printed the window holds no sensitive point, with the combustion factor of C2.11 the runaway boundary lies inside it."
+# description: "Model III kinetics of ethene oxidation over silver in a 1-D wall-cooled tube, tested for parametric sensitivity by Morbidelli and Varma's generalized criterion: with the model III constants as printed no sensitive point is found at 0.5 MPa; with the combustion factor of C2.11, fitted at 476 K, the borrowed tube of C2.10 at the activity of the first series is critical inside the measured temperatures."
 # categories: [sec:D, struct:S2, tier:T1, data:tier2, phase:gas-solid]
 # date: 2026-11-27
 # ---
@@ -27,18 +27,25 @@
 # **Catalog ID:** `D3.5` · **Structures:** `S2` (plug flow with reaction and wall cooling) ·
 # **Tier:** T1
 #
-# Borman and Westerterp measured the kinetics of ethene epoxidation and combustion over a
-# silver catalyst because they wanted a strongly exothermic reaction for their work on
-# wall-cooled packed beds, and they ran it in air below the lower explosion limit of ethene.
-# **The paper prints no tube**: no diameter, length, coolant, flow or wall coefficient, and
-# no reactor measurement. This page therefore puts their model III kinetics (as rebuilt on
-# page `C2.11`) into a 1-D wall-cooled plug-flow tube whose geometry, wall coefficient and
-# heat capacity are borrowed from page `C2.10` and named as page choices, and asks one
-# question: inside the paper's own operating window, does such a tube become parametrically
-# sensitive by Morbidelli and Varma's generalized criterion? The answer depends on the
-# combustion rate constant: Table 6 as printed (factor `F = 1`) against the factor `F_fig6`
-# that reproduces the authors' own Figure 6 (`C2.11`). Nothing on this page is compared with
-# reactor or plant data; none is printed.
+# **With the rate law that Borman and Westerterp (1995) prefer (model III), a cooled tube for
+# ethylene oxide can run away at coolant temperatures inside the range of their measurements,
+# but only after the combustion rate constant is corrected: as printed, no tube tested does.**
+# The paper prints no tube, so the page borrows one from page `C2.10` and asks at which
+# coolant temperature small changes move the hot spot strongly (the criterion of Morbidelli
+# and Varma). For 3 % ethene at 0.5 MPa that is 508 K with the factor of page `C2.11`, fitted
+# at 476 K, and 525, 511 and 508 K with the factors of three runs at 500 K. Models I and II
+# fit the data almost as well and give 524 and 510 K uncorrected. At 40 % catalyst activity,
+# the paper's last series, it is 534 K, above the measured temperatures.
+#
+# **What is borrowed.** The paper prints no diameter, length, coolant, flow or wall coefficient
+# of a tube, and no reactor measurement. It cites Borman's thesis on the wall-cooled packed bed
+# (Twente, 1992), which was not read for this page. The tube diameter, wall coefficient and heat
+# capacity are those of `C2.10` and named as page choices. "The window" below is the paper's own
+# range: coolant between 454 and 527 K, the temperatures of the kinetic experiments, and ethene
+# in air up to 3 %, the lower explosion limit, at the standard pressure of 0.5 MPa. The factor on
+# the combustion constant is `F = 1` for Table 6 as printed and `F_fig6` for the value that
+# reproduces the authors' own Figure 6 (`C2.11`), a figure at 476 K. Nothing on this page is
+# compared with reactor or plant data.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -78,7 +85,7 @@ from pymrm.checks import find_roots, observed_orders
 
 from gallery_utils import (Claims, assert_check_values, cite_data, load_claims, load_data,
                            load_meta)
-from model import (R_GAS, CooledTube, Kinetics, critical_point, inlet, rate, richardson,
+from model import (R_GAS, CooledTube, Kinetics, KineticsI_II, critical_point, inlet, rate, richardson,
                    scan_sensitivity, refine_extremum, table6_model3)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
@@ -112,21 +119,27 @@ def show(frame, uuid, fmt=None):
 #
 # Ethene oxide is made in multitubular reactors: thousands of tubes packed with a silver
 # catalyst, cooled from outside. Two parallel reactions compete, the epoxidation and the
-# total combustion, and the combustion releases an order of magnitude more heat per ethene. A tube of this kind is the textbook case of parametric sensitivity: below a
-# critical cooling the hot spot does not grow gradually, it jumps.
+# total combustion, and the combustion releases an order of magnitude more heat per ethene.
+# A tube of this kind is the textbook case of parametric sensitivity: near a critical cooling a
+# small change moves the hot spot strongly. How sharp the transition is depends on the feed: for a
+# highly diluted reactant "the separation between sub- and supercritical conditions is not
+# sharp" (Morbidelli and Varma 1988, p. 98).
 #
 # Borman and Westerterp (1995) measured the kinetics in a gradientless recycle reactor on a
 # catalyst batch that had first been exposed for a long time in their wall-cooled packed
 # bed, so that the two studies would be compatible. They state their purpose (S1 to S7
 # below are their words, from the page images): the reactions "are strongly exothermic, and
-# we desire to use them for investigating heat effects in packed bed reactors" (S1), run in
-# air "under the lower explosion limit" (S2). The paper itself reports no tube.
+# we desire to use them for investigating heat effects in packed bed reactors" (S1). They chose
+# "to operate with air under the lower explosion limit" for safety and because of the high mass
+# flows that the cooled tube requires (S2). The paper itself reports no tube.
 #
-# Page `C2.11` rebuilt the kinetics and found that the combustion rate constant of model III
-# as printed in Table 6 is about two decades too small to reproduce the authors' own
-# Figure 6; one factor `F_fig6` restores the figure. A sensitivity question is where that
-# difference matters most, because the combustion carries the heat. This page asks it with
-# the paper's own window and a borrowed tube.
+# Page `C2.11` rebuilt the kinetics and found that model III as printed in Table 6 does not
+# reproduce the authors' own Figure 6. The figure fixes only the ratio of the two rates; that the
+# combustion constant is the low one is shown by the calculated rates of their Figure 4b. One
+# factor `F_fig6` on that constant restores Figure 6. It matters for a cooled tube, because the
+# combustion carries the heat. Models I and II of the same table need no factor; the paper
+# finds that the three models "fit the data with almost the same accuracy" (p. 55) and prefers
+# model III.
 #
 # **What is not repeated here:** the selectivity derivatives, the factor fit and the Table 4
 # inversion (`C2.11`); 1-D against 2-D models and the o-xylene case (`C2.10`); the
@@ -150,7 +163,11 @@ def show(frame, uuid, fmt=None):
 # \qquad k_{r,i} = k_{\infty,i}\,e^{-T_{act,i}/T},$$
 # with $K_j = K_{j,\infty} e^{T_{ads,j}/T}$ where Table 6 prints a pair, the 476 K value
 # otherwise. $r_1$ is the ethene oxide production rate, $r_2$ the **CO2 production rate**
-# (eq. 2): the combustion burns $r_2/2$ ethene. The factor $F$ multiplies $r_2$.
+# (eq. 2): the combustion burns $r_2/2$ ethene. The factor $F$ multiplies $r_2$. Models I and II
+# (Table 5), run for comparison with the constants as printed and $F = 1$, are
+# $r_i = k_{r,i} K_{E,i} P_E P_O^{n_i}/D_i$ and
+# $r_i = k_{r,i} K_{O,i} K_{E,i} P_E P_O/(D_i + K_{O,i} P_O)^2$ with
+# $D_i = 1 + K_{E,i}P_E + K_{C,i}P_C + K_{W,i}P_W + K_{EO,i}P_{EO}$.
 #
 # **The tube (page model, E3).** Steady, isobaric, 1-D pseudo-homogeneous plug flow in the
 # space time $w = W/\dot m$ (kg cat s per kg gas), amounts $n_j$ per kg of gas:
@@ -167,8 +184,11 @@ def show(frame, uuid, fmt=None):
 # spot $T^*$ to a parameter $\phi$,
 # $$S^*_\phi = \frac{\phi}{T^*}\frac{dT^*}{d\phi},$$
 # with $T^*$ absolute (their $T$ is $T/T_a$, eq. 4); the critical $\phi$ maximises
-# $|S^*_\phi|$. They call the criterion intrinsic: for different $\phi$ it should give the
-# same critical point, which the page measures. Two references: the frozen-composition
+# $|S^*_\phi|$. They call the criterion intrinsic, the same critical point for every $\phi$, for
+# sufficiently large heat of reaction and activation energy, and not otherwise (p. 100; `D2.3`
+# measures the difference). This page perturbs the cooling $h$ for every critical cooling and
+# the coolant temperature $T_c$, which is also the inlet temperature, for every critical coolant
+# temperature; at one point, M, it also perturbs $y_E$. Two references: the frozen-composition
 # (Semenov) tangency $h_{Sem}$, where $q(T)$ at the inlet composition touches
 # $h(T - T_c)$, and its Frank-Kamenetskii form $h_{FK} = e\,dq/dT|_{T_c}$.
 #
@@ -191,11 +211,12 @@ def show(frame, uuid, fmt=None):
 #
 # Page choices, each a decision that can be reversed by one parameter:
 #
-# - **A1** dry, CO2-free air feed (as `C2.11`); **A3** activity $a = 1$: the tube catalyst
-#   is the kinetic lot, pre-exposed in the wall-cooled reactor (S4); **A5** heats constant;
+# - **A1** dry, CO2-free air feed (as `C2.11`); **A3** activity $a = 1$, that of the paper's first
+#   series, to which Table 6 refers; in its last series the activity was about 40 % of that
+#   (p. 55), and R4 also runs this value; **A5** heats constant;
 # - **A4, A8** the tube of `C2.10` (Froment's o-xylene tube): $U$, $d_t$ and $c_p$. It is a
 #   borrowed geometry, never "the Twente reactor"; $U$ is a typical magnitude only, which is
-#   why the maps run over $h/a$;
+#   why the maps run over $h/a$ (`C2.10`'s particles are 3 mm, the rings here 8.4 mm);
 # - **A7** a hull voidage $\varepsilon$ for the rings, which enters only $\rho_b$ and so
 #   only the $d_t$ axis; the thermochemical calorie;
 # - **criterion**: MV eq. 34b with absolute $T^*$ (alternative: the rise $T^* - T_c$ as
@@ -210,6 +231,8 @@ T6 = load_data("borman-1995-table6.csv", page=C211, dtype=str)
 PAR = table6_model3(T6)
 C211_CLAIMS = load_claims(C211)
 F6, F_ROW1 = C211_CLAIMS["F_fig6"], C211_CLAIMS["F_row1"]
+F_ROWS = [C211_CLAIMS[f"F_row{i}"] for i in (1, 2, 3)]      # Table 4, 500 K, runs 1 to 3
+PAR12 = {m: table6_model3(T6, m) for m in ("I", "II")}
 F3_R2 = float(T6[(T6.model == "III") & (T6.reaction == "r2") & (T6.parameter == "f3")]
               .value.iloc[0])
 C210_RES = load_data("froment-1967-stated-results.csv", page=C210, dtype=str)
@@ -282,20 +305,21 @@ print(f"F_fig6 {F6:.6g}, F_row1 {F_ROW1:.6g} (C2.11 claims); U {GEO['U_C210_SI']
 # - **Statements S1 to S7** (`borman-1995-reactor-statements.csv`), short quotes on what
 #   the reaction was for, the explosion limit, the pre-exposure, extrapolation and activity.
 # - **Borrowed from `C2.11`**: Table 6 and its check values, the factors `F_fig6` (the
-#   one figure-derived input: from `C2.11`'s digitised Figure 6) and `F_row1` (Table 4 row
-#   1). `C2.11`'s findings about these rows: **M1**, the model III $r_2$ rate constant is
-#   about two decades too small in both printed forms (this page's reason for running both
-#   `F = 1` and `F_fig6`; the page tests the consequence, not the cause); **M3**, the
-#   activation energies quoted in the abstract do not round from $R\,T_{lump}$ (does not affect this page, which uses the caption form); **M4**, models
-#   II and III print identical $r_1$ adsorption constants (the Figure 6 fit shows these are
-#   what the authors used; used as printed).
+#   one figure-derived input: from `C2.11`'s digitised Figure 6) and `F_row1` to `F_row3` (the
+#   three runs of Table 4). `C2.11`'s findings about these rows: **M1**, the model III $r_2$ rate
+#   constant is about two decades too small in both printed forms (this page's reason for running
+#   both `F = 1` and `F_fig6`; the page tests the consequence, not the cause); the factor is
+#   fitted at 476 K, the three runs at 500 K need others, and nothing tests it above 500 K; **M3**, the
+#   activation energies quoted in the abstract do not round from $R\,T_{lump}$ (does not affect this page, which uses the caption form); **M4**,
+#   models II and III print the same $r_1$ constants $K_E$, $K_C$, $K_{EO}$ and $K_W$ at 476 K,
+#   while $K_O$ and the temperature pairs differ (used as printed).
 # - **Borrowed from `C2.10`**: $U$ (stated-results row `U_ref`), $d_t$ and $c_p$.
 #   `C2.10`'s findings: two printed values there carry a European thousands separator
 #   ($G$ and $\Delta H_3$; neither is used here); $U$ is a reconstructed 1-D coefficient
 #   built from $\lambda_R$ and $\alpha_w$ (p. 26), not a measurement. Neither affects this
 #   page beyond what A8 says.
 #
-# No number comes from a figure of this paper.
+# Only `F_fig6` comes from a figure of this paper (Figure 6, digitised on `C2.11`).
 
 # %%
 show(PN.reset_index()[["quantity", "value", "unit", "journal_page", "pdf_page", "quote"]],
@@ -606,6 +630,70 @@ def spread_study(spread=None):
 SP = spread_study()
 
 # %%
+_TC_CACHE = {}
+
+
+def tc_crit(key, k, y, lo):
+    """Critical coolant temperature of the C2.10 tube by MV in T_c, marched from ``lo`` on 250
+    and 500 cells and extrapolated; results are kept by ``key`` for the break rows."""
+    if key not in _TC_CACHE:
+        res, _ = mv_problem(k, y, lo, H_C210, "T_c", lo, 600.0, levels=(250, 500),
+                            w_end=600.0 if k.a == 1.0 else 1200.0, restart=0.004,
+                            max_dlog=0.004)
+        _TC_CACHE[key] = richardson([r["x"] for r in res])
+    return _TC_CACHE[key]
+
+
+def factor_study(order=(0, 1, 2)):
+    """The C2.10 tube with the factors that the three runs of Table 4 (500 K) need.
+    ``order`` is the run each factor is taken from (a break-row option)."""
+    out = {}
+    for i, j in enumerate(order, 1):
+        for y, tag, lo in ((Y_LEL, "03", (515.0, 500.0, 500.0)[j]),
+                           (Y_STD, "018", (535.0, 515.0, 515.0)[j])):
+            out[f"Tc_crit_C210_{tag}_Frow{i}"] = tc_crit((j, tag), kin(F_ROWS[j]), y, lo)
+    return out
+
+
+def activity_study(a=None):
+    """The C2.10 tube at 3 % ethene with the activity of the paper's last series (p. 55)."""
+    a = pn("last_series_activity") / 100.0 if a is None else a
+    return {"Tc_crit_C210_03_a04": tc_crit(("a", a), kin(F6, a=a), Y_LEL, 525.0)}
+
+
+_M12 = {}
+
+
+def models_study(columns=("I", "II")):
+    """Models I and II of Table 6 as printed, no factor: critical cooling at M and critical
+    coolant temperature of the C2.10 tube at 3 %. ``columns`` is the column of the table
+    read for each model (a break-row option)."""
+    out = {}
+    for name, m in zip(("I", "II"), columns):
+        if m not in _M12:
+            k = KineticsI_II(PAR12[m], P_total=P_TOT, dH=DH)
+            h0, w_end = {"I": (15.0, 2400.0), "II": (20.0, 600.0)}[m]
+            res, _ = mv_problem(k, Y_LEL, T_STD, h0, "h", h0, 2.0, w_end=w_end)
+            _M12[m] = (richardson([r["x"] for r in res]),
+                       tc_crit((m, "03"), k, Y_LEL, {"I": 515.0, "II": 500.0}[m]))
+        out[f"hcrit_MV_M_model{name}"], out[f"Tc_crit_C210_03_model{name}"] = _M12[m]
+    return out
+
+
+def composition_study(iso_dT=0.0):
+    """R5: the selectivity the isothermal tube at B loses at X = 0.5 when the products do not
+    adsorb (K_C = K_EO = K_W = 0), which leaves the consumption of ethene and oxygen."""
+    k = kin(F6, inhibition=False)
+    L = ladder(k, Y_STD, T_STD + iso_dT, H_C210, mode="isothermal")
+    return {"sel_cost_noproducts_B": k.selectivity(T_STD, inlet(Y_STD)) - L["ext"]["sigma_X50"]}
+
+
+FAC = factor_study()
+ACT = activity_study()
+M12 = models_study()
+COMP = composition_study()
+
+# %%
 def f1_scan(k, y, Tc, n=400):
     """|S*_h| on a log scan of h over 0.005 to 500 W/(kg K), each point a fresh tube."""
     hs = np.geomspace(0.005, 500.0, 26)
@@ -669,10 +757,14 @@ def map_study(dH2=None):
             res, _ = mv_problem(k, y, Tc, hS, "h", hS, 0.2 * hS)
             rows.append({"y_E": y, "T_c": Tc, "h_Sem": hS,
                          "h_crit": richardson([r["x"] for r in res]),
-                         "T_star": richardson([r["T"] for r in res])})
+                         "T_star": richardson([r["T"] for r in res]),
+                         "peak": richardson([abs(r["S"]) for r in res])})
     tab = pd.DataFrame(rows)
     tab["ratio"] = tab.h_crit / tab.h_Sem
-    out = {"map_ratio_min": tab.ratio.min(), "map_ratio_max": tab.ratio.max()}
+    # rows: (1.8 %, 454 K), (1.8 %, 527 K), (3 %, 454 K), (3 %, 527 K)
+    out = {"map_ratio_min": tab.ratio.min(), "map_ratio_max": tab.ratio.max(),
+           "hcrit_527_03_F6": tab.h_crit[3], "speak_454_018_F6": tab.peak[0],
+           "speak_527_018_F6": tab.peak[1]}
     return out, tab
 
 
@@ -738,7 +830,7 @@ say("The printed batch (<<m:.4f>> g per ring) and ring give a particle density o
 # ### R2: the heat release at the inlet
 
 # %%
-say("At B the inlet heat release is <<q1:.2f>> W/kg with Table 6 as printed and "
+say("At B the inlet heat release is <<q1:.2f>> W/kg with model III as printed and "
     "<<q6:.1f>> W/kg with `F_fig6`; the differential selectivity is <<s1:.4f>> against "
     "<<s6:.4f>>, and the activation energy of the heat release is <<e1:.1f>> against "
     "<<e6:.1f>> kJ/mol: with `F_fig6` the combustion carries most of the heat and its "
@@ -759,7 +851,7 @@ say("At B the inlet heat release is <<q1:.2f>> W/kg with Table 6 as printed and 
 
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(13, 3.6))
-for tag, col, lab in (("F1", "C0", "F = 1 (Table 6 as printed)"), ("F6", "C3", "F_fig6")):
+for tag, col, lab in (("F1", "C0", "F = 1 (model III as printed)"), ("F6", "C3", "F_fig6")):
     tb = BAUX[tag]["tube"]
     f = tb.faces
     X = 1 - f[:, 0] / tb.n_in[0]
@@ -779,7 +871,7 @@ ax[2].set(xlabel="w (kg cat s/kg gas)", ylabel="integral selectivity", ylim=(0.6
 ax[0].legend(); ax[2].legend(fontsize=8)
 fig.suptitle("Base tube B: 500 K, 0.5 MPa, 1.8 % ethene, C2.10 cooling (finest grid)")
 fig.tight_layout(); plt.show()
-say("With Table 6 as printed the hot spot is <<d1:.3f>> K above the coolant; with `F_fig6` "
+say("With model III as printed the hot spot is <<d1:.3f>> K above the coolant; with `F_fig6` "
     "it is <<d6:.3f>> K, at w = <<w6:.1f>> kg s/kg, about <<cl:.1f>> cooling lengths "
     "c_p/h. Half the ethene is converted at w = <<x1:.0f>> (F = 1) and <<x6:.0f>> "
     "(`F_fig6`) with integral selectivities <<s1:.4f>> and <<s6:.4f>>. Values are the "
@@ -814,7 +906,7 @@ ax0b = ax[0].twinx()
 ax0b.semilogx(hs1, S1, "C0o-", ms=3, label="F = 1 (right axis)")
 ax0b.set_ylabel("S*_h, F = 1", color="C0")
 ax[0].set(xscale="log", xlabel="h (W/(kg cat K))", ylabel="S*_h = d ln T*/d ln h",
-          title="M: 500 K, explosion limit")
+          title="Model III at M: 500 K, 3 % ethene, 0.5 MPa")
 ax[0].legend(loc="lower left", fontsize=8); ax0b.legend(loc="lower right", fontsize=8)
 Tg = np.linspace(min(T_KIN), T_HI, 30)
 for y, col in ((Y_STD, "C0"), (Y_LEL, "C3")):
@@ -827,21 +919,29 @@ ax[1].axhline(H_C210, color="k", lw=0.8, label="C2.10 tube")
 for tag, col in (("03", "C3"), ("018", "C0")):
     ax[1].axvline(TC[f"Tc_crit_C210_{tag}_F6"], color=col, lw=0.8, ls=":")
 ax[1].set(xlabel="T_c (K)", ylabel="h/a (W/(kg cat K))", yscale="log",
-          title="F_fig6: critical cooling in the window")
+          title="F_fig6, 0.5 MPa: critical cooling in the window")
 sec = ax[1].secondary_yaxis("right", functions=(lambda h: 4 * GEO["U_C210_SI"] / (np.maximum(h, 1e-9) * GEO["rho_b_kgm3"]),
                                                 lambda d: 4 * GEO["U_C210_SI"] / (np.maximum(d, 1e-9) * GEO["rho_b_kgm3"])))
 sec.set_ylabel("d_t (m) at the C2.10 U")
 ax[1].legend(fontsize=7, loc="upper left")
 fig.tight_layout(); plt.show()
-say("**With Table 6 as printed (F = 1) the window holds no sensitive point.** The largest "
+say("**With the model III constants of Table 6 as printed (F = 1) no sensitive point is found in "
+    "the window** (0.5 MPa, at M and the four corners). The largest "
     "|S*_h| over h from 0.005 to 500 W/(kg K) is <<s1:.4f>> at M and <<sw:.4f>> at the "
-    "worst corner of the window (454 and 527 K, 1.8 and 3 %), against a peak of "
-    "about <<sm:.0f>> with `F_fig6` (extrapolated from <<nsl>> grids, 500 to 2000 cells, with "
-    "the peak <<sl>> and observed order <<so:.2f>>, then a second Richardson step): the "
-    "hot spot only follows the cooling. The F = 1 maximum at M sits at a hot spot of "
+    "worst corner of the window (454 and 527 K, 1.8 and 3 %). With `F_fig6` the peak is "
+    "about <<sm:.0f>> at M (extrapolated from <<nsl>> grids, 500 to 2000 cells, with "
+    "the peak <<sl>> and observed order <<so:.2f>>, then a second Richardson step); at 1.8 % "
+    "ethene it is only <<p5:.1f>> (527 K) to <<p4:.1f>> (454 K) in size, and the hot spot there "
+    "rises steeply but does not jump. With F = 1 the hot spot only follows the cooling. The "
+    "F = 1 maximum at M sits at a hot spot of "
     "<<tfm:.1f>> K, past the highest kinetic temperature, <<thi:.0f>> K: extrapolated "
     "kinetics. "
-    "**With `F_fig6` the boundary lies inside the window.** At M the critical cooling is "
+    "**With `F_fig6` the boundary lies inside the window**, at 0.5 MPa and for a cooling h/a below "
+    "<<hl:.1f>> W/(kg K), the critical value at 527 K and 3 % ethene. The `C2.10` tube has "
+    "<<hb:.1f>> at activity 1, the activity of the paper's first series; at <<aa:.1f>>, the "
+    "activity of its last series (p. 55), it is critical at <<ta:.0f>> K for 3 % ethene, "
+    "above the window. "
+    "At M the critical cooling is "
     "h_crit = <<hc:.4f>> W/(kg K), <<rr:.4f>> of the Semenov tangency; over the four "
     "corners the ratio lies between <<rmin:.3f>> and <<rmax:.3f>>. The `C2.10` tube "
     "becomes critical at the explosion limit for coolant temperatures near "
@@ -858,41 +958,60 @@ say("**With Table 6 as printed (F = 1) the window holds no sensitive point.** Th
     so=float(np.ravel(M["smin_order"])[-1]), tfm=F1["Tstar_at_Sh_max_M_F1"],
     hc=M["hcrit_MV_M_F6"], rr=M["hcrit_over_hSem_M_F6"], rmin=MAP["map_ratio_min"],
     rmax=MAP["map_ratio_max"], tc3=TC["Tc_crit_C210_03_F6"], tc18=TC["Tc_crit_C210_018_F6"],
+    p4=MAP["speak_454_018_F6"], p5=MAP["speak_527_018_F6"], hl=MAP["hcrit_527_03_F6"],
+    hb=H_C210, aa=pn("last_series_activity") / 100.0, ta=ACT["Tc_crit_C210_03_a04"],
     thi=T_HI, tsm=M["Tstar_crit_M_F6"], ts3=TC["Tstar_crit_C210_03_F6"],
     nt=int(np.sum(top_count()[0] > T_HI)),
     h5=M["h527_M_F6"], h5r=M["h527_over_hcrit_M_F6"])
-say("**At M the criterion is intrinsic**: MV in y_E at h = h_crit(M) puts the critical "
-    "ethene fraction at <<yc:.6f>>, the explosion limit itself (shown at M only). **The normaliser matters "
+say("**At M the critical point does not depend on whether h or y_E is perturbed**: MV in y_E at "
+    "h = h_crit(M) puts the critical ethene fraction at <<yc:.6f>>, the explosion limit itself. "
+    "This was tested at M only; at 1.8 %, where the peak is low, the critical point can depend "
+    "on the input (`D2.3`). **The normaliser matters "
     "little in h, more in T_c**: with the rise T* - T_c in place of T* the critical cooling "
     "at M moves by <<rh:.1e>> (relative), the critical coolant temperature of the `C2.10` "
     "tube at 1.8 % by <<rt:+.2f>> K, so that edge value is not robust. **The factor "
     "matters in proportion**: with `C2.11`'s Table 4 row 1 factor the critical cooling at "
-    "M is <<hr:.4f>> W/(kg K), d ln h_crit/d ln F = <<dl:.3f>>. **Set against the spread of "
-    "the factor itself**: `C2.11`'s factor varies by <<sp:.3f>> percent between the Figure 6 "
-    "curves, which moves h_crit by <<mv:.3f>> percent through that slope. The h scan covers "
+    "M is <<hr:.4f>> W/(kg K), d ln h_crit/d ln F = <<dl:.3f>>. The h scan covers "
     "U, d_t, the voidage and the activity (E15), but not c_p.",
     yc=Y["ycrit_MV_at_hcrit_M_F6"], rh=RISE["hcrit_rise_shift_rel"],
-    rt=RISE["Tc_crit_rise_shift_018_K"], hr=FR["hcrit_MV_M_Frow1"], dl=FR["dlnh_dlnF_M"],
-    sp=SP["F_fig6_curve_spread_pct"], mv=SP["hcrit_move_F_spread_pct"])
+    rt=RISE["Tc_crit_rise_shift_018_K"], hr=FR["hcrit_MV_M_Frow1"], dl=FR["dlnh_dlnF_M"])
+say("**How well the factor is known**: it is fitted to curves at 476 K, which agree among "
+    "themselves to <<sp:.3f>> percent (<<mv:.3f>> percent in h_crit); at 500 K the three runs of "
+    "Table 4 need <<f1:.1f>>, <<f2:.1f>> and <<f3:.1f>> (`C2.11`), and nothing tests it above "
+    "500 K. With these three factors the `C2.10` tube is critical at <<a1:.1f>>, <<a2:.1f>> and "
+    "<<a3:.1f>> K at 3 % ethene, inside the window, and at <<b1:.1f>>, <<b2:.1f>> and <<b3:.1f>> K "
+    "at 1.8 %, the first two above it.",
+    sp=SP["F_fig6_curve_spread_pct"], mv=SP["hcrit_move_F_spread_pct"],
+    **{f"f{i}": F_ROWS[i - 1] for i in (1, 2, 3)},
+    **{f"a{i}": FAC[f"Tc_crit_C210_03_Frow{i}"] for i in (1, 2, 3)},
+    **{f"b{i}": FAC[f"Tc_crit_C210_018_Frow{i}"] for i in (1, 2, 3)})
+say("**Models I and II of the same table need no factor.** With their constants as printed the "
+    "`C2.10` tube is critical at 3 % ethene for coolant temperatures of <<t1:.1f>> K (model I) "
+    "and <<t2:.1f>> K (model II), against <<t3:.1f>> K for model III with `F_fig6`; the critical "
+    "cooling at M is <<h1:.2f>> and <<h2:.2f>> W/(kg K), against <<h3:.2f>>.",
+    t1=M12["Tc_crit_C210_03_modelI"], t2=M12["Tc_crit_C210_03_modelII"],
+    t3=TC["Tc_crit_C210_03_F6"], h1=M12["hcrit_MV_M_modelI"], h2=M12["hcrit_MV_M_modelII"],
+    h3=M["hcrit_MV_M_F6"])
 
 # %% [markdown]
 # ### R5: what the hot spot costs in selectivity
 #
 # The paper notes that selectivity falls with temperature (S7; the differential statement
 # is `C2.11`'s). In the tube the integral selectivity at half conversion differs from the
-# inlet value for two reasons, each measured as the difference of two solves that differ
-# by one ingredient: the products formed along the tube (isothermal tube against the inlet
-# value) and the hot spot (cooled tube against the isothermal tube).
+# inlet value for two reasons, each measured as the difference of two values: the change of
+# composition along the tube, products formed and reactants consumed (isothermal tube against
+# the inlet value), and the hot spot (cooled tube against the isothermal tube).
 
 # %%
 say("At B with `F_fig6`: inlet <<s0:.4f>>, isothermal tube <<si:.4f>>, cooled tube "
-    "<<sc:.4f>> at X = 0.5. The products cost <<cp:.4f>>, the <<dT:.1f>> K hot spot "
-    "<<ch:.4f>>. Near the boundary (3 % ethene, h = 1.05 h_crit, hot spot <<dn:.1f>> K "
+    "<<sc:.4f>> at X = 0.5. The change of composition costs <<cp:.4f>>, of which <<cn0:.4f>> "
+    "remains when the products do not adsorb (K_C = K_EO = K_W = 0); the <<dT:.1f>> K hot spot "
+    "costs <<ch:.4f>>. Near the boundary (3 % ethene, h = 1.05 h_crit, hot spot <<dn:.1f>> K "
     "above the coolant, <<tn:.1f>> K, past the highest kinetic temperature, <<thi:.0f>> K: "
     "extrapolated kinetics) the hot spot costs <<cn:.4f>>, <<gr:.1f>> times as much. With "
-    "Table 6 as printed the selectivity at X = 0.5 stays at <<s1:.4f>>.",
+    "model III as printed the selectivity at X = 0.5 stays at <<s1:.4f>>.",
     s0=INL["sigma_in_B_F6"], si=B["sigma_X50_iso500_F6"], sc=B["sigma_X50_B_F6"],
-    cp=B["sel_cost_products_B"], dT=B["dTstar_B_F6"], ch=B["sel_cost_hotspot_B"],
+    cp=B["sel_cost_products_B"], cn0=COMP["sel_cost_noproducts_B"], dT=B["dTstar_B_F6"], ch=B["sel_cost_hotspot_B"],
     dn=NC["dTstar_nc"], tn=T_STD + NC["dTstar_nc"], thi=T_HI, cn=NC["sel_cost_hotspot_nc"],
     gr=NC["sel_cost_hotspot_nc"] / B["sel_cost_hotspot_B"], s1=B["sigma_X50_B_F1"])
 
@@ -1049,7 +1168,7 @@ say("**V6 activity identity.** A tube at activity <<a:g>> (Table 6 f3 of r2) and
 
 # %%
 ALL = {**GEO, **INL, **B, **M, **Y, **TC, **FR, **F1, **MAP, **NC, **RISE, **V2, **V4, **V5,
-       **V6, **RP, **SP}
+       **V6, **RP, **SP, **FAC, **ACT, **M12, **COMP}
 TIGHT = 1e-9          # closed forms, quadrature and root finds: deterministic to round-off
 TUBE = 1e-6           # Richardson values of Newton solves (tol 1e-11 on scaled unknowns)
 for name in ("V_ring_mm3", "m_particle_g", "rho_p_kgm3", "rho_p_min_kgm3", "rho_p_max_kgm3",
@@ -1063,18 +1182,23 @@ for name in ("V_ring_mm3", "m_particle_g", "rho_p_kgm3", "rho_p_min_kgm3", "rho_
     claims.value(name, ALL[name], rtol=TIGHT)
 for name in ("dTstar_B_F1", "wstar_B_F1", "w_X50_B_F1", "sigma_X50_B_F1", "dT_X50_B_F1",
              "dTstar_B_F6", "wstar_B_F6", "w_X50_B_F6", "sigma_X50_B_F6", "dT_X50_B_F6",
-             "sigma_X50_iso500_F6", "w_X50_iso500_F6", "sel_cost_products_B",
+             "sigma_X50_iso500_F6", "w_X50_iso500_F6", "sel_cost_noproducts_B",
              "sel_cost_hotspot_B", "sel_cost_hotspot_nc", "dTstar_nc", "hcrit_MV_M_F6",
              "hcrit_over_hSem_M_F6", "h527_M_F6", "h527_over_hcrit_M_F6",
              "max_abs_Sh_M_F1", "max_abs_Sh_window_F1"):
     claims.value(name, ALL[name], rtol=TUBE)
+claims.value("sel_cost_products_B", ALL["sel_cost_products_B"], rtol=TUBE,
+             note="inlet value minus isothermal tube at X = 0.5: products formed and reactants "
+                  "consumed together")
 # Critical points: the argmax of a flat peak is fixed only to about the square root of the
 # minimiser's resolution, so values there move between BLAS kernels; each rtol is about ten
 # times the spread measured over three kernels (the hot spot at a critical point is the
 # least conditioned: dT*/dh is largest there).
 for name, rtol in (("ycrit_MV_at_hcrit_M_F6", 1e-5), ("Tc_crit_C210_03_F6", 1e-5),
                    ("hcrit_MV_M_Frow1", 1e-5), ("dlnh_dlnF_M", 1e-5), ("map_ratio_max", 1e-5),
-                   ("map_ratio_min", 1e-4), ("Tstar_crit_C210_03_F6", 5e-4)):
+                   ("map_ratio_min", 1e-4), ("Tstar_crit_C210_03_F6", 5e-4),
+                   ("hcrit_527_03_F6", 1e-5), ("speak_454_018_F6", 1e-4),
+                   ("speak_527_018_F6", 1e-4), *((n, 1e-5) for n in (*FAC, *ACT, *M12))):
     claims.value(name, ALL[name], rtol=rtol, note="critical point; rtol from the kernel spread")
 # The C2.10 tube at 1.8 %: its critical coolant temperature moves by about 2e-4 K between BLAS
 # kernels (the S* peak in T_c is the flattest), so the page states what it shows, a critical
@@ -1140,7 +1264,13 @@ ROWS = [
     ("y-criterion evaluated at 0.9 h_crit", [(y_study, dict(h_factor=0.9))]),
     ("Table 4 row 2 factor in place of row 1", [(frow1_study, dict(F=C211_CLAIMS["F_row2"]))]),
     ("isothermal reference at T_c + 10 K",
-     [(b_study, dict(iso_dT=10.0)), (nc_study, dict(iso_dT=10.0))]),
+     [(b_study, dict(iso_dT=10.0)), (nc_study, dict(iso_dT=10.0)),
+      (composition_study, dict(iso_dT=10.0))]),
+    ("Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)",
+     [(factor_study, dict(order=(1, 2, 0)))]),
+    ("activity of the last series read as f3 of r2 (Table 6)", [(activity_study, dict(a=F3_R2))]),
+    ("Table 6 columns of models I and II exchanged",
+     [(models_study, dict(columns=("II", "I")))]),
     ("Table 3 ranges read in units of 10 mbar", [(table3_count, dict(P=BAUX["P_X50"],
                                                                      scale=0.01))]),
     ("grid ladder with one level unscaled (3000 cells run for 4000)",
@@ -1198,18 +1328,26 @@ print(f"{len(ROWS)} rows; {len(caught)} of {len(claims.metrics)} claims are fail
 # ### The finding
 
 # %%
-say("With Table 6 as printed the paper's own window offers no parametrically sensitive "
-    "tube: the hot spot follows the cooling, and its largest normalised sensitivity over "
-    "the window (<<sw:.4f>>) is far below the peak the combustion factor gives (about "
-    "<<sm:.0f>>). With the combustion factor that reproduces the authors' Figure 6 the "
-    "runaway boundary runs through the window, and every critical point lies above the "
-    "highest temperature at which the kinetics were measured, so it is located only by "
-    "extrapolation (S5). This supports `C2.11`'s finding M1 from the reactor side, since "
-    "under the printed table the window chosen to study heat effects (S1) holds no "
-    "sensitive tube; it does not prove it, and it says nothing about why the printed "
-    "constant differs. The flammability of the feed at the explosion limit is not "
-    "modelled.",
-    sw=F1["max_abs_Sh_window_F1"], sm=M["smin_MV_M_F6"])
+say("With the model III constants of Table 6 as printed, no parametrically sensitive tube was "
+    "found in the window (0.5 MPa, at M and the four corners, h from 0.005 to 500 W/(kg K)): the "
+    "hot spot follows the cooling, and its largest normalised sensitivity, <<sw:.4f>>, is far "
+    "below the peaks that the combustion factor gives (<<pm:.1f>> or more at the corners, about "
+    "<<sm:.0f>> at M). This holds for model III only. Models I and II of the same table, as "
+    "printed and without a factor, make the `C2.10` tube critical at 3 % ethene for coolant "
+    "temperatures of <<t1:.1f>> and <<t2:.1f>> K. With the factor that reproduces the authors' "
+    "Figure 6, fitted at 476 K, the runaway boundary of model III runs through the window for a "
+    "cooling h/a below <<hl:.1f>> W/(kg K), and every critical point computed with it lies above "
+    "the highest temperature at which the kinetics were measured, so it is located only by "
+    "extrapolation (S5).",
+    sw=F1["max_abs_Sh_window_F1"], sm=abs(M["smin_MV_M_F6"]), pm=MAP["speak_527_018_F6"],
+    t1=M12["Tc_crit_C210_03_modelI"], t2=M12["Tc_crit_C210_03_modelII"],
+    hl=MAP["hcrit_527_03_F6"])
+say("This is a consequence of `C2.11`'s finding M1 for a tube, not evidence for it: the paper does "
+    "not say that its tube was sensitive, and it chose the feed below the explosion limit for "
+    "safety and because of the mass flows (S2). The page says nothing about why the printed "
+    "constant differs. Flammability is not modelled: the 3 % limit holds in the range of the "
+    "paper's operating conditions (p. 49), not at a hot spot of <<ts:.0f>> K.",
+    ts=M["Tstar_crit_M_F6"])
 
 # %% [markdown]
 # ## What pymrm adds
@@ -1228,11 +1366,14 @@ say("With Table 6 as printed the paper's own window offers no parametrically sen
 # %% [markdown]
 # ## Reuse
 #
-# - Another catalyst or reaction pair: replace `Kinetics.rates` and `sources`; the tube,
-#   the sensitivity and the critical-point march (`scan_sensitivity`, `refine_extremum`,
-#   `critical_point`) take any pointwise source.
-# - Another tube: `h = 4U/(d_t rho_b)` is the only tube input; the maps are in $h/a$, so a
-#   different activity, diameter or wall coefficient is a move along the axis (E15).
+# - Another rate law for the same two reactions: override `Kinetics.rates`, as `KineticsI_II`
+#   does; the tube, the sensitivity and the critical-point march (`critical_point`) then work
+#   unchanged. Another reaction pair needs more: the seven fields, their bounds and the inlet of
+#   ethene in dry air (`inlet`, `dinlet_dy`) are fixed in `model.py`.
+# - Another tube: the cooling enters as `h = 4U/(d_t rho_b)`, with U the value for your own
+#   diameter, flow and particle size; an activity on both rates divides it (E15). The map is for
+#   0.5 MPa and the `C2.10` heat capacity: rerun it for another pressure or feed, and lengthen
+#   `w_end` when the march stops with a hot spot at or near the tube end.
 # - A finer criterion study: `CooledTube.mv` returns both normalisations; `sensitivity`
 #   takes `h`, `T_c` or `y_E`.
 # - Related pages: `C2.11` (the kinetics and the factor), `C2.10` (the borrowed tube, 1-D

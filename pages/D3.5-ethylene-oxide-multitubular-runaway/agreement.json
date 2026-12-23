@@ -234,9 +234,9 @@
       "value": 1813.5259764988314,
       "rtol": 1e-06
     },
-    "sel_cost_products_B": {
+    "sel_cost_noproducts_B": {
       "kind": "value",
-      "value": 0.031112665394461114,
+      "value": 0.010361128933704111,
       "rtol": 1e-06
     },
     "sel_cost_hotspot_B": {
@@ -284,6 +284,12 @@
       "value": 0.0769986024264316,
       "rtol": 1e-06
     },
+    "sel_cost_products_B": {
+      "kind": "value",
+      "value": 0.031112665394461114,
+      "rtol": 1e-06,
+      "note": "inlet value minus isothermal tube at X = 0.5: products formed and reactants consumed together"
+    },
     "ycrit_MV_at_hcrit_M_F6": {
       "kind": "value",
       "value": 0.02999995034791409,
@@ -324,6 +330,90 @@
       "kind": "value",
       "value": 749.5882114238416,
       "rtol": 0.0005,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "hcrit_527_03_F6": {
+      "kind": "value",
+      "value": 38.75920929091249,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "speak_454_018_F6": {
+      "kind": "value",
+      "value": 7.95851481170763,
+      "rtol": 0.0001,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "speak_527_018_F6": {
+      "kind": "value",
+      "value": 3.387507799278201,
+      "rtol": 0.0001,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_03_Frow1": {
+      "kind": "value",
+      "value": 525.3277737787319,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_018_Frow1": {
+      "kind": "value",
+      "value": 549.1817682235934,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_03_Frow2": {
+      "kind": "value",
+      "value": 510.9756235992344,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_018_Frow2": {
+      "kind": "value",
+      "value": 530.206885731682,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_03_Frow3": {
+      "kind": "value",
+      "value": 507.77218958276393,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_018_Frow3": {
+      "kind": "value",
+      "value": 526.0387530388431,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_03_a04": {
+      "kind": "value",
+      "value": 534.0009001522556,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "hcrit_MV_M_modelI": {
+      "kind": "value",
+      "value": 7.748669976012017,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_03_modelI": {
+      "kind": "value",
+      "value": 524.3918538991594,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "hcrit_MV_M_modelII": {
+      "kind": "value",
+      "value": 13.402959557839841,
+      "rtol": 1e-05,
+      "note": "critical point; rtol from the kernel spread"
+    },
+    "Tc_crit_C210_03_modelII": {
+      "kind": "value",
+      "value": 510.27067814610666,
+      "rtol": 1e-05,
       "note": "critical point; rtol from the kernel spread"
     },
     "Tc_crit_C210_018_F6": {
@@ -718,6 +808,15 @@
     "map_ratio_max": [
       "combustion heat 1323 kJ/mol read as 1232"
     ],
+    "hcrit_527_03_F6": [
+      "combustion heat 1323 kJ/mol read as 1232"
+    ],
+    "speak_454_018_F6": [
+      "combustion heat 1323 kJ/mol read as 1232"
+    ],
+    "speak_527_018_F6": [
+      "combustion heat 1323 kJ/mol read as 1232"
+    ],
     "max_abs_Sh_M_F1": [
       "combustion heat 1323 kJ/mol read as 1232"
     ],
@@ -748,6 +847,42 @@
     ],
     "dlnh_dlnF_M": [
       "Table 4 row 2 factor in place of row 1"
+    ],
+    "sel_cost_noproducts_B": [
+      "isothermal reference at T_c + 10 K"
+    ],
+    "Tc_crit_C210_03_Frow1": [
+      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    ],
+    "Tc_crit_C210_018_Frow1": [
+      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    ],
+    "Tc_crit_C210_03_Frow2": [
+      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    ],
+    "Tc_crit_C210_018_Frow2": [
+      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    ],
+    "Tc_crit_C210_03_Frow3": [
+      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    ],
+    "Tc_crit_C210_018_Frow3": [
+      "Table 4 factors taken one run down (2, 3, 1 for 1, 2, 3)"
+    ],
+    "Tc_crit_C210_03_a04": [
+      "activity of the last series read as f3 of r2 (Table 6)"
+    ],
+    "hcrit_MV_M_modelI": [
+      "Table 6 columns of models I and II exchanged"
+    ],
+    "Tc_crit_C210_03_modelI": [
+      "Table 6 columns of models I and II exchanged"
+    ],
+    "hcrit_MV_M_modelII": [
+      "Table 6 columns of models I and II exchanged"
+    ],
+    "Tc_crit_C210_03_modelII": [
+      "Table 6 columns of models I and II exchanged"
     ],
     "V2_order_min": [
       "grid ladder with one level unscaled (3000 cells run for 4000)"
@@ -784,7 +919,7 @@
     ]
   },
   "rows": {
-    "defined": 22,
-    "recorded": 22
+    "defined": 25,
+    "recorded": 25
   }
 }

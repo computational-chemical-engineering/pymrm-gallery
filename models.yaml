@@ -5516,11 +5516,13 @@ models:
     title: "Ethylene oxide multitubular"
     description: >
       Borman and Westerterp's model III kinetics of ethene oxidation over silver in a
-      wall-cooled tube, tested by Morbidelli and Varma's generalized criterion inside the
-      paper's own window. With Table 6 as printed no point is sensitive (largest normalised
-      sensitivity 0.0770 <!-- claim: max_abs_Sh_window_F1 -->); with the combustion factor
-      of C2.11 the runaway boundary runs through the window, located only by extrapolated
-      kinetics.
+      wall-cooled tube at 0.5 MPa, tested by Morbidelli and Varma's generalized criterion
+      inside the paper's own window. With the model III constants as printed no sensitive
+      point is found (largest normalised sensitivity 0.0770 <!-- claim: max_abs_Sh_window_F1 -->);
+      with the combustion factor of C2.11, fitted at 476 K, the borrowed tube of C2.10 with
+      fresh catalyst (activity 1) reaches the runaway boundary inside the window, located only
+      by extrapolated kinetics. Models I and II as printed reach it at 3 % ethene without a
+      factor.
     section: D
     status: published
     tier: T1
@@ -5538,8 +5540,8 @@ models:
     data: {tier: 2, method: table, status: complete}
     note: >
       The paper prints no tube, no plant and no packed-bed measurement: the page compares with
-      no packed-bed data. Table 6 and the factors F_fig6 (from C2.11's digitised Figure 6, the
-      one figure-derived input) and F_row1 are loaded from C2.11; the tube diameter, wall
+      no packed-bed data, and Borman's thesis on the packed bed was not read. Table 6 and the factors F_fig6 (from C2.11's digitised Figure 6, the
+      one figure-derived input) and F_row1 to F_row3 are loaded from C2.11; the tube diameter, wall
       coefficient and heat capacity are borrowed from C2.10 as page choices. T1 is the
       catalogue's model rank, not a data claim.
     page: pages/D3.5-ethylene-oxide-multitubular-runaway/
