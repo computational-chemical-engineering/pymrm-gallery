@@ -58,22 +58,27 @@ adds: >
 
 agreement: >
   Not reproduced by the printed model without its wall reaction. Over eight closure variants
-  the model's supremum is at most 10.07 <!-- claim: r4_max_sup_over_variants_pct --> %, 1.07 <!-- claim: r4_min_gap_10s_pt -->
+  the model's highest supremum is 10.07 <!-- claim: r4_max_sup_over_variants_pct --> %, 1.07 <!-- claim: r4_min_gap_10s_pt -->
   points short of the printed conversion at 10 s (12.7 <!-- claim: r4_min_gap_10s_re --> times that node's
   reading error). The best variant misses the Fig. 3b model line by up to 1.08 <!-- claim: r4_best_maxdev_pt -->
   points (at 10 <!-- claim: r4_best_maxdev_pt_node_s --> s, 12.9 <!-- claim: r4_best_maxdev_pt_re --> of that
   node's reading errors) and by up to 16 <!-- claim: r4_best_maxdev_re --> reading errors (at
   9 <!-- claim: r4_best_maxdev_re_node_s --> s), outside the verdict thresholds fixed before the run. The
-  model rises with falling slope in every variant and is capped by drainage of the tube through the
-  Knudsen wall. The equilibrium lines favour the gauge reading (rms ratio
-  8.7 <!-- claim: r1_rms_ratio_2a --> on the dilute lines); the dense lines sit above the printed dense
+  model rises with falling slope in every variant and is capped by the equilibrium of feed plus
+  sweep at the shell pressure, because the wall passes every gas. The equilibrium lines favour the gauge reading (rms ratio
+  8.7 <!-- claim: r1_rms_ratio_2a --> on the dilute lines); the model curves do not: with the tabulated equilibrium constant,
+  51 <!-- claim: r1_n_model_above_cap_gauge --> of their 54 <!-- claim: r1_n_model_lines --> readings lie above that cap on the gauge
+  reading, 3 <!-- claim: r1_n_model_above_cap_abs --> on the absolute one. On the gauge reading the dense lines sit above the printed dense
   feed by 1.14 <!-- claim: r1_mean_dense_gauge --> points (mean).
 
 caveats: >
   The paper prints no kinetics, no permeances and no definition of conversion, sweep ratio,
   residence time or of its two equilibrium lines; every closure is a named assumption and the
-  missing ingredient may be in the thesis the paper cites. The page predicts no physical
-  reactor and claims no rate constant, permeance or layer property as the paper's. The paper's
+  missing ingredient may be in the papers the source names for its permeabilities and for the
+  kinetics in the catalytic membrane reactor without a packed bed (Champagnie et al., 1990, Chem.
+  Eng. Sci. 45, 1443, and 1992, J. Catal.) or in the thesis (Champagnie, 1991); it says that the
+  kinetics of the packed-bed reactor are beyond its scope. None was read for this page. The page predicts no physical
+  reactor and claims no rate constant, permeance or layer porosity as the paper's. The paper's
   eq. 1 carries a reaction in the wall of a Pt-impregnated tube; the page drops it (A6) and leaves
   Pi and Da free. Energy balances, the pressure drop, reaction inside the membrane and any steam
   reforming model are not covered; the
