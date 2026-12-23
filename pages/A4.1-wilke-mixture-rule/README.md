@@ -201,7 +201,8 @@ against a 0.38 % <!-- claim: eq23_exIII_round_bound --> bound. The last digit of
 `N_A` is ambiguous on the scan: read as 8 here, it may be a 3, and then the miss is
 +7.3 % <!-- claim: eq23_exIII_resid_alt_reading -->. Over both readings the best
 change of one digit still leaves 0.54 % <!-- claim: eq23_exIII_best_one_digit_resid -->,
-so no single misprint is identified.
+outside the rounding but inside the 1 % that the other pairs meet, so a single misprint
+is possible but not shown.
 
 ## The paper's own accuracy claim for Method 2
 
@@ -263,9 +264,9 @@ quoted and is not tested.
 
 `A4.2` compares scalar effective diffusivities with Maxwell-Stefan from Krishna
 & Wesselingh (1997) on the Duncan-Toor two-bulb measurements; it shares no
-dataset, no solver and no number with this page. `A4.9` tests scalar laws on the
-original measurements and finds, as here, that the errors belong to Wilke's
-diffusivities, not to the scalar form. `A4.3`, `A4.4` and `H1.9` are the rest of
+dataset, no solver and no number with this page. `A4.9` compares
+Maxwell-Stefan with a Fick law using Wilke's diffusivities on the original
+measurements. `A4.3`, `A4.4` and `H1.9` are the rest of
 the multicomponent-diffusion cluster.
 
 ## Corrections

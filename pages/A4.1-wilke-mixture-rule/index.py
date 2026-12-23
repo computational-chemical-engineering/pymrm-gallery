@@ -73,7 +73,10 @@
 # second cell tests the cause. Wilke took the mean film composition as "the first
 # possible explanation", tested it on Example IV and rejected it: the method "does
 # not completely account for the effects of simultaneous diffusion of various
-# components" (journal pp. 98 and 99). The page evaluates the rule at the local
+# components" (journal pp. 98 and 99). On p. 100 he still writes that "if the
+# diffusion coefficient did not change across the film Method 1 would be valid";
+# Examples II and III, whose two ends are nearly equal in composition, contradict
+# that: the rule misses their smaller flux by about 30 %. The page evaluates the rule at the local
 # composition in all eight films, so that nothing is frozen, and reaches the same
 # verdict; and it shows that Method 2, written out, is the Stefan-Maxwell
 # effective diffusivity with the flux ratios kept, at the unchanged mean
@@ -298,7 +301,7 @@ print("numpy", np.__version__, "| pymrm", pymrm.__version__)
 # in Equations (27)-(29)."* Example VIII takes that branch.
 #
 # Wilke offers the effective composition "only in a qualitative sense with no
-# pretense of rigor" (p. 100). Written out, it is exact physics. Inserting
+# pretense of rigor" (p. 100). Written out, its coefficient is exact at one composition. Inserting
 # $y'_{AB}$ and $\phi_{AB}$ gives $(p_f)_{AB} = P\,(y'_B - y'_A N_B/N_A)$, so
 # eq. (26), before any negative factor is set to zero, is
 #
@@ -1428,7 +1431,7 @@ print(f"  Example III's p_C moves by {abs(BASE.loc['III', 'p2_C'] - BASE.loc['II
 print(f"  The last digit of its N_A is ambiguous on the scan. Read as {III_NA_ALT} the pair misses by "
       f"{S0['eq23_exIII_resid_alt_reading']:+.1%}. Over both\n  readings, the best change of one "
       f"digit in N_A or N_B leaves {S0['eq23_exIII_best_one_digit_resid']:.2%}, still outside "
-      "round_bound, so no\n  single misprint is identified.")
+      "round_bound\n  but inside the 1 % that the other pairs meet: a single misprint is possible, not shown.")
 
 _, y1I, y2I, DABI, DACI, DBCI = unpack("I")
 rI = E23[(E23.example == "I") & (E23.m3_set == 3)].iloc[0]
@@ -1822,21 +1825,22 @@ print(f"claims no row fails: {missing if missing else 'none'}")
 # diffusivities, not to the scalar form. For each minority flux of Examples IV to
 # VIII some constant $D_i$ returns the exact value (last table of the cause cell),
 # but for most of them the rule does not give it at any composition in the film,
-# and it is known only once the flux is. Page `A4.9` finds the same on measurements: constant diffusivities
-# fitted to its runs describe them, Wilke's do so less well. One limit does belong
-# to the form: when every species carries its own scalar law with its own $D_i$, the
+# and it is known only once the flux is. One limit does belong to the form: when every species carries its own scalar law with its own $D_i$, the
 # diffusive fluxes do not in general sum to zero, so one species has to be taken by
-# difference or a correction flux added (`A4.2`, `A4.9`). In the films here the
+# difference or a correction flux added (`A4.2` takes one species by difference). In the films here the
 # stagnant species is the one without a law.
 #
 # **The cheap fix is to keep the flux ratios.** Use
 # $D_i = (N_i - y_i N_t)\big/\sum_{j\neq i}(N_i y_j - y_i N_j)/D_{ij}$ at the mean
 # composition (`ms_effective`) and update it on the fluxes, starting from the
-# Method-1 pair (`flux_ratio_iteration`); the cause cell runs this on all eight
-# examples. Start there: without Wilke's clip the coupled equations also have
-# roots with one flux near zero (seen in Examples II and III), and a Newton solve
-# from elsewhere can end on one. Another film composition in Wilke's rule does not
-# help for most of the minority fluxes (cause cell).
+# Method-1 pair (`flux_ratio_iteration`). It converges on all eight examples, but it
+# is not general: when both moving gases are present at both ends the iteration often
+# stops without a root, and this $D_i$ can be negative or infinite (Taylor and
+# Krishna, p. 126). With constant binaries and one stagnant gas use `exact_solve`
+# instead; it needs no effective diffusivity. Do not start a Newton solve of eq. (14)
+# near a zero flux: for a gas present at both ends (Examples II and III) a flux of
+# exactly zero solves eq. (14) with any $D_i$. Another film composition in Wilke's
+# rule does not help for most of the minority fluxes (cause cell).
 #
 # **Reusing the code.**
 #
