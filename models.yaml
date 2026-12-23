@@ -5499,7 +5499,8 @@ models:
       difference between Table 2 and Fig. 10 of the paper (it can for points 1 to 4 of the table, but not
       uniquely), and shows how evaporation limits the release through one number, 9 Pv/(p - Pv).
     section: D
-    status: planned
+    status: published
+    page: pages/D3.13-geisselbrecht-lohc-evaporation/
     tier: T1
     priority: P2
     structures: [S2, S3]

@@ -5,7 +5,7 @@ Perhydro-dibenzyltoluene releases hydrogen over a platinum catalyst while part o
 - **Structures:** `S2` (axial flow with reaction), `S3` (coupled phases)
 - **Reference:** M. Geißelbrecht, R. Benker, A. Seidel and P. Preuster, Energy Technology 12, 2300813 (2024), doi `10.1002/ente.202300813`. Vapour pressures, activity coefficients, equilibrium correlation and density are cited by the paper without values; their sources were not consulted. The relation, its limit and the comparison of the two rules are the page's own derivations.
 - **Data:** Tables 1 and 2 (transcribed), Figs. 4, 5 and 9 (VECTOR READ), Fig. 10 (DIGITISED from a raster), check values from a separate script. Table 2 and Fig. 10 are output of the paper's model; the measured flows are in Fig. 9. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
