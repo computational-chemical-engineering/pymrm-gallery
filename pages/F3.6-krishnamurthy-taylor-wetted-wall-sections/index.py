@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Rate-based sections of a ternary wetted-wall column (Krishnamurthy and Taylor 1985)"
-# description: "Distillation of benzene, toluene and ethylbenzene in a wetted-wall column at total reflux: with one average diffusivity for all pairs the computed benzene fraction at the top of a 0.6 m segment is 0.0017 lower, where the segment raises it by 0.049."
+# description: "Distillation of benzene, toluene and ethylbenzene in a wetted-wall column at total reflux: with the arithmetic mean diffusivity for all pairs, instead of one diffusivity per pair, the computed benzene fraction at the top of a 0.6 m segment is 0.0017 lower, where the segment raises it by 0.049."
 # categories: [sec:F, struct:S7, struct:S9, tier:T1, data:tier6]
 # date: 2026-12-21
 # ---
@@ -36,7 +36,7 @@
 # wetted-wall column printed by Taylor and Krishna (1993) and keeps the properties constant. The
 # result does not carry over to every mixture: in the same paper one average diffusivity does
 # clearly worse for acetone, methanol and water, and the authors warn that profiles at total reflux
-# are not the best test.
+# are not the best way to test this.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -322,8 +322,8 @@ show(f"With the book's diameter, {claims['c1_n_within_corners']} of {n_out} prin
 # the raw Maxwell-Stefan film and against the pymrm finite-volume film. The explicit methods of
 # Part II's category 3 (Krishna 1979; Taylor and Smith 1982, cited, not consulted) are not computed
 # here: the statement is tested for the two methods of category 2 and the book's route. The
-# agreement is expected: Taylor and Krishna write that the approaches of Toor, Stewart and Prober and
-# of Krishna and Standart "almost always give virtually identical results" (p. 215), and set the
+# agreement is expected: Taylor and Krishna write that in their experience the approaches of Toor, Stewart and Prober and
+# of Krishna and Standart "almost always give virtually identical results" (p. 215), adding that Young and Stewart (1986) might disagree, and set the
 # linearized and the exact route on this very example as Exercises 8.45 and 8.46 (p. 493).
 
 # %%
@@ -690,7 +690,7 @@ show(f"The printed benzene fraction lies {DIST['R1']:.4f} from the R1 read at 30
      f"{G_PRED[0]:+.4f} (benzene) and {G_PRED[1]:+.4f} (toluene), {claims['c12_n_within_pred']} of 2 "
      f"within the read error {U_DIFF:.4f}; readings A ({G_RD['A'][0]:+.4f}, {G_RD['A'][1]:+.4f}) "
      f"and L ({G_RD['L'][0]:+.4f}, {G_RD['L'][1]:+.4f}) also meet this read-error test. So does the equal-diffusivity column under reading B "
-     f"({G_EQ[0]:+.4f}, {G_EQ[1]:+.4f}): Fig. 3 cannot tell the two models apart. Against the digitised measured increments the model differs by "
+     f"({G_EQ[0]:+.4f}, {G_EQ[1]:+.4f}): under this reading the R1 increments of Fig. 3 cannot tell the two models apart. Against the digitised measured increments the model differs by "
      f"{G_MEAS[0]:+.4f} and {G_MEAS[1]:+.4f}, and Krishnamurthy and Taylor's own predicted curve "
      f"by {KT_PM[0]:+.4f} and {KT_PM[1]:+.4f}: {claims['c12_n_outside_meas']} of {OUT_MEAS.size} lie "
      f"outside the read error (the model by "
@@ -913,8 +913,13 @@ print(f"{sum(c for *_, c in BROKEN)} of {len(BROKEN)} row-claim pairs caught; C1
 #   values and stops the notebook. For a film of known thickness $\ell$ pass $c_t D_{ik}/\ell$ as `K`
 #   to `M.flux_ks`, with `np.inf` on the diagonal. A nonzero total flux requires the $N_t \bar y$ term
 #   and a closure for $N_t$.
-# - One diffusivity or three for your mixture: `S.eqd_gap(q)["maxabs"]` is the largest gap on the
-#   0.6 m segment, with volatilities from the bulk and interface compositions in `q`.
+# - One diffusivity or three for your mixture: `S.eqd_gap(q)["maxabs"]` is the largest gap for the
+#   arithmetic mean on the 0.6 m segment at total reflux, with volatilities from the bulk and interface
+#   compositions in `q`. It depends on the height: for another one compare `M.Column(q, zt=...)` with
+#   `M.Column(q, K=S.k_equal(q), zt=...)`. For a design a small gap is not enough: Part II (p. 464)
+#   prefers a comparison of product compositions or of numbers of stages.
+# - If a call stops with "fixed point did not converge", the default tolerance of 2e-15 is usually below
+#   round-off: pass `ks_kw={"tol": 1e-12}` to `M.Column` or `S.point_fluxes`, or `tol=1e-12` to `M.flux_ks`.
 # - Another column at total reflux: `M.Column(q, K=..., alpha=..., ystart=..., z0=..., zt=...)` takes the
 #   binary coefficients, the volatilities, the start and the heights of bottom and top; flow and
 #   perimeter follow from `G`, `d`, `rho` and `ct`. `sections_pymrm(n, "A")` and `ode()` both run to
