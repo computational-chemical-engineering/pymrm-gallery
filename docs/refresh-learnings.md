@@ -594,3 +594,5 @@ rows and lists any that pymrm already cites as `(gl N)` while they are still ope
 | 567 | 2026-12-23 | `J3.32` | When a drawn derivative differs from the model at a boundary, difference the paper's own profile on its own grid before looking for a physical cause. |
 | 568 | 2026-12-23 | `B1.13` | An intensive measure (rate per amount of catalyst) that is equal for two designs says nothing until the amounts are compared: print both amounts beside it. |
 | 569 | 2026-12-23 | `B1.13` | A quoted number belongs to the section it is printed in: the 2 % and 10 % of p. 815 had moved to the wrong diffusion law when two sentences were joined. |
+| 570 | 2026-12-23 | `B2.4` | "Cannot be told apart" needs the measuring error, the number and spacing of the points and the list of what is free; each of the three changed the verdict here. |
+| 571 | 2026-12-23 | `B2.4` | An upper bound for one test is no bound for another question: a fit of the full family was rejected more often than the bound for the nearest single curve allowed. |

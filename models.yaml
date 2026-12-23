@@ -3762,7 +3762,8 @@ models:
       as much as a second open end does; the constants printed there give 1.45. All of this is calculated; the papers print no
       measured activity.
     section: B
-    status: planned
+    status: published
+    page: pages/B2.4-beeckman-froment-pore-blockage/
     tier: T2
     priority: P3
     structures: [S3, S1]
@@ -3815,7 +3816,7 @@ models:
       container: "Chemical Papers 41(3), 375-393"
     pymrm_api: [construct_grad, construct_div, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 4, method: digitised, status: complete}
-    related: [B1.1, B2.2, B2.3, B3.1]
+    related: [B1.1, B2.2, B2.3, B3.1, B2.4]
 
   - id: B3.2
     slug: grain-model

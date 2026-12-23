@@ -5,7 +5,7 @@ Beeckman and Froment derive the loss of activity by coke from the pores: sites a
 - **Structures:** `S3` (diffusion and reaction in the pore), `S1` (coke that builds up in time)
 - **Reference:** J. W. Beeckman and G. F. Froment, Ind. Eng. Chem. Fundam. 18(3), 245-256 (1979), doi `10.1021/i160071a009`; diffusion from the same authors, Ind. Eng. Chem. Fundam. 21(3), 243-250 (1982), doi `10.1021/i100007a009`; also read: Chem. Eng. Sci. 35(4), 805-815 (1980), doi `10.1016/0009-2509(80)85064-0`.
 - **Data:** Tables I and II as printed; Figs. 5 and 6 (1979) and Figs. 2 and 3 (1982), DIGITISED calculated curves and simulated points (tier 6); no measurement; independent check values. Each file has a provenance sidecar.
-- **Status:** planned in `models.yaml` (set to published at publication)
+- **Status:** published in `models.yaml`
 - **Runtime:** see `meta.yaml` `runtime_seconds`
 
 ## Finding
