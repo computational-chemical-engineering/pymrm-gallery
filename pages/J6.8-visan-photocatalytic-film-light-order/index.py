@@ -31,21 +31,23 @@
 # order in light too; this page computes how far, for a rate proportional to the light and to the reactant
 # concentration. Diffusion inside a film lit from the liquid side takes the order from 1 down to 1/2, the same square
 # root, and stops there. With a laminar liquid channel 100 µm high above the film it does not stop: the order falls
-# from about 3/4 to below 1/3 within one decade of light and goes on towards zero. Over that decade the rate stays
-# within 9 % of a power law with an exponent close to 1/2, so scattered data need a wider range of light to show the
+# from about 3/4 to below 1/3 within one decade of light and goes on towards zero. Over that decade the rate
+# constant calculated from the conversion stays within 9 % of a power law with an exponent close to 1/2, so scattered data need a wider range of light to show the
 # difference.**
 #
 # The *order in light intensity* is the slope of ln(rate) against ln(intensity): 1 when the rate is
-# proportional to the light, 1/2 when it follows its square root, 0 when more light changes nothing.
+# proportional to the light, 1/2 when it follows its square root, 0 when more light changes nothing. For the channel
+# with a first-order rate, the rate is here the rate constant that follows from the conversion, $-\ln(1-\text{conversion})$.
 #
 # **Conditions of these numbers.** The intrinsic order is 1. The channel is 100 µm high with one coated wall, the
 # light decays by a factor e over 1 µm in the porous layer (its *decay length*), the layer is 0.3 to 10 decay lengths
 # thick and lit from either side, the effective diffusivity of the layer is 0.045 to 0.55 of that in the liquid, and
 # $D x/(\bar u H^2)$ is 0.01 to 1. The decade is centred on the intensity at which the order is 1/2. When the reactant saturates the
 # catalyst the fall is steeper in the cases of section R5 (adsorption constant times feed concentration of 1 and 10), and
-# the 9 % does not hold: at 10 the best power law misses the channel rate computed there by more. Nothing here is measured: the paper prints equations
+# the 9 % does not hold in the one channel case computed there at 10. Nothing here is measured: the paper prints equations
 # and no kinetic data. An order between 1/2 and 1 also follows from recombination alone when traps or doping
-# take part, so such an order is no proof of diffusion (section R6). For a thick layer lit through its support the order
+# take part, so such an order is no proof of diffusion (section R6). A film lit through its support can take the order
+# below 1/2 without any liquid above it, and returns to 1/2 at high light (section R2). For a thick layer lit through its support the order
 # can rise again for a while beyond the decade before it goes to zero (section R3).
 
 # %%
@@ -114,7 +116,7 @@ def say(text, **v):
 # electron-hole recombination and photocatalytic reactions", an assumption that they find "unreliable" at
 # quantum efficiencies of "less than 1%". (The sentence does not name the assumption; the page reads it as that competition.) For
 # the rate that they take from Nielsen et al., proportional to the product of holes and electrons (Eqs. 1 to 3), the order
-# is 1; Nielsen et al. also allow a constant order below 1, as a property of the material (p. 5350). For the orders found
+# is 1; Nielsen et al. also allow a constant order below 1, as a property of the material (pp. 5350 and 5351). For the orders found
 # in the literature Visan et al. give "another possible explanation": at high intensity the reaction is fast and diffusion
 # prevails (p. 5351). They support it with another paper of their group, not consulted here, in which the order remains 1
 # over a wide range of light once transport is modelled. From Nielsen et al. they report an apparent order that falls to an asymptotic value as the catalyst gets thicker.
@@ -323,10 +325,11 @@ say("Outside these ranges the fall is gentler. A channel ten times shorter ($X$ 
     a=B["short_low"], b=B["short_high"], c=B["slow_low"], d=B["slow_high"])
 _h = M.height_for_a_third()
 _, _L, _side = M.highest_upper_end(_h)
+assert 62 < _h < 63
 say("A lower channel has a thinner liquid film. At $X$ = 0.01 and $D_{eff}/D$ = 0.045, where the scan has its highest upper-end orders, and at a decay length of 1 µm, "
     "the statement \"below 1/3\" holds for all thicknesses from 0.3 to 10 decay lengths down to a channel height of <<h:.0f>> µm (hardest case: about <<L:.1f>> decay lengths, <<s>>). "
     "At 100 µm the upper-end order stays at most <<t:.3f>> for all thicknesses from 0.3 to 10 decay lengths, computed with the same search (<<n:d>> thicknesses, both lit sides).",
-    h=np.ceil(_h), L=_L, s=dict(support="lit through the support", liquid="lit from the liquid")[_side], t=np.ceil(1e3 * M.highest_upper_end(C0.H)[0]) / 1e3, n=len(M.HEIGHT_L))
+    h=np.ceil(_h), L=_L, s=dict(support="lit through the support", liquid="lit from the liquid")[_side], t=np.ceil(1e3 * B["high_any_L"]) / 1e3, n=len(M.HEIGHT_L))
 _short = M.scan_cases(C0.H, decay=1 / 23)          # 0.023 1/nm, in micrometres
 _v = lambda k, m: [r[k][m] for r in _short]
 _lo, _hi, _one, _two_ = _v("one", "low"), _v("one", "high"), _v("one", "misfit"), _v("two", "misfit")
@@ -406,8 +409,8 @@ plt.show()
 say("**Saturation makes the fall steeper.** In the channel the order drops over the decade from <<a0:.3f>> to <<b0:.3f>> for a first-order rate, from <<a1:.3f>> to <<b1:.3f>> at $K$ = 1 and from <<a2:.3f>> to <<b2:.3f>> at $K$ = 10. "
     "The layer below a film shows the same trend at both diffusivity ratios. Only $K$ changes between the rows; the light of order 1/2 moves with it.",
     a0=B["ch_low_0"], b0=B["ch_high_0"], a1=B["ch_low_1"], b1=B["ch_high_1"], a2=B["ch_low_2"], b2=B["ch_high_2"])
-say("It also spoils the power law. At $K$ = 10 the best power law misses the channel rate from the conversion by <<m:.0f>> % over the decade, more than the 9 % that holds for a first-order rate.",
-    m=100 * B["sat_misfit"])
+say("It also spoils the power law. At $K$ = 10 the best power law misses the channel rate from the conversion by <<m:.0f>> % over the decade, against <<m0:.0f>> % for a first-order rate in the same case. (The 9 % of the opening is for the rate constant.)",
+    m=100 * B["sat_misfit"], m0=100 * B["sat_misfit_0"])
 say("The other side of this is that an order near 1 proves little. In the layer-and-film model with $D_{eff}/D$ = 0.45, the rate at an order of 0.9 is <<p0:.0f>> % of the largest rate the film can supply for first order, "
     "and <<p1:.0f>> % at $K$ = 10. With $D_{eff}/D$ = 0.045 these are <<q0:.0f>> % and <<q1:.0f>> %.",
     p0=100 * B["f_t1_share_0"], p1=100 * B["f_t1_share_10"], q0=100 * B["f_t10_share_0"], q1=100 * B["f_t10_share_10"])
@@ -526,6 +529,8 @@ SPEC = [  # (name, kind, options)
     ("width_min", "value", V(1e-5)), ("width_max", "value", V(1e-5)), ("width40_min", "value", V(1e-5)), ("width40_max", "value", V(1e-5)),
     ("short_low", "value", V(1e-5)), ("short_high", "value", V(1e-5)), ("slow_low", "value", V(1e-5)), ("slow_high", "value", V(1e-5)),
     ("far_end_max", "value", V(1e-4)), ("far_dip", "value", V(1e-5)), ("far_top", "value", V(1e-5)),
+    ("far_return_max", "value", V(1e-5)),
+    ("high_any_L", "bound", dict(max=1 / 3, basis=CH, note="highest upper-end order at 100 um over 0.3 to 10 decay lengths, both lit sides")),
     ("far_rises_liquid", "exact", dict(note="of 60 cases lit from the liquid, order rises somewhere")),
     ("far_rises_support", "exact", dict(note="of 60 cases lit through the support")),
     ("c11_K_gap", "bound", dict(max=2e-6, basis="tolerance", note="two routes, 24 cases lit from the liquid, extrapolated")),
@@ -550,7 +555,7 @@ SPEC = [  # (name, kind, options)
     ("c14_max_value", "value", V(1e-6)), ("c14_even", "value", V(1e-6)),
     ("c14b", "bound", dict(min=0.6, basis=CH, note="half of the losses first order in holes")),
     ("c14b_value", "value", V(1e-6)), ("third_order", "value", V(1e-6)),
-    ("sat_misfit", "value", V(1e-3)),
+    ("sat_misfit", "value", V(1e-3)), ("sat_misfit_0", "value", V(1e-3)),
     ("c16_t10_low_rises", "exact", dict(margin=B["c16_t10_margin"], min_margin=0.005, note="of 2 steps in K, layer and film, Deff/D 0.045")),
     ("c16_t10_high_falls", "exact", dict(margin=B["c16_t10_margin"], min_margin=0.005, note="of 2 steps in K")),
     ("c16_t1_low_rises", "exact", dict(margin=B["c16_t1_margin"], min_margin=0.005, note="of 2 steps in K, Deff/D 0.45")),

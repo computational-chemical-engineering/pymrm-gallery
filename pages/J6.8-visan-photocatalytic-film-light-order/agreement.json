@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -317,6 +317,18 @@
       "value": 0.25111568757145536,
       "rtol": 1e-05
     },
+    "far_return_max": {
+      "kind": "value",
+      "value": 0.251115352744347,
+      "rtol": 1e-05
+    },
+    "high_any_L": {
+      "kind": "bound",
+      "value": 0.31310383932588337,
+      "max": 0.3333333333333333,
+      "basis": "chosen",
+      "note": "highest upper-end order at 100 um over 0.3 to 10 decay lengths, both lit sides"
+    },
     "far_rises_liquid": {
       "kind": "exact",
       "value": 0,
@@ -506,6 +518,11 @@
       "value": 0.13343460263599913,
       "rtol": 0.001
     },
+    "sat_misfit_0": {
+      "kind": "value",
+      "value": 0.0693293334307279,
+      "rtol": 0.001
+    },
     "c16_t10_low_rises": {
       "kind": "exact",
       "value": 2,
@@ -681,6 +698,9 @@
     "far_top": [
       "channel height 30 um"
     ],
+    "far_return_max": [
+      "channel height 30 um"
+    ],
     "far_rises_liquid": [
       "light through the support where the page says from the liquid"
     ],
@@ -801,6 +821,9 @@
     "slow_high": [
       "channel height 30 um"
     ],
+    "high_any_L": [
+      "channel height 30 um"
+    ],
     "c11_K_gap": [
       "pymrm only: light at the lit face of each cell",
       "pymrm only: flux condition without Deff/D"
@@ -854,6 +877,10 @@
     "sat_misfit": [
       "pymrm only: flux condition without Deff/D, K = 1",
       "K = 0 in all three saturation cases",
+      "K = 1 in all three saturation cases"
+    ],
+    "sat_misfit_0": [
+      "pymrm only: flux condition without Deff/D, K = 1",
       "K = 1 in all three saturation cases"
     ],
     "c17_gap": [

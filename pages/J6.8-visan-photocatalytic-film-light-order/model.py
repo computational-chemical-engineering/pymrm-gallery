@@ -715,7 +715,8 @@ def study_outside(c):
     """The same scan outside the ranges of the message: a shorter channel, a slower layer."""
     a, b = scan_cases(c.H, Xs=(0.001,), decades=c.decades[:1]), scan_cases(c.H, ratios=(0.01,), decades=c.decades[:1])
     return dict(short_low=min(r["one"]["low"] for r in a), short_high=max(r["one"]["high"] for r in a),
-                slow_low=min(r["one"]["low"] for r in b), slow_high=max(r["one"]["high"] for r in b))
+                slow_low=min(r["one"]["low"] for r in b), slow_high=max(r["one"]["high"] for r in b),
+                high_any_L=highest_upper_end(c.H)[0])
 
 
 ROUTE_CASES = [(s, r, L, X, Lam) for s, r, L in (("liquid", 0.045, 5.0), ("liquid", 0.45, 5.0), ("support", 0.045, 3.0))
@@ -844,10 +845,11 @@ def channel_misfit(K, n, light_rule="mean", flux_ratio=True):
 
 def study_channel_saturation(c):
     """Decade orders in the channel with a saturating rate, two routes, each extrapolated from two grids."""
+    miss = {K: channel_misfit(K, c.grids[0], c.light_rule, c.flux_ratio) for K in {c.saturation[0], c.saturation[-1]}}
     A = np.array([march_decade(K, c.grids[:2], c.light_rule, c.flux_ratio)[:2] for K in c.saturation])
     B = np.array([lines_decade(K) for K in c.saturation])
     out = dict(ch=A, ch_lines=B, c17_gap=float(np.max(np.abs(A - B))),
-               sat_misfit=channel_misfit(c.saturation[-1], c.grids[0], c.light_rule, c.flux_ratio))
+               sat_misfit=miss[c.saturation[-1]], sat_misfit_0=miss[c.saturation[0]])
     if len(A) == 3:
         out.update(c16_ch_low_rises=int(np.sum(np.diff(A[:, 0]) > 0)), c16_ch_high_falls=int(np.sum(np.diff(A[:, 1]) < 0)),
                    c16_ch_margin=float(np.min(np.abs(np.diff(A, axis=0)))),
