@@ -26,17 +26,15 @@
 #
 # **Catalog ID:** `H1.7` · **Structures:** `S3` (1-D steady transport) · **Tier:** T0
 #
-# **Figure 5 of Wijmans and Baker (1995) supports the solution-diffusion model
-# through its two flux panels, not through its rejection panel. For one commercial
-# reverse osmosis membrane fed with 3.5 % sodium chloride, over a 1.56-fold range of
-# pressure, the water flux is a straight line in pressure and the salt permeability
-# rises by only 2.4 %, where a salt leak carried by the water would make it 2.22
-# times larger. The rejection follows from the two fluxes by a mass balance and
-# rises by only 0.31 percentage points between the markers, about 4 pixels on the
-# printed figure, so its markers test nothing further. The water-flux line meets
-# the pressure axis at 322 ± 4 psi, 28 psi below the osmotic pressure in the caption,
-# and a salt film on the feed side does not explain that, because the salt flux
-# would have shown it.**
+# **In Figure 5 of Wijmans and Baker (1995) the evidence for the solution-diffusion
+# model is the salt flux, not the salt rejection. Over a 1.56-fold range of pressure
+# the salt permeability of this commercial reverse osmosis membrane rises by only
+# 2.4 %, where salt carried along by the water would make it 2.22 times larger. The
+# rejection follows from the two fluxes by a mass balance and should rise by only
+# 0.31 percentage points between the markers, too little to see on the printed
+# figure. The water flux extrapolates to zero at 322 psi, 28 psi below the osmotic
+# pressure the paper gives for sea water (p = 0.02), and a salt film on the feed side
+# does not explain that, because the salt flux would have shown it.**
 #
 # A dense membrane has no pores. Everything that crosses it dissolves in the
 # polymer at one face, diffuses down a concentration gradient, and leaves
@@ -47,7 +45,7 @@
 # pressure does its work entirely by lowering the *activity* of the permeate face.
 #
 # That single assumption produces the two equations reverse osmosis is designed
-# with. The third panel of the paper's figure, the rejection, follows from the two
+# with. The lower panel of the paper's figure, the rejection, follows from the two
 # fluxes by a mass balance.
 
 # %%
@@ -102,9 +100,9 @@ claims = Claims(PAGE.split("-")[0])
 # pure diffusion.
 #
 # At reverse osmosis pressures both give a water flux proportional to the net
-# pressure, so a water flux alone cannot separate them there. (At large
-# $v_i\Delta p/RT$, or in swollen rubbers, the solution-diffusion flux levels off,
-# Eq. 35, and the paper uses that as evidence in its Figure 11.) In reverse osmosis
+# pressure, so a water flux alone cannot separate them there. (Eq. 35 levels off
+# at large $v_i\Delta p/RT$. In rubbers swollen by an organic solvent the flux levels off
+# already below 400 psi, and the paper uses that as evidence in its Figure 11.) In reverse osmosis
 # what separates them is the behaviour of a *second*
 # component. Under solution diffusion, salt diffuses down its own concentration
 # gradient, which barely changes with applied pressure, so **salt flux is
@@ -146,7 +144,8 @@ claims = Claims(PAGE.split("-")[0])
 # $$
 #
 # and the rejection coefficient is defined (**Eq. 42**) as
-# $\mathcal{R} = (1-c_{j\ell}/c_{j_o})\times100\,\%$.
+# $\mathcal{R} = (1-c_{j\ell}/c_{j_o})\times100\,\%$ (printed as
+# $(1-c_{j\ell})/c_{j_o}$, a misprint).
 #
 # **The point that makes this page worth writing.** $A$ can be fitted to the water
 # flux alone. $B$ can be fitted to the salt flux alone. Rejection is then *not
@@ -157,7 +156,7 @@ claims = Claims(PAGE.split("-")[0])
 # \mathcal{R} = \frac{A(\Delta p - \Delta\pi)}{A(\Delta p - \Delta\pi) + B}.
 # $$
 #
-# So the third panel of Figure 5 is a prediction from the first two. It is no
+# So the lower panel of Figure 5 is a prediction from the two fluxes of the upper one. It is no
 # independent test of the mechanism, though: $c_{j\ell}=J_j/J_v$ is a mass balance
 # that any membrane model obeys, and the paper itself explains the rise of the
 # rejection by the two fluxes. What tests solution-diffusion is that $J_j$ does not
@@ -175,15 +174,17 @@ claims = Claims(PAGE.split("-")[0])
 # |---|---|---|
 # | Feed | 3.5 % NaCl, 35 g/L | caption |
 # | Membrane | FilmTec FT30 | caption |
-# | Osmotic pressure | ~350 psi, stated for sea water, not for this feed | caption |
+# | Osmotic pressure | ~350 psi, stated as that of sea water; the feed is called a model seawater solution | caption |
+# | Osmotic coefficient of NaCl | 0.92, a chosen value (a standard one for about 0.6 mol/kg), used only for the osmotic pressure of the feed | not from the paper |
 # | Molar volume of water | 18 cm³/mol | the paper's own estimate of the exponent, below Eq. 35 |
-# | Temperature | 25 °C, assumed; used only for the size of that exponent | not given |
+# | Temperature | 25 °C, assumed; used for the size of that exponent and for the osmotic pressure of the feed | not given |
+# | Water-flux line drawn in the figure, at zero flux | about 330 psi | read here by a fit to the printed line, to within the pressure reading error of the sidecar (about 12 psi) |
 # | Drawn rejection curve at 400 psi | 89.3 % | read here on the printed curve at 600 dpi, to about 1 percentage point |
 # | Salt diffusivity in water | 1.5 × 10⁻⁹ m²/s | standard, used only for the film model |
 # | Intrinsic rejection in the film model | 0.994 | the model's own prediction at the lowest pressure |
 # | Figure scale, rejection panel | 1310 px per 100 % at 600 dpi | the axis calibration in the data sidecar |
 # | Figure scale, water-flux axis | 1308 px per 30 L m⁻² h⁻¹ at 600 dpi | the axis calibration in the data sidecar |
-# | Printed line width | 6 px at 600 dpi | measured on the printed figure |
+# | Width of the printed frame line | 6 px at 600 dpi (the drawn curves are about 12 px) | measured on the printed figure |
 #
 # $A$ and $B$ are fitted here rather than taken from the paper, which quotes
 # neither.
@@ -193,6 +194,11 @@ C_FEED = 35.0          # g/L, 3.5 % NaCl (caption)
 PI_CAPTION = 350.0     # psi, osmotic pressure of sea water stated in the caption
 V_WATER = 18e-6        # m3/mol, molar volume of water (paper, below Eq. 35)
 T_ASSUMED = 298.15     # K; the paper gives no temperature
+PHI_NACL = 0.92        # osmotic coefficient of NaCl near 0.6 mol/kg: a CHOSEN value, not from the paper
+M_NACL = 58.44         # g/mol
+R_GAS = 8.314462618    # J/(mol K)
+P_READ_PSI = 12.0      # psi, reading error of the printed pressures (data sidecar)
+P_LINE_AXIS = 330.0    # psi: where the line drawn in the figure meets the axis, read on the printed figure
 PSI = 6894.757         # Pa
 P_CURVE, R_CURVE = 400.0, 89.3   # psi, %: one point read on the drawn rejection curve
 D_SALT = 1.5e-9        # m2/s, NaCl in water; film model only
@@ -222,7 +228,7 @@ GRIDS = (50, 100, 200, 400, 800)   # film refinement study
 # from the three series agree to 5 to 12 psi. On the fourth they spread over
 # 41 psi, and the review confirms that this is how the figure is printed. So
 # either the fourth experiment is plotted at different pressures in different
-# panels, or its salt point is a different run; nothing on the page decides
+# series, or its salt point is a different run; nothing on the page decides
 # which. The page fits each series at its own printed pressures, and a 12 psi
 # reading offset is one row of the defect table.
 #
@@ -510,7 +516,7 @@ print("3. The rejection prediction, and what the figure can say about it\n"
       "   -> the prediction is consistent with the figure to a line width, and the\n"
       "      figure's markers have essentially no power to test it.\n"
       f"   the drawn curve is lower: at {P_CURVE:.0f} psi it reads {R_CURVE:.1f} %, and A and B "
-      f"of the other\n   two panels give {RES['curve']:.1f} %, {RES['curve_gap']:.1f} pp more; "
+      f"of the\n   two fluxes give {RES['curve']:.1f} %, {RES['curve_gap']:.1f} pp more; "
       f"the lowest rejection marker is at {rej.p_psig.min():.0f} psi")
 
 # %% [markdown]
@@ -654,6 +660,22 @@ DELTA_95, DPI_SHIFT_95 = salt_limit(FIT, TREND + student_t.ppf(0.975, 2) * TREND
 GAP_T = (PI_CAPTION - FIT["dpi"]) / FIT["se_dpi"]
 GAP_P = 2.0 * student_t.sf(abs(GAP_T), df=2)
 DROP = intercept_drop(FIT)
+
+
+def feed_osmotic_psi(c_g_l=C_FEED, phi=PHI_NACL, T=T_ASSUMED):
+    """Osmotic pressure [psi] of a NaCl solution, van 't Hoff form: phi * 2 * c * R * T."""
+    return phi * 2.0 * (c_g_l / M_NACL * 1e3) * R_GAS * T / PSI
+
+
+def offset_gap_p(offset):
+    """Two-sided p of the intercept gap when the water-flux pressures are read ``offset`` psi high."""
+    fit = fit_membrane(water.assign(p_psig=water.p_psig + offset), salt)
+    return 2.0 * student_t.sf(abs((PI_CAPTION - fit["dpi"]) / fit["se_dpi"]), df=2)
+
+
+PI_FEED = feed_osmotic_psi()
+FEED_GAP = PI_FEED - FIT["dpi"]
+OFFSET_P = offset_gap_p(P_READ_PSI)
 print("4. Can concentration polarisation explain the intercept?\n"
       f"   assumed true osmotic pressure {PI_CAPTION:.0f} psi; A_true matched to the "
       "measured slope\n   " + "\n   ".join(rows) + "\n"
@@ -683,7 +705,12 @@ print("4. Can concentration polarisation explain the intercept?\n"
       f"   Terms the straight line leaves out lower the intercept by {DROP:.1f} psi: "
       f"{intercept_drop(FIT, permeate=False):.1f} psi for the exponential\n"
       f"   of Eq. 35 alone, {intercept_drop(FIT, exponential=False):.1f} psi for the osmotic "
-      "pressure of the permeate alone.")
+      "pressure of the permeate alone.\n\n"
+      f"   The feed, 35 g/L sodium chloride at {T_ASSUMED-273.15:.0f} C, van 't Hoff form with the chosen "
+      f"osmotic coefficient {PHI_NACL}:\n"
+      f"   {PI_FEED:.0f} psi, so the gap against the feed is {FEED_GAP:.0f} psi (against "
+      f"{PI_CAPTION - FIT['dpi']:.0f} psi for the caption).\n"
+      f"   Pressures read {P_READ_PSI:.0f} psi high move the p of the gap to {OFFSET_P:.2f}.")
 
 # %% [markdown]
 # **A weaker, secondary argument: the curvature.** The matched film bends the
@@ -760,7 +787,7 @@ claims.value("marker_gap_min_px", RES["gap_px_min"], rtol=1e-6)
 claims.value("marker_gap_max_px", RES["gap_px_max"], rtol=1e-6)
 claims.value("line_width_pp", RES["line_pp"], rtol=1e-9)
 claims.value("curve_model_400_pct", RES["curve"], rtol=1e-6,
-             note="Eq. 42 with A and B of the flux panels at 400 psi")
+             note="Eq. 42 with A and B of the two fluxes at 400 psi")
 claims.value("curve_gap_400_pp", RES["curve_gap"], rtol=1e-6,
              note="the same minus the drawn rejection curve")
 claims.value("film_err_n400", ERRS[GRIDS.index(400)], rtol=1e-3,
@@ -804,6 +831,11 @@ claims.value("curvature_gap_se_1pct_max", CURV_T_1PCT[1], rtol=1e-4)
 claims.value("intercept_gap_psi", PI_CAPTION - FIT["dpi"], rtol=1e-6)
 claims.value("intercept_gap_se", GAP_T, rtol=1e-6)
 claims.value("intercept_gap_p", GAP_P, rtol=1e-6)
+claims.value("feed_osmotic_psi", PI_FEED, rtol=1e-9, unit="psi",
+             note="van 't Hoff, 35 g/L NaCl, 25 C, chosen osmotic coefficient 0.92")
+claims.value("feed_gap_psi", FEED_GAP, rtol=1e-6, unit="psi")
+claims.value("intercept_gap_p_offset", OFFSET_P, rtol=1e-6,
+             note="p of the intercept gap with the pressures read 12 psi high")
 claims.value("intercept_drop_psi", DROP, rtol=1e-5,
              note="exponential of Eq. 35 and permeate osmotic pressure, 25 C assumed")
 claims.value("intercept_extrapolation_psi", FIT["p_w"].min() - FIT["dpi"], rtol=1e-6)
@@ -849,6 +881,9 @@ claims.says("2.3", "curvature_gap_se_1pct_max")
 claims.says("28", "intercept_gap_psi")
 claims.says("6.6", "intercept_gap_se")
 claims.says("0.02", "intercept_gap_p")
+claims.says("0.06", "intercept_gap_p_offset")
+claims.says("396", "feed_osmotic_psi")
+claims.says("74", "feed_gap_psi")
 claims.says("7", "intercept_drop_psi")
 claims.says("97.8", "curve_model_400_pct")
 claims.says("8.5", "curve_gap_400_pp")
@@ -975,6 +1010,13 @@ for m in ("delta_pi_se_psi", "intercept_gap_se", "intercept_gap_p"):
     brk(ROW, m, _c[m])
 brk(ROW, "delta_pi_se_mc_ratio", zero_flux_mc(_fit) / _fit["se_dpi"])
 
+# --- the osmotic pressure of the feed and the pressure reading error ------------------------------
+ROW = "osmotic coefficient 1 instead of 0.92"
+for m, v in (("feed_osmotic_psi", feed_osmotic_psi(phi=1.0)),
+             ("feed_gap_psi", feed_osmotic_psi(phi=1.0) - FIT["dpi"])):
+    brk(ROW, m, v)
+brk("pressure reading error 24 psi instead of 12", "intercept_gap_p_offset", offset_gap_p(2 * P_READ_PSI))
+
 # --- the small terms with a wrong molar volume -----------------------------------------------------
 brk("molar volume of water 36 cm3/mol", "intercept_drop_psi", intercept_drop(FIT, v=2 * V_WATER))
 
@@ -986,6 +1028,7 @@ for m in ("delta_pi_psi", "B_convective_ratio", "intercept_gap_psi", "intercept_
           "intercept_gap_p", "intercept_extrapolation_psi", "curve_model_400_pct",
           "curve_gap_400_pp"):
     brk(ROW, m, _c[m])
+brk(ROW, "feed_gap_psi", feed_osmotic_psi() - fit_membrane(_w, salt)["dpi"])
 _sp = spread(obs.assign(p_psig=np.where(obs.series == "water_flux", obs.p_psig + 12.0, obs.p_psig)))
 brk(ROW, "pressure_spread_first3_max_psi", _sp[:3].max())
 brk(ROW, "pressure_spread_first3_min_psi", _sp[:3].min())
@@ -1101,20 +1144,20 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 #
 # **The honest headline is a negative one, and it is the most useful thing here.**
 #
-# The third panel of Figure 5 looks like a validation of the solution-diffusion
+# The lower panel of Figure 5 looks like a validation of the solution-diffusion
 # model: its drawn curve climbs with pressure and flattens near 100 %. The four
 # markers do not show the climb, they all sit on the 100 % line, and the curve is
-# not Eq. 42 with the constants of the other two panels: at 400 psi it is drawn at
-# about 89 %, where those constants give 97.8 %, 8.5 percentage points more. No
+# not Eq. 42 with the constants of the two fluxes: at 400 psi it is drawn at
+# about 89 %, where those constants give 97.8 %, 8.5 percentage points more (the curve is read to about 1). No
 # marker supports the curve there. Closing the model over the pressures of the
 # markers predicts a rise of
 # **0.31 percentage points** across the measured range, about **4 pixels** on a
-# printed figure whose line is 6 pixels (0.46 percentage points) thick. The
+# printed figure whose frame line is 6 pixels (0.46 percentage points) thick. The
 # markers sit 0.30 to 0.54 percentage points above the prediction, 4 to 7 pixels,
 # about one line width, on circles that straddle the 100 % frame line. On this
 # axis a prediction anywhere within a line width of the markers looks the same.
 # *The agreement in that panel is not evidence.* The real content of Figure 5 is
-# in the first two panels, where the linear water flux and the nearly constant salt flux are
+# in the upper panel, where the linear water flux and the nearly constant salt flux are
 # each resolved over their full range: $B$ recovered point by point agrees to
 # 2.7 %, with a trend of 2.4 % (standard error 0.8 %, two degrees of freedom)
 # across the range, where a salt leak carried by the water would make it rise
@@ -1182,16 +1225,19 @@ fig.tight_layout(); plt.show()
 # numbers above are a sensitivity study, not a measurement. The intercept sits
 # 28 psi below the caption's stated osmotic pressure, 6.6 standard errors of the
 # fit (two-sided p = 0.02 with two degrees of freedom), and it is an extrapolation 279 psi beyond the
-# nearest point; a systematic offset of the pressure axis moves it one for one.
+# nearest point; a systematic offset of the pressure axis moves it one for one, and one of 12 psi, the reading error of the pressures, gives
+# p = 0.06.
 # Polarisation does not explain it: the salt data limit the film to a shift of
 # a fraction of a psi, unless the intrinsic $B$ falls with pressure in exact step with the
 # wall, which nothing here can exclude. Two small terms the straight line leaves
 # out, the exponential of Eq. 35 and the osmotic pressure of the permeate, together
 # explain about 7 psi; the rest stays open. The caption's "~350 psi" is a round
-# number for sea water, while the feed is a 3.5 % sodium chloride solution. At the
-# same salt mass sodium chloride gives more ions than sea salt, part of which is
-# magnesium and sulfate, so the osmotic pressure of the feed is higher and the gap
-# against it is larger than 28 psi. The intrinsic rejection used in the film solve is
+# number for sea water (the line drawn in the figure meets the axis at about 330 psi),
+# while the feed is a 3.5 % sodium chloride solution. At the same salt mass sodium
+# chloride gives more ions than sea salt, part of which is magnesium and sulfate, so
+# the osmotic pressure of the feed is higher: 396 psi for 35 g/L at 25 °C, from the
+# van 't Hoff form with the osmotic coefficient 0.92 taken as a chosen input (the paper
+# gives no temperature), which makes the gap 74 psi. The intrinsic rejection used in the film solve is
 # taken as 0.994 from the model itself, which makes that part mildly circular;
 # the wall ratio depends on it only through the small permeating fraction.
 

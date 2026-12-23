@@ -157,7 +157,7 @@
       "kind": "value",
       "value": 97.77430059865918,
       "rtol": 1e-06,
-      "note": "Eq. 42 with A and B of the flux panels at 400 psi"
+      "note": "Eq. 42 with A and B of the two fluxes at 400 psi"
     },
     "curve_gap_400_pp": {
       "kind": "value",
@@ -341,6 +341,25 @@
       "value": 0.022395322840504384,
       "rtol": 1e-06
     },
+    "feed_osmotic_psi": {
+      "kind": "value",
+      "value": 396.21023888035245,
+      "rtol": 1e-09,
+      "unit": "psi",
+      "note": "van 't Hoff, 35 g/L NaCl, 25 C, chosen osmotic coefficient 0.92"
+    },
+    "feed_gap_psi": {
+      "kind": "value",
+      "value": 74.40537527068926,
+      "rtol": 1e-06,
+      "unit": "psi"
+    },
+    "intercept_gap_p_offset": {
+      "kind": "value",
+      "value": 0.06360266431857776,
+      "rtol": 1e-06,
+      "note": "p of the intercept gap with the pressures read 12 psi high"
+    },
     "intercept_drop_psi": {
       "kind": "value",
       "value": 7.182464611815533,
@@ -474,6 +493,15 @@
     "intercept_gap_p": [
       "0.02"
     ],
+    "intercept_gap_p_offset": [
+      "0.06"
+    ],
+    "feed_osmotic_psi": [
+      "396"
+    ],
+    "feed_gap_psi": [
+      "74"
+    ],
     "intercept_drop_psi": [
       "7"
     ],
@@ -577,6 +605,16 @@
     ],
     "delta_pi_se_mc_ratio": [
       "intercept standard error without the slope covariance"
+    ],
+    "feed_osmotic_psi": [
+      "osmotic coefficient 1 instead of 0.92"
+    ],
+    "feed_gap_psi": [
+      "osmotic coefficient 1 instead of 0.92",
+      "water-flux pressures read 12 psi high"
+    ],
+    "intercept_gap_p_offset": [
+      "pressure reading error 24 psi instead of 12"
     ],
     "delta_pi_psi": [
       "water-flux pressures read 12 psi high"
