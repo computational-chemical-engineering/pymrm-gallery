@@ -109,6 +109,13 @@
       "basis": "chosen",
       "note": "relative move of the two-station H when the Danckwerts inlet is replaced by a Dirichlet one; a difference of nearly equal plate heights. The bound keeps it 4x below the baseline's own error against eq (38)"
     },
+    "step_feed_mean_time_rel": {
+      "kind": "bound",
+      "value": 5.093297708036459e-07,
+      "max": 1e-05,
+      "basis": "chosen",
+      "note": "step feed through a subclass of Column: difference of the mean breakthrough times at two stations against dz (1 + F_II/(F_I K))/u, n_z = 700, dt = 2 s"
+    },
     "DII_from_table3_m2s": {
       "kind": "value",
       "value": 1.3480625194622815e-10,
@@ -179,6 +186,37 @@
       "value": 0.03467109612666619,
       "rtol": 0.05
     },
+    "celite_A_gap_mm": {
+      "kind": "value",
+      "value": 0.5669214789460749,
+      "rtol": 0.05,
+      "unit": "mm",
+      "note": "A(iso-butane) - A(n-butane) from free three-constant fits of the Celite rows of Table 4"
+    },
+    "celite_A_gap_se_mm": {
+      "kind": "value",
+      "value": 0.4641028847678041,
+      "rtol": 0.05,
+      "unit": "mm",
+      "note": "its standard error, the errors of the two gases taken as independent"
+    },
+    "celite_slope_ratio_free": {
+      "kind": "value",
+      "value": 1.359197089358539,
+      "rtol": 0.05,
+      "note": "C(iso-butane)/C(n-butane) from the same free fits"
+    },
+    "celite_slope_ratio_free_se": {
+      "kind": "value",
+      "value": 0.3845517531415641,
+      "rtol": 0.05,
+      "note": "its standard error, to first order"
+    },
+    "table4_n_plate_heights": {
+      "kind": "exact",
+      "value": 36,
+      "note": "plate heights printed in Table 4"
+    },
     "gamma_iso_butane_superficial": {
       "kind": "value",
       "value": 0.4444444444444444,
@@ -244,6 +282,12 @@
       "value": 0.12648035095967,
       "rtol": 0.05
     },
+    "sterchamol_A_below_celite_t": {
+      "kind": "value",
+      "value": 2.4192749890242875,
+      "rtol": 0.05,
+      "note": "(0.3 mm of eq (54), n-butane, minus the free Sterchamol A) over the standard error of A"
+    },
     "eq21_printed_a0_limit": {
       "kind": "value",
       "value": 2.0000000299999985,
@@ -276,6 +320,18 @@
       "kind": "value",
       "value": 0.14350364730499396,
       "rtol": 0.05
+    },
+    "skewness_table3_min": {
+      "kind": "value",
+      "value": 0.11335292916872518,
+      "rtol": 0.05,
+      "note": "lowest of the nine conditions of Table 3, the paper's lambda per mesh size"
+    },
+    "skewness_table3_max": {
+      "kind": "value",
+      "value": 0.5599042781752437,
+      "rtol": 0.05,
+      "note": "highest of the nine conditions"
     },
     "z_for_skewness_0p05_mm": {
       "kind": "value",
@@ -346,7 +402,34 @@
       "0.24 %"
     ],
     "DII_from_table3_m2s": [
-      "1.34e-10"
+      "1.35e-10"
+    ],
+    "celite_A_gap_mm": [
+      "0.6"
+    ],
+    "celite_A_gap_se_mm": [
+      "0.5"
+    ],
+    "celite_slope_ratio_free": [
+      "1.4"
+    ],
+    "celite_slope_ratio_free_se": [
+      "0.4"
+    ],
+    "table4_n_plate_heights": [
+      "36"
+    ],
+    "sterchamol_A_below_celite_t": [
+      "2.4"
+    ],
+    "skewness_table3_min": [
+      "0.11"
+    ],
+    "skewness_table3_max": [
+      "0.56"
+    ],
+    "step_feed_mean_time_rel": [
+      "below 1e-5"
     ],
     "DII_from_table3_rel_dev": [
       "3.7 %"
@@ -434,8 +517,36 @@
       "break table 1: K perturbed by +1 %",
       "break table 1: D perturbed by +1 %",
       "break table 1: time window truncated to 60 %",
+      "break table 1: second station at the outlet",
       "break table 1: ONE station (z2 = 600 mm) instead of two",
       "break table 1: ONE station at z = 20 mm (a short column)"
+    ],
+    "step_feed_mean_time_rel": [
+      "the balance with K 1 % high"
+    ],
+    "celite_A_gap_mm": [
+      "the two fastest Celite rows dropped"
+    ],
+    "celite_A_gap_se_mm": [
+      "the two fastest Celite rows dropped"
+    ],
+    "celite_slope_ratio_free": [
+      "the two fastest Celite rows dropped"
+    ],
+    "celite_slope_ratio_free_se": [
+      "the two fastest Celite rows dropped"
+    ],
+    "table4_n_plate_heights": [
+      "only the n-butane column of Table 4 counted"
+    ],
+    "sterchamol_A_below_celite_t": [
+      "+0.3 mm on every Sterchamol H"
+    ],
+    "skewness_table3_min": [
+      "lambda = 3 for every mesh size"
+    ],
+    "skewness_table3_max": [
+      "lambda = 3 for every mesh size"
     ],
     "pymrm_bc_insensitivity": [
       "ONE station: Dirichlet inlet against Danckwerts"
@@ -595,8 +706,8 @@
     ]
   },
   "rows": {
-    "defined": 47,
-    "recorded": 47
+    "defined": 52,
+    "recorded": 52
   },
   "rows_missing_only": [
     "break table 1: construct_div with nu=1 (cylindrical)",

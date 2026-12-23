@@ -16,25 +16,27 @@
 
 # %% [markdown]
 # ---
-# title: "The van Deemter equation: the three terms, the constants they were read off, and what the Gaussian costs"
-# description: "H = A + B/u + Cu is fitted to twelve points on one page of a 1956 paper. Rebuilding the chain that produced it recovers the film thickness, the particle diffusivity, and one printed equation that cannot be right."
+# title: "The van Deemter equation: the derivation holds, the constants are uncertain"
+# description: "The 1956 paper behind H = A + B/u + Cu, step by step: the derivation holds, also in a numerical solution of the column, but the constants rest on 36 plate heights, and two fits to one column disagree on A."
 # categories: [sec:J, struct:S4, tier:T0, data:tier6, phase:gas-liquid, phase:liquid-solid]
 # date: 2026-08-09
 # ---
 #
-# # The van Deemter equation: the three terms, the constants they were read off, and what the Gaussian costs
+# # The van Deemter equation: the derivation holds, the constants are uncertain
 #
 # **Catalog ID:** `J1.10` · **Structures:** `S4` (1-D transient PDE) · **Tier:** T0
 #
-# Every chromatography textbook prints
-#
-# $$H = A + \frac{B}{u} + C u,$$
-#
-# attributes it to van Deemter, Zuiderweg and Klinkenberg (1956), and moves on.
-# The 1956 paper does not start there. It starts from a two-phase material
-# balance, reduces it to a Gaussian, and only then, on page 286, from twelve
-# measured points, writes down three numbers. This page rebuilds that chain,
-# end to end, and reports what each step actually supports.
+# A chromatographic column carries a mixture past a material that holds each
+# component back for a different time; on the way each band widens, and the plate
+# height $H$ measures how fast. In 1956 van Deemter, Zuiderweg and Klinkenberg
+# wrote $H = A + B/u + Cu$, with $u$ the velocity of the carrier, as the sum of
+# three causes: irregular flow through the packing ($A$), molecular diffusion along
+# the column ($B/u$) and slow exchange with the material ($Cu$). This page repeats
+# their steps from the Gaussian band to the formula, and also solves the material
+# balance of the column numerically without using the formula. **Within the paper's
+# linear model the derivation holds, but the constants are uncertain: for the
+# gas-liquid columns they rest on 36 plate heights, and the two fits to one column
+# give a different $A$ (0.3 and 0.8 mm) where the theory requires the same.**
 
 # %% [markdown]
 # ## Background
@@ -44,31 +46,37 @@
 # empirical number per column, the height equivalent to a theoretical plate, and
 # says nothing about where that number comes from. The rate theory of Lapidus and
 # Amundson describes the mechanisms, longitudinal diffusion, finite mass
-# transfer, but its solution is an integral over a Bessel function, which in
-# 1956 was not something you evaluated for a design.
+# transfer, but its solution is an integral over a Bessel function, which the
+# 1956 paper reduces to what it calls "a more amenable form" (p. 280).
 #
 # The 1956 paper is the join. Its abstract lists the three causes it treats:
 #
 # > axial molecular diffusion, axial eddy diffusion, finiteness of transfer
 # > coefficient
 #
-# and its contribution is that under conditions it states explicitly, the rate
-# theory collapses to a Gaussian whose width is *additive* in those three
-# mechanisms. That additivity is the van Deemter equation. It is why the
-# familiar $A + B/u + Cu$ has one term per mechanism and no cross terms.
+# The paper shows that for a long enough column the rate theory reduces to a Gaussian in
+# which the variances of these mechanisms add. The authors credit the
+# approximations to van der Waerden (an unpublished report of 1945), note that
+# Klinkenberg and Sjenitzer had computed the same variances (pp. 280, 287), and
+# call their paper an extension of, and partly an alternative to, Glueckauf's work,
+# which related the plate height to particle size and diffusion (p. 273). Setting
+# this Gaussian equal to that of the plate theory gives the plate height as a sum,
+# with one term per mechanism in $A + B/u + Cu$ and no cross terms.
 #
 # Three things about the paper are easy to miss and matter here.
 #
-# 1. **Two experiments, not one.** Sections apply the theory to *ion exclusion*
-#    (Simpson and Wheaton's data, restated in Table 2, reduced to plate heights in
-#    Table 3) and to *gas–liquid partition chromatography* (the authors' own
-#    Table 4). Only the second produces the famous three-term formula; the first
-#    produces the particle diffusivity and the packing factor $\lambda$ that the
-#    second then reuses.
-# 2. **The constants were read off graphs.** Eq. (54) is a description of
-#    Fig. 11, and the paper says so, "the values of the constants in (54) are
-#    highly uncertain, owing to the relatively small number of experimental data
-#    that were available".
+# 1. **Three experiments.** Table 1 varies the feed volume. The plate height is then
+#    applied to *ion exclusion* (Simpson and Wheaton's data, restated in Table 2,
+#    reduced to plate heights in Table 3) and to *gas–liquid partition
+#    chromatography* (Table 4, results that the paper says were obtained by
+#    Keulemans, p. 273). Both lead to a three-term formula: eq. (49) for the
+#    ion-exclusion particles and eq. (53) for the gas–liquid columns. The first
+#    gives $\lambda$ and the particle diffusivity. The second takes the diffusivity
+#    in the oil from the oil's viscosity, finds its own $\lambda \approx 8$ from the
+#    fitted constants, and compares it with the first.
+# 2. **The constants are uncertain.** The paper says that "the values of the
+#    constants in (54) are highly uncertain, owing to the relatively small number of
+#    experimental data that were available" (p. 286).
 # 3. **The paper criticises its own fit.** The eddy term "should obviously have
 #    the same value for both components. The formulae (54) do not agree with
 #    theory in this respect", 0.3 mm for *n*-butane against 0.8 mm for
@@ -114,10 +122,10 @@
 #     + \underbrace{\frac{8}{\pi^2}\,
 #       \frac{K F_I d_f^2}{\left(1+K\frac{F_I}{F_{II}}\right)^2 D_{II} F_{II}}\;u}_{Cu}.$$
 #
-# That is the van Deemter equation. Each of the three constants is a *product of
-# printed quantities*, which is what makes the rest of this page possible: the
-# paper inverts the relation to obtain $\gamma D_I$, $\lambda$ and $d_f$, and each
-# inversion can be redone.
+# That is the van Deemter equation. Each constant is a product of physical
+# quantities. Not all of them are known beforehand: the paper obtains $\gamma D_I$,
+# $\lambda$ and $d_f$ from the fitted constants, and each of these steps can be
+# redone.
 #
 # **The particle form (eq. 49, p. 282)**, used for the ion-exclusion column, where
 # the resistance is inside a solid particle rather than a film:
@@ -182,7 +190,7 @@ def dev(computed, printed):
 # ## Parameters and assumptions
 #
 # **What is printed, and what is not.** The gas–liquid columns are described
-# completely enough to evaluate eq. (53): both are 1.80 m long and 6 mm in
+# well enough to redo these inversions, not to predict $H$: both are 1.80 m long and 6 mm in
 # internal diameter, the Celite carrier averages 30 µm and the Sterchamol 240 µm,
 # $K F_I/F_{II}$ is given for all three column/solute combinations, and $D_{II}$
 # in the oil film is estimated from its viscosity as $0.3\times10^{-10}$ m² s⁻¹.
@@ -215,10 +223,10 @@ def dev(computed, printed):
 #
 # | file | what it is | who measured it |
 # |---|---|---|
-# | `…table1-feed-volume` | Table 1, p. 277: elution-curve width and height against feed volume, 24 rows | the authors |
+# | `…table1-feed-volume` | Table 1, p. 277: elution-curve width and height against feed volume, 24 rows | not stated |
 # | `…table2-simpson-wheaton` | Table 2, p. 280: ion-exclusion elution curves, 13 rows | **Simpson & Wheaton**, restated |
 # | `…table3-hetp` | Table 3, p. 281: plate heights derived from Table 2, 10 rows (one printed twice) | derived by the authors |
-# | `…table4-glc-hetp` | Table 4, p. 286: plate height against gas velocity, two columns, 24 rows | the authors |
+# | `…table4-glc-hetp` | Table 4, p. 286: plate height against gas velocity, two columns, 24 rows (36 plate heights) | Keulemans, according to p. 273 |
 # | `…printed-scalars` | 56 scalars from pp. 277–287, tagged `input` or `result` | (none) |
 #
 # **How they were read.** Every numeric cell was read on a 2× digit-scale crop of
@@ -434,9 +442,9 @@ print(pymrm.describe_bc(_demo.bc, _demo.x_f))
 # %% [markdown]
 # ### The paper's chain, verified symbolically
 #
-# Four steps. For each of them the paper names the route, which equations are
-# introduced into which, but never prints the manipulation, and none of the four
-# is checked anywhere in the source. All four are exact.
+# Four checks. The first three are steps of the paper, which names the equations that
+# are introduced into each other; the fourth is a separate route to eq. (38). All four
+# are exact.
 
 # %%
 s_, D_, u_, z_, a_, FI_, FII_, K_ = sp.symbols(
@@ -505,7 +513,7 @@ kap_f = sp.lambdify((D_, u_, a_, FI_, FII_, K_), kap, "numpy")
 # Nothing below is a test of the van Deemter equation; it is a measure of how well
 # three numbers describe twelve points, and it is reported that way. The null
 # baseline is the best constant $H$, the model you get by ignoring velocity
-# entirely, which is the thing the paper's Fig. 11 exists to refute.
+# entirely.
 #
 # The minimum of each curve is **root-found** on $\mathrm{d}H/\mathrm{d}u = 0$ and
 # then checked against the closed form $u_{\text{opt}} = \sqrt{B/C}$,
@@ -569,12 +577,13 @@ print(f"  every fit beats the best constant H by a factor "
 # #### The one term the paper says it could not determine
 #
 # Eq. (55) has no constant: "the absence of a constant in the right hand member is
-# not a definite proof that eddy diffusion does not in principle occur … the
-# constant could not be determined accurately. It should not differ much from
-# zero, however."
+# not a definite proof that eddy diffusion does not in principle occur. Again, with
+# the small number of experimental data the constant could not be determined
+# accurately. It should not differ much from zero, however, so that the eddy
+# diffusion is certainly smaller than in the Celite column" (p. 286).
 #
-# That is a checkable statement, and the Sterchamol rows are enough to check it.
-# Refitting all three constants freely gives a value and a standard error for $A$.
+# Refitting all three constants freely gives a value and a standard error for $A$,
+# for the Sterchamol rows and, in the same way, for the two gases on Celite.
 
 # %%
 # refit (least squares with standard errors) is in model.py.
@@ -587,12 +596,34 @@ for k in ("B", "A", "C"):
 print(f"   rmse {rms3:.4f} mm, against {rms2:.4f} mm with A forced to zero, "
       f"and {fitstat['Sterchamol, n-butane']['rmse']:.4f} mm for eq (55) as printed")
 A_STER_T = float(b3["A"] / se3["A"])
-print(f"\n  A = {b3['A']:+.3f} +/- {se3['A']:.3f} mm: consistent with zero "
-      f"(|t| = {abs(A_STER_T):.2f}), so the paper's statement stands. It is also "
-      f"consistent with the {P['eq54_A_n_butane']:.1f} mm of the Celite column, "
-      f"which is the comparison the paper actually wants to make and cannot.")
-print(f"  Eq (55) as printed sits {fitstat['Sterchamol, n-butane']['bias']:+.3f} mm "
-      f"above the rows on average - a systematic offset a free constant absorbs.")
+A_STER_VS_CELITE = float((P["eq54_A_n_butane"] - b3["A"]) / se3["A"])
+
+
+def celite_free(u, h_n, h_i):
+    """Free fits of the two gases on Celite: the distance between their A values and the
+    ratio of their C values, each with its standard error (errors of the gases independent)."""
+    (bn, sn, _), (bi, si, _) = refit(u, h_n), refit(u, h_i)
+    ratio = bi["C"] / bn["C"]
+    return dict(bn=bn, sn=sn, bi=bi, si=si, gap=float(bi["A"] - bn["A"]),
+                gap_se=float(np.hypot(sn["A"], si["A"])), ratio=float(ratio),
+                ratio_se=float(ratio * np.hypot(sn["C"] / bn["C"], si["C"] / bi["C"])))
+
+
+uc_, hn_ = SERIES["Celite, n-butane"]
+hi_ = SERIES["Celite, iso-butane"][1]
+CEL = celite_free(uc_, hn_, hi_)
+N_TABLE4 = int(T4.hetp_n_butane_mm.notna().sum() + T4.hetp_iso_butane_mm.notna().sum())
+bias2 = float((vd(us_, b2["B"], 0.0, b2["C"]) - hs_).mean())
+print(f"\n  A = {b3['A']:+.3f} +/- {se3['A']:.3f} mm (one standard error): consistent with zero")
+print(f"  (|t| = {abs(A_STER_T):.2f}). The {P['eq54_A_n_butane']:.1f} mm of eq (54) for n-butane on Celite is "
+      f"{A_STER_VS_CELITE:.1f} standard errors higher.")
+print(f"  The Celite n-butane rows, refitted in the same way, give A = {CEL['bn']['A']:+.2f} +/- "
+      f"{CEL['sn']['A']:.2f} mm,")
+print("  so these rows do not show that the eddy term differs between the two columns.")
+print(f"  The Celite iso-butane rows give A = {CEL['bi']['A']:+.2f} +/- {CEL['si']['A']:.2f} mm.")
+print(f"  Eq (55) as printed sits {fitstat['Sterchamol, n-butane']['bias']:+.3f} mm above the rows on "
+      f"average, an offset that goes")
+print(f"  away when B and C are refitted, also without a constant (then {bias2:+.3f} mm).")
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.3))
@@ -635,9 +666,8 @@ plt.tight_layout(); plt.show()
 # $$d_f^2 = \frac{\pi^2}{8}\,\frac{C\,(1+x)^2\,D_{II}}{x},
 # \qquad x \equiv K\frac{F_I}{F_{II}}.$$
 #
-# The three cases share $D_{II}$ but have three different $x$ and two different
-# $C$, so they are three genuinely different arithmetic routes to the same
-# physical quantity.
+# The three cases are three inversions for two columns. That the two Celite values
+# agree is the same check as the slope ratio in section 4.
 
 # %%
 DII_FILM = P["D_II_liquid_film"] * 1e6            # m2/s -> mm2/s
@@ -702,14 +732,16 @@ print(f"  {P['ratio56_celite']:.0e} and {P['ratio56_sterchamol']:.1e}) holds on 
 EQ56_DEV = float(abs(dev(R56["Celite,     d_f from eq (53)"], P["ratio56_celite"])))
 
 # %% [markdown]
-# ### 4. The slope ratio, which is the paper's own consistency test
+# ### 4. Two checks that compare the two gases on Celite
 #
-# The paper offers exactly one test of eq. (53) against eq. (54) that does not go
-# through a fitted constant. The $C$ term depends on the component only through
-# $x = KF_I/F_{II}$, as $x/(1+x)^2$, so the ratio of the two straight-part slopes
-# of Fig. 11 is fixed by the two printed values of $x$ alone, no $d_f$, no
-# $D_{II}$, no velocity convention. The paper says this "must be about 1.5" and
-# that eq. (54) gives 1.6.
+# Two of the paper's checks of eq. (53) on the constants of eq. (54) compare the two
+# gases in one column, and need no $d_f$, no $D_{II}$ and no velocity convention. The
+# eddy term must be the same for both gases: eq. (54) has 0.3 and 0.8 mm, and the paper
+# says that the formulae "do not agree with theory in this respect" (p. 286). The ratio
+# of the slopes must follow from the two printed $x = KF_I/F_{II}$, as $x/(1+x)^2$: the
+# paper gives "about 1.5" against 1.6 and calls the agreement good. Twelve points per
+# gas decide neither: free fits give eddy terms 0.6 ± 0.5 mm apart and a slope ratio of
+# 1.4 ± 0.4 (one standard error, the errors of the two gases taken as independent).
 
 # %%
 shape = lambda x: x / (1 + x) ** 2
@@ -720,9 +752,10 @@ print(f"from eq (53) and the two printed x:   {ratio_theory:.4f}   "
 print(f"from the two slopes of eq (54):       {ratio_fit:.4f}   "
       f"(paper: {P['slope_ratio_from_eq54']})           dev {dev(ratio_fit, P['slope_ratio_from_eq54']):+.1%}")
 print(f"\n  theory vs fit: {dev(ratio_fit, ratio_theory):+.1%}")
-print("  Note what this test is immune to: x is a ratio of volumes times K, so")
-print("  the superficial/interstitial question below cannot touch it, and neither")
-print("  can d_f or D_II. It is the strongest thing eq (53) says about Table 4.")
+print(f"\nfree fits of the two gases (section 1), one standard error:")
+print(f"  slope ratio                {CEL['ratio']:.2f} +/- {CEL['ratio_se']:.2f}")
+print(f"  A(iso-butane) - A(n-butane) {CEL['gap']:+.2f} +/- {CEL['gap_se']:.2f} mm   "
+      f"(theory: 0; eq (54): {P['eq54_A_iso_butane'] - P['eq54_A_n_butane']:+.1f} mm)")
 SLOPE_RATIO_DEV = float(abs(dev(ratio_theory, P["slope_ratio_predicted"])))
 
 # %% [markdown]
@@ -785,8 +818,8 @@ LAMBDA_CELITE = float(P["two_lambda_dp"] / (2 * P["celite_dp"] * 1e-3))
 # %% [markdown]
 # ### 6. Table 3 refitted: the particle diffusivity and the packing factor
 #
-# This is the paper's *other* extraction, and it is the one that can be redone
-# without any inferred input. From p. 282:
+# This is the paper's *other* extraction. It can be redone with one inferred input,
+# $d_p$ from Table 3's own columns. From p. 282:
 #
 # > The particle diffusion coefficient $D_{II}$ may be calculated from the slope of
 # > the straight line in Fig. 9 With $F_I = F_{II} = 0.4$ and $K = 1.3$ it is found
@@ -798,16 +831,20 @@ LAMBDA_CELITE = float(P["two_lambda_dp"] / (2 * P["celite_dp"] * 1e-3))
 # > The values found for $\lambda$ are 8 for 200-400 mesh, 3 for 50-100 mesh and
 # > practically zero for 20-40 mesh.
 #
+# One pair of constants does not describe all particle sizes: the runs with varying
+# particle size "seem to follow a completely different curve", which the paper
+# explains by letting $\lambda$ vary with the particle diameter (p. 282).
+#
 # Fig. 9 plots $H/d_p$ against $u F_I d_p$, that is, against **superficial**
-# velocity times particle diameter, since $u$ there is interstitial. Table 3 holds
-# the same numbers, so the regression can be done on the table and the figure need
+# velocity times particle diameter, since $u$ there is interstitial. For the
+# 50-100 mesh rows Table 3 holds the same numbers, so the regression can be done on the table and the figure need
 # never be touched. Five rows: the 50-100 mesh series at five flow rates.
 #
 # Two things make this a real extraction rather than an algebraic rearrangement.
 # The intercept gives $\lambda$ and the slope gives $D_{II}$, and they are
 # independent; and, because the first term of $C$ is small, the slope pins
-# $D_{II}$ **almost without needing $D_I$**, which the paper never states and never
-# prints for this system.
+# $D_{II}$ **almost without needing $D_I$**, for which the paper gives only "about 10
+# times" $D_{II}$.
 
 # %%
 FLOW = T3[T3.block == "flow"].sort_values("superficial_velocity_mm_s")
@@ -829,7 +866,7 @@ print(f"\n   with the 1/X term restored: B' = {b3t[0]:+.5f}, 2 lambda = {b3t[1]:
       f"S = {b3t[2]:.3f}, rmse {rms3t:.4f}")
 print(f"   B' is NEGATIVE and {abs(b3t[0])/ (two_lam*X.mean()) * 100:.2g} % of the "
       f"intercept term at the mean X - i.e. the five rows carry no molecular-diffusion")
-print("   signal at all, which is what the paper asserts on p. 282 without measuring.")
+print("   signal, in line with the paper's 'rough estimate' on p. 282.")
 
 a_c = FI ** 2 / (75 * (1 - FI) ** 2)
 b_c = FI * KK / (2 * np.pi ** 2 * (1 - FI))
@@ -853,7 +890,7 @@ print(f"\n   D_II = {DII_BEST:.3e} m2/s against the printed "
       f"{P['D_II_ion_exclusion']:.1e} m2/s: {DII_DEV:.1%}.")
 print(f"   Across a 2x change in the assumed D_I - and even with the term removed")
 print(f"   entirely - D_II moves by only {DII_SPREAD:.1%}. The extraction is")
-print("   essentially free of the one input the paper does not print.")
+print("   almost independent of D_I, which the paper gives only as 'about 10 times' D_II.")
 LAMBDA_DEV = float(abs(dev(two_lam / 2, P["lambda_50_100"])))
 
 # %%
@@ -949,7 +986,7 @@ for A, c in zip(A_vals, printed):
     print(f"   {A:>8.0f}{c:>9.2f}{cmax(A/w0):>11.4f}{A/w0:>8.3f}")
 
 # %% [markdown]
-# ### 8. Table 2 → Table 3, both routes, and eq. (21) as printed cannot be right
+# ### 8. Table 2 → Table 3, both routes, and a misprint in eq. (21)
 #
 # The paper says the plate number is obtainable "in two independent ways" (p. 280)
 # - from the **height** of the elution curve through eq. (20) and Fig. 3, and from
@@ -957,7 +994,10 @@ for A, c in zip(A_vals, printed):
 # those two determinations. With Table 2 and $nv = 70$ ml, both can be redone.
 #
 # The height route needs only eq. (20). The width route needs eq. (21), and
-# **eq. (21) as printed does not reproduce the paper's own eqs. (24) and (25).**
+# **eq. (21) as printed does not reproduce the paper's own eqs. (24) and (25).** The
+# error is one misprinted denominator. The paper's own curve of $\Delta s$, Fig. 4
+# (p. 276), does start at 4 and join the line of eq. (25), so it follows the correct
+# form, and Figs. 3 and 4 are what the paper recommends for finding the plate number.
 # It reads
 #
 # $$\Delta s = a + 2\delta + \sqrt{2\pi}\;\frac{a+\delta}{\delta}\;e^{\frac12\delta^2}
@@ -1125,11 +1165,12 @@ print(f"   which brackets the printed {sw_row.n_plates_lo:.0f}-{sw_row.n_plates_
 # $$H = (z_2-z_1)\,\frac{\sigma^2_{t}(z_2)-\sigma^2_{t}(z_1)}
 #                       {\left[\bar t(z_2)-\bar t(z_1)\right]^2}.$$
 #
-# Taking **differences between two stations** is deliberate. For a linear system
-# the cumulants of the response are exactly additive along the column, so every
-# entrance effect, every exit effect and the entire shape of the injected pulse are
-# constants that cancel in the difference. The number that comes out is the
-# asymptotic plate height and nothing else, which is what eq. (38) claims to be.
+# Taking **differences between two stations** is deliberate. For a linear system the
+# cumulants add along the column, so everything before the first station (inlet
+# condition, shape of the pulse) cancels in the difference. The outlet does not: keep
+# the second station well upstream of it, here at least five times $2D/u$. Break table
+# 1 has a row with the second station at the outlet. The number that comes out is the
+# asymptotic plate height, which is what eq. (38) claims to be.
 #
 # ### Conditions
 #
@@ -1385,7 +1426,8 @@ BRK1_KW = {"bare upwind (limiter=None)": dict(limiter=None),
            "alpha halved": dict(alpha=ALPHA / 2),
            "K perturbed by +1 %": dict(K=KK * 1.01),
            "D perturbed by +1 %": dict(D=D_LONG * 1.01),
-           "time window truncated to 60 %": dict(t_end=0.6 * T_END)}
+           "time window truncated to 60 %": dict(t_end=0.6 * T_END),
+           "second station at the outlet": dict(stations=(Z1, L_TOT))}
 for lab, kw in BRK1_KW.items():
     if lab.startswith("F_II halved"):
         col = Column(U_INT, D_LONG, ALPHA, KK, FI, FII / 2, L_TOT, 700)
@@ -1404,7 +1446,7 @@ with np.errstate(invalid="ignore", divide="ignore"):
     H_nu = float(plate_height(KcN, zsN))
 add("construct_div with nu=1 (cylindrical)", H_nu, "singular at z=0: NaN, not a perturbation")
 
-# a single station instead of two: the entrance effect is no longer cancelled
+# a single station instead of two: the inlet effect is no longer cancelled
 _, rec1, zs1, Kc1 = solve(n_z=700, dt=2.0)
 mu1_in, mu2_in = 5 * T_SIG, T_SIG ** 2                  # exact for the Gaussian slug
 H_single = float(zs1[1] * (Kc1[1][2] - mu2_in) / (Kc1[1][1] - mu1_in) ** 2)
@@ -1439,6 +1481,36 @@ print("   designed and claimed. Read from ONE station (z2) the same change moves
 print(f"   {BC_MOVE_SINGLE:.1e}: that is the row that breaks the claim.")
 
 # %% [markdown]
+# ### A step feed
+#
+# `Column.run` starts from an empty column and feeds a Gaussian pulse. A step feed
+# needs only another `inlet`. The mean breakthrough time follows from the material
+# balance, $\Delta z\,(1 + F_{II}/(F_I K))/u$ between two stations, and checks the run.
+
+# %%
+class StepColumn(Column):
+    """Column fed with c_in = 1 from t = 0."""
+
+    @staticmethod
+    def inlet(t, t_sig):
+        return 1.0
+
+
+ts_s, rec_s, zs_s = StepColumn(U_INT, D_LONG, ALPHA, KK, FI, FII, L_TOT, 700).run(
+    T_END, 2.0, T_SIG, [Z1, Z2])
+T_STEP = float(np.diff(np.trapezoid(1.0 - rec_s, ts_s, axis=0))[0])
+
+
+def step_dev(K=KK):
+    """Mean breakthrough time between the stations against the material balance."""
+    return float(abs(dev(T_STEP, (zs_s[1] - zs_s[0]) * (1 + FII / (FI * K)) / U_INT)))
+
+
+STEP_DEV = step_dev()
+print(f"   mean breakthrough time between the stations {T_STEP:.3f} s; relative difference from the")
+print(f"   balance below 1e-5 (here {STEP_DEV:.1e})")
+
+# %% [markdown]
 # ## What pymrm adds
 #
 # **Not the plate height.** Eq. (38) is exact for this model, the Laplace route
@@ -1447,10 +1519,10 @@ print(f"   {BC_MOVE_SINGLE:.1e}: that is the row that breaks the claim.")
 #
 # What the paper leaves open is the *other* half of eqs. (33)/(34). The Gaussian
 # is stated to hold "for locations $z$ much larger than both $2D/u$ and
-# $F_I u/\alpha$", and the appendix restates the same two conditions as
-# $2D/(uz) \ll 1$ and $\beta^2 F_{II}^2 \, 2u/(K^2 F_I \alpha z) \ll 1$. How much
-# smaller than 1 is never said, and it cannot be read off Table 3 or Table 4:
-# those record widths, not shapes.
+# $F_I u/\alpha$", and the appendix (p. 288) gives
+# $2\alpha z/(F_I u) \gg 1$ and $2D/(uz) \ll 1$, and a third condition that follows
+# from the first. How much larger or smaller than 1 is not said, and it cannot be
+# read off Table 3 or Table 4: those record widths, not shapes.
 #
 # It can be computed. The **cumulants** of the response are exactly additive along
 # the column, so $\kappa_2$, $\kappa_3$ and $\kappa_4$ *per unit length* fix the
@@ -1524,9 +1596,34 @@ for z in (5.0, 20.0, L_SW, 1800.0):
     print(f"{z:>9.0f}{G1(z):>11.4f}{G2(z):>18.4f}{skew(z):>11.4f}{exk(z):>14.4f}")
 SKEW_SW = float(skew(L_SW))
 SKEW_GLC = float(skew(1800.0))
-print(f"\n   At the ion-exclusion column recovered from Table 3 ({L_SW:.0f} mm) the")
-print(f"   paper's two groups are {G1(L_SW):.4f} and {G2(L_SW):.4f} - comfortably '<< 1' -")
+print(f"\n   For the 50-100 mesh packing at {U_SUP} mm/s, on the column recovered from Table 3")
+print(f"   ({L_SW:.0f} mm), the paper's two groups are {G1(L_SW):.4f} and {G2(L_SW):.4f} - comfortably '<< 1' -")
 print(f"   and the elution curve is still skewed by {SKEW_SW:.3f}.")
+
+# The other conditions of Table 3, with the lambda the paper gives per mesh size:
+# 3 also for 50-70 mesh, and zero ("20-40 mesh") also for 16-20, as in Fig. 9.
+LAM_MESH = {"200-400": 8.0, "50-100": 3.0, "50-70": 3.0, "30-40": 0.0, "16-20": 0.0}
+
+
+def table3_skewness(lam_of):
+    """Skewness of eqs (29)/(30) at the recovered length for the nine conditions of Table 3."""
+    out = []
+    for (_, row), d in zip(T3[uniq].iterrows(), dp_row[uniq]):
+        d = DP if row.particle_mesh == "50-100" else float(d)
+        v = row.superficial_velocity_mm_s / FI
+        ap = 6 * (1 - FI) / d
+        inv_a = (6 / 25) * FI / (D_I_ASSUMED * ap ** 2) + (3 / (2 * np.pi ** 2)) * KK * d / (DII_M * ap)
+        k = kap_f(GAMMA_ASSUMED * D_I_ASSUMED + lam_of[row.particle_mesh] * v * d, v, 1 / inv_a, FI, FII, KK)
+        out.append((row.particle_mesh, row.superficial_velocity_mm_s,
+                    float(k[2] / (k[1] ** 1.5 * np.sqrt(L_SW)))))
+    return out
+
+
+SKEW_T3 = table3_skewness(LAM_MESH)
+SKEW_MIN, SKEW_MAX = min(s for *_, s in SKEW_T3), max(s for *_, s in SKEW_T3)
+print(f"   The {len(SKEW_T3)} conditions of Table 3, with the paper's lambda for each mesh size:")
+for mesh, v, s in SKEW_T3:
+    print(f"   {mesh:>10} mesh, {v:.3f} mm/s: skewness {s:.2f}")
 
 # skew(z) = (k3a / k2a^1.5) z^(-1/2) falls monotonically, so each level is crossed
 # once, at a length in closed form; G1 = 2D/(uz) likewise.
@@ -1536,7 +1633,7 @@ Z_G1 = 2 * D_LONG / (U_INT * 1e-2)                       # where 2D/(uz) = 1e-2
 Z_SKEW_ROOT = one_root(lambda z: skew(z) - 0.05, 1.0, 1e9, "skewness = 0.05", log=True,
                        xtol=1e-9)
 print(f"\n   In closed form: skewness falls to 0.05 only at z = {Z_SKEW:.0f} mm")
-print(f"   = {Z_SKEW/L_SW:.1f} times the column actually used, where the paper's groups")
+print(f"   = {Z_SKEW/L_SW:.1f} times the recovered column length, where the paper's groups")
 print(f"   are {G1(Z_SKEW):.2e} and {G2(Z_SKEW):.2e}.")
 print("\n   The reason is in the exponents. Both of the paper's groups fall as 1/z;")
 print("   the skewness falls only as 1/sqrt(z) and the excess kurtosis as 1/z, so")
@@ -1806,6 +1903,9 @@ claims.bound("pymrm_bc_insensitivity", BC_MOVE, max=1e-5, basis="chosen",
                   " replaced by a Dirichlet one; a difference of nearly equal plate"
                   " heights. The bound keeps it 4x below the baseline's own error against eq (38)")
 # --- the paper's stated results, recomputed ----------------------------------
+claims.bound("step_feed_mean_time_rel", STEP_DEV, max=1e-5, basis="chosen",
+             note="step feed through a subclass of Column: difference of the mean breakthrough times at two"
+                  " stations against dz (1 + F_II/(F_I K))/u, n_z = 700, dt = 2 s")
 claims.value("DII_from_table3_m2s", DII_BEST, unit="m2/s")
 claims.value("DII_from_table3_rel_dev", DII_DEV)
 claims.value("DII_D_I_sensitivity", DII_SPREAD)
@@ -1819,6 +1919,13 @@ claims.value("eq56_coefficient", coef, note="D_II / (100 D_I) from the printed c
 claims.value("eq56_celite_rel_dev", EQ56_DEV)
 claims.value("slope_ratio_theory", ratio_theory)
 claims.value("slope_ratio_rel_dev", SLOPE_RATIO_DEV)
+claims.value("celite_A_gap_mm", CEL["gap"], unit="mm",
+             note="A(iso-butane) - A(n-butane) from free three-constant fits of the Celite rows of Table 4")
+claims.value("celite_A_gap_se_mm", CEL["gap_se"], unit="mm",
+             note="its standard error, the errors of the two gases taken as independent")
+claims.value("celite_slope_ratio_free", CEL["ratio"], note="C(iso-butane)/C(n-butane) from the same free fits")
+claims.value("celite_slope_ratio_free_se", CEL["ratio_se"], note="its standard error, to first order")
+claims.exact("table4_n_plate_heights", N_TABLE4, note="plate heights printed in Table 4")
 claims.value("gamma_iso_butane_superficial", GAMMA_ISO)
 claims.value("table3_n_median_rel_dev", N_MED)
 claims.value("table3_n_max_rel_dev", N_MAX)
@@ -1833,6 +1940,8 @@ claims.value("table3_recovered_length_mm", L_SW, unit="mm")
 claims.value("eq54_fit_rmse_mm", max(f["rmse"] for f in fitstat.values()), unit="mm")
 claims.value("eq54_null_rmse_mm", min(f["null"] for f in fitstat.values()), unit="mm")
 claims.value("sterchamol_free_A_t_stat", abs(A_STER_T))
+claims.value("sterchamol_A_below_celite_t", A_STER_VS_CELITE,
+             note="(0.3 mm of eq (54), n-butane, minus the free Sterchamol A) over the standard error of A")
 # --- the printed defect ------------------------------------------------------
 claims.value("eq21_printed_a0_limit", EQ21_A0_PRINTED)
 claims.value("eq21_corrected_large_a_dev", EQ21_LARGE_A_DEV,
@@ -1845,6 +1954,9 @@ claims.exact("eq21_printed_solvable_rows", EQ21_N_SOLVABLE,
 claims.value("group1_at_recovered_column", G1(L_SW), note="2D/(uz) at the recovered length")
 claims.value("group2_at_recovered_column", G2(L_SW), note="F_I u/(alpha z) at the recovered length")
 claims.value("skewness_at_recovered_column", SKEW_SW)
+claims.value("skewness_table3_min", SKEW_MIN,
+             note="lowest of the nine conditions of Table 3, the paper's lambda per mesh size")
+claims.value("skewness_table3_max", SKEW_MAX, note="highest of the nine conditions")
 claims.value("z_for_skewness_0p05_mm", Z_SKEW, unit="mm")
 claims.value("z_for_skewness_over_column", Z_SKEW / L_SW)
 # --- identities --------------------------------------------------------------
@@ -1925,7 +2037,20 @@ Y_LO = FLOW.h_over_dp_lo.to_numpy(float)
 (two_lam_lo, S_lo), _ = fit_eq49(X, Y_LO)
 BREAKS = [(f"break table 1: {lab}", "pymrm_H_vs_eq38_rel", lambda lab=lab: abs(dev(h_defect(lab), H38)))
           for lab, *_ in brk[1:-1]]
+CEL_DROP = celite_free(uc_[uc_ < 20], hn_[uc_ < 20], hi_[uc_ < 20])
+SKEW_LAM3 = [s for *_, s in table3_skewness(dict.fromkeys(LAM_MESH, 3.0))]
 BREAKS += [
+    ("the balance with K 1 % high", "step_feed_mean_time_rel", lambda: step_dev(K=1.01 * KK)),
+    ("the two fastest Celite rows dropped", "celite_A_gap_mm", lambda: CEL_DROP["gap"]),
+    ("the two fastest Celite rows dropped", "celite_A_gap_se_mm", lambda: CEL_DROP["gap_se"]),
+    ("the two fastest Celite rows dropped", "celite_slope_ratio_free", lambda: CEL_DROP["ratio"]),
+    ("the two fastest Celite rows dropped", "celite_slope_ratio_free_se", lambda: CEL_DROP["ratio_se"]),
+    ("only the n-butane column of Table 4 counted", "table4_n_plate_heights",
+     lambda: int(T4.hetp_n_butane_mm.notna().sum())),
+    ("+0.3 mm on every Sterchamol H", "sterchamol_A_below_celite_t",
+     lambda: (P["eq54_A_n_butane"] - b3_off["A"]) / se3_off["A"]),
+    ("lambda = 3 for every mesh size", "skewness_table3_min", lambda: min(SKEW_LAM3)),
+    ("lambda = 3 for every mesh size", "skewness_table3_max", lambda: max(SKEW_LAM3)),
     ("ONE station: Dirichlet inlet against Danckwerts", "pymrm_bc_insensitivity", lambda: BC_MOVE_SINGLE),
     ("bare upwind in place of van Leer", "pymrm_grid_order", lambda: ORD_UPWIND),
     ("grid ladder with its finest level repeated", "pymrm_grid_roundoff_margin",
@@ -2054,7 +2179,16 @@ SAYS = {
     "pymrm_deferred_vs_newton_H_rel": ["below 1e-5"],
     "lambda_from_table3": ["2.99"],
     "lambda_from_table3_rel_dev": ["0.24 %"],
-    "DII_from_table3_m2s": ["1.34e-10"],
+    "DII_from_table3_m2s": ["1.35e-10"],
+    "celite_A_gap_mm": ["0.6"],
+    "celite_A_gap_se_mm": ["0.5"],
+    "celite_slope_ratio_free": ["1.4"],
+    "celite_slope_ratio_free_se": ["0.4"],
+    "table4_n_plate_heights": ["36"],
+    "sterchamol_A_below_celite_t": ["2.4"],
+    "skewness_table3_min": ["0.11"],
+    "skewness_table3_max": ["0.56"],
+    "step_feed_mean_time_rel": ["below 1e-5"],
     "DII_from_table3_rel_dev": ["3.7 %"],
     "DII_D_I_sensitivity": ["1.8 %"],
     "df_celite_n_butane_um": ["10.1", "10.06"],
@@ -2113,27 +2247,29 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 #   $4\times10^{-5}$, with the bare-upwind numerical dispersion coming out at
 #   0.99999 of the predicted $h$.
 # * Table 3 refitted through eq. (49) returns $\lambda = 2.99$ against the printed
-#   3, and $D_{II} = 1.34\times10^{-10}$ m² s⁻¹ against the printed
-#   $1.3\times10^{-10}$, and the extraction turns out to be almost independent of
-#   $D_I$, which the paper never prints for that system.
+#   3, and $D_{II} = 1.35\times10^{-10}$ m² s⁻¹ against the printed
+#   $1.3\times10^{-10}$, almost independently of $D_I$. These constants hold for the
+#   50-100 mesh rows only: the paper lets $\lambda$ vary with the particle size.
 # * The film thickness comes back as 10.1, 10.6 and 8.7 µm against the printed
 #   $\approx$ 10, $\approx$ 10 and 9 µm.
-# * Eq. (21) **as printed cannot be right**: with the printed
-#   $(a+\delta)/\delta$ it gives 2 in the limit its own eq. (24) fixes at 4, and it
-#   diverges where its own eq. (25) fixes it at $a + \sqrt{2\pi}$. With $(a+\delta)/a$
-#   both limits are met. Reported, not repaired; the corrected form is used and
-#   labelled.
+# * Eq. (21) has one misprinted denominator: with the printed $(a+\delta)/\delta$ it
+#   gives 2 in the limit eq. (24) fixes at 4, and it diverges where eq. (25) fixes it
+#   at $a + \sqrt{2\pi}$. With $(a+\delta)/a$ both limits are met. The paper's Fig. 4
+#   follows the correct form, so its results are not affected.
 # * The Gaussian's shape error falls as $z^{-1/2}$ while both of the paper's own
 #   sufficient conditions fall as $z^{-1}$, so satisfying them "$\ll 1$" is weaker
-#   than it looks: at the column that produced Table 3, the groups are $2\times10^{-3}$
-#   and the skewness is still 0.14 (both printed above).
+#   than it looks: for the 50-100 mesh packing at 0.091 mm s⁻¹, one of the nine
+#   conditions of Table 3, the groups are 2.4e-3 and 3.4e-3 and the skewness is still
+#   0.14. Over the nine conditions, with the paper's $\lambda$ for each mesh size, the
+#   skewness runs from 0.11 to 0.56.
 #
 # **What it cannot conclude.**
 #
-# * **Nothing about whether eq. (53) is right.** Its three constants were fitted to
-#   the twelve points they are compared with. Every residual in section 1 is a
-#   goodness of fit and is labelled as one; the closest thing to a test in the
-#   paper is the slope ratio of section 4, which is one number.
+# * **Nothing about whether eq. (53) is right.** The constants of eqs. (54) and (55)
+#   were fitted to the points they are compared with, twelve per formula. Two checks
+#   do not need the film thickness: the slope ratio, which the paper's fit passes (1.6
+#   against 1.448), and an equal eddy term for both gases, which it fails (0.3 against
+#   0.8 mm). Free fits have errors too large to decide either (section 4).
 # * **Nothing about $\gamma$ or $d_f$ as physical quantities.** They are the
 #   paper's own inversions, redone, and the velocity-convention ambiguity of
 #   section 5 cannot be closed from what is printed: under the interstitial
@@ -2146,17 +2282,25 @@ claims.report();   # the semicolon keeps the notebook from echoing the payload
 # * **Nothing about the ion-exclusion column's geometry.** Its length is printed
 #   nowhere; the value used here is recovered from Table 3 (printed above) and is
 #   an inference, not a measurement.
-# * **Nothing about eq. (53) in a real gas chromatograph.** These columns run at
-#   0.046 to 31 mm s⁻¹ with plate heights of 0.56 to 16 mm. Modern capillary columns
-#   are three orders of magnitude away in both.
+# * **Nothing about open capillary columns.** Eq. (53) has a packing term and puts all
+#   exchange resistance in the liquid. The gas columns of Table 4 are packed, and run
+#   at 1.7 to 31 mm s⁻¹ with plate heights of 1.1 to 6.0 mm.
 #
-# **How to reuse the solver.** `Column` is eqs. (29)/(30) with nothing case-specific
-# in it: give it $u$, $D$, $\alpha$, $K$, $F_I$, $F_{II}$ and a length. Any linear
-# two-phase column with a first-order exchange is the same object, an adsorption
-# breakthrough ([`J1.7`](../J1.7-rosen-solid-diffusion-breakthrough/)), an ion-exchange column, a
-# simulated-moving-bed section. The two-station cumulant reading is the part worth
-# copying: it gives the asymptotic plate height without ever needing to know what
-# the inlet did, and it costs one extra recording station.
+# **How to reuse the solver.** `Column` is eqs. (29)/(30): give it $u$, $D$, $\alpha$,
+# $K$, $F_I$, $F_{II}$, a length and a number of cells. It also describes an adsorption
+# or ion-exchange column with a linear isotherm if the uptake may be written as a linear
+# driving force ([`J1.5`](../J1.5-ldf-breakthrough/)), with rate constant $\alpha K/F_{II}$.
+# `Column.run` starts from an empty column and feeds a Gaussian pulse; for a step feed,
+# override `Column.inlet` as `StepColumn` does (its mean breakthrough time agrees with
+# the balance to below 1e-5). Diffusion inside spheres
+# ([`J1.7`](../J1.7-rosen-solid-diffusion-breakthrough/)) is a different model: with the
+# same mean and variance its breakthrough curve has another shape, most visibly in a
+# column of few transfer units.
+#
+# The two-station cumulant reading is the part worth copying: it gives the asymptotic
+# plate height whatever the inlet did, for one extra recording station. Keep the second
+# station at least five times $2D/u$ upstream of the outlet; a record taken at the
+# outlet itself is not covered.
 #
 # **The single-station form is in the break table** rather than in the results.
 # On this column it is only slightly out (break table 1 prints by how much),

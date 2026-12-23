@@ -8228,12 +8228,12 @@ models:
 
   - id: J1.10
     slug: van-deemter-plate-height
-    title: "The van Deemter equation: the three terms, the constants they were read off, and what the Gaussian costs"
+    title: "The van Deemter equation: the derivation holds, the constants are uncertain"
     description: >
-      Every chromatography textbook prints H = A + B/u + Cu and attributes it to van Deemter,
-      Zuiderweg and Klinkenberg (1956). This page rebuilds the paper's chain from the two-phase
-      balance to the three constants, computes the plate height a second way with a pymrm
-      solution of the column, and finds one printed equation that cannot be right.
+      The 1956 paper behind H = A + B/u + Cu, step by step. Within its linear model the derivation holds,
+      also when pymrm solves the column without using the formula. The constants of the gas-liquid columns
+      are uncertain: they rest on 36 plate heights, and the two fits to one column give a different A where
+      the theory requires the same. The page also corrects one misprinted denominator, in eq. (21).
     section: J
     status: published
     page: pages/J1.10-van-deemter-plate-height/
@@ -8242,8 +8242,9 @@ models:
     structures: [S4]
     phases: [gas-liquid, liquid-solid]
     predicts:
-      - the plate height of a chromatographic column as A + B/u + Cu, with each constant a product
-        of printed physical quantities rather than a fitted number
+      - the plate height of a chromatographic column as A + B/u + Cu, with each constant written in
+        diffusivities, particle size, phase fractions and film thickness; the packing factors and the
+        film thickness are themselves found from the fitted constants
       - the optimum carrier velocity and the minimum plate height, sqrt(B/C) and A + 2 sqrt(BC),
         checked against a root of dH/du found on the physical range
       - the effective liquid film thickness d_f from a measured C term, for three column/solute
@@ -8274,8 +8275,8 @@ models:
         note: >
           NOT ON DISK, NOT READ. Table 2's measurements originate with them; every value on this
           page is van Deemter et al.'s restatement of them, and the page claims nothing about the
-          original. The 1956 reference list prints this entry with a damaged year field and no
-          repair was attempted.
+          original. The 1956 reference list prints this entry as "54 50 45" (1954, volume 50, p. 45,
+          without the "19").
       - authors: ["Lapidus, L.", "Amundson, N. R."]
         container: "Journal of Physical Chemistry 56 984 (1952)"
         note: >

@@ -1,8 +1,20 @@
-# J1.10: The van Deemter equation
+# J1.10: The van Deemter equation: the derivation holds, the constants are uncertain
 
 **Catalog ID:** `J1.10` · **Section:** J · **Tier:** T0 · **Priority:** P1 ·
 **Structures:** `S4` (1-D transient PDE) · **Data tier:** 6 (the source's own
 four printed tables, transcribed; **no figure digitised**)
+
+A chromatographic column carries a mixture past a material that holds each
+component back for a different time; on the way each band widens, and the plate
+height $H$ measures how fast. In 1956 van Deemter, Zuiderweg and Klinkenberg
+wrote $H = A + B/u + Cu$, with $u$ the velocity of the carrier, as the sum of
+three causes: irregular flow through the packing ($A$), molecular diffusion along
+the column ($B/u$) and slow exchange with the material ($Cu$). This page repeats
+their steps from the Gaussian band to the formula, and also solves the material
+balance of the column numerically without using the formula. **Within the paper's
+linear model the derivation holds, but the constants are uncertain: for the
+gas-liquid columns they rest on 36 <!-- claim: table4_n_plate_heights --> plate heights, and the two fits to one column
+give a different $A$ (0.3 and 0.8 mm) where the theory requires the same.**
 
 Reproduces J. J. van Deemter, F. J. Zuiderweg and A. Klinkenberg, "Longitudinal
 diffusion and resistance to mass transfer as causes of nonideality in
@@ -18,7 +30,8 @@ crop of a render at the scan's resolution.
 **The paper prints four tables, not two.** Table 1 (p. 277) is the feed-volume
 experiment, Table 2 (p. 280) is Simpson & Wheaton's ion-exclusion data restated,
 Table 3 (p. 281) is the plate heights derived from Table 2, and Table 4 (p. 286)
-is the gas-liquid measurement that produces the three-term formula. All four are
+is the gas-liquid plate heights of eqs. (54) and (55), which the paper says were
+obtained by Keulemans (p. 273). All four are
 transcribed; the two that carry the plate height are 3 and 4.
 
 **No point was taken off any figure.** The ambiguous readings were settled by
@@ -32,8 +45,9 @@ endpoints came from which route.
 
 ## Fit, not test, where it matters
 
-**Eqs. (54) and (55) were fitted by the authors to the twelve Table 4 points
-this page compares them against**, and the paper says so: "the values of the
+**The constants of eqs. (54) and (55) were fitted by the authors to the Table 4
+points this page compares them against**, twelve per formula. The paper calls
+those of (54) uncertain: "the values of the
 constants in (54) are highly uncertain, owing to the relatively small number of
 experimental data that were available". Every residual against Table 4 here is
 a *goodness of fit*, is called one, and is reported beside a null baseline (the
@@ -45,17 +59,19 @@ measurement of either constant.
 
 ## What the page shows
 
-- **The 1956 algebra is sound, all four steps.** (34) to (38), (38) + (45, 46, 48)
-  to (49) and its $C$, (38) + (41, 50, 51) to (52): each residual simplifies to
-  exactly zero. The paper names the route for each but never prints the
-  manipulation. A route the paper never takes, the Laplace transform of eqs.
-  (29)/(30), whose residence-time cumulants give $H = \kappa_2/\kappa_1^2$,
-  reproduces eq. (38) symbolically as well.
+- **The 1956 algebra is sound.** (34) to (38), (38) + (45, 46, 48) to (49) and its
+  $C$, (38) + (41, 50, 51) to (52): each residual simplifies to exactly zero. A
+  separate route, the Laplace transform of eqs. (29)/(30), whose residence-time
+  cumulants give $H = \kappa_2/\kappa_1^2$, reproduces eq. (38) symbolically as well.
+  The paper credits the approximations behind its Gaussian to van der Waerden, notes
+  that Klinkenberg and Sjenitzer had computed the same variances (pp. 280, 287), and
+  calls itself an extension of Glueckauf's work (p. 273).
 
 - **Eq. (38), computed without eq. (38).** Integrating eqs. (29)/(30) in time
   with pymrm and reading $H$ from the difference of the first two time moments
   at two interior stations agrees to 4.1e-5 <!-- claim: pymrm_H_vs_eq38_rel -->.
-  The two-station difference cancels every boundary effect: swapping a Danckwerts
+  The two-station difference cancels the inlet condition and the pulse shape (the
+  outlet must be far downstream of the second station): swapping a Danckwerts
   inlet for a Dirichlet one moves $H$ by below 1e-5 <!-- claim: pymrm_bc_insensitivity -->
   relative (a bound, because it is a difference of two nearly equal plate
   heights), while the same swap read from one station is not cancelled.
@@ -81,15 +97,16 @@ measurement of either constant.
 - **$D_{II}$ and $\lambda$ recovered from Table 3.** Refitting eq. (49) on the
   five varying-flow rows gives $\lambda$ = 2.99 <!-- claim: lambda_from_table3 -->
   against the printed 3 (0.24 % <!-- claim: lambda_from_table3_rel_dev -->) and
-  $D_{II}$ = 1.34e-10 <!-- claim: DII_from_table3_m2s --> m² s⁻¹ against the
+  $D_{II}$ = 1.35e-10 <!-- claim: DII_from_table3_m2s --> m² s⁻¹ against the
   printed "$1.3\times10^{-10}$" (3.7 % <!-- claim: DII_from_table3_rel_dev -->). The
-  extraction is **almost independent of $D_I$**, which the paper never prints
-  for that system: it moves only 1.8 % <!-- claim: DII_D_I_sensitivity --> as
-  $D_I$ is swept twofold and then removed altogether.
+  extraction is **almost independent of $D_I$**, for which the paper gives only
+  "about 10 times" $D_{II}$: it moves only 1.8 % <!-- claim: DII_D_I_sensitivity --> as
+  $D_I$ is swept twofold and then removed altogether. One pair of constants does not
+  describe all particle sizes: the paper lets $\lambda$ vary with the size (p. 282).
 
-- **The film thickness, three times.** 10.06 <!-- claim: df_celite_n_butane_um -->,
-  10.57 <!-- claim: df_celite_iso_butane_um --> and
-  8.66 <!-- claim: df_sterchamol_um --> µm from three different printed constant sets,
+- **The film thickness, three inversions for two columns.** 10.06 <!-- claim: df_celite_n_butane_um -->,
+  10.57 <!-- claim: df_celite_iso_butane_um --> (both Celite) and
+  8.66 <!-- claim: df_sterchamol_um --> µm (Sterchamol),
   against the paper's $\approx 10$, $\approx 10$ and 9 µm. Eq. (56)'s coefficient
   comes back at 3.333e-8 <!-- claim: eq56_coefficient --> against the printed
   "$3.3\times10^{-8}$".
@@ -110,7 +127,8 @@ measurement of either constant.
   split: Fig. 8's own printed labels fix low = height for the 50-100 mesh row, and
   the page prints the rows where the two routes invert.
 
-- **A printed equation that cannot be right.** Eq. (21) as printed carries
+- **One misprinted denominator, in eq. (21).** The paper's own Fig. 4 follows the
+  correct form, so its results are not affected. Eq. (21) as printed carries
   $(a+\delta)/\delta$ where the derivation and the paper's *own* eqs. (24) and
   (25) require $(a+\delta)/a$: as printed it tends to 2
   <!-- claim: eq21_printed_a0_limit --> in the limit eq. (24) fixes at 4, and
@@ -144,10 +162,13 @@ $F_Iu/\alpha$", and how much larger is never said.
 Because the cumulants of a linear column are exactly additive in $z$, $\kappa_3$
 and $\kappa_4$ per unit length give the skewness and excess kurtosis of a column
 of any length in closed form. **Both of the paper's groups fall as $1/z$; the
-skewness falls only as $z^{-1/2}$.** At the ion-exclusion column that produced
-Table 3 the groups are 2.4e-3 <!-- claim: group1_at_recovered_column --> and
+skewness falls only as $z^{-1/2}$.** For the 50-100 mesh packing at 0.091 mm/s, one
+of the nine conditions of Table 3, the groups are
+2.4e-3 <!-- claim: group1_at_recovered_column --> and
 3.4e-3 <!-- claim: group2_at_recovered_column -->, comfortably "$\ll 1$", and the
-elution curve is still skewed by 0.14 <!-- claim: skewness_at_recovered_column -->.
+elution curve is still skewed by 0.14 <!-- claim: skewness_at_recovered_column -->;
+over the nine conditions, with the paper's $\lambda$ for each mesh size, it runs from 0.11 <!-- claim: skewness_table3_min -->
+to 0.56 <!-- claim: skewness_table3_max -->.
 Reaching a skewness of 0.05 needs a column 8.2 <!-- claim: z_for_skewness_over_column -->
 times longer (in closed form, and checked by a root find).
 
@@ -163,10 +184,18 @@ has no such problem: it is grid-limited and barely moves with $\Delta t$.
 ## What the page cannot conclude
 
 - **Nothing about whether eq. (53) is right.** Its constants were fitted to the
-  points it is compared with. The nearest thing to a test the paper offers is the
-  slope ratio, 1.448 <!-- claim: slope_ratio_theory --> predicted from the two
-  printed $KF_I/F_{II}$ against the paper's "about 1.5" and eq. (54)'s "1.6",
-  and that is one number.
+  points it is compared with. The paper has two checks that do not need the film
+  thickness: the slope ratio, which its fit passes (1.6 against
+  1.448 <!-- claim: slope_ratio_theory -->), and an equal eddy term for both gases,
+  which its fit fails (0.3 against 0.8 mm). Free fits decide neither: they give a
+  slope ratio of 1.4 <!-- claim: celite_slope_ratio_free --> ± 0.4
+  <!-- claim: celite_slope_ratio_free_se --> and eddy terms
+  0.6 <!-- claim: celite_A_gap_mm --> ± 0.5 <!-- claim: celite_A_gap_se_mm --> mm apart
+  (one standard error).
+- **Nothing about whether the eddy term differs between the two columns.** The free
+  $A$ of Sterchamol lies 2.4 <!-- claim: sterchamol_A_below_celite_t --> standard
+  errors below the 0.3 mm of eq. (54), but the free $A$ of the Celite rows is too
+  uncertain for the paper's "certainly smaller".
 - **Nothing about $\gamma$ or $d_f$ as physical quantities.** They are the
   paper's own inversions, redone, and the velocity convention moves them in
   opposite directions: $\gamma$ up by $1/F_I$, $d_f^2$ down by $F_I$, each by up
@@ -199,3 +228,11 @@ data/          four tables + the printed scalars, each with a provenance sidecar
   the current inlet value $H$ moves below 1e-6 <!-- claim: pymrm_dt_swing_H -->
   relative over a 16-fold range of the step.
 - 2026-11-19: said that the time order of $\mu_1(z_2)$ was claimed "between 1.5 and 2.5" and that the orders "fall from about 2 at the coarse end to about 1". Both came from the same stale inlet data. With the current inlet value the successive differences of $\mu_1(z_2)$ change sign 1 <!-- claim: pymrm_dt_mu1_sign_changes --> time on the ladder, so the limited march has no regular order there, and the page claims a time order only with the limiter off.
+- 2026-12-23: said that Table 4 (and Table 1) was measured by the authors. The paper says that the gas-liquid results were obtained by Keulemans (p. 273), and does not say who measured Table 1.
+- 2026-12-23: gave the additive Gaussian as the paper's own contribution. The paper credits its approximations to van der Waerden, says that Klinkenberg and Sjenitzer had the same variances, and calls itself an extension of Glueckauf's work.
+- 2026-12-23: said that only the gas-liquid section gives a three-term formula and that it reuses $\lambda$ and $D_{II}$ of the ion-exclusion section. Eq. (49) has three terms too, and the gas-liquid section finds its own values.
+- 2026-12-23: said that the formula rests on twelve points and three numbers. Table 4 has 36 plate heights, twelve for each of three formulas.
+- 2026-12-23: said that the free Sterchamol $A$ is also consistent with the 0.3 mm of the Celite column (it lies 2.4 <!-- claim: sterchamol_A_below_celite_t --> standard errors below), and that the slope ratio is the paper's only test of eq. (53). There is a second one, an equal eddy term for both gases, which eq. (54) fails.
+- 2026-12-23: said that eq. (53) can be evaluated from printed quantities, each constant being a product of them. The paper finds $\gamma D_I$, $\lambda$ and $d_f$ from the fitted constants.
+- 2026-12-23: said that the difference of two stations cancels every exit effect. It cancels only what happens before the first station; the second station must be well upstream of the outlet.
+- 2026-12-23: the reuse advice offered `Column` for Rosen's breakthrough (`J1.7`), which is diffusion in spheres, and for a simulated-moving-bed section, which does not start empty; and it put capillary columns three orders of magnitude from "these columns" with ranges that mixed in the ion-exclusion column.
