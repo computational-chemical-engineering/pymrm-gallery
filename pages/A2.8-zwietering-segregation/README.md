@@ -7,24 +7,36 @@ Reproduces Th. N. Zwietering, *The degree of mixing in continuous flow systems*,
 **Chemical Engineering Science 11(1) 1-15 (1959)**,
 [doi:10.1016/0009-2509(59)80068-3](https://doi.org/10.1016/0009-2509(59)80068-3).
 
-> **The page range is not 1-11.** The article is cited that way essentially
-> everywhere. Its last page carries the printed folio **15**, holds eqs. (II, 11)
-> and (II, 12) and the three-item reference list, and the printed folios run 1 to
-> 15 without a gap. Read off a 300 dpi render, not from metadata.
-
 ## What the page shows
 
-For a reaction of any order other than one, knowing the residence-time
-distribution is **not enough** to fix the conversion. Zwietering's two extremes,
-Danckwerts' complete segregation (mixing as late as possible) and his own state of
-maximum mixedness (as early as possible), bracket every reactor with that RTD.
+**A residence-time distribution (RTD) does not fix the conversion of a reaction that is
+not first order. For a power-law rate Zwietering gives two limits for one RTD: mixing as
+late as possible (complete segregation) and mixing as early as possible (maximum
+mixedness). For a second-order reaction with the RTD of two equal stirred tanks the gap
+between them is largest, 5.4 <!-- claim: bracket_gap_peak_points_n2 --> points of conversion, near
+$kc_0\tau$ = 10 <!-- claim: bracket_gap_peak_K_n2 --> (rate constant times feed concentration times
+mean residence time). At $kc_0\tau = 50$ it is only
+4.0 <!-- claim: bracket_gap_K50_points_n2 --> points, but the unconverted fraction differs by a
+factor 2.1 <!-- claim: bracket_max_ratio_hi_over_lo -->. For a rate law whose curvature changes
+sign, such as one with strong inhibition by the reactant, the two need not be bounds: in one
+computed case two well-mixed tanks with the same RTD convert more than both.**
 
-The page reproduces all 44 <!-- claim: n_printed_conversions --> conversions and
-all 8 <!-- claim: n_printed_J --> degrees of segregation he printed, with **zero
-fitted parameters**, and then measures the thing the bounds exist for: how wide the
-bracket is. It is wide, and it widens with reaction rate: a factor
-**2.12** <!-- claim: bracket_max_ratio_hi_over_lo --> between the two bounds at
-$kc_0\tau = 50$ for a two-tank RTD. Both of Zwietering's *intermediate* reactors
+The page uses the two states as bounds only for a rate whose curvature keeps one sign
+over the concentrations that occur. That is a condition of use, not a theorem of the
+paper: Zwietering proves that maximum mixedness has the smallest degree of segregation
+$J$, and states the limits on conversion for an order above or below one without proof.
+With the inhibited rate $\tau R/c_0 = K\gamma/(1 + A\gamma)^2$, $K = 30$ and $A = 7.5$, the
+two states convert 49.5 <!-- claim: inhibited_conversion_segregation --> % and
+62.3 <!-- claim: inhibited_conversion_max_mixedness --> %, and two real ideally mixed tanks
+with the same RTD 66.6 <!-- claim: inhibited_conversion_two_tanks --> %.
+
+The page compares all 44 <!-- claim: n_printed_conversions --> conversions and all
+8 <!-- claim: n_printed_J --> degrees of segregation he printed with computed values, with **zero
+fitted parameters**: 40 <!-- claim: tables_within_0p001_interchanged --> conversions agree within
+0.001 and 7 <!-- claim: J_reproduced_within_1e-4 --> degrees of segregation within 1e-4, two of which
+are 1 by definition. It then measures how wide the bracket is for his second-order
+rate. The ratio of the two exit concentrations grows with reaction rate, while the gap
+in conversion passes a maximum. Both of Zwietering's *intermediate* reactors
 sit well inside the band, between 0.23 <!-- claim: bracket_mu_min --> and
 0.85 <!-- claim: bracket_mu_max --> of its width, so the bracketing check is a check
 that can fail.
@@ -49,24 +61,26 @@ that can fail.
    two-tank companion meets its closed form and Appendix I's variance identity
    closes. Reported as unresolved.
 
-Also measured: Zwietering's own hand-integration error. Every *algebraic* row in
-both tables is inside one unit of his last decimal (0.001), though
-4 <!-- claim: tables_algebraic_cells_outside_half_unit --> algebraic cells miss by
-more than half a unit; the only row outside 0.001 is the
-maximum-mixedness row he had to integrate by hand for the two-tank RTD, which
-carries a **+1.10 %** <!-- claim: mm_2tank_mean_bias --> bias with all four printed
-deviations of one sign.
+Also measured: the deviation of Zwietering's stepwise integration. Every *algebraic* row
+in both tables is inside one unit of his last decimal (0.001), though
+4 <!-- claim: tables_algebraic_cells_outside_half_unit --> algebraic cells miss by more than half a
+unit. The only row outside 0.001 is maximum mixedness for the two-tank RTD, which carries
+a **+1.10 % <!-- claim: mm_2tank_mean_bias -->** bias with all
+4 <!-- claim: mm_2tank_deviations_positive --> printed deviations of one sign; the cause is not
+established. The same integration for three tanks agrees.
 
 ## What pymrm contributes
 
-Eq. (31) is normally solved as an initial-value problem integrated backwards from
-infinite life expectancy. Written conservatively,
+The conservative form is Zwietering's own balance over a slice (his p. 9), from which
+he derives eq. (31); he then integrates eq. (31) backwards from infinite life
+expectancy as an initial-value problem. The pymrm part is to discretise the balance
+itself,
 
 ```
 div(v gamma) = E(x) - K w(x) gamma^p ,    v = -w(x) ,    x = lambda/tau
 ```
 
-it becomes an ordinary convection-reaction boundary-value problem with a decaying
+an ordinary convection-reaction boundary-value problem with a decaying
 velocity field and a distributed side feed: `construct_convflux_upwind` and
 `construct_div`, van Leer face fluxes with their exact Jacobian from `ConvFluxTVD`,
 the source derivative as a diagonal from `construct_coefficient_matrix`, and
@@ -78,7 +92,14 @@ second route to the same discrete solution. For this scalar equation the grid is
 not needed: the gridless DOP853 integration at a loose tolerance is as fast and
 more accurate than the 800-cell solve. What the conservative form adds is the
 closed discrete balance, the whole profile as one Newton system, and the operator
-stack a model with side feeds, a second phase or a measured RTD on a grid reuses.
+stack that extends to problems a backward march cannot do, such as axial dispersion or
+a countercurrent second phase. Side feeds and a measured RTD do not need it:
+Zwietering recommends the march for a tracer curve (his p. 9). `MaxMixedness` takes
+another RTD as a function `w(x)`; its domain must end where `w` first reaches
+zero, at the latest where the record ends, and its source is taken from the face values of `w`, because $E$ at the cell centres costs
+8.0e-3 <!-- claim: laminar_error_source_at_centres --> in $c_e/c_0$ for an RTD with a jump
+(laminar tube, $K = 1$, 800 cells to $X = 20$; the error depends on where the jump
+falls in its cell).
 
 The dashes in Zwietering's maximum-mixedness rows are filled in. He integrated
 eq. (31) only for $K = 5, 10, 20, 30$.
@@ -94,11 +115,15 @@ eq. (31) only for $K = 5, 10, 20, 30$.
 | discrete balance with the exit read on the face | below 1e-12 <!-- claim: mm_balance_gap_face --> |
 | grid refinement | order 2.00 <!-- claim: mm_grid_order_vanleer --> (van Leer), 1.00 <!-- claim: mm_grid_order_upwind --> (bare upwind), every rung of one sign |
 | domain truncation | decay 8.44 <!-- claim: mm_truncation_decay_rate --> per unit X at K = 10; below 1e-13 <!-- claim: mm_truncation_error_at_X6_all_cases --> at X = 6 in every printed case (the DOP853 tolerance floor) |
-| exit at the first cell centre, uniform grids | first order (0.90 to 0.99 from 200 to 3200 cells), face read second order |
+| exit at the first cell centre, uniform grids | first order (0.90 <!-- claim: exit_cell_shift_order_uniform_min --> to 0.99 <!-- claim: exit_cell_shift_order_uniform_max --> from 200 to 3200 cells), face read second order |
 | exponential RTD to stirred-tank root (his eq. II, 12) | below 1e-12 <!-- claim: limit_exponential_rtd_max_dev --> |
 | first order: both bounds collapse onto (1+K/n)^-n | below 1e-12 <!-- claim: limit_first_order_vs_exact --> (the routes share the RTD functions) |
-| plug-flow limit (300 tanks) | bracket 4.0 % <!-- claim: limit_plugflow_rel_width_n300 --> wide, down from 83 % <!-- claim: bracket_rel_width_K30_n2 --> at 2 tanks |
+| plug-flow limit (300 tanks), $K = 30$ | bracket 4.0 % <!-- claim: limit_plugflow_rel_width_n300 --> of the segregated exit concentration, down from 83 % <!-- claim: bracket_rel_width_K30_n2 --> at 2 tanks |
 | bracket reverses through order one | +8.3e-3 <!-- claim: order_margin_p_1p1 --> at p = 1.1, -7.4e-3 <!-- claim: order_margin_p_0p9 --> at p = 0.9 |
+| any-rate-law integration with the second-order rate, against the routes above | below 1e-8 <!-- claim: rate_states_vs_second_order_routes --> |
+| inhibited rate, two mixed tanks against the two states | 4.3 <!-- claim: inhibited_points_outside_the_pair --> points of conversion outside them |
+| laminar-tube RTD (a jump), source from the face values of `w` | below 1e-4 <!-- claim: laminar_error_source_from_faces --> on 400 to 3200 cells |
+| triangular RTD, domain ending at the end of the record | below 1e-7 <!-- claim: triangle_error_domain_at_record_end --> |
 | printed degrees of segregation | 7 <!-- claim: J_reproduced_within_1e-4 --> to 4.3e-5 <!-- claim: J_max_dev_seven_of_eight --> (four exact rationals); 1 unresolved |
 | Appendix I variance identity | below 1e-12 <!-- claim: J_variance_identity_residual --> |
 | defect injection | every claim failed by at least one row |
@@ -111,6 +136,49 @@ insensitivity belongs to the domain length rather than to the check.
 
 ## Corrections
 
+- 2026-12-23: called the conservative form of eq. (31) this page's reformulation. It is
+  Zwietering's own balance over a slice (p. 9), from which he derives eq. (31).
+- 2026-12-23: stated that the page reproduces all 44 conversions and all 8 degrees of
+  segregation. 40 <!-- claim: tables_within_0p001_interchanged --> conversions agree within 0.001 and
+  7 <!-- claim: J_reproduced_within_1e-4 --> degrees of segregation within 1e-4, two of which are 1
+  by definition.
+- 2026-12-23: explained the zero exit concentration at order 0.5 by complete conversion that
+  "for an order below one is reached in finite time". That is not the reason: at the same
+  $K = 10$ maximum mixedness leaves 0.0012 <!-- claim: limit_order_0p7_mm_exit --> at order 0.7.
+- 2026-12-23: gave the conversions at the two limits right after a sentence on $K = 30$,
+  without saying that they belong to $K = 50$.
+- 2026-12-23: stated that the article is universally cited as pages 1-11. That is false;
+  Crossref lists 1-15, the range the page uses.
+- 2026-12-23: described a third term in eq. (31), "the loss of the material that leaves".
+  The equation has two, the reaction and the dilution by fresh side feed. Nothing leaves
+  through the side tubes.
+- 2026-12-23: attributed the bias of the two-tank maximum-mixedness row to a first-order
+  hand integration, and listed "one entrance and one exit" as Zwietering's assumption. The
+  cause was not tested, and he states (p. 4) that one entrance and one exit are not
+  necessary.
+- 2026-12-22: stated that for "a reaction of any order other than one" the two extremes
+  "bracket every reactor with that RTD", and that the band is the "reachable set, not a
+  loose envelope". The page takes this as a bound only for a power-law rate, or a rate whose
+  curvature keeps one sign. With $\tau R/c_0 = 30\gamma/(1 + 7.5\gamma)^2$ two ideally mixed
+  tanks convert 66.6 <!-- claim: inhibited_conversion_two_tanks --> %, outside the
+  49.5 <!-- claim: inhibited_conversion_segregation --> % to
+  62.3 <!-- claim: inhibited_conversion_max_mixedness --> % of the two states. Zwietering
+  proves that $J$ is minimal, not that the conversion is bounded, and nothing shows
+  that the whole band is reachable.
+- 2026-12-22: stated that the bracket "is wide, and it widens with reaction rate" and
+  called it an error bar on conversion that "*widens* with $K$ rather than closing". Only
+  the ratio of the two exit concentrations grows. The gap in conversion (two tanks) is
+  largest, 5.4 <!-- claim: bracket_gap_peak_points_n2 --> points, near
+  $K$ = 10 <!-- claim: bracket_gap_peak_K_n2 --> and falls to
+  4.0 <!-- claim: bracket_gap_K50_points_n2 --> points at $K = 50$.
+- 2026-12-22: stated that Danckwerts (1953) "introduced the *degree of segregation* $J$".
+  Zwietering takes $J$ from Danckwerts, *The effect of incomplete mixing on homogeneous
+  reactions* (Amsterdam 1957). The 1953 paper defines another quantity, an area between
+  $F$-diagrams.
+- 2026-12-22: stated that for side feeds, a second phase or a measured RTD "an
+  initial-value march is no longer available". It is for side feeds, which eq. (31)
+  already marches, and for a measured RTD, for which Zwietering recommends it (p. 9). It
+  is not for axial dispersion or a countercurrent second phase.
 - 2026-10-31: the break table said the flipped reaction sign "sends the answer to
   28984", with the interior reactor still inside the bracket, and that the solver
   refusing to converge catches it. 28984 was the iterate at which the
@@ -166,7 +234,7 @@ insensitivity belongs to the domain length rather than to the check.
 ```
 index.py           the page source (jupytext percent format), paired with index.ipynb
 index.ipynb        the executed notebook
-model.py           RTD functions, the four mixing states, MaxMixedness, mm_ode, J
+model.py           RTD functions, the four mixing states, MaxMixedness, mm_ode, rate_states, J
 test_model.py      fast checks of model.py and one stored claim
 meta.yaml          page metadata
 agreement.json     the claims, format 2, written by the last cell

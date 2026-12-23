@@ -30,6 +30,9 @@ MaxMixedness
 mm_ode
     The same state from eq. (31) in its non-conservative form, integrated as
     an initial-value problem by DOP853: no grid, no flux, no pymrm.
+rate_states
+    Complete segregation, maximum mixedness and ``n`` ideally mixed vessels for
+    any rate law ``R(gamma)``.
 var_alpha, J_real_mixed, J_real_seg, alpha_P, J_mm, var_within_mm
     Danckwerts' degree of segregation ``J = var(alpha_P)/var(alpha)`` for the
     four states (Zwietering's eqs. 11, 27 and 28 and Appendix I).
@@ -42,13 +45,14 @@ from scipy.integrate import quad, solve_ivp
 from scipy.optimize import brentq
 from scipy.special import gammaincc, gammaln
 
+from pymrm.checks import find_roots
 from pymrm import (ConvFluxTVD, compute_boundary_values, construct_coefficient_matrix,
                    construct_convflux_upwind, construct_div, interp_cntr_to_stagg_tvd,
                    newton, vanleer)
 
 __all__ = ["E_rtd", "W_rtd", "batch", "gamma_seg", "gamma_real_seg", "gamma_real_mixed",
            "gamma_far", "MaxMixedness", "mm_ode", "var_alpha", "J_real_mixed",
-           "J_real_seg", "alpha_P", "J_mm", "var_within_mm"]
+           "J_real_seg", "alpha_P", "J_mm", "var_within_mm", "rate_states"]
 
 
 # ---- residence-time distribution of n equal stirred tanks, mean 1 ----------------
@@ -252,17 +256,34 @@ class MaxMixedness:
         Face velocity ``-1`` instead of ``-w``; for the break table.
     far_field : {"root", "one"}, optional
         Inflow value at ``x = X``: the far-field root, or 1 for the break table.
+    w : callable, optional
+        ``w(x) = 1 - F`` of another residence-time distribution, with mean 1; replaces
+        the Erlang function. ``X`` must not lie beyond the point where ``w`` reaches
+        zero: the Jacobian is singular there. The cell source is then the exact cell
+        mean of ``E = -dw/dx`` from the face values of ``w``, which also holds when
+        the distribution is sampled or has a jump. Needs ``g_in``.
+    E : callable, optional
+        With ``w``: take the cell source from ``E`` at the cell centres instead.
+    g_in : float, optional
+        With ``w``: the inflow value at ``x = X``.
     """
 
     def __init__(self, K, n, X=6.0, n_cells=800, grade=2.0, p=2.0, limiter=vanleer,
-                 rxn_sign=1.0, feed=True, v_const=False, far_field="root"):
+                 rxn_sign=1.0, feed=True, v_const=False, far_field="root", w=None, E=None,
+                 g_in=None):
+        if (w is None) != (g_in is None):
+            raise ValueError("give w and g_in together")
         self.K, self.n, self.p, self.X = K, n, p, X
         self.limiter, self.rxn_sign, self.feed = limiter, rxn_sign, feed
         self.shape = (n_cells, 1)                     # one field: never a bare (n,)
         t = np.linspace(0.0, 1.0, n_cells + 1)
         self.x_f = X * t ** grade                     # cells packed at the exit x = 0
         self.x_c = 0.5 * (self.x_f[:-1] + self.x_f[1:])
-        self.g_inf = gamma_far(K, n, p) if far_field == "root" else 1.0
+        if w is not None:
+            self.g_inf = float(g_in)
+        else:
+            self.g_inf = gamma_far(K, n, p) if far_field == "root" else 1.0
+        w_of = (lambda x: W_rtd(x, n)) if w is None else w
         # Outward normal: a dgamma/dn + b gamma = d at each end.
         #   x = 0, the exit (outflow, v < 0): no physical condition belongs here.
         #     dgamma/dx = 0 is a numerical closure: it sets the outflow face value
@@ -273,10 +294,16 @@ class MaxMixedness:
         #                                                -> a = 0, b = 1, d = gamma_inf
         self.bc = ({"a": 1.0, "b": 0.0, "d": 0.0},
                    {"a": 0.0, "b": 1.0, "d": self.g_inf})
-        w_f = np.ones_like(self.x_f) if v_const else W_rtd(self.x_f, n)
+        w_f = np.ones_like(self.x_f) if v_const else np.asarray(w_of(self.x_f), float)
         self.v = -w_f.reshape(-1, 1)                  # negative: flow toward x = 0
-        self.w_c = W_rtd(self.x_c, n).reshape(self.shape)
-        self.E_c = E_rtd(self.x_c, n).reshape(self.shape)
+        self.w_c = np.asarray(w_of(self.x_c), float).reshape(self.shape)
+        if w is None:
+            e_c = E_rtd(self.x_c, n)
+        elif E is None:
+            e_c = -np.diff(w_of(self.x_f)) / np.diff(self.x_f)
+        else:
+            e_c = np.asarray(E(self.x_c), float)
+        self.E_c = e_c.reshape(self.shape)
         conv_mat, conv_bc = construct_convflux_upwind(self.shape, self.x_f, self.x_c,
                                                       self.bc, v=self.v, axis=0)
         self.div = construct_div(self.shape, self.x_f, nu=0, axis=0)  # nu=0: Cartesian
@@ -508,7 +535,8 @@ def mm_ode(K, n, X=6.0, p=2.0, rtol=1e-12, atol=1e-14, g_start=None, backward=Tr
         Integrate from ``X`` to 0 (the model); ``False`` integrates forward from
         0 to ``X`` and exists for the break table.
     ratio : callable, optional
-        Replaces ``E/w``; for the break table.
+        Replaces ``E/w``: another distribution, or a defect for the break table.
+
     Returns
     -------
     float
@@ -522,6 +550,59 @@ def mm_ode(K, n, X=6.0, p=2.0, rtol=1e-12, atol=1e-14, g_start=None, backward=Tr
     s = solve_ivp(rhs, (X, 0.0) if backward else (0.0, X), [g0], method="DOP853",
                   rtol=rtol, atol=atol)
     return float(s.y[0, -1]) if s.success else np.nan
+
+
+def rate_states(R, n, X=15.0):
+    """Exit values of three states of mixing with one RTD, for any rate law.
+
+    The distribution is that of ``n`` equal stirred tanks. Integration by DOP853
+    and adaptive quadrature; no pymrm operator.
+
+    Parameters
+    ----------
+    R : callable
+        Dimensionless rate ``R(gamma) = tau r(c)/c0``, with ``R(0) = 0``.
+    n : int
+        Number of tanks.
+    X : float, optional
+        End of the age and life-expectation ranges, in units of ``tau``.
+
+    Returns
+    -------
+    tuple of float
+        ``c_e/c0`` under complete segregation, under maximum mixedness, and for
+        ``n`` real ideally mixed vessels in series.
+
+    Raises
+    ------
+    RuntimeError
+        When an integration fails, or when the far-field equation or a vessel
+        balance does not have exactly one root (several steady states).
+    """
+    def one_root(f, hi):
+        roots = find_roots(f, 0.0, hi, n_scan=2000)["roots"]
+        if len(roots) != 1:
+            raise RuntimeError(f"{len(roots)} roots where one steady state is expected")
+        return float(roots[0])
+
+    def march(f, span, g0):
+        s = solve_ivp(f, span, [g0], method="DOP853", rtol=1e-11, atol=1e-13,
+                      dense_output=True)
+        if not s.success:
+            raise RuntimeError(s.message)
+        return s
+
+    element = march(lambda t, y: -R(y), (0.0, X), 1.0).sol
+    knots = [0.0, 0.5 / n, 1.0 / n, 2.0 / n, 4.0 / n, 10.0 / n, X]
+    seg = sum(quad(lambda t: float(E_rtd(np.array([t]), n)[0] * element(t)[0]), a, b,
+                   limit=400)[0] for a, b in zip(knots[:-1], knots[1:]))
+    far = one_root(lambda g: R(g) + n * (g - 1.0), 1.0)
+    mixed = march(lambda x, y: R(y) + E_rtd(np.atleast_1d(x), n)[0] / W_rtd(x, n) * (y - 1.0),
+                  (X, 0.0), far).y[0, -1]
+    g = 1.0
+    for _ in range(n):
+        g = one_root(lambda v, up=g: R(v) + n * (v - up), g)
+    return float(seg), float(mixed), g
 
 
 # ---- the degree of segregation ----------------------------------------------------
