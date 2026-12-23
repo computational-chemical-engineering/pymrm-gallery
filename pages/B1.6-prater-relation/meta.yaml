@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.3.0"
-runtime_seconds: 95
+runtime_seconds: 120
 datasets: []
 
 validation:
@@ -27,27 +27,38 @@ validation:
   - an independent scipy.solve_bvp collocation solve sharing no code with the pymrm one inherits the identity structurally, so it corroborates the profiles, not the identity; the pymrm y(u) profiles agree with it to 1.0e-6 on 800 cells at second order, against a reference that moves by less than 1e-10 when its tolerance or start point is refined
   - the effectiveness factor agrees with B1.1's shooting reference, which discretises nothing, at the same Thiele modulus to 2.0e-6 on 800 cells at second order
   - cross-page conventions; beta recovered from the two-field solution equals B1.5's beta = 0.6 and the reduced single equation B1.1/B1.5 solves has the two-field solution as its root; both are guaranteed by the identity and are labelled as convention and implementation checks, not corroboration
-  - the film breakdown matches a closed form derived on the page to round-off, on 400 cells and on 8 (the match is an algebraic identity of the discrete system, confirming the derivation rather than the solve)
+  - the film breakdown matches its closed form to round-off, on 400 cells and on 8 (the match is an algebraic identity of the discrete system, confirming the derivation rather than the solve); the ignited case (Bi_m = 100, Bi_h = 3) is solved on cells clustered at the surface and its surface concentration changes by less than 2e-3 <!-- claim: film_ignited_grid_change --> relative on four times as many
+  - "a dead core: zero-order kinetics with a rate that stops at y = 0, beyond the threshold, keeps the identity to below 1e-10 <!-- claim: dead_core_identity_violation -->, and its isothermal effectiveness factor is 0.800 <!-- claim: dead_core_eta_isothermal -->, as the closed form gives"
   - the transient breakdown vanishes identically at Le = 1 (round-off over the whole start-up), the control the theory predicts; the peaks elsewhere come from BDF2 taken to its limit in the step at second order and agree with solve_ivp on the same semi-discrete system below 2e-6
   - "which steady state: where several exist, the solve lands on the least-ignited one, the state a start-up from surface conditions reaches; 27 <!-- claim: sweep_cases_several_states --> of the sweep cases with beta > 0 have a second steady state (the solve is on the less ignited one in 27 <!-- claim: sweep_several_states_page_lowest -->), and at phi = 0.4 that is eta 1.159 <!-- claim: phi04_eta_page --> against 44.5 <!-- claim: phi04_eta_upper --> on the upper branch, equal to a resolved Le = 1 start-up to below 1e-8 <!-- claim: phi04_state_vs_startup -->"
   - defect-injection table with one row per injected defect; every claim is failed by at least one row
 
 adds: >
   Nothing to the identity itself: Prater's result is exact and its proof is two
-  lines. What is new is the size of the error when its assumptions fail, which
-  the 1958 result could only assume away. With an external film the interior
-  relation survives referenced to the SURFACE, while the bulk-referenced form
-  everyone writes is wrong by beta(1-y_s)(Bi_m/Bi_h - 1), uniformly in position,
-  a closed form derived here whose numerical match is forced by the discrete
-  harmonicity; the contribution is the derivation plus the magnitudes (up to
-  99.6 % of the temperature rise sitting outside the pellet). In a transient the
-  relation is a linear invariant of the system exactly when Le = 1; away from
-  that it is violated by up to 0.252 of beta, peaking early and decaying to zero
-  at steady state. The identity also makes a cheap unit test for any
-  non-isothermal pellet code, for one specific class of bug: it catches an
-  inconsistency between the two source terms or between the two boundary
-  conditions, linearly in the size of the defect, and nothing else; the page
-  measures both by injecting defects. In pymrm the two-field state is one
+  lines. What the page works out is the size of the error when its assumptions
+  fail. With an external film the interior relation survives referenced to the
+  SURFACE, while the bulk-referenced form is wrong by beta(1-y_s)(Bi_m/Bi_h - 1),
+  uniformly in position, for a slab, a long cylinder or a sphere in a film
+  that is the same all round. That closed form
+  is written out on the page but is not new: the largest temperature rise
+  above the bulk that follows from it, beta max(1, Bi_m/Bi_h), is the bound of
+  Hatfield and Aris (1969), as reported by Chandra et al. (2020). The page adds the
+  magnitudes (99.8 % <!-- claim: film_external_share_bih3 --> of the temperature
+  rise sits outside the pellet in the ignited case) and shows that on a square
+  prism with unequal Biot numbers, whose surface is not uniform, the relation
+  fails inside as well. In a transient the relation is a linear invariant of the
+  system exactly when Le = 1, provided the initial state satisfies it; away from
+  that it is violated, by an amount set by the Thiele modulus and the Lewis
+  number: 0.252 <!-- claim: transient_worst_violation --> of beta at Le = 10 and
+  0.146 <!-- claim: transient_peak_Le0p01 --> at Le = 0.01 for phi = 1 and beta =
+  0.2, and more at larger phi in every run made: at phi = 2, beta = 0.1 and Le =
+  10 the pellet ignites and the peak is 7.66
+  <!-- claim: transient_peak_Le10_phi2 --> times beta (Le beta = 1, far more reactant in the
+  pores than a gas holds). The identity also makes a
+  cheap unit test for any non-isothermal pellet code, for one specific class of
+  bug: it catches an inconsistency between the two source terms or between the two
+  boundary conditions, linearly in the size of the defect, and nothing else; the
+  page measures both by injecting defects. In pymrm the two-field state is one
   BlockLayout, the coupling block of the exact Jacobian one
   construct_coefficient_matrix call, and pseudo_transient reaches every case of
   the sweep from the surface state without a path in beta.
@@ -66,7 +77,8 @@ agreement: >
   Thiele modulus, 2.0e-6 on 800 cells at second order. The film failure matches
   its closed form to round-off (an algebraic identity, matched equally well on 8
   cells); the transient control at Le = 1 stays at round-off against peak
-  violations of 0.124, 0.146 and 0.252 of beta at Le = 0.1, 0.01 and 10.
+  violations of 0.124, 0.146 and 0.252 of beta at Le = 0.1, 0.01 and 10 for
+  phi = 1 and beta = 0.2.
 
 caveats: >
   Provenance tier 6, and emphatically NOT experimental validation: this is an
@@ -88,5 +100,7 @@ caveats: >
   one reaction rate is not tested; nor is variable D_e and lambda, where only a
   Kirchhoff-transformed relation between the potentials survives and the
   relation between T and c itself becomes nonlinear. Zero-order kinetics is
-  swept at small phi only, because above a threshold a dead core forms and no
-  steady state exists to test.
+  swept at small phi only, because above a threshold a dead core forms, which
+  needs a rate that stops at y = 0; one such case is solved apart from the sweep.
+  Hatfield and Aris (1969) and Carberry (1966) were not read; they are cited as
+  given by Chandra et al. (2020), Chem. Eng. J. 385, 123641.

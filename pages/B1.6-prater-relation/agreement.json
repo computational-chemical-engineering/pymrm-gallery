@@ -2,10 +2,10 @@
   "page": "B1.6",
   "format": 2,
   "env": {
-    "pymrm": "3.3.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -23,7 +23,7 @@
     },
     "beta_table_max_dT_K": {
       "kind": "value",
-      "value": 320.0,
+      "value": 160.0,
       "rtol": 1e-09,
       "unit": "K"
     },
@@ -44,6 +44,24 @@
     "sweep_largest_eta": {
       "kind": "value",
       "value": 161.64511020684688,
+      "rtol": 0.001
+    },
+    "dead_core_identity_violation": {
+      "kind": "bound",
+      "value": 2.736977311457167e-12,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "zero order with a rate that stops at y = 0, sphere, phi = 4"
+    },
+    "dead_core_centre_rise": {
+      "kind": "value",
+      "value": 0.9999999999972631,
+      "rtol": 1e-06,
+      "note": "(theta_c - 1)/beta"
+    },
+    "dead_core_eta_isothermal": {
+      "kind": "value",
+      "value": 0.8003764992202775,
       "rtol": 0.001
     },
     "baseline_identity_violation": {
@@ -201,32 +219,38 @@
     },
     "film_surface_referenced_residual": {
       "kind": "bound",
-      "value": 9.90965989822179e-12,
+      "value": 5.242334344401911e-12,
       "max": 1e-10,
       "basis": "identity",
       "note": "the interior relation referenced to the surface values"
     },
     "film_bulk_error_vs_closed_form": {
       "kind": "bound",
-      "value": 3.624109290211547e-11,
+      "value": 2.369210246254132e-10,
       "max": 1e-09,
       "basis": "identity",
       "note": "relative; the discrete system satisfies both steps of the derivation"
     },
     "film_bulk_eps_bim100_bih10": {
       "kind": "value",
-      "value": 0.2579451986110093,
+      "value": 0.25794204391393605,
       "rtol": 0.0001
     },
     "film_external_share_bih3": {
       "kind": "value",
-      "value": 0.9963422498573382,
+      "value": 0.9977092416766682,
       "rtol": 0.0001
     },
     "film_external_share_bih10": {
       "kind": "value",
-      "value": 0.24221016947533228,
+      "value": 0.24221211774365395,
       "rtol": 0.0001
+    },
+    "film_ignited_y_s": {
+      "kind": "value",
+      "value": 0.0710929114953553,
+      "rtol": 0.002,
+      "note": "Bi_m = 100, Bi_h = 3"
     },
     "film_closed_form_match_8_cells": {
       "kind": "bound",
@@ -234,6 +258,32 @@
       "max": 1e-11,
       "basis": "identity",
       "note": "the match does not depend on resolution"
+    },
+    "film_ignited_grid_change": {
+      "kind": "bound",
+      "value": 0.00011366052848726937,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "y_s at Bi_h = 3, 400 clustered cells against 1600, relative"
+    },
+    "prism_bulk_eps_midface": {
+      "kind": "value",
+      "value": 0.3567545074977828,
+      "rtol": 0.002,
+      "note": "Bi_m = 100, Bi_h = 10"
+    },
+    "prism_bulk_eps_edge": {
+      "kind": "value",
+      "value": 0.11367864967806791,
+      "rtol": 0.002,
+      "note": "Bi_m = 100, Bi_h = 10"
+    },
+    "prism_equal_biot_violation": {
+      "kind": "bound",
+      "value": 2.6989521728637555e-12,
+      "max": 1e-10,
+      "basis": "identity",
+      "note": "Bi_m = Bi_h = 100"
     },
     "transient_worst_violation": {
       "kind": "value",
@@ -301,6 +351,43 @@
       "max": 1e-10,
       "basis": "chosen",
       "note": "steady state reached by the end of the window"
+    },
+    "transient_peak_Le0p01_phi3": {
+      "kind": "value",
+      "value": 0.7518447690391811,
+      "rtol": 0.001
+    },
+    "transient_peak_Le1em4_phi3": {
+      "kind": "value",
+      "value": 0.7558154498382719,
+      "rtol": 0.001
+    },
+    "transient_peak_Le10_phi2": {
+      "kind": "value",
+      "value": 7.664064299424947,
+      "rtol": 0.002,
+      "note": "beta = 0.1"
+    },
+    "gas_charge_warming_K": {
+      "kind": "value",
+      "value": 2.9288,
+      "rtol": 1e-06,
+      "unit": "K",
+      "note": "porosity 0.5 and 1e6 J/(m3 K), chosen"
+    },
+    "transient_large_phi_grid_change": {
+      "kind": "bound",
+      "value": 0.0003062479963260589,
+      "max": 0.002,
+      "basis": "chosen",
+      "note": "peaks at phi = 2 (Le = 10) and 3 (Le = 0.01) on 200 cells against 100, relative"
+    },
+    "transient_large_phi_tol_change": {
+      "kind": "bound",
+      "value": 3.16842335412737e-06,
+      "max": 2e-05,
+      "basis": "tolerance",
+      "note": "the same peaks at rtol 1e-8 against 1e-6, relative"
     }
   },
   "quoted": {
@@ -309,9 +396,21 @@
     ],
     "transient_peak_Le0p1": [
       "0.124"
+    ],
+    "transient_peak_Le10_phi2": [
+      "more than 7"
     ]
   },
   "breaks": {
+    "dead_core_identity_violation": [
+      "heat source 1 % too large in the dead-core solve"
+    ],
+    "dead_core_centre_rise": [
+      "heat source 1 % too large in the dead-core solve"
+    ],
+    "dead_core_eta_isothermal": [
+      "rate that fades out below y = 0.01 instead of 1e-4"
+    ],
     "baseline_identity_violation": [
       "heat source with -beta (heat_factor = -1)",
       "heat source 1 % too large (heat_factor = 1.01)",
@@ -367,6 +466,43 @@
     ],
     "phi04_state_vs_startup": [
       "start-up seeded on the upper state"
+    ],
+    "film_ignited_y_s": [
+      "ignited film case on 400 uniform cells"
+    ],
+    "film_external_share_bih3": [
+      "ignited film case on 400 uniform cells",
+      "Bi_m and Bi_h swapped"
+    ],
+    "film_ignited_grid_change": [
+      "ignited film case on 400 uniform cells"
+    ],
+    "prism_bulk_eps_midface": [
+      "sphere in place of the square prism"
+    ],
+    "prism_bulk_eps_edge": [
+      "sphere in place of the square prism"
+    ],
+    "prism_equal_biot_violation": [
+      "Bi_h 1 % below Bi_m on the square prism"
+    ],
+    "gas_charge_warming_K": [
+      "initial charge at 10 atm"
+    ],
+    "transient_peak_Le0p01_phi3": [
+      "Thiele modulus 5 % low"
+    ],
+    "transient_peak_Le1em4_phi3": [
+      "Thiele modulus 5 % low"
+    ],
+    "transient_peak_Le10_phi2": [
+      "Thiele modulus 5 % low"
+    ],
+    "transient_large_phi_grid_change": [
+      "grid change read on 10 and 100 cells"
+    ],
+    "transient_large_phi_tol_change": [
+      "tolerance change read from rtol 1e-2"
     ],
     "identity_symbolic": [
       "species balance with the source's sign flipped"
@@ -424,9 +560,6 @@
     ],
     "film_bulk_eps_bim100_bih10": [
       "sphere assembled with nu = 0"
-    ],
-    "film_external_share_bih3": [
-      "Bi_m and Bi_h swapped"
     ],
     "film_external_share_bih10": [
       "Bi_m and Bi_h swapped"

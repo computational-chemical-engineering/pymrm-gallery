@@ -14,6 +14,8 @@ TwoFieldPellet
     ``div(grad y) = phi^2 R``, ``div(grad theta) = -beta phi^2 R`` on a slab,
     cylinder or sphere, with Dirichlet or film (Robin) surfaces, assembled from
     the pymrm operators with the exact Jacobian.
+SquarePrism
+    The same two fields on the cross-section of a long square prism with films.
 violation
     The identity violation ``max |(theta - 1) - beta (1 - y)| / |beta|``.
 march, march_ivp, peak_of
@@ -43,7 +45,7 @@ from pymrm import (BlockLayout, compute_boundary_values, construct_coefficient_m
                    construct_div, construct_grad, newton, pseudo_transient)
 
 __all__ = ["NU", "FirstOrder", "LangmuirHinshelwood", "ZeroOrder", "TwoFieldPellet",
-           "violation", "march", "march_ivp", "peak_of", "ReducedPellet", "collocation",
+           "SquarePrism", "violation", "march", "march_ivp", "peak_of", "ReducedPellet", "collocation",
            "shooting", "shooting_at_phi", "prater_beta"]
 
 NU = {"slab": 0, "cylinder": 1, "sphere": 2}
@@ -104,15 +106,24 @@ class ZeroOrder:
     ----------
     gamma : float
         Arrhenius number.
+    k_off : float, optional
+        With ``k_off > 0`` the rate is multiplied by ``y/(y + k_off)``, so that it
+        stops where the reactant is gone (a dead core); below ``y = 0`` the factor
+        continues along its tangent. The default 0 is the rate that never stops.
     """
 
-    def __init__(self, gamma):
-        self.gamma = float(gamma)
+    def __init__(self, gamma, k_off=0.0):
+        self.gamma, self.k_off = float(gamma), float(k_off)
 
     def __call__(self, y, theta):
         """Return ``(R, dR/dy, dR/dtheta)``."""
         r = np.exp(self.gamma * (1.0 - 1.0 / theta)) * np.ones_like(y)
-        return r, np.zeros_like(y), r * self.gamma / theta**2
+        if self.k_off == 0.0:
+            return r, np.zeros_like(y), r * self.gamma / theta**2
+        k, y_pos = self.k_off, np.maximum(y, 0.0)
+        f = np.where(y >= 0.0, y_pos / (y_pos + k), y / k)
+        df = k / (y_pos + k) ** 2
+        return r * f, r * df, r * f * self.gamma / theta**2
 
 
 def violation(v, beta, y_ref=1.0, theta_ref=1.0):
@@ -156,6 +167,9 @@ class TwoFieldPellet:
     nu : int, optional
         Overrides the geometry index of ``construct_div`` only (a defect the
         page injects); :meth:`eta` keeps the one of ``geom``.
+    grade : float, optional
+        Clusters the cells at the surface: the cell size grows by a factor
+        ``exp(grade)`` from the surface to the centre. The default 0 is uniform.
     theta_floor : float, optional
         Lower bound on ``theta`` during Newton, a numerical safeguard: the
         Arrhenius factors overflow below about ``theta = 0.012``. By the Prater
@@ -173,13 +187,15 @@ class TwoFieldPellet:
     """
 
     def __init__(self, geom="sphere", n=200, bi_m=None, bi_h=None, nu=None,
-                 theta_floor=0.2):
+                 grade=0.0, theta_floor=0.2):
         self.geom, self.n = geom, n
         self.nu_geom = NU[geom]
         nu_div = self.nu_geom if nu is None else nu
         self.layout = BlockLayout.from_fields(["y", "theta"], (n,))
         self.shape = self.layout.shape                     # (n, 2), fields last
         self.x_f = np.linspace(0.0, 1.0, n + 1)
+        if grade:
+            self.x_f = np.expm1(-grade * self.x_f) / np.expm1(-grade)
         self.x_c = 0.5 * (self.x_f[:-1] + self.x_f[1:])
         # bc: a dc/dn + b c = d with n the OUTWARD normal, one column per field.
         # centre u = 0: symmetry, dy/du = 0 and dtheta/du = 0
@@ -325,6 +341,62 @@ class TwoFieldPellet:
             v = np.asarray(v).reshape(self.shape)
             grad = [(val[0] - v[-1, 0]) / (self.x_f[-1] - self.x_c[-1])]
         return (self.nu_geom + 1.0) * float(grad[0]) / phi**2
+
+
+class SquarePrism:
+    """The two fields on the cross-section of a long square prism with films.
+
+    ``laplacian(y) = phi^2 R`` and ``laplacian(theta) = -beta phi^2 R`` on the
+    quarter ``(0, 1) x (0, 1)`` of the cross-section, symmetric at ``u = 0`` and
+    ``v = 0``, with a film on both fields at ``u = 1`` and ``v = 1``. Lengths
+    are scaled on the half width.
+
+    Parameters
+    ----------
+    n : int
+        Cells per direction.
+    bi_m, bi_h : float
+        Biot numbers of the film on the species and on the energy field.
+    """
+
+    def __init__(self, n, bi_m, bi_h):
+        self.n, self.shape = n, (n, n, 2)                  # space first, fields last
+        self.x_f = np.linspace(0.0, 1.0, n + 1)
+        self.x_c = 0.5 * (self.x_f[:-1] + self.x_f[1:])
+        bi = [[[bi_m, bi_h]]]
+        # centre planes: dy/dn = dtheta/dn = 0; surface, outward normal:
+        # dy/dn + Bi_m y = Bi_m and dtheta/dn + Bi_h theta = Bi_h
+        self.bc = ({"a": [[[1.0, 1.0]]], "b": [[[0.0, 0.0]]], "d": [[[0.0, 0.0]]]},
+                   {"a": [[[1.0, 1.0]]], "b": bi, "d": bi})
+        self.lap, self.lap_bc = 0.0, 0.0
+        for axis in (0, 1):
+            grad_mat, grad_bc = construct_grad(self.shape, self.x_f, self.x_c, self.bc, axis=axis)
+            div_mat = construct_div(self.shape, self.x_f, nu=0, axis=axis)  # 0: Cartesian
+            self.lap = self.lap + div_mat @ grad_mat
+            self.lap_bc = self.lap_bc + (div_mat @ grad_bc).toarray().reshape(-1, 1)
+
+    def solve(self, phi, beta, rate):
+        """Newton from ``y = theta = 1``; returns the state ``(n, n, 2)``, raises on failure."""
+        def residual(v):
+            v = np.asarray(v).reshape(self.shape)
+            r, r_y, r_th = rate(v[..., 0], v[..., 1])
+            src = phi**2 * np.stack([-r, beta * r], axis=-1)
+            dsrc = phi**2 * np.stack([np.stack([-r_y, -r_th], axis=-1),
+                                      np.stack([beta * r_y, beta * r_th], axis=-1)], axis=-2)
+            jac_src = construct_coefficient_matrix(
+                dsrc, shape=((self.n, self.n, 2, 1), (self.n, self.n, 1, 2)))
+            return (self.lap @ v.reshape(-1, 1) + self.lap_bc + src.reshape(-1, 1),
+                    self.lap + jac_src)
+
+        res = newton(residual, np.ones(self.shape), tol=1e-12, stagnation=True, maxfev=60)
+        if not res.success:
+            raise RuntimeError(f"square prism solve failed: {res.message}")
+        return res.x.reshape(self.shape)
+
+    def face(self, v):
+        """Values ``(n, 2)`` along the face ``u = 1``, from the middle of the face to its edge."""
+        val, _ = compute_boundary_values(v, self.x_f, self.x_c, self.bc[1], axis=0, bound_id=1)
+        return np.asarray(val).reshape(self.n, 2)
 
 
 # ------------------------------------------------------------------ transient
