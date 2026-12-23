@@ -553,12 +553,12 @@
   reason: "second review (think verdict 2026-11-29): the main reading is now reading B, theta = 10 in the kernels' time unit, so the old defect row 'theta = 10 s' is the baseline and no longer a defect; its role passes to the new row 'theta 10 min read as 600 s (reading A)', which catches this claim"
 - page: J2.7
   metric: r3_omega_v_ratio
-  date: 2026-11-30
-  reason: "second review (think verdict 2026-11-29): the main reading is now reading B, theta = 10 in the kernels' time unit, so the old defect row 'theta = 10 s' is the baseline and no longer a defect; its role passes to the new row 'theta 10 min read as 600 s (reading A)', which catches this claim"
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'omega_v read in 1/min' is now 'omega_v taken as 1/s, times 60 for 1/min', because the page reads omega_v per minute; same injected factor 60, still caught"
 - page: J2.7
   metric: r3_omega_v_half_units
-  date: 2026-11-30
-  reason: "second review (think verdict 2026-11-29): the main reading is now reading B, theta = 10 in the kernels' time unit, so the old defect row 'theta = 10 s' is the baseline and no longer a defect; its role passes to the new row 'theta 10 min read as 600 s (reading A)', which catches this claim"
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'omega_v read in 1/min' is now 'omega_v taken as 1/s, times 60 for 1/min', because the page reads omega_v per minute; same injected factor 60, still caught"
 - page: J2.7
   metric: r3_omega_v_ratio_if_per_min
   date: 2026-11-30
@@ -573,12 +573,12 @@
   reason: "second review (think verdict 2026-11-29): the main reading is now reading B, theta = 10 in the kernels' time unit, so the old defect row 'theta = 10 s' is the baseline and no longer a defect; its role passes to the new row 'theta 10 min read as 600 s (reading A)', which catches this claim"
 - page: J2.7
   metric: r3_omega_v_band_lo
-  date: 2026-11-30
-  reason: "second review (think verdict 2026-11-29): the main reading is now reading B, theta = 10 in the kernels' time unit, so the old defect row 'theta = 10 s' is the baseline and no longer a defect; its role passes to the new row 'theta 10 min read as 600 s (reading A)', which catches this claim"
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'omega_v read in 1/min' is now 'omega_v taken as 1/s, times 60 for 1/min', because the page reads omega_v per minute; same injected factor 60, still caught"
 - page: J2.7
   metric: r3_omega_v_band_hi
-  date: 2026-11-30
-  reason: "second review (think verdict 2026-11-29): the main reading is now reading B, theta = 10 in the kernels' time unit, so the old defect row 'theta = 10 s' is the baseline and no longer a defect; its role passes to the new row 'theta 10 min read as 600 s (reading A)', which catches this claim"
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'omega_v read in 1/min' is now 'omega_v taken as 1/s, times 60 for 1/min', because the page reads omega_v per minute; same injected factor 60, still caught"
 - page: J2.7
   metric: r3_printed_in_band
   date: 2026-11-30
@@ -717,12 +717,12 @@
   reason: "second review: under reading B the count inside the Fig. 4 band held by a margin of 0.028 only, too thin to be a robust claim; replaced by r4_fig4_min_rel_dev, a value claim with finite failing rows"
 - page: J2.7
   metric: r4_fig4_max_rel_dev
-  date: 2026-11-30
-  reason: "second review (think verdict 2026-11-29): the main reading is now reading B, theta = 10 in the kernels' time unit, so the old defect row 'theta = 10 s' is the baseline and no longer a defect; its role passes to the new row 'theta 10 min read as 600 s (reading A)', which catches this claim"
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'omega_v read in 1/min' is now 'omega_v taken as 1/s, times 60 for 1/min', because the page reads omega_v per minute; same injected factor 60, still caught"
 - page: J2.7
   metric: r4_fig4_mean_ratio
-  date: 2026-11-30
-  reason: "second review (think verdict 2026-11-29): the main reading is now reading B, theta = 10 in the kernels' time unit, so the old defect row 'theta = 10 s' is the baseline and no longer a defect; its role passes to the new row 'theta 10 min read as 600 s (reading A)', which catches this claim"
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'omega_v read in 1/min' is now 'omega_v taken as 1/s, times 60 for 1/min', because the page reads omega_v per minute; same injected factor 60, still caught"
 - page: J2.7
   metric: r4_fig2_peak_d_model
   date: 2026-11-30
@@ -1727,3 +1727,23 @@
   metric: reactor_cod_leak_grid_change
   date: 2026-12-23
   reason: "value changes from 0.001899 to 0.001696, same check and tolerance: the dissolved part of the return sludge now follows the lane outlet (oxygen zero) instead of a fixed composition (README Corrections)"
+- page: J2.7
+  metric: r3_omega_v_ratio_readA
+  date: 2026-12-23
+  reason: "compared omega_v in 1/s (theta = 600 s) with the printed value, which is per minute (axis of Fig. 4); replaced by r3_omega_v_per_min_ratio_readA, both per minute"
+- page: J2.7
+  metric: r3_omega_v_band_lo_readA
+  date: 2026-12-23
+  reason: "band of the comparison of a value per second with a printed value per minute; in one unit reading A misses by a factor of about 61, so its rounding band decides nothing"
+- page: J2.7
+  metric: r3_omega_v_band_hi_readA
+  date: 2026-12-23
+  reason: "band of the comparison of a value per second with a printed value per minute; in one unit reading A misses by a factor of about 61, so its rounding band decides nothing"
+- page: J2.7
+  metric: r3_pv_omega_v_ratio
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'omega_v read in 1/min' is now 'omega_v taken as 1/s, times 60 for 1/min', because the page reads omega_v per minute; same injected factor 60, still caught"
+- page: J2.7
+  metric: r4_fig4_min_rel_dev
+  date: 2026-12-23
+  reason: "break row renamed, not removed: 'omega_v read in 1/min' is now 'omega_v taken as 1/s, times 60 for 1/min', because the page reads omega_v per minute; same injected factor 60, still caught"
