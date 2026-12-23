@@ -733,7 +733,11 @@
       "structural": true
     }
   },
-  "quoted": {},
+  "quoted": {
+    "r1_worst_abs_pct": [
+      "6.3"
+    ]
+  },
   "breaks": {
     "c_e21_test": [
       "(E_a - 1)^1 under M^2/4 in Eq. (21)"
