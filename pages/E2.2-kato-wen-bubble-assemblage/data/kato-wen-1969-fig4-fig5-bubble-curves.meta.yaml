@@ -1,0 +1,49 @@
+dataset_id: kato-wen-1969-fig4-fig5-bubble-curves
+title: Kato and Wen (1969), Figs 4 and 5, the seven calculated bubble-phase concentration curves (digitised)
+status: complete
+source:
+  authors: ["Kato, K.", "Wen, C. Y."]
+  year: 1969
+  title: "Bubble assemblage model for fluidized bed catalytic reactors"
+  container: "Chemical Engineering Science 24, 1351-1369"
+  doi: 10.1016/0009-2509(69)85055-4
+  pages: "Fig. 4, p. 1362 (PDF page 12); Fig. 5, p. 1363 (PDF page 13)"
+  access: institutional subscription (lawful access)
+  licence: all rights reserved (facts extracted; figure not reproduced)
+provenance_tier:
+  tier: 6
+  note: >
+    Model concentrations drawn by Kato and Wen (solid lines, "Bubble phase"; the dashed emulsion lines are not
+    digitised). No measurement.
+acquisition:
+  method: digitised
+  date: 2026-12-23
+  tool: "pdftoppm -r 300 -gray, then numpy on the bitmap (threshold 128)"
+  figure: "Fig. 4 (Lewis et al. [26], u/u_mf 12.7, 19.3, 35.3) and Fig. 5 (Kobayashi et al. [21], u/u_mf 3.1, 4.4, 5.9, 8.6)"
+  procedure: >
+    In up to 14 pixel columns per curve the centre of the dark run of the solid line is read. Columns where the line
+    touches a dashed line or a label are left out, so a curve has 8 to 14 points. Both axes are interpolated linearly
+    between their printed ticks. Fig. 4: C/C0 ticks at rows 1757.5 (1.0), 1884, 2006.5, 2124.3, 2243 and 2360.5 (0),
+    h/L_mf ticks at columns 610 (0), 731, 848.5, 967.5, 1085.5, 1203.5, 1322.5 and 1443 (1.4). Fig. 5: rows 271.5
+    (1.0), 396.5, 517.5, 638.5, 759 and 881.3 (0), columns 668.5 (0), 789.3, 907.5, 1026.5, 1146.5, 1265, 1383 and
+    1502.5 (1.4). Fig. 5 is rotated on the page (its x axis rises by 7 px over 730 px, its y axis leans by 8 px over
+    610 px); both are corrected. Fig. 5's 0.8 tick is covered by the curves; its row is taken from the lower edge of
+    the black area there. The points were drawn back on the bitmap and checked by eye.
+  operator: "Claude Opus 5.6, 2026-12-23"
+  estimated_error: "0.005 to 0.008 in C/C0 (column error: 0.003 for the axes plus one pixel, more where the line is steep)"
+use: >
+  Compared with the bubble-phase concentration of readings A and E. The captions print L_mf, k and D_R, not u_mf; the
+  page takes u_mf from Fig. 3 (0.73 and 2.1 cm/s).
+columns:
+- {name: figure, unit: "-", description: "Fig 4 or Fig 5"}
+- {name: L_mf_cm, unit: cm, description: "printed in the caption"}
+- {name: k_per_s, unit: 1/s, description: "printed in the caption"}
+- {name: u_over_umf, unit: "-", description: "the curve's printed label u/u_mf"}
+- {name: h_over_Lmf, unit: "-", description: "height over L_mf"}
+- {name: Cb_over_C0, unit: "-", description: "bubble-phase concentration over the feed concentration"}
+- {name: error, unit: "-", description: "estimated reading error of Cb_over_C0"}
+- {name: x_pixel, unit: px, description: "column in the 300 dpi bitmap of the page"}
+- {name: y_pixel, unit: px, description: "line centre in the 300 dpi bitmap of the page"}
+redistribution_basis: >
+  Numerical values are facts, not protected by copyright (Feist, 1991); extraction for scientific research is
+  covered by Art. 15n Auteurswet (DSM Art. 3). The figure image is not reproduced.
