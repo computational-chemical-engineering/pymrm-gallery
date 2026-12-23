@@ -573,13 +573,13 @@
       "second site of equal capacities (nothing cancels the first site)"
     ],
     "selectivity_dilute1_P1": [
-      "pair L (one curve shifted in log P) in place of pair U"
+      "pair L (equal shape) in place of pair U"
     ],
     "selectivity_dilute2_P1": [
-      "pair L (one curve shifted in log P) in place of pair U"
+      "pair L (equal shape) in place of pair U"
     ],
     "selectivity_dilute_ratio_P1": [
-      "pair L (one curve shifted in log P) in place of pair U"
+      "pair L (equal shape) in place of pair U"
     ],
     "gibbs_path_arith_mean_rel": [
       "injected defects removed from the sensitivity studies"

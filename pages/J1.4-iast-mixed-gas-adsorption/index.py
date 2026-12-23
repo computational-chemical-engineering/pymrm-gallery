@@ -1341,7 +1341,7 @@ ROWS = [
         "loop_dualsite_closed_abs": lambda: abs(dualsite_loops(0.5)[0]),
         "loop_dualsite_lower_half": lambda: dualsite_loops(0.5)[1],
         "loop_dualsite_upper_half": lambda: dualsite_loops(0.5)[2]}),
-    ("pair L (one curve shifted in log P) in place of pair U", {
+    ("pair L (equal shape) in place of pair U", {
         "selectivity_dilute1_P1": lambda: dilute_selectivities(1.0, pL1, pL2)[0],
         "selectivity_dilute2_P1": lambda: dilute_selectivities(1.0, pL1, pL2)[1],
         "selectivity_dilute_ratio_P1": lambda: (lambda d: d[1]/d[0])(dilute_selectivities(1.0, pL1, pL2))}),
