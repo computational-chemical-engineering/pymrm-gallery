@@ -139,9 +139,9 @@ mathematical consistency, and contains no experimental comparison.
 
 `GrainModel(nu=2)` alone is not a pellet: it exposes the centre of the sphere and
 returns zero conversion without an error. The exposure transformation does hold for
-a finite pellet, with a film and with gas holdup; `B3.4` (Sohn's additive reaction
-times) solves the pellet that way and takes the grain law `G_of_xi` from this
-page's `model.py`.
+a finite pellet, with a film and with gas holdup. `B3.4` (Sohn's additive reaction
+times) solves the pellet that way for a fixed surface concentration and a quasi-steady
+gas, and checks Sohn's grain law against `G_of_xi` from this page's `model.py`.
 
 ## Corrections
 
@@ -169,10 +169,12 @@ page's `model.py`.
   Bischoff (3rd ed., 2011) prints the conversion of a slab for any local rate law
   and refers to Del Borghi, Dunn and Bischoff (1976). The page evaluates it for
   the grain law.
+- 2026-12-22: said that Sohn's paper (the source of `B3.4`) cites this one. Its reference list has two later papers of Szekely and Evans (Metall. Trans. 2, 1691, 1971; Chem. Eng. Sci. 26, 1901, 1971, which is Part II of this one) and their book, not this paper (Chem. Eng. Sci. 25, 1091, 1970).
 - 2026-12-22: said "The exposure trick fails the moment the gas equation gains a
   holdup term" or the geometry becomes a finite pellet. The transformation holds
   in both cases; only the square-root law is lost. It fails when the kinetics are not
-  first order in the gas or when D′ changes with conversion.
+  first order in the gas, when D′ changes with conversion or when the rate constant
+  changes in time (`B3.4`, D3).
 - 2026-12-22: gave the window "where neither textbook limit works" as a factor 3.88
   <!-- claim: window_ratio_g05 --> at g = 0.5 and 5.27e4
   <!-- claim: window_ratio_g500 --> at g = 500. The late law used there carries

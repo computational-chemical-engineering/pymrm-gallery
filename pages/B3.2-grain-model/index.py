@@ -1104,9 +1104,11 @@ print("rows that do not fail their claim: "
 #
 # **What the march adds.** The transformation also holds for a finite pellet of any
 # shape, with an external film, and with gas holdup;
-# [`B3.4`](../B3.4-sohn-additive-reaction-times/) solves the finite pellet that way. Only
-# the square-root law is lost there. The transformation itself fails when the kinetics
-# are not first order in the gas or when $D'$ changes with conversion. The march covers
+# [`B3.4`](../B3.4-sohn-additive-reaction-times/) solves the finite pellet that way for a fixed surface
+# concentration and a quasi-steady gas, and checks Sohn's grain law against `G_of_xi` from this page's `model.py`.
+# Only the square-root law is lost there. The transformation itself fails when the kinetics
+# are not first order in the gas, when $D'$ changes with conversion or when the rate constant changes in time
+# (`B3.4`, D3). The march covers
 # those cases once the terms are added to `GrainModel`; none of them is run on this
 # page, which validates the march against the exact law at second order in both axes.
 #
@@ -1129,7 +1131,7 @@ print("rows that do not fail their claim: "
 # **`E_exact(theta, g)` is the whole semi-infinite grain model**: one parameter
 # in, penetration history out, with `G_of_xi`, `X_of_theta`, `xi_of_zeta`,
 # `profile_exact` and `zone_width` as by-products. `B3.4` (Sohn's law of
-# additive reaction times, whose paper cites this one) uses the grain law.
+# additive reaction times, whose paper cites Part II of this one) uses the grain law.
 #
 # **Fitting a shrinking-core rate constant to porous-solid data?** Plot $t$ against
 # (E.P.)$^2$: beyond $\theta^{\ast}$ the grain model is a straight line with intercept
