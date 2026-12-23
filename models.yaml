@@ -4830,9 +4830,9 @@ models:
     slug: van-welsenaere-froment-runaway
     title: "Van Welsenaere–Froment runaway criteria"
     description: >
-      Where a cooled tube stops being controllable, from two intrinsic features
-      of the temperature profile — and what the criteria cost you, swept over
-      the whole operating plane.
+      Where a cooled tube becomes parametrically sensitive, from two intrinsic
+      features of the temperature profile, and how wide and how accurate the
+      resulting inlet-pressure limits are from 600 to 700 K wall temperature.
     section: D
     status: published
     tier: T0
@@ -4850,7 +4850,7 @@ models:
     note: >
       Tier 6: the paper contains no experimental data, only the authors' own
       closed-form extrapolations and Runge-Kutta integrations. Validated against
-      all 30 numbers printed in its Section 6, and cross-checked between the
+      30 of the numbers printed in its Section 6, and cross-checked between the
       pymrm reactor and an independent phase-plane back-integration.
     page: pages/D2.2-van-welsenaere-froment-runaway/
     related: [D2.1, D2.3, C2.10, C2.1, B1.1]

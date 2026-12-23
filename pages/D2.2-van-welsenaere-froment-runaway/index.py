@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Parametric sensitivity and runaway in a fixed bed"
-# description: "Two 1970 criteria for when a cooled tubular reactor stops being controllable, rebuilt, then swept over the whole operating plane the original could only sample."
+# description: "Two 1970 criteria for when a cooled tubular reactor becomes parametrically sensitive, rebuilt, with the width and the error of their inlet-pressure limits put in numbers from 600 to 700 K wall temperature."
 # categories: [sec:D, struct:S2, tier:T0, data:tier6, phase:gas-solid]
 # date: 2026-07-27
 # ---
@@ -26,10 +26,19 @@
 #
 # **Catalog ID:** `D2.2` · **Structures:** `S2` (plug flow with reaction) · **Tier:** T0
 #
-# An exothermic reaction in a cooled tube always makes a hot spot. Raise the inlet
-# concentration a few percent and the hot spot may rise a few degrees, or it may
-# rise by hundreds. There is a boundary, and Van Welsenaere and Froment found two
-# ways to locate it without integrating anything.
+# **In a cooled tubular reactor with an exothermic first-order reaction, a small rise
+# of the inlet pressure can turn a mild hot spot into a runaway, and two criteria
+# from 1970 estimate the critical inlet pressure without integrating the reactor.
+# For the paper's base case, with feed and wall at the same temperature between 600
+# and 700 K, the mean of the two limits that the first criterion gives is 0.3 to
+# 1.2 % above the value from integration; for the second criterion it is 1.7 to
+# 4.7 % above. The limits themselves are far apart: by 27 to 66 % of the critical
+# pressure for the first criterion and 21 to 37 % for the second. The second
+# criterion is the more conservative one only in the simplified form the paper
+# uses: with the full locus of inflexion points its critical pressure is 4.9 to
+# 20.5 % above that of the first. Both mark the start of the sensitive region: at 625 K
+# the hot spot climbs most steeply about 10 % above the first criterion's critical
+# pressure.**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -61,11 +70,12 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy.optimize import brentq
+from scipy.optimize import brentq, minimize_scalar
 from gallery_utils import load_data, load_meta, cite_data, Claims
-from model import (VWFCase, kexp, maxima_curve, ps_curve, t_max_peak, t_tangency,
-                   inlet_limits, back_integrate, critical_points, RunawayTube,
-                   critical_p0, critical_p0_bisect)
+from model import (VWFCase, kexp, maxima_curve, ps_curve, inflexion_curve, t_max_peak,
+                   t_tangency, inlet_limits, back_integrate, critical_points,
+                   critical_p0_inflexion, integrate_profile, RunawayTube, critical_p0,
+                   critical_p0_bisect)
 
 plt.rcParams.update({"figure.dpi": 110, "axes.grid": True, "grid.alpha": 0.3})
 claims = Claims(PAGE.split("-")[0])
@@ -83,18 +93,22 @@ claims = Claims(PAGE.split("-")[0])
 # 0.0182 atm raises it by 304 K (both computed below, converged in the grid; on
 # the page's default 1500 cells they are 7.4 K and 304 K).
 #
-# Before 1970 there were two ways to deal with this. Bilous and Amundson (1956)
+# The paper starts from two earlier treatments. Bilous and Amundson (1956)
 # perturbed a known steady state, which requires having integrated the reactor
 # first. Barkelew (1959) integrated a very large number of cases and condensed the
 # results into an empirical chart, which requires trial and error to use and is
 # tied to his modified rate expression.
 #
-# Van Welsenaere and Froment did something different: they looked for **intrinsic**
-# features of the solution, characteristic points that exist in the temperature
+# Van Welsenaere and Froment look instead for **intrinsic** features of the solution, characteristic points that exist in the temperature
 # profile whether or not anyone has computed it, and translated them into the
 # *p*–*T* phase plane, where they become geometry. The result is a set of
 # closed-form inequalities on the inlet conditions. No computer, which in 1970 was
 # the point.
+#
+# The inflexion idea was not new: Adler and Enig (1964) used it in the
+# temperature-conversion plane and Dente et al. (1966) on the temperature profile
+# along the reactor (both as reviewed by Morbidelli and Varma, 1982, one of the
+# sources of [`D2.3`](../D2.3-morbidelli-varma-generalised-sensitivity/)).
 #
 # Note the terminology, which they are careful about: with gas and solid at the
 # same temperature, an ideal tubular reactor is always stable in the strict sense.
@@ -129,8 +143,11 @@ claims = Claims(PAGE.split("-")[0])
 #
 # - the **maxima curve** (Eq. 7), where $\mathrm{d}T/\mathrm{d}z = 0$:
 #   $p_m = (T_m - T_w) \big/ \left[\tfrac{B}{C}\mathrm{e}^{-a/T_m+b}\right]$;
-# - the **$p_s$ curve** (Eq. 18), the locus of the inflexion points that appear
-#   *before* the maximum: $p_s = T_i^2 \big/ \left[a\tfrac{B}{C}\mathrm{e}^{-a/T_i+b}\right]$.
+# - the **$p_s$ curve** (Eq. 18), a simplified locus of the inflexion points that
+#   appear *before* the maximum:
+#   $p_s = T_i^2 \big/ \left[a\tfrac{B}{C}\mathrm{e}^{-a/T_i+b}\right]$. The paper's
+#   full locus (Eqs. 13-14) lies above it; Eq. 18 neglects one term and errs on the
+#   safe side; their Appendix I-1 argues that the difference is small.
 #
 # **First criterion.** The maxima curve has a maximum of its own, at
 #
@@ -142,9 +159,9 @@ claims = Claims(PAGE.split("-")[0])
 # further small increase in $p^0$ moves the hot spot sharply. So: **the trajectory
 # through the maximum of the maxima curve is critical.**
 #
-# **Second criterion.** An inflexion point *before* the maximum is what makes the
-# hot spot grow. So: **the critical trajectory is the one tangent to the $p_s$
-# curve.** The tangency condition reduces to one implicit equation in
+# **Second criterion, as modified by the paper.** An inflexion point *before* the
+# maximum marks a growing hot spot. With the simplified locus: **the critical
+# trajectory is the one tangent to the $p_s$ curve.** The tangency condition reduces to one implicit equation in
 # $t = a/T_i$ (Eq. 20),
 #
 # $$
@@ -208,13 +225,13 @@ print(f"\nA = {CASE.A:.6g} 1/hr,  B = {CASE.B:.6g} K/(hr atm),  C = {CASE.C:.6g}
 # ## The data
 #
 # Two datasets. The **parameters** are the base case of their Section 1. The
-# **examples** are every number printed in their Section 6: four worked problems,
+# **examples** are 30 of the numbers printed in their Section 6: four worked problems,
 # including the intermediate steps, so a reimplementation can be checked stage by
 # stage rather than only at the answer.
 #
 # **These are not measurements.** The paper contains no experimental data at all;
 # its numbers are partly closed-form extrapolations and partly its own
-# fourth-order Runge–Kutta integrations. This page is therefore provenance tier 6,
+# Runge–Kutta integrations. This page is therefore provenance tier 6,
 # validated against a published reference solution in the same sense as
 # [`B1.1`](../B1.1-thiele-weisz-hicks/) and [`F3.1`](../F3.1-hatta-regimes/). The
 # `kind` column separates the two, because a criterion value and an integration
@@ -249,6 +266,8 @@ print(f"provenance tier {ex_meta['provenance_tier']['tier']}: "
 # `inlet_limits`) are algebra on the groups $A$, $B$, $C$ and touch no operator
 # at all; `back_integrate` is the paper's own definition of the exact critical
 # inlet pressure, a phase-plane quadrature with `solve_ivp`.
+# `critical_p0_inflexion` applies the same quadrature to the full inflexion locus,
+# and `integrate_profile` integrates the tube in $z$ with `solve_ivp`.
 #
 # Three implementation choices are worth stating.
 #
@@ -281,16 +300,17 @@ print(f"provenance tier {ex_meta['provenance_tier']['tier']}: "
 # what `pymrm.continuation` is for (`RunawayTube.trace_inlet`), with its
 # branch-jump check at its default: a correction that moves the state by more
 # than 20 % of its largest value away from the secant prediction is rejected and
-# the sub-step is halved. Past the critical pressure the hot spot moves upstream,
-# and the march reaches every requested value; every traced state is
-# checked against an independent solve (Validation).
+# the sub-step is halved. Past the critical pressure the hot spot moves upstream.
+# At 625 K, in steps of 1e-4 atm, the march reaches every requested value up to
+# 0.019 atm, and every traced state is checked against an independent solve;
+# coarser steps or higher pressures can trip the branch-jump check (Validation, Reuse).
 
 # %% [markdown]
 # ## Results
 #
 # The paper's Figs. 1 and 2 are the sensitivity itself: a set of profiles at inlet
-# pressures that differ by a few percent. Below, the same sweep, with the critical
-# value marked.
+# pressures that differ by a few percent. Below, a similar sweep, up to just past the
+# critical value, which is marked.
 
 # %%
 TM_625 = t_max_peak(CASE, TW)
@@ -318,7 +338,7 @@ axes[1].text(0.985, TM_625 + 0.7, r"$T_M$ (Eq. 8)", fontsize=8, ha="right")
 axes[1].legend(title=r"$p^0$ (10$^{-3}$ atm)", fontsize=8, loc="lower right",
                ncol=2)
 fig.suptitle(f"Parametric sensitivity at $T_w$ = {TW:.0f} K "
-             f"(their Figs. 1 and 2, rebuilt)", fontsize=11)
+             f"(as in their Figs. 1 and 2)", fontsize=11)
 fig.tight_layout()
 plt.show()
 
@@ -369,8 +389,8 @@ plt.show()
 # it climbs by hundreds of kelvin, and beyond it a solution that is still bounded,
 # below the adiabatic temperature $T_w + (B/A)\,p^0$. The critical value of
 # criterion 1 is not where that stretch is: the steepest relative sensitivity,
-# $\mathrm{d}\ln T_{\max}/\mathrm{d}\ln p^0$, lies about 11 % higher in inlet
-# pressure (computed below). The criterion marks the start of the sensitive
+# $\mathrm{d}\ln T_{\max}/\mathrm{d}\ln p^0$, lies about 10 % higher in inlet
+# pressure (computed below, on profiles integrated in $z$). The criterion marks the start of the sensitive
 # region, with a margin, not the cliff.
 #
 # The curve is on the page's 1500 cells. There the steep part is under-resolved
@@ -409,17 +429,29 @@ def sensitivity(hs):
     return hs[1] - hs[0], hs[3] - hs[2]
 
 
-def steepest_over_critical_pct(hs_sweep, p_crit=None):
-    """Where d ln T_max / d ln p0 is largest along the sweep, % above the critical p0."""
-    slope = np.gradient(np.log(hs_sweep), np.log(P_SWEEP))
-    return (P_SWEEP[int(np.argmax(slope))] / (P_CRIT if p_crit is None else p_crit) - 1) * 100
+def steepest_over_critical_pct(p_crit, case=CASE, h=1e-4):
+    """Inlet pressure where d ln T_max / d ln p0 is largest, % above ``p_crit``.
+
+    The hot spots come from ``integrate_profile`` (no grid). The largest slope of the
+    reactor sweep gives the bracket, a bounded maximisation of the central
+    difference in ln p0 the position.
+    """
+    i = int(np.argmax(np.gradient(np.log(HS_SWEEP), np.log(P_SWEEP))))
+
+    def slope(p0):
+        hi, lo = (integrate_profile(case, p0 * np.exp(d), TW)[0] for d in (h, -h))
+        return np.log(hi / lo) / (2 * h)
+
+    best = minimize_scalar(lambda p0: -slope(p0), bounds=(P_SWEEP[i - 2], P_SWEEP[i + 2]),
+                           method="bounded", options=dict(xatol=1e-8))
+    return (best.x / p_crit - 1) * 100
 
 
 HS_1500, HS_CONV = hot_spots(), converged_hot_spots()
 DT_5PCT, DT_1PCT = sensitivity(HS_1500)
 DT_5PCT_CONV, DT_1PCT_CONV = sensitivity(HS_CONV)
 ERR_0182, ERR_0190 = HS_CONV[2] - HS_1500[2], HS_CONV[4] - HS_1500[4]
-STEEP_PCT = steepest_over_critical_pct(HS_SWEEP)
+STEEP_PCT = steepest_over_critical_pct(CP_625["p0_1"])
 HS_019 = HS_SWEEP[-1]
 T_AD_019 = TW + CASE.B / CASE.A * P_SWEEP[-1]
 
@@ -442,18 +474,19 @@ print(f"grid error of the hot spot on 1500 cells: {ERR_0182:.1f} K at 0.0182 atm
       f"{ERR_0190:.1f} K at 0.019 atm")
 print(f"at p0 = {P_SWEEP[-1]:.4f} atm the hot spot is {HS_019:.0f} K on 1500 cells "
       f"({HS_CONV[4]:.0f} K converged), below the adiabatic {T_AD_019:.0f} K")
-print(f"steepest d ln T_max / d ln p0 at {STEEP_PCT:.0f} % above criterion 1's critical "
-      f"p0 (sampled every 1e-4 atm)")
+print(f"steepest d ln T_max / d ln p0 at {STEEP_PCT:.1f} % above criterion 1's critical "
+      f"p0 (converged, by integration in z)")
 
 # %% [markdown]
 # ### The runaway boundary across wall temperatures (their Fig. 8)
 #
-# Their Fig. 8 gives the critical inlet pressure against the wall temperature:
-# four curves (the two criteria's brackets) through a handful of points, because
-# each exact value cost a numerical back-integration. Here each criterion's exact
-# value is the same back-integration, at 21 wall temperatures, and the
-# interesting quantity is not the boundary itself but the *width of the bracket*,
-# which is the price of not integrating.
+# Their Fig. 8 gives the critical inlet pressure against the wall temperature from
+# 600 to 700 K: lower limit, upper limit, mean and exact value for both criteria,
+# with Barkelew's points. On the printed figure the means and the exact values
+# nearly coincide. Here the same quantities are recomputed at 21 wall temperatures,
+# each criterion's exact value by the same back-integration, so that the *width of
+# the bracket* and the error of its mean can be read in percent. "Criterion 2" is
+# the paper's modified form, with the simplified $p_s$ curve.
 
 # %%
 TW_SWEEP = np.arange(600.0, 701.0, 5.0)
@@ -532,6 +565,53 @@ print(f"at Tw = 625 K: error of the mean {SW['e1'][I625]:+.2f} % (criterion 1) a
       f"{SW['e2'][I625]:+.2f} % (criterion 2); exact values {SW['cons'][I625]:.2f} % apart")
 
 # %% [markdown]
+# ### The second criterion with the full inflexion locus
+#
+# The exact value of criterion 2 above is exact for the *simplified* $p_s$ curve. To
+# see what the simplification does, the cell below takes the full locus of the
+# inflexion points before the maximum ($\mathrm{d}^2T/\mathrm{d}z^2 = 0$ while $T$ still
+# rises), finds the trajectory that only touches it, and follows that one back to the
+# inlet. The result is the smallest inlet pressure at which the computed temperature
+# profile has an inflexion point before its maximum.
+
+# %%
+def inflexion_sweep(case=CASE, locus=inflexion_curve):
+    """Smallest p0 (atm) with an inflexion before the maximum, per wall temperature."""
+    return np.array([critical_p0_inflexion(case, T, locus) for T in TW_SWEEP])
+
+
+def inflexion_stats(p_infl, p_ex1=SW["ex1"]):
+    """``p_infl`` against criterion 1's exact p0 (%), with range and 625 K value."""
+    pct = (p_infl / p_ex1 - 1) * 100
+    return dict(pct=pct, min=pct.min(), max=pct.max(), at625=pct[I625],
+                everywhere=bool(np.all(pct > 0)))
+
+
+P_INFL = inflexion_sweep()
+INFL = inflexion_stats(P_INFL)
+CURV_AT_C2 = integrate_profile(CASE, SW["ex2"][I625], TW)[1]
+
+fig, ax = plt.subplots(figsize=(6.6, 4.0))
+ax.plot(TW_SWEEP, INFL["pct"], color="tab:orange", lw=1.8,
+        label="inflexion before the maximum (full locus)")
+ax.plot(TW_SWEEP, -SW["cons"], color="tab:purple", lw=1.8,
+        label="criterion 2, simplified $p_s$ curve")
+ax.axhline(0.0, color="tab:blue", lw=1.4, label="criterion 1")
+ax.set(xlabel=r"$T_w$ (K)", ylabel="exact critical $p^0$, % from criterion 1",
+       xlim=(600, 700), title="The simplification reverses the order of the criteria")
+ax.legend(fontsize=8)
+fig.tight_layout()
+plt.show()
+
+print(f"critical p0 with the full inflexion locus: {INFL['min']:+.1f} % to {INFL['max']:+.1f} % "
+      f"from criterion 1's over the sweep; above it at every wall temperature: "
+      f"{INFL['everywhere']}")
+print(f"at Tw = 625 K: {P_INFL[I625]:.5f} atm ({INFL['at625']:+.1f} %); criterion 2 with the "
+      f"simplified curve gives {SW['ex2'][I625]:.5f} atm")
+print(f"at that criterion-2 pressure the profile has an inflexion before its maximum: "
+      f"{CURV_AT_C2 > 0}")
+
+# %% [markdown]
 # ### Their Fig. 7, recomputed
 #
 # Both of their Figs. 6 and 7 are graphical solutions of one implicit equation,
@@ -569,7 +649,7 @@ print(f"(T_i)_t                        : {CP_625['T2']:.2f} K   their {paper('1b
 # %% [markdown]
 # ## Validation
 #
-# Five checks, in increasing order of how much of the page they exercise, then the
+# Six checks, in increasing order of how much of the page they exercise, then the
 # claims and the break table.
 
 # %%
@@ -622,7 +702,7 @@ print(f"   observed order {GRID_ORDER:.3f}; Richardson estimate {RICH:.5f} K; "
 
 
 def examples(case=CASE):
-    """Every value printed in Section 6, recomputed for ``case``, beside the paper's."""
+    """The Section 6 values of the examples CSV, recomputed for ``case``."""
     rows = []
 
     def rec(example, quantity, computed):
@@ -750,6 +830,38 @@ TRACE_GAP = trace_gap()
 print(f"5. Continuation against independent solves at all {len(P_SWEEP)} inlet pressures")
 print(f"   largest temperature gap over all cells below 1e-6 K (here {TRACE_GAP:.0e} K)")
 
+
+def march(p_end, step, **kw):
+    """Outcome of ``trace_inlet`` at 625 K from 0.008 atm to ``p_end`` in steps ``step``."""
+    p0s = np.round(np.arange(0.008, p_end + 1e-9, step), 6)
+    res = RunawayTube(CASE, p0s[0], TW).trace_inlet(p0s, **kw)
+    end = "reaches" if res.success else "stops at"
+    return (f"steps of {step:.0e} atm to {p_end:.3f} atm: {end} {res.last_param:.4f} atm, "
+            f"hot spot {np.reshape(res.x, (-1, 2))[:, 1].max():.0f} K")
+
+
+print("   the march with coarser steps, with and without its branch-jump check:")
+print("   " + march(0.019, 1e-3))
+print("   " + march(0.019, 1e-3, max_change=None) + "   (max_change=None)")
+
+# %%
+# 6. The full inflexion locus against the temperature profile itself: the root of the
+#    largest T'' before the hot spot, on profiles integrated in z. This route
+#    uses neither the locus, nor its tangency, nor the back-integration.
+P_INFL_Z = brentq(lambda p0: integrate_profile(CASE, p0, TW)[1], CP_625["p0_1"],
+                  1.13 * CP_625["p0_1"], xtol=1e-12)
+
+
+def inflexion_route_gap(p_locus):
+    """Relative gap between a locus value at 625 K and the root on the profiles."""
+    return abs(p_locus / P_INFL_Z - 1)
+
+
+INFL_GAP = inflexion_route_gap(P_INFL[I625])
+print("6. First inflexion before the maximum at Tw = 625 K, locus against profiles")
+print(f"   locus {P_INFL[I625]:.6f} atm, profiles {P_INFL_Z:.6f} atm: relative gap below 1e-6 "
+      f"(here {INFL_GAP:.0e})")
+
 # %% [markdown]
 # ### Claims: what each number is, and how it is checked
 #
@@ -807,8 +919,8 @@ claims.value("dT_hotspot_1pct_converged_K", DT_1PCT_CONV, unit="K",
 claims.value("hotspot_grid_err_0182_K", ERR_0182, unit="K", note="1500 cells against converged")
 claims.value("hotspot_grid_err_0190_K", ERR_0190, unit="K", note="1500 cells against converged")
 claims.value("hotspot_0190_converged_K", HS_CONV[4], unit="K")
-claims.value("steepest_sensitivity_above_crit_pct", STEEP_PCT, rtol=0.1,
-             note="argmax on the 1e-4 atm sweep: rtol covers one sample spacing")
+claims.value("steepest_sensitivity_above_crit_pct", STEEP_PCT, rtol=0.01,
+             note="bounded maximisation on profiles integrated in z, 625 K")
 claims.value("dT_hotspot_1pct_from_0182_K", DT_1PCT, unit="K")
 claims.value("hotspot_p0190_K", HS_019, unit="K")
 claims.bound("trace_vs_independent_K", TRACE_GAP, max=1e-6, basis="tolerance", unit="K",
@@ -835,12 +947,28 @@ claims.exact("c2_more_conservative_everywhere", bool(np.all(SW["cons"] > 0)),
 claims.exact("c1_mean_closer_everywhere", bool(np.all(abs(SW["e1"]) < abs(SW["e2"]))),
              margin=float((abs(SW["e2"]) - abs(SW["e1"])).min()), min_margin=0.1,
              note="margin in percentage points")
+# --- the full inflexion locus ------------------------------------------------------------
+claims.value("p0_inflexion_at_625K", P_INFL[I625], rtol=1e-6, unit="atm",
+             note="smallest p0 with an inflexion before the maximum; back-integration")
+claims.value("inflexion_above_c1_625K_pct", INFL["at625"], rtol=1e-3)
+claims.value("inflexion_above_c1_min_pct", INFL["min"], rtol=1e-3)
+claims.value("inflexion_above_c1_max_pct", INFL["max"], rtol=1e-3)
+claims.exact("inflexion_above_c1_everywhere", INFL["everywhere"], margin=float(INFL["min"]),
+             min_margin=0.5, note="margin in percent of criterion 1's exact p0")
+claims.bound("inflexion_two_routes_rel", INFL_GAP, max=1e-6, basis="tolerance",
+             note="locus tangency and back-integration against the root of max T'' on "
+                  "profiles integrated in z, sampled at 3000 points")
 
 # prose numbers
 claims.says("7.4", "dT_hotspot_5pct_from_0164_K")      # Background
 claims.says("7.47", "dT_hotspot_5pct_converged_K")
 claims.says("304", "dT_hotspot_1pct_converged_K")
-claims.says("11", "steepest_sensitivity_above_crit_pct")  # "about 11 % higher"
+claims.says("10", "steepest_sensitivity_above_crit_pct")  # "about 10 % higher"
+claims.says("30", "n_examples")                        # The data
+claims.says("4.9", "inflexion_above_c1_min_pct")       # opening, What pymrm adds
+claims.says("20.5", "inflexion_above_c1_max_pct")
+claims.says("0.01805", "p0_inflexion_at_625K")
+claims.says("9", "inflexion_above_c1_625K_pct")
 claims.says("3.1", "hotspot_grid_err_0182_K")
 claims.says("2.7", "hotspot_grid_err_0190_K")
 claims.says("304", "dT_hotspot_1pct_from_0182_K")      # Background
@@ -921,7 +1049,7 @@ _trace_trap = RunawayTube(CASE_TRAP, P_SWEEP[0], TW).trace_inlet(P_SWEEP)
 assert _trace_trap.success, _trace_trap.message
 brk(TRAP, "hotspot_p0190_K", _trace_trap.xs[-1][:, 1].max())
 brk("critical p0 taken as the Eq. 28 upper limit", "steepest_sensitivity_above_crit_pct",
-    steepest_over_critical_pct(HS_SWEEP, UP_625))
+    steepest_over_critical_pct(UP_625))
 
 
 # --- the criteria ------------------------------------------------------------------------
@@ -966,6 +1094,17 @@ _sw_twtm = criteria_sweep(tangency=lambda case, Tw: t_tangency(case, t_max_peak(
 brk(TWTM, "c2_bracket_narrower_everywhere", bool(np.all(_sw_twtm["w2"] < _sw_twtm["w1"])))
 brk(TWTM, "c2_more_conservative_everywhere", bool(np.all(_sw_twtm["cons"] > 0)))
 
+EQ18 = "full inflexion locus replaced by the simplified Eq. 18"
+_p_eq18 = inflexion_sweep(locus=lambda case, T, Tw: ps_curve(case, T))
+_infl_eq18 = inflexion_stats(_p_eq18)
+for metric, val in (("p0_inflexion_at_625K", _p_eq18[I625]),
+                    ("inflexion_above_c1_625K_pct", _infl_eq18["at625"]),
+                    ("inflexion_above_c1_min_pct", _infl_eq18["min"]),
+                    ("inflexion_above_c1_max_pct", _infl_eq18["max"]),
+                    ("inflexion_above_c1_everywhere", _infl_eq18["everywhere"]),
+                    ("inflexion_two_routes_rel", inflexion_route_gap(_p_eq18[I625]))):
+    brk(EQ18, metric, val)
+
 # --- discretisation and solvers ---------------------------------------------------------------
 brk("reactor on n_z = 1000", "cross_method_worst_pct", cross_check(n_z=1000).rel_pct.max())
 brk("reactor on n_z = 1000", "p0_critical_reactor_625K",
@@ -991,10 +1130,10 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # from inputs into checks, and the recomputed Fig. 7 above shows where their
 # graphical reading sits.
 #
-# **Their Fig. 8 was four curves through a handful of points.** Each exact value
-# on it cost a numerical back-integration, so the paper computed few. With the
-# same back-integration at 21 wall temperatures, three things the original could
-# only assert at a point are visible across the range.
+# **Their Fig. 8 in numbers.** The figure draws both criteria's limits, means and
+# exact values from 600 to 700 K, and the text states that the second criterion is
+# the more conservative and has the narrower band. The recomputation puts percentages
+# on both statements and separates the means, which overlap on the printed figure.
 #
 # **The bracket is wide**: 27 % to 66 % of the value it brackets for the first
 # criterion, 21 % to 37 % for the second. So the useful output of the method was
@@ -1006,11 +1145,17 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # conservative: lower than the first criterion's at every wall temperature, by
 # 0.3 % at 600 K and 15 % at 700 K.
 #
+# **That order is a property of the simplified $p_s$ curve.** In the computed profiles
+# the first inflexion before the maximum appears only at 0.01805 atm at 625 K, 9 %
+# above the first criterion's critical pressure, and 4.9 to 20.5 % above it over the
+# range of wall temperatures. Taken literally, "an inflexion before the maximum" is the
+# less conservative criterion of the two.
+#
 # **But the first criterion's midpoint is the better estimate**, not the second's,
 # at every wall temperature: +0.3 % to +1.2 % against its own exact value, where
-# the second criterion's midpoint runs +1.7 % to +4.7 % high. The paper compares
-# the two only at $T_w$ = 625 K, where their exact critical pressures differ by
-# 0.9 %, and concludes they "entirely confirm" each other. Already there the first
+# the second criterion's midpoint runs +1.7 % to +4.7 % high. Section 6 gives
+# numbers for both criteria only at $T_w$ = 625 K, where their exact critical
+# pressures differ by 0.9 %, and concludes they "entirely confirm" each other. Already there the first
 # criterion's midpoint is 0.8 % above its exact value and the second's 3.2 %:
 # narrower bracket and better midpoint are different virtues, and here they
 # belong to different criteria.
@@ -1020,12 +1165,11 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # reaches $T_M$ at inlet pressures that agree with the back-integration to
 # 0.18 % or better from 600 to 700 K, the first-order upwind error at 1500 cells.
 # The same model, followed with `pymrm.continuation`, draws the hot spot through
-# the runaway region, where the solution stays bounded and every continuation
-# step converges.
+# the runaway region up to 0.019 atm at 625 K, where the solution stays bounded.
 #
-# That is the honest limit of this page. Nothing here contradicts the paper: the
-# criteria are reproduced, not improved, but it does quantify, across the
-# operating plane, claims the original supports at a single point.
+# That is the honest limit of this page. The criteria are reproduced, not improved;
+# the page puts numbers on what the paper's Fig. 8 shows as curves, for one rate law,
+# one tube and one cooling coefficient.
 
 # %% [markdown]
 # ## Reuse
@@ -1042,8 +1186,9 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # and add it to `jac_const`, and replace the inlet dictionary by a Danckwerts
 # condition (`{"a": D, "b": v, "d": v}` with the inlet values through
 # `shapes_d`): the source term does not change. To make the wall temperature vary
-# along the tube, give `Tw` as an array of shape `(n_z,)`; `reaction` broadcasts
-# it. To move to a two-phase (heterogeneous) description, the pellet equation of
+# along the tube, give `Tw` as an array of shape `(n_z,)` together with the inlet
+# temperature: `RunawayTube(case, p0, Tw_profile, T0=T_in)`. The criteria and
+# `back_integrate` hold for a constant wall temperature only. To move to a two-phase (heterogeneous) description, the pellet equation of
 # [`B1.1`](../B1.1-thiele-weisz-hicks/) couples in through
 # `pymrm.coupling.BlockLayout`.
 #
@@ -1053,8 +1198,14 @@ print(pd.DataFrame(BREAK).to_string(index=False, formatters={
 # values for the first criterion); it raises the upper end by 1 % at a time until
 # the root is bracketed, and raises a `ValueError` after 30 tries. Keep the guess
 # close: far above the critical value, Newton from the inlet state does not
-# converge. `trace_inlet` follows the hot spot over a list of inlet
-# pressures with `pymrm.continuation`.
+# converge.
+#
+# **The sweep.** `trace_inlet` follows the hot spot over a list of inlet pressures with
+# `pymrm.continuation`. At 625 K it reaches 0.019 atm in steps of 1e-4 atm. With coarser
+# steps the branch-jump check can stop it, as printed under check 5 of the validation,
+# and at higher pressures it stops the fine steps too. The message then suggests a
+# fold; the differential equations have none. Check `success`, take smaller steps, or pass `max_change=None`,
+# and compare the last state with an independent solve.
 #
 # **Watch the units.** $c_p$ is volumetric here. If you take $c_p$ from a data
 # book in kcal/(kg·°C), multiply by $\rho_g$ before using it in $B$ and $C$.

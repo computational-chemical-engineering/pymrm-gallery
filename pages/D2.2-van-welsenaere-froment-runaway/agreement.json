@@ -2,7 +2,7 @@
   "page": "D2.2",
   "format": 2,
   "env": {
-    "pymrm": "3.4.0",
+    "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "Haswell",
@@ -152,9 +152,9 @@
     },
     "steepest_sensitivity_above_crit_pct": {
       "kind": "value",
-      "value": 10.796670313016122,
-      "rtol": 0.1,
-      "note": "argmax on the 1e-4 atm sweep: rtol covers one sample spacing"
+      "value": 10.43130437527109,
+      "rtol": 0.01,
+      "note": "bounded maximisation on profiles integrated in z, 625 K"
     },
     "dT_hotspot_1pct_from_0182_K": {
       "kind": "value",
@@ -261,6 +261,42 @@
       "margin": 0.875856304983591,
       "min_margin": 0.1,
       "note": "margin in percentage points"
+    },
+    "p0_inflexion_at_625K": {
+      "kind": "value",
+      "value": 0.01804737237156989,
+      "rtol": 1e-06,
+      "unit": "atm",
+      "note": "smallest p0 with an inflexion before the maximum; back-integration"
+    },
+    "inflexion_above_c1_625K_pct": {
+      "kind": "value",
+      "value": 9.306193485457094,
+      "rtol": 0.001
+    },
+    "inflexion_above_c1_min_pct": {
+      "kind": "value",
+      "value": 4.88423352073144,
+      "rtol": 0.001
+    },
+    "inflexion_above_c1_max_pct": {
+      "kind": "value",
+      "value": 20.521246631122626,
+      "rtol": 0.001
+    },
+    "inflexion_above_c1_everywhere": {
+      "kind": "exact",
+      "value": true,
+      "margin": 4.88423352073144,
+      "min_margin": 0.5,
+      "note": "margin in percent of criterion 1's exact p0"
+    },
+    "inflexion_two_routes_rel": {
+      "kind": "bound",
+      "value": 1.6867619523353028e-09,
+      "max": 1e-06,
+      "basis": "tolerance",
+      "note": "locus tangency and back-integration against the root of max T'' on profiles integrated in z, sampled at 3000 points"
     }
   },
   "quoted": {
@@ -274,7 +310,22 @@
       "304"
     ],
     "steepest_sensitivity_above_crit_pct": [
-      "11"
+      "10"
+    ],
+    "n_examples": [
+      "30"
+    ],
+    "inflexion_above_c1_min_pct": [
+      "4.9"
+    ],
+    "inflexion_above_c1_max_pct": [
+      "20.5"
+    ],
+    "p0_inflexion_at_625K": [
+      "0.01805"
+    ],
+    "inflexion_above_c1_625K_pct": [
+      "9"
     ],
     "hotspot_grid_err_0182_K": [
       "3.1"
@@ -435,6 +486,24 @@
     ],
     "c2_more_conservative_everywhere": [
       "Eq. 20 with t_w = a/T_M instead of a/T_w"
+    ],
+    "p0_inflexion_at_625K": [
+      "full inflexion locus replaced by the simplified Eq. 18"
+    ],
+    "inflexion_above_c1_625K_pct": [
+      "full inflexion locus replaced by the simplified Eq. 18"
+    ],
+    "inflexion_above_c1_min_pct": [
+      "full inflexion locus replaced by the simplified Eq. 18"
+    ],
+    "inflexion_above_c1_max_pct": [
+      "full inflexion locus replaced by the simplified Eq. 18"
+    ],
+    "inflexion_above_c1_everywhere": [
+      "full inflexion locus replaced by the simplified Eq. 18"
+    ],
+    "inflexion_two_routes_rel": [
+      "full inflexion locus replaced by the simplified Eq. 18"
     ],
     "cross_method_worst_pct": [
       "reactor on n_z = 1000"
