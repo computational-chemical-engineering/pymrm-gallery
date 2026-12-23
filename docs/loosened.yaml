@@ -1775,3 +1775,7 @@
   metric: fz_lead
   date: 2026-12-23
   reason: "the claim now covers six freezing temperatures, 1061 degC (the highest solid temperature in the paper's Table 2) included, where counter-flow leads by 3.0 mV, so its bound is 5 mV instead of 0; the old statement, no lead at 900 to 1000 degC, stays as fz_lead_1000 with the bound 0"
+- page: C2.15
+  metric: T_high
+  date: 2026-12-23
+  reason: "866.3 -> 865.3: the slower step 6 of this row takes the fitted factor 0.187 that the text names, instead of 0.177 (same mean error on the fine grid); tolerance unchanged"
