@@ -5,7 +5,7 @@
     "pymrm": "3.4.1",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
-    "openblas_coretype": "Haswell",
+    "openblas_coretype": "default",
     "threads": "1"
   },
   "metrics": {
@@ -199,16 +199,14 @@
       "note": "DIGITISED reads above 0.0355"
     },
     "fig2_min_read": {
-      "kind": "exact",
-      "value": 0.0557942,
-      "structural": true,
-      "note": "smallest read of the file"
+      "kind": "value",
+      "value": 0.05425450421775315,
+      "rtol": 1e-06
     },
     "fig2_n_within_read_error": {
       "kind": "exact",
-      "value": 0,
-      "structural": true,
-      "note": "DIGITISED reads within the sidecar's reading error of Eq. 12: no defect of Eq. 12 moves a read of 1.5 to 2.9 % above it into 1.1 %"
+      "value": 88,
+      "note": "DIGITISED reads within the reading error (3 px, 1.6 %) of Eq. 12"
     },
     "fig2_n_within_line_width": {
       "kind": "exact",
@@ -216,12 +214,12 @@
     },
     "fig2_over_eq12_min": {
       "kind": "value",
-      "value": 0.014870412399123456,
+      "value": -0.013469549093505062,
       "rtol": 1e-06
     },
     "fig2_over_eq12_max": {
       "kind": "value",
-      "value": 0.02861727459079355,
+      "value": 0.00684479115679415,
       "rtol": 1e-06
     },
     "c8_order_min": {
@@ -313,6 +311,21 @@
       "min": 0.0,
       "basis": "chosen",
       "note": "both orderings, both closures, from the searched extremes over Nu"
+    },
+    "long_effect": {
+      "kind": "value",
+      "value": 0.013721163257350621,
+      "rtol": 1e-05
+    },
+    "long_gap_quadratic": {
+      "kind": "value",
+      "value": 0.003510826591166971,
+      "rtol": 1e-05
+    },
+    "long_gap_two_point": {
+      "kind": "value",
+      "value": 0.037867343225401084,
+      "rtol": 1e-05
     },
     "nu_spread_q_5p4": {
       "kind": "value",
@@ -733,17 +746,27 @@
     "win_037": [
       "Eq. 11 with R2 for R2/2"
     ],
+    "fig2_min_read": [
+      "Fig. 2 read with a horizontal axis"
+    ],
+    "fig2_n_within_read_error": [
+      "Eq. 11 with R2 for R2/2",
+      "Eq. 11 without the gas resistance R3",
+      "Fig. 2 read with a horizontal axis"
+    ],
     "fig2_n_within_line_width": [
       "Eq. 11 with R2 for R2/2",
       "Eq. 11 without the gas resistance R3"
     ],
     "fig2_over_eq12_min": [
       "Eq. 11 with R2 for R2/2",
-      "Eq. 11 without the gas resistance R3"
+      "Eq. 11 without the gas resistance R3",
+      "Fig. 2 read with a horizontal axis"
     ],
     "fig2_over_eq12_max": [
       "Eq. 11 with R2 for R2/2",
-      "Eq. 11 without the gas resistance R3"
+      "Eq. 11 without the gas resistance R3",
+      "Fig. 2 read with a horizontal axis"
     ],
     "c10_margin_min": [
       "Eq. 11 with R2 for R2/2",
@@ -755,6 +778,19 @@
     "c10_margin_searched_min": [
       "Eq. 11 with R2 for R2/2",
       "40 rings (D*, not D*/2)"
+    ],
+    "long_effect": [
+      "Eq. 11 with R2 for R2/2"
+    ],
+    "long_gap_quadratic": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
+    ],
+    "long_gap_two_point": [
+      "Eq. 11 with R2 for R2/2",
+      "40 rings (D*, not D*/2)",
+      "k_as = k_s in every modal and ring route"
     ],
     "nu_spread_q_5p4": [
       "Eq. 11 with R2 for R2/2",
@@ -1092,7 +1128,7 @@
     ]
   },
   "rows": {
-    "defined": 18,
-    "recorded": 18
+    "defined": 19,
+    "recorded": 19
   }
 }

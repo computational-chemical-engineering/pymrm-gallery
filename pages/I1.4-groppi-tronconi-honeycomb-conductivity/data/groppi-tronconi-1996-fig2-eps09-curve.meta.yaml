@@ -22,11 +22,14 @@ acquisition:
   procedure: >-
     Crop of page 3 at 300 ppi. Frame found as the long ink lines; x calibrated from the frame (k_s* = 1 and 1000), y from the tick rows 0.5 and 0.05 (430.5 px per decade). Per column, the lowest ink run (length 3 px or more) inside the frame, the five label boxes masked; runs at f of 0.1 or more are gaps of the dash-dot line (the lowest ink there is the eps = 0.8 curve) and are dropped.
   operator: "planner (Claude Opus 5.5, think agent), 2026-12-21; sidecar written by the builder (Claude Opus 5.5)"
-  estimated_error: "+-2 px = +-1.1 % in f; line width about 6 px. The reads sit 1.5 to 2.9 % above Eq. 12 (line width and tick calibration)."
+  frame_corners_px: {top_left: [94.60, 110.79], top_right: [983.09, 105.51], bottom_left: [101.56, 767.47], bottom_right: [989.62, 761.86]}
+  frame_corners_note: >-
+    Intersections of straight fits to the centres of the four frame lines, in the pixels of the same crop, read 2026-12-23; error about 1 px (scatter 0.4 to 0.6 px, bow of the lines up to 1.5 px). The scan is tilted: the upper and lower frame lines rise 5 to 6 px from k_s* = 1 to 1000. The page reads x_px and y_px against these corners (studies.fig2_reads).
+  estimated_error: "x_px, y_px against the frame corners: 2 px per read and 1 px for the corners, together 1.6 % in f; line width about 6 px. The columns ks_star and f_digitised take a horizontal axis: f_digitised is about 2 to 3 % too high (1.5 to 2.9 % above Eq. 12) and the page does not use them."
 use: "C6: the count of reads above the rounding corner of the printed 0.035 (supporting evidence beside the closed-form verdict). Re-plotted beside Eq. 12. Not a fit target."
 columns:
-- {name: ks_star, unit: "-", description: "abscissa k_s*^0 read"}
-- {name: f_digitised, unit: "-", description: "ordinate f read"}
+- {name: ks_star, unit: "-", description: "abscissa k_s*^0 for a horizontal axis (not used by the page, see frame_corners_note)"}
+- {name: f_digitised, unit: "-", description: "ordinate f for a horizontal axis (not used by the page, see frame_corners_note)"}
 - {name: x_px, unit: "px", description: "column in the crop"}
 - {name: y_px, unit: "px", description: "run centre row in the crop"}
 redistribution_basis: >

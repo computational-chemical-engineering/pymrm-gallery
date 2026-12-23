@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "Groppi-Tronconi honeycomb: the radial conductivity bound and the one-channel grid"
-# description: "Groppi and Tronconi's resistance-network conductivity of a square-channel honeycomb (Eq. 12) is the isothermal-planes upper bound of the unit cell and exceeds the cell conductivity at the tested points. A pymrm solve of the cell measures the bias; inside the paper's two-phase continuum model, solved with pymrm on (z, r) and checked against Bessel modes, the bias is compared with the error of a radial grid one channel ring wide."
+# description: "Groppi and Tronconi's resistance-network conductivity of a square-channel honeycomb (Eq. 12) is the isothermal-planes upper bound of the unit cell and exceeds the cell conductivity at the tested points. A pymrm solve of the cell measures the bias. In the paper's two-phase continuum model with constant properties, at the conditions of its Figs. 3 and 4 and solved with pymrm on (z, r), a radial grid one channel ring wide is the larger error at a solid-to-gas conductivity ratio of 5.4 and the bias at 1000."
 # categories: [sec:I, struct:S6, struct:S7, tier:T1, data:tier2]
 # date: 2026-12-21
 # ---
@@ -26,15 +26,22 @@
 #
 # **Catalog ID:** `I1.4` · **Structures:** `S6`, `S7` · **Tier:** T1
 #
+# **The effective radial conductivity that Groppi and Tronconi (1996) derive for a honeycomb of square channels
+# from a network of thermal resistances (their Eq. 12) is an upper bound of the exact value, because the network
+# takes the temperature as uniform across the heat flow. At an open frontal area of 0.7 it is 2.86 % too high for a
+# solid 5.4 times as conductive as the gas, and 10.45 % for one 1000 times as conductive. In the paper's
+# example, a honeycomb 40 channel pitches in diameter and length, heated through its outer wall, this excess
+# raises the heat taken up by the gas at the ratio 1000 by 4.11 % (constant properties, largest value
+# found over the paper's range of Nusselt numbers). There it is a larger error than a radial grid with one cell
+# per ring of channels, this page's stand-in for the paper's discrete model; at 5.4 the grid is the larger error.
+# The order at 5.4 belongs to this length and flow rate: the paper itself finds significant differences between
+# its two models at short length, fast flow, low solid conductivity and high open area.**
+#
 # A ceramic or metal honeycomb heated or cooled through its outer wall conducts heat radially through its
 # connected walls and through the gas within each channel. Groppi and Tronconi (1996) write the honeycomb as two interpenetrating continua (gas in plug
-# flow, solid with axial and radial conduction), derive an effective radial conductivity of the square-channel
-# cell from a resistance network (their Eq. 12), and compare the continuum model with a discrete model that keeps
-# one solid temperature per channel ring. They report no measurements (pp. 2382-2387): their Figs. 2-4 are model output. **This
-# page shows that Eq. 12 is the isothermal-planes (upper) bound of the unit-cell conductivity, measures by how much
-# it exceeds the exact cell value, and asks, inside the paper's own continuum model, whether that bias or the error
-# of a radial grid one channel ring wide (the mechanism the paper names for the continuous-discrete gap) moves the
-# heat taken up by the gas more.**
+# flow, solid with axial and radial conduction), derive the effective radial conductivity of the square-channel
+# cell, and compare the continuum model with a discrete model that keeps
+# one solid temperature per channel ring. They report no measurements (pp. 2382-2387): their Figs. 2-4 are model output.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -99,10 +106,11 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
-# In a nonadiabatic monolith (a catalytic combustor, a steam reformer or a methanol reactor in a heat-conducting
+# In a nonadiabatic monolith (a steam reformer or a methanol reactor in a heat-conducting
 # honeycomb) the heat crosses the cross-section by conduction, including through the gas within each channel, while
-# gas in separate channels cannot mix radially. Two model families exist. A discrete model keeps one solid temperature per ring of channels and
-# differences them with a step of one channel pitch. A continuum model smears the honeycomb into a gas and a solid
+# gas in separate channels cannot mix radially. Two model families exist. A discrete model works with the temperatures
+# of rings of channels, so its radial step is tied to the channel pitch; the paper's own keeps one solid temperature per
+# ring (p. 2386). A continuum model smears the honeycomb into a gas and a solid
 # continuum, which needs an effective radial conductivity of the solid. Groppi and Tronconi (1996) derive that
 # conductivity for square channels and compare the two families over the ranges of their Table 1. Where the two
 # disagree they blame the discrete model's grid: "The finite difference scheme with constant grid mesh (step =
@@ -111,7 +119,7 @@ def say(text, **v):
 # 1994)" (p. 2384); it is not on disk, and this page does not rebuild it.
 #
 # The page asks two questions the paper does not: what Eq. 12 is relative to the exact conduction problem of the
-# cell it was derived for, and how its departure from that cell compares, in the paper's own continuum model, with
+# cell it was derived for, and how its departure from that cell compares, in the paper's continuum model with constant properties, with
 # the error of a radial grid one channel ring wide.
 
 # %% [markdown]
@@ -188,9 +196,12 @@ print("Nu scan (CHOSEN, Table 1 range):", ", ".join(f"{v:.3g}" for v in S.NU_SCA
 # - **Table 1** (p. 2385), the explored ranges, as printed (tier 2): the $\epsilon$ range of the sup of the bias and
 #   the Nu range of the scans.
 # - **Figs. 2, 3 and 4, DIGITISED** (tier 4) from page images: the $\epsilon = 0.9$ curve of Fig. 2, the Fig. 3
-#   curve and the solid line $W^*$ of Fig. 4. They are model output, shown as scales only, with the reading
-#   uncertainty of each sidecar: Fig. 2 about 1.1 % in $f$ (2 px; the drawn line is about 6 px wide), Fig. 3 about 0.2 points right of
-#   $k_s^* = 100$ and biased on its steep branch, Fig. 4 about 0.003 in $W^*$. The only verdict that uses a
+#   curve and the solid line $W^*$ of Fig. 4. They are model output, shown as scales only. The scan of Figs. 2 and 3 is tilted by
+#   about 0.3°, so `studies.fig2_reads` and `studies.fig3_reads` read the stored pixels against the four frame
+#   corners in the sidecars. The reading error is then about 1.6 % in $f$ for Fig. 2 (3 px; the drawn line is about
+#   6 px wide), about 0.1 points for Fig. 3 right of $k_s^* = 100$ and about 0.3 points on its steep branch at 50, and
+#   about 0.003 in $W^*$ for Fig. 4. Right of $k_s^* \approx 700$ the drawn line of Fig. 3 runs into the lower
+#   frame line, and the page uses no read there. The only verdict that uses a
 #   digitised read is a supporting count beside a closed-form verdict (C6), labelled so.
 # - **Check values**, computed from the printed equations by an independent script (numpy and scipy, no pymrm and
 #   no page code), asserted row by row before the first result.
@@ -200,6 +211,9 @@ DATA = {"fig2": load_data("groppi-tronconi-1996-fig2-eps09-curve.csv", page=PAGE
         "fig3": load_data("groppi-tronconi-1996-fig3-curve.csv", page=PAGE),
         "fig4": load_data("groppi-tronconi-1996-fig4-W-curve.csv", page=PAGE),
         "table1": load_data("groppi-tronconi-1996-table1.csv", page=PAGE)}
+_a2, _a3 = (load_meta(f"groppi-tronconi-1996-{n}.csv", page=PAGE)["acquisition"] for n in ("fig2-eps09-curve", "fig3-curve"))
+DATA |= {"fig2_corners": _a2["frame_corners_px"], "fig3_corners": _a3["frame_corners_px"],
+         "fig3_last_row": _a3["window_last_row_px"]}
 CVT = load_data("check_values.csv", page=PAGE)
 CVROWS = dict(zip(CVT["name"], CVT["value"]))
 for f_ in ("groppi-tronconi-1996-table1.csv", "groppi-tronconi-1996-fig2-eps09-curve.csv",
@@ -271,17 +285,16 @@ say("**The printed \"varying from 0.35 to 0.035 times the solid conductivity for
     "(p. 2384) is not Eq. 12.** Eq. 12 decreases in $k_s^*$ toward its infimum <<i5:.4f>> ($\\epsilon$ = 0.5) and "
     "<<i9:.5f>> (0.9). Even the upper rounding corners of the printed values stay below it: 0.355/<<i5:.4f>> = "
     "<<c5:.3f>> and 0.0355/<<i9:.5f>> = <<c9:.3f>>, so no $k_s^* \\ge 1$ gives either. Of the "
-    "<<n:d>> DIGITISED reads of Fig. 2's $\\epsilon = 0.9$ curve ($k_s^*$ 102 to 969; <<no:d>> outside "
-    "the frame) <<na:d>> lie above 0.0355, the lowest at <<mn:.4f>>. They sit <<lo:.1f>> to <<hi:.1f>> % above "
-    "Eq. 12: <<nin:d>> of them inside the sidecar's reading error of <<re:.1f>> %, <<nl:d>> inside the width of the "
-    "drawn line (about 6 px, <<lw:.1f>> %). The reads differ from Eq. 12 by less than the full drawn line width and by more than the "
-    "sidecar's reading error. 0.035 is the infimum of Eq. 12 at $\\epsilon$ = <<e35:.4f>>. One-digit repairs are "
+    "<<n:d>> DIGITISED reads of Fig. 2's $\\epsilon = 0.9$ curve ($k_s^*$ <<k1:.0f>> to <<k2:.0f>>; <<no:d>> outside "
+    "the frame) <<na:d>> lie above 0.0355, the lowest at <<mn:.4f>>. They lie <<lo:+.1f>> to <<hi:+.1f>> % from "
+    "Eq. 12, <<nin:d>> of them within the reading error of <<re:.1f>> % (the drawn line is about 6 px, <<lw:.1f>> %, wide): "
+    "the drawn $\\epsilon = 0.9$ curve is Eq. 12 within that error, the printed range is not. 0.035 is the infimum of Eq. 12 at $\\epsilon$ = <<e35:.4f>>. One-digit repairs are "
     "windows, not values: Eq. 12 rounds to 0.055 at $\\epsilon = 0.9$ for $k_s^*$ from <<w1:.1f>> to <<w2:.1f>>, and to 0.37 at "
     "$\\epsilon = 0.5$ for $k_s^* \\ge$ <<w3:.1f>> (endpoints rounded for display). Both rounding windows include the right end of Fig. 2.",
     i5=B["f12_eps0.5_ksinf"], i9=B["f12_eps0.9_ksinf"], c5=B["printed_0.35_upper_corner_over_f12_eps0.5_ksinf"],
     c9=B["printed_0.035_upper_corner_over_f12_eps0.9_ksinf"], n=B["fig2_n"], no=B["fig2_n_outside_frame"],
     na=B["fig2_n_above_0.0355"], mn=B["fig2_min_read"], lo=100 * B["fig2_over_eq12_min"],
-    nin=B["fig2_n_within_read_error"], nl=B["fig2_n_within_line_width"], re=100 * S.FIG2_READ_ERROR,
+    nin=B["fig2_n_within_read_error"], re=100 * S.FIG2_READ_ERROR, k1=B["fig2_ks_range"][0], k2=B["fig2_ks_range"][1],
     lw=100 * B["fig2_line_width"],
     hi=100 * B["fig2_over_eq12_max"], e35=B["eps_where_f12_inf_equals_0.035"],
     w1=B["ks_where_f12_eps0.9_equals_0.055_hi"], w2=B["ks_where_f12_eps0.9_equals_0.055_lo"],
@@ -292,7 +305,8 @@ ksg = np.geomspace(1.0, 1000.0, 200)
 fig, ax = plt.subplots(figsize=(6.4, 4.2))
 for e in (0.5, 0.6, 0.7, 0.8, 0.9):
     ax.loglog(ksg, M.eq12(e, ksg), lw=1.2, label=f"Eq. 12, ε = {e}")
-ax.loglog(DATA["fig2"]["ks_star"], DATA["fig2"]["f_digitised"], "k.", ms=3, label="Fig. 2, ε = 0.9 (DIGITISED)")
+d2 = S.fig2_reads(DATA)
+ax.loglog(d2["ks_star"], d2["f"], "k.", ms=3, label="Fig. 2, ε = 0.9 (DIGITISED)")
 ksn = np.array(S.KS_NODES)
 ax.loglog(ksn, [S.cell_rich(S.C0, 0.7, k) for k in ksn], "rs", ms=4, mfc="none", label="exact cell, ε = 0.7 (pymrm)")
 ax.axhline(0.035, color="grey", ls=":", lw=1)
@@ -309,10 +323,11 @@ plt.show()
 # depend only on the flow coordinate (isothermal planes normal to the flow) gives the conductivity in Eq. 12. By the Dirichlet minimum principle the exact field, free to vary in both
 # coordinates, conducts no better than this trial field allows: under the hypothesis $T = T(x)$, Eq. 12 is an
 # **upper bound** $f_{up}$ of the exact cell conductivity. The dual construction (adiabatic lines along the flow)
-# gives the lower bound $f_{low} = (1-s) + s/((1-s) + s k_s^*)$ with $s = \sqrt{\epsilon}$. The paper does not
-# state either reading.
+# gives the lower bound $f_{low} = (1-s) + s/((1-s) + s k_s^*)$ with $s = \sqrt{\epsilon}$. Both bounds are classical;
+# the paper does not state either reading.
 #
-# **Duality of the cell** (proof). In two dimensions, a divergence-free flux $q = -k\nabla T$ rotated by 90° is a
+# **Duality of the cell** (a known result for a rectangular lattice of parallel cylinders, as here: Keller, J. Math. Phys. 5,
+# 548 (1964), cited, not consulted; short proof here). In two dimensions, a divergence-free flux $q = -k\nabla T$ rotated by 90° is a
 # gradient: $q^\perp = \nabla \psi$, and $\nabla\cdot(\nabla\psi/k) = 0$, so $\psi$ is a temperature field in the
 # medium of conductivity $1/k$. The square cell maps onto itself under the rotation, with isothermal faces
 # becoming adiabatic and the reverse, so the conductivities of the cell with materials $(k_1, k_2)$ and with
@@ -434,6 +449,11 @@ say("pymrm ring solve against the semi-discrete route: largest gap <<rg:.1e>>. "
     m4=B["c10_margin_searched_ks1000_two_point"], nf=B["c10_n_nu_flips"])
 print("orders in z of the pymrm ring solves (n_z 400, 800, 1600; k_s* 5.4 and 1000):",
       ", ".join(f"{o:.3f}" for o in B["c10_z_orders"]))
+say("**The order at $k_s^*$ 5.4 belongs to the length and flow rate of the paper's Figs. 3 and 4** ($L^*$ = 40, $Pe'$ = 202). At "
+    "$L^*$ = <<l:.0f>> (CHOSEN) and Nu 3 the Eq. 12 effect is <<e:.2f>> % and the ring gap <<q:.2f>> % with the pymrm closure, so the "
+    "order is reversed, and <<t:.2f>> % with the two-point closure, where it is not. The paper finds significant differences "
+    "between its two models \"at low values of the parameters\" $k_s^*$, $1/Pe'$, $L^*$ and $1-\\epsilon$ (p. 2385).",
+    l=S.LSTAR_LONG, e=100 * B["long_effect"], q=100 * B["long_gap_quadratic"], t=100 * B["long_gap_two_point"])
 say("The paper finds that \"D\\*, T\\*ext, and Nu do not affect significantly the deviations between continuous and "
     "discrete models\" (p. 2385). The 20-ring surrogate is the page's construction, not that discrete model. At $k_s^*$ 5.4 the gap "
     "from using the 20-ring grid changes by a factor <<s1:.2f>> (pymrm closure) and <<s2:.2f>> (two-point) in the "
@@ -464,7 +484,8 @@ say("**The effect equals the ring gap at $k_s^*$ = <<x1:.2f>> (pymrm closure) an
     ni=len(B["c11_spline_checks"]), sc=B["c11_spline_check"], sf=B["c11_spline_check_first"], held=_held0,
     ivs=", ".join(str(k_) for k_ in _ivs), xc=_xc, xs=_xs, dx=B["ks_crossover_quadratic_min_cell_shift"],
     same="the same" if f"{_xc:.2f}" == f"{_xs:.2f}" else "different")
-print("Fig. 3 (DIGITISED, scale only) over the surrogate's gap at Nu 3, printed, not claimed:")
+print("Fig. 3 (DIGITISED, scale only) over the surrogate's gap at Nu 3, printed, not claimed; the read is good to about "
+      f"{S.FIG3_READ_ERROR:g} points from k_s* 100 up and 0.3 points at 50:")
 for ks, gd, r1, r2 in B["fig3_ratios"]:
     print(f"  k_s* {ks:5g}: Fig. 3 reads {100 * gd:5.2f} %; ratio to the pymrm-closure gap {r1:5.2f}, "
           f"to the two-point gap {r2:5.2f}")
@@ -477,11 +498,22 @@ fig, ax = plt.subplots(figsize=(6.4, 4.0))
 ax.loglog(ksp, 100 * eff[:, 1], "C3-", label="Eq. 12 effect on Q")
 ax.loglog(ksp, 100 * eff[:, 2], "C0-", label="20-ring gap, pymrm closure")
 ax.loglog(ksp, 100 * eff[:, 3], "C0--", label="20-ring gap, two-point closure")
-d3 = DATA["fig3"]
+d3 = S.fig3_reads(DATA)
 ax.loglog(d3["ks_star"], d3["gap_percent"], "k.", ms=2, label="Fig. 3 (DIGITISED, scale only)")
 ax.set(xlabel="$k_s^*$", ylabel="relative difference of Q, %", title="Fig. 3 groups, Nu 3 (CHOSEN)")
 ax.legend(fontsize=7)
 plt.show()
+_df = np.log(d3["gap_percent"].to_numpy() / 100) - np.interp(np.log(d3["ks_star"]), np.log(ksp), np.log(eff[:, 1]))
+_i = np.flatnonzero(np.diff(np.sign(_df)))
+assert len(_i) == 1, "the Fig. 3 reads cross the Eq. 12 effect once"
+_x3 = float(d3["ks_star"].iloc[_i[0]])
+say("The paper says that the difference of the two models decreases \"to negligible values\" "
+    "when $k_s^*$, $1/Pe'$, $L^*$ and $1-\\epsilon$ all increase (p. 2385). The last read used "
+    "of its Fig. 3 is <<g:.1f>> % at $k_s^*$ = <<k:.0f>>. The reads of Fig. 3 fall below the Eq. 12 effect at Nu 3 near $k_s^*$ = "
+    "<<x:.0f>>, to the right of both surrogate crossovers at Nu 3 (<<a:.1f>> and <<b:.1f>>). This is a scale only, since the paper's Nu, its gas properties and its "
+    "discrete model are not those of the page.", g=d3["gap_percent"].iloc[-1], k=d3["ks_star"].iloc[-1], x=_x3,
+    a=B["ks_crossover_eq12_effect_equals_ring_gap_quadratic_Nu3"],
+    b=B["ks_crossover_eq12_effect_equals_ring_gap_two_point_Nu3"])
 
 # %% [markdown]
 # ### R5: radial Jacobi collocation in $x = r^{*2}$, the page's implementation of the published radial approach
@@ -550,10 +582,9 @@ SPEC = [  # (claim name, result key, kind, options)
     ("fig2_n", "fig2_n", "exact", dict(structural=True, note="reads in the file")),
     ("fig2_n_outside_frame", "fig2_n_outside_frame", "exact", dict(structural=True, note="reads outside the frame")),
     ("fig2_n_above", "fig2_n_above_0.0355", "exact", dict(structural=True, note="DIGITISED reads above 0.0355")),
-    ("fig2_min_read", "fig2_min_read", "exact", dict(structural=True, note="smallest read of the file")),
+    ("fig2_min_read", "fig2_min_read", "value", dict(rtol=1e-6)),
     ("fig2_n_within_read_error", "fig2_n_within_read_error", "exact",
-     dict(structural=True, note="DIGITISED reads within the sidecar's reading error of Eq. 12: no defect of Eq. 12 "
-                                "moves a read of 1.5 to 2.9 % above it into 1.1 %")),
+     dict(note="DIGITISED reads within the reading error (3 px, 1.6 %) of Eq. 12")),
     ("fig2_n_within_line_width", "fig2_n_within_line_width", "exact", {}),
     ("fig2_over_eq12_min", "fig2_over_eq12_min", "value", dict(rtol=1e-6)),
     ("fig2_over_eq12_max", "fig2_over_eq12_max", "value", dict(rtol=1e-6)),
@@ -571,6 +602,9 @@ SPEC = [  # (claim name, result key, kind, options)
     ("c10_n_nu_flips", "c10_n_nu_flips", "exact", {}),
     ("c10_margin_searched_min", "c10_margin_searched_min", "bound",
      dict(min=0.0, basis="chosen", note="both orderings, both closures, from the searched extremes over Nu")),
+    ("long_effect", "long_effect", "value", dict(rtol=1e-5)),
+    ("long_gap_quadratic", "long_gap_quadratic", "value", dict(rtol=1e-5)),
+    ("long_gap_two_point", "long_gap_two_point", "value", dict(rtol=1e-5)),
     ("nu_spread_q_5p4", "nu_spread_quadratic_ks5.4", "value", dict(rtol=1e-5)),
     ("nu_spread_2_5p4", "nu_spread_two_point_ks5.4", "value", dict(rtol=1e-5)),
     ("nu_spread_q_sup_5p4", "nu_spread_quadratic_sup_ks5.4", "value", dict(rtol=1e-5)),
@@ -630,6 +664,7 @@ claims.exact("c5_n_increasing", B["c5_n_increasing"], note="intervals of the 13 
 ROWS = [  # (label, configuration, studies rerun)
     ("Eq. 11 with R2 for R2/2", replace(S.C0, r2_div=1.0), ("eq12", "cell", "sup", "scan")),
     ("Eq. 11 without the gas resistance R3", replace(S.C0, kg_term=0.0), ("eq12",)),
+    ("Fig. 2 read with a horizontal axis", replace(S.C0, fig_level=True), ("eq12",)),
     ("cell materials swapped (frame gas, core solid)", replace(S.C0, cell_swap=True), ("cell",)),
     ("cell on a uniform grid (p = 1)", replace(S.C0, cell_p=1.0), ("cell_ladder",)),
     ("cell half wall (1 - eps)/2 for (1 - sqrt(eps))/2", replace(S.C0, cell_wall="linear"), ("cell", "cell_ladder")),
@@ -675,7 +710,7 @@ _caught = {m_ for r_, m_, c_ in BREAK if c_}
 _open = sorted(k_ for k_ in claims.metrics if k_ not in _caught and not claims.metrics[k_].get("structural"))
 print(f"\n{len(ROWS)} rows; {len(_caught)} of {len(claims.metrics)} claims are failed by at least one row; "
       f"open: {', '.join(_open) or 'none'}")
-print("structural claims (no row can move them): the counts and the smallest read of the DIGITISED Fig. 2 file, "
+print("structural claims (no row can move them): the numbers of DIGITISED Fig. 2 reads in the file, outside the frame and above 0.0355, "
       "the non-monotone gas cells (asserted 0), the Newton count, and the flux balance of the cell (an identity of "
       "the scheme, at round-off)")
 print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.1f}" for k, v in TIMES.items()) + ")")
@@ -692,7 +727,8 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 #
 # Two solves the paper does not make. The conduction problem of the unit cell with its conductivity jump, on a
 # graded 2-D grid with harmonic face conductivities (`construct_grad`, `construct_div`,
-# `construct_coefficient_matrix`), which turns Eq. 12 from a formula into a bound with a measured bias. And the
+# `construct_coefficient_matrix`), which measures how far Eq. 12, an upper bound by the argument in R2, lies above the
+# exact cell. And the
 # two-phase continuum model on $(z, r)$ as one monolithic Newton system (`ConvFluxTVD` for the gas, `newton` on the
 # exact Jacobian), from which the effect of the bias and the cost of a one-ring grid are re-solves of the same
 # model. The Bessel-mode route used here relies on the linear constant-coefficient model, so the derivation does
@@ -703,13 +739,19 @@ print(f"\nrun time (here {time.time() - T_START:.1f} s; " + ", ".join(f"{k} {v:.
 #
 # - `model.eq12(eps, ks)`, `model.f_up`, `model.f_low` give Eq. 12 and the two bounds.
 #   `model.UnitCell(eps, m).solve(kf, kc)` computes the square-cell conductivity on a grid (change the geometry in `cell_faces` and the material map in `solve` for another
-#   cell, for example a washcoat layer).
-# - `model.Continuum(eps, ks, nu, nz, nr, f=...)`: the two-phase continuum with any $k_{rs}/k_s$; add a reaction
-#   term to the gas and solid residuals for a reacting monolith (this page does not check that case).
+#   cell, for example a washcoat layer; pass a new length through `_cell_operators`, whose grid is cached on its
+#   arguments).
+# - `model.Continuum(eps, ks, nu, nz, nr, f=...)`: the two-phase continuum with any $k_{rs}/k_s$. $Pe'$, $L^*$, $D^*$ and
+#   $T^*_{ext}$ are the module constants `PE0`, `LSTAR`, `DSTAR` and `TEXT`; set them first for another honeycomb. It is
+#   a linear heat-transfer model. A reacting monolith also needs a reactant balance as a third field, since heat terms
+#   alone put no limit on the heat released, and a new factorisation in every Newton step: `solve` factorises once, so
+#   write the residual of the three fields and call `newton` on it with its default solver (`solver="splu"`, as in
+#   `solve`, takes a ready factorisation). Newton can still fail when the reaction ignites. This page does not solve
+#   that case.
 # - `model.modal_q`, `model.ring_q`, `model.collocation_q`: exact and semi-discrete references for linear cases.
 # - Related: `I1.3` (one channel, 1-D against 2-D, the channel Nu), `I1.2` (light-off in a monolith),
-#   `A3.12` (effective conductivity of packed beds), `A3.15` (Graetz-Nusselt, the channel Nu this model takes as
-#   input).
+#   `A3.12` (effective conductivity of packed beds), `A3.15` (Graetz-Nusselt in a round tube; this model needs the Nu of
+#   a square channel as input).
 
 # %%
 # Claims: prints every registered number, writes agreement.json for CI, and

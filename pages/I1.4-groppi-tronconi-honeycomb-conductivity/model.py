@@ -185,7 +185,7 @@ def cell_conductivity(eps, ks, m, swap=False, **kw):
 
 # ----------------------------------------------------------------------------------------------- continuum groups
 # codehealth: allow params -- the cell (eps, ks), Nu, the conductivity and the two factors of Eqs. 1-2 the break table moves
-def groups(eps, ks, nu, f=None, kz_factor=None, kr_factor=4.0):
+def groups(eps, ks, nu, f=None, kz_factor=None, kr_factor=4.0, lstar=None):
     """Groups of the page form of Eqs. 1-2: dT/dz = a (W - T); kz W_zz + kr (1/r)(r W_r)_r + b (T - W) = 0.
 
     Parameters
@@ -198,6 +198,8 @@ def groups(eps, ks, nu, f=None, kz_factor=None, kr_factor=4.0):
         k_as / k_s (default: 1 - eps, p. 2383).
     kr_factor : float
         The factor 4 of Eq. 2 (r* = 2r/D).
+    lstar : float, optional
+        L* (default: the module constant ``LSTAR``).
 
     Returns
     -------
@@ -206,8 +208,9 @@ def groups(eps, ks, nu, f=None, kz_factor=None, kr_factor=4.0):
     """
     f = eq12(eps, ks) if f is None else f
     kz_factor = (1.0 - eps) if kz_factor is None else kz_factor
-    a = 4.0 * nu * LSTAR / PE0
-    kz = kz_factor * ks / LSTAR ** 2
+    lstar = LSTAR if lstar is None else lstar
+    a = 4.0 * nu * lstar / PE0
+    kz = kz_factor * ks / lstar ** 2
     kr = kr_factor * f * ks / DSTAR ** 2
     b = 4.0 * nu
     return a, kz, kr, b
