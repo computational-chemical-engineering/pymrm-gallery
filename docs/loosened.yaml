@@ -1407,3 +1407,11 @@
   metric: equiv_shift_const_over_claim_max
   date: 2026-12-23
   reason: "the claim and its value stay; the literal '7.74' left models.yaml and the notebook's list of stated numbers, because the text now gives the shift itself for two sets of gas properties; the README table still states the ratio"
+- page: C2.4
+  metric: c5_readings
+  date: 2026-12-23
+  reason: "break row changed: the Table 6 rows now run at the pressures that the arrows of Fig. 3 give, where the CO2 route at a third of its rate still reaches every matched point; the count is moved by the row 'k_C3 = 0 (no CO2 route)' instead"
+- page: C2.4
+  metric: c5_eM_max
+  date: 2026-12-23
+  reason: "the value 0.424 belonged to row 2 of Table 6 at 15 bar, a pressure at which that run was not made; at its own pressure the largest methanol deviation is +31 %, stated in the text"
