@@ -226,9 +226,9 @@ def stripping_number(k, H_t, v_s, eps, Henry):
 
         N_G = (1-eps) k tau_G / (eps H) = (1-eps) k H_t / (v_s H)
 
-    and the gas holdup cancels except through (1-eps). The review's own
-    criterion for this problem, tau_G against 1/(k_L A), omits the factor
-    (1-eps)/(eps H).
+    and the gas holdup cancels except through (1-eps). The review's
+    criterion, tau_G against 1/(k_L A), is a second group: it differs by the
+    factor (1-eps)/(eps H) and tells whether the quasi-steady limit applies.
 
     Parameters
     ----------
@@ -334,7 +334,7 @@ def gassing_out(n, nt, t_end, H_t, v_s, eps, k, Henry, C_in=8.5,
     Parameters
     ----------
     n : int
-        Number of gas cells.
+        Number of gas cells; one cell is a perfectly mixed gas.
     nt : int
         Number of time steps; the trace is sampled at ``(i + 1) * t_end / nt``.
     t_end : float
@@ -410,8 +410,7 @@ def fit_eq2(ts, CLs, C_star, f1=0.2, f2=0.8):
     """What an experimenter gets by applying the review's eq. 2 to a C_L trace.
 
     Eq. 2 is  k_L*A = ln[(C_G/H - C_L(t1)) / (C_G/H - C_L(t2))] / (t2 - t1),
-    with C_G taken as the inlet gas composition, which is the well-mixed-gas
-    assumption this page tests. t1 and t2 are where C_L crosses f1 and f2 of
+    with C_G taken as the inlet gas composition, the assumption this page tests. t1 and t2 are where C_L crosses f1 and f2 of
     saturation (:func:`crossing_time`), so C_L(t1) = f1 C_star exactly. The
     window (f1, f2) is chosen; the review prescribes none.
 

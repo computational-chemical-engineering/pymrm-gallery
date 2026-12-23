@@ -15,7 +15,7 @@ authors:
     orcid: null
 
 pymrm_min_version: "3.4.0"
-runtime_seconds: 127
+runtime_seconds: 135
 datasets:
   - vant-riet-1979-correlations.csv
   - vant-riet-1979-printed-numbers.csv
@@ -32,18 +32,21 @@ validation:
 
 adds: >
   To the correlation, nothing: eqs. 8 and 9 are five lines of arithmetic and the
-  exponent, ratio and ceiling analyses are numpy. To the measurement, a number.
-  The pymrm operators discretise a plug-flow gas column exchanging with a
-  well-mixed liquid, which gives the governing group N_G = (1-eps) k H_t/(v_s H),
-  not the review's tau_G k_L A (they differ by (1-eps)/(eps H), 0.300 <!-- claim: criterion_factor --> here), and the bias in a k_L A measured with
-  eq. 2 at the centre of the printed window in a 2600 L vessel: 19.1 % <!-- claim: bias_pure_transient --> on eq. 8's branch and 45.4 % <!-- claim: bias_ionic_transient --> on eq. 9's in the full transient, against
-  16.0 % <!-- claim: bias_pure_quasisteady --> and 45.6 % <!-- claim: bias_ionic_quasisteady --> quasi-steady. Starting the gas inert
-  lowers the recovered ionic k_L A to 0.284 <!-- claim: kapp_over_k_ionic_inert_start -->
-  of the true value.
+  exponent, ratio and ceiling analyses are numpy. To the measurement, a number at one
+  worked point. The review warns of gas depletion and refers to Dunn and Einsele (1975)
+  and Dang et al. (1977) for corrections; neither was read. The pymrm operators
+  discretise a plug-flow gas column exchanging with a well-mixed liquid, which gives the
+  depletion group N_G = (1-eps) k H_t/(v_s H) beside the review's tau_G k_L A (they
+  differ by (1-eps)/(eps H), 0.300 <!-- claim: criterion_factor --> here), and the error in a k_L A
+  evaluated with eq. 2 at the inlet gas composition, at the centre of the printed window
+  in a 2600 L vessel at 0.5 cm/s: 19.1 % <!-- claim: bias_pure_transient --> on eq. 8's branch and 45.4 % <!-- claim: bias_ionic_transient --> on eq. 9's in the full transient, against
+  16.0 % <!-- claim: bias_pure_quasisteady --> and 45.6 % <!-- claim: bias_ionic_quasisteady --> quasi-steady, for a gas that starts at the
+  inlet composition, holdup 0.10 and Henry constant 30. With nitrogen still in the
+  bubbles the figures are 24.4 % <!-- claim: bias_pure_inert_start --> and 71.6 % <!-- claim: bias_ionic_inert_start -->, with a perfectly mixed gas 27.3 % <!-- claim: bias_pure_mixed_transient --> and 48.4 % <!-- claim: bias_ionic_mixed_transient -->.
 
 agreement: >
   Nothing is compared against a measurement, and no fit quality is computed for
-  eqs. 8 and 9: their data live only in Figures 1-5, which are not digitised.
+  eqs. 8 and 9: their data live only in Figures 1-4, which are not digitised.
   Reproduced from printed numbers: Figure 5's crossing topology (one crossing,
   pair c x d) and the electrode ceiling (0.1000 <!-- claim: electrode_ceiling_from_linek -->
   1/s from 1/(5 x 2 s)). Internal: the pymrm column against its closed form on a
@@ -56,18 +59,19 @@ caveats: >
   van 't Riet to the literature data he compiles; any agreement with those data
   would be a goodness of fit, not a test, and this page cannot compute even that.
 
-  FIGURES 1-5 ARE NOT DIGITISED. They hold the only measurements in the review;
+  THE FIGURES ARE NOT DIGITISED. Figures 1-4 hold the measurements in the review;
   extracting them needs a maintainer overlay review and none is available. The
   figure legends are used: they are typeset tables inside the plot frames,
   transcribed exactly as the running text was, and the sidecar says so. Nothing
   is traced and no axis is calibrated; the Figure 5 check compares a count and a
   pair, never an abscissa.
 
-  THREE INPUTS ARE NOT PRINTED IN THE REVIEW and the page marks all three. The
-  Henry constant H is the load-bearing one: N_G is inversely proportional to it,
+  THREE INPUTS ARE NOT PRINTED IN THE REVIEW and the page marks all three. For the
+  Henry constant H: N_G is inversely proportional to it,
   no source for it is on disk, the page reports the H-free group N_G*H and sweeps
-  H over 20-40 (phi_ionic 0.424 <!-- claim: phi_ionic_H20 --> to 0.625 <!-- claim: phi_ionic_H40 -->). The gas holdup eps cancels except through
-  (1-eps). The aspect ratio is taken at the centre of the review's printed
+  H over 20-40 (phi_ionic 0.424 <!-- claim: phi_ionic_H20 --> to 0.625 <!-- claim: phi_ionic_H40 -->, the ionic transient error 61.9 % <!-- claim: bias_ionic_H20_transient --> to 34.2 % <!-- claim: bias_ionic_H40_transient -->). The gas holdup eps
+  is weak in phi, but the ionic transient error runs from 53.2 % <!-- claim: bias_ionic_eps05 --> at 0.05 to
+  22.6 % <!-- claim: bias_ionic_eps20 --> at 0.20. The aspect ratio is taken at the centre of the review's printed
   0.5 < T/H < 1.5, both extremes swept at constant vessel volume with the implied
   volume printed: the ionic quasi-steady bias is 59.3 % <!-- claim: bias_ionic_TH05 -->
   at T/H = 0.5 and 38.0 % <!-- claim: bias_ionic_TH15 --> at 1.5.
@@ -79,20 +83,21 @@ caveats: >
 
   THE GAS-DEPLETION RESULT IS A SELF-CONSISTENCY STATEMENT, NOT A CORRECTION. If
   the underlying measurements were biased low by phi, eq. 9 as fitted already
-  contains that bias. What is established is that eq. 9 taken at face value
-  predicts conditions under which the method that produced most of its data does
-  not measure what it is assumed to measure.
+  contains that bias. What is established is that for a large vessel at low gas
+  velocity eq. 9, taken at face value, predicts a k_L A that eq. 2 with a constant gas
+  composition would not return. Figure 4 has no such row: its 4400 L data are at 3.6
+  and 4.6 cm/s.
 
-  TWO PRINTED DEFECTS ARE RECORDED AND NEITHER IS REPAIRED: "where N = stirrer
+  THREE PRINTED INCONSISTENCIES ARE RECORDED AND NONE IS REPAIRED: "where N = stirrer
   diameter" under eq. 7, against a Nomenclature giving N = stirrer speed; and an
   equation number one lower than the text in the four figure legends that cite
-  one (Figure 5's cites none).
+  one (Figure 5's cites none); and "volume measured up to 2600 L" for eq. 8, where the
+  legends of Figures 1-3 list 4400 and 5100 L.
 
   WHAT THE BREAK TABLE CANNOT DETECT is stated on the page: a transcription error
   made consistently, a wrong physical model shared by both computational routes,
   the unprinted inputs, and anything depending on the underlying measurements.
 
-  A3.6 (Calderbank & Moo-Young) is published and A3.8 (Onda) is staged.
   Calderbank 1958/1959 supplies three of the data sets in Figures 1-3; A3.6
   should own any comparison between his k_L correlation and van 't Riet's
   k_L*A. No other page's dataset is loaded.

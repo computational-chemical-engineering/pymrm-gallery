@@ -58,8 +58,9 @@ caveats: >
   of sweeping an invented range. A is read per liquid volume (per dispersion volume is the same
   table at D/(1 - eps)). Film theory; surface renewal moves the first-order upper edge, in the film limit, to 0.70451
   <!-- claim: lim_m1_tol20_upper_edge_ratio_sr_over_film --> of the film edge at 20 %. Eq. 9 is
-  taken at face value; page A3.7 shows its v_s^0.2 is not resolved by the data and that eq. 2's
-  gassing-out readings behind it are biased low on the ionic branch. Gas-phase depletion, ion
+  taken at face value. Page A3.7 finds that deleting its v_s^0.2 costs less than the upper end, 40 %,
+  of the review's accuracy, and that eq. 2 can under-report k_L A when the gas is depleted; how far
+  the data behind eq. 9 carry that error is unknown. Gas-phase depletion, ion
   effects on A and k_L, and scale-up are not modelled. The catalogue's second name, Bakker, has
   no source held for the gallery and is not used. The borrowed rows are A3.7's
   transcription; the page's own data are the sulfite statements.
