@@ -22,7 +22,8 @@ acquisition:
     Reading A assigns a gas to the positions already in
     krishna-ellenberger-1996-fig11.csv: it names five triangles, one of which (drawn
     inside a square) that file lacks, and takes every other marker as air or argon,
-    without separating the two. Reading B places a glyph outline over each marker
+    without separating the two. It does not list the square drawn around the
+    first triangle, at 0.0514 m/s, which reading B has. Reading B places a glyph outline over each marker
     and takes the centre of its bounding box, with the axis calibration of
     krishna-ellenberger-1996-fig11.csv; an overlay of the outlines on the crop
     was checked by eye.

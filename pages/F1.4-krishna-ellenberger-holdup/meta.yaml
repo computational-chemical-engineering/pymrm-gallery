@@ -39,7 +39,7 @@ adds: >
   inside the fitted window. Wilkinson is biased high by 47 to 79 % whichever gas the
   markers are assumed to be, so its error is a level error. The figure does not
   support the paper's statement that gas density has hardly any influence: between
-  0.05 and 0.09 m/s excess velocity the air and argon markers lie on average 25 to 27 % above the
+  0.05 and 0.09 m/s excess velocity the air and argon markers lie on average 21 to 27 % above the
   helium markers in two independent eye readings, where Wilkinson requires 11 to 13 %
   and eq. (19) none.
 
@@ -62,9 +62,8 @@ caveats: >
   comparison rests on one figure of eleven, so it tests eq. (19) in one
   column and one liquid, and not the column-diameter or liquid-property claims, which
   are Figures 7 and 9. The comparison of helium with air and argon rests on eye
-  readings of marker shapes in a scan, at excess velocities where the superficial
-  velocity straddles the lower limit of eq. (19)'s window; it shows that the light
-  gases differ and does not measure a density exponent. The digitised set misses many
+  readings of marker shapes in a scan, at excess velocities where four of the five helium markers are below the superficial
+  velocity from which eq. (19) was fitted; it is evidence that the light gases differ near the start of that range, not a measured density exponent. The digitised set misses many
   markers of the dense band between about 0.1 and 0.24 m/s. The SF6 runs stop at a
   superficial velocity of 0.075 m/s (Table 1), outside the window eq. (19) was fitted
   over. Wilkinson is evaluated at the plotted abscissa, which is what the figure

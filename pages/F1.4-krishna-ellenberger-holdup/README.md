@@ -1,4 +1,4 @@
-# F1.4: Krishna–Ellenberger two-bubble-class gas holdup: the level is right, gas independence is not
+# F1.4: Krishna–Ellenberger two-bubble-class gas holdup: the level is right, gas independence is not supported
 
 Large-bubble gas holdup in a churn-turbulent bubble column, from Krishna &
 Ellenberger, *AIChE Journal* **42**(9) 2627–2634 (1996),
@@ -12,13 +12,13 @@ correlation it replaced.
 right: its mean deviation from the 63 <!-- claim: n_points --> digitised markers is
 13.8 % <!-- claim: eq19_mean_abs_dev -->, where Wilkinson is 64 % <!-- claim: wilkinson_bias --> too
 high. The same figure does not support the independence of gas density. At low excess
-velocities, where the marker shapes can be read, the air and argon markers lie on average
-25 % <!-- claim: air_argon_over_helium_reading_b --> to
-27 % <!-- claim: air_argon_over_helium_reading_a --> higher than the helium markers (two independent
-eye readings); Wilkinson requires 11 % <!-- claim: wilkinson_air_over_helium_labelled --> to
-13 % <!-- claim: wilkinson_argon_over_helium_labelled --> there and Eq. 19 none. Those velocities straddle
-the lower limit of the range Eq. 19 was fitted over, so this is evidence that the light gases
-differ, not a measured density exponent.**
+velocities (superficial minus dense-phase gas velocity), where the marker shapes can be read,
+the air and argon markers lie on average 21 % <!-- claim: air_argon_over_helium_reading_b_clear --> to
+27 % <!-- claim: air_argon_over_helium_reading_a --> above the helium markers (two
+eye readings, with and without the doubtful markers); Wilkinson requires 11 % <!-- claim: wilkinson_air_over_helium_labelled --> to
+13 % <!-- claim: wilkinson_argon_over_helium_labelled --> there and Eq. 19 none. Four of the five helium markers <!-- claim: n_helium_below_window --> were
+measured below the superficial velocity of 0.1 m/s from which Eq. 19 was fitted, so this is evidence
+against gas independence near the start of its range, not a measured density exponent and not a test at higher velocity.**
 
 ## Contents
 
@@ -44,8 +44,8 @@ deliberately left `unassigned`.
 algebra; no pymrm operator appears on the page, and the page says so. To reuse
 `eq19`, `wilkinson` and `reilly_transition`, copy them with `morton` and the
 dictionary `K`. Every argument is in SI; the parameters file is in mPa s and mN/m, and
-`si_parameters` converts it. Do not put Eq. 19 in a slurry reactor model (`F2.3` has
-its own form) and do not use it at elevated pressure as it stands (`F2.4` has the
+`si_parameters` converts it. Do not use Eq. 19 for a concentrated slurry (`F2.3` has
+the form for a high solids fraction) and do not use it at elevated pressure as it stands (`F2.4` has the
 correction).
 
 **The gas labels are incomplete on purpose.** The four series on Figure 11
@@ -86,9 +86,11 @@ unlabelled markers are, so this weaker test cannot tell the two correlations apa
 
 ## Corrections
 
+- 2026-12-22: said Eq. 19 is tested "against the figure it was fitted to". It was fitted to runs of all
+  columns above 0.1 m/s; the 12 <!-- claim: n_sf6_outside_window --> SF₆ markers of Figure 11 are outside that range (Table 1).
 - 2026-12-22: said "The figure cannot distinguish the two", meaning gas independence and
   Wilkinson's gas-density dependence. That holds for the SF₆ markers only. At equal excess
-  velocity the air and argon markers lie on average 25 % <!-- claim: air_argon_over_helium_reading_b --> to
+  velocity the air and argon markers lie on average 21 % <!-- claim: air_argon_over_helium_reading_b_clear --> to
   27 % <!-- claim: air_argon_over_helium_reading_a --> higher than the helium markers (two eye readings),
   so the figure speaks against gas independence.
 - 2026-12-22: said that the paper's statement on gas density "rests on its full data set and its

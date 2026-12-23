@@ -16,13 +16,13 @@
 
 # %% [markdown]
 # ---
-# title: "Large-bubble holdup in a churn-turbulent bubble column: the level is right, gas independence is not"
+# title: "Large-bubble holdup in a churn-turbulent bubble column: the level is right, gas independence is not supported"
 # description: "A correlation with no fluid property in it at all, tested against a figure of its own paper and against the correlation it replaced. The level is right. The gas independence is not supported: at equal, low excess velocity the air and argon markers lie on average about a quarter above the helium markers, by two eye readings of the marker shapes."
 # categories: [sec:F, struct:S1, tier:T1, data:tier4, phase:gas-liquid]
 # date: 2026-07-28
 # ---
 #
-# # Large-bubble holdup in a churn-turbulent bubble column: the level is right, gas independence is not
+# # Large-bubble holdup in a churn-turbulent bubble column: the level is right, gas independence is not supported
 #
 # **Catalog ID:** `F1.4` · **Structures:** `S1` (algebraic closure) · **Tier:** T1
 #
@@ -30,12 +30,14 @@
 # contains no fluid property, gets the level of the large-bubble holdup right: its
 # mean deviation from the 63 digitised markers of their Figure 11 is 13.8 %, where
 # the Wilkinson correlation it replaced is 64 % too high. The same figure does not
-# support the independence of gas density. At excess velocities of 0.05 to 0.09 m/s,
-# where the marker shapes can be read, the air and argon markers lie on average
-# 25 % to 27 % above the helium markers (two independent eye readings); Wilkinson requires 11 % to
-# 13 % there and Eq. 19 none. Those velocities straddle the lower limit of the range
-# Eq. 19 was fitted over, so this is evidence that the light gases differ, not a
-# measured density exponent.**
+# support the independence of gas density. At low excess velocities (superficial minus
+# dense-phase gas velocity), where the marker shapes can be read,
+# the air and argon markers lie on average 21 % to 27 % above the helium markers (two
+# eye readings, with and without the doubtful markers); Wilkinson requires 11 % to
+# 13 % there and Eq. 19 none. Four of the five helium markers were measured below the
+# superficial velocity of 0.1 m/s from which Eq. 19 was fitted, so this is evidence
+# against gas independence near the start of its range, not a measured density
+# exponent and not a test at higher velocity.**
 #
 # Above about 0.1 m/s a bubble column separates into two populations: small
 # bubbles carried with the liquid, and fast large bubbles that short-circuit the
@@ -312,7 +314,7 @@ print(f"\ntetradecane: rho_L {P['liquid_density']:.0f} kg/m3, mu_L {P['liquid_vi
 print("gas densities, kg/m3: " + ", ".join(f"{g} {P['rho_G_' + g]}" for g in GAS_NAMES))
 print(f"the rho_G column of the labelled rows agrees with the parameters file: "
       f"{bool((rho_G_all == P['rho_G_SF6']).all())}")
-print("largest superficial velocity of the tetradecane runs (Table 1), m/s: "
+print("largest superficial velocity of the tetradecane runs on the sintered glass plate (Table 1), m/s: "
       + ", ".join(f"{g} {P['U_max_' + g]}" for g in GAS_NAMES))
 print("\nmarkers labelled by eye, by reading and gas:")
 print(lab.groupby(["reading", "gas"]).size().to_string())
@@ -442,6 +444,9 @@ def subsets(n, m):
     return np.array(list(combinations(range(n), m)))
 
 
+HI_X = 0.24   # m/s, excess velocity above which only helium has markers (Table 1, Figure 6(b))
+
+
 def helium_gap(u, eps, helium, k, liq):
     """Air and argon against helium at equal excess velocity. The logs of
     measured over Eq. 19 are averaged per group: Eq. 19 only takes out the velocity.
@@ -522,6 +527,25 @@ def study(k, c):
         M["helium_gap_label_share_reading_" + tag] = float(t["share"])
         # the relative error in U - U_df that would produce the whole gap
         M["helium_gap_as_velocity_error_reading_" + tag] = float(np.exp(t["gap"] / k["e19"]) - 1)
+    # reading A without the square drawn around its first triangle misses one air or argon
+    # marker: take it from reading B, at the position of an A helium triangle
+    La, Lb = L[in_a], L[in_b]
+    near = np.isclose(Lb.U_minus_Udf.to_numpy(float)[:, None],
+                      La[La.gas == "helium"].U_minus_Udf.to_numpy(float)[None, :], atol=5e-5, rtol=0).any(axis=1)
+    sq = Lb[near & (Lb.gas != "helium").to_numpy()]
+    ta = helium_gap(np.r_[La.U_minus_Udf.to_numpy(float), sq.U_minus_Udf.to_numpy(float)],
+                    np.r_[La.eps_b.to_numpy(float), sq.eps_b.to_numpy(float)],
+                    np.r_[(La.gas == "helium").to_numpy(), np.zeros(len(sq), bool)], k, liq)
+    M["air_argon_over_helium_reading_a_with_square"] = float(np.exp(ta["gap"]) - 1)
+    # the helium markers against the lower limit of Eq. 19's range, with the measured U_df
+    u_he = Lb.U_minus_Udf.to_numpy(float)[(Lb.gas == "helium").to_numpy()] + par_["U_df_helium"]
+    M["n_helium_below_window"] = int((u_he < k["window"]).sum())
+    M["n_helium_below_window__margin"] = float(np.abs(u_he - k["window"]).min() / k["window"])
+    # the markers above the dense band, where only helium has runs
+    hi = x > HI_X
+    M["n_markers_above_0p24"] = int(hi.sum())
+    M["n_markers_above_0p24__margin"] = float(np.abs(x - HI_X).min() / HI_X)
+    M["helium_over_eq19_above_0p24"] = float(np.exp(np.mean(np.log(y[hi] / eq19(x[hi], k, liq)))) - 1)
     for g in ("air", "argon"):
         M["wilkinson_" + g + "_over_helium_labelled"] = float(np.mean(
             wilkinson(u_lab, gas[g], k, liq) / wilkinson(u_lab, gas["helium"], k, liq) - 1))
@@ -677,10 +701,10 @@ bias of <<w_he:+pct0>> or <<w_sf6:+pct0>>, so the density assumption moves the l
 sign: the lowest bias over the four gases is <<w_lo:+pct0>>, and the four differ from each other by
 at most <<w_sp:.0f>> percentage points. Table 3 gives $\delta = <<d_wilk:.2f>>$ for Wilkinson. Both say the same thing: Wilkinson
 overpredicts, and by a lot. The ratio of mean absolute deviations, Wilkinson to Eq. 19, is
-<<ratio:.1f>> here and <<t3:.1f>> in Table 3. The paper gives one
-reason for the larger ratio (p. 2632): Wilkinson "takes no account of the significant column
-diameter influence", and Table 3 includes columns up to <<dmax:g>> m. `F1.3` turns that into an
-implied bias; this page, with one column, does not test it.""",
+<<ratio:.1f>> here and <<t3:.1f>> in Table 3. This page does not
+explain the difference. One candidate is the column diameter: the paper writes of its Figure 7 that Wilkinson
+"takes no account of the significant column diameter influence" (p. 2632), and Table 3 includes columns up
+to <<dmax:g>> m. `F1.3` turns that into an implied bias; this page, with one column, does not test it.""",
     mad=M["eq19_mean_abs_dev"], d_ours=d_ours, dx=K["dig_x"], dy=K["dig_y"],
     shift=M["digitisation_shift_mean_abs_dev"] * 100, w_mad=M["wilkinson_mean_abs_dev"],
     w_bias=M["wilkinson_bias"], w_he=M["wilkinson_bias_all_helium"],
@@ -695,30 +719,36 @@ implied bias; this page, with one column, does not test it.""",
 # large bubbles; see Figure 11" (p. 2632). The direct test of that sentence compares
 # gases at the same excess velocity. Between 0.05 and 0.09 m/s the figure allows it:
 # the helium triangles there are the lower edge of the cloud, and most circles and
-# squares lie above them, though a few squares sit at the helium level. Each marker is divided by Eq. 19, which takes out the
+# squares lie above them, though two squares sit at the helium level. Each marker is divided by Eq. 19, which takes out the
 # velocity and nothing else, and the logs are averaged per group.
 
 # %%
 u_lab = lab.U_minus_Udf
-u_lo = u_lab.min() + reilly_transition(GAS["helium"], K, LIQ)[2]
-u_hi = u_lab.max() + reilly_transition(GAS["argon"], K, LIQ)[2]
+_lb = lab[lab.reading == "B"]
+_u_sup = _lb.U_minus_Udf + _lb.gas.map({g: P["U_df_" + g] for g in ("helium", "air", "argon")})
+u_lo, u_hi = _u_sup.min(), _u_sup.max()
+# above HI_X only helium has runs: the other gases end below it once their own U_df is taken off
+assert all(P["U_max_" + g] - P["U_df_" + g] < HI_X for g in ("air", "argon"))
 say(r"""| eye reading | helium markers | air and argon markers | helium against Eq. 19 | air and argon against Eq. 19 | air and argon above helium |
 | --- | --- | --- | --- | --- | --- |
 | A | <<nha:d>> | <<noa:d>> | <<ha:+pct0>> | <<oa:+pct0>> | <<ga:pct1>> |
 | B | <<nhb:d>> | <<nob:d>> | <<hb:+pct0>> | <<ob:+pct0>> | <<gb:pct1>> |
 
-**Air and argon lie on average <<gb:pct0>> to <<ga:pct0>> above helium at equal excess velocity**, with a
-standard error of <<sa:.3f>> (A) and <<sb:.3f>> (B) in logs. Without the markers that reading B
-calls only likely, the gap is <<gc:pct0>>. Of all ways to call <<nha:d>> of the markers helium, a share of
+**Air and argon lie on average <<gc:pct0>> to <<ga:pct0>> above helium at equal excess velocity**, with a
+standard error of <<sa:.3f>> (A) and <<sb:.3f>> (B) in logs. The lower value is reading B without the
+markers it calls only likely (with them: <<gb:pct0>>); the upper is reading A. Of all ways to call <<nha:d>> of the markers helium, a share of
 <<pa:.4f>> (A) and <<pb:.4f>> (B) gives a gap as large as this. Wilkinson requires <<wair:pct0>> for
 air and <<war:pct0>> for argon at these velocities, Eq. 19 requires none. So the figure shows a
-gas-density effect with the sign of Wilkinson's and about twice its size, against Eq. 19 and
-against the paper's reading of the figure.
+gas-density effect with the sign of Wilkinson's and larger than his, against Eq. 19 and
+against the paper's reading of the figure. Reading A leaves out the square drawn around the first
+helium triangle; with it the two readings give nearly the same gap (<<gsq:pct1>> against <<gb:pct1>>).
 
-**What this does not show.** The labels are eye readings of marker shapes in a scan. With $U_{df}$ taken
-as Reilly's $U_{\mathrm{trans}}$ the markers lie at $U$ between about <<ulo:.2f>> and <<uhi:.2f>> m/s, on both
-sides of the lower limit of Eq. 19's window (<<win:g>> m/s); in the dense band above it the shapes
-cannot be read well enough here to repeat the test. An error in the measured
+**What this does not show.** The labels are eye readings of marker shapes in a scan. With the measured
+$U_{df}$ of Figure 6(b) (<<udhe:g>> m/s for helium, <<udair:g>> for air, <<udar:g>> for argon, read in `F1.3`)
+the markers lie at $U$ between about <<ulo:.2f>> and <<uhi:.2f>> m/s, and <<nbelow:d>> of the <<nhb:d>> helium
+markers are below <<win:g>> m/s: Eq. 19 was not fitted to them. In the dense band above it the shapes
+cannot be read well enough here to repeat the test, and above <<hix:g>> m/s, where only helium has markers,
+the <<nhi:d>> helium markers lie <<hehi:+pct1>> from Eq. 19. An error in the measured
 $U_{df}$ of one gas would shift its markers sideways, but it would have to change $U - U_{df}$ by
 <<eb:pct0>> to <<ea:pct0>> to produce the whole gap. Scatter within a group says nothing about an
 error common to all runs of one gas.""",
@@ -730,7 +760,9 @@ error common to all runs of one gas.""",
     sa=M["helium_gap_log_se_reading_a"], sb=M["helium_gap_log_se_reading_b"],
     pa=M["helium_gap_label_share_reading_a"], pb=M["helium_gap_label_share_reading_b"],
     wair=M["wilkinson_air_over_helium_labelled"], war=M["wilkinson_argon_over_helium_labelled"],
-    ulo=u_lo, uhi=u_hi, win=K["window"], ea=M["helium_gap_as_velocity_error_reading_a"],
+    gsq=M["air_argon_over_helium_reading_a_with_square"], ulo=u_lo, uhi=u_hi, win=K["window"],
+    udhe=P["U_df_helium"], udair=P["U_df_air"], udar=P["U_df_argon"], nbelow=M["n_helium_below_window"],
+    hix=HI_X, nhi=M["n_markers_above_0p24"], hehi=M["helium_over_eq19_above_0p24"], ea=M["helium_gap_as_velocity_error_reading_a"],
     eb=M["helium_gap_as_velocity_error_reading_b"])
 
 fig, ax = plt.subplots(figsize=(6.6, 4.2))
@@ -824,7 +856,7 @@ Wilkinson predicts is <<gap:pct0>>; no marker of the labelled group sits near th
 assert P["U_max_SF6"] < K["window"]
 say(r"""The SF₆ runs stop at <<usf6:g>> m/s superficial velocity (Table 1), below the <<win:g>> m/s from
 which Eq. 19 was fitted. So Eq. 19 was not fitted to these markers, a gas-density test on them is
-a test at small velocity, and the paper has no tetradecane run denser than argon (<<rar:g>> kg/m³)
+a test at small velocity, and the paper has no run at all denser than argon (<<rar:g>> kg/m³)
 inside its own window. The paper rests its statement that gas density has "hardly any influence on
 the holdup of the large bubbles" on this figure (p. 2632); its Figure 6 shows the dense phase,
 where gas density does matter.""", win=K["window"], usf6=P["U_max_SF6"], rar=GAS["argon"])
@@ -903,22 +935,25 @@ plt.show()
 # `si_parameters` converts it.
 
 # %%
-say(r"""**Where Eq. 19 applies.** For a solid-free column near atmospheric pressure the paper
-recommends Eq. 19 over Wilkinson, with Reilly's Eq. 8 for the transition, and on this figure the
-level supports that. Its range is $U >$ <<win:g>> m/s, dispersion height above 1 m, columns up to
-<<dmax:g>> m and gas densities up to <<rsf6:g>> kg/m³; the authors write that "The validity of this
-conclusion needs to be tested for higher gas densities" (p. 2633). For helium at low excess velocity
+say(r"""**Where Eq. 19 applies.** The paper recommends Eq. 19 over Wilkinson, with Reilly's Eq. 8 for the
+transition, and on this figure the level supports that. Its runs are solid-free, near atmospheric pressure. Its
+range is $U >$ <<win:g>> m/s, dispersion height above 1 m and columns up to <<dmax:g>> m. The authors state it
+for gas densities up to <<rsf6:g>> kg/m³, but their SF₆ runs stop at <<usf6:g>> m/s (Table 1), so above
+<<win:g>> m/s the data end at argon, <<rar:g>> kg/m³; they write that "The validity of this conclusion
+needs to be tested for higher gas densities" (p. 2633). For helium at low excess velocity
 expect less: the markers lie <<hb:pct0>> below Eq. 19 here. Below the regime transition there are no
 large bubbles to speak of and the correlation has nothing to describe.
 
-**Do not put Eq. 19 in a slurry reactor model.** The large-bubble closure of `F2.3` (Maretto and
-Krishna's slurry bubble column for Fischer-Tropsch) has the same form with a larger coefficient and a cap on the
+**For a concentrated slurry do not use Eq. 19 as it stands.** Krishna et al. (1997, p. 315) write "The fit
+constant is to be taken as a2 = 0.268 for low slurry concentrations (εs < 0.10), and for high slurry
+concentrations (εs > 0.16) we take a2 = 0.3." The large-bubble closure of `F2.3` (Maretto and
+Krishna's slurry bubble column for Fischer-Tropsch) has that larger coefficient and a cap on the
 column diameter; at <<d:g>> m Eq. 19 would give <<low:pct0>> less.
 
 **At elevated pressure do not use it as it stands.** Krishna and Sie (2000) multiply the
 large-bubble rise velocity by $\sqrt{<<rref:g>>/\rho_G}$, which raises the holdup by a factor
 <<fac:.1f>> at <<rp:g>> kg/m³ (`F2.4`).""",
-    win=K["window"], dmax=P["D_T_max"], rsf6=GAS["SF6"], hb=-M["helium_over_eq19_reading_b"],
+    win=K["window"], dmax=P["D_T_max"], rsf6=GAS["SF6"], usf6=P["U_max_SF6"], rar=GAS["argon"], hb=-M["helium_over_eq19_reading_b"],
     d=K["d_big"], low=-M["eq19_vs_f23_prefactor_large_column"], rref=P["f24_rho_G_ref"],
     fac=M["f24_holdup_factor_at_pressure"], rp=P["f24_rho_G"])
 
@@ -963,13 +998,15 @@ register(M,
          n_in_window=lambda n, v, m: claims.exact(n, v, margin=m, min_margin=0.01),
          n_below_window=lambda n, v, m: claims.exact(n, v, margin=m, min_margin=0.01),
          n_sf6_outside_window=lambda n, v, m: claims.exact(n, v, margin=m, min_margin=0.01),
+         n_helium_below_window=lambda n, v, m: claims.exact(n, v, margin=m, min_margin=0.01),
+         n_markers_above_0p24=lambda n, v, m: claims.exact(n, v, margin=m, min_margin=0.01),
          **{f"n_{g}_reading_{t}": lambda n, v, m: claims.exact(n, v)
             for g in ("helium", "air_argon") for t in "ab"})
 
 # The numbers of the bold opening, checked against the claims.
 for literal, name in (("63", "n_points"), ("13.8 %", "eq19_mean_abs_dev"), ("64 %", "wilkinson_bias"),
                       ("27 %", "air_argon_over_helium_reading_a"),
-                      ("25 %", "air_argon_over_helium_reading_b"),
+                      ("21 %", "air_argon_over_helium_reading_b_clear"),
                       ("11 %", "wilkinson_air_over_helium_labelled"),
                       ("13 %", "wilkinson_argon_over_helium_labelled")):
     claims.says(literal, name)
@@ -1062,6 +1099,7 @@ DEFECTS = [
     drop_row("the smallest-velocity marker dropped", int(np.argmin(C.x))),
     relabel_gas("A", "helium", "air or argon"), relabel_gas("B", "helium", "air"),
     relabel_gas("A", "air or argon", "helium"), relabel_gas("B", "argon", "helium"),
+    with_par("helium measured U_df, Figure 6(b)", "U_df_helium", 0.03),
     with_par("Table 1 largest SF6 velocity", "U_max_SF6", 0.75),
     transposed("d_big", 0.7), with_par("F2.3 large-column prefactor", "f23_prefactor_large", 0.268),
     with_par("F2.4 gas density", "f24_rho_G", 1.7),

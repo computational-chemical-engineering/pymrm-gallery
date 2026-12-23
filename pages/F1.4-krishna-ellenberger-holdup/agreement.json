@@ -215,6 +215,28 @@
       "value": 0.20545096844822708,
       "rtol": 1e-06
     },
+    "air_argon_over_helium_reading_a_with_square": {
+      "kind": "value",
+      "value": 0.25111185793872637,
+      "rtol": 1e-06
+    },
+    "n_helium_below_window": {
+      "kind": "exact",
+      "value": 4,
+      "margin": 0.04699999999999996,
+      "min_margin": 0.01
+    },
+    "n_markers_above_0p24": {
+      "kind": "exact",
+      "value": 6,
+      "margin": 0.02333333333333331,
+      "min_margin": 0.01
+    },
+    "helium_over_eq19_above_0p24": {
+      "kind": "value",
+      "value": 0.024304461518605436,
+      "rtol": 1e-06
+    },
     "wilkinson_air_over_helium_labelled": {
       "kind": "value",
       "value": 0.11155802463461635,
@@ -384,8 +406,8 @@
     "air_argon_over_helium_reading_a": [
       "27 %"
     ],
-    "air_argon_over_helium_reading_b": [
-      "25 %"
+    "air_argon_over_helium_reading_b_clear": [
+      "21 %"
     ],
     "wilkinson_air_over_helium_labelled": [
       "11 %"
@@ -851,6 +873,31 @@
       "reading B: a marker read as air, not helium",
       "reading B: a marker read as helium, not argon"
     ],
+    "air_argon_over_helium_reading_a_with_square": [
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "reading A: a marker read as air or argon, not helium",
+      "reading B: a marker read as air, not helium",
+      "reading A: a marker read as helium, not air or argon"
+    ],
+    "n_helium_below_window": [
+      "fitted-window velocity 0.1 -> 0.12",
+      "reading B: a marker read as air, not helium",
+      "reading B: a marker read as helium, not argon",
+      "helium measured U_df, Figure 6(b) 0.0161 -> 0.03"
+    ],
+    "n_markers_above_0p24": [
+      "abscissa U - U_df scaled by 1.1",
+      "the largest-velocity marker dropped (63 -> 62 points)"
+    ],
+    "helium_over_eq19_above_0p24": [
+      "Eq. 19 prefactor 0.268 -> 0.286",
+      "Eq. 19 diameter exponent -0.18 -> -0.081",
+      "Eq. 19 velocity exponent 0.58 -> 0.85",
+      "column diameter 0.1 -> 0.19",
+      "abscissa U - U_df scaled by 1.1",
+      "large-bubble holdup scaled by 1.1",
+      "the largest-velocity marker dropped (63 -> 62 points)"
+    ],
     "wilkinson_air_over_helium_labelled": [
       "Eq. 3 coefficient 2.25 -> 2.52",
       "Eq. 3 Mo exponent -0.273 -> -0.237",
@@ -1230,7 +1277,7 @@
     ]
   },
   "rows": {
-    "defined": 55,
-    "recorded": 55
+    "defined": 56,
+    "recorded": 56
   }
 }
