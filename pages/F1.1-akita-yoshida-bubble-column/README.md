@@ -11,13 +11,14 @@ volumetric mass-transfer coefficient $k_La$ of a bubble column matches the water
 30 °C that went into its coefficient, in columns of 15.2 and 30.1 cm (measured over
 calculated 0.94 <!-- claim: f7_wide_geo_ratio --> in the geometric mean, 0.71 <!-- claim: f7_wide_min_ratio --> to 1.25 <!-- claim: f7_wide_max_ratio --> per point), but the $k_La$ they
 measured in a 0.15 M sodium sulfite solution, in columns of 15.2 to 60 cm, is 1.66 <!-- claim: f6_wide_geo_ratio --> times
-the correlation.** The sulfite data are not in the legend of the figure from which the
-coefficient was read; the cause of the gap is not established here. In a 7.7 cm column,
+the correlation.** The paper's sulfite runs are oxidation experiments with air, its water runs
+physical absorption of oxygen; the sulfite data are not in the legend of the figure from
+which the coefficient was read, and the cause of the gap is not established here. In a 7.7 cm column,
 which the authors left out of the fit, the measured $k_La$ of water is 0.52 <!-- claim: f7_geo_ratio_D7 --> times the
 correlation. Their 1974 paper splits $k_La$ into the interfacial area and the
 liquid-side coefficient $k_L$; the product of the two is 1.07 <!-- claim: kla_product_geo_ratio --> times the 1973 correlation, an
-agreement that the authors state themselves and that is not an independent test, because
-the two papers share $k_La$ data.
+agreement that the authors state themselves. They fitted $k_L$ to new $k_La$ data, taken
+with other spargers, and then confirmed it on $k_La$ data of the 1973 paper.
 
 ## Contents
 
@@ -69,8 +70,8 @@ the printed entry.
 
 - 2026-12-23: said that the check of the 1974 pieces against the 1973 product is one the papers "do not print". The 1974 paper states that agreement itself (page 90); the page adds the number.
 - 2026-12-23: gave as the "Correlated range" of all five functions "the column diameters, velocities and liquids of the 1973 Table II". The 1974 correlations for bubble size, area and kL rest on columns of at most 30 cm and gas velocities below 150 m/h; their authors expect them to hold "probably" up to 60 cm and 1500 m/h.
-- 2026-12-23: counted the sulfite solution among the correlated liquids of eq. 18. It is not in the legend of the figure from which the coefficient was read, and the kLa measured in it is 1.66 <!-- claim: f6_wide_geo_ratio --> times eq. 18 at the measured holdup in the columns of 15.2 to 60 cm.
+- 2026-12-23: counted the sulfite solution among the correlated liquids of eq. 18 without a reservation. Its data support the exponents of holdup and diameter (Figures 6 and 8), but it is not in the legend of the figure from which the coefficient was read, and the kLa measured in it is 1.66 <!-- claim: f6_wide_geo_ratio --> times eq. 18 at the measured holdup in the columns of 15.2 to 60 cm.
 - 2026-12-23: said that the page "checks what can be checked" and that the 1973 kLa correlation "meets no measured kLa", because of a figure "without a calibratable ordinate". Figures 6 and 7 of the 1973 paper plot measured kLa on labelled axes; the page now compares eq. 18 with them.
 - 2026-12-23: said that the holdup is independent of the column diameter and that kLa grows as its power 0.17 for "columns of 7.7 to 60 cm". Both hold for columns of about 15 cm and wider; in the 7.7 cm column the measured kLa of water is 0.52 <!-- claim: f7_geo_ratio_D7 --> times eq. 18.
-- 2026-12-23: said that the 1974 correlations for bubble size, area and kL "are built on the 1973 holdup correlation". Only the explicit area, eq. 24, uses it. The two papers share part of their kLa data, so their agreement is a consistency check, not an independent test.
+- 2026-12-23: said that the 1974 correlations for bubble size, area and kL "are built on the 1973 holdup correlation". Only the explicit area, eq. 24, uses it. The kL correlation was fitted to new kLa data and confirmed on kLa data of the 1973 paper.
 - 2026-12-23: said of the Table IV run: "The glycol concentration is not stated". Table III and the text list glycol apart from the aqueous solutions, so the run is 100 % glycol; eq. 19 gives 1.10 <!-- claim: t4_dvs_eq19_over_counted --> times its counted bubble size.

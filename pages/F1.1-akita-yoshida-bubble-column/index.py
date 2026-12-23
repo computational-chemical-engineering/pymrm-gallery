@@ -27,13 +27,14 @@
 # 30 °C that went into its coefficient, in columns of 15.2 and 30.1 cm (measured over
 # calculated 0.94 in the geometric mean, 0.71 to 1.25 per point), but the $k_La$ they
 # measured in a 0.15 M sodium sulfite solution, in columns of 15.2 to 60 cm, is 1.66 times
-# the correlation.** The sulfite data are not in the legend of the figure from which the
-# coefficient was read; the cause of the gap is not established here. In a 7.7 cm column,
+# the correlation.** The paper's sulfite runs are oxidation experiments with air, its water runs
+# physical absorption of oxygen; the sulfite data are not in the legend of the figure from
+# which the coefficient was read, and the cause of the gap is not established here. In a 7.7 cm column,
 # which the authors left out of the fit, the measured $k_La$ of water is 0.52 times the
 # correlation. Their 1974 paper splits $k_La$ into the interfacial area and the
 # liquid-side coefficient $k_L$; the product of the two is 1.07 times the 1973 correlation, an
-# agreement that the authors state themselves and that is not an independent test, because
-# the two papers share $k_La$ data.
+# agreement that the authors state themselves. They fitted $k_L$ to new $k_La$ data, taken
+# with other spargers, and then confirmed it on $k_La$ data of the 1973 paper.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -119,8 +120,8 @@ def say(text, **v):
 # eq. 30). The $k_L$ correlation was obtained with perforated and porous plates, on new
 # data, and then confirmed with single-orifice spargers on the $k_La$ values of the 1973
 # paper (p. 88). Only the explicit form of the area, eq. 24, uses the 1973 holdup
-# correlation. Because the two papers share part of their $k_La$ data, the agreement of
-# $k_L \times a$ with the 1973 $k_La$ is a consistency check, not an independent test.
+# correlation. The $k_La$ data of the 1973 paper thus entered the confirmation of
+# the $k_L$ correlation, not its fit.
 
 # %% [markdown]
 # ## The published model
@@ -193,7 +194,8 @@ display(PN[["name", "printed", "paper", "equation", "meaning"]].set_index("name"
 # - the printed constants above.
 #
 # Not digitised: 1973 Figures 1, 3 and 4 with the measured holdup, Figure 8, which is
-# cross-plotted from Figures 6 and 7 at a holdup of 0.1, and Figure 9, the paper's own test
+# cross-plotted from Figures 6 and 7 at a holdup of 0.1 and already shows the sulfite curve
+# above the water curve, and Figure 9, the paper's own test
 # of eq. 18. Table I, the ranges of the dedicated holdup runs, is not used either.
 
 # %%
@@ -661,7 +663,8 @@ say("Over the <<n:d>> points the 1974 product is <<g:.3f>> times the 1973 $k_La$
 # and for water at 30 °C. Eq. 18 is evaluated at the measured holdup of each marker, so
 # the holdup correlation plays no part. Water at 30 °C is in the legend of Figure 9,
 # from which $c_2$ was read, for the 15.2 and 30.1 cm columns; the sulfite solution, the
-# 60 cm column and the 7.7 cm column are not.
+# 60 cm column and the 7.7 cm column are not, although the text says that the figure holds the
+# systems of Table II, which lists the sulfite solution and its 60 cm column.
 
 # %%
 r67 = fig67_ratio(K, C)
@@ -687,8 +690,9 @@ say("Sulfite solution: the measured $k_La$ is <<s:.2f>> times eq. 18 in the geom
     "15.2 and 30.1 cm columns (from <<w0:.2f>> to <<w1:.2f>>; by column <<w15:.2f>> and <<w30:.2f>>). "
     "In the 7.7 cm column the ratio is <<w7:.2f>> for water and <<s7:.2f>> for the sulfite solution, so "
     "eq. 18 does not carry over to a column that narrow. Why the sulfite solution lies "
-    "higher is not established here: the paper names no cause, and the page cannot separate the "
-    "area from $k_L$ in these data.",
+    "higher is not established here: the paper names no cause, its sulfite runs are "
+    "oxidation experiments while the water runs are physical absorption, and the page cannot separate the area, "
+    "$k_L$ and an effect of the reaction in these data.",
     s=M["f6_wide_geo_ratio"], ns=M["f6_wide_n"], s0=M["f6_wide_min_ratio"], s1=M["f6_wide_max_ratio"],
     s15=M["f6_geo_ratio_D15"], s30=M["f6_geo_ratio_D30"], s60=M["f6_geo_ratio_D60"],
     w=M["f7_wide_geo_ratio"], nw=M["f7_wide_n"], w0=M["f7_wide_min_ratio"], w1=M["f7_wide_max_ratio"],
@@ -864,13 +868,13 @@ say("The Akita-Yoshida deviation here is <<a:.2f>> times that of eq. 19 on F1.4 
 #   1510 m/h.
 # - Range of eq. 18: its coefficient was read from the 1973 Figure 9, whose legend has
 #   water, glycol and its solutions, glycerol solutions and methanol in the 15.2 cm column, and
-#   water in the 30.1 cm column. For the sulfite solution eq. 18 is too low by the factor
-#   printed in Results, in all three columns of 15.2 to 60 cm, and the 1974 product, which
+#   water in the 30.1 cm column. The $k_La$ measured in the sulfite solution is higher than eq. 18 by
+#   the factor printed in Results, in all three columns of 15.2 to 60 cm, and the 1974 product, which
 #   is close to eq. 18 on those rows too, does not repair this. Do not use it for a 7.7 cm
 #   column.
 # - Range of eqs. 19, 24 and 32: columns of at most 30 cm, gas velocities below 150 m/h and,
 #   for the bubble sizes, holdups below 0.14. The figures behind them show no
-#   electrolyte solution. The authors expect the correlations to hold "probably" up to 60 cm, 1500 m/h and
+#   electrolyte solution, and the authors ask for further studies with electrolytes (1974, p. 90). They expect the correlations to hold "probably" up to 60 cm, 1500 m/h and
 #   30 % holdup, and not when gas absorption is very rapid (1974, p. 90).
 # - For columns wider than 60 cm the papers suggest the value for 60 cm: the 1973 paper for
 #   $k_La$, the 1974 paper for $d_{vs}$, $a$ and $k_La$, as the conservative side.

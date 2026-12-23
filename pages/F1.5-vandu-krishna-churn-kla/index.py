@@ -191,10 +191,11 @@ E13 = {"wc": 7.4e-8, "hm": 13.3e-8, "hm_T": 1.47, "hm_a": 10.2, "hm_b": 0.791, "
 #   half-hidden water triangles are read by hand (kind marker_partial, sidecar). Figures 4a and 6a (holdups),
 #   6c, 6f and 10c are not digitised.
 # - Cross-page: F1.1's transcription of Akita and Yoshida's kLa constants and the
-#   ranges of their Table II. F1.1 establishes that its constants reproduce Akita and
-#   Yoshida's own printed results; the page uses only the constants and the Schmidt and
-#   diameter ranges. F1.1 finds the measured $k_La$ of a sodium sulfite solution
-#   1.66 times the correlation; no liquid on this page contains a salt.
+#   ranges of their Table II. F1.1 checks these constants against
+#   Akita and Yoshida's own tables and figures; the page uses only the constants and the Schmidt
+#   and diameter ranges. At the measured holdup, F1.1 finds the $k_La$ of water at 30 °C close to
+#   the correlation and that of a sodium sulfite solution well above it; no liquid on this page
+#   contains a salt.
 
 # %%
 VEC = load_data("vandu-krishna-2004-vector.csv", page=PAGE)
