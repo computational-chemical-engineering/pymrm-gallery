@@ -270,6 +270,9 @@ def air_columns(th, pr, b2_interval, cfg=Cfg()):
         b2_gap.append(min(b2_interval[0] - lo, hi - b2_interval[1]))         # >= 0: contains the common interval
         out = {**outlet(r, *cen[:5])[0], "N2": N2}
         M[f"r3_air_{c}_surplus"] = (th.H({**n0, "N2": N2}, cfg.T0) - th.H(out, cen[5])) / 1e3
+        coke = outlet(r, *cen[:5])[1]          # carbon missing from the gas, per mol CH4 fed (no claim: leading "_")
+        M[f"_r3_air_{c}_coke_pct"] = 100 * coke / (1 + r["CO2"])
+        M[f"_r3_air_{c}_coke_bound_kJ"] = coke * th.graphite_dH(cen[5])
     for name, gap in (("r2_air_n_smr_corner_has_1", smr_gap), ("r2_air_n_b2_common", b2_gap)):
         M[name] = int(sum(g >= 0 for g in gap))
         M[name + "__margin"] = float(min(abs(g) for g in gap))

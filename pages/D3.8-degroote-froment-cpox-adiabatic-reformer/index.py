@@ -32,11 +32,12 @@
 # water-gas shift, with the constants quoted for the Xu and Froment kinetics (the shift constant slightly
 # lower), but each of the eight self-consistent outlets carries 22 to 45 kJ per mol of methane
 # fed less enthalpy than its feed brings in.** The printed outlet temperatures are therefore not
-# those of an adiabatic bed with the printed feeds: for the feed of methane, oxygen and steam,
-# equilibrium and the energy balance together give 1331 K, where the paper prints 1247 K and 1210 K
-# for its two descriptions of the catalyst. To use such an outlet, take its temperature from
-# the energy balance of the feed, not from the table. The page does not test the paper's
-# temperature profiles, because the paper does not print its rate constants.
+# those of an adiabatic bed with the printed feeds: for the feed of methane, oxygen and steam at
+# 808 K, equilibrium and the energy balance together give 1331 K, where the paper prints 1247 K and
+# 1210 K for its two descriptions of the catalyst. To use such an outlet, take the temperature and
+# the gas composition together from equilibrium and the energy balance of the feed, not from the
+# table. The page does not test the paper's temperature profiles, because the paper does not print
+# its rate constants.
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -167,7 +168,9 @@ def say(text, **v):
 # exponent 12, $d_r$ = 1.20 m and the bed lengths (VDR 3 m, BV 6 m, p. 253). A printed number is
 # taken with its rounding corners, half a unit of its last digit; the paper prints no uncertainty.
 # Nothing is read from a figure. The industrial column of Table 2 (its printed gas has a lower H/C
-# than its printed feed ratios give, and its inlet temperature is not printed) gets no verdict.
+# than its printed feed ratios give, and Table 2 lists no inlet temperature for it; p. 252 names 808 K,
+# which may be meant for the simulations only) gets no verdict. Its measured outlet, "1223" K, is also
+# lower than the equilibrium result of feed 1 (R4); a cooler feed or heat loss could explain that.
 # The two methane/air columns of Table 7 are checked apart from the other nine, after R3: the table
 # states neither the composition of the air nor the feed temperature.
 #
@@ -400,10 +403,13 @@ say("**The methane/air columns (Table 7, feeds A and B)** give the same result. 
     "that feed B's pressure implies (R1), $Q_{SMR}/K_1$ (C2.1) is <<a:.4f>> and <<b:.4f>>, and in <<n:d>> of the 2 "
     "columns its rounding interval contains 1; in <<m:d>> of the 2 the $b_2$ interval contains the whole interval "
     "common to the eight columns above. If the feed enters at 808 K, which Table 7 does not state, the outlets carry "
-    "<<c:.1f>> and <<d:.1f>> kJ per mol CH4 less than the feed.",
+    "<<c:.1f>> and <<d:.1f>> kJ per mol CH4 less than the feed, before the enthalpy of the carbon that is missing "
+    "from the gas (<<ca:.0f>> and <<cb:.0f>> % of the methane carbon), which as graphite at the outlet temperature "
+    "would take <<ea:.1f>> and <<eb:.1f>> kJ off that shortfall.",
     x=BASE["r1_air_O2_pct"], a=BASE["r2_air_A_smr_xf"], b=BASE["r2_air_B_smr_xf"],
     n=BASE["r2_air_n_smr_corner_has_1"], m=BASE["r2_air_n_b2_common"], c=BASE["r3_air_A_surplus"],
-    d=BASE["r3_air_B_surplus"])
+    d=BASE["r3_air_B_surplus"], ca=BASE["_r3_air_A_coke_pct"], cb=BASE["_r3_air_B_coke_pct"],
+    ea=BASE["_r3_air_A_coke_bound_kJ"], eb=BASE["_r3_air_B_coke_bound_kJ"])
 
 # %% [markdown]
 # ### R4: the adiabatic equilibrium of the printed feeds
@@ -834,7 +840,7 @@ say("In <<n8:d>> of the 8 self-consistent outlet columns the steam-reforming quo
 # What the page does not claim: that the paper's profiles, peaks (1444, 1782 K), peak positions,
 # coke rates or the exponent 12 were reproduced or tested; that the authors used any named
 # constant (only that the eight WGS corner intervals share a $b_2$ interval); a cause of the energy deficit; that the
-# industrial reformer violates anything (its inlet temperature is not printed); that the R5
+# industrial reformer violates anything (Table 2 lists no inlet temperature for it); that the R5
 # kinetics are the paper's or valid at 2000 K, or that its peaks predict the paper's; that coking is
 # negligible for feeds 2, 4 and 5; the feed temperature of
 # the air runs. Trimm and Lam, Wagner and Froment and Dissanayake et al. were not consulted.
@@ -865,6 +871,8 @@ say("In <<n8:d>> of the 8 self-consistent outlet columns the steam-reforming quo
 #   not converge. A feed it cannot solve raises an error, and so does air (N2 is not supported).
 # - Solid carbon is left out of that equilibrium, so check `model.carbon_activity`: above 1, carbon
 #   can form and the temperature is not that of the full equilibrium (values for dry feeds below).
+# - H and OH radicals are left out too. Where the result is above about 2000 K (little steam, O2/CH4 near 0.8 and more) it is
+#   too high, most at low pressure, and above the tried range such a value can come back without an error.
 # - `model.outlet`, `quotients` and `studies.r2_fingerprint` compare printed-outlet quotients
 #   with selected equilibrium correlations and test the overlap of the WGS intercept intervals;
 #   `model.surplus`, `T_H` and `repairs` test its energy balance.
