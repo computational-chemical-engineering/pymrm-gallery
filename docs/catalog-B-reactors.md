@@ -74,7 +74,7 @@ the original papers could only sketch with a handful of points.
 | D3.10 | Reverse-flow SO2/VOC oxidation reactor | Bunimovich et al., *Chem. Eng. Sci.* 50 (1995) 565 | T1 | P2 |
 | D3.11 | Ammonia converter instability and load flexibility | Morud & Skogestad, *AIChE Journal* 44 (1998) | T1 | P2 |
 | D3.12 | Dynamic stratified downdraft biomass gasifier (Di Blasi) | Di Blasi, *Chemical Engineering Science* 55 (2000) | T2 | P2 |
-| D3.13 | Perhydro-dibenzyltoluene dehydrogenation reactor | Fikrt et al., *Applied Energy* 194 (2017) | T3 | P2 |
+| D3.13 | Perhydro-dibenzyltoluene dehydrogenation reactor with carrier evaporation | Geißelbrecht et al., *Energy Technology* 12 (2024) 2300813 | T1 | P2 |
 
 ---
 
