@@ -13,7 +13,7 @@
 # %% [markdown]
 # ---
 # title: "DeCoursey (1974): an explicit enhancement factor for the Danckwerts surface-renewal model, tested against the exact model"
-# description: "DeCoursey's explicit enhancement factor, Eq. (21), was derived for Danckwerts surface renewal but could only be compared with Higbie numbers; this page solves the exact surface-renewal model over the paper's own grid and tests its prediction that Eq. (21) is within about 12 per cent."
+# description: "DeCoursey's explicit enhancement factor, Eq. (21), was derived for Danckwerts surface renewal but was compared quantitatively only with Higbie numbers; this page solves the exact surface-renewal model over the paper's own grid and finds Eq. (21) within 6.3 % of it, inside the 12 per cent he predicted."
 # categories: [sec:F, struct:S4, tier:T1, data:tier6, phase:gas-liquid]
 # date: 2026-11-27
 # ---
@@ -22,21 +22,16 @@
 #
 # **Catalog ID:** `F3.3` · **Structures:** `S4` (1-D transient PDE) · **Tier:** T1
 #
-# A gas that dissolves into a liquid and reacts there with a dissolved reactant B is
-# absorbed faster than without reaction, by the enhancement factor $E$. For a
-# second-order reaction no closed form exists. DeCoursey (1974) derived one for
-# Danckwerts' surface-renewal model by replacing B at the interface by its time mean,
-# Eq. (21), an explicit formula. He could test it quantitatively only against numerical results for a
-# different model, Higbie's penetration model, because "No numerical solution to the
-# partial differential equations and boundary conditions of this paper for the
-# Danckwerts model appears to be available." (p. 1870). From the closeness of the two
-# models he predicted that Eq. (21) "should be within about 12 per cent of the exact
-# results for the Danckwerts model at all practical values of the parameters" (p. 1870).
-# This page solves the exact Danckwerts model (the coupled transient equations for A and
-# B, averaged over the exponential age distribution) over the paper's own grid of
-# parameters and tests that prediction there, recomputes the paper's Tables 1 and 2 with
-# the exact Higbie average of the same solution, and locates where the error of Eq. (21)
-# comes from.
+# A gas that dissolves in a liquid and reacts there irreversibly with a dissolved reactant B (first
+# order in each) is absorbed faster than without the reaction; the ratio of the two rates is the
+# enhancement factor. DeCoursey (1974) derived an explicit but approximate formula for it, his Eq. (21),
+# for Danckwerts' surface-renewal model, in which liquid at the surface is replaced by fresh liquid at
+# random moments. He expected it to be within about 12 per cent of the exact result of that model at all
+# practical values of the parameters, but knew of no numerical solution to test it on (p. 1870). This
+# page computes the exact result. **For the 12 combinations of his Table 2 (enhancement by an
+# instantaneous reaction between 3 and 21, diffusivity of B 0.02, 1 or 10 times that of the gas) the
+# formula is never more than 6.3 % from the exact model, for a dimensionless reaction rate $M$ from 0.01
+# (very slow) to 100 000 (nearly instantaneous).**
 
 # %%
 # Bootstrap: the pymrm this page was checked with, and the gallery files it was
@@ -101,30 +96,32 @@ def say(text, **v):
 # %% [markdown]
 # ## Background
 #
-# In the surface-renewal picture, liquid elements reach the gas-liquid interface, absorb
-# gas by unsteady diffusion for a while, and are replaced by fresh liquid. Higbie gives
-# every element the same exposure time; Danckwerts replaces elements at random, so that
-# their ages are distributed exponentially with the fractional renewal rate $s$. With a
-# second-order reaction $A + zB \to$ products in the liquid, the absorption rate depends
-# on how much B is left near the interface, which itself changes with the age of the
-# element. The enhancement factor then needs the solution of two coupled nonlinear
-# diffusion-reaction equations, which, DeCoursey writes, did not appear to be available for the Danckwerts model;
-# Brian, Hurley and Hasseltine (1961) had it for the Higbie model, as correction charts.
+# In the surface-renewal picture, liquid elements reach the gas-liquid interface, absorb gas
+# by unsteady diffusion for a while, and are replaced by fresh liquid. Higbie gives every
+# element the same exposure time; Danckwerts replaces elements at random, so that their ages
+# are distributed exponentially with the fractional renewal rate $s$. With a second-order
+# reaction $A + zB \to$ products in the liquid, the absorption rate depends on how much B is
+# left near the interface, which itself changes with the age of the element. The enhancement
+# factor then needs the solution of two coupled nonlinear diffusion-reaction equations,
+# which, DeCoursey writes, did not appear to be available for the Danckwerts model; Brian,
+# Hurley and Hasseltine (1961) had it for the Higbie model, as correction charts.
 #
-# DeCoursey's step was to replace the interfacial concentration of B by its time mean,
-# which he obtained from a linear combination of the two equations, and to keep it
-# constant in time: "the approximation comes chiefly from treating $B_i/B_0$ as though it
+# DeCoursey's step was to replace B in the reaction term, at every depth and age, by the
+# time mean of its interfacial concentration, which he obtained from a linear combination
+# of the two equations: "the approximation comes chiefly from treating $B_i/B_0$ as though it
 # were constant with time" (p. 1869). The result, Eq. (21), is explicit in $E$, unlike
 # the film-model relation of Van Krevelen and Hoftijzer (`F3.2`) and the Higbie relation
 # of Hikita and Asai, Eq. (23). The paper takes its 12 per cent from Hikita and Asai's
-# comparison of Eq. (23) with Brian et al.'s Higbie numbers, on the closeness of the two
+# comparison of Eq. (23) with Brian et al.'s Higbie numbers (at $D_B/D_A$ = 0.05, $E_a$ = 3
+# and 21, "with better agreement at higher diffusivity ratios"), on the closeness of the two
 # models, and then compares Eq. (21) with the same numbers (Tables 1 and 2).
 #
 # `F3.1` compares Eq. (21) with the exact **film** model and finds its worst error there
 # at $E_i = 100$. This page compares it with the model it was derived for. Not covered:
 # reversible reactions, $A_0 \ne 0$ and other reaction orders (the extension the paper
-# sketches on p. 1871), and any experiment: the paper's data source is numerical, so the
-# data tier is 6 (nothing measured).
+# sketches on p. 1871), the correction factor it proposes to fit to numerical results such
+# as these (Eq. 25), and the experiments it finds "in qualitative agreement" (p. 1870): the
+# paper's data source is numerical, so the data tier is 6 (nothing measured).
 
 # %% [markdown]
 # ## The published model
@@ -148,7 +145,7 @@ def say(text, **v):
 #
 # $$\frac{\bar B_i}{B_0} = \frac{E_a - E}{E_a - 1}. \tag{15}$$
 #
-# Freezing $B$ at $\bar B_i$ in (2) makes the problem linear, with
+# Putting $\bar B_i$ for $B$ in (2), at every depth and time (Eq. 16), makes the problem linear, with
 # $E = \sqrt{1 + M \bar B_i/B_0}$ (Eq. 19), hence
 #
 # $$E = \sqrt{1 + M\frac{E_a - E}{E_a - 1}}, \tag{20}$$
@@ -175,7 +172,7 @@ def say(text, **v):
 # DeCoursey from Brian et al.'s charts, which they "claim only ... should be within 3 per
 # cent of the true Higbie-model solutions" (p. 1870).
 #
-# **The exact model the page solves** (not in the paper). With
+# **The paper's model in dimensionless form** (the scaling and the solution are this page's). With
 # $\theta = k_2 B_0 t$, $\zeta = x\sqrt{k_2 B_0/D_A}$, $a = A/A_i$, $b = B/B_0$,
 # $q = B_0/(zA_i)$, $r = D_B/D_A$:
 #
@@ -511,6 +508,7 @@ def part_test(c, M):
     allow = num(c.pn, "brian_chart_accuracy_pct") * (1 + corr / 100) + 0.5
     M["r4_n_round"], M["r4_n_round__margin"] = int(np.sum(g <= 0.5)), float(np.min(np.abs(g - 0.5)) / 0.5)
     M["r4_n_allow"], M["r4_n_allow__margin"] = int(np.sum(g <= allow)), float(np.min(np.abs(g / allow - 1)))
+    M["r4_n_zero_pass"] = sum(abs(num(c.pn, f"t1_corr_{i}")) <= num(c.pn, "brian_chart_accuracy_pct") + 0.5 for i in range(1, 8))
     M["r4_max_gap"], M["r4_max_gap_M"] = float(g.max()), T1_M[int(np.argmax(g))]
     M["r4_sum_abs_gap"] = float(g.sum())
     slow = extrap([(h.danckwerts(1e-2, c.weight) - 1) / (1e-2 / 2) for h in H])["extrapolated"]
@@ -666,7 +664,7 @@ for ea, rs in CASES:
     print(f"{ea:4.0f} {rs:>8} {M[f'r1_worst_pct_{k}']:14.4f} {M[f'r1_worst_M_{k}']:10.4g} {str(M[f'_r1_interior_{k}']):>9}")
 say("Over the <<n:d>> cases the worst error is <<w:.3f>> % (in magnitude), at $E_a$, $D_B/D_A$ = "
     "<<c>>, $M$ = <<m:.4g>>. All <<k:d>> of <<n:d>> worst errors are within the paper's "
-    "<<b>> %, a margin of <<g:.3f>> (the bound divided by the worst error). For $D_B/D_A \\ge 1$ the "
+    "<<b>> %, a margin of <<g:.3f>> (the bound divided by the worst error). At $D_B/D_A$ = 1 and 10 the "
     "worst error is <<r:.3f>> %. Each worst point is interior to the window in <<i:d>> of <<n:d>> "
     "cases; the largest extrapolation error estimate is <<e:.1e>> percentage points, at observed "
     "orders between <<o1:.3f>> and <<o2:.3f>>.",
@@ -695,11 +693,11 @@ plt.show()
 # %% [markdown]
 # ### R2. Equal diffusivities, and the film comparison of `F3.1`
 #
-# At $D_B = D_A$ the bridging relation (15) is exact for the Danckwerts model: the
-# linear combination behind it needs no approximation there. The exact solve confirms it
-# at the test condition, so at $r = 1$ all of the error of Eq. (21) is the step from (15)
-# to (19), B frozen at its mean. At $E_a = 100$ the error can be set beside `F3.1`'s film
-# result at the same $E_i$.
+# At $D_B = D_A$ the bridging relation (15) is exact for the Danckwerts model: the linear
+# combination behind it needs no approximation there. The exact solve confirms it at the
+# test condition, so at $r = 1$ all of the error of Eq. (21) comes from replacing B in the
+# reaction term by the time mean of its interfacial value (Eq. 16). At $E_a = 100$ the error
+# can be set beside `F3.1`'s film result at the same $E_i$.
 
 # %%
 say("At $E_a$ = 6, $D_B/D_A$ = 1, $M$ = 24 the Danckwerts mean of $b(0)$ and "
@@ -715,24 +713,25 @@ say("At $E_a$ = 6, $D_B/D_A$ = 1, $M$ = 24 the Danckwerts mean of $b(0)$ and "
     a=M["r2_at_f31_M_pct"], s=M["r2_share_of_f31"])
 
 # %% [markdown]
-# ### R3. Where the error comes from
+# ### R3. What the bridging relation does to the error
 #
-# The paper attributes the approximation "chiefly" to treating $B_i/B_0$ as constant in
-# time. Removing one ingredient at a time: Eq. (19) fed the **exact** mean $\bar b_i$ of
-# the solve (so only the constant-in-time step remains) against Eq. (21) (which also uses
-# the bridging relation for $\bar b_i$).
+# The paper says the approximation comes "chiefly" from treating $B_i/B_0$ as constant in
+# time (p. 1869). Eq. (16) makes two replacements in the reaction term: B at every depth
+# becomes B at the interface, and that interfacial value becomes its time mean. Eq. (19) fed
+# the **exact** mean $\bar b_i$ of the solve contains both, and no error of the bridging
+# relation. The table sets it against Eq. (21), which takes $\bar b_i$ from that relation.
 
 # %%
 print(f"{'E_a':>4} {'Eq.(19), exact mean b_i':>24} {'Eq.(21)':>9}   (largest error % on the window, D_B/D_A = 1)")
 for ea in EA_GRID:
     k = key(ea, "1")
     print(f"{ea:4.0f} {M[f'r3_e19_worst_pct_{k}']:24.3f} {M[f'r1_worst_pct_{k}']:9.3f}")
-say("At equal diffusivities the constant-in-time step alone overestimates $E$ by up to "
-    "<<a:.2f>> % (largest over the four $E_a$; in <<i:d>> of 4 cases the largest value sits at the "
-    "window end, $M = 10^5$, so the error is still rising there), while Eq. (21) "
-    "is within <<b:.3f>> %: the self-consistent mean of (15) under-predicts $\\bar b_i$ and "
-    "compensates most of it. This is a measured gap on this grid of cases, not a general "
-    "result. At $D_B/D_A$ = 0.02 the bridging relation itself fails: at $E_a$ = 6, $M$ = 24 the "
+say("At equal diffusivities Eq. (19) with the exact mean overestimates $E$ by up to "
+    "<<a:.2f>> % (largest over the four $E_a$; in <<i:d>> of 4 cases at the window end, "
+    "$M = 10^5$), while Eq. (21) is within <<b:.3f>> %: where Eq. (21) is too high, (15) gives it "
+    "a lower $\\bar b_i$ than the exact mean. The two largest errors are at different $M$: from the $M$ where Eq. (21) is worst "
+    "upwards this offsets most of the error of Eq. (19), at small $M$ hardly any of it. The two "
+    "replacements are not separated here, so these numbers do not show which is the larger. At $D_B/D_A$ = 0.02 the bridging relation itself fails: at $E_a$ = 6, $M$ = 24 the "
     "exact mean of $b(0)$ is <<c:.4f>> against <<d:.4f>> from (15) with the exact $E_D$.",
     a=M["r3_e19_max_pct"], i=M["r3_n_e19_at_end"], b=M["r3_e21_max_r1_pct"],
     c=M["r3_meanb0_6_0.02"], d=M["r3_bridge_6_0.02"])
@@ -752,7 +751,9 @@ for i, (x, p) in enumerate(zip(T1_M, T1_P), 1):
     print(f"{x:6g} {p:10g} {M[f'r4_corr_{i}']:13.3f} {abs(p - M[f'r4_corr_{i}']):7.3f}")
 say("<<a:d>> of 7 printed corrections round from the recomputed value; all <<b:d>> of 7 are within "
     "the charts' 3 % plus half a unit. The largest gap is <<g:.3f>> points, at $M$ = <<m:g>> "
-    "(printed <<p>>, recomputed <<r:.3f>>).",
+    "(printed <<p>>, recomputed <<r:.3f>>). This is a weak test, here and in R5: the allowance is as "
+    "large as most corrections, and a recomputed correction of zero would also pass for <<z:d>> of the 7.",
+    z=M["r4_n_zero_pass"],
     a=M["r4_n_round"], b=M["r4_n_allow"], g=M["r4_max_gap"], m=M["r4_max_gap_M"],
     p=printed(PN, "t1_corr_4"), r=M["r4_corr_4"])
 
@@ -790,11 +791,11 @@ say("<<a:d>> of 24 printed range ends are within the charts' allowance of the ex
 # %%
 say("The largest difference, $100\\,(E_H/E_D - 1)$, is <<w:.4f>> % at $M$ = <<m:.5f>> (root of "
     "the analytic derivative; interior: <<i>>): the premise holds (<<h>>). "
-    "Against the exact second-order model, Eq. (21) stays within <<r:.3f>> %, so the paper's "
-    "12 per cent, taken over from Hikita and Asai's agreement of Eq. (23) with Brian et al.'s Higbie numbers on the strength of that premise, was loose by a factor "
-    "of <<f:.3f>>.",
+    "Against the exact second-order model, Eq. (21) stays within <<r:.3f>> %, at $D_B/D_A$ = "
+    "<<rw>>; the paper's 12 per cent, Hikita and Asai's agreement of Eq. (23) with Higbie numbers "
+    "at $D_B/D_A$ = 0.05, is <<f:.3f>> times that.",
     w=M["r6_pfo_worst_pct"], m=M["r6_pfo_worst_M"], i=M["_r6_interior"], h=M["r6_premise_holds"],
-    r=M["r1_worst_abs_pct"], f=M["r1_margin"])
+    r=M["r1_worst_abs_pct"], rw=M["r1_worst_case"].split("_")[1], f=M["r1_margin"])
 
 # %% [markdown]
 # ## Validation
@@ -803,7 +804,7 @@ say("The largest difference, $100\\,(E_H/E_D - 1)$, is <<w:.4f>> % at $M$ = <<m:
 #   the erf form of Eq. (23) with $f = 1$ for Higbie at every $M$; Eq. (21) at
 #   $E_a = 10^{12}$ is that same $\sqrt{1 + M}$, so it must meet the frozen solve (the
 #   approximation exact by construction). Slow reaction: $(E - 1)/(M/2) \to 1$. Fast
-#   reaction: $E_a - E_D$ falls as a power of $M$, measured.
+#   reaction: $E_a - E_D$ falls as a power of $M$, measured at the test case.
 # - **V2, check values**: above, before the first result.
 # - **V3, cells** at a fine step and **V4, steps** at a fine grid, each a three-level
 #   ladder at the test case and at the R1 worst case. Companions: the cell ladder with B
@@ -817,8 +818,9 @@ say("V1: with B frozen the extrapolated Danckwerts and Higbie averages meet $\\s
     "Eq. (23) with $f = 1$ to <<a:.1e>> and <<b:.1e>> (largest relative gap over $M$ from 0.01 to "
     "660; finest level alone <<c:.1e>>); Eq. (21) at $E_a = 10^{12}$ meets the frozen solve to "
     "<<d:.1e>>. Slow limit at $M$ = 0.01: $(E_D - 1)/(M/2)$ = <<s:.5f>>, within <<t:.1e>> of the "
-    "pseudo-first-order value. Fast limit: $d\\ln(E_a - E_D)/d\\ln M$ from $10^4$ to $10^5$ is "
-    "<<f:.4f>>, so $E_a - E_D$ falls as $1/M$, as for Eq. (21).",
+    "pseudo-first-order value. Fast limit at the test case ($E_a$ = 6, $D_B/D_A$ = 1): "
+    "$d\\ln(E_a - E_D)/d\\ln M$ from $10^4$ to $10^5$ is <<f:.4f>>, so there $E_a - E_D$ falls nearly "
+    "as $1/M$, as for Eq. (21); at unequal diffusivities this page did not measure it.",
     a=M["v1_frozen_D_gap"], b=M["v1_frozen_H_gap"], c=M["v1_frozen_D_gap_finest"],
     d=M["v1_e21_limit_gap"], s=M["v1_slow_ratio"], t=M["v1_slow_vs_pfo"], f=M["v1_fast_slope"])
 say("V3, cells (100 to 400, step 0.01): observed order <<a1:.3f>> at the test case (error "
@@ -875,7 +877,7 @@ BOUNDS = {"c_e20_residual": (None, 1e-14, "identity", STRUCTURAL["c_e20_residual
 MARGINS = {"r1_n_within": 0.05, "r4_n_round": 0.01, "r4_n_allow": 0.05, "r5_n_inside": 0.05,
            "r5_n_max_above": 0.05, "r5_paper6_holds": 0.05, "r5_paper14_holds": 0.05,
            "r6_premise_holds": 0.05}
-EXACT = {"r1_n_interior", "r1_worst_case", "r3_n_e19_at_end"}
+EXACT = {"r4_n_zero_pass", "r1_n_interior", "r1_worst_case", "r3_n_e19_at_end"}
 
 
 def register(M):
@@ -898,6 +900,7 @@ def register(M):
 
 
 register(M)
+claims.says("6.3", "r1_worst_abs_pct")   # the opening and the description
 claims.value("f31_decoursey_worst_error_pct_loaded", F31["decoursey_worst_error_pct"], rtol=RTOL,
              note="F3.1's committed claim, loaded, the denominator of r2_share_of_f31")
 claims.metrics["f31_decoursey_worst_error_pct_loaded"]["structural"] = True
@@ -991,7 +994,10 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # %% [markdown]
 # ## What pymrm adds
 #
-# The exact surface-renewal model the paper could not test against. pymrm solves the
+# The exact surface-renewal model, for which the paper knew no numerical solution. Later
+# numerical checks of DeCoursey's relations for reversible reactions are listed by Van Swaaij
+# and Versteeg (1992, *Chem. Eng. Sci.* **47**, p. 3186): deviations below 10 % in two studies
+# and at most 14 %, at unequal diffusivities, in a third. pymrm solves the
 # coupled transient A/B equations in similarity variables: `construct_grad`,
 # `construct_div` and `construct_coefficient_matrix` for the per-field diffusion, the two
 # `construct_convflux_upwind` operators averaged into a central flux for the similarity
@@ -1007,18 +1013,28 @@ print(f"\n{len(by_row)} rows; {len(_caught)} of {len(claims.metrics)} claims are
 # %% [markdown]
 # ## Reuse
 #
-# - `model.RenewalMarch(q, r).run()` returns a `History` with `danckwerts(M)`,
-#   `higbie(M)` and `mean_b0(M)` at every $M$ up to the march's end over 30; it is the
-#   Danckwerts and Higbie solver `F3.4` needs. `q_from_ea(E_a, r)` maps the paper's
-#   $E_a$ to $q$ at any diffusivity ratio.
-# - Eq. (21) is a good explicit estimate for the Danckwerts model over the paper's grid
-#   (the worst error above); it is not a film-model estimate (`F3.1`) and not a Higbie
-#   estimate (Tables 1 and 2). Outside $E_a$ 3 to 21 and $D_B/D_A$ 0.02 to 10 (and the
-#   $E_a$ = 100, $D_B/D_A$ = 1 case) this page says nothing.
-# - For a reversible reaction, $A_0 \ne 0$ or another order, change the source in
-#   `RenewalMarch._source` and the boundary values; the averages do not change.
+# - `model.RenewalMarch(q, r).run()` returns a `History` with `danckwerts(M)`, `higbie(M)`
+#   and `mean_b0(M)` at every $M$ below the march's end over 30. `q_from_ea(E_a, r)` maps
+#   the paper's $E_a$ to $q$ at any diffusivity ratio.
+# - Eq. (21) is a good explicit estimate for the Danckwerts model over the paper's grid (the
+#   worst error above). For the Higbie model the paper finds it as good as Hikita and Asai's
+#   Eq. (23) (p. 1870); R5 gives the corrections it needs there for $M$ = 0.83 to 660,
+#   largest at $D_B/D_A$ = 0.02. It is not a film-model estimate (`F3.1`). Outside $E_a$ 3
+#   to 21 and $D_B/D_A$ 0.02 to 10 (and the $E_a$ = 100, $D_B/D_A$ = 1 case) this page says
+#   nothing.
+# - For another order ($m \ge 1$ in A, $n \ge 1$ in B) change the rate in
+#   `RenewalMarch._source`, with a non-integer power taken of `np.maximum(u, 0)` (an iterate
+#   slightly below zero otherwise stops the solve); $M$ is then $D_A k_{mn} A_i^{m-1} B_0^n/(k_L^*)^2$, without the
+#   factor $2/(m+1)$ of the paper's $M$ (p. 1871).
+# - For $A_0 \ne 0$ set $a = A_0/A_i$ in the condition at $\eta_{\max}$ (`right` in
+#   `RenewalMarch.__init__`) and divide `danckwerts(M)` and `higbie(M)` by $1 - A_0/A_i$: the
+#   paper's $E$ is based on $A_i - A_0$ (p. 1868), the class on $A_i$. The rate must vanish in
+#   the bulk, as for a reversible reaction at equilibrium. Set $q = B_0/(zA_i)$
+#   directly: `q_from_ea` holds for an irreversible reaction with $A_0 = 0$. The class has no
+#   field for the product; when it is non-volatile and diffuses as fast as B it is
+#   $P = P_0 + (y/z)(B_0 - B)$.
 # - Related pages: `F3.1` (regimes and the film comparison), `F3.2` (Van
-#   Krevelen-Hoftijzer against the film), `F3.4` (Danckwerts theory), `F3.5`
+#   Krevelen-Hoftijzer against the film), `A3.3` (Danckwerts surface renewal), `F3.5`
 #   (CO2-amine absorption).
 
 # %%

@@ -6889,13 +6889,13 @@ models:
     title: "DeCoursey (1974): an explicit enhancement factor for the Danckwerts surface-renewal model, tested against the exact model"
     description: >
       DeCoursey derived an explicit enhancement factor for a second-order reaction under
-      Danckwerts surface renewal, Eq. (21), and could compare it only with Higbie-model
+      Danckwerts surface renewal, Eq. (21), and compared it quantitatively only with Higbie-model
       numbers. The page solves the exact surface-renewal model (coupled transient A and B
       penetration, averaged over the exponential age distribution) over the paper's own
-      Table 2 grid, tests on that grid the paper's prediction that Eq. (21) is "within about 12 per
-      cent of the exact results for the Danckwerts model", recomputes Tables 1 and 2 with
-      the exact Higbie average of the same solution, and measures where the error comes
-      from. The film comparison is F3.1's.
+      Table 2 grid, finds Eq. (21) within 6.3 % of it, inside the "about 12 per cent" the
+      paper predicted, recomputes Tables 1 and 2 with the exact Higbie average of the same
+      solution, and measures how much of the error of Eq. (19) the bridging relation offsets
+      at equal diffusivities. The film comparison is F3.1's.
     section: F
     status: published
     tier: T1
@@ -6914,7 +6914,7 @@ models:
                 compute_boundary_values, NumJac, newton, checks.find_roots, checks.observed_orders]
     data: {tier: 6, method: table, status: complete}
     page: pages/F3.3-decoursey-danckwerts-enhancement/
-    related: [F3.1, F3.2, F3.4, F3.5]
+    related: [A3.3, F3.1, F3.2, F3.5]
 
   - id: F3.6
     slug: krishnamurthy-taylor-wetted-wall-sections
