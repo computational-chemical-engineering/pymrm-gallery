@@ -6,15 +6,14 @@ Japan** **1**(1) 56-62 (1968),
 [doi:10.1252/jcej.1.56](https://doi.org/10.1252/jcej.1.56).
 
 Onda, Takeuchi and Okumoto (1968) give the wetted area and the liquid-side and
-gas-side mass transfer coefficients of a packed column in three correlations
-with fourteen printed constants. **In one design (95 % removal, air and water on
-1-in spheres) the packed height feels these constants very unequally: 1 % more on
-the gas-side Reynolds exponent shortens the column by 2.8 % <!-- claim: largest_1pct_reldev -->, the most of all,
-while even doubling the gas-side Schmidt exponent moves it by only 0.73 % <!-- claim: e_ScG_doubled_reldev -->.** That
-small effect belongs to a gas with a Schmidt number near 1; at a Schmidt number of
-0.6 the same doubling gives 12.7 % <!-- claim: e_ScG_doubled_dev_Sc06 -->. The exponent on the surface tensions has no
-effect at all when the packing's critical surface tension equals the surface
-tension of the liquid. Whatever the prefactors, the exponents also cap the slope of
+gas-side mass transfer coefficients of a packed column in three correlations.
+**In the page's absorber (air and water on 1-in spheres, a soluble solute with
+three quarters of the resistance in the gas), the exponent of the gas-side Reynolds
+number counts most of the printed constants: 0.707 in place of 0.7 shortens the
+column by 2.8 % <!-- claim: largest_1pct_reldev -->.** With a solute five times less soluble the exponent of the
+liquid-side Schmidt number counts most. Doubling the exponent of the gas-side
+Schmidt number moves the height by only 0.73 % <!-- claim: e_ScG_doubled_reldev --> here, because that number is near 1
+for this gas. Whatever the prefactors, the exponents also cap the slope of
 $\ln(k_L a)$ against $\ln L$ at 0.8 <!-- claim: window_hi -->, and two of the six slopes in the authors'
 Table 1 lie above that cap.
 
@@ -132,7 +131,8 @@ identity and the exponent window are `sympy` and `numpy` and owe pymrm nothing.
   data of Fig. 1 and then compares the organic-solvent runs, Table 1 included, with it;
   vaporization and distillation data (Figs. 7 and 8) are further comparisons.
 - 2026-12-23: said Norman's exponent must be 1.09, reading 0.61 as a ratio. The sentence
-  on page 57 lists exponents that agree with 2/3, and 0.61 is Norman's.
+  on page 57 lists exponents close to 2/3, so 0.61 is read as Norman's exponent; the
+  1963 original was not read.
 - 2026-12-23: said no design calculation can see eq. (3)'s `1/3`. That holds near
   `Sc_G` = 1 only; at 0.6 and 1.8 doubling it moves the height by more than 10 %.
 - 2026-12-23: advised the prefactor 2.00 for Raschig rings below 15 mm and Berl saddles
@@ -143,6 +143,10 @@ identity and the exponent window are `sympy` and `numpy` and owe pymrm nothing.
 - 2026-12-23: the page description said the wetted area feeds the other two correlations
   and that the cap 0.8 is on the measured slope. The area feeds the liquid side only,
   and the cap is on the predicted slope.
+- 2026-12-23: said the paper assigns 2.00 to 1/2-in spheres (it suggests that for
+  vaporization only), that no refit moves the cap 0.8 (refitting the exponents does), that
+  nothing in the article separates the area from the coefficient (eq. (1) gives the area
+  alone), and that ref. 18 holds the critical surface tensions (it was not read).
 
 ## Rebuilding
 

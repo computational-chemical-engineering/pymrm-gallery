@@ -2491,8 +2491,10 @@ models:
       computed two ways, those of the three prefactors also through the column.
       Eq. (1)'s `0.75` is exactly inert wherever the packing and the liquid share a surface tension, and eq. (3)'s `1/3` doubled is worth
       0.73 % <!-- claim: e_ScG_doubled_reldev --> of packed height at Sc_G = 0.97, and more
-      than 10 % at Sc_G = 0.6 or 1.8. Of all, 1 % more on eq. (3)'s `0.7` moves the height
-      most, by 2.8 % <!-- claim: largest_1pct_reldev -->.
+      than 10 % at Sc_G = 0.6 or 1.8. At the page's design (m = 1, three quarters of the
+      resistance in the gas) 1 % more on eq. (3)'s `0.7` moves the height most, by
+      2.8 % <!-- claim: largest_1pct_reldev -->; with a solute five times less soluble the
+      liquid-side Schmidt exponent does.
     section: A
     status: published
     page: pages/A3.8-onda-correlations/

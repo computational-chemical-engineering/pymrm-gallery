@@ -6,7 +6,7 @@
     "numpy": "2.5.4",
     "scipy": "1.18.1",
     "openblas_coretype": "default",
-    "threads": "default"
+    "threads": "1"
   },
   "metrics": {
     "jd_prefactor_symbolic": {
@@ -264,6 +264,13 @@
       "min_margin": 0.05,
       "note": "the constant whose 1 % increase moves Z most; margin to the next"
     },
+    "largest_1pct_constant_m5": {
+      "kind": "exact",
+      "value": "e_Sc_L",
+      "margin": 0.27704228508773854,
+      "min_margin": 0.05,
+      "note": "the same at m = 5; margin to the next"
+    },
     "elasticity_smallest_constant": {
       "kind": "exact",
       "value": "e_Sc_G",
@@ -404,9 +411,6 @@
     ],
     "e_ScG_doubled_reldev": [
       "0.73 %"
-    ],
-    "e_ScG_doubled_dev_Sc06": [
-      "12.7 %"
     ],
     "window_hi": [
       "0.8"
@@ -677,6 +681,12 @@
     ],
     "largest_1pct_constant": [
       "eq. (3) 0.7 read as 0.07, in the column"
+    ],
+    "largest_1pct_constant_m5": [
+      "eq. (3) 5.23 read as 2.00 (wrong branch)",
+      "eq. (2) Schmidt -1/2 read as +1/2",
+      "eq. (3) 0.7 read as 0.07, in the column",
+      "gas diffusivity a tenth (Sc_G near 10)"
     ],
     "live_075_reldev": [
       "eq. (2) 0.0051 read as 0.0015",

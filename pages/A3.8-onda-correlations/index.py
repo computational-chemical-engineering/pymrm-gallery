@@ -17,7 +17,7 @@
 # %% [markdown]
 # ---
 # title: "The Onda correlations, and which of their fourteen constants a column design can feel"
-# description: "Three coupled correlations, for wetted area, liquid-side and gas-side coefficients, put into a pymrm counter-current absorber to see how far each printed constant moves the packed height. At the design point the gas-side Reynolds exponent counts most, and the gas-side Schmidt exponent counts only when the Schmidt number differs from 1. Eq. (4) of the paper is recovered from eq. (3) to 0.45 %. The exponents of eqs. (1) and (2) cap the predicted slope of k_L a against L at 0.800, and two of the six measured slopes in Onda's Table 1 lie above it."
+# description: "Three coupled correlations, for wetted area, liquid-side and gas-side coefficients, put into a pymrm counter-current absorber to see how far each printed constant moves the packed height. At the design point, a soluble solute, the gas-side Reynolds exponent counts most, and the gas-side Schmidt exponent counts only when the Schmidt number differs from 1. Eq. (4) of the paper is recovered from eq. (3) to 0.45 %. The exponents of eqs. (1) and (2) cap the predicted slope of k_L a against L at 0.800, and two of the six measured slopes in Onda's Table 1 lie above it."
 # categories: [sec:A, struct:S3, tier:T1, data:tier3, phase:gas-liquid]
 # date: 2026-08-05
 # ---
@@ -27,15 +27,14 @@
 # **Catalog ID:** `A3.8` · **Structures:** `S3` (1D steady BVP) · **Tier:** T1
 #
 # Onda, Takeuchi and Okumoto (1968) give the wetted area and the liquid-side and
-# gas-side mass transfer coefficients of a packed column in three correlations
-# with fourteen printed constants. **In one design (95 % removal, air and water on
-# 1-in spheres) the packed height feels these constants very unequally: 1 % more on
-# the gas-side Reynolds exponent shortens the column by 2.8 %, the most of all,
-# while even doubling the gas-side Schmidt exponent moves it by only 0.73 %.** That
-# small effect belongs to a gas with a Schmidt number near 1; at a Schmidt number of
-# 0.6 the same doubling gives 12.7 %. The exponent on the surface tensions has no
-# effect at all when the packing's critical surface tension equals the surface
-# tension of the liquid. Whatever the prefactors, the exponents also cap the slope of
+# gas-side mass transfer coefficients of a packed column in three correlations.
+# **In the page's absorber (air and water on 1-in spheres, a soluble solute with
+# three quarters of the resistance in the gas), the exponent of the gas-side Reynolds
+# number counts most of the printed constants: 0.707 in place of 0.7 shortens the
+# column by 2.8 %.** With a solute five times less soluble the exponent of the
+# liquid-side Schmidt number counts most. Doubling the exponent of the gas-side
+# Schmidt number moves the height by only 0.73 % here, because that number is near 1
+# for this gas. Whatever the prefactors, the exponents also cap the slope of
 # $\ln(k_L a)$ against $\ln L$ at 0.8, and two of the six slopes in the authors'
 # Table 1 lie above that cap.
 #
@@ -87,10 +86,10 @@
 # times area, because that is what an experiment gives. Onda's move, which he had
 # been developing since 1959, was to correlate the **area separately**, then divide
 # every published $k_L a$ and $k_G a$ by it to expose the bare coefficients. The
-# first sentence of the paper says exactly that: *"Assuming that the wetted surface
+# introduction says it: *"Assuming that the wetted surface
 # on packing pieces is identical with the gas-liquid interface, Onda et al.
 # presented the empirical equations of the gas and liquid-side mass transfer
-# coefficients."*
+# coefficients…"*
 #
 # **That assumption is the load-bearing one.** $a_w$ is a *wetted* area, measured
 # by wetting experiments; $a$ is the *interfacial* area for mass transfer. Setting
@@ -1111,18 +1110,26 @@ print(f"\nlargest  semi-elasticity, per unit of exponent: {EL_MAX:.4f}  ({el.ilo
 print(f"smallest |elasticity|: {EL_MIN:.4g}  ({EL_ARGMIN})")
 
 
-def one_pct_changes(o_with, Z0):
-    """Relative change of Z when each printed constant is made 1 % larger in magnitude."""
+def one_pct_changes(o_with, m=M_SLOPE):
+    """Relative change of Z when each printed constant is made 1 % larger in magnitude,
+    largest first."""
     base = o_with()
-    return {k: height_for_duty(o_with(**{k: 1.01 * getattr(base, k)}))[0] / Z0 - 1.0 for k in BASE}
+    Z0 = height_for_duty(base, m=m)[0]
+    d = {k: height_for_duty(o_with(**{k: 1.01 * getattr(base, k)}), m=m)[0] / Z0 - 1.0 for k in BASE}
+    return pd.Series(d).sort_values(key=abs, ascending=False)
 
 
-PCT = pd.Series(one_pct_changes(onda_with, Z_STAR)).sort_values(key=abs, ascending=False)
+PCT = one_pct_changes(onda_with)
 LARGEST_1PCT_CONSTANT, LARGEST_1PCT_RELDEV = str(PCT.index[0]), float(abs(PCT.iloc[0]))
 LARGEST_1PCT_MARGIN = float(abs(PCT.iloc[0]) / abs(PCT.iloc[1]) - 1.0)
 print("\nThat ranks prefactors and exponents on different scales. On one scale, each constant")
 print("made 1 % larger in magnitude, the change of the packed height is:")
 print("   " + ",  ".join(f"{k} {100 * v:+.2f} %" for k, v in PCT.items()))
+M_LESS_SOLUBLE = 5.0                    # chosen: a solute five times less soluble
+PCT5 = one_pct_changes(onda_with, M_LESS_SOLUBLE)
+LARGEST_1PCT_MARGIN_M5 = float(abs(PCT5.iloc[0]) / abs(PCT5.iloc[1]) - 1.0)
+print(f"\nThe order depends on the solute. At m = {M_LESS_SOLUBLE:g} (gas-side share {onda.f_G(L_REF, G_REF, M_LESS_SOLUBLE, C_AV):.2f}) it is:")
+print("   " + ",  ".join(f"{k} {100 * v:+.2f} %" for k, v in PCT5.items()))
 
 
 def schmidt_doubled(Sc_G, o_with=onda_with, props=PROPS):
@@ -1191,8 +1198,7 @@ print("error in either derivation - the closed-form route agrees to "
       f"{ELASTICITY_TWO_ROUTES:.1e}.")
 
 # %% [markdown]
-# **One constant is exactly inert, and it is not an accident of the operating
-# point.** The semi-elasticity of $Z$ to the exponent 0.75 is proportional to
+# **One constant is exactly inert when $\sigma_c = \sigma$.** The semi-elasticity of $Z$ to the exponent 0.75 is proportional to
 # $\ln(\sigma_c/\sigma)$. When the packing's critical surface tension equals the
 # liquid's, that logarithm is zero and **the exponent 0.75 can be set to any value
 # whatever without moving anything**: a term that is inert for every caller with
@@ -1347,7 +1353,7 @@ print("absorber height.")
 print("\nPage 57 compares eq. (2)'s Reynolds exponent with others: it \"coincides\" with that of")
 print("Van Krevelen and Hoftijzer and of Fujita and Hayakawa, and is \"nearly equal to")
 print(f"{NORMAN} of that derived by Norman in a model apparatus\". Read as Norman's exponent,")
-print(f"{NORMAN} is {100 * (1 - NORMAN / E_RE_LW):.0f} % below 2/3.")
+print(f"{NORMAN} is {100 * (1 - NORMAN / E_RE_LW):.1f} % below 2/3.")
 
 # %% [markdown]
 # ## Validation
@@ -1594,8 +1600,10 @@ for k, x in (("Z_star_m", Z_STAR), ("f_G_ref", F_G_REF), ("phi_ref", PHI_REF),
     value(k, x)
 claims.exact("largest_1pct_constant", LARGEST_1PCT_CONSTANT, margin=LARGEST_1PCT_MARGIN, min_margin=0.05,
              note="the constant whose 1 % increase moves Z most; margin to the next")
+claims.exact("largest_1pct_constant_m5", str(PCT5.index[0]), margin=LARGEST_1PCT_MARGIN_M5, min_margin=0.05,
+             note="the same at m = 5; margin to the next")
 for lit, k in (("2.8 %", "largest_1pct_reldev"), ("0.73 %", "e_ScG_doubled_reldev"),
-               ("12.7 %", "e_ScG_doubled_dev_Sc06"), ("0.8", "window_hi")):
+               ("0.8", "window_hi")):
     claims.says(lit, k)               # the numbers of the opening
 claims.exact("elasticity_smallest_constant", EL_ARGMIN, margin=EL_SMALLEST_MARGIN, min_margin=0.05,
              note="row of the elasticity table with the smallest |dlnZ/dp|; margin to the next")
@@ -1738,7 +1746,7 @@ def column_study(over=None, sigma_ratio=SIGMA_RATIO, props=None, area_feedback=T
     z_sc = height_for_duty(mk(e_Sc_G=2 * o.e_Sc_G))[0]
     with_props = lambda **q: make_onda({**(over or {}), **{k: v for k, v in q.items() if k in BASE}},
                                        sigma_ratio, {k: q.get(k, v) for k, v in (props or PROPS).items()})
-    pct = sorted(((abs(v), k) for k, v in one_pct_changes(mk, Z0).items()), reverse=True)
+    pct, pct5 = one_pct_changes(mk), one_pct_changes(mk, M_LESS_SOLUBLE)
     return dict(Z_star_m=Z0, f_G_ref=fG, phi_ref=ph, a_w_fraction_ref=float(o.a_w(L_REF) / A_T),
                 m_for_equal_resistance=one_root(lambda m: o.f_G(L_REF, G_REF, m, C_AV) - 0.5,
                                                 1e-3, 1e4, "equal resistances", log=True),
@@ -1749,7 +1757,8 @@ def column_study(over=None, sigma_ratio=SIGMA_RATIO, props=None, area_feedback=T
                 e_ScG_doubled_dev_Sc06=schmidt_doubled(SC_LOW, with_props, props or PROPS),
                 e_ScG_doubled_dev_Sc18=schmidt_doubled(SC_HIGH, with_props, props or PROPS),
                 e_sigma_doubled_reldev=abs(height_for_duty(mk(e_sigma=2 * o.e_sigma))[0] / Z0 - 1.0),
-                largest_1pct_reldev=pct[0][0], largest_1pct_constant=pct[0][1],
+                largest_1pct_reldev=float(abs(pct.iloc[0])), largest_1pct_constant=str(pct.index[0]),
+                largest_1pct_constant_m5=str(pct5.index[0]),
                 live_075_reldev=abs(height_for_duty(mk(e_sigma=10 * o.e_sigma))[0] / Z0 - 1.0),
                 sigma_sweep_Z_factor=max(sweep) / min(sweep))
 
@@ -1916,8 +1925,9 @@ _md = r"""## Reuse
 
 **`OndaSet` is the reusable object.** It takes packing geometry and fluid
 properties in Onda's units and returns $a_w$, $k_L$, $k_G$ and the combined
-$K_G a$. Call `set_printed_constants(...)` once with the thirteen constants of the CSV,
-as this page does, before you build an `OndaSet`; without it the default constants are
+$K_G a$. Call `set_printed_constants(...)` once with the constants of eqs. (1) to (3) in
+`onda-1968-correlation-constants.csv`, all but `C_kG_small`, which it refuses, as this
+page does, before you build an `OndaSet`; without it the default constants are
 missing and the constructor raises a `KeyError`. Four more things are not visible from
 the signature.
 
@@ -1928,10 +1938,11 @@ the signature.
    survives.
 2. **`C_kG` is branched and the default is the upper branch.** Pass
    `C_kG=2.00` for absorption with Raschig rings of 15 mm or smaller and Berl
-   saddles of 1/2 in or smaller: these are the packings on the lower line of Fig. 3.
+   saddles of 1/2 in or smaller: these are the packings of the lower group in Fig. 3.
    The text gives two limits, "smaller than 15 mm" for both (page 58) and "smaller
    than 1/2"" for saddles (page 61). For 1/2-in spheres the paper suggests 2.00 for
    vaporization (page 60), while its absorption points lie on the 5.23 line (Fig. 3).
+   For vaporization the paper keeps 5.23 for these rings and saddles (Fig. 7).
    At the illustrative duty the branch is worth a factor
    **`branch_Z_factor`** on packed height, less than the factor `branch_factor` on the constant itself because the liquid film
    does not move with it. On a gas-film-controlled duty the two coincide.
@@ -1940,7 +1951,9 @@ the signature.
    eq. (1) from ref. 18, which was not read for this page. Take $\sigma_c$ from
    another source (Taylor and Krishna 1993, Example 12.3.1, use 0.075 N/m for steel Pall
    rings), or sweep the ratio; with organic liquids it can pass 2, as in that example
-   (0.075 over 0.035 N/m).
+   (0.075 over 0.035 N/m). That book takes 2.00 only below a packing size of 0.012 m
+   (page 355), so it gives 15-mm rings and 1/2-in saddles 5.23; the absorption data of
+   Fig. 3 support 2.00 for them.
 4. **`a_t` for a named packing is not in this article either.** The only geometry
    Onda supplies is $a_t D_p = 6(1-\varepsilon) = 3.4$ for spheres, which is what
    every calculation on this page uses. Do not take an $a_t$ from a vendor table
@@ -1953,8 +1966,10 @@ within ±30 % for vaporization as well as absorption; eq. (6) with all three
 within ±30 % on packed height, for the distillation columns of Fig. 8, *"except
 columns higher than 1.0 m in which the maldistribution of liquid might have
 occured"*; the paper compares no absorber height. Those bands are the authors' own
-assessments, on their own and other authors' data; single points in Figs. 1, 2, 3
-and 7 lie outside them.
+assessments, on their own and other authors' data; and they do not hold for
+every packing. In Fig. 7 nearly all points of 1.5-in Raschig rings lie above the +30 %
+line and those of 1/2-in spheres below the -30 % line, and many points of Figs. 1, 2
+and 3 lie outside their bands as well.
 
 **And the finding a reuser most needs.** The exponent set caps
 $\mathrm{d}\ln(k_L a)/\mathrm{d}\ln L$ at **`window_hi`**, whatever the packing
